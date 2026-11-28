@@ -13,3 +13,10 @@ The demo uses a three-stage guide (Choose a topic, Find your answer, Your launch
 ## Founder correction: emotion first, technology as an example
 
 The technology visual is an addition, not the homepage's central story. Preserve the original hero and restore “Nobody taught you this part.” with the four relatable opening questions. The sequence is dream → recognition → interactive demo and tangible sample plan → launch journey → technology chaos-to-clarity example → closing invitation. Technology sits below the launch journey. Do not replace the broader emotional positioning with a software-stack pitch. The guided demo and report code remain unchanged.
+
+
+## Focused guided demo — November 28
+
+Follow-up to PR #5: preserve the emotional homepage and wider photographic hub; center question, recommendation and plan views within 760px. Compact the stages and cards without reducing working copy below 17px. Put one save/open-plan action in the recommendation card, before optional details. Start recommendation details, cost comparison and next-step lists collapsed; keep their controls and plan editing intact. Screen-only layout overrides preserve the full-width printable report and expanded hidden plan sections.
+
+Validation: JavaScript syntax and simulated interaction checks passed for all four journeys, rent totals, ownership/readiness, save/edit, persistence, reset and print invocation. Browser preview connection failed; responsive visual review and actual PDF rendering remain outstanding. No deployment.
