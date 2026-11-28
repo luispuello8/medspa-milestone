@@ -3,7 +3,7 @@
   "name":"medspa-milestone-plan-staging",
   "main":"./server/plan-worker.mjs",
   "compatibility_date":"2026-11-01",
-  "assets":{"directory":"./public","binding":"ASSETS","run_worker_first":["/api/*"]},
+  "assets":{"directory":"./public","binding":"ASSETS","run_worker_first":["/api/*","/assessment.html"]},
   "d1_databases":[{"binding":"DB","database_name":"medspa-milestone-plan-staging","database_id":"REPLACE_WITH_STAGING_D1_ID","migrations_dir":"server/migrations"}],
-  "vars":{"PLAN_ORIGIN":"https://REPLACE_WITH_STAGING_ORIGIN","PLAN_FROM_EMAIL":"REPLACE_WITH_VERIFIED_SENDER","TURNSTILE_SITE_KEY":"REPLACE_WITH_SITE_KEY"}
+  "vars":{"PLAN_ORIGIN":"https://REPLACE_WITH_STAGING_ORIGIN","PLAN_FROM_EMAIL":"REPLACE_WITH_VERIFIED_SENDER","TURNSTILE_SITE_KEY":"REPLACE_WITH_SITE_KEY","PLAN_EXECUTION_GATE":"off","STRIPE_CHECKOUT_MODE":"off"}
 }
