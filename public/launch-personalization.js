@@ -63,5 +63,30 @@ function commitments(r){return r.filter(x=>x.due&&x.unit!=="purchase").sort((a,b
 function summary(r){return Object.fromEntries(["startup","monthly"].map(g=>{const xs=r.filter(x=>x.group===g);return [g,{known:Math.round(xs.reduce((n,x)=>n+(x.known?x.total:0),0)*100)/100,unknown:xs.filter(x=>!x.known).length,knownCount:xs.filter(x=>x.known).length}];}));}
 function reconcile(before,after,w){const changed=k=>JSON.stringify(before[k])!==JSON.stringify(after[k]);let ids=[];if(["services","microDevice","region","role"].some(changed))ids.push("scope","room","suppliers","micro-quote","energy-quote","inject-quote","body-review","documents","opening","costs","space","tech");if(changed("location"))ids.push("space","rent","room","opening","costs");if(changed("owned"))ids.push("room","costs");if(["digital","platform","email"].some(changed))ids.push("tech","opening","costs");if(["team","foundation"].some(changed))ids.push("entity","staff-review","scope","opening","costs");if(changed("budget")||changed("stage"))ids.push("costs","opening");if(changed("suppliers"))ids.push("suppliers","micro-quote","energy-quote","inject-quote","opening");ids.forEach(id=>{if(w.tasks[id]?.done){w.tasks[id].done=false;w.tasks[id].needsReview=true;}});if(ids.includes("documents"))Object.values(w.docs||{}).forEach(d=>d.status="gathering");}
 function report(a,p,w){const r=rows(a,p,w),s=summary(r);return B.report(legacy(a),p).concat([{title:"Opening and operating cost snapshot",lines:["Known opening amounts: $"+s.startup.known.toFixed(2)+"; "+s.startup.unknown+" missing amounts.","Known monthly equivalents: $"+s.monthly.known.toFixed(2)+"; "+s.monthly.unknown+" missing amounts.","Partial planning amounts; not a cash forecast. Avoid counting the same expense twice.",...r.map(x=>x.title+": "+(x.known?"$"+x.total.toFixed(2)+" ("+x.status+")":"Quote needed")+" — "+x.group+(x.group==="monthly"&&x.unit!=="pack"&&x.known&&x.bill!=null?" | bill $"+x.bill.toFixed(2)+" "+x.cadence:"")+(x.due?" | next due "+x.due:""))]}]);}
-root.MMModel={...B,Q,questions,label,valid,ready,build,costRows:rows,costSummary:summary,commitments:commitments,reconcile,report,focusNote:(a,p,w)=>B.focusNote(legacy(a),p,w)};
+
+function scenario(a,work,enabled,owned){
+ const next={...a,services:a.services.filter(x=>x!=="micro"&&x!=="unsure")};
+ if(enabled){next.services.push("micro");next.microDevice=owned?"owned":"consider";}
+ if(!next.services.length)next.services=["unsure"];
+ const current=summary(rows(a,build(a),work)),proposed=summary(rows(next,build(next),work));
+ return {answers:next,current,proposed};
+}
+function insights(a,p,w){
+ const s=summary(rows(a,p,w)),out=[];
+ const ceilings={under5:5000,"5to15":15000,"15to40":40000};
+ if(ceilings[a.budget]&&s.startup.known>ceilings[a.budget])out.push({title:"Your recorded opening amounts exceed your budget range.",detail:"Review the known amounts before committing. Unquoted costs may add to the total.",target:"costs"});
+ if(s.startup.unknown||s.monthly.unknown)out.push({title:"Your budget still has "+(s.startup.unknown+s.monthly.unknown)+" unpriced items.",detail:"Complete the missing quotes before relying on the total.",target:"costs"});
+ if(own(a,"booking")&&(own(a,"payments")||own(a,"website")))out.push({title:"Check for overlapping technology before subscribing again.",detail:"Your existing "+label("platform",a.platform)+" may include some of these capabilities. Verify your exact plan, workflow and contracts before replacing anything.",target:"digital"});
+ if(a.location==="found")out.push({title:"Compare the full cost before signing.",detail:"Confirm permitted use, utilities, alterations and who pays for them.",target:"journey"});
+ if(has(a,"micro"))out.push({title:"The device price is only part of the cost.",detail:"Confirm compatible supplies and maintenance for the exact model.",target:"costs"});
+ return out;
+}
+function compareSoftware(amountA,amountB,verified){
+ function validMoney(v){return v!==""&&v!=null&&Number.isFinite(Number(v))&&Number(v)>=0;}
+ if(!validMoney(amountA)||!validMoney(amountB))return {known:false,verified:false};
+ return {known:true,verified:verified===true,current:Number(amountA),alternative:Number(amountB),difference:Math.round((Number(amountA)-Number(amountB))*100)/100};
+}
+function segment(a){return {stage:a.stage,blocker:a.blocker,services:[...a.services],budget:a.budget};}
+
+root.MMModel={...B,scenario,insights,compareSoftware,segment,Q,questions,label,valid,ready,build,costRows:rows,costSummary:summary,commitments:commitments,reconcile,report,focusNote:(a,p,w)=>B.focusNote(legacy(a),p,w)};
 })(typeof window==="object"?window:this);
