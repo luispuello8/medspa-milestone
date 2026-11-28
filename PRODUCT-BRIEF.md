@@ -268,3 +268,8 @@ Use this brief for product direction and [PROJECT.md](PROJECT.md) for implementa
 When a new idea arrives, classify it: does it clarify an existing journey, extend the paid deliverable, add another business, or belong to the longer-term vision? Preserve the latest founder decision and document meaningful changes. Do not repeatedly reopen settled direction merely because another conversation starts.
 
 **Evidence basis:** founder instructions and practitioner discovery supplied in conversation; the source snapshot linked above; official Stripe and FTC documents linked next to their relevant claims. This is not a fresh market-size study, competitor audit, legal opinion, or validation report.
+
+
+## 15. Founder update — assessment to actionable launch workspace
+
+The next implementation is a free personalized assessment → one consolidated report → interactive application preview. Focus on the user's actual blocker and what advances the launch, not a generic checklist. The workspace borrows HomeFlow interaction patterns: next action, tasks/assignment, small recurring routines, dates, business inbox, roadmap, purchase preparation, digital foundation and documents. The $200 one-time fee remains the intended paid offer, not an implemented checkout. The initial release is about launch; ongoing clinical inventory and patient systems are outside scope. See [assessment-to-workspace.md](docs/assessment-to-workspace.md) for the specific implemented preview and limitations. Report email delivery and opt-in newsletters remain planned, not sent.
