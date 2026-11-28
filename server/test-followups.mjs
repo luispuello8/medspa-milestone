@@ -38,7 +38,8 @@ export async function runFollowUps(env,now=Date.now()){
  const c=await q(env,"SELECT c.*,p.snapshot FROM plan_followup_consent c JOIN practice_plans p ON p.id=c.plan_id WHERE c.email=? AND c.unsubscribed_at IS NULL AND p.verified_at IS NOT NULL",email).first();
  if(!c||await isPaid(env,email))return {sent:0,reason:"not-eligible"};
  const attempts=await q(env,"SELECT day FROM plan_followup_attempts WHERE email=?",email).all();
- const tip=selectDue({verified:true,marketingConsent:true,paid:false,unsubscribed:false,consentAt:c.consent_at,stage:JSON.parse(c.snapshot).answers.stage,sentDays:attempts.results.map(x=>x.day)},now);
+ const profile=JSON.parse(c.snapshot).answers;
+ const tip=selectDue({verified:true,marketingConsent:true,paid:false,unsubscribed:false,consentAt:c.consent_at,stage:profile.stage,profile,sentDays:attempts.results.map(x=>x.day)},now);
  if(!tip)return {sent:0,reason:"not-due"};
  const claim=await q(env,"INSERT INTO plan_followup_attempts(email,day,state,attempted_at) VALUES(?,?,'claimed',?) ON CONFLICT(email,day) DO NOTHING RETURNING day",email,tip.day,now).first();
  if(!claim)return {sent:0,reason:"already-attempted"};
