@@ -9,3 +9,7 @@ Before publishing, verify all four question flows, Back/edit, saved answers afte
 ## Guided interaction refinement
 
 The demo uses a three-stage guide (Choose a topic, Find your answer, Your launch plan), a blush current-step surface and sage progress fill. The plan displays the actual recommendations in expandable sections. Visitors can change selected answers and ownership/readiness directly in the plan; changes are saved to the same local sample state and immediately regenerate recommendations and printable report. Print expands every saved section while omitting interactive controls. No actual practice assessment, professional approval or email delivery is implemented.
+
+## Founder correction: emotion first, technology as an example
+
+The technology visual is an addition, not the homepage's central story. Preserve the original hero and restore “Nobody taught you this part.” with the four relatable opening questions. The sequence is dream → recognition → interactive demo and tangible sample plan → launch journey → technology chaos-to-clarity example → closing invitation. Technology sits below the launch journey. Do not replace the broader emotional positioning with a software-stack pitch. The guided demo and report code remain unchanged.

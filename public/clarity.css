@@ -169,3 +169,17 @@
 .checklist-row button{flex-shrink:0}
 @media(max-width:620px){.guided-stages{gap:6px;margin-bottom:20px}.guided-stage{flex-direction:column;align-items:flex-start;padding:9px 7px;gap:5px;font-size:12px}.stage-number{width:24px;height:24px;font-size:12px}.question-progress>div:first-child{font-size:13px}.plan-play{padding:13px}.play-options{display:grid;grid-template-columns:1fr}.checklist-row{align-items:flex-start;flex-wrap:wrap}.plan-finish{padding:14px}}
 @media print{#demo .guided-stages,#demo .plan-finish,#demo .plan-reveal,#demo .plan-play{display:none!important}#demo .plan-body[hidden]{display:block!important}#demo .plan-body{padding-top:0}}
+
+/* Preserve the emotional opening; technology is a supporting example later. */
+.emotion-story{background:#3B241B;color:#FBF6EE}
+.emotion-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(30px,6vw,90px)}
+.emotion-copy .eyebrow{color:#E2C3B5}
+.emotion-copy .h2{color:#FBF6EE;font-family:var(--serif);font-weight:600;max-width:13em;margin:0 0 20px}
+.emotion-copy .lead{color:#F0DFCE;font-size:clamp(18px,1.65vw,20px);line-height:1.65;margin:0}
+.emotion-reassurance{color:#F9E1B2;font-size:18px;font-weight:600;margin:22px 0 0}
+.emotion-questions{border-left:1px solid #9A7765;padding-left:clamp(24px,4vw,52px);min-width:0}
+.emotion-questions p{color:#FBF6EE;font-family:var(--sans);font-size:clamp(17px,1.7vw,21px);font-weight:500;line-height:1.55;margin:0;padding:15px 0;border-bottom:1px solid #795C4C}
+.emotion-questions p:first-child{padding-top:0}
+.emotion-questions p:last-child{border-bottom:0;padding-bottom:0}
+#technology.clarity-story{background:#F6EAE5}
+@media(max-width:740px){.emotion-layout{grid-template-columns:1fr;gap:24px}.emotion-questions{border-left:0;border-top:1px solid #9A7765;padding:20px 0 0}.emotion-copy .h2{max-width:none}}
