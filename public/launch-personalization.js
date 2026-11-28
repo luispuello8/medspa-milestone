@@ -40,20 +40,28 @@ function build(a){
 }
 function rows(a,p,w={}){
  const out=[],saved=w.costs||{},purchases=w.purchases||{};
- function add(id,title,group,unit="amount"){const x=saved[id]||{},amount=x.amount,qty=unit==="pack"?x.quantity:1;const known=amount!=null&&amount!==""&&Number.isFinite(Number(amount))&&Number(amount)>=0&&qty!=null&&qty!==""&&Number.isFinite(Number(qty))&&Number(qty)>=0;out.push({id,title,group,unit,amount:amount??"",quantity:qty??"",status:x.status||"estimate",known,total:known?Math.round(Number(amount)*Number(qty)*100)/100:null});}
+ function add(id,title,group,unit="amount"){
+ const x=saved[id]||{},amount=x.amount,qty=unit==="pack"?x.quantity:1;
+ const cadence=group==="monthly"&&unit!=="pack"&&["monthly","quarterly","annual"].includes(x.cadence)?x.cadence:"monthly";
+ const factor=group==="monthly"?(cadence==="annual"?1/12:cadence==="quarterly"?1/3:1):1;
+ const known=amount!=null&&amount!==""&&Number.isFinite(Number(amount))&&Number(amount)>=0&&qty!=null&&qty!==""&&Number.isFinite(Number(qty))&&Number(qty)>=0;
+ const bill=known?Math.round(Number(amount)*Number(qty)*100)/100:null;
+ out.push({id,title,group,unit,amount:amount??"",quantity:qty??"",status:x.status||"estimate",cadence,due:typeof x.due==="string"?x.due:"",known,bill,total:known?Math.round(bill*factor*100)/100:null});
+ }
  add("deposit","Deposit and initial space costs","startup");add("professional","Business and professional setup fees","startup");
- add("rent","Rent and shared charges","monthly");add("utilities","Electricity and utilities not included in rent","monthly");add("software","Software and communication subscriptions","monthly");add("insurance","Insurance monthly equivalent","monthly");add("cleaning","Cleaning, laundry and waste","monthly");
+ add("rent","Rent and shared charges","monthly");add("utilities","Electricity and utilities not included in rent","monthly");add("software","Software and communication subscriptions","monthly");add("insurance","Insurance","monthly");add("cleaning","Cleaning, laundry and waste","monthly");
  if(a.team==="team"||a.team==="shared")add("staff","Staff or shared operating commitments","monthly");
  if(has(a,"skin"))add("skin-stock","Skincare replenishment estimate","monthly");
- if(has(a,"micro")){if(a.microDevice!=="owned")add("micro-device","Microneedling device — upfront quote","startup");add("micro-packs","Compatible supply packs — monthly purchase estimate","monthly","pack");add("micro-service","Device maintenance monthly equivalent","monthly");}
+ if(has(a,"micro")){if(a.microDevice!=="owned")add("micro-device","Microneedling device — upfront quote","startup");add("micro-packs","Compatible supply packs — monthly purchase estimate","monthly","pack");add("micro-service","Device maintenance","monthly");}
  if(has(a,"devices")){add("energy-device","Energy device upfront cost","startup");add("energy-supply","Energy device consumables and maintenance","monthly");}
  if(has(a,"inject"))add("inject-stock","Authorized supplier replenishment budget","monthly");
  if(has(a,"body"))add("body-supply","Body-treatment operating costs","monthly");
  p.items.filter(i=>!i.reviewOnly).forEach(i=>{const x=purchases[i.id]||{status:i.initial,cost:""};if(x.status==="owned"||x.status==="skip")return;const known=x.cost!==""&&x.cost!=null&&Number.isFinite(Number(x.cost))&&Number(x.cost)>=0&&["ordered","received"].includes(x.status);out.push({id:"purchase-"+i.id,title:i.title,group:"startup",unit:"purchase",known,total:known?Number(x.cost):null,status:"recorded"});});
  return out;
 }
+function commitments(r){return r.filter(x=>x.due&&x.unit!=="purchase").sort((a,b)=>a.due.localeCompare(b.due));}
 function summary(r){return Object.fromEntries(["startup","monthly"].map(g=>{const xs=r.filter(x=>x.group===g);return [g,{known:Math.round(xs.reduce((n,x)=>n+(x.known?x.total:0),0)*100)/100,unknown:xs.filter(x=>!x.known).length,knownCount:xs.filter(x=>x.known).length}];}));}
 function reconcile(before,after,w){const changed=k=>JSON.stringify(before[k])!==JSON.stringify(after[k]);let ids=[];if(["services","microDevice","region","role"].some(changed))ids.push("scope","room","suppliers","micro-quote","energy-quote","inject-quote","body-review","documents","opening","costs","space","tech");if(changed("location"))ids.push("space","rent","room","opening","costs");if(changed("owned"))ids.push("room","costs");if(["digital","platform","email"].some(changed))ids.push("tech","opening","costs");if(["team","foundation"].some(changed))ids.push("entity","staff-review","scope","opening","costs");if(changed("budget")||changed("stage"))ids.push("costs","opening");if(changed("suppliers"))ids.push("suppliers","micro-quote","energy-quote","inject-quote","opening");ids.forEach(id=>{if(w.tasks[id]?.done){w.tasks[id].done=false;w.tasks[id].needsReview=true;}});if(ids.includes("documents"))Object.values(w.docs||{}).forEach(d=>d.status="gathering");}
-function report(a,p,w){const r=rows(a,p,w),s=summary(r);return B.report(legacy(a),p).concat([{title:"Opening and operating cost snapshot",lines:["Known opening amounts: $"+s.startup.known.toFixed(2)+"; "+s.startup.unknown+" missing amounts.","Known monthly equivalents: $"+s.monthly.known.toFixed(2)+"; "+s.monthly.unknown+" missing amounts.","Partial planning amounts; not a cash forecast. Avoid counting the same expense twice.",...r.map(x=>x.title+": "+(x.known?"$"+x.total.toFixed(2)+" ("+x.status+")":"Quote needed")+" — "+x.group)]}]);}
-root.MMModel={...B,Q,questions,label,valid,ready,build,costRows:rows,costSummary:summary,reconcile,report,focusNote:(a,p,w)=>B.focusNote(legacy(a),p,w)};
+function report(a,p,w){const r=rows(a,p,w),s=summary(r);return B.report(legacy(a),p).concat([{title:"Opening and operating cost snapshot",lines:["Known opening amounts: $"+s.startup.known.toFixed(2)+"; "+s.startup.unknown+" missing amounts.","Known monthly equivalents: $"+s.monthly.known.toFixed(2)+"; "+s.monthly.unknown+" missing amounts.","Partial planning amounts; not a cash forecast. Avoid counting the same expense twice.",...r.map(x=>x.title+": "+(x.known?"$"+x.total.toFixed(2)+" ("+x.status+")":"Quote needed")+" — "+x.group+(x.group==="monthly"&&x.unit!=="pack"&&x.known&&x.bill!=null?" | bill $"+x.bill.toFixed(2)+" "+x.cadence:"")+(x.due?" | next due "+x.due:""))]}]);}
+root.MMModel={...B,Q,questions,label,valid,ready,build,costRows:rows,costSummary:summary,commitments:commitments,reconcile,report,focusNote:(a,p,w)=>B.focusNote(legacy(a),p,w)};
 })(typeof window==="object"?window:this);
