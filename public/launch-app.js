@@ -146,5 +146,22 @@ root.addEventListener('submit',function(ev){var f=ev.target.closest('form[data-f
  else return;
  save();notice='Saved in your launch workspace.';render(false);
 });
+/* Explicit cloud-save bridge. Never send notes, vendor names, inbox or clinical information. */
+window.MMPlanBridge={
+ snapshot:function(){
+  if(state.phase!=='workspace'||!M.ready(state.answers))return null;
+  var safe={tasks:{},purchases:{},costs:{}};
+  Object.keys(state.work.tasks||{}).filter(function(k){return plan.tasks.some(function(t){return t.id===k;});}).forEach(function(k){var x=state.work.tasks[k];safe.tasks[k]={done:!!x.done,due:x.due||'',needsReview:!!x.needsReview};});
+  Object.keys(state.work.purchases||{}).filter(function(k){return M.Q.find(function(q){return q.id==='owned';}).options.some(function(o){return o[0]===k;});}).forEach(function(k){var x=state.work.purchases[k];safe.purchases[k]={status:x.status,cost:x.cost,date:x.date};});
+  M.costRows(state.answers,plan,state.work).filter(function(r){return r.unit!=='purchase'&&state.work.costs[r.id];}).forEach(function(r){var x=state.work.costs[r.id];safe.costs[r.id]={amount:x.amount,quantity:x.quantity,status:x.status,cadence:x.cadence,due:x.due};});
+  var x=state.work.softwareComparison;if(x)safe.softwareComparison={current:x.current,alternative:x.alternative,verified:x.verified===true};
+  return {answers:JSON.parse(JSON.stringify(state.answers)),work:safe};
+ },
+ restore:function(snapshot){
+  if(!snapshot||!M.ready(snapshot.answers)||!snapshot.work)return false;
+  var next=empty();next.answers=JSON.parse(JSON.stringify(snapshot.answers));next.work=Object.assign(next.work,JSON.parse(JSON.stringify(snapshot.work)));next.phase='workspace';state=next;scenarioChoice=null;save();go('results');return true;
+ },
+ clear:function(){state=empty();plan=null;scenarioChoice=null;lastAssessmentProgress=null;save();go('today');}
+};
 render(false);
 })();
