@@ -8,11 +8,11 @@ Medspa Milestone helps prospective independent medspa owners work through the de
 
 This repository currently contains a static marketing website and an interactive sample practice, Willow Aesthetics. The four demo journeys cover location, treatment-room purchasing, supplier preparation, and technology. They save sample decisions in the visitor's browser under `mm-demo-plan-v1`.
 
-The free assessment is marked as opening soon. The displayed $99 offer describes an earlier proposal for one year of the launch companion; the founder has since reopened pricing. This repository does not implement checkout or the paid product. Preserve the distinction between displayed copy, current product decisions, and implemented functionality when making changes.
+The free assessment is marked as opening soon. The earlier $99 offer was reopened by the founder; the homepage now says pricing to be announced. This repository does not implement checkout or the paid product. Preserve the distinction between displayed copy, current product decisions, and implemented functionality when making changes.
 
 ## Design decisions
 
-- Preserve the warm ivory, champagne, blush, espresso and sage palette and the staircase logo.
+- Preserve the warm ivory, champagne, blush, espresso and sage palette. The approved homepage refinement adds a small gold trophy above the staircase; use the same mark throughout the site.
 - Keep the elegant Bodoni wordmark. Use sturdier Playfair Display headings on the marketing page and Inter for working screens, questions, recommendations and controls.
 - Prioritize readable instructions and one clear next action. Questions, selected answers, recommendations and next steps should be visibly distinct.
 - Support phone, tablet and laptop layouts. Keep essential form controls at least 16px, body copy at 17–18px, and supporting text readable.
@@ -22,6 +22,8 @@ The free assessment is marked as opening soon. The displayed $99 offer describes
 
 - `public/index.html`: homepage and demo shell.
 - `public/styles.css`: shared page and demo styling.
+- `public/landing-v2.css`: homepage refinement, responsive photo cards and stronger contrast.
+- `public/images/`: photographic crops from the founder-approved generated homepage reference; illustrative artwork, not photos of a real customer practice.
 - `public/demo.js`: demo questions, recommendations, local state and calculations.
 - `public/favicon.svg` and `public/404.html`: existing icon and fallback page.
 - `wrangler.jsonc`: existing Cloudflare Worker, static assets and custom domains.
