@@ -12,13 +12,15 @@ The free assessment is marked as opening soon. The earlier $99 offer was reopene
 
 ## Design decisions
 
-- Preserve the warm ivory, champagne, blush, espresso and sage palette. The approved homepage refinement adds a small gold trophy above the staircase; use the same mark throughout the site.
+- Preserve the warm ivory, champagne, blush, espresso and sage palette. The latest brand direction replaces the literal trophy with recognizable ascending hand-drawn stairs and a restrained gold star/orb; use the current mark consistently. See the latest founder alignment in PRODUCT-BRIEF.md. The landing page has been accepted for now; prioritize the personalized product experience.
 - Keep the elegant Bodoni wordmark. Use sturdier Playfair Display headings on the marketing page and Inter for working screens, questions, recommendations and controls.
 - Prioritize readable instructions and one clear next action. Questions, selected answers, recommendations and next steps should be visibly distinct.
 - Support phone, tablet and laptop layouts. Keep essential form controls at least 16px, body copy at 17–18px, and supporting text readable.
 - Keep the demo's existing decision rules and data attributes intact during presentation changes.
 
 ## Files and checks
+
+The current landing page also includes `public/hero-milestone.css`, `public/milestone-motion.css`, `public/milestone-motion.js` and the illustrative `public/images/hero-launch-plan.webp`. Preserve the free sample CTA until the actual personalized journey is working. The repository source does not by itself establish what is published.
 
 - `public/index.html`: homepage and demo shell.
 - `public/styles.css`: shared page and demo styling.
