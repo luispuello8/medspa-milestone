@@ -26,3 +26,6 @@ Validation: JavaScript syntax and simulated interaction checks passed for all fo
 Founder correction: caring for others does not explain confidence in opening a business. The page now follows desired practice → unresolved business decisions → useful first step → interactive plan → a focused technology example → invitation to try. Avoid vague confidence claims and repeated dream slogans. Demonstrate present sample functionality while labeling the personalized companion as in development. The $200 one-time direction is recorded in the brief; paid scope remains to be defined before advertising the offer.
 
 Preserve the founder-approved emotional connector: “Nobody taught you this part.” It bridges the desired practice and the unfamiliar business decisions; improve the surrounding message without replacing this line.
+
+
+Milestone overview: following founder feedback, show the seven planned milestones with consistent decorative gold SVG icons and concise labels, in three desktop columns, two tablet columns and one phone column. Explicitly distinguish the planned companion from the four available sample journeys.

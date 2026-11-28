@@ -222,3 +222,15 @@
 #demo .question-actions .btn-primary{flex:1}
 }}
 @media(prefers-reduced-motion:reduce){#demo .question-track>span,#demo .finish-track>span{transition:none}}
+
+/* Icon-led overview of the planned opening journey. */
+.journey-overview{max-width:40em;margin:-12px auto 28px;color:#F4E5D4;font-size:17px}
+.milestone-path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 28px;list-style:none;padding:0;margin:0 auto;max-width:1000px;text-align:left}
+.milestone-path li{display:flex;align-items:flex-start;gap:14px;border-top:1px solid #8C7264;padding-top:18px;min-width:0}
+.milestone-icon{display:grid;place-items:center;flex:none;width:48px;height:48px;border:1px solid #A98D64;border-radius:14px;background:#FFFFFF08;color:#F0CD89}
+.milestone-icon svg{width:28px;height:28px}
+.milestone-number{color:#F0CD89;font:600 13px var(--sans)}
+.milestone-path h3{font:600 19px/1.35 var(--sans);margin:4px 0 7px;color:#FFF5E9}
+.milestone-path p{font-size:16px;line-height:1.55;color:#F4E5D4;margin:0}
+@media(max-width:900px){.milestone-path{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.milestone-path{grid-template-columns:1fr;gap:18px}.journey-overview{margin-top:0}.milestone-icon{width:46px;height:46px}}
