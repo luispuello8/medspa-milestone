@@ -49,3 +49,8 @@ Review and commit the intended source changes before publishing. After a success
 ## Product boundaries
 
 The site supplies planning guidance and illustrative demonstrations. It does not collect patient records or certify legal, clinical, tax or regulatory compliance. Supplier requirements and practice-specific requirements need verification through the appropriate vendor or professional. The launch purchasing journey is a preparation checklist, not patient-linked inventory management.
+
+
+## Launch assessment preview (separate from sample demo)
+
+The new branch adds `public/assessment.html`, `public/launch-model.js`, `public/launch-pdf.js`, `public/launch-app.js`, and `public/launch.css`. The homepage links to the free assessment; the existing sample demo remains accessible. Storage key `mm-launch-preview-v1` is separate from the sample demo key. The PDF is generated client-side. No email, authentication, paid access or external integrations are implemented. See [docs/assessment-to-workspace.md](docs/assessment-to-workspace.md) for checks and scope. Before publishing, verify assessment flow, recommendation variants and dependencies, downloadable PDF in a real browser, mobile layout, keyboard navigation, storage and the existing sample demo.
