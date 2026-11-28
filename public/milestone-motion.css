@@ -1,0 +1,22 @@
+/* Landing only. Native scroll, no layout shifts or delayed CTA. */
+.hero.hero--milestone .milestone-eyebrow {
+  color: #914524; font-family: var(--serif, Georgia, serif);
+  font-size: clamp(18px, 1.6vw, 23px); font-style: italic;
+  line-height: 1.4; margin: 0 0 16px;
+}
+.hero.hero--milestone .milestone-art-stage { position: relative; width:100%; align-self:center; }
+.milestone-light { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+.milestone-sheen { stroke:#fff3d2; stroke-width:3; stroke-linecap:round; stroke-dasharray:12 100; stroke-dashoffset:12; opacity:0; filter:drop-shadow(0 0 3px #ffdfa5); }
+.hero.hero--milestone .btn-primary { transition:background-color 200ms ease, box-shadow 200ms ease; }
+.hero.hero--milestone .btn-primary:hover { box-shadow:0 4px 15px rgba(117,56,30,.12); }
+@media(max-width:900px){ .hero.hero--milestone .milestone-art-stage { max-width:760px; } }
+@media (prefers-reduced-motion:no-preference) {
+  .milestone-art-stage { animation:milestone-arrive 800ms cubic-bezier(.22,1,.36,1) both; }
+  .milestone-sheen { animation:milestone-travel 1900ms 800ms cubic-bezier(.35,.1,.25,1) both; }
+  .mm-reveal-pending { opacity:0; transform:translateY(16px); }
+  .mm-reveal-visible { opacity:1; transform:translateY(0); transition:opacity 720ms cubic-bezier(.22,1,.36,1),transform 720ms cubic-bezier(.22,1,.36,1); transition-delay:var(--mm-delay,0ms); }
+  .mm-reveal-visible:focus-within { transition-delay:0ms; }
+  @keyframes milestone-arrive { from{opacity:.65;transform:translateY(9px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes milestone-travel { 0%{stroke-dashoffset:12;opacity:0} 12%{opacity:.85} 78%{opacity:.85} 100%{stroke-dashoffset:-100;opacity:0} }
+}
+@media (prefers-reduced-motion:reduce) { .mm-reveal-pending,.mm-reveal-visible { opacity:1;transform:none;transition:none; } .milestone-art-stage,.milestone-sheen { animation:none; } }
