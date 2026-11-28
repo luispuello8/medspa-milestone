@@ -1,0 +1,99 @@
+/* Scoped replacement for the approved Medspa Milestone hero. */
+.hero.hero--milestone {
+  background: linear-gradient(110deg, #fbf3e9 0%, #f8eee3 52%, #f5e6d7 100%);
+  padding: 0;
+  overflow: hidden;
+}
+.hero.hero--milestone .wrap {
+  width: min(1460px, calc(100% - 80px));
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  gap: 0;
+  align-items: center;
+}
+.hero.hero--milestone .wrap > .milestone-hero-copy {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  min-width: 0;
+  padding: clamp(44px, 6vw, 96px) 0;
+}
+.hero.hero--milestone .display {
+  font-family: var(--serif, Georgia, serif);
+  font-size: clamp(42px, 4.45vw, 74px);
+  line-height: 1.05;
+  letter-spacing: -.04em;
+  max-width: 11em;
+  color: #3b241b;
+  margin-bottom: 25px;
+}
+.hero.hero--milestone .lead {
+  color: #594235;
+  font-size: clamp(18px, 1.55vw, 23px);
+  line-height: 1.5;
+  max-width: 29em;
+  margin: 0 0 30px;
+}
+.hero.hero--milestone .btn-row { margin: 0; }
+.hero.hero--milestone .btn-primary {
+  background: #914524;
+  color: #fff;
+  min-height: 48px;
+  padding: 15px 21px;
+  font-size: 16px;
+  border-radius: 10px;
+  text-align: center;
+  white-space: normal;
+}
+.hero.hero--milestone .btn-primary:hover { background: #75381e; }
+.hero.hero--milestone .btn-primary:focus-visible { outline: 3px solid #3b241b; outline-offset: 4px; }
+.hero.hero--milestone .micro { margin: 14px 0 0; font-size: 14px; color: #594235; line-height: 1.5; }
+.hero.hero--milestone .hero-art {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  margin: 0 -40px 0 -12px;
+  align-self: stretch;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+.hero.hero--milestone .hero-art img {
+  display: block;
+  position: static;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  border-radius: 0;
+}
+.hero.hero--milestone .hero-art figcaption {
+  margin: 0;
+  padding: 4px 40px 12px 12px;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: right;
+  color: #6b5245;
+}
+@media (max-width: 1100px) {
+  .hero.hero--milestone .wrap { width: calc(100% - 48px); }
+  .hero.hero--milestone .hero-art { margin-right: -24px; }
+}
+@media (max-width: 900px) {
+  .hero.hero--milestone .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .hero.hero--milestone .wrap > .milestone-hero-copy { padding: 42px 0 16px; }
+  .hero.hero--milestone .display { max-width: 13em; font-size: clamp(38px, 6.5vw, 60px); }
+  .hero.hero--milestone .hero-art { margin: 0 -24px; }
+  .hero.hero--milestone .hero-art img { max-width: 760px; align-self: center; }
+  .hero.hero--milestone .hero-art figcaption { padding-right: 24px; }
+}
+@media (max-width: 620px) {
+  .hero.hero--milestone .wrap { width: calc(100% - 32px); }
+  .hero.hero--milestone .wrap > .milestone-hero-copy { padding: 32px 0 12px; }
+  .hero.hero--milestone .display { font-size: clamp(36px, 9.7vw, 48px); margin-bottom: 18px; }
+  .hero.hero--milestone .lead { font-size: 18px; margin-bottom: 22px; }
+  .hero.hero--milestone .btn-row { align-items: stretch; }
+  .hero.hero--milestone .btn-primary { width: 100%; box-sizing: border-box; }
+  .hero.hero--milestone .hero-art { margin: 0 -16px; }
+  .hero.hero--milestone .hero-art figcaption { padding-right: 16px; }
+}
