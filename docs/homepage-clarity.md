@@ -20,3 +20,9 @@ The technology visual is an addition, not the homepage's central story. Preserve
 Follow-up to PR #5: preserve the emotional homepage and wider photographic hub; center question, recommendation and plan views within 760px. Compact the stages and cards without reducing working copy below 17px. Put one save/open-plan action in the recommendation card, before optional details. Start recommendation details, cost comparison and next-step lists collapsed; keep their controls and plan editing intact. Screen-only layout overrides preserve the full-width printable report and expanded hidden plan sections.
 
 Validation: JavaScript syntax and simulated interaction checks passed for all four journeys, rent totals, ownership/readiness, save/edit, persistence, reset and print invocation. Browser preview connection failed; responsive visual review and actual PDF rendering remain outstanding. No deployment.
+
+## Messaging pass
+
+Founder correction: caring for others does not explain confidence in opening a business. The page now follows desired practice → unresolved business decisions → useful first step → interactive plan → a focused technology example → invitation to try. Avoid vague confidence claims and repeated dream slogans. Demonstrate present sample functionality while labeling the personalized companion as in development. The $200 one-time direction is recorded in the brief; paid scope remains to be defined before advertising the offer.
+
+Preserve the founder-approved emotional connector: “Nobody taught you this part.” It bridges the desired practice and the unfamiliar business decisions; improve the surrounding message without replacing this line.

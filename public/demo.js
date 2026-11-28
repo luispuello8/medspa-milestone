@@ -191,7 +191,7 @@
   }
 
   function renderHub() {
-    return journeyGuide(0)+'<h3 class="h2">What would you like help with?</h3><p class="guide-intro">Choose a topic. We’ll ask a few questions, explain your options, and build a sample plan you can explore.</p>'
+    return journeyGuide(0)+'<h3 class="h2">What’s holding you back?</h3><p class="guide-intro">Pick one decision to try with Willow, our sample practice. Get a recommendation, see why it fits, and try the next steps in the plan.</p>'
       + '<div class="scenarios">' + SCENARIOS.map(function (s) {
         return '<button type="button" class="scenario" data-go="' + s.id + '"><img class="scenario-photo" src="/images/' + s.id + '.jpg" alt="" width="230" height="116" loading="lazy"><span class="scenario-copy"><strong>' + esc(s.title) + '</strong><span class="scenario-summary">' + esc(s.sub) + '</span>'
           + (state.plan[s.id] ? '<span class="saved">Saved to your plan</span>' : '') + '<span class="scenario-arrow" aria-hidden="true">→</span></span></button>';

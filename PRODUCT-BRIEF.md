@@ -176,7 +176,7 @@ The discovery interview also included bookkeeping, payroll, social posting, pati
 
 **Brand:** Medspa Milestone.
 
-**Homepage promise:** “Open your own medspa with confidence.”
+**Homepage direction:** Connect the desired practice to the uncertainty of getting started: “You can picture your own practice. Let’s figure out how to get you there.” Demonstrate the value through a useful next step and an interactive plan.
 
 **Supporting brand line:** “Your dream. Your practice. One milestone at a time.”
 
