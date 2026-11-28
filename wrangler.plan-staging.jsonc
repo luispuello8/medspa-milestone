@@ -1,0 +1,22 @@
+{
+  // Medspa Milestone STAGING. Separate Worker and database; production (wrangler.jsonc) is untouched.
+  // Deploy: wrangler deploy -c wrangler.plan-staging.jsonc
+  // Secrets (set with `wrangler secret put NAME -c wrangler.plan-staging.jsonc`, never committed):
+  //   RATE_PEPPER, TURNSTILE_SECRET, RESEND_API_KEY, STRIPE_TEST_SECRET, STRIPE_TEST_WEBHOOK_SECRET
+  "name": "medspa-milestone-plan-staging",
+  "main": "./server/plan-worker.mjs",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/assessment.html", "/assessment"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "medspa-milestone-plan-staging", "database_id": "bc72d440-d784-400f-ac49-82b5d00b2b22", "migrations_dir": "server/migrations" }
+  ],
+  "vars": {
+    "PLAN_ORIGIN": "https://medspa-milestone-plan-staging.luispuello8.workers.dev",
+    "PLAN_FROM_EMAIL": "",
+    "TURNSTILE_SITE_KEY": "",
+    "PLAN_EXECUTION_GATE": "off",
+    "STRIPE_CHECKOUT_MODE": "off",
+    "PLAN_FOLLOWUP_MODE": "off"
+  }
+}
