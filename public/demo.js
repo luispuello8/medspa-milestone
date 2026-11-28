@@ -187,10 +187,10 @@
   }
 
   function renderHub() {
-    return '<p class="eyebrow">Willow Aesthetics</p><h3 class="h2" style="font-size:clamp(28px,3.4vw,40px)">What’s on your mind?</h3>'
+    return '<p class="eyebrow">Willow Aesthetics</p><h3 class="h2">What’s on your mind?</h3>'
       + '<p class="muted" style="margin:0">Choose something you’ve been trying to figure out. We’ll walk you through it in about a minute.</p>'
       + '<div class="scenarios">' + SCENARIOS.map(function (s) {
-        return '<button type="button" class="scenario" data-go="' + s.id + '"><strong>' + esc(s.title) + '</strong><span>' + esc(s.sub) + '</span>'
+        return '<button type="button" class="scenario" data-go="' + s.id + '"><span class="scenario-category">' + esc(s.nav) + '</span><strong>' + esc(s.title) + '</strong><span>' + esc(s.sub) + '</span>'
           + (state.plan[s.id] ? '<span class="saved">✓ Saved to your sample plan</span>' : '') + '</button>';
       }).join('') + '</div>';
   }
@@ -214,18 +214,18 @@
 
   function renderScenario(s) {
     var a = answersFor(s);
-    var html = '<button type="button" class="back" data-go="hub">← All questions</button>'
-      + '<p class="eyebrow">' + esc(s.proof) + '</p><h3 class="h2" style="font-size:clamp(28px,3.4vw,40px)">' + esc(s.title) + '</h3>'
+    var html = '<button type="button" class="back" data-go="hub">All questions</button>'
+      + '<p class="eyebrow">' + esc(s.proof) + '</p><h3 class="h2">' + esc(s.title) + '</h3>'
       + '<p class="muted">' + esc(s.intro) + '</p>';
     s.questions.forEach(function (q) {
-      html += '<p class="q" id="q-' + s.id + '-' + q.id + '">' + esc(q.q) + '</p><div class="choices" role="group" aria-labelledby="q-' + s.id + '-' + q.id + '">'
+      html += '<section class="question-block"><p class="q" id="q-' + s.id + '-' + q.id + '">' + esc(q.q) + '</p><div class="choices" role="group" aria-labelledby="q-' + s.id + '-' + q.id + '">'
         + q.options.map(function (o) {
           return '<button type="button" class="choice" data-s="' + s.id + '" data-q="' + q.id + '" data-v="' + o.v + '" aria-pressed="' + (a[q.id] === o.v) + '">'
             + esc(o.label) + (o.sub ? '<small>' + esc(o.sub) + '</small>' : '') + '</button>';
-        }).join('') + '</div>';
+        }).join('') + '</div></section>';
     });
     var done = s.questions.every(function (q) { return a[q.id]; });
-    if (!done) return html + '<p class="small muted">Answer each question to see your recommendation. You can change an answer at any time.</p>';
+    if (!done) return html + '<p class="answer-hint muted">Answer each question to see your recommendation. You can change an answer at any time.</p>';
     var r = s.decide(a);
     html += '<div class="result"><div class="rec"><h5>Our recommendation</h5><h4>' + esc(r.headline) + '</h4><h5>Why</h5><ul>' + r.why.map(li).join('') + '</ul>';
 
@@ -264,7 +264,7 @@
 
   function renderPlan() {
     var ids = Object.keys(state.plan);
-    var html = '<p class="eyebrow">Willow Aesthetics</p><h3 class="h2" style="font-size:clamp(28px,3.4vw,40px)">My sample plan</h3>';
+    var html = '<p class="eyebrow">Willow Aesthetics</p><h3 class="h2">My sample plan</h3>';
     if (!ids.length) return html + '<p class="muted">Nothing saved yet. Choose a question and add your decision to see it here.</p><button type="button" class="btn btn-ghost btn-small" data-go="hub">Start exploring</button>';
     SCENARIOS.forEach(function (s) {
       var p = state.plan[s.id];
