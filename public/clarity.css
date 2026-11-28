@@ -96,3 +96,37 @@
 @media(max-width:1000px){.clarity-visual{grid-template-columns:1fr 50px 1fr;gap:12px}.tool-chaos,.clear-plan{padding:18px}#demo .demo-hub .scenarios{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:740px){.clarity-visual{grid-template-columns:1fr;max-width:520px;gap:12px}.clarity-arrow{flex-direction:row}.clarity-arrow>span{transform:rotate(90deg)}.journey-three{grid-template-columns:1fr;gap:20px}.clarity-intro{margin-bottom:24px}#demo .demo-toolbar{padding:12px 16px}.demo-toolbar-actions{gap:8px 12px}.plan-output{padding:18px}}
 @media(max-width:460px){#demo .demo-hub .scenarios{grid-template-columns:1fr}.tool-tile{padding:10px 7px;gap:6px}.tool-mark{width:21px;height:21px}.tool-mark svg{width:19px;height:19px}.tool-tile strong{font-size:13px}.tool-tile div>span{font-size:12px}.clear-row{gap:8px;flex-wrap:wrap}.clear-status{margin-left:23px}.question-actions .btn{padding-inline:14px}.plan-actions .btn{width:100%}.outcome-summary{padding:18px}}
+
+/* A real takeaway: print the saved plan, not the marketing site. */
+.print-report-header{display:none}
+.report-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border:1px solid #C6B19D;border-radius:14px;padding:18px 22px;margin-top:18px}
+.report-cta strong,.report-cta span{display:block}
+.report-cta div>span{font-size:14px;color:var(--cocoa);line-height:1.5;margin-top:4px}
+.report-cta button{flex-shrink:0}
+.report-disclosure{font-size:14px;color:var(--cocoa);border-top:1px solid var(--line);padding-top:16px;margin:16px 0 0}
+@media(max-width:620px){.report-cta{align-items:stretch;flex-direction:column;padding:16px}.report-cta button{width:100%}}
+@media print{
+  @page{size:letter;margin:16mm}
+  html,body{background:#fff!important;color:#35251F!important;font-size:11pt!important;line-height:1.45!important;margin:0!important;padding:0!important}
+  body>.site-header,body>.site-footer,body>.skip,main>section:not(#demo),#demo .section-intro,#demo .demo-toolbar,#demo .disclaimer,#demo .report-cta,#demo .plan-actions,#demo .edit-answers{display:none!important}
+  #demo, #demo .wrap,#demo .demo-shell,#demo .demo-main{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;overflow:visible!important}
+  #demo .print-report-header{display:flex;align-items:center;gap:12pt;border-bottom:1.5pt solid #B98736;padding:0 0 10pt;margin:0 0 18pt}
+  #demo .print-report-header strong{display:block;font:600 22pt Georgia,serif;color:#3B241B}
+  #demo .print-report-header span{display:block;font:10pt Arial,sans-serif;color:#504038}
+  #demo .demo-main>p.eyebrow{font-size:10pt!important;letter-spacing:.03em;color:#504038!important;margin:0 0 5pt!important}
+  #demo .demo-main .h2{font:600 26pt Georgia,serif!important;margin:0 0 12pt!important}
+  #demo .plan-intro,#demo .report-disclosure{font-size:10pt!important;margin:0 0 12pt!important;color:#504038!important}
+  #demo .outcome-summary{border:1pt solid #BFA58F;border-left:3pt solid #4C603A;break-inside:avoid;padding:13pt!important;background:#F9F5EE!important}
+  #demo .outcome-summary h4{font-size:16pt!important}
+  #demo .outcome-summary p{font-size:11pt!important}
+  #demo .plan-deliverables{display:block;margin:16pt 0!important}
+  #demo .plan-output{border:0;border-top:1pt solid #BFA58F;border-radius:0;margin:0 0 13pt;padding:12pt 0!important;break-inside:auto}
+  #demo .plan-output h4{font-size:16pt!important;break-after:avoid}
+  #demo .plan-output h5{font-size:12pt!important;break-after:avoid}
+  #demo .plan-output li{font-size:11pt;break-inside:avoid}
+  #demo .plan-output-head .visual-label{font-size:10pt;break-after:avoid}
+  #demo .unlock-line{font-size:10pt;break-inside:avoid}
+  #demo p,#demo li{orphans:3;widows:3}
+  #demo .report-disclosure{border-top:1pt solid #BFA58F;padding-top:10pt}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

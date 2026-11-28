@@ -282,24 +282,26 @@
     var html='<p class="eyebrow">Willow Aesthetics · Example only</p><h3 class="h2">My launch plan</h3>';
     if(!entries.length) return html+'<p class="muted">Your plan starts with one decision. Choose a topic and save your recommendation.</p><button type="button" class="btn btn-primary" data-go="hub">Choose a topic</button>';
     var first=entries[0], missing=SCENARIOS.filter(function(s){return !state.plan[s.id];});
-    html+='<p class="plan-intro">You’ve built '+entries.length+' of '+SCENARIOS.length+' parts of this sample plan. Here are your decisions, the actions to take, and the details you can keep. Nothing is purchased or professionally confirmed.</p>'
+    html+='<div class="print-report-header"><img src="/favicon.svg" width="58" height="44" alt=""><div><strong>Medspa Milestone</strong><span>Your dream. Your practice. One milestone at a time.</span></div></div><p class="plan-intro">Your answers have become '+entries.length+' of '+SCENARIOS.length+' sections of a sample launch plan. Keep your recommendations, practical next actions and the details that support them.</p>'
       +'<div class="outcome-summary"><p class="eyebrow">Suggested next action · '+esc(first.s.nav)+'</p><h4>'+esc(first.r.steps[0])+'</h4><p>'+esc(unlocks(first.s.id))+'</p></div>';
-    html+='<div class="plan-deliverables">';
+    html+='<div class="report-cta"><div><strong>Your sample launch report</strong><span>Keep your decisions, preparation lists and next actions as a PDF.</span></div><button type="button" class="btn btn-primary" data-download-plan>Save as PDF <span aria-hidden="true">↓</span></button></div><div class="plan-deliverables">';
     entries.forEach(function(e){
       var lines=outputLines(e.s,e.a,e.r);
       html+='<article class="plan-output"><div class="plan-output-head"><span class="visual-label">'+esc(e.s.nav)+'</span><button type="button" class="edit-answers" data-go="'+e.s.id+'">Edit answers</button></div><h4>'+esc(deliverable(e.s.id))+'</h4><p class="plan-decision">'+esc(e.r.headline)+'</p><ul class="output-list">'+lines.map(li).join('')+'</ul><h5>Actions to take</h5><ol>'+e.r.steps.map(li).join('')+'</ol><p class="unlock-line"><strong>What this enables:</strong> '+esc(unlocks(e.s.id))+'</p></article>';
     });
-    html+='</div><div class="plan-actions"><button type="button" class="btn btn-primary" data-download-plan>Keep my sample plan <span aria-hidden="true">↓</span></button>'+(missing.length?'<button type="button" class="btn btn-ghost" data-go="'+missing[0].id+'">Explore '+esc(missing[0].nav.toLowerCase())+' next →</button>':'<button type="button" class="btn btn-ghost" data-go="hub">Review my decisions</button>')+'</div><p class="plan-intro">The full companion will build a plan around your own services, space and budget. Personalized assessment coming soon.</p>';
+    html+='</div><div class="plan-actions">'+(missing.length?'<button type="button" class="btn btn-ghost" data-go="'+missing[0].id+'">Explore '+esc(missing[0].nav.toLowerCase())+' next →</button>':'<button type="button" class="btn btn-ghost" data-go="hub">Review my decisions</button>')+'</div><p class="plan-intro">The full companion will build a plan around your own services, space and budget. Personalized assessment coming soon.</p><p class="report-disclosure">Illustrative sample only. This is not an assessment of your actual practice, a complete purchasing list, or professional approval. Nothing has been purchased, submitted or sent. Confirm applicable requirements with the relevant professionals and suppliers.</p>';
     return html;
   }
   function downloadPlan() {
-    var entries=getEntries();
-    var parts=['MEDSPA MILESTONE — WILLOW AESTHETICS SAMPLE PLAN','Illustrative planning only. Not a real practice assessment or professional approval.'];
-    if(entries.length) parts.push('Suggested next action: '+entries[0].r.steps[0]);
-    entries.forEach(function(e){parts.push(e.s.nav.toUpperCase()+' — '+deliverable(e.s.id), e.r.headline, outputLines(e.s,e.a,e.r).join('\n'), 'Actions:\n'+e.r.steps.map(function(x,i){return (i+1)+'. '+x;}).join('\n'), 'What this enables: '+unlocks(e.s.id));});
-    var url=URL.createObjectURL(new Blob([parts.join('\n\n')],{type:'text/plain;charset=utf-8'}));
-    var link=document.createElement('a');link.href=url;link.download='willow-aesthetics-sample-launch-plan.txt';document.body.appendChild(link);link.click();link.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);
+    if (!getEntries().length) return;
+    // Use the browser's native PDF destination. No third-party renderer, email,
+    // server-side storage or account is needed to keep this sample report.
+    document.title = 'Medspa Milestone - Willow Aesthetics sample launch plan';
+    window.print();
   }
+  window.addEventListener('afterprint', function () {
+    document.title = 'Medspa Milestone · Open your own medspa with confidence';
+  });
   function renderHero() {
     var count=savedCount(); var el=document.getElementById('heroCount'); el.textContent=count+' of '+SCENARIOS.length+' decisions saved';el.hidden=!count;
   }
