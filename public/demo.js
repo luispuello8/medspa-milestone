@@ -158,7 +158,7 @@
     }
   ];
 
-  var state = { view: 'hub', answers: {}, plan: load() };
+  var state = { view: 'hub', questionIndex: 0, activePlan: '', answers: {}, plan: load() };
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state.plan)); } catch (e) {} }
@@ -178,25 +178,28 @@
   var main = document.getElementById('demoMain');
 
   function renderNav() {
-    var items = [{ id: 'hub', label: 'Demo home' }].concat(SCENARIOS.map(function (s) { return { id: s.id, label: s.nav }; }), [{ id: 'plan', label: 'My sample plan' }]);
-    nav.innerHTML = items.map(function (it) {
-      var current = state.view === it.id;
-      var badge = it.id === 'plan' && savedCount() ? '<span class="count">' + savedCount() + '</span>' : (state.plan[it.id] ? '<span class="count" aria-label="saved">✓</span>' : '');
-      return '<button type="button" data-go="' + it.id + '" aria-current="' + current + '">' + esc(it.label) + badge + '</button>';
-    }).join('');
+    var isPlan = state.view === 'plan';
+    nav.innerHTML = '<button type="button" data-go="' + (isPlan ? 'hub' : 'plan') + '">' + (isPlan ? 'All topics' : 'My sample plan') + '</button>';
+  }
+
+  function journeyGuide(stage) {
+    var labels=['Choose a topic','Find your answer','Your launch plan'];
+    return '<div class="guided-stages" aria-label="Demo journey">'+labels.map(function(label,i){
+      var status=i<stage?'past':i===stage?'current':'future';
+      return '<div class="guided-stage '+status+'"'+(i===stage?' aria-current="step"':'')+'><span class="stage-number">'+(i+1)+'</span><span>'+esc(label)+'</span></div>';
+    }).join('')+'</div>';
   }
 
   function renderHub() {
-    return '<p class="eyebrow">Willow Aesthetics</p><h3 class="h2">What’s on your mind?</h3>'
-      + '<p class="muted" style="margin:0">Choose something you’ve been trying to figure out. We’ll walk you through it in about a minute.</p>'
+    return journeyGuide(0)+'<h3 class="h2">What would you like help with?</h3><p class="guide-intro">Choose a topic. We’ll ask a few questions, explain your options, and build a sample plan you can explore.</p>'
       + '<div class="scenarios">' + SCENARIOS.map(function (s) {
         return '<button type="button" class="scenario" data-go="' + s.id + '"><img class="scenario-photo" src="/images/' + s.id + '.jpg" alt="" width="230" height="116" loading="lazy"><span class="scenario-copy"><strong>' + esc(s.title) + '</strong><span class="scenario-summary">' + esc(s.sub) + '</span>'
-          + (state.plan[s.id] ? '<span class="saved">✓ Saved to your sample plan</span>' : '') + '<span class="scenario-arrow" aria-hidden="true">→</span></span></button>';
+          + (state.plan[s.id] ? '<span class="saved">Saved to your plan</span>' : '') + '<span class="scenario-arrow" aria-hidden="true">→</span></span></button>';
       }).join('') + '</div>';
   }
 
   function toggleBtn(sid, key, id, on, onLabel, offLabel) {
-    return '<button type="button" class="toggle" data-toggle="' + sid + ':' + key + ':' + id + '" aria-pressed="' + on + '">' + (on ? '✓ ' + onLabel : offLabel) + '</button>';
+    return '<button type="button" class="toggle" data-toggle="' + sid + ':' + key + ':' + id + '" aria-pressed="' + on + '">' + (on ? onLabel : offLabel) + '</button>';
   }
 
   function rentField(key, label) {
@@ -214,20 +217,29 @@
 
   function renderScenario(s) {
     var a = answersFor(s);
-    var html = '<button type="button" class="back" data-go="hub">All questions</button>'
-      + '<p class="eyebrow">' + esc(s.proof) + '</p><h3 class="h2">' + esc(s.title) + '</h3>'
-      + '<p class="muted">' + esc(s.intro) + '</p>';
-    s.questions.forEach(function (q) {
-      html += '<section class="question-block"><p class="q" id="q-' + s.id + '-' + q.id + '">' + esc(q.q) + '</p><div class="choices" role="group" aria-labelledby="q-' + s.id + '-' + q.id + '">'
+    var index = Math.max(0, Math.min(state.questionIndex, s.questions.length));
+    var done = s.questions.every(function (q) { return a[q.id]; });
+    if (index === s.questions.length && !done) {
+      index = s.questions.findIndex(function (q) { return !a[q.id]; });
+      state.questionIndex = index;
+    }
+    var html = journeyGuide(1)+'<button type="button" class="back" data-go="hub">← All topics</button>'
+      + '<h3 class="h2">' + esc(s.title) + '</h3>';
+    if (index < s.questions.length) {
+      var q = s.questions[index];
+      html += '<div class="question-progress"><div><span>Step ' + (index + 1) + ' of ' + s.questions.length + '</span><span>' + (index === s.questions.length-1 ? 'Almost there' : 'One decision at a time') + '</span></div><div class="question-track" role="progressbar" aria-label="Questions completed" aria-valuemin="0" aria-valuemax="' + s.questions.length + '" aria-valuenow="' + (index+(a[q.id]?1:0)) + '"><span style="width:' + ((index+(a[q.id]?1:0)) / s.questions.length * 100) + '%"></span></div></div>';
+      html += '<section class="question-block"><p class="q" tabindex="-1" id="q-' + s.id + '-' + q.id + '">' + esc(q.q) + '</p><div class="choices" role="group" aria-labelledby="q-' + s.id + '-' + q.id + '">'
         + q.options.map(function (o) {
           return '<button type="button" class="choice" data-s="' + s.id + '" data-q="' + q.id + '" data-v="' + o.v + '" aria-pressed="' + (a[q.id] === o.v) + '">'
             + esc(o.label) + (o.sub ? '<small>' + esc(o.sub) + '</small>' : '') + '</button>';
         }).join('') + '</div></section>';
-    });
-    var done = s.questions.every(function (q) { return a[q.id]; });
-    if (!done) return html + '<p class="answer-hint muted">Answer each question to see your recommendation. You can change an answer at any time.</p>';
+      html += '<div class="question-actions">' + (index > 0 ? '<button type="button" class="btn btn-ghost" data-question-back>Back</button>' : '<span></span>')
+        + '<button type="button" class="btn btn-primary" data-question-next' + (a[q.id] ? '' : ' disabled') + '>' + (index === s.questions.length - 1 ? 'See my recommendation' : 'Continue') + ' →</button></div>';
+      return html;
+    }
+    html += '<div class="question-progress"><div><span>All '+s.questions.length+' questions answered</span><span>Here’s your recommendation</span></div><div class="question-track" role="progressbar" aria-label="Questions completed" aria-valuemin="0" aria-valuemax="'+s.questions.length+'" aria-valuenow="'+s.questions.length+'"><span style="width:100%"></span></div></div><button type="button" class="edit-answers" data-question-edit>Edit my answers</button>';
     var r = s.decide(a);
-    html += '<div class="result"><div class="rec"><h5>Our recommendation</h5><h4>' + esc(r.headline) + '</h4><h5>Why</h5><ul>' + r.why.map(li).join('') + '</ul>';
+    html += '<div class="result"><div class="outcome-summary"><p class="eyebrow">Your recommendation</p><h4>' + esc(r.headline) + '</h4><p>' + esc(r.why[0]) + '</p><div class="next-action"><span>Your first action</span><strong>' + esc(r.steps[0]) + '</strong><small>' + esc(unlocks(s.id)) + '</small></div></div><details class="rec result-details"' + (r.need || r.prep ? ' open' : '') + '><summary>' + esc(deliverable(s.id)) + '</summary><h5>Why this fits</h5><ul>' + r.why.map(li).join('') + '</ul>';
 
     if (r.need) {
       if (a.chair === 'no') {
@@ -248,45 +260,83 @@
     }
     if (r.extraList) html += '<h5>' + esc(r.extraTitle) + '</h5><ul>' + r.extraList.map(li).join('') + '</ul>';
     if (r.extra) html += '<h5>' + esc(r.extraTitle) + '</h5><div class="draft">' + esc(r.extra) + '</div>';
-    html += '</div><div class="steps"><h5>Your next steps</h5><ol>' + r.steps.map(li).join('') + '</ol>'
-      + '<p style="margin:18px 0 0"><button type="button" class="btn btn-primary btn-small" data-save="' + s.id + '">' + (state.plan[s.id] ? 'Update my sample plan' : 'Add to my sample plan') + '</button></p></div></div>';
-    if (s.id === 'location') html += rentBlock(a);
+    html += '</details>' + (s.id === 'location' ? rentBlock(a) : '') + '<div class="steps"><h5>Your next steps</h5><ol>' + r.steps.map(li).join('') + '</ol>'
+      + '<p style="margin:18px 0 0"><button type="button" class="btn btn-primary btn-small" data-save="' + s.id + '">' + (state.plan[s.id] ? 'Update my plan →' : 'See my interactive plan →') + '</button></p></div></div>';
     if (state.justSaved === s.id) html += savedBanner();
     return html;
   }
 
-  function savedBanner() {
-    var left = SCENARIOS.length - savedCount();
-    return '<div class="saved-banner" role="status"><p><strong>Saved to Willow’s plan.</strong> '
-      + (left ? 'You’ve just made a decision with a clear reason and next steps. ' + left + ' more to explore.' : 'You’ve explored all four. Imagine this for your own practice, every step of the way.')
-      + '</p><button type="button" class="btn btn-primary btn-small" data-go="' + (left ? 'hub' : 'plan') + '">' + (left ? 'Explore another' : 'See my sample plan') + '</button></div>';
+  function deliverable(id) {
+    return { location:'Landlord questions and location review', purchasing:'Your treatment-room shopping list', suppliers:'Your supplier preparation checklist', technology:'Your technology choices and what can wait' }[id] || 'Details';
   }
-
+  function unlocks(id) {
+    return { location:'This helps you compare spaces before committing to rent or furnishing a room.', purchasing:'This helps you avoid duplicate purchases and estimate your remaining room costs.', suppliers:'This helps you approach suppliers with the right information; approval is up to the supplier.', technology:'This helps you avoid overlapping subscriptions and establish a workable digital foundation.' }[id] || '';
+  }
+  function outputLines(s,a,r) {
+    if(s.id === 'location') {
+      var t=rentTotals(a);
+      return ['Space A: '+money(t.A)+'/month. Space B: '+money(t.B)+'/month.', rentSentence(a), 'Landlord inquiry: '+r.extra];
+    }
+    if(s.id === 'purchasing') return ['To consider buying: '+(a.chair==='no'?'Treatment chair; ':'')+(r.need.map(function(i){return i.label;}).join('; ')||'No additional listed items'), 'Already owned: '+(a.chair==='yes'?'Treatment chair; ':'')+(r.have.map(function(i){return i.label;}).join('; ')||'No other items marked'), 'Can wait: '+r.later.join('; ')];
+    if(s.id === 'suppliers') return ['Prepared: '+r.ready.length+' of '+r.prep.length+' items.', 'Still to prepare: '+(r.prep.filter(function(p){return r.ready.indexOf(p.id)<0;}).map(function(p){return p.label;}).join('; ')||'No remaining sample items; confirm actual supplier requirements.'), 'Supplier inquiry: '+r.extra];
+    return ['Email: '+r.why[0], 'Booking: '+r.why[1], 'Review before buying: '+r.extraList.join('; ')];
+  }
+  function getEntries() {
+    return SCENARIOS.filter(function(s){return state.plan[s.id] && state.plan[s.id].answers;}).map(function(s){var a=state.plan[s.id].answers;return {s:s,a:a,r:s.decide(a)};});
+  }
+  function savedBanner() { return ''; }
+  function planOptions(e) {
+    var keys={location:['use','sink'],purchasing:['chair','priority'],suppliers:['stage'],technology:['mail','booking']}[e.s.id]||[];
+    return '<div class="plan-play"><p class="visual-label">Try changing an answer</p>'+e.s.questions.filter(function(q){return keys.indexOf(q.id)>=0;}).map(function(q){
+      return '<div class="play-question"><p>'+esc(q.q)+'</p><div class="play-options" role="group" aria-label="'+esc(q.q)+'">'+q.options.map(function(o){
+        return '<button type="button" class="play-choice" data-plan-choice="'+e.s.id+':'+q.id+':'+o.v+'" aria-pressed="'+(e.a[q.id]===o.v)+'">'+esc(o.label)+'</button>';
+      }).join('')+'</div></div>';
+    }).join('')+'</div>';
+  }
+  function planChecklist(e) {
+    var items=e.s.id==='purchasing'?PURCHASE_ITEMS:e.s.id==='suppliers'?e.r.prep:null;
+    if(!items)return '';
+    var key=e.s.id==='purchasing'?'owned':'ready', active=e.a[key]||[];
+    return '<div class="plan-play plan-checklist"><p class="visual-label">'+(key==='owned'?'What do you already own?':'What have you prepared?')+'</p>'+items.map(function(item){
+      var on=active.indexOf(item.id)>=0;
+      return '<div class="checklist-row"><span>'+esc(item.label)+'</span><button type="button" class="play-choice" data-plan-toggle="'+e.s.id+':'+key+':'+item.id+'" aria-pressed="'+on+'">'+(on?(key==='owned'?'Owned':'Ready'):(key==='owned'?'Mark owned':'Mark ready'))+'</button></div>';
+    }).join('')+'</div>';
+  }
+  function storeDecision(s,a) {
+    var r=s.decide(a);
+    state.plan[s.id]={answers:JSON.parse(JSON.stringify(a)),line:r.plan,next:r.steps[0]};
+    state.answers[s.id]=JSON.parse(JSON.stringify(a));
+    save();
+  }
   function renderPlan() {
-    var ids = Object.keys(state.plan);
-    var html = '<p class="eyebrow">Willow Aesthetics</p><h3 class="h2">My sample plan</h3>';
-    if (!ids.length) return html + '<p class="muted">Nothing saved yet. Choose a question and add your decision to see it here.</p><button type="button" class="btn btn-ghost btn-small" data-go="hub">Start exploring</button>';
-    SCENARIOS.forEach(function (s) {
-      var p = state.plan[s.id];
-      if (!p) return;
-      html += '<div class="plan-item"><p class="eyebrow" style="margin-bottom:4px">' + esc(s.nav) + '</p><h4 class="h3">' + esc(p.line) + '</h4>'
-        + '<p class="small muted" style="margin:0">Next: ' + esc(p.next) + ' · <button type="button" class="back" style="padding:0;min-height:0" data-go="' + s.id + '">Change</button></p></div>';
+    var entries=getEntries();
+    var html=journeyGuide(2)+'<div class="print-report-header"><img src="/favicon.svg" width="58" height="44" alt=""><div><strong>Medspa Milestone</strong><span>Your dream. Your practice. One milestone at a time.</span></div></div><p class="eyebrow">Willow Aesthetics · Sample practice</p><h3 class="h2">Your launch plan</h3>';
+    if(!entries.length) return html+'<p class="muted">Your plan starts with one decision. Choose a topic and save your recommendation.</p><button type="button" class="btn btn-primary" data-go="hub">Choose a topic</button>';
+    var first=entries[0], missing=SCENARIOS.filter(function(s){return !state.plan[s.id];});
+    if(state.activePlan!=='none'&&(!state.activePlan||!state.plan[state.activePlan]))state.activePlan=entries[entries.length-1].s.id;
+    html+='<p class="plan-intro">This is what your answers helped us put together. Explore it, change your mind, and see your plan update.</p>'
+      +'<div class="plan-finish"><div><span class="visual-label">Your sample plan</span><strong>'+entries.length+' of '+SCENARIOS.length+' areas explored</strong></div><div class="finish-track" role="progressbar" aria-label="Sample areas explored" aria-valuemin="0" aria-valuemax="4" aria-valuenow="'+entries.length+'"><span style="width:'+(entries.length/SCENARIOS.length*100)+'%"></span></div></div>'
+      +'<div class="outcome-summary"><p class="eyebrow">A suggested next action · '+esc(first.s.nav)+'</p><h4>'+esc(first.r.steps[0])+'</h4><p>'+esc(unlocks(first.s.id))+'</p></div>';
+    html+='<div class="report-cta"><div><strong>Take your plan with you</strong><span>Save a branded PDF of your current decisions and next actions.</span></div><button type="button" class="btn btn-primary" data-download-plan>Save as PDF <span aria-hidden="true">↓</span></button></div><div class="plan-deliverables">';
+    entries.forEach(function(e){
+      var lines=outputLines(e.s,e.a,e.r), open=state.activePlan===e.s.id;
+      html+='<article class="plan-output'+(open?' is-open':'')+'"><div class="plan-output-head"><span class="visual-label">'+esc(e.s.nav)+'</span><button type="button" class="edit-answers" data-go="'+e.s.id+'">Edit all answers</button></div><h4>'+esc(deliverable(e.s.id))+'</h4><p class="plan-decision">'+esc(e.r.headline)+'</p><button type="button" class="plan-reveal" data-plan-section="'+e.s.id+'" aria-expanded="'+open+'" aria-controls="plan-body-'+e.s.id+'">'+(open?'Hide details':'Explore this part of your plan')+' <span aria-hidden="true">'+(open?'−':'+')+'</span></button><div class="plan-body" id="plan-body-'+e.s.id+'"'+(open?'':' hidden')+'><ul class="output-list">'+lines.map(li).join('')+'</ul><h5>Actions to take</h5><ol>'+e.r.steps.map(li).join('')+'</ol><p class="unlock-line"><strong>What this enables:</strong> '+esc(unlocks(e.s.id))+'</p>'+planOptions(e)+planChecklist(e)+'</div></article>';
     });
-    html += '<div class="saved-banner"><p><strong>Imagine what we could help you accomplish with your own practice.</strong> Your real plan is built around your services, budget, location and goals.</p>'
-      + '<a class="btn btn-primary btn-small" href="#start">Build my free launch plan</a></div>';
+    html+='</div><div class="plan-actions">'+(missing.length?'<button type="button" class="btn btn-primary" data-go="'+missing[0].id+'">Explore '+esc(missing[0].nav.toLowerCase())+' next →</button>':'<button type="button" class="btn btn-ghost" data-go="hub">Explore another decision</button>')+'</div><p class="plan-intro">The full companion will build a plan around your own services, space and budget. Personalized assessment coming soon.</p><p class="report-disclosure">Illustrative sample only. This is not an assessment of your actual practice, a complete purchasing list, or professional approval. Nothing has been purchased, submitted or sent. Confirm applicable requirements with the relevant professionals and suppliers.</p>';
     return html;
   }
-
+  function downloadPlan() {
+    if (!getEntries().length) return;
+    // Use the browser's native PDF destination. No third-party renderer, email,
+    // server-side storage or account is needed to keep this sample report.
+    document.title = 'Medspa Milestone - Willow Aesthetics sample launch plan';
+    window.print();
+  }
+  window.addEventListener('afterprint', function () {
+    document.title = 'Medspa Milestone · Open your own medspa with confidence';
+  });
   function renderHero() {
-    var n = savedCount();
-    document.getElementById('heroBar').style.width = (n / SCENARIOS.length * 100) + '%';
-    document.getElementById('heroCount').textContent = n + ' of ' + SCENARIOS.length + ' sample decisions made';
-    var labels = { location: 'Location checked', purchasing: 'Treatment room list', suppliers: 'Supplier preparation', technology: 'Technology plan' };
-    document.getElementById('heroList').innerHTML = ['location', 'purchasing', 'suppliers', 'technology'].map(function (id) {
-      var on = !!state.plan[id];
-      return '<li><span class="tick' + (on ? ' on' : '') + '" aria-hidden="true">' + (on ? '<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.5 5 9 10 3" fill="none" stroke="#fff" stroke-width="2"/></svg>' : '') + '</span>'
-        + esc(labels[id]) + (on ? '<span class="sr-only"> (done)</span>' : '') + '</li>';
-    }).join('');
+    var count=savedCount(); var el=document.getElementById('heroCount'); el.textContent=count+' of '+SCENARIOS.length+' decisions saved';el.hidden=!count;
   }
 
   function render(focus, refocus) {
@@ -302,8 +352,36 @@
   document.addEventListener('click', function (e) {
     var t = e.target.closest('button, a');
     if (!t) return;
-    if (t.dataset.go) { state.view = t.dataset.go; state.justSaved = null; render(true);
-      var shell = document.querySelector('.demo-shell'); if (shell && shell.getBoundingClientRect().top < 0) shell.scrollIntoView({ block: 'start' }); return; }
+    if (t.dataset.go) { if(t.tagName === 'A') e.preventDefault(); state.view = t.dataset.go; state.questionIndex = 0; state.justSaved = null; render(true);
+      var shell = document.querySelector('.demo-shell'); if (shell && (t.tagName === 'A' || shell.getBoundingClientRect().top < 0)) shell.scrollIntoView({ block: 'start' }); return; }
+    if(t.hasAttribute('data-download-plan')) { downloadPlan(); return; }
+    if(t.dataset.planSection) { state.activePlan=state.activePlan===t.dataset.planSection?'none':t.dataset.planSection; render(false,'[data-plan-section="'+t.dataset.planSection+'"]'); return; }
+    if(t.dataset.planChoice || t.dataset.planToggle) {
+      var attr=t.dataset.planChoice?'plan-choice':'plan-toggle';
+      var value=t.dataset.planChoice||t.dataset.planToggle, p=value.split(':'), s=byId(p[0]);
+      if(!s||!state.plan[s.id])return;
+      var ans=JSON.parse(JSON.stringify(state.plan[s.id].answers));
+      if(t.dataset.planChoice){
+        var question=s.questions.find(function(q){return q.id===p[1];});
+        if(!question||!question.options.some(function(o){return o.v===p[2];}))return;
+        ans[p[1]]=p[2];
+      }else{
+        var allowed=s.id==='purchasing'&&p[1]==='owned'?PURCHASE_ITEMS:s.id==='suppliers'&&p[1]==='ready'?s.decide(ans).prep:[];
+        if(!allowed.some(function(item){return item.id===p[2];}))return;
+        var list=ans[p[1]]||(ans[p[1]]=[]), i=list.indexOf(p[2]);
+        if(i>=0)list.splice(i,1);else list.push(p[2]);
+      }
+      storeDecision(s,ans);state.activePlan=s.id;render(false,'[data-'+attr+'="'+value+'"]');return;
+    }
+    if (t.hasAttribute('data-question-next') || t.hasAttribute('data-question-back') || t.hasAttribute('data-question-edit')) {
+      var current = byId(state.view); if (!current) return;
+      var index = state.questionIndex;
+      if(t.hasAttribute('data-question-next')) { if(index >= current.questions.length || !answersFor(current)[current.questions[index].id]) return; state.questionIndex=index+1; }
+      else if(t.hasAttribute('data-question-back')) state.questionIndex=Math.max(0,index-1);
+      else state.questionIndex=0;
+      state.justSaved=null;render(true);
+      var heading=main.querySelector('.q')||main.querySelector('.outcome-summary h4'); if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});heading.scrollIntoView({block:'nearest'});}return;
+    }
     if (t.dataset.q) { var a = state.answers[t.dataset.s]; a[t.dataset.q] = t.dataset.v; state.justSaved = null;
       render(false, '[data-s="' + t.dataset.s + '"][data-q="' + t.dataset.q + '"][data-v="' + t.dataset.v + '"]'); return; }
     if (t.dataset.toggle) { var parts = t.dataset.toggle.split(':'), ans = state.answers[parts[0]], list = ans[parts[1]] || (ans[parts[1]] = []);
@@ -311,9 +389,9 @@
       render(false, '[data-toggle="' + t.dataset.toggle + '"]'); return; }
     if (t.dataset.save) { var sc = byId(t.dataset.save), an = state.answers[sc.id], r = sc.decide(an);
       state.plan[sc.id] = { answers: JSON.parse(JSON.stringify(an)), line: r.plan, next: r.steps[0] };
-      state.justSaved = sc.id; save(); render(false);
-      var b = main.querySelector('.saved-banner'); if (b) b.scrollIntoView({ block: 'nearest' }); return; }
-    if (t.id === 'resetDemo') { state.plan = {}; state.answers = {}; state.view = 'hub'; state.justSaved = null; save(); render(true); }
+      state.justSaved = sc.id; state.activePlan=sc.id; state.view = 'plan'; save(); render(true);
+      var shell = main.closest('.demo-shell'); if (shell) shell.scrollIntoView({block:'start'}); return; }
+    if (t.id === 'resetDemo') { state.plan = {}; state.answers = {}; state.activePlan=''; state.view = 'hub'; state.questionIndex = 0; state.justSaved = null; save(); render(true); }
   });
 
   // Rent fields update the totals in place, so typing never loses focus.

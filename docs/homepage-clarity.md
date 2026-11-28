@@ -1,0 +1,11 @@
+# Homepage clarity update
+
+The founder found the previous demo cumbersome: completion did not answer what the visitor gained. Preserve the gold trophy, warm imagery and readable palette, while using one honest live CTA. Remove decorative trust-strip checkmarks and duplicate sections. Show familiar tools as illustrative choices, then a three-step example digital plan. Google, GoDaddy and Square marks use paths from Simple Icons (https://github.com/simple-icons/simple-icons); other vendors use text/initials, not official logos. No affiliation implied.
+
+The demo now uses one question per screen, with Continue, Back and Edit answers. Save leads directly to a sample plan showing actual outputs, actions and the practical outcome. Save as PDF opens the browser print dialog with a branded, report-only Letter layout. The visitor selects Save as PDF; no email is sent. A future personalized assessment may offer optional email delivery after consent and delivery infrastructure are ready. Keep existing local storage key and decision rules. Plans remain sample planning, not approval or actual purchases. The assessment and paid product remain coming soon.
+
+Before publishing, verify all four question flows, Back/edit, saved answers after reload, purchase and supplier toggles, location rent changes before saving, PDF print preview (select Save as PDF; check all report pages for clipping), reset, mobile and desktop visual layouts, and keyboard navigation. No Cloudflare settings changed.
+
+## Guided interaction refinement
+
+The demo uses a three-stage guide (Choose a topic, Find your answer, Your launch plan), a blush current-step surface and sage progress fill. The plan displays the actual recommendations in expandable sections. Visitors can change selected answers and ownership/readiness directly in the plan; changes are saved to the same local sample state and immediately regenerate recommendations and printable report. Print expands every saved section while omitting interactive controls. No actual practice assessment, professional approval or email delivery is implemented.
