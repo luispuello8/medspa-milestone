@@ -2,7 +2,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {cleanSnapshot,accessFor} from "../server/plan-worker.mjs";
+import worker,{cleanSnapshot,accessFor,mailCopy} from "../server/plan-worker.mjs";
+import {testRecipient,selectDue,runFollowUps} from "../server/test-followups.mjs";
 import {checkoutConfig,matchesOrder} from "../server/test-checkout.mjs";
 import {dueFollowUps} from "../server/follow-up-policy.mjs";
 const w={};
@@ -38,4 +39,32 @@ test("sandbox checkout and consent guards",()=>{
  const now=2000000000,c={verified:true,marketingConsent:true,consentAt:now-7*86400000,stage:"planning",sentDays:[2]};
  assert.deepEqual(dueFollowUps(c,now).map(x=>x.day),[4,7]);
  for(const v of [{paid:true},{unsubscribed:true},{marketingConsent:false},{verified:false}])assert.equal(dueFollowUps({...c,...v},now).length,0);
+});
+
+test("itemized subscriptions replace aggregate and forecast seat growth without mutating costs",()=>{
+ const entry={pricing:"combined",base:"120",seatPrice:"60",seats:"2",nextSeats:"4",cadence:"annual",status:"quote",due:"2027-01-15",features:["booking","forms"]};
+ const w={softwareMode:"itemized",softwareEntries:{practice:entry,booking:{...entry,pricing:"fixed",base:"30",cadence:"monthly",features:["booking"]}},costs:{software:{amount:"900"}}};
+ const rows=M.costRows(p,M.build(p),w),sub=M.subscriptionRows(w);
+ assert.equal(sub[0].bill,240);assert.equal(sub[0].total,20);assert.equal(sub[0].proposed,30);
+ assert.ok(!rows.some(r=>r.id==="software"));
+ assert.equal(M.costSummary(rows).monthly.known,50);
+ assert.equal(M.costSummary(M.costRows(p,M.build(p),{...w,softwareMode:"aggregate"})).monthly.known,900);
+ assert.equal(M.softwareOverlaps(w)[0].label,"Booking");
+ assert.ok(!M.validSubscription({...entry,seats:"2.5"}));
+ assert.equal(M.subscriptionRows({softwareEntries:{practice:{...entry,base:""}}})[0].known,false);
+ const clean=cleanSnapshot({answers:p,work:w});
+ assert.equal(clean.work.softwareEntries.practice.nextSeats,"4");assert.equal(clean.work.costs.software.amount,"900");
+ assert.throws(()=>cleanSnapshot({answers:p,work:{...w,softwareEntries:{practice:{...entry,seats:"2.5"}}}}));
+});
+test("follow-up staging allowlist, consent, location and non-catchup windows",async()=>{
+ const DAY=86400000,c={verified:true,marketingConsent:true,consentAt:0,stage:"planning",profile:{location:"secured"},sentDays:[]};
+ const env={PLAN_FOLLOWUP_MODE:"test",DB:{},RESEND_API_KEY:"fake",PLAN_FROM_EMAIL:"test",PLAN_FOLLOWUP_ADDRESS:"address",PLAN_ORIGIN:"https://example.com",PLAN_FOLLOWUP_TEST_EMAIL:"test@example.com"};
+ assert.ok(testRecipient(env,"test@example.com"));assert.ok(!testRecipient(env,"other@example.com"));assert.ok(!testRecipient({...env,PLAN_FOLLOWUP_MODE:"off"},"test@example.com"));
+ assert.equal(selectDue(c,2*DAY).route,"purchases");assert.equal(selectDue(c,4*DAY).day,4);
+ assert.equal(selectDue(c,3*DAY),null);
+ for(const v of [{paid:true},{unsubscribed:true},{marketingConsent:false},{sentDays:[2]}])assert.equal(selectDue({...c,...v},2*DAY),null);
+ assert.equal((await runFollowUps({})).reason,"disabled");
+ assert.equal(typeof worker.scheduled,"function");await worker.scheduled({scheduledTime:2*DAY},{});
+ const msg=mailCopy("https://example.com/#access=test",{services:["skin","micro"],stage:"planning",location:"secured"});
+ assert.ok(msg.text.includes("Microneedling"));assert.ok(msg.text.includes("space"));
 });
