@@ -29,6 +29,15 @@ export function cleanSnapshot(raw){
  for(const k of allowed.owned){const x=w.purchases?.[k];if(isObj(x)&&["planned","owned","ordered","received","skip"].includes(x.status))out.purchases[k]={status:x.status,cost:amount(x.cost),date:date(x.date)};}
  for(const k of costIds){const x=w.costs?.[k];if(isObj(x))out.costs[k]={amount:amount(x.amount),quantity:amount(x.quantity,100000),status:["estimate","quote","actual"].includes(x.status)?x.status:"estimate",cadence:["monthly","quarterly","annual"].includes(x.cadence)?x.cadence:"monthly",due:date(x.due)};}
  for(const k of ["ar","gg","square","circadia","face-reality","hydrafacial","skinpen","zemits"]){const x=w.vendors?.[k];if(isObj(x)&&["research","contacted","quoted","skip"].includes(x.status))out.vendors[k]={status:x.status};}
+ const softwareSlots=["practice","booking","email","website","forms","sms","crm","payments","other"],capabilities=["booking","forms","sms","crm","website","payments","charting","email"];
+ out.softwareMode=w.softwareMode==="itemized"?"itemized":"aggregate";
+ out.softwareEntries={};
+ for(const k of softwareSlots){const e=w.softwareEntries?.[k];if(!isObj(e))continue;
+  if(!["fixed","seat","combined"].includes(e.pricing)||!["monthly","quarterly","annual"].includes(e.cadence)||!["estimate","quote","actual"].includes(e.status))throw Error("Invalid software entry");
+  const seatCount=x=>{const n=amount(x,1000);if(n!==""&&!Number.isInteger(Number(n)))throw Error("Invalid seat count");return n;};
+  if(!Array.isArray(e.features)||e.features.length>capabilities.length||e.features.some(f=>!capabilities.includes(f)))throw Error("Invalid software capability");
+  out.softwareEntries[k]={pricing:e.pricing,base:amount(e.base),seatPrice:amount(e.seatPrice),seats:seatCount(e.seats),nextSeats:seatCount(e.nextSeats),cadence:e.cadence,due:date(e.due),status:e.status,features:[...new Set(e.features)]};
+ }
  const x=w.softwareComparison;if(isObj(x))out.softwareComparison={current:amount(x.current),alternative:amount(x.alternative),verified:x.verified===true};
  return {answers:o,work:out};
 }
