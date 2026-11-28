@@ -4,11 +4,39 @@
   'use strict';
   var KEY = 'mm-demo-plan-v1';
 
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function rentTotals(a) {
+    var A = (+a.rentA || 0) + (+a.feesA || 0), B = (+a.rentB || 0) + (+a.feesB || 0);
+    return { A: A, B: B, diffYear: Math.abs(A - B) * 12, cheaper: A === B ? '' : (A < B ? 'A' : 'B') };
+  }
+  function rentSentence(a) {
+    var t = rentTotals(a);
+    if (!t.A && !t.B) return 'Enter the rent for each space to compare.';
+    if (!t.cheaper) return 'Both spaces cost the same: ' + money(t.A) + ' a month.';
+    return 'Space ' + t.cheaper + ' costs ' + money(t.diffYear) + ' less per year. Before choosing it, check that it doesn’t need more build-out to make up the difference.';
+  }
+
+  var PURCHASE_ITEMS = [
+    { id: 'light', label: 'Bright, adjustable task lighting', why: 'You can’t treat what you can’t see clearly.' },
+    { id: 'stool', label: 'Practitioner stool with adjustable height', why: 'Protects your back through a full day of treatments.' },
+    { id: 'trolley', label: 'Trolley with locking drawers', why: 'Keeps supplies within reach and secured between clients.' },
+    { id: 'linens', label: 'Linens and covers for two days of clients', why: 'So laundry never decides your schedule.' },
+    { id: 'storage', label: 'Closed storage', why: 'Keeps supplies off counters and the room easy to clean.' },
+    { id: 'safety', label: 'Clinical safety supplies', why: 'Buy these only through an authorized clinical supplier.' }
+  ];
+  var SUPPLIER_PREP = [
+    { id: 'contact', label: 'Business name, address and contact details' },
+    { id: 'license', label: 'Professional license number and state' },
+    { id: 'director', label: 'Supervising or medical director arrangement, where your state requires one', clinical: true },
+    { id: 'entity', label: 'Business registration and tax ID (have them ready; never upload them here)' },
+    { id: 'ship', label: 'A shipping address that can receive deliveries during business hours' }
+  ];
+
   var SCENARIOS = [
     {
       id: 'location', nav: 'Location', title: 'I need to find a location.', sub: 'Before you commit to a lease.',
       proof: 'We help you avoid expensive mistakes.',
-      intro: 'Willow is looking at a space. Answer three questions about it.',
+      intro: 'Willow is looking at a space. Answer three questions about it, then compare it with a second space.',
       questions: [
         { id: 'type', q: 'What kind of space is it?', options: [
           { v: 'medical', label: 'Medical office suite', sub: 'Built for clinical use' },
@@ -21,6 +49,7 @@
         { id: 'sink', q: 'Is there a sink in the treatment room?', options: [
           { v: 'yes', label: 'Yes' }, { v: 'no', label: 'No' }, { v: 'unsure', label: 'Not sure' } ] }
       ],
+      defaults: { rentA: 2400, feesA: 350, rentB: 2950, feesB: 150 },
       decide: function (a) {
         var steps = [], why = [], headline;
         if (a.use !== 'written') {
@@ -39,19 +68,20 @@
         if (a.type === 'retail') why.push('A storefront may need more build-out (privacy, plumbing, accessibility). Ask for an estimate before comparing rents.');
         if (a.type === 'medical') why.push('Medical suites often already have plumbing and privacy built in, which can offset a higher rent.');
         steps.push('Check local zoning and any state facility requirements for the services you plan');
-        steps.push('Compare total monthly cost: rent plus shared charges and utilities');
+        steps.push('Compare total monthly cost, not just base rent');
         var draft = 'Hi, I’m interested in the space for an aesthetics practice.\n'
           + (a.use !== 'written' ? 'Could you confirm in writing that medical aesthetic services are a permitted use?\n' : '')
           + (a.sink !== 'yes' ? 'Is there plumbing for a sink in the treatment room, and who would cover adding one?\n' : '')
           + 'Could you also share the total monthly costs beyond base rent?\nThank you, Willow Aesthetics';
+        var t = rentTotals(a);
         return { headline: headline, why: why, steps: steps, extraTitle: 'Your message to the landlord', extra: draft,
-          plan: headline.split('.')[0] + '.' };
+          plan: headline.split('.')[0] + '.' + (t.cheaper ? ' Space ' + t.cheaper + ' saves ' + money(t.diffYear) + ' a year.' : '') };
       }
     },
     {
       id: 'purchasing', nav: 'Purchasing', title: 'I don’t know what to purchase.', sub: 'Build your treatment room.',
       proof: 'We’ve thought of things you might forget.',
-      intro: 'Willow is preparing one room for facials and aesthetic services.',
+      intro: 'Willow is preparing one room for facials and aesthetic services. Tell us what you have, and tick anything you already own.',
       questions: [
         { id: 'chair', q: 'Do you already own a suitable treatment chair or bed?', options: [
           { v: 'yes', label: 'Yes, I already have one' }, { v: 'no', label: 'No, help me choose' } ] },
@@ -59,30 +89,25 @@
           { v: 'low', label: 'Keep startup costs low', sub: 'Buy essentials, upgrade later' },
           { v: 'comfort', label: 'Invest in comfort', sub: 'Adjustability for long days' } ] }
       ],
+      defaults: { owned: [] },
       decide: function (a) {
-        var now = [], later = [];
-        if (a.chair === 'no') now.push(a.priority === 'comfort' ? 'Electric treatment chair with height and back adjustment' : 'Sturdy manual or hydraulic treatment chair');
-        now.push('Bright, adjustable task lighting');
-        now.push('Practitioner stool with adjustable height');
-        now.push('Trolley with locking drawers');
-        now.push('Linens and covers for at least two days of clients');
-        now.push('Closed storage that keeps supplies off counters');
-        now.push('Clinical safety supplies from an authorized supplier');
-        later.push(a.priority === 'comfort' ? 'A second room setup' : 'An electric chair upgrade');
-        later.push('Decorative pieces and retail display');
-        if (a.chair === 'yes') later.push('A new chair: yours is already on your list as owned');
+        var owned = a.owned || [];
+        var need = PURCHASE_ITEMS.filter(function (i) { return owned.indexOf(i.id) < 0; });
+        var have = PURCHASE_ITEMS.filter(function (i) { return owned.indexOf(i.id) >= 0; });
+        var later = [a.priority === 'comfort' ? 'A second room setup' : 'An electric chair upgrade', 'Decorative pieces and retail display'];
         var why = [a.chair === 'yes' ? 'You already own a chair, so it’s off the list. That’s often the biggest single purchase.' : 'The chair is where clients spend their whole visit, so it leads the list.',
           a.priority === 'comfort' ? 'Adjustability protects your back on long days, which is where a higher price earns its keep.' : 'Every item here is needed on day one. Everything else can wait until you have clients.'];
+        var count = need.length + (a.chair === 'no' ? 1 : 0);
         return { headline: a.priority === 'comfort' ? 'Invest in the chair. Keep the rest simple.' : 'Buy the essentials. Upgrade once you’re busy.',
-          why: why, now: now, later: later,
+          why: why, need: need, have: have, later: later,
           steps: ['Compare two or three options for each essential', 'Buy clinical supplies only through authorized channels', 'Record what you actually spend against your budget'],
-          plan: 'Treatment room list: ' + now.length + ' essentials, ' + later.length + ' for later.' };
+          plan: 'Treatment room list: ' + count + ' to buy, ' + have.length + ' already owned, ' + later.length + ' for later.' };
       }
     },
     {
       id: 'suppliers', nav: 'Suppliers', title: 'I need to find suppliers.', sub: 'Understand where to begin.',
       proof: 'We save you hours of frustrating research.',
-      intro: 'Willow wants to open her first supplier accounts.',
+      intro: 'Willow wants to open her first supplier accounts. Answer two questions, then tick what you already have ready.',
       questions: [
         { id: 'kind', q: 'Which supplier do you need first?', options: [
           { v: 'clinical', label: 'Injectables and clinical supplies' },
@@ -92,17 +117,22 @@
           { v: 'none', label: 'I haven’t applied anywhere' },
           { v: 'started', label: 'I started one and got stuck' } ] }
       ],
+      defaults: { ready: [] },
       decide: function (a) {
-        var prep = ['Your business name, address and contact details', 'Your professional license number and state'];
-        if (a.kind !== 'retail') prep.push('Your supervising or medical director arrangement, where your state requires one');
-        prep.push('Your business registration and tax ID (have them ready, don’t upload them here)');
-        prep.push('A shipping address that can receive deliveries during business hours');
-        var headline = a.stage === 'started' ? 'Finish what you started: here’s what they usually ask for.' : 'Prepare once, then apply anywhere.';
+        var prep = SUPPLIER_PREP.filter(function (p) { return !p.clinical || a.kind !== 'retail'; });
+        var ready = (a.ready || []).filter(function (id) { return prep.some(function (p) { return p.id === id; }); });
+        var headline = a.stage === 'started' ? 'Finish what you started. Here’s what they usually ask for.' : 'Prepare once, then apply anywhere.';
         var why = ['Most applications ask for the same facts. Gathering them first turns each application into minutes.',
           a.kind === 'clinical' ? 'Clinical suppliers verify credentials before approving an account, so start early.' : a.kind === 'retail' ? 'Skincare lines may ask about your practice and where you’ll sell before approving you.' : 'Start with what you’ll use on day one. You can add suppliers later.'];
-        return { headline: headline, why: why, steps: ['Gather the details in your preparation list', 'Confirm each supplier’s exact requirements directly with them', 'Apply through the supplier’s official website only'],
-          extraTitle: 'Your preparation list', extraList: prep,
-          plan: 'Supplier preparation list: ' + prep.length + ' items ready to gather.' };
+        var draft = 'Hello, I’m opening Willow Aesthetics, an aesthetics practice, and would like to open a professional account.\n'
+          + 'Could you tell me what you need to verify an application, and how long approval usually takes?\n'
+          + (a.kind === 'clinical' ? 'Please also confirm any supervision or prescriber details you require.\n' : 'Please also share any minimum order or retail requirements.\n')
+          + 'Thank you, Willow Aesthetics';
+        var next = ready.length === prep.length ? 'Apply through the supplier’s official website' : 'Gather the ' + (prep.length - ready.length) + ' details still missing';
+        return { headline: headline, why: why, prep: prep, ready: ready,
+          steps: [next, 'Confirm each supplier’s exact requirements directly with them', 'Apply through the supplier’s official website only'],
+          extraTitle: 'Your message to the supplier', extra: draft,
+          plan: 'Supplier preparation: ' + ready.length + ' of ' + prep.length + ' details ready.' };
       }
     },
     {
@@ -135,6 +165,14 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function byId(id) { for (var i = 0; i < SCENARIOS.length; i++) if (SCENARIOS[i].id === id) return SCENARIOS[i]; }
   function savedCount() { return Object.keys(state.plan).length; }
+  function li(x) { return '<li>' + esc(x) + '</li>'; }
+  function answersFor(s) {
+    if (!state.answers[s.id]) {
+      var saved = state.plan[s.id] && state.plan[s.id].answers;
+      state.answers[s.id] = saved ? JSON.parse(JSON.stringify(saved)) : JSON.parse(JSON.stringify(s.defaults || {}));
+    }
+    return state.answers[s.id];
+  }
 
   var nav = document.getElementById('demoNav');
   var main = document.getElementById('demoMain');
@@ -157,9 +195,25 @@
       }).join('') + '</div>';
   }
 
+  function toggleBtn(sid, key, id, on, onLabel, offLabel) {
+    return '<button type="button" class="toggle" data-toggle="' + sid + ':' + key + ':' + id + '" aria-pressed="' + on + '">' + (on ? '✓ ' + onLabel : offLabel) + '</button>';
+  }
+
+  function rentField(key, label) {
+    return '<label class="field"><span>' + label + '</span><span class="money"><span aria-hidden="true">$</span><input type="number" inputmode="numeric" min="0" step="50" data-rent="' + key + '" value="' + (+state.answers.location[key] || 0) + '"></span></label>';
+  }
+
+  function rentBlock(a) {
+    var t = rentTotals(a);
+    return '<div class="compare-block"><h5>Compare two spaces</h5><p class="small muted" style="margin:0 0 14px">Sample numbers. Type your own to see the difference.</p>'
+      + '<div class="compare">'
+      + '<div class="space"><strong>Space A</strong>' + rentField('rentA', 'Monthly base rent') + rentField('feesA', 'Shared charges and utilities') + '<p class="total">Total <b id="totA">' + money(t.A) + '</b> a month</p></div>'
+      + '<div class="space"><strong>Space B</strong>' + rentField('rentB', 'Monthly base rent') + rentField('feesB', 'Shared charges and utilities') + '<p class="total">Total <b id="totB">' + money(t.B) + '</b> a month</p></div>'
+      + '</div><p class="rent-out" id="rentOut" role="status">' + esc(rentSentence(a)) + '</p></div>';
+  }
+
   function renderScenario(s) {
-    var a = state.answers[s.id] || (state.plan[s.id] && state.plan[s.id].answers) || {};
-    state.answers[s.id] = a;
+    var a = answersFor(s);
     var html = '<button type="button" class="back" data-go="hub">← All questions</button>'
       + '<p class="eyebrow">' + esc(s.proof) + '</p><h3 class="h2" style="font-size:clamp(28px,3.4vw,40px)">' + esc(s.title) + '</h3>'
       + '<p class="muted">' + esc(s.intro) + '</p>';
@@ -173,14 +227,30 @@
     var done = s.questions.every(function (q) { return a[q.id]; });
     if (!done) return html + '<p class="small muted">Answer each question to see your recommendation. You can change an answer at any time.</p>';
     var r = s.decide(a);
-    html += '<div class="result"><div class="rec"><h5>Our recommendation</h5><h4>' + esc(r.headline) + '</h4><h5>Why</h5><ul>'
-      + r.why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>';
-    if (r.now) html += '<div class="list-two" style="margin-top:14px"><div><h5>Essential now</h5><ul>' + r.now.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('')
-      + '</ul></div><div><h5>Can wait</h5><ul>' + r.later.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div>';
-    if (r.extraList) html += '<h5>' + esc(r.extraTitle) + '</h5><ul>' + r.extraList.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    html += '<div class="result"><div class="rec"><h5>Our recommendation</h5><h4>' + esc(r.headline) + '</h4><h5>Why</h5><ul>' + r.why.map(li).join('') + '</ul>';
+
+    if (r.need) {
+      if (a.chair === 'no') {
+        html += '<h5>Choosing your chair</h5><div class="compare compare-tight">'
+          + '<div class="space' + (a.priority === 'low' ? ' pick' : '') + '"><strong>Manual or hydraulic</strong><span class="small">Good for: a lower start-up cost and lighter treatment days.</span><span class="small">Upgrade later: easy to replace once you’re busy.</span>' + (a.priority === 'low' ? '<span class="pick-label">Fits your priority</span>' : '') + '</div>'
+          + '<div class="space' + (a.priority === 'comfort' ? ' pick' : '') + '"><strong>Electric</strong><span class="small">Worth paying more if: you’ll do long or back-to-back treatments.</span><span class="small">Look for: height, back and leg adjustment.</span>' + (a.priority === 'comfort' ? '<span class="pick-label">Fits your priority</span>' : '') + '</div></div>';
+      }
+      html += '<h5>Essential now</h5><ul class="items">'
+        + (a.chair === 'no' ? '<li><div><b>Treatment chair</b><span class="small muted">See the comparison above.</span></div></li>' : '')
+        + r.need.map(function (i) { return '<li><div><b>' + esc(i.label) + '</b><span class="small muted">' + esc(i.why) + '</span></div>' + toggleBtn('purchasing', 'owned', i.id, false, 'Owned', 'I already own this') + '</li>'; }).join('')
+        + '</ul>';
+      if (r.have.length) html += '<h5>Already owned</h5><ul class="items">' + r.have.map(function (i) { return '<li><div><b>' + esc(i.label) + '</b></div>' + toggleBtn('purchasing', 'owned', i.id, true, 'Owned', '') + '</li>'; }).join('') + '</ul>';
+      html += '<h5>Can wait</h5><ul>' + r.later.map(li).join('') + '</ul>';
+    }
+    if (r.prep) {
+      html += '<h5>Your preparation list · ' + r.ready.length + ' of ' + r.prep.length + ' ready</h5><div class="bar" style="margin:6px 0 4px"><span style="width:' + (r.ready.length / r.prep.length * 100) + '%"></span></div><ul class="items">'
+        + r.prep.map(function (p) { var on = r.ready.indexOf(p.id) >= 0; return '<li><div><b>' + esc(p.label) + '</b></div>' + toggleBtn('suppliers', 'ready', p.id, on, 'Ready', 'Mark ready') + '</li>'; }).join('') + '</ul>';
+    }
+    if (r.extraList) html += '<h5>' + esc(r.extraTitle) + '</h5><ul>' + r.extraList.map(li).join('') + '</ul>';
     if (r.extra) html += '<h5>' + esc(r.extraTitle) + '</h5><div class="draft">' + esc(r.extra) + '</div>';
-    html += '</div><div class="steps"><h5>Your next steps</h5><ol>' + r.steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>'
+    html += '</div><div class="steps"><h5>Your next steps</h5><ol>' + r.steps.map(li).join('') + '</ol>'
       + '<p style="margin:18px 0 0"><button type="button" class="btn btn-primary btn-small" data-save="' + s.id + '">' + (state.plan[s.id] ? 'Update my sample plan' : 'Add to my sample plan') + '</button></p></div></div>';
+    if (s.id === 'location') html += rentBlock(a);
     if (state.justSaved === s.id) html += savedBanner();
     return html;
   }
@@ -211,18 +281,21 @@
     var n = savedCount();
     document.getElementById('heroBar').style.width = (n / SCENARIOS.length * 100) + '%';
     document.getElementById('heroCount').textContent = n + ' of ' + SCENARIOS.length + ' sample decisions made';
-    document.getElementById('heroList').innerHTML = SCENARIOS.slice(0, 3).map(function (s) {
-      return '<li><span class="tick' + (state.plan[s.id] ? ' on' : '') + '" aria-hidden="true">' + (state.plan[s.id] ? '<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.5 5 9 10 3" fill="none" stroke="#fff" stroke-width="2"/></svg>' : '') + '</span>'
-        + esc(s.nav === 'Purchasing' ? 'Treatment room list' : s.nav === 'Location' ? 'Location checked' : 'Supplier preparation') + '<span class="sr-only">' + (state.plan[s.id] ? ' (done)' : '') + '</span></li>';
+    var labels = { location: 'Location checked', purchasing: 'Treatment room list', suppliers: 'Supplier preparation' };
+    document.getElementById('heroList').innerHTML = ['location', 'purchasing', 'suppliers'].map(function (id) {
+      var on = !!state.plan[id];
+      return '<li><span class="tick' + (on ? ' on' : '') + '" aria-hidden="true">' + (on ? '<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.5 5 9 10 3" fill="none" stroke="#fff" stroke-width="2"/></svg>' : '') + '</span>'
+        + esc(labels[id]) + (on ? '<span class="sr-only"> (done)</span>' : '') + '</li>';
     }).join('');
   }
 
-  function render(focus) {
+  function render(focus, refocus) {
     renderNav();
     var s = byId(state.view);
     main.innerHTML = state.view === 'hub' ? renderHub() : state.view === 'plan' ? renderPlan() : renderScenario(s);
     renderHero();
-    if (focus) { var h = main.querySelector('h3'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
+    if (refocus) { var el = main.querySelector(refocus); if (el) el.focus({ preventScroll: true }); }
+    else if (focus) { var h = main.querySelector('h3'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
   }
 
   document.addEventListener('click', function (e) {
@@ -230,12 +303,27 @@
     if (!t) return;
     if (t.dataset.go) { state.view = t.dataset.go; state.justSaved = null; render(true);
       var shell = document.querySelector('.demo-shell'); if (shell && shell.getBoundingClientRect().top < 0) shell.scrollIntoView({ block: 'start' }); return; }
-    if (t.dataset.q) { var a = state.answers[t.dataset.s] || (state.answers[t.dataset.s] = {}); a[t.dataset.q] = t.dataset.v; state.justSaved = null; render(false); return; }
-    if (t.dataset.save) { var sc = byId(t.dataset.save), ans = state.answers[sc.id], r = sc.decide(ans);
-      state.plan[sc.id] = { answers: JSON.parse(JSON.stringify(ans)), line: r.plan, next: r.steps[0] };
+    if (t.dataset.q) { var a = state.answers[t.dataset.s]; a[t.dataset.q] = t.dataset.v; state.justSaved = null;
+      render(false, '[data-s="' + t.dataset.s + '"][data-q="' + t.dataset.q + '"][data-v="' + t.dataset.v + '"]'); return; }
+    if (t.dataset.toggle) { var parts = t.dataset.toggle.split(':'), ans = state.answers[parts[0]], list = ans[parts[1]] || (ans[parts[1]] = []);
+      var i = list.indexOf(parts[2]); if (i >= 0) list.splice(i, 1); else list.push(parts[2]); state.justSaved = null;
+      render(false, '[data-toggle="' + t.dataset.toggle + '"]'); return; }
+    if (t.dataset.save) { var sc = byId(t.dataset.save), an = state.answers[sc.id], r = sc.decide(an);
+      state.plan[sc.id] = { answers: JSON.parse(JSON.stringify(an)), line: r.plan, next: r.steps[0] };
       state.justSaved = sc.id; save(); render(false);
       var b = main.querySelector('.saved-banner'); if (b) b.scrollIntoView({ block: 'nearest' }); return; }
     if (t.id === 'resetDemo') { state.plan = {}; state.answers = {}; state.view = 'hub'; state.justSaved = null; save(); render(true); }
+  });
+
+  // Rent fields update the totals in place, so typing never loses focus.
+  document.addEventListener('input', function (e) {
+    var k = e.target.dataset && e.target.dataset.rent;
+    if (!k) return;
+    var a = state.answers.location; a[k] = Math.max(0, +e.target.value || 0);
+    var t = rentTotals(a);
+    document.getElementById('totA').textContent = money(t.A);
+    document.getElementById('totB').textContent = money(t.B);
+    document.getElementById('rentOut').textContent = rentSentence(a);
   });
 
   render(false);

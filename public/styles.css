@@ -163,3 +163,30 @@ section.block { padding: clamp(64px, 9vw, 112px) 0; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 18px 40px; justify-content: space-between; }
 .site-footer p { margin: 0; max-width: 46em; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Deeper demo: item lists with toggles, comparisons, rent calculator */
+.items { list-style: none; padding: 0; margin: 6px 0 0; }
+.items li { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line); margin: 0; }
+.items li:first-child { border-top: 0; }
+.items li > div { display: flex; flex-direction: column; min-width: 0; }
+.items b { font-weight: 500; }
+@media (max-width: 480px) { .items li { flex-direction: column; align-items: flex-start; } }
+.toggle { flex: none; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1.5px solid var(--espresso); background: var(--white); color: var(--espresso); font: 500 14px var(--sans); cursor: pointer; white-space: nowrap; }
+.toggle:hover { background: var(--ivory); }
+.toggle[aria-pressed="true"] { background: var(--sage); border-color: var(--sage); color: #fff; }
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 560px) { .compare { grid-template-columns: 1fr; } }
+.compare-tight { margin-top: 6px; }
+.space { background: var(--white); border: 1.5px solid var(--line); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+.space strong { font-family: var(--serif); font-weight: 400; font-size: 22px; }
+.space.pick { border-color: var(--espresso); }
+.pick-label { align-self: flex-start; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; background: var(--espresso); color: var(--ivory); padding: 4px 10px; border-radius: 20px; }
+.compare-block { margin-top: 22px; border: 1px solid var(--line); border-radius: 16px; padding: 24px; background: var(--ivory); }
+.compare-block h5 { margin: 0 0 4px; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--cocoa); font-weight: 500; }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--cocoa); }
+.money { display: flex; align-items: center; gap: 6px; border: 1.5px solid var(--line); border-radius: 10px; padding: 0 12px; background: var(--white); color: var(--espresso); }
+.money:focus-within { border-color: var(--espresso); }
+.money input { border: 0; outline: 0; font: 500 17px var(--sans); color: var(--espresso); width: 100%; min-height: 44px; background: transparent; }
+.total { margin: 4px 0 0; font-size: 15px; }
+.total b { font-family: var(--serif); font-weight: 400; font-size: 24px; }
+.rent-out { margin: 16px 0 0; font-weight: 500; font-size: 16px; }
