@@ -1,12 +1,14 @@
 # Medspa Milestone
 
+Read [PRODUCT-BRIEF.md](PRODUCT-BRIEF.md) first for the customer, business model, product scope, and open decisions. This file covers implementation and deployment.
+
 ## Product and current implementation
 
 Medspa Milestone helps prospective independent medspa owners work through the decisions involved in opening a practice. The approved homepage promise is “Open your own medspa with confidence.”
 
 This repository currently contains a static marketing website and an interactive sample practice, Willow Aesthetics. The four demo journeys cover location, treatment-room purchasing, supplier preparation, and technology. They save sample decisions in the visitor's browser under `mm-demo-plan-v1`.
 
-The free assessment is marked as opening soon. The displayed $99 offer describes one year of the launch companion; this repository does not implement checkout or the paid product. Preserve that distinction when changing copy.
+The free assessment is marked as opening soon. The displayed $99 offer describes an earlier proposal for one year of the launch companion; the founder has since reopened pricing. This repository does not implement checkout or the paid product. Preserve the distinction between displayed copy, current product decisions, and implemented functionality when making changes.
 
 ## Design decisions
 
