@@ -191,7 +191,7 @@
   }
 
   function renderHub() {
-    return journeyGuide(0)+'<h3 class="h2">What would you like help with?</h3><p class="guide-intro">Choose a topic. We’ll ask a few questions, explain your options, and build a sample plan you can explore.</p>'
+    return journeyGuide(0)+'<h3 class="h2">What’s holding you back?</h3><p class="guide-intro">Pick one decision to try with Willow, our sample practice. Get a recommendation, see why it fits, and try the next steps in the plan.</p>'
       + '<div class="scenarios">' + SCENARIOS.map(function (s) {
         return '<button type="button" class="scenario" data-go="' + s.id + '"><img class="scenario-photo" src="/images/' + s.id + '.jpg" alt="" width="230" height="116" loading="lazy"><span class="scenario-copy"><strong>' + esc(s.title) + '</strong><span class="scenario-summary">' + esc(s.sub) + '</span>'
           + (state.plan[s.id] ? '<span class="saved">Saved to your plan</span>' : '') + '<span class="scenario-arrow" aria-hidden="true">→</span></span></button>';
@@ -239,7 +239,7 @@
     }
     html += '<div class="question-progress"><div><span>All '+s.questions.length+' questions answered</span><span>Here’s your recommendation</span></div><div class="question-track" role="progressbar" aria-label="Questions completed" aria-valuemin="0" aria-valuemax="'+s.questions.length+'" aria-valuenow="'+s.questions.length+'"><span style="width:100%"></span></div></div><button type="button" class="edit-answers" data-question-edit>Edit my answers</button>';
     var r = s.decide(a);
-    html += '<div class="result"><div class="outcome-summary"><p class="eyebrow">Your recommendation</p><h4>' + esc(r.headline) + '</h4><p>' + esc(r.why[0]) + '</p><div class="next-action"><span>Your first action</span><strong>' + esc(r.steps[0]) + '</strong><small>' + esc(unlocks(s.id)) + '</small></div></div><details class="rec result-details"' + (r.need || r.prep ? ' open' : '') + '><summary>' + esc(deliverable(s.id)) + '</summary><h5>Why this fits</h5><ul>' + r.why.map(li).join('') + '</ul>';
+    html += '<div class="result"><div class="outcome-summary"><p class="eyebrow">Your recommendation</p><h4>' + esc(r.headline) + '</h4><p>' + esc(r.why[0]) + '</p><div class="next-action"><span>Your first action</span><strong>' + esc(r.steps[0]) + '</strong><small>' + esc(unlocks(s.id)) + '</small></div><p class="recommendation-action"><button type="button" class="btn btn-primary" data-save="' + s.id + '">' + (state.plan[s.id] ? 'Update my plan →' : 'See my interactive plan →') + '</button></p></div><details class="rec result-details"><summary>' + esc(deliverable(s.id)) + '</summary><h5>Why this fits</h5><ul>' + r.why.map(li).join('') + '</ul>';
 
     if (r.need) {
       if (a.chair === 'no') {
@@ -260,8 +260,7 @@
     }
     if (r.extraList) html += '<h5>' + esc(r.extraTitle) + '</h5><ul>' + r.extraList.map(li).join('') + '</ul>';
     if (r.extra) html += '<h5>' + esc(r.extraTitle) + '</h5><div class="draft">' + esc(r.extra) + '</div>';
-    html += '</details>' + (s.id === 'location' ? rentBlock(a) : '') + '<div class="steps"><h5>Your next steps</h5><ol>' + r.steps.map(li).join('') + '</ol>'
-      + '<p style="margin:18px 0 0"><button type="button" class="btn btn-primary btn-small" data-save="' + s.id + '">' + (state.plan[s.id] ? 'Update my plan →' : 'See my interactive plan →') + '</button></p></div></div>';
+    html += '</details>' + (s.id === 'location' ? '<details class="rec result-details"><summary>Compare monthly costs</summary>' + rentBlock(a) + '</details>' : '') + '<details class="steps result-details"><summary>Your next steps</summary><ol>' + r.steps.map(li).join('') + '</ol></details></div>';
     if (state.justSaved === s.id) html += savedBanner();
     return html;
   }
@@ -314,7 +313,7 @@
     if(!entries.length) return html+'<p class="muted">Your plan starts with one decision. Choose a topic and save your recommendation.</p><button type="button" class="btn btn-primary" data-go="hub">Choose a topic</button>';
     var first=entries[0], missing=SCENARIOS.filter(function(s){return !state.plan[s.id];});
     if(state.activePlan!=='none'&&(!state.activePlan||!state.plan[state.activePlan]))state.activePlan=entries[entries.length-1].s.id;
-    html+='<p class="plan-intro">This is what your answers helped us put together. Explore it, change your mind, and see your plan update.</p>'
+    html+='<p class="plan-intro">A clearer path toward opening. Start with the action below, then explore your checklist, change an answer, and see your plan update.</p>'
       +'<div class="plan-finish"><div><span class="visual-label">Your sample plan</span><strong>'+entries.length+' of '+SCENARIOS.length+' areas explored</strong></div><div class="finish-track" role="progressbar" aria-label="Sample areas explored" aria-valuemin="0" aria-valuemax="4" aria-valuenow="'+entries.length+'"><span style="width:'+(entries.length/SCENARIOS.length*100)+'%"></span></div></div>'
       +'<div class="outcome-summary"><p class="eyebrow">A suggested next action · '+esc(first.s.nav)+'</p><h4>'+esc(first.r.steps[0])+'</h4><p>'+esc(unlocks(first.s.id))+'</p></div>';
     html+='<div class="report-cta"><div><strong>Take your plan with you</strong><span>Save a branded PDF of your current decisions and next actions.</span></div><button type="button" class="btn btn-primary" data-download-plan>Save as PDF <span aria-hidden="true">↓</span></button></div><div class="plan-deliverables">';

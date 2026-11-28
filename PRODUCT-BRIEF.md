@@ -20,7 +20,7 @@ The customer should feel: *I know what matters now, what can wait, where to go, 
 | What problem does it solve? | Scattered research, uncertainty about what applies, confusing purchasing and software choices, and no clear order of work. |
 | What are we building? | A personalized launch roadmap with guided decisions, practical outputs, saved progress, and a curated in-app shopping experience tied to that roadmap. |
 | What does the customer buy? | Help making and completing the decisions involved in opening, including knowing what to buy and what to skip. The exact first paid scope is still to be finalized. |
-| What is the price? | **Under review.** The site currently displays an earlier $99 / one-year offer. The founder now considers that potentially too low; no replacement price has been chosen. |
+| What is the price? | **Current founder direction: $200 one-time.** Paid scope and public offer still need implementation; the current homepage says pricing to be announced. |
 | What is the additional service? | Optional, separately priced, fixed-scope technology setup. A paid launch-coaching session is a new suggestion, not an agreed offer. |
 | What exists today? | A static homepage and four interactive sample-practice demos. The personalized assessment, customer accounts, paid companion, and shop are planned. |
 | What is the broader vision? | A useful office-manager companion for opening and, if demand supports it, selected ongoing administrative work. |
@@ -29,9 +29,11 @@ The customer should feel: *I know what matters now, what can wait, where to go, 
 
 ## 2. What changed most recently
 
+**Founder clarification, November 28:** Preserve the emotional connection between the problem she is facing now and the practice she wants to open. The plan should demonstrate immediate understanding and value, then showcase an app that helps her act on it. The founder’s current intended offer is a **$200 one-time fee**, superseding the earlier monthly/annual pricing suggestions. Public pricing, paid scope, and checkout are not implemented by this UI refinement. The interactive sample is the current demonstration, not a completed personalized app.
+
 The founder's latest clarification takes precedence over the earlier $99 discussion:
 
-- **Pricing is reopened.** $99 is an existing website figure, not a final price or validated willingness to pay.
+- **Pricing direction is $200 one-time.** This supersedes the earlier $99 and subscription suggestions; willingness to pay remains unvalidated.
 - **The shopping experience is part of the product vision.** The owner should find relevant supplies and equipment inside her roadmap, understand why she needs them, and know when to purchase.
 - **The product provides useful guidance.** It does not determine whether someone is legally or clinically authorized to open or perform treatments.
 - **Professional review of claims and terms is needed.** Calling the product a guide, adding a footer disclaimer, or showing completed checkboxes must not be treated as automatic legal protection.
@@ -138,7 +140,7 @@ The durable value should come from retained context, useful sequencing, maintain
 
 | Revenue idea | Current status |
 | --- | --- |
-| Paid launch companion | Central product direction. Price is being reconsidered; the earlier $99 is not locked. One year of access was the previous working format, not a finalized renewal policy. |
+| Paid launch companion | Central product direction. Current intended price: $200 one-time. Included scope and access terms remain to be defined; the previous one-year format is not a finalized renewal policy. |
 | Fixed-scope technology setup | Accepted optional service direction. Earlier figures around $1,500+ were exploratory. Scope, delivery terms, and final price still need definition. |
 | Affiliate referrals | Possible later addition, with disclosure and independent recommendations. |
 | $300–$500 launch-plan session | A new suggestion from Claude. Not selected as the first offer, approved as a price, or assigned to anyone to deliver. |
@@ -174,7 +176,7 @@ The discovery interview also included bookkeeping, payroll, social posting, pati
 
 **Brand:** Medspa Milestone.
 
-**Homepage promise:** “Open your own medspa with confidence.”
+**Homepage direction:** Connect the desired practice to the uncertainty of getting started: “You can picture your own practice. Let’s figure out how to get you there.” Demonstrate the value through a useful next step and an interactive plan.
 
 **Supporting brand line:** “Your dream. Your practice. One milestone at a time.”
 
