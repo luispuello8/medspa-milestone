@@ -183,3 +183,54 @@
 .emotion-questions p:last-child{border-bottom:0;padding-bottom:0}
 #technology.clarity-story{background:#F6EAE5}
 @media(max-width:740px){.emotion-layout{grid-template-columns:1fr;gap:24px}.emotion-questions{border-left:0;border-top:1px solid #9A7765;padding:20px 0 0}.emotion-copy .h2{max-width:none}}
+
+/* Focused working views; topic photography retains the wider hub. */
+@media screen {
+#demo .demo-shell:not(.demo-hub){max-width:760px}
+#demo .demo-shell:not(.demo-hub) .demo-main{padding:24px 28px 28px}
+#demo .demo-shell:not(.demo-hub) .demo-toolbar{padding:12px 20px}
+#demo .demo-main .guided-stages{gap:8px;margin-bottom:16px}
+#demo .guided-stage{padding:7px 9px;gap:7px;font-size:13px;border-radius:8px}
+#demo .stage-number{width:24px;height:24px;font-size:13px}
+#demo .demo-main .back{margin-bottom:4px}
+#demo .demo-main .h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:12px}
+#demo .question-progress{margin:12px 0 4px;gap:7px}
+#demo .question-track{height:6px}
+#demo .question-block{padding:16px 0 8px}
+#demo .result{margin-top:12px;gap:12px}
+#demo .outcome-summary{padding:20px}
+#demo .outcome-summary h4{font-size:clamp(22px,2.2vw,26px);line-height:1.3;margin-bottom:10px}
+#demo .outcome-summary p{font-size:17px;line-height:1.55}
+#demo .next-action{margin-top:12px;padding-top:12px}
+#demo .recommendation-action{margin:16px 0 0}
+#demo .result-details{padding:10px 18px;border-radius:12px;min-width:0}
+#demo .result-details summary{display:list-item;min-height:44px;align-content:center;font-size:17px;line-height:1.45}
+#demo .result-details[open]{padding-bottom:18px}
+#demo .result-details h5{margin-top:16px}
+#demo .plan-output{padding:18px 20px}
+#demo .plan-deliverables{gap:12px;margin:16px 0}
+#demo .plan-output h4{font-size:21px}
+#demo .demo-main{overflow-wrap:anywhere}
+@media(max-width:620px){
+#demo .demo-shell:not(.demo-hub) .demo-main{padding:18px 16px 22px}
+#demo .guided-stage{padding:7px 6px;font-size:12px;gap:5px}
+#demo .guided-stages{gap:5px}
+#demo .question-progress>div:first-child{align-items:flex-start;flex-wrap:wrap;gap:4px 12px}
+#demo .outcome-summary,#demo .plan-output{padding:16px}
+#demo .recommendation-action .btn{width:100%}
+#demo .question-actions{flex-wrap:wrap}
+#demo .question-actions .btn-primary{flex:1}
+}}
+@media(prefers-reduced-motion:reduce){#demo .question-track>span,#demo .finish-track>span{transition:none}}
+
+/* Icon-led overview of the planned opening journey. */
+.journey-overview{max-width:40em;margin:-12px auto 28px;color:#F4E5D4;font-size:17px}
+.milestone-path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 28px;list-style:none;padding:0;margin:0 auto;max-width:1000px;text-align:left}
+.milestone-path li{display:flex;align-items:flex-start;gap:14px;border-top:1px solid #8C7264;padding-top:18px;min-width:0}
+.milestone-icon{display:grid;place-items:center;flex:none;width:48px;height:48px;border:1px solid #A98D64;border-radius:14px;background:#FFFFFF08;color:#F0CD89}
+.milestone-icon svg{width:28px;height:28px}
+.milestone-number{color:#F0CD89;font:600 13px var(--sans)}
+.milestone-path h3{font:600 19px/1.35 var(--sans);margin:4px 0 7px;color:#FFF5E9}
+.milestone-path p{font-size:16px;line-height:1.55;color:#F4E5D4;margin:0}
+@media(max-width:900px){.milestone-path{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.milestone-path{grid-template-columns:1fr;gap:18px}.journey-overview{margin-top:0}.milestone-icon{width:46px;height:46px}}
