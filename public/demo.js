@@ -190,8 +190,8 @@
     return '<p class="eyebrow">Willow Aesthetics</p><h3 class="h2">What’s on your mind?</h3>'
       + '<p class="muted" style="margin:0">Choose something you’ve been trying to figure out. We’ll walk you through it in about a minute.</p>'
       + '<div class="scenarios">' + SCENARIOS.map(function (s) {
-        return '<button type="button" class="scenario" data-go="' + s.id + '"><span class="scenario-category">' + esc(s.nav) + '</span><strong>' + esc(s.title) + '</strong><span>' + esc(s.sub) + '</span>'
-          + (state.plan[s.id] ? '<span class="saved">✓ Saved to your sample plan</span>' : '') + '</button>';
+        return '<button type="button" class="scenario" data-go="' + s.id + '"><img class="scenario-photo" src="/images/' + s.id + '.jpg" alt="" width="230" height="116" loading="lazy"><span class="scenario-copy"><strong>' + esc(s.title) + '</strong><span class="scenario-summary">' + esc(s.sub) + '</span>'
+          + (state.plan[s.id] ? '<span class="saved">✓ Saved to your sample plan</span>' : '') + '<span class="scenario-arrow" aria-hidden="true">→</span></span></button>';
       }).join('') + '</div>';
   }
 
@@ -281,8 +281,8 @@
     var n = savedCount();
     document.getElementById('heroBar').style.width = (n / SCENARIOS.length * 100) + '%';
     document.getElementById('heroCount').textContent = n + ' of ' + SCENARIOS.length + ' sample decisions made';
-    var labels = { location: 'Location checked', purchasing: 'Treatment room list', suppliers: 'Supplier preparation' };
-    document.getElementById('heroList').innerHTML = ['location', 'purchasing', 'suppliers'].map(function (id) {
+    var labels = { location: 'Location checked', purchasing: 'Treatment room list', suppliers: 'Supplier preparation', technology: 'Technology plan' };
+    document.getElementById('heroList').innerHTML = ['location', 'purchasing', 'suppliers', 'technology'].map(function (id) {
       var on = !!state.plan[id];
       return '<li><span class="tick' + (on ? ' on' : '') + '" aria-hidden="true">' + (on ? '<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.5 5 9 10 3" fill="none" stroke="#fff" stroke-width="2"/></svg>' : '') + '</span>'
         + esc(labels[id]) + (on ? '<span class="sr-only"> (done)</span>' : '') + '</li>';
@@ -291,6 +291,7 @@
 
   function render(focus, refocus) {
     renderNav();
+    main.closest('.demo-shell').classList.toggle('demo-hub', state.view === 'hub');
     var s = byId(state.view);
     main.innerHTML = state.view === 'hub' ? renderHub() : state.view === 'plan' ? renderPlan() : renderScenario(s);
     renderHero();
