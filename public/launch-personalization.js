@@ -38,6 +38,41 @@ function build(a){
  p.first=B.next(p,{tasks:{}}).id;
  return p;
 }
+
+/* Itemized software replaces, rather than supplements, the aggregate line. */
+const softwareSlots=[["practice","Practice software"],["booking","Scheduling"],["email","Business email"],["website","Website"],["forms","Forms"],["sms","Reminders and messaging"],["crm","CRM and marketing"],["payments","Payment tools"],["other","Other software"]];
+const capabilities=[["booking","Booking"],["forms","Forms"],["sms","Reminders"],["crm","CRM"],["website","Website"],["payments","Payments"],["charting","Clinical records"],["email","Email"]];
+function nonnegative(v,max=9999999){return v!==null&&v!==undefined&&v!==""&&Number.isFinite(Number(v))&&Number(v)>=0&&Number(v)<=max;}
+function seats(v){return nonnegative(v,1000)&&Number.isInteger(Number(v));}
+function subscriptionRows(w={}){
+ const entries=w.softwareEntries||{},out=[];
+ for(const [id,title] of softwareSlots){
+ const e=entries[id];if(!e)continue;
+ const pricing=["fixed","seat","combined"].includes(e.pricing)?e.pricing:"fixed";
+ const cadence=["monthly","quarterly","annual"].includes(e.cadence)?e.cadence:"monthly";
+ const divisor=cadence==="annual"?12:cadence==="quarterly"?3:1;
+ const fixed=pricing==="seat"?0:nonnegative(e.base)?Number(e.base):null;
+ const per=pricing==="fixed"?0:nonnegative(e.seatPrice)?Number(e.seatPrice):null;
+ const n=pricing==="fixed"?0:seats(e.seats)?Number(e.seats):null;
+ const known=fixed!==null&&per!==null&&n!==null;
+ const bill=known?Math.round((fixed+per*n)*100)/100:null;
+ const next=pricing!=="fixed"&&fixed!==null&&per!==null&&seats(e.nextSeats)?Math.round((fixed+per*Number(e.nextSeats))/divisor*100)/100:null;
+ out.push({id:"subscription-"+id,slot:id,title,group:"monthly",unit:"subscription",known,bill,total:known?Math.round(bill/divisor*100)/100:null,proposed:next,cadence,due:e.due||"",status:e.status||"estimate",features:capabilities.filter(([k])=>Array.isArray(e.features)&&e.features.includes(k)).map(([k])=>k)});
+ }
+ return out;
+}
+function softwareOverlaps(w){
+ const rows=subscriptionRows(w);
+ return capabilities.flatMap(([id,label])=>{const matches=rows.filter(r=>r.features.includes(id));return matches.length>1?[{label,tools:matches.map(r=>r.title)}]:[]});
+}
+function validSubscription(e){
+ if(!e||!["fixed","seat","combined"].includes(e.pricing)||!["monthly","quarterly","annual"].includes(e.cadence)||!["estimate","quote","actual"].includes(e.status))return false;
+ if(e.due&&!/^\d{4}-\d{2}-\d{2}$/.test(e.due))return false;
+ if(![e.base,e.seatPrice].every(v=>v===""||nonnegative(v)))return false;
+ if(![e.seats,e.nextSeats].every(v=>v===""||seats(v)))return false;
+ return Array.isArray(e.features)&&e.features.every(v=>capabilities.some(([id])=>id===v));
+}
+
 function rows(a,p,w={}){
  const out=[],saved=w.costs||{},purchases=w.purchases||{};
  function add(id,title,group,unit="amount"){
@@ -49,7 +84,7 @@ function rows(a,p,w={}){
  out.push({id,title,group,unit,amount:amount??"",quantity:qty??"",status:x.status||"estimate",cadence,due:typeof x.due==="string"?x.due:"",known,bill,total:known?Math.round(bill*factor*100)/100:null});
  }
  add("deposit","Deposit and initial space costs","startup");add("professional","Business and professional setup fees","startup");
- add("rent","Rent and shared charges","monthly");add("utilities","Electricity and utilities not included in rent","monthly");add("software","Software and communication subscriptions","monthly");add("insurance","Insurance","monthly");add("cleaning","Cleaning, laundry and waste","monthly");
+ add("rent","Rent and shared charges","monthly");add("utilities","Electricity and utilities not included in rent","monthly");if(w.softwareMode==="itemized"){const sr=subscriptionRows(w);out.push(...(sr.length?sr:[{id:"subscription-needed",title:"Software details needed",group:"monthly",unit:"subscription",known:false,total:null,bill:null,status:"estimate",due:""}]));}else add("software","Software and communication subscriptions","monthly");add("insurance","Insurance","monthly");add("cleaning","Cleaning, laundry and waste","monthly");
  if(a.team==="team"||a.team==="shared")add("staff","Staff or shared operating commitments","monthly");
  if(has(a,"skin"))add("skin-stock","Skincare replenishment estimate","monthly");
  if(has(a,"micro")){if(a.microDevice!=="owned")add("micro-device","Microneedling device — upfront quote","startup");add("micro-packs","Compatible supply packs — monthly purchase estimate","monthly","pack");add("micro-service","Device maintenance","monthly");}
@@ -76,6 +111,7 @@ function insights(a,p,w){
  const ceilings={under5:5000,"5to15":15000,"15to40":40000};
  if(ceilings[a.budget]&&s.startup.known>ceilings[a.budget])out.push({title:"Your recorded opening amounts exceed your budget range.",detail:"Review the known amounts before committing. Unquoted costs may add to the total.",target:"costs"});
  if(s.startup.unknown||s.monthly.unknown)out.push({title:"Your budget still has "+(s.startup.unknown+s.monthly.unknown)+" unpriced items.",detail:"Complete the missing quotes before relying on the total.",target:"costs"});
+ if(w.softwareMode==="itemized"&&softwareOverlaps(w).length)out.push({title:"Review "+softwareOverlaps(w).length+" potentially overlapping software capabilities.",detail:"Based on the features you marked. Confirm actual workflows and contract obligations before cancelling anything.",target:"digital"});
  if(own(a,"booking")&&(own(a,"payments")||own(a,"website")))out.push({title:"Check for overlapping technology before subscribing again.",detail:"Your existing "+label("platform",a.platform)+" may include some of these capabilities. Verify your exact plan, workflow and contracts before replacing anything.",target:"digital"});
  if(a.location==="found")out.push({title:"Compare the full cost before signing.",detail:"Confirm permitted use, utilities, alterations and who pays for them.",target:"journey"});
  if(has(a,"micro"))out.push({title:"The device price is only part of the cost.",detail:"Confirm compatible supplies and maintenance for the exact model.",target:"costs"});
@@ -88,5 +124,5 @@ function compareSoftware(amountA,amountB,verified){
 }
 function segment(a){return {stage:a.stage,blocker:a.blocker,services:[...a.services],budget:a.budget};}
 
-root.MMModel={...B,scenario,insights,compareSoftware,segment,Q,questions,label,valid,ready,build,costRows:rows,costSummary:summary,commitments:commitments,reconcile,report,focusNote:(a,p,w)=>B.focusNote(legacy(a),p,w)};
+root.MMModel={...B,softwareSlots,capabilities,subscriptionRows,softwareOverlaps,validSubscription,scenario,insights,compareSoftware,segment,Q,questions,label,valid,ready,build,costRows:rows,costSummary:summary,commitments:commitments,reconcile,report,focusNote:(a,p,w)=>B.focusNote(legacy(a),p,w)};
 })(typeof window==="object"?window:this);
