@@ -25,7 +25,7 @@ export function cleanSnapshot(raw){
  for(const k of ["blocker","stage","role","foundation","location","team","suppliers","budget","region"])if(!o[k])throw Error("Incomplete profile");
  if(!o.services.length||(o.services.includes("unsure")&&o.services.length>1)||o.services.includes("micro")&&!o.microDevice||o.digital.includes("booking")&&!o.platform||!o.digital.includes("email")&&!o.email)throw Error("Incomplete profile");
  o.target=date(a.target);
- const w=isObj(raw.work)?raw.work:{},out={tasks:{},purchases:{},costs:{},vendors:{},async scheduled(event,env,ctx){ctx.waitUntil(runFollowUps(env));}};
+ const w=isObj(raw.work)?raw.work:{},out={tasks:{},purchases:{},costs:{},vendors:{}};
  for(const k of taskIds){const x=w.tasks?.[k];if(isObj(x))out.tasks[k]={done:x.done===true,due:date(x.due),needsReview:x.needsReview===true};}
  for(const k of allowed.owned){const x=w.purchases?.[k];if(isObj(x)&&["planned","owned","ordered","received","skip"].includes(x.status))out.purchases[k]={status:x.status,cost:amount(x.cost),date:date(x.date)};}
  for(const k of costIds){const x=w.costs?.[k];if(isObj(x))out.costs[k]={amount:amount(x.amount),quantity:amount(x.quantity,100000),status:["estimate","quote","actual"].includes(x.status)?x.status:"estimate",cadence:["monthly","quarterly","annual"].includes(x.cadence)?x.cadence:"monthly",due:date(x.due)};}
@@ -90,4 +90,4 @@ export default {async fetch(req,env){
  if(path==="/api/plan/logout"&&req.method==="POST"){const t=sessionToken(req);if(t&&/^[a-f0-9]{64}$/.test(t))await query(env,"DELETE FROM plan_sessions WHERE token_hash=?",await hash(t)).run();return json({ok:true},200,{"Set-Cookie":cookie("",0)});}
  return json({error:"Not found."},404);
  }catch(e){return json({error:"The saved-plan request could not be completed. Your local plan is unchanged."},400);}
-}};
+},async scheduled(event,env,ctx){await runFollowUps(env,event.scheduledTime||Date.now());}};
