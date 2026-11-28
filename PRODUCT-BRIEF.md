@@ -8,6 +8,45 @@
 
 This brief consolidates the founder's conversations, a practitioner's discovery interviews, and the repository. It distinguishes the intended product from what exists. The founder's latest instructions take precedence over older notes. Update this document as decisions change; do not treat an earlier proposal as permanent approval.
 
+## Latest founder alignment — outcome-first product experience (November 28, 2026)
+
+This section supersedes earlier funnel, CTA, demo and design descriptions where they conflict. It records the founder's latest decisions and agreed direction, not a claim that these features are deployed.
+
+### Positioning
+**We sell the outcome, not the software. Give away the direction; sell the execution.** A practitioner is not looking to try a demo. She wants to resolve the chaos of opening her own practice. The assessment is how we understand her, the recommendations deliver immediate value, and the app makes the plan easier to execute. The product is the business-side companion, not an EHR or clinical system.
+
+### One continuous customer journey
+1. Landing page promises clarity. Target CTA: **Build my free medspa plan →**. Microcopy: **Free assessment. Personalized to your practice.** Switch this CTA only when it actually leads to a functioning personalized flow; preserve the existing truthful sample demo in the meantime.
+2. Free assessment: one relevant question at a time, elegant light card choices, soft transitions, adaptive questions. Capture state/locality, launch stage, services, professional roles, space/team, existing purchases/tools, budget and timing. Allow uncertainty; don't make people answer questions they cannot know yet.
+3. Generate one actual personalized practice plan, not a series of disconnected mini-reports. Show a useful consolidated free result with tailored recommended room/setup, equipment, supplier options, technology stack, opening/recurring costs, relevant questions and prioritized next steps. Give a downloadable free PDF of the same plan. Specific recommendations must be conditional on supported evidence and user circumstances.
+4. The result page **is the personalized application experience**. Populate the user's workspace from assessment data. Let them explore their own plan and experience connected interactions, not just view an empty app or switch into fictional Willow Aesthetics. Let meaningful changes update relevant tasks, costs, purchases and stack. Keep the free recommendations accessible; define which edits/progress are preview versus paid before charging.
+5. A polished personalized results email contains useful recommendations and a secure link back into the same private practice workspace. Immediate web results and email return both open the same plan; no repeated onboarding, no second sales questionnaire, no public links exposing business data. Email requires actual delivery infrastructure and consent for marketing separately. A PDF is a portable snapshot, not a second disconnected plan.
+6. Purchase unlocks continued use of the workspace already created, with saved progress, operating cost management and supported launch activities. No re-entry of answers or starting over. Current intended price remains $200 one-time, not a validated or finalized public offer; access duration, scope, support and terms still need agreement.
+7. Optional fixed-scope Digital Foundation IT implementation is offered in context when a customer needs help executing technology decisions. Owner retains account control; clinical content and professional judgments remain with qualified people.
+
+### What the app must understand
+Build around real opening and back-office decisions: location/lease, utilities and sink/plumbing questions, equipment exact model and maintenance, authorized suppliers, startup supplies and recurring tips/cartridges, product brands and account requirements, software plan capabilities and overlaps, booking/payment/forms/charting configuration, domain/email/phone/security/hardware, cleaning/waste, insurance, payroll/bookkeeping and renewals. Research relevant examples such as Circadia, Face Reality, Zemits, HydraFacial, SkinPen, Aesthetic Record, GlossGenius and Square; these names are examples to evaluate, not automatic recommendations or endorsements. Keep verified plan/model/source/date and unresolved questions with recommendations. Unknown costs are quote needed, never zero. Distinguish opening costs, recurring overhead, usage-based expenses, periodic renewals and actual cash due dates without double counting. Changes to services or equipment should propagate to relevant records while preserving unaffected progress.
+
+Use state and locality to surface relevant questions and professional review tasks. Do not claim nationwide licensing coverage, certify compliance or treat a checklist as authorization. Keep patient data, bookings, intake responses, consent records, photos, charts and patient payments in appropriate external practice systems.
+
+### Approved design and motion
+- Hero subheader: **From uncertainty to clarity.** Headline: **Open your own medspa with confidence.** Supporting copy: **Know what you need, what it will cost, and what to do next.**
+- Approved hero artwork: quiet warm ivory/champagne, faded iPhone Notes, spreadsheet and supplier list, one flowing path into a prominent light-mode tablet. No before/after room pictures, sticky-note clutter, extra floating benefit badges or competing arrows. Tablet is illustrative for now; replace it with real product visuals when available. The image represents how people naturally organize scattered thoughts, not simply a spa renovation.
+- Brand mark: recognizable ascending hand-drawn stairs with elegant gold star/orb at top, no literal trophy. Retain serif wordmark. Light app, not a dark UI.
+- Marketing website: editorial pacing, generous whitespace, asymmetrical composition, restrained serif/sans pairing, hairline dividers. Soft fade-in, slight upward movement, gentle blur-to-clear where appropriate, staggered one-time scroll reveals, restrained gold light along the arrow. Native scrolling, no scroll hijacking; respect reduced motion, mobile, performance, keyboard and CTA usability. Exact effects and spacing are design starting points, not hard requirements.
+- Founder reviewed the published animation and said it was much better; **landing page is satisfactory for now. Do not keep redesigning it.** Focus next on the actual personalized product. Do not alter the CTA to promise a free personalized plan until that flow works.
+
+### Next engineering milestone
+Inspect the existing assessment-to-launch-workspace branch and open PRs before touching code; do not assume the preview is production. Establish a shared practice model and deterministic rules/calculations, with one data source for assessment, recommendation, report, email and app. Prove a vertical slice: change a service/equipment choice, see related purchases and recurring costs update, complete a task, and return to preserved progress. Then implement secure persistent storage, authentication/access controls and email/paid entitlements as needed before promising cross-device access. Keep sample and real customer data separated. No clinical data. Test with real prospective owners beyond the initial design partner.
+
+### Acceptance criteria
+- The visitor can explain what they receive without hearing the words demo or software features.
+- Two materially different practice profiles produce meaningfully different plans, with existing resources respected.
+- Free recommendations are useful and consolidated; both return routes open the same workspace without re-entry.
+- At least one connected choice visibly changes the plan, purchases and cost view; unknown amounts and review dependencies are explicit.
+- Paid conversion is transparent and does not erase or hold the free result hostage.
+- No claims of deployment, legal clearance, validated demand or vendor suitability without evidence.
+
 ## 1. The business in one minute
 
 **Medspa Milestone is a guided launch companion for an independent practitioner opening a medspa. It turns her situation into an understandable roadmap, helps her choose what she needs, and gives her the next action to move toward opening.**
