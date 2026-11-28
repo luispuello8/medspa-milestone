@@ -1,0 +1,11 @@
+{
+  // Medspa Milestone public website. Static files only, no database.
+  // Separate from HomeFlow: own Worker, own folder, own domain.
+  "name": "medspa-milestone",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public", "not_found_handling": "404-page" },
+  "routes": [
+    { "pattern": "medspamilestone.com", "custom_domain": true },
+    { "pattern": "www.medspamilestone.com", "custom_domain": true }
+  ]
+}
