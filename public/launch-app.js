@@ -184,9 +184,9 @@ window.MMPlanBridge={
   var x=state.work.softwareComparison;if(x)safe.softwareComparison={current:x.current,alternative:x.alternative,verified:x.verified===true};
   return {answers:JSON.parse(JSON.stringify(state.answers)),work:safe};
  },
- restore:function(snapshot){
+ restore:function(snapshot,targetView){
   if(!snapshot||!M.ready(snapshot.answers)||!snapshot.work)return false;
-  var next=empty();next.answers=JSON.parse(JSON.stringify(snapshot.answers));next.work=Object.assign(next.work,JSON.parse(JSON.stringify(snapshot.work)));next.phase='workspace';state=next;scenarioChoice=null;save();go('results');return true;
+  var next=empty();next.answers=JSON.parse(JSON.stringify(snapshot.answers));next.work=Object.assign(next.work,JSON.parse(JSON.stringify(snapshot.work)));next.phase='workspace';state=next;scenarioChoice=null;save();go(['results','costs','digital','journey','purchases'].includes(targetView)?targetView:'results');return true;
  },
  clear:function(){state=empty();plan=null;scenarioChoice=null;lastAssessmentProgress=null;save();go('today');}
 };
