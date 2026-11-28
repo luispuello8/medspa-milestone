@@ -1,10 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" fill="none">
-<title>Gold trophy above a staircase</title>
-<defs><linearGradient id="gold" x1="98" y1="12" x2="140" y2="65" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF1C6"/><stop offset=".28" stop-color="#C99534"/><stop offset=".5" stop-color="#9A641B"/><stop offset=".73" stop-color="#E8BC65"/><stop offset="1" stop-color="#A66D22"/></linearGradient><linearGradient id="step" x1="13" y1="112" x2="125" y2="65" gradientUnits="userSpaceOnUse"><stop stop-color="#E7C99C"/><stop offset=".55" stop-color="#B88C50"/><stop offset="1" stop-color="#835421"/></linearGradient></defs>
-<path d="M8 111 Q32 88 63 89 M36 88 Q62 70 91 70 M65 67 Q91 51 119 54" stroke="url(#step)" stroke-width="5" stroke-linecap="round"/>
-<path d="M8 113 Q30 102 63 102 M36 91 Q63 81 91 81 M65 71 Q92 62 119 63" stroke="#D8B57F" stroke-width="2" opacity=".75" stroke-linecap="round"/>
-<path d="M104 13 H143 L140 26 Q138 43 124 47 Q110 43 107 26Z" fill="url(#gold)" stroke="#88551B" stroke-width="1.4"/>
-<path d="M104 17 H97 Q92 17 96 27 Q99 35 109 35 M143 17 H150 Q155 17 151 27 Q148 35 138 35" stroke="#AE772A" stroke-width="3" stroke-linecap="round"/>
-<path d="M119 45 H129 V52 Q129 56 135 57 L139 60 H109 L113 57 Q119 56 119 52Z" fill="url(#gold)" stroke="#88551B" stroke-width="1.1"/>
-<path d="M110 15 H137 M110 19 L113 30 Q115 38 119 39" stroke="#FFF2C9" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+<title>Hand-drawn ascending steps and golden milestone</title>
+<defs>
+ <linearGradient id="g" x1="12" y1="105" x2="137" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#C9A16A"/><stop offset=".5" stop-color="#A57437"/><stop offset="1" stop-color="#D7AD60"/></linearGradient>
+ <radialGradient id="orb"><stop stop-color="#EED098"/><stop offset="1" stop-color="#C2944E" stop-opacity="0"/></radialGradient>
+</defs>
+<path d="M9 106 Q19 99 29 99 H49 Q52 99 52 95 V81 Q52 78 56 78 H77 Q80 78 80 74 V60 Q80 57 84 57 H105 Q108 57 108 53 V39 Q108 36 112 36 H136" stroke="url(#g)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 110 Q25 105 41 105 M57 84 H73 M85 63 H101 M113 42 H132" stroke="#D8B784" stroke-width="1.7" stroke-linecap="round" opacity=".85"/>
+<circle cx="133" cy="19" r="17" fill="url(#orb)" opacity=".45"/>
+<path d="M133 5 Q135 15 145 19 Q135 21 133 32 Q131 21 121 19 Q131 16 133 5Z" fill="#C69A51" stroke="#A97636" stroke-width=".7"/>
+<circle cx="133" cy="19" r="2" fill="#FFF2D5"/>
 </svg>
