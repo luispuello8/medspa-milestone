@@ -5,7 +5,7 @@ const B=root.MMModel;
 const services=[["skin","Facials and skincare"],["micro","Microneedling"],["inject","Injectables"],["devices","Laser or energy-based treatments"],["body","Body treatments"],["unsure","Still deciding"]];
 const has=(a,id)=>Array.isArray(a.services)&&a.services.includes(id);
 const own=(a,id)=>Array.isArray(a.digital)&&a.digital.includes(id);
-const Q=B.Q.flatMap(q=>q.id==="services"?[
+const Q=B.Q.flatMap(q=>q.id==="blocker"?[{...q,title:"What’s your biggest challenge right now?",hint:"Choose one. We’ll prioritize it in your personalized plan."}]:q.id==="services"?[
 {id:"stage",title:"Where are you in your journey?",options:[["exploring","Exploring the idea"],["planning","Planning my practice"],["preparing","Preparing to open"],["operating","Already operating"]]},
 {id:"services",title:"What services are you planning to offer?",hint:"Select all that apply. Your choices shape your equipment, supplies and cost plan.",type:"multi",required:true,exclusive:"unsure",options:services},
 {id:"microDevice",title:"Where are you with microneedling equipment?",hint:"We will separate the equipment purchase from recurring supplies.",show:a=>has(a,"micro"),options:[["owned","I already own a device"],["consider","I am considering a device"],["unsure","Still deciding"]]}
@@ -124,5 +124,38 @@ function compareSoftware(amountA,amountB,verified){
 }
 function segment(a){return {stage:a.stage,blocker:a.blocker,services:[...a.services],budget:a.budget};}
 
-root.MMModel={...B,softwareSlots,capabilities,subscriptionRows,softwareOverlaps,validSubscription,scenario,insights,compareSoftware,segment,Q,questions,label,valid,ready,build,costRows:rows,costSummary:summary,commitments:commitments,reconcile,report,focusNote:(a,p,w)=>B.focusNote(legacy(a),p,w)};
+
+/* First-use guidance: assessment choices are preferences/evidence, not readiness scores. */
+function welcome(a,p,w={}){
+ const t=B.next(p,w),done=w.tasks||{};
+ const stages={exploring:"Exploring your options",planning:"Planning your practice",preparing:"Preparing to open",operating:"Building on your existing practice"};
+ const priority={business:"business setup",location:"finding the right space",room:"knowing what to buy",suppliers:"finding suppliers",digital:"choosing the right technology",costs:"keeping costs under control",unsure:"finding a clear starting point"};
+ const actions={
+  region:"Choose the state you intend to operate in, even if you haven't chosen a space yet.",
+  services:"Write down the services you want to explore first. You can change them as you learn.",
+  scope:"Write down your intended services and ask the appropriate licensing authorities or qualified advisers what you and your practice need to have in place.",
+  entity:"Gather the business setup and insurance decisions you've already made. Identify one unanswered question to take to your advisers.",
+  space:a.location==="looking"?"List the space requirements for your selected services before touring locations.": "Check your intended use, layout and who is responsible for any necessary changes with the property owner and appropriate authorities.",
+  rent:"Gather the rent, deposit, utilities and shared charges for your space.",
+  room:"Review the items you already own, then identify the next item that genuinely needs a quote.",
+  suppliers:"Choose one relevant supplier and ask for their account requirements and opening-order terms.",
+  tech:"Start by listing the tools you already use. Compare one practice platform against the capabilities you still need.",
+  costs:"Enter one known bill or written quote. Leave unpriced items blank.",
+  documents:"Identify one document or outside confirmation you still need to obtain.",
+  opening:"Review remaining outside confirmations with your qualified advisers."
+ };
+ const names={scope:"Clarify which requirements apply to your services",space:a.location==="looking"?"Know what your space needs":"Check the space you have",room:"Build your purchasing list",tech:"Review your existing tools first",costs:"Start with one real expense",suppliers:"Find the right supplier starting point",entity:"Organize your business decisions",region:"Choose your intended state",services:"Narrow your service menu"};
+ const assets=[];
+ if(a.location==="secured")assets.push("Space secured");else if(a.location==="found")assets.push("Space in mind");
+ if(a.owned&&a.owned.length)assets.push(a.owned.length+" room item"+(a.owned.length===1?"":"s")+" already owned");
+ if(a.digital&&a.digital.length)assets.push(a.digital.length+" digital tool"+(a.digital.length===1?"":"s")+" already identified");
+ if(a.suppliers==="accounts")assets.push("Supplier accounts identified");
+ if(a.foundation==="reviewed")assets.push("Business setup discussed with advisers");
+ if(a.microDevice==="owned"&&has(a,"micro"))assets.push("Microneedling device already owned");
+ const reasons={scope:"Your role, intended services and location affect which requirements need outside confirmation. This is not a determination of authorization.",space:"Knowing your room and its requirements helps you avoid purchases that do not fit.",tech:"Start with what you have so you do not pay twice for capabilities.",costs:"A real quote or bill is more useful than a made-up startup total."};
+ const next=t?{id:t.id,title:names[t.id]||t.title,action:actions[t.id]||t.how,why:reasons[t.id]||t.why}:null;
+ return {stage:stages[a.stage]||"Your practice",priority:priority[a.blocker]||priority.unsure,assets,next,location:a.region==="undecided"?"Location not decided":a.region,services:label("services",a.services),budget:label("budget",a.budget),scopeNote:a.stage==="operating"?"We'll help you organize what you already have and review any gaps, not treat you as if you're starting from zero.":"We'll keep the things you've already decided and guide you through what remains."};
+}
+
+root.MMModel={...B,welcome,softwareSlots,capabilities,subscriptionRows,softwareOverlaps,validSubscription,scenario,insights,compareSoftware,segment,Q,questions,label,valid,ready,build,costRows:rows,costSummary:summary,commitments:commitments,reconcile,report,focusNote:(a,p,w)=>B.focusNote(legacy(a),p,w)};
 })(typeof window==="object"?window:this);
