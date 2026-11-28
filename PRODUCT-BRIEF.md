@@ -1,7 +1,9 @@
 # Medspa Milestone — shared product brief
 
-**Updated:** November 28, 2026  
-**Audience:** The founder, Claude, ChatGPT, and future collaborators.  
+**Updated:** November 28, 2026
+
+**Audience:** The founder, Claude, ChatGPT, and future collaborators.
+
 **Purpose:** Keep product decisions consistent across conversations and implementation. Read this before proposing a new business model, changing the offer, or expanding the application.
 
 This brief consolidates the founder's conversations, a practitioner's discovery interviews, and the repository. It distinguishes the intended product from what exists. The founder's latest instructions take precedence over older notes. Update this document as decisions change; do not treat an earlier proposal as permanent approval.
@@ -170,8 +172,10 @@ The discovery interview also included bookkeeping, payroll, social posting, pati
 
 ## 10. Brand and interface decisions
 
-**Brand:** Medspa Milestone.  
-**Homepage promise:** “Open your own medspa with confidence.”  
+**Brand:** Medspa Milestone.
+
+**Homepage promise:** “Open your own medspa with confidence.”
+
 **Supporting brand line:** “Your dream. Your practice. One milestone at a time.”
 
 Keep the calm, warm, elegant identity: ivory, champagne, blush, terracotta, espresso, and sage, with the current staircase mark. Readability is part of the brand experience. The user wants to understand the screen quickly, especially inside the guided product.
