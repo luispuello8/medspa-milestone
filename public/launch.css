@@ -26,3 +26,34 @@
 @media (max-width:480px){.assessment-frame .choices{grid-template-columns:1fr;gap:8px;}.assessment-frame .choice{min-height:52px;padding:12px;}.assessment-frame .choice[aria-pressed=true]{padding:11px;}.assessment-frame .question-head{margin:20px 0 15px;}}
 @media(prefers-reduced-motion:no-preference){.assessment-frame .question-head,.assessment-frame .choices{animation:mmQuestionEnter .42s cubic-bezier(.22,1,.36,1) both;}@keyframes mmQuestionEnter{from{opacity:.55;transform:translateY(6px)}to{opacity:1;transform:none}}}
 @media(prefers-reduced-motion:reduce){.assessment-frame *{animation:none!important;transition:none!important;}}
+
+/* Compact luxury assessment: a small brand-led progress indicator, not a second page. */
+.assessment-frame{width:min(640px,calc(100% - 28px));padding:clamp(18px,3.2vw,32px);margin:clamp(12px,2.5vh,28px) auto 0;box-shadow:0 9px 30px #35251f06;border-radius:18px;}
+.assessment-progress{display:flex;align-items:center;justify-content:center;gap:12px;color:#73523b;font-size:13px;line-height:1.35;min-height:44px;}
+.assessment-progress span{display:grid;gap:2px;}.assessment-progress small{font-size:11px;color:var(--body);}
+.assessment-stairs{width:70px;height:42px;flex:none;overflow:visible;}
+.stairs-base,.stairs-lit{fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;}
+.stairs-base{stroke:#dfd2c3;}.stairs-lit{stroke:url(#assessment-gold);stroke-dasharray:100;stroke-dashoffset:var(--to);}
+.stairs-star{fill:#ded1c2;}.stairs-star.is-complete{fill:#b98736;filter:drop-shadow(0 0 4px #e0b868);}
+.assessment-frame .question-head{margin:18px 0 16px;}
+.assessment-frame h1{font-size:clamp(26px,3.4vw,36px);}
+.assessment-frame .hint{font-size:14px;margin-top:7px;}
+.assessment-frame .choices{gap:8px;}
+.assessment-frame .choice{min-height:58px;padding:10px 12px;border-radius:11px 3px 11px 3px;font-size:15px;}
+.assessment-frame .choice[aria-pressed=true]{padding:9px 11px;}
+.assessment-frame .actions{margin-top:16px;}
+.assessment-frame .muted{font-size:12px;}
+.result-welcome{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:6px 0 12px;}
+.result-welcome .assessment-progress{justify-content:flex-start;margin-bottom:14px;}
+.result-welcome h1{font-size:clamp(28px,3.5vw,40px);margin-bottom:5px;}
+.result-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.result-tile{display:flex;align-items:center;gap:12px;text-align:left;min-height:83px;border:1px solid #e2d6c9;background:#fffdf9;border-radius:11px;padding:13px;color:var(--ink);}
+.result-tile:hover{background:#f8eee3;border-color:#b99372;}.result-tile>span:nth-child(2){min-width:0;flex:1;display:grid;gap:3px;}
+.result-tile small{font-size:12px;line-height:1.4;}.result-tile-icon{color:var(--terra);}
+.result-keep{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;}
+.result-keep p{font-size:13px;}.result-keep .btn{flex:none;}
+.cost-disclosure{border-top:1px solid #e8dbd0;}.cost-disclosure summary{justify-content:space-between;gap:14px;padding:10px 0;}.cost-disclosure summary small{text-align:right;flex:none;}.cost-disclosure .cost-entry{border:none;padding-top:4px;}
+@media(max-width:480px){.assessment-frame .choices{grid-template-columns:repeat(2,minmax(0,1fr));}.assessment-frame .choice{min-height:54px;padding:9px;font-size:14px;gap:7px;}.assessment-frame .choice[aria-pressed=true]{padding:8px;}.result-tiles{grid-template-columns:1fr;gap:7px;}.result-tile{min-height:64px;padding:10px;}.result-welcome{gap:7px;}.result-keep{align-items:flex-start;}.result-keep .btn{font-size:13px;}}
+@media(max-width:340px){.assessment-frame .choices{grid-template-columns:1fr;}.result-keep{flex-wrap:wrap;}}
+@media(prefers-reduced-motion:no-preference){.stairs-lit{animation:stair-advance 650ms cubic-bezier(.22,1,.36,1) both;}@keyframes stair-advance{from{stroke-dashoffset:var(--from)}to{stroke-dashoffset:var(--to)}}.stairs-star.is-complete{animation:milestone-star 850ms ease-out both;}@keyframes milestone-star{from{opacity:.45}to{opacity:1}}}
+@media(prefers-reduced-motion:reduce){.stairs-lit,.stairs-star{animation:none!important;}}
