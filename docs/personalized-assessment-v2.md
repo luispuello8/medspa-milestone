@@ -31,3 +31,14 @@ Real browser testing at mobile/tablet/desktop widths, keyboard and reduced-motio
 6. Test both device ownership alternatives, empty vs explicit zero, cancel edits, existing purchases, and no horizontal overflow. Verify the PDF and existing homepage demo remain usable.
 
 No deployment performed.
+
+## Founder refinement — compact assessment and operating costs
+The owner wants a sleek, short visual experience, not a full-page questionnaire or a long wall of results. Use the branded ascending stairs to make assessment progress visible. Each completed step illuminates more of the gold staircase; the destination star lights at 100%. Adaptive question counts are reflected in the visible progress. Respect reduced motion. The website itself remains unchanged.
+
+Implemented in the same PR: a compact light assessment frame (max 640px), two-column choices when space permits, animated progress with accessible values, a smaller results screen with one next action and direct links to purchases, digital foundation, roadmap and review questions. All recommendations remain available in a single expandable section and the downloadable PDF. Cost editing uses expandable rows rather than a long wall of forms.
+
+Monthly overhead rows now support monthly, quarterly and annual bill frequencies, with a separately recorded optional payment date. The summary normalizes recurring commitments to monthly equivalents. The Costs and Today screens list the next recorded payment dates and actual bill amounts (or an estimated monthly purchase amount for pack-based entries). Blank remains unknown; explicit zero is allowed. No automatic recurrence, payment processing, reminders or cash-flow forecast is implemented.
+
+Additional checks: four model conditions (annual bill normalization, full bill amount and due date, explicit zero, owned device exclusion) and 13 simulated UI assertions passed on the revised version, covering assessment staircase progress, exclusive choices, result tiles, shared cost totals, annual billing, Today payment visibility, persistence and service removal. These are simulated event/markup checks, not visual browser tests. Browser layout, keyboard, PDF rendering and reduced-motion visual checks are still required before release. Secure cross-device accounts, email, verified recommendation catalogue and paid access remain outstanding.
+
+For the next development phase: connect secure plan persistence, transactional results email and opt-in segmented follow-ups, then paid entitlements; build out reviewed supplier/device/software catalogue and state-specific question pathways. Keep the recommendation output free and transparent. Do not describe the current preview as the completed paid product.
