@@ -62,9 +62,39 @@ function build(a){
  if(priority==='room'&&a.location!=='secured'&&!tasks.some(function(t){return t.id==='region'||t.id==='services';}))first=tasks.find(function(t){return t.id==='space';});
  var docs=[['license','Professional credentials and scope review','Appropriate licensing authorities'],['business','Business structure, registrations and permits','Qualified legal/tax advisers and authorities'],['insurance','Business and professional insurance','Insurer or broker'],['facility','Space and facility requirements','Property owner and relevant authorities'],['procedures','Service-specific SOPs and policies','Appropriately qualified clinical/professional reviewer'],['privacy','Privacy, records and security arrangements','Qualified privacy/security and professional advisers']];
  if(clinical)docs.push(['oversight','Clinical oversight, agreements and emergency procedures, if applicable','Appropriate licensing authorities and clinical/legal advisers']);
- return {profile:[['Services',label('services',a.services)],['Location',a.region==='undecided'?'Still deciding':a.region],['Background',label('role',a.role)],['Space',label('location',a.location)],['Budget',label('budget',a.budget)],['Opening goal',a.target||'Still deciding']],tasks:tasks,items:items,docs:docs,tech:tech,first:first.id,priority:priority,existing:existing};
+ var result={profile:[['Services',label('services',a.services)],['Location',a.region==='undecided'?'Still deciding':a.region],['Background',label('role',a.role)],['Space',label('location',a.location)],['Budget',label('budget',a.budget)],['Opening goal',a.target||'Still deciding']],tasks:tasks,items:items,docs:docs,tech:tech,first:first.id,priority:priority,existing:existing};
+ result.first=next(result,{tasks:{}}).id;return result;
 }
-function next(plan,work){var statuses=work&&work.tasks||{},pending=plan.tasks.filter(function(t){return !statuses[t.id]||!statuses[t.id].done;});var direct=pending.find(function(t){return t.id===plan.first;});return direct||pending.find(function(t){return t.area===plan.priority;})||pending[0]||null;}
+function priorityTasks(plan,work){
+ var statuses=work&&work.tasks||{},done=function(id){return !!(statuses[id]&&statuses[id].done);};
+ var pending=plan.tasks.filter(function(t){return !done(t.id);});
+ var required=pending.find(function(t){return t.id==='region'||t.id==='services';});
+ if(required)return [required];
+ var eligible=pending.filter(function(t){
+  if(t.id==='opening')return pending.length===1;
+  if(t.id==='room')return done('scope')&&done('space');
+  if(t.id==='rent')return done('space');
+  if(t.id==='documents')return done('scope');
+  return true;
+ });
+ if(!eligible.length)return pending;
+ var desired=plan.priority;
+ if(desired==='room'&&!done('space'))desired='location';
+ if(desired==='room'&&!done('scope')&&done('space'))desired='business';
+ var today=new Date().toISOString().slice(0,10);
+ function score(t){var x=statuses[t.id]||{};return (x.owner&&x.owner!=='Me'?1000:0)+(x.due&&x.due<=today?-100:0)+(t.area===desired?-35:0)+plan.tasks.indexOf(t);}
+ return eligible.slice().sort(function(a,b){return score(a)-score(b);});
+}
+function next(plan,work){return priorityTasks(plan,work)[0]||null;}
+function focusNote(a,plan,work){
+ var t=next(plan,work),d=work&&work.tasks||{},done=function(id){return !!(d[id]&&d[id].done);};
+ if(!t)return 'Review your outstanding external confirmations before deciding whether to open.';
+ if(!done('scope'))return 'Put cosmetic branding and major purchases aside while you understand which requirements apply to your services.';
+ if(!done('space'))return 'You can compare options now. Wait to commit to room furniture or build-out until the space and its requirements are clear.';
+ if(!has(a,'domain')&&!done('tech'))return 'Polishing social posts can wait. Establish control of your business name, domain and communication first.';
+ if(!done('suppliers'))return 'Avoid committing to large product bundles while you are confirming supplier requirements.';
+ return 'Choose one useful next action. Save optional upgrades and cosmetic refinements for later.';
+}
 function report(a,plan){
  return [{title:'Your starting point',lines:plan.profile.map(function(p){return p[0]+': '+p[1];})},
  {title:'Start here',lines:[plan.tasks.find(function(t){return t.id===plan.first;}).title,plan.tasks.find(function(t){return t.id===plan.first;}).why,plan.tasks.find(function(t){return t.id===plan.first;}).how]},
@@ -74,5 +104,5 @@ function report(a,plan){
  {title:'Prepare for outside review',lines:plan.docs.map(function(d){return d[1]+' — discuss with '+d[2]+'.';}).concat(['These are planning categories, not a definitive list of required documents. State- and service-specific requirements must be confirmed externally.'])},
  {title:'Keep moving forward',lines:['Set aside a short weekly planning review. Follow up on outstanding questions. Record what you purchase before ordering again. Use your interactive workspace to assign work and keep due dates in one place.','This is an educational starting plan based on your answers. It is not a clinical, legal, financial or regulatory determination. No approvals, purchases, applications or provider setup have occurred.']}];
 }
-root.MMModel={Q:Q,STATES:STATES,AREAS:AREAS,LINKS:LINKS,label:label,questions:questions,valid:valid,ready:ready,build:build,next:next,report:report};
+root.MMModel={Q:Q,STATES:STATES,AREAS:AREAS,LINKS:LINKS,label:label,questions:questions,valid:valid,ready:ready,build:build,next:next,priorityTasks:priorityTasks,focusNote:focusNote,report:report};
 })(typeof window==='object'?window:this);
