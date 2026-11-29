@@ -60,7 +60,7 @@
         // Finishing the assessment delivers a plan. Clarifying an undecided
         // answer belongs to a task the owner deliberately chooses afterwards.
         const action = completedAssessment
-          ? button(context.sample ? "Explore this example" : "Open my action plan", "guide-explore")
+          ? context.sample ? button("Explore this example", "guide-explore") : ""
           : button(step.primaryLabel || welcome.primaryLabel || "Start this step", "guide-task", row.task.id);
         const explanation = completedAssessment && row.task.id === "region"
           ? "Your state is still open. Explore your plan now and choose a location when you are ready."
@@ -122,11 +122,12 @@
     return `<details class="welcome-tools"><summary><span>${icon("digital")}Your technology starting point</span>${icon("chevron")}</summary><div class="welcome-tool-list">${items.map(item => `<div class="welcome-tool"><span class="welcome-tool-icon">${icon(item.icon)}</span><div><span class="tool-state">${esc(item.state)}</span><h3>${esc(item.title)}</h3><p>${esc(item.detail)}</p></div></div>`).join("")}</div><p class="welcome-tool-note">This records your choices and comparison options. It does not connect to these services.</p>${button("Review my technology", "nav", "digital", "link")}</details>`;
   }
 
-  function options(context) {
+  function options(context, returning) {
     if (context.sample) {
       return `<div class="welcome-options sample-options">${button(context.hasPersonalProgress ? "Return to my answers or plan" : "Make my own plan", context.hasPersonalProgress ? "return-personal" : "personalize", "", "secondary")}${button("Explore the full example", "guide-explore", "", "link")}<p class="welcome-storage">${context.hasPersonalProgress ? "Your own answers are kept separately." : "You can personalize your own plan whenever you are ready."}</p></div>`;
     }
 
+    if(!returning){return `<section class="welcome-save lean-save"><div><h2>Keep your personalized plan.</h2><p>${context.email?"Get a private email link to reopen your plan on another device.":"Download your report and keep exploring. Online saving is not available in this preview."}</p></div>${context.email?button("Email my plan link", "guide-email"):""}${button(context.email?"Continue without email":"Open my action plan","guide-explore","",context.email?"link":"primary")}<p class="welcome-storage">${context.storageAvailable===false?"Browser storage is unavailable. Download your report before leaving.":"Without online saving, your progress stays in this browser."}</p><div class="welcome-utilities">${button("Download my report","download","","link")}${button("Edit my answers","edit","","link")}</div></section>`;}
     const save = context.email
       ? `<div class="welcome-save"><span class="welcome-save-icon">${icon("email")}</span><div><h2>Keep your plan close.</h2><p>Save it with your email so you can return later.</p>${button("Save my free plan", "guide-email", "", "secondary")}</div></div>`
       : "";
@@ -136,7 +137,7 @@
   function screen(context, returning) {
     const welcome = context.M.welcome(context.a, context.p, context.w);
     const sample = context.sample;
-    const title = sample ? "See your next step take shape." : welcome.title || "Your practice is coming together.";
+    const title = sample ? "See your next step take shape." : returning && context.firstName ? "Welcome, "+context.firstName+"." : welcome.title || "Your practice is coming together.";
 
     return `<section class="frame welcome-frame ${returning ? "guide-frame" : "summary-frame"}" aria-label="${sample ? "Example practice roadmap" : "Your personalized starting plan"}">
       ${!sample ? `<div class="welcome-restart">${button("Start over", "reset", "", "link")}</div>` : ""}
@@ -148,7 +149,7 @@
       <section class="welcome-section" aria-label="Where to begin">${path(context, welcome, !returning)}</section>
       ${review(context, welcome)}
       ${technology(context)}
-      ${options(context)}
+      ${options(context, returning)}
     </section>`;
   }
 
