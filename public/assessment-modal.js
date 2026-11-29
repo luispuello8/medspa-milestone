@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   if (!window.HTMLDialogElement) return;
-  var dialog = null, frame = null, loading = null, lastFocus = null;
+  var dialog = null, frame = null, loading = null, lastFocus = null, openingPlan = false;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function build() {
     dialog = document.createElement('dialog');
@@ -21,6 +21,8 @@
   }
   function open() {
     if (!dialog) build();
+    openingPlan = false;
+    dialog.classList.remove('mm-full-plan');
     lastFocus = document.activeElement; var keepY = window.scrollY;
     if (!frame.src) frame.src = '/assessment?embed=1';
     document.documentElement.classList.add('mm-modal-lock');
@@ -29,7 +31,7 @@
     requestAnimationFrame(function () { requestAnimationFrame(function () { dialog.classList.add('is-open'); document.documentElement.classList.add('mm-modal-depth'); }); });
   }
   function close() {
-    if (!dialog || !dialog.open) return;
+    if (!dialog || !dialog.open || openingPlan) return;
     dialog.classList.remove('is-open'); document.documentElement.classList.remove('mm-modal-depth');
     var y = window.scrollY; setTimeout(function () { dialog.close(); window.scrollTo(0, y); document.documentElement.classList.remove('mm-modal-lock'); document.body.style.transformOrigin = ''; if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }, reduce ? 0 : 400);
   }
@@ -39,6 +41,21 @@
     e.preventDefault(); open();
   });
   window.addEventListener('message', function (e) {
-    if (e.origin === location.origin && e.data && e.data.mm === 'close-assessment') close();
+    if (!frame || !dialog || !dialog.open || e.origin !== location.origin || e.source !== frame.contentWindow || !e.data) return;
+    if (e.data.mm === 'close-assessment') { close(); return; }
+    if (e.data.mm !== 'open-completed-plan' || openingPlan) return;
+    if (e.data.persisted === true) {
+      // Both pages share the same storage; navigate to the real plan once, not a second assessment.
+      openingPlan = true;
+      window.location.assign('/assessment');
+      return;
+    }
+    // Storage can be blocked. Expand the same live frame rather than losing unsaved answers.
+    dialog.classList.add('mm-full-plan');
+    document.documentElement.classList.remove('mm-modal-depth');
+    document.body.style.transformOrigin = '';
+    dialog.setAttribute('aria-label','Your medspa plan');
+    frame.classList.add('is-ready');
+    loading.classList.add('is-hidden');
   });
 })();
