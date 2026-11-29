@@ -82,3 +82,12 @@
   .hero.hero--milestone .mm-story-replay { display: none; }
 }
 @media print { .hero.hero--milestone .mm-story-replay { display: none; } .mm-hero-story .mm-message,.mm-hero-story .mm-plan-card,.mm-hero-story .mm-plan-start,.mm-hero-story .mm-document-type tspan { opacity: 1 !important; animation: none !important; } .mm-hero-story .mm-typing { display: none; } .mm-hero-story .mm-path-base,.mm-hero-story .mm-path-underlay,.mm-hero-story .mm-path-origin,.mm-hero-story .mm-plan-halo,.mm-hero-story .mm-plan-label { animation: none !important; } }
+
+/* Inset, two-line document headers are intentionally smaller than the plan. */
+.mm-hero-story .mm-paper-icon-bg { fill:#dfe8db; }
+.mm-hero-story .mm-paper-icon { fill:none; stroke:#506449; stroke-width:1.4; stroke-linejoin:round; stroke-linecap:round; }
+.mm-hero-story .mm-paper-app { font-size:15px; font-weight:600; fill:#506449; letter-spacing:.1px; }
+.mm-hero-story .mm-paper-title { font-size:19px; font-weight:600; fill:#5b5a51; letter-spacing:-.25px; }
+.mm-hero-story .mm-paper-topic { font-size:15px; fill:#746f63; }
+.mm-hero-story .mm-paper-grid { font-size:15px; fill:#5b6657; }
+.mm-hero-story .mm-paper-notes .mm-document-notes { font-size:18px; }
