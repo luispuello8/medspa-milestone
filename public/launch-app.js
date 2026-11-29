@@ -40,6 +40,8 @@ if(state.phase==='workspace'){
  view=['results','today','journey','work','purchases','digital','costs','documents','guide','task','guide-complete'].includes(state.view)?state.view:state.guided?'guide':'results';
  selected=typeof state.selected==='string'?state.selected:'';
 }
+/* Opened from the website popup: a returning visitor starts on the guided path, not the full dashboard. */
+if(state.phase==='workspace'&&document.documentElement.classList.contains('embedded')){state.guided=true;view='guide';selected='';}
 function save(){
  state.view=view;
  state.selected=selected;
