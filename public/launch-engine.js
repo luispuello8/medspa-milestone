@@ -7,7 +7,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.1.0';
+  var VERSION = '1.2.0';
   var AREAS = ['business', 'location', 'suppliers', 'equipment', 'technology', 'finances'];
   var LIBRARIES = { services: 'svc', milestones: 'ms', equipment: 'eq', suppliers: 'sup', technology: 'tech', costs: 'cost', questions: 'q', resources: 'res', warnings: 'warn', coverage: 'cov' };
   var STATES = ['in_place', 'ready_to_explore', 'confirm_before_committing', 'later', 'not_applicable'];
@@ -538,6 +538,16 @@
     Object.values(byInstance).forEach(function (rows) { rows.sort(function (a,b) { return Number(!!unavailable(a)) - Number(!!unavailable(b)) || (rank[a.basis] === undefined ? 4 : rank[a.basis]) - (rank[b.basis] === undefined ? 4 : rank[b.basis]) || compare(b.date || '',a.date || '') || compare(a.id,b.id); }); rows.slice(1).forEach(function (r) { r.included = false; r.excludedReason = 'Another amount was selected for this same cost instance.'; }); });
     var unresolvedGroups = unique(raw.filter(function (l) { return l.comparisonKey && l.active !== false && !raw.some(function (other) { return other.comparisonKey === l.comparisonKey && other.included; }); }).map(function (l) { return l.comparisonKey; }));
     unresolvedGroups.forEach(function (group) { var first = raw.find(function (l) { return l.comparisonKey === group; }); raw.push({id:'unselected:' + group,slot:first.slot,itemKey:first.itemKey,label:'Choose a cost option: ' + (first.label || group),amount:null,cadence:first.cadence,kind:first.kind,basis:'unknown',included:true}); });
+    // Coverage is a recorded budgeting choice, not evidence that a bill is zero.
+    // Retain the entered amount and show a separate unknown until overlap is resolved.
+    raw.slice().forEach(function (line) {
+      if (!line.included || !['included','review'].includes(line.budgetCoverage)) return;
+      line.included = false;
+      line.excludedReason = line.coverageReason;
+      if (line.budgetCoverage === 'review') raw.push({id:'coverage:' + line.id,slot:line.slot,itemKey:line.itemKey,
+        label:'Review software coverage: ' + (line.label || 'saved bill'),amount:null,cadence:line.cadence,
+        kind:line.kind,basis:'unknown',included:true,coverageFor:line.id,reviewReason:line.coverageReason});
+    });
     var requirements = [];
     items.forEach(function (item) { item.costSlots.forEach(function (slot) { requirements.push({slot:slot,item:item}); }); });
     Array.from(neededSlots).forEach(function (slot) { if (!requirements.some(function (r) { return r.slot === slot; })) requirements.push({slot:slot,item:null}); });

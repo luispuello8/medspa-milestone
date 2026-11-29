@@ -31,6 +31,8 @@ Statuses describe preparation progress. “In place” does not mean a device is
 
 The document uses the project's ivory, sage, charcoal, blush and restrained champagne palette, generous margins, a staircase mark and consistent footer. White body pages and pale callouts keep the printable report practical. The first release embeds small ASCII subsets of DejaVu Sans and Serif, renamed `MMCompanion`, for consistent rendering without a network font fetch. The Bitstream Vera font permission and copyright notice are retained in `launch-pdf.js` and the subset font metadata. No runtime PDF or font dependency was added.
 
+The experience follow-up uses PDF renderer **1.1**: a larger serif wordmark with the staircase and star, softly rounded callouts, readable preparation-status pills, and a numbered roadmap path with the engine's first step highlighted. The numbered path shows sequence; it does not imply completed work. Meeting-sheet checkboxes are larger and their writing lines are labeled. These are renderer changes only: report content, ordering, canonical hash, amounts and private-return behavior remain unchanged. The fictional reference still has eight pages; long content continues normally. The renderer version is recorded separately in PDF metadata.
+
 The current English report transliterates accented Latin characters and replaces unsupported non-ASCII characters. Full multilingual typography is not implemented. Body text wraps using the actual embedded font advance widths; literal PDF strings escape parentheses and backslashes.
 
 ## Security and return links

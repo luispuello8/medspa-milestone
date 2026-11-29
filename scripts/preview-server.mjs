@@ -4,6 +4,7 @@ import http from 'node:http';
 import {readFile, stat, realpath} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {reviewResponse} from './review-preview.mjs';
 
 const publicRoot = fileURLToPath(new URL('../public/', import.meta.url));
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8',
@@ -13,7 +14,14 @@ const port = Number(process.env.PORT || 4173);
 const server = http.createServer(async (request, response) => {
   if (!['GET','HEAD'].includes(request.method)) { response.writeHead(405);response.end('Local preview is read only.');return; }
   try {
-    const pathname = decodeURIComponent(new URL(request.url, 'http://preview.local').pathname);
+    const previewUrl = new URL(request.url, 'http://preview.local');
+    const pathname = decodeURIComponent(previewUrl.pathname);
+    if (pathname === '/__review' || pathname.startsWith('/__review/')) {
+      const review = await reviewResponse(pathname, previewUrl.search);
+      if (!review) { response.writeHead(404);response.end('Review screen not found');return; }
+      response.writeHead(200,{'Content-Type':review.type,'Cache-Control':'no-store'});
+      response.end(request.method==='HEAD'?undefined:review.body);return;
+    }
     if (pathname.startsWith('/api/')) { response.writeHead(503,{'Content-Type':'application/json'});response.end('{"error":"Online services are not configured in the local preview."}');return; }
     const requested = path.resolve(publicRoot, '.' + pathname);
     if (requested !== publicRoot.replace(/\/$/,'') && !requested.startsWith(publicRoot)) { response.writeHead(404);response.end('Not found');return; }

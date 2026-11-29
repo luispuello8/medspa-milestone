@@ -121,7 +121,59 @@ function rows(a,p,w={}){
 }
 function commitments(r){return r.filter(x=>x.due&&x.unit!=="purchase").sort((a,b)=>a.due.localeCompare(b.due));}
 function summary(r){return Object.fromEntries(["startup","monthly"].map(g=>{const xs=r.filter(x=>x.group===g);return [g,{known:Math.round(xs.reduce((n,x)=>n+(x.known?x.total:0),0)*100)/100,unknown:xs.filter(x=>!x.known).length,knownCount:xs.filter(x=>x.known).length}];}));}
-function reconcile(before,after,w){const changed=k=>JSON.stringify(before[k])!==JSON.stringify(after[k]);let ids=[];if(["services","microDevice","region","role"].some(changed))ids.push("scope","room","suppliers","micro-quote","energy-quote","inject-quote","body-review","documents","opening","costs","space","tech");if(changed("location"))ids.push("space","rent","room","opening","costs");if(changed("owned"))ids.push("room","costs");if(["digital","platform","email"].some(changed))ids.push("tech","opening","costs");if(["team","foundation"].some(changed))ids.push("entity","staff-review","scope","opening","costs");if(changed("budget")||changed("stage"))ids.push("costs","opening");if(changed("suppliers"))ids.push("suppliers","micro-quote","energy-quote","inject-quote","opening");ids.forEach(id=>{if(w.tasks[id]?.done){w.tasks[id].done=false;w.tasks[id].needsReview=true;}});if(ids.includes("documents"))Object.values(w.docs||{}).forEach(d=>d.status="gathering");}
+/* Preparation records remain the owner's history. Profile edits request review
+   for related categories; they never replace that history or confer approval. */
+const documentContextFields={
+ license:["region","role","services"],
+ business:["region","role","services","foundation","location","team"],
+ insurance:["region","role","services","microDevice","location","team","owned"],
+ facility:["region","services","microDevice","location"],
+ procedures:["region","role","services","microDevice","team"],
+ privacy:["region","digital","platform","email","team"],
+ oversight:["region","role","services","microDevice","team","foundation"]
+};
+const documentChangeLabels={
+ region:"Your intended state changed.",role:"Your professional background changed.",
+ services:"Your planned services changed.",microDevice:"Your microneedling equipment plans changed.",
+ foundation:"Your business setup changed.",location:"Your space plans changed.",team:"Your team plans changed.",
+ owned:"Your recorded equipment changed.",digital:"Your technology setup changed.",
+ platform:"Your practice software changed.",email:"Your business email plans changed."
+};
+const documentStatuses=["not-started","gathering","prepared","discussed"];
+function documentAnswer(value){return Array.isArray(value)?[...new Set(value)].sort():value??null;}
+function documentContext(id,answers={}){
+ return Object.fromEntries((documentContextFields[id]||[]).map(key=>[key,documentAnswer(answers[key])]));
+}
+function documentReviewReasons(entry={}){
+ return [...new Set(Array.isArray(entry.reviewChanges)?entry.reviewChanges:[])].filter(key=>Object.hasOwn(documentChangeLabels,key)).map(key=>documentChangeLabels[key]);
+}
+function reconcileDocuments(before,after,w){
+ for(const [id,fields] of Object.entries(documentContextFields)){
+  const entry=w.docs?.[id];
+  if(!entry||typeof entry!=="object"||Array.isArray(entry))continue;
+  const recorded=(documentStatuses.includes(entry.status)&&entry.status!=="not-started")||!!entry.date||!!entry.note;
+  if(!recorded)continue;
+  const changed=fields.filter(key=>JSON.stringify(documentAnswer(before[key]))!==JSON.stringify(documentAnswer(after[key])));
+  if(!changed.length)continue;
+  entry.needsReview=true;
+  entry.reviewChanges=[...new Set([...(Array.isArray(entry.reviewChanges)?entry.reviewChanges:[]),...changed])].filter(key=>fields.includes(key));
+  entry.reviewContext=documentContext(id,after);
+ }
+}
+function saveDocumentRecord(id,prior={},values={},answers={},reviewed=false){
+ if(!Object.hasOwn(documentContextFields,id))throw Error("Unknown preparation category");
+ const status=documentStatuses.includes(values.status)?values.status:documentStatuses.includes(prior.status)?prior.status:"not-started";
+ const date=typeof values.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(values.date)&&!Number.isNaN(Date.parse(values.date))&&new Date(values.date).toISOString().slice(0,10)===values.date?values.date:"";
+ const entry={...prior,status,date,note:typeof values.note==="string"?values.note.slice(0,160):""};
+ if(reviewed===true){
+  entry.needsReview=false;
+  entry.reviewChanges=[];
+  entry.reviewedContext=documentContext(id,answers);
+  delete entry.reviewContext;
+ }
+ return entry;
+}
+function reconcile(before,after,w){const changed=k=>JSON.stringify(before[k])!==JSON.stringify(after[k]);let ids=[];if(["services","microDevice","region","role"].some(changed))ids.push("scope","room","suppliers","micro-quote","energy-quote","inject-quote","body-review","documents","opening","costs","space","tech");if(changed("location"))ids.push("space","rent","room","opening","costs");if(changed("owned"))ids.push("room","costs");if(["digital","platform","email"].some(changed))ids.push("tech","opening","costs");if(["team","foundation"].some(changed))ids.push("entity","staff-review","scope","opening","costs");if(changed("budget")||changed("stage"))ids.push("costs","opening");if(changed("suppliers"))ids.push("suppliers","micro-quote","energy-quote","inject-quote","opening");ids.forEach(id=>{if(w.tasks[id]?.done){w.tasks[id].done=false;w.tasks[id].needsReview=true;}});reconcileDocuments(before,after,w);}
 function report(a,p,w){const r=rows(a,p,w),s=summary(r);return B.report(legacy(a),p).concat([{title:"Opening and operating cost snapshot",lines:["Known opening amounts: "+(s.startup.knownCount?"$"+s.startup.known.toFixed(2):"Not yet estimated")+"; "+s.startup.unknown+" missing amounts.","Known monthly equivalents: "+(s.monthly.knownCount?"$"+s.monthly.known.toFixed(2):"Not yet estimated")+"; "+s.monthly.unknown+" missing amounts.","Partial planning amounts; not a cash forecast. Avoid counting the same expense twice.",...r.map(x=>x.title+": "+(x.known?"$"+x.total.toFixed(2)+" ("+x.status+")":"Quote needed")+" — "+x.group+(x.group==="monthly"&&x.unit!=="pack"&&x.known&&x.bill!=null?" | bill $"+x.bill.toFixed(2)+" "+x.cadence:"")+(x.due?" | next due "+x.due:""))]}]);}
 
 function scenario(a,work,enabled,owned){
@@ -395,5 +447,5 @@ function welcome(a,p,w={}){
  };
 }
 
-root.MMModel={...B,screens,screenValid,compatibleAnswers,welcome,roadmap,taskReadiness,next,priorityTasks,softwareSlots,capabilities,subscriptionRows,softwareOverlaps,validSubscription,scenario,insights,compareSoftware,segment,Q,questions,label,valid,ready,build,costRows:rows,costSummary:summary,commitments:commitments,reconcile,report,focusNote:(a,p,w)=>B.focusNote(legacy(a),p,w)};
+root.MMModel={...B,screens,screenValid,compatibleAnswers,welcome,roadmap,taskReadiness,next,priorityTasks,softwareSlots,capabilities,subscriptionRows,softwareOverlaps,validSubscription,scenario,insights,compareSoftware,segment,Q,questions,label,valid,ready,build,costRows:rows,costSummary:summary,commitments:commitments,reconcile,documentReviewReasons,saveDocumentRecord,report,focusNote:(a,p,w)=>B.focusNote(legacy(a),p,w)};
 })(typeof window==="object"?window:globalThis);

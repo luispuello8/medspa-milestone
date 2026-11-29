@@ -98,6 +98,7 @@ function sections(plan,options){
   ...lineBlocks,
   more(known.length-6,'recorded cost lines'),
   {type:'callout',tone:'blush',title:unknown.length?'Your open quotes tracker':'Keep the picture current',text:unknown.length?unknown.slice(0,5).map(function(c){return c.label||c.slot;}).join(' / ')+(unknown.length>5?' / and '+(unknown.length-5)+' more unpriced items.':'.'):'Update your recorded amounts as quotes, renewals and agreements change.'},
+  unknown.some(function(c){return c.coverageFor;})?{type:'note',text:'Software coverage needs review. Some saved bills may already be in your combined total or itemized tools. Those amounts remain saved and are not added again until you clarify their coverage in the workspace.'}:null,
   {type:'note',text:'Unknown amounts are not zero. Totals cover only the modeled rows, not a complete practice forecast. Monthly equivalents spread annual or quarterly bills for comparison; they are not the payment schedule.'}
  ]);
  var coverage=plan.coverage.map(function(c){var name=domains[c.domain]||areas[c.domain]||text(c.domain).replace(/_/g,' ')||'Requirements';var level=c.level==='researched'?'Researched in the listed scope':c.level==='partial'?'Partly researched':'Not yet researched';return name+': '+level;});
