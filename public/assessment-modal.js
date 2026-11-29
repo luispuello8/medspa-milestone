@@ -25,12 +25,13 @@
     if (!frame.src) frame.src = '/assessment?embed=1';
     document.documentElement.classList.add('mm-modal-lock');
     dialog.showModal(); window.scrollTo(0, keepY);
-    requestAnimationFrame(function () { requestAnimationFrame(function () { dialog.classList.add('is-open'); }); });
+    document.body.style.transformOrigin = '50% ' + Math.round(keepY + window.innerHeight / 2) + 'px';
+    requestAnimationFrame(function () { requestAnimationFrame(function () { dialog.classList.add('is-open'); document.documentElement.classList.add('mm-modal-depth'); }); });
   }
   function close() {
     if (!dialog || !dialog.open) return;
-    dialog.classList.remove('is-open');
-    var y = window.scrollY; setTimeout(function () { dialog.close(); window.scrollTo(0, y); document.documentElement.classList.remove('mm-modal-lock'); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }, reduce ? 0 : 400);
+    dialog.classList.remove('is-open'); document.documentElement.classList.remove('mm-modal-depth');
+    var y = window.scrollY; setTimeout(function () { dialog.close(); window.scrollTo(0, y); document.documentElement.classList.remove('mm-modal-lock'); document.body.style.transformOrigin = ''; if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }, reduce ? 0 : 400);
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href="/assessment"]');

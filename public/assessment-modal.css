@@ -1,5 +1,9 @@
 /* The assessment opens over the landing page: blurred page behind, an elegant sheet in front. */
 html.mm-modal-lock, html.mm-modal-lock body { overflow: hidden; }
+/* Depth: the landing page settles back, away from the plan, while the plan sheet comes forward. */
+html.mm-modal-lock { background: #e8dccf; }
+html.mm-modal-lock body { transition: transform .5s cubic-bezier(.22, 1, .36, 1), border-radius .5s ease; }
+html.mm-modal-depth body { transform: scale(.94); border-radius: 28px; }
 .mm-modal {
   border: 0; padding: 0; margin: auto; color: #3b241b;
   width: min(760px, calc(100% - 32px)); height: min(880px, calc(100% - 48px));
@@ -12,7 +16,7 @@ html.mm-modal-lock, html.mm-modal-lock body { overflow: hidden; }
 .mm-modal[open] { display: flex; }
 .mm-modal.is-open { opacity: 1; transform: none; }
 .mm-modal::backdrop { background: rgba(43, 26, 18, 0); backdrop-filter: blur(0); -webkit-backdrop-filter: blur(0); transition: background .42s ease, backdrop-filter .42s ease; }
-.mm-modal.is-open::backdrop { background: rgba(43, 26, 18, .30); backdrop-filter: blur(12px) saturate(1.05); -webkit-backdrop-filter: blur(12px) saturate(1.05); }
+.mm-modal.is-open::backdrop { background: rgba(43, 26, 18, .30); backdrop-filter: blur(14px) saturate(1.05); -webkit-backdrop-filter: blur(14px) saturate(1.05); }
 .mm-modal-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px 10px 22px; border-bottom: 1px solid rgba(201, 161, 106, .25); background: #fbf6ee; }
 .mm-modal-brand { display: flex; align-items: center; gap: 10px; font-family: "Bodoni Moda", Georgia, serif; font-size: 20px; color: #3b241b; }
 .mm-modal-brand img { width: 40px; height: 30px; }
@@ -29,8 +33,10 @@ html.mm-modal-lock, html.mm-modal-lock body { overflow: hidden; }
 @media (max-width: 640px) {
   .mm-modal { width: 100%; height: calc(100dvh - 10px); margin: auto 0 0; border-radius: 24px 24px 0 0; transform: translateY(48px); }
   .mm-modal-bar { padding-left: 16px; }
+  html.mm-modal-depth body { transform: scale(.92) translateY(-8px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .mm-modal, .mm-modal::backdrop, .mm-modal iframe { transition: none; transform: none; }
   .mm-modal-loading img { animation: none; }
+  html.mm-modal-lock body, html.mm-modal-depth body { transition: none; transform: none; }
 }
