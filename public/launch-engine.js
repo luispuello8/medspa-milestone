@@ -232,11 +232,11 @@
       var hasAmount = Number.isFinite(raw.amount) && !expired && !raw.stale;
       var bill = hasAmount ? round(raw.amount * (raw.quantity === undefined ? 1 : raw.quantity)) : null;
       if (bill !== null && !Number.isFinite(bill)) throw new EngineInputError(['Calculated cost is outside the supported range']);
-      var total = bill, monthly = null, included = raw.included !== false;
+      var total = bill, monthly = null, exact = null, included = raw.included !== false;
       if (raw.kind === 'recurring') {
         if (raw.cadence === 'per_use') monthly = hasAmount && Number.isFinite(raw.volume) ? round(bill * raw.volume) : null;
         else if (raw.cadence === 'per_renewal' || raw.cadence === 'one_time') monthly = null;
-        else monthly = hasAmount ? round(bill / (raw.cadence === 'annual' ? 12 : raw.cadence === 'quarterly' ? 3 : 1)) : null;
+        else { exact = hasAmount ? bill / (raw.cadence === 'annual' ? 12 : raw.cadence === 'quarterly' ? 3 : 1) : null; monthly = exact === null ? null : round(exact); }
         total = monthly;
       }
       if (total !== null && !Number.isFinite(total)) throw new EngineInputError(['Calculated cost is outside the supported range']);
@@ -245,7 +245,7 @@
       if (!included) return;
       var target = raw.kind === 'opening' ? opening : recurring;
       if (total === null) { target.unknown++; target.unknownIds.push(raw.id); }
-      else { target.known += total; target.knownCount++; }
+      else { target.known += exact !== null ? exact : total; target.knownCount++; }
     });
     [opening, recurring].forEach(function (s) { s.known = round(s.known); s.unknownIds.sort(); s.complete = s.unknown === 0 && s.knownCount > 0; });
     recurring.monthly = recurring.known;
@@ -559,6 +559,7 @@
       if (!definition) return;
       var b = definition.body, item = req.item;
       if (item && item.owned && b.kind === 'opening') return;
+      if (item && b.kind === 'opening' && array(profile.skippedEquipment).indexOf(item.ref.id) >= 0) return;
       var key = req.slot + '|' + (item ? item.key : 'general');
       if (generated.has(key)) return; generated.add(key);
       var matched = raw.some(function (l) { return l.slot === req.slot && l.included && (!l.itemKey || !item || l.itemKey === item.key); });

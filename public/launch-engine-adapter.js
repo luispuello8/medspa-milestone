@@ -87,7 +87,8 @@
       assets, subscriptions, suppliersInUse: [],
       suppliersConsidering: Object.entries(work.vendors || {}).filter(([, row]) => row.status !== 'skip')
         .map(([id]) => 'sup:' + id).filter(id => knowledge().records.some(record => record.id === id)),
-      completedMilestones: []
+      completedMilestones: [],
+      skippedEquipment: ['chair', 'light', 'stool', 'trolley', 'storage', 'linens'].filter(id => work.purchases?.[id]?.status === 'skip').map(id => 'eq:' + id)
     };
   }
   function legacyCostLine(row, work) {
@@ -130,7 +131,7 @@
       lines.push({ id: 'legacy:' + id, instanceId: 'legacy:' + id, slot: 'slot:' + slots[id],
         label: costNames[id] || id, amount: money(saved.amount),
         kind: opening ? 'opening' : 'recurring',
-        cadence: opening ? 'one_time' : id === 'micro-packs' ? 'per_use' : saved.cadence || 'monthly',
+        cadence: opening ? 'one_time' : id === 'micro-packs' ? 'per_use' : ['monthly', 'quarterly', 'annual'].includes(saved.cadence) ? saved.cadence : 'monthly',
         ...(id === 'micro-packs' ? { volume: money(saved.quantity) } : {}),
         basis: saved.status === 'actual' ? 'actual' : saved.status === 'quote' ? 'quote' : 'her_estimate',
         active: false, selected: true, committed: saved.committed === true,
@@ -147,11 +148,13 @@
     const args = input(answers, legacy, work, options);
     // One migration preserves the meaning of existing self-reported preparation.
     // It never manufactures an external confirmation from a legacy checkbox.
-    if (work.engine?.migrated !== true) {
+    // A legacy done mark counts whenever the item has no newer progress record, so progress for steps that were
+    // not in the plan on the day of migration is never lost. Un-ticking writes an explicit record, which wins.
+    {
       const current = E.buildPlan(args);
       for (const item of current.items) {
         const old = work.tasks?.[item.legacyId];
-        if (old?.done && !old.needsReview && !['region', 'services'].includes(item.legacyId)) {
+        if (old?.done && !old.needsReview && !args.progress.items[item.key] && !['region', 'services'].includes(item.legacyId)) {
           args.progress.items[item.key] = { state: 'done', materialVersion: item.ref.materialVersion,
             contextKey: item.contextKey };
         }

@@ -249,3 +249,20 @@ test('a broken knowledge bundle preserves a completed assessment instead of rest
   assert.match(a.root.innerHTML,/Your answers are safe/);
   assert.match(a.root.innerHTML,/Try my plan again/);
 });
+
+test('review fixes: legacy done marks survive migration, skipped purchases add no cost, odd cadences and rounding are safe',()=>{
+  // A done mark from older progress counts even if the item was not in the plan on the day migration ran.
+  const migrated=app(saved({work:{...saved().work,tasks:{tech:{done:true}},engine:{v:1,migrated:true,items:{},confirmations:{},costLines:[],acknowledgements:[]}}}));
+  const tech=migrated.plan().canonical.items.find(item=>item.legacyId==='tech');
+  assert.equal(tech.progress,'done');
+  // A purchase the owner chose to skip does not come back as an unpriced opening cost.
+  const skip=app(saved({answers:answers({owned:[]}),work:{...saved().work,purchases:{chair:{status:'skip'}}}}));
+  assert.ok(!skip.plan().canonical.costs.lines.some(line=>line.kind==='opening'&&/eq:chair/.test(line.itemKey||line.id)));
+  // An unexpected saved cadence for a removed service no longer blocks the whole plan.
+  const odd=app(saved({work:{...saved().work,costs:{'micro-service':{amount:'50',cadence:'weekly',status:'actual'}}}}));
+  assert.doesNotThrow(()=>odd.plan());
+  // Monthly equivalents are added exactly and rounded once: three $100 annual bills are $25.00 a month.
+  const line=n=>({id:'bill-'+n,instanceId:'bill-'+n,slot:'slot:insurance',amount:100,cadence:'annual',kind:'recurring',basis:'actual',selected:true});
+  const bills=app(saved({work:{...saved().work,engine:{v:1,migrated:true,items:{},confirmations:{},costLines:[line(1),line(2),line(3)],acknowledgements:[]}}}));
+  assert.equal(bills.plan().canonical.costs.recurring.known,25);
+});
