@@ -79,3 +79,30 @@ body .btn[data-bridge-cta]:hover { background:var(--mm-sage-dark); border-color:
 .tool-more { display:flex; justify-content:center; gap:12px; padding:14px 0 6px; }
 .tool-more .tool-fish { position:relative; flex:none; }
 .tool-more.is-waiting .tool-fish { opacity:0; }
+
+/* Audience banner: who Medspa Milestone is made for. */
+.audience-banner { background:linear-gradient(180deg,#fffdf9,#f8f1ea); border-top:1px solid #e3d2b4; border-bottom:1px solid #e3d2b4; padding:clamp(34px,5vw,56px) 0; text-align:center; position:relative; }
+.audience-banner::before, .audience-banner::after { content:''; position:absolute; left:50%; width:min(240px,40%); height:1px; transform:translateX(-50%); background:linear-gradient(90deg,transparent,#c9a05f,transparent); }
+.audience-banner::before { top:10px; } .audience-banner::after { bottom:10px; }
+.audience-eyebrow { margin:0 0 6px; font:600 12px/1 Inter, Arial, sans-serif; letter-spacing:.22em; text-transform:uppercase; color:#8a6a3a; }
+.audience-title { margin:0 auto clamp(22px,3vw,32px); max-width:22ch; font:500 clamp(26px,3.2vw,38px)/1.15 'Playfair Display', Georgia, serif; color:var(--mm-ink); letter-spacing:-.01em; }
+.audience-list { list-style:none; margin:0 auto; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); max-width:1180px; }
+.audience-note { display:block; margin-top:2px; font:600 11px/1.3 Inter, Arial, sans-serif; letter-spacing:.14em; color:#8a6a3a; }
+.audience-list li { display:flex; flex-direction:column; align-items:center; gap:12px; padding:4px clamp(10px,1.6vw,22px); }
+.audience-list li + li { border-left:1px solid #e3d2b4; }
+.audience-icon { width:52px; height:52px; border-radius:50%; display:grid; place-items:center; color:#a57b3b; background:#fffaf1; border:1px solid #e1c99c; box-shadow:0 0 0 5px #c9a05f14; }
+.audience-icon svg { width:26px; height:26px; }
+.audience-list h3 { margin:0 0 6px; font:500 clamp(18px,1.6vw,21px)/1.2 'Playfair Display', Georgia, serif; color:var(--mm-ink); }
+.audience-list p { margin:0; font-size:14.5px; line-height:1.5; color:#5d5850; }
+@media(max-width:1100px) and (min-width:721px){
+  .audience-list { grid-template-columns:repeat(6,minmax(0,1fr)); row-gap:28px; max-width:900px; }
+  .audience-list li { grid-column:span 2; }
+  .audience-list li:nth-child(4) { grid-column:2 / span 2; }
+  .audience-list li:nth-child(4) { border-left:0; }
+}
+@media(max-width:720px){
+  .audience-list { grid-template-columns:1fr; max-width:420px; }
+  .audience-list li { flex-direction:row; text-align:left; gap:16px; padding:16px 4px; }
+  .audience-list li + li { border-left:0; border-top:1px solid #e3d2b4; }
+  .audience-icon { flex:none; width:46px; height:46px; } .audience-icon svg { width:23px; height:23px; }
+}
