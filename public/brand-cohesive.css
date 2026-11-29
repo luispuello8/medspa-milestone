@@ -104,3 +104,8 @@ html.embedded, html.embedded body, .mm-modal, .mm-modal-bar, .mm-modal iframe { 
 .welcome-restart { display:flex; justify-content:flex-end; margin:-12px 0 0; }
 .welcome-restart .linkbtn { min-height:44px; font-size:.8125rem; font-weight:500; color:var(--mm-sage-dark); text-underline-offset:3px; }
 @media(max-width:480px) { .welcome-restart { margin:-8px 0 0; } }
+
+/* Third-party names are plain text; icons are our own neutral initials. */
+.tool-cloud .tool-mark.tool-initial { flex:0 0 30px; width:30px; height:30px; border-radius:7px; background:var(--mm-sage-soft); color:var(--mm-sage-dark); font:650 11px/1 Inter,Arial,sans-serif; letter-spacing:.02em; }
+.tool-cloud .tool-tile > div { min-width:0; }
+@media(max-width:460px){.tool-cloud .tool-mark.tool-initial{flex-basis:26px;width:26px;height:26px;font-size:10px}}
