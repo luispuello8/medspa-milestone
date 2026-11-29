@@ -10,6 +10,10 @@ This brief consolidates the founder's conversations, a practitioner's discovery 
 
 ## Current implementation review — guided first action (November 28, 2026)
 
+### Latest founder refinement — animated landing artwork
+
+The founder approved replacing only the hero's right-hand artwork with a phone conversation leading into an organized tablet plan. Preserve the accepted left headline, supporting copy, CTA, spacing and header. Keep the document checklist, budget sheet and supplier list softly grouped behind the devices. Use a fictional contact name (Emma), not a family member's real name. The phone's questions appear after brief typing dots; the final wish for a clear plan sends a warm gold light toward the tablet, whose plan cards come into view. Play this short sequence once on entering view, then hold the complete scene; provide a quiet replay control and a complete static view for reduced motion or unavailable JavaScript. This is illustrative product artwork, not a real chat, connected account or guarantee of launch readiness. Do not introduce fabricated cost figures. The focused hero branch and private review do not establish deployment to the public domain.
+
 The founder approved coding the research-informed **personal summary → explained roadmap → useful action → saved outcome** experience for review. This update builds on `chatgpt/personalized-assessment-v2`; it does not establish that either branch is on the public domain. The older implementation tables below describe their stated historical snapshot. For this development branch, use this section and the current code instead.
 
 - Keep the accepted homepage and the light ivory/champagne/sage identity. Refine the assessment result and guided product, with readable text, quiet line icons, a single highlighted next step, restrained transitions, and reduced-motion support.
