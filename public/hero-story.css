@@ -17,6 +17,7 @@
 .mm-hero-story .mm-document-topic { font-size: 17px; letter-spacing: .3px; }
 .mm-hero-story .mm-document-type tspan { opacity: 1; }
 .mm-hero-story .mm-message-text { font-size: 23px; letter-spacing: -.45px; }
+.mm-hero-story .mm-plan-label { transform-box: fill-box; }
 .mm-hero-story .mm-message { transform-box: fill-box; transform-origin: 50% 100%; }
 .mm-hero-story .mm-typing { opacity: 0; }
 .mm-hero-story .mm-typing circle { fill: #a69b93; }
@@ -27,22 +28,34 @@
 .mm-hero-story .mm-scene .mm-card-title { font-family: 'Playfair Display', Georgia, serif; font-size: 23px; font-weight: 500; fill: #49372f; }
 .mm-hero-story .mm-card-note { font-size: 13px; fill: #9b7c64; }
 .mm-hero-story .mm-plan-finish { font-size: 14px; fill: #8b785e; }
-.mm-hero-story .mm-path-base { stroke: #cf9b47; stroke-width: 4; opacity: .75; }
-.mm-hero-story .mm-path-light { stroke: #fff4cc; stroke-width: 4; filter: drop-shadow(0 0 5px #f2ba57) drop-shadow(0 0 12px #ffdc86); opacity: .7; }
-.mm-hero-story .mm-gold-connection-mobile,
-.mm-hero-story .mm-mobile-plan-label { display: none; }
-.hero.hero--milestone .mm-story-replay { position: absolute; bottom: 4%; right: 5%; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 12px; border: 1px solid #dcc9b4; border-radius: 24px; background: #fffbf2e8; color: #73543c; font: 12px Inter,Arial,sans-serif; cursor: pointer; }
+/* Papers stay secondary; the tablet is the destination. */
+.mm-hero-story .mm-paper-veil { opacity: .34; }
+.mm-hero-story .mm-plan-halo { opacity: .5; }
+/* The gold path: ivory underlay for contrast on any background, gold line, soft light. */
+.mm-hero-story .mm-path-underlay { stroke: #fff9ed; stroke-width: 11; opacity: .9; }
+.mm-hero-story .mm-path-base { stroke: #b98330; stroke-width: 5; }
+.mm-hero-story .mm-path-light { stroke: #fff4cc; stroke-width: 2.5; filter: drop-shadow(0 0 4px #f2ba57); opacity: .75; }
+.mm-hero-story .mm-path-origin { filter: drop-shadow(0 0 5px #f2ba57); }
+.mm-hero-story .mm-plan-label { filter: drop-shadow(0 3px 8px #8a5f2a26); }
+.mm-hero-story .mm-plan-label text { font-family: Inter, Arial, sans-serif; font-weight: 600; fill: #6f4b26; }
+.mm-hero-story .mm-plan-label-wide text { font-size: 27px; letter-spacing: -.2px; }
+.mm-hero-story .mm-plan-label-narrow text { font-size: 46px; letter-spacing: -.4px; }
+.mm-hero-story .mm-plan-label-narrow { display: none; }
+/* Replay is a quiet secondary control. */
+.hero.hero--milestone .mm-story-replay { position: absolute; bottom: 3%; right: 4%; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; min-width: 44px; padding: 6px 10px; border: 0; border-radius: 22px; background: transparent; color: #8d735d; font: 12px Inter,Arial,sans-serif; cursor: pointer; opacity: .8; }
 .hero.hero--milestone .mm-story-replay[hidden] { display: none; }
-.mm-hero-story .mm-story-replay svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-.mm-hero-story .mm-story-replay:hover { background: #fffdf8; border-color: #aa825b; }
-.mm-hero-story .mm-story-replay:focus-visible { outline: 2px solid #914524; outline-offset: 3px; }
+.mm-hero-story .mm-story-replay svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.mm-hero-story .mm-story-replay:hover { background: #fffaf1cc; color: #6f4b26; opacity: 1; }
+.mm-hero-story .mm-story-replay:focus-visible { outline: 2px solid #914524; outline-offset: 2px; opacity: 1; }
 @media (max-width: 620px) {
-  .mm-hero-story .mm-gold-connection-desktop { display: none; }
-  .mm-hero-story .mm-gold-connection-mobile { display: inline; }
-  .mm-hero-story .mm-mobile-path-underlay { stroke: #fff9ed; stroke-width: 17; opacity: .92; }
-  .mm-hero-story .mm-gold-connection-mobile .mm-path-base { stroke: #b37926; stroke-width: 8; opacity: 1; }
-  .mm-hero-story .mm-gold-connection-mobile .mm-path-light { stroke-width: 3.5; }
-  .mm-hero-story .mm-mobile-plan-label { display: inline; font-size: 55px; font-weight: 550; fill: #79552f; stroke: #fff7e9; stroke-width: 7; stroke-linejoin: round; paint-order: stroke fill; }
+  .mm-hero-story .mm-plan-label-wide { display: none; }
+  .mm-hero-story .mm-plan-label-narrow { display: inline; }
+  .mm-hero-story .mm-path-underlay { stroke-width: 19; }
+  .mm-hero-story .mm-path-base { stroke-width: 9; stroke: #b37926; }
+  .mm-hero-story .mm-path-light { stroke-width: 4; }
+  .mm-hero-story .mm-path-origin { r: 11; stroke-width: 4; }
+  .hero.hero--milestone .mm-story-replay { padding: 0; bottom: 1%; right: 2%; }
+  .hero.hero--milestone .mm-story-replay .mm-replay-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .mm-hero-story.is-playing .mm-document-type tspan { animation: mm-paper-type .12s var(--letter-at) ease-out both; }
@@ -52,9 +65,18 @@
   .mm-hero-story.is-playing .mm-typing circle:nth-of-type(2) { animation-delay: .1s; }
   .mm-hero-story.is-playing .mm-typing circle:nth-of-type(3) { animation-delay: .2s; }
   .mm-hero-story.is-playing .mm-path-light { stroke-dasharray: 30 100; animation: mm-gold-travel .85s 3.75s ease-out both; }
+  .mm-hero-story.is-playing .mm-path-base,
+  .mm-hero-story.is-playing .mm-path-underlay { stroke-dasharray: 100 100; animation: mm-path-draw .8s 3.75s cubic-bezier(.3,.6,.3,1) both; }
+  .mm-hero-story.is-playing .mm-path-origin { animation: mm-origin-glow .6s 3.6s ease-out both; }
+  .mm-hero-story.is-playing .mm-plan-halo { animation: mm-halo-rise 1s 3.95s ease-out both; }
+  .mm-hero-story.is-playing .mm-plan-label { animation: mm-label-arrive .5s 4.3s ease-out both; }
   .mm-hero-story.is-playing .mm-plan-start { animation: mm-plan-illuminate .7s 3.95s ease-out both; }
   .mm-hero-story.is-playing .mm-plan-card { animation: mm-card-arrive .45s var(--card-at) ease-out both; }
   .mm-hero-story.is-playing .mm-plan-logo { animation: mm-mark-light .8s 3.95s ease-out both; }
+  @keyframes mm-path-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+  @keyframes mm-origin-glow { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes mm-halo-rise { 0% { opacity: 0; } 60% { opacity: .85; } 100% { opacity: .5; } }
+  @keyframes mm-label-arrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   @keyframes mm-paper-type { from { opacity: 0; } to { opacity: 1; } }
   @keyframes mm-message-arrive { from { opacity: 0; transform: translateY(7px) scale(.97); } to { opacity: 1; transform: none; } }
   @keyframes mm-typing-window { 0%,90% { opacity: 1; } 100% { opacity: 0; } }
@@ -69,4 +91,4 @@
   .mm-hero-story .mm-typing { display: none; }
   .hero.hero--milestone .mm-story-replay { display: none; }
 }
-@media print { .hero.hero--milestone .mm-story-replay { display: none; } .mm-hero-story .mm-message,.mm-hero-story .mm-plan-card,.mm-hero-story .mm-plan-start,.mm-hero-story .mm-document-type tspan { opacity: 1 !important; animation: none !important; } .mm-hero-story .mm-typing { display: none; } }
+@media print { .hero.hero--milestone .mm-story-replay { display: none; } .mm-hero-story .mm-message,.mm-hero-story .mm-plan-card,.mm-hero-story .mm-plan-start,.mm-hero-story .mm-document-type tspan { opacity: 1 !important; animation: none !important; } .mm-hero-story .mm-typing { display: none; } .mm-hero-story .mm-path-base,.mm-hero-story .mm-path-underlay,.mm-hero-story .mm-path-origin,.mm-hero-story .mm-plan-halo,.mm-hero-story .mm-plan-label { animation: none !important; } }

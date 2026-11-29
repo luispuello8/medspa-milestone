@@ -48,3 +48,16 @@ The founder requested a clearer mobile connection between the phone's questions 
 Faint question-mark labels add recognizable choices to the papers: GlossGenius, Aesthetic Record and Square on the checklist; Circadia and Face Reality on the supplier sheet. Only Aesthetic Record and Circadia receive short letter-by-letter fades within the existing 4.9-second sequence. Full labels are visible by default, without JavaScript, under reduced motion, and after playback.
 
 Browser review at 390px and 320px confirmed the mobile arrow and destination label, complete static labels after playback, and no horizontal overflow (inner page widths 375px and 305px). The desktop review confirmed the original desktop arrow and complete phone/tablet contents. These checks used Chromium browser frames, not physical mobile devices. The scoped stylesheet is versioned at v3.
+
+## Refinement (Claude, November 28, 2026)
+
+The left side is unchanged. On the right:
+
+- **One arrow on every screen size.** The gold path now starts at a small gold point on the “I just want a clear plan” bubble. It passes between the devices and ends with its arrowhead on the tablet’s “Today” row. An ivory underlay keeps it readable over both bezels. During playback, the line draws itself from the message to the tablet, and the light follows it.
+- **“Your clear plan”** is an ivory pill with a gold sparkle above the tablet’s top-left corner. It appears on desktop and phones, in a larger size on phones, and fades in after the plan lights up.
+- **The tablet is the destination.** A soft gold halo rises around its screen during the reveal and stays at half strength. A gentle ivory veil, shaped as an oval, softens the three papers. It is masked away from both devices, so the papers stay secondary while their questions remain readable.
+- **Quiet replay.** The pill border and background are gone. Replay is a small text-and-icon control on desktop and icon-only on phones, with a 44 px tap area and the same accessible name.
+
+The static, no-JavaScript and reduced-motion versions show everything: all messages, the arrow, the label, the halo and the plan. Checked in Chrome at 1440 and 375 px, including frames during playback, with no sideways scroll and no console errors. `tests/hero-markup.test.mjs` covers the single path, both labels, the five supplier and software questions, no prices, and nothing hidden by default.
+
+Still open: the papers are part of the photograph. Grouping them closer behind the phone and the left side of the tablet needs a new background image. The supplier list still sits behind the tablet’s right side.
