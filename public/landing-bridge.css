@@ -51,7 +51,7 @@
 .snapshot-caption { color:#726f65; font:400 11px/1.5 var(--sans); margin:10px 0 0; }
 body .btn[data-bridge-cta] { background:var(--mm-sage); border-color:var(--mm-sage); color:#fff!important; border-radius:10px; }
 body .btn[data-bridge-cta]:hover { background:var(--mm-sage-dark); border-color:var(--mm-sage-dark); color:#fff!important; }
-body .btn[data-bridge-cta]:focus-visible { outline:2px solid #c9a05f; outline-offset:3px; }
+:is(#how,#details,#start) .btn[data-bridge-cta]:focus-visible { outline:2px solid #c9a05f; outline-offset:3px; }
 @media(prefers-reduced-motion:no-preference){ .bridge-prompt,#details .milestone-path li { transition:background .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease; } }
 @media(max-width:740px){ #how .emotion-questions { border-color:#62665a; } #details .journey-overview { min-height:0; } #start .closing-banner { grid-template-columns:1fr; } #start .closing-copy .btn { width:100%; } }
 @media(max-width:620px){ #details .milestone-path { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } #details .milestone-path li { flex-direction:column; align-items:flex-start; gap:7px; padding:12px; } #details .milestone-path h3 { font-size:14px; } #details .milestone-path p { font-size:12px; } #details .milestone-icon { width:34px;height:34px; } #details .milestone-icon svg { width:19px;height:19px; } #details .opening-day-action .btn,#technology .clarity-action .btn { width:100%; } }

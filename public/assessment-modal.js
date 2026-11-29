@@ -33,7 +33,9 @@
     // If storage was unavailable, the existing live results frame must stay full-screen.
     var keepFullPlan = dialog.classList.contains('mm-full-plan');
     lastFocus = document.activeElement; var keepY = window.scrollY;
-    if (!frame.src) frame.src = '/assessment?embed=1' + (priority ? '&priority=' + encodeURIComponent(priority) : '');
+    // A newly chosen concern reloads the questions with it; saved answers live in browser storage and only a fresh consultation is prefilled.
+    var want = '/assessment?embed=1' + (priority ? '&priority=' + encodeURIComponent(priority) : '');
+    if (!frame.src || (priority && frame.getAttribute('src') !== want)) { frame.classList.remove('is-ready'); loading.classList.remove('is-hidden'); frame.src = want; }
     document.documentElement.classList.add('mm-modal-lock');
     dialog.showModal(); window.scrollTo(0, keepY);
     document.body.style.transformOrigin = '50% ' + Math.round(keepY + window.innerHeight / 2) + 'px';
