@@ -41,7 +41,7 @@ if(state.phase==='workspace'){
  selected=typeof state.selected==='string'?state.selected:'';
 }
 /* Opened from the website popup: a returning visitor starts on the guided path, not the full dashboard. */
-if(state.phase==='workspace'&&document.documentElement.classList.contains('embedded')){state.guided=true;view='guide';selected='';}
+if(state.phase==='workspace'&&document.documentElement?.classList?.contains('embedded')){state.guided=true;view='guide';selected='';}
 function save(){
  state.view=view;
  state.selected=selected;
