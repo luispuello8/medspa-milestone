@@ -1,2 +1,6 @@
 # Preserve PDF byte offsets and avoid line-ending normalization or text diffs.
 *.pdf binary
+# Generated knowledge files are compared byte-for-byte by the compiler; keep LF on every platform.
+knowledge/** text eol=lf
+public/launch-knowledge.js text eol=lf
+docs/examples/*.json text eol=lf
