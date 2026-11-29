@@ -109,3 +109,10 @@ html.embedded, html.embedded body, .mm-modal, .mm-modal-bar, .mm-modal iframe { 
 .tool-cloud .tool-mark.tool-initial { flex:0 0 30px; width:30px; height:30px; border-radius:7px; background:var(--mm-sage-soft); color:var(--mm-sage-dark); font:650 11px/1 Inter,Arial,sans-serif; letter-spacing:.02em; }
 .tool-cloud .tool-tile > div { min-width:0; }
 @media(max-width:460px){.tool-cloud .tool-mark.tool-initial{flex-basis:26px;width:26px;height:26px;font-size:10px}}
+
+/* Hero supporting line: one clean line where it fits; otherwise two even lines, never a lone last word. */
+.hero.hero--milestone .lead { text-wrap: balance; }
+@media (min-width: 1100px) {
+  .hero.hero--milestone .milestone-hero-copy { container-type: inline-size; }
+  @supports (font-size: 1cqi) { .hero.hero--milestone .milestone-hero-copy > .lead { font-size: clamp(17px, 3.5cqi, 22.32px); max-width: none; } }
+}
