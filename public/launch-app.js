@@ -365,7 +365,7 @@ root.addEventListener('click',function(ev){var b=ev.target.closest('[data-action
  if(a==='routine'){w.routines[v]=week();save();notice='A small step that keeps you ahead.';render(false);return;}
  if(['archive','inbox-task','inbox-date'].indexOf(a)>=0){var x=w.inbox.find(function(x){return x.id===v&&!x.archived;});if(!x)return;if(a==='inbox-task'){w.custom.push({id:id(),area:'custom',title:x.title,how:x.body});x.archived=true;save();worktab('tasks');return;}if(a==='inbox-date'){w.calendarDraft=x.title;w.calendarSource=x.id;save();worktab('calendar');return;}x.archived=true;save();render(false);return;}
  if(a==='remove-date'){w.calendar=w.calendar.filter(function(x){return x.id!==v;});save();render(false);return;}
- if(a==='reset'&&window.confirm(state.sample?'Reset the example’s changes? Your own answers and progress will be kept.':'Clear this browser’s assessment and launch progress? Download your report first if you want to keep it.'))clearActiveState();
+ if(a==='reset'&&window.confirm(state.sample?'Reset the example’s changes? Your own answers and progress will be kept.':'Start a new assessment? This clears your current answers and launch progress in this browser. Download your report first if you want to keep it. Any previously saved online plan is not deleted.'))clearActiveState();
 });
 root.addEventListener('input',function(ev){
  var f=ev.target.closest('form[data-form="guided-cost"]');
