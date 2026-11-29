@@ -27,7 +27,7 @@
     window.clearTimeout(finishTimer);
     // Arm cleanup before changing the illustration. Nothing is hidden while
     // waiting for an image, an observer callback, or a replay animation frame.
-    finishTimer = window.setTimeout(finish, 4900);
+    finishTimer = window.setTimeout(finish, 5300);
     replay.setAttribute('aria-disabled', 'true');
     scene.classList.add('is-playing');
   }
