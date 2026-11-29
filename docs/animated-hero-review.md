@@ -40,3 +40,11 @@ The dedicated owner-private Sites review is used for visual review. Its static a
 The founder reported blank phone/tablet screens in the published review. The prior implementation relied on HTML inside SVG `foreignObject`, CSS 3D transforms and a loading class that hid the whole screen layer while image decoding completed. Both dependencies have been removed. The complete screen contents now exist as native SVG in the initial markup. Only actual playback adds an animation class, with a cleanup timer already armed; stalled decoding, observer callbacks or replay frames cannot leave a persistent hidden screen. Asset URLs are versioned to refresh the changed CSS and JavaScript.
 
 The focused `tests/hero-story.test.mjs` regression covers stalled asynchronous setup, missing or failing observers, cancellation, reduced-motion changes, timeout cleanup and keyboard replay focus. The browser review confirmed native SVG contents and full opacity for all four messages and three plan cards after playback. Physical Safari/iOS remains unavailable for direct verification.
+
+## Mobile direction and quiet document typing
+
+The founder requested a clearer mobile connection between the phone's questions and the tablet as the answer. At 620px and below, a longer, stronger gold curve starts beside the final phone wish and ends at the tablet's left edge. A pale outline separates it from the photographic background, and “Your clear plan” identifies the destination above the tablet. Desktop arrow geometry and all left-side hero markup remain unchanged.
+
+Faint question-mark labels add recognizable choices to the papers: GlossGenius, Aesthetic Record and Square on the checklist; Circadia and Face Reality on the supplier sheet. Only Aesthetic Record and Circadia receive short letter-by-letter fades within the existing 4.9-second sequence. Full labels are visible by default, without JavaScript, under reduced motion, and after playback.
+
+Browser review at 390px and 320px confirmed the mobile arrow and destination label, complete static labels after playback, and no horizontal overflow (inner page widths 375px and 305px). The desktop review confirmed the original desktop arrow and complete phone/tablet contents. These checks used Chromium browser frames, not physical mobile devices. The scoped stylesheet is versioned at v3.
