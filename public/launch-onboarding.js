@@ -127,13 +127,22 @@
       return `<div class="welcome-options sample-options">${button(context.hasPersonalProgress ? "Return to my answers or plan" : "Make my own plan", context.hasPersonalProgress ? "return-personal" : "personalize", "", "secondary")}${button("Explore the full example", "guide-explore", "", "link")}<p class="welcome-storage">${context.hasPersonalProgress ? "Your own answers are kept separately." : "You can personalize your own plan whenever you are ready."}</p></div>`;
     }
 
-    if(!returning){return `<section class="welcome-save lean-save"><div><h2>Keep your personalized plan.</h2><p>${context.email?"Get a private email link to reopen your plan on another device.":"Download your report and keep exploring. Online saving is not available in this preview."}</p></div>${context.email?button("Email my plan link", "guide-email"):""}${button(context.email?"Continue without email":"Open my action plan","guide-explore","",context.email?"link":"primary")}<p class="welcome-storage">${context.storageAvailable===false?"Browser storage is unavailable. Download your report before leaving.":"Without online saving, your progress stays in this browser."}</p><div class="welcome-utilities">${button("Download my report","download","","link")}${button("Edit my answers","edit","","link")}</div></section>`;}
+    if(!returning){return `<section class="welcome-save lean-save" id="welcome-save-slot"><div><h2>Keep your personalized plan.</h2><p>${context.email?"Get a private email link to reopen your plan on another device.":"Download your report and keep exploring. Online saving is not available in this preview."}</p></div>${context.email?button("Email my plan link", "guide-email"):""}${button(context.email?"Continue without email":"Open my action plan","guide-explore","",context.email?"link":"primary")}<p class="welcome-storage">${context.storageAvailable===false?"Browser storage is unavailable. Download your report before leaving.":"Without online saving, your progress stays in this browser."}</p><div class="welcome-utilities">${button("Download my report","download","","link")}${button("Edit my answers","edit","","link")}</div></section>`;}
     const save = context.email
       ? `<div class="welcome-save"><span class="welcome-save-icon">${icon("email")}</span><div><h2>Keep your plan close.</h2><p>Save it with your email so you can return later.</p>${button("Save my free plan", "guide-email", "", "secondary")}</div></div>`
       : "";
     return `<div class="welcome-options">${save}<div class="welcome-utilities">${button("View my full plan", "guide-explore", "", "link")}${button("Edit my answers", "edit", "", "link")}${button("Download my plan", "download", "", "link")}</div><p class="welcome-storage">${context.storageAvailable === false ? "This browser cannot keep your progress. Download a copy before leaving." : "Your work is kept in this browser. No payment is needed to explore."}</p></div>`;
   }
 
+  function practiceMirror(context, welcome) {
+    const a=context.a, M=context.M;
+    const selected=(a.services||[]).filter(x=>x!=="unsure");
+    const resources=(a.owned||[]).length, tools=(a.digital||[]).length;
+    const services=selected.length?M.label("services",selected):"Services still to choose";
+    const stage=M.label("stage",a.stage);
+    const stat=(n,label)=>`<div class="mirror-stat"><strong>${esc(n)}</strong><span>${esc(label)}</span></div>`;
+    return `<section class="practice-mirror" aria-label="Your practice snapshot"><p class="eyebrow">Your practice snapshot</p><h2>${esc(services)}</h2><p class="mirror-stage">${esc(stage)} · ${esc(welcome.location)}</p><div class="mirror-stats">${stat(selected.length,"Services selected")}${stat(resources,"Items already owned")}${stat(tools,"Tools in place")}</div><p class="mirror-note">${esc(resources?"Your purchasing plan starts with what you already own.":"Your purchasing plan will help you identify what you need.")}</p></section>`;
+  }
   function screen(context, returning) {
     const welcome = context.M.welcome(context.a, context.p, context.w);
     const sample = context.sample;
@@ -145,11 +154,12 @@
       ${sample || returning ? `<p class="eyebrow">${sample ? "Explore at your own pace" : "Your next useful step"}</p>` : ""}
       <h1 tabindex="-1">${esc(title)}</h1>
       <p class="welcome-lead">${esc(recognition(context, welcome))}</p>
+      ${!sample && !returning ? practiceMirror(context, welcome) : ""}
       ${context.notice ? `<p class="notice welcome-notice" role="status">${esc(context.notice)}</p>` : ""}
       <section class="welcome-section" aria-label="Where to begin">${path(context, welcome, !returning)}</section>
+      ${options(context, returning)}
       ${review(context, welcome)}
       ${technology(context)}
-      ${options(context, returning)}
     </section>`;
   }
 
