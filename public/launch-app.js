@@ -40,8 +40,15 @@ if(state.phase==='workspace'){
  view=['results','today','journey','work','purchases','digital','costs','documents','guide','task','guide-complete'].includes(state.view)?state.view:state.guided?'guide':'results';
  selected=typeof state.selected==='string'?state.selected:'';
 }
-/* Opened from the website popup: a returning visitor starts on the guided path, not the full dashboard. */
-if(state.phase==='workspace'&&document.documentElement?.classList?.contains('embedded')){state.guided=true;view='guide';selected='';}
+/* Returning visitors keep their saved workspace and resume it on the full page. */
+var handedOff=false;
+function handOffCompletedPlan(){
+ if(handedOff||state.phase==='assessment'||!document.documentElement?.classList?.contains('embedded')||!window.parent||window.parent===window)return;
+ // Never reload a plan whose latest answers could not be persisted.
+ var persisted=save();
+ handedOff=true;
+ try{window.parent.postMessage({mm:'open-completed-plan',persisted:persisted},location.origin);}catch(err){handedOff=false;}
+}
 function save(){
  state.view=view;
  state.selected=selected;
@@ -301,7 +308,7 @@ function workspace(){
  var body=view==='scenario'?scenarioView():view==='results'?result():view==='costs'?costsView():view==='journey'?journey():view==='work'?work():view==='purchases'?purchases():view==='digital'?digital():view==='documents'?docs():view==='task'?taskDetail():todayView();
  return '<div class="workspace"><nav class="rail" aria-label="Launch workspace"><p class="eyebrow">Your practice</p>'+NAV.map(function(n){return '<button type="button" data-action="nav" data-value="'+n[0]+'"'+(view===n[0]||view==='task'&&n[0]==='work'?' aria-current="page"':'')+'>'+icon(n[2])+n[1]+'</button>';}).join('')+'<div class="rail-foot">'+btn('Download PDF','download','','link')+btn('Start over','reset','','link')+'</div></nav><div class="workspace-main">'+(state.sample?'<div class="notice" role="status">Illustrative starter practice. '+btn(hasPersonalProgress()?'Return to my answers':'Personalize my plan','return-personal','','link')+'</div>':'')+(notice?'<div class="notice" role="status">'+esc(notice)+'</div>':'')+body+'<div class="workspace-footer">'+btn('Download report','download','','link')+' · '+btn('Start over','reset','','link')+'</div></div></div>';
 }
-function render(focus){if(state.phase!=='assessment'){try{plan=M.build(state.answers);}catch(err){state.phase='assessment';state.step=0;save();}}root.innerHTML=(volatile?'<p class="notice error" role="status">Browser storage is unavailable. Keep your PDF before closing this tab.</p>':'')+(state.phase==='assessment'?assessment():state.phase==='result'?onboardingSummary():workspace());if(document.body)document.body.dataset.mmPhase=state.phase==='workspace'&&state.guided?'guided':state.phase;if(window.MMPlanAccess?.sync)window.MMPlanAccess.sync();if(focus){var h=root.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}window.scrollTo(0,0);}}
+function render(focus){if(state.phase!=='assessment'){try{plan=M.build(state.answers);}catch(err){state.phase='assessment';state.step=0;save();}}root.innerHTML=(volatile?'<p class="notice error" role="status">Browser storage is unavailable. Keep your PDF before closing this tab.</p>':'')+(state.phase==='assessment'?assessment():state.phase==='result'?onboardingSummary():workspace());if(document.body)document.body.dataset.mmPhase=state.phase==='workspace'&&state.guided?'guided':state.phase;if(window.MMPlanAccess?.sync)window.MMPlanAccess.sync();if(focus){var h=root.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}window.scrollTo(0,0);}handOffCompletedPlan();}
 function go(v){view=v;notice='';save();render(true);}
 function worktab(v){view='work';tab=v;filter='';notice='';save();render(true);}
 function clearActiveState(){
