@@ -31,16 +31,13 @@
 /* Papers stay secondary; the tablet is the destination. */
 .mm-hero-story .mm-paper-veil { opacity: .34; }
 .mm-hero-story .mm-plan-halo { opacity: .5; }
-/* The gold path: ivory underlay for contrast on any background, gold line, soft light. */
-.mm-hero-story .mm-path-underlay { stroke: #fff9ed; stroke-width: 11; opacity: .9; }
-.mm-hero-story .mm-path-base { stroke: #b98330; stroke-width: 5; }
-.mm-hero-story .mm-path-light { stroke: #fff4cc; stroke-width: 2.5; filter: drop-shadow(0 0 4px #f2ba57); opacity: .75; }
-.mm-hero-story .mm-path-origin { filter: drop-shadow(0 0 5px #f2ba57); }
-.mm-hero-story .mm-plan-label { filter: drop-shadow(0 3px 8px #8a5f2a26); }
-.mm-hero-story .mm-plan-label text { font-family: Inter, Arial, sans-serif; font-weight: 600; fill: #6f4b26; }
-.mm-hero-story .mm-plan-label-wide text { font-size: 27px; letter-spacing: -.2px; }
-.mm-hero-story .mm-plan-label-narrow text { font-size: 46px; letter-spacing: -.4px; }
-.mm-hero-story .mm-plan-label-narrow { display: none; }
+/* No arrowhead or permanent label; the light finishes at the staircase. */
+.mm-hero-story .mm-path-light { stroke: #f9d68e; stroke-width: 4; stroke-dasharray: 13 87; opacity: 0; filter: drop-shadow(0 0 4px #e8ac4d); }
+.mm-hero-story .mm-logo-halo { opacity: .36; filter: blur(5px); }
+.mm-hero-story .mm-logo-travel { stroke-dasharray: 100; stroke-dashoffset: 0; opacity: .35; }
+.mm-hero-story .mm-logo-star { filter: drop-shadow(0 0 7px #edbc5e); }
+.mm-hero-story .mm-document-labels { opacity: .8; }
+.mm-hero-story .mm-document-notes { opacity: .9; }
 /* Replay is a quiet secondary control. */
 .hero.hero--milestone .mm-story-replay { position: absolute; bottom: 3%; right: 4%; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; min-width: 44px; padding: 6px 10px; border: 0; border-radius: 22px; background: transparent; color: #8d735d; font: 12px Inter,Arial,sans-serif; cursor: pointer; opacity: .8; }
 .hero.hero--milestone .mm-story-replay[hidden] { display: none; }
@@ -48,12 +45,7 @@
 .mm-hero-story .mm-story-replay:hover { background: #fffaf1cc; color: #6f4b26; opacity: 1; }
 .mm-hero-story .mm-story-replay:focus-visible { outline: 2px solid #914524; outline-offset: 2px; opacity: 1; }
 @media (max-width: 620px) {
-  .mm-hero-story .mm-plan-label-wide { display: none; }
-  .mm-hero-story .mm-plan-label-narrow { display: inline; }
-  .mm-hero-story .mm-path-underlay { stroke-width: 19; }
-  .mm-hero-story .mm-path-base { stroke-width: 9; stroke: #b37926; }
-  .mm-hero-story .mm-path-light { stroke-width: 4; }
-  .mm-hero-story .mm-path-origin { r: 11; stroke-width: 4; }
+  .mm-hero-story .mm-path-light { stroke-width: 5; }
   .hero.hero--milestone .mm-story-replay { padding: 0; bottom: 1%; right: 2%; }
   .hero.hero--milestone .mm-story-replay .mm-replay-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
@@ -64,15 +56,12 @@
   .mm-hero-story.is-playing .mm-typing circle { animation: mm-dot .5s 9 ease-in-out; }
   .mm-hero-story.is-playing .mm-typing circle:nth-of-type(2) { animation-delay: .1s; }
   .mm-hero-story.is-playing .mm-typing circle:nth-of-type(3) { animation-delay: .2s; }
-  .mm-hero-story.is-playing .mm-path-light { stroke-dasharray: 30 100; animation: mm-gold-travel .85s 3.75s ease-out both; }
-  .mm-hero-story.is-playing .mm-path-base,
-  .mm-hero-story.is-playing .mm-path-underlay { stroke-dasharray: 100 100; animation: mm-path-draw .8s 3.75s cubic-bezier(.3,.6,.3,1) both; }
-  .mm-hero-story.is-playing .mm-path-origin { animation: mm-origin-glow .6s 3.6s ease-out both; }
-  .mm-hero-story.is-playing .mm-plan-halo { animation: mm-halo-rise 1s 3.95s ease-out both; }
-  .mm-hero-story.is-playing .mm-plan-label { animation: mm-label-arrive .5s 4.3s ease-out both; }
+  .mm-hero-story.is-playing .mm-path-light { animation: mm-gold-travel .8s 3.65s ease-in-out both; }
+  .mm-hero-story.is-playing .mm-logo-halo { animation: mm-stair-halo .7s 4.15s ease-out both; }
+  .mm-hero-story.is-playing .mm-logo-travel { animation: mm-stair-travel .5s 4.1s ease-out both; }
+  .mm-hero-story.is-playing .mm-logo-star { animation: mm-star-arrive .6s 4.45s ease-out both; }
   .mm-hero-story.is-playing .mm-plan-start { animation: mm-plan-illuminate .7s 3.95s ease-out both; }
   .mm-hero-story.is-playing .mm-plan-card { animation: mm-card-arrive .45s var(--card-at) ease-out both; }
-  .mm-hero-story.is-playing .mm-plan-logo { animation: mm-mark-light .8s 3.95s ease-out both; }
   @keyframes mm-path-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
   @keyframes mm-origin-glow { from { opacity: 0; } to { opacity: 1; } }
   @keyframes mm-halo-rise { 0% { opacity: 0; } 60% { opacity: .85; } 100% { opacity: .5; } }
@@ -81,7 +70,10 @@
   @keyframes mm-message-arrive { from { opacity: 0; transform: translateY(7px) scale(.97); } to { opacity: 1; transform: none; } }
   @keyframes mm-typing-window { 0%,90% { opacity: 1; } 100% { opacity: 0; } }
   @keyframes mm-dot { 0%,100% { transform: translateY(0); opacity: .55; } 50% { transform: translateY(-3px); opacity: 1; } }
-  @keyframes mm-gold-travel { 0% { opacity: 0; stroke-dashoffset: 35; } 15% { opacity: 1; } 80% { stroke-dashoffset: -100; opacity: 1; } 100% { stroke-dasharray: 100 0; stroke-dashoffset: 0; opacity: .7; } }
+  @keyframes mm-gold-travel { 0% { opacity: 0; stroke-dashoffset: 13; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: -100; } }
+  @keyframes mm-stair-halo { from { opacity: .1; } 55% { opacity: .95; } to { opacity: .36; } }
+  @keyframes mm-stair-travel { from { stroke-dashoffset: 100; opacity: .8; } to { stroke-dashoffset: 0; opacity: .35; } }
+  @keyframes mm-star-arrive { from { filter: none; } 55% { filter: drop-shadow(0 0 15px #edbc5e); } to { filter: drop-shadow(0 0 7px #edbc5e); } }
   @keyframes mm-card-arrive { from { opacity: .18; transform: translateY(7px); } to { opacity: 1; transform: none; } }
   @keyframes mm-plan-illuminate { 0% { opacity: .45; filter: none; } 55% { opacity: 1; filter: drop-shadow(0 0 9px #e6b95d55); } 100% { opacity: 1; filter: drop-shadow(0 0 4px #e6b95d20); } }
   @keyframes mm-mark-light { 0% { filter: none; } 50% { filter: drop-shadow(0 0 10px #e5ae46); } 100% { filter: drop-shadow(0 0 3px #e6c57c77); } }
