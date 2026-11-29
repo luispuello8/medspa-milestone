@@ -76,5 +76,6 @@ body .btn[data-bridge-cta]:hover { background:var(--mm-sage-dark); border-color:
 .tool-fish { position:absolute; left:0; top:0; width:34px; height:34px; border-radius:50%; background:#fffdf9; border:1px solid #ddd3c6; box-shadow:0 6px 14px #35332e26; display:grid; place-items:center; overflow:hidden; pointer-events:none; z-index:4; }
 .tool-fish img { width:24px; height:24px; display:block; }
 .tool-fish svg { width:18px; height:18px; display:block; }
-.tool-question { transition:opacity .35s ease; }
-.tool-chaos.is-crowded .tool-question { opacity:.15; }
+.tool-more { display:flex; justify-content:center; gap:12px; padding:14px 0 6px; }
+.tool-more .tool-fish { position:relative; flex:none; }
+.tool-more.is-waiting .tool-fish { opacity:0; }
