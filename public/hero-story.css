@@ -17,7 +17,6 @@
 .mm-hero-story .mm-document-topic { font-size: 17px; letter-spacing: .3px; }
 .mm-hero-story .mm-document-type tspan { opacity: 1; }
 .mm-hero-story .mm-message-text { font-size: 23px; letter-spacing: -.45px; }
-.mm-hero-story .mm-plan-label { transform-box: fill-box; }
 .mm-hero-story .mm-message { transform-box: fill-box; transform-origin: 50% 100%; }
 .mm-hero-story .mm-typing { opacity: 0; }
 .mm-hero-story .mm-typing circle { fill: #a69b93; }
@@ -30,7 +29,6 @@
 .mm-hero-story .mm-plan-finish { font-size: 14px; fill: #8b785e; }
 /* Papers stay secondary; the tablet is the destination. */
 .mm-hero-story .mm-paper-veil { opacity: .34; }
-.mm-hero-story .mm-plan-halo { opacity: .5; }
 /* No arrowhead or permanent label; the light finishes at the staircase. */
 .mm-hero-story .mm-path-light { stroke: #f9d68e; stroke-width: 4; stroke-dasharray: 13 87; opacity: 0; filter: drop-shadow(0 0 4px #e8ac4d); }
 .mm-hero-story .mm-logo-halo { opacity: .36; filter: blur(5px); }

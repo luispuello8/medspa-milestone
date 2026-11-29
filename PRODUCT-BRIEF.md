@@ -12,6 +12,16 @@ This brief consolidates the founder's conversations, a practitioner's discovery 
 
 [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) is the mandatory visual and interaction standard across the landing page, assessment, results, workspace, PDF and email. Sage is action, gold is progress. No brown primary CTAs, oversized arrow or floating plan badge. Complete the assessment directly into one full-page personalized plan. These instructions supersede any conflicting older descriptions below. Source and staging verification remain separate.
 
+## Latest founder refinement — assessment completion (November 28, 2026)
+
+Finishing the assessment must immediately deliver a useful result. The first mobile viewport should show recognition, the recommended starting priority, and a clear way into the action plan. Keep the completed gold stair cue compact; place the detailed profile and existing-assets recap behind a disclosure after the recommended action.
+
+The main result button opens the owner's populated action-plan overview. It must not start another questionnaire or immediately ask the owner to resolve an answer they deliberately left undecided. State, services, and other unknowns remain explicitly unresolved, with their real task prerequisites intact. Further clarification happens only when the owner deliberately opens that task or edits their answers. Preserve existing answers, recorded work, and separate example progress.
+
+The founder subsequently requested a softer success feeling in the result and product: warm ivory with blush pink and sage green, primary actions (now sage, per DESIGN-SYSTEM.md), and gentle fades between screens. Keep the gold staircase, existing readable type, and compact completion layout. Motion belongs to navigation, not field edits; reduced-motion preferences receive a static presentation. The state picker must retain the chosen option without replacing and refocusing the native control.
+
+This is a development change documented in `docs/assessment-completion-review.md`; publication requires a separately verified deployment.
+
 ## Current implementation review — guided first action (November 28, 2026)
 
 ### Latest founder refinement — animated landing artwork
@@ -28,7 +38,7 @@ The founder approved coding the research-informed **personal summary → explain
 - **Latest founder refinement: introduce money later.** Remove the budget question from initial onboarding and keep cost-entry, rent-comparison and device-quote tasks out of the initial guided path. Preserve existing saved budgets and all full-plan cost features. The welcome should emphasize understanding, orientation and a useful next decision; cost planning is available when the owner chooses to explore it.
 - The optional cost action records an amount, billing frequency, and estimate/quote/bill status into the existing cost model. Show the monthly equivalent and a plainly labeled partial total. Unknown costs remain unknown; adding one bill does not complete the entire cost review. Broad cost ranges are a future content layer that must use maintained sources, assumptions and dates; do not invent prices or imply personalized quotes.
 - **Latest founder refinement: visibly illuminate the staircase after every completed assessment step.** Use a warm gold traveling highlight and soft glow, with a fuller star glow at the completed plan. Keep interaction immediate and replace movement with a steady highlight under reduced motion.
-- If the practice's state or services are unknown, guide the owner to update those answers. A completed checkbox cannot substitute for the missing information or for outside professional confirmation.
+- If the practice's state or services are unknown, keep those decisions open in the result. Offer clarification when the owner chooses the corresponding task; do not force another question before the plan. A completed checkbox cannot substitute for the missing information or for outside professional confirmation.
 - Keep example and personal progress separate. Entering the example, reloading, and returning must preserve partial assessment answers and recorded work. Example content is labeled and cannot be saved over an online personal plan.
 - Offer email saving after useful value, without forcing it before the first action. Online access still depends on the existing Worker, storage, and email configuration; a static review copy supports browser-local work only.
 - Existing vendors are recorded choices; comparison options are conditional suggestions. Showing Google, Square, or another provider is not a connection, partnership, or suitability guarantee.

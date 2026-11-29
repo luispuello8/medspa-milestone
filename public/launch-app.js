@@ -308,7 +308,27 @@ function workspace(){
  var body=view==='scenario'?scenarioView():view==='results'?result():view==='costs'?costsView():view==='journey'?journey():view==='work'?work():view==='purchases'?purchases():view==='digital'?digital():view==='documents'?docs():view==='task'?taskDetail():todayView();
  return '<div class="workspace"><nav class="rail" aria-label="Launch workspace"><p class="eyebrow">Your practice</p>'+NAV.map(function(n){return '<button type="button" data-action="nav" data-value="'+n[0]+'"'+(view===n[0]||view==='task'&&n[0]==='work'?' aria-current="page"':'')+'>'+icon(n[2])+n[1]+'</button>';}).join('')+'<div class="rail-foot">'+btn('Download PDF','download','','link')+btn('Start over','reset','','link')+'</div></nav><div class="workspace-main">'+(state.sample?'<div class="notice" role="status">Illustrative starter practice. '+btn(hasPersonalProgress()?'Return to my answers':'Personalize my plan','return-personal','','link')+'</div>':'')+(notice?'<div class="notice" role="status">'+esc(notice)+'</div>':'')+body+'<div class="workspace-footer">'+btn('Download report','download','','link')+' · '+btn('Start over','reset','','link')+'</div></div></div>';
 }
-function render(focus){if(state.phase!=='assessment'){try{plan=M.build(state.answers);}catch(err){state.phase='assessment';state.step=0;save();}}root.innerHTML=(volatile?'<p class="notice error" role="status">Browser storage is unavailable. Keep your PDF before closing this tab.</p>':'')+(state.phase==='assessment'?assessment():state.phase==='result'?onboardingSummary():workspace());if(document.body)document.body.dataset.mmPhase=state.phase==='workspace'&&state.guided?'guided':state.phase;if(window.MMPlanAccess?.sync)window.MMPlanAccess.sync();if(focus){var h=root.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}window.scrollTo(0,0);}handOffCompletedPlan();}
+var lastRenderedScreen=null;
+function screenKey(){
+ var detail=state.phase==='assessment'?M.questions(state.answers)[state.step].id:
+  state.phase==='workspace'?[view,state.guided?'guided':'full',view==='task'?selected:view==='work'?tab:''].join(':'):'';
+ return [state.sample?'sample':'personal',state.phase,detail].join(':');
+}
+function render(focus){
+ if(state.phase!=='assessment'){try{plan=M.build(state.answers);}catch(err){state.phase='assessment';state.step=0;save();}}
+ var content=(volatile?'<p class="notice error" role="status">Browser storage is unavailable. Keep your PDF before closing this tab.</p>':'')+
+  (state.phase==='assessment'?assessment():state.phase==='result'?onboardingSummary():workspace());
+ var currentScreen=screenKey();
+ // Entry motion belongs to navigation. Saving or editing the same screen must
+ // not replay it when its content is refreshed.
+ root.classList.toggle('is-screen-change',currentScreen!==lastRenderedScreen);
+ lastRenderedScreen=currentScreen;
+ root.innerHTML=content;
+ if(document.body)document.body.dataset.mmPhase=state.phase==='workspace'&&state.guided?'guided':state.phase;
+ if(window.MMPlanAccess?.sync)window.MMPlanAccess.sync();
+ if(focus){var h=root.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}window.scrollTo({top:0,left:0,behavior:'instant'});}
+ handOffCompletedPlan();
+}
 function go(v){view=v;notice='';save();render(true);}
 function worktab(v){view='work';tab=v;filter='';notice='';save();render(true);}
 function clearActiveState(){
@@ -391,7 +411,11 @@ root.addEventListener('change',function(ev){
  if(state.phase!=='assessment')return;
  var q=M.questions(state.answers)[state.step];
  if(ev.target.name===q.id){
-  state.answers[q.id]=ev.target.value;save();render(false);focusControl('[name="'+q.id+'"]');
+  state.answers[q.id]=ev.target.value;save();
+  // Leave native selects and date pickers mounted so their selection can close
+  // naturally. Replacing and refocusing the control can retrigger its picker.
+  var nextButton=root.querySelector('[data-action="continue"]');
+  if(nextButton)nextButton.disabled=!M.valid(q,state.answers);
  }
 });
 root.addEventListener('submit',function(ev){

@@ -36,10 +36,26 @@ function app(initial, options = {}) {
   const storage = initial instanceof Map ? initial : new Map(initial ? [[PERSONAL, JSON.stringify(initial)]] : []);
   const listeners = {};
   const focused = [];
+  const scrolls = [];
+  const classes = new Set();
+  const continueButton = { disabled: true, focus() { focused.push('[data-action="continue"]'); } };
+  let markup = '';
+  let renders = 0;
   const root = {
-    innerHTML: '',
+    classList: {
+      toggle(name, force) { if (force) classes.add(name); else classes.delete(name); },
+      contains(name) { return classes.has(name); }
+    },
+    get innerHTML() { return markup; },
+    set innerHTML(value) {
+      markup = value;
+      renders++;
+      const button = value.match(/<button\b[^>]*data-action="continue"[^>]*>/)?.[0];
+      continueButton.disabled = !button || /\sdisabled(?:\s|=|>)/.test(button);
+    },
     addEventListener(type, callback) { listeners[type] = callback; },
     querySelector(selector) {
+      if (selector === '[data-action="continue"]') return continueButton;
       return { focus() { focused.push(selector); } };
     }
   };
@@ -56,7 +72,7 @@ function app(initial, options = {}) {
   }
   const document = { getElementById: () => root, body: { dataset: {} } };
   const window = {
-    document, scrollTo() {}, confirm: () => true,
+    document, scrollTo(...args) { scrolls.push(plain(args)); }, confirm: () => true,
     MMPlanAccess: { sync() {}, canRequest: () => false }
   };
   const context = vm.createContext({
@@ -85,7 +101,8 @@ function app(initial, options = {}) {
   }
 
   return {
-    storage, root, window, focused, M: window.MMModel,
+    storage, root, window, focused, scrolls, M: window.MMModel,
+    get renders() { return renders; },
     state(key = PERSONAL) { return storage.has(key) ? JSON.parse(storage.get(key)) : null; },
     click(action, value = '') {
       listeners.click({ target: { closest: () => ({ dataset: { action, value }, disabled: false }) } });
@@ -101,6 +118,9 @@ function app(initial, options = {}) {
       const f = form(type, id, values);
       listeners.change({ target: { name, value: values[name], closest: () => f } });
       return f;
+    },
+    changeControl(name, value) {
+      listeners.change({ target: { name, value, closest: () => null } });
     }
   };
 }
@@ -110,6 +130,163 @@ function enterCost(a, id, values = {}) {
   const entry = { costId: id, amount: '', cadence: 'monthly', status: 'estimate', due: '', ...values };
   a.submit('guided-cost', id, entry);
 }
+
+function reachQuestion(a, id) {
+  const index = a.M.questions(a.state().answers).findIndex(question => question.id === id);
+  assert.ok(index >= 0, 'requested question exists');
+  for (let step = a.state().step; step < index; step++) a.click('continue');
+  assert.equal(a.state().step, index);
+  return index;
+}
+
+test('screen-entry motion follows navigation but does not replay on workspace refreshes or saves', () => {
+  const a = app(saved());
+  const entering = () => a.root.classList.contains('is-screen-change');
+  assert.equal(entering(), true);
+  a.window.MMPlanBridge.refresh();
+  assert.equal(entering(), false);
+  a.click('guide-explore');
+  assert.equal(entering(), true);
+  a.click('nav', 'costs');
+  assert.equal(entering(), true);
+  a.submit('cost', 'utilities', { amount: '90', quantity: '', status: 'estimate', cadence: 'monthly', due: '' });
+  assert.equal(a.state().work.costs.utilities.amount, '90');
+  assert.equal(entering(), false);
+  a.click('nav', 'costs');
+  assert.equal(entering(), false, 'selecting the current page is not another screen');
+  a.click('guide-task', 'scope');
+  assert.equal(entering(), true);
+  a.window.MMPlanBridge.refresh();
+  assert.equal(entering(), false);
+  a.click('guide-task', 'entity');
+  assert.equal(entering(), true, 'a different task is a different screen');
+});
+
+test('assessment entry motion advances with the question instead of replaying on an answer choice', () => {
+  const a = app(saved({ phase: 'assessment', step: 0 }));
+  assert.equal(a.root.classList.contains('is-screen-change'), true);
+  a.click('answer', 'room');
+  assert.equal(a.root.classList.contains('is-screen-change'), false);
+  a.click('continue');
+  assert.equal(a.root.classList.contains('is-screen-change'), true);
+  a.click('answer', 'planning');
+  assert.equal(a.root.classList.contains('is-screen-change'), false);
+});
+
+test('choosing a state preserves the native control and focus, saves the choice, and enables Continue', () => {
+  const a = app(saved({ phase: 'assessment', step: 0, answers: profile({ region: '' }) }));
+  const step = reachQuestion(a, 'region');
+  const renders = a.renders;
+  const focused = a.focused.length;
+  const scrolls = a.scrolls.length;
+  assert.equal(a.root.querySelector('[data-action="continue"]').disabled, true);
+
+  a.changeControl('region', 'California');
+  assert.equal(a.state().answers.region, 'California');
+  assert.equal(a.root.querySelector('[data-action="continue"]').disabled, false);
+  assert.equal(a.renders, renders, 'changing a native select must not replace it');
+  assert.equal(a.focused.length, focused, 'allow the native picker to close without refocusing it');
+  assert.equal(a.scrolls.length, scrolls);
+
+  const reloaded = app(a.storage);
+  assert.match(reloaded.root.innerHTML, /<option value="California" selected>/);
+  a.click('continue');
+  assert.equal(a.state().step, step + 1);
+  assert.equal(a.state().answers.region, 'California');
+});
+
+test('clearing the state disables Continue while an explicit undecided choice still advances', () => {
+  const a = app(saved({ phase: 'assessment', step: 0 }));
+  const step = reachQuestion(a, 'region');
+  const renders = a.renders;
+  assert.equal(a.root.querySelector('[data-action="continue"]').disabled, false);
+
+  a.changeControl('region', '');
+  assert.equal(a.root.querySelector('[data-action="continue"]').disabled, true);
+  a.click('continue');
+  assert.equal(a.state().step, step);
+  a.changeControl('region', 'undecided');
+  assert.equal(a.root.querySelector('[data-action="continue"]').disabled, false);
+  assert.equal(a.renders, renders);
+  a.click('continue');
+  assert.equal(a.state().step, step + 1);
+  assert.equal(a.state().answers.region, 'undecided');
+});
+
+test('guided state selection retains its native control and applies the draft only on explicit submission', () => {
+  const a = app(saved({ answers: profile({ region: 'undecided' }) }));
+  a.click('guide-task', 'region');
+  const renders = a.renders;
+  const focused = a.focused.length;
+  a.change('guided-answer', 'region', { region: 'Texas' }, 'region');
+  assert.equal(a.state().guidedAnswerDrafts.region.region, 'Texas');
+  assert.equal(a.state().answers.region, 'undecided');
+  assert.equal(a.renders, renders);
+  assert.equal(a.focused.length, focused);
+
+  const reloaded = app(a.storage);
+  assert.match(reloaded.root.innerHTML, /<option value="Texas" selected>/);
+  reloaded.submit('guided-answer', 'region', { region: 'Texas' });
+  assert.equal(reloaded.state().answers.region, 'Texas');
+  assert.equal(reloaded.M.build(reloaded.state().answers).tasks.some(task => task.id === 'region'), false);
+  assert.doesNotMatch(reloaded.root.innerHTML, /data-form="guided-answer"/);
+});
+
+test('the final assessment answer opens the result at the top with an action before the recap', () => {
+  const a = app(saved({ phase: 'assessment', step: 100 }));
+  assert.match(a.root.innerHTML, /Build my plan/);
+  const original = plain(a.window.MMPlanBridge.snapshot());
+  const answers = profile();
+  a.click('continue');
+
+  assert.equal(a.window.MMPlanBridge.phase(), 'result');
+  assert.deepEqual(a.state().answers, answers);
+  assert.match(a.root.innerHTML, /Your starting plan is ready/);
+  assert.match(a.root.innerHTML, /Open my action plan/);
+  assert.doesNotMatch(a.root.innerHTML, /assessment-frame|data-form="guided-answer"|data-action="answer"/);
+  assert.ok(a.root.innerHTML.indexOf('Open my action plan') < a.root.innerHTML.indexOf('What your plan is based on'));
+  assert.ok(a.root.innerHTML.indexOf('Open my action plan') < a.root.innerHTML.indexOf('Already in place'));
+  assert.match(a.root.innerHTML, /<details class="welcome-review">/);
+  assert.deepEqual(a.scrolls.at(-1), [{ top: 0, left: 0, behavior: 'instant' }]);
+  assert.equal(a.focused.at(-1), 'h1');
+
+  a.click('guide-explore');
+  assert.equal(a.window.MMPlanBridge.phase(), 'workspace');
+  assert.equal(a.state().view, 'results');
+  assert.equal(a.state().guided, false);
+  assert.match(a.root.innerHTML, /Your practice plan/);
+  assert.doesNotMatch(a.root.innerHTML, /assessment-frame|data-form="guided-answer"/);
+  assert.deepEqual(a.state().answers, answers);
+  assert.equal(original, null, 'unfinished assessments do not expose a saved-plan snapshot');
+});
+
+test('undecided answers remain open while the owner sees and explores the completed plan', () => {
+  const answers = profile({
+    stage: 'exploring', services: ['unsure'], region: 'undecided', role: 'unsure',
+    location: 'looking', owned: [], digital: [], foundation: 'new', suppliers: 'new'
+  });
+  const a = app(saved({ phase: 'assessment', step: 100, answers }));
+  assert.equal(a.M.ready(answers), true);
+  a.click('continue');
+  assert.equal(a.window.MMPlanBridge.phase(), 'result');
+  assert.match(a.root.innerHTML, /Your state is still open/);
+  assert.match(a.root.innerHTML, /Your plan keeps those decisions open/);
+  assert.doesNotMatch(a.root.innerHTML, /data-form="guided-answer"/);
+  assert.deepEqual(a.state().answers, answers);
+  assert.deepEqual(a.state().work.tasks, {});
+
+  a.click('guide-explore');
+  assert.equal(a.state().view, 'results');
+  assert.doesNotMatch(a.root.innerHTML, /data-form="guided-answer"|assessment-frame/);
+  assert.deepEqual(a.state().answers, answers);
+  assert.deepEqual(a.state().work.tasks, {});
+
+  // A later, deliberate task choice can still clarify the saved unknown.
+  a.click('guide-task', 'region');
+  assert.match(a.root.innerHTML, /data-form="guided-answer"/);
+  assert.deepEqual(a.state().answers, answers);
+  assert.deepEqual(a.state().work.tasks, {});
+});
 
 test('partial assessment survives sample entry, reload and return at the same question', () => {
   const partial = saved({
