@@ -99,3 +99,20 @@
 .mm-hero-story .mm-paper-excel .mm-paper-icon { stroke:#fff; }
 .mm-hero-story .mm-paper-notes .mm-paper-icon-bg { fill:#e9c45e; }
 .mm-hero-story .mm-paper-notes .mm-paper-icon { stroke:#69521e; }
+
+/* The moving gold highlight leaves a fine, readable thread behind. No arrowhead or label. */
+.mm-hero-story .mm-tether-halo { stroke:#fff2ce; stroke-width:7; opacity:.62; }
+.mm-hero-story .mm-tether { stroke:#b98a43; stroke-width:3; opacity:.88; }
+@media(max-width:620px){
+ .mm-hero-story .mm-tether-halo { stroke-width:9; }
+ .mm-hero-story .mm-tether { stroke-width:4.5; }
+}
+@media(prefers-reduced-motion:no-preference){
+ .mm-hero-story.is-playing .mm-tether-halo,
+ .mm-hero-story.is-playing .mm-tether { stroke-dasharray:100 100; animation:mm-tether-draw .8s 3.65s ease-in-out both; }
+ @keyframes mm-tether-draw { from {stroke-dashoffset:100;} to {stroke-dashoffset:0;} }
+}
+@media print {
+ .mm-hero-story .mm-tether-halo,.mm-hero-story .mm-tether { animation:none!important; stroke-dasharray:none!important; stroke-dashoffset:0!important; }
+ .mm-hero-story .mm-path-light { animation:none!important; opacity:0!important; }
+}
