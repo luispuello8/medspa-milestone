@@ -2,10 +2,10 @@
 (function () {
   'use strict';
   const scene = document.querySelector('[data-hero-story]');
-  if (!scene || !window.matchMedia || !('IntersectionObserver' in window)) return;
+  if (!scene || !window.matchMedia) return;
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const replay = scene.querySelector('.mm-story-replay');
-  const photo = scene.querySelector('.mm-scene-photo');
+  if (!replay) return;
   let observer;
   let finishTimer;
   let replayFrame;
@@ -14,7 +14,7 @@
   function finish() {
     window.clearTimeout(finishTimer);
     window.cancelAnimationFrame(replayFrame);
-    scene.classList.remove('is-loading', 'is-ready', 'is-playing');
+    scene.classList.remove('is-playing');
     completed = true;
     replay.hidden = preference.matches;
     replay.setAttribute('aria-disabled', 'false');
@@ -24,45 +24,42 @@
   function play() {
     if (preference.matches) return finish();
     completed = false;
-    scene.classList.add('is-ready', 'is-playing');
-    replay.setAttribute('aria-disabled', 'true');
+    window.clearTimeout(finishTimer);
+    // Arm cleanup before changing the illustration. Nothing is hidden while
+    // waiting for an image, an observer callback, or a replay animation frame.
     finishTimer = window.setTimeout(finish, 4900);
-  }
-
-  if (preference.matches) return;
-  scene.classList.add('is-ready', 'is-loading');
-  observer = new IntersectionObserver(function (entries) {
-    if (entries.some(function (entry) { return entry.isIntersecting; })) {
-      observer.disconnect();
-      play();
-    }
-  }, { threshold: .25 });
-  function preparePhoto() {
-    function ready() {
-      scene.classList.remove('is-loading');
-      if (!completed) observer.observe(scene);
-    }
-    if (photo.decode) photo.decode().then(ready, ready);
-    else ready();
-  }
-  if (photo.complete) {
-    preparePhoto();
-  } else {
-    photo.addEventListener('load', preparePhoto, { once: true });
-    photo.addEventListener('error', finish, { once: true });
+    replay.setAttribute('aria-disabled', 'true');
+    scene.classList.add('is-playing');
   }
 
   replay.addEventListener('click', function () {
     if (!completed || preference.matches) return;
     completed = false;
-    scene.classList.add('is-ready');
+    replay.setAttribute('aria-disabled', 'true');
     replayFrame = window.requestAnimationFrame(function () {
       replayFrame = window.requestAnimationFrame(play);
     });
   });
-  if (preference.addEventListener) preference.addEventListener('change', function (event) {
+  function preferenceChanged(event) {
     if (event.matches) finish();
-  });
+    else replay.hidden = !completed;
+  }
+  if (preference.addEventListener) preference.addEventListener('change', preferenceChanged);
+  else if (preference.addListener) preference.addListener(preferenceChanged);
   window.addEventListener('beforeprint', finish);
   window.addEventListener('pagehide', finish);
+
+  if (preference.matches || !('IntersectionObserver' in window)) return finish();
+  try {
+    observer = new IntersectionObserver(function (entries) {
+      if (!completed && entries.some(function (entry) { return entry.isIntersecting; })) {
+        observer.disconnect();
+        play();
+      }
+    }, { threshold: .25 });
+    observer.observe(scene);
+  } catch (_) {
+    // Observer support is optional; the fully visible scene is the fallback.
+    finish();
+  }
 })();

@@ -8,11 +8,11 @@ Files: `public/index.html`, `public/hero-story.css`, `public/hero-story.js`, and
 
 ## Experience
 
-The fictional contact Emma describes wanting to open a medspa, uncertainty about where to start, and the space/software/supplies decisions. Typing dots precede each of four messages. The final message is “I just want a clear plan.” A gold light then travels toward the tablet while the plan cards appear. The sequence lasts 4.9 seconds, plays once when the artwork enters view after the photo decodes, and holds the completed composition. Replay remains focusable while replaying and ignores repeated activation until completion.
+The fictional contact Emma describes wanting to open a medspa, uncertainty about where to start, and the space/software/supplies decisions. Typing dots precede each of four messages. The final message is “I just want a clear plan.” A gold light then travels toward the tablet while the plan cards appear. The sequence lasts 4.9 seconds, plays once when the artwork enters view without waiting on photo decoding, and holds the completed composition. Replay remains focusable while replaying and ignores repeated activation until completion.
 
-The Word-style checklist, spreadsheet and supplier sheet are faded supporting material. There are no fabricated monetary figures, family names, live messages, connected account claims, or clinical requirements in the artwork. The device screens are illustrative HTML layers; the photograph contains blank screens. A concise accessible image description replaces the decorative mock UI in the accessibility tree.
+The Word-style checklist, spreadsheet and supplier sheet are faded supporting material. There are no fabricated monetary figures, family names, live messages, connected account claims, or clinical requirements in the artwork. The device screens are native SVG text and shapes; the photograph contains blank screens. A concise accessible image description replaces the decorative mock UI in the accessibility tree.
 
-The stage retains the original `1101 / 906` ratio. HTML screen content uses perspective transforms within a scaled SVG so it stays aligned with the photographic screens without a resize loop. All styles are scoped to the right-hand scene. The existing caption's line height and footprint are retained.
+The stage retains the original `1101 / 906` ratio. Native SVG groups use two-dimensional transforms within the illustration, without embedded HTML or CSS 3D projections. The screen content scales with the photographic devices without a resize loop. All styles are scoped to the right-hand scene. The existing caption's line height and footprint are retained.
 
 ## Verification
 
@@ -34,3 +34,9 @@ The generated 1383×1137 PNG was encoded to WebP at quality 84 for delivery (54,
 ## Publication boundary
 
 The dedicated owner-private Sites review is used for visual review. Its static assets do not run the plan email backend. A GitHub branch/PR and a private review deployment do not establish a Cloudflare deployment to `medspamilestone.com`; the existing production workflow remains in `PROJECT.md`.
+
+## Blank-screen correction
+
+The founder reported blank phone/tablet screens in the published review. The prior implementation relied on HTML inside SVG `foreignObject`, CSS 3D transforms and a loading class that hid the whole screen layer while image decoding completed. Both dependencies have been removed. The complete screen contents now exist as native SVG in the initial markup. Only actual playback adds an animation class, with a cleanup timer already armed; stalled decoding, observer callbacks or replay frames cannot leave a persistent hidden screen. Asset URLs are versioned to refresh the changed CSS and JavaScript.
+
+The focused `tests/hero-story.test.mjs` regression covers stalled asynchronous setup, missing or failing observers, cancellation, reduced-motion changes, timeout cleanup and keyboard replay focus. The browser review confirmed native SVG contents and full opacity for all four messages and three plan cards after playback. Physical Safari/iOS remains unavailable for direct verification.
