@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.1",
+  "id": "2026-11-29.pilot.3",
+  "asOf": "2026-11-29",
+  "previousSnapshot": "2026-11-29.pilot.2",
+  "retiredRecordIds": [],
+  "libraries": {
+    "services": "records/services.json",
+    "milestones": "records/milestones.json",
+    "equipment": "records/equipment.json",
+    "suppliers": "records/suppliers.json",
+    "technology": "records/technology.json",
+    "costs": "records/costs.json",
+    "questions": "records/questions.json",
+    "resources": "records/resources.json",
+    "warnings": "records/warnings.json",
+    "coverage": "records/coverage.json"
+  },
+  "draftFiles": [
+    "drafts/warnings.json"
+  ],
+  "pilotScope": {
+    "operational": [
+      "Facial and skincare studio business preparation",
+      "Generic microneedling launch questions and model-specific cost tracking"
+    ],
+    "detailedSpecialtiesNotSupported": [
+      "Injectables",
+      "Laser or energy-based treatments",
+      "Body treatments"
+    ],
+    "stateClinicalResearch": "not_researched",
+    "vendorScope": "Vendor-described functions and contact routes; no exact-tier entitlement, suitability certification or price library",
+    "sourceCheckDate": "2026-11-29"
+  }
+}

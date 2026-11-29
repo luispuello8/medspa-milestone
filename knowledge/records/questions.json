@@ -1,0 +1,500 @@
+[
+  {
+    "id": "q:professional-scope",
+    "library": "questions",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Confirm the services you can plan for",
+    "body": {
+      "text": "For my role, location and exact service, what qualifications, arrangements or permissions should I confirm before offering it?",
+      "why": "A broad service name is a starting point for questions. It does not establish who may provide a particular treatment.",
+      "area": "business",
+      "askWho": [
+        "Relevant professional board",
+        "Qualified health-care attorney"
+      ],
+      "appliesWhen": {
+        "always": true
+      },
+      "attachTo": [
+        "ms:scope",
+        "svc:*"
+      ],
+      "importance": "before_commit",
+      "scope": [
+        "state",
+        "role",
+        "service",
+        "location"
+      ],
+      "resourceTypes": [
+        "nursing_board",
+        "medical_board",
+        "cosmetology_board"
+      ],
+      "resources": [
+        "res:usa-state"
+      ]
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "q:business-structure",
+    "library": "questions",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Confirm the business arrangement",
+    "body": {
+      "text": "What ownership, entity, registrations and professional arrangements fit my intended practice?",
+      "why": "Record the advice for your own ownership and practice model before making commitments.",
+      "area": "business",
+      "askWho": [
+        "Qualified attorney",
+        "Accountant"
+      ],
+      "appliesWhen": {
+        "always": true
+      },
+      "attachTo": [
+        "ms:entity"
+      ],
+      "importance": "before_commit",
+      "scope": [
+        "state",
+        "role",
+        "service"
+      ],
+      "resourceTypes": [],
+      "resources": [
+        "res:sba-launch"
+      ]
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "q:premises",
+    "library": "questions",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Confirm the space can fit the plan",
+    "body": {
+      "text": "For this address and intended services, what use, occupancy, facility, accessibility, sink, power or alteration questions need confirmation?",
+      "why": "A suitable-looking room still needs an address-specific review before a lease or buildout decision.",
+      "area": "location",
+      "askWho": [
+        "Landlord",
+        "Local permitting or building office",
+        "Relevant licensing agency"
+      ],
+      "appliesWhen": {
+        "always": true
+      },
+      "attachTo": [
+        "ms:space",
+        "ms:rent"
+      ],
+      "importance": "before_commit",
+      "scope": [
+        "state",
+        "service",
+        "location"
+      ],
+      "resourceTypes": [
+        "facility_authority"
+      ],
+      "resources": [
+        "res:usa-state"
+      ]
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "q:lease-terms",
+    "library": "questions",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Make the full lease visible",
+    "body": {
+      "text": "Which deposits, rent increases, shared charges, utilities, repairs, buildout responsibilities and exit terms are in the proposed agreement?",
+      "why": "Keep the quoted total and the signed obligations separate so the monthly plan reflects the actual agreement.",
+      "area": "location",
+      "askWho": [
+        "Commercial landlord",
+        "Lease attorney"
+      ],
+      "appliesWhen": {
+        "always": true
+      },
+      "attachTo": [
+        "ms:rent"
+      ],
+      "importance": "before_commit",
+      "scope": [
+        "location"
+      ],
+      "resourceTypes": [],
+      "resources": []
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "q:insurance",
+    "library": "questions",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Confirm coverage for the intended work",
+    "body": {
+      "text": "Does the proposed policy cover my exact services, professional role, devices and business arrangement, and what exclusions or limits should I understand?",
+      "why": "Ask the broker about the actual plan, including anything you already own.",
+      "area": "business",
+      "askWho": [
+        "Qualified insurance broker"
+      ],
+      "appliesWhen": {
+        "always": true
+      },
+      "attachTo": [
+        "ms:entity",
+        "ms:opening",
+        "eq:category:device"
+      ],
+      "importance": "before_commit",
+      "scope": [
+        "state",
+        "role",
+        "service",
+        "location",
+        "asset"
+      ],
+      "resourceTypes": [],
+      "resources": []
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "q:supplier-account",
+    "library": "questions",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Ask about account terms",
+    "body": {
+      "text": "For the products I intend to order, what account approval, training, opening order, reorder, returns and lead-time terms apply to me?",
+      "why": "Supplier approval and current written terms belong with the actual supplier and intended product.",
+      "area": "suppliers",
+      "askWho": [
+        "Supplier account representative"
+      ],
+      "appliesWhen": {
+        "always": true
+      },
+      "attachTo": [
+        "ms:suppliers",
+        "sup:circadia",
+        "sup:face-reality"
+      ],
+      "importance": "before_commit",
+      "scope": [
+        "state",
+        "role",
+        "service",
+        "vendor"
+      ],
+      "resourceTypes": [],
+      "resources": []
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "q:supplier-replenishment",
+    "library": "questions",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Plan the reorder rhythm",
+    "body": {
+      "text": "Which products or disposable items will I replenish, what is the shelf life, and what minimum order or shipping terms should I budget for?",
+      "why": "Begin with an explicit product list and your expected use. Do not let a starter bundle hide future orders.",
+      "area": "suppliers",
+      "askWho": [
+        "Supplier account representative"
+      ],
+      "appliesWhen": {
+        "always": true
+      },
+      "attachTo": [
+        "ms:suppliers",
+        "sup:circadia",
+        "sup:face-reality"
+      ],
+      "importance": "helpful",
+      "scope": [
+        "service",
+        "vendor"
+      ],
+      "resourceTypes": [],
+      "resources": []
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "q:equipment-fit",
+    "library": "questions",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Check the items you have",
+    "body": {
+      "text": "Does each exact item fit the room, intended use, cleaning process and any requirements my advisers identified?",
+      "why": "Marking an item owned avoids a duplicate purchase; it does not establish suitability for every service.",
+      "area": "equipment",
+      "askWho": [
+        "Equipment supplier",
+        "Relevant adviser"
+      ],
+      "appliesWhen": {
+        "always": true
+      },
+      "attachTo": [
+        "ms:room",
+        "eq:*"
+      ],
+      "importance": "before_commit",
+      "scope": [
+        "state",
+        "service",
+        "location",
+        "asset"
+      ],
+      "resourceTypes": [],
+      "resources": []
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "q:device-suitability",
+    "library": "questions",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Check the exact device before committing",
+    "body": {
+      "text": "For this model and intended treatment, what suitability, professional requirements, training, warranty, servicing and consumable restrictions should I confirm?",
+      "why": "The current service choice is broad. Keep model-specific decisions open until the exact device and use have been reviewed.",
+      "area": "equipment",
+      "askWho": [
+        "Manufacturer or authorized supplier",
+        "Relevant professional board",
+        "Qualified adviser"
+      ],
+      "appliesWhen": {
+        "service": [
+          "svc:micro"
+        ]
+      },
+      "attachTo": [
+        "eq:category:device",
+        "ms:micro-device"
+      ],
+      "importance": "before_commit",
+      "scope": [
+        "state",
+        "role",
+        "service",
+        "location",
+        "asset"
+      ],
+      "resourceTypes": [
+        "nursing_board",
+        "medical_board",
+        "cosmetology_board"
+      ],
+      "resources": []
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "q:device-running-cost",
+    "library": "questions",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Ask what the device needs after purchase",
+    "body": {
+      "text": "Which compatible tips, cartridges, covers or other consumables does this exact model need, which are single-use, and what servicing, replenishment and disposal costs should be recorded?",
+      "why": "Ask for the manufacturer instructions and a written quote. The app does not supply clinical use instructions or assume a replacement frequency.",
+      "area": "equipment",
+      "askWho": [
+        "Manufacturer or authorized supplier"
+      ],
+      "appliesWhen": {
+        "service": [
+          "svc:micro"
+        ]
+      },
+      "attachTo": [
+        "eq:micro-device",
+        "ms:micro-device"
+      ],
+      "importance": "before_commit",
+      "scope": [
+        "service",
+        "asset",
+        "vendor"
+      ],
+      "resourceTypes": [],
+      "resources": []
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "q:software-tier",
+    "library": "questions",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Check your exact software plan",
+    "body": {
+      "text": "On my current or proposed subscription, which booking, payment, forms, records, website and messaging functions are actually included, and which require another plan or fee?",
+      "why": "A product name alone does not establish that a capability is available in your own subscription. Confirm what you use before adding another tool.",
+      "area": "technology",
+      "askWho": [
+        "Software provider"
+      ],
+      "appliesWhen": {
+        "always": true
+      },
+      "attachTo": [
+        "ms:tech",
+        "tech:ar",
+        "tech:gg",
+        "tech:square"
+      ],
+      "importance": "before_commit",
+      "scope": [
+        "service",
+        "vendor"
+      ],
+      "resourceTypes": [],
+      "resources": []
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "q:information-handling",
+    "library": "questions",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Agree where information belongs",
+    "body": {
+      "text": "What privacy duties, contracts, access controls, retention and backup processes apply to my practice and each chosen system?",
+      "why": "Keep patient information in an appropriate practice system. Ask about the full configuration and workflow, not just a contract label.",
+      "area": "technology",
+      "askWho": [
+        "Qualified privacy or legal adviser",
+        "Software provider"
+      ],
+      "appliesWhen": {
+        "always": true
+      },
+      "attachTo": [
+        "ms:tech",
+        "tech:ar",
+        "tech:gg",
+        "tech:square"
+      ],
+      "importance": "before_commit",
+      "scope": [
+        "state",
+        "role",
+        "service",
+        "vendor"
+      ],
+      "resourceTypes": [],
+      "resources": [
+        "res:hhs"
+      ]
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "q:opening-review",
+    "library": "questions",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Review the actual opening plan",
+    "body": {
+      "text": "Have the people responsible reviewed the intended services, premises, insurance, systems, supplier arrangements and any unresolved conditions before the first appointment?",
+      "why": "A completed planning task records your work. It is not an authorization or a substitute for external confirmation.",
+      "area": "business",
+      "askWho": [
+        "Relevant advisers",
+        "Practice owner"
+      ],
+      "appliesWhen": {
+        "always": true
+      },
+      "attachTo": [
+        "ms:opening"
+      ],
+      "importance": "before_commit",
+      "scope": [
+        "state",
+        "role",
+        "service",
+        "location",
+        "asset",
+        "vendor"
+      ],
+      "resourceTypes": [],
+      "resources": []
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  }
+]

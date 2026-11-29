@@ -61,7 +61,7 @@
         // Finishing the assessment delivers a plan. Clarifying an undecided
         // answer belongs to a task the owner deliberately chooses afterwards.
         const action = completedAssessment
-          ? context.sample ? button("Explore this example", "guide-explore") : ""
+          ? context.sample ? button("Explore this example", "guide-explore") : button("Open my action plan", "guide-explore")
           : button(step.primaryLabel || welcome.primaryLabel || "Start this step", "guide-task", row.task.id);
         const explanation = completedAssessment && row.task.id === "region"
           ? "Your state is still open. Explore your plan now and choose a location when you are ready."
@@ -128,7 +128,7 @@
       return `<div class="welcome-options sample-options">${button(context.hasPersonalProgress ? "Return to my answers or plan" : "Make my own plan", context.hasPersonalProgress ? "return-personal" : "personalize", "", "secondary")}${button("Explore the full example", "guide-explore", "", "link")}<p class="welcome-storage">${context.hasPersonalProgress ? "Your own answers are kept separately." : "You can personalize your own plan whenever you are ready."}</p></div>`;
     }
 
-    if(!returning){return `<section class="welcome-save lean-save" id="welcome-save-slot"><div><h2>Keep your personalized plan.</h2><p>${context.email?"Get a private email link to reopen your plan on another device.":"Download your report and keep exploring. You can also save online when the service is available."}</p></div>${context.email?`<div id="welcome-inline-access"></div>`:""}${button(context.email?"Continue without email":"Open my action plan","guide-explore","",context.email?"link":"primary")}<p class="welcome-storage">${context.storageAvailable===false?"Browser storage is unavailable. Download your report before leaving.":"Without online saving, your progress stays in this browser."}</p><div class="welcome-utilities">${button("Download my report","download","","link")}${button("Edit my answers","edit","","link")}</div></section>`;}
+    if(!returning){return `<section class="welcome-save lean-save" id="welcome-save-slot"><div><h2>Keep your personalized plan.</h2><p>${context.email?"Get a private email link to reopen your plan on another device.":"Download your report and keep exploring. You can also save online when the service is available."}</p></div>${context.email?`<div id="welcome-inline-access"></div>`:""}${context.email?button("Continue without email","guide-explore","","link"):""}<p class="welcome-storage">${context.storageAvailable===false?"Browser storage is unavailable. Download your report before leaving.":"Without online saving, your progress stays in this browser."}</p><div class="welcome-utilities">${button("Download my report","download","","link")}${button("Edit my answers","edit","","link")}</div></section>`;}
     const save = context.email
       ? `<div class="welcome-save"><span class="welcome-save-icon">${icon("email")}</span><div><h2>Keep your plan close.</h2><p>Save it with your email so you can return later.</p>${button("Save my free plan", "guide-email", "", "secondary")}</div></div>`
       : "";
@@ -155,10 +155,11 @@
       ${sample || returning ? `<p class="eyebrow">${sample ? "Explore at your own pace" : "Your next useful step"}</p>` : ""}
       <h1 tabindex="-1">${esc(title)}</h1>
       <p class="welcome-lead">${esc(recognition(context, welcome))}</p>
-      ${!sample && !returning ? practiceMirror(context, welcome) : ""}
       ${context.notice ? `<p class="notice welcome-notice" role="status">${esc(context.notice)}</p>` : ""}
       <section class="welcome-section" aria-label="Where to begin">${path(context, welcome, !returning)}</section>
       ${options(context, returning)}
+      ${root.MMEngineView && context.p.canonical ? root.MMEngineView.coverage(context.p.canonical, {compact:true}) : ""}
+      ${!sample && !returning ? practiceMirror(context, welcome) : ""}
       ${review(context, welcome)}
       ${technology(context)}
     </section>`;

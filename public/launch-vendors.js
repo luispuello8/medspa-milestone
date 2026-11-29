@@ -22,4 +22,4 @@ function relevant(a,kind){
 }
 function report(a){const lines=["Vendor information is a dated research starting point, not an endorsement or determination of suitability. Verify current terms with the provider."];for(const kind of ["software","supplier","equipment"]){for(const x of relevant(a,kind))lines.push(x.name+" — "+x.reason+" "+x.price+". "+x.source+" (checked "+x.checked+")");}return {title:"Relevant vendor research starting points",lines};}
 root.MMVendor={list,relevant,report};
-})(typeof window==="object"?window:this);
+})(typeof window==="object"?window:globalThis);

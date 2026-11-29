@@ -1,0 +1,49 @@
+/* Shared-plan details inherit the approved light brand system. */
+.engine-coverage { margin: 20px 0; border: 1px solid #dedbd1; border-radius: 10px; background: #fffdf9; }
+.engine-coverage.is-compact { background: #f3f5ef; text-align: left; }
+.engine-coverage > summary { display: flex; gap: 12px; align-items: center; padding: 16px; cursor: pointer; list-style: none; }
+.engine-coverage > summary::-webkit-details-marker { display: none; }
+.engine-coverage > summary::after { content: '+'; margin-left: auto; font-size: 22px; font-weight: 400; }
+.engine-coverage[open] > summary::after { content: '−'; }
+.engine-coverage summary strong, .engine-coverage summary small { display: block; }
+.engine-coverage summary strong { font-size: 14px; font-weight: 600; line-height: 1.55; }
+.engine-coverage summary small { color: #686b61; font-size: 12px; margin-top: 3px; }
+.engine-scope-icon { flex-shrink: 0; display: grid; place-items: center; width: 25px; height: 25px; border: 1px solid #87967e; border-radius: 50%; color: #506449; font: 500 17px Georgia, serif; }
+.engine-disclosure-body { padding: 0 18px 20px; }
+.engine-disclosure-body p { font-size: 14px; line-height: 1.7; }
+.engine-coverage-list { list-style: none; padding: 0; margin: 12px 0; }
+.engine-coverage-list li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #e8e5dd; font-size: 13px; }
+.engine-coverage-list strong { text-transform: capitalize; font-weight: 500; }
+.engine-coverage-list span { text-align: right; color: #686b61; }
+.engine-question { border-top: 1px solid #e5e2da; }
+.engine-question > summary { padding: 18px 0; cursor: pointer; min-height: 44px; }
+.engine-question > summary small { display: block; color: #64795d; margin-bottom: 7px; font-size: 12px; }
+.engine-question > summary strong { font-size: 15px; line-height: 1.6; font-weight: 500; }
+.engine-question > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; list-style: none; }
+.engine-question > summary::-webkit-details-marker { display: none; }
+.engine-question > summary::after { content: '+'; color: #64795d; font-size: 21px; flex-shrink: 0; }
+.engine-question[open] > summary::after { content: '−'; }
+.engine-question .engine-disclosure-body { padding: 0 0 20px; }
+.engine-question .field, .engine-cost-form .field { font-size: 14px; }
+.engine-question select, .engine-question input, .engine-cost-form select, .engine-cost-form input { font-size: 16px; min-height: 44px; width: 100%; max-width: 100%; }
+.engine-adviser { background: #f6eeeb; padding: 12px 14px; border-radius: 10px; }
+.engine-task-context { margin: 20px 0; }
+.engine-review-note { padding: 16px; border-left: 3px solid #c9a05f; background: #faf7f2; border-radius: 0 10px 10px 0; }
+.engine-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.6; }
+.engine-check input { width: 20px; height: 20px; min-height: 20px; flex: 0 0 20px; margin-top: 2px; accent-color: #64795d; }
+.engine-extra-costs summary { min-height: 44px; padding: 12px 0; cursor: pointer; font-weight: 500; }
+.engine-extra-costs .engine-disclosure-body { padding-left: 0; padding-right: 0; }
+.engine-confirmations h2 { margin-top: 6px; }
+.engine-confirmations a { overflow-wrap: anywhere; }
+.engine-cost-form { padding: 12px 16px 20px; }
+.engine-warnings article + article { border-top: 1px solid #dedbd1; margin-top: 16px; padding-top: 16px; }
+@media (max-width: 540px) {
+  .engine-coverage-list li { display: block; }
+  .engine-coverage-list span { display: block; text-align: left; margin-top: 5px; }
+  .engine-coverage > summary { padding: 14px; }
+  .engine-cost-form { padding: 10px 0 16px; }
+  .engine-disclosure-body { padding: 0 14px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .engine-coverage, .engine-question, .engine-cost-form { animation: none; transition: none; }
+}

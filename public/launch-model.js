@@ -105,4 +105,4 @@ function report(a,plan){
  {title:'Keep moving forward',lines:['Set aside a short weekly planning review. Follow up on outstanding questions. Record what you purchase before ordering again. Use your interactive workspace to assign work and keep due dates in one place.','This is an educational starting plan based on your answers. It is not a clinical, legal, financial or regulatory determination. No approvals, purchases, applications or provider setup have occurred.']}];
 }
 root.MMModel={Q:Q,STATES:STATES,AREAS:AREAS,LINKS:LINKS,label:label,questions:questions,valid:valid,ready:ready,build:build,next:next,priorityTasks:priorityTasks,focusNote:focusNote,report:report};
-})(typeof window==='object'?window:this);
+})(typeof window==='object'?window:globalThis);

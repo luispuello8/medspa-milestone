@@ -1,0 +1,223 @@
+[
+  {
+    "id": "eq:chair",
+    "library": "equipment",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Treatment chair or bed",
+    "body": {
+      "category": "furnishing",
+      "tier": "launch_essential",
+      "purpose": "Compare the fit, adjustability, materials and access needed for the intended room.",
+      "action": "Check what you already have before comparing a purchase.",
+      "commitment": "costly",
+      "questions": [
+        "q:equipment-fit"
+      ],
+      "ownedChecks": [
+        "Check the exact item against the room and intended use."
+      ],
+      "consumables": [],
+      "costSlots": [
+        "slot:chair"
+      ],
+      "coverageDomains": []
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "eq:light",
+    "library": "equipment",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Adjustable task lighting",
+    "body": {
+      "category": "furnishing",
+      "tier": "common",
+      "purpose": "Check lighting needs against the intended room and workflow.",
+      "action": "Check what you already have before comparing a purchase.",
+      "commitment": "costly",
+      "questions": [
+        "q:equipment-fit"
+      ],
+      "ownedChecks": [
+        "Check the exact item against the room and intended use."
+      ],
+      "consumables": [],
+      "costSlots": [
+        "slot:light"
+      ],
+      "coverageDomains": []
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "eq:stool",
+    "library": "equipment",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Practitioner stool",
+    "body": {
+      "category": "furnishing",
+      "tier": "common",
+      "purpose": "Consider fit, movement and working comfort in the chosen layout.",
+      "action": "Check what you already have before comparing a purchase.",
+      "commitment": "costly",
+      "questions": [
+        "q:equipment-fit"
+      ],
+      "ownedChecks": [
+        "Check the exact item against the room and intended use."
+      ],
+      "consumables": [],
+      "costSlots": [
+        "slot:stool"
+      ],
+      "coverageDomains": []
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "eq:trolley",
+    "library": "equipment",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Storage trolley",
+    "body": {
+      "category": "furnishing",
+      "tier": "common",
+      "purpose": "Plan access to the supplies needed for the intended appointment.",
+      "action": "Check what you already have before comparing a purchase.",
+      "commitment": "costly",
+      "questions": [
+        "q:equipment-fit"
+      ],
+      "ownedChecks": [
+        "Check the exact item against the room and intended use."
+      ],
+      "consumables": [],
+      "costSlots": [
+        "slot:trolley"
+      ],
+      "coverageDomains": []
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "eq:storage",
+    "library": "equipment",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Closed storage",
+    "body": {
+      "category": "furnishing",
+      "tier": "common",
+      "purpose": "Review where products, clean items and business supplies will be stored.",
+      "action": "Check what you already have before comparing a purchase.",
+      "commitment": "costly",
+      "questions": [
+        "q:equipment-fit"
+      ],
+      "ownedChecks": [
+        "Check the exact item against the room and intended use."
+      ],
+      "consumables": [],
+      "costSlots": [
+        "slot:storage"
+      ],
+      "coverageDomains": []
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "eq:linens",
+    "library": "equipment",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Linens and covers",
+    "body": {
+      "category": "furnishing",
+      "tier": "common",
+      "purpose": "Plan the chosen linen or cover approach and its replenishment or laundry process.",
+      "action": "Check what you already have before comparing a purchase.",
+      "commitment": "costly",
+      "questions": [
+        "q:equipment-fit"
+      ],
+      "ownedChecks": [
+        "Check the exact item against the room and intended use."
+      ],
+      "consumables": [],
+      "costSlots": [
+        "slot:linens"
+      ],
+      "coverageDomains": []
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "eq:micro-device",
+    "library": "equipment",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Microneedling device — exact model to review",
+    "body": {
+      "category": "device",
+      "tier": "launch_essential",
+      "purpose": "Collect model-specific suitability and running-cost questions. This record is not a device recommendation or clinical protocol.",
+      "action": "Record the exact model and ask the manufacturer and qualified advisers about the intended use.",
+      "commitment": "costly",
+      "questions": [
+        "q:device-suitability",
+        "q:device-running-cost",
+        "q:insurance"
+      ],
+      "ownedChecks": [
+        "Record the exact model, purchase source and intended service.",
+        "Ask what still needs confirmation even when the device is already owned."
+      ],
+      "consumables": [
+        "Ask which compatible tips, cartridges, covers and other supplies this model needs.",
+        "Ask which items are single-use and request the manufacturer instructions and current quote."
+      ],
+      "costSlots": [
+        "slot:micro-device",
+        "slot:micro-consumables",
+        "slot:micro-maintenance"
+      ],
+      "coverageDomains": [
+        "professional_scope",
+        "device_suitability"
+      ]
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  }
+]

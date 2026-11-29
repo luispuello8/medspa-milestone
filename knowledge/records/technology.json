@@ -1,0 +1,178 @@
+[
+  {
+    "id": "tech:ar",
+    "library": "technology",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Aesthetic Record",
+    "body": {
+      "segment": "practice_tools",
+      "vendor": "Aesthetic Record",
+      "product": "aesthetic_record",
+      "url": "https://www.aestheticrecord.com/",
+      "capabilities": [
+        {
+          "cap": "cap:booking",
+          "availability": "available",
+          "sourceIndex": 0
+        },
+        {
+          "cap": "cap:payments",
+          "availability": "available",
+          "sourceIndex": 0
+        },
+        {
+          "cap": "cap:clinical_records",
+          "availability": "available",
+          "sourceIndex": 0
+        }
+      ],
+      "fit": {
+        "families": [
+          "medical_aesthetics"
+        ]
+      },
+      "questions": [
+        "q:software-tier",
+        "q:information-handling"
+      ],
+      "costSlots": [
+        "slot:software"
+      ]
+    },
+    "sources": [
+      {
+        "url": "https://www.aestheticrecord.com/",
+        "title": "Aesthetic Record product overview",
+        "publisher": "Aesthetic Record",
+        "kind": "vendor_description",
+        "retrievedAt": "2026-11-29",
+        "locator": "Appointment booking, payments and clinical documentation feature navigation; exact plans not verified"
+      }
+    ],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2026-12-29"
+  },
+  {
+    "id": "tech:gg",
+    "library": "technology",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "GlossGenius",
+    "body": {
+      "segment": "practice_tools",
+      "vendor": "GlossGenius",
+      "product": "glossgenius",
+      "url": "https://glossgenius.com/",
+      "capabilities": [
+        {
+          "cap": "cap:booking",
+          "availability": "available",
+          "sourceIndex": 0
+        },
+        {
+          "cap": "cap:payments",
+          "availability": "available",
+          "sourceIndex": 0
+        },
+        {
+          "cap": "cap:website",
+          "availability": "available",
+          "sourceIndex": 0
+        },
+        {
+          "cap": "cap:clinical_records",
+          "availability": "available",
+          "sourceIndex": 0
+        }
+      ],
+      "fit": {
+        "families": [
+          "facial_studio",
+          "medical_aesthetics"
+        ]
+      },
+      "questions": [
+        "q:software-tier",
+        "q:information-handling"
+      ],
+      "costSlots": [
+        "slot:software"
+      ]
+    },
+    "sources": [
+      {
+        "url": "https://glossgenius.com/",
+        "title": "GlossGenius product overview",
+        "publisher": "GlossGenius",
+        "kind": "vendor_description",
+        "retrievedAt": "2026-11-29",
+        "locator": "Online booking, payments, website builder and charting feature navigation; exact plans not verified"
+      }
+    ],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2026-12-29"
+  },
+  {
+    "id": "tech:square",
+    "library": "technology",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Square Appointments",
+    "body": {
+      "segment": "practice_tools",
+      "vendor": "Square Appointments",
+      "product": "square_appointments",
+      "url": "https://squareup.com/us/en/appointments",
+      "capabilities": [
+        {
+          "cap": "cap:booking",
+          "availability": "available",
+          "sourceIndex": 0
+        },
+        {
+          "cap": "cap:payments",
+          "availability": "available",
+          "sourceIndex": 0
+        },
+        {
+          "cap": "cap:website",
+          "availability": "available",
+          "sourceIndex": 0
+        },
+        {
+          "cap": "cap:clinical_records",
+          "availability": "unknown"
+        }
+      ],
+      "fit": {
+        "families": [
+          "facial_studio",
+          "medical_aesthetics"
+        ]
+      },
+      "questions": [
+        "q:software-tier",
+        "q:information-handling"
+      ],
+      "costSlots": [
+        "slot:software"
+      ]
+    },
+    "sources": [
+      {
+        "url": "https://squareup.com/us/en/appointments",
+        "title": "Square Appointments product overview",
+        "publisher": "Square",
+        "kind": "vendor_description",
+        "retrievedAt": "2026-11-29",
+        "locator": "Appointments, booking website and online/in-person payments sections; exact plans not verified"
+      }
+    ],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2026-12-29"
+  }
+]

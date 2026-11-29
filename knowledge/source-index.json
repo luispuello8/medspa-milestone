@@ -1,0 +1,100 @@
+{
+  "checkedAt": "2026-11-29",
+  "method": "Official pages read by the implementation assistant; no professional legal or clinical review is implied.",
+  "sources": {
+    "sba-launch": {
+      "url": "https://www.sba.gov/counseling/launch-your-business/",
+      "title": "Launch your business",
+      "publisher": "U.S. Small Business Administration",
+      "kind": "government_guidance",
+      "retrievedAt": "2026-11-29",
+      "locator": "Business location, business structure, registration, tax IDs, licenses, banking and insurance sections"
+    },
+    "sba-plan": {
+      "url": "https://www.sba.gov/counseling/plan-your-business/",
+      "title": "Plan your business",
+      "publisher": "U.S. Small Business Administration",
+      "kind": "government_guidance",
+      "retrievedAt": "2026-11-29",
+      "locator": "Calculate your startup costs section; no expense amounts adopted"
+    },
+    "ncsbn": {
+      "url": "https://www.ncsbn.org/membership/us-members/contact-bon.page",
+      "title": "Contact a U.S. Member",
+      "publisher": "National Council of State Boards of Nursing",
+      "kind": "regulator_directory",
+      "retrievedAt": "2026-11-29",
+      "locator": "State nursing regulatory body links; no state rules reviewed"
+    },
+    "fsmb": {
+      "url": "https://www.fsmb.org/contact-a-state-medical-board",
+      "title": "Contact a State Medical Board",
+      "publisher": "Federation of State Medical Boards",
+      "kind": "regulator_directory",
+      "retrievedAt": "2026-11-29",
+      "locator": "State medical board websites; no state rules reviewed"
+    },
+    "usa-state": {
+      "url": "https://www.usa.gov/state-governments",
+      "title": "State governments",
+      "publisher": "U.S. General Services Administration / USAGov",
+      "kind": "government_directory",
+      "retrievedAt": "2026-11-29",
+      "locator": "State and territory government contact directory"
+    },
+    "hhs": {
+      "url": "https://www.hhs.gov/hipaa/for-professionals/covered-entities/index.html",
+      "title": "Covered Entities and Business Associates",
+      "publisher": "U.S. Department of Health and Human Services",
+      "kind": "government_guidance",
+      "retrievedAt": "2026-11-29",
+      "locator": "Covered entity and business associate guidance; application to a particular practice not decided"
+    },
+    "ar": {
+      "url": "https://www.aestheticrecord.com/",
+      "title": "Aesthetic Record product overview",
+      "publisher": "Aesthetic Record",
+      "kind": "vendor_description",
+      "retrievedAt": "2026-11-29",
+      "locator": "Appointment booking, payments and clinical documentation feature navigation; exact plans not verified"
+    },
+    "gg": {
+      "url": "https://glossgenius.com/",
+      "title": "GlossGenius product overview",
+      "publisher": "GlossGenius",
+      "kind": "vendor_description",
+      "retrievedAt": "2026-11-29",
+      "locator": "Online booking, payments, website builder and charting feature navigation; exact plans not verified"
+    },
+    "square": {
+      "url": "https://squareup.com/us/en/appointments",
+      "title": "Square Appointments product overview",
+      "publisher": "Square",
+      "kind": "vendor_description",
+      "retrievedAt": "2026-11-29",
+      "locator": "Appointments, booking website and online/in-person payments sections; exact plans not verified"
+    },
+    "circadia": {
+      "url": "https://circadia.com/pages/wholesale-ordering-policy",
+      "title": "Wholesale Ordering Policy",
+      "publisher": "Circadia",
+      "kind": "vendor_policy",
+      "retrievedAt": "2026-11-29",
+      "locator": "Professional account navigation and chemical-peel-specific ordering requirements; no universal account eligibility inferred"
+    },
+    "face-reality": {
+      "url": "https://facerealityskincare.com/pages/certification-training",
+      "title": "Acne Expert Certification Training",
+      "publisher": "Face Reality Skincare",
+      "kind": "vendor_description",
+      "retrievedAt": "2026-11-29",
+      "locator": "Professional program, training, professional products and support; prices/promotions intentionally excluded"
+    }
+  },
+  "excluded": [
+    {
+      "url": "https://nictesting.org/state-boards/",
+      "reason": "Could not retrieve the page; not published as a verified resource."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+[
+  {
+    "id": "cov:state-default",
+    "library": "coverage",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "State-specific clinical research is not included in this pilot",
+    "body": {
+      "state": "*",
+      "domain": "professional_scope",
+      "level": "not_researched",
+      "gaps": [
+        "No state-specific eligibility or scope determination has been researched in this pilot.",
+        "National directories help locate an authority; they do not count as state rule coverage.",
+        "Exact service, role and practice arrangement still need external confirmation."
+      ],
+      "reviewed": []
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  }
+]

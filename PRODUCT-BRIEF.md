@@ -1,6 +1,6 @@
 # Medspa Milestone — shared product brief
 
-**Updated:** November 28, 2026
+**Updated:** November 29, 2026
 
 **Audience:** The founder, Claude, ChatGPT, and future collaborators.
 
@@ -8,9 +8,36 @@
 
 This brief consolidates the founder's conversations, a practitioner's discovery interviews, and the repository. It distinguishes the intended product from what exists. The founder's latest instructions take precedence over older notes. Update this document as decisions change; do not treat an earlier proposal as permanent approval.
 
+## Current implementation — launch companion engine (November 29, 2026)
+
+The founder authorized building the engine for a later Claude review. The implementation is on `chatgpt/launch-companion-engine`, based on `master` at `be18139e84e2a5f5d2f2a76af648dd23cf8cafc1`. This section supersedes older implementation-status statements below. A review branch does not establish a production release.
+
+**The product is a launch companion with regulatory awareness.** It helps an owner understand her next decision, make progress, record her numbers, and know what to confirm with the appropriate professional. It does not determine eligibility to practice or provide clinical authorization. The founder's motivation remains helping prospective owners make their dream practical; affiliate revenue must never determine a recommendation.
+
+### What is implemented for review
+
+- The existing eight-screen assessment feeds one deterministic planning engine. It recognizes already reported work, chooses a starting priority, sequences the roadmap, and carries explanations into both the workspace and report. The landing page and accepted hero artwork are preserved.
+- A completed assessment shows recognition, a starting action and **Open my action plan** before the longer recap. Email saving is optional. Unknown answers remain honest unknowns; no second mandatory questionnaire is introduced. Detailed costs stay in the workspace.
+- The workspace can record task progress, context-specific professional confirmations, quotes and actual expenses. An owned item does not become a new purchase, a suitability approval or a cost-free asset. A changed situation can require review while preserving the history of completed work.
+- Cost totals use the owner's inputs and explicit billing frequencies. They distinguish opening spending, recurring monthly equivalents, estimates, quotes and missing amounts. Separate expenses add independently; an aggregate software bill is not added again after itemization. Recorded opening spending and accepted ongoing obligations survive a service change. A past recurring bill alone does not imply future overhead.
+- The report has eight branded sections and is generated from the same canonical plan as the workspace. A fictional Emma reference PDF is included. The existing requested-email backend now generates and attaches that PDF, and authenticated report download is implemented. Automated tests exercise mocked delivery; real inbox delivery still needs a configured-environment check.
+- The PDF contains a stable return address and QR code. Private login tokens stay in the requested email. The report is a dated snapshot, while the workspace reflects subsequent changes.
+- The published pilot knowledge snapshot contains 83 records across ten libraries. It supports business-side skincare preparation and generic microneedling equipment, consumables and adviser questions. Detailed injectable, energy-device and body-treatment recommendations remain explicitly unsupported. There are **no researched state clinical domains, numerical reference prices or published state warnings** in this release. Missing research is visible, never a green light.
+- Knowledge is maintained in reviewable JSON records, with sources, review dates, immutable releases and compiler checks. The engine uses those reviewed records; it does not generate professional claims in an unrestricted live AI conversation. There is no automatic AI publishing pipeline.
+
+See [the Claude review handoff](docs/engine-review-handoff.md), [engine contract](docs/engine-contract.md), [knowledge maintenance](docs/knowledge-maintenance.md) and [report delivery](docs/report-delivery.md) for the implemented boundaries and checks.
+
+### What remains before a customer release
+
+Claude's code review, manual phone/tablet review and configured email/return-link testing remain release work. The current browser's managed controls prevented a reliable mobile viewport check; desktop and automated flow verification do not substitute for it. Production publishing follows the existing workflow in `PROJECT.md` after review.
+
+Broader specialty/state research, exact-model and location-detail editors, a knowledge administration screen, automated monitoring/reminders, delivery retry history, analytics, and a fully verified paid experience are future work. Core context handling supports more detail than the current assessment collects; do not claim that a broad ownership checkbox identifies an exact device model or that selecting an existing software brand confirms its subscription tier.
+
+Pricing and paid scope remain unchanged and unvalidated. Do not turn the proposed $200 one-time direction into a finalized public offer, introduce a subscription, promise a paid consultation or claim a conversion lift from this implementation. Recommend useful products regardless of affiliate availability and disclose any actual commercial relationship when introduced.
+
 ## Latest consultation and conversion decision
 
-The founder approved a compact eight-screen, four-phase consultation, a brief branded staircase reveal and one practice snapshot. Give value before optional first name/email capture. Both anonymous and email paths open the same live plan. Keep cost details later; never fabricate a savings claim or change to monthly pricing based on generic funnel advice. The current implementation supports a private email link when configured and a local PDF download; emailed PDF attachments, deferred-profile editing, privacy-respecting analytics, and real staging verification remain to be completed. See [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) for the latest standard.
+The founder approved a compact eight-screen, four-phase consultation, a brief branded staircase reveal and one practice snapshot. Give value before optional first name/email capture. Both anonymous and email paths open the same live plan. Keep cost details later; never fabricate a savings claim or change to monthly pricing based on generic funnel advice. Private email links, local PDF downloads and requested-email PDF attachments are implemented in source; actual online operation depends on configuration and deployment. Deferred-profile editors, privacy-respecting analytics and the remaining live-environment checks are not complete. See [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) for the latest standard.
 
 ## Latest founder-approved design standard
 
@@ -55,7 +82,7 @@ The November 28 beauty/UX research informs design hypotheses, not a claim that a
 
 The founder's latest direction gives each surface a distinct job. The emailed report should be one coherent PDF: the owner's situation, recommended steps, and the reasons those steps fit. The app should reflect the same plan as an interactive action plan, with saved decisions and a clear place to resume. Generate both from the same structured practice/plan data so they cannot silently diverge. The report is a dated snapshot; the app reflects subsequent progress.
 
-An optional digital-setup consultation can be offered after delivering that value. Its scope, price, scheduling and fulfillment still need definition. A broader business discussion was raised as a possibility, not a finalized service or a reason to replace the product. This current coding pass records that direction; it does not implement emailed PDF delivery, a consultation checkout, or a new service promise. Refine the result page and report together after the founder reviews the onboarding.
+An optional digital-setup consultation can be offered after delivering that value. Its scope, price, scheduling and fulfillment still need definition. A broader business discussion was raised as a possibility, not a finalized service or a reason to replace the product. The November 28 coding pass recorded that direction. The November 29 engine branch now implements the requested PDF attachment path in source; a consultation checkout or new service promise is still outside scope. Actual email delivery remains a configured-environment check.
 
 ## Latest founder alignment — outcome-first product experience (November 28, 2026)
 
