@@ -235,3 +235,41 @@
   .workspace, .workspace * { animation: none !important; transition: none !important; }
   .welcome-frame, .assessment-frame, .workspace-main { transform: none !important; }
 }
+
+/* Compact consultation: shared phase labels, inset iconography, quieter choices. */
+#app .lean-assessment { max-width:600px; padding:clamp(18px,3vw,26px); }
+#app .lean-assessment .assessment-progress { margin:0 auto 14px; gap:12px; }
+#app .lean-assessment .assessment-progress strong { color:#506449; font-size:14px; font-weight:600; }
+#app .lean-assessment .assessment-progress small { font-size:12px; color:#736d64; }
+#app .lean-assessment .question-head { margin:12px 0; }
+#app .lean-assessment .question-head h1 { font-size:clamp(24px,3.3vw,31px); }
+#app .lean-assessment .assessment-group { margin:0 0 12px; }
+#app .lean-assessment .assessment-group h2 { font:600 14px/1.4 var(--sans); text-align:left; margin:0 0 7px; }
+#app .lean-assessment .assessment-group .hint { margin:0 0 10px; text-align:left; font-size:13px; line-height:1.5; }
+#app .lean-assessment .choices { gap:7px; }
+#app .lean-assessment .choice { min-height:46px; padding:9px 11px; gap:8px; border-radius:9px; font-size:14px; line-height:1.35; border-width:1px; }
+#app .lean-assessment .choice[aria-pressed=true] { padding:9px 11px; border-width:1px; }
+#app .lean-assessment .choice .icon { width:17px; height:17px; color:#64795d; }
+#app .lean-assessment .choice-label { flex:1; min-width:0; }
+#app .lean-assessment .radio { width:16px; height:16px; margin-left:auto; }
+#app .lean-assessment .actions { margin-top:12px; }
+#app .lean-assessment .assessment-privacy { font-size:12px; margin:8px 0 0; }
+#app .lean-assessment .assessment-skip { border:0; padding:0; margin:3px 0 0; }
+#app .lean-assessment .assessment-skip .linkbtn { font-size:13px; min-height:44px; }
+#app .summary-frame .lean-save { display:grid; gap:8px; padding:14px; margin:12px 0 0; text-align:left; background:#fffdf9; border:1px solid #dedbd1; border-radius:11px; }
+#app .lean-save h2 { font-size:17px; margin:0 0 4px; }
+#app .lean-save p { font-size:13px; line-height:1.5; }
+#app .lean-save .btn { width:100%; }
+#app .lean-save > .linkbtn { justify-self:center; }
+#app .summary-frame .welcome-section { margin-top:12px; }
+#app .summary-frame .path-current { padding:12px; }
+#app .summary-frame .path-caption { display:none; }
+#app .summary-frame .path-reason { font-size:14px; line-height:1.45; }
+#app .summary-frame .welcome-lead { font-size:14px; line-height:1.5; }
+@media(max-width:480px) {
+ #app .lean-assessment { padding:14px 17px; }
+ #app .lean-assessment .choices { grid-template-columns:1fr; }
+ #app .lean-assessment .choices.multi { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ #app .lean-assessment .choices.multi .choice { gap:5px; }
+}
+@media(max-width:350px){ #app .lean-assessment .choices.multi { grid-template-columns:1fr; } }
