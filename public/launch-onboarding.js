@@ -1,50 +1,140 @@
-(function(root){
-"use strict";
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const starter=()=>({blocker:"unsure",stage:"planning",services:["skin"],region:"undecided",role:"unsure",foundation:"new",location:"looking",team:"solo",owned:[],suppliers:"new",digital:[],email:"unsure",budget:"unsure",target:""});
-const btn=(text,action,v="",kind="primary")=>`<button type="button" class="${kind==="link"?"linkbtn":kind==="secondary"?"btn secondary":"btn"}" data-action="${esc(action)}" data-value="${esc(v)}">${esc(text)}</button>`;
-const icons={business:"M4 7h16v13H4z M8 7V4h8v3 M4 12h16",location:"M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z M12 7v6m-3-3h6",room:"M4 5v14m0-8h16v8m-16-3h16",suppliers:"m3 7 9-4 9 4-9 4-9-4m0 0v10l9 4 9-4V7M12 11v10",digital:"M3 4h18v13H3z M1 21h22m-13-4v4m4-4v4",costs:"M3 5h18v15H3z M3 10h18m-6 5h3",opening:"M5 2h10l4 4v16H5z M15 2v5h4M8 11h8m-8 4h8"};
-function icon(k){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]||icons.business}"/></svg>`;}
-function milestones(a,p,w,M){
- const sim=JSON.parse(JSON.stringify(w)),out=[],seen=new Set();sim.tasks=sim.tasks||{};
- for(let i=0;i<p.tasks.length&&out.length<3;i++){const t=M.next(p,sim);if(!t||seen.has(t.id))break;const x=M.welcome(a,p,sim).next;if(!x)break;out.push({task:t,step:x});seen.add(t.id);sim.tasks[t.id]={...sim.tasks[t.id],done:true};}
- return out;
-}
-function path(ctx){
- const steps=milestones(ctx.a,ctx.p,ctx.w,ctx.M);
- return `<ol class="welcome-path" aria-label="Suggested preparation sequence">${steps.map((r,i)=>`<li class="welcome-path-step ${i===0?"is-next":""}" style="--step:${i}"><span class="path-node">${icon(r.task.area)}</span><div><small>${["Start here","Next","Then"][i]}</small><strong>${esc(r.step.title)}</strong>${i===0?`<p>${esc(r.step.action)}</p>`:""}${i===0&&ctx.guided?btn("Start this step →","guide-task",r.task.id):""}</div></li>`).join("")}</ol>`;
-}
-function tools(ctx){
- const {a,V,M}=ctx,items=[];
- if(a.digital.includes("email"))items.push(["@","Business email","Keep your existing service"]);
- else if(a.email==="google")items.push(["G","Google Workspace","Email option to evaluate"]);
- else if(a.email==="microsoft")items.push(["M","Microsoft 365","Email option to evaluate"]);
- else items.push(["@","Business email","Compare Google Workspace and Microsoft 365"]);
- if(a.digital.includes("booking"))items.push(["✓",M.label("platform",a.platform),"Review the existing plan"]);
- else if(V)V.relevant(a,"software").slice(0,3).forEach(v=>items.push([v.name.charAt(0),v.name,"Compare exact plan"]));
- if(!a.digital.includes("domain"))items.push(["↗","Your domain","Compare registrars and hosting needs"]);
- return `<details class="welcome-tools"><summary>Your technology starting point <span aria-hidden="true">＋</span></summary><div class="welcome-tool-grid">${items.map(x=>`<div class="welcome-tool"><span aria-hidden="true">${esc(x[0])}</span><strong>${esc(x[1])}</strong><small>${esc(x[2])}</small></div>`).join("")}</div><p class="muted">Options to evaluate, not required purchases. Confirm exact capabilities and costs first.</p></details>`;
-}
-function summary(ctx){
- const x=ctx.M.welcome(ctx.a,ctx.p,ctx.w),sample=ctx.sample;
- const assets=x.assets.slice(0,3).map(v=>`<span class="welcome-chip"><span aria-hidden="true">✓</span>${esc(v)}</span>`).join("");
- return `<section class="frame welcome-frame" aria-label="${sample?"Example starter plan":"Personalized assessment summary"}">
- ${sample?`<div class="welcome-kicker">${icon("business")}<span>Illustrative starter plan</span></div>`:ctx.stair}
- <p class="eyebrow">${sample?"Explore before you personalize":"Your assessment is complete"}</p>
- <h1 tabindex="-1">${sample?"See how your journey could begin.":"Your practice is taking shape."}</h1>
- <p class="welcome-lead">${sample?"Explore an example solo skincare practice. These are sample assumptions, not recommendations tailored to you.":esc(x.scopeNote)}</p>
- <div class="welcome-profile"><span class="welcome-profile-icon">${icon("business")}</span><div><strong>${esc(x.stage)}</strong><small>${esc(x.location)} · ${esc(x.services)}</small></div></div>
- ${assets?`<div class="welcome-assets"><h2>What you already have</h2><div class="welcome-chips">${assets}</div>${x.assets.length>3?`<details><summary>See the rest</summary><div class="welcome-chips">${x.assets.slice(3).map(v=>`<span class="welcome-chip">${esc(v)}</span>`).join("")}</div></details>`:""}</div>`:""}
- <div class="welcome-section"><h2>Your path forward</h2><p>${sample?"A suggested sequence you can explore.":`You want help with ${esc(x.priority)}. Here's where we'll begin.`}</p>${path(ctx)}</div>
- ${tools(ctx)}
- <p class="welcome-keep">Your room, suppliers, technology and costs are organized into one plan.</p>
- <div class="welcome-actions">${sample?btn("Explore the starter workspace →","open-guide"):ctx.email?btn("Save & open my free plan →","guide-email"):btn("Open my free plan →","open-guide")}${!sample&&ctx.email?btn("Continue without email","open-guide","","link"):""}${sample?btn("Personalize my plan","personalize","","link"):btn("Download my free plan","download","","link")}</div>
- <p class="muted">${sample?"No email needed. Personalize it when you are ready.":"Free to explore. No payment required."}</p>${!sample?btn("Review my answers","edit","","link"):""}
- </section>`;
-}
-function guide(ctx){
- const x=ctx.M.welcome(ctx.a,ctx.p,ctx.w);
- return `<section class="frame welcome-frame guide-frame"><div class="guide-mark"><img src="/favicon.svg" alt=""><span aria-hidden="true"></span></div><p class="eyebrow">${ctx.sample?"Example practice":"Welcome to your practice plan"}</p><h1 tabindex="-1">One step at a time.</h1><p class="welcome-lead">You don’t need to figure everything out today. Let’s start with one useful decision.</p>${ctx.notice?`<p class="muted" role="status">${esc(ctx.notice)}</p>`:""}<div class="welcome-section">${x.next?path({...ctx,guided:true}):'<p>Your preparation steps are recorded. Review outstanding outside confirmations before operating or expanding.</p>'}</div>${tools(ctx)}<div class="welcome-actions">${btn("Explore my full workspace","guide-explore","","secondary")}${ctx.sample?btn("Personalize my plan","personalize","","link"):btn("Download my free plan","download","","link")}</div><p class="muted">The rest of your plan is here whenever you need it.</p></section>`;
-}
-root.MMOnboarding={starter,summary,guide,milestones};
+(function (root) {
+  "use strict";
+
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[character]));
+
+  // An example deliberately leaves jurisdiction and professional role unresolved.
+  const starter = () => ({
+    blocker: "unsure", stage: "planning", services: ["skin"], region: "undecided",
+    role: "unsure", foundation: "new", location: "looking", team: "solo", owned: [],
+    suppliers: "new", digital: [], email: "unsure", budget: "unsure", target: ""
+  });
+
+  function button(label, action, value = "", kind = "primary") {
+    const className = kind === "link" ? "linkbtn" : kind === "secondary" ? "btn secondary" : "btn";
+    return `<button type="button" class="${className}" data-action="${esc(action)}" data-value="${esc(value)}">${esc(label)}</button>`;
+  }
+
+  const icons = {
+    business: "M4 7h16v13H4z M8 7V4h8v3 M4 12h16",
+    location: "M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z M9 10h6m-3-3v6",
+    room: "M4 5v14m0-8h16v8m-16-3h16",
+    suppliers: "m3 7 9-4 9 4-9 4-9-4m0 0v10l9 4 9-4V7M12 11v10",
+    digital: "M3 4h18v13H3z M1 21h22m-13-4v4m4-4v4",
+    costs: "M3 5h18v15H3z M3 10h18m-6 5h3",
+    opening: "M5 2h10l4 4v16H5z M15 2v5h4M8 11h8m-8 4h8",
+    check: "m5 12 4 4L19 6",
+    chevron: "m8 10 4 4 4-4",
+    email: "M3 5h18v14H3z m0-14 9 8 9-8",
+    globe: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M3 12h18M12 3c4 4 4 14 0 18-4-4-4-14 0-18"
+  };
+
+  function icon(name) {
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name] || icons.business}"/></svg>`;
+  }
+
+  function milestones(answers, plan, work, model) {
+    if (model.roadmap) return model.roadmap(answers, plan, work, 3);
+    const task = model.next(plan, work);
+    const step = model.welcome(answers, plan, work).next;
+    return task && step ? [{ task, step, available: true, eligible: true, blockedBy: [], status: "current" }] : [];
+  }
+
+  function path(context, welcome) {
+    const steps = milestones(context.a, context.p, context.w, context.M);
+    if (!steps.length) {
+      if (welcome.guideExhausted) {
+        return `<div class="welcome-finished">${icon("check")}<h2>Your wider plan is ready to explore.</h2><p>Your remaining decisions are in the full plan, including cost planning for when you are ready. They stay open until you review them.</p>${button("Explore my full plan", "guide-explore")}</div>`;
+      }
+      return `<div class="welcome-finished">${icon("check")}<h2>Your recorded steps are up to date.</h2><p>You can review your decisions and any outside confirmations in your full plan.</p>${button("Review my plan", "guide-explore")}</div>`;
+    }
+
+    return `<ol class="welcome-path" aria-label="Your recommended roadmap">${steps.map((row, index) => {
+      const current = index === 0;
+      const step = row.step;
+      const blockedBy = row.blockedBy || [];
+      const reason = step.why || (current && welcome.next ? welcome.next.why : "");
+      if (current) {
+        return `<li class="welcome-path-step is-next"><span class="path-node">${icon(row.task.area)}</span><div class="path-current"><span class="path-label">Start here</span><h2>${esc(step.title)}</h2>${reason ? `<p class="path-reason">${esc(reason)}</p>` : ""}${button(step.primaryLabel || welcome.primaryLabel || "Start this step", "guide-task", row.task.id)}<span class="path-caption">One useful step. The rest is here when you need it.</span></div></li>`;
+      }
+      return `<li class="welcome-path-step is-upcoming"><span class="path-node">${icon(row.task.area)}</span><details class="path-preview"><summary><span><span class="path-label">${index === 1 ? "Next" : "Then"}</span><strong>${esc(step.title)}</strong></span>${icon("chevron")}</summary><div class="path-detail"><p>${esc(reason || step.action)}</p>${blockedBy.length ? `<p class="path-dependency">First, ${esc(blockedBy.map(item => item.title).join(" and "))}.</p>` : ""}${button(blockedBy.length ? "See what this involves" : "Choose this step", "guide-task", row.task.id, "link")}</div></details></li>`;
+    }).join("")}</ol>`;
+  }
+
+  function assets(welcome) {
+    if (!welcome.assets.length) return "";
+    const chip = item => `<span class="welcome-chip">${icon("check")}${esc(item)}</span>`;
+    return `<section class="welcome-assets" aria-label="What you already have"><h2>Already in place</h2><div class="welcome-chips">${welcome.assets.slice(0, 3).map(chip).join("")}</div>${welcome.assets.length > 3 ? `<details class="welcome-more"><summary>See ${welcome.assets.length - 3} more</summary><div class="welcome-chips">${welcome.assets.slice(3).map(chip).join("")}</div></details>` : ""}</section>`;
+  }
+
+  function technology(context) {
+    const { a, M, V } = context;
+    const digital = Array.isArray(a.digital) ? a.digital : [];
+    const items = [];
+
+    if (digital.includes("email")) {
+      items.push({ icon: "email", title: "Your email service", state: "Already in place", detail: "Keep it in your plan and review any remaining setup." });
+    } else if (a.email === "google" || a.email === "microsoft") {
+      items.push({ icon: "email", title: a.email === "google" ? "Google Workspace" : "Microsoft 365", state: "Option to compare", detail: "Based on the service you know. Confirm the plan and requirements." });
+    } else {
+      items.push({ icon: "email", title: "Business email", state: "Decision to make", detail: "Compare your needs before choosing a provider." });
+    }
+
+    if (digital.includes("booking")) {
+      const named = a.platform && a.platform !== "unsure" && a.platform !== "other";
+      items.push({ icon: "digital", title: named ? M.label("platform", a.platform) : "Your booking system", state: "Already in use", detail: "Start with what you have. Review its exact plan and remaining needs." });
+    } else {
+      const names = V ? V.relevant(a, "software").slice(0, 3).map(item => item.name) : [];
+      items.push({ icon: "digital", title: "Booking and practice tools", state: "Options to compare", detail: names.length ? `${names.join(", ")}. Confirm suitability and exact capabilities before choosing.` : "Choose after clarifying the jobs your system needs to do." });
+    }
+
+    items.push(digital.includes("domain")
+      ? { icon: "globe", title: "Your domain", state: "Already in place", detail: "Keep your existing domain in the plan." }
+      : { icon: "globe", title: "Your domain and website", state: "Decision to make", detail: "Confirm what you need before buying hosting or another subscription." });
+
+    return `<details class="welcome-tools"><summary><span>${icon("digital")}Your technology starting point</span>${icon("chevron")}</summary><div class="welcome-tool-list">${items.map(item => `<div class="welcome-tool"><span class="welcome-tool-icon">${icon(item.icon)}</span><div><span class="tool-state">${esc(item.state)}</span><h3>${esc(item.title)}</h3><p>${esc(item.detail)}</p></div></div>`).join("")}</div><p class="welcome-tool-note">This records your choices and comparison options. It does not connect to these services.</p>${button("Review my technology", "nav", "digital", "link")}</details>`;
+  }
+
+  function options(context) {
+    if (context.sample) {
+      return `<div class="welcome-options sample-options">${button(context.hasPersonalProgress ? "Return to my answers or plan" : "Make my own plan", context.hasPersonalProgress ? "return-personal" : "personalize", "", "secondary")}${button("Explore the full example", "guide-explore", "", "link")}<p class="welcome-storage">${context.hasPersonalProgress ? "Your own answers are kept separately." : "You can personalize your own plan whenever you are ready."}</p></div>`;
+    }
+
+    const save = context.email
+      ? `<div class="welcome-save"><span class="welcome-save-icon">${icon("email")}</span><div><h2>Keep your plan close.</h2><p>Save it with your email so you can return later.</p>${button("Save my free plan", "guide-email", "", "secondary")}</div></div>`
+      : "";
+    return `<div class="welcome-options">${save}<div class="welcome-utilities">${button("View my full plan", "guide-explore", "", "link")}${button("Edit my answers", "edit", "", "link")}${button("Download my plan", "download", "", "link")}</div><p class="welcome-storage">${context.storageAvailable === false ? "This browser cannot keep your progress. Download a copy before leaving." : "Your work is kept in this browser. No payment is needed to explore."}</p></div>`;
+  }
+
+  function screen(context, returning) {
+    const welcome = context.M.welcome(context.a, context.p, context.w);
+    const sample = context.sample;
+    const title = sample ? "See your next step take shape." : welcome.title || "Your practice is coming together.";
+    const recognition = sample
+      ? "Explore a sample skincare practice, then build a plan around your own decisions."
+      : welcome.recognition || welcome.scopeNote;
+    const profile = [welcome.stage, welcome.location, welcome.services].filter(Boolean);
+
+    return `<section class="frame welcome-frame ${returning ? "guide-frame" : "summary-frame"}" aria-label="${sample ? "Example practice roadmap" : "Your personalized starting plan"}">
+      ${sample ? `<div class="welcome-kicker">${icon("business")}<span>Example practice</span></div>` : returning ? `<div class="guide-mark"><img src="/favicon.svg" alt=""><span aria-hidden="true"></span></div>` : context.stair}
+      <p class="eyebrow">${sample ? "Explore at your own pace" : returning ? "Your next useful step" : "Your starting plan is ready"}</p>
+      <h1 tabindex="-1">${esc(title)}</h1>
+      <p class="welcome-lead">${esc(recognition)}</p>
+      <p class="welcome-profile-line">${profile.map(esc).join('<span aria-hidden="true"> · </span>')}</p>
+      ${assets(welcome)}
+      ${context.notice ? `<p class="notice welcome-notice" role="status">${esc(context.notice)}</p>` : ""}
+      <section class="welcome-section" aria-label="Where to begin">${path(context, welcome)}</section>
+      ${technology(context)}
+      ${options(context)}
+    </section>`;
+  }
+
+  root.MMOnboarding = {
+    starter,
+    summary: context => screen(context, false),
+    guide: context => screen(context, true),
+    milestones
+  };
 })(window);

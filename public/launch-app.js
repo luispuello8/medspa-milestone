@@ -1,11 +1,75 @@
 /* Local preview. No network writes, clinical data, or email delivery. */
 (function(){
 'use strict';
-var M=window.MMModel,P=window.MMPdf,V=window.MMVendor,root=document.getElementById('app'),KEY='mm-launch-preview-v2',volatile=false,notice='',view='today',tab='tasks',selected='',filter='',plan=null;
+var M=window.MMModel,P=window.MMPdf,V=window.MMVendor,root=document.getElementById('app'),KEY='mm-launch-preview-v2',SAMPLE_KEY='mm-launch-sample-v1',MODE_KEY='mm-launch-mode-v1',volatile=false,notice='',view='today',tab='tasks',selected='',filter='',plan=null;
 function empty(){return {v:1,phase:'assessment',step:0,answers:{owned:[],digital:[]},work:{tasks:{},vendors:{},costs:{},purchases:{},digital:{},docs:{},routines:{},team:[],custom:[],inbox:[],calendar:[],seq:0}};}
-function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1&&s.answers&&s.work)return s;}catch(err){volatile=true;}return empty();}
-var state=load();state.work.costs=state.work.costs||{};state.work.vendors=state.work.vendors||{};if(state.phase==='workspace')view=state.guided?'guide':'results';
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(err){volatile=true;}}
+var personalState=null,sampleState=null;
+function copy(value){return JSON.parse(JSON.stringify(value));}
+function readState(key){
+ try {
+  var saved=JSON.parse(localStorage.getItem(key));
+  if(saved&&saved.v===1&&saved.answers&&saved.work){
+   saved.work=Object.assign(empty().work,saved.work);
+   return saved;
+  }
+ } catch(err){volatile=true;}
+ return null;
+}
+function load(){
+ var saved=readState(KEY),mode='personal';
+ sampleState=readState(SAMPLE_KEY);
+ try{mode=localStorage.getItem(MODE_KEY)||'personal';}catch(err){volatile=true;}
+ // Older versions stored the example in the personal slot. Move only that
+ // identifiable example; never replace a real assessment while migrating.
+ if(saved&&saved.sample){
+  sampleState=sampleState||saved;
+  mode='sample';
+  try{
+   localStorage.setItem(SAMPLE_KEY,JSON.stringify(sampleState));
+   localStorage.removeItem(KEY);
+   localStorage.setItem(MODE_KEY,'sample');
+  }catch(err){volatile=true;}
+  saved=null;
+ }
+ personalState=saved||empty();
+ if(mode==='sample'&&sampleState)return copy(sampleState);
+ return copy(personalState);
+}
+var state=load();
+if(state.phase==='workspace'){
+ view=['results','today','journey','work','purchases','digital','costs','documents','guide','task','guide-complete'].includes(state.view)?state.view:state.guided?'guide':'results';
+ selected=typeof state.selected==='string'?state.selected:'';
+}
+function save(){
+ state.view=view;
+ state.selected=selected;
+ if(state.sample)sampleState=copy(state);else personalState=copy(state);
+ try{
+  localStorage.setItem(state.sample?SAMPLE_KEY:KEY,JSON.stringify(state));
+  localStorage.setItem(MODE_KEY,state.sample?'sample':'personal');
+  return true;
+ }catch(err){volatile=true;return false;}
+}
+function hasPersonalProgress(){
+ var saved=state.sample?personalState:state;
+ return !!saved&&(saved.phase!=='assessment'||saved.step>0||Object.keys(saved.answers).some(function(key){var v=saved.answers[key];return Array.isArray(v)?v.length>0:v!==undefined&&v!=='';}));
+}
+function resetMotion(){lastAssessmentProgress=null;lastAssessmentDone=null;lastQuestionId=null;}
+function enterSample(){
+ if(!state.sample)save();
+ state=sampleState?copy(sampleState):empty();
+ if(!state.sample){state.answers=window.MMOnboarding.starter();state.sample=true;state.phase='result';}
+ plan=null;scenarioChoice=null;selected=state.selected||'';
+ view=state.phase==='workspace'?(state.view||(state.guided?'guide':'results')):'guide';
+ resetMotion();save();render(true);
+}
+function returnPersonal(){
+ if(!state.sample)return true;
+ save();state=copy(personalState||empty());delete state.sample;
+ plan=null;scenarioChoice=null;selected=state.selected||'';
+ view=state.phase==='workspace'?(state.view|| (state.guided?'guide':'results')):'today';
+ resetMotion();save();render(true);return true;
+}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function week(){var d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function date(v){return v?new Date(v+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'No date';}
@@ -36,15 +100,23 @@ function stairProgress(done,total){
  var pct=total?Math.max(0,Math.min(100,done/total*100)):0;
  var prev=lastAssessmentProgress===null?pct:lastAssessmentProgress,advance=lastAssessmentDone!==null&&done>lastAssessmentDone;lastAssessmentProgress=pct;lastAssessmentDone=done;
  var d='M5 39 H20 V30 H35 V21 H50 V12 H65';
- return '<div class="assessment-progress'+(advance?' is-advancing':'')+'" role="progressbar" aria-label="Assessment progress" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+done+'" aria-valuetext="'+done+' of '+total+' steps completed"><svg class="assessment-stairs" viewBox="0 0 78 46" aria-hidden="true"><defs><linearGradient id="assessment-gold" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#a97636"/><stop offset="1" stop-color="#e6be76"/></linearGradient></defs><path d="'+d+'" class="stairs-base"/><path d="'+d+'" pathLength="100" class="stairs-lit" style="--from:'+(100-prev)+';--to:'+(100-pct)+'"/>'+(advance?'<path d="'+d+'" pathLength="100" class="stairs-spark" style="--spark-from:'+(-prev)+';--spark-to:'+(-pct)+'"/>':'')+'<path d="M65 0 Q66 5 71 6 Q66 7 65 12 Q64 7 59 6 Q64 5 65 0Z" class="stairs-star '+(pct===100?'is-complete':'')+'"/></svg><span><strong>'+Math.round(pct)+'% complete</strong><small>'+done+' of '+total+' steps</small></span></div>';
+ var progressStyle='--from:'+(100-prev)+';--to:'+(100-pct)+';--lit-opacity:'+(pct>0?1:0);
+ return '<div class="assessment-progress'+(advance?' is-advancing':'')+(pct===100?' is-complete':'')+'" role="progressbar" aria-label="Assessment progress" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+done+'" aria-valuetext="'+done+' of '+total+' steps completed">'+
+  '<svg class="assessment-stairs" viewBox="0 0 78 46" aria-hidden="true"><defs><linearGradient id="assessment-gold" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#b88132"/><stop offset="1" stop-color="#f2ce83"/></linearGradient></defs>'+
+  '<path d="'+d+'" class="stairs-base"/>'+
+  '<path d="'+d+'" pathLength="100" class="stairs-halo" style="'+progressStyle+'"/>'+
+  '<path d="'+d+'" pathLength="100" class="stairs-lit" style="'+progressStyle+'"/>'+
+  (advance?'<path d="'+d+'" pathLength="100" class="stairs-spark" style="--spark-from:'+(-prev)+';--spark-to:'+(-pct)+'"/>':'')+
+  '<path d="M65 0 Q66 5 71 6 Q66 7 65 12 Q64 7 59 6 Q64 5 65 0Z" class="stairs-star '+(pct===100?'is-complete':'')+'"/></svg>'+
+  '<span><strong>'+Math.round(pct)+'% complete</strong><small>'+done+' of '+total+' steps</small></span></div>';
 }
 
 function assessment(){
  var qs=M.questions(state.answers);state.step=Math.max(0,Math.min(state.step,qs.length-1));var q=qs[state.step],v=state.answers[q.id],ans='',changed=lastQuestionId!==q.id;lastQuestionId=q.id;
  if(q.type==='state')ans=select(q.id,'State',[['','Choose your state'],['undecided','I am still deciding']].concat(M.STATES.map(function(x){return [x,x];})),v||'');
- else if(q.type==='date')ans=field(q.id,'Opening goal (optional)','date',v||'');
+ else if(q.type==='date')ans=field(q.id,q.inputLabel||'Opening goal (optional)','date',v||'');
  else ans='<div class="choices '+(q.type==='multi'?'multi':q.options.length>4?'dense':'')+'" role="group" aria-label="'+esc(q.title)+'">'+q.options.map(function(o){var on=q.type==='multi'?(v||[]).indexOf(o[0])>=0:v===o[0];return '<button type="button" class="choice" data-action="answer" data-value="'+esc(o[0])+'" aria-pressed="'+on+'"><span class="radio" aria-hidden="true"></span><span>'+esc(o[1])+'</span></button>';}).join('')+'</div>';
- return '<div class="frame assessment-frame'+(changed?' is-step-change':'')+'">'+stairProgress(state.step,qs.length)+'<div class="question-head"><h1 tabindex="-1">'+esc(q.title)+'</h1>'+(q.hint?'<p class="hint">'+esc(q.hint)+'</p>':'')+'</div>'+ans+'<div class="actions">'+(state.step?btn('← Back','back','','link'):state.editing?btn('Cancel changes','cancel-edit','','link'):'<a class="home-link" href="/">Back to website</a>')+btn(state.step===qs.length-1?'Build my plan →':'Continue →','continue','','',!M.valid(q,state.answers))+'</div><p class="muted" style="margin-top:12px">Your answers stay in this browser. No account needed.</p>'+(!state.editing?'<div class="assessment-skip">'+btn('Skip questions · Explore a starter plan','starter','','link')+'</div>':'')+'</div>';
+ return '<div class="frame assessment-frame'+(changed?' is-step-change':'')+'">'+stairProgress(state.step,qs.length)+'<div class="question-head"><h1 tabindex="-1">'+esc(q.title)+'</h1>'+(q.hint?'<p class="hint">'+esc(q.hint)+'</p>':'')+'</div>'+ans+'<div class="actions">'+(state.step?btn('Back','back','','link'):state.editing?btn('Cancel changes','cancel-edit','','link'):'<a class="home-link" href="/">Back to website</a>')+btn(state.step===qs.length-1?'Build my plan':'Continue','continue','','',!M.valid(q,state.answers))+'</div><p class="muted" style="margin-top:12px">Your answers stay in this browser. No account needed.</p>'+(!state.editing?'<div class="assessment-skip">'+btn('Skip questions · Explore a starter plan','starter','','link')+'</div>':'')+'</div>';
 }
 function insightCard(){
  var items=M.insights(state.answers,plan,state.work);
@@ -78,13 +150,96 @@ function softwareCheck(){
  return panel('<h2>Compare your software costs</h2><p>Use your own full-stack quotes, including add-ons and required capabilities.</p>'+form('software-compare','',field('current','Current monthly equivalent ($)','number',x.current,'min="0" max="9999999" step="0.01"')+field('alternative','Proposed monthly equivalent ($)','number',x.alternative,'min="0" max="9999999" step="0.01"')+'<label class="field"><span><input class="inline-check" type="checkbox" name="verified" value="yes" '+(x.verified?'checked':'')+'> I checked the exact features, contracts and switching costs.</span></label>'+submit('Compare amounts'))+'<p><strong>'+esc(note)+'</strong></p><p class="muted">'+(r.verified?'Based on your recorded comparison and confirmation; not independently verified.':'Potential difference only. Verify suitability and exit obligations before changing systems.')+' This comparison does not change your actual overhead.</p>');
 }
 
-function introContext(){return {a:state.answers,p:plan,w:state.work,M:M,V:V,sample:!!state.sample,email:!!window.MMPlanAccess?.canRequest?.(),notice:notice};}
+function introContext(){return {a:state.answers,p:plan,w:state.work,M:M,V:V,sample:!!state.sample,hasPersonalProgress:hasPersonalProgress(),storageAvailable:!volatile,email:!!window.MMPlanAccess?.canRequest?.(),notice:notice};}
 function onboardingSummary(){var c=introContext(),n=M.questions(state.answers).length;c.stair=state.sample?'':stairProgress(n,n);return window.MMOnboarding.summary(c);}
 function guideView(){return window.MMOnboarding.guide(introContext());}
-function openGuide(fromEmail){if(!['result','workspace'].includes(state.phase))return false;state.phase='workspace';state.guided=true;save();view='guide';notice=fromEmail?'Your private return link has been requested. Check your inbox.':'';render(true);return true;}
+function openGuide(fromEmail){if(!['result','workspace'].includes(state.phase))return false;state.phase='workspace';state.guided=true;view='guide';save();notice=fromEmail?'Your private return link has been requested. Check your inbox.':'';render(true);return true;}
+function readiness(t){
+ if(state.work.custom.some(function(x){return x.id===t.id;}))return {available:!taskState(t).done,done:!!taskState(t).done,blockedBy:[]};
+ if(M.taskReadiness)return M.taskReadiness(state.answers,plan,state.work,t.id);
+ return {available:!!taskState(t).done||M.priorityTasks(plan,state.work).some(function(x){return x.id===t.id;}),done:!!taskState(t).done,blockedBy:[]};
+}
+function guideFrame(title,body,kicker){
+ return '<section class="frame welcome-frame guide-frame"><p class="eyebrow">'+esc(state.sample?'Example practice':kicker||'Your next useful step')+'</p><h1 tabindex="-1">'+esc(title)+'</h1>'+(notice?'<p class="notice" role="status">'+esc(notice)+'</p>':'')+body+'</section>';
+}
+function guidedCosts(){return M.costRows(state.answers,plan,state.work).filter(function(r){return r.group==='monthly'&&r.unit==='amount';});}
+function guidedCostView(){
+ var rows=guidedCosts(),draft=state.guidedCostDraft||{};
+ var row=rows.find(function(r){return r.id===draft.id;})||rows.find(function(r){return r.id==='utilities'&&!r.known;})||rows.find(function(r){return !r.known;})||rows[0];
+ if(!row)return guideFrame('Your costs are ready to review.','<p>Open your cost plan to review the amounts you have recorded.</p>'+btn('Review my costs','nav','costs'));
+ var entry=draft.id===row.id?draft:row;
+ var fields=select('costId','Which cost would you like to record?',rows.map(function(r){return [r.id,r.title];}),row.id)+
+  field('amount','Amount on each bill ($)','number',entry.amount,'required min="0" max="9999999" step="0.01" inputmode="decimal" placeholder="Enter an amount"')+
+  select('cadence','How often is it billed?',[['monthly','Every month'],['quarterly','Every three months'],['annual','Once a year']],entry.cadence||'monthly')+
+  select('status','Where does this amount come from?',[['estimate','My estimate'],['quote','A written quote'],['actual','An actual bill']],entry.status||'estimate')+
+  '<details class="guide-optional"><summary>Add a payment date</summary>'+field('due','Next payment date (optional)','date',entry.due)+'</details>'+
+  '<p class="muted">Use zero only when you know there is no separate charge. Other amounts stay unknown until you add them.</p>'+
+  '<button class="btn" type="submit">Add to my cost plan</button>';
+ return guideFrame('One cost. A clearer picture.','<p class="welcome-lead">Start with a bill or subscription you know. We will place it in your monthly plan.</p>'+form('guided-cost',row.id,fields,'form-stack guided-cost-form')+'<div class="welcome-actions">'+btn('Back to my path','guide-back','','link')+'</div>');
+}
+function guidedAnswerView(t){
+ var fields,draft=(state.guidedAnswerDrafts||{})[t.id]||state.answers;
+ if(t.id==='region'){
+  fields=select('region','Where will your practice operate?',[['','Choose your state']].concat(M.STATES.map(function(s){return [s,s];})),draft.region==='undecided'?'':draft.region)+
+   '<p class="muted">This helps organize the questions for your location. Choosing a state is not professional approval.</p>';
+ }else{
+  fields='<fieldset class="guided-service-options"><legend>Which services are you planning?</legend>'+M.Q.find(function(q){return q.id==='services';}).options.filter(function(o){return o[0]!=='unsure';}).map(function(o){return '<label><input type="checkbox" name="services" value="'+esc(o[0])+'"'+((draft.services||[]).includes(o[0])?' checked':'')+'> <span>'+esc(o[1])+'</span></label>';}).join('')+'</fieldset>'+
+   '<div data-guide-micro'+((draft.services||[]).includes('micro')?'':' hidden')+'>'+select('microDevice','Where are you with microneedling equipment?',[['unsure','Still deciding'],['owned','I already own a device'],['consider','I am considering a device']],draft.microDevice||'unsure')+'</div>'+
+   '<p class="muted">Choose at least one to shape your plan. You can change these choices later.</p>';
+ }
+ return guideFrame(t.id==='region'?'Start with your location.':'Bring your services into focus.',form('guided-answer',t.id,fields+'<button type="submit" class="btn">Update my plan</button>','form-stack guided-answer-form')+'<div class="welcome-actions">'+btn('I am still deciding','guide-back','','link')+'</div>');
+}
+function guidedCompletionView(){
+ var done=state.guideCompletion;if(!done)return guideView();
+ var mark='<div class="guide-mark completion-mark"><img src="/favicon.svg" alt=""><span aria-hidden="true"></span></div>';
+ var storage=volatile?'This change is available for this session. Browser storage is unavailable.':'Saved in this browser. You can return to it here.';
+ if(done.kind==='cost'){
+  var row=M.costRows(state.answers,plan,state.work).find(function(r){return r.id===done.id;});
+  if(!row)return guideView();
+  var totals=M.costSummary(M.costRows(state.answers,plan,state.work)).monthly;
+  var period=row.cadence==='annual'?'year':row.cadence==='quarterly'?'three months':'month';
+  var amount='<div class="completion-amount"><span>'+esc(row.title)+'</span><strong>'+cash(row.bill)+' <small>/ '+period+'</small></strong>'+(row.cadence!=='monthly'?'<p>'+cash(row.total)+' per month when spread across the year.</p>':'')+'</div>';
+  return guideFrame(totals.knownCount===1?'Your first cost is in place.':'Your cost plan is taking shape.',mark+'<div class="guided-completion">'+amount+'<p>Recorded monthly total: <strong>'+cash(totals.known)+'</strong>.</p><p class="muted">Partial planning total. '+(totals.unknown?'Other costs still need amounts.':'Review for any costs you have not included.')+'</p><p class="guide-storage" role="status">'+esc(storage)+'</p><div class="welcome-actions">'+btn('Add another cost','guide-add-cost')+btn('Review my cost plan','nav','costs','secondary')+btn('Back to my path','guide-back','','link')+'</div></div>','A step forward');
+ }
+ var titles={region:'Your location is in place.',services:'Your services are in place.',task:'A step forward.',followup:'Your next action is in place.'};
+ var detail=done.kind==='region'?'Your plan now uses '+state.answers.region+' as your intended location.':done.kind==='services'?'Your plan now reflects '+M.label('services',state.answers.services)+'.':done.kind==='task'?'You marked this preparation step done. Your path now shows what comes next.':'Your follow-up is recorded with this step. Return when you are ready to continue.';
+ return guideFrame(titles[done.kind]||'A step forward.',mark+'<div class="guided-completion"><p class="welcome-lead">'+esc(detail)+'</p>'+(done.title?'<div class="completion-amount"><span>'+esc(done.title)+'</span></div>':'')+'<p class="guide-storage" role="status">'+esc(storage)+'</p><div class="welcome-actions">'+btn('See my next step','guide-back')+btn('Explore my full workspace','guide-explore','','link')+'</div></div>','A step forward');
+}
 function guidedTaskView(){
- var t=task(selected),x=M.welcome(state.answers,plan,state.work).next;if(!t)return guideView();var current=taskState(t);
- return '<section class="frame welcome-frame guide-frame"><p class="eyebrow">'+(state.sample?'Example preparation step':'Your next useful step')+'</p><h1 tabindex="-1">'+esc(x&&x.id===t.id?x.title:t.title)+'</h1><div class="guide-task"><h2>What to do now</h2><p>'+esc(x&&x.id===t.id?x.action:t.how)+'</p>'+(t.link?'<p><a href="'+esc(t.link)+'" target="_blank" rel="noopener noreferrer">'+esc(t.linkLabel||'Open resource')+' ↗</a></p>':'')+'<details><summary>Why it matters and what to review</summary><p>'+esc(t.why)+'</p><p>'+esc(t.how)+'</p></details></div>'+form('task',t.id,field('due','My follow-up date (optional)','date',current.due)+'<label class="field">Business notes (optional)<textarea name="notes" maxlength="800">'+esc(current.notes||'')+'</textarea></label><input type="hidden" name="owner" value="'+esc(current.owner||'Me')+'">'+submit('Save my next action'),'form-stack')+'<p class="muted">Mark preparation done only when you have actually done the work. This does not verify professional approval.</p><div class="welcome-actions">'+btn(current.done?'Reopen this step':'Mark preparation done →','complete',t.id)+btn('Back to my path','guide-back','','link')+'</div></section>';
+ var t=task(selected),x=M.welcome(state.answers,plan,state.work).next;
+ if(!t)return guideView();
+ var current=taskState(t),ready=readiness(t);
+ if(!ready.available&&!ready.done){
+  return guideFrame(t.title,'<div class="guide-task guide-prerequisites"><h2>A little earlier in your path</h2><p>'+esc(t.why)+'</p><p>Complete the following preparation before starting this step.</p>'+ready.blockedBy.map(function(r){return '<div class="task-row"><strong>'+esc(r.title)+'</strong>'+btn('Open this step','guide-task',r.id,'secondary')+'</div>';}).join('')+'</div><div class="welcome-actions">'+btn('Back to my path','guide-back','','link')+'</div>','Coming up');
+ }
+ if(t.id==='costs')return guidedCostView();
+ if(t.id==='region'||t.id==='services')return guidedAnswerView(t);
+ return guideFrame(x&&x.id===t.id?x.title:t.title,'<div class="guide-task"><h2>What to do now</h2><p>'+esc(x&&x.id===t.id?x.action:t.how)+'</p>'+(t.link?'<p><a href="'+esc(t.link)+'" target="_blank" rel="noopener noreferrer">'+esc(t.linkLabel||'Open resource')+'</a></p>':'')+'<details><summary>Why it matters and what to review</summary><p>'+esc(t.why)+'</p><p>'+esc(t.how)+'</p></details></div>'+form('task',t.id,'<label class="field">My question or next action<textarea name="notes" maxlength="800" placeholder="Record one useful follow-up">'+esc(current.notes||'')+'</textarea></label>'+field('due','My follow-up date (optional)','date',current.due)+'<input type="hidden" name="owner" value="'+esc(current.owner||'Me')+'">'+submit('Save my next action'),'form-stack')+'<p class="muted">Mark preparation done only when you have done the work. This does not verify professional approval.</p><div class="welcome-actions">'+btn(current.done?'Reopen this step':'Mark preparation done','complete',t.id)+btn('Back to my path','guide-back','','link')+'</div>');
+}
+
+function finishGuided(completion){
+ state.guideCompletion=completion;
+ state.phase='workspace';state.guided=true;view='guide-complete';notice='';
+ save();render(true);
+}
+function focusControl(selector){
+ var element=root.querySelector(selector);
+ if(element)element.focus({preventScroll:true});
+}
+function guideError(message,selector){
+ notice=message;render(false);
+ if(selector)focusControl(selector);
+}
+function rememberGuidedCost(f){
+ var draft={id:f.dataset.id,amount:value(f,'amount'),cadence:value(f,'cadence'),status:value(f,'status'),due:value(f,'due')};
+ state.guidedCostDrafts=state.guidedCostDrafts||{};
+ state.guidedCostDrafts[draft.id]=draft;
+ state.guidedCostDraft=copy(draft);save();
+}
+function rememberGuidedAnswer(f){
+ var draft=f.dataset.id==='region'?{region:value(f,'region')}:{services:new FormData(f).getAll('services').map(String),microDevice:value(f,'microDevice')||'unsure'};
+ state.guidedAnswerDrafts=state.guidedAnswerDrafts||{};
+ state.guidedAnswerDrafts[f.dataset.id]=draft;save();return draft;
 }
 
 function result(){
@@ -130,34 +285,56 @@ function upcomingCommitments(){var list=M.commitments(M.costRows(state.answers,p
 function costsView(){
  var rows=M.costRows(state.answers,plan,state.work),s=M.costSummary(rows);
  return heading('Understand your costs.','Your services and existing equipment determine which costs appear.')+
- panel(costTotals(s)+btn('Change my practice answers','edit','','link'))+panel('<h2>Upcoming payments</h2>'+upcomingCommitments())+
+ panel(costTotals(s)+btn('Add a cost with guidance','guide-task','costs','secondary')+btn('Change my practice answers','edit','','link'))+panel('<h2>Upcoming payments</h2>'+upcomingCommitments())+
  ['startup','monthly'].map(function(group){return panel('<h2>'+(group==='startup'?'Opening costs':'Monthly operating costs')+'</h2>'+rows.filter(function(r){return r.group===group;}).map(function(r){
  if(r.unit==='subscription')return '<div class="task-row"><div><strong>'+esc(r.title)+'</strong><p>'+esc(r.known?cash(r.total)+' / month':'Quote needed')+'</p></div>'+btn('Manage','nav','digital','secondary')+'</div>';
  if(r.unit==='purchase')return '<div class="task-row"><div><strong>'+esc(r.title)+'</strong><p>'+esc(r.known?cash(r.total)+' recorded':'Quote needed')+'</p></div>'+btn('Purchases','nav','purchases','secondary')+'</div>';
  return '<details class="cost-disclosure"><summary><span>'+esc(r.title)+'</span><small>'+esc(r.known?cash(r.total)+(group==='monthly'?' / month':''):'Quote needed')+'</small></summary>'+form('cost',r.id,field('amount',r.unit==='pack'?'Quoted price per pack ($)':group==='monthly'?'Amount per bill ($)':'Amount ($)','number',r.amount,'min="0" max="9999999" step="0.01"')+(r.unit==='pack'?field('quantity','Estimated packs purchased per month','number',r.quantity,'min="0" max="100000" step="0.01"')+'<p class="muted">Use your own verified business purchasing assumptions, not treatment quantities.</p>':'')+(group==='monthly'&&r.unit!=='pack'?select('cadence','Billing frequency',[['monthly','Monthly'],['quarterly','Quarterly'],['annual','Annually']],r.cadence):'')+field('due','Next payment date (optional)','date',r.due)+select('status','Source of amount',[['estimate','My estimate'],['quote','Written quote'],['actual','Actual amount']],r.status)+submit('Save amount'),'cost-entry form-stack')+'</details>';
  }).join(''));}).join('')+panel('<h3>Keep commitments clear.</h3><p>Use zero only when you have confirmed no separate expense applies. Enter shared costs once. Monthly equivalents are separate from the actual amount due. Record your next bill date manually; automatic reminders and payment tracking are not connected. Confirm model-specific requirements with appropriate professionals and suppliers before spending.</p>');
 }
-function workspace(){if(view==='guide')return guideView();if(view==='task'&&state.guided)return guidedTaskView();var body=view==='scenario'?scenarioView():view==='results'?result():view==='costs'?costsView():view==='journey'?journey():view==='work'?work():view==='purchases'?purchases():view==='digital'?digital():view==='documents'?docs():view==='task'?taskDetail():todayView();return '<div class="workspace"><nav class="rail" aria-label="Launch workspace"><p class="eyebrow">Your practice</p>'+NAV.map(function(n){return '<button type="button" data-action="nav" data-value="'+n[0]+'"'+(view===n[0]||view==='task'&&n[0]==='work'?' aria-current="page"':'')+'>'+icon(n[2])+n[1]+'</button>';}).join('')+'<div class="rail-foot">'+btn('Download PDF','download','','link')+btn('Start over','reset','','link')+'</div></nav><div class="workspace-main">'+(state.sample?'<div class="notice" role="status">Illustrative starter practice. '+btn('Personalize my plan','personalize','','link')+'</div>':'')+(notice?'<div class="notice" role="status">'+esc(notice)+'</div>':'')+body+'<div class="workspace-footer">'+btn('Download report','download','','link')+' · '+btn('Start over','reset','','link')+'</div></div></div>';}
+function workspace(){
+ if(view==='guide')return guideView();
+ if(view==='guide-complete'&&state.guided)return guidedCompletionView();
+ if(view==='task'&&state.guided)return guidedTaskView();
+ var body=view==='scenario'?scenarioView():view==='results'?result():view==='costs'?costsView():view==='journey'?journey():view==='work'?work():view==='purchases'?purchases():view==='digital'?digital():view==='documents'?docs():view==='task'?taskDetail():todayView();
+ return '<div class="workspace"><nav class="rail" aria-label="Launch workspace"><p class="eyebrow">Your practice</p>'+NAV.map(function(n){return '<button type="button" data-action="nav" data-value="'+n[0]+'"'+(view===n[0]||view==='task'&&n[0]==='work'?' aria-current="page"':'')+'>'+icon(n[2])+n[1]+'</button>';}).join('')+'<div class="rail-foot">'+btn('Download PDF','download','','link')+btn('Start over','reset','','link')+'</div></nav><div class="workspace-main">'+(state.sample?'<div class="notice" role="status">Illustrative starter practice. '+btn(hasPersonalProgress()?'Return to my answers':'Personalize my plan','return-personal','','link')+'</div>':'')+(notice?'<div class="notice" role="status">'+esc(notice)+'</div>':'')+body+'<div class="workspace-footer">'+btn('Download report','download','','link')+' · '+btn('Start over','reset','','link')+'</div></div></div>';
+}
 function render(focus){if(state.phase!=='assessment'){try{plan=M.build(state.answers);}catch(err){state.phase='assessment';state.step=0;save();}}root.innerHTML=(volatile?'<p class="notice error" role="status">Browser storage is unavailable. Keep your PDF before closing this tab.</p>':'')+(state.phase==='assessment'?assessment():state.phase==='result'?onboardingSummary():workspace());if(document.body)document.body.dataset.mmPhase=state.phase==='workspace'&&state.guided?'guided':state.phase;if(window.MMPlanAccess?.sync)window.MMPlanAccess.sync();if(focus){var h=root.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}window.scrollTo(0,0);}}
-function go(v){view=v;notice='';render(true);}
-function worktab(v){view='work';tab=v;filter='';notice='';render(true);}
+function go(v){view=v;notice='';save();render(true);}
+function worktab(v){view='work';tab=v;filter='';notice='';save();render(true);}
+function clearActiveState(){
+ var wasSample=!!state.sample;
+ state=empty();
+ if(wasSample){state.sample=true;state.answers=window.MMOnboarding.starter();state.phase='result';}
+ plan=null;scenarioChoice=null;selected='';view=wasSample?'guide':'today';notice='';
+ resetMotion();save();render(true);
+}
 function download(){if(!plan)return;var sections=M.report(state.answers,plan,state.work);if(state.sample)sections.unshift({title:'Illustrative starter practice',lines:['This report uses example assumptions, not your assessment answers. Personalize the plan before relying on recommendations or making commitments.']});if(V)sections.push(V.report(state.answers));var data=P.build(sections),url=URL.createObjectURL(new Blob([data],{type:'application/pdf'})),a=document.createElement('a');a.href=url;a.download=state.sample?'medspa-milestone-example-plan.pdf':'medspa-milestone-launch-plan.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);}
 root.addEventListener('click',function(ev){var b=ev.target.closest('[data-action]');if(!b||b.disabled)return;var a=b.dataset.action,v=b.dataset.value,w=state.work;
  if(a==='answer'){var q=M.questions(state.answers)[state.step];if(!q.options||!q.options.some(function(o){return o[0]===v;}))return;if(q.type==='multi'){var list=state.answers[q.id]||[],i=list.indexOf(v);if(i<0){if(q.exclusive===v)list=[v];else{list=list.filter(function(x){return x!==q.exclusive;});list.push(v);}}else list.splice(i,1);state.answers[q.id]=list;}else state.answers[q.id]=v;save();render(false);var el=root.querySelector('[data-action="answer"][data-value="'+v+'"]');if(el)el.focus();return;}
  if(a==='back'){state.step=Math.max(0,state.step-1);save();render(true);return;}
  if(a==='continue'){var qs=M.questions(state.answers);if(!M.valid(qs[state.step],state.answers))return;if(state.step<qs.length-1)state.step++;else if(M.ready(state.answers)){if(state.editing){M.reconcile(state.editing,state.answers,state.work);delete state.editing;delete state.editPhase;}state.phase='result';state.guided=false;view='guide';notice='';}save();render(true);return;}
  if(a==='download'){download();return;}
- if(a==='starter'&&state.phase==='assessment'&&!state.editing){if(state.step>0&&!window.confirm('Explore an example instead? Your assessment answers will be replaced by sample assumptions.'))return;state=empty();state.answers=window.MMOnboarding.starter();state.sample=true;state.phase='result';save();render(true);return;}
- if(a==='personalize'&&state.sample){if(!window.confirm('Start your own assessment? Example changes will be cleared.'))return;state=empty();plan=null;lastAssessmentProgress=null;lastAssessmentDone=null;lastQuestionId=null;save();render(true);return;}
+ if(a==='starter'){enterSample();return;}
+ if((a==='personalize'||a==='return-personal')&&state.sample){returnPersonal();return;}
  if(a==='guide-email'){window.MMPlanAccess?.openRequest?.();return;}
  if(a==='open-guide'){openGuide(false);return;}
- if(a==='guide-explore'){state.guided=false;state.phase='workspace';save();go('results');return;}
- if(a==='guide-back'){go('guide');return;}
- if(a==='guide-task'&&task(v)&&state.phase==='workspace'){state.guided=true;save();selected=v;go('task');return;}
- if(a==='edit'){if(state.sample){if(window.confirm('Start your own assessment? Example changes will be cleared.')){state=empty();plan=null;save();render(true);}return;}lastAssessmentProgress=null;lastAssessmentDone=null;lastQuestionId=null;state.editPhase=state.phase;state.editing=JSON.parse(JSON.stringify(state.answers));state.phase='assessment';state.step=0;save();render(true);return;}
+ if(a==='guide-explore'&&['result','workspace'].includes(state.phase)){state.guided=false;state.phase='workspace';go('results');return;}
+ if(a==='guide-back'&&['result','workspace'].includes(state.phase)){state.phase='workspace';state.guided=true;go('guide');return;}
+ if(a==='guide-task'&&['result','workspace'].includes(state.phase)&&task(v)){
+  state.phase='workspace';state.guided=true;selected=v;go('task');return;
+ }
+ if(a==='guide-add-cost'&&state.phase==='workspace'&&task('costs')){
+  delete state.guidedCostDraft;state.guided=true;selected='costs';go('task');return;
+ }
+ if(a==='edit'){
+  if(state.sample){returnPersonal();return;}
+  resetMotion();state.editPhase=state.phase;state.editing=copy(state.answers);
+  state.phase='assessment';state.step=0;save();render(true);return;
+ }
  if(a==='cancel-edit'&&state.editing){state.answers=state.editing;delete state.editing;state.phase=state.editPhase||'workspace';delete state.editPhase;save();go(state.guided?'guide':'results');return;}
  if(a==='workspace'){state.phase='workspace';save();go('today');return;}
- if(a==='nav'&&(v==='scenario'||NAV.some(function(n){return n[0]===v;}))){state.guided=false;save();if(v==='scenario')scenarioChoice=null;go(v);return;}
+ if(a==='nav'&&['result','workspace'].includes(state.phase)&&(v==='scenario'||NAV.some(function(n){return n[0]===v;}))){state.phase='workspace';state.guided=false;if(v==='scenario')scenarioChoice=null;go(v);return;}
  if(a==='software-mode'&&['aggregate','itemized'].includes(v)){w.softwareMode=v;save();notice='Your cost method has been updated.';render(false);return;}
  if(a==='remove-subscription'&&w.softwareEntries&&w.softwareEntries[v]&&window.confirm('Remove this subscription from your itemized plan?')){delete w.softwareEntries[v];save();render(false);return;}
  if(a==='scenario-toggle'&&scenarioChoice){scenarioChoice.enabled=v==='on';render(false);return;}
@@ -166,15 +343,102 @@ root.addEventListener('click',function(ev){var b=ev.target.closest('[data-action
  if(a==='worktab'){worktab(v);return;}
  if(a==='area'){view='work';tab='tasks';filter=v==='all'?'':v;notice='';render(true);return;}
  if(a==='task'&&task(v)){selected=v;go('task');return;}
- if(a==='complete'&&task(v)){var x=taskState(task(v));x.done=!x.done;if(x.done)delete x.needsReview;w.tasks[v]=x;save();view=state.guided?'guide':'today';notice=x.done?'You moved your plan forward.':'Step reopened.';render(true);return;}
+ if(a==='complete'&&plan&&task(v)){
+  var t=task(v),ready=readiness(t),x=taskState(t);
+  if(v==='region'||v==='services'||(!ready.available&&!ready.done)){
+   state.guided=true;state.phase='workspace';selected=v;go('task');return;
+  }
+  x.done=!ready.done;if(x.done)delete x.needsReview;w.tasks[v]=x;
+  if(state.guided&&x.done){finishGuided({kind:'task',id:v,title:t.title});return;}
+  view=state.guided?'guide':'today';save();
+  notice=x.done?'You moved your plan forward.':'Step reopened.';render(true);return;
+ }
  if(a==='routine'){w.routines[v]=week();save();notice='A small step that keeps you ahead.';render(false);return;}
  if(['archive','inbox-task','inbox-date'].indexOf(a)>=0){var x=w.inbox.find(function(x){return x.id===v&&!x.archived;});if(!x)return;if(a==='inbox-task'){w.custom.push({id:id(),area:'custom',title:x.title,how:x.body});x.archived=true;save();worktab('tasks');return;}if(a==='inbox-date'){w.calendarDraft=x.title;w.calendarSource=x.id;save();worktab('calendar');return;}x.archived=true;save();render(false);return;}
  if(a==='remove-date'){w.calendar=w.calendar.filter(function(x){return x.id!==v;});save();render(false);return;}
- if(a==='reset'&&window.confirm('Clear this browser’s assessment and launch progress? Download your report first if you want to keep it.')){state=empty();plan=null;view='today';notice='';save();render(true);}
+ if(a==='reset'&&window.confirm(state.sample?'Reset the example’s changes? Your own answers and progress will be kept.':'Clear this browser’s assessment and launch progress? Download your report first if you want to keep it.'))clearActiveState();
 });
-root.addEventListener('change',function(ev){if(state.phase!=='assessment')return;var q=M.questions(state.answers)[state.step];if(ev.target.name===q.id){state.answers[q.id]=ev.target.value;save();render(false);}});
-root.addEventListener('submit',function(ev){var f=ev.target.closest('form[data-form]');if(!f)return;ev.preventDefault();if(!f.reportValidity())return;var a=f.dataset.form,k=f.dataset.id,w=state.work,v=function(n){return value(f,n);};
- if(a==='task'&&task(k)){var x=taskState(task(k));x.owner=owners().some(function(o){return o[0]===v('owner');})?v('owner'):'Me';x.due=v('due');x.notes=v('notes').slice(0,800);w.tasks[k]=x;}
+root.addEventListener('input',function(ev){
+ var f=ev.target.closest('form[data-form="guided-cost"]');
+ if(f&&ev.target.name!=='costId')rememberGuidedCost(f);
+});
+root.addEventListener('change',function(ev){
+ var f=ev.target.closest('form[data-form]');
+ if(f&&f.dataset.form==='guided-cost'){
+  rememberGuidedCost(f);
+  if(ev.target.name==='costId'){
+   var row=guidedCosts().find(function(r){return r.id===ev.target.value;});
+   if(!row)return;
+   state.guidedCostDraft=copy(state.guidedCostDrafts[row.id]||row);
+   save();render(false);focusControl('[name="amount"]');
+  }
+  return;
+ }
+ if(f&&f.dataset.form==='guided-answer'){
+  var draft=rememberGuidedAnswer(f),micro=f.querySelector('[data-guide-micro]');
+  if(micro)micro.hidden=!(draft.services||[]).includes('micro');
+  return;
+ }
+ if(state.phase!=='assessment')return;
+ var q=M.questions(state.answers)[state.step];
+ if(ev.target.name===q.id){
+  state.answers[q.id]=ev.target.value;save();render(false);focusControl('[name="'+q.id+'"]');
+ }
+});
+root.addEventListener('submit',function(ev){
+ var f=ev.target.closest('form[data-form]');
+ if(!f)return;
+ ev.preventDefault();
+ if(!f.reportValidity())return;
+ var a=f.dataset.form,k=f.dataset.id,w=state.work,v=function(n){return value(f,n);};
+ if(a==='guided-cost'){
+  var costTask=task('costs');
+  if(!state.guided||!costTask)return;
+  var ready=readiness(costTask);
+  if(!ready.available&&!ready.done)return;
+  rememberGuidedCost(f);
+  var row=guidedCosts().find(function(r){return r.id===v('costId')&&r.id===k;});
+  if(!row)return;
+  var amount=v('amount'),cadence=v('cadence'),source=v('status'),due=v('due');
+  if(amount===''||!Number.isFinite(Number(amount))||Number(amount)<0||Number(amount)>9999999){
+   guideError('Enter the amount you know, or return to your path and add it later.','[name="amount"]');return;
+  }
+  if(!['monthly','quarterly','annual'].includes(cadence)||!['estimate','quote','actual'].includes(source)||due&&!/^\d{4}-\d{2}-\d{2}$/.test(due)){
+   guideError('Check the billing frequency, amount source and optional payment date.');return;
+  }
+  var previous=w.costs[row.id]||{};
+  w.costs[row.id]=Object.assign({},previous,{amount:amount,quantity:previous.quantity??'',cadence:cadence,status:source,due:due});
+  delete state.guidedCostDraft;
+  if(state.guidedCostDrafts)delete state.guidedCostDrafts[row.id];
+  // Recording one amount advances the cost plan; it does not complete all costs.
+  finishGuided({kind:'cost',id:row.id});return;
+ }
+ if(a==='guided-answer'&&(k==='region'||k==='services')){
+  var answerTask=task(k);
+  if(!state.guided||!answerTask||!readiness(answerTask).available)return;
+  var draft=rememberGuidedAnswer(f),next=copy(state.answers);
+  if(k==='region'){
+   if(!M.STATES.includes(draft.region)){guideError('Choose your intended state, or return to your path while you decide.','[name="region"]');return;}
+   next.region=draft.region;
+  }else{
+   var allowed=M.Q.find(function(q){return q.id==='services';}).options.map(function(o){return o[0];}).filter(function(id){return id!=='unsure';});
+   next.services=Array.from(new Set(draft.services));
+   if(!next.services.length||next.services.some(function(id){return !allowed.includes(id);})){guideError('Choose at least one service you are considering.','[name="services"]');return;}
+   if(next.services.includes('micro'))next.microDevice=draft.microDevice;
+  }
+  if(!M.ready(next)){guideError('Review these choices before updating your plan.');return;}
+  M.reconcile(state.answers,next,w);state.answers=next;
+  delete w.tasks[k];delete state.guidedAnswerDrafts[k];
+  finishGuided({kind:k});return;
+ }
+ if(a==='task'&&task(k)){
+  var t=task(k),ready=readiness(t);
+  if(state.guided&&!ready.available&&!ready.done)return;
+  if(state.guided&&!v('notes')&&!v('due')){guideError('Add one question, next action or follow-up date to keep with this step.','[name="notes"]');return;}
+  var x=taskState(t);
+  x.owner=owners().some(function(o){return o[0]===v('owner');})?v('owner'):'Me';x.due=v('due');x.notes=v('notes').slice(0,800);w.tasks[k]=x;
+  if(state.guided){finishGuided({kind:'followup',id:k,title:t.title});return;}
+ }
  else if(a==='custom'&&v('title')){var key=id();w.custom.push({id:key,area:'custom',title:v('title').slice(0,100)});w.tasks[key]={owner:v('owner')||'Me',due:v('due')};}
  else if(a==='team'&&v('name')){var n=v('name').slice(0,50);if(n!=='Me'&&w.team.indexOf(n)<0)w.team.push(n);else{notice='That assignee already exists.';render(false);return;}}
  else if(a==='inbox'&&v('title'))w.inbox.push({id:id(),title:v('title').slice(0,120),body:v('body').slice(0,500),archived:false});
@@ -196,6 +460,7 @@ window.MMPlanBridge={
  isSample:function(){return !!state.sample;},
  refresh:function(){render(false);},
  openGuide:openGuide,
+ leaveSample:returnPersonal,
  snapshot:function(){
   if(state.sample||!['workspace','result'].includes(state.phase)||!M.ready(state.answers))return null;
   var safe={tasks:{},purchases:{},costs:{},vendors:{},softwareMode:state.work.softwareMode==='itemized'?'itemized':'aggregate',softwareEntries:{}};M.softwareSlots.forEach(function(x){var e=(state.work.softwareEntries||{})[x[0]];if(M.validSubscription(e))safe.softwareEntries[x[0]]={pricing:e.pricing,base:e.base,seatPrice:e.seatPrice,seats:e.seats,nextSeats:e.nextSeats,cadence:e.cadence,due:e.due,status:e.status,features:e.features};});if(V)V.list.forEach(function(x){var v=state.work.vendors&&state.work.vendors[x.id];if(v)safe.vendors[x.id]={status:v.status};});
@@ -203,13 +468,17 @@ window.MMPlanBridge={
   Object.keys(state.work.purchases||{}).filter(function(k){return M.Q.find(function(q){return q.id==='owned';}).options.some(function(o){return o[0]===k;});}).forEach(function(k){var x=state.work.purchases[k];safe.purchases[k]={status:x.status,cost:x.cost,date:x.date};});
   M.costRows(state.answers,plan,{...state.work,softwareMode:'aggregate'}).filter(function(r){return r.unit!=='purchase'&&state.work.costs[r.id];}).forEach(function(r){var x=state.work.costs[r.id];safe.costs[r.id]={amount:x.amount,quantity:x.quantity,status:x.status,cadence:x.cadence,due:x.due};});
   var x=state.work.softwareComparison;if(x)safe.softwareComparison={current:x.current,alternative:x.alternative,verified:x.verified===true};
-  return {answers:JSON.parse(JSON.stringify(state.answers)),work:safe};
+  var answers=copy(state.answers);
+  // The first-use assessment defers money questions. Keep the existing saved-plan
+  // schema compatible with an explicit unknown, without inventing a budget answer.
+  if(answers.budget==null||answers.budget==='')answers.budget='unsure';
+  return {answers:answers,work:safe};
  },
  restore:function(snapshot,targetView){
-  if(!snapshot||!M.ready(snapshot.answers)||!snapshot.work)return false;
+  if(state.sample||!snapshot||!M.ready(snapshot.answers)||!snapshot.work)return false;
   var next=empty();next.answers=JSON.parse(JSON.stringify(snapshot.answers));next.work=Object.assign(next.work,JSON.parse(JSON.stringify(snapshot.work)));next.phase='workspace';next.guided=targetView==='guide';state=next;scenarioChoice=null;save();go(['results','costs','digital','journey','purchases','guide'].includes(targetView)?targetView:'results');return true;
  },
- clear:function(){state=empty();plan=null;scenarioChoice=null;lastAssessmentProgress=null;lastAssessmentDone=null;lastQuestionId=null;save();go('today');}
+ clear:clearActiveState
 };
 render(false);
 })();
