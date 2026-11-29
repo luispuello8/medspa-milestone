@@ -1,0 +1,207 @@
+[
+  {
+    "id": "res:sba-launch",
+    "library": "resources",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "SBA business launch guide",
+    "body": {
+      "types": [
+        "business_setup"
+      ],
+      "url": "https://www.sba.gov/counseling/launch-your-business/",
+      "authority": "U.S. Small Business Administration",
+      "whatToAsk": "Use the sections to prepare registration, tax, banking and insurance questions for your own business.",
+      "linkHealth": {
+        "status": "ok",
+        "checkedAt": "2026-11-29"
+      }
+    },
+    "sources": [
+      {
+        "url": "https://www.sba.gov/counseling/launch-your-business/",
+        "title": "Launch your business",
+        "publisher": "U.S. Small Business Administration",
+        "kind": "government_guidance",
+        "retrievedAt": "2026-11-29",
+        "locator": "Business location, business structure, registration, tax IDs, licenses, banking and insurance sections"
+      }
+    ],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27"
+  },
+  {
+    "id": "res:sba-plan",
+    "library": "resources",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "SBA startup cost planning",
+    "body": {
+      "types": [
+        "cost_planning"
+      ],
+      "url": "https://www.sba.gov/counseling/plan-your-business/",
+      "authority": "U.S. Small Business Administration",
+      "whatToAsk": "Use your own quotes and bills to build opening and operating cost scenarios.",
+      "linkHealth": {
+        "status": "ok",
+        "checkedAt": "2026-11-29"
+      }
+    },
+    "sources": [
+      {
+        "url": "https://www.sba.gov/counseling/plan-your-business/",
+        "title": "Plan your business",
+        "publisher": "U.S. Small Business Administration",
+        "kind": "government_guidance",
+        "retrievedAt": "2026-11-29",
+        "locator": "Calculate your startup costs section; no expense amounts adopted"
+      }
+    ],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27"
+  },
+  {
+    "id": "res:ncsbn",
+    "library": "resources",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Find your nursing board",
+    "body": {
+      "types": [
+        "nursing_board"
+      ],
+      "url": "https://www.ncsbn.org/membership/us-members/contact-bon.page",
+      "authority": "National Council of State Boards of Nursing",
+      "whatToAsk": "Find the board for your state; ask about your exact role, intended services and practice arrangement.",
+      "linkHealth": {
+        "status": "ok",
+        "checkedAt": "2026-11-29"
+      },
+      "roles": [
+        "rn",
+        "np"
+      ]
+    },
+    "sources": [
+      {
+        "url": "https://www.ncsbn.org/membership/us-members/contact-bon.page",
+        "title": "Contact a U.S. Member",
+        "publisher": "National Council of State Boards of Nursing",
+        "kind": "regulator_directory",
+        "retrievedAt": "2026-11-29",
+        "locator": "State nursing regulatory body links; no state rules reviewed"
+      }
+    ],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27"
+  },
+  {
+    "id": "res:fsmb",
+    "library": "resources",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Find your medical board",
+    "body": {
+      "types": [
+        "medical_board"
+      ],
+      "url": "https://www.fsmb.org/contact-a-state-medical-board",
+      "authority": "Federation of State Medical Boards",
+      "whatToAsk": "Find the relevant medical board and ask about the intended services and practice arrangement.",
+      "linkHealth": {
+        "status": "ok",
+        "checkedAt": "2026-11-29"
+      },
+      "roles": [
+        "md",
+        "rn",
+        "np",
+        "other",
+        "unsure"
+      ]
+    },
+    "sources": [
+      {
+        "url": "https://www.fsmb.org/contact-a-state-medical-board",
+        "title": "Contact a State Medical Board",
+        "publisher": "Federation of State Medical Boards",
+        "kind": "regulator_directory",
+        "retrievedAt": "2026-11-29",
+        "locator": "State medical board websites; no state rules reviewed"
+      }
+    ],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27"
+  },
+  {
+    "id": "res:usa-state",
+    "library": "resources",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Find your state agencies",
+    "body": {
+      "types": [
+        "state_agency",
+        "cosmetology_board",
+        "facility_authority"
+      ],
+      "url": "https://www.usa.gov/state-governments",
+      "authority": "USAGov",
+      "whatToAsk": "Start with your state government, then identify the relevant licensing and health agencies. This directory does not answer your specific requirements.",
+      "linkHealth": {
+        "status": "ok",
+        "checkedAt": "2026-11-29"
+      }
+    },
+    "sources": [
+      {
+        "url": "https://www.usa.gov/state-governments",
+        "title": "State governments",
+        "publisher": "U.S. General Services Administration / USAGov",
+        "kind": "government_directory",
+        "retrievedAt": "2026-11-29",
+        "locator": "State and territory government contact directory"
+      }
+    ],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27"
+  },
+  {
+    "id": "res:hhs",
+    "library": "resources",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "HHS information-handling guidance",
+    "body": {
+      "types": [
+        "privacy_guidance"
+      ],
+      "url": "https://www.hhs.gov/hipaa/for-professionals/covered-entities/index.html",
+      "authority": "U.S. Department of Health and Human Services",
+      "whatToAsk": "Ask a qualified adviser whether HIPAA applies and what contracts, safeguards and processes the chosen setup needs.",
+      "linkHealth": {
+        "status": "ok",
+        "checkedAt": "2026-11-29"
+      }
+    },
+    "sources": [
+      {
+        "url": "https://www.hhs.gov/hipaa/for-professionals/covered-entities/index.html",
+        "title": "Covered Entities and Business Associates",
+        "publisher": "U.S. Department of Health and Human Services",
+        "kind": "government_guidance",
+        "retrievedAt": "2026-11-29",
+        "locator": "Covered entity and business associate guidance; application to a particular practice not decided"
+      }
+    ],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27"
+  }
+]

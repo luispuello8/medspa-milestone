@@ -396,4 +396,4 @@ function welcome(a,p,w={}){
 }
 
 root.MMModel={...B,screens,screenValid,compatibleAnswers,welcome,roadmap,taskReadiness,next,priorityTasks,softwareSlots,capabilities,subscriptionRows,softwareOverlaps,validSubscription,scenario,insights,compareSoftware,segment,Q,questions,label,valid,ready,build,costRows:rows,costSummary:summary,commitments:commitments,reconcile,report,focusNote:(a,p,w)=>B.focusNote(legacy(a),p,w)};
-})(typeof window==="object"?window:this);
+})(typeof window==="object"?window:globalThis);

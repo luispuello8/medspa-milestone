@@ -1,0 +1,41 @@
+{
+  "fictional": true,
+  "description": "A fictional reference fixture for visual review. Emma, the practice circumstances and every amount below are illustrative, not a real customer's data or vendor price guidance.",
+  "referenceDate": "2026-11-29",
+  "returnUrl": "https://medspamilestone.com/assessment.html",
+  "snapshot": {
+    "firstName": "Emma",
+    "answers": {
+      "blocker": "digital",
+      "stage": "planning",
+      "services": ["skin", "micro"],
+      "microDevice": "consider",
+      "region": "Massachusetts",
+      "role": "np",
+      "foundation": "new",
+      "location": "looking",
+      "team": "solo",
+      "owned": ["chair"],
+      "suppliers": "new",
+      "digital": ["booking", "payments"],
+      "platform": "ar",
+      "email": "google",
+      "budget": "unsure",
+      "target": ""
+    },
+    "work": {
+      "costs": {
+        "insurance": {
+          "amount": "1200",
+          "cadence": "annual",
+          "status": "actual"
+        },
+        "software": {
+          "amount": "150",
+          "cadence": "monthly",
+          "status": "actual"
+        }
+      }
+    }
+  }
+}

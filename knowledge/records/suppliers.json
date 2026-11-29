@@ -1,0 +1,84 @@
+[
+  {
+    "id": "sup:circadia",
+    "library": "suppliers",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Circadia",
+    "body": {
+      "categories": [
+        "supcat:professional_skincare"
+      ],
+      "url": "https://circadia.com/pages/wholesale-ordering-policy",
+      "summary": "A professional skincare supplier to investigate. Confirm account eligibility and product-specific terms directly; this listing does not make its peel ordering conditions a requirement for all skincare purchases.",
+      "questions": [
+        "q:supplier-account",
+        "q:supplier-replenishment"
+      ],
+      "costSlots": [
+        "slot:skincare-opening",
+        "slot:skincare-restock"
+      ],
+      "fit": {
+        "families": [
+          "facial_studio"
+        ]
+      },
+      "requirements": []
+    },
+    "sources": [
+      {
+        "url": "https://circadia.com/pages/wholesale-ordering-policy",
+        "title": "Wholesale Ordering Policy",
+        "publisher": "Circadia",
+        "kind": "vendor_policy",
+        "retrievedAt": "2026-11-29",
+        "locator": "Professional account navigation and chemical-peel-specific ordering requirements; no universal account eligibility inferred"
+      }
+    ],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2026-12-29"
+  },
+  {
+    "id": "sup:face-reality",
+    "library": "suppliers",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Face Reality",
+    "body": {
+      "categories": [
+        "supcat:professional_skincare"
+      ],
+      "url": "https://facerealityskincare.com/pages/certification-training",
+      "summary": "A professional skincare program with training, products and support described on its official site. Confirm whether the program fits your intended menu and your own account eligibility.",
+      "questions": [
+        "q:supplier-account",
+        "q:supplier-replenishment"
+      ],
+      "costSlots": [
+        "slot:skincare-opening",
+        "slot:skincare-restock"
+      ],
+      "fit": {
+        "families": [
+          "facial_studio"
+        ]
+      },
+      "requirements": []
+    },
+    "sources": [
+      {
+        "url": "https://facerealityskincare.com/pages/certification-training",
+        "title": "Acne Expert Certification Training",
+        "publisher": "Face Reality Skincare",
+        "kind": "vendor_description",
+        "retrievedAt": "2026-11-29",
+        "locator": "Professional program, training, professional products and support; prices/promotions intentionally excluded"
+      }
+    ],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2026-12-29"
+  }
+]

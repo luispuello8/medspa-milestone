@@ -1,0 +1,47 @@
+[
+  {
+    "id": "warn:state-service-review-template",
+    "library": "warnings",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "draft",
+    "title": "Draft template: research one state, role and exact service",
+    "body": {
+      "severity": "high",
+      "domain": "professional_scope",
+      "headline": "Research pending — do not publish",
+      "summary": "Replace this placeholder only after primary-source research and scope review. No legal conclusion is recorded.",
+      "appliesWhen": {
+        "all": [
+          {
+            "state": [
+              "Massachusetts"
+            ]
+          },
+          {
+            "role": [
+              "np"
+            ]
+          },
+          {
+            "service": [
+              "svc:micro"
+            ]
+          }
+        ]
+      },
+      "affects": [
+        "svc:micro"
+      ],
+      "confirmWith": [
+        "res:ncsbn"
+      ],
+      "standing": "current",
+      "serviceIds": [
+        "svc:micro"
+      ]
+    },
+    "sources": [],
+    "reviewBy": "2026-12-29"
+  }
+]

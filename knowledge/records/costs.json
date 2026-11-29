@@ -1,0 +1,686 @@
+[
+  {
+    "id": "cost:business-registration",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Business registration and initial filings",
+    "body": {
+      "slot": "slot:business-registration",
+      "label": "Business registration and initial filings",
+      "area": "business",
+      "kind": "opening",
+      "cadence": "one_time",
+      "required": false
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:professional-advice",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Professional advice and setup support",
+    "body": {
+      "slot": "slot:professional-advice",
+      "label": "Professional advice and setup support",
+      "area": "business",
+      "kind": "opening",
+      "cadence": "one_time",
+      "required": false
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:location-deposit",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Location deposit or move-in payment",
+    "body": {
+      "slot": "slot:location-deposit",
+      "label": "Location deposit or move-in payment",
+      "area": "location",
+      "kind": "opening",
+      "cadence": "one_time",
+      "required": false
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:buildout",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Space preparation or alterations",
+    "body": {
+      "slot": "slot:buildout",
+      "label": "Space preparation or alterations",
+      "area": "location",
+      "kind": "opening",
+      "cadence": "one_time",
+      "required": false
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:rent",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Rent or space payment",
+    "body": {
+      "slot": "slot:rent",
+      "label": "Rent or space payment",
+      "area": "location",
+      "kind": "recurring",
+      "cadence": "monthly",
+      "required": false
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:utilities",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Electricity and other utilities",
+    "body": {
+      "slot": "slot:utilities",
+      "label": "Electricity and other utilities",
+      "area": "location",
+      "kind": "recurring",
+      "cadence": "monthly",
+      "required": false
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:internet",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Business internet",
+    "body": {
+      "slot": "slot:internet",
+      "label": "Business internet",
+      "area": "technology",
+      "kind": "recurring",
+      "cadence": "monthly",
+      "required": false
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:phone",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Business phone",
+    "body": {
+      "slot": "slot:phone",
+      "label": "Business phone",
+      "area": "technology",
+      "kind": "recurring",
+      "cadence": "monthly",
+      "required": false
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:insurance",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Business and professional insurance",
+    "body": {
+      "slot": "slot:insurance",
+      "label": "Business and professional insurance",
+      "area": "business",
+      "kind": "recurring",
+      "cadence": "annual",
+      "required": false
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:licenses-renewals",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "License and registration renewals",
+    "body": {
+      "slot": "slot:licenses-renewals",
+      "label": "License and registration renewals",
+      "area": "business",
+      "kind": "recurring",
+      "cadence": "annual",
+      "required": false
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:cleaning",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Cleaning and room-reset supplies",
+    "body": {
+      "slot": "slot:cleaning",
+      "label": "Cleaning and room-reset supplies",
+      "area": "equipment",
+      "kind": "recurring",
+      "cadence": "monthly",
+      "required": false
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:laundry",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Laundry or linen service",
+    "body": {
+      "slot": "slot:laundry",
+      "label": "Laundry or linen service",
+      "area": "equipment",
+      "kind": "recurring",
+      "cadence": "monthly",
+      "required": false
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:waste",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Waste services to confirm",
+    "body": {
+      "slot": "slot:waste",
+      "label": "Waste services to confirm",
+      "area": "equipment",
+      "kind": "recurring",
+      "cadence": "monthly",
+      "required": false
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:equipment-maintenance",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Equipment care and servicing",
+    "body": {
+      "slot": "slot:equipment-maintenance",
+      "label": "Equipment care and servicing",
+      "area": "equipment",
+      "kind": "recurring",
+      "cadence": "annual",
+      "required": false
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:skincare-opening",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Opening skincare order",
+    "body": {
+      "slot": "slot:skincare-opening",
+      "label": "Opening skincare order",
+      "area": "suppliers",
+      "kind": "opening",
+      "cadence": "one_time",
+      "required": false
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:skincare-restock",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Skincare replenishment",
+    "body": {
+      "slot": "slot:skincare-restock",
+      "label": "Skincare replenishment",
+      "area": "suppliers",
+      "kind": "recurring",
+      "cadence": "monthly",
+      "required": false
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:consumables",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "General disposable supplies",
+    "body": {
+      "slot": "slot:consumables",
+      "label": "General disposable supplies",
+      "area": "suppliers",
+      "kind": "recurring",
+      "cadence": "monthly",
+      "required": false
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:micro-device",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Microneedling device purchase or upfront payment",
+    "body": {
+      "slot": "slot:micro-device",
+      "label": "Microneedling device purchase or upfront payment",
+      "area": "equipment",
+      "kind": "opening",
+      "cadence": "one_time",
+      "required": false,
+      "appliesWhen": {
+        "service": [
+          "svc:micro"
+        ]
+      },
+      "itemRef": "eq:micro-device"
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:micro-consumables",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Microneedling model-specific consumables",
+    "body": {
+      "slot": "slot:micro-consumables",
+      "label": "Microneedling model-specific consumables",
+      "area": "equipment",
+      "kind": "recurring",
+      "cadence": "per_use",
+      "required": false,
+      "appliesWhen": {
+        "service": [
+          "svc:micro"
+        ]
+      },
+      "itemRef": "eq:micro-device"
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:micro-maintenance",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Microneedling model-specific servicing",
+    "body": {
+      "slot": "slot:micro-maintenance",
+      "label": "Microneedling model-specific servicing",
+      "area": "equipment",
+      "kind": "recurring",
+      "cadence": "annual",
+      "required": false,
+      "appliesWhen": {
+        "service": [
+          "svc:micro"
+        ]
+      },
+      "itemRef": "eq:micro-device"
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:software",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Software subscriptions",
+    "body": {
+      "slot": "slot:software",
+      "label": "Software subscriptions",
+      "area": "technology",
+      "kind": "recurring",
+      "cadence": "monthly",
+      "required": false
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:domain",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Domain renewal",
+    "body": {
+      "slot": "slot:domain",
+      "label": "Domain renewal",
+      "area": "technology",
+      "kind": "recurring",
+      "cadence": "annual",
+      "required": false
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:email",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Business email subscription",
+    "body": {
+      "slot": "slot:email",
+      "label": "Business email subscription",
+      "area": "technology",
+      "kind": "recurring",
+      "cadence": "monthly",
+      "required": false
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:website",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Website service or hosting",
+    "body": {
+      "slot": "slot:website",
+      "label": "Website service or hosting",
+      "area": "technology",
+      "kind": "recurring",
+      "cadence": "monthly",
+      "required": false
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:payment-processing",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Payment fees — your own scenario",
+    "body": {
+      "slot": "slot:payment-processing",
+      "label": "Payment fees — your own scenario",
+      "area": "technology",
+      "kind": "recurring",
+      "cadence": "monthly",
+      "required": false
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:bookkeeping",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Bookkeeping or accounting support",
+    "body": {
+      "slot": "slot:bookkeeping",
+      "label": "Bookkeeping or accounting support",
+      "area": "finances",
+      "kind": "recurring",
+      "cadence": "monthly",
+      "required": false
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:opening-marketing",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Opening communications and marketing",
+    "body": {
+      "slot": "slot:opening-marketing",
+      "label": "Opening communications and marketing",
+      "area": "business",
+      "kind": "opening",
+      "cadence": "one_time",
+      "required": false
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:chair",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Treatment chair or bed",
+    "body": {
+      "slot": "slot:chair",
+      "label": "Treatment chair or bed",
+      "area": "equipment",
+      "kind": "opening",
+      "cadence": "one_time",
+      "required": false,
+      "itemRef": "eq:chair"
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:light",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Task lighting",
+    "body": {
+      "slot": "slot:light",
+      "label": "Task lighting",
+      "area": "equipment",
+      "kind": "opening",
+      "cadence": "one_time",
+      "required": false,
+      "itemRef": "eq:light"
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:stool",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Practitioner stool",
+    "body": {
+      "slot": "slot:stool",
+      "label": "Practitioner stool",
+      "area": "equipment",
+      "kind": "opening",
+      "cadence": "one_time",
+      "required": false,
+      "itemRef": "eq:stool"
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:trolley",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Storage trolley",
+    "body": {
+      "slot": "slot:trolley",
+      "label": "Storage trolley",
+      "area": "equipment",
+      "kind": "opening",
+      "cadence": "one_time",
+      "required": false,
+      "itemRef": "eq:trolley"
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:storage",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Closed storage",
+    "body": {
+      "slot": "slot:storage",
+      "label": "Closed storage",
+      "area": "equipment",
+      "kind": "opening",
+      "cadence": "one_time",
+      "required": false,
+      "itemRef": "eq:storage"
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "cost:linens",
+    "library": "costs",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Opening linens and covers",
+    "body": {
+      "slot": "slot:linens",
+      "label": "Opening linens and covers",
+      "area": "equipment",
+      "kind": "opening",
+      "cadence": "one_time",
+      "required": false,
+      "itemRef": "eq:linens"
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  }
+]

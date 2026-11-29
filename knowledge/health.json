@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.1",
+  "snapshotId": "2026-11-29.pilot.3",
+  "snapshotHash": "95f740027aba0902eccb7ed6633595b28de6a157e237ab85cd7c0946a3c3559e",
+  "asOf": "2026-11-29",
+  "validation": "passed",
+  "publishedCount": 83,
+  "draftCount": 1,
+  "libraries": {
+    "services": 6,
+    "milestones": 12,
+    "equipment": 7,
+    "suppliers": 2,
+    "technology": 3,
+    "costs": 33,
+    "questions": 13,
+    "resources": 6,
+    "warnings": 0,
+    "coverage": 1
+  },
+  "reviewDue": [],
+  "researchedStates": [],
+  "publishedStateWarnings": 0,
+  "numericalReferencePrices": 0,
+  "missingOrBrokenResourceLinks": [],
+  "sourceURLs": [
+    "https://circadia.com/pages/wholesale-ordering-policy",
+    "https://facerealityskincare.com/pages/certification-training",
+    "https://glossgenius.com/",
+    "https://squareup.com/us/en/appointments",
+    "https://www.aestheticrecord.com/",
+    "https://www.fsmb.org/contact-a-state-medical-board",
+    "https://www.hhs.gov/hipaa/for-professionals/covered-entities/index.html",
+    "https://www.ncsbn.org/membership/us-members/contact-bon.page",
+    "https://www.sba.gov/counseling/launch-your-business/",
+    "https://www.sba.gov/counseling/plan-your-business/",
+    "https://www.usa.gov/state-governments"
+  ],
+  "limitations": {
+    "operational": [
+      "Facial and skincare studio business preparation",
+      "Generic microneedling launch questions and model-specific cost tracking"
+    ],
+    "detailedSpecialtiesNotSupported": [
+      "Injectables",
+      "Laser or energy-based treatments",
+      "Body treatments"
+    ],
+    "stateClinicalResearch": "not_researched",
+    "vendorScope": "Vendor-described functions and contact routes; no exact-tier entitlement, suitability certification or price library",
+    "sourceCheckDate": "2026-11-29"
+  }
+}

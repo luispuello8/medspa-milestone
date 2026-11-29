@@ -1,0 +1,236 @@
+[
+  {
+    "id": "svc:skin",
+    "library": "services",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Facials and skincare",
+    "body": {
+      "family": "facial_studio",
+      "support": "supported",
+      "summary": "Operational preparation for a small facial or skincare studio: space, furnishings, supplier questions, technology and real cost entries. Treatment-specific protocols, peels, device suitability and legal eligibility are not covered.",
+      "needs": [
+        {
+          "ref": "eq:chair",
+          "importance": "essential"
+        },
+        {
+          "ref": "eq:light",
+          "importance": "common"
+        },
+        {
+          "ref": "eq:stool",
+          "importance": "common"
+        },
+        {
+          "ref": "eq:trolley",
+          "importance": "common"
+        },
+        {
+          "ref": "eq:storage",
+          "importance": "common"
+        },
+        {
+          "ref": "eq:linens",
+          "importance": "common"
+        },
+        {
+          "ref": "cap:booking",
+          "importance": "common"
+        },
+        {
+          "ref": "cap:payments",
+          "importance": "common"
+        },
+        {
+          "ref": "supcat:professional_skincare",
+          "importance": "common"
+        },
+        {
+          "ref": "slot:skincare-opening",
+          "importance": "common"
+        },
+        {
+          "ref": "slot:skincare-restock",
+          "importance": "common"
+        },
+        {
+          "ref": "slot:consumables",
+          "importance": "common"
+        }
+      ],
+      "coverageDomains": [
+        "professional_scope",
+        "facility",
+        "practice_ownership"
+      ]
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "svc:micro",
+    "library": "services",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Microneedling",
+    "body": {
+      "family": "medical_aesthetics",
+      "support": "supported",
+      "summary": "Generic launch preparation only: identify the exact device, seek professional confirmation, compare account and consumable terms, and enter your own quotes. No state eligibility, device endorsement or clinical instructions are provided.",
+      "needs": [
+        {
+          "ref": "eq:chair",
+          "importance": "essential"
+        },
+        {
+          "ref": "eq:light",
+          "importance": "common"
+        },
+        {
+          "ref": "eq:stool",
+          "importance": "common"
+        },
+        {
+          "ref": "eq:trolley",
+          "importance": "common"
+        },
+        {
+          "ref": "eq:storage",
+          "importance": "common"
+        },
+        {
+          "ref": "eq:linens",
+          "importance": "common"
+        },
+        {
+          "ref": "cap:booking",
+          "importance": "common"
+        },
+        {
+          "ref": "cap:payments",
+          "importance": "common"
+        },
+        {
+          "ref": "eq:micro-device",
+          "importance": "essential"
+        },
+        {
+          "ref": "ms:micro-device",
+          "importance": "essential"
+        },
+        {
+          "ref": "cap:clinical_records",
+          "importance": "common"
+        }
+      ],
+      "coverageDomains": [
+        "professional_scope",
+        "practice_ownership",
+        "facility",
+        "device_suitability"
+      ]
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "svc:inject",
+    "library": "services",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Injectables",
+    "body": {
+      "family": "medical_aesthetics",
+      "support": "not_supported_yet",
+      "summary": "This broad choice is recorded for your plan. Detailed service, device, clinical-supply and provider requirements need additional research; the companion currently provides general business preparation and questions to take to qualified advisers.",
+      "needs": [],
+      "coverageDomains": [
+        "professional_scope",
+        "practice_ownership",
+        "facility",
+        "device_suitability"
+      ]
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "svc:laser",
+    "library": "services",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Laser or energy-based treatments",
+    "body": {
+      "family": "medical_aesthetics",
+      "support": "not_supported_yet",
+      "summary": "This broad choice is recorded for your plan. Detailed service, device, clinical-supply and provider requirements need additional research; the companion currently provides general business preparation and questions to take to qualified advisers.",
+      "needs": [],
+      "coverageDomains": [
+        "professional_scope",
+        "practice_ownership",
+        "facility",
+        "device_suitability"
+      ]
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "svc:body",
+    "library": "services",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Body treatments",
+    "body": {
+      "family": "medical_aesthetics",
+      "support": "not_supported_yet",
+      "summary": "This broad choice is recorded for your plan. Detailed service, device, clinical-supply and provider requirements need additional research; the companion currently provides general business preparation and questions to take to qualified advisers.",
+      "needs": [],
+      "coverageDomains": [
+        "professional_scope",
+        "practice_ownership",
+        "facility",
+        "device_suitability"
+      ]
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  },
+  {
+    "id": "svc:unsure",
+    "library": "services",
+    "version": 1,
+    "materialVersion": 1,
+    "status": "published",
+    "title": "Still deciding",
+    "body": {
+      "family": "undecided",
+      "support": "not_supported_yet",
+      "summary": "Explore the general launch roadmap now. Choose the opening service menu when you are ready; no service-specific recommendation is inferred.",
+      "needs": [],
+      "coverageDomains": [
+        "professional_scope"
+      ]
+    },
+    "sources": [],
+    "verifiedAt": "2026-11-29",
+    "reviewBy": "2027-02-27",
+    "editorial": true
+  }
+]

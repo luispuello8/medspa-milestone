@@ -1,0 +1,32 @@
+/* Development-only static server. Mirrors Cloudflare's extensionless HTML
+   routes; it does not emulate authentication, mail delivery or payment APIs. */
+import http from 'node:http';
+import {readFile, stat, realpath} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const publicRoot = fileURLToPath(new URL('../public/', import.meta.url));
+const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8',
+  '.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg',
+  '.jpeg':'image/jpeg','.webp':'image/webp','.ico':'image/x-icon','.woff2':'font/woff2','.pdf':'application/pdf'};
+const port = Number(process.env.PORT || 4173);
+const server = http.createServer(async (request, response) => {
+  if (!['GET','HEAD'].includes(request.method)) { response.writeHead(405);response.end('Local preview is read only.');return; }
+  try {
+    const pathname = decodeURIComponent(new URL(request.url, 'http://preview.local').pathname);
+    if (pathname.startsWith('/api/')) { response.writeHead(503,{'Content-Type':'application/json'});response.end('{"error":"Online services are not configured in the local preview."}');return; }
+    const requested = path.resolve(publicRoot, '.' + pathname);
+    if (requested !== publicRoot.replace(/\/$/,'') && !requested.startsWith(publicRoot)) { response.writeHead(404);response.end('Not found');return; }
+    const candidates = path.extname(requested) ? [requested] : [requested + '.html',path.join(requested,'index.html')];
+    let found;
+    for (const candidate of candidates) {
+      try { const canonical = await realpath(candidate);if(canonical.startsWith(publicRoot) && (await stat(canonical)).isFile()){found=canonical;break;} }catch{}
+    }
+    if (!found) { response.writeHead(404);response.end('Not found');return; }
+    const bytes = await readFile(found);
+    response.writeHead(200,{'Content-Type':types[path.extname(found)] || 'application/octet-stream','Cache-Control':'no-store','Content-Length':bytes.length});
+    response.end(request.method==='HEAD'?undefined:bytes);
+  } catch { response.writeHead(400);response.end('Invalid preview request'); }
+});
+server.listen(port,'0.0.0.0',()=>console.log(`Medspa Milestone preview on port ${port}`));
+for (const signal of ['SIGINT','SIGTERM']) process.on(signal,()=>server.close(()=>process.exit(0)));
