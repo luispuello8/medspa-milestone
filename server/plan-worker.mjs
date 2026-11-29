@@ -1,5 +1,6 @@
 import {preference,setPreference,unsubscribe,runFollowUps} from "./test-followups.mjs";
 import {checkoutConfig,startTestCheckout,handleTestWebhook} from "./test-checkout.mjs";
+import {renderPlanEmail} from "./plan-email.mjs";
 import "../public/launch-model.js";
 import "../public/launch-personalization.js";
 import "../public/launch-knowledge.js";
@@ -23,7 +24,7 @@ const date=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&!Number.isNaN(
 function amount(x,max=9999999){if(x===""||x==null)return "";if(typeof x!=="string"&&typeof x!=="number")throw Error("Invalid amount");const n=Number(x);if(!Number.isFinite(n)||n<0||n>max)throw Error("Invalid amount");return String(n);}
 function engineProgress(raw,lenient=false){
  if(!isObj(raw)||raw.v!==1)throw Error("Invalid engine progress");
- const safe={v:1,migrated:raw.migrated===true,items:{},confirmations:{},costLines:[],acknowledgements:[]};
+ const safe={v:1,migrated:raw.migrated===true,items:{},confirmations:{},costLines:[],costComparisons:{},acknowledgements:[]};
  const key=x=>typeof x==="string"&&/^[A-Za-z0-9][A-Za-z0-9:._/@-]{0,199}$/.test(x)&&!["constructor","prototype","__proto__"].includes(x);
  const fingerprint=x=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x);
  const entries=(value,max)=>{if(value===undefined)return [];if(!isObj(value)||Object.keys(value).length>max)throw Error("Invalid progress entries");return Object.entries(value);};
@@ -54,8 +55,16 @@ function engineProgress(raw,lenient=false){
   for(const field of ["itemKey","instanceId","comparisonKey"])if(entry[field]!==undefined&&entry[field]!==""){if(!key(entry[field]))throw Error("Invalid cost context");line[field]=entry[field];}
   for(const field of ["quantity","volume"])if(entry[field]!==undefined)line[field]=number(entry[field],100000);
   for(const field of ["selected","committed","active"])if(entry[field]!==undefined){if(typeof entry[field]!=="boolean")throw Error("Invalid cost status");line[field]=entry[field];}
+  if(entry.softwareCoverage!==undefined){if(!["included","additional","unsure"].includes(entry.softwareCoverage))throw Error("Invalid software coverage");line.softwareCoverage=entry.softwareCoverage;}
+  if(entry.softwareBasis!==undefined){if(!["aggregate","itemized"].includes(entry.softwareBasis))throw Error("Invalid software cost method");line.softwareBasis=entry.softwareBasis;}
   for(const field of ["expires","date"])if(entry[field]){if(!date(entry[field]))throw Error("Invalid cost date");line[field]=entry[field];}
   safe.costLines.push(line);
+ }
+ for(const [id,entry] of entries(raw.costComparisons,120)){
+  if(!key(id)||!isObj(entry)||!key(entry.baseId)||typeof entry.selectedId!=="string"||entry.selectedId!==""&&!key(entry.selectedId))throw Error("Invalid cost comparison");
+  const members=safe.costLines.filter(line=>line.comparisonKey===id).map(line=>line.id).concat(entry.baseId);
+  if(entry.selectedId&&!members.includes(entry.selectedId))throw Error("Choose a saved quote in this comparison");
+  safe.costComparisons[id]={baseId:entry.baseId,selectedId:entry.selectedId};
  }
  if(raw.acknowledgements!==undefined&&(!Array.isArray(raw.acknowledgements)||raw.acknowledgements.length>100))throw Error("Invalid acknowledgements");
  for(const entry of raw.acknowledgements||[]){if(!isObj(entry)||!key(entry.itemKey)||!fingerprint(entry.fingerprint))throw Error("Invalid acknowledgement");safe.acknowledgements.push({itemKey:entry.itemKey,fingerprint:entry.fingerprint});}
@@ -106,30 +115,30 @@ async function session(req,env){const token=sessionToken(req);if(!token||!/^[a-f
 export function accessFor(gate,record,now=Date.now()){if(gate!=='test')return 'free-preview';return record&&record.source==='staging-test'&&record.revoked_at==null&&Number.isFinite(record.active_until)&&record.active_until>now?'paid-test':'free-saved';}
 async function access(env,id){if(env.PLAN_EXECUTION_GATE!=='test')return 'free-preview';return accessFor('test',await query(env,'SELECT source,active_until,revoked_at FROM plan_entitlements WHERE plan_id=?',id).first());}
 const emailLabels={skin:"Facials and skincare",micro:"Microneedling",inject:"Injectables",devices:"Laser or energy-based treatments",body:"Body treatments",unsure:"Services still being decided"};
-export function mailCopy(link,profile={},canonicalPlan=null){
+export function mailCopy(link,profile={},canonicalPlan=null,options={}){
  const services=(Array.isArray(profile.services)?profile.services:[]).filter(x=>Object.hasOwn(emailLabels,x)).map(x=>emailLabels[x]).join(", ")||"Your selected services";
  const priority=canonicalPlan?.items.find(i=>i.key===canonicalPlan.firstPriority?.itemKey);
  const quick=canonicalPlan?(priority?.action||"Open your workspace and review your starting point."):(profile.stage==="operating"?"Review recurring bills and upcoming renewals before adding new commitments.":profile.location==="secured"?"Review the requirements of your space and record existing equipment before ordering more.":profile.blocker==="digital"?"Check the capabilities already included in your existing tools before starting another subscription.":profile.blocker==="room"?"Confirm your intended services, room requirements and written quotes before buying equipment.":"Separate opening expenses, ongoing overhead and bills whose amounts are still unknown.");
  const why=canonicalPlan?.firstPriority?.why||"";
- const safeLink=new URL(link);if(safeLink.protocol!=="https:"||safeLink.username||safeLink.password)throw Error("Invalid email link");
- const escape=x=>String(x).replace(/[&<>"']/g,y=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[y]));
- const attachment=canonicalPlan?"Your branded launch report is attached. It is a dated companion to the same interactive plan, with your first priority, roadmap and questions to confirm.":"We organized a starting plan around your answers.";
- const text="Your Medspa Milestone launch companion is ready.\n\n"+attachment+"\n\nYour planned services: "+services+"\n\nOne useful next step: "+quick+(why?"\n\nWhy this comes first: "+why:"")+"\n\nOpen this one-time private link within 30 minutes: "+safeLink.href+"\nKeep this email private. The return address in your PDF contains no sign-in key.\nIf you did not request this email, ignore it.";
- const html='<div style="background:#faf7f2;padding:24px;font-family:Arial,sans-serif;color:#35332e"><div style="max-width:540px;margin:auto;background:#fffdf9;padding:30px;border:1px solid #dedbd1;border-radius:14px"><p style="color:#506449;font-size:12px;letter-spacing:2px">MEDSPA MILESTONE</p><h1 style="font:32px Georgia,serif;line-height:1.2">Your next chapter has a starting point.</h1><p style="line-height:1.6">'+escape(attachment)+'</p><p style="background:#e8eee4;padding:16px;line-height:1.6"><strong>Your planned services</strong><br>'+escape(services)+'</p><h2 style="font:23px Georgia,serif">'+escape(priority?.title||'One useful next step')+'</h2><p style="line-height:1.6">'+escape(quick)+'</p>'+(why?'<p style="line-height:1.6"><strong>Why this comes first:</strong> '+escape(why)+'</p>':'')+'<p><a style="display:inline-block;background:#64795d;color:white;padding:15px 22px;border-radius:8px;text-decoration:none" href="'+escape(safeLink.href)+'">Open my practice plan</a></p><p style="font-size:12px;line-height:1.6">This private, one-time link is valid for 30 minutes. Keep this email private. The return address in your PDF contains no sign-in key.</p><p style="font:18px Georgia,serif;color:#506449">Your dream. Your practice. One milestone at a time.</p><p style="font-size:11px">If you did not request this email, ignore it.</p></div></div>';
- return {subject:"Your Medspa Milestone launch companion is ready",text,html};
+ return renderPlanEmail({link,firstName:options.firstName,services,title:priority?.title||'One useful next step',action:quick,why,hasReport:!!canonicalPlan,asOf:canonicalPlan?.asOf,preview:options.preview===true});
 }
 export function createPlanReport(raw,{asOf,origin,unverified=false}={}){
  const snapshot=cleanSnapshot(raw,{lenient:true}),returnUrl=globalThis.MMReport.stableReturnUrl(origin);
  if(!returnUrl)throw Error("A stable HTTPS return address is required.");
- // Before the address is verified, the report carries no visitor-typed text (name or custom cost labels).
- if(unverified){delete snapshot.firstName;for(const line of snapshot.work?.engine?.costLines||[])delete line.label;}
+ // Before verification, use maintained labels so IDs and comparison keys cannot
+ // become printable fallbacks for visitor-supplied text. Keep grouping intact.
+ if(unverified){
+  delete snapshot.firstName;
+  const costs=(globalThis.MMKnowledge.snapshot||globalThis.MMKnowledge).records.filter(record=>record.library==='costs');
+  for(const line of snapshot.work?.engine?.costLines||[]){const category=costs.find(record=>record.body.slot===line.slot);line.label=category?.body?.label||category?.title||'Recorded business expense';}
+ }
  const plan=globalThis.MMEngineAdapter.buildSnapshot(snapshot,{asOf});
  const pdf=globalThis.MMPdf.buildPlan(plan,{firstName:snapshot.firstName||"",returnUrl});
  return {plan,pdf,snapshot,returnUrl,filename:"medspa-milestone-launch-plan.pdf"};
 }
 export function reportEmailPayload({from,to,link,report}){
  if(!report?.pdf?.startsWith("%PDF-")||!report.plan)throw Error("A generated plan report is required.");
- return {from,to:[to],...mailCopy(link,report.snapshot.answers,report.plan),attachments:[{filename:report.filename,content:btoa(report.pdf)}]};
+ return {from,to:[to],...mailCopy(link,report.snapshot.answers,report.plan,{firstName:report.snapshot.firstName}),attachments:[{filename:report.filename,content:btoa(report.pdf)}]};
 }
 async function issue(env,id,email,targetView="results"){
  const saved=await query(env,'SELECT snapshot,verified_at FROM practice_plans WHERE id=?',id).first();if(!saved)throw Error('Plan not found');

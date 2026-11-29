@@ -38,7 +38,8 @@
     }
     return {
       items: clone(source.items || {}), confirmations,
-      costLines: clone(source.costLines || []), acknowledgements: clone(source.acknowledgements || [])
+      costLines: clone(source.costLines || []), costComparisons: clone(source.costComparisons || {}),
+      acknowledgements: clone(source.acknowledgements || [])
     };
   }
   function profile(answers, work = {}, options = {}) {
@@ -137,7 +138,36 @@
         active: false, selected: true, committed: saved.committed === true,
         ...(saved.due ? { date: saved.due } : {}) });
     }
-    return lines.concat(progress(work).costLines);
+    const saved = progress(work), all = lines.concat(saved.costLines);
+    // An explicit comparison may include a built-in row. Keep its original amount
+    // in place and bind it to the selected quote instead of copying the expense.
+    for (const [key, choice] of Object.entries(saved.costComparisons)) {
+      all.filter(line => line.id === choice.baseId || line.comparisonKey === key).forEach(line => {
+        line.comparisonKey = key;
+        line.selected = line.id === choice.selectedId;
+      });
+    }
+    const mode = work.softwareMode === 'itemized' ? 'itemized' : 'aggregate';
+    const softwareBase = lines.filter(line => line.slot === 'slot:software' && line.kind === 'recurring');
+    for (const line of all) {
+      if (!line.id.startsWith('expense:') || line.slot !== 'slot:software' || line.kind !== 'recurring') continue;
+      const source = saved.costLines.find(row => row.id === line.id);
+      // A quote explicitly replacing the entire aggregate is already mutually
+      // exclusive with that total. Revisit coverage if the owner switches methods.
+      if (mode === 'aggregate' && saved.costComparisons[line.comparisonKey]?.baseId === 'legacy:software') continue;
+      if (source.softwareCoverage === 'additional' && source.softwareBasis === mode) continue;
+      if (source.softwareCoverage === 'included' && source.softwareBasis === mode && softwareBase.some(row => row.amount !== null)) {
+        line.budgetCoverage = 'included';
+        line.coverageReason = 'Already included in your ' + (mode === 'aggregate' ? 'combined software total.' : 'itemized software amounts.');
+      } else {
+        line.budgetCoverage = 'review';
+        line.coverageReason = source.softwareBasis && source.softwareBasis !== mode
+          ? 'Your software cost method changed. Confirm whether this bill is included in the new amounts.'
+          : source.softwareCoverage === 'included' ? 'Enter the software amount that covers this bill, or mark it as additional.'
+          : 'Confirm whether this software bill is already included in your other software amounts.';
+      }
+    }
+    return all;
   }
   function input(answers, legacy, work, options) {
     if (!options || !/^\d{4}-\d{2}-\d{2}$/.test(options.asOf || '')) throw new Error('A report date is required.');
@@ -199,7 +229,7 @@
       confirmations[key] = { outcome: entry.outcome, askedWho: entry.askedWho, date: entry.date };
     }
     return { v: 1, migrated: work.engine?.migrated === true, items, confirmations,
-      costLines: source.costLines, acknowledgements: source.acknowledgements };
+      costLines: source.costLines, costComparisons: source.costComparisons, acknowledgements: source.acknowledgements };
   }
   function priorityItem(plan) {
     const first = plan.firstPriority;

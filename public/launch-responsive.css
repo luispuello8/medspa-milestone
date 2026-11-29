@@ -1,0 +1,32 @@
+/* Working-screen refinements. Shared brand tokens and desktop layout stay intact. */
+.launch-header .home-icon { display: none; }
+
+@media (max-width: 540px) {
+  .launch-header .header-inner { min-height: 64px; padding: 0; gap: 8px; flex-wrap: nowrap; justify-content: space-between; }
+  .launch-header .logo { min-width: 0; font-size: 22px; gap: 6px; }
+  .launch-header .logo img { width: 32px; height: 34px; }
+  .launch-header .home-link { display: flex; align-items: center; justify-content: center; flex: 0 0 44px; width: 44px; min-height: 44px; border-radius: 9px; }
+  .launch-header .home-link:hover { background: var(--mm-sage-soft, #e8eee4); }
+  .launch-header .home-link span { display: none; }
+  .launch-header .home-icon { display: block; width: 20px; height: 20px; }
+
+  .workspace { margin-top: 10px; }
+  .workspace .rail { padding: 6px; margin-bottom: 12px; scrollbar-width: thin; scrollbar-color: #a8b5a2 transparent; }
+  .workspace .rail button { min-height: 44px; font-size: 14px; }
+  .workspace .result-welcome { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; padding: 4px 0; }
+  .result-welcome > div { display: contents; }
+  .result-welcome .eyebrow { display: none; }
+  .workspace .result-welcome h1 { grid-column: 1; grid-row: 1; font-size: 28px; line-height: 1.2; margin: 0; }
+  .result-welcome > .linkbtn { grid-column: 2; grid-row: 1; align-self: center; max-width: 64px; font-size: 14px; }
+  .result-welcome > div > p:not(.eyebrow) { grid-column: 1 / -1; grid-row: 2; font-size: 14px; line-height: 1.5; }
+  .workspace .hero-next h2 { font: 600 21px/1.3 var(--sans); letter-spacing: -.015em; }
+  .workspace .hero-next > p:not(.eyebrow) { font-size: 16px; line-height: 1.5; }
+  .workspace .hero-next > .btn { width: 100%; min-height: 48px; font-size: 16px; }
+  .workspace .status { max-width: 100%; white-space: normal; }
+  .workspace .amounts strong { font-size: 20px; line-height: 1.4; overflow-wrap: anywhere; }
+}
+
+@media (max-width: 350px) {
+  .launch-header .logo { font-size: 21px; }
+  .launch-header .header-inner { width: calc(100% - 24px); }
+}

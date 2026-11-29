@@ -8,6 +8,14 @@
 
 This brief consolidates the founder's conversations, a practitioner's discovery interviews, and the repository. It distinguishes the intended product from what exists. The founder's latest instructions take precedence over older notes. Update this document as decisions change; do not treat an earlier proposal as permanent approval.
 
+## Claude review and integrated follow-up (November 29, 2026)
+
+Claude's review fixes are on `claude/review-pr19`, not on the original PR #19 branch. The subsequent `chatgpt/plan-review-followup` branch starts at Claude's corrected commit `06572a9`, includes PR #20's presentation improvements, and addresses the four product follow-ups: progressive document forms, explicit competing-quote choices, software-cost coverage, and preserved document history with review flags. It also closes a remaining unverified-report fallback-text gap. See [the integrated review handoff](docs/plan-review-followup.md). These changes are source for review, not a production deployment. The staging inbox/attachment/private-link test remains open.
+
+## Customer experience follow-up (November 29, 2026)
+
+While Claude reviews the engine, `chatgpt/launch-experience-polish` adds presentation improvements on a separate branch: a compact mobile workspace that keeps the first action visible in the tested small-phone cases, a branded report email, and clearer roadmap and meeting-sheet presentation in the eight-page PDF. The engine rules, knowledge, costs, accepted homepage, pricing direction and eight-screen assessment remain unchanged. See [the experience review](docs/experience-review.md) for the fictional previews, 127 passing tests and remaining release checks. Responsive browser frames have been reviewed; physical devices and real mail clients have not.
+
 ## Current implementation — launch companion engine (November 29, 2026)
 
 The founder authorized building the engine for a later Claude review. The implementation is on `chatgpt/launch-companion-engine`, based on `master` at `be18139e84e2a5f5d2f2a76af648dd23cf8cafc1`. This section supersedes older implementation-status statements below. A review branch does not establish a production release.
@@ -29,7 +37,7 @@ See [the Claude review handoff](docs/engine-review-handoff.md), [engine contract
 
 ### What remains before a customer release
 
-Claude's code review, manual phone/tablet review and configured email/return-link testing remain release work. The current browser's managed controls prevented a reliable mobile viewport check; desktop and automated flow verification do not substitute for it. Production publishing follows the existing workflow in `PROJECT.md` after review.
+Claude's code review, physical phone/tablet interaction and configured email-client/inbox/return-link testing remain release work. The experience follow-up adds responsive browser checks at four widths using isolated fictional plans; these do not replace physical-device and delivery checks. Production publishing follows the existing workflow in `PROJECT.md` after review.
 
 Broader specialty/state research, exact-model and location-detail editors, a knowledge administration screen, automated monitoring/reminders, delivery retry history, analytics, and a fully verified paid experience are future work. Core context handling supports more detail than the current assessment collects; do not claim that a broad ownership checkbox identifies an exact device model or that selecting an existing software brand confirms its subscription tier.
 

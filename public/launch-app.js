@@ -324,19 +324,32 @@ function vendorSection(kind,title){
  }).join('')+'<p class="muted">Enter chosen equipment or software amounts once in Costs. Comparing alternatives does not automatically add both to your budget.</p>'+btn('Open costs','nav','costs','link'));
 }
 function digital(){var next=plan.tech.find(function(t){return !state.work.digital[t.id]||!state.work.digital[t.id].done;});return heading('Your digital foundation.','Keep what works. Add only what helps.')+panel('<p class="eyebrow">Where to begin</p><h2>'+esc(next?next.title:'Review your existing setup')+'</h2><p>Compare capabilities before subscribing. Keep patient records in appropriate external systems.</p>','hero-next')+plan.tech.map(function(t,i){var x=state.work.digital[t.id]||{};return form('digital',t.id,'<p class="eyebrow">Step '+(i+1)+(x.done?' · Recorded':'')+'</p><h2>'+esc(t.title)+'</h2><p>'+esc(t.why)+'</p>'+(t.link?'<p><a href="'+esc(t.link)+'" target="_blank" rel="noopener noreferrer">Review provider offering ↗</a></p>':'')+field('provider','Provider or tool selected','text',x.provider,'maxlength="100"')+select('status','My progress',[['review','Still reviewing'],['done','Decision recorded']],x.done?'done':'review')+submit('Save decision'));}).join('')+subscriptionsPanel()+vendorSection('software','Compare practice systems')+softwareCheck()+panel('<h3>Protect your focus.</h3><p>Polishing social posts can wait while you establish the tools your business needs.</p>','warm');}
-function docs(){return heading('Your questions, ready for a conversation.','Keep the answers for your current practice together.')+engineCoverage(false)+(EV&&plan.canonical?EV.warnings(plan.canonical)+EV.questions(plan.canonical):'')+panel('<p>Planning categories only, not a state-specific legal checklist. Do not upload records, patient details or license numbers. These statuses do not establish readiness.</p>'+plan.docs.map(function(d){var x=state.work.docs[d[0]]||{};return form('doc',d[0],'<h3>'+esc(d[1])+'</h3><p>Discuss with: '+esc(d[2])+'</p><div class="form-row">'+select('status','Preparation status',[['not-started','Not started'],['gathering','Gathering information'],['prepared','Prepared for review'],['discussed','Discussed with outside reviewer']],x.status||'not-started')+field('date','Review date','date',x.date)+'</div>'+field('note','Reviewer / non-sensitive note','text',x.note,'maxlength="160"')+submit('Save status'),'doc-row');}).join(''));}
+function docs(){
+ var statuses={'not-started':'Not started',gathering:'Gathering information',prepared:'Prepared for review',discussed:'Discussed with outside reviewer'};
+ var reviewCount=plan.docs.filter(function(d){return state.work.docs[d[0]]?.needsReview;}).length;
+ var categories=plan.docs.map(function(d){
+  var x=state.work.docs[d[0]]||{},status=statuses[x.status]||statuses['not-started'],reasons=M.documentReviewReasons(x);
+  var review=x.needsReview?'<div class="engine-review-note"><strong>Check this again for your current plan.</strong><p>'+esc(reasons.join(' ')||'Your practice details changed after this work was recorded.')+'</p><p>Your earlier status, date and note are kept below.</p></div>':'';
+  var acknowledge=x.needsReview?'<label class="engine-check"><input type="checkbox" name="reviewed" value="yes"> I reviewed this category for my current plan.</label>':'';
+  return '<details class="document-category" data-disclosure="document:'+esc(d[0])+'"><summary><span><strong>'+esc(d[1])+'</strong><small>'+esc(status)+(x.needsReview?' · Needs another look':'')+'</small></span></summary><div class="engine-disclosure-body">'+review+'<p>Discuss with: '+esc(d[2])+'</p>'+form('doc',d[0],'<div class="form-row">'+select('status','Preparation status',[['not-started','Not started'],['gathering','Gathering information'],['prepared','Prepared for review'],['discussed','Discussed with outside reviewer']],x.status||'not-started')+field('date','Review date','date',x.date)+'</div>'+field('note','Reviewer / non-sensitive note','text',x.note,'maxlength="160"')+acknowledge+submit('Save status'),'form-stack')+'</div></details>';
+ }).join('');
+ return heading('Your meeting companion.','Prepare for one conversation at a time.')+(EV&&plan.canonical?EV.warnings(plan.canonical)+EV.questions(plan.canonical,{progressive:true}):'')+engineCoverage(true)+'<details class="panel document-library" data-disclosure="document-library"><summary>'+icon('docs')+'<span><strong>Your document preparation</strong><small>'+plan.docs.length+' categories'+(reviewCount?' · '+reviewCount+' need another look':'')+'</small></span></summary><div class="engine-disclosure-body"><p>Open a category when you need it. Your preparation statuses and notes stay in this browser; they are not included in online saving.</p><p class="muted">Planning categories only, not a state-specific legal checklist. Keep patient details, license numbers and professional records outside this app. A recorded status is not approval.</p>'+categories+'</div></details>';
+}
 function costTotals(s){return '<div class="amounts"><div><small>Known opening amounts</small><strong>'+esc(s.startup.knownCount?cash(s.startup.known):'Not estimated')+'</strong><small>'+s.startup.unknown+' amounts needed</small></div><div><small>Known monthly equivalents</small><strong>'+esc(s.monthly.knownCount?cash(s.monthly.known):'Not estimated')+'</strong><small>'+s.monthly.unknown+' amounts needed</small></div></div><p class="muted">Partial business planning amounts, not a complete budget or cash forecast. Unknown amounts are not zero.</p>';}
 function upcomingCommitments(){var list=M.commitments(M.costRows(state.answers,plan,state.work));return list.length?list.slice(0,3).map(function(r){return '<div class="task-row"><div><strong>'+esc(r.title)+'</strong><p>'+esc(date(r.due))+' · '+esc(r.known?cash(r.bill)+(r.unit==='pack'?' estimated':''):'Amount needed')+'</p></div></div>';}).join(''):'<p class="muted">Add a due date to a cost to see it here.</p>';}
+function costFormError(form,message){var error=typeof form.querySelector==='function'&&form.querySelector('[data-cost-error]');if(error){error.hidden=false;error.textContent=message;}else{notice=message;render(false);}}
 function costsView(){
  var rows=M.costRows(state.answers,plan,state.work),s=M.costSummary(rows);
  return heading('Understand your costs.','Your services and existing equipment determine which costs appear.')+
  panel(costTotals(s)+btn('Add a cost with guidance','guide-task','costs','secondary')+btn('Change my practice answers','edit','','link'))+panel('<h2>Upcoming payments</h2>'+upcomingCommitments())+
  ['startup','monthly'].map(function(group){return panel('<h2>'+(group==='startup'?'Opening costs':'Monthly operating costs')+'</h2>'+rows.filter(function(r){return r.group===group;}).map(function(r){
- if(r.unit==='engine')return '<details class="cost-disclosure"><summary><span>'+esc(r.title)+'</span><small>'+esc(r.known?cash(r.total)+(group==='monthly'?' / month':''):'Quote needed')+'</small></summary>'+EV.costForm(r.canonical,{id:r.engineId,slot:r.engineSlot})+'</details>';
+ if(r.canonical&&r.canonical.coverageFor){var source=plan.canonical.costs.lines.find(function(line){return line.id===r.canonical.coverageFor;});return '<details class="cost-disclosure"><summary><span>'+esc(r.title)+'</span><small>Review needed</small></summary><div class="engine-disclosure-body"><p>'+esc(r.canonical.reviewReason)+'</p>'+EV.costForm(source,{plan:plan.canonical,work:state.work})+'</div></details>';}
+ if(r.id.indexOf('unselected:')===0)return '<div class="task-row"><div><strong>'+esc(r.title)+'</strong><p>Choose which quote to use. No amount from these alternatives is counted yet.</p><a href="#cost-comparisons">Review saved quotes</a></div></div>';
+ if(r.unit==='engine')return '<details class="cost-disclosure"><summary><span>'+esc(r.title)+'</span><small>'+esc(r.known?cash(r.total)+(group==='monthly'?' / month':''):'Quote needed')+'</small></summary>'+EV.costForm(r.canonical,{id:r.engineId,slot:r.engineSlot,plan:plan.canonical,work:state.work})+'</details>';
  if(r.unit==='subscription')return '<div class="task-row"><div><strong>'+esc(r.title)+'</strong><p>'+esc(r.known?cash(r.total)+' / month':'Quote needed')+'</p></div>'+btn('Manage','nav','digital','secondary')+'</div>';
  if(r.unit==='purchase')return '<div class="task-row"><div><strong>'+esc(r.title)+'</strong><p>'+esc(r.known?cash(r.total)+' recorded':'Quote needed')+'</p></div>'+btn('Purchases','nav','purchases','secondary')+'</div>';
  return '<details class="cost-disclosure"><summary><span>'+esc(r.title)+'</span><small>'+esc(r.known?cash(r.total)+(group==='monthly'?' / month':''):'Quote needed')+'</small></summary>'+form('cost',r.id,field('amount',r.unit==='pack'?'Quoted price per pack ($)':group==='monthly'?'Amount per bill ($)':'Amount ($)','number',r.amount,'min="0" max="9999999" step="0.01"')+(r.unit==='pack'?field('quantity','Estimated packs purchased per month','number',r.quantity,'min="0" max="100000" step="0.01"')+'<p class="muted">Use your own verified business purchasing assumptions, not treatment quantities.</p>':'')+(group==='monthly'&&r.unit!=='pack'?select('cadence','Billing frequency',[['monthly','Monthly'],['quarterly','Quarterly'],['annual','Annually']],r.cadence):'')+field('due','Next payment date (optional)','date',r.due)+select('status','Source of amount',[['estimate','My estimate'],['quote','Written quote'],['actual','Actual amount']],r.status)+submit('Save amount'),'cost-entry form-stack')+'</details>';
- }).join(''));}).join('')+(EV&&plan.canonical?EV.extraCosts(plan.canonical):'')+panel('<h3>Keep commitments clear.</h3><p>Use zero only when you have confirmed no separate expense applies. Enter shared costs once. Monthly equivalents are separate from the actual amount due. Record your next bill date manually; automatic reminders and payment tracking are not connected. Confirm model-specific requirements with appropriate professionals and suppliers before spending.</p>');
+ }).join(''));}).join('')+(EV&&plan.canonical?EV.extraCosts(plan.canonical,state.work):'')+panel('<h3>Keep commitments clear.</h3><p>Use zero only when you have confirmed no separate expense applies. Enter shared costs once. Monthly equivalents are separate from the actual amount due. Record your next bill date manually; automatic reminders and payment tracking are not connected. Confirm model-specific requirements with appropriate professionals and suppliers before spending.</p>');
 }
 function workspace(){
  if(view==='guide')return guideView();
@@ -389,11 +402,13 @@ function render(focus){
  var content=(volatile?'<p class="notice error" role="status">Browser storage is unavailable. Keep your PDF before closing this tab.</p>':'')+
   (state.phase==='assessment'?assessment():state.phase==='result'?onboardingSummary():workspace());
  var currentScreen=screenKey();
+ var openDisclosures=currentScreen===lastRenderedScreen&&root.querySelectorAll?Array.from(root.querySelectorAll('details[data-disclosure]')).filter(function(d){return d.open;}).map(function(d){return d.dataset.disclosure;}):[];
  // Entry motion belongs to navigation. Saving or editing the same screen must
  // not replay it when its content is refreshed.
  root.classList.toggle('is-screen-change',currentScreen!==lastRenderedScreen);
  lastRenderedScreen=currentScreen;
  root.innerHTML=content;
+ if(openDisclosures.length&&root.querySelectorAll)Array.from(root.querySelectorAll('details[data-disclosure]')).forEach(function(d){if(openDisclosures.includes(d.dataset.disclosure))d.open=true;});
  if(document.body)document.body.dataset.mmPhase=state.phase==='workspace'&&state.guided?'guided':state.phase;
  if(window.MMPlanAccess?.sync)window.MMPlanAccess.sync();
  if(focus){var h=root.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}window.scrollTo({top:0,left:0,behavior:'instant'});}
@@ -459,7 +474,7 @@ root.addEventListener('click',function(ev){var b=ev.target.closest('[data-action
   view=state.guided?'guide':'today';save();
   notice=x.done?'You moved your plan forward.':'Step reopened.';render(true);return;
  }
- if(a==='engine-remove-cost'&&A){var line=(w.engine.costLines||[]).find(function(x){return x.id===v;});if(!line)return;if(window.confirm('Remove this expense from your plan? This does not cancel an order, contract or payment.')){w.engine.costLines=w.engine.costLines.filter(function(x){return x.id!==v;});save();render(false);}return;}
+ if(a==='engine-remove-cost'&&A){var line=(w.engine.costLines||[]).find(function(x){return x.id===v;});if(!line)return;if(window.confirm('Remove this expense from your plan? This does not cancel an order, contract or payment.')){w.engine.costLines=w.engine.costLines.filter(function(x){return x.id!==v;});Object.values(w.engine.costComparisons||{}).forEach(function(choice){if(choice.selectedId===v)choice.selectedId='';});save();render(false);}return;}
  if(a==='routine'){w.routines[v]=week();save();notice='A small step that keeps you ahead.';render(false);return;}
  if(['archive','inbox-task','inbox-date'].indexOf(a)>=0){var x=w.inbox.find(function(x){return x.id===v&&!x.archived;});if(!x)return;if(a==='inbox-task'){w.custom.push({id:id(),area:'custom',title:x.title,how:x.body});x.archived=true;save();worktab('tasks');return;}if(a==='inbox-date'){w.calendarDraft=x.title;w.calendarSource=x.id;save();worktab('calendar');return;}x.archived=true;save();render(false);return;}
  if(a==='remove-date'){w.calendar=w.calendar.filter(function(x){return x.id!==v;});save();render(false);return;}
@@ -471,6 +486,12 @@ root.addEventListener('input',function(ev){
 });
 root.addEventListener('change',function(ev){
  var f=ev.target.closest('form[data-form]');
+ if(f&&f.dataset.form==='engine-cost'){
+  var data=new FormData(f),software=f.querySelector('[data-software-coverage]'),quote=f.querySelector('[data-quote-choice]');
+  if(software)software.hidden=!(data.get('slot')==='slot:software'&&data.get('cadence')!=='one_time'&&!f.dataset.id.startsWith('legacy:'));
+  if(quote)quote.hidden=data.get('relation')==='separate';
+  return;
+ }
  if(f&&f.dataset.form==='guided-cost'){
   rememberGuidedCost(f);
   if(ev.target.name==='costId'){
@@ -512,6 +533,15 @@ root.addEventListener('submit',function(ev){
   w.engine.confirmations[k]={outcome:outcome};if(askedWho)w.engine.confirmations[k].askedWho=askedWho;if(when)w.engine.confirmations[k].date=when;
   save();notice='Your review is saved for this situation.';render(false);return;
  }
+ if(a==='engine-comparison'&&A&&plan.canonical){
+  var choice=w.engine.costComparisons&&w.engine.costComparisons[k],chosen=v('selectedId');
+  if(!choice)return;
+  var members=plan.canonical.costs.lines.filter(function(line){return line.id===choice.baseId||line.comparisonKey===k;});
+  if(chosen&&!members.some(function(line){return line.id===chosen;}))return;
+  if(members.some(function(line){return line.id!==chosen&&(line.committed||line.basis==='actual');})){costFormError(f,'A recorded purchase or accepted obligation is still in this comparison. Review that record before choosing a different quote.');return;}
+  choice.selectedId=chosen;
+  save();notice=chosen?'Your chosen quote is the only option included in the budget.':'Your quotes are saved. The budget keeps this decision open.';render(false);return;
+ }
  if(a==='engine-cost'&&A&&plan.canonical){
   var slot=v('slot'),amount=v('amount'),cadence=v('cadence'),basis=v('basis'),volume=v('volume'),when=v('date'),label=v('label').slice(0,100);
   var definition=window.MMKnowledge.records.find(function(x){return x.library==='costs'&&x.body.slot===slot;});
@@ -519,12 +549,40 @@ root.addEventListener('submit',function(ev){
   if(amount!==''&&(!Number.isFinite(Number(amount))||Number(amount)<0||Number(amount)>9999999)||volume!==''&&(!Number.isFinite(Number(volume))||Number(volume)<0||Number(volume)>100000))return;
   if(when&&(!/^\d{4}-\d{2}-\d{2}$/.test(when)||!Number.isFinite(Date.parse(when))))return;
   var old=plan.canonical.costs.lines.find(function(x){return x.id===k;}),related=plan.canonical.costs.lines.find(function(x){return x.slot===slot&&x.itemKey;}),itemKey=old&&old.itemKey||related&&related.itemKey||plan.canonical.items.find(function(x){return x.costSlots.includes(slot);})?.key;
-  var committed=v('committed')==='yes';if(committed&&!(old&&old.committed)&&itemKey&&!confirmCommitment(itemKey))return;
-  var actualId=(w.engine.costLines||[]).some(function(x){return x.id===k;})?k:'expense:'+id();
-  var entry={id:actualId,instanceId:actualId,slot:slot,label:label,amount:amount===''?null:Number(amount),cadence:cadence,kind:cadence==='one_time'?'opening':'recurring',basis:amount===''?'unknown':basis==='unknown'?'her_estimate':basis,committed:committed,active:true,selected:true};if(when)entry.date=when;
-  if(itemKey)entry.itemKey=itemKey;if(cadence==='per_use')entry.volume=volume===''?null:Number(volume);
-  w.engine.costLines=(w.engine.costLines||[]).filter(function(x){return x.id!==actualId;}).concat([entry]);
-  save();notice='Your expense is in your plan. Unknown quotes remain open.';render(false);return;
+  var legacyKey=k.indexOf('legacy:')===0?k.slice(7):'',legacy=legacyKey&&A.slots[legacyKey]&&old;
+  if(legacy&&(slot!==old.slot||(cadence==='one_time')!==(old.kind==='opening'))){costFormError(f,'Keep the original cost category and opening or ongoing basis for this saved amount.');return;}
+  var actualId=legacy?k:(w.engine.costLines||[]).some(function(x){return x.id===k;})?k:'expense:'+id();
+  var committed=v('committed')==='yes',entry={id:actualId,instanceId:actualId,slot:slot,label:label,amount:amount===''?null:Number(amount),cadence:cadence,kind:cadence==='one_time'?'opening':'recurring',basis:amount===''?'unknown':basis==='unknown'?'her_estimate':basis,committed:committed,active:true,selected:true};
+  if(when)entry.date=when;if(itemKey)entry.itemKey=itemKey;if(cadence==='per_use')entry.volume=volume===''?null:Number(volume);
+  var comparisons=copy(w.engine.costComparisons||{}),relation=v('relation')||(old&&old.comparisonKey&&comparisons[old.comparisonKey]?'group:'+old.comparisonKey:'separate'),use=v('useQuote')||'keep';
+  if(!['keep','this','none'].includes(use))return;
+  if(relation!=='separate'){
+   var groupKey=relation.indexOf('group:')===0?relation.slice(6):'',targetId=relation.indexOf('compare:')===0?relation.slice(8):'';
+   var target=targetId?plan.canonical.costs.lines.find(function(line){return line.id===targetId;}):null;
+   if(target){groupKey=target.comparisonKey&&comparisons[target.comparisonKey]?target.comparisonKey:'comparison:'+target.id;}
+   var group=groupKey&&comparisons[groupKey];
+   if(!group&&target)group={baseId:target.id,selectedId:target.included===false?'':target.id};
+   if(!group){costFormError(f,'Choose a saved expense to compare this quote with.');return;}
+   var members=plan.canonical.costs.lines.filter(function(line){return line.id===group.baseId||line.comparisonKey===groupKey;}),base=members.find(function(line){return line.id===group.baseId;})||members[0];
+   if(!base||base.slot!==slot||base.kind!==entry.kind){costFormError(f,'Alternatives must cover the same cost category and both be opening costs or ongoing bills. Use a separate expense for a different item.');return;}
+   var selectedId=use==='this'?actualId:use==='none'?'':group.selectedId;
+   if(members.some(function(line){return line.id!==actualId&&line.id!==selectedId&&(line.committed||line.basis==='actual');})||((committed||basis==='actual')&&selectedId!==actualId)){costFormError(f,'An actual purchase or accepted obligation must remain the chosen amount. Record a separate expense if both obligations apply.');return;}
+   if(old&&old.comparisonKey&&old.comparisonKey!==groupKey&&comparisons[old.comparisonKey]?.selectedId===actualId)comparisons[old.comparisonKey].selectedId='';
+   entry.comparisonKey=groupKey;entry.selected=selectedId===actualId;
+   comparisons[groupKey]={baseId:group.baseId,selectedId:selectedId};
+  }else if(old&&old.comparisonKey&&comparisons[old.comparisonKey]){
+   var prior=comparisons[old.comparisonKey];if(prior.selectedId===actualId)prior.selectedId='';
+   if(prior.baseId===actualId){var remaining=(w.engine.costLines||[]).find(function(line){return line.id!==actualId&&line.comparisonKey===old.comparisonKey;});if(remaining)prior.baseId=remaining.id;else delete comparisons[old.comparisonKey];}
+  }
+  if(!legacy&&slot==='slot:software'&&entry.kind==='recurring'){
+   var coverage=v('softwareCoverage')||'unsure';if(!['included','additional','unsure'].includes(coverage))return;
+   entry.softwareCoverage=coverage;entry.softwareBasis=w.softwareMode==='itemized'?'itemized':'aggregate';
+  }
+  if(committed&&!(old&&old.committed)&&itemKey&&!confirmCommitment(itemKey))return;
+  if(legacy){w.costs[legacyKey]={amount:amount,quantity:volume,status:entry.basis==='actual'?'actual':entry.basis==='quote'?'quote':'estimate',cadence:cadence,due:when,committed:committed};}
+  else w.engine.costLines=(w.engine.costLines||[]).filter(function(x){return x.id!==actualId;}).concat([entry]);
+  w.engine.costComparisons=comparisons;
+  save();notice='Your amount is saved. Only chosen quotes and costs confirmed as additional enter the total.';render(false);return;
  }
  if(a==='guided-cost'){
   var costTask=task('costs');
@@ -585,9 +643,9 @@ root.addEventListener('submit',function(ev){
  else if(a==='cost'){var row=M.costRows(state.answers,plan,w).find(function(r){return r.id===k&&r.unit!=='purchase'&&r.unit!=='subscription';});if(!row)return;var amount=v('amount'),quantity=v('quantity'),status=v('status'),cadence=v('cadence')||'monthly',due=v('due');if(!['monthly','quarterly','annual'].includes(cadence)||due&&!/^\d{4}-\d{2}-\d{2}$/.test(due))return;if((amount!==''&&(!Number.isFinite(Number(amount))||Number(amount)<0))||(quantity!==''&&(!Number.isFinite(Number(quantity))||Number(quantity)<0))||!['estimate','quote','actual'].includes(status))return;w.costs[k]={amount:amount,quantity:quantity,status:status,cadence:cadence,due:due};}
  else if(a==='purchase'&&plan.items.some(function(i){return i.id===k&&!i.reviewOnly;})){var s=v('status'),cost=v('cost');if(['planned','owned','ordered','received','skip'].indexOf(s)<0||cost&&(!Number.isFinite(Number(cost))||Number(cost)<0))return;var ci=plan.canonical&&plan.canonical.items.find(function(x){return x.ref.id==='eq:'+k;});if(['ordered','received'].includes(s)&&!['ordered','received'].includes((w.purchases[k]||{}).status)&&ci&&!confirmCommitment(ci.key))return;w.purchases[k]={status:s,cost:cost,vendor:v('vendor').slice(0,120),date:v('date')};}
  else if(a==='digital'&&plan.tech.some(function(t){return t.id===k;}))w.digital[k]={provider:v('provider').slice(0,100),done:v('status')==='done'};
- else if(a==='doc'&&plan.docs.some(function(d){return d[0]===k;}))w.docs[k]={status:v('status'),date:v('date'),note:v('note').slice(0,160)};
+ else if(a==='doc'&&plan.docs.some(function(d){return d[0]===k;}))w.docs[k]=M.saveDocumentRecord(k,w.docs[k],{status:v('status'),date:v('date'),note:v('note').slice(0,160)},state.answers,v('reviewed')==='yes');
  else return;
- save();notice='Saved in your launch workspace.';render(false);
+ save();notice=a==='doc'?(w.docs[k].needsReview?'Saved. Your earlier work is kept, with a review still to do.':'Document preparation saved in this browser.'):'Saved in your launch workspace.';render(false);
 });
 /* Explicit cloud-save bridge. Never send notes, vendor names, inbox or clinical information. */
 window.MMPlanBridge={

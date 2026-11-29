@@ -1,4 +1,4 @@
-# Launch companion engine contract — 1.1 pilot
+# Launch companion engine contract — schema 1.1 / engine 1.2
 
 This document describes the implemented pilot contract, not a claim of comprehensive state research or production deployment. The eight-screen assessment stays unchanged. Follow-up facts belong inside the relevant workspace action.
 
@@ -40,6 +40,14 @@ Conditions are JSON: `{always:true}`, `{all:[...]}`, `{any:[...]}`, `{not:...}`,
 Item context includes relevant state/role/service/location/asset/vendor facts plus required question keys and material warning versions. Asset identity includes the reported exact model when present; subscription identity includes its reported tier when present. `body.contextScope` narrows profile dependencies for an item; individual question scopes remain authoritative. The adapter should save generated context keys rather than reproduce this logic.
 
 A cost line: `{id,slot,itemKey?,label?,amount:number|null,cadence,kind,basis:'actual'|'quote'|'her_estimate'|'unknown',instanceId?,quantity?,volume?,selected?,comparisonKey?,committed?,active?,expires?,date?}`. Different IDs/instances are additive. Alternatives with one comparisonKey count only one selected line; two selected alternatives are invalid input and no selection leaves an unknown. A known, current amount supersedes expired or unknown versions of the same instance, then actual/quote/reference/estimate basis and date decide. Committed obligations remain even when their recommendation is removed. Removed opening actuals remain recorded spending. Inactive recurring actuals are retained as history but stop contributing to monthly overhead unless explicitly committed. Per-use amounts require explicit volume to enter monthly scenarios. Annual/quarterly figures are monthly equivalents, not payment schedules. Financing is entered as separate real upfront and recurring cash-flow lines; no invented amortization.
+
+### Workspace quote and software decisions
+
+Engine 1.2 adds optional fields to the existing version-1 workspace progress envelope. Older records remain readable. `costComparisons` is a bounded map of `{groupKey:{baseId,selectedId}}`; `selectedId` is empty until a quote is chosen. The adapter applies the map to canonical `comparisonKey` and `selected` fields, including a built-in cost row used as the base. It never copies or overwrites that row's amount. Explicit separate expenses remain additive. The workspace retains every alternative and prevents choosing away from an actual purchase or accepted obligation without first reviewing that record.
+
+Custom recurring software lines may store `softwareCoverage:'included'|'additional'|'unsure'` and `softwareBasis:'aggregate'|'itemized'`. Coverage is the owner's statement about already recorded amounts, not a vendor claim. Missing choices, unknown covering amounts, and a changed cost method produce a visible review need. The adapter derives `budgetCoverage:'included'|'review'` and a controlled explanation; these derived fields are not accepted from the cloud API. An included bill remains saved without being added twice. An unresolved bill retains its entered amount but receives a separate unknown canonical line with `coverageFor` and `reviewReason`, keeping both workspace and report totals visibly partial. A whole-stack alternative explicitly compared with the combined software total already excludes that base amount and does not require a second overlap choice while aggregate mode is active.
+
+The authenticated snapshot sanitizer bounds and validates the added IDs and enums. These changes do not alter the immutable knowledge snapshot or the schema 1.1 knowledge contract.
 
 ## Output
 
