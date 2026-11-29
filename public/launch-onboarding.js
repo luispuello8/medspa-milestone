@@ -42,7 +42,7 @@
     return task && step ? [{ task, step, available: true, eligible: true, blockedBy: [], status: "current" }] : [];
   }
 
-  function path(context, welcome) {
+  function path(context, welcome, completedAssessment = false) {
     const steps = milestones(context.a, context.p, context.w, context.M);
     if (!steps.length) {
       if (welcome.guideExhausted) {
@@ -57,7 +57,17 @@
       const blockedBy = row.blockedBy || [];
       const reason = step.why || (current && welcome.next ? welcome.next.why : "");
       if (current) {
-        return `<li class="welcome-path-step is-next"><span class="path-node">${icon(row.task.area)}</span><div class="path-current"><span class="path-label">Start here</span><h2>${esc(step.title)}</h2>${reason ? `<p class="path-reason">${esc(reason)}</p>` : ""}${button(step.primaryLabel || welcome.primaryLabel || "Start this step", "guide-task", row.task.id)}<span class="path-caption">One useful step. The rest is here when you need it.</span></div></li>`;
+        // Finishing the assessment delivers a plan. Clarifying an undecided
+        // answer belongs to a task the owner deliberately chooses afterwards.
+        const action = completedAssessment
+          ? button(context.sample ? "Explore this example" : "Open my action plan", "guide-explore")
+          : button(step.primaryLabel || welcome.primaryLabel || "Start this step", "guide-task", row.task.id);
+        const explanation = completedAssessment && row.task.id === "region"
+          ? "Your state is still open. Explore your plan now and choose a location when you are ready."
+          : completedAssessment && row.task.id === "services"
+            ? "Your services are still open. Explore your plan now and add your choices when you are ready."
+            : reason;
+        return `<li class="welcome-path-step is-next"><span class="path-node">${icon(row.task.area)}</span><div class="path-current"><span class="path-label">${completedAssessment ? "Your first priority" : "Start here"}</span><h2>${esc(step.title)}</h2>${explanation ? `<p class="path-reason">${esc(explanation)}</p>` : ""}${action}<span class="path-caption">${completedAssessment ? "Your plan is ready. No more questions to get started." : "One useful step. The rest is here when you need it."}</span></div></li>`;
       }
       return `<li class="welcome-path-step is-upcoming"><span class="path-node">${icon(row.task.area)}</span><details class="path-preview"><summary><span><span class="path-label">${index === 1 ? "Next" : "Then"}</span><strong>${esc(step.title)}</strong></span>${icon("chevron")}</summary><div class="path-detail"><p>${esc(reason || step.action)}</p>${blockedBy.length ? `<p class="path-dependency">First, ${esc(blockedBy.map(item => item.title).join(" and "))}.</p>` : ""}${button(blockedBy.length ? "See what this involves" : "Choose this step", "guide-task", row.task.id, "link")}</div></details></li>`;
     }).join("")}</ol>`;
@@ -67,6 +77,21 @@
     if (!welcome.assets.length) return "";
     const chip = item => `<span class="welcome-chip">${icon("check")}${esc(item)}</span>`;
     return `<section class="welcome-assets" aria-label="What you already have"><h2>Already in place</h2><div class="welcome-chips">${welcome.assets.slice(0, 3).map(chip).join("")}</div>${welcome.assets.length > 3 ? `<details class="welcome-more"><summary>See ${welcome.assets.length - 3} more</summary><div class="welcome-chips">${welcome.assets.slice(3).map(chip).join("")}</div></details>` : ""}</section>`;
+  }
+
+  function recognition(context, welcome) {
+    if (context.sample) return "Explore a sample skincare practice, then build a plan around your own decisions.";
+    if (context.a.stage === "operating") return "Your plan builds on the practice you already have. Here is where to focus next.";
+    if (welcome.assets.length) return "Your plan builds on the progress you shared. Start with one clear priority.";
+    if (context.a.region === "undecided" || (context.a.services || []).includes("unsure")) {
+      return "You can start while some details are still undecided. Your plan keeps those decisions open.";
+    }
+    return "Your choices are organized into a clear path. Here is the first step to focus on.";
+  }
+
+  function review(context, welcome) {
+    const profile = [welcome.stage, welcome.location, welcome.services].filter(Boolean);
+    return `<details class="welcome-review"><summary><span>${icon("check")}What your plan is based on</span>${icon("chevron")}</summary><div class="welcome-review-content"><p>${esc(context.sample ? "This example has its own answers. Your personal progress stays separate." : welcome.recognition || welcome.scopeNote)}</p><p class="welcome-profile-line">${profile.map(esc).join('<span aria-hidden="true"> · </span>')}</p>${assets(welcome)}</div></details>`;
   }
 
   function technology(context) {
@@ -112,20 +137,15 @@
     const welcome = context.M.welcome(context.a, context.p, context.w);
     const sample = context.sample;
     const title = sample ? "See your next step take shape." : welcome.title || "Your practice is coming together.";
-    const recognition = sample
-      ? "Explore a sample skincare practice, then build a plan around your own decisions."
-      : welcome.recognition || welcome.scopeNote;
-    const profile = [welcome.stage, welcome.location, welcome.services].filter(Boolean);
 
     return `<section class="frame welcome-frame ${returning ? "guide-frame" : "summary-frame"}" aria-label="${sample ? "Example practice roadmap" : "Your personalized starting plan"}">
-      ${sample ? `<div class="welcome-kicker">${icon("business")}<span>Example practice</span></div>` : returning ? `<div class="guide-mark"><img src="/favicon.svg" alt=""><span aria-hidden="true"></span></div>` : context.stair}
-      <p class="eyebrow">${sample ? "Explore at your own pace" : returning ? "Your next useful step" : "Your starting plan is ready"}</p>
+      ${sample ? `<div class="welcome-kicker">${icon("business")}<span>Example practice</span></div>` : returning ? `<div class="guide-mark"><img src="/favicon.svg" alt=""><span aria-hidden="true"></span></div>` : `<div class="welcome-complete">${context.stair}<span>Your starting plan is ready</span></div>`}
+      ${sample || returning ? `<p class="eyebrow">${sample ? "Explore at your own pace" : "Your next useful step"}</p>` : ""}
       <h1 tabindex="-1">${esc(title)}</h1>
-      <p class="welcome-lead">${esc(recognition)}</p>
-      <p class="welcome-profile-line">${profile.map(esc).join('<span aria-hidden="true"> · </span>')}</p>
-      ${assets(welcome)}
+      <p class="welcome-lead">${esc(recognition(context, welcome))}</p>
       ${context.notice ? `<p class="notice welcome-notice" role="status">${esc(context.notice)}</p>` : ""}
-      <section class="welcome-section" aria-label="Where to begin">${path(context, welcome)}</section>
+      <section class="welcome-section" aria-label="Where to begin">${path(context, welcome, !returning)}</section>
+      ${review(context, welcome)}
       ${technology(context)}
       ${options(context)}
     </section>`;
