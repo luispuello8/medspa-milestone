@@ -19,13 +19,13 @@
     dialog.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
     dialog.addEventListener('click', function (e) { if (e.target === dialog) close(); });
   }
-  function open() {
+  function open(priority) {
     if (!dialog) build();
     openingPlan = false;
     // If storage was unavailable, the existing live results frame must stay full-screen.
     var keepFullPlan = dialog.classList.contains('mm-full-plan');
     lastFocus = document.activeElement; var keepY = window.scrollY;
-    if (!frame.src) frame.src = '/assessment?embed=1';
+    if (!frame.src) frame.src = '/assessment?embed=1' + (priority ? '&priority=' + encodeURIComponent(priority) : '');
     document.documentElement.classList.add('mm-modal-lock');
     dialog.showModal(); window.scrollTo(0, keepY);
     document.body.style.transformOrigin = '50% ' + Math.round(keepY + window.innerHeight / 2) + 'px';
@@ -37,9 +37,13 @@
     var y = window.scrollY; setTimeout(function () { dialog.close(); window.scrollTo(0, y); document.documentElement.classList.remove('mm-modal-lock'); document.body.style.transformOrigin = ''; if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }, reduce ? 0 : 400);
   }
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href="/assessment"]');
+    var a = e.target.closest && e.target.closest('a[href="/assessment"],a[data-bridge-cta]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault(); open();
+    var target = new URL(a.href, location.href);
+    if (target.origin !== location.origin || target.pathname !== '/assessment') return;
+    var priority = target.searchParams.get('priority') || '';
+    if (!['location','suppliers','room','business'].includes(priority)) priority = '';
+    e.preventDefault(); open(priority);
   });
   window.addEventListener('message', function (e) {
     if (!frame || !dialog || !dialog.open || e.origin !== location.origin || e.source !== frame.contentWindow || !e.data) return;
