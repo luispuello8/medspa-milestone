@@ -48,18 +48,18 @@
   .hero.hero--milestone .mm-story-replay .mm-replay-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .mm-hero-story.is-playing .mm-document-type tspan { animation: mm-paper-type .12s var(--letter-at) ease-out both; }
-  .mm-hero-story.is-playing .mm-message { animation: mm-message-arrive .3s var(--arrive) cubic-bezier(.2,.7,.3,1) both; }
-  .mm-hero-story.is-playing .mm-typing { animation: mm-typing-window var(--typing-for) var(--typing-at) linear forwards; }
+  .mm-hero-story.is-playing .mm-document-type tspan { animation: mm-paper-type .12s calc(var(--s) + var(--letter-at) + var(--type-shift, 0s)) ease-out both; }
+  .mm-hero-story.is-playing .mm-message { animation: mm-message-arrive .3s calc(var(--s) + var(--arrive)) cubic-bezier(.2,.7,.3,1) both; }
+  .mm-hero-story.is-playing .mm-typing { animation: mm-typing-window var(--typing-for) calc(var(--s) + var(--typing-at)) linear forwards; }
   .mm-hero-story.is-playing .mm-typing circle { animation: mm-dot .5s 9 ease-in-out; }
   .mm-hero-story.is-playing .mm-typing circle:nth-of-type(2) { animation-delay: .1s; }
   .mm-hero-story.is-playing .mm-typing circle:nth-of-type(3) { animation-delay: .2s; }
-  .mm-hero-story.is-playing .mm-path-light { animation: mm-gold-travel .8s 3.65s ease-in-out both; }
-  .mm-hero-story.is-playing .mm-logo-halo { animation: mm-stair-halo .7s 4.15s ease-out both; }
-  .mm-hero-story.is-playing .mm-logo-travel { animation: mm-stair-travel .5s 4.1s ease-out both; }
-  .mm-hero-story.is-playing .mm-logo-star { animation: mm-star-arrive .6s 4.45s ease-out both; }
-  .mm-hero-story.is-playing .mm-plan-start { animation: mm-plan-illuminate .7s 3.95s ease-out both; }
-  .mm-hero-story.is-playing .mm-plan-card { animation: mm-card-arrive .45s var(--card-at) ease-out both; }
+  .mm-hero-story.is-playing .mm-path-light { animation: mm-gold-travel .8s calc(var(--s) + 3.65s) ease-in-out both; }
+  .mm-hero-story.is-playing .mm-logo-halo { animation: mm-stair-halo .7s calc(var(--s) + 4.15s) ease-out both; }
+  .mm-hero-story.is-playing .mm-logo-travel { animation: mm-stair-travel .5s calc(var(--s) + 4.1s) ease-out both; }
+  .mm-hero-story.is-playing .mm-logo-star { animation: mm-star-arrive .6s calc(var(--s) + 4.45s) ease-out both; }
+  .mm-hero-story.is-playing .mm-plan-start { animation: mm-plan-illuminate .7s calc(var(--s) + 3.95s) ease-out both; }
+  .mm-hero-story.is-playing .mm-plan-card { animation: mm-card-arrive .45s calc(var(--s) + var(--card-at)) ease-out both; }
   @keyframes mm-path-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
   @keyframes mm-origin-glow { from { opacity: 0; } to { opacity: 1; } }
   @keyframes mm-halo-rise { 0% { opacity: 0; } 60% { opacity: .85; } 100% { opacity: .5; } }
@@ -116,12 +116,12 @@
  .mm-hero-story .mm-filament-sparkle { transform:scale(1.6); }
 }
 @media(prefers-reduced-motion:no-preference){
- .mm-hero-story.is-playing .mm-filament-origin { animation:mm-bead-in .45s 3.7s ease-out both; }
+ .mm-hero-story.is-playing .mm-filament-origin { animation:mm-bead-in .45s calc(var(--s) + 3.7s) ease-out both; }
  .mm-hero-story.is-playing .mm-filament-shadow,
- .mm-hero-story.is-playing .mm-filament { stroke-dasharray:100 100; animation:mm-filament-draw .8s 3.65s ease-in-out both, mm-filament-settle .7s 4.45s ease-out both; }
- .mm-hero-story.is-playing .mm-filament-glint { animation:mm-glint-in .6s 4.45s ease-out both; }
- .mm-hero-story.is-playing .mm-filament-glow { animation:mm-glow-in .9s 4.2s ease-out both; }
- .mm-hero-story.is-playing .mm-filament-sparkle { animation:mm-sparkle-in .7s 4.5s ease-out both; }
+ .mm-hero-story.is-playing .mm-filament { stroke-dasharray:100 100; animation:mm-filament-draw .8s calc(var(--s) + 3.65s) ease-in-out both, mm-filament-settle .7s calc(var(--s) + 4.45s) ease-out both; }
+ .mm-hero-story.is-playing .mm-filament-glint { animation:mm-glint-in .6s calc(var(--s) + 4.45s) ease-out both; }
+ .mm-hero-story.is-playing .mm-filament-glow { animation:mm-glow-in .9s calc(var(--s) + 4.2s) ease-out both; }
+ .mm-hero-story.is-playing .mm-filament-sparkle { animation:mm-sparkle-in .7s calc(var(--s) + 4.5s) ease-out both; }
  @keyframes mm-glow-in { from {opacity:0;} 55% {opacity:1;} to {opacity:.85;} }
  @keyframes mm-sparkle-in { from {opacity:0; transform:scale(.4);} 60% {opacity:1;} to {opacity:1;} }
  @keyframes mm-filament-draw { from {stroke-dashoffset:100;} to {stroke-dashoffset:0;} }
@@ -133,4 +133,16 @@
  .mm-hero-story .mm-filament-shadow,.mm-hero-story .mm-filament,.mm-hero-story .mm-filament-glint,.mm-hero-story .mm-filament-origin { animation:none!important; }
  .mm-hero-story .mm-filament-shadow,.mm-hero-story .mm-filament { stroke-dasharray:none!important; stroke-dashoffset:0!important; }
  .mm-hero-story .mm-path-light { animation:none!important; opacity:0!important; }
+}
+
+/* Left-to-right flow: the headline enters first, then the phone, the light, and the documents in turn. */
+.mm-hero-story { --s:1.1s; }
+.mm-hero-story.is-replay { --s:.2s; }
+.mm-hero-story .mm-paper-word .mm-document-type tspan { --type-shift:2.9s; }
+.mm-hero-story .mm-paper-notes .mm-document-type tspan { --type-shift:4.7s; }
+@media (prefers-reduced-motion: no-preference) {
+  .mm-hero-story.is-playing .mm-paper-word { animation:mm-paper-in .65s calc(var(--s) + 4.6s) cubic-bezier(.22,1,.36,1) both; }
+  .mm-hero-story.is-playing .mm-paper-excel { animation:mm-paper-in .65s calc(var(--s) + 4.95s) cubic-bezier(.22,1,.36,1) both; }
+  .mm-hero-story.is-playing .mm-paper-notes { animation:mm-paper-in .65s calc(var(--s) + 5.3s) cubic-bezier(.22,1,.36,1) both; }
+  @keyframes mm-paper-in { from { opacity:0; transform:translateX(-16px); } to { opacity:1; transform:none; } }
 }

@@ -130,3 +130,21 @@ html.embedded, html.embedded body, .mm-modal, .mm-modal-bar, .mm-modal iframe { 
 .hero.hero--milestone .display .display-line { display:block; white-space:nowrap; }
 .hero.hero--milestone .display { max-width:none; }
 @supports (font-size:1cqi) { .hero.hero--milestone .milestone-hero-copy > h1.display { font-size:min(64px, 9.8cqi); } }
+
+/* Cinematic headline entrance on load: left column first, then the hero story takes over. */
+.hero.hero--milestone .display .display-line { width:max-content; max-width:100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero.hero--milestone .milestone-eyebrow { animation:hero-in .7s ease-out both; }
+  .hero.hero--milestone .display .display-line:first-child { animation:hero-rise .9s .1s cubic-bezier(.22,1,.36,1) both; }
+  .hero.hero--milestone .display .display-line:last-child {
+    background:linear-gradient(100deg,#35332e 0%,#35332e 40%,#b98a43 47%,#f3dca4 50%,#b98a43 53%,#35332e 60%,#35332e 100%);
+    background-size:300% 100%; background-position:0 0; -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:hero-rise .9s .4s cubic-bezier(.22,1,.36,1) both, hero-shine 1.5s .75s cubic-bezier(.45,0,.25,1) both;
+  }
+  .hero.hero--milestone .milestone-hero-copy > .lead { animation:hero-in .8s .8s ease-out both; }
+  .hero.hero--milestone .milestone-hero-copy > .btn-row { animation:hero-in .8s .95s ease-out both; }
+  .hero.hero--milestone .milestone-hero-copy > .micro { animation:hero-in .8s 1.05s ease-out both; }
+  @keyframes hero-rise { from { opacity:0; transform:translateY(22px); filter:blur(6px); } to { opacity:1; transform:none; filter:none; } }
+  @keyframes hero-in { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+  @keyframes hero-shine { from { background-position:100% 0; } to { background-position:0 0; } }
+}

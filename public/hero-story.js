@@ -10,11 +10,14 @@
   let finishTimer;
   let replayFrame;
   let completed = false;
+  let replaying = false; // A replay skips the headline lead-in (shorter start offset).
 
   function finish() {
     window.clearTimeout(finishTimer);
     window.cancelAnimationFrame(replayFrame);
     scene.classList.remove('is-playing');
+    scene.classList.remove('is-replay');
+    replaying = false;
     completed = true;
     replay.hidden = preference.matches;
     replay.setAttribute('aria-disabled', 'false');
@@ -27,7 +30,7 @@
     window.clearTimeout(finishTimer);
     // Arm cleanup before changing the illustration. Nothing is hidden while
     // waiting for an image, an observer callback, or a replay animation frame.
-    finishTimer = window.setTimeout(finish, 5300);
+    finishTimer = window.setTimeout(finish, replaying ? 6400 : 7300);
     replay.setAttribute('aria-disabled', 'true');
     scene.classList.add('is-playing');
   }
@@ -35,6 +38,8 @@
   replay.addEventListener('click', function () {
     if (!completed || preference.matches) return;
     completed = false;
+    replaying = true;
+    scene.classList.add('is-replay');
     replay.setAttribute('aria-disabled', 'true');
     replayFrame = window.requestAnimationFrame(function () {
       replayFrame = window.requestAnimationFrame(play);

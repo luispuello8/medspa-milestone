@@ -91,7 +91,7 @@ test('hero remains visible through stalled setup, animation cancellation, and ke
 
   app.enter();
   assert.equal(app.classes.has('is-playing'), true);
-  assert.equal([...app.timers.values()][0].delay, 5300);
+  assert.equal([...app.timers.values()][0].delay, 7300);
   app.changeMotion(true);
   assertStatic(app);
   assert.equal(app.timers.size, 0);
