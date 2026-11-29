@@ -139,6 +139,7 @@
     const title = sample ? "See your next step take shape." : welcome.title || "Your practice is coming together.";
 
     return `<section class="frame welcome-frame ${returning ? "guide-frame" : "summary-frame"}" aria-label="${sample ? "Example practice roadmap" : "Your personalized starting plan"}">
+      ${!sample ? `<div class="welcome-restart">${button("Start over", "reset", "", "link")}</div>` : ""}
       ${sample ? `<div class="welcome-kicker">${icon("business")}<span>Example practice</span></div>` : returning ? `<div class="guide-mark"><img src="/favicon.svg" alt=""><span aria-hidden="true"></span></div>` : `<div class="welcome-complete">${context.stair}<span>Your starting plan is ready</span></div>`}
       ${sample || returning ? `<p class="eyebrow">${sample ? "Explore at your own pace" : "Your next useful step"}</p>` : ""}
       <h1 tabindex="-1">${esc(title)}</h1>

@@ -99,3 +99,8 @@ html.embedded, html.embedded body, .mm-modal, .mm-modal-bar, .mm-modal iframe { 
 /* Older rust accents on the landing page follow the standard. */
 .clarity-arrow, .clear-num, .tool-mark.tool-initial { color: var(--mm-sage-dark); }
 .closing-banner { background: linear-gradient(160deg, #45423b, var(--mm-ink)); }
+/* Quiet restart action, separate from the primary plan action. */
+.welcome-frame { position: relative; }
+.welcome-restart { display:flex; justify-content:flex-end; margin:-12px 0 0; }
+.welcome-restart .linkbtn { min-height:44px; font-size:.8125rem; font-weight:500; color:var(--mm-sage-dark); text-underline-offset:3px; }
+@media(max-width:480px) { .welcome-restart { margin:-8px 0 0; } }
