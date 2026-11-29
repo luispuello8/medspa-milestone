@@ -2,7 +2,15 @@
 (function () {
   'use strict';
   if (!window.HTMLDialogElement) return;
-  var dialog = null, frame = null, loading = null, lastFocus = null, openingPlan = false;
+  var dialog = null, frame = null, loading = null, lastFocus = null, openingPlan = false, contentHeight = 0;
+  // Size the sheet to the question it shows, never taller than the screen allows.
+  function fit() {
+    if (!dialog || !contentHeight || dialog.classList.contains('mm-full-plan')) return;
+    var body = dialog.querySelector('.mm-modal-body'), bar = dialog.querySelector('.mm-modal-bar');
+    var room = window.innerHeight - (window.innerWidth <= 640 ? 10 : 48) - (bar ? bar.offsetHeight : 0);
+    body.style.height = Math.max(240, Math.min(contentHeight, room)) + 'px';
+  }
+  window.addEventListener('resize', fit);
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function build() {
     dialog = document.createElement('dialog');
@@ -44,6 +52,7 @@
   window.addEventListener('message', function (e) {
     if (!frame || !dialog || !dialog.open || e.origin !== location.origin || e.source !== frame.contentWindow || !e.data) return;
     if (e.data.mm === 'close-assessment') { close(); return; }
+    if (e.data.mm === 'assessment-height') { var hh = Number(e.data.h); if (hh > 0 && hh < 20000) { contentHeight = hh; fit(); } return; }
     if (e.data.mm !== 'open-completed-plan' || openingPlan) return;
     if (e.data.persisted === true) {
       // Both pages share the same storage; navigate to the real plan once, not a second assessment.
@@ -53,6 +62,7 @@
     }
     // Storage can be blocked. Expand the same live frame rather than losing unsaved answers.
     dialog.classList.add('mm-full-plan');
+    dialog.querySelector('.mm-modal-body').style.height = '';
     document.documentElement.classList.remove('mm-modal-depth');
     document.body.style.transformOrigin = '';
     dialog.setAttribute('aria-label','Your medspa plan');
