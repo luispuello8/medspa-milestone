@@ -273,3 +273,50 @@
  #app .lean-assessment .choices.multi .choice { gap:5px; }
 }
 @media(max-width:350px){ #app .lean-assessment .choices.multi { grid-template-columns:1fr; } }
+
+/* A short, skippable presentation of the already-built plan. */
+#app .synthesis-frame { max-width:460px; padding:28px 24px; text-align:center; }
+.synthesis-mark { width:104px; height:78px; margin:0 auto 14px; position:relative; }
+.synthesis-mark svg,.synthesis-emblem { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+.synthesis-mark svg { overflow:visible; }
+.synthesis-base,.synthesis-lit { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.synthesis-base { stroke:#e2d3be; stroke-width:2.8; }
+.synthesis-lit { stroke:#b78235; stroke-width:3.2; stroke-dasharray:100; stroke-dashoffset:0; filter:drop-shadow(0 0 4px #e7bd6f); }
+.synthesis-star { fill:#c9a05f; filter:drop-shadow(0 0 5px #e7bd6f); }
+.synthesis-emblem { opacity:1; }
+.synthesis-mark svg { opacity:0; }
+.synthesis-lines { display:grid; gap:7px; margin:16px 0 8px; }
+.synthesis-lines p { color:#506449; font-size:14px; line-height:1.4; margin:0; overflow-wrap:anywhere; }
+.synthesis-frame .linkbtn { color:#506449; font-size:13px; }
+.practice-mirror { border:1px solid #d8e0d3; background:#e8eee4; border-radius:12px; padding:13px; margin:12px 0; text-align:left; }
+.practice-mirror h2 { font:600 16px/1.35 var(--sans); margin:4px 0; overflow-wrap:anywhere; }
+.practice-mirror .eyebrow,.practice-mirror .mirror-stage { color:#506449; font-size:12px; line-height:1.4; margin:0; }
+.mirror-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:10px 0; }
+.mirror-stat { display:grid; justify-items:center; align-content:start; gap:3px; text-align:center; border-right:1px solid #cbd7c4; padding:2px 4px; }
+.mirror-stat:last-child { border:0; }
+.mirror-stat strong { color:#506449; font:600 24px/1.1 var(--sans); }
+.mirror-stat span { color:#35332e; font-size:11px; line-height:1.3; }
+.mirror-note { font-size:12px; line-height:1.4; margin:0; }
+#app #plan-access.inline-plan-access { width:100%; margin:0; }
+#app #plan-access.inline-plan-access .plan-access-inner { background:transparent; border:0; padding:0; box-shadow:none; }
+#app #plan-access.inline-plan-access details { padding:0; border:0; background:transparent; }
+#app #plan-access.inline-plan-access summary { display:none; }
+#app #plan-access.inline-plan-access .actions { margin-top:0; display:grid; gap:6px; }
+#app #plan-access.inline-plan-access .actions .btn { width:100%; max-width:none; }
+#app #plan-access.inline-plan-access .field { font-size:13px; }
+#app #plan-access.inline-plan-access input { font-size:16px; }
+@media(prefers-reduced-motion:no-preference) {
+ .synthesis-mark svg { animation:mm-summit-symbol 2.5s linear both; }
+ .synthesis-mark .synthesis-emblem { animation:mm-emblem-settle .55s 1.55s ease both; filter:drop-shadow(0 0 6px #e7bd6f); }
+ .synthesis-lit { animation:mm-summit-climb 1.55s cubic-bezier(.22,1,.36,1) both; }
+ .synthesis-star { animation:mm-summit-star .6s 1.2s ease-out both; }
+ .synthesis-lines p { animation:mm-summary-line .24s ease-out both; }
+ .synthesis-lines p:nth-child(2) { animation-delay:.8s; }
+ .synthesis-lines p:nth-child(3) { animation-delay:1.6s; }
+ @keyframes mm-summit-climb { from {stroke-dashoffset:15} to {stroke-dashoffset:0} }
+ @keyframes mm-summit-symbol { 0%,62%{opacity:1} 82%,100%{opacity:0} }
+ @keyframes mm-emblem-settle { from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none} }
+ @keyframes mm-summit-star { from{opacity:.4}60%{opacity:1;filter:drop-shadow(0 0 12px #d7a349)}to{opacity:1} }
+ @keyframes mm-summary-line { from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none} }
+}
+@media(prefers-reduced-motion:reduce){ .synthesis-frame *{animation:none!important;transition:none!important} }
