@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="/hero-story.css?v=13">
 <link rel="stylesheet" href="/assessment-modal.css?v=4">
 <link rel="stylesheet" href="/brand-cohesive.css?v=7">
+<link rel="stylesheet" href="/landing-bridge.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,7 +33,7 @@
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#how">How it works</a>
-      <a class="btn btn-primary btn-small" href="/assessment">Build my free plan</a>
+      <a class="btn btn-primary btn-small" href="/assessment" data-bridge-cta>Build my free medspa plan <span aria-hidden="true">→</span></a>
     </nav>
   </div>
 </header>
@@ -45,7 +46,7 @@
         <h1 class="display">Open your own medspa with confidence.</h1>
         <p class="lead">Know what you need, what it will cost, and what to do next.</p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="/assessment">Build my free medspa plan <span aria-hidden="true">→</span></a>
+          <a class="btn btn-primary" href="/assessment" data-bridge-cta>Build my free medspa plan <span aria-hidden="true">→</span></a>
         </div>
         <p class="micro">Free assessment. Personalized to your practice.</p>
       </div>
@@ -253,32 +254,39 @@
     </div>
   </section>
 
-  <section class="block emotion-story" id="how">
+  <section class="block emotion-story interactive-bridge" id="how">
     <div class="wrap emotion-layout">
       <div class="emotion-copy">
         <h2 class="h2">Nobody taught you this part.</h2>
+        <p class="lead">You trained to care for patients, not to navigate commercial leases, supplier applications or practice software.</p>
+        <p class="emotion-reassurance">Medspa Milestone turns those unfamiliar decisions into one calm, sequenced plan.</p>
       </div>
       <div class="emotion-questions" aria-label="Questions you might be asking">
-        <p>“Am I choosing the right location?”</p>
-        <p>“Where am I supposed to order everything?”</p>
-        <p>“What do I actually need to purchase?”</p>
-        <p>“Why is setting up my business so complicated?”</p>
+        <p class="bridge-question-label" id="bridge-question-label">Which question is keeping you stuck right now?</p>
+        <div class="bridge-prompts" role="group" aria-labelledby="bridge-question-label">
+          <button class="bridge-prompt" type="button" data-priority="location" aria-pressed="false" aria-controls="bridge-roadmap"><span>Am I choosing the right location?</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+          <button class="bridge-prompt" type="button" data-priority="suppliers" aria-pressed="false" aria-controls="bridge-roadmap"><span>Where am I supposed to order everything?</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+          <button class="bridge-prompt" type="button" data-priority="room" aria-pressed="false" aria-controls="bridge-roadmap"><span>What do I actually need to purchase?</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+          <button class="bridge-prompt" type="button" data-priority="business" aria-pressed="false" aria-controls="bridge-roadmap"><span>Why is setting up my business so complicated?</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+        <noscript><p class="bridge-static-note">Explore all six milestones below.</p></noscript>
       </div>
     </div>
   </section>
 
 
-  <section class="block dark simple-journey" id="details">
+  <section class="block dark simple-journey bridge-roadmap" id="details">
     <div class="wrap">
       <p class="eyebrow">From figuring it out to moving forward</p>
       <h2 class="h2">A plan you can put to work.</h2>
-      <p class="journey-overview">A place for each decision on the way to opening your own practice.</p><ol class="milestone-path"><li><span class="milestone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h14v17M3 21h18M8 8h2m4 0h2M8 12h2m4 0h2M10 21v-5h4v5"/></svg></span><div><span class="milestone-number">01</span><h3>Establish my business</h3><p>Know what to confirm first.</p></div></li>
-<li><span class="milestone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0ZM9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg></span><div><span class="milestone-number">02</span><h3>Find my location</h3><p>Compare spaces before committing.</p></div></li>
-<li><span class="milestone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10"/></svg></span><div><span class="milestone-number">03</span><h3>Establish suppliers</h3><p>Prepare for account applications.</p></div></li>
-<li><span class="milestone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v14M4 11h16v8M4 16h16M7 8h4v3M14 11V7h6v4"/></svg></span><div><span class="milestone-number">04</span><h3>Build my treatment room</h3><p>Essentials now. Upgrades later.</p></div></li>
-<li><span class="milestone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H3V4ZM8 21h8M12 17v4m-4-11 3 3 5-5"/></svg></span><div><span class="milestone-number">05</span><h3>Set up my technology</h3><p>Choose the tools I need.</p></div></li>
-<li><span class="milestone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h14v20H5V2ZM8 6h8M8 11h2m4 0h2M8 15h2m4 0h2M8 19h2m4 0h2"/></svg></span><div><span class="milestone-number">06</span><h3>Plan my costs</h3><p>Compare estimates with spending.</p></div></li>
-</ol><div class="opening-day-action"><a class="btn opening-day-btn" href="/assessment"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0V3ZM6 5H3v3a4 4 0 0 0 4 4m11-7h3v3a4 4 0 0 1-4 4M12 14v5M8 21h8M9 19h6"/></svg>Prepare for opening day <span aria-hidden="true">→</span></a></div><p class="journey-note">The full companion is in development. Try location, purchasing, suppliers and technology decisions in the free sample today.</p>
+      <p class="journey-overview" id="bridge-response" aria-live="polite" aria-atomic="true">A place for each decision on the way to opening your own practice.</p><ol class="milestone-path" id="bridge-roadmap"><li data-milestone="business"><span class="milestone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h14v17M3 21h18M8 8h2m4 0h2M8 12h2m4 0h2M10 21v-5h4v5"/></svg></span><div><span class="milestone-number">01</span><h3>Establish my business</h3><p>Know what to confirm first.</p></div></li>
+<li data-milestone="location"><span class="milestone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0ZM9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg></span><div><span class="milestone-number">02</span><h3>Find my location</h3><p>Compare spaces before committing.</p></div></li>
+<li data-milestone="suppliers"><span class="milestone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10"/></svg></span><div><span class="milestone-number">03</span><h3>Establish suppliers</h3><p>Prepare for account applications.</p></div></li>
+<li data-milestone="room"><span class="milestone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v14M4 11h16v8M4 16h16M7 8h4v3M14 11V7h6v4"/></svg></span><div><span class="milestone-number">04</span><h3>Build my treatment room</h3><p>Essentials now. Upgrades later.</p></div></li>
+<li data-milestone="digital"><span class="milestone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H3V4ZM8 21h8M12 17v4m-4-11 3 3 5-5"/></svg></span><div><span class="milestone-number">05</span><h3>Set up my technology</h3><p>Choose the tools I need.</p></div></li>
+<li data-milestone="costs"><span class="milestone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h14v20H5V2ZM8 6h8M8 11h2m4 0h2M8 15h2m4 0h2M8 19h2m4 0h2"/></svg></span><div><span class="milestone-number">06</span><h3>Plan my costs</h3><p>Compare estimates with spending.</p></div></li>
+</ol><div class="opening-day-action"><a class="btn btn-primary" href="/assessment" data-bridge-cta>Build my free medspa plan <span aria-hidden="true">→</span></a></div>
+      <p class="journey-note">Built for NPs, RNs and estheticians. Personalized to your practice, not a vendor’s sales goals.</p>
     </div>
   </section>
 
@@ -312,22 +320,33 @@
         </div>
       </div>
       <p class="clarity-caption">Illustrative choices, not a recommended software stack or connected accounts. Brands shown for familiarity; no affiliation implied.</p>
-      <div class="clarity-action"><a class="btn btn-ghost" href="/assessment">See my technology starting point <span aria-hidden="true">→</span></a></div>
+      <div class="clarity-action"><a class="btn btn-primary" href="/assessment" data-bridge-cta>Build my free medspa plan <span aria-hidden="true">→</span></a></div>
     </div>
   </section>
 
-  <section class="availability" id="pricing"><div class="wrap"><strong>Your personalized plan is free.</strong> The full launch companion is coming soon. Pricing to be announced.</div></section>
+  <section class="availability bridge-trust" id="pricing"><div class="wrap"><strong>Free personalized starting plan.</strong> No payment needed to explore.</div></section>
 
   <section class="block final" id="start">
     <div class="wrap closing-banner">
       <div class="closing-copy">
-        <p class="eyebrow">One step closer to your own practice</p>
-        <h2 class="h2">What’s holding you back right now?</h2>
-        <p class="lead">Bring one question. See how a clear recommendation and a plan you can work through can help you move forward.</p>
-        <a class="btn btn-primary" href="/assessment">Build my free medspa plan <span aria-hidden="true">→</span></a>
-        <p class="closing-note">Free assessment. About five minutes. No payment needed.</p>
+        <p class="eyebrow">Your practice starts here</p>
+        <h2 class="h2">Step toward opening day with a clear plan.</h2>
+        <p class="lead">You already know how to care for patients. Answer a few questions about your services, space and existing tools to see what you need, what still needs a quote and your next useful step.</p>
+        <a class="btn btn-primary" href="/assessment" data-bridge-cta>Build my free medspa plan <span aria-hidden="true">→</span></a>
+        <p class="closing-note">Free personalized snapshot · No account or credit card needed</p>
       </div>
-      <div class="closing-art" aria-hidden="true"><img src="/images/trophy.jpg" width="262" height="153" loading="lazy" alt=""></div>
+      <div class="closing-art snapshot-preview" aria-label="Illustrative practice snapshot">
+        <div class="snapshot-header"><span>YOUR PRACTICE SNAPSHOT</span><span class="snapshot-example">Example</span></div>
+        <h3 id="snapshot-services">Injectables and facials &amp; skincare</h3>
+        <p class="snapshot-stage" id="snapshot-stage">Planning my practice · Comparing spaces</p>
+        <div class="snapshot-stats">
+          <div><strong id="snapshot-service-count">2</strong><span>Services selected</span></div>
+          <div><strong id="snapshot-owned-count">4</strong><span>Items already owned</span></div>
+          <div><strong id="snapshot-tool-count">2</strong><span>Tools in place</span></div>
+        </div>
+        <div class="snapshot-next"><span>YOUR FIRST PRIORITY</span><strong id="snapshot-priority">Confirm the requirements for your practice and services.</strong></div>
+        <p class="snapshot-caption">Illustrative profile, not a cost estimate or confirmation of readiness.</p>
+      </div>
     </div>
   </section>
 </main>
@@ -344,6 +363,9 @@
 
 <script src="/milestone-motion.js?v=1" defer></script>
 <script src="/hero-story.js?v=3" defer></script>
-<script src="/assessment-modal.js?v=3" defer></script>
+<script src="/launch-model.js?v=1" defer></script>
+<script src="/launch-personalization.js?v=8" defer></script>
+<script src="/landing-bridge.js?v=1" defer></script>
+<script src="/assessment-modal.js?v=5" defer></script>
 </body>
 </html>

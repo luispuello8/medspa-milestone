@@ -37,6 +37,11 @@ function load(){
  return copy(personalState);
 }
 var state=load();
+/* Landing guideposts may preselect only the first unanswered priority of a fresh plan. */
+if(!state.sample&&!state.editing&&state.phase==='assessment'&&state.step===0&&!hasPersonalProgress()){
+ var incomingPriority=(window.location?.search||'').match(/(?:[?&])priority=(location|suppliers|room|business)(?:&|$)/);
+ if(incomingPriority)state.answers.blocker=incomingPriority[1];
+}
 if(state.phase==='workspace'){
  view=['results','today','journey','work','purchases','digital','costs','documents','guide','task','guide-complete'].includes(state.view)?state.view:state.guided?'guide':'results';
  selected=typeof state.selected==='string'?state.selected:'';
