@@ -124,3 +124,9 @@ html.embedded, html.embedded body, .mm-modal, .mm-modal-bar, .mm-modal iframe { 
 .tool-cloud .tool-mark.tool-logo.tool-logo-fill { border:0; background:transparent; }
 .tool-cloud .tool-mark.tool-logo.tool-logo-fill svg { width:100%; height:100%; }
 @media(max-width:460px){ .tool-cloud .tool-mark.tool-logo { flex-basis:26px; width:26px; height:26px; } .tool-cloud .tool-mark.tool-logo svg { width:16px; height:16px; } }
+
+/* Headline in two deliberate lines: "Open your own medspa" / "with confidence." The first line always fits its column. */
+.hero.hero--milestone .milestone-hero-copy { container-type:inline-size; }
+.hero.hero--milestone .display .display-line { display:block; white-space:nowrap; }
+.hero.hero--milestone .display { max-width:none; }
+@supports (font-size:1cqi) { .hero.hero--milestone .milestone-hero-copy > h1.display { font-size:min(64px, 9.8cqi); } }

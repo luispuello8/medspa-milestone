@@ -37,6 +37,10 @@ function load(){
  return copy(personalState);
 }
 var state=load();
+/* A returning visitor who opens the website popup chooses: continue where they left off, or start over.
+   Decided before any landing-page priority is prefilled, so a first visit is never mistaken for a return. */
+var askReturn=!!document.documentElement?.classList?.contains('embedded')&&!state.sample&&hasPersonalProgress(),confirmRestart=false;
+function landingPriority(){var m=(window.location?.search||'').match(/(?:[?&])priority=(location|suppliers|room|business)(?:&|$)/);return m?m[1]:'';}
 /* Landing guideposts may preselect only the first unanswered priority of a fresh plan. */
 if(!state.sample&&!state.editing&&state.phase==='assessment'&&state.step===0&&!hasPersonalProgress()){
  var incomingPriority=(window.location?.search||'').match(/(?:[?&])priority=(location|suppliers|room|business)(?:&|$)/);
@@ -339,8 +343,22 @@ function beginReveal(){
  revealTimer=setTimeout(finishReveal,4000);return true;
 }
 function finishReveal(){if(!revealActive)return;clearTimeout(revealTimer);revealActive=false;render(true);}
+function returnView(){
+ var done=state.phase!=='assessment',total=M.screens(state.answers).length;
+ var where=done?'Your personalized plan is saved in this browser.':'You stopped at step '+(Math.min(state.step,total-1)+1)+' of '+total+'. Your answers are saved in this browser.';
+ return '<section class="frame welcome-frame return-frame"><div class="return-mark" aria-hidden="true"><img src="/favicon.svg" alt=""></div><p class="eyebrow">Welcome back</p><h1 tabindex="-1">'+(done?'Your plan is waiting for you.':'Pick up where you left off?')+'</h1><p class="return-where">'+esc(where)+'</p>'+
+  (confirmRestart?'<div class="return-confirm" role="group" aria-labelledby="return-confirm-text"><p id="return-confirm-text">Starting over clears your saved answers'+(done?' and plan':'')+' in this browser.</p><div class="return-actions">'+btn('Yes, start over','return-restart-confirm')+btn('Keep my progress','return-restart-cancel','','secondary')+'</div></div>'
+  :'<div class="return-actions">'+btn(done?'Open my plan':'Continue where I left off','return-continue')+btn('Start over','return-restart','','secondary')+'</div>')+'</section>';
+}
+function startOver(){
+ clearTimeout(revealTimer);revealActive=false;
+ state=empty();var p=landingPriority();if(p)state.answers.blocker=p;
+ plan=null;scenarioChoice=null;selected='';view='today';notice='';askReturn=false;confirmRestart=false;
+ resetMotion();save();render(true);
+}
 function render(focus){
  if(revealActive)return;
+ if(askReturn){root.innerHTML=returnView();if(document.body)document.body.dataset.mmPhase='return';if(focus){var rh=root.querySelector(confirmRestart?'.return-confirm .btn':'h1');if(rh)rh.focus({preventScroll:true});}return;}
  window.MMPlanAccess?.beforeRender?.();
  if(state.phase!=='assessment'){try{plan=M.build(state.answers);}catch(err){state.phase='assessment';state.step=0;save();}}
  var content=(volatile?'<p class="notice error" role="status">Browser storage is unavailable. Keep your PDF before closing this tab.</p>':'')+
@@ -369,6 +387,10 @@ function clearActiveState(){
 function download(){if(!plan)return;var sections=M.report(state.answers,plan,state.work);if(state.sample)sections.unshift({title:'Illustrative starter practice',lines:['This report uses example assumptions, not your assessment answers. Personalize the plan before relying on recommendations or making commitments.']});if(V)sections.push(V.report(state.answers));var data=P.build(sections),url=URL.createObjectURL(new Blob([data],{type:'application/pdf'})),a=document.createElement('a');a.href=url;a.download=state.sample?'medspa-milestone-example-plan.pdf':'medspa-milestone-launch-plan.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);}
 root.addEventListener('click',function(ev){var b=ev.target.closest('[data-action]');if(!b||b.disabled)return;var a=b.dataset.action,v=b.dataset.value,w=state.work;
  if(a==='skip-reveal'){finishReveal();return;}
+ if(a==='return-continue'){askReturn=false;confirmRestart=false;render(true);return;}
+ if(a==='return-restart'){confirmRestart=true;render(true);return;}
+ if(a==='return-restart-cancel'){confirmRestart=false;render(true);return;}
+ if(a==='return-restart-confirm'){startOver();return;}
  if(a==='answer'&&state.phase==='assessment'){var screen=M.screens(state.answers)[state.step],q=screen.fields.find(function(x){return x.id===b.dataset.field;})||(screen.fields.length===1?screen.fields[0]:null);if(!q||!q.options||!q.options.some(function(o){return o[0]===v;}))return;if(q.type==='multi'){var list=state.answers[q.id]||[],i=list.indexOf(v);if(i<0){if(q.exclusive===v)list=[v];else{list=list.filter(function(x){return x!==q.exclusive;});list.push(v);}}else list.splice(i,1);state.answers[q.id]=list;}else state.answers[q.id]=v;save();render(false);var el=root.querySelector('[data-action="answer"][data-field="'+q.id+'"][data-value="'+v+'"]');if(el)el.focus();return;}
  if(a==='back'){state.step=Math.max(0,state.step-1);save();render(true);return;}
  if(a==='continue'){var qs=M.screens(state.answers);if(!M.screenValid(qs[state.step],state.answers))return;if(state.step<qs.length-1)state.step++;else if(M.ready(state.answers)){if(state.editing){M.reconcile(state.editing,state.answers,state.work);delete state.editing;delete state.editPhase;}state.phase='result';state.guided=false;view='guide';notice='';save();if(beginReveal())return;}save();render(true);return;}
