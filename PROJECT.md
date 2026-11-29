@@ -4,6 +4,10 @@ Read [PRODUCT-BRIEF.md](PRODUCT-BRIEF.md) first for the customer, business model
 
 ## Product and current implementation
 
+**Current development branch note — November 28, 2026:** The `chatgpt/personalized-assessment-v2` branch and its focused `chatgpt/guided-first-action` review branch contain the real assessment/workspace and optional plan-access backend. The early implementation description below is historical. Read the current implementation review in `PRODUCT-BRIEF.md` before assuming the assessment is still only planned. Source changes are not evidence of deployment.
+
+The guided review touches `public/launch-personalization.js` (recognition, readiness, roadmap), `public/launch-onboarding.js` and `public/launch-onboarding.css` (summary and guidance), `public/launch-app.js` (state and actual first actions), and `public/plan-access.js` (optional online return flow). The homepage is preserved. Run `node --test tests/*.test.mjs` for the model, local-state, and plan-access regressions. Server checks remain separate from static review hosting.
+
 Medspa Milestone helps prospective independent medspa owners work through the decisions involved in opening a practice. The approved homepage promise is “Open your own medspa with confidence.”
 
 This repository currently contains a static marketing website and an interactive sample practice, Willow Aesthetics. The four demo journeys cover location, treatment-room purchasing, supplier preparation, and technology. They save sample decisions in the visitor's browser under `mm-demo-plan-v1`.
