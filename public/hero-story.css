@@ -30,7 +30,7 @@
 /* Papers stay secondary; the tablet is the destination. */
 .mm-hero-story .mm-paper-veil { opacity: .34; }
 /* No arrowhead or permanent label; the light finishes at the staircase. */
-.mm-hero-story .mm-path-light { stroke: #b57c29; stroke-width: 5; stroke-dasharray: 16 84; opacity: 0; filter: drop-shadow(0 0 3px #f2ce85) drop-shadow(0 0 6px #e8ac4d); }
+.mm-hero-story .mm-path-light { stroke: #fff3cf; stroke-width: 3.4; stroke-dasharray: 6 94; opacity: 0; filter: drop-shadow(0 0 2px #ffe3a0) drop-shadow(0 0 6px #e7b75a); }
 .mm-hero-story .mm-logo-halo { opacity: .55; filter: blur(4px); }
 .mm-hero-story .mm-logo-travel { stroke-dasharray: 100; stroke-dashoffset: 0; opacity: .35; }
 .mm-hero-story .mm-logo-star { filter: drop-shadow(0 0 4px #bd842c) drop-shadow(0 0 8px #edbc5e); }
@@ -43,7 +43,7 @@
 .mm-hero-story .mm-story-replay:hover { background: #e8eee4cc; color: #506449; opacity: 1; }
 .mm-hero-story .mm-story-replay:focus-visible { outline: 2px solid #506449; outline-offset: 2px; opacity: 1; }
 @media (max-width: 620px) {
-  .mm-hero-story .mm-path-light { stroke-width: 7; }
+  .mm-hero-story .mm-path-light { stroke-width: 5.5; }
   .hero.hero--milestone .mm-story-replay { padding: 0; bottom: 1%; right: 2%; }
   .hero.hero--milestone .mm-story-replay .mm-replay-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
@@ -100,19 +100,29 @@
 .mm-hero-story .mm-paper-notes .mm-paper-icon-bg { fill:#e9c45e; }
 .mm-hero-story .mm-paper-notes .mm-paper-icon { stroke:#69521e; }
 
-/* The moving gold highlight leaves a fine, readable thread behind. No arrowhead or label. */
-.mm-hero-story .mm-tether-halo { stroke:#fff2ce; stroke-width:7; opacity:.62; }
-.mm-hero-story .mm-tether { stroke:#b98a43; stroke-width:3; opacity:.88; }
+/* Premium gold filament: thin metallic thread with depth and glints, no arrowhead or outline. */
+.mm-hero-story .mm-filament-shadow { stroke:#5d4318; stroke-width:3; opacity:.14; transform:translateY(1.2px); }
+.mm-hero-story .mm-filament { stroke-width:1.9; }
+.mm-hero-story .mm-filament-glint { stroke:#fff8e4; stroke-width:.7; opacity:.8; stroke-dasharray:7 19 3 23 9 17 2 20; }
+.mm-hero-story .mm-filament-origin { transform-box:fill-box; transform-origin:center; }
 @media(max-width:620px){
- .mm-hero-story .mm-tether-halo { stroke-width:9; }
- .mm-hero-story .mm-tether { stroke-width:4.5; }
+ .mm-hero-story .mm-filament-shadow { stroke-width:5.4; }
+ .mm-hero-story .mm-filament { stroke-width:3.6; }
+ .mm-hero-story .mm-filament-glint { stroke-width:1.3; }
+ .mm-hero-story .mm-filament-origin { transform:scale(1.7); }
 }
 @media(prefers-reduced-motion:no-preference){
- .mm-hero-story.is-playing .mm-tether-halo,
- .mm-hero-story.is-playing .mm-tether { stroke-dasharray:100 100; animation:mm-tether-draw .8s 3.65s ease-in-out both; }
- @keyframes mm-tether-draw { from {stroke-dashoffset:100;} to {stroke-dashoffset:0;} }
+ .mm-hero-story.is-playing .mm-filament-origin { animation:mm-bead-in .45s 3.7s ease-out both; }
+ .mm-hero-story.is-playing .mm-filament-shadow,
+ .mm-hero-story.is-playing .mm-filament { stroke-dasharray:100 100; animation:mm-filament-draw .8s 3.65s ease-in-out both, mm-filament-settle .7s 4.45s ease-out both; }
+ .mm-hero-story.is-playing .mm-filament-glint { animation:mm-glint-in .6s 4.45s ease-out both; }
+ @keyframes mm-filament-draw { from {stroke-dashoffset:100;} to {stroke-dashoffset:0;} }
+ @keyframes mm-filament-settle { from {filter:brightness(1.25) drop-shadow(0 0 2px #f3d48c);} to {filter:none;} }
+ @keyframes mm-glint-in { from {opacity:0;} to {opacity:.8;} }
+ @keyframes mm-bead-in { from {opacity:0;} 60% {opacity:1; filter:drop-shadow(0 0 4px #f3d48c);} to {opacity:1; filter:none;} }
 }
 @media print {
- .mm-hero-story .mm-tether-halo,.mm-hero-story .mm-tether { animation:none!important; stroke-dasharray:none!important; stroke-dashoffset:0!important; }
+ .mm-hero-story .mm-filament-shadow,.mm-hero-story .mm-filament,.mm-hero-story .mm-filament-glint,.mm-hero-story .mm-filament-origin { animation:none!important; }
+ .mm-hero-story .mm-filament-shadow,.mm-hero-story .mm-filament { stroke-dasharray:none!important; stroke-dashoffset:0!important; }
  .mm-hero-story .mm-path-light { animation:none!important; opacity:0!important; }
 }
