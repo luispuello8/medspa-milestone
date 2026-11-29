@@ -43,7 +43,8 @@
   }
 
   function path(context, welcome, completedAssessment = false) {
-    const steps = milestones(context.a, context.p, context.w, context.M);
+    const all = milestones(context.a, context.p, context.w, context.M);
+    const steps = completedAssessment && !context.sample ? all.slice(0,1) : all;
     if (!steps.length) {
       if (welcome.guideExhausted) {
         return `<div class="welcome-finished">${icon("check")}<h2>Your wider plan is ready to explore.</h2><p>Your remaining decisions are in the full plan, including cost planning for when you are ready. They stay open until you review them.</p>${button("Explore my full plan", "guide-explore")}</div>`;
@@ -127,7 +128,7 @@
       return `<div class="welcome-options sample-options">${button(context.hasPersonalProgress ? "Return to my answers or plan" : "Make my own plan", context.hasPersonalProgress ? "return-personal" : "personalize", "", "secondary")}${button("Explore the full example", "guide-explore", "", "link")}<p class="welcome-storage">${context.hasPersonalProgress ? "Your own answers are kept separately." : "You can personalize your own plan whenever you are ready."}</p></div>`;
     }
 
-    if(!returning){return `<section class="welcome-save lean-save" id="welcome-save-slot"><div><h2>Keep your personalized plan.</h2><p>${context.email?"Get a private email link to reopen your plan on another device.":"Download your report and keep exploring. Online saving is not available in this preview."}</p></div>${context.email?button("Email my plan link", "guide-email"):""}${button(context.email?"Continue without email":"Open my action plan","guide-explore","",context.email?"link":"primary")}<p class="welcome-storage">${context.storageAvailable===false?"Browser storage is unavailable. Download your report before leaving.":"Without online saving, your progress stays in this browser."}</p><div class="welcome-utilities">${button("Download my report","download","","link")}${button("Edit my answers","edit","","link")}</div></section>`;}
+    if(!returning){return `<section class="welcome-save lean-save" id="welcome-save-slot"><div><h2>Keep your personalized plan.</h2><p>${context.email?"Get a private email link to reopen your plan on another device.":"Download your report and keep exploring. You can also save online when the service is available."}</p></div>${context.email?`<div id="welcome-inline-access"></div>`:""}${button(context.email?"Continue without email":"Open my action plan","guide-explore","",context.email?"link":"primary")}<p class="welcome-storage">${context.storageAvailable===false?"Browser storage is unavailable. Download your report before leaving.":"Without online saving, your progress stays in this browser."}</p><div class="welcome-utilities">${button("Download my report","download","","link")}${button("Edit my answers","edit","","link")}</div></section>`;}
     const save = context.email
       ? `<div class="welcome-save"><span class="welcome-save-icon">${icon("email")}</span><div><h2>Keep your plan close.</h2><p>Save it with your email so you can return later.</p>${button("Save my free plan", "guide-email", "", "secondary")}</div></div>`
       : "";
