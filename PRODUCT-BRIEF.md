@@ -8,6 +8,10 @@
 
 This brief consolidates the founder's conversations, a practitioner's discovery interviews, and the repository. It distinguishes the intended product from what exists. The founder's latest instructions take precedence over older notes. Update this document as decisions change; do not treat an earlier proposal as permanent approval.
 
+## Latest consultation and conversion decision
+
+The founder approved a compact eight-screen, four-phase consultation, a brief branded staircase reveal and one practice snapshot. Give value before optional first name/email capture. Both anonymous and email paths open the same live plan. Keep cost details later; never fabricate a savings claim or change to monthly pricing based on generic funnel advice. The current implementation supports a private email link when configured and a local PDF download; emailed PDF attachments, deferred-profile editing, privacy-respecting analytics, and real staging verification remain to be completed. See [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) for the latest standard.
+
 ## Latest founder-approved design standard
 
 [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) is the mandatory visual and interaction standard across the landing page, assessment, results, workspace, PDF and email. Sage is action, gold is progress. No brown primary CTAs, oversized arrow or floating plan badge. Complete the assessment directly into one full-page personalized plan. These instructions supersede any conflicting older descriptions below. Source and staging verification remain separate.
