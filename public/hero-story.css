@@ -32,10 +32,10 @@
 .mm-hero-story .mm-paper-veil { opacity: .34; }
 .mm-hero-story .mm-plan-halo { opacity: .5; }
 /* No arrowhead or permanent label; the light finishes at the staircase. */
-.mm-hero-story .mm-path-light { stroke: #f9d68e; stroke-width: 4; stroke-dasharray: 13 87; opacity: 0; filter: drop-shadow(0 0 4px #e8ac4d); }
-.mm-hero-story .mm-logo-halo { opacity: .36; filter: blur(5px); }
+.mm-hero-story .mm-path-light { stroke: #b57c29; stroke-width: 5; stroke-dasharray: 16 84; opacity: 0; filter: drop-shadow(0 0 3px #f2ce85) drop-shadow(0 0 6px #e8ac4d); }
+.mm-hero-story .mm-logo-halo { opacity: .55; filter: blur(4px); }
 .mm-hero-story .mm-logo-travel { stroke-dasharray: 100; stroke-dashoffset: 0; opacity: .35; }
-.mm-hero-story .mm-logo-star { filter: drop-shadow(0 0 7px #edbc5e); }
+.mm-hero-story .mm-logo-star { filter: drop-shadow(0 0 4px #bd842c) drop-shadow(0 0 8px #edbc5e); }
 .mm-hero-story .mm-document-labels { opacity: .8; }
 .mm-hero-story .mm-document-notes { opacity: .9; }
 /* Replay is a quiet secondary control. */
@@ -45,7 +45,7 @@
 .mm-hero-story .mm-story-replay:hover { background: #fffaf1cc; color: #6f4b26; opacity: 1; }
 .mm-hero-story .mm-story-replay:focus-visible { outline: 2px solid #914524; outline-offset: 2px; opacity: 1; }
 @media (max-width: 620px) {
-  .mm-hero-story .mm-path-light { stroke-width: 5; }
+  .mm-hero-story .mm-path-light { stroke-width: 7; }
   .hero.hero--milestone .mm-story-replay { padding: 0; bottom: 1%; right: 2%; }
   .hero.hero--milestone .mm-story-replay .mm-replay-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
@@ -70,10 +70,10 @@
   @keyframes mm-message-arrive { from { opacity: 0; transform: translateY(7px) scale(.97); } to { opacity: 1; transform: none; } }
   @keyframes mm-typing-window { 0%,90% { opacity: 1; } 100% { opacity: 0; } }
   @keyframes mm-dot { 0%,100% { transform: translateY(0); opacity: .55; } 50% { transform: translateY(-3px); opacity: 1; } }
-  @keyframes mm-gold-travel { 0% { opacity: 0; stroke-dashoffset: 13; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: -100; } }
-  @keyframes mm-stair-halo { from { opacity: .1; } 55% { opacity: .95; } to { opacity: .36; } }
+  @keyframes mm-gold-travel { 0% { opacity: 0; stroke-dashoffset: 16; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: -100; } }
+  @keyframes mm-stair-halo { from { opacity: .1; } 55% { opacity: .95; } to { opacity: .55; } }
   @keyframes mm-stair-travel { from { stroke-dashoffset: 100; opacity: .8; } to { stroke-dashoffset: 0; opacity: .35; } }
-  @keyframes mm-star-arrive { from { filter: none; } 55% { filter: drop-shadow(0 0 15px #edbc5e); } to { filter: drop-shadow(0 0 7px #edbc5e); } }
+  @keyframes mm-star-arrive { from { filter: none; } 55% { filter: drop-shadow(0 0 7px #b57c29) drop-shadow(0 0 15px #edbc5e); } to { filter: drop-shadow(0 0 4px #bd842c) drop-shadow(0 0 8px #edbc5e); } }
   @keyframes mm-card-arrive { from { opacity: .18; transform: translateY(7px); } to { opacity: 1; transform: none; } }
   @keyframes mm-plan-illuminate { 0% { opacity: .45; filter: none; } 55% { opacity: 1; filter: drop-shadow(0 0 9px #e6b95d55); } 100% { opacity: 1; filter: drop-shadow(0 0 4px #e6b95d20); } }
   @keyframes mm-mark-light { 0% { filter: none; } 50% { filter: drop-shadow(0 0 10px #e5ae46); } 100% { filter: drop-shadow(0 0 3px #e6c57c77); } }
