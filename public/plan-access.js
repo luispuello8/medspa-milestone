@@ -30,13 +30,23 @@
     busy = value;
     box.querySelectorAll("button").forEach(button => { button.disabled = value; });
   }
+  const home = box.parentNode;
+  function beforeRender() {
+    if (box.parentNode !== home) { clearChallenge(); home.insertBefore(box, home.querySelector(".launch-footer")); }
+  }
   function sync() {
     const sample = bridge.isSample();
     const main = document.getElementById("app");
     const claiming = accessState === "claim";
     if (main) main.hidden = claiming && !sample;
     box.classList.toggle("claim-screen", claiming);
-    box.hidden = accessState === "loading" || accessState === "unavailable" || (sample && !claiming);
+    box.hidden = accessState === "loading" || accessState === "unavailable" || bridge.phase() === "reveal" || (sample && !claiming);
+    const slot = document.getElementById("welcome-inline-access");
+    const inline = !!slot && accessState === "guest" && bridge.phase() === "result" && !sample;
+    if (inline && box.parentNode !== slot) { clearChallenge(); slot.appendChild(box); }
+    else if (!inline && box.parentNode !== home) beforeRender();
+    box.classList.toggle("inline-plan-access", inline);
+    if(inline){const details=box.querySelector("details");if(details)details.open=true;}
     if (accessState === "guest") {
       const send = box.querySelector("button[value=request]");
       if (send) send.hidden = sample || bridge.phase() === "assessment";
@@ -69,10 +79,11 @@
   function guestView() {
     accessState = "guest";
     clearChallenge();
-    shell('<details><summary>Save or reopen your plan</summary><p>Get a private email link to return to your practice plan.</p><p class="muted">Your assessment, supported task progress, purchase amounts and cost records can be saved online. Notes, custom tasks and supplier or provider names stay in this browser. Saving does not subscribe you to marketing emails.</p><form><label class="field">First name (optional)<input name="firstName" type="text" maxlength="60" autocomplete="given-name"></label><label class="field">Email address<input type="email" name="email" required maxlength="254" autocomplete="email"></label><div data-challenge></div><div class="actions"><button type="submit" name="mode" value="request" class="btn">Email my plan link</button><button type="submit" name="mode" value="reopen" class="btn secondary">Reopen saved plan</button></div></form></details>');
+    shell('<details><summary>Save or reopen your plan</summary><p>Get a private email link to return to your practice plan.</p><p class="muted">Your assessment, supported task progress, purchase amounts and cost records can be saved online. Notes, custom tasks and supplier or provider names stay in this browser. Saving does not subscribe you to marketing emails.</p><form><label class="field">First name (optional)<input name="firstName" type="text" maxlength="60" autocomplete="given-name"></label><label class="field">Email address<input type="email" name="email" required maxlength="254" autocomplete="email"></label><div data-challenge></div><div class="actions"><button type="submit" name="mode" value="request" class="btn">Send my plan link &amp; open plan</button><button type="submit" name="mode" value="reopen" class="btn secondary">Reopen saved plan</button></div></form></details>');
     const details = box.querySelector("details");
     box.querySelector("[name=firstName]").value=bridge.firstName();
-    details.addEventListener("toggle", () => { if (details.open) loadChallenge(); });
+    details.addEventListener("toggle", () => { if (details.open && !box.classList.contains("inline-plan-access")) loadChallenge(); });
+    box.querySelector("form").addEventListener("focusin", loadChallenge);
     box.querySelector("form").addEventListener("submit", async event => {
       event.preventDefault();
       if (busy || bridge.isSample()) return;
@@ -82,7 +93,7 @@
       if(mode==="request")bridge.setFirstName(fields.get("firstName"));
       const snapshot = mode === "request" ? bridge.snapshot() : undefined;
       if (mode === "request" && !snapshot) { message("Finish your assessment to save your personal plan."); return; }
-      if (!challenge) { message("Complete the verification first."); return; }
+      if (!challenge) { loadChallenge(); message("Complete the verification first."); return; }
       disabled(true);
       try {
         const result = await api(mode, "POST", { email, snapshot, challenge });
@@ -254,6 +265,7 @@
       if (input) input.focus();
       box.scrollIntoView({ block: "center" });
     },
+    beforeRender,
     sync
   };
   (async () => {
