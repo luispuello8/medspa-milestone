@@ -21,7 +21,7 @@ const taskIds="region services scope entity space rent suppliers room tech costs
 const isObj=x=>!!x&&typeof x==="object"&&!Array.isArray(x);
 const date=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&!Number.isNaN(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x?x:"";
 function amount(x,max=9999999){if(x===""||x==null)return "";if(typeof x!=="string"&&typeof x!=="number")throw Error("Invalid amount");const n=Number(x);if(!Number.isFinite(n)||n<0||n>max)throw Error("Invalid amount");return String(n);}
-function engineProgress(raw){
+function engineProgress(raw,lenient=false){
  if(!isObj(raw)||raw.v!==1)throw Error("Invalid engine progress");
  const safe={v:1,migrated:raw.migrated===true,items:{},confirmations:{},costLines:[],acknowledgements:[]};
  const key=x=>typeof x==="string"&&/^[A-Za-z0-9][A-Za-z0-9:._/@-]{0,199}$/.test(x)&&!["constructor","prototype","__proto__"].includes(x);
@@ -38,7 +38,8 @@ function engineProgress(raw){
   if(!key(id)||!isObj(entry)||!["confirmed","not_yet","concern_found"].includes(entry.outcome))throw Error("Invalid confirmation");
   const question=records.find(r=>r.id===id.split("@")[0]&&r.library==="questions");
   const who=typeof entry.askedWho==="string"?entry.askedWho:"";
-  if(who&&!question?.body?.askWho?.includes(who))throw Error("Choose a listed confirmation contact");
+  // Stored plans re-read after a knowledge update keep the topic open instead of failing outright.
+  if(who&&!question?.body?.askWho?.includes(who)){if(!lenient)throw Error("Choose a listed confirmation contact");safe.confirmations[id]={outcome:"not_yet",askedWho:"",date:""};continue;}
   const when=date(entry.date);
   if(entry.outcome==="confirmed"&&(!who||!when))throw Error("A confirmation needs a contact and date");
   safe.confirmations[id]={outcome:entry.outcome,askedWho:who,date:when};
@@ -60,7 +61,7 @@ function engineProgress(raw){
  for(const entry of raw.acknowledgements||[]){if(!isObj(entry)||!key(entry.itemKey)||!fingerprint(entry.fingerprint))throw Error("Invalid acknowledgement");safe.acknowledgements.push({itemKey:entry.itemKey,fingerprint:entry.fingerprint});}
  return safe;
 }
-export function cleanSnapshot(raw){
+export function cleanSnapshot(raw,{lenient=false}={}){
  if(!isObj(raw)||!isObj(raw.answers))throw Error("Invalid plan");
  const a=raw.answers,o={};
  for(const [k,options] of Object.entries(allowed)){
@@ -86,7 +87,7 @@ export function cleanSnapshot(raw){
   out.softwareEntries[k]={pricing:e.pricing,base:amount(e.base),seatPrice:amount(e.seatPrice),seats:seatCount(e.seats),nextSeats:seatCount(e.nextSeats),cadence:e.cadence,due:date(e.due),status:e.status,features:[...new Set(e.features)]};
  }
  const x=w.softwareComparison;if(isObj(x))out.softwareComparison={current:amount(x.current),alternative:amount(x.alternative),verified:x.verified===true};
- if(w.engine!==undefined)out.engine=engineProgress(w.engine);
+ if(w.engine!==undefined)out.engine=engineProgress(w.engine,lenient);
  const firstName=typeof raw.firstName==='string'?raw.firstName.trim().replace(/[\u0000-\u001f\u007f]/g,'').slice(0,60):'';
  return {answers:o,work:out,...(firstName?{firstName}:{})};
 }
@@ -117,9 +118,11 @@ export function mailCopy(link,profile={},canonicalPlan=null){
  const html='<div style="background:#faf7f2;padding:24px;font-family:Arial,sans-serif;color:#35332e"><div style="max-width:540px;margin:auto;background:#fffdf9;padding:30px;border:1px solid #dedbd1;border-radius:14px"><p style="color:#506449;font-size:12px;letter-spacing:2px">MEDSPA MILESTONE</p><h1 style="font:32px Georgia,serif;line-height:1.2">Your next chapter has a starting point.</h1><p style="line-height:1.6">'+escape(attachment)+'</p><p style="background:#e8eee4;padding:16px;line-height:1.6"><strong>Your planned services</strong><br>'+escape(services)+'</p><h2 style="font:23px Georgia,serif">'+escape(priority?.title||'One useful next step')+'</h2><p style="line-height:1.6">'+escape(quick)+'</p>'+(why?'<p style="line-height:1.6"><strong>Why this comes first:</strong> '+escape(why)+'</p>':'')+'<p><a style="display:inline-block;background:#64795d;color:white;padding:15px 22px;border-radius:8px;text-decoration:none" href="'+escape(safeLink.href)+'">Open my practice plan</a></p><p style="font-size:12px;line-height:1.6">This private, one-time link is valid for 30 minutes. Keep this email private. The return address in your PDF contains no sign-in key.</p><p style="font:18px Georgia,serif;color:#506449">Your dream. Your practice. One milestone at a time.</p><p style="font-size:11px">If you did not request this email, ignore it.</p></div></div>';
  return {subject:"Your Medspa Milestone launch companion is ready",text,html};
 }
-export function createPlanReport(raw,{asOf,origin}={}){
- const snapshot=cleanSnapshot(raw),returnUrl=globalThis.MMReport.stableReturnUrl(origin);
+export function createPlanReport(raw,{asOf,origin,unverified=false}={}){
+ const snapshot=cleanSnapshot(raw,{lenient:true}),returnUrl=globalThis.MMReport.stableReturnUrl(origin);
  if(!returnUrl)throw Error("A stable HTTPS return address is required.");
+ // Before the address is verified, the report carries no visitor-typed text (name or custom cost labels).
+ if(unverified){delete snapshot.firstName;for(const line of snapshot.work?.engine?.costLines||[])delete line.label;}
  const plan=globalThis.MMEngineAdapter.buildSnapshot(snapshot,{asOf});
  const pdf=globalThis.MMPdf.buildPlan(plan,{firstName:snapshot.firstName||"",returnUrl});
  return {plan,pdf,snapshot,returnUrl,filename:"medspa-milestone-launch-plan.pdf"};
@@ -129,8 +132,8 @@ export function reportEmailPayload({from,to,link,report}){
  return {from,to:[to],...mailCopy(link,report.snapshot.answers,report.plan),attachments:[{filename:report.filename,content:btoa(report.pdf)}]};
 }
 async function issue(env,id,email,targetView="results"){
- const saved=await query(env,'SELECT snapshot FROM practice_plans WHERE id=?',id).first();if(!saved)throw Error('Plan not found');
- const report=createPlanReport(JSON.parse(saved.snapshot),{asOf:new Date().toISOString().slice(0,10),origin:env.PLAN_ORIGIN});
+ const saved=await query(env,'SELECT snapshot,verified_at FROM practice_plans WHERE id=?',id).first();if(!saved)throw Error('Plan not found');
+ const report=createPlanReport(JSON.parse(saved.snapshot),{asOf:new Date().toISOString().slice(0,10),origin:env.PLAN_ORIGIN,unverified:!saved.verified_at});
  const token=rand(),digest=await hash(token),link=env.PLAN_ORIGIN+"/assessment.html#access="+token;
  const payload=reportEmailPayload({from:env.PLAN_FROM_EMAIL,to:email,link,report});
  await query(env,"INSERT INTO plan_links(token_hash,plan_id,expires_at,target_view) VALUES(?,?,?,?)",digest,id,Date.now()+30*60000,targetView==="guide"?"guide":"results").run();
@@ -139,7 +142,7 @@ async function issue(env,id,email,targetView="results"){
   if(!response.ok)throw Error("Email unavailable");
  }catch(error){await query(env,"DELETE FROM plan_links WHERE token_hash=?",digest).run();throw error;}
 }
-export default {async fetch(req,env){
+export default {async fetch(req,env,ctx){
  const url=new URL(req.url),path=url.pathname;
  if(!path.startsWith("/api/plan/")){const asset=await env.ASSETS.fetch(req);if(path==="/assessment.html"||path==="/assessment"){const headers=new Headers(asset.headers);headers.set("Referrer-Policy","no-referrer");headers.set("Cache-Control","no-store");headers.set("X-Content-Type-Options","nosniff");headers.set("X-Frame-Options","SAMEORIGIN");headers.set("Content-Security-Policy","frame-ancestors 'self'");return new Response(asset.body,{status:asset.status,headers});}return asset;}
  if(path==="/api/plan/status"&&req.method==="GET")return json({available:ready(env,url),siteKey:ready(env,url)?env.TURNSTILE_SITE_KEY:null});
@@ -150,6 +153,7 @@ export default {async fetch(req,env){
  try{
  if(path==="/api/plan/report"&&req.method==="GET"){
   const p=await session(req,env);if(!p)return json({error:"Open a verified email link first."},401);
+  if(!await rate(env,"report:"+p.id,20))return json({error:"Too many report downloads. Try again later."},429);
   const report=createPlanReport(JSON.parse(p.snapshot),{asOf:new Date().toISOString().slice(0,10),origin:env.PLAN_ORIGIN});
   return new Response(report.pdf,{headers:{"Content-Type":"application/pdf","Content-Disposition":'attachment; filename="'+report.filename+'"',"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","X-Plan-Revision":String(p.revision)}});
  }
@@ -160,12 +164,16 @@ export default {async fetch(req,env){
  if(!await rate(env,"ip:"+(req.headers.get("CF-Connecting-IP")||"unknown"),10)||!await rate(env,"email:"+email,4))return json({error:"Too many attempts. Try again later."},429);
  if(!await challenge(req,env,b.challenge))return json({error:"Please complete the verification and try again."},400);
  if(path.endsWith("/request")){const snapshot=JSON.stringify(cleanSnapshot(b.snapshot)),id=crypto.randomUUID(),now=Date.now();await query(env,"INSERT INTO practice_plans(id,email,snapshot,created_at,updated_at) VALUES(?,?,?,?,?)",id,email,snapshot,now,now).run();try{await issue(env,id,email,"guide");}catch(e){await query(env,"DELETE FROM practice_plans WHERE id=? AND verified_at IS NULL",id).run();throw e;}}
- else{const p=await query(env,"SELECT id FROM practice_plans WHERE email=? AND verified_at IS NOT NULL ORDER BY updated_at DESC LIMIT 1",email).first();if(p)await issue(env,p.id,email);}
+ else{
+  // Answer reopen requests the same way whether or not an account exists; the email is prepared in the background.
+  const p=await query(env,"SELECT id FROM practice_plans WHERE email=? AND verified_at IS NOT NULL ORDER BY updated_at DESC LIMIT 1",email).first();
+  if(p){const work=issue(env,p.id,email).catch(()=>{});if(ctx?.waitUntil)ctx.waitUntil(work);else await work;}
+ }
  return json({message:"If the address can receive this request, check your email for a one-time link."},202);
  }
  if(path==="/api/plan/claim"&&req.method==="POST"){const b=await body(req),t=b.token;if(typeof t!=="string"||!/^[a-f0-9]{64}$/.test(t))return json({error:"Invalid or expired link."},400);const now=Date.now(),p=await query(env,"UPDATE plan_links SET used_at=? WHERE token_hash=? AND used_at IS NULL AND expires_at>? RETURNING plan_id,target_view",now,await hash(t),now).first();if(!p)return json({error:"Invalid or expired link."},400);const token=rand();await env.DB.batch([query(env,"UPDATE practice_plans SET verified_at=COALESCE(verified_at,?) WHERE id=?",now,p.plan_id),query(env,"INSERT INTO plan_sessions(token_hash,plan_id,expires_at) VALUES(?,?,?)",await hash(token),p.plan_id,now+30*DAY)]);return json({ok:true,targetView:["results","costs","digital","journey","purchases","guide"].includes(p.target_view)?p.target_view:"results"},200,{"Set-Cookie":cookie(token,30*86400)});}
  if(path==="/api/plan/current"&&(req.method==="GET"||req.method==="PUT")){const p=await session(req,env);if(!p)return json({error:"Open a verified email link first."},401);const mode=await access(env,p.id);if(req.method==="GET")return json({snapshot:JSON.parse(p.snapshot),planId:p.id,revision:p.revision,access:mode,testCheckout:mode==="free-saved"&&!!checkoutConfig(env),followUp:await preference(env,p.id)});if(mode==="free-saved")return json({error:"Your free plan remains available. Online execution saves require an active workspace entitlement."},402);const b=await body(req),snapshot=JSON.stringify(cleanSnapshot(b.snapshot));if(b.planId!==p.id||!Number.isInteger(b.revision)||b.revision!==p.revision)return json({error:"A newer version exists. Reopen it before saving."},409);const result=await query(env,"UPDATE practice_plans SET snapshot=?, revision=revision+1, updated_at=? WHERE id=? AND revision=? RETURNING revision",snapshot,Date.now(),p.id,b.revision).first();if(!result)return json({error:"A newer version exists. Reopen it before saving."},409);return json({planId:p.id,revision:result.revision,access:mode});}
  if(path==="/api/plan/logout"&&req.method==="POST"){const t=sessionToken(req);if(t&&/^[a-f0-9]{64}$/.test(t))await query(env,"DELETE FROM plan_sessions WHERE token_hash=?",await hash(t)).run();return json({ok:true},200,{"Set-Cookie":cookie("",0)});}
  return json({error:"Not found."},404);
- }catch(e){return json({error:"The saved-plan request could not be completed. Your local plan is unchanged."},400);}
+ }catch(e){console.error("plan-api",path,e?.name||"Error");return json({error:"The saved-plan request could not be completed. Your local plan is unchanged."},400);}
 },async scheduled(event,env,ctx){await runFollowUps(env,event.scheduledTime||Date.now());}};

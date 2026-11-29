@@ -155,7 +155,7 @@ function database(){
   async first(){
    if(sql.includes('INSERT INTO plan_rate_limits'))return {count:1};
    if(sql.startsWith('SELECT p.id,p.snapshot,p.revision')){const s=sessions.get(args[0]);const p=s&&plans.get(s.planId);return p&&s.expiresAt>args[1]&&p.verified_at?{id:p.id,snapshot:p.snapshot,revision:p.revision}:null;}
-   if(sql==='SELECT snapshot FROM practice_plans WHERE id=?')return plans.get(args[0])||null;
+   if(sql==='SELECT snapshot,verified_at FROM practice_plans WHERE id=?')return plans.get(args[0])||null;
    if(sql.startsWith('SELECT id FROM practice_plans WHERE email=')){const p=[...plans.values()].find(p=>p.email===args[0]&&p.verified_at);return p?{id:p.id}:null;}
    if(sql.startsWith('UPDATE practice_plans SET snapshot=')){const p=plans.get(args[2]);if(!p||p.revision!==args[3])return null;p.snapshot=args[0];p.revision++;return {revision:p.revision};}
    throw Error('Unexpected SQL first: '+sql);
@@ -205,5 +205,27 @@ test('requested email flow sends only a generated attachment through mocked prov
   assert.equal((await worker.fetch(request(),environment(failed))).status,400);assert.equal(failed.links.size,0);assert.equal(failed.plans.size,0);
   const network=database();globalThis.fetch=async url=>{if(url.includes('turnstile'))return Response.json({success:true,hostname:new URL(ORIGIN).hostname,action:'save_plan'});throw Error('mock network failure');};
   assert.equal((await worker.fetch(request(),environment(network))).status,400);assert.equal(network.links.size,0);assert.equal(network.plans.size,0);
+ }finally{globalThis.fetch=prior;}
+});
+
+test('review fixes: unverified reports carry no visitor text, reopen never reveals accounts, stale confirmations do not lock plans',async()=>{
+ const prior=globalThis.fetch;const sent=[];
+ try{
+  const turnstile=url=>url.includes('turnstile')?Response.json({success:true,hostname:new URL(ORIGIN).hostname,action:'save_plan'}):null;
+  globalThis.fetch=async (url,options)=>turnstile(url)||(sent.push(JSON.parse(options.body)),Response.json({id:'mock'}));
+  const db=database(),env=environment(db),raw=fixture('Mallory call 555-0100');
+  const res=await worker.fetch(new Request(ORIGIN+'/api/plan/request',{method:'POST',headers:{Origin:ORIGIN,'Content-Type':'application/json'},body:JSON.stringify({email:'x@example.com',challenge:'c',snapshot:raw})}),env);
+  assert.equal(res.status,202);
+  const attached=Buffer.from(sent[0].attachments[0].content,'base64').toString('ascii');
+  assert.ok(!pdfText(attached).includes('Mallory'),'an unverified request must not put visitor text in the branded PDF');
+  const reopen=email=>worker.fetch(new Request(ORIGIN+'/api/plan/reopen',{method:'POST',headers:{Origin:ORIGIN,'Content-Type':'application/json'},body:JSON.stringify({email,challenge:'c'})}),env);
+  addSession(db,'known','c'.repeat(64),fixture('Emma'));
+  globalThis.fetch=async url=>turnstile(url)||new Response('down',{status:503});
+  assert.equal((await reopen('nobody@example.com')).status,202);
+  assert.equal((await reopen('known@example.com')).status,202,'a failing send for a known account must look the same as an unknown address');
+  const stale=fixture('Emma');stale.work.engine={v:1,items:{},confirmations:{'q:professional-scope':{outcome:'confirmed',askedWho:'A contact removed in a later release',date:'2026-11-01'}},costLines:[],acknowledgements:[]};
+  assert.throws(()=>cleanSnapshot(stale),'new input is still validated strictly');
+  const report=createPlanReport(stale,{asOf:'2026-11-29',origin:ORIGIN});
+  assert.equal(report.snapshot.work.engine.confirmations['q:professional-scope'].outcome,'not_yet','an unverifiable confirmation is reopened, not trusted');
  }finally{globalThis.fetch=prior;}
 });
