@@ -119,7 +119,7 @@
 .welcome-save p { font-size: .875rem; margin: 0 0 10px; }
 .welcome-save .btn { min-height: 46px; border-radius: 10px; }
 .welcome-utilities { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 18px; row-gap: 0; }
-.welcome-utilities .linkbtn { min-height: 44px; font-size: .875rem; font-weight: 500; color: #3d6550; }
+.welcome-utilities .linkbtn { min-height: 44px; font-size: .875rem; font-weight: 500; color: #506449; }
 .welcome-storage { font-size: .8125rem; line-height: 1.55; margin-top: 12px; color: #657168; }
 .sample-options { display: grid; justify-items: stretch; gap: 2px; }
 .sample-options .btn { min-height: 48px; font-size: .9375rem; }
@@ -256,7 +256,7 @@
 #app .lean-assessment .assessment-privacy { font-size:12px; margin:8px 0 0; }
 #app .lean-assessment .assessment-skip { border:0; padding:0; margin:3px 0 0; }
 #app .lean-assessment .assessment-skip .linkbtn { font-size:13px; min-height:44px; }
-#app .summary-frame .lean-save { display:grid; gap:8px; padding:14px; margin:12px 0 0; text-align:left; background:#fffdf9; border:1px solid #dedbd1; border-radius:11px; }
+#app .summary-frame .lean-save { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; padding:14px; margin:12px 0 0; text-align:left; background:#fffdf9; border:1px solid #dedbd1; border-radius:11px; }
 #app .lean-save h2 { font-size:17px; margin:0 0 4px; }
 #app .lean-save p { font-size:13px; line-height:1.5; }
 #app .lean-save .btn { width:100%; }

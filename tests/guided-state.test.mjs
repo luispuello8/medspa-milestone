@@ -76,7 +76,7 @@ function app(initial, options = {}) {
     MMPlanAccess: { sync() {}, canRequest: () => false }
   };
   const context = vm.createContext({
-    window, document, FormData: FormDataAdapter,
+    window, document, FormData: FormDataAdapter, setTimeout, clearTimeout,
     localStorage: {
       getItem: key => storage.get(key) ?? null,
       setItem(key, value) {

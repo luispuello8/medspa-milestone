@@ -81,7 +81,7 @@
     clearChallenge();
     shell('<details><summary>Save or reopen your plan</summary><p>Get a private email link to return to your practice plan.</p><p class="muted">Your assessment, supported task progress, purchase amounts and cost records can be saved online. Notes, custom tasks and supplier or provider names stay in this browser. Saving does not subscribe you to marketing emails.</p><form><label class="field">First name (optional)<input name="firstName" type="text" maxlength="60" autocomplete="given-name"></label><label class="field">Email address<input type="email" name="email" required maxlength="254" autocomplete="email"></label><div data-challenge></div><div class="actions"><button type="submit" name="mode" value="request" class="btn">Send my plan link &amp; open plan</button><button type="submit" name="mode" value="reopen" class="btn secondary">Reopen saved plan</button></div></form></details>');
     const details = box.querySelector("details");
-    box.querySelector("[name=firstName]").value=bridge.firstName();
+    const nameInput=box.querySelector("[name=firstName]");if(nameInput)nameInput.value=bridge.firstName?.()||"";
     details.addEventListener("toggle", () => { if (details.open && !box.classList.contains("inline-plan-access")) loadChallenge(); });
     box.querySelector("form").addEventListener("focusin", loadChallenge);
     box.querySelector("form").addEventListener("submit", async event => {
@@ -90,7 +90,7 @@
       const mode = event.submitter?.value || "request";
       const fields = new FormData(event.currentTarget);
       const email = fields.get("email");
-      if(mode==="request")bridge.setFirstName(fields.get("firstName"));
+      if(mode==="request")bridge.setFirstName?.(fields.get("firstName"));
       const snapshot = mode === "request" ? bridge.snapshot() : undefined;
       if (mode === "request" && !snapshot) { message("Finish your assessment to save your personal plan."); return; }
       if (!challenge) { loadChallenge(); message("Complete the verification first."); return; }
