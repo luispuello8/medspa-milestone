@@ -36,4 +36,39 @@
  }
  buttons.forEach(button=>button.addEventListener('click',()=>{const p=button.dataset.priority;if(Object.prototype.hasOwnProperty.call(mappings,p))select(p);}));
  snapshot('');
+
+ // Gentle guidance: after 3 seconds in view with no interaction, a golden hand demonstrates a tap once.
+ // Purely visual (nothing is selected), skipped for reduced motion and once the visitor has engaged.
+ const wrap=document.querySelector('#how .emotion-questions');
+ const hint=document.querySelector('#how .bridge-question-hint');
+ const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let engaged=false,shown=false,timer=null;
+ buttons.forEach(b=>['pointerenter','focus','click'].forEach(t=>b.addEventListener(t,()=>{engaged=true;clearTimeout(timer);})));
+ function demo(){
+  if(engaged||shown||!wrap||!hint||!buttons[0]||!wrap.animate)return;
+  shown=true;
+  const target=buttons[0],icon=hint.querySelector('svg');
+  hint.classList.add('is-hinting');
+  const box=wrap.getBoundingClientRect(),from=(icon||hint).getBoundingClientRect(),to=target.getBoundingClientRect();
+  const hand=document.createElement('div');hand.className='bridge-ghost-hand';hand.setAttribute('aria-hidden','true');
+  hand.innerHTML=icon?icon.outerHTML:'';wrap.appendChild(hand);
+  const x0=from.left-box.left,y0=from.top-box.top,x1=to.left-box.left+to.width*.72,y1=to.top-box.top+to.height*.42;
+  const move=hand.animate([{transform:'translate('+x0+'px,'+y0+'px) scale(.9)',opacity:0},{transform:'translate('+x0+'px,'+y0+'px) scale(1)',opacity:1,offset:.18},{transform:'translate('+x1+'px,'+y1+'px) scale(1)',opacity:1}],{duration:1400,delay:500,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'});
+  move.onfinish=()=>{
+   const press=hand.animate([{transform:'translate('+x1+'px,'+y1+'px) scale(1)'},{transform:'translate('+x1+'px,'+y1+'px) scale(.82)'},{transform:'translate('+x1+'px,'+y1+'px) scale(1)'}],{duration:420,easing:'ease-in-out',fill:'forwards'});
+   target.classList.add('is-demo-press');
+   press.onfinish=()=>{
+    setTimeout(()=>target.classList.remove('is-demo-press'),650);
+    hand.animate([{opacity:1},{opacity:0}],{duration:450,delay:350,fill:'forwards'}).onfinish=()=>{hand.remove();hint.classList.remove('is-hinting');};
+   };
+  };
+ }
+ if(!reduce&&wrap&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(entries=>{
+   const visible=entries.some(e=>e.isIntersecting);
+   clearTimeout(timer);
+   if(visible&&!engaged&&!shown)timer=setTimeout(()=>{io.disconnect();demo();},3000);
+  },{threshold:.6});
+  io.observe(document.querySelector('#how .bridge-prompts')||wrap);
+ }
 })();

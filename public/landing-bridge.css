@@ -58,3 +58,12 @@ body .btn[data-bridge-cta]:hover { background:var(--mm-sage-dark); border-color:
 @media(max-width:740px){ #how .emotion-questions { border-color:#62665a; } #details .journey-overview { min-height:0; } #start .closing-banner { grid-template-columns:1fr; } #start .closing-copy .btn { width:100%; } }
 @media(max-width:620px){ #details .milestone-path { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } #details .milestone-path li { flex-direction:column; align-items:flex-start; gap:7px; padding:12px; } #details .milestone-path h3 { font-size:14px; } #details .milestone-path p { font-size:12px; } #details .milestone-icon { width:34px;height:34px; } #details .milestone-icon svg { width:19px;height:19px; } #details .opening-day-action .btn,#technology .clarity-action .btn { width:100%; } }
 @media(max-width:360px){ #details .milestone-path { grid-template-columns:1fr; } #details .milestone-path li { flex-direction:row; align-items:center; } }
+
+/* Guided tap demonstration (visual only). */
+#how .emotion-questions { position:relative; }
+.bridge-ghost-hand { position:absolute; left:0; top:0; width:30px; height:30px; pointer-events:none; z-index:3; color:#f3d48c; opacity:0; filter:drop-shadow(0 0 4px #f3d48c) drop-shadow(0 0 10px #e0b15c99); }
+.bridge-ghost-hand svg { width:30px; height:30px; stroke-width:1.8; }
+#how .bridge-question-hint.is-hinting svg { animation:bridge-hand-glow 1.1s ease-in-out 2; }
+@keyframes bridge-hand-glow { 0%,100% { filter:none; color:#dfc397; } 50% { filter:drop-shadow(0 0 5px #f3d48c) drop-shadow(0 0 10px #e0b15c); color:#ffe6a6; } }
+.bridge-prompt.is-demo-press { background:#454b3d; border-color:#dfc397; box-shadow:0 0 0 3px #dfc39733, 0 0 18px #dfc39740; transition:background .2s, border-color .2s, box-shadow .2s; }
+@media(prefers-reduced-motion:reduce){ .bridge-ghost-hand { display:none; } #how .bridge-question-hint.is-hinting svg { animation:none; } }
