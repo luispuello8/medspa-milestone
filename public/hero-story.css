@@ -91,3 +91,11 @@
 .mm-hero-story .mm-paper-topic { font-size:15px; fill:#746f63; }
 .mm-hero-story .mm-paper-grid { font-size:15px; fill:#5b6657; }
 .mm-hero-story .mm-paper-notes .mm-document-notes { font-size:18px; }
+
+/* Familiar app colors, confined to the illustrative document icons. */
+.mm-hero-story .mm-paper-word .mm-paper-icon-bg { fill:#2b579a; }
+.mm-hero-story .mm-paper-word .mm-paper-icon { stroke:#fff; }
+.mm-hero-story .mm-paper-excel .mm-paper-icon-bg { fill:#217346; }
+.mm-hero-story .mm-paper-excel .mm-paper-icon { stroke:#fff; }
+.mm-hero-story .mm-paper-notes .mm-paper-icon-bg { fill:#e9c45e; }
+.mm-hero-story .mm-paper-notes .mm-paper-icon { stroke:#69521e; }
