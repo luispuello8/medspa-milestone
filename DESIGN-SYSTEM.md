@@ -1,0 +1,52 @@
+# Medspa Milestone — design standard
+
+**Founder-approved November 28, 2026. Applies across the entire product.** This supersedes earlier conflicting palette, arrow, badge and assessment-transition instructions. It is a design requirement, not proof of deployment or completed implementation.
+
+## Brand principle
+
+Sage represents action. Champagne gold represents progress. Ivory and warm white create calm. The experience should feel like an attentive, premium consultation, not a dense administrative dashboard. Make useful next actions obvious and recognize what the owner has already accomplished.
+
+## Shared tokens
+
+Use `public/brand-cohesive.css` as the common web token source; load it after legacy styles. Reuse tokens and common components rather than inventing colors per screen. PDF and email renderers should use equivalent values suitable for print and email clients.
+
+| Role | Value |
+|---|---|
+| Primary action | #64795D |
+| Hover/active | #506449 |
+| Selected/positive surface | #E8EEE4 |
+| Page background | #FAF7F2 |
+| Card surface | #FFFDF9 |
+| Main text | #35332E |
+| Champagne progress/accent | #C9A05F |
+| Subtle border | #DEDBD1 |
+| Supporting blush | #F6EEEB |
+
+White text on primary sage has calculated contrast 4.74:1. Use dark sage for links and other small text on light backgrounds. Gold is decorative or progress-related, not low-contrast body text. Keep warnings/errors distinguishable by text/icons and meaningful semantic colors. Do not use brown primary CTAs anywhere. Avoid making every action primary: secondary actions use a sage outline or quiet text treatment.
+
+## Components and layout
+
+- Use consistent rounded (approximately 10px) controls, legible labels, at least 44px touch areas, and 16px form input text. Prefer thin borders and very subtle shadows.
+- Keep Bodoni Moda wordmark, Playfair Display editorial headings, and Inter working text and controls. Maintain a clear type hierarchy, with concise headings and readable body text.
+- One prominent next action per view. Secondary navigation, skip, back, download, and optional help remain available without competing with it.
+- Selected answers use a soft sage surface, sage border and a recognizable radio/check state. Keep keyboard focus visible; do not conflate focus, selection, disabled and error states.
+- Use consistent line icons and natural spacing. Do not stack redundant introductory cards or duplicate plans. Mobile first; use normal page scroll for results and workspace.
+- Use brief transitions around 180–300ms where practical. Do not animate every element or delay input. The staircase may have a longer, restrained completion glow. Respect reduced motion, static fallbacks, keyboard navigation and readable contrast.
+
+## Landing hero
+
+Preserve approved left-hand headline, supporting copy, CTA wording and layout; primary CTA color changes to sage. Keep Emma's fictional text-message story, tilted phone and tablet. Bring faded recognizable Word checklist, Excel budget grid and Apple Notes supplier list together behind the devices, near the phone/left side of the tablet. Use recognizable interface cues, not a claim of integration or partnership; no fabricated costs. Tablet is the clearest destination. Remove the large arrowhead, floating “Your clear plan” badge and glowing tablet border. A brief fine gold light travels from her last message to the golden staircase itself; the stairs and star illuminate, then settle. No permanent connector competing with the product. Preserve complete static content, optional replay and reduced-motion behavior. Do not redesign the left-hand story.
+
+## Assessment, results and product
+
+One question at a time; one biggest priority, multiple applicable services and resources, optional uncertainty, no mandatory financial questions in onboarding. The staircase visibly acknowledges completed steps. The assessment modal is only for questions; completion transitions directly to the full-page personalized result, not a second reveal confirmation or a second action plan. Preserve existing answers, progress, example separation and storage-failure fallback. Keep one personalized plan as the source for the results, app and report. Show what we understood and one clear starting point, with further guidance available progressively. Costs remain available in the fuller plan with sourced ranges when available and unknowns clearly identified. No clinical data or implied professional approval.
+
+## Email, PDF and future screens
+
+Carry the same ivory, sage, charcoal, gold and restrained blush language into the report, email and optional setup service pages. Email and PDF are readable, accessible, dated snapshots of the same plan; the app is its interactive execution. Do not imply email PDF delivery or paid services are operational until implemented and tested. Preserve actual links and clear scope.
+
+## Release gate
+
+Before publication, reconcile PR #13 (completion and native state selection) and PR #14 (hero, shared palette, full-page handoff). Do not combine redundant confirmation or action-plan screens. Verify desktop and phone widths (320/390px plus tablet and desktop), all primary/secondary/disabled/focus/selection states, animated and reduced-motion versions, no-JS hero, back/skip/return, persistence and unavailable-storage fallback, existing costs/tasks, and deployed asset versions. Run regression tests; check actual rendered screens rather than relying on source assertions. Keep public deployment separate from branch completion; report staging URL and exact commit. Do not change live payment settings, pricing or the business model.
+
+This is the durable design standard for new work. Existing surfaces, PDF and email still need an audit and implementation review; the current PR is not a certification that every screen conforms.
