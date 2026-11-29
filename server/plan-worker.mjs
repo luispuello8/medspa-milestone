@@ -1,5 +1,6 @@
 import {preference,setPreference,unsubscribe,runFollowUps} from "./test-followups.mjs";
 import {checkoutConfig,startTestCheckout,handleTestWebhook} from "./test-checkout.mjs";
+import {renderPlanEmail} from "./plan-email.mjs";
 import "../public/launch-model.js";
 import "../public/launch-personalization.js";
 import "../public/launch-knowledge.js";
@@ -105,17 +106,12 @@ async function session(req,env){const token=sessionToken(req);if(!token||!/^[a-f
 export function accessFor(gate,record,now=Date.now()){if(gate!=='test')return 'free-preview';return record&&record.source==='staging-test'&&record.revoked_at==null&&Number.isFinite(record.active_until)&&record.active_until>now?'paid-test':'free-saved';}
 async function access(env,id){if(env.PLAN_EXECUTION_GATE!=='test')return 'free-preview';return accessFor('test',await query(env,'SELECT source,active_until,revoked_at FROM plan_entitlements WHERE plan_id=?',id).first());}
 const emailLabels={skin:"Facials and skincare",micro:"Microneedling",inject:"Injectables",devices:"Laser or energy-based treatments",body:"Body treatments",unsure:"Services still being decided"};
-export function mailCopy(link,profile={},canonicalPlan=null){
+export function mailCopy(link,profile={},canonicalPlan=null,options={}){
  const services=(Array.isArray(profile.services)?profile.services:[]).filter(x=>Object.hasOwn(emailLabels,x)).map(x=>emailLabels[x]).join(", ")||"Your selected services";
  const priority=canonicalPlan?.items.find(i=>i.key===canonicalPlan.firstPriority?.itemKey);
  const quick=canonicalPlan?(priority?.action||"Open your workspace and review your starting point."):(profile.stage==="operating"?"Review recurring bills and upcoming renewals before adding new commitments.":profile.location==="secured"?"Review the requirements of your space and record existing equipment before ordering more.":profile.blocker==="digital"?"Check the capabilities already included in your existing tools before starting another subscription.":profile.blocker==="room"?"Confirm your intended services, room requirements and written quotes before buying equipment.":"Separate opening expenses, ongoing overhead and bills whose amounts are still unknown.");
  const why=canonicalPlan?.firstPriority?.why||"";
- const safeLink=new URL(link);if(safeLink.protocol!=="https:"||safeLink.username||safeLink.password)throw Error("Invalid email link");
- const escape=x=>String(x).replace(/[&<>"']/g,y=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[y]));
- const attachment=canonicalPlan?"Your branded launch report is attached. It is a dated companion to the same interactive plan, with your first priority, roadmap and questions to confirm.":"We organized a starting plan around your answers.";
- const text="Your Medspa Milestone launch companion is ready.\n\n"+attachment+"\n\nYour planned services: "+services+"\n\nOne useful next step: "+quick+(why?"\n\nWhy this comes first: "+why:"")+"\n\nOpen this one-time private link within 30 minutes: "+safeLink.href+"\nKeep this email private. The return address in your PDF contains no sign-in key.\nIf you did not request this email, ignore it.";
- const html='<div style="background:#faf7f2;padding:24px;font-family:Arial,sans-serif;color:#35332e"><div style="max-width:540px;margin:auto;background:#fffdf9;padding:30px;border:1px solid #dedbd1;border-radius:14px"><p style="color:#506449;font-size:12px;letter-spacing:2px">MEDSPA MILESTONE</p><h1 style="font:32px Georgia,serif;line-height:1.2">Your next chapter has a starting point.</h1><p style="line-height:1.6">'+escape(attachment)+'</p><p style="background:#e8eee4;padding:16px;line-height:1.6"><strong>Your planned services</strong><br>'+escape(services)+'</p><h2 style="font:23px Georgia,serif">'+escape(priority?.title||'One useful next step')+'</h2><p style="line-height:1.6">'+escape(quick)+'</p>'+(why?'<p style="line-height:1.6"><strong>Why this comes first:</strong> '+escape(why)+'</p>':'')+'<p><a style="display:inline-block;background:#64795d;color:white;padding:15px 22px;border-radius:8px;text-decoration:none" href="'+escape(safeLink.href)+'">Open my practice plan</a></p><p style="font-size:12px;line-height:1.6">This private, one-time link is valid for 30 minutes. Keep this email private. The return address in your PDF contains no sign-in key.</p><p style="font:18px Georgia,serif;color:#506449">Your dream. Your practice. One milestone at a time.</p><p style="font-size:11px">If you did not request this email, ignore it.</p></div></div>';
- return {subject:"Your Medspa Milestone launch companion is ready",text,html};
+ return renderPlanEmail({link,firstName:options.firstName,services,title:priority?.title||'One useful next step',action:quick,why,hasReport:!!canonicalPlan,asOf:canonicalPlan?.asOf,preview:options.preview===true});
 }
 export function createPlanReport(raw,{asOf,origin}={}){
  const snapshot=cleanSnapshot(raw),returnUrl=globalThis.MMReport.stableReturnUrl(origin);
@@ -126,7 +122,7 @@ export function createPlanReport(raw,{asOf,origin}={}){
 }
 export function reportEmailPayload({from,to,link,report}){
  if(!report?.pdf?.startsWith("%PDF-")||!report.plan)throw Error("A generated plan report is required.");
- return {from,to:[to],...mailCopy(link,report.snapshot.answers,report.plan),attachments:[{filename:report.filename,content:btoa(report.pdf)}]};
+ return {from,to:[to],...mailCopy(link,report.snapshot.answers,report.plan,{firstName:report.snapshot.firstName}),attachments:[{filename:report.filename,content:btoa(report.pdf)}]};
 }
 async function issue(env,id,email,targetView="results"){
  const saved=await query(env,'SELECT snapshot FROM practice_plans WHERE id=?',id).first();if(!saved)throw Error('Plan not found');

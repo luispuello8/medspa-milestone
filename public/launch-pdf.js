@@ -1,6 +1,7 @@
-/* Deterministic local PDF writer. Built-in fonts; no network, model or browser APIs. */
+/* Deterministic local PDF writer. Embedded fonts; no network, model or browser APIs. */
 (function(root){
 'use strict';
+var RENDERER_VERSION='1.1';
 var C={ink:'0.208 0.200 0.180',sage:'0.392 0.475 0.365',muted:'0.370 0.392 0.351',line:'0.871 0.859 0.820',ivory:'0.980 0.969 0.949',pale:'0.910 0.933 0.894',blush:'0.965 0.933 0.922',gold:'0.788 0.627 0.373',white:'1 1 1'};
 /* ASCII subsets of DejaVu fonts, renamed MMCompanion.
 Copyright: Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved.
@@ -86,15 +87,24 @@ function qrMatrix(input){
 }
 
 function make(report){
- var pages=[],page,y,section;
+ var pages=[],page,y,section,roadmapIndex=0,roadmapCount=0;
  function txt(s,x,yy,size,font,color){page.stream+=textCommand(s,x,yy,size,font||'R',color||C.ink);}
  function rect(x,yy,w,h,color){page.stream+=color+' rg '+f(x)+' '+f(yy)+' '+f(w)+' '+f(h)+' re f\n';}
+  function roundRect(x,yy,w,h,r,color){
+   var k=r*0.55228475,x2=x+w,y2=yy+h;
+   page.stream+=color+' rg '+f(x+r)+' '+f(yy)+' m '+f(x2-r)+' '+f(yy)+' l '+f(x2-r+k)+' '+f(yy)+' '+f(x2)+' '+f(yy+r-k)+' '+f(x2)+' '+f(yy+r)+' c '+f(x2)+' '+f(y2-r)+' l '+f(x2)+' '+f(y2-r+k)+' '+f(x2-r+k)+' '+f(y2)+' '+f(x2-r)+' '+f(y2)+' c '+f(x+r)+' '+f(y2)+' l '+f(x+r-k)+' '+f(y2)+' '+f(x)+' '+f(y2-r+k)+' '+f(x)+' '+f(y2-r)+' c '+f(x)+' '+f(yy+r)+' l '+f(x)+' '+f(yy+r-k)+' '+f(x+r-k)+' '+f(yy)+' '+f(x+r)+' '+f(yy)+' c f\n';
+  }
+  function circle(x,yy,r,fill,stroke){
+   var k=r*0.55228475;page.stream+=(fill||C.white)+' rg '+(stroke||C.line)+' RG 1 w '+f(x+r)+' '+f(yy)+' m '+f(x+r)+' '+f(yy+k)+' '+f(x+k)+' '+f(yy+r)+' '+f(x)+' '+f(yy+r)+' c '+f(x-k)+' '+f(yy+r)+' '+f(x-r)+' '+f(yy+k)+' '+f(x-r)+' '+f(yy)+' c '+f(x-r)+' '+f(yy-k)+' '+f(x-k)+' '+f(yy-r)+' '+f(x)+' '+f(yy-r)+' c '+f(x+k)+' '+f(yy-r)+' '+f(x+r)+' '+f(yy-k)+' '+f(x+r)+' '+f(yy)+' c B\n';
+  }
  function line(x1,y1,x2,y2,color){page.stream+=(color||C.line)+' RG 0.7 w '+f(x1)+' '+f(y1)+' m '+f(x2)+' '+f(y2)+' l S\n';}
  function para(s,x,top,w,size,font,color,leading){var ls=wrap(s,w,size,font||'R');ls.forEach(function(t,i){txt(t,x,top-i*(leading||15),size,font||'R',color||C.ink);});return ls.length*(leading||15);}
  function start(s,continued){
   section=s;page={stream:'',links:[]};pages.push(page);
-  rect(0,735,612,57,C.ivory);page.stream+=C.gold+' RG 1.7 w 48 750 m 57 750 l 57 758 l 66 758 l 66 766 l 75 766 l S\n';
-  txt('MEDSPA MILESTONE',88,753,10,'B',C.sage);txt('A COMPANION TO YOUR LAUNCH',390,753,7.3,'R',C.muted);
+   if(!continued){roadmapIndex=0;roadmapCount=(s.blocks||[]).filter(function(b){return b.type==='item';}).length;}
+   rect(0,735,612,57,C.ivory);page.stream+=C.gold+' RG 1.7 w 48 750 m 57 750 l 57 758 l 66 758 l 66 766 l 75 766 l S\n';
+   page.stream+=C.gold+' rg 79 775 m 80.2 771.2 l 84 770 l 80.2 768.8 l 79 765 l 77.8 768.8 l 74 770 l 77.8 771.2 l h f\n';
+   txt('Medspa Milestone',93,752,15,'T',C.ink);txt('A COMPANION TO YOUR LAUNCH',390,753,7.3,'R',C.muted);
   txt(s.kicker||'YOUR PERSONAL LAUNCH PLAN',48,711,8.2,'B',C.sage);
   var heading=s.title+(continued?' / continued':'');y=683-para(heading,48,683,516,28,'T',C.ink,32);
   if(s.intro&&!continued)y-=para(s.intro,48,y-3,516,10.7,'R',C.muted,15)+6;
@@ -106,7 +116,7 @@ function make(report){
   if(b.type==='facts')return b.rows.reduce(function(n,r){return n+Math.max(30,h(r[1],340,10.5,'R',15)+13);},0)+12;
   if(b.type==='metrics')return 92;
   if(b.type==='costrow')return Math.max(h(b.title,315,10.5,'B',14),h(b.value,182,10.5,'B',14))+h(b.text,516,8.8,'R',12)+12;
-  if(b.type==='item')return h(b.title,516,12,'B',16)+(b.status?15:0)+(b.text?h(b.text,516,10.5,'R',15):0)+(b.meta?h(b.meta,516,8.8,'R',12)+4:0)+17;
+   if(b.type==='item'){var roadmap=/^03\s*\//.test(section.kicker||''),w=roadmap?456:516;return h(roadmap?b.title.replace(/^\d+\s+/, ''):b.title,w,12,'B',16)+(b.status?23:0)+(b.text?h(b.text,w,10.5,'R',15):0)+(b.meta?h(b.meta,w,8.8,'R',12)+4:0)+17;}
   if(b.type==='check')return h(b.title,494,11,'B',15)+(b.text?h(b.text,494,9.5,'R',13):0)+(b.meta?h(b.meta,494,8.5,'R',12)+4:0)+27;
   if(b.type==='link')return h(b.title,516,9.6,'B',13)+h(b.url,516,8.5,'R',11)+(b.text?h(b.text,516,9.5,'R',13):0)+12;
   if(b.type==='return')return Math.max(128,h(b.title,366,17,'T',21)+h(b.url,366,9,'B',12)+h(b.text,366,10,'R',14)+37);
@@ -116,22 +126,31 @@ function make(report){
  function draw(b){
   var h=height(b),top=y;
   if(b.type==='callout'){
-   rect(48,y-h+11,516,h-11,b.tone==='blush'?C.blush:C.pale);rect(48,y-h+11,2,h-11,b.tone==='blush'?C.gold:C.sage);
+    roundRect(48,y-h+17,516,h-17,7,b.tone==='blush'?C.blush:C.pale);rect(48,y-h+25,2,h-33,b.tone==='blush'?C.gold:C.sage);
    var yy=y-23;yy-=para(b.title,65,yy,480,18,'T',C.ink,22)+5;para(b.text,65,yy,480,10.5,'R',C.ink,15);
   }else if(b.type==='facts'){
    b.rows.forEach(function(r){txt(String(r[0]).toUpperCase(),48,y,8.3,'B',C.muted);var rowHeight=Math.max(30,para(r[1],224,y,340,10.5,'R',C.ink,15)+13);line(48,y-rowHeight+12,564,y-rowHeight+12);y-=rowHeight;});
   }else if(b.type==='metrics'){
-   b.values.slice(0,2).forEach(function(v,i){var x=48+i*264;rect(x,y-78,252,78,i?C.ivory:C.pale);txt(v.label,x+14,y-18,9,'B',C.muted);var size=width(v.value,25,'T')>222?19:25;txt(v.value,x+14,y-45,size,'T',C.ink);txt(v.note,x+14,y-64,8.5,'R',C.muted);});
+    b.values.slice(0,2).forEach(function(v,i){var x=48+i*264;roundRect(x,y-78,252,78,7,i?C.ivory:C.pale);txt(v.label,x+14,y-18,9,'B',C.muted);var size=width(v.value,25,'T')>222?19:25;txt(v.value,x+14,y-45,size,'T',C.ink);txt(v.note,x+14,y-64,8.5,'R',C.muted);});
   }else if(b.type==='costrow'){
    var lh=Math.max(para(b.title,48,y,315,10.5,'B',C.ink,14),para(b.value,382,y,182,10.5,'B',C.sage,14));para(b.text,48,y-lh-1,516,8.8,'R',C.muted,12);line(48,y-h+7,564,y-h+7);
   }else if(b.type==='item'){
-   var yy=y;yy-=para(b.title,48,yy,516,12,'B',C.ink,16);if(b.status){txt(b.status,48,yy,8.5,'B',b.status==='In place'?C.sage:C.muted);yy-=15;}if(b.text)yy-=para(b.text,48,yy,516,10.5,'R',C.ink,15);if(b.meta)para(b.meta,48,yy-4,516,8.8,'R',C.muted,12);
+    var roadmap=/^03\s*\//.test(section.kicker||''),left=roadmap?94:48,w=roadmap?456:516,title=b.title,yy=y;
+    if(roadmap){
+     if(roadmapIndex===0)roundRect(80,y-h+17,484,h+4,7,C.pale);
+     if(roadmapIndex<roadmapCount-1)line(61,y-10,61,y-h+16,roadmapIndex===0?C.gold:C.line);
+     circle(61,y+3,11,roadmapIndex===0?C.ivory:C.white,roadmapIndex===0?C.gold:C.line);
+     var number=(title.match(/^(\d+)\s+/)||[])[1]||String(roadmapIndex+1).padStart(2,'0');txt(number,61-width(number,8.3,'B')/2,y,8.3,'B',C.sage);title=title.replace(/^\d+\s+/,'');roadmapIndex++;
+    }
+    yy-=para(title,left,yy,w,12,'B',C.ink,16);
+    if(b.status){var fill=b.status==='Confirm before committing'?C.blush:b.status==='In place'||b.status==='Ready to explore'?C.pale:C.ivory;var labelWidth=width(b.status,8.3,'B')+14;roundRect(left,yy-5,labelWidth,17,4,roadmap&&roadmapIndex===1?C.white:fill);txt(b.status,left+7,yy,8.3,'B',b.status==='In place'?C.sage:C.ink);yy-=23;}
+    if(b.text)yy-=para(b.text,left,yy,w,10.5,'R',C.ink,15);if(b.meta)para(b.meta,left,yy-4,w,8.8,'R',C.muted,12);
   }else if(b.type==='check'){
-   page.stream+=C.sage+' RG 0.8 w 49 '+f(y-1)+' 8 8 re S\n';var yy=y;yy-=para(b.title,70,yy,494,11,'B',C.ink,15);if(b.text)yy-=para(b.text,70,yy,494,9.5,'R',C.ink,13);if(b.meta)yy-=para(b.meta,70,yy-4,494,8.5,'R',C.muted,12)+4;line(70,yy-11,564,yy-11);
+    page.stream+=C.sage+' RG 0.8 w 48 '+f(y-2)+' 10 10 re S\n';var yy=y;yy-=para(b.title,70,yy,494,11,'B',C.ink,15);if(b.text)yy-=para(b.text,70,yy,494,9.5,'R',C.ink,13);if(b.meta)yy-=para(b.meta,70,yy-4,494,8.5,'R',C.muted,12)+4;txt('Notes',70,yy-13,7.5,'R',C.muted);line(104,yy-13,564,yy-13);
   }else if(b.type==='link'){
    var yy=y;yy-=para(b.title,48,yy,516,9.6,'B',C.sage,13);var lh=para(b.url,48,yy,516,8.5,'R',C.sage,11);page.links.push({url:b.url,rect:[48,yy-lh+3,564,yy+10]});yy-=lh;if(b.text)para(b.text,48,yy,516,9.5,'R',C.muted,13);
   }else if(b.type==='return'){
-   rect(48,y-h+12,516,h-12,C.pale);var yy=y-24;yy-=para(b.title,65,yy,366,17,'T',C.ink,21)+5;var lh=para(b.url,65,yy,366,9,'B',C.sage,12);page.links.push({url:b.url,rect:[65,yy-lh+3,431,yy+10]});yy-=lh+9;para(b.text,65,yy,366,10,'R',C.ink,14);
+    roundRect(48,y-h+12,516,h-12,7,C.pale);var yy=y-24;yy-=para(b.title,65,yy,366,17,'T',C.ink,21)+5;var lh=para(b.url,65,yy,366,9,'B',C.sage,12);page.links.push({url:b.url,rect:[65,yy-lh+3,431,yy+10]});yy-=lh+9;para(b.text,65,yy,366,10,'R',C.ink,14);
    var matrix=qrMatrix(b.url);if(matrix){var n=matrix.length,module=96/(n+8),left=452,bottom=y-112;rect(left,bottom,96,96,C.white);matrix.forEach(function(row,ry){row.forEach(function(on,rx){if(on)rect(left+(rx+4)*module,bottom+(n+3-ry)*module,module,module,C.ink);});});}
   }else if(b.type==='closing'){
    line(48,y-3,110,y-3,C.gold);para(b.text,48,y-29,516,19,'I',C.sage,24);
@@ -142,6 +161,7 @@ function make(report){
   var h=height(b);if(y-h<72)start(section,true);
   if(h<=y-72){draw(b);return;}
   /* Exceptional long text stays readable. Continue it instead of clipping or shrinking. */
+   if(b.type==='item'&&/^03\s*\//.test(section.kicker||''))roadmapIndex++;
   var heading=b.title||'Additional detail';var content=[b.text,b.meta,b.url].filter(Boolean).join('\n');
   if(b.type==='facts')content=b.rows.map(function(r){return r[0]+': '+r[1];}).join('\n');
   if(b.type==='metrics')content=b.values.map(function(v){return v.label+': '+v.value+' ('+v.note+')';}).join('\n');
@@ -155,11 +175,11 @@ function make(report){
  var objects=[null,'<< /Type /Catalog /Pages 2 0 R >>','', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>','<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>','<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic >>'];
  Object.keys(embeddedFonts).forEach(function(key,index){var ft=embeddedFonts[key],descriptor=objects.length,file=descriptor+1;objects.push('<< /Type /FontDescriptor /FontName /'+ft.name+' /Flags '+ft.flags+' /FontBBox ['+ft.bbox.join(' ')+'] /ItalicAngle '+ft.italic+' /Ascent '+ft.ascent+' /Descent '+ft.descent+' /CapHeight '+ft.cap+' /StemV 80 /FontFile2 '+file+' 0 R >>');objects.push('<< /Length '+ft.hex.length+' /Length1 '+ft.length+' /Filter [/ASCIIHexDecode /FlateDecode] >>\nstream\n'+ft.hex+'\nendstream');objects[3+index]='<< /Type /Font /Subtype /TrueType /BaseFont /'+ft.name+' /FirstChar 32 /LastChar 126 /Widths ['+ft.widths.join(' ')+'] /FontDescriptor '+descriptor+' 0 R /Encoding /WinAnsiEncoding >>';});
  var ids=[];pages.forEach(function(p){var pid=objects.length,sid=pid+1;ids.push(pid+' 0 R');objects.push('');objects.push('<< /Length '+p.stream.length+' >>\nstream\n'+p.stream+'endstream');var annotations=[];p.links.forEach(function(link){var u;try{u=new URL(link.url);if(u.protocol!=='https:')return;}catch(e){return;}annotations.push(objects.length+' 0 R');objects.push('<< /Type /Annot /Subtype /Link /Rect ['+link.rect.map(f).join(' ')+'] /Border [0 0 0] /A << /S /URI /URI ('+escape(u.href)+') >> >>');});objects[pid]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /T 5 0 R /I 6 0 R >> >> /Contents '+sid+' 0 R'+(annotations.length?' /Annots ['+annotations.join(' ')+']':'')+' >>';});objects[2]='<< /Type /Pages /Kids ['+ids.join(' ')+'] /Count '+ids.length+' >>';
- var info=objects.length;objects.push('<< /Title ('+escape(report.title||'Medspa Milestone launch companion')+') /Author (Medspa Milestone) /Creator (Medspa Milestone report '+escape(report.templateVersion||'legacy')+') /Subject ('+escape(report.planHash?'Canonical plan '+report.planHash:'Personal launch planning report')+') >>');
+  var info=objects.length;objects.push('<< /Title ('+escape(report.title||'Medspa Milestone launch companion')+') /Author (Medspa Milestone) /Creator (Medspa Milestone report '+escape(report.templateVersion||'legacy')+' / renderer '+RENDERER_VERSION+') /Subject ('+escape(report.planHash?'Canonical plan '+report.planHash:'Personal launch planning report')+') >>');
  var out='%PDF-1.4\n',offsets=[0];for(var i=1;i<objects.length;i++){offsets.push(out.length);out+=i+' 0 obj\n'+objects[i]+'\nendobj\n';}var xref=out.length;out+='xref\n0 '+objects.length+'\n0000000000 65535 f \n';for(var j=1;j<offsets.length;j++)out+=String(offsets[j]).padStart(10,'0')+' 00000 n \n';out+='trailer\n<< /Size '+objects.length+' /Root 1 0 R /Info '+info+' 0 R >>\nstartxref\n'+xref+'\n%%EOF\n';return out;
 }
 function build(sections){return make({title:'Your launch companion',pages:[{title:'Your road to opening',kicker:'YOUR PERSONAL LAUNCH PLAN',blocks:(sections||[]).flatMap(function(s){return [{type:'item',title:s.title,text:(s.lines||[]).join('\n')}];})}]});}
 function buildPlan(plan,options){if(!root.MMReport)throw Error('Load launch-report.js before creating a canonical PDF.');return make(root.MMReport.sections(plan,options));}
-var api={build:build,buildPlan:buildPlan,qrMatrix:qrMatrix};root.MMPdf=api;
+ var api={version:RENDERER_VERSION,build:build,buildPlan:buildPlan,qrMatrix:qrMatrix};root.MMPdf=api;
 if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window==='object'?window:globalThis);
