@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 var M=window.MMModel,P=window.MMPdf,V=window.MMVendor,root=document.getElementById('app'),KEY='mm-launch-preview-v2',SAMPLE_KEY='mm-launch-sample-v1',MODE_KEY='mm-launch-mode-v1',volatile=false,notice='',view='today',tab='tasks',selected='',filter='',plan=null;
-function empty(){return {v:1,phase:'assessment',step:0,answers:{owned:[],digital:[]},work:{tasks:{},vendors:{},costs:{},purchases:{},digital:{},docs:{},routines:{},team:[],custom:[],inbox:[],calendar:[],seq:0}};}
+function empty(){return {v:1,assessmentVersion:2,phase:'assessment',step:0,answers:{owned:[],digital:[]},work:{tasks:{},vendors:{},costs:{},purchases:{},digital:{},docs:{},routines:{},team:[],custom:[],inbox:[],calendar:[],seq:0}};}
 var personalState=null,sampleState=null;
 function copy(value){return JSON.parse(JSON.stringify(value));}
 function readState(key){
@@ -10,6 +10,7 @@ function readState(key){
   var saved=JSON.parse(localStorage.getItem(key));
   if(saved&&saved.v===1&&saved.answers&&saved.work){
    saved.work=Object.assign(empty().work,saved.work);
+   if(saved.assessmentVersion!==2){if(saved.phase==='assessment'){var ix=M.screens(saved.answers).findIndex(function(x){return !M.screenValid(x,saved.answers);});saved.step=ix<0?0:ix;}saved.assessmentVersion=2;}
    return saved;
   }
  } catch(err){volatile=true;}
@@ -105,11 +106,11 @@ function habits(){return [{id:'weekly',title:'Plan your week',desc:'10 minutes: 
 function progress(){var areas=M.AREAS.map(function(a){var ts=plan.tasks.filter(function(t){return t.area===a[0];}),n=ts.filter(function(t){return taskState(t).done;}).length;return {id:a[0],name:a[1],icon:a[2],count:n,total:ts.length,done:ts.length>0&&n===ts.length};});return {areas:areas,count:areas.filter(function(a){return a.done;}).length,total:areas.length};}
 /* Same rising staircase as the brand mark; the gold line advances after Continue. */
 var lastAssessmentProgress=null,lastAssessmentDone=null,lastQuestionId=null;
-function stairProgress(done,total){
- var pct=total?Math.max(0,Math.min(100,done/total*100)):0;
+function stairProgress(done,total,phase){
+ var pct=total?Math.max(0,Math.min(100,done/total*100)):0,visual=15+(.85*pct);
  var prev=lastAssessmentProgress===null?pct:lastAssessmentProgress,advance=lastAssessmentDone!==null&&done>lastAssessmentDone;lastAssessmentProgress=pct;lastAssessmentDone=done;
  var d='M5 39 H20 V30 H35 V21 H50 V12 H65';
- var progressStyle='--from:'+(100-prev)+';--to:'+(100-pct)+';--lit-opacity:'+(pct>0?1:0);
+ var progressStyle='--from:'+(100-(15+.85*prev))+';--to:'+(100-visual)+';--lit-opacity:1';
  return '<div class="assessment-progress'+(advance?' is-advancing':'')+(pct===100?' is-complete':'')+'" role="progressbar" aria-label="Assessment progress" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+done+'" aria-valuetext="'+done+' of '+total+' steps completed">'+
   '<svg class="assessment-stairs" viewBox="0 0 78 46" aria-hidden="true"><defs><linearGradient id="assessment-gold" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#b88132"/><stop offset="1" stop-color="#f2ce83"/></linearGradient></defs>'+
   '<path d="'+d+'" class="stairs-base"/>'+
@@ -117,15 +118,20 @@ function stairProgress(done,total){
   '<path d="'+d+'" pathLength="100" class="stairs-lit" style="'+progressStyle+'"/>'+
   (advance?'<path d="'+d+'" pathLength="100" class="stairs-spark" style="--spark-from:'+(-prev)+';--spark-to:'+(-pct)+'"/>':'')+
   '<path d="M65 0 Q66 5 71 6 Q66 7 65 12 Q64 7 59 6 Q64 5 65 0Z" class="stairs-star '+(pct===100?'is-complete':'')+'"/></svg>'+
-  '<span><strong>'+Math.round(pct)+'% complete</strong><small>'+done+' of '+total+' steps</small></span></div>';
+  '<span><strong>'+esc(phase||'Your plan is ready')+'</strong><small>'+esc(done===total?'Your starting plan is ready':done===0?'Your journey begins here':'One step closer')+'</small></span></div>';
 }
 
 function assessment(){
- var qs=M.questions(state.answers);state.step=Math.max(0,Math.min(state.step,qs.length-1));var q=qs[state.step],v=state.answers[q.id],ans='',changed=lastQuestionId!==q.id;lastQuestionId=q.id;
- if(q.type==='state')ans=select(q.id,'State',[['','Choose your state'],['undecided','I am still deciding']].concat(M.STATES.map(function(x){return [x,x];})),v||'');
- else if(q.type==='date')ans=field(q.id,q.inputLabel||'Opening goal (optional)','date',v||'');
- else ans='<div class="choices '+(q.type==='multi'?'multi':q.options.length>4?'dense':'')+'" role="group" aria-label="'+esc(q.title)+'">'+q.options.map(function(o){var on=q.type==='multi'?(v||[]).indexOf(o[0])>=0:v===o[0];return '<button type="button" class="choice" data-action="answer" data-value="'+esc(o[0])+'" aria-pressed="'+on+'"><span class="radio" aria-hidden="true"></span><span>'+esc(o[1])+'</span></button>';}).join('')+'</div>';
- return '<div class="frame assessment-frame'+(changed?' is-step-change':'')+'">'+stairProgress(state.step,qs.length)+'<div class="question-head"><h1 tabindex="-1">'+esc(q.title)+'</h1>'+(q.hint?'<p class="hint">'+esc(q.hint)+'</p>':'')+'</div>'+ans+'<div class="actions">'+(state.step?btn('Back','back','','link'):state.editing?btn('Cancel changes','cancel-edit','','link'):'<a class="home-link" href="/">Back to website</a>')+btn(state.step===qs.length-1?'Build my plan':'Continue','continue','','',!M.valid(q,state.answers))+'</div><p class="muted" style="margin-top:12px">Your answers stay in this browser. No account needed.</p>'+(!state.editing?'<div class="assessment-skip">'+btn('Skip questions · Explore a starter plan','starter','','link')+'</div>':'')+'</div>';
+ var qs=M.screens(state.answers);state.step=Math.max(0,Math.min(state.step,qs.length-1));var screen=qs[state.step],changed=lastQuestionId!==screen.id;lastQuestionId=screen.id;
+ var phase=['Your journey','Your journey','Your practice','Your practice','Your foundation','Your foundation','Your essentials','Your essentials'][state.step];
+ var symbols={business:'briefcase',location:'pin',room:'bag',suppliers:'box',digital:'laptop',unsure:'map',chair:'chair',light:'task',stool:'chair',trolley:'box',storage:'box',linens:'box',domain:'laptop',email:'docs',booking:'task',website:'laptop',payments:'wallet'};
+ function group(q){
+  var v=state.answers[q.id],ans='';
+  if(q.type==='state')ans=select(q.id,'State',[['','Choose your state'],['undecided','I am still deciding']].concat(M.STATES.map(function(x){return [x,x];})),v||'');
+  else ans='<div class="choices '+(q.type==='multi'?'multi':q.options.length>4?'dense':'')+'" role="group" aria-label="'+esc(q.title)+'">'+q.options.map(function(o){var on=q.type==='multi'?(v||[]).indexOf(o[0])>=0:v===o[0];return '<button type="button" class="choice" data-action="answer" data-field="'+esc(q.id)+'" data-value="'+esc(o[0])+'" aria-pressed="'+on+'">'+(symbols[o[0]]&&['blocker','owned','digital'].includes(q.id)?icon(symbols[o[0]]):'')+'<span class="choice-label">'+esc(o[1])+'</span><span class="radio" aria-hidden="true"></span></button>';}).join('')+'</div>';
+  return '<section class="assessment-group">'+(screen.fields.length>1?'<h2>'+esc(q.id==='region'?'Where do you plan to operate?':q.title)+'</h2>':'')+(q.hint&&q.type!=='state'?'<p class="hint">'+esc(q.hint)+'</p>':'')+ans+'</section>';
+ }
+ return '<div class="frame assessment-frame lean-assessment'+(changed?' is-step-change':'')+'">'+stairProgress(state.step,qs.length,phase)+'<div class="question-head"><h1 tabindex="-1">'+esc(screen.title)+'</h1></div>'+screen.fields.map(group).join('')+'<div class="actions">'+(state.step?btn('Back','back','','link'):state.editing?btn('Cancel changes','cancel-edit','','link'):'<a class="home-link" href="/">Back to website</a>')+btn(state.step===qs.length-1?'Build my plan':'Continue','continue','','',!M.screenValid(screen,state.answers))+'</div><p class="muted assessment-privacy">No account needed. Answers stay in this browser.</p>'+(!state.editing?'<div class="assessment-skip">'+btn('Explore an example instead','starter','','link')+'</div>':'')+'</div>';
 }
 function insightCard(){
  var items=M.insights(state.answers,plan,state.work);
@@ -159,8 +165,8 @@ function softwareCheck(){
  return panel('<h2>Compare your software costs</h2><p>Use your own full-stack quotes, including add-ons and required capabilities.</p>'+form('software-compare','',field('current','Current monthly equivalent ($)','number',x.current,'min="0" max="9999999" step="0.01"')+field('alternative','Proposed monthly equivalent ($)','number',x.alternative,'min="0" max="9999999" step="0.01"')+'<label class="field"><span><input class="inline-check" type="checkbox" name="verified" value="yes" '+(x.verified?'checked':'')+'> I checked the exact features, contracts and switching costs.</span></label>'+submit('Compare amounts'))+'<p><strong>'+esc(note)+'</strong></p><p class="muted">'+(r.verified?'Based on your recorded comparison and confirmation; not independently verified.':'Potential difference only. Verify suitability and exit obligations before changing systems.')+' This comparison does not change your actual overhead.</p>');
 }
 
-function introContext(){return {a:state.answers,p:plan,w:state.work,M:M,V:V,sample:!!state.sample,hasPersonalProgress:hasPersonalProgress(),storageAvailable:!volatile,email:!!window.MMPlanAccess?.canRequest?.(),notice:notice};}
-function onboardingSummary(){var c=introContext(),n=M.questions(state.answers).length;c.stair=state.sample?'':stairProgress(n,n);return window.MMOnboarding.summary(c);}
+function introContext(){return {a:state.answers,p:plan,w:state.work,M:M,V:V,sample:!!state.sample,hasPersonalProgress:hasPersonalProgress(),storageAvailable:!volatile,email:!!window.MMPlanAccess?.canRequest?.(),notice:notice,firstName:state.firstName||''};}
+function onboardingSummary(){var c=introContext(),n=M.screens(state.answers).length;c.stair=state.sample?'':stairProgress(n,n);return window.MMOnboarding.summary(c);}
 function guideView(){return window.MMOnboarding.guide(introContext());}
 function openGuide(fromEmail){if(!['result','workspace'].includes(state.phase))return false;state.phase='workspace';state.guided=true;view='guide';save();notice=fromEmail?'Your private return link has been requested. Check your inbox.':'';render(true);return true;}
 function readiness(t){
@@ -258,7 +264,7 @@ function result(){
  var existing=plan.tech.find(function(t){return t.id==='booking';});
  var open=plan.tasks.filter(function(t){return !taskState(t).done;}).length;
  function tile(title,desc,action,v,ico){return '<button class="result-tile" type="button" data-action="'+action+'" data-value="'+v+'"><span class="result-tile-icon">'+icon(ico)+'</span><span><strong>'+esc(title)+'</strong><small>'+esc(desc)+'</small></span><span aria-hidden="true">→</span></button>';}
- return '<section class="result-welcome"><div><p class="eyebrow">Your personalized starting plan</p><h1>Your practice plan.</h1><p>'+esc(M.label('services',state.answers.services))+' · '+esc(M.label('stage',state.answers.stage))+'</p></div>'+btn('Edit answers','edit','','link')+'</section>'+
+ return '<section class="result-welcome"><div><p class="eyebrow">Your personalized starting plan</p><h1>'+esc(state.firstName&&!state.sample?'Welcome, '+state.firstName+'.':'Your practice plan.')+'</h1><p>'+esc(M.label('services',state.answers.services))+' · '+esc(M.label('stage',state.answers.stage))+'</p></div>'+btn('Edit answers','edit','','link')+'</section>'+
  (t?panel('<p class="eyebrow">Your next step</p><h2>'+esc(t.title)+'</h2><p>'+esc(t.why)+'</p>'+btn('Let’s get started →','task',t.id),'hero-next'):'')+
  '<div class="result-tiles">'+tile('Room & purchases',owned+' owned or received · '+remaining+' to plan','nav','purchases','bag')+tile('Digital foundation',existing?existing.title:'Review your tools','nav','digital','laptop')+tile('Your opening journey',open+' open preparation steps','nav','journey','map')+tile('Questions to confirm',plan.docs.length+' review categories','nav','documents','docs')+'</div>'+
  insightCard()+panel('<div class="section-bar"><h2>Your costs</h2>'+btn('Explore costs →','nav','costs','link')+'</div>'+costTotals(s)+btn('Try a what-if →','nav','scenario','secondary'))+
@@ -310,7 +316,7 @@ function workspace(){
 }
 var lastRenderedScreen=null;
 function screenKey(){
- var detail=state.phase==='assessment'?M.questions(state.answers)[state.step].id:
+ var detail=state.phase==='assessment'?M.screens(state.answers)[state.step].id:
   state.phase==='workspace'?[view,state.guided?'guided':'full',view==='task'?selected:view==='work'?tab:''].join(':'):'';
  return [state.sample?'sample':'personal',state.phase,detail].join(':');
 }
@@ -340,9 +346,9 @@ function clearActiveState(){
 }
 function download(){if(!plan)return;var sections=M.report(state.answers,plan,state.work);if(state.sample)sections.unshift({title:'Illustrative starter practice',lines:['This report uses example assumptions, not your assessment answers. Personalize the plan before relying on recommendations or making commitments.']});if(V)sections.push(V.report(state.answers));var data=P.build(sections),url=URL.createObjectURL(new Blob([data],{type:'application/pdf'})),a=document.createElement('a');a.href=url;a.download=state.sample?'medspa-milestone-example-plan.pdf':'medspa-milestone-launch-plan.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);}
 root.addEventListener('click',function(ev){var b=ev.target.closest('[data-action]');if(!b||b.disabled)return;var a=b.dataset.action,v=b.dataset.value,w=state.work;
- if(a==='answer'){var q=M.questions(state.answers)[state.step];if(!q.options||!q.options.some(function(o){return o[0]===v;}))return;if(q.type==='multi'){var list=state.answers[q.id]||[],i=list.indexOf(v);if(i<0){if(q.exclusive===v)list=[v];else{list=list.filter(function(x){return x!==q.exclusive;});list.push(v);}}else list.splice(i,1);state.answers[q.id]=list;}else state.answers[q.id]=v;save();render(false);var el=root.querySelector('[data-action="answer"][data-value="'+v+'"]');if(el)el.focus();return;}
+ if(a==='answer'&&state.phase==='assessment'){var screen=M.screens(state.answers)[state.step],q=screen.fields.find(function(x){return x.id===b.dataset.field;})||(screen.fields.length===1?screen.fields[0]:null);if(!q||!q.options||!q.options.some(function(o){return o[0]===v;}))return;if(q.type==='multi'){var list=state.answers[q.id]||[],i=list.indexOf(v);if(i<0){if(q.exclusive===v)list=[v];else{list=list.filter(function(x){return x!==q.exclusive;});list.push(v);}}else list.splice(i,1);state.answers[q.id]=list;}else state.answers[q.id]=v;save();render(false);var el=root.querySelector('[data-action="answer"][data-field="'+q.id+'"][data-value="'+v+'"]');if(el)el.focus();return;}
  if(a==='back'){state.step=Math.max(0,state.step-1);save();render(true);return;}
- if(a==='continue'){var qs=M.questions(state.answers);if(!M.valid(qs[state.step],state.answers))return;if(state.step<qs.length-1)state.step++;else if(M.ready(state.answers)){if(state.editing){M.reconcile(state.editing,state.answers,state.work);delete state.editing;delete state.editPhase;}state.phase='result';state.guided=false;view='guide';notice='';}save();render(true);return;}
+ if(a==='continue'){var qs=M.screens(state.answers);if(!M.screenValid(qs[state.step],state.answers))return;if(state.step<qs.length-1)state.step++;else if(M.ready(state.answers)){if(state.editing){M.reconcile(state.editing,state.answers,state.work);delete state.editing;delete state.editPhase;}state.phase='result';state.guided=false;view='guide';notice='';}save();render(true);return;}
  if(a==='download'){download();return;}
  if(a==='starter'){enterSample();return;}
  if((a==='personalize'||a==='return-personal')&&state.sample){returnPersonal();return;}
@@ -409,13 +415,13 @@ root.addEventListener('change',function(ev){
   return;
  }
  if(state.phase!=='assessment')return;
- var q=M.questions(state.answers)[state.step];
- if(ev.target.name===q.id){
+ var screen=M.screens(state.answers)[state.step],q=screen.fields.find(function(x){return x.id===ev.target.name;});
+ if(q){
   state.answers[q.id]=ev.target.value;save();
   // Leave native selects and date pickers mounted so their selection can close
   // naturally. Replacing and refocusing the control can retrigger its picker.
   var nextButton=root.querySelector('[data-action="continue"]');
-  if(nextButton)nextButton.disabled=!M.valid(q,state.answers);
+  if(nextButton)nextButton.disabled=!M.screenValid(screen,state.answers);
  }
 });
 root.addEventListener('submit',function(ev){
@@ -490,6 +496,8 @@ root.addEventListener('submit',function(ev){
 /* Explicit cloud-save bridge. Never send notes, vendor names, inbox or clinical information. */
 window.MMPlanBridge={
  phase:function(){return state.phase;},
+ firstName:function(){return state.sample?'':state.firstName||'';},
+ setFirstName:function(name){if(state.sample)return;state.firstName=String(name||'').trim().slice(0,60);save();},
  isSample:function(){return !!state.sample;},
  refresh:function(){render(false);},
  openGuide:openGuide,
@@ -501,15 +509,15 @@ window.MMPlanBridge={
   Object.keys(state.work.purchases||{}).filter(function(k){return M.Q.find(function(q){return q.id==='owned';}).options.some(function(o){return o[0]===k;});}).forEach(function(k){var x=state.work.purchases[k];safe.purchases[k]={status:x.status,cost:x.cost,date:x.date};});
   M.costRows(state.answers,plan,{...state.work,softwareMode:'aggregate'}).filter(function(r){return r.unit!=='purchase'&&state.work.costs[r.id];}).forEach(function(r){var x=state.work.costs[r.id];safe.costs[r.id]={amount:x.amount,quantity:x.quantity,status:x.status,cadence:x.cadence,due:x.due};});
   var x=state.work.softwareComparison;if(x)safe.softwareComparison={current:x.current,alternative:x.alternative,verified:x.verified===true};
-  var answers=copy(state.answers);
+  var answers=M.compatibleAnswers(copy(state.answers));
   // The first-use assessment defers money questions. Keep the existing saved-plan
   // schema compatible with an explicit unknown, without inventing a budget answer.
   if(answers.budget==null||answers.budget==='')answers.budget='unsure';
-  return {answers:answers,work:safe};
+  return {answers:answers,work:safe,...(state.firstName?{firstName:state.firstName}:{})};
  },
  restore:function(snapshot,targetView){
   if(state.sample||!snapshot||!M.ready(snapshot.answers)||!snapshot.work)return false;
-  var next=empty();next.answers=JSON.parse(JSON.stringify(snapshot.answers));next.work=Object.assign(next.work,JSON.parse(JSON.stringify(snapshot.work)));next.phase='workspace';next.guided=targetView==='guide';state=next;scenarioChoice=null;save();go(['results','costs','digital','journey','purchases','guide'].includes(targetView)?targetView:'results');return true;
+  var next=empty();next.answers=JSON.parse(JSON.stringify(snapshot.answers));next.work=Object.assign(next.work,JSON.parse(JSON.stringify(snapshot.work)));next.phase='workspace';next.firstName=typeof snapshot.firstName==='string'?snapshot.firstName.slice(0,60):'';next.guided=targetView==='guide';state=next;scenarioChoice=null;save();go(['results','costs','digital','journey','purchases','guide'].includes(targetView)?targetView:'results');return true;
  },
  clear:clearActiveState
 };
