@@ -118,6 +118,7 @@
     const profile = [welcome.stage, welcome.location, welcome.services].filter(Boolean);
 
     return `<section class="frame welcome-frame ${returning ? "guide-frame" : "summary-frame"}" aria-label="${sample ? "Example practice roadmap" : "Your personalized starting plan"}">
+      ${!sample ? `<div class="welcome-restart">${button("Start over", "reset", "", "link")}</div>` : ""}
       ${sample ? `<div class="welcome-kicker">${icon("business")}<span>Example practice</span></div>` : returning ? `<div class="guide-mark"><img src="/favicon.svg" alt=""><span aria-hidden="true"></span></div>` : context.stair}
       <p class="eyebrow">${sample ? "Explore at your own pace" : returning ? "Your next useful step" : "Your starting plan is ready"}</p>
       <h1 tabindex="-1">${esc(title)}</h1>
