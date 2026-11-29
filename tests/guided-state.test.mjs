@@ -22,7 +22,7 @@ function profile(overrides = {}) {
 
 function saved(overrides = {}) {
   return {
-    v: 1, phase: 'result', step: 0, answers: profile(),
+    v: 1, assessmentVersion: 2, phase: 'result', step: 0, answers: profile(),
     work: {
       tasks: {}, vendors: {}, costs: {}, purchases: {}, digital: {}, docs: {}, routines: {},
       team: [], custom: [], inbox: [], calendar: [], seq: 0
@@ -72,7 +72,7 @@ function app(initial, options = {}) {
   }
   const document = { getElementById: () => root, body: { dataset: {} } };
   const window = {
-    document, scrollTo(...args) { scrolls.push(plain(args)); }, confirm: () => true,
+    document, matchMedia: () => ({matches: true}), scrollTo(...args) { scrolls.push(plain(args)); }, confirm: () => true,
     MMPlanAccess: { sync() {}, canRequest: () => false }
   };
   const context = vm.createContext({
@@ -104,8 +104,8 @@ function app(initial, options = {}) {
     storage, root, window, focused, scrolls, M: window.MMModel,
     get renders() { return renders; },
     state(key = PERSONAL) { return storage.has(key) ? JSON.parse(storage.get(key)) : null; },
-    click(action, value = '') {
-      listeners.click({ target: { closest: () => ({ dataset: { action, value }, disabled: false }) } });
+    click(action, value = '', field = '') {
+      listeners.click({ target: { closest: () => ({ dataset: { action, value, field }, disabled: false }) } });
     },
     submit(type, id, values) {
       listeners.submit({ target: form(type, id, values), preventDefault() {} });
@@ -132,7 +132,7 @@ function enterCost(a, id, values = {}) {
 }
 
 function reachQuestion(a, id) {
-  const index = a.M.questions(a.state().answers).findIndex(question => question.id === id);
+  const index = a.M.screens(a.state().answers).findIndex(screen => screen.fields.some(question => question.id === id));
   assert.ok(index >= 0, 'requested question exists');
   for (let step = a.state().step; step < index; step++) a.click('continue');
   assert.equal(a.state().step, index);
@@ -397,8 +397,9 @@ test('an assessment without a budget answer reaches its plan and produces an API
   const answers = profile({ stage: 'operating' });
   delete answers.budget;
   const a = app(saved({ phase: 'assessment', answers }));
-  const questions = a.M.questions(answers);
-  assert.equal(questions.some(question => question.id === 'budget'), false);
+  const questions = a.M.screens(answers);
+  assert.equal(questions.length, 8);
+  assert.equal(questions.some(screen => screen.fields.some(question => question.id === 'budget')), false);
   for (let index = 0; index < questions.length; index++) a.click('continue');
   assert.equal(a.state().phase, 'result');
   assert.equal(a.state().answers.budget, undefined);
@@ -550,4 +551,22 @@ test('sample round trip retains in-memory real work when storage becomes unavail
   assert.equal(snapshot.work.costs.insurance.amount, '1200');
   assert.deepEqual(snapshot.answers, initial.answers);
   assert.match(a.root.innerHTML, /cannot keep your progress/);
+});
+
+
+test('lean consultation groups conditional choices without adding screens', () => {
+ const a=app(saved({phase:'assessment',step:0,answers:{owned:[],digital:[]}}));
+ assert.match(a.root.innerHTML,/Your journey/);assert.doesNotMatch(a.root.innerHTML,/% complete/);
+ a.click('answer','digital','blocker');a.click('continue');a.click('answer','planning','stage');a.click('continue');
+ a.click('answer','np','role');a.changeControl('region','Massachusetts');a.click('continue');
+ a.click('answer','skin','services');a.click('answer','micro','services');
+ assert.equal(a.root.querySelector('[data-action="continue"]').disabled,true);
+ a.click('answer','owned','microDevice');a.click('continue');
+ a.click('answer','started','foundation');a.click('answer','found','location');a.click('continue');
+ a.click('answer','chair','owned');a.click('continue');a.click('answer','accounts','suppliers');a.click('continue');
+ a.click('answer','booking','digital');assert.equal(a.root.querySelector('[data-action="continue"]').disabled,true);
+ a.click('answer','square','platform');a.click('continue');
+ assert.equal(a.state().phase,'result');assert.match(a.root.innerHTML,/Your practice snapshot/);assert.match(a.root.innerHTML,/Massachusetts/);
+ assert.equal(a.state().answers.team,undefined);assert.equal(a.window.MMPlanBridge.snapshot().answers.team,'unsure');
+ a.click('guide-explore');assert.equal(a.state().phase,'workspace');
 });
