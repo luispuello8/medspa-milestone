@@ -42,9 +42,9 @@ if(state.phase==='workspace'){
  selected=typeof state.selected==='string'?state.selected:'';
 }
 /* Returning visitors keep their saved workspace and resume it on the full page. */
-var handedOff=false;
+var handedOff=false,revealActive=false,revealTimer=null;
 function handOffCompletedPlan(){
- if(handedOff||state.phase==='assessment'||!document.documentElement?.classList?.contains('embedded')||!window.parent||window.parent===window)return;
+ if(revealActive||handedOff||state.phase==='assessment'||!document.documentElement?.classList?.contains('embedded')||!window.parent||window.parent===window)return;
  // Never reload a plan whose latest answers could not be persisted.
  var persisted=save();
  handedOff=true;
@@ -320,7 +320,20 @@ function screenKey(){
   state.phase==='workspace'?[view,state.guided?'guided':'full',view==='task'?selected:view==='work'?tab:''].join(':'):'';
  return [state.sample?'sample':'personal',state.phase,detail].join(':');
 }
+function beginReveal(){
+ // The plan has actually been built before presenting its preparation summary.
+ // A motion preference, refresh, or skip never delays access to the plan.
+ if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return false;
+ try{plan=M.build(state.answers);}catch(err){return false;}
+ revealActive=true;
+ var w=M.welcome(state.answers,plan,state.work),services=M.label('services',state.answers.services),tools=(state.answers.digital||[]).map(function(k){return M.label('digital',k);}).join(', ');
+ root.innerHTML='<section class="frame welcome-frame synthesis-frame"><div class="synthesis-mark" aria-hidden="true"><svg viewBox="0 0 78 46"><path class="synthesis-base" d="M5 39 H20 V30 H35 V21 H50 V12 H65"/><path pathLength="100" class="synthesis-lit" d="M5 39 H20 V30 H35 V21 H50 V12 H65"/><path class="synthesis-star" d="M65 0 Q66 5 71 6 Q66 7 65 12 Q64 7 59 6 Q64 5 65 0Z"/></svg></div><p class="eyebrow">Medspa Milestone</p><h1 tabindex="-1">Your plan is coming together.</h1><div class="synthesis-lines" aria-label="Your plan summary"><p>'+esc('Services: '+services)+'</p><p>'+esc(tools?'Existing tools: '+tools:'Your digital starting point is identified.')+'</p><p>'+esc(w.next?'Your next priority: '+w.next.title:'Your preparation record is ready.')+'</p></div>'+btn('View my plan now','skip-reveal','','link')+'</section>';
+ var h=root.querySelector('h1');if(h)h.focus({preventScroll:true});
+ revealTimer=setTimeout(finishReveal,2400);return true;
+}
+function finishReveal(){if(!revealActive)return;clearTimeout(revealTimer);revealActive=false;render(true);}
 function render(focus){
+ if(revealActive)return;
  if(state.phase!=='assessment'){try{plan=M.build(state.answers);}catch(err){state.phase='assessment';state.step=0;save();}}
  var content=(volatile?'<p class="notice error" role="status">Browser storage is unavailable. Keep your PDF before closing this tab.</p>':'')+
   (state.phase==='assessment'?assessment():state.phase==='result'?onboardingSummary():workspace());
@@ -338,6 +351,7 @@ function render(focus){
 function go(v){view=v;notice='';save();render(true);}
 function worktab(v){view='work';tab=v;filter='';notice='';save();render(true);}
 function clearActiveState(){
+ clearTimeout(revealTimer);revealActive=false;
  var wasSample=!!state.sample;
  state=empty();
  if(wasSample){state.sample=true;state.answers=window.MMOnboarding.starter();state.phase='result';}
@@ -346,9 +360,10 @@ function clearActiveState(){
 }
 function download(){if(!plan)return;var sections=M.report(state.answers,plan,state.work);if(state.sample)sections.unshift({title:'Illustrative starter practice',lines:['This report uses example assumptions, not your assessment answers. Personalize the plan before relying on recommendations or making commitments.']});if(V)sections.push(V.report(state.answers));var data=P.build(sections),url=URL.createObjectURL(new Blob([data],{type:'application/pdf'})),a=document.createElement('a');a.href=url;a.download=state.sample?'medspa-milestone-example-plan.pdf':'medspa-milestone-launch-plan.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);}
 root.addEventListener('click',function(ev){var b=ev.target.closest('[data-action]');if(!b||b.disabled)return;var a=b.dataset.action,v=b.dataset.value,w=state.work;
+ if(a==='skip-reveal'){finishReveal();return;}
  if(a==='answer'&&state.phase==='assessment'){var screen=M.screens(state.answers)[state.step],q=screen.fields.find(function(x){return x.id===b.dataset.field;})||(screen.fields.length===1?screen.fields[0]:null);if(!q||!q.options||!q.options.some(function(o){return o[0]===v;}))return;if(q.type==='multi'){var list=state.answers[q.id]||[],i=list.indexOf(v);if(i<0){if(q.exclusive===v)list=[v];else{list=list.filter(function(x){return x!==q.exclusive;});list.push(v);}}else list.splice(i,1);state.answers[q.id]=list;}else state.answers[q.id]=v;save();render(false);var el=root.querySelector('[data-action="answer"][data-field="'+q.id+'"][data-value="'+v+'"]');if(el)el.focus();return;}
  if(a==='back'){state.step=Math.max(0,state.step-1);save();render(true);return;}
- if(a==='continue'){var qs=M.screens(state.answers);if(!M.screenValid(qs[state.step],state.answers))return;if(state.step<qs.length-1)state.step++;else if(M.ready(state.answers)){if(state.editing){M.reconcile(state.editing,state.answers,state.work);delete state.editing;delete state.editPhase;}state.phase='result';state.guided=false;view='guide';notice='';}save();render(true);return;}
+ if(a==='continue'){var qs=M.screens(state.answers);if(!M.screenValid(qs[state.step],state.answers))return;if(state.step<qs.length-1)state.step++;else if(M.ready(state.answers)){if(state.editing){M.reconcile(state.editing,state.answers,state.work);delete state.editing;delete state.editPhase;}state.phase='result';state.guided=false;view='guide';notice='';save();if(beginReveal())return;}save();render(true);return;}
  if(a==='download'){download();return;}
  if(a==='starter'){enterSample();return;}
  if((a==='personalize'||a==='return-personal')&&state.sample){returnPersonal();return;}
