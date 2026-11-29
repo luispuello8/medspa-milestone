@@ -17,10 +17,28 @@ function questions(a){return Q.filter(q=>q.id!=="budget"&&(!q.show||q.show(a))).
 });}
 function label(id,v){if(Array.isArray(v))return v.map(x=>label(id,x)).join(", ")||"Not decided";const q=Q.find(q=>q.id===id);return q?.options?.find(o=>o[0]===v)?.[1]||v||"Not decided";}
 function valid(q,a){const v=a[q.id];if(q.type==="multi")return (!q.required&&v===undefined)||(Array.isArray(v)&&(!q.required||v.length>0)&&(!q.exclusive||!v.includes(q.exclusive)||v.length===1)&&v.every(x=>q.options.some(o=>o[0]===x)));return B.valid(q,a);}
-function ready(a){return questions(a).every(q=>valid(q,a));}
+/* Eight screens share the original answer keys. Conditional fields never add a screen. */
+const screenDefinitions=[
+ ["blocker","What’s your biggest challenge?",["blocker"]],
+ ["stage","Where are you in your journey?",["stage"]],
+ ["background","Tell us about your background",["role","region"]],
+ ["services","What services would you love to offer?",["services","microDevice"]],
+ ["setup","How far along is your setup?",["foundation","location"]],
+ ["owned","What do you already own?",["owned"]],
+ ["suppliers","Where are you with suppliers?",["suppliers"]],
+ ["digital","What technology do you have?",["digital","platform"]]
+];
+function screens(a){
+ const available=questions(a);
+ return screenDefinitions.map(([id,title,keys])=>({id,title,fields:keys.map(k=>available.find(q=>q.id===k)).filter(Boolean)}));
+}
+function screenValid(screen,a){return screen.fields.every(q=>valid(q,a));}
+function ready(a){return screens(a).every(screen=>screenValid(screen,a));}
+/* Explicit unknown sentinels only in compatibility payloads; never assume a team or provider. */
+function compatibleAnswers(a){return {...a,team:a.team||"unsure",email:a.email||"unsure",budget:a.budget||"unsure",target:a.target||""};}
 /* The base model requires a budget choice. An unasked budget stays unknown in
    this compatibility payload; no range or answer is written to the profile. */
-function legacy(a){return {...a,budget:a.budget||"unsure",services:has(a,"unsure")?"unsure":has(a,"inject")?(has(a,"skin")?"both":"inject"):has(a,"micro")||has(a,"devices")?"devices":"skin"};}
+function legacy(a){return {...compatibleAnswers(a),services:has(a,"unsure")?"unsure":has(a,"inject")?(has(a,"skin")?"both":"inject"):has(a,"micro")||has(a,"devices")?"devices":"skin"};}
 function build(a){
  if(!ready(a))throw Error("Assessment incomplete");
  const p=B.build(legacy(a));
@@ -104,7 +122,7 @@ function rows(a,p,w={}){
 function commitments(r){return r.filter(x=>x.due&&x.unit!=="purchase").sort((a,b)=>a.due.localeCompare(b.due));}
 function summary(r){return Object.fromEntries(["startup","monthly"].map(g=>{const xs=r.filter(x=>x.group===g);return [g,{known:Math.round(xs.reduce((n,x)=>n+(x.known?x.total:0),0)*100)/100,unknown:xs.filter(x=>!x.known).length,knownCount:xs.filter(x=>x.known).length}];}));}
 function reconcile(before,after,w){const changed=k=>JSON.stringify(before[k])!==JSON.stringify(after[k]);let ids=[];if(["services","microDevice","region","role"].some(changed))ids.push("scope","room","suppliers","micro-quote","energy-quote","inject-quote","body-review","documents","opening","costs","space","tech");if(changed("location"))ids.push("space","rent","room","opening","costs");if(changed("owned"))ids.push("room","costs");if(["digital","platform","email"].some(changed))ids.push("tech","opening","costs");if(["team","foundation"].some(changed))ids.push("entity","staff-review","scope","opening","costs");if(changed("budget")||changed("stage"))ids.push("costs","opening");if(changed("suppliers"))ids.push("suppliers","micro-quote","energy-quote","inject-quote","opening");ids.forEach(id=>{if(w.tasks[id]?.done){w.tasks[id].done=false;w.tasks[id].needsReview=true;}});if(ids.includes("documents"))Object.values(w.docs||{}).forEach(d=>d.status="gathering");}
-function report(a,p,w){const r=rows(a,p,w),s=summary(r);return B.report(legacy(a),p).concat([{title:"Opening and operating cost snapshot",lines:["Known opening amounts: $"+s.startup.known.toFixed(2)+"; "+s.startup.unknown+" missing amounts.","Known monthly equivalents: $"+s.monthly.known.toFixed(2)+"; "+s.monthly.unknown+" missing amounts.","Partial planning amounts; not a cash forecast. Avoid counting the same expense twice.",...r.map(x=>x.title+": "+(x.known?"$"+x.total.toFixed(2)+" ("+x.status+")":"Quote needed")+" — "+x.group+(x.group==="monthly"&&x.unit!=="pack"&&x.known&&x.bill!=null?" | bill $"+x.bill.toFixed(2)+" "+x.cadence:"")+(x.due?" | next due "+x.due:""))]}]);}
+function report(a,p,w){const r=rows(a,p,w),s=summary(r);return B.report(legacy(a),p).concat([{title:"Opening and operating cost snapshot",lines:["Known opening amounts: "+(s.startup.knownCount?"$"+s.startup.known.toFixed(2):"Not yet estimated")+"; "+s.startup.unknown+" missing amounts.","Known monthly equivalents: "+(s.monthly.knownCount?"$"+s.monthly.known.toFixed(2):"Not yet estimated")+"; "+s.monthly.unknown+" missing amounts.","Partial planning amounts; not a cash forecast. Avoid counting the same expense twice.",...r.map(x=>x.title+": "+(x.known?"$"+x.total.toFixed(2)+" ("+x.status+")":"Quote needed")+" — "+x.group+(x.group==="monthly"&&x.unit!=="pack"&&x.known&&x.bill!=null?" | bill $"+x.bill.toFixed(2)+" "+x.cadence:"")+(x.due?" | next due "+x.due:""))]}]);}
 
 function scenario(a,work,enabled,owned){
  const next={...a,services:a.services.filter(x=>x!=="micro"&&x!=="unsure")};
@@ -377,5 +395,5 @@ function welcome(a,p,w={}){
  };
 }
 
-root.MMModel={...B,welcome,roadmap,taskReadiness,next,priorityTasks,softwareSlots,capabilities,subscriptionRows,softwareOverlaps,validSubscription,scenario,insights,compareSoftware,segment,Q,questions,label,valid,ready,build,costRows:rows,costSummary:summary,commitments:commitments,reconcile,report,focusNote:(a,p,w)=>B.focusNote(legacy(a),p,w)};
+root.MMModel={...B,screens,screenValid,compatibleAnswers,welcome,roadmap,taskReadiness,next,priorityTasks,softwareSlots,capabilities,subscriptionRows,softwareOverlaps,validSubscription,scenario,insights,compareSoftware,segment,Q,questions,label,valid,ready,build,costRows:rows,costSummary:summary,commitments:commitments,reconcile,report,focusNote:(a,p,w)=>B.focusNote(legacy(a),p,w)};
 })(typeof window==="object"?window:this);
