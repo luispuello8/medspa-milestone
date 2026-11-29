@@ -14,6 +14,7 @@
   --sage: var(--mm-sage);
   --sagelight: var(--mm-sage-soft);
   --pinklight: var(--mm-rose);
+  --espresso: var(--mm-ink);
 }
 body { color: var(--mm-ink); }
 .hero.hero--milestone .btn-primary,
@@ -90,3 +91,11 @@ body .btn[href="/assessment"]:hover, .opening-day-action .opening-day-btn[href="
 html.embedded, html.embedded body, .mm-modal, .mm-modal-bar, .mm-modal iframe { background: var(--mm-ivory); }
 .assessment-frame .choice[aria-pressed=true]:focus:not(:focus-visible) { outline: none; }
 .brand-mark { filter: drop-shadow(0 0 3px #e6bf7966); }
+
+/* Wordmark and headings use charcoal everywhere; sage is reserved for actions and links. */
+.launch-header .logo, .launch-header .logo span, .mm-modal-brand { color: var(--mm-ink); }
+.hero.hero--milestone h1, .hero.hero--milestone h1.display { color: var(--mm-ink); }
+.emotion-story { background: var(--mm-ink); }
+/* Older rust accents on the landing page follow the standard. */
+.clarity-arrow, .clear-num, .tool-mark.tool-initial { color: var(--mm-sage-dark); }
+.closing-banner { background: linear-gradient(160deg, #45423b, var(--mm-ink)); }

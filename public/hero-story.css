@@ -37,11 +37,11 @@
 .mm-hero-story .mm-document-labels { opacity: .8; }
 .mm-hero-story .mm-document-notes { opacity: .9; }
 /* Replay is a quiet secondary control. */
-.hero.hero--milestone .mm-story-replay { position: absolute; bottom: 3%; right: 4%; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; min-width: 44px; padding: 6px 10px; border: 0; border-radius: 22px; background: transparent; color: #8d735d; font: 12px Inter,Arial,sans-serif; cursor: pointer; opacity: .8; }
+.hero.hero--milestone .mm-story-replay { position: absolute; bottom: 3%; right: 4%; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; min-width: 44px; padding: 6px 10px; border: 0; border-radius: 22px; background: transparent; color: #506449; font: 12px Inter,Arial,sans-serif; cursor: pointer; opacity: .8; }
 .hero.hero--milestone .mm-story-replay[hidden] { display: none; }
 .mm-hero-story .mm-story-replay svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.mm-hero-story .mm-story-replay:hover { background: #fffaf1cc; color: #6f4b26; opacity: 1; }
-.mm-hero-story .mm-story-replay:focus-visible { outline: 2px solid #914524; outline-offset: 2px; opacity: 1; }
+.mm-hero-story .mm-story-replay:hover { background: #e8eee4cc; color: #506449; opacity: 1; }
+.mm-hero-story .mm-story-replay:focus-visible { outline: 2px solid #506449; outline-offset: 2px; opacity: 1; }
 @media (max-width: 620px) {
   .mm-hero-story .mm-path-light { stroke-width: 5; }
   .hero.hero--milestone .mm-story-replay { padding: 0; bottom: 1%; right: 2%; }

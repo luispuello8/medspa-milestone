@@ -140,47 +140,46 @@
 }
 @media(prefers-reduced-motion:reduce){.welcome-frame,.welcome-path-step,.guide-mark span,.stairs-spark,.assessment-frame.is-step-change .question-head,.assessment-frame.is-step-change .choices{animation:none!important;transform:none!important}}
 
-/* Result and working-plan colors are scoped here; the landing page and header keep their palette. */
+/* Result and working-plan colors follow DESIGN-SYSTEM.md: charcoal text, sage actions, gold progress, blush only for warnings. */
 .welcome-frame, .workspace, #plan-access {
-  --ink: #2f4136;
-  --body: #4b5f52;
-  --line: #d7e3da;
-  --pink: #e6becb;
-  --pinklight: #f9edf0;
-  --sage: #3f6551;
-  --sagelight: #edf5ef;
-  --terra: #355e4b;
+  --ink: #35332e;
+  --body: #4f4b44;
+  --line: #dedbd1;
+  --pink: #e6c9c0;
+  --pinklight: #f6eeeb;
+  --sage: #64795d;
+  --sagelight: #e8eee4;
+  --terra: #64795d;
   color: var(--ink);
 }
-:where(.welcome-frame, .workspace, #plan-access) .btn { background: #355e4b; border-color: #355e4b; color: #fff; }
-:where(.welcome-frame, .workspace, #plan-access) .btn:hover { background: #294d3c; border-color: #294d3c; }
-:where(.welcome-frame, .workspace, #plan-access) .btn.secondary { background: #fffdf9; border-color: #789783; color: #355e4b; }
-:where(.welcome-frame, .workspace, #plan-access) .btn.secondary:hover { background: #eaf3ec; border-color: #527b62; }
+:where(.welcome-frame, .workspace, #plan-access) .btn { background: #64795d; border-color: #64795d; color: #fff; }
+:where(.welcome-frame, .workspace, #plan-access) .btn:hover { background: #506449; border-color: #506449; }
+:where(.welcome-frame, .workspace, #plan-access) .btn.secondary { background: #fffdf9; border-color: #a8b5a2; color: #506449; }
+:where(.welcome-frame, .workspace, #plan-access) .btn.secondary:hover { background: #e8eee4; border-color: #64795d; }
 :where(.welcome-frame, .workspace, #plan-access) input,
 :where(.welcome-frame, .workspace, #plan-access) select,
-:where(.welcome-frame, .workspace, #plan-access) textarea { border-color: #7b9484; }
-:where(.welcome-frame, .workspace, #plan-access) .notice:not(.error) { background: #edf5ef; color: #355e4b; }
+:where(.welcome-frame, .workspace, #plan-access) textarea { border-color: #8f8b80; }
+:where(.welcome-frame, .workspace, #plan-access) .notice:not(.error) { background: #e8eee4; color: #506449; }
 .workspace .rail { background: #fffdf9; }
 .workspace .rail button { background: transparent; }
-.workspace .rail button[aria-current=page] { background: #e5f0e8; color: #355e4b; }
-.workspace .rail button[aria-current=page] svg { color: #355e4b; }
-.workspace .hero-next { border-color: #a9c8b3; background: #edf5ef; }
-.workspace .hero-next .eyebrow { color: #426852; }
-.workspace .result-welcome h1 { color: #294d3d; }
-.workspace .result-tile { background: #fffdf9; border-color: #d7e3da; }
-.workspace .result-tile:nth-child(even) { background: #fcf3f6; border-color: #e6d6de; }
-.workspace .result-tile:nth-child(even) .result-tile-icon { color: #87576a; }
-.workspace .result-tile:hover { background: #edf5ef; border-color: #789783; }
-.workspace .status { background: #e8f2eb; color: #355e4b; }
-.workspace .status.pending { background: #f9edf0; color: #805267; }
-.workspace .roadmap::before { border-color: #b7cebf; }
+.workspace .rail button[aria-current=page] { background: #e8eee4; color: #506449; }
+.workspace .rail button[aria-current=page] svg { color: #506449; }
+.workspace .hero-next { border-color: #cbd7c4; background: #e8eee4; }
+.workspace .hero-next .eyebrow { color: #506449; }
+.workspace .result-welcome h1 { color: var(--ink); }
+.workspace .result-tile { background: #fffdf9; border-color: #dedbd1; }
+.workspace .result-tile .result-tile-icon { color: #506449; }
+.workspace .result-tile:hover { background: #e8eee4; border-color: #a8b5a2; }
+.workspace .status { background: #e8eee4; color: #506449; }
+.workspace .status.pending { background: #f6eeeb; color: #783f35; }
+.workspace .roadmap::before { border-color: #cbd7c4; }
 .workspace .milestone .node,
-.workspace .purchase-card .item-icon { color: #87576a; }
-.workspace .milestone.done { border-color: #a9c8b3; background: #edf5ef; }
-.workspace .milestone.done .node { background: #3f6551; color: white; }
-.workspace .milestone:last-child:not(.done) .node { background: #dcecdf; color: #355e4b; }
+.workspace .purchase-card .item-icon { color: #506449; }
+.workspace .milestone.done { border-color: #cbd7c4; background: #e8eee4; }
+.workspace .milestone.done .node { background: #64795d; color: white; }
+.workspace .milestone:last-child:not(.done) .node { background: #f1e2c3; color: #87612f; }
 .workspace .purchase-card[data-state=owned],
-.workspace .purchase-card[data-state=received] { border-color: #a9c8b3; }
+.workspace .purchase-card[data-state=received] { border-color: #cbd7c4; }
 #plan-access .plan-access-inner summary,
-#plan-access details:not([open]) > summary { color: #3d6550; }
+#plan-access details:not([open]) > summary { color: #506449; }
 #plan-access details[open] { border-color: #d7e3da; background: #fffdf9; }
