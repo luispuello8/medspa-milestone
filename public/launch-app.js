@@ -326,14 +326,17 @@ function beginReveal(){
  if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return false;
  try{plan=M.build(state.answers);}catch(err){return false;}
  revealActive=true;
+ window.MMPlanAccess?.beforeRender?.();
+ var accessBox=document.getElementById('plan-access');if(accessBox)accessBox.hidden=true;
  var w=M.welcome(state.answers,plan,state.work),services=M.label('services',state.answers.services),tools=(state.answers.digital||[]).map(function(k){return M.label('digital',k);}).join(', ');
- root.innerHTML='<section class="frame welcome-frame synthesis-frame"><div class="synthesis-mark" aria-hidden="true"><svg viewBox="0 0 78 46"><path class="synthesis-base" d="M5 39 H20 V30 H35 V21 H50 V12 H65"/><path pathLength="100" class="synthesis-lit" d="M5 39 H20 V30 H35 V21 H50 V12 H65"/><path class="synthesis-star" d="M65 0 Q66 5 71 6 Q66 7 65 12 Q64 7 59 6 Q64 5 65 0Z"/></svg></div><p class="eyebrow">Medspa Milestone</p><h1 tabindex="-1">Your plan is coming together.</h1><div class="synthesis-lines" aria-label="Your plan summary"><p>'+esc('Services: '+services)+'</p><p>'+esc(tools?'Existing tools: '+tools:'Your digital starting point is identified.')+'</p><p>'+esc(w.next?'Your next priority: '+w.next.title:'Your preparation record is ready.')+'</p></div>'+btn('View my plan now','skip-reveal','','link')+'</section>';
+ root.innerHTML='<section class="frame welcome-frame synthesis-frame"><div class="synthesis-mark" aria-hidden="true"><img class="synthesis-emblem" src="/favicon.svg" alt=""><svg viewBox="0 0 78 46"><path class="synthesis-base" d="M5 39 H20 V30 H35 V21 H50 V12 H65"/><path pathLength="100" class="synthesis-lit" d="M5 39 H20 V30 H35 V21 H50 V12 H65"/><path class="synthesis-star" d="M65 0 Q66 5 71 6 Q66 7 65 12 Q64 7 59 6 Q64 5 65 0Z"/></svg></div><p class="eyebrow">Medspa Milestone</p><h1 tabindex="-1">Your plan is coming together.</h1><div class="synthesis-lines" aria-label="Your plan summary"><p>'+esc('Services: '+services)+'</p><p>'+esc(tools?'Existing tools: '+tools:'Your digital starting point is identified.')+'</p><p>'+esc(w.next?'Your next priority: '+w.next.title:'Your preparation record is ready.')+'</p></div>'+btn('View my plan now','skip-reveal','','link')+'</section>';
  var h=root.querySelector('h1');if(h)h.focus({preventScroll:true});
- revealTimer=setTimeout(finishReveal,2400);return true;
+ revealTimer=setTimeout(finishReveal,2500);return true;
 }
 function finishReveal(){if(!revealActive)return;clearTimeout(revealTimer);revealActive=false;render(true);}
 function render(focus){
  if(revealActive)return;
+ window.MMPlanAccess?.beforeRender?.();
  if(state.phase!=='assessment'){try{plan=M.build(state.answers);}catch(err){state.phase='assessment';state.step=0;save();}}
  var content=(volatile?'<p class="notice error" role="status">Browser storage is unavailable. Keep your PDF before closing this tab.</p>':'')+
   (state.phase==='assessment'?assessment():state.phase==='result'?onboardingSummary():workspace());
@@ -510,7 +513,7 @@ root.addEventListener('submit',function(ev){
 });
 /* Explicit cloud-save bridge. Never send notes, vendor names, inbox or clinical information. */
 window.MMPlanBridge={
- phase:function(){return state.phase;},
+ phase:function(){return revealActive?'reveal':state.phase;},
  firstName:function(){return state.sample?'':state.firstName||'';},
  setFirstName:function(name){if(state.sample)return;state.firstName=String(name||'').trim().slice(0,60);save();},
  isSample:function(){return !!state.sample;},
