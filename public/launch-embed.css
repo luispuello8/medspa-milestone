@@ -1,0 +1,10 @@
+/* Inside the landing-page popup: no site header or footer; the popup supplies its own bar. */
+html.embedded, html.embedded body { background: #fbf6ee; }
+html.embedded .launch-header, html.embedded .launch-footer, html.embedded .skip { display: none !important; }
+html.embedded .frame { margin-top: clamp(6px, 2vh, 18px); border-color: transparent; box-shadow: none; background: transparent; }
+/* Smoother question changes everywhere: a soft fade and glide, with a slight blur clearing. */
+@media (prefers-reduced-motion: no-preference) {
+  .assessment-frame.is-step-change .question-head, .assessment-frame.is-step-change .choices { animation: mm-glide .46s cubic-bezier(.22, 1, .36, 1) both; }
+  .assessment-frame.is-step-change .choices { animation-delay: 60ms; }
+  @keyframes mm-glide { from { opacity: 0; transform: translateY(12px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+}

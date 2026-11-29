@@ -1,0 +1,36 @@
+/* The assessment opens over the landing page: blurred page behind, an elegant sheet in front. */
+html.mm-modal-lock, html.mm-modal-lock body { overflow: hidden; }
+.mm-modal {
+  border: 0; padding: 0; margin: auto; color: #3b241b;
+  width: min(760px, calc(100% - 32px)); height: min(880px, calc(100% - 48px));
+  max-width: none; max-height: none; border-radius: 26px; overflow: hidden;
+  background: #fbf6ee; box-shadow: 0 50px 120px -36px rgba(59, 36, 27, .5), 0 0 0 1px rgba(201, 161, 106, .28);
+  display: none; flex-direction: column;
+  opacity: 0; transform: translateY(18px) scale(.985);
+  transition: opacity .42s cubic-bezier(.22, 1, .36, 1), transform .42s cubic-bezier(.22, 1, .36, 1);
+}
+.mm-modal[open] { display: flex; }
+.mm-modal.is-open { opacity: 1; transform: none; }
+.mm-modal::backdrop { background: rgba(43, 26, 18, 0); backdrop-filter: blur(0); -webkit-backdrop-filter: blur(0); transition: background .42s ease, backdrop-filter .42s ease; }
+.mm-modal.is-open::backdrop { background: rgba(43, 26, 18, .30); backdrop-filter: blur(12px) saturate(1.05); -webkit-backdrop-filter: blur(12px) saturate(1.05); }
+.mm-modal-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px 10px 22px; border-bottom: 1px solid rgba(201, 161, 106, .25); background: #fbf6ee; }
+.mm-modal-brand { display: flex; align-items: center; gap: 10px; font-family: "Bodoni Moda", Georgia, serif; font-size: 20px; color: #3b241b; }
+.mm-modal-brand img { width: 40px; height: 30px; }
+.mm-modal-close { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(89, 66, 53, .22); background: #fff; color: #3b241b; display: grid; place-items: center; cursor: pointer; transition: background .2s, transform .2s; }
+.mm-modal-close:hover { background: #f6ece0; transform: rotate(90deg); }
+.mm-modal-close:focus-visible { outline: 3px solid #914524; outline-offset: 2px; }
+.mm-modal-body { position: relative; flex: 1; min-height: 0; }
+.mm-modal iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fbf6ee; opacity: 0; transition: opacity .35s ease; }
+.mm-modal iframe.is-ready { opacity: 1; }
+.mm-modal-loading { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 14px; color: #6b5245; font: 500 15px/1.4 Inter, system-ui, sans-serif; transition: opacity .3s; }
+.mm-modal-loading img { width: 64px; animation: mm-modal-breathe 1.6s ease-in-out infinite; }
+.mm-modal-loading.is-hidden { opacity: 0; pointer-events: none; }
+@keyframes mm-modal-breathe { 0%, 100% { opacity: .55; transform: translateY(2px); } 50% { opacity: 1; transform: none; } }
+@media (max-width: 640px) {
+  .mm-modal { width: 100%; height: calc(100dvh - 10px); margin: auto 0 0; border-radius: 24px 24px 0 0; transform: translateY(48px); }
+  .mm-modal-bar { padding-left: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mm-modal, .mm-modal::backdrop, .mm-modal iframe { transition: none; transform: none; }
+  .mm-modal-loading img { animation: none; }
+}

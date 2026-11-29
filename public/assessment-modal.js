@@ -1,0 +1,43 @@
+/* Open the assessment over the landing page instead of leaving it. Links keep href="/assessment" as a fallback. */
+(function () {
+  'use strict';
+  if (!window.HTMLDialogElement) return;
+  var dialog = null, frame = null, loading = null, lastFocus = null;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function build() {
+    dialog = document.createElement('dialog');
+    dialog.className = 'mm-modal';
+    dialog.setAttribute('aria-label', 'Build your free medspa plan');
+    dialog.innerHTML = '<div class="mm-modal-bar"><span class="mm-modal-brand"><img src="/favicon.svg" alt="">Medspa Milestone</span>' +
+      '<button type="button" class="mm-modal-close" aria-label="Close and return to the page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
+      '<div class="mm-modal-body"><div class="mm-modal-loading" role="status"><img src="/favicon.svg" alt="">Preparing your questions…</div><iframe title="Your free medspa plan"></iframe></div>';
+    document.body.appendChild(dialog);
+    frame = dialog.querySelector('iframe');
+    loading = dialog.querySelector('.mm-modal-loading');
+    frame.addEventListener('load', function () { frame.classList.add('is-ready'); loading.classList.add('is-hidden'); });
+    dialog.querySelector('.mm-modal-close').addEventListener('click', close);
+    dialog.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) close(); });
+  }
+  function open() {
+    if (!dialog) build();
+    lastFocus = document.activeElement; var keepY = window.scrollY;
+    if (!frame.src) frame.src = '/assessment?embed=1';
+    document.documentElement.classList.add('mm-modal-lock');
+    dialog.showModal(); window.scrollTo(0, keepY);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { dialog.classList.add('is-open'); }); });
+  }
+  function close() {
+    if (!dialog || !dialog.open) return;
+    dialog.classList.remove('is-open');
+    var y = window.scrollY; setTimeout(function () { dialog.close(); window.scrollTo(0, y); document.documentElement.classList.remove('mm-modal-lock'); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }, reduce ? 0 : 400);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="/assessment"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); open();
+  });
+  window.addEventListener('message', function (e) {
+    if (e.origin === location.origin && e.data && e.data.mm === 'close-assessment') close();
+  });
+})();
