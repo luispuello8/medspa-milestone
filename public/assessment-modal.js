@@ -22,13 +22,14 @@
   function open() {
     if (!dialog) build();
     openingPlan = false;
-    dialog.classList.remove('mm-full-plan');
+    // If storage was unavailable, the existing live results frame must stay full-screen.
+    var keepFullPlan = dialog.classList.contains('mm-full-plan');
     lastFocus = document.activeElement; var keepY = window.scrollY;
     if (!frame.src) frame.src = '/assessment?embed=1';
     document.documentElement.classList.add('mm-modal-lock');
     dialog.showModal(); window.scrollTo(0, keepY);
     document.body.style.transformOrigin = '50% ' + Math.round(keepY + window.innerHeight / 2) + 'px';
-    requestAnimationFrame(function () { requestAnimationFrame(function () { dialog.classList.add('is-open'); document.documentElement.classList.add('mm-modal-depth'); }); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { dialog.classList.add('is-open'); if (!keepFullPlan) document.documentElement.classList.add('mm-modal-depth'); }); });
   }
   function close() {
     if (!dialog || !dialog.open || openingPlan) return;
