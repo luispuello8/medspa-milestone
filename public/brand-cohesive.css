@@ -71,3 +71,22 @@ body:has(.launch-header) input:focus-visible, body:has(.launch-header) select:fo
 @media (prefers-reduced-motion: reduce) {
   .btn, .choice, .mm-modal { transition: none !important; }
 }
+
+/* Every landing-page entry into the same assessment uses the same primary action. */
+body .btn[href="/assessment"], .opening-day-action .opening-day-btn[href="/assessment"] {
+  background: var(--mm-sage);
+  border-color: var(--mm-sage);
+  color: #fff !important;
+  border-radius: 10px;
+}
+body .btn[href="/assessment"]:hover, .opening-day-action .opening-day-btn[href="/assessment"]:hover {
+  background: var(--mm-sage-dark);
+  border-color: var(--mm-sage-dark);
+  color: #fff !important;
+}
+.opening-day-btn[href="/assessment"] svg { color: #fff; }
+#demo .choice[aria-pressed=true] { background: var(--mm-sage-soft); border-color: var(--mm-sage); box-shadow: inset 0 0 0 1px var(--mm-sage); }
+#demo .choice[aria-pressed=true]::before { background: var(--mm-sage); border-color: var(--mm-sage); }
+html.embedded, html.embedded body, .mm-modal, .mm-modal-bar, .mm-modal iframe { background: var(--mm-ivory); }
+.assessment-frame .choice[aria-pressed=true]:focus:not(:focus-visible) { outline: none; }
+.brand-mark { filter: drop-shadow(0 0 3px #e6bf7966); }
