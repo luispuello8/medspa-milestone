@@ -1,0 +1,93 @@
+import {preference,setPreference,unsubscribe,runFollowUps} from "./test-followups.mjs";
+import {checkoutConfig,startTestCheckout,handleTestWebhook} from "./test-checkout.mjs";
+/* Staging-only saved-plan API. Never deploy until the security checklist is passed. */
+const DAY=86400000, COOKIE="__Host-mm_plan", LIMIT=32768;
+const allowed={
+ blocker:["business","location","room","suppliers","digital","costs","unsure"],stage:["exploring","planning","preparing","operating"],
+ services:["skin","micro","inject","devices","body","unsure"],microDevice:["owned","consider","unsure"],
+ role:["np","rn","md","esthetician","other","unsure"],foundation:["new","started","reviewed"],location:["looking","found","secured"],team:["solo","team","shared","unsure"],
+ owned:["chair","light","stool","trolley","storage","linens"],suppliers:["new","started","accounts"],digital:["domain","email","booking","website","payments"],platform:["ar","gg","square","other","unsure"],email:["google","microsoft","unsure"],budget:["under5","5to15","15to40","over40","unsure"],
+ region:"Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|District of Columbia|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming|undecided".split("|")
+};
+const costIds="deposit professional rent utilities software insurance cleaning staff skin-stock micro-device micro-packs micro-service energy-device energy-supply inject-stock body-supply".split(" ");
+const taskIds="region services scope entity space rent suppliers room tech costs documents opening micro-quote energy-quote inject-quote body-review staff-review".split(" ");
+const isObj=x=>!!x&&typeof x==="object"&&!Array.isArray(x);
+const date=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&!Number.isNaN(Date.parse(x))?x:"";
+function amount(x,max=9999999){if(x===""||x==null)return "";if(typeof x!=="string"&&typeof x!=="number")throw Error("Invalid amount");const n=Number(x);if(!Number.isFinite(n)||n<0||n>max)throw Error("Invalid amount");return String(n);}
+export function cleanSnapshot(raw){
+ if(!isObj(raw)||!isObj(raw.answers))throw Error("Invalid plan");
+ const a=raw.answers,o={};
+ for(const [k,options] of Object.entries(allowed)){
+ const multi=["services","owned","digital"].includes(k),v=a[k];
+ if(multi){if(!Array.isArray(v)||v.length>options.length||v.some(x=>!options.includes(x)))throw Error("Invalid answer");o[k]=[...new Set(v)];}
+ else if(v!==undefined&&v!==""){if(!options.includes(v))throw Error("Invalid answer");o[k]=v;}
+ }
+ for(const k of ["blocker","stage","role","foundation","location","team","suppliers","budget","region"])if(!o[k])throw Error("Incomplete profile");
+ if(!o.services.length||(o.services.includes("unsure")&&o.services.length>1)||o.services.includes("micro")&&!o.microDevice||o.digital.includes("booking")&&!o.platform||!o.digital.includes("email")&&!o.email)throw Error("Incomplete profile");
+ o.target=date(a.target);
+ const w=isObj(raw.work)?raw.work:{},out={tasks:{},purchases:{},costs:{},vendors:{}};
+ for(const k of taskIds){const x=w.tasks?.[k];if(isObj(x))out.tasks[k]={done:x.done===true,due:date(x.due),needsReview:x.needsReview===true};}
+ for(const k of allowed.owned){const x=w.purchases?.[k];if(isObj(x)&&["planned","owned","ordered","received","skip"].includes(x.status))out.purchases[k]={status:x.status,cost:amount(x.cost),date:date(x.date)};}
+ for(const k of costIds){const x=w.costs?.[k];if(isObj(x))out.costs[k]={amount:amount(x.amount),quantity:amount(x.quantity,100000),status:["estimate","quote","actual"].includes(x.status)?x.status:"estimate",cadence:["monthly","quarterly","annual"].includes(x.cadence)?x.cadence:"monthly",due:date(x.due)};}
+ for(const k of ["ar","gg","square","circadia","face-reality","hydrafacial","skinpen","zemits"]){const x=w.vendors?.[k];if(isObj(x)&&["research","contacted","quoted","skip"].includes(x.status))out.vendors[k]={status:x.status};}
+ const softwareSlots=["practice","booking","email","website","forms","sms","crm","payments","other"],capabilities=["booking","forms","sms","crm","website","payments","charting","email"];
+ out.softwareMode=w.softwareMode==="itemized"?"itemized":"aggregate";
+ out.softwareEntries={};
+ for(const k of softwareSlots){const e=w.softwareEntries?.[k];if(!isObj(e))continue;
+  if(!["fixed","seat","combined"].includes(e.pricing)||!["monthly","quarterly","annual"].includes(e.cadence)||!["estimate","quote","actual"].includes(e.status))throw Error("Invalid software entry");
+  const seatCount=x=>{const n=amount(x,1000);if(n!==""&&!Number.isInteger(Number(n)))throw Error("Invalid seat count");return n;};
+  if(!Array.isArray(e.features)||e.features.length>capabilities.length||e.features.some(f=>!capabilities.includes(f)))throw Error("Invalid software capability");
+  out.softwareEntries[k]={pricing:e.pricing,base:amount(e.base),seatPrice:amount(e.seatPrice),seats:seatCount(e.seats),nextSeats:seatCount(e.nextSeats),cadence:e.cadence,due:date(e.due),status:e.status,features:[...new Set(e.features)]};
+ }
+ const x=w.softwareComparison;if(isObj(x))out.softwareComparison={current:amount(x.current),alternative:amount(x.alternative),verified:x.verified===true};
+ return {answers:o,work:out};
+}
+const json=(value,status=200,headers={})=>Response.json(value,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer",...headers}});
+const rand=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,"0")).join("");
+async function hash(s){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s))),b=>b.toString(16).padStart(2,"0")).join("");}
+const query=(env,sql,...args)=>env.DB.prepare(sql).bind(...args);
+const emailOf=x=>typeof x==="string"&&x.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.trim())?x.trim().toLowerCase():"";
+function ready(env,url){return !!(env.DB&&env.PLAN_ORIGIN===url.origin&&url.protocol==="https:"&&env.RESEND_API_KEY&&env.PLAN_FROM_EMAIL&&env.RATE_PEPPER&&env.TURNSTILE_SECRET&&env.TURNSTILE_SITE_KEY);}
+async function body(req){if(!req.headers.get("content-type")?.startsWith("application/json"))throw Error("Expected JSON");const reader=req.body?.getReader();if(!reader)throw Error("Body required");let size=0,parts=[];for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>LIMIT){await reader.cancel();throw Error("Request too large");}parts.push(value);}const buffer=new Uint8Array(size);let i=0;for(const p of parts){buffer.set(p,i);i+=p.length;}return JSON.parse(new TextDecoder().decode(buffer));}
+async function rate(env,key,max){const bucket=Math.floor(Date.now()/3600000),id=await hash(env.RATE_PEPPER+"|"+key+"|"+bucket);const r=await query(env,"INSERT INTO plan_rate_limits(key,count,expires_at) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET count=count+1 RETURNING count",id,(bucket+2)*3600000).first();return r.count<=max;}
+async function challenge(req,env,token){if(typeof token!=="string"||token.length>2048||!token)return false;const params=new URLSearchParams({secret:env.TURNSTILE_SECRET,response:token,remoteip:req.headers.get("CF-Connecting-IP")||""});const r=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",body:params});if(!r.ok)return false;const v=await r.json();return v.success===true&&v.hostname===new URL(env.PLAN_ORIGIN).hostname&&v.action==="save_plan";}
+function cookie(token,maxAge){return COOKIE+"="+token+"; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age="+maxAge;}
+function sessionToken(req){return req.headers.get("Cookie")?.split(";").map(x=>x.trim()).find(x=>x.startsWith(COOKIE+"="))?.slice(COOKIE.length+1);}
+async function session(req,env){const token=sessionToken(req);if(!token||!/^[a-f0-9]{64}$/.test(token))return null;return query(env,"SELECT p.id,p.snapshot,p.revision FROM plan_sessions s JOIN practice_plans p ON p.id=s.plan_id WHERE s.token_hash=? AND s.expires_at>? AND p.verified_at IS NOT NULL",await hash(token),Date.now()).first();}
+export function accessFor(gate,record,now=Date.now()){if(gate!=='test')return 'free-preview';return record&&record.source==='staging-test'&&record.revoked_at==null&&Number.isFinite(record.active_until)&&record.active_until>now?'paid-test':'free-saved';}
+async function access(env,id){if(env.PLAN_EXECUTION_GATE!=='test')return 'free-preview';return accessFor('test',await query(env,'SELECT source,active_until,revoked_at FROM plan_entitlements WHERE plan_id=?',id).first());}
+const emailLabels={skin:"Facials and skincare",micro:"Microneedling",inject:"Injectables",devices:"Laser or energy-based treatments",body:"Body treatments",unsure:"Services still being decided"};
+export function mailCopy(link,profile={}){
+ const services=(Array.isArray(profile.services)?profile.services:[]).filter(x=>Object.hasOwn(emailLabels,x)).map(x=>emailLabels[x]).join(", ")||"Your selected services";
+ const quick=profile.stage==="operating"?"Review recurring bills and upcoming renewals before adding new commitments.":profile.location==="secured"?"Review the requirements of your space and record existing equipment before ordering more.":profile.blocker==="digital"?"Check the capabilities already included in your existing tools before starting another subscription.":profile.blocker==="room"?"Confirm your intended services, room requirements and written quotes before buying equipment.":"Separate opening expenses, ongoing overhead and bills whose amounts are still unknown.";
+ const escape=x=>String(x).replace(/[&<>"']/g,y=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[y]));
+ const text="Your personalized Medspa Milestone plan is ready.\n\nYour planned services: "+services+"\n\nOne useful next step: "+quick+"\n\nOpen this one-time link within 30 minutes: "+link+"\nIf you did not request this email, ignore it.";
+ const html='<div style="background:#faf4eb;padding:24px;font-family:Arial,sans-serif;color:#3b241b"><div style="max-width:520px;margin:auto;background:#fffdf9;padding:26px;border:1px solid #e3d4c5;border-radius:12px"><p style="color:#94502f;font-size:13px;letter-spacing:2px">MEDSPA MILESTONE</p><h1 style="font:32px Georgia,serif">Your practice plan is ready.</h1><p>From uncertainty to clarity. We organized a starting plan around your answers.</p><p style="background:#f6eee4;padding:12px"><strong>Your planned services</strong><br>'+escape(services)+'</p><p><strong>One useful next step:</strong> '+escape(quick)+'</p><p><a style="display:inline-block;background:#914524;color:white;padding:14px 20px;border-radius:8px;text-decoration:none" href="'+escape(link)+'">Open my practice plan</a></p><p style="font-size:12px">One-time link, valid for 30 minutes. If you did not request this email, ignore it.</p></div></div>';
+ return {subject:"Your Medspa Milestone plan is ready",text,html};
+}
+async function issue(env,id,email,targetView="results"){const plan=await query(env,'SELECT snapshot FROM practice_plans WHERE id=?',id).first();if(!plan)throw Error('Plan not found');const profile=JSON.parse(plan.snapshot).answers;const token=rand(),digest=await hash(token),link=env.PLAN_ORIGIN+"/assessment.html#access="+token;await query(env,"INSERT INTO plan_links(token_hash,plan_id,expires_at,target_view) VALUES(?,?,?,?)",digest,id,Date.now()+30*60000,targetView==="guide"?"guide":"results").run();const r=await fetch("https://api.resend.com/emails",{method:"POST",headers:{Authorization:"Bearer "+env.RESEND_API_KEY,"Content-Type":"application/json","Idempotency-Key":digest},body:JSON.stringify({from:env.PLAN_FROM_EMAIL,to:[email],...mailCopy(link,profile)})});if(!r.ok){await query(env,"DELETE FROM plan_links WHERE token_hash=?",digest).run();throw Error("Email unavailable");}}
+export default {async fetch(req,env){
+ const url=new URL(req.url),path=url.pathname;
+ if(!path.startsWith("/api/plan/")){const asset=await env.ASSETS.fetch(req);if(path==="/assessment.html"||path==="/assessment"){const headers=new Headers(asset.headers);headers.set("Referrer-Policy","no-referrer");headers.set("Cache-Control","no-store");headers.set("X-Content-Type-Options","nosniff");headers.set("X-Frame-Options","DENY");return new Response(asset.body,{status:asset.status,headers});}return asset;}
+ if(path==="/api/plan/status"&&req.method==="GET")return json({available:ready(env,url),siteKey:ready(env,url)?env.TURNSTILE_SITE_KEY:null});
+ if(path==="/api/plan/unsubscribe")return unsubscribe(env,req,url);
+ if(!ready(env,url))return json({error:"Saved-plan service is not configured."},503);
+ if(path==="/api/plan/test-webhook"&&req.method==="POST")return handleTestWebhook(req,env);
+ if(req.method!=="GET"&&req.headers.get("Origin")!==env.PLAN_ORIGIN)return json({error:"Invalid origin."},403);
+ try{
+ if(path==="/api/plan/follow-up"&&req.method==="POST"){const p=await session(req,env);if(!p)return json({error:"Open your verified plan first."},401);const b=await body(req);if(typeof b.enabled!=="boolean")return json({error:"Choose whether to receive optional emails."},400);return json(await setPreference(env,p.id,b.enabled));}
+ if(path==="/api/plan/test-checkout"&&req.method==="POST"){const p=await session(req,env);if(!p)return json({error:"Open your verified plan first."},401);if(!checkoutConfig(env))return json({error:"Test checkout is disabled."},503);if(await access(env,p.id)!=="free-saved")return json({error:"This plan already has access."},409);return json(await startTestCheckout(env,p));}
+ if(req.method==="POST"&&(path==="/api/plan/request"||path==="/api/plan/reopen")){
+ const b=await body(req),email=emailOf(b.email);if(!email)return json({error:"Enter a valid email."},400);
+ if(!await rate(env,"ip:"+(req.headers.get("CF-Connecting-IP")||"unknown"),10)||!await rate(env,"email:"+email,4))return json({error:"Too many attempts. Try again later."},429);
+ if(!await challenge(req,env,b.challenge))return json({error:"Please complete the verification and try again."},400);
+ if(path.endsWith("/request")){const snapshot=JSON.stringify(cleanSnapshot(b.snapshot)),id=crypto.randomUUID(),now=Date.now();await query(env,"INSERT INTO practice_plans(id,email,snapshot,created_at,updated_at) VALUES(?,?,?,?,?)",id,email,snapshot,now,now).run();try{await issue(env,id,email,"guide");}catch(e){await query(env,"DELETE FROM practice_plans WHERE id=? AND verified_at IS NULL",id).run();throw e;}}
+ else{const p=await query(env,"SELECT id FROM practice_plans WHERE email=? AND verified_at IS NOT NULL ORDER BY updated_at DESC LIMIT 1",email).first();if(p)await issue(env,p.id,email);}
+ return json({message:"If the address can receive this request, check your email for a one-time link."},202);
+ }
+ if(path==="/api/plan/claim"&&req.method==="POST"){const b=await body(req),t=b.token;if(typeof t!=="string"||!/^[a-f0-9]{64}$/.test(t))return json({error:"Invalid or expired link."},400);const now=Date.now(),p=await query(env,"UPDATE plan_links SET used_at=? WHERE token_hash=? AND used_at IS NULL AND expires_at>? RETURNING plan_id,target_view",now,await hash(t),now).first();if(!p)return json({error:"Invalid or expired link."},400);const token=rand();await env.DB.batch([query(env,"UPDATE practice_plans SET verified_at=COALESCE(verified_at,?) WHERE id=?",now,p.plan_id),query(env,"INSERT INTO plan_sessions(token_hash,plan_id,expires_at) VALUES(?,?,?)",await hash(token),p.plan_id,now+30*DAY)]);return json({ok:true,targetView:["results","costs","digital","journey","purchases","guide"].includes(p.target_view)?p.target_view:"results"},200,{"Set-Cookie":cookie(token,30*86400)});}
+ if(path==="/api/plan/current"&&(req.method==="GET"||req.method==="PUT")){const p=await session(req,env);if(!p)return json({error:"Open a verified email link first."},401);const mode=await access(env,p.id);if(req.method==="GET")return json({snapshot:JSON.parse(p.snapshot),planId:p.id,revision:p.revision,access:mode,testCheckout:mode==="free-saved"&&!!checkoutConfig(env),followUp:await preference(env,p.id)});if(mode==="free-saved")return json({error:"Your free plan remains available. Online execution saves require an active workspace entitlement."},402);const b=await body(req),snapshot=JSON.stringify(cleanSnapshot(b.snapshot));if(b.planId!==p.id||!Number.isInteger(b.revision)||b.revision!==p.revision)return json({error:"A newer version exists. Reopen it before saving."},409);const result=await query(env,"UPDATE practice_plans SET snapshot=?, revision=revision+1, updated_at=? WHERE id=? AND revision=? RETURNING revision",snapshot,Date.now(),p.id,b.revision).first();if(!result)return json({error:"A newer version exists. Reopen it before saving."},409);return json({planId:p.id,revision:result.revision,access:mode});}
+ if(path==="/api/plan/logout"&&req.method==="POST"){const t=sessionToken(req);if(t&&/^[a-f0-9]{64}$/.test(t))await query(env,"DELETE FROM plan_sessions WHERE token_hash=?",await hash(t)).run();return json({ok:true},200,{"Set-Cookie":cookie("",0)});}
+ return json({error:"Not found."},404);
+ }catch(e){return json({error:"The saved-plan request could not be completed. Your local plan is unchanged."},400);}
+},async scheduled(event,env,ctx){await runFollowUps(env,event.scheduledTime||Date.now());}};

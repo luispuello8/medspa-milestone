@@ -8,6 +8,31 @@
 
 This brief consolidates the founder's conversations, a practitioner's discovery interviews, and the repository. It distinguishes the intended product from what exists. The founder's latest instructions take precedence over older notes. Update this document as decisions change; do not treat an earlier proposal as permanent approval.
 
+## Current implementation review — guided first action (November 28, 2026)
+
+The founder approved coding the research-informed **personal summary → explained roadmap → useful action → saved outcome** experience for review. This update builds on `chatgpt/personalized-assessment-v2`; it does not establish that either branch is on the public domain. The older implementation tables below describe their stated historical snapshot. For this development branch, use this section and the current code instead.
+
+- Keep the accepted homepage and the light ivory/champagne/sage identity. Refine the assessment result and guided product, with readable text, quiet line icons, a single highlighted next step, restrained transitions, and reduced-motion support.
+- One biggest challenge sets priority. Services, owned items, and existing technology remain multi-select inputs. Recognize existing progress before asking for more work.
+- Present one starting action and two expandable upcoming steps. Explain why the action fits the owner's answers. Future steps retain their real prerequisites; a roadmap preview does not mark anything complete.
+- **Latest founder refinement: introduce money later.** Remove the budget question from initial onboarding and keep cost-entry, rent-comparison and device-quote tasks out of the initial guided path. Preserve existing saved budgets and all full-plan cost features. The welcome should emphasize understanding, orientation and a useful next decision; cost planning is available when the owner chooses to explore it.
+- The optional cost action records an amount, billing frequency, and estimate/quote/bill status into the existing cost model. Show the monthly equivalent and a plainly labeled partial total. Unknown costs remain unknown; adding one bill does not complete the entire cost review. Broad cost ranges are a future content layer that must use maintained sources, assumptions and dates; do not invent prices or imply personalized quotes.
+- **Latest founder refinement: visibly illuminate the staircase after every completed assessment step.** Use a warm gold traveling highlight and soft glow, with a fuller star glow at the completed plan. Keep interaction immediate and replace movement with a steady highlight under reduced motion.
+- If the practice's state or services are unknown, guide the owner to update those answers. A completed checkbox cannot substitute for the missing information or for outside professional confirmation.
+- Keep example and personal progress separate. Entering the example, reloading, and returning must preserve partial assessment answers and recorded work. Example content is labeled and cannot be saved over an online personal plan.
+- Offer email saving after useful value, without forcing it before the first action. Online access still depends on the existing Worker, storage, and email configuration; a static review copy supports browser-local work only.
+- Existing vendors are recorded choices; comparison options are conditional suggestions. Showing Google, Square, or another provider is not a connection, partnership, or suitability guarantee.
+
+The implementation includes a personalized assessment/workspace, cost and roadmap rules, local progress, and optional server-backed plan-access code. It is broader than the early static-demo snapshot below. Paid fulfillment, production configuration, and the final paid scope require their own verification. The intended **$200 one-time** offer and optional fixed-scope technology setup remain the commercial direction.
+
+The November 28 beauty/UX research informs design hypotheses, not a claim that all women prefer one aesthetic or that these changes have demonstrated a conversion lift. Judge the review by whether a prospective owner understands her starting point, completes a useful action without narration, and can return to it.
+
+### Next phase after the onboarding review: report and action plan
+
+The founder's latest direction gives each surface a distinct job. The emailed report should be one coherent PDF: the owner's situation, recommended steps, and the reasons those steps fit. The app should reflect the same plan as an interactive action plan, with saved decisions and a clear place to resume. Generate both from the same structured practice/plan data so they cannot silently diverge. The report is a dated snapshot; the app reflects subsequent progress.
+
+An optional digital-setup consultation can be offered after delivering that value. Its scope, price, scheduling and fulfillment still need definition. A broader business discussion was raised as a possibility, not a finalized service or a reason to replace the product. This current coding pass records that direction; it does not implement emailed PDF delivery, a consultation checkout, or a new service promise. Refine the result page and report together after the founder reviews the onboarding.
+
 ## Latest founder alignment — outcome-first product experience (November 28, 2026)
 
 This section supersedes earlier funnel, CTA, demo and design descriptions where they conflict. It records the founder's latest decisions and agreed direction, not a claim that these features are deployed.
@@ -23,6 +48,9 @@ This section supersedes earlier funnel, CTA, demo and design descriptions where 
 5. A polished personalized results email contains useful recommendations and a secure link back into the same private practice workspace. Immediate web results and email return both open the same plan; no repeated onboarding, no second sales questionnaire, no public links exposing business data. Email requires actual delivery infrastructure and consent for marketing separately. A PDF is a portable snapshot, not a second disconnected plan.
 6. Purchase unlocks continued use of the workspace already created, with saved progress, operating cost management and supported launch activities. No re-entry of answers or starting over. Current intended price remains $200 one-time, not a validated or finalized public offer; access duration, scope, support and terms still need agreement.
 7. Optional fixed-scope Digital Foundation IT implementation is offered in context when a customer needs help executing technology decisions. Owner retains account control; clinical content and professional judgments remain with qualified people.
+
+### Additional industry knowledge
+See [Industry knowledge — avoidable launch costs](docs/industry-knowledge-cost-protection.md) for the founder's supplied Google AI research. Treat its numeric benchmarks and business model proposals as unverified; the founder explicitly instructed us not to change direction. Use relevant risk checks in the existing launch companion, not a new product or price structure.
 
 ### What the app must understand
 Build around real opening and back-office decisions: location/lease, utilities and sink/plumbing questions, equipment exact model and maintenance, authorized suppliers, startup supplies and recurring tips/cartridges, product brands and account requirements, software plan capabilities and overlaps, booking/payment/forms/charting configuration, domain/email/phone/security/hardware, cleaning/waste, insurance, payroll/bookkeeping and renewals. Research relevant examples such as Circadia, Face Reality, Zemits, HydraFacial, SkinPen, Aesthetic Record, GlossGenius and Square; these names are examples to evaluate, not automatic recommendations or endorsements. Keep verified plan/model/source/date and unresolved questions with recommendations. Unknown costs are quote needed, never zero. Distinguish opening costs, recurring overhead, usage-based expenses, periodic renewals and actual cash due dates without double counting. Changes to services or equipment should propagate to relevant records while preserving unaffected progress.
