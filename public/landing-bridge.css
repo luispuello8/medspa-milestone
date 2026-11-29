@@ -70,13 +70,11 @@ body .btn[data-bridge-cta]:hover { background:var(--mm-sage-dark); border-color:
 
 /* Fishing-line illustration in the technology example (one-time, decorative). */
 .tool-chaos { position:relative; }
-.tool-lines { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; z-index:3; }
+.tool-lines { position:absolute; left:0; top:0; width:100%; height:calc(100% + 120px); overflow:visible; pointer-events:none; z-index:3; }
 .tool-lines path { fill:none; stroke:#8f7f6c; stroke-width:1.1; stroke-linecap:round; stroke-linejoin:round; }
-.tool-newcomers { position:absolute; left:0; right:0; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; padding:0 12px; pointer-events:none; z-index:4; }
-.tool-newcomer { display:inline-flex; align-items:center; gap:7px; padding:6px 11px 6px 6px; background:#fffdf9; border:1px solid #ddd3c6; border-radius:999px; box-shadow:0 6px 16px #35332e1f; font:600 13px/1 Inter, Arial, sans-serif; color:#35332e; }
-.tool-newcomer-logo { width:22px; height:22px; border-radius:6px; overflow:hidden; display:grid; place-items:center; background:#fff; }
-.tool-newcomer-logo img, .tool-newcomer-logo svg { width:100%; height:100%; display:block; }
-.tool-newcomer-logo svg { width:16px; height:16px; }
+.tool-edge { position:absolute; left:0; overflow:visible; pointer-events:none; z-index:2; }
+.tool-fish { position:absolute; left:0; top:0; width:34px; height:34px; border-radius:50%; background:#fffdf9; border:1px solid #ddd3c6; box-shadow:0 6px 14px #35332e26; display:grid; place-items:center; overflow:hidden; pointer-events:none; z-index:4; }
+.tool-fish img { width:24px; height:24px; display:block; }
+.tool-fish svg { width:18px; height:18px; display:block; }
 .tool-question { transition:opacity .35s ease; }
 .tool-chaos.is-crowded .tool-question { opacity:.15; }
-@media(max-width:520px){ .tool-newcomers { gap:6px; padding:0 8px; } .tool-newcomer { font-size:12px; padding:5px 9px 5px 5px; gap:6px; } .tool-newcomer-logo { width:20px; height:20px; } }
