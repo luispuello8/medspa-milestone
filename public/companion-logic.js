@@ -29,7 +29,7 @@
   /* The road as the home screen draws it: her menu, six areas as stairs, and opening day as the star. */
   function road(g) {
     var m = g.menu, menuNext = !!(g.next && g.next.kind === 'menu');
-    var stairs = [{ id: 'menu', kind: 'menu', name: 'Menu', state: m.done ? 'lit' : menuNext ? 'next' : 'open', note: m.done ? m.now.length + ' to open with' : 'Choose what you open with' }];
+    var stairs = [{ id: 'menu', kind: 'menu', name: 'Vision', state: m.done ? 'lit' : menuNext ? 'next' : 'open', note: m.done ? m.now.length + ' to open with' : 'Build your vision' }];
     var star = null;
     g.areas.forEach(function (a) {
       var item = { id: a.id, kind: 'area', name: a.name, state: a.done ? 'lit' : a.review ? 'review' : a.status === 'next' ? 'next' : a.locked ? 'locked' : 'open', note: a.done ? (a.litNote || 'Done') : a.locked ? 'Opens after ' + a.unlockedBy.join(' and ') : a.doneCount + ' of ' + a.total + ' done' };
