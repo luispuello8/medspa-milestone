@@ -1,6 +1,7 @@
 /* Candle 01 only. No styling changes to the other milestones. */
 .mmv-flow{--mmv-rose:#95536b;--mmv-deep:#794258;--mmv-blush:#f4e3e7;--mmv-paper:#fffaf3}
 .mmv-flow .c-panel{background:#faf7f2}.mmv-flow .c-segs .is-on{background:var(--mmv-rose)}.mmv-page{overflow-x:hidden}
+.mmv-examples{display:grid;gap:10px;margin-top:6px}.mmv-examples-intro,.mmv-examples-foot{margin:0;font-size:13px;color:var(--ink-2)}.mmv-singles .mmv-kicker{margin:14px 0 2px}.mmv-singles summary{font-weight:600}.mmv-name label{display:grid;gap:6px;font-weight:600}.mmv-name input{font:inherit;font-weight:400;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;min-height:46px;width:100%;box-sizing:border-box}
 .mmv-content{width:100%;max-width:820px;margin:0 auto;padding:18px 22px 0;display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:18px;align-content:start;color:var(--ink)}
 .mmv-head{display:grid;gap:8px}.mmv-head h1{font:500 clamp(30px,5.6vw,47px)/1.08 var(--serif);letter-spacing:-.035em}.mmv-head>p:last-child:not(.mmv-kicker){font-size:14px;color:var(--ink-2);max-width:590px}
 .mmv-kicker{font-size:10px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:var(--mmv-rose)}

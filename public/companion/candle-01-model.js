@@ -21,7 +21,9 @@ function write(method,...args){return host.change(p=>host.G[method](p,host.knowl
 function updatePref(id,patch){const v=vision(),x=find(v,id);if(!x)return v;const p=preference(v,x);return write('setPreference',id,{...p,...patch})}
 function intent(id,value){const v=vision(),s=arr(v.services).find(s=>s.id===id);return write(s?'setIntent':'setTreatmentIntent',id,value)}
 function complete(path){if(!vision().canSave)return vision();return host.change(p=>host.G.saveVision(p,host.knowledge,host.today(),path==='discover'?'discover':'know')).vision}
-return {vision,items,targets,find,group,preference,write,updatePref,intent,complete,toggle};
+/* Her working name: the existing practice_name blank. It stays on her device and checks nothing. */
+function name(value){return host.change(p=>host.G.setBlank(p,host.knowledge,'practice_name',String(value||''))).practiceName||''}
+return {vision,items,targets,find,group,preference,write,updatePref,intent,complete,toggle,name};
 }
 root.MMCandle01Model={create};
 })(typeof window !== 'undefined' ? window : globalThis);

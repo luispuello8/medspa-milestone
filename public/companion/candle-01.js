@@ -129,6 +129,10 @@ layer.addEventListener('change',ev=>{
   }
   M.intent(id,value);redraw();return
  }
+ if(field==='practice'){
+  // Saved as she leaves the field. The cover follows without redrawing, so her place on the page is kept.
+  const saved=M.name(value);input.value=saved;const cover=page.querySelector('.mmv-menu-cover-copy h2');if(cover)cover.textContent=saved||'Your future practice.';return
+ }
  if(field==='other'){
   const x=M.find(M.vision(),id);if(!x)return;
   const p=M.preference(M.vision(),x),g=M.group(M.vision(),x);
