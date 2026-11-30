@@ -1,0 +1,702 @@
+{
+  "status": "research_draft_not_published",
+  "readOn": "2026-11-30",
+  "reviewBy": "2026-12-30",
+  "baselineLibrary": "2026-11-30.library.1",
+  "baseline": "claude/candle-01-relational:knowledge/research/library.json",
+  "extends": "design/research/candle-01-relational-expansion.json",
+  "method": "Official source web extraction and direct inspection of linked images; no signed-in account, checkout, local rights clearance, or automated live replay. Historical/held claims remain separate.",
+  "sources": [
+    {
+      "id": "src:pass3-ss-account",
+      "url": "https://skinscript.com/signup/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "No minimum order requirements",
+        "Shipping available in the United States and US Territories only."
+      ],
+      "locator": "Professional account benefits",
+      "method": "web-extracted text from official page; live browser replay pending"
+    },
+    {
+      "id": "src:pass3-ss-discovery",
+      "url": "https://skinscript.com/product/discovery-kit/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "This kit contains a total of 39 samples.",
+        "This kit is limited to 1 per account, per year.",
+        "active aesthetic or cosmetology license on file"
+      ],
+      "locator": "Product description and purchase restriction",
+      "method": "web-extracted text from official page; live browser replay pending"
+    },
+    {
+      "id": "src:pass3-ss-fundamentals",
+      "url": "https://skinscript.com/product/pro-bundle-the-fundamentals/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Professional Use Only.",
+        "4 enzymes and 4 masks",
+        "It allows for 64 facials"
+      ],
+      "locator": "Bundle description",
+      "method": "web-extracted text from official page; live browser replay pending"
+    },
+    {
+      "id": "src:pass3-ss-power",
+      "url": "https://skinscript.com/product/pro-bundle-the-power-pack/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Professional Use Only.",
+        "With enough supplies for 96 facials"
+      ],
+      "locator": "Bundle description",
+      "method": "web-extracted text from official page; live browser replay pending"
+    },
+    {
+      "id": "src:pass3-precision-single",
+      "url": "https://accessgudid.nlm.nih.gov/devices/00863221000323",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Catalog Number: F5SP013",
+        "Treatment kit which includes a sterile, disposable cartridge tip, a hydrogel, and a disposable sleeve."
+      ],
+      "locator": "Device Identifier information",
+      "method": "web-extracted text from official page; live browser replay pending",
+      "crawlFreshness": "indexed approximately two weeks before retrieval"
+    },
+    {
+      "id": "src:pass3-precision-case",
+      "url": "https://accessgudid.nlm.nih.gov/devices/00863221000354",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Catalog Number: F5SP014",
+        "Case of 24 count of Single Treatment Kits - SkinPen Precision"
+      ],
+      "locator": "Device Identifier information",
+      "method": "web-extracted text from official page; live browser replay pending",
+      "crawlFreshness": "indexed six days before retrieval"
+    },
+    {
+      "id": "src:pass3-circ-sample",
+      "url": "https://circadia.com/products/sample-pack",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Retail and Pro Treatment Sample Kit",
+        "Professional Samples Include:",
+        "Login to View Pricing"
+      ],
+      "locator": "Product heading, contents and price gate",
+      "method": "web-extracted text from official page; live browser replay pending"
+    },
+    {
+      "id": "src:pass3-circ-dream",
+      "url": "https://circadia.com/collections/physical-products/products/dream-signature-facial-complete-bundle",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Dream Signature Facial Complete Bundle",
+        "Login to View Pricing"
+      ],
+      "locator": "Product heading and price gate",
+      "method": "web-extracted text from official page; live browser replay pending"
+    },
+    {
+      "id": "src:pass3-circ-glass",
+      "url": "https://circadia.com/collections/new-products/products/glass-skin-professional-protocol",
+      "readOn": "2026-11-30",
+      "shows": [
+        "60-minute professional Glass Skin Protocol",
+        "should add the 30% Lactic Acid Peel separately.",
+        "Login to View Pricing"
+      ],
+      "locator": "Product description and price gate",
+      "method": "web-extracted text from official page; live browser replay pending"
+    },
+    {
+      "id": "src:pass3-circ-luxe",
+      "url": "https://circadia.com/collections/physical-products/products/luxe-lift-signature-facial-complete-bundle",
+      "readOn": "2026-11-30",
+      "shows": [
+        "$336.00",
+        "Complete Facial Treatments : 28",
+        "Your Treatment Cost: $12.00",
+        "Login to View Pricing"
+      ],
+      "locator": "Marketing text and account price gate",
+      "method": "web-extracted text from official page; live browser replay pending",
+      "disposition": "conflicting_visibility_held"
+    },
+    {
+      "id": "src:pass3-circ-c2o2",
+      "url": "https://circadia.com/collections/physical-products/products/c2o2-signature-facial-complete-bundle",
+      "readOn": "2026-11-30",
+      "shows": [
+        "C2O2 Acne Facial Protocol Complete Bundle",
+        "$725.00",
+        "Login to View Pricing"
+      ],
+      "locator": "Marketing heading and account price gate",
+      "method": "web-extracted text from official page; live browser replay pending",
+      "disposition": "conflicting_visibility_held"
+    },
+    {
+      "id": "src:pass3-face-faq",
+      "url": "https://facerealityskincare.com/pages/800-offer-faq",
+      "readOn": "2026-11-30",
+      "shows": [
+        "You pay $800 upfront for certification",
+        "$800 off a single product order of $1,200 or more",
+        "within 30 days"
+      ],
+      "locator": "Offer FAQ",
+      "method": "web-extracted text from official page; live browser replay pending"
+    },
+    {
+      "id": "src:pass3-face-training",
+      "url": "https://facerealityskincare.com/pages/certification-training",
+      "readOn": "2026-11-30",
+      "shows": [
+        "$800 discount code valid on one product order of $1,200 or more.",
+        "Valid for 30 days after completion of certification."
+      ],
+      "locator": "Training page offer conditions",
+      "method": "web-extracted text from official page; live browser replay pending"
+    },
+    {
+      "id": "src:pass3-celluma-pro",
+      "url": "https://www.celluma.com/products/celluma-pro",
+      "readOn": "2026-11-30",
+      "shows": [
+        "The PRO Series 2 is a large 3-mode, battery-powered LED light therapy panel.",
+        "$1,795.00 USD",
+        "$1,435"
+      ],
+      "locator": "Device description and price section",
+      "method": "web-extracted text from official page; live browser replay pending",
+      "disposition": "exact_generation_and_offer_review_required"
+    },
+    {
+      "id": "src:pass3-elite",
+      "url": "https://skinpeninternational.com/for-providers/skinpen-precision-elite/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "SkinPen® Precision Elite"
+      ],
+      "locator": "Product heading; international manufacturer page",
+      "method": "web-extracted text from official page; live browser replay pending"
+    },
+    {
+      "id": "src:pass3-elite-kit",
+      "url": "https://skinpeninternational.com/for-providers/single-use-precision-kit/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Single-use SkinPen® Precision Elite Treatment Kit",
+        "Skinfuse® Lift HG glide gel, 0.51oz (15 mL)",
+        "Skinfuse® Rescue Calming Complex, 0.34oz (10 mL)"
+      ],
+      "locator": "Kit identity and component sizes; international manufacturer page",
+      "method": "web-extracted text from official page; live browser replay pending"
+    },
+    {
+      "id": "src:pass3-image-account",
+      "url": "https://imageskincare.com/pages/the-image-skincare-advantage",
+      "readOn": "2026-11-30",
+      "shows": [
+        "PRO LOGIN"
+      ],
+      "locator": "Header; source of IMAGE wordmark candidate",
+      "method": "web-extracted text from official page; live browser replay pending"
+    }
+  ],
+  "products": [
+    {
+      "previousDraftId": "p:skin-script-discovery",
+      "proposedId": "prod:skin-script-discovery",
+      "brand": "brand:skin-script",
+      "name": "Discovery Kit",
+      "kind": "sample",
+      "package": {
+        "count": 39,
+        "unit": "samples"
+      },
+      "prices": [
+        {
+          "kind": "account",
+          "source": "src:pass3-ss-discovery"
+        }
+      ],
+      "sources": [
+        "src:pass3-ss-discovery",
+        "src:pass3-ss-account"
+      ],
+      "note": "One kit per account per year. Vendor requires an active aesthetic or cosmetology license for this item. Evaluation only, not opening stock.",
+      "status": "draft"
+    },
+    {
+      "previousDraftId": "p:skin-script-fundamentals",
+      "proposedId": "prod:skin-script-fundamentals",
+      "brand": "brand:skin-script",
+      "name": "Pro Bundle: The Fundamentals",
+      "kind": "bundle",
+      "package": {
+        "enzymes": 4,
+        "masks": 4
+      },
+      "yield": {
+        "treatments": 64,
+        "basis": "Manufacturer-stated facial yield; not measured actual usage.",
+        "source": "src:pass3-ss-fundamentals"
+      },
+      "prices": [
+        {
+          "kind": "account",
+          "source": "src:pass3-ss-fundamentals"
+        }
+      ],
+      "sources": [
+        "src:pass3-ss-fundamentals"
+      ],
+      "note": "Optional professional collection. Account pricing, actual usage and waste not established.",
+      "status": "draft"
+    },
+    {
+      "previousDraftId": "p:skin-script-power",
+      "proposedId": "prod:skin-script-power",
+      "brand": "brand:skin-script",
+      "name": "Pro Bundle: The Power Pack",
+      "kind": "bundle",
+      "yield": {
+        "treatments": 96,
+        "basis": "Manufacturer-stated facial yield; not measured actual usage.",
+        "source": "src:pass3-ss-power"
+      },
+      "prices": [
+        {
+          "kind": "account",
+          "source": "src:pass3-ss-power"
+        }
+      ],
+      "sources": [
+        "src:pass3-ss-power"
+      ],
+      "note": "Optional larger professional collection. No cost-per-treatment estimate.",
+      "status": "draft"
+    },
+    {
+      "previousDraftId": "p:skinpen-original-kit",
+      "proposedId": "prod:skinpen-precision-kit",
+      "brand": "brand:crown",
+      "name": "SkinPen Precision Treatment Kit",
+      "kind": "consumable",
+      "sku": "F5SP013",
+      "udi": "00863221000323",
+      "labeler": "Bellus Medical, LLC (as named in device registry)",
+      "package": {
+        "count": 1,
+        "unit": "treatment kit"
+      },
+      "prices": [
+        {
+          "kind": "quote",
+          "source": "src:pass3-precision-single"
+        }
+      ],
+      "sources": [
+        "src:pass3-precision-single"
+      ],
+      "note": "Registry identifies disposable cartridge tip, hydrogel and sleeve; price and current supplier stock require direct quote. Not compatible with Elite by inference.",
+      "status": "draft"
+    },
+    {
+      "previousDraftId": "p:skinpen-original-case24",
+      "proposedId": "prod:skinpen-precision-case24",
+      "brand": "brand:crown",
+      "name": "SkinPen Precision Treatment Kits, case of 24",
+      "kind": "consumable",
+      "sku": "F5SP014",
+      "udi": "00863221000354",
+      "package": {
+        "count": 24,
+        "unit": "single treatment kits"
+      },
+      "prices": [
+        {
+          "kind": "quote",
+          "source": "src:pass3-precision-case"
+        }
+      ],
+      "sources": [
+        "src:pass3-precision-case"
+      ],
+      "note": "Case packaging variant of original Precision kits, not a second per-visit purchase.",
+      "status": "draft"
+    }
+  ],
+  "amendments": [
+    {
+      "target": "brand:skin-script",
+      "sources": [
+        "src:pass3-ss-account"
+      ],
+      "candidate": {
+        "account": "Their US professional account page states there is no minimum order. Confirm account approval and delivered price."
+      }
+    },
+    {
+      "target": "prod:circadia-luxe",
+      "sources": [
+        "src:pass3-circ-luxe"
+      ],
+      "disposition": "held",
+      "candidateObservation": {
+        "displayedBundleAmount": 336,
+        "currency": "USD",
+        "vendorStatedYield": 28,
+        "vendorStatedTreatmentCost": 12
+      },
+      "note": "Web extraction exposes vendor marketing figures together with login gate. Claude's live browser did not reproduce the amounts. Keep account-only published price unchanged; no profit or cost estimate."
+    },
+    {
+      "target": "prod:circadia-c2o2",
+      "sources": [
+        "src:pass3-circ-c2o2"
+      ],
+      "disposition": "held_price_candidate",
+      "candidateObservation": {
+        "displayedBundleAmount": 725,
+        "currency": "USD"
+      },
+      "candidateRelationship": {
+        "service": "skin",
+        "treatments": [
+          "trt:acne"
+        ],
+        "relation": "explore"
+      },
+      "note": "Manufacturer names it an acne facial. Verify optional exploration link. Indexed price not corroborated in live browser; keep account-only published price. No automatic treatment requirements."
+    },
+    {
+      "target": "prod:circadia-glass",
+      "sources": [
+        "src:pass3-circ-glass"
+      ],
+      "candidate": {
+        "durationMinutes": 60
+      },
+      "note": "Vendor describes basic 60-minute offering. Advanced peel sold separately; no required dependency for the basic bundle."
+    },
+    {
+      "target": "prod:fr-training",
+      "ledger": "MMV-040",
+      "sources": [
+        "src:pass3-face-faq",
+        "src:pass3-face-training"
+      ],
+      "candidate": {
+        "conditionalCredit": 800,
+        "qualifyingOrderMinimum": 1200,
+        "daysAfterCompletion": 30,
+        "currency": "USD"
+      },
+      "note": "Both current extracted sources agree with Claude's correction. Keep training fee and inventory separate; no automatic discount deduction. Supersedes old unresolved $1000 threshold; preserve history."
+    },
+    {
+      "target": "prod:celluma-pro",
+      "ledger": "MMV-020",
+      "sources": [
+        "src:pass3-celluma-pro"
+      ],
+      "candidateObservation": {
+        "regularPublicPrice": 1795,
+        "promotionalPublicPrice": 1435,
+        "currency": "USD",
+        "modelOnPage": "PRO Series 2",
+        "promotionTerms": "Black Friday sale shown on page; confirm exact ending and current offer"
+      },
+      "note": "Preserve regular price and separate transient promotion. Verify whether existing MMV identity covers current Series 2 before changing model or thumbnail. Professional quote is distinct."
+    },
+    {
+      "target": "prod:skinpen-elite-kit",
+      "sources": [
+        "src:pass3-elite-kit"
+      ],
+      "candidate": {
+        "components": [
+          {
+            "name": "Skinfuse Lift HG glide gel",
+            "volumeMl": 15
+          },
+          {
+            "name": "Skinfuse Rescue Calming Complex",
+            "volumeMl": 10
+          }
+        ]
+      },
+      "note": "International product page. Current US pack, price and supplier confirmation remain open. No new commercial price or clinical instructions."
+    }
+  ],
+  "links": [
+    {
+      "subject": "prod:skin-script-discovery",
+      "service": "skin",
+      "treatments": [],
+      "need": "skincare",
+      "relation": "explore",
+      "note": "General professional line exploration; not mandatory for a particular treatment."
+    },
+    {
+      "subject": "prod:skin-script-fundamentals",
+      "service": "skin",
+      "treatments": [],
+      "need": "skincare",
+      "relation": "explore",
+      "note": "General professional line exploration; not mandatory for a particular treatment."
+    },
+    {
+      "subject": "prod:skin-script-power",
+      "service": "skin",
+      "treatments": [],
+      "need": "skincare",
+      "relation": "explore",
+      "note": "General professional line exploration; not mandatory for a particular treatment."
+    }
+  ],
+  "fits": [
+    {
+      "system": "prod:skinpen-precision",
+      "uses": "prod:skinpen-precision-kit",
+      "source": "src:pass3-precision-single",
+      "status": "draft",
+      "note": "Original Precision identity only; verify currently supplied US kit before publishing."
+    },
+    {
+      "subject": "prod:skinpen-precision-case24",
+      "of": "prod:skinpen-precision-kit",
+      "relation": "packaging_variant",
+      "count": 24,
+      "source": "src:pass3-precision-case",
+      "status": "draft"
+    }
+  ],
+  "assets": [
+    {
+      "id": "asset:pass3-ss-discovery",
+      "subject": "prod:skin-script-discovery",
+      "kind": "product_thumbnail",
+      "referenceUrl": "https://skinscript.com/wp-content/uploads/2026/04/DiscoveryKit2_optimized-300x300.webp",
+      "sourceUrl": "https://skinscript.com/product/discovery-kit/",
+      "attemptedOn": "2026-11-30",
+      "visualDescription": "Sample containers arranged in front of Discovery Kit pouch",
+      "referenceStatus": "visually_inspected",
+      "rights": "not_cleared",
+      "publicationStatus": "held",
+      "localPath": null,
+      "checksum": null,
+      "fallback": "kit",
+      "identityNote": "Reference asset only; do not hotlink or copy into production without appropriate usage review."
+    },
+    {
+      "id": "asset:pass3-ss-fundamentals",
+      "subject": "prod:skin-script-fundamentals",
+      "kind": "product_thumbnail",
+      "referenceUrl": "https://skinscript.com/wp-content/uploads/2025/04/Fundamentals2_Website-min-300x300.webp",
+      "sourceUrl": "https://skinscript.com/product/pro-bundle-the-fundamentals/",
+      "attemptedOn": "2026-11-30",
+      "visualDescription": "Photograph of boxed professional skincare assortment",
+      "referenceStatus": "visually_inspected",
+      "rights": "not_cleared",
+      "publicationStatus": "held",
+      "localPath": null,
+      "checksum": null,
+      "fallback": "kit",
+      "identityNote": "Reference asset only; do not hotlink or copy into production without appropriate usage review."
+    },
+    {
+      "id": "asset:pass3-ss-power",
+      "subject": "prod:skin-script-power",
+      "kind": "product_thumbnail",
+      "referenceUrl": "https://skinscript.com/wp-content/uploads/2025/04/PowerPack2_Website-min-300x300.webp",
+      "sourceUrl": "https://skinscript.com/product/pro-bundle-the-power-pack/",
+      "attemptedOn": "2026-11-30",
+      "visualDescription": "Photograph of larger boxed skincare assortment",
+      "referenceStatus": "visually_inspected",
+      "rights": "not_cleared",
+      "publicationStatus": "held",
+      "localPath": null,
+      "checksum": null,
+      "fallback": "kit",
+      "identityNote": "Reference asset only; do not hotlink or copy into production without appropriate usage review."
+    },
+    {
+      "id": "asset:pass3-circ-sample",
+      "subject": "prod:circadia-sample",
+      "kind": "product_thumbnail",
+      "referenceUrl": "https://circadia.com/cdn/shop/files/SampleBundle2.jpg?v=1726522793&width=3264",
+      "sourceUrl": "https://circadia.com/products/sample-pack",
+      "attemptedOn": "2026-11-30",
+      "visualDescription": "Branded sample tubes and jars with headband and brush",
+      "referenceStatus": "visually_inspected",
+      "rights": "not_cleared",
+      "publicationStatus": "held",
+      "localPath": null,
+      "checksum": null,
+      "fallback": "kit",
+      "identityNote": "Reference asset only; do not hotlink or copy into production without appropriate usage review."
+    },
+    {
+      "id": "asset:pass3-circ-dream",
+      "subject": "prod:circadia-dream",
+      "kind": "vendor_bundle_art",
+      "referenceUrl": "https://circadia.com/cdn/shop/files/CIR_Dream_Facial_bafffb97-b494-4124-a81e-19ce713ec91c.png?v=1791997443&width=1254",
+      "sourceUrl": "https://circadia.com/collections/physical-products/products/dream-signature-facial-complete-bundle",
+      "attemptedOn": "2026-11-30",
+      "visualDescription": "Named Dream bundle artwork with branded product lineup",
+      "referenceStatus": "visually_inspected",
+      "rights": "not_cleared",
+      "publicationStatus": "held",
+      "localPath": null,
+      "checksum": null,
+      "fallback": "kit",
+      "identityNote": "Reference asset only; do not hotlink or copy into production without appropriate usage review."
+    },
+    {
+      "id": "asset:pass3-circ-glass",
+      "subject": "prod:circadia-glass",
+      "kind": "product_thumbnail",
+      "referenceUrl": "https://circadia.com/cdn/shop/files/glass-skin-protocol-1_a61f01b0-1092-4503-a2e5-eb1a2d8d20eb.jpg?v=1791402441&width=1280",
+      "sourceUrl": "https://circadia.com/collections/new-products/products/glass-skin-professional-protocol",
+      "attemptedOn": "2026-11-30",
+      "visualDescription": "Product lineup from Glass Skin bundle page",
+      "referenceStatus": "visually_inspected",
+      "rights": "not_cleared",
+      "publicationStatus": "held",
+      "localPath": null,
+      "checksum": null,
+      "fallback": "kit",
+      "identityNote": "Reference asset only; do not hotlink or copy into production without appropriate usage review."
+    },
+    {
+      "id": "asset:pass3-skinpen-elite",
+      "subject": "prod:skinpen-elite",
+      "kind": "exact_model_thumbnail",
+      "referenceUrl": "https://skinpeninternational.com/wp-content/uploads/2025/12/image-40.png",
+      "sourceUrl": "https://skinpeninternational.com/for-providers/skinpen-precision-elite/",
+      "attemptedOn": "2026-11-30",
+      "visualDescription": "Blue handpiece visibly marked Precision Elite; not original Precision",
+      "referenceStatus": "visually_inspected",
+      "rights": "not_cleared",
+      "publicationStatus": "held",
+      "localPath": null,
+      "checksum": null,
+      "fallback": "micro",
+      "identityNote": "Reference asset only; do not hotlink or copy into production without appropriate usage review."
+    },
+    {
+      "id": "asset:pass3-circ-logo",
+      "subject": "brand:circadia",
+      "kind": "brand_mark",
+      "referenceUrl": "https://cdn.shopify.com/s/files/1/0820/7771/2682/files/hgfcx.png?v=1728595873&width=2048",
+      "sourceUrl": "https://circadia.com/collections/physical-products/products/luxe-lift-signature-facial-complete-bundle",
+      "attemptedOn": "2026-11-30",
+      "visualDescription": "Circadia emblem and wordmark",
+      "referenceStatus": "visually_inspected",
+      "rights": "not_cleared",
+      "publicationStatus": "held",
+      "localPath": null,
+      "checksum": null,
+      "fallback": "plain_text_brand_name",
+      "identityNote": "Reference asset only; do not hotlink or copy into production without appropriate usage review."
+    },
+    {
+      "id": "asset:pass3-face-logo",
+      "subject": "brand:face-reality",
+      "kind": "brand_mark",
+      "referenceUrl": "https://facerealityskincare.com/cdn/shop/files/FR_Logo_Rebrand_2024_Color_2.png?v=1788300217",
+      "sourceUrl": "https://facerealityskincare.com/pages/800-offer-faq",
+      "attemptedOn": "2026-11-30",
+      "visualDescription": "Face Reality blue wordmark from official CDN",
+      "referenceStatus": "visually_inspected",
+      "rights": "not_cleared",
+      "publicationStatus": "held",
+      "localPath": null,
+      "checksum": null,
+      "fallback": "plain_text_brand_name",
+      "identityNote": "Reference asset only; do not hotlink or copy into production without appropriate usage review."
+    },
+    {
+      "id": "asset:pass3-ss-logo",
+      "subject": "brand:skin-script",
+      "kind": "brand_mark",
+      "referenceUrl": "https://skinscript.com/wp-content/uploads/2025/05/skin_script_logo_2025.webp",
+      "sourceUrl": "https://skinscript.com/signup/",
+      "attemptedOn": "2026-11-30",
+      "visualDescription": "Purple wordmark; transparency and contrast need visual QA",
+      "referenceStatus": "visually_inspected",
+      "rights": "not_cleared",
+      "publicationStatus": "held",
+      "localPath": null,
+      "checksum": null,
+      "fallback": "plain_text_brand_name",
+      "identityNote": "Reference asset only; do not hotlink or copy into production without appropriate usage review."
+    },
+    {
+      "id": "asset:pass3-image-logo",
+      "subject": "brand:image",
+      "kind": "brand_mark",
+      "referenceUrl": "https://imageskincare.com/cdn/shop/files/IMAGE-Skincare-Inline-Logo.png?v=1772597411&width=584",
+      "sourceUrl": "https://imageskincare.com/pages/the-image-skincare-advantage",
+      "attemptedOn": "2026-11-30",
+      "visualDescription": "Official page linked logo; binary not retrieved",
+      "referenceStatus": "retrieval_failed",
+      "rights": "not_cleared",
+      "publicationStatus": "held",
+      "localPath": null,
+      "checksum": null,
+      "fallback": "plain_text_brand_name",
+      "identityNote": "Reference asset only; do not hotlink or copy into production without appropriate usage review."
+    },
+    {
+      "id": "asset:pass3-circ-luxe-ref",
+      "subject": "prod:circadia-luxe",
+      "kind": "vendor_bundle_art",
+      "referenceUrl": "https://cdn.shopify.com/s/files/1/0820/7771/2682/files/LuxeLift.jpg?v=1781729211&width=2048",
+      "sourceUrl": "https://circadia.com/collections/physical-products/products/luxe-lift-signature-facial-complete-bundle",
+      "attemptedOn": "2026-11-30",
+      "visualDescription": "Prior candidate not reproduced this pass",
+      "referenceStatus": "retrieval_failed",
+      "rights": "not_cleared",
+      "publicationStatus": "held",
+      "localPath": null,
+      "checksum": null,
+      "fallback": "kit",
+      "identityNote": "Reference asset only; do not hotlink or copy into production without appropriate usage review."
+    },
+    {
+      "id": "asset:pass3-circ-c2o2-ref",
+      "subject": "prod:circadia-c2o2",
+      "kind": "vendor_bundle_art",
+      "referenceUrl": "https://cdn.shopify.com/s/files/1/0820/7771/2682/files/C2O2_98c357de-0bc3-4923-9705-9ae97ebaf8b8.jpg?v=1783131654&width=2048",
+      "sourceUrl": "https://circadia.com/collections/physical-products/products/c2o2-signature-facial-complete-bundle",
+      "attemptedOn": "2026-11-30",
+      "visualDescription": "Prior candidate not reproduced this pass",
+      "referenceStatus": "retrieval_failed",
+      "rights": "not_cleared",
+      "publicationStatus": "held",
+      "localPath": null,
+      "checksum": null,
+      "fallback": "kit",
+      "identityNote": "Reference asset only; do not hotlink or copy into production without appropriate usage review."
+    }
+  ],
+  "publicationRules": [
+    "Source IDs are scoped to this draft; reconcile with canonical sources.",
+    "All items link prior draft IDs or existing library IDs; no duplicate catalog entities.",
+    "No manufacturer image bytes copied; referenceStatus and rights are independent.",
+    "Preserve known held pricing decisions, unknown amounts and founder-specific quotes.",
+    "Do not calculate margins or infer clinical authorization."
+  ],
+  "validation": {
+    "references": "passed",
+    "issues": 0
+  }
+}
