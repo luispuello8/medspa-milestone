@@ -4,7 +4,7 @@
 function open(host,entry){
 const M=root.MMCandle01Model.create(host),V=root.MMCandle01Views.create(host,M),C=V.components;
 const stages=['welcome','kits','define','service','personalize','value','review','celebrate'];
-let stage='welcome',active='',page=null,busy=false;
+let stage='welcome',active='',page=null,busy=false,disposeCeremony=null;
 let path=host.recall('candle01:path')||M.vision().path||'know';
 const layer=host.openFlow('Build your vision','Your vision');layer.classList.add('mmv-flow');
 const body=layer.querySelector('.c-flow-body');
@@ -23,11 +23,15 @@ function guarded(title,message,acceptLabel,apply) {
 }
 function writeAndRedraw(fn){fn();redraw()}
 function persistNav(){host.keep('candle01:stage',stage==='celebrate'?'review':stage);host.keep('candle01:active',active||null);host.keep('candle01:path',path)}
+function leaveCeremony(){if(disposeCeremony){disposeCeremony();disposeCeremony=null}}
 function paint(next,id,back=false,keepScroll=false){
  const v=M.vision();if(!stages.includes(next))next='welcome';
  if(next==='service'&&!v.services.some(s=>s.id===id))next='define';
  if(next==='personalize'){const ts=M.targets(v);id=ts.some(t=>t.id===id)?id:ts[0]?.id||''}
- const same=stage===next&&page&&page.isConnected;stage=next;active=id||'';persistNav();
+ const same=stage===next&&page&&page.isConnected;
+ if(stage==='celebrate'&&next!=='celebrate')leaveCeremony();
+ stage=next;active=id||'';persistNav();
+ layer.classList.toggle?.('mmc-ceremony-mode',stage==='celebrate');
  host.setSegs(layer,3,['welcome','kits','define','service'].includes(stage)?0:stage==='personalize'?1:stage==='value'?2:3);
  const html=V.render(stage,v,active);
  if(same&&keepScroll){
@@ -42,6 +46,7 @@ function paint(next,id,back=false,keepScroll=false){
   // A rapid next/back action must not leave an exiting page in front of the current one.
   Array.from(body.children).forEach(x=>{if(x!==page)x.remove()});
   page=host.swap(body,html,back);page.classList.add('mmv-page');
+  if(stage==='celebrate'){page.classList.add('mmc-ceremony-page');leaveCeremony();disposeCeremony=root.MMCandleCeremony.mount(page,layer,host)}
   if(stage==='personalize'||stage==='kits')teachRail();
  }
 }
@@ -109,9 +114,9 @@ layer.addEventListener('click',ev=>{
  if(cmd==='suggest'){const [key,index]=id.split('|'),x=M.find(M.vision(),key),g=x?.examples[Number(index)];if(g?.suggested!=null){const apply=()=>writeAndRedraw(()=>M.write('setPrice',key,{amount:g.suggested}));if(x.price?.amount!=null&&x.price.amount!==g.suggested)guarded('Replace your proposed price?','Use this observed starting-price suggestion instead of your saved price.','Use suggested price',apply);else apply()}return}
  if(cmd==='clear-price'){const x=M.find(M.vision(),id),apply=()=>writeAndRedraw(()=>M.write('setPrice',id,{amount:null}));if(x?.price?.amount!=null)guarded('Leave this price undecided?','Your saved proposed price will be cleared. You can set a new price later.','Decide later',apply);else apply();return}
  if(cmd==='complete'){if(!M.vision().canSave)return;busy=true;try{const was=M.vision().saved;const result=M.complete(path);if(result.saved){host.remember('your opening vision');host.buzz(14);paint(was?'review':'celebrate','')}}finally{busy=false}return}
- if(cmd==='pause'||cmd==='close'){persistNav();host.close();return}
- if(cmd==='road'){host.keep('candle01:stage','review');host.closeThen(layer,()=>host.showTab('journey'));return}
- if(stages.includes(cmd)){paint(cmd,cmd==='personalize'?host.recall('candle01:active'):'',cmd==='define'||cmd==='welcome');return}
+ if(cmd==='pause'||cmd==='close'){leaveCeremony();persistNav();host.close();return}
+ if(cmd==='road'){busy=true;leaveCeremony();host.keep('candle01:stage','review');host.closeThen(layer,()=>host.showTab('journey'));return}
+ if(stages.includes(cmd)&&cmd!=='celebrate'){paint(cmd,cmd==='personalize'?host.recall('candle01:active'):'',cmd==='define'||cmd==='welcome');return}
 });
 layer.addEventListener('change',ev=>{
  const input=ev.target;if(!page?.contains(input)||!input.dataset?.vField||busy)return;

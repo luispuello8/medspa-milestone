@@ -5,16 +5,17 @@ import { createRequire } from 'node:module';
 const require=createRequire(import.meta.url);
 const G=require('../public/launch-guide.js');
 const K=require('../public/launch-guide-knowledge.js');
+const Logic=require('../public/companion-logic.js');
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const fixtures=JSON.parse(read('docs/contracts/fixtures/candle-01.json')).fixtures;
-const modules=['components.js','candle-01-model.js','candle-01-views.js','candle-01.js'].map(p=>read('public/companion/'+p));
-(function(test,assert,G,K,fixtures,modules,shell,hostScript){
+const modules=['components.js','candle-01-model.js','candle-ceremony.js','candle-01-views.js','candle-01.js'].map(p=>read('public/companion/'+p));
+(function(test,assert,G,K,fixtures,modules,shell,hostScript,Logic){
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function setup(f){
     const w={}; for(const script of modules)new Function('window',script)(w);
     let progress=JSON.parse(JSON.stringify(f.progress));
     const memory=new Map();
-    const host={G,knowledge:K,today:()=>f.asOf,fmt:(date)=>new Date(date+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}),guide:()=>G.build({answers:f.answers,progress,knowledge:K,asOf:f.asOf}),change:fn=>{progress=fn(progress);return host.guide()},esc,candle:()=>'<svg></svg>',keep:(k,v)=>v==null?memory.delete(k):memory.set(k,v),recall:k=>memory.get(k)||'',reduceMotion:true,remember:()=>{},buzz:()=>{},toast:()=>{},after:()=>{},setSegs:()=>{}};
+    const host={G,knowledge:K,logic:Logic,today:()=>f.asOf,fmt:(date)=>new Date(date+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}),guide:()=>G.build({answers:f.answers,progress,knowledge:K,asOf:f.asOf}),change:fn=>{progress=fn(progress);return host.guide()},esc,candle:()=>'<svg></svg>',keep:(k,v)=>v==null?memory.delete(k):memory.set(k,v),recall:k=>memory.get(k)||'',reduceMotion:true,remember:()=>{},buzz:()=>{},toast:()=>{},after:()=>{},setSegs:()=>{}};
     const M=w.MMCandle01Model.create(host),V=w.MMCandle01Views.create(host,M);
     return {w,host,M,V,progress:()=>progress};
   }
@@ -114,10 +115,10 @@ const modules=['components.js','candle-01-model.js','candle-01-views.js','candle
     const cleared=change('amount','trt:signature','');assert.equal(cleared.value,120);respond(false);assert.equal(M.find(M.vision(),'trt:signature').price.amount,120);
     click('clear-price','trt:signature');respond(true);assert.equal(M.find(M.vision(),'trt:signature').price?.amount??null,null);click('suggest','trt:signature|0');assert.equal(M.find(M.vision(),'trt:signature').price.amount,120);
     click('review');assert.ok(!M.vision().saved);assert.ok(html.includes('Complete my vision'));
-    click('complete');assert.ok(M.vision().saved);assert.ok(html.includes('Your dream has a direction'));
-    click('road');w.MMCompanionFlows.candle01(host,'vision');assert.ok(html.includes('My Vision'));assert.ok(html.includes('Dream Signature Facial bundle'));
+    click('complete');assert.ok(M.vision().saved);assert.ok(html.includes('Your dream has a direction'));assert.ok(html.includes('data-mmc-ceremony'));assert.ok(html.includes('data-motion="still"'));const road=Logic.road(host.guide());assert.equal(road.stairs.find(s=>s.id==='menu').state,'lit');assert.ok(road.lit>=1);assert.ok(html.includes(road.lit+' of '+road.total+' candles lit'));assert.equal((html.match(/class="mmc-mini-candle is-lit"/g)||[]).length,road.lit);
+    const savedOn=M.vision().savedOn;click('road');w.MMCompanionFlows.candle01(host);assert.ok(html.includes('My Vision'));assert.ok(!html.includes('data-mmc-ceremony'));assert.equal(M.vision().savedOn,savedOn);click('close');w.MMCompanionFlows.candle01(host,'vision');assert.ok(html.includes('My Vision'));assert.ok(html.includes('Dream Signature Facial bundle'));assert.ok(!html.includes('data-mmc-ceremony'));click('complete');assert.ok(!html.includes('data-mmc-ceremony'));
   });
-})(test,assert,G,K,fixtures,modules,read('public/companion.html'),read('public/companion.js'));
+})(test,assert,G,K,fixtures,modules,read('public/companion.html'),read('public/companion.js'),Logic);
 
 test('host confirmation sheets resolve only after dismissal; repeated taps cannot repeat the write',()=>{
   const hostScript=read('public/companion.js'),start=hostScript.indexOf('  function close() {'),end=hostScript.indexOf("  window.addEventListener('popstate'",start);
@@ -141,5 +142,5 @@ test('all canonical art keys have a local sprite symbol and first stair is Visio
   for(const name of [...Object.values(K.art.services),...Object.values(K.art.treatments),...K.kits.map(k=>k.art).filter(Boolean)])assert.ok(keys.has(name),name);
   const css=read('public/companion/candle-01.css'),logic=read('public/companion-logic.js');
   assert.ok(css.includes('.mmv-concept .mmv-picture{width:100%'));assert.ok(css.includes('.mmv-menu-cover-copy{padding:'));assert.ok(!css.includes('.mmv-menu-cover:after'));
-  assert.ok(logic.includes("kind: 'menu', name: 'Vision'"));assert.ok(!modules[3].includes('root.confirm'));
+  assert.ok(logic.includes("kind: 'menu', name: 'Vision'"));assert.ok(!modules.at(-1).includes('root.confirm'));
 });
