@@ -1,0 +1,911 @@
+{
+  "schema": "research-pass-3-draft",
+  "status": "draft_not_promoted",
+  "asOf": "2026-11-30",
+  "baseline": "2026-11-30.library.3",
+  "scope": "Candle 01; independent review before promotion",
+  "sources": [
+    {
+      "id": "pass3:sig-indulgences",
+      "url": "https://www.indulgencesdayspa.com/services/denver-facial-and-skin-care/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Indulgences Signature Facial",
+        "60 minutes: $120",
+        "Acne Clearing Facial/Acne Clearing Back Treatment",
+        "60 minutes: $165"
+      ],
+      "note": "Menu text; signature and acne amounts associated with their own headings.",
+      "evidenceMode": "web_retrieved_public_page_text",
+      "status": "draft",
+      "verification": "independent_live_review_required"
+    },
+    {
+      "id": "pass3:sig-sonu",
+      "url": "https://sonubeautybar.com/price-list",
+      "readOn": "2026-11-30",
+      "shows": [
+        "SoNu Signature Facial",
+        "60 minutes",
+        "$130.00"
+      ],
+      "note": "Menu under Rates; verify exact location and current nonmember price.",
+      "evidenceMode": "web_retrieved_public_page_text",
+      "status": "draft",
+      "verification": "independent_live_review_required"
+    },
+    {
+      "id": "pass3:sig-skincense",
+      "url": "https://www.indigosalondenver.com/spa/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Skincense by Marika Laing",
+        "Signature Facial",
+        "$105",
+        "60 minutes"
+      ],
+      "note": "Service menu; independently operated studio within salon.",
+      "evidenceMode": "web_retrieved_public_page_text",
+      "status": "draft",
+      "verification": "independent_live_review_required"
+    },
+    {
+      "id": "pass3:sig-lux",
+      "url": "https://luxbeauty08.glossgenius.com/services",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Signature Facial",
+        "Price: $150 Duration: 60 min",
+        "$20.00 deposit required for new clients"
+      ],
+      "note": "Hold pending review of whether deposit is credited and full session price is $150; not a second fee.",
+      "evidenceMode": "web_retrieved_public_page_text",
+      "status": "draft",
+      "verification": "independent_live_review_required"
+    },
+    {
+      "id": "pass3:acne-angel",
+      "url": "https://skincarebyangel.com/facialsmenu",
+      "readOn": "2026-11-30",
+      "shows": [
+        "ACNE FACIAL",
+        "$150 | 60 minutes"
+      ],
+      "note": "Single-session menu.",
+      "evidenceMode": "web_retrieved_public_page_text",
+      "status": "draft",
+      "verification": "independent_live_review_required"
+    },
+    {
+      "id": "pass3:hydrating-emerald",
+      "url": "https://emeraldivorywellness.zoca.com/services/facials/hydrating-facial",
+      "readOn": "2026-11-30",
+      "shows": [
+        "single-session rate is $105",
+        "60 MINUTES"
+      ],
+      "note": "Practice-owned booking page; verify explicit service duration and amount in actual booking flow.",
+      "evidenceMode": "web_retrieved_public_page_text",
+      "status": "draft",
+      "verification": "independent_live_review_required"
+    },
+    {
+      "id": "pass3:hydrating-sway",
+      "url": "https://swayspa.com/facials/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Winter Hydration Facial",
+        "60 minute / $160.00"
+      ],
+      "note": "Seasonal service; keep separate from standard hydrating facial and exclude from default suggestion.",
+      "evidenceMode": "web_retrieved_public_page_text",
+      "status": "draft",
+      "verification": "independent_live_review_required"
+    },
+    {
+      "id": "pass3:micro-dew",
+      "url": "https://dewskindenver.com/services/microneedling",
+      "readOn": "2026-11-30",
+      "shows": [
+        "SkinPen Face",
+        "1 hr 30 min",
+        "$350",
+        "SkinPen Face & Neck",
+        "2 hr 15 min",
+        "$550"
+      ],
+      "note": "Classic SkinPen section, includes complimentary hydrating mask; separate from add-on treatments.",
+      "evidenceMode": "web_retrieved_public_page_text",
+      "status": "draft",
+      "verification": "independent_live_review_required"
+    },
+    {
+      "id": "pass3:micro-luxe",
+      "url": "https://luxelooksmedspa.com/services/medical-spa-treatments/microneedling-with-skin-pen-150274381",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Full face: $200 (single)",
+        "Face/ neck: $250 (single)"
+      ],
+      "note": "Single-session prices separate from series; verify precise location.",
+      "evidenceMode": "web_retrieved_public_page_text",
+      "status": "draft",
+      "verification": "independent_live_review_required"
+    },
+    {
+      "id": "pass3:micro-letsface",
+      "url": "https://www.letsfaceitmedspa.com/services/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Location Based (1 treatment)",
+        "Face & Neck",
+        "$400"
+      ],
+      "note": "Plain SkinPen face and neck, not add-on or series.",
+      "evidenceMode": "web_retrieved_public_page_text",
+      "status": "draft",
+      "verification": "independent_live_review_required"
+    },
+    {
+      "id": "pass3:zemits-systems",
+      "url": "https://zemits.com/collections/hydrodermabrasion-facial",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Zemits DermeLuxx Pro",
+        "Serum Starter Kit + Meso Kit + Cart S",
+        "$3,950.00 $4,590.00",
+        "Cart M"
+      ],
+      "note": "Collection snapshot; check individual variants and sale dates before recording offers.",
+      "evidenceMode": "web_retrieved_public_page_text",
+      "status": "draft",
+      "verification": "independent_live_review_required"
+    },
+    {
+      "id": "pass3:zemits-pro-kit",
+      "url": "https://zemits.com/products/zemits-dermeluxx-pro-accessories-kit",
+      "readOn": "2026-11-30",
+      "shows": [
+        "SKU: 52922",
+        "$389.00",
+        "Sealing Rings for HydroDiamond Handpiece - 10 pcs",
+        "DualDiamond Hydro Tips - 6 pcs",
+        "Clear Hydro Tips - 4 pcs"
+      ],
+      "note": "Optional maintenance/upgrade kit, not a required startup purchase.",
+      "evidenceMode": "web_retrieved_public_page_text",
+      "status": "draft",
+      "verification": "independent_live_review_required"
+    },
+    {
+      "id": "pass3:zemits-ultra-tips",
+      "url": "https://zemits.com/products/hydrodiamond-set-of-tips-for-dermeluxx-ultra",
+      "readOn": "2026-11-30",
+      "shows": [
+        "SKU: 7071046-99",
+        "$80.00",
+        "Designed specifically for the DermeLuxx Ultra HydroDiamond Handpiece."
+      ],
+      "note": "Page displayed sold out; confirm availability before purchase.",
+      "evidenceMode": "web_retrieved_public_page_text",
+      "status": "draft",
+      "verification": "independent_live_review_required"
+    },
+    {
+      "id": "pass3:zemits-ultra-bundle",
+      "url": "https://zemits.com/products/zemits-dermeluxx-ultra",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Starter Kit Serums",
+        "$430 retail value",
+        "included as a gift"
+      ],
+      "note": "Retail value is not a separate cost or guaranteed savings.",
+      "evidenceMode": "web_retrieved_public_page_text",
+      "status": "draft",
+      "verification": "independent_live_review_required"
+    },
+    {
+      "id": "pass3:glownar-8004",
+      "url": "https://glownar.com/products/truhydro-tips",
+      "readOn": "2026-11-30",
+      "shows": [
+        "SKU: 8004",
+        "$65.00 USD",
+        "Set of 8 Hydro tips",
+        "Hydro Soline 5 in 1 Facial Expert",
+        "Hydroglow Skin Brightening System"
+      ],
+      "note": "Page also names Oxylune and Crown Hydro Scalp; reconcile exact model IDs, do not infer from URL slug.",
+      "evidenceMode": "web_retrieved_public_page_text",
+      "status": "draft",
+      "verification": "independent_live_review_required"
+    },
+    {
+      "id": "pass3:glownar-8005",
+      "url": "https://glownar.com/products/hydro-dermabarsion-tips-for-truhydro-and-purehydro",
+      "readOn": "2026-11-30",
+      "shows": [
+        "SKU: 8005",
+        "$59.00 USD",
+        "Set of 8 hydrodermabrasion tips",
+        "PureHydro® System"
+      ],
+      "note": "Page names TruHydro 2-in-1 Hydrodermabrasion and Radiofrequency; ledger names microdermabrasion variant. Hold that specific compatibility pending exact identity.",
+      "evidenceMode": "web_retrieved_public_page_text",
+      "status": "draft",
+      "verification": "independent_live_review_required"
+    },
+    {
+      "id": "pass3:glownar-solution",
+      "url": "https://glownar.com/products/3-in-1-hydro-exfoliator-400ml",
+      "readOn": "2026-11-30",
+      "shows": [
+        "3 in 1 Hydro Exfoliator 400mL",
+        "$85.00 USD",
+        "400mL/13.5 fl.oz bottle"
+      ],
+      "note": "No per-treatment yield, wastage or exact device compatibility established.",
+      "evidenceMode": "web_retrieved_public_page_text",
+      "status": "draft",
+      "verification": "independent_live_review_required"
+    },
+    {
+      "id": "pass3:celluma-rest",
+      "url": "https://www.celluma.com/products/celluma-facial-rest-for-pro-skin-contour",
+      "readOn": "2026-11-30",
+      "shows": [
+        "$19.95 USD",
+        "Sold individually.",
+        "PRO PLUS",
+        "CONTOUR PLUS"
+      ],
+      "note": "Manufacturer names PRO in supported models; optional separate purchase; check whether device package already includes stand.",
+      "evidenceMode": "web_retrieved_public_page_text",
+      "status": "draft",
+      "verification": "independent_live_review_required"
+    },
+    {
+      "id": "pass3:celluma-sleeves",
+      "url": "https://www.celluma.com/products/celluma-pro-hygienic-barrier-sleeves",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Large Hygienic Barrier Sleeves $19.95",
+        "Not intended for use in facial treatment positions.",
+        "Each bag contains 100 single-use sleeves."
+      ],
+      "note": "Explicit exclusion from LED facial consumables.",
+      "evidenceMode": "web_retrieved_public_page_text",
+      "status": "draft",
+      "verification": "independent_live_review_required"
+    },
+    {
+      "id": "pass3:dermalogica-account",
+      "url": "https://pro.dermalogica.com/inquiry/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Order Now (requires minimum $1000 purchase)",
+        "Speak to Business Consultant",
+        "Cosmetology or Esthetics license"
+      ],
+      "note": "The $1,000 applies to direct order-now route; not a mandatory fee for every account. Medical professionals are directed to a separate site.",
+      "evidenceMode": "web_retrieved_public_page_text",
+      "status": "draft",
+      "verification": "independent_live_review_required"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod:zemits-pro-accessories-kit",
+      "brand": "brand:zemits",
+      "name": "DermeLuxx PRO Accessories Kit",
+      "kind": "accessory",
+      "sku": "52922",
+      "price": {
+        "kind": "regular",
+        "amount": 389,
+        "per": "once",
+        "basis": "Listed US cash price for kit; regular status to confirm",
+        "currency": "USD",
+        "source": "pass3:zemits-pro-kit"
+      },
+      "package": "Waste jar, holder, handpiece, tubes, 10 rings, measuring cup, brush, six DualDiamond tips, four clear tips",
+      "sources": [
+        "pass3:zemits-pro-kit"
+      ],
+      "note": "Optional upgrade/maintenance kit. Do not assume required or missing from starter package.",
+      "status": "draft",
+      "readOn": "2026-11-30"
+    },
+    {
+      "id": "prod:zemits-ultra-tips",
+      "brand": "brand:zemits",
+      "name": "HydroDiamond Set of Tips for DermeLuxx Ultra",
+      "kind": "accessory",
+      "sku": "7071046-99",
+      "price": {
+        "kind": "regular",
+        "amount": 80,
+        "per": "once",
+        "basis": "Listed US cash price for set; regular status to confirm",
+        "currency": "USD",
+        "source": "pass3:zemits-ultra-tips"
+      },
+      "pack": {
+        "count": 6,
+        "unit": "tips"
+      },
+      "package": "Six tips and storage box",
+      "availability": "sold_out_displayed_verify",
+      "sources": [
+        "pass3:zemits-ultra-tips"
+      ],
+      "note": "Model-specific set. Do not use as a per-visit consumable.",
+      "status": "draft",
+      "readOn": "2026-11-30"
+    },
+    {
+      "id": "prod:glownar-8004",
+      "brand": "brand:glownar",
+      "name": "Hydro Reusable Tips for Soline, Oxylune, Hydroglow and Crown",
+      "kind": "accessory",
+      "ledger": "MMV-062",
+      "sku": "8004",
+      "pack": {
+        "count": 8,
+        "unit": "tips"
+      },
+      "sources": [
+        "pass3:glownar-8004"
+      ],
+      "note": "Existing ledger identity; keep price in ledger. Confirm exact compatibility, stock and replacement interval.",
+      "status": "draft",
+      "readOn": "2026-11-30"
+    },
+    {
+      "id": "prod:glownar-8005",
+      "brand": "brand:glownar",
+      "name": "Hydrodermabrasion tips for TruHydro and PureHydro",
+      "kind": "accessory",
+      "sku": "8005",
+      "pack": {
+        "count": 8,
+        "unit": "tips"
+      },
+      "price": {
+        "kind": "regular",
+        "amount": 59,
+        "per": "once",
+        "basis": "Listed US cash price for eight-tip set; regular status to confirm",
+        "currency": "USD",
+        "source": "pass3:glownar-8005"
+      },
+      "sources": [
+        "pass3:glownar-8005"
+      ],
+      "note": "Verify TruHydro variant before linking to MMV-001. No replacement interval inferred.",
+      "status": "draft",
+      "readOn": "2026-11-30"
+    },
+    {
+      "id": "prod:glownar-hydro-solution",
+      "brand": "brand:glownar",
+      "name": "3 in 1 Hydro Exfoliator 400mL",
+      "kind": "consumable",
+      "ledger": "MMV-061",
+      "quantity": {
+        "amount": 400,
+        "unit": "mL"
+      },
+      "sources": [
+        "pass3:glownar-solution"
+      ],
+      "note": "Existing ledger identity. No specific model link or use-per-visit estimate.",
+      "status": "draft",
+      "readOn": "2026-11-30"
+    },
+    {
+      "id": "prod:celluma-facial-rest",
+      "brand": "brand:celluma",
+      "name": "Facial Rest Stand 2.0",
+      "kind": "accessory",
+      "price": {
+        "kind": "regular",
+        "amount": 19.95,
+        "per": "once",
+        "basis": "Listed US cash price for one stand; regular status to confirm",
+        "currency": "USD",
+        "source": "pass3:celluma-rest"
+      },
+      "pack": {
+        "count": 1,
+        "unit": "stand"
+      },
+      "sources": [
+        "pass3:celluma-rest"
+      ],
+      "note": "Optional accessory; verify current model and what is included with the device.",
+      "status": "draft",
+      "readOn": "2026-11-30"
+    },
+    {
+      "id": "prod:celluma-large-sleeves",
+      "brand": "brand:celluma",
+      "name": "Large Hygienic Barrier Sleeves",
+      "kind": "consumable",
+      "price": {
+        "kind": "regular",
+        "amount": 19.95,
+        "per": "once",
+        "basis": "Listed US cash price for large 100-sleeve bag; regular status to confirm",
+        "currency": "USD",
+        "source": "pass3:celluma-sleeves"
+      },
+      "pack": {
+        "count": 100,
+        "unit": "sleeves"
+      },
+      "sources": [
+        "pass3:celluma-sleeves"
+      ],
+      "note": "Not intended for facial treatment positions. Exclude from LED facial default consumables.",
+      "status": "draft",
+      "readOn": "2026-11-30"
+    }
+  ],
+  "ledgerEvidence": [
+    {
+      "ledger": "MMV-008",
+      "source": "pass3:zemits-systems",
+      "regular": 4590,
+      "promo": 3950,
+      "packageLabel": "Serum Starter Kit + Meso Kit + Cart S",
+      "note": "Collection observation; confirm same exact variant and offer terms; no promo end inferred.",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "pricePolicy": "Compare only matching variant; regular vs promotional separate; hold numeric changes until checked."
+    },
+    {
+      "ledger": "MMV-009",
+      "source": "pass3:zemits-systems",
+      "regular": 6990,
+      "promo": 6390,
+      "packageLabel": "Serum Starter Kit + Meso Kit + Cart S",
+      "note": "Review exact product/price association.",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "pricePolicy": "Compare only matching variant; regular vs promotional separate; hold numeric changes until checked."
+    },
+    {
+      "ledger": "MMV-010",
+      "source": "pass3:zemits-systems",
+      "regular": 7990,
+      "promo": 7390,
+      "packageLabel": "Serum Starter Kit + Meso Kit + Cart M",
+      "additionalSources": [
+        "pass3:zemits-ultra-bundle"
+      ],
+      "note": "Starter serums described as gift; do not count retail gift value as additional expense.",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "pricePolicy": "Compare only matching variant; regular vs promotional separate; hold numeric changes until checked."
+    },
+    {
+      "ledger": "MMV-011",
+      "source": "pass3:zemits-systems",
+      "regular": 5990,
+      "promo": 2995,
+      "packageLabel": "Device only",
+      "availability": "sold_out_displayed",
+      "note": "Do not treat as currently purchasable.",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "pricePolicy": "Compare only matching variant; regular vs promotional separate; hold numeric changes until checked."
+    },
+    {
+      "ledger": "MMV-061",
+      "source": "pass3:glownar-solution",
+      "listed": 85,
+      "quantity": {
+        "amount": 400,
+        "unit": "mL"
+      },
+      "note": "No usage or waste evidence.",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "pricePolicy": "Compare only matching variant; regular vs promotional separate; hold numeric changes until checked."
+    },
+    {
+      "ledger": "MMV-062",
+      "source": "pass3:glownar-8004",
+      "listed": 65,
+      "pack": {
+        "count": 8,
+        "unit": "tips"
+      },
+      "sku": "8004",
+      "note": "Review exact model-specific links.",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "pricePolicy": "Compare only matching variant; regular vs promotional separate; hold numeric changes until checked."
+    }
+  ],
+  "relations": [
+    {
+      "fromLedger": "MMV-008",
+      "to": "prod:zemits-pro-accessories-kit",
+      "kind": "fits",
+      "source": "pass3:zemits-pro-kit",
+      "note": "Optional upgrade; no per-visit use.",
+      "status": "draft"
+    },
+    {
+      "fromLedger": "MMV-010",
+      "to": "prod:zemits-ultra-tips",
+      "kind": "fits",
+      "source": "pass3:zemits-ultra-tips",
+      "note": "Exact model, optional replacement accessory.",
+      "status": "draft"
+    },
+    {
+      "fromLedger": "MMV-006",
+      "to": "prod:glownar-8004",
+      "kind": "fits",
+      "source": "pass3:glownar-8004",
+      "note": "Confirm exact model from linked page.",
+      "status": "draft"
+    },
+    {
+      "fromLedger": "MMV-002",
+      "to": "prod:glownar-8004",
+      "kind": "fits",
+      "source": "pass3:glownar-8004",
+      "note": "Confirm exact model from linked page.",
+      "status": "draft"
+    },
+    {
+      "fromLedger": "MMV-003",
+      "to": "prod:glownar-8004",
+      "kind": "fits",
+      "source": "pass3:glownar-8004",
+      "note": "Confirm exact model from linked page.",
+      "status": "draft"
+    },
+    {
+      "fromLedger": "MMV-004",
+      "to": "prod:glownar-8005",
+      "kind": "fits",
+      "source": "pass3:glownar-8005",
+      "note": "Confirm exact model from linked page.",
+      "status": "draft"
+    },
+    {
+      "from": "prod:celluma-pro",
+      "to": "prod:celluma-facial-rest",
+      "kind": "fits",
+      "source": "pass3:celluma-rest",
+      "note": "Optional stand, not a per-visit supply.",
+      "status": "draft"
+    },
+    {
+      "from": "prod:celluma-pro",
+      "to": "prod:celluma-large-sleeves",
+      "kind": "fits",
+      "source": "pass3:celluma-sleeves",
+      "excludeTreatments": [
+        "trt:led"
+      ],
+      "note": "Non-facial use only; do not promote as a facial consumable; if engine cannot represent exclusion, hold the relationship.",
+      "status": "draft"
+    }
+  ],
+  "menuPrices": [
+    {
+      "id": "price:pass3-indulgences-signature",
+      "service": "skin",
+      "treatment": "trt:signature",
+      "practice": "Indulgences Day Spa",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Indulgences Signature Facial",
+      "minutes": 60,
+      "amount": 120,
+      "currency": "USD",
+      "basis": "A 60-minute visit",
+      "source": "pass3:sig-indulgences",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Customized classic facial; no separate advanced device named."
+    },
+    {
+      "id": "price:pass3-sonu-signature",
+      "service": "skin",
+      "treatment": "trt:signature",
+      "practice": "SoNu Beauty Bar",
+      "city": "Seattle",
+      "state": "WA",
+      "label": "SoNu Signature Facial",
+      "minutes": 60,
+      "amount": 130,
+      "currency": "USD",
+      "basis": "A 60-minute visit",
+      "source": "pass3:sig-sonu",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Standalone price on Rates menu."
+    },
+    {
+      "id": "price:pass3-skincense-signature",
+      "service": "skin",
+      "treatment": "trt:signature",
+      "practice": "Skincense by Marika Laing",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Signature Facial",
+      "minutes": 60,
+      "amount": 105,
+      "currency": "USD",
+      "basis": "A 60-minute visit",
+      "source": "pass3:sig-skincense",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Standalone service price."
+    },
+    {
+      "id": "price:pass3-lux-signature",
+      "service": "skin",
+      "treatment": "trt:signature",
+      "practice": "Lux Beauty",
+      "city": "Bellevue",
+      "state": "WA",
+      "label": "Signature Facial",
+      "minutes": 60,
+      "amount": 150,
+      "currency": "USD",
+      "basis": "A 60-minute visit",
+      "source": "pass3:sig-lux",
+      "readOn": "2026-11-30",
+      "status": "held",
+      "note": "New-client deposit disclosed. Confirm full amount and credit treatment."
+    },
+    {
+      "id": "price:pass3-indulgences-acne",
+      "service": "skin",
+      "treatment": "trt:acne",
+      "practice": "Indulgences Day Spa",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Acne Clearing Facial",
+      "minutes": 60,
+      "amount": 165,
+      "currency": "USD",
+      "basis": "A 60-minute visit",
+      "source": "pass3:sig-indulgences",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Shared heading includes back treatment; verify facial price and area before grouping."
+    },
+    {
+      "id": "price:pass3-angel-acne",
+      "service": "skin",
+      "treatment": "trt:acne",
+      "practice": "Angel Aesthetics",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Acne Facial",
+      "minutes": 60,
+      "amount": 150,
+      "currency": "USD",
+      "basis": "A 60-minute visit",
+      "source": "pass3:acne-angel",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Single-session price."
+    },
+    {
+      "id": "price:pass3-emerald-hydrating",
+      "service": "skin",
+      "treatment": "trt:hydrating",
+      "practice": "Emerald Ivory Wellness Spa",
+      "city": "Chicago",
+      "state": "IL",
+      "label": "Hydrating Facial",
+      "minutes": 60,
+      "amount": 105,
+      "currency": "USD",
+      "basis": "A 60-minute visit",
+      "source": "pass3:hydrating-emerald",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Single-session rate; confirm practice-owned menu."
+    },
+    {
+      "id": "price:pass3-sway-winter",
+      "service": "skin",
+      "treatment": "trt:hydrating",
+      "practice": "Sway Spa",
+      "city": "Boston",
+      "state": "MA",
+      "label": "Winter Hydration Facial",
+      "minutes": 60,
+      "amount": 160,
+      "currency": "USD",
+      "basis": "Seasonal hydration facial, 60 minutes",
+      "source": "pass3:hydrating-sway",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Separate seasonal offering, not a standard pricing default."
+    },
+    {
+      "id": "price:pass3-dew-face",
+      "service": "micro",
+      "treatment": null,
+      "practice": "Dewskin",
+      "city": "Denver",
+      "state": "CO",
+      "label": "SkinPen Face",
+      "minutes": 90,
+      "amount": 350,
+      "currency": "USD",
+      "basis": "Face only, one visit",
+      "source": "pass3:micro-dew",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Classic SkinPen, complimentary hydrating mask included."
+    },
+    {
+      "id": "price:pass3-dew-neck",
+      "service": "micro",
+      "treatment": null,
+      "practice": "Dewskin",
+      "city": "Denver",
+      "state": "CO",
+      "label": "SkinPen Face & Neck",
+      "minutes": 135,
+      "amount": 550,
+      "currency": "USD",
+      "basis": "Face and neck, one visit",
+      "source": "pass3:micro-dew",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Classic SkinPen, not an add-on."
+    },
+    {
+      "id": "price:pass3-luxe-face",
+      "service": "micro",
+      "treatment": null,
+      "practice": "Luxe Looks Med Spa",
+      "city": "Denver area",
+      "state": "CO",
+      "label": "Full face",
+      "minutes": null,
+      "amount": 200,
+      "currency": "USD",
+      "basis": "Face only, one visit",
+      "source": "pass3:micro-luxe",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Single session; confirm location."
+    },
+    {
+      "id": "price:pass3-luxe-neck",
+      "service": "micro",
+      "treatment": null,
+      "practice": "Luxe Looks Med Spa",
+      "city": "Denver area",
+      "state": "CO",
+      "label": "Face/ neck",
+      "minutes": null,
+      "amount": 250,
+      "currency": "USD",
+      "basis": "Face and neck, one visit",
+      "source": "pass3:micro-luxe",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Single session; confirm location."
+    },
+    {
+      "id": "price:pass3-letsface-neck",
+      "service": "micro",
+      "treatment": null,
+      "practice": "Lets Face It Med Spa",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Face & Neck",
+      "minutes": null,
+      "amount": 400,
+      "currency": "USD",
+      "basis": "Face and neck, one visit",
+      "source": "pass3:micro-letsface",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Single session, excludes series and add-ons."
+    }
+  ],
+  "accountObservations": [
+    {
+      "brand": "brand:dermalogica",
+      "source": "pass3:dermalogica-account",
+      "minimum": 1000,
+      "currency": "USD",
+      "scope": "Order Now route only",
+      "note": "Business-consultant and medical channels separate; not a fee or confirmed blanket minimum.",
+      "status": "draft"
+    }
+  ],
+  "visualReferences": [
+    {
+      "subject": "prod:zemits-pro-accessories-kit",
+      "productPage": "https://zemits.com/products/zemits-dermeluxx-pro-accessories-kit",
+      "kind": "manufacturer_product_page_reference",
+      "rights": "reference_only",
+      "localImage": null,
+      "reviewStatus": "image_binary_not_acquired",
+      "fallback": "device"
+    },
+    {
+      "subject": "prod:zemits-ultra-tips",
+      "productPage": "https://zemits.com/products/hydrodiamond-set-of-tips-for-dermeluxx-ultra",
+      "kind": "manufacturer_product_page_reference",
+      "rights": "reference_only",
+      "localImage": null,
+      "reviewStatus": "image_binary_not_acquired",
+      "fallback": "device"
+    },
+    {
+      "subject": "MMV-062",
+      "productPage": "https://glownar.com/products/truhydro-tips",
+      "kind": "manufacturer_product_page_reference",
+      "rights": "reference_only",
+      "localImage": null,
+      "reviewStatus": "image_binary_not_acquired",
+      "fallback": "device"
+    },
+    {
+      "subject": "prod:glownar-8005",
+      "productPage": "https://glownar.com/products/hydro-dermabarsion-tips-for-truhydro-and-purehydro",
+      "kind": "manufacturer_product_page_reference",
+      "rights": "reference_only",
+      "localImage": null,
+      "reviewStatus": "image_binary_not_acquired",
+      "fallback": "device"
+    },
+    {
+      "subject": "MMV-061",
+      "productPage": "https://glownar.com/products/3-in-1-hydro-exfoliator-400ml",
+      "kind": "manufacturer_product_page_reference",
+      "rights": "reference_only",
+      "localImage": null,
+      "reviewStatus": "image_binary_not_acquired",
+      "fallback": "supply"
+    },
+    {
+      "subject": "prod:celluma-facial-rest",
+      "productPage": "https://www.celluma.com/products/celluma-facial-rest-for-pro-skin-contour",
+      "kind": "manufacturer_product_page_reference",
+      "rights": "reference_only",
+      "localImage": null,
+      "reviewStatus": "image_binary_not_acquired",
+      "fallback": "device"
+    },
+    {
+      "subject": "prod:celluma-large-sleeves",
+      "productPage": "https://www.celluma.com/products/celluma-pro-hygienic-barrier-sleeves",
+      "kind": "manufacturer_product_page_reference",
+      "rights": "reference_only",
+      "localImage": null,
+      "reviewStatus": "image_binary_not_acquired",
+      "fallback": "supply"
+    }
+  ],
+  "heldNotes": [
+    "Do not link MMV-001 to SKU 8005: wording indicates a different TruHydro variant; confirm identity first.",
+    "Do not infer MMV-005 or MMV-007 compatibility from name alone.",
+    "Do not publish $430 included serum value as a purchase expense.",
+    "Do not treat a promotional or sold-out listing as a current regular purchase offer.",
+    "Do not add barrier sleeves to LED facial consumables.",
+    "Professional wholesale package pricing still requires authorized access or quotes.",
+    "The draft records observed source text; it has not passed Claude's live verifier or publication pipeline."
+  ],
+  "validation": "All local source, existing brand, product and ledger references checked; new product identifiers do not collide with current library. No source matching or release test performed."
+}
