@@ -123,9 +123,12 @@ export function priceEvidence(raw,w){
         const after=t.slice(m.index,Math.min(t.length,m.index+m[0].length+200));
         const next=after.slice(m[0].length).search(/\$/);
         const window=next<0?after:after.slice(0,m[0].length+next);
-        if(!new RegExp('(?:^|[^\\d])'+w.minutes+'[\\s-]?min(?:ute)?s?\\b').test(window)&&!new RegExp(w.minutes+'\\s?min(?:ute)?s?\\b$').test(m[0])){
+        // 90 minutes may be printed as "90 min" or as "1 hr 30 min".
+        const hrs=Math.floor(w.minutes/60),rest=w.minutes%60;
+        const length='(?:'+w.minutes+'[\\s-]?min(?:ute)?s?\\b'+(hrs?'|'+hrs+'\\s?h(?:r|our)s?\\b'+(rest?'\\s?'+rest+'\\s?min(?:ute)?s?\\b':'(?!\\s?\\d)'):'')+')';
+        if(!new RegExp('(?:^|[^\\d])'+length).test(window)&&!new RegExp(w.minutes+'\\s?min(?:ute)?s?\\b$').test(m[0])){
           // Some menus print the duration immediately before the price.
-          if(!new RegExp('(?:^|[^\\d])'+w.minutes+'[\\s-]?min(?:ute)?s?\\b[^$]{0,60}$').test(before.slice(-90)))continue;
+          if(!new RegExp('(?:^|[^\\d])'+length+'[^$]{0,60}$').test(before.slice(-90)))continue;
         }
       }
     }

@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-11-30",
+  "status": "review_handoff_not_published",
+  "purpose": "Resolve Claude's fifth-pass questions; preserve contradictory observations instead of choosing one.",
+  "observations": [
+    {
+      "id": "celluma-face",
+      "url": "https://www.celluma.com/products/celluma-face",
+      "shows": [
+        "The FACE Series 2 is a compact, 2-mode",
+        "$795.00 USD"
+      ],
+      "publicRegular": 795,
+      "promo": 755,
+      "claudeBrowserAmounts": [
+        995,
+        1995
+      ],
+      "disposition": "hold_conflicting_source_readings",
+      "note": "Public retrieval current text (lines 84–100). Claude's live browser found different numbers; no checkout, authenticated quote or independent variant reconciliation."
+    },
+    {
+      "id": "celluma-lite",
+      "url": "https://www.celluma.com/products/celluma-lite",
+      "shows": [
+        "The LITE Series 2 is a compact, 3-mode",
+        "$1,195.00 USD"
+      ],
+      "publicRegular": 1195,
+      "promo": 1075,
+      "claudeBrowserAmounts": [
+        995,
+        1595,
+        1995
+      ],
+      "disposition": "hold_conflicting_source_readings"
+    },
+    {
+      "id": "celluma-collection",
+      "url": "https://www.celluma.com/collections/compact-devices",
+      "shows": [
+        "Celluma LITE",
+        "Celluma FACE",
+        "$1,195",
+        "$795"
+      ],
+      "disposition": "corroborating_public_text_only",
+      "note": "Collection and product pages in the same retrieval environment may use the same cached content. Not independent reconciliation."
+    },
+    {
+      "id": "skin-script",
+      "url": "https://skinscript.com/faqs/",
+      "shows": [
+        "We do not have any order requirements."
+      ],
+      "disposition": "recheck_with_exact_fragment",
+      "note": "FAQ may be accordion/JS dependent. Claude did not confirm this phrase in his browser; preserve dispute rather than overwrite."
+    },
+    {
+      "id": "earthlite-harmony",
+      "url": "https://www.earthlite.com/massage/massage-tables/massage-table-packages.html",
+      "shows": [
+        "Harmony DX™ Portable Massage Table Package",
+        "Regular Price $449.00"
+      ],
+      "disposition": "hold_configuration_dependent_price"
+    },
+    {
+      "id": "earthlite-avalon",
+      "url": "https://www.earthlite.com/avalon-xd-massage-table-package-tilt.html",
+      "shows": [
+        "Avalon XD™ Massage Table Package - Tilt Top",
+        "Regular Price $699.00"
+      ],
+      "disposition": "hold_configuration_dependent_price"
+    },
+    {
+      "id": "id-skin",
+      "url": "https://www.idskinpro.com/",
+      "shows": [
+        "No Minimum Orders",
+        "professional spa and clinic partners"
+      ],
+      "disposition": "propose_brand_explore_only",
+      "note": "Professional partner policy. No prices or treatment recommendations inferred."
+    },
+    {
+      "id": "christina",
+      "url": "https://christina-cosmeceuticals.com/pages/work-with-christina",
+      "shows": [
+        "There is no minimum order.",
+        "American estheticians, clinics and spas already treat with Christina",
+        "Professional-only pricing."
+      ],
+      "disposition": "propose_brand_explore_only",
+      "note": "Professional account, confirm US order terms and exact products before purchasing."
+    },
+    {
+      "id": "simple-body",
+      "url": "https://simplebodyproducts.com/pages/wholesalers",
+      "shows": [
+        "Back-bar and retail sizes",
+        "There is no opening or reorder minimum.",
+        "Submit your business and resale information for review and private pricing access."
+      ],
+      "disposition": "propose_brand_explore_only",
+      "note": "Actual backbar program, not merely retail wholesale. Sample-kit credentials apply; no free kit presumed for pre-launch founder."
+    },
+    {
+      "id": "aesthetic-back-bar",
+      "url": "https://aestheticbackbar.com/product-category/facial-kits",
+      "shows": [
+        "Complete professional facial kits for estheticians and spas.",
+        "There’s no minimum on back bar products."
+      ],
+      "disposition": "propose_brand_and_kit_identities_only",
+      "note": "No minimum refers to backbar only. Keep prior independent mismatch visible."
+    },
+    {
+      "id": "abb-must-haves",
+      "url": "https://aestheticbackbar.com/product/professional-facial-kit-for-estheticians",
+      "shows": [
+        "SKU: ABBSK08",
+        "Value $325.01",
+        "Balance Serum 2oz.",
+        "Balance Serum 50ml."
+      ],
+      "disposition": "identity_only_price_and_conflicting_size_held",
+      "note": "Sale $299.95, vendor comparison value not confirmed regular price. No overlap or yield inferred."
+    },
+    {
+      "id": "abb-starter",
+      "url": "https://aestheticbackbar.com/product/starter-treatment-kit-estheticians",
+      "shows": [
+        "SKU: ABBSK07",
+        "Only $449.50",
+        "Only $449.95 Value $481.33"
+      ],
+      "disposition": "identity_only_price_held",
+      "note": "Conflicting sale figures; no normal budget price."
+    },
+    {
+      "id": "skinact-chair",
+      "url": "https://www.spaandequipment.com/products/basic-facial-chair-table-with-stool",
+      "shows": [],
+      "triedOn": "2026-11-30",
+      "disposition": "hold_universal_estimate",
+      "note": "Claude independently reports $199 and fixed height. This retrieval failed; no new success date. Contextual option only after suitability and included-stool deduplication; do not lower universal Room estimate."
+    }
+  ],
+  "decisions": [
+    "Propose all four skincare brands as optional neutral brand exploration records after independent review. No mandatory tiers or rankings.",
+    "Keep treatment-specific brand selection and explicit reuse. No automatic copied packages.",
+    "Do not promote conflicted Celluma prices; exact device identity and commercial basis independently reviewed first. Earlier release candidate superseded for both device rows.",
+    "Never imply account availability, sample eligibility or product suitability for all founders.",
+    "Use readable brand text and approved local artwork; no hotlinks."
+  ]
+}

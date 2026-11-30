@@ -66,6 +66,8 @@ export function compareWatch(w,observed){
   if(!actual.includes(normalize(w.identity)))return {status:'not_checked',note:'Subject identity not present in scope'};
   if(!w.expected||!normalize(w.expected))return {status:'not_checked',note:'No reviewed baseline'};
   if(w.mode==='exact'?actual===normalize(w.expected):actual.includes(normalize(w.expected)))return {status:'unchanged',note:'Scoped evidence present; not human approval'};
+  // A closed FAQ row keeps its answer in the page without showing it. Found there, the words are still present.
+  if(w.mode!=='exact'&&typeof observed.collapsed==='string'&&normalize(observed.collapsed).includes(normalize(w.expected)))return {status:'unchanged',note:'Scoped evidence present in a collapsed part of the page; not human approval'};
   return {status:'changed',candidateObservation:{scopedText:actual.slice(0,1500)},note:'Baseline absent in identified scope; review required'};
 }
 

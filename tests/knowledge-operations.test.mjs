@@ -92,3 +92,13 @@ test('published menu evidence rejects starting prices, mismatched duration and u
   assert.equal(A.priceEvidence("Regular price $1,795.00",{price:1795}),true);
   assert.equal(A.priceEvidence("Price $49.95",{price:49.95}),true);
 });
+
+test('words inside a closed FAQ row count as present, and an exact watch never uses them', () => {
+  const w = { status: 'reviewed', mode: 'contains', identity: 'minimum order requirement', expected: 'We do not have any order requirements.' };
+  const page = { count: 1, text: 'Do you have an opening or minimum order requirement? +', collapsed: 'Do you have an opening or minimum order requirement? We do not have any order requirements.' };
+  assert.equal(O.compareWatch(w, page).status, 'unchanged');
+  assert.match(O.compareWatch(w, page).note, /collapsed/);
+  assert.equal(O.compareWatch(w, { ...page, collapsed: page.text }).status, 'changed', 'gone from the whole page is still a change');
+  assert.equal(O.compareWatch({ ...w, mode: 'exact' }, page).status, 'changed');
+  assert.equal(O.compareWatch(w, { count: 1, text: 'Shipping', collapsed: page.collapsed }).status, 'not_checked', 'the subject must still be shown');
+});

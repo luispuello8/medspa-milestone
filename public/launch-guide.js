@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.0';
+  var VERSION = '1.7.1';
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var arr = function (v) { return Array.isArray(v) ? v : []; };
   var obj = function (v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; };
@@ -279,6 +279,7 @@
     arr(k.kits).forEach(function (kit) {
       if (!kit || !safeKey(kit.id)) { errors.push('kit: invalid id'); return; }
       text(kit.name, kit.id + ' name', 40); text(kit.blurb, kit.id + ' blurb', 160); text(kit.note, kit.id + ' note', 200);
+      if (kit.art !== undefined && !safeKey(kit.art)) errors.push(kit.id + ': art names one of our drawings');
       var listed = Object.keys(obj(kit.services));
       if (!listed.length) errors.push(kit.id + ': a kit needs at least one service');
       listed.forEach(function (sid) { if (!serviceIds[sid] || INTENTS.indexOf(kit.services[sid]) < 0) errors.push(kit.id + ': invalid service ' + sid); });
@@ -950,7 +951,7 @@
       preferences: preferences,
       /* What she plans to charge for what she opens with. `set` of `of` have a number. */
       pricing: { items: priced, set: priced.filter(function (x) { return x.amount !== null; }).length, of: priced.length },
-      kits: arr(k.kits).map(function (kit) { return { id: kit.id, name: kit.name, blurb: kit.blurb, note: kit.note, services: Object.assign({}, kit.services), treatments: arr(kit.treatments).slice(), explore: arr(kit.explore).slice(), later: arr(kit.later).slice(), applied: progress.vision.kit === kit.id, unresearched: arr(k.services).filter(function (sv) { return kit.services[sv.id] && sv.researched !== true; }).map(function (sv) { return sv.name; }) }; }),
+      kits: arr(k.kits).map(function (kit) { return { id: kit.id, name: kit.name, blurb: kit.blurb, note: kit.note, art: kit.art || 'kit', services: Object.assign({}, kit.services), treatments: arr(kit.treatments).slice(), explore: arr(kit.explore).slice(), later: arr(kit.later).slice(), applied: progress.vision.kit === kit.id, unresearched: arr(k.services).filter(function (sv) { return kit.services[sv.id] && sv.researched !== true; }).map(function (sv) { return sv.name; }) }; }),
       /* What follows from her vision. Only things the engine has researched are listed here.
          Nothing in this object is a price estimate, a readiness statement or a clinical claim. */
       implications: {
