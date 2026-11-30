@@ -1,6 +1,6 @@
 {
   "schemaVersion": "library-2",
-  "id": "2026-11-30.library.4",
+  "id": "2026-11-30.library.5",
   "note": "The shared research library. Records point at each other by id. Rules and how to add to it: docs/contracts/knowledge-library.md. Filled from the drafts on chatgpt/candle-01-relational-research (cd68676, 302f611); what was and was not promoted is in docs/contracts/candle-01-research-review.md.",
   "sources": [
     {
@@ -405,6 +405,23 @@
         "Will not work with the POD or SERIES 1 single-panel devices sold prior to 9/5/2024.",
         "$49.95"
       ]
+    },
+    {
+      "id": "src:circadia-terms",
+      "url": "https://circadia.com/pages/love-letter",
+      "readOn": "2026-11-30",
+      "shows": [
+        "No mandatory opening order packages",
+        "No minimum order requirements."
+      ]
+    },
+    {
+      "id": "src:glymed-pro",
+      "url": "https://glymedplus.com/become-pro",
+      "readOn": "2026-11-30",
+      "shows": [
+        "professional pricing, no minimum order"
+      ]
     }
   ],
   "brands": [
@@ -415,9 +432,10 @@
       "ledger": [
         "MMV-036"
       ],
-      "account": "A professional account opens wholesale pricing and the full catalog.",
+      "account": "Their page says there are no opening order packages and no minimum order. A professional account opens wholesale pricing and the full catalog.",
       "sources": [
-        "src:circadia-account"
+        "src:circadia-account",
+        "src:circadia-terms"
       ],
       "status": "published"
     },
@@ -456,9 +474,10 @@
       "ledger": [
         "MMV-037"
       ],
-      "account": "Prices for professionals show after you sign in. The prices on their public site are retail.",
+      "account": "Their page says a Pro account gives professional pricing with no minimum order. Prices for professionals show after you sign in.",
       "sources": [
-        "src:glymed"
+        "src:glymed",
+        "src:glymed-pro"
       ],
       "status": "published"
     },

@@ -22,7 +22,7 @@ Claude does not start a second catalog, and there is one runner. If the engine n
 | File | Holds | Identifier |
 | --- | --- | --- |
 | `knowledge/research/vendor-ledger.json` | Anything she can buy and the plan can track as a purchase: a device, a bed, a software plan, a training fee. One record carries one price. It stays the purchasing authority | `MMV-001` and up. Never reused, never renumbered |
-| `knowledge/research/library.json` (now `2026-11-30.library.4`) | Everything that connects them | `src:`, `brand:`, `prod:`, `offer:`, `use:`, `price:`, `asset:` |
+| `knowledge/research/library.json` (now `2026-11-30.library.5`) | Everything that connects them | `src:`, `brand:`, `prod:`, `offer:`, `use:`, `price:`, `asset:` |
 
 A thing lives in one place. A product that is also a ledger record points at it with `ledger` and has no offer price of its own, so one price is kept once. A ledger record belongs to at most one product.
 

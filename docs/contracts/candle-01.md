@@ -1,6 +1,6 @@
 # Contract: Candle 01, Build Your Vision
 
-**Engine:** MMGuide 1.7.0 in `public/launch-guide.js`. **Knowledge:** `2026-11-30.guide.13` with library `2026-11-30.library.4`. **Tests:** `tests/candle-01.test.mjs` (14) and `tests/candle-01-relational.test.mjs` (21). **Approved journey:** [design/approved/candle-01.md](../../design/approved/candle-01.md). **Where brands and prices come from:** [knowledge-library.md](knowledge-library.md). **How the prototype maps to this page:** [candle-01-prototype-review.md](candle-01-prototype-review.md). **How the whole app fits together, and what is never rewritten:** [architecture.md](architecture.md).
+**Engine:** MMGuide 1.7.0 in `public/launch-guide.js`. **Knowledge:** `2026-11-30.guide.13` with library `2026-11-30.library.5`. **Tests:** `tests/candle-01.test.mjs` (14) and `tests/candle-01-relational.test.mjs` (21). **Approved journey:** [design/approved/candle-01.md](../../design/approved/candle-01.md). **Where brands and prices come from:** [knowledge-library.md](knowledge-library.md). **How the prototype maps to this page:** [candle-01-prototype-review.md](candle-01-prototype-review.md). **How the whole app fits together, and what is never rewritten:** [architecture.md](architecture.md).
 
 This is what the engine gives the Candle 01 screens and what the screens may save. Build against this page, not against engine internals. If the screens need something that is not here, ask in the handoff log and it gets added here first.
 
@@ -131,6 +131,7 @@ The prototype asks treatment by treatment. That works directly: write with the t
   - `vendorYield` is how many treatments the vendor says it gives. Show it as their words ("Their page says 64 facials"). Never divide by it.
   - `pack` is `{ count, unit }`: how many come together. `includes` names what a kit already holds, so it is not bought twice.
 - `systems[]` (device groups only): `{ id, vendor, product, name, art, image, price, priceSeen, verifyFirst, selected, supplies[], source, checkedOn }`. `price.kind` is `cash`, `quote`, `lease`, `monthly` or `setup`. A lease is a lease, never the price. `priceSeen: false` means the number was not on the page when we looked: say "price not confirmed".
+  - Packages (`offers[]`), supplies and brands carry `stale` too, with the same meaning.
   - `price` also carries `checkedOn` and `stale`. `stale: true` means the price was read more than 31 days ago: show it with its date and "check again".
   - `supplies[]`: what goes with that exact model, as `{ id, name, art, image, note, package, packs[], perVisit, priceKind, amount, source, checkedOn }`. `perVisit` says whether it is used up at each visit or is a part to replace now and then. `packs` are other ways to buy the same supply (a case of 24). An empty list means not recorded, never "needs nothing". Supplies of one model are never shown for another.
 
