@@ -6,6 +6,14 @@
 
 "We have found our product." The V2 companion is the target experience: no further redesign, only depth. It is built into the real application on the guide engine and her saved plan, on branch `claude/v2-companion`, staging only. V1 is tag `companion-v1`. The earlier workspace stays until V2 is developed and tested enough to replace it. Status, limits and release requirements: [docs/companion-v2.md](docs/companion-v2.md). In the application, rose is the primary action colour and sage means done (see [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md)); the line "sage is action" below now applies to the landing page, assessment, PDF and email only. Pricing and the public offer are unchanged.
 
+## Founder direction addendum: an adaptive journey (November 30, 2026)
+
+The founder has clarified that the seven candles represent business accomplishments, not a mandatory sequence of instructions. A working practice name and intended services are the recommended foundation in Vision. A working name is optional and does not establish a legal entity. After that, she can explore any relevant milestone while the engine recommends her most useful next action.
+
+The customer's actual preparation, intended opening date, obligations, dependencies and verified lead times determine when to research, decide, commit or wait. A founder opening a year from now should not be told to register, activate insurance, subscribe or purchase merely because that is next on a fixed checklist. An advanced founder should not repeat established work. Real deadlines and long-lead prerequisites can require early attention. Preserve the seven-candle visual identity, shared cinematic completion, single engine and authoritative saved plan.
+
+This direction supersedes the older sequential-unlock language as a **product requirement**, not a statement that the new timing engine is already implemented. The proposed engine contract, baseline findings and acceptance scenarios are in [design/research/adaptive-journey-contract.md](design/research/adaptive-journey-contract.md). Claude/Fable must review and implement the canonical engine contract before Candle 02 is redesigned. No new saved-plan fields or deployment are approved by this documentation change. Current implementation and release history below remain as historical status.
+
 ## The product in one paragraph
 
 Medspa Milestone is a guided launch companion for a practitioner opening her first medspa. She is good at her clinical work and new to everything else: business setup, IT, domains, software, insurance, suppliers. Her problem, in the founder's words, is **"I don't know what I'm doing. How can I launch?"** The app answers that by taking her through opening one decision at a time, recommending a good choice at each one, and giving her dates so that she is open on time.
