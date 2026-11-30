@@ -1,11 +1,28 @@
 {
-  // Medspa Milestone public website. Static files only, no database.
-  // Separate from HomeFlow: own Worker, own folder, own domain.
+  // Medspa Milestone production: the public website plus the saved-plan API.
+  // Separate from HomeFlow: own Worker, own folder, own domain, own database.
+  // Steps and status: docs/production-accounts.md
+  // Secrets (typed by the founder with `wrangler secret put NAME`, never committed):
+  //   RATE_PEPPER, TURNSTILE_SECRET, RESEND_API_KEY, SETUP_REQUEST_EMAIL
+  // Until TURNSTILE_SITE_KEY below and those secrets are set, /api/plan/status reports the
+  // service as unavailable and the site behaves as the static site did.
   "name": "medspa-milestone",
+  "main": "./server/plan-worker.mjs",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./public", "not_found_handling": "404-page" },
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*", "/assessment.html", "/assessment"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "medspa-milestone-plan", "database_id": "ece810a5-0e8a-420d-9b36-42ffb9de8cb0", "migrations_dir": "server/migrations" }
+  ],
   "routes": [
     { "pattern": "medspamilestone.com", "custom_domain": true },
     { "pattern": "www.medspamilestone.com", "custom_domain": true }
-  ]
+  ],
+  "vars": {
+    "PLAN_ORIGIN": "https://medspamilestone.com",
+    "PLAN_FROM_EMAIL": "Medspa Milestone <plans@send.medspamilestone.com>",
+    "TURNSTILE_SITE_KEY": "",
+    "PLAN_EXECUTION_GATE": "off",
+    "STRIPE_CHECKOUT_MODE": "off",
+    "PLAN_FOLLOWUP_MODE": "off"
+  }
 }

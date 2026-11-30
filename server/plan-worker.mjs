@@ -11,7 +11,8 @@ import "../public/launch-pdf.js";
 import "../public/launch-guide.js";
 import "../public/launch-guide-knowledge.js";
 import "../public/launch-guide-report.js";
-/* Staging-only saved-plan API. Never deploy until the security checklist is passed. */
+/* Saved-plan API. Live on staging. Production follows docs/production-accounts.md and stays
+   unavailable (see ready()) until its site key and secrets are set. */
 const DAY=86400000, COOKIE="__Host-mm_plan", LIMIT=32768;
 const allowed={
  blocker:["business","location","room","suppliers","digital","costs","unsure"],stage:["exploring","planning","preparing","operating"],

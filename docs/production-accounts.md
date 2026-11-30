@@ -1,6 +1,6 @@
 # Turning on sign-in and saved plans on production
 
-**Status on November 29, 2026: approved by the founder, not done.** Production is still a static site. Staging already runs everything described here.
+**Status on November 29, 2026: steps 1 to 3 are done on the branch `claude/project-reset`. Nothing is deployed.** Production is still a static site until the founder says "publish". Staging already runs everything described here.
 
 ## What changes for a visitor
 
@@ -10,9 +10,9 @@ Today on `medspamilestone.com` her plan lives only in her browser. After this, s
 
 Each step is a separate command. Production deploys happen only when the founder says "publish".
 
-1. **Create the production database.** `wrangler d1 create medspa-milestone-plan`. Write the returned id into `wrangler.jsonc` (step 3).
-2. **Apply the four migrations to it.** `wrangler d1 migrations apply medspa-milestone-plan --remote`, once the config in step 3 exists.
-3. **Change `wrangler.jsonc`** from a static site to the same shape as `wrangler.plan-staging.jsonc`:
+1. **Done.** The production database `medspa-milestone-plan` exists.
+2. **Done.** Migrations 0001 to 0004 are applied to it. It is empty.
+3. **Done on the branch, not deployed.** `wrangler.jsonc` now has the same shape as `wrangler.plan-staging.jsonc`, with an empty `TURNSTILE_SITE_KEY`. A dry run builds cleanly:
    - `"main": "./server/plan-worker.mjs"`
    - `"assets"`: add `"binding": "ASSETS"` and `"run_worker_first": ["/api/*", "/assessment.html", "/assessment"]`, keep `"not_found_handling": "404-page"`
    - `"d1_databases"`: binding `DB`, the new database, `migrations_dir: server/migrations`

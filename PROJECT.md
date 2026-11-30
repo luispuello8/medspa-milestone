@@ -31,7 +31,7 @@ A static site with no build step and no runtime dependencies. Plain HTML, CSS an
 
 | Environment | What it is |
 | --- | --- |
-| Production | Worker `medspa-milestone`, serving `medspamilestone.com` and `www`. Static files only (`wrangler.jsonc`). No server, no database, so plans stay in the visitor's browser and the email option hides itself. |
+| Production | Worker `medspa-milestone`, serving `medspamilestone.com` and `www`. Live it is still static files only. On the branch, `wrangler.jsonc` adds the saved-plan API and the database `medspa-milestone-plan`; see [docs/production-accounts.md](docs/production-accounts.md). |
 | Staging | Worker `medspa-milestone-plan-staging` with a D1 database, email and bot protection (`wrangler.plan-staging.jsonc`). See [docs/staging.md](docs/staging.md). |
 
 ## Branches and publishing
