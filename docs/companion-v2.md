@@ -2,6 +2,8 @@
 
 **Branch `claude/v2-companion`, started November 30, 2026.** V2 is the target product experience. It is on staging only. V1 is kept as tag `companion-v1` (on the remote) and is the recovery point.
 
+**The app has its own address: https://app.medspamilestone.com** (first deployed November 30, 2026, tag `published-app-2026-11-30`). The public website at medspamilestone.com is unchanged and does not serve the companion. Staging remains the place to try changes first.
+
 Open it at `/companion`. With a saved plan from the assessment it works on that plan. With no plan it shows Emma, a made-up example (`/companion?sample=1` always shows her).
 
 ## What changed from V1

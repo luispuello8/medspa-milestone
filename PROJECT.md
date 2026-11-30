@@ -33,6 +33,7 @@ A static site with no build step and no runtime dependencies. Plain HTML, CSS an
 | Environment | What it is |
 | --- | --- |
 | Production | Worker `medspa-milestone`, serving `medspamilestone.com` and `www`. Live it is still static files only. On the branch, `wrangler.jsonc` adds the saved-plan API and the database `medspa-milestone-plan`; see [docs/production-accounts.md](docs/production-accounts.md). |
+| App | Worker `medspa-milestone-app`, serving `app.medspamilestone.com` (`wrangler.app.jsonc`). Created November 30, 2026 at the founder's request. Its home address opens the app. Deployed from the working branch with `wrangler deploy -c wrangler.app.jsonc`; deployments are tagged `published-app-YYYY-MM-DD`. Saved plans by email are off until the Turnstile key and secrets are added (see the comments in that file). |
 | Staging | Worker `medspa-milestone-plan-staging` with a D1 database, email and bot protection (`wrangler.plan-staging.jsonc`). See [docs/staging.md](docs/staging.md). |
 
 ## Branches and publishing
