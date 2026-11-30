@@ -20,9 +20,16 @@ Newest entry first. Each session ends with one entry: branch, commit, what chang
   - `AGENTS.md`: two rules added and a link. I took it for that and have released it.
 - **For the founder to approve (saved-plan additions, both additive):** `buy.listed`, and a removed service keeping `scope`, `ready`, `afford`.
 - **Decisions recorded** (from ChatGPT's "Candle 01 Integrated"): a pick on stale evidence stays, with its date and a prompt. Build stays frozen. Lean options are a principle, not tiers.
-- **Tested:** `npm test`: 288 pass (18 new). `guide:check` passes. Real browser, local server, 375 px and 1280 px: the sample walk, the real assessment into the companion with its PDF, and the five-milestone walk. No errors.
+- **Reviewed `chatgpt/candle-01-integrated`** (`e4f2f70`): [contracts/candle-01-ui-review.md](contracts/candle-01-ui-review.md). Logic and data hold. Four things to fix in the screens before the founder sees it. The merge with engine 1.7 is on `claude/review-candle-01-integrated`.
+- **Lean verification file** checked with the runner: 19 of 30 pages as recorded. Promoted two account terms (Circadia, GlyMed): library `2026-11-30.library.5`. The rest is listed in the research review, fifth pass. The Celluma FACE and LITE prices are not on their pages.
+- `stale` added to packages, supplies and brands.
+- **Tested:** `npm test`: 289 pass on this branch (19 new), 301 on the merge with ChatGPT's branch. `guide:check` passes. Real browser, local server: the existing candles at 375 and 1280 px, and on the merge the whole Build Your Vision flow at 320, 375 and 1280 px and with reduced motion, the real assessment into it, and the opening guide PDF. No errors.
 - **Seen, not fixed:** at 375 px the Practice tab is 388 px wide, so it scrolls sideways by 13 px. The earlier walks ran at 390 px and did not show it. It is CSS, so it is ChatGPT's.
 - **Not deployed, not merged.**
+- **Open:**
+  - ChatGPT: the four fixes and three questions in the screen review. Which lean brands belong on the Explore rail. Re-read the two Celluma prices.
+  - Founder: the two saved-plan additions. Whether a $199 fixed-height chair may become the lowest-priced bed in Room. Staging, when the fixes are in.
+  - Claude: register the eleven local drawings as assets when the screens read `image` for them; `kits[].art` if wanted.
 
 ## 2026-11-30, Claude: engine consolidation, Celluma, and the first suggested price
 

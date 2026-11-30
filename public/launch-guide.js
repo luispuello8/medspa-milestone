@@ -411,7 +411,8 @@
   function imageFor(k, subject) { var im = arr(obj(k.images)[subject])[0]; return im ? { src: im.src, alt: im.alt, kind: im.kind, label: im.label || '', rights: im.rights } : null; }
   /* What goes with one exact model, where a page says so: what it uses at every visit, and parts to
      replace now and then. The same list wherever that model appears. Empty means not recorded, never "nothing". */
-  function modelSupplies(k, id) { return arr(obj(k.systemSupplies)[id]).map(function (x) { return { id: x.id, name: x.name, art: x.art || 'supply', image: imageFor(k, x.id), note: x.note || '', package: x.package || '', packs: arr(x.packs).slice(), perVisit: x.perVisit === true, priceKind: x.priceKind || 'unknown', amount: typeof x.amount === 'number' ? x.amount : null, source: x.source, checkedOn: x.checkedOn }; }); }
+  function staleOn(on, asOf) { return isDate(on) && isDate(asOf) && daysBetween(on, asOf) > FRESH_DAYS; }
+  function modelSupplies(k, id, asOf) { return arr(obj(k.systemSupplies)[id]).map(function (x) { return { id: x.id, name: x.name, art: x.art || 'supply', image: imageFor(k, x.id), note: x.note || '', package: x.package || '', packs: arr(x.packs).slice(), perVisit: x.perVisit === true, priceKind: x.priceKind || 'unknown', amount: typeof x.amount === 'number' ? x.amount : null, source: x.source, checkedOn: x.checkedOn, stale: staleOn(x.checkedOn, asOf) }; }); }
 
   /* Her opening list: every need her services create, the state each one is in, and the
      checked options for it. */
@@ -483,7 +484,7 @@
       return {
         id: n.id, group: n.group, title: n.title, tier: tier, tierLabel: TIERS[tier] || '', promoted: tier !== n.tier, art: n.art || '', why: n.why, decision: n.decision || '', choice: hint, ownable: !!n.owned,
         state: state, fromAnswers: fromAnswers && !b, waitsFor: waits ? arr(n.services).filter(function (s) { return later.indexOf(s) >= 0; }) : [],
-        products: products, product: record ? { id: record.id, record: record, price: pr, supplies: modelSupplies(k, record.id) } : null,
+        products: products, product: record ? { id: record.id, record: record, price: pr, supplies: modelSupplies(k, record.id, asOf) } : null,
         name: b && b.product === 'other' ? b.name || 'Your own choice' : record ? record.vendor.split(' / ')[0] + ' ' + record.product : '',
         buy: b ? buyOut(b) : null, committed: committed, held: held, conflicts: conflicts, retired: false,
         quoteExpired: quoteExpired, candidates: candidates, comparison: comparison,
@@ -822,7 +823,7 @@
     var namesIn = function (sl) { return sl.brands.filter(function (bid) { var b = arr(k.brands).find(function (x) { return x.id === bid; }); return !b || !sl.systems.some(function (id) { return arr(b.ledger).indexOf(id) >= 0; }); }).map(brandName).concat(sl.systems.map(systemName), sl.other ? [sl.other] : []).filter(function (n, i, all) { return n && all.indexOf(n) === i; }); };
     var systemOut = function (r, sl) {
       return { id: r.id, vendor: r.vendor, product: r.product, name: systemName(r.id), art: 'device', image: imageOf(r.id), price: priceAt(r, asOf), priceSeen: r.onPage === true, source: r.source, checkedOn: r.checkedOn, verifyFirst: r.verifyFirst || '', selected: sl.systems.indexOf(r.id) >= 0,
-        supplies: modelSupplies(k, r.id) };
+        supplies: modelSupplies(k, r.id, asOf) };
     };
     var offerOut = function (o, b, sl) {
       /* An offer that is also a ledger record takes its number from there, so one price is kept once. */
@@ -833,7 +834,9 @@
         /* What the vendor says it gives. Words to show, never a number to divide by. */
         vendorYield: o.yield && o.yield.basis === 'vendor-stated' ? o.yield.treatments : null,
         forTreatments: arr(o.treatments).filter(function (t) { return treatmentIndex[t]; }).map(function (t) { return treatmentIndex[t].name; }),
-        selected: sl.offers.indexOf(o.id) >= 0, ledgerId: o.ledger || '', source: o.source || b.source, checkedOn: o.checkedOn || b.checkedOn };
+        selected: sl.offers.indexOf(o.id) >= 0, ledgerId: o.ledger || '', source: o.source || b.source, checkedOn: o.checkedOn || b.checkedOn,
+        /* Read more than a month ago: still shown, with its date, and never as a fresh price. */
+        stale: staleOn(o.checkedOn || b.checkedOn, asOf) };
     };
     var picksFor = function (id, isTreatment) {
       var mine = isTreatment && !!progress.prefer[id] && groupKeys.indexOf(id) < 0, key = mine ? id : isTreatment ? groupOf(id) : prefNeedOf(serviceIndex[id]) || id;
@@ -877,7 +880,7 @@
             forTreatments: forT.map(function (t) { return treatmentIndex[t].name; }), fits: forT.some(function (t) { return ticked.indexOf(t) >= 0; }), selected: sl.brands.indexOf(b.id) >= 0,
             offers: arr(b.offers).map(function (o) { return offerOut(o, b, sl); }),
             systems: arr(obj(k.catalog).records).filter(function (r) { return arr(b.ledger).indexOf(r.id) >= 0 && cats.indexOf(r.category) >= 0; }).map(function (r) { return systemOut(r, sl); }),
-            source: b.source, checkedOn: b.checkedOn };
+            source: b.source, checkedOn: b.checkedOn, stale: staleOn(b.checkedOn, asOf) };
         }),
         other: sl.other, later: sl.later, owned: sl.owned || (!!shopNeed && shopNeed.state === 'owned'), chosen: namesIn(sl),
         /* An order already placed for this group. A preference never changes it. */

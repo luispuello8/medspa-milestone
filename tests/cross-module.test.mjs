@@ -317,6 +317,19 @@ test('money spent on something our research no longer lists is still her money',
   assert.deepEqual([h.money.spent, need(h, 'chair').state, need(h, 'chair').name, need(h, 'chair').product], [598, 'received', '', null]);
 });
 
+test('a price read more than a month ago is still shown, with its date, and marked to check again', () => {
+  let p = G.setTreatmentIntent(start(), K, 'trt:signature', 'open', TODAY);
+  p = G.setPreference(p, K, 'trt:signature', { brands: ['brand:skin-script'], offers: [K.brands.find(b => b.id === 'brand:skin-script').offers[0].id] }, TODAY);
+  p = G.setPreference(p, K, 'micro-device', { systems: ['MMV-026'] }, TODAY);
+  const flags = g => { const sk = group(g, 'skincare').brands.find(b => b.id === 'brand:skin-script'), sys = group(g, 'micro-device').brands.flatMap(b => b.systems).find(s => s.id === 'MMV-026'); return [sk.stale, sk.offers[0].stale, sys.price.stale, sys.supplies[0].stale]; };
+  assert.deepEqual(flags(build(p)), [false, false, false, false]);
+  const later = build(p, { on: '2027-02-01' });
+  assert.deepEqual(flags(later), [true, true, true, true]);
+  // What she chose is kept, and still named, with the day it was read.
+  assert.deepEqual([svc(later, 'micro').picks.systems.map(s => s.id), svc(later, 'skin').treatments.find(t => t.id === 'trt:signature').picks.offers.length === 1, group(later, 'skincare').brands.find(b => b.id === 'brand:skin-script').offers[0].checkedOn], [['MMV-026'], true, '2026-11-30']);
+  assert.deepEqual(later.conflicts, []);
+});
+
 /* ---- 8. Reopening any milestone and receiving the current business state ---- */
 
 test('every part of the app reads the same plan, in whatever order she worked', () => {

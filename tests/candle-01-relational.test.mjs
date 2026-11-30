@@ -369,8 +369,9 @@ test('what a number is can never be blurred', () => {
 });
 
 test('nothing is published that was not read on its own page', () => {
-  rejects(l => { delete l.sources[0].readOn; }, /brand:circadia: published without a source that was read and quoted/);
-  rejects(l => { l.sources[0].shows = []; }, /brand:circadia: published without a source that was read and quoted/);
+  const circadia = l => l.sources.filter(x => l.brands.find(b => b.id === 'brand:circadia').sources.includes(x.id));
+  rejects(l => { circadia(l).forEach(x => { delete x.readOn; }); }, /brand:circadia: published without a source that was read and quoted/);
+  rejects(l => { circadia(l).forEach(x => { x.shows = []; }); }, /brand:circadia: published without a source that was read and quoted/);
   rejects(l => { l.brands.find(b => b.id === 'brand:mixi').status = 'published'; }, /brand:mixi: (a published brand says how ordering works|published without a source)/);
   rejects(l => { l.products.find(p => p.id === 'prod:image-mask').status = 'published'; }, /prod:image-mask: published without a source that was read and quoted/);
   rejects(l => { l.products[0].brand = 'brand:mixi'; }, /published under a brand that is not/);

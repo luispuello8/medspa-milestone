@@ -185,6 +185,44 @@ The maker's product page says "The PRO Series 2". Its manuals page lists a Serie
 
 Eight of the misses across the three files are joined or reworded text: "Price: $150 Duration: 60 min", "$3,950.00 $4,590.00", "Celluma FACE$755". The fact was often right (Lux Beauty is $150 for 60 minutes) and the quote was not what the page says. One short verbatim phrase per fact works better than a combined one.
 
+## Fifth pass: the lean verification file
+
+`design/research/candle-01-lean-verification.json` at `d8dc7f8`, 30 pages, opened in a real browser on November 30, 2026 with the runner as written. **19 show every quote as recorded. 11 do not.**
+
+### Promoted: two account terms (library `2026-11-30.library.5`)
+
+| Brand | What their page says | Page |
+| --- | --- | --- |
+| Circadia | "No mandatory opening order packages", "No minimum order requirements." | circadia.com/pages/love-letter |
+| GlyMed Plus | "professional pricing, no minimum order" | glymedplus.com/become-pro |
+
+Both are brands already in the library. Only the sentence about how ordering works changed. No price was added.
+
+### On the page, and waiting for a decision
+
+| What | Why it waits |
+| --- | --- |
+| SkinAct basic facial chair, $199 regular, SKU 161341, fixed height | Every quote is on the page. As a ledger record it would become the lowest-priced treatment bed in Room for every customer, and that screen would then say "from $199" for a fixed-height chair. That is the founder's call |
+| iD Skin, Christina, Simple Body: no minimum order | The words are on each page. They are new brands for the Explore rail. ChatGPT marked them "candidate only", so say which ones belong there |
+| Aesthetic Back Bar kits: names, SKUs, contents | On the page. Prices stay held, as you said. A new brand for the rail, as above |
+| Spa Elegance supply kit, $65.75 listed | On the page. No screen shows general supplies yet |
+| Universal Companies packs | "LOG IN FOR PRICING" is on each page. Kept as account-only |
+
+### Not on the page
+
+| Recorded | What the page showed |
+| --- | --- |
+| Celluma FACE "$795.00 USD" | $995.00 and $1,995.00. No $795 |
+| Celluma LITE "$1,195.00 USD" | $995.00, $1,595.00 and $1,995.00. No $1,195 |
+| Skin Script "We do not have any order requirements." | The question is there. The answer is not in the page's text |
+| Earthlite table list, "Regular Price $449.00" and "$699.00" | The product names, with no prices in the text |
+| Aesthetic Back Bar "There's no minimum on back bar products." | Not found |
+| Nutrivamos "$152.00 $190.00", Universal "temporarily out of stock", Spa's Best "Item #: AS101" | Not found |
+
+Right fact, different words (not promoted either, for the reasons above): Earthlite tilt table shows "$594.15" and "$699.00" apart; Christina says "No minimum order."; Dermatude lists "Backbar Starter $500, 7 salon-size products".
+
+The two Celluma prices matter most. The verification file says they were read by web retrieval that "may be cached". The live pages differ.
+
 ## What the first audit found
 
 `knowledge/research/audits/2026-11-baseline.json`, run on library release 4: 139 pages, 245 records. 178 unchanged, none changed, 19 moved, 2 blocked, 46 with nothing recorded to compare. Every published menu price, including the eleven added from pass 3, was found on its page.
