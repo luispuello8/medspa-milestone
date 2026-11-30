@@ -231,7 +231,12 @@
     }
     return { v: 1, migrated: work.engine?.migrated === true, items, confirmations,
       costLines: source.costLines, costComparisons: source.costComparisons, acknowledgements: source.acknowledgements,
-      ...(source.customProducts !== undefined ? {customProducts:source.customProducts} : {}) };
+      ...(source.customProducts !== undefined ? {customProducts:source.customProducts.map(product => {
+        // Removing a financial line does not erase the owner's product. Unlink
+        // the deleted expense in the exported snapshot and allow a later choice.
+        if (!product.costLineId || source.costLines.some(line => line.id === product.costLineId)) return product;
+        const retained = { ...product }; delete retained.costLineId; return retained;
+      })} : {}) };
   }
   function priorityItem(plan) {
     const first = plan.firstPriority;
