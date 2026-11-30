@@ -1,6 +1,6 @@
 # Contract: Candle 01, Build Your Vision
 
-**Engine:** MMGuide 1.6.0 in `public/launch-guide.js`. **Knowledge:** `2026-11-30.guide.13` with library `2026-11-30.library.4`. **Tests:** `tests/candle-01.test.mjs` (14) and `tests/candle-01-relational.test.mjs` (21). **Approved journey:** [design/approved/candle-01.md](../../design/approved/candle-01.md). **Where brands and prices come from:** [knowledge-library.md](knowledge-library.md). **How the prototype maps to this page:** [candle-01-prototype-review.md](candle-01-prototype-review.md).
+**Engine:** MMGuide 1.7.0 in `public/launch-guide.js`. **Knowledge:** `2026-11-30.guide.13` with library `2026-11-30.library.4`. **Tests:** `tests/candle-01.test.mjs` (14) and `tests/candle-01-relational.test.mjs` (21). **Approved journey:** [design/approved/candle-01.md](../../design/approved/candle-01.md). **Where brands and prices come from:** [knowledge-library.md](knowledge-library.md). **How the prototype maps to this page:** [candle-01-prototype-review.md](candle-01-prototype-review.md). **How the whole app fits together, and what is never rewritten:** [architecture.md](architecture.md).
 
 This is what the engine gives the Candle 01 screens and what the screens may save. Build against this page, not against engine internals. If the screens need something that is not here, ask in the handoff log and it gets added here first.
 
@@ -257,6 +257,11 @@ Mapping from the prototype: `prefs[item].brands` is `brands` (or `systems` when 
 - **Unresearched services and treatments** are saved in her vision and produce nothing else.
 - **Preferences and prices change nothing downstream** except a device she owns. The supplier decision still happens in Suppliers, and her prices do not reach the Money milestone yet (it is frozen). Do not promise that they do.
 - **Every change of intent is kept as history** in `guide().log` (`kind: 'menu'`).
+- **An order she already placed is never changed by anything on these screens.** When a choice here disagrees with one, the engine says so and you show it:
+  - `vision.preferences[].committed` is `{ status, name, product }` when an order stands for that group, else `null`. Show it beside the choice ("You ordered the SkinPen Precision").
+  - `vision.preferences[].conflicts[]` and `guide().conflicts[]` are `{ kind, need, title, status, text }`. `text` is a finished sentence. Kinds: `service-later`, `prefers-another`, `said-owned`, `decision-differs`. Show the sentence. Do not hide the choice and do not block her.
+- **Taking a service off her menu keeps her three checks.** Adding it back does not ask again.
+- **Any order, any door.** She may open this candle again at any time, from Practice or from the road. Read `guide()` each time you render. Never keep a copy of a choice in the screen.
 
 ## Candle completion
 

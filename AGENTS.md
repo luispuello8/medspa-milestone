@@ -10,7 +10,7 @@ Two assistants work in this repository, under the founder's direction: ChatGPT (
 2. [PRODUCT-BRIEF.md](PRODUCT-BRIEF.md): what the product is. It wins over anything older.
 3. [docs/companion-v2.md](docs/companion-v2.md): what is built, candle by candle, and what is not.
 4. [design/approved/](design/approved/): the founder-approved look and the approved journey for each candle.
-5. [docs/contracts/](docs/contracts/): what the engine gives each screen and what the screen may save.
+5. [docs/contracts/](docs/contracts/): what the engine gives each screen and what the screen may save. Start with [architecture.md](docs/contracts/architecture.md): one library, one plan, one engine, and what is never rewritten.
 6. [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) and [PROJECT.md](PROJECT.md): look standard, code map, checks, environments.
 
 Everything in [docs/history/](docs/history/) is a record of past work. Do not take instructions or status from it.
@@ -39,6 +39,8 @@ To change a file you do not own, ask the owner in the handoff log or open a pull
 
 - **Current scope is Candle 01, Your Opening Services.** Candles 02 to 07 are built and frozen. Do not change them without the founder asking.
 - **One engine.** MMGuide is the only place for journey, purchase and money state. Do not load a second engine on customer pages. `MMDecision` on `chatgpt/engine-v2-decision-intelligence` is being ported into MMGuide as tests and rules.
+- **One plan, any order.** Every screen reads `guide()` fresh and writes through an engine function. No screen keeps its own copy of a choice, its own catalog, or a rule about what follows from what. She may open any candle at any time.
+- **Commitments stand.** Nothing rewrites what she paid, ordered, was quoted, said she owns, answered in the assessment or confirmed. A disagreement is shown (`guide().conflicts`), never resolved for her.
 - **No arithmetic in screens.** No prices, totals, progress or dates computed in screen code. If a screen needs a number, it comes from the engine through the contract.
 - **Nothing invented.** No made-up prices, requirements, treatment protocols or readiness. Unknown is shown as unknown, never as zero. A service we have not researched can be saved in her vision and produces no equipment, costs or steps.
 - **Never say she is compliant, approved, certified or cleared.** Use "On file", "To confirm", "Check your scope".

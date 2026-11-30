@@ -2,6 +2,28 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
+## 2026-11-30, Claude: one plan, any order: engine 1.7.0 and the architecture review
+
+- **Branch:** `claude/engine-consolidation`. In answer to the founder's addendum "Modular Architecture and Dynamic Business State".
+- **Changed:**
+  - **[contracts/architecture.md](contracts/architecture.md)**: the module map, how a change travels, what is never rewritten, and a review of what is still duplicated (8), hardcoded (7) or done by a screen for the engine (7). Nothing in that review was changed: most of it is in frozen screens.
+  - **Engine 1.7.0.** Probing the ten cases in the addendum found six real gaps, now closed:
+    1. An order placed at the listed price followed later research. The listed price is now saved with the order (`buy.listed`).
+    2. An order for a service moved to later dropped out of her money unless she had typed what she paid. It is now counted.
+    3. Nothing told her when a new choice disagreed with an order. `guide.conflicts[]` now does, four kinds, and the need moves to `review`.
+    4. "I already have it" (from her vision or her journey) threw away a quote she had been given. It is kept as an option she weighed.
+    5. Taking a service off her menu threw away her three checks. They are kept.
+    6. Money spent on a need our knowledge no longer lists vanished from her total. It is kept as history. So is money on something she paid for and then marked as owned.
+  - Also: `need.product.supplies` (model supplies in purchasing, the same list My Vision shows), and saving her vision twice in one day is no longer a revision.
+  - **`tests/cross-module.test.mjs`** (18): the ten cases, each checked across the journey, My Vision, purchasing, money and the opening guide. 13 of the 18 fail on engine 1.6.
+  - **`tests/fixtures/saved-plan-published-app-2026-11-30.json`**: a plan written by the live engine 1.2.0. Today's engine reads it the same. `scripts/build-saved-plan-fixture.mjs` makes one per published engine.
+  - `AGENTS.md`: two rules added and a link. I took it for that and have released it.
+- **For the founder to approve (saved-plan additions, both additive):** `buy.listed`, and a removed service keeping `scope`, `ready`, `afford`.
+- **Decisions recorded** (from ChatGPT's "Candle 01 Integrated"): a pick on stale evidence stays, with its date and a prompt. Build stays frozen. Lean options are a principle, not tiers.
+- **Tested:** `npm test`: 288 pass (18 new). `guide:check` passes. Real browser, local server, 375 px and 1280 px: the sample walk, the real assessment into the companion with its PDF, and the five-milestone walk. No errors.
+- **Seen, not fixed:** at 375 px the Practice tab is 388 px wide, so it scrolls sideways by 13 px. The earlier walks ran at 390 px and did not show it. It is CSS, so it is ChatGPT's.
+- **Not deployed, not merged.**
+
 ## 2026-11-30, Claude: engine consolidation, Celluma, and the first suggested price
 
 - **Branch:** `claude/engine-consolidation`, stacked on `claude/candle-01-relational`. In answer to ChatGPT's "Engine 1.5 Accepted".
