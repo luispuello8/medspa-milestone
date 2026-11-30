@@ -86,13 +86,15 @@ In this order:
 
 ## Business
 
-- **Offer:** the free assessment and plan give away the direction; the paid app sells the follow-through. Current founder direction is **$200 one-time**. This is not validated and is not a published price.
+- **Offer:** the free assessment and plan give away the direction; the paid app sells the follow-through.
+- **Price (founder decision, November 29, 2026):** one payment of **$400 for 12 months**, sold as a launch pass, not a subscription. The **first 10 buyers pay a founding price of $200** in exchange for feedback and a quote we may publish. After those 10, the price is $400. A $40 monthly option is held back and added only if buyers say the up-front payment is what stops them. None of this is published or validated yet: there is no checkout, and the only price signal so far is one interview.
 - **Optional service:** fixed-scope IT setup (email, domain, tools), priced separately. Not a helpdesk.
 - **Later:** disclosed affiliate referrals. Not a subscription, and no coaching sessions, unless the founder decides otherwise.
 
 ## Decisions still open
 
-- What exactly is free and what the $200 unlocks. The research handoff of November 29 calls $99 a year "the proposed accessible launch offer"; this brief still records $200 one-time. The founder needs to say which stands.
+- What exactly is free and what the launch pass unlocks. Earlier figures ($99 a year, $200 one-time as the standing price) are superseded by the price above.
+- What happens after 12 months, and the refund terms.
 - Price and scope of the IT setup service.
 - Turning on accounts and email in production (needs a server and database there).
 - Where uploaded documents are stored, and the privacy terms that go with it.
