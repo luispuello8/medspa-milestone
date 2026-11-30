@@ -42,7 +42,7 @@
     if(!consent || consent.sharePublicLink!==true || consent.confirmPublicPage!==true) return null;
     const p=normalizeCustomProduct(product);
     if(!p.url) fail('A public product link is needed.');
-    if(/\/(?:account|login|checkout|cart|orders?|share|private|invoice|quote|token)(?:\/|$)/i.test(p.url)) fail('Do not submit account, order or private links.');
+    if(/%|\/(?:account|login|checkout|cart|orders?|share|private|invoice|quote|token)(?:\/|$)/i.test(p.url)) fail('Do not submit account, order or private links.');
     // No user ID, title, quote, price, notes or query string leaves this boundary.
     return {url:p.url,category:p.decisionId,status:'pending_review'};
   }
@@ -54,7 +54,7 @@
     if(!Array.isArray(values) || values.length>100 || values.some(x=>!idOk(x)) || new Set(values).size!==values.length) fail('Invalid '+label);
     return values.slice();
   }
-  function costScenario(engine, scopes, refs, asOf, months) {
+  function costScenario(engine, scopes, refs, asOf, months, privateOverrides) {
     const lines=[], references=[], missing=[];
     for(const scope of scopes) {
       const rows=list(refs).filter(x=>x.key===scope.key);
@@ -69,10 +69,17 @@
         references.push({...copy(x),usableAsBaseline:base.length===1 && base[0]===x,fresh:fresh(x,asOf)});
       }
       const row=base[0];
-      if(!row) missing.push(scope.key);
+      const override=privateOverrides.get(scope.key);
+      let amount=row?row.amount:null, basis=row?'vendor_list_price':'unknown', detail=row?{source:row.source,checkedOn:row.checkedOn}:{};
+      if(override) {
+        const expired=override.expires && override.expires<asOf;
+        amount=expired?null:override.amount;
+        basis=amount===null?'unknown':override.basis;
+        detail={privateEntry:true,...(override.date?{date:override.date}:{}),...(override.expires?{expires:override.expires}:{}),...(expired?{expiredPrivateQuote:true}:{})};
+      }
+      if(amount===null) missing.push(scope.key);
       lines.push({id:scope.key,label:scope.label,kind:scope.kind,cadence:scope.cadence,
-        amount:row?row.amount:null,basis:row?'vendor_list_price':'unknown',included:true,
-        ...(row?{source:row.source,checkedOn:row.checkedOn}:{}),...(scope.volume===undefined?{}:{volume:scope.volume})});
+        amount,basis,included:true,...detail,...(scope.volume===undefined?{}:{volume:scope.volume})});
     }
     const summary=engine.summarizeCosts(lines,asOf);
     const hasOpening=lines.some(x=>x.kind==='opening'), hasRecurring=lines.some(x=>x.kind==='recurring');
@@ -92,6 +99,19 @@
     const options=list(request.options), scopes=list(request.costScopes);
     if(options.length<2||options.length>12||options.some(o=>!o||!idOk(o.id))||new Set(options.map(o=>o.id)).size!==options.length) fail('Compare 2 to 12 distinct options.');
     if(scopes.length>30||scopes.some(s=>!s||!idOk(s.key)||typeof s.label!=='string'||!['opening','recurring'].includes(s.kind)||!['one_time','monthly','quarterly','annual','per_use','per_renewal'].includes(s.cadence))||new Set(scopes.map(s=>s.key)).size!==scopes.length) fail('Invalid comparison cost scopes.');
+    const privateCosts=new Map();
+    for(const x of list(request.privateCostOverrides)) {
+      if(!x||!options.some(o=>o.id===x.optionId)||!scopes.some(scope=>scope.key===x.key)||!['quote','her_estimate','unknown'].includes(x.basis)) fail('Invalid private comparison amount.');
+      const amount=money(x.amount);
+      if((amount===null)!==(x.basis==='unknown')) fail('Choose the correct amount type.');
+      if(x.basis==='quote'&&(!dateOk(x.date)||x.date>asOf)) fail('A quote needs a valid received date.');
+      if(x.date!==undefined&&(!dateOk(x.date)||x.date>asOf)) fail('Invalid comparison amount date.');
+      if(x.expires!==undefined&&(!dateOk(x.expires)||(x.date&&x.expires<x.date))) fail('Invalid quote expiry.');
+      const rows=privateCosts.get(x.optionId)||new Map();
+      if(rows.has(x.key)) fail('Choose one private amount per cost component.');
+      rows.set(x.key,{amount,basis:x.basis,date:x.date,expires:x.expires});
+      privateCosts.set(x.optionId,rows);
+    }
     const results=options.map(o=>{
       const title=boundedText(o.title);
       const caps=new Map();
@@ -112,7 +132,7 @@
       return {id:o.id,title,origin:o.origin==='customer'?'customer':'research',fit,covered,missingRequired:missing,unknownRequired:unknown,preferredMatches,preferredUnknown,overlap,
         pros:editorial.filter(t=>t.type==='advantage'),cons:editorial.filter(t=>t.type==='consideration'),
         questions:uniq(unknown.map(id=>'Confirm '+id).concat(overlap.map(id=>'Check whether '+id+' is already covered by your existing tool.'))),
-        costs:costScenario(engine,scopes,o.origin==='customer'?[]:o.priceReferences,asOf,months)};
+        costs:costScenario(engine,scopes,o.origin==='customer'?[]:o.priceReferences,asOf,months,privateCosts.get(o.id)||new Map())};
     });
     let recommendation=null, reason='Review the trade-offs and outstanding information before deciding.';
     const eligible=results.filter(x=>x.fit==='meets_modeled_needs');
@@ -120,7 +140,7 @@
     // on an incomplete required-capability or cost comparison.
     if(request.priority==='cost' && eligible.length>=2 && results.every(x=>x.fit!=='needs_confirmation') && eligible.every(x=>x.costs.complete)) {
       const ranked=eligible.slice().sort((a,b)=>a.costs.total-b.costs.total);
-      if(ranked[0].costs.total<ranked[1].costs.total) {recommendation=ranked[0].id;reason='Lowest known total over the selected period for the complete modeled cost scope.';}
+      if(ranked[0].costs.total<ranked[1].costs.total) {recommendation=ranked[0].id;reason='Lowest modeled total over the selected period using current reference prices and any private estimates or quotes. Confirm the full cost before committing.';}
     } else if(request.priority==='preferences' && preferred.length && eligible.length>=2 && results.every(x=>x.fit!=='needs_confirmation') && eligible.every(x=>!x.preferredUnknown.length)) {
       const ranked=eligible.slice().sort((a,b)=>b.preferredMatches.length-a.preferredMatches.length);
       if(ranked[0].preferredMatches.length>ranked[1].preferredMatches.length) {recommendation=ranked[0].id;reason='Matches more of your stated preferences among the options meeting the modeled requirements.';}
@@ -142,7 +162,7 @@
       const hasAsset=!!item.assetId||item.owned===true;
       const asset=list(profile.assets).find(a=>a.id===item.assetId);
       if(asset?.status==='ordered') {group='review';explanation='Ordered, not yet received. Track delivery and suitability.';}
-      else if(hasAsset&&item.owned===true) {group='alreadyHave';explanation='Recognized existing equipment. Suitability and running costs remain separate.';}
+      else if(hasAsset&&item.owned===true&&!item.attention?.reviewNeeded) {group='alreadyHave';explanation='Recognized existing equipment. Suitability and running costs remain separate.';}
       else if(item.progress==='skipped'||item.status==='not_applicable'||b.tier==='upgrade') {group='later';explanation='Not in the current purchasing priority.';}
       else if(item.attention?.reviewNeeded) {group='review';explanation='Something changed. Review the existing decision before spending.';}
       else if(dreamer||item.status==='later') {group='later';explanation='Research now if useful; avoid premature commitments.';}
@@ -217,5 +237,27 @@
     if(!selected||selected.included!==true||list(after.costs.lines).some(x=>x.id===base.id&&x.included===true)) fail('The canonical engine could not safely replace this cost. Review it in Costs.');
     return {version:VERSION,proposedSnapshot:proposed,beforeHash:before.hash,afterHash:after.hash,impact:comparePlanImpact(before,after),selected:copy(selected),requiresConfirmation:true};
   }
-  return {VERSION,compareOptions,purchasingQueue,normalizeCustomProduct,researchSubmission,comparePlanImpact,previewCostChoice};
+  function compareCatalog(engine,catalog,request) {
+    if(!catalog||catalog.schemaVersion!=='2.0-draft'||!Array.isArray(catalog.decisions)) fail('Load the reviewed decision catalog.');
+    const d=catalog.decisions.find(x=>x.id===request.decisionId);
+    if(!d) fail('Unknown decision.');
+    const goals=d.goals||{};
+    const goal=request.goal||'balanced';
+    if(!Object.prototype.hasOwnProperty.call(goals,goal)) fail('Unknown decision goal.');
+    const privateOptions=list(request.customOptions).map(p=>{
+      const c=normalizeCustomProduct(p);
+      if(c.decisionId!==d.id) fail('This custom product belongs to a different decision.');
+      return c;
+    });
+    const profile=request.profile||{};
+    const existing=uniq(list(profile.subscriptions).flatMap(s=>list(s.confirmedCaps)));
+    const required=uniq(list(d.requiredCapabilities).concat(list(request.additionalRequiredCapabilities)));
+    const result=compareOptions(engine,{asOf:request.asOf,months:request.months,
+      requiredCapabilities:required,preferredCapabilities:list(goals[goal].preferredCapabilities),
+      confirmedExistingCapabilities:existing,priority:goals[goal].priority,
+      options:list(d.options).concat(privateOptions),costScopes:d.costScopes,
+      privateCostOverrides:request.privateCostOverrides});
+    return {...result,decisionId:d.id,catalogId:catalog.id,goal,scopeNote:d.scopeNote,catalogStatus:catalog.status};
+  }
+  return {VERSION,compareOptions,compareCatalog,purchasingQueue,normalizeCustomProduct,researchSubmission,comparePlanImpact,previewCostChoice};
 });
