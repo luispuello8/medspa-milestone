@@ -1,0 +1,129 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const G = require('../public/launch-guide.js');
+const K = require('../public/launch-guide-knowledge.js');
+const C = require('../public/companion-logic.js');
+const TODAY = '2026-11-30';
+
+function emma() { return C.sample(TODAY, G.addDays); }
+function build(state) { return G.build({ answers: state.answers, progress: state.guide, knowledge: K, asOf: TODAY }); }
+function placeAll(state, place) {
+  build(state).menu.items.forEach(m => { state.guide = G.setMenu(state.guide, K, m.id, 'place', place[m.id] || 'now'); });
+  return state;
+}
+
+test('the sample founder is a valid plan and starts with her menu', () => {
+  const s = emma(), g = build(s);
+  assert.equal(s.source, 'sample');
+  assert.equal(g.next.kind, 'menu');
+  assert.equal(g.weeksToOpening, 14);
+  assert.ok(g.areas.find(a => a.id === 'space').done, 'her answers say she has a space');
+});
+
+test('the road is the menu plus six areas, with opening day as the star', () => {
+  const g = build(emma()), r = C.road(g);
+  assert.deepEqual(r.stairs.map(s => s.id), ['menu', 'business', 'space', 'digital', 'branding', 'suppliers', 'room']);
+  assert.equal(r.star.id, 'opening');
+  assert.equal(r.stairs[0].state, 'next');
+  assert.equal(r.stairs.find(s => s.id === 'space').state, 'lit');
+  assert.equal(r.stairs.find(s => s.id === 'branding').state, 'locked');
+  assert.equal(r.lit, 1);
+  assert.equal(C.headline(g, r), 'One candle already lit. Let’s choose your menu.');
+});
+
+test('the headline counts candles once the menu is set', () => {
+  const s = placeAll(emma(), {}), g = build(s), r = C.road(g);
+  assert.equal(r.stairs[0].state, 'lit');
+  assert.equal(C.headline(g, r), 'Two candles lit. Five to go.');
+});
+
+test('a choice reports the steps it added, the first one, and nothing invented', () => {
+  const s = placeAll(emma(), {});
+  s.guide = G.setBlank(s.guide, K, 'email_today', 'gmail');
+  const before = build(s);
+  s.guide = G.choose(s.guide, K, 'dec:email', 'google', TODAY);
+  const after = build(s), x = C.diff(before, after);
+  assert.ok(x.added.length >= 4);
+  assert.equal(x.minutes, x.added.reduce((n, step) => n + step.minutes, 0));
+  assert.equal(x.first.id, x.added[0].id);
+  assert.ok(x.added.every(step => !step.done));
+  assert.ok(x.added.some(step => step.id === 'step:google-create'));
+  assert.equal(x.removed.length, 0);
+});
+
+test('finishing the digital area reports the candle and what it unlocked', () => {
+  const s = placeAll(emma(), {});
+  s.guide = G.choose(s.guide, K, 'dec:email', 'google', TODAY);
+  s.guide = G.choose(s.guide, K, 'dec:booking', 'ar', TODAY);
+  const open = C.openSteps(build(s).areas.find(a => a.id === 'digital'));
+  open.slice(0, -1).forEach(step => { s.guide = G.setStep(s.guide, K, step.id, true, TODAY); });
+  const before = build(s);
+  s.guide = G.setStep(s.guide, K, open[open.length - 1].id, true, TODAY);
+  const x = C.diff(before, build(s));
+  assert.deepEqual(x.lit.map(a => a.id), ['digital']);
+  assert.deepEqual(x.unlocked.map(a => a.id), ['branding']);
+  assert.ok(x.readiness.after > x.readiness.before);
+});
+
+test('moving a service to later takes its steps and paperwork off the list', () => {
+  const all = placeAll(emma(), {}), some = placeAll(emma(), { micro: 'later' });
+  const x = C.diff(build(all), build(some));
+  assert.ok(x.removed.length + x.paperworkRemoved.length > 0);
+  assert.equal(x.added.length, 0);
+});
+
+test('minutes left counts only what she needs to open', () => {
+  const s = placeAll(emma(), {});
+  s.guide = G.choose(s.guide, K, 'dec:email', 'google', TODAY);
+  const digital = build(s).areas.find(a => a.id === 'digital');
+  assert.equal(C.minutesLeft(digital), C.openSteps(digital).reduce((n, step) => n + step.minutes, 0));
+  assert.ok(C.openSteps(digital).every(step => !step.canWait && !step.done));
+  assert.equal(C.duration(45), '45 min');
+  assert.equal(C.duration(75), '1 hr 15 min');
+  assert.equal(C.duration(120), '2 hr');
+});
+
+test('break-even is arithmetic on her numbers and a blank is not a zero', () => {
+  const sim = G.simulate({ rent: '900', software: '150', insurance: '130', other: '', price: '150', variable: '25' });
+  assert.equal(sim.complete, false);
+  assert.deepEqual(C.pace(sim.treatments), { month: 10, week: 3 });
+  assert.equal(C.pace(null), null);
+  const shares = C.shares(sim.inputs);
+  assert.equal(shares.find(x => x.key === 'other').share, 0);
+  assert.ok(Math.abs(shares.reduce((n, x) => n + x.share, 0) - 1) < 1e-9);
+  assert.ok(C.shares(G.simulate({}).inputs).every(x => x.share === 0));
+});
+
+test('the practice shelf lists every choice with its state', () => {
+  const s = placeAll(emma(), {});
+  s.guide = G.choose(s.guide, K, 'dec:email', 'google', TODAY);
+  const shelf = C.shelf(build(s));
+  assert.equal(shelf.find(x => x.id === 'dec:email').state, 'chosen');
+  assert.equal(shelf.find(x => x.id === 'dec:email').label, 'Google Workspace');
+  assert.equal(shelf.find(x => x.id === 'dec:space-type').state, 'have');
+  assert.equal(shelf.find(x => x.id === 'dec:brand-feel').state, 'later');
+  assert.ok(shelf.every(x => x.options.length >= 2));
+});
+
+test('greeting and light follow the hour', () => {
+  assert.equal(C.greeting(8), 'Good morning');
+  assert.equal(C.greeting(14), 'Good afternoon');
+  assert.equal(C.greeting(21), 'Good evening');
+  assert.equal(C.greeting(2), 'Good evening');
+  assert.equal(C.sky(9), 'day');
+  assert.equal(C.sky(20), 'dusk');
+});
+
+test('the prototype page keeps away from the working plan and says it is a preview', () => {
+  const js = readFileSync(new URL('../public/companion.js', import.meta.url), 'utf8');
+  const html = readFileSync(new URL('../public/companion.html', import.meta.url), 'utf8');
+  assert.ok(!/setItem\(\s*PLAN_KEY/.test(js), 'never writes the working plan');
+  assert.ok(/setItem\(KEY/.test(js));
+  assert.ok(html.includes('Design preview'));
+  assert.ok(html.includes('noindex'));
+  assert.ok(!/\bcompliant\b|\bapproved\b|\bcertified\b/i.test(js.replace(/approved your/g, '')), 'no approval wording');
+});
