@@ -411,7 +411,8 @@
             }
           ],
           "price": "Business Starter: $7 per user a month on a yearly plan.",
-          "priceCheckedOn": "2026-11-29"
+          "priceCheckedOn": "2026-11-29",
+          "product": "MMV-057"
         },
         {
           "id": "microsoft",
@@ -458,14 +459,16 @@
             }
           ],
           "price": "Business Basic: $7 per user a month, paid yearly.",
-          "priceCheckedOn": "2026-11-29"
+          "priceCheckedOn": "2026-11-29",
+          "product": "MMV-058"
         }
       ],
       "otherLabel": "I use something else",
       "otherSteps": [
         "step:email-own",
         "step:email-phone"
-      ]
+      ],
+      "need": "email"
     },
     {
       "id": "dec:booking",
@@ -537,7 +540,8 @@
             }
           ],
           "price": "Essentials: $15 per user a month, plus a $399 setup fee.",
-          "priceCheckedOn": "2026-11-29"
+          "priceCheckedOn": "2026-11-29",
+          "product": "MMV-052"
         },
         {
           "id": "gg",
@@ -589,7 +593,8 @@
             }
           ],
           "price": "Beauty plans from $24 a month, medspa plans from $148, billed yearly.",
-          "priceCheckedOn": "2026-11-29"
+          "priceCheckedOn": "2026-11-29",
+          "product": "MMV-049"
         },
         {
           "id": "square",
@@ -643,7 +648,8 @@
             }
           ],
           "price": "A free plan, or Plus at $49 a month per location.",
-          "priceCheckedOn": "2026-11-29"
+          "priceCheckedOn": "2026-11-29",
+          "product": "MMV-042"
         }
       ],
       "otherLabel": "I use something else",
@@ -651,7 +657,8 @@
         "step:booking-services",
         "step:booking-pay",
         "step:booking-test"
-      ]
+      ],
+      "need": "booking"
     },
     {
       "id": "dec:brand-feel",
@@ -815,7 +822,8 @@
               "publisher": "Circadia",
               "retrievedAt": "2026-11-29"
             }
-          ]
+          ],
+          "product": "MMV-036"
         },
         {
           "id": "skinscript",
@@ -835,7 +843,8 @@
               "publisher": "Skin Script",
               "retrievedAt": "2026-11-29"
             }
-          ]
+          ],
+          "product": "MMV-035"
         },
         {
           "id": "facereality",
@@ -859,16 +868,18 @@
               "publisher": "Face Reality",
               "retrievedAt": "2026-11-29"
             }
-          ]
+          ],
+          "product": "MMV-040"
         }
       ],
       "otherLabel": "I already have a line",
-      "otherSteps": []
+      "otherSteps": [],
+      "need": "skincare"
     },
     {
       "id": "dec:bed",
       "title": "Which treatment bed will you buy?",
-      "why": "Look at the weight rating and the delivered price, not the brand.",
+      "why": "Compare how it adjusts, what it holds and the delivered price, not the brand.",
       "appliesWhen": {
         "not": {
           "has": {
@@ -892,7 +903,9 @@
           "link": "https://www.spaandequipment.com/products/elegance-spa-massage-facial-bed-and-table",
           "linkLabel": "See this example",
           "steps": [
-            "step:bed-check"
+            "step:bed-check",
+            "step:bed-order",
+            "step:bed-receive"
           ],
           "sources": [
             {
@@ -901,7 +914,8 @@
               "publisher": "Spa & Equipment",
               "retrievedAt": "2026-11-29"
             }
-          ]
+          ],
+          "product": "MMV-027"
         },
         {
           "id": "electric",
@@ -916,7 +930,9 @@
           "link": "https://www.spaandequipment.com/cosmo-electric-treatment-table.html",
           "linkLabel": "See this example",
           "steps": [
-            "step:bed-check"
+            "step:bed-check",
+            "step:bed-order",
+            "step:bed-receive"
           ],
           "sources": [
             {
@@ -925,13 +941,31 @@
               "publisher": "Spa & Equipment",
               "retrievedAt": "2026-11-29"
             }
+          ],
+          "product": "MMV-029"
+        },
+        {
+          "id": "owned",
+          "label": "I already own a bed",
+          "icon": "bed",
+          "bestIf": "Keep what already works",
+          "points": [
+            "It stays off your purchases and your budget",
+            "We help you check it suits your services"
+          ],
+          "owns": true,
+          "steps": [
+            "step:bed-own"
           ]
         }
       ],
       "otherLabel": "I found another bed",
       "otherSteps": [
-        "step:bed-check"
-      ]
+        "step:bed-check",
+        "step:bed-order",
+        "step:bed-receive"
+      ],
+      "need": "chair"
     }
   ],
   "steps": [
@@ -940,7 +974,19 @@
       "title": "Book a first call",
       "minutes": 15,
       "how": "Ask what they need from you and what it costs.",
-      "offsetDays": 3
+      "offsetDays": 3,
+      "assist": {
+        "to": "An attorney or accountant",
+        "records": [
+          "note"
+        ],
+        "message": "Hello, I am a {role} planning to open an independent aesthetic practice in {state}, offering {services}. Could we book a first call? I would like to understand which business structure fits my license, whether these services need a medical director or supervising provider, which registrations apply to me, and what your help would cost. Thank you.",
+        "asks": [
+          "What they need from you before the call",
+          "Their fee, in writing",
+          "Who can answer scope questions for your license"
+        ]
+      }
     },
     {
       "id": "step:biz-name",
@@ -965,7 +1011,14 @@
         ]
       },
       "link": "https://lookup.icann.org/en",
-      "linkLabel": "Check if the web address is taken"
+      "linkLabel": "Check if the web address is taken",
+      "assist": {
+        "asks": [
+          "The name is free with your state",
+          "The web address is free too",
+          "No practice near you uses a similar name"
+        ]
+      }
     },
     {
       "id": "step:biz-register",
@@ -975,7 +1028,17 @@
       "offsetDays": 10,
       "link": "https://www.usa.gov/state-governments",
       "linkLabel": "Find your state's site",
-      "stateLink": "business"
+      "stateLink": "business",
+      "assist": {
+        "records": [
+          "note"
+        ],
+        "asks": [
+          "Your adviser confirmed the structure for your license",
+          "It is filed with your state",
+          "You saved the confirmation"
+        ]
+      }
     },
     {
       "id": "step:ein",
@@ -992,21 +1055,48 @@
           "publisher": "IRS",
           "retrievedAt": "2026-11-29"
         }
-      ]
+      ],
+      "assist": {
+        "asks": [
+          "You applied on IRS.gov, where it is free",
+          "You saved the confirmation letter"
+        ]
+      }
     },
     {
       "id": "step:bank",
       "title": "Open a business bank account",
       "minutes": 30,
       "how": "Bring your registration and your EIN.",
-      "offsetDays": 16
+      "offsetDays": 16,
+      "assist": {
+        "to": "Your bank",
+        "message": "Hello, I am opening a business account for {practice}, a new aesthetic practice. Could you tell me the monthly fee and how to avoid it, the minimum balance, what you need from me to open it, and whether you offer card payments or work with my booking software? Thank you.",
+        "asks": [
+          "Your registration and EIN are in hand",
+          "The monthly fee and minimum balance",
+          "How card payments reach this account"
+        ]
+      }
     },
     {
       "id": "step:space-needs",
       "title": "List what the room must have",
       "minutes": 10,
       "how": "A sink, storage, parking, laundry, a door that closes.",
-      "offsetDays": 2
+      "offsetDays": 2,
+      "assist": {
+        "records": [
+          "note"
+        ],
+        "asks": [
+          "A sink in or near the room",
+          "A door that closes for privacy",
+          "Storage you can lock",
+          "Parking and an entrance your clients can use",
+          "Where laundry will happen"
+        ]
+      }
     },
     {
       "id": "step:space-tour",
@@ -1019,23 +1109,55 @@
           "q": "location",
           "is": "found"
         }
+      },
+      "assist": {
+        "records": [
+          "note"
+        ],
+        "asks": [
+          "Photos of the room, the sink and the entrance",
+          "The monthly total, not just the rent",
+          "Who else shares the space and when"
+        ]
       }
     },
     {
       "id": "step:space-landlord",
       "title": "Ask the landlord your questions",
       "minutes": 20,
-      "how": "Your question sheet is ready in Meetings.",
+      "how": "We wrote the questions for you. Send them or bring them along.",
       "offsetDays": 12,
       "goto": "documents",
-      "gotoLabel": "Open Meetings"
+      "gotoLabel": "Open Meetings",
+      "assist": {
+        "to": "The landlord",
+        "records": [
+          "note"
+        ],
+        "message": "Hello, I am considering your space for an aesthetic practice offering {services}. Before I decide, could you confirm: whether this use is permitted at the address, what the rent includes (utilities, wifi, laundry), the deposit and the lease length, whether I may make changes such as adding a sink or storage, how equipment can be delivered, and any approvals or inspections you know of? Thank you.",
+        "asks": [
+          "Permitted use for your services",
+          "What the rent includes",
+          "Deposit, lease length and how you can leave",
+          "Changes you are allowed to make"
+        ]
+      }
     },
     {
       "id": "step:space-review",
       "title": "Have the lease reviewed before you sign",
       "minutes": 30,
       "how": "Your attorney checks what the space allows and how you can leave.",
-      "offsetDays": 18
+      "offsetDays": 18,
+      "assist": {
+        "to": "Your attorney",
+        "message": "Hello, could you review this lease before I sign? I plan to offer {services}. I would like to know whether the permitted use covers my services, how and when I can leave, who pays for repairs and changes, and anything unusual I should push back on. Thank you.",
+        "asks": [
+          "The permitted use covers your services",
+          "How you can leave, and what it costs",
+          "Who pays for repairs and changes"
+        ]
+      }
     },
     {
       "id": "step:domain-pick",
@@ -1050,7 +1172,14 @@
         }
       },
       "link": "https://lookup.icann.org/en",
-      "linkLabel": "Check if it is taken"
+      "linkLabel": "Check if it is taken",
+      "assist": {
+        "asks": [
+          "Short and easy to spell out loud",
+          "Close to your practice name",
+          "The .com is available"
+        ]
+      }
     },
     {
       "id": "step:domain-buy",
@@ -1063,6 +1192,13 @@
           "q": "digital",
           "value": "domain"
         }
+      },
+      "assist": {
+        "asks": [
+          "Bought in your own name, with your own login",
+          "Auto-renew is on",
+          "The yearly price is noted"
+        ]
       }
     },
     {
@@ -1072,7 +1208,14 @@
       "how": "Sign up with your new web address.",
       "offsetDays": 5,
       "link": "https://workspace.google.com/solutions/business-email/",
-      "linkLabel": "Open Google Workspace"
+      "linkLabel": "Open Google Workspace",
+      "assist": {
+        "asks": [
+          "Signed up with your new web address",
+          "Two-step sign-in is on",
+          "The plan and price match what you chose"
+        ]
+      }
     },
     {
       "id": "step:ms-create",
@@ -1081,21 +1224,40 @@
       "how": "Sign up with your new web address.",
       "offsetDays": 5,
       "link": "https://www.microsoft.com/en-us/microsoft-365/business/microsoft-365-plans-and-pricing",
-      "linkLabel": "Open Microsoft 365"
+      "linkLabel": "Open Microsoft 365",
+      "assist": {
+        "asks": [
+          "Signed up with your new web address",
+          "Two-step sign-in is on",
+          "The plan and price match what you chose"
+        ]
+      }
     },
     {
       "id": "step:email-own",
       "title": "Check it uses your own web address",
       "minutes": 10,
       "how": "you@yourpractice.com, not a free address.",
-      "offsetDays": 3
+      "offsetDays": 3,
+      "assist": {
+        "asks": [
+          "It ends in your own web address",
+          "You can send and receive"
+        ]
+      }
     },
     {
       "id": "step:email-phone",
       "title": "Add the new email to your phone",
       "minutes": 5,
       "how": "So supplier replies reach you.",
-      "offsetDays": 8
+      "offsetDays": 8,
+      "assist": {
+        "asks": [
+          "The new address is on your phone",
+          "Notifications are on"
+        ]
+      }
     },
     {
       "id": "step:email-baa",
@@ -1123,28 +1285,62 @@
         ]
       },
       "link": "https://www.hhs.gov/hipaa/for-professionals/covered-entities/index.html",
-      "linkLabel": "What HHS says"
+      "linkLabel": "What HHS says",
+      "assist": {
+        "to": "Your adviser",
+        "message": "Hello, I will use {vendor} for my business email at {practice}. Will client health details ever pass through this email in my practice, and if so, do I need a health-privacy agreement (BAA) with the provider and a particular plan? Thank you.",
+        "asks": [
+          "Whether client health details will touch this email",
+          "Whether your plan offers the agreement"
+        ],
+        "need": "email"
+      }
     },
     {
       "id": "step:booking-start",
       "title": "Start a trial or book a demo",
       "minutes": 20,
       "how": "Ask which plan includes what you need.",
-      "offsetDays": 3
+      "offsetDays": 3,
+      "assist": {
+        "to": "The booking company",
+        "message": "Hello, I am opening a solo aesthetic practice offering {services}. Which plan includes online booking, card payments, reminders and intake forms? What is the regular monthly price, are there setup or card processing fees, is there a contract, and can I export my client list if I leave? Thank you.",
+        "asks": [
+          "The exact plan that includes what you need",
+          "The regular monthly price, not the trial price",
+          "Setup and card processing fees",
+          "That you can export your data"
+        ],
+        "need": "booking"
+      }
     },
     {
       "id": "step:booking-services",
       "title": "Add your services and prices",
       "minutes": 30,
       "how": "Start with the three you will offer first.",
-      "offsetDays": 7
+      "offsetDays": 7,
+      "assist": {
+        "asks": [
+          "Only the services on your launch menu",
+          "Each one has a price and a length",
+          "Time between clients for cleaning"
+        ]
+      }
     },
     {
       "id": "step:booking-forms",
       "title": "Set up intake and consent forms",
       "minutes": 30,
       "how": "Use wording your medical director or attorney approved.",
-      "offsetDays": 10
+      "offsetDays": 10,
+      "assist": {
+        "asks": [
+          "Wording approved by your medical director or attorney",
+          "Each service has its own consent",
+          "Forms are sent before the visit"
+        ]
+      }
     },
     {
       "id": "step:booking-pay",
@@ -1157,6 +1353,13 @@
           "q": "digital",
           "value": "payments"
         }
+      },
+      "assist": {
+        "asks": [
+          "Linked to your business bank account",
+          "The card processing rate is noted",
+          "A test payment arrived"
+        ]
       }
     },
     {
@@ -1164,7 +1367,14 @@
       "title": "Book a test appointment",
       "minutes": 10,
       "how": "Book yourself as a client, start to finish.",
-      "offsetDays": 12
+      "offsetDays": 12,
+      "assist": {
+        "asks": [
+          "You booked as a client, start to finish",
+          "The reminder arrived",
+          "The payment and the form both worked"
+        ]
+      }
     },
     {
       "id": "step:web-page",
@@ -1177,6 +1387,13 @@
           "q": "digital",
           "value": "website"
         }
+      },
+      "assist": {
+        "asks": [
+          "Your services and prices are shown",
+          "The booking link works on a phone",
+          "Your address and contact details are right"
+        ]
       }
     },
     {
@@ -1185,14 +1402,30 @@
       "minutes": 5,
       "how": "Your name in your colors, ready to use.",
       "offsetDays": 1,
-      "logo": true
+      "logo": true,
+      "assist": {
+        "asks": [
+          "Saved where you can find it",
+          "It reads clearly when small"
+        ]
+      }
     },
     {
       "id": "step:logo-brief",
       "title": "Send a designer your colors and name",
       "minutes": 20,
       "how": "Share your palette and two logos you like.",
-      "offsetDays": 3
+      "offsetDays": 3,
+      "assist": {
+        "to": "A designer",
+        "message": "Hello, I am opening {practice}, an aesthetic practice. I need a simple logo in my colors. Could you tell me what you deliver (file types and sizes), how many revisions are included, that I own the final files, your price and your timeline? I can share my palette and two logos I like. Thank you.",
+        "asks": [
+          "What files you receive",
+          "Revisions included",
+          "You own the final files",
+          "Price and timeline in writing"
+        ]
+      }
     },
     {
       "id": "step:brand-apply",
@@ -1200,7 +1433,13 @@
       "minutes": 15,
       "how": "Logo, colors and one good photo.",
       "offsetDays": 9,
-      "canWait": true
+      "canWait": true,
+      "assist": {
+        "asks": [
+          "Logo and colors are on your booking page",
+          "One good photo, yours to use"
+        ]
+      }
     },
     {
       "id": "step:brand-signature",
@@ -1208,14 +1447,30 @@
       "minutes": 5,
       "how": "Name, practice, phone, booking link.",
       "offsetDays": 10,
-      "canWait": true
+      "canWait": true,
+      "assist": {
+        "asks": [
+          "Name, practice, phone and booking link",
+          "It looks right on a phone"
+        ]
+      }
     },
     {
       "id": "step:sup-list",
       "title": "List the products you will use first",
       "minutes": 15,
       "how": "Only what your opening services need.",
-      "offsetDays": 2
+      "offsetDays": 2,
+      "assist": {
+        "records": [
+          "note"
+        ],
+        "asks": [
+          "Only what your opening services use",
+          "What you sell to clients, kept apart from what you treat with",
+          "How long each item lasts once opened"
+        ]
+      }
     },
     {
       "id": "step:sup-apply",
@@ -1230,45 +1485,89 @@
           "q": "suppliers",
           "is": "started"
         }
+      },
+      "assist": {
+        "to": "The supplier",
+        "message": "Hello, I am a {role} opening an aesthetic practice in {state}, offering {services}. I would like to open a professional account with {vendor}. Could you confirm what you need from me (license and business details), your opening order minimum, your current price list, shipping cost and lead time, your policy on returns and expired product, and any training for new accounts? Thank you.",
+        "asks": [
+          "What they need to approve your account",
+          "The opening order minimum",
+          "Shipping cost and lead time"
+        ],
+        "need": "skincare"
       }
     },
     {
       "id": "step:sup-terms",
       "title": "Ask about the first order and returns",
       "minutes": 15,
-      "how": "Your question sheet is ready in Meetings.",
+      "how": "We wrote the message. Record the opening order total they give you.",
       "offsetDays": 9,
       "goto": "documents",
-      "gotoLabel": "Open Meetings"
+      "gotoLabel": "Open Meetings",
+      "assist": {
+        "to": "The supplier",
+        "stage": "quote",
+        "need": "skincare",
+        "message": "Hello, before I place my first order with {vendor}, could you send the total for a small opening order for {services} in writing, including shipping and tax, plus your terms for returns, damaged or expired product, and reorders? Thank you.",
+        "asks": [
+          "The opening order total, in writing",
+          "Returns and expired product terms",
+          "How fast a reorder arrives"
+        ]
+      }
     },
     {
       "id": "step:sup-order",
       "title": "Place a small first order",
       "minutes": 20,
       "how": "Start small. Reorder once clients come.",
-      "offsetDays": 16
+      "offsetDays": 16,
+      "assist": {
+        "stage": "order",
+        "need": "skincare",
+        "asks": [
+          "The order covers only your opening services",
+          "It will arrive before your first client",
+          "You kept the order confirmation"
+        ]
+      }
     },
     {
       "id": "step:room-measure",
       "title": "Measure the room",
       "minutes": 15,
       "how": "Width, length, and where the door and sink are.",
-      "offsetDays": 2
+      "offsetDays": 2,
+      "assist": {
+        "records": [
+          "note"
+        ],
+        "asks": [
+          "Width and length of the room",
+          "Door width, for deliveries",
+          "Where the sink and outlets are"
+        ]
+      }
     },
     {
       "id": "step:room-own",
       "title": "Mark what you already own",
       "minutes": 10,
-      "how": "So you never buy the same thing twice.",
+      "how": "Tick what you have, so you never buy the same thing twice.",
       "offsetDays": 3,
       "goto": "purchases",
-      "gotoLabel": "Open my room list"
+      "gotoLabel": "Open my room list",
+      "assist": {
+        "view": "owned",
+        "asks": []
+      }
     },
     {
       "id": "step:room-device",
       "title": "Get the device terms in writing",
       "minutes": 20,
-      "how": "Price, warranty, training and the cost of each tip.",
+      "how": "We wrote the questions. Record the quote they send back.",
       "offsetDays": 8,
       "appliesWhen": {
         "all": [
@@ -1286,14 +1585,30 @@
             }
           }
         ]
+      },
+      "assist": {
+        "to": "The device company",
+        "stage": "quote",
+        "need": "micro-device",
+        "message": "Hello, I am a {role} opening an aesthetic practice in {state} and I am considering {product}. Could you send a written quote with the device price, what is included, the cost of each tip or cartridge and how many treatments it covers, warranty and service terms, training, shipping and the delivery date? Thank you.",
+        "asks": [
+          "The device price and what is included",
+          "The cost of each tip or cartridge",
+          "Warranty, service and training",
+          "The delivery date"
+        ]
       }
     },
     {
       "id": "step:room-order",
       "title": "Order what is missing",
       "minutes": 30,
-      "how": "Check delivery dates against your opening day.",
-      "offsetDays": 12
+      "how": "See what is still open, with its price and delivery date.",
+      "offsetDays": 12,
+      "assist": {
+        "view": "missing",
+        "asks": []
+      }
     },
     {
       "id": "step:open-comply",
@@ -1302,28 +1617,54 @@
       "how": "Everything on file before the first client.",
       "offsetDays": 2,
       "goto": "comply",
-      "gotoLabel": "Open the list"
+      "gotoLabel": "Open the list",
+      "assist": {
+        "asks": [
+          "Every item is on file or marked as not for you",
+          "Renewal dates are saved",
+          "Anything unsure is with your board or adviser"
+        ]
+      }
     },
     {
       "id": "step:open-test",
       "title": "Run a test appointment with a friend",
       "minutes": 60,
       "how": "Booking, arrival, treatment room, payment.",
-      "offsetDays": 5
+      "offsetDays": 5,
+      "assist": {
+        "asks": [
+          "Booking and reminders worked",
+          "The room flowed from arrival to payment",
+          "You noted what to fix"
+        ]
+      }
     },
     {
       "id": "step:open-soft",
       "title": "Pick a quiet first day",
       "minutes": 5,
       "how": "A few friendly clients before the big announcement.",
-      "offsetDays": 7
+      "offsetDays": 7,
+      "assist": {
+        "asks": [
+          "A date before the big announcement",
+          "A few friendly clients invited"
+        ]
+      }
     },
     {
       "id": "step:open-announce",
       "title": "Tell people you are open",
       "minutes": 20,
       "how": "One post, one email, your booking link.",
-      "offsetDays": 10
+      "offsetDays": 10,
+      "assist": {
+        "asks": [
+          "One post, one email, your booking link",
+          "Claims about treatments match what your license allows"
+        ]
+      }
     },
     {
       "id": "step:fr-cert",
@@ -1332,21 +1673,51 @@
       "how": "The fee can come back as a credit on a qualifying first order.",
       "offsetDays": 2,
       "link": "https://facerealityskincare.com/pages/certification-training",
-      "linkLabel": "See the certification"
+      "linkLabel": "See the certification",
+      "assist": {
+        "asks": [
+          "The current fee and what it includes",
+          "Whether the fee returns as a credit, and on what order"
+        ]
+      }
     },
     {
       "id": "step:bed-check",
       "title": "Get the delivered price in writing",
       "minutes": 10,
-      "how": "Ask about freight, stairs and assembly before you pay.",
-      "offsetDays": 3
+      "how": "We wrote the questions. Ask before you pay, then record the quote.",
+      "offsetDays": 3,
+      "assist": {
+        "to": "The supplier",
+        "stage": "quote",
+        "need": "chair",
+        "message": "Hello, could you send a written quote for {product}? Please include the exact model, the regular price and any discount, freight, taxes, assembly, what you need for delivery (stairs, elevator, door width), the estimated arrival date, and the warranty and return terms. Thank you.",
+        "asks": [
+          "The exact model and its weight rating",
+          "Freight, stairs and assembly",
+          "The total delivered price",
+          "The expected arrival date"
+        ]
+      }
     },
     {
       "id": "step:space-included",
       "title": "Ask what the rent includes",
       "minutes": 10,
       "how": "Deposit, utilities, wifi, laundry and a washer. Get it in writing.",
-      "offsetDays": 11
+      "offsetDays": 11,
+      "assist": {
+        "to": "The landlord",
+        "records": [
+          "rent"
+        ],
+        "message": "Hello, could you confirm in writing the full monthly cost for the space: rent, utilities, wifi, laundry or a washer, parking and any shared fees, plus the deposit? Thank you.",
+        "asks": [
+          "The monthly total in writing",
+          "The deposit",
+          "Utilities, wifi and laundry"
+        ]
+      }
     },
     {
       "id": "step:space-zoning",
@@ -1355,7 +1726,70 @@
       "how": "Ask the landlord and your city about zoning and any inspection.",
       "offsetDays": 14,
       "link": "https://www.usa.gov/local-governments",
-      "linkLabel": "Find your city or county"
+      "linkLabel": "Find your city or county",
+      "assist": {
+        "to": "The landlord and your city",
+        "records": [
+          "note"
+        ],
+        "message": "Hello, I plan to offer {services} at this address. Could you confirm that this use is allowed here, and whether any permit or inspection is needed before I open? Thank you.",
+        "asks": [
+          "The landlord confirmed the use in writing",
+          "Your city or county confirmed zoning",
+          "Any inspection or permit is on your list"
+        ]
+      }
+    },
+    {
+      "id": "step:bed-order",
+      "title": "Place the order when you are ready",
+      "minutes": 15,
+      "how": "Check the quote and the delivery date first. Record what you actually paid.",
+      "offsetDays": 10,
+      "assist": {
+        "stage": "order",
+        "need": "chair",
+        "asks": [
+          "The quote matches the model you chose",
+          "The delivery date works with your space and your opening day",
+          "You have the receipt or order confirmation"
+        ]
+      }
+    },
+    {
+      "id": "step:bed-receive",
+      "title": "Receive and check your bed",
+      "minutes": 20,
+      "how": "Record it only once it has arrived. It then moves into your practice.",
+      "offsetDays": 24,
+      "assist": {
+        "stage": "receive",
+        "need": "chair",
+        "asks": [
+          "It arrived and matches the order",
+          "No damage to the frame or upholstery",
+          "Setup and care instructions are kept"
+        ]
+      }
+    },
+    {
+      "id": "step:bed-own",
+      "title": "Check the bed you already own",
+      "minutes": 10,
+      "how": "Make sure it suits the services you will open with.",
+      "offsetDays": 3,
+      "assist": {
+        "stage": "own",
+        "need": "chair",
+        "records": [
+          "note"
+        ],
+        "asks": [
+          "It adjusts smoothly and locks in place",
+          "The top is intact and easy to wipe clean",
+          "It fits the room with space to work around it"
+        ]
+      }
     }
   ],
   "compliance": [
@@ -1846,5 +2280,278 @@
         }
       ]
     }
+  },
+  "needGroups": [
+    [
+      "room",
+      "Treatment room"
+    ],
+    [
+      "skincare",
+      "Skincare"
+    ],
+    [
+      "devices",
+      "Devices"
+    ],
+    [
+      "software",
+      "Software"
+    ]
+  ],
+  "needs": [
+    {
+      "id": "chair",
+      "group": "room",
+      "title": "Treatment bed",
+      "owned": "chair",
+      "services": [
+        "skin",
+        "micro"
+      ],
+      "tier": "essential",
+      "cats": [
+        "Treatment furniture"
+      ],
+      "art": "bed",
+      "decision": "dec:bed",
+      "why": "Every treatment happens here. Height adjustment and a comfortable top matter most over a full day."
+    },
+    {
+      "id": "light",
+      "group": "room",
+      "title": "Task lighting",
+      "owned": "light",
+      "services": [
+        "skin",
+        "micro"
+      ],
+      "tier": "recommended",
+      "cats": [],
+      "art": "lamp",
+      "why": "Bright, adjustable light so you can see skin clearly."
+    },
+    {
+      "id": "stool",
+      "group": "room",
+      "title": "Practitioner stool",
+      "owned": "stool",
+      "services": [
+        "skin",
+        "micro"
+      ],
+      "tier": "recommended",
+      "cats": [],
+      "art": "stool",
+      "why": "Saves your back. Look for height adjustment and smooth wheels."
+    },
+    {
+      "id": "trolley",
+      "group": "room",
+      "title": "Storage trolley",
+      "owned": "trolley",
+      "services": [
+        "skin",
+        "micro"
+      ],
+      "tier": "recommended",
+      "cats": [],
+      "art": "trolley",
+      "why": "Keeps what you need within reach during a treatment."
+    },
+    {
+      "id": "storage",
+      "group": "room",
+      "title": "Closed storage",
+      "owned": "storage",
+      "services": [
+        "skin",
+        "micro"
+      ],
+      "tier": "recommended",
+      "cats": [],
+      "art": "cabinet",
+      "why": "Closed, wipeable storage for clean supplies."
+    },
+    {
+      "id": "linens",
+      "group": "room",
+      "title": "Linens and covers",
+      "owned": "linens",
+      "services": [
+        "skin",
+        "micro"
+      ],
+      "tier": "recommended",
+      "cats": [],
+      "art": "linens",
+      "why": "Enough sets for a full day plus laundry time."
+    },
+    {
+      "id": "skincare",
+      "group": "skincare",
+      "title": "Professional skincare line",
+      "services": [
+        "skin"
+      ],
+      "tier": "essential",
+      "cats": [
+        "Professional skincare"
+      ],
+      "art": "bottles",
+      "decision": "dec:skincare",
+      "why": "The products you treat with and sell. Professional lines need an approved account before you can order."
+    },
+    {
+      "id": "micro-device",
+      "group": "devices",
+      "title": "Microneedling device",
+      "services": [
+        "micro"
+      ],
+      "tier": "essential",
+      "cats": [
+        "Medical microneedling"
+      ],
+      "art": "pen",
+      "why": "The device itself, plus a new tip or cartridge for every treatment. Ask for the manufacturer instructions and a current quote."
+    },
+    {
+      "id": "booking",
+      "group": "software",
+      "title": "Booking and payments",
+      "services": [
+        "skin",
+        "micro"
+      ],
+      "tier": "recommended",
+      "cats": [
+        "Booking / POS"
+      ],
+      "art": "calendar",
+      "decision": "dec:booking",
+      "why": "Clients book themselves and pay you in one place."
+    },
+    {
+      "id": "records",
+      "group": "software",
+      "title": "Clinical records",
+      "services": [
+        "micro"
+      ],
+      "tier": "recommended",
+      "cats": [
+        "Clinical practice platform"
+      ],
+      "art": "chart",
+      "why": "Consent forms and treatment notes for clinical services. Some of these also do booking."
+    },
+    {
+      "id": "email",
+      "group": "software",
+      "title": "Business email",
+      "services": [
+        "skin",
+        "micro"
+      ],
+      "tier": "recommended",
+      "cats": [
+        "Business email / productivity"
+      ],
+      "art": "mail",
+      "decision": "dec:email",
+      "why": "An address on your own name looks established and keeps business mail apart."
+    },
+    {
+      "id": "books",
+      "group": "software",
+      "title": "Bookkeeping",
+      "services": [
+        "skin",
+        "micro"
+      ],
+      "tier": "optional",
+      "cats": [
+        "Bookkeeping"
+      ],
+      "art": "ledger",
+      "why": "Tracks income and expenses for taxes. A spreadsheet can do this at first."
+    },
+    {
+      "id": "hydro",
+      "group": "devices",
+      "title": "Hydro facial system",
+      "services": [
+        "skin"
+      ],
+      "tier": "later",
+      "cats": [
+        "Hydro facial systems",
+        "Branded facial systems"
+      ],
+      "art": "machine",
+      "why": "Not needed to open. Many studios add one once facials book steadily."
+    },
+    {
+      "id": "facial-eq",
+      "group": "devices",
+      "title": "Facial machine",
+      "services": [
+        "skin"
+      ],
+      "tier": "later",
+      "cats": [
+        "Facial equipment"
+      ],
+      "art": "machine",
+      "why": "Not needed to open. Multi-function units for extra services."
+    },
+    {
+      "id": "led",
+      "group": "devices",
+      "title": "LED therapy",
+      "services": [
+        "skin"
+      ],
+      "tier": "later",
+      "cats": [
+        "LED therapy"
+      ],
+      "art": "panel",
+      "why": "Not needed to open. An add-on many clients ask about."
+    }
+  ],
+  "supplies": {
+    "MMV-001": [
+      "MMV-061",
+      "MMV-062"
+    ],
+    "MMV-002": [
+      "MMV-061",
+      "MMV-062"
+    ],
+    "MMV-003": [
+      "MMV-061",
+      "MMV-062"
+    ],
+    "MMV-004": [
+      "MMV-061",
+      "MMV-062"
+    ],
+    "MMV-005": [
+      "MMV-061",
+      "MMV-062"
+    ],
+    "MMV-006": [
+      "MMV-061",
+      "MMV-062"
+    ],
+    "MMV-007": [
+      "MMV-061",
+      "MMV-062"
+    ],
+    "MMV-016": [
+      "MMV-063"
+    ]
   }
 }

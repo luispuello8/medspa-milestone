@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var arr = function (v) { return Array.isArray(v) ? v : []; };
   var obj = function (v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; };
@@ -34,7 +34,7 @@
   /* The three checks on each service, and where she places it. */
   var MENU = { scope: ['yes', 'unsure', 'no'], ready: ['yes', 'training', 'no'], afford: ['yes', 'tight', 'no'], place: ['now', 'later'] };
 
-  function emptyProgress() { return { v: 1, startedOn: '', openingDate: '', blanks: {}, decisions: {}, steps: {}, comply: {}, opened: {}, setup: {}, menu: {} }; }
+  function emptyProgress() { return { v: 1, startedOn: '', openingDate: '', blanks: {}, decisions: {}, steps: {}, comply: {}, opened: {}, setup: {}, menu: {}, buy: {}, capital: null, lit: {}, log: [] }; }
 
   /* Keep only well-formed saved progress. Unknown or malformed entries are dropped, never trusted. */
   function normalize(raw) {
@@ -55,6 +55,7 @@
       if (typeof s.done === 'boolean') out.done = s.done;
       if (isDate(s.due)) out.due = s.due;
       if (isDate(s.date)) out.date = s.date;
+      var note = words(s.note, 300); if (note) out.note = note;
       if (typeof s.who === 'string' && s.who.replace(/[\u0000-\u001f\u007f<>]/g, '').trim()) out.who = s.who.replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 50);
       if (Object.keys(out).length) p.steps[k] = out;
     });
@@ -73,6 +74,13 @@
       if (!safeKey(k)) return;
       Object.keys(MENU).forEach(function (field) { if (MENU[field].indexOf(m[field]) >= 0) out[field] = m[field]; });
       if (Object.keys(out).length) p.menu[k] = out;
+    });
+    Object.keys(obj(r.buy)).slice(0, 60).forEach(function (k) { var b = safeKey(k) ? cleanBuy(r.buy[k]) : null; if (b) p.buy[k] = b; });
+    p.capital = amount(r.capital);
+    Object.keys(obj(r.lit)).slice(0, 40).forEach(function (k) { if (safeKey(k) && isDate(r.lit[k])) p.lit[k] = r.lit[k]; });
+    arr(r.log).slice(-100).forEach(function (e) {
+      var x = obj(e), ok = function (v) { return typeof v === 'string' && /^[A-Za-z0-9:_-]{0,40}$/.test(v); };
+      if (isDate(x.on) && ['decision', 'buy', 'menu'].indexOf(x.kind) >= 0 && safeKey(x.id) && ok(x.from) && ok(x.to)) p.log.push({ on: x.on, kind: x.kind, id: x.id, from: x.from, to: x.to });
     });
     return p;
   }
@@ -183,7 +191,151 @@
     });
     Object.keys(obj(k.boards)).forEach(function (r) { url(k.boards[r] && k.boards[r].url, 'board ' + r); });
     if (!obj(k.boards).default) errors.push('A default board link is required');
+    var needIds = Object.create(null), catIds = Object.create(null);
+    arr(k.needs).forEach(function (n) {
+      if (!n || !safeKey(n.id)) { errors.push('need: invalid id'); return; }
+      needIds[n.id] = true; text(n.title, 'need ' + n.id + ' title', 40); text(n.why, 'need ' + n.id + ' why', 200);
+      if (!TIERS[n.tier]) errors.push('need ' + n.id + ': unknown tier');
+      if (!Array.isArray(n.services) || !n.services.length) errors.push('need ' + n.id + ': services required');
+      if (n.decision && !decisions[n.decision]) errors.push('need ' + n.id + ': unknown decision');
+    });
+    arr(obj(k.catalog).records).forEach(function (r) {
+      if (!r || typeof r.id !== 'string' || !/^MMV-\d{3}$/.test(r.id)) { errors.push('catalog: invalid id'); return; }
+      catIds[r.id] = true; url(r.source, r.id + ' source'); url(r.photo, r.id + ' photo');
+      ['upfront', 'monthly', 'regular'].forEach(function (key) { if (r[key] !== null && !(typeof r[key] === 'number' && r[key] >= 0)) errors.push(r.id + ': ' + key + ' must be a number or null'); });
+    });
+    arr(k.decisions).forEach(function (d) {
+      if (d && d.need !== undefined && !needIds[d.need]) errors.push((d.id || 'decision') + ': unknown need');
+      arr(d && d.options).forEach(function (o) { if (o && o.product !== undefined && !catIds[o.product]) errors.push((d.id || 'decision') + ': unknown product ' + o.product); });
+    });
+    arr(k.steps).forEach(function (st) {
+      if (!st || st.assist === undefined) return;
+      var a = st.assist;
+      if (!a || typeof a !== 'object' || Array.isArray(a)) { errors.push(st.id + ': invalid assist'); return; }
+      if (a.message !== undefined) text(a.message, st.id + ' message', 900);
+      if (a.to !== undefined) text(a.to, st.id + ' to', 40);
+      arr(a.asks).forEach(function (x) { text(x, st.id + ' ask', 110); });
+      if (a.stage !== undefined && (STAGES.indexOf(a.stage) < 0 || !needIds[a.need])) errors.push(st.id + ': a stage needs a known need');
+      if (a.view !== undefined && ['owned', 'missing'].indexOf(a.view) < 0) errors.push(st.id + ': unknown view');
+      arr(a.records).forEach(function (x) { if (['note', 'rent', 'insurance'].indexOf(x) < 0) errors.push(st.id + ': unknown record ' + x); });
+      if (/\u2014/.test(JSON.stringify(a))) errors.push(st.id + ': no em dashes in customer copy');
+    });
     return { valid: errors.length === 0, errors: errors };
+  }
+
+  /* ---------- purchasing and money (1.1) ----------
+     One record per thing she needs. A quote, an order and a delivery are stages of the
+     same purchase, so an amount is only ever counted once. Nothing here invents a price. */
+  var BUY = ['researching', 'awaiting', 'quoted', 'ordered', 'received', 'owned', 'deferred', 'dropped'];
+  var STAGES = ['quote', 'order', 'receive', 'own'];
+  var TIERS = { essential: 'Essential', recommended: 'Recommended', optional: 'Optional', later: 'Can wait' };
+  var ROLE_WORDS = { np: 'nurse practitioner', rn: 'registered nurse', md: 'physician', pa: 'physician assistant', esthetician: 'licensed esthetician' };
+  function amount(v) { var n = typeof v === 'string' && v.trim() !== '' ? Number(v) : v; return typeof n === 'number' && isFinite(n) && n >= 0 && n <= 10000000 ? Math.round(n * 100) / 100 : null; }
+  function words(v, max) { return typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : ''; }
+  function cleanBuy(raw) {
+    var b = obj(raw); if (BUY.indexOf(b.status) < 0) return null;
+    var out = { status: b.status };
+    if (typeof b.product === 'string' && /^(MMV-\d{3}|other)$/.test(b.product)) out.product = b.product;
+    var name = words(b.name, 80); if (name) out.name = name;
+    var ref = words(b.ref, 40); if (ref) out.ref = ref;
+    ['quote', 'paid'].forEach(function (f) { var n = amount(b[f]); if (n !== null) out[f] = n; });
+    ['eta', 'quotedOn', 'orderedOn', 'receivedOn'].forEach(function (f) { if (isDate(b[f])) out[f] = b[f]; });
+    return out;
+  }
+  /* One catalog record's price, read the way the research recorded it. Regular price is the
+     baseline; a promotion is kept apart; a quote-only item has no number at all. */
+  function price(r) {
+    if (!r) return { kind: 'quote' };
+    var basis = r.basis || '';
+    if (/lease/i.test(basis)) return { kind: 'lease', upfront: r.upfront, monthly: r.monthly, note: basis };
+    if (r.upfront === null && r.monthly === null) return { kind: 'quote', note: basis };
+    if (r.upfront === null) return { kind: 'monthly', monthly: r.monthly, note: basis };
+    if (r.monthly !== null) return { kind: 'setup', upfront: r.upfront, monthly: r.monthly, note: basis };
+    var promo = r.regular !== null && r.upfront < r.regular ? r.upfront : null;
+    return { kind: 'cash', upfront: r.regular !== null ? r.regular : r.upfront, promo: promo, note: basis };
+  }
+  /* What a tool is recorded as doing. A booking tool books and takes payment; a clinical
+     platform does what its own vendor record says. */
+  var VENDOR_CAPS = { 'Aesthetic Record': ['booking', 'payments', 'clinical records'], GlossGenius: ['booking', 'payments', 'clinical records'], Square: ['booking', 'payments'] };
+  function caps(r) {
+    if (!r) return [];
+    if (r.category === 'Clinical practice platform') return VENDOR_CAPS[r.vendor] || ['clinical records'];
+    return r.category === 'Booking / POS' ? ['booking', 'payments'] : [];
+  }
+  function rank(p) { return p.kind === 'quote' ? 1e9 : (p.upfront || 0) + (p.monthly || 0) * 12; }
+
+  /* Her opening list: every need her services create, the state each one is in, and the
+     checked options for it. */
+  function buildShop(k, answers, menu, progress, choiceLabels) {
+    var cat = obj(k.catalog), records = arr(cat.records), index = Object.create(null);
+    records.forEach(function (r) { index[r.id] = r; });
+    var now = menu.done ? menu.now.map(function (m) { return m.id; }) : arr(answers.services).slice();
+    var later = menu.done ? menu.later.map(function (m) { return m.id; }) : [];
+    var owned = arr(answers.owned);
+    var needs = arr(k.needs).filter(function (n) { return arr(n.services).some(function (s) { return now.indexOf(s) >= 0 || later.indexOf(s) >= 0; }); }).map(function (n) {
+      var waits = !arr(n.services).some(function (s) { return now.indexOf(s) >= 0; });
+      var b = progress.buy[n.id] || null, hint = choiceLabels[n.decision] || '';
+      var products = records.filter(function (r) { return arr(n.cats).indexOf(r.category) >= 0; }).map(function (r) {
+        var first = hint ? hint.toLowerCase().replace(/^an? /, '').split(' ')[0] : '';
+        return { id: r.id, record: r, price: price(r), match: !!first && (r.vendor + ' ' + r.product).toLowerCase().indexOf(first) >= 0, chosen: !!b && b.product === r.id };
+      }).sort(function (x, y) { return (y.match - x.match) || (rank(x.price) - rank(y.price)); });
+      var record = b && b.product && b.product !== 'other' ? index[b.product] || null : null;
+      var fromAnswers = !!n.owned && owned.indexOf(n.owned) >= 0;
+      var state = waits ? 'waits' : b ? b.status : fromAnswers ? 'owned' : 'open';
+      var pr = record ? price(record) : null, live = ['researching', 'awaiting', 'quoted', 'ordered', 'received'].indexOf(state) >= 0;
+      // The one amount this purchase counts for, and how sure it is.
+      var cost = { kind: 'none', value: null, monthly: 0 };
+      if (b && typeof b.paid === 'number' && (b.orderedOn || state === 'ordered' || state === 'received')) cost = { kind: 'paid', value: b.paid, monthly: 0 };
+      else if (live && b && typeof b.quote === 'number') cost = { kind: 'quote', value: b.quote, monthly: 0 };
+      else if (live && pr && pr.kind !== 'quote') cost = { kind: (state === 'ordered' || state === 'received') ? 'listed-paid' : 'listed', value: pr.upfront || 0, monthly: 0, promo: pr.promo === null || pr.promo === undefined ? null : pr.promo };
+      else if (live) cost = { kind: 'unknown', value: null, monthly: 0 };
+      if (live && pr && pr.monthly) cost.monthly = pr.monthly;
+      return {
+        id: n.id, group: n.group, title: n.title, tier: n.tier, tierLabel: TIERS[n.tier] || '', art: n.art || '', why: n.why, decision: n.decision || '', choice: hint, ownable: !!n.owned,
+        state: state, fromAnswers: fromAnswers && !b, waitsFor: waits ? arr(n.services).filter(function (s) { return later.indexOf(s) >= 0; }) : [],
+        products: products, product: record ? { id: record.id, record: record, price: pr } : null,
+        name: b && b.product === 'other' ? b.name || 'Your own choice' : record ? record.vendor + ' ' + record.product : '',
+        buy: b ? { status: b.status, product: b.product || '', name: b.name || '', ref: b.ref || '', quote: own(b, 'quote') ? b.quote : null, paid: own(b, 'paid') ? b.paid : null, eta: b.eta || '', quotedOn: b.quotedOn || '', orderedOn: b.orderedOn || '', receivedOn: b.receivedOn || '' } : null,
+        cost: cost, priced: products.some(function (p) { return p.price.kind !== 'quote'; }),
+        late: !!(b && b.eta && progress.openingDate && b.eta > progress.openingDate && state !== 'received')
+      };
+    });
+    var groups = arr(k.needGroups).map(function (g) { return { id: g[0], name: g[1], needs: needs.filter(function (n) { return n.group === g[0]; }) }; }).filter(function (g) { return g.needs.length; });
+    return { checkedOn: cat.checkedOn || '', needs: needs, groups: groups, services: { now: now, later: later }, supplies: obj(k.supplies), index: index };
+  }
+
+  /* Her money: actual spending, confirmed quotes, advertised prices and everything still
+     unknown, kept apart. An unknown is never a zero. */
+  function buildMoney(shop, progress) {
+    var out = { capital: progress.capital, spent: 0, quoted: 0, planned: 0, promo: 0, monthlyPlan: 0, spentAtList: 0, unpriced: [], unchosen: [], unchecked: [], subscriptions: [], lines: [], history: [], late: [] };
+    shop.needs.forEach(function (n) {
+      var c = n.cost, s = n.state;
+      // Money already spent stays spent, whatever happens to the plan afterwards.
+      if (c.kind === 'paid' && ['waits', 'deferred', 'dropped'].indexOf(s) >= 0) { out.spent += c.value; out.history.push(n); return; }
+      if (s === 'waits' || s === 'deferred' || s === 'dropped' || s === 'owned') return;
+      if (s === 'open') { if (n.tier === 'essential' || n.tier === 'recommended') (n.priced ? out.unchosen : out.unchecked).push(n); return; }
+      if (c.kind === 'paid') out.spent += c.value;
+      else if (c.kind === 'listed-paid') { out.spent += c.value; out.spentAtList++; }
+      else if (c.kind === 'quote') out.quoted += c.value;
+      else if (c.kind === 'listed') { out.planned += c.value; if (c.promo !== null && c.promo !== undefined) out.promo += c.value - c.promo; }
+      else if (c.kind === 'unknown') out.unpriced.push(n);
+      if (c.monthly) { out.monthlyPlan += c.monthly; out.subscriptions.push({ need: n, monthly: c.monthly }); }
+      if (n.late) out.late.push(n);
+      out.lines.push(n);
+    });
+    ['spent', 'quoted', 'planned', 'promo', 'monthlyPlan'].forEach(function (f) { out[f] = Math.round(out[f] * 100) / 100; });
+    out.known = Math.round((out.spent + out.quoted + out.planned) * 100) / 100;
+    out.left = out.capital === null ? null : Math.round((out.capital - out.known) * 100) / 100;
+    out.complete = !out.unpriced.length && !out.unchosen.length && !out.unchecked.length;
+    // Two tools in her plan that both list the same job. A question to check, never a verdict.
+    var tools = out.lines.filter(function (n) { return n.product && caps(n.product.record).indexOf('booking') >= 0; });
+    out.overlaps = [];
+    if (tools.length > 1) {
+      var keep = tools.find(function (n) { return caps(n.product.record).indexOf('clinical records') >= 0; }) || tools[0];
+      var drop = tools.filter(function (n) { return n !== keep; });
+      out.overlaps.push({ job: 'booking and payments', keep: keep, drop: drop, monthly: drop.reduce(function (t, n) { return t + (n.cost.monthly || 0); }, 0) });
+    }
+    return out;
   }
 
   function build(input) {
@@ -222,6 +374,22 @@
     arr(k.steps).forEach(function (s) { stepIndex[s.id] = s; });
     arr(k.decisions).forEach(function (d) { decIndex[d.id] = d; });
 
+    var catIndex = Object.create(null), needIndex = Object.create(null);
+    arr(obj(k.catalog).records).forEach(function (r) { catIndex[r.id] = r; });
+    arr(k.needs).forEach(function (n) { needIndex[n.id] = n; });
+    /* Prepared messages speak in her own details. Anything we do not know stays a plain word. */
+    function fill(text, needId) {
+      var b = progress.buy[needId] || null, rec = b && catIndex[b.product] ? catIndex[b.product] : null, n = needIndex[needId];
+      var svc = menu.now.map(function (m) { return m.name.toLowerCase(); });
+      return String(text || '').replace(/\{(practice|services|product|vendor|state|role)\}/g, function (_, key) {
+        if (key === 'practice') return progress.blanks.practice_name || 'my practice';
+        if (key === 'services') return svc.length ? svc.join(' and ') : 'aesthetic services';
+        if (key === 'state') return answers.region && answers.region !== 'undecided' ? answers.region : 'my state';
+        if (key === 'role') return ROLE_WORDS[answers.role] || 'licensed professional';
+        if (key === 'vendor') return rec ? rec.vendor : 'your company';
+        return b && b.product === 'other' && b.name ? b.name : rec ? 'the ' + rec.vendor + ' ' + rec.product : n ? 'a ' + n.title.toLowerCase() : 'this item';
+      });
+    }
     var start = progress.startedOn || asOf;
     var opening = progress.openingDate || (isDate(answers.target) ? answers.target : '');
     var assumed = !opening;
@@ -236,10 +404,20 @@
         if (seen[s.id] || !evaluate(s.appliesWhen, facts)) return;
         seen[s.id] = true;
         var saved = progress.steps[s.id] || {}, pre = !!s.doneWhen && evaluate(s.doneWhen, facts);
-        var done = saved.done === true || ((pre || lit) && saved.done !== false);
+        var as = s.assist ? obj(s.assist) : null, b = as && as.need ? progress.buy[as.need] || null : null, bs = b ? b.status : '';
+        // A purchase she set aside takes its steps with it.
+        if (as && as.stage && (bs === 'deferred' || bs === 'dropped')) return;
+        // A purchase step is done when the purchase really reached that stage, never by a tick alone.
+        var reached = !as || !as.stage ? null
+          : as.stage === 'quote' ? !!b && (typeof b.quote === 'number' || ['ordered', 'received', 'owned'].indexOf(bs) >= 0)
+          : as.stage === 'order' ? ['ordered', 'received', 'owned'].indexOf(bs) >= 0
+          : as.stage === 'receive' ? ['received', 'owned'].indexOf(bs) >= 0
+          : bs === 'owned' && saved.done === true;
+        var done = reached === null ? (saved.done === true || ((pre || lit) && saved.done !== false)) : reached;
         var due = cap(saved.due || addDays(stepBase, s.offsetDays));
         var official = s.stateLink ? stateLink(s.stateLink) : null;
-        area.steps.push({ id: s.id, areaId: a.id, decisionId: decisionId || '', title: s.title, how: s.how, minutes: s.minutes, link: official ? official.url : s.link || '', linkLabel: official ? official.label : s.linkLabel || '', canWait: !!s.canWait, who: saved.who || '', goto: s.goto || '', gotoLabel: s.gotoLabel || '', logo: !!s.logo, due: due, done: done, fromAssessment: done && saved.done !== true, overdue: !done && due < asOf, moved: !!saved.due });
+        area.steps.push({ id: s.id, areaId: a.id, decisionId: decisionId || '', title: s.title, how: s.how, minutes: s.minutes, link: official ? official.url : s.link || '', linkLabel: official ? official.label : s.linkLabel || '', canWait: !!s.canWait, who: saved.who || '', goto: s.goto || '', gotoLabel: s.gotoLabel || '', logo: !!s.logo, due: due, done: done, fromAssessment: reached === null && done && saved.done !== true, overdue: !done && due < asOf, moved: !!saved.due, note: saved.note || '', doneOn: saved.date || '',
+          assist: as ? { to: as.to || '', message: as.message ? fill(as.message, as.need) : '', asks: arr(as.asks).slice(), stage: as.stage || '', need: as.need || '', view: as.view || '', records: arr(as.records).slice() } : null });
       }
       arr(a.items).forEach(function (ref) {
         var d = decIndex[ref];
@@ -252,12 +430,12 @@
         var settled = !chosen && (lit || (!!d.settledWhen && evaluate(d.settledWhen, facts)));
         var chosenOption = chosen && chosen.option !== 'other' ? arr(d.options).find(function (o) { return o.id === chosen.option; }) : null;
         var decision = {
-          id: d.id, areaId: a.id, title: d.title, why: d.why, otherLabel: d.otherLabel,
+          id: d.id, areaId: a.id, title: d.title, why: d.why, otherLabel: d.otherLabel, need: d.need || '',
           status: chosen ? 'made' : settled ? 'settled' : 'open',
           due: cap(addDays(base, d.dueDays || 5)),
           pickId: pick ? pick.id : '', pickWhy: pick ? pick.pickWhy : '',
           blanks: arr(d.blanks).slice(),
-          options: options.map(function (o) { return { id: o.id, label: o.label, bestIf: o.bestIf, points: arr(o.points).slice(), price: o.price || '', priceCheckedOn: o.priceCheckedOn || '', logo: o.logo || '', icon: o.icon || '', palette: arr(o.palette).slice(), link: o.link || '', linkLabel: o.linkLabel || '', weCanSetUp: !!o.weCanSetUp, pick: !!pick && pick.id === o.id }; }),
+          options: options.map(function (o) { return { id: o.id, label: o.label, bestIf: o.bestIf, points: arr(o.points).slice(), price: o.price || '', priceCheckedOn: o.priceCheckedOn || '', logo: o.logo || '', icon: o.icon || '', palette: arr(o.palette).slice(), link: o.link || '', linkLabel: o.linkLabel || '', weCanSetUp: !!o.weCanSetUp, pick: !!pick && pick.id === o.id, owns: !!o.owns, product: o.product && catIndex[o.product] ? { id: o.product, record: catIndex[o.product], price: price(catIndex[o.product]), photo: catIndex[o.product].photo || '' } : null }; }),
           chosen: chosen ? { option: chosen.option, label: chosenOption ? chosenOption.label : (chosen.other || d.otherLabel), date: chosen.date || '', palette: chosenOption ? arr(chosenOption.palette).slice() : [], link: chosenOption ? chosenOption.link || '' : '', linkLabel: chosenOption ? chosenOption.linkLabel || '' : '' } : null,
           setupRequested: !!progress.setup[d.id]
         };
@@ -282,6 +460,9 @@
       a.locked = waiting.length > 0 && !progress.opened[a.id] && !a.started && !a.done;
       a.unlockedBy = waiting.map(function (x) { return byId[x].name; });
       a.overdue = !a.done && a.target < asOf;
+      // A candle she lit that has work on it again: her circumstances changed.
+      a.review = !a.done && !!progress.lit[a.id];
+      a.litOn = progress.lit[a.id] || '';
     });
 
     var order = areas.filter(function (a) { return a.blocker && a.blocker === answers.blocker; }).concat(areas.filter(function (a) { return !(a.blocker && a.blocker === answers.blocker); }));
@@ -345,7 +526,11 @@
     // Until her menu is set, nothing else competes with it on Today.
     var thisWeek = menuFirst ? [] : events.filter(function (e) { return e.kind === 'step' && e.date <= weekEnd; }).slice(0, 5);
 
+    var choiceLabels = Object.create(null);
+    areas.forEach(function (a) { a.decisions.forEach(function (x) { if (x.chosen) choiceLabels[x.id] = x.chosen.label; }); });
+    var shop = buildShop(k, answers, menu, progress, choiceLabels), money = buildMoney(shop, progress);
     return {
+      shop: shop, money: money, log: progress.log.slice(), roleWord: ROLE_WORDS[answers.role] || '',
       version: VERSION, knowledgeId: k.id, asOf: asOf, menu: menu, timing: timing, readiness: readiness, startedOn: start, openingDate: opening, openingAssumed: assumed,
       weeksToOpening: opening ? Math.max(0, Math.ceil(daysBetween(asOf, opening) / 7)) : null,
       areas: areas, litCount: areas.filter(function (a) { return a.done; }).length,
@@ -360,7 +545,8 @@
     var p = normalize(raw);
     Object.keys(p.decisions).forEach(function (k) { delete p.decisions[k].other; });
     Object.keys(p.comply).forEach(function (k) { delete p.comply[k].note; });
-    Object.keys(p.steps).forEach(function (k) { delete p.steps[k].who; if (!Object.keys(p.steps[k]).length) delete p.steps[k]; });
+    Object.keys(p.buy).forEach(function (k) { delete p.buy[k].name; delete p.buy[k].ref; });
+    Object.keys(p.steps).forEach(function (k) { delete p.steps[k].who; delete p.steps[k].note; if (!Object.keys(p.steps[k]).length) delete p.steps[k]; });
     delete p.blanks.practice_name;
     return p;
   }
@@ -371,9 +557,50 @@
   function choose(raw, knowledge, decisionId, optionId, asOf, other) {
     var d = arr(knowledge.decisions).find(function (x) { return x.id === decisionId; });
     if (!d || !isDate(asOf) || !(optionId === 'other' || arr(d.options).some(function (o) { return o.id === optionId; }))) return normalize(raw);
-    return withProgress(raw, function (p) { p.decisions[decisionId] = { option: optionId, date: asOf }; if (optionId === 'other' && typeof other === 'string' && other.trim()) p.decisions[decisionId].other = other.trim().slice(0, 80); });
+    return withProgress(raw, function (p) {
+      var before = p.decisions[decisionId];
+      if (before && before.option !== optionId) note(p, asOf, 'decision', decisionId, before.option, optionId);
+      p.decisions[decisionId] = { option: optionId, date: asOf }; if (optionId === 'other' && typeof other === 'string' && other.trim()) p.decisions[decisionId].other = other.trim().slice(0, 80);
+      // A decision about something she buys keeps her purchase in step, unless money is already committed.
+      if (!d.need) return;
+      var o = arr(d.options).find(function (x) { return x.id === optionId; }), b = p.buy[d.need] || null;
+      if (b && (b.status === 'ordered' || b.status === 'received')) return;
+      if (o && o.owns) p.buy[d.need] = { status: 'owned' };
+      else if (o && o.product) { if (!b || b.product !== o.product) p.buy[d.need] = { status: 'researching', product: o.product }; }
+      else if (optionId === 'other') { p.buy[d.need] = { status: 'researching', product: 'other' }; var nm = words(other, 80); if (nm) p.buy[d.need].name = nm; }
+    });
   }
-  function reopenDecision(raw, decisionId) { return withProgress(raw, function (p) { delete p.decisions[decisionId]; }); }
+  function note(p, on, kind, id, from, to) { p.log.push({ on: isDate(on) ? on : '', kind: kind, id: id, from: String(from || '').slice(0, 40), to: String(to || '').slice(0, 40) }); if (p.log.length > 100) p.log = p.log.slice(-100); }
+  /* Her purchase of one need. A patch merges into what is saved; a cleared field is removed.
+     Received is never dated in the future, and an order keeps its date. */
+  function setBuy(raw, knowledge, needId, patch, asOf) {
+    if (!arr(knowledge.needs).some(function (n) { return n.id === needId; }) || !isDate(asOf)) return normalize(raw);
+    patch = obj(patch);
+    return withProgress(raw, function (p) {
+      var b = p.buy[needId] || null, from = b ? b.status : 'open', committed = !!b && (b.status === 'ordered' || b.status === 'received');
+      if (patch.status === 'open') { if (committed) return; delete p.buy[needId]; if (b) note(p, asOf, 'buy', needId, from, 'open'); return; }
+      var next = Object.assign({}, b || {}, patch);
+      if (BUY.indexOf(next.status) < 0) next.status = 'researching';
+      if (own(patch, 'product') && b && b.product !== patch.product) { if (committed) return; delete next.quote; delete next.quotedOn; delete next.eta; if (patch.product !== 'other') delete next.name; }
+      if (own(patch, 'quote') && amount(patch.quote) !== null) { if (!b || b.quote !== amount(patch.quote) || !next.quotedOn) next.quotedOn = asOf; if (!own(patch, 'status') && ['researching', 'awaiting'].indexOf(next.status) >= 0) next.status = 'quoted'; }
+      if (next.status === 'ordered' && !isDate(next.orderedOn)) next.orderedOn = asOf;
+      if (next.status === 'received') { if (!isDate(next.receivedOn) || next.receivedOn > asOf) next.receivedOn = asOf; if (!isDate(next.orderedOn)) next.orderedOn = next.receivedOn; }
+      else delete next.receivedOn;
+      var clean = cleanBuy(next); if (!clean) return;
+      p.buy[needId] = clean; if (from !== clean.status) note(p, asOf, 'buy', needId, from, clean.status);
+    });
+  }
+  function setCapital(raw, value) { return withProgress(raw, function (p) { p.capital = amount(value); }); }
+  /* Her own words about a step. They stay on her device. */
+  function noteStep(raw, knowledge, stepId, text) {
+    if (!arr(knowledge.steps).some(function (x) { return x.id === stepId; })) return normalize(raw);
+    return withProgress(raw, function (p) { var st = p.steps[stepId] || {}, v = words(text, 300); if (v) st.note = v; else delete st.note; if (Object.keys(st).length) p.steps[stepId] = st; else delete p.steps[stepId]; });
+  }
+  function markLit(raw, knowledge, areaId, asOf) {
+    if (!isDate(asOf) || !arr(knowledge.areas).some(function (a) { return a.id === areaId; })) return normalize(raw);
+    return withProgress(raw, function (p) { p.lit[areaId] = asOf; });
+  }
+  function reopenDecision(raw, decisionId, asOf) { return withProgress(raw, function (p) { var before = p.decisions[decisionId]; if (before) note(p, asOf, 'decision', decisionId, before.option, 'open'); delete p.decisions[decisionId]; }); }
   function setStep(raw, knowledge, stepId, done, asOf) {
     if (!arr(knowledge.steps).some(function (s) { return s.id === stepId; })) return normalize(raw);
     return withProgress(raw, function (p) { var s = p.steps[stepId] || {}; s.done = !!done; if (done && isDate(asOf)) s.date = asOf; else delete s.date; p.steps[stepId] = s; });
@@ -451,5 +678,5 @@
       '<text x="400" y="215" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" letter-spacing="7" fill="' + colours[2] + '">AESTHETICS</text></svg>';
   }
 
-  return { VERSION: VERSION, emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
+  return { VERSION: VERSION, emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setBuy: setBuy, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
 });
