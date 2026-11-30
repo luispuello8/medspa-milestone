@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-11-30",
+  "status": "internal_monitoring_only",
+  "note": "No clinical or purchasing guidance is published by this file. Existing library evidence and new public sources feed a reviewer queue. Presence checks are not exact structured-value extraction; calibrate scoped selectors before marking field extraction complete.",
+  "watches": [
+    {
+      "id": "watch:skin-script-discovery-pack",
+      "subject": "prod:skin-script-discovery",
+      "field": "pack",
+      "url": "https://skinscript.com/product/discovery-kit/",
+      "selector": "body",
+      "identity": "Discovery Kit",
+      "expected": "This kit contains a total of 39 samples",
+      "baselineOn": "2026-11-30",
+      "status": "reviewed",
+      "mode": "contains",
+      "severity": "high",
+      "note": "Public source text observation; body scope checks presence, not exhaustive field extraction or clinical suitability."
+    },
+    {
+      "id": "watch:skin-script-fundamentals-contents",
+      "subject": "prod:skin-script-fundamentals",
+      "field": "package",
+      "url": "https://skinscript.com/product/pro-bundle-the-fundamentals/",
+      "selector": "body",
+      "identity": "The Fundamentals",
+      "expected": "including 4 enzymes and 4 masks",
+      "baselineOn": "2026-11-30",
+      "status": "reviewed",
+      "mode": "contains",
+      "severity": "high",
+      "note": "Public source text observation; body scope checks presence, not exhaustive field extraction or clinical suitability."
+    },
+    {
+      "id": "watch:skin-script-fundamentals-yield",
+      "subject": "prod:skin-script-fundamentals",
+      "field": "yield",
+      "url": "https://skinscript.com/product/pro-bundle-the-fundamentals/",
+      "selector": "body",
+      "identity": "The Fundamentals",
+      "expected": "It allows for 64 facials",
+      "baselineOn": "2026-11-30",
+      "status": "reviewed",
+      "mode": "contains",
+      "severity": "high",
+      "note": "Public source text observation; body scope checks presence, not exhaustive field extraction or clinical suitability."
+    },
+    {
+      "id": "watch:skin-script-power-yield",
+      "subject": "prod:skin-script-power",
+      "field": "yield",
+      "url": "https://skinscript.com/product/pro-bundle-the-power-pack/",
+      "selector": "body",
+      "identity": "The Power Pack",
+      "expected": "With enough supplies for 96 facials",
+      "baselineOn": "2026-11-30",
+      "status": "reviewed",
+      "mode": "contains",
+      "severity": "high",
+      "note": "Public source text observation; body scope checks presence, not exhaustive field extraction or clinical suitability."
+    },
+    {
+      "id": "watch:dermaplane-variants",
+      "subject": "prod:dermaplanepro-10r",
+      "field": "variant",
+      "url": "https://dermaplanepro.com/products/classic-10r-dermaplaning-butter-blade",
+      "selector": "body",
+      "identity": "Classic #10R",
+      "expected": "Available in Box of 25, Box of 50, Box of 100",
+      "baselineOn": "2026-11-30",
+      "status": "reviewed",
+      "mode": "contains",
+      "severity": "high",
+      "note": "Public source text observation; body scope checks presence, not exhaustive field extraction or clinical suitability."
+    },
+    {
+      "id": "watch:dermaplane-compatibility",
+      "subject": "prod:dermaplanepro-10r",
+      "field": "compatibility",
+      "url": "https://dermaplanepro.com/products/classic-10r-dermaplaning-butter-blade",
+      "selector": "body",
+      "identity": "Classic #10R",
+      "expected": "Fits #3 Metal Handle (sold separately)",
+      "baselineOn": "2026-11-30",
+      "status": "reviewed",
+      "mode": "contains",
+      "severity": "high",
+      "note": "Public source text observation; body scope checks presence, not exhaustive field extraction or clinical suitability."
+    },
+    {
+      "id": "watch:skinpen-case",
+      "subject": "prod:skinpen-precision-case24",
+      "field": "pack",
+      "url": "https://accessgudid.nlm.nih.gov/devices/00863221000354",
+      "selector": "body",
+      "identity": "F5SP014",
+      "expected": "Case of 24 count of Single Treatment Kits - SkinPen Precision",
+      "baselineOn": "2026-11-30",
+      "status": "reviewed",
+      "mode": "contains",
+      "severity": "high",
+      "note": "Public source text observation; body scope checks presence, not exhaustive field extraction or clinical suitability."
+    },
+    {
+      "id": "watch:celluma-series",
+      "subject": "MMV-020",
+      "field": "model",
+      "url": "https://www.celluma.com/products/celluma-pro",
+      "selector": "body",
+      "identity": "PRO Series 2",
+      "expected": "The PRO Series 2 is a large 3-mode, battery-powered LED light therapy panel.",
+      "baselineOn": "2026-11-30",
+      "status": "reviewed",
+      "mode": "contains",
+      "severity": "high",
+      "note": "Public source text observation; body scope checks presence, not exhaustive field extraction or clinical suitability."
+    },
+    {
+      "id": "watch:celluma-power-fit",
+      "subject": "prod:celluma-power-series-2",
+      "field": "compatibility",
+      "url": "https://www.celluma.com/products/replacement-power-supply-series-2-usb-c-global-adapters",
+      "selector": "body",
+      "identity": "Replacement Power Supply",
+      "expected": "Will not work with the POD or SERIES 1 single-panel devices sold prior to 9/5/2024.",
+      "baselineOn": "2026-11-30",
+      "status": "reviewed",
+      "mode": "contains",
+      "severity": "high",
+      "note": "Public source text observation; body scope checks presence, not exhaustive field extraction or clinical suitability."
+    },
+    {
+      "id": "watch:skin-script-minimum",
+      "subject": "brand:skin-script",
+      "field": "account",
+      "url": "https://skinscript.com/faqs/",
+      "selector": "body",
+      "identity": "opening or minimum order requirement",
+      "expected": "We do not have any order requirements.",
+      "baselineOn": "2026-11-30",
+      "status": "reviewed",
+      "mode": "contains",
+      "severity": "high",
+      "note": "Public source text observation; body scope checks presence, not exhaustive field extraction or clinical suitability."
+    },
+    {
+      "id": "watch:vi-minimum",
+      "subject": "candidate:vi-peel",
+      "field": "account",
+      "url": "https://join.vipeel.com/",
+      "selector": "body",
+      "identity": "minimum opening order",
+      "expected": "There is a minimum opening order of $2,500.",
+      "baselineOn": "2026-11-30",
+      "status": "reviewed",
+      "mode": "contains",
+      "severity": "high",
+      "note": "Public source text observation; body scope checks presence, not exhaustive field extraction or clinical suitability."
+    },
+    {
+      "id": "watch:vi-director",
+      "subject": "candidate:vi-peel",
+      "field": "account",
+      "url": "https://join.vipeel.com/",
+      "selector": "body",
+      "identity": "Medical Director",
+      "expected": "estheticians must have a Medical Director supervising their practice.",
+      "baselineOn": "2026-11-30",
+      "status": "reviewed",
+      "mode": "contains",
+      "severity": "high",
+      "note": "Public source text observation; body scope checks presence, not exhaustive field extraction or clinical suitability."
+    },
+    {
+      "id": "watch:glymed-minimum",
+      "subject": "brand:glymed",
+      "field": "account",
+      "url": "https://prod.glymedplus.com/become-pro",
+      "selector": "body",
+      "identity": "GlyMed+ Pro account",
+      "expected": "with no minimum order",
+      "baselineOn": "2026-11-30",
+      "status": "reviewed",
+      "mode": "contains",
+      "severity": "high",
+      "note": "Public source text observation; body scope checks presence, not exhaustive field extraction or clinical suitability."
+    },
+    {
+      "id": "watch:fda-rf",
+      "subject": "devices",
+      "field": "safety",
+      "url": "https://www.fda.gov/medical-devices/safety-communications/potential-risks-certain-uses-radiofrequency-rf-microneedling-fda-safety-communication",
+      "selector": "body",
+      "identity": "RF microneedling",
+      "expected": "RF microneedling is a medical procedure, not a cosmetic treatment",
+      "baselineOn": "2026-11-30",
+      "status": "reviewed",
+      "mode": "contains",
+      "severity": "high",
+      "note": "Public source text observation; body scope checks presence, not exhaustive field extraction or clinical suitability."
+    },
+    {
+      "id": "watch:fda-peels",
+      "subject": "peels",
+      "field": "safety",
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-warns-against-purchasing-or-using-chemical-peel-skin-products-without-professional-supervision",
+      "selector": "body",
+      "identity": "chemical peel",
+      "expected": "The agency has not approved any chemical peel products",
+      "baselineOn": "2026-11-30",
+      "status": "reviewed",
+      "mode": "contains",
+      "severity": "high",
+      "note": "Public source text observation; body scope checks presence, not exhaustive field extraction or clinical suitability."
+    },
+    {
+      "id": "watch:fda-authorized-source",
+      "subject": "inject",
+      "field": "safety",
+      "url": "https://www.fda.gov/drugs/drug-alerts-and-statements/counterfeit-version-botox-found-multiple-states",
+      "selector": "body",
+      "identity": "Counterfeit Version of Botox",
+      "expected": "purchase those products only from authorized sources",
+      "baselineOn": "2026-11-30",
+      "status": "reviewed",
+      "mode": "contains",
+      "severity": "high",
+      "note": "Public source text observation; body scope checks presence, not exhaustive field extraction or clinical suitability."
+    },
+    {
+      "id": "watch:ma-medspa",
+      "subject": "inject",
+      "field": "regulatory",
+      "url": "https://www.mass.gov/advisory/medical-spa-services-advisory",
+      "selector": "body",
+      "identity": "Medical Spa Services Advisory",
+      "expected": "unless otherwise exempt.",
+      "baselineOn": "2026-11-30",
+      "status": "reviewed",
+      "mode": "contains",
+      "severity": "high",
+      "note": "Public source text observation; body scope checks presence, not exhaustive field extraction or clinical suitability."
+    },
+    {
+      "id": "watch:osha-bbp",
+      "subject": "micro",
+      "field": "regulatory",
+      "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1030",
+      "selector": "body",
+      "identity": "1910.1030",
+      "expected": "The Exposure Control Plan shall be reviewed and updated at least annually",
+      "baselineOn": "2026-11-30",
+      "status": "reviewed",
+      "mode": "contains",
+      "severity": "high",
+      "note": "Public source text observation; body scope checks presence, not exhaustive field extraction or clinical suitability."
+    }
+  ],
+  "discovery": [
+    {
+      "id": "discovery:skin-script-peels",
+      "url": "https://skinscript.com/shop/chemical-peels/",
+      "pathPrefixes": [
+        "/product/"
+      ],
+      "selector": "main",
+      "maxLinks": 350,
+      "note": "Compare observed catalog links. Empty, moved or truncated scopes are not a valid baseline. Selector must be checked on first browser run."
+    },
+    {
+      "id": "discovery:glownar-hydro",
+      "url": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+      "pathPrefixes": [
+        "/products/",
+        "/collections/hydrodermabrasion-machines-professional/products/"
+      ],
+      "selector": "main",
+      "maxLinks": 350,
+      "note": "Compare observed catalog links. Empty, moved or truncated scopes are not a valid baseline. Selector must be checked on first browser run."
+    },
+    {
+      "id": "discovery:celluma-compact",
+      "url": "https://www.celluma.com/collections/compact-devices",
+      "pathPrefixes": [
+        "/products/",
+        "/collections/compact-devices/products/"
+      ],
+      "selector": "main",
+      "maxLinks": 350,
+      "note": "Compare observed catalog links. Empty, moved or truncated scopes are not a valid baseline. Selector must be checked on first browser run."
+    },
+    {
+      "id": "discovery:fda-device-safety",
+      "url": "https://www.fda.gov/medical-devices/medical-device-safety/safety-communications",
+      "pathPrefixes": [
+        "/medical-devices/safety-communications/"
+      ],
+      "selector": "main",
+      "maxLinks": 350,
+      "note": "Compare observed catalog links. Empty, moved or truncated scopes are not a valid baseline. Selector must be checked on first browser run."
+    },
+    {
+      "id": "discovery:fda-recalls",
+      "url": "https://www.fda.gov/medical-devices/medical-device-safety/medical-device-recalls-and-early-alerts",
+      "pathPrefixes": [
+        "/medical-devices/medical-device-recalls-and-early-alerts/"
+      ],
+      "selector": "main",
+      "maxLinks": 350,
+      "note": "Compare observed catalog links. Empty, moved or truncated scopes are not a valid baseline. Selector must be checked on first browser run."
+    }
+  ]
+}
