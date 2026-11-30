@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-11-30.guide.10",
+  "id": "2026-11-30.guide.11",
   "reviewBy": "2027-05-29",
   "areas": [
     {
@@ -2205,31 +2205,44 @@
       "id": "skin",
       "name": "Facials",
       "needs": "A treatment bed, products and basic supplies.",
-      "icon": "face"
+      "icon": "face",
+      "researched": true
     },
     {
       "id": "micro",
       "name": "Microneedling",
       "needs": "A device, a new tip for every treatment, and sharps pickup.",
-      "icon": "needle"
+      "icon": "needle",
+      "researched": true,
+      "systemNeed": "micro-device"
+    },
+    {
+      "id": "peels",
+      "name": "Chemical peels",
+      "needs": "Professional peel products. What you may use depends on your license.",
+      "icon": "bottle",
+      "researched": false
     },
     {
       "id": "inject",
       "name": "Injectables",
       "needs": "Product stock, a supplier account, and the oversight your state asks for.",
-      "icon": "syringe"
+      "icon": "syringe",
+      "researched": false
     },
     {
       "id": "devices",
       "name": "Laser and energy treatments",
       "needs": "A device, often the largest purchase, plus training and safety gear.",
-      "icon": "bolt"
+      "icon": "bolt",
+      "researched": false
     },
     {
       "id": "body",
       "name": "Body treatments",
       "needs": "It depends on the treatment. Many need their own device.",
-      "icon": "body"
+      "icon": "body",
+      "researched": false
     }
   ],
   "states": {
@@ -2608,5 +2621,106 @@
       "laundry",
       "A place for laundry"
     ]
+  ],
+  "treatments": [
+    {
+      "id": "trt:signature",
+      "service": "skin",
+      "name": "Signature facial"
+    },
+    {
+      "id": "trt:hydrating",
+      "service": "skin",
+      "name": "Hydrating facial"
+    },
+    {
+      "id": "trt:acne",
+      "service": "skin",
+      "name": "Acne-focused facial"
+    },
+    {
+      "id": "trt:hydro",
+      "service": "skin",
+      "name": "Hydrodermabrasion",
+      "need": "hydro",
+      "note": "Needs a hydro facial system. Opening with it adds that machine to your list."
+    },
+    {
+      "id": "trt:dermaplaning",
+      "service": "skin",
+      "name": "Dermaplaning",
+      "note": "We have not researched what this needs yet."
+    },
+    {
+      "id": "trt:led",
+      "service": "skin",
+      "name": "LED-enhanced facial",
+      "need": "led",
+      "note": "Needs an LED panel. Opening with it adds one to your list."
+    }
+  ],
+  "kits": [
+    {
+      "id": "kit:essential",
+      "name": "Essential Facial Studio",
+      "blurb": "A focused start: signature and hydrating facials in one calm room.",
+      "note": "An acne-focused facial is one to explore. This is a picture to start from, and you can change anything in it.",
+      "services": {
+        "skin": "open"
+      },
+      "treatments": [
+        "trt:signature",
+        "trt:hydrating"
+      ],
+      "explore": [
+        "trt:acne"
+      ]
+    },
+    {
+      "id": "kit:advanced",
+      "name": "Advanced Skin Studio",
+      "blurb": "Foundational facials first, with microneedling or hydrodermabrasion to explore.",
+      "note": "The advanced services add equipment, training and requirements that still need confirming. Nothing is added to your costs until you choose it.",
+      "services": {
+        "skin": "open",
+        "micro": "considering"
+      },
+      "treatments": [
+        "trt:signature",
+        "trt:hydrating"
+      ],
+      "explore": [
+        "trt:hydro"
+      ]
+    },
+    {
+      "id": "kit:medical",
+      "name": "Medical Aesthetics Practice",
+      "blurb": "A picture of a practice built around medical aesthetic services.",
+      "note": "Professional requirements and training must be confirmed for each of these. We have not researched injectables or peels yet, so they stay in your vision without equipment or costs.",
+      "services": {
+        "inject": "considering",
+        "micro": "considering",
+        "peels": "considering"
+      },
+      "treatments": [],
+      "explore": []
+    },
+    {
+      "id": "kit:boutique",
+      "name": "Boutique Medspa",
+      "blurb": "A mix of treatment categories, added in phases instead of all at once.",
+      "note": "You open with facials and bring the rest in later. Later services stay off your opening budget.",
+      "services": {
+        "skin": "open",
+        "micro": "later",
+        "inject": "later",
+        "body": "later"
+      },
+      "treatments": [
+        "trt:signature"
+      ],
+      "explore": []
+    }
   ]
 }

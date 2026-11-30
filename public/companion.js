@@ -1405,12 +1405,32 @@
   }
   /* A flow started from a milestone's sheet replaces that sheet, so "Back to my road" really is the road. */
   function fromSheet(fn) { var top = stack[stack.length - 1]; if (top && top.classList.contains('is-sheet') && stack.length === 1) { closeThen(top, fn); return; } fn(); }
+  /* ---------- the seam for screens that live in their own file ----------
+     A candle's screens can be written in public/companion/candle-NN.js and registered on
+     window.MMCompanionFlows. They receive this host. Everything they need to read comes from
+     host.guide() (the engine), and everything they save goes through host.change(), which
+     applies an engine call and saves. They never write storage or do money arithmetic themselves.
+     See docs/contracts/candle-01.md. */
+  var host = {
+    G: G, knowledge: GK, logic: C, reduceMotion: reduce,
+    guide: guide, today: today, isSample: function () { return !real; }, firstName: function () { return state.firstName || ''; }, answers: function () { return copy(state.answers); },
+    /* change(fn): fn receives her current progress and returns the new progress from an engine call. */
+    change: function (fn, quiet) { var next = fn(state.guide); if (next && typeof next === 'object') { state.guide = next; save(!!quiet); } return guide(); },
+    remember: function (text) { session.decisions.push(String(text).slice(0, 80)); },
+    openFlow: function (label, tag) { return openLayer('flow', label, flowShell(tag || '', 0, 0)); },
+    openSheet: function (label, html, tall) { return openLayer('sheet', label, '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body">' + (html || '') + '</div>', tall ? 'is-tall' : ''); },
+    swap: swap, setSegs: setSegs, close: close, closeThen: closeThen, toast: toast, buzz: buzz, after: after, refresh: refresh,
+    esc: esc, fmt: fmt, money: money, candle: candle, art: art, icon: icon, thumb: thumb, vmark: vmark,
+    nextCta: nextCta, startDecision: function (id, layer) { decisionFlow(id, layer); }, startSteps: function (areaId, stepId, layer) { stepFlow(areaId, stepId, layer); }, openArea: function (id) { areaSheet(id); }, openNeed: function (id) { needSheet(id); }, showTab: function (t) { show(t); }
+  };
+  window.MMCompanionHost = host;
+  function openingServices() { var flows = window.MMCompanionFlows || {}; if (typeof flows.candle01 === 'function') flows.candle01(host); else menuFlow(); }
   var ACTIONS = {
     tab: function (v) { if (stack.length) { var top = stack[stack.length - 1]; closeThen(top, function () { if (stack.length) ACTIONS.tab(v); else show(v); }); return; } show(v); },
     close: function () { close(); },
     about: aboutSheet,
     date: dateSheet,
-    menu: function () { fromSheet(menuFlow); },
+    menu: function () { fromSheet(openingServices); },
     decide: function (v) { fromSheet(function () { decisionFlow(v); }); },
     steps: function (v) {
       var p = v.split('|'), a = areaOf(guide(), p[0]), s = a && a.steps.find(function (x) { return x.id === p[1]; });
@@ -1422,7 +1442,7 @@
     requirements: function () { requirementsSheet(); },
     product: function (v) { productSheet(v); },
     jump: function (v) { var t = document.getElementById(v); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 70, behavior: reduce ? 'auto' : 'smooth' }); },
-    stair: function (v) { if (v === 'menu') menuFlow(); else areaSheet(v); },
+    stair: function (v) { if (v === 'menu') openingServices(); else areaSheet(v); },
     'open-area': function (v) { state.guide = G.openArea(state.guide, GK, v, today()); save(); var top = stack[stack.length - 1]; if (top && top._render) top._render(); },
     sky: function () { var now = stage.querySelector('.c-scene').dataset.sky; ui.sky = now === 'dusk' ? 'day' : 'dusk'; saveUi(); var run = function () { arrived = true; render(); }; if (document.startViewTransition && !reduce) document.startViewTransition(run); else run(); }
   };

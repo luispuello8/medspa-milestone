@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.2.0';
+  var VERSION = '1.3.0';
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var arr = function (v) { return Array.isArray(v) ? v : []; };
   var obj = function (v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; };
@@ -33,8 +33,12 @@
 
   /* The three checks on each service, and where she places it. */
   var MENU = { scope: ['yes', 'unsure', 'no'], ready: ['yes', 'training', 'no'], afford: ['yes', 'tight', 'no'], place: ['now', 'later'] };
+  /* Candle 01, her opening services. What she intends is kept apart from what is confirmed:
+     a service can be in her opening vision while its requirements are still open. */
+  var INTENTS = ['open', 'considering', 'later'];
+  var SYSTEMS = ['own', 'later', 'other'];
 
-  function emptyProgress() { return { v: 1, startedOn: '', openingDate: '', blanks: {}, decisions: {}, steps: {}, comply: {}, opened: {}, setup: {}, menu: {}, buy: {}, capital: null, lit: {}, log: [], compare: {}, spaces: [] }; }
+  function emptyProgress() { return { v: 1, startedOn: '', openingDate: '', blanks: {}, decisions: {}, steps: {}, comply: {}, opened: {}, setup: {}, menu: {}, buy: {}, capital: null, lit: {}, log: [], compare: {}, spaces: [], vision: {} }; }
 
   /* Keep only well-formed saved progress. Unknown or malformed entries are dropped, never trusted. */
   function normalize(raw) {
@@ -73,8 +77,19 @@
       var m = obj(r.menu[k]), out = {};
       if (!safeKey(k)) return;
       Object.keys(MENU).forEach(function (field) { if (MENU[field].indexOf(m[field]) >= 0) out[field] = m[field]; });
+      if (m.removed === true) { p.menu[k] = { removed: true }; return; }
+      if (INTENTS.indexOf(m.intent) >= 0) out.intent = m.intent;
+      if (m.added === true) out.added = true;
+      var picked = arr(m.treatments).filter(function (t, i, all) { return safeKey(t) && all.indexOf(t) === i; }).slice(0, 12);
+      if (picked.length) out.treatments = picked;
+      if (SYSTEMS.indexOf(m.system) >= 0 || (typeof m.system === 'string' && /^MMV-\d{3}$/.test(m.system))) out.system = m.system;
+      var sysName = out.system ? words(m.systemName, 60) : ''; if (sysName) out.systemName = sysName;
       if (Object.keys(out).length) p.menu[k] = out;
     });
+    var v = obj(r.vision);
+    if (isDate(v.savedOn)) { p.vision.savedOn = v.savedOn; if (isDate(v.revisedOn) && v.revisedOn >= v.savedOn) p.vision.revisedOn = v.revisedOn; }
+    if (safeKey(v.kit)) p.vision.kit = v.kit;
+    if (v.path === 'know' || v.path === 'discover') p.vision.path = v.path;
     Object.keys(obj(r.buy)).slice(0, 60).forEach(function (k) { var b = safeKey(k) ? cleanBuy(r.buy[k]) : null; if (b) p.buy[k] = b; });
     p.capital = amount(r.capital);
     // Options she is weighing for one need, with what each supplier told her.
@@ -221,6 +236,28 @@
       catIds[r.id] = true; url(r.source, r.id + ' source'); url(r.photo, r.id + ' photo');
       ['upfront', 'monthly', 'regular'].forEach(function (key) { if (r[key] !== null && !(typeof r[key] === 'number' && r[key] >= 0)) errors.push(r.id + ': ' + key + ' must be a number or null'); });
     });
+    var serviceIds = Object.create(null), treatmentIds = Object.create(null);
+    arr(k.services).forEach(function (sv) {
+      if (!sv) return; serviceIds[sv.id] = true;
+      if (sv.researched !== undefined && typeof sv.researched !== 'boolean') errors.push((sv.id || 'service') + ': researched must be true or false');
+      if (sv.systemNeed !== undefined && !needIds[sv.systemNeed]) errors.push((sv.id || 'service') + ': unknown system need');
+    });
+    arr(k.treatments).forEach(function (t) {
+      if (!t || !safeKey(t.id) || treatmentIds[t.id]) { errors.push('treatment: invalid or duplicate id'); return; }
+      treatmentIds[t.id] = t.service; text(t.name, t.id + ' name', 40);
+      if (!serviceIds[t.service]) errors.push(t.id + ': unknown service');
+      if (t.need !== undefined && !needIds[t.need]) errors.push(t.id + ': unknown need');
+      if (t.note !== undefined) text(t.note, t.id + ' note', 140);
+    });
+    arr(k.kits).forEach(function (kit) {
+      if (!kit || !safeKey(kit.id)) { errors.push('kit: invalid id'); return; }
+      text(kit.name, kit.id + ' name', 40); text(kit.blurb, kit.id + ' blurb', 160); text(kit.note, kit.id + ' note', 200);
+      var listed = Object.keys(obj(kit.services));
+      if (!listed.length) errors.push(kit.id + ': a kit needs at least one service');
+      listed.forEach(function (sid) { if (!serviceIds[sid] || INTENTS.indexOf(kit.services[sid]) < 0) errors.push(kit.id + ': invalid service ' + sid); });
+      arr(kit.treatments).concat(arr(kit.explore)).forEach(function (tid) { if (!treatmentIds[tid] || listed.indexOf(treatmentIds[tid]) < 0) errors.push(kit.id + ': treatment ' + tid + ' is not in one of its services'); });
+      if (/\b(eligible|qualif|certif|approved|licensed to)\b/i.test(kit.name + ' ' + kit.blurb + ' ' + kit.note)) errors.push(kit.id + ': a kit must not read as an eligibility statement');
+    });
     arr(k.spaceChecks).forEach(function (c) { if (!Array.isArray(c) || !safeKey(c[0])) errors.push('spaceChecks: invalid entry'); else text(c[1], 'space check ' + c[0], 60); });
     arr(k.decisions).forEach(function (d) {
       if (d && d.need !== undefined && !needIds[d.need]) errors.push((d.id || 'decision') + ': unknown need');
@@ -287,13 +324,16 @@
 
   /* Her opening list: every need her services create, the state each one is in, and the
      checked options for it. */
-  function buildShop(k, answers, menu, progress, choiceLabels) {
+  function buildShop(k, answers, menu, progress, choiceLabels, promote) {
+    promote = promote || {};
     var cat = obj(k.catalog), records = arr(cat.records), index = Object.create(null);
     records.forEach(function (r) { index[r.id] = r; });
     var now = menu.done ? menu.now.map(function (m) { return m.id; }) : arr(answers.services).slice();
     var later = menu.done ? menu.later.map(function (m) { return m.id; }) : [];
     var owned = arr(answers.owned);
-    var needs = arr(k.needs).filter(function (n) { return arr(n.services).some(function (s) { return now.indexOf(s) >= 0 || later.indexOf(s) >= 0; }); }).map(function (n) {
+    var paidFor = function (n) { var b = progress.buy[n.id]; return !!b && typeof b.paid === 'number'; };
+    var needs = arr(k.needs).filter(function (n) { return paidFor(n) || arr(n.services).some(function (s) { return now.indexOf(s) >= 0 || later.indexOf(s) >= 0; }); }).map(function (n) {
+      var tier = promote[n.id] && n.tier === 'later' ? 'essential' : n.tier;
       var waits = !arr(n.services).some(function (s) { return now.indexOf(s) >= 0; });
       var b = progress.buy[n.id] || null, hint = choiceLabels[n.decision] || '';
       var products = records.filter(function (r) { return arr(n.cats).indexOf(r.category) >= 0; }).map(function (r) {
@@ -312,7 +352,7 @@
       else if (live) cost = { kind: 'unknown', value: null, monthly: 0 };
       if (live && pr && pr.monthly) cost.monthly = pr.monthly;
       return {
-        id: n.id, group: n.group, title: n.title, tier: n.tier, tierLabel: TIERS[n.tier] || '', art: n.art || '', why: n.why, decision: n.decision || '', choice: hint, ownable: !!n.owned,
+        id: n.id, group: n.group, title: n.title, tier: tier, tierLabel: TIERS[tier] || '', promoted: tier !== n.tier, art: n.art || '', why: n.why, decision: n.decision || '', choice: hint, ownable: !!n.owned,
         state: state, fromAnswers: fromAnswers && !b, waitsFor: waits ? arr(n.services).filter(function (s) { return later.indexOf(s) >= 0; }) : [],
         products: products, product: record ? { id: record.id, record: record, price: pr } : null,
         name: b && b.product === 'other' ? b.name || 'Your own choice' : record ? record.vendor.split(' / ')[0] + ' ' + record.product : '',
@@ -391,7 +431,9 @@
     /* Her launch menu. Each service she is considering gets three quick checks and a place:
        open with it, or add it later. Everything after this follows the services she opens with. */
     var serviceIndex = Object.create(null); arr(k.services).forEach(function (s) { serviceIndex[s.id] = s; });
-    var considering = arr(answers.services).filter(function (s) { return serviceIndex[s]; });
+    var fromAssessment = arr(answers.services).filter(function (s) { return serviceIndex[s]; });
+    var considering = arr(k.services).map(function (sv) { return sv.id; }).filter(function (sid) { var m = progress.menu[sid] || {}; return !m.removed && (fromAssessment.indexOf(sid) >= 0 || m.added === true); });
+    var treatmentIndex = Object.create(null); arr(k.treatments).forEach(function (t) { treatmentIndex[t.id] = t; });
     var menuItems = considering.map(function (sid) {
       var saved = progress.menu[sid] || {}, def = serviceIndex[sid], suggest = '', reason = '';
       var answered = !!(saved.scope && saved.ready && saved.afford);
@@ -403,9 +445,15 @@
         var first = [saved.scope === 'unsure' ? 'checked your scope' : '', saved.ready === 'training' ? 'finished your training' : '', saved.afford === 'tight' ? 'priced what it needs' : ''].filter(Boolean);
         suggest = 'later'; reason = 'Open with it once you have ' + first.join(' and ') + '.';
       }
-      return { id: sid, name: def.name, icon: def.icon || '', needs: def.needs, scope: saved.scope || '', ready: saved.ready || '', afford: saved.afford || '', answered: answered, suggest: suggest, reason: reason, place: saved.place || '' };
+      return { id: sid, name: def.name, icon: def.icon || '', needs: def.needs, scope: saved.scope || '', ready: saved.ready || '', afford: saved.afford || '', answered: answered, suggest: suggest, reason: reason, place: saved.place || '',
+        // Candle 01: what she intends, and separately what is confirmed.
+        intent: saved.intent || (saved.place === 'later' ? 'later' : 'open'), chosen: !!(saved.intent || saved.place), fromAssessment: fromAssessment.indexOf(sid) >= 0,
+        researched: def.researched === true,
+        confirmation: def.researched !== true ? 'unresearched' : saved.scope === 'yes' ? 'reported' : saved.scope === 'no' ? 'outside' : 'needed',
+        treatments: arr(saved.treatments).filter(function (t) { return treatmentIndex[t] && treatmentIndex[t].service === sid; }),
+        system: saved.system || '', systemName: saved.systemName || '' };
     });
-    var menu = { items: menuItems, needsServices: menuItems.length === 0, done: menuItems.length > 0 && menuItems.every(function (m) { return m.place; }), now: menuItems.filter(function (m) { return m.place !== 'later'; }), later: menuItems.filter(function (m) { return m.place === 'later'; }) };
+    var menu = { items: menuItems, needsServices: menuItems.length === 0, done: menuItems.length > 0 && (!!progress.vision.savedOn || menuItems.every(function (m) { return m.place; })), now: menuItems.filter(function (m) { return m.place !== 'later'; }), later: menuItems.filter(function (m) { return m.place === 'later'; }) };
     if (menuItems.length) facts.answers.services = menu.now.map(function (m) { return m.id; });
     var menuFirst = menuItems.length > 0 && !menu.done;
 
@@ -570,16 +618,53 @@
 
     var choiceLabels = Object.create(null);
     areas.forEach(function (a) { a.decisions.forEach(function (x) { if (x.chosen) choiceLabels[x.id] = x.chosen.label; }); });
-    var shop = buildShop(k, answers, menu, progress, choiceLabels), money = buildMoney(shop, progress);
+    var promote = Object.create(null);
+    menuItems.forEach(function (m) { if (m.intent === 'open') m.treatments.forEach(function (t) { if (treatmentIndex[t].need) promote[treatmentIndex[t].need] = true; }); });
+    var shop = buildShop(k, answers, menu, progress, choiceLabels, promote), money = buildMoney(shop, progress);
+    var itemById = Object.create(null); menuItems.forEach(function (m) { itemById[m.id] = m; });
+    var titles = function (list) { return list.map(function (n) { return n.title; }); };
+    var counts = function (n) { return n.state !== 'waits' && n.state !== 'dropped' && n.state !== 'deferred' && n.tier !== 'later'; };
+    var vision = {
+      saved: !!progress.vision.savedOn, savedOn: progress.vision.savedOn || '', revisedOn: progress.vision.revisedOn || '', kit: progress.vision.kit || '', path: progress.vision.path || '',
+      canSave: menuItems.length > 0,
+      services: arr(k.services).map(function (sv) {
+        var m = itemById[sv.id] || null, need = sv.systemNeed ? shop.needs.find(function (n) { return n.id === sv.systemNeed; }) || null : null;
+        return {
+          id: sv.id, name: sv.name, icon: sv.icon || '', needs: sv.needs, researched: sv.researched === true, inVision: !!m,
+          intent: m ? m.intent : '', chosen: m ? m.chosen : false, fromAssessment: fromAssessment.indexOf(sv.id) >= 0,
+          confirmation: m ? m.confirmation : sv.researched === true ? 'needed' : 'unresearched',
+          scope: m ? m.scope : '', ready: m ? m.ready : '', afford: m ? m.afford : '', suggest: m ? m.suggest : '', reason: m ? m.reason : '',
+          treatments: arr(k.treatments).filter(function (t) { return t.service === sv.id; }).map(function (t) { return { id: t.id, name: t.name, note: t.note || '', selected: !!m && m.treatments.indexOf(t.id) >= 0, bringsNeed: t.need && needIndex[t.need] ? needIndex[t.need].title : '' }; }),
+          system: sv.systemNeed ? { need: sv.systemNeed, title: needIndex[sv.systemNeed] ? needIndex[sv.systemNeed].title : '', value: m ? m.system : '', name: m ? m.systemName : '', options: arr(obj(k.catalog).records).filter(function (r) { return arr((needIndex[sv.systemNeed] || {}).cats).indexOf(r.category) >= 0; }).map(function (r) { return { id: r.id, vendor: r.vendor, product: r.product, price: price(r), source: r.source, checkedOn: r.checkedOn }; }), owned: !!need && need.state === 'owned' } : null
+        };
+      }),
+      kits: arr(k.kits).map(function (kit) { return { id: kit.id, name: kit.name, blurb: kit.blurb, note: kit.note, services: Object.assign({}, kit.services), treatments: arr(kit.treatments).slice(), explore: arr(kit.explore).slice(), applied: progress.vision.kit === kit.id, unresearched: arr(k.services).filter(function (sv) { return kit.services[sv.id] && sv.researched !== true; }).map(function (sv) { return sv.name; }) }; }),
+      /* What follows from her vision. Only things the engine has researched are listed here.
+         Nothing in this object is a price estimate, a readiness statement or a clinical claim. */
+      implications: {
+        opening: menu.now.map(function (m) { return m.name; }), considering: menuItems.filter(function (m) { return m.intent === 'considering'; }).map(function (m) { return m.name; }), later: menuItems.filter(function (m) { return m.intent === 'later'; }).map(function (m) { return m.name; }),
+        equipment: titles(shop.needs.filter(function (n) { return counts(n) && n.state !== 'owned' && (n.group === 'room' || n.group === 'devices'); })),
+        skincare: titles(shop.needs.filter(function (n) { return counts(n) && n.state !== 'owned' && n.group === 'skincare'; })),
+        software: titles(shop.needs.filter(function (n) { return counts(n) && n.state !== 'owned' && n.group === 'software'; })),
+        alreadyHave: titles(shop.needs.filter(function (n) { return n.state === 'owned'; })),
+        waiting: titles(shop.needs.filter(function (n) { return n.state === 'waits' && n.tier !== 'later'; })),
+        broughtForward: titles(shop.needs.filter(function (n) { return n.promoted; })),
+        space: arr(k.spaceChecks).map(function (c) { return c[1]; }),
+        requirements: 0, requirementsToConfirm: 0,
+        needsConfirmation: menuItems.filter(function (m) { return m.intent !== 'later' && (m.confirmation === 'needed' || m.confirmation === 'outside'); }).map(function (m) { return m.name; }),
+        unresearched: menuItems.filter(function (m) { return m.confirmation === 'unresearched'; }).map(function (m) { return m.name; }),
+        money: { counted: money.known, monthly: money.monthlyPlan, notYetPriced: money.unpriced.length + money.unchosen.length + money.unchecked.length, complete: money.complete }
+      }
+    };
     var checks = arr(k.spaceChecks).map(function (c) { return { id: c[0], label: c[1] }; });
     var spaces = { checks: checks, items: progress.spaces.map(function (sp) { return { id: sp.id, name: sp.name || '', note: sp.note || '', rent: own(sp, 'rent') ? sp.rent : null, use: sp.use || '', has: Object.assign({}, sp.has), met: checks.filter(function (c) { return sp.has[c.id]; }).length, picked: !!sp.picked }; }) };
     return {
-      shop: shop, money: money, spaces: spaces, stack: buildStack(shop, answers), log: progress.log.slice(), roleWord: ROLE_WORDS[answers.role] || '',
+      shop: shop, money: money, spaces: spaces, stack: buildStack(shop, answers), vision: vision, log: progress.log.slice(), roleWord: ROLE_WORDS[answers.role] || '',
       version: VERSION, knowledgeId: k.id, asOf: asOf, menu: menu, timing: timing, readiness: readiness, startedOn: start, openingDate: opening, openingAssumed: assumed,
       weeksToOpening: opening ? Math.max(0, Math.ceil(daysBetween(asOf, opening) / 7)) : null,
       areas: areas, litCount: areas.filter(function (a) { return a.done; }).length,
       nextAreaId: nextArea ? nextArea.id : '', next: next, blanks: blanks, homeBlanks: homeBlanks, thisWeek: thisWeek, events: events,
-      comply: comply, complySummary: complySummary, board: board, official: official, insurers: insurers, practiceName: progress.blanks.practice_name || ''
+      comply: (vision.implications.requirements = complySummary.total, vision.implications.requirementsToConfirm = complySummary.total - complySummary.onFile, comply), complySummary: complySummary, board: board, official: official, insurers: insurers, practiceName: progress.blanks.practice_name || ''
     };
   }
 
@@ -590,6 +675,7 @@
     Object.keys(p.decisions).forEach(function (k) { delete p.decisions[k].other; });
     Object.keys(p.comply).forEach(function (k) { delete p.comply[k].note; });
     Object.keys(p.buy).forEach(function (k) { delete p.buy[k].name; delete p.buy[k].ref; });
+    Object.keys(p.menu).forEach(function (k) { delete p.menu[k].systemName; });
     Object.keys(p.compare).forEach(function (k) { Object.keys(p.compare[k]).forEach(function (pid) { delete p.compare[k][pid].note; }); });
     p.spaces.forEach(function (sp) { delete sp.name; delete sp.note; });
     Object.keys(p.steps).forEach(function (k) { delete p.steps[k].who; delete p.steps[k].note; if (!Object.keys(p.steps[k]).length) delete p.steps[k]; });
@@ -703,6 +789,75 @@
     if (!arr(knowledge.services).some(function (s) { return s.id === serviceId; }) || !MENU[field] || MENU[field].indexOf(value) < 0) return normalize(raw);
     return withProgress(raw, function (p) { var m = p.menu[serviceId] || {}; m[field] = value; p.menu[serviceId] = m; });
   }
+  /* ---- Candle 01: her opening services ---- */
+  function serviceOf(knowledge, id) { return arr(knowledge.services).find(function (sv) { return sv.id === id; }) || null; }
+  function touched(p, asOf) { if (p.vision.savedOn && isDate(asOf)) p.vision.revisedOn = asOf > p.vision.savedOn ? asOf : p.vision.savedOn; }
+  /* What she intends for one service: open with it, considering it, or later. "remove" takes it
+     off her menu, including one she chose in the assessment. Her assessment answers are not rewritten. */
+  function setIntent(raw, knowledge, serviceId, intent, asOf) {
+    if (!serviceOf(knowledge, serviceId) || (INTENTS.indexOf(intent) < 0 && intent !== 'remove')) return normalize(raw);
+    return withProgress(raw, function (p) {
+      var m = p.menu[serviceId] || {}, from = m.removed ? 'remove' : m.intent || (m.place === 'later' ? 'later' : m.place === 'now' ? 'open' : 'unset');
+      if (intent === 'remove') p.menu[serviceId] = { removed: true };
+      else { delete m.removed; m.added = true; m.intent = intent; m.place = intent === 'open' ? 'now' : 'later'; p.menu[serviceId] = m; }
+      if (from !== intent) note(p, asOf, 'menu', serviceId, from, intent);
+      touched(p, asOf);
+    });
+  }
+  /* The specific treatments she pictures under a service. Vision only: they are not protocols. */
+  function setTreatments(raw, knowledge, serviceId, ids, asOf) {
+    if (!serviceOf(knowledge, serviceId)) return normalize(raw);
+    var allowed = arr(knowledge.treatments).filter(function (t) { return t.service === serviceId; }).map(function (t) { return t.id; });
+    return withProgress(raw, function (p) {
+      var m = p.menu[serviceId] || {}; if (m.removed) return;
+      var keep = arr(ids).filter(function (t, i, all) { return allowed.indexOf(t) >= 0 && all.indexOf(t) === i; });
+      if (keep.length) m.treatments = keep; else delete m.treatments;
+      if (Object.keys(m).length) p.menu[serviceId] = m; else delete p.menu[serviceId];
+      touched(p, asOf);
+    });
+  }
+  /* An optional preference for the system a service uses: one we have checked, her own words,
+     one she already owns, or "help me compare later". It is a preference, never a purchase,
+     except that a system she already owns is recognised so it is not bought again. */
+  function setSystem(raw, knowledge, serviceId, value, name, asOf) {
+    var sv = serviceOf(knowledge, serviceId); if (!sv || !sv.systemNeed) return normalize(raw);
+    var need = arr(knowledge.needs).find(function (n) { return n.id === sv.systemNeed; });
+    var known = arr(obj(knowledge.catalog).records).some(function (r) { return r.id === value && need && arr(need.cats).indexOf(r.category) >= 0; });
+    if (value !== '' && SYSTEMS.indexOf(value) < 0 && !known) return normalize(raw);
+    return withProgress(raw, function (p) {
+      var m = p.menu[serviceId] || {}; if (m.removed) return;
+      var b = p.buy[sv.systemNeed] || null, committed = !!b && (b.status === 'ordered' || b.status === 'received');
+      if (m.system === 'own' && value !== 'own' && b && b.status === 'owned') delete p.buy[sv.systemNeed];
+      if (value === '') { delete m.system; delete m.systemName; }
+      else { m.system = value; var nm = value === 'other' || value === 'own' ? words(name, 60) : ''; if (nm) m.systemName = nm; else delete m.systemName; }
+      if (value === 'own' && !committed) { if (!b || b.status !== 'owned') note(p, asOf, 'buy', sv.systemNeed, b ? b.status : 'open', 'owned'); p.buy[sv.systemNeed] = { status: 'owned' }; }
+      if (Object.keys(m).length) p.menu[serviceId] = m; else delete p.menu[serviceId];
+      touched(p, asOf);
+    });
+  }
+  /* An inspiration kit is an editable preset. It sets intentions for its services and ticks its
+     treatments. It never removes what she already has, and everything it sets can be changed. */
+  function applyKit(raw, knowledge, kitId, asOf) {
+    var kit = arr(knowledge.kits).find(function (x) { return x.id === kitId; }); if (!kit) return normalize(raw);
+    return withProgress(raw, function (p) {
+      Object.keys(obj(kit.services)).forEach(function (sid) {
+        var m = p.menu[sid] || {}, from = m.removed ? 'remove' : m.intent || (m.place === 'later' ? 'later' : m.place === 'now' ? 'open' : 'unset'), intent = kit.services[sid];
+        delete m.removed; m.added = true; m.intent = intent; m.place = intent === 'open' ? 'now' : 'later';
+        var mine = arr(kit.treatments).filter(function (t) { return arr(knowledge.treatments).some(function (x) { return x.id === t && x.service === sid; }); });
+        if (mine.length) m.treatments = arr(m.treatments).concat(mine).filter(function (t, i, all) { return all.indexOf(t) === i; });
+        p.menu[sid] = m; if (from !== intent) note(p, asOf, 'menu', sid, from, intent);
+      });
+      p.vision.kit = kitId; touched(p, asOf);
+    });
+  }
+  /* Saving her starting vision lights the first candle. It records a plan, not readiness. */
+  function saveVision(raw, knowledge, asOf, path) {
+    if (!isDate(asOf)) return normalize(raw);
+    return withProgress(raw, function (p) {
+      if (!p.vision.savedOn) { p.vision.savedOn = asOf; note(p, asOf, 'menu', 'vision', 'draft', 'saved'); } else p.vision.revisedOn = asOf > p.vision.savedOn ? asOf : p.vision.savedOn;
+      if (path === 'know' || path === 'discover') p.vision.path = path;
+    });
+  }
   function requestSetup(raw, knowledge, decisionId) {
     if (!arr(knowledge.decisions).some(function (d) { return d.id === decisionId; })) return normalize(raw);
     return withProgress(raw, function (p) { p.setup[decisionId] = true; });
@@ -746,5 +901,5 @@
       '<text x="400" y="215" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" letter-spacing="7" fill="' + colours[2] + '">AESTHETICS</text></svg>';
   }
 
-  return { VERSION: VERSION, emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setBuy: setBuy, setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
+  return { VERSION: VERSION, emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, saveVision: saveVision, INTENTS: INTENTS, setBuy: setBuy, setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
 });
