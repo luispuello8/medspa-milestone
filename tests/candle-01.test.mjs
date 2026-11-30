@@ -107,7 +107,7 @@ test('a treatment that needs a machine brings that machine forward only when she
 test('a preferred system is a preference, never a purchase; one she owns is recognised', () => {
   let p = G.setIntent(start(), K, 'micro', 'open', TODAY);
   const options = svc(build(p), 'micro').system.options;
-  assert.deepEqual(options.map(o => o.id), ['MMV-026']);
+  assert.deepEqual(options.map(o => o.id), ['MMV-026', 'MMV-078']);
   assert.equal(options[0].price.kind, 'quote', 'SkinPen is priced by quote, and we say so');
   p = G.setSystem(p, K, 'micro', 'MMV-026', '', TODAY);
   let g = build(p);
@@ -188,7 +188,8 @@ test('her vision survives the server, without her own words', () => {
 test('the fixtures in the contract are exactly what the engine produces today', () => {
   const onDisk = JSON.parse(readFileSync(new URL('../docs/contracts/fixtures/candle-01.json', import.meta.url), 'utf8'));
   assert.deepEqual(onDisk, JSON.parse(JSON.stringify(fixtures())), 'run: node scripts/build-candle-01-fixtures.mjs');
-  assert.deepEqual(onDisk.fixtures.map(f => f.id), ['knows', 'undecided', 'from-assessment', 'unresearched', 'revising']);
+  assert.deepEqual(onDisk.fixtures.map(f => f.id), ['knows', 'undecided', 'from-assessment', 'unresearched', 'revising', 'personalised']);
+  assert.deepEqual([onDisk.fixtures[5].expect.pricing.set, onDisk.fixtures[5].expect.pricing.of, onDisk.fixtures[5].expect.implications.exploring.length], [1, 2, 3]);
   const by = id => onDisk.fixtures.find(f => f.id === id).expect;
   assert.deepEqual([by('undecided').canSave, by('undecided').inVision.length], [false, 0]);
   assert.deepEqual([by('from-assessment').saved, by('from-assessment').inVision[0].chosen, by('from-assessment').implications.alreadyHave], [false, false, ['Treatment bed']]);

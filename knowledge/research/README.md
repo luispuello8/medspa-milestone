@@ -1,8 +1,11 @@
-# Vendor research
+# Research
 
-`vendor-ledger.json` holds 63 products and plans from the November 29, 2026 research pass, each with its source page, the recorded price, and the result of an automated check of that page on the same day.
+Two files, described in [docs/contracts/knowledge-library.md](../../docs/contracts/knowledge-library.md):
 
-This folder is research. The app does not read it. A fact reaches a customer only when it is written into `knowledge/guide/guide.json` with its source and date, and passes `npm run guide:check`.
+- `vendor-ledger.json`: 78 things she can buy and the plan can track, each with its source page, the recorded price, and the result of a check of that page. Stable `MMV-` ids.
+- `library.json`: the relational library. Sources, brands, products, what each is for, what fits what, per-visit supplies and public menu prices, linked by id.
+
+The app does not read this folder. `npm run guide:compile` checks both files and writes what the app reads. Only records marked `published` are compiled.
 
 Rules for using it:
 

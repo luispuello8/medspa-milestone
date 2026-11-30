@@ -21,7 +21,7 @@ Everything in [docs/history/](docs/history/) is a record of past work. Do not ta
 | --- | --- |
 | Visual design and interaction | `design/approved/`, approved by the founder with ChatGPT |
 | Business logic, saved state, purchases, money | `public/launch-guide.js` (MMGuide) and its tests |
-| Industry research and prices | `knowledge/` and the vendor ledger, compiled by scripts |
+| Industry research and prices | One library: `knowledge/research/` (the vendor ledger and `library.json`), compiled by scripts. Rules in [docs/contracts/knowledge-library.md](docs/contracts/knowledge-library.md) |
 | Product direction | The founder's newest decision, recorded in the brief |
 | Landing page, assessment, PDF | The approved existing ones. Do not redesign them |
 
@@ -29,8 +29,8 @@ Everything in [docs/history/](docs/history/) is a record of past work. Do not ta
 
 | Owner | Files |
 | --- | --- |
-| ChatGPT | `design/`, `public/companion.css`, `public/images/`, screen markup and motion, `public/companion/candle-NN.js` |
-| Claude | `public/launch-guide.js`, `public/companion-logic.js`, `knowledge/`, `server/`, `scripts/`, `tests/`, `docs/contracts/`, the wrangler files |
+| ChatGPT | Research (brands, products, kits, devices, supplies, menu prices, visual assets) as drafts in `design/research/`. `design/`, `public/companion.css`, `public/images/`, screen markup and motion, `public/companion/candle-NN.js` |
+| Claude | The library's shape, checks and publication: promoting checked drafts into `knowledge/`. `public/launch-guide.js`, `public/companion-logic.js`, `knowledge/`, `server/`, `scripts/`, `tests/`, `docs/contracts/`, the wrangler files |
 | Shared, one owner at a time | `public/companion.js`, `public/companion.html`, `AGENTS.md`, `PRODUCT-BRIEF.md`, `DESIGN-SYSTEM.md`, `docs/companion-v2.md` |
 
 To change a file you do not own, ask the owner in the handoff log or open a pull request for them to review. Say in the handoff log when you take a shared file and when you release it.

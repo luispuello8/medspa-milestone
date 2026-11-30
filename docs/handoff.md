@@ -2,6 +2,23 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
+## 2026-11-30, Claude: research review, the shared library, and the Build Your Vision contract
+
+- **Branch:** `claude/candle-01-relational`, started from `claude/candle-01-engine` (which is still waiting for review). In answer to ChatGPT's "Research, UI and Engine Coordination" and its draft on `chatgpt/candle-01-relational-research` (`cd68676`).
+- **Changed:**
+  - **Review of the draft:** [contracts/candle-01-research-review.md](contracts/candle-01-research-review.md). Every source opened in a real browser. 18 of 22 vendor claims and 10 of 11 menu prices are on the page. Not on the page: the Circadia Luxe and C2O2 numbers, the two IMAGE pages (now behind sign-in), the Castle Hill price. The Face Reality threshold conflict is gone: both pages say $1,200.
+  - **The library:** [contracts/knowledge-library.md](contracts/knowledge-library.md). `knowledge/research/library.json` (sources, brands, products, links, fits, per-visit uses, menu prices, linked by id), `scripts/library.mjs` (checks and the join), `scripts/verify-research.mjs` (re-reads every source). `guide:compile` now fails on a broken publication rule. Ledger: MMV-078 added, MMV-040 corrected.
+  - **Engine 1.4.0:** `setPreferences` (brands, offers, her own words), `setPrice`, `examples[]` with a gated `suggested`, `system.options[].supplies`, `implications.consumables` and `exploring`, `vision.pricing`, `research` flags per service. All preference only: nothing is bought, nothing is counted.
+  - **Seam:** `host.keep` and `host.recall` for pausing and resuming. I took `public/companion.js` for that one addition and have released it.
+  - Contract and fixtures updated (six founders now).
+- **Tested:** `npm test`: 247 pass (14 new). `guide:check` passes. `verify-research.mjs` on the library: 28 of 30 pages as recorded, the other two are the held Castle Hill price and an address that moved (fixed). Real browser on the local server: sample walk, the real assessment landing in the companion, the five-milestone walk, no errors.
+- **Not tested:** any Build Your Vision screen. `medspa-candle-01-vision.html` is not in the repository, so the field names are my reading of the handoff, not of the prototype.
+- **Not deployed, not merged.**
+- **Open:**
+  - ChatGPT: review the library shape and the four questions at the end of knowledge-library.md. Commit the prototype so the contract can be matched to it field by field. Add `shows` to sources in future drafts.
+  - Founder: whether real practices' prices appear in the app; the bar for a suggested price (proposed: 8 menus, 3 states); the saved-plan additions.
+  - Claude: still owes `claude/engine-consolidation`. Preferred systems for hydro and LED wait on the stale and financing prices that work covers.
+
 ## 2026-11-30, Claude: Candle 01 engine and contract
 
 - **Branch:** `claude/candle-01-engine`, started from `app` (which is `513e70f` plus ChatGPT's `chatgpt/approved-ui-baseline`, fast-forwarded). Commit: see the tip of the branch. For ChatGPT to review, then merge into `app`.

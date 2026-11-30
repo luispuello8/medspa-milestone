@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.3.0';
+  var VERSION = '1.4.0';
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var arr = function (v) { return Array.isArray(v) ? v : []; };
   var obj = function (v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; };
@@ -37,8 +37,13 @@
      a service can be in her opening vision while its requirements are still open. */
   var INTENTS = ['open', 'considering', 'later'];
   var SYSTEMS = ['own', 'later', 'other'];
+  var OFFER_KINDS = ['sample', 'bundle', 'kit', 'training', 'program'];
+  /* Public menu prices. A range is only shown from MIN_EXAMPLES menus of the same kind of visit.
+     A starting price is only suggested from SUGGEST_MENUS menus across SUGGEST_STATES states.
+     Below that the evidence is too thin to put a number in front of her. */
+  var MIN_EXAMPLES = 3, SUGGEST_MENUS = 8, SUGGEST_STATES = 3;
 
-  function emptyProgress() { return { v: 1, startedOn: '', openingDate: '', blanks: {}, decisions: {}, steps: {}, comply: {}, opened: {}, setup: {}, menu: {}, buy: {}, capital: null, lit: {}, log: [], compare: {}, spaces: [], vision: {} }; }
+  function emptyProgress() { return { v: 1, startedOn: '', openingDate: '', blanks: {}, decisions: {}, steps: {}, comply: {}, opened: {}, setup: {}, menu: {}, buy: {}, capital: null, lit: {}, log: [], compare: {}, spaces: [], vision: {}, prices: {} }; }
 
   /* Keep only well-formed saved progress. Unknown or malformed entries are dropped, never trusted. */
   function normalize(raw) {
@@ -84,12 +89,24 @@
       if (picked.length) out.treatments = picked;
       if (SYSTEMS.indexOf(m.system) >= 0 || (typeof m.system === 'string' && /^MMV-\d{3}$/.test(m.system))) out.system = m.system;
       var sysName = out.system ? words(m.systemName, 60) : ''; if (sysName) out.systemName = sysName;
+      var liked = arr(m.brands).filter(function (b, i, all) { return safeKey(b) && all.indexOf(b) === i; }).slice(0, 8);
+      if (liked.length) out.brands = liked;
+      var wanted = arr(m.offers).filter(function (b, i, all) { return safeKey(b) && all.indexOf(b) === i; }).slice(0, 12);
+      if (wanted.length) out.offers = wanted;
+      var brandOther = words(m.brandOther, 60); if (brandOther) out.brandOther = brandOther;
       if (Object.keys(out).length) p.menu[k] = out;
     });
     var v = obj(r.vision);
     if (isDate(v.savedOn)) { p.vision.savedOn = v.savedOn; if (isDate(v.revisedOn) && v.revisedOn >= v.savedOn) p.vision.revisedOn = v.revisedOn; }
     if (safeKey(v.kit)) p.vision.kit = v.kit;
     if (v.path === 'know' || v.path === 'discover') p.vision.path = v.path;
+    // What she plans to charge. Her numbers only: nothing here is suggested by us.
+    Object.keys(obj(r.prices)).slice(0, 30).forEach(function (key) {
+      var x = obj(r.prices[key]), a = amount(x.amount), mins = minutes(x.minutes), out = {};
+      if (!safeKey(key) || (a === null && mins === null)) return;
+      if (a !== null) out.amount = a; if (mins !== null) out.minutes = mins; if (isDate(x.setOn)) out.setOn = x.setOn;
+      p.prices[key] = out;
+    });
     Object.keys(obj(r.buy)).slice(0, 60).forEach(function (k) { var b = safeKey(k) ? cleanBuy(r.buy[k]) : null; if (b) p.buy[k] = b; });
     p.capital = amount(r.capital);
     // Options she is weighing for one need, with what each supplier told her.
@@ -258,6 +275,51 @@
       arr(kit.treatments).concat(arr(kit.explore)).forEach(function (tid) { if (!treatmentIds[tid] || listed.indexOf(treatmentIds[tid]) < 0) errors.push(kit.id + ': treatment ' + tid + ' is not in one of its services'); });
       if (/\b(eligible|qualif|certif|approved|licensed to)\b/i.test(kit.name + ' ' + kit.blurb + ' ' + kit.note)) errors.push(kit.id + ': a kit must not read as an eligibility statement');
     });
+    /* Brands to explore, public menu prices and per-visit supplies. Each carries the page it came
+       from and the day we read it. An amount is never accepted without the words that say what it is. */
+    var brandIds = Object.create(null);
+    arr(k.brands).forEach(function (b) {
+      // The same brand may serve several services: one entry for each.
+      if (!b || !safeKey(b.id) || brandIds[b.id + '|' + b.service]) { errors.push('brand: invalid id, or listed twice for one service'); return; }
+      var offerIds = Object.create(null); brandIds[b.id + '|' + b.service] = true; text(b.name, b.id + ' name', 40); text(b.account, b.id + ' account', 200);
+      if (typeof b.source !== 'string') errors.push(b.id + ': a source is required'); url(b.source, b.id + ' source');
+      if (!isDate(b.checkedOn)) errors.push(b.id + ': a checked date is required');
+      if (!serviceIds[b.service]) errors.push(b.id + ': unknown service');
+      if (!needIds[b.need]) errors.push(b.id + ': unknown need');
+      if (b.ledger !== undefined && !catIds[b.ledger]) errors.push(b.id + ': unknown ledger record');
+      arr(b.treatments).forEach(function (t) { if (treatmentIds[t] !== b.service) errors.push(b.id + ': treatment ' + t + ' is not in its service'); });
+      arr(b.offers).forEach(function (o) {
+        if (!o || !safeKey(o.id) || offerIds[o.id]) { errors.push(b.id + ': invalid or duplicate offer id'); return; }
+        offerIds[o.id] = true; text(o.name, o.id + ' name', 60); text(o.note, o.id + ' note', 220); url(o.source, o.id + ' source');
+        if (OFFER_KINDS.indexOf(o.kind) < 0) errors.push(o.id + ': unknown kind');
+        if (o.amount !== undefined && !(typeof o.amount === 'number' && o.amount >= 0)) errors.push(o.id + ': amount must be a number');
+        if (o.amount !== undefined && (typeof o.basis !== 'string' || !o.basis.trim() || ['once', 'month', 'year'].indexOf(o.per) < 0)) errors.push(o.id + ': an amount needs its basis and its period');
+        if (o.ledger !== undefined && !catIds[o.ledger]) errors.push(o.id + ': unknown ledger record');
+        if (o.ledger !== undefined && o.amount !== undefined) errors.push(o.id + ': its price lives in the ledger record');
+        arr(o.treatments).forEach(function (t) { if (treatmentIds[t] !== b.service) errors.push(o.id + ': treatment ' + t + ' is not in its service'); });
+      });
+    });
+    var priceIds = Object.create(null);
+    arr(k.menuPrices).forEach(function (e) {
+      if (!e || !safeKey(e.id) || priceIds[e.id]) { errors.push('menuPrices: invalid or duplicate id'); return; }
+      priceIds[e.id] = true; text(e.label, e.id + ' label', 60); text(e.basis, e.id + ' basis', 60); text(e.city, e.id + ' city', 40); text(e.state, e.id + ' state', 2);
+      if (!serviceIds[e.service]) errors.push(e.id + ': unknown service');
+      if (e.treatment !== undefined && treatmentIds[e.treatment] !== e.service) errors.push(e.id + ': treatment is not in its service');
+      if (!(typeof e.amount === 'number' && e.amount > 0)) errors.push(e.id + ': amount must be a positive number');
+      if (e.minutes !== undefined && minutes(e.minutes) === null) errors.push(e.id + ': minutes out of range');
+      if (typeof e.source !== 'string') errors.push(e.id + ': a source is required'); url(e.source, e.id + ' source');
+      if (!isDate(e.checkedOn)) errors.push(e.id + ': a checked date is required');
+    });
+    Object.keys(obj(k.systemSupplies)).forEach(function (pid) {
+      if (!catIds[pid]) errors.push('systemSupplies: unknown ledger record ' + pid);
+      arr(k.systemSupplies[pid]).forEach(function (x) { if (!x || !safeKey(x.id)) { errors.push('systemSupplies: invalid id'); return; } text(x.name, x.id + ' name', 60); url(x.source, x.id + ' source'); if (x.amount !== undefined && (typeof x.basis !== 'string' || !x.basis.trim())) errors.push(x.id + ': an amount needs its basis'); });
+    });
+    arr(k.consumables).forEach(function (c) {
+      if (!c || !safeKey(c.id)) { errors.push('consumables: invalid id'); return; }
+      text(c.name, c.id + ' name', 80); text(c.note, c.id + ' note', 200); url(c.source, c.id + ' source');
+      if (!needIds[c.need]) errors.push(c.id + ': unknown need');
+      if (/\$\s?\d/.test(c.name + ' ' + c.note)) errors.push(c.id + ': no cost per treatment is stated without verified usage');
+    });
     arr(k.spaceChecks).forEach(function (c) { if (!Array.isArray(c) || !safeKey(c[0])) errors.push('spaceChecks: invalid entry'); else text(c[1], 'space check ' + c[0], 60); });
     arr(k.decisions).forEach(function (d) {
       if (d && d.need !== undefined && !needIds[d.need]) errors.push((d.id || 'decision') + ': unknown need');
@@ -289,6 +351,7 @@
   var TIERS = { essential: 'Essential', recommended: 'Recommended', optional: 'Optional', later: 'Can wait' };
   var ROLE_WORDS = { np: 'nurse practitioner', rn: 'registered nurse', md: 'physician', pa: 'physician assistant', esthetician: 'licensed esthetician' };
   function amount(v) { var n = typeof v === 'string' && v.trim() !== '' ? Number(v) : v; return typeof n === 'number' && isFinite(n) && n >= 0 && n <= 10000000 ? Math.round(n * 100) / 100 : null; }
+  function minutes(v) { var n = typeof v === 'string' && v.trim() !== '' ? Number(v) : v; return typeof n === 'number' && isFinite(n) && n >= 5 && n <= 600 ? Math.round(n) : null; }
   function words(v, max) { return typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : ''; }
   function cleanBuy(raw) {
     var b = obj(raw); if (BUY.indexOf(b.status) < 0) return null;
@@ -451,7 +514,9 @@
         researched: def.researched === true,
         confirmation: def.researched !== true ? 'unresearched' : saved.scope === 'yes' ? 'reported' : saved.scope === 'no' ? 'outside' : 'needed',
         treatments: arr(saved.treatments).filter(function (t) { return treatmentIndex[t] && treatmentIndex[t].service === sid; }),
-        system: saved.system || '', systemName: saved.systemName || '' };
+        system: saved.system || '', systemName: saved.systemName || '',
+        brands: arr(saved.brands).filter(function (b) { return arr(k.brands).some(function (x) { return x.id === b && x.service === sid; }); }), brandOther: saved.brandOther || '',
+        offers: arr(saved.offers).filter(function (o) { return arr(k.brands).some(function (x) { return x.service === sid && arr(x.offers).some(function (y) { return y.id === o; }); }); }) };
     });
     var menu = { items: menuItems, needsServices: menuItems.length === 0, done: menuItems.length > 0 && (!!progress.vision.savedOn || menuItems.every(function (m) { return m.place; })), now: menuItems.filter(function (m) { return m.place !== 'later'; }), later: menuItems.filter(function (m) { return m.place === 'later'; }) };
     if (menuItems.length) facts.answers.services = menu.now.map(function (m) { return m.id; });
@@ -624,6 +689,48 @@
     var itemById = Object.create(null); menuItems.forEach(function (m) { itemById[m.id] = m; });
     var titles = function (list) { return list.map(function (n) { return n.title; }); };
     var counts = function (n) { return n.state !== 'waits' && n.state !== 'dropped' && n.state !== 'deferred' && n.tier !== 'later'; };
+    /* Brands she may explore for a service. A preference only: nothing here is a purchase, and
+       no offer amount is ever counted in her money. */
+    var brandsFor = function (sv, m) {
+      var ticked = m ? m.treatments : [];
+      return arr(k.brands).filter(function (b) { return b.service === sv.id; }).map(function (b) {
+        var rec = b.ledger ? catIndex[b.ledger] || null : null, forT = arr(b.treatments).filter(function (t) { return treatmentIndex[t]; });
+        return { id: b.id, name: b.name, kind: b.kind || '', mark: (rec && rec.mark) || '', account: b.account, need: b.need, needTitle: needIndex[b.need] ? needIndex[b.need].title : '', ledgerId: b.ledger || '',
+          forTreatments: forT.map(function (t) { return treatmentIndex[t].name; }), fits: forT.some(function (t) { return ticked.indexOf(t) >= 0; }),
+          selected: !!m && m.brands.indexOf(b.id) >= 0,
+          offers: arr(b.offers).map(function (o) {
+            /* An offer that is also a ledger record takes its number from there, so one price is kept once. */
+            var led = o.ledger ? catIndex[o.ledger] || null : null, has = typeof o.amount === 'number', fromLedger = !has && led && typeof led.upfront === 'number';
+            return { id: o.id, name: o.name, kind: o.kind, priceKind: has || fromLedger ? o.priceKind && o.priceKind !== 'unknown' ? o.priceKind : 'regular' : o.priceKind || 'unknown',
+              amount: has ? o.amount : fromLedger ? led.upfront : null, per: has ? o.per : fromLedger ? 'once' : '', basis: has ? o.basis : fromLedger ? led.basis || '' : '',
+              note: o.note || '', forTreatments: arr(o.treatments).filter(function (t) { return treatmentIndex[t]; }).map(function (t) { return treatmentIndex[t].name; }),
+              selected: !!m && m.offers.indexOf(o.id) >= 0, ledgerId: o.ledger || '', source: o.source || b.source };
+          }),
+          source: b.source, checkedOn: b.checkedOn };
+      });
+    };
+    var priceOf = function (key) { var x = progress.prices[key]; return x ? { amount: own(x, 'amount') ? x.amount : null, minutes: own(x, 'minutes') ? x.minutes : null, setOn: x.setOn || '' } : null; };
+    /* Prices real practices publish, grouped by the kind of visit. Examples, not a benchmark:
+       a range needs at least MIN_EXAMPLES menus of the same kind, and nothing is ever pre-filled. */
+    var examplesFor = function (serviceId, treatmentId) {
+      var groups = [], byBasis = Object.create(null);
+      arr(k.menuPrices).filter(function (e) { return e.service === serviceId && (e.treatment || '') === (treatmentId || ''); }).forEach(function (e) {
+        var g = byBasis[e.basis]; if (!g) { g = byBasis[e.basis] = { basis: e.basis, count: 0, states: 0, low: null, high: null, suggested: null, evidence: 'thin', items: [] }; groups.push(g); }
+        g.items.push({ label: e.label, where: e.city + ', ' + e.state, state: e.state, minutes: e.minutes || null, amount: e.amount, source: e.source, checkedOn: e.checkedOn }); g.count += 1;
+      });
+      groups.forEach(function (g) {
+        g.items.sort(function (x, y) { return x.amount - y.amount; });
+        g.states = g.items.map(function (x) { return x.state; }).filter(function (s, i, all) { return all.indexOf(s) === i; }).length;
+        if (g.count >= MIN_EXAMPLES) { g.low = g.items[0].amount; g.high = g.items[g.items.length - 1].amount; g.evidence = 'few'; }
+        /* The middle of what was published, to the nearest $5. Hers to change or ignore. */
+        if (g.count >= SUGGEST_MENUS && g.states >= SUGGEST_STATES) { var mid = g.count % 2 ? g.items[(g.count - 1) / 2].amount : (g.items[g.count / 2 - 1].amount + g.items[g.count / 2].amount) / 2; g.suggested = Math.round(mid / 5) * 5; g.evidence = 'enough'; }
+      });
+      return groups.sort(function (x, y) { return y.count - x.count; });
+    };
+    var priced = [];
+    menuItems.filter(function (m) { return m.intent === 'open'; }).forEach(function (m) {
+      (m.treatments.length ? m.treatments : [m.id]).forEach(function (key) { var x = priceOf(key); priced.push({ key: key, service: m.id, name: treatmentIndex[key] ? treatmentIndex[key].name : m.name, amount: x ? x.amount : null, minutes: x ? x.minutes : null }); });
+    });
     var vision = {
       saved: !!progress.vision.savedOn, savedOn: progress.vision.savedOn || '', revisedOn: progress.vision.revisedOn || '', kit: progress.vision.kit || '', path: progress.vision.path || '',
       canSave: menuItems.length > 0,
@@ -634,10 +741,18 @@
           intent: m ? m.intent : '', chosen: m ? m.chosen : false, fromAssessment: fromAssessment.indexOf(sv.id) >= 0,
           confirmation: m ? m.confirmation : sv.researched === true ? 'needed' : 'unresearched',
           scope: m ? m.scope : '', ready: m ? m.ready : '', afford: m ? m.afford : '', suggest: m ? m.suggest : '', reason: m ? m.reason : '',
-          treatments: arr(k.treatments).filter(function (t) { return t.service === sv.id; }).map(function (t) { return { id: t.id, name: t.name, note: t.note || '', selected: !!m && m.treatments.indexOf(t.id) >= 0, bringsNeed: t.need && needIndex[t.need] ? needIndex[t.need].title : '' }; }),
-          system: sv.systemNeed ? { need: sv.systemNeed, title: needIndex[sv.systemNeed] ? needIndex[sv.systemNeed].title : '', value: m ? m.system : '', name: m ? m.systemName : '', options: arr(obj(k.catalog).records).filter(function (r) { return arr((needIndex[sv.systemNeed] || {}).cats).indexOf(r.category) >= 0; }).map(function (r) { return { id: r.id, vendor: r.vendor, product: r.product, price: price(r), source: r.source, checkedOn: r.checkedOn }; }), owned: !!need && need.state === 'owned' } : null
+          treatments: arr(k.treatments).filter(function (t) { return t.service === sv.id; }).map(function (t) { return { id: t.id, name: t.name, note: t.note || '', selected: !!m && m.treatments.indexOf(t.id) >= 0, bringsNeed: t.need && needIndex[t.need] ? needIndex[t.need].title : '', price: priceOf(t.id), examples: examplesFor(sv.id, t.id) }; }),
+          brands: brandsFor(sv, m), brandOther: m ? m.brandOther : '', price: priceOf(sv.id), examples: examplesFor(sv.id, ''),
+          /* What we have and have not researched for this service, said outright so a screen never has to guess. */
+          research: { plan: sv.researched === true, brands: arr(k.brands).some(function (b) { return b.service === sv.id; }), system: !!sv.systemNeed,
+            prices: arr(k.menuPrices).some(function (e) { return e.service === sv.id; }), treatments: arr(k.treatments).some(function (t) { return t.service === sv.id; }) },
+          system: sv.systemNeed ? { need: sv.systemNeed, title: needIndex[sv.systemNeed] ? needIndex[sv.systemNeed].title : '', value: m ? m.system : '', name: m ? m.systemName : '', options: arr(obj(k.catalog).records).filter(function (r) { return arr((needIndex[sv.systemNeed] || {}).cats).indexOf(r.category) >= 0; }).map(function (r) { return { id: r.id, vendor: r.vendor, product: r.product, price: price(r), source: r.source, checkedOn: r.checkedOn, verifyFirst: r.verifyFirst || '',
+            /* What this exact model uses at every visit, where the maker's page says so. Empty means not recorded, never "nothing". */
+            supplies: arr(obj(k.systemSupplies)[r.id]).map(function (x) { return { id: x.id, name: x.name, note: x.note || '', package: x.package || '', perVisit: x.perVisit === true, priceKind: x.priceKind || 'unknown', amount: typeof x.amount === 'number' ? x.amount : null, source: x.source, checkedOn: x.checkedOn }; }) }; }), owned: !!need && need.state === 'owned' } : null
         };
       }),
+      /* What she plans to charge for what she opens with. `set` of `of` have a number. */
+      pricing: { items: priced, set: priced.filter(function (x) { return x.amount !== null; }).length, of: priced.length },
       kits: arr(k.kits).map(function (kit) { return { id: kit.id, name: kit.name, blurb: kit.blurb, note: kit.note, services: Object.assign({}, kit.services), treatments: arr(kit.treatments).slice(), explore: arr(kit.explore).slice(), applied: progress.vision.kit === kit.id, unresearched: arr(k.services).filter(function (sv) { return kit.services[sv.id] && sv.researched !== true; }).map(function (sv) { return sv.name; }) }; }),
       /* What follows from her vision. Only things the engine has researched are listed here.
          Nothing in this object is a price estimate, a readiness statement or a clinical claim. */
@@ -653,6 +768,9 @@
         requirements: 0, requirementsToConfirm: 0,
         needsConfirmation: menuItems.filter(function (m) { return m.intent !== 'later' && (m.confirmation === 'needed' || m.confirmation === 'outside'); }).map(function (m) { return m.name; }),
         unresearched: menuItems.filter(function (m) { return m.confirmation === 'unresearched'; }).map(function (m) { return m.name; }),
+        exploring: menuItems.reduce(function (list, m) { return list.concat(m.brands.map(function (b) { return arr(k.brands).find(function (x) { return x.id === b; }).name; }), m.brandOther ? [m.brandOther] : []); }, []),
+        /* What she will use up at every visit. Names only: no cost per treatment is worked out. */
+        consumables: arr(k.consumables).filter(function (c) { var n = shop.needs.find(function (x) { return x.id === c.need; }); return !!n && counts(n); }).map(function (c) { return { id: c.id, name: c.name, note: c.note, forItem: needIndex[c.need] ? needIndex[c.need].title : '', source: c.source || '' }; }),
         money: { counted: money.known, monthly: money.monthlyPlan, notYetPriced: money.unpriced.length + money.unchosen.length + money.unchecked.length, complete: money.complete }
       }
     };
@@ -675,7 +793,7 @@
     Object.keys(p.decisions).forEach(function (k) { delete p.decisions[k].other; });
     Object.keys(p.comply).forEach(function (k) { delete p.comply[k].note; });
     Object.keys(p.buy).forEach(function (k) { delete p.buy[k].name; delete p.buy[k].ref; });
-    Object.keys(p.menu).forEach(function (k) { delete p.menu[k].systemName; });
+    Object.keys(p.menu).forEach(function (k) { delete p.menu[k].systemName; delete p.menu[k].brandOther; });
     Object.keys(p.compare).forEach(function (k) { Object.keys(p.compare[k]).forEach(function (pid) { delete p.compare[k][pid].note; }); });
     p.spaces.forEach(function (sp) { delete sp.name; delete sp.note; });
     Object.keys(p.steps).forEach(function (k) { delete p.steps[k].who; delete p.steps[k].note; if (!Object.keys(p.steps[k]).length) delete p.steps[k]; });
@@ -835,6 +953,36 @@
       touched(p, asOf);
     });
   }
+  /* What she is drawn to for a service: brands, named offers from those brands, and one brand or
+     product in her own words. `patch` is { brands, offers, other }; a field left out is kept as it is.
+     A preference, never a purchase: it adds nothing to her list or her money. */
+  function setPreferences(raw, knowledge, serviceId, patch, asOf) {
+    if (!serviceOf(knowledge, serviceId)) return normalize(raw);
+    var mine = arr(knowledge.brands).filter(function (b) { return b.service === serviceId; }), allowed = mine.map(function (b) { return b.id; }), src = obj(patch);
+    var offered = mine.reduce(function (list, b) { return list.concat(arr(b.offers).map(function (o) { return o.id; })); }, []);
+    var pick = function (ids, from, max) { return arr(ids).filter(function (b, i, all) { return from.indexOf(b) >= 0 && all.indexOf(b) === i; }).slice(0, max); };
+    return withProgress(raw, function (p) {
+      var m = p.menu[serviceId] || {}; if (m.removed) return;
+      if (own(src, 'brands')) { var keep = pick(src.brands, allowed, 8); if (keep.length) m.brands = keep; else delete m.brands; }
+      if (own(src, 'offers')) { var want = pick(src.offers, offered, 12); if (want.length) m.offers = want; else delete m.offers; }
+      if (own(src, 'other')) { var nm = words(src.other, 60); if (nm) m.brandOther = nm; else delete m.brandOther; }
+      if (Object.keys(m).length) p.menu[serviceId] = m; else delete p.menu[serviceId];
+      touched(p, asOf);
+    });
+  }
+  /* What she plans to charge for a service or a treatment, and how long the visit is. Her numbers
+     only. `patch` is { amount, minutes }; a cleared field is removed; null clears the price. */
+  function setPrice(raw, knowledge, key, patch, asOf) {
+    if (!serviceOf(knowledge, key) && !arr(knowledge.treatments).some(function (t) { return t.id === key; })) return normalize(raw);
+    return withProgress(raw, function (p) {
+      var x = p.prices[key] || {}, src = obj(patch);
+      if (patch === null) x = {};
+      if (own(src, 'amount')) { var a = amount(src.amount); if (a === null) delete x.amount; else x.amount = a; }
+      if (own(src, 'minutes')) { var mins = minutes(src.minutes); if (mins === null) delete x.minutes; else x.minutes = mins; }
+      if (own(x, 'amount') || own(x, 'minutes')) { if (isDate(asOf)) x.setOn = asOf; p.prices[key] = x; } else delete p.prices[key];
+      touched(p, asOf);
+    });
+  }
   /* An inspiration kit is an editable preset. It sets intentions for its services and ticks its
      treatments. It never removes what she already has, and everything it sets can be changed. */
   function applyKit(raw, knowledge, kitId, asOf) {
@@ -901,5 +1049,5 @@
       '<text x="400" y="215" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" letter-spacing="7" fill="' + colours[2] + '">AESTHETICS</text></svg>';
   }
 
-  return { VERSION: VERSION, emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, saveVision: saveVision, INTENTS: INTENTS, setBuy: setBuy, setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
+  return { VERSION: VERSION, emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, saveVision: saveVision, setPreferences: setPreferences, setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
 });

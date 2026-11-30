@@ -124,7 +124,7 @@
     return sample();
   }
   var state = load();
-  var ui = (function () { try { var u = JSON.parse(localStorage.getItem(UI_KEY)); if (u && typeof u === 'object') return { resume: u.resume && typeof u.resume === 'object' ? u.resume : {}, swiped: !!u.swiped, sky: u.sky === 'day' || u.sky === 'dusk' ? u.sky : '' }; } catch (e) { /* first visit */ } return { resume: {}, swiped: false, sky: '' }; })();
+  var ui = (function () { try { var u = JSON.parse(localStorage.getItem(UI_KEY)); if (u && typeof u === 'object') return { resume: u.resume && typeof u.resume === 'object' ? u.resume : {}, kept: u.kept && typeof u.kept === 'object' ? u.kept : {}, swiped: !!u.swiped, sky: u.sky === 'day' || u.sky === 'dusk' ? u.sky : '' }; } catch (e) { /* first visit */ } return { resume: {}, kept: {}, swiped: false, sky: '' }; })();
   function saveUi() { try { localStorage.setItem(UI_KEY, JSON.stringify(ui)); } catch (e) { /* not essential */ } }
   var savedTimer = 0;
   /* Her plan is one saved object shared with the rest of the app. Read the latest copy,
@@ -1380,7 +1380,7 @@
       '<div class="c-about-actions">' + (real ? '<a class="c-btn is-quiet" href="/companion?sample=1">See the example, Emma</a>' : '<button type="button" class="c-btn is-quiet" data-reset>Start Emma over</button><a class="c-btn is-quiet" href="/assessment">Take the assessment</a>') + '</div></div>');
     layer.addEventListener('click', function (e) {
       if (!e.target.closest('[data-reset]')) return;
-      state = sample(); ui.resume = {}; saveUi(); session = { decisions: [], steps: [], records: [] }; lastLit = null; arrived = false; save(); tab = 'today'; close();
+      state = sample(); ui.resume = {}; ui.kept = {}; saveUi(); session = { decisions: [], steps: [], records: [] }; lastLit = null; arrived = false; save(); tab = 'today'; close();
     });
   }
 
@@ -1417,6 +1417,15 @@
     /* change(fn): fn receives her current progress and returns the new progress from an engine call. */
     change: function (fn, quiet) { var next = fn(state.guide); if (next && typeof next === 'object') { state.guide = next; save(!!quiet); } return guide(); },
     remember: function (text) { session.decisions.push(String(text).slice(0, 80)); },
+    /* A small memory for a flow on this device: where she paused, what she has already been shown.
+       It is not part of her plan and is never sent anywhere. keep(key) with no value forgets it. */
+    keep: function (key, value) {
+      if (typeof key !== 'string' || !/^[a-z][a-z0-9:_-]{0,40}$/.test(key)) return;
+      if (value === undefined || value === null || value === '') delete ui.kept[key];
+      else if (Object.keys(ui.kept).length < 40 || key in ui.kept) ui.kept[key] = typeof value === 'number' || typeof value === 'boolean' ? value : String(value).slice(0, 120);
+      saveUi();
+    },
+    recall: function (key) { return Object.prototype.hasOwnProperty.call(ui.kept, key) ? ui.kept[key] : ''; },
     openFlow: function (label, tag) { return openLayer('flow', label, flowShell(tag || '', 0, 0)); },
     openSheet: function (label, html, tall) { return openLayer('sheet', label, '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body">' + (html || '') + '</div>', tall ? 'is-tall' : ''); },
     swap: swap, setSegs: setSegs, close: close, closeThen: closeThen, toast: toast, buzz: buzz, after: after, refresh: refresh,

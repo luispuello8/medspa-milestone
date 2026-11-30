@@ -1,0 +1,755 @@
+{
+  "schemaVersion": "library-1",
+  "id": "2026-11-30.library.1",
+  "note": "The shared research library. Records point at each other by id. Rules and how to add to it: docs/contracts/knowledge-library.md. First filled from design/research/candle-01-relational-draft.json (chatgpt/candle-01-relational-research, cd68676); what was and was not promoted is in docs/contracts/candle-01-research-review.md.",
+  "sources": [
+    {
+      "id": "src:circadia-account",
+      "url": "https://circadia.com/pages/california-skin-care",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Create your professional account to unlock access to wholesale pricing, our full product catalog"
+      ]
+    },
+    {
+      "id": "src:circadia-sample",
+      "url": "https://circadia.com/products/sample-pack",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Retail and Pro Treatment Sample Kit"
+      ]
+    },
+    {
+      "id": "src:circadia-dream",
+      "url": "https://circadia.com/collections/physical-products/products/dream-signature-facial-complete-bundle",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Dream Signature Facial Complete Bundle"
+      ]
+    },
+    {
+      "id": "src:circadia-luxe",
+      "url": "https://circadia.com/collections/physical-products/products/luxe-lift-signature-facial-complete-bundle",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Luxe Lift Signature Facial Complete Bundle"
+      ]
+    },
+    {
+      "id": "src:circadia-c2o2",
+      "url": "https://circadia.com/collections/physical-products/products/c2o2-signature-facial-complete-bundle",
+      "readOn": "2026-11-30",
+      "shows": [
+        "C2O2 Signature Facial Complete Bundle"
+      ]
+    },
+    {
+      "id": "src:circadia-glass",
+      "url": "https://circadia.com/collections/new-products/products/glass-skin-professional-protocol",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Glass Skin Professional Protocol",
+        "should add the 30% Lactic Acid Peel separately"
+      ]
+    },
+    {
+      "id": "src:circadia-plus",
+      "url": "https://circadia.com/collections/best-sellers/products/business-accelerator-program",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Monthly: $49/month",
+        "Annual: $499/year"
+      ]
+    },
+    {
+      "id": "src:fr-offer",
+      "url": "https://facerealityskincare.com/pages/800-offer-faq",
+      "readOn": "2026-11-30",
+      "shows": [
+        "$800 discount on your opening product order of $1,200 or more"
+      ]
+    },
+    {
+      "id": "src:fr-training",
+      "url": "https://facerealityskincare.com/pages/certification-training",
+      "readOn": "2026-11-30",
+      "shows": [
+        "$800 discount code valid on one product order of $1,200 or more",
+        "Valid for 30 days after completion of certification"
+      ]
+    },
+    {
+      "id": "src:skin-script",
+      "url": "https://skinscript.com/faqs/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Skin Script"
+      ]
+    },
+    {
+      "id": "src:glymed",
+      "url": "https://glymedplus.com/products",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Mega Cream Cleanser",
+        "Retail (6.75 fl oz | 200 ml)",
+        "$43.00"
+      ]
+    },
+    {
+      "id": "src:image-account",
+      "url": "https://imageskincare.com/pages/the-image-skincare-advantage",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Opening order packages + dedicated business manager support (minimum required on first order)"
+      ]
+    },
+    {
+      "id": "src:skinpen-us",
+      "url": "https://info.skinpen.com/dna",
+      "readOn": "2026-11-30",
+      "shows": [
+        "BECOME A PROVIDER"
+      ]
+    },
+    {
+      "id": "src:skinpen-elite",
+      "url": "https://skinpeninternational.com/for-providers/skinpen-precision-elite/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "SkinPen® Precision Elite"
+      ]
+    },
+    {
+      "id": "src:skinpen-elite-kit",
+      "url": "https://skinpeninternational.com/for-providers/single-use-precision-kit/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Elite Cartridge Unit (ECU)",
+        "Skinfuse® Lift HG glide gel, 0.51oz (15 mL)",
+        "Skinfuse® Rescue Calming Complex, 0.34oz (10 mL)",
+        "Custom fit disposable Bio-Sheath"
+      ]
+    },
+    {
+      "id": "src:skinpen-elite-fda",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?id=K241400",
+      "readOn": "2026-11-30",
+      "shows": [
+        "510(k) Number K241400",
+        "Device Name SkinPen Precision Elite System",
+        "Applicant Crown Aesthetics"
+      ]
+    },
+    {
+      "id": "src:skinpen-distributors",
+      "url": "https://skinpeninternational.com/for-providers/find-distributor/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "USA (HQ) Crown Aesthetics"
+      ]
+    },
+    {
+      "id": "src:celluma-pro",
+      "url": "https://www.celluma.com/products/celluma-pro",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Celluma PRO",
+        "Was $1,795"
+      ]
+    },
+    {
+      "id": "src:celluma-professionals",
+      "url": "https://www.celluma.com/pages/for-professionals",
+      "readOn": "2026-11-30",
+      "shows": [
+        "on top of professional pricing",
+        "Register To Unlock Your Deal"
+      ]
+    }
+  ],
+  "brands": [
+    {
+      "id": "brand:circadia",
+      "name": "Circadia",
+      "kind": "skincare",
+      "ledger": [
+        "MMV-036"
+      ],
+      "account": "A professional account opens wholesale pricing and the full catalog.",
+      "sources": [
+        "src:circadia-account"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "brand:face-reality",
+      "name": "Face Reality",
+      "kind": "skincare",
+      "ledger": [
+        "MMV-040"
+      ],
+      "account": "You finish their Acne Expert training before you can order products.",
+      "sources": [
+        "src:fr-training",
+        "src:fr-offer"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "brand:skin-script",
+      "name": "Skin Script",
+      "kind": "skincare",
+      "ledger": [
+        "MMV-035"
+      ],
+      "account": "Ordering needs a professional account. Ask about any minimum order.",
+      "sources": [
+        "src:skin-script"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "brand:glymed",
+      "name": "GlyMed Plus",
+      "kind": "skincare",
+      "ledger": [
+        "MMV-037"
+      ],
+      "account": "Prices for professionals show after you sign in. The prices on their public site are retail.",
+      "sources": [
+        "src:glymed"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "brand:image",
+      "name": "IMAGE Skincare",
+      "kind": "skincare",
+      "ledger": [],
+      "account": "A business account has a minimum on the first order. Their page does not say how much.",
+      "sources": [
+        "src:image-account"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "brand:celluma",
+      "name": "Celluma",
+      "kind": "device",
+      "ledger": [
+        "MMV-020"
+      ],
+      "account": "Their site lists a cash price, and separate pricing for professionals who register.",
+      "sources": [
+        "src:celluma-professionals",
+        "src:celluma-pro"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "brand:crown",
+      "name": "Crown Aesthetics",
+      "kind": "device",
+      "ledger": [
+        "MMV-026",
+        "MMV-078"
+      ],
+      "account": "You ask the maker for a provider account and a quote.",
+      "sources": [
+        "src:skinpen-us",
+        "src:skinpen-distributors"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "brand:mixi",
+      "name": "Mixi",
+      "kind": "skincare",
+      "ledger": [
+        "MMV-038"
+      ],
+      "sources": [],
+      "status": "draft"
+    },
+    {
+      "id": "brand:skinbetter",
+      "name": "Skinbetter Science",
+      "kind": "skincare",
+      "ledger": [
+        "MMV-039"
+      ],
+      "sources": [],
+      "status": "draft"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod:circadia-sample",
+      "brand": "brand:circadia",
+      "name": "Retail and Pro Treatment Sample Kit",
+      "kind": "sample",
+      "note": "A way to try the line before you order. It is not opening stock. Their page shows no price without an account.",
+      "prices": [
+        {
+          "kind": "account",
+          "source": "src:circadia-sample"
+        }
+      ],
+      "sources": [
+        "src:circadia-sample"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "prod:circadia-dream",
+      "brand": "brand:circadia",
+      "name": "Dream Signature Facial bundle",
+      "kind": "bundle",
+      "note": "One of their named facials, with the products for it. Their page shows no price without an account.",
+      "prices": [
+        {
+          "kind": "account",
+          "source": "src:circadia-dream"
+        }
+      ],
+      "sources": [
+        "src:circadia-dream"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "prod:circadia-luxe",
+      "brand": "brand:circadia",
+      "name": "Luxe Lift Signature Facial bundle",
+      "kind": "bundle",
+      "note": "One of their named facials, with the products for it. Their page shows no price without an account.",
+      "prices": [
+        {
+          "kind": "account",
+          "source": "src:circadia-luxe"
+        }
+      ],
+      "sources": [
+        "src:circadia-luxe"
+      ],
+      "status": "published",
+      "withheld": "The draft gave $336, 28 treatments and $12 each. None of the three was on the page on 2026-11-30."
+    },
+    {
+      "id": "prod:circadia-c2o2",
+      "brand": "brand:circadia",
+      "name": "C2O2 Signature Facial bundle",
+      "kind": "bundle",
+      "note": "One of their named facials, with the products for it. Their page shows no price without an account.",
+      "prices": [
+        {
+          "kind": "account",
+          "source": "src:circadia-c2o2"
+        }
+      ],
+      "sources": [
+        "src:circadia-c2o2"
+      ],
+      "status": "published",
+      "withheld": "The draft gave $725, 24 treatments and $18.82 each. None of the three was on the page on 2026-11-30."
+    },
+    {
+      "id": "prod:circadia-glass",
+      "brand": "brand:circadia",
+      "name": "Glass Skin Professional Protocol",
+      "kind": "bundle",
+      "note": "Their page says the peel for the advanced version is sold separately. Their page shows no price without an account.",
+      "prices": [
+        {
+          "kind": "account",
+          "source": "src:circadia-glass"
+        }
+      ],
+      "sources": [
+        "src:circadia-glass"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "prod:circadia-plus",
+      "brand": "brand:circadia",
+      "name": "Circadia Plus Business Accelerator",
+      "kind": "program",
+      "note": "An optional education and business program. Their page also lists a yearly plan at $499.",
+      "prices": [
+        {
+          "kind": "regular",
+          "amount": 49,
+          "per": "month",
+          "basis": "Monthly plan on their page",
+          "source": "src:circadia-plus"
+        },
+        {
+          "kind": "regular",
+          "amount": 499,
+          "per": "year",
+          "basis": "Yearly plan on their page",
+          "source": "src:circadia-plus"
+        }
+      ],
+      "sources": [
+        "src:circadia-plus"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "prod:fr-training",
+      "brand": "brand:face-reality",
+      "name": "Acne Expert training",
+      "kind": "training",
+      "ledger": "MMV-040",
+      "note": "Their page offers $800 off one first product order of $1,200 or more, within 30 days of finishing. Offers change, so confirm it before you count on it.",
+      "sources": [
+        "src:fr-training",
+        "src:fr-offer"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "prod:skinpen-precision",
+      "brand": "brand:crown",
+      "name": "SkinPen Precision",
+      "kind": "device",
+      "ledger": "MMV-026",
+      "sources": [
+        "src:skinpen-us"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "prod:skinpen-elite",
+      "brand": "brand:crown",
+      "name": "SkinPen Precision Elite",
+      "kind": "device",
+      "ledger": "MMV-078",
+      "sources": [
+        "src:skinpen-elite-fda",
+        "src:skinpen-elite"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "prod:skinpen-elite-kit",
+      "brand": "brand:crown",
+      "name": "Precision Elite single-use treatment kit",
+      "kind": "consumable",
+      "package": "One kit for one visit: cartridge, glide gel, calming complex and a disposable sheath",
+      "note": "Made for the Elite model. Ask how the kits are packed and priced in the United States.",
+      "prices": [
+        {
+          "kind": "quote",
+          "source": "src:skinpen-elite-kit"
+        }
+      ],
+      "sources": [
+        "src:skinpen-elite-kit"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "prod:celluma-pro",
+      "brand": "brand:celluma",
+      "name": "Celluma PRO",
+      "kind": "device",
+      "ledger": "MMV-020",
+      "sources": [
+        "src:celluma-pro"
+      ],
+      "status": "published"
+    }
+  ],
+  "links": [
+    {
+      "subject": "brand:circadia",
+      "service": "skin",
+      "need": "skincare",
+      "treatments": [
+        "trt:signature",
+        "trt:hydrating"
+      ],
+      "relation": "explore"
+    },
+    {
+      "subject": "brand:face-reality",
+      "service": "skin",
+      "need": "skincare",
+      "treatments": [
+        "trt:acne"
+      ],
+      "relation": "explore"
+    },
+    {
+      "subject": "brand:skin-script",
+      "service": "skin",
+      "need": "skincare",
+      "treatments": [],
+      "relation": "explore"
+    },
+    {
+      "subject": "brand:glymed",
+      "service": "skin",
+      "need": "skincare",
+      "treatments": [],
+      "relation": "explore"
+    },
+    {
+      "subject": "brand:image",
+      "service": "skin",
+      "need": "skincare",
+      "treatments": [],
+      "relation": "explore"
+    },
+    {
+      "subject": "brand:celluma",
+      "service": "skin",
+      "need": "led",
+      "treatments": [
+        "trt:led"
+      ],
+      "relation": "explore"
+    },
+    {
+      "subject": "brand:crown",
+      "service": "micro",
+      "need": "micro-device",
+      "treatments": [],
+      "relation": "system"
+    },
+    {
+      "subject": "prod:circadia-dream",
+      "service": "skin",
+      "treatments": [
+        "trt:signature"
+      ],
+      "relation": "explore"
+    },
+    {
+      "subject": "prod:circadia-luxe",
+      "service": "skin",
+      "treatments": [
+        "trt:signature"
+      ],
+      "relation": "explore"
+    },
+    {
+      "subject": "prod:circadia-c2o2",
+      "service": "skin",
+      "treatments": [
+        "trt:signature"
+      ],
+      "relation": "explore"
+    },
+    {
+      "subject": "prod:circadia-glass",
+      "service": "skin",
+      "treatments": [
+        "trt:hydrating"
+      ],
+      "relation": "explore"
+    },
+    {
+      "subject": "prod:fr-training",
+      "service": "skin",
+      "treatments": [
+        "trt:acne"
+      ],
+      "relation": "explore"
+    }
+  ],
+  "compat": [
+    {
+      "system": "prod:skinpen-elite",
+      "uses": "prod:skinpen-elite-kit",
+      "perVisit": true,
+      "source": "src:skinpen-elite-kit",
+      "note": "Not assumed to fit the earlier SkinPen Precision."
+    }
+  ],
+  "uses": [
+    {
+      "id": "use:backbar",
+      "need": "skincare",
+      "name": "The professional products each facial uses",
+      "note": "How much one treatment uses depends on the line and on your own protocol. Ask the brand for sizes and how many treatments each gives.",
+      "status": "published"
+    },
+    {
+      "id": "use:micro-kit",
+      "need": "micro-device",
+      "name": "A new single-use cartridge for every treatment",
+      "note": "It is made for one device model and sold by its maker. Ask for the price per treatment with your quote.",
+      "source": "src:skinpen-elite-kit",
+      "status": "published"
+    },
+    {
+      "id": "use:hydro",
+      "need": "hydro",
+      "name": "Tips and solutions for the hydro system",
+      "note": "They are made for one machine. Confirm the exact ones for your model before you buy any.",
+      "status": "published"
+    }
+  ],
+  "menuPrices": [
+    {
+      "id": "price:seven-layer",
+      "service": "skin",
+      "practice": "Seven Layer Skin",
+      "city": "North Providence",
+      "state": "RI",
+      "label": "Signature Facial",
+      "amount": 111,
+      "basis": "A 60-minute visit",
+      "source": "https://sevenlayersskin.com/facial-services",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:signature",
+      "minutes": 60
+    },
+    {
+      "id": "price:revival",
+      "service": "skin",
+      "practice": "Revival Massage & Bodyworks",
+      "city": "Providence",
+      "state": "RI",
+      "label": "Signature Facial",
+      "amount": 125,
+      "basis": "A 60-minute visit",
+      "source": "https://www.revivalmassageri.com/skin-care-services",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:signature",
+      "minutes": 60
+    },
+    {
+      "id": "price:thalia",
+      "service": "skin",
+      "practice": "Skin By Thalia",
+      "city": "Chicago",
+      "state": "IL",
+      "label": "Signature Glow Facial",
+      "amount": 95,
+      "basis": "A 60-minute visit",
+      "source": "https://skinbythalia.glossgenius.com/services",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:signature",
+      "minutes": 60
+    },
+    {
+      "id": "price:elite",
+      "service": "skin",
+      "practice": "Elite Wellness & Aesthetics",
+      "city": "Chicago",
+      "state": "IL",
+      "label": "Signature Facial",
+      "amount": 135,
+      "basis": "A 60-minute visit",
+      "source": "https://bookings.withcherry.com/elitewellness-aesthetics",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:signature",
+      "minutes": 60
+    },
+    {
+      "id": "price:emerald",
+      "service": "skin",
+      "practice": "Emerald Essence Aesthetics",
+      "city": "Phoenix",
+      "state": "AZ",
+      "label": "Signature Facial",
+      "amount": 65,
+      "basis": "A 60-minute visit",
+      "source": "https://emeraldessenceaesthetics.glossgenius.com/services",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:signature",
+      "minutes": 60
+    },
+    {
+      "id": "price:castle",
+      "service": "skin",
+      "practice": "Castle Hill Fitness Gym & Spa",
+      "city": "Austin",
+      "state": "TX",
+      "label": "Signature Facial",
+      "amount": 150,
+      "basis": "A 60-minute visit",
+      "source": "https://www.castlehillfitness.com/spa/skin-care",
+      "status": "held",
+      "treatment": "trt:signature",
+      "minutes": 60,
+      "withheld": "No price was on the page on 2026-11-30."
+    },
+    {
+      "id": "price:mint",
+      "service": "micro",
+      "practice": "Mint and Thyme",
+      "city": "Austin",
+      "state": "TX",
+      "label": "SkinPen, face only",
+      "amount": 300,
+      "basis": "Face only, one visit",
+      "source": "https://www.mintandthyme.com/skinpen-microneedling",
+      "status": "published",
+      "readOn": "2026-11-30"
+    },
+    {
+      "id": "price:sway",
+      "service": "micro",
+      "practice": "Spa Sway",
+      "city": "Austin",
+      "state": "TX",
+      "label": "SkinPen, face",
+      "amount": 400,
+      "basis": "Face only, one visit",
+      "source": "https://spasway.com/pages/skinpen-microneedling",
+      "status": "published",
+      "readOn": "2026-11-30"
+    },
+    {
+      "id": "price:austin-ps",
+      "service": "micro",
+      "practice": "Austin Plastic Surgeon",
+      "city": "Austin",
+      "state": "TX",
+      "label": "SkinPen, face",
+      "amount": 299,
+      "basis": "Face only, one visit",
+      "source": "https://www.austinplasticsurgeon.com/about/pricing/medspa/",
+      "status": "published",
+      "readOn": "2026-11-30"
+    },
+    {
+      "id": "price:dmr",
+      "service": "micro",
+      "practice": "DMR Aesthetics",
+      "city": "Chicago",
+      "state": "IL",
+      "label": "SkinPen, face and neck",
+      "amount": 475,
+      "basis": "Face and neck, one visit",
+      "source": "https://dmraesthetics.com/non-surgical/skinpen-chicago/",
+      "status": "published",
+      "readOn": "2026-11-30"
+    },
+    {
+      "id": "price:wellnest",
+      "service": "micro",
+      "practice": "Wellnest Aesthetics",
+      "city": "Austin",
+      "state": "TX",
+      "label": "SkinPen, per session",
+      "amount": 400,
+      "basis": "One visit, area not stated",
+      "source": "https://www.wellnestaesthetics.com/services/microneedling",
+      "status": "published",
+      "readOn": "2026-11-30"
+    }
+  ]
+}
