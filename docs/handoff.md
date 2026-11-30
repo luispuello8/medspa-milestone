@@ -2,6 +2,14 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
+## 2026-11-30, ChatGPT: founder's business outcome grouping
+
+- Branch: `chatgpt/adaptive-journey-contract`.
+- Founder identifies Identity, Digital Identity, Business (including POS/booking and suppliers), Budget, and Opening Day after Vision. Product brief and adaptive contract section 11 record that grouping.
+- Proposed retention of Space and Room gives seven candles plus the Opening Day star. Suppliers is a Business workstream, Budget uses the existing financial records; not a new parallel plan or a repurposed historic candle ID. Confirm presentation mapping and completion criteria before implementation.
+- Documentation only; no runtime, schema, migration, tests or deployment changed. Earlier identity/supplier evaluation remains a diagnosis of engine 1.7.2.
+- Fable: review how to retain historical supplier accomplishments and reconcile existing area IDs with the proposed outcome view. Preserve adaptive order and privacy.
+
 ## 2026-11-30, ChatGPT: human-centered companion standard
 
 - Branch: `chatgpt/adaptive-journey-contract`.
