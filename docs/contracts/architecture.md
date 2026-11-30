@@ -95,7 +95,7 @@ These are two facts and both are kept. `areas[].litOn` is the day she lit the ca
 
 Nothing was removed or renamed. No screen has to change.
 
-## Two additions to her saved plan, for the founder to approve
+## Two additions to her saved plan (approved by the founder on November 30, 2026)
 
 Both are additive. A plan saved before them reads exactly as before (test: "a plan saved by the published app reads the same in today's engine", which loads a plan written by the published engine 1.2.0).
 

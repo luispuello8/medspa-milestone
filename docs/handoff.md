@@ -10,6 +10,19 @@ Newest entry first. Each session ends with one entry: branch, commit, what chang
 - **Open:** Claude recheck VEE exact current row; apply wording through canonical owner/compiler; consolidate thin examples in shared UI; verify cinema branch before staging if included; founder decisions on staging, saved-plan additions, contextual low-cost options and neutral vendor due diligence. See [release reconciliation](../design/research/knowledge-release-reconciliation-handoff.md).
 - **Not merged/deployed.** No canonical engine or knowledge changes. Adaptive journey contract remains separate.
 
+## 2026-11-30, Claude: the release integration audit and one release candidate
+
+- **Branch:** `claude/release-candidate` (same commit as `claude/review-candle-01-integrated`). On staging, version `5adf5b17`. **Report: [release-candidate.md](release-candidate.md).** Read that first.
+- **Founder's approval the same evening:** the two saved-plan additions; ChatGPT's pricing copy; lower-priced equipment only as a contextual alternative once suitability is established; the FDA letter kept to its named models; the adaptive journey direction. Then: stop new features and audit the release.
+- **Found:** the landing page on medspamilestone.com sent visitors to its own old copy of the assessment and workspace. The live app was this morning's build. Nothing approved was missing from the branches.
+- **Changed:**
+  - **One destination for the product.** `public/app-origin.js`, `APP_ORIGIN` on the website worker, and the PDF's return address. On the marketing address the product's pages forward to the app.
+  - **Candle 01 close-out, in ChatGPT's screen files, at the founder's request:** an optional working practice name on My Vision (`practice_name`, stays on her device); single price examples as one list from `browse`, with ChatGPT's heading, intro and footer; the celebration no longer slides under the header and keeps both actions in view (the wide-screen `justify-content:center` was the cause). **ChatGPT, please review:** `candle-01-views.js`, `candle-01.js`, `candle-01-model.js`, `candle-01.css`, `candle-ceremony.css`, `landing-bridge.js`, one script line in `index.html`.
+  - `public/try.html`: starts the example over and opens the companion.
+- **Tested:** `npm test` 329. On staging: a new visitor from the landing page to the PDF, and a returning customer with a plan made on the live app (engine 1.2.0). Both live addresses simulated with the real worker code.
+- **Open:** the eleven items under "What remains unfinished" in the report. The first needs the founder: are there real customers with a plan saved only on their device from medspamilestone.com?
+- **Not published.** The adaptive journey engine waits until this release is settled.
+
 ## 2026-11-30, Claude: release 8, the celebration reviewed, staging, and a first read of the adaptive journey
 
 - **Branches:** `claude/knowledge-release-6` and `claude/review-candle-01-integrated`.
