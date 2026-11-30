@@ -1,0 +1,60 @@
+/* A shared visual ceremony, scoped to the completion page only. */
+.mmc-ceremony-mode .c-panel{background:#100e0c;color:#f8ead4;transition:background-color .65s ease}
+.mmc-ceremony-mode .c-flow-top{color:#f7e8ce;background:#100e0c}
+.mmc-ceremony-mode .c-flow-tag{color:#d2bc9a}
+.mmc-ceremony-mode .c-segs i{background:#594638}
+.mmc-ceremony-mode .c-segs i.is-done{background:#d8ae69}
+.mmc-ceremony-mode .c-page.from-next,.mmc-ceremony-mode .c-page.to-back{transform:none}
+.mmc-ceremony-page{background:#100e0c;overflow-x:hidden}
+.mmc-ceremony{--mmc-gold:#e5bb78;--mmc-ivory:#fff2df;--mmc-muted:#d0bda6;--mmc-dark:#100e0c;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;width:100%;min-width:0;min-height:100%;background:#100e0c;color:var(--mmc-ivory);text-align:center}
+.mmc-scene{position:relative;isolation:isolate;width:100%;height:clamp(196px,40dvh,355px);min-height:196px;flex:none;background:radial-gradient(ellipse at 50% 42%,#261d17 0,#100e0c 75%);overflow:hidden}
+.mmc-art{display:block;width:100%;height:100%;max-width:100%;margin:0 auto;overflow:hidden}
+.mmc-scene:after{content:'';position:absolute;pointer-events:none;inset:auto 0 0;height:18%;background:linear-gradient(transparent,#100e0c)}
+.mmc-scene-tools{position:absolute;inset:8px 14px auto;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:2}
+.mmc-tool{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 10px;border:1px solid #806950;border-radius:99px;background:#211a16ed;color:#f1e2ca;font:600 11px/1.2 var(--sans,system-ui);text-align:center}
+.mmc-tool[hidden]{display:none}
+.mmc-tool[data-mmc-sound]{margin-left:auto}
+.mmc-tool svg{width:15px;height:15px;flex:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.mmc-tool:focus-visible,.mmc-actions button:focus-visible{outline:2px solid #f4cf91;outline-offset:3px}
+.mmc-story{display:grid;gap:10px;justify-items:center;min-width:0;width:100%;max-width:530px;padding:3px 22px 10px}
+.mmc-kicker{color:var(--mmc-gold);font:700 10px/1.3 var(--sans,system-ui);letter-spacing:.19em;text-transform:uppercase}
+.mmc-story h1{margin:0;font:500 clamp(29px,6.8vw,43px)/1.09 var(--serif,Georgia);letter-spacing:-.025em;color:var(--mmc-ivory);max-width:100%;overflow-wrap:anywhere;text-wrap:balance}
+.mmc-lead{margin:0;color:#f0dcc4;font-size:14px;line-height:1.5;max-width:370px}
+.mmc-note{margin:1px 0 0;color:var(--mmc-muted);font-size:11px;line-height:1.4;max-width:360px}
+.mmc-road{width:100%;max-width:270px;display:grid;gap:3px;justify-items:center;margin-top:7px}
+.mmc-road-steps{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:56px;width:100%;padding:0 8px}
+.mmc-road-step{position:relative;display:flex;flex:1 1 0;max-width:35px;min-width:0;flex-direction:column;align-items:center;justify-content:flex-end}
+.mmc-road-step b{display:block;width:100%;height:calc(8px + var(--mmc-step)*3px);background:linear-gradient(140deg,#8b7051,#3a2c22);border-radius:2px 2px 0 0;border-top:1px solid #ba9462}
+.mmc-mini-candle{display:block;width:7px;height:15px;background:linear-gradient(90deg,#97816c,#f5e6ca,#baa48b);border-radius:2px 2px 1px 1px;position:relative}
+.mmc-mini-candle:before{content:'';position:absolute;top:-3px;left:3px;height:4px;width:1px;background:#ad8d60}
+.mmc-mini-candle.is-lit:after{content:'';position:absolute;bottom:100%;left:1px;height:10px;width:5px;border-radius:70% 40% 65% 50%;background:linear-gradient(#eaa24b,#fff3b9);box-shadow:0 0 11px 4px #c88b4155}
+.mmc-road-count{color:var(--mmc-gold);font-weight:600;font-size:12px;margin:1px 0 0}
+.mmc-road-next{color:#d9c5ac;font-size:11px;margin:0}
+.mmc-actions{display:grid;gap:5px;width:100%;max-width:530px;padding:5px 20px calc(16px + var(--safe-b,0px));margin-top:0}
+.mmc-actions .mmv-primary,.mmc-actions .c-btn{min-height:48px;background:#95536b;color:#fff7f3;border-color:#95536b;box-shadow:0 6px 22px #05030255}
+.mmc-actions .mmv-text,.mmc-actions .c-btn.is-quiet{color:#eedcc4;background:transparent;border-color:#705c48;min-height:40px;box-shadow:none}
+.mmc-ambient,.mmc-waxlight,.mmc-meltlight,.mmc-reflection,.mmc-fire{opacity:1}
+.mmc-spark{opacity:0}
+.mmc-camera{transform-origin:220px 168px}
+.mmc-fire,.mmc-flame{transform-origin:223px 129px}
+.mmc-ceremony[data-motion="full"] .mmc-scene{animation:mmc-room-arrive .7s ease-out both}
+.mmc-ceremony[data-motion="full"] .mmc-camera{animation:mmc-camera-pull 4.5s cubic-bezier(.17,.72,.22,1) both}
+.mmc-ceremony[data-motion="full"] .mmc-spark{animation:mmc-spark .58s ease-out .72s both}
+.mmc-ceremony[data-motion="full"] .mmc-fire{animation:mmc-ignite .85s cubic-bezier(.19,.7,.2,1) .94s both}
+.mmc-ceremony[data-motion="full"] .mmc-flame{animation:mmc-flame-sway 1.7s ease-in-out 1.85s 2 both}
+.mmc-ceremony[data-motion="full"] .mmc-ambient,.mmc-ceremony[data-motion="full"] .mmc-waxlight,.mmc-ceremony[data-motion="full"] .mmc-meltlight,.mmc-ceremony[data-motion="full"] .mmc-reflection{animation:mmc-light-bloom 1.9s ease-out .93s both}
+.mmc-ceremony[data-motion="full"] .mmc-kicker{animation:mmc-reveal .65s ease-out 1.65s both}
+.mmc-ceremony[data-motion="full"] .mmc-story h1{animation:mmc-reveal .85s cubic-bezier(.2,.75,.2,1) 2.12s both}
+.mmc-ceremony[data-motion="full"] .mmc-lead{animation:mmc-reveal .8s ease-out 2.62s both}
+.mmc-ceremony[data-motion="full"] .mmc-road{animation:mmc-reveal .9s ease-out 3.18s both}
+.mmc-ceremony[data-motion="full"] .mmc-note{animation:mmc-reveal .6s ease-out 3.62s both}
+@keyframes mmc-room-arrive{from{opacity:.2}to{opacity:1}}
+@keyframes mmc-camera-pull{from{transform:scale(1.115) translateY(3px)}to{transform:scale(1) translateY(0)}}
+@keyframes mmc-spark{0%,100%{opacity:0}24%{opacity:1}60%{opacity:.65}}
+@keyframes mmc-ignite{0%{opacity:0;transform:scale(.12,.07)}30%{opacity:.85;transform:scale(.62,.52)}72%{opacity:1;transform:scale(.93,1.09)}100%{opacity:1;transform:scale(1)}}
+@keyframes mmc-light-bloom{0%{opacity:0}28%{opacity:.42}100%{opacity:1}}
+@keyframes mmc-flame-sway{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(1.7deg) scale(.94,1.04)}52%{transform:rotate(-1.2deg) scale(1.035,.96)}78%{transform:rotate(.5deg) scale(.97,1.02)}}
+@keyframes mmc-reveal{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:370px){.mmc-story{padding-inline:15px;gap:8px}.mmc-story h1{font-size:29px}.mmc-scene{height:clamp(190px,36dvh,300px);min-height:190px}.mmc-scene-tools{inset:6px 9px auto}.mmc-tool{font-size:10px;padding:7px 8px;min-height:40px}.mmc-actions{padding-inline:15px}.mmc-lead{font-size:13px}}
+@media(min-width:700px){.mmc-ceremony{justify-content:center}.mmc-scene{height:clamp(230px,40dvh,355px)}}
+@media(prefers-reduced-motion:reduce){.mmc-ceremony *,.mmc-ceremony-mode .c-panel{animation:none!important;transition:none!important}.mmc-tool[data-mmc-skip]{display:none}.mmc-fire,.mmc-ambient,.mmc-waxlight,.mmc-meltlight,.mmc-reflection{opacity:1}.mmc-spark{opacity:0}}
