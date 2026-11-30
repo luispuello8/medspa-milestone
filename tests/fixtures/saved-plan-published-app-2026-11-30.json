@@ -1,0 +1,317 @@
+{
+  "note": "Written by scripts/build-saved-plan-fixture.mjs with the engine published as published-app-2026-11-30. Sample practice, no real person. Do not edit by hand and do not regenerate with a newer engine.",
+  "madeWith": {
+    "engine": "1.2.0",
+    "knowledge": "2026-11-30.guide.10",
+    "tag": "published-app-2026-11-30"
+  },
+  "asOf": "2026-11-27",
+  "answers": {
+    "blocker": "digital",
+    "stage": "planning",
+    "services": [
+      "skin",
+      "micro"
+    ],
+    "region": "Massachusetts",
+    "role": "np",
+    "foundation": "started",
+    "location": "searching",
+    "owned": [
+      "linens"
+    ],
+    "suppliers": "new",
+    "digital": []
+  },
+  "progress": {
+    "v": 1,
+    "startedOn": "2026-11-20",
+    "openingDate": "2027-03-01",
+    "blanks": {
+      "practice_name": "Willow Aesthetics"
+    },
+    "decisions": {
+      "dec:email": {
+        "option": "google",
+        "date": "2026-11-20"
+      },
+      "dec:skincare": {
+        "option": "circadia",
+        "date": "2026-11-20"
+      }
+    },
+    "steps": {
+      "step:biz-register": {
+        "done": true,
+        "date": "2026-11-27"
+      }
+    },
+    "comply": {
+      "comp:license": {
+        "status": "onfile",
+        "renews": "2027-06-30",
+        "note": "Renewed in June"
+      }
+    },
+    "opened": {},
+    "setup": {},
+    "menu": {
+      "skin": {
+        "scope": "yes",
+        "ready": "yes",
+        "afford": "yes",
+        "place": "now"
+      },
+      "micro": {
+        "scope": "yes",
+        "ready": "yes",
+        "afford": "yes",
+        "place": "now"
+      }
+    },
+    "buy": {
+      "chair": {
+        "status": "ordered",
+        "product": "MMV-027",
+        "ref": "A-1001",
+        "quote": 650,
+        "paid": 640,
+        "eta": "2026-12-10",
+        "quotedOn": "2026-11-20",
+        "orderedOn": "2026-11-27"
+      },
+      "trolley": {
+        "status": "ordered",
+        "product": "MMV-070",
+        "orderedOn": "2026-11-27"
+      },
+      "stool": {
+        "status": "received",
+        "product": "MMV-067",
+        "paid": 89,
+        "orderedOn": "2026-11-27",
+        "receivedOn": "2026-11-27"
+      },
+      "micro-device": {
+        "status": "awaiting",
+        "product": "MMV-026"
+      },
+      "records": {
+        "status": "researching",
+        "product": "MMV-052"
+      },
+      "email": {
+        "status": "researching",
+        "product": "MMV-057"
+      },
+      "skincare": {
+        "status": "researching",
+        "product": "MMV-036"
+      }
+    },
+    "capital": 20000,
+    "lit": {
+      "digital": "2026-11-27"
+    },
+    "log": [
+      {
+        "on": "2026-11-20",
+        "kind": "buy",
+        "id": "chair",
+        "from": "open",
+        "to": "quoted"
+      },
+      {
+        "on": "2026-11-27",
+        "kind": "buy",
+        "id": "chair",
+        "from": "quoted",
+        "to": "ordered"
+      },
+      {
+        "on": "2026-11-20",
+        "kind": "buy",
+        "id": "trolley",
+        "from": "open",
+        "to": "researching"
+      },
+      {
+        "on": "2026-11-27",
+        "kind": "buy",
+        "id": "trolley",
+        "from": "researching",
+        "to": "ordered"
+      },
+      {
+        "on": "2026-11-20",
+        "kind": "buy",
+        "id": "stool",
+        "from": "open",
+        "to": "researching"
+      },
+      {
+        "on": "2026-11-27",
+        "kind": "buy",
+        "id": "stool",
+        "from": "researching",
+        "to": "received"
+      },
+      {
+        "on": "2026-11-20",
+        "kind": "buy",
+        "id": "micro-device",
+        "from": "open",
+        "to": "awaiting"
+      },
+      {
+        "on": "2026-11-20",
+        "kind": "buy",
+        "id": "records",
+        "from": "open",
+        "to": "researching"
+      }
+    ],
+    "compare": {
+      "chair": {
+        "MMV-028": {
+          "quote": 700,
+          "note": "Ships in two weeks"
+        }
+      }
+    },
+    "spaces": [
+      {
+        "id": "s1",
+        "has": {},
+        "rent": 1200,
+        "name": "Suite on Main",
+        "use": "yes",
+        "picked": true
+      }
+    ]
+  },
+  "said": {
+    "needs": {
+      "chair": {
+        "state": "ordered",
+        "cost": "paid",
+        "value": 640
+      },
+      "light": {
+        "state": "open",
+        "cost": "none",
+        "value": null
+      },
+      "stool": {
+        "state": "received",
+        "cost": "paid",
+        "value": 89
+      },
+      "trolley": {
+        "state": "ordered",
+        "cost": "listed-paid",
+        "value": 79
+      },
+      "storage": {
+        "state": "open",
+        "cost": "none",
+        "value": null
+      },
+      "linens": {
+        "state": "owned",
+        "cost": "none",
+        "value": null
+      },
+      "skincare": {
+        "state": "researching",
+        "cost": "unknown",
+        "value": null
+      },
+      "micro-device": {
+        "state": "awaiting",
+        "cost": "unknown",
+        "value": null
+      },
+      "booking": {
+        "state": "open",
+        "cost": "none",
+        "value": null
+      },
+      "records": {
+        "state": "researching",
+        "cost": "listed",
+        "value": 399
+      },
+      "email": {
+        "state": "researching",
+        "cost": "listed",
+        "value": 0
+      },
+      "books": {
+        "state": "open",
+        "cost": "none",
+        "value": null
+      },
+      "hydro": {
+        "state": "open",
+        "cost": "none",
+        "value": null
+      },
+      "facial-eq": {
+        "state": "open",
+        "cost": "none",
+        "value": null
+      },
+      "led": {
+        "state": "open",
+        "cost": "none",
+        "value": null
+      }
+    },
+    "money": {
+      "spent": 808,
+      "quoted": 0,
+      "planned": 399,
+      "known": 1207,
+      "left": 18793,
+      "monthlyPlan": 22,
+      "spentAtList": 1
+    },
+    "decisions": {
+      "dec:biz-help": "open",
+      "dec:space-type": "open",
+      "dec:email": "made:google",
+      "dec:booking": "open",
+      "dec:brand-feel": "open",
+      "dec:logo": "open",
+      "dec:skincare": "made:circadia",
+      "dec:room-buy": "open",
+      "dec:bed": "open"
+    },
+    "doneSteps": [
+      "step:biz-name",
+      "step:biz-register"
+    ],
+    "comply": {
+      "comp:license": "onfile",
+      "comp:supervision": "todo",
+      "comp:malpractice": "todo",
+      "comp:business-liability": "todo",
+      "comp:business-license": "todo",
+      "comp:establishment": "todo",
+      "comp:device-training": "todo",
+      "comp:waste": "todo",
+      "comp:privacy": "todo"
+    },
+    "opening": [
+      "skin",
+      "micro"
+    ],
+    "later": [],
+    "litOn": {
+      "digital": "2026-11-27"
+    },
+    "practiceName": "Willow Aesthetics",
+    "openingDate": "2027-03-01"
+  }
+}

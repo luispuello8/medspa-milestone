@@ -35,7 +35,9 @@ Nothing has to change in a screen for these to hold. The fields below are there 
 
 Writes: `setBuy(..., { validUntil })`, and `setCandidate(p, K, needId, productId, patch, asOf)` now takes `asOf` and `validUntil`.
 
-## Two things left for a decision, not built
+## Two things that were left for a decision
+
+**Both decided on November 30, 2026** (ChatGPT, relayed by the founder): Build stays frozen and reads `need.comparison.lowest` when it is next opened. A pick on stale evidence stays, shown with the day it was checked and a prompt to check again. A stale price is never presented as fresh. The engine already behaves this way, so nothing was built.
 
 1. **The Build screen works out "Lowest quote so far" itself** (`public/companion.js`). The engine now gives `need.comparison.lowest` with the stricter rule. That screen is frozen, so it was not changed. When it is next opened, it should read the engine's answer.
 2. **A pick on stale evidence.** MMDecision returned no recommendation when vendor evidence was stale. MMGuide's picks come from a founder's answers, not from prices, and withholding them after 31 days would change the Suppliers and Digital milestones for every customer. The engine marks the stale price (`priceStale`) and leaves the pick. Say if the pick should be withheld too.
