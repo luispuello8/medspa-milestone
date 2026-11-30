@@ -219,18 +219,14 @@
         "count": 39,
         "unit": "samples"
       },
-      "prices": [
-        {
-          "kind": "account",
-          "source": "src:pass3-ss-discovery"
-        }
-      ],
+      "prices": [],
       "sources": [
         "src:pass3-ss-discovery",
         "src:pass3-ss-account"
       ],
-      "note": "One kit per account per year. Vendor requires an active aesthetic or cosmetology license for this item. Evaluation only, not opening stock.",
-      "status": "draft"
+      "note": "One kit per account per year. Vendor requires an active aesthetic or cosmetology license for this item. Evaluation only, not opening stock. No supplier price was observed on the cited public evidence; use no numeric purchase amount.",
+      "status": "draft",
+      "priceStatus": "unknown_not_observed"
     },
     {
       "previousDraftId": "p:skin-script-fundamentals",
@@ -247,17 +243,13 @@
         "basis": "Manufacturer-stated facial yield; not measured actual usage.",
         "source": "src:pass3-ss-fundamentals"
       },
-      "prices": [
-        {
-          "kind": "account",
-          "source": "src:pass3-ss-fundamentals"
-        }
-      ],
+      "prices": [],
       "sources": [
         "src:pass3-ss-fundamentals"
       ],
-      "note": "Optional professional collection. Account pricing, actual usage and waste not established.",
-      "status": "draft"
+      "note": "Optional professional collection. Account pricing, actual usage and waste not established. No supplier price was observed on the cited public evidence; use no numeric purchase amount.",
+      "status": "draft",
+      "priceStatus": "unknown_not_observed"
     },
     {
       "previousDraftId": "p:skin-script-power",
@@ -270,17 +262,13 @@
         "basis": "Manufacturer-stated facial yield; not measured actual usage.",
         "source": "src:pass3-ss-power"
       },
-      "prices": [
-        {
-          "kind": "account",
-          "source": "src:pass3-ss-power"
-        }
-      ],
+      "prices": [],
       "sources": [
         "src:pass3-ss-power"
       ],
-      "note": "Optional larger professional collection. No cost-per-treatment estimate.",
-      "status": "draft"
+      "note": "Optional larger professional collection. No cost-per-treatment estimate. No supplier price was observed on the cited public evidence; use no numeric purchase amount.",
+      "status": "draft",
+      "priceStatus": "unknown_not_observed"
     },
     {
       "previousDraftId": "p:skinpen-original-kit",
@@ -295,17 +283,13 @@
         "count": 1,
         "unit": "treatment kit"
       },
-      "prices": [
-        {
-          "kind": "quote",
-          "source": "src:pass3-precision-single"
-        }
-      ],
+      "prices": [],
       "sources": [
         "src:pass3-precision-single"
       ],
-      "note": "Registry identifies disposable cartridge tip, hydrogel and sleeve; price and current supplier stock require direct quote. Not compatible with Elite by inference.",
-      "status": "draft"
+      "note": "Registry identifies disposable cartridge tip, hydrogel and sleeve; price and current supplier stock require direct quote. Not compatible with Elite by inference. No supplier price was observed on the cited public evidence; use no numeric purchase amount.",
+      "status": "draft",
+      "priceStatus": "unknown_not_observed"
     },
     {
       "previousDraftId": "p:skinpen-original-case24",
@@ -319,17 +303,13 @@
         "count": 24,
         "unit": "single treatment kits"
       },
-      "prices": [
-        {
-          "kind": "quote",
-          "source": "src:pass3-precision-case"
-        }
-      ],
+      "prices": [],
       "sources": [
         "src:pass3-precision-case"
       ],
-      "note": "Case packaging variant of original Precision kits, not a second per-visit purchase.",
-      "status": "draft"
+      "note": "Case packaging variant of original Precision kits, not a second per-visit purchase. No supplier price was observed on the cited public evidence; use no numeric purchase amount.",
+      "status": "draft",
+      "priceStatus": "unknown_not_observed"
     }
   ],
   "amendments": [
