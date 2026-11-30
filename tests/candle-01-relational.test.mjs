@@ -217,7 +217,7 @@ test('public menu prices are examples: a range needs three practices with the sa
   assert.deepEqual(of('trt:hydrating')[0], ['A 60-minute visit', 2, 2, null, null, 'thin'], 'two practices are not a range');
   assert.deepEqual(of('trt:hydro')[0], ['A 60-minute visit', 1, 2, null, null, 'thin'], 'two lines from one practice count as one practice');
   assert.deepEqual(svc(g, 'micro').examples.map(e => [e.basis, e.count, e.states, e.low, e.high]), [['Face only, one visit', 5, 2, 200, 400], ['Face and neck, one visit', 3, 2, 250, 550], ['One visit, area not stated', 1, 1, null, null]], 'different body areas are never mixed');
-  assert.deepEqual([svc(g, 'peels').research.plan, svc(g, 'peels').examples.length, svc(g, 'peels').examples.some(e => e.low !== null || e.suggested !== null)], [false, 8, false], 'a service we have not researched can still show what practices publish, one practice at a time');
+  assert.deepEqual([svc(g, 'peels').research.plan, svc(g, 'peels').examples.length, svc(g, 'peels').examples.some(e => e.low !== null || e.suggested !== null)], [false, 9, false], 'a service we have not researched can still show what practices publish, one practice at a time');
   g.vision.services.flatMap(sv => sv.examples.concat(...sv.treatments.map(t => t.examples))).forEach(e => {
     e.items.forEach(item => { assert.match(item.source, /^https:\/\//); assert.equal(item.checkedOn, '2026-11-30'); assert.match(item.where, /^[A-Za-z .]+, [A-Z]{2}$/); assert.equal(item.practice, undefined); assert.equal(item.p, undefined); });
   });
@@ -317,7 +317,7 @@ test('malformed saved data is dropped, and a plan saved before this change still
 test('the library on disk is valid, and only published records reach the engine', () => {
   assert.deepEqual(validateLibrary(LIBRARY, CONTEXT), { valid: true, errors: [] });
   const joined = joinLibrary(LIBRARY);
-  assert.deepEqual([joined.brands.length, joined.menuPrices.length, joined.consumables.length, Object.keys(joined.systemSupplies)], [20, 65, 3, ['MMV-026', 'MMV-078', 'MMV-079', 'MMV-080', 'MMV-081', 'MMV-020']]);
+  assert.deepEqual([joined.brands.length, joined.menuPrices.length, joined.consumables.length, Object.keys(joined.systemSupplies)], [20, 66, 3, ['MMV-026', 'MMV-078', 'MMV-079', 'MMV-080', 'MMV-081', 'MMV-020']]);
   assert.equal(joined.brands.some(b => /Mixi|Skinbetter/.test(b.name)), false, 'a draft brand is not shown');
   assert.equal(joined.brands.flatMap(b => b.offers).some(o => /MAX|ORMEDIC|VITAL C|I MASK|Souffle|Student/.test(o.name)), false, 'a product whose page we could not read is held back');
   ['price:castle', 'price:medbeauty-acne', 'price:allura-hydro', 'price:sway-winter-hydrating', 'price:lets-face-it-neck'].forEach(id => assert.equal(joined.menuPrices.some(e => e.id === id), false, id + ' is held back'));
@@ -403,4 +403,21 @@ test('each inspiration kit names its own drawing, and one that names none still 
   assert.deepEqual(build(start(), null, bare).vision.kits.map(k => k.art), ['kit', 'kit', 'kit', 'kit']);
   const bad = JSON.parse(JSON.stringify(K)); bad.kits[0].art = 'Not A Drawing';
   assert.equal(G.validateKnowledge(bad).valid, false);
+});
+
+test('single observations are gathered by visit length for browsing, and never become a range', () => {
+  let p = G.setIntent(intent(start(), 'trt:signature', 'open'), K, 'peels', 'open', TODAY);
+  const g = build(p), peels = svc(g, 'peels'), sig = svc(g, 'skin').treatments.find(t => t.id === 'trt:signature');
+  assert.deepEqual(peels.browse.buckets.map(b => [b.title, b.minutes, b.items.map(i => i.amount)]),
+    [['30-minute visits', 30, [125, 130]], ['40-minute visits', 40, [95]], ['60-minute visits', 60, [160, 165, 250, 300, 350]], ['Visit length not listed', null, [300]]]);
+  assert.equal(peels.browse.count, 9);
+  const all = peels.browse.buckets.flatMap(b => b.items);
+  all.forEach(i => { assert.ok(i.basis && i.label && i.where && i.checkedOn, 'each keeps its own kind of visit, label, place and date'); assert.ok(i.source.startsWith('https://')); });
+  assert.deepEqual(Object.keys(peels.browse.buckets[0]).sort(), ['items', 'minutes', 'title'], 'a heading carries no range and no suggestion');
+  assert.equal(new Set(peels.browse.buckets[2].items.map(i => i.basis)).size, 5, 'five different kinds of 60-minute visit stay five');
+  assert.equal(all.find(i => i.amount === 250).note, '$50 booking deposit required.');
+  assert.equal(all.some(i => /observation|suitability/i.test(i.note || '')), false, 'no research notes on a customer row');
+  // A kind of visit with enough practices for a range stays a comparison and is not repeated in the list.
+  assert.deepEqual([sig.examples[0].evidence, sig.browse.count, sig.browse.buckets.map(b => b.title)], ['enough', 2, ['45-minute visits', 'Visit length not listed']]);
+  assert.deepEqual(peels.examples.map(e => [e.low, e.high, e.suggested]), peels.examples.map(() => [null, null, null]), 'the comparison groups themselves are unchanged');
 });

@@ -1,6 +1,6 @@
 # Contract: Candle 01, Build Your Vision
 
-**Engine:** MMGuide 1.7.1 in `public/launch-guide.js`. **Knowledge:** `2026-11-30.guide.15` with library `2026-11-30.library.7` ([what releases 6 and 7 added](knowledge-operations-review.md)). Each kit in `vision.kits` now carries `art`, the name of its drawing. **Tests:** `tests/candle-01.test.mjs` (14) and `tests/candle-01-relational.test.mjs` (21). **Approved journey:** [design/approved/candle-01.md](../../design/approved/candle-01.md). **Where brands and prices come from:** [knowledge-library.md](knowledge-library.md). **How the prototype maps to this page:** [candle-01-prototype-review.md](candle-01-prototype-review.md). **How the whole app fits together, and what is never rewritten:** [architecture.md](architecture.md).
+**Engine:** MMGuide 1.7.2 in `public/launch-guide.js`. **Knowledge:** `2026-11-30.guide.15` with library `2026-11-30.library.8` ([what releases 6 and 7 added](knowledge-operations-review.md)). Each kit in `vision.kits` now carries `art`, the name of its drawing. **Tests:** `tests/candle-01.test.mjs` (14) and `tests/candle-01-relational.test.mjs` (21). **Approved journey:** [design/approved/candle-01.md](../../design/approved/candle-01.md). **Where brands and prices come from:** [knowledge-library.md](knowledge-library.md). **How the prototype maps to this page:** [candle-01-prototype-review.md](candle-01-prototype-review.md). **How the whole app fits together, and what is never rewritten:** [architecture.md](architecture.md).
 
 This is what the engine gives the Candle 01 screens and what the screens may save. Build against this page, not against engine internals. If the screens need something that is not here, ask in the handoff log and it gets added here first.
 
@@ -150,6 +150,8 @@ The prototype asks treatment by treatment. That works directly: write with the t
 `vision.pricing` is `{ items[], set, of }`. `items[]` is one `{ key, service, name, amount, minutes, prefers, picks, art, image }` for each thing she **opens with**: each treatment whose intent is open, or the service itself when it has no treatments. `set` of `of` have an amount. A missing price is `null`. When `of` is 0 she is opening with nothing yet, and no prices are needed.
 
 Every service and treatment also has `price` (`null`, or `{ amount, minutes, setOn }`) so a price she noted for something she is only considering is kept and shown.
+
+**`browse`** beside `examples[]` (engine 1.7.2): `{ count, buckets: [{ title, minutes, items[] }] }`. The single observations, meaning every kind of visit with fewer than three practices, gathered under a heading for the visit length ("30-minute visits", "Visit length not listed"), shortest first, each list by price. An item is an `examples[].items[]` entry plus its own `basis`. Show it as one list in place of one card per kind of visit. A heading is for browsing only: it has no range and no suggestion, and the screen must not work one out. A kind of visit with a range stays in `examples[]` only.
 
 **`examples[]`** on each service and treatment: what real practices publish. One entry per kind of visit:
 

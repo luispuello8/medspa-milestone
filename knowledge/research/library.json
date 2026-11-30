@@ -1,6 +1,6 @@
 {
   "schemaVersion": "library-2",
-  "id": "2026-11-30.library.7",
+  "id": "2026-11-30.library.8",
   "note": "The shared research library. Records point at each other by id. Rules and how to add to it: docs/contracts/knowledge-library.md. Filled from the drafts on chatgpt/candle-01-relational-research (cd68676, 302f611); what was and was not promoted is in docs/contracts/candle-01-research-review.md.",
   "sources": [
     {
@@ -2432,7 +2432,7 @@
       "state": "FL",
       "label": "Pro Power Peel",
       "amount": 125,
-      "basis": "A 30-minute visit",
+      "basis": "Pro Power Peel, 30-minute visit",
       "source": "https://miamibluespa.com/menu",
       "status": "published",
       "readOn": "2026-11-30",
@@ -2446,7 +2446,7 @@
       "state": "FL",
       "label": "Pro Power Peel",
       "amount": 165,
-      "basis": "A 60-minute visit",
+      "basis": "Pro Power Peel, 60-minute visit",
       "source": "https://miamibluespa.com/menu",
       "status": "published",
       "readOn": "2026-11-30",
@@ -2649,11 +2649,10 @@
       "state": "CO",
       "label": "VI Peel",
       "amount": 350,
-      "basis": "VI Peel, 60-minute visit, variant unspecified",
+      "basis": "VI Peel, 60-minute visit, variant not listed",
       "source": "https://landaesthetics.glossgenius.com/services",
       "readOn": "2026-11-30",
       "status": "published",
-      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
       "minutes": 60
     },
     {
@@ -2668,7 +2667,6 @@
       "source": "https://holisticadenver.glossgenius.com/services",
       "readOn": "2026-11-30",
       "status": "published",
-      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
       "minutes": 30
     },
     {
@@ -2679,11 +2677,10 @@
       "state": "CO",
       "label": "The Glow Peel | Chemical Peel",
       "amount": 95,
-      "basis": "Chemical peel, brand not stated, 40-minute visit",
+      "basis": "Chemical peel, 40-minute visit, type not listed",
       "source": "https://edenesthetics.glossgenius.com/services",
       "readOn": "2026-11-30",
       "status": "published",
-      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
       "minutes": 40
     },
     {
@@ -2694,11 +2691,10 @@
       "state": "CO",
       "label": "Chemical Peel",
       "amount": 160,
-      "basis": "Chemical peel, brand not stated, 60-minute visit",
+      "basis": "Chemical peel, 60-minute visit, type not listed",
       "source": "https://tiarralittle.glossgenius.com/services",
       "readOn": "2026-11-30",
       "status": "published",
-      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
       "minutes": 60
     },
     {
@@ -2713,7 +2709,6 @@
       "source": "https://sugahmamabeauty.glossgenius.com/services",
       "readOn": "2026-11-30",
       "status": "published",
-      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
       "minutes": 60
     },
     {
@@ -2728,7 +2723,6 @@
       "source": "https://edenesthetics.glossgenius.com/services",
       "readOn": "2026-11-30",
       "status": "published",
-      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
       "treatment": "trt:microdermabrasion",
       "minutes": 60
     },
@@ -2744,7 +2738,6 @@
       "source": "https://tiarralittle.glossgenius.com/services",
       "readOn": "2026-11-30",
       "status": "published",
-      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
       "treatment": "trt:microdermabrasion",
       "minutes": 60
     },
@@ -2760,7 +2753,6 @@
       "source": "https://sugahmamabeauty.glossgenius.com/services",
       "readOn": "2026-11-30",
       "status": "published",
-      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
       "treatment": "trt:microdermabrasion",
       "minutes": 90
     },
@@ -2772,11 +2764,10 @@
       "state": "CO",
       "label": "BBL Photofacial",
       "amount": 375,
-      "basis": "BBL photofacial, one session, area unspecified",
+      "basis": "BBL photofacial, one session, area not listed",
       "source": "https://www.laserbeautyworks.com/resources/pricing",
       "readOn": "2026-11-30",
       "status": "published",
-      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
       "treatment": "trt:ipl"
     },
     {
@@ -2787,11 +2778,10 @@
       "state": "CO",
       "label": "Alma Hybrid CO2",
       "amount": 1000,
-      "basis": "Alma Hybrid CO2, one session, area unspecified",
+      "basis": "Alma Hybrid CO2, one session, area not listed",
       "source": "https://www.laserbeautyworks.com/resources/pricing",
       "readOn": "2026-11-30",
       "status": "published",
-      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
       "treatment": "trt:laser-resurfacing"
     },
     {
@@ -2802,11 +2792,10 @@
       "state": "CO",
       "label": "Microdermabrasion",
       "amount": 100,
-      "basis": "Microdermabrasion, one session, duration unspecified",
+      "basis": "Microdermabrasion, one session, visit length not listed",
       "source": "https://www.laserbeautyworks.com/resources/pricing",
       "readOn": "2026-11-30",
       "status": "published",
-      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
       "treatment": "trt:microdermabrasion"
     },
     {
@@ -2820,8 +2809,7 @@
       "basis": "VI Advanced, one session",
       "source": "https://www.laserbeautyworks.com/resources/pricing",
       "readOn": "2026-11-30",
-      "status": "published",
-      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation."
+      "status": "published"
     },
     {
       "id": "price:exp2-cape-ipl",
@@ -2835,7 +2823,7 @@
       "source": "https://www.capecodaesthetics.com/menu-pricing",
       "readOn": "2026-11-30",
       "status": "published",
-      "note": "Published menu price subject to consultation confirmation.",
+      "note": "Final price confirmed at consultation.",
       "treatment": "trt:ipl"
     },
     {
@@ -2850,7 +2838,7 @@
       "source": "https://www.capecodaesthetics.com/menu-pricing",
       "readOn": "2026-11-30",
       "status": "published",
-      "note": "Published menu price subject to consultation confirmation.",
+      "note": "Final price confirmed at consultation.",
       "treatment": "trt:laser-hair-removal"
     },
     {
@@ -2865,7 +2853,7 @@
       "source": "https://www.capecodaesthetics.com/menu-pricing",
       "readOn": "2026-11-30",
       "status": "published",
-      "note": "Published menu price subject to consultation confirmation.",
+      "note": "Final price confirmed at consultation.",
       "treatment": "trt:laser-resurfacing"
     },
     {
@@ -2880,7 +2868,7 @@
       "source": "https://dewskindenver.com/services/laser-hair-removal",
       "readOn": "2026-11-30",
       "status": "published",
-      "note": "Published menu price subject to consultation confirmation.",
+      "note": "Final price confirmed at consultation.",
       "treatment": "trt:laser-hair-removal"
     },
     {
@@ -2895,7 +2883,6 @@
       "source": "https://www.opulencechicago.com/body-sculpting",
       "readOn": "2026-11-30",
       "status": "published",
-      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
       "treatment": "trt:muscle-stimulation"
     },
     {
@@ -2906,11 +2893,10 @@
       "state": "IL",
       "label": "EMSCULPT Classic",
       "amount": 700,
-      "basis": "EMSCULPT Classic, one session, area unspecified",
+      "basis": "EMSCULPT Classic, one session, area not listed",
       "source": "https://www.opulencechicago.com/body-sculpting",
       "readOn": "2026-11-30",
       "status": "published",
-      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
       "treatment": "trt:muscle-stimulation"
     },
     {
@@ -2926,8 +2912,22 @@
       "basis": "EMSCULPT NEO, one 30-minute session",
       "source": "https://www.imaginefloat.com/emsculptneopricing",
       "readOn": "2026-11-30",
+      "status": "published"
+    },
+    {
+      "id": "price:exp1-vee-peel",
+      "service": "peels",
+      "practice": "VEE LUXE SPA",
+      "city": "Seattle",
+      "state": "WA",
+      "label": "CHEMICAL PEEL",
+      "amount": 250,
+      "basis": "Chemical peel facial, 60-minute visit",
+      "source": "https://veeluxespa.glossgenius.com/",
+      "readOn": "2026-11-30",
       "status": "published",
-      "note": "Single session, not a package or member rate. Confirm current price."
+      "note": "$50 booking deposit required.",
+      "minutes": 60
     }
   ],
   "art": {

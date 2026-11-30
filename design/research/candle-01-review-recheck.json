@@ -2,39 +2,56 @@
   "schemaVersion": 1,
   "asOf": "2026-11-30",
   "status": "review_handoff_not_published",
-  "purpose": "Resolve Claude's fifth-pass questions; preserve contradictory observations instead of choosing one.",
+  "purpose": "Reconciled after Claude's independent browser review. Preserve historical source observations and distinguish price verification from publication eligibility.",
   "observations": [
     {
       "id": "celluma-face",
       "url": "https://www.celluma.com/products/celluma-face",
       "shows": [
-        "The FACE Series 2 is a compact, 2-mode",
-        "$795.00 USD"
+        "On Sale $755",
+        "Was $795"
       ],
       "publicRegular": 795,
       "promo": 755,
-      "claudeBrowserAmounts": [
-        995,
-        1995
-      ],
-      "disposition": "hold_conflicting_source_readings",
-      "note": "Public retrieval current text (lines 84–100). Claude's live browser found different numbers; no checkout, authenticated quote or independent variant reconciliation."
+      "disposition": "hold_professional_fit_and_contextual_comparison",
+      "note": "Claude corrected the earlier browser report: exact quote matching missed the sale/was wording and other model prices were reported. Exact-model public regular price confirmed. Neither page establishes treatment-room suitability; no verified professional quote. Keep out of universal Build minimum.",
+      "previousRetrieval": {
+        "shows": [
+          "The FACE Series 2 is a compact, 2-mode",
+          "$795.00 USD"
+        ],
+        "otherModelAmountsPreviouslyReported": [
+          995,
+          1995
+        ]
+      },
+      "reviewedBy": "Claude",
+      "reviewedOn": "2026-11-30"
     },
     {
       "id": "celluma-lite",
       "url": "https://www.celluma.com/products/celluma-lite",
       "shows": [
-        "The LITE Series 2 is a compact, 3-mode",
-        "$1,195.00 USD"
+        "On Sale $1,075",
+        "Was $1,195"
       ],
       "publicRegular": 1195,
       "promo": 1075,
-      "claudeBrowserAmounts": [
-        995,
-        1595,
-        1995
-      ],
-      "disposition": "hold_conflicting_source_readings"
+      "disposition": "hold_professional_fit_and_contextual_comparison",
+      "previousRetrieval": {
+        "shows": [
+          "The LITE Series 2 is a compact, 3-mode",
+          "$1,195.00 USD"
+        ],
+        "otherModelAmountsPreviouslyReported": [
+          995,
+          1595,
+          1995
+        ]
+      },
+      "note": "Claude corrected the earlier browser report: exact quote matching missed the sale/was wording and other model prices were reported. Exact-model public regular price confirmed. Neither page establishes treatment-room suitability; no verified professional quote. Keep out of universal Build minimum.",
+      "reviewedBy": "Claude",
+      "reviewedOn": "2026-11-30"
     },
     {
       "id": "celluma-collection",
@@ -54,8 +71,8 @@
       "shows": [
         "We do not have any order requirements."
       ],
-      "disposition": "recheck_with_exact_fragment",
-      "note": "FAQ may be accordion/JS dependent. Claude did not confirm this phrase in his browser; preserve dispute rather than overwrite."
+      "disposition": "watch_calibrated_closed_faq",
+      "note": "Claude calibrated the audit to read closed FAQ rows; retain canonical ordering terms and actual audit evidence."
     },
     {
       "id": "earthlite-harmony",
@@ -82,8 +99,9 @@
         "No Minimum Orders",
         "professional spa and clinic partners"
       ],
-      "disposition": "propose_brand_explore_only",
-      "note": "Professional partner policy. No prices or treatment recommendations inferred."
+      "disposition": "promoted_brand_explore_only",
+      "note": "Professional partner policy. No prices or treatment recommendations inferred.",
+      "release": "2026-11-30.library.7"
     },
     {
       "id": "christina",
@@ -93,8 +111,9 @@
         "American estheticians, clinics and spas already treat with Christina",
         "Professional-only pricing."
       ],
-      "disposition": "propose_brand_explore_only",
-      "note": "Professional account, confirm US order terms and exact products before purchasing."
+      "disposition": "promoted_brand_explore_only",
+      "note": "Professional account, confirm US order terms and exact products before purchasing.",
+      "release": "2026-11-30.library.7"
     },
     {
       "id": "simple-body",
@@ -104,8 +123,9 @@
         "There is no opening or reorder minimum.",
         "Submit your business and resale information for review and private pricing access."
       ],
-      "disposition": "propose_brand_explore_only",
-      "note": "Actual backbar program, not merely retail wholesale. Sample-kit credentials apply; no free kit presumed for pre-launch founder."
+      "disposition": "promoted_brand_explore_only",
+      "note": "Actual backbar program, not merely retail wholesale. Sample-kit credentials apply; no free kit presumed for pre-launch founder.",
+      "release": "2026-11-30.library.7"
     },
     {
       "id": "aesthetic-back-bar",
@@ -114,8 +134,8 @@
         "Complete professional facial kits for estheticians and spas.",
         "There’s no minimum on back bar products."
       ],
-      "disposition": "propose_brand_and_kit_identities_only",
-      "note": "No minimum refers to backbar only. Keep prior independent mismatch visible."
+      "disposition": "held_pending_ordering_terms",
+      "note": "Claude verified kit names and SKUs, but not the recorded category description or no-minimum line. Keep out of published Explore rail."
     },
     {
       "id": "abb-must-haves",
@@ -147,13 +167,39 @@
       "triedOn": "2026-11-30",
       "disposition": "hold_universal_estimate",
       "note": "Claude independently reports $199 and fixed height. This retrieval failed; no new success date. Contextual option only after suitability and included-stool deduplication; do not lower universal Room estimate."
+    },
+    {
+      "id": "vee-luxe-peel",
+      "url": "https://veeluxespa.glossgenius.com/",
+      "disposition": "held_pending_current_browser_confirmation",
+      "evidence": [
+        {
+          "method": "Claude independent browser review",
+          "reviewedOn": "2026-11-30",
+          "reportedAmount": 250,
+          "minutes": 60,
+          "deposit": 50,
+          "reference": "docs/contracts/knowledge-operations-review.md"
+        },
+        {
+          "method": "ChatGPT public text retrieval, crawled last month",
+          "attemptedOn": "2026-11-30",
+          "observedAmount": 300,
+          "minutes": 60,
+          "deposit": 50,
+          "url": "https://veeluxespa.glossgenius.com/services",
+          "note": "Older cached reading does not supersede live browser review."
+        }
+      ],
+      "note": "Use the newer live-browser $250 as the proposed correction, but retain the hold until the exact current menu row is confirmed again. Deposit is not the service price."
     }
   ],
   "decisions": [
     "Propose all four skincare brands as optional neutral brand exploration records after independent review. No mandatory tiers or rankings.",
     "Keep treatment-specific brand selection and explicit reuse. No automatic copied packages.",
-    "Do not promote conflicted Celluma prices; exact device identity and commercial basis independently reviewed first. Earlier release candidate superseded for both device rows.",
+    "Celluma regular prices confirmed; hold both devices for professional-use fit and contextual comparison. No universal lowest-price recommendation.",
     "Never imply account availability, sample eligibility or product suitability for all founders.",
-    "Use readable brand text and approved local artwork; no hotlinks."
+    "Use readable brand text and approved local artwork; no hotlinks.",
+    "Release 7 promoted ID Skin, Christina and Simple Body; Aesthetic Back Bar remains held for ordering terms and package price/size review."
   ]
 }
