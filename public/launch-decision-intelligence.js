@@ -44,6 +44,8 @@
     if(!p.url) fail('A public product link is needed.');
     if(/%|\/(?:account|login|checkout|cart|orders?|share|private|invoice|quote|token)(?:\/|$)/i.test(p.url)) fail('Do not submit account, order or private links.');
     // No user ID, title, quote, price, notes or query string leaves this boundary.
+    // Pilot categories are controlled IDs, not customer-provided descriptions.
+    if(!['treatment-bed','website-booking'].includes(p.decisionId)) fail('Choose a supported research category.');
     return {url:p.url,category:p.decisionId,status:'pending_review'};
   }
   function fresh(e,asOf) {
@@ -237,6 +239,44 @@
     if(!selected||selected.included!==true||list(after.costs.lines).some(x=>x.id===base.id&&x.included===true)) fail('The canonical engine could not safely replace this cost. Review it in Costs.');
     return {version:VERSION,proposedSnapshot:proposed,beforeHash:before.hash,afterHash:after.hash,impact:comparePlanImpact(before,after),selected:copy(selected),requiresConfirmation:true};
   }
+  function normalizeCustomProducts(rows, costLines=[]) {
+    if(!Array.isArray(rows)||rows.length>30) fail('The saved-plan custom product limit is 30.');
+    const ids=new Set();
+    return rows.map(raw=>{
+      const p=normalizeCustomProduct(raw);
+      if(ids.has(p.id)) fail('Duplicate custom product ID.');
+      ids.add(p.id);
+      if(raw.costLineId!==undefined&&raw.costLineId!==null) {
+        if(!idOk(raw.costLineId)||!list(costLines).some(line=>line.id===raw.costLineId)) fail('Review the linked expense before saving this product.');
+        p.costLineId=raw.costLineId;
+      }
+      return p;
+    });
+  }
+  function addCustomProduct(snapshot,raw,costLineId) {
+    const proposed=copy(snapshot);
+    proposed.work=proposed.work||{};
+    const engine=proposed.work.engine||{v:1,migrated:false,items:{},confirmations:{},costLines:[],costComparisons:{},acknowledgements:[]};
+    const saved=normalizeCustomProducts(engine.customProducts||[],engine.costLines||[]);
+    const p=normalizeCustomProduct(raw);
+    if(saved.some(x=>x.id===p.id)) fail('This product already exists. Review its linked cost before changing it.');
+    if(costLineId!==undefined) p.costLineId=costLineId;
+    engine.customProducts=normalizeCustomProducts(saved.concat(p),engine.costLines||[]);
+    proposed.work.engine=engine;
+    return proposed;
+  }
+  function previewCustomProductChoice(adapter,snapshot,request,asOf) {
+    const p=normalizeCustomProduct(request.product);
+    const preview=previewCostChoice(adapter,snapshot,{
+      expectedPlanHash:request.expectedPlanHash,baseLineId:request.baseLineId,id:request.costLineId,
+      label:p.title,amount:p.amount,basis:p.basis,softwareCoverage:request.softwareCoverage,volume:request.volume
+    },asOf);
+    const proposed=addCustomProduct(preview.proposedSnapshot,p,preview.selected.id);
+    const after=adapter.buildSnapshot(proposed,{asOf});
+    // Metadata is private and does not create another expense.
+    if(after.hash!==preview.afterHash) fail('Custom metadata unexpectedly changed the canonical plan.');
+    return {...preview,proposedSnapshot:proposed,product:p};
+  }
   function compareCatalog(engine,catalog,request) {
     if(!catalog||catalog.schemaVersion!=='2.0-draft'||!Array.isArray(catalog.decisions)) fail('Load the reviewed decision catalog.');
     const d=catalog.decisions.find(x=>x.id===request.decisionId);
@@ -259,5 +299,5 @@
       privateCostOverrides:request.privateCostOverrides});
     return {...result,decisionId:d.id,catalogId:catalog.id,goal,scopeNote:d.scopeNote,catalogStatus:catalog.status};
   }
-  return {VERSION,compareOptions,compareCatalog,purchasingQueue,normalizeCustomProduct,researchSubmission,comparePlanImpact,previewCostChoice};
+  return {VERSION,compareOptions,compareCatalog,purchasingQueue,normalizeCustomProduct,normalizeCustomProducts,addCustomProduct,previewCustomProductChoice,researchSubmission,comparePlanImpact,previewCostChoice};
 });
