@@ -1,0 +1,1443 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-11-30",
+  "status": "internal_research_index_not_runtime_catalog",
+  "canonicalLibrary": "2026-11-30.library.4",
+  "researchFiles": [
+    "design/research/knowledge-expansion-pass-1.json",
+    "design/research/knowledge-expansion-pass-2.json",
+    "design/research/knowledge-expansion-pass-3.json",
+    "design/research/knowledge-expansion-pass-4.json"
+  ],
+  "counts": {
+    "existingCategories": 6,
+    "proposedCategories": 1,
+    "existingTreatments": 8,
+    "proposedTreatments": 23,
+    "sourceEntries": 98,
+    "heldCandidates": 64,
+    "draftMenus": 27,
+    "heldMenus": 2,
+    "publishedBrands": 17,
+    "publishedProducts": 28,
+    "publishedMenus": 46,
+    "ledgerRecords": 81
+  },
+  "candidateSubjectIndex": {
+    "candidate:botox-cosmetic": "trt:neurotoxin",
+    "candidate:xeomin": "trt:neurotoxin",
+    "candidate:daxxify": "trt:neurotoxin",
+    "candidate:letybo": "trt:neurotoxin",
+    "candidate:jeuveau": "trt:neurotoxin",
+    "candidate:dysport": "trt:neurotoxin",
+    "candidate:restylane-family": "trt:filler",
+    "candidate:sculptra": "trt:biostimulator",
+    "candidate:rha-family": "trt:filler",
+    "candidate:vi-peel-professional": "peels",
+    "candidate:pca-professional-peels": "peels",
+    "candidate:skin-script-glycolic": "peels",
+    "candidate:skin-script-lactic": "peels",
+    "candidate:skin-script-peels-bundle": "peels",
+    "candidate:dermalogica-pro-power-peel": "peels",
+    "candidate:glymed-peels": "peels",
+    "candidate:glownar-oxystream": "trt:oxygen-facial",
+    "candidate:zemits-adrinox": "trt:microcurrent",
+    "candidate:zemits-vivotite": "trt:microcurrent",
+    "candidate:skinact-diamond-existing": "trt:microdermabrasion",
+    "candidate:gentlemax-pro-plus": "trt:laser-hair-removal",
+    "candidate:gentlemax-pro": "trt:laser-hair-removal",
+    "candidate:gentlelase-pro": "trt:laser-hair-removal",
+    "candidate:gentleyag-pro": "trt:laser-hair-removal",
+    "candidate:cutera-excel-hr": "trt:laser-hair-removal",
+    "candidate:cutera-xeo-plus": "trt:ipl",
+    "candidate:lightsheer-quattro": "trt:laser-hair-removal",
+    "candidate:lumenis-m22": "trt:ipl",
+    "candidate:lumenis-stellar-m22": "trt:ipl",
+    "candidate:cynosure-elite-iq": "trt:laser-hair-removal",
+    "candidate:cynosure-clarity-ii": "trt:laser-hair-removal",
+    "candidate:cynosure-genius": "trt:rf-microneedling",
+    "candidate:inmode-morpheus8": "trt:rf-microneedling",
+    "candidate:inmode-morpheus8-90": "trt:rf-microneedling",
+    "candidate:sciton-mjoule": "trt:laser-resurfacing",
+    "candidate:sciton-joule": "trt:laser-resurfacing",
+    "candidate:sciton-moxi": "trt:laser-resurfacing",
+    "candidate:sciton-bbl-heroic": "trt:ipl",
+    "candidate:coolsculpting-elite": "trt:cryolipolysis",
+    "candidate:btl-899ms": "trt:muscle-stimulation",
+    "candidate:ulthera-prime-21": "trt:ultrasound-tightening",
+    "candidate:juvederm-voluma-xc": "trt:filler",
+    "candidate:juvederm-vollure-xc": "trt:filler",
+    "candidate:juvederm-volbella-xc": "trt:filler",
+    "candidate:juvederm-volux-xc": "trt:filler",
+    "candidate:skinvive": "trt:skin-booster",
+    "candidate:restylane-refyne": "trt:filler",
+    "candidate:restylane-defyne": "trt:filler",
+    "candidate:restylane-kysse": "trt:filler",
+    "candidate:restylane-contour": "trt:filler",
+    "candidate:restylane-lyft": "trt:filler",
+    "candidate:radiesse": "trt:biostimulator",
+    "candidate:belotero-balance-plus": "trt:filler",
+    "candidate:rha-redensity-eye-lido": "trt:filler",
+    "candidate:rha-redensity-eye": "trt:filler",
+    "candidate:thermage-flx": "trt:rf-tightening",
+    "candidate:candela-picoway": "trt:laser-tattoo-removal",
+    "candidate:alma-hybrid": "trt:laser-resurfacing",
+    "candidate:cutera-trusculpt-id": "trt:body-contouring",
+    "candidate:venus-legacy-pro": "trt:body-tightening",
+    "candidate:skin-script-blueberry-enzyme": "trt:enzyme-facial",
+    "candidate:skin-script-coconut-papaya-enzyme": "trt:enzyme-facial",
+    "candidate:skin-script-pineapple-enzyme": "trt:enzyme-facial",
+    "candidate:candela-vbeam-family": "trt:vascular-light"
+  },
+  "menuSubjectIndex": {
+    "price:exp1-kb-vi": "peels",
+    "price:exp1-land-vi": "peels",
+    "price:exp1-holistica-sorella": "peels",
+    "price:exp1-eden-glow": "peels",
+    "price:exp1-tiarra-peel": "peels",
+    "price:exp1-sugah-bio": "peels",
+    "price:exp1-vee-peel": "peels",
+    "price:exp1-eden-microderm": "trt:microdermabrasion",
+    "price:exp1-tiarra-microderm": "trt:microdermabrasion",
+    "price:exp1-sugah-microderm": "trt:microdermabrasion",
+    "price:exp2-defy-underarm": "trt:laser-hair-removal",
+    "price:exp2-defy-ipl": "trt:ipl",
+    "price:exp2-defy-co2": "trt:laser-resurfacing",
+    "price:exp2-defy-prp": "trt:prp-hair",
+    "price:exp2-defy-body": "trt:body-tightening",
+    "price:exp2-lbw-bbl": "trt:ipl",
+    "price:exp2-lbw-hybrid": "trt:laser-resurfacing",
+    "price:exp2-lbw-microderm": "trt:microdermabrasion",
+    "price:exp2-lbw-vi-advanced": "trt:medical-peel",
+    "price:exp2-cape-ipl": "trt:ipl",
+    "price:exp2-cape-underarms": "trt:laser-hair-removal",
+    "price:exp2-cape-ablative": "trt:laser-resurfacing",
+    "price:exp2-cape-prp": "trt:prp-hair",
+    "price:exp2-redbud-underarm": "trt:laser-hair-removal",
+    "price:exp2-dew-underarm": "trt:laser-hair-removal",
+    "price:exp2-opulence-neo": "trt:muscle-stimulation",
+    "price:exp2-opulence-classic": "trt:muscle-stimulation",
+    "price:exp2-cape-xeomin": "trt:neurotoxin",
+    "price:exp2-cape-lip": "trt:filler"
+  },
+  "identityAliases": [
+    {
+      "candidate": "candidate:skinact-diamond-existing",
+      "ledger": "MMV-016",
+      "action": "review existing record; never create duplicate"
+    },
+    {
+      "candidate": "candidate:sciton-mjoule",
+      "ledger": "MMV-025",
+      "action": "review existing record; never create duplicate"
+    },
+    {
+      "candidate": "candidate:restylane-family",
+      "action": "family index only, never count as an additional exact variant"
+    },
+    {
+      "candidate": "candidate:rha-family",
+      "action": "family index only, never count as an additional exact variant"
+    }
+  ],
+  "rows": [
+    {
+      "id": "skin",
+      "name": "Facials",
+      "parent": null,
+      "taxonomy": "existing",
+      "guideResearched": true,
+      "coverage": "published_partial",
+      "publishedSubjects": [
+        "brand:circadia",
+        "brand:face-reality",
+        "brand:skin-script",
+        "brand:glymed",
+        "brand:image",
+        "brand:dermaplanepro",
+        "brand:glownar",
+        "brand:zemits",
+        "brand:hydrafacial",
+        "brand:glo2facial",
+        "brand:skinact",
+        "brand:celluma",
+        "brand:lightstim",
+        "prod:circadia-dream",
+        "prod:circadia-luxe",
+        "prod:circadia-c2o2",
+        "prod:circadia-glass",
+        "prod:fr-training",
+        "prod:skin-script-hydrating-serum"
+      ],
+      "publishedLedgerRefs": [
+        "MMV-040"
+      ],
+      "publishedMenuIds": [
+        "price:seven-layer",
+        "price:revival",
+        "price:thalia",
+        "price:elite",
+        "price:emerald",
+        "price:skin-code-acne",
+        "price:glow-co-acne",
+        "price:revision-acne",
+        "price:skin-garage-acne",
+        "price:restore-hydrating",
+        "price:medbeauty-hydrating",
+        "price:skincraft-hydrating",
+        "price:skin-vida-hydro",
+        "price:beauty-habit-signature",
+        "price:beauty-habit-deluxe",
+        "price:beauty-habit-platinum",
+        "price:bene-quickie",
+        "price:bene-essential",
+        "price:glow-co-dermaplaning",
+        "price:medbeauty-dermaplaning",
+        "price:skin-vida-dermaplaning",
+        "price:skincraft-dermaplaning",
+        "price:innate-dermaplaning",
+        "price:esthetics-lab-led",
+        "price:miami-blue-led",
+        "price:este-led",
+        "price:esthetics-lab-signature",
+        "price:skin-vida-custom",
+        "price:indulgences-signature",
+        "price:sonu-signature",
+        "price:skincense-signature",
+        "price:lux-signature",
+        "price:indulgences-acne",
+        "price:angel-acne",
+        "price:emerald-ivory-hydrating"
+      ],
+      "heldCandidateIds": [
+        "candidate:glownar-oxystream",
+        "candidate:zemits-adrinox",
+        "candidate:zemits-vivotite",
+        "candidate:skinact-diamond-existing",
+        "candidate:skin-script-blueberry-enzyme",
+        "candidate:skin-script-coconut-papaya-enzyme",
+        "candidate:skin-script-pineapple-enzyme"
+      ],
+      "draftMenuIds": [
+        "price:exp1-eden-microderm",
+        "price:exp1-tiarra-microderm",
+        "price:exp1-sugah-microderm",
+        "price:exp2-lbw-microderm"
+      ],
+      "heldMenuIds": [],
+      "safetyReviewIds": [],
+      "gaps": [
+        "Independent model, manufacturer, availability and use review needed for held candidates; none is a purchase recommendation.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "micro",
+      "name": "Microneedling",
+      "parent": null,
+      "taxonomy": "existing",
+      "guideResearched": true,
+      "coverage": "published_partial",
+      "publishedSubjects": [
+        "brand:crown",
+        "brand:candela",
+        "brand:refine-usa",
+        "brand:dermalogica"
+      ],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [
+        "price:mint",
+        "price:sway",
+        "price:austin-ps",
+        "price:dmr",
+        "price:wellnest",
+        "price:dewskin-face",
+        "price:dewskin-neck",
+        "price:luxe-looks-face",
+        "price:luxe-looks-neck"
+      ],
+      "heldCandidateIds": [],
+      "draftMenuIds": [],
+      "heldMenuIds": [],
+      "safetyReviewIds": [
+        "safety:micro-combinations"
+      ],
+      "gaps": [
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "peels",
+      "name": "Chemical peels",
+      "parent": null,
+      "taxonomy": "existing",
+      "guideResearched": false,
+      "coverage": "published_partial",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [
+        "price:miami-blue-peel-30",
+        "price:miami-blue-peel-60"
+      ],
+      "heldCandidateIds": [
+        "candidate:vi-peel-professional",
+        "candidate:pca-professional-peels",
+        "candidate:skin-script-glycolic",
+        "candidate:skin-script-lactic",
+        "candidate:skin-script-peels-bundle",
+        "candidate:dermalogica-pro-power-peel",
+        "candidate:glymed-peels"
+      ],
+      "draftMenuIds": [
+        "price:exp1-kb-vi",
+        "price:exp1-land-vi",
+        "price:exp1-holistica-sorella",
+        "price:exp1-eden-glow",
+        "price:exp1-tiarra-peel",
+        "price:exp1-sugah-bio",
+        "price:exp1-vee-peel",
+        "price:exp2-lbw-vi-advanced"
+      ],
+      "heldMenuIds": [],
+      "safetyReviewIds": [
+        "safety:peels"
+      ],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "Independent model, manufacturer, availability and use review needed for held candidates; none is a purchase recommendation.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "inject",
+      "name": "Injectables",
+      "parent": null,
+      "taxonomy": "existing",
+      "guideResearched": false,
+      "coverage": "draft_evidence",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [
+        "candidate:botox-cosmetic",
+        "candidate:xeomin",
+        "candidate:daxxify",
+        "candidate:letybo",
+        "candidate:jeuveau",
+        "candidate:dysport",
+        "candidate:restylane-family",
+        "candidate:sculptra",
+        "candidate:rha-family",
+        "candidate:juvederm-voluma-xc",
+        "candidate:juvederm-vollure-xc",
+        "candidate:juvederm-volbella-xc",
+        "candidate:juvederm-volux-xc",
+        "candidate:skinvive",
+        "candidate:restylane-refyne",
+        "candidate:restylane-defyne",
+        "candidate:restylane-kysse",
+        "candidate:restylane-contour",
+        "candidate:restylane-lyft",
+        "candidate:radiesse",
+        "candidate:belotero-balance-plus",
+        "candidate:rha-redensity-eye-lido",
+        "candidate:rha-redensity-eye"
+      ],
+      "draftMenuIds": [],
+      "heldMenuIds": [
+        "price:exp2-cape-xeomin",
+        "price:exp2-cape-lip"
+      ],
+      "safetyReviewIds": [
+        "safety:counterfeit"
+      ],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Independent model, manufacturer, availability and use review needed for held candidates; none is a purchase recommendation.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "devices",
+      "name": "Laser and energy treatments",
+      "parent": null,
+      "taxonomy": "existing",
+      "guideResearched": false,
+      "coverage": "draft_evidence",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [
+        "candidate:gentlemax-pro-plus",
+        "candidate:gentlemax-pro",
+        "candidate:gentlelase-pro",
+        "candidate:gentleyag-pro",
+        "candidate:cutera-excel-hr",
+        "candidate:cutera-xeo-plus",
+        "candidate:lightsheer-quattro",
+        "candidate:lumenis-m22",
+        "candidate:lumenis-stellar-m22",
+        "candidate:cynosure-elite-iq",
+        "candidate:cynosure-clarity-ii",
+        "candidate:cynosure-genius",
+        "candidate:inmode-morpheus8",
+        "candidate:inmode-morpheus8-90",
+        "candidate:sciton-mjoule",
+        "candidate:sciton-joule",
+        "candidate:sciton-moxi",
+        "candidate:sciton-bbl-heroic",
+        "candidate:ulthera-prime-21",
+        "candidate:thermage-flx",
+        "candidate:candela-picoway",
+        "candidate:alma-hybrid",
+        "candidate:candela-vbeam-family"
+      ],
+      "draftMenuIds": [
+        "price:exp2-defy-underarm",
+        "price:exp2-defy-ipl",
+        "price:exp2-defy-co2",
+        "price:exp2-lbw-bbl",
+        "price:exp2-lbw-hybrid",
+        "price:exp2-cape-ipl",
+        "price:exp2-cape-underarms",
+        "price:exp2-cape-ablative",
+        "price:exp2-redbud-underarm",
+        "price:exp2-dew-underarm"
+      ],
+      "heldMenuIds": [],
+      "safetyReviewIds": [
+        "safety:rf-2025"
+      ],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Independent model, manufacturer, availability and use review needed for held candidates; none is a purchase recommendation.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "body",
+      "name": "Body treatments",
+      "parent": null,
+      "taxonomy": "existing",
+      "guideResearched": false,
+      "coverage": "draft_evidence",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [
+        "candidate:coolsculpting-elite",
+        "candidate:btl-899ms",
+        "candidate:cutera-trusculpt-id",
+        "candidate:venus-legacy-pro"
+      ],
+      "draftMenuIds": [
+        "price:exp2-defy-body",
+        "price:exp2-opulence-neo",
+        "price:exp2-opulence-classic"
+      ],
+      "heldMenuIds": [],
+      "safetyReviewIds": [],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Independent model, manufacturer, availability and use review needed for held candidates; none is a purchase recommendation.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "proposed:regenerative",
+      "name": "Regenerative aesthetics",
+      "parent": null,
+      "taxonomy": "proposed",
+      "guideResearched": false,
+      "coverage": "draft_evidence",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [],
+      "draftMenuIds": [
+        "price:exp2-defy-prp",
+        "price:exp2-cape-prp"
+      ],
+      "heldMenuIds": [],
+      "safetyReviewIds": [
+        "safety:micro-combinations"
+      ],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Additional direct product or service evidence needed, or record not-applicable with reason.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "trt:signature",
+      "name": "Signature facial",
+      "parent": "skin",
+      "taxonomy": "existing",
+      "coverage": "published_partial",
+      "publishedSubjects": [
+        "brand:circadia",
+        "prod:circadia-dream",
+        "prod:circadia-luxe"
+      ],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [
+        "price:seven-layer",
+        "price:revival",
+        "price:thalia",
+        "price:elite",
+        "price:emerald",
+        "price:esthetics-lab-signature",
+        "price:skin-vida-custom",
+        "price:indulgences-signature",
+        "price:sonu-signature",
+        "price:skincense-signature",
+        "price:lux-signature"
+      ],
+      "heldCandidateIds": [],
+      "draftMenuIds": [],
+      "heldMenuIds": [],
+      "safetyReviewIds": [],
+      "gaps": [
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "trt:hydrating",
+      "name": "Hydrating facial",
+      "parent": "skin",
+      "taxonomy": "existing",
+      "coverage": "published_partial",
+      "publishedSubjects": [
+        "brand:circadia",
+        "prod:circadia-glass",
+        "prod:skin-script-hydrating-serum"
+      ],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [
+        "price:restore-hydrating",
+        "price:medbeauty-hydrating",
+        "price:skincraft-hydrating",
+        "price:emerald-ivory-hydrating"
+      ],
+      "heldCandidateIds": [],
+      "draftMenuIds": [],
+      "heldMenuIds": [],
+      "safetyReviewIds": [],
+      "gaps": [
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "trt:acne",
+      "name": "Acne-focused facial",
+      "parent": "skin",
+      "taxonomy": "existing",
+      "coverage": "published_partial",
+      "publishedSubjects": [
+        "brand:circadia",
+        "brand:face-reality",
+        "prod:circadia-c2o2",
+        "prod:fr-training"
+      ],
+      "publishedLedgerRefs": [
+        "MMV-040"
+      ],
+      "publishedMenuIds": [
+        "price:skin-code-acne",
+        "price:glow-co-acne",
+        "price:revision-acne",
+        "price:skin-garage-acne",
+        "price:indulgences-acne",
+        "price:angel-acne"
+      ],
+      "heldCandidateIds": [],
+      "draftMenuIds": [],
+      "heldMenuIds": [],
+      "safetyReviewIds": [],
+      "gaps": [
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "trt:hydro",
+      "name": "Hydrodermabrasion",
+      "parent": "skin",
+      "taxonomy": "existing",
+      "coverage": "published_partial",
+      "publishedSubjects": [
+        "brand:glownar",
+        "brand:zemits",
+        "brand:hydrafacial",
+        "brand:glo2facial",
+        "brand:skinact"
+      ],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [
+        "price:skin-vida-hydro",
+        "price:beauty-habit-signature",
+        "price:beauty-habit-deluxe",
+        "price:beauty-habit-platinum",
+        "price:bene-quickie",
+        "price:bene-essential"
+      ],
+      "heldCandidateIds": [],
+      "draftMenuIds": [],
+      "heldMenuIds": [],
+      "safetyReviewIds": [],
+      "gaps": [
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "trt:dermaplaning",
+      "name": "Dermaplaning",
+      "parent": "skin",
+      "taxonomy": "existing",
+      "coverage": "published_partial",
+      "publishedSubjects": [
+        "brand:dermaplanepro"
+      ],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [
+        "price:glow-co-dermaplaning",
+        "price:medbeauty-dermaplaning",
+        "price:skin-vida-dermaplaning",
+        "price:skincraft-dermaplaning",
+        "price:innate-dermaplaning"
+      ],
+      "heldCandidateIds": [],
+      "draftMenuIds": [],
+      "heldMenuIds": [],
+      "safetyReviewIds": [],
+      "gaps": [
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "trt:led",
+      "name": "LED-enhanced facial",
+      "parent": "skin",
+      "taxonomy": "existing",
+      "coverage": "published_partial",
+      "publishedSubjects": [
+        "brand:celluma",
+        "brand:lightstim"
+      ],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [
+        "price:esthetics-lab-led",
+        "price:miami-blue-led",
+        "price:este-led"
+      ],
+      "heldCandidateIds": [],
+      "draftMenuIds": [],
+      "heldMenuIds": [],
+      "safetyReviewIds": [],
+      "gaps": [
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "trt:neurotoxin",
+      "name": "Neurotoxin services",
+      "parent": "inject",
+      "taxonomy": "existing",
+      "coverage": "draft_evidence",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [
+        "candidate:botox-cosmetic",
+        "candidate:xeomin",
+        "candidate:daxxify",
+        "candidate:letybo",
+        "candidate:jeuveau",
+        "candidate:dysport"
+      ],
+      "draftMenuIds": [],
+      "heldMenuIds": [
+        "price:exp2-cape-xeomin"
+      ],
+      "safetyReviewIds": [
+        "safety:counterfeit"
+      ],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Independent model, manufacturer, availability and use review needed for held candidates; none is a purchase recommendation.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "trt:filler",
+      "name": "Dermal filler services",
+      "parent": "inject",
+      "taxonomy": "existing",
+      "coverage": "draft_evidence",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [
+        "candidate:restylane-family",
+        "candidate:rha-family",
+        "candidate:juvederm-voluma-xc",
+        "candidate:juvederm-vollure-xc",
+        "candidate:juvederm-volbella-xc",
+        "candidate:juvederm-volux-xc",
+        "candidate:restylane-refyne",
+        "candidate:restylane-defyne",
+        "candidate:restylane-kysse",
+        "candidate:restylane-contour",
+        "candidate:restylane-lyft",
+        "candidate:belotero-balance-plus",
+        "candidate:rha-redensity-eye-lido",
+        "candidate:rha-redensity-eye"
+      ],
+      "draftMenuIds": [],
+      "heldMenuIds": [
+        "price:exp2-cape-lip"
+      ],
+      "safetyReviewIds": [],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Independent model, manufacturer, availability and use review needed for held candidates; none is a purchase recommendation.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "trt:microdermabrasion",
+      "name": "Microdermabrasion",
+      "parent": "skin",
+      "taxonomy": "proposed",
+      "coverage": "draft_evidence",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [
+        "candidate:skinact-diamond-existing"
+      ],
+      "draftMenuIds": [
+        "price:exp1-eden-microderm",
+        "price:exp1-tiarra-microderm",
+        "price:exp1-sugah-microderm",
+        "price:exp2-lbw-microderm"
+      ],
+      "heldMenuIds": [],
+      "safetyReviewIds": [],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Independent model, manufacturer, availability and use review needed for held candidates; none is a purchase recommendation.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "trt:oxygen-facial",
+      "name": "Oxygen facials",
+      "parent": "skin",
+      "taxonomy": "proposed",
+      "coverage": "draft_evidence",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [
+        "candidate:glownar-oxystream"
+      ],
+      "draftMenuIds": [],
+      "heldMenuIds": [],
+      "safetyReviewIds": [],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Independent model, manufacturer, availability and use review needed for held candidates; none is a purchase recommendation.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "trt:microcurrent",
+      "name": "Microcurrent facials",
+      "parent": "skin",
+      "taxonomy": "proposed",
+      "coverage": "draft_evidence",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [
+        "candidate:zemits-adrinox",
+        "candidate:zemits-vivotite"
+      ],
+      "draftMenuIds": [],
+      "heldMenuIds": [],
+      "safetyReviewIds": [],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Independent model, manufacturer, availability and use review needed for held candidates; none is a purchase recommendation.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "trt:enzyme-facial",
+      "name": "Enzyme facials",
+      "parent": "skin",
+      "taxonomy": "proposed",
+      "coverage": "draft_evidence",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [
+        "candidate:skin-script-blueberry-enzyme",
+        "candidate:skin-script-coconut-papaya-enzyme",
+        "candidate:skin-script-pineapple-enzyme"
+      ],
+      "draftMenuIds": [],
+      "heldMenuIds": [],
+      "safetyReviewIds": [],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent.",
+        "Independent identity, configuration, availability, scope and pricing review needed; no purchase recommendation.",
+        "Independent identity, configuration, availability, scope and pricing review needed; no purchase recommendation.",
+        "Independent identity, configuration, availability, scope and pricing review needed; no purchase recommendation."
+      ]
+    },
+    {
+      "id": "trt:biostimulator",
+      "name": "Biostimulator services",
+      "parent": "inject",
+      "taxonomy": "proposed",
+      "coverage": "draft_evidence",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [
+        "candidate:sculptra",
+        "candidate:radiesse"
+      ],
+      "draftMenuIds": [],
+      "heldMenuIds": [],
+      "safetyReviewIds": [],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Independent model, manufacturer, availability and use review needed for held candidates; none is a purchase recommendation.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "trt:rf-microneedling",
+      "name": "RF microneedling",
+      "parent": "devices",
+      "taxonomy": "proposed",
+      "coverage": "draft_evidence",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [
+        "candidate:cynosure-genius",
+        "candidate:inmode-morpheus8",
+        "candidate:inmode-morpheus8-90"
+      ],
+      "draftMenuIds": [],
+      "heldMenuIds": [],
+      "safetyReviewIds": [
+        "safety:rf-2025"
+      ],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Independent model, manufacturer, availability and use review needed for held candidates; none is a purchase recommendation.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "trt:laser-hair-removal",
+      "name": "Laser hair removal",
+      "parent": "devices",
+      "taxonomy": "proposed",
+      "coverage": "draft_evidence",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [
+        "candidate:gentlemax-pro-plus",
+        "candidate:gentlemax-pro",
+        "candidate:gentlelase-pro",
+        "candidate:gentleyag-pro",
+        "candidate:cutera-excel-hr",
+        "candidate:lightsheer-quattro",
+        "candidate:cynosure-elite-iq",
+        "candidate:cynosure-clarity-ii"
+      ],
+      "draftMenuIds": [
+        "price:exp2-defy-underarm",
+        "price:exp2-cape-underarms",
+        "price:exp2-redbud-underarm",
+        "price:exp2-dew-underarm"
+      ],
+      "heldMenuIds": [],
+      "safetyReviewIds": [],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Independent model, manufacturer, availability and use review needed for held candidates; none is a purchase recommendation.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "trt:ipl",
+      "name": "IPL and BBL",
+      "parent": "devices",
+      "taxonomy": "proposed",
+      "coverage": "draft_evidence",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [
+        "candidate:cutera-xeo-plus",
+        "candidate:lumenis-m22",
+        "candidate:lumenis-stellar-m22",
+        "candidate:sciton-bbl-heroic"
+      ],
+      "draftMenuIds": [
+        "price:exp2-defy-ipl",
+        "price:exp2-lbw-bbl",
+        "price:exp2-cape-ipl"
+      ],
+      "heldMenuIds": [],
+      "safetyReviewIds": [],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Independent model, manufacturer, availability and use review needed for held candidates; none is a purchase recommendation.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "trt:laser-resurfacing",
+      "name": "Laser resurfacing",
+      "parent": "devices",
+      "taxonomy": "proposed",
+      "coverage": "draft_evidence",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [
+        "candidate:sciton-mjoule",
+        "candidate:sciton-joule",
+        "candidate:sciton-moxi",
+        "candidate:alma-hybrid"
+      ],
+      "draftMenuIds": [
+        "price:exp2-defy-co2",
+        "price:exp2-lbw-hybrid",
+        "price:exp2-cape-ablative"
+      ],
+      "heldMenuIds": [],
+      "safetyReviewIds": [],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Independent model, manufacturer, availability and use review needed for held candidates; none is a purchase recommendation.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "trt:body-contouring",
+      "name": "Body contouring",
+      "parent": "body",
+      "taxonomy": "proposed",
+      "coverage": "draft_evidence",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [
+        "candidate:cutera-trusculpt-id"
+      ],
+      "draftMenuIds": [],
+      "heldMenuIds": [],
+      "safetyReviewIds": [],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Independent model, manufacturer, availability and use review needed for held candidates; none is a purchase recommendation.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "trt:body-tightening",
+      "name": "Body skin tightening",
+      "parent": "body",
+      "taxonomy": "proposed",
+      "coverage": "draft_evidence",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [
+        "candidate:venus-legacy-pro"
+      ],
+      "draftMenuIds": [
+        "price:exp2-defy-body"
+      ],
+      "heldMenuIds": [],
+      "safetyReviewIds": [],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Independent model, manufacturer, availability and use review needed for held candidates; none is a purchase recommendation.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "trt:superficial-peel",
+      "name": "Superficial chemical peels",
+      "parent": "peels",
+      "taxonomy": "proposed",
+      "coverage": "draft_context_only",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [],
+      "draftMenuIds": [],
+      "heldMenuIds": [],
+      "safetyReviewIds": [
+        "safety:peels"
+      ],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Additional direct product or service evidence needed, or record not-applicable with reason.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ],
+      "contextEvidence": {
+        "subject": "trt:superficial-peel",
+        "sources": [
+          "exp4:cleveland-superficial",
+          "exp1:fda-peels"
+        ],
+        "status": "review_required",
+        "note": "Retain separate service classification, but exact product-to-depth and legal scope links are not established."
+      }
+    },
+    {
+      "id": "trt:medical-peel",
+      "name": "Medical chemical peel services",
+      "parent": "peels",
+      "taxonomy": "proposed",
+      "coverage": "draft_evidence",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [],
+      "draftMenuIds": [
+        "price:exp2-lbw-vi-advanced"
+      ],
+      "heldMenuIds": [],
+      "safetyReviewIds": [
+        "safety:peels"
+      ],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Additional direct product or service evidence needed, or record not-applicable with reason.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "trt:laser-tattoo-removal",
+      "name": "Laser tattoo removal",
+      "parent": "devices",
+      "taxonomy": "proposed",
+      "coverage": "draft_evidence",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [
+        "candidate:candela-picoway"
+      ],
+      "draftMenuIds": [],
+      "heldMenuIds": [],
+      "safetyReviewIds": [],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Independent model, manufacturer, availability and use review needed for held candidates; none is a purchase recommendation.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "trt:vascular-light",
+      "name": "Vascular and pigment light treatments",
+      "parent": "devices",
+      "taxonomy": "proposed",
+      "coverage": "draft_evidence",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [
+        "candidate:candela-vbeam-family"
+      ],
+      "draftMenuIds": [],
+      "heldMenuIds": [],
+      "safetyReviewIds": [],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent.",
+        "Independent identity, configuration, availability, scope and pricing review needed; no purchase recommendation."
+      ]
+    },
+    {
+      "id": "trt:ultrasound-tightening",
+      "name": "Focused ultrasound skin tightening",
+      "parent": "devices",
+      "taxonomy": "proposed",
+      "coverage": "draft_evidence",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [
+        "candidate:ulthera-prime-21"
+      ],
+      "draftMenuIds": [],
+      "heldMenuIds": [],
+      "safetyReviewIds": [],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Independent model, manufacturer, availability and use review needed for held candidates; none is a purchase recommendation.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "trt:rf-tightening",
+      "name": "Non-needle radiofrequency tightening",
+      "parent": "devices",
+      "taxonomy": "proposed",
+      "coverage": "draft_evidence",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [
+        "candidate:thermage-flx"
+      ],
+      "draftMenuIds": [],
+      "heldMenuIds": [],
+      "safetyReviewIds": [],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Independent model, manufacturer, availability and use review needed for held candidates; none is a purchase recommendation.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "trt:cryolipolysis",
+      "name": "Cryolipolysis",
+      "parent": "body",
+      "taxonomy": "proposed",
+      "coverage": "draft_evidence",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [
+        "candidate:coolsculpting-elite"
+      ],
+      "draftMenuIds": [],
+      "heldMenuIds": [],
+      "safetyReviewIds": [],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Independent model, manufacturer, availability and use review needed for held candidates; none is a purchase recommendation.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "trt:muscle-stimulation",
+      "name": "Electromagnetic muscle stimulation",
+      "parent": "body",
+      "taxonomy": "proposed",
+      "coverage": "draft_evidence",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [
+        "candidate:btl-899ms"
+      ],
+      "draftMenuIds": [
+        "price:exp2-opulence-neo",
+        "price:exp2-opulence-classic"
+      ],
+      "heldMenuIds": [],
+      "safetyReviewIds": [],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Independent model, manufacturer, availability and use review needed for held candidates; none is a purchase recommendation.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "trt:prp",
+      "name": "PRP services",
+      "parent": "proposed:regenerative",
+      "taxonomy": "proposed",
+      "coverage": "explicit_safety_hold",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [],
+      "draftMenuIds": [],
+      "heldMenuIds": [],
+      "safetyReviewIds": [
+        "safety:micro-combinations"
+      ],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Additional direct product or service evidence needed, or record not-applicable with reason.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ],
+      "contextEvidence": {
+        "subject": "trt:prp",
+        "exclusions": [
+          "hold:regen-bct-bone-graft",
+          "hold:regen-bmc-bone-graft"
+        ],
+        "status": "held",
+        "note": "No supported aesthetic purchasing record from these filings."
+      }
+    },
+    {
+      "id": "trt:prf",
+      "name": "PRF services",
+      "parent": "proposed:regenerative",
+      "taxonomy": "proposed",
+      "coverage": "explicit_safety_hold",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [],
+      "draftMenuIds": [],
+      "heldMenuIds": [],
+      "safetyReviewIds": [
+        "safety:micro-combinations"
+      ],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Additional direct product or service evidence needed, or record not-applicable with reason.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ],
+      "contextEvidence": {
+        "subject": "trt:prf",
+        "exclusions": [
+          "hold:regen-bct-bone-graft",
+          "hold:regen-bmc-bone-graft"
+        ],
+        "status": "held",
+        "note": "No supported aesthetic purchasing record from these filings."
+      }
+    },
+    {
+      "id": "trt:prp-hair",
+      "name": "PRP hair-restoration services",
+      "parent": "proposed:regenerative",
+      "taxonomy": "proposed",
+      "coverage": "draft_evidence",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [],
+      "draftMenuIds": [
+        "price:exp2-defy-prp",
+        "price:exp2-cape-prp"
+      ],
+      "heldMenuIds": [],
+      "safetyReviewIds": [
+        "safety:micro-combinations"
+      ],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Additional direct product or service evidence needed, or record not-applicable with reason.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    },
+    {
+      "id": "trt:skin-booster",
+      "name": "Skin booster services",
+      "parent": "inject",
+      "taxonomy": "proposed",
+      "coverage": "draft_evidence",
+      "publishedSubjects": [],
+      "publishedLedgerRefs": [],
+      "publishedMenuIds": [],
+      "heldCandidateIds": [
+        "candidate:skinvive"
+      ],
+      "draftMenuIds": [],
+      "heldMenuIds": [],
+      "safetyReviewIds": [],
+      "gaps": [
+        "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
+        "No published comparable service-price observation for this subject.",
+        "Independent model, manufacturer, availability and use review needed for held candidates; none is a purchase recommendation.",
+        "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
+        "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
+        "Reviewed local brand/product imagery remains outstanding wherever absent."
+      ]
+    }
+  ],
+  "safetyReviewIds": [
+    "safety:fda-advance-729267",
+    "safety:rf-2025",
+    "safety:micro-combinations",
+    "safety:exosomes",
+    "safety:peels",
+    "safety:counterfeit"
+  ],
+  "jurisdictionReview": [
+    {
+      "jurisdiction": "MA",
+      "kind": "facility_and_professional_scope",
+      "status": "review_required",
+      "sources": [
+        "exp1:ma-advisory",
+        "exp2:ma-salon-reg",
+        "exp2:ma-salon"
+      ]
+    },
+    {
+      "jurisdiction": "RI",
+      "kind": "facility_and_professional_scope",
+      "status": "review_required",
+      "sources": [
+        "exp2:ri-facility",
+        "exp2:ri-guidance",
+        "exp2:ri-scope"
+      ]
+    },
+    {
+      "jurisdiction": "FL",
+      "kind": "electrology_facility",
+      "status": "review_required",
+      "sources": [
+        "exp2:fl-electrology"
+      ]
+    },
+    {
+      "jurisdiction": "US",
+      "kind": "occupational_exposure",
+      "status": "review_required",
+      "sources": [
+        "exp1:osha-bbp"
+      ]
+    }
+  ],
+  "excludedEvidence": [
+    "hold:regen-bct-bone-graft",
+    "hold:regen-bmc-bone-graft"
+  ],
+  "capitalProtection": [
+    "Do not equate lower price with professional suitability.",
+    "Consider deferral, suitable existing assets and permitted shared/rental options where supported; do not assume financing or affordability.",
+    "Keep professional account, quote, regular, retail, financing, promotion and delivered cost distinct."
+  ],
+  "validation": {
+    "subjectRows": 38,
+    "validReferences": true,
+    "uniqueIds": true,
+    "positiveDraftMenuAmounts": true,
+    "allCandidatesHeld": true,
+    "canonicalPromotion": "none",
+    "independentBrowser": "not_run",
+    "additionalPass": {
+      "sourceIdsUnique": true,
+      "allCandidatesHeld": true,
+      "allSubjectsMapped": true,
+      "canonicalPromotion": "none"
+    }
+  }
+}

@@ -1,0 +1,2103 @@
+{
+  "schemaVersion": 1,
+  "status": "draft_pending_independent_review",
+  "asOf": "2026-11-30",
+  "baseLibrary": "2026-11-30.library.4",
+  "extends": "design/research/knowledge-expansion-pass-1.json",
+  "scope": "US business-planning research. Do not promote these records directly or interpret regulatory identity as an authorization to perform treatment.",
+  "sources": [
+    {
+      "id": "exp2:fda-zeltiq",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?id=K233732",
+      "shows": [
+        "CoolSculpting Elite System",
+        "K233732"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "FDA identity; exact configuration, label and current commercial status separate."
+    },
+    {
+      "id": "exp2:fda-btl",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K240234",
+      "shows": [
+        "BTL-899MS",
+        "K240234"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "FDA identity only; exact marketing configuration and intended use need confirmation."
+    },
+    {
+      "id": "exp2:fda-ulthera-prime",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K250418",
+      "shows": [
+        "Ulthera System (UC-1 Control Unit PRIME Model 2.1)",
+        "K250418"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Do not infer compatibility with older Ulthera systems."
+    },
+    {
+      "id": "exp2:fda-ulthera-2026",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?id=K260618",
+      "shows": [
+        "Ulthera® System",
+        "K260618"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Later filing; not evidence that every PRIME model is the same."
+    },
+    {
+      "id": "exp2:fda-genius",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm?ID=K253484",
+      "shows": [
+        "LUTRONIC GENIUS",
+        "K253484"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Exact device identity; no extrapolation from brand claims."
+    },
+    {
+      "id": "exp2:fda-morpheus",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K231790",
+      "shows": [
+        "The InMode System with the Morpheus8 Applicators",
+        "K231790"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Do not assume applicator interchangeability."
+    },
+    {
+      "id": "exp2:fda-morpheus90",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K240017",
+      "shows": [
+        "InMode System with the Morpheus8 90 Applicator",
+        "K240017"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Separate regulatory record."
+    },
+    {
+      "id": "exp2:candela-gentle",
+      "url": "https://candelamedical.com/products/gentle-pro-series/",
+      "shows": [
+        "GentleMax Pro Plus",
+        "GentleMax Pro",
+        "GentleLase Pro",
+        "GentleYag Pro"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Manufacturer lists separate models. No quoted price or verified regulatory ID for exact configuration in this source."
+    },
+    {
+      "id": "exp2:cutera-excel",
+      "url": "https://cutera.com/us-en/products/excel-hr/",
+      "shows": [
+        "excel HR",
+        "Hair removal, pigmented lesions, vascular lesions"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Marketing and label summary; verify FDA record and actual configuration."
+    },
+    {
+      "id": "exp2:cutera-xeo",
+      "url": "https://cutera.com/us-en/treatments/hair-removal-solutions/",
+      "shows": [
+        "xeo+",
+        "multi-application laser- and light-based platform"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Configuration candidate only."
+    },
+    {
+      "id": "exp2:lumenis-lightsheer",
+      "url": "https://lumenis.com/aesthetics/products/lightsheer-quattro/",
+      "shows": [
+        "QUATTRO",
+        "Laser Hair Removal Device for All Skin Types"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Manufacturer identity. Do not repeat universal suitability claim."
+    },
+    {
+      "id": "exp2:lumenis-m22",
+      "url": "https://lumenis.com/aesthetics/products/m22/",
+      "shows": [
+        "Modular Aesthetic Laser Multi-Application Platform",
+        "Universal IPL",
+        "ResurFX"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Base platform and modules must be distinct."
+    },
+    {
+      "id": "exp2:lumenis-stellar",
+      "url": "https://lumenis.com/aesthetics/products/stellar-m22/",
+      "shows": [
+        "Stellar M22",
+        "FOUR TECHNOLOGIES"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Separate platform from M22; exact included modules need quote."
+    },
+    {
+      "id": "exp2:cynosure-elite",
+      "url": "https://www.cynosure.com/product/elite-iq/",
+      "shows": [
+        "Elite iQ",
+        "Check with your local representative for availability."
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "No commercial quote obtained."
+    },
+    {
+      "id": "exp2:cynosure-clarity",
+      "url": "https://www.cynosure.com/product/clarity-ii/",
+      "shows": [
+        "Clarity II",
+        "laser hair removal (LHR) platform"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Manufacturer identity and marketing scope only."
+    },
+    {
+      "id": "exp2:cynosure-genius",
+      "url": "https://www.cynosure.com/product/genius/",
+      "shows": [
+        "Delegation law varies by state and energy-based platform",
+        "Lutronic Genius RF microneedling system"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Pair with FDA safety notice; no clinical settings retained."
+    },
+    {
+      "id": "exp2:sciton-platform",
+      "url": "https://sciton.com/joule/",
+      "shows": [
+        "mJOULE",
+        "JOULE",
+        "BBL HEROic",
+        "MOXI"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Existing ledger MMV-025 is mJOULE. Platform and installed modules are not independent full machines."
+    },
+    {
+      "id": "exp2:sciton-moxi",
+      "url": "https://sciton.com/moxi/",
+      "shows": [
+        "MOXI",
+        "Non-Ablative Laser Energy"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Handpiece/service identity candidate; confirm platform and included option."
+    },
+    {
+      "id": "exp2:fda-allergan",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P110033S102",
+      "shows": [
+        "Juvéderm Voluma XC",
+        "Juvéderm Vollure XC",
+        "Juvéderm Volbella XC",
+        "Juvéderm Volux XC",
+        "SKINVIVE by Juvéderm",
+        "P110033",
+        "S102"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Supplement names variants; not current indications, inventory or pricing."
+    },
+    {
+      "id": "exp2:fda-skinvive",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?ID=P110033S099",
+      "shows": [
+        "SKINVIVE by JUVEDERM",
+        "P110033",
+        "S099"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Label supplement dated June 11 2026; use current full labeling in independent clinical review."
+    },
+    {
+      "id": "exp2:fda-restylane-variants",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P140029S056",
+      "shows": [
+        "Restylane® Refyne",
+        "Restylane® Defyne",
+        "Restylane® Kysse",
+        "Restylane® Contour",
+        "P140029",
+        "S056"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Regulatory identity; separate variants; raw-material process change does not establish finished-product storage period."
+    },
+    {
+      "id": "exp2:fda-restylane-lyft",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?ID=P040024S142",
+      "shows": [
+        "Restylane® Lyft with Lidocaine",
+        "P040024",
+        "S142"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Identity only."
+    },
+    {
+      "id": "exp2:fda-radiesse",
+      "url": "https://www.accessdata.fda.gov/SCRIPTS/cdrh/cfdocs/cfpma/pma.cfm?ID=P050052S162",
+      "shows": [
+        "RADIESSE® Injectable Implant",
+        "P050052",
+        "S162"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Label supplement dated March 31 2026; no procedure details retained."
+    },
+    {
+      "id": "exp2:fda-belotero",
+      "url": "https://www.fda.gov/medical-devices/recently-approved-devices/belotero-balancer-p090016s050",
+      "shows": [
+        "Belotero Balance® (+)",
+        "P090016/S050"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Identity only."
+    },
+    {
+      "id": "exp2:fda-rha-eye",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?ID=P170002S050",
+      "shows": [
+        "RHA Redensity® Eye Lido",
+        "RHA Redensity® Eye",
+        "P170002",
+        "S050"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Separate variants; do not merge into RHA 2/3/4."
+    },
+    {
+      "id": "exp2:fda-advance-warning",
+      "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/advance-esthetic-llc-729267-08252026",
+      "shows": [
+        "August 25, 2026",
+        "Zemits CrystalFrax Pro",
+        "Zemits Abigon Pro",
+        "Zemits Bionexis Lite Pro",
+        "Unapproved Device Violations"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Model-specific FDA warning letter; verify subsequent enforcement or correction before any release. Not a brand-wide finding."
+    },
+    {
+      "id": "exp2:fda-micro",
+      "url": "https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/microneedling-devices",
+      "shows": [
+        "not approved for delivery of cosmetics",
+        "Re-use of the needle cartridge is unsafe"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "High-priority safety guard: do not generate combination-product or cartridge-reuse recommendations."
+    },
+    {
+      "id": "exp2:fda-regenerative",
+      "url": "https://www.fda.gov/vaccines-blood-biologics/consumers-biologics/consumer-alert-regenerative-medicine-products-including-stem-cells-and-exosomes",
+      "shows": [
+        "There are currently no FDA-approved exosome products."
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Hold exosome/stem-cell aesthetic service commercialization claims; no procurement guidance."
+    },
+    {
+      "id": "exp2:fda-device-db",
+      "url": "https://www.fda.gov/medical-devices/device-advice-comprehensive-regulatory-assistance/medical-device-databases",
+      "shows": [
+        "Devices@FDA",
+        "Registration & Listing"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Registration/listing is not clearance or approval. Search exact model and relevant filing."
+    },
+    {
+      "id": "exp2:fda-recalls",
+      "url": "https://www.fda.gov/medical-devices/medical-device-safety/medical-device-recalls-and-early-alerts",
+      "shows": [
+        "Medical Device Recalls and Early Alerts"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Safety alert discovery source, not proof of no recalls."
+    },
+    {
+      "id": "exp2:fda-recall-db",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRes/res.cfm",
+      "shows": [
+        "Medical Device Recalls"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Review exact model, identifiers, affected lots and status; do not infer all products affected."
+    },
+    {
+      "id": "exp2:fda-safety-communications",
+      "url": "https://www.fda.gov/medical-devices/medical-device-safety/safety-communications",
+      "shows": [
+        "Safety Communications"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Monitor new advisories and changes; urgent issues should not wait for monthly audit."
+    },
+    {
+      "id": "exp2:ri-facility",
+      "url": "https://health.ri.gov/about-us/health-facilities-regulation-center?language=prs",
+      "shows": [
+        "Medical Spa and IV Therapy Business Guidance Document",
+        "Medical Spa and IV Therapy Business Scope of Practice"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Official source index; PDF content is separately reviewed."
+    },
+    {
+      "id": "exp2:ri-guidance",
+      "url": "https://health.ri.gov/sites/g/files/xkgbur1006/files/publications/guidance/Medical-Spa-and-IV-Therapy-Business.pdf",
+      "shows": [
+        "Determination for licensure is complex and heavily fact-dependent"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_pdf_page_visually_reviewed",
+      "note": "July 2024 guidance, page 2 visually checked. Human review; do not convert automatically to legal authorization."
+    },
+    {
+      "id": "exp2:ri-scope",
+      "url": "https://health.ri.gov/sites/g/files/xkgbur1006/files/publications/guidance/Medical-Spa-and-IV-Therapy-Business-Scope-of-Practice-Procedure-Chart.pdf",
+      "shows": [
+        "Dermaplaning",
+        "Microneedling",
+        "Neuromodulators",
+        "Platelet Rich Plasma",
+        "Must have appropriate training in these procedures."
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_pdf_page_visually_reviewed",
+      "note": "Page 1 screenshot checked. Role-specific chart with footnotes; review exact service and current guidance before asserting scope. Existing DOM runner may not support PDF extraction."
+    },
+    {
+      "id": "exp2:ma-salon-reg",
+      "url": "https://www.mass.gov/regulations/240-CMR-300-cosmetology-salons",
+      "shows": [
+        "240 CMR 3.00",
+        "aesthetics salons"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Official salon regulation landing page; document review still required for detailed requirements."
+    },
+    {
+      "id": "exp2:ma-salon",
+      "url": "https://www.mass.gov/how-to/apply-for-an-aesthetics-cosmetology-or-manicuring-salon-license",
+      "shows": [
+        "There cannot be multiple Cosmetology salons within the same space."
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Check current salon application rules and exact planned occupancy; no medical scope inference."
+    },
+    {
+      "id": "exp2:fl-electrology",
+      "url": "https://www.floridahealth.gov/licensing-regulations/regulated-professions/electrologist/exemptions/",
+      "shows": [
+        "Electrology Facility Licensure",
+        "The owner of an electrology facility is required to obtain a license"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Exemptions may apply; this is facility-specific and not a general rule for all medical spas."
+    },
+    {
+      "id": "exp2:menu-defy",
+      "url": "https://www.defymedicalspa.com/pricing",
+      "shows": [
+        "IPL",
+        "Underarms",
+        "Full Face",
+        "$45.00",
+        "$150.00",
+        "PRP",
+        "$500/treatment",
+        "Fractional CO2 Laser Peels",
+        "$1000",
+        "$200 per area per session"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Denver CO menu. Inspect named row with amount, body area and table column; different technology and billing groups remain separate."
+    },
+    {
+      "id": "exp2:menu-lbw",
+      "url": "https://www.laserbeautyworks.com/resources/pricing",
+      "shows": [
+        "BBL Photofacial",
+        "$375",
+        "Alma Hybrid CO2",
+        "$1,000",
+        "Microdermabrasion",
+        "$100",
+        "Vi Advanced",
+        "$300",
+        "1 Session"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Denver CO. Distinguish single session from package column. No generic equivalence."
+    },
+    {
+      "id": "exp2:menu-cape",
+      "url": "https://www.capecodaesthetics.com/menu-pricing",
+      "shows": [
+        "IPL Photofacial",
+        "$350 / $950",
+        "Underarms",
+        "$200",
+        "Ablative Resurfacing",
+        "$750",
+        "$1,100 / session",
+        "$700",
+        "$350",
+        "$1,100"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Falmouth MA. Verify named row. RF includes exosomes; hold that combination from recommendation. Distinguish per-syringe, area, session and package."
+    },
+    {
+      "id": "exp2:menu-redbud",
+      "url": "https://www.redbudmedicalspa.com/services/laser-treatments/laser-hair-removal",
+      "shows": [
+        "Underarm",
+        "Single session",
+        "$100",
+        "Package of 6"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Denver CO; exact device and comparison basis to confirm."
+    },
+    {
+      "id": "exp2:menu-dew",
+      "url": "https://dewskindenver.com/services/laser-hair-removal",
+      "shows": [
+        "Underarms",
+        "$125",
+        "Prices are per session and subject to consult confirmation."
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Denver CO. Conditional listed price, not a guaranteed rate."
+    },
+    {
+      "id": "exp2:menu-opulence",
+      "url": "https://www.opulencechicago.com/body-sculpting",
+      "shows": [
+        "EMSCULPT NEO",
+        "Single session",
+        "$850",
+        "EMSCULPT Classic",
+        "$700"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Chicago IL; distinct systems, do not combine."
+    },
+    {
+      "id": "exp2:menu-imagine",
+      "url": "https://www.imaginefloat.com/emsculptneopricing",
+      "shows": [
+        "SINGLE SESSIONS",
+        "$499",
+        "One 30-minute session"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "CT location not verified from this page; hold observation until practice address confirmed."
+    },
+    {
+      "id": "exp2:menu-bromberg",
+      "url": "https://www.brombergwellness.com/pricing/",
+      "shows": [
+        "Typical ranges are what Boston-area providers commonly charge, not a quote from us."
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Exclude typical regional estimate; not own posted service price."
+    }
+  ],
+  "candidates": [
+    {
+      "id": "candidate:gentlemax-pro-plus",
+      "name": "GentleMax Pro Plus",
+      "manufacturer": "Candela",
+      "kind": "device",
+      "treatment": "trt:laser-hair-removal",
+      "source": "exp2:candela-gentle",
+      "sources": [
+        "exp2:candela-gentle"
+      ],
+      "regulatoryRecord": null,
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Exact model/configuration, documented intended use, service/support, room needs, applicable training, safety status and delivered quote must be confirmed. Not an equipment recommendation."
+    },
+    {
+      "id": "candidate:gentlemax-pro",
+      "name": "GentleMax Pro",
+      "manufacturer": "Candela",
+      "kind": "device",
+      "treatment": "trt:laser-hair-removal",
+      "source": "exp2:candela-gentle",
+      "sources": [
+        "exp2:candela-gentle"
+      ],
+      "regulatoryRecord": null,
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Exact model/configuration, documented intended use, service/support, room needs, applicable training, safety status and delivered quote must be confirmed. Not an equipment recommendation."
+    },
+    {
+      "id": "candidate:gentlelase-pro",
+      "name": "GentleLase Pro",
+      "manufacturer": "Candela",
+      "kind": "device",
+      "treatment": "trt:laser-hair-removal",
+      "source": "exp2:candela-gentle",
+      "sources": [
+        "exp2:candela-gentle"
+      ],
+      "regulatoryRecord": null,
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Exact model/configuration, documented intended use, service/support, room needs, applicable training, safety status and delivered quote must be confirmed. Not an equipment recommendation."
+    },
+    {
+      "id": "candidate:gentleyag-pro",
+      "name": "GentleYag Pro",
+      "manufacturer": "Candela",
+      "kind": "device",
+      "treatment": "trt:laser-hair-removal",
+      "source": "exp2:candela-gentle",
+      "sources": [
+        "exp2:candela-gentle"
+      ],
+      "regulatoryRecord": null,
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Exact model/configuration, documented intended use, service/support, room needs, applicable training, safety status and delivered quote must be confirmed. Not an equipment recommendation."
+    },
+    {
+      "id": "candidate:cutera-excel-hr",
+      "name": "excel HR",
+      "manufacturer": "Cutera",
+      "kind": "device",
+      "treatment": "trt:laser-hair-removal",
+      "source": "exp2:cutera-excel",
+      "sources": [
+        "exp2:cutera-excel"
+      ],
+      "regulatoryRecord": null,
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Exact model/configuration, documented intended use, service/support, room needs, applicable training, safety status and delivered quote must be confirmed. Not an equipment recommendation."
+    },
+    {
+      "id": "candidate:cutera-xeo-plus",
+      "name": "xeo+",
+      "manufacturer": "Cutera",
+      "kind": "platform",
+      "treatment": "trt:ipl",
+      "source": "exp2:cutera-xeo",
+      "sources": [
+        "exp2:cutera-xeo"
+      ],
+      "regulatoryRecord": null,
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Exact model/configuration, documented intended use, service/support, room needs, applicable training, safety status and delivered quote must be confirmed. Not an equipment recommendation."
+    },
+    {
+      "id": "candidate:lightsheer-quattro",
+      "name": "LightSheer QUATTRO",
+      "manufacturer": "Lumenis",
+      "kind": "device",
+      "treatment": "trt:laser-hair-removal",
+      "source": "exp2:lumenis-lightsheer",
+      "sources": [
+        "exp2:lumenis-lightsheer"
+      ],
+      "regulatoryRecord": null,
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Exact model/configuration, documented intended use, service/support, room needs, applicable training, safety status and delivered quote must be confirmed. Not an equipment recommendation."
+    },
+    {
+      "id": "candidate:lumenis-m22",
+      "name": "M22",
+      "manufacturer": "Lumenis",
+      "kind": "platform",
+      "treatment": "trt:ipl",
+      "source": "exp2:lumenis-m22",
+      "sources": [
+        "exp2:lumenis-m22"
+      ],
+      "regulatoryRecord": null,
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Exact model/configuration, documented intended use, service/support, room needs, applicable training, safety status and delivered quote must be confirmed. Not an equipment recommendation."
+    },
+    {
+      "id": "candidate:lumenis-stellar-m22",
+      "name": "Stellar M22",
+      "manufacturer": "Lumenis",
+      "kind": "platform",
+      "treatment": "trt:ipl",
+      "source": "exp2:lumenis-stellar",
+      "sources": [
+        "exp2:lumenis-stellar"
+      ],
+      "regulatoryRecord": null,
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Exact model/configuration, documented intended use, service/support, room needs, applicable training, safety status and delivered quote must be confirmed. Not an equipment recommendation."
+    },
+    {
+      "id": "candidate:cynosure-elite-iq",
+      "name": "Elite iQ",
+      "manufacturer": "Cynosure Lutronic",
+      "kind": "device",
+      "treatment": "trt:laser-hair-removal",
+      "source": "exp2:cynosure-elite",
+      "sources": [
+        "exp2:cynosure-elite"
+      ],
+      "regulatoryRecord": null,
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Exact model/configuration, documented intended use, service/support, room needs, applicable training, safety status and delivered quote must be confirmed. Not an equipment recommendation."
+    },
+    {
+      "id": "candidate:cynosure-clarity-ii",
+      "name": "Clarity II",
+      "manufacturer": "Cynosure Lutronic",
+      "kind": "device",
+      "treatment": "trt:laser-hair-removal",
+      "source": "exp2:cynosure-clarity",
+      "sources": [
+        "exp2:cynosure-clarity"
+      ],
+      "regulatoryRecord": null,
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Exact model/configuration, documented intended use, service/support, room needs, applicable training, safety status and delivered quote must be confirmed. Not an equipment recommendation."
+    },
+    {
+      "id": "candidate:cynosure-genius",
+      "name": "LUTRONIC GENIUS",
+      "manufacturer": "Cynosure Lutronic",
+      "kind": "device",
+      "treatment": "trt:rf-microneedling",
+      "source": "exp2:fda-genius",
+      "sources": [
+        "exp2:fda-genius",
+        "exp2:cynosure-genius"
+      ],
+      "regulatoryRecord": "K253484",
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Exact model/configuration, documented intended use, service/support, room needs, applicable training, safety status and delivered quote must be confirmed. Not an equipment recommendation."
+    },
+    {
+      "id": "candidate:inmode-morpheus8",
+      "name": "InMode System with Morpheus8 Applicators",
+      "manufacturer": "InMode",
+      "kind": "device",
+      "treatment": "trt:rf-microneedling",
+      "source": "exp2:fda-morpheus",
+      "sources": [
+        "exp2:fda-morpheus"
+      ],
+      "regulatoryRecord": "K231790",
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Exact model/configuration, documented intended use, service/support, room needs, applicable training, safety status and delivered quote must be confirmed. Not an equipment recommendation."
+    },
+    {
+      "id": "candidate:inmode-morpheus8-90",
+      "name": "InMode System with Morpheus8 90 Applicator",
+      "manufacturer": "InMode",
+      "kind": "device_configuration",
+      "treatment": "trt:rf-microneedling",
+      "source": "exp2:fda-morpheus90",
+      "sources": [
+        "exp2:fda-morpheus90"
+      ],
+      "regulatoryRecord": "K240017",
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Exact model/configuration, documented intended use, service/support, room needs, applicable training, safety status and delivered quote must be confirmed. Not an equipment recommendation."
+    },
+    {
+      "id": "candidate:sciton-mjoule",
+      "name": "mJOULE",
+      "manufacturer": "Sciton",
+      "kind": "platform",
+      "treatment": "trt:laser-resurfacing",
+      "source": "exp2:sciton-platform",
+      "sources": [
+        "exp2:sciton-platform"
+      ],
+      "regulatoryRecord": null,
+      "existingLedgerId": "MMV-025",
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Exact model/configuration, documented intended use, service/support, room needs, applicable training, safety status and delivered quote must be confirmed. Not an equipment recommendation."
+    },
+    {
+      "id": "candidate:sciton-joule",
+      "name": "JOULE",
+      "manufacturer": "Sciton",
+      "kind": "platform",
+      "treatment": "trt:laser-resurfacing",
+      "source": "exp2:sciton-platform",
+      "sources": [
+        "exp2:sciton-platform"
+      ],
+      "regulatoryRecord": null,
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Exact model/configuration, documented intended use, service/support, room needs, applicable training, safety status and delivered quote must be confirmed. Not an equipment recommendation."
+    },
+    {
+      "id": "candidate:sciton-moxi",
+      "name": "MOXI",
+      "manufacturer": "Sciton",
+      "kind": "platform_module",
+      "treatment": "trt:laser-resurfacing",
+      "source": "exp2:sciton-moxi",
+      "sources": [
+        "exp2:sciton-moxi"
+      ],
+      "regulatoryRecord": null,
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Exact model/configuration, documented intended use, service/support, room needs, applicable training, safety status and delivered quote must be confirmed. Not an equipment recommendation."
+    },
+    {
+      "id": "candidate:sciton-bbl-heroic",
+      "name": "BBL HEROic",
+      "manufacturer": "Sciton",
+      "kind": "platform_module",
+      "treatment": "trt:ipl",
+      "source": "exp2:sciton-platform",
+      "sources": [
+        "exp2:sciton-platform"
+      ],
+      "regulatoryRecord": null,
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Exact model/configuration, documented intended use, service/support, room needs, applicable training, safety status and delivered quote must be confirmed. Not an equipment recommendation."
+    },
+    {
+      "id": "candidate:coolsculpting-elite",
+      "name": "CoolSculpting Elite System",
+      "manufacturer": "Zeltiq Aesthetics",
+      "kind": "device",
+      "treatment": "trt:cryolipolysis",
+      "source": "exp2:fda-zeltiq",
+      "sources": [
+        "exp2:fda-zeltiq"
+      ],
+      "regulatoryRecord": "K233732",
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Exact model/configuration, documented intended use, service/support, room needs, applicable training, safety status and delivered quote must be confirmed. Not an equipment recommendation."
+    },
+    {
+      "id": "candidate:btl-899ms",
+      "name": "BTL-899MS",
+      "manufacturer": "BTL Industries",
+      "kind": "device",
+      "treatment": "trt:muscle-stimulation",
+      "source": "exp2:fda-btl",
+      "sources": [
+        "exp2:fda-btl"
+      ],
+      "regulatoryRecord": "K240234",
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Exact model/configuration, documented intended use, service/support, room needs, applicable training, safety status and delivered quote must be confirmed. Not an equipment recommendation."
+    },
+    {
+      "id": "candidate:ulthera-prime-21",
+      "name": "Ulthera System (UC-1 Control Unit PRIME Model 2.1)",
+      "manufacturer": "Ulthera",
+      "kind": "device",
+      "treatment": "trt:ultrasound-tightening",
+      "source": "exp2:fda-ulthera-prime",
+      "sources": [
+        "exp2:fda-ulthera-prime"
+      ],
+      "regulatoryRecord": "K250418",
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Exact model/configuration, documented intended use, service/support, room needs, applicable training, safety status and delivered quote must be confirmed. Not an equipment recommendation."
+    },
+    {
+      "id": "candidate:juvederm-voluma-xc",
+      "name": "Juvéderm Voluma XC",
+      "manufacturer": "Allergan",
+      "kind": "filler_identity",
+      "treatment": "trt:filler",
+      "source": "exp2:fda-allergan",
+      "sources": [
+        "exp2:fda-allergan"
+      ],
+      "regulatoryRecord": "P110033/S102",
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "consultation",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Regulatory identity only. No commercial purchase guidance, dose, treatment protocol or inventory recommendation."
+    },
+    {
+      "id": "candidate:juvederm-vollure-xc",
+      "name": "Juvéderm Vollure XC",
+      "manufacturer": "Allergan",
+      "kind": "filler_identity",
+      "treatment": "trt:filler",
+      "source": "exp2:fda-allergan",
+      "sources": [
+        "exp2:fda-allergan"
+      ],
+      "regulatoryRecord": "P110033/S102",
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "consultation",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Regulatory identity only. No commercial purchase guidance, dose, treatment protocol or inventory recommendation."
+    },
+    {
+      "id": "candidate:juvederm-volbella-xc",
+      "name": "Juvéderm Volbella XC",
+      "manufacturer": "Allergan",
+      "kind": "filler_identity",
+      "treatment": "trt:filler",
+      "source": "exp2:fda-allergan",
+      "sources": [
+        "exp2:fda-allergan"
+      ],
+      "regulatoryRecord": "P110033/S102",
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "consultation",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Regulatory identity only. No commercial purchase guidance, dose, treatment protocol or inventory recommendation."
+    },
+    {
+      "id": "candidate:juvederm-volux-xc",
+      "name": "Juvéderm Volux XC",
+      "manufacturer": "Allergan",
+      "kind": "filler_identity",
+      "treatment": "trt:filler",
+      "source": "exp2:fda-allergan",
+      "sources": [
+        "exp2:fda-allergan"
+      ],
+      "regulatoryRecord": "P110033/S102",
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "consultation",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Regulatory identity only. No commercial purchase guidance, dose, treatment protocol or inventory recommendation."
+    },
+    {
+      "id": "candidate:skinvive",
+      "name": "SKINVIVE by JUVÉDERM",
+      "manufacturer": "Allergan",
+      "kind": "filler_identity",
+      "treatment": "trt:skin-booster",
+      "source": "exp2:fda-skinvive",
+      "sources": [
+        "exp2:fda-skinvive",
+        "exp2:fda-allergan"
+      ],
+      "regulatoryRecord": "P110033/S099",
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "consultation",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Regulatory identity only. No commercial purchase guidance, dose, treatment protocol or inventory recommendation."
+    },
+    {
+      "id": "candidate:restylane-refyne",
+      "name": "Restylane Refyne",
+      "manufacturer": "Q-Med AB",
+      "kind": "filler_identity",
+      "treatment": "trt:filler",
+      "source": "exp2:fda-restylane-variants",
+      "sources": [
+        "exp2:fda-restylane-variants"
+      ],
+      "regulatoryRecord": "P140029/S056",
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "consultation",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Regulatory identity only. No commercial purchase guidance, dose, treatment protocol or inventory recommendation."
+    },
+    {
+      "id": "candidate:restylane-defyne",
+      "name": "Restylane Defyne",
+      "manufacturer": "Q-Med AB",
+      "kind": "filler_identity",
+      "treatment": "trt:filler",
+      "source": "exp2:fda-restylane-variants",
+      "sources": [
+        "exp2:fda-restylane-variants"
+      ],
+      "regulatoryRecord": "P140029/S056",
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "consultation",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Regulatory identity only. No commercial purchase guidance, dose, treatment protocol or inventory recommendation."
+    },
+    {
+      "id": "candidate:restylane-kysse",
+      "name": "Restylane Kysse",
+      "manufacturer": "Q-Med AB",
+      "kind": "filler_identity",
+      "treatment": "trt:filler",
+      "source": "exp2:fda-restylane-variants",
+      "sources": [
+        "exp2:fda-restylane-variants"
+      ],
+      "regulatoryRecord": "P140029/S056",
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "consultation",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Regulatory identity only. No commercial purchase guidance, dose, treatment protocol or inventory recommendation."
+    },
+    {
+      "id": "candidate:restylane-contour",
+      "name": "Restylane Contour",
+      "manufacturer": "Q-Med AB",
+      "kind": "filler_identity",
+      "treatment": "trt:filler",
+      "source": "exp2:fda-restylane-variants",
+      "sources": [
+        "exp2:fda-restylane-variants"
+      ],
+      "regulatoryRecord": "P140029/S056",
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "consultation",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Regulatory identity only. No commercial purchase guidance, dose, treatment protocol or inventory recommendation."
+    },
+    {
+      "id": "candidate:restylane-lyft",
+      "name": "Restylane Lyft with Lidocaine",
+      "manufacturer": "Q-Med AB",
+      "kind": "filler_identity",
+      "treatment": "trt:filler",
+      "source": "exp2:fda-restylane-lyft",
+      "sources": [
+        "exp2:fda-restylane-lyft"
+      ],
+      "regulatoryRecord": "P040024/S142",
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "consultation",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Regulatory identity only. No commercial purchase guidance, dose, treatment protocol or inventory recommendation."
+    },
+    {
+      "id": "candidate:radiesse",
+      "name": "RADIESSE Injectable Implant",
+      "manufacturer": "Merz North America",
+      "kind": "biostimulator_identity",
+      "treatment": "trt:biostimulator",
+      "source": "exp2:fda-radiesse",
+      "sources": [
+        "exp2:fda-radiesse"
+      ],
+      "regulatoryRecord": "P050052/S162",
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "consultation",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Regulatory identity only. No commercial purchase guidance, dose, treatment protocol or inventory recommendation."
+    },
+    {
+      "id": "candidate:belotero-balance-plus",
+      "name": "Belotero Balance (+)",
+      "manufacturer": "Merz North America",
+      "kind": "filler_identity",
+      "treatment": "trt:filler",
+      "source": "exp2:fda-belotero",
+      "sources": [
+        "exp2:fda-belotero"
+      ],
+      "regulatoryRecord": "P090016/S050",
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "consultation",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Regulatory identity only. No commercial purchase guidance, dose, treatment protocol or inventory recommendation."
+    },
+    {
+      "id": "candidate:rha-redensity-eye-lido",
+      "name": "RHA Redensity Eye Lido",
+      "manufacturer": "Teoxane",
+      "kind": "filler_identity",
+      "treatment": "trt:filler",
+      "source": "exp2:fda-rha-eye",
+      "sources": [
+        "exp2:fda-rha-eye"
+      ],
+      "regulatoryRecord": "P170002/S050",
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "consultation",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Regulatory identity only. No commercial purchase guidance, dose, treatment protocol or inventory recommendation."
+    },
+    {
+      "id": "candidate:rha-redensity-eye",
+      "name": "RHA Redensity Eye",
+      "manufacturer": "Teoxane",
+      "kind": "filler_identity",
+      "treatment": "trt:filler",
+      "source": "exp2:fda-rha-eye",
+      "sources": [
+        "exp2:fda-rha-eye"
+      ],
+      "regulatoryRecord": "P170002/S050",
+      "existingLedgerId": null,
+      "status": "held",
+      "identityStatus": "source_observed_pending_independent_review",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "consultation",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Regulatory identity only. No commercial purchase guidance, dose, treatment protocol or inventory recommendation."
+    }
+  ],
+  "marketObservations": [
+    {
+      "id": "price:exp2-defy-underarm",
+      "service": "devices",
+      "treatment": "trt:laser-hair-removal",
+      "practice": "Defy Medical Spa",
+      "city": "Denver",
+      "state": "CO",
+      "label": "IPL hair removal, underarms",
+      "amount": 45,
+      "currency": "USD",
+      "minutes": null,
+      "basis": "IPL hair removal · underarms · one session",
+      "source": "exp2:menu-defy",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "benchmarkEligible": false,
+      "note": "Keep separate from laser devices; area exact."
+    },
+    {
+      "id": "price:exp2-defy-ipl",
+      "service": "devices",
+      "treatment": "trt:ipl",
+      "practice": "Defy Medical Spa",
+      "city": "Denver",
+      "state": "CO",
+      "label": "IPL skin rejuvenation, full face",
+      "amount": 150,
+      "currency": "USD",
+      "minutes": null,
+      "basis": "IPL skin rejuvenation · full face · one session",
+      "source": "exp2:menu-defy",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "benchmarkEligible": false,
+      "note": "No brand specified."
+    },
+    {
+      "id": "price:exp2-defy-co2",
+      "service": "devices",
+      "treatment": "trt:laser-resurfacing",
+      "practice": "Defy Medical Spa",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Fractional CO2 Laser Peels, face only",
+      "amount": 1000,
+      "currency": "USD",
+      "minutes": null,
+      "basis": "Fractional CO2 · full face · one session",
+      "source": "exp2:menu-defy",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "benchmarkEligible": false,
+      "note": "Confirm exact device and treatment inclusions."
+    },
+    {
+      "id": "price:exp2-defy-prp",
+      "service": "proposed:regenerative",
+      "treatment": "trt:prp-hair",
+      "practice": "Defy Medical Spa",
+      "city": "Denver",
+      "state": "CO",
+      "label": "PRP Hair Restoration",
+      "amount": 500,
+      "currency": "USD",
+      "minutes": null,
+      "basis": "PRP hair restoration · one treatment",
+      "source": "exp2:menu-defy",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "benchmarkEligible": false,
+      "note": "Commercial observation only; no clinical recommendation."
+    },
+    {
+      "id": "price:exp2-defy-body",
+      "service": "body",
+      "treatment": "trt:body-tightening",
+      "practice": "Defy Medical Spa",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Venus Legacy Body Sculpting/Skin Tightening",
+      "amount": 200,
+      "currency": "USD",
+      "minutes": null,
+      "basis": "Venus Legacy · one area · one session",
+      "source": "exp2:menu-defy",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "benchmarkEligible": false,
+      "note": "Area not specified; hold as separate example."
+    },
+    {
+      "id": "price:exp2-lbw-bbl",
+      "service": "devices",
+      "treatment": "trt:ipl",
+      "practice": "Laser Beauty Works",
+      "city": "Denver",
+      "state": "CO",
+      "label": "BBL Photofacial",
+      "amount": 375,
+      "currency": "USD",
+      "minutes": null,
+      "basis": "BBL photofacial · one session · area unspecified",
+      "source": "exp2:menu-lbw",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "benchmarkEligible": false,
+      "note": "Separate brand and area from generic IPL."
+    },
+    {
+      "id": "price:exp2-lbw-hybrid",
+      "service": "devices",
+      "treatment": "trt:laser-resurfacing",
+      "practice": "Laser Beauty Works",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Alma Hybrid CO2",
+      "amount": 1000,
+      "currency": "USD",
+      "minutes": null,
+      "basis": "Alma Hybrid CO2 · one session · area unspecified",
+      "source": "exp2:menu-lbw",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "benchmarkEligible": false,
+      "note": "Separate from full-face fractional CO2."
+    },
+    {
+      "id": "price:exp2-lbw-microderm",
+      "service": "skin",
+      "treatment": "trt:microdermabrasion",
+      "practice": "Laser Beauty Works",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Microdermabrasion",
+      "amount": 100,
+      "currency": "USD",
+      "minutes": null,
+      "basis": "Microdermabrasion · one session · duration unspecified",
+      "source": "exp2:menu-lbw",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "benchmarkEligible": false,
+      "note": "Not grouped with full facial unless details confirmed."
+    },
+    {
+      "id": "price:exp2-lbw-vi-advanced",
+      "service": "peels",
+      "treatment": "trt:medical-peel",
+      "practice": "Laser Beauty Works",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Vi Advanced",
+      "amount": 300,
+      "currency": "USD",
+      "minutes": null,
+      "basis": "VI Advanced · one session",
+      "source": "exp2:menu-lbw",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "benchmarkEligible": false,
+      "note": "Distinct peel variant; no suitability inference."
+    },
+    {
+      "id": "price:exp2-cape-ipl",
+      "service": "devices",
+      "treatment": "trt:ipl",
+      "practice": "Cape Cod MediSpa",
+      "city": "Falmouth",
+      "state": "MA",
+      "label": "IPL Photofacial, full face",
+      "amount": 350,
+      "currency": "USD",
+      "minutes": null,
+      "basis": "IPL photofacial · full face · one session",
+      "source": "exp2:menu-cape",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "benchmarkEligible": false,
+      "note": "Exclude package amount."
+    },
+    {
+      "id": "price:exp2-cape-underarms",
+      "service": "devices",
+      "treatment": "trt:laser-hair-removal",
+      "practice": "Cape Cod MediSpa",
+      "city": "Falmouth",
+      "state": "MA",
+      "label": "Laser Hair Removal, underarms",
+      "amount": 200,
+      "currency": "USD",
+      "minutes": null,
+      "basis": "Laser hair removal · underarms · one session",
+      "source": "exp2:menu-cape",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "benchmarkEligible": false,
+      "note": "No model specified."
+    },
+    {
+      "id": "price:exp2-cape-ablative",
+      "service": "devices",
+      "treatment": "trt:laser-resurfacing",
+      "practice": "Cape Cod MediSpa",
+      "city": "Falmouth",
+      "state": "MA",
+      "label": "Ablative Resurfacing, full face",
+      "amount": 750,
+      "currency": "USD",
+      "minutes": null,
+      "basis": "Ablative resurfacing · full face · one session · device unspecified",
+      "source": "exp2:menu-cape",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "benchmarkEligible": false,
+      "note": "Not assumed CO2."
+    },
+    {
+      "id": "price:exp2-cape-prp",
+      "service": "proposed:regenerative",
+      "treatment": "trt:prp-hair",
+      "practice": "Cape Cod MediSpa",
+      "city": "Falmouth",
+      "state": "MA",
+      "label": "PRP scalp injections for hair loss",
+      "amount": 1100,
+      "currency": "USD",
+      "minutes": null,
+      "basis": "PRP hair restoration · one session",
+      "source": "exp2:menu-cape",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "benchmarkEligible": false,
+      "note": "Commercial observation only."
+    },
+    {
+      "id": "price:exp2-redbud-underarm",
+      "service": "devices",
+      "treatment": "trt:laser-hair-removal",
+      "practice": "Redbud Medical Spa",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Underarm",
+      "amount": 100,
+      "currency": "USD",
+      "minutes": null,
+      "basis": "Laser hair removal · underarms · one session",
+      "source": "exp2:menu-redbud",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "benchmarkEligible": false,
+      "note": "Exclude package amount."
+    },
+    {
+      "id": "price:exp2-dew-underarm",
+      "service": "devices",
+      "treatment": "trt:laser-hair-removal",
+      "practice": "Dewskin",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Underarms",
+      "amount": 125,
+      "currency": "USD",
+      "minutes": null,
+      "basis": "Laser hair removal · underarms · one session",
+      "source": "exp2:menu-dew",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "benchmarkEligible": false,
+      "note": "Subject to consultation confirmation."
+    },
+    {
+      "id": "price:exp2-opulence-neo",
+      "service": "body",
+      "treatment": "trt:muscle-stimulation",
+      "practice": "Opulence Chicago",
+      "city": "Chicago",
+      "state": "IL",
+      "label": "EMSCULPT NEO",
+      "amount": 850,
+      "currency": "USD",
+      "minutes": null,
+      "basis": "EMSCULPT NEO · one session · area unspecified",
+      "source": "exp2:menu-opulence",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "benchmarkEligible": false,
+      "note": "Separate from Classic."
+    },
+    {
+      "id": "price:exp2-opulence-classic",
+      "service": "body",
+      "treatment": "trt:muscle-stimulation",
+      "practice": "Opulence Chicago",
+      "city": "Chicago",
+      "state": "IL",
+      "label": "EMSCULPT Classic",
+      "amount": 700,
+      "currency": "USD",
+      "minutes": null,
+      "basis": "EMSCULPT Classic · one session · area unspecified",
+      "source": "exp2:menu-opulence",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "benchmarkEligible": false,
+      "note": "Separate from NEO."
+    },
+    {
+      "id": "price:exp2-cape-xeomin",
+      "service": "inject",
+      "treatment": "trt:neurotoxin",
+      "practice": "Cape Cod MediSpa",
+      "city": "Falmouth",
+      "state": "MA",
+      "label": "Xeomin, one area",
+      "amount": 350,
+      "currency": "USD",
+      "minutes": null,
+      "basis": "Xeomin · one defined area",
+      "source": "exp2:menu-cape",
+      "readOn": "2026-11-30",
+      "status": "held",
+      "benchmarkEligible": false,
+      "note": "Not per unit; unsupported billing basis for current engine."
+    },
+    {
+      "id": "price:exp2-cape-lip",
+      "service": "inject",
+      "treatment": "trt:filler",
+      "practice": "Cape Cod MediSpa",
+      "city": "Falmouth",
+      "state": "MA",
+      "label": "Lip filler, per syringe",
+      "amount": 700,
+      "currency": "USD",
+      "minutes": null,
+      "basis": "Lip filler · per syringe · exact brand unspecified",
+      "source": "exp2:menu-cape",
+      "readOn": "2026-11-30",
+      "status": "held",
+      "benchmarkEligible": false,
+      "note": "Do not use as per-visit price; no product or dose assumptions."
+    }
+  ],
+  "proposedTaxonomy": [
+    {
+      "id": "trt:superficial-peel",
+      "parent": "peels",
+      "name": "Superficial chemical peels",
+      "status": "candidate_only",
+      "downstream": "none until schema, evidence and jurisdiction review"
+    },
+    {
+      "id": "trt:medical-peel",
+      "parent": "peels",
+      "name": "Medical chemical peel services",
+      "status": "candidate_only",
+      "downstream": "none until schema, evidence and jurisdiction review"
+    },
+    {
+      "id": "trt:laser-tattoo-removal",
+      "parent": "devices",
+      "name": "Laser tattoo removal",
+      "status": "candidate_only",
+      "downstream": "none until schema, evidence and jurisdiction review"
+    },
+    {
+      "id": "trt:vascular-light",
+      "parent": "devices",
+      "name": "Vascular and pigment light treatments",
+      "status": "candidate_only",
+      "downstream": "none until schema, evidence and jurisdiction review"
+    },
+    {
+      "id": "trt:ultrasound-tightening",
+      "parent": "devices",
+      "name": "Focused ultrasound skin tightening",
+      "status": "candidate_only",
+      "downstream": "none until schema, evidence and jurisdiction review"
+    },
+    {
+      "id": "trt:rf-tightening",
+      "parent": "devices",
+      "name": "Non-needle radiofrequency tightening",
+      "status": "candidate_only",
+      "downstream": "none until schema, evidence and jurisdiction review"
+    },
+    {
+      "id": "trt:cryolipolysis",
+      "parent": "body",
+      "name": "Cryolipolysis",
+      "status": "candidate_only",
+      "downstream": "none until schema, evidence and jurisdiction review"
+    },
+    {
+      "id": "trt:muscle-stimulation",
+      "parent": "body",
+      "name": "Electromagnetic muscle stimulation",
+      "status": "candidate_only",
+      "downstream": "none until schema, evidence and jurisdiction review"
+    },
+    {
+      "id": "trt:prp",
+      "parent": "proposed:regenerative",
+      "name": "PRP services",
+      "status": "candidate_only",
+      "downstream": "none until schema, evidence and jurisdiction review"
+    },
+    {
+      "id": "trt:prf",
+      "parent": "proposed:regenerative",
+      "name": "PRF services",
+      "status": "candidate_only",
+      "downstream": "none until schema, evidence and jurisdiction review"
+    },
+    {
+      "id": "trt:prp-hair",
+      "parent": "proposed:regenerative",
+      "name": "PRP hair-restoration services",
+      "status": "candidate_only",
+      "downstream": "none until schema, evidence and jurisdiction review"
+    },
+    {
+      "id": "trt:skin-booster",
+      "parent": "inject",
+      "name": "Skin booster services",
+      "status": "candidate_only",
+      "downstream": "none until schema, evidence and jurisdiction review"
+    }
+  ],
+  "proposedCategories": [
+    {
+      "id": "proposed:regenerative",
+      "name": "Regenerative aesthetics",
+      "status": "research_only",
+      "note": "No automatic recommendations. Keep separate from conventional microneedling."
+    }
+  ],
+  "safetyReview": [
+    {
+      "id": "safety:fda-advance-729267",
+      "source": "exp2:fda-advance-warning",
+      "severity": "high",
+      "issuedOn": "2026-08-25",
+      "subjects": [
+        "Zemits CrystalFrax Pro",
+        "Zemits Abigon Pro",
+        "Zemits Bionexis Lite Pro"
+      ],
+      "action": "hold_exact_named_models_pending_regulatory_review",
+      "ledgerExactMatches": [],
+      "relatedBrand": "brand:zemits",
+      "scope": "No assertion about other models. Review new model clearance/authorization and any official follow-up; preserve ownership/history."
+    },
+    {
+      "id": "safety:rf-2025",
+      "source": "exp1:fda-rf",
+      "severity": "high",
+      "issuedOn": "2025-10-15",
+      "treatments": [
+        "trt:rf-microneedling"
+      ],
+      "action": "require_qualified_medical_regulatory_review",
+      "scope": "Distinct from conventional microneedling. FDA reports serious complications."
+    },
+    {
+      "id": "safety:micro-combinations",
+      "source": "exp2:fda-micro",
+      "severity": "high",
+      "treatments": [
+        "micro",
+        "trt:prp",
+        "trt:prf",
+        "trt:prp-hair"
+      ],
+      "action": "no_automatic_combination_or_reuse_recommendations",
+      "scope": "Manufacturer-specific compatible sterile supply research only; do not infer FDA authorization for combination services."
+    },
+    {
+      "id": "safety:exosomes",
+      "source": "exp2:fda-regenerative",
+      "severity": "high",
+      "action": "hold_unapproved_regenerative_claims",
+      "scope": "Keep exosome/stem-cell interventions out of purchasing and service recommendations; current evidence and authorized uses require review."
+    },
+    {
+      "id": "safety:peels",
+      "source": "exp1:fda-peels",
+      "severity": "high",
+      "treatments": [
+        "peels",
+        "trt:superficial-peel",
+        "trt:medical-peel"
+      ],
+      "action": "professional_scope_and_product_review",
+      "scope": "No peel concentration, protocol or authorization inferred from vendor accounts."
+    },
+    {
+      "id": "safety:counterfeit",
+      "source": "exp1:fda-botox-counterfeit",
+      "severity": "high",
+      "treatments": [
+        "trt:neurotoxin"
+      ],
+      "action": "authorized_source_and_professional_review_only",
+      "scope": "No procurement links, prices, stock suggestions, unit conversion or dose guidance."
+    }
+  ],
+  "jurisdictionReview": [
+    {
+      "jurisdiction": "MA",
+      "kind": "facility_and_professional_scope",
+      "sources": [
+        "exp1:ma-advisory",
+        "exp2:ma-salon-reg",
+        "exp2:ma-salon"
+      ],
+      "status": "review_required",
+      "notes": [
+        "Clinic licensure/exemption depends on ownership and services; separate salon license and naming conditions. Do not infer professional scope from facility exemption."
+      ]
+    },
+    {
+      "jurisdiction": "RI",
+      "kind": "facility_and_professional_scope",
+      "sources": [
+        "exp2:ri-facility",
+        "exp2:ri-guidance",
+        "exp2:ri-scope"
+      ],
+      "status": "review_required",
+      "notes": [
+        "July 2024 guidance and procedure-specific role chart with footnotes; exact license, training, delegation, ownership and current board interpretation require review. No auto-eligibility."
+      ]
+    },
+    {
+      "jurisdiction": "FL",
+      "kind": "electrology_facility",
+      "sources": [
+        "exp2:fl-electrology"
+      ],
+      "status": "review_required",
+      "notes": [
+        "Facility license and exemptions for electrology are distinct from scope of practice. Broader medical spa requirements remain to verify."
+      ]
+    },
+    {
+      "jurisdiction": "US",
+      "kind": "occupational_exposure",
+      "sources": [
+        "exp1:osha-bbp"
+      ],
+      "status": "review_required",
+      "notes": [
+        "Where occupational exposure and employee applicability exist, assess written exposure control and workplace requirements. Do not assume every solo founder has identical obligations."
+      ]
+    }
+  ],
+  "relationshipCandidates": [
+    {
+      "platform": "candidate:sciton-mjoule",
+      "module": "candidate:sciton-moxi",
+      "source": "exp2:sciton-platform",
+      "kind": "configuration_option",
+      "note": "Verify exact platform generation and installed handpiece; never count as a second platform."
+    },
+    {
+      "platform": "candidate:sciton-mjoule",
+      "module": "candidate:sciton-bbl-heroic",
+      "source": "exp2:sciton-platform",
+      "kind": "configuration_option",
+      "note": "Verify quote and inclusion."
+    },
+    {
+      "platform": "candidate:sciton-joule",
+      "module": "candidate:sciton-bbl-heroic",
+      "source": "exp2:sciton-platform",
+      "kind": "configuration_option",
+      "note": "Verify installed handpiece and configuration."
+    }
+  ],
+  "heldMarketNotes": [
+    {
+      "source": "exp2:menu-cape",
+      "reason": "RF microneedling price includes growth factors/exosomes; not comparable with standalone RF; do not recommend combination."
+    },
+    {
+      "source": "exp2:menu-imagine",
+      "reason": "Location not independently established."
+    },
+    {
+      "source": "exp2:menu-bromberg",
+      "reason": "Typical regional estimates, not clinic's own listed rate."
+    }
+  ],
+  "rules": [
+    "No automatic treatment scope or regulatory clearance conclusion from marketing, registration or product identity.",
+    "Unknown amounts remain null; no prescription purchasing guidance.",
+    "Keep exact treatment, area, method, brand, session/package and billing basis distinct. Existing engine does not support per-area and per-syringe pricing without review.",
+    "Keep lower-capital paths: defer an advanced service, reuse suitable owned equipment or confirm permitted shared/rental arrangements; never offer unsafe substitutes.",
+    "Every candidate has original visual fallback or text name; manufacturer assets held until rights and identity verified.",
+    "Review safety notices immediately, not just monthly. Preserve historical customer choices and purchases."
+  ],
+  "validation": {
+    "structuralReferences": "passed",
+    "sourceCount": 46,
+    "candidateCount": 35,
+    "marketCount": 19,
+    "proposedTreatmentCount": 12,
+    "safetyCount": 6,
+    "jurisdictionCount": 4,
+    "independentBrowserVerification": "not_run",
+    "canonicalPromotion": "not_done"
+  }
+}

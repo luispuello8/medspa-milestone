@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "status": "draft_pending_independent_review",
+  "asOf": "2026-11-30",
+  "sources": [
+    {
+      "id": "exp4:skin-script-enzymes",
+      "url": "https://skinscript.com/shop/enzymes/",
+      "shows": [
+        "Blueberry Enzyme",
+        "Coconut Papaya Enzyme",
+        "Pineapple Enzyme",
+        "Please login to view price and purchase"
+      ],
+      "note": "Manufacturer catalog confirms product names and account-only pricing, not treatment eligibility, specific package, stock or current price.",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text"
+    },
+    {
+      "id": "exp4:fda-vbeam",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K230990",
+      "shows": [
+        "Candela Vbeam Family of Pulsed Dye Lasers (Vbeam Prima, Vbeam Perfecta)",
+        "K230990"
+      ],
+      "note": "Identity for exact family. Current marketed version and full applicable label require separate review.",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text"
+    },
+    {
+      "id": "exp4:candela-vbeam",
+      "url": "https://candelamedical.com/products/vbeam-pulsed-dye-laser/",
+      "shows": [
+        "Laser system for benign vascular and pigmented lesions"
+      ],
+      "note": "Manufacturer marketing context only; no clinical claims or procedure parameters retained.",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text"
+    },
+    {
+      "id": "exp4:cleveland-superficial",
+      "url": "https://my.clevelandclinic.org/cosmetic-plastic-surgery/procedures/chemical-peels",
+      "shows": [
+        "superficial peels"
+      ],
+      "note": "Independent service category evidence. One institution's staffing practice does not establish a founder's scope, permitted depth, product selection or supplier eligibility.",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "candidate:skin-script-blueberry-enzyme",
+      "name": "Blueberry Enzyme",
+      "brand": "brand:skin-script",
+      "manufacturer": "Skin Script",
+      "kind": "professional_cosmetic_identity",
+      "treatment": "trt:enzyme-facial",
+      "source": "exp4:skin-script-enzymes",
+      "status": "held",
+      "priceKind": "account",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "skincare",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      }
+    },
+    {
+      "id": "candidate:skin-script-coconut-papaya-enzyme",
+      "name": "Coconut Papaya Enzyme",
+      "brand": "brand:skin-script",
+      "manufacturer": "Skin Script",
+      "kind": "professional_cosmetic_identity",
+      "treatment": "trt:enzyme-facial",
+      "source": "exp4:skin-script-enzymes",
+      "status": "held",
+      "priceKind": "account",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "skincare",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      }
+    },
+    {
+      "id": "candidate:skin-script-pineapple-enzyme",
+      "name": "Pineapple Enzyme",
+      "brand": "brand:skin-script",
+      "manufacturer": "Skin Script",
+      "kind": "professional_cosmetic_identity",
+      "treatment": "trt:enzyme-facial",
+      "source": "exp4:skin-script-enzymes",
+      "status": "held",
+      "priceKind": "account",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "skincare",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      }
+    },
+    {
+      "id": "candidate:candela-vbeam-family",
+      "name": "Candela Vbeam Family of Pulsed Dye Lasers (Vbeam Prima, Vbeam Perfecta)",
+      "manufacturer": "Candela",
+      "kind": "device_family_identity",
+      "treatment": "trt:vascular-light",
+      "source": "exp4:fda-vbeam",
+      "sources": [
+        "exp4:fda-vbeam",
+        "exp4:candela-vbeam"
+      ],
+      "regulatoryRecord": "K230990",
+      "status": "held",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Do not duplicate the family as equipment in addition to an exact model. Resolve Prima versus Perfecta before linking a quote."
+    }
+  ],
+  "categoryEvidence": [
+    {
+      "subject": "trt:superficial-peel",
+      "sources": [
+        "exp4:cleveland-superficial",
+        "exp1:fda-peels"
+      ],
+      "status": "review_required",
+      "note": "Retain separate service classification, but exact product-to-depth and legal scope links are not established."
+    },
+    {
+      "subject": "trt:prp",
+      "exclusions": [
+        "hold:regen-bct-bone-graft",
+        "hold:regen-bmc-bone-graft"
+      ],
+      "status": "held",
+      "note": "No supported aesthetic purchasing record from these filings."
+    },
+    {
+      "subject": "trt:prf",
+      "exclusions": [
+        "hold:regen-bct-bone-graft",
+        "hold:regen-bmc-bone-graft"
+      ],
+      "status": "held",
+      "note": "No supported aesthetic purchasing record from these filings."
+    }
+  ]
+}

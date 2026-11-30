@@ -330,6 +330,33 @@ test('a price read more than a month ago is still shown, with its date, and mark
   assert.deepEqual(later.conflicts, []);
 });
 
+const EXPLORE = ['trt:microdermabrasion', 'trt:ipl', 'trt:laser-hair-removal', 'trt:laser-resurfacing', 'trt:muscle-stimulation'];
+
+test('a treatment we list only to explore asks her to buy nothing and suggests no price', () => {
+  EXPLORE.forEach(id => { const t = K.treatments.find(x => x.id === id); assert.ok(t, id); assert.equal(t.need, undefined, id + ' brings no purchase'); assert.match(t.note, /Confirm license scope/); });
+  const shape = g => [g.shop.needs.map(n => [n.id, n.state, n.tier, n.promoted].join(':')), g.money.planned, g.money.quoted, g.money.spent, g.money.monthlyPlan, g.money.unchosen.map(n => n.id), g.money.unpriced.map(n => n.id), g.comply.map(c => c.id)];
+  const before = build(start());
+  let p = start(); EXPLORE.forEach(id => { p = G.setTreatmentIntent(p, K, id, 'open', TODAY); });
+  const after = build(p);
+  assert.deepEqual(shape(after), shape(before), 'opening with all five adds nothing to her list, her money or her checks');
+  assert.deepEqual(['devices', 'body'].map(id => [svc(after, id).intent, svc(after, id).confirmation, svc(after, id).treatments.filter(t => t.intent === 'open').map(t => t.id)]),
+    [['open', 'unresearched', ['trt:ipl', 'trt:laser-hair-removal', 'trt:laser-resurfacing']], ['open', 'unresearched', ['trt:muscle-stimulation']]], 'they are in her vision, and still marked as not researched');
+  const cards = after.vision.services.flatMap(s => s.treatments).filter(t => EXPLORE.includes(t.id));
+  assert.deepEqual(cards.map(t => [t.bringsNeed, t.examples.some(e => e.suggested !== null || e.low !== null), t.price]), EXPLORE.map(() => ['', false, null]), 'no machine, no range, no price written for her');
+  assert.ok(cards.every(t => t.examples.length > 0 && t.examples.every(e => e.items.every(i => /^https:\/\//.test(i.source) && i.checkedOn === '2026-11-30'))), 'each shows what practices publish, with its page and the day it was read');
+});
+
+test('a price she set for a whole service stands when we later list treatments under it', () => {
+  const earlier = clone(K); earlier.treatments = earlier.treatments.filter(t => !EXPLORE.includes(t.id)); earlier.menuPrices = earlier.menuPrices.filter(e => !EXPLORE.includes(e.treatment));
+  let p = G.setIntent(start(), earlier, 'devices', 'open', TODAY); p = G.setPrice(p, earlier, 'devices', { amount: 400, minutes: 45 }, TODAY); p = G.saveVision(p, earlier, TODAY);
+  const was = build(p, { k: earlier }), now = build(p), saved = clone(p);
+  const read = g => [svc(g, 'devices').intent, svc(g, 'devices').price, g.vision.pricing.items.filter(x => x.service === 'devices').map(x => [x.key, x.amount, x.minutes]), g.vision.pricing.set, g.vision.saved, g.shop.needs.map(n => n.id + ':' + n.state), g.money.planned];
+  assert.deepEqual(read(now), read(was));
+  assert.deepEqual(read(now).slice(1, 3), [{ amount: 400, minutes: 45, setOn: TODAY }, [['devices', 400, 45]]]);
+  assert.deepEqual(p, saved, 'reading it changes nothing');
+  assert.deepEqual([svc(was, 'devices').treatments.length, svc(now, 'devices').treatments.map(t => t.selected)], [0, [false, false, false]], 'the new choices are offered, none is ticked for her');
+});
+
 /* ---- 8. Reopening any milestone and receiving the current business state ---- */
 
 test('every part of the app reads the same plan, in whatever order she worked', () => {
