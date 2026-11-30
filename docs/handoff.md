@@ -2,6 +2,14 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
+## 2026-11-30, ChatGPT: foundational experience and real-world waits
+
+- Branch: `chatgpt/adaptive-journey-contract`.
+- Founder clarifies Services, Branding, Identity and Digital Identity as recommended foundation; name checks include state and municipality, not just domain. Proposed Branding and name/identity facets share the existing Identity outcome; no mandatory gate or new candle count approved.
+- Seven official-source candidates recorded in `design/research/foundation-dependencies-source-candidates.json` (IRS, MA, RI, USPTO; public text reviewed 2026-11-30). Conditional EIN/entity dependency, jurisdiction-scoped name research, covered MA salon application/inspection and qualitative processing guidance. No universal LLC rule, invented numeric duration or legal clearance.
+- Contract section 12 separates research, submission, waiting, requested changes and recorded outcome; meaningful parallel work, no time-based auto-approval. Fable to review canonical representation and source applicability.
+- Documentation and research candidates only. No runtime, saved data, canonical knowledge publication, test suite or deployment changed. Further role/state/city, insurer and supplier research required.
+
 ## 2026-11-30, ChatGPT: founder's business outcome grouping
 
 - Branch: `chatgpt/adaptive-journey-contract`.
