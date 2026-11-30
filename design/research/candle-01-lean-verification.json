@@ -1,0 +1,487 @@
+{
+  "schema": "lean-verification-review-1",
+  "status": "reviewed_research_not_published",
+  "reviewedOn": "2026-11-30",
+  "method": "Reopened original public pages using web retrieval, checked displayed text and exact product identity where available. Retrieval may be cached; not authenticated wholesale, checkout, stock, physical compatibility or browser-run verifier.",
+  "supersedesEvidenceOnly": [
+    "design/research/candle-01-lean-options.json",
+    "design/research/candle-01-lean-opening-baskets.json"
+  ],
+  "sourceReviews": [
+    {
+      "id": "lean:circadia",
+      "url": "https://circadia.com/pages/love-letter",
+      "readOn": "2026-11-30",
+      "shows": [
+        "No mandatory opening order packages",
+        "No minimum order requirements."
+      ],
+      "decision": "account_terms_supported",
+      "note": "Licensed professionals only. No minimum does not establish wholesale basket cost.",
+      "regular": null,
+      "promoObserved": null,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean:skin-script",
+      "url": "https://skinscript.com/faqs/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Do you have an opening or minimum order requirement?",
+        "We do not have any order requirements."
+      ],
+      "decision": "account_terms_supported",
+      "note": "Existing MMV-035. Check account eligibility and delivered price.",
+      "regular": null,
+      "promoObserved": null,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean:glymed",
+      "url": "https://glymedplus.com/become-pro",
+      "readOn": "2026-11-30",
+      "shows": [
+        "professional pricing, no minimum order"
+      ],
+      "decision": "account_terms_supported",
+      "note": "Canonical account page replaces prod subdomain for next review.",
+      "regular": null,
+      "promoObserved": null,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean:celluma-face",
+      "url": "https://www.celluma.com/products/celluma-face",
+      "readOn": "2026-11-30",
+      "shows": [
+        "The FACE Series 2 is a compact, 2-mode",
+        "$795.00 USD",
+        "$755"
+      ],
+      "decision": "regular_public_price_supported",
+      "note": "Sale limited time; exclude from budget. Professional eligibility and quote separate.",
+      "regular": 795,
+      "promoObserved": 755,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean:celluma-lite",
+      "url": "https://www.celluma.com/products/celluma-lite",
+      "readOn": "2026-11-30",
+      "shows": [
+        "The LITE Series 2 is a compact, 3-mode",
+        "$1,195.00 USD",
+        "$1,075"
+      ],
+      "decision": "regular_public_price_supported",
+      "note": "Public device price, not confirmed professional quote.",
+      "regular": 1195,
+      "promoObserved": 1075,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean:celluma-pro",
+      "url": "https://www.celluma.com/products/celluma-pro",
+      "readOn": "2026-11-30",
+      "shows": [
+        "The PRO Series 2 is a large 3-mode, battery-powered LED light therapy panel.",
+        "$1,795.00 USD",
+        "$1,435"
+      ],
+      "decision": "regular_public_price_supported",
+      "note": "Current page is Series 2. Do not relabel previously owned original-generation devices.",
+      "regular": 1795,
+      "promoObserved": 1435,
+      "ledger": "MMV-020",
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean:celluma-compare",
+      "url": "https://www.celluma.com/collections/compact-devices",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Compact LED Light Therapy Panels"
+      ],
+      "decision": "category_only",
+      "note": "Use exact individual model pages for price evidence, not concatenated collection-card excerpts.",
+      "regular": null,
+      "promoObserved": null,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean:celluma-prof",
+      "url": "https://www.celluma.com/pages/for-professionals",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Discounted pricing for Licensed Professionals"
+      ],
+      "decision": "account_terms_supported",
+      "note": "Confirm exact model, approved commercial usage, warranty and professional price.",
+      "regular": null,
+      "promoObserved": null,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean:earthlite-tables",
+      "url": "https://www.earthlite.com/massage/massage-tables/massage-table-packages.html",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Harmony DX™ Portable Massage Table Package",
+        "Regular Price $449.00",
+        "Avalon XD™ Massage Table Package - Tilt Top",
+        "Regular Price $699.00"
+      ],
+      "decision": "starting_regular_public_price_supported",
+      "note": "Configuration-dependent, not fixed delivered prices.",
+      "regular": null,
+      "promoObserved": null,
+      "regularByProduct": {
+        "prod:earthlite-harmony-dx": 449,
+        "prod:earthlite-avalon-xd-tilt": 699
+      },
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean:earthlite-tilt",
+      "url": "https://www.earthlite.com/avalon-xd-massage-table-package-tilt.html",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Avalon XD™ Massage Table Package - Tilt Top",
+        "As low as $594.15 Regular Price $699.00"
+      ],
+      "decision": "starting_regular_public_price_supported",
+      "note": "Portable massage table candidate; verify facial workflow, accessibility, sanitation and insurance requirements.",
+      "regular": 699,
+      "promoObserved": 594.15,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean:skinact-furniture",
+      "url": "https://www.spaandequipment.com/collections/furniture",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Basic Facial Chair/Table With Stool",
+        "$199.00",
+        "Hydraulic Spa Treatment Table 90 Degree Full Sitting Position Facial Bed, Chair With Free Beauty Stool",
+        "$599.00"
+      ],
+      "decision": "collection_supported",
+      "note": "Use exact item pages below; $599 is listed, not independently established regular price.",
+      "regular": null,
+      "promoObserved": null,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean:idskin",
+      "url": "https://www.idskinpro.com/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "No Minimum Orders",
+        "no starter kits required"
+      ],
+      "decision": "account_terms_supported",
+      "note": "Candidate only; compare professional catalog, shipping, support, basket cost and supplier reliability.",
+      "regular": null,
+      "promoObserved": null,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean:christina",
+      "url": "https://christina-cosmeceuticals.com/pages/work-with-christina",
+      "readOn": "2026-11-30",
+      "shows": [
+        "There is no minimum order.",
+        "PROFESSIONAL-ONLY PRICING"
+      ],
+      "decision": "account_terms_supported",
+      "note": "Candidate only; confirm US terms, product availability and costs.",
+      "regular": null,
+      "promoObserved": null,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean2:abb-catalog",
+      "url": "https://aestheticbackbar.com/product-category/facial-kits",
+      "readOn": "2026-11-30",
+      "shows": [
+        "There’s no minimum on back bar products."
+      ],
+      "decision": "account_terms_supported",
+      "note": "No-minimum statement for backbar; verify account eligibility, shipping and returns.",
+      "regular": null,
+      "promoObserved": null,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean2:abb-essential",
+      "url": "https://aestheticbackbar.com/product/professional-facial-kit-for-estheticians",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Only $299.95 Value $325.01",
+        "SKU: ABBSK08",
+        "Daily Refine Cleanser",
+        "Gentle Clarifying Toner",
+        "Revitalizing Enzyme Mask",
+        "Light Moisture Cream"
+      ],
+      "decision": "identity_supported_price_held",
+      "note": "No promo end verified. Value is not regular price; Balance Serum size conflicts within same page (2 oz vs 50 mL).",
+      "regular": null,
+      "promoObserved": 299.95,
+      "comparisonValue": 325.01,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean2:abb-full",
+      "url": "https://aestheticbackbar.com/product/starter-treatment-kit-estheticians",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Only $449.50",
+        "Only $449.95 Value $481.33",
+        "SKU: ABBSK07"
+      ],
+      "decision": "identity_supported_price_held",
+      "note": "Conflicting price on page. Do not publish either; $481.33 is value.",
+      "regular": null,
+      "promoObserved": null,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean2:abb-acne",
+      "url": "https://aestheticbackbar.com/product/clarifying-purifying-facial-treatment-kit",
+      "readOn": "2026-11-30",
+      "shows": [
+        "$170.73",
+        "$159.95",
+        "Daily Refine Cleanser – 8 oz",
+        "Gentle Clarifying Toner – 8 oz",
+        "Revitalizing Enzyme Mask – 4 oz",
+        "Light Moisture Cream – 4 oz"
+      ],
+      "decision": "identity_supported_price_held",
+      "note": "No dated sale term; compare matching components against Essential Kit, confirm SKU/formulation.",
+      "regular": null,
+      "promoObserved": 159.95,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean2:abb-hydration",
+      "url": "https://aestheticbackbar.com/product/professional-hydration-treatment-products",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Hydration Set for all skin types",
+        "$151.29",
+        "$139.95",
+        "SKU: ABBSK50"
+      ],
+      "decision": "identity_supported_price_held",
+      "note": "No confirmed regular kit price or expiry; no budget figure.",
+      "regular": null,
+      "promoObserved": 139.95,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean2:abb-derma",
+      "url": "https://aestheticbackbar.com/product/dermaplaning-skincare-kit",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Dermaplaning Skincare Kit",
+        "$263.13",
+        "$249.95",
+        "SKU: ABBSK11"
+      ],
+      "decision": "identity_supported_price_held",
+      "note": "Skincare package only, not a tool/blade bundle. No confirmed regular price.",
+      "regular": null,
+      "promoObserved": 249.95,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean2:dermatude",
+      "url": "https://dermatudeusa.com/pages/opening-order",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Backbar Starter – Starting at $500",
+        "7 salon-size essentials"
+      ],
+      "decision": "identity_supported_starting_price_only",
+      "note": "Get exact quote before using a price. Device and retail programs separate.",
+      "regular": null,
+      "promoObserved": null,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean2:dbh",
+      "url": "https://pro.dermaestheticsusa.com/collections/opening-packages",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Discovery Treatment Kit $250",
+        "Wholesale Opening Package $1,275",
+        "Elite Opening Package $3,600"
+      ],
+      "decision": "scope_held",
+      "note": "Peel-oriented packages. Public prices exist but keep out of current Candle 01 purchasing recommendations until peel research supported.",
+      "regular": null,
+      "promoObserved": null,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean2:simplebody",
+      "url": "https://simplebodyproducts.com/pages/wholesalers",
+      "readOn": "2026-11-30",
+      "shows": [
+        "There is no opening or reorder minimum.",
+        "Wholesale orders of $200 or more receive free shipping."
+      ],
+      "decision": "account_terms_supported",
+      "note": "Professional credentials required; pricing and delivery confirmation outstanding.",
+      "regular": null,
+      "promoObserved": null,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean2:nutrivamos",
+      "url": "https://www.nutrivamospro.com/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "No opening order minimum",
+        "Explora Kit",
+        "Limit 1 per order",
+        "$152.00 $190.00"
+      ],
+      "decision": "account_terms_supported_evaluation_only",
+      "note": "Retail trial, not wholesale. Locator requires four orders per calendar year, independent of order minimum. Do not publish promo as baseline.",
+      "regular": null,
+      "promoObserved": null,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean2:spa-elegance",
+      "url": "https://spaelegance.com/products/aesthetics-supply-kit",
+      "readOn": "2026-11-30",
+      "shows": [
+        "SKU: AKAS10",
+        "$65.75",
+        "30 pk facial sponges",
+        "24 ct. disposable headbands",
+        "12 pk bleachsafe white hand towels"
+      ],
+      "decision": "identity_supported_listed_price_only",
+      "note": "Not described as normal price. Ask about delivery, current price and exact contents.",
+      "regular": null,
+      "promoObserved": null,
+      "listed": 65.75,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean2:universal-kit",
+      "url": "https://www.universalcompanies.com/products/facial-supply-essentials-kit",
+      "readOn": "2026-11-30",
+      "shows": [
+        "SKU:NB320",
+        "temporarily out of stock",
+        "LOG IN FOR PRICING"
+      ],
+      "decision": "account_price_held",
+      "note": "Numeric display is not signed-in quote; out-of-stock wording may be generic site text; check actual variant stock.",
+      "regular": null,
+      "promoObserved": null,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean2:universal-wipes",
+      "url": "https://www.universalcompanies.com/products/dukal-4-ply-beauty-wipes-4x-4-200-ct",
+      "readOn": "2026-11-30",
+      "shows": [
+        "SKU:DK005",
+        "Case of 10",
+        "LOG IN FOR PRICING"
+      ],
+      "decision": "account_price_held",
+      "note": "Public $9.95 display, but pack/case and sign-in gate mean not confirmed professional price.",
+      "regular": null,
+      "promoObserved": null,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean2:universal-headbands",
+      "url": "https://www.universalcompanies.com/products/spa-essentials-disposable-headbands-48pc",
+      "readOn": "2026-11-30",
+      "shows": [
+        "SKU:C263T",
+        "48 count",
+        "LOG IN FOR PRICING"
+      ],
+      "decision": "account_price_held",
+      "note": "Account/variant gated. No verified professional cost.",
+      "regular": null,
+      "promoObserved": null,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean2:universal-sponges",
+      "url": "https://www.universalcompanies.com/products/complete-pro-round-compressed-sponge-white-275d-x-5-16-75-pack",
+      "readOn": "2026-11-30",
+      "shows": [
+        "SKU:CP158",
+        "CASE OF 12",
+        "LOG IN FOR PRICING"
+      ],
+      "decision": "account_price_held",
+      "note": "Color and case variants; do not assume displayed amount is professional price.",
+      "regular": null,
+      "promoObserved": null,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean2:spasbest",
+      "url": "https://www.spasbest.com/spasupplies.html",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Round Compressed Facial Sponges 24/pk (made in USA)",
+        "Item #: AS101",
+        "$11.75",
+        "Login with your PRO account to purchase"
+      ],
+      "decision": "account_price_held",
+      "note": "Alternative small pack; confirm signed-in price and shipping.",
+      "regular": null,
+      "promoObserved": null,
+      "status": "reviewed_web_text_pending_library_promotion"
+    },
+    {
+      "id": "lean:skinact-basic-exact",
+      "url": "https://www.spaandequipment.com/products/basic-facial-chair-table-with-stool",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Basic Facial Chair/Table With Stool",
+        "$199.00",
+        "SKU161341",
+        "stationary height feature"
+      ],
+      "decision": "regular_public_price_supported",
+      "regular": 199,
+      "promoObserved": 159.2,
+      "status": "reviewed_web_text_pending_library_promotion",
+      "note": "White SKU 161341; included matching stool. Fixed height 30 inches; final sale and freight. Verify safe access, model suitability and delivered cost; do not add a separate stool automatically."
+    }
+  ],
+  "sourceCount": 30,
+  "recommendedForPromotion": [
+    "No-minimum account policies with exact evidence; brands remain preferences.",
+    "FACE Series 2 and LITE Series 2 public regular prices; quote professional pricing separately.",
+    "Clarify MMV-020 Series 2, preserve historical model identity.",
+    "Earthlite starting regular prices with configuration qualification; do not treat as fixed price.",
+    "SkinAct basic chair white SKU 161341, $199 regular, stool included, fixed height; confirm required accessibility before comparing.",
+    "Aesthetic Back Bar named kits and known package identities, without unsupported normal prices.",
+    "Spa Elegance and Universal pack identities and actual quote-required states; do not budget numeric login displays."
+  ],
+  "held": [
+    "Aesthetic Back Bar larger starter conflicting prices; Balance Serum size inconsistent; no implied savings.",
+    "All promotional amounts without reviewed end/terms, vendor comparison values, ambiguous retail/wholesale amounts.",
+    "DBH peel-oriented packages remain outside researched opening-plan scope.",
+    "Hydraulic $599: collection-listed cash amount, regular status and exact variant pending; no blanket equivalence.",
+    "No professional-only price or cost-per-treatment estimate from these pages."
+  ],
+  "downstream": "Claude maps into canonical library v2 and ledger, verifies shows with existing script, preserves original drafts and audit history. No new engine or commercial bundles."
+}
