@@ -91,7 +91,7 @@ layer.addEventListener('click',ev=>{
  if(cmd==='pref-next'){movePref(1);return}
  if(cmd==='pref-back'){movePref(-1);return}
  if(cmd==='scroll'){page.querySelector('.mmv-rail')?.scrollBy({left:Number(id)*Math.max(180,page.querySelector('.mmv-rail').clientWidth*.8),behavior:host.reduceMotion?'auto':'smooth'});return}
- if(cmd==='suggest'){const [key,index]=id.split('|'),x=M.find(M.vision(),key),g=x?.examples[Number(index)];if(g?.suggested!=null){M.write('setPrice',key,{amount:g.suggested});redraw()}return}
+ if(cmd==='suggest'){const [key,index]=id.split('|'),x=M.find(M.vision(),key),g=x?.examples[Number(index)];if(g?.suggested!=null){if(x.price?.amount!=null&&x.price.amount!==g.suggested&&!confirmChange('Replace your proposed price with this observed starting-price suggestion?'))return;M.write('setPrice',key,{amount:g.suggested});redraw()}return}
  if(cmd==='clear-price'){const x=M.find(M.vision(),id);if(x?.price?.amount!=null&&!confirmChange('Clear this proposed price? You can set it later.'))return;M.write('setPrice',id,{amount:null});redraw();return}
  if(cmd==='complete'){if(!M.vision().canSave)return;busy=true;try{const was=M.vision().saved;const result=M.complete(path);if(result.saved){host.remember('your opening vision');host.buzz(14);paint(was?'review':'celebrate','')}}finally{busy=false}return}
  if(cmd==='pause'||cmd==='close'){persistNav();host.close();return}
@@ -112,7 +112,7 @@ layer.addEventListener('change',ev=>{
   M.updatePref(id,{other:value.trim(),...(g?.kind==='device'&&value.trim()?{systems:[],owned:false}:{})});
   const owned=page.querySelector('[data-v-action="owned"]');if(owned){const fresh=M.preference(M.vision(),M.find(M.vision(),id));owned.disabled=!fresh.owned&&fresh.systems.length!==1&&!fresh.other.trim()}
   // An explicit custom model clears an explored model; update its visible state without replacing the focused input.
-  if(g?.kind==='device'&&value.trim())page.querySelectorAll('[data-v-action="system"]').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent='Explore this model'});
+  if(g?.kind==='device'&&value.trim())page.querySelectorAll('[data-v-action="system"]').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent='Explore this model';b.closest('.mmv-product')?.querySelector('.mmv-evidence')?.remove()});
   return
  }
  if(field==='amount'||field==='minutes'){
@@ -124,7 +124,7 @@ layer.addEventListener('change',ev=>{
  }
 });
 const v=M.vision(),resume=host.recall('candle01:stage'),remembered=host.recall('candle01:active');
-if(entry==='vision'&&v.canSave)paint('review','');
+if(entry==='vision'&&v.saved)paint('review','');
 else if(v.saved&&(!resume||resume==='welcome'||resume==='celebrate'||resume==='review'))paint('review','');
 else if(stages.includes(resume)&&resume!=='celebrate')paint(resume,remembered);
 else paint('welcome','');
