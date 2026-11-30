@@ -18,7 +18,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname } from 'node:path';
-import { auditIndex, auditEvents } from './audit.mjs';
+import { auditIndex, auditEvents, observationKey } from './audit.mjs';
 import { mergeMonitorPages, monitoringReport } from './knowledge-operations.mjs';
 
 const args = process.argv.slice(2), valueOf = flag => { const i = args.indexOf(flag); return i >= 0 ? args[i + 1] : ''; };
@@ -40,7 +40,7 @@ async function openPages(pages) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'en-US', userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' });
   const results = new Map();
   async function visit(pg) {
-    const r = { id: pg.id, url: pg.url, status: null, movedTo: '', found: [], missing: [], error: '', scoped: {}, catalogs: {} };
+    const r = { id: pg.id, url: pg.url, status: null, movedTo: '', found: [], missing: [], foundKeys: [], missingKeys: [], error: '', scoped: {}, catalogs: {} };
     if (pg.asset) {
       // A picture is only asked for, never opened as a page.
       try { const res = await context.request.get(pg.url, { timeout: 30000 }); r.status = res.status(); if (!/^image\//.test(res.headers()['content-type'] || '')) r.error = 'Not an image any more.'; } catch (e) { r.error = String(e.message).split('\n')[0]; }
@@ -87,7 +87,11 @@ async function openPages(pages) {
           }, { selector: d.selector, pathPrefixes: d.pathPrefixes, maxLinks: d.maxLinks || 300 });
         } catch (e) { r.catalogs[d.id] = { links: [], truncated: true }; }
       }
-      for (const w of pg.wants) (w.price !== undefined ? priceShown(text, w) : text.includes(flat(w.text))) ? r.found.push(w.text) : r.missing.push(w.text);
+      for (const w of pg.wants) {
+        const yes = w.price !== undefined ? priceShown(text, w) : text.includes(flat(w.text));
+        (yes ? r.found : r.missing).push(w.text);
+        (yes ? r.foundKeys : r.missingKeys).push(observationKey(w));
+      }
     } catch (e) { r.error = String(e.message).split('\n')[0]; }
     await page.close(); results.set(pg.url, r);
   }
