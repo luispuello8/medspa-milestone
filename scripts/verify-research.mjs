@@ -81,7 +81,9 @@ if (auditOut) {
 } else {
   const research = JSON.parse(readFileSync(file, 'utf8')), pages = [];
   for (const s of research.sources || []) pages.push({ id: s.id, url: s.url, wants: (s.shows || s.expect || []).map(text => ({ text: String(text) })) });
-  for (const m of research.menuPrices || research.marketObservations || []) pages.push({ id: m.id, url: m.source, wants: [{ text: '$' + m.amount, price: m.amount, minutes: m.minutes || m.durationMinutes || 0 }] });
+  // A draft may name a menu price's page by the id of one of its sources.
+  const urlOf = new Map((research.sources || []).map(x => [x.id, x.url]));
+  for (const m of research.menuPrices || research.marketObservations || []) pages.push({ id: m.id, url: urlOf.get(m.source) || m.source, wants: [{ text: '$' + m.amount, price: m.amount, minutes: m.minutes || m.durationMinutes || 0 }] });
   // The same address may be listed more than once: open it once and answer for each listing.
   const byUrl = new Map(); pages.forEach(p => { if (!byUrl.has(p.url)) byUrl.set(p.url, { id: p.id, url: p.url, wants: [] }); p.wants.forEach(w => { if (!byUrl.get(p.url).wants.some(x => x.text === w.text && x.minutes === w.minutes)) byUrl.get(p.url).wants.push(w); }); });
   const opened = await openPages([...byUrl.values()]);

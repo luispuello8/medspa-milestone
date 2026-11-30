@@ -88,6 +88,9 @@ test('a group covers the treatments it answers, and is shown when one of them is
   assert.deepEqual(group(g, 'hydro').brands.map(b => [b.name, b.systems.length]), [['Glownar', 7], ['Zemits', 4], ['Hydrafacial', 1], ['Glo2Facial', 2], ['SkinAct', 1]]);
   assert.deepEqual(group(g, 'led').brands.map(b => [b.name, b.systems.map(s => s.priceSeen)]), [['Celluma', [true]], ['LightStim', [false, false]]], 'a price we could not see on the page says so');
   assert.deepEqual(group(g, 'hydro').brands[3].systems.map(s => s.price.kind), ['lease', 'lease'], 'a lease is shown as a lease, never as the price');
+  const celluma = group(g, 'led').brands[0].systems[0];
+  assert.deepEqual([celluma.name, celluma.supplies.map(x => [x.name, x.perVisit, x.priceKind, x.amount])], ['Celluma PRO Series 2', [['Replacement power supply, Series 2', false, 'regular', 49.95]]], 'the model the maker sells today, with a spare part that fits it and no other series');
+  assert.match(celluma.verifyFirst, /older Celluma PRO is a Series 1/);
   assert.deepEqual(group(g, 'micro-device').brands.map(b => b.systems.map(s => s.name)), [['SkinPen Precision', 'SkinPen Precision Elite'], ['Candela Exceed'], ['Refine USA Rejuvapen NXT'], ['Dermalogica PRO Pen']]);
   // A facial studio that ticked no facial is covered as a whole.
   assert.deepEqual(group(build(G.setIntent(start(), K, 'skin', 'open', TODAY), answers([])), 'skincare').appliesTo.map(a => [a.name, a.treatment]), [['Facials', false]]);
@@ -208,27 +211,34 @@ test('her price is hers: nothing is filled in for her, and clearing it removes i
 
 test('public menu prices are examples: a range needs three practices with the same kind of visit', () => {
   const g = build(start()), of = id => trt(g, id).examples.map(e => [e.basis, e.count, e.items.length, e.low, e.high, e.evidence]);
-  assert.deepEqual(of('trt:signature'), [['A 60-minute visit', 5, 5, 65, 135, 'few'], ['A 45-minute visit', 1, 1, null, null, 'thin'], ['Length not stated', 1, 1, null, null, 'thin']]);
-  assert.deepEqual(of('trt:acne'), [['A 60-minute visit', 2, 2, null, null, 'thin'], ['A 50-minute visit', 1, 1, null, null, 'thin'], ['A 100-minute visit', 1, 1, null, null, 'thin']], 'a 50-minute visit is never compared with a 60-minute one');
+  assert.deepEqual(of('trt:signature'), [['A 60-minute visit', 9, 9, 65, 150, 'enough'], ['A 45-minute visit', 1, 1, null, null, 'thin'], ['Length not stated', 1, 1, null, null, 'thin']]);
+  assert.deepEqual(of('trt:acne'), [['A 60-minute visit', 4, 4, 100, 165, 'few'], ['A 50-minute visit', 1, 1, null, null, 'thin'], ['A 100-minute visit', 1, 1, null, null, 'thin']], 'a 50-minute visit is never compared with a 60-minute one');
+  assert.deepEqual(of('trt:hydrating')[0], ['A 60-minute visit', 2, 2, null, null, 'thin'], 'two practices are not a range');
   assert.deepEqual(of('trt:hydro')[0], ['A 60-minute visit', 1, 2, null, null, 'thin'], 'two lines from one practice count as one practice');
-  assert.deepEqual(svc(g, 'micro').examples.map(e => [e.basis, e.count, e.low, e.high]), [['Face only, one visit', 3, 299, 400], ['Face and neck, one visit', 1, null, null], ['One visit, area not stated', 1, null, null]], 'different body areas are never mixed');
+  assert.deepEqual(svc(g, 'micro').examples.map(e => [e.basis, e.count, e.states, e.low, e.high]), [['Face only, one visit', 5, 2, 200, 400], ['Face and neck, one visit', 3, 2, 250, 550], ['One visit, area not stated', 1, 1, null, null]], 'different body areas are never mixed');
   assert.deepEqual([svc(g, 'peels').research.plan, svc(g, 'peels').examples.length], [false, 2], 'a service we have not researched can still show what practices publish');
-  g.vision.services.flatMap(s => s.examples.concat(...s.treatments.map(t => t.examples))).forEach(e => {
-    assert.equal(e.suggested, null, 'nothing reaches the bar for a suggested price today');
+  g.vision.services.flatMap(sv => sv.examples.concat(...sv.treatments.map(t => t.examples))).forEach(e => {
     e.items.forEach(item => { assert.match(item.source, /^https:\/\//); assert.equal(item.checkedOn, '2026-11-30'); assert.match(item.where, /^[A-Za-z .]+, [A-Z]{2}$/); assert.equal(item.practice, undefined); assert.equal(item.p, undefined); });
   });
 });
 
 test('a starting price is suggested only from eight practices in three states', () => {
+  // Today one group reaches the bar: a 60-minute signature facial, nine practices in five states.
+  const today = build(intent(start(), 'trt:signature', 'open')), all = today.vision.services.flatMap(sv => sv.examples.concat(...sv.treatments.map(t => t.examples)));
+  assert.deepEqual(all.filter(e => e.suggested !== null).map(e => [e.basis, e.count, e.states, e.suggested]), [['A 60-minute visit', 9, 5, 120]], 'the middle practice of nine, and nothing else is suggested anywhere');
+  assert.equal(trt(today, 'trt:signature').price, null, 'a suggestion is offered, never applied: her price is still empty');
+  assert.deepEqual(today.vision.pricing.items[0].amount, null);
+  // The rule itself, on the first five practices we read.
   const more = clone(K), make = (i, state, amount, p) => ({ id: 'price:test-' + i, service: 'skin', treatment: 'trt:signature', label: 'Signature Facial', basis: 'A 60-minute visit', city: 'Town', state, amount, minutes: 60, source: 'https://example.com/' + i, checkedOn: '2026-11-30', p: p });
   const first = () => build(start(), null, more).vision.services[0].treatments[0].examples[0];
+  more.menuPrices = K.menuPrices.filter(e => ['price:seven-layer', 'price:revival', 'price:thalia', 'price:elite', 'price:emerald'].includes(e.id));
+  assert.deepEqual([first().count, first().states, first().low, first().high, first().suggested, first().evidence], [5, 3, 65, 135, null, 'few'], 'five practices give a range and no suggestion');
   more.menuPrices = more.menuPrices.concat([make(1, 'RI', 100, 901), make(2, 'IL', 140, 902), make(3, 'AZ', 300, 902)]);
   assert.deepEqual([first().count, first().items.length, first().suggested, first().evidence], [7, 8, null, 'few'], 'eight lines from seven practices are not enough');
   more.menuPrices.push(make(4, 'AZ', 118, 903));
   assert.deepEqual([first().count, first().states, first().suggested, first().evidence], [8, 3, 115, 'enough'], 'the middle of eight practices (111 and 118), to the nearest $5, taking the lowest line from each');
   const oneState = clone(more); oneState.menuPrices.forEach(x => { x.state = 'TX'; });
   assert.equal(build(start(), null, oneState).vision.services[0].treatments[0].examples[0].suggested, null, 'eight practices in one state are not enough either');
-  assert.equal(trt(build(intent(start(), 'trt:signature', 'open'), null, more), 'trt:signature').price, null, 'a suggestion is never her price until she takes it');
 });
 
 test('what she uses up at every visit follows what she opens with, and never carries a cost', () => {
@@ -304,10 +314,10 @@ test('malformed saved data is dropped, and a plan saved before this change still
 test('the library on disk is valid, and only published records reach the engine', () => {
   assert.deepEqual(validateLibrary(LIBRARY, CONTEXT), { valid: true, errors: [] });
   const joined = joinLibrary(LIBRARY);
-  assert.deepEqual([joined.brands.length, joined.menuPrices.length, joined.consumables.length, Object.keys(joined.systemSupplies)], [17, 35, 3, ['MMV-026', 'MMV-078', 'MMV-079', 'MMV-080', 'MMV-081']]);
+  assert.deepEqual([joined.brands.length, joined.menuPrices.length, joined.consumables.length, Object.keys(joined.systemSupplies)], [17, 46, 3, ['MMV-026', 'MMV-078', 'MMV-079', 'MMV-080', 'MMV-081', 'MMV-020']]);
   assert.equal(joined.brands.some(b => /Mixi|Skinbetter/.test(b.name)), false, 'a draft brand is not shown');
   assert.equal(joined.brands.flatMap(b => b.offers).some(o => /MAX|ORMEDIC|VITAL C|I MASK|Souffle|Student/.test(o.name)), false, 'a product whose page we could not read is held back');
-  ['price:castle', 'price:medbeauty-acne', 'price:allura-hydro'].forEach(id => assert.equal(joined.menuPrices.some(e => e.id === id), false, id + ' is held back'));
+  ['price:castle', 'price:medbeauty-acne', 'price:allura-hydro', 'price:sway-winter-hydrating', 'price:lets-face-it-neck'].forEach(id => assert.equal(joined.menuPrices.some(e => e.id === id), false, id + ' is held back'));
   assert.equal(JSON.stringify(joined).includes('538'), false, 'a figure that was not on the page is nowhere in what customers get');
   ['brands', 'menuPrices', 'consumables', 'systemSupplies', 'art', 'images'].forEach(part => assert.deepEqual(K[part], joined[part], part + ' in the compiled knowledge is exactly the join'));
   assert.equal(K.libraryId, LIBRARY.id);

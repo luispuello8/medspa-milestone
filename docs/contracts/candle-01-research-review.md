@@ -142,9 +142,52 @@ Each promoted price has a `basis` in plain words, so a 50-minute visit is never 
 - Its 13 picture references are not brought in as publishable. See Pictures in [knowledge-library.md](knowledge-library.md).
 - One identity question it raises is still open: the Celluma page names the "PRO Series 2". The ledger record MMV-020 says "PRO". Until someone confirms they are the same model, no exact-model picture should be tied to it.
 
+## Fourth pass: research pass 3 and the two lean files
+
+**Files:** `candle-01-research-pass-3.json` (`98593dd`), `candle-01-lean-options.json` (`a827f4a`), `candle-01-lean-opening-baskets.json` (`3372464`). All three have `shows`, so all three were checked with the runner as written.
+
+| File | Listings | Every quote on the page |
+| --- | --- | --- |
+| Research pass 3 | 33 | 25 |
+| Lean options | 13 | 6 |
+| Lean opening baskets | 16 | 8 |
+
+### Promoted: eleven menu prices from pass 3
+
+Each amount was found beside its service name, with its length where the page gives one.
+
+- Signature facial, 60 minutes: Indulgences Day Spa (Denver, $120), SoNu Beauty Bar (Seattle, $130), Skincense (Denver, $105), Lux Beauty (Bellevue, $150).
+- Acne-focused facial, 60 minutes: Indulgences Day Spa ($165), Angel Aesthetics (Denver, $150).
+- Hydrating facial, 60 minutes: Emerald Ivory Wellness Spa (Chicago, $105).
+- Microneedling: Dewskin (Denver: face $350, face and neck $550), Luxe Looks Med Spa (Denver: face $200, face and neck $250).
+
+Held: Sway Spa's winter hydration facial and Lets Face It's $400. Neither was on its page.
+
+**This is the first time the bar is reached.** A 60-minute signature facial now has nine practices in five states, so the engine offers a suggested starting price of $120: the middle practice of nine. It is offered, never applied. Nothing else has a suggestion.
+
+### Celluma, settled
+
+The maker's product page says "The PRO Series 2". Its manuals page lists a Series 2 manual and a Series 1 manual, both naming the PRO. Its Series 2 power supply page says "(SERIES 2 Only)" and that it will not work with Series 1 panels sold before September 5, 2024.
+
+- MMV-020 is now "PRO Series 2". No second record was made.
+- Its note tells a founder who owns an older PRO not to assume parts fit both.
+- The Series 2 replacement power supply ($49.95, listed) is recorded as a part that fits this model.
+
+### Checked and not promoted
+
+- **Pass 3 products** (Zemits accessories, Glownar parts, Celluma accessories): most pages show their quotes. They are accessories for machines no founder has chosen yet, and the file's own notes warn about variant identity ("Do not link MMV-001 to SKU 8005"). They wait for the hydro and LED choices to be used by a screen.
+- **Lean options and lean baskets.** About half the quotes are on the page. Not promoted, for two reasons.
+  1. Several prices are recorded beside "Log In for Pricing" (Universal Companies: $67.04, $9.95, $26.95, $37.50). The live public page shows the log-in prompt and no price. This is the Circadia pattern again: a number that a search index holds and the page does not show. Those stay unknown.
+  2. The files propose lean, balanced and expanded approaches and example baskets. That is a product decision about how the app advises on spending, and it reaches past Candle 01. It needs the founder first.
+- **What does hold from the lean files** and can be used as soon as there is a place for it: Circadia's "No minimum order requirements", Skin Script's no-minimum statement (already published from its sign-up page), and the Earthlite and Aesthetic Back Bar pages that loaded.
+
+### A note on quotes
+
+Eight of the misses across the three files are joined or reworded text: "Price: $150 Duration: 60 min", "$3,950.00 $4,590.00", "Celluma FACE$755". The fact was often right (Lux Beauty is $150 for 60 minutes) and the quote was not what the page says. One short verbatim phrase per fact works better than a combined one.
+
 ## What the first audit found
 
-`knowledge/research/audits/2026-11-baseline.json`, run on the final library: 127 pages, 228 records. 163 unchanged, none changed, 19 moved, 1 blocked, 45 with nothing recorded to compare.
+`knowledge/research/audits/2026-11-baseline.json`, run on library release 4: 139 pages, 245 records. 178 unchanged, none changed, 19 moved, 2 blocked, 46 with nothing recorded to compare. Every published menu price, including the eleven added from pass 3, was found on its page.
 
 Four published records need a person. All four are ledger records whose pages have moved:
 

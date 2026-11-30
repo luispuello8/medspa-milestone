@@ -404,16 +404,16 @@
       "id": "MMV-020",
       "category": "LED therapy",
       "vendor": "Celluma",
-      "product": "PRO",
+      "product": "PRO Series 2",
       "fit": "Solo facial studio; medspa",
-      "capability": "Professional LED; acne, wrinkles and pain indications per vendor",
+      "capability": "Professional LED panel, three modes, battery powered; acne, wrinkles and pain indications per vendor",
       "upfront": 1795,
       "monthly": null,
       "regular": null,
       "basis": "Listed cash price",
       "otherCosts": "Cleaning barriers/accessories; repairs",
-      "verifyFirst": "Verify exact intended use and overlap",
-      "recorded": "Official price observed; checked 2026-11-29.",
+      "verifyFirst": "The maker now sells the Series 2. An older Celluma PRO is a Series 1 and takes a different power supply and manual: do not assume parts fit both. Verify exact intended use and overlap",
+      "recorded": "Official price observed; the page names the model as PRO Series 2; checked 2026-11-30.",
       "source": "https://www.celluma.com/products/celluma-pro",
       "check": {
         "result": "price_and_product_on_page",
@@ -1701,6 +1701,10 @@
     {
       "on": "2026-11-30",
       "what": "Candela Exceed (MMV-079), Rejuvapen NXT (MMV-080) and Dermalogica PRO Pen (MMV-081), from the expansion draft on chatgpt/candle-01-relational-research (302f611), each read on its maker page"
+    },
+    {
+      "on": "2026-11-30",
+      "what": "MMV-020 named PRO Series 2, from the maker's product page, its manuals page and its Series 2 power supply page"
     }
   ]
 }

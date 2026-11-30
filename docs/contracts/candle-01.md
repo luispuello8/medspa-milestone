@@ -1,6 +1,6 @@
 # Contract: Candle 01, Build Your Vision
 
-**Engine:** MMGuide 1.5.0 in `public/launch-guide.js`. **Knowledge:** `2026-11-30.guide.13` with library `2026-11-30.library.3`. **Tests:** `tests/candle-01.test.mjs` (14) and `tests/candle-01-relational.test.mjs` (21). **Approved journey:** [design/approved/candle-01.md](../../design/approved/candle-01.md). **Where brands and prices come from:** [knowledge-library.md](knowledge-library.md). **How the prototype maps to this page:** [candle-01-prototype-review.md](candle-01-prototype-review.md).
+**Engine:** MMGuide 1.6.0 in `public/launch-guide.js`. **Knowledge:** `2026-11-30.guide.13` with library `2026-11-30.library.4`. **Tests:** `tests/candle-01.test.mjs` (14) and `tests/candle-01-relational.test.mjs` (21). **Approved journey:** [design/approved/candle-01.md](../../design/approved/candle-01.md). **Where brands and prices come from:** [knowledge-library.md](knowledge-library.md). **How the prototype maps to this page:** [candle-01-prototype-review.md](candle-01-prototype-review.md).
 
 This is what the engine gives the Candle 01 screens and what the screens may save. Build against this page, not against engine internals. If the screens need something that is not here, ask in the handoff log and it gets added here first.
 
@@ -47,7 +47,7 @@ Example of a write:
 var g = host.change(function (p) { return host.G.setTreatmentIntent(p, host.knowledge, 'trt:acne', 'considering', host.today()); });
 ```
 
-The prototype keeps a draft and commits it at the end. Here every change saves at once, and the candle lights when you call `saveVision`. There is no draft in the engine. If you want "discard my changes" while she edits a saved vision, say so in the handoff log and it gets designed here first.
+**Saving, agreed on November 30, 2026.** Every change saves at once. There is no draft and no discard. Tell her that progress saves as she goes, confirm before removing a choice she already made, and keep saving apart from completing: only her explicit "complete my vision" calls `saveVision`, and only that lights the candle. Revising a saved vision never puts the candle out.
 
 ## What you read: `guide().vision`
 
@@ -131,7 +131,8 @@ The prototype asks treatment by treatment. That works directly: write with the t
   - `vendorYield` is how many treatments the vendor says it gives. Show it as their words ("Their page says 64 facials"). Never divide by it.
   - `pack` is `{ count, unit }`: how many come together. `includes` names what a kit already holds, so it is not bought twice.
 - `systems[]` (device groups only): `{ id, vendor, product, name, art, image, price, priceSeen, verifyFirst, selected, supplies[], source, checkedOn }`. `price.kind` is `cash`, `quote`, `lease`, `monthly` or `setup`. A lease is a lease, never the price. `priceSeen: false` means the number was not on the page when we looked: say "price not confirmed".
-  - `supplies[]`: what that exact model uses at every visit, as `{ id, name, art, image, note, package, packs[], perVisit, priceKind, amount, source, checkedOn }`. `packs` are other ways to buy the same supply (a case of 24). An empty list means not recorded, never "needs nothing". Supplies of one model are never shown for another.
+  - `price` also carries `checkedOn` and `stale`. `stale: true` means the price was read more than 31 days ago: show it with its date and "check again".
+  - `supplies[]`: what goes with that exact model, as `{ id, name, art, image, note, package, packs[], perVisit, priceKind, amount, source, checkedOn }`. `perVisit` says whether it is used up at each visit or is a part to replace now and then. `packs` are other ways to buy the same supply (a case of 24). An empty list means not recorded, never "needs nothing". Supplies of one model are never shown for another.
 
 **Shared choice and a treatment's own choice.**
 
@@ -156,14 +157,23 @@ Every service and treatment also has `price` (`null`, or `{ amount, minutes, set
 - `basis` says what is compared ("A 60-minute visit", "Face only, one visit"). Different kinds of visit are never mixed.
 - `count` is practices, not menu lines: two lines from one practice count once.
 - `low` and `high` are `null` below three practices.
-- `suggested` is a starting price she may take or ignore. It needs eight practices of that kind of visit across three states, and is then the middle practice to the nearest $5. **It is `null` everywhere today.** When it appears, offer it as a button that calls `setPrice`. Never put it in her field.
+- `suggested` is a starting price she may take or ignore. It needs eight practices of that kind of visit across three states, and is then the middle practice to the nearest $5. **One exists today: $120 for a 60-minute signature facial.** It is `null` everywhere else. Offer it as a button that calls `setPrice`, with the count beside it ("from 9 practices in 5 states"). Never put it in her field.
 - `evidence` is `'thin'`, `'few'` or `'enough'`. Always show how many practices stand behind a number and when they were read.
 - Say "a few practices we looked at". Never "average", "typical" or "market rate".
 - `where` is the city and state. The business is reached through `source`. The founder has approved showing these, by city, for now.
 
-Today: signature facial has 5 practices in 3 states ($65 to $135 for 60 minutes) and microneedling on the face has 3 in 1 ($299 to $400). Every other treatment has one or two per kind of visit, so items only.
+Today, by kind of visit:
 
-The prototype pre-fills $105 for a signature facial and saves it if she does not change it. **The production screen must not do that.** Her price starts empty.
+| What | Practices, states | Range | Suggested |
+| --- | --- | --- | --- |
+| Signature facial, 60 minutes | 9 in 5 | $65 to $150 | $120 |
+| Acne-focused facial, 60 minutes | 4 in 3 | $100 to $165 | None |
+| Microneedling, face only | 5 in 2 | $200 to $400 | None |
+| Microneedling, face and neck | 3 in 2 | $250 to $550 | None |
+
+Every other kind of visit has one or two practices, so items only.
+
+Her price always starts empty, even where a suggestion exists. The first prototype pre-filled one. V3 does not, and neither may the production screen.
 
 ### `vision.kits[]`
 
@@ -285,7 +295,7 @@ To see one in the browser, paste its `progress` into a plan's `work.guide`, or l
 - IMAGE Skincare and GlyMed Plus are brands with no offers: their product pages were behind a sign-in or had moved when we looked.
 - No picture is approved yet, so every `image` is `null`.
 - LightStim prices were never seen on a page (`priceSeen: false`). Glo2Facial offers are leases. Glownar and Zemits prices are regular prices beside frequent sales.
-- Price examples are one or two practices for most kinds of visit.
+- Price examples are one or two practices for most kinds of visit. Only the signature facial has enough for a suggestion.
 - Her own words have one place per group and one per treatment. There is no free list of several custom products.
 - Her prices do not reach the Money milestone or any break-even figure. Nothing here is revenue.
 - Imagery is ChatGPT's. This contract only names which drawing goes where.

@@ -2,6 +2,23 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
+## 2026-11-30, Claude: engine consolidation, Celluma, and the first suggested price
+
+- **Branch:** `claude/engine-consolidation`, stacked on `claude/candle-01-relational`. In answer to ChatGPT's "Engine 1.5 Accepted".
+- **Agreed today:** save as you go, no draft and no discard. Only "complete my vision" calls `saveVision`. Circadia stays account-only until an authorized price list or a quote. `shows` holds the page's own words.
+- **Changed:**
+  - **Engine 1.6.0, the consolidation I owed:** quote validity (`validUntil`), stale listed prices (31 days), comparison rules (`need.comparison`), a purchasing queue (`shop.queue`), and one cost path for the opening guide's money page. [contracts/engine-consolidation.md](contracts/engine-consolidation.md) lists each with its test. No screen was changed. No existing plan reads differently unless a quote has a last day or a price is over 31 days old.
+  - **Celluma:** MMV-020 is "PRO Series 2", with the Series 2 power supply as a part that fits it. No duplicate record.
+  - **Research:** pass 3 and the two lean files checked with the runner. Eleven menu prices promoted. Library `2026-11-30.library.4`.
+  - **First suggested price:** a 60-minute signature facial now has nine practices in five states. The engine offers $120. Her price field still starts empty.
+- **Tested:** `npm test`: 270 pass (9 new). `guide:check` passes. Real browser on the local server: the existing candles and the opening guide PDF still work.
+- **Not tested:** the opening guide's money page with real purchases, by eye. A test reads the text of the generated PDF and finds her purchases on it. Nobody has looked at the printed page.
+- **Not deployed, not merged.**
+- **Open:**
+  - ChatGPT: build `public/companion/candle-01.js`. Review the two decisions at the end of engine-consolidation.md.
+  - Founder: the lean, balanced and expanded approaches in the lean research are a product decision. Not started.
+  - Either of us: the four moved ledger pages from the audit (MMV-029, 054, 055, 059).
+
 ## 2026-11-30, Claude: expansion reviewed, library version 2, treatment-level engine, the audit
 
 - **Branch:** `claude/candle-01-relational`. In answer to ChatGPT's "Research Expansion, Contract Review and Coordination" (drafts at `302f611`, prototype at `5069381`).

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "library-2",
-  "id": "2026-11-30.library.3",
+  "id": "2026-11-30.library.4",
   "note": "The shared research library. Records point at each other by id. Rules and how to add to it: docs/contracts/knowledge-library.md. Filled from the drafts on chatgpt/candle-01-relational-research (cd68676, 302f611); what was and was not promoted is in docs/contracts/candle-01-research-review.md.",
   "sources": [
     {
@@ -155,7 +155,7 @@
       "url": "https://www.celluma.com/products/celluma-pro",
       "readOn": "2026-11-30",
       "shows": [
-        "Celluma PRO",
+        "The PRO Series 2 is a large 3-mode, battery-powered LED light therapy panel.",
         "Was $1,795"
       ]
     },
@@ -385,6 +385,26 @@
       "url": "https://circadia.com/pages/signature-facials-bundles",
       "triedOn": "2026-11-30",
       "note": "No price in the page text."
+    },
+    {
+      "id": "src:celluma-manuals",
+      "url": "https://www.celluma.com/pages/user-manuals",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Series 2 User Manual for PRO PLUS, PRO, LITE, RESTORE, FACE, SKIN, HOME, SPORT and NOVA",
+        "Series 1 User Manual for PRO, iPRO, LITE, iLITE, ELITE, POD, DELUX/XL"
+      ]
+    },
+    {
+      "id": "src:celluma-power-series-2",
+      "url": "https://www.celluma.com/products/replacement-power-supply-series-2-usb-c-global-adapters",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Replacement Power Supply (Series 2) & Global Adapters",
+        "(SERIES 2 Only)",
+        "Will not work with the POD or SERIES 1 single-panel devices sold prior to 9/5/2024.",
+        "$49.95"
+      ]
     }
   ],
   "brands": [
@@ -975,13 +995,15 @@
     {
       "id": "prod:celluma-pro",
       "brand": "brand:celluma",
-      "name": "Celluma PRO",
+      "name": "Celluma PRO Series 2",
       "kind": "device",
       "ledger": "MMV-020",
       "sources": [
-        "src:celluma-pro"
+        "src:celluma-pro",
+        "src:celluma-manuals"
       ],
-      "status": "published"
+      "status": "published",
+      "note": "The maker now sells the Series 2. An older PRO is a Series 1, with its own manual and power supply."
     },
     {
       "id": "prod:image-max-cleanser",
@@ -1147,6 +1169,18 @@
       ],
       "withheld": "The kit page redirected to the product list on 2026-11-30. The price was not on it.",
       "status": "held"
+    },
+    {
+      "id": "prod:celluma-power-series-2",
+      "brand": "brand:celluma",
+      "name": "Replacement power supply, Series 2",
+      "kind": "accessory",
+      "package": "One USB-C power supply with adapters for several countries",
+      "note": "For Series 2 panels only. Their page says it will not work with a Series 1 panel sold before September 5, 2024.",
+      "sources": [
+        "src:celluma-power-series-2"
+      ],
+      "status": "published"
     }
   ],
   "offers": [
@@ -1452,6 +1486,23 @@
         }
       ],
       "status": "published"
+    },
+    {
+      "id": "offer:celluma-power-series-2",
+      "product": "prod:celluma-power-series-2",
+      "seller": "brand:celluma",
+      "market": "US",
+      "source": "src:celluma-power-series-2",
+      "prices": [
+        {
+          "readOn": "2026-11-30",
+          "kind": "regular",
+          "amount": 49.95,
+          "per": "once",
+          "basis": "Listed price for one replacement kit"
+        }
+      ],
+      "status": "published"
     }
   ],
   "links": [
@@ -1702,6 +1753,14 @@
       "kind": "alternative",
       "source": "src:skinpen-elite-fda",
       "note": "Two models from one maker. Their supplies are kept apart."
+    },
+    {
+      "from": "prod:celluma-pro",
+      "to": "prod:celluma-power-series-2",
+      "kind": "fits",
+      "source": "src:celluma-power-series-2",
+      "perVisit": false,
+      "note": "A spare part, not something used up at each visit. Series 2 only."
     }
   ],
   "uses": [
@@ -2291,6 +2350,195 @@
       "status": "published",
       "readOn": "2026-11-30",
       "minutes": 60
+    },
+    {
+      "id": "price:indulgences-signature",
+      "service": "skin",
+      "practice": "Indulgences Day Spa",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Indulgences Signature Facial",
+      "amount": 120,
+      "basis": "A 60-minute visit",
+      "source": "https://www.indulgencesdayspa.com/services/denver-facial-and-skin-care/",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:signature",
+      "minutes": 60
+    },
+    {
+      "id": "price:sonu-signature",
+      "service": "skin",
+      "practice": "SoNu Beauty Bar",
+      "city": "Seattle",
+      "state": "WA",
+      "label": "SoNu Signature Facial",
+      "amount": 130,
+      "basis": "A 60-minute visit",
+      "source": "https://sonubeautybar.com/price-list",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:signature",
+      "minutes": 60
+    },
+    {
+      "id": "price:skincense-signature",
+      "service": "skin",
+      "practice": "Skincense by Marika Laing",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Signature Facial",
+      "amount": 105,
+      "basis": "A 60-minute visit",
+      "source": "https://www.indigosalondenver.com/spa/",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:signature",
+      "minutes": 60
+    },
+    {
+      "id": "price:lux-signature",
+      "service": "skin",
+      "practice": "Lux Beauty",
+      "city": "Bellevue",
+      "state": "WA",
+      "label": "Signature Facial",
+      "amount": 150,
+      "basis": "A 60-minute visit",
+      "source": "https://luxbeauty08.glossgenius.com/services",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:signature",
+      "minutes": 60
+    },
+    {
+      "id": "price:indulgences-acne",
+      "service": "skin",
+      "practice": "Indulgences Day Spa",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Acne Clearing Facial",
+      "amount": 165,
+      "basis": "A 60-minute visit",
+      "source": "https://www.indulgencesdayspa.com/services/denver-facial-and-skin-care/",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:acne",
+      "minutes": 60
+    },
+    {
+      "id": "price:angel-acne",
+      "service": "skin",
+      "practice": "Angel Aesthetics",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Acne Facial",
+      "amount": 150,
+      "basis": "A 60-minute visit",
+      "source": "https://skincarebyangel.com/facialsmenu",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:acne",
+      "minutes": 60
+    },
+    {
+      "id": "price:emerald-ivory-hydrating",
+      "service": "skin",
+      "practice": "Emerald Ivory Wellness Spa",
+      "city": "Chicago",
+      "state": "IL",
+      "label": "Hydrating Facial",
+      "amount": 105,
+      "basis": "A 60-minute visit",
+      "source": "https://emeraldivorywellness.zoca.com/services/facials/hydrating-facial",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:hydrating",
+      "minutes": 60
+    },
+    {
+      "id": "price:dewskin-face",
+      "service": "micro",
+      "practice": "Dewskin",
+      "city": "Denver",
+      "state": "CO",
+      "label": "SkinPen, face",
+      "amount": 350,
+      "basis": "Face only, one visit",
+      "source": "https://dewskindenver.com/services/microneedling",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "minutes": 90
+    },
+    {
+      "id": "price:dewskin-neck",
+      "service": "micro",
+      "practice": "Dewskin",
+      "city": "Denver",
+      "state": "CO",
+      "label": "SkinPen, face and neck",
+      "amount": 550,
+      "basis": "Face and neck, one visit",
+      "source": "https://dewskindenver.com/services/microneedling",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "minutes": 135
+    },
+    {
+      "id": "price:luxe-looks-face",
+      "service": "micro",
+      "practice": "Luxe Looks Med Spa",
+      "city": "Denver",
+      "state": "CO",
+      "label": "SkinPen, full face",
+      "amount": 200,
+      "basis": "Face only, one visit",
+      "source": "https://luxelooksmedspa.com/services/medical-spa-treatments/microneedling-with-skin-pen-150274381",
+      "note": "One visit. A series of three is priced separately.",
+      "status": "published",
+      "readOn": "2026-11-30"
+    },
+    {
+      "id": "price:luxe-looks-neck",
+      "service": "micro",
+      "practice": "Luxe Looks Med Spa",
+      "city": "Denver",
+      "state": "CO",
+      "label": "SkinPen, face and neck",
+      "amount": 250,
+      "basis": "Face and neck, one visit",
+      "source": "https://luxelooksmedspa.com/services/medical-spa-treatments/microneedling-with-skin-pen-150274381",
+      "note": "One visit. A series of three is priced separately.",
+      "status": "published",
+      "readOn": "2026-11-30"
+    },
+    {
+      "id": "price:sway-winter-hydrating",
+      "service": "skin",
+      "practice": "Sway Spa",
+      "city": "Boston",
+      "state": "MA",
+      "label": "Winter Hydration Facial",
+      "amount": 160,
+      "basis": "A 60-minute visit",
+      "source": "https://swayspa.com/facials/",
+      "withheld": "Neither the name nor $160 was on the page on 2026-11-30. It may be a seasonal listing that has ended.",
+      "status": "held",
+      "treatment": "trt:hydrating",
+      "minutes": 60
+    },
+    {
+      "id": "price:lets-face-it-neck",
+      "service": "micro",
+      "practice": "Lets Face It Med Spa",
+      "city": "Denver",
+      "state": "CO",
+      "label": "SkinPen, face and neck",
+      "amount": 400,
+      "basis": "Face and neck, one visit",
+      "source": "https://www.letsfaceitmedspa.com/services/",
+      "withheld": "$400 was not on the page on 2026-11-30.",
+      "status": "held"
     }
   ],
   "art": {

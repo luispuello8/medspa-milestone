@@ -22,7 +22,7 @@ Claude does not start a second catalog, and there is one runner. If the engine n
 | File | Holds | Identifier |
 | --- | --- | --- |
 | `knowledge/research/vendor-ledger.json` | Anything she can buy and the plan can track as a purchase: a device, a bed, a software plan, a training fee. One record carries one price. It stays the purchasing authority | `MMV-001` and up. Never reused, never renumbered |
-| `knowledge/research/library.json` (now `2026-11-30.library.3`) | Everything that connects them | `src:`, `brand:`, `prod:`, `offer:`, `use:`, `price:`, `asset:` |
+| `knowledge/research/library.json` (now `2026-11-30.library.4`) | Everything that connects them | `src:`, `brand:`, `prod:`, `offer:`, `use:`, `price:`, `asset:` |
 
 A thing lives in one place. A product that is also a ledger record points at it with `ledger` and has no offer price of its own, so one price is kept once. A ledger record belongs to at most one product.
 
@@ -134,7 +134,7 @@ To publish one: ChatGPT saves the reviewed file under `public/images/` and gives
 - It is a planning suggestion from observed menus. It is never called a market rate.
 - Comparing by her own state waits until one state has enough practices to mean something.
 
-The founder approved the 8 and the 3, and showing real practices' prices by city, on November 30, 2026, "for now". Today nothing reaches the bar: the signature facial has 5 practices in 3 states.
+The founder approved the 8 and the 3, and showing real practices' prices by city, on November 30, 2026, "for now". One group reaches the bar today: a 60-minute signature facial, with 9 practices in 5 states, suggested at $120.
 
 ## The monthly audit
 
@@ -157,6 +157,7 @@ Rules:
 
 - **An audit proposes. It changes nothing.** Not the library, not the ledger, not a saved plan. A test checks that the research is byte-for-byte the same after a run.
 - A failed or skipped check never refreshes the date a record was last verified.
+- The engine uses the same 31 days: a listed price read longer ago than that is flagged in her plan.
 - In the ledger, a regular price is watched. A promotional price is expected to change and is not. A price that was never seen on its page is not watched as if it had been.
 - Prices and what-fits-what are `high` severity. A held or draft record is followed at `low` severity, so it never raises an alarm.
 - A person reads every `changed`, `moved` and `blocked` event before anything is updated. An update is a new reading added to the record, then a new library release.

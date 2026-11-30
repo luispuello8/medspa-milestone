@@ -143,6 +143,14 @@
     function short(label) { var t = String(label || 'Cost').replace(/\s+/g, ' ').trim(); if (t.length <= 42) return t; t = t.slice(0, 42); return t.slice(0, Math.max(t.lastIndexOf(' '), 24)).replace(/[\s\-,/]+$/, ''); }
     var rows = costLines.slice(0, MAX_ROWS).map(function (l) { var opening = l.kind === 'opening'; var value = Number.isFinite(l.total) ? money(l.total) : ''; return [short(l.label), opening ? value : '', opening ? '' : value]; });
     var moreCosts = Math.max(0, costLines.length - MAX_ROWS);
+    /* Her purchases, from the same place the app counts them. An amount is filled in only when she has it
+       in writing: paid, or a quote that still stands. A listed price she has not confirmed stays blank. */
+    var bought = g && g.money ? arr(g.money.lines).concat(arr(g.money.history)) : [];
+    if (bought.length) {
+      var written = function (n) { var c = n.cost || {}; return c.kind === 'paid' || c.kind === 'listed-paid' || c.kind === 'quote' ? money(c.value) : ''; };
+      rows = bought.slice(0, MAX_ROWS).map(function (n) { return [short(n.name ? n.title + ': ' + n.name : n.title), written(n), n.cost && n.cost.monthly ? money(n.cost.monthly) : '']; });
+      moreCosts = Math.max(0, bought.length - MAX_ROWS);
+    }
     if (!rows.length) rows = [['Room deposit', '', ''], ['Room rent and shared bills', '', ''], ['Insurance', '', ''], ['Business filing and local fees', '', ''], ['First products and supplies', '', ''], ['Web address, email and booking', '', '']];
     pages.push({
       id: 'money', kicker: 'Bring your quotes here', title: 'What will opening cost?',
