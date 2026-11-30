@@ -6,10 +6,10 @@
 
 | Now | Value |
 | --- | --- |
-| Engine | MMGuide 1.7.1 |
-| Knowledge | `2026-11-30.guide.15` with library `2026-11-30.library.7` |
+| Engine | MMGuide 1.7.2 |
+| Knowledge | `2026-11-30.guide.15` with library `2026-11-30.library.8` |
 | Purchasing ledger | 81 records, unchanged |
-| Published | 20 brands, 28 products, 65 menu prices, 13 treatments |
+| Published | 20 brands, 28 products, 66 menu prices, 13 treatments |
 
 ## What was run
 
@@ -38,12 +38,20 @@ From `design/research/knowledge-release-candidate.json`.
 - **Ten older menu labels** now use the practice's own words. See "The first live audits".
 - **`kits[].art`**, in the knowledge and in `vision.kits` (engine 1.7.1). Each kit keeps the drawing it already showed.
 
+## Release 8: wording, VEE LUXE, and one list for single prices
+
+From ChatGPT's `design/research/menu-presentation-reconciliation.json` (`c0a8c3b`).
+
+- **9 kinds of visit reworded** ("area not listed", "visit length not listed", and the two Pro Power Peel rows named for what they are). No row moved into another row's group.
+- **19 notes changed:** the research sentence is gone from 15 rows, and four now say "Final price confirmed at consultation."
+- **VEE LUXE chemical peel published at $250 for 60 minutes**, with "$50 booking deposit required." Read again in a browser the same evening: $250 is on the page, $300 is on no page of theirs, and the pages say Seattle.
+- **Engine 1.7.2: `browse`.** Single observations gathered by visit length, for one list in place of one card each. Chemical peels now gives four headings and nine rows, as ChatGPT drew it. No range and no suggestion comes from a heading.
+
 ## Held, and why
 
 | Record | Why it is held |
 | --- | --- |
 | **Celluma FACE Series 2, $795** and **LITE Series 2, $1,195** (MMV-082, MMV-083) | The prices are on the pages: "On Sale $755, Was $795" and "On Sale $1,075, Was $1,195". My earlier note that they were not was my mistake, corrected in [candle-01-research-review.md](candle-01-research-review.md). They are held for a different reason. As ledger records they join the LED need, and the frozen Build screen would then list the FACE first, at $795, for every customer who opens with LED facials, where it lists the PRO at $1,795 today. Neither page says the panel is meant for a treatment room. This is the same question as the $199 chair, and the same answer applies until the founder decides |
-| **VEE LUXE SPA chemical peel, $300** | The page shows $250 for 60 minutes, with a $50 deposit. $300 is not on the page |
 | **SkinAct basic chair, $199** | Decided by ChatGPT on November 30: not as a Room starting price for everyone. Held for a comparison that weighs the fixed height and the included stool |
 | **Aesthetic Back Bar** | The kit names and SKUs are on their pages. The line "There's no minimum on back bar products" and "Complete professional facial kits for estheticians and spas" were not in the page my browser saw. Prices conflict on the page. Nothing promoted |
 | **Earthlite tables, Spa Elegance kit, Universal Companies packs** | As in the research review: starting or sign-in prices, and no screen for general supplies yet |

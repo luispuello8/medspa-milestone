@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.1';
+  var VERSION = '1.7.2';
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var arr = function (v) { return Array.isArray(v) ? v : []; };
   var obj = function (v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; };
@@ -917,6 +917,22 @@
       });
       return groups.sort(function (x, y) { return y.count - x.count || y.items.length - x.items.length; });
     };
+    /* For browsing only. Kinds of visit with fewer than MIN_EXAMPLES practices are single observations: the
+       screen shows them as one list under a heading for the visit length. A heading is never a comparison:
+       nothing here has a range or a suggestion, and every item keeps the kind of visit it was read as. */
+    var browseOf = function (groups) {
+      var buckets = [], byLen = Object.create(null), count = 0;
+      arr(groups).filter(function (g) { return g.evidence === 'thin'; }).forEach(function (g) {
+        g.items.forEach(function (x) {
+          var key = x.minutes ? String(x.minutes) : 'none', b = byLen[key];
+          if (!b) { b = byLen[key] = { minutes: x.minutes || null, title: x.minutes ? x.minutes + '-minute visits' : 'Visit length not listed', items: [] }; buckets.push(b); }
+          b.items.push(Object.assign({ basis: g.basis }, x)); count++;
+        });
+      });
+      buckets.sort(function (x, y) { return (x.minutes === null ? 1e9 : x.minutes) - (y.minutes === null ? 1e9 : y.minutes); });
+      buckets.forEach(function (b) { b.items.sort(function (x, y) { return x.amount - y.amount; }); });
+      return { count: count, buckets: buckets };
+    };
     var priced = [];
     menuItems.filter(function (m) { return m.intent === 'open'; }).forEach(function (m) {
       (m.treatments.length ? m.treatments.filter(function (t) { return m.tIntent[t] === 'open'; }) : [m.id]).forEach(function (key) { var x = priceOf(key), isT = !!treatmentIndex[key]; priced.push({ key: key, service: m.id, name: isT ? treatmentIndex[key].name : m.name, amount: x ? x.amount : null, minutes: x ? x.minutes : null, prefers: prefersFor(key, isT), picks: picksFor(key, isT), art: isT ? obj(art.treatments)[key] || obj(art.services)[m.id] || 'facial' : obj(art.services)[m.id] || 'facial', image: imageOf(key) }); });
@@ -935,9 +951,9 @@
           treatments: arr(k.treatments).filter(function (t) { return t.service === sv.id; }).map(function (t) {
             var on = !!m && m.treatments.indexOf(t.id) >= 0;
             return { id: t.id, name: t.name, note: t.note || '', art: obj(art.treatments)[t.id] || obj(art.services)[sv.id] || 'facial', image: imageOf(t.id), selected: on, intent: on ? m.tIntent[t.id] : '', ownIntent: on && !!obj(obj(progress.menu[sv.id]).tIntent)[t.id], bringsNeed: t.need && needIndex[t.need] ? needIndex[t.need].title : '',
-              group: groupOf(t.id), prefers: on ? prefersFor(t.id, true) : [], picks: on ? picksFor(t.id, true) : null, price: priceOf(t.id), examples: examplesFor(sv.id, t.id) };
+              group: groupOf(t.id), prefers: on ? prefersFor(t.id, true) : [], picks: on ? picksFor(t.id, true) : null, price: priceOf(t.id), examples: examplesFor(sv.id, t.id), browse: browseOf(examplesFor(sv.id, t.id)) };
           }),
-          group: prefNeedOf(sv), prefers: m ? prefersFor(sv.id, false) : [], picks: m ? picksFor(sv.id, false) : null, price: priceOf(sv.id), examples: examplesFor(sv.id, ''),
+          group: prefNeedOf(sv), prefers: m ? prefersFor(sv.id, false) : [], picks: m ? picksFor(sv.id, false) : null, price: priceOf(sv.id), examples: examplesFor(sv.id, ''), browse: browseOf(examplesFor(sv.id, '')),
           /* For a service we have not researched: an idea in her own words, or "help me with this later". */
           idea: { other: idea.other, later: idea.later },
           /* What we have and have not researched for this service, said outright so a screen never has to guess. */
