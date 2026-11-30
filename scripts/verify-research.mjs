@@ -40,7 +40,7 @@ async function openPages(pages) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'en-US', userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' });
   const results = new Map();
   async function visit(pg) {
-    const r = { id: pg.id, url: pg.url, status: null, movedTo: '', found: [], missing: [], foundKeys: [], missingKeys: [], error: '', scoped: {}, catalogs: {} };
+    const r = { id: pg.id, url: pg.url, status: null, movedTo: '', found: [], missing: [], foundKeys: [], missingKeys: [], error: '', scoped: {}, catalogs: {}, jsonLd: [] };
     if (pg.asset) {
       // A picture is only asked for, never opened as a page.
       try { const res = await context.request.get(pg.url, { timeout: 30000 }); r.status = res.status(); if (!/^image\//.test(res.headers()['content-type'] || '')) r.error = 'Not an image any more.'; } catch (e) { r.error = String(e.message).split('\n')[0]; }
@@ -58,6 +58,9 @@ async function openPages(pages) {
       const raw = await page.evaluate(() => (document.body ? document.body.innerText : ''));
       if (textDir) writeFileSync(textDir + '/' + String(pg.id).replace(/[^a-z0-9-]/gi, '_') + '.txt', raw);
       const text = flat(raw);
+      if ((pg.structured || []).length) {
+        r.jsonLd = await page.evaluate(() => Array.from(document.querySelectorAll('script[type="application/ld+json"]')).slice(0,40).map(n => (n.textContent||'').slice(0,250000)));
+      }
       // Only configured selectors and same-origin catalog links. Browser results are proposals.
       for (const w of pg.watches || []) {
         try {
@@ -110,7 +113,7 @@ if (auditOut) {
   const run = { runId: 'audit-' + startedAt, today };
   const combined = mergeMonitorPages(index, config);
   console.log('Opening ' + index.length + ' pages for ' + index.reduce((n, r) => n + r.records.length, 0) + ' records.');
-  const pages = await openPages(combined.map((r, i) => ({ id: 'page-' + (i + 1), url: r.url, wants: r.wants, asset: r.asset === true, watches: r.watches, discoveries: r.discoveries })));
+  const pages = await openPages(combined.map((r, i) => ({ id: 'page-' + (i + 1), url: r.url, wants: r.wants, asset: r.asset === true, watches: r.watches, discoveries: r.discoveries, structured: r.structured })));
   const result = auditEvents(index, pages, run);
   const monitoring = monitoringReport(config, pages, previous.monitoring || {}, run);
   mkdirSync(dirname(auditOut), { recursive: true });
