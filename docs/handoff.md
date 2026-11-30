@@ -2,6 +2,14 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
+## 2026-11-30, ChatGPT: adaptive journey contract for Fable/Claude
+
+- **Branch:** `chatgpt/adaptive-journey-contract`, based on `claude/review-candle-01-integrated` (MMGuide 1.7.1, guide.15, library.7). Contract/acceptance commits `dab6735`, `dd0430b`. Reconcile with the separate cinematic ceremony branch, not the older engine base.
+- **Changed:** founder direction addendum in PRODUCT-BRIEF.md and draft [adaptive journey contract](../design/research/adaptive-journey-contract.md). Vision recommends optional working name using existing practice_name; seven accomplishments stay; task-level dependencies, evidence, time windows, parallel work and capital protection determine next action. Added 20 proposed acceptance scenarios and a read-only reproducible baseline probe. No changes to engine, saved-plan schema, knowledge, screens or generated files.
+- **Tested:** 13 baseline scenarios using fetched actual engine/compiled knowledge in isolated JS harness; nine observed issues and one preserved privacy invariant. Registration due 2026-12-10 at 12-month, six-month and 60-day horizons; undated explorer gets same deadline; no services still routes to adviser; early founder gets filing next; moving target leaves filing date fixed; broad foundation answer implies completion; started implies name; removing last injectable service resurrects requirement from assessment; repeated markLit changes first date. Existing shareable excludes working name. This is baseline diagnosis, not implementation of the proposed acceptance tests. No full npm/guide:check/browser run.
+- **Open:** Claude/Fable reviews architecture contract and implementation sequence, proposes any additive state for founder approval, replaces misleading timeline logic and fixes empty-menu fallback/completion semantics in canonical engine. Use dated evidence for real requirements and lead times, never invented. Confirm working-name addition with shared UI; keep other candle screens frozen until contract accepted. Review brief shared-file addition alongside newer edits.
+- **Not merged/deployed.** Shared brief edit released on this branch. No legal/tax/clinical determination or actual opening forecast created. No new runtime engine.
+
 ## 2026-11-30, Claude: knowledge releases 6 and 7, the first live audits, and the Candle 01 fixes reviewed
 
 - **Branches:** `claude/knowledge-release-6` (from `claude/engine-consolidation`, with `chatgpt/knowledge-operations` at `099bd45` merged in) and `claude/review-candle-01-integrated` (that, plus `chatgpt/candle-01-review-fixes` at `477d115`).
