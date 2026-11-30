@@ -133,3 +133,11 @@ Newest entry first. Each session ends with one entry: branch, commit, what chang
 - **Changed:** `design/approved/companion-v2-swipe.html`, `design/approved/candle-01.md`.
 - **Tested:** files retrieved and committed. No runtime tests.
 - **Open:** production UI for Candle 01, after the contract.
+
+
+### Mobile guidance UX — ChatGPT, 2026-11-30
+- Contract: `design/research/adaptive-guidance-mobile.md`.
+- Standalone interactive design prototype: `design/prototypes/adaptive-today-mobile.html` (three fictional scenarios; no engine, real plan writes, or persistence).
+- Principles: one recommended action, clear why-now explanation, at most two initially disclosed alternatives, full Journey always accessible; critical prerequisites and commitment boundaries stay visible; recommendations are never automatic choices. Use existing visual system and shared components.
+- Verified JavaScript syntax and 11 mocked DOM interaction checks, including alternate focus, reset, scenario changes, Journey access, cancellation, and Practice. Real browser viewport, accessibility, and integration checks remain required.
+- No production files, canonical engine, or saved-state schema changed. Review alongside the adaptive engine contract before implementing Today or future candles.
