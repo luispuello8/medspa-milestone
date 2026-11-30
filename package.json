@@ -7,6 +7,9 @@
     "test": "node --test tests/*.test.mjs",
     "knowledge:check": "node scripts/compile-knowledge.mjs --check",
     "guide:check": "node scripts/compile-guide.mjs --check",
-    "guide:compile": "node scripts/compile-guide.mjs"
+    "guide:compile": "node scripts/compile-guide.mjs",
+    "research:audit": "node scripts/verify-research.mjs --audit research-output/audit.json",
+    "research:report": "node scripts/knowledge-center.mjs",
+    "research:review": "node scripts/knowledge-center.mjs --review"
   }
 }
