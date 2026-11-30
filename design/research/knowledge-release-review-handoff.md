@@ -1,5 +1,7 @@
 # Knowledge expansion: completed public-source review and release candidate
 
+> Historical handoff before independent review. Superseded for current counts, publication and held reasons by [release reconciliation](knowledge-release-reconciliation-handoff.md). Release 6 applied five treatments and 19 menus; release 7 added three brand identities. Celluma prices confirmed, but both devices remain held for suitability/contextual comparison. VEE LUXE remains held.
+
 As of November 30, 2026. This is an internal research handoff, not a published catalog release.
 
 ## Completed
