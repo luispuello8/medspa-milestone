@@ -2,6 +2,31 @@
 
 **Written November 29, 2026.** This is the engineering plan for the six behaviours in [PRODUCT-BRIEF.md](../PRODUCT-BRIEF.md). It is a plan, not shipped code. Sections marked **needs the founder's go-ahead** change stored data or add infrastructure and do not start without it.
 
+## What was built (November 29, 2026)
+
+The first version is built as a **guide layer beside the engine**, not inside it:
+
+| File | Job |
+| --- | --- |
+| `knowledge/guide/guide.json` | The content: 7 areas, 7 decisions, 38 steps, 3 blanks, 13 compliance items, board links |
+| `scripts/compile-guide.mjs` | Validates the content and writes `public/launch-guide-knowledge.js`. `npm run guide:check` fails when the bundle is stale |
+| `public/launch-guide.js` | `MMGuide`: pure and deterministic. `build({answers, progress, knowledge, asOf})` returns areas, decisions, steps with dates, unlock state, the calendar and the compliance list. Small functions return updated progress (`choose`, `setStep`, `moveStep`, `setBlank`, `setComply`, `openArea`) |
+| `public/launch-guide-view.js`, `launch-guide.css` | The screens: Today, an area, a decision, the unlock moment, Plan, Stay compliant, My practice |
+| `public/launch-app.js` | Wiring only. Without the guide files the workspace behaves exactly as before |
+| `tests/guide.test.mjs` | 18 tests |
+
+Why beside the engine: the engine's knowledge pipeline has immutable releases, material versions and a plan hash that the PDF and saved plans depend on. Putting decisions and steps into it now would have changed every plan hash and the 141 existing tests for no user benefit. The guide follows the same rules (reviewed JSON, sources on vendor links, no clock, unknown is never assumed) and can be merged into the snapshot later.
+
+Differences from the proposal below:
+
+- Decisions, steps and compliance items live in `guide.json`, not in new snapshot libraries.
+- Conditions use her raw assessment answers (`role`, `service`, `answer`, `has`). An unknown answer is simply not true, so a pick or a pre-filled step always has a real answer behind it.
+- Progress is stored at `work.guide`. Online saving sends choices, dates and statuses; her own words (practice name, notes, another provider's name) stay in her browser.
+- A validator rule rejects compliance wording that says "compliant", "approved" or "certified".
+- Only the area she is working on puts steps into her week and calendar. Other open areas show one target date.
+
+Still open from the proposal: uploads, email reminders, real provider lists, the guide in the PDF, and merging the libraries into the engine snapshot.
+
 ## Where the engine stands
 
 `public/launch-engine.js` (version 1.2) takes her profile, her progress and a knowledge snapshot, and returns one plan. The workspace, PDF and email all read that plan. The contract is in [engine-contract.md](engine-contract.md).

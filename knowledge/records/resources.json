@@ -102,8 +102,8 @@
   {
     "id": "res:fsmb",
     "library": "resources",
-    "version": 1,
-    "materialVersion": 1,
+    "version": 2,
+    "materialVersion": 2,
     "status": "published",
     "title": "Find your medical board",
     "body": {
@@ -119,6 +119,7 @@
       },
       "roles": [
         "md",
+        "pa",
         "rn",
         "np",
         "other",

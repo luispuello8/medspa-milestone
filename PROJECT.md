@@ -11,6 +11,7 @@ A static site with no build step and no runtime dependencies. Plain HTML, CSS an
 | Landing page | `public/index.html`, `brand-cohesive.css` (shared tokens), `hero-story.*`, `landing-bridge.*`, `audience-reveal.js`, `tool-hooks.js`, `assessment-modal.*` |
 | Assessment and workspace | `public/assessment.html`, `launch-app.js` (state, screens, actions), `launch-onboarding.*`, `launch-personalization.js`, `launch-model.js`, `launch-vendors.js`, `launch-*.css` |
 | Plan engine | `public/launch-engine.js` (pure; see [docs/engine-contract.md](docs/engine-contract.md)), `launch-engine-adapter.js` (maps app state to the engine), `launch-engine-view.js` |
+| Guide layer | `public/launch-guide.js` (pure logic), `launch-guide-view.js` and `launch-guide.css` (screens), `knowledge/guide/guide.json` (content) compiled by `scripts/compile-guide.mjs` into `public/launch-guide-knowledge.js`. See [docs/guided-app-plan.md](docs/guided-app-plan.md) |
 | Knowledge | `knowledge/records/*.json` are the source. `scripts/compile-knowledge.mjs` compiles them into `public/launch-knowledge.js`. See [docs/knowledge-maintenance.md](docs/knowledge-maintenance.md) |
 | Report | `public/launch-report.js`, `launch-pdf.js`. See [docs/report-delivery.md](docs/report-delivery.md) |
 | Server (staging only) | `server/plan-worker.mjs`, `plan-email.mjs`, `server/migrations/`, `public/plan-access.js` |
@@ -18,8 +19,9 @@ A static site with no build step and no runtime dependencies. Plain HTML, CSS an
 
 ## Checks
 
-- `npm test` runs the whole suite (141 tests on November 29, 2026). It must pass before any merge.
-- `npm run knowledge:check` confirms the compiled knowledge matches the records. Knowledge files are pinned to LF line endings in `.gitattributes`.
+- `npm test` runs the whole suite (159 tests on November 29, 2026). It must pass before any merge.
+- `npm run knowledge:check` and `npm run guide:check` confirm the compiled bundles match their sources. After editing `knowledge/guide/guide.json`, run `npm run guide:compile`.
+- Knowledge records are released as immutable snapshots: change a record, raise its version, give the manifest a new id, then run `node scripts/compile-knowledge.mjs`. Knowledge files are pinned to LF line endings in `.gitattributes`.
 - `npm run dev` serves a local preview on port 4173. Its `/api/` answers say the backend is not configured; it never fakes saving or email.
 - For any screen change, look at it in a real browser at 375 px, a tablet width and desktop. Check for sideways scrolling and console errors. Walk the assessment to the end at least once.
 - Windows note: normalize CRLF to LF before scripted text replacements.

@@ -17,9 +17,9 @@ The app that is live today describes her situation and tells her what to confirm
 1. **Start from what she already told us.** The free assessment is the baseline. Her first screen shows what is already in place and what is still blank, and invites her to fill in the blanks. Nothing she answered is asked twice.
 2. **Turn every step into a decision she can make.** Each decision shows two recommended options and an "Other" choice, with one line on who each option suits. One option is marked as our pick for her situation. Example: for business email, Google Workspace or Microsoft 365, or something else. We recommend; she decides. We never tell her what she must do.
 3. **Turn every decision into small steps with dates.** Her choice becomes a short list of tasks, each with a due date, how long it takes and a "show me how" link. Dates are worked back from her opening date.
-4. **Unlock what comes next.** Finishing one area opens the next. Example: the digital foundation unlocks branding, which walks her through logo and colours.
+4. **Unlock what comes next.** Finishing one area opens the next. Example: the digital foundation unlocks branding, which walks her through logo and colors.
 5. **Keep an action plan and calendar.** Tasks, dates to keep and a short weekly check-in routine live in one calendar view.
-6. **Help her stay compliant, by role.** She sees a checklist that fits her licence and services: an NP offering microneedling sees a different list than an esthetician. Each item can be checked off, backed by an uploaded document, and given a renewal date, with reminders before it lapses. For things like insurance we show well-reviewed providers. See the wording rules below.
+6. **Help her stay compliant, by role.** She sees a checklist that fits her license and services: an NP offering microneedling sees a different list than an esthetician. Each item can be checked off, backed by an uploaded document, and given a renewal date, with reminders before it lapses. For things like insurance we show well-reviewed providers. See the wording rules below.
 
 Where an option is something we can set up for her (email, domain, booking tools), the app offers "We can set this up" in context. That is the optional paid IT setup service.
 
@@ -48,17 +48,34 @@ Production is `medspamilestone.com`, last published November 29, 2026 (tag `publ
 
 What the live app cannot do yet: recommend a choice, break a step into tasks, set a date, unlock an area, show a calendar, vary by role, or store an uploaded document. The gap and the plan to close it are in [docs/guided-app-plan.md](docs/guided-app-plan.md).
 
-A clickable mockup of the guided app exists as a private design canvas held by the founder. It is a picture of the direction, not shipped code.
+## Built and waiting for the founder's "publish"
+
+The guided app is built on the branch `claude/project-reset` and is not on production yet.
+
+| Piece | State |
+| --- | --- |
+| Today | Her baseline as eight candles, one next decision or step, the blanks to fill, and this week's steps. |
+| Decisions | Seven: who helps set up the business, type of space, business email, booking tool, brand feel, logo, how to furnish the room. Each shows two or three options and "Other". A pick appears only when her answers justify it, with the reason. |
+| Steps and dates | 38 small steps with minutes, a due date and a link or shortcut. Dates work back from her opening date. Late steps can be moved a week. |
+| Unlocks | Branding opens after Digital. Opening opens after everything else. She can open a locked area early. Finishing an area shows a short moment and what it unlocked. |
+| Plan | A month calendar (a list on phones) with her steps, dates to keep, a Monday check-in and her opening date. |
+| Stay compliant | A list by role and services, with "On file", renewal dates, a note for where she keeps the document, and "Check your scope" flags. |
+| My practice | Her decisions, her look (palette, simple logo download), dates, and the older sections: purchases, digital tools, to-dos, full written plan. |
+| Role | Physician assistant is now an answer in the assessment. |
+
+Not built yet: document upload, renewal reminders by email, real insurance providers, a place for "Ask us to set it up" requests to go (today it only records her interest in her browser), and the guide inside the PDF.
+
+A clickable mockup of the direction also exists as a private design canvas held by the founder.
 
 ## What gets built next
 
 In this order:
 
-1. **Digital Foundation, end to end, on the real engine.** Baseline screen, the email decision, tasks with dates, and the unlock into Branding. This proves the whole model on one area.
-2. **Branding.** Feel, colour palette, logo.
-3. **Calendar and weekly check-in.**
-4. **Stay compliant, by role.** Needs accounts and document storage first; see the plan.
-5. Convert the remaining areas (business, space, suppliers, room, costs, opening) to the same decision-and-steps shape.
+1. The founder tries the guided app on staging and on a phone, and says "publish" or sends changes.
+2. Decide where "Ask us to set it up" requests go, and what the setup service costs.
+3. Put the guide into the PDF and the plan email.
+4. Accounts in production, then document upload and renewal reminders. See the plan.
+5. Deepen the content: supplier and equipment decisions, costs inside steps, and state research.
 
 ## Business
 

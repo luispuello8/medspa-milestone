@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1",
-  "id": "2026-11-29.pilot.3",
+  "id": "2026-11-29.pilot.4",
   "asOf": "2026-11-29",
-  "previousSnapshot": "2026-11-29.pilot.2",
+  "previousSnapshot": "2026-11-29.pilot.3",
   "retiredRecordIds": [],
   "libraries": {
     "services": "records/services.json",

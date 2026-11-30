@@ -4,3 +4,4 @@
 knowledge/** text eol=lf
 public/launch-knowledge.js text eol=lf
 docs/examples/*.json text eol=lf
+public/launch-guide-knowledge.js text eol=lf

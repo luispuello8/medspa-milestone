@@ -8,12 +8,13 @@ import "../public/launch-engine.js";
 import "../public/launch-engine-adapter.js";
 import "../public/launch-report.js";
 import "../public/launch-pdf.js";
+import "../public/launch-guide.js";
 /* Staging-only saved-plan API. Never deploy until the security checklist is passed. */
 const DAY=86400000, COOKIE="__Host-mm_plan", LIMIT=32768;
 const allowed={
  blocker:["business","location","room","suppliers","digital","costs","unsure"],stage:["exploring","planning","preparing","operating"],
  services:["skin","micro","inject","devices","body","unsure"],microDevice:["owned","consider","unsure"],
- role:["np","rn","md","esthetician","other","unsure"],foundation:["new","started","reviewed"],location:["looking","found","secured"],team:["solo","team","shared","unsure"],
+ role:["np","rn","md","pa","esthetician","other","unsure"],foundation:["new","started","reviewed"],location:["looking","found","secured"],team:["solo","team","shared","unsure"],
  owned:["chair","light","stool","trolley","storage","linens"],suppliers:["new","started","accounts"],digital:["domain","email","booking","website","payments"],platform:["ar","gg","square","other","unsure"],email:["google","microsoft","unsure"],budget:["under5","5to15","15to40","over40","unsure"],
  region:"Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|District of Columbia|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming|undecided".split("|")
 };
@@ -97,6 +98,8 @@ export function cleanSnapshot(raw,{lenient=false}={}){
  }
  const x=w.softwareComparison;if(isObj(x))out.softwareComparison={current:amount(x.current),alternative:amount(x.alternative),verified:x.verified===true};
  if(w.engine!==undefined)out.engine=engineProgress(w.engine,lenient);
+ // Guide progress: choices, dates and statuses only. Her free text stays in her browser.
+ if(w.guide!==undefined){if(!isObj(w.guide))throw Error("Invalid guide progress");out.guide=globalThis.MMGuide.shareable(w.guide);}
  const firstName=typeof raw.firstName==='string'?raw.firstName.trim().replace(/[\u0000-\u001f\u007f]/g,'').slice(0,60):'';
  return {answers:o,work:out,...(firstName?{firstName}:{})};
 }

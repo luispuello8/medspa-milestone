@@ -1,7 +1,8 @@
 /* Local launch workspace. Optional authenticated saving and report delivery use the plan-access bridge. */
 (function(){
 'use strict';
-var M=window.MMModel,P=window.MMPdf,V=window.MMVendor,A=window.MMEngineAdapter,EV=window.MMEngineView,root=document.getElementById('app'),KEY='mm-launch-preview-v2',SAMPLE_KEY='mm-launch-sample-v1',MODE_KEY='mm-launch-mode-v1',volatile=false,notice='',view='today',tab='tasks',selected='',filter='',plan=null;
+var M=window.MMModel,P=window.MMPdf,V=window.MMVendor,A=window.MMEngineAdapter,EV=window.MMEngineView,root=document.getElementById('app'),KEY='mm-launch-preview-v2',SAMPLE_KEY='mm-launch-sample-v1',MODE_KEY='mm-launch-mode-v1',volatile=false,notice='',view='today',tab='tasks',selected='',filter='',plan=null,G=window.MMGuide,GV=window.MMGuideView,GK=window.MMGuideKnowledge,guideOn=!!(G&&GV&&GK),gMonth='',gMoment='';
+var GUIDE_VIEWS=['today','garea','gdecide','gmoment','plan','comply','practice'],GUIDE_REACH=['results','journey','work','purchases','digital'];
 function empty(){return {v:1,assessmentVersion:2,phase:'assessment',step:0,answers:{owned:[],digital:[]},work:{tasks:{},vendors:{},costs:{},purchases:{},digital:{},docs:{},routines:{},team:[],custom:[],inbox:[],calendar:[],seq:0}};}
 var personalState=null,sampleState=null;
 function copy(value){return JSON.parse(JSON.stringify(value));}
@@ -47,8 +48,10 @@ if(!state.sample&&!state.editing&&state.phase==='assessment'&&state.step===0&&!h
  if(incomingPriority)state.answers.blocker=incomingPriority[1];
 }
 if(state.phase==='workspace'){
- view=['results','today','journey','work','purchases','digital','costs','documents','guide','task','guide-complete'].includes(state.view)?state.view:state.guided?'guide':'results';
+ view=['results','today','journey','work','purchases','digital','costs','documents','guide','task','guide-complete'].concat(guideOn?['plan','comply','practice','garea','gdecide']:[]).includes(state.view)?state.view:state.guided?'guide':guideOn?'today':'results';
  selected=typeof state.selected==='string'?state.selected:'';
+ // A plan saved before the guide existed opens on the new home once.
+ if(guideOn&&!state.guided&&!(state.work.guide&&state.work.guide.startedOn))view='today';
 }
 /* Returning visitors keep their saved workspace and resume it on the full page. */
 var handedOff=false,revealActive=false,revealTimer=null;
@@ -117,7 +120,7 @@ function cash(n){return new Intl.NumberFormat('en-US',{style:'currency',currency
 function id(){return 'local-'+(++state.work.seq);}
 function value(form,k){return String(new FormData(form).get(k)||'').trim();}
 function btn(text,action,v,kind,disabled){return '<button type="button" class="'+(kind==='link'?'linkbtn':kind==='secondary'?'btn secondary':'btn')+'" data-action="'+esc(action)+'" data-value="'+esc(v||'')+'"'+(disabled?' disabled':'')+'>'+esc(text)+'</button>';}
-function icon(n){var paths={home:'M3 11 12 3l9 8v10h-6v-7H9v7H3z',map:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z M9 3v16m6-14v16',briefcase:'M3 7h18v14H3z M8 7V3h8v4M3 13h18',pin:'M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z M9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0',box:'m3 7 9-4 9 4-9 4-9-4m0 0v10l9 4 9-4V7M12 11v10',chair:'M4 5v14m0-8h16v8m-16-3h16M7 8h4v3m3 0V7h6v4',laptop:'M3 4h18v13H3z M1 21h22m-13-4v4m4-4v4',wallet:'M3 5h18v15H3z m0-10h18m-6 5h3',trophy:'M6 3h12v5a6 6 0 0 1-12 0V3M6 5H3v3a4 4 0 0 0 4 4m11-7h3v3a4 4 0 0 1-4 4M12 14v5M8 21h8M9 19h6',task:'M5 3h14v18H5z M8 8h8m-8 4h8m-8 4h5',docs:'M5 2h10l4 4v16H5z M15 2v5h4M8 11h8m-8 4h8',bag:'M4 7h16l1 14H3z M8 7V5a4 4 0 0 1 8 0v2'};return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(paths[n]||paths.task)+'"/></svg>';}
+function icon(n){var paths={home:'M3 11 12 3l9 8v10h-6v-7H9v7H3z',map:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z M9 3v16m6-14v16',briefcase:'M3 7h18v14H3z M8 7V3h8v4M3 13h18',pin:'M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z M9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0',box:'m3 7 9-4 9 4-9 4-9-4m0 0v10l9 4 9-4V7M12 11v10',chair:'M4 5v14m0-8h16v8m-16-3h16M7 8h4v3m3 0V7h6v4',laptop:'M3 4h18v13H3z M1 21h22m-13-4v4m4-4v4',wallet:'M3 5h18v15H3z m0-10h18m-6 5h3',trophy:'M6 3h12v5a6 6 0 0 1-12 0V3M6 5H3v3a4 4 0 0 0 4 4m11-7h3v3a4 4 0 0 1-4 4M12 14v5M8 21h8M9 19h6',task:'M5 3h14v18H5z M8 8h8m-8 4h8m-8 4h5',docs:'M5 2h10l4 4v16H5z M15 2v5h4M8 11h8m-8 4h8',cal:'M4 5h16v15H4z M4 10h16M9 3v4m6-4v4',shield:'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z M9 12l2 2 4-4',chat:'M5 5h14v10h-8l-6 4z',bag:'M4 7h16l1 14H3z M8 7V5a4 4 0 0 1 8 0v2'};return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(paths[n]||paths.task)+'"/></svg>';}
 function field(n,l,t,v,extra){return '<label class="field">'+esc(l)+'<input name="'+esc(n)+'" type="'+esc(t||'text')+'" value="'+esc(v==null?'':v)+'" '+(extra||'')+'></label>';}
 function select(n,l,opts,v){return '<label class="field">'+esc(l)+'<select name="'+esc(n)+'">'+opts.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===v?' selected':'')+'>'+esc(o[1])+'</option>';}).join('')+'</select></label>';}
 function submit(text){return '<button class="btn secondary" type="submit">'+esc(text)+'</button>';}
@@ -198,7 +201,7 @@ function softwareCheck(){
 function introContext(){return {a:state.answers,p:plan,w:state.work,M:M,V:V,sample:!!state.sample,hasPersonalProgress:hasPersonalProgress(),storageAvailable:!volatile,email:!!window.MMPlanAccess?.canRequest?.(),notice:notice,firstName:state.firstName||''};}
 function onboardingSummary(){var c=introContext(),n=M.screens(state.answers).length;c.stair=state.sample?'':stairProgress(n,n);return window.MMOnboarding.summary(c);}
 function guideView(){return window.MMOnboarding.guide(introContext());}
-function openGuide(fromEmail){if(!['result','workspace'].includes(state.phase))return false;if(state.phase==='result'){state.phase='workspace';state.guided=false;view='results';}save();notice=fromEmail?'Your private return link has been requested. Check your inbox.':'';render(true);return true;}
+function openGuide(fromEmail){if(!['result','workspace'].includes(state.phase))return false;if(state.phase==='result'){state.phase='workspace';state.guided=false;view=guideOn?'today':'results';}save();notice=fromEmail?'Your private return link has been requested. Check your inbox.':'';render(true);return true;}
 function readiness(t){
  if(state.work.custom.some(function(x){return x.id===t.id;}))return {available:!taskState(t).done,done:!!taskState(t).done,blockedBy:[]};
  if(M.taskReadiness)return M.taskReadiness(state.answers,plan,state.work,t.id);
@@ -301,7 +304,7 @@ function result(){
  '<details class="panel result-disclosure"><summary>Read your full recommendations</summary><div>'+plan.profile.map(function(x){return '<div class="task-row"><div><strong>'+esc(x[0])+'</strong><p>'+esc(x[1])+'</p></div></div>';}).join('')+plan.items.map(function(i){return '<div class="task-row"><div><strong>'+esc(i.title)+'</strong><p>'+esc(i.reviewOnly?'Review before purchase: '+i.why:purchase(i).status==='owned'?'Already owned':i.why)+'</p></div></div>';}).join('')+plan.tech.map(function(t){return '<div class="task-row"><div><strong>'+esc(t.title)+'</strong><p>'+esc(t.why)+'</p></div></div>';}).join('')+plan.tasks.map(function(t){return '<div class="task-row"><div><strong>'+esc(t.title)+'</strong><p>'+esc(t.how)+'</p></div>'+btn('Open','task',t.id,'secondary')+'</div>';}).join('')+plan.docs.map(function(d){return '<div class="task-row"><div><strong>'+esc(d[1])+'</strong><p>Discuss with: '+esc(d[2])+'</p></div></div>';}).join('')+'</div></details>'+
  '<div class="result-keep"><div><strong>Your free plan is yours to keep.</strong><p>Download your plan or keep working here.</p></div>'+btn('Download PDF','download','','secondary')+'</div><p class="muted">Your plan is saved in this browser. No account needed.</p>';
 }
-var NAV=[['results','My plan','map'],['today','Today','home'],['journey','My roadmap','map'],['work','My work','task'],['purchases','Purchases','bag'],['digital','Digital foundation','laptop'],['costs','Costs','wallet'],['documents','Documents','docs']];
+var NAV=guideOn?[['today','Today','home'],['plan','Plan','cal'],['comply','Stay compliant','shield'],['costs','Money','wallet'],['documents','Meetings','chat'],['practice','My practice','briefcase']]:[['results','My plan','map'],['today','Today','home'],['journey','My roadmap','map'],['work','My work','task'],['purchases','Purchases','bag'],['digital','Digital foundation','laptop'],['costs','Costs','wallet'],['documents','Documents','docs']];
 function todayView(){var t=M.next(plan,state.work),pr=progress(),r=habits().find(function(x){return state.work.routines[x.id]!==week();}),due=tasks().filter(function(t){return taskState(t).due&&!taskState(t).done;}).sort(function(a,b){return taskState(a).due.localeCompare(taskState(b).due);}).slice(0,2);
  return heading('One step closer.','Focus on what matters today.')+panel('<div class="section-bar"><strong>Your road to opening</strong><small>'+pr.count+' of '+pr.total+' planning milestones</small></div>'+track(pr.count,pr.total,'Roadmap progress')+btn('See my roadmap →','nav','journey','link'))+panel('<p class="eyebrow">What matters next</p>'+(t?'<h2>'+esc(t.title)+'</h2><p>'+esc(t.why)+'</p>'+(taskState(t).owner&&taskState(t).owner!=='Me'?'<p>Assigned to '+esc(taskState(t).owner)+'</p>':'')+btn('Let’s do this →','task',t.id):'<h2>Your planning steps are marked complete.</h2><p>Review remaining outside confirmations before deciding whether to open.</p>'+btn('Review documents','nav','documents')),'hero-next')+'<div class="two">'+panel('<p class="eyebrow">What can wait</p><h3>Protect your focus.</h3><p>'+esc(M.focusNote(state.answers,plan,state.work))+'</p>','warm')+panel('<p class="eyebrow">A small habit</p>'+(r?'<h3>'+esc(r.title)+'</h3><p>'+esc(r.desc)+'</p>'+btn('Done for this week','routine',r.id,'secondary'):'<h3>Weekly habits complete</h3><p>Enjoy the progress you have made.</p>'))+'</div>'+panel('<div class="section-bar"><h2>Coming up</h2>'+btn('My calendar','worktab','calendar','link')+'</div>'+(due.length?due.map(taskRow).join(''):'<p class="muted">No task deadlines yet. Add dates as you learn what needs to happen.</p>'))+panel('<div class="section-bar"><h2>Upcoming payments</h2>'+btn('My costs','nav','costs','link')+'</div>'+upcomingCommitments())+panel('<div class="section-bar"><h2>Your plan is yours to keep.</h2>'+btn('Download PDF','download','','secondary')+'</div><p>Keep the report, then work through your plan here.</p>');}
 function journey(){var pr=progress(),t=M.next(plan,state.work);return heading('Your road to opening.','See how every small step moves you forward.')+panel('<div class="section-bar"><strong>'+pr.count+' of '+pr.total+' planning milestones</strong></div>'+track(pr.count,pr.total,'Roadmap progress')+'<div class="roadmap">'+pr.areas.map(function(a,i){var now=t&&t.area===a.id;return '<button type="button" class="milestone '+(a.done?'done':now?'active':'')+'" data-action="area" data-value="'+a.id+'"><span class="node">'+icon(a.icon)+'</span><span><small>Milestone '+(i+1)+(now?' · Focus now':'')+'</small><strong>'+esc(a.name)+'</strong><small>'+a.count+' of '+a.total+' steps marked done</small></span></button>';}).join('')+'</div><div class="roadmap-end"><img src="/favicon.svg" alt="">Your own practice</div><p class="muted">Planning progress is self-reported, not verified readiness to open.</p>');}
@@ -351,17 +354,70 @@ function costsView(){
  return '<details class="cost-disclosure"><summary><span>'+esc(r.title)+'</span><small>'+esc(r.known?cash(r.total)+(group==='monthly'?' / month':''):'Quote needed')+'</small></summary>'+form('cost',r.id,field('amount',r.unit==='pack'?'Quoted price per pack ($)':group==='monthly'?'Amount per bill ($)':'Amount ($)','number',r.amount,'min="0" max="9999999" step="0.01"')+(r.unit==='pack'?field('quantity','Estimated packs purchased per month','number',r.quantity,'min="0" max="100000" step="0.01"')+'<p class="muted">Use your own verified business purchasing assumptions, not treatment quantities.</p>':'')+(group==='monthly'&&r.unit!=='pack'?select('cadence','Billing frequency',[['monthly','Monthly'],['quarterly','Quarterly'],['annual','Annually']],r.cadence):'')+field('due','Next payment date (optional)','date',r.due)+select('status','Source of amount',[['estimate','My estimate'],['quote','Written quote'],['actual','Actual amount']],r.status)+submit('Save amount'),'cost-entry form-stack')+'</details>';
  }).join(''));}).join('')+(EV&&plan.canonical?EV.extraCosts(plan.canonical,state.work):'')+panel('<h3>Keep commitments clear.</h3><p>Use zero only when you have confirmed no separate expense applies. Enter shared costs once. Monthly equivalents are separate from the actual amount due. Record your next bill date manually; automatic reminders and payment tracking are not connected. Confirm model-specific requirements with appropriate professionals and suppliers before spending.</p>');
 }
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+/* The guide starts counting from her first visit and adopts the opening goal from her assessment. */
+function guide(){
+ var p=state.work.guide;
+ if(!p||!p.startedOn){p=G.begin(p,today());if(!p.openingDate&&G.isDate(state.answers.target)&&state.answers.target>=today())p.openingDate=state.answers.target;state.work.guide=p;save();}
+ return G.build({answers:state.answers,progress:p,knowledge:GK,asOf:today()});
+}
+function guideBody(){
+ if(GUIDE_VIEWS.indexOf(view)<0)return '';
+ var g=guide();
+ if(view==='garea')return GV.area(g,selected);
+ if(view==='gdecide')return GV.decide(g,selected);
+ if(view==='gmoment')return GV.moment(g,gMoment||selected);
+ if(view==='plan')return GV.plan(g,{month:gMonth,routineDone:state.work.routines.weekly===week(),extra:state.work.calendar.map(function(c){return {date:c.due,title:c.title};}).concat(tasks().filter(function(t){return taskState(t).due&&!taskState(t).done;}).map(function(t){return {date:taskState(t).due,title:t.title};}))});
+ if(view==='comply')return GV.comply(g,{who:M.label('role',state.answers.role)+' · '+M.label('services',state.answers.services)});
+ if(view==='practice')return GV.practice(g,{});
+ return GV.home(g,{firstName:state.sample?'':state.firstName||''});
+}
+function refocus(a,v){var list=root.querySelectorAll?Array.from(root.querySelectorAll('[data-action]')):[];var el=list.find(function(x){return x.dataset.action===a&&x.dataset.value===v;});if(el&&el.focus)el.focus({preventScroll:true});}
+function downloadLogo(g){
+ var palette=[];g.areas.forEach(function(x){x.decisions.forEach(function(d){if(d.chosen&&d.chosen.palette.length)palette=d.chosen.palette;});});
+ var url=URL.createObjectURL(new Blob([G.logoSvg(g.practiceName,palette)],{type:'image/svg+xml'})),link=document.createElement('a');
+ link.href=url;link.download='practice-logo.svg';document.body.appendChild(link);link.click();link.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);
+}
+function guideAction(a,v){
+ var w=state.work,t=today(),before=guide();
+ function find(kind,key){var hit=null;before.areas.some(function(x){hit=x[kind].find(function(i){return i.id===key;});return !!hit;});return hit;}
+ // A change that lights an area gets its moment; anything else refreshes in place.
+ function settle(areaId){
+  var after=guide(),was=before.areas.find(function(x){return x.id===areaId;}),now=after.areas.find(function(x){return x.id===areaId;});
+  if(was&&now&&!was.done&&now.done){gMoment=areaId;selected=areaId;view='gmoment';notice='';save();render(true);return true;}
+  return false;
+ }
+ if(a==='g-area'){if(!before.areas.some(function(x){return x.id===v;}))return;selected=v;go('garea');return;}
+ if(a==='g-decide'){if(!find('decisions',v))return;selected=v;go('gdecide');return;}
+ if(a==='g-month'){gMonth=/^\d{4}-\d{2}$/.test(v)?v:'';render(false);refocus(a,v);return;}
+ if(a==='g-open-area'){w.guide=G.openArea(w.guide,GK,v,t);save();render(false);return;}
+ if(a==='g-blank'){var b=v.split('|');w.guide=G.setBlank(w.guide,GK,b[0],b[1]||'');save();render(false);return;}
+ if(a==='g-choose'){var c=v.split('|'),d=find('decisions',c[0]);if(!d)return;w.guide=G.choose(w.guide,GK,c[0],c[1],t);save();selected=d.areaId;if(!settle(d.areaId))go('garea');return;}
+ if(a==='g-setup'){w.guide=G.requestSetup(w.guide,GK,v);save();render(false);return;}
+ if(a==='g-step'){var s=find('steps',v);if(!s)return;w.guide=G.setStep(w.guide,GK,v,!s.done,t);save();if(!settle(s.areaId)){render(false);refocus(a,v);}return;}
+ if(a==='g-move'){if(!find('steps',v))return;w.guide=G.moveStep(w.guide,GK,v,G.addDays(t,7));save();render(false);return;}
+ if(a==='g-move-late'){before.events.filter(function(e){return e.kind==='step'&&!e.decision&&e.date<t;}).forEach(function(e){w.guide=G.moveStep(w.guide,GK,e.ref,G.addDays(t,7));});save();notice='Moved to this week.';render(false);return;}
+ if(a==='g-logo'){downloadLogo(before);return;}
+}
+function guideSubmit(a,k,v){
+ var w=state.work,t=today();
+ if(a==='g-blank'){w.guide=G.setBlank(w.guide,GK,k,v('value'));save();render(false);return true;}
+ if(a==='g-other'){var before=guide(),d=null;before.areas.some(function(x){d=x.decisions.find(function(i){return i.id===k;});return !!d;});if(!d)return true;w.guide=G.choose(w.guide,GK,k,'other',t,v('other'));save();selected=d.areaId;var now=guide().areas.find(function(x){return x.id===d.areaId;}),was=before.areas.find(function(x){return x.id===d.areaId;});if(now.done&&!was.done){gMoment=d.areaId;view='gmoment';save();render(true);}else go('garea');return true;}
+ if(a==='g-comply'){w.guide=G.setComply(w.guide,GK,k,v('status'),v('renews'),v('note'));save();notice='Saved.';render(false);return true;}
+ return false;
+}
 function workspace(){
  if(view==='guide')return guideView();
  if(view==='guide-complete'&&state.guided)return guidedCompletionView();
  if(view==='task'&&state.guided)return guidedTaskView();
- var body=view==='scenario'?scenarioView():view==='results'?result():view==='costs'?costsView():view==='journey'?journey():view==='work'?work():view==='purchases'?purchases():view==='digital'?digital():view==='documents'?docs():view==='task'?taskDetail():todayView();
- return '<div class="workspace"><nav class="rail" aria-label="Launch workspace"><p class="eyebrow">Your practice</p>'+NAV.map(function(n){return '<button type="button" data-action="nav" data-value="'+n[0]+'"'+(view===n[0]||view==='task'&&n[0]==='work'?' aria-current="page"':'')+'>'+icon(n[2])+n[1]+'</button>';}).join('')+'<div class="rail-foot">'+btn('Download PDF','download','','link')+btn('Start over','reset','','link')+'</div></nav><div class="workspace-main">'+(state.sample?'<div class="notice" role="status">Illustrative starter practice. '+btn(hasPersonalProgress()?'Return to my answers':'Personalize my plan','return-personal','','link')+'</div>':'')+(notice?'<div class="notice" role="status">'+esc(notice)+'</div>':'')+body+'<div class="workspace-footer">'+(window.MMPlanAccess?.canRequest?.()?btn('Send to my email','guide-email','','link')+' · ':'')+btn('Download report','download','','link')+' · '+btn('Start over','reset','','link')+'</div></div></div>';
+ var gBody=guideOn?guideBody():'',navCurrent=guideOn?({garea:'today',gdecide:'today',gmoment:'today',purchases:'practice',digital:'practice',work:'practice',task:'practice',results:'practice',journey:'practice',scenario:'costs'}[view]||view):view,gBack=guideOn&&!gBody&&GUIDE_REACH.concat(['task']).indexOf(view)>=0?'<p>'+btn('← My practice','nav','practice','link')+'</p>':'';
+ var body=gBody?gBody:gBack+(view==='scenario'?scenarioView():view==='results'?result():view==='costs'?costsView():view==='journey'?journey():view==='work'?work():view==='purchases'?purchases():view==='digital'?digital():view==='documents'?docs():view==='task'?taskDetail():todayView());
+ return '<div class="workspace"><nav class="rail" aria-label="Launch workspace"><p class="eyebrow">Your practice</p>'+NAV.map(function(n){return '<button type="button" data-action="nav" data-value="'+n[0]+'"'+(navCurrent===n[0]||!guideOn&&view==='task'&&n[0]==='work'?' aria-current="page"':'')+'>'+icon(n[2])+n[1]+'</button>';}).join('')+'<div class="rail-foot">'+btn('Download PDF','download','','link')+btn('Start over','reset','','link')+'</div></nav><div class="workspace-main">'+(state.sample?'<div class="notice" role="status">Illustrative starter practice. '+btn(hasPersonalProgress()?'Return to my answers':'Personalize my plan','return-personal','','link')+'</div>':'')+(notice?'<div class="notice" role="status">'+esc(notice)+'</div>':'')+body+'<div class="workspace-footer">'+(window.MMPlanAccess?.canRequest?.()?btn('Send to my email','guide-email','','link')+' · ':'')+btn('Download report','download','','link')+' · '+btn('Start over','reset','','link')+'</div></div></div>';
 }
 var lastRenderedScreen=null;
 function screenKey(){
  var detail=state.phase==='assessment'?M.screens(state.answers)[state.step].id:
-  state.phase==='workspace'?[view,state.guided?'guided':'full',view==='task'?selected:view==='work'?tab:''].join(':'):'';
+  state.phase==='workspace'?[view,state.guided?'guided':'full',['task','garea','gdecide','gmoment'].indexOf(view)>=0?selected:view==='work'?tab:''].join(':'):'';
  return [state.sample?'sample':'personal',state.phase,detail].join(':');
 }
 function beginReveal(){
@@ -428,6 +484,7 @@ function download(){if(!plan)return;var data;if(plan.canonical&&P.buildPlan){dat
 root.addEventListener('click',function(ev){var b=ev.target.closest('[data-action]');if(!b||b.disabled)return;var a=b.dataset.action,v=b.dataset.value,w=state.work;
  if(a==='retry-plan'){render(true);return;}
  if(a==='skip-reveal'){finishReveal();return;}
+ if(guideOn&&a.indexOf('g-')===0){if(state.phase==='workspace')guideAction(a,v);return;}
  if(a==='return-continue'){askReturn=false;confirmRestart=false;render(true);return;}
  if(a==='return-restart'){confirmRestart=true;render(true);return;}
  if(a==='return-restart-cancel'){confirmRestart=false;render(true);return;}
@@ -440,7 +497,7 @@ root.addEventListener('click',function(ev){var b=ev.target.closest('[data-action
  if((a==='personalize'||a==='return-personal')&&state.sample){returnPersonal();return;}
  if(a==='guide-email'){window.MMPlanAccess?.openRequest?.();return;}
  if(a==='open-guide'){openGuide(false);return;}
- if(a==='guide-explore'&&['result','workspace'].includes(state.phase)){state.guided=false;state.phase='workspace';go('results');return;}
+ if(a==='guide-explore'&&['result','workspace'].includes(state.phase)){state.guided=false;state.phase='workspace';go(guideOn?'today':'results');return;}
  if(a==='guide-back'&&['result','workspace'].includes(state.phase)){state.phase='workspace';state.guided=true;go('guide');return;}
  if(a==='guide-task'&&['result','workspace'].includes(state.phase)&&task(v)){
   state.phase='workspace';state.guided=true;selected=v;go('task');return;
@@ -455,7 +512,7 @@ root.addEventListener('click',function(ev){var b=ev.target.closest('[data-action
  }
  if(a==='cancel-edit'&&state.editing){state.answers=state.editing;delete state.editing;state.phase=state.editPhase||'workspace';delete state.editPhase;save();go(state.guided?'guide':'results');return;}
  if(a==='workspace'){state.phase='workspace';save();go('today');return;}
- if(a==='nav'&&['result','workspace'].includes(state.phase)&&(v==='scenario'||NAV.some(function(n){return n[0]===v;}))){state.phase='workspace';state.guided=false;if(v==='scenario')scenarioChoice=null;go(v);return;}
+ if(a==='nav'&&['result','workspace'].includes(state.phase)&&(v==='scenario'||NAV.some(function(n){return n[0]===v;})||guideOn&&GUIDE_REACH.indexOf(v)>=0)){state.phase='workspace';state.guided=false;if(v==='scenario')scenarioChoice=null;go(v);return;}
  if(a==='software-mode'&&['aggregate','itemized'].includes(v)){w.softwareMode=v;save();notice='Your cost method has been updated.';render(false);return;}
  if(a==='remove-subscription'&&w.softwareEntries&&w.softwareEntries[v]&&window.confirm('Remove this subscription from your itemized plan?')){delete w.softwareEntries[v];save();render(false);return;}
  if(a==='scenario-toggle'&&scenarioChoice){scenarioChoice.enabled=v==='on';render(false);return;}
@@ -523,6 +580,7 @@ root.addEventListener('submit',function(ev){
  ev.preventDefault();
  if(!f.reportValidity())return;
  var a=f.dataset.form,k=f.dataset.id,w=state.work,v=function(n){return value(f,n);};
+ if(guideOn&&a.indexOf('g-')===0){if(state.phase==='workspace')guideSubmit(a,k,v);return;}
  if(a==='engine-confirmation'&&A&&plan.canonical){
   var question=plan.canonical.dueDiligence.find(function(x){return x.key===k;});if(!question)return;
   var outcome=v('outcome'),askedWho=v('askedWho'),when=v('date');
@@ -664,6 +722,7 @@ window.MMPlanBridge={
   (A?Object.keys(state.work.costs).filter(function(key){return Object.prototype.hasOwnProperty.call(A.slots,key);}).map(function(key){return {id:key};}):M.costRows(state.answers,plan,{...state.work,softwareMode:'aggregate'}).filter(function(r){return r.unit!=='purchase'&&state.work.costs[r.id];})).forEach(function(r){var x=state.work.costs[r.id];safe.costs[r.id]={amount:x.amount,quantity:x.quantity,status:x.status,cadence:x.cadence,due:x.due,...(typeof x.committed==='boolean'?{committed:x.committed}:{})};});
   var x=state.work.softwareComparison;if(x)safe.softwareComparison={current:x.current,alternative:x.alternative,verified:x.verified===true};
   if(A)safe.engine=A.safeProgress(state.work);
+  if(guideOn&&state.work.guide)safe.guide=G.shareable(state.work.guide);
   var answers=M.compatibleAnswers(copy(state.answers));
   // The first-use assessment defers money questions. Keep the existing saved-plan
   // schema compatible with an explicit unknown, without inventing a budget answer.
@@ -672,7 +731,7 @@ window.MMPlanBridge={
  },
  restore:function(snapshot,targetView){
   if(state.sample||!snapshot||!M.ready(snapshot.answers)||!snapshot.work)return false;
-  var next=empty();next.answers=JSON.parse(JSON.stringify(snapshot.answers));next.work=Object.assign(next.work,JSON.parse(JSON.stringify(snapshot.work)));next.phase='workspace';next.firstName=typeof snapshot.firstName==='string'?snapshot.firstName.slice(0,60):'';next.guided=targetView==='guide';state=next;scenarioChoice=null;save();go(['results','costs','digital','journey','purchases','guide'].includes(targetView)?targetView:'results');return true;
+  var next=empty();next.answers=JSON.parse(JSON.stringify(snapshot.answers));next.work=Object.assign(next.work,JSON.parse(JSON.stringify(snapshot.work)));next.phase='workspace';next.firstName=typeof snapshot.firstName==='string'?snapshot.firstName.slice(0,60):'';next.guided=targetView==='guide';state=next;scenarioChoice=null;save();go(['results','costs','digital','journey','purchases','guide'].includes(targetView)?targetView:guideOn?'today':'results');return true;
  },
  clear:clearActiveState
 };

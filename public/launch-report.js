@@ -2,7 +2,7 @@
 (function(root){
 'use strict';
 var VERSION='1.0';
-var roles={np:'Nurse practitioner',rn:'Registered nurse',md:'Physician',esthetician:'Esthetician',other:'Other background',unsure:'Background to confirm'};
+var roles={np:'Nurse practitioner',rn:'Registered nurse',md:'Physician',pa:'Physician assistant',esthetician:'Esthetician',other:'Other background',unsure:'Background to confirm'};
 var stages={exploring:'Exploring your idea',planning:'Planning your launch',preparing:'Preparing to open',operating:'Already operating'};
 var statuses={in_place:'In place',ready_to_explore:'Ready to explore',confirm_before_committing:'Confirm before committing',later:'Later in your journey',not_applicable:'Not in this plan'};
 var areas={business:'Practice foundations',location:'Your space',suppliers:'Supplier relationships',equipment:'Equipment and supplies',technology:'Your digital foundation',finances:'Opening and ongoing costs'};
