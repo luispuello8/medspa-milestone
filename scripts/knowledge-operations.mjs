@@ -11,16 +11,18 @@ export function reviewQueue(audit, decisions=[]){
   const events=[...list(audit.events),...list(audit.monitoring?.events)], latest=new Map();
   for(const d of decisions){if(d.runId===audit.runId)latest.set(d.eventId,d);}
   const rank={high:0,normal:1,low:2};
-  return events.filter(e=>['published','monitor'].includes(e.recordStatus)&&ACTIONABLE.includes(e.status)).map(e=>{
+  return events.filter(e=>['published','monitor'].includes(e.recordStatus)&&ACTIONABLE.includes(e.status)&&(e.status!=='not_checked'||list(e.previousObservation).length>0||e.recordStatus==='monitor')).map(e=>{
     const d=latest.get(e.eventId);
     const state=!d||d.disposition==='unresolved'?'open':d.disposition==='confirm'?'reviewed':'needs-change';
     return {...e,decision:d||null,reviewState:state};
   }).sort((a,b)=>(rank[a.severity]??3)-(rank[b.severity]??3)||a.recordId.localeCompare(b.recordId)||a.sourceUrl.localeCompare(b.sourceUrl));
 }
+function latestDate(reviewed,audited){return date(audited)&&reviewed<audited;}
 export function addReview(audit,history,input){
   if(!audit.runId||![...list(audit.events),...list(audit.monitoring?.events)].some(e=>e.eventId===input.eventId))throw Error('Unknown audit event');
   if(!DISPOSITIONS.includes(input.disposition))throw Error('Invalid disposition');
   if(!String(input.reviewedBy||'').trim()||!String(input.reason||'').trim()||!date(input.reviewedOn))throw Error('Reviewer, date and reason required');
+  if(latestDate(input.reviewedOn,audit.startedAt?.slice(0,10)))throw Error('Review cannot predate the audit');
   if(input.disposition==='confirm'&&(!Array.isArray(input.evidence)||!input.evidence.length||input.evidence.some(e=>!/^https:\/\//.test(e.url||'')||!String(e.shows||'').trim())))throw Error('Confirmation requires exact evidence and source');
   const latest=list(history).filter(d=>d.runId===audit.runId&&d.eventId===input.eventId).at(-1);
   const record={runId:audit.runId,eventId:input.eventId,disposition:input.disposition,reviewedBy:input.reviewedBy.trim(),reviewedOn:input.reviewedOn,reason:input.reason.trim(),evidence:list(input.evidence).map(e=>({url:e.url,shows:e.shows})),supersedes:latest?latest.sequence:null,sequence:list(history).length+1};
@@ -63,7 +65,7 @@ export function compareWatch(w,observed){
   const actual=normalize(observed.text);
   if(!actual.includes(normalize(w.identity)))return {status:'not_checked',note:'Subject identity not present in scope'};
   if(!w.expected||!normalize(w.expected))return {status:'not_checked',note:'No reviewed baseline'};
-  if(actual.includes(normalize(w.expected)))return {status:'unchanged',note:'Scoped evidence present; not human approval'};
+  if(w.mode==='exact'?actual===normalize(w.expected):actual.includes(normalize(w.expected)))return {status:'unchanged',note:'Scoped evidence present; not human approval'};
   return {status:'changed',candidateObservation:{scopedText:actual.slice(0,1500)},note:'Baseline absent in identified scope; review required'};
 }
 
