@@ -204,7 +204,7 @@
       "id": "watch:fda-peels",
       "subject": "peels",
       "field": "safety",
-      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-warns-against-purchasing-or-using-chemical-peel-skin-products-without-professional-supervision",
+      "url": "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-warns-against-purchasing-or-using-chemical-peel-skin-products-without-professional-supervision",
       "selector": "body",
       "identity": "chemical peel",
       "expected": "The agency has not approved any chemical peel products",
@@ -212,7 +212,8 @@
       "status": "reviewed",
       "mode": "contains",
       "severity": "high",
-      "note": "Public source text observation; body scope checks presence, not exhaustive field extraction or clinical suitability."
+      "note": "Public source text observation; body scope checks presence, not exhaustive field extraction or clinical suitability. Redirected address rechecked on 2026-11-30; prior address retained for traceability.",
+      "previousUrl": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-warns-against-purchasing-or-using-chemical-peel-skin-products-without-professional-supervision"
     },
     {
       "id": "watch:fda-authorized-source",
