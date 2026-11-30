@@ -18,7 +18,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname } from 'node:path';
-import { auditIndex, auditEvents, observationKey } from './audit.mjs';
+import { auditIndex, auditEvents, observationKey, priceEvidence } from './audit.mjs';
 import { mergeMonitorPages, monitoringReport } from './knowledge-operations.mjs';
 
 const args = process.argv.slice(2), valueOf = flag => { const i = args.indexOf(flag); return i >= 0 ? args[i + 1] : ''; };
@@ -33,7 +33,7 @@ const today = new Date().toISOString().slice(0, 10);
 const flat = s => String(s).replace(/[®™]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
 /* A price must stand alone: "$95" is not found in "$950". Booking pages that print "$9560 min"
    for $95 and 60 minutes are read as such only when the minutes are known. */
-const priceShown = (text, w) => new RegExp('\\$\\s?' + String(w.price).replace('.', '\\.') + '(?:\\.00)?(?:(?![\\d.])' + (w.minutes ? '|' + w.minutes + '\\s?min' : '') + ')').test(text.replace(/(\d),(?=\d{3})/g, '$1'));
+const priceShown = priceEvidence;
 
 async function openPages(pages) {
   const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || 'msedge', headless: true, args: ['--disable-blink-features=AutomationControlled'] });
@@ -123,14 +123,14 @@ if (auditOut) {
   for (const e of result.events.filter(x => x.recordStatus === 'published' && ['changed', 'moved', 'blocked'].includes(x.status))) console.log(e.status.toUpperCase().padEnd(8) + e.recordId + '  ' + e.sourceUrl + (e.candidateObservation ? '  ' + JSON.stringify(e.candidateObservation) : '') + (e.status === 'blocked' ? '  ' + e.note : ''));
 } else {
   const research = JSON.parse(readFileSync(file, 'utf8')), pages = [];
-  for (const s of research.sources || []) pages.push({ id: s.id, url: s.url, wants: (s.shows || s.expect || []).map(text => ({ text: String(text) })) });
+  for (const s of research.sources || []) pages.push({ id: s.id, url: s.url, wants: (s.shows || s.expect || []).map(text => ({ text: String(text), sourceId: s.id })) });
   // A draft may name a menu price's page by the id of one of its sources.
   const urlOf = new Map((research.sources || []).map(x => [x.id, x.url]));
-  for (const m of research.menuPrices || research.marketObservations || []) pages.push({ id: m.id, url: urlOf.get(m.source) || m.source, wants: [{ text: '$' + m.amount, price: m.amount, minutes: m.minutes || m.durationMinutes || 0 }] });
+  for (const m of research.menuPrices || research.marketObservations || []) pages.push({ id: m.id, url: urlOf.get(m.source) || m.source, wants: [{ text: '$' + m.amount, price: m.amount, minutes: m.minutes || m.durationMinutes || 0, label: m.label || '', basis: 'menu', recordId: m.id }] });
   // The same address may be listed more than once: open it once and answer for each listing.
-  const byUrl = new Map(); pages.forEach(p => { if (!byUrl.has(p.url)) byUrl.set(p.url, { id: p.id, url: p.url, wants: [] }); p.wants.forEach(w => { if (!byUrl.get(p.url).wants.some(x => x.text === w.text && x.minutes === w.minutes)) byUrl.get(p.url).wants.push(w); }); });
+  const byUrl = new Map(); pages.forEach(p => { if (!byUrl.has(p.url)) byUrl.set(p.url, { id: p.id, url: p.url, wants: [] }); p.wants.forEach(w => { if (!byUrl.get(p.url).wants.some(x => observationKey(x) === observationKey(w))) byUrl.get(p.url).wants.push(w); }); });
   const opened = await openPages([...byUrl.values()]);
-  const results = pages.map(p => { const r = opened.get(p.url), mine = p.wants.map(w => w.text); return { id: p.id, url: p.url, status: r.status, movedTo: r.movedTo, error: r.error || (!mine.length ? 'nothing to look for: add what the page should show' : ''), found: mine.filter(t => r.found.includes(t)), missing: mine.filter(t => r.missing.includes(t)) }; });
+  const results = pages.map(p => { const r = opened.get(p.url), mine = p.wants.map(w => w.text); return { id: p.id, url: p.url, status: r.status, movedTo: r.movedTo, error: r.error || (!mine.length ? 'nothing to look for: add what the page should show' : ''), found: p.wants.filter(w => r.foundKeys.includes(observationKey(w))).map(w => w.text), missing: p.wants.filter(w => r.missingKeys.includes(observationKey(w))).map(w => w.text) }; });
   const bad = results.filter(r => r.error || r.missing.length || r.movedTo);
   for (const r of results) console.log((r.error || r.missing.length ? 'CHECK ' : r.movedTo ? 'MOVED ' : 'ok    ') + r.id + (r.error ? '  ' + r.error : '') + (r.missing.length ? '  not found: ' + r.missing.join(' | ') : '') + (r.movedTo ? '  now at ' + r.movedTo : ''));
   console.log(results.length + ' listings on ' + byUrl.size + ' pages, ' + (results.length - bad.length) + ' as recorded, ' + bad.length + ' to look at. Checked ' + today + '.');
