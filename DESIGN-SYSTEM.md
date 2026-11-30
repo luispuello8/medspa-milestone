@@ -2,6 +2,21 @@
 
 **Founder-approved November 28, 2026. Applies across the entire product.** This supersedes earlier conflicting palette, arrow, badge and assessment-transition instructions. It is a design requirement, not proof of deployment or completed implementation.
 
+## Founder update, November 30, 2026: the application
+
+The founder approved the V2 companion and its rose primary actions. This section wins over the older text below wherever they disagree, **inside the application only**. The landing page, assessment, PDF and email keep the standard below unchanged.
+
+| Role in the application | Value |
+|---|---|
+| Primary action | Rose #9A5667, hover #7F4453 |
+| Selected option, current step | Rose outline, soft rose surface #F6E8EA |
+| Done, received, on file, saved | Sage #64795D on #E8EEE4. Sage is confirmation, not action |
+| Staircase, candles, milestones, meaningful accomplishment | Champagne gold #C9A05F |
+| Attention (date at risk, late delivery, possible double payment) | Amber on #FBEED6 |
+| Text, backgrounds | Charcoal #35332E on warm cream #FAF7F2 and #FFFDF9 |
+
+White on rose #9A5667 has contrast 5.9:1. Playfair Display is kept for moments (the greeting, a decision's question, a candle lighting). Screens, controls and numbers use Inter. Real product photos and company marks are used where the exact product or company is known, always over a drawn silhouette. No em dashes in customer copy. Details: [docs/companion-v2.md](docs/companion-v2.md).
+
 ## Brand principle
 
 Sage represents action. Champagne gold represents progress. Ivory and warm white create calm. The experience should feel like an attentive, premium consultation, not a dense administrative dashboard. Make useful next actions obvious and recognize what the owner has already accomplished.

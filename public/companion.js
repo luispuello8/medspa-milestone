@@ -1,14 +1,16 @@
-/* Companion prototype: a design-led preview of the guided app. It reads the real guide
-   content through MMGuide and keeps its own copy of progress in this browser, apart
-   from the working app. See docs/companion-prototype.md. */
+/* Medspa Milestone companion (V2). It works on her real saved plan through the guide
+   engine (MMGuide): one plan, shared with the assessment, the PDF and the rest of the app.
+   With no plan it opens on Emma, a made-up example. See docs/companion-v2.md. */
 (function () {
   'use strict';
-  var G = window.MMGuide, GK = window.MMGuideKnowledge, C = window.MMCompanion, M = window.MMModel, S = window.MMShop, CAT = window.MMCatalog;
-  var KEY = 'mm-companion-preview-v1', PLAN_KEY = 'mm-launch-preview-v2';
+  var G = window.MMGuide, GK = window.MMGuideKnowledge, C = window.MMCompanion, INV = window.MMInventory;
+  var PLAN_KEY = 'mm-launch-preview-v2', SAMPLE_KEY = 'mm-companion-sample-v2', UI_KEY = 'mm-companion-ui-v1';
   var stage = document.getElementById('stage'), layers = document.getElementById('layers'), savedEl = document.getElementById('saved');
   var doc = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var tab = 'today', stack = [], lastLit = null, arrived = false, volatile = false;
+  var tab = 'today', stack = [], lastLit = null, arrived = false, volatile = false, real = false;
+  /* What she did since she opened the app, for the "that is enough for now" summary. */
+  var session = { decisions: [], steps: [], records: [] };
 
   /* ---------- small helpers ---------- */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -74,35 +76,54 @@
   function art(name) { return '<svg class="c-art" viewBox="0 0 80 80" aria-hidden="true"><circle class="a-bg" cx="40" cy="42" r="30"/>' + (ART[name] || ART.room) + '</svg>'; }
   var STAR = '<svg class="t-starmark" viewBox="0 0 40 64" aria-hidden="true"><circle class="t-star-orb" cx="20" cy="30" r="16"/><path d="M20 16q2 10 12 14-10 2-12 14-2-12-12-14 10-4 12-14z"/></svg>';
 
-  /* ---------- state ---------- */
-  var state = withPlan(load());
-  function withPlan(s) {
-    var sim = s.sim || {};
-    if (!s.plan) s.plan = { items: {}, capital: null, bills: { rent: num(sim.rent), insurance: num(sim.insurance), other: num(sim.other) } };
-    s.plan.items = s.plan.items || {}; s.plan.bills = s.plan.bills || {};
-    s.sim = { price: num(sim.price), variable: num(sim.variable) };
-    return s;
+  /* ---------- pictures of real things: a product photo or a company mark, always with a fallback ---------- */
+  var LOCAL_MARK = { 'Aesthetic Record': LOGOS.ar, GlossGenius: LOGOS.gg, Square: LOGOS.square, 'Google Workspace': LOGOS.google, 'Microsoft 365': LOGOS.microsoft, Mangomint: '<img src="/images/brands/mangomint.png" alt="" width="40" height="40" decoding="async">', Vagaro: '<img src="/images/brands/vagaro.png" alt="" width="40" height="40" decoding="async">' };
+  function initials(name) { return String(name || '').replace(/[^A-Za-z0-9 ]/g, ' ').trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase(); }
+  /* A company's own mark. Initials sit underneath, so a blocked image never leaves a hole. */
+  function vmark(rec, cls) {
+    if (!rec) return '';
+    var local = LOCAL_MARK[rec.vendor];
+    return '<span class="a-mark ' + (cls || '') + '" title="' + esc(rec.vendor) + '">' + (local || '<b aria-hidden="true">' + esc(initials(rec.vendor)) + '</b>' + (rec.mark ? '<img src="' + esc(rec.mark) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-asset>' : '')) + '</span>';
   }
-  function num(v) { return typeof v === 'number' && isFinite(v) ? v : null; }
-  function ownPlan() {
-    try { var p = JSON.parse(localStorage.getItem(PLAN_KEY)); if (p && p.v === 1 && p.phase === 'workspace' && p.answers && p.answers.role) return p; } catch (e) { volatile = true; }
+  /* A product photo from the maker's own page. The drawn silhouette is always there first:
+     it is the loading state and the fallback, so there is never an empty box or a stuck spinner. */
+  function photo(rec, artName, cls) {
+    var has = !!(rec && rec.photo);
+    return '<span class="a-photo ' + (has ? 'is-loading ' : 'is-art ') + (cls || '') + '">' + art(artName) + (has ? '<img src="' + esc(rec.photo) + '" alt="' + esc(rec.vendor + ' ' + rec.product + ', photo from the maker’s own site') + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-asset>' : '') + '</span>';
+  }
+  document.addEventListener('load', function (e) { var t = e.target; if (t && t.matches && t.matches('img[data-asset]')) { t.parentNode.classList.remove('is-loading'); t.parentNode.classList.add('is-loaded'); } }, true);
+  document.addEventListener('error', function (e) { var t = e.target; if (t && t.matches && t.matches('img[data-asset]')) { var p = t.parentNode; t.remove(); p.classList.remove('is-loading'); } }, true);
+
+  /* ---------- state: her real saved plan, or the sample ---------- */
+  function readPlan() {
+    try { var p = JSON.parse(localStorage.getItem(PLAN_KEY)); if (p && p.v === 1 && !p.sample && (p.phase === 'workspace' || p.phase === 'result') && p.answers && p.answers.role && p.work) return p; } catch (e) { volatile = true; }
     return null;
   }
-  function fromPlan(p) { return { v: 1, source: 'plan', firstName: typeof p.firstName === 'string' ? p.firstName.slice(0, 60) : '', answers: copy(p.answers), guide: copy((p.work && p.work.guide) || {}), sim: copy((p.work && p.work.sim) || {}) }; }
-  function fresh(kind) {
-    var own = kind === 'sample' ? null : ownPlan();
-    var s = own ? fromPlan(own) : C.sample(today(), G.addDays);
+  function begin(s) {
     s.guide = G.begin(s.guide, today());
     if (!s.guide.openingDate && G.isDate(s.answers.target) && s.answers.target >= today()) s.guide.openingDate = s.answers.target;
+    s.sim = s.sim && typeof s.sim === 'object' ? s.sim : {};
+    s.inventory = Array.isArray(s.inventory) ? s.inventory : [];
     return s;
   }
+  function sample() { var s = C.sample(today(), G.addDays); return begin({ firstName: s.firstName, answers: s.answers, guide: s.guide, sim: {}, inventory: [] }); }
   function load() {
-    try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1 && s.answers && s.guide) return s; } catch (e) { volatile = true; }
-    return fresh();
+    var p = /[?&]sample=1(?:&|$)/.test(location.search) ? null : readPlan();
+    if (p) { real = true; return begin({ firstName: typeof p.firstName === 'string' ? p.firstName.slice(0, 60) : '', answers: p.answers, guide: p.work.guide, sim: p.work.sim, inventory: p.work.inventory }); }
+    try { var s = JSON.parse(localStorage.getItem(SAMPLE_KEY)); if (s && s.answers && s.guide) return begin(s); } catch (e) { volatile = true; }
+    return sample();
   }
+  var state = load();
+  var ui = (function () { try { var u = JSON.parse(localStorage.getItem(UI_KEY)); if (u && typeof u === 'object') return { resume: u.resume && typeof u.resume === 'object' ? u.resume : {}, swiped: !!u.swiped, sky: u.sky === 'day' || u.sky === 'dusk' ? u.sky : '' }; } catch (e) { /* first visit */ } return { resume: {}, swiped: false, sky: '' }; })();
+  function saveUi() { try { localStorage.setItem(UI_KEY, JSON.stringify(ui)); } catch (e) { /* not essential */ } }
   var savedTimer = 0;
+  /* Her plan is one saved object shared with the rest of the app. Read the latest copy,
+     change only what the companion owns, and write it back. */
   function save(quiet) {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { volatile = true; }
+    try {
+      if (real) { var p = readPlan(); if (p) { p.work.guide = state.guide; p.work.sim = state.sim; p.work.inventory = state.inventory; localStorage.setItem(PLAN_KEY, JSON.stringify(p)); } else volatile = true; }
+      else localStorage.setItem(SAMPLE_KEY, JSON.stringify(state));
+    } catch (e) { volatile = true; }
     if (quiet) return;
     savedEl.textContent = volatile ? 'Not saved on this device' : 'Saved';
     savedEl.classList.add('is-on');
@@ -111,7 +132,188 @@
   function guide() { return G.build({ answers: state.answers, progress: state.guide, knowledge: GK, asOf: today() }); }
   function areaOf(g, id) { return g.areas.find(function (a) { return a.id === id; }); }
   function decisionOf(g, id) { var found = null; g.areas.some(function (a) { found = a.decisions.find(function (d) { return d.id === id; }); return !!found; }); return found; }
+  function needOf(g, id) { return g.shop.needs.find(function (n) { return n.id === id; }) || null; }
   function dueText(item) { return (item.overdue ? 'was due ' : 'due ') + fmt(item.due); }
+  function money2(n) { return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+  function lower(s) { s = String(s || ''); return s.charAt(0).toLowerCase() + s.slice(1); }
+  function cap(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
+  function bare(label) { return String(label || '').replace(/^(A|An|The) /i, ''); }
+
+  /* ---------- words shared by every screen ---------- */
+  var STATUS = { open: 'To choose', researching: 'In your plan', awaiting: 'Waiting on a quote', quoted: 'Quoted', ordered: 'Ordered', received: 'Received', owned: 'Already yours', deferred: 'For later', dropped: 'Not needed', waits: 'Waits on your menu' };
+  function inHand(n) { return n.state === 'owned' || n.state === 'ordered' || n.state === 'received'; }
+  function inPlan(n) { return n.state === 'researching' || n.state === 'awaiting' || n.state === 'quoted'; }
+  function plannable(shop) { return shop.needs.filter(function (n) { return n.state !== 'waits' && n.state !== 'dropped' && n.tier !== 'later'; }); }
+  function weeksText(g) { return g.weeksToOpening === 0 ? 'this week' : g.weeksToOpening + ' ' + C.plural(g.weeksToOpening, 'week') + ' away'; }
+  function serviceWords(shop) {
+    var names = { skin: 'facials', micro: 'microneedling' }, now = shop.services.now.map(function (s) { return names[s] || s; });
+    return now.length ? now.join(' and ') : 'your services';
+  }
+  /* What she is about to do, said plainly, never a generic label. */
+  function stepCta(s, need) {
+    var a = s.assist || {};
+    if (a.stage === 'quote' && need && need.state === 'awaiting') return 'Record my delivered quote';
+    if (a.stage === 'quote') return a.message ? (a.to === 'The supplier' ? 'Prepare my supplier inquiry' : 'Prepare my quote request') : 'Record my quote';
+    if (a.stage === 'order') return 'Record my order';
+    if (a.stage === 'receive') return 'Record my delivery';
+    if (a.stage === 'own') return 'Check what I already own';
+    if (a.view === 'owned') return 'Mark what I already own';
+    if (a.view === 'missing') return 'See what is still open';
+    if (a.message) return 'Prepare my message to ' + lower(a.to);
+    return s.title;
+  }
+  var DECIDE = { 'dec:biz-help': 'Choose who helps me set up', 'dec:space-type': 'Compare kinds of space', 'dec:email': 'Compare my email options', 'dec:booking': 'Compare my software options', 'dec:brand-feel': 'Choose how my practice feels', 'dec:logo': 'Decide on my logo', 'dec:skincare': 'Compare skincare lines', 'dec:room-buy': 'Decide how to furnish my room', 'dec:bed': 'Compare treatment beds' };
+  function decideCta(d) { return DECIDE[d.id] || 'Decide: ' + d.title; }
+  function nextCta(n) { if (!n) return ''; if (n.kind === 'menu') return 'Review my opening services'; if (n.kind === 'decision') return decideCta(n); var s = null; guide().areas.some(function (a) { s = a.steps.find(function (x) { return x.id === n.id; }); return !!s; }); return s ? stepCta(s) : n.title; }
+
+  /* Things worth her attention, each one computed from her own plan. Never filler. */
+  function insights(g) {
+    var out = [], b = g.money;
+    if (g.timing.status === 'tight') {
+      var open = g.areas.filter(function (a) { return !a.done && a.id !== 'opening'; }).map(function (a) { return a.name; });
+      out.push({ tone: 'warn', title: 'Your opening date may need to move', text: 'Still open: ' + open.join(', ') + '. At about two weeks each, that runs past ' + fmt(g.openingDate, 'long') + '.', act: 'tab', v: 'journey' });
+    }
+    b.late.forEach(function (n) { out.push({ tone: 'warn', title: 'Your ' + lower(n.title) + ' arrives after your opening date', text: 'Expected ' + fmt(n.buy.eta, 'long') + '. Ask the supplier for an earlier date, or move your opening day.', act: 'need', v: n.id }); });
+    b.overlaps.forEach(function (o) {
+      out.push({ tone: 'warn', title: 'You may be paying twice for booking', text: o.keep.product.record.vendor + ' lists booking and payments, and so ' + (o.drop.length === 1 ? 'does ' : 'do ') + o.drop.map(function (n) { return n.name; }).join(' and ') + '. Check before you sign up for both. ' + money(o.monthly) + ' a month is at stake.', act: 'need', v: o.drop[0].id });
+    });
+    if (b.unpriced.length) out.push({ tone: 'info', title: b.unpriced.length + ' ' + C.plural(b.unpriced.length, 'item') + ' in your plan ' + (b.unpriced.length === 1 ? 'needs' : 'need') + ' a quote', text: b.unpriced.map(function (n) { return n.name || n.title; }).join(', ') + '. We wrote the request for you. Your budget stays incomplete until the price comes back.', act: 'need', v: b.unpriced[0].id });
+    if (b.promo > 0) out.push({ tone: 'save', title: 'Promotions could save you ' + money(b.promo), text: 'We budget at the regular price. If a promotion is still on when you buy, the difference stays with you.', act: 'tab', v: 'money' });
+    var cs = g.complySummary, todo = cs ? cs.total - cs.onFile : 0;
+    if (todo > 0 && g.menu.done) out.push({ tone: 'info', title: todo + ' ' + C.plural(todo, 'requirement') + ' still to confirm', text: 'Licenses, insurance and agreements only your board, insurer or adviser can confirm. Preparing your plan is not permission to open.', act: 'tab', v: 'practice' });
+    return out;
+  }
+  function insightRow(x) {
+    return '<button type="button" class="t-insight is-' + x.tone + '" data-act="' + x.act + '" data-v="' + esc(x.v) + '"><span class="t-insight-mark" aria-hidden="true">' + (x.tone === 'save' ? '<svg viewBox="0 0 24 24"><path d="M12 3v18M16.5 7.5c-.7-1.4-2.3-2.2-4.3-2.2-2.5 0-4.2 1.3-4.2 3.1 0 4.4 8.8 2 8.8 6.6 0 1.9-1.9 3.3-4.6 3.3-2.1 0-3.8-.9-4.6-2.4"/></svg>' : x.tone === 'warn' ? '<svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/></svg>' : '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg>') + '</span><span class="c-row-main"><strong>' + esc(x.title) + '</strong><small>' + esc(x.text) + '</small></span>' + CHEV + '</button>';
+  }
+
+  /* ---------- Today: what she needs to know, and what we prepared ---------- */
+  function todayView() {
+    var g = guide(), shop = g.shop, b = g.money, r = C.road(g), hour = new Date().getHours(), n = g.next;
+    var name = state.firstName ? ', ' + esc(state.firstName) : '';
+    var when = g.openingAssumed ? '<button type="button" class="t-when" data-act="date">Set your opening date' + CHEV + '</button>' : '<button type="button" class="t-when" data-act="date">Opening ' + esc(fmt(g.openingDate, 'long')) + ' <i>·</i> ' + esc(weeksText(g)) + '</button>';
+    var strip = '<button type="button" class="t-strip" data-act="tab" data-v="journey" aria-label="Your road: ' + r.lit + ' of ' + r.total + ' candles lit. Open your journey">' +
+      r.stairs.map(function (s, i) { return '<span class="t-c is-' + s.state + '" style="--i:' + i + '">' + candle(s.state === 'lit') + '<small>' + (s.state === 'lit' || s.state === 'next' || s.state === 'review' ? esc(s.name) : '&nbsp;') + '</small></span>'; }).join('') +
+      '<span class="t-c t-star' + (r.star && r.star.state === 'lit' ? ' is-lit' : '') + '" style="--i:' + r.stairs.length + '">' + STAR + '<small>Open</small></span></button>';
+
+    var room = plannable(shop), hand = room.filter(inHand).length, planned = room.filter(inPlan).length, owned = room.filter(function (q) { return q.state === 'owned'; });
+    var options = 0; room.forEach(function (q) { options += q.products.filter(function (p) { return p.price.kind !== 'quote'; }).length; });
+    var prep = [];
+    if (n) prep.push(nextPrep(g, n));
+    prep.push({ art: 'room', kicker: 'Your opening list', title: hand + planned > owned.length ? hand + ' in hand, ' + planned + ' in your plan' : 'Your room list is ready', text: 'Built for ' + serviceWords(shop) + '. ' + (owned.length ? 'You already have ' + owned.map(function (q) { return lower(q.title); }).join(' and ') + ', so nothing to buy there. ' : '') + options + ' options with checked prices.', meta: 'Open my list', act: 'tab', v: 'build' });
+    prep.push(b.capital === null
+      ? { art: 'coins', kicker: 'Your money', title: 'What can you invest?', text: 'Tell us once. We keep count as you plan, and an unknown price is never counted as zero.', meta: 'Add my amount', act: 'tab', v: 'money' }
+      : { art: 'coins', kicker: 'Your money', title: (b.left < 0 ? money(-b.left) + ' over' : money(b.left) + ' left') + ' after your plan', text: money(b.spent) + ' spent, ' + money(b.quoted + b.planned) + ' still to pay' + (b.unpriced.length ? ', plus ' + b.unpriced.length + ' waiting on a quote.' : '.'), meta: b.complete ? 'Every item has a price' : 'Not complete yet', act: 'tab', v: 'money' });
+    var prepHtml = '<ol class="t-prep">' + prep.map(function (p, i) {
+      return '<li style="--i:' + i + '"><span class="t-node' + (i === 0 ? ' is-on' : '') + '" aria-hidden="true"></span><button type="button" class="t-card' + (i === 0 ? ' is-lead' : '') + '" data-act="' + p.act + '" data-v="' + esc(p.v || '') + '"><span class="t-card-copy"><small>' + esc(p.kicker) + '</small><strong>' + esc(p.title) + '</strong><span>' + esc(p.text) + '</span><em>' + esc(p.meta) + (i === 0 ? ' <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' : '') + '</em></span><span class="t-art">' + (p.photo || art(p.art)) + '</span></button></li>';
+    }).join('') + '</ol>';
+
+    var notes = insights(g);
+    var watch = notes.length ? '<section class="t-block"><h2>Worth a look</h2><div class="t-list">' + notes.map(insightRow).join('') + '</div></section>' : '';
+
+    var done = []; g.areas.forEach(function (a) { a.steps.forEach(function (s) { if (s.fromAssessment) done.push(s); }); });
+    var lit = r.stairs.filter(function (s) { return s.state === 'lit'; });
+    var got = shop.needs.filter(function (q) { return q.state === 'received'; });
+    var wins = lit.map(function (s) { return '<span class="t-win is-lit">' + candle(true, 'is-mini') + esc(s.name) + ' lit</span>'; })
+      .concat(done.length ? ['<span class="t-win">' + TICK + C.word(done.length) + ' ' + C.plural(done.length, 'step') + ' done from your answers</span>'] : [])
+      .concat(owned.map(function (q) { return '<span class="t-win">' + TICK + esc(q.title) + ' already yours</span>'; }))
+      .concat(got.map(function (q) { return '<span class="t-win">' + TICK + esc(q.title) + ' received</span>'; }));
+    var behind = wins.length ? '<section class="t-block"><h2>Already behind you</h2><div class="t-wins">' + wins.join('') + '</div></section>' : '';
+    var demo = real ? '' : '<a class="t-demo" href="/assessment"><span><strong>This is Emma, a made-up example.</strong> Take the assessment and this becomes your own plan.</span>' + OUT + '</a>';
+
+    return '<div class="t-today"><header class="t-hello"><p class="t-kicker">' + C.greeting(hour) + name + '</p><h1>' + esc(companionLine(g, r)) + '</h1>' + when + strip + '</header>' + demo +
+      '<section class="t-block"><h2>Prepared for you</h2>' + prepHtml + '</section>' + watch + behind + '</div>';
+  }
+  /* One honest sentence about where she is. */
+  function companionLine(g, r) {
+    if (!g.next) return 'Every candle is lit. Your plan is prepared.';
+    if (g.next.kind === 'menu') return 'Let’s decide what you’ll open with. Everything else follows from it.';
+    if (g.money.late.length) return 'One delivery is due after your opening date. Let’s look at it.';
+    if (g.money.overlaps.length) return 'You’re moving well. One thing in your plan may cost you twice.';
+    var a = g.next.areaId ? areaOf(g, g.next.areaId) : null;
+    return a ? 'You’re on ' + a.name.toLowerCase() + ' now. ' + C.word(r.total - r.lit) + ' candles to go.' : C.headline(g, r);
+  }
+  function nextPrep(g, n) {
+    if (n.kind === 'menu') return { art: 'menu', kicker: 'Your next move', title: 'Choose your launch menu', text: 'One service at a time. Three quick checks each, and we show what every choice changes in your room, your costs and your steps.', meta: nextCta(n), act: 'menu', v: '' };
+    if (n.kind === 'decision') {
+      var d = decisionOf(g, n.id), withPhoto = d && d.options.find(function (o) { return o.product && o.product.photo; });
+      return { art: 'compass', photo: withPhoto ? photo(withPhoto.product.record, 'bed', 'is-thumb') : '', kicker: 'Your next decision', title: n.title, text: d && d.options.length ? 'We narrowed it to ' + C.word(d.options.length).toLowerCase() + ' good options' + (d.options.some(function (o) { return o.pick; }) ? ' and picked one for you, with the reason.' : ', with real prices where we have checked them.') : 'We’ll recommend one and show you why.', meta: nextCta(n), act: 'decide', v: n.id };
+    }
+    var s = areaOf(g, n.areaId).steps.find(function (x) { return x.id === n.id; }), a = s && s.assist;
+    return { art: a && a.message ? 'mail' : 'step', kicker: 'Your next step · ' + n.minutes + ' min', title: n.title, text: a && a.message ? 'We wrote the message to ' + lower(a.to) + ' for you. Send it, then record what comes back.' : n.why || 'One small step, with exactly how to do it.', meta: nextCta(n), act: 'steps', v: n.areaId + '|' + n.id };
+  }
+
+  /* ---------- Journey: the road itself ---------- */
+  function sceneBlock(g, r) {
+    var hour = new Date().getHours(), skyMode = ui.sky || C.sky(hour);
+    var opening = g.openingAssumed
+      ? '<button type="button" class="c-when" data-act="date">Set your opening date' + CHEV + '</button>'
+      : '<button type="button" class="c-when" data-act="date" aria-label="Opening ' + esc(fmt(g.openingDate, 'long')) + ', ' + g.weeksToOpening + ' weeks away. Change the date">Opening ' + esc(fmt(g.openingDate, 'short')) + '<i>·</i>' + (g.weeksToOpening === 0 ? 'this week' : g.weeksToOpening + ' ' + C.plural(g.weeksToOpening, 'week')) + CHEV + '</button>';
+    var html = '<section class="c-scene' + (arrived ? ' is-settled' : '') + '" data-sky="' + skyMode + '" style="--warm:' + (r.lit / r.total).toFixed(2) + '">' +
+      '<div class="c-scene-copy">' + opening + '<h1>Your road<br>to opening.</h1><p class="c-scene-sub">' + esc(C.headline(g, r)) + '</p></div>' + sceneSvg(r, g) +
+      '<div class="c-ready"><strong>' + g.readiness.percent + '<small>%</small></strong><span>of your plan prepared</span><em>Preparation, not permission to open</em></div>' +
+      '<button type="button" class="c-sky" data-act="sky" aria-label="' + (skyMode === 'dusk' ? 'Switch to daylight' : 'Switch to candlelight') + '">' + (skyMode === 'dusk' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>') + '</button></section>';
+    lastLit = r.stairs.filter(function (s) { return s.state === 'lit'; }).map(function (s) { return s.id; });
+    return html;
+  }
+  function journeyView() {
+    var g = guide(), r = C.road(g), n = g.next, next;
+    if (!n) next = card('Every candle is lit', 'Your plan is prepared.', 'Your requirements list and calendar are in Practice. Only your board, insurer and adviser can confirm what you still need before you open.', '', '');
+    else if (n.kind === 'menu') next = card('Your first decision · 3 min', 'What will you open with?', 'What you open with decides your room, your suppliers and your costs. We’ll go one service at a time.', nextCta(n), 'menu');
+    else if (n.kind === 'decision') next = card('Next · one decision · ' + dueText(n), n.title, n.why, nextCta(n), 'decide', n.id);
+    else next = card('Next · ' + n.minutes + ' min · ' + dueText(n), n.title, n.why, nextCta(n), 'steps', n.areaId + '|' + n.id);
+    var miles = C.ahead(g, 5), t = g.timing;
+    var path = '<section class="c-card c-path"><header class="c-card-head"><h2>Milestones ahead</h2>' + (t.status === 'none' ? '' : '<span class="c-tag ' + (t.status === 'tight' ? 'is-warn' : 'is-ok') + '">' + (t.status === 'tight' ? 'Date at risk' : 'On track') + '</span>') + '</header>' +
+      (miles.length ? '<ol class="c-miles">' + miles.map(function (m, i) {
+        var a = areaOf(g, m.id), sub = m.kind === 'opening' ? weeksText(g) : a && a.review ? 'Needs another look' : m.locked ? 'Opens after the stretch before it' : m.done + ' of ' + m.total + ' done';
+        return '<li><button type="button" class="c-mile is-' + m.kind + (i === 0 ? ' is-first' : '') + (m.locked ? ' is-locked' : '') + '" data-act="stair" data-v="' + esc(m.id) + '"><span class="c-mile-node" aria-hidden="true"></span><span class="c-row-main"><strong>' + esc(m.name) + '</strong><small>' + esc(sub) + '</small></span><time datetime="' + esc(m.date) + '">' + esc(fmt(m.date, 'short')) + '</time>' + CHEV + '</button></li>';
+      }).join('') + '</ol>' : '') + (t.status === 'tight' ? '<p class="c-path-note">' + esc(t.text) + '</p>' : '') + '</section>';
+    var groups = C.shelfByArea(g), all = C.shelf(g);
+    var label = { chosen: 'Chosen', have: 'In place', open: 'To decide', later: 'Later' };
+    var choices = '<section class="c-card c-choices"><header class="c-card-head"><h2>Your decisions</h2><span>' + all.filter(function (s) { return s.state === 'chosen' || s.state === 'have'; }).length + ' of ' + all.length + ' settled</span></header>' + groups.map(function (gr) {
+      return '<p class="c-choices-area">' + esc(gr.area) + '</p>' + gr.items.map(function (s) {
+        var settled = s.state === 'chosen' || s.state === 'have';
+        return '<button type="button" class="c-pick-row is-' + s.state + '" data-act="decide" data-v="' + esc(s.id) + '"><span class="c-row-main"><strong>' + esc(s.label || s.question + '?') + '</strong>' + (s.label ? '<small>' + esc(s.question) + '</small>' : '') + '</span><span class="c-tag ' + (settled ? 'is-ok' : s.state === 'open' ? 'is-rose' : '') + '">' + label[s.state] + '</span>' + CHEV + '</button>';
+      }).join('');
+    }).join('') + '</section>';
+    return '<div class="c-today">' + sceneBlock(g, r) + '<div class="c-col">' + next + path + choices + '</div></div>';
+  }
+  function card(eyebrow, title, text, cta, action, value) {
+    return '<section class="c-card c-next"><p class="c-eyebrow">' + esc(eyebrow) + '</p><h2>' + esc(title) + '</h2><p>' + esc(text) + '</p>' + (cta ? '<button type="button" class="c-btn" data-act="' + action + '" data-v="' + esc(value || '') + '">' + esc(cta) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' : '') + '</section>';
+  }
+
+  /* ---------- an area: one stretch of the road, as a sheet ---------- */
+  function areaSheet(id) {
+    var layer = openLayer('sheet', 'Area', '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body"></div>');
+    layer._render = function () {
+      var g = guide(), a = areaOf(g, id); if (!a) return;
+      var rows = [], used = Object.create(null), firstOpen = '';
+      function stepRow(s) {
+        used[s.id] = true;
+        if (!s.done && !firstOpen) firstOpen = s.id;
+        var n = s.assist && s.assist.need ? needOf(g, s.assist.need) : null;
+        var sub = s.done ? (s.fromAssessment ? 'From your answers' : s.assist && s.assist.stage && n ? STATUS[n.state] + (n.cost.value !== null && n.cost.kind !== 'listed' ? ' · ' + money2(n.cost.value) : '') : 'Done') : s.minutes + ' min · ' + dueText(s) + (s.assist && s.assist.message ? ' · message ready' : '');
+        return '<button type="button" class="c-line-row' + (s.done ? ' is-done' : '') + (s.id === firstOpen ? ' is-here' : '') + '" data-act="steps" data-v="' + esc(a.id + '|' + s.id) + '"><span class="c-node">' + (s.done ? TICK : '') + '</span><span class="c-row-main"><strong>' + esc(s.title) + '</strong><small>' + esc(sub) + '</small></span>' + CHEV + '</button>';
+      }
+      a.decisions.forEach(function (d) {
+        var made = d.status !== 'open';
+        rows.push('<button type="button" class="c-line-row is-decision' + (made ? ' is-done' : '') + '" data-act="decide" data-v="' + esc(d.id) + '"><span class="c-node">' + (made ? TICK : '') + '</span><span class="c-row-main"><strong>' + esc(made && d.chosen ? d.chosen.label : d.title) + '</strong><small>' + (d.status === 'made' ? 'You chose this · change' : d.status === 'settled' ? 'Already in place · review' : 'A decision · ' + esc(dueText(d))) + '</small></span>' + CHEV + '</button>');
+        a.steps.filter(function (s) { return s.decisionId === d.id && !s.canWait; }).forEach(function (s) { rows.push(stepRow(s)); });
+      });
+      a.steps.filter(function (s) { return !used[s.id] && !s.canWait; }).forEach(function (s) { rows.push(stepRow(s)); });
+      var wait = a.steps.filter(function (s) { return s.canWait && !s.done; }).map(function (s) { return s.title; }).concat(a.later);
+      var left = C.minutesLeft(a), openDecision = a.decisions.find(function (d) { return d.status === 'open'; });
+      var paused = ui.resume[a.id] ? a.steps.find(function (s) { return s.id === ui.resume[a.id] && !s.done && !s.canWait; }) : null, go = paused || (openDecision ? null : a.steps.find(function (s) { return s.id === firstOpen; }));
+      var resume = !a.locked && !a.done ? (go ? '<p class="c-sheet-resume">' + (paused ? 'You stopped here' : 'Start here') + ': ' + esc(go.title) + '</p><button type="button" class="c-btn" data-act="steps" data-v="' + esc(a.id + '|' + go.id) + '">' + esc(stepCta(go, go.assist && go.assist.need ? needOf(g, go.assist.need) : null)) + '</button>' : openDecision ? '<button type="button" class="c-btn" data-act="decide" data-v="' + esc(openDecision.id) + '">' + esc(decideCta(openDecision)) + '</button>' : '') : '';
+      layer.querySelector('.c-panel').setAttribute('aria-label', a.name);
+      layer.querySelector('.c-sheet-body').innerHTML = '<header class="c-sheet-head">' + candle(a.done) + '<div><p class="c-eyebrow">' + esc(a.name) + ' · ' + (a.done ? 'lit' : a.review ? 'needs another look' : a.doneCount + ' of ' + a.total + ' done') + '</p><h2>' + esc(a.headline) + '</h2><p class="c-muted">' + (a.done ? esc(a.litNote || 'This candle is lit.') : (left ? 'About ' + C.duration(left) + ' of steps left' : openDecision ? 'Your steps appear once you decide' : 'Almost there') + ' · aim for ' + esc(fmt(a.target, 'long'))) + '</p></div></header>' +
+        (a.review ? '<div class="c-note is-review"><p><strong>Something changed since you lit this candle.</strong> There is new work here. Finish it and the candle lights again.</p></div>' : '') +
+        (a.locked ? '<div class="c-note"><p><strong>Opens after ' + esc(a.unlockedBy.join(' and ')) + '.</strong> You can start early if you like.</p><button type="button" class="c-btn is-quiet" data-act="open-area" data-v="' + esc(a.id) + '">Start early</button></div>' : '') +
+        '<div class="c-line' + (a.locked ? ' is-locked' : '') + '">' + rows.join('') + '</div>' + (resume ? '<div class="c-sheet-cta">' + resume + '</div>' : '') +
+        (wait.length ? '<details class="c-fold"><summary>Can wait until after you open <span>' + wait.length + '</span></summary><ul>' + wait.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></details>' : '');
+    };
+    layer._render();
+  }
 
   /* ---------- layers: flows and sheets, closed by the phone's back gesture too ---------- */
   function openLayer(kind, label, html, cls) {
@@ -206,12 +408,15 @@
     var newly = function (id) { return lastLit && lastLit.indexOf(id) < 0; };
     var stairs = r.stairs.map(function (s, i) {
       var t = tread(i), lit = s.state === 'lit', y = t.y;
-      return '<g class="c-stair is-' + s.state + (lit && newly(s.id) ? ' is-new' : '') + '" role="button" tabindex="0" data-act="stair" data-v="' + esc(s.id) + '" aria-label="' + esc(s.name + ': ' + (lit ? 'lit' : s.state === 'next' ? 'next' : s.state === 'locked' ? 'opens later' : 'to do') + '. ' + s.note) + '" style="--i:' + i + '">' +
+      return '<g class="c-stair is-' + s.state + (lit && newly(s.id) ? ' is-new' : '') + '" role="button" tabindex="0" data-act="stair" data-v="' + esc(s.id) + '" aria-label="' + esc(s.name + ': ' + (lit ? 'lit' : s.state === 'review' ? 'needs another look' : s.state === 'next' ? 'you are here' : s.state === 'locked' ? 'opens later' : 'not started') + '. ' + s.note) + '" style="--i:' + i + '">' +
         (lit ? '<path class="c-tread-lit" d="M' + (t.x + 5) + ' ' + y + ' H' + (t.x + SC.tw - 5) + '"/>' : '') +
         (s.state === 'next' ? '<circle class="c-here" cx="' + t.cx + '" cy="' + (y - 12) + '" r="15"/>' : '') +
         '<circle class="c-halo" cx="' + t.cx + '" cy="' + (y - 23) + '" r="26"/>' +
-        '<rect class="c-wax" x="' + (t.cx - 4.5) + '" y="' + (y - 15) + '" width="9" height="15" rx="2"/>' +
-        '<path class="c-wick" d="M' + t.cx + ' ' + (y - 15) + 'v-3.5"/>' +
+        '<rect class="c-wax" x="' + (t.cx - 4.8) + '" y="' + (y - 16) + '" width="9.6" height="16" rx="2.2"/>' +
+        '<rect class="c-wax-shade" x="' + (t.cx + 1.2) + '" y="' + (y - 15.4) + '" width="3" height="14.8" rx="1.4"/>' +
+        '<ellipse class="c-wax-top" cx="' + t.cx + '" cy="' + (y - 15.6) + '" rx="3.6" ry="1.1"/>' +
+        (s.state === 'review' ? '<circle class="c-review" cx="' + (t.cx + 7.5) + '" cy="' + (y - 20) + '" r="3.6"/><path class="c-review-mark" d="M' + (t.cx + 7.5) + ' ' + (y - 22) + 'v2.3M' + (t.cx + 7.5) + ' ' + (y - 18.3) + 'v.1"/>' : '') +
+        '<path class="c-wick" d="M' + t.cx + ' ' + (y - 16) + 'v-3.2"/>' +
         '<g class="c-flame"><path d="M' + t.cx + ' ' + (y - 33) + 'c3.8 5.5 5.2 8.2 5.2 11a5.2 5.2 0 0 1-10.4 0c0-2.8 1.4-5.5 5.2-11Z"/><path class="c-flame-core" d="M' + t.cx + ' ' + (y - 26.5) + 'c1.8 2.6 2.5 3.9 2.5 5.3a2.5 2.5 0 0 1-5 0c0-1.4.700-2.7 2.5-5.3Z"/></g>' +
         '<text class="c-stair-name" x="' + t.cx + '" y="' + (y + 15) + '">' + esc(s.name) + '</text>' +
         '<rect class="c-hit" x="' + t.x + '" y="' + (y - 50) + '" width="' + SC.tw + '" height="72"/></g>';
@@ -229,163 +434,28 @@
         '<rect class="c-hit" x="' + (sx - 26) + '" y="' + (sy - 28) + '" width="52" height="56"/></g>' : '') +
       (allLit ? '' : '') + '</svg>';
   }
-  /* ---------- shared: her list and money, rebuilt from one plan every time ---------- */
-  function shopState() {
-    var g = guide(), ch = {};
-    C.shelf(g).forEach(function (s) { if (s.state === 'chosen' && s.label) ch[s.id] = s.label; });
-    var list = S.openingList(state.answers, g.menu, state.plan, CAT, ch);
-    return { g: g, list: list, b: S.budget(list, state.plan) };
+  /* ---------- a decision: compare real options, choose, see exactly what changed ---------- */
+  var ICON_ART = { bed: 'bed', bottle: 'bottles', boxes: 'trolley', door: 'room', building: 'room', scale: 'ledger', calculator: 'ledger', type: 'menu', pen: 'pen', face: 'bottles', needle: 'pen' };
+  function chooseLabel(o, chosen) {
+    if (o.owns) return chosen ? 'Keep using what I own' : 'Use what I already own';
+    if (/^(A|An) /.test(o.label)) return (chosen ? 'Keep the ' : 'Choose the ') + bare(o.label).toLowerCase();
+    if (o.product || o.logo) return (chosen ? 'Keep ' : 'Choose ') + o.label;
+    return o.label;
   }
-  function weeksText(g) { return g.weeksToOpening === 0 ? 'this week' : g.weeksToOpening + ' ' + C.plural(g.weeksToOpening, 'week') + ' away'; }
-  function serviceWords(list) {
-    var names = { skin: 'facials', micro: 'microneedling' };
-    var now = list.services.now.map(function (s) { return names[s] || s; });
-    return now.length ? now.join(' and ') : 'your services';
+  function chosenTitle(o, label, need) {
+    if (o && o.owns) return 'Your own ' + (need ? lower(need.title) : 'equipment') + ' stays.';
+    if (o && (/^(A|An) /.test(o.label) || o.product || o.logo)) return cap(bare(o.label)) + ' selected.';
+    return (o ? o.label : label) + (o ? '.' : ' selected.');
   }
-  function plannable(list) { return list.needs.filter(function (q) { return q.state !== 'waits' && q.tier !== 'later'; }); }
-  function covered(q) { return q.state === 'owned' || q.state === 'planned' || q.state === 'bought'; }
-
-  /* Things worth her attention, each one computed from her own plan. Never filler. */
-  function insights(g, b) {
-    var out = [];
-    if (g.timing.status === 'tight') {
-      var open = g.areas.filter(function (a) { return !a.done && a.id !== 'opening'; }).map(function (a) { return a.name; });
-      out.push({ tone: 'warn', title: 'Your opening date may need to move', text: 'Still open: ' + open.join(', ') + '. At about two weeks each, that runs past ' + fmt(g.openingDate, 'long') + '.', act: 'tab', v: 'journey' });
-    }
-    b.overlaps.forEach(function (o) {
-      out.push({ tone: 'warn', title: 'You may be paying twice for booking', text: o.keep.record.vendor + ' lists booking and payments, and so ' + (o.drop.length === 1 ? 'does ' : 'do ') + o.drop.map(function (p) { return p.record.vendor + ' ' + p.record.product; }).join(' and ') + '. Check before you sign up for both. ' + money(o.monthly) + ' a month is at stake.', act: 'tab', v: 'money' });
-    });
-    if (b.unpriced.length) out.push({ tone: 'info', title: b.unpriced.length + ' ' + C.plural(b.unpriced.length, 'item') + ' in your plan ' + (b.unpriced.length === 1 ? 'needs' : 'need') + ' a quote', text: b.unpriced.map(function (u) { return u.product.record.vendor; }).join(', ') + ' only price by quote. Your budget stays incomplete until you ask.', act: 'tab', v: 'money' });
-    if (b.promo > 0) out.push({ tone: 'save', title: 'Promotions could save you ' + money(b.promo), text: 'We budget at the regular price. If a promotion is still on when you buy, the difference stays with you.', act: 'tab', v: 'money' });
-    return out;
+  function priceBlock(p) {
+    var pr = p.price, rec = p.record, main;
+    if (pr.kind === 'cash') main = '<strong>' + money(pr.upfront) + '</strong>' + (pr.promo !== null && pr.promo !== undefined ? '<span>On promotion at ' + money(pr.promo) + ' today</span>' : '');
+    else if (pr.kind === 'monthly') main = '<strong>' + money2(pr.monthly) + '<small> a month</small></strong>';
+    else if (pr.kind === 'setup') main = '<strong>' + money2(pr.monthly) + '<small> a month</small></strong><span>plus ' + money(pr.upfront) + ' one-time setup</span>';
+    else if (pr.kind === 'lease') main = '<strong>' + money2(pr.monthly) + '<small> a month, lease</small></strong><span>' + money(pr.upfront) + ' due upfront</span>';
+    else main = '<strong class="is-quote">Price by quote</strong>';
+    return '<div class="d-price">' + main + '<small>' + esc(rec.vendor.split(' / ')[0] + ' ' + rec.product) + '. ' + (pr.kind === 'quote' ? 'The company does not list a price.' : 'Regular listed price, checked ' + esc(fmt(rec.checkedOn, 'short')) + '.' + (pr.kind === 'cash' ? ' Delivery not included.' : '')) + '</small></div>';
   }
-  function insightRow(x) {
-    return '<button type="button" class="t-insight is-' + x.tone + '" data-act="' + x.act + '" data-v="' + esc(x.v) + '"><span class="t-insight-mark" aria-hidden="true">' + (x.tone === 'save' ? '<svg viewBox="0 0 24 24"><path d="M12 3v18M16.5 7.5c-.7-1.4-2.3-2.2-4.3-2.2-2.5 0-4.2 1.3-4.2 3.1 0 4.4 8.8 2 8.8 6.6 0 1.9-1.9 3.3-4.6 3.3-2.1 0-3.8-.9-4.6-2.4"/></svg>' : x.tone === 'warn' ? '<svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/></svg>' : '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg>') + '</span><span class="c-row-main"><strong>' + esc(x.title) + '</strong><small>' + esc(x.text) + '</small></span>' + CHEV + '</button>';
-  }
-
-  /* ---------- Today: what she needs to know, and what we prepared ---------- */
-  function todayView() {
-    var x = shopState(), g = x.g, list = x.list, b = x.b, r = C.road(g), hour = new Date().getHours(), n = g.next;
-    var name = state.firstName ? ', ' + esc(state.firstName) : '';
-    var when = g.openingAssumed ? '<button type="button" class="t-when" data-act="date">Set your opening date' + CHEV + '</button>' : '<button type="button" class="t-when" data-act="date">Opening ' + esc(fmt(g.openingDate, 'long')) + ' <i>·</i> ' + esc(weeksText(g)) + '</button>';
-    var strip = '<button type="button" class="t-strip" data-act="tab" data-v="journey" aria-label="Your road: ' + r.lit + ' of ' + r.total + ' candles lit. Open your journey">' +
-      r.stairs.map(function (s, i) { return '<span class="t-c is-' + s.state + '" style="--i:' + i + '">' + candle(s.state === 'lit') + '<small>' + (s.state === 'lit' || s.state === 'next' ? esc(s.name) : '&nbsp;') + '</small></span>'; }).join('') +
-      '<span class="t-c t-star' + (r.star && r.star.state === 'lit' ? ' is-lit' : '') + '" style="--i:' + r.stairs.length + '">' + STAR + '<small>Open</small></span></button>';
-
-    var room = plannable(list), have = room.filter(covered).length, owned = room.filter(function (q) { return q.state === 'owned'; });
-    var options = 0; room.forEach(function (q) { options += q.products.filter(function (p) { return p.price.kind !== 'quote'; }).length; });
-    var prep = [];
-    if (n) prep.push(nextPrep(g, n));
-    prep.push({ art: 'room', kicker: 'Your opening list', title: have > owned.length ? have + ' of ' + room.length + ' things covered' : 'Your room list is ready', text: 'Built for ' + serviceWords(list) + '. ' + (owned.length ? 'You already have ' + owned.map(function (q) { return q.title.toLowerCase(); }).join(' and ') + ', so we left ' + (owned.length === 1 && !/s$/.test(owned[0].title) ? 'it' : 'them') + ' off. ' : '') + options + ' options with checked prices.', meta: room.filter(function (q) { return q.tier === 'essential'; }).length + ' essentials', act: 'tab', v: 'build' });
-    prep.push(b.capital === null
-      ? { art: 'coins', kicker: 'Your money', title: 'What can you invest?', text: 'Tell us once. We keep count as you plan, and an unknown price is never counted as zero.', meta: '1 min', act: 'tab', v: 'money' }
-      : { art: 'coins', kicker: 'Your money', title: money(b.left) + ' left after your plan', text: money(b.committed) + ' planned or spent' + (b.unpriced.length ? ', plus ' + b.unpriced.length + ' waiting on a quote.' : '.'), meta: b.complete ? 'Complete' : 'Not complete yet', act: 'tab', v: 'money' });
-    var prepHtml = '<ol class="t-prep">' + prep.map(function (p, i) {
-      return '<li style="--i:' + i + '"><span class="t-node' + (i === 0 ? ' is-on' : '') + '" aria-hidden="true"></span><button type="button" class="t-card' + (i === 0 ? ' is-lead' : '') + '" data-act="' + p.act + '" data-v="' + esc(p.v || '') + '"><span class="t-card-copy"><small>' + esc(p.kicker) + '</small><strong>' + esc(p.title) + '</strong><span>' + esc(p.text) + '</span><em>' + esc(p.meta) + '</em></span><span class="t-art">' + art(p.art) + '</span></button></li>';
-    }).join('') + '</ol>';
-
-    var notes = insights(g, b);
-    var watch = notes.length ? '<section class="t-block"><h2>Worth a look</h2><div class="t-list">' + notes.map(insightRow).join('') + '</div></section>' : '';
-
-    var done = []; g.areas.forEach(function (a) { a.steps.forEach(function (s) { if (s.fromAssessment) done.push(s); }); });
-    var lit = r.stairs.filter(function (s) { return s.state === 'lit'; });
-    var bought = list.needs.filter(function (q) { return q.state === 'bought'; });
-    var wins = lit.map(function (s) { return '<span class="t-win is-lit">' + candle(true, 'is-mini') + esc(s.name) + ' lit</span>'; })
-      .concat(done.length ? ['<span class="t-win">' + TICK + C.word(done.length) + ' ' + C.plural(done.length, 'step') + ' done from your answers</span>'] : [])
-      .concat(owned.map(function (q) { return '<span class="t-win">' + TICK + esc(q.title) + ' already yours</span>'; }))
-      .concat(bought.map(function (q) { return '<span class="t-win">' + TICK + esc(q.title) + ' bought</span>'; }));
-    var behind = wins.length ? '<section class="t-block"><h2>Already behind you</h2><div class="t-wins">' + wins.join('') + '</div></section>' : '';
-
-    return '<div class="t-today"><header class="t-hello"><p class="t-kicker">' + C.greeting(hour) + name + '</p><h1>' + esc(companionLine(g, r, list, b)) + '</h1>' + when + strip + '</header>' +
-      '<section class="t-block"><h2>Prepared for you</h2>' + prepHtml + '</section>' + watch + behind + '</div>';
-  }
-  /* One honest sentence about where she is. */
-  function companionLine(g, r, list, b) {
-    if (!g.next) return 'Every candle is lit. You are ready to open.';
-    if (g.next.kind === 'menu') return 'Let’s decide what you’ll open with. Everything else follows from it.';
-    if (b.overlaps.length) return 'You’re moving well. One thing in your plan may cost you twice.';
-    var a = g.next.areaId ? areaOf(g, g.next.areaId) : null;
-    return a ? 'You’re on ' + a.name.toLowerCase() + ' now. ' + C.word(r.total - r.lit) + ' candles to go.' : C.headline(g, r);
-  }
-  function nextPrep(g, n) {
-    if (n.kind === 'menu') return { art: 'menu', kicker: 'Your next move', title: 'Choose your launch menu', text: 'One service at a time. Three quick checks each, and we show what every choice changes.', meta: '3 min', act: 'menu', v: '' };
-    if (n.kind === 'decision') {
-      var d = decisionOf(g, n.id);
-      return { art: 'compass', kicker: 'Your next decision', title: n.title, text: d && d.options.length ? 'We narrowed it to ' + C.word(d.options.length).toLowerCase() + ' good options' + (d.options.some(function (o) { return o.pick; }) ? ' and picked one for you, with the reason.' : '.') : 'We’ll recommend one and show you why.', meta: dueText(n), act: 'decide', v: n.id };
-    }
-    return { art: 'step', kicker: 'Your next step', title: n.title, text: n.why || 'One small step, with exactly how to do it.', meta: n.minutes + ' min · ' + dueText(n), act: 'steps', v: n.areaId + '|' + n.id };
-  }
-
-  /* ---------- Journey: the road itself ---------- */
-  function sceneBlock(g, r) {
-    var hour = new Date().getHours();
-    var skyMode = state.sky === 'day' || state.sky === 'dusk' ? state.sky : C.sky(hour);
-    var opening = g.openingAssumed
-      ? '<button type="button" class="c-when" data-act="date">Set your opening date' + CHEV + '</button>'
-      : '<button type="button" class="c-when" data-act="date" aria-label="Opening ' + esc(fmt(g.openingDate, 'long')) + ', ' + g.weeksToOpening + ' weeks away. Change the date">Opening ' + esc(fmt(g.openingDate, 'short')) + '<i>·</i>' + (g.weeksToOpening === 0 ? 'this week' : g.weeksToOpening + ' ' + C.plural(g.weeksToOpening, 'week')) + CHEV + '</button>';
-    var html = '<section class="c-scene' + (arrived ? ' is-settled' : '') + '" data-sky="' + skyMode + '" style="--warm:' + (r.lit / r.total).toFixed(2) + '">' +
-      '<div class="c-scene-copy">' + opening + '<h1>Your road<br>to opening.</h1><p class="c-scene-sub">' + esc(C.headline(g, r)) + '</p></div>' + sceneSvg(r, g) +
-      '<div class="c-ready"><strong>' + g.readiness.percent + '<small>%</small></strong><span>ready to open</span></div>' +
-      '<button type="button" class="c-sky" data-act="sky" aria-label="' + (skyMode === 'dusk' ? 'Switch to daylight' : 'Switch to candlelight') + '">' + (skyMode === 'dusk' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>') + '</button></section>';
-    lastLit = r.stairs.filter(function (s) { return s.state === 'lit'; }).map(function (s) { return s.id; });
-    return html;
-  }
-  function journeyView() {
-    var g = guide(), r = C.road(g), n = g.next;
-    var next;
-    if (!n) next = card('Every candle is lit', 'You are ready for opening day.', 'Your paperwork list and calendar live in the full app.', '', '');
-    else if (n.kind === 'menu') next = card('Your first decision · 3 min', 'What will you open with?', 'What you open with decides everything after it. We’ll go one service at a time.', 'Build my launch menu', 'menu');
-    else if (n.kind === 'decision') next = card('Next · one decision · ' + dueText(n), n.title, 'We’ll recommend a good choice for you. You decide.', 'Let’s decide', 'decide', n.id);
-    else next = card('Next · ' + n.minutes + ' min · ' + dueText(n), n.title, n.why, 'Do this now', 'steps', n.areaId + '|' + n.id);
-    var miles = C.ahead(g, 5);
-    var t = g.timing;
-    var path = '<section class="c-card c-path"><header class="c-card-head"><h2>Milestones ahead</h2>' + (t.status === 'none' ? '' : '<span class="c-tag ' + (t.status === 'tight' ? 'is-warn' : 'is-ok') + '">' + (t.status === 'tight' ? 'Date at risk' : 'On track') + '</span>') + '</header>' +
-      (miles.length ? '<ol class="c-miles">' + miles.map(function (m, i) {
-        var sub = m.kind === 'opening' ? weeksText(g) : m.locked ? 'Opens after the stretch before it' : m.done + ' of ' + m.total + ' done';
-        return '<li><button type="button" class="c-mile is-' + m.kind + (i === 0 ? ' is-first' : '') + (m.locked ? ' is-locked' : '') + '" data-act="stair" data-v="' + esc(m.id) + '"><span class="c-mile-node" aria-hidden="true"></span><span class="c-row-main"><strong>' + esc(m.name) + '</strong><small>' + esc(sub) + '</small></span><time datetime="' + esc(m.date) + '">' + esc(fmt(m.date, 'short')) + '</time>' + CHEV + '</button></li>';
-      }).join('') + '</ol>' : '') + (t.status === 'tight' ? '<p class="c-path-note">' + esc(t.text) + '</p>' : '') + '</section>';
-    var groups = C.shelfByArea(g);
-    var label = { chosen: 'Chosen', have: 'In place', open: 'To decide', later: 'Later' };
-    var choices = '<section class="c-card c-choices"><header class="c-card-head"><h2>Your decisions</h2><span>' + C.shelf(g).filter(function (s) { return s.state === 'chosen' || s.state === 'have'; }).length + ' of ' + C.shelf(g).length + ' settled</span></header>' + groups.map(function (gr) {
-      return '<p class="c-choices-area">' + esc(gr.area) + '</p>' + gr.items.map(function (s) {
-        var settled = s.state === 'chosen' || s.state === 'have';
-        return '<button type="button" class="c-pick-row is-' + s.state + '" data-act="decide" data-v="' + esc(s.id) + '"><span class="c-row-main"><strong>' + esc(s.label || s.question + '?') + '</strong>' + (s.label ? '<small>' + esc(s.question) + '</small>' : '') + '</span><span class="c-tag ' + (settled ? 'is-ok' : s.state === 'open' ? 'is-warn' : '') + '">' + label[s.state] + '</span>' + CHEV + '</button>';
-      }).join('');
-    }).join('') + '</section>';
-    return '<div class="c-today">' + sceneBlock(g, r) + '<div class="c-col">' + next + path + choices + '</div></div>';
-  }
-  function card(eyebrow, title, text, cta, action, value) {
-    return '<section class="c-card c-next"><p class="c-eyebrow">' + esc(eyebrow) + '</p><h2>' + esc(title) + '</h2><p>' + esc(text) + '</p>' + (cta ? '<button type="button" class="c-btn" data-act="' + action + '" data-v="' + esc(value || '') + '">' + esc(cta) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' : '') + '</section>';
-  }
-
-  /* ---------- an area: one stretch of the road, as a sheet ---------- */
-  function areaSheet(id) {
-    var layer = openLayer('sheet', 'Area', '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body"></div>');
-    layer._render = function () {
-      var g = guide(), a = areaOf(g, id); if (!a) return;
-      var rows = [], used = Object.create(null);
-      function stepRow(s) {
-        used[s.id] = true;
-        return '<button type="button" class="c-line-row' + (s.done ? ' is-done' : '') + '" data-act="steps" data-v="' + esc(a.id + '|' + s.id) + '"' + (s.done ? ' disabled' : '') + '><span class="c-node">' + (s.done ? TICK : '') + '</span><span class="c-row-main"><strong>' + esc(s.title) + '</strong><small>' + (s.done ? (s.fromAssessment ? 'From your answers' : 'Done') : s.minutes + ' min · ' + esc(dueText(s))) + '</small></span>' + (s.done ? '' : CHEV) + '</button>';
-      }
-      a.decisions.forEach(function (d) {
-        var made = d.status !== 'open';
-        rows.push('<button type="button" class="c-line-row is-decision' + (made ? ' is-done' : '') + '" data-act="decide" data-v="' + esc(d.id) + '"><span class="c-node">' + (made ? TICK : '') + '</span><span class="c-row-main"><strong>' + esc(made && d.chosen ? d.chosen.label : d.title) + '</strong><small>' + (d.status === 'made' ? 'You chose this · change' : d.status === 'settled' ? 'Already in place · review' : 'A decision · ' + esc(dueText(d))) + '</small></span>' + CHEV + '</button>');
-        a.steps.filter(function (s) { return s.decisionId === d.id && !s.canWait; }).forEach(function (s) { rows.push(stepRow(s)); });
-      });
-      a.steps.filter(function (s) { return !used[s.id] && !s.canWait; }).forEach(function (s) { rows.push(stepRow(s)); });
-      var wait = a.steps.filter(function (s) { return s.canWait && !s.done; }).map(function (s) { return s.title; }).concat(a.later);
-      var left = C.minutesLeft(a), hasOpenDecision = a.decisions.some(function (d) { return d.status === 'open'; });
-      layer.querySelector('.c-panel').setAttribute('aria-label', a.name);
-      layer.querySelector('.c-sheet-body').innerHTML = '<header class="c-sheet-head">' + candle(a.done) + '<div><p class="c-eyebrow">' + esc(a.name) + ' · ' + (a.done ? 'lit' : a.doneCount + ' of ' + a.total + ' done') + '</p><h2>' + esc(a.headline) + '</h2><p class="c-muted">' + (a.done ? esc(a.litNote || 'This candle is lit.') : (left ? 'About ' + C.duration(left) + ' of steps left' : hasOpenDecision ? 'Your steps appear once you decide' : 'Almost there') + ' · aim for ' + esc(fmt(a.target, 'long'))) + '</p></div></header>' +
-        (a.locked ? '<div class="c-note"><p><strong>Opens after ' + esc(a.unlockedBy.join(' and ')) + '.</strong> You can start early if you like.</p><button type="button" class="c-btn is-quiet" data-act="open-area" data-v="' + esc(a.id) + '">Start early</button></div>' : '') +
-        '<div class="c-line' + (a.locked ? ' is-locked' : '') + '">' + rows.join('') + '</div>' +
-        (wait.length ? '<details class="c-fold"><summary>Can wait until after you open <span>' + wait.length + '</span></summary><ul>' + wait.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></details>' : '');
-    };
-    layer._render();
-  }
-
-  /* ---------- a decision: ask what we need, recommend, show what it set in motion ---------- */
   function decisionFlow(id, into) {
     var g = guide(), d = decisionOf(g, id); if (!d) return;
     var a = areaOf(g, d.areaId);
@@ -413,144 +483,275 @@
     function choosePage(back, reasoned) {
       g = guide(); d = decisionOf(g, id);
       var named = d.blanks.indexOf('practice_name') >= 0, name = g.practiceName || 'Your Practice';
-      var startAt = Math.max(0, d.options.findIndex(function (o) { return d.chosen ? d.chosen.option === o.id : o.pick; }));
+      var need = d.need ? needOf(g, d.need) : null, committed = !!need && (need.state === 'ordered' || need.state === 'received');
+      var settled = d.status === 'settled', uses = settled ? d.options.find(function (o) { return o.id === state.answers.platform; }) || null : null;
+      var startAt = Math.max(0, d.options.findIndex(function (o) { return d.chosen ? d.chosen.option === o.id : uses ? o.id === uses.id : o.pick; }));
       var cards = d.options.map(function (o, i) {
-        var chosen = d.chosen && d.chosen.option === o.id;
+        var chosen = d.chosen && d.chosen.option === o.id, p = o.product, rec = p ? p.record : null;
+        var badge = chosen ? '<span class="c-pick is-chosen">Your choice</span>' : uses && uses.id === o.id ? '<span class="c-pick is-chosen">You use this</span>' : o.pick && !settled ? '<span class="c-pick">Our pick for you</span>' : '';
         var top = o.palette.length
           ? '<div class="c-brandcard" style="background:' + esc(o.palette[0]) + ';color:' + esc(o.palette[3]) + '"><b data-name>' + esc(name) + '</b><i style="color:' + esc(o.palette[2]) + '">AESTHETICS</i><span>' + o.palette.map(function (c) { return '<u style="background:' + esc(c) + '"></u>'; }).join('') + '</span></div>'
-          : '<div class="c-opt-top">' + mark(o, 'is-big') + (o.pick ? '<span class="c-pick">Our pick for you</span>' : chosen ? '<span class="c-pick is-chosen">Your choice</span>' : '') + '</div>';
-        return '<article class="c-opt' + (o.pick ? ' is-pick' : '') + '" data-i="' + i + '" data-id="' + esc(o.id) + '" tabindex="0" role="group" aria-label="' + esc(o.label) + '">' + top +
+          : '<div class="d-media' + (rec && rec.photo ? ' has-photo' : '') + '">' + (rec && rec.photo ? photo(rec, ICON_ART[o.icon] || 'bed') : rec ? vmark(rec, 'is-xl') : LOGOS[o.logo] ? mark(o, 'is-big') : '<span class="d-media-art">' + art(ICON_ART[o.icon] || 'room') + '</span>') + (rec && rec.photo ? vmark(rec, 'is-corner') : '') + '<span class="d-check" aria-hidden="true">' + TICK + '</span></div>';
+        return '<article class="c-opt d-opt' + (o.pick ? ' is-pick' : '') + '" data-i="' + i + '" data-id="' + esc(o.id) + '" tabindex="0" role="radio" aria-checked="false" aria-label="' + esc(o.label) + '">' + top + badge +
           '<h2>' + esc(o.label) + '</h2><p class="c-opt-best">' + esc(o.bestIf) + '</p>' +
-          (o.palette.length && o.pick ? '<span class="c-pick">Our pick for you</span>' : '') +
-          (o.price ? '<div class="c-price"><strong>' + esc(o.price) + '</strong><small>Advertised price, checked ' + esc(fmt(o.priceCheckedOn, 'long')) + '. Confirm before you pay.</small></div>' : '') +
-          (o.points.length ? '<ul class="c-points">' + o.points.map(function (p) { return '<li>' + TICK + '<span>' + esc(p) + '</span></li>'; }).join('') + '</ul>' : '') +
-          (o.link ? '<a class="c-link" href="' + esc(o.link) + '" target="_blank" rel="noopener noreferrer">' + esc(o.linkLabel) + OUT + '</a>' : '') + '</article>';
+          (p ? priceBlock(p) : o.price ? '<div class="c-price"><strong>' + esc(o.price) + '</strong><small>Advertised price, checked ' + esc(fmt(o.priceCheckedOn, 'long')) + '. Confirm before you pay.</small></div>' : '') +
+          (o.points.length ? '<ul class="c-points">' + o.points.filter(function (pt) { return !(p && /advertised at/i.test(pt)); }).map(function (pt) { return '<li>' + TICK + '<span>' + esc(pt) + '</span></li>'; }).join('') + '' + '</ul>' : '') +
+          (rec ? '<a class="c-link" href="' + esc(rec.source) + '" target="_blank" rel="noopener noreferrer">See it on ' + esc(rec.vendor.split(' / ')[0]) + '’s site' + OUT + '</a>' : o.link ? '<a class="c-link" href="' + esc(o.link) + '" target="_blank" rel="noopener noreferrer">' + esc(o.linkLabel) + OUT + '</a>' : '') + '</article>';
       }).join('');
-      var lead = d.pickWhy ? '<p class="c-reason' + (reasoned ? ' is-new' : '') + '"><span>' + candle(true, 'is-mini') + '</span>' + esc(d.pickWhy) + '</p>' : '<p class="c-lead">' + esc(d.why) + '</p>';
-      var page = swap(body, '<div class="c-pad"><p class="c-eyebrow">' + (d.status === 'open' ? 'Decide by ' + esc(fmt(d.due)) : 'Your decision') + '</p><h1>' + esc(d.title) + '</h1>' + lead +
+      var lead = settled ? '<p class="c-reason"><span>' + candle(true, 'is-mini') + '</span>Your answers say this is already in place' + (uses ? ', with ' + esc(uses.label) : '') + '. Keep what works. Compare only if you are thinking of changing.</p>' : d.pickWhy ? '<p class="c-reason' + (reasoned ? ' is-new' : '') + '"><span>' + candle(true, 'is-mini') + '</span>' + esc(d.pickWhy) + '</p>' : '<p class="c-lead">' + esc(d.why) + '</p>';
+      var many = d.options.length > 1;
+      var page = swap(body, '<div class="c-pad d-head"><p class="c-eyebrow">' + (d.status === 'open' ? 'One decision · decide by ' + esc(fmt(d.due)) : settled ? 'Already in place' : 'Your decision') + '</p><h1>' + esc(d.title) + '</h1>' + lead +
         (named ? '<label class="c-field"><span>What will you call your practice?</span><input type="text" name="practice" maxlength="60" autocomplete="off" placeholder="Your practice name" value="' + esc(g.practiceName) + '"></label>' : '') + '</div>' +
-        '<div class="c-opts" tabindex="-1">' + cards + '</div><div class="c-dots" aria-hidden="true">' + d.options.map(function () { return '<i></i>'; }).join('') + '</div>' +
+        (many ? '<div class="d-pager"><span class="d-count">' + C.word(d.options.length) + ' options</span><div class="d-dots">' + d.options.map(function (o, i) { return '<button type="button" class="d-dot" data-go="' + i + '" aria-label="Option ' + (i + 1) + ' of ' + d.options.length + ': ' + esc(o.label) + '"></button>'; }).join('') + '</div><span class="d-hint" aria-hidden="true">Swipe to compare</span></div>' : '') +
+        '<div class="d-rail-wrap"><div class="c-opts d-rail" tabindex="-1" role="radiogroup" aria-label="' + esc(d.title) + '">' + cards + '</div>' +
+        (many ? '<button type="button" class="d-arrow is-prev" aria-label="Previous option">' + CHEV + '</button><button type="button" class="d-arrow is-next" aria-label="Next option">' + CHEV + '</button>' : '') + '</div>' +
         '<footer class="c-foot"><button type="button" class="c-btn" data-choose></button><div class="c-foot-links"><button type="button" class="c-text" data-other>' + esc(d.otherLabel) + '</button><button type="button" class="c-text" data-act="close">Decide later</button></div>' +
         '<form class="c-other" hidden><label class="c-field"><span>What will you use? (optional)</span><input type="text" name="other" maxlength="80" autocomplete="off"></label><button type="submit" class="c-btn is-quiet">Use this</button></form></footer>', back);
-      var rail = page.querySelector('.c-opts'), opts = Array.prototype.slice.call(rail.children), cta = page.querySelector('[data-choose]'), dots = page.querySelectorAll('.c-dots i'), active = -1;
+      var rail = page.querySelector('.d-rail'), opts = Array.prototype.slice.call(rail.children), cta = page.querySelector('[data-choose]'), dots = page.querySelectorAll('.d-dot'), hint = page.querySelector('.d-hint'), active = -1;
+      var prev = page.querySelector('.d-arrow.is-prev'), next = page.querySelector('.d-arrow.is-next');
       function setActive(i) {
         if (i === active) return; active = i;
-        opts.forEach(function (o, n) { o.classList.toggle('is-active', n === i); });
+        opts.forEach(function (o, n) { o.classList.toggle('is-active', n === i); o.setAttribute('aria-checked', String(n === i)); });
         dots.forEach(function (x, n) { x.classList.toggle('is-on', n === i); });
-        var o = d.options[i], chosen = d.chosen && d.chosen.option === o.id;
-        cta.innerHTML = chosen ? 'Keep ' + esc(o.label) : 'Choose ' + esc(o.label.replace(/^(A|An) /, function (m) { return m.toLowerCase(); }));
-        cta.dataset.id = o.id;
+        if (prev) { prev.disabled = i === 0; next.disabled = i === opts.length - 1; }
+        var o = d.options[i], chosen = !!d.chosen && d.chosen.option === o.id;
+        cta.textContent = uses && uses.id === o.id && !d.chosen ? 'Keep ' + o.label : chooseLabel(o, chosen); cta.dataset.id = o.id;
       }
       function nearest() { var mid = rail.scrollLeft + rail.clientWidth / 2, best = 0, gap = Infinity; opts.forEach(function (o, n) { var c = o.offsetLeft + o.offsetWidth / 2, dist = Math.abs(c - mid); if (dist < gap) { gap = dist; best = n; } }); return best; }
-      var ticking = false, wide = function () { return rail.scrollWidth <= rail.clientWidth + 4; };
-      rail.addEventListener('scroll', function () { if (ticking || wide()) return; ticking = true; requestAnimationFrame(function () { ticking = false; setActive(nearest()); }); }, { passive: true });
-      function go(i, smooth) { var o = opts[i]; setActive(i); if (!wide()) rail.scrollTo({ left: o.offsetLeft - (rail.clientWidth - o.offsetWidth) / 2, behavior: smooth && !reduce ? 'smooth' : 'auto' }); }
-      opts.forEach(function (o, n) { o.addEventListener('click', function (e) { if (e.target.closest('a')) return; go(n, true); }); o.addEventListener('focus', function () { go(n, true); }); });
-      rail.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' && active < opts.length - 1) { go(active + 1, true); opts[active].focus(); } if (e.key === 'ArrowLeft' && active > 0) { go(active - 1, true); opts[active].focus(); } if (e.key === 'Enter') cta.click(); });
-      requestAnimationFrame(function () { go(startAt, false); });
+      var ticking = false, wide = function () { return rail.scrollWidth <= rail.clientWidth + 4; }, peeking = false;
+      function learned() { if (ui.swiped) return; ui.swiped = true; saveUi(); if (hint) hint.classList.add('is-gone'); }
+      rail.addEventListener('scroll', function () { if (ticking || wide() || peeking) return; ticking = true; requestAnimationFrame(function () { ticking = false; var n = nearest(); if (n !== active) learned(); setActive(n); }); }, { passive: true });
+      function go(i, smooth) { i = Math.max(0, Math.min(opts.length - 1, i)); var o = opts[i]; setActive(i); if (!wide()) rail.scrollTo({ left: o.offsetLeft - (rail.clientWidth - o.offsetWidth) / 2, behavior: smooth && !reduce ? 'smooth' : 'auto' }); }
+      opts.forEach(function (o, n) { o.addEventListener('click', function (e) { if (e.target.closest('a')) return; if (n !== active) learned(); go(n, true); }); o.addEventListener('focus', function () { go(n, true); }); });
+      rail.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' && active < opts.length - 1) { go(active + 1, true); opts[active].focus(); } if (e.key === 'ArrowLeft' && active > 0) { go(active - 1, true); opts[active].focus(); } if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cta.click(); } });
+      dots.forEach(function (x) { x.addEventListener('click', function () { learned(); go(Number(x.dataset.go), true); }); });
+      if (prev) { prev.addEventListener('click', function () { learned(); go(active - 1, true); }); next.addEventListener('click', function () { learned(); go(active + 1, true); }); }
+      requestAnimationFrame(function () {
+        go(startAt, false);
+        if (hint && (ui.swiped || wide())) hint.classList.add('is-gone');
+        // First time only: nudge the cards sideways once so the next option shows it can be reached.
+        if (many && !ui.swiped && !wide() && !reduce) { peeking = true; var home = rail.scrollLeft, to = startAt < opts.length - 1 ? 54 : -54; after(700, function () { rail.scrollTo({ left: home + to, behavior: 'smooth' }); after(520, function () { rail.scrollTo({ left: home, behavior: 'smooth' }); after(420, function () { peeking = false; }); }); }); }
+      });
       var nameInput = page.querySelector('[name=practice]');
       if (nameInput) nameInput.addEventListener('input', function () {
         var v = nameInput.value.trim();
         page.querySelectorAll('[data-name]').forEach(function (x) { x.textContent = v || 'Your Practice'; });
         state.guide = G.setBlank(state.guide, GK, 'practice_name', nameInput.value); save(true);
       });
-      cta.addEventListener('click', function () { choose(cta.dataset.id); });
+      function guard(optionId) {
+        if (committed && !(d.chosen && d.chosen.option === optionId)) { toast('You already recorded an order for your ' + lower(need.title) + '. It stays in your history. To replace it, open it in Build.'); return false; }
+        return true;
+      }
+      cta.addEventListener('click', function () { if (guard(cta.dataset.id)) choose(cta.dataset.id); });
       page.querySelector('[data-other]').addEventListener('click', function () { var f = page.querySelector('.c-other'); f.hidden = !f.hidden; if (!f.hidden) f.querySelector('input').focus(); });
-      page.querySelector('.c-other').addEventListener('submit', function (e) { e.preventDefault(); choose('other', e.target.elements.other.value); });
+      page.querySelector('.c-other').addEventListener('submit', function (e) { e.preventDefault(); if (guard('other')) choose('other', e.target.elements.other.value); });
     }
     function choose(optionId, other) {
       var before = guide();
       state.guide = G.choose(state.guide, GK, id, optionId, today(), other); save(); buzz(14);
       var now = guide(), x = C.diff(before, now), dd = decisionOf(now, id), area = areaOf(now, dd.areaId);
-      var option = dd.options.find(function (o) { return o.id === optionId; });
+      var o = dd.options.find(function (q) { return q.id === optionId; }) || null, rec = o && o.product ? o.product.record : null;
+      var nb = dd.need ? needOf(before, dd.need) : null, nn = dd.need ? needOf(now, dd.need) : null, mb = before.money, mn = now.money;
+      session.decisions.push(dd.chosen.label);
+      // Every line below is read from her plan before and after the choice. Nothing is a stock phrase.
       var items = [];
-      if (x.added.length) items.push(['<b>' + C.word(x.added.length) + ' small ' + C.plural(x.added.length, 'step') + '</b> added to ' + esc(area.name), 'About ' + C.duration(x.minutes) + ' in all, each with its own date.']);
-      if (x.alreadyDone.length) items.push(['<b>' + C.word(x.alreadyDone.length) + ' already done</b> from your answers', x.alreadyDone.map(function (s) { return s.title; }).join(', ') + '.']);
-      if (x.first) items.push(['<b>First:</b> ' + esc(x.first.title), x.first.minutes + ' min · ' + dueText(x.first) + '.']);
-      if (x.unlocked.length) items.push(['<b>Unlocked:</b> ' + esc(x.unlocked.map(function (u) { return u.name; }).join(' and ')), 'A new stretch of your road is open.']);
-      if (!items.length) items.push(['<b>Nothing more to do</b> for this one', 'It is recorded on your Practice shelf.']);
-      if (x.readiness.after > x.readiness.before) items.push(['<b>' + x.readiness.after + '% ready</b> to open', 'Up from ' + x.readiness.before + '%.']);
+      if (nn && nn.state === 'owned') items.push(['Your ' + lower(nn.title) + ' is marked as already yours', 'Nothing to buy. It stays off your purchases and your budget.']);
+      else if (nn && nn.state !== 'waits') items.push(['Your purchasing plan now includes ' + (rec ? 'the ' + rec.vendor.split(' / ')[0] + ' ' + rec.product : lower(dd.chosen.label)), nb && nb.product && rec && nb.product.id !== rec.id ? 'It replaces the ' + nb.product.record.product + ' you had before.' : 'It sits in Build with everything else your room needs.']);
+      var dUp = Math.round((mn.known - mb.known) * 100) / 100, dMo = Math.round((mn.monthlyPlan - mb.monthlyPlan) * 100) / 100;
+      if (dUp || dMo) items.push(['Your budget ' + [dUp ? (dUp > 0 ? 'went up by ' : 'came down by ') + money2(Math.abs(dUp)) : '', dMo ? (dMo > 0 ? 'gained ' : 'lost ') + money2(Math.abs(dMo)) + ' a month' : ''].filter(Boolean).join(' and '), (nn && nn.cost.kind === 'listed' ? 'Counted at the regular listed price' + (nn.cost.promo !== null && nn.cost.promo !== undefined ? ', though it is on promotion at ' + money(nn.cost.promo) + ' today' : '') + '. ' : '') + (mn.capital !== null ? (mn.left < 0 ? money(-mn.left) + ' over what you can invest.' : money(mn.left) + ' left of what you can invest.') : '')]);
+      if (nn && nn.cost.kind === 'listed' && nn.group !== 'software') items.push(['The delivered price still needs confirming', 'Freight, taxes and assembly are not in the listed price. We wrote the questions to send the supplier.']);
+      else if (nn && nn.cost.kind === 'unknown') items.push(['The price is not known yet', 'We wrote the quote request for you. Your budget shows it as unknown until the answer comes back, never as zero.']);
+      else if (nn && nn.cost.kind === 'listed') items.push(['The exact plan still needs confirming', 'Prices differ by plan and by how you pay. We wrote the questions to ask before you sign up.']);
+      if (x.added.length) items.push([C.word(x.added.length) + ' ' + C.plural(x.added.length, 'step') + ' added to ' + area.name, x.added.slice(0, 4).map(function (s) { return s.title; }).join(' · ') + (x.added.length > 4 ? ' and ' + (x.added.length - 4) + ' more' : '') + '. About ' + C.duration(x.minutes) + ' in all.']);
+      if (x.removed.length) items.push([C.word(x.removed.length) + ' ' + C.plural(x.removed.length, 'step') + ' no longer needed', x.removed.slice(0, 4).map(function (s) { return s.title; }).join(' · ') + '.']);
+      if (x.alreadyDone.length) items.push([C.word(x.alreadyDone.length) + ' already done from your answers', x.alreadyDone.map(function (s) { return s.title; }).join(' · ') + '.']);
+      if (mn.overlaps.length > mb.overlaps.length) { var ov = mn.overlaps[0]; items.push(['Check for a double subscription', ov.keep.name + ' and ' + ov.drop.map(function (n) { return n.name; }).join(' and ') + ' both list booking. ' + money(ov.monthly) + ' a month is at stake.']); }
+      if (x.unlocked.length) items.push([x.unlocked.map(function (u) { return u.name; }).join(' and ') + ' opened up', 'A new stretch of your road is ready when you are.']);
+      if (!items.length) items.push(['Saved to your practice', 'Nothing else in your plan needed to change.']);
       var nextDecision = area.decisions.find(function (q) { return q.status === 'open'; });
       var lit = x.lit.find(function (q) { return q.id === area.id; });
-      var primary = lit ? ['See it light', 'lit'] : x.first ? ['Start the first step', 'first'] : nextDecision ? ['Next decision', 'decision'] : ['Back to my road', 'home'];
-      var page = swap(body, '<div class="c-pad c-chosen"><div class="c-chosen-mark">' + mark(option || null, 'is-big') + '<span class="c-seal">' + TICK + '</span></div><p class="c-eyebrow">Decided</p><h1>' + esc(dd.chosen.label) + ' it is.</h1><p class="c-lead">Here is what that set in motion.</p>' +
-        '<ul class="c-ripple">' + items.map(function (it, i) { return '<li style="--i:' + i + '"><span class="c-ripple-dot"></span><div><p>' + it[0] + '</p><small>' + esc(it[1]) + '</small></div></li>'; }).join('') + '</ul>' +
-        (option && option.weCanSetUp ? '<div class="c-setup"><div><strong>Rather not do it yourself?</strong><span>We can set this up for you.</span></div><button type="button" class="c-btn is-quiet" data-setup>Ask us</button></div>' : '') + '</div>' +
-        '<footer class="c-foot"><button type="button" class="c-btn" data-go="' + primary[1] + '">' + primary[0] + '</button><div class="c-foot-links"><button type="button" class="c-text" data-undo>Change my choice</button>' + (primary[1] === 'home' ? '' : '<button type="button" class="c-text" data-act="close">Back to my road</button>') + '</div></footer>', false);
+      var primary = lit ? ['Light my ' + area.name.toLowerCase() + ' candle', 'lit', ''] : x.first ? [stepCta(x.first), 'first', x.first.title] : nextDecision ? [decideCta(nextDecision), 'decision', nextDecision.title] : C.openSteps(area).length ? [stepCta(C.openSteps(area)[0]), 'steps', C.openSteps(area)[0].title] : ['Back to my road', 'home', ''];
+      var media = rec && rec.photo ? photo(rec, 'bed', 'is-confirm') : rec ? vmark(rec, 'is-xl') : o && LOGOS[o.logo] ? mark(o, 'is-big') : o && o.palette.length ? mark(o, 'is-big') : '<span class="d-media-art is-small">' + art(o ? ICON_ART[o.icon] || 'room' : 'room') + '</span>';
+      var page = swap(body, '<div class="c-pad c-chosen d-done"><div class="d-done-media">' + media + '<span class="c-seal">' + TICK + '</span></div><p class="c-eyebrow">' + esc(area.name) + ' · decision saved</p><h1>' + esc(chosenTitle(o, dd.chosen.label, nn)) + '</h1><p class="c-lead">Here is what changed in your plan.</p>' +
+        '<ul class="c-ripple">' + items.map(function (it, i) { return '<li style="--i:' + i + '"><span class="c-ripple-dot"></span><div><p><b>' + esc(it[0]) + '</b></p>' + (it[1] ? '<small>' + esc(it[1]) + '</small>' : '') + '</div></li>'; }).join('') + '</ul>' +
+        (x.readiness.after !== x.readiness.before ? '<div class="d-progress"><div class="d-progress-bar"><i style="width:' + x.readiness.before + '%" data-to="' + x.readiness.after + '"></i></div><p>Your plan is ' + x.readiness.after + '% prepared, ' + (x.readiness.after > x.readiness.before ? 'up' : 'down') + ' from ' + x.readiness.before + '%.</p></div>' : '') +
+        (o && o.weCanSetUp ? '<div class="c-setup"><div><strong>Rather not do it yourself?</strong><span>We can set this up for you.</span></div><button type="button" class="c-btn is-quiet" data-setup>Ask us</button></div>' : '') + '</div>' +
+        '<footer class="c-foot">' + (primary[2] ? '<p class="d-next">Next: ' + esc(primary[2]) + '</p>' : '') + '<button type="button" class="c-btn" data-go="' + primary[1] + '">' + esc(primary[0]) + '</button><div class="c-foot-links"><button type="button" class="c-text" data-undo>Change my choice</button>' + (primary[1] === 'home' ? '' : '<button type="button" class="c-text" data-act="close">Back to my road</button>') + '</div></footer>', false);
+      var bar = page.querySelector('.d-progress-bar i'); if (bar) after(500, function () { bar.style.width = bar.dataset.to + '%'; });
       page.addEventListener('click', function (e) {
         var go = e.target.closest('[data-go]');
-        if (e.target.closest('[data-undo]')) { state.guide = G.reopenDecision(state.guide, id); save(); start(true); return; }
+        if (e.target.closest('[data-undo]')) { start(true); return; }
         var setup = e.target.closest('[data-setup]');
-        if (setup) { setup.closest('.c-setup').innerHTML = '<div><strong>In the app, this sends us your request.</strong><span>Nothing is sent from this design preview.</span></div>'; return; }
+        if (setup) { setup.closest('.c-setup').innerHTML = '<div><strong>Not available yet.</strong><span>This will send us your request. Nothing was sent.</span></div>'; return; }
         if (!go) return;
         if (go.dataset.go === 'lit') return ceremony(layer, area.id);
         if (go.dataset.go === 'first') return stepFlow(area.id, x.first.id, layer);
+        if (go.dataset.go === 'steps') return stepFlow(area.id, C.openSteps(area)[0].id, layer);
         if (go.dataset.go === 'decision') return decisionFlow(nextDecision.id, layer);
         close();
       });
     }
   }
 
-  /* ---------- steps: one at a time ---------- */
+  /* ---------- steps: one at a time, each with the work already prepared ---------- */
+  function toInventory(n) {
+    if (!INV) return;
+    var id = 'buy-' + n.id; if (state.inventory.some(function (i) { return i.id === id; })) return;
+    state.inventory = INV.add(state.inventory, { name: (n.name || n.title).slice(0, 60), kind: n.group === 'devices' ? 'machine' : n.group === 'skincare' ? 'product' : 'furniture', qty: 1 }, id, today());
+  }
+  function productStrip(n) {
+    var rec = n.product ? n.product.record : null, c = n.cost;
+    var line = c.kind === 'paid' ? 'Paid ' + money2(c.value) : c.kind === 'quote' ? 'Quoted ' + money2(c.value) + ' delivered' : c.kind === 'listed' || c.kind === 'listed-paid' ? 'Listed at ' + money2(c.value) + (c.monthly ? ' plus ' + money2(c.monthly) + ' a month' : '') : c.monthly ? money2(c.monthly) + ' a month' : n.state === 'owned' ? 'Already yours' : 'Price not known yet';
+    return '<button type="button" class="s-product" data-act="need" data-v="' + esc(n.id) + '">' + (rec && rec.photo ? photo(rec, n.art, 'is-thumb') : rec ? vmark(rec) : '<span class="a-photo is-art is-thumb">' + art(n.art) + '</span>') + '<span class="c-row-main"><small>' + esc(n.title) + ' · ' + esc(STATUS[n.state] || '') + '</small><strong>' + esc(n.name || 'Not chosen yet') + '</strong><em>' + esc(line) + (n.buy && n.buy.eta && n.state !== 'received' ? ' · arrives ' + esc(fmt(n.buy.eta, 'short')) : '') + '</em></span>' + CHEV + '</button>';
+  }
+  function field(label, name, type, value, extra) {
+    if (type === 'money') return '<label class="s-field"><span>' + label + '</span><span class="s-money"><b>$</b><input type="text" inputmode="decimal" name="' + name + '" value="' + esc(value === null || value === undefined ? '' : value) + '" autocomplete="off" placeholder="0.00"></span></label>';
+    if (type === 'area') return '<label class="s-field"><span>' + label + '</span><textarea name="' + name + '" rows="3" maxlength="300">' + esc(value || '') + '</textarea></label>';
+    return '<label class="s-field"><span>' + label + '</span><input type="' + type + '" name="' + name + '" value="' + esc(value || '') + '" autocomplete="off" ' + (extra || '') + '></label>';
+  }
   function stepFlow(areaId, startId, into) {
     var g = guide(), a = areaOf(g, areaId); if (!a) return;
     var queue = C.openSteps(a).map(function (s) { return s.id; });
-    if (!queue.length) return into ? close() : null;
+    if (!queue.length) { if (into) close(); return; }
     var at = Math.max(0, queue.indexOf(startId));
-    var layer = into || openLayer('flow', a.name, flowShell(a.name, queue.length, at));
+    var layer = into || openLayer('flow', a.name, flowShell(a.name, 0, 0));
     layer.querySelector('.c-flow-tag').textContent = a.name; layer.classList.remove('is-ceremony');
     var body = layer.querySelector('.c-flow-body');
     show(false);
 
+    /* The bar and the step number count every step of this milestone, done or not, so they
+       always agree with her saved state however she arrived here. */
+    function paintSegs(currentId) {
+      var all = a.steps.filter(function (s) { return !s.canWait; });
+      layer.querySelector('.c-segs').innerHTML = all.map(function (s) { return '<i class="' + (s.done ? 'is-done' : s.id === currentId ? 'is-on' : '') + '"></i>'; }).join('');
+      return { pos: all.findIndex(function (s) { return s.id === currentId; }) + 1, total: all.length };
+    }
     function show(back) {
       g = guide(); a = areaOf(g, areaId);
       var s = a.steps.find(function (x) { return x.id === queue[at]; });
       if (!s) return close();
-      setSegs(layer, queue.length, at);
-      var coming = queue.slice(at + 1, at + 3).map(function (qid) { return a.steps.find(function (x) { return x.id === qid; }); }).filter(Boolean);
-      var then = coming.length ? '<div class="c-then"><p class="c-eyebrow">Then</p><ol>' + coming.map(function (x) { return '<li><span></span>' + esc(x.title) + '<small>' + x.minutes + ' min</small></li>'; }).join('') + '</ol>' + (queue.length - at - 1 > coming.length ? '<p class="c-muted">and ' + C.word(queue.length - at - 1 - coming.length).toLowerCase() + ' more after that</p>' : '') + '</div>' : '<div class="c-then"><p class="c-eyebrow">Then</p><p class="c-muted">That is the last step on this stretch.</p></div>';
-      var link = s.link ? '<a class="c-btn is-quiet" href="' + esc(s.link) + '" target="_blank" rel="noopener noreferrer">' + esc(s.linkLabel) + OUT + '</a>' : '';
-      var page = swap(body, '<div class="c-pad c-step"><p class="c-eyebrow">Step ' + (at + 1) + ' of ' + queue.length + ' · ' + s.minutes + ' min · ' + esc(dueText(s)) + '</p><h1>' + esc(s.title) + '</h1><p class="c-lead">' + esc(s.how) + '</p>' + link + then + '</div>' +
-        '<footer class="c-foot c-step-foot"><button type="button" class="c-done" data-done aria-label="Mark done: ' + esc(s.title) + '"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="c-done-track" cx="40" cy="40" r="35"/><circle class="c-done-ring" cx="40" cy="40" r="35" pathLength="100"/><path class="c-done-tick" d="M27 41.5l9 9L54 31.5" pathLength="100"/></svg></button><p class="c-done-label">Tap when it’s done</p>' +
-        '<div class="c-foot-links"><button type="button" class="c-text" data-skip>' + (at < queue.length - 1 ? 'Skip for now' : 'Not now') + '</button><button type="button" class="c-text" data-move>Give me another week</button></div></footer>', back);
-      page.querySelector('[data-done]').addEventListener('click', function (e) {
-        var btn = e.currentTarget; if (btn.disabled) return; btn.disabled = true; btn.classList.add('is-done'); buzz(18);
-        page.querySelector('.c-done-label').textContent = 'Done';
-        state.guide = G.setStep(state.guide, GK, s.id, true, today()); save();
-        after(720, function () {
+      if (s.done) return advance();
+      ui.resume[areaId] = s.id; saveUi();
+      var where = paintSegs(s.id), as = s.assist || {}, n = as.need ? needOf(g, as.need) : null, stage = as.stage || '';
+      var after2 = a.steps.filter(function (x) { return !x.done && !x.canWait && x.id !== s.id; });
+      var msg = as.message ? '<section class="s-box"><header><h2>Prepared for you</h2><span>To: ' + esc(lower(as.to)) + '</span></header><textarea class="s-msg" rows="7" aria-label="Your message">' + esc(as.message) + '</textarea><div class="s-msg-acts"><button type="button" class="c-btn is-quiet" data-copy>Copy message</button><a class="c-text" data-mail href="#">Open in email' + OUT + '</a></div><p class="s-fine">Change any word. It is your message.</p></section>' : '';
+      var asks = as.asks && as.asks.length ? '<section class="s-asks"><h2>' + (as.message ? 'Make sure the reply covers' : 'Before you call it done') + '</h2><ul>' + as.asks.map(function (x, i) { return '<li><label><input type="checkbox" data-ask="' + i + '"><span class="s-tick" aria-hidden="true">' + TICK + '</span><span>' + esc(x) + '</span></label></li>'; }).join('') + '</ul></section>' : '';
+      var view = '';
+      if (as.view === 'owned') view = '<section class="s-box"><header><h2>What do you already have?</h2></header><div class="s-own">' + g.shop.needs.filter(function (q) { return q.ownable && q.state !== 'waits'; }).map(function (q) { return '<button type="button" class="s-own-row" data-own="' + esc(q.id) + '" aria-pressed="' + (q.state === 'owned') + '"><span class="b-need-art">' + art(q.art) + '</span><span class="c-row-main"><strong>' + esc(q.title) + '</strong><small>' + (q.state === 'owned' ? 'Yours. Off your budget.' : inHand(q) || inPlan(q) ? esc(STATUS[q.state]) : 'Tap if you have one') + '</small></span><span class="s-switch" aria-hidden="true"></span></button>'; }).join('') + '</div></section>';
+      if (as.view === 'missing') { var open = plannable(g.shop).filter(function (q) { return q.group !== 'software' && !inHand(q) && q.state !== 'deferred'; }); view = '<section class="s-box"><header><h2>Still open for your room</h2><span>' + open.length + ' ' + C.plural(open.length, 'item') + '</span></header>' + (open.length ? open.map(function (q) { return '<button type="button" class="s-miss" data-act="need" data-v="' + esc(q.id) + '"><span class="b-need-art">' + art(q.art) + '</span><span class="c-row-main"><strong>' + esc(q.title) + '</strong><small>' + esc(needSub(q)) + '</small></span>' + (q.tier === 'essential' ? '<span class="c-tag is-rose">Essential</span>' : '') + CHEV + '</button>'; }).join('') : '<p class="c-muted">Everything for your room is ordered, received or already yours.</p>') + '</section>'; }
+      var rec = '';
+      if (stage === 'quote') rec = '<section class="s-box s-record"><header><h2>Record the reply</h2></header>' + (n && !n.product ? field('Supplier and model', 'name', 'text', n.buy ? n.buy.name : '', 'maxlength="80"') : '') + field('Total delivered price', 'quote', 'money', n && n.buy ? n.buy.quote : null) + field('Expected delivery date (if they gave one)', 'eta', 'date', n && n.buy ? n.buy.eta : '', 'min="' + g.asOf + '"') + '</section>';
+      if (stage === 'order') rec = '<section class="s-box s-record"><header><h2>Record your order</h2></header>' + (n && n.late ? '<p class="s-warn">Delivery is expected ' + esc(fmt(n.buy.eta, 'long')) + ', after your opening date. Ask for an earlier date before you pay.</p>' : '') + field('What you actually paid', 'paid', 'money', n && n.buy && n.buy.paid !== null ? n.buy.paid : n && n.cost.value !== null ? n.cost.value : null) + field('Expected delivery date', 'eta', 'date', n && n.buy ? n.buy.eta : '', 'min="' + g.asOf + '"') + field('Order number or note (stays on this device)', 'ref', 'text', n && n.buy ? n.buy.ref : '', 'maxlength="40"') + '</section>';
+      if (stage === 'receive') rec = '<section class="s-box s-record"><header><h2>Record the delivery</h2></header>' + field('The day it arrived', 'receivedOn', 'date', g.asOf, 'max="' + g.asOf + '"') + '<p class="s-fine">Once saved, it moves into your practice as equipment you own.</p></section>';
+      if (!stage && as.records && as.records.indexOf('rent') >= 0) rec = '<section class="s-box s-record"><header><h2>Record what they confirmed</h2></header>' + field('Monthly total for the space', 'rent', 'money', typeof state.sim.rent === 'number' ? state.sim.rent : null) + '<p class="s-fine">This becomes the rent in your monthly costs.</p></section>';
+      if ((stage === 'own' || !stage) && as.records && as.records.indexOf('note') >= 0) rec += '<section class="s-box s-record"><header><h2>Your notes</h2><span>Stay on this device</span></header>' + field('What you found out', 'note', 'area', s.note) + '</section>';
+      var finish = stage === 'quote' ? 'Save my quote' : stage === 'order' ? 'Record my order' : stage === 'receive' ? 'It arrived. Add it to my practice' : stage === 'own' ? 'It suits my services' : as.view === 'owned' ? 'That is everything I own' : as.view === 'missing' ? 'Everything essential is handled' : 'I’ve done this';
+      var page = swap(body, '<div class="c-pad s-step"><p class="c-eyebrow">Step ' + where.pos + ' of ' + where.total + ' · ' + s.minutes + ' min · ' + esc(dueText(s)) + '</p><h1>' + esc(s.title) + '</h1><p class="c-lead">' + esc(s.how) + '</p>' +
+        (n && n.state !== 'open' && n.state !== 'waits' ? productStrip(n) : '') + msg + asks + view + rec +
+        (s.link ? '<a class="c-btn is-quiet s-link" href="' + esc(s.link) + '" target="_blank" rel="noopener noreferrer">' + esc(s.linkLabel) + OUT + '</a>' : '') +
+        '<p class="s-then">' + (after2.length ? 'After this: ' + esc(after2[0].title) + (after2.length > 1 ? ', then ' + C.word(after2.length - 1).toLowerCase() + ' more' : '') + '.' : 'This is the last step before your ' + esc(a.name.toLowerCase()) + ' candle.') + '</p></div>' +
+        '<footer class="c-foot s-foot"><p class="s-hint" data-hint aria-live="polite"></p><button type="button" class="c-btn" data-finish>' + esc(finish) + '</button><div class="c-foot-links">' + (stage === 'quote' && as.message ? '<button type="button" class="c-text" data-wait>I sent it. Waiting for a reply</button>' : '') + '<button type="button" class="c-text" data-pause>Save and stop for now</button>' + (after2.length ? '<button type="button" class="c-text" data-skip>Do another step first</button>' : '') + '</div></footer>', back);
+
+      var btn = page.querySelector('[data-finish]'), hintEl = page.querySelector('[data-hint]'), ta = page.querySelector('.s-msg'), mail = page.querySelector('[data-mail]');
+      function val(name) { var x = page.querySelector('[name="' + name + '"]'); return x ? x.value.trim() : ''; }
+      function amt(name) { var v = val(name).replace(/[$,\s]/g, ''); return v !== '' && /^\d+(\.\d{1,2})?$/.test(v) ? Number(v) : null; }
+      function problem() {
+        if (stage === 'quote' && amt('quote') === null) return 'Add the total they quoted to finish this step.';
+        if (stage === 'order' && amt('paid') === null) return 'Add what you paid. Leave this step open until you have really ordered.';
+        if (stage === 'receive' && (!G.isDate(val('receivedOn')) || val('receivedOn') > g.asOf)) return 'Pick the day it arrived, today or earlier.';
+        if (as.view === 'missing') { var left = guide().shop.needs.filter(function (q) { return q.tier === 'essential' && q.group !== 'software' && ['open', 'researching', 'awaiting', 'quoted'].indexOf(q.state) >= 0; }); if (left.length) return 'Still to order or set aside: ' + left.map(function (q) { return lower(q.title); }).join(', ') + '.'; }
+        return '';
+      }
+      function check() { var p = problem(); btn.disabled = !!p; hintEl.textContent = p; }
+      function mailto() { if (mail && ta) mail.href = 'mailto:?subject=' + encodeURIComponent('A question from ' + (g.practiceName || 'a new aesthetic practice')) + '&body=' + encodeURIComponent(ta.value); }
+      check(); mailto();
+      page.addEventListener('input', function (e) { if (e.target === ta) mailto(); else check(); });
+      page.addEventListener('click', function (e) {
+        var t = e.target;
+        if (t.closest('[data-copy]')) {
+          var done = function () { toast('Message copied. Paste it into an email or a contact form.'); };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, function () { ta.select(); toast('Select all and copy.'); }); else { ta.select(); try { document.execCommand('copy'); done(); } catch (err) { toast('Select all and copy.'); } }
+          return;
+        }
+        var ownBtn = t.closest('[data-own]');
+        if (ownBtn) {
+          var q = needOf(guide(), ownBtn.dataset.own), on = q.state !== 'owned';
+          state.guide = G.setBuy(state.guide, GK, q.id, { status: on ? 'owned' : (q.fromAnswers || (state.answers.owned || []).indexOf(q.id) >= 0 ? 'researching' : 'open') }, today()); save(true); buzz(8);
+          var keep = body.scrollTop; show(true); body.scrollTop = keep; return;
+        }
+        if (t.closest('[data-wait]')) { state.guide = G.setBuy(state.guide, GK, as.need, { status: 'awaiting' }, today()); save(); session.records.push('Sent the request for your ' + lower(n ? n.title : 'item')); return pausePage(s); }
+        if (t.closest('[data-pause]')) { saveDraft(); return pausePage(s); }
+        if (t.closest('[data-skip]')) { saveDraft(); return advance(true); }
+        if (t.closest('[data-finish]') && !btn.disabled) complete();
+      });
+      function saveDraft() { if (page.querySelector('[name=note]')) { state.guide = G.noteStep(state.guide, GK, s.id, val('note')); save(true); } }
+      function complete() {
+        var said = '';
+        if (stage === 'quote') { var patch = { quote: amt('quote') }; if (G.isDate(val('eta'))) patch.eta = val('eta'); if (page.querySelector('[name=name]')) { patch.product = 'other'; patch.name = val('name'); } state.guide = G.setBuy(state.guide, GK, as.need, patch, today()); said = 'Quote saved. Your budget now counts ' + money2(patch.quote) + ' for your ' + lower(n.title) + ' instead of the listed price.'; session.records.push('Recorded a quote of ' + money2(patch.quote) + ' for your ' + lower(n.title)); }
+        else if (stage === 'order') { var po = { status: 'ordered', paid: amt('paid'), ref: val('ref') }; if (G.isDate(val('eta'))) po.eta = val('eta'); state.guide = G.setBuy(state.guide, GK, as.need, po, today()); said = 'Order recorded. ' + money2(po.paid) + ' moved from planned to spent.'; session.records.push('Ordered your ' + lower(n.title) + ' for ' + money2(po.paid)); }
+        else if (stage === 'receive') { state.guide = G.setBuy(state.guide, GK, as.need, { status: 'received', receivedOn: val('receivedOn') }, today()); toInventory(needOf(guide(), as.need)); said = 'Your ' + lower(n.title) + ' is in your practice now.'; session.records.push('Received your ' + lower(n.title)); }
+        else {
+          if (page.querySelector('[name=note]')) state.guide = G.noteStep(state.guide, GK, s.id, val('note'));
+          if (page.querySelector('[name=rent]') && amt('rent') !== null) { state.sim.rent = amt('rent'); said = 'Saved. ' + money2(amt('rent')) + ' is now the rent in your monthly costs.'; session.records.push('Recorded rent of ' + money2(amt('rent')) + ' a month'); }
+          state.guide = G.setStep(state.guide, GK, s.id, true, today());
+        }
+        session.steps.push(s.title);
+        save(); buzz(18);
+        btn.disabled = true; btn.classList.add('is-saved'); btn.innerHTML = TICK + '<span>Saved</span>';
+        after(620, function () {
           var fresh = areaOf(guide(), areaId);
           if (fresh.done) return ceremony(layer, areaId);
-          toast('Marked done', 'Undo', function () { state.guide = G.setStep(state.guide, GK, s.id, false, today()); save(); if (stack.indexOf(layer) >= 0) { at = queue.indexOf(s.id); show(true); } else refresh(); });
+          toast(said || 'Done. ' + (C.openSteps(fresh).length ? C.word(C.openSteps(fresh).length) + ' to go in ' + fresh.name + '.' : ''));
           advance();
         });
-      });
-      page.querySelector('[data-skip]').addEventListener('click', advance);
-      page.querySelector('[data-move]').addEventListener('click', function () {
-        var base = s.due < g.asOf ? g.asOf : s.due, due = G.addDays(base, 7);
-        state.guide = G.moveStep(state.guide, GK, s.id, due); save();
-        toast('Moved to ' + fmt(due)); advance();
-      });
+      }
     }
-    function advance() {
-      if (at < queue.length - 1) { at++; return show(false); }
-      var now = guide(), area = areaOf(now, areaId), d = area.decisions.find(function (q) { return q.status === 'open'; }), left = C.openSteps(area).length;
-      setSegs(layer, queue.length, queue.length);
-      var page = swap(body, '<div class="c-pad c-rest">' + candle(false) + '<p class="c-eyebrow">' + esc(area.name) + ' · ' + area.doneCount + ' of ' + area.total + ' done</p><h1>' + (left ? 'That’s enough for now.' : 'One more choice to make.') + '</h1><p class="c-lead">' + (left ? C.word(left) + ' ' + C.plural(left, 'step') + ' will wait here for you. Nothing is lost.' : 'Then this candle is ready to light.') + '</p></div><footer class="c-foot">' + (d ? '<button type="button" class="c-btn" data-next>Decide: ' + esc(d.title) + '</button>' : '<button type="button" class="c-btn" data-act="close">Back to my road</button>') + '</footer>', false);
-      var nextBtn = page.querySelector('[data-next]'); if (nextBtn) nextBtn.addEventListener('click', function () { decisionFlow(d.id, layer); });
+    function advance(skipped) {
+      g = guide(); a = areaOf(g, areaId);
+      var open = C.openSteps(a).map(function (s) { return s.id; });
+      var later = queue.slice(at + 1).filter(function (id) { return open.indexOf(id) >= 0; }), fresh = open.filter(function (id) { return queue.indexOf(id) < 0; });
+      var nextId = later[0] || fresh[0] || (skipped ? open.find(function (id) { return id !== queue[at]; }) : '');
+      if (nextId) { queue = open; at = queue.indexOf(nextId); return show(false); }
+      pausePage(null);
+    }
+    /* Stopping for now: what she did, what is saved, and exactly where she picks up. */
+    function pausePage(current) {
+      g = guide(); a = areaOf(g, areaId);
+      var open = C.openSteps(a), d = a.decisions.find(function (q) { return q.status === 'open'; }), resume = current && open.find(function (s) { return s.id === current.id; }) || open[0] || null;
+      if (resume) { ui.resume[areaId] = resume.id; saveUi(); }
+      paintSegs(resume ? resume.id : '');
+      var didList = session.decisions.map(function (x) { return 'Chose ' + lower(x); }).concat(session.records).concat(session.steps.filter(function (t) { return !session.records.length || true; }).map(function (t) { return 'Finished: ' + t; }));
+      var seen = Object.create(null); didList = didList.filter(function (x) { if (seen[x]) return false; seen[x] = true; return true; }).slice(-5);
+      var soon = g.events.filter(function (e) { return e.kind === 'step' && e.date >= g.asOf; })[0], late = g.money.late[0];
+      var watch = late ? 'Your ' + lower(late.title) + ' is expected ' + fmt(late.buy.eta, 'long') + ', after your opening date.' : open.some(function (s) { return s.overdue; }) ? 'One step here is past its date. It is fine to move it.' : soon ? 'Next date on your road: ' + soon.title + ', ' + fmt(soon.date) + '.' : '';
+      var page = swap(body, '<div class="c-pad c-rest s-pause"><div class="s-row" aria-hidden="true">' + C.road(g).stairs.map(function (st) { return candle(st.state === 'lit', 'is-mini' + (st.id === areaId ? ' is-here' : '')); }).join('') + '</div>' + '<p class="c-eyebrow">' + esc(a.name) + ' · ' + a.doneCount + ' of ' + a.total + ' done</p><h1>That’s enough for now.</h1><p class="c-lead">Everything is saved. Nothing is lost.</p>' +
+        (didList.length ? '<section class="s-sum"><h2>What you did</h2><ul>' + didList.map(function (x) { return '<li>' + TICK + '<span>' + esc(x) + '</span></li>'; }).join('') + '</ul></section>' : '') +
+        '<section class="s-sum is-next"><h2>Where you pick up</h2><p>' + (resume ? '<strong>' + esc(resume.title) + '</strong>' + (resume.assist && resume.assist.need && needOf(g, resume.assist.need) && needOf(g, resume.assist.need).state === 'awaiting' ? ' You are waiting on the supplier’s reply.' : ' ' + resume.minutes + ' min, ' + esc(dueText(resume)) + '.') + (open.length > 1 ? ' Then ' + C.word(open.length - 1).toLowerCase() + ' more in ' + esc(a.name) + '.' : '') : d ? '<strong>' + esc(d.title) + '</strong> One choice, and this candle is close.' : 'Nothing left on this stretch.') + '</p></section>' +
+        (watch ? '<p class="s-watch">' + esc(watch) + '</p>' : '') + '</div>' +
+        '<footer class="c-foot"><button type="button" class="c-btn" data-act="close">Back to my road</button>' + (resume ? '<button type="button" class="c-text" data-more>Keep going: ' + esc(lower(stepCta(resume, resume.assist && resume.assist.need ? needOf(g, resume.assist.need) : null))) + '</button>' : d ? '<button type="button" class="c-text" data-next>' + esc(decideCta(d)) + '</button>' : '') + '</footer>', false);
+      var more = page.querySelector('[data-more]'), nx = page.querySelector('[data-next]');
+      if (more) more.addEventListener('click', function () { queue = C.openSteps(areaOf(guide(), areaId)).map(function (s) { return s.id; }); at = Math.max(0, queue.indexOf(resume.id)); show(true); });
+      if (nx) nx.addEventListener('click', function () { decisionFlow(d.id, layer); });
     }
   }
 
-  /* ---------- the moment a candle lights ---------- */
+  /* ---------- the moment a candle lights: only when a whole milestone is really complete ---------- */
   function ceremony(layer, areaId) {
+    state.guide = G.markLit(state.guide, GK, areaId, today()); save(true);
     var g = guide(), a = areaOf(g, areaId), r = C.road(g);
     var unlocked = g.areas.filter(function (x) { return x.after.indexOf(a.id) >= 0 && !x.locked && !x.done; });
     var nextArea = unlocked.find(function (x) { return x.id !== 'opening'; }) || (g.nextAreaId ? areaOf(g, g.nextAreaId) : null);
+    delete ui.resume[areaId]; saveUi();
     layer.classList.add('is-ceremony'); setSegs(layer, 0, 0); layer.querySelector('.c-flow-tag').textContent = '';
-    var body = layer.querySelector('.c-flow-body');
-    var all = r.lit === r.total;
-    swap(body, '<div class="c-moment"><div class="c-moment-candle">' + candle(true, 'is-hero') + '<i></i><i></i><i></i><i></i><i></i></div><p class="c-eyebrow">A moment worth keeping</p><h1>' + esc(a.name) + ' is lit.</h1><p class="c-lead">' + (all ? 'Every candle on your road is lit.' : C.word(r.lit) + ' of ' + C.word(r.total).toLowerCase() + ' on your road to opening.') + '</p>' +
+    var body = layer.querySelector('.c-flow-body'), all = r.lit === r.total;
+    var made = a.decisions.filter(function (d) { return d.chosen; }).map(function (d) { return d.chosen.label; });
+    var got = g.shop.needs.filter(function (n) { return inHand(n) && a.steps.some(function (s) { return s.assist && s.assist.need === n.id; }); }).map(function (n) { return n.title + ' ' + lower(STATUS[n.state]); });
+    var inPlace = made.concat(got).slice(0, 4);
+    swap(body, '<div class="c-moment"><div class="c-moment-candle">' + candle(true, 'is-hero') + '<i></i><i></i><i></i><i></i><i></i></div><p class="c-eyebrow">' + esc(a.name) + ' is complete</p><h1>Another candle lit.</h1><p class="c-lead">' + (all ? 'Every candle on your road is lit. Your plan is prepared.' : C.word(r.lit) + ' of ' + C.word(r.total).toLowerCase() + ' on your road to opening.') + '</p>' +
       '<div class="c-moment-row" aria-hidden="true">' + r.stairs.map(function (s) { return candle(s.state === 'lit', 'is-mini' + (s.id === a.id ? ' is-new' : '')); }).join('') + '</div>' +
-      unlocked.map(function (u) { return '<p class="c-unlocked"><span>Unlocked</span>' + esc(u.name) + ' · aim for ' + esc(fmt(u.target, 'long')) + '</p>'; }).join('') + '</div>' +
+      (inPlace.length ? '<p class="c-moment-list">' + inPlace.map(esc).join(' · ') + '</p>' : '') +
+      unlocked.map(function (u) { return '<p class="c-unlocked"><span>Now open</span>' + esc(u.name) + ' · aim for ' + esc(fmt(u.target, 'long')) + '</p>'; }).join('') +
+      (all ? '<p class="c-moment-fine">Lighting your candles means your plan is prepared. Only your board, insurer and adviser can confirm what you still need before you open.</p>' : '') + '</div>' +
       '<footer class="c-foot">' + (nextArea && !nextArea.done ? '<button type="button" class="c-btn is-gold" data-next>Continue to ' + esc(nextArea.name) + '</button>' : '') + '<button type="button" class="c-text" data-act="close">Back to my road</button></footer>', false);
     buzz([20, 60, 30]);
     var btn = body.querySelector('[data-next]');
@@ -599,113 +800,148 @@
     }
     function summary(back) {
       g = guide(); setSegs(layer, items.length, items.length);
-      // What the menu changed: her plan with everything she is considering, against the plan she has now.
+      // What the menu changed: her plan with everything she was considering, against the plan she has now.
       var everything = copy(state.guide); everything.menu = everything.menu || {};
       g.menu.items.forEach(function (m) { everything.menu[m.id] = Object.assign({}, everything.menu[m.id], { place: 'now' }); });
       var full = G.build({ answers: state.answers, progress: everything, knowledge: GK, asOf: today() }), x = C.diff(full, g);
+      var list = plannable(g.shop), ess = list.filter(function (n) { return n.tier === 'essential'; }), mine = list.filter(function (n) { return n.state === 'owned'; }), waits = g.shop.needs.filter(function (n) { return n.state === 'waits' && n.tier !== 'later'; });
+      var nowNames = g.menu.now.map(function (m) { return m.name.toLowerCase(); }), laterNames = g.menu.later.map(function (m) { return m.name.toLowerCase(); });
       var lines = [];
-      if (g.menu.later.length && (x.removed.length || x.paperworkRemoved.length)) lines.push(['<b>Off your list for now:</b> ' + [x.removed.length ? x.removed.length + ' ' + C.plural(x.removed.length, 'step') : '', x.paperworkRemoved.length ? x.paperworkRemoved.length + ' paperwork ' + C.plural(x.paperworkRemoved.length, 'item') : ''].filter(Boolean).join(' and '), 'They come back the day you add ' + g.menu.later.map(function (m) { return m.name.toLowerCase(); }).join(' or ') + '.']);
-      else if (g.menu.later.length) lines.push(['<b>Later, not now:</b> ' + esc(g.menu.later.map(function (m) { return m.name; }).join(', ')), 'Nothing extra is on your list for it yet.']);
-      lines.push(['<b>Your road is set</b> for ' + esc(g.menu.now.map(function (m) { return m.name.toLowerCase(); }).join(' and ') || 'what you choose next'), 'Steps, paperwork and picks now follow this menu.']);
-      if (g.next && g.next.title) lines.push(['<b>Next:</b> ' + esc(g.next.title), 'Waiting for you on your road.']);
-      var page = swap(body, '<div class="c-pad c-chosen"><div class="c-chosen-mark">' + candle(true, 'is-hero') + '</div><p class="c-eyebrow">Your launch menu</p><h1>' + (g.menu.now.length ? 'Opening with ' + esc(g.menu.now.map(function (m) { return m.name.toLowerCase(); }).join(' and ')) + '.' : 'Nothing to open with yet.') + '</h1>' +
+      if (list.length) lines.push(['Your opening list has ' + list.length + ' things for ' + (nowNames.join(' and ') || 'your services'), 'Essentials: ' + ess.map(function (n) { return lower(n.title); }).join(', ') + '.' + (mine.length ? ' You already have ' + mine.map(function (n) { return lower(n.title); }).join(' and ') + '.' : '')]);
+      if (laterNames.length) lines.push(['Off your list and your budget for now: ' + (waits.map(function (n) { return lower(n.title); }).join(', ') || laterNames.join(', ')), (x.removed.length ? x.removed.length + ' ' + C.plural(x.removed.length, 'step') + ' and ' : '') + (x.paperworkRemoved.length ? x.paperworkRemoved.length + ' ' + C.plural(x.paperworkRemoved.length, 'requirement') + ' ' : '') + 'come back the day you add ' + laterNames.join(' or ') + '.']);
+      var cs = g.complySummary; if (cs && cs.total) lines.push([cs.total + ' ' + C.plural(cs.total, 'requirement') + ' to confirm for these services', 'They are listed in Practice with your board’s own link. Your board decides what your license covers.']);
+      if (g.next && g.next.title) lines.push(['Next: ' + g.next.title, g.next.kind === 'decision' ? 'We narrowed the options and checked the prices.' : 'It is waiting on your road.']);
+      session.decisions.push('your launch menu: ' + (nowNames.join(' and ') || 'nothing yet'));
+      var n = g.next, primary = n && n.kind !== 'menu' ? nextCta(n) : '';
+      var page = swap(body, '<div class="c-pad c-chosen"><div class="c-chosen-mark">' + candle(true, 'is-hero') + '</div><p class="c-eyebrow">Launch menu · saved</p><h1>' + (g.menu.now.length ? 'Opening with ' + esc(nowNames.join(' and ')) + '.' : 'Nothing to open with yet.') + '</h1><p class="c-lead">Here is what that decided.</p>' +
         '<div class="c-menu-chips">' + g.menu.items.map(function (m, i) { return '<button type="button" class="c-menu-chip' + (m.place === 'later' ? ' is-later' : '') + '" data-edit="' + i + '"><span>' + icon(m.icon) + '</span>' + esc(m.name) + '<small>' + (m.place === 'later' ? 'Later' : 'Opening') + '</small></button>'; }).join('') + '</div>' +
-        '<ul class="c-ripple">' + lines.map(function (it, i) { return '<li style="--i:' + i + '"><span class="c-ripple-dot"></span><div><p>' + it[0] + '</p><small>' + esc(it[1]) + '</small></div></li>'; }).join('') + '</ul></div><footer class="c-foot"><button type="button" class="c-btn" data-act="close">See my road</button></footer>', back);
-      page.addEventListener('click', function (e) { var edit = e.target.closest('[data-edit]'); if (edit) { at = Number(edit.dataset.edit); service(true); } });
+        '<ul class="c-ripple">' + lines.map(function (it, i) { return '<li style="--i:' + i + '"><span class="c-ripple-dot"></span><div><p><b>' + esc(it[0]) + '</b></p><small>' + esc(it[1]) + '</small></div></li>'; }).join('') + '</ul></div><footer class="c-foot">' + (primary ? '<button type="button" class="c-btn" data-go>' + esc(primary) + '</button><button type="button" class="c-text" data-act="close">Back to my road</button>' : '<button type="button" class="c-btn" data-act="close">See my road</button>') + '</footer>', back);
+      page.addEventListener('click', function (e) {
+        var edit = e.target.closest('[data-edit]'); if (edit) { at = Number(edit.dataset.edit); service(true); return; }
+        if (e.target.closest('[data-go]')) { if (n.kind === 'decision') decisionFlow(n.id, layer); else stepFlow(n.areaId, n.id, layer); }
+      });
     }
   }
 
   /* ---------- Build: her opening list, curated from her services ---------- */
-  var VENDOR_LOGO = { 'Aesthetic Record': 'ar', GlossGenius: 'gg', Square: 'square', 'Google Workspace': 'google', 'Microsoft 365': 'microsoft' };
-  var VENDOR_IMG = { Mangomint: '/images/brands/mangomint.png', Vagaro: '/images/brands/vagaro.png' };
-  function vendorMark(r, need) {
-    var k = VENDOR_LOGO[r.vendor];
-    if (k) return '<span class="b-logo">' + LOGOS[k] + '</span>';
-    if (VENDOR_IMG[r.vendor]) return '<span class="b-logo"><img src="' + VENDOR_IMG[r.vendor] + '" alt="" width="40" height="40" decoding="async"></span>';
-    return '<span class="b-logo is-art">' + art(need ? need.art : 'room') + '</span>';
-  }
-  function priceLine(p, short) {
+  var ART_FOR_GROUP = { room: 'bed', skincare: 'bottles', devices: 'pen', software: 'calendar' };
+  function priceLine(p) {
     var pr = p.price;
-    if (pr.kind === 'quote') return '<span class="b-price is-quote">Price by quote</span>';
+    if (pr.kind === 'quote') return '<span class="b-price is-quote">By quote</span>';
     if (pr.kind === 'monthly') return '<span class="b-price">' + money2(pr.monthly) + '<small>/mo</small></span>';
     if (pr.kind === 'lease') return '<span class="b-price">' + money2(pr.monthly) + '<small>/mo lease</small></span>';
-    if (pr.kind === 'setup') return '<span class="b-price">' + money2(pr.monthly) + '<small>/mo</small>' + (short ? '' : '<small> + ' + money(pr.upfront) + ' setup</small>') + '</span>';
-    return '<span class="b-price">' + (pr.promo !== null && pr.promo !== undefined && !short ? '<s>' + money(pr.upfront) + '</s> ' : '') + money(pr.promo !== null && pr.promo !== undefined && !short ? pr.promo : pr.upfront) + '</span>';
+    if (pr.kind === 'setup') return '<span class="b-price">' + money2(pr.monthly) + '<small>/mo + ' + money(pr.upfront) + '</small></span>';
+    return '<span class="b-price">' + (pr.promo !== null && pr.promo !== undefined ? '<s>' + money(pr.upfront) + '</s> ' + money(pr.promo) : money(pr.upfront)) + '</span>';
   }
-  function money2(n) { return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
   function needSub(q) {
-    var mine = q.mine[0];
+    var b = q.buy || {}, nm = q.name ? ' · ' + q.name : '';
     if (q.state === 'owned') return 'Already yours';
-    if (q.state === 'bought') return 'Bought · ' + mine.record.vendor + ' ' + mine.record.product;
-    if (q.state === 'planned') return 'Planned · ' + q.mine.map(function (p) { return p.record.vendor + ' ' + p.record.product; }).join(', ');
+    if (q.state === 'received') return 'Received ' + fmt(b.receivedOn, 'short') + nm;
+    if (q.state === 'ordered') return 'Ordered' + (b.eta ? ' · arrives ' + fmt(b.eta, 'short') : '') + nm;
+    if (q.state === 'quoted') return 'Quoted ' + money2(b.quote) + nm;
+    if (q.state === 'awaiting') return 'Waiting on a quote' + nm;
+    if (q.state === 'researching') return q.name ? 'In your plan · ' + q.name : 'In your plan · not chosen yet';
+    if (q.state === 'deferred') return 'Set aside for later';
+    if (q.state === 'dropped') return 'Not needed';
     if (q.state === 'waits') return 'Waits until you add ' + q.waitsFor.map(function (s) { return { skin: 'facials', micro: 'microneedling' }[s] || s; }).join(' or ');
     var priced = q.products.filter(function (p) { return p.price.kind !== 'quote'; });
-    if (!q.products.length) return 'We haven’t checked prices for this yet';
+    if (!q.products.length) return 'We have not checked prices for this yet';
     if (!priced.length) return q.products.length + ' ' + C.plural(q.products.length, 'option') + ' · price by quote';
     var from = Math.min.apply(null, priced.map(function (p) { return p.price.kind === 'cash' ? p.price.upfront : p.price.monthly || 0; }));
     var monthly = priced.every(function (p) { return p.price.kind === 'monthly' || p.price.kind === 'setup'; });
     return q.products.length + ' checked ' + C.plural(q.products.length, 'option') + (from === 0 ? ' · a free plan is listed' : ' · from ' + money2(from) + (monthly ? '/mo' : ''));
   }
+  function needThumb(q) {
+    var rec = q.product ? q.product.record : null;
+    return '<span class="b-need-art">' + (rec && rec.photo ? photo(rec, q.art, 'is-fill') : rec ? vmark(rec, 'is-fill') : art(q.art)) + (inHand(q) ? '<span class="b-need-tick">' + TICK + '</span>' : '') + '</span>';
+  }
   function needRow(q, i) {
-    var done = covered(q);
-    return '<button type="button" class="b-need is-' + q.state + '" data-act="need" data-v="' + esc(q.id) + '" style="--i:' + (i || 0) + '"><span class="b-need-art">' + art(q.art) + (done ? '<span class="b-need-tick">' + TICK + '</span>' : '') + '</span><span class="c-row-main"><strong>' + esc(q.title) + '</strong><small>' + esc(needSub(q)) + '</small></span>' + (q.tier === 'essential' && !done ? '<span class="c-tag is-rose">Essential</span>' : '') + CHEV + '</button>';
+    return '<button type="button" class="b-need is-' + q.state + '" data-act="need" data-v="' + esc(q.id) + '" style="--i:' + (i || 0) + '">' + needThumb(q) + '<span class="c-row-main"><strong>' + esc(q.title) + '</strong><small>' + esc(needSub(q)) + '</small></span>' + (q.tier === 'essential' && q.state === 'open' ? '<span class="c-tag is-rose">Essential</span>' : q.late ? '<span class="c-tag is-warn">Late</span>' : '') + CHEV + '</button>';
   }
   function buildView() {
-    var x = shopState(), list = x.list, b = x.b, room = plannable(list), have = room.filter(covered).length;
-    var later = list.needs.filter(function (q) { return q.tier === 'later' && q.state !== 'waits'; });
-    var waits = list.needs.filter(function (q) { return q.state === 'waits'; });
-    var yours = list.needs.filter(function (q) { return q.state === 'owned' || q.state === 'bought'; });
-    var meter = '<div class="b-meter" aria-hidden="true">' + room.map(function (q) { return '<i class="' + (covered(q) ? 'is-on' : '') + '"></i>'; }).join('') + '</div>';
-    var groups = list.groups.map(function (gr) {
-      var rows = gr.needs.filter(function (q) { return q.tier !== 'later' && q.state !== 'waits'; });
-      if (!rows.length) return '';
-      return '<section class="b-group" id="b-' + gr.id + '"><header class="b-group-head"><h2>' + esc(gr.name) + '</h2><span>' + rows.filter(covered).length + ' of ' + rows.length + '</span></header><div class="b-list">' + rows.map(needRow).join('') + '</div></section>';
+    var g = guide(), shop = g.shop, b = g.money, room = plannable(shop), hand = room.filter(inHand).length, planned = room.filter(inPlan).length;
+    var later = shop.needs.filter(function (q) { return q.tier === 'later' && q.state !== 'waits'; });
+    var waits = shop.needs.filter(function (q) { return q.state === 'waits'; });
+    var aside = shop.needs.filter(function (q) { return q.state === 'dropped' || (q.state === 'deferred' && q.tier !== 'later'); });
+    var meter = '<div class="b-meter" aria-hidden="true">' + room.map(function (q) { return '<i class="' + (inHand(q) ? 'is-on' : inPlan(q) ? 'is-plan' : '') + '"></i>'; }).join('') + '</div>';
+    var live = function (q) { return q.tier !== 'later' && q.state !== 'waits' && q.state !== 'dropped' && q.state !== 'deferred'; };
+    var groups = shop.groups.map(function (gr) {
+      var rows = gr.needs.filter(live); if (!rows.length) return '';
+      return '<section class="b-group" id="b-' + gr.id + '"><header class="b-group-head"><h2>' + esc(gr.name) + '</h2><span>' + rows.filter(inHand).length + ' of ' + rows.length + ' in hand</span></header><div class="b-list">' + rows.map(needRow).join('') + '</div></section>';
     }).join('');
-    var chips = list.groups.map(function (gr) { var rows = gr.needs.filter(function (q) { return q.tier !== 'later' && q.state !== 'waits'; }); return rows.length ? '<button type="button" class="b-chip" data-act="jump" data-v="b-' + gr.id + '">' + art(ART_FOR_GROUP[gr.id]) + esc(gr.name) + '</button>' : ''; }).join('');
-    return '<div class="b-build"><header class="c-head"><p class="c-eyebrow">Build your practice</p><h1>Everything your room needs. Nothing it doesn’t.</h1><p class="c-lead">Made for ' + esc(serviceWords(list)) + '. Prices are each company’s regular price, checked ' + esc(fmt(CAT.checkedOn, 'long')) + '.</p></header>' +
-      '<section class="b-summary"><div><strong data-n="' + have + '">' + have + ' of ' + room.length + '</strong><span>covered for opening</span></div><div><strong>' + money(b.committed) + '</strong><span>' + (b.unpriced.length ? 'planned, plus ' + b.unpriced.length + ' by quote' : 'planned or spent') + '</span></div>' + meter + '</section>' +
+    var chips = shop.groups.map(function (gr) { return gr.needs.some(live) ? '<button type="button" class="b-chip" data-act="jump" data-v="b-' + gr.id + '">' + art(ART_FOR_GROUP[gr.id]) + esc(gr.name) + '</button>' : ''; }).join('');
+    return '<div class="b-build"><header class="c-head"><p class="c-eyebrow">Build your practice</p><h1>Everything your room needs. Nothing it doesn’t.</h1><p class="c-lead">Made for ' + esc(serviceWords(shop)) + '. Prices are each company’s regular listed price, checked ' + esc(fmt(shop.checkedOn, 'long')) + '.</p></header>' +
+      '<section class="b-summary"><div><strong>' + hand + ' of ' + room.length + '</strong><span>in hand' + (planned ? ', ' + planned + ' more in your plan' : '') + '</span></div><div><strong>' + money(b.known) + '</strong><span>' + (b.unpriced.length ? 'known so far, ' + b.unpriced.length + ' by quote' : 'spent, quoted or planned') + '</span></div>' + meter + '<p class="b-legend"><span><i class="is-on"></i>In hand</span><span><i class="is-plan"></i>In your plan</span><span><i></i>To choose</span></p></section>' +
       '<nav class="b-chips" aria-label="Categories">' + chips + '</nav>' + groups +
       (later.length ? '<section class="b-group"><header class="b-group-head"><h2>When you’re ready to grow</h2><span>Not needed to open</span></header><details class="b-later"><summary>' + later.length + ' add-ons we checked for later' + CHEV + '</summary><div class="b-list">' + later.map(needRow).join('') + '</div></details></section>' : '') +
       (waits.length ? '<section class="b-group"><header class="b-group-head"><h2>Waiting on your menu</h2><span>Off your budget</span></header><div class="b-list">' + waits.map(needRow).join('') + '</div></section>' : '') +
-      (yours.length ? '<section class="b-group"><header class="b-group-head"><h2>In your practice</h2><span>' + yours.length + ' ' + C.plural(yours.length, 'item') + '</span></header><div class="b-list">' + yours.map(needRow).join('') + '</div></section>' : '') + '</div>';
+      (aside.length ? '<section class="b-group"><header class="b-group-head"><h2>Set aside</h2><span>Off your budget</span></header><div class="b-list">' + aside.map(needRow).join('') + '</div></section>' : '') + '</div>';
   }
-  var ART_FOR_GROUP = { room: 'bed', skincare: 'bottles', devices: 'pen', software: 'calendar' };
 
-  /* One need, as a sheet: why it is on her list and the checked options for it. */
+  /* One need, as a sheet: where its purchase stands, what to do next, and the checked options. */
+  var TRACK = [['researching', 'In plan'], ['quoted', 'Quoted'], ['ordered', 'Ordered'], ['received', 'Received']];
   function needSheet(id) {
-    var layer = openLayer('sheet', 'Item', '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body"></div>');
+    var layer = openLayer('sheet', 'Item', '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body"></div>'), form = '';
+    function buy(patch, said) { state.guide = G.setBuy(state.guide, GK, id, patch, today()); if (patch.status === 'received') toInventory(needOf(guide(), id)); save(); buzz(12); form = ''; refreshBelow(); if (said) toast(said); }
     layer._render = function () {
-      var x = shopState(), q = x.list.needs.find(function (n) { return n.id === id; }); if (!q) return;
-      var ownable = !!(S.NEEDS.find(function (n) { return n.id === id; }) || {}).owned;
+      var g = guide(), q = needOf(g, id); if (!q) return;
+      var b = q.buy || {}, committed = q.state === 'ordered' || q.state === 'received', step = Math.max(0, TRACK.findIndex(function (t) { return t[0] === (q.state === 'awaiting' ? 'researching' : q.state); }));
       var head = '<header class="b-sheet-head"><span class="b-sheet-art">' + art(q.art) + '</span><div><p class="c-eyebrow">' + esc(q.tierLabel) + (q.state === 'waits' ? ' · waits on your menu' : '') + '</p><h2>' + esc(q.title) + '</h2><p class="c-muted">' + esc(q.why) + '</p></div></header>';
-      var hint = q.choice && q.products.some(function (p) { return p.match; }) ? '<p class="b-hint">' + candle(true, 'is-mini') + '<span>You chose ' + esc(q.choice.toLowerCase()) + ' in your journey, so those come first.</span></p>' : '';
-      var owned = q.state === 'owned';
-      var ownBtn = ownable ? '<button type="button" class="c-btn is-quiet b-own" data-own="' + (owned ? 'no' : 'yes') + '">' + (owned ? 'I don’t have this after all' : 'I already have one') + '</button>' : '';
+      var status = '';
+      if (inPlan(q) || committed) {
+        var acts = q.state === 'received' ? '<p class="b-owned">' + TICK + '<span><strong>In your practice since ' + esc(fmt(b.receivedOn, 'long')) + '.</strong>' + (b.paid !== null ? ' You paid ' + money2(b.paid) + '.' : '') + '</span></p>'
+          : form === 'quote' ? '<form class="b-form" data-form="quote">' + field('Total delivered price', 'quote', 'money', b.quote) + field('Expected delivery date (optional)', 'eta', 'date', b.eta, 'min="' + g.asOf + '"') + '<div class="b-form-acts"><button type="submit" class="c-btn">Save my quote</button><button type="button" class="c-text" data-cancel>Cancel</button></div></form>'
+          : form === 'order' ? '<form class="b-form" data-form="order">' + field('What you actually paid', 'paid', 'money', b.paid !== null && b.paid !== undefined ? b.paid : q.cost.value) + field('Expected delivery date (optional)', 'eta', 'date', b.eta, 'min="' + g.asOf + '"') + '<div class="b-form-acts"><button type="submit" class="c-btn">Record my order</button><button type="button" class="c-text" data-cancel>Cancel</button></div></form>'
+          : form === 'receive' ? '<form class="b-form" data-form="receive">' + field('The day it arrived', 'receivedOn', 'date', g.asOf, 'max="' + g.asOf + '"') + '<div class="b-form-acts"><button type="submit" class="c-btn">It arrived. Add it to my practice</button><button type="button" class="c-text" data-cancel>Cancel</button></div></form>'
+          : '<div class="b-acts">' + (q.state === 'ordered' ? '<button type="button" class="c-btn" data-form-open="receive">Record my delivery</button><button type="button" class="c-text" data-back="quoted">I have not ordered it after all</button>' : (q.state === 'quoted' ? '<button type="button" class="c-btn" data-form-open="order">Record my order</button><button type="button" class="c-text" data-form-open="quote">Change the quote</button>' : '<button type="button" class="c-btn" data-form-open="quote">Record my delivered quote</button><button type="button" class="c-text" data-form-open="order">I already ordered it</button>' + (q.state === 'researching' ? '<button type="button" class="c-text" data-status="awaiting">I asked. Waiting on a reply</button>' : ''))) + '</div>';
+        status = '<section class="b-status">' + productStrip(q).replace('data-act="need"', 'data-product-open="' + esc(q.product ? q.product.id : '') + '"') +
+          '<ol class="b-track" aria-label="Where this purchase stands">' + TRACK.map(function (t, i) { return '<li class="' + (i < step ? 'is-done' : i === step ? 'is-on' : '') + '"><i></i><span>' + t[1] + '</span></li>'; }).join('') + '</ol>' +
+          (q.late ? '<p class="s-warn">Expected ' + esc(fmt(b.eta, 'long')) + ', after your opening date.</p>' : '') + acts + '</section>';
+      }
+      var hint = q.choice && q.state === 'open' && q.products.some(function (p) { return p.match; }) ? '<p class="b-hint">' + candle(true, 'is-mini') + '<span>You chose ' + esc(lower(q.choice)) + ' in your journey, so those come first.</span></p>' : '';
       var cards = q.products.map(function (p, i) {
         var r = p.record;
-        return '<button type="button" class="b-opt' + (p.status ? ' is-' + p.status : '') + (p.match ? ' is-match' : '') + '" data-product="' + esc(p.id) + '" style="--i:' + i + '">' + vendorMark(r, q) + '<span class="c-row-main"><small>' + esc(r.vendor) + '</small><strong>' + esc(r.product) + '</strong><em>' + esc(r.capability || r.fit || '') + '</em></span><span class="b-opt-side">' + priceLine(p, false) + (p.status ? '<span class="c-tag ' + (p.status === 'bought' ? 'is-ok' : 'is-rose') + '">' + (p.status === 'bought' ? 'Bought' : 'Planned') + '</span>' : '') + '</span></button>';
+        return '<button type="button" class="b-opt' + (p.chosen ? ' is-chosen' : '') + (p.match ? ' is-match' : '') + '" data-product="' + esc(p.id) + '" style="--i:' + i + '">' + (r.photo ? photo(r, q.art, 'is-thumb') : vmark(r)) + '<span class="c-row-main"><small>' + esc(r.vendor) + '</small><strong>' + esc(r.product) + '</strong><em>' + esc(r.capability || r.fit || '') + '</em></span><span class="b-opt-side">' + priceLine(p) + (p.chosen ? '<span class="c-tag is-rose">In your plan</span>' : '') + '</span></button>';
       }).join('');
-      var empty = !q.products.length ? '<div class="c-note"><p><strong>We haven’t checked prices for this yet.</strong> It still counts as unknown in your budget, never as zero.</p></div>' : '';
+      var owned = q.state === 'owned';
+      var more = owned ? '<button type="button" class="c-btn is-quiet b-own" data-status="' + (q.fromAnswers ? 'researching' : 'open') + '">I do not have this after all</button>'
+        : q.state === 'waits' ? ''
+          : '<div class="b-more">' + (q.ownable && !committed ? '<button type="button" class="c-text" data-status="owned">I already have one</button>' : '') + (!committed ? '<button type="button" class="c-text" data-other-open>I found another one</button>' : '') + (q.state !== 'deferred' && !committed ? '<button type="button" class="c-text" data-status="deferred">Set aside for later</button>' : '') + (q.state !== 'dropped' && q.tier !== 'essential' && !committed ? '<button type="button" class="c-text" data-status="dropped">I do not need this</button>' : '') + ((q.state === 'deferred' || q.state === 'dropped' || inPlan(q)) && !committed ? '<button type="button" class="c-text" data-status="open">' + (inPlan(q) ? 'Remove from my plan' : 'Put it back on my list') + '</button>' : '') + '</div>' +
+          '<form class="b-form" data-form="other"' + (form === 'other' ? '' : ' hidden') + '>' + field('Supplier and model', 'name', 'text', b.product === 'other' ? b.name : '', 'maxlength="80" required') + '<div class="b-form-acts"><button type="submit" class="c-btn is-quiet">Add it to my plan</button></div></form>';
       layer.querySelector('.c-panel').setAttribute('aria-label', q.title);
-      layer.querySelector('.c-sheet-body').innerHTML = head + hint + (owned ? '<div class="b-owned">' + TICK + '<span><strong>Already yours.</strong> It stays off your purchases and your budget.</span></div>' : '') +
-        (q.products.length && !owned ? '<p class="b-opts-label">' + q.products.length + ' checked ' + C.plural(q.products.length, 'option') + ', regular price first</p><div class="b-opts">' + cards + '</div>' : '') + (owned ? '' : empty) + ownBtn;
+      layer.querySelector('.c-sheet-body').innerHTML = head + (owned ? '<div class="b-owned">' + TICK + '<span><strong>Already yours.</strong> It stays off your purchases and your budget.</span></div>' : '') + status + hint +
+        (q.products.length && !owned && !committed ? '<p class="b-opts-label">' + (inPlan(q) ? 'Compare with the other checked options' : q.products.length + ' checked ' + C.plural(q.products.length, 'option') + ', lowest regular price first') + '</p><div class="b-opts">' + cards + '</div>' : '') +
+        (!q.products.length && q.state === 'open' ? '<div class="c-note"><p><strong>We have not checked prices for this yet.</strong> Add the one you find and record its price. Until then it counts as unknown, never as zero.</p></div>' : '') + more;
     };
     layer._render();
     layer.addEventListener('click', function (e) {
-      var p = e.target.closest('[data-product]'); if (p) return productSheet(p.dataset.product);
-      var own = e.target.closest('[data-own]'); if (!own) return;
-      var key = (S.NEEDS.find(function (n) { return n.id === id; }) || {}).owned, list = (state.answers.owned || []).filter(function (k) { return k !== key; });
-      if (own.dataset.own === 'yes') list.push(key);
-      state.answers.owned = list; save(); buzz(10); layer._render();
+      var t = e.target, q = needOf(guide(), id);
+      var p = t.closest('[data-product]') || t.closest('[data-product-open]'); if (p) { var pid = p.dataset.product || p.dataset.productOpen; if (pid) productSheet(pid, id); return; }
+      var fo = t.closest('[data-form-open]'); if (fo) { form = fo.dataset.formOpen; layer._render(); var first = layer.querySelector('.b-form input'); if (first) first.focus(); return; }
+      if (t.closest('[data-cancel]')) { form = ''; layer._render(); return; }
+      if (t.closest('[data-other-open]')) { form = form === 'other' ? '' : 'other'; layer._render(); var inp = layer.querySelector('[data-form=other] input'); if (inp && form) inp.focus(); return; }
+      var back = t.closest('[data-back]'); if (back) { buy({ status: q.buy.quote !== null ? 'quoted' : 'researching', paid: null, orderedOn: '', ref: '' }, 'Order removed. Nothing counts as spent for it.'); return; }
+      var st = t.closest('[data-status]'); if (!st) return;
+      var to = st.dataset.status;
+      buy({ status: to }, to === 'owned' ? 'Marked as yours. It is off your budget.' : to === 'deferred' ? 'Set aside. It is off your opening budget.' : to === 'dropped' ? 'Removed from your opening list.' : to === 'awaiting' ? 'Noted. We will keep it marked as waiting.' : '');
+    });
+    layer.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target, kind = f.dataset.form, get = function (n) { var x = f.elements[n]; return x ? x.value.trim() : ''; }, amt = function (n) { var v = get(n).replace(/[$,\s]/g, ''); return v !== '' && /^\d+(\.\d{1,2})?$/.test(v) ? Number(v) : null; }, q = needOf(guide(), id);
+      if (kind === 'quote') { if (amt('quote') === null) return toast('Add the total they quoted.'); var pq = { quote: amt('quote') }; if (G.isDate(get('eta'))) pq.eta = get('eta'); buy(pq, 'Quote saved. Your budget counts ' + money2(pq.quote) + ' for your ' + lower(q.title) + '.'); }
+      if (kind === 'order') { if (amt('paid') === null) return toast('Add what you paid.'); var po = { status: 'ordered', paid: amt('paid') }; if (G.isDate(get('eta'))) po.eta = get('eta'); buy(po, 'Order recorded. ' + money2(po.paid) + ' is now spent.'); }
+      if (kind === 'receive') { var day = get('receivedOn'); if (!G.isDate(day) || day > today()) return toast('Pick the day it arrived, today or earlier.'); buy({ status: 'received', receivedOn: day }, 'Your ' + lower(q.title) + ' is in your practice now.'); }
+      if (kind === 'other') { if (!get('name')) return; buy({ status: 'researching', product: 'other', name: get('name') }, 'Added. Record its price when you have it.'); }
     });
   }
 
-  /* One product, the way a listing page shows a place: what it is, what it costs, what to check. */
-  function productSheet(recordId) {
+  /* One product, the way a listing shows a place: what it is, what it costs, what to check. */
+  function productSheet(recordId, needId) {
     var layer = openLayer('sheet', 'Product', '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body b-product"></div><footer class="b-bar"></footer>', 'is-tall');
+    function find(g) { var hit = null; g.shop.needs.some(function (n) { if (needId && n.id !== needId) return false; var p = n.products.find(function (x) { return x.id === recordId; }); if (p) hit = { need: n, product: p }; return !!p; }); return hit; }
     layer._render = function () {
-      var x = shopState(), hit = S.find(x.list, recordId); if (!hit) return;
-      var q = hit.need, p = hit.product, r = p.record, pr = p.price, supplies = x.list.supplies(r.id), it = state.plan.items[r.id] || null;
+      var g = guide(), hit = find(g); if (!hit) return;
+      var q = hit.need, p = hit.product, r = p.record, pr = p.price, supplies = (g.shop.supplies[r.id] || []).map(function (x) { return g.shop.index[x]; }).filter(Boolean), committed = q.state === 'ordered' || q.state === 'received';
       var facts = [];
       if (pr.kind === 'cash') { facts.push(['Regular price', money(pr.upfront)]); if (pr.promo !== null && pr.promo !== undefined) facts.push(['On promotion', money(pr.promo)]); }
       if (pr.kind === 'monthly') facts.push(['Each month', money2(pr.monthly)]);
@@ -713,105 +949,92 @@
       if (pr.kind === 'lease') { facts.push(['Due upfront', money(pr.upfront)]); facts.push(['Each month', money2(pr.monthly)]); }
       if (pr.kind === 'quote') facts.push(['Price', 'By quote']);
       facts.push(['Checked', fmt(r.checkedOn, 'short')]);
-      var capList = S.caps(r);
-      var sections = [
-        ['Why it’s on your list', q.why],
-        r.fit ? ['Good fit for', r.fit] : null,
-        r.capability ? ['What it does', r.capability] : null,
-        capList.length ? ['Also handles', capList.join(', ').replace(/^./, function (c) { return c.toUpperCase(); }) + '. From the company’s own page.'] : null,
-        ['How the price is listed', pr.note || r.basis || ''],
-        r.otherCosts || r.verifyFirst ? ['Before you buy', [r.verifyFirst, r.otherCosts ? 'Also budget for: ' + r.otherCosts : ''].filter(Boolean).join('. ')] : null
-      ].filter(Boolean);
-      var supplyHtml = supplies.length ? '<section class="b-sec"><h3>Supplies it uses</h3>' + supplies.map(function (s) { return '<p class="b-supply"><span>' + esc(s.product) + '</span><b>' + (s.upfront !== null ? money2(s.upfront) : 'Quote') + '</b></p>'; }).join('') + '<p class="c-muted">Recurring. These come back every month you treat, so they belong in your monthly costs.</p></section>' : '';
+      var capList = G.caps(r);
+      var sections = [['Why it is on your list', q.why], r.fit ? ['Good fit for', r.fit] : null, r.capability ? ['What it does', r.capability] : null,
+        capList.length ? ['Also handles', cap(capList.join(', ')) + '. From the company’s own page.'] : null, ['How the price is listed', pr.note || r.basis || ''],
+        r.otherCosts || r.verifyFirst ? ['Before you buy', [r.verifyFirst, r.otherCosts ? 'Also budget for: ' + lower(r.otherCosts) : ''].filter(Boolean).join('. ')] : null].filter(Boolean);
+      var supplyHtml = supplies.length ? '<section class="b-sec"><h3>Supplies it uses</h3>' + supplies.map(function (s) { return '<p class="b-supply"><span>' + esc(s.product) + '</span><b>' + (s.upfront !== null ? money2(s.upfront) : 'Quote') + '</b></p>'; }).join('') + '<p class="c-muted">These come back every month you treat, so they belong in your monthly costs.</p></section>' : '';
       layer.querySelector('.c-panel').setAttribute('aria-label', r.vendor + ' ' + r.product);
-      layer.querySelector('.b-product').innerHTML = '<div class="b-hero">' + vendorMark(r, q) + '<span class="b-hero-art">' + art(q.art) + '</span></div>' +
+      layer.querySelector('.b-product').innerHTML = '<div class="b-hero' + (r.photo ? ' has-photo' : '') + '">' + photo(r, q.art, 'is-hero') + vmark(r, 'is-corner') + '</div>' +
         '<p class="c-eyebrow">' + esc(r.vendor) + ' · ' + esc(q.title) + '</p><h2 class="b-title">' + esc(r.product) + '</h2>' +
         '<dl class="b-facts">' + facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' +
         (pr.promo ? '<p class="b-promo">We budget at the regular price. Promotions end, and a lower price is a bonus, not a plan.</p>' : '') +
         sections.map(function (s) { return '<section class="b-sec"><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p></section>'; }).join('') + supplyHtml +
-        '<a class="c-link b-source" href="' + esc(r.source) + '" target="_blank" rel="noopener noreferrer">See it on ' + esc(r.vendor) + '’s site' + OUT + '</a>';
-      var foot = layer.querySelector('.b-bar');
-      var priceHtml = '<div class="b-bar-price">' + priceLine(p, false) + '<small>' + (pr.kind === 'quote' ? 'Counted as unknown' : pr.promo ? 'Regular ' + money(pr.upfront) : 'Regular price') + '</small></div>';
-      if (!it) foot.innerHTML = priceHtml + '<button type="button" class="c-btn" data-plan>Add to my plan</button>';
-      else if (it.status === 'planned') foot.innerHTML = priceHtml + '<div class="b-bar-acts"><button type="button" class="c-text" data-remove>Remove</button><button type="button" class="c-btn" data-buy>I bought it</button></div>';
-      else foot.innerHTML = '<div class="b-bar-price"><span class="b-price">' + (typeof it.paid === 'number' ? money2(it.paid) : 'Bought') + '</span><small>' + (typeof it.paid === 'number' ? 'What you paid' : 'At the listed price') + '</small></div><div class="b-bar-acts"><button type="button" class="c-text" data-unbuy>Undo</button><span class="b-bought">' + TICK + 'In your practice</span></div>';
+        '<a class="c-link b-source" href="' + esc(r.source) + '" target="_blank" rel="noopener noreferrer">See it on ' + esc(r.vendor.split(' / ')[0]) + '’s site' + OUT + '</a>' +
+        (r.photo ? '<p class="s-fine">Photo from ' + esc(r.vendor.split(' / ')[0]) + '’s own page.</p>' : '');
+      var foot = layer.querySelector('.b-bar'), priceHtml = '<div class="b-bar-price">' + priceLine(p) + '<small>' + (pr.kind === 'quote' ? 'Counted as unknown' : pr.promo ? 'Regular ' + money(pr.upfront) : 'Regular listed price') + '</small></div>';
+      if (p.chosen) foot.innerHTML = '<div class="b-bar-price"><span class="b-price">' + esc(STATUS[q.state]) + '</span><small>' + esc(needSub(q).split(' · ')[0]) + '</small></div><div class="b-bar-acts">' + (committed ? '' : '<button type="button" class="c-text" data-remove>Remove</button>') + '<span class="b-bought">' + TICK + 'In your plan</span></div>';
+      else if (committed || q.state === 'waits') foot.innerHTML = priceHtml + '<span class="b-bar-note">' + (committed ? 'You already ordered a ' + esc(lower(q.title)) : 'Waits on your menu') + '</span>';
+      else foot.innerHTML = priceHtml + '<button type="button" class="c-btn" data-plan>' + (q.product ? 'Swap this into my plan' : 'Add to my plan') + '</button>';
     };
     layer._render();
     layer.addEventListener('click', function (e) {
-      var x = shopState(), hit = S.find(x.list, recordId); if (!hit) return;
-      var before = x.b;
+      var g = guide(), hit = find(g); if (!hit) return;
+      var q = hit.need, r = hit.product.record, before = g.money;
       if (e.target.closest('[data-plan]')) {
-        var swapped = hit.need.mine.filter(function (p) { return p.status === 'planned' && hit.need.group !== 'software'; });
-        swapped.forEach(function (p) { delete state.plan.items[p.id]; });
-        state.plan.items[recordId] = { status: 'planned' }; save(true); buzz(12);
-        var after = shopState().b;
-        layer._render(); pulse(layer.querySelector('.b-bar'));
-        var delta = after.committed - before.committed, moDelta = after.monthlyPlan - before.monthlyPlan;
-        toast(swapped.length ? 'Swapped in for ' + swapped[0].record.product : hit.product.price.kind === 'quote' ? 'Added. Ask for a quote to complete your budget.' : 'Added. ' + (delta ? (delta > 0 ? '+' : '') + money(delta) + ' to your plan' : '') + (moDelta ? (delta ? ', ' : '') + '+' + money2(moDelta) + ' a month' : ''), 'Undo', function () { delete state.plan.items[recordId]; swapped.forEach(function (p) { state.plan.items[p.id] = { status: 'planned' }; }); save(true); if (layer.isConnected) layer._render(); refresh(); });
-        refreshBelow(); return;
+        var was = q.product ? q.product.record.product : '', undo = copy(state.guide);
+        // A matching decision in her journey is settled by this, so she is never asked twice.
+        var d = q.decision ? decisionOf(g, q.decision) : null, opt = d ? d.options.find(function (o) { return o.product && o.product.id === r.id; }) : null;
+        if (d && d.status === 'open') state.guide = G.choose(state.guide, GK, d.id, opt ? opt.id : 'other', today(), opt ? '' : r.vendor + ' ' + r.product);
+        state.guide = G.setBuy(state.guide, GK, q.id, { product: r.id }, today()); save(true); buzz(12);
+        var after2 = guide().money, dUp = Math.round((after2.known - before.known) * 100) / 100, dMo = Math.round((after2.monthlyPlan - before.monthlyPlan) * 100) / 100;
+        layer._render(); pulse(layer.querySelector('.b-bar')); refreshBelow();
+        toast(hit.product.price.kind === 'quote' ? 'Added. We wrote the quote request for you. It counts as unknown until then.' : (was ? 'Swapped in for the ' + was + '. ' : 'Added. ') + (dUp ? (dUp > 0 ? '+' : '−') + money2(Math.abs(dUp)) + ' in your plan' : '') + (dMo ? (dUp ? ', ' : '') + (dMo > 0 ? '+' : '−') + money2(Math.abs(dMo)) + ' a month' : ''), 'Undo', function () { state.guide = undo; save(true); if (layer.isConnected) layer._render(); refreshBelow(); });
+        return;
       }
-      if (e.target.closest('[data-remove]')) { delete state.plan.items[recordId]; save(true); layer._render(); refreshBelow(); toast('Removed from your plan'); return; }
-      if (e.target.closest('[data-unbuy]')) { state.plan.items[recordId] = { status: 'planned' }; save(true); layer._render(); refreshBelow(); return; }
-      if (e.target.closest('[data-buy]')) {
-        var foot = layer.querySelector('.b-bar');
-        foot.innerHTML = '<form class="b-paid"><label class="c-field"><span>What did you pay? Leave blank to use the listed price.</span><span class="c-amount is-big"><b>$</b><input type="text" inputmode="decimal" name="paid" autocomplete="off" placeholder="' + (hit.product.price.upfront ? String(hit.product.price.upfront) : '') + '"></span></label><button type="submit" class="c-btn">Save</button></form>';
-        var input = foot.querySelector('input'); input.focus();
-        foot.querySelector('form').addEventListener('submit', function (ev) {
-          ev.preventDefault();
-          var v = input.value.replace(/[^0-9.]/g, '');
-          state.plan.items[recordId] = { status: 'bought', paid: v ? Number(v) : null, on: today() }; save(); buzz([14, 40, 20]);
-          layer._render(); glow(layer.querySelector('.b-hero')); refreshBelow();
-          toast('Recorded. It’s in your practice now.');
-        });
-      }
+      if (e.target.closest('[data-remove]')) { state.guide = G.setBuy(state.guide, GK, q.id, { status: 'open' }, today()); save(true); layer._render(); refreshBelow(); toast('Removed from your plan.'); }
     });
   }
   function refreshBelow() { stack.forEach(function (w) { if (w._render) w._render(); }); refresh(); }
   function pulse(node) { if (!node || reduce) return; node.classList.remove('is-pulse'); void node.offsetWidth; node.classList.add('is-pulse'); }
-  function glow(node) { if (!node || reduce) return; node.classList.remove('is-glow'); void node.offsetWidth; node.classList.add('is-glow'); }
 
   /* ---------- Money: what she has, what is spoken for, what is still unknown ---------- */
+  function moneyRow(n) {
+    var c = n.cost, rec = n.product ? n.product.record : null;
+    var amount = c.kind === 'unknown' ? '<span class="m-amt is-unknown">Unknown</span>' : '<span class="m-amt">' + (c.value ? money2(c.value) : '') + (c.monthly ? '<small>' + money2(c.monthly) + '/mo</small>' : '') + '</span>';
+    return '<button type="button" class="m-line" data-act="need" data-v="' + esc(n.id) + '">' + (rec && rec.photo ? photo(rec, n.art, 'is-thumb') : rec ? vmark(rec) : '<span class="a-photo is-art is-thumb">' + art(n.art) + '</span>') + '<span class="c-row-main"><strong>' + esc(n.name || n.title) + '</strong><small>' + esc(n.title) + ' · ' + esc(c.kind === 'paid' ? 'paid' : c.kind === 'listed-paid' ? 'ordered, counted at the listed price' : c.kind === 'quote' ? 'quoted, delivered' : c.kind === 'listed' ? 'listed price' : 'needs a quote') + '</small></span>' + amount + '</button>';
+  }
   function moneyView() {
-    var x = shopState(), b = x.b, s = state.sim || {};
-    var lines = b.lines.map(function (l) { return '<button type="button" class="m-line" data-act="product" data-v="' + esc(l.product.id) + '">' + vendorMark(l.product.record, l.need) + '<span class="c-row-main"><strong>' + esc(l.product.record.vendor + ' ' + l.product.record.product) + '</strong><small>' + esc(l.need.title) + ' · ' + (l.product.status === 'bought' ? 'bought' : 'planned') + '</small></span><span class="m-amt">' + (l.upfront ? money(l.upfront) : '') + (l.monthly ? '<small>' + money2(l.monthly) + '/mo</small>' : '') + '</span></button>'; })
-      .concat(b.unpriced.map(function (u) { return '<button type="button" class="m-line is-quote" data-act="product" data-v="' + esc(u.product.id) + '">' + vendorMark(u.product.record, u.need) + '<span class="c-row-main"><strong>' + esc(u.product.record.vendor + ' ' + u.product.record.product) + '</strong><small>' + esc(u.need.title) + ' · needs a quote</small></span><span class="m-amt is-unknown">Unknown</span></button>'; }));
-    var notes = [];
-    b.overlaps.forEach(function (o) { notes.push({ tone: 'warn', title: 'You may be paying twice for booking', text: o.keep.record.vendor + ' lists booking and payments on its own page. So does ' + o.drop.map(function (p) { return p.record.vendor; }).join(' and ') + '. If one covers what you need, that is ' + money(o.monthly) + ' a month, ' + money(o.monthly * 12) + ' a year.', act: 'product', v: o.drop[0].id }); });
-    if (b.promo > 0) notes.push({ tone: 'save', title: 'Promotions could save you ' + money(b.promo), text: 'Your plan uses regular prices. If the promotions are still on when you buy, you keep the difference.', act: 'tab', v: 'build' });
-    var bill = function (key, label) { return '<label class="c-bill"><span>' + label + '</span><span class="c-amount"><b>$</b><input type="text" inputmode="decimal" name="bill-' + key + '" value="' + (b.bills[key] === null ? '' : b.bills[key]) + '" placeholder="Not yet" aria-label="' + label + ' each month, in dollars" autocomplete="off"></span></label>'; };
-    var slider = function (key, label, max, step) { var v = s[key]; return '<div class="c-slide"><div class="c-slide-top"><label for="m-' + key + '">' + label + '</label><span class="c-amount is-big"><b>$</b><input type="text" inputmode="decimal" name="sim-' + key + '" value="' + (v === null || v === undefined ? '' : v) + '" placeholder="0" aria-label="' + label + ', in dollars" autocomplete="off"></span></div><input id="m-' + key + '" type="range" min="0" max="' + max + '" step="' + step + '" value="' + (v ? Math.min(max, v) : 0) + '" data-for="sim-' + key + '" style="--f:' + (v ? Math.min(100, v / max * 100) : 0) + '%"></div>'; };
+    var g = guide(), b = g.money, s = state.sim || {};
+    var by = function (kinds) { return b.lines.filter(function (n) { return kinds.indexOf(n.cost.kind) >= 0; }); };
+    var block = function (title, note, rows) { return rows.length ? '<p class="m-group"><strong>' + title + '</strong><span>' + note + '</span></p>' + rows.map(moneyRow).join('') : ''; };
+    var plan = block('Spent', 'Money that has left your account', by(['paid', 'listed-paid']).concat(b.history)) + block('Quoted', 'Confirmed by the supplier, not yet paid', by(['quote'])) + block('Planned', 'At the regular listed price', by(['listed'])) + block('Unknown', 'Not counted until you have a price', b.unpriced);
+    var notes = insights(g).filter(function (x) { return x.act !== 'tab' || x.v === 'money'; }).filter(function (x) { return x.tone !== 'info' || /quote/.test(x.title); });
+    var bill = function (key, label) { var v = s[key]; return '<label class="c-bill"><span>' + label + '</span><span class="c-amount"><b>$</b><input type="text" inputmode="decimal" name="bill-' + key + '" value="' + (typeof v === 'number' ? v : '') + '" placeholder="Not yet" aria-label="' + label + ' each month, in dollars" autocomplete="off"></span></label>'; };
+    var slider = function (key, label, max, step) { var v = typeof s[key] === 'number' ? s[key] : null; return '<div class="c-slide"><div class="c-slide-top"><label for="m-' + key + '">' + label + '</label><span class="c-amount is-big"><b>$</b><input type="text" inputmode="decimal" name="sim-' + key + '" value="' + (v === null ? '' : v) + '" placeholder="0" aria-label="' + label + ', in dollars" autocomplete="off"></span></div><input id="m-' + key + '" type="range" min="0" max="' + max + '" step="' + step + '" value="' + (v ? Math.min(max, v) : 0) + '" data-for="sim-' + key + '" style="--f:' + (v ? Math.min(100, v / max * 100) : 0) + '%"></div>'; };
     return '<div class="m-money"><header class="c-head"><p class="c-eyebrow">Money</p><h1>Your startup money, honestly counted.</h1></header>' +
       '<section class="m-hero"><label class="m-capital"><span>What you can invest</span><span class="c-amount"><b>$</b><input type="text" inputmode="decimal" name="capital" value="' + (b.capital === null ? '' : b.capital) + '" placeholder="Add amount" autocomplete="off" aria-label="What you can invest, in dollars"></span></label>' +
       '<p class="m-big"><span data-out="big" data-n="0"></span><small data-out="bigLabel"></small></p><div class="m-bar" data-out="bar" aria-hidden="true"></div><div class="m-legend" data-out="legend"></div><div class="m-gaps" data-out="gaps"></div></section>' +
       (notes.length ? '<section class="t-block"><h2>Worth a look</h2><div class="t-list">' + notes.map(insightRow).join('') + '</div></section>' : '') +
-      '<section class="c-card m-plan"><header class="c-card-head"><h2>In your plan</h2><button type="button" class="c-text" data-act="tab" data-v="build">Add from your list</button></header>' + (lines.length ? lines.join('') : '<p class="c-muted m-empty">Nothing yet. Add items from your opening list and they appear here with their regular price.</p>') + '</section>' +
+      '<section class="c-card m-plan"><header class="c-card-head"><h2>Your purchases</h2><button type="button" class="c-text" data-act="tab" data-v="build">Open my list</button></header>' + (plan || '<p class="c-muted m-empty">Nothing yet. Choose items from your opening list and they appear here: planned first, then quoted, then spent.</p>') + '</section>' +
       '<section class="c-card m-month"><header class="c-card-head"><h2>Each month</h2></header><p class="m-big is-small"><span data-out="monthly" data-n="0"></span><small data-out="monthlyLabel"></small></p>' +
-      (b.subscriptions.length ? b.subscriptions.map(function (sub) { return '<p class="m-sub">' + vendorMark(sub.product.record, sub.need) + '<span>' + esc(sub.product.record.vendor) + '<small>From your plan</small></span><b>' + money2(sub.monthly) + '</b></p>'; }).join('') : '') +
+      b.subscriptions.map(function (sub) { return '<p class="m-sub">' + vmark(sub.need.product.record) + '<span>' + esc(sub.need.product.record.vendor) + '<small>' + esc(sub.need.title) + ', from your plan</small></span><b>' + money2(sub.monthly) + '</b></p>'; }).join('') +
       bill('rent', 'Rent') + bill('insurance', 'Insurance') + bill('other', 'Everything else') + '</section>' +
       '<section class="c-card m-even"><p class="c-eyebrow">Keeping the lights on</p><div data-out="even"></div>' + slider('price', 'What you charge for one treatment', 600, 5) + slider('variable', 'Supplies one treatment uses', 200, 1) + '</section>' +
-      '<p class="c-fine">Prices are what each company lists, checked on the date shown. Your own numbers stay yours. Anything unknown is shown as unknown, never as zero.</p></div>';
+      '<p class="c-fine">Listed prices are what each company shows, checked on the date given. Quotes and what you paid are your own numbers. Anything unknown is shown as unknown, never as zero.</p></div>';
   }
   function paintMoney() {
     var root = stage.querySelector('.m-money'); if (!root) return;
-    var b = shopState().b, s = state.sim || {}, out = function (k) { return root.querySelector('[data-out="' + k + '"]'); };
-    var cap = b.capital, over = cap !== null && b.left < 0;
-    if (cap === null) { countTo(out('big'), Math.round(b.committed), money); out('bigLabel').textContent = 'planned or spent so far'; }
+    var b = guide().money, s = state.sim || {}, out = function (k) { return root.querySelector('[data-out="' + k + '"]'); };
+    var capital = b.capital, over = capital !== null && b.left < 0, toPay = Math.round((b.quoted + b.planned) * 100) / 100;
+    if (capital === null) { countTo(out('big'), Math.round(b.known), money); out('bigLabel').textContent = 'spent, quoted or planned so far'; }
     else { countTo(out('big'), Math.abs(Math.round(b.left)), money); out('bigLabel').textContent = over ? 'over what you can invest' : 'left after your plan'; }
     out('big').parentNode.classList.toggle('is-over', over);
-    var base = Math.max(cap || 0, b.committed, 1);
+    var base = Math.max(capital || 0, b.known, 1);
     var seg = function (cls, v) { return v > 0 ? '<i class="' + cls + '" style="flex-grow:' + (v / base * 100).toFixed(2) + '"></i>' : ''; };
-    out('bar').innerHTML = seg('is-spent', b.spent) + seg('is-planned', b.planned) + (cap !== null ? seg('is-left', Math.max(0, b.left)) : '') + (b.committed === 0 && cap === null ? '<i class="is-left" style="flex-grow:1"></i>' : '');
-    out('legend').innerHTML = '<span><i class="is-spent"></i>Spent <b>' + money(b.spent) + '</b></span><span><i class="is-planned"></i>Planned <b>' + money(b.planned) + '</b></span>' + (cap !== null ? '<span><i class="is-left"></i>' + (over ? 'Over' : 'Left') + ' <b>' + money(Math.abs(b.left)) + '</b></span>' : '');
+    out('bar').innerHTML = seg('is-spent', b.spent) + seg('is-quoted', b.quoted) + seg('is-planned', b.planned) + (capital !== null ? seg('is-left', Math.max(0, b.left)) : '') + (b.known === 0 && capital === null ? '<i class="is-left" style="flex-grow:1"></i>' : '');
+    out('legend').innerHTML = '<span><i class="is-spent"></i>Spent <b>' + money(b.spent) + '</b></span><span><i class="is-quoted"></i>Quoted <b>' + money(b.quoted) + '</b></span><span><i class="is-planned"></i>Planned <b>' + money(b.planned) + '</b></span>' + (capital !== null ? '<span><i class="is-left"></i>' + (over ? 'Over' : 'Left') + ' <b>' + money(Math.abs(b.left)) + '</b></span>' : '');
     var gaps = [];
-    if (b.unpriced.length) gaps.push(b.unpriced.length + ' ' + C.plural(b.unpriced.length, 'item') + ' waiting on a quote');
-    if (b.unchecked.length) gaps.push(b.unchecked.map(function (q) { return q.title.toLowerCase(); }).join(', ') + ' not priced yet');
-    if (b.unchosen.length) gaps.push(b.unchosen.map(function (q) { return q.title.toLowerCase(); }).join(', ') + ' not chosen yet');
-    if (b.spentAtList) gaps.push(b.spentAtList + ' purchase counted at its listed price');
-    out('gaps').innerHTML = gaps.length ? '<p><strong>Not complete yet.</strong> Still unknown: ' + esc(gaps.join('; ')) + '.</p>' : '<p class="is-complete"><strong>Every item in your plan has a price.</strong></p>';
-    var sim = G.simulate({ rent: b.bills.rent === null ? '' : b.bills.rent, software: b.monthlyPlan || '', insurance: b.bills.insurance === null ? '' : b.bills.insurance, other: b.bills.other === null ? '' : b.bills.other, price: s.price === null || s.price === undefined ? '' : s.price, variable: s.variable === null || s.variable === undefined ? '' : s.variable });
-    countTo(out('monthly'), Math.round(b.monthly), money);
-    out('monthlyLabel').textContent = b.billsBlank ? 'so far · ' + b.billsBlank + ' ' + C.plural(b.billsBlank, 'bill') + ' not added' : 'a month';
-    var even = out('even'), p = C.pace(sim.treatments), key = sim.losing ? 'losing' : p && b.monthly > 0 ? 'pace' : 'empty';
+    if (b.unpriced.length) gaps.push(b.unpriced.map(function (n) { return lower(n.title); }).join(', ') + ' waiting on a quote');
+    if (b.unchecked.length) gaps.push(b.unchecked.map(function (n) { return lower(n.title); }).join(', ') + ' not priced yet');
+    if (b.unchosen.length) gaps.push(b.unchosen.map(function (n) { return lower(n.title); }).join(', ') + ' not chosen yet');
+    if (b.spentAtList) gaps.push(b.spentAtList + ' order counted at its listed price');
+    out('gaps').innerHTML = gaps.length ? '<p><strong>Not a complete budget yet.</strong> Still unknown: ' + esc(gaps.join('; ')) + '.</p>' : b.lines.length ? '<p class="is-complete"><strong>Every item in your plan has a price.</strong>' + (b.planned ? ' ' + money(b.planned) + ' is still at listed prices, before delivery.' : '') + '</p>' : '';
+    var blank = ['rent', 'insurance', 'other'].filter(function (k) { return typeof s[k] !== 'number'; }).length, bills = ['rent', 'insurance', 'other'].reduce(function (t, k) { return t + (typeof s[k] === 'number' ? s[k] : 0); }, 0), monthly = b.monthlyPlan + bills;
+    var sim = G.simulate({ rent: typeof s.rent === 'number' ? s.rent : '', software: b.monthlyPlan || '', insurance: typeof s.insurance === 'number' ? s.insurance : '', other: typeof s.other === 'number' ? s.other : '', price: typeof s.price === 'number' ? s.price : '', variable: typeof s.variable === 'number' ? s.variable : '' });
+    countTo(out('monthly'), Math.round(monthly), money);
+    out('monthlyLabel').textContent = blank ? 'so far · ' + blank + ' ' + C.plural(blank, 'bill') + ' not added' : 'a month';
+    var even = out('even'), p = C.pace(sim.treatments), key = sim.losing ? 'losing' : p && monthly > 0 ? 'pace' : 'empty';
     if (even.dataset.key !== key) {
       even.dataset.key = key;
       even.innerHTML = key === 'losing' ? '<h2>Each treatment costs more than it earns.</h2><p class="c-muted">Raise the price or lower what each one uses.</p>'
@@ -824,58 +1047,78 @@
       for (; have < want; have++) dots.appendChild(el('<i style="--d:' + Math.min(have, 30) * 12 + 'ms"></i>'));
       while (dots.children.length > want) dots.lastElementChild.remove();
       dots.classList.toggle('is-many', p.month > 120);
-      out('week').textContent = 'About ' + p.week + ' a week' + (b.billsBlank ? ', before the bills you haven’t added' : '') + '. That is before paying yourself, taxes and loan payments.';
+      out('week').textContent = 'About ' + p.week + ' a week' + (blank ? ', before the bills you have not added' : '') + '. That is before paying yourself, taxes and loan payments.';
     }
   }
   function onMoneyInput(e) {
-    var t = e.target, root = stage.querySelector('.m-money'); if (!root) return;
+    var t = e.target, root = stage.querySelector('.m-money'); if (!root || !root.contains(t)) return;
     if (t.type === 'range') {
-      var input = root.querySelector('input[name="' + t.dataset.for + '"]'); input.value = t.value; t.style.setProperty('--f', (t.value / t.max * 100) + '%');
-      t = input;
+      var input = root.querySelector('input[name="' + t.dataset.for + '"]'); input.value = t.value; t.style.setProperty('--f', (t.value / t.max * 100) + '%'); t = input;
     } else {
       var clean = t.value.replace(/[^0-9.]/g, ''); if (clean !== t.value) t.value = clean;
       var range = root.querySelector('input[data-for="' + t.name + '"]'); if (range) { range.value = Math.min(range.max, Number(clean) || 0); range.style.setProperty('--f', (range.value / range.max * 100) + '%'); }
     }
-    var v = t.value === '' ? null : Number(t.value);
-    if (t.name === 'capital') state.plan.capital = v;
-    else if (t.name.indexOf('bill-') === 0) state.plan.bills[t.name.slice(5)] = v;
-    else if (t.name.indexOf('sim-') === 0) { state.sim = state.sim || {}; state.sim[t.name.slice(4)] = v; }
+    var v = t.value === '' || isNaN(Number(t.value)) ? null : Number(t.value);
+    if (t.name === 'capital') state.guide = G.setCapital(state.guide, v);
+    else if (t.name.indexOf('bill-') === 0) { if (v === null) delete state.sim[t.name.slice(5)]; else state.sim[t.name.slice(5)] = v; }
+    else if (t.name.indexOf('sim-') === 0) { if (v === null) delete state.sim[t.name.slice(4)]; else state.sim[t.name.slice(4)] = v; }
     else return;
     save(true); paintMoney();
+  }
+
+  /* ---------- Practice: what she has built so far, in one place ---------- */
+  function practiceView() {
+    var g = guide(), shop = g.shop, shelf = C.shelf(g), brand = shelf.find(function (s) { return s.state === 'chosen' && s.palette.length; });
+    var pal = brand ? brand.palette : ['#FFFDF9', '#F6E8EA', '#C9A05F', '#35332E'];
+    var soft = shop.needs.filter(function (n) { return n.group === 'software' && n.state !== 'waits'; }), softOn = soft.filter(function (n) { return inPlan(n) || inHand(n); });
+    var things = shop.needs.filter(function (n) { return n.group !== 'software' && (n.state === 'owned' || n.state === 'received' || n.state === 'ordered'); });
+    var extra = state.inventory.filter(function (i) { return i.id.indexOf('buy-') !== 0; });
+    var sup = shop.needs.filter(function (n) { return n.group === 'skincare' && n.product; });
+    var cs = g.complySummary || { total: 0, onFile: 0 }, WORD = { decision: 'Changed a decision', buy: 'Updated a purchase', menu: 'Changed your menu' };
+    var row = function (n, sub) { var rec = n.product ? n.product.record : null; return '<button type="button" class="p-row" data-act="need" data-v="' + esc(n.id) + '">' + (rec && rec.photo ? photo(rec, n.art, 'is-thumb') : rec ? vmark(rec) : '<span class="a-photo is-art is-thumb">' + art(n.art) + '</span>') + '<span class="c-row-main"><strong>' + esc(n.name || n.title) + '</strong><small>' + esc(sub) + '</small></span>' + CHEV + '</button>'; };
+    var history = g.log.slice(-4).reverse().map(function (e) { var d = e.kind === 'decision' ? decisionOf(g, e.id) : null, n = e.kind === 'buy' ? needOf(g, e.id) : null; return '<li><span>' + esc(fmt(e.on, 'short')) + '</span>' + esc(d ? d.title.replace(/\?$/, '') + ': ' + (e.from || 'open') + ' to ' + (e.to || 'open') : n ? n.title + ': ' + lower(STATUS[e.from] || e.from) + ' to ' + lower(STATUS[e.to] || e.to) : WORD[e.kind]) + '</li>'; }).join('');
+    return '<div class="p-practice"><header class="c-head"><p class="c-eyebrow">Practice</p><h1>Everything you are building.</h1></header>' +
+      '<section class="c-sign" style="background:' + esc(pal[0]) + ';color:' + esc(pal[3]) + '"><p style="color:' + esc(pal[2]) + '">' + (brand ? esc(brand.label) : 'Your look arrives with Branding') + '</p><h2>' + esc(g.practiceName || 'Your Practice') + '</h2><i style="color:' + esc(pal[2]) + '">AESTHETICS</i><span>' + pal.map(function (c) { return '<u style="background:' + esc(c) + '"></u>'; }).join('') + '</span></section>' +
+      '<section class="c-card p-card"><header class="c-card-head"><h2>My stack</h2><span>' + (softOn.length ? money2(g.money.monthlyPlan) + ' a month' : 'Nothing chosen yet') + '</span></header>' + (softOn.length ? softOn.map(function (n) { return row(n, n.title + ' · ' + STATUS[n.state] + (n.cost.monthly ? ' · ' + money2(n.cost.monthly) + '/mo' : '')); }).join('') : '<p class="c-muted p-empty">Email, booking and records will collect here as you choose them, with what each one costs a month.</p>') +
+      soft.filter(function (n) { return n.state === 'open'; }).slice(0, 2).map(function (n) { return '<button type="button" class="p-add" data-act="need" data-v="' + esc(n.id) + '">Compare ' + esc(lower(n.title)) + ' options' + CHEV + '</button>'; }).join('') + '</section>' +
+      '<section class="c-card p-card"><header class="c-card-head"><h2>Equipment and supplies</h2><span>' + (things.length + extra.length) + ' ' + C.plural(things.length + extra.length, 'item') + '</span></header>' + (things.length || extra.length ? things.map(function (n) { return row(n, n.state === 'owned' ? 'Already yours' : n.state === 'ordered' ? 'On the way' + (n.buy.eta ? ' · arrives ' + fmt(n.buy.eta, 'short') : '') : 'Received ' + fmt(n.buy.receivedOn, 'short') + (n.buy.paid !== null ? ' · paid ' + money2(n.buy.paid) : '')); }).join('') + extra.map(function (i) { return '<p class="p-row is-plain"><span class="a-photo is-art is-thumb">' + art('trolley') + '</span><span class="c-row-main"><strong>' + esc(i.name) + '</strong><small>' + i.qty + ' on hand' + (i.where ? ' · ' + esc(i.where) : '') + '</small></span></p>'; }).join('') : '<p class="c-muted p-empty">What you own, and what you receive, appears here. Nothing is added until it has really arrived.</p>') + '</section>' +
+      (sup.length ? '<section class="c-card p-card"><header class="c-card-head"><h2>Suppliers</h2></header>' + sup.map(function (n) { return row(n, n.title + ' · ' + STATUS[n.state]); }).join('') + '</section>' : '') +
+      '<section class="c-card p-card p-req"><header class="c-card-head"><h2>Requirements</h2><span>' + cs.onFile + ' of ' + cs.total + ' on file</span></header><p class="c-muted">Licenses, insurance and agreements for your services. We list them and keep your dates. Only your board, insurer or adviser can confirm them, and a prepared plan is not permission to open.</p><a class="p-add" href="/assessment">Open my requirements list' + OUT + '</a></section>' +
+      (history ? '<section class="c-card p-card"><header class="c-card-head"><h2>Recent changes</h2></header><ul class="p-log">' + history + '</ul></section>' : '') +
+      '<section class="c-card p-card"><header class="c-card-head"><h2>More</h2></header><a class="p-add" href="/assessment">Calendar, team, PDF and my answers' + OUT + '</a><button type="button" class="p-add" data-act="about">What is real in this preview' + CHEV + '</button>' + (real ? '' : '<a class="p-add" href="/assessment">Take the assessment to make this yours' + OUT + '</a>') + '</section></div>';
   }
 
   /* ---------- small sheets ---------- */
   function dateSheet() {
     var g = guide();
-    var layer = openLayer('sheet', 'Opening date', '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body"><header class="c-sheet-head is-plain"><div><p class="c-eyebrow">Opening day</p><h2>When do you want to open?</h2><p class="c-muted">A date to work toward. Every step is dated back from it, and you can move it whenever life does.</p></div></header><form class="c-date"><label class="c-field"><span>Opening date</span><input type="date" name="value" min="' + g.asOf + '" value="' + esc(g.openingDate) + '" required></label><button type="submit" class="c-btn">Save my date</button></form></div>');
+    var layer = openLayer('sheet', 'Opening date', '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body"><header class="c-sheet-head is-plain"><div><p class="c-eyebrow">Opening day</p><h2>When do you want to open?</h2><p class="c-muted">A date to work toward, not a promise. Every step is dated back from it, deliveries are checked against it, and you can move it whenever life does.</p></div></header><form class="c-date"><label class="c-field"><span>Opening date</span><input type="date" name="value" min="' + g.asOf + '" value="' + esc(g.openingDate) + '" required></label><button type="submit" class="c-btn">Save my date</button></form></div>');
     layer.querySelector('form').addEventListener('submit', function (e) {
       e.preventDefault();
       state.guide = G.setBlank(state.guide, GK, 'opening_date', e.target.elements.value.value); save(); close();
     });
   }
   function aboutSheet() {
-    var own = ownPlan();
-    var real = ['Every step, decision, date and recommendation comes from the real guide content.', 'Your opening list is built from your services and what you own, using the services and equipment records.', 'Every product and price is a record from our vendor research, checked on the company’s own page on the date shown.', 'Your plan, purchases, budget and monthly costs recalculate together, and are saved in this browser.'];
-    var mock = ['It keeps its own copy of progress. It does not change your plan in the working app.', 'Pictures are drawings. We have no product photos we are allowed to use yet.', 'Room items without a checked price (lighting, stool, trolley, storage) have no options yet.', '“Ask us to set it up” sends nothing. No sign-in, no saving across devices.', 'Calendar, paperwork, team, receipts and reorders are not redesigned yet.'];
-    var layer = openLayer('sheet', 'About this preview', '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body"><header class="c-sheet-head is-plain"><div><p class="c-eyebrow">Design preview</p><h2>What is real here, and what is not.</h2><p class="c-muted">' + (state.source === 'plan' ? 'You are looking at a copy of your own plan.' : 'You are looking at Emma, a made-up nurse practitioner in Massachusetts.') + '</p></div></header>' +
-      '<div class="c-about"><section><h3>Works for real</h3><ul>' + real.map(function (x) { return '<li>' + TICK + '<span>' + x + '</span></li>'; }).join('') + '</ul></section><section class="is-mock"><h3>Not real yet</h3><ul>' + mock.map(function (x) { return '<li><i></i><span>' + x + '</span></li>'; }).join('') + '</ul></section></div>' +
-      '<div class="c-about-actions"><button type="button" class="c-btn is-quiet" data-reset="sample">Start over with Emma</button>' + (own ? '<button type="button" class="c-btn is-quiet" data-reset="plan">Start over with my plan</button>' : '<a class="c-btn is-quiet" href="/assessment">Take the assessment</a>') + '</div></div>');
+    var works = ['Your decisions, steps, purchases, quotes and dates are saved in your real plan, the same one your assessment and PDF use.', 'Your opening list is built from your services and what you own.', 'Every product and price is a record from our vendor research, checked on the company’s own page on the date shown.', 'Prepared messages use your own details. You can change any word before you send them.', 'A quote, an order and a delivery are one purchase, so nothing is counted twice.'];
+    var notYet = ['Photos and company marks load from each company’s own site. We need their permission before customers see them.', 'Only the treatment beds and one light panel have a true product photo so far. Everything else shows the company mark or a drawing.', 'Lighting, stool, trolley and storage have no checked prices yet.', 'Messages are copied or opened in your own email. The app does not send anything.', 'Calendar, requirements, team and the PDF still open in the earlier workspace.', 'Changes made here reach your online copy the next time that workspace opens.'];
+    var layer = openLayer('sheet', 'About this preview', '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body"><header class="c-sheet-head is-plain"><div><p class="c-eyebrow">V2 preview</p><h2>What is real here, and what is not.</h2><p class="c-muted">' + (real ? 'You are working on your own saved plan.' : 'You are looking at Emma, a made-up nurse practitioner in Massachusetts.') + '</p></div></header>' +
+      '<div class="c-about"><section><h3>Works for real</h3><ul>' + works.map(function (x) { return '<li>' + TICK + '<span>' + x + '</span></li>'; }).join('') + '</ul></section><section class="is-mock"><h3>Not finished</h3><ul>' + notYet.map(function (x) { return '<li><i></i><span>' + x + '</span></li>'; }).join('') + '</ul></section></div>' +
+      '<div class="c-about-actions">' + (real ? '<a class="c-btn is-quiet" href="/companion?sample=1">See the example, Emma</a>' : '<button type="button" class="c-btn is-quiet" data-reset>Start Emma over</button><a class="c-btn is-quiet" href="/assessment">Take the assessment</a>') + '</div></div>');
     layer.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-reset]'); if (!b) return;
-      state = withPlan(fresh(b.dataset.reset)); lastLit = null; arrived = false; save(); tab = 'today'; close();
+      if (!e.target.closest('[data-reset]')) return;
+      state = sample(); ui.resume = {}; saveUi(); session = { decisions: [], steps: [], records: [] }; lastLit = null; arrived = false; save(); tab = 'today'; close();
     });
   }
 
   /* ---------- shell ---------- */
   function render() {
-    stage.innerHTML = tab === 'money' ? moneyView() : tab === 'build' ? buildView() : tab === 'journey' ? journeyView() : todayView();
+    stage.innerHTML = tab === 'money' ? moneyView() : tab === 'build' ? buildView() : tab === 'journey' ? journeyView() : tab === 'practice' ? practiceView() : todayView();
     doc.dataset.tab = tab;
     if (tab === 'money') paintMoney();
     if (tab === 'journey' && !arrived) after(1700, function () { arrived = true; var s = stage.querySelector('.c-scene'); if (s) s.classList.add('is-settled'); });
     document.querySelectorAll('.c-nav button').forEach(function (b) { if (b.dataset.v === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     movePill();
   }
-  function refresh() { var y = window.scrollY; render(); window.scrollTo(0, y); }
+  function refresh() { var y = window.scrollY, focus = document.activeElement && document.activeElement.name; if (tab === 'money' && stage.contains(document.activeElement)) { paintMoney(); return; } render(); window.scrollTo(0, y); if (focus) { var again = stage.querySelector('[name="' + focus + '"]'); if (again) again.focus(); } }
   function movePill() {
     var nav = document.querySelector('.c-nav'), on = nav.querySelector('[aria-current]'); if (!on) return;
     nav.style.setProperty('--x', on.offsetLeft + 'px'); nav.style.setProperty('--w', on.offsetWidth + 'px');
@@ -885,20 +1128,26 @@
     var run = function () { tab = next; render(); window.scrollTo(0, 0); };
     if (document.startViewTransition && !reduce) document.startViewTransition(run); else run();
   }
+  /* A flow started from a milestone's sheet replaces that sheet, so "Back to my road" really is the road. */
+  function fromSheet(fn) { var top = stack[stack.length - 1]; if (top && top.classList.contains('is-sheet') && stack.length === 1) { closeThen(top, fn); return; } fn(); }
   var ACTIONS = {
-    tab: function (v) { show(v); },
+    tab: function (v) { if (stack.length) { var top = stack[stack.length - 1]; closeThen(top, function () { if (stack.length) ACTIONS.tab(v); else show(v); }); return; } show(v); },
     close: function () { close(); },
     about: aboutSheet,
     date: dateSheet,
-    menu: menuFlow,
-    decide: function (v) { decisionFlow(v); },
-    steps: function (v) { var p = v.split('|'); stepFlow(p[0], p[1]); },
+    menu: function () { fromSheet(menuFlow); },
+    decide: function (v) { fromSheet(function () { decisionFlow(v); }); },
+    steps: function (v) {
+      var p = v.split('|'), a = areaOf(guide(), p[0]), s = a && a.steps.find(function (x) { return x.id === p[1]; });
+      if (s && s.done) { if (s.assist && s.assist.need) needSheet(s.assist.need); else toast('That step is done' + (s.doneOn ? ', ' + fmt(s.doneOn, 'long') : '') + '.'); return; }
+      fromSheet(function () { stepFlow(p[0], p[1]); });
+    },
     need: function (v) { needSheet(v); },
     product: function (v) { productSheet(v); },
     jump: function (v) { var t = document.getElementById(v); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 70, behavior: reduce ? 'auto' : 'smooth' }); },
     stair: function (v) { if (v === 'menu') menuFlow(); else areaSheet(v); },
     'open-area': function (v) { state.guide = G.openArea(state.guide, GK, v, today()); save(); var top = stack[stack.length - 1]; if (top && top._render) top._render(); },
-    sky: function () { var now = stage.querySelector('.c-scene').dataset.sky; state.sky = now === 'dusk' ? 'day' : 'dusk'; save(true); var run = function () { arrived = true; render(); }; if (document.startViewTransition && !reduce) document.startViewTransition(run); else run(); }
+    sky: function () { var now = stage.querySelector('.c-scene').dataset.sky; ui.sky = now === 'dusk' ? 'day' : 'dusk'; saveUi(); var run = function () { arrived = true; render(); }; if (document.startViewTransition && !reduce) document.startViewTransition(run); else run(); }
   };
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-act]'); if (!t || t.disabled) return;
@@ -909,6 +1158,8 @@
   });
   stage.addEventListener('input', onMoneyInput);
   window.addEventListener('resize', movePill);
+  /* Another tab (the earlier workspace) may change the same plan. Pick it up rather than overwrite it. */
+  window.addEventListener('storage', function (e) { if (real && e.key === PLAN_KEY && !stack.length) { state = load(); render(); } });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
   history.replaceState({ layer: 0 }, '');
   save(true);

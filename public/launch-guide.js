@@ -294,7 +294,7 @@
         id: n.id, group: n.group, title: n.title, tier: n.tier, tierLabel: TIERS[n.tier] || '', art: n.art || '', why: n.why, decision: n.decision || '', choice: hint, ownable: !!n.owned,
         state: state, fromAnswers: fromAnswers && !b, waitsFor: waits ? arr(n.services).filter(function (s) { return later.indexOf(s) >= 0; }) : [],
         products: products, product: record ? { id: record.id, record: record, price: pr } : null,
-        name: b && b.product === 'other' ? b.name || 'Your own choice' : record ? record.vendor + ' ' + record.product : '',
+        name: b && b.product === 'other' ? b.name || 'Your own choice' : record ? record.vendor.split(' / ')[0] + ' ' + record.product : '',
         buy: b ? { status: b.status, product: b.product || '', name: b.name || '', ref: b.ref || '', quote: own(b, 'quote') ? b.quote : null, paid: own(b, 'paid') ? b.paid : null, eta: b.eta || '', quotedOn: b.quotedOn || '', orderedOn: b.orderedOn || '', receivedOn: b.receivedOn || '' } : null,
         cost: cost, priced: products.some(function (p) { return p.price.kind !== 'quote'; }),
         late: !!(b && b.eta && progress.openingDate && b.eta > progress.openingDate && state !== 'received')
@@ -386,8 +386,8 @@
         if (key === 'services') return svc.length ? svc.join(' and ') : 'aesthetic services';
         if (key === 'state') return answers.region && answers.region !== 'undecided' ? answers.region : 'my state';
         if (key === 'role') return ROLE_WORDS[answers.role] || 'licensed professional';
-        if (key === 'vendor') return rec ? rec.vendor : 'your company';
-        return b && b.product === 'other' && b.name ? b.name : rec ? 'the ' + rec.vendor + ' ' + rec.product : n ? 'a ' + n.title.toLowerCase() : 'this item';
+        if (key === 'vendor') return rec ? rec.vendor.split(' / ')[0] : 'your company';
+        return b && b.product === 'other' && b.name ? b.name : rec ? 'the ' + rec.vendor.split(' / ')[0] + ' ' + rec.product : n ? 'a ' + n.title.toLowerCase() : 'this item';
       });
     }
     var start = progress.startedOn || asOf;

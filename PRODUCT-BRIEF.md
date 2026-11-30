@@ -2,6 +2,10 @@
 
 **Reset on November 29, 2026.** This is the single source of truth for what the product is, what is live, and what gets built next. It replaces the long layered brief, which is kept unchanged in [docs/history/](docs/history/product-brief-through-2026-11-29.md) for reference only. If anything in `docs/history/` disagrees with this page, this page wins. The founder's newest instruction wins over this page; when that happens, update this page in the same change.
 
+## Founder direction, November 30, 2026
+
+"We have found our product." The V2 companion is the target experience: no further redesign, only depth. It is built into the real application on the guide engine and her saved plan, on branch `claude/v2-companion`, staging only. V1 is tag `companion-v1`. The earlier workspace stays until V2 is developed and tested enough to replace it. Status, limits and release requirements: [docs/companion-v2.md](docs/companion-v2.md). In the application, rose is the primary action colour and sage means done (see [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md)); the line "sage is action" below now applies to the landing page, assessment, PDF and email only. Pricing and the public offer are unchanged.
+
 ## The product in one paragraph
 
 Medspa Milestone is a guided launch companion for a practitioner opening her first medspa. She is good at her clinical work and new to everything else: business setup, IT, domains, software, insurance, suppliers. Her problem, in the founder's words, is **"I don't know what I'm doing. How can I launch?"** The app answers that by taking her through opening one decision at a time, recommending a good choice at each one, and giving her dates so that she is open on time.

@@ -46,7 +46,7 @@ test('choosing a bed puts that product in her plan at its listed price', () => {
   assert.equal(g.money.planned, 899);
   assert.equal(g.money.spent, 0);
   assert.ok(stepOf(g, 'step:bed-check') && !stepOf(g, 'step:bed-check').done);
-  assert.match(stepOf(g, 'step:bed-check').assist.message, /SkinAct \/ Spa & Equipment Cosmo electric/);
+  assert.match(stepOf(g, 'step:bed-check').assist.message, /the SkinAct Cosmo electric/);
 });
 
 test('quote, order and delivery are one purchase and are never counted twice', () => {

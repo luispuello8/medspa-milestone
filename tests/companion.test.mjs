@@ -118,14 +118,17 @@ test('greeting and light follow the hour', () => {
   assert.equal(C.sky(20), 'dusk');
 });
 
-test('the prototype page keeps away from the working plan and says it is a preview', () => {
+test('the companion works on her real plan and changes only its own parts of it', () => {
   const js = readFileSync(new URL('../public/companion.js', import.meta.url), 'utf8');
   const html = readFileSync(new URL('../public/companion.html', import.meta.url), 'utf8');
-  assert.ok(!/setItem\(\s*PLAN_KEY/.test(js), 'never writes the working plan');
-  assert.ok(/setItem\(KEY/.test(js));
-  assert.ok(html.includes('Design preview'));
+  assert.ok(/var p = readPlan\(\); if \(p\) \{ p\.work\.guide = state\.guide; p\.work\.sim = state\.sim; p\.work\.inventory = state\.inventory; localStorage\.setItem\(PLAN_KEY/.test(js), 'reads the latest plan, changes guide, costs and inventory, writes it back');
+  assert.equal((js.match(/setItem\(PLAN_KEY/g) || []).length, 1, 'one place writes the plan');
+  assert.ok(!/p\.answers\s*=[^=]|p\.phase\s*=[^=]|removeItem\(PLAN_KEY/.test(js), 'never rewrites her answers or clears her plan');
   assert.ok(html.includes('noindex'));
-  assert.ok(!/\bcompliant\b|\bapproved\b|\bcertified\b/i.test(js.replace(/approved your/g, '')), 'no approval wording');
+  assert.ok(!/\bcompliant\b|\bapproved\b|\bcertified\b|\bcleared\b/i.test(js), 'no approval wording');
+  const strings = js.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  assert.ok(!/\u2014/.test(strings), 'no em dashes in customer copy');
+  assert.ok(!/Start the first step/.test(js), 'buttons say what she is about to do');
 });
 
 test('the road ahead is dated area milestones then opening day, never invented', () => {

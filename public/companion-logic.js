@@ -32,7 +32,7 @@
     var stairs = [{ id: 'menu', kind: 'menu', name: 'Menu', state: m.done ? 'lit' : menuNext ? 'next' : 'open', note: m.done ? m.now.length + ' to open with' : 'Choose what you open with' }];
     var star = null;
     g.areas.forEach(function (a) {
-      var item = { id: a.id, kind: 'area', name: a.name, state: a.done ? 'lit' : a.status === 'next' ? 'next' : a.locked ? 'locked' : 'open', note: a.done ? (a.litNote || 'Done') : a.locked ? 'Opens after ' + a.unlockedBy.join(' and ') : a.doneCount + ' of ' + a.total + ' done' };
+      var item = { id: a.id, kind: 'area', name: a.name, state: a.done ? 'lit' : a.review ? 'review' : a.status === 'next' ? 'next' : a.locked ? 'locked' : 'open', note: a.done ? (a.litNote || 'Done') : a.locked ? 'Opens after ' + a.unlockedBy.join(' and ') : a.doneCount + ' of ' + a.total + ' done' };
       if (a.id === 'opening') star = item; else stairs.push(item);
     });
     var lit = stairs.filter(function (s) { return s.state === 'lit'; }).length;
