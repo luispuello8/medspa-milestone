@@ -9,7 +9,19 @@ let path=host.recall('candle01:path')||M.vision().path||'know';
 const layer=host.openFlow('Build your vision','Your vision');layer.classList.add('mmv-flow');
 const body=layer.querySelector('.c-flow-body');
 C.wireImages(layer);
-const confirmChange=msg=>root.confirm(msg);
+// No native dialogs. Only an explicit affirmative sheet action can write a guarded decision.
+function guarded(title,message,acceptLabel,apply) {
+ if(busy)return;
+ busy=true;
+ try {
+  host.confirmSheet({title,message,acceptLabel,cancelLabel:'Keep as is'},accepted=>{
+   busy=false;
+   if(!accepted||layer.isConnected===false||layer.classList.contains?.('is-closing'))return;
+   apply();
+  });
+ } catch(err) {busy=false;throw err}
+}
+function writeAndRedraw(fn){fn();redraw()}
 function persistNav(){host.keep('candle01:stage',stage==='celebrate'?'review':stage);host.keep('candle01:active',active||null);host.keep('candle01:path',path)}
 function paint(next,id,back=false,keepScroll=false){
  const v=M.vision();if(!stages.includes(next))next='welcome';
@@ -51,7 +63,9 @@ function prefAction(cmd,id){
  const g=M.group(v,x),p=M.preference(v,x);
  if(cmd==='brand'){
   const b=g?.brands.find(b=>b.id===id);if(!b)return;
-  if(p.brands.includes(id)&&p.offers.some(o=>b.offers.some(r=>r.id===o))&&!confirmChange('Remove this brand and its saved package preferences?'))return;
+  if(p.brands.includes(id)&&p.offers.some(o=>b.offers.some(r=>r.id===o))){
+   guarded('Remove this brand?','Its saved package preferences will also be removed from this treatment. Existing purchases stay in your plan.','Remove brand',()=>writeAndRedraw(()=>M.updatePref(x.id,{brands:M.toggle(p.brands,id)})));return;
+  }
   M.updatePref(x.id,{brands:M.toggle(p.brands,id)});
  }else if(cmd==='offer'){
   if(!g?.brands.some(b=>p.brands.includes(b.id)&&b.offers.some(o=>o.id===id)))return;
@@ -64,19 +78,20 @@ function prefAction(cmd,id){
  }else if(cmd==='reuse'){
   const from=M.find(v,id);if(!from||!g||M.group(v,from)?.key!==g.key)return;
   const next=M.preference(v,from).brands;
-  if(p.offers.length&&!confirmChange('Reuse these brands? Packages that no longer belong to your chosen brands will be removed.'))return;
+  if(p.offers.length){guarded('Reuse these brands?','Packages that no longer belong to the chosen brands will be removed from this treatment.','Reuse brands',()=>writeAndRedraw(()=>M.updatePref(x.id,{brands:next})));return}
   M.updatePref(x.id,{brands:next});
  }else if(cmd==='inherit'){
-  if(!x.picks?.own||g?.kind!=='skincare'||!confirmChange('Use the shared preferences for this treatment instead of its own choices?'))return;
-  M.write('setPreference',x.id,null);
+  if(!x.picks?.own||g?.kind!=='skincare')return;
+  guarded('Use shared preferences?','This treatment will follow the shared choices rather than its own saved preferences.','Use shared preferences',()=>writeAndRedraw(()=>M.write('setPreference',x.id,null)));return;
  }else if(cmd==='later'){
   M.updatePref(x.id,{later:!p.later});
  }else if(cmd==='owned'){
   if(!g||g.kind!=='device')return;
-  if(p.owned){if(!confirmChange('Remove this ownership record? Do this only if the device was recorded incorrectly. Existing orders and spending stay in your plan.'))return}
-  else if(p.systems.length!==1&&!p.other.trim()){host.toast('Name the exact model you own first.');return}
-  else if(!confirmChange('Record this named system as already yours? This can remove its new-purchase need from your plan.'))return;
-  M.updatePref(x.id,{owned:!p.owned});
+  if(p.owned){
+   guarded('Correct ownership?','Only remove this ownership record if it was incorrect. Existing orders and spending stay in your plan.','Remove ownership',()=>writeAndRedraw(()=>M.updatePref(x.id,{owned:false})));return;
+  }
+  if(p.systems.length!==1&&!p.other.trim()){host.toast('Name the exact model you own first.');return}
+  guarded('Already yours?','Record the named system as yours. This may remove an unnecessary new-purchase need from your plan.','Record ownership',()=>writeAndRedraw(()=>M.updatePref(x.id,{owned:true})));return;
  }
  redraw();
 }
@@ -85,24 +100,28 @@ layer.addEventListener('click',ev=>{
  const cmd=b.dataset.vAction,id=b.dataset.vId||'';
  if(['brand','offer','system','reuse','inherit','later','owned'].includes(cmd)){prefAction(cmd,id);return}
  if(cmd==='know'||cmd==='discover'){path=cmd;paint(cmd==='know'?'define':'kits','');return}
- if(cmd==='kit'){if(!confirmChange('Add this editable starting vision to your current choices? It can add or advance services.'))return;path='discover';M.write('applyKit',id);paint('define','');return}
+ if(cmd==='kit'){guarded('Explore this starting vision?','This editable collection may add or advance services in your current vision. You can refine every choice.','Use this vision',()=>{path='discover';M.write('applyKit',id);paint('define','')});return}
  if(cmd==='service'){paint('service',id);return}
  if(cmd==='target'){paint('personalize',id);return}
  if(cmd==='pref-next'){movePref(1);return}
  if(cmd==='pref-back'){movePref(-1);return}
  if(cmd==='scroll'){page.querySelector('.mmv-rail')?.scrollBy({left:Number(id)*Math.max(180,page.querySelector('.mmv-rail').clientWidth*.8),behavior:host.reduceMotion?'auto':'smooth'});return}
- if(cmd==='suggest'){const [key,index]=id.split('|'),x=M.find(M.vision(),key),g=x?.examples[Number(index)];if(g?.suggested!=null){if(x.price?.amount!=null&&x.price.amount!==g.suggested&&!confirmChange('Replace your proposed price with this observed starting-price suggestion?'))return;M.write('setPrice',key,{amount:g.suggested});redraw()}return}
- if(cmd==='clear-price'){const x=M.find(M.vision(),id);if(x?.price?.amount!=null&&!confirmChange('Clear this proposed price? You can set it later.'))return;M.write('setPrice',id,{amount:null});redraw();return}
+ if(cmd==='suggest'){const [key,index]=id.split('|'),x=M.find(M.vision(),key),g=x?.examples[Number(index)];if(g?.suggested!=null){const apply=()=>writeAndRedraw(()=>M.write('setPrice',key,{amount:g.suggested}));if(x.price?.amount!=null&&x.price.amount!==g.suggested)guarded('Replace your proposed price?','Use this observed starting-price suggestion instead of your saved price.','Use suggested price',apply);else apply()}return}
+ if(cmd==='clear-price'){const x=M.find(M.vision(),id),apply=()=>writeAndRedraw(()=>M.write('setPrice',id,{amount:null}));if(x?.price?.amount!=null)guarded('Leave this price undecided?','Your saved proposed price will be cleared. You can set a new price later.','Decide later',apply);else apply();return}
  if(cmd==='complete'){if(!M.vision().canSave)return;busy=true;try{const was=M.vision().saved;const result=M.complete(path);if(result.saved){host.remember('your opening vision');host.buzz(14);paint(was?'review':'celebrate','')}}finally{busy=false}return}
  if(cmd==='pause'||cmd==='close'){persistNav();host.close();return}
  if(cmd==='road'){host.keep('candle01:stage','review');host.closeThen(layer,()=>host.showTab('journey'));return}
  if(stages.includes(cmd)){paint(cmd,cmd==='personalize'?host.recall('candle01:active'):'',cmd==='define'||cmd==='welcome');return}
 });
 layer.addEventListener('change',ev=>{
- const input=ev.target;if(!page?.contains(input)||!input.dataset?.vField)return;
+ const input=ev.target;if(!page?.contains(input)||!input.dataset?.vField||busy)return;
  const field=input.dataset.vField,id=input.dataset.vId,value=input.value;
  if(field==='intent'){
-  if(value==='remove'&&!confirmChange('Remove this service or treatment from your vision? Any existing purchases stay in your plan.')){redraw();return}
+  if(value==='remove'){
+   // Restore the displayed saved selection before opening the sheet. Cancel leaves it unchanged.
+   const selected=Array.from(input.options||[]).find(o=>o.defaultSelected);if(selected)input.value=selected.value;
+   guarded('Remove from your vision?','This service or treatment will be removed from your vision. Existing orders and spending stay in your plan.','Remove from vision',()=>writeAndRedraw(()=>M.intent(id,value)));return;
+  }
   M.intent(id,value);redraw();return
  }
  if(field==='other'){
@@ -118,7 +137,11 @@ layer.addEventListener('change',ev=>{
  if(field==='amount'||field==='minutes'){
   if(!input.checkValidity()){input.reportValidity();return}
   const x=M.find(M.vision(),id);if(!x)return;
-  if(value===''&&x.price?.[field]!=null&&!confirmChange('Clear this saved '+(field==='amount'?'price':'duration')+'?')){input.value=x.price[field];return}
+  if(value===''&&x.price?.[field]!=null){
+   input.value=x.price[field];
+   const label=field==='amount'?'price':'duration';
+   guarded('Clear this saved '+label+'?','You can leave it undecided and set it again later.','Clear '+label,()=>writeAndRedraw(()=>M.write('setPrice',id,{[field]:null})));return;
+  }
   M.write('setPrice',id,{[field]:value===''?null:Number(value)});
   const q=M.vision().pricing, count=page.querySelector('[data-v-price-count]');if(count)count.textContent=q.set+' of '+q.of+' prices set';
  }
