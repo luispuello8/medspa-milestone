@@ -117,17 +117,18 @@ function mount(page,layer,host){
  const sound=()=>{if(cue?.isActive())cue.stop();else cue?.play()};
  const skipMotion=()=>{scene.dataset.motion='still';skip?.setAttribute('hidden','');scene.querySelector('h1')?.focus({preventScroll:true})};
  const visibility=()=>{if(root.document?.hidden)cue?.stop()};
+ const pagehide=()=>cue?.stop();
  const motion=root.matchMedia?.('(prefers-reduced-motion: reduce)');
  const onMotion=e=>{if(e.matches)skipMotion()};
  button?.addEventListener('click',sound);skip?.addEventListener('click',skipMotion);
- root.document?.addEventListener('visibilitychange',visibility);root.addEventListener?.('pagehide',visibility);
+ root.document?.addEventListener('visibilitychange',visibility);root.addEventListener?.('pagehide',pagehide);
  motion?.addEventListener?.('change',onMotion);
- if(host.reduceMotion||motion?.matches)scene.dataset.motion='still';
+ if(host.reduceMotion||motion?.matches){scene.dataset.motion='still';skip?.setAttribute('hidden','')}
  let observer;
  const dispose=()=>{
   if(disposed)return;disposed=true;cue?.stop();observer?.disconnect();
   button?.removeEventListener('click',sound);skip?.removeEventListener('click',skipMotion);
-  root.document?.removeEventListener('visibilitychange',visibility);root.removeEventListener?.('pagehide',visibility);
+  root.document?.removeEventListener('visibilitychange',visibility);root.removeEventListener?.('pagehide',pagehide);
   motion?.removeEventListener?.('change',onMotion);
  };
  if(typeof root.MutationObserver==='function'){
