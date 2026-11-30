@@ -153,3 +153,11 @@ test('the Practice shelf groups every choice by area without losing any', () => 
   assert.equal(new Set(groups.map(x => x.area)).size, groups.length);
   groups.forEach(x => assert.equal(x.settled, x.items.filter(s => s.state === 'chosen' || s.state === 'have').length));
 });
+
+test('the "start the example over" page clears only the example, never a real saved plan', () => {
+  const page = readFileSync(new URL('../public/try.html', import.meta.url), 'utf8');
+  assert.ok(page.includes("removeItem('mm-companion-sample-v2')"));
+  assert.equal(page.includes('mm-launch-preview-v2'), false, 'her real plan is not named anywhere in it');
+  assert.ok(page.includes("location.replace('/companion?sample=1')"));
+  assert.ok(page.includes('name="robots" content="noindex"'));
+});
