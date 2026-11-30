@@ -1,0 +1,68 @@
+{
+  "status": "prototype_only_assets_packaged_separately",
+  "generatedOn": "2026-11-30",
+  "prototype": "design/prototypes/medspa-candle-01-editorial-v3.html",
+  "pack": "medspa-candle-01-editorial-assets.zip",
+  "note": "The binary WebP files are in the separately supplied asset pack, not yet in this GitHub branch. Do not promote to production until local copies, visual review, asset and accessibility checks are complete.",
+  "assets": [
+    {
+      "id": "asset:candle01:studio",
+      "path": "design/prototypes/assets/candle-01/studio.webp",
+      "width": 768,
+      "height": 512,
+      "bytes": 57254,
+      "sha256": "26de8cfd733307d8bc6a9ea229744f58478eb4a418d4f9c49dd758079d68885d",
+      "description": "Future treatment room concept",
+      "kind": "original_generated_representative",
+      "exactProduct": false,
+      "fallback": "existing inline SVG illustration",
+      "status": "prototype_only"
+    },
+    {
+      "id": "asset:candle01:facial",
+      "path": "design/prototypes/assets/candle-01/facial.webp",
+      "width": 768,
+      "height": 512,
+      "bytes": 31978,
+      "sha256": "a650947d630172302ef7a9d8a6e9803c75d58c029d0b9128d1b4c5fd71ed06a7",
+      "description": "Representative facial consultation",
+      "kind": "original_generated_representative",
+      "exactProduct": false,
+      "fallback": "existing inline SVG illustration",
+      "status": "prototype_only"
+    },
+    {
+      "id": "asset:candle01:skincare",
+      "path": "design/prototypes/assets/candle-01/skincare.webp",
+      "width": 768,
+      "height": 512,
+      "bytes": 32080,
+      "sha256": "4f75c6a77c745c694ef770630437c8f5feddb7770198a8d46c66750fa891eca4",
+      "description": "Unbranded skincare collection",
+      "kind": "original_generated_representative",
+      "exactProduct": false,
+      "fallback": "existing inline SVG illustration",
+      "status": "prototype_only"
+    },
+    {
+      "id": "asset:candle01:device",
+      "path": "design/prototypes/assets/candle-01/device.webp",
+      "width": 768,
+      "height": 512,
+      "bytes": 29298,
+      "sha256": "e26058f5ab91eeecc2a91bb1e5b347258e73d82e08ca171c88ecab3663c1118a",
+      "description": "Generic equipment setting",
+      "kind": "original_generated_representative",
+      "exactProduct": false,
+      "fallback": "existing inline SVG illustration",
+      "status": "prototype_only"
+    }
+  ],
+  "rules": [
+    "Do not present these scenes as real customer photos or exact manufacturer products.",
+    "Keep official brand marks adjacent to imagery with readable text fallback and no implication of affiliation.",
+    "Keep SkinPen and LED options on generic category illustrations until appropriate model/category visuals are reviewed.",
+    "Do not infer package contents or clinical suitability from imagery.",
+    "Production must read asset IDs from the shared knowledge library, not hardcode this prototype manifest."
+  ]
+}
