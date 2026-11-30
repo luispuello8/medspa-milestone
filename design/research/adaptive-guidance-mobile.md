@@ -94,3 +94,12 @@ Human validation proposal: observe an early explorer, a founder already close to
 Mobbin reference status: an iOS coaching-home search returned candidate references, but this session could not retrieve the actual screenshots for inspection. No application-specific visual pattern has been adopted on the basis of those results. Evaluate future references one screen/flow at a time, inspect the actual visuals, and adopt only interaction patterns that pass the goal review above. Do not copy visual identities or add features simply because another app has them.
 
 This is an acceptance addendum, not a new redesign, engine implementation or release approval.
+
+
+## Reward and momentum pattern
+
+The first ceremony remains easy to reach through a meaningful saved Vision. The recommended Identity experience can be longer because it creates a reusable brand asset. Offer immediate visual feedback as the founder chooses her name, palette, typography or logo. Incorporate useful name/domain checks at their natural moment without forcing registration or purchases. Do not add required naming questions to Candle 01.
+
+Use small, quiet rewards for recorded work: "Your colors are saved", a visible brand preview, or "This also advances your Business foundation" when a canonical engine contribution exists. Other candles can glow softly in progress. Only a new explicit completed outcome earns a full ignition. Avoid numeric XP, streak pressure, fake progress, repeated celebration for edits, or rewards tied to spending. Retain completed candles when review is needed and show that status with text/icon. A reduced-motion view communicates identical facts without animation. Always allow an alternative action or a break.
+
+Review question: does the founder leave the session with something useful she owns, or a clearer next step? If not, reduce the friction instead of adding rewards. The exact Identity completion rule, contribution model and UI remain proposed for engine review.
