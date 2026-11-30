@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "status": "proposal_for_canonical_owner_review",
+  "asOf": "2026-11-30",
+  "baseLibrary": "2026-11-30.library.7",
+  "copy": {
+    "sectionTitle": "What other practices charge",
+    "sectionIntro": "Explore prices from real practice menus. Compare the treatment, visit length and what is included before setting your own price.",
+    "thinGroupTitle": "Individual menu examples",
+    "footer": "Prices can change. These examples are not a recommended price.",
+    "empty": "We have not found enough comparable prices yet."
+  },
+  "rules": [
+    "Preserve verbatim practice labels, amounts, readOn, URLs and exact evidence. No combined benchmark from different peel brands, formulas, variants, lengths or unknown areas.",
+    "Use one disclosure/list for sparse observations, with browsing headings by appointment length. Display buckets are not comparison bases. They must never feed range or suggested-price calculations.",
+    "The two Pro Power Peel rows are the same practice and different visit lengths. Keep separate bases and never count them as two independent practices for a suggestion.",
+    "LAND VI Peel variant is not stated; Laser Beauty Works Vi Advanced is a named variant. Do not assume the same formula or equivalent visit.",
+    "Tiarra's unspecified chemical peel and held VEE LUXE do not establish equivalence. VEE remains outside the published group until source confirmation.",
+    "Preserve specific booking conditions and known inclusions; omit boilerplate from each row. Use human-readable 'not listed' only when the source actually omits detail. Do not infer what is missing.",
+    "Existing 3/8/3 benchmark threshold unchanged. For thin or not sufficiently comparable groups show individual observations, never a combined range."
+  ],
+  "peelDisplayBuckets": [
+    {
+      "title": "30-minute visits",
+      "ids": [
+        "price:miami-blue-peel-30",
+        "price:exp1-holistica-sorella"
+      ]
+    },
+    {
+      "title": "40-minute visits",
+      "ids": [
+        "price:exp1-eden-glow"
+      ]
+    },
+    {
+      "title": "60-minute visits",
+      "ids": [
+        "price:miami-blue-peel-60",
+        "price:exp1-land-vi",
+        "price:exp1-tiarra-peel",
+        "price:exp1-sugah-bio"
+      ]
+    },
+    {
+      "title": "Visit length not listed",
+      "ids": [
+        "price:exp2-lbw-vi-advanced"
+      ]
+    }
+  ],
+  "peelBasisEdits": [
+    {
+      "id": "price:miami-blue-peel-30",
+      "expectedLabel": "Pro Power Peel",
+      "expectedAmount": 125,
+      "previousBasis": "A 30-minute visit",
+      "newBasis": "Pro Power Peel, 30-minute visit"
+    },
+    {
+      "id": "price:miami-blue-peel-60",
+      "expectedLabel": "Pro Power Peel",
+      "expectedAmount": 165,
+      "previousBasis": "A 60-minute visit",
+      "newBasis": "Pro Power Peel, 60-minute visit"
+    },
+    {
+      "id": "price:exp1-land-vi",
+      "expectedLabel": "VI Peel",
+      "expectedAmount": 350,
+      "previousBasis": "VI Peel, 60-minute visit, variant unspecified",
+      "newBasis": "VI Peel, 60-minute visit, variant not listed"
+    },
+    {
+      "id": "price:exp1-holistica-sorella",
+      "expectedLabel": "Sorella Chemical Peel",
+      "expectedAmount": 130,
+      "previousBasis": "Sorella chemical peel, 30-minute visit",
+      "newBasis": "Sorella chemical peel, 30-minute visit"
+    },
+    {
+      "id": "price:exp1-eden-glow",
+      "expectedLabel": "The Glow Peel | Chemical Peel",
+      "expectedAmount": 95,
+      "previousBasis": "Chemical peel, brand not stated, 40-minute visit",
+      "newBasis": "Chemical peel, 40-minute visit, type not listed"
+    },
+    {
+      "id": "price:exp1-tiarra-peel",
+      "expectedLabel": "Chemical Peel",
+      "expectedAmount": 160,
+      "previousBasis": "Chemical peel, brand not stated, 60-minute visit",
+      "newBasis": "Chemical peel, 60-minute visit, type not listed"
+    },
+    {
+      "id": "price:exp1-sugah-bio",
+      "expectedLabel": "Bio RePeel Chemical Peel",
+      "expectedAmount": 300,
+      "previousBasis": "Bio RePeel, 60-minute visit",
+      "newBasis": "Bio RePeel, 60-minute visit"
+    },
+    {
+      "id": "price:exp2-lbw-vi-advanced",
+      "expectedLabel": "Vi Advanced",
+      "expectedAmount": 300,
+      "previousBasis": "VI Advanced, one session",
+      "newBasis": "VI Advanced, one session"
+    }
+  ],
+  "otherBasisWordingEdits": [
+    {
+      "id": "price:exp2-lbw-bbl",
+      "expectedLabel": "BBL Photofacial",
+      "expectedAmount": 375,
+      "previousBasis": "BBL photofacial, one session, area unspecified",
+      "newBasis": "BBL photofacial, one session, area not listed"
+    },
+    {
+      "id": "price:exp2-lbw-hybrid",
+      "expectedLabel": "Alma Hybrid CO2",
+      "expectedAmount": 1000,
+      "previousBasis": "Alma Hybrid CO2, one session, area unspecified",
+      "newBasis": "Alma Hybrid CO2, one session, area not listed"
+    },
+    {
+      "id": "price:exp2-lbw-microderm",
+      "expectedLabel": "Microdermabrasion",
+      "expectedAmount": 100,
+      "previousBasis": "Microdermabrasion, one session, duration unspecified",
+      "newBasis": "Microdermabrasion, one session, visit length not listed"
+    },
+    {
+      "id": "price:exp2-opulence-classic",
+      "expectedLabel": "EMSCULPT Classic",
+      "expectedAmount": 700,
+      "previousBasis": "EMSCULPT Classic, one session, area unspecified",
+      "newBasis": "EMSCULPT Classic, one session, area not listed"
+    }
+  ],
+  "noteEdits": [
+    {
+      "id": "price:exp1-land-vi",
+      "expectedLabel": "VI Peel",
+      "expectedAmount": 350,
+      "previousNote": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "newNote": ""
+    },
+    {
+      "id": "price:exp1-holistica-sorella",
+      "expectedLabel": "Sorella Chemical Peel",
+      "expectedAmount": 130,
+      "previousNote": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "newNote": ""
+    },
+    {
+      "id": "price:exp1-eden-glow",
+      "expectedLabel": "The Glow Peel | Chemical Peel",
+      "expectedAmount": 95,
+      "previousNote": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "newNote": ""
+    },
+    {
+      "id": "price:exp1-tiarra-peel",
+      "expectedLabel": "Chemical Peel",
+      "expectedAmount": 160,
+      "previousNote": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "newNote": ""
+    },
+    {
+      "id": "price:exp1-sugah-bio",
+      "expectedLabel": "Bio RePeel Chemical Peel",
+      "expectedAmount": 300,
+      "previousNote": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "newNote": ""
+    },
+    {
+      "id": "price:exp1-eden-microderm",
+      "expectedLabel": "The Buff | Mircroderm Facial",
+      "expectedAmount": 85,
+      "previousNote": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "newNote": ""
+    },
+    {
+      "id": "price:exp1-tiarra-microderm",
+      "expectedLabel": "Microdermasion Facial",
+      "expectedAmount": 120,
+      "previousNote": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "newNote": ""
+    },
+    {
+      "id": "price:exp1-sugah-microderm",
+      "expectedLabel": "Microdermabrasion",
+      "expectedAmount": 150,
+      "previousNote": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "newNote": ""
+    },
+    {
+      "id": "price:exp2-lbw-bbl",
+      "expectedLabel": "BBL Photofacial",
+      "expectedAmount": 375,
+      "previousNote": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "newNote": ""
+    },
+    {
+      "id": "price:exp2-lbw-hybrid",
+      "expectedLabel": "Alma Hybrid CO2",
+      "expectedAmount": 1000,
+      "previousNote": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "newNote": ""
+    },
+    {
+      "id": "price:exp2-lbw-microderm",
+      "expectedLabel": "Microdermabrasion",
+      "expectedAmount": 100,
+      "previousNote": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "newNote": ""
+    },
+    {
+      "id": "price:exp2-lbw-vi-advanced",
+      "expectedLabel": "Vi Advanced",
+      "expectedAmount": 300,
+      "previousNote": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "newNote": ""
+    },
+    {
+      "id": "price:exp2-cape-ipl",
+      "expectedLabel": "IPL Photofacial",
+      "expectedAmount": 350,
+      "previousNote": "Published menu price subject to consultation confirmation.",
+      "newNote": "Final price confirmed at consultation."
+    },
+    {
+      "id": "price:exp2-cape-underarms",
+      "expectedLabel": "Underarms",
+      "expectedAmount": 200,
+      "previousNote": "Published menu price subject to consultation confirmation.",
+      "newNote": "Final price confirmed at consultation."
+    },
+    {
+      "id": "price:exp2-cape-ablative",
+      "expectedLabel": "Ablative Resurfacing",
+      "expectedAmount": 800,
+      "previousNote": "Published menu price subject to consultation confirmation.",
+      "newNote": "Final price confirmed at consultation."
+    },
+    {
+      "id": "price:exp2-dew-underarm",
+      "expectedLabel": "Underarms",
+      "expectedAmount": 125,
+      "previousNote": "Published menu price subject to consultation confirmation.",
+      "newNote": "Final price confirmed at consultation."
+    },
+    {
+      "id": "price:exp2-opulence-neo",
+      "expectedLabel": "EMSCULPT NEO",
+      "expectedAmount": 850,
+      "previousNote": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "newNote": ""
+    },
+    {
+      "id": "price:exp2-opulence-classic",
+      "expectedLabel": "EMSCULPT Classic",
+      "expectedAmount": 700,
+      "previousNote": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "newNote": ""
+    },
+    {
+      "id": "price:exp2-imagine-neo",
+      "expectedLabel": "EMSCULPT NEO",
+      "expectedAmount": 499,
+      "previousNote": "Single session, not a package or member rate. Confirm current price.",
+      "newNote": ""
+    }
+  ],
+  "heldVee": {
+    "id": "price:exp1-vee-peel",
+    "proposedAmount": 250,
+    "minutes": 60,
+    "deposit": 50,
+    "status": "held_pending_current_browser_confirmation",
+    "displayBucketIfPublished": "60-minute visits",
+    "basis": "Chemical peel facial, 60-minute visit",
+    "note": "$50 booking deposit required."
+  },
+  "verification": {
+    "publishedPeelRows": 8,
+    "browseBucketCount": 4,
+    "notesProposed": 19,
+    "otherBasisEdits": 4,
+    "sourceRechecks": "Public text matched current published amounts and menu labels for all eight peel observations across seven menu pages; VEE older cached reading differs from Claude's live review."
+  }
+}
