@@ -6,15 +6,16 @@
   "researchFiles": [
     "design/research/knowledge-expansion-pass-1.json",
     "design/research/knowledge-expansion-pass-2.json",
-    "design/research/knowledge-expansion-pass-3.json"
+    "design/research/knowledge-expansion-pass-3.json",
+    "design/research/knowledge-expansion-pass-4.json"
   ],
   "counts": {
     "existingCategories": 6,
     "proposedCategories": 1,
     "existingTreatments": 8,
     "proposedTreatments": 23,
-    "sourceEntries": 94,
-    "heldCandidates": 60,
+    "sourceEntries": 98,
+    "heldCandidates": 64,
     "draftMenus": 27,
     "heldMenus": 2,
     "publishedBrands": 17,
@@ -82,7 +83,11 @@
     "candidate:candela-picoway": "trt:laser-tattoo-removal",
     "candidate:alma-hybrid": "trt:laser-resurfacing",
     "candidate:cutera-trusculpt-id": "trt:body-contouring",
-    "candidate:venus-legacy-pro": "trt:body-tightening"
+    "candidate:venus-legacy-pro": "trt:body-tightening",
+    "candidate:skin-script-blueberry-enzyme": "trt:enzyme-facial",
+    "candidate:skin-script-coconut-papaya-enzyme": "trt:enzyme-facial",
+    "candidate:skin-script-pineapple-enzyme": "trt:enzyme-facial",
+    "candidate:candela-vbeam-family": "trt:vascular-light"
   },
   "menuSubjectIndex": {
     "price:exp1-kb-vi": "peels",
@@ -208,7 +213,10 @@
         "candidate:glownar-oxystream",
         "candidate:zemits-adrinox",
         "candidate:zemits-vivotite",
-        "candidate:skinact-diamond-existing"
+        "candidate:skinact-diamond-existing",
+        "candidate:skin-script-blueberry-enzyme",
+        "candidate:skin-script-coconut-papaya-enzyme",
+        "candidate:skin-script-pineapple-enzyme"
       ],
       "draftMenuIds": [
         "price:exp1-eden-microderm",
@@ -390,7 +398,8 @@
         "candidate:ulthera-prime-21",
         "candidate:thermage-flx",
         "candidate:candela-picoway",
-        "candidate:alma-hybrid"
+        "candidate:alma-hybrid",
+        "candidate:candela-vbeam-family"
       ],
       "draftMenuIds": [
         "price:exp2-defy-underarm",
@@ -813,21 +822,27 @@
       "name": "Enzyme facials",
       "parent": "skin",
       "taxonomy": "proposed",
-      "coverage": "explicit_gap",
+      "coverage": "draft_evidence",
       "publishedSubjects": [],
       "publishedLedgerRefs": [],
       "publishedMenuIds": [],
-      "heldCandidateIds": [],
+      "heldCandidateIds": [
+        "candidate:skin-script-blueberry-enzyme",
+        "candidate:skin-script-coconut-papaya-enzyme",
+        "candidate:skin-script-pineapple-enzyme"
+      ],
       "draftMenuIds": [],
       "heldMenuIds": [],
       "safetyReviewIds": [],
       "gaps": [
         "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
         "No published comparable service-price observation for this subject.",
-        "Additional direct product or service evidence needed, or record not-applicable with reason.",
         "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
         "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
-        "Reviewed local brand/product imagery remains outstanding wherever absent."
+        "Reviewed local brand/product imagery remains outstanding wherever absent.",
+        "Independent identity, configuration, availability, scope and pricing review needed; no purchase recommendation.",
+        "Independent identity, configuration, availability, scope and pricing review needed; no purchase recommendation.",
+        "Independent identity, configuration, availability, scope and pricing review needed; no purchase recommendation."
       ]
     },
     {
@@ -1036,7 +1051,7 @@
       "name": "Superficial chemical peels",
       "parent": "peels",
       "taxonomy": "proposed",
-      "coverage": "explicit_gap",
+      "coverage": "draft_context_only",
       "publishedSubjects": [],
       "publishedLedgerRefs": [],
       "publishedMenuIds": [],
@@ -1053,7 +1068,16 @@
         "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
         "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
         "Reviewed local brand/product imagery remains outstanding wherever absent."
-      ]
+      ],
+      "contextEvidence": {
+        "subject": "trt:superficial-peel",
+        "sources": [
+          "exp4:cleveland-superficial",
+          "exp1:fda-peels"
+        ],
+        "status": "review_required",
+        "note": "Retain separate service classification, but exact product-to-depth and legal scope links are not established."
+      }
     },
     {
       "id": "trt:medical-peel",
@@ -1110,21 +1134,23 @@
       "name": "Vascular and pigment light treatments",
       "parent": "devices",
       "taxonomy": "proposed",
-      "coverage": "explicit_gap",
+      "coverage": "draft_evidence",
       "publishedSubjects": [],
       "publishedLedgerRefs": [],
       "publishedMenuIds": [],
-      "heldCandidateIds": [],
+      "heldCandidateIds": [
+        "candidate:candela-vbeam-family"
+      ],
       "draftMenuIds": [],
       "heldMenuIds": [],
       "safetyReviewIds": [],
       "gaps": [
         "No explicit published brand/product link for this subject; category-level evidence is not an exact treatment relationship.",
         "No published comparable service-price observation for this subject.",
-        "Additional direct product or service evidence needed, or record not-applicable with reason.",
         "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
         "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
-        "Reviewed local brand/product imagery remains outstanding wherever absent."
+        "Reviewed local brand/product imagery remains outstanding wherever absent.",
+        "Independent identity, configuration, availability, scope and pricing review needed; no purchase recommendation."
       ]
     },
     {
@@ -1231,7 +1257,7 @@
       "name": "PRP services",
       "parent": "proposed:regenerative",
       "taxonomy": "proposed",
-      "coverage": "explicit_gap",
+      "coverage": "explicit_safety_hold",
       "publishedSubjects": [],
       "publishedLedgerRefs": [],
       "publishedMenuIds": [],
@@ -1248,14 +1274,23 @@
         "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
         "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
         "Reviewed local brand/product imagery remains outstanding wherever absent."
-      ]
+      ],
+      "contextEvidence": {
+        "subject": "trt:prp",
+        "exclusions": [
+          "hold:regen-bct-bone-graft",
+          "hold:regen-bmc-bone-graft"
+        ],
+        "status": "held",
+        "note": "No supported aesthetic purchasing record from these filings."
+      }
     },
     {
       "id": "trt:prf",
       "name": "PRF services",
       "parent": "proposed:regenerative",
       "taxonomy": "proposed",
-      "coverage": "explicit_gap",
+      "coverage": "explicit_safety_hold",
       "publishedSubjects": [],
       "publishedLedgerRefs": [],
       "publishedMenuIds": [],
@@ -1272,7 +1307,16 @@
         "Exact role, state, setting, training and facility requirements remain to be confirmed; no automatic clinical eligibility.",
         "Commercial price, package, configuration, consumable compatibility, ownership and maintenance need evidence where applicable; unknown is not zero.",
         "Reviewed local brand/product imagery remains outstanding wherever absent."
-      ]
+      ],
+      "contextEvidence": {
+        "subject": "trt:prf",
+        "exclusions": [
+          "hold:regen-bct-bone-graft",
+          "hold:regen-bmc-bone-graft"
+        ],
+        "status": "held",
+        "note": "No supported aesthetic purchasing record from these filings."
+      }
     },
     {
       "id": "trt:prp-hair",
@@ -1388,6 +1432,12 @@
     "positiveDraftMenuAmounts": true,
     "allCandidatesHeld": true,
     "canonicalPromotion": "none",
-    "independentBrowser": "not_run"
+    "independentBrowser": "not_run",
+    "additionalPass": {
+      "sourceIdsUnique": true,
+      "allCandidatesHeld": true,
+      "allSubjectsMapped": true,
+      "canonicalPromotion": "none"
+    }
   }
 }
