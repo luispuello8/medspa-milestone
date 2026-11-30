@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-11-30.guide.14",
+  "id": "2026-11-30.guide.15",
   "reviewBy": "2027-05-29",
   "areas": [
     {
@@ -2717,7 +2717,8 @@
       ],
       "explore": [
         "trt:acne"
-      ]
+      ],
+      "art": "facial"
     },
     {
       "id": "kit:advanced",
@@ -2734,7 +2735,8 @@
       ],
       "explore": [
         "trt:hydro"
-      ]
+      ],
+      "art": "device"
     },
     {
       "id": "kit:medical",
@@ -2748,7 +2750,8 @@
       "explore": [
         "trt:neurotoxin",
         "trt:filler"
-      ]
+      ],
+      "art": "consultation"
     },
     {
       "id": "kit:boutique",
@@ -2768,7 +2771,8 @@
       "later": [
         "trt:neurotoxin",
         "trt:hydro"
-      ]
+      ],
+      "art": "body"
     }
   ]
 }

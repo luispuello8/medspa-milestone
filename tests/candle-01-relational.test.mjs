@@ -83,8 +83,9 @@ test('a group covers the treatments it answers, and is shown when one of them is
   assert.deepEqual(g.vision.preferences.map(x => [x.key, x.kind, x.relevant, x.appliesTo.map(a => a.name).join()]), [
     ['skincare', 'skincare', true, 'Signature facial'], ['trt:dermaplaning', 'supplies', true, 'Dermaplaning'], ['hydro', 'device', true, 'Hydrodermabrasion'],
     ['led', 'device', false, 'LED-enhanced facial'], ['micro-device', 'device', true, 'Microneedling']]);
-  assert.deepEqual(group(g, 'skincare').brands.map(b => b.name), ['Circadia', 'Face Reality', 'Skin Script', 'GlyMed Plus', 'IMAGE Skincare']);
-  assert.deepEqual(group(g, 'skincare').brands.map(b => b.systems.length), [0, 0, 0, 0, 0], 'a skincare line is not a system');
+  assert.deepEqual(group(g, 'skincare').brands.map(b => b.name), ['Circadia', 'Face Reality', 'Skin Script', 'GlyMed Plus', 'IMAGE Skincare', 'ID Skin', 'Christina', 'Simple Body']);
+  assert.deepEqual(group(g, 'skincare').brands.slice(5).map(b => [b.offers.length, b.systems.length, /minimum/.test(b.account), b.source.startsWith('https://'), b.checkedOn]), [0, 1, 2].map(() => [0, 0, true, true, '2026-11-30']), 'a line to explore: how ordering works and its page, no price and nothing to buy');
+  assert.deepEqual(group(g, 'skincare').brands.map(b => b.systems.length), [0, 0, 0, 0, 0, 0, 0, 0], 'a skincare line is not a system');
   assert.deepEqual(group(g, 'hydro').brands.map(b => [b.name, b.systems.length]), [['Glownar', 7], ['Zemits', 4], ['Hydrafacial', 1], ['Glo2Facial', 2], ['SkinAct', 1]]);
   assert.deepEqual(group(g, 'led').brands.map(b => [b.name, b.systems.map(s => s.priceSeen)]), [['Celluma', [true]], ['LightStim', [false, false]]], 'a price we could not see on the page says so');
   assert.deepEqual(group(g, 'hydro').brands[3].systems.map(s => s.price.kind), ['lease', 'lease'], 'a lease is shown as a lease, never as the price');
@@ -316,7 +317,7 @@ test('malformed saved data is dropped, and a plan saved before this change still
 test('the library on disk is valid, and only published records reach the engine', () => {
   assert.deepEqual(validateLibrary(LIBRARY, CONTEXT), { valid: true, errors: [] });
   const joined = joinLibrary(LIBRARY);
-  assert.deepEqual([joined.brands.length, joined.menuPrices.length, joined.consumables.length, Object.keys(joined.systemSupplies)], [17, 65, 3, ['MMV-026', 'MMV-078', 'MMV-079', 'MMV-080', 'MMV-081', 'MMV-020']]);
+  assert.deepEqual([joined.brands.length, joined.menuPrices.length, joined.consumables.length, Object.keys(joined.systemSupplies)], [20, 65, 3, ['MMV-026', 'MMV-078', 'MMV-079', 'MMV-080', 'MMV-081', 'MMV-020']]);
   assert.equal(joined.brands.some(b => /Mixi|Skinbetter/.test(b.name)), false, 'a draft brand is not shown');
   assert.equal(joined.brands.flatMap(b => b.offers).some(o => /MAX|ORMEDIC|VITAL C|I MASK|Souffle|Student/.test(o.name)), false, 'a product whose page we could not read is held back');
   ['price:castle', 'price:medbeauty-acne', 'price:allura-hydro', 'price:sway-winter-hydrating', 'price:lets-face-it-neck'].forEach(id => assert.equal(joined.menuPrices.some(e => e.id === id), false, id + ' is held back'));
@@ -391,4 +392,15 @@ test('nothing is published that was not read on its own page', () => {
   rejects(l => { l.assets[0].subject = 'brand:nope'; }, /its subject is not a brand, product, ledger record, service or treatment/);
   rejects(l => { l.art.treatments['trt:signature'] = 'sparkles'; }, /unknown treatment or drawing/);
   assert.equal(LIBRARY.products.filter(p => p.status === 'held').every(p => typeof p.withheld === 'string'), true, 'a held record says why it was held');
+});
+
+test('each inspiration kit names its own drawing, and one that names none still gets one', async () => {
+  const { ART } = await import('../scripts/library.mjs');
+  const kits = build(start()).vision.kits;
+  assert.deepEqual(kits.map(k => [k.id, k.art]), [['kit:essential', 'facial'], ['kit:advanced', 'device'], ['kit:medical', 'consultation'], ['kit:boutique', 'body']]);
+  kits.forEach(k => assert.ok(ART.includes(k.art), k.id + ' names a drawing we have'));
+  const bare = JSON.parse(JSON.stringify(K)); bare.kits.forEach(k => { delete k.art; });
+  assert.deepEqual(build(start(), null, bare).vision.kits.map(k => k.art), ['kit', 'kit', 'kit', 'kit']);
+  const bad = JSON.parse(JSON.stringify(K)); bad.kits[0].art = 'Not A Drawing';
+  assert.equal(G.validateKnowledge(bad).valid, false);
 });
