@@ -79,3 +79,16 @@ test('structured product observations distinguish variants and never infer regul
   const conflict=O.structuredProductSnapshot([docs[0].hasVariant[0],{...docs[0].hasVariant[0],name:"Different model"}],"https://example.org/product");
   assert.equal(conflict.records.length,0);assert.equal(conflict.conflicts[0],"sku:A-24");
 });
+
+test('published menu evidence rejects starting prices, mismatched duration and unrelated amounts',()=>{
+  const w={price:100,minutes:60,label:"Signature Facial",basis:"menu"};
+  assert.equal(A.priceEvidence("Signature Facial Price: $100 Duration: 60 min",w),true);
+  assert.equal(A.priceEvidence("Signature Facial $10060 min",w),true);
+  assert.equal(A.priceEvidence("Signature Facial Price: $100+ Duration: 60 min",w),false);
+  assert.equal(A.priceEvidence("Signature Facial Price: from $100 Duration: 60 min",w),false);
+  assert.equal(A.priceEvidence("Signature Facial Price: $100 Duration: 30 min",w),false);
+  assert.equal(A.priceEvidence("Other service Price: $100 Duration: 60 min",w),false);
+  assert.equal(A.priceEvidence("Signature Facial $1000 60 min",w),false);
+  assert.equal(A.priceEvidence("Regular price $1,795.00",{price:1795}),true);
+  assert.equal(A.priceEvidence("Price $49.95",{price:49.95}),true);
+});
