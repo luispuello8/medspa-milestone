@@ -2,6 +2,14 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
+## 2026-11-30, ChatGPT: founder-approved progression and entrepreneurial confidence
+
+- Branch: `chatgpt/adaptive-journey-contract`.
+- Updated the product brief, adaptive contract section 10, mobile guidance standard, and acceptance scenarios A21–A28. Keep the existing low-friction Vision first win. Recommend Identity naturally, including shared business-name and domain inquiries. One fact can contribute to several accomplishments. In-progress glow and text differ from a full flame; no artificial XP, streaks or spending rewards.
+- Founder clarification: emotional support is the purpose of the celebration. Recognize real entrepreneurial work, preserve autonomy, support pauses and build independent confidence. No claims of legal status or readiness from planning alone.
+- 28 proposed acceptance scenarios total; these are not executed implementation tests. No engine, production screens, saved-state schema or deployment changed.
+- Open: canonical engine owner review of contribution references, exact Identity completion, asset storage/privacy and presentation states; integrate separately with cinematic ceremony work.
+
 ## 2026-11-30, ChatGPT: adaptive journey contract for Fable/Claude
 
 - **Branch:** `chatgpt/adaptive-journey-contract`, based on `claude/review-candle-01-integrated` (MMGuide 1.7.1, guide.15, library.7). Contract/acceptance commits `dab6735`, `dd0430b`. Reconcile with the separate cinematic ceremony branch, not the older engine base.
