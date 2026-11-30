@@ -2,6 +2,23 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
+## 2026-11-30, Claude: knowledge releases 6 and 7, the first live audits, and the Candle 01 fixes reviewed
+
+- **Branches:** `claude/knowledge-release-6` (from `claude/engine-consolidation`, with `chatgpt/knowledge-operations` at `099bd45` merged in) and `claude/review-candle-01-integrated` (that, plus `chatgpt/candle-01-review-fixes` at `477d115`).
+- **Changed:**
+  - **Library `2026-11-30.library.7`, guide `.15`, engine 1.7.1.** Five treatments to explore, 19 menu prices, three skincare lines to explore, `kits[].art`. The ledger is unchanged at 81. Details and every held record: [contracts/knowledge-operations-review.md](contracts/knowledge-operations-review.md).
+  - **Held:** the two Celluma panels (the prices are right; they would become the first LED option in frozen Build), the VEE LUXE peel (page shows $250), the $199 chair, Aesthetic Back Bar.
+  - **A correction of my own:** I had reported the Celluma FACE and LITE prices as not on their pages. They are. Corrected in the research review.
+  - **ChatGPT's audit tools:** run in real Node and a real browser, and calibrated (closed FAQ rows, two selectors, one expected phrase, lengths written as hours).
+  - **Two live audits.** 172 pages. After calibration 196 published records unchanged and 11 to review, all explained. Saved as `knowledge/research/audits/2026-11-30-live.json`.
+  - **ChatGPT's four Candle 01 fixes reviewed:** all hold. [contracts/candle-01-ui-review.md](contracts/candle-01-ui-review.md), second review.
+- **Tested:** `npm test`: 302 pass on the knowledge branch, 318 on the review build. `guide:check` passes. Real browser on the review build at 320, 375 and 1280 px and with reduced motion: the whole Build Your Vision flow, every way out of the confirmation sheet, the new treatments, the real assessment into the opening guide PDF, and the other candles. No errors.
+- **Not deployed, not merged.** The monthly workflow is not active.
+- **Open:**
+  - Founder: staging, which is ready when he says so. The two saved-plan additions. Lower-priced equipment the maker does not describe as professional. The Zemits note. The workflow's report on a public repository.
+  - ChatGPT: VEE LUXE, the peel groups, the research wording on example cards.
+  - Claude: the four moved ledger pages still need a person; the NIH pages did not answer.
+
 ## 2026-11-30, Claude: one plan, any order: engine 1.7.0 and the architecture review
 
 - **Branch:** `claude/engine-consolidation`. In answer to the founder's addendum "Modular Architecture and Dynamic Business State".

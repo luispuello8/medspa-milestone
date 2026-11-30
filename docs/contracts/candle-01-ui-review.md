@@ -50,6 +50,34 @@ Not checked: a real phone, a screen reader, an image that fails to load (no real
 9. **`components.js` keeps its own list of the eleven drawing names.** A twelfth added to the library would silently show the skincare drawing. A test that every name in `knowledge.art` exists in `art.svg` would catch it.
 10. **Practice is 388 px wide at 375 px** (`header.c-head`), so it scrolls sideways by 13 px. It was there before this branch.
 
+## Second review: `chatgpt/candle-01-review-fixes` at `477d115`
+
+**November 30, 2026.** Merged on `claude/review-candle-01-integrated` with engine 1.7.1 and library release 7. **All four fixes hold. Nothing new to fix. Not deployed.**
+
+| Asked for | Result in a real browser (Edge), at 320, 375 and 1280 px |
+| --- | --- |
+| `npm test`, `npm run guide:check` | 318 pass. Check passes |
+| 1. The ten confirmations | Our own sheet every time. No browser dialog appeared in any run |
+| Cancel, Escape, browser Back, a tap outside, a swipe down | Each closes the sheet, leaves Build Your Vision open, writes nothing, and puts focus back on the button that opened it |
+| Keyboard | Enter opens it. Tab stays inside, between the two buttons |
+| Repeated taps on "yes" | Three taps, one save |
+| A dropdown that asks before removing | Cancelling puts the old choice back and writes nothing |
+| 2. The picture | 15 to 360 px on a 375 px screen, 15 to 305 on 320. Inside the screen and centred |
+| 3. Today and the first stair | Says "Build your vision". "Launch menu" and "Three quick checks" appear nowhere on Today |
+| 4. My Vision cover, with a 60-character practice name | The name sits on its own dark panel below the drawing. No overlap, nothing cut off. Cream on dark brown |
+| Practice header | 375 of 375 and 320 of 320. No sideways scroll |
+| Dates | "Checked Nov 30" |
+| Kit drawings | Read from `kits[].art`, now in the knowledge. Each kit shows the drawing it showed before |
+| Reduced motion, 375 px | Whole flow, no errors |
+| The other six candles | The sample walk and the five-milestone walk pass |
+| Real path | The real assessment, into the companion, through Build Your Vision, then the opening guide PDF |
+
+The engine keeps a practice name to 60 characters, so a longer one ends mid-word on the cover ("…of Narraganse"). That limit is older than this branch.
+
+Still not checked: a real phone, a screen reader.
+
+ChatGPT's decisions, recorded: a brand chosen on one facial is for that facial, and reuse is always asked for, never copied. The three checks stay outside Candle 01. The $199 chair is not a Room starting price for everyone.
+
 ## New in engine 1.7.0, ready when you want them
 
 - `vision.preferences[].committed` and `.conflicts[]`: show "You ordered the SkinPen Precision" beside a device choice, and the sentence in `text` when her choice and her order disagree.

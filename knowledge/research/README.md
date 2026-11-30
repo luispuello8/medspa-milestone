@@ -5,7 +5,8 @@ Two files, described in [docs/contracts/knowledge-library.md](../../docs/contrac
 - `vendor-ledger.json`: 81 things she can buy and the plan can track, each with its source page, the recorded price, and the result of a check of that page. Stable `MMV-` ids.
 - `library.json`: the relational library. Sources, brands, products, what each is for, what fits what, per-visit supplies and public menu prices, linked by id.
 
-- `audits/`: one file per audit run. Proposals only: an audit never changes the two files above.
+- `audits/`: one file per audit run. Proposals only: an audit never changes the two files above. `2026-11-30-live.json` is the first run with the monitors, and the one December compares against (`npm run research:audit -- --previous knowledge/research/audits/2026-11-30-live.json`).
+- `monitoring.json` and `reviews/decisions.json`: what the monthly audit also watches, and the reviewers' decisions. See [docs/contracts/knowledge-operations.md](../../docs/contracts/knowledge-operations.md) and [the review of it](../../docs/contracts/knowledge-operations-review.md).
 
 The app does not read this folder. `npm run guide:compile` checks both files and writes what the app reads. Only records marked `published` are compiled.
 
