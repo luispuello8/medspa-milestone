@@ -1,2 +1,6 @@
 node_modules/
 .wrangler/
+
+# Internal generated research outputs
+/research-output/
+/previous-audit/
