@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "review_candidate_not_published",
+  "status": "applied_with_holds",
   "baseLibrary": "2026-11-30.library.5",
   "proposedLibrary": "2026-11-30.library.6",
   "asOf": "2026-11-30",
@@ -120,21 +120,6 @@
       "readOn": "2026-11-30",
       "status": "published",
       "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
-      "minutes": 60
-    },
-    {
-      "id": "price:exp1-vee-peel",
-      "service": "peels",
-      "practice": "VEE LUXE SPA",
-      "city": "Seattle",
-      "state": "WA",
-      "label": "Chemical Peel",
-      "amount": 300,
-      "basis": "Chemical peel facial, brand not stated, 60-minute visit",
-      "source": "https://veeluxespa.glossgenius.com/",
-      "readOn": "2026-11-30",
-      "status": "published",
-      "note": "Full visit price; booking deposit applies. Confirm current price.",
       "minutes": 60
     },
     {
@@ -351,18 +336,19 @@
       "note": "Single session, not a package or member rate. Confirm current price."
     }
   ],
-  "scope": "Only the 20 proposed single-session menu observations and five exploration treatment records are eligible for independent review. No new device prices in this candidate; conflicting Celluma evidence held.",
+  "scope": "Historical release-6 candidate closed after canonical review. Five exploration treatments and 19 of 20 menu observations applied in library.6; library.7 is the current reviewed branch baseline. Not a new executable patch.",
   "holds": [
-    "Celluma FACE and LITE Series 2: conflicting public text and independent browser readings. Do not allocate MMV-082/083 or promote either price until exact model, USD market, regular vs sale and browser variant are independently reconciled.",
+    "Celluma FACE and LITE Series 2: regular public prices confirmed by Claude's corrected browser review ($795 and $1,195). Held for professional treatment-room suitability and contextual selection, not a price dispute. Do not allocate provisional IDs or change universal Build minimums.",
     "All remaining advanced device and prescription product identities stay in the research coverage index; no purchase links or scope inference.",
     "Account-only peel and enzyme products have no numerical cost. Do not publish across unrelated treatment cards before exact matching review.",
     "SkinAct chair with included stool remains held until duplicate cost prevention is verified. Earthlite starting prices are not fixed delivered costs.",
     "PRP, PRF, unverified regenerative combinations and model-specific warning letters remain held.",
     "Per-unit, syringe, packages, from prices, membership, and inaccessible menus excluded.",
-    "No new state-specific permission conclusions."
+    "No new state-specific permission conclusions.",
+    "VEE LUXE: original $300 proposal rejected in release 6. $250 reported by newer live browser review; older public-text capture shows $300. Hold pending exact current-row reconfirmation."
   ],
   "withheldDevicePatch": {
-    "reason": "Claude's November 30 browser audit did not find the earlier regular prices. Current public retrieval displays them, but it does not resolve the conflict. Historical proposal retained here, not applied by preview.",
+    "reason": "Corrected review: prices are confirmed. These compact models are held because professional treatment-room suitability is not established and adding them to the ledger would change the frozen LED comparison for all founders. Historical device proposal retained; no ledger records applied.",
     "previous": {
       "sources": [
         {
@@ -470,6 +456,132 @@
         }
       ]
     },
-    "sourceReview": "design/research/candle-01-review-recheck.json"
-  }
+    "sourceReview": "design/research/candle-01-review-recheck.json",
+    "reviewedEvidence": [
+      {
+        "id": "src:celluma-face-series2",
+        "shows": [
+          "On Sale $755",
+          "Was $795"
+        ],
+        "regular": 795,
+        "promo": 755,
+        "reviewedOn": "2026-11-30"
+      },
+      {
+        "id": "src:celluma-lite-series2",
+        "shows": [
+          "On Sale $1,075",
+          "Was $1,195"
+        ],
+        "regular": 1195,
+        "promo": 1075,
+        "reviewedOn": "2026-11-30"
+      }
+    ],
+    "supersedes": "Earlier missing-price report resulted from literal-string matching and numbers belonging to other models, not conflicting exact-model prices."
+  },
+  "application": {
+    "status": "closed_do_not_reapply",
+    "appliedRelease": "2026-11-30.library.6",
+    "reviewedCurrentRelease": "2026-11-30.library.7",
+    "guide": "2026-11-30.guide.15",
+    "reviewedOn": "2026-11-30",
+    "reviewReference": "docs/contracts/knowledge-operations-review.md",
+    "appliedTreatmentIds": [
+      "trt:microdermabrasion",
+      "trt:ipl",
+      "trt:laser-hair-removal",
+      "trt:laser-resurfacing",
+      "trt:muscle-stimulation"
+    ],
+    "appliedMenuIds": [
+      "price:exp1-land-vi",
+      "price:exp1-holistica-sorella",
+      "price:exp1-eden-glow",
+      "price:exp1-tiarra-peel",
+      "price:exp1-sugah-bio",
+      "price:exp1-eden-microderm",
+      "price:exp1-tiarra-microderm",
+      "price:exp1-sugah-microderm",
+      "price:exp2-lbw-bbl",
+      "price:exp2-lbw-hybrid",
+      "price:exp2-lbw-microderm",
+      "price:exp2-lbw-vi-advanced",
+      "price:exp2-cape-ipl",
+      "price:exp2-cape-underarms",
+      "price:exp2-cape-ablative",
+      "price:exp2-dew-underarm",
+      "price:exp2-opulence-neo",
+      "price:exp2-opulence-classic",
+      "price:exp2-imagine-neo"
+    ],
+    "heldMenuIds": [
+      "price:exp1-vee-peel"
+    ],
+    "appliedDeviceIds": [],
+    "counts": {
+      "publishedBrands": 20,
+      "publishedProducts": 28,
+      "publishedMenus": 65,
+      "treatments": 13
+    },
+    "note": "menuPrices and treatments below preserve the applied historical proposal, not pending promotion. Canonical published labels and bases take precedence. Recheck an applied candidate using the audit, not replay."
+  },
+  "withheldMenuReview": [
+    {
+      "id": "price:exp1-vee-peel",
+      "status": "held_pending_current_browser_confirmation",
+      "proposed": {
+        "id": "price:exp1-vee-peel",
+        "service": "peels",
+        "practice": "VEE LUXE SPA",
+        "city": "Seattle",
+        "state": "WA",
+        "label": "Chemical Peel",
+        "amount": 250,
+        "basis": "Chemical peel facial, 60-minute visit",
+        "source": "https://veeluxespa.glossgenius.com/",
+        "readOn": "2026-11-30",
+        "status": "draft",
+        "note": "$50 booking deposit required.",
+        "minutes": 60
+      },
+      "priorProposal": {
+        "id": "price:exp1-vee-peel",
+        "service": "peels",
+        "practice": "VEE LUXE SPA",
+        "city": "Seattle",
+        "state": "WA",
+        "label": "Chemical Peel",
+        "amount": 300,
+        "basis": "Chemical peel facial, brand not stated, 60-minute visit",
+        "source": "https://veeluxespa.glossgenius.com/",
+        "readOn": "2026-11-30",
+        "status": "published",
+        "note": "Full visit price; booking deposit applies. Confirm current price.",
+        "minutes": 60
+      },
+      "evidence": [
+        {
+          "method": "Claude independent browser review",
+          "reviewedOn": "2026-11-30",
+          "reportedAmount": 250,
+          "minutes": 60,
+          "deposit": 50,
+          "reference": "docs/contracts/knowledge-operations-review.md"
+        },
+        {
+          "method": "ChatGPT public text retrieval, crawled last month",
+          "attemptedOn": "2026-11-30",
+          "observedAmount": 300,
+          "minutes": 60,
+          "deposit": 50,
+          "url": "https://veeluxespa.glossgenius.com/services",
+          "note": "Older cached reading does not supersede live browser review."
+        }
+      ],
+      "reason": "Use the newer live-browser $250 as the proposed correction, but retain the hold until the exact current menu row is confirmed again. Deposit is not the service price."
+    }
+  ]
 }
