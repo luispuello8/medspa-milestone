@@ -216,7 +216,7 @@ test('public menu prices are examples: a range needs three practices with the sa
   assert.deepEqual(of('trt:hydrating')[0], ['A 60-minute visit', 2, 2, null, null, 'thin'], 'two practices are not a range');
   assert.deepEqual(of('trt:hydro')[0], ['A 60-minute visit', 1, 2, null, null, 'thin'], 'two lines from one practice count as one practice');
   assert.deepEqual(svc(g, 'micro').examples.map(e => [e.basis, e.count, e.states, e.low, e.high]), [['Face only, one visit', 5, 2, 200, 400], ['Face and neck, one visit', 3, 2, 250, 550], ['One visit, area not stated', 1, 1, null, null]], 'different body areas are never mixed');
-  assert.deepEqual([svc(g, 'peels').research.plan, svc(g, 'peels').examples.length], [false, 2], 'a service we have not researched can still show what practices publish');
+  assert.deepEqual([svc(g, 'peels').research.plan, svc(g, 'peels').examples.length, svc(g, 'peels').examples.some(e => e.low !== null || e.suggested !== null)], [false, 8, false], 'a service we have not researched can still show what practices publish, one practice at a time');
   g.vision.services.flatMap(sv => sv.examples.concat(...sv.treatments.map(t => t.examples))).forEach(e => {
     e.items.forEach(item => { assert.match(item.source, /^https:\/\//); assert.equal(item.checkedOn, '2026-11-30'); assert.match(item.where, /^[A-Za-z .]+, [A-Z]{2}$/); assert.equal(item.practice, undefined); assert.equal(item.p, undefined); });
   });
@@ -283,7 +283,9 @@ test('every service says outright what we have and have not researched', () => {
   assert.deepEqual(svc(g, 'skin').research, { plan: true, brands: true, system: false, prices: true, treatments: true });
   assert.deepEqual(svc(g, 'micro').research, { plan: true, brands: true, system: true, prices: true, treatments: false });
   assert.deepEqual(svc(g, 'inject').research, { plan: false, brands: false, system: false, prices: false, treatments: true });
-  assert.deepEqual(svc(g, 'body').research, { plan: false, brands: false, system: false, prices: false, treatments: false });
+  // Release 6 lists treatments to explore under these two, with menu prices of their own. Nothing else is known.
+  assert.deepEqual(svc(g, 'devices').research, { plan: false, brands: false, system: false, prices: true, treatments: true });
+  assert.deepEqual(svc(g, 'body').research, { plan: false, brands: false, system: false, prices: true, treatments: true });
 });
 
 test('her choices and prices survive the server; her own words do not leave her device', () => {
@@ -314,7 +316,7 @@ test('malformed saved data is dropped, and a plan saved before this change still
 test('the library on disk is valid, and only published records reach the engine', () => {
   assert.deepEqual(validateLibrary(LIBRARY, CONTEXT), { valid: true, errors: [] });
   const joined = joinLibrary(LIBRARY);
-  assert.deepEqual([joined.brands.length, joined.menuPrices.length, joined.consumables.length, Object.keys(joined.systemSupplies)], [17, 46, 3, ['MMV-026', 'MMV-078', 'MMV-079', 'MMV-080', 'MMV-081', 'MMV-020']]);
+  assert.deepEqual([joined.brands.length, joined.menuPrices.length, joined.consumables.length, Object.keys(joined.systemSupplies)], [17, 65, 3, ['MMV-026', 'MMV-078', 'MMV-079', 'MMV-080', 'MMV-081', 'MMV-020']]);
   assert.equal(joined.brands.some(b => /Mixi|Skinbetter/.test(b.name)), false, 'a draft brand is not shown');
   assert.equal(joined.brands.flatMap(b => b.offers).some(o => /MAX|ORMEDIC|VITAL C|I MASK|Souffle|Student/.test(o.name)), false, 'a product whose page we could not read is held back');
   ['price:castle', 'price:medbeauty-acne', 'price:allura-hydro', 'price:sway-winter-hydrating', 'price:lets-face-it-neck'].forEach(id => assert.equal(joined.menuPrices.some(e => e.id === id), false, id + ' is held back'));

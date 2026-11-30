@@ -119,12 +119,13 @@ export function priceEvidence(raw,w){
       if(/(?:from|starting at|as low as)\s*$/.test(before))continue;
       if(/^\s*\+/.test(t.slice(m.index+m[0].length)))continue;
       if(w.minutes){
-        const after=t.slice(m.index,Math.min(t.length,m.index+m[0].length+110));
+        // "One 30-minute session" is a length too, and a practice may print it a sentence after the price. The next price ends the search.
+        const after=t.slice(m.index,Math.min(t.length,m.index+m[0].length+200));
         const next=after.slice(m[0].length).search(/\$/);
         const window=next<0?after:after.slice(0,m[0].length+next);
-        if(!new RegExp('(?:^|[^\\d])'+w.minutes+'\\s?min(?:ute)?s?\\b').test(window)&&!new RegExp(w.minutes+'\\s?min(?:ute)?s?\\b$').test(m[0])){
+        if(!new RegExp('(?:^|[^\\d])'+w.minutes+'[\\s-]?min(?:ute)?s?\\b').test(window)&&!new RegExp(w.minutes+'\\s?min(?:ute)?s?\\b$').test(m[0])){
           // Some menus print the duration immediately before the price.
-          if(!new RegExp('(?:^|[^\\d])'+w.minutes+'\\s?min(?:ute)?s?\\b[^$]{0,60}$').test(before.slice(-90)))continue;
+          if(!new RegExp('(?:^|[^\\d])'+w.minutes+'[\\s-]?min(?:ute)?s?\\b[^$]{0,60}$').test(before.slice(-90)))continue;
         }
       }
     }

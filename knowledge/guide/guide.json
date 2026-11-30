@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-11-30.guide.13",
+  "id": "2026-11-30.guide.14",
   "reviewBy": "2027-05-29",
   "areas": [
     {
@@ -2670,6 +2670,36 @@
       "service": "inject",
       "name": "Dermal filler services",
       "note": "We have not researched what this needs yet."
+    },
+    {
+      "id": "trt:microdermabrasion",
+      "service": "skin",
+      "name": "Microdermabrasion",
+      "note": "Exploration only. Confirm license scope, training, equipment and facility requirements before offering."
+    },
+    {
+      "id": "trt:ipl",
+      "service": "devices",
+      "name": "IPL / BBL",
+      "note": "Exploration only. Confirm license scope, training, equipment and facility requirements before offering."
+    },
+    {
+      "id": "trt:laser-hair-removal",
+      "service": "devices",
+      "name": "Laser hair removal",
+      "note": "Exploration only. Confirm license scope, training, equipment and facility requirements before offering."
+    },
+    {
+      "id": "trt:laser-resurfacing",
+      "service": "devices",
+      "name": "Laser resurfacing",
+      "note": "Exploration only. Confirm license scope, training, equipment and facility requirements before offering."
+    },
+    {
+      "id": "trt:muscle-stimulation",
+      "service": "body",
+      "name": "Muscle stimulation",
+      "note": "Exploration only. Confirm license scope, training, equipment and facility requirements before offering."
     }
   ],
   "kits": [
