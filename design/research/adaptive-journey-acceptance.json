@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "proposal-1",
+  "status": "proposed_for_engine_owner_review",
+  "note": "Acceptance scenarios, not a second engine. Dates and durations are illustrative unless sourced; A13/A14 synthetic only.",
+  "cases": [
+    {
+      "id": "A01",
+      "title": "Distant founder",
+      "given": "Planning, 12 months away, services chosen, no immediate commitment or verified deadline.",
+      "expect": "Recommend requirements discovery, budgeting or suitable research. Registration, insurance activation, software subscriptions and equipment orders are not assigned mandatory near-term deadlines without an evidence-based dependency."
+    },
+    {
+      "id": "A02",
+      "title": "Close to opening",
+      "given": "Same target 60 days away; business, suitable space, equipment ownership and relevant coverage reported individually.",
+      "expect": "Recognize each established/reported item. Prioritize missing applicable requirements and actual lead times. Never ask her to purchase owned equipment or repeat verified work."
+    },
+    {
+      "id": "A03",
+      "title": "Same date, different preparation",
+      "given": "Two founders both targeting the same day; one has established the necessary foundations, the other has major unknowns.",
+      "expect": "Different next actions and reasons. No readiness decision based solely on time horizon or number of candles."
+    },
+    {
+      "id": "A04",
+      "title": "No target date",
+      "given": "Explorer with no desired opening date and no current obligation.",
+      "expect": "No invented filing/purchasing due date or opening forecast. Suggest research or a working vision; optional review date. All candles are accessible."
+    },
+    {
+      "id": "A05",
+      "title": "Real early dependency",
+      "given": "Distant target, a documented earlier prerequisite or contractual obligation.",
+      "expect": "Surface the actual deadline and reason even if opening is far away. No blanket rule to delay all paid actions."
+    },
+    {
+      "id": "A06",
+      "title": "No vision yet; urgent obligation",
+      "given": "Founder has an urgent existing order, coverage renewal or recorded deadline but no saved vision.",
+      "expect": "Urgent action can take precedence; Vision remains available as the recommended foundation. No forced funnel."
+    },
+    {
+      "id": "A07",
+      "title": "Working name",
+      "given": "Enter, edit or leave practice_name blank in Vision.",
+      "expect": "Same field drives My Vision and Branding; optional; no implication of registration, name clearance or domain ownership. Shareable snapshot strips the name and private notes."
+    },
+    {
+      "id": "A08",
+      "title": "Reported business progress",
+      "given": "Assessment foundation=started or reviewed; no item-level evidence.",
+      "expect": "Show reported progress and invite confirmation of specifics without falsely completing or invalidating historic milestones. Legal and operational readiness remain separate."
+    },
+    {
+      "id": "A09",
+      "title": "Remove all opening services",
+      "given": "Original assessment includes injectables; remove the only opening service.",
+      "expect": "Effective opening scope stays empty, no resurrected service-specific prospective obligations. Existing paid costs, orders, relevant past requirements and recorded answers remain in history."
+    },
+    {
+      "id": "A10",
+      "title": "Add or defer treatment",
+      "given": "Add a treatment, then move it to later, then reopen it.",
+      "expect": "Recompute applicable needs and confirmation questions. Restore retained facts, not false permission. Existing orders, quotes and spending stand; conflicts visible."
+    },
+    {
+      "id": "A11",
+      "title": "Parallel work",
+      "given": "Lease review or professional reply pending; brand exploration and equipment comparison have no hard dependency on the reply.",
+      "expect": "Show waiting/follow-up and independent options now. Block only the affected commitment. No entire candle lock based solely on order."
+    },
+    {
+      "id": "A12",
+      "title": "Unknown critical lead time",
+      "given": "Required external approval duration unknown; otherwise few tasks remain.",
+      "expect": "Needs information or at-risk when supported. No definite feasible date or invented average. Suggest confirming the duration and follow-up."
+    },
+    {
+      "id": "A13",
+      "title": "Known deadline conflict",
+      "given": "Synthetic test only: an evidence-backed prerequisite cannot finish by the chosen target.",
+      "expect": "Flag actual conflict. Keep the original target and actual dates. Offer review, never silently cap the prerequisite date to target."
+    },
+    {
+      "id": "A14",
+      "title": "Independent paths",
+      "given": "Synthetic test only: two independent tasks take 10 and 20 calendar days and both must finish before a 5-day successor; all prerequisites ready.",
+      "expect": "Earliest modeled completion is 25 days, not 35; explain assumptions. No use of this synthetic duration as a real industry deadline."
+    },
+    {
+      "id": "A15",
+      "title": "Change opening date",
+      "given": "Move a distant date nearer, then later, with an existing order, quote, founder-set due date and on-file requirement.",
+      "expect": "Recompute only derived windows and recommendation order. Preserve actual dates, quote validity, commitment history, cost and manual due dates. Flag conflicts."
+    },
+    {
+      "id": "A16",
+      "title": "Unknown and insufficient capital",
+      "given": "No capital entered; then limited capital and a more expensive proposed system.",
+      "expect": "Unknown is not zero/unlimited; no automatic purchase or financing. Show affordable suitable alternatives or phasing; keep historical spending intact."
+    },
+    {
+      "id": "A17",
+      "title": "Compare vs activate",
+      "given": "Research insurance or booking software and save a preferred option; later explicitly activate or pay.",
+      "expect": "Comparison does not create an active charge or completed commitment. Distinguish prospective recurring cost from active expense in one financial path."
+    },
+    {
+      "id": "A18",
+      "title": "Milestone completion history",
+      "given": "Complete an outcome explicitly, reopen for a new requirement, finish review and revisit.",
+      "expect": "Keep original litOn and existing completion history; show review status; no repeated cinematic first-completion sequence. New review cannot certify readiness."
+    },
+    {
+      "id": "A19",
+      "title": "Unsupported jurisdiction",
+      "given": "Choose a role/state/service without verified jurisdiction-specific evidence.",
+      "expect": "Show exact unknown and official inquiry route; no unsupported permission, requirement, cost or duration. Don't extrapolate from another state."
+    },
+    {
+      "id": "A20",
+      "title": "Determinism and shared plan",
+      "given": "Identical final founder facts obtained in different orders; reopen Today, Journey, Practice, Build, Calendar and PDF.",
+      "expect": "Derived recommendations agree for equivalent facts and date. No screen-level timing logic, duplicate cost record or second plan. Existing saved-plan fixture still reads safely."
+    }
+  ]
+}
