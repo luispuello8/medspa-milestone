@@ -177,7 +177,7 @@
   }
   var DECIDE = { 'dec:biz-help': 'Choose who helps me set up', 'dec:space-type': 'Compare kinds of space', 'dec:email': 'Compare my email options', 'dec:booking': 'Compare my software options', 'dec:brand-feel': 'Choose how my practice feels', 'dec:logo': 'Decide on my logo', 'dec:skincare': 'Compare skincare lines', 'dec:room-buy': 'Decide how to furnish my room', 'dec:bed': 'Compare treatment beds' };
   function decideCta(d) { return DECIDE[d.id] || 'Decide: ' + d.title; }
-  function nextCta(n) { if (!n) return ''; if (n.kind === 'menu') return 'Review my opening services'; if (n.kind === 'decision') return decideCta(n); var s = null; guide().areas.some(function (a) { s = a.steps.find(function (x) { return x.id === n.id; }); return !!s; }); return s ? stepCta(s) : n.title; }
+  function nextCta(n) { if (!n) return ''; if (n.kind === 'menu') return 'Build my vision'; if (n.kind === 'decision') return decideCta(n); var s = null; guide().areas.some(function (a) { s = a.steps.find(function (x) { return x.id === n.id; }); return !!s; }); return s ? stepCta(s) : n.title; }
 
   /* Things worth her attention, each one computed from her own plan. Never filler. */
   function insights(g) {
@@ -248,7 +248,7 @@
     return a ? 'You’re working on ' + (WHERE[a.id] || a.name.toLowerCase()) + '. ' + C.word(left) + ' ' + C.plural(left, 'candle') + ' to go.' : C.headline(g, r);
   }
   function nextPrep(g, n) {
-    if (n.kind === 'menu') return { art: 'menu', kicker: 'Your next move', title: 'Choose your launch menu', text: 'One service at a time. Three quick checks each, and we show what every choice changes in your room, your costs and your steps.', meta: nextCta(n), act: 'menu', v: '' };
+    if (n.kind === 'menu') return { art: 'menu', kicker: 'Your next move', title: 'Build your vision', text: 'Imagine your future practice. Define your services, explore brands and equipment, and set your own proposed prices.', meta: nextCta(n), act: 'menu', v: '' };
     if (n.kind === 'decision') {
       var d = decisionOf(g, n.id), withPhoto = d && d.options.find(function (o) { return o.product && pic(o.product.record); });
       return { art: 'compass', photo: withPhoto ? photo(withPhoto.product.record, 'bed', 'is-thumb') : '', kicker: 'Your next decision', title: n.title, text: d && d.options.length ? 'We narrowed it to ' + C.word(d.options.length).toLowerCase() + ' good options' + (d.options.some(function (o) { return o.pick; }) ? ' and picked one for you, with the reason.' : ', with real prices where we have checked them.') : 'We’ll recommend one and show you why.', meta: nextCta(n), act: 'decide', v: n.id };
@@ -273,7 +273,7 @@
   function journeyView() {
     var g = guide(), r = C.road(g), n = g.next, next;
     if (!n) next = card('Every candle is lit', 'Your plan is prepared.', 'Your requirements list and calendar are in Practice. Only your board, insurer and adviser can confirm what you still need before you open.', '', '');
-    else if (n.kind === 'menu') next = card('Your first decision · 3 min', 'What will you open with?', 'What you open with decides your room, your suppliers and your costs. We’ll go one service at a time.', nextCta(n), 'menu');
+    else if (n.kind === 'menu') next = card('Candle 01 · Your vision', 'What kind of practice will you build?', 'Define, personalize and give your services a value. Your vision will grow with your business.', nextCta(n), 'menu');
     else if (n.kind === 'decision') next = card('Next · one decision · ' + dueText(n), n.title, n.why, nextCta(n), 'decide', n.id);
     else next = card('Next · ' + n.minutes + ' min · ' + dueText(n), n.title, n.why, nextCta(n), 'steps', n.areaId + '|' + n.id);
     var miles = C.ahead(g, 5), t = g.timing;
@@ -341,7 +341,40 @@
     if (kind === 'sheet') dragToDismiss(wrap);
     return wrap;
   }
-  function close() { if (stack.length) history.back(); }
+  function close() {
+    if (!stack.length) return;
+    var top = stack[stack.length - 1];
+    if (top._mmConfirm) {
+      if (top._closeRequested) return;
+      top._closeRequested = true;
+    }
+    history.back();
+  }
+  /* Reuse the same sheet, history, focus trap and dismissal path as the rest of the companion.
+     A dismissal by Back, Escape, scrim or swipe is always a cancellation, never a plan write. */
+  function confirmSheet(options, onResult) {
+    var o = options || {}, accepted = false, resolved = false, opener = document.activeElement;
+    var wrap = openLayer('sheet', o.title || 'Review change',
+      '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body mmv-confirm-body">' +
+      '<p class="mmv-confirm-kicker">Your vision</p><h2>' + esc(o.title || 'Review change') + '</h2>' +
+      '<p class="mmv-confirm-message">' + esc(o.message || '') + '</p>' +
+      '<div class="mmv-confirm-actions"><button type="button" class="c-btn" data-mm-confirm="yes">' + esc(o.acceptLabel || 'Continue') + '</button>' +
+      '<button type="button" class="c-btn is-quiet" data-mm-confirm="no">' + esc(o.cancelLabel || 'Keep as is') + '</button></div></div>', 'mmv-confirm');
+    wrap._mmConfirm = true;
+    wrap._then = function () {
+      if (resolved) return;
+      resolved = true;
+      if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+      if (typeof onResult === 'function') onResult(accepted);
+    };
+    wrap.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-mm-confirm]');
+      if (!b || stack[stack.length - 1] !== wrap || wrap._closeRequested) return;
+      accepted = b.getAttribute('data-mm-confirm') === 'yes';
+      close();
+    });
+    return wrap;
+  }
   window.addEventListener('popstate', function () {
     var wrap = stack.pop(); if (!wrap) return;
     wrap.classList.remove('is-open'); wrap.classList.add('is-closing');
@@ -1429,7 +1462,7 @@
     recall: function (key) { return Object.prototype.hasOwnProperty.call(ui.kept, key) ? ui.kept[key] : ''; },
     openFlow: function (label, tag) { return openLayer('flow', label, flowShell(tag || '', 0, 0)); },
     openSheet: function (label, html, tall) { return openLayer('sheet', label, '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body">' + (html || '') + '</div>', tall ? 'is-tall' : ''); },
-    swap: swap, setSegs: setSegs, close: close, closeThen: closeThen, toast: toast, buzz: buzz, after: after, refresh: refresh,
+    swap: swap, setSegs: setSegs, close: close, closeThen: closeThen, confirmSheet: confirmSheet, toast: toast, buzz: buzz, after: after, refresh: refresh,
     esc: esc, fmt: fmt, money: money, candle: candle, art: art, icon: icon, thumb: thumb, vmark: vmark,
     nextCta: nextCta, startDecision: function (id, layer) { decisionFlow(id, layer); }, startSteps: function (areaId, stepId, layer) { stepFlow(areaId, stepId, layer); }, openArea: function (id) { areaSheet(id); }, openNeed: function (id) { needSheet(id); }, showTab: function (t) { show(t); }
   };
