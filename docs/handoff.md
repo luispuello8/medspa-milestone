@@ -2,6 +2,13 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
+## 2026-11-30, ChatGPT: shared cinematic Candle 01 completion
+
+- **Branch:** `chatgpt/cinematic-candle-ceremony`, implementation/contract commit `4982ad8a9e2db98c5e39ae16fd03684e87cc521d`, based on `chatgpt/candle-01-review-fixes`.
+- **Changed:** original layered SVG candle scene, finite ignition/lighting/flame/camera/text/staircase sequence, optional original synthesized audio, reduced-motion/skip and lifecycle cleanup. Shared presentation module `public/companion/candle-ceremony.js` and CSS; only Candle 01 integrated. Reads actual road state; does not write the plan. First saved vision triggers it once; revisions and reopening do not replay. Other six candles, engine and knowledge unchanged.
+- **Tested:** 23 targeted cases, 361 assertions, zero failures against MMGuide 1.7.0 in isolated JavaScript harness; audio mocked. No actual browser, listening, full npm suite or guide:check run on this branch yet.
+- **Open:** Fable/Claude real-browser and audio verification, full regression, founder staging approval. See [contracts/candle-ceremony.md](contracts/candle-ceremony.md). Reuse for Candle 02 when that milestone is opened for development. No merge/deployment.
+
 ## 2026-11-30, Claude: one plan, any order: engine 1.7.0 and the architecture review
 
 - **Branch:** `claude/engine-consolidation`. In answer to the founder's addendum "Modular Architecture and Dynamic Business State".
