@@ -6,7 +6,7 @@ Founder direction, November 30, 2026. Draft for joint review. This is not a new 
 
 The seven candles are stable representations of meaningful business accomplishments. They are not seven mandatory chronological forms. Vision is the recommended foundation, never a blanket gate. A founder can work on any relevant area while waiting for something else. The engine recommends the most useful next action based on actual facts, not the next stair's position.
 
-Vision establishes a working name, planned services and treatments, intentions, preferences and proposed prices. Ask for the working name once, optionally, using the existing practice_name blank and setBlank. "I haven't decided" is valid. A working name does not imply name availability, a reserved domain, trademark rights or a registered entity. Reuse it throughout the existing plan; do not create a second name field for branding. If legal name is later needed, distinguish it explicitly in a reviewed schema proposal. Preserve local-only handling of personal text.
+Vision remains the existing low-friction first accomplishment: planned services and treatments, intentions, preferences and proposed prices. Do not lengthen Candle 01 with mandatory naming or identity questions. If a working name already exists, recognize it; the next recommended creative accomplishment, Identity (the existing Branding area), is the natural place to ask for it. Reuse the existing practice_name blank and setBlank; "I haven't decided" is valid during exploration. A working name is not name availability, a reserved domain, trademark rights or a registered entity. If legal name is later needed, distinguish it explicitly in a reviewed schema proposal. Preserve local-only handling of personal text.
 
 Do not require an explorer to register a company, purchase supplies, sign a lease, activate insurance or subscribe to software simply to see or explore the next candle. Do not make an advanced founder repeat completed work. Do not delay an obligation or long-lead prerequisite just because her target is far away.
 
@@ -106,3 +106,34 @@ The accompanying scenarios define expected behaviors, not a second executable re
 Must pass: current full npm and guide:check, saved-plan compatibility, cross-module changes in both directions, unchanged orders/spending/history, requirement applicability including empty effective menu, date changes, missing and conflicting information, parallel tasks, no fabricated lead time, no duplicate costs, historical milestone completion, and privacy. Browser test all affected screens at 320/375/1280 and reduced motion. Do not redesign the assessment, PDF or remaining milestone screens as part of this draft. Existing app remains unchanged until integration and founder review.
 
 No production changes, legal findings or timeline promises were made in this proposal.
+
+
+## 10. Founder-approved direction: meaningful reward progression
+
+Keep Candle 01 accessible as the first real win. Identity is a natural next recommendation, not a compulsory next candle or a new area ID. It may require more creative decisions because the resulting working identity is valuable: name, palette, typography and logo choice/upload. Exact completion criteria and safe local asset handling require review before implementation. Existing identity is recognized; no forced redesign.
+
+The game analogy is about visible value and earned accomplishment. Early small wins make the product familiar. Later meaningful business outcomes may naturally take longer. Do not make tasks artificially difficult or add invented work to lengthen a milestone. Do not equate money spent, hours spent, repeat clicks, or time in the app with meaningful progress. Do not introduce a numeric XP system, streak pressure or paid rewards without a separate product decision.
+
+An individual action can contribute to multiple accomplishments through stable references to one authoritative saved fact. For example:
+- A working name supports Identity and editable materials.
+- A recorded business-name search supports Identity and Business.
+- A recorded domain inquiry supports Identity and Digital.
+- Chosen brand colors and typography support Identity and later digital materials.
+- Recorded social-handle research supports Identity and Digital where relevant.
+
+These are illustrative relationships to implement only through the canonical knowledge/engine, not screen arithmetic. A search can be recorded even when the result is unavailable or inconclusive. Distinguish inquiry attempted, result observed, needs further confirmation, actual reservation/registration/purchase, and historical commitment. A search never establishes legal clearance, ownership or operating readiness. A changed name creates review work for dependent checks without destroying earlier findings, registered entities, purchased domains or accounts. Recognize actual existing commitments rather than replacing them.
+
+Do not add a second progress store. Derive a milestone's presentation from applicable, meaningful evidence references and its explicit completion predicate. One saved action may advance several candles, but cannot be counted twice inside one accomplishment. Re-saving or reopening the same fact cannot farm rewards. Research activity does not satisfy a commitment predicate. Unresolved required facts remain visible. Non-applicable and unknown requirements stay distinct.
+
+Proposed visual states:
+- Unstarted: unlit candle, neutral platform.
+- In progress: subtle warm glow around the platform/candle; wick remains unlit, with readable "In progress" state.
+- Newly completed: full flame and the shared cinematic ceremony, only once on explicit successful completion.
+- Completed: stable full flame with original achievement date.
+- Review needed: retain achievement and date; add a visible text/icon review cue for new work. Do not erase history or replay the first-completion ceremony.
+
+Small wins use a brief saved confirmation, an updated visual artifact or restrained glow/haptic (where supported). Reward a meaningful new fact, not navigation, repeated saves, or spending. Do not queue several distracting ceremonies for a single action. If an action contributes to another candle, acknowledge that gently without forcing navigation. A glow or progress count measures work recorded, not compliance, professional approval or opening readiness. Never convey state by brightness or color alone. Reduced motion gives the same information immediately.
+
+The recommended path alternates creative momentum and appropriate business preparation while honoring deadlines and actual prerequisites. During an external wait, offer useful independent actions such as refining identity, researching domains, recording social handles, comparing tools or preparing materials. These are options, not busywork. Paid activation, business formation and public launch remain distinct commitments with their own timing and checks.
+
+Keep all seven stable area IDs and five destinations. No forced renumbering or production screen changes in this addendum. The canonical engine owner should propose shared contribution references, completion predicates and history-safe presentation output before implementing new candle screens.
