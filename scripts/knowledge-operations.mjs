@@ -8,17 +8,17 @@ export const DISPOSITIONS = ['confirm','correction-needed','hold','retire','unre
 export const ACTIONABLE = ['changed','moved','blocked','stale','not_checked'];
 const live = xs => list(xs).filter(x=>x.status==='published');
 export function reviewQueue(audit, decisions=[]){
-  const events=list(audit.events), latest=new Map();
+  const events=[...list(audit.events),...list(audit.monitoring?.events)], latest=new Map();
   for(const d of decisions){if(d.runId===audit.runId)latest.set(d.eventId,d);}
   const rank={high:0,normal:1,low:2};
-  return events.filter(e=>e.recordStatus==='published'&&ACTIONABLE.includes(e.status)).map(e=>{
+  return events.filter(e=>['published','monitor'].includes(e.recordStatus)&&ACTIONABLE.includes(e.status)).map(e=>{
     const d=latest.get(e.eventId);
     const state=!d||d.disposition==='unresolved'?'open':d.disposition==='confirm'?'reviewed':'needs-change';
     return {...e,decision:d||null,reviewState:state};
   }).sort((a,b)=>(rank[a.severity]??3)-(rank[b.severity]??3)||a.recordId.localeCompare(b.recordId)||a.sourceUrl.localeCompare(b.sourceUrl));
 }
 export function addReview(audit,history,input){
-  if(!audit.runId||!list(audit.events).some(e=>e.eventId===input.eventId))throw Error('Unknown audit event');
+  if(!audit.runId||![...list(audit.events),...list(audit.monitoring?.events)].some(e=>e.eventId===input.eventId))throw Error('Unknown audit event');
   if(!DISPOSITIONS.includes(input.disposition))throw Error('Invalid disposition');
   if(!String(input.reviewedBy||'').trim()||!String(input.reason||'').trim()||!date(input.reviewedOn))throw Error('Reviewer, date and reason required');
   if(input.disposition==='confirm'&&(!Array.isArray(input.evidence)||!input.evidence.length||input.evidence.some(e=>!/^https:\/\//.test(e.url||'')||!String(e.shows||'').trim())))throw Error('Confirmation requires exact evidence and source');
@@ -65,4 +65,44 @@ export function compareWatch(w,observed){
   if(!w.expected||!normalize(w.expected))return {status:'not_checked',note:'No reviewed baseline'};
   if(actual.includes(normalize(w.expected)))return {status:'unchanged',note:'Scoped evidence present; not human approval'};
   return {status:'changed',candidateObservation:{scopedText:actual.slice(0,1500)},note:'Baseline absent in identified scope; review required'};
+}
+
+// Review configured discovery roots. An absent/failed previous snapshot is not a baseline.
+export function discoveryDelta(target,current,previous){
+  const ok=x=>x?.status==='observed'&&Array.isArray(x.links)&&x.links.length>0;
+  if(!ok(current))return {id:target.id,status:'not_checked',added:[],missing:[],note:'No complete current catalog observation'};
+  if(!ok(previous))return {id:target.id,status:'baseline',added:[],missing:[],note:'First observation; not evidence of new products'};
+  const key=x=>x.url;
+  const before=new Map(previous.links.map(x=>[key(x),x])),after=new Map(current.links.map(x=>[key(x),x]));
+  return {id:target.id,status:'compared',added:current.links.filter(x=>!before.has(key(x))),missing:previous.links.filter(x=>!after.has(key(x))),renamed:current.links.filter(x=>before.has(key(x))&&before.get(key(x)).label!==x.label).map(x=>({url:x.url,before:before.get(x.url).label,after:x.label})),note:'Candidates only; missing link is not proof of discontinuation.'};
+}
+export function mergeMonitorPages(index,config){
+  const rows=new Map(index.map(r=>[r.url,{...r,watches:[],discoveries:[]}]));
+  const add=(item,kind)=>{if(!/^https:\/\/[^/]+/.test(item.url||''))throw Error('Invalid monitor URL '+item.id);if(!rows.has(item.url))rows.set(item.url,{url:item.url,readOn:'',triedOn:'',wants:[],records:[],watches:[],discoveries:[]});rows.get(item.url)[kind].push(item)};
+  for(const w of list(config.watches))add(w,'watches');
+  for(const d of list(config.discovery))add(d,'discoveries');
+  return [...rows.values()];
+}
+export function monitoringReport(config,pages,previous={},run){
+  const read=url=>pages instanceof Map?pages.get(url):pages[url];
+  const events=[],snapshots=[],deltas=[];
+  for(const w of list(config.watches)){
+    const page=read(w.url);
+    const valid=page&&!page.error&&!page.movedTo&&page.status>=200&&page.status<400;
+    const x=valid?compareWatch(w,page.scoped?.[w.id]):{status:'not_checked',note:'Source not available at recorded address'};
+    events.push({eventId:run.runId+'|watch|'+w.id,recordId:w.subject,recordKind:'watch',recordStatus:'monitor',field:w.field,sourceUrl:w.url,status:x.status,attemptedAt:page?run.today:null,lastVerifiedAt:w.baselineOn||null,previousObservation:[w.expected].filter(Boolean),candidateObservation:x.candidateObservation||null,severity:w.severity||'normal',note:x.note,reviewDisposition:'pending'});
+  }
+  for(const t of list(config.discovery)){
+    const page=read(t.url);
+    const ok=page&&!page.error&&!page.movedTo&&page.status>=200&&page.status<400&&page.catalogs?.[t.id]?.links?.length&&!page.catalogs[t.id].truncated;
+    const current=ok?{id:t.id,status:'observed',observedOn:run.today,links:page.catalogs[t.id].links}:{id:t.id,status:'not_checked',observedOn:run.today,links:[],note:'Catalog unavailable, empty, moved or incomplete'};
+    // Preserve a last successful snapshot across an intermittent failure, but never call it current.
+    const previousItem=list(previous.discoverySnapshots).find(x=>x.id===t.id);
+    const baseline=previousItem?.status==='observed'?previousItem:previousItem?.lastSuccessful;
+    if(!ok&&baseline)current.lastSuccessful=baseline;
+    const delta=discoveryDelta(t,current,baseline);
+    snapshots.push(current);deltas.push(delta);
+    for(const [kind,entries] of [['new-link',delta.added],['missing-link',delta.missing],['renamed-link',delta.renamed||[]]])for(const entry of entries)events.push({eventId:run.runId+'|'+t.id+'|'+kind+'|'+entry.url,recordId:t.id,recordKind:'discovery',recordStatus:'monitor',field:kind,sourceUrl:t.url,status:'changed',attemptedAt:run.today,lastVerifiedAt:null,previousObservation:[],candidateObservation:entry,severity:'normal',note:'Discovery candidate, not a published fact or recommendation',reviewDisposition:'pending'});
+  }
+  return {events,discoverySnapshots:snapshots,discoveryDeltas:deltas};
 }
