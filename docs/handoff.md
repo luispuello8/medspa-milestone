@@ -2,6 +2,14 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
+## 2026-11-30, ChatGPT: reconcile independently reviewed releases 6 and 7
+
+- **Branch:** `chatgpt/knowledge-release-reconciliation`, based on `claude/review-candle-01-integrated` (library.7, guide.15, engine 1.7.1). Research/presentation handoff: `eb01ad8`, historical handoff superseded at `2cd8ddb`.
+- **Changed:** closed candidate as applied with five treatments and 19 menus; corrected Celluma hold from price dispute to treatment-room fit; preserved VEE $300 history and Claude's $250 correction as held; proposed consolidated sparse menu display without mixing comparison bases; 19 note and 12 basis wording edits proposed in `design/research/menu-presentation-reconciliation.json`.
+- **Tested:** 41 in-memory JS harness checks with actual engine/library validators; no failures; no changes to canonical price, evidence, label or comparison partitions. Public text rechecks matched eight published peel rows; VEE cached text remains $300, not a fresh independent confirmation of $250. No browser or full npm run here.
+- **Open:** Claude recheck VEE exact current row; apply wording through canonical owner/compiler; consolidate thin examples in shared UI; verify cinema branch before staging if included; founder decisions on staging, saved-plan additions, contextual low-cost options and neutral vendor due diligence. See [release reconciliation](../design/research/knowledge-release-reconciliation-handoff.md).
+- **Not merged/deployed.** No canonical engine or knowledge changes. Adaptive journey contract remains separate.
+
 ## 2026-11-30, Claude: knowledge releases 6 and 7, the first live audits, and the Candle 01 fixes reviewed
 
 - **Branches:** `claude/knowledge-release-6` (from `claude/engine-consolidation`, with `chatgpt/knowledge-operations` at `099bd45` merged in) and `claude/review-candle-01-integrated` (that, plus `chatgpt/candle-01-review-fixes` at `477d115`).
