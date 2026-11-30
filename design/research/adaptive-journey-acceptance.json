@@ -41,9 +41,9 @@
     },
     {
       "id": "A07",
-      "title": "Working name",
-      "given": "Enter, edit or leave practice_name blank in Vision.",
-      "expect": "Same field drives My Vision and Branding; optional; no implication of registration, name clearance or domain ownership. Shareable snapshot strips the name and private notes."
+      "title": "Working name in the natural identity flow",
+      "given": "Enter, edit or leave practice_name blank in Identity, or arrive with an existing working name.",
+      "expect": "Same existing field drives My Vision and Branding; no mandatory name question in Candle 01; optional during exploration; no implication of registration, name clearance or domain ownership. Shareable strips name and private notes."
     },
     {
       "id": "A08",
@@ -122,6 +122,54 @@
       "title": "Determinism and shared plan",
       "given": "Identical final founder facts obtained in different orders; reopen Today, Journey, Practice, Build, Calendar and PDF.",
       "expect": "Derived recommendations agree for equivalent facts and date. No screen-level timing logic, duplicate cost record or second plan. Existing saved-plan fixture still reads safely."
+    },
+    {
+      "id": "A21",
+      "title": "First meaningful win",
+      "given": "New founder with service vision, no working name or logo.",
+      "expect": "Existing Vision can be completed and celebrated without naming, branding, buying or extra compliance forms. Identity may be recommended next, subject to real urgent priorities."
+    },
+    {
+      "id": "A22",
+      "title": "Shared contribution",
+      "given": "Record a business-name inquiry while creating Identity.",
+      "expect": "One authoritative inquiry record contributes to relevant Identity and Business progress. No duplicate fact, no second required entry, no false registration or legal clearance."
+    },
+    {
+      "id": "A23",
+      "title": "In-progress glow",
+      "given": "Record a domain inquiry and palette choice without securing a domain or completing Identity.",
+      "expect": "Relevant candles can show in-progress glow and text, not a complete flame. No activated domain, purchase, legal clearance or independent readiness inference."
+    },
+    {
+      "id": "A24",
+      "title": "Rewards are earned",
+      "given": "Repeat a save, reopen a completed milestone, revise its details, then create a genuinely new useful fact.",
+      "expect": "Repeated actions produce no extra progress or replay of first-completion ceremony. A new meaningful fact receives a restrained acknowledgment; a full ceremony requires a newly completed outcome."
+    },
+    {
+      "id": "A25",
+      "title": "Changed identity with commitments",
+      "given": "Change the working name after prior name checks, a registered entity and a purchased domain.",
+      "expect": "Retain actual registrations, orders and old checks; flag mismatches or stale context. Do not silently rename, cancel, replace or spend."
+    },
+    {
+      "id": "A26",
+      "title": "Unavailable or inconclusive search",
+      "given": "Search a business name or domain and receive unavailable or unknown.",
+      "expect": "Record inquiry progress with actual result; suggest variants or further confirmation. Do not count it as available, reserved or registered."
+    },
+    {
+      "id": "A27",
+      "title": "Parallel momentum",
+      "given": "Founder waits on an external response but can explore her brand and social handles.",
+      "expect": "Offer appropriate independent creative work without fake completion, mandatory waiting funnel, busywork or premature paid activation."
+    },
+    {
+      "id": "A28",
+      "title": "Accessibility and meaningful outcome",
+      "given": "Compare ordinary and reduced-motion views of in-progress, complete and review states.",
+      "expect": "Text/icon communicates equivalent states, no brightness-only distinction. Completion history preserved; no artificial time or spending reward."
     }
   ]
 }
