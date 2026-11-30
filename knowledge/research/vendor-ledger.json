@@ -1312,7 +1312,307 @@
         "checkedOn": "2026-11-30",
         "detail": "upfront:yes"
       }
+    },
+    {
+      "id": "MMV-064",
+      "category": "Task lighting",
+      "vendor": "SkinAct / Spa & Equipment",
+      "product": "Round 5x magnifying lamp",
+      "fit": "Solo treatment room",
+      "capability": "5x diopter magnification",
+      "upfront": 99,
+      "monthly": null,
+      "regular": null,
+      "basis": "Listed cash price",
+      "otherCosts": "Shipping and tax",
+      "verifyFirst": "Confirm the mount (floor stand or clamp), bulb type and delivered price",
+      "recorded": "Listed as \"Round 5x Diopter Magnifying Lamp\". Official price observed; checked 2026-11-30.",
+      "source": "https://www.spaandequipment.com/products/round-5x-diopter-magnifying-lamp",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-11-30",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "id": "MMV-065",
+      "category": "Task lighting",
+      "vendor": "SkinAct / Spa & Equipment",
+      "product": "Moda LED magnifying lamp",
+      "fit": "Solo treatment room",
+      "capability": "LED; touch brightness control",
+      "upfront": 139,
+      "monthly": null,
+      "regular": null,
+      "basis": "Listed cash price",
+      "otherCosts": "Shipping and tax",
+      "verifyFirst": "Confirm the mount (floor stand or clamp), bulb type and delivered price",
+      "recorded": "Listed as \"Moda LED Touch Control Brightening Adjustment System Magnifying Lamp\". Official price observed; checked 2026-11-30.",
+      "source": "https://www.spaandequipment.com/products/moda-led-touch-control-brightening-adjustment-system-magnifying-lamp",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-11-30",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "id": "MMV-066",
+      "category": "Task lighting",
+      "vendor": "SkinAct / Spa & Equipment",
+      "product": "Sage 5x LED magnifying lamp",
+      "fit": "Solo treatment room",
+      "capability": "LED; 5x diopter magnification",
+      "upfront": 229,
+      "monthly": null,
+      "regular": null,
+      "basis": "Listed cash price",
+      "otherCosts": "Shipping and tax",
+      "verifyFirst": "Confirm the mount (floor stand or clamp), bulb type and delivered price",
+      "recorded": "Listed as \"Sage 5x Diopter LED Magnifying Lamp\". Official price observed; checked 2026-11-30.",
+      "source": "https://www.spaandequipment.com/products/sage-5x-diopter-led-magnifying-lamp",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-11-30",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "id": "MMV-067",
+      "category": "Practitioner stools",
+      "vendor": "SkinAct / Spa & Equipment",
+      "product": "Econo hydraulic stool",
+      "fit": "Solo treatment room",
+      "capability": "Hydraulic height adjustment",
+      "upfront": 79,
+      "monthly": null,
+      "regular": null,
+      "basis": "Listed cash price",
+      "otherCosts": "Shipping and tax",
+      "verifyFirst": "Confirm height range, weight rating and delivered price",
+      "recorded": "Listed as \"Econo Hydraulic Stool\". Official price observed; checked 2026-11-30.",
+      "source": "https://www.spaandequipment.com/products/econo-hydraulic-stool",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-11-30",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "id": "MMV-068",
+      "category": "Practitioner stools",
+      "vendor": "SkinAct / Spa & Equipment",
+      "product": "Lago Pro stool",
+      "fit": "Solo treatment room",
+      "capability": "Practitioner stool",
+      "upfront": 149,
+      "monthly": null,
+      "regular": null,
+      "basis": "Listed cash price",
+      "otherCosts": "Shipping and tax",
+      "verifyFirst": "Confirm height range, weight rating and delivered price",
+      "recorded": "Listed as \"Lago Pro Stool\". Official price observed; checked 2026-11-30.",
+      "source": "https://www.spaandequipment.com/products/lago-pro-stool",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-11-30",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "id": "MMV-069",
+      "category": "Practitioner stools",
+      "vendor": "SkinAct / Spa & Equipment",
+      "product": "Esthetician saddle stool",
+      "fit": "Solo treatment room",
+      "capability": "Saddle seat",
+      "upfront": 189,
+      "monthly": null,
+      "regular": null,
+      "basis": "Listed cash price",
+      "otherCosts": "Shipping and tax",
+      "verifyFirst": "Confirm height range, weight rating and delivered price",
+      "recorded": "Listed as \"Esthetician Saddle Stool\". Official price observed; checked 2026-11-30.",
+      "source": "https://www.spaandequipment.com/products/esthetician-saddle-stool",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-11-30",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "id": "MMV-070",
+      "category": "Storage trolleys",
+      "vendor": "SkinAct / Spa & Equipment",
+      "product": "Steel tray cart",
+      "fit": "Solo treatment room",
+      "capability": "Steel; removable trays",
+      "upfront": 79,
+      "monthly": null,
+      "regular": null,
+      "basis": "Listed cash price",
+      "otherCosts": "Shipping and tax",
+      "verifyFirst": "Confirm dimensions, wheel locks and delivered price",
+      "recorded": "Listed as \"Salon Tray Cart Trolley (Steel, Removable)\". Official price observed; checked 2026-11-30.",
+      "source": "https://www.spaandequipment.com/products/salon-tray-cart-trolley-steel-removable",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-11-30",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "id": "MMV-071",
+      "category": "Storage trolleys",
+      "vendor": "SkinAct / Spa & Equipment",
+      "product": "Stainless steel tray on wheels",
+      "fit": "Solo treatment room",
+      "capability": "Stainless steel; on wheels",
+      "upfront": 119,
+      "monthly": null,
+      "regular": null,
+      "basis": "Listed cash price",
+      "otherCosts": "Shipping and tax",
+      "verifyFirst": "Confirm dimensions, wheel locks and delivered price",
+      "recorded": "Listed as \"Stainless Steel Salon Tray On Wheels\". Official price observed; checked 2026-11-30.",
+      "source": "https://www.spaandequipment.com/products/stainless-steel-salon-tray-on-wheels",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-11-30",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "id": "MMV-072",
+      "category": "Storage trolleys",
+      "vendor": "SkinAct / Spa & Equipment",
+      "product": "Moda wooden spa trolley",
+      "fit": "Solo treatment room",
+      "capability": "Wood; more than one colour",
+      "upfront": 199,
+      "monthly": null,
+      "regular": null,
+      "basis": "Listed cash price",
+      "otherCosts": "Shipping and tax",
+      "verifyFirst": "Confirm dimensions, wheel locks and delivered price",
+      "recorded": "Listed as \"Moda Wooden Spa Trolley Cart, Additional Colors Available\". Official price observed; checked 2026-11-30.",
+      "source": "https://www.spaandequipment.com/products/moda-wooden-spa-trolley-cart-additional-colors-available",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-11-30",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "id": "MMV-073",
+      "category": "Closed storage",
+      "vendor": "SkinAct / Spa & Equipment",
+      "product": "Pro single drawer cart",
+      "fit": "Solo treatment room",
+      "capability": "One closed drawer; on wheels",
+      "upfront": 189,
+      "monthly": null,
+      "regular": null,
+      "basis": "Listed cash price",
+      "otherCosts": "Shipping and tax",
+      "verifyFirst": "Confirm dimensions, that surfaces wipe clean, and delivered price",
+      "recorded": "Listed as \"Pro Single Drawer Cart\". Official price observed; checked 2026-11-30.",
+      "source": "https://www.spaandequipment.com/products/pro-single-drawer-cart",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-11-30",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "id": "MMV-074",
+      "category": "Closed storage",
+      "vendor": "SkinAct / Spa & Equipment",
+      "product": "Pro double drawer cart",
+      "fit": "Solo treatment room",
+      "capability": "Two closed drawers; on wheels",
+      "upfront": 239,
+      "monthly": null,
+      "regular": null,
+      "basis": "Listed cash price",
+      "otherCosts": "Shipping and tax",
+      "verifyFirst": "Confirm dimensions, that surfaces wipe clean, and delivered price",
+      "recorded": "Listed as \"Pro Double Drawer Cart\". Official price observed; checked 2026-11-30.",
+      "source": "https://www.spaandequipment.com/products/pro-double-drawer-cart",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-11-30",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "id": "MMV-075",
+      "category": "Linens and covers",
+      "vendor": "SkinAct / Spa & Equipment",
+      "product": "Microfiber towels, 10 count",
+      "fit": "Solo treatment room",
+      "capability": "10 towels per pack",
+      "upfront": 20.99,
+      "monthly": null,
+      "regular": null,
+      "basis": "Listed cash price",
+      "otherCosts": "Shipping and tax",
+      "verifyFirst": "Confirm size against your bed and how many sets a full day needs",
+      "recorded": "Listed as \"SkinAct Microfiber Towels 10 Count\". Official price observed; checked 2026-11-30.",
+      "source": "https://www.spaandequipment.com/products/skinact-microfiber-towels-10-count",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-11-30",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "id": "MMV-076",
+      "category": "Linens and covers",
+      "vendor": "SkinAct / Spa & Equipment",
+      "product": "Bed cover, 3 sets",
+      "fit": "Solo treatment room",
+      "capability": "3 cover sets",
+      "upfront": 65,
+      "monthly": null,
+      "regular": null,
+      "basis": "Listed cash price",
+      "otherCosts": "Shipping and tax",
+      "verifyFirst": "Confirm size against your bed and how many sets a full day needs",
+      "recorded": "Listed as \"SkinAct Portable Massage Bed Cover 3 Sets\". Official price observed; checked 2026-11-30.",
+      "source": "https://www.spaandequipment.com/products/skinact-portable-massage-bed-cover-3-sets",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-11-30",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "id": "MMV-077",
+      "category": "Linens and covers",
+      "vendor": "SkinAct / Spa & Equipment",
+      "product": "Bed cover, 5 sets",
+      "fit": "Solo treatment room",
+      "capability": "5 cover sets",
+      "upfront": 100,
+      "monthly": null,
+      "regular": null,
+      "basis": "Listed cash price",
+      "otherCosts": "Shipping and tax",
+      "verifyFirst": "Confirm size against your bed and how many sets a full day needs",
+      "recorded": "Listed as \"SkinAct Portable Massage Bed Cover 5 Sets\". Official price observed; checked 2026-11-30.",
+      "source": "https://www.spaandequipment.com/products/skinact-portable-massage-bed-cover-5-sets",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-11-30",
+        "detail": "upfront:yes"
+      }
     }
   ],
-  "note": "Research ledger. A record reaches customers only when it is written into knowledge/guide/guide.json with its source. \"check\" is an automated look at the live source page: whether the recorded price and the product name appear on it. It does not confirm stock, tax, freight or contract terms."
+  "note": "Research ledger. A record reaches customers only when it is written into knowledge/guide/guide.json with its source. \"check\" is an automated look at the live source page: whether the recorded price and the product name appear on it. It does not confirm stock, tax, freight or contract terms.",
+  "additions": [
+    {
+      "on": "2026-11-30",
+      "what": "14 room items from the supplier's own product pages (scripts/research-room-items.mjs)"
+    }
+  ]
 }

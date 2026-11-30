@@ -98,7 +98,8 @@ test('an unknown price is never zero and is named', () => {
   assert.equal(g.money.known, 0);
   assert.equal(g.money.left, 15000);
   assert.equal(g.money.complete, false);
-  assert.ok(g.money.unchecked.some(n => n.id === 'light'));
+  assert.ok(g.money.unchosen.some(n => n.id === 'light'), 'a priced item she has not chosen is named, not hidden');
+  assert.equal(g.money.unchecked.length, 0, 'every room item now has checked options');
 });
 
 test('moving a service to later takes its purchases out of the budget', () => {

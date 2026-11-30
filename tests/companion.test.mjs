@@ -121,7 +121,7 @@ test('greeting and light follow the hour', () => {
 test('the companion works on her real plan and changes only its own parts of it', () => {
   const js = readFileSync(new URL('../public/companion.js', import.meta.url), 'utf8');
   const html = readFileSync(new URL('../public/companion.html', import.meta.url), 'utf8');
-  assert.ok(/var p = readPlan\(\); if \(p\) \{ p\.work\.guide = state\.guide; p\.work\.sim = state\.sim; p\.work\.inventory = state\.inventory; localStorage\.setItem\(PLAN_KEY/.test(js), 'reads the latest plan, changes guide, costs and inventory, writes it back');
+  assert.ok(/var p = readPlan\(\); if \(p\) \{ p\.work\.guide = state\.guide; p\.work\.sim = state\.sim; p\.work\.inventory = state\.inventory; p\.work\.team = state\.team; localStorage\.setItem\(PLAN_KEY/.test(js), 'reads the latest plan, changes guide, costs, inventory and team, writes it back');
   assert.equal((js.match(/setItem\(PLAN_KEY/g) || []).length, 1, 'one place writes the plan');
   assert.ok(!/p\.answers\s*=[^=]|p\.phase\s*=[^=]|removeItem\(PLAN_KEY/.test(js), 'never rewrites her answers or clears her plan');
   assert.ok(html.includes('noindex'));

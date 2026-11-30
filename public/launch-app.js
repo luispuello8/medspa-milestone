@@ -465,7 +465,7 @@ function workspace(){
  if(view==='task'&&state.guided)return guidedTaskView();
  var gBody=guideOn?guideBody():'',navCurrent=guideOn?({inventory:'practice',documents:'practice',plan:'myplan',comply:'myplan',gmenu:'myplan',garea:'myplan',gdecide:'myplan',gmoment:'myplan',purchases:'practice',digital:'practice',work:'practice',task:'practice',results:'practice',journey:'practice',scenario:'costs'}[view]||view):view,gBack=guideOn&&!gBody&&GUIDE_REACH.concat(['task']).indexOf(view)>=0?'<p>'+btn('← My practice','nav','practice','link')+'</p>':'';
  var body=gBody?gBody:gBack+(guideOn&&view==='costs'?GV.simulator(G.simulate(state.work.sim)):'')+(view==='scenario'?scenarioView():view==='results'?result():view==='costs'?costsView():view==='journey'?journey():view==='work'?work():view==='purchases'?purchases():view==='digital'?digital():view==='documents'?docs():view==='task'?taskDetail():todayView());
- return '<div class="workspace"><nav class="rail" aria-label="Launch workspace"><p class="eyebrow">Your practice</p>'+NAV.map(function(n){return '<button type="button" data-action="nav" data-value="'+n[0]+'"'+(navCurrent===n[0]||!guideOn&&view==='task'&&n[0]==='work'?' aria-current="page"':'')+'>'+icon(n[2])+n[1]+'</button>';}).join('')+'<div class="rail-foot">'+btn('Download PDF','download','','link')+btn('Start over','reset','','link')+'</div></nav><div class="workspace-main">'+(guideOn&&!state.sample?'<a class="notice" href="/companion" style="display:block;text-decoration:none"><strong>Your companion is ready.</strong> It prepares each step with you: messages to send, prices we checked, and your budget kept in step. Open it</a>':'')+(state.sample?'<div class="notice" role="status">Illustrative starter practice. '+btn(hasPersonalProgress()?'Return to my answers':'Personalize my plan','return-personal','','link')+'</div>':'')+(notice?'<div class="notice" role="status">'+esc(notice)+'</div>':'')+body+'<div class="workspace-footer">'+(window.MMPlanAccess?.canRequest?.()?btn('Send to my email','guide-email','','link')+' · ':'')+(guideOn&&!state.sample?btn('Edit my answers','edit','','link')+' · ':'')+btn('Download report','download','','link')+' · '+btn('Start over','reset','','link')+'</div></div></div>';
+ return '<div class="workspace"><nav class="rail" aria-label="Launch workspace"><p class="eyebrow">Your practice</p>'+NAV.map(function(n){return '<button type="button" data-action="nav" data-value="'+n[0]+'"'+(navCurrent===n[0]||!guideOn&&view==='task'&&n[0]==='work'?' aria-current="page"':'')+'>'+icon(n[2])+n[1]+'</button>';}).join('')+'<div class="rail-foot">'+btn('Download PDF','download','','link')+btn('Start over','reset','','link')+'</div></nav><div class="workspace-main">'+(guideOn&&!state.sample?'<a class="notice" href="/companion" style="display:block;text-decoration:none"><strong>Back to your companion.</strong> This is the earlier workspace, kept for saved-plan options and editing your answers.</a>':'')+(state.sample?'<div class="notice" role="status">Illustrative starter practice. '+btn(hasPersonalProgress()?'Return to my answers':'Personalize my plan','return-personal','','link')+'</div>':'')+(notice?'<div class="notice" role="status">'+esc(notice)+'</div>':'')+body+'<div class="workspace-footer">'+(window.MMPlanAccess?.canRequest?.()?btn('Send to my email','guide-email','','link')+' · ':'')+(guideOn&&!state.sample?btn('Edit my answers','edit','','link')+' · ':'')+btn('Download report','download','','link')+' · '+btn('Start over','reset','','link')+'</div></div></div>';
 }
 var lastRenderedScreen=null;
 function screenKey(){
@@ -500,8 +500,11 @@ function startOver(){
  plan=null;scenarioChoice=null;selected='';view='today';notice='';askReturn=false;confirmRestart=false;
  resetMotion();save();render(true);
 }
+var cameByLink=/^#access=/.test((window.location&&window.location.hash)||'');
+function goCompanion(){try{var L=window.location;if(!guideOn||cameByLink||state.sample||state.phase==='assessment'||state.editing||!L||typeof L.replace!=='function'||document.documentElement.classList.contains('embedded')||/[?&]classic=1(?:&|$)/.test(L.search||'')||!M.ready(state.answers))return false;if(!save())return false;L.replace('/companion');return true;}catch(err){return false;}}
 function render(focus){
  if(revealActive)return;
+ if(goCompanion())return;
  if(askReturn){root.innerHTML=returnView();if(document.body)document.body.dataset.mmPhase='return';if(focus){var rh=root.querySelector(confirmRestart?'.return-confirm .btn':'h1');if(rh)rh.focus({preventScroll:true});}return;}
  window.MMPlanAccess?.beforeRender?.();
  // The guided app replaces the old welcome and first-step screens. Wherever a finished
@@ -798,7 +801,7 @@ window.MMPlanBridge={
  },
  restore:function(snapshot,targetView){
   if(state.sample||!snapshot||!M.ready(snapshot.answers)||!snapshot.work)return false;
-  var next=empty();next.answers=JSON.parse(JSON.stringify(snapshot.answers));next.work=Object.assign(next.work,JSON.parse(JSON.stringify(snapshot.work)));next.phase='workspace';next.firstName=typeof snapshot.firstName==='string'?snapshot.firstName.slice(0,60):'';next.guided=targetView==='guide';state=next;scenarioChoice=null;save();go(['results','costs','digital','journey','purchases','guide'].includes(targetView)?targetView:guideOn?'today':'results');return true;
+  cameByLink=false;var next=empty();next.answers=JSON.parse(JSON.stringify(snapshot.answers));next.work=Object.assign(next.work,JSON.parse(JSON.stringify(snapshot.work)));next.phase='workspace';next.firstName=typeof snapshot.firstName==='string'?snapshot.firstName.slice(0,60):'';next.guided=targetView==='guide';state=next;scenarioChoice=null;save();go(['results','costs','digital','journey','purchases','guide'].includes(targetView)?targetView:guideOn?'today':'results');return true;
  },
  clear:clearActiveState
 };

@@ -88,7 +88,7 @@
   /* Our own pictures, one per kind of item (a manual bed, a stack of linens), never a maker's photo.
      To add one: put the file in public/images/items and list it here. The link beside it goes to the real product. */
   var PICTURES = {};
-  var CAT_PIC = { 'Medical microneedling': 'microneedling-device', 'Hydro facial systems': 'hydro-machine', 'Branded facial systems': 'hydro-machine', 'Facial equipment': 'facial-machine', 'LED therapy': 'led-panel' };
+  var CAT_PIC = { 'Task lighting': 'task-light', 'Practitioner stools': 'stool', 'Storage trolleys': 'trolley', 'Closed storage': 'storage', 'Linens and covers': 'linens', 'Medical microneedling': 'microneedling-device', 'Hydro facial systems': 'hydro-machine', 'Branded facial systems': 'hydro-machine', 'Facial equipment': 'facial-machine', 'LED therapy': 'led-panel' };
   var ART_PIC = { bed: 'bed-manual', lamp: 'task-light', stool: 'stool', trolley: 'trolley', cabinet: 'storage', linens: 'linens', bottles: 'skincare', pen: 'microneedling-device', machine: 'facial-machine', panel: 'led-panel' };
   /* Which picture stands for a record: equipment has one, software does not (it shows the company's mark). */
   function picKey(rec) { if (!rec) return ''; if (rec.category === 'Treatment furniture') return /electric/i.test(rec.product) ? 'bed-electric' : 'bed-manual'; return CAT_PIC[rec.category] || ''; }
@@ -113,12 +113,13 @@
     if (!s.guide.openingDate && G.isDate(s.answers.target) && s.answers.target >= today()) s.guide.openingDate = s.answers.target;
     s.sim = s.sim && typeof s.sim === 'object' ? s.sim : {};
     s.inventory = Array.isArray(s.inventory) ? s.inventory : [];
+    s.team = Array.isArray(s.team) ? s.team.filter(function (x) { return typeof x === 'string' && x.trim(); }).slice(0, 8) : [];
     return s;
   }
   function sample() { var s = C.sample(today(), G.addDays); return begin({ firstName: s.firstName, answers: s.answers, guide: s.guide, sim: {}, inventory: [] }); }
   function load() {
     var p = /[?&]sample=1(?:&|$)/.test(location.search) ? null : readPlan();
-    if (p) { real = true; return begin({ firstName: typeof p.firstName === 'string' ? p.firstName.slice(0, 60) : '', answers: p.answers, guide: p.work.guide, sim: p.work.sim, inventory: p.work.inventory }); }
+    if (p) { real = true; return begin({ firstName: typeof p.firstName === 'string' ? p.firstName.slice(0, 60) : '', answers: p.answers, guide: p.work.guide, sim: p.work.sim, inventory: p.work.inventory, team: p.work.team }); }
     try { var s = JSON.parse(localStorage.getItem(SAMPLE_KEY)); if (s && s.answers && s.guide) return begin(s); } catch (e) { volatile = true; }
     return sample();
   }
@@ -130,9 +131,10 @@
      change only what the companion owns, and write it back. */
   function save(quiet) {
     try {
-      if (real) { var p = readPlan(); if (p) { p.work.guide = state.guide; p.work.sim = state.sim; p.work.inventory = state.inventory; localStorage.setItem(PLAN_KEY, JSON.stringify(p)); } else volatile = true; }
+      if (real) { var p = readPlan(); if (p) { p.work.guide = state.guide; p.work.sim = state.sim; p.work.inventory = state.inventory; p.work.team = state.team; localStorage.setItem(PLAN_KEY, JSON.stringify(p)); } else volatile = true; }
       else localStorage.setItem(SAMPLE_KEY, JSON.stringify(state));
     } catch (e) { volatile = true; }
+    queueOnline();
     if (quiet) return;
     savedEl.textContent = volatile ? 'Not saved on this device' : 'Saved';
     savedEl.classList.add('is-on');
@@ -191,7 +193,7 @@
     if (b.unpriced.length) out.push({ tone: 'info', title: b.unpriced.length + ' ' + C.plural(b.unpriced.length, 'item') + ' in your plan ' + (b.unpriced.length === 1 ? 'needs' : 'need') + ' a quote', text: b.unpriced.map(function (n) { return n.name || n.title; }).join(', ') + '. We wrote the request for you. Your budget stays incomplete until the price comes back.', act: 'need', v: b.unpriced[0].id });
     if (b.promo > 0) out.push({ tone: 'save', title: 'Promotions could save you ' + money(b.promo), text: 'We budget at the regular price. If a promotion is still on when you buy, the difference stays with you.', act: 'tab', v: 'money' });
     var cs = g.complySummary, todo = cs ? cs.total - cs.onFile : 0;
-    if (todo > 0 && g.menu.done) out.push({ tone: 'info', title: todo + ' ' + C.plural(todo, 'requirement') + ' still to confirm', text: 'Licenses, insurance and agreements only your board, insurer or adviser can confirm. Preparing your plan is not permission to open.', act: 'tab', v: 'practice' });
+    if (todo > 0 && g.menu.done) out.push({ tone: 'info', title: todo + ' ' + C.plural(todo, 'requirement') + ' still to confirm', text: 'Licenses, insurance and agreements only your board, insurer or adviser can confirm. Preparing your plan is not permission to open.', act: 'requirements', v: '' });
     return out;
   }
   function insightRow(x) {
@@ -304,7 +306,7 @@
         used[s.id] = true;
         if (!s.done && !firstOpen) firstOpen = s.id;
         var n = s.assist && s.assist.need ? needOf(g, s.assist.need) : null;
-        var sub = s.done ? (s.fromAssessment ? 'From your answers' : s.assist && s.assist.stage && n ? STATUS[n.state] + (n.cost.value !== null && n.cost.kind !== 'listed' ? ' · ' + money2(n.cost.value) : '') : 'Done') : s.minutes + ' min · ' + dueText(s) + (s.assist && s.assist.message ? ' · message ready' : '');
+        var sub = s.done ? (s.fromAssessment ? 'From your answers' : s.assist && s.assist.stage && n ? STATUS[n.state] + (n.cost.value !== null && n.cost.kind !== 'listed' ? ' · ' + money2(n.cost.value) : '') : 'Done') : s.minutes + ' min · ' + dueText(s) + (s.who ? ' · ' + s.who : s.assist && s.assist.message ? ' · message ready' : '');
         return '<button type="button" class="c-line-row' + (s.done ? ' is-done' : '') + (s.id === firstOpen ? ' is-here' : '') + '" data-act="steps" data-v="' + esc(a.id + '|' + s.id) + '"><span class="c-node">' + (s.done ? TICK : '') + '</span><span class="c-row-main"><strong>' + esc(s.title) + '</strong><small>' + esc(sub) + '</small></span>' + CHEV + '</button>';
       }
       a.decisions.forEach(function (d) {
@@ -685,6 +687,7 @@
       if ((stage === 'own' || !stage) && as.records && as.records.indexOf('note') >= 0) rec += '<section class="s-box s-record"><header><h2>Your notes</h2><span>Stay on this device</span></header>' + field(esc(as.noteLabel || 'What you found out'), 'note', 'area', s.note) + '</section>';
       var finish = stage === 'quote' ? 'Save my quote' : stage === 'order' ? 'Record my order' : stage === 'receive' ? 'It arrived. Add it to my practice' : stage === 'own' ? 'It suits my services' : as.view === 'owned' ? 'That is everything I own' : as.view === 'missing' ? 'Everything essential is handled' : 'I’ve done this';
       var page = swap(body, '<div class="c-pad s-step"><p class="c-eyebrow">Step ' + where.pos + ' of ' + where.total + ' · ' + s.minutes + ' min · ' + esc(dueText(s)) + '</p><h1>' + esc(s.title) + '</h1><p class="c-lead">' + esc(s.how) + '</p>' +
+        (state.team.length ? '<div class="s-who" role="group" aria-label="Who is doing this step"><span>Who is doing this?</span>' + ['Me'].concat(state.team).map(function (nm) { var on = nm === 'Me' ? !s.who : s.who === nm; return '<button type="button" class="sp-chip" data-who="' + esc(nm === 'Me' ? '' : nm) + '" aria-pressed="' + on + '">' + esc(nm) + '</button>'; }).join('') + '</div>' : '') +
         (n && n.state !== 'open' && n.state !== 'waits' ? productStrip(n) : '') + msg + src + asks + view + rec +
         (s.link ? '<a class="c-btn is-quiet s-link" href="' + esc(s.link) + '" target="_blank" rel="noopener noreferrer">' + esc(s.linkLabel) + OUT + '</a>' : '') +
         '<p class="s-then">' + (after2.length ? 'After this: ' + esc(after2[0].title) + (after2.length > 1 ? ', then ' + C.word(after2.length - 1).toLowerCase() + ' more' : '') + '.' : 'This is the last step before your ' + esc(a.name.toLowerCase()) + ' candle.') + '</p></div>' +
@@ -719,6 +722,8 @@
           if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, function () { ta.select(); toast('Select all and copy.'); }); else { ta.select(); try { document.execCommand('copy'); done(); } catch (err) { toast('Select all and copy.'); } }
           return;
         }
+        var whoBtn = t.closest('[data-who]');
+        if (whoBtn) { state.guide = G.assignStep(state.guide, GK, s.id, whoBtn.dataset.who); save(true); page.querySelectorAll('[data-who]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === whoBtn)); }); toast(whoBtn.dataset.who ? 'Given to ' + whoBtn.dataset.who + '. Send their list from Practice.' : 'Back with you.'); return; }
         var tier = t.closest('[data-tier]');
         if (tier) { state.guide = G.setBuy(state.guide, GK, as.need, { product: tier.dataset.tier }, today()); save(true); buzz(8); var kept = page.scrollTop; show(true); var np = body.querySelector('.c-page:last-child'); if (np) np.scrollTop = kept; return; }
         if (t.closest('[data-add-space]')) { var usedIds = guide().spaces.items.map(function (x) { return x.id; }), free = ['s1', 's2', 's3', 's4'].find(function (i2) { return usedIds.indexOf(i2) < 0; }); if (free) { state.guide = G.setSpace(state.guide, free, {}); save(true); redraw('.sp-box', spacesBlock(guide())); var fresh2 = page.querySelector('[data-space="' + free + '"] [data-sp=name]'); if (fresh2) fresh2.focus(); } return; }
@@ -1180,9 +1185,182 @@
       '<p class="p-sub">What your tools cover</p>' + cover + '</section>' + kit +
       '<section class="c-card p-card"><header class="c-card-head"><h2>Equipment and supplies</h2><span>' + (things.length + extra.length) + ' ' + C.plural(things.length + extra.length, 'item') + '</span></header>' + (things.length || extra.length ? things.map(function (n) { return row(n, n.state === 'owned' ? 'Already yours' : n.state === 'ordered' ? 'On the way' + (n.buy.eta ? ' · arrives ' + fmt(n.buy.eta, 'short') : '') : 'Received ' + fmt(n.buy.receivedOn, 'short') + (n.buy.paid !== null ? ' · paid ' + money2(n.buy.paid) : '')); }).join('') + extra.map(function (i) { return '<p class="p-row is-plain"><span class="a-photo is-art is-thumb">' + art('trolley') + '</span><span class="c-row-main"><strong>' + esc(i.name) + '</strong><small>' + i.qty + ' on hand' + (i.where ? ' · ' + esc(i.where) : '') + '</small></span></p>'; }).join('') : '<p class="c-muted p-empty">What you own, and what you receive, appears here. Nothing is added until it has really arrived.</p>') + '</section>' +
       (sup.length ? '<section class="c-card p-card"><header class="c-card-head"><h2>Suppliers</h2></header>' + sup.map(function (n) { return row(n, n.title + ' · ' + STATUS[n.state]); }).join('') + '</section>' : '') +
-      '<section class="c-card p-card p-req"><header class="c-card-head"><h2>Requirements</h2><span>' + cs.onFile + ' of ' + cs.total + ' on file</span></header><p class="c-muted">Licenses, insurance and agreements for your services. We list them and keep your dates. Only your board, insurer or adviser can confirm them, and a prepared plan is not permission to open.</p><a class="p-add" href="/assessment">Open my requirements list' + OUT + '</a></section>' +
+      practiceExtras(g) +
       (history ? '<section class="c-card p-card"><header class="c-card-head"><h2>Recent changes</h2></header><ul class="p-log">' + history + '</ul></section>' : '') +
-      '<section class="c-card p-card"><header class="c-card-head"><h2>More</h2></header><a class="p-add" href="/assessment">Calendar, team, PDF and my answers' + OUT + '</a><button type="button" class="p-add" data-act="about">What is real in this preview' + CHEV + '</button>' + (real ? '' : '<a class="p-add" href="/assessment">Take the assessment to make this yours' + OUT + '</a>') + '</section></div>';
+      '<section class="c-card p-card"><header class="c-card-head"><h2>More</h2></header>' + (real ? '<a class="p-add" href="/assessment?classic=1">Change my assessment answers' + OUT + '</a>' : '<a class="p-add" href="/assessment">Take the assessment to make this yours' + OUT + '</a>') + '<button type="button" class="p-add" data-act="about">What is real in this preview' + CHEV + '</button>' + '</section></div>';
+  }
+
+  /* ---------- her online copy ----------
+     When she has opened her plan from the emailed link on this browser, the companion keeps the
+     online copy in step by itself. What leaves the browser is her saved snapshot with the guide
+     progress replaced: choices, amounts and dates. Her own words stay on this device. */
+  var online = { state: 'checking', planId: null, revision: null, snapshot: null, timer: 0, dirty: false, at: '' };
+  function planApi(method, data, keep) {
+    return fetch('/api/plan/current', { method: method, credentials: 'same-origin', cache: 'no-store', keepalive: !!keep, headers: method === 'GET' ? {} : { 'Content-Type': 'application/json' }, body: data ? JSON.stringify(data) : undefined })
+      .then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j || {} }; }, function () { return { status: r.status, body: {} }; }); });
+  }
+  function setOnline(next) { online.state = next; if (tab === 'practice' && !stack.length) refresh(); }
+  function connectOnline() {
+    if (!real || !window.fetch) { online.state = 'off'; return; }
+    planApi('GET').then(function (r) {
+      if (r.status !== 200 || !r.body.snapshot) return setOnline('off');
+      online.planId = r.body.planId; online.revision = r.body.revision; online.snapshot = r.body.snapshot;
+      if (!C.sameFounder(r.body.snapshot.answers, state.answers)) return setOnline('other');
+      if (r.body.access === 'free-saved') return setOnline('free');
+      var theirs = JSON.stringify(G.shareable((r.body.snapshot.work || {}).guide)), mine = JSON.stringify(G.shareable(state.guide));
+      if (theirs === mine) return setOnline('on');
+      // A new device with nothing done yet simply takes the online copy.
+      if (!C.hasProgress(state.guide) && C.hasProgress((r.body.snapshot.work || {}).guide)) return pullOnline();
+      if (!C.hasProgress((r.body.snapshot.work || {}).guide)) { setOnline('on'); return pushOnline(); }
+      setOnline('differs');
+    }).catch(function () { setOnline('off'); });
+  }
+  function pullOnline() {
+    state.guide = G.begin((online.snapshot.work || {}).guide, today()); online.state = 'on'; online.dirty = false; save(true); render();
+    toast('Opened your online copy on this device.');
+  }
+  function pushOnline(keep) {
+    if (online.state !== 'on' || !online.snapshot) return;
+    clearTimeout(online.timer); online.dirty = false;
+    var snap = C.mergeOnline(online.snapshot, G.shareable(state.guide));
+    planApi('PUT', { planId: online.planId, revision: online.revision, snapshot: snap }, keep).then(function (r) {
+      if (r.status === 200 && typeof r.body.revision === 'number') { online.revision = r.body.revision; online.snapshot = snap; online.at = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); savedEl.textContent = 'Saved online'; savedEl.classList.add('is-on'); clearTimeout(savedTimer); savedTimer = setTimeout(function () { savedEl.classList.remove('is-on'); }, 1600); if (tab === 'practice' && !stack.length) refresh(); }
+      else if (r.status === 409) planApi('GET').then(function (x) { if (x.status === 200) { online.revision = x.body.revision; online.snapshot = x.body.snapshot; } setOnline('differs'); });
+      else if (r.status === 402) setOnline('free');
+      else if (r.status === 401) setOnline('off');
+      else online.dirty = true;
+    }).catch(function () { online.dirty = true; });
+  }
+  function queueOnline() { if (online.state !== 'on') return; online.dirty = true; clearTimeout(online.timer); online.timer = setTimeout(pushOnline, 2200); }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && online.dirty) pushOnline(true); });
+  function onlineCard() {
+    var s = online.state, body;
+    if (!real) body = '<p class="c-muted">This is the example. Your own plan is saved on your device, and online once you ask for the emailed link.</p>';
+    else if (s === 'on') body = '<p class="o-line is-on">' + TICK + '<span><strong>Kept in step online.</strong> ' + (online.at ? 'Last saved at ' + esc(online.at) + '.' : 'Every change is saved as you go.') + '</span></p><p class="s-fine">Choices, amounts and dates are saved online. Your notes, names and order references stay on this device.</p>';
+    else if (s === 'differs') body = '<p class="o-line is-warn"><span><strong>Your online copy and this device are different.</strong> This can happen after working on another device. Choose which one to keep.</span></p><div class="o-acts"><button type="button" class="c-btn is-quiet" data-online="mine">Keep what is on this device</button><button type="button" class="c-btn is-quiet" data-online="theirs">Use my online copy</button></div>';
+    else if (s === 'free') body = '<p class="o-line"><span><strong>Your saved plan is online as you sent it.</strong> Keeping later changes in step online is not switched on for your plan. Everything you do here is saved on this device.</span></p><a class="p-add" href="/assessment?classic=1">Saved-plan options' + OUT + '</a>';
+    else if (s === 'other') body = '<p class="o-line is-warn"><span><strong>The plan saved online has different answers from this one.</strong> We have not changed it. Open your saved-plan options to choose.</span></p><a class="p-add" href="/assessment?classic=1">Saved-plan options' + OUT + '</a>';
+    else if (s === 'checking') body = '<p class="c-muted">Checking for your online copy.</p>';
+    else body = '<p class="o-line"><span><strong>Saved on this device only.</strong> Send yourself a link to keep a copy online and open it on another device.</span></p><a class="p-add" href="/assessment?classic=1">Email me a link to my plan' + OUT + '</a>';
+    return '<section class="c-card p-card p-online"><header class="c-card-head"><h2>Your saved plan</h2><span>' + (s === 'on' ? 'Online' : s === 'differs' || s === 'other' ? 'Needs a choice' : 'This device') + '</span></header>' + body + '</section>';
+  }
+  stage.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-online]'); if (!b) return;
+    if (b.dataset.online === 'theirs') return pullOnline();
+    online.state = 'on'; pushOnline(); toast('Saving this device’s version online.'); refresh();
+  });
+
+  /* ---------- calendar: her dates in one list ---------- */
+  var KIND = { step: '', decision: 'Decision', milestone: 'Milestone', renewal: 'Renewal', opening: 'Opening day', delivery: 'Delivery' };
+  function agendaAct(x) { return x.kind === 'opening' ? ['date', ''] : x.kind === 'milestone' ? ['stair', x.areaId] : x.kind === 'renewal' ? ['requirements', ''] : x.kind === 'delivery' ? ['need', x.ref] : x.kind === 'decision' ? ['decide', x.ref] : ['steps', x.areaId + '|' + x.ref]; }
+  function agendaRow(x) { var a = agendaAct(x); return '<button type="button" class="k-row is-' + x.kind + '" data-act="' + a[0] + '" data-v="' + esc(a[1]) + '"><time datetime="' + esc(x.date) + '"><b>' + esc(fmt(x.date, 'short').split(' ')[1]) + '</b>' + esc(fmt(x.date, 'short').split(' ')[0]) + '</time><span class="c-row-main"><strong>' + esc(x.title) + '</strong>' + (KIND[x.kind] ? '<small>' + KIND[x.kind] + '</small>' : '') + '</span>' + CHEV + '</button>'; }
+  function calendarSheet() {
+    var layer = openLayer('sheet', 'Calendar', '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body"></div>', 'is-tall');
+    layer._render = function () {
+      var g = guide(), all = C.agenda(g), week = G.addDays(g.asOf, 7), month = G.addDays(g.asOf, 30);
+      var groups = [['Past its date', all.filter(function (x) { return x.date < g.asOf && (x.kind === 'step' || x.kind === 'decision'); })], ['This week', all.filter(function (x) { return x.date >= g.asOf && x.date <= week; })], ['In the next month', all.filter(function (x) { return x.date > week && x.date <= month; })], ['Later', all.filter(function (x) { return x.date > month; })]];
+      layer.querySelector('.c-sheet-body').innerHTML = '<header class="c-sheet-head is-plain"><div><p class="c-eyebrow">Calendar</p><h2>Your dates, worked back from opening day.</h2><p class="c-muted">' + (g.openingAssumed ? 'You have not set an opening date, so these are spaced over twelve weeks.' : 'Opening ' + esc(fmt(g.openingDate, 'long')) + '. Move that date and every date here moves with it.') + '</p></div></header>' +
+        groups.filter(function (gr) { return gr[1].length; }).map(function (gr) { return '<section class="k-group' + (gr[0] === 'Past its date' ? ' is-late' : '') + '"><h3>' + gr[0] + '</h3>' + gr[1].map(agendaRow).join('') + '</section>'; }).join('') +
+        (all.length ? '<button type="button" class="c-btn is-quiet k-ics" data-ics>Add these dates to my phone’s calendar</button><p class="s-fine">A snapshot of today’s dates. Add it again if your dates move.</p>' : '<p class="c-muted">No dates yet. Choose your launch menu and they appear here.</p>');
+    };
+    layer._render();
+    layer.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-ics]')) return;
+      saveFile(G.ics(guide()), 'text/calendar', 'my-opening-plan.ics'); toast('Calendar file saved. Open it to add the dates.');
+    });
+  }
+  function saveFile(data, type, name) { var url = URL.createObjectURL(new Blob([data], { type: type })), a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000); }
+
+  /* ---------- requirements: the list and her dates. We never say she meets them. ---------- */
+  function reqStatus(c) { return c.status === 'onfile' ? 'On file' + (c.renews ? ' · renews ' + new Date(c.renews + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '') + (c.expired ? ' · that date has passed' : c.dueSoon ? ' · coming up' : '') : c.status === 'na' ? 'Not for me' : c.scope ? 'Check your scope' : 'To confirm'; }
+  function requirementsSheet(openId) {
+    var layer = openLayer('sheet', 'Requirements', '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body"></div>', 'is-tall'), open = openId || '';
+    layer._render = function () {
+      var g = guide(), cs = g.complySummary;
+      var rows = g.comply.map(function (c) {
+        var on = open === c.id, tone = c.status === 'onfile' ? (c.expired || c.dueSoon ? 'warn' : 'ok') : c.status === 'na' ? 'na' : 'todo';
+        var body = !on ? '' : '<div class="r-body">' + (c.note ? '<p>' + esc(c.note) + '</p>' : '') +
+          (c.link ? '<a class="s-src-link" href="' + esc(c.link) + '" target="_blank" rel="noopener noreferrer">' + esc(c.linkLabel || 'Open the source') + OUT + '</a>' : '') +
+          (c.insurance && g.insurers.length ? '<div class="r-ins"><p class="r-sub">Places that say they cover your profession. Ask each for a quote.</p>' + g.insurers.map(function (i) { return '<a class="r-insurer" href="' + esc(i.url) + '" target="_blank" rel="noopener noreferrer"><strong>' + esc(i.name) + '</strong><small>' + esc(i.statement) + '</small>' + OUT + '</a>'; }).join('') + '</div>' : '') +
+          '<div class="r-set" role="group" aria-label="Where this stands">' + [['onfile', 'On file'], ['todo', c.scope ? 'Still checking' : 'To confirm'], ['na', 'Not for me']].map(function (o) { return '<button type="button" class="sp-chip" data-status="' + o[0] + '" aria-pressed="' + (c.status === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>' +
+          (c.status === 'onfile' && c.canRenew ? field('Renews on (optional)', 'renews', 'date', c.renews) : '') +
+          field('Your note (stays on this device)', 'note', 'text', c.savedNote, 'maxlength="120" placeholder="Who confirmed it, policy number, where the document is"') + '</div>';
+        return '<div class="r-item is-' + tone + (on ? ' is-open' : '') + '" data-req="' + esc(c.id) + '"><button type="button" class="r-head" data-toggle aria-expanded="' + on + '"><span class="r-dot" aria-hidden="true">' + (c.status === 'onfile' ? TICK : '') + '</span><span class="c-row-main"><strong>' + esc(c.title) + '</strong><small>' + esc(reqStatus(c)) + '</small></span>' + CHEV + '</button>' + body + '</div>';
+      }).join('');
+      layer.querySelector('.c-sheet-body').innerHTML = '<header class="c-sheet-head is-plain"><div><p class="c-eyebrow">Requirements · ' + cs.onFile + ' of ' + cs.total + ' on file</p><h2>What to have in place before your first client.</h2><p class="c-muted">This list follows your license and the services you open with. We keep it and your dates. Only your board, insurer or adviser can confirm what applies to you, and a prepared plan is not permission to open.</p></div></header>' +
+        (g.board ? '<a class="s-src-link r-board" href="' + esc(g.board.url) + '" target="_blank" rel="noopener noreferrer">' + esc(g.board.label) + OUT + '</a>' : '') + '<div class="r-list">' + rows + '</div>';
+    };
+    layer._render();
+    function setReq(id, patch) { var c = guide().comply.find(function (x) { return x.id === id; }); if (!c) return; var v = Object.assign({ status: c.status, renews: c.renews, note: c.savedNote }, patch); state.guide = G.setComply(state.guide, GK, id, v.status, v.renews, v.note); save(true); }
+    layer.addEventListener('click', function (e) {
+      var item = e.target.closest('[data-req]'); if (!item) return;
+      if (e.target.closest('[data-toggle]')) { open = open === item.dataset.req ? '' : item.dataset.req; layer._render(); return; }
+      var st = e.target.closest('[data-status]'); if (st) { setReq(item.dataset.req, { status: st.dataset.status }); buzz(8); layer._render(); refreshBelow(); }
+    });
+    layer.addEventListener('change', function (e) {
+      var item = e.target.closest('[data-req]'); if (!item || !e.target.name) return;
+      var p = {}; p[e.target.name] = e.target.value; setReq(item.dataset.req, p); if (e.target.name === 'renews') layer._render();
+    });
+  }
+
+  /* ---------- team: people who help her. Their names stay on this device. ---------- */
+  function teamSteps(g, name) { var out = []; g.areas.forEach(function (a) { a.steps.forEach(function (s) { if (s.who === name && !s.done) out.push(s); }); }); return out; }
+  function teamList(g, name) {
+    var steps = teamSteps(g, name);
+    return 'Hi ' + name + ', here is what you are helping with' + (g.practiceName ? ' for ' + g.practiceName : '') + ':\n' + steps.map(function (s) { return '- ' + s.title + ' (by ' + fmt(s.due, 'long') + ')' + (s.how ? '\n  ' + s.how : ''); }).join('\n') + '\nThank you!';
+  }
+  function teamCard(g) {
+    return '<section class="c-card p-card p-team"><header class="c-card-head"><h2>Team</h2><span>' + (state.team.length ? state.team.length + ' ' + C.plural(state.team.length, 'person', 'people') : 'Just you') + '</span></header>' +
+      (state.team.length ? state.team.map(function (name) { var n = teamSteps(g, name).length; return '<div class="p-person" data-person="' + esc(name) + '"><span class="p-face" aria-hidden="true">' + esc(initials(name)) + '</span><span class="c-row-main"><strong>' + esc(name) + '</strong><small>' + (n ? n + ' ' + C.plural(n, 'step') + ' to do' : 'Nothing given yet. Open a step and choose who does it.') + '</small></span>' + (n ? '<button type="button" class="c-text" data-send>Send list</button>' : '') + '<button type="button" class="c-text" data-unperson aria-label="Remove ' + esc(name) + '">Remove</button></div>'; }).join('') : '<p class="c-muted p-empty">A partner, a friend or an office manager can take steps off your plate. Add them, then give them steps.</p>') +
+      '<form class="p-addperson"><input type="text" name="person" maxlength="40" placeholder="First name" aria-label="Add a person by first name" autocomplete="off"><button type="submit" class="c-btn is-quiet">Add</button></form><p class="s-fine">Names stay on this device.</p></section>';
+  }
+  stage.addEventListener('submit', function (e) {
+    if (!e.target.matches('.p-addperson')) return; e.preventDefault();
+    var name = e.target.elements.person.value.replace(/[<>\u0000-\u001f]/g, '').trim().slice(0, 40);
+    if (!name || name.toLowerCase() === 'me' || state.team.indexOf(name) >= 0 || state.team.length >= 8) return;
+    state.team = state.team.concat([name]); save(); refresh();
+  });
+  stage.addEventListener('click', function (e) {
+    var row = e.target.closest('[data-person]'); if (!row) return;
+    var name = row.dataset.person, g = guide();
+    if (e.target.closest('[data-unperson]')) { teamSteps(g, name).forEach(function (s) { state.guide = G.assignStep(state.guide, GK, s.id, ''); }); state.team = state.team.filter(function (n) { return n !== name; }); save(); refresh(); toast(name + ' removed. Their steps are yours again.'); return; }
+    if (e.target.closest('[data-send]')) {
+      var text = teamList(g, name), done = function () { toast('List copied. Paste it into a message to ' + name + '.'); };
+      if (navigator.share) navigator.share({ text: text }).catch(function () { /* she closed the share sheet */ });
+      else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { toast('Could not copy on this browser.'); });
+      else toast('Could not copy on this browser.');
+    }
+  });
+
+  /* ---------- her opening guide as a PDF, built by the same code the assessment uses ---------- */
+  var pdfBusy = false;
+  function loadScript(src) { return new Promise(function (ok, bad) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { bad(new Error('load')); }; document.head.appendChild(s); }); }
+  function downloadGuide(btn) {
+    if (pdfBusy) return; pdfBusy = true;
+    var label = btn ? btn.innerHTML : ''; if (btn) btn.firstChild.textContent = 'Preparing your guide';
+    var ready = window.MMPdf && window.MMGuideReport ? Promise.resolve() : fetch('/assessment', { cache: 'force-cache' }).then(function (r) { return r.text(); }).then(function (html) {
+      // The same files, at the same versions, that the assessment page uses.
+      var list = (html.match(/\/launch-(?:model|personalization|knowledge|engine|vendors|engine-adapter|report|pdf|guide-report)\.js\?v=\d+/g) || []);
+      return list.reduce(function (chain, src) { return chain.then(function () { return loadScript(src); }); }, Promise.resolve());
+    });
+    ready.then(function () {
+      var M = window.MMModel, A = window.MMEngineAdapter, P = window.MMPdf, R = window.MMGuideReport, plan = real ? readPlan() : null;
+      var work = plan ? copy(plan.work) : { tasks: {}, vendors: {}, costs: {}, purchases: {}, digital: {}, docs: {}, routines: {}, team: [], custom: [], inbox: [], calendar: [], seq: 0 }, canonical = null;
+      try { if (A) A.prepareWork(state.answers, work); canonical = M.build(state.answers, work).canonical || null; } catch (err) { canonical = null; }
+      var data = P.buildGuide(R.model({ answers: state.answers, guide: guide(), canonical: canonical, firstName: real ? state.firstName || '' : '', sample: !real, returnUrl: 'https://medspamilestone.com/assessment' }));
+      saveFile(data, 'application/pdf', real ? 'medspa-milestone-opening-guide.pdf' : 'medspa-milestone-example-guide.pdf'); toast('Your opening guide is in your downloads.');
+    }).catch(function () { toast('We could not build the PDF just now. Please try again.'); }).then(function () { pdfBusy = false; if (btn) btn.innerHTML = label; });
+  }
+  stage.addEventListener('click', function (e) { var b = e.target.closest('[data-pdf]'); if (b) downloadGuide(b); });
+
+  /* ---------- the rest of Practice: dates, requirements, people, documents, saved plan ---------- */
+  function practiceExtras(g) {
+    var soon = C.agenda(g).filter(function (x) { return x.date >= g.asOf; }).slice(0, 3), cs = g.complySummary || { total: 0, onFile: 0, attention: 0 };
+    return '<section class="c-card p-card"><header class="c-card-head"><h2>Calendar</h2><span>' + (g.openingAssumed ? 'No opening date yet' : 'Opening ' + esc(fmt(g.openingDate, 'short'))) + '</span></header>' + (soon.length ? soon.map(agendaRow).join('') : '<p class="c-muted p-empty">Your dates appear once your launch menu is set.</p>') + '<button type="button" class="p-add" data-act="calendar">Open my calendar' + CHEV + '</button></section>' +
+      '<section class="c-card p-card p-req"><header class="c-card-head"><h2>Requirements</h2><span>' + cs.onFile + ' of ' + cs.total + ' on file</span></header><div class="p-reqbar" aria-hidden="true">' + g.comply.filter(function (c) { return c.status !== 'na'; }).map(function (c) { return '<i class="' + (c.status === 'onfile' ? (c.expired || c.dueSoon ? 'is-warn' : 'is-on') : '') + '"></i>'; }).join('') + '</div><p class="c-muted">Licenses, insurance and agreements for your services. We keep the list and your dates. Only your board, insurer or adviser can confirm them.</p>' + (cs.attention ? '<p class="s-warn">' + cs.attention + ' renewal ' + C.plural(cs.attention, 'date') + ' ' + (cs.attention === 1 ? 'needs' : 'need') + ' a look.</p>' : '') + '<button type="button" class="p-add" data-act="requirements">Open my requirements' + CHEV + '</button></section>' +
+      teamCard(g) +
+      '<section class="c-card p-card"><header class="c-card-head"><h2>Documents</h2></header><button type="button" class="p-add" data-pdf><span>Download my opening guide (PDF)</span>' + CHEV + '</button><p class="s-fine">Your plan as it stands today, to print or share with an adviser.</p></section>' +
+      onlineCard();
   }
 
   /* ---------- small sheets ---------- */
@@ -1196,7 +1374,7 @@
   }
   function aboutSheet() {
     var works = ['Your decisions, steps, purchases, quotes and dates are saved in your real plan, the same one your assessment and PDF use.', 'Your opening list is built from your services and what you own.', 'Every product and price is a record from our vendor research, checked on the company’s own page on the date shown.', 'Prepared messages use your own details. You can change any word before you send them.', 'A quote, an order and a delivery are one purchase, so nothing is counted twice.'];
-    var notYet = ['Equipment is shown as drawings for now. Our own pictures of each kind of item are being made, and every option links to the real product.', 'Company marks load from each company’s own site. Before release we keep our own copies.', 'Lighting, stool, trolley and storage have no checked prices yet.', 'Messages are copied or opened in your own email. The app does not send anything.', 'Calendar, requirements, team and the PDF still open in the earlier workspace.', 'Changes made here reach your online copy the next time that workspace opens.'];
+    var notYet = ['Equipment is shown as drawings for now. Our own pictures of each kind of item are being made, and every option links to the real product.', 'Company marks load from each company’s own site. Before release we keep our own copies.', 'Lighting, stool, trolley and storage have no checked prices yet.', 'Messages are copied or opened in your own email. The app does not send anything.', 'Uploading a document for a requirement is not built yet.', 'Your notes, names and monthly bills are saved on this device, not online.', 'Online saving needs the emailed link opened on this browser first.'];
     var layer = openLayer('sheet', 'About this preview', '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body"><header class="c-sheet-head is-plain"><div><p class="c-eyebrow">V2 preview</p><h2>What is real here, and what is not.</h2><p class="c-muted">' + (real ? 'You are working on your own saved plan.' : 'You are looking at Emma, a made-up nurse practitioner in Massachusetts.') + '</p></div></header>' +
       '<div class="c-about"><section><h3>Works for real</h3><ul>' + works.map(function (x) { return '<li>' + TICK + '<span>' + x + '</span></li>'; }).join('') + '</ul></section><section class="is-mock"><h3>Not finished</h3><ul>' + notYet.map(function (x) { return '<li><i></i><span>' + x + '</span></li>'; }).join('') + '</ul></section></div>' +
       '<div class="c-about-actions">' + (real ? '<a class="c-btn is-quiet" href="/companion?sample=1">See the example, Emma</a>' : '<button type="button" class="c-btn is-quiet" data-reset>Start Emma over</button><a class="c-btn is-quiet" href="/assessment">Take the assessment</a>') + '</div></div>');
@@ -1240,6 +1418,8 @@
       fromSheet(function () { stepFlow(p[0], p[1]); });
     },
     need: function (v) { needSheet(v); },
+    calendar: function () { fromSheet(calendarSheet); },
+    requirements: function () { requirementsSheet(); },
     product: function (v) { productSheet(v); },
     jump: function (v) { var t = document.getElementById(v); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 70, behavior: reduce ? 'auto' : 'smooth' }); },
     stair: function (v) { if (v === 'menu') menuFlow(); else areaSheet(v); },
@@ -1261,4 +1441,5 @@
   history.replaceState({ layer: 0 }, '');
   save(true);
   render();
+  connectOnline();
 })();

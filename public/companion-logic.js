@@ -125,5 +125,17 @@
     return groups;
   }
 
-  return { word: word, plural: plural, sample: sample, greeting: greeting, sky: sky, road: road, headline: headline, openSteps: openSteps, minutesLeft: minutesLeft, duration: duration, diff: diff, pace: pace, shares: shares, shelf: shelf, ahead: ahead, shelfByArea: shelfByArea };
+  /* The online copy is her saved snapshot with the guide progress replaced. Nothing else changes. */
+  function sameFounder(remote, mine) { var a = remote || {}, b = mine || {}, list = function (x) { return JSON.stringify((x || []).slice().sort()); }; return a.role === b.role && a.region === b.region && list(a.services) === list(b.services); }
+  function hasProgress(guide) { var p = guide || {}; return ['decisions', 'steps', 'menu', 'buy', 'comply', 'compare'].some(function (k) { return p[k] && Object.keys(p[k]).length > 0; }) || (p.spaces || []).length > 0 || typeof p.capital === 'number'; }
+  function mergeOnline(snapshot, shareableGuide) { var out = JSON.parse(JSON.stringify(snapshot)); out.work = out.work || {}; out.work.guide = JSON.parse(JSON.stringify(shareableGuide)); return out; }
+
+  /* Her dates in one list: steps, decisions, milestones, renewals, opening day and expected deliveries. */
+  function agenda(g) {
+    var items = g.events.map(function (e) { return { date: e.date, title: e.kind === 'target' ? 'Aim to finish ' + e.title.replace(/ done$/, '').toLowerCase() : (e.decision ? 'Decide: ' : '') + e.title, kind: e.kind === 'step' ? (e.decision ? 'decision' : 'step') : e.kind === 'target' ? 'milestone' : e.kind === 'date' ? 'renewal' : 'opening', areaId: e.areaId || '', ref: e.ref || '' }; });
+    g.shop.needs.forEach(function (n) { if (n.buy && n.buy.eta && (n.state === 'ordered' || n.state === 'quoted')) items.push({ date: n.buy.eta, title: (n.state === 'ordered' ? 'Delivery: ' : 'Delivery if you order now: ') + n.title.toLowerCase(), kind: 'delivery', areaId: '', ref: n.id }); });
+    return items.sort(function (x, y) { return x.date < y.date ? -1 : x.date > y.date ? 1 : 0; });
+  }
+
+  return { sameFounder: sameFounder, hasProgress: hasProgress, mergeOnline: mergeOnline, agenda: agenda, word: word, plural: plural, sample: sample, greeting: greeting, sky: sky, road: road, headline: headline, openSteps: openSteps, minutesLeft: minutesLeft, duration: duration, diff: diff, pace: pace, shares: shares, shelf: shelf, ahead: ahead, shelfByArea: shelfByArea };
 });
