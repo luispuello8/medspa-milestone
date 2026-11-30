@@ -66,3 +66,16 @@ const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
    assert.ok(html.includes("&lt;script&gt;bad"));assert.ok(!html.includes('href="javascript:'));assert.ok(!html.includes("<img src=x"));
  });
 })(test,assert,A,O,R,read('knowledge/research/library.json'),read('knowledge/research/vendor-ledger.json'),read('knowledge/guide/guide.json'),read('knowledge/research/audits/2026-11-baseline.json'),read('knowledge/research/monitoring.json'));
+
+test('structured product observations distinguish variants and never infer regular pricing',()=>{
+  const docs=[{"@type":"ProductGroup",hasVariant:[{"@type":"Product",sku:"A-24",name:"Kit 24",description:"24 kits",offers:{"@type":"Offer",price:100,priceCurrency:"USD",availability:"https://schema.org/InStock"}},{"@type":"Product",sku:"A-48",name:"Kit 48",description:"48 kits",offers:{"@type":"Offer",price:180,priceCurrency:"USD"}}]}];
+  const first=O.structuredProductSnapshot(docs,"https://example.org/product");
+  assert.equal(first.records.length,2);assert.equal(first.records[0].offers[0].amount,"100");assert.equal(first.records[0].offers[0].regular,undefined);
+  const next=JSON.parse(JSON.stringify(docs));next[0].hasVariant[0].offers.price=110;next[0].hasVariant[0].description="24 kits, updated contents";next[0].hasVariant.pop();
+  const changed=O.structuredDelta({status:"observed",records:O.structuredProductSnapshot(next,"https://example.org/product").records},{status:"observed",records:first.records});
+  assert.equal(changed.status,"compared");assert.ok(changed.changes.some(c=>c.key==="sku:A-24"&&c.field==="offers"));assert.ok(changed.changes.some(c=>c.field==="description"));assert.ok(changed.changes.some(c=>c.key==="sku:A-48"&&c.field==="missing-identity"));
+  assert.equal(O.structuredDelta({status:"not_checked",records:[]},{status:"observed",records:first.records}).status,"not_checked");
+  assert.equal(O.structuredDelta({status:"observed",records:first.records},null).status,"baseline");
+  const conflict=O.structuredProductSnapshot([docs[0].hasVariant[0],{...docs[0].hasVariant[0],name:"Different model"}],"https://example.org/product");
+  assert.equal(conflict.records.length,0);assert.equal(conflict.conflicts[0],"sku:A-24");
+});
