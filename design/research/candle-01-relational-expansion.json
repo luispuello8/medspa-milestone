@@ -1,0 +1,3431 @@
+{
+  "status": "research_draft_not_published",
+  "date": "2026-11-30",
+  "reviewBy": "2026-12-30",
+  "extends": "design/research/candle-01-relational-draft.json",
+  "baseLedger": "knowledge/research/vendor-ledger.json",
+  "contract": "claude/candle-01-engine:docs/contracts/candle-01.md",
+  "sources": [
+    {
+      "id": "skinScriptAccount",
+      "url": "https://skinscript.com/signup/",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "skinScriptDiscovery",
+      "url": "https://skinscript.com/product/discovery-kit/",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "skinScriptFund",
+      "url": "https://skinscript.com/product/pro-bundle-the-fundamentals/",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "skinScriptPower",
+      "url": "https://skinscript.com/product/pro-bundle-the-power-pack/",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "skinScriptCatalog",
+      "url": "https://skinscript.com/shop-all/",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "circadiaDreamInfo",
+      "url": "https://circadia.com/pages/dream",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "circadiaBundles",
+      "url": "https://circadia.com/pages/signature-facials-bundles",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "circadiaC2O2",
+      "url": "https://circadia.com/collections/physical-products/products/c2o2-signature-facial-complete-bundle",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "imageBackbar",
+      "url": "https://professional.imageskincare.com/collections/professional-backbar-products",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "imageMask",
+      "url": "https://professional.imageskincare.com/products/i-mask-hydrating-hydrogel-sheet-mask-5-pack-1",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "imageRetailMask",
+      "url": "https://professional.imageskincare.com/products/i-mask-hydrating-hydrogel-sheet-mask-5-pack",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "imagePost",
+      "url": "https://professional.imageskincare.com/products/post-treatment-essentials-kit",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "imageFAQ",
+      "url": "https://professional.imageskincare.com/pages/faq",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "imageAssets",
+      "url": "https://imageskincare.imagerelay.com",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "glymedKits",
+      "url": "https://glymedplus.com/home/products/ourline/skin_essentials_kits",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "glymedStudent",
+      "url": "https://glymedplus.com/products/US-GM-KT71",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "dermKit",
+      "url": "https://dermaplanepro.com/products/deluxe-prostart-kit",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "dermBlades",
+      "url": "https://dermaplanepro.com/products/classic-10r-dermaplaning-butter-blade",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "derm10d",
+      "url": "https://dermaplanepro.com/products/10d-dermaplaning-blade",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "precisionCase",
+      "url": "https://accessgudid.nlm.nih.gov/devices/00863221000354",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "precisionSingle",
+      "url": "https://accessgudid.nlm.nih.gov/devices/00863221000323",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "exceed",
+      "url": "https://marketing.candelamedical.com/NA-EB-2020-01-31-Exceed-Launch_LP.html",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "exceedFinance",
+      "url": "https://marketing.candelamedical.com/Exceed-Financing_LP.html",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "rejuva",
+      "url": "https://refineusa.com/product/rejuvapen-nxt/",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "rejuvaUDI",
+      "url": "https://accessgudid.awsprod.nlm.nih.gov/devices/00860003838112",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "propen",
+      "url": "https://pro.dermalogica.com/pro-pen-microneedling-system/",
+      "retrievedAt": "2026-11-30"
+    }
+  ],
+  "brands": [
+    {
+      "id": "brand:dermaplanepro",
+      "name": "DermaplanePro",
+      "vendorKey": "DermaplanePro",
+      "ledgerIds": [],
+      "source": "https://dermaplanepro.com/products/deluxe-prostart-kit",
+      "account": "Partner access; price and stock must be confirmed.",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "brand:candela",
+      "name": "Candela",
+      "vendorKey": "Candela",
+      "ledgerIds": [],
+      "source": "https://marketing.candelamedical.com/NA-EB-2020-01-31-Exceed-Launch_LP.html",
+      "account": "US professional inquiry; confirm exact bundle, current distribution and quote.",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "brand:refine-usa",
+      "name": "Refine USA",
+      "vendorKey": "Refine USA",
+      "ledgerIds": [],
+      "source": "https://refineusa.com/product/rejuvapen-nxt/",
+      "account": "Contact manufacturer for professional package and recurring supply quote.",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "brand:dermalogica",
+      "name": "Dermalogica PRO",
+      "vendorKey": "Dermalogica",
+      "ledgerIds": [],
+      "source": "https://pro.dermalogica.com/pro-pen-microneedling-system/",
+      "account": "Business development contact; confirm account, approved system and current kit.",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "brand:glownar",
+      "name": "Glownar",
+      "vendorKey": "Glownar",
+      "ledgerIds": [
+        "MMV-001",
+        "MMV-002",
+        "MMV-003",
+        "MMV-004",
+        "MMV-005",
+        "MMV-006",
+        "MMV-007",
+        "MMV-061",
+        "MMV-062"
+      ],
+      "source": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+      "account": "Existing vendor ledger; confirm current terms, suitability, delivered quote and ongoing supplies.",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "brand:zemits",
+      "name": "Zemits",
+      "vendorKey": "Zemits",
+      "ledgerIds": [
+        "MMV-008",
+        "MMV-009",
+        "MMV-010",
+        "MMV-011",
+        "MMV-023",
+        "MMV-024"
+      ],
+      "source": "https://zemits.com/collections/hydradermabrasion-machine",
+      "account": "Existing vendor ledger; confirm current terms, suitability, delivered quote and ongoing supplies.",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "brand:hydrafacial",
+      "name": "Hydrafacial",
+      "vendorKey": "Hydrafacial",
+      "ledgerIds": [
+        "MMV-013"
+      ],
+      "source": "https://www.hydrafacial.com/pages/frequently-asked-questions",
+      "account": "Existing vendor ledger; confirm current terms, suitability, delivered quote and ongoing supplies.",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "brand:glo2",
+      "name": "Glo2Facial",
+      "vendorKey": "Glo2Facial",
+      "ledgerIds": [
+        "MMV-014",
+        "MMV-015"
+      ],
+      "source": "https://glo2facial.com/pages/become-a-provider",
+      "account": "Existing vendor ledger; confirm current terms, suitability, delivered quote and ongoing supplies.",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "brand:skinact",
+      "name": "SkinAct / Spa & Equipment",
+      "vendorKey": "SkinAct / Spa & Equipment",
+      "ledgerIds": [
+        "MMV-012",
+        "MMV-016",
+        "MMV-017",
+        "MMV-018",
+        "MMV-019",
+        "MMV-027",
+        "MMV-028",
+        "MMV-029",
+        "MMV-030",
+        "MMV-031",
+        "MMV-063",
+        "MMV-064",
+        "MMV-065",
+        "MMV-066",
+        "MMV-067",
+        "MMV-068",
+        "MMV-069",
+        "MMV-070",
+        "MMV-071",
+        "MMV-072",
+        "MMV-073",
+        "MMV-074",
+        "MMV-075",
+        "MMV-076",
+        "MMV-077"
+      ],
+      "source": "https://www.spaandequipment.com/collections/hydro-dermabrasion",
+      "account": "Existing vendor ledger; confirm current terms, suitability, delivered quote and ongoing supplies.",
+      "retrievedAt": "2026-11-30"
+    },
+    {
+      "id": "brand:lightstim",
+      "name": "LightStim",
+      "vendorKey": "LightStim",
+      "ledgerIds": [
+        "MMV-021",
+        "MMV-022"
+      ],
+      "source": "https://lightstim.com/pages/order-form",
+      "account": "Existing vendor ledger; confirm current terms, suitability, delivered quote and ongoing supplies.",
+      "retrievedAt": "2026-11-30"
+    }
+  ],
+  "newProducts": [
+    {
+      "id": "p:skin-script-discovery",
+      "brand": "brand:skin-script",
+      "name": "Discovery Kit",
+      "kind": "evaluation_kit",
+      "source": "https://skinscript.com/product/discovery-kit/",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "account_only",
+        "amount": null,
+        "currency": "USD"
+      },
+      "package": {
+        "sampleCount": 39
+      },
+      "limits": "One per account annually; active aesthetic or cosmetology license on file. Not opening stock."
+    },
+    {
+      "id": "p:skin-script-fundamentals",
+      "brand": "brand:skin-script",
+      "name": "Pro Bundle – The Fundamentals",
+      "kind": "professional_bundle",
+      "source": "https://skinscript.com/product/pro-bundle-the-fundamentals/",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "account_only",
+        "amount": null,
+        "currency": "USD"
+      },
+      "vendorYield": 64,
+      "packageSummary": "Four enzymes and four masks plus cleansers, toner, serum, moisturizers, tools and reference manual.",
+      "limits": "Professional account. Vendor yield is not guaranteed actual treatment count."
+    },
+    {
+      "id": "p:skin-script-power",
+      "brand": "brand:skin-script",
+      "name": "Pro Bundle – The Power Pack",
+      "kind": "professional_bundle",
+      "source": "https://skinscript.com/product/pro-bundle-the-power-pack/",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "account_only",
+        "amount": null,
+        "currency": "USD"
+      },
+      "vendorYield": 96,
+      "packageSummary": "Larger backbar selection including multiple enzymes, masks and skincare essentials.",
+      "limits": "Professional account; vendor yield only."
+    },
+    {
+      "id": "p:skin-script-hydrating-serum",
+      "brand": "brand:skin-script",
+      "name": "Ageless Skin Hydrating Serum",
+      "kind": "skincare_product",
+      "source": "https://skinscript.com/shop-all/",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "account_only",
+        "amount": null,
+        "currency": "USD"
+      },
+      "package": null,
+      "note": "Catalog confirms name; size and wholesale quote needed."
+    },
+    {
+      "id": "p:skin-script-moisturizer",
+      "brand": "brand:skin-script",
+      "name": "Acai Berry Moisturizer",
+      "kind": "skincare_product",
+      "source": "https://skinscript.com/shop-all/",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "account_only",
+        "amount": null,
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "p:glymed-student",
+      "brand": "brand:glymed",
+      "name": "Basic Student Kit",
+      "kind": "student_evaluation_kit",
+      "source": "https://glymedplus.com/products/US-GM-KT71",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "account_only",
+        "amount": null,
+        "currency": "USD"
+      },
+      "sku": "US-GM-KT71",
+      "note": "Student-specific; not a professional opening-stock package."
+    },
+    {
+      "id": "p:glymed-frozen",
+      "brand": "brand:glymed",
+      "name": "Frozen Souffle Recovery",
+      "kind": "seasonal_kit",
+      "source": "https://glymedplus.com/home/products/ourline/skin_essentials_kits",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "public_display_account_price_unknown",
+        "amount": 150,
+        "currency": "USD",
+        "regularConfirmed": false
+      },
+      "note": "Seasonal; do not use as default opening package or wholesale cost; verify availability."
+    },
+    {
+      "id": "p:glymed-orange",
+      "brand": "brand:glymed",
+      "name": "Brightening Orange Madeleine",
+      "kind": "seasonal_kit",
+      "source": "https://glymedplus.com/home/products/ourline/skin_essentials_kits",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "public_display_account_price_unknown",
+        "amount": 250,
+        "currency": "USD",
+        "regularConfirmed": false
+      },
+      "note": "Seasonal; do not use as default opening package or wholesale cost; verify availability."
+    },
+    {
+      "id": "p:glymed-chocolate",
+      "brand": "brand:glymed",
+      "name": "Hydrating Chocolate Mousse",
+      "kind": "seasonal_kit",
+      "source": "https://glymedplus.com/home/products/ourline/skin_essentials_kits",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "public_display_account_price_unknown",
+        "amount": 150,
+        "currency": "USD",
+        "regularConfirmed": false
+      },
+      "note": "Seasonal; do not use as default opening package or wholesale cost; verify availability."
+    },
+    {
+      "id": "p:image-max-cleanser",
+      "brand": "brand:image",
+      "name": "the MAX facial cleanser (backbar)",
+      "kind": "cleanser",
+      "source": "https://professional.imageskincare.com/collections/professional-backbar-products",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "public_display_sale_label",
+        "amount": 43,
+        "currency": "USD",
+        "regularConfirmed": false
+      },
+      "note": "Professional catalog observation; exact variant, pack size and signed-in price need verification."
+    },
+    {
+      "id": "p:image-ormedic-cleanser",
+      "brand": "brand:image",
+      "name": "ORMEDIC balancing facial cleanser (backbar)",
+      "kind": "cleanser",
+      "source": "https://professional.imageskincare.com/collections/professional-backbar-products",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "public_display_sale_label",
+        "amount": 33,
+        "currency": "USD",
+        "regularConfirmed": false
+      },
+      "note": "Professional catalog observation; exact variant, pack size and signed-in price need verification."
+    },
+    {
+      "id": "p:image-vitalc-masque",
+      "brand": "brand:image",
+      "name": "VITAL C hydrating enzyme masque (backbar)",
+      "kind": "mask",
+      "source": "https://professional.imageskincare.com/collections/professional-backbar-products",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "public_display_sale_label",
+        "amount": 53,
+        "currency": "USD",
+        "regularConfirmed": false
+      },
+      "note": "Professional catalog observation; exact variant, pack size and signed-in price need verification."
+    },
+    {
+      "id": "p:image-vitalc-creme",
+      "brand": "brand:image",
+      "name": "VITAL C hydrating repair crème (backbar)",
+      "kind": "moisturizer",
+      "source": "https://professional.imageskincare.com/collections/professional-backbar-products",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "public_display_sale_label",
+        "amount": 81,
+        "currency": "USD",
+        "regularConfirmed": false
+      },
+      "note": "Professional catalog observation; exact variant, pack size and signed-in price need verification."
+    },
+    {
+      "id": "p:image-clearcell-cleanser",
+      "brand": "brand:image",
+      "name": "CLEAR CELL salicylic gel cleanser (backbar)",
+      "kind": "cleanser",
+      "source": "https://professional.imageskincare.com/collections/professional-backbar-products",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "public_display_sale_label",
+        "amount": 30.5,
+        "currency": "USD",
+        "regularConfirmed": false
+      },
+      "note": "Professional catalog observation; exact variant, pack size and signed-in price need verification."
+    },
+    {
+      "id": "p:image-ormedic-masque",
+      "brand": "brand:image",
+      "name": "ORMEDIC balancing gel masque (backbar)",
+      "kind": "mask",
+      "source": "https://professional.imageskincare.com/collections/professional-backbar-products",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "public_display_sale_label",
+        "amount": 81,
+        "currency": "USD",
+        "regularConfirmed": false
+      },
+      "note": "Professional catalog observation; exact variant, pack size and signed-in price need verification."
+    },
+    {
+      "id": "p:image-spf30",
+      "brand": "brand:image",
+      "name": "DAILY PREVENTION pure mineral hydrating moisturizer SPF 30 (backbar)",
+      "kind": "sun_care",
+      "source": "https://professional.imageskincare.com/collections/professional-backbar-products",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "public_display_sale_label",
+        "amount": 38,
+        "currency": "USD",
+        "regularConfirmed": false
+      },
+      "note": "Professional catalog observation; exact variant, pack size and signed-in price need verification."
+    },
+    {
+      "id": "p:image-sponges",
+      "brand": "brand:image",
+      "name": "Compressed Facial Sponges",
+      "kind": "consumable",
+      "source": "https://professional.imageskincare.com/collections/professional-backbar-products",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "public_display_sale_label",
+        "amount": 33.5,
+        "currency": "USD",
+        "regularConfirmed": false
+      },
+      "note": "Professional catalog observation; exact variant, pack size and signed-in price need verification."
+    },
+    {
+      "id": "p:image-gauze",
+      "brand": "brand:image",
+      "name": "Cotton Gauzes",
+      "kind": "consumable",
+      "source": "https://professional.imageskincare.com/collections/professional-backbar-products",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "public_display_sale_label",
+        "amount": 4.5,
+        "currency": "USD",
+        "regularConfirmed": false
+      },
+      "note": "Professional catalog observation; exact variant, pack size and signed-in price need verification."
+    },
+    {
+      "id": "p:image-mask-retail",
+      "brand": "brand:image",
+      "name": "I MASK hydrating hydrogel sheet mask retail 5-pack",
+      "kind": "retail_product",
+      "source": "https://professional.imageskincare.com/products/i-mask-hydrating-hydrogel-sheet-mask-5-pack",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "public_display_exact_variant",
+        "amount": 22,
+        "currency": "USD",
+        "regularConfirmed": false
+      },
+      "package": {
+        "count": 5,
+        "gramsEach": 17
+      },
+      "note": "Different SKU/variant from non-resale backbar 5-pack. Do not combine."
+    },
+    {
+      "id": "p:dermaplanepro-deluxe",
+      "brand": "brand:dermaplanepro",
+      "name": "Deluxe ProStart Kit",
+      "kind": "professional_bundle",
+      "source": "https://dermaplanepro.com/products/deluxe-prostart-kit",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "account_only",
+        "amount": null,
+        "currency": "USD"
+      },
+      "sku": "1110D",
+      "packageSummary": "Vendor lists 25 replacement blades, three preattached blades, handle, blade-removal box and skincare supplies.",
+      "availability": "Page displays sold out and partner login; confirm status."
+    },
+    {
+      "id": "p:dermaplanepro-10r",
+      "brand": "brand:dermaplanepro",
+      "name": "Classic #10R Dermaplaning Butter Blade",
+      "kind": "recurring_supply",
+      "source": "https://dermaplanepro.com/products/classic-10r-dermaplaning-butter-blade",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "account_only",
+        "amount": null,
+        "currency": "USD"
+      },
+      "sku": "1121",
+      "packOptions": [
+        25,
+        50,
+        100
+      ],
+      "note": "Partner access; vendor specifies #3 handle compatibility. No professional eligibility inference."
+    },
+    {
+      "id": "p:dermaplanepro-10d",
+      "brand": "brand:dermaplanepro",
+      "name": "#10D Dermaplaning Blades",
+      "kind": "recurring_supply",
+      "source": "https://dermaplanepro.com/products/10d-dermaplaning-blade",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "account_only",
+        "amount": null,
+        "currency": "USD"
+      },
+      "sku": "1301",
+      "packOptions": [
+        25,
+        50,
+        100
+      ],
+      "note": "Alternative blade; confirm exact handle compatibility and requirements before purchase."
+    },
+    {
+      "id": "p:skinpen-original-kit",
+      "brand": "brand:crown",
+      "name": "SkinPen Precision Treatment Kit",
+      "kind": "recurring_kit",
+      "source": "https://accessgudid.nlm.nih.gov/devices/00863221000323",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "quote_only",
+        "amount": null,
+        "currency": "USD"
+      },
+      "sku": "F5SP013",
+      "udi": "00863221000323",
+      "packageSummary": "Single treatment kit; includes disposable cartridge, hydrogel and sleeve.",
+      "note": "Original model only; no price inferred."
+    },
+    {
+      "id": "p:skinpen-original-case24",
+      "brand": "brand:crown",
+      "name": "SkinPen Precision Treatment Kits, case of 24",
+      "kind": "recurring_kit_case",
+      "source": "https://accessgudid.nlm.nih.gov/devices/00863221000354",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "quote_only",
+        "amount": null,
+        "currency": "USD"
+      },
+      "sku": "F5SP014",
+      "udi": "00863221000354",
+      "package": {
+        "count": 24,
+        "unit": "single treatment kits"
+      },
+      "note": "GUDID distribution record, not supplier inventory or commercial price."
+    },
+    {
+      "id": "p:exceed",
+      "brand": "brand:candela",
+      "name": "Exceed medical microneedling system",
+      "kind": "device",
+      "source": "https://marketing.candelamedical.com/NA-EB-2020-01-31-Exceed-Launch_LP.html",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "quote_only",
+        "amount": null,
+        "currency": "USD"
+      },
+      "note": "Vendor describes power unit and handpiece; current exact package, terms and price require quote."
+    },
+    {
+      "id": "p:exceed-cartridge",
+      "brand": "brand:candela",
+      "name": "Exceed single-use cartridge",
+      "kind": "recurring_supply",
+      "source": "https://marketing.candelamedical.com/NA-EB-2020-01-31-Exceed-Launch_LP.html",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "quote_only",
+        "amount": null,
+        "currency": "USD"
+      },
+      "package": null,
+      "note": "Individually packaged per vendor. Case quantity and price require quote."
+    },
+    {
+      "id": "p:rejuvapen-nxt",
+      "brand": "brand:refine-usa",
+      "name": "Rejuvapen NXT",
+      "kind": "device",
+      "source": "https://refineusa.com/product/rejuvapen-nxt/",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "quote_only",
+        "amount": null,
+        "currency": "USD"
+      },
+      "additionalSources": [
+        "https://accessgudid.awsprod.nlm.nih.gov/devices/00860003838112"
+      ],
+      "note": "Provider system; exact starter pack and cost not published in checked source."
+    },
+    {
+      "id": "p:rejuvapen-iso",
+      "brand": "brand:refine-usa",
+      "name": "Rejuvapen NXT ISO Tips",
+      "kind": "recurring_supply",
+      "source": "https://refineusa.com/product/rejuvapen-nxt/",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "quote_only",
+        "amount": null,
+        "currency": "USD"
+      },
+      "package": null,
+      "note": "Model-specific tip family; pack quantity and current price need confirmation."
+    },
+    {
+      "id": "p:dermalogica-propen",
+      "brand": "brand:dermalogica",
+      "name": "Dermalogica PRO Pen",
+      "kind": "device",
+      "source": "https://pro.dermalogica.com/pro-pen-microneedling-system/",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "quote_only",
+        "amount": null,
+        "currency": "USD"
+      },
+      "note": "Current professional model page; do not use old price sheets for new cartridge variant."
+    },
+    {
+      "id": "p:dermalogica-propen-cartridge",
+      "brand": "brand:dermalogica",
+      "name": "PRO Pen 14-pin cartridge",
+      "kind": "recurring_supply",
+      "source": "https://pro.dermalogica.com/pro-pen-microneedling-system/",
+      "retrievedAt": "2026-11-30",
+      "price": {
+        "kind": "quote_only",
+        "amount": null,
+        "currency": "USD"
+      },
+      "package": null,
+      "note": "Confirm exact current model, pack count and quote; not interchangeable with earlier versions."
+    }
+  ],
+  "amendments": [
+    {
+      "id": "p:circadia-dream",
+      "additionalSources": [
+        "https://circadia.com/pages/dream",
+        "https://circadia.com/pages/signature-facials-bundles"
+      ],
+      "observations": [
+        {
+          "amount": 538,
+          "kind": "vendor_displayed_bundle_price",
+          "regularConfirmed": false,
+          "source": "https://circadia.com/pages/dream"
+        }
+      ],
+      "note": "Professional account and checkout not verified. Earlier account-only entry preserved."
+    },
+    {
+      "id": "p:circadia-c2o2",
+      "additionalSources": [
+        "https://circadia.com/collections/physical-products/products/c2o2-signature-facial-complete-bundle",
+        "https://circadia.com/pages/signature-facials-bundles"
+      ],
+      "note": "Vendor explicitly markets this as acne-focused signature bundle; add acne exploration link. Page lists $725 but account pricing, yield and true margin need confirmation. Earlier source variants differ in component sizes; do not hardcode a protocol."
+    },
+    {
+      "id": "p:image-mask",
+      "additionalSources": [
+        "https://professional.imageskincare.com/products/i-mask-hydrating-hydrogel-sheet-mask-5-pack-1",
+        "https://professional.imageskincare.com/pages/faq"
+      ],
+      "package": {
+        "count": 5,
+        "gramsEach": 17,
+        "notForResale": true
+      },
+      "observations": [
+        {
+          "amount": 15,
+          "kind": "exact_product_page_display",
+          "source": "https://professional.imageskincare.com/products/i-mask-hydrating-hydrogel-sheet-mask-5-pack-1"
+        },
+        {
+          "amount": 30,
+          "kind": "collection_carousel_display",
+          "source": "https://professional.imageskincare.com/collections/professional-backbar-products"
+        }
+      ],
+      "resolution": "Conflicting page displays; preserve both, prefer exact variant as an observation only, no wholesale default."
+    },
+    {
+      "id": "p:image-post",
+      "additionalSources": [
+        "https://professional.imageskincare.com/products/post-treatment-essentials-kit",
+        "https://professional.imageskincare.com/pages/faq"
+      ],
+      "observations": [
+        {
+          "amount": 26,
+          "kind": "exact_product_page_display",
+          "source": "https://professional.imageskincare.com/products/post-treatment-essentials-kit"
+        },
+        {
+          "amount": 52,
+          "kind": "collection_carousel_display",
+          "source": "https://professional.imageskincare.com/collections/professional-backbar-products"
+        }
+      ],
+      "resolution": "Check signed-in price, variant and quantity; do not auto-add to microneedling."
+    }
+  ],
+  "links": [
+    {
+      "service": "skin",
+      "treatment": "trt:signature",
+      "brand": "brand:skin-script",
+      "need": "skincare",
+      "products": [
+        "p:skin-script-discovery",
+        "p:skin-script-fundamentals",
+        "p:skin-script-power"
+      ],
+      "relation": "exploration_candidate",
+      "notRequired": true,
+      "promotion": "review_required"
+    },
+    {
+      "service": "skin",
+      "treatment": "trt:hydrating",
+      "brand": "brand:skin-script",
+      "need": "skincare",
+      "products": [
+        "p:skin-script-hydrating-serum",
+        "p:skin-script-moisturizer"
+      ],
+      "relation": "exploration_candidate",
+      "notRequired": true,
+      "promotion": "review_required"
+    },
+    {
+      "service": "skin",
+      "treatment": "trt:acne",
+      "brand": "brand:circadia",
+      "need": "skincare",
+      "products": [
+        "p:circadia-c2o2"
+      ],
+      "relation": "exploration_candidate",
+      "notRequired": true,
+      "promotion": "review_required"
+    },
+    {
+      "service": "skin",
+      "treatment": "trt:signature",
+      "brand": "brand:image",
+      "need": "skincare",
+      "products": [
+        "p:image-max-cleanser",
+        "p:image-ormedic-cleanser"
+      ],
+      "relation": "exploration_candidate",
+      "notRequired": true,
+      "promotion": "review_required"
+    },
+    {
+      "service": "skin",
+      "treatment": "trt:hydrating",
+      "brand": "brand:image",
+      "need": "skincare",
+      "products": [
+        "p:image-vitalc-masque",
+        "p:image-vitalc-creme",
+        "p:image-ormedic-masque",
+        "p:image-mask"
+      ],
+      "relation": "exploration_candidate",
+      "notRequired": true,
+      "promotion": "review_required"
+    },
+    {
+      "service": "skin",
+      "treatment": "trt:acne",
+      "brand": "brand:image",
+      "need": "skincare",
+      "products": [
+        "p:image-clearcell-cleanser"
+      ],
+      "relation": "exploration_candidate",
+      "notRequired": true,
+      "promotion": "review_required"
+    },
+    {
+      "service": "skin",
+      "treatment": "trt:hydrating",
+      "brand": "brand:glymed",
+      "need": "skincare",
+      "products": [
+        "p:glymed-chocolate"
+      ],
+      "relation": "exploration_candidate",
+      "notRequired": true,
+      "promotion": "review_required"
+    },
+    {
+      "service": "skin",
+      "treatment": "trt:dermaplaning",
+      "brand": "brand:dermaplanepro",
+      "need": null,
+      "products": [
+        "p:dermaplanepro-deluxe",
+        "p:dermaplanepro-10r",
+        "p:dermaplanepro-10d"
+      ],
+      "relation": "exploration_candidate",
+      "notRequired": true,
+      "promotion": "review_required"
+    },
+    {
+      "service": "micro",
+      "treatment": null,
+      "brand": "brand:candela",
+      "need": "micro-device",
+      "products": [
+        "p:exceed"
+      ],
+      "relation": "exploration_candidate",
+      "notRequired": true,
+      "promotion": "review_required"
+    },
+    {
+      "service": "micro",
+      "treatment": null,
+      "brand": "brand:refine-usa",
+      "need": "micro-device",
+      "products": [
+        "p:rejuvapen-nxt"
+      ],
+      "relation": "exploration_candidate",
+      "notRequired": true,
+      "promotion": "review_required"
+    },
+    {
+      "service": "micro",
+      "treatment": null,
+      "brand": "brand:dermalogica",
+      "need": "micro-device",
+      "products": [
+        "p:dermalogica-propen"
+      ],
+      "relation": "exploration_candidate",
+      "notRequired": true,
+      "promotion": "review_required"
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "p:skinpen-precision",
+      "to": "p:skinpen-original-kit",
+      "source": "https://accessgudid.nlm.nih.gov/devices/00863221000323",
+      "relation": "model_specific",
+      "note": "Purchasing relationship only. Actual use, eligibility and price not inferred."
+    },
+    {
+      "from": "p:skinpen-original-kit",
+      "to": "p:skinpen-original-case24",
+      "source": "https://accessgudid.nlm.nih.gov/devices/00863221000354",
+      "relation": "packaging_variant_not_additional_purchase",
+      "note": "Purchasing relationship only. Actual use, eligibility and price not inferred."
+    },
+    {
+      "from": "p:exceed",
+      "to": "p:exceed-cartridge",
+      "source": "https://marketing.candelamedical.com/NA-EB-2020-01-31-Exceed-Launch_LP.html",
+      "relation": "model_specific",
+      "note": "Purchasing relationship only. Actual use, eligibility and price not inferred."
+    },
+    {
+      "from": "p:rejuvapen-nxt",
+      "to": "p:rejuvapen-iso",
+      "source": "https://refineusa.com/product/rejuvapen-nxt/",
+      "relation": "model_specific",
+      "note": "Purchasing relationship only. Actual use, eligibility and price not inferred."
+    },
+    {
+      "from": "p:dermalogica-propen",
+      "to": "p:dermalogica-propen-cartridge",
+      "source": "https://pro.dermalogica.com/pro-pen-microneedling-system/",
+      "relation": "model_specific",
+      "note": "Purchasing relationship only. Actual use, eligibility and price not inferred."
+    },
+    {
+      "from": "p:dermaplanepro-deluxe",
+      "to": "p:dermaplanepro-10r",
+      "source": "https://dermaplanepro.com/products/deluxe-prostart-kit",
+      "relation": "included_and_future_reorder_not_duplicate",
+      "note": "Purchasing relationship only. Actual use, eligibility and price not inferred."
+    }
+  ],
+  "legacyLinks": [
+    {
+      "ledgerId": "MMV-001",
+      "brand": "brand:glownar",
+      "service": "skin",
+      "treatment": "trt:hydro",
+      "need": "hydro",
+      "relation": "existing_catalog_option",
+      "source": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-002",
+      "brand": "brand:glownar",
+      "service": "skin",
+      "treatment": "trt:hydro",
+      "need": "hydro",
+      "relation": "existing_catalog_option",
+      "source": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-003",
+      "brand": "brand:glownar",
+      "service": "skin",
+      "treatment": "trt:hydro",
+      "need": "hydro",
+      "relation": "existing_catalog_option",
+      "source": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-004",
+      "brand": "brand:glownar",
+      "service": "skin",
+      "treatment": "trt:hydro",
+      "need": "hydro",
+      "relation": "existing_catalog_option",
+      "source": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-005",
+      "brand": "brand:glownar",
+      "service": "skin",
+      "treatment": "trt:hydro",
+      "need": "hydro",
+      "relation": "existing_catalog_option",
+      "source": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-006",
+      "brand": "brand:glownar",
+      "service": "skin",
+      "treatment": "trt:hydro",
+      "need": "hydro",
+      "relation": "existing_catalog_option",
+      "source": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-007",
+      "brand": "brand:glownar",
+      "service": "skin",
+      "treatment": "trt:hydro",
+      "need": "hydro",
+      "relation": "existing_catalog_option",
+      "source": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-008",
+      "brand": "brand:zemits",
+      "service": "skin",
+      "treatment": "trt:hydro",
+      "need": "hydro",
+      "relation": "existing_catalog_option",
+      "source": "https://zemits.com/collections/hydradermabrasion-machine",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-009",
+      "brand": "brand:zemits",
+      "service": "skin",
+      "treatment": "trt:hydro",
+      "need": "hydro",
+      "relation": "existing_catalog_option",
+      "source": "https://zemits.com/collections/hydradermabrasion-machine",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-010",
+      "brand": "brand:zemits",
+      "service": "skin",
+      "treatment": "trt:hydro",
+      "need": "hydro",
+      "relation": "existing_catalog_option",
+      "source": "https://zemits.com/collections/hydradermabrasion-machine",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-011",
+      "brand": "brand:zemits",
+      "service": "skin",
+      "treatment": "trt:hydro",
+      "need": "hydro",
+      "relation": "existing_catalog_option",
+      "source": "https://zemits.com/collections/hydradermabrasion-machine",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-012",
+      "brand": "brand:skinact",
+      "service": "skin",
+      "treatment": "trt:hydro",
+      "need": "hydro",
+      "relation": "existing_catalog_option",
+      "source": "https://www.spaandequipment.com/collections/hydro-dermabrasion",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-013",
+      "brand": "brand:hydrafacial",
+      "service": "skin",
+      "treatment": "trt:hydro",
+      "need": "hydro",
+      "relation": "existing_catalog_option",
+      "source": "https://www.hydrafacial.com/pages/frequently-asked-questions",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-014",
+      "brand": "brand:glo2",
+      "service": "skin",
+      "treatment": "trt:hydro",
+      "need": "hydro",
+      "relation": "existing_catalog_option",
+      "source": "https://glo2facial.com/pages/become-a-provider",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-015",
+      "brand": "brand:glo2",
+      "service": "skin",
+      "treatment": "trt:hydro",
+      "need": "hydro",
+      "relation": "existing_catalog_option",
+      "source": "https://glo2facial.com/pages/become-a-provider",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-016",
+      "brand": "brand:skinact",
+      "service": "skin",
+      "treatment": null,
+      "need": "facial-eq",
+      "relation": "existing_catalog_option",
+      "source": "https://www.spaandequipment.com/collections/microdermabrasion-machines",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-017",
+      "brand": "brand:skinact",
+      "service": "skin",
+      "treatment": null,
+      "need": "facial-eq",
+      "relation": "existing_catalog_option",
+      "source": "https://www.spaandequipment.com/collections/microdermabrasion-machines",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-018",
+      "brand": "brand:skinact",
+      "service": "skin",
+      "treatment": null,
+      "need": "facial-eq",
+      "relation": "existing_catalog_option",
+      "source": "https://www.spaandequipment.com/collections/microdermabrasion-machines",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-019",
+      "brand": "brand:skinact",
+      "service": "skin",
+      "treatment": null,
+      "need": "facial-eq",
+      "relation": "existing_catalog_option",
+      "source": "https://www.spaandequipment.com/collections/microdermabrasion-machines",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-020",
+      "brand": "brand:celluma",
+      "service": "skin",
+      "treatment": "trt:led",
+      "need": "led",
+      "relation": "existing_catalog_option",
+      "source": "https://www.celluma.com/products/celluma-pro",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-021",
+      "brand": "brand:lightstim",
+      "service": "skin",
+      "treatment": "trt:led",
+      "need": "led",
+      "relation": "existing_catalog_option",
+      "source": "https://lightstim.com/pages/order-form",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-022",
+      "brand": "brand:lightstim",
+      "service": "skin",
+      "treatment": "trt:led",
+      "need": "led",
+      "relation": "existing_catalog_option",
+      "source": "https://lightstim.com/pages/order-form",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-026",
+      "brand": "brand:crown",
+      "service": "micro",
+      "treatment": null,
+      "need": "micro-device",
+      "relation": "existing_catalog_option",
+      "source": "https://info.skinpen.com/dna",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-035",
+      "brand": "brand:skin-script",
+      "service": "skin",
+      "treatment": null,
+      "need": "skincare",
+      "relation": "existing_catalog_option",
+      "source": "https://skinscript.com/faqs/",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-036",
+      "brand": "brand:circadia",
+      "service": "skin",
+      "treatment": null,
+      "need": "skincare",
+      "relation": "existing_catalog_option",
+      "source": "https://circadia.com/pages/love-letter",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-037",
+      "brand": "brand:glymed",
+      "service": "skin",
+      "treatment": null,
+      "need": "skincare",
+      "relation": "existing_catalog_option",
+      "source": "https://glymedplus.com/become-pro",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-038",
+      "brand": "brand:mixi",
+      "service": "skin",
+      "treatment": null,
+      "need": "skincare",
+      "relation": "existing_catalog_option",
+      "source": "https://mixipros.com/",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-039",
+      "brand": "brand:skinbetter",
+      "service": "skin",
+      "treatment": null,
+      "need": "skincare",
+      "relation": "existing_catalog_option",
+      "source": "https://www.skinbetter.com/professional-partner.html",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-040",
+      "brand": "brand:face-reality",
+      "service": "skin",
+      "treatment": null,
+      "need": "skincare",
+      "relation": "existing_catalog_option",
+      "source": "https://facerealityskincare.com/pages/800-offer-faq",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-061",
+      "brand": "brand:glownar",
+      "service": "skin",
+      "treatment": null,
+      "need": null,
+      "relation": "compatibility_review_only",
+      "source": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-062",
+      "brand": "brand:glownar",
+      "service": "skin",
+      "treatment": null,
+      "need": null,
+      "relation": "compatibility_review_only",
+      "source": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+      "priceReferenceOnly": true
+    },
+    {
+      "ledgerId": "MMV-063",
+      "brand": "brand:skinact",
+      "service": "skin",
+      "treatment": null,
+      "need": null,
+      "relation": "compatibility_review_only",
+      "source": "https://www.spaandequipment.com/collections/microdermabrasion-machines",
+      "priceReferenceOnly": true
+    }
+  ],
+  "marketObservations": [
+    {
+      "id": "m:pass2-001",
+      "service": "skin",
+      "treatment": "trt:acne",
+      "practice": "SKIN CODE",
+      "city": "Providence",
+      "state": "RI",
+      "label": "Calm & Clear Acne Facial",
+      "durationMinutes": 60,
+      "amount": 100,
+      "currency": "USD",
+      "basis": "public_single_session_listed",
+      "source": "https://skincoderi.glossgenius.com/services",
+      "retrievedAt": "2026-11-30",
+      "note": "full facial; includes LED",
+      "benchmarkEligible": false
+    },
+    {
+      "id": "m:pass2-002",
+      "service": "skin",
+      "treatment": "trt:acne",
+      "practice": "Glow + Co.",
+      "city": "West Boylston",
+      "state": "MA",
+      "label": "Acne Facial",
+      "durationMinutes": 60,
+      "amount": 105,
+      "currency": "USD",
+      "basis": "public_single_session_listed",
+      "source": "https://glowbymalissa.glossgenius.com/services",
+      "retrievedAt": "2026-11-30",
+      "note": "LED may be included",
+      "benchmarkEligible": false
+    },
+    {
+      "id": "m:pass2-003",
+      "service": "skin",
+      "treatment": "trt:acne",
+      "practice": "Revision Esthetics",
+      "city": "Los Angeles",
+      "state": "CA",
+      "label": "Acne Treatment",
+      "durationMinutes": 50,
+      "amount": 145,
+      "currency": "USD",
+      "basis": "public_single_session_listed",
+      "source": "https://revisionesthetics.glossgenius.com/services",
+      "retrievedAt": "2026-11-30",
+      "note": "full listed price, deposit not included as extra; includes LED",
+      "benchmarkEligible": false
+    },
+    {
+      "id": "m:pass2-004",
+      "service": "skin",
+      "treatment": "trt:acne",
+      "practice": "MedBeautyLA",
+      "city": "Los Angeles",
+      "state": "CA",
+      "label": "The Acne Facial",
+      "durationMinutes": 60,
+      "amount": 335,
+      "currency": "USD",
+      "basis": "public_single_session_listed",
+      "source": "https://www.medbeautyla.com/pricing",
+      "retrievedAt": "2026-11-30",
+      "note": "medical-aesthetics practice",
+      "benchmarkEligible": false
+    },
+    {
+      "id": "m:pass2-005",
+      "service": "skin",
+      "treatment": "trt:acne",
+      "practice": "Skin Garage",
+      "city": "Miami",
+      "state": "FL",
+      "label": "Acne Facial",
+      "durationMinutes": 100,
+      "amount": 140,
+      "currency": "USD",
+      "basis": "public_single_session_listed",
+      "source": "https://skingarage.glossgenius.com/services",
+      "retrievedAt": "2026-11-30",
+      "note": "longer service; separate duration",
+      "benchmarkEligible": false
+    },
+    {
+      "id": "m:pass2-006",
+      "service": "skin",
+      "treatment": "trt:hydrating",
+      "practice": "Restore Hyper Wellness",
+      "city": "Austin",
+      "state": "TX",
+      "label": "Moisture Infusion-Ultra Hydrating",
+      "durationMinutes": 50,
+      "amount": 160,
+      "currency": "USD",
+      "basis": "public_single_session_listed",
+      "source": "https://www.restore.com/skin-health/tx001",
+      "retrievedAt": "2026-11-30",
+      "note": "nonmember retail price; separate $130 member price",
+      "benchmarkEligible": false
+    },
+    {
+      "id": "m:pass2-007",
+      "service": "skin",
+      "treatment": "trt:hydrating",
+      "practice": "MedBeautyLA",
+      "city": "Los Angeles",
+      "state": "CA",
+      "label": "DTLA Deep Hydration Facial",
+      "durationMinutes": 60,
+      "amount": 225,
+      "currency": "USD",
+      "basis": "public_single_session_listed",
+      "source": "https://www.medbeautyla.com/pricing",
+      "retrievedAt": "2026-11-30",
+      "note": "includes enzyme and HydroJelly mask",
+      "benchmarkEligible": false
+    },
+    {
+      "id": "m:pass2-008",
+      "service": "skin",
+      "treatment": "trt:hydrating",
+      "practice": "Skincraft LA",
+      "city": "Los Angeles",
+      "state": "CA",
+      "label": "Replenishing Facial",
+      "durationMinutes": 90,
+      "amount": 140,
+      "currency": "USD",
+      "basis": "public_single_session_listed",
+      "source": "https://skincraftla.com/services",
+      "retrievedAt": "2026-11-30",
+      "note": "includes LED; longer service",
+      "benchmarkEligible": false
+    },
+    {
+      "id": "m:pass2-009",
+      "service": "skin",
+      "treatment": "trt:hydro",
+      "practice": "Skin Vida",
+      "city": "Miami",
+      "state": "FL",
+      "label": "HydroFacial",
+      "durationMinutes": null,
+      "amount": 125,
+      "currency": "USD",
+      "basis": "public_single_session_listed",
+      "source": "https://skin-vida.com/services",
+      "retrievedAt": "2026-11-30",
+      "note": "TruHydro; non-Hydrafacial brand",
+      "benchmarkEligible": false
+    },
+    {
+      "id": "m:pass2-010",
+      "service": "skin",
+      "treatment": "trt:hydro",
+      "practice": "Beauty Habit PVD",
+      "city": "Providence",
+      "state": "RI",
+      "label": "Signature Hydrafacial",
+      "durationMinutes": 60,
+      "amount": 175,
+      "currency": "USD",
+      "basis": "public_single_session_listed",
+      "source": "https://beautyhabitpvd.glossgenius.com/services",
+      "retrievedAt": "2026-11-30",
+      "note": "branded, includes LED",
+      "benchmarkEligible": false
+    },
+    {
+      "id": "m:pass2-011",
+      "service": "skin",
+      "treatment": "trt:hydro",
+      "practice": "Beauty Habit PVD",
+      "city": "Providence",
+      "state": "RI",
+      "label": "Deluxe Hydrafacial",
+      "durationMinutes": 75,
+      "amount": 225,
+      "currency": "USD",
+      "basis": "public_single_session_listed",
+      "source": "https://beautyhabitpvd.glossgenius.com/services",
+      "retrievedAt": "2026-11-30",
+      "note": "branded; deluxe; separate tier",
+      "benchmarkEligible": false
+    },
+    {
+      "id": "m:pass2-012",
+      "service": "skin",
+      "treatment": "trt:hydro",
+      "practice": "Beauty Habit PVD",
+      "city": "Providence",
+      "state": "RI",
+      "label": "Platinum Hydrafacial",
+      "durationMinutes": 90,
+      "amount": 275,
+      "currency": "USD",
+      "basis": "public_single_session_listed",
+      "source": "https://beautyhabitpvd.glossgenius.com/services",
+      "retrievedAt": "2026-11-30",
+      "note": "branded; platinum; separate tier",
+      "benchmarkEligible": false
+    },
+    {
+      "id": "m:pass2-013",
+      "service": "skin",
+      "treatment": "trt:hydro",
+      "practice": "Allura Medical Esthetics",
+      "city": "Providence",
+      "state": "RI",
+      "label": "Signature Hydrafacial MD",
+      "durationMinutes": 30,
+      "amount": 225,
+      "currency": "USD",
+      "basis": "public_single_session_listed",
+      "source": "https://alluramedesthetics.com/treatments/",
+      "retrievedAt": "2026-11-30",
+      "note": "nonmembership price",
+      "benchmarkEligible": false
+    },
+    {
+      "id": "m:pass2-014",
+      "service": "skin",
+      "treatment": "trt:hydro",
+      "practice": "Bene Skin & Laser",
+      "city": "Austin",
+      "state": "TX",
+      "label": "Quickie Hydrafacial",
+      "durationMinutes": 30,
+      "amount": 185,
+      "currency": "USD",
+      "basis": "public_single_session_listed",
+      "source": "https://www.beneskinandlaser.com/hydrafacials",
+      "retrievedAt": "2026-11-30",
+      "note": "entry service; no customization",
+      "benchmarkEligible": false
+    },
+    {
+      "id": "m:pass2-015",
+      "service": "skin",
+      "treatment": "trt:hydro",
+      "practice": "Bene Skin & Laser",
+      "city": "Austin",
+      "state": "TX",
+      "label": "Essential Hydrafacial",
+      "durationMinutes": 45,
+      "amount": 245,
+      "currency": "USD",
+      "basis": "public_single_session_listed",
+      "source": "https://www.beneskinandlaser.com/hydrafacials",
+      "retrievedAt": "2026-11-30",
+      "note": "includes booster and LED",
+      "benchmarkEligible": false
+    },
+    {
+      "id": "m:pass2-016",
+      "service": "skin",
+      "treatment": "trt:dermaplaning",
+      "practice": "Glow + Co.",
+      "city": "West Boylston",
+      "state": "MA",
+      "label": "Dermaplaning Facial",
+      "durationMinutes": 60,
+      "amount": 120,
+      "currency": "USD",
+      "basis": "public_single_session_listed",
+      "source": "https://glowbymalissa.glossgenius.com/services",
+      "retrievedAt": "2026-11-30",
+      "note": "full facial",
+      "benchmarkEligible": false
+    },
+    {
+      "id": "m:pass2-017",
+      "service": "skin",
+      "treatment": "trt:dermaplaning",
+      "practice": "MedBeautyLA",
+      "city": "Los Angeles",
+      "state": "CA",
+      "label": "MedBeauty Dermaplaning Facial",
+      "durationMinutes": 75,
+      "amount": 295,
+      "currency": "USD",
+      "basis": "public_single_session_listed",
+      "source": "https://www.medbeautyla.com/pricing",
+      "retrievedAt": "2026-11-30",
+      "note": "full facial",
+      "benchmarkEligible": false
+    },
+    {
+      "id": "m:pass2-018",
+      "service": "skin",
+      "treatment": "trt:dermaplaning",
+      "practice": "Skin Vida",
+      "city": "Miami",
+      "state": "FL",
+      "label": "Dermaplaning Facial",
+      "durationMinutes": 90,
+      "amount": 145,
+      "currency": "USD",
+      "basis": "public_single_session_listed",
+      "source": "https://skin-vida.com/services",
+      "retrievedAt": "2026-11-30",
+      "note": "full facial",
+      "benchmarkEligible": false
+    },
+    {
+      "id": "m:pass2-019",
+      "service": "skin",
+      "treatment": "trt:dermaplaning",
+      "practice": "Skincraft LA",
+      "city": "Los Angeles",
+      "state": "CA",
+      "label": "Dermaplaning Facial",
+      "durationMinutes": 90,
+      "amount": 150,
+      "currency": "USD",
+      "basis": "public_single_session_listed",
+      "source": "https://skincraftla.com/services",
+      "retrievedAt": "2026-11-30",
+      "note": "includes jelly mask",
+      "benchmarkEligible": false
+    },
+    {
+      "id": "m:pass2-020",
+      "service": "skin",
+      "treatment": "trt:dermaplaning",
+      "practice": "Innate Beauty Co.",
+      "city": "Los Angeles",
+      "state": "CA",
+      "label": "Dermaplaning Service Only",
+      "durationMinutes": 40,
+      "amount": 100,
+      "currency": "USD",
+      "basis": "public_single_session_listed",
+      "source": "https://innatebeautyco.glossgenius.com/services",
+      "retrievedAt": "2026-11-30",
+      "note": "express; not comparable to full facial",
+      "benchmarkEligible": false
+    },
+    {
+      "id": "m:pass2-021",
+      "service": "skin",
+      "treatment": "trt:led",
+      "practice": "The Esthetics L.A.B.",
+      "city": "Chicago",
+      "state": "IL",
+      "label": "Advanced Facial",
+      "durationMinutes": 65,
+      "amount": 95,
+      "currency": "USD",
+      "basis": "public_single_session_listed",
+      "source": "https://thestheticslab.glossgenius.com/",
+      "retrievedAt": "2026-11-30",
+      "note": "includes LED and other enhancements",
+      "benchmarkEligible": false
+    },
+    {
+      "id": "m:pass2-022",
+      "service": "skin",
+      "treatment": "trt:led",
+      "practice": "Miami Blue Spa",
+      "city": "North Miami",
+      "state": "FL",
+      "label": "LED Aging or Acne Facial",
+      "durationMinutes": 75,
+      "amount": 170,
+      "currency": "USD",
+      "basis": "public_single_session_listed",
+      "source": "https://miamibluespa.com/menu",
+      "retrievedAt": "2026-11-30",
+      "note": "45-minute facial plus 30-minute LED",
+      "benchmarkEligible": false
+    },
+    {
+      "id": "m:pass2-023",
+      "service": "skin",
+      "treatment": "trt:led",
+      "practice": "ESTE Aesthetics",
+      "city": "Chicago",
+      "state": "IL",
+      "label": "LED Light Therapy",
+      "durationMinutes": 15,
+      "amount": 25,
+      "currency": "USD",
+      "basis": "add_on",
+      "source": "https://www.esteaesthetics.com/add-ons",
+      "retrievedAt": "2026-11-30",
+      "note": "add-on only; exclude from full-service ranges",
+      "benchmarkEligible": false
+    },
+    {
+      "id": "m:pass2-024",
+      "service": "skin",
+      "treatment": "trt:signature",
+      "practice": "The Esthetics L.A.B.",
+      "city": "Chicago",
+      "state": "IL",
+      "label": "Signature Glow",
+      "durationMinutes": 45,
+      "amount": 75,
+      "currency": "USD",
+      "basis": "public_single_session_listed",
+      "source": "https://thestheticslab.glossgenius.com/",
+      "retrievedAt": "2026-11-30",
+      "note": "45-minute service; separate from existing 60-minute observations",
+      "benchmarkEligible": false
+    },
+    {
+      "id": "m:pass2-025",
+      "service": "skin",
+      "treatment": "trt:signature",
+      "practice": "Skin Vida",
+      "city": "Miami",
+      "state": "FL",
+      "label": "Custom Facial",
+      "durationMinutes": 90,
+      "amount": 95,
+      "currency": "USD",
+      "basis": "public_single_session_listed",
+      "source": "https://skin-vida.com/services",
+      "retrievedAt": "2026-11-30",
+      "note": "90-minute custom facial; not a 60-minute comparator",
+      "benchmarkEligible": false
+    },
+    {
+      "id": "m:pass2-026",
+      "service": "peels",
+      "treatment": null,
+      "practice": "Miami Blue Spa",
+      "city": "North Miami",
+      "state": "FL",
+      "label": "Pro Power Peel",
+      "durationMinutes": 30,
+      "amount": 125,
+      "currency": "USD",
+      "basis": "public_single_session_listed",
+      "source": "https://miamibluespa.com/menu",
+      "retrievedAt": "2026-11-30",
+      "note": "vision-only market observation; not a recommendation",
+      "benchmarkEligible": false
+    },
+    {
+      "id": "m:pass2-027",
+      "service": "peels",
+      "treatment": null,
+      "practice": "Miami Blue Spa",
+      "city": "North Miami",
+      "state": "FL",
+      "label": "Pro Power Peel",
+      "durationMinutes": 60,
+      "amount": 165,
+      "currency": "USD",
+      "basis": "public_single_session_listed",
+      "source": "https://miamibluespa.com/menu",
+      "retrievedAt": "2026-11-30",
+      "note": "vision-only, different duration",
+      "benchmarkEligible": false
+    }
+  ],
+  "visualAssets": {
+    "marks": [
+      {
+        "id": "asset:logo:brand:circadia",
+        "brand": "brand:circadia",
+        "kind": "brand_mark",
+        "url": "https://circadia.com/cdn/shop/files/CIRCADIA_Logo.png?v=1709264376&width=180",
+        "source": "https://circadia.com",
+        "assetStatus": "existing_ledger_reference_not_rechecked",
+        "rights": "review_before_customer_use",
+        "fallback": {
+          "kind": "plain_text_brand_name",
+          "text": "Circadia"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:logo:brand:face-reality",
+        "brand": "brand:face-reality",
+        "kind": "brand_mark",
+        "url": "https://facerealityskincare.com/cdn/shop/files/logo_transparent_square.png?crop=center&height=32&v=1740531490&width=32",
+        "source": "https://facerealityskincare.com",
+        "assetStatus": "existing_ledger_reference_not_rechecked",
+        "rights": "review_before_customer_use",
+        "fallback": {
+          "kind": "plain_text_brand_name",
+          "text": "Face Reality"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:logo:brand:glymed",
+        "brand": "brand:glymed",
+        "kind": "brand_mark",
+        "url": "https://glymedplus.com/logo192.png",
+        "source": "https://glymedplus.com",
+        "assetStatus": "existing_ledger_reference_not_rechecked",
+        "rights": "review_before_customer_use",
+        "fallback": {
+          "kind": "plain_text_brand_name",
+          "text": "GlyMed Plus"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:logo:brand:image",
+        "brand": "brand:image",
+        "kind": "brand_mark",
+        "url": null,
+        "source": null,
+        "assetStatus": "needs_official_mark",
+        "rights": "review_before_customer_use",
+        "fallback": {
+          "kind": "plain_text_brand_name",
+          "text": "IMAGE Skincare"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:logo:brand:skin-script",
+        "brand": "brand:skin-script",
+        "kind": "brand_mark",
+        "url": "https://skinscript.com/wp-content/uploads/2025/05/skin_script_logo_2025.webp",
+        "source": "https://skinscript.com/shop-all/",
+        "assetStatus": "visual_preview_inspected",
+        "rights": "review_before_customer_use",
+        "fallback": {
+          "kind": "plain_text_brand_name",
+          "text": "Skin Script"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:logo:brand:mixi",
+        "brand": "brand:mixi",
+        "kind": "brand_mark",
+        "url": null,
+        "source": null,
+        "assetStatus": "needs_official_mark",
+        "rights": "review_before_customer_use",
+        "fallback": {
+          "kind": "plain_text_brand_name",
+          "text": "Mixi"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:logo:brand:skinbetter",
+        "brand": "brand:skinbetter",
+        "kind": "brand_mark",
+        "url": "https://www.skinbetter.com/favicon.ico",
+        "source": "https://www.skinbetter.com",
+        "assetStatus": "existing_ledger_reference_not_rechecked",
+        "rights": "review_before_customer_use",
+        "fallback": {
+          "kind": "plain_text_brand_name",
+          "text": "Skinbetter Science"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:logo:brand:crown",
+        "brand": "brand:crown",
+        "kind": "brand_mark",
+        "url": "https://info.skinpen.com/hubfs/SkinPen_Jun2016/Images/skinpen_favicon.png",
+        "source": "https://info.skinpen.com",
+        "assetStatus": "existing_ledger_reference_not_rechecked",
+        "rights": "review_before_customer_use",
+        "fallback": {
+          "kind": "plain_text_brand_name",
+          "text": "Crown Aesthetics / SkinPen"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:logo:brand:celluma",
+        "brand": "brand:celluma",
+        "kind": "brand_mark",
+        "url": "https://www.celluma.com/cdn/shop/files/Celluma_Favicon_Circle_Coral-Charcoal_100x100px.png?crop=center&height=167&v=1725912962&width=167",
+        "source": "https://www.celluma.com",
+        "assetStatus": "existing_ledger_reference_not_rechecked",
+        "rights": "review_before_customer_use",
+        "fallback": {
+          "kind": "plain_text_brand_name",
+          "text": "Celluma"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:logo:brand:dermaplanepro",
+        "brand": "brand:dermaplanepro",
+        "kind": "brand_mark",
+        "url": null,
+        "source": "https://dermaplanepro.com/products/deluxe-prostart-kit",
+        "assetStatus": "needs_official_mark",
+        "rights": "review_before_customer_use",
+        "fallback": {
+          "kind": "plain_text_brand_name",
+          "text": "DermaplanePro"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:logo:brand:candela",
+        "brand": "brand:candela",
+        "kind": "brand_mark",
+        "url": "https://marketing.syneron-candela.com/rs/620-HCU-218/images/Candela-logo250x40.png",
+        "source": "https://marketing.candelamedical.com/NA-EB-2020-01-31-Exceed-Launch_LP.html",
+        "assetStatus": "visual_preview_inspected",
+        "rights": "review_before_customer_use",
+        "fallback": {
+          "kind": "plain_text_brand_name",
+          "text": "Candela"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:logo:brand:refine-usa",
+        "brand": "brand:refine-usa",
+        "kind": "brand_mark",
+        "url": "https://refineusa.com/wp-content/uploads/2020/07/logo4.png",
+        "source": "https://refineusa.com/product/rejuvapen-nxt/",
+        "assetStatus": "visual_preview_inspected",
+        "rights": "review_before_customer_use",
+        "fallback": {
+          "kind": "plain_text_brand_name",
+          "text": "Refine USA"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:logo:brand:dermalogica",
+        "brand": "brand:dermalogica",
+        "kind": "brand_mark",
+        "url": null,
+        "source": "https://pro.dermalogica.com/pro-pen-microneedling-system/",
+        "assetStatus": "needs_official_mark",
+        "rights": "review_before_customer_use",
+        "fallback": {
+          "kind": "plain_text_brand_name",
+          "text": "Dermalogica PRO"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:logo:brand:glownar",
+        "brand": "brand:glownar",
+        "kind": "brand_mark",
+        "url": "https://glownar.com/cdn/shop/files/fav_a237b303-f3fb-40d3-bb5f-c75cdaab11e8.png?crop=center&height=32&v=1683031691&width=32",
+        "source": "https://glownar.com",
+        "assetStatus": "existing_ledger_reference_not_rechecked",
+        "rights": "review_before_customer_use",
+        "fallback": {
+          "kind": "plain_text_brand_name",
+          "text": "Glownar"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:logo:brand:zemits",
+        "brand": "brand:zemits",
+        "kind": "brand_mark",
+        "url": "https://zemits.com/cdn/shop/files/favicon-1.png?crop=center&height=32&v=1788106032&width=32",
+        "source": "https://zemits.com",
+        "assetStatus": "existing_ledger_reference_not_rechecked",
+        "rights": "review_before_customer_use",
+        "fallback": {
+          "kind": "plain_text_brand_name",
+          "text": "Zemits"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:logo:brand:hydrafacial",
+        "brand": "brand:hydrafacial",
+        "kind": "brand_mark",
+        "url": "https://www.hydrafacial.com/cdn/shop/files/Group_847.png?crop=center&height=32&v=1756336471&width=32",
+        "source": "https://www.hydrafacial.com",
+        "assetStatus": "existing_ledger_reference_not_rechecked",
+        "rights": "review_before_customer_use",
+        "fallback": {
+          "kind": "plain_text_brand_name",
+          "text": "Hydrafacial"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:logo:brand:glo2",
+        "brand": "brand:glo2",
+        "kind": "brand_mark",
+        "url": "https://glo2facial.com/favicon.ico?favicon.28a0f806.ico",
+        "source": "https://glo2facial.com",
+        "assetStatus": "existing_ledger_reference_not_rechecked",
+        "rights": "review_before_customer_use",
+        "fallback": {
+          "kind": "plain_text_brand_name",
+          "text": "Glo2Facial"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:logo:brand:skinact",
+        "brand": "brand:skinact",
+        "kind": "brand_mark",
+        "url": "https://www.spaandequipment.com/cdn/shop/files/favicon.png?crop=center&height=180&v=1794249638&width=180",
+        "source": "https://www.spaandequipment.com",
+        "assetStatus": "existing_ledger_reference_not_rechecked",
+        "rights": "review_before_customer_use",
+        "fallback": {
+          "kind": "plain_text_brand_name",
+          "text": "SkinAct / Spa & Equipment"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:logo:brand:lightstim",
+        "brand": "brand:lightstim",
+        "kind": "brand_mark",
+        "url": "https://lightstim.com/cdn/shop/files/LightStimFavicon-LtPink.png?v=1775162918&width=180",
+        "source": "https://lightstim.com",
+        "assetStatus": "existing_ledger_reference_not_rechecked",
+        "rights": "review_before_customer_use",
+        "fallback": {
+          "kind": "plain_text_brand_name",
+          "text": "LightStim"
+        },
+        "retrievedAt": "2026-11-30"
+      }
+    ],
+    "productThumbnails": [
+      {
+        "id": "asset:thumb:p:circadia-sample",
+        "product": "p:circadia-sample",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://circadia.com/products/sample-pack",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "kit",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:circadia-dream",
+        "product": "p:circadia-dream",
+        "kind": "product_thumbnail",
+        "referenceUrl": "https://cdn.shopify.com/s/files/1/0820/7771/2682/files/Dream_4e3cc2ab-5819-48fa-817d-cedbe4be7d49.jpg?v=1781817331&width=2048",
+        "source": "https://circadia.com/pages/signature-facials-bundles",
+        "referenceType": "vendor_marketing_art_not_product_photo",
+        "status": "visual_preview_inspected",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "kit",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:circadia-luxe",
+        "product": "p:circadia-luxe",
+        "kind": "product_thumbnail",
+        "referenceUrl": "https://cdn.shopify.com/s/files/1/0820/7771/2682/files/LuxeLift.jpg?v=1781729211&width=2048",
+        "source": "https://circadia.com/pages/signature-facials-bundles",
+        "referenceType": "vendor_marketing_art_not_product_photo",
+        "status": "visual_preview_inspected",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "kit",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:circadia-c2o2",
+        "product": "p:circadia-c2o2",
+        "kind": "product_thumbnail",
+        "referenceUrl": "https://cdn.shopify.com/s/files/1/0820/7771/2682/files/C2O2_98c357de-0bc3-4923-9705-9ae97ebaf8b8.jpg?v=1783131654&width=2048",
+        "source": "https://circadia.com/pages/signature-facials-bundles",
+        "referenceType": "vendor_marketing_art_not_product_photo",
+        "status": "visual_preview_inspected",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "kit",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:circadia-glass",
+        "product": "p:circadia-glass",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://circadia.com/collections/new-products/products/glass-skin-professional-protocol",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "kit",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:circadia-plus",
+        "product": "p:circadia-plus",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://circadia.com/collections/best-sellers/products/business-accelerator-program",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "education",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:fr-cert",
+        "product": "p:fr-cert",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://facerealityskincare.com/pages/800-offer-faq",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "education",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:fr-cleanser",
+        "product": "p:fr-cleanser",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://facerealityskincare.com/collections/wholesale",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "skincare",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:fr-hydra",
+        "product": "p:fr-hydra",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://facerealityskincare.com/collections/wholesale",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "skincare",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:fr-clearderma",
+        "product": "p:fr-clearderma",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://facerealityskincare.com/collections/wholesale",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "skincare",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:glymed-mega",
+        "product": "p:glymed-mega",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://glymedplus.com/products",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "skincare",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:image-mask",
+        "product": "p:image-mask",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://professional.imageskincare.com/collections/treatment-essentials",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "skincare",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:image-post",
+        "product": "p:image-post",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://professional.imageskincare.com/collections/treatment-essentials",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "kit",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:skinpen-precision",
+        "product": "p:skinpen-precision",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://info.skinpen.com/dna",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "micro",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:skinpen-elite",
+        "product": "p:skinpen-elite",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://skinpeninternational.com/for-providers/skinpen-precision-elite/",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "micro",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:skinpen-elite-kit",
+        "product": "p:skinpen-elite-kit",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://skinpeninternational.com/for-providers/single-use-precision-kit/",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "kit",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:celluma-pro",
+        "product": "p:celluma-pro",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://www.celluma.com/products/celluma-pro",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "led",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:skin-script-discovery",
+        "product": "p:skin-script-discovery",
+        "kind": "product_thumbnail",
+        "referenceUrl": "https://skinscript.com/wp-content/uploads/2026/04/DiscoveryKit2_optimized-300x300.webp",
+        "source": "https://skinscript.com/product/discovery-kit/",
+        "referenceType": "exact_vendor_kit_photo",
+        "status": "visual_preview_inspected",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "kit",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:skin-script-fundamentals",
+        "product": "p:skin-script-fundamentals",
+        "kind": "product_thumbnail",
+        "referenceUrl": "https://skinscript.com/wp-content/uploads/2025/08/the-fundamentals-group-w-training-manual-300x300.webp",
+        "source": "https://skinscript.com/product/pro-bundle-the-fundamentals/",
+        "referenceType": "exact_vendor_kit_photo",
+        "status": "visual_preview_inspected",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "kit",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:skin-script-power",
+        "product": "p:skin-script-power",
+        "kind": "product_thumbnail",
+        "referenceUrl": "https://skinscript.com/wp-content/uploads/2025/08/pro-bundle-power-pack-group-purple-300x300.webp",
+        "source": "https://skinscript.com/product/pro-bundle-the-power-pack/",
+        "referenceType": "exact_vendor_kit_photo",
+        "status": "visual_preview_inspected",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "kit",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:skin-script-hydrating-serum",
+        "product": "p:skin-script-hydrating-serum",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://skinscript.com/shop-all/",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "skincare",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:skin-script-moisturizer",
+        "product": "p:skin-script-moisturizer",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://skinscript.com/shop-all/",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "skincare",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:glymed-student",
+        "product": "p:glymed-student",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://glymedplus.com/products/US-GM-KT71",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "kit",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:glymed-frozen",
+        "product": "p:glymed-frozen",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://glymedplus.com/home/products/ourline/skin_essentials_kits",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "kit",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:glymed-orange",
+        "product": "p:glymed-orange",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://glymedplus.com/home/products/ourline/skin_essentials_kits",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "kit",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:glymed-chocolate",
+        "product": "p:glymed-chocolate",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://glymedplus.com/home/products/ourline/skin_essentials_kits",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "kit",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:image-max-cleanser",
+        "product": "p:image-max-cleanser",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://professional.imageskincare.com/collections/professional-backbar-products",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "skincare",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:image-ormedic-cleanser",
+        "product": "p:image-ormedic-cleanser",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://professional.imageskincare.com/collections/professional-backbar-products",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "skincare",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:image-vitalc-masque",
+        "product": "p:image-vitalc-masque",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://professional.imageskincare.com/collections/professional-backbar-products",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "skincare",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:image-vitalc-creme",
+        "product": "p:image-vitalc-creme",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://professional.imageskincare.com/collections/professional-backbar-products",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "skincare",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:image-clearcell-cleanser",
+        "product": "p:image-clearcell-cleanser",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://professional.imageskincare.com/collections/professional-backbar-products",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "skincare",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:image-ormedic-masque",
+        "product": "p:image-ormedic-masque",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://professional.imageskincare.com/collections/professional-backbar-products",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "skincare",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:image-spf30",
+        "product": "p:image-spf30",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://professional.imageskincare.com/collections/professional-backbar-products",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "skincare",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:image-sponges",
+        "product": "p:image-sponges",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://professional.imageskincare.com/collections/professional-backbar-products",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "skincare",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:image-gauze",
+        "product": "p:image-gauze",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://professional.imageskincare.com/collections/professional-backbar-products",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "skincare",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:image-mask-retail",
+        "product": "p:image-mask-retail",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://professional.imageskincare.com/products/i-mask-hydrating-hydrogel-sheet-mask-5-pack",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "skincare",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:dermaplanepro-deluxe",
+        "product": "p:dermaplanepro-deluxe",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://dermaplanepro.com/products/deluxe-prostart-kit",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "kit",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:dermaplanepro-10r",
+        "product": "p:dermaplanepro-10r",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://dermaplanepro.com/products/classic-10r-dermaplaning-butter-blade",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "skincare",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:dermaplanepro-10d",
+        "product": "p:dermaplanepro-10d",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://dermaplanepro.com/products/10d-dermaplaning-blade",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "skincare",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:skinpen-original-kit",
+        "product": "p:skinpen-original-kit",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://accessgudid.nlm.nih.gov/devices/00863221000323",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "kit",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:skinpen-original-case24",
+        "product": "p:skinpen-original-case24",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://accessgudid.nlm.nih.gov/devices/00863221000354",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "kit",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:exceed",
+        "product": "p:exceed",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://marketing.candelamedical.com/NA-EB-2020-01-31-Exceed-Launch_LP.html",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "micro",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:exceed-cartridge",
+        "product": "p:exceed-cartridge",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://marketing.candelamedical.com/NA-EB-2020-01-31-Exceed-Launch_LP.html",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "supply",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:rejuvapen-nxt",
+        "product": "p:rejuvapen-nxt",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://refineusa.com/product/rejuvapen-nxt/",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "micro",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:rejuvapen-iso",
+        "product": "p:rejuvapen-iso",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://refineusa.com/product/rejuvapen-nxt/",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "skincare",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:dermalogica-propen",
+        "product": "p:dermalogica-propen",
+        "kind": "product_thumbnail",
+        "referenceUrl": "https://pro.dermalogica.com/wp-content/uploads/2026/04/71270d756839e6449d0069b91b907b9ecd4e7309-Large-1-1024x682.jpeg",
+        "source": "https://pro.dermalogica.com/pro-pen-microneedling-system/",
+        "referenceType": "vendor_model_photo",
+        "status": "visual_preview_inspected",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "micro",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      },
+      {
+        "id": "asset:thumb:p:dermalogica-propen-cartridge",
+        "product": "p:dermalogica-propen-cartridge",
+        "kind": "product_thumbnail",
+        "referenceUrl": null,
+        "source": "https://pro.dermalogica.com/pro-pen-microneedling-system/",
+        "referenceType": null,
+        "status": "reference_not_acquired",
+        "rights": "reference_only_not_cleared",
+        "fallback": {
+          "key": "supply",
+          "label": "Representative illustration",
+          "file": "design/research/candle-01-thumbnails.svg"
+        },
+        "retrievedAt": "2026-11-30"
+      }
+    ],
+    "serviceThumbnails": [
+      {
+        "id": "asset:service:skin",
+        "serviceOrTreatment": "skin",
+        "kind": "service_thumbnail",
+        "status": "original_generic_fallback",
+        "fallback": {
+          "key": "facial",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        },
+        "name": "Facials"
+      },
+      {
+        "id": "asset:service:micro",
+        "serviceOrTreatment": "micro",
+        "kind": "service_thumbnail",
+        "status": "original_generic_fallback",
+        "fallback": {
+          "key": "micro",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        },
+        "name": "Microneedling"
+      },
+      {
+        "id": "asset:service:peels",
+        "serviceOrTreatment": "peels",
+        "kind": "service_thumbnail",
+        "status": "original_generic_fallback",
+        "fallback": {
+          "key": "facial",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        },
+        "name": "Chemical peels"
+      },
+      {
+        "id": "asset:service:inject",
+        "serviceOrTreatment": "inject",
+        "kind": "service_thumbnail",
+        "status": "original_generic_fallback",
+        "fallback": {
+          "key": "consultation",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        },
+        "name": "Injectables"
+      },
+      {
+        "id": "asset:service:devices",
+        "serviceOrTreatment": "devices",
+        "kind": "service_thumbnail",
+        "status": "original_generic_fallback",
+        "fallback": {
+          "key": "device",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        },
+        "name": "Laser and energy treatments"
+      },
+      {
+        "id": "asset:service:body",
+        "serviceOrTreatment": "body",
+        "kind": "service_thumbnail",
+        "status": "original_generic_fallback",
+        "fallback": {
+          "key": "body",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        },
+        "name": "Body treatments"
+      },
+      {
+        "id": "asset:service:trt:signature",
+        "serviceOrTreatment": "trt:signature",
+        "kind": "service_thumbnail",
+        "status": "original_generic_fallback",
+        "fallback": {
+          "key": "facial",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        },
+        "name": "Signature facial"
+      },
+      {
+        "id": "asset:service:trt:hydrating",
+        "serviceOrTreatment": "trt:hydrating",
+        "kind": "service_thumbnail",
+        "status": "original_generic_fallback",
+        "fallback": {
+          "key": "facial",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        },
+        "name": "Hydrating facial"
+      },
+      {
+        "id": "asset:service:trt:acne",
+        "serviceOrTreatment": "trt:acne",
+        "kind": "service_thumbnail",
+        "status": "original_generic_fallback",
+        "fallback": {
+          "key": "facial",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        },
+        "name": "Acne-focused facial"
+      },
+      {
+        "id": "asset:service:trt:hydro",
+        "serviceOrTreatment": "trt:hydro",
+        "kind": "service_thumbnail",
+        "status": "original_generic_fallback",
+        "fallback": {
+          "key": "hydro",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        },
+        "name": "Hydrodermabrasion"
+      },
+      {
+        "id": "asset:service:trt:dermaplaning",
+        "serviceOrTreatment": "trt:dermaplaning",
+        "kind": "service_thumbnail",
+        "status": "original_generic_fallback",
+        "fallback": {
+          "key": "supply",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        },
+        "name": "Dermaplaning"
+      },
+      {
+        "id": "asset:service:trt:led",
+        "serviceOrTreatment": "trt:led",
+        "kind": "service_thumbnail",
+        "status": "original_generic_fallback",
+        "fallback": {
+          "key": "led",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        },
+        "name": "LED-enhanced facial"
+      }
+    ],
+    "legacyThumbnails": [
+      {
+        "id": "asset:legacy:MMV-001",
+        "ledgerId": "MMV-001",
+        "referenceUrl": "https://glownar.com/cdn/shop/collections/Hydrodermabrasion_Machines_b96b1e20-6c5e-409a-9a69-1bddb180dfae.png?v=1785110942",
+        "source": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+        "rights": "reference_only_not_cleared",
+        "status": "existing_ledger_reference_not_rechecked",
+        "fallback": {
+          "key": "hydro",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-002",
+        "ledgerId": "MMV-002",
+        "referenceUrl": "https://glownar.com/cdn/shop/collections/Hydrodermabrasion_Machines_b96b1e20-6c5e-409a-9a69-1bddb180dfae.png?v=1785110942",
+        "source": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+        "rights": "reference_only_not_cleared",
+        "status": "existing_ledger_reference_not_rechecked",
+        "fallback": {
+          "key": "hydro",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-003",
+        "ledgerId": "MMV-003",
+        "referenceUrl": "https://glownar.com/cdn/shop/collections/Hydrodermabrasion_Machines_b96b1e20-6c5e-409a-9a69-1bddb180dfae.png?v=1785110942",
+        "source": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+        "rights": "reference_only_not_cleared",
+        "status": "existing_ledger_reference_not_rechecked",
+        "fallback": {
+          "key": "hydro",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-004",
+        "ledgerId": "MMV-004",
+        "referenceUrl": "https://glownar.com/cdn/shop/collections/Hydrodermabrasion_Machines_b96b1e20-6c5e-409a-9a69-1bddb180dfae.png?v=1785110942",
+        "source": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+        "rights": "reference_only_not_cleared",
+        "status": "existing_ledger_reference_not_rechecked",
+        "fallback": {
+          "key": "hydro",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-005",
+        "ledgerId": "MMV-005",
+        "referenceUrl": "https://glownar.com/cdn/shop/collections/Hydrodermabrasion_Machines_b96b1e20-6c5e-409a-9a69-1bddb180dfae.png?v=1785110942",
+        "source": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+        "rights": "reference_only_not_cleared",
+        "status": "existing_ledger_reference_not_rechecked",
+        "fallback": {
+          "key": "hydro",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-006",
+        "ledgerId": "MMV-006",
+        "referenceUrl": "https://glownar.com/cdn/shop/collections/Hydrodermabrasion_Machines_b96b1e20-6c5e-409a-9a69-1bddb180dfae.png?v=1785110942",
+        "source": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+        "rights": "reference_only_not_cleared",
+        "status": "existing_ledger_reference_not_rechecked",
+        "fallback": {
+          "key": "hydro",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-007",
+        "ledgerId": "MMV-007",
+        "referenceUrl": "https://glownar.com/cdn/shop/collections/Hydrodermabrasion_Machines_b96b1e20-6c5e-409a-9a69-1bddb180dfae.png?v=1785110942",
+        "source": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+        "rights": "reference_only_not_cleared",
+        "status": "existing_ledger_reference_not_rechecked",
+        "fallback": {
+          "key": "hydro",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-008",
+        "ledgerId": "MMV-008",
+        "referenceUrl": null,
+        "source": "https://zemits.com/collections/hydradermabrasion-machine",
+        "rights": "reference_only_not_cleared",
+        "status": "fallback_only",
+        "fallback": {
+          "key": "hydro",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-009",
+        "ledgerId": "MMV-009",
+        "referenceUrl": null,
+        "source": "https://zemits.com/collections/hydradermabrasion-machine",
+        "rights": "reference_only_not_cleared",
+        "status": "fallback_only",
+        "fallback": {
+          "key": "hydro",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-010",
+        "ledgerId": "MMV-010",
+        "referenceUrl": null,
+        "source": "https://zemits.com/collections/hydradermabrasion-machine",
+        "rights": "reference_only_not_cleared",
+        "status": "fallback_only",
+        "fallback": {
+          "key": "hydro",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-011",
+        "ledgerId": "MMV-011",
+        "referenceUrl": null,
+        "source": "https://zemits.com/collections/hydradermabrasion-machine",
+        "rights": "reference_only_not_cleared",
+        "status": "fallback_only",
+        "fallback": {
+          "key": "hydro",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-012",
+        "ledgerId": "MMV-012",
+        "referenceUrl": "https://www.spaandequipment.com/cdn/shop/collections/hydro-dermabrasion.png?v=1795564481",
+        "source": "https://www.spaandequipment.com/collections/hydro-dermabrasion",
+        "rights": "reference_only_not_cleared",
+        "status": "existing_ledger_reference_not_rechecked",
+        "fallback": {
+          "key": "hydro",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-013",
+        "ledgerId": "MMV-013",
+        "referenceUrl": null,
+        "source": "https://www.hydrafacial.com/pages/frequently-asked-questions",
+        "rights": "reference_only_not_cleared",
+        "status": "fallback_only",
+        "fallback": {
+          "key": "hydro",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-014",
+        "ledgerId": "MMV-014",
+        "referenceUrl": "https://www.datocms-assets.com/144194/1741378488-become-a-provider-page.png?auto=compress%2Cformat",
+        "source": "https://glo2facial.com/pages/become-a-provider",
+        "rights": "reference_only_not_cleared",
+        "status": "existing_ledger_reference_not_rechecked",
+        "fallback": {
+          "key": "hydro",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-015",
+        "ledgerId": "MMV-015",
+        "referenceUrl": "https://www.datocms-assets.com/144194/1741378488-become-a-provider-page.png?auto=compress%2Cformat",
+        "source": "https://glo2facial.com/pages/become-a-provider",
+        "rights": "reference_only_not_cleared",
+        "status": "existing_ledger_reference_not_rechecked",
+        "fallback": {
+          "key": "hydro",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-016",
+        "ledgerId": "MMV-016",
+        "referenceUrl": "https://www.spaandequipment.com/cdn/shop/collections/29.png?v=1795623156",
+        "source": "https://www.spaandequipment.com/collections/microdermabrasion-machines",
+        "rights": "reference_only_not_cleared",
+        "status": "existing_ledger_reference_not_rechecked",
+        "fallback": {
+          "key": "device",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-017",
+        "ledgerId": "MMV-017",
+        "referenceUrl": "https://www.spaandequipment.com/cdn/shop/collections/29.png?v=1795623156",
+        "source": "https://www.spaandequipment.com/collections/microdermabrasion-machines",
+        "rights": "reference_only_not_cleared",
+        "status": "existing_ledger_reference_not_rechecked",
+        "fallback": {
+          "key": "device",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-018",
+        "ledgerId": "MMV-018",
+        "referenceUrl": "https://www.spaandequipment.com/cdn/shop/collections/29.png?v=1795623156",
+        "source": "https://www.spaandequipment.com/collections/microdermabrasion-machines",
+        "rights": "reference_only_not_cleared",
+        "status": "existing_ledger_reference_not_rechecked",
+        "fallback": {
+          "key": "device",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-019",
+        "ledgerId": "MMV-019",
+        "referenceUrl": "https://www.spaandequipment.com/cdn/shop/collections/29.png?v=1795623156",
+        "source": "https://www.spaandequipment.com/collections/microdermabrasion-machines",
+        "rights": "reference_only_not_cleared",
+        "status": "existing_ledger_reference_not_rechecked",
+        "fallback": {
+          "key": "device",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-020",
+        "ledgerId": "MMV-020",
+        "referenceUrl": "https://www.celluma.com/cdn/shop/files/Celluma-PRO-LED-Light-Therapy-Panel-Pain-HSA-FSA-Eligible2000x2000_1024x1024.jpg?v=1764318554",
+        "source": "https://www.celluma.com/products/celluma-pro",
+        "rights": "reference_only_not_cleared",
+        "status": "existing_ledger_reference_not_rechecked",
+        "fallback": {
+          "key": "led",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-021",
+        "ledgerId": "MMV-021",
+        "referenceUrl": "https://lightstim.com/cdn/shop/files/SocialSharePro_1200x628_Optimage.jpg?v=1662771210&width=2048",
+        "source": "https://lightstim.com/pages/order-form",
+        "rights": "reference_only_not_cleared",
+        "status": "existing_ledger_reference_not_rechecked",
+        "fallback": {
+          "key": "led",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-022",
+        "ledgerId": "MMV-022",
+        "referenceUrl": "https://lightstim.com/cdn/shop/files/SocialSharePro_1200x628_Optimage.jpg?v=1662771210&width=2048",
+        "source": "https://lightstim.com/pages/order-form",
+        "rights": "reference_only_not_cleared",
+        "status": "existing_ledger_reference_not_rechecked",
+        "fallback": {
+          "key": "led",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-026",
+        "ledgerId": "MMV-026",
+        "referenceUrl": "https://info.skinpen.com/hubfs/teamskinpen.jpg",
+        "source": "https://info.skinpen.com/dna",
+        "rights": "reference_only_not_cleared",
+        "status": "existing_ledger_reference_not_rechecked",
+        "fallback": {
+          "key": "micro",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-035",
+        "ledgerId": "MMV-035",
+        "referenceUrl": null,
+        "source": "https://skinscript.com/faqs/",
+        "rights": "reference_only_not_cleared",
+        "status": "fallback_only",
+        "fallback": {
+          "key": "skincare",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-036",
+        "ledgerId": "MMV-036",
+        "referenceUrl": "https://cdn.shopify.com/s/files/1/0820/7771/2682/files/CircadiaHomepage.jpg?v=1709431695",
+        "source": "https://circadia.com/pages/love-letter",
+        "rights": "reference_only_not_cleared",
+        "status": "existing_ledger_reference_not_rechecked",
+        "fallback": {
+          "key": "skincare",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-037",
+        "ledgerId": "MMV-037",
+        "referenceUrl": null,
+        "source": "https://glymedplus.com/become-pro",
+        "rights": "reference_only_not_cleared",
+        "status": "fallback_only",
+        "fallback": {
+          "key": "skincare",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-038",
+        "ledgerId": "MMV-038",
+        "referenceUrl": null,
+        "source": "https://mixipros.com/",
+        "rights": "reference_only_not_cleared",
+        "status": "fallback_only",
+        "fallback": {
+          "key": "skincare",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-039",
+        "ledgerId": "MMV-039",
+        "referenceUrl": null,
+        "source": "https://www.skinbetter.com/professional-partner.html",
+        "rights": "reference_only_not_cleared",
+        "status": "fallback_only",
+        "fallback": {
+          "key": "skincare",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-040",
+        "ledgerId": "MMV-040",
+        "referenceUrl": "https://facerealityskincare.com/cdn/shop/files/FR_Logo_Rebrand_2024_Color_2.png?v=1788300217",
+        "source": "https://facerealityskincare.com/pages/800-offer-faq",
+        "rights": "reference_only_not_cleared",
+        "status": "existing_ledger_reference_not_rechecked",
+        "fallback": {
+          "key": "skincare",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-061",
+        "ledgerId": "MMV-061",
+        "referenceUrl": "https://glownar.com/cdn/shop/collections/Hydrodermabrasion_Machines_b96b1e20-6c5e-409a-9a69-1bddb180dfae.png?v=1785110942",
+        "source": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+        "rights": "reference_only_not_cleared",
+        "status": "existing_ledger_reference_not_rechecked",
+        "fallback": {
+          "key": "supply",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-062",
+        "ledgerId": "MMV-062",
+        "referenceUrl": "https://glownar.com/cdn/shop/collections/Hydrodermabrasion_Machines_b96b1e20-6c5e-409a-9a69-1bddb180dfae.png?v=1785110942",
+        "source": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+        "rights": "reference_only_not_cleared",
+        "status": "existing_ledger_reference_not_rechecked",
+        "fallback": {
+          "key": "supply",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      },
+      {
+        "id": "asset:legacy:MMV-063",
+        "ledgerId": "MMV-063",
+        "referenceUrl": "https://www.spaandequipment.com/cdn/shop/collections/29.png?v=1795623156",
+        "source": "https://www.spaandequipment.com/collections/microdermabrasion-machines",
+        "rights": "reference_only_not_cleared",
+        "status": "existing_ledger_reference_not_rechecked",
+        "fallback": {
+          "key": "supply",
+          "file": "design/research/candle-01-thumbnails.svg",
+          "label": "Representative illustration"
+        }
+      }
+    ],
+    "policy": "Vendor image URLs are research references, not licensed production assets. Use original category illustrations plus textual names until permission and local copy are verified; no product photos by default."
+  },
+  "coverage": [
+    {
+      "service": "skin",
+      "stage": "research_draft_for_review",
+      "notes": "Brand/product options and market observations exist; compatibility, account pricing, and exact scope are still unresolved where indicated."
+    },
+    {
+      "service": "micro",
+      "stage": "research_draft_for_review",
+      "notes": "Brand/product options and market observations exist; compatibility, account pricing, and exact scope are still unresolved where indicated."
+    },
+    {
+      "service": "peels",
+      "stage": "vision_only",
+      "notes": "No automatic equipment, spending, treatment claims or recommendation. Save intent and disclose coverage gap."
+    },
+    {
+      "service": "inject",
+      "stage": "vision_only",
+      "notes": "No automatic equipment, spending, treatment claims or recommendation. Save intent and disclose coverage gap."
+    },
+    {
+      "service": "devices",
+      "stage": "vision_only",
+      "notes": "No automatic equipment, spending, treatment claims or recommendation. Save intent and disclose coverage gap."
+    },
+    {
+      "service": "body",
+      "stage": "vision_only",
+      "notes": "No automatic equipment, spending, treatment claims or recommendation. Save intent and disclose coverage gap."
+    }
+  ],
+  "pricingPolicy": "Do not mix retail, professional, financing, promotion, quote, or exact-variant price. No national default from convenience samples. Prices are dated observations. Preserve ambiguity and unknowns.",
+  "open": [
+    "Wholesale/account access and delivered quotes",
+    "More comparable market observations by region, tier and duration",
+    "Photo/logo license and local production copies; missing official marks",
+    "Exact model-specific supply package sizes and price where unknown",
+    "Review dermaplaning as new treatment coverage, no new need automatically",
+    "Contract brand preferences and service pricing outputs/writes",
+    "Other four categories vision-only until reviewed research exists"
+  ]
+}
