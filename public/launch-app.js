@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 var M=window.MMModel,P=window.MMPdf,V=window.MMVendor,A=window.MMEngineAdapter,EV=window.MMEngineView,root=document.getElementById('app'),KEY='mm-launch-preview-v2',SAMPLE_KEY='mm-launch-sample-v1',MODE_KEY='mm-launch-mode-v1',volatile=false,notice='',view='today',tab='tasks',selected='',filter='',plan=null,G=window.MMGuide,GV=window.MMGuideView,GK=window.MMGuideKnowledge,guideOn=!!(G&&GV&&GK),gMonth='',gMoment='',setupNote='';
-var GUIDE_VIEWS=['today','garea','gdecide','gmoment','plan','comply','practice'],GUIDE_REACH=['results','journey','work','purchases','digital'];
+var GUIDE_VIEWS=['today','gmenu','garea','gdecide','gmoment','plan','comply','practice'],GUIDE_REACH=['results','journey','work','purchases','digital'];
 function empty(){return {v:1,assessmentVersion:2,phase:'assessment',step:0,answers:{owned:[],digital:[]},work:{tasks:{},vendors:{},costs:{},purchases:{},digital:{},docs:{},routines:{},team:[],custom:[],inbox:[],calendar:[],seq:0}};}
 var personalState=null,sampleState=null;
 function copy(value){return JSON.parse(JSON.stringify(value));}
@@ -48,7 +48,7 @@ if(!state.sample&&!state.editing&&state.phase==='assessment'&&state.step===0&&!h
  if(incomingPriority)state.answers.blocker=incomingPriority[1];
 }
 if(state.phase==='workspace'){
- view=['results','today','journey','work','purchases','digital','costs','documents','guide','task','guide-complete'].concat(guideOn?['plan','comply','practice','garea','gdecide']:[]).includes(state.view)?state.view:state.guided?'guide':guideOn?'today':'results';
+ view=['results','today','journey','work','purchases','digital','costs','documents','guide','task','guide-complete'].concat(guideOn?['plan','comply','practice','garea','gdecide','gmenu']:[]).includes(state.view)?state.view:state.guided?'guide':guideOn?'today':'results';
  selected=typeof state.selected==='string'?state.selected:'';
  // A plan saved before the guide existed opens on the new home once.
  if(guideOn&&!state.guided&&!(state.work.guide&&state.work.guide.startedOn))view='today';
@@ -364,6 +364,7 @@ function guide(){
 function guideBody(){
  if(GUIDE_VIEWS.indexOf(view)<0)return '';
  var g=guide();
+ if(view==='gmenu')return GV.menu(g);
  if(view==='garea')return GV.area(g,selected);
  if(view==='gdecide')return GV.decide(g,selected,{setupNote:setupNote});
  if(view==='gmoment')return GV.moment(g,gMoment||selected);
@@ -388,6 +389,8 @@ function guideAction(a,v){
   if(was&&now&&!was.done&&now.done){gMoment=areaId;selected=areaId;view='gmoment';notice='';save();render(true);return true;}
   return false;
  }
+ if(a==='g-menu'){go('gmenu');return;}
+ if(a==='g-menu-set'){var ms=v.split('|');w.guide=G.setMenu(w.guide,GK,ms[0],ms[1],ms[2]);save();render(false);refocus(a,v);return;}
  if(a==='g-area'){if(!before.areas.some(function(x){return x.id===v;}))return;selected=v;go('garea');return;}
  if(a==='g-decide'){if(!find('decisions',v))return;selected=v;go('gdecide');return;}
  if(a==='g-month'){gMonth=/^\d{4}-\d{2}$/.test(v)?v:'';render(false);refocus(a,v);return;}
@@ -424,7 +427,7 @@ function workspace(){
  if(view==='guide')return guideView();
  if(view==='guide-complete'&&state.guided)return guidedCompletionView();
  if(view==='task'&&state.guided)return guidedTaskView();
- var gBody=guideOn?guideBody():'',navCurrent=guideOn?({garea:'today',gdecide:'today',gmoment:'today',purchases:'practice',digital:'practice',work:'practice',task:'practice',results:'practice',journey:'practice',scenario:'costs'}[view]||view):view,gBack=guideOn&&!gBody&&GUIDE_REACH.concat(['task']).indexOf(view)>=0?'<p>'+btn('← My practice','nav','practice','link')+'</p>':'';
+ var gBody=guideOn?guideBody():'',navCurrent=guideOn?({gmenu:'today',garea:'today',gdecide:'today',gmoment:'today',purchases:'practice',digital:'practice',work:'practice',task:'practice',results:'practice',journey:'practice',scenario:'costs'}[view]||view):view,gBack=guideOn&&!gBody&&GUIDE_REACH.concat(['task']).indexOf(view)>=0?'<p>'+btn('← My practice','nav','practice','link')+'</p>':'';
  var body=gBody?gBody:gBack+(view==='scenario'?scenarioView():view==='results'?result():view==='costs'?costsView():view==='journey'?journey():view==='work'?work():view==='purchases'?purchases():view==='digital'?digital():view==='documents'?docs():view==='task'?taskDetail():todayView());
  return '<div class="workspace"><nav class="rail" aria-label="Launch workspace"><p class="eyebrow">Your practice</p>'+NAV.map(function(n){return '<button type="button" data-action="nav" data-value="'+n[0]+'"'+(navCurrent===n[0]||!guideOn&&view==='task'&&n[0]==='work'?' aria-current="page"':'')+'>'+icon(n[2])+n[1]+'</button>';}).join('')+'<div class="rail-foot">'+btn('Download PDF','download','','link')+btn('Start over','reset','','link')+'</div></nav><div class="workspace-main">'+(state.sample?'<div class="notice" role="status">Illustrative starter practice. '+btn(hasPersonalProgress()?'Return to my answers':'Personalize my plan','return-personal','','link')+'</div>':'')+(notice?'<div class="notice" role="status">'+esc(notice)+'</div>':'')+body+'<div class="workspace-footer">'+(window.MMPlanAccess?.canRequest?.()?btn('Send to my email','guide-email','','link')+' · ':'')+btn('Download report','download','','link')+' · '+btn('Start over','reset','','link')+'</div></div></div>';
 }

@@ -54,7 +54,9 @@ The guided app is built on the branch `claude/project-reset` and is not on produ
 
 | Piece | State |
 | --- | --- |
-| Today | Her baseline as eight candles, one next decision or step, the blanks to fill, and this week's steps. |
+| Launch menu | The first decision. For each service she is considering she answers three checks (does her license cover it, is she ready, can she fund it), sees our suggestion, and places it: open with it, or add it later. Her steps, paperwork, picks and the PDF follow the services she opens with. The app never rules on scope; it says her board decides. |
+| Pictures | Every choice shows a logo or a picture: brand marks for Google, Microsoft, Aesthetic Record, GlossGenius and Square, and simple drawings for services and the other options. |
+| Today | Her baseline as nine candles, one next decision or step, the blanks to fill, and this week's steps. |
 | Decisions | Seven: who helps set up the business, type of space, business email, booking tool, brand feel, logo, how to furnish the room. Each shows two or three options and "Other". A pick appears only when her answers justify it, with the reason. |
 | Steps and dates | 38 small steps with minutes, a due date and a link or shortcut. Dates work back from her opening date. Late steps can be moved a week. |
 | Unlocks | Branding opens after Digital. Opening opens after everything else. She can open a locked area early. Finishing an area shows a short moment and what it unlocked. |
@@ -79,7 +81,7 @@ In this order:
 2. Set the `SETUP_REQUEST_EMAIL` secret on staging and decide what the setup service costs.
 3. A person checks the six insurer pages before publishing; the automated check read them on November 29, 2026.
 4. Accounts in production, then document upload and renewal reminders. See the plan.
-5. Deepen the content: supplier and equipment decisions, costs inside steps, and state research.
+5. Deepen the content: supplier and equipment decisions, costs inside steps, waxing as a service, a domain registrar decision, and state research. Vendor research arrives as a list of candidates; nothing from it reaches a customer until its price and source are checked on the vendor's own page.
 
 ## Business
 

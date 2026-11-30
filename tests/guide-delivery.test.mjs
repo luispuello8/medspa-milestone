@@ -16,6 +16,8 @@ function answers(overrides = {}) {
 }
 function guideFor(a, mutate) {
   let p = G.begin({}, TODAY);
+  // Her launch menu is settled unless a test says otherwise.
+  for (const s of a.services) p = G.setMenu(p, K, s, 'place', 'now');
   if (mutate) p = mutate(p);
   return G.build({ answers: a, progress: p, knowledge: K, asOf: TODAY });
 }
@@ -52,6 +54,18 @@ test('the guide and the app give one answer: picks, dates and paperwork match th
   assert.ok(text.includes('Esthetician license'));
   assert.ok(!text.includes('Malpractice insurance'));
   assert.doesNotMatch(text, /you are compliant|is approved|certified/i);
+});
+
+test('a service moved to later is named as a later goal and leaves the guide', () => {
+  const a = answers();
+  const guide = guideFor(a, p => G.setMenu(p, K, 'micro', 'place', 'later'));
+  const text = pdfText(P.buildGuide(R.model({ answers: a, guide, firstName: 'Emma' })));
+  assert.ok(text.includes('Microneedling is a later goal.'));
+  assert.ok(text.includes('NURSE PRACTITIONER / FACIALS'));
+  assert.ok(!text.includes('Device training certificate'));
+  // Before she builds her menu, the guide sends her there first.
+  const fresh = G.build({ answers: a, progress: G.begin({}, TODAY), knowledge: K, asOf: TODAY });
+  assert.ok(pdfText(P.buildGuide(R.model({ answers: a, guide: fresh }))).includes('Build your launch menu in your plan'));
 });
 
 test('a tight opening date is said plainly, and a secured space swaps the second message', () => {

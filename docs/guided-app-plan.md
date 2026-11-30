@@ -29,6 +29,8 @@ Differences from the proposal below:
 
 Added in the second pass: `insurers` in `guide.json` (each entry needs a dated source and neutral wording, enforced by the validator), `MMGuide.ics` for a calendar file, and `POST /api/plan/setup-request` on the server, which requires a verified plan session, is rate-limited, stores nothing, and prints only maintained labels.
 
+Added in the third pass: `services` in `guide.json` and the launch menu (`progress.menu`, `MMGuide.setMenu`, `guide.menu`). Conditions downstream see only the services she opens with, so moving a service to "later" removes its steps, paperwork and picks. Options and services carry a `logo` or an `icon`; the validator requires one.
+
 Still open from the proposal: uploads, email reminders, and merging the libraries into the engine snapshot.
 
 ## Where the engine stands

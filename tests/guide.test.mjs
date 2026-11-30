@@ -17,6 +17,8 @@ function answers(overrides = {}) {
 const build = (a, progress, asOf = TODAY) => G.build({ answers: a, progress, knowledge: K, asOf });
 const area = (g, id) => g.areas.find(a => a.id === id);
 const decision = (g, id) => g.areas.flatMap(a => a.decisions).find(d => d.id === id);
+// Places every service she is considering on her opening menu.
+const openWithAll = (p, a) => a.services.reduce((q, s) => G.setMenu(q, K, s, 'place', 'now'), p);
 
 test('guide knowledge is valid and the compiled bundle is current', () => {
   assert.deepEqual(G.validateKnowledge(K), { valid: true, errors: [] });
@@ -37,8 +39,13 @@ test('the baseline lights what her assessment says is in place and starts with h
   assert.deepEqual(g.areas.filter(a => a.done).map(a => a.id), ['business', 'space']);
   assert.equal(g.litCount, 2);
   assert.equal(g.nextAreaId, 'digital');
-  assert.equal(g.next.kind, 'decision');
-  assert.equal(g.next.id, 'dec:email');
+  // Her launch menu comes before anything else.
+  assert.equal(g.next.kind, 'menu');
+  assert.ok(g.areas.every(a => a.status !== 'next'));
+  const placed = build(answers({ foundation: 'reviewed', location: 'secured' }), openWithAll(G.begin({}, TODAY), answers()));
+  assert.equal(placed.next.kind, 'decision');
+  assert.equal(placed.next.id, 'dec:email');
+  assert.equal(area(placed, 'digital').status, 'next');
   assert.equal(area(g, 'branding').status, 'locked');
   assert.deepEqual(area(g, 'branding').unlockedBy, ['Digital']);
   assert.equal(area(g, 'opening').status, 'locked');
@@ -131,6 +138,48 @@ test('finishing an area lights it and unlocks the next one', () => {
   g = build(answers(), p);
   assert.equal(area(g, 'digital').done, false);
   assert.equal(area(g, 'branding').locked, false);
+});
+
+test('the launch menu suggests open-with or later from her three answers, and she decides', () => {
+  let p = G.begin({}, TODAY);
+  const item = (q, id) => build(answers(), q).menu.items.find(m => m.id === id);
+  assert.deepEqual(build(answers(), p).menu.items.map(m => m.name), ['Facials', 'Microneedling']);
+  assert.equal(item(p, 'micro').suggest, '', 'no suggestion before she answers');
+  for (const f of ['scope', 'ready', 'afford']) p = G.setMenu(p, K, 'skin', f, 'yes');
+  assert.equal(item(p, 'skin').suggest, 'now');
+  p = G.setMenu(G.setMenu(G.setMenu(p, K, 'micro', 'scope', 'unsure'), K, 'micro', 'ready', 'training'), K, 'micro', 'afford', 'yes');
+  assert.equal(item(p, 'micro').suggest, 'later');
+  assert.equal(item(p, 'micro').reason, 'Open with it once you have checked your scope and finished your training.');
+  assert.equal(item(G.setMenu(p, K, 'micro', 'scope', 'no'), 'micro').reason, 'It is outside what your license covers today.');
+  assert.equal(build(answers(), p).menu.done, false, 'a suggestion is not a decision');
+  // She may overrule the suggestion either way.
+  p = G.setMenu(G.setMenu(p, K, 'skin', 'place', 'now'), K, 'micro', 'place', 'later');
+  const g = build(answers(), p);
+  assert.equal(g.menu.done, true);
+  assert.deepEqual([g.menu.now.map(m => m.id), g.menu.later.map(m => m.id)], [['skin'], ['micro']]);
+  // Unknown services, fields and values are ignored.
+  assert.deepEqual(G.setMenu(p, K, 'surgery', 'place', 'now').menu, p.menu);
+  assert.deepEqual(G.setMenu(p, K, 'skin', 'place', 'maybe').menu, p.menu);
+  assert.deepEqual(G.normalize({ menu: { skin: { scope: 'certified', place: 'now' }, '__proto__': { place: 'now' } } }).menu, { skin: { place: 'now' } });
+});
+
+test('everything downstream follows the services she opens with', () => {
+  const a = answers({ role: 'esthetician' });
+  const all = build(a, openWithAll(G.begin({}, TODAY), a));
+  const later = build(a, G.setMenu(G.setMenu(G.begin({}, TODAY), K, 'skin', 'place', 'now'), K, 'micro', 'place', 'later'));
+  const titles = g => g.comply.map(c => c.title);
+  assert.ok(titles(all).includes('Microneedling') && titles(all).includes('Sharps and medical waste pickup') && titles(all).includes('Device training certificate'));
+  assert.ok(!titles(later).includes('Microneedling') && !titles(later).includes('Sharps and medical waste pickup') && !titles(later).includes('Device training certificate'));
+  assert.ok(area(all, 'room').steps.some(s => s.id === 'step:room-device'));
+  assert.ok(!area(later, 'room').steps.some(s => s.id === 'step:room-device'));
+  // A medical service moved to later changes the booking pick as well.
+  const np = answers({ services: ['skin', 'inject'] });
+  const withInject = decision(build(np, openWithAll(G.begin({}, TODAY), np)), 'dec:booking');
+  assert.equal(withInject.pickId, 'ar');
+  // Someone still deciding on services is sent to choose them, not blocked.
+  const undecided = build(answers({ services: ['unsure'] }), G.begin({}, TODAY));
+  assert.equal(undecided.menu.needsServices, true);
+  assert.notEqual(undecided.next.kind, 'menu');
 });
 
 test('a locked area can be opened early and stays open', () => {

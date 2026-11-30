@@ -25,7 +25,13 @@
   function daysBetween(a, b) { return Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 86400000); }
   function weekday(date) { return new Date(date + 'T12:00:00Z').getUTCDay(); }
 
-  function emptyProgress() { return { v: 1, startedOn: '', openingDate: '', blanks: {}, decisions: {}, steps: {}, comply: {}, opened: {}, setup: {} }; }
+  var ICONS = ['face', 'needle', 'syringe', 'bolt', 'body', 'scale', 'calculator', 'door', 'building', 'type', 'pen', 'bed', 'boxes'];
+  var BRAND_LOGOS = ['google', 'microsoft', 'ar', 'gg', 'square'];
+
+  /* The three checks on each service, and where she places it. */
+  var MENU = { scope: ['yes', 'unsure', 'no'], ready: ['yes', 'training', 'no'], afford: ['yes', 'tight', 'no'], place: ['now', 'later'] };
+
+  function emptyProgress() { return { v: 1, startedOn: '', openingDate: '', blanks: {}, decisions: {}, steps: {}, comply: {}, opened: {}, setup: {}, menu: {} }; }
 
   /* Keep only well-formed saved progress. Unknown or malformed entries are dropped, never trusted. */
   function normalize(raw) {
@@ -58,6 +64,12 @@
     });
     Object.keys(obj(r.opened)).slice(0, 40).forEach(function (k) { if (safeKey(k) && isDate(r.opened[k])) p.opened[k] = r.opened[k]; });
     Object.keys(obj(r.setup)).slice(0, 40).forEach(function (k) { if (safeKey(k) && r.setup[k] === true) p.setup[k] = true; });
+    Object.keys(obj(r.menu)).slice(0, 20).forEach(function (k) {
+      var m = obj(r.menu[k]), out = {};
+      if (!safeKey(k)) return;
+      Object.keys(MENU).forEach(function (field) { if (MENU[field].indexOf(m[field]) >= 0) out[field] = m[field]; });
+      if (Object.keys(out).length) p.menu[k] = out;
+    });
     return p;
   }
 
@@ -99,6 +111,7 @@
     function url(v, where) { if (v !== undefined && !(typeof v === 'string' && /^https:\/\/[^\s/@]+(?:\/[^\s]*)?$/.test(v))) errors.push(where + ': unsafe URL'); }
     function text(v, where, max) { if (typeof v !== 'string' || !v.trim() || v.length > (max || 140)) errors.push(where + ': text required (max ' + (max || 140) + ')'); }
     var steps = Object.create(null), decisions = Object.create(null), blanks = Object.create(null), areas = Object.create(null);
+    arr(k.services).forEach(function (s) { if (!id(s, '', 'service')) return; text(s.name, s.id + ' name', 40); text(s.needs, s.id + ' needs', 90); if (ICONS.indexOf(s.icon) < 0) errors.push(s.id + ': a picture is required'); });
     arr(k.steps).forEach(function (s) {
       if (!id(s, 'step:', 'step')) return; steps[s.id] = s;
       text(s.title, s.id + ' title', 60); text(s.how, s.id + ' how', 120);
@@ -120,6 +133,9 @@
         if (!o || !safeKey(o.id) || o.id === 'other' || seen[o.id]) { errors.push(where + ': invalid option id'); return; }
         seen[o.id] = true; text(o.label, where + ' label', 40); text(o.bestIf, where + ' bestIf', 60);
         cond(o.showWhen, where); cond(o.pickWhen, where); url(o.link, where);
+        if (o.icon !== undefined && ICONS.indexOf(o.icon) < 0) errors.push(where + ': unknown picture');
+        if (o.logo !== undefined && BRAND_LOGOS.indexOf(o.logo) < 0) errors.push(where + ': unknown logo');
+        if (!o.icon && !o.logo && !arr(o.palette).length) errors.push(where + ': every option needs a logo, a picture or a palette');
         if (o.pickWhen && !o.pickWhy) errors.push(where + ': a pick needs its reason');
         if (o.link && (!Array.isArray(o.sources) || !o.sources.length)) errors.push(where + ': a vendor link needs a source');
         arr(o.sources).forEach(function (s) { url(s && s.url, where + ' source'); if (!s || !isDate(s.retrievedAt)) errors.push(where + ': source date required'); });
@@ -163,6 +179,27 @@
     if (!k || !Array.isArray(k.areas)) throw new Error('Guide knowledge is required');
     var progress = normalize(input.progress), answers = obj(input.answers);
     var facts = { answers: Object.assign({}, answers, progress.blanks) };
+
+    /* Her launch menu. Each service she is considering gets three quick checks and a place:
+       open with it, or add it later. Everything after this follows the services she opens with. */
+    var serviceIndex = Object.create(null); arr(k.services).forEach(function (s) { serviceIndex[s.id] = s; });
+    var considering = arr(answers.services).filter(function (s) { return serviceIndex[s]; });
+    var menuItems = considering.map(function (sid) {
+      var saved = progress.menu[sid] || {}, def = serviceIndex[sid], suggest = '', reason = '';
+      var answered = !!(saved.scope && saved.ready && saved.afford);
+      if (saved.scope === 'no') { suggest = 'later'; reason = 'It is outside what your license covers today.'; }
+      else if (saved.ready === 'no') { suggest = 'later'; reason = 'Add it once you have trained for it.'; }
+      else if (saved.afford === 'no') { suggest = 'later'; reason = 'Add it once you can fund what it needs.'; }
+      else if (answered && saved.scope === 'yes' && saved.ready === 'yes' && saved.afford === 'yes') { suggest = 'now'; reason = 'You can offer it, you are ready, and you can fund it.'; }
+      else if (answered) {
+        var first = [saved.scope === 'unsure' ? 'checked your scope' : '', saved.ready === 'training' ? 'finished your training' : '', saved.afford === 'tight' ? 'priced what it needs' : ''].filter(Boolean);
+        suggest = 'later'; reason = 'Open with it once you have ' + first.join(' and ') + '.';
+      }
+      return { id: sid, name: def.name, icon: def.icon || '', needs: def.needs, scope: saved.scope || '', ready: saved.ready || '', afford: saved.afford || '', answered: answered, suggest: suggest, reason: reason, place: saved.place || '' };
+    });
+    var menu = { items: menuItems, needsServices: menuItems.length === 0, done: menuItems.length > 0 && menuItems.every(function (m) { return m.place; }), now: menuItems.filter(function (m) { return m.place !== 'later'; }), later: menuItems.filter(function (m) { return m.place === 'later'; }) };
+    if (menuItems.length) facts.answers.services = menu.now.map(function (m) { return m.id; });
+    var menuFirst = menuItems.length > 0 && !menu.done;
     var stepIndex = Object.create(null), decIndex = Object.create(null);
     arr(k.steps).forEach(function (s) { stepIndex[s.id] = s; });
     arr(k.decisions).forEach(function (d) { decIndex[d.id] = d; });
@@ -201,7 +238,7 @@
           due: cap(addDays(base, d.dueDays || 5)),
           pickId: pick ? pick.id : '', pickWhy: pick ? pick.pickWhy : '',
           blanks: arr(d.blanks).slice(),
-          options: options.map(function (o) { return { id: o.id, label: o.label, bestIf: o.bestIf, points: arr(o.points).slice(), logo: o.logo || '', palette: arr(o.palette).slice(), link: o.link || '', linkLabel: o.linkLabel || '', weCanSetUp: !!o.weCanSetUp, pick: !!pick && pick.id === o.id }; }),
+          options: options.map(function (o) { return { id: o.id, label: o.label, bestIf: o.bestIf, points: arr(o.points).slice(), logo: o.logo || '', icon: o.icon || '', palette: arr(o.palette).slice(), link: o.link || '', linkLabel: o.linkLabel || '', weCanSetUp: !!o.weCanSetUp, pick: !!pick && pick.id === o.id }; }),
           chosen: chosen ? { option: chosen.option, label: chosenOption ? chosenOption.label : (chosen.other || d.otherLabel), date: chosen.date || '', palette: chosenOption ? arr(chosenOption.palette).slice() : [], link: chosenOption ? chosenOption.link || '' : '', linkLabel: chosenOption ? chosenOption.linkLabel || '' : '' } : null,
           setupRequested: !!progress.setup[d.id]
         };
@@ -228,9 +265,10 @@
 
     var order = areas.filter(function (a) { return a.blocker && a.blocker === answers.blocker; }).concat(areas.filter(function (a) { return !(a.blocker && a.blocker === answers.blocker); }));
     var nextArea = order.find(function (a) { return a.started && !a.done && !a.locked; }) || order.find(function (a) { return !a.done && !a.locked; }) || null;
-    areas.forEach(function (a) { a.status = a.done ? 'done' : a.locked ? 'locked' : nextArea && nextArea.id === a.id ? 'next' : 'open'; });
+    areas.forEach(function (a) { a.status = a.done ? 'done' : a.locked ? 'locked' : nextArea && !menuFirst && nextArea.id === a.id ? 'next' : 'open'; });
     var next = null;
-    if (nextArea) {
+    if (menuFirst) next = { kind: 'menu', title: 'Build your launch menu', why: 'What you open with decides everything after it.' };
+    else if (nextArea) {
       var d = nextArea.decisions.find(function (x) { return x.status === 'open'; });
       var s = nextArea.steps.find(function (x) { return !x.done; });
       if (d) next = { kind: 'decision', areaId: nextArea.id, id: d.id, title: d.title, why: d.why, due: d.due, overdue: d.overdue };
@@ -244,7 +282,7 @@
     }).map(function (b) { return { id: b.id, ask: b.ask, short: b.short || b.ask, type: b.type || 'choice', options: arr(b.options).map(function (o) { return o.slice(); }) }; });
 
     // Home asks only for what the current area needs, plus her opening date.
-    var homeBlanks = blanks.filter(function (b) { return b.id === 'opening_date' || (nextArea && nextArea.decisions.some(function (x) { return x.status === 'open' && x.blanks.indexOf(b.id) >= 0; })); });
+    var homeBlanks = blanks.filter(function (b) { return b.id === 'opening_date' || (!menuFirst && nextArea && nextArea.decisions.some(function (x) { return x.status === 'open' && x.blanks.indexOf(b.id) >= 0; })); });
 
     var role = answers.role, boards = obj(k.boards), board = boards[role] || boards.default || null;
     var comply = arr(k.compliance).filter(function (c) { return evaluate(c.appliesWhen, facts); }).map(function (c) {
@@ -272,10 +310,11 @@
     if (opening) events.push({ date: opening, title: 'Opening day', kind: 'opening' });
     events.sort(function (x, y) { return x.date < y.date ? -1 : x.date > y.date ? 1 : x.title < y.title ? -1 : 1; });
     var weekEnd = addDays(asOf, 7);
-    var thisWeek = events.filter(function (e) { return e.kind === 'step' && e.date <= weekEnd; }).slice(0, 5);
+    // Until her menu is set, nothing else competes with it on Today.
+    var thisWeek = menuFirst ? [] : events.filter(function (e) { return e.kind === 'step' && e.date <= weekEnd; }).slice(0, 5);
 
     return {
-      version: VERSION, knowledgeId: k.id, asOf: asOf, startedOn: start, openingDate: opening, openingAssumed: assumed,
+      version: VERSION, knowledgeId: k.id, asOf: asOf, menu: menu, startedOn: start, openingDate: opening, openingAssumed: assumed,
       weeksToOpening: opening ? Math.max(0, Math.ceil(daysBetween(asOf, opening) / 7)) : null,
       areas: areas, litCount: areas.filter(function (a) { return a.done; }).length,
       nextAreaId: nextArea ? nextArea.id : '', next: next, blanks: blanks, homeBlanks: homeBlanks, thisWeek: thisWeek, events: events,
@@ -326,6 +365,10 @@
     if (!isDate(asOf) || !arr(knowledge.areas).some(function (a) { return a.id === areaId; })) return normalize(raw);
     return withProgress(raw, function (p) { if (!p.opened[areaId]) p.opened[areaId] = asOf; });
   }
+  function setMenu(raw, knowledge, serviceId, field, value) {
+    if (!arr(knowledge.services).some(function (s) { return s.id === serviceId; }) || !MENU[field] || MENU[field].indexOf(value) < 0) return normalize(raw);
+    return withProgress(raw, function (p) { var m = p.menu[serviceId] || {}; m[field] = value; p.menu[serviceId] = m; });
+  }
   function requestSetup(raw, knowledge, decisionId) {
     if (!arr(knowledge.decisions).some(function (d) { return d.id === decisionId; })) return normalize(raw);
     return withProgress(raw, function (p) { p.setup[decisionId] = true; });
@@ -358,5 +401,5 @@
       '<text x="400" y="215" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" letter-spacing="7" fill="' + colours[2] + '">AESTHETICS</text></svg>';
   }
 
-  return { VERSION: VERSION, emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
+  return { VERSION: VERSION, emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
 });

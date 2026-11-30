@@ -28,7 +28,10 @@
     if (!g || !Array.isArray(g.areas)) throw new Error('A guide is required for this report.');
     var name = typeof input.firstName === 'string' ? input.firstName.trim().slice(0, 40) : '';
     var state = a.region && a.region !== 'undecided' ? a.region : '';
-    var services = arr(a.services).filter(function (s) { return SERVICES[s]; }).map(function (s) { return SERVICES[s]; });
+    var launchIds = g.menu && g.menu.items.length ? g.menu.now.map(function (m) { return m.id; }) : arr(a.services);
+    if (!launchIds.length) launchIds = arr(a.services);
+    var services = launchIds.filter(function (s) { return SERVICES[s]; }).map(function (s) { return SERVICES[s]; });
+    var laterNames = g.menu ? g.menu.later.map(function (m) { return m.name; }) : [];
     var role = ROLES[a.role] || '';
     var returnUrl = input.returnUrl || 'https://medspamilestone.com/assessment';
     var owner = (name || 'Your practice') + (state ? ' / ' + state : '');
@@ -36,7 +39,7 @@
     var open = g.areas.filter(function (x) { return !x.done; });
     var nextArea = g.areas.find(function (x) { return x.id === g.nextAreaId; }) || null;
     var n = g.next;
-    var today = n ? (n.kind === 'decision' ? 'Decide: ' + n.title.replace(/\?$/, '') + '. Page {{decisions}} shows your options.' : n.title + '. ' + n.why) : 'Check your paperwork list on page {{paperwork}}, then pick your first day.';
+    var today = n ? (n.kind === 'menu' ? 'Build your launch menu in your plan: decide what you open with and what waits.' : n.kind === 'decision' ? 'Decide: ' + n.title.replace(/\?$/, '') + '. Page {{decisions}} shows your options.' : n.title + '. ' + n.why) : 'Check your paperwork list on page {{paperwork}}, then pick your first day.';
     var pages = [];
 
     /* 1. Cover */
@@ -76,7 +79,7 @@
         { type: 'check', done: done.length > 0, title: 'You already have', text: done.length ? join(done.map(function (x) { return x.name + (x.litNote ? ' (' + x.litNote.toLowerCase() + ')' : ''); })) + '.' : 'Nothing is marked in place yet. Your first candle is close.' },
         { type: 'check', title: 'You are working on', text: nextArea ? nextArea.name + ': ' + nextArea.headline : 'Your paperwork and your opening day.' },
         { type: 'check', title: 'Still ahead', text: openNow.filter(function (x) { return !nextArea || x.id !== nextArea.id; }).map(function (x) { return x.name; }).join(', ') || 'Nothing else is waiting.' },
-        { type: 'check', title: 'You can save this for later', text: locked.length ? join(locked.map(function (x) { return x.name; })) + (locked.length === 1 ? ' opens' : ' open') + ' once the areas before ' + (locked.length === 1 ? 'it are' : 'them are') + ' done.' : 'Nothing is locked.' },
+        { type: 'check', title: 'You can save this for later', text: (laterNames.length ? join(laterNames) + (laterNames.length === 1 ? ' is a later goal' : ' are later goals') + '. Leave what ' + (laterNames.length === 1 ? 'it needs' : 'they need') + ' out of your first orders. ' : '') + (locked.length ? join(locked.map(function (x) { return x.name; })) + (locked.length === 1 ? ' opens' : ' open') + ' once the areas before ' + (locked.length === 1 ? 'it are' : 'them are') + ' done.' : laterNames.length ? '' : 'Nothing is locked.') },
         { type: 'box', tone: 'solid', label: 'Start today', text: today }
       ]
     });

@@ -13,9 +13,15 @@
   }
   var LOGOS = {
     google: '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.1 5.5c4.2-3.9 7.2-9.6 7.2-17z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.1-5.5c-2 1.4-4.6 2.2-8.8 2.2-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>',
-    microsoft: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="10.5" height="10.5" fill="#F25022"/><rect x="12.5" y="1" width="10.5" height="10.5" fill="#7FBA00"/><rect x="1" y="12.5" width="10.5" height="10.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="10.5" height="10.5" fill="#FFB900"/></svg>'
+    microsoft: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="10.5" height="10.5" fill="#F25022"/><rect x="12.5" y="1" width="10.5" height="10.5" fill="#7FBA00"/><rect x="1" y="12.5" width="10.5" height="10.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="10.5" height="10.5" fill="#FFB900"/></svg>',
+    // The same marks the landing page already shows for these tools.
+    square: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1a1a1a" d="M4.01 0A4.01 4.01 0 000 4.01v15.98c0 2.21 1.8 4 4.01 4.01h15.98C22.2 24 24 22.2 24 19.99V4A4.01 4.01 0 0019.99 0H4zm1.62 4.36h12.74c.7 0 1.26.57 1.26 1.27v12.74c0 .7-.56 1.27-1.26 1.27H5.63c-.7 0-1.26-.57-1.26-1.27V5.63a1.27 1.27 0 011.26-1.27zm3.83 4.35a.73.73 0 00-.73.73v5.09c0 .4.32.72.72.72h5.1a.73.73 0 00.73-.72V9.44a.73.73 0 00-.73-.73h-5.1Z"/></svg>',
+    gg: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#15120f"/><path d="M20.2 8.2H9.4Q8.4 8.2 8.4 9.2V15.1Q8.4 16.1 9.4 16.1H15.2Q16.2 16.1 16.2 15.1V12" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    ar: '<img src="/images/brands/aesthetic-record.png" alt="" width="30" height="30" loading="lazy" decoding="async">'
   };
-  function logo(o) { return LOGOS[o.logo] ? '<span class="gd-logo">' + LOGOS[o.logo] + '</span>' : o.palette.length ? '' : '<span class="gd-logo gd-initial" aria-hidden="true">' + esc(o.label.charAt(0)) + '</span>'; }
+  var ICONS = {'face':'M12 3a7 7 0 0 0-7 7c0 5 3 11 7 11s7-6 7-11a7 7 0 0 0-7-7Z M9 11h.01 M15 11h.01 M9.5 15c1.5 1.2 3.5 1.2 5 0','needle':'M15 3l6 6-9 9H6v-6l9-9Z M12 6l6 6 M4 21h.01 M8 21h.01 M12 21h.01','syringe':'M18 2l4 4 M20 4l-9.5 9.5 M14 6l4 4 M7.5 12.5l4 4L8 20H4v-4l3.5-3.5Z M2 22l2-2','bolt':'M13 2 4 14h7l-1 8 9-12h-7l1-8Z','body':'M12 6.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z M6 10h12 M12 10v5 M9 21l3-6 3 6','scale':'M12 3v18 M6 21h12 M5 7h14 M5 7l-3 7a3 3 0 0 0 6 0L5 7Z M19 7l-3 7a3 3 0 0 0 6 0l-3-7Z','calculator':'M6 3h12v18H6z M9 7h6 M9 11h.01 M12 11h.01 M15 11h.01 M9 15h.01 M12 15h.01 M15 15h.01','door':'M6 21V3h12v18 M3 21h18 M14.5 12h.01','building':'M4 21V5l8-2v18 M12 9h8v12 M3 21h18 M7 9h2 M7 13h2 M7 17h2 M15 13h2 M15 17h2','type':'M5 6h14 M12 6v13 M9 19h6','pen':'M4 20l4-1L19 8l-3-3L5 16l-1 4Z M14 7l3 3','bed':'M3 18v-6h18v6 M3 15h18 M6 12V9h5v3 M3 18v2 M21 18v2','boxes':'M3 8l9-5 9 5-9 5-9-5Z M3 8v8l9 5 9-5V8 M12 13v8'};
+  function picture(name, big) { return ICONS[name] ? '<span class="gd-pic' + (big ? ' is-big' : '') + '" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="' + ICONS[name] + '"/></svg></span>' : ''; }
+  function logo(o) { return LOGOS[o.logo] ? '<span class="gd-logo">' + LOGOS[o.logo] + '</span>' : picture(o.icon) || (o.palette.length ? '' : '<span class="gd-logo gd-initial" aria-hidden="true">' + esc(o.label.charAt(0)) + '</span>'); }
   function swatches(p) { return p.length ? '<span class="gd-swatches" aria-hidden="true">' + p.map(function (c) { return '<i style="background:' + esc(c) + '"></i>'; }).join('') + '</span>' : ''; }
   function area(g, id) { return g.areas.find(function (a) { return a.id === id; }); }
   function decision(g, id) { var found = null; g.areas.some(function (a) { found = a.decisions.find(function (d) { return d.id === id; }); return !!found; }); return found; }
@@ -30,7 +36,8 @@
 
   function candles(g) {
     var c = g.complySummary;
-    return '<div class="gd-candles" role="list">' + g.areas.map(function (a) {
+    var m = g.menu, menuCandle = '<button type="button" role="listitem" class="gd-candle is-' + (m.done ? 'done' : g.next && g.next.kind === 'menu' ? 'next' : 'open') + '" data-action="' + (m.needsServices ? 'edit' : 'g-menu') + '" data-value="">' + flame(m.done) + '<strong>Menu</strong><small>' + (m.done ? m.now.length + ' to open with' : m.needsServices ? 'Pick services' : g.next && g.next.kind === 'menu' ? 'Next' : 'To do') + '</small></button>';
+    return '<div class="gd-candles" role="list">' + menuCandle + g.areas.map(function (a) {
       var sub = a.status === 'done' ? (a.litNote || 'Done') : a.status === 'next' ? 'Next' : a.status === 'locked' ? 'Opens later' : a.started ? a.doneCount + ' of ' + a.total : 'To do';
       return '<button type="button" role="listitem" class="gd-candle is-' + a.status + '" data-action="g-area" data-value="' + esc(a.id) + '">' + flame(a.done) + '<strong>' + esc(a.name) + '</strong><small>' + esc(sub) + '</small></button>';
     }).join('') + '<button type="button" role="listitem" class="gd-candle is-open" data-action="nav" data-value="comply">' + flame(c.total > 0 && c.onFile === c.total) + '<strong>Compliance</strong><small>' + c.onFile + ' of ' + c.total + ' on file</small></button></div>';
@@ -42,13 +49,36 @@
     var title = started ? 'One step closer.' : g.litCount ? (NUMBER[g.litCount] || g.litCount) + ' candle' + (g.litCount === 1 ? '' : 's') + ' already lit.' : 'Let’s light the first candle.';
     var chip = g.weeksToOpening === null ? '' : '<span class="gd-pill">' + (g.weeksToOpening === 0 ? 'Opening this week' : g.weeksToOpening + ' week' + (g.weeksToOpening === 1 ? '' : 's') + ' to opening') + '</span>';
     var nextCard = !n ? '<section class="gd-next"><p class="gd-eyebrow">Every candle is lit</p><h2>You are ready for opening day.</h2>' + act('Open Stay compliant', 'nav', 'comply') + '</section>'
+      : n.kind === 'menu'
+        ? '<section class="gd-next"><p class="gd-eyebrow">Your first decision</p><h2>What will you open with?</h2><p>' + esc(n.why) + '</p>' + act('Build my launch menu →', 'g-menu', '') + '</section>'
       : n.kind === 'decision'
         ? '<section class="gd-next"><p class="gd-eyebrow">One decision · ' + esc(dueText(n).toLowerCase()) + '</p><h2>' + esc(n.title) + '</h2><p>We’ll recommend a good choice. You decide.</p>' + act('Let’s decide →', 'g-decide', n.id) + '</section>'
         : '<section class="gd-next"><p class="gd-eyebrow">Next step · ' + n.minutes + ' min · ' + esc(dueText(n).toLowerCase()) + '</p><h2>' + esc(n.title) + '</h2><p>' + esc(n.why) + '</p>' + act('Open →', 'g-area', n.areaId) + '</section>';
     var blanks = g.homeBlanks.length ? '<section class="gd-card"><h2>Fill in the blanks</h2>' + g.homeBlanks.map(function (b) { return blankControl(b, g); }).join('') + '</section>' : '';
+    var later = g.menu.later.length ? '<section class="gd-card"><h2>Later, not now</h2><p class="gd-muted">' + esc(g.menu.later.map(function (x) { return x.name; }).join(', ')) + '. Nothing for ' + (g.menu.later.length === 1 ? 'it' : 'them') + ' is on your list yet.</p>' + act('Change my menu', 'g-menu', '', 'linkbtn') + '</section>' : '';
     var week = g.thisWeek.length ? '<section class="gd-card"><h2>This week</h2>' + g.thisWeek.map(function (e) { return '<button type="button" class="gd-row" data-action="' + (e.decision ? 'g-decide' : 'g-area') + '" data-value="' + esc(e.decision ? e.ref : e.areaId) + '"><span>' + esc(e.title) + '</span><small>' + esc(fmt(e.date)) + '</small></button>'; }).join('') + act('See my plan →', 'nav', 'plan', 'linkbtn') + '</section>' : '';
     return '<div class="gd"><header class="gd-head"><div><p class="gd-eyebrow">' + (started ? 'Today' : 'From your assessment') + '</p><h1>' + esc(ctx.firstName && started ? 'One step closer, ' + ctx.firstName + '.' : title) + '</h1></div>' + chip + '</header>' +
-      '<section class="gd-card gd-candle-card">' + candles(g) + '</section><div class="gd-split">' + nextCard + '<div class="gd-side">' + blanks + week + '</div></div></div>';
+      '<section class="gd-card gd-candle-card">' + candles(g) + '</section><div class="gd-split">' + nextCard + '<div class="gd-side">' + blanks + week + later + '</div></div></div>';
+  }
+
+  var CHECKS = [
+    ['scope', 'Does your license cover it in your state?', [['yes', 'Yes, I checked'], ['unsure', 'Not sure yet'], ['no', 'No']]],
+    ['ready', 'Could you do it confidently on day one?', [['yes', 'Yes'], ['training', 'With more training'], ['no', 'Not yet']]],
+    ['afford', 'Can you fund what it needs before opening?', [['yes', 'Yes'], ['tight', 'It would be tight'], ['no', 'Not yet']]]
+  ];
+  function menuView(g) {
+    var m = g.menu;
+    function pick(item, field, value, label, cls) { return '<button type="button" class="' + (cls || 'gd-chip') + '" aria-pressed="' + (item[field] === value) + '" data-action="g-menu-set" data-value="' + esc(item.id + '|' + field + '|' + value) + '">' + esc(label) + '</button>'; }
+    var cards = m.items.map(function (item) {
+      var checks = CHECKS.map(function (c) { return '<div class="gd-check-row" role="group" aria-label="' + esc(c[1]) + '"><span>' + esc(c[1]) + '</span><span class="gd-chips">' + c[2].map(function (o) { return pick(item, c[0], o[0], o[1]); }).join('') + '</span></div>'; }).join('');
+      var scopeHelp = item.scope === 'unsure' && g.board ? '<p class="gd-step-links"><a href="' + esc(g.board.url) + '" target="_blank" rel="noopener noreferrer">' + esc(g.board.label) + ' ↗</a></p>' : '';
+      var suggestion = item.suggest ? '<p class="gd-suggest"><span class="gd-badge">Our suggestion</span> <strong>' + (item.suggest === 'now' ? 'Open with it.' : 'Add it later.') + '</strong> ' + esc(item.reason) + '</p>' : '';
+      return '<article class="gd-card gd-menu-item' + (item.place ? ' is-placed' : '') + '"><div class="gd-menu-head">' + picture(item.icon, true) + '<h2>' + esc(item.name) + '</h2>' + (item.place ? '<span class="gd-tag ' + (item.place === 'now' ? 'is-ok' : '') + '">' + (item.place === 'now' ? 'Opening with' : 'Later') + '</span>' : '') + '</div><p class="gd-muted">It needs: ' + esc(item.needs) + '</p>' + checks + scopeHelp + suggestion + '<div class="gd-place">' + pick(item, 'place', 'now', 'Open with this', 'btn' + (item.place === 'now' ? '' : ' secondary')) + pick(item, 'place', 'later', 'Add it later', 'btn' + (item.place === 'later' ? '' : ' secondary')) + '</div></article>';
+    }).join('');
+    var summary = m.done ? '<section class="gd-note"><div><div><strong>Opening with ' + esc(m.now.map(function (x) { return x.name; }).join(', ') || 'nothing yet') + '.</strong><p>' + (m.later.length ? 'Later: ' + esc(m.later.map(function (x) { return x.name; }).join(', ')) + '. ' : '') + 'Your steps, paperwork and costs now follow this menu.</p></div></div>' + act('Done', 'nav', 'today', 'btn') + '</section>' : '';
+    return '<div class="gd">' + act('← Today', 'nav', 'today', 'linkbtn gd-back') + '<header class="gd-head"><div><p class="gd-eyebrow">Your launch menu</p><h1>What will you open with?</h1><p class="gd-lead">Open with what you can do well and can afford. Add the rest later.</p></div></header>' +
+      (m.needsServices ? '<section class="gd-card"><strong>Choose the services you are thinking about first.</strong>' + act('Choose my services', 'edit', '', 'btn') + '</section>' : cards + summary) +
+      '<p class="gd-fine">Your board decides what your license covers. This list is your plan, not permission.</p></div>';
   }
 
   function stepRow(s, g) {
@@ -177,5 +207,5 @@
       '<section class="gd-card"><h2>Dates to keep</h2>' + (dates.length ? dates.map(function (e) { return '<div class="gd-row"><span>' + esc(e.title) + '</span><small>' + esc(fmt(e.date)) + '</small></div>'; }).join('') : '<p class="gd-muted">No dates yet.</p>') + act('Open my plan →', 'nav', 'plan', 'linkbtn') + '</section></div></div>';
   }
 
-  root.MMGuideView = { home: home, area: areaView, decide: decideView, moment: momentView, plan: planView, comply: complyView, practice: practiceView, fmt: fmt };
+  root.MMGuideView = { home: home, menu: menuView, area: areaView, decide: decideView, moment: momentView, plan: planView, comply: complyView, practice: practiceView, fmt: fmt };
 })(typeof globalThis === 'object' ? globalThis : this);

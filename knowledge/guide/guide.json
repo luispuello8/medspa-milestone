@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-11-29.guide.2",
+  "id": "2026-11-29.guide.4",
   "reviewBy": "2027-05-29",
   "areas": [
     {
@@ -236,7 +236,8 @@
           "pickWhy": "Your services are medical, so we lean attorney.",
           "steps": [
             "step:adviser-call"
-          ]
+          ],
+          "icon": "scale"
         },
         {
           "id": "cpa",
@@ -254,7 +255,8 @@
           "pickWhy": "For a skincare studio, an accountant usually covers it.",
           "steps": [
             "step:adviser-call"
-          ]
+          ],
+          "icon": "calculator"
         }
       ],
       "otherLabel": "I'm handling it myself",
@@ -289,7 +291,8 @@
             }
           },
           "pickWhy": "Starting solo, a suite keeps your risk small.",
-          "steps": []
+          "steps": [],
+          "icon": "door"
         },
         {
           "id": "lease",
@@ -306,7 +309,8 @@
             }
           },
           "pickWhy": "With a team, you will need the room.",
-          "steps": []
+          "steps": [],
+          "icon": "building"
         }
       ],
       "otherLabel": "Something else",
@@ -670,7 +674,8 @@
           "pickWhy": "It is enough to open. A designer can come later.",
           "steps": [
             "step:logo-download"
-          ]
+          ],
+          "icon": "type"
         },
         {
           "id": "designer",
@@ -682,7 +687,8 @@
           ],
           "steps": [
             "step:logo-brief"
-          ]
+          ],
+          "icon": "pen"
         }
       ],
       "otherLabel": "I already have one",
@@ -706,7 +712,8 @@
             "always": true
           },
           "pickWhy": "Spend on what your first clients need.",
-          "steps": []
+          "steps": [],
+          "icon": "bed"
         },
         {
           "id": "full",
@@ -715,7 +722,8 @@
           "points": [
             "One order, one delivery"
           ],
-          "steps": []
+          "steps": [],
+          "icon": "boxes"
         }
       ],
       "otherLabel": "The room is already furnished",
@@ -1490,6 +1498,38 @@
           "retrievedAt": "2026-11-29"
         }
       ]
+    }
+  ],
+  "services": [
+    {
+      "id": "skin",
+      "name": "Facials",
+      "needs": "A treatment bed, products and basic supplies.",
+      "icon": "face"
+    },
+    {
+      "id": "micro",
+      "name": "Microneedling",
+      "needs": "A device, a new tip for every treatment, and sharps pickup.",
+      "icon": "needle"
+    },
+    {
+      "id": "inject",
+      "name": "Injectables",
+      "needs": "Product stock, a supplier account, and the oversight your state asks for.",
+      "icon": "syringe"
+    },
+    {
+      "id": "devices",
+      "name": "Laser and energy treatments",
+      "needs": "A device, often the largest purchase, plus training and safety gear.",
+      "icon": "bolt"
+    },
+    {
+      "id": "body",
+      "name": "Body treatments",
+      "needs": "It depends on the treatment. Many need their own device.",
+      "icon": "body"
     }
   ]
 }
