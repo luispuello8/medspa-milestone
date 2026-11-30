@@ -5,111 +5,10 @@
   "proposedLibrary": "2026-11-30.library.6",
   "asOf": "2026-11-30",
   "sourceReview": "design/research/knowledge-expansion-source-review.json",
-  "sources": [
-    {
-      "id": "src:celluma-face-series2",
-      "url": "https://www.celluma.com/products/celluma-face",
-      "readOn": "2026-11-30",
-      "shows": [
-        "The FACE Series 2 is a compact, 2-mode",
-        "$795.00 USD"
-      ]
-    },
-    {
-      "id": "src:celluma-lite-series2",
-      "url": "https://www.celluma.com/products/celluma-lite",
-      "readOn": "2026-11-30",
-      "shows": [
-        "The LITE Series 2 is a compact, 3-mode",
-        "$1,195.00 USD"
-      ]
-    }
-  ],
-  "ledgerRecords": [
-    {
-      "id": "MMV-082",
-      "category": "LED therapy",
-      "vendor": "Celluma",
-      "product": "FACE Series 2",
-      "fit": "Optional comparison for a qualified practice",
-      "capability": "Compact two-mode LED panel",
-      "upfront": 795,
-      "monthly": null,
-      "regular": null,
-      "basis": "Listed cash price",
-      "otherCosts": "Tax, delivery, accessories, maintenance; confirm professional pricing",
-      "verifyFirst": "Public regular price, not a professional quote. Confirm intended use, treatment coverage, professional eligibility and exact accessories. Do not assume equivalence to PRO.",
-      "recorded": "Public regular price and Series 2 identity observed 2026-11-30. Promotional price excluded.",
-      "source": "https://www.celluma.com/products/celluma-face",
-      "check": {
-        "result": "price_and_product_on_page",
-        "checkedOn": "2026-11-30",
-        "detail": "public regular; upfront:yes"
-      }
-    },
-    {
-      "id": "MMV-083",
-      "category": "LED therapy",
-      "vendor": "Celluma",
-      "product": "LITE Series 2",
-      "fit": "Optional comparison for a qualified practice",
-      "capability": "Compact three-mode LED panel",
-      "upfront": 1195,
-      "monthly": null,
-      "regular": null,
-      "basis": "Listed cash price",
-      "otherCosts": "Tax, delivery, accessories, maintenance; confirm professional pricing",
-      "verifyFirst": "Public regular price, not a professional quote. Confirm intended use, treatment coverage, professional eligibility and exact accessories. Do not assume equivalence to PRO.",
-      "recorded": "Public regular price and Series 2 identity observed 2026-11-30. Promotional price excluded.",
-      "source": "https://www.celluma.com/products/celluma-lite",
-      "check": {
-        "result": "price_and_product_on_page",
-        "checkedOn": "2026-11-30",
-        "detail": "public regular; upfront:yes"
-      }
-    }
-  ],
-  "products": [
-    {
-      "id": "prod:celluma-face-series2",
-      "brand": "brand:celluma",
-      "name": "Celluma FACE Series 2",
-      "kind": "device",
-      "ledger": "MMV-082",
-      "sources": [
-        "src:celluma-face-series2",
-        "src:celluma-professionals"
-      ],
-      "status": "published",
-      "note": "Compact model. Public regular price, not a professional quote. Confirm intended use and exact accessories."
-    },
-    {
-      "id": "prod:celluma-lite-series2",
-      "brand": "brand:celluma",
-      "name": "Celluma LITE Series 2",
-      "kind": "device",
-      "ledger": "MMV-083",
-      "sources": [
-        "src:celluma-lite-series2",
-        "src:celluma-professionals"
-      ],
-      "status": "published",
-      "note": "Compact model. Public regular price, not a professional quote. Confirm intended use and exact accessories."
-    }
-  ],
-  "brandLedgerAdditions": [
-    {
-      "brand": "brand:celluma",
-      "ledger": [
-        "MMV-082",
-        "MMV-083"
-      ],
-      "sources": [
-        "src:celluma-face-series2",
-        "src:celluma-lite-series2"
-      ]
-    }
-  ],
+  "sources": [],
+  "ledgerRecords": [],
+  "products": [],
+  "brandLedgerAdditions": [],
   "treatments": [
     {
       "id": "trt:microdermabrasion",
@@ -452,13 +351,125 @@
       "note": "Single session, not a package or member rate. Confirm current price."
     }
   ],
-  "scope": "Only verified public device regular prices and single-session menu observations. Proposed treatment choices do not introduce purchase needs or permission to perform a service.",
+  "scope": "Only the 20 proposed single-session menu observations and five exploration treatment records are eligible for independent review. No new device prices in this candidate; conflicting Celluma evidence held.",
   "holds": [
+    "Celluma FACE and LITE Series 2: conflicting public text and independent browser readings. Do not allocate MMV-082/083 or promote either price until exact model, USD market, regular vs sale and browser variant are independently reconciled.",
     "All remaining advanced device and prescription product identities stay in the research coverage index; no purchase links or scope inference.",
     "Account-only peel and enzyme products have no numerical cost. Do not publish across unrelated treatment cards before exact matching review.",
     "SkinAct chair with included stool remains held until duplicate cost prevention is verified. Earthlite starting prices are not fixed delivered costs.",
     "PRP, PRF, unverified regenerative combinations and model-specific warning letters remain held.",
     "Per-unit, syringe, packages, from prices, membership, and inaccessible menus excluded.",
     "No new state-specific permission conclusions."
-  ]
+  ],
+  "withheldDevicePatch": {
+    "reason": "Claude's November 30 browser audit did not find the earlier regular prices. Current public retrieval displays them, but it does not resolve the conflict. Historical proposal retained here, not applied by preview.",
+    "previous": {
+      "sources": [
+        {
+          "id": "src:celluma-face-series2",
+          "url": "https://www.celluma.com/products/celluma-face",
+          "readOn": "2026-11-30",
+          "shows": [
+            "The FACE Series 2 is a compact, 2-mode",
+            "$795.00 USD"
+          ]
+        },
+        {
+          "id": "src:celluma-lite-series2",
+          "url": "https://www.celluma.com/products/celluma-lite",
+          "readOn": "2026-11-30",
+          "shows": [
+            "The LITE Series 2 is a compact, 3-mode",
+            "$1,195.00 USD"
+          ]
+        }
+      ],
+      "ledgerRecords": [
+        {
+          "id": "MMV-082",
+          "category": "LED therapy",
+          "vendor": "Celluma",
+          "product": "FACE Series 2",
+          "fit": "Optional comparison for a qualified practice",
+          "capability": "Compact two-mode LED panel",
+          "upfront": 795,
+          "monthly": null,
+          "regular": null,
+          "basis": "Listed cash price",
+          "otherCosts": "Tax, delivery, accessories, maintenance; confirm professional pricing",
+          "verifyFirst": "Public regular price, not a professional quote. Confirm intended use, treatment coverage, professional eligibility and exact accessories. Do not assume equivalence to PRO.",
+          "recorded": "Public regular price and Series 2 identity observed 2026-11-30. Promotional price excluded.",
+          "source": "https://www.celluma.com/products/celluma-face",
+          "check": {
+            "result": "price_and_product_on_page",
+            "checkedOn": "2026-11-30",
+            "detail": "public regular; upfront:yes"
+          }
+        },
+        {
+          "id": "MMV-083",
+          "category": "LED therapy",
+          "vendor": "Celluma",
+          "product": "LITE Series 2",
+          "fit": "Optional comparison for a qualified practice",
+          "capability": "Compact three-mode LED panel",
+          "upfront": 1195,
+          "monthly": null,
+          "regular": null,
+          "basis": "Listed cash price",
+          "otherCosts": "Tax, delivery, accessories, maintenance; confirm professional pricing",
+          "verifyFirst": "Public regular price, not a professional quote. Confirm intended use, treatment coverage, professional eligibility and exact accessories. Do not assume equivalence to PRO.",
+          "recorded": "Public regular price and Series 2 identity observed 2026-11-30. Promotional price excluded.",
+          "source": "https://www.celluma.com/products/celluma-lite",
+          "check": {
+            "result": "price_and_product_on_page",
+            "checkedOn": "2026-11-30",
+            "detail": "public regular; upfront:yes"
+          }
+        }
+      ],
+      "products": [
+        {
+          "id": "prod:celluma-face-series2",
+          "brand": "brand:celluma",
+          "name": "Celluma FACE Series 2",
+          "kind": "device",
+          "ledger": "MMV-082",
+          "sources": [
+            "src:celluma-face-series2",
+            "src:celluma-professionals"
+          ],
+          "status": "published",
+          "note": "Compact model. Public regular price, not a professional quote. Confirm intended use and exact accessories."
+        },
+        {
+          "id": "prod:celluma-lite-series2",
+          "brand": "brand:celluma",
+          "name": "Celluma LITE Series 2",
+          "kind": "device",
+          "ledger": "MMV-083",
+          "sources": [
+            "src:celluma-lite-series2",
+            "src:celluma-professionals"
+          ],
+          "status": "published",
+          "note": "Compact model. Public regular price, not a professional quote. Confirm intended use and exact accessories."
+        }
+      ],
+      "brandLedgerAdditions": [
+        {
+          "brand": "brand:celluma",
+          "ledger": [
+            "MMV-082",
+            "MMV-083"
+          ],
+          "sources": [
+            "src:celluma-face-series2",
+            "src:celluma-lite-series2"
+          ]
+        }
+      ]
+    },
+    "sourceReview": "design/research/candle-01-review-recheck.json"
+  }
 }
