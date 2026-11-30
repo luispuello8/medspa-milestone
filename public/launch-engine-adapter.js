@@ -39,7 +39,8 @@
     return {
       items: clone(source.items || {}), confirmations,
       costLines: clone(source.costLines || []), costComparisons: clone(source.costComparisons || {}),
-      acknowledgements: clone(source.acknowledgements || [])
+      acknowledgements: clone(source.acknowledgements || []),
+      ...(source.customProducts !== undefined ? {customProducts:clone(source.customProducts)} : {})
     };
   }
   function profile(answers, work = {}, options = {}) {
@@ -229,7 +230,13 @@
       confirmations[key] = { outcome: entry.outcome, askedWho: entry.askedWho, date: entry.date };
     }
     return { v: 1, migrated: work.engine?.migrated === true, items, confirmations,
-      costLines: source.costLines, costComparisons: source.costComparisons, acknowledgements: source.acknowledgements };
+      costLines: source.costLines, costComparisons: source.costComparisons, acknowledgements: source.acknowledgements,
+      ...(source.customProducts !== undefined ? {customProducts:source.customProducts.map(product => {
+        // Removing a financial line does not erase the owner's product. Unlink
+        // the deleted expense in the exported snapshot and allow a later choice.
+        if (!product.costLineId || source.costLines.some(line => line.id === product.costLineId)) return product;
+        const retained = { ...product }; delete retained.costLineId; return retained;
+      })} : {}) };
   }
   function priorityItem(plan) {
     const first = plan.firstPriority;

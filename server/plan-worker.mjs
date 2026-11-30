@@ -5,6 +5,7 @@ import "../public/launch-model.js";
 import "../public/launch-personalization.js";
 import "../public/launch-knowledge.js";
 import "../public/launch-engine.js";
+import "../public/launch-decision-intelligence.js";
 import "../public/launch-engine-adapter.js";
 import "../public/launch-report.js";
 import "../public/launch-pdf.js";
@@ -68,6 +69,17 @@ function engineProgress(raw,lenient=false){
  }
  if(raw.acknowledgements!==undefined&&(!Array.isArray(raw.acknowledgements)||raw.acknowledgements.length>100))throw Error("Invalid acknowledgements");
  for(const entry of raw.acknowledgements||[]){if(!isObj(entry)||!key(entry.itemKey)||!fingerprint(entry.fingerprint))throw Error("Invalid acknowledgement");safe.acknowledgements.push({itemKey:entry.itemKey,fingerprint:entry.fingerprint});}
+ if(raw.customProducts!==undefined){
+  // Private metadata only. No vendor URL is fetched and no shared catalog is updated.
+  // If an expense was removed in an older client, retain the product and drop
+  // only the obsolete link rather than make the customer's saved plan unreadable.
+  const products=Array.isArray(raw.customProducts)?raw.customProducts.map(p=>{
+   if(!isObj(p))throw Error("Invalid custom product");
+   if(lenient&&p.costLineId&&!safe.costLines.some(line=>line.id===p.costLineId)){const next={...p};delete next.costLineId;return next;}
+   return p;
+  }):raw.customProducts;
+  safe.customProducts=globalThis.MMDecision.normalizeCustomProducts(products,safe.costLines);
+ }
  return safe;
 }
 export function cleanSnapshot(raw,{lenient=false}={}){
@@ -129,6 +141,7 @@ export function createPlanReport(raw,{asOf,origin,unverified=false}={}){
  // become printable fallbacks for visitor-supplied text. Keep grouping intact.
  if(unverified){
   delete snapshot.firstName;
+  if(snapshot.work?.engine)delete snapshot.work.engine.customProducts;
   const costs=(globalThis.MMKnowledge.snapshot||globalThis.MMKnowledge).records.filter(record=>record.library==='costs');
   for(const line of snapshot.work?.engine?.costLines||[]){const category=costs.find(record=>record.body.slot===line.slot);line.label=category?.body?.label||category?.title||'Recorded business expense';}
  }

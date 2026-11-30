@@ -1,0 +1,349 @@
+{
+  "schemaVersion": "2.0-draft",
+  "id": "2026-11-30.decision-pilot.1",
+  "status": "review_required",
+  "sourceNote": "Public vendor-page retrieval on November 30, 2026. No live checkout, supplier quote, image rights, medical suitability or legal review. Keep this draft outside the published canonical knowledge snapshot until Claude reviews it. Prices are illustrative references from the listed pages, not guaranteed current offers.",
+  "decisions": [
+    {
+      "id": "website-booking",
+      "title": "Build your website and booking presence",
+      "requiredCapabilities": [
+        "cap:website",
+        "cap:booking"
+      ],
+      "scopeNote": "Compare public website and online booking only. Hosting is not an EMR or booking platform. Clinical requirements, patient data, exact plan entitlements, payment processing, additional business email, taxes and setup fees are outside these modeled rows; confirm separately. Bluehost's monthly renewal reference is for Starter shared hosting on a monthly term, not its current introductory or prepaid term. GlossGenius Standard is a nonclinical business-tools reference, not a medspa EMR recommendation.",
+      "goals": {
+        "balanced": {
+          "priority": "balanced",
+          "preferredCapabilities": []
+        },
+        "cost": {
+          "priority": "cost",
+          "preferredCapabilities": []
+        },
+        "simplicity": {
+          "priority": "preferences",
+          "preferredCapabilities": [
+            "cap:integrated_booking"
+          ]
+        },
+        "control": {
+          "priority": "preferences",
+          "preferredCapabilities": [
+            "cap:wordpress_control"
+          ]
+        }
+      },
+      "costScopes": [
+        {
+          "key": "platform",
+          "label": "Hosting or platform (monthly)",
+          "kind": "recurring",
+          "cadence": "monthly"
+        },
+        {
+          "key": "booking-additional",
+          "label": "Separate booking cost (monthly)",
+          "kind": "recurring",
+          "cadence": "monthly"
+        },
+        {
+          "key": "domain-renewal",
+          "label": "Domain renewal (annual)",
+          "kind": "recurring",
+          "cadence": "annual"
+        }
+      ],
+      "options": [
+        {
+          "id": "bluehost-starter-monthly",
+          "title": "Bluehost Starter shared hosting",
+          "origin": "research",
+          "url": "https://www.bluehost.com/pricing/web-hosting",
+          "capabilities": [
+            {
+              "id": "cap:website",
+              "status": "included",
+              "source": "https://www.bluehost.com/pricing/web-hosting",
+              "checkedOn": "2026-11-30",
+              "reviewBy": "2026-12-30"
+            },
+            {
+              "id": "cap:booking",
+              "status": "unknown",
+              "source": "https://www.bluehost.com/pricing/web-hosting",
+              "checkedOn": "2026-11-30",
+              "reviewBy": "2026-12-30"
+            },
+            {
+              "id": "cap:integrated_booking",
+              "status": "unknown",
+              "source": "https://www.bluehost.com/pricing/web-hosting",
+              "checkedOn": "2026-11-30",
+              "reviewBy": "2026-12-30"
+            },
+            {
+              "id": "cap:wordpress_control",
+              "status": "included",
+              "source": "https://www.bluehost.com/pricing/web-hosting",
+              "checkedOn": "2026-11-30",
+              "reviewBy": "2026-12-30"
+            }
+          ],
+          "tradeoffs": [
+            {
+              "type": "advantage",
+              "text": "A separately managed website can use WordPress and its plugin ecosystem.",
+              "source": "https://www.bluehost.com/pricing/web-hosting",
+              "checkedOn": "2026-11-30",
+              "reviewBy": "2026-12-30"
+            },
+            {
+              "type": "consideration",
+              "text": "Confirm the booking integration, ongoing domain charges and renewal term before comparing the full stack.",
+              "source": "https://www.bluehost.com/help/article/renewal-price-faq",
+              "checkedOn": "2026-11-30",
+              "reviewBy": "2026-12-30"
+            }
+          ],
+          "priceReferences": [
+            {
+              "key": "platform",
+              "amount": 15.99,
+              "basis": "renewal",
+              "currency": "USD",
+              "kind": "recurring",
+              "cadence": "monthly",
+              "scope": "Starter shared hosting, listed monthly-term renewal; recheck the actual checkout/account renewal price.",
+              "source": "https://www.bluehost.com/help/article/renewal-price-faq",
+              "checkedOn": "2026-11-30",
+              "reviewBy": "2026-12-30"
+            }
+          ]
+        },
+        {
+          "id": "glossgenius-standard-monthly",
+          "title": "GlossGenius Standard (monthly)",
+          "origin": "research",
+          "url": "https://webflow.glossgenius.com/pricing",
+          "capabilities": [
+            {
+              "id": "cap:website",
+              "status": "included",
+              "source": "https://glossgenius.com/free-trial",
+              "checkedOn": "2026-11-30",
+              "reviewBy": "2026-12-30"
+            },
+            {
+              "id": "cap:booking",
+              "status": "included",
+              "source": "https://webflow.glossgenius.com/pricing",
+              "checkedOn": "2026-11-30",
+              "reviewBy": "2026-12-30"
+            },
+            {
+              "id": "cap:integrated_booking",
+              "status": "included",
+              "source": "https://webflow.glossgenius.com/pricing",
+              "checkedOn": "2026-11-30",
+              "reviewBy": "2026-12-30"
+            },
+            {
+              "id": "cap:wordpress_control",
+              "status": "unknown",
+              "source": "https://glossgenius.com/free-trial",
+              "checkedOn": "2026-11-30",
+              "reviewBy": "2026-12-30"
+            }
+          ],
+          "tradeoffs": [
+            {
+              "type": "advantage",
+              "text": "Booking and a customizable booking website are included in the advertised business-tools plan.",
+              "source": "https://webflow.glossgenius.com/pricing",
+              "checkedOn": "2026-11-30",
+              "reviewBy": "2026-12-30"
+            },
+            {
+              "type": "consideration",
+              "text": "Confirm whether the booking website meets your branding needs and whether a separate clinical plan or domain is necessary.",
+              "source": "https://webflow.glossgenius.com/pricing",
+              "checkedOn": "2026-11-30",
+              "reviewBy": "2026-12-30"
+            }
+          ],
+          "priceReferences": [
+            {
+              "key": "platform",
+              "amount": 28,
+              "basis": "regular",
+              "currency": "USD",
+              "kind": "recurring",
+              "cadence": "monthly",
+              "scope": "Standard monthly billing; annual billing has a different rate.",
+              "source": "https://glossgenius.com/free-trial",
+              "checkedOn": "2026-11-30",
+              "reviewBy": "2026-12-30"
+            },
+            {
+              "key": "booking-additional",
+              "amount": 0,
+              "basis": "regular",
+              "currency": "USD",
+              "kind": "recurring",
+              "cadence": "monthly",
+              "scope": "No extra subscription assumed for the included advertised booking feature only; payment fees and any add-ons are not included in this amount.",
+              "source": "https://webflow.glossgenius.com/pricing",
+              "checkedOn": "2026-11-30",
+              "reviewBy": "2026-12-30"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "treatment-bed",
+      "title": "Choose a treatment bed",
+      "requiredCapabilities": [
+        "cap:adjustable_bed"
+      ],
+      "scopeNote": "Two business purchasing examples, not endorsements or determinations of clinical suitability, accessibility or safe use. The displayed product-only sale prices are not regular pricing or delivered quotes. Obtain a written delivered price and service/maintenance expectations. Enter an all-in delivered quote in the purchase component; do not add freight a second time.",
+      "goals": {
+        "balanced": {
+          "priority": "balanced",
+          "preferredCapabilities": []
+        },
+        "cost": {
+          "priority": "cost",
+          "preferredCapabilities": []
+        },
+        "workflow": {
+          "priority": "preferences",
+          "preferredCapabilities": [
+            "cap:powered_positioning"
+          ]
+        }
+      },
+      "costScopes": [
+        {
+          "key": "delivered-bed",
+          "label": "Total delivered bed cost",
+          "kind": "opening",
+          "cadence": "one_time"
+        },
+        {
+          "key": "maintenance",
+          "label": "Expected annual servicing cost",
+          "kind": "recurring",
+          "cadence": "annual"
+        }
+      ],
+      "options": [
+        {
+          "id": "skinact-elegance",
+          "title": "SkinAct Elegance manual treatment bed",
+          "origin": "research",
+          "url": "https://skinact.com/products/elegance-spa-massage-facial-bed-table",
+          "capabilities": [
+            {
+              "id": "cap:adjustable_bed",
+              "status": "included",
+              "source": "https://skinact.com/products/elegance-spa-massage-facial-bed-table",
+              "checkedOn": "2026-11-30",
+              "reviewBy": "2026-12-30"
+            },
+            {
+              "id": "cap:powered_positioning",
+              "status": "not_included",
+              "source": "https://skinact.com/products/elegance-spa-massage-facial-bed-table",
+              "checkedOn": "2026-11-30",
+              "reviewBy": "2026-12-30"
+            }
+          ],
+          "tradeoffs": [
+            {
+              "type": "advantage",
+              "text": "The listed backrest and height adjustments are manual.",
+              "source": "https://skinact.com/products/elegance-spa-massage-facial-bed-table",
+              "checkedOn": "2026-11-30",
+              "reviewBy": "2026-12-30"
+            },
+            {
+              "type": "consideration",
+              "text": "Consider whether manual positioning suits the intended room and workflow; confirm the delivered price.",
+              "source": "https://skinact.com/products/elegance-spa-massage-facial-bed-table",
+              "checkedOn": "2026-11-30",
+              "reviewBy": "2026-12-30"
+            }
+          ],
+          "priceReferences": [
+            {
+              "key": "delivered-bed",
+              "amount": 479,
+              "basis": "promotion",
+              "currency": "USD",
+              "kind": "opening",
+              "cadence": "one_time",
+              "scope": "Vendor labels the listed product-only amount as sale price. Excludes unconfirmed delivery, tax and setup. Never use as delivered baseline.",
+              "source": "https://skinact.com/products/elegance-spa-massage-facial-bed-table",
+              "checkedOn": "2026-11-30",
+              "reviewBy": "2026-12-30"
+            }
+          ]
+        },
+        {
+          "id": "skinact-cleo",
+          "title": "SkinAct Cleo electric treatment table",
+          "origin": "research",
+          "url": "https://skinact.com/products/cleo-electric-spa-treatment-table-facial-massage-bed",
+          "capabilities": [
+            {
+              "id": "cap:adjustable_bed",
+              "status": "included",
+              "source": "https://skinact.com/products/cleo-electric-spa-treatment-table-facial-massage-bed",
+              "checkedOn": "2026-11-30",
+              "reviewBy": "2026-12-30"
+            },
+            {
+              "id": "cap:powered_positioning",
+              "status": "included",
+              "source": "https://skinact.com/products/cleo-electric-spa-treatment-table-facial-massage-bed",
+              "checkedOn": "2026-11-30",
+              "reviewBy": "2026-12-30"
+            }
+          ],
+          "tradeoffs": [
+            {
+              "type": "advantage",
+              "text": "The vendor lists powered height, backrest and leg-rest adjustments.",
+              "source": "https://skinact.com/products/cleo-electric-spa-treatment-table-facial-massage-bed",
+              "checkedOn": "2026-11-30",
+              "reviewBy": "2026-12-30"
+            },
+            {
+              "type": "consideration",
+              "text": "Confirm electricity, delivery access, warranty and ongoing servicing before purchase.",
+              "source": "https://skinact.com/products/cleo-electric-spa-treatment-table-facial-massage-bed",
+              "checkedOn": "2026-11-30",
+              "reviewBy": "2026-12-30"
+            }
+          ],
+          "priceReferences": [
+            {
+              "key": "delivered-bed",
+              "amount": 1499,
+              "basis": "promotion",
+              "currency": "USD",
+              "kind": "opening",
+              "cadence": "one_time",
+              "scope": "Vendor labels the listed product-only amount as sale price. Excludes unconfirmed delivery, tax and setup. Never use as delivered baseline.",
+              "source": "https://skinact.com/products/cleo-electric-spa-treatment-table-facial-massage-bed",
+              "checkedOn": "2026-11-30",
+              "reviewBy": "2026-12-30"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
