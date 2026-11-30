@@ -1,0 +1,69 @@
+{
+  "status": "candidate_for_canonical_review",
+  "verifiedOn": "2026-11-30",
+  "scope": "US federal plus Massachusetts and Rhode Island examples; not a complete legal library, not applicability or permission to practice",
+  "records": [
+    {
+      "id": "IRS-EIN",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+      "publisher": "IRS",
+      "retrievedAt": "2026-11-30",
+      "observed": "If forming a corporation or LLC, establish the entity with the state first. Eligible online applications may be issued immediately if approved; no IRS EIN application fee. Eligibility and responsible-party conditions apply.",
+      "proposedEngineUse": "Conditional predecessor entity formation -> EIN; instant issuance only for eligible approved online applications; no universal duration for other paths."
+    },
+    {
+      "id": "IRS-ENTITY-NAME",
+      "url": "https://www.irs.gov/businesses/employer-identification-number",
+      "publisher": "IRS",
+      "retrievedAt": "2026-11-30",
+      "observed": "Form a new legal entity before applying for its EIN; the business name used follows formation documents.",
+      "proposedEngineUse": "Use confirmed legal entity name, not automatically the working brand; do not require LLC formation for all founders."
+    },
+    {
+      "id": "MA-DBA",
+      "url": "https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts",
+      "publisher": "Commonwealth of Massachusetts",
+      "retrievedAt": "2026-11-30",
+      "observed": "A business using a name other than its legal name files its business certificate in the municipality where it is located. Local processes differ; this certificate is not an operating license.",
+      "proposedEngineUse": "Determine local applicability and intended municipality. No statewide DBA duration; do not equate filing with authorization."
+    },
+    {
+      "id": "RI-NAME",
+      "url": "https://www.sos.ri.gov/divisions/business-services/name-availability-guidelines",
+      "publisher": "Rhode Island Department of State",
+      "retrievedAt": "2026-11-30",
+      "observed": "Corporate and trade-name searches have distinct scopes. The trade-name search is municipality-specific. Similar names may fail distinguishability. A preliminary search does not bind the final filing decision; the state cautions against investing based on that search alone.",
+      "proposedEngineUse": "Preserve searched name, type, scope, date, result and unresolved questions; never report preliminary search as approval."
+    },
+    {
+      "id": "RI-TRADE",
+      "url": "https://www.sos.ri.gov/divisions/business-services/ri-trade-names/register-trade-name",
+      "publisher": "Rhode Island Department of State",
+      "retrievedAt": "2026-11-30",
+      "observed": "The municipality can impose different zoning, permits, registration and other requirements. Contact local filing office before proceeding with the trade-name process.",
+      "proposedEngineUse": "Municipality discovery is an information dependency, local approvals depend on actual requirements."
+    },
+    {
+      "id": "USPTO-SEARCH",
+      "url": "https://www.uspto.gov/trademarks/search/comprehensive-clearance-search-similar-trademarks",
+      "publisher": "USPTO",
+      "retrievedAt": "2026-11-30",
+      "observed": "Comprehensive clearance involves federal, state, internet and other sources, not simply a matching business name or domain. Professional interpretation may be appropriate.",
+      "proposedEngineUse": "Record preliminary search observations and referral; no automated trademark clearance."
+    },
+    {
+      "id": "MA-AESTHETICS",
+      "url": "https://www.mass.gov/how-to/apply-for-an-aesthetics-cosmetology-or-manicuring-salon-license",
+      "publisher": "Massachusetts Board of Registration of Cosmetology and Barbering",
+      "retrievedAt": "2026-11-30",
+      "observed": "For the covered salon license application, the agency requests a floor plan, service price list, licensure documentation and applicable entity documents. New salons must be fully set up for final inspection and remain closed until licensed. Agency advises several weeks of application processing, then an inspector contacts the applicant to arrange inspection. Naming restrictions also apply to these salons.",
+      "proposedEngineUse": "Only apply where this specific license regime applies, not every medspa. Early service/name/location investigation; relevant documents and premises readiness; submission, processing, inspection scheduling, inspection, approval remain separate. Qualitative processing duration 'several weeks' is not an exact number or complete schedule."
+    }
+  ],
+  "holds": [
+    "No numeric entity processing SLA adopted; no verified insurance, supplier approval, construction or inspection lead-time ranges in this slice.",
+    "Do not infer medical-practice entity structure, legal name clearance, licensing applicability or insurance binding from these records.",
+    "Treat actual submission and response dates as founder-reported unless verified; do not collect EIN, SSN, passwords, patient data or private filing documents by default.",
+    "Source links and review dates must be canonicalized and rechecked before customer use."
+  ]
+}
