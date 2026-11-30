@@ -54,6 +54,11 @@ The guided app is built on the branch `claude/project-reset` and is not on produ
 
 | Piece | State |
 | --- | --- |
+| Essentials first | Each area separates what she needs to open from what can wait until after. Steps that can wait never hold an area back. |
+| Her own dates | She can set her own date on any step. |
+| Her space | Steps ask what the rent includes (deposit, utilities, laundry) and whether the address allows her services (zoning, inspection). |
+| From the source | Where we have checked them, links go to her own state's official pages (Massachusetts, Rhode Island and Florida so far). Other states get the national directories. |
+| Inventory | A slim list of what she has: name, type, how many, where it is, and a photo. Plus and minus buttons, and a "running low" flag at her own number. Saved in her browser; photos stay on her device. It is not clinical inventory: no lot numbers, expiry dates or client records. |
 | Launch menu | The first decision. For each service she is considering she answers three checks (does her license cover it, is she ready, can she fund it), sees our suggestion, and places it: open with it, or add it later. Her steps, paperwork, picks and the PDF follow the services she opens with. The app never rules on scope; it says her board decides. |
 | Pictures | Every choice shows a logo or a picture: brand marks for Google, Microsoft, Aesthetic Record, GlossGenius and Square, and simple drawings for services and the other options. |
 | Today | Her baseline as nine candles, one next decision or step, the blanks to fill, and this week's steps. |
@@ -82,7 +87,7 @@ In this order:
 2. Set the `SETUP_REQUEST_EMAIL` secret on staging and decide what the setup service costs.
 3. A person checks the six insurer pages before publishing; the automated check read them on November 29, 2026.
 4. Accounts in production, then document upload and renewal reminders. See the plan.
-5. Deepen the content: supplier and equipment decisions, costs inside steps, waxing as a service, a domain registrar decision, and state research. Vendor research arrives as a list of candidates; nothing from it reaches a customer until its price and source are checked on the vendor's own page.
+5. Deepen the content: machine decisions, supply lists with links, waxing as a service, a domain registrar decision, and official links for more states. Vendor research arrives as a list of candidates; nothing from it reaches a customer until its price and source are checked on the vendor's own page.
 
 ## Business
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-11-29.guide.5",
+  "id": "2026-11-29.guide.6",
   "reviewBy": "2027-05-29",
   "areas": [
     {
@@ -23,6 +23,10 @@
         "step:biz-register",
         "step:ein",
         "step:bank"
+      ],
+      "later": [
+        "Hiring staff",
+        "Payroll software"
       ]
     },
     {
@@ -44,7 +48,13 @@
         "step:space-needs",
         "step:space-tour",
         "step:space-landlord",
+        "step:space-included",
+        "step:space-zoning",
         "step:space-review"
+      ],
+      "later": [
+        "A bigger space",
+        "Decor beyond the basics"
       ]
     },
     {
@@ -58,6 +68,11 @@
         "dec:email",
         "dec:booking",
         "step:web-page"
+      ],
+      "later": [
+        "A full website",
+        "Email marketing tools",
+        "Social media scheduling"
       ]
     },
     {
@@ -73,6 +88,10 @@
         "dec:logo",
         "step:brand-apply",
         "step:brand-signature"
+      ],
+      "later": [
+        "A custom-designed logo",
+        "Printed cards and signs"
       ]
     },
     {
@@ -95,6 +114,10 @@
         "step:sup-apply",
         "step:sup-terms",
         "step:sup-order"
+      ],
+      "later": [
+        "A second product line",
+        "Retail stock beyond a few favorites"
       ]
     },
     {
@@ -111,6 +134,10 @@
         "step:room-own",
         "step:room-device",
         "step:room-order"
+      ],
+      "later": [
+        "A second machine",
+        "Extra furniture"
       ]
     },
     {
@@ -948,7 +975,9 @@
             }
           }
         ]
-      }
+      },
+      "link": "https://lookup.icann.org/en",
+      "linkLabel": "Check if the web address is taken"
     },
     {
       "id": "step:biz-register",
@@ -957,7 +986,8 @@
       "how": "Your adviser or your state's website files this.",
       "offsetDays": 10,
       "link": "https://www.usa.gov/state-governments",
-      "linkLabel": "Find your state's site"
+      "linkLabel": "Find your state's site",
+      "stateLink": "business"
     },
     {
       "id": "step:ein",
@@ -987,7 +1017,7 @@
       "id": "step:space-needs",
       "title": "List what the room must have",
       "minutes": 10,
-      "how": "A sink, storage, parking, a door that closes.",
+      "how": "A sink, storage, parking, laundry, a door that closes.",
       "offsetDays": 2
     },
     {
@@ -1030,7 +1060,9 @@
           "q": "digital",
           "value": "domain"
         }
-      }
+      },
+      "link": "https://lookup.icann.org/en",
+      "linkLabel": "Check if it is taken"
     },
     {
       "id": "step:domain-buy",
@@ -1179,14 +1211,16 @@
       "title": "Add your look to your booking page",
       "minutes": 15,
       "how": "Logo, colors and one good photo.",
-      "offsetDays": 9
+      "offsetDays": 9,
+      "canWait": true
     },
     {
       "id": "step:brand-signature",
       "title": "Add your name to your email signature",
       "minutes": 5,
       "how": "Name, practice, phone, booking link.",
-      "offsetDays": 10
+      "offsetDays": 10,
+      "canWait": true
     },
     {
       "id": "step:sup-list",
@@ -1318,6 +1352,22 @@
       "minutes": 10,
       "how": "Ask about freight, stairs and assembly before you pay.",
       "offsetDays": 3
+    },
+    {
+      "id": "step:space-included",
+      "title": "Ask what the rent includes",
+      "minutes": 10,
+      "how": "Deposit, utilities, wifi, laundry and a washer. Get it in writing.",
+      "offsetDays": 11
+    },
+    {
+      "id": "step:space-zoning",
+      "title": "Confirm the address allows your services",
+      "minutes": 20,
+      "how": "Ask the landlord and your city about zoning and any inspection.",
+      "offsetDays": 14,
+      "link": "https://www.usa.gov/local-governments",
+      "linkLabel": "Find your city or county"
     }
   ],
   "compliance": [
@@ -1736,5 +1786,77 @@
       "needs": "It depends on the treatment. Many need their own device.",
       "icon": "body"
     }
-  ]
+  ],
+  "states": {
+    "Massachusetts": {
+      "checkedOn": "2026-11-29",
+      "links": [
+        {
+          "kind": "nursing_board",
+          "label": "Massachusetts Board of Registration in Nursing",
+          "url": "https://www.mass.gov/orgs/board-of-registration-in-nursing"
+        },
+        {
+          "kind": "medical_board",
+          "label": "Massachusetts Board of Registration in Medicine",
+          "url": "https://www.mass.gov/orgs/board-of-registration-in-medicine"
+        },
+        {
+          "kind": "cosmetology_board",
+          "label": "Massachusetts Board of Cosmetology and Barbering",
+          "url": "https://www.mass.gov/orgs/board-of-registration-of-cosmetology-and-barbering"
+        },
+        {
+          "kind": "business",
+          "label": "Start an LLC in Massachusetts",
+          "url": "https://www.mass.gov/info-details/starting-a-limited-liability-company-llc-in-massachusetts"
+        },
+        {
+          "kind": "medspa",
+          "label": "Massachusetts medical spa advisory",
+          "url": "https://www.mass.gov/advisory/medical-spa-services-advisory"
+        },
+        {
+          "kind": "salon",
+          "label": "Apply for a Massachusetts salon license",
+          "url": "https://www.mass.gov/how-to/apply-for-an-aesthetics-cosmetology-or-manicuring-salon-license"
+        }
+      ]
+    },
+    "Rhode Island": {
+      "checkedOn": "2026-11-29",
+      "links": [
+        {
+          "kind": "licensing",
+          "label": "Rhode Island Department of Health licensing",
+          "url": "https://health.ri.gov/licensing"
+        },
+        {
+          "kind": "business",
+          "label": "Rhode Island Business Services",
+          "url": "https://www.sos.ri.gov/divisions/business-services"
+        },
+        {
+          "kind": "salon",
+          "label": "Rhode Island rules for shops and estheticians",
+          "url": "https://rules.sos.ri.gov/Regulations/Part/216-40-05-4"
+        }
+      ]
+    },
+    "Florida": {
+      "checkedOn": "2026-11-29",
+      "links": [
+        {
+          "kind": "cosmetology_board",
+          "label": "Florida Board of Cosmetology",
+          "url": "https://www2.myfloridalicense.com/cosmetology/"
+        },
+        {
+          "kind": "business",
+          "label": "Florida Division of Corporations",
+          "url": "https://dos.fl.gov/sunbiz/"
+        }
+      ]
+    }
+  }
 }

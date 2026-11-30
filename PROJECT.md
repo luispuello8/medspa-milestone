@@ -11,6 +11,7 @@ A static site with no build step and no runtime dependencies. Plain HTML, CSS an
 | Landing page | `public/index.html`, `brand-cohesive.css` (shared tokens), `hero-story.*`, `landing-bridge.*`, `audience-reveal.js`, `tool-hooks.js`, `assessment-modal.*` |
 | Assessment and workspace | `public/assessment.html`, `launch-app.js` (state, screens, actions), `launch-onboarding.*`, `launch-personalization.js`, `launch-model.js`, `launch-vendors.js`, `launch-*.css` |
 | Plan engine | `public/launch-engine.js` (pure; see [docs/engine-contract.md](docs/engine-contract.md)), `launch-engine-adapter.js` (maps app state to the engine), `launch-engine-view.js` |
+| Inventory | `public/launch-inventory.js` (pure logic); photos live in the browser's IndexedDB via `launch-app.js` |
 | Guide layer | `public/launch-guide.js` (pure logic), `launch-guide-view.js` and `launch-guide.css` (screens), `knowledge/guide/guide.json` (content) compiled by `scripts/compile-guide.mjs` into `public/launch-guide-knowledge.js`. See [docs/guided-app-plan.md](docs/guided-app-plan.md) |
 | Knowledge | `knowledge/records/*.json` are the source. `scripts/compile-knowledge.mjs` compiles them into `public/launch-knowledge.js`. See [docs/knowledge-maintenance.md](docs/knowledge-maintenance.md) |
 | Opening guide PDF | `public/launch-guide-report.js` (page model) and `buildGuide` in `launch-pdf.js` |
@@ -20,7 +21,7 @@ A static site with no build step and no runtime dependencies. Plain HTML, CSS an
 
 ## Checks
 
-- `npm test` runs the whole suite (170 tests on November 29, 2026). It must pass before any merge.
+- `npm test` runs the whole suite (175 tests on November 29, 2026). It must pass before any merge.
 - `npm run knowledge:check` and `npm run guide:check` confirm the compiled bundles match their sources. After editing `knowledge/guide/guide.json`, run `npm run guide:compile`.
 - Knowledge records are released as immutable snapshots: change a record, raise its version, give the manifest a new id, then run `node scripts/compile-knowledge.mjs`. Knowledge files are pinned to LF line endings in `.gitattributes`.
 - `npm run dev` serves a local preview on port 4173. Its `/api/` answers say the backend is not configured; it never fakes saving or email.

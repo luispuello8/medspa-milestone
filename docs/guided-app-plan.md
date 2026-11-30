@@ -33,6 +33,8 @@ Added in the third pass: `services` in `guide.json` and the launch menu (`progre
 
 Added in the fourth pass: options may carry `price` and `priceCheckedOn` (the validator requires a source and a date with either), two decisions built from checked vendor pages (`dec:skincare`, `dec:bed`), and `knowledge/research/vendor-ledger.json`, a research ledger the app does not read.
 
+Added in the fifth pass, from the practitioner interview: steps may be `canWait` and areas list what can wait (`later`); `states` in `guide.json` holds official links per state, checked in a browser, with national directories as the fallback; a step may point at a state link (`stateLink`). The slim inventory is its own pure module, `public/launch-inventory.js`, stored at `work.inventory`; photos are shrunk in the browser and kept in IndexedDB on her device, and are not sent to the server.
+
 Still open from the proposal: uploads, email reminders, and merging the libraries into the engine snapshot.
 
 ## Where the engine stands

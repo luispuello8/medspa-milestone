@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 var M=window.MMModel,P=window.MMPdf,V=window.MMVendor,A=window.MMEngineAdapter,EV=window.MMEngineView,root=document.getElementById('app'),KEY='mm-launch-preview-v2',SAMPLE_KEY='mm-launch-sample-v1',MODE_KEY='mm-launch-mode-v1',volatile=false,notice='',view='today',tab='tasks',selected='',filter='',plan=null,G=window.MMGuide,GV=window.MMGuideView,GK=window.MMGuideKnowledge,guideOn=!!(G&&GV&&GK),gMonth='',gMoment='',setupNote='';
-var GUIDE_VIEWS=['today','gmenu','garea','gdecide','gmoment','plan','comply','practice'],GUIDE_REACH=['results','journey','work','purchases','digital'];
+var GUIDE_VIEWS=['today','gmenu','garea','gdecide','gmoment','plan','comply','practice','inventory'],GUIDE_REACH=['results','journey','work','purchases','digital','inventory'],INV=window.MMInventory;
 function empty(){return {v:1,assessmentVersion:2,phase:'assessment',step:0,answers:{owned:[],digital:[]},work:{tasks:{},vendors:{},costs:{},purchases:{},digital:{},docs:{},routines:{},team:[],custom:[],inbox:[],calendar:[],seq:0}};}
 var personalState=null,sampleState=null;
 function copy(value){return JSON.parse(JSON.stringify(value));}
@@ -48,7 +48,7 @@ if(!state.sample&&!state.editing&&state.phase==='assessment'&&state.step===0&&!h
  if(incomingPriority)state.answers.blocker=incomingPriority[1];
 }
 if(state.phase==='workspace'){
- view=['results','today','journey','work','purchases','digital','costs','documents','guide','task','guide-complete'].concat(guideOn?['plan','comply','practice','garea','gdecide','gmenu']:[]).includes(state.view)?state.view:state.guided?'guide':guideOn?'today':'results';
+ view=['results','today','journey','work','purchases','digital','costs','documents','guide','task','guide-complete'].concat(guideOn?['plan','comply','practice','garea','gdecide','gmenu','inventory']:[]).includes(state.view)?state.view:state.guided?'guide':guideOn?'today':'results';
  selected=typeof state.selected==='string'?state.selected:'';
  // A plan saved before the guide existed opens on the new home once.
  if(guideOn&&!state.guided&&!(state.work.guide&&state.work.guide.startedOn))view='today';
@@ -370,10 +370,18 @@ function guideBody(){
  if(view==='gmoment')return GV.moment(g,gMoment||selected);
  if(view==='plan')return GV.plan(g,{month:gMonth,routineDone:state.work.routines.weekly===week(),extra:state.work.calendar.map(function(c){return {date:c.due,title:c.title};}).concat(tasks().filter(function(t){return taskState(t).due&&!taskState(t).done;}).map(function(t){return {date:taskState(t).due,title:t.title};}))});
  if(view==='comply')return GV.comply(g,{who:M.label('role',state.answers.role)+' · '+M.label('services',state.answers.services)});
- if(view==='practice')return GV.practice(g,{});
+ if(view==='inventory'&&INV)return GV.inventory(INV.summary(state.work.inventory),INV.KINDS);
+ if(view==='practice'){var stock=INV?INV.summary(state.work.inventory):{count:0,low:[]};return GV.practice(g,{inventoryCount:stock.count,inventoryLow:stock.low.length});}
  return GV.home(g,{firstName:state.sample?'':state.firstName||''});
 }
 function saveFile(data,type,name){var url=URL.createObjectURL(new Blob([data],{type:type})),link=document.createElement('a');link.href=url;link.download=name;document.body.appendChild(link);link.click();link.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);}
+/* Inventory photos stay on this device, in the browser's own database, shrunk before saving. */
+var photoDb=null;
+function photoStore(){return new Promise(function(resolve,reject){if(photoDb)return resolve(photoDb);if(!window.indexedDB)return reject(Error('Photo storage is unavailable'));var open=window.indexedDB.open('mm-inventory',1);open.onupgradeneeded=function(){open.result.createObjectStore('photos');};open.onsuccess=function(){photoDb=open.result;resolve(photoDb);};open.onerror=function(){reject(open.error);};});}
+function photoRun(mode,work){return photoStore().then(function(db){return new Promise(function(resolve,reject){var tx=db.transaction('photos',mode),request=work(tx.objectStore('photos'));tx.oncomplete=function(){resolve(request&&request.result);};tx.onerror=function(){reject(tx.error);};});});}
+function photoShrink(file){return new Promise(function(resolve,reject){if(!file||!file.size||!/^image\//.test(file.type||''))return reject(Error('Not an image'));var url=URL.createObjectURL(file),img=new Image();img.onload=function(){var scale=Math.min(1,900/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url);resolve(canvas.toDataURL('image/jpeg',0.72));};img.onerror=function(){URL.revokeObjectURL(url);reject(Error('Unreadable image'));};img.src=url;});}
+function photoSave(itemId,file){return photoShrink(file).then(function(data){return photoRun('readwrite',function(store){return store.put(data,itemId);});}).then(function(){state.work.inventory=INV.update(state.work.inventory,itemId,{photo:true});save();if(view==='inventory')render(false);}).catch(function(){notice='That photo could not be saved. The item is still on your list.';if(view==='inventory')render(false);});}
+function photoShowAll(){if(!root.querySelectorAll)return;Array.from(root.querySelectorAll('img[data-photo]')).forEach(function(img){photoRun('readonly',function(store){return store.get(img.dataset.photo);}).then(function(data){if(typeof data==='string'&&data.indexOf('data:image/')===0){img.src=data;img.hidden=false;}}).catch(function(){});});}
 function refocus(a,v){var list=root.querySelectorAll?Array.from(root.querySelectorAll('[data-action]')):[];var el=list.find(function(x){return x.dataset.action===a&&x.dataset.value===v;});if(el&&el.focus)el.focus({preventScroll:true});}
 function downloadLogo(g){
  var palette=[];g.areas.forEach(function(x){x.decisions.forEach(function(d){if(d.chosen&&d.chosen.palette.length)palette=d.chosen.palette;});});
@@ -389,6 +397,8 @@ function guideAction(a,v){
   if(was&&now&&!was.done&&now.done){gMoment=areaId;selected=areaId;view='gmoment';notice='';save();render(true);return true;}
   return false;
  }
+ if(a==='g-inv-adjust'&&INV){var adj=v.split('|');w.inventory=INV.adjust(w.inventory,adj[0],Number(adj[1]));save();render(false);refocus(a,v);return;}
+ if(a==='g-inv-remove'&&INV){if(!window.confirm('Remove this from your inventory?'))return;w.inventory=INV.remove(w.inventory,v);photoRun('readwrite',function(store){return store.delete(v);}).catch(function(){});save();render(false);return;}
  if(a==='g-menu'){go('gmenu');return;}
  if(a==='g-menu-set'){var ms=v.split('|');w.guide=G.setMenu(w.guide,GK,ms[0],ms[1],ms[2]);save();render(false);refocus(a,v);return;}
  if(a==='g-area'){if(!before.areas.some(function(x){return x.id===v;}))return;selected=v;go('garea');return;}
@@ -416,10 +426,19 @@ function guideAction(a,v){
  if(a==='g-move-late'){before.events.filter(function(e){return e.kind==='step'&&!e.decision&&e.date<t;}).forEach(function(e){w.guide=G.moveStep(w.guide,GK,e.ref,G.addDays(t,7));});save();notice='Moved to this week.';render(false);return;}
  if(a==='g-logo'){downloadLogo(before);return;}
 }
-function guideSubmit(a,k,v){
+function guideSubmit(a,k,v,form){
  var w=state.work,t=today();
+ if((a==='g-inv-add'||a==='g-inv-edit')&&INV){
+  var picked=form&&form.querySelector?form.querySelector('input[type=file]'):null,file=picked&&picked.files&&picked.files[0]?picked.files[0]:null,itemId=k;
+  if(a==='g-inv-add'){itemId='inv'+Date.now().toString(36)+(++w.seq);w.inventory=INV.add(w.inventory,{name:v('name'),kind:v('kind'),qty:v('qty'),where:v('where'),low:v('low')},itemId,t);}
+  else w.inventory=INV.update(w.inventory,k,{name:v('name'),where:v('where'),low:v('low')});
+  save();notice=a==='g-inv-add'?'Added to your inventory.':'Saved.';render(false);
+  if(file)photoSave(itemId,file);
+  return true;
+ }
  if(a==='g-blank'){w.guide=G.setBlank(w.guide,GK,k,v('value'));save();render(false);return true;}
  if(a==='g-other'){var before=guide(),d=null;before.areas.some(function(x){d=x.decisions.find(function(i){return i.id===k;});return !!d;});if(!d)return true;w.guide=G.choose(w.guide,GK,k,'other',t,v('other'));save();selected=d.areaId;var now=guide().areas.find(function(x){return x.id===d.areaId;}),was=before.areas.find(function(x){return x.id===d.areaId;});if(now.done&&!was.done){gMoment=d.areaId;view='gmoment';save();render(true);}else go('garea');return true;}
+ if(a==='g-step-date'){w.guide=G.moveStep(w.guide,GK,k,v('due'));save();notice='Date saved.';render(false);return true;}
  if(a==='g-comply'){w.guide=G.setComply(w.guide,GK,k,v('status'),v('renews'),v('note'));save();notice='Saved.';render(false);return true;}
  return false;
 }
@@ -427,7 +446,7 @@ function workspace(){
  if(view==='guide')return guideView();
  if(view==='guide-complete'&&state.guided)return guidedCompletionView();
  if(view==='task'&&state.guided)return guidedTaskView();
- var gBody=guideOn?guideBody():'',navCurrent=guideOn?({gmenu:'today',garea:'today',gdecide:'today',gmoment:'today',purchases:'practice',digital:'practice',work:'practice',task:'practice',results:'practice',journey:'practice',scenario:'costs'}[view]||view):view,gBack=guideOn&&!gBody&&GUIDE_REACH.concat(['task']).indexOf(view)>=0?'<p>'+btn('← My practice','nav','practice','link')+'</p>':'';
+ var gBody=guideOn?guideBody():'',navCurrent=guideOn?({inventory:'practice',gmenu:'today',garea:'today',gdecide:'today',gmoment:'today',purchases:'practice',digital:'practice',work:'practice',task:'practice',results:'practice',journey:'practice',scenario:'costs'}[view]||view):view,gBack=guideOn&&!gBody&&GUIDE_REACH.concat(['task']).indexOf(view)>=0?'<p>'+btn('← My practice','nav','practice','link')+'</p>':'';
  var body=gBody?gBody:gBack+(view==='scenario'?scenarioView():view==='results'?result():view==='costs'?costsView():view==='journey'?journey():view==='work'?work():view==='purchases'?purchases():view==='digital'?digital():view==='documents'?docs():view==='task'?taskDetail():todayView());
  return '<div class="workspace"><nav class="rail" aria-label="Launch workspace"><p class="eyebrow">Your practice</p>'+NAV.map(function(n){return '<button type="button" data-action="nav" data-value="'+n[0]+'"'+(navCurrent===n[0]||!guideOn&&view==='task'&&n[0]==='work'?' aria-current="page"':'')+'>'+icon(n[2])+n[1]+'</button>';}).join('')+'<div class="rail-foot">'+btn('Download PDF','download','','link')+btn('Start over','reset','','link')+'</div></nav><div class="workspace-main">'+(state.sample?'<div class="notice" role="status">Illustrative starter practice. '+btn(hasPersonalProgress()?'Return to my answers':'Personalize my plan','return-personal','','link')+'</div>':'')+(notice?'<div class="notice" role="status">'+esc(notice)+'</div>':'')+body+'<div class="workspace-footer">'+(window.MMPlanAccess?.canRequest?.()?btn('Send to my email','guide-email','','link')+' · ':'')+btn('Download report','download','','link')+' · '+btn('Start over','reset','','link')+'</div></div></div>';
 }
@@ -484,6 +503,7 @@ function render(focus){
  if(openDisclosures.length&&root.querySelectorAll)Array.from(root.querySelectorAll('details[data-disclosure]')).forEach(function(d){if(openDisclosures.includes(d.dataset.disclosure))d.open=true;});
  if(document.body)document.body.dataset.mmPhase=state.phase==='workspace'&&state.guided?'guided':state.phase;
  if(window.MMPlanAccess?.sync)window.MMPlanAccess.sync();
+ if(guideOn&&INV&&view==='inventory'&&state.phase==='workspace')photoShowAll();
  if(focus){var h=root.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}window.scrollTo({top:0,left:0,behavior:'instant'});}
  handOffCompletedPlan();
 }
@@ -603,7 +623,7 @@ root.addEventListener('submit',function(ev){
  ev.preventDefault();
  if(!f.reportValidity())return;
  var a=f.dataset.form,k=f.dataset.id,w=state.work,v=function(n){return value(f,n);};
- if(guideOn&&a.indexOf('g-')===0){if(state.phase==='workspace')guideSubmit(a,k,v);return;}
+ if(guideOn&&a.indexOf('g-')===0){if(state.phase==='workspace')guideSubmit(a,k,v,f);return;}
  if(a==='engine-confirmation'&&A&&plan.canonical){
   var question=plan.canonical.dueDiligence.find(function(x){return x.key===k;});if(!question)return;
   var outcome=v('outcome'),askedWho=v('askedWho'),when=v('date');

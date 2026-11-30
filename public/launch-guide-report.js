@@ -117,7 +117,7 @@
 
     /* 6. Steps right now */
     var focus = nextArea || g.areas.find(function (x) { return x.started && !x.done; });
-    var steps = focus ? focus.steps.filter(function (s) { return !s.done; }) : [];
+    var steps = focus ? focus.steps.filter(function (s) { return !s.done && !s.canWait; }) : [];
     pages.push({
       id: 'steps', kicker: focus ? focus.name : 'Your steps', title: focus ? focus.headline : 'Your steps are done.',
       intro: focus && !steps.length && focus.decisions.some(function (d) { return d.status === 'open'; }) ? 'Your steps appear once you make the decision on page {{decisions}}.' : '',
