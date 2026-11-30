@@ -57,7 +57,8 @@ The guided app is built on the branch `claude/project-reset` and is not on produ
 | Launch menu | The first decision. For each service she is considering she answers three checks (does her license cover it, is she ready, can she fund it), sees our suggestion, and places it: open with it, or add it later. Her steps, paperwork, picks and the PDF follow the services she opens with. The app never rules on scope; it says her board decides. |
 | Pictures | Every choice shows a logo or a picture: brand marks for Google, Microsoft, Aesthetic Record, GlossGenius and Square, and simple drawings for services and the other options. |
 | Today | Her baseline as nine candles, one next decision or step, the blanks to fill, and this week's steps. |
-| Decisions | Seven: who helps set up the business, type of space, business email, booking tool, brand feel, logo, how to furnish the room. Each shows two or three options and "Other". A pick appears only when her answers justify it, with the reason. |
+| Checked vendor facts | Email and booking options show the advertised price with the date it was checked. Two more decisions come from the vendor research: which skincare line to start with (Circadia, Skin Script, Face Reality) and which treatment bed (manual or electric, with an example, its advertised price and its listed weight rating). Every figure shown was read on the vendor's own page on November 29, 2026. The full research ledger is in `knowledge/research/`. |
+| Decisions | Nine: who helps set up the business, type of space, business email, booking tool, brand feel, logo, how to furnish the room, skincare line, treatment bed. Each shows two or three options and "Other". A pick appears only when her answers justify it, with the reason. |
 | Steps and dates | 38 small steps with minutes, a due date and a link or shortcut. Dates work back from her opening date. Late steps can be moved a week. |
 | Unlocks | Branding opens after Digital. Opening opens after everything else. She can open a locked area early. Finishing an area shows a short moment and what it unlocked. |
 | Plan | A month calendar (a list on phones) with her steps, dates to keep, a Monday check-in and her opening date. |
@@ -91,7 +92,7 @@ In this order:
 
 ## Decisions still open
 
-- What exactly is free and what the $200 unlocks.
+- What exactly is free and what the $200 unlocks. The research handoff of November 29 calls $99 a year "the proposed accessible launch offer"; this brief still records $200 one-time. The founder needs to say which stands.
 - Price and scope of the IT setup service.
 - Turning on accounts and email in production (needs a server and database there).
 - Where uploaded documents are stored, and the privacy terms that go with it.

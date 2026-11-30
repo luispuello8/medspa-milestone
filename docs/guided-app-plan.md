@@ -31,6 +31,8 @@ Added in the second pass: `insurers` in `guide.json` (each entry needs a dated s
 
 Added in the third pass: `services` in `guide.json` and the launch menu (`progress.menu`, `MMGuide.setMenu`, `guide.menu`). Conditions downstream see only the services she opens with, so moving a service to "later" removes its steps, paperwork and picks. Options and services carry a `logo` or an `icon`; the validator requires one.
 
+Added in the fourth pass: options may carry `price` and `priceCheckedOn` (the validator requires a source and a date with either), two decisions built from checked vendor pages (`dec:skincare`, `dec:bed`), and `knowledge/research/vendor-ledger.json`, a research ledger the app does not read.
+
 Still open from the proposal: uploads, email reminders, and merging the libraries into the engine snapshot.
 
 ## Where the engine stands

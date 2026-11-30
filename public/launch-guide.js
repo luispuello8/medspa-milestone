@@ -25,7 +25,7 @@
   function daysBetween(a, b) { return Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 86400000); }
   function weekday(date) { return new Date(date + 'T12:00:00Z').getUTCDay(); }
 
-  var ICONS = ['face', 'needle', 'syringe', 'bolt', 'body', 'scale', 'calculator', 'door', 'building', 'type', 'pen', 'bed', 'boxes'];
+  var ICONS = ['face', 'needle', 'syringe', 'bolt', 'body', 'scale', 'calculator', 'door', 'building', 'type', 'pen', 'bed', 'boxes', 'bottle'];
   var BRAND_LOGOS = ['google', 'microsoft', 'ar', 'gg', 'square'];
 
   /* The three checks on each service, and where she places it. */
@@ -137,6 +137,8 @@
         if (o.logo !== undefined && BRAND_LOGOS.indexOf(o.logo) < 0) errors.push(where + ': unknown logo');
         if (!o.icon && !o.logo && !arr(o.palette).length) errors.push(where + ': every option needs a logo, a picture or a palette');
         if (o.pickWhen && !o.pickWhy) errors.push(where + ': a pick needs its reason');
+        if (o.price !== undefined) text(o.price, where + ' price', 90);
+        if ((o.price !== undefined || o.priceCheckedOn !== undefined) && (!isDate(o.priceCheckedOn) || !Array.isArray(o.sources) || !o.sources.length)) errors.push(where + ': an advertised price needs the date it was checked and a source');
         if (o.link && (!Array.isArray(o.sources) || !o.sources.length)) errors.push(where + ': a vendor link needs a source');
         arr(o.sources).forEach(function (s) { url(s && s.url, where + ' source'); if (!s || !isDate(s.retrievedAt)) errors.push(where + ': source date required'); });
         arr(o.steps).forEach(function (s) { if (!steps[s]) errors.push(where + ': missing ' + s); });
@@ -238,7 +240,7 @@
           due: cap(addDays(base, d.dueDays || 5)),
           pickId: pick ? pick.id : '', pickWhy: pick ? pick.pickWhy : '',
           blanks: arr(d.blanks).slice(),
-          options: options.map(function (o) { return { id: o.id, label: o.label, bestIf: o.bestIf, points: arr(o.points).slice(), logo: o.logo || '', icon: o.icon || '', palette: arr(o.palette).slice(), link: o.link || '', linkLabel: o.linkLabel || '', weCanSetUp: !!o.weCanSetUp, pick: !!pick && pick.id === o.id }; }),
+          options: options.map(function (o) { return { id: o.id, label: o.label, bestIf: o.bestIf, points: arr(o.points).slice(), price: o.price || '', priceCheckedOn: o.priceCheckedOn || '', logo: o.logo || '', icon: o.icon || '', palette: arr(o.palette).slice(), link: o.link || '', linkLabel: o.linkLabel || '', weCanSetUp: !!o.weCanSetUp, pick: !!pick && pick.id === o.id }; }),
           chosen: chosen ? { option: chosen.option, label: chosenOption ? chosenOption.label : (chosen.other || d.otherLabel), date: chosen.date || '', palette: chosenOption ? arr(chosenOption.palette).slice() : [], link: chosenOption ? chosenOption.link || '' : '', linkLabel: chosenOption ? chosenOption.linkLabel || '' : '' } : null,
           setupRequested: !!progress.setup[d.id]
         };

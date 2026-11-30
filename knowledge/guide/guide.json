@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-11-29.guide.4",
+  "id": "2026-11-29.guide.5",
   "reviewBy": "2027-05-29",
   "areas": [
     {
@@ -90,6 +90,7 @@
       },
       "litNote": "You have supplier accounts",
       "items": [
+        "dec:skincare",
         "step:sup-list",
         "step:sup-apply",
         "step:sup-terms",
@@ -105,6 +106,7 @@
       "blocker": "room",
       "items": [
         "dec:room-buy",
+        "dec:bed",
         "step:room-measure",
         "step:room-own",
         "step:room-device",
@@ -373,8 +375,16 @@
               "title": "Business email",
               "publisher": "Google",
               "retrievedAt": "2026-11-29"
+            },
+            {
+              "url": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans",
+              "title": "Compare Flexible and Annual/Fixed-Term payment plans",
+              "publisher": "Google",
+              "retrievedAt": "2026-11-29"
             }
-          ]
+          ],
+          "price": "Business Starter: $7 per user a month on a yearly plan.",
+          "priceCheckedOn": "2026-11-29"
         },
         {
           "id": "microsoft",
@@ -419,7 +429,9 @@
               "publisher": "Microsoft",
               "retrievedAt": "2026-11-29"
             }
-          ]
+          ],
+          "price": "Business Basic: $7 per user a month, paid yearly.",
+          "priceCheckedOn": "2026-11-29"
         }
       ],
       "otherLabel": "I use something else",
@@ -501,8 +513,16 @@
               "title": "Aesthetic Record",
               "publisher": "Aesthetic Record",
               "retrievedAt": "2026-11-29"
+            },
+            {
+              "url": "https://www.aestheticrecord.com/pricing/",
+              "title": "Pricing",
+              "publisher": "Aesthetic Record",
+              "retrievedAt": "2026-11-29"
             }
-          ]
+          ],
+          "price": "Essentials: $15 per user a month, plus a $399 setup fee.",
+          "priceCheckedOn": "2026-11-29"
         },
         {
           "id": "gg",
@@ -545,8 +565,16 @@
               "title": "GlossGenius",
               "publisher": "GlossGenius",
               "retrievedAt": "2026-11-29"
+            },
+            {
+              "url": "https://glossgenius.com/pricing",
+              "title": "Pricing",
+              "publisher": "GlossGenius",
+              "retrievedAt": "2026-11-29"
             }
-          ]
+          ],
+          "price": "Beauty plans from $24 a month, medspa plans from $148, billed yearly.",
+          "priceCheckedOn": "2026-11-29"
         },
         {
           "id": "square",
@@ -591,8 +619,16 @@
               "title": "Square Appointments",
               "publisher": "Square",
               "retrievedAt": "2026-11-29"
+            },
+            {
+              "url": "https://squareup.com/us/en/appointments/pricing",
+              "title": "Square Appointments pricing",
+              "publisher": "Square",
+              "retrievedAt": "2026-11-29"
             }
-          ]
+          ],
+          "price": "A free plan, or Plus at $49 a month per location.",
+          "priceCheckedOn": "2026-11-29"
         }
       ],
       "otherLabel": "I use something else",
@@ -728,6 +764,159 @@
       ],
       "otherLabel": "The room is already furnished",
       "otherSteps": []
+    },
+    {
+      "id": "dec:skincare",
+      "title": "Which skincare line will you start with?",
+      "why": "One general line is enough to open. Add a specialty line when clients ask for it.",
+      "appliesWhen": {
+        "service": [
+          "skin"
+        ]
+      },
+      "settledWhen": {
+        "answer": {
+          "q": "suppliers",
+          "is": "accounts"
+        }
+      },
+      "dueDays": 7,
+      "options": [
+        {
+          "id": "circadia",
+          "label": "Circadia",
+          "icon": "bottle",
+          "bestIf": "Start small and build up",
+          "points": [
+            "No required opening order or minimum, Circadia says"
+          ],
+          "link": "https://circadia.com/pages/love-letter",
+          "linkLabel": "See Circadia for professionals",
+          "steps": [],
+          "sources": [
+            {
+              "url": "https://circadia.com/pages/love-letter",
+              "title": "For professionals",
+              "publisher": "Circadia",
+              "retrievedAt": "2026-11-29"
+            }
+          ]
+        },
+        {
+          "id": "skinscript",
+          "label": "Skin Script",
+          "icon": "bottle",
+          "bestIf": "A general professional facial line",
+          "points": [
+            "Ask about any opening or minimum order"
+          ],
+          "link": "https://skinscript.com/faqs/",
+          "linkLabel": "See the Skin Script FAQ",
+          "steps": [],
+          "sources": [
+            {
+              "url": "https://skinscript.com/faqs/",
+              "title": "FAQs",
+              "publisher": "Skin Script",
+              "retrievedAt": "2026-11-29"
+            }
+          ]
+        },
+        {
+          "id": "facereality",
+          "label": "Face Reality",
+          "icon": "bottle",
+          "bestIf": "Only if acne is your focus",
+          "points": [
+            "An $800 certification comes first",
+            "$800 off a first order of $1,200 or more within 30 days"
+          ],
+          "priceCheckedOn": "2026-11-29",
+          "link": "https://facerealityskincare.com/pages/800-offer-faq",
+          "linkLabel": "See the Face Reality offer",
+          "steps": [
+            "step:fr-cert"
+          ],
+          "sources": [
+            {
+              "url": "https://facerealityskincare.com/pages/800-offer-faq",
+              "title": "$800 Offer FAQ",
+              "publisher": "Face Reality",
+              "retrievedAt": "2026-11-29"
+            }
+          ]
+        }
+      ],
+      "otherLabel": "I already have a line",
+      "otherSteps": []
+    },
+    {
+      "id": "dec:bed",
+      "title": "Which treatment bed will you buy?",
+      "why": "Look at the weight rating and the delivered price, not the brand.",
+      "appliesWhen": {
+        "not": {
+          "has": {
+            "q": "owned",
+            "value": "chair"
+          }
+        }
+      },
+      "dueDays": 7,
+      "options": [
+        {
+          "id": "manual",
+          "label": "A manual bed",
+          "icon": "bed",
+          "bestIf": "The lowest cost to start",
+          "points": [
+            "Example: SkinAct Elegance, advertised at $479",
+            "Listed as supporting up to 400 lb"
+          ],
+          "priceCheckedOn": "2026-11-29",
+          "link": "https://www.spaandequipment.com/products/elegance-spa-massage-facial-bed-and-table",
+          "linkLabel": "See this example",
+          "steps": [
+            "step:bed-check"
+          ],
+          "sources": [
+            {
+              "url": "https://www.spaandequipment.com/products/elegance-spa-massage-facial-bed-and-table",
+              "title": "Elegance Spa Massage Facial Bed and Table",
+              "publisher": "Spa & Equipment",
+              "retrievedAt": "2026-11-29"
+            }
+          ]
+        },
+        {
+          "id": "electric",
+          "label": "An electric bed",
+          "icon": "bed",
+          "bestIf": "Adjusts at the touch of a button",
+          "points": [
+            "Example: SkinAct Cosmo, advertised at $899",
+            "Listed as supporting up to 450 lb"
+          ],
+          "priceCheckedOn": "2026-11-29",
+          "link": "https://www.spaandequipment.com/cosmo-electric-treatment-table.html",
+          "linkLabel": "See this example",
+          "steps": [
+            "step:bed-check"
+          ],
+          "sources": [
+            {
+              "url": "https://www.spaandequipment.com/cosmo-electric-treatment-table.html",
+              "title": "Cosmo Electric Treatment Table",
+              "publisher": "Spa & Equipment",
+              "retrievedAt": "2026-11-29"
+            }
+          ]
+        }
+      ],
+      "otherLabel": "I found another bed",
+      "otherSteps": [
+        "step:bed-check"
+      ]
     }
   ],
   "steps": [
@@ -1113,6 +1302,22 @@
       "minutes": 20,
       "how": "One post, one email, your booking link.",
       "offsetDays": 10
+    },
+    {
+      "id": "step:fr-cert",
+      "title": "Sign up for the Face Reality certification",
+      "minutes": 15,
+      "how": "Order within 30 days of passing to use the $800 discount.",
+      "offsetDays": 2,
+      "link": "https://facerealityskincare.com/pages/certification-training",
+      "linkLabel": "See the certification"
+    },
+    {
+      "id": "step:bed-check",
+      "title": "Get the delivered price in writing",
+      "minutes": 10,
+      "how": "Ask about freight, stairs and assembly before you pay.",
+      "offsetDays": 3
     }
   ],
   "compliance": [
