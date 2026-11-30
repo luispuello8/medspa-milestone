@@ -115,15 +115,16 @@ function mount(page,layer,host){
   if(label)label.textContent=s==='playing'||s==='loading'?'Stop sound':s==='unavailable'?'Sound unavailable':'Play soft sound';
  }):null;
  const sound=()=>{if(cue?.isActive())cue.stop();else cue?.play()};
- const skipMotion=()=>{scene.dataset.motion='still';skip?.setAttribute('hidden','');scene.querySelector('h1')?.focus({preventScroll:true})};
+ const settleMotion=()=>{scene.dataset.motion='still';skip?.setAttribute('hidden','')};
+ const skipMotion=()=>{settleMotion();scene.querySelector('h1')?.focus({preventScroll:true})};
  const visibility=()=>{if(root.document?.hidden)cue?.stop()};
  const pagehide=()=>cue?.stop();
  const motion=root.matchMedia?.('(prefers-reduced-motion: reduce)');
- const onMotion=e=>{if(e.matches)skipMotion()};
+ const onMotion=e=>{if(e.matches){if(root.document?.activeElement===skip)skipMotion();else settleMotion()}};
  button?.addEventListener('click',sound);skip?.addEventListener('click',skipMotion);
  root.document?.addEventListener('visibilitychange',visibility);root.addEventListener?.('pagehide',pagehide);
  motion?.addEventListener?.('change',onMotion);
- if(host.reduceMotion||motion?.matches){scene.dataset.motion='still';skip?.setAttribute('hidden','')}
+ if(host.reduceMotion||motion?.matches)settleMotion();
  let observer;
  const dispose=()=>{
   if(disposed)return;disposed=true;cue?.stop();observer?.disconnect();
