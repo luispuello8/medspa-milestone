@@ -553,19 +553,195 @@
       "disposition": "confirmed_starting_regular",
       "note": "Collection-listed starting regular price; no fixed budget assumption.",
       "verification": "public_source_text_review_not_playwright"
-    }
-  ],
-  "pendingSources": [
+    },
+    {
+      "id": "exp2:fda-ulthera-2026",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?id=K260618",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Ulthera® System",
+        "K260618"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Different filing; cannot assume PRIME Model 2.1 identity.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:fda-skinvive",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?ID=P110033S099",
+      "readOn": "2026-11-30",
+      "shows": [
+        "SKINVIVE by JUVEDERM®",
+        "P110033",
+        "S099"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Supplement identity; no treatment or purchasing guidance.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:rha",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?ID=P170002S041",
+      "readOn": "2026-11-30",
+      "shows": [
+        "RHA 2, RHA 3, RHA 4",
+        "Teoxane S.A."
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Family index only; no generic clinical equivalence.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp3:thermage",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K170758&board=8",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Thermage FLX System and Accessories",
+        "K170758"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Exact filing, not current availability or intended-use review.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp3:picoway",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?id=K220853",
+      "readOn": "2026-11-30",
+      "shows": [
+        "PicoWay Laser System",
+        "K220853"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Exact filing only.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp3:alma-hybrid",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K251230",
+      "readOn": "2026-11-30",
+      "shows": [
+        "The Alma Hybrid Laser System",
+        "K251230"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Exact filing only.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp3:trusculpt",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K223110",
+      "readOn": "2026-11-30",
+      "shows": [
+        "truSculpt iD",
+        "K223110"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Exact filing only.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp3:venus-legacy",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K191528",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Venus Legacy Pro Device",
+        "K191528"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Exact filing only.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp3:regen-bct",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?id=BK120066",
+      "readOn": "2026-11-30",
+      "shows": [
+        "RegenKit-ATS-3",
+        "RegenKit-BCT-1 Plus",
+        "RegenKit-BCT-2 Plus",
+        "Platelet And Plasma Separator For Bone Graft Handling"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_exclusion",
+      "note": "Does not establish aesthetic indication.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp3:regen-bmc",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=BK251274",
+      "readOn": "2026-11-30",
+      "shows": [
+        "RegenBMC®",
+        "Platelet And Plasma Separator For Bone Graft Handling"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_exclusion",
+      "note": "Does not establish aesthetic indication.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:fda-belotero",
+      "url": "https://www.fda.gov/medical-devices/recently-approved-devices/belotero-balancer-p090016s050",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Belotero Balance® (+)",
+        "P090016/S050"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Identity only.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:sculptra",
+      "url": "https://www.fda.gov/medical-devices/recently-approved-devices/sculptra-p030050s039",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Product Name:",
+        "Sculptra",
+        "Q-Med AB"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Identity only.",
+      "verification": "public_source_text_review_not_playwright"
+    },
     {
       "id": "exp1:fda-filler",
       "url": "https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/fda-approved-dermal-fillers",
-      "status": "not_rechecked_in_this_pass"
+      "readOn": "2026-11-30",
+      "shows": [
+        "FDA-Approved Dermal Fillers",
+        "specified areas of facial tissue and the hands"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_context",
+      "note": "Regulatory context only; the older quoted market-status sentence was not rechecked in this retrieval.",
+      "verification": "public_source_text_review_not_playwright"
     },
     {
       "id": "exp1:fda-body",
       "url": "https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/non-invasive-body-contouring-technologies",
-      "status": "not_rechecked_in_this_pass"
-    },
+      "readOn": "2026-11-30",
+      "shows": [
+        "Non-Invasive Body Contouring Technologies",
+        "Body contouring, also known as body sculpting"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_context",
+      "note": "Category overview only; no model or scope recommendation. Original quote not rechecked in this retrieval.",
+      "verification": "public_source_text_review_not_playwright"
+    }
+  ],
+  "pendingSources": [
     {
       "id": "exp1:ma-advisory",
       "url": "https://www.mass.gov/advisory/medical-spa-services-advisory",
@@ -609,16 +785,6 @@
     {
       "id": "exp1:galderma-us",
       "url": "https://www.galderma.com/us/at-a-glance",
-      "status": "not_rechecked_in_this_pass"
-    },
-    {
-      "id": "exp1:sculptra",
-      "url": "https://www.fda.gov/medical-devices/recently-approved-devices/sculptra-p030050s039",
-      "status": "not_rechecked_in_this_pass"
-    },
-    {
-      "id": "exp1:rha",
-      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?ID=P170002S041",
       "status": "not_rechecked_in_this_pass"
     },
     {
@@ -702,11 +868,6 @@
       "status": "not_rechecked_in_this_pass"
     },
     {
-      "id": "exp2:fda-ulthera-2026",
-      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?id=K260618",
-      "status": "not_rechecked_in_this_pass"
-    },
-    {
       "id": "exp2:candela-gentle",
       "url": "https://candelamedical.com/products/gentle-pro-series/",
       "status": "not_rechecked_in_this_pass"
@@ -759,16 +920,6 @@
     {
       "id": "exp2:sciton-moxi",
       "url": "https://sciton.com/moxi/",
-      "status": "not_rechecked_in_this_pass"
-    },
-    {
-      "id": "exp2:fda-skinvive",
-      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?ID=P110033S099",
-      "status": "not_rechecked_in_this_pass"
-    },
-    {
-      "id": "exp2:fda-belotero",
-      "url": "https://www.fda.gov/medical-devices/recently-approved-devices/belotero-balancer-p090016s050",
       "status": "not_rechecked_in_this_pass"
     },
     {
@@ -832,41 +983,6 @@
       "status": "not_rechecked_in_this_pass"
     },
     {
-      "id": "exp3:thermage",
-      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K170758&board=8",
-      "status": "not_rechecked_in_this_pass"
-    },
-    {
-      "id": "exp3:picoway",
-      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?id=K220853",
-      "status": "not_rechecked_in_this_pass"
-    },
-    {
-      "id": "exp3:alma-hybrid",
-      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K251230",
-      "status": "not_rechecked_in_this_pass"
-    },
-    {
-      "id": "exp3:trusculpt",
-      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K223110",
-      "status": "not_rechecked_in_this_pass"
-    },
-    {
-      "id": "exp3:venus-legacy",
-      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K191528",
-      "status": "not_rechecked_in_this_pass"
-    },
-    {
-      "id": "exp3:regen-bct",
-      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?id=BK120066",
-      "status": "not_rechecked_in_this_pass"
-    },
-    {
-      "id": "exp3:regen-bmc",
-      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=BK251274",
-      "status": "not_rechecked_in_this_pass"
-    },
-    {
       "id": "exp4:candela-vbeam",
       "url": "https://candelamedical.com/products/vbeam-pulsed-dye-laser/",
       "status": "not_rechecked_in_this_pass"
@@ -898,10 +1014,10 @@
     }
   ],
   "counts": {
-    "reviewed": 40,
-    "read": 37,
+    "reviewed": 54,
+    "read": 51,
     "failed": 3,
-    "priorSourcesRechecked": 34,
-    "pending": 64
+    "priorSourcesRechecked": 48,
+    "pending": 50
   }
 }
