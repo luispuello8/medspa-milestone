@@ -1381,7 +1381,7 @@
       var M = window.MMModel, A = window.MMEngineAdapter, P = window.MMPdf, R = window.MMGuideReport, plan = real ? readPlan() : null;
       var work = plan ? copy(plan.work) : { tasks: {}, vendors: {}, costs: {}, purchases: {}, digital: {}, docs: {}, routines: {}, team: [], custom: [], inbox: [], calendar: [], seq: 0 }, canonical = null;
       try { if (A) A.prepareWork(state.answers, work); canonical = M.build(state.answers, work).canonical || null; } catch (err) { canonical = null; }
-      var data = P.buildGuide(R.model({ answers: state.answers, guide: guide(), canonical: canonical, firstName: real ? state.firstName || '' : '', sample: !real, returnUrl: 'https://medspamilestone.com/assessment' }));
+      var data = P.buildGuide(R.model({ answers: state.answers, guide: guide(), canonical: canonical, firstName: real ? state.firstName || '' : '', sample: !real, returnUrl: 'https://app.medspamilestone.com/assessment' }));
       saveFile(data, 'application/pdf', real ? 'medspa-milestone-opening-guide.pdf' : 'medspa-milestone-example-guide.pdf'); toast('Your opening guide is in your downloads.');
     }).catch(function () { toast('We could not build the PDF just now. Please try again.'); }).then(function () { pdfBusy = false; if (btn) btn.innerHTML = label; });
   }

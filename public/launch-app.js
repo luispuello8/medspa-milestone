@@ -546,7 +546,7 @@ function clearActiveState(){
 }
 function download(detail){if(!plan)return;var data;
  if(!detail&&guideOn&&P.buildGuide&&window.MMGuideReport){
-  data=P.buildGuide(window.MMGuideReport.model({answers:state.answers,guide:guide(),canonical:plan.canonical,firstName:state.sample?'':state.firstName||'',sample:!!state.sample,returnUrl:'https://medspamilestone.com/assessment'}));
+  data=P.buildGuide(window.MMGuideReport.model({answers:state.answers,guide:guide(),canonical:plan.canonical,firstName:state.sample?'':state.firstName||'',sample:!!state.sample,returnUrl:'https://app.medspamilestone.com/assessment'}));
   saveFile(data,'application/pdf',state.sample?'medspa-milestone-example-guide.pdf':'medspa-milestone-opening-guide.pdf');return;
  }
  if(plan.canonical&&P.buildPlan){data=P.buildPlan(plan.canonical,{firstName:state.sample?'':state.firstName||'',sample:!!state.sample,returnUrl:'https://medspamilestone.com/assessment.html'});}else{var sections=M.report(state.answers,plan,state.work);if(state.sample)sections.unshift({title:'Illustrative starter practice',lines:['This report uses example assumptions, not your assessment answers. Personalize the plan before relying on recommendations or making commitments.']});if(V)sections.push(V.report(state.answers));data=P.build(sections);}var url=URL.createObjectURL(new Blob([data],{type:'application/pdf'})),a=document.createElement('a');a.href=url;a.download=state.sample?'medspa-milestone-example-plan.pdf':'medspa-milestone-launch-plan.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);}

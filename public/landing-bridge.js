@@ -31,7 +31,8 @@
   buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.priority===active)));
   cards.forEach(card=>card.classList.toggle('is-relevant',!!entry&&entry.steps.includes(card.dataset.milestone)));
   response.textContent=entry?entry.message:initialText;
-  links.forEach(link=>link.setAttribute('href',active?'/assessment?priority='+encodeURIComponent(active):'/assessment'));
+  const product=(window.MMAppOrigin||'')+'/assessment';
+  links.forEach(link=>link.setAttribute('href',active?product+'?priority='+encodeURIComponent(active):product));
   snapshot(active);
  }
  buttons.forEach(button=>button.addEventListener('click',()=>{const p=button.dataset.priority;if(Object.prototype.hasOwnProperty.call(mappings,p))select(p);}));

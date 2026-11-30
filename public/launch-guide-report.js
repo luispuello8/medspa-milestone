@@ -33,7 +33,7 @@
     var services = launchIds.filter(function (s) { return SERVICES[s]; }).map(function (s) { return SERVICES[s]; });
     var laterNames = g.menu ? g.menu.later.map(function (m) { return m.name; }) : [];
     var role = ROLES[a.role] || '';
-    var returnUrl = input.returnUrl || 'https://medspamilestone.com/assessment';
+    var returnUrl = input.returnUrl || 'https://app.medspamilestone.com/assessment';
     var owner = (name || 'Your practice') + (state ? ' / ' + state : '');
     var done = g.areas.filter(function (x) { return x.done; });
     var open = g.areas.filter(function (x) { return !x.done; });

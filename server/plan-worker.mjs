@@ -178,8 +178,11 @@ async function issue(env,id,email,targetView="results"){
   if(!response.ok)throw Error("Email unavailable");
  }catch(error){await query(env,"DELETE FROM plan_links WHERE token_hash=?",digest).run();throw error;}
 }
+export const PRODUCT_PATHS=["/assessment","/assessment.html","/companion","/companion.html","/try","/try.html"];
 export default {async fetch(req,env,ctx){
  const url=new URL(req.url),path=url.pathname;
+ // The marketing site leads to the app and never serves the product itself. A link from an email keeps its #access part: browsers carry it across.
+ if(env.APP_ORIGIN&&env.APP_ORIGIN!==url.origin&&req.method==="GET"&&PRODUCT_PATHS.includes(path))return new Response(null,{status:302,headers:{Location:env.APP_ORIGIN+path+url.search,"Cache-Control":"no-store"}});
  if(env.APP_HOME&&(path==="/"||path==="/index.html")&&req.method==="GET")return new Response(null,{status:302,headers:{Location:env.APP_HOME,"Cache-Control":"no-store"}});
  if(!path.startsWith("/api/plan/")){const asset=await env.ASSETS.fetch(req);if(path==="/assessment.html"||path==="/assessment"){const headers=new Headers(asset.headers);headers.set("Referrer-Policy","no-referrer");headers.set("Cache-Control","no-store");headers.set("X-Content-Type-Options","nosniff");headers.set("X-Frame-Options","SAMEORIGIN");headers.set("Content-Security-Policy","frame-ancestors 'self'");return new Response(asset.body,{status:asset.status,headers});}return asset;}
  if(path==="/api/plan/status"&&req.method==="GET")return json({available:ready(env,url),siteKey:ready(env,url)?env.TURNSTILE_SITE_KEY:null});

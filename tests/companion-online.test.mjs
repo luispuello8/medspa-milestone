@@ -85,3 +85,31 @@ test('on the app address the home page opens the app, and the public website is 
   const inner = await worker.fetch(new Request('https://app.medspamilestone.com/companion'), { ASSETS: assets, APP_HOME: '/assessment' }, {});
   assert.equal(inner.status, 200, 'only the home address is redirected');
 });
+
+test('the marketing site leads to the app and never serves the product itself', async () => {
+  const { default: worker, PRODUCT_PATHS } = await import('../server/plan-worker.mjs');
+  const assets = { fetch: async () => new Response('<html>page</html>', { status: 200, headers: { 'Content-Type': 'text/html' } }) };
+  const site = { ASSETS: assets, APP_ORIGIN: 'https://app.medspamilestone.com' };
+  for (const path of PRODUCT_PATHS) {
+    const r = await worker.fetch(new Request('https://medspamilestone.com' + path + '?priority=room'), site, {});
+    assert.deepEqual([r.status, r.headers.get('Location')], [302, 'https://app.medspamilestone.com' + path + '?priority=room'], path);
+  }
+  assert.equal((await worker.fetch(new Request('https://www.medspamilestone.com/assessment'), site, {})).status, 302);
+  const home = await worker.fetch(new Request('https://medspamilestone.com/'), site, {});
+  assert.deepEqual([home.status, await home.text()], [200, '<html>page</html>'], 'the landing page itself is still served');
+  // On the app address, and on staging where nothing is set, the product is served where it is asked for.
+  const app = { ASSETS: assets, APP_HOME: '/assessment', APP_ORIGIN: 'https://app.medspamilestone.com' };
+  assert.equal((await worker.fetch(new Request('https://app.medspamilestone.com/companion'), app, {})).status, 200);
+  assert.equal((await worker.fetch(new Request('https://staging.example/assessment'), { ASSETS: assets }, {})).status, 200);
+  // The browser side agrees with the server side, from one rule each.
+  const website = JSON.parse(readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8').replace(/^\s*\/\/.*$/gm, ''));
+  const rule = readFileSync(new URL('../public/app-origin.js', import.meta.url), 'utf8');
+  assert.equal(website.vars.APP_ORIGIN, 'https://app.medspamilestone.com');
+  assert.ok(rule.includes("'" + website.vars.APP_ORIGIN + "'"));
+  PRODUCT_PATHS.forEach(p => assert.ok(website.assets.run_worker_first.includes(p), p + ' reaches the worker on the website'));
+  const at = host => { const w = { location: { hostname: host } }; new Function('window', 'globalThis', rule)(w, w); return w.MMAppOrigin; };
+  assert.deepEqual(['medspamilestone.com', 'www.medspamilestone.com', 'app.medspamilestone.com', 'medspa-milestone-plan-staging.example.workers.dev', 'localhost'].map(at),
+    ['https://app.medspamilestone.com', 'https://app.medspamilestone.com', '', '', '']);
+  // The guide she downloads points back to the app.
+  for (const f of ['../public/launch-guide-report.js', '../public/companion.js', '../public/launch-app.js']) assert.equal(/'https:\/\/medspamilestone\.com\/assessment'/.test(readFileSync(new URL(f, import.meta.url), 'utf8')), false, f);
+});
