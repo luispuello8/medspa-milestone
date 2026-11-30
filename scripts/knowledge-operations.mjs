@@ -79,10 +79,11 @@ export function discoveryDelta(target,current,previous){
   return {id:target.id,status:'compared',added:current.links.filter(x=>!before.has(key(x))),missing:previous.links.filter(x=>!after.has(key(x))),renamed:current.links.filter(x=>before.has(key(x))&&before.get(key(x)).label!==x.label).map(x=>({url:x.url,before:before.get(x.url).label,after:x.label})),note:'Candidates only; missing link is not proof of discontinuation.'};
 }
 export function mergeMonitorPages(index,config){
-  const rows=new Map(index.map(r=>[r.url,{...r,watches:[],discoveries:[]}]));
-  const add=(item,kind)=>{if(!/^https:\/\/[^/]+/.test(item.url||''))throw Error('Invalid monitor URL '+item.id);if(!rows.has(item.url))rows.set(item.url,{url:item.url,readOn:'',triedOn:'',wants:[],records:[],watches:[],discoveries:[]});rows.get(item.url)[kind].push(item)};
+  const rows=new Map(index.map(r=>[r.url,{...r,watches:[],discoveries:[],structured:[]}]));
+  const add=(item,kind)=>{if(!/^https:\/\/[^/]+/.test(item.url||''))throw Error('Invalid monitor URL '+item.id);if(!rows.has(item.url))rows.set(item.url,{url:item.url,readOn:'',triedOn:'',wants:[],records:[],watches:[],discoveries:[],structured:[]});rows.get(item.url)[kind].push(item)};
   for(const w of list(config.watches))add(w,'watches');
   for(const d of list(config.discovery))add(d,'discoveries');
+  for(const t of list(config.structured))add(t,'structured');
   return [...rows.values()];
 }
 export function monitoringReport(config,pages,previous={},run){
@@ -106,5 +107,53 @@ export function monitoringReport(config,pages,previous={},run){
     snapshots.push(current);deltas.push(delta);
     for(const [kind,entries] of [['new-link',delta.added],['missing-link',delta.missing],['renamed-link',delta.renamed||[]]])for(const entry of entries)events.push({eventId:run.runId+'|'+t.id+'|'+kind+'|'+entry.url,recordId:t.id,recordKind:'discovery',recordStatus:'monitor',field:kind,sourceUrl:t.url,status:'changed',attemptedAt:run.today,lastVerifiedAt:null,previousObservation:[],candidateObservation:entry,severity:'normal',note:'Discovery candidate, not a published fact or recommendation',reviewDisposition:'pending'});
   }
-  return {events,discoverySnapshots:snapshots,discoveryDeltas:deltas};
+  const structuredSnapshots=[],structuredDeltas=[];
+  for(const t of list(config.structured)){
+    const page=read(t.url),valid=page&&!page.error&&!page.movedTo&&page.status>=200&&page.status<400;
+    const p=valid?structuredProductSnapshot(page.jsonLd||[],t.url):{records:[],conflicts:[]};
+    const current={id:t.id,status:p.records.length&&!p.conflicts.length?'observed':'not_checked',observedOn:run.today,records:p.records,conflicts:p.conflicts};
+    const prev=list(previous.structuredSnapshots).find(x=>x.id===t.id),baseline=prev?.status==='observed'?prev:prev?.lastSuccessful;
+    if(current.status!=='observed'&&baseline)current.lastSuccessful=baseline;
+    const delta=structuredDelta(current,baseline);
+    structuredSnapshots.push(current);structuredDeltas.push({id:t.id,...delta});
+    for(const change of delta.changes)events.push({eventId:run.runId+'|structured|'+t.id+'|'+change.key+'|'+change.field,recordId:t.subject,recordKind:'structured-observation',recordStatus:'monitor',field:change.field,sourceUrl:t.url,status:'changed',attemptedAt:run.today,lastVerifiedAt:null,previousObservation:[change.before].filter(v=>v!=null),candidateObservation:change.after,severity:'normal',note:'Merchant metadata changed. Verify exact variant and terms; never automatically update a published price or stock.',reviewDisposition:'pending'});
+  }
+  return {events,discoverySnapshots:snapshots,discoveryDeltas:deltas,structuredSnapshots,structuredDeltas};
+}
+
+// JSON-LD is merchant-provided metadata, not proof of a current professional or regular price.
+// Only stable identifiers from a configured product page are compared. No checkout, credentials or patient data.
+export function structuredProductSnapshot(documents,origin){
+  const records=new Map(), conflicts=new Set();
+  const text=v=>typeof v==='string'||typeof v==='number'?String(v).trim().slice(0,2000):'';
+  const types=o=>list(Array.isArray(o['@type'])?o['@type']:[o['@type']]).map(t=>text(t).split('/').pop());
+  const safeUrl=v=>{if(!v)return '';try{const u=new URL(v,origin);if(u.protocol!=='https:'||u.origin!==new URL(origin).origin)return '';u.hash='';return u.href;}catch{return ''}};
+  function visit(o,depth=0){
+    if(depth>12||o==null||typeof o!=='object')return;
+    if(Array.isArray(o)){for(const x of o.slice(0,500))visit(x,depth+1);return;}
+    if(types(o).includes('Product')){
+      const sku=text(o.sku),gtin=text(o.gtin||o.gtin13||o.gtin14||o.gtin12||o.gtin8),url=safeUrl(o.url||o['@id']||'');
+      const key=sku?'sku:'+sku:gtin?'gtin:'+gtin:url?'url:'+url:'';
+      if(key&&text(o.name)){
+        const offers=list(Array.isArray(o.offers)?o.offers:[o.offers]).filter(x=>x&&typeof x==='object'&&types(x).includes('Offer')).map(x=>({amount:text(x.price),currency:text(x.priceCurrency),availability:text(x.availability).split('/').pop(),url:safeUrl(x.url||''),priceValidUntil:text(x.priceValidUntil)})).filter(x=>x.amount||x.availability).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
+        const value={key,sku,gtin,url,name:text(o.name),description:text(o.description),offers};
+        if(records.has(key)&&JSON.stringify(records.get(key))!==JSON.stringify(value))conflicts.add(key);else records.set(key,value);
+      }
+    }
+    for(const key of ['@graph','hasVariant','mainEntity','itemListElement','item'])if(o[key])visit(o[key],depth+1);
+  }
+  for(const raw of list(documents).slice(0,40)){try{const v=typeof raw==='string'?JSON.parse(raw):raw;visit(v);}catch{}}
+  return {records:[...records.values()].filter(x=>!conflicts.has(x.key)).sort((a,b)=>a.key.localeCompare(b.key)),conflicts:[...conflicts],note:'Merchant structured observations only; not an independently verified price, stock or clinical claim.'};
+}
+export function structuredDelta(current,previous){
+  if(current?.status!=='observed'||!list(current.records).length)return {status:'not_checked',changes:[]};
+  if(previous?.status!=='observed'||!list(previous.records).length)return {status:'baseline',changes:[]};
+  const old=new Map(previous.records.map(x=>[x.key,x])),now=new Map(current.records.map(x=>[x.key,x])),changes=[];
+  for(const [key,p] of now){
+    if(!old.has(key)){changes.push({key,field:'new-identity',before:null,after:p.name});continue}
+    const b=old.get(key);
+    for(const field of ['name','description','offers','sku','gtin'])if(JSON.stringify(p[field])!==JSON.stringify(b[field]))changes.push({key,field,before:b[field],after:p[field]});
+  }
+  for(const [key,p] of old)if(!now.has(key))changes.push({key,field:'missing-identity',before:p.name,after:null});
+  return {status:'compared',changes};
 }
