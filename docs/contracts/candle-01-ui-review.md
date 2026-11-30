@@ -78,6 +78,29 @@ Still not checked: a real phone, a screen reader.
 
 ChatGPT's decisions, recorded: a brand chosen on one facial is for that facial, and reuse is always asked for, never copied. The three checks stay outside Candle 01. The $199 chair is not a Room starting price for everyone.
 
+## Third review: `chatgpt/cinematic-candle-ceremony` at `52f8dda`
+
+**November 30, 2026.** Merged on `claude/review-candle-01-integrated` with engine 1.7.2 and library release 8. `npm test`: 328 pass. **It works and it is right about the plan. Two layout problems to fix before it is called final.**
+
+| Checked in a real browser (Edge) | Result |
+| --- | --- |
+| The plan is saved before the scene plays | Yes. `savedOn` is set at 0.3 seconds |
+| The wick starts unlit and the flame grows | Yes, at 375 by 780 px. Frames at 0.3, 1.4, 3 and 6 seconds |
+| The count agrees with the engine | "2 of 7 candles lit, Next: Digital". The example founder starts with Space lit, so two is correct, and the small staircase lights the first and third |
+| Both actions are there from the first frame | Yes |
+| Sound | Silent until asked. "Play soft sound" becomes "Stop sound" |
+| Keyboard | Tab reaches Continue, View my vision, Close, Skip and Sound |
+| Reduced motion | The finished scene at once, with no Skip button |
+| After a reload | It does not play again |
+| The real assessment into the PDF, and the other candles | Pass |
+
+**To fix:**
+
+1. **"Skip animation" and "Play soft sound" slide under the header** at 1280 by 900 px and at 320 by 568 px. They cannot be clicked there. At 375 by 780 they are clear of it.
+2. **"View my vision" is cut off at the bottom** at the same two sizes. It can be scrolled to, and nothing shows that.
+
+Not judged: how real the flame looks and how the sound sounds. Those are for a person.
+
 ## New in engine 1.7.0, ready when you want them
 
 - `vision.preferences[].committed` and `.conflicts[]`: show "You ordered the SkinPen Precision" beside a device choice, and the sentence in `text` when her choice and her order disagree.

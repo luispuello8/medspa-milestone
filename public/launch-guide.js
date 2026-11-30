@@ -1118,7 +1118,8 @@
   }
   function markLit(raw, knowledge, areaId, asOf) {
     if (!isDate(asOf) || !arr(knowledge.areas).some(function (a) { return a.id === areaId; })) return normalize(raw);
-    return withProgress(raw, function (p) { p.lit[areaId] = asOf; });
+    /* The day a candle was first lit is history. Lighting it again never moves that day. */
+    return withProgress(raw, function (p) { if (!isDate(p.lit[areaId])) p.lit[areaId] = asOf; });
   }
   function reopenDecision(raw, decisionId, asOf) { return withProgress(raw, function (p) { var before = p.decisions[decisionId]; if (before) note(p, asOf, 'decision', decisionId, before.option, 'open'); delete p.decisions[decisionId]; }); }
   function setStep(raw, knowledge, stepId, done, asOf) {

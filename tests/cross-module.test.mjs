@@ -543,3 +543,13 @@ test('the journey, My Vision, purchasing, money and the guide never disagree abo
     assert.deepEqual([online.money.known, online.shop.needs.map(n => [n.id, n.state]), online.conflicts.length], [m.known, g.shop.needs.map(n => [n.id, n.state]), g.conflicts.length], name + ': the saved copy');
   }
 });
+
+test('the day a candle was first lit never moves, however often it is lit again', () => {
+  const area = K.areas[0].id;
+  let p = G.markLit(start(), K, area, '2026-10-01');
+  const once = clone(p);
+  p = G.markLit(p, K, area, TODAY); p = G.markLit(p, K, area, '2027-03-01');
+  assert.equal(p.lit[area], '2026-10-01');
+  assert.deepEqual(p, once, 'lighting it again changes nothing at all');
+  assert.equal(G.markLit(start(), K, 'not-an-area', TODAY).lit['not-an-area'], undefined);
+});
