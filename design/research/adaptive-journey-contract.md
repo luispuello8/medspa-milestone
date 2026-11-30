@@ -1,0 +1,108 @@
+# Proposed contract: the adaptive opening journey
+
+Founder direction, November 30, 2026. Draft for joint review. This is not a new runtime engine, a published legal knowledge release, a saved-plan migration or permission to deploy. Base: Claude's reviewed Candle 01, MMGuide 1.7.1, guide.15, library.7. Reconcile the separate cinematic ceremony branch during integration.
+
+## 1. Product promise
+
+The seven candles are stable representations of meaningful business accomplishments. They are not seven mandatory chronological forms. Vision is the recommended foundation, never a blanket gate. A founder can work on any relevant area while waiting for something else. The engine recommends the most useful next action based on actual facts, not the next stair's position.
+
+Vision establishes a working name, planned services and treatments, intentions, preferences and proposed prices. Ask for the working name once, optionally, using the existing practice_name blank and setBlank. "I haven't decided" is valid. A working name does not imply name availability, a reserved domain, trademark rights or a registered entity. Reuse it throughout the existing plan; do not create a second name field for branding. If legal name is later needed, distinguish it explicitly in a reviewed schema proposal. Preserve local-only handling of personal text.
+
+Do not require an explorer to register a company, purchase supplies, sign a lease, activate insurance or subscribe to software simply to see or explore the next candle. Do not make an advanced founder repeat completed work. Do not delay an obligation or long-lead prerequisite just because her target is far away.
+
+## 2. Existing evidence and gaps
+
+The baseline probe next to this document is reproducible against the exact existing engine. Three otherwise identical founders with targets 2027-11-30, 2027-05-30 and 2027-01-29 get the same business registration due date, 2026-12-10, when starting 2026-11-30. A founder with no date also gets that task. After a distant founder selects an adviser and checks off the call/name, Register the business is the next action. Current due dates are mainly offsets from area start, capped at target; they are not a verified critical path. The opening assessment compares days left against 14 times the number of open areas. The next area is selected by started status, reported blocker and array order.
+
+Broad foundation=reviewed can set all business tasks done with requirements still open. A foundation=started can auto-complete business naming with no saved name. Removing the final medical service leaves the original assessment service in requirement evaluation when menuItems is empty. Removing a service must not remove its actual historical obligations, but must not resurrect an uncommitted service requirement either. markLit currently overwrites the original timestamp on repeated calls.
+
+Preserve what works: single authoritative saved plan, service-dependent needs, intent, ownership, requirement tracking, quoted/ordered/received states, conflict notices, prepared messages, dated sources, existing calendar, shareable privacy, explicit saveVision, and prior saved-plan compatibility.
+
+## 3. Readiness is evidence, not a score
+
+One pure derivation inside MMGuide.build, after resolving authoritative effective services, requirements, shop and money. No screens perform readiness arithmetic or timing logic. Proposed output guide.journey, with a read adapter for existing next, nextAreaId, timing, calendar and road. Claude owns the final names and schema. Do not load another engine or persist derived recommendations.
+
+Inputs: assessment role/state/stage/blocker (initial context, not immutable truth about current readiness); current opening target or unknown; working vision; selected/opening/considering/later services; founder's actual decisions, existing preparation and requirement reports; capital and known costs; selected space and its applicable constraints; orders, quotes, dates and obligations; reviewed knowledge with source and date.
+
+Keep the following distinct:
+- intention/preference (what she wants);
+- reported (she says it exists, but specifics are not established);
+- on file (she recorded a relevant item, not independent validation);
+- established fact with its basis, scope and date;
+- unknown or needs professional confirmation;
+- superseded, expired, changed context or conflict.
+
+For each applicable opening requirement, resolve applicability as applicable, not applicable with a documented basis, or unknown. Unknown scope is not permission and not a determination of prohibition. A credential, vendor account or insurance quote is not authorization. Existing requirement records stay authoritative; use references, not duplicate checklists. Do not infer state/profession/treatment facts from generic guidance or missing records.
+
+Readiness summary reports facts, open questions, blockers, pending external responses and committed costs. No percentage labelled readiness to open. A progress count may count completed plan items only. Preserve old fields for compatibility while removing misleading copy from future UI.
+
+## 4. Work items have phases and prerequisites
+
+Separate inquiry from commitment for every meaningful decision:
+- understand / compare / request quote / confirm applicability;
+- choose or plan;
+- commit (file, sign, order, activate, pay);
+- await external result / follow up;
+- verify receipt, effective date, completion or continuing obligation.
+
+A founder may choose an accountant and a healthcare attorney for different responsibilities. Don't model them as exclusive forever. Confirm whether either is appropriate, not a legal prescription. Each action references the existing decision, step, need, requirement or area ID; introduce missing IDs through the same knowledge compiler and contract review. If an action is split into phases, do not duplicate the underlying purchase or obligation.
+
+Prerequisites live on actions, not whole candles. Every requirement edge names its type: hard prerequisite for a specific commitment, information needed to recommend it, or a soft suggested order. Hard prerequisites must have a reviewed basis; unknown dependencies prompt inquiry. Reject dependency cycles and dangling references. Don't block unrelated actions while one is pending. Exploration is permitted when a commitment is not recommended. Existing obligations can require attention at any stage. Never silently execute or cancel an external action.
+
+Examples (planning illustrations, not jurisdiction rules):
+- name exploration and no-cost comparison can proceed before registration; a reservation or domain purchase is a separate choice.
+- investigate ownership, services and applicable registration timing before recommending formation; preserve already-filed status.
+- insurance inquiry is different from choosing terms or starting a paid policy; applicable requirements, contracts and effective dates determine timing.
+- compare spaces before signing; confirm relevant use, approvals, lease and funding before endorsing commitment.
+- compare software before activation; account setup may be needed earlier for a real dependency.
+- compare equipment before ordering; use current quote, fit, delivery, storage, and capital. Existing orders stand.
+- investigate suppliers and lead times before purchasing; don't treat exploration as inventory.
+- branding can be explored in parallel. Publishing a booking page has its own actual prerequisites.
+
+## 5. Timing is evidence-based
+
+Dates are explicit ISO days. Keep target opening date distinct from a supported forecast. No target means no assumed opening date, no fictional overdue registration or purchasing schedule. Recommend a useful inquiry or planning action, and allow an optional target or review date. A past target prompts reconsideration, not an invented replacement.
+
+For an action, represent user due date, documented obligation date, earliest feasible start, recommended start window, verified lead-time range, source/date, dependency state and follow-up separately. Omit unknown values or use null. Distinguish minutes of founder effort from waiting days for someone else. Retain user-set dates, commitments, historical completion dates and actual delivery/renewal dates.
+
+Where evidence supports a planning window, work backwards from the relevant requirement or target through prerequisite edges, allowing parallel paths. Keep source-defined calendar/business-day basis; do not silently convert. Do not manufacture a single duration for a whole candle. Unknown critical durations remain unknown; suggest finding the answer early. Do not cap an actual late delivery or unavoidable lead time at the desired opening day. A known critical path beyond the target is an explicit risk. A short target does not itself make an unsafe or expensive commitment appropriate.
+
+Suggested timing output: target, status (not_set / needs_information / at_risk / provisional), known schedule conflicts, unresolved critical information and any evidence-supported forecast range (otherwise null). Even a provisional range is conditional, not a guarantee of legal or operational readiness. No "reachable" merely because enough days remain per open area.
+
+## 6. Today's next action
+
+Provide one primary action, at most two useful alternatives, and a concise reason for each. Provide access to the entire route and all candles. Suggested derived action fields: id, areaId, subjectRef, phase, title, whyNow, timingStatus, dependencyRefs, sourceRefs, dateBasis, consequence, availableActions. Use stable IDs and explicit tie-breaking (documented deadline/risk, dependency relevance, founder's blocker/preference, stable ID). No arbitrary point score deciding a legal issue.
+
+Suggested timing groups: action now, research/confirm now, scheduled for later, awaiting external response, review a change/obligation, already established. An item has one primary group; blockers and dates are attributes rather than duplicative work. The current next action must be executable and explain why now. If blocked, recommend resolving its prerequisite or another useful unblocked action. When nothing is urgent, allow research or rest; don't create fake tasks.
+
+Priority policy:
+1. Surface real urgent existing commitments, expiring coverage, conflicting deadlines and unresolved opening-critical gates when relevant.
+2. Resolve high-consequence unknowns and long-lead dependencies early, even for a distant opening.
+3. Recommend Vision/working name where it improves other decisions, unless a real urgent action is more useful. No forced tunnel.
+4. Recommend feasible, due-window actions and parallel research that fits the founder's current intent and circumstances.
+5. Defer avoidable commitments and explain why; allow an explicit informed choice to explore early.
+6. A user may navigate freely, but navigation must not turn a blocked commitment into a recommendation.
+
+Change target, capital, services, state, location or evidence and derive priorities again. Never change the actual commitment, invoice, quote history or historical accomplishment as a side effect.
+
+## 7. Capital protection
+
+Use the existing money path. Show committed/paid history, uncommitted estimates, quote validity, planned recurring run rate and actual active charges separately. Future payment/effective dates and ongoing obligations may require additive schema approval. Do not assume an advertised subscription is active; do not treat an unknown cost as free; do not count an exploration choice as a purchase. A distant founder can research a budget without buying. A near-term founder still needs appropriate prerequisites and confirmed funds. Unknown capital is not zero or unlimited. An insufficient budget prompts alternatives, phasing or date review, not pressure to finance. No fabricated savings or financial forecast.
+
+## 8. Seven accomplishments, one visual language
+
+Keep stable existing area IDs and seven candle order for navigation and visual continuity. Opening is a separate final launch outcome, not a hidden eighth prerequisite invented by this contract. Recommended work order may differ from displayed stairs. A candle represents a clearly defined achieved outcome; choose precise completion criteria with the founder before revising each area's UI.
+
+A Business foundation planning preview is distinct from actually established registration/banking/other applicable foundation. Reported assessment progress should be recognized with a clear "from your answers" basis and a way to confirm specifics. Do not demote old accomplishments silently; preserve litOn, old plans and their reported origin, and surface outstanding items separately. New completion should require the defined outcome and an explicit confirmation, not just a generic answer, yet should never imply regulatory clearance. A changed requirement may add review work without erasing the achievement. Preserve first litOn and record a separate review date if needed. Reuse the cinematic ceremony only on a new explicit first completion, not a revisit or a repeated event.
+
+Today: personal next action, why, timing and parallel alternatives. Journey: all seven candles with open/review/established status and meaningful progress. Practice: persistent editable outcomes (My Vision, future My Business, etc.). Build/Money/Calendar/PDF: the same engine output, never a shadow list.
+
+Reuse shared components, rose CTAs, sage confirmations, champagne progress, ivory surfaces, Inter controls and Playfair moments. One prominent action per screen, short explanations, detail on demand, mobile first. Use the existing cinematic module, reduced-motion support and optional sound. No new design system or global restyle. No em dashes in customer copy.
+
+## 9. Acceptance before opening Candle 02 for implementation
+
+The accompanying scenarios define expected behaviors, not a second executable recommendation algorithm. Claude should propose the MMGuide contract change and migration/compatibility checks, then implement in the canonical engine with the founder's approval of any saved-state additions. Research and UI can use test-only fixtures until then. Reconcile latest reviewed branch and cinematic branch without overwriting newer work.
+
+Must pass: current full npm and guide:check, saved-plan compatibility, cross-module changes in both directions, unchanged orders/spending/history, requirement applicability including empty effective menu, date changes, missing and conflicting information, parallel tasks, no fabricated lead time, no duplicate costs, historical milestone completion, and privacy. Browser test all affected screens at 320/375/1280 and reduced motion. Do not redesign the assessment, PDF or remaining milestone screens as part of this draft. Existing app remains unchanged until integration and founder review.
+
+No production changes, legal findings or timeline promises were made in this proposal.
