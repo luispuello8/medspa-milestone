@@ -39,7 +39,8 @@
     return {
       items: clone(source.items || {}), confirmations,
       costLines: clone(source.costLines || []), costComparisons: clone(source.costComparisons || {}),
-      acknowledgements: clone(source.acknowledgements || [])
+      acknowledgements: clone(source.acknowledgements || []),
+      ...(source.customProducts !== undefined ? {customProducts:clone(source.customProducts)} : {})
     };
   }
   function profile(answers, work = {}, options = {}) {
@@ -229,7 +230,8 @@
       confirmations[key] = { outcome: entry.outcome, askedWho: entry.askedWho, date: entry.date };
     }
     return { v: 1, migrated: work.engine?.migrated === true, items, confirmations,
-      costLines: source.costLines, costComparisons: source.costComparisons, acknowledgements: source.acknowledgements };
+      costLines: source.costLines, costComparisons: source.costComparisons, acknowledgements: source.acknowledgements,
+      ...(source.customProducts !== undefined ? {customProducts:source.customProducts} : {}) };
   }
   function priorityItem(plan) {
     const first = plan.firstPriority;
