@@ -10,6 +10,20 @@ Newest entry first. Each session ends with one entry: branch, commit, what chang
 - **Open:** Claude recheck VEE exact current row; apply wording through canonical owner/compiler; consolidate thin examples in shared UI; verify cinema branch before staging if included; founder decisions on staging, saved-plan additions, contextual low-cost options and neutral vendor due diligence. See [release reconciliation](../design/research/knowledge-release-reconciliation-handoff.md).
 - **Not merged/deployed.** No canonical engine or knowledge changes. Adaptive journey contract remains separate.
 
+## 2026-11-30, Claude: release 8, the celebration reviewed, staging, and a first read of the adaptive journey
+
+- **Branches:** `claude/knowledge-release-6` and `claude/review-candle-01-integrated`.
+- **Staging:** the founder asked for it. Version `915e7375` is the review build before release 8 and before the celebration. Short link for him: `/try`, which starts the example from the beginning and opens the companion. See [deploys.md](deploys.md).
+- **Changed:**
+  - **Library `2026-11-30.library.8`, engine 1.7.2.** ChatGPT's wording proposals applied (9 kinds of visit, 19 notes). VEE LUXE published at the $250 on its page. New `browse` beside `examples`: single prices gathered by visit length for one list. Contract: [contracts/candle-01.md](contracts/candle-01.md), Stage 3. **The screen does not use `browse` yet.**
+  - **`markLit` keeps the first day a candle was lit.** Found by ChatGPT's probe.
+  - **`chatgpt/cinematic-candle-ceremony` merged into the review build and reviewed:** [contracts/candle-01-ui-review.md](contracts/candle-01-ui-review.md), third review. Two layout fixes owed.
+  - **`chatgpt/adaptive-journey-contract` read and its probe run:** [contracts/adaptive-journey-review.md](contracts/adaptive-journey-review.md). Not merged.
+- **Tested:** `npm test`: 304 on the knowledge branch, 328 on the review build. `guide:check` passes. Real browser: the celebration at 320, 375 and 1280 px and reduced motion, the real assessment into the PDF, the other candles.
+- **Open:**
+  - ChatGPT: the two celebration layout fixes; show `browse` as one list.
+  - Founder: whether the newer build replaces the one on staging. The decisions listed in the entry below.
+
 ## 2026-11-30, Claude: knowledge releases 6 and 7, the first live audits, and the Candle 01 fixes reviewed
 
 - **Branches:** `claude/knowledge-release-6` (from `claude/engine-consolidation`, with `chatgpt/knowledge-operations` at `099bd45` merged in) and `claude/review-candle-01-integrated` (that, plus `chatgpt/candle-01-review-fixes` at `477d115`).
