@@ -87,13 +87,14 @@ In this order:
 ## Business
 
 - **Offer:** the free assessment and plan give away the direction; the paid app sells the follow-through.
+- **Free and paid (founder decision, November 29, 2026):** the quiz, her written plan and her PDF stay free. The launch pass unlocks the guided app: decisions with our pick, dated steps, unlocks, the calendar and reminders, paperwork tracking, and saved progress. The free result is never taken away or held back to force a sale. Not built yet: today everything is open to everyone, because there is no checkout.
 - **Price (founder decision, November 29, 2026):** one payment of **$400 for 12 months**, sold as a launch pass, not a subscription. The **first 10 buyers pay a founding price of $200** in exchange for feedback and a quote we may publish. After those 10, the price is $400. A $40 monthly option is held back and added only if buyers say the up-front payment is what stops them. None of this is published or validated yet: there is no checkout, and the only price signal so far is one interview.
 - **Optional service:** fixed-scope IT setup (email, domain, tools), priced separately. Not a helpdesk.
 - **Later:** disclosed affiliate referrals. Not a subscription, and no coaching sessions, unless the founder decides otherwise.
 
 ## Decisions still open
 
-- What exactly is free and what the launch pass unlocks. Earlier figures ($99 a year, $200 one-time as the standing price) are superseded by the price above.
+- How much of the guided app a visitor can try before buying the pass. Earlier figures ($99 a year, $200 one-time as the standing price) are superseded by the price above.
 - What happens after 12 months, and the refund terms.
 - Price and scope of the IT setup service.
 - Turning on accounts and email in production (needs a server and database there).
