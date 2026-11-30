@@ -52,18 +52,20 @@ test('actual assessment script order builds the engine result after exactly eigh
   const a=app(saved({phase:'assessment',step:0}));
   assert.equal(a.M.screens(a.state().answers).length,8);
   for(let i=0;i<8;i++)a.click('continue');
-  assert.equal(a.state().phase,'result');
-  assert.match(a.root.innerHTML,/Your starting plan is ready/);
-  assert.match(a.root.innerHTML,/No more questions to get started/);
-  assert.match(a.root.innerHTML,/State requirements still need confirmation/);
-  assert.ok(a.root.innerHTML.indexOf('Your first priority') < a.root.innerHTML.indexOf('Keep your personalized plan'));
+  // The guided app opens straight on Today; the old welcome screen is gone.
+  assert.equal(a.state().phase,'workspace');
+  assert.equal(a.state().view,'today');
+  assert.match(a.root.innerHTML,/Your opening readiness/);
+  assert.match(a.root.innerHTML,/What will you open with\?/);
+  assert.doesNotMatch(a.root.innerHTML,/Your starting plan is ready|welcome-frame|guide-explore/);
   assert.equal(a.plan().canonical.firstPriority.legacyId,'tech');
   assert.equal(a.scrolls.at(-1).top,0);
 });
 
 test('example mode and undecided answers still produce an explorable canonical plan',()=>{
   const a=app();a.click('starter');
-  assert.match(a.root.innerHTML,/Example practice/);
+  assert.match(a.root.innerHTML,/Illustrative starter practice/);
+  assert.match(a.root.innerHTML,/Your opening readiness/);
   assert.doesNotMatch(a.root.innerHTML,/could not load/);
   assert.equal(a.window.MMPlanBridge.isSample(),true);
   a.click('return-personal');
@@ -245,7 +247,7 @@ test('a broken knowledge bundle preserves a completed assessment instead of rest
   // The pure build method can fail without a second questionnaire or discarded state.
   a.window.MMModel.build=()=>{throw Error('Unavailable plan');};
   a.window.MMPlanBridge.refresh();
-  assert.equal(a.state().phase,'result');
+  assert.notEqual(a.state().phase,'assessment','her completed assessment is kept, not restarted');
   assert.match(a.root.innerHTML,/Your answers are safe/);
   assert.match(a.root.innerHTML,/Try my plan again/);
 });

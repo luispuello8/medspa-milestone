@@ -465,7 +465,7 @@ function workspace(){
  if(view==='task'&&state.guided)return guidedTaskView();
  var gBody=guideOn?guideBody():'',navCurrent=guideOn?({inventory:'practice',documents:'practice',plan:'myplan',comply:'myplan',gmenu:'myplan',garea:'myplan',gdecide:'myplan',gmoment:'myplan',purchases:'practice',digital:'practice',work:'practice',task:'practice',results:'practice',journey:'practice',scenario:'costs'}[view]||view):view,gBack=guideOn&&!gBody&&GUIDE_REACH.concat(['task']).indexOf(view)>=0?'<p>'+btn('← My practice','nav','practice','link')+'</p>':'';
  var body=gBody?gBody:gBack+(guideOn&&view==='costs'?GV.simulator(G.simulate(state.work.sim)):'')+(view==='scenario'?scenarioView():view==='results'?result():view==='costs'?costsView():view==='journey'?journey():view==='work'?work():view==='purchases'?purchases():view==='digital'?digital():view==='documents'?docs():view==='task'?taskDetail():todayView());
- return '<div class="workspace"><nav class="rail" aria-label="Launch workspace"><p class="eyebrow">Your practice</p>'+NAV.map(function(n){return '<button type="button" data-action="nav" data-value="'+n[0]+'"'+(navCurrent===n[0]||!guideOn&&view==='task'&&n[0]==='work'?' aria-current="page"':'')+'>'+icon(n[2])+n[1]+'</button>';}).join('')+'<div class="rail-foot">'+btn('Download PDF','download','','link')+btn('Start over','reset','','link')+'</div></nav><div class="workspace-main">'+(state.sample?'<div class="notice" role="status">Illustrative starter practice. '+btn(hasPersonalProgress()?'Return to my answers':'Personalize my plan','return-personal','','link')+'</div>':'')+(notice?'<div class="notice" role="status">'+esc(notice)+'</div>':'')+body+'<div class="workspace-footer">'+(window.MMPlanAccess?.canRequest?.()?btn('Send to my email','guide-email','','link')+' · ':'')+btn('Download report','download','','link')+' · '+btn('Start over','reset','','link')+'</div></div></div>';
+ return '<div class="workspace"><nav class="rail" aria-label="Launch workspace"><p class="eyebrow">Your practice</p>'+NAV.map(function(n){return '<button type="button" data-action="nav" data-value="'+n[0]+'"'+(navCurrent===n[0]||!guideOn&&view==='task'&&n[0]==='work'?' aria-current="page"':'')+'>'+icon(n[2])+n[1]+'</button>';}).join('')+'<div class="rail-foot">'+btn('Download PDF','download','','link')+btn('Start over','reset','','link')+'</div></nav><div class="workspace-main">'+(state.sample?'<div class="notice" role="status">Illustrative starter practice. '+btn(hasPersonalProgress()?'Return to my answers':'Personalize my plan','return-personal','','link')+'</div>':'')+(notice?'<div class="notice" role="status">'+esc(notice)+'</div>':'')+body+'<div class="workspace-footer">'+(window.MMPlanAccess?.canRequest?.()?btn('Send to my email','guide-email','','link')+' · ':'')+(guideOn&&!state.sample?btn('Edit my answers','edit','','link')+' · ':'')+btn('Download report','download','','link')+' · '+btn('Start over','reset','','link')+'</div></div></div>';
 }
 var lastRenderedScreen=null;
 function screenKey(){
@@ -504,6 +504,13 @@ function render(focus){
  if(revealActive)return;
  if(askReturn){root.innerHTML=returnView();if(document.body)document.body.dataset.mmPhase='return';if(focus){var rh=root.querySelector(confirmRestart?'.return-confirm .btn':'h1');if(rh)rh.focus({preventScroll:true});}return;}
  window.MMPlanAccess?.beforeRender?.();
+ // The guided app replaces the old welcome and first-step screens. Wherever a finished
+ // assessment or an older saved plan would have shown them, she lands on Today instead.
+ if(guideOn&&state.phase!=='assessment'){
+  if(state.phase==='result')state.phase='workspace';
+  state.guided=false;
+  if(view==='guide'||view==='guide-complete')view='today';
+ }
  if(state.phase!=='assessment'){try{plan=buildCurrentPlan();}catch(err){
   if(M.ready(state.answers)){root.innerHTML='<section class="frame welcome-frame"><p class="eyebrow">Your launch companion</p><h1 tabindex="-1">Your answers are safe.</h1><p>Your updated plan could not load just now. Your saved answers and progress are still here.</p>'+btn('Try my plan again','retry-plan')+'</section>';return;}
   state.phase='assessment';state.step=0;save();
