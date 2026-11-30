@@ -8,7 +8,8 @@ Separate from production. `wrangler.jsonc` and medspamilestone.com are untouched
 | Config | `wrangler.plan-staging.jsonc` (real IDs, no secrets). Deploy with `wrangler deploy -c wrangler.plan-staging.jsonc` |
 | D1 database | `medspa-milestone-plan-staging` (`bc72d440-d784-400f-ac49-82b5d00b2b22`), migrations 0001–0004 applied remotely |
 | Secrets set | `RATE_PEPPER` (random, generated on Lu's machine, never printed) |
-| Waiting on Lu | Turnstile widget, Resend account and sender domain, Stripe test account. See below |
+| Configured | Turnstile and Resend (November 29, 2026) |
+| Still open | The founder's real-inbox email test; Stripe test account |
 | Switches | `PLAN_EXECUTION_GATE`, `STRIPE_CHECKOUT_MODE`, `PLAN_FOLLOWUP_MODE` are all `off` until each service is configured and tested |
 
 ## Fix made during setup
