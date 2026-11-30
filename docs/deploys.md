@@ -4,6 +4,7 @@ Newest first. Add a line **before** you deploy, then add the version id after. S
 
 | Date | Who | Place | Branch and commit | Version id | Why |
 | --- | --- | --- | --- | --- | --- |
+| 2026-11-30 | Claude | Staging | `claude/review-candle-01-integrated` `2e3aada` | `3b2451de` | Candle 01 Build Your Vision with ChatGPT's four fixes, engine 1.7.1, library release 7. For the founder to test. Asked for by the founder |
 | 2026-11-30 | Claude | App, app.medspamilestone.com | `claude/v2-companion` `6b406c0` | `5ad1384b` | First deploy of the app to its own address. Tag `published-app-2026-11-30` |
 | 2026-11-30 | Claude | Staging | `claude/v2-companion` `c25ce76` | `c9cc05d7` | Online saving, landing after the assessment, calendar, requirements, team, PDF, room prices |
 | 2026-11-30 | Claude | Staging | `claude/v2-companion` `a1edf8c` | `3aa3afed` | Five milestones finished |
