@@ -62,8 +62,12 @@ The guided app is built on the branch `claude/project-reset` and is not on produ
 | Stay compliant | A list by role and services, with "On file", renewal dates, a note for where she keeps the document, and "Check your scope" flags. |
 | My practice | Her decisions, her look (palette, simple logo download), dates, and the older sections: purchases, digital tools, to-dos, full written plan. |
 | Role | Physician assistant is now an answer in the assessment. |
+| Opening guide PDF | Ten designed pages built from her plan: where she stands, her next four weeks, her decisions with our pick, her current steps, her paperwork, a cost worksheet, two messages she can send, and an opening-day check. Downloaded in the app and attached to the plan email. The older eight-page written report is still available. |
+| Reminders | "Add to my calendar" gives her a calendar file with her steps, dates and renewals (renewals warn 30 days ahead). |
+| Insurance | Places to ask for a quote, matched to her profession. Each line restates what the company says on its own site, with the date it was checked. No ratings, no ranking, no commission. |
+| Setup requests | On a plan saved by email, "Ask us to set it up" sends one email to the founder with her verified address as the reply-to. It needs the `SETUP_REQUEST_EMAIL` secret; without it, or on production, it only records her interest in her browser. |
 
-Not built yet: document upload, renewal reminders by email, real insurance providers, a place for "Ask us to set it up" requests to go (today it only records her interest in her browser), and the guide inside the PDF.
+Not built yet: document upload and renewal reminders by email (both need accounts and storage on production), and a price and scope for the setup service.
 
 A clickable mockup of the direction also exists as a private design canvas held by the founder.
 
@@ -72,8 +76,8 @@ A clickable mockup of the direction also exists as a private design canvas held 
 In this order:
 
 1. The founder tries the guided app on staging and on a phone, and says "publish" or sends changes.
-2. Decide where "Ask us to set it up" requests go, and what the setup service costs.
-3. Put the guide into the PDF and the plan email.
+2. Set the `SETUP_REQUEST_EMAIL` secret on staging and decide what the setup service costs.
+3. A person checks the six insurer pages before publishing; the automated check read them on November 29, 2026.
 4. Accounts in production, then document upload and renewal reminders. See the plan.
 5. Deepen the content: supplier and equipment decisions, costs inside steps, and state research.
 

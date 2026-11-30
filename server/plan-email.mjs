@@ -9,7 +9,7 @@ function preparedDate(value){
  return new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(day);
 }
 
-export function renderPlanEmail({link,firstName='',services='',title='',action='',why='',hasReport=false,asOf='',preview=false}={}){
+export function renderPlanEmail({link,firstName='',services='',title='',action='',why='',hasReport=false,asOf='',preview=false,guideAttached=false}={}){
  const safeLink=new URL(link);
  if(safeLink.protocol!=='https:'||safeLink.username||safeLink.password)throw Error('Invalid email link');
  const name=line(firstName).slice(0,60),date=preparedDate(asOf);
@@ -18,7 +18,7 @@ export function renderPlanEmail({link,firstName='',services='',title='',action='
   ?'Your branded launch report is attached. Start with one useful step, then keep building your plan at your own pace.'
   :'We organized a starting plan around your answers. Start with one useful step, then keep building at your own pace.';
  const priorityTitle=line(title)||'One useful next step',priorityAction=line(action),reason=line(why),serviceList=line(services);
- const attachment=hasReport?'\n\nYOUR REPORT\nmedspa-milestone-launch-plan.pdf'+(date?' · Prepared '+date:'')+'\nKeep or print this snapshot of your roadmap, decisions and questions to confirm. Your interactive plan continues as you make progress.':'';
+ const attachment=hasReport?'\n\nYOUR REPORT\nmedspa-milestone-launch-plan.pdf'+(date?' · Prepared '+date:'')+'\nKeep or print this snapshot of your roadmap, decisions and questions to confirm. Your interactive plan continues as you make progress.'+(guideAttached?'\n\nYOUR OPENING GUIDE\nmedspa-milestone-opening-guide.pdf\nOne thing to do today, your next four weeks, and messages you can send.':''):'';
  const privacy=hasReport
   ?'Keep this email private. Your PDF does not contain this private sign-in link.'
   :'Keep this email private. It contains your private sign-in link.';
@@ -41,7 +41,7 @@ export function renderPlanEmail({link,firstName='',services='',title='',action='
     <p style="margin:0 0 8px;font:700 14px/20px Arial,Helvetica,sans-serif;color:#506449;">YOUR REPORT, READY TO KEEP</p>
     <p style="margin:0 0 8px;font:18px/26px Georgia,'Times New Roman',serif;color:#35332E;">Your personalized launch companion</p>
     <p style="margin:0 0 10px;font:16px/25px Arial,Helvetica,sans-serif;color:#35332E;">Keep or print this snapshot of your roadmap, decisions and questions to confirm. Your interactive plan continues as you make progress.</p>
-    <p style="margin:0;font:14px/21px Arial,Helvetica,sans-serif;color:#506449;overflow-wrap:anywhere;word-break:break-word;">PDF attachment${date?' &middot; '+escape(date):''}</p>
+    <p style="margin:0;font:14px/21px Arial,Helvetica,sans-serif;color:#506449;overflow-wrap:anywhere;word-break:break-word;">PDF attachment${date?' &middot; '+escape(date):''}</p>${guideAttached?'<p style="margin:14px 0 0;padding-top:14px;border-top:1px solid #DEDBD1;font:16px/25px Arial,Helvetica,sans-serif;color:#35332E;"><strong>Also attached: your opening guide.</strong> One thing to do today, your next four weeks, and messages you can send.</p>':''}
    </td></tr>
   </table>
  </td></tr>`:'';

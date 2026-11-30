@@ -79,7 +79,7 @@
       '<div class="gd-split"><section class="gd-card gd-list">' + decisions + steps + '</section><div class="gd-side">' + side + '</div></div></div>';
   }
 
-  function decideView(g, id) {
+  function decideView(g, id, ctx) {
     var d = decision(g, id); if (!d) return home(g);
     var a = area(g, d.areaId);
     var blanks = g.blanks.filter(function (b) { return d.blanks.indexOf(b.id) >= 0; });
@@ -94,7 +94,7 @@
         act(chosen ? 'Chosen ✓' : (o.logo || o.palette.length ? 'Choose ' + esc(o.label) : 'Choose this'), 'g-choose', d.id + '|' + o.id, chosen ? 'btn secondary' : 'btn') + '</article>';
     }).join('');
     var setup = d.options.some(function (o) { return o.weCanSetUp; }) ? '<section class="gd-setup">' + (d.setupRequested
-      ? '<div><strong>Noted.</strong> <span>Setup help is opening soon. We saved your interest in this browser.</span></div>'
+      ? '<div><strong>Noted.</strong> <span>' + esc(ctx && ctx.setupNote ? ctx.setupNote : 'Setup help is opening soon. We saved your interest in this browser.') + '</span></div>'
       : '<div><strong>Rather not do it yourself?</strong> <span>We can set this up for you.</span></div>' + act('Ask us to set it up', 'g-setup', d.id, 'btn secondary')) + '</section>' : '';
     var other = '<details class="gd-other"' + (d.chosen && d.chosen.option === 'other' ? ' open' : '') + '><summary>' + esc(d.otherLabel) + '</summary><form data-form="g-other" data-id="' + esc(d.id) + '"><label>What will you use? (optional)<input type="text" name="other" maxlength="80" value="' + esc(d.chosen && d.chosen.option === 'other' && d.chosen.label !== d.otherLabel ? d.chosen.label : '') + '"></label><button class="btn secondary" type="submit">Use this</button></form></details>';
     var lead = d.pickWhy || d.why;
@@ -137,6 +137,7 @@
       '<div class="gd-agenda">' + (agenda.length ? agenda.map(function (e) { return '<div class="gd-row"><span><i class="gd-dot is-' + e.kind + '"></i>' + esc(e.title) + '</span><small>' + esc(fmt(e.date)) + '</small></div>'; }).join('') : '<p class="gd-muted">Nothing dated this month.</p>') + '</div></section>' +
       '<div class="gd-side"><section class="gd-card"><p class="gd-eyebrow">Routine</p><strong>Monday check-in · 15 min</strong><p class="gd-muted">See the week. Move what slipped.</p>' + (ctx.routineDone ? '<p class="gd-done-note">Done this week ✓</p>' : act('Done for this week', 'routine', 'weekly', 'btn secondary')) + '</section>' +
       '<section class="gd-card"><p class="gd-eyebrow">Working back from</p><p class="gd-bigdate">' + esc(g.openingDate ? fmt(g.openingDate, true) : 'No date yet') + '</p><form class="gd-blank" data-form="g-blank" data-id="opening_date"><label>' + (g.openingDate ? 'Change opening date' : 'Set your opening date') + '<input type="date" name="value" min="' + esc(g.asOf) + '" value="' + esc(g.openingDate) + '" required></label><button class="btn secondary" type="submit">Save</button></form></section>' +
+      '<section class="gd-card"><p class="gd-eyebrow">Reminders</p><strong>Put these dates in your own calendar.</strong><p class="gd-muted">Works with Google, Apple and Outlook. Add it again when dates move.</p>' + act('Add to my calendar', 'g-ics', '', 'btn secondary') + '</section>' +
       '<section class="gd-card"><form class="gd-blank" data-form="calendar" data-id=""><label>Add a date to keep<input type="text" name="title" maxlength="120" placeholder="Insurance quote ends" required></label><label>Date<input type="date" name="due" required></label><button class="btn secondary" type="submit">Add</button></form></section></div></div></div>';
   }
 
@@ -158,7 +159,7 @@
       '<div class="gd-split gd-split-wide"><section class="gd-card gd-list">' + rows + '</section><div class="gd-side">' +
       (soon.length ? '<section class="gd-card"><p class="gd-eyebrow">Coming up</p>' + soon.map(function (c) { return '<p><strong>' + esc(c.title) + '</strong><br><span class="gd-muted">' + (c.expired ? 'Renewal date passed ' : 'Renews ') + esc(fmt(c.renews)) + '</span></p>'; }).join('') + '</section>' : '') +
       (g.board ? '<section class="gd-card"><p class="gd-eyebrow">Who decides</p><strong>Your board, not this app.</strong><p class="gd-step-links"><a href="' + esc(g.board.url) + '" target="_blank" rel="noopener noreferrer">' + esc(g.board.label) + ' ↗</a></p></section>' : '') +
-      (g.comply.some(function (c) { return c.insurance && c.status === 'todo'; }) ? '<section class="gd-card"><p class="gd-eyebrow">Need insurance?</p><strong>Ask a broker for two quotes.</strong><p class="gd-muted">Your questions are ready.</p>' + act('Open Meetings', 'nav', 'documents', 'btn secondary') + '</section>' : '') +
+      (g.comply.some(function (c) { return c.insurance && c.status === 'todo'; }) ? '<section class="gd-card"><p class="gd-eyebrow">Need insurance?</p><strong>Ask two of these for a quote.</strong>' + g.insurers.map(function (i) { return '<a class="gd-row gd-insurer" href="' + esc(i.url) + '" target="_blank" rel="noopener noreferrer"><span><b>' + esc(i.name) + ' ↗</b><small>' + esc(i.statement) + '</small></span></a>'; }).join('') + '<p class="gd-fine">From each company’s own site, checked ' + esc(fmt(g.insurers.length ? g.insurers[0].checkedOn : g.asOf)) + '. We are not paid by any of them.</p>' + act('Questions to ask them', 'nav', 'documents', 'linkbtn') + '</section>' : '') +
       '</div></div><p class="gd-fine">We show what exists. Your board, attorney and insurer confirm what applies to you. Keep the documents themselves somewhere safe; uploading them here is coming later.</p></div>';
   }
 
@@ -168,8 +169,9 @@
     var made = []; g.areas.forEach(function (a) { a.decisions.forEach(function (d) { if (d.status === 'made') made.push(d); }); });
     var brand = made.find(function (d) { return d.chosen.palette.length; });
     var dates = g.events.filter(function (e) { return e.kind === 'date' || e.kind === 'opening'; }).slice(0, 4);
-    return '<div class="gd"><header class="gd-head"><div><p class="gd-eyebrow">My practice</p><h1>' + esc(g.practiceName || 'Everything in one place.') + '</h1></div>' + act('Download plan', 'download', '', 'btn secondary') + '</header>' +
+    return '<div class="gd"><header class="gd-head"><div><p class="gd-eyebrow">My practice</p><h1>' + esc(g.practiceName || 'Everything in one place.') + '</h1></div>' + act('Download my guide', 'download', '', 'btn secondary') + '</header>' +
       '<div class="gd-tiles">' + tile('Room and purchases', 'What you own and what to buy', 'nav', 'purchases') + tile('Digital tools', 'Accounts and subscriptions', 'nav', 'digital') + tile('To-dos and team', 'Your own tasks and helpers', 'nav', 'work') + tile('Full written plan', 'Everything from your assessment', 'nav', 'results') + '</div>' +
+      '<p class="gd-muted">' + act('Download the detailed written report (PDF)', 'download-detail', '', 'linkbtn') + '</p>' +
       '<div class="gd-split gd-split-even"><section class="gd-card"><h2>Decided</h2>' + (made.length ? made.map(function (d) { return '<button type="button" class="gd-row" data-action="g-decide" data-value="' + esc(d.id) + '"><span>' + esc(d.title.replace(/\?$/, '')) + '</span><small>' + esc(d.chosen.label) + '</small></button>'; }).join('') : '<p class="gd-muted">Your choices will collect here.</p>') + '</section>' +
       '<section class="gd-card"><h2>Your look</h2>' + (brand ? '<span class="gd-preview" style="background:' + esc(brand.chosen.palette[0]) + ';color:' + esc(brand.chosen.palette[3]) + '"><b>' + esc(g.practiceName || 'Your Practice') + '</b><i style="color:' + esc(brand.chosen.palette[2]) + '">AESTHETICS</i></span>' + swatches(brand.chosen.palette) + '<p class="gd-muted">' + brand.chosen.palette.map(esc).join(' · ') + '</p>' + act('Download logo', 'g-logo', '', 'linkbtn') : '<p class="gd-muted">Unlocks with Branding.</p>') + '</section>' +
       '<section class="gd-card"><h2>Dates to keep</h2>' + (dates.length ? dates.map(function (e) { return '<div class="gd-row"><span>' + esc(e.title) + '</span><small>' + esc(fmt(e.date)) + '</small></div>'; }).join('') : '<p class="gd-muted">No dates yet.</p>') + act('Open my plan →', 'nav', 'plan', 'linkbtn') + '</section></div></div>';

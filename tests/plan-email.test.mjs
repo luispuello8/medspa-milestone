@@ -6,15 +6,22 @@ import {createPlanReport,mailCopy,reportEmailPayload} from '../server/plan-worke
 const fixture=JSON.parse(await readFile(new URL('../docs/examples/emma-profile.json',import.meta.url),'utf8'));
 const report=()=>createPlanReport(fixture.snapshot,{asOf:fixture.referenceDate,origin:'https://medspa.example'});
 
-test('the branded email uses the canonical next action and optional saved name without changing the plan or PDF',()=>{
+test('the branded email names the same next step as her opening guide, without changing the plan or PDF',()=>{
  const r=report(),before=JSON.stringify(r),link='https://medspa.example/assessment.html#access='+'d'.repeat(64);
  const message=reportEmailPayload({from:'plans@example.com',to:'example@example.com',link,report:r});
  const priority=r.plan.items.find(item=>item.key===r.plan.firstPriority.itemKey);
  assert.equal(JSON.stringify(r),before);
  assert.ok(message.html.includes('Emma, your plan is ready.'));
- assert.ok(message.text.includes(priority.title));
- assert.ok(message.text.includes(priority.action));
- assert.ok(message.text.includes(r.plan.firstPriority.why));
+ // The attached guide and the email agree on what comes next.
+ assert.ok(r.guide.next.title);
+ assert.ok(message.text.includes(r.guide.next.title));
+ assert.ok(message.text.includes('medspa-milestone-opening-guide.pdf'));
+ // Without a guide, the email falls back to the canonical priority, action and reason.
+ const fallback=reportEmailPayload({from:'plans@example.com',to:'example@example.com',link,report:{...r,guide:null,guidePdf:''}});
+ assert.equal(fallback.attachments.length,1);
+ assert.ok(fallback.text.includes(priority.title));
+ assert.ok(fallback.text.includes(priority.action));
+ assert.ok(fallback.text.includes(r.plan.firstPriority.why));
  assert.ok(message.text.includes('November 29, 2026'));
  assert.ok(message.text.includes('report is attached'));
  assert.equal((message.html.match(/\bhref=/g)||[]).length,1,'one primary return link');

@@ -1,7 +1,7 @@
 /* Local launch workspace. Optional authenticated saving and report delivery use the plan-access bridge. */
 (function(){
 'use strict';
-var M=window.MMModel,P=window.MMPdf,V=window.MMVendor,A=window.MMEngineAdapter,EV=window.MMEngineView,root=document.getElementById('app'),KEY='mm-launch-preview-v2',SAMPLE_KEY='mm-launch-sample-v1',MODE_KEY='mm-launch-mode-v1',volatile=false,notice='',view='today',tab='tasks',selected='',filter='',plan=null,G=window.MMGuide,GV=window.MMGuideView,GK=window.MMGuideKnowledge,guideOn=!!(G&&GV&&GK),gMonth='',gMoment='';
+var M=window.MMModel,P=window.MMPdf,V=window.MMVendor,A=window.MMEngineAdapter,EV=window.MMEngineView,root=document.getElementById('app'),KEY='mm-launch-preview-v2',SAMPLE_KEY='mm-launch-sample-v1',MODE_KEY='mm-launch-mode-v1',volatile=false,notice='',view='today',tab='tasks',selected='',filter='',plan=null,G=window.MMGuide,GV=window.MMGuideView,GK=window.MMGuideKnowledge,guideOn=!!(G&&GV&&GK),gMonth='',gMoment='',setupNote='';
 var GUIDE_VIEWS=['today','garea','gdecide','gmoment','plan','comply','practice'],GUIDE_REACH=['results','journey','work','purchases','digital'];
 function empty(){return {v:1,assessmentVersion:2,phase:'assessment',step:0,answers:{owned:[],digital:[]},work:{tasks:{},vendors:{},costs:{},purchases:{},digital:{},docs:{},routines:{},team:[],custom:[],inbox:[],calendar:[],seq:0}};}
 var personalState=null,sampleState=null;
@@ -365,13 +365,14 @@ function guideBody(){
  if(GUIDE_VIEWS.indexOf(view)<0)return '';
  var g=guide();
  if(view==='garea')return GV.area(g,selected);
- if(view==='gdecide')return GV.decide(g,selected);
+ if(view==='gdecide')return GV.decide(g,selected,{setupNote:setupNote});
  if(view==='gmoment')return GV.moment(g,gMoment||selected);
  if(view==='plan')return GV.plan(g,{month:gMonth,routineDone:state.work.routines.weekly===week(),extra:state.work.calendar.map(function(c){return {date:c.due,title:c.title};}).concat(tasks().filter(function(t){return taskState(t).due&&!taskState(t).done;}).map(function(t){return {date:taskState(t).due,title:t.title};}))});
  if(view==='comply')return GV.comply(g,{who:M.label('role',state.answers.role)+' · '+M.label('services',state.answers.services)});
  if(view==='practice')return GV.practice(g,{});
  return GV.home(g,{firstName:state.sample?'':state.firstName||''});
 }
+function saveFile(data,type,name){var url=URL.createObjectURL(new Blob([data],{type:type})),link=document.createElement('a');link.href=url;link.download=name;document.body.appendChild(link);link.click();link.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);}
 function refocus(a,v){var list=root.querySelectorAll?Array.from(root.querySelectorAll('[data-action]')):[];var el=list.find(function(x){return x.dataset.action===a&&x.dataset.value===v;});if(el&&el.focus)el.focus({preventScroll:true});}
 function downloadLogo(g){
  var palette=[];g.areas.forEach(function(x){x.decisions.forEach(function(d){if(d.chosen&&d.chosen.palette.length)palette=d.chosen.palette;});});
@@ -393,7 +394,20 @@ function guideAction(a,v){
  if(a==='g-open-area'){w.guide=G.openArea(w.guide,GK,v,t);save();render(false);return;}
  if(a==='g-blank'){var b=v.split('|');w.guide=G.setBlank(w.guide,GK,b[0],b[1]||'');save();render(false);return;}
  if(a==='g-choose'){var c=v.split('|'),d=find('decisions',c[0]);if(!d)return;w.guide=G.choose(w.guide,GK,c[0],c[1],t);save();selected=d.areaId;if(!settle(d.areaId))go('garea');return;}
- if(a==='g-setup'){w.guide=G.requestSetup(w.guide,GK,v);save();render(false);return;}
+ if(a==='g-ics'){saveFile(G.ics(before),'text/calendar','medspa-milestone-dates.ics');return;}
+ if(a==='g-setup'){
+  var asked=find('decisions',v);if(!asked)return;
+  // Record her interest locally first. If she has saved her plan online, also send the request.
+  w.guide=G.requestSetup(w.guide,GK,v);save();setupNote='';render(false);
+  if(typeof fetch!=='function'||state.sample)return;
+  fetch('/api/plan/setup-request',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({decision:v,option:asked.pickId||''})}).then(function(r){
+   if(r.status===202)setupNote='Sent. We will reply to the email on your plan.';
+   else if(r.status===401)setupNote='Save your plan by email, then tap this again and we will get your request.';
+   else return;
+   if(view==='gdecide'&&selected===v)render(false);
+  }).catch(function(){});
+  return;
+ }
  if(a==='g-step'){var s=find('steps',v);if(!s)return;w.guide=G.setStep(w.guide,GK,v,!s.done,t);save();if(!settle(s.areaId)){render(false);refocus(a,v);}return;}
  if(a==='g-move'){if(!find('steps',v))return;w.guide=G.moveStep(w.guide,GK,v,G.addDays(t,7));save();render(false);return;}
  if(a==='g-move-late'){before.events.filter(function(e){return e.kind==='step'&&!e.decision&&e.date<t;}).forEach(function(e){w.guide=G.moveStep(w.guide,GK,e.ref,G.addDays(t,7));});save();notice='Moved to this week.';render(false);return;}
@@ -480,7 +494,12 @@ function clearActiveState(){
  plan=null;scenarioChoice=null;selected='';view=wasSample?'guide':'today';notice='';
  resetMotion();save();render(true);
 }
-function download(){if(!plan)return;var data;if(plan.canonical&&P.buildPlan){data=P.buildPlan(plan.canonical,{firstName:state.sample?'':state.firstName||'',sample:!!state.sample,returnUrl:'https://medspamilestone.com/assessment.html'});}else{var sections=M.report(state.answers,plan,state.work);if(state.sample)sections.unshift({title:'Illustrative starter practice',lines:['This report uses example assumptions, not your assessment answers. Personalize the plan before relying on recommendations or making commitments.']});if(V)sections.push(V.report(state.answers));data=P.build(sections);}var url=URL.createObjectURL(new Blob([data],{type:'application/pdf'})),a=document.createElement('a');a.href=url;a.download=state.sample?'medspa-milestone-example-plan.pdf':'medspa-milestone-launch-plan.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);}
+function download(detail){if(!plan)return;var data;
+ if(!detail&&guideOn&&P.buildGuide&&window.MMGuideReport){
+  data=P.buildGuide(window.MMGuideReport.model({answers:state.answers,guide:guide(),canonical:plan.canonical,firstName:state.sample?'':state.firstName||'',sample:!!state.sample,returnUrl:'https://medspamilestone.com/assessment'}));
+  saveFile(data,'application/pdf',state.sample?'medspa-milestone-example-guide.pdf':'medspa-milestone-opening-guide.pdf');return;
+ }
+ if(plan.canonical&&P.buildPlan){data=P.buildPlan(plan.canonical,{firstName:state.sample?'':state.firstName||'',sample:!!state.sample,returnUrl:'https://medspamilestone.com/assessment.html'});}else{var sections=M.report(state.answers,plan,state.work);if(state.sample)sections.unshift({title:'Illustrative starter practice',lines:['This report uses example assumptions, not your assessment answers. Personalize the plan before relying on recommendations or making commitments.']});if(V)sections.push(V.report(state.answers));data=P.build(sections);}var url=URL.createObjectURL(new Blob([data],{type:'application/pdf'})),a=document.createElement('a');a.href=url;a.download=state.sample?'medspa-milestone-example-plan.pdf':'medspa-milestone-launch-plan.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);}
 root.addEventListener('click',function(ev){var b=ev.target.closest('[data-action]');if(!b||b.disabled)return;var a=b.dataset.action,v=b.dataset.value,w=state.work;
  if(a==='retry-plan'){render(true);return;}
  if(a==='skip-reveal'){finishReveal();return;}
@@ -493,6 +512,7 @@ root.addEventListener('click',function(ev){var b=ev.target.closest('[data-action
  if(a==='back'){state.step=Math.max(0,state.step-1);save();render(true);return;}
  if(a==='continue'){var qs=M.screens(state.answers);if(!M.screenValid(qs[state.step],state.answers))return;if(state.step<qs.length-1)state.step++;else if(M.ready(state.answers)){if(state.editing){M.reconcile(state.editing,state.answers,state.work);delete state.editing;delete state.editPhase;}state.phase='result';state.guided=false;view='guide';notice='';save();if(beginReveal())return;}save();render(true);return;}
  if(a==='download'){download();return;}
+ if(a==='download-detail'){download(true);return;}
  if(a==='starter'){enterSample();return;}
  if((a==='personalize'||a==='return-personal')&&state.sample){returnPersonal();return;}
  if(a==='guide-email'){window.MMPlanAccess?.openRequest?.();return;}

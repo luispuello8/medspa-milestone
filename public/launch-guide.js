@@ -143,6 +143,14 @@
       text(c.title, c.id + ' title', 50); text(c.note, c.id + ' note', 110); cond(c.appliesWhen, c.id); url(c.link, c.id);
       if (/\bcomplian(t|ce)\b|\bapproved\b|\bcertified\b/i.test(c.title + ' ' + c.note)) errors.push(c.id + ': wording must not claim compliance or approval');
     });
+    arr(k.insurers).forEach(function (i) {
+      if (!id(i, 'ins:', 'insurer')) return;
+      text(i.name, i.id + ' name', 40); text(i.statement, i.id + ' statement', 110); url(i.url, i.id);
+      if (!Array.isArray(i.covers) || !i.covers.length) errors.push(i.id + ': covers required');
+      if (!Array.isArray(i.sources) || !i.sources.length || i.sources.some(function (s) { return !s || !isDate(s.retrievedAt); })) errors.push(i.id + ': a dated source is required');
+      arr(i.sources).forEach(function (s) { url(s && s.url, i.id + ' source'); });
+      if (/\b(best|top|leading|approved|certified|compliant|cheapest|trusted)\b/i.test(i.statement)) errors.push(i.id + ': statement must stay neutral');
+    });
     Object.keys(obj(k.boards)).forEach(function (r) { url(k.boards[r] && k.boards[r].url, 'board ' + r); });
     if (!obj(k.boards).default) errors.push('A default board link is required');
     return { valid: errors.length === 0, errors: errors };
@@ -244,6 +252,8 @@
       var left = renews ? daysBetween(asOf, renews) : null;
       return { id: c.id, title: (c.titles && c.titles[role]) || c.title, note: c.note, kind: c.kind, scope: !!c.scope, insurance: !!c.insurance, canRenew: !!c.renews, link: c.link || (c.scope || c.kind === 'license' || c.kind === 'agreement' ? board && board.url : '') || '', linkLabel: c.linkLabel || (board && board.label) || '', status: status, renews: renews, savedNote: saved.note || '', expired: status === 'onfile' && left !== null && left < 0, dueSoon: status === 'onfile' && left !== null && left >= 0 && left <= 60 };
     });
+    // Places to ask for a quote: those that say they serve her profession, then medspa programs.
+    var insurers = arr(k.insurers).filter(function (i) { return i.covers.indexOf(role) >= 0 || i.covers.indexOf('medspa_business') >= 0; }).map(function (i) { return { id: i.id, name: i.name, statement: i.statement, url: i.url, checkedOn: i.sources[0].retrievedAt }; });
     var counted = comply.filter(function (c) { return c.status !== 'na'; });
     var complySummary = { total: counted.length, onFile: counted.filter(function (c) { return c.status === 'onfile' && !c.expired; }).length, scopeOpen: comply.filter(function (c) { return c.scope && c.status === 'todo'; }).length, attention: comply.filter(function (c) { return c.expired || c.dueSoon; }).length };
 
@@ -269,7 +279,7 @@
       weeksToOpening: opening ? Math.max(0, Math.ceil(daysBetween(asOf, opening) / 7)) : null,
       areas: areas, litCount: areas.filter(function (a) { return a.done; }).length,
       nextAreaId: nextArea ? nextArea.id : '', next: next, blanks: blanks, homeBlanks: homeBlanks, thisWeek: thisWeek, events: events,
-      comply: comply, complySummary: complySummary, board: board, practiceName: progress.blanks.practice_name || ''
+      comply: comply, complySummary: complySummary, board: board, insurers: insurers, practiceName: progress.blanks.practice_name || ''
     };
   }
 
@@ -321,6 +331,22 @@
     return withProgress(raw, function (p) { p.setup[decisionId] = true; });
   }
 
+  /* Her dates as a calendar file she can add to Google, Apple or Outlook. A snapshot:
+     it does not update itself, so the app offers it again whenever dates move. */
+  function ics(guide) {
+    function esc(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/[\r\n]+/g, ' ').slice(0, 120); }
+    function day(d) { return d.replace(/-/g, ''); }
+    var stamp = day(guide.asOf) + 'T000000Z', out = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Medspa Milestone//Opening plan//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:My opening plan'];
+    arr(guide.events).filter(function (e) { return e.date >= guide.asOf; }).forEach(function (e, i) {
+      var uid = (e.ref || e.areaId || e.kind) + '-' + e.kind + '-' + day(e.date) + '@medspamilestone.com';
+      out.push('BEGIN:VEVENT', 'UID:' + esc(uid.replace(/[^A-Za-z0-9@.:-]/g, '')), 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + day(e.date), 'DTEND;VALUE=DATE:' + day(addDays(e.date, 1)), 'SUMMARY:' + esc((e.decision ? 'Decide: ' : '') + e.title), 'TRANSP:TRANSPARENT');
+      // Renewals warn a month ahead; everything else reminds her that morning.
+      out.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(e.title), 'TRIGGER:' + (e.kind === 'date' ? '-P30D' : 'PT9H'), 'END:VALARM', 'END:VEVENT');
+    });
+    out.push('END:VCALENDAR');
+    return out.join('\r\n') + '\r\n';
+  }
+
   /* A plain wordmark she can use on day one. Text only; no font files are embedded. */
   function logoSvg(name, palette) {
     var clean = String(name || '').replace(/[<>&"']/g, '').trim().slice(0, 40) || 'Your Practice';
@@ -332,5 +358,5 @@
       '<text x="400" y="215" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" letter-spacing="7" fill="' + colours[2] + '">AESTHETICS</text></svg>';
   }
 
-  return { VERSION: VERSION, emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, logoSvg: logoSvg, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
+  return { VERSION: VERSION, emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
 });

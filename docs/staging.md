@@ -9,7 +9,7 @@ Separate from production. `wrangler.jsonc` and medspamilestone.com are untouched
 | D1 database | `medspa-milestone-plan-staging` (`bc72d440-d784-400f-ac49-82b5d00b2b22`), migrations 0001–0004 applied remotely |
 | Secrets set | `RATE_PEPPER` (random, generated on Lu's machine, never printed) |
 | Configured | Turnstile and Resend (November 29, 2026) |
-| Still open | The founder's real-inbox email test; Stripe test account |
+| Still open | The founder's real-inbox email test; Stripe test account; `SETUP_REQUEST_EMAIL` secret (the inbox that receives "Ask us to set it up" requests). Set it with `wrangler secret put SETUP_REQUEST_EMAIL -c wrangler.plan-staging.jsonc` |
 | Switches | `PLAN_EXECUTION_GATE`, `STRIPE_CHECKOUT_MODE`, `PLAN_FOLLOWUP_MODE` are all `off` until each service is configured and tested |
 
 ## Fix made during setup

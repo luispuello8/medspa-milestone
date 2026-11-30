@@ -172,14 +172,166 @@ function make(report){
  report.pages.forEach(function(s){start(s,false);(s.blocks||[]).forEach(renderBlock);});
  if(!pages.length)start({title:'Your launch companion',kicker:'MEDSPA MILESTONE'},false);
  pages.forEach(function(p,i){p.stream+=C.line+' RG 0.7 w 48 52 m 564 52 l S\n';p.stream+=textCommand('Your dream. Your practice. One milestone at a time.',48,35,8.1,'R',C.muted);p.stream+=textCommand((report.asOf?report.asOf+'   /   ':'')+(i+1)+' of '+pages.length,450,35,8.1,'R',C.muted);});
+ return assemble(pages,report);
+}
+function assemble(pages,report){
  var objects=[null,'<< /Type /Catalog /Pages 2 0 R >>','', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>','<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>','<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic >>'];
  Object.keys(embeddedFonts).forEach(function(key,index){var ft=embeddedFonts[key],descriptor=objects.length,file=descriptor+1;objects.push('<< /Type /FontDescriptor /FontName /'+ft.name+' /Flags '+ft.flags+' /FontBBox ['+ft.bbox.join(' ')+'] /ItalicAngle '+ft.italic+' /Ascent '+ft.ascent+' /Descent '+ft.descent+' /CapHeight '+ft.cap+' /StemV 80 /FontFile2 '+file+' 0 R >>');objects.push('<< /Length '+ft.hex.length+' /Length1 '+ft.length+' /Filter [/ASCIIHexDecode /FlateDecode] >>\nstream\n'+ft.hex+'\nendstream');objects[3+index]='<< /Type /Font /Subtype /TrueType /BaseFont /'+ft.name+' /FirstChar 32 /LastChar 126 /Widths ['+ft.widths.join(' ')+'] /FontDescriptor '+descriptor+' 0 R /Encoding /WinAnsiEncoding >>';});
  var ids=[];pages.forEach(function(p){var pid=objects.length,sid=pid+1;ids.push(pid+' 0 R');objects.push('');objects.push('<< /Length '+p.stream.length+' >>\nstream\n'+p.stream+'endstream');var annotations=[];p.links.forEach(function(link){var u;try{u=new URL(link.url);if(u.protocol!=='https:')return;}catch(e){return;}annotations.push(objects.length+' 0 R');objects.push('<< /Type /Annot /Subtype /Link /Rect ['+link.rect.map(f).join(' ')+'] /Border [0 0 0] /A << /S /URI /URI ('+escape(u.href)+') >> >>');});objects[pid]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /T 5 0 R /I 6 0 R >> >> /Contents '+sid+' 0 R'+(annotations.length?' /Annots ['+annotations.join(' ')+']':'')+' >>';});objects[2]='<< /Type /Pages /Kids ['+ids.join(' ')+'] /Count '+ids.length+' >>';
   var info=objects.length;objects.push('<< /Title ('+escape(report.title||'Medspa Milestone launch companion')+') /Author (Medspa Milestone) /Creator (Medspa Milestone report '+escape(report.templateVersion||'legacy')+' / renderer '+RENDERER_VERSION+') /Subject ('+escape(report.planHash?'Canonical plan '+report.planHash:'Personal launch planning report')+') >>');
  var out='%PDF-1.4\n',offsets=[0];for(var i=1;i<objects.length;i++){offsets.push(out.length);out+=i+' 0 obj\n'+objects[i]+'\nendobj\n';}var xref=out.length;out+='xref\n0 '+objects.length+'\n0000000000 65535 f \n';for(var j=1;j<offsets.length;j++)out+=String(offsets[j]).padStart(10,'0')+' 00000 n \n';out+='trailer\n<< /Size '+objects.length+' /Root 1 0 R /Info '+info+' 0 R >>\nstartxref\n'+xref+'\n%%EOF\n';return out;
 }
+/* Personal opening guide: a designed, printable companion built from the guide
+   model in launch-guide-report.js. Same writer and embedded fonts as the report. */
+function makeGuide(source,pageOf){
+ pageOf=pageOf||{};
+ var model=JSON.parse(JSON.stringify(source).replace(/\{\{([a-z]+)\}\}/g,function(all,id){return pageOf[id]?String(pageOf[id]):'0';}));
+ var starts={};
+ var G={band:'0.894 0.773 0.722',paper:'0.976 0.957 0.933',blush:'0.957 0.914 0.894',pale:'0.898 0.925 0.878',deep:'0.282 0.376 0.290',sage:'0.290 0.392 0.298',rule:'0.812 0.741 0.678',grey:'0.725 0.698 0.635'};
+ var L=46,R=566,W=R-L,BOTTOM=78,pages=[],page,y,current;
+ function txt(s,x,yy,size,font,color){page.stream+=textCommand(s,x,yy,size,font||'R',color||C.ink);}
+ function right(s,x,yy,size,font,color){txt(s,x-width(s,size,font||'R'),yy,size,font,color);}
+ function rect(x,yy,w,h,color){page.stream+=color+' rg '+f(x)+' '+f(yy)+' '+f(w)+' '+f(h)+' re f\n';}
+ function round(x,yy,w,h,r,color){
+  var k=r*0.55228475,x2=x+w,y2=yy+h;
+  page.stream+=color+' rg '+f(x+r)+' '+f(yy)+' m '+f(x2-r)+' '+f(yy)+' l '+f(x2-r+k)+' '+f(yy)+' '+f(x2)+' '+f(yy+r-k)+' '+f(x2)+' '+f(yy+r)+' c '+f(x2)+' '+f(y2-r)+' l '+f(x2)+' '+f(y2-r+k)+' '+f(x2-r+k)+' '+f(y2)+' '+f(x2-r)+' '+f(y2)+' c '+f(x+r)+' '+f(y2)+' l '+f(x+r-k)+' '+f(y2)+' '+f(x)+' '+f(y2-r+k)+' '+f(x)+' '+f(y2-r)+' c '+f(x)+' '+f(yy+r)+' l '+f(x)+' '+f(yy+r-k)+' '+f(x+r-k)+' '+f(yy)+' '+f(x+r)+' '+f(yy)+' c f\n';
+ }
+ function rule(x1,yy,x2,color,w){page.stream+=(color||G.rule)+' RG '+(w||0.7)+' w '+f(x1)+' '+f(yy)+' m '+f(x2)+' '+f(yy)+' l S\n';}
+ function box(x,yy,size){page.stream+=G.sage+' RG 0.9 w '+f(x)+' '+f(yy)+' '+size+' '+size+' re S\n';}
+ function lines(s,w,size,font){return wrap(s||'',w,size,font||'R');}
+ function para(s,x,top,w,size,font,color,leading){var ls=lines(s,w,size,font);ls.forEach(function(t,i){txt(t,x,top-i*leading,size,font||'R',color||C.ink);});return ls.length*leading;}
+ function h(s,w,size,font,leading){return s?lines(s,w,size,font).length*leading:0;}
+ /* A candle flame, bottom-centre at (cx,by), scaled to the given height. */
+ function flame(cx,by,height,lit){
+  var s=height/13,p=function(dx,dy){return f(cx+dx*s)+' '+f(by+dy*s);};
+  var path=p(0,13)+' m '+p(4,7)+' '+p(6,4)+' '+p(6,0)+' c '+p(6,-8)+' '+p(-6,-8)+' '+p(-6,0)+' c '+p(-6,4)+' '+p(-3,6)+' '+p(0,13)+' c h';
+  if(lit){page.stream+=C.gold+' rg '+path+' f\n';page.stream+='0.953 0.867 0.690 rg '+p(0,5)+' m '+p(2,2)+' '+p(3,0.5)+' '+p(3,-1.5)+' c '+p(3,-5.5)+' '+p(-3,-5.5)+' '+p(-3,-1.5)+' c '+p(-3,0.5)+' '+p(-1.5,2)+' '+p(0,5)+' c h f\n';}
+  else page.stream+=G.grey+' RG 0.9 w [2 2] 0 d '+path+' S [] 0 d\n';
+ }
+ function emblem(x,yy,s,color,weight){
+  page.stream+=(color||C.gold)+' RG '+f(weight||1.7*s)+' w 1 J 1 j '+f(x)+' '+f(yy)+' m '+f(x+9*s)+' '+f(yy)+' l '+f(x+9*s)+' '+f(yy+8*s)+' l '+f(x+18*s)+' '+f(yy+8*s)+' l '+f(x+18*s)+' '+f(yy+16*s)+' l '+f(x+27*s)+' '+f(yy+16*s)+' l S 0 J 0 j\n';
+  var sx=x+31*s,sy=yy+20*s,a=5*s,b=1.2*s;
+  page.stream+=(color||C.gold)+' rg '+f(sx)+' '+f(sy+a)+' m '+f(sx+b)+' '+f(sy+b)+' l '+f(sx+a)+' '+f(sy)+' l '+f(sx+b)+' '+f(sy-b)+' l '+f(sx)+' '+f(sy-a)+' l '+f(sx-b)+' '+f(sy-b)+' l '+f(sx-a)+' '+f(sy)+' l '+f(sx-b)+' '+f(sy+b)+' l h f\n';
+ }
+ function link(label,url,x,yy,size){
+  txt(label,x,yy,size||9.6,'B',G.sage);var w=width(label,size||9.6,'B');rule(x,yy-2.2,x+w,G.sage,0.5);
+  page.links.push({url:url,rect:[x,yy-4,x+w,yy+(size||9.6)+1]});return w;
+ }
+ function linkRow(list,x,yy,maxW){var cx=x,rows=1;(list||[]).forEach(function(l){var w=width(l.label,9.6,'B');if(cx>x&&cx+w>x+maxW){cx=x;yy-=15;rows++;}link(l.label,l.url,cx,yy);cx+=w+22;});return rows*15;}
+ function linkRows(list,maxW){var cx=0,rows=list&&list.length?1:0;(list||[]).forEach(function(l){var w=width(l.label,9.6,'B');if(cx>0&&cx+w>maxW){cx=0;rows++;}cx+=w+22;});return rows*15;}
+ function begin(p,continued){
+  current=p;page={stream:'',links:[]};pages.push(page);if(!continued&&p.id)starts[p.id]=pages.length;
+  rect(0,0,612,792,G.paper);rect(0,736,612,56,G.band);rect(0,733,612,3,'0.929 0.847 0.808');
+  emblem(L,750,1,'0.627 0.451 0.165');txt('Medspa Milestone',L+52,755,15.5,'T',C.ink);right('Your personal guide',R,757,8.6,'B',C.ink);
+  y=704;
+  if(p.type==='cover')return;
+  txt(String(p.kicker||'').toUpperCase(),L,y,8.2,'B',G.sage);y-=38;
+  y-=para(p.title+(continued?' (continued)':''),L,y,W,29,'T',C.ink,33);
+  if(p.intro&&!continued){y-=6;y-=para(p.intro,L,y,W,11.6,'R',C.ink,17);}
+  y-=20;
+ }
+ function height(b){
+  if(b.type==='box')return 22+(b.label?15:0)+h(b.text,W-40,11.2,'R',16)+16+12;
+  if(b.type==='check')return h(b.title,W-34,12.2,'B',16)+h(b.text,W-34,10.4,'R',15)+(b.meta?14:0)+linkRows(b.links,W-34)+20;
+  if(b.type==='num')return Math.max(26,h(b.title,W-52,12.2,'B',16)+h(b.text,W-52,10.4,'R',15)+linkRows(b.links,W-52))+20;
+  if(b.type==='weeks'){var rows=[];for(var i=0;i<b.cards.length;i+=2)rows.push(Math.max.apply(null,b.cards.slice(i,i+2).map(cardHeight)));return rows.reduce(function(n,x){return n+x+12;},0)+4;}
+  if(b.type==='table')return 44+b.rows.length*32+8;
+  if(b.type==='message')return 20+h(b.text,W,12.6,'R',19)+26;
+  if(b.type==='blank')return 46;
+  if(b.type==='facts')return 62;
+  if(b.type==='contents')return 34+b.rows.length*22+30;
+  if(b.type==='candles')return 86;
+  if(b.type==='links')return linkRows(b.links,W)+8;
+  if(b.type==='qr')return 96;
+  if(b.type==='sub')return 30;
+  return h(b.text,W,b.small?9.2:11.2,'R',b.small?13:16.5)+12;
+ }
+ function cardHeight(c){var cw=(W-14)/2;return 18+20+h(c.title,cw-36,13.2,'B',17)+6+c.items.reduce(function(n,t){return n+h(t,cw-52,10,'R',14)+5;},0)+14;}
+ function draw(b){
+  var top=y,total=height(b),yy;
+  if(b.type==='box'){
+   var bh=total-12,solid=b.tone==='solid';round(L,y-bh,W,bh,8,solid?G.deep:b.tone==='sage'?G.pale:G.blush);
+   yy=y-22;if(b.label){txt(String(b.label).toUpperCase(),L+18,yy,8,'B',solid?C.white:C.ink);yy-=17;}
+   para(b.text,L+18,yy,W-40,11.2,'R',solid?C.white:C.ink,16);
+  }else if(b.type==='check'){
+   box(L+2,y-3,11);if(b.done){page.stream+=G.sage+' RG 1.4 w '+f(L+4.2)+' '+f(y+2.5)+' m '+f(L+6.8)+' '+f(y-0.4)+' l '+f(L+11)+' '+f(y+5.6)+' l S\n';}
+   yy=y;yy-=h(b.title,W-34,12.2,'B',16);para(b.title,L+34,y,W-34,12.2,'B',C.ink,16);
+   if(b.text)yy-=para(b.text,L+34,yy-1,W-34,10.4,'R',C.ink,15);
+   if(b.meta){txt(b.meta,L+34,yy-2,8.8,'B',G.sage);yy-=14;}
+   if(b.links&&b.links.length)yy-=linkRow(b.links,L+34,yy-3,W-34);
+   rule(L+34,y-total+21,R);
+  }else if(b.type==='num'){
+   round(L,y-9,34,24,5,G.pale);txt(b.num,L+17-width(b.num,9.5,'B')/2,y-1,9.5,'B',G.sage);
+   yy=y;yy-=para(b.title,L+52,yy,W-52,12.2,'B',C.ink,16);
+   if(b.text)yy-=para(b.text,L+52,yy-1,W-52,10.4,'R',C.ink,15);
+   if(b.links&&b.links.length)linkRow(b.links,L+52,yy-3,W-52);
+   rule(L+52,y-total+21,R);
+  }else if(b.type==='weeks'){
+   var cw=(W-14)/2;yy=y+8;
+   for(var i=0;i<b.cards.length;i+=2){
+    var pair=b.cards.slice(i,i+2),ch=Math.max.apply(null,pair.map(cardHeight));
+    pair.forEach(function(c,j){
+     var x=L+j*(cw+14),cy=yy-18;round(x,yy-ch,cw,ch,8,c.now?G.pale:G.blush);
+     txt(String(c.range).toUpperCase(),x+16,cy,7.8,'B',G.sage);cy-=20;
+     cy-=para(c.title,x+16,cy,cw-36,13.2,'B',C.ink,17)+6;
+     c.items.forEach(function(t){box(x+17,cy-1.5,8);cy-=para(t,x+34,cy,cw-52,10,'R',C.ink,14)+5;});
+    });
+    yy-=ch+12;
+   }
+  }else if(b.type==='table'){
+   txt(String(b.head[0]).toUpperCase(),L,y-14,8,'B',G.sage);txt(String(b.head[1]).toUpperCase(),L+292,y-14,8,'B',G.sage);txt(String(b.head[2]).toUpperCase(),L+418,y-14,8,'B',G.sage);
+   yy=y-48;b.rows.forEach(function(r){txt(r[0],L,yy,11,'R',C.ink);[[r[1],L+292,L+396],[r[2],L+418,R]].forEach(function(cell){if(cell[0])txt(cell[0],cell[1]+2,yy,11,'B',C.ink);else rule(cell[1],yy-6,cell[2]);});yy-=32;});
+  }else if(b.type==='message'){
+   txt(String(b.label).toUpperCase(),L,y,8,'B',G.sage);para(b.text,L,y-26,W,12.6,'R',C.ink,19);
+  }else if(b.type==='blank'){
+   txt(String(b.label).toUpperCase(),L,y,8,'B',G.sage);rule(L,y-28,R,G.grey);
+  }else if(b.type==='facts'){
+   b.items.slice(0,2).forEach(function(it,i){var x=L+i*290;txt(String(it.label).toUpperCase(),x,y,8,'B',G.sage);txt(it.value,x,y-30,width(it.value,22,'T')>250?17:22,'T',i?C.ink:G.sage);});
+  }else if(b.type==='contents'){
+   var ch2=total-14;round(L,y-ch2,W,ch2,8,G.blush);txt(b.title,L+20,y-30,20,'T',G.sage);
+   b.rows.forEach(function(r,i){var ry=y-56-i*22;txt(String(r[0]).padStart(2,'0'),L+20,ry,8.6,'B',G.sage);txt(r[1],L+52,ry,11,'R',C.ink);});
+  }else if(b.type==='candles'){
+   var n=b.items.length,step=W/n;b.items.forEach(function(it,i){var cx=L+step*i+step/2;flame(cx,y-22,it.lit?24:20,it.lit);var nw=width(it.name,8.8,'B');txt(it.name,cx-nw/2,y-46,8.8,'B',C.ink);var sw=width(it.note,7.6,'R');txt(it.note,cx-sw/2,y-58,7.6,'R',it.now?G.sage:C.muted);});
+  }else if(b.type==='links'){
+   linkRow(b.links,L,y-2,W);
+  }else if(b.type==='qr'){
+   var matrix=qrMatrix(b.url),size=72;
+   if(matrix){var qn=matrix.length,m=size/(qn+4);rect(L,y-size-4,size,size,C.white);matrix.forEach(function(row,ry){row.forEach(function(on,rx){if(on)rect(L+(rx+2)*m,y-4-(ry+3)*m,m,m,C.ink);});});}
+   link(b.title,b.url,L+size+18,y-22,10.4);para(b.text,L+size+18,y-42,W-size-18,10.4,'R',C.ink,15);
+  }else if(b.type==='sub'){
+   txt(b.text,L,y-6,17,'T',C.ink);
+  }else para(b.text,L,y,W,b.small?9.2:11.2,'R',b.small?C.muted:C.ink,b.small?13:16.5);
+  y=top-total;
+ }
+ function cover(p){
+  txt(String(p.kicker).toUpperCase(),L,y,8.2,'B',G.sage);
+  var ty=y-62;ty-=para(p.title,L,ty,W-60,46,'T',C.ink,52);
+  txt(p.subtitle,L+2,ty-6,20,'T',G.sage);
+  var top=ty-48,ph=250;rect(0,top-ph,612,ph,G.band);rect(0,top-ph,612,ph*0.42,'0.925 0.835 0.792');
+  emblem(306-100,top-ph+74,5.6,'0.627 0.451 0.165',5.2);
+  var n=p.candles.length,step=420/n;p.candles.forEach(function(c,i){flame(96+step*i+step/2,top-ph+26,c.lit?26:22,c.lit);});
+  var fy=top-ph-46;
+  p.facts.slice(0,2).forEach(function(it,i){var x=L+i*300;txt(String(it.label).toUpperCase(),x,fy,8.2,'B',G.sage);txt(it.value,x,fy-34,width(it.value,25,'T')>270?19:25,'T',i?C.ink:G.sage);});
+  txt(p.prepared,L,fy-72,10.6,'R',C.ink);
+ }
+ (model.pages||[]).forEach(function(p){
+  begin(p,false);
+  if(p.type==='cover'){cover(p);return;}
+  (p.blocks||[]).forEach(function(b){if(y-height(b)<(b.small?66:BOTTOM))begin(p,true);draw(b);});
+ });
+ if(!pages.length)begin({kicker:'Medspa Milestone',title:'Your personal guide',blocks:[]},false);
+ pages.forEach(function(pg,i){
+  pg.stream+=G.grey+' RG 0.7 w '+L+' 62 m '+R+' 62 l S\n';
+  pg.stream+=textCommand(String(model.owner||'YOUR PRACTICE').toUpperCase(),L,44,7.8,'B',G.sage);
+  var count=String(i+1).padStart(2,'0')+'  /  '+String(pages.length).padStart(2,'0');
+  pg.stream+=textCommand(count,R-width(count,8.4,'R'),44,8.4,'R',C.muted);
+ });
+ if(JSON.stringify(starts)!==JSON.stringify(pageOf)&&!pageOf.__second){starts.__second=true;return makeGuide(source,starts);}
+ return assemble(pages,{title:model.title||'Your personal opening guide',templateVersion:model.templateVersion||'guide-1',planHash:''});
+}
+function buildGuide(model){if(!model||!Array.isArray(model.pages))throw Error('A guide model is required.');return makeGuide(model);}
 function build(sections){return make({title:'Your launch companion',pages:[{title:'Your road to opening',kicker:'YOUR PERSONAL LAUNCH PLAN',blocks:(sections||[]).flatMap(function(s){return [{type:'item',title:s.title,text:(s.lines||[]).join('\n')}];})}]});}
 function buildPlan(plan,options){if(!root.MMReport)throw Error('Load launch-report.js before creating a canonical PDF.');return make(root.MMReport.sections(plan,options));}
- var api={version:RENDERER_VERSION,build:build,buildPlan:buildPlan,qrMatrix:qrMatrix};root.MMPdf=api;
+ var api={version:RENDERER_VERSION,build:build,buildPlan:buildPlan,buildGuide:buildGuide,qrMatrix:qrMatrix};root.MMPdf=api;
 if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window==='object'?window:globalThis);

@@ -9,6 +9,8 @@ import "../public/launch-engine-adapter.js";
 import "../public/launch-report.js";
 import "../public/launch-pdf.js";
 import "../public/launch-guide.js";
+import "../public/launch-guide-knowledge.js";
+import "../public/launch-guide-report.js";
 /* Staging-only saved-plan API. Never deploy until the security checklist is passed. */
 const DAY=86400000, COOKIE="__Host-mm_plan", LIMIT=32768;
 const allowed={
@@ -123,7 +125,9 @@ export function mailCopy(link,profile={},canonicalPlan=null,options={}){
  const priority=canonicalPlan?.items.find(i=>i.key===canonicalPlan.firstPriority?.itemKey);
  const quick=canonicalPlan?(priority?.action||"Open your workspace and review your starting point."):(profile.stage==="operating"?"Review recurring bills and upcoming renewals before adding new commitments.":profile.location==="secured"?"Review the requirements of your space and record existing equipment before ordering more.":profile.blocker==="digital"?"Check the capabilities already included in your existing tools before starting another subscription.":profile.blocker==="room"?"Confirm your intended services, room requirements and written quotes before buying equipment.":"Separate opening expenses, ongoing overhead and bills whose amounts are still unknown.");
  const why=canonicalPlan?.firstPriority?.why||"";
- return renderPlanEmail({link,firstName:options.firstName,services,title:priority?.title||'One useful next step',action:quick,why,hasReport:!!canonicalPlan,asOf:canonicalPlan?.asOf,preview:options.preview===true});
+ // When her opening guide is attached, the email and the guide name the same next step.
+ if(options.next?.title)return renderPlanEmail({link,firstName:options.firstName,services,title:options.next.title,action:options.next.action||'',why:'',hasReport:!!canonicalPlan,asOf:canonicalPlan?.asOf,preview:options.preview===true,guideAttached:options.guideAttached===true});
+ return renderPlanEmail({link,firstName:options.firstName,services,title:priority?.title||'One useful next step',action:quick,why,guideAttached:options.guideAttached===true,hasReport:!!canonicalPlan,asOf:canonicalPlan?.asOf,preview:options.preview===true});
 }
 export function createPlanReport(raw,{asOf,origin,unverified=false}={}){
  const snapshot=cleanSnapshot(raw,{lenient:true}),returnUrl=globalThis.MMReport.stableReturnUrl(origin);
@@ -137,11 +141,30 @@ export function createPlanReport(raw,{asOf,origin,unverified=false}={}){
  }
  const plan=globalThis.MMEngineAdapter.buildSnapshot(snapshot,{asOf});
  const pdf=globalThis.MMPdf.buildPlan(plan,{firstName:snapshot.firstName||"",returnUrl});
- return {plan,pdf,snapshot,returnUrl,filename:"medspa-milestone-launch-plan.pdf"};
+ // The opening guide is built from the same answers and saved progress. A failure here never blocks the report.
+ let guide=null,guidePdf="";
+ try{
+  guide=globalThis.MMGuide.build({answers:snapshot.answers,progress:snapshot.work?.guide,knowledge:globalThis.MMGuideKnowledge,asOf});
+  guidePdf=globalThis.MMPdf.buildGuide(globalThis.MMGuideReport.model({answers:snapshot.answers,guide,canonical:plan,firstName:snapshot.firstName||"",returnUrl}));
+ }catch(error){console.error("Opening guide unavailable:",error?.name||"Error");guide=null;guidePdf="";}
+ return {plan,pdf,snapshot,returnUrl,filename:"medspa-milestone-launch-plan.pdf",guide,guidePdf,guideFilename:"medspa-milestone-opening-guide.pdf"};
+}
+/* A setup request from a verified plan. Only maintained labels and her enumerated answers are printed. */
+export function setupRequestPayload({from,to,replyTo,decisionId,optionId,answers={}}){
+ const decision=(globalThis.MMGuideKnowledge.decisions||[]).find(d=>d.id===decisionId&&d.options.some(o=>o.weCanSetUp));
+ if(!decision)throw Error("Choose a setup we offer.");
+ const option=decision.options.find(o=>o.id===optionId&&o.weCanSetUp);
+ const reply=emailOf(replyTo);if(!reply)throw Error("A verified email is required.");
+ const roles={np:"Nurse practitioner",rn:"Registered nurse",md:"Physician",pa:"Physician assistant",esthetician:"Esthetician",other:"Other",unsure:"Not sure"};
+ const services=(Array.isArray(answers.services)?answers.services:[]).filter(x=>Object.hasOwn(emailLabels,x)).map(x=>emailLabels[x]).join(", ")||"Not given";
+ const state=allowed.region.includes(answers.region)&&answers.region!=="undecided"?answers.region:"Not given";
+ const text="SETUP REQUEST\n\nDecision: "+decision.title+"\nLeaning toward: "+(option?option.label:"No pick yet")+"\n\nRole: "+(roles[answers.role]||"Not given")+"\nState: "+state+"\nServices: "+services+"\n\nReply to this email to reach her at "+reply+".\nSent from a verified Medspa Milestone plan.";
+ return {from,to:[to],reply_to:reply,subject:"Setup request: "+decision.title,text};
 }
 export function reportEmailPayload({from,to,link,report}){
  if(!report?.pdf?.startsWith("%PDF-")||!report.plan)throw Error("A generated plan report is required.");
- return {from,to:[to],...mailCopy(link,report.snapshot.answers,report.plan,{firstName:report.snapshot.firstName}),attachments:[{filename:report.filename,content:btoa(report.pdf)}]};
+ const hasGuide=typeof report.guidePdf==="string"&&report.guidePdf.startsWith("%PDF-"),next=hasGuide?report.guide?.next:null;
+ return {from,to:[to],...mailCopy(link,report.snapshot.answers,report.plan,{firstName:report.snapshot.firstName,guideAttached:hasGuide,next:next?{title:next.title,action:next.kind==="decision"?"We recommend a good choice. You decide.":next.why}:null}),attachments:[{filename:report.filename,content:btoa(report.pdf)},...(hasGuide?[{filename:report.guideFilename,content:btoa(report.guidePdf)}]:[])]};
 }
 async function issue(env,id,email,targetView="results"){
  const saved=await query(env,'SELECT snapshot,verified_at FROM practice_plans WHERE id=?',id).first();if(!saved)throw Error('Plan not found');
@@ -168,6 +191,17 @@ export default {async fetch(req,env,ctx){
   if(!await rate(env,"report:"+p.id,20))return json({error:"Too many report downloads. Try again later."},429);
   const report=createPlanReport(JSON.parse(p.snapshot),{asOf:new Date().toISOString().slice(0,10),origin:env.PLAN_ORIGIN});
   return new Response(report.pdf,{headers:{"Content-Type":"application/pdf","Content-Disposition":'attachment; filename="'+report.filename+'"',"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","X-Plan-Revision":String(p.revision)}});
+ }
+ if(path==="/api/plan/setup-request"&&req.method==="POST"){
+  const p=await session(req,env);if(!p)return json({error:"Save your plan by email first."},401);
+  const inbox=emailOf(env.SETUP_REQUEST_EMAIL);if(!inbox)return json({error:"Setup requests are not open yet."},503);
+  const b=await body(req);if(typeof b.decision!=="string"||b.option!==undefined&&typeof b.option!=="string")return json({error:"Choose a setup we offer."},400);
+  if(!await rate(env,"setup:"+p.id,5))return json({error:"Too many requests. We already have yours."},429);
+  const owner=await query(env,"SELECT email FROM practice_plans WHERE id=?",p.id).first();
+  let payload;try{payload=setupRequestPayload({from:env.PLAN_FROM_EMAIL,to:inbox,replyTo:owner?.email,decisionId:b.decision,optionId:b.option||"",answers:JSON.parse(p.snapshot).answers});}catch(error){return json({error:"Choose a setup we offer."},400);}
+  const sent=await fetch("https://api.resend.com/emails",{method:"POST",headers:{Authorization:"Bearer "+env.RESEND_API_KEY,"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  if(!sent.ok){console.error("Setup request email failed:",sent.status);return json({error:"We could not send that just now. Please try again."},502);}
+  return json({ok:true},202);
  }
  if(path==="/api/plan/follow-up"&&req.method==="POST"){const p=await session(req,env);if(!p)return json({error:"Open your verified plan first."},401);const b=await body(req);if(typeof b.enabled!=="boolean")return json({error:"Choose whether to receive optional emails."},400);return json(await setPreference(env,p.id,b.enabled));}
  if(path==="/api/plan/test-checkout"&&req.method==="POST"){const p=await session(req,env);if(!p)return json({error:"Open your verified plan first."},401);if(!checkoutConfig(env))return json({error:"Test checkout is disabled."},503);if(await access(env,p.id)!=="free-saved")return json({error:"This plan already has access."},409);return json(await startTestCheckout(env,p));}

@@ -13,7 +13,9 @@ The first version is built as a **guide layer beside the engine**, not inside it
 | `public/launch-guide.js` | `MMGuide`: pure and deterministic. `build({answers, progress, knowledge, asOf})` returns areas, decisions, steps with dates, unlock state, the calendar and the compliance list. Small functions return updated progress (`choose`, `setStep`, `moveStep`, `setBlank`, `setComply`, `openArea`) |
 | `public/launch-guide-view.js`, `launch-guide.css` | The screens: Today, an area, a decision, the unlock moment, Plan, Stay compliant, My practice |
 | `public/launch-app.js` | Wiring only. Without the guide files the workspace behaves exactly as before |
-| `tests/guide.test.mjs` | 18 tests |
+| `public/launch-guide-report.js` | Turns a built guide into the page model for the opening guide PDF |
+| `public/launch-pdf.js` (`buildGuide`) | Draws that model: ten pages, embedded fonts, links, a QR code. The older `buildPlan` report is unchanged byte for byte |
+| `tests/guide.test.mjs`, `tests/guide-delivery.test.mjs` | 26 tests |
 
 Why beside the engine: the engine's knowledge pipeline has immutable releases, material versions and a plan hash that the PDF and saved plans depend on. Putting decisions and steps into it now would have changed every plan hash and the 141 existing tests for no user benefit. The guide follows the same rules (reviewed JSON, sources on vendor links, no clock, unknown is never assumed) and can be merged into the snapshot later.
 
@@ -25,7 +27,9 @@ Differences from the proposal below:
 - A validator rule rejects compliance wording that says "compliant", "approved" or "certified".
 - Only the area she is working on puts steps into her week and calendar. Other open areas show one target date.
 
-Still open from the proposal: uploads, email reminders, real provider lists, the guide in the PDF, and merging the libraries into the engine snapshot.
+Added in the second pass: `insurers` in `guide.json` (each entry needs a dated source and neutral wording, enforced by the validator), `MMGuide.ics` for a calendar file, and `POST /api/plan/setup-request` on the server, which requires a verified plan session, is rate-limited, stores nothing, and prints only maintained labels.
+
+Still open from the proposal: uploads, email reminders, and merging the libraries into the engine snapshot.
 
 ## Where the engine stands
 

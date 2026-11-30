@@ -78,11 +78,12 @@ test('PDF escapes literals and safely continues unusually long content',()=>{
 test('Resend payload attaches server-generated report; private key appears only in email',()=>{
  const r=report(),token='b'.repeat(64),link=ORIGIN+'/assessment.html#access='+token;
  const payload=reportEmailPayload({from:'Medspa <plans@example.com>',to:'emma@example.com',link,report:r});
- assert.equal(payload.attachments.length,1);
+ assert.equal(payload.attachments.length,2);
+ const guide=Buffer.from(payload.attachments[1].content,'base64').toString('ascii');
+ assert.equal(payload.attachments[1].filename,'medspa-milestone-opening-guide.pdf');assert.equal(guide,r.guidePdf);assert.ok(guide.startsWith('%PDF-'));assert.ok(!guide.includes(token),'the private link never appears in the guide');
  const attached=Buffer.from(payload.attachments[0].content,'base64').toString('ascii');
  assert.equal(attached,r.pdf);assert.ok(!attached.includes(token));assert.ok(payload.text.includes(token));
- assert.ok(payload.text.includes(r.plan.firstPriority.why));
- const priority=r.plan.items.find(i=>i.key===r.plan.firstPriority.itemKey);assert.ok(payload.html.includes(priority.title));
+ assert.ok(payload.html.includes(r.guide.next.title.replace(/'/g,'&#39;')));
  assert.ok(payload.text.includes('report is attached'));assert.equal(payload.attachments[0].filename,'medspa-milestone-launch-plan.pdf');
  const altered=structuredClone(r.plan);altered.firstPriority.why='<script>bad</script>';altered.items.find(i=>i.key===altered.firstPriority.itemKey).title='<b>unsafe</b>';
  const email=mailCopy(link,r.snapshot.answers,altered);assert.ok(!email.html.includes('<script>'));assert.ok(email.html.includes('&lt;script&gt;'));
