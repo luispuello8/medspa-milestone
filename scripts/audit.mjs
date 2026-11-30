@@ -16,6 +16,7 @@ export const REVIEW_DAYS = 31;
 const arr = v => (Array.isArray(v) ? v : []);
 const days = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000);
 const money = n => '$' + (Number.isInteger(n) ? n.toLocaleString('en-US') : n.toFixed(2));
+export const observationKey = w => JSON.stringify([w.recordId||'',w.sourceId||'',w.text,w.price??null,w.minutes??null]);
 
 export function auditIndex(library, ledger) {
   const rows = new Map();
@@ -25,11 +26,11 @@ export function auditIndex(library, ledger) {
     if (!existing) r.records.push(Object.assign({ id }, what));
     else {
       existing.sources = [...new Set([...arr(existing.sources), ...arr(what.sources)])];
-      if (what.readOn && (!existing.readOn || what.readOn < existing.readOn)) existing.readOn = what.readOn;
+      existing.readOn = existing.readOn && what.readOn ? (existing.readOn < what.readOn ? existing.readOn : what.readOn) : '';
       if (what.severity === 'high') existing.severity = 'high';
     }
   };
-  const want = (r, w) => { if (!r.wants.some(x => x.text === w.text && x.price === w.price && x.minutes === w.minutes)) r.wants.push(w); };
+  const want = (r, w) => { if (!r.wants.some(x => observationKey(x) === observationKey(w))) r.wants.push(w); };
 
   const sourceRow = new Map(), sourceDates = new Map();
   arr(library.sources).forEach(s => {
@@ -84,9 +85,11 @@ export function auditEvents(index, pages, run) {
       else if (page.movedTo) { event.status = 'moved'; event.candidateObservation = { movedTo: page.movedTo }; event.note = /login|signin|sign-in|account/i.test(page.movedTo) ? 'The address now leads to a sign-in page.' : 'The address now leads somewhere else.'; }
       else if (!mine.length) { event.status = 'not_checked'; event.note = rec.status === 'published' ? 'The page loads. Nothing was recorded from it to compare.' : 'Not published, so nothing is expected of the page.'; }
       else {
-        const gone = mine.filter(w => arr(page.missing).includes(w.text));
+        const found = w => Array.isArray(page.foundKeys) ? page.foundKeys.includes(observationKey(w)) : arr(page.found).includes(w.text);
+        const missing = w => Array.isArray(page.missingKeys) ? page.missingKeys.includes(observationKey(w)) : arr(page.missing).includes(w.text);
+        const gone = mine.filter(missing);
         if (gone.length) { event.status = 'changed'; event.candidateObservation = { noLongerShown: gone.map(w => w.text) }; event.note = 'Recorded words or price are no longer on the page. A person needs to read it before anything is updated.'; }
-        else if (mine.every(w => arr(page.found).includes(w.text))) { event.status = 'unchanged'; event.note = 'The recorded words are still on the page. This is not a review of the claim.'; }
+        else if (mine.every(found)) { event.status = 'unchanged'; event.note = 'The recorded words are still on the page. This is not a review of the claim.'; }
         else { event.status = 'not_checked'; event.note = 'The browser did not report every expected observation. No verification date is advanced.'; }
       }
       // A record that is not published has nothing at stake: note it, do not raise it.
