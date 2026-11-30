@@ -1,0 +1,907 @@
+{
+  "schema": "lean-opening-baskets-draft-1",
+  "status": "draft_not_promoted",
+  "asOf": "2026-11-30",
+  "baseline": "2026-11-30.library.3",
+  "sources": [
+    {
+      "id": "lean2:abb-catalog",
+      "url": "https://aestheticbackbar.com/product-category/facial-kits",
+      "shows": [
+        "There’s no minimum on back bar products."
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_index_or_opened_text",
+      "note": "No-minimum statement for backbar; verify account eligibility, shipping and returns."
+    },
+    {
+      "id": "lean2:abb-essential",
+      "url": "https://aestheticbackbar.com/product/professional-facial-kit-for-estheticians",
+      "shows": [
+        "Only $299.95 Value $325.01",
+        "SKU: ABBSK08",
+        "Daily Refine Cleanser",
+        "Gentle Clarifying Toner",
+        "Revitalizing Enzyme Mask",
+        "Light Moisture Cream"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_index_or_opened_text",
+      "note": "Page labels $325.01 as value, not normal kit price. Public offer displayed as sale; no end date found."
+    },
+    {
+      "id": "lean2:abb-full",
+      "url": "https://aestheticbackbar.com/product/starter-treatment-kit-estheticians",
+      "shows": [
+        "$481.33",
+        "$449.95",
+        "Only $449.50",
+        "Includes full-size professional products"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_index_or_opened_text",
+      "note": "Conflicting sale amounts; hold price. Crossed-out $481.33 is described as value."
+    },
+    {
+      "id": "lean2:abb-acne",
+      "url": "https://aestheticbackbar.com/product/clarifying-purifying-facial-treatment-kit",
+      "shows": [
+        "$170.73",
+        "$159.95",
+        "SKU: ABBSK04",
+        "Daily Refine Cleanser",
+        "Gentle Clarifying Toner",
+        "Revitalizing Enzyme Mask",
+        "Light Moisture Cream"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_index_or_opened_text",
+      "note": "Sale display without expiry, compare overlap with Essential kit. No regular amount assumed."
+    },
+    {
+      "id": "lean2:abb-hydration",
+      "url": "https://aestheticbackbar.com/product/professional-hydration-treatment-products",
+      "shows": [
+        "$151.29",
+        "$139.95",
+        "SKU: ABBSK50",
+        "five treatment-room essentials"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_index_or_opened_text",
+      "note": "Sale display; five skincare items, not complete opening inventory."
+    },
+    {
+      "id": "lean2:abb-derma",
+      "url": "https://aestheticbackbar.com/product/dermaplaning-skincare-kit",
+      "shows": [
+        "SKU: ABBSK11",
+        "$249.95",
+        "pre- and post-dermaplaning skin support"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_index_or_opened_text",
+      "note": "Skincare package, not a blade/tool kit or a determination of clinical eligibility."
+    },
+    {
+      "id": "lean2:dermatude",
+      "url": "https://dermatudeusa.com/pages/opening-order",
+      "shows": [
+        "Backbar Starter – Starting at $500",
+        "7 salon-size essentials"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_index_or_opened_text",
+      "note": "Starting-price observation only. Do not confuse skincare package with device purchase."
+    },
+    {
+      "id": "lean2:dbh",
+      "url": "https://pro.dermaestheticsusa.com/collections/opening-packages",
+      "shows": [
+        "Discovery Treatment Kit $250",
+        "Wholesale Opening Package $1,275",
+        "Elite Opening Package $3,600",
+        "Licensed professionals only"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_index_or_opened_text",
+      "note": "Peel-oriented programs: hold for later chemical-peel research and eligibility review, not a substitute for basic facial supplies."
+    },
+    {
+      "id": "lean2:simplebody",
+      "url": "https://simplebodyproducts.com/pages/wholesalers",
+      "shows": [
+        "There is no opening or reorder minimum.",
+        "Wholesale orders of $200 or more receive free shipping."
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_index_or_opened_text",
+      "note": "Professional credentials required; pricing and delivery confirmation outstanding."
+    },
+    {
+      "id": "lean2:nutrivamos",
+      "url": "https://www.nutrivamospro.com/",
+      "shows": [
+        "No opening order minimum",
+        "Explora Kit",
+        "$152.00 $190.00",
+        "Limit 1 per order"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_index_or_opened_text",
+      "note": "Vendor says one-time discounted retail evaluation offer; not wholesale cost."
+    },
+    {
+      "id": "lean2:spa-elegance",
+      "url": "https://spaelegance.com/products/aesthetics-supply-kit",
+      "shows": [
+        "SKU: AKAS10",
+        "$65.75",
+        "30 pk facial sponges",
+        "24 ct. disposable headbands",
+        "12 pk bleachsafe white hand towels"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_index_or_opened_text",
+      "note": "Public listed price, normal status and delivered terms unconfirmed. Mixed reusable and disposable items; not complete safety supplies."
+    },
+    {
+      "id": "lean2:universal-kit",
+      "url": "https://www.universalcompanies.com/products/facial-supply-essentials-kit",
+      "shows": [
+        "SKU:NB320",
+        "Log In for Pricing $67.04",
+        "75 ct.",
+        "temporarily out of stock"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_index_or_opened_text",
+      "note": "Account-gated with numeric display; not usable as confirmed price. Verify availability."
+    },
+    {
+      "id": "lean2:universal-wipes",
+      "url": "https://www.universalcompanies.com/products/dukal-4-ply-beauty-wipes-4x-4-200-ct",
+      "shows": [
+        "SKU:DK005",
+        "Log In for Pricing $9.95",
+        "200 wipes per pack"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_index_or_opened_text",
+      "note": "Single pack vs case options; price tier/variant unverified."
+    },
+    {
+      "id": "lean2:universal-headbands",
+      "url": "https://www.universalcompanies.com/products/spa-essentials-disposable-headbands-48pc",
+      "shows": [
+        "SKU:C263T",
+        "Log In for Pricing $26.95",
+        "48 ct"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_index_or_opened_text",
+      "note": "Account/variant gated. No verified professional cost."
+    },
+    {
+      "id": "lean2:universal-sponges",
+      "url": "https://www.universalcompanies.com/products/complete-pro-round-compressed-sponge-white-275d-x-5-16-75-pack",
+      "shows": [
+        "SKU:CP158",
+        "Log In for Pricing $37.50",
+        "75 ct",
+        "Single-use."
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_index_or_opened_text",
+      "note": "Color and case variants; do not assume displayed amount is professional price."
+    },
+    {
+      "id": "lean2:spasbest",
+      "url": "https://www.spasbest.com/spasupplies.html",
+      "shows": [
+        "Round Compressed Facial Sponges 24/pk",
+        "AS101",
+        "$11.75",
+        "Login with your PRO account to purchase"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_index_or_opened_text",
+      "note": "Alternative small pack; confirm signed-in price and shipping."
+    }
+  ],
+  "brands": [
+    {
+      "id": "brand:aesthetic-back-bar",
+      "name": "Aesthetic Back Bar",
+      "kind": "skincare",
+      "sources": [
+        "lean2:abb-catalog"
+      ],
+      "account": "No minimum for backbar products advertised; confirm order eligibility and shipping.",
+      "status": "draft"
+    },
+    {
+      "id": "brand:dermatude",
+      "name": "Dermatude",
+      "kind": "skincare",
+      "sources": [
+        "lean2:dermatude"
+      ],
+      "account": "US opening packages published; verify account and exact configuration.",
+      "status": "draft"
+    },
+    {
+      "id": "brand:dbh",
+      "name": "Dermaesthetics Beverly Hills",
+      "kind": "skincare",
+      "sources": [
+        "lean2:dbh"
+      ],
+      "account": "License verification before shipping; keep peel-oriented packages outside automated facial recommendations.",
+      "status": "draft"
+    },
+    {
+      "id": "brand:simple-body",
+      "name": "Simple Body",
+      "kind": "skincare",
+      "sources": [
+        "lean2:simplebody"
+      ],
+      "account": "No opening or reorder minimum advertised; credentials required.",
+      "status": "draft"
+    },
+    {
+      "id": "brand:nutrivamos",
+      "name": "Nutrívamos Pro",
+      "kind": "skincare",
+      "sources": [
+        "lean2:nutrivamos"
+      ],
+      "account": "No opening order minimum advertised; confirm wholesale prices separately.",
+      "status": "draft"
+    },
+    {
+      "id": "brand:spa-elegance",
+      "name": "Spa Elegance",
+      "kind": "supplies",
+      "sources": [
+        "lean2:spa-elegance"
+      ],
+      "account": "Professional supply seller; verify shipping and current product availability.",
+      "status": "draft"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod:abb-essential",
+      "brand": "brand:aesthetic-back-bar",
+      "name": "Must Haves Professional Facial Kit",
+      "kind": "bundle",
+      "sku": "ABBSK08",
+      "source": "lean2:abb-essential",
+      "package": {
+        "count": 13,
+        "unit": "listed full-size skincare products"
+      },
+      "priceObservations": [
+        {
+          "amount": 299.95,
+          "kind": "promo",
+          "terms": "Sale-marked public listing; expiry not provided; hold numeric promotion until reviewed",
+          "source": "lean2:abb-essential"
+        }
+      ],
+      "comparisonValue": 325.01,
+      "comparisonBasis": "vendor stated combined value, not regular kit price",
+      "note": "Signature and customized facial exploration; verify all requirements and missing supplies.",
+      "currency": "USD",
+      "status": "draft",
+      "readOn": "2026-11-30",
+      "visual": {
+        "referencePage": "https://aestheticbackbar.com/product/professional-facial-kit-for-estheticians",
+        "rights": "reference",
+        "localImage": null,
+        "fallback": "kit"
+      }
+    },
+    {
+      "id": "prod:abb-full",
+      "brand": "brand:aesthetic-back-bar",
+      "name": "Starter Treatment Kit Complete Full Size",
+      "kind": "bundle",
+      "source": "lean2:abb-full",
+      "priceObservations": [],
+      "withheld": "Header $449.95 conflicts with body $449.50. $481.33 is vendor value, not confirmed regular price.",
+      "note": "Larger full-size collection. Compare component overlap rather than buy alongside smaller kit.",
+      "currency": "USD",
+      "status": "draft",
+      "readOn": "2026-11-30",
+      "visual": {
+        "referencePage": "https://aestheticbackbar.com/product/starter-treatment-kit-estheticians",
+        "rights": "reference",
+        "localImage": null,
+        "fallback": "kit"
+      }
+    },
+    {
+      "id": "prod:abb-clarifying",
+      "brand": "brand:aesthetic-back-bar",
+      "name": "Clarifying & Purifying Facial Treatment Kit",
+      "kind": "bundle",
+      "sku": "ABBSK04",
+      "source": "lean2:abb-acne",
+      "package": {
+        "count": 7,
+        "unit": "listed full-size products"
+      },
+      "priceObservations": [
+        {
+          "amount": 159.95,
+          "kind": "promo",
+          "terms": "Sale-marked public listing; expiry unknown; hold numeric promotion until reviewed",
+          "source": "lean2:abb-acne"
+        }
+      ],
+      "comparisonValue": 170.73,
+      "comparisonBasis": "crossed-out amount, not independently established regular price",
+      "currency": "USD",
+      "status": "draft",
+      "readOn": "2026-11-30",
+      "visual": {
+        "referencePage": "https://aestheticbackbar.com/product/clarifying-purifying-facial-treatment-kit",
+        "rights": "reference",
+        "localImage": null,
+        "fallback": "kit"
+      }
+    },
+    {
+      "id": "prod:abb-hydration",
+      "brand": "brand:aesthetic-back-bar",
+      "name": "Hydration Set",
+      "kind": "bundle",
+      "sku": "ABBSK50",
+      "source": "lean2:abb-hydration",
+      "package": {
+        "count": 5,
+        "unit": "listed items"
+      },
+      "priceObservations": [
+        {
+          "amount": 139.95,
+          "kind": "promo",
+          "terms": "Sale-marked public listing; expiry unknown; hold numeric promotion until reviewed",
+          "source": "lean2:abb-hydration"
+        }
+      ],
+      "comparisonValue": 151.29,
+      "comparisonBasis": "crossed-out amount; not verified regular price",
+      "currency": "USD",
+      "status": "draft",
+      "readOn": "2026-11-30",
+      "visual": {
+        "referencePage": "https://aestheticbackbar.com/product/professional-hydration-treatment-products",
+        "rights": "reference",
+        "localImage": null,
+        "fallback": "kit"
+      }
+    },
+    {
+      "id": "prod:abb-dermaplaning",
+      "brand": "brand:aesthetic-back-bar",
+      "name": "Dermaplaning Skincare Kit",
+      "kind": "bundle",
+      "sku": "ABBSK11",
+      "source": "lean2:abb-derma",
+      "priceObservations": [],
+      "note": "Skincare support only; not evidence of included dermaplaning device or blades.",
+      "currency": "USD",
+      "status": "draft",
+      "readOn": "2026-11-30",
+      "visual": {
+        "referencePage": "https://aestheticbackbar.com/product/dermaplaning-skincare-kit",
+        "rights": "reference",
+        "localImage": null,
+        "fallback": "kit"
+      }
+    },
+    {
+      "id": "prod:dermatude-backbar",
+      "brand": "brand:dermatude",
+      "name": "Backbar Starter",
+      "kind": "bundle",
+      "source": "lean2:dermatude",
+      "package": {
+        "count": 7,
+        "unit": "salon-size products"
+      },
+      "priceObservations": [],
+      "withheld": "Starting at $500 is not a fixed full package price. Request exact quote.",
+      "currency": "USD",
+      "status": "draft",
+      "readOn": "2026-11-30",
+      "visual": {
+        "referencePage": "https://dermatudeusa.com/pages/opening-order",
+        "rights": "reference",
+        "localImage": null,
+        "fallback": "kit"
+      }
+    },
+    {
+      "id": "prod:dbh-discovery",
+      "brand": "brand:dbh",
+      "name": "Discovery Treatment Kit",
+      "kind": "kit",
+      "source": "lean2:dbh",
+      "priceObservations": [
+        {
+          "amount": 250,
+          "kind": "wholesale",
+          "basis": "Public package price for licensed professionals",
+          "per": "once",
+          "source": "lean2:dbh"
+        }
+      ],
+      "note": "Peel-oriented trial package, missing standalone recovery and protection stock; do not use for basic facial launch by default.",
+      "currency": "USD",
+      "status": "held",
+      "readOn": "2026-11-30",
+      "visual": {
+        "referencePage": "https://pro.dermaestheticsusa.com/collections/opening-packages",
+        "rights": "reference",
+        "localImage": null,
+        "fallback": "kit"
+      }
+    },
+    {
+      "id": "prod:dbh-wholesale",
+      "brand": "brand:dbh",
+      "name": "Wholesale Opening Package",
+      "kind": "bundle",
+      "source": "lean2:dbh",
+      "priceObservations": [
+        {
+          "amount": 1275,
+          "kind": "wholesale",
+          "basis": "Public package price for licensed professionals",
+          "per": "once",
+          "source": "lean2:dbh"
+        }
+      ],
+      "note": "Peel-oriented and contains retail inventory; future research only.",
+      "currency": "USD",
+      "status": "held",
+      "readOn": "2026-11-30",
+      "visual": {
+        "referencePage": "https://pro.dermaestheticsusa.com/collections/opening-packages",
+        "rights": "reference",
+        "localImage": null,
+        "fallback": "kit"
+      }
+    },
+    {
+      "id": "prod:dbh-elite",
+      "brand": "brand:dbh",
+      "name": "Elite Opening Package",
+      "kind": "bundle",
+      "source": "lean2:dbh",
+      "priceObservations": [
+        {
+          "amount": 3600,
+          "kind": "wholesale",
+          "basis": "Public package price for licensed professionals",
+          "per": "once",
+          "source": "lean2:dbh"
+        }
+      ],
+      "note": "Expanded peel and retail program; conditional ongoing purchasing commitments need confirmation. Not a lean default.",
+      "currency": "USD",
+      "status": "held",
+      "readOn": "2026-11-30",
+      "visual": {
+        "referencePage": "https://pro.dermaestheticsusa.com/collections/opening-packages",
+        "rights": "reference",
+        "localImage": null,
+        "fallback": "kit"
+      }
+    },
+    {
+      "id": "prod:nutrivamos-explora",
+      "brand": "brand:nutrivamos",
+      "name": "Explora Kit",
+      "kind": "sample",
+      "source": "lean2:nutrivamos",
+      "priceObservations": [
+        {
+          "amount": 190,
+          "kind": "retail",
+          "basis": "Vendor describes full retail evaluation price",
+          "per": "once",
+          "source": "lean2:nutrivamos"
+        },
+        {
+          "amount": 152,
+          "kind": "promo",
+          "terms": "One per order, one-time discounted retail evaluation; confirm expiry",
+          "source": "lean2:nutrivamos"
+        }
+      ],
+      "note": "Evaluation only, not established opening wholesale stock.",
+      "currency": "USD",
+      "status": "draft",
+      "readOn": "2026-11-30",
+      "visual": {
+        "referencePage": "https://www.nutrivamospro.com/",
+        "rights": "reference",
+        "localImage": null,
+        "fallback": "kit"
+      }
+    },
+    {
+      "id": "prod:spa-elegance-akas10",
+      "brand": "brand:spa-elegance",
+      "name": "Aesthetics Supply Kit",
+      "kind": "kit",
+      "sku": "AKAS10",
+      "source": "lean2:spa-elegance",
+      "priceObservations": [],
+      "publicListedCandidate": 65.75,
+      "packageSummary": "30 sponges, 24 disposable headbands, 12 hand towels, bowls, brush, applicator sticks and other supplies",
+      "note": "Normal price not established. Optional mixed supply kit; compare included items against existing purchases and needed sanitation stock.",
+      "currency": "USD",
+      "status": "draft",
+      "readOn": "2026-11-30",
+      "visual": {
+        "referencePage": "https://spaelegance.com/products/aesthetics-supply-kit",
+        "rights": "reference",
+        "localImage": null,
+        "fallback": "kit"
+      }
+    },
+    {
+      "id": "prod:universal-nb320",
+      "seller": "Universal Companies",
+      "name": "Facial Supply Essentials Kit",
+      "kind": "kit",
+      "sku": "NB320",
+      "source": "lean2:universal-kit",
+      "priceObservations": [
+        {
+          "kind": "account",
+          "source": "lean2:universal-kit"
+        }
+      ],
+      "withheld": "$67.04 displayed next to login gate; temporarily out of stock wording. Do not use in budget.",
+      "packageSummary": "Sponges, wipes, cotton rounds, swabs, headbands; verify included variants and stock.",
+      "currency": "USD",
+      "status": "draft",
+      "readOn": "2026-11-30",
+      "visual": {
+        "referencePage": "https://www.universalcompanies.com/products/facial-supply-essentials-kit",
+        "rights": "reference",
+        "localImage": null,
+        "fallback": "kit"
+      }
+    },
+    {
+      "id": "prod:dukal-dk005",
+      "seller": "Universal Companies",
+      "brandCandidate": "Dukal",
+      "name": "4-ply beauty wipes, 4 x 4",
+      "kind": "consumable",
+      "sku": "DK005",
+      "source": "lean2:universal-wipes",
+      "pack": {
+        "count": 200,
+        "unit": "wipes"
+      },
+      "priceObservations": [
+        {
+          "kind": "account",
+          "source": "lean2:universal-wipes"
+        }
+      ],
+      "withheld": "Displayed $9.95 not verified at signed-in price/pack variant.",
+      "currency": "USD",
+      "status": "draft",
+      "readOn": "2026-11-30",
+      "visual": {
+        "referencePage": "https://www.universalcompanies.com/products/dukal-4-ply-beauty-wipes-4x-4-200-ct",
+        "rights": "reference",
+        "localImage": null,
+        "fallback": "supply"
+      }
+    },
+    {
+      "id": "prod:spa-essentials-c263t",
+      "seller": "Universal Companies",
+      "brandCandidate": "Spa Essentials",
+      "name": "Disposable headbands",
+      "kind": "consumable",
+      "sku": "C263T",
+      "source": "lean2:universal-headbands",
+      "pack": {
+        "count": 48,
+        "unit": "headbands"
+      },
+      "priceObservations": [
+        {
+          "kind": "account",
+          "source": "lean2:universal-headbands"
+        }
+      ],
+      "withheld": "Displayed $26.95 not verified at signed-in price/pack variant.",
+      "currency": "USD",
+      "status": "draft",
+      "readOn": "2026-11-30",
+      "visual": {
+        "referencePage": "https://www.universalcompanies.com/products/spa-essentials-disposable-headbands-48pc",
+        "rights": "reference",
+        "localImage": null,
+        "fallback": "supply"
+      }
+    },
+    {
+      "id": "prod:complete-pro-cp158",
+      "seller": "Universal Companies",
+      "brandCandidate": "Complete Pro",
+      "name": "Round compressed facial sponges",
+      "kind": "consumable",
+      "sku": "CP158",
+      "source": "lean2:universal-sponges",
+      "pack": {
+        "count": 75,
+        "unit": "sponges"
+      },
+      "priceObservations": [
+        {
+          "kind": "account",
+          "source": "lean2:universal-sponges"
+        }
+      ],
+      "withheld": "Displayed $37.50 not verified at signed-in price/variant. Single use.",
+      "currency": "USD",
+      "status": "draft",
+      "readOn": "2026-11-30",
+      "visual": {
+        "referencePage": "https://www.universalcompanies.com/products/complete-pro-round-compressed-sponge-white-275d-x-5-16-75-pack",
+        "rights": "reference",
+        "localImage": null,
+        "fallback": "supply"
+      }
+    },
+    {
+      "id": "prod:spasbest-as101",
+      "seller": "Spa's Best",
+      "name": "Round compressed facial sponges",
+      "kind": "consumable",
+      "sku": "AS101",
+      "source": "lean2:spasbest",
+      "pack": {
+        "count": 24,
+        "unit": "sponges"
+      },
+      "priceObservations": [
+        {
+          "kind": "account",
+          "source": "lean2:spasbest"
+        }
+      ],
+      "withheld": "$11.75 displayed with professional-account gate. Verify actual quote; smaller pack may protect cash.",
+      "currency": "USD",
+      "status": "draft",
+      "readOn": "2026-11-30",
+      "visual": {
+        "referencePage": "https://www.spasbest.com/spasupplies.html",
+        "rights": "reference",
+        "localImage": null,
+        "fallback": "supply"
+      }
+    }
+  ],
+  "links": [
+    {
+      "subject": "brand:aesthetic-back-bar",
+      "service": "skin",
+      "treatments": [
+        "trt:signature",
+        "trt:hydrating",
+        "trt:acne",
+        "trt:dermaplaning"
+      ],
+      "relation": "explore",
+      "status": "draft"
+    },
+    {
+      "subject": "prod:abb-essential",
+      "service": "skin",
+      "treatments": [
+        "trt:signature"
+      ],
+      "relation": "explore",
+      "status": "draft"
+    },
+    {
+      "subject": "prod:abb-clarifying",
+      "service": "skin",
+      "treatments": [
+        "trt:acne"
+      ],
+      "relation": "explore",
+      "status": "draft"
+    },
+    {
+      "subject": "prod:abb-hydration",
+      "service": "skin",
+      "treatments": [
+        "trt:hydrating"
+      ],
+      "relation": "explore",
+      "status": "draft"
+    },
+    {
+      "subject": "prod:abb-dermaplaning",
+      "service": "skin",
+      "treatments": [
+        "trt:dermaplaning"
+      ],
+      "relation": "explore",
+      "status": "draft"
+    }
+  ],
+  "overlapCandidates": [
+    {
+      "from": "prod:abb-essential",
+      "to": "prod:abb-clarifying",
+      "kind": "bundle_overlap_candidate",
+      "sources": [
+        "lean2:abb-essential",
+        "lean2:abb-acne"
+      ],
+      "exactNamedSizeMatches": [
+        {
+          "name": "Daily Refine Cleanser",
+          "amount": 8,
+          "unit": "oz"
+        },
+        {
+          "name": "Gentle Clarifying Toner",
+          "amount": 8,
+          "unit": "oz"
+        },
+        {
+          "name": "Revitalizing Enzyme Mask",
+          "amount": 4,
+          "unit": "oz"
+        },
+        {
+          "name": "Light Moisture Cream",
+          "amount": 4,
+          "unit": "oz"
+        }
+      ],
+      "sameFamilyDifferentQuantity": [
+        {
+          "name": "Balance Serum",
+          "from": "2 oz",
+          "to": "50 mL"
+        }
+      ],
+      "note": "Match named size, then confirm SKU/formulation. Do not silently remove a kit or component or presume treatment compatibility. Ask whether existing products are adequate before purchasing a second bundle."
+    }
+  ],
+  "baskets": [
+    {
+      "id": "scenario:basic-room-listed-example",
+      "status": "illustration_only",
+      "items": [
+        {
+          "ledger": "MMV-027",
+          "quantity": 1,
+          "recordedListedAmount": 479,
+          "basis": "Listed cash price",
+          "label": "Elegance manual",
+          "source": "https://www.spaandequipment.com/products/elegance-spa-massage-facial-bed-and-table"
+        },
+        {
+          "ledger": "MMV-064",
+          "quantity": 1,
+          "recordedListedAmount": 99,
+          "basis": "Listed cash price",
+          "label": "Round 5x magnifying lamp",
+          "source": "https://www.spaandequipment.com/products/round-5x-diopter-magnifying-lamp"
+        },
+        {
+          "ledger": "MMV-067",
+          "quantity": 1,
+          "recordedListedAmount": 79,
+          "basis": "Listed cash price",
+          "label": "Econo hydraulic stool",
+          "source": "https://www.spaandequipment.com/products/econo-hydraulic-stool"
+        },
+        {
+          "ledger": "MMV-070",
+          "quantity": 1,
+          "recordedListedAmount": 79,
+          "basis": "Listed cash price",
+          "label": "Steel tray cart",
+          "source": "https://www.spaandequipment.com/products/salon-tray-cart-trolley-steel-removable"
+        },
+        {
+          "ledger": "MMV-073",
+          "quantity": 1,
+          "recordedListedAmount": 189,
+          "basis": "Listed cash price",
+          "label": "Pro single drawer cart",
+          "source": "https://www.spaandequipment.com/products/pro-single-drawer-cart"
+        },
+        {
+          "ledger": "MMV-075",
+          "quantity": 1,
+          "recordedListedAmount": 20.99,
+          "basis": "Listed cash price",
+          "label": "Microfiber towels, 10 count",
+          "source": "https://www.spaandequipment.com/products/skinact-microfiber-towels-10-count"
+        },
+        {
+          "ledger": "MMV-076",
+          "quantity": 1,
+          "recordedListedAmount": 65,
+          "basis": "Listed cash price",
+          "label": "Bed cover, 3 sets",
+          "source": "https://www.spaandequipment.com/products/skinact-portable-massage-bed-cover-3-sets"
+        }
+      ],
+      "subtotal": 1010.99,
+      "currency": "USD",
+      "note": "Existing ledger snapshot; not a current delivered quote or complete opening budget. Verify need and fit of each item, including whether separate trolley and storage are necessary."
+    },
+    {
+      "id": "scenario:reuse-bed",
+      "status": "illustration_only",
+      "inherits": "scenario:basic-room-listed-example",
+      "omit": [
+        "MMV-027"
+      ],
+      "subtotal": 531.99,
+      "currency": "USD",
+      "condition": "Founder owns a suitable bed or has one included with space; verify accessibility, safety, sanitation and service fit.",
+      "note": "Do not count already-owned bed as new spend."
+    }
+  ],
+  "unknownCostCategories": [
+    "Professional skincare actual quote",
+    "Disposables and infection-control stock",
+    "Freight/tax",
+    "Room deposits and rent",
+    "Insurance and licensing",
+    "Required accessibility/safety improvements",
+    "Laundry and utilities",
+    "Cash reserve"
+  ],
+  "rules": [
+    "Compare small orders and individual product needs before buying multiple kits.",
+    "Track package quantity, exact variant, seller and price tier separately.",
+    "Vendor comparison value is not a regular price; do not invent sale end dates.",
+    "Never infer cost per treatment from package quantity alone.",
+    "Do not infer low-cost skincare is appropriate for every service or client.",
+    "Lean basket is partial, not readiness or guaranteed startup budget.",
+    "No production assets acquired; manufacturer pages are references only."
+  ],
+  "validation": "References to current ledger/brand/product IDs and new source IDs checked, scenario sums computed in integer cents. Independent browser verification and compilation still required."
+}
