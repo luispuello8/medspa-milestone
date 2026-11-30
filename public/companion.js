@@ -1181,6 +1181,7 @@
       (ba && ba.later.length ? '<p class="p-wait"><strong>Can wait until after you open:</strong> ' + esc(ba.later.join(', ').toLowerCase()) + '.</p>' : '') + '</section>';
     return '<div class="p-practice"><header class="c-head"><p class="c-eyebrow">Practice</p><h1>Everything you are building.</h1></header>' +
       '<section class="c-sign" style="background:' + esc(pal[0]) + ';color:' + esc(pal[3]) + '"><p style="color:' + esc(pal[2]) + '">' + (brand ? esc(brand.label) : 'Your look arrives with Branding') + '</p><h2>' + esc(g.practiceName || 'Your Practice') + '</h2><i style="color:' + esc(pal[2]) + '">AESTHETICS</i><span>' + pal.map(function (c) { return '<u style="background:' + esc(c) + '"></u>'; }).join('') + '</span></section>' +
+      (window.MMCompanionFlows && typeof window.MMCompanionFlows.candle01 === 'function' ? '<section class="c-card p-card"><header class="c-card-head"><h2>My Vision</h2></header><p class="c-muted p-empty">Your service collection, preferred products and proposed prices. Revisit and refine as your business grows.</p><button type="button" class="p-add" data-act="vision">' + (g.vision.saved ? 'View my vision' : 'Build my vision') + CHEV + '</button></section>' : '') +
       '<section class="c-card p-card"><header class="c-card-head"><h2>My stack</h2><span>' + (softOn.length ? money2(g.money.monthlyPlan) + ' a month' : 'Nothing chosen yet') + '</span></header>' + (softOn.length ? softOn.map(function (n) { return row(n, n.title + ' · ' + STATUS[n.state] + (n.cost.monthly ? ' · ' + money2(n.cost.monthly) + '/mo' : '')); }).join('') : '<p class="c-muted p-empty">Email, booking and records will collect here as you choose them, with what each one costs a month.</p>') +
       '<p class="p-sub">What your tools cover</p>' + cover + '</section>' + kit +
       '<section class="c-card p-card"><header class="c-card-head"><h2>Equipment and supplies</h2><span>' + (things.length + extra.length) + ' ' + C.plural(things.length + extra.length, 'item') + '</span></header>' + (things.length || extra.length ? things.map(function (n) { return row(n, n.state === 'owned' ? 'Already yours' : n.state === 'ordered' ? 'On the way' + (n.buy.eta ? ' · arrives ' + fmt(n.buy.eta, 'short') : '') : 'Received ' + fmt(n.buy.receivedOn, 'short') + (n.buy.paid !== null ? ' · paid ' + money2(n.buy.paid) : '')); }).join('') + extra.map(function (i) { return '<p class="p-row is-plain"><span class="a-photo is-art is-thumb">' + art('trolley') + '</span><span class="c-row-main"><strong>' + esc(i.name) + '</strong><small>' + i.qty + ' on hand' + (i.where ? ' · ' + esc(i.where) : '') + '</small></span></p>'; }).join('') : '<p class="c-muted p-empty">What you own, and what you receive, appears here. Nothing is added until it has really arrived.</p>') + '</section>' +
@@ -1433,13 +1434,14 @@
     nextCta: nextCta, startDecision: function (id, layer) { decisionFlow(id, layer); }, startSteps: function (areaId, stepId, layer) { stepFlow(areaId, stepId, layer); }, openArea: function (id) { areaSheet(id); }, openNeed: function (id) { needSheet(id); }, showTab: function (t) { show(t); }
   };
   window.MMCompanionHost = host;
-  function openingServices() { var flows = window.MMCompanionFlows || {}; if (typeof flows.candle01 === 'function') flows.candle01(host); else menuFlow(); }
+  function openingServices(entry) { var flows = window.MMCompanionFlows || {}; if (typeof flows.candle01 === 'function') flows.candle01(host, entry); else menuFlow(); }
   var ACTIONS = {
     tab: function (v) { if (stack.length) { var top = stack[stack.length - 1]; closeThen(top, function () { if (stack.length) ACTIONS.tab(v); else show(v); }); return; } show(v); },
     close: function () { close(); },
     about: aboutSheet,
     date: dateSheet,
     menu: function () { fromSheet(openingServices); },
+    vision: function () { fromSheet(function () { openingServices('vision'); }); },
     decide: function (v) { fromSheet(function () { decisionFlow(v); }); },
     steps: function (v) {
       var p = v.split('|'), a = areaOf(guide(), p[0]), s = a && a.steps.find(function (x) { return x.id === p[1]; });
