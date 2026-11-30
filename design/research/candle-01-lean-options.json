@@ -1,0 +1,366 @@
+{
+  "schema": "lean-research-draft-1",
+  "status": "draft_not_promoted",
+  "asOf": "2026-11-30",
+  "baseline": "2026-11-30.library.3",
+  "sources": [
+    {
+      "id": "lean:circadia",
+      "url": "https://circadia.com/pages/love-letter",
+      "shows": [
+        "No mandatory opening order packages",
+        "No minimum order requirements."
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Existing MMV-036. Professional eligibility and actual basket price still require confirmation.",
+      "evidenceMode": "public_web_search_retrieval",
+      "verification": "independent_review_required"
+    },
+    {
+      "id": "lean:skin-script",
+      "url": "https://skinscript.com/faqs/",
+      "shows": [
+        "Do you have an opening or minimum order requirement?",
+        "We do not have any order requirements."
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Existing MMV-035. Check account eligibility and delivered price.",
+      "evidenceMode": "public_web_search_retrieval",
+      "verification": "independent_review_required"
+    },
+    {
+      "id": "lean:glymed",
+      "url": "https://prod.glymedplus.com/become-pro",
+      "shows": [
+        "professional pricing, with no minimum order."
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Existing MMV-037. Source is vendor prod subdomain; recheck canonical pro page.",
+      "evidenceMode": "public_web_search_retrieval",
+      "verification": "independent_review_required"
+    },
+    {
+      "id": "lean:celluma-face",
+      "url": "https://www.celluma.com/products/celluma-face",
+      "shows": [
+        "The FACE Series 2 is a compact, 2-mode",
+        "$795.00 USD"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Public device price, not confirmed professional quote.",
+      "evidenceMode": "public_web_search_retrieval",
+      "verification": "independent_review_required"
+    },
+    {
+      "id": "lean:celluma-lite",
+      "url": "https://www.celluma.com/products/celluma-lite",
+      "shows": [
+        "The LITE Series 2 is a compact, 3-mode",
+        "$1,195.00"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Public device price, not confirmed professional quote.",
+      "evidenceMode": "public_web_search_retrieval",
+      "verification": "independent_review_required"
+    },
+    {
+      "id": "lean:celluma-pro",
+      "url": "https://www.celluma.com/products/celluma-pro",
+      "shows": [
+        "Celluma PRO",
+        "$1,795"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Existing MMV-020; preserve normal public price separately from promotions.",
+      "evidenceMode": "public_web_search_retrieval",
+      "verification": "independent_review_required"
+    },
+    {
+      "id": "lean:celluma-compare",
+      "url": "https://www.celluma.com/collections/compact-devices",
+      "shows": [
+        "Celluma FACE$755",
+        "$795",
+        "Celluma LITE$1,075",
+        "$1,195"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Sale observations only; verify exact page text, end and model; not baseline.",
+      "evidenceMode": "public_web_search_retrieval",
+      "verification": "independent_review_required"
+    },
+    {
+      "id": "lean:celluma-prof",
+      "url": "https://www.celluma.com/pages/for-professionals",
+      "shows": [
+        "Discounted pricing for Licensed Professionals"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Confirm exact model, approved commercial usage, warranty and professional price.",
+      "evidenceMode": "public_web_search_retrieval",
+      "verification": "independent_review_required"
+    },
+    {
+      "id": "lean:earthlite-tables",
+      "url": "https://www.earthlite.com/massage/massage-tables/massage-table-packages.html",
+      "shows": [
+        "Harmony DX™ Portable Massage Table Package",
+        "Regular Price $449.00",
+        "Avalon XD™ Massage Table Package - Tilt Top",
+        "Regular Price $699.00"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Starting configuration prices, not delivered quote.",
+      "evidenceMode": "public_web_search_retrieval",
+      "verification": "independent_review_required"
+    },
+    {
+      "id": "lean:earthlite-tilt",
+      "url": "https://www.earthlite.com/avalon-xd-massage-table-package-tilt.html",
+      "shows": [
+        "Max. Working Weight: 750 lbs",
+        "As low as $699.00"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Portable massage table candidate; verify facial workflow, accessibility, sanitation and insurance requirements.",
+      "evidenceMode": "public_web_search_retrieval",
+      "verification": "independent_review_required"
+    },
+    {
+      "id": "lean:skinact-furniture",
+      "url": "https://www.spaandequipment.com/collections/furniture",
+      "shows": [
+        "Basic Facial Chair/Table With Stool",
+        "Regular price",
+        "$199.00",
+        "Hydraulic Spa Treatment Table 90 Degree Full Sitting Position Facial Bed, Chair With Free Beauty Stool",
+        "$599.00"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Confirm exact product page, capacity, warranty, configuration and shipping; no equivalence to higher-priced beds asserted.",
+      "evidenceMode": "public_web_search_retrieval",
+      "verification": "independent_review_required"
+    },
+    {
+      "id": "lean:idskin",
+      "url": "https://www.idskinpro.com/",
+      "shows": [
+        "No Minimum Orders",
+        "no starter kits required"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Candidate only; compare professional catalog, shipping, support, basket cost and supplier reliability.",
+      "evidenceMode": "public_web_search_retrieval",
+      "verification": "independent_review_required"
+    },
+    {
+      "id": "lean:christina",
+      "url": "https://christina-cosmeceuticals.com/pages/work-with-christina",
+      "shows": [
+        "No minimum.",
+        "PROFESSIONAL-ONLY PRICING"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Candidate only; confirm US terms, product availability and costs.",
+      "evidenceMode": "public_web_search_retrieval",
+      "verification": "independent_review_required"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod:celluma-face-series2",
+      "brand": "brand:celluma",
+      "name": "Celluma FACE Series 2",
+      "kind": "device",
+      "need": "led",
+      "publicRegularCandidate": 795,
+      "per": "once",
+      "source": "lean:celluma-face",
+      "otherSources": [
+        "lean:celluma-compare",
+        "lean:celluma-prof"
+      ],
+      "differences": "Compact two-mode panel; compare coverage and workflow. Professional use and exact quote to confirm.",
+      "currency": "USD",
+      "status": "draft",
+      "readOn": "2026-11-30",
+      "commercialBasis": "manufacturer_public_not_delivered_professional_quote",
+      "purchaseImplication": "none_until_reviewed_and_selected"
+    },
+    {
+      "id": "prod:celluma-lite-series2",
+      "brand": "brand:celluma",
+      "name": "Celluma LITE Series 2",
+      "kind": "device",
+      "need": "led",
+      "publicRegularCandidate": 1195,
+      "per": "once",
+      "source": "lean:celluma-lite",
+      "otherSources": [
+        "lean:celluma-compare",
+        "lean:celluma-prof"
+      ],
+      "differences": "Compact three-mode panel; not equivalent to PRO in coverage.",
+      "currency": "USD",
+      "status": "draft",
+      "readOn": "2026-11-30",
+      "commercialBasis": "manufacturer_public_not_delivered_professional_quote",
+      "purchaseImplication": "none_until_reviewed_and_selected"
+    },
+    {
+      "id": "prod:earthlite-harmony-dx",
+      "brandCandidate": "Earthlite",
+      "name": "Harmony DX Portable Massage Table Package",
+      "kind": "equipment",
+      "need": "chair",
+      "startingRegularCandidate": 449,
+      "per": "once",
+      "source": "lean:earthlite-tables",
+      "differences": "Portable flat table, not automatically suitable for every facial or medical service.",
+      "currency": "USD",
+      "status": "draft",
+      "readOn": "2026-11-30",
+      "commercialBasis": "manufacturer_public_not_delivered_professional_quote",
+      "purchaseImplication": "none_until_reviewed_and_selected"
+    },
+    {
+      "id": "prod:earthlite-avalon-xd-tilt",
+      "brandCandidate": "Earthlite",
+      "name": "Avalon XD Tilt Top Package",
+      "kind": "equipment",
+      "need": "chair",
+      "startingRegularCandidate": 699,
+      "per": "once",
+      "source": "lean:earthlite-tables",
+      "otherSources": [
+        "lean:earthlite-tilt"
+      ],
+      "differences": "Manual tilt; confirm configuration, access and service fit.",
+      "currency": "USD",
+      "status": "draft",
+      "readOn": "2026-11-30",
+      "commercialBasis": "manufacturer_public_not_delivered_professional_quote",
+      "purchaseImplication": "none_until_reviewed_and_selected"
+    },
+    {
+      "id": "prod:skinact-basic-facial-chair",
+      "brand": "brand:skinact",
+      "name": "Basic Facial Chair/Table With Stool",
+      "kind": "equipment",
+      "need": "chair",
+      "publicRegularCandidate": 199,
+      "per": "once",
+      "source": "lean:skinact-furniture",
+      "differences": "Manual adjustment, included stool. Verify exact SKU, safe working load, stability, cleanability, warranty and suitability.",
+      "currency": "USD",
+      "status": "draft",
+      "readOn": "2026-11-30",
+      "commercialBasis": "manufacturer_public_not_delivered_professional_quote",
+      "purchaseImplication": "none_until_reviewed_and_selected"
+    },
+    {
+      "id": "prod:skinact-90-degree-hydraulic",
+      "brand": "brand:skinact",
+      "name": "90-degree hydraulic spa treatment table with stool",
+      "kind": "equipment",
+      "need": "chair",
+      "publicListedCandidate": 599,
+      "per": "once",
+      "source": "lean:skinact-furniture",
+      "differences": "Manual backrest and hydraulic height; verify exact product and regular price.",
+      "currency": "USD",
+      "status": "draft",
+      "readOn": "2026-11-30",
+      "commercialBasis": "manufacturer_public_not_delivered_professional_quote",
+      "purchaseImplication": "none_until_reviewed_and_selected"
+    }
+  ],
+  "existingLedgerRefs": [
+    "MMV-020",
+    "MMV-027",
+    "MMV-028",
+    "MMV-029",
+    "MMV-030",
+    "MMV-032",
+    "MMV-035",
+    "MMV-036",
+    "MMV-037",
+    "MMV-067"
+  ],
+  "accountObservations": [
+    {
+      "brand": "brand:circadia",
+      "ledger": "MMV-036",
+      "minimumOrderRequired": false,
+      "mandatoryStarterPackage": false,
+      "source": "lean:circadia"
+    },
+    {
+      "brand": "brand:skin-script",
+      "ledger": "MMV-035",
+      "minimumOrderRequired": false,
+      "source": "lean:skin-script"
+    },
+    {
+      "brand": "brand:glymed",
+      "ledger": "MMV-037",
+      "minimumOrderRequired": false,
+      "source": "lean:glymed"
+    }
+  ],
+  "additionalBrandCandidates": [
+    {
+      "name": "ID Skin",
+      "source": "lean:idskin",
+      "status": "draft"
+    },
+    {
+      "name": "Christina Cosmeceuticals",
+      "source": "lean:christina",
+      "status": "draft"
+    }
+  ],
+  "planningPolicy": {
+    "approaches": [
+      "lean",
+      "balanced",
+      "expanded"
+    ],
+    "deriveFrom": "assessment capital, reserve, service intentions, owned items, space, user choices; no fixed launch budget assumed",
+    "priorityOrder": [
+      "professional/legal/safety requirements",
+      "reuse suitable equipment already owned or included with lease",
+      "minimum viable service menu",
+      "small compatible backbar order",
+      "compare eligible lower-cost alternatives",
+      "defer optional upgrades"
+    ],
+    "rules": [
+      "A lower cost is not evidence of equivalent performance or suitability.",
+      "Don't rank brands by affordability without comparable actual professional basket prices.",
+      "No mandatory bundle when smaller opening order is possible.",
+      "Separate essential requirements, shared needs and optional upgrades.",
+      "If a selected service requires unaffordable equipment, offer phasing or defer service rather than unsafe substitution.",
+      "Count included components once, preserve committed purchases and reserve.",
+      "Show total delivered and recurring expenses where verified, otherwise unknown.",
+      "Do not recommend consumer-only substitutes for professional devices.",
+      "No universal startup cost or automatic revenue prediction.",
+      "Visual experience should give lean options equal prominence, never label a founder as cheap."
+    ]
+  },
+  "assetPolicy": "Product page references and existing approved category art only. No new manufacturer binary files acquired or cleared.",
+  "review": "Source excerpts are public retrieved text, not a completed live browser verification. Claude should reconcile IDs and evidence with ledger, exact variant, current promotion, professional suitability, rights and contract before publishing."
+}
