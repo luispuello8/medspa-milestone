@@ -64,3 +64,33 @@ A test founder opening in a year sees a useful research/feasibility action, not 
 ## Handoff
 
 Use this pattern across all future candles. Existing screens stay frozen until the canonical timing and readiness contract is reviewed. Integrate the cinematic branch separately. No production modifications, schema migration or browser validation are claimed by this design proposal.
+
+
+## Product-goal review gate (November 30, 2026)
+
+Every future screen or reference must solve a named customer problem. Visual quality is necessary but does not by itself justify a component or additional question.
+
+| Goal | Required UI behavior | Test with a founder |
+| --- | --- | --- |
+| Reduce cognitive load | Today shows one recommended action and why it matters, before secondary information. | Without coaching, she can identify the next action and explain why. |
+| Preserve autonomy | Other relevant actions and the entire Journey remain reachable. Choosing a different focus does not change business decisions. | She explores another option, returns, and finds her choices intact. |
+| Protect capital | Inquiry, preference, planned cost, payment and activation are distinguishable. Real prerequisites and consequential costs are visible before a commitment. | She can explain whether a tap actually records or commits spending. |
+| Recognize her preparation | Show relevant reported and established facts, not a generic checklist from scratch. | An advanced founder can find the missing piece without repeating completed setup. |
+| Make uncertainty understandable | Plain-language reasons and current evidence; unknowns and material warnings stay visible. | She can distinguish a suggested next step from professional confirmation. |
+| Reward meaningful progress | Stable candles and a consistent cinematic completion only for a newly achieved outcome. | She can return to any business asset without replaying or invalidating past achievements. |
+
+Review of the current adaptive-today-mobile.html source: one primary action and a short explanation are present; alternate actions are disclosed on demand, focus can be changed and restored, and Journey exposes all seven milestone controls. These are prototype behaviors, not proof of production usability.
+
+Changes required before implementing:
+- Keep the five existing product destinations: Today, Journey, Build, Money and Practice. The prototype's three-destination navigation is a demonstration shortcut, not a decision to remove Build or Money.
+- Preserve the approved staircase on Journey and a compact progress summary on Today. Do not replace it with a new generic dashboard or move its detailed controls ahead of the primary recommendation.
+- The existing prototype CTA opens a detail sheet and then offers Make this my focus. In production use the supported engine action when the primary CTA already describes it; avoid a redundant confirmation just to read or research. Use a review/confirmation sheet when there is a consequential write or commitment.
+- Use engine-provided material cautions before a commitment, not a generic warning box on every recommendation. Keep why-now and essential boundaries concise. Never bury a real warning to achieve a cleaner appearance.
+- Reuse the approved application tokens and components; prototype-specific colors are not new canonical tokens.
+- Test phone first at 320/375 px, plus desktop, keyboard, screen reader, reduced motion and realistic long copy. A source-code inspection or mocked event test is not a viewport/usability test.
+
+Human validation proposal: observe an early explorer, a founder already close to opening and a founder waiting on a response. Give each a task without explaining the interface first. Check whether she can find her next step, explain the reason, distinguish exploration from spending, change focus and resume her saved work. Record misunderstandings and requests for help, not just clicks or time on screen. No private founder details in the public repository.
+
+Mobbin reference status: an iOS coaching-home search returned candidate references, but this session could not retrieve the actual screenshots for inspection. No application-specific visual pattern has been adopted on the basis of those results. Evaluate future references one screen/flow at a time, inspect the actual visuals, and adopt only interaction patterns that pass the goal review above. Do not copy visual identities or add features simply because another app has them.
+
+This is an acceptance addendum, not a new redesign, engine implementation or release approval.
