@@ -51,7 +51,7 @@ export function auditIndex(library, ledger) {
   arr(library.assets).forEach(m => { if (m.referenceUrl) { const r = row(m.referenceUrl); r.asset = true; if (m.readOn && m.readOn > r.readOn) r.readOn = m.readOn; stand(r, m.id, { kind: 'asset', status: m.status, severity: 'low', sources: [], readOn: m.readOn || '' }); } });
   arr(library.menuPrices).forEach(e => {
     const r = row(e.source); if (e.readOn && e.readOn > r.readOn) r.readOn = e.readOn;
-    const w = { text: money(e.amount), price: e.amount, recordId: e.id }; if (e.minutes) w.minutes = e.minutes;
+    const w = { text: money(e.amount), price: e.amount, recordId: e.id, label: e.label || '', basis: 'menu' }; if (e.minutes) w.minutes = e.minutes;
     if (published(e)) want(r, w);
     stand(r, e.id, { kind: 'menu-price', status: e.status, severity: 'normal', sources: [], price: e.amount, readOn: e.readOn || '' });
   });
@@ -99,4 +99,36 @@ export function auditEvents(index, pages, run) {
   });
   const summary = Object.fromEntries(STATUSES.map(s => [s, events.filter(e => e.status === s).length]));
   return { summary, toReview: events.filter(e => e.recordStatus === 'published' && ['changed', 'moved', 'blocked', 'stale'].includes(e.status)).length, events };
+}
+
+// Conservative presence evidence, not a semantic product-price confirmation.
+// A published single-visit menu amount must not be matched to a "from" amount.
+export function priceEvidence(raw,w){
+  const flat=x=>String(x??'').replace(/[®™]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+  const t=flat(raw).replace(/(\d),(?=\d{3})/g,'$1'), amount=Number(w.price);
+  if(!Number.isFinite(amount)||amount<=0)return false;
+  const pattern=String(amount).replace('.','\\.');
+  const cents=Number.isInteger(amount)?'(?:\\.00)?':String(amount).split('.')[1]?.length===1?'0?':'';
+  const compressed=w.minutes?'(?:'+w.minutes+'\\s?min(?:ute)?s?\\b)':'(?!)';
+  const re=new RegExp('\\$\\s*'+pattern+cents+'(?:(?![\\d.+])|'+compressed+')','g');
+  const label=flat(w.label);
+  for(const m of t.matchAll(re)){
+    if(w.basis==='menu'){
+      const before=t.slice(Math.max(0,m.index-1500),m.index);
+      if(label&&!before.includes(label))continue;
+      if(/(?:from|starting at|as low as)\s*$/.test(before))continue;
+      if(/^\s*\+/.test(t.slice(m.index+m[0].length)))continue;
+      if(w.minutes){
+        const after=t.slice(m.index,Math.min(t.length,m.index+m[0].length+110));
+        const next=after.slice(m[0].length).search(/\$/);
+        const window=next<0?after:after.slice(0,m[0].length+next);
+        if(!new RegExp('(?:^|[^\\d])'+w.minutes+'\\s?min(?:ute)?s?\\b').test(window)&&!new RegExp(w.minutes+'\\s?min(?:ute)?s?\\b$').test(m[0])){
+          // Some menus print the duration immediately before the price.
+          if(!new RegExp('(?:^|[^\\d])'+w.minutes+'\\s?min(?:ute)?s?\\b[^$]{0,60}$').test(before.slice(-90)))continue;
+        }
+      }
+    }
+    return true;
+  }
+  return false;
 }
