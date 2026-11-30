@@ -478,26 +478,44 @@
       "url": "https://www.celluma.com/products/celluma-face",
       "readOn": "2026-11-30",
       "shows": [
-        "The FACE Series 2 is a compact, 2-mode",
-        "$795.00 USD"
+        "On Sale $755",
+        "Was $795"
       ],
       "status": "draft",
       "disposition": "confirmed_regular_public",
-      "note": "$755 promotional observation omitted from proposal. Professional discount separate.",
-      "verification": "public_source_text_review_not_playwright"
+      "note": "Claude's independent browser review confirmed the public regular and promotional price; professional quote and treatment-room suitability remain unverified.",
+      "verification": "public_source_text_review_not_playwright",
+      "previousShows": [
+        "The FACE Series 2 is a compact, 2-mode",
+        "$795.00 USD"
+      ],
+      "independentReview": {
+        "reviewedOn": "2026-11-30",
+        "reference": "docs/contracts/knowledge-operations-review.md",
+        "disposition": "hold_professional_fit_and_contextual_comparison"
+      }
     },
     {
       "id": "review:celluma-lite",
       "url": "https://www.celluma.com/products/celluma-lite",
       "readOn": "2026-11-30",
       "shows": [
-        "The LITE Series 2 is a compact, 3-mode",
-        "$1,195.00 USD"
+        "On Sale $1,075",
+        "Was $1,195"
       ],
       "status": "draft",
       "disposition": "confirmed_regular_public",
-      "note": "$1,075 promotional observation omitted from proposal. Professional discount separate.",
-      "verification": "public_source_text_review_not_playwright"
+      "note": "Claude's independent browser review confirmed the public regular and promotional price; professional quote and treatment-room suitability remain unverified.",
+      "verification": "public_source_text_review_not_playwright",
+      "previousShows": [
+        "The LITE Series 2 is a compact, 3-mode",
+        "$1,195.00 USD"
+      ],
+      "independentReview": {
+        "reviewedOn": "2026-11-30",
+        "reference": "docs/contracts/knowledge-operations-review.md",
+        "disposition": "hold_professional_fit_and_contextual_comparison"
+      }
     },
     {
       "id": "review:celluma-prof",
@@ -1013,8 +1031,8 @@
         "Price: $300 Duration: 60 min"
       ],
       "status": "draft",
-      "disposition": "confirmed_menu",
-      "note": "Seattle WA; $300 full price not $50 deposit. Deposit is booking condition.",
+      "disposition": "held_newer_browser_observation",
+      "note": "Historical public text $300 retained. Claude reports $250 for the 60-minute service with $50 deposit; older cached service page still shows $300. Proposed correction $250 pending current row confirmation.",
       "verification": "public_source_text_review_not_playwright"
     },
     {
@@ -1384,6 +1402,15 @@
       "id": "price:exp2-redbud-underarm",
       "status": "held",
       "reason": "Fetch failed"
+    },
+    {
+      "id": "price:exp1-vee-peel",
+      "old": 300,
+      "observed": 250,
+      "source": "exp1:menu-vee",
+      "status": "held_pending_current_browser_confirmation",
+      "reason": "Use the newer live-browser $250 as the proposed correction, but retain the hold until the exact current menu row is confirmed again. Deposit is not the service price.",
+      "reviewReference": "docs/contracts/knowledge-operations-review.md"
     }
   ],
   "counts": {
