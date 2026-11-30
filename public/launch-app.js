@@ -365,10 +365,10 @@ function guideBody(){
  if(GUIDE_VIEWS.indexOf(view)<0)return '';
  var g=guide();
  if(view==='gmenu')return GV.menu(g);
- if(view==='garea')return GV.area(g,selected);
+ if(view==='garea')return GV.area(g,selected,{team:state.work.team});
  if(view==='gdecide')return GV.decide(g,selected,{setupNote:setupNote});
  if(view==='gmoment')return GV.moment(g,gMoment||selected);
- if(view==='plan')return GV.plan(g,{month:gMonth,routineDone:state.work.routines.weekly===week(),extra:state.work.calendar.map(function(c){return {date:c.due,title:c.title};}).concat(tasks().filter(function(t){return taskState(t).due&&!taskState(t).done;}).map(function(t){return {date:taskState(t).due,title:t.title};}))});
+ if(view==='plan')return GV.plan(g,{team:state.work.team,month:gMonth,routineDone:state.work.routines.weekly===week(),extra:state.work.calendar.map(function(c){return {date:c.due,title:c.title};}).concat(tasks().filter(function(t){return taskState(t).due&&!taskState(t).done;}).map(function(t){return {date:taskState(t).due,title:t.title};}))});
  if(view==='comply')return GV.comply(g,{who:M.label('role',state.answers.role)+' · '+M.label('services',state.answers.services)});
  if(view==='inventory'&&INV)return GV.inventory(INV.summary(state.work.inventory),INV.KINDS);
  if(view==='practice'){var stock=INV?INV.summary(state.work.inventory):{count:0,low:[]};return GV.practice(g,{inventoryCount:stock.count,inventoryLow:stock.low.length});}
@@ -399,6 +399,19 @@ function guideAction(a,v){
  }
  if(a==='g-inv-adjust'&&INV){var adj=v.split('|');w.inventory=INV.adjust(w.inventory,adj[0],Number(adj[1]));save();render(false);refocus(a,v);return;}
  if(a==='g-inv-remove'&&INV){if(!window.confirm('Remove this from your inventory?'))return;w.inventory=INV.remove(w.inventory,v);photoRun('readwrite',function(store){return store.delete(v);}).catch(function(){});save();render(false);return;}
+ if(a==='g-step-who'){var whoParts=v.split('|'),person=whoParts.slice(1).join('|');if(!find('steps',whoParts[0])||person&&w.team.indexOf(person)<0)return;w.guide=G.assignStep(w.guide,GK,whoParts[0],person);save();render(false);refocus(a,v);return;}
+ if(a==='g-team-remove'){if(w.team.indexOf(v)<0||!window.confirm('Remove '+v+'? Their steps come back to you.'))return;before.areas.forEach(function(x){x.steps.forEach(function(s){if(s.who===v)w.guide=G.assignStep(w.guide,GK,s.id,'');});});w.team=w.team.filter(function(n){return n!==v;});save();render(false);return;}
+ if(a==='g-team-share'){
+  // No accounts yet, so her helper gets a plain list she can send by message.
+  var lines=[];before.areas.forEach(function(x){x.steps.forEach(function(s){if(!s.done&&s.who===v)lines.push('- '+s.title+' (by '+GV.fmt(s.due)+')');});});
+  if(!lines.length)return;
+  var message='Hi '+v+', could you help me with these for my opening?\n'+lines.join('\n');
+  var copied=function(){notice='Copied. Paste it into a message to '+v+'.';render(false);};
+  if(navigator.share)navigator.share({text:message}).catch(function(){});
+  else if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(message).then(copied).catch(function(){notice=message;render(false);});
+  else{notice=message;render(false);}
+  return;
+ }
  if(a==='g-menu'){go('gmenu');return;}
  if(a==='g-menu-set'){var ms=v.split('|');w.guide=G.setMenu(w.guide,GK,ms[0],ms[1],ms[2]);save();render(false);refocus(a,v);return;}
  if(a==='g-area'){if(!before.areas.some(function(x){return x.id===v;}))return;selected=v;go('garea');return;}

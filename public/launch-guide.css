@@ -190,6 +190,23 @@ button.gd-row:hover span{text-decoration:underline}
 .gd-comply label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
 .gd-comply form .btn{justify-self:start}
 
+/* People */
+.gd-av{flex:none;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#fff;font-weight:700;font-size:15px}
+.gd-av.is-small{width:22px;height:22px;font-size:11px;margin-right:7px;vertical-align:middle}
+.gd-who{display:flex;flex-direction:column;gap:8px;padding-top:10px;font-size:14px;font-weight:500;text-align:left}
+.gd-who-tiles{display:flex;flex-wrap:wrap;gap:8px}
+.gd-who-tile{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:56px;min-height:64px;padding:6px 8px;border-radius:12px;border:1px solid transparent;background:none;color:var(--ink)}
+.gd-who-tile small{font-size:12px;color:var(--mute);max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gd-who-tile[aria-pressed=true]{border-color:var(--sage);background:var(--sage-l)}
+.gd-who-tile:hover{background:#F6F2EA}
+.gd-person{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 0;border-top:1px solid var(--soft)}
+.gd-person>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column}
+.gd-person small{color:var(--mute);font-size:13px}
+.gd .gd-quiet{color:var(--mute);font-weight:500}
+.gd-date[open]{flex:1 1 100%;min-width:0;width:100%;text-align:left}
+.gd-date form{flex-wrap:wrap}
+.gd-date input{flex:1 1 140px;min-width:0;max-width:100%}
+
 /* Inventory */
 .gd-inv-add summary,.gd-inv-edit summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--sage-d);font-weight:600}
 .gd-inv-add form,.gd-inv-edit form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:end;padding-top:8px}
@@ -236,7 +253,8 @@ button.gd-row:hover span{text-decoration:underline}
  .gd-grid,.gd-legend{display:none}
  .gd-agenda{display:block;padding-top:8px}
  .gd-step{flex-wrap:wrap}
- .gd-step-when{flex:1 1 100%;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding-left:38px}
+ .gd-step-when{flex:1 1 100%;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px 10px;padding-left:38px;min-width:0;box-sizing:border-box}
+ .gd-date summary{justify-content:flex-start}
  .gd-comply summary{flex-wrap:wrap}
  .gd-comply-state{flex:1 1 100%;justify-content:flex-start;padding-left:38px}
  .gd-comply form{padding-left:0}

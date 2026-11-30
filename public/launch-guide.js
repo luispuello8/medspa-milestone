@@ -55,6 +55,7 @@
       if (typeof s.done === 'boolean') out.done = s.done;
       if (isDate(s.due)) out.due = s.due;
       if (isDate(s.date)) out.date = s.date;
+      if (typeof s.who === 'string' && s.who.replace(/[\u0000-\u001f\u007f<>]/g, '').trim()) out.who = s.who.replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 50);
       if (Object.keys(out).length) p.steps[k] = out;
     });
     Object.keys(obj(r.comply)).slice(0, 80).forEach(function (k) {
@@ -238,7 +239,7 @@
         var done = saved.done === true || ((pre || lit) && saved.done !== false);
         var due = cap(saved.due || addDays(stepBase, s.offsetDays));
         var official = s.stateLink ? stateLink(s.stateLink) : null;
-        area.steps.push({ id: s.id, areaId: a.id, decisionId: decisionId || '', title: s.title, how: s.how, minutes: s.minutes, link: official ? official.url : s.link || '', linkLabel: official ? official.label : s.linkLabel || '', canWait: !!s.canWait, goto: s.goto || '', gotoLabel: s.gotoLabel || '', logo: !!s.logo, due: due, done: done, fromAssessment: done && saved.done !== true, overdue: !done && due < asOf, moved: !!saved.due });
+        area.steps.push({ id: s.id, areaId: a.id, decisionId: decisionId || '', title: s.title, how: s.how, minutes: s.minutes, link: official ? official.url : s.link || '', linkLabel: official ? official.label : s.linkLabel || '', canWait: !!s.canWait, who: saved.who || '', goto: s.goto || '', gotoLabel: s.gotoLabel || '', logo: !!s.logo, due: due, done: done, fromAssessment: done && saved.done !== true, overdue: !done && due < asOf, moved: !!saved.due });
       }
       arr(a.items).forEach(function (ref) {
         var d = decIndex[ref];
@@ -326,7 +327,7 @@
       // shows one target date, so the plan never becomes a wall of tasks.
       if (a.started || (nextArea && nextArea.id === a.id)) {
         a.decisions.forEach(function (x) { if (x.status === 'open') events.push({ date: x.due, title: x.title, kind: 'step', areaId: a.id, ref: x.id, decision: true }); });
-        a.steps.forEach(function (x) { if (!x.done && !x.canWait) events.push({ date: x.due, title: x.title, kind: 'step', areaId: a.id, ref: x.id }); });
+        a.steps.forEach(function (x) { if (!x.done && !x.canWait) events.push({ date: x.due, title: x.title, kind: 'step', areaId: a.id, ref: x.id, who: x.who }); });
       }
       events.push({ date: a.target, title: a.name + ' done', kind: 'target', areaId: a.id });
     });
@@ -352,6 +353,7 @@
     var p = normalize(raw);
     Object.keys(p.decisions).forEach(function (k) { delete p.decisions[k].other; });
     Object.keys(p.comply).forEach(function (k) { delete p.comply[k].note; });
+    Object.keys(p.steps).forEach(function (k) { delete p.steps[k].who; if (!Object.keys(p.steps[k]).length) delete p.steps[k]; });
     delete p.blanks.practice_name;
     return p;
   }
@@ -389,6 +391,12 @@
     if (!isDate(asOf) || !arr(knowledge.areas).some(function (a) { return a.id === areaId; })) return normalize(raw);
     return withProgress(raw, function (p) { if (!p.opened[areaId]) p.opened[areaId] = asOf; });
   }
+  /* Who is doing a step. An empty name means she is. Names are her own words and stay on her device. */
+  function assignStep(raw, knowledge, stepId, who) {
+    if (!arr(knowledge.steps).some(function (s) { return s.id === stepId; })) return normalize(raw);
+    var name = typeof who === 'string' ? who.replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 50) : '';
+    return withProgress(raw, function (p) { var s = p.steps[stepId] || {}; if (name) s.who = name; else delete s.who; if (Object.keys(s).length) p.steps[stepId] = s; else delete p.steps[stepId]; });
+  }
   function setMenu(raw, knowledge, serviceId, field, value) {
     if (!arr(knowledge.services).some(function (s) { return s.id === serviceId; }) || !MENU[field] || MENU[field].indexOf(value) < 0) return normalize(raw);
     return withProgress(raw, function (p) { var m = p.menu[serviceId] || {}; m[field] = value; p.menu[serviceId] = m; });
@@ -425,5 +433,5 @@
       '<text x="400" y="215" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" letter-spacing="7" fill="' + colours[2] + '">AESTHETICS</text></svg>';
   }
 
-  return { VERSION: VERSION, emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
+  return { VERSION: VERSION, emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
 });
