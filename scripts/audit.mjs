@@ -1,0 +1,89 @@
+// The monthly research audit, without the browser: what to look for, and what a run found.
+//
+// auditIndex(library, ledger)                 one row per page, with the words and prices recorded
+//                                             from it and every record that stands on it.
+// auditEvents(index, pages, run)              one event per record and page: unchanged, changed,
+//                                             moved, blocked, stale or not_checked.
+//
+// An audit proposes. It never edits the library, the ledger, or anything a customer saved.
+// "unchanged" means the words we recorded are still on the page. It does not mean a person has
+// confirmed the claim: a matching number alone does not establish that it belongs to the product.
+// scripts/verify-research.mjs --audit opens the pages and calls these.
+
+export const STATUSES = ['unchanged', 'changed', 'moved', 'blocked', 'stale', 'not_checked'];
+export const REVIEW_DAYS = 31;
+
+const arr = v => (Array.isArray(v) ? v : []);
+const days = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000);
+const money = n => '$' + (Number.isInteger(n) ? n.toLocaleString('en-US') : n.toFixed(2));
+
+export function auditIndex(library, ledger) {
+  const rows = new Map();
+  const row = url => { if (!rows.has(url)) rows.set(url, { url, readOn: '', triedOn: '', wants: [], records: [] }); return rows.get(url); };
+  const stand = (r, id, what) => { if (!r.records.some(x => x.id === id)) r.records.push(Object.assign({ id }, what)); };
+  const want = (r, w) => { if (!r.wants.some(x => x.text === w.text && x.price === w.price && x.minutes === w.minutes)) r.wants.push(w); };
+
+  const sourceRow = new Map();
+  arr(library.sources).forEach(s => {
+    const r = row(s.url); sourceRow.set(s.id, r);
+    if (s.readOn && s.readOn > r.readOn) r.readOn = s.readOn;
+    if (s.triedOn && s.triedOn > r.triedOn) r.triedOn = s.triedOn;
+    arr(s.shows).forEach(text => want(r, { text, sourceId: s.id }));
+  });
+  const published = x => x.status === 'published';
+  const cite = (record, kind, severity, ids) => arr(ids).forEach(id => { const r = sourceRow.get(id); if (r) stand(r, record.id, { kind, status: record.status, severity, sources: [id] }); });
+  arr(library.brands).forEach(b => cite(b, 'brand', 'normal', b.sources));
+  arr(library.products).forEach(p => { cite(p, 'product', 'normal', p.sources); if (p.yield) cite(p, 'product', 'high', [p.yield.source]); });
+  arr(library.offers).forEach(o => cite(o, 'offer', 'high', [o.source]));
+  // What fits what is the costliest thing to get wrong.
+  arr(library.relations).forEach((c, i) => cite({ id: c.kind + ':' + c.from + '>' + c.to, status: 'published' }, 'relation', 'high', [c.source]));
+  arr(library.uses).forEach(u => cite(u, 'use', 'normal', u.source ? [u.source] : []));
+  // A reference to a company's own picture is followed so a broken one is known before anyone asks to use it.
+  arr(library.assets).forEach(m => { if (m.referenceUrl) { const r = row(m.referenceUrl); r.asset = true; if (m.readOn && m.readOn > r.readOn) r.readOn = m.readOn; stand(r, m.id, { kind: 'asset', status: m.status, severity: 'low', sources: [] }); } });
+  arr(library.menuPrices).forEach(e => {
+    const r = row(e.source); if (e.readOn && e.readOn > r.readOn) r.readOn = e.readOn;
+    const w = { text: money(e.amount), price: e.amount, recordId: e.id }; if (e.minutes) w.minutes = e.minutes;
+    if (published(e)) want(r, w);
+    stand(r, e.id, { kind: 'menu-price', status: e.status, severity: 'normal', sources: [], price: e.amount });
+  });
+  arr(ledger && ledger.records).forEach(x => {
+    if (!x.source) return; const r = row(x.source), on = (x.check && x.check.checkedOn) || ledger.checkedOn || '';
+    if (on > r.readOn) r.readOn = on;
+    const seen = x.check && x.check.result === 'price_and_product_on_page';
+    // A regular price is the one that must hold. A promotional price is expected to change.
+    const amount = typeof x.regular === 'number' ? x.regular : typeof x.upfront === 'number' && !/promot/i.test(x.basis || '') ? x.upfront : null;
+    if (seen && amount !== null) want(r, { text: money(amount), price: amount, recordId: x.id });
+    stand(r, x.id, { kind: 'ledger', status: 'published', severity: amount !== null ? 'high' : 'normal', sources: [], price: amount });
+  });
+  return [...rows.values()];
+}
+
+/* pages: Map or object of url -> { status, movedTo, error, found: [text], missing: [text] }.
+   run: { runId, today }. A page that was not opened in this run is absent from `pages`. */
+export function auditEvents(index, pages, run) {
+  const get = url => (pages instanceof Map ? pages.get(url) : pages[url]) || null, events = [];
+  index.forEach(row => {
+    const page = get(row.url), due = row.readOn ? days(row.readOn, run.today) > REVIEW_DAYS : true;
+    row.records.forEach(rec => {
+      const mine = row.wants.filter(w => (w.recordId ? w.recordId === rec.id : rec.sources.includes(w.sourceId)));
+      const event = { eventId: run.runId + '|' + rec.id + '|' + row.url, recordId: rec.id, recordKind: rec.kind, recordStatus: rec.status, sourceUrl: row.url,
+        attemptedAt: page ? run.today : null, lastVerifiedAt: row.readOn || null, status: 'not_checked', field: rec.kind === 'asset' ? 'asset' : mine.some(w => w.price !== undefined) ? 'price' : 'evidence',
+        previousObservation: mine.map(w => w.text), candidateObservation: null, note: '', severity: rec.severity,
+        reviewDisposition: 'pending', reviewedBy: null, reviewedAt: null, publishedRelease: null };
+      if (!page) { event.status = due ? 'stale' : 'not_checked'; event.note = due ? 'Not opened in this run, and last read more than ' + REVIEW_DAYS + ' days ago or never.' : 'Not opened in this run.'; }
+      else if (page.error || (page.status && page.status >= 400)) { event.status = 'blocked'; event.note = page.error || 'The page answered ' + page.status + '. One failed request is not proof that anything changed.'; }
+      else if (page.movedTo) { event.status = 'moved'; event.candidateObservation = { movedTo: page.movedTo }; event.note = /login|signin|sign-in|account/i.test(page.movedTo) ? 'The address now leads to a sign-in page.' : 'The address now leads somewhere else.'; }
+      else if (!mine.length) { event.status = 'not_checked'; event.note = rec.status === 'published' ? 'The page loads. Nothing was recorded from it to compare.' : 'Not published, so nothing is expected of the page.'; }
+      else {
+        const gone = mine.filter(w => arr(page.missing).includes(w.text));
+        if (gone.length) { event.status = 'changed'; event.candidateObservation = { noLongerShown: gone.map(w => w.text) }; event.note = 'Recorded words or price are no longer on the page. A person needs to read it before anything is updated.'; }
+        else { event.status = 'unchanged'; event.note = 'The recorded words are still on the page. This is not a review of the claim.'; }
+      }
+      // A record that is not published has nothing at stake: note it, do not raise it.
+      if (rec.status !== 'published' && (event.status === 'changed' || event.status === 'moved' || event.status === 'blocked')) event.severity = 'low';
+      events.push(event);
+    });
+  });
+  const summary = Object.fromEntries(STATUSES.map(s => [s, events.filter(e => e.status === s).length]));
+  return { summary, toReview: events.filter(e => e.recordStatus === 'published' && ['changed', 'moved', 'blocked', 'stale'].includes(e.status)).length, events };
+}

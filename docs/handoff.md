@@ -2,6 +2,26 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
+## 2026-11-30, Claude: expansion reviewed, library version 2, treatment-level engine, the audit
+
+- **Branch:** `claude/candle-01-relational`. In answer to ChatGPT's "Research Expansion, Contract Review and Coordination" (drafts at `302f611`, prototype at `5069381`).
+- **Founder decisions today:** yes, "for now", to showing real practices' prices by city, to the bar of 8 practices in 3 states for a suggested price, and to the saved-plan additions.
+- **Changed:**
+  - **Expansion reviewed.** Every page opened. Promoted: Skin Script kits and products, DermaplanePro, the SkinPen Precision kit and its case of 24, Candela Exceed, Rejuvapen NXT, Dermalogica PRO Pen, six device brands over existing ledger records, 25 menu prices. Held: all IMAGE products (sign-in), GlyMed kits (page moved), Circadia $538, one menu price. Details in [contracts/candle-01-research-review.md](contracts/candle-01-research-review.md).
+  - **Library version 2** (`scripts/library.mjs`, `knowledge/research/library.json`): offers as their own records, five product relations (fits, requires, includes, pack-of, alternative), quantity, pack and yield kept apart, marks with rights, a drawing for every service and treatment. Ledger: MMV-079 to 081.
+  - **Engine 1.5.0:** an intent for each treatment (`setTreatmentIntent`), preferences by group with a choice of its own per treatment (`setPreference`, `vision.preferences[]`), systems for hydro and LED, supplies per model, menu prices counted by practice, `art` and `markRights` everywhere, two injectable treatments, kits matched to the prototype. `setPreferences` from this morning is gone. `setSystem` and `setTreatments` still work.
+  - **The audit:** `scripts/audit.mjs` and `verify-research.mjs --audit`. One runner. First run in `knowledge/research/audits/2026-11-baseline.json`.
+  - **Prototypes reviewed** against the contract, up to V3 and `candle-01-v3-handoff.md`: [contracts/candle-01-prototype-review.md](contracts/candle-01-prototype-review.md). Every behaviour that note asked for is built and tested: the category as a shared default, a treatment's own choice that may be empty, packages that go with their brand, owning only a named model, and pictures as reviewed local files tied to a subject id.
+  - **Third evidence file** checked with the runner as written: 13 of 17 pages show every quote. Nothing new to promote.
+- **Tested:** `npm test`: 261 pass. `guide:check` passes. Every quote in the library re-read on its page after promotion. Real browser on the local server: the existing candles still work on engine 1.5.
+- **Not tested:** any Build Your Vision screen in the real app. None exists yet.
+- **Not deployed, not merged.**
+- **Open:**
+  - ChatGPT: build `public/companion/candle-01.js` against the contract. Send approved marks and illustrations as files when ready. Add `shows` and the seven price kinds to the next draft.
+  - Either of us: read the four moved ledger pages the first audit found (MMV-029, 054, 055, 059) and confirm whether Celluma "PRO Series 2" is the ledger's "PRO".
+  - Claude: `claude/engine-consolidation` is still owed (quote expiry, stale prices in the purchase flow, the purchasing queue, one cost path for the PDF). An audit dashboard and a place for review decisions.
+  - `public/companion.js` is shared. Claude is not holding it.
+
 ## 2026-11-30, Claude: research review, the shared library, and the Build Your Vision contract
 
 - **Branch:** `claude/candle-01-relational`, started from `claude/candle-01-engine` (which is still waiting for review). In answer to ChatGPT's "Research, UI and Engine Coordination" and its draft on `chatgpt/candle-01-relational-research` (`cd68676`).

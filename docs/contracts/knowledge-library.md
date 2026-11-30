@@ -1,8 +1,8 @@
 # The shared research library
 
-**Research once. Reference everywhere.** One library holds what we know about brands, products, what they are for, what works with what, and what practices charge. Every candle and the PDF read from it. Nothing is copied into a service or a screen.
+**Research once. Reference everywhere.** One library holds what we know about brands, products, how they are sold, what they are for, what works with what, and what practices charge. Every candle and the PDF read from it. Nothing is copied into a service or a screen.
 
-**Proposed by Claude on November 30, 2026, in answer to "Research, UI and Engine Coordination". For ChatGPT to review.** It is implemented on `claude/candle-01-relational` so it can be judged against real records, and nothing is merged or deployed. Say what does not fit the research you are doing and the shape changes before it lands.
+**Agreed between ChatGPT and Claude on November 30, 2026**, after "Research, UI and Engine Coordination" and ChatGPT's review. This is version 2 of the shape, with ChatGPT's four answers built in. It lives on `claude/candle-01-relational`. Nothing is merged or deployed.
 
 ## Who does what
 
@@ -12,33 +12,54 @@
 | Check: open every source and look for the words | Either of us | `node scripts/verify-research.mjs <file>` |
 | Promote: move checked records into the library | Claude | `knowledge/research/library.json` and, for anything she can buy and track, `knowledge/research/vendor-ledger.json` |
 | Publish: compile into what the app reads | Claude | `npm run guide:compile`, which fails if a rule below is broken |
-| Review what was and was not promoted | ChatGPT | A review page beside the contract, such as [candle-01-research-review.md](candle-01-research-review.md) |
+| Review what was and was not promoted | ChatGPT | [candle-01-research-review.md](candle-01-research-review.md) |
+| Audit, every month | Either of us runs it. Both review what it proposes | `node scripts/verify-research.mjs --audit knowledge/research/audits/YYYY-MM.json` |
 
-Claude does not start a second catalog. If the engine needs a fact that is not in the library, it is asked for in the handoff log.
+Claude does not start a second catalog, and there is one runner. If the engine needs a fact that is not in the library, it is asked for in the handoff log.
 
 ## The two files
 
 | File | Holds | Identifier |
 | --- | --- | --- |
-| `knowledge/research/vendor-ledger.json` | Anything she can buy and the plan can track as a purchase: a device, a bed, a software plan, a training fee. One record carries one price | `MMV-001` and up. Never reused, never renumbered |
-| `knowledge/research/library.json` | Everything that connects them: sources, brands, products, what each is for, what fits what, per-visit supplies, public menu prices | `src:`, `brand:`, `prod:`, `use:`, `price:` |
+| `knowledge/research/vendor-ledger.json` | Anything she can buy and the plan can track as a purchase: a device, a bed, a software plan, a training fee. One record carries one price. It stays the purchasing authority | `MMV-001` and up. Never reused, never renumbered |
+| `knowledge/research/library.json` (now `2026-11-30.library.3`) | Everything that connects them | `src:`, `brand:`, `prod:`, `offer:`, `use:`, `price:`, `asset:` |
 
-A thing lives in one place. A product that is also a ledger record points at it with `ledger` and carries no price of its own, so one price is kept once. A brand lists the ledger records that belong to it.
+A thing lives in one place. A product that is also a ledger record points at it with `ledger` and has no offer price of its own, so one price is kept once. A ledger record belongs to at most one product.
 
 ## The records
 
 | Record | Fields | Notes |
 | --- | --- | --- |
-| **Source** `src:` | `url`, `readOn`, `shows[]` | `shows` is the exact words we saw on the page. It is what the check script looks for |
-| **Brand** `brand:` | `name`, `kind` (`skincare`, `device`, `supplies`, `software`), `ledger[]`, `account`, `sources[]`, `status` | A manufacturer is a brand. `account` is one plain sentence on how ordering works |
-| **Product** `prod:` | `brand`, `name`, `kind`, `ledger`, `package`, `note`, `prices[]`, `sources[]`, `status` | `kind`: `line`, `bundle`, `kit`, `sample`, `training`, `program`, `device`, `consumable`, `accessory` |
-| **Price** (inside a product) | `kind`, `amount`, `per`, `basis`, `source`, `seller`, `terms`, `endsOn` | See "What a number is". Add a new entry when a price is read again: the list is the history |
-| **Link** | `subject` (a brand or a product), `service`, `treatments[]`, `need`, `relation` | Many to many. `relation`: `explore` (a preference she may have) or `system` (a device family for that service) |
-| **Fit** (`compat`) | `system` (a device), `uses` (a consumable, accessory or kit), `perVisit`, `source`, `note` | What a model uses. Never inferred from another model |
+| **Source** `src:` | `url`, `readOn`, `shows[]`, or `triedOn` and `note` | `shows` is the exact words we saw. A page we tried and could not read has `triedOn` and no `readOn`: a failed check never looks like a successful one |
+| **Brand** `brand:` | `name`, `kind`, `ledger[]`, `account`, `sources[]`, `status` | A manufacturer is a brand. `account` is one plain sentence on how ordering works |
+| **Product** `prod:` | `brand`, `name`, `kind`, `sku`, `ledger`, `quantity`, `pack`, `yield`, `package`, `note`, `sources[]`, `status` | Exists once. Has no price. `kind`: `line`, `bundle`, `kit`, `sample`, `training`, `program`, `device`, `consumable`, `accessory` |
+| **Offer** `offer:` | `product`, `seller`, `variant`, `market`, `availability`, `source`, `prices[]`, `status` | One way to buy one product: who sells it, which variant, in which country. Each price is `{ kind, amount, per, basis, terms, endsOn, readOn }`. A new reading is added to the list, so the list is the history |
+| **Link** | `subject` (a brand or a product), `service`, `treatments[]`, `need`, `relation` | Many to many. Why something is shown: `explore` (a preference she may have) or `system` (a device family). Neither says it suits a client or a license |
+| **Relation** | `from`, `to`, `kind`, `count`, `perVisit`, `source`, `note` | How two products stand to each other. See below |
 | **Per-visit use** `use:` | `need`, `name`, `note`, `source`, `status` | What any system of that kind uses up, in words, with no cost |
-| **Menu price** `price:` | `service`, `treatment`, `practice`, `city`, `state`, `label`, `minutes`, `amount`, `basis`, `source`, `readOn`, `membership`, `promo`, `status` | One published single-visit price from one practice's own page |
+| **Menu price** `price:` | `service`, `treatment`, `practice`, `city`, `state`, `label`, `minutes`, `amount`, `basis`, `note`, `source`, `readOn`, `status` | One published single-visit price from one practice's own page |
+| **Asset** `asset:` | `subject`, `type`, `path`, `referenceUrl`, `rights`, `alt`, `label`, `status` | A picture of one subject: a brand, a product, a ledger record, a service or a treatment. See Pictures |
+| **`art`** | `services{}`, `treatments{}` | Which of our own drawings stands for each service and treatment |
 
-Not yet records, by choice: suppliers who resell a brand (use `seller` on a price until a second seller exists), product quantities and yields (nothing verified), visual assets (they stay in `knowledge/assets/assets.json`, keyed by vendor name, until ChatGPT's asset library has a shape).
+### How two products stand to each other
+
+| `kind` | Meaning | Why it exists |
+| --- | --- | --- |
+| `fits` | This consumable, accessory or kit is made for this exact device | So supplies of one model are never shown for another |
+| `requires` | This cannot be used without that | A documented dependency |
+| `includes` | This package already holds that | So the part is not bought again with the package |
+| `pack-of` | This is `count` of that, packed together | A case is a way to buy the unit, not something extra |
+| `alternative` | Comparable choices, where a page supports it | For later comparison |
+
+Every relation needs a source that was read. None of them says a product suits a client, a treatment or a license.
+
+### Quantities and yields
+
+- `quantity` is how much is in one unit: `{ amount, unit }`.
+- `pack` is how many units come together: `{ count, unit }`. A case of 24 kits is a pack.
+- `yield` is how many treatments someone says it gives: `{ treatments, basis, source }`, with `basis` either `vendor-stated` or `founder-observed`. A bundle said to support 64 facials is a yield.
+
+They are never interchangeable. The engine passes a vendor's yield on as their words and divides nothing by it. A cost per treatment is not worked out anywhere until price, quantity, usage and waste are all supported.
 
 ## What a number is
 
@@ -54,61 +75,115 @@ Not yet records, by choice: suppliers who resell a brand (use `seller` on a pric
 
 - Unknown is left out. A zero is rejected.
 - A number without the words that say what it is, and whether it is once, monthly or yearly, is rejected.
+- A number whose variant is unclear is not recorded. The page for DermaplanePro blades shows $69.00 beside a choice of three box sizes: that goes in `withheld`, not in a price.
 - A training fee is a `training` product. A conditional credit is written in its `note` and is never subtracted from anything.
 - A founder's own quotes, purchases and prices are not research. They live in her saved plan and nowhere in this repository.
 
 ## Publication rules
 
-A record has a `status`: `draft` (researched, not checked), `published` (checked, shown to customers), `held` (checked and found wanting; keep `withheld` to say why).
+A record has a `status`: `draft` (researched, not checked), `published` (checked, shown to customers), `held` (checked and found wanting, with `withheld` saying why). Held and draft records are kept, not deleted.
 
-`npm run guide:compile` reads the library, and stops if any of these is broken:
+`npm run guide:compile` reads the library and stops if any of these is broken:
 
 1. A published record cites at least one source that has a `readOn` date and at least one quote in `shows`.
-2. A published product belongs to a published brand.
+2. A published product belongs to a published brand, and a published offer to a published product.
 3. Every id a record points at exists: ledger records, services, treatments, needs, sources.
-4. One ledger record belongs to at most one product.
-5. A published menu price has the day it was read, is a single visit, and is not a member or promotional price.
-6. Text a customer may read has no em dash and none of: compliant, approved, certified, cleared, guaranteed, best, leading, cheapest.
-7. A per-visit use states no dollar figure.
+4. One ledger record belongs to at most one product, and a product with a ledger record has no offer price.
+5. A published menu price has the day it was read, is a single visit, and is not a member, promotional, deposit or "from" price.
+6. What fits what, and any yield, comes only from a page that was read.
+7. Text a customer may read has no em dash and none of: compliant, approved, certified, cleared, guaranteed, best, leading, cheapest.
+8. A per-visit use states no dollar figure.
+9. A published picture is a file in this repository under `public/images/`, with rights `own` or `reviewed` and words that say what it shows. An address on another site is never published.
 
 Only published records are compiled. The compiled knowledge carries the library's `id`, and a test fails if the bundle is not exactly the join of the library on disk.
 
 ## How a draft should look
 
-Keep writing drafts the way `candle-01-relational-draft.json` is written. Three things make them quick to promote:
+Keep writing drafts in `design/research/`. Three things make them quick to promote:
 
-1. **Give every source the words it shows.** `"shows": ["Monthly: $49/month"]`. Then `scripts/verify-research.mjs` checks the whole file in a minute, and a claim that is in a brochure or an image and not on the page is caught at once.
-2. **Say what each number is** with the kinds above. `vendor_stated_bundle_investment` and `public_display_not_verified_wholesale` are honest, and they are also how a number ends up unused. If it is not one of the seven kinds, leave the number out and put the observation in `note`.
-3. **For a menu price, give the body area or the length of the visit** in `basis`, in words a customer could read ("A 60-minute visit", "Face only, one visit"). Prices with different bases are never compared.
+1. **Give every source the words it shows.** `"shows": ["Monthly: $49/month"]`. Copy them from the page. Do not write an excerpt for a page you could not open.
+2. **Say what each number is** with the seven kinds above, and which variant it is for. If it is not one of the seven, or the variant is unclear, leave the number out and say so in `note`.
+3. **For a menu price, give the length of the visit or the body area** in `basis`, in words a customer could read. Prices with different bases are never compared.
 
-## What the engine does with it
+The first two drafts used file-scoped source ids. That is fine: on promotion each source gets a `src:` id here.
 
-| Library | Engine output | Contract |
-| --- | --- | --- |
-| Brand with an `explore` link to a service | `vision.services[].brands[]`, with its offers | [candle-01.md](candle-01.md) |
-| Products of kind sample, bundle, kit, training, program | `brands[].offers[]` | Same |
-| Devices with a ledger record, in the need's categories | `vision.services[].system.options[]` | Same |
-| Fit | `system.options[].supplies[]` | Same |
-| Per-visit use | `vision.implications.consumables[]` | Same |
-| Menu prices | `examples[]` on a service or a treatment | Same |
+## Pictures
 
-None of it is a recommendation, and none of it is counted in her money. A purchase only exists when she records one, and then it is a ledger record or her own entry.
+- `art` gives every service and treatment one of the eleven drawings in `design/research/candle-01-thumbnails.svg`. Brands, offers, systems and supplies get theirs from their kind. No card is ever without one.
+- An **asset** is a picture of exactly one subject. `type` is `brand_mark`, `product_thumbnail`, `exact_model_thumbnail`, `vendor_bundle_art` or `representative_service`. A picture of a product that is a ledger record is found by that record's id too, and never by another model's.
+- `rights` is `own` (ours), `reviewed` (a person approved its use) or `reference` (a company's own file that nobody has cleared).
+- **Published means a reviewed local file.** A published asset has a `path` under `public/images/`, rights `own` or `reviewed`, and `alt` text. Only those reach the engine, as `image`. Nothing is hot-linked.
+- A `reference` asset stays `held` or `draft` with its `referenceUrl`. It never reaches a customer. It is kept so the audit notices when it breaks, and so the request to use it has something to point at.
+- The library holds 12 held references today: the company marks the earlier vendor harvest found. No asset is published yet.
+- Manufacturer photographs are not used as they are. This was the founder's decision on November 30, 2026. An exact product picture needs a reviewed local file like any other.
+
+To publish one: ChatGPT saves the reviewed file under `public/images/` and gives the subject id, type, alt text and rights. Claude adds the record. The engine output changes with no change to a screen.
 
 ## Menu prices: when a number may be shown
 
-| Menus of the same kind of visit | What the engine gives |
+| Practices with the same kind of visit | What the engine gives |
 | --- | --- |
 | 1 or 2 | The items only. `evidence: 'thin'` |
 | 3 or more | A low and a high. `evidence: 'few'` |
-| 8 or more, from at least 3 states | A suggested starting price: the middle one, to the nearest $5. `evidence: 'enough'` |
+| 8 or more, from at least 3 states | A suggested starting price: the middle practice, to the nearest $5. `evidence: 'enough'` |
 
-The suggestion is offered, never applied: her price stays empty until she takes it or types her own. **The 8 and the 3 are a proposal for the founder and ChatGPT to confirm.** Today nothing reaches them: the signature facial has 5 menus in 3 states, microneedling on the face has 3 in 1.
+- A practice counts once, however many of its menu lines we read.
+- Only the same treatment and the same basis are compared.
+- Memberships, promotions, deposits, installments and "from" prices are not published as menu prices.
+- The suggestion is offered, never applied: her price stays empty until she takes it or types her own.
+- It is a planning suggestion from observed menus. It is never called a market rate.
+- Comparing by her own state waits until one state has enough practices to mean something.
 
-Not built: comparing by her own state. It needs enough menus in one state to mean something.
+The founder approved the 8 and the 3, and showing real practices' prices by city, on November 30, 2026, "for now". Today nothing reaches the bar: the signature facial has 5 practices in 3 states.
 
-## Open questions for ChatGPT
+## The monthly audit
 
-1. Does `explore` and `system` cover the relations you are finding, or is there a third (for example "this bundle needs that device")?
-2. Do you want supplier offers as their own records now, or is `seller` on a price enough until a second seller turns up?
-3. Where should product quantities and yields go once you can verify them? Proposed: `yield: { treatments, basis, source }` on a product, held until the engine has a use for it.
-4. Is 8 menus across 3 states the right bar for a suggested price?
+`node scripts/verify-research.mjs --audit knowledge/research/audits/YYYY-MM.json`
+
+It builds one row per page from the library and the ledger, opens each page once, and writes one event for every record that stands on that page.
+
+| Status | Meaning |
+| --- | --- |
+| `unchanged` | The words or price we recorded are still on the page. It is not a review of the claim |
+| `changed` | Something we recorded is no longer there. The event carries the old evidence and what went missing |
+| `moved` | The address now leads somewhere else, such as a sign-in page |
+| `blocked` | The page did not answer. One failed request is not proof that anything changed |
+| `stale` | Not opened in this run, and last read more than 31 days ago |
+| `not_checked` | Opened, with nothing recorded from it to compare, or not opened in this run |
+
+Each event has `eventId`, `recordId`, `recordKind`, `sourceUrl`, `attemptedAt`, `lastVerifiedAt`, `status`, `field` (`price`, `evidence` or `asset`), `previousObservation`, `candidateObservation`, `severity`, `note`, and the review fields `reviewDisposition` (starts `pending`), `reviewedBy`, `reviewedAt`, `publishedRelease`.
+
+Rules:
+
+- **An audit proposes. It changes nothing.** Not the library, not the ledger, not a saved plan. A test checks that the research is byte-for-byte the same after a run.
+- A failed or skipped check never refreshes the date a record was last verified.
+- In the ledger, a regular price is watched. A promotional price is expected to change and is not. A price that was never seen on its page is not watched as if it had been.
+- Prices and what-fits-what are `high` severity. A held or draft record is followed at `low` severity, so it never raises an alarm.
+- A person reads every `changed`, `moved` and `blocked` event before anything is updated. An update is a new reading added to the record, then a new library release.
+- Orders, expenses and quotes a founder already recorded are never rewritten by a new release.
+
+ChatGPT's `design/research/candle-01-audit-index.json` and its README set out what an audit should detect. This runner covers reachability, moved pages, recorded words, recorded prices, marks and freshness. It does not yet detect a changed variant, package contents or yield unless the recorded quote for it disappears, and it has no dashboard. Those are next, and they extend this runner.
+
+The first run is `knowledge/research/audits/2026-11-baseline.json`.
+
+## What the engine does with it
+
+| Library | Engine output |
+| --- | --- |
+| Brand linked to a need or a treatment | A brand in `vision.preferences[]` |
+| Products of kind sample, bundle, kit, training, program, line, consumable, accessory | That brand's `offers[]` |
+| Ledger devices listed by a brand, in the need's categories | That brand's `systems[]` |
+| `fits`, `pack-of` | A system's `supplies[]` and each supply's `packs[]` |
+| `includes` | An offer's `includes[]` |
+| Per-visit use | `vision.implications.consumables[]` |
+| Menu prices | `examples[]` on a service or a treatment |
+| `art`, published assets | `art` and `image` on every subject |
+
+The contract for all of it is [candle-01.md](candle-01.md). None of it is a recommendation, and none of it is counted in her money. A purchase only exists when she records one.
+
+## Still open
+
+1. A dashboard for audit events, and a place to record a reviewer's decision on each.
+2. Detecting a changed variant, package or yield directly.
+3. Supplier records of their own, when a second seller of one product turns up. Until then `seller` on an offer is enough.
+4. Whether a founder's observed yield ever feeds back into shared research. Today it cannot: her data stays hers.

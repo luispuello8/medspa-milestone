@@ -1,10 +1,16 @@
-# Contract: Candle 01, Your Opening Services
+# Contract: Candle 01, Build Your Vision
 
-**Engine:** MMGuide 1.4.0 in `public/launch-guide.js`. **Knowledge:** `2026-11-30.guide.12`. **Tests:** `tests/candle-01.test.mjs` (14) and `tests/candle-01-relational.test.mjs` (14). **Where brands and prices come from:** [knowledge-library.md](knowledge-library.md). **What was checked:** [candle-01-research-review.md](candle-01-research-review.md).
-
-**Status of the brand, price and supply parts:** proposed and built on `claude/candle-01-relational` ahead of the Candle 01 prototype. Names may change once the prototype is in the repository and we can see what each screen reads. **Approved journey:** [design/approved/candle-01.md](../../design/approved/candle-01.md).
+**Engine:** MMGuide 1.5.0 in `public/launch-guide.js`. **Knowledge:** `2026-11-30.guide.13` with library `2026-11-30.library.3`. **Tests:** `tests/candle-01.test.mjs` (14) and `tests/candle-01-relational.test.mjs` (21). **Approved journey:** [design/approved/candle-01.md](../../design/approved/candle-01.md). **Where brands and prices come from:** [knowledge-library.md](knowledge-library.md). **How the prototype maps to this page:** [candle-01-prototype-review.md](candle-01-prototype-review.md).
 
 This is what the engine gives the Candle 01 screens and what the screens may save. Build against this page, not against engine internals. If the screens need something that is not here, ask in the handoff log and it gets added here first.
+
+**Status:** on `claude/candle-01-relational`, not merged. Written against the prototypes in `design/prototypes/` up to V3 (`ba963bb`) and the integration notes in `design/prototypes/candle-01-v3-handoff.md` (`0cef815`). The field names below are confirmed: build against them.
+
+## The three rules behind everything here
+
+1. **A vision is not a purchase.** Nothing she picks in Candle 01 buys anything, adds a number to her money, or makes a supplier decision. The one exception is said below: a device she tells us she already owns is recognised, so it is not bought again.
+2. **Unknown stays unknown.** A missing price is `null`, never 0. A service we have not researched says so. No number is ever put into a field for her.
+3. **No arithmetic on a screen.** Ranges, counts, suggestions and what is "set" all come from the engine.
 
 ## How a screen plugs in
 
@@ -15,31 +21,33 @@ window.MMCompanionFlows = window.MMCompanionFlows || {};
 window.MMCompanionFlows.candle01 = function (host) { /* open your flow */ };
 ```
 
-The companion calls it whenever she opens the first candle (from Today, from the staircase, from anywhere). Until that function exists, the current menu screen runs, so nothing breaks while you build.
+The companion calls it whenever she opens the first candle. Until that function exists, the current menu screen runs, so nothing breaks while you build.
 
 `host` is `window.MMCompanionHost`:
 
 | Member | What it is |
 | --- | --- |
-| `host.guide()` | The whole engine output for her plan today. Read `guide().vision` and `guide().menu` |
+| `host.guide()` | The whole engine output for her plan today. Read `guide().vision` |
 | `host.change(fn, quiet)` | The only way to save. `fn` receives her current progress and returns new progress from an engine call. It saves to her real plan and returns the fresh `guide()`. `quiet` hides the "Saved" chip |
 | `host.G`, `host.knowledge` | The engine and its knowledge, for the write calls below |
 | `host.today()` | Today as `YYYY-MM-DD`. Pass it as `asOf` |
+| `host.keep(key, value)`, `host.recall(key)` | A small memory on this device for your flow: the stage she paused on, which hints she has seen. Not part of her plan, never sent. `keep(key)` with no value forgets it |
 | `host.openFlow(label, tag)`, `host.openSheet(label, html, tall)` | Open a full-screen flow or a bottom sheet. Both return the layer element. The phone's back gesture closes them |
 | `host.swap(body, html, back)`, `host.close()`, `host.closeThen(layer, fn)` | Slide to another page inside a flow, close, close then do something |
 | `host.toast(text, action, fn)`, `host.buzz(ms)`, `host.after(ms, fn)`, `host.reduceMotion` | Feedback. `after` runs at once when she prefers reduced motion |
 | `host.startDecision(id, layer)`, `host.startSteps(areaId, stepId, layer)`, `host.openArea(id)`, `host.showTab(name)` | Hand off to the rest of the app when she is done |
 | `host.nextCta(guide().next)` | The plain-words label for whatever comes next on her road |
 | `host.remember(text)` | Adds a line to "what you did" on the pause screen |
-| `host.keep(key, value)`, `host.recall(key)` | A small memory on this device for your flow: where she paused, what she has already been shown. Not part of her plan, never sent. `keep(key)` with no value forgets it. Use it to resume a paused Candle 01 |
 | `host.esc`, `host.fmt`, `host.candle`, `host.art`, `host.icon`, `host.thumb`, `host.vmark` | Escaping, dates, and the existing drawings and marks |
 | `host.isSample()`, `host.firstName()`, `host.answers()` | Whether this is the made-up example, her first name, a copy of her assessment answers (read only) |
 
 Example of a write:
 
 ```js
-var g = host.change(function (p) { return host.G.setIntent(p, host.knowledge, 'micro', 'considering', host.today()); });
+var g = host.change(function (p) { return host.G.setTreatmentIntent(p, host.knowledge, 'trt:acne', 'considering', host.today()); });
 ```
+
+The prototype keeps a draft and commits it at the end. Here every change saves at once, and the candle lights when you call `saveVision`. There is no draft in the engine. If you want "discard my changes" while she edits a saved vision, say so in the handoff log and it gets designed here first.
 
 ## What you read: `guide().vision`
 
@@ -49,75 +57,126 @@ var g = host.change(function (p) { return host.G.setIntent(p, host.knowledge, 'm
 | `canSave` | False when nothing is in her vision. Disable the save action |
 | `path` | `'know'` or `'discover'`: which way in she took last. Empty until saved |
 | `kit` | The id of the last inspiration kit she applied, or empty |
-| `services[]` | Every service category we can show, in menu order. See below |
-| `kits[]` | The inspiration kits. See below |
-| `implications` | What follows from her vision. See below |
+| `services[]` | Every service category, in menu order, with its treatments. **Stage 1, Define** |
+| `preferences[]` | Brands, offers and systems, grouped by what they answer. **Stage 2, Personalize** |
+| `pricing` | What she plans to charge for what she opens with. **Stage 3, Value** |
+| `kits[]` | The inspiration kits |
+| `implications` | What follows from her vision |
 
-### `vision.services[]`
+My Vision reads all of them. Nothing else is needed for it.
+
+### Stage 1: `vision.services[]`
 
 One entry for each of: Facials (`skin`), Microneedling (`micro`), Chemical peels (`peels`), Injectables (`inject`), Laser and energy treatments (`devices`), Body treatments (`body`).
 
 | Field | Meaning |
 | --- | --- |
-| `id`, `name`, `icon`, `needs` | Identity and one plain line about what it involves |
-| `researched` | True for facials and microneedling only. False means we have no equipment, cost or step research for it |
+| `id`, `name`, `icon`, `art`, `image`, `needs` | Identity, a drawing key and an approved picture if one exists (see Pictures), and one plain line about what it involves |
+| `researched` | True for facials and microneedling only |
+| `research` | `{ plan, brands, system, prices, treatments }`, each true or false: whether we have researched equipment and steps, brands, a device to prefer, menu prices, and specific treatments. Use it to say "we have not researched this yet" outright |
 | `inVision` | Whether it is on her menu at all |
-| `intent` | `'open'` (opening with), `'considering'`, `'later'`. Empty when not in her vision |
-| `chosen` | False when the intent is only a default from her assessment and she has not touched it. Show it as a suggestion, not a decision |
+| `intent` | Where the service stands: `'open'` (opening with), `'considering'`, `'later'`. Empty when not in her vision. With treatments ticked, it is where the furthest ahead of them stands |
+| `defaultIntent` | What she set for the category as a whole. Treatments with no intent of their own follow it |
+| `chosen` | False when the intent is only a default from her assessment and she has not touched it. Show it as a suggestion |
 | `fromAssessment` | True when she picked it in the assessment. Do not ask her again |
-| `confirmation` | `'reported'` (she told us her license covers it), `'needed'`, `'outside'` (she told us it does not), `'unresearched'`. Independent of `intent` |
-| `scope`, `ready`, `afford`, `suggest`, `reason` | The three optional checks and the engine's suggestion from them. Use as context. Never require them |
-| `treatments[]` | `{ id, name, note, selected, bringsNeed }`. Only facials have treatments today. `bringsNeed` names a machine that joins her opening list when she opens with that treatment |
-| `system` | Null, or `{ need, title, value, name, options[], owned }` for a service with a system to prefer (microneedling). `value` is `''`, `'own'`, `'later'`, `'other'` or a product id. `options[]` are checked records with `price.kind` (`'quote'` means the company lists no price). Two today: SkinPen Precision and SkinPen Precision Elite, both by quote. Each option has `verifyFirst` (what to ask the maker) and `supplies[]`: what that exact model uses at every visit, as `{ id, name, note, package, perVisit, priceKind, amount, source, checkedOn }`. An empty list means not recorded, never "needs nothing" |
-| `brands[]` | Brands she may want to explore for this service. See below. Empty for every service except facials today |
-| `brandOther` | A brand in her own words, or empty |
-| `price` | Null, or `{ amount, minutes, setOn }`: what she plans to charge for the service as a whole. Either number can be null |
-| `examples[]` | Prices real practices publish for this service. See below. Each treatment also carries its own `price` and `examples[]` |
-| `research` | `{ plan, brands, system, prices, treatments }`, each true or false: whether we have researched equipment and steps, brands, a system to prefer, menu prices, and specific treatments for this service. Use it to say "we have not researched this yet" outright, never to leave a blank |
+| `confirmation` | `'reported'` (she told us her license covers it), `'needed'`, `'outside'`, `'unresearched'`. Independent of `intent` |
+| `scope`, `ready`, `afford`, `suggest`, `reason` | The three optional checks and the engine's suggestion from them. Context only. Never require them |
+| `treatments[]` | See below. Facials have six, injectables have two (ideas only). The other services have none: the service is the thing she pictures |
+| `group` | The key of the preference group this service's own choice lives in (`'skincare'` for facials, `'micro-device'` for microneedling), or empty |
+| `prefers`, `picks` | What to show beside it in My Vision: names, and the same as records. See "What to show beside a treatment" |
+| `price`, `examples` | Her price for the service as a whole, and what practices publish. See Stage 3 |
+| `idea` | `{ other, later }` for a service with no preference group: an idea in her own words, and "help me with this later". This is the prototype's "Other services" card |
+| `system` | The device choice in its earlier single-choice form. Same data as the service's preference group. Prefer `preferences[]` |
 
-### `vision.services[].brands[]`
+**`treatments[]`:** `{ id, name, note, art, image, selected, intent, ownIntent, bringsNeed, group, prefers, picks, price, examples }`
 
-`{ id, name, kind, mark, account, need, needTitle, ledgerId, forTreatments[], fits, selected, offers[], source, checkedOn }`
+- `selected` and `intent`: each treatment she ticks has its own intent. The prototype's "Opening with / Considering / For later" per treatment is this.
+- **The category is a shared default, not an override.** `setIntent` on a service sets `defaultIntent`. A treatment she set herself (`ownIntent: true`) keeps its own intent. A ticked treatment with none of its own follows the default.
+- The service's `intent` then stands where the furthest ahead of her treatments stands. Opening with one facial means opening with facials. When every facial she ticked is only being considered, so are facials, and nothing reaches her opening list. Signature opens and hydrodermabrasion later: the hydro machine stays off her list.
+- `bringsNeed` names a machine that joins her opening list when she **opens with** that treatment (hydrodermabrasion, LED). Considering it brings nothing.
+- `group` is the preference group it belongs to.
+
+### Stage 2: `vision.preferences[]`
+
+One group for each thing a preference can answer. Today:
+
+| `key` | Title | Kind | Covers | Brands |
+| --- | --- | --- | --- | --- |
+| `skincare` | Professional skincare line | skincare | Her facials, except the ones with a group of their own | Circadia, Face Reality, Skin Script, GlyMed Plus, IMAGE Skincare |
+| `trt:dermaplaning` | Dermaplaning | supplies | Dermaplaning | DermaplanePro |
+| `hydro` | Hydro facial system | device | Hydrodermabrasion | Glownar, Zemits, Hydrafacial, Glo2Facial, SkinAct |
+| `led` | LED therapy | device | LED-enhanced facial | Celluma, LightStim |
+| `micro-device` | Microneedling device | device | Microneedling | Crown Aesthetics (SkinPen), Candela, Refine USA, Dermalogica PRO |
+
+The prototype asks treatment by treatment. That works directly: write with the treatment's id (or the service's id for microneedling) and the engine files it in the right place. See `setPreference`. The "Other services" card is `services[].idea`.
 
 | Field | Meaning |
 | --- | --- |
-| `kind` | `'skincare'` or `'device'` |
-| `mark` | The brand's mark where we hold one, else empty. Draw your own fallback |
-| `account` | One plain sentence about how ordering works, read on the brand's own page on `checkedOn` |
-| `forTreatments`, `fits` | The facials the brand itself ties its line to, and whether she ticked one of them. Use `fits` to order the cards, not to hide any |
-| `selected` | She wants to explore it. A preference only |
-| `offers[]` | `{ id, name, kind, priceKind, amount, per, basis, note, forTreatments[], selected, ledgerId, source }`. Named things on the brand's site: `sample`, `bundle`, `kit`, `training`, `program`. `priceKind` says what the price is: `regular`, `wholesale`, `retail`, `account` (shown only after sign-in), `quote` or `unknown`. `amount` is null unless a regular or professional price was read on the page, and then `basis` says what it is and `per` is `once`, `month` or `year`. `selected` means she is interested in it. Never add an offer amount to anything |
+| `key`, `need`, `title`, `kind` | The key to write with. `need` is empty when the group is a treatment |
+| `relevant` | True when it covers something she is opening with or considering. Show only relevant groups in the flow. This is the prototype's rule |
+| `appliesTo[]` | `{ id, name, intent, treatment, hasOwn }`: what the group covers in her vision. `hasOwn` means that treatment has a choice of its own |
+| `brands[]` | See below |
+| `other` | A brand, product or system in her own words |
+| `later` | "Help me compare later" |
+| `owned` | She already has it. For a device this is real: see What you write |
+| `chosen` | The names she picked in this group, ready to show |
+| `overrides[]` | `{ treatment, name, brands, offers, systems, other, later, chosen, picks }`: treatments with a choice of their own |
 
-Six brands today: Circadia, Face Reality, Skin Script, GlyMed Plus, IMAGE Skincare (skincare lines) and Celluma (LED). Choosing a brand buys nothing, adds nothing to her list or her money, and does not make the supplier decision for her. That decision still happens in Suppliers.
+**`brands[]`:** `{ id, name, kind, art, image, account, forTreatments[], fits, selected, offers[], systems[], source, checkedOn }`
 
-### `examples[]`: what real practices charge
+- `account` is one plain sentence on how ordering works, read on the brand's own page on `checkedOn`.
+- `forTreatments` and `fits`: the facials the brand is tied to, and whether she ticked one. Use `fits` to order cards, not to hide any.
+- `offers[]`: `{ id, name, kind, art, image, priceKind, amount, per, basis, note, package, pack, includes[], soldOut, vendorYield, forTreatments[], selected, ledgerId, source, checkedOn }`. Named things on the brand's site. `kind`: `sample`, `bundle`, `kit`, `training`, `program`, `line` (one product), `consumable`, `accessory`.
+  - `priceKind` says what the price is: `regular`, `wholesale`, `retail`, `promo`, `financing`, `account` (only after sign-in), `quote`, `unknown`. `amount` is `null` unless a regular or professional price was read on the page.
+  - `vendorYield` is how many treatments the vendor says it gives. Show it as their words ("Their page says 64 facials"). Never divide by it.
+  - `pack` is `{ count, unit }`: how many come together. `includes` names what a kit already holds, so it is not bought twice.
+- `systems[]` (device groups only): `{ id, vendor, product, name, art, image, price, priceSeen, verifyFirst, selected, supplies[], source, checkedOn }`. `price.kind` is `cash`, `quote`, `lease`, `monthly` or `setup`. A lease is a lease, never the price. `priceSeen: false` means the number was not on the page when we looked: say "price not confirmed".
+  - `supplies[]`: what that exact model uses at every visit, as `{ id, name, art, image, note, package, packs[], perVisit, priceKind, amount, source, checkedOn }`. `packs` are other ways to buy the same supply (a case of 24). An empty list means not recorded, never "needs nothing". Supplies of one model are never shown for another.
 
-On each service and each treatment. One entry per kind of visit, most menus first:
+**Shared choice and a treatment's own choice.**
 
-`{ basis, count, states, low, high, suggested, evidence, items[] }`, with `items[]` as `{ label, where, state, minutes, amount, source, checkedOn }`.
+- A choice written with a service id is the shared choice for its treatments. A choice written with a facial's id is that facial's own.
+- A treatment with no choice of its own follows the shared one. Each then shows the brands tied to it: with Circadia and Face Reality shared, the signature facial shows Circadia and the acne facial shows both.
+- A treatment's own choice may be empty. "Nothing for this one" (`own: true`, no brands) is not the same as following the shared choice. `setPreference(treatmentId, null)` clears it, and the treatment follows the shared choice again.
+- Reusing brands from another facial is yours to do on her explicit action: read that facial's `picks.brands` and write their ids to this one. Packages are not copied unless you copy them.
+- She is never made to choose per treatment, and you may ignore the shared choice entirely and write only per treatment.
 
-- `basis` says what is being compared, for example "A 60-minute visit" or "Face only, one visit". Different kinds of visit are never mixed.
-- `low` and `high` are null unless at least three menus of that kind were checked. With fewer, list the items or show nothing.
-- `suggested` is a starting price she may take or ignore. It is null unless there are at least 8 menus of that kind from at least 3 states, and then it is the middle one to the nearest $5. **It is null everywhere today.** When it appears, offer it as a button that calls `setPrice`. Never put it in her field for her.
-- `evidence` is `'thin'` (1 or 2 menus), `'few'` (a range, no suggestion) or `'enough'`. Show how many menus stand behind any number.
-- Today: signature facial (5 menus, $65 to $135) and microneedling (face only: 3 menus, $299 to $400; two more of other kinds). Every other treatment has an empty list.
-- These are a handful of public menus, not a market rate. Say "a few practices we looked at", never "average" or "typical". Never put one of these numbers into her price field.
-- `where` is the city and state. The business itself is reached through `source`.
+**What to show beside a treatment.** `picks` on every ticked treatment, every service in her vision and every `pricing` item: `{ own, brands[], systems[], offers[], other, later }`, with each brand, system and offer as `{ id, name, art, image }`. `own` says whether it is the treatment's own choice. Under a shared choice, a package tied to particular facials is listed beside those only. `prefers` is the same as plain names, without packages.
 
-### `vision.pricing`
+### Stage 3: `vision.pricing` and `examples[]`
 
-`{ items[], set, of }`. `items[]` is one `{ key, service, name, amount, minutes }` for each thing she opens with that carries a price: each ticked treatment, or the service itself when she ticked none. `set` of `of` have an amount. Use `key` with `setPrice`. A missing price is `null`, never 0.
+`vision.pricing` is `{ items[], set, of }`. `items[]` is one `{ key, service, name, amount, minutes, prefers, picks, art, image }` for each thing she **opens with**: each treatment whose intent is open, or the service itself when it has no treatments. `set` of `of` have an amount. A missing price is `null`. When `of` is 0 she is opening with nothing yet, and no prices are needed.
+
+Every service and treatment also has `price` (`null`, or `{ amount, minutes, setOn }`) so a price she noted for something she is only considering is kept and shown.
+
+**`examples[]`** on each service and treatment: what real practices publish. One entry per kind of visit:
+
+`{ basis, count, states, low, high, suggested, evidence, items[] }`, with `items[]` as `{ label, where, state, minutes, amount, note, source, checkedOn }`.
+
+- `basis` says what is compared ("A 60-minute visit", "Face only, one visit"). Different kinds of visit are never mixed.
+- `count` is practices, not menu lines: two lines from one practice count once.
+- `low` and `high` are `null` below three practices.
+- `suggested` is a starting price she may take or ignore. It needs eight practices of that kind of visit across three states, and is then the middle practice to the nearest $5. **It is `null` everywhere today.** When it appears, offer it as a button that calls `setPrice`. Never put it in her field.
+- `evidence` is `'thin'`, `'few'` or `'enough'`. Always show how many practices stand behind a number and when they were read.
+- Say "a few practices we looked at". Never "average", "typical" or "market rate".
+- `where` is the city and state. The business is reached through `source`. The founder has approved showing these, by city, for now.
+
+Today: signature facial has 5 practices in 3 states ($65 to $135 for 60 minutes) and microneedling on the face has 3 in 1 ($299 to $400). Every other treatment has one or two per kind of visit, so items only.
+
+The prototype pre-fills $105 for a signature facial and saves it if she does not change it. **The production screen must not do that.** Her price starts empty.
 
 ### `vision.kits[]`
 
-`{ id, name, blurb, note, services, treatments, explore, applied, unresearched }`. `services` maps a service id to an intent. `explore` lists treatments to suggest, not tick. `unresearched` names the services in the kit we have not researched: show it. Kits are illustrations. They are never eligibility.
+`{ id, name, blurb, note, services, treatments, explore, later, applied, unresearched }`. `services` maps a service id to an intent. `treatments` are ticked as opening, `explore` as considering, `later` as later. `unresearched` names the services in the kit we have not researched: show it. Kits are illustrations, never eligibility.
 
 | Kit | Sets |
 | --- | --- |
-| Essential Facial Studio | Facials: open. Signature and hydrating ticked. Acne-focused to explore |
-| Advanced Skin Studio | Facials: open. Microneedling: considering. Hydrodermabrasion to explore |
-| Medical Aesthetics Practice | Injectables, microneedling, peels: considering |
-| Boutique Medspa | Facials: open. Microneedling, injectables, body: later |
+| Essential Facial Studio | Signature and hydrating: open. Acne-focused: considering |
+| Advanced Skin Studio | Signature and hydrating: open. Microneedling and hydrodermabrasion: considering |
+| Medical Aesthetics Practice | Neurotoxin and dermal filler services: considering |
+| Boutique Medspa | Signature and hydrating: open. Microneedling: considering. Neurotoxin and hydrodermabrasion: later |
+
+These now match the prototype's presets.
 
 ### `vision.implications`
 
@@ -129,16 +188,35 @@ Only things the engine has researched. Nothing here is a price estimate, a readi
 | `equipment`, `skincare`, `software` | What her opening services put on her list, by name. Items she owns are left out |
 | `alreadyHave` | What she owns, so she sees it was recognised |
 | `waiting` | What stays off her list and budget until she opens with a service she is considering or keeping for later |
-| `broughtForward` | Machines that joined her opening list because of a treatment she ticked |
+| `broughtForward` | Machines that joined her opening list because of a treatment she opens with |
 | `space` | What her room should have |
 | `requirements`, `requirementsToConfirm` | How many requirements apply, and how many are not on file yet |
 | `needsConfirmation` | Services in her opening or considering list whose scope is not confirmed |
 | `unresearched` | Services in her vision we have no research for. Say so plainly |
-| `exploring` | The brands she wants to explore, by name, with her own brand last for each service |
-| `consumables` | `{ id, name, note, forItem, source }`: what she will use up at every visit for the things on her opening list, such as a new cartridge for each microneedling treatment. Names only |
-| `money` | `{ counted, monthly, notYetPriced, complete }`. `counted` is what her plan counts so far. `notYetPriced` is how many items have no number yet. Never show `counted` as a total cost of opening |
+| `exploring` | Every brand, system and own-words choice she made, by name |
+| `consumables` | `{ id, name, note, forItem, source }`: what she will use up at every visit for the things on her opening list. Names only |
+| `money` | `{ counted, monthly, notYetPriced, complete }`. `counted` is what her plan counts so far. Never show it as a total cost of opening |
 
-Consumables carry no cost. We do not work out a cost per treatment, because that needs her brand's sizes, her protocol and her real prices. Do not estimate one on a screen.
+Consumables carry no cost. We do not work out a cost per treatment, because that needs her brand's sizes, her protocol and her real prices.
+
+## Pictures
+
+Every picture belongs to one subject: a service, a treatment, a brand, an offer, a system or a supply. Each of those has two fields.
+
+| Field | Meaning |
+| --- | --- |
+| `art` | Always present. One of the eleven drawings in ChatGPT's sprite: `skincare`, `kit`, `micro`, `hydro`, `led`, `supply`, `education`, `facial`, `device`, `consultation`, `body`. The fallback. A card is never empty |
+| `image` | `null`, or `{ src, alt, kind, label, rights }`: an approved picture of exactly this subject |
+
+- `src` is always a file on our own site (`/images/...`). The engine never hands a screen an address on someone else's site, so nothing is hot-linked.
+- `kind` is `brand_mark`, `product_thumbnail`, `exact_model_thumbnail`, `vendor_bundle_art` or `representative_service`. A representative picture carries `label: 'Representative illustration'`: show the label. It is never offered as the exact product.
+- `rights` is `own` or `reviewed`. Nothing else is published.
+- A picture of one model is never lent to another. SkinPen Precision does not borrow the Elite's.
+- **`image` is `null` everywhere today.** No mark or photo has been reviewed and saved yet. Draw `art`, and write a brand's name where its mark would go. If a picture fails to load, do the same. Her saved choices are never affected by a picture.
+
+To publish a picture: save the reviewed file under `public/images/`, then tell Claude the subject id, the kind, the alt text and the rights. It becomes an asset record in the library and appears here with no change to a screen. The 12 company marks and the candidates in your research files are kept in the library as held references, so the monthly audit notices if one breaks.
+
+Wherever a brand's name or mark is shown, the screen carries one line: names and marks belong to their owners, and Medspa Milestone is not affiliated with them.
 
 ## What you write
 
@@ -146,41 +224,44 @@ Every call takes her progress and returns new progress. Wrap each in `host.chang
 
 | Call | Effect |
 | --- | --- |
-| `G.setIntent(p, K, serviceId, intent, asOf)` | `intent` is `'open'`, `'considering'`, `'later'` or `'remove'`. Adds a service the assessment did not have, or takes one off her menu. Her assessment answers are never rewritten |
-| `G.setTreatments(p, K, serviceId, ids, asOf)` | Replaces the ticked treatments for that service |
-| `G.setSystem(p, K, serviceId, value, name, asOf)` | `value` is `''`, `'own'`, `'later'`, `'other'` or an option id. `name` is her own words for `'own'` and `'other'`. `'own'` marks the system as hers so it is not bought again. Nothing else here is a purchase |
-| `G.setPreferences(p, K, serviceId, patch, asOf)` | `patch` is `{ brands, offers, other }`. `brands` and `offers` are lists of ids from `brands[]` and replace what was there. `other` is a brand or a product in her own words; an empty string clears it. A field you leave out is kept as it is |
-| `G.setPrice(p, K, key, patch, asOf)` | `key` is a service id or a treatment id. `patch` is `{ amount, minutes }` with either or both. A cleared field (`''` or `null`) is removed. `patch` of `null` clears the price. Amounts are dollars, 0 or more. Minutes are 5 to 600 |
-| `G.applyKit(p, K, kitId, asOf)` | Sets the kit's intentions and ticks its treatments. Never removes what she already has. Everything it sets can be changed |
-| `G.setMenu(p, K, serviceId, 'scope' \| 'ready' \| 'afford', value)` | The optional checks. `scope`: `yes`, `unsure`, `no`. `ready`: `yes`, `training`, `no`. `afford`: `yes`, `tight`, `no` |
+| `G.setTreatmentIntent(p, K, treatmentId, intent, asOf)` | `intent` is `'open'`, `'considering'`, `'later'`, or `'remove'` to untick. Ticking a treatment puts its service in her vision and moves the service to match |
+| `G.setIntent(p, K, serviceId, intent, asOf)` | The same for a whole service. For microneedling, peels, laser and body, which have no treatments, this is the intent. For facials and injectables it is the shared default: it moves the treatments that follow it and never one she set herself. `'remove'` takes the service off her menu. Her assessment answers are never rewritten |
+| `G.setPreference(p, K, key, patch, asOf)` | `key` is a service id (the shared choice), a treatment id (its own choice), or a group key. You do not need to know the groups: `'skin'` files under skincare, `'micro'` under the microneedling device, `'trt:hydro'` and `'trt:led'` under their machine, any other facial gets a choice of its own, and a service we have not researched keeps an idea. `patch` is `{ brands, offers, systems, other, later, owned }`. Lists replace what was there. A field you leave out is kept. `null` clears the choice. Only ids that belong to the group are accepted, and an offer is kept only while its brand is: removing a brand drops its packages |
+| `G.setPrice(p, K, key, patch, asOf)` | `key` is a service id or a treatment id. `patch` is `{ amount, minutes }` with either or both. A cleared field (`''` or `null`) is removed. `patch` of `null` clears the price. Minutes are 5 to 600 |
+| `G.applyKit(p, K, kitId, asOf)` | Applies a kit. Never removes what she has and never steps back a treatment she already ticked |
+| `G.setMenu(p, K, serviceId, 'scope' \| 'ready' \| 'afford', value)` | The optional checks |
 | `G.saveVision(p, K, asOf, path)` | Saves her starting vision and lights the first candle. `path` is `'know'` or `'discover'`. Calling it again on a saved vision records a revision |
+| `G.setTreatments`, `G.setSystem` | Earlier forms, kept working. Prefer the calls above |
+
+`owned` in `setPreference`: exploring a model is never owning it. For a device (`hydro`, `led`, `micro-device`) `owned: true` is accepted only when the choice names a model (`systems`) or describes one in her words (`other`). It then marks the device as hers, so it leaves her shopping list. Unsetting it, or removing the model, undoes that. Money already committed is never touched: an order she placed stays an order. For skincare it is kept as her word and changes nothing. It is said of the shared choice, not of one facial.
+
+Mapping from the prototype: `prefs[item].brands` is `brands` (or `systems` when she picks a model), `.offers` is `offers`, `.other` is `other`, `.help` is `later`, `.owned` is `owned`. Send library ids (`brand:circadia`, `prod:circadia-dream`, `MMV-078`), never the prototype's short names.
 
 ## What happens downstream
 
-- **Opening with a service** puts its equipment, skincare, software, steps and requirements on her plan.
+- **Opening with a treatment or service** puts its equipment, skincare, software, steps and requirements on her plan.
 - **Considering or later** keeps all of that off her list and her budget. It comes back the moment she opens with it.
 - **Shared equipment** appears once, however many services use it.
-- **What she owns** is recognised, from the assessment or from `setSystem(..., 'own')`.
 - **Money already spent stays counted**, even if she later moves or removes the service.
-- **Unknown costs stay unknown.** A system priced by quote adds no number.
-- **Brands and her prices change nothing downstream.** They are part of her vision only. Her prices do not feed the Money milestone yet (it is frozen), so do not promise that they do.
-- **Unresearched services** are saved in her vision and produce nothing else.
-- **Every change is kept as history** in `guide().log` (`kind: 'menu'`).
+- **Unknown costs stay unknown.**
+- **Unresearched services and treatments** are saved in her vision and produce nothing else.
+- **Preferences and prices change nothing downstream** except a device she owns. The supplier decision still happens in Suppliers, and her prices do not reach the Money milestone yet (it is frozen). Do not promise that they do.
+- **Every change of intent is kept as history** in `guide().log` (`kind: 'menu'`).
 
 ## Candle completion
 
 - The first candle lights when `saveVision` is called. `guide().menu.done` becomes true and the road moves to the next milestone.
-- It records a starting plan. It is not readiness, permission or confirmation. `implications.requirementsToConfirm` is unchanged by it. Say so on the celebration screen.
+- It records a starting plan. It is not readiness, permission or confirmation. Say so on the celebration screen, as the prototype does.
 - She can come back and change anything. The candle stays lit and `revisedOn` updates.
-- A plan saved before this change still reads correctly: a service placed "now" reads as `open`, "later" as `later`.
+- A plan saved before these changes still reads correctly.
 
 ## Persistence and errors
 
 - `host.change` saves to her real plan in the browser straight away, and online by itself when she has opened her emailed link on that browser.
-- Her own words (`system.name`, `brandOther`) stay on her device and are never sent. The brands she picked from our list and her prices are saved online with the rest of her plan.
-- Where she paused is yours to keep with `host.keep`. It stays on that device.
-- If storage is unavailable the companion shows "Not saved on this device". You do not need to handle it.
-- There are no network calls to make and no loading states to design for Candle 01. Everything is immediate.
+- Her own words (`other`, in any group or idea) stay on her device and are never sent. The ids she picked, her intents and her prices are saved online with the rest of her plan.
+- Where she paused is yours to keep with `host.keep`. It stays on that device. Do not use `localStorage` yourself: the prototype's own key is not read by anything.
+- If storage is unavailable the companion shows "Not saved on this device".
+- There are no network calls to make and no loading states to design. Everything is immediate.
 
 ## Fixtures
 
@@ -193,20 +274,18 @@ Every call takes her progress and returns new progress. Wrap each in `host.chang
 | `from-assessment` | Assessment selections only, untouched. Owns a bed |
 | `unresearched` | Opening with facials and injectables, considering peels |
 | `revising` | Saved ten days ago, device ordered, now moves microneedling to later and adds hydrodermabrasion |
-| `personalised` | Two facials, three brands to explore (one in her own words), one price set and one not, a price noted for a service she is only considering |
+| `personalised` | Opens with a signature facial, considers an acne one with a choice of its own, picked brands and an offer, priced one facial, noted a system and a price for microneedling she is only considering |
 
 To see one in the browser, paste its `progress` into a plan's `work.guide`, or load `MMGuide.build({ answers, progress, knowledge: MMGuideKnowledge, asOf })` in the console.
 
 ## Limits, said plainly
 
-- Research exists for facials and microneedling only.
-- Treatments exist for facials only. Of the six, hydrodermabrasion and LED-enhanced facial bring a machine. The other four bring nothing: we have not researched what they need.
-- Microneedling has two systems to ask about, both from one maker and both priced by quote. We have not established which one is sold in the United States today.
-- Brands exist for facials only. Of the six, only Face Reality and Circadia Plus show an amount, and neither is a product price.
-- Price examples exist for the signature facial and for microneedling only, from ten public menus in five cities.
-- Her own words have two places: `brandOther` (a brand or product for the service) and `system.name` (a device). There is one of each per service, not one per treatment.
-- A preferred system exists for microneedling only. Hydro and LED machines are not offered as preferences yet: several of their ledger prices are financing offers or were not found on the page, and that has to be sorted first.
+- Equipment, steps and requirements exist for facials and microneedling only.
+- No skincare product has a price. Every one we could reach is account-only. The two amounts that exist are a training fee and an optional program.
+- IMAGE Skincare and GlyMed Plus are brands with no offers: their product pages were behind a sign-in or had moved when we looked.
+- No picture is approved yet, so every `image` is `null`.
+- LightStim prices were never seen on a page (`priceSeen: false`). Glo2Facial offers are leases. Glownar and Zemits prices are regular prices beside frequent sales.
+- Price examples are one or two practices for most kinds of visit.
+- Her own words have one place per group and one per treatment. There is no free list of several custom products.
 - Her prices do not reach the Money milestone or any break-even figure. Nothing here is revenue.
-- Built ahead of the Candle 01 prototype handoff, from the research draft and the prototype's feature list. Field names may change once the handoff says what the screens need.
-- The kit wording is taken from the approved direction. The founder has not reviewed these exact words.
-- Imagery is not part of this contract. Add it under `public/images/`.
+- Imagery is ChatGPT's. This contract only names which drawing goes where.

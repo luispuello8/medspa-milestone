@@ -107,7 +107,7 @@ test('a treatment that needs a machine brings that machine forward only when she
 test('a preferred system is a preference, never a purchase; one she owns is recognised', () => {
   let p = G.setIntent(start(), K, 'micro', 'open', TODAY);
   const options = svc(build(p), 'micro').system.options;
-  assert.deepEqual(options.map(o => o.id), ['MMV-026', 'MMV-078']);
+  assert.deepEqual(options.map(o => o.id), ['MMV-026', 'MMV-078', 'MMV-079', 'MMV-080', 'MMV-081']);
   assert.equal(options[0].price.kind, 'quote', 'SkinPen is priced by quote, and we say so');
   p = G.setSystem(p, K, 'micro', 'MMV-026', '', TODAY);
   let g = build(p);
@@ -118,11 +118,11 @@ test('a preferred system is a preference, never a purchase; one she owns is reco
   g = build(p);
   assert.equal(need(g, 'micro-device').state, 'owned');
   assert.ok(g.vision.implications.alreadyHave.includes('Microneedling device'));
-  assert.equal(G.shareable(p).menu.micro.systemName, undefined, 'her own words stay on her device');
+  assert.deepEqual([p.prefer['micro-device'].other, G.shareable(p).prefer['micro-device'].other], ['My Rejuvapen', undefined], 'her own words stay on her device');
   p = G.setSystem(p, K, 'micro', 'later', '', TODAY);
   assert.equal(need(build(p), 'micro-device').state, 'open', 'changing her mind undoes the ownership she recorded here');
-  assert.deepEqual(G.setSystem(p, K, 'micro', 'MMV-027', '', TODAY).menu, G.normalize(p).menu, 'a bed is not a microneedling system');
-  assert.deepEqual(G.setSystem(p, K, 'skin', 'own', '', TODAY).menu, G.normalize(p).menu, 'facials have no system to prefer');
+  assert.deepEqual(G.setSystem(p, K, 'micro', 'MMV-027', '', TODAY), G.normalize(p), 'a bed is not a microneedling system');
+  assert.deepEqual(G.setSystem(p, K, 'skin', 'own', '', TODAY), G.normalize(p), 'facials have no single system to prefer');
 });
 
 test('an inspiration kit is an editable preset that never removes what she has', () => {
@@ -130,12 +130,17 @@ test('an inspiration kit is an editable preset that never removes what she has',
   p = G.applyKit(p, K, 'kit:essential', TODAY);
   let g = build(p, answers(['micro']));
   assert.deepEqual([svc(g, 'skin').intent, svc(g, 'micro').intent], ['open', 'open']);
-  assert.deepEqual(svc(g, 'skin').treatments.filter(t => t.selected).map(t => t.id), ['trt:signature', 'trt:hydrating']);
+  assert.deepEqual(svc(g, 'skin').treatments.filter(t => t.selected).map(t => [t.id, t.intent]), [['trt:signature', 'open'], ['trt:hydrating', 'open'], ['trt:acne', 'considering']], 'the one to explore is ticked as considering');
   assert.equal(g.vision.kits.find(k => k.id === 'kit:essential').applied, true);
   p = G.setIntent(p, K, 'skin', 'later', TODAY);
+  g = build(p, answers(['micro']));
+  assert.deepEqual(svc(g, 'skin').treatments.filter(t => t.selected).map(t => t.intent), ['later', 'later', 'considering'], 'the facials that follow the kit move with the category');
+  assert.equal(svc(g, 'skin').intent, 'considering', 'and facials stand with the one she is still considering');
+  p = G.setTreatmentIntent(p, K, 'trt:acne', 'later', TODAY);
   assert.equal(svc(build(p, answers(['micro'])), 'skin').intent, 'later', 'everything a kit sets can be changed');
   g = build(G.applyKit(start(), K, 'kit:medical', TODAY), answers([]));
-  assert.deepEqual(g.vision.kits.find(k => k.id === 'kit:medical').unresearched, ['Chemical peels', 'Injectables']);
+  assert.deepEqual(g.vision.kits.find(k => k.id === 'kit:medical').unresearched, ['Injectables']);
+  assert.deepEqual(svc(g, 'inject').treatments.map(t => [t.name, t.intent]), [['Neurotoxin services', 'considering'], ['Dermal filler services', 'considering']]);
   assert.deepEqual(g.vision.implications.equipment, [], 'a kit of services she is considering buys nothing');
   assert.equal(g.vision.kits.length, 4);
   const bad = JSON.parse(JSON.stringify(K)); bad.kits[0].blurb = 'You are eligible to offer these.';
@@ -179,8 +184,8 @@ test('her vision survives the server, without her own words', () => {
   p = G.setSystem(p, K, 'micro', 'other', 'A pen my trainer Priya recommended', TODAY);
   p = G.saveVision(G.applyKit(p, K, 'kit:advanced', TODAY), K, TODAY, 'discover');
   const kept = cleanSnapshot({ answers: { blocker: 'digital', stage: 'planning', services: ['skin'], region: 'Massachusetts', role: 'np', foundation: 'new', location: 'looking', owned: [], suppliers: 'new', digital: [], team: 'unsure', budget: 'unsure', email: 'unsure' }, work: { guide: G.shareable(p) } }).work.guide;
-  assert.deepEqual([kept.menu.skin.intent, kept.menu.micro.intent, kept.menu.micro.system], ['open', 'considering', 'other']);
-  assert.deepEqual(kept.menu.skin.treatments, ['trt:signature', 'trt:hydrating']);
+  assert.deepEqual([kept.menu.skin.intent, kept.menu.micro.intent, kept.prefer], ['open', 'considering', {}], 'her own words were the whole preference, so none of it travels');
+  assert.deepEqual([kept.menu.skin.treatments, kept.menu.skin.tIntent], [['trt:signature', 'trt:hydrating', 'trt:hydro'], { 'trt:hydro': 'considering' }]);
   assert.deepEqual(kept.vision, { savedOn: TODAY, kit: 'kit:advanced', path: 'discover' });
   assert.equal(JSON.stringify(kept).includes('Priya'), false);
 });
@@ -189,7 +194,7 @@ test('the fixtures in the contract are exactly what the engine produces today', 
   const onDisk = JSON.parse(readFileSync(new URL('../docs/contracts/fixtures/candle-01.json', import.meta.url), 'utf8'));
   assert.deepEqual(onDisk, JSON.parse(JSON.stringify(fixtures())), 'run: node scripts/build-candle-01-fixtures.mjs');
   assert.deepEqual(onDisk.fixtures.map(f => f.id), ['knows', 'undecided', 'from-assessment', 'unresearched', 'revising', 'personalised']);
-  assert.deepEqual([onDisk.fixtures[5].expect.pricing.set, onDisk.fixtures[5].expect.pricing.of, onDisk.fixtures[5].expect.implications.exploring.length], [1, 2, 3]);
+  assert.deepEqual([onDisk.fixtures[5].expect.pricing.set, onDisk.fixtures[5].expect.pricing.of, onDisk.fixtures[5].expect.implications.exploring], [1, 1, ['Circadia', 'Face Reality', 'A line from my training school', 'SkinPen Precision Elite']]);
   const by = id => onDisk.fixtures.find(f => f.id === id).expect;
   assert.deepEqual([by('undecided').canSave, by('undecided').inVision.length], [false, 0]);
   assert.deepEqual([by('from-assessment').saved, by('from-assessment').inVision[0].chosen, by('from-assessment').implications.alreadyHave], [false, false, ['Treatment bed']]);

@@ -1,7 +1,7 @@
 {
-  "schemaVersion": "library-1",
-  "id": "2026-11-30.library.1",
-  "note": "The shared research library. Records point at each other by id. Rules and how to add to it: docs/contracts/knowledge-library.md. First filled from design/research/candle-01-relational-draft.json (chatgpt/candle-01-relational-research, cd68676); what was and was not promoted is in docs/contracts/candle-01-research-review.md.",
+  "schemaVersion": "library-2",
+  "id": "2026-11-30.library.3",
+  "note": "The shared research library. Records point at each other by id. Rules and how to add to it: docs/contracts/knowledge-library.md. Filled from the drafts on chatgpt/candle-01-relational-research (cd68676, 302f611); what was and was not promoted is in docs/contracts/candle-01-research-review.md.",
   "sources": [
     {
       "id": "src:circadia-account",
@@ -40,7 +40,8 @@
       "url": "https://circadia.com/collections/physical-products/products/c2o2-signature-facial-complete-bundle",
       "readOn": "2026-11-30",
       "shows": [
-        "C2O2 Signature Facial Complete Bundle"
+        "C2O2 Signature Facial Complete Bundle",
+        "C2O2 Acne Facial Protocol Complete Bundle"
       ]
     },
     {
@@ -166,6 +167,224 @@
         "on top of professional pricing",
         "Register To Unlock Your Deal"
       ]
+    },
+    {
+      "id": "src:skin-script-signup",
+      "url": "https://skinscript.com/signup/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "No minimum order requirements",
+        "Join thousands of licensed professionals"
+      ]
+    },
+    {
+      "id": "src:skin-script-discovery",
+      "url": "https://skinscript.com/product/discovery-kit/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "This kit contains a total of 39 samples",
+        "This kit is limited to 1 per account"
+      ]
+    },
+    {
+      "id": "src:skin-script-fundamentals",
+      "url": "https://skinscript.com/product/pro-bundle-the-fundamentals/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "including 4 enzymes and 4 masks",
+        "It allows for 64 facials"
+      ]
+    },
+    {
+      "id": "src:skin-script-power",
+      "url": "https://skinscript.com/product/pro-bundle-the-power-pack/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "With enough supplies for 96 facials"
+      ]
+    },
+    {
+      "id": "src:skin-script-catalog",
+      "url": "https://skinscript.com/shop-all/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Ageless Skin Hydrating Serum",
+        "Acai Berry Moisturizer",
+        "Please login to view price"
+      ]
+    },
+    {
+      "id": "src:dermaplanepro-kit",
+      "url": "https://dermaplanepro.com/products/deluxe-prostart-kit",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Deluxe ProStart Kit",
+        "1 – 25 pk. #10R Blades",
+        "SKU: 1110D",
+        "Sold out"
+      ]
+    },
+    {
+      "id": "src:dermaplanepro-10r",
+      "url": "https://dermaplanepro.com/products/classic-10r-dermaplaning-butter-blade",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Apply or login for Partner Access",
+        "Fits #3 Metal Handle (sold separately)",
+        "Available in Box of 25, Box of 50, Box of 100",
+        "SKU: 1121"
+      ]
+    },
+    {
+      "id": "src:dermaplanepro-10d",
+      "url": "https://dermaplanepro.com/products/10d-dermaplaning-blade",
+      "readOn": "2026-11-30",
+      "shows": [
+        "#10D Dermaplaning Blades",
+        "25 Blade Pkg.",
+        "SKU: 1301"
+      ]
+    },
+    {
+      "id": "src:skinpen-kit-gudid",
+      "url": "https://accessgudid.nlm.nih.gov/devices/00863221000323",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Brand Name: SkinPen Precision Treatment Kit",
+        "Catalog Number: F5SP013",
+        "a sterile, disposable cartridge tip, a hydrogel, and a disposable sleeve"
+      ]
+    },
+    {
+      "id": "src:skinpen-case-gudid",
+      "url": "https://accessgudid.nlm.nih.gov/devices/00863221000354",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Catalog Number: F5SP014",
+        "Case of 24 count of Single Treatment Kits - SkinPen Precision"
+      ]
+    },
+    {
+      "id": "src:candela-exceed",
+      "url": "https://marketing.candelamedical.com/NA-EB-2020-01-31-Exceed-Launch_LP.html",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Standalone power unit",
+        "Sterile, individually packed for single-use",
+        "the Exceed system is only available in the United States at this time"
+      ]
+    },
+    {
+      "id": "src:candela-exceed-financing",
+      "url": "https://marketing.candelamedical.com/Exceed-Financing_LP.html",
+      "readOn": "2026-11-30",
+      "shows": [
+        "0% financing options on the Exceed"
+      ]
+    },
+    {
+      "id": "src:rejuvapen",
+      "url": "https://refineusa.com/product/rejuvapen-nxt/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "ISO Tips",
+        "Designed and manufactured in the USA"
+      ]
+    },
+    {
+      "id": "src:dermalogica-pro-pen",
+      "url": "https://pro.dermalogica.com/pro-pen-microneedling-system/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "the new 14-pin cartridge",
+        "Connect with a business development manager to get started"
+      ]
+    },
+    {
+      "id": "src:glownar-hydro",
+      "url": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+      "readOn": "2026-11-30",
+      "shows": [
+        "TruHydro",
+        "Regular price"
+      ]
+    },
+    {
+      "id": "src:zemits-hydro",
+      "url": "https://zemits.com/collections/hydradermabrasion-machine",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Hydrodermabrasion Devices",
+        "DermeLuxx Pro"
+      ]
+    },
+    {
+      "id": "src:hydrafacial-faq",
+      "url": "https://www.hydrafacial.com/pages/frequently-asked-questions",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Become A Provider"
+      ]
+    },
+    {
+      "id": "src:glo2facial-provider",
+      "url": "https://glo2facial.com/pages/become-a-provider",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Become a Provider"
+      ]
+    },
+    {
+      "id": "src:skinact-hydro",
+      "url": "https://www.spaandequipment.com/collections/hydro-dermabrasion",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Aquasure H2 Hydro-Dermabrasion"
+      ]
+    },
+    {
+      "id": "src:lightstim-order",
+      "url": "https://lightstim.com/pages/order-form",
+      "readOn": "2026-11-30",
+      "shows": [
+        "This page is for LightStim Pro and Partner accounts"
+      ]
+    },
+    {
+      "id": "src:image-backbar",
+      "url": "https://professional.imageskincare.com/collections/professional-backbar-products",
+      "triedOn": "2026-11-30",
+      "note": "Redirects to the sign-in page."
+    },
+    {
+      "id": "src:image-mask",
+      "url": "https://professional.imageskincare.com/products/i-mask-hydrating-hydrogel-sheet-mask-5-pack-1",
+      "triedOn": "2026-11-30",
+      "note": "Redirects to the sign-in page."
+    },
+    {
+      "id": "src:image-post",
+      "url": "https://professional.imageskincare.com/products/post-treatment-essentials-kit",
+      "triedOn": "2026-11-30",
+      "note": "Redirects to the sign-in page."
+    },
+    {
+      "id": "src:glymed-kits",
+      "url": "https://glymedplus.com/home/products/ourline/skin_essentials_kits",
+      "triedOn": "2026-11-30",
+      "note": "Redirects to the product list. The kit prices were not on the page."
+    },
+    {
+      "id": "src:circadia-dream-info",
+      "url": "https://circadia.com/pages/dream",
+      "triedOn": "2026-11-30",
+      "note": "No price in the page text."
+    },
+    {
+      "id": "src:circadia-bundles",
+      "url": "https://circadia.com/pages/signature-facials-bundles",
+      "triedOn": "2026-11-30",
+      "note": "No price in the page text."
     }
   ],
   "brands": [
@@ -203,9 +422,10 @@
       "ledger": [
         "MMV-035"
       ],
-      "account": "Ordering needs a professional account. Ask about any minimum order.",
+      "account": "Their sign-up page says there is no minimum order. Prices show after you log in.",
       "sources": [
-        "src:skin-script"
+        "src:skin-script-signup",
+        "src:skin-script-catalog"
       ],
       "status": "published"
     },
@@ -263,6 +483,149 @@
       "status": "published"
     },
     {
+      "id": "brand:dermaplanepro",
+      "name": "DermaplanePro",
+      "kind": "supplies",
+      "ledger": [],
+      "account": "Partner prices show after you apply or log in.",
+      "sources": [
+        "src:dermaplanepro-10r",
+        "src:dermaplanepro-kit"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "brand:candela",
+      "name": "Candela",
+      "kind": "device",
+      "ledger": [
+        "MMV-079"
+      ],
+      "account": "Sold in the United States through their team, by quote. Their page also offers financing.",
+      "sources": [
+        "src:candela-exceed",
+        "src:candela-exceed-financing"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "brand:refine-usa",
+      "name": "Refine USA",
+      "kind": "device",
+      "ledger": [
+        "MMV-080"
+      ],
+      "account": "Their page shows no price. Ask the maker for a provider package and a quote.",
+      "sources": [
+        "src:rejuvapen"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "brand:dermalogica",
+      "name": "Dermalogica PRO",
+      "kind": "device",
+      "ledger": [
+        "MMV-081"
+      ],
+      "account": "You start through one of their business development managers.",
+      "sources": [
+        "src:dermalogica-pro-pen"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "brand:glownar",
+      "name": "Glownar",
+      "kind": "device",
+      "ledger": [
+        "MMV-001",
+        "MMV-002",
+        "MMV-003",
+        "MMV-004",
+        "MMV-005",
+        "MMV-006",
+        "MMV-007",
+        "MMV-061",
+        "MMV-062"
+      ],
+      "account": "Sold from their own site, with prices listed. Sales are frequent, so note the regular price.",
+      "sources": [
+        "src:glownar-hydro"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "brand:zemits",
+      "name": "Zemits",
+      "kind": "device",
+      "ledger": [
+        "MMV-008",
+        "MMV-009",
+        "MMV-010",
+        "MMV-011"
+      ],
+      "account": "Sold from their own site, with prices listed. Sales are frequent, so note the regular price.",
+      "sources": [
+        "src:zemits-hydro"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "brand:hydrafacial",
+      "name": "Hydrafacial",
+      "kind": "device",
+      "ledger": [
+        "MMV-013"
+      ],
+      "account": "You become a provider through their team. The price is by quote.",
+      "sources": [
+        "src:hydrafacial-faq"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "brand:glo2facial",
+      "name": "Glo2Facial",
+      "kind": "device",
+      "ledger": [
+        "MMV-014",
+        "MMV-015"
+      ],
+      "account": "You apply to become a provider. The offers we have read are lease-to-own plans, not cash prices.",
+      "sources": [
+        "src:glo2facial-provider"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "brand:skinact",
+      "name": "SkinAct",
+      "kind": "device",
+      "ledger": [
+        "MMV-012"
+      ],
+      "account": "Sold from the Spa & Equipment site, with prices listed.",
+      "sources": [
+        "src:skinact-hydro"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "brand:lightstim",
+      "name": "LightStim",
+      "kind": "device",
+      "ledger": [
+        "MMV-021",
+        "MMV-022"
+      ],
+      "account": "Professional prices show only after you sign in to a LightStim Pro account.",
+      "sources": [
+        "src:lightstim-order"
+      ],
+      "status": "published"
+    },
+    {
       "id": "brand:mixi",
       "name": "Mixi",
       "kind": "skincare",
@@ -290,12 +653,6 @@
       "name": "Retail and Pro Treatment Sample Kit",
       "kind": "sample",
       "note": "A way to try the line before you order. It is not opening stock. Their page shows no price without an account.",
-      "prices": [
-        {
-          "kind": "account",
-          "source": "src:circadia-sample"
-        }
-      ],
       "sources": [
         "src:circadia-sample"
       ],
@@ -307,15 +664,10 @@
       "name": "Dream Signature Facial bundle",
       "kind": "bundle",
       "note": "One of their named facials, with the products for it. Their page shows no price without an account.",
-      "prices": [
-        {
-          "kind": "account",
-          "source": "src:circadia-dream"
-        }
-      ],
       "sources": [
         "src:circadia-dream"
       ],
+      "withheld": "The expansion draft gave $538 from circadia.com/pages/dream. No price was in that page's text on 2026-11-30.",
       "status": "published"
     },
     {
@@ -324,35 +676,23 @@
       "name": "Luxe Lift Signature Facial bundle",
       "kind": "bundle",
       "note": "One of their named facials, with the products for it. Their page shows no price without an account.",
-      "prices": [
-        {
-          "kind": "account",
-          "source": "src:circadia-luxe"
-        }
-      ],
       "sources": [
         "src:circadia-luxe"
       ],
-      "status": "published",
-      "withheld": "The draft gave $336, 28 treatments and $12 each. None of the three was on the page on 2026-11-30."
+      "withheld": "The drafts gave $336, 28 treatments and $12 each. None was on the product page or the bundles page on 2026-11-30.",
+      "status": "published"
     },
     {
       "id": "prod:circadia-c2o2",
       "brand": "brand:circadia",
       "name": "C2O2 Signature Facial bundle",
       "kind": "bundle",
-      "note": "One of their named facials, with the products for it. Their page shows no price without an account.",
-      "prices": [
-        {
-          "kind": "account",
-          "source": "src:circadia-c2o2"
-        }
-      ],
+      "note": "Their page calls it their acne facial protocol, with the products for it. Their page shows no price without an account.",
       "sources": [
         "src:circadia-c2o2"
       ],
-      "status": "published",
-      "withheld": "The draft gave $725, 24 treatments and $18.82 each. None of the three was on the page on 2026-11-30."
+      "withheld": "The drafts gave $725, 24 treatments and $18.82 each. None was on the product page or the bundles page on 2026-11-30.",
+      "status": "published"
     },
     {
       "id": "prod:circadia-glass",
@@ -360,12 +700,6 @@
       "name": "Glass Skin Professional Protocol",
       "kind": "bundle",
       "note": "Their page says the peel for the advanced version is sold separately. Their page shows no price without an account.",
-      "prices": [
-        {
-          "kind": "account",
-          "source": "src:circadia-glass"
-        }
-      ],
       "sources": [
         "src:circadia-glass"
       ],
@@ -377,22 +711,6 @@
       "name": "Circadia Plus Business Accelerator",
       "kind": "program",
       "note": "An optional education and business program. Their page also lists a yearly plan at $499.",
-      "prices": [
-        {
-          "kind": "regular",
-          "amount": 49,
-          "per": "month",
-          "basis": "Monthly plan on their page",
-          "source": "src:circadia-plus"
-        },
-        {
-          "kind": "regular",
-          "amount": 499,
-          "per": "year",
-          "basis": "Yearly plan on their page",
-          "source": "src:circadia-plus"
-        }
-      ],
       "sources": [
         "src:circadia-plus"
       ],
@@ -412,6 +730,118 @@
       "status": "published"
     },
     {
+      "id": "prod:skin-script-discovery",
+      "brand": "brand:skin-script",
+      "name": "Discovery Kit",
+      "kind": "sample",
+      "pack": {
+        "count": 39,
+        "unit": "samples"
+      },
+      "note": "A way to try the line. Their page limits it to one per account. It is not opening stock.",
+      "sources": [
+        "src:skin-script-discovery"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "prod:skin-script-fundamentals",
+      "brand": "brand:skin-script",
+      "name": "Pro Bundle: The Fundamentals",
+      "kind": "bundle",
+      "package": "Four enzymes and four masks, with back bar products",
+      "yield": {
+        "treatments": 64,
+        "basis": "vendor-stated",
+        "source": "src:skin-script-fundamentals"
+      },
+      "note": "Their page says it allows for 64 facials. That is their figure, not a promise of what you will get from it.",
+      "sources": [
+        "src:skin-script-fundamentals"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "prod:skin-script-power",
+      "brand": "brand:skin-script",
+      "name": "Pro Bundle: The Power Pack",
+      "kind": "bundle",
+      "package": "A larger set of enzymes, masks and back bar products",
+      "yield": {
+        "treatments": 96,
+        "basis": "vendor-stated",
+        "source": "src:skin-script-power"
+      },
+      "note": "Their page says it has enough for 96 facials. That is their figure, not a promise of what you will get from it.",
+      "sources": [
+        "src:skin-script-power"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "prod:skin-script-hydrating-serum",
+      "brand": "brand:skin-script",
+      "name": "Ageless Skin Hydrating Serum",
+      "kind": "line",
+      "note": "One product from their catalog. Size and price show after you log in.",
+      "sources": [
+        "src:skin-script-catalog"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "prod:skin-script-moisturizer",
+      "brand": "brand:skin-script",
+      "name": "Acai Berry Moisturizer",
+      "kind": "line",
+      "note": "One product from their catalog. Size and price show after you log in.",
+      "sources": [
+        "src:skin-script-catalog"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "prod:dermaplanepro-deluxe",
+      "brand": "brand:dermaplanepro",
+      "name": "Deluxe ProStart Kit",
+      "kind": "kit",
+      "sku": "1110D",
+      "package": "25 #10R blades, three blades with a handle attached, a metal handle, a blade remover box and skincare supplies",
+      "note": "A starter set for dermaplaning. Their page showed it as sold out when we read it.",
+      "sources": [
+        "src:dermaplanepro-kit"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "prod:dermaplanepro-10r",
+      "brand": "brand:dermaplanepro",
+      "name": "Classic #10R Butter Blade",
+      "kind": "consumable",
+      "sku": "1121",
+      "package": "Boxes of 25, 50 or 100",
+      "note": "Their page says it fits the #3 metal handle, which is sold separately.",
+      "sources": [
+        "src:dermaplanepro-10r"
+      ],
+      "withheld": "The page shows a public price of $69.00 without saying which box it is for. Not recorded.",
+      "status": "published"
+    },
+    {
+      "id": "prod:dermaplanepro-10d",
+      "brand": "brand:dermaplanepro",
+      "name": "#10D Dermaplaning Blades",
+      "kind": "consumable",
+      "sku": "1301",
+      "package": "Boxes of 25, 50 or 100",
+      "note": "A different blade shape. Confirm which handle it fits before you order.",
+      "sources": [
+        "src:dermaplanepro-10d"
+      ],
+      "withheld": "The page shows a public price of $86.00 without saying which box it is for. Not recorded.",
+      "status": "published"
+    },
+    {
       "id": "prod:skinpen-precision",
       "brand": "brand:crown",
       "name": "SkinPen Precision",
@@ -419,6 +849,35 @@
       "ledger": "MMV-026",
       "sources": [
         "src:skinpen-us"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "prod:skinpen-precision-kit",
+      "brand": "brand:crown",
+      "name": "SkinPen Precision treatment kit",
+      "kind": "consumable",
+      "sku": "F5SP013",
+      "package": "One kit for one visit: a sterile cartridge tip, a hydrogel and a disposable sleeve",
+      "note": "Made for the original SkinPen Precision. Ask the maker for the price.",
+      "sources": [
+        "src:skinpen-kit-gudid"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "prod:skinpen-precision-case24",
+      "brand": "brand:crown",
+      "name": "SkinPen Precision treatment kits, case of 24",
+      "kind": "consumable",
+      "sku": "F5SP014",
+      "pack": {
+        "count": 24,
+        "unit": "single treatment kits"
+      },
+      "note": "The same kit, packed 24 to a case. It is a way to buy the kits, not something extra.",
+      "sources": [
+        "src:skinpen-case-gudid"
       ],
       "status": "published"
     },
@@ -441,14 +900,75 @@
       "kind": "consumable",
       "package": "One kit for one visit: cartridge, glide gel, calming complex and a disposable sheath",
       "note": "Made for the Elite model. Ask how the kits are packed and priced in the United States.",
-      "prices": [
-        {
-          "kind": "quote",
-          "source": "src:skinpen-elite-kit"
-        }
-      ],
       "sources": [
         "src:skinpen-elite-kit"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "prod:candela-exceed",
+      "brand": "brand:candela",
+      "name": "Exceed",
+      "kind": "device",
+      "ledger": "MMV-079",
+      "sources": [
+        "src:candela-exceed"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "prod:candela-exceed-cartridge",
+      "brand": "brand:candela",
+      "name": "Exceed single-use cartridge",
+      "kind": "consumable",
+      "package": "Sterile, packed one by one",
+      "note": "Made for the Exceed. Ask how many come in a box and the price.",
+      "sources": [
+        "src:candela-exceed"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "prod:rejuvapen-nxt",
+      "brand": "brand:refine-usa",
+      "name": "Rejuvapen NXT",
+      "kind": "device",
+      "ledger": "MMV-080",
+      "sources": [
+        "src:rejuvapen"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "prod:rejuvapen-iso-tips",
+      "brand": "brand:refine-usa",
+      "name": "Rejuvapen ISO Tips",
+      "kind": "consumable",
+      "note": "Made for the Rejuvapen. Ask how they are packed and the price.",
+      "sources": [
+        "src:rejuvapen"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "prod:dermalogica-pro-pen",
+      "brand": "brand:dermalogica",
+      "name": "PRO Pen",
+      "kind": "device",
+      "ledger": "MMV-081",
+      "sources": [
+        "src:dermalogica-pro-pen"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "prod:dermalogica-pro-pen-cartridge",
+      "brand": "brand:dermalogica",
+      "name": "PRO Pen 14-pin cartridge",
+      "kind": "consumable",
+      "note": "Made for the current PRO Pen. Earlier versions use different cartridges.",
+      "sources": [
+        "src:dermalogica-pro-pen"
       ],
       "status": "published"
     },
@@ -462,6 +982,476 @@
         "src:celluma-pro"
       ],
       "status": "published"
+    },
+    {
+      "id": "prod:image-max-cleanser",
+      "brand": "brand:image",
+      "name": "the MAX facial cleanser",
+      "kind": "line",
+      "sources": [
+        "src:image-backbar"
+      ],
+      "withheld": "The page redirected to sign-in on 2026-11-30. Name and price not confirmed.",
+      "status": "held"
+    },
+    {
+      "id": "prod:image-ormedic-cleanser",
+      "brand": "brand:image",
+      "name": "ORMEDIC balancing facial cleanser",
+      "kind": "line",
+      "sources": [
+        "src:image-backbar"
+      ],
+      "withheld": "The page redirected to sign-in on 2026-11-30. Name and price not confirmed.",
+      "status": "held"
+    },
+    {
+      "id": "prod:image-vitalc-masque",
+      "brand": "brand:image",
+      "name": "VITAL C hydrating enzyme masque",
+      "kind": "line",
+      "sources": [
+        "src:image-backbar"
+      ],
+      "withheld": "The page redirected to sign-in on 2026-11-30. Name and price not confirmed.",
+      "status": "held"
+    },
+    {
+      "id": "prod:image-vitalc-creme",
+      "brand": "brand:image",
+      "name": "VITAL C hydrating repair creme",
+      "kind": "line",
+      "sources": [
+        "src:image-backbar"
+      ],
+      "withheld": "The page redirected to sign-in on 2026-11-30. Name and price not confirmed.",
+      "status": "held"
+    },
+    {
+      "id": "prod:image-clearcell-cleanser",
+      "brand": "brand:image",
+      "name": "CLEAR CELL salicylic gel cleanser",
+      "kind": "line",
+      "sources": [
+        "src:image-backbar"
+      ],
+      "withheld": "The page redirected to sign-in on 2026-11-30. Name and price not confirmed.",
+      "status": "held"
+    },
+    {
+      "id": "prod:image-ormedic-masque",
+      "brand": "brand:image",
+      "name": "ORMEDIC balancing gel masque",
+      "kind": "line",
+      "sources": [
+        "src:image-backbar"
+      ],
+      "withheld": "The page redirected to sign-in on 2026-11-30. Name and price not confirmed.",
+      "status": "held"
+    },
+    {
+      "id": "prod:image-spf30",
+      "brand": "brand:image",
+      "name": "DAILY PREVENTION pure mineral moisturizer SPF 30",
+      "kind": "line",
+      "sources": [
+        "src:image-backbar"
+      ],
+      "withheld": "The page redirected to sign-in on 2026-11-30. Name and price not confirmed.",
+      "status": "held"
+    },
+    {
+      "id": "prod:image-sponges",
+      "brand": "brand:image",
+      "name": "Compressed Facial Sponges",
+      "kind": "consumable",
+      "sources": [
+        "src:image-backbar"
+      ],
+      "withheld": "The page redirected to sign-in on 2026-11-30. Name and price not confirmed.",
+      "status": "held"
+    },
+    {
+      "id": "prod:image-gauze",
+      "brand": "brand:image",
+      "name": "Cotton Gauzes",
+      "kind": "consumable",
+      "sources": [
+        "src:image-backbar"
+      ],
+      "withheld": "The page redirected to sign-in on 2026-11-30. Name and price not confirmed.",
+      "status": "held"
+    },
+    {
+      "id": "prod:image-mask",
+      "brand": "brand:image",
+      "name": "I MASK hydrating hydrogel sheet mask, 5-pack",
+      "kind": "line",
+      "sources": [
+        "src:image-mask"
+      ],
+      "withheld": "The page redirected to sign-in on 2026-11-30. Name and price not confirmed. The drafts gave $15, $22 and $30 for different variants.",
+      "status": "held"
+    },
+    {
+      "id": "prod:image-post",
+      "brand": "brand:image",
+      "name": "Post-Treatment Essentials Kit",
+      "kind": "kit",
+      "sources": [
+        "src:image-post"
+      ],
+      "withheld": "The page redirected to sign-in on 2026-11-30. Name and price not confirmed. The drafts gave $26 and $52.",
+      "status": "held"
+    },
+    {
+      "id": "prod:glymed-student",
+      "brand": "brand:glymed",
+      "name": "Basic Student Kit",
+      "kind": "kit",
+      "sources": [
+        "src:glymed-kits"
+      ],
+      "withheld": "The kit page redirected to the product list on 2026-11-30. The price was not on it.",
+      "status": "held"
+    },
+    {
+      "id": "prod:glymed-frozen",
+      "brand": "brand:glymed",
+      "name": "Frozen Souffle Recovery",
+      "kind": "kit",
+      "sources": [
+        "src:glymed-kits"
+      ],
+      "withheld": "The kit page redirected to the product list on 2026-11-30. The price was not on it.",
+      "status": "held"
+    },
+    {
+      "id": "prod:glymed-orange",
+      "brand": "brand:glymed",
+      "name": "Brightening Orange Madeleine",
+      "kind": "kit",
+      "sources": [
+        "src:glymed-kits"
+      ],
+      "withheld": "The kit page redirected to the product list on 2026-11-30. The price was not on it.",
+      "status": "held"
+    },
+    {
+      "id": "prod:glymed-chocolate",
+      "brand": "brand:glymed",
+      "name": "Hydrating Chocolate Mousse",
+      "kind": "kit",
+      "sources": [
+        "src:glymed-kits"
+      ],
+      "withheld": "The kit page redirected to the product list on 2026-11-30. The price was not on it.",
+      "status": "held"
+    }
+  ],
+  "offers": [
+    {
+      "id": "offer:circadia-sample",
+      "product": "prod:circadia-sample",
+      "seller": "brand:circadia",
+      "market": "US",
+      "source": "src:circadia-sample",
+      "prices": [
+        {
+          "readOn": "2026-11-30",
+          "kind": "account"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "id": "offer:circadia-dream",
+      "product": "prod:circadia-dream",
+      "seller": "brand:circadia",
+      "market": "US",
+      "source": "src:circadia-dream",
+      "prices": [
+        {
+          "readOn": "2026-11-30",
+          "kind": "account"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "id": "offer:circadia-luxe",
+      "product": "prod:circadia-luxe",
+      "seller": "brand:circadia",
+      "market": "US",
+      "source": "src:circadia-luxe",
+      "prices": [
+        {
+          "readOn": "2026-11-30",
+          "kind": "account"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "id": "offer:circadia-c2o2",
+      "product": "prod:circadia-c2o2",
+      "seller": "brand:circadia",
+      "market": "US",
+      "source": "src:circadia-c2o2",
+      "prices": [
+        {
+          "readOn": "2026-11-30",
+          "kind": "account"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "id": "offer:circadia-glass",
+      "product": "prod:circadia-glass",
+      "seller": "brand:circadia",
+      "market": "US",
+      "source": "src:circadia-glass",
+      "prices": [
+        {
+          "readOn": "2026-11-30",
+          "kind": "account"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "id": "offer:circadia-plus-monthly",
+      "product": "prod:circadia-plus",
+      "seller": "brand:circadia",
+      "market": "US",
+      "source": "src:circadia-plus",
+      "prices": [
+        {
+          "readOn": "2026-11-30",
+          "kind": "regular",
+          "amount": 49,
+          "per": "month",
+          "basis": "Monthly plan on their page"
+        }
+      ],
+      "variant": "Monthly plan",
+      "status": "published"
+    },
+    {
+      "id": "offer:circadia-plus-yearly",
+      "product": "prod:circadia-plus",
+      "seller": "brand:circadia",
+      "market": "US",
+      "source": "src:circadia-plus",
+      "prices": [
+        {
+          "readOn": "2026-11-30",
+          "kind": "regular",
+          "amount": 499,
+          "per": "year",
+          "basis": "Yearly plan on their page"
+        }
+      ],
+      "variant": "Yearly plan",
+      "status": "published"
+    },
+    {
+      "id": "offer:skin-script-discovery",
+      "product": "prod:skin-script-discovery",
+      "seller": "brand:skin-script",
+      "market": "US",
+      "source": "src:skin-script-discovery",
+      "prices": [
+        {
+          "readOn": "2026-11-30",
+          "kind": "account"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "id": "offer:skin-script-fundamentals",
+      "product": "prod:skin-script-fundamentals",
+      "seller": "brand:skin-script",
+      "market": "US",
+      "source": "src:skin-script-fundamentals",
+      "prices": [
+        {
+          "readOn": "2026-11-30",
+          "kind": "account"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "id": "offer:skin-script-power",
+      "product": "prod:skin-script-power",
+      "seller": "brand:skin-script",
+      "market": "US",
+      "source": "src:skin-script-power",
+      "prices": [
+        {
+          "readOn": "2026-11-30",
+          "kind": "account"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "id": "offer:skin-script-hydrating-serum",
+      "product": "prod:skin-script-hydrating-serum",
+      "seller": "brand:skin-script",
+      "market": "US",
+      "source": "src:skin-script-catalog",
+      "prices": [
+        {
+          "readOn": "2026-11-30",
+          "kind": "account"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "id": "offer:skin-script-moisturizer",
+      "product": "prod:skin-script-moisturizer",
+      "seller": "brand:skin-script",
+      "market": "US",
+      "source": "src:skin-script-catalog",
+      "prices": [
+        {
+          "readOn": "2026-11-30",
+          "kind": "account"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "id": "offer:dermaplanepro-deluxe",
+      "product": "prod:dermaplanepro-deluxe",
+      "seller": "brand:dermaplanepro",
+      "market": "US",
+      "source": "src:dermaplanepro-kit",
+      "prices": [
+        {
+          "readOn": "2026-11-30",
+          "kind": "account"
+        }
+      ],
+      "availability": "sold-out",
+      "status": "published"
+    },
+    {
+      "id": "offer:dermaplanepro-10r",
+      "product": "prod:dermaplanepro-10r",
+      "seller": "brand:dermaplanepro",
+      "market": "US",
+      "source": "src:dermaplanepro-10r",
+      "prices": [
+        {
+          "readOn": "2026-11-30",
+          "kind": "account"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "id": "offer:dermaplanepro-10d",
+      "product": "prod:dermaplanepro-10d",
+      "seller": "brand:dermaplanepro",
+      "market": "US",
+      "source": "src:dermaplanepro-10d",
+      "prices": [
+        {
+          "readOn": "2026-11-30",
+          "kind": "account"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "id": "offer:skinpen-precision-kit",
+      "product": "prod:skinpen-precision-kit",
+      "seller": "brand:crown",
+      "market": "US",
+      "source": "src:skinpen-kit-gudid",
+      "prices": [
+        {
+          "readOn": "2026-11-30",
+          "kind": "quote"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "id": "offer:skinpen-precision-case24",
+      "product": "prod:skinpen-precision-case24",
+      "seller": "brand:crown",
+      "market": "US",
+      "source": "src:skinpen-case-gudid",
+      "prices": [
+        {
+          "readOn": "2026-11-30",
+          "kind": "quote"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "id": "offer:skinpen-elite-kit",
+      "product": "prod:skinpen-elite-kit",
+      "seller": "brand:crown",
+      "market": "US",
+      "source": "src:skinpen-elite-kit",
+      "prices": [
+        {
+          "readOn": "2026-11-30",
+          "kind": "quote"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "id": "offer:candela-exceed-cartridge",
+      "product": "prod:candela-exceed-cartridge",
+      "seller": "brand:candela",
+      "market": "US",
+      "source": "src:candela-exceed",
+      "prices": [
+        {
+          "readOn": "2026-11-30",
+          "kind": "quote"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "id": "offer:rejuvapen-iso-tips",
+      "product": "prod:rejuvapen-iso-tips",
+      "seller": "brand:refine-usa",
+      "market": "US",
+      "source": "src:rejuvapen",
+      "prices": [
+        {
+          "readOn": "2026-11-30",
+          "kind": "quote"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "id": "offer:dermalogica-pro-pen-cartridge",
+      "product": "prod:dermalogica-pro-pen-cartridge",
+      "seller": "brand:dermalogica",
+      "market": "US",
+      "source": "src:dermalogica-pro-pen",
+      "prices": [
+        {
+          "readOn": "2026-11-30",
+          "kind": "quote"
+        }
+      ],
+      "status": "published"
     }
   ],
   "links": [
@@ -471,7 +1461,8 @@
       "need": "skincare",
       "treatments": [
         "trt:signature",
-        "trt:hydrating"
+        "trt:hydrating",
+        "trt:acne"
       ],
       "relation": "explore"
     },
@@ -506,16 +1497,99 @@
       "relation": "explore"
     },
     {
+      "subject": "brand:dermaplanepro",
+      "service": "skin",
+      "treatments": [
+        "trt:dermaplaning"
+      ],
+      "relation": "explore"
+    },
+    {
+      "subject": "brand:glownar",
+      "service": "skin",
+      "need": "hydro",
+      "treatments": [
+        "trt:hydro"
+      ],
+      "relation": "system"
+    },
+    {
+      "subject": "brand:zemits",
+      "service": "skin",
+      "need": "hydro",
+      "treatments": [
+        "trt:hydro"
+      ],
+      "relation": "system"
+    },
+    {
+      "subject": "brand:hydrafacial",
+      "service": "skin",
+      "need": "hydro",
+      "treatments": [
+        "trt:hydro"
+      ],
+      "relation": "system"
+    },
+    {
+      "subject": "brand:glo2facial",
+      "service": "skin",
+      "need": "hydro",
+      "treatments": [
+        "trt:hydro"
+      ],
+      "relation": "system"
+    },
+    {
+      "subject": "brand:skinact",
+      "service": "skin",
+      "need": "hydro",
+      "treatments": [
+        "trt:hydro"
+      ],
+      "relation": "system"
+    },
+    {
       "subject": "brand:celluma",
       "service": "skin",
       "need": "led",
       "treatments": [
         "trt:led"
       ],
-      "relation": "explore"
+      "relation": "system"
+    },
+    {
+      "subject": "brand:lightstim",
+      "service": "skin",
+      "need": "led",
+      "treatments": [
+        "trt:led"
+      ],
+      "relation": "system"
     },
     {
       "subject": "brand:crown",
+      "service": "micro",
+      "need": "micro-device",
+      "treatments": [],
+      "relation": "system"
+    },
+    {
+      "subject": "brand:candela",
+      "service": "micro",
+      "need": "micro-device",
+      "treatments": [],
+      "relation": "system"
+    },
+    {
+      "subject": "brand:refine-usa",
+      "service": "micro",
+      "need": "micro-device",
+      "treatments": [],
+      "relation": "system"
+    },
+    {
+      "subject": "brand:dermalogica",
       "service": "micro",
       "need": "micro-device",
       "treatments": [],
@@ -541,7 +1615,7 @@
       "subject": "prod:circadia-c2o2",
       "service": "skin",
       "treatments": [
-        "trt:signature"
+        "trt:acne"
       ],
       "relation": "explore"
     },
@@ -560,15 +1634,74 @@
         "trt:acne"
       ],
       "relation": "explore"
+    },
+    {
+      "subject": "prod:skin-script-hydrating-serum",
+      "service": "skin",
+      "treatments": [
+        "trt:hydrating"
+      ],
+      "relation": "explore"
     }
   ],
-  "compat": [
+  "relations": [
     {
-      "system": "prod:skinpen-elite",
-      "uses": "prod:skinpen-elite-kit",
-      "perVisit": true,
+      "from": "prod:skinpen-precision",
+      "to": "prod:skinpen-precision-kit",
+      "kind": "fits",
+      "source": "src:skinpen-kit-gudid",
+      "perVisit": true
+    },
+    {
+      "from": "prod:skinpen-precision-case24",
+      "to": "prod:skinpen-precision-kit",
+      "kind": "pack-of",
+      "source": "src:skinpen-case-gudid",
+      "count": 24,
+      "note": "A case is 24 of the single kits. Buying a case is not buying something extra."
+    },
+    {
+      "from": "prod:skinpen-elite",
+      "to": "prod:skinpen-elite-kit",
+      "kind": "fits",
       "source": "src:skinpen-elite-kit",
-      "note": "Not assumed to fit the earlier SkinPen Precision."
+      "perVisit": true,
+      "note": "Not assumed to fit the original SkinPen Precision."
+    },
+    {
+      "from": "prod:candela-exceed",
+      "to": "prod:candela-exceed-cartridge",
+      "kind": "fits",
+      "source": "src:candela-exceed",
+      "perVisit": true
+    },
+    {
+      "from": "prod:rejuvapen-nxt",
+      "to": "prod:rejuvapen-iso-tips",
+      "kind": "fits",
+      "source": "src:rejuvapen",
+      "perVisit": true
+    },
+    {
+      "from": "prod:dermalogica-pro-pen",
+      "to": "prod:dermalogica-pro-pen-cartridge",
+      "kind": "fits",
+      "source": "src:dermalogica-pro-pen",
+      "perVisit": true
+    },
+    {
+      "from": "prod:dermaplanepro-deluxe",
+      "to": "prod:dermaplanepro-10r",
+      "kind": "includes",
+      "source": "src:dermaplanepro-kit",
+      "note": "The kit already holds a box of these blades. Reorder them later, do not buy both at the start."
+    },
+    {
+      "from": "prod:skinpen-elite",
+      "to": "prod:skinpen-precision",
+      "kind": "alternative",
+      "source": "src:skinpen-elite-fda",
+      "note": "Two models from one maker. Their supplies are kept apart."
     }
   ],
   "uses": [
@@ -750,6 +1883,556 @@
       "source": "https://www.wellnestaesthetics.com/services/microneedling",
       "status": "published",
       "readOn": "2026-11-30"
+    },
+    {
+      "id": "price:skin-code-acne",
+      "service": "skin",
+      "practice": "SKIN CODE",
+      "city": "Providence",
+      "state": "RI",
+      "label": "Calm & Clear Acne Facial",
+      "amount": 100,
+      "basis": "A 60-minute visit",
+      "source": "https://skincoderi.glossgenius.com/services",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:acne",
+      "minutes": 60
+    },
+    {
+      "id": "price:glow-co-acne",
+      "service": "skin",
+      "practice": "Glow + Co.",
+      "city": "West Boylston",
+      "state": "MA",
+      "label": "Acne Facial",
+      "amount": 105,
+      "basis": "A 60-minute visit",
+      "source": "https://glowbymalissa.glossgenius.com/services",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:acne",
+      "minutes": 60
+    },
+    {
+      "id": "price:revision-acne",
+      "service": "skin",
+      "practice": "Revision Esthetics",
+      "city": "Los Angeles",
+      "state": "CA",
+      "label": "Acne Treatment",
+      "amount": 145,
+      "basis": "A 50-minute visit",
+      "source": "https://revisionesthetics.glossgenius.com/services",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:acne",
+      "minutes": 50
+    },
+    {
+      "id": "price:medbeauty-acne",
+      "service": "skin",
+      "practice": "MedBeautyLA",
+      "city": "Los Angeles",
+      "state": "CA",
+      "label": "The Acne Facial",
+      "amount": 355,
+      "basis": "A 60-minute visit",
+      "source": "https://www.medbeautyla.com/pricing",
+      "from": true,
+      "withheld": "The draft gave $335. The page shows \"$355+\", a starting price, which is not comparable to a fixed one.",
+      "status": "held",
+      "treatment": "trt:acne",
+      "minutes": 60
+    },
+    {
+      "id": "price:skin-garage-acne",
+      "service": "skin",
+      "practice": "Skin Garage",
+      "city": "Miami",
+      "state": "FL",
+      "label": "Acne Facial",
+      "amount": 140,
+      "basis": "A 100-minute visit",
+      "source": "https://skingarage.glossgenius.com/services",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:acne",
+      "minutes": 100
+    },
+    {
+      "id": "price:restore-hydrating",
+      "service": "skin",
+      "practice": "Restore Hyper Wellness",
+      "city": "Austin",
+      "state": "TX",
+      "label": "Moisture Infusion, Ultra Hydrating",
+      "amount": 160,
+      "basis": "A 50-minute visit",
+      "source": "https://www.restore.com/skin-health/tx001",
+      "note": "The price for people who are not members.",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:hydrating",
+      "minutes": 50
+    },
+    {
+      "id": "price:medbeauty-hydrating",
+      "service": "skin",
+      "practice": "MedBeautyLA",
+      "city": "Los Angeles",
+      "state": "CA",
+      "label": "DTLA Deep Hydration Facial",
+      "amount": 225,
+      "basis": "A 60-minute visit",
+      "source": "https://www.medbeautyla.com/pricing",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:hydrating",
+      "minutes": 60
+    },
+    {
+      "id": "price:skincraft-hydrating",
+      "service": "skin",
+      "practice": "Skincraft LA",
+      "city": "Los Angeles",
+      "state": "CA",
+      "label": "Replenishing Facial",
+      "amount": 140,
+      "basis": "A 90-minute visit",
+      "source": "https://skincraftla.com/services",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:hydrating",
+      "minutes": 90
+    },
+    {
+      "id": "price:skin-vida-hydro",
+      "service": "skin",
+      "practice": "Skin Vida",
+      "city": "Miami",
+      "state": "FL",
+      "label": "HydroFacial",
+      "amount": 125,
+      "basis": "Length not stated",
+      "source": "https://skin-vida.com/services",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:hydro"
+    },
+    {
+      "id": "price:beauty-habit-signature",
+      "service": "skin",
+      "practice": "Beauty Habit PVD",
+      "city": "Providence",
+      "state": "RI",
+      "label": "Signature Hydrafacial",
+      "amount": 175,
+      "basis": "A 60-minute visit",
+      "source": "https://beautyhabitpvd.glossgenius.com/services",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:hydro",
+      "minutes": 60
+    },
+    {
+      "id": "price:beauty-habit-deluxe",
+      "service": "skin",
+      "practice": "Beauty Habit PVD",
+      "city": "Providence",
+      "state": "RI",
+      "label": "Deluxe Hydrafacial",
+      "amount": 225,
+      "basis": "A 60-minute visit",
+      "source": "https://beautyhabitpvd.glossgenius.com/services",
+      "note": "A higher tier at the same practice.",
+      "corrected": "The draft gave 75 minutes. The page shows 60.",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:hydro",
+      "minutes": 60
+    },
+    {
+      "id": "price:beauty-habit-platinum",
+      "service": "skin",
+      "practice": "Beauty Habit PVD",
+      "city": "Providence",
+      "state": "RI",
+      "label": "Platinum Hydrafacial",
+      "amount": 275,
+      "basis": "A 75-minute visit",
+      "source": "https://beautyhabitpvd.glossgenius.com/services",
+      "corrected": "The draft gave 90 minutes. The page shows 75.",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:hydro",
+      "minutes": 75
+    },
+    {
+      "id": "price:allura-hydro",
+      "service": "skin",
+      "practice": "Allura Medical Esthetics",
+      "city": "Providence",
+      "state": "RI",
+      "label": "Signature Hydrafacial MD",
+      "amount": 225,
+      "basis": "A 30-minute visit",
+      "source": "https://alluramedesthetics.com/treatments/",
+      "withheld": "The page did not load on 2026-11-30. Not checked.",
+      "status": "draft",
+      "treatment": "trt:hydro",
+      "minutes": 30
+    },
+    {
+      "id": "price:bene-quickie",
+      "service": "skin",
+      "practice": "Bene Skin & Laser",
+      "city": "Austin",
+      "state": "TX",
+      "label": "Quickie Hydrafacial",
+      "amount": 185,
+      "basis": "A 30-minute visit",
+      "source": "https://www.beneskinandlaser.com/hydrafacials",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:hydro",
+      "minutes": 30
+    },
+    {
+      "id": "price:bene-essential",
+      "service": "skin",
+      "practice": "Bene Skin & Laser",
+      "city": "Austin",
+      "state": "TX",
+      "label": "Essential Hydrafacial",
+      "amount": 245,
+      "basis": "A 45-minute visit",
+      "source": "https://www.beneskinandlaser.com/hydrafacials",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:hydro",
+      "minutes": 45
+    },
+    {
+      "id": "price:glow-co-dermaplaning",
+      "service": "skin",
+      "practice": "Glow + Co.",
+      "city": "West Boylston",
+      "state": "MA",
+      "label": "Dermaplaning Facial",
+      "amount": 120,
+      "basis": "A 60-minute visit",
+      "source": "https://glowbymalissa.glossgenius.com/services",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:dermaplaning",
+      "minutes": 60
+    },
+    {
+      "id": "price:medbeauty-dermaplaning",
+      "service": "skin",
+      "practice": "MedBeautyLA",
+      "city": "Los Angeles",
+      "state": "CA",
+      "label": "MedBeauty Dermaplaning Facial",
+      "amount": 295,
+      "basis": "A 75-minute visit",
+      "source": "https://www.medbeautyla.com/pricing",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:dermaplaning",
+      "minutes": 75
+    },
+    {
+      "id": "price:skin-vida-dermaplaning",
+      "service": "skin",
+      "practice": "Skin Vida",
+      "city": "Miami",
+      "state": "FL",
+      "label": "Dermaplaning Facial",
+      "amount": 145,
+      "basis": "A 90-minute visit",
+      "source": "https://skin-vida.com/services",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:dermaplaning",
+      "minutes": 90
+    },
+    {
+      "id": "price:skincraft-dermaplaning",
+      "service": "skin",
+      "practice": "Skincraft LA",
+      "city": "Los Angeles",
+      "state": "CA",
+      "label": "Dermaplaning Facial",
+      "amount": 150,
+      "basis": "A 90-minute visit",
+      "source": "https://skincraftla.com/services",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:dermaplaning",
+      "minutes": 90
+    },
+    {
+      "id": "price:innate-dermaplaning",
+      "service": "skin",
+      "practice": "Innate Beauty Co.",
+      "city": "Los Angeles",
+      "state": "CA",
+      "label": "Dermaplaning Service Only",
+      "amount": 100,
+      "basis": "Dermaplaning alone, 40 minutes",
+      "source": "https://innatebeautyco.glossgenius.com/services",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:dermaplaning",
+      "minutes": 40
+    },
+    {
+      "id": "price:esthetics-lab-led",
+      "service": "skin",
+      "practice": "The Esthetics L.A.B.",
+      "city": "Chicago",
+      "state": "IL",
+      "label": "Advanced Facial",
+      "amount": 95,
+      "basis": "A 65-minute visit",
+      "source": "https://thestheticslab.glossgenius.com/",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:led",
+      "minutes": 65
+    },
+    {
+      "id": "price:miami-blue-led",
+      "service": "skin",
+      "practice": "Miami Blue Spa",
+      "city": "North Miami",
+      "state": "FL",
+      "label": "LED Aging or Acne Facial",
+      "amount": 170,
+      "basis": "A 75-minute visit",
+      "source": "https://miamibluespa.com/menu",
+      "note": "A 45-minute facial with 30 minutes of LED.",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:led",
+      "minutes": 75
+    },
+    {
+      "id": "price:este-led",
+      "service": "skin",
+      "practice": "ESTE Aesthetics",
+      "city": "Chicago",
+      "state": "IL",
+      "label": "LED Light Therapy",
+      "amount": 25,
+      "basis": "An add-on, 15 minutes",
+      "source": "https://www.esteaesthetics.com/add-ons",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:led",
+      "minutes": 15
+    },
+    {
+      "id": "price:esthetics-lab-signature",
+      "service": "skin",
+      "practice": "The Esthetics L.A.B.",
+      "city": "Chicago",
+      "state": "IL",
+      "label": "Signature Glow",
+      "amount": 75,
+      "basis": "A 45-minute visit",
+      "source": "https://thestheticslab.glossgenius.com/",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:signature",
+      "minutes": 45
+    },
+    {
+      "id": "price:skin-vida-custom",
+      "service": "skin",
+      "practice": "Skin Vida",
+      "city": "Miami",
+      "state": "FL",
+      "label": "Custom Facial",
+      "amount": 95,
+      "basis": "Length not stated",
+      "source": "https://skin-vida.com/services",
+      "corrected": "The draft gave 90 minutes. The length was not beside the price on the page.",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "treatment": "trt:signature"
+    },
+    {
+      "id": "price:miami-blue-peel-30",
+      "service": "peels",
+      "practice": "Miami Blue Spa",
+      "city": "North Miami",
+      "state": "FL",
+      "label": "Pro Power Peel",
+      "amount": 125,
+      "basis": "A 30-minute visit",
+      "source": "https://miamibluespa.com/menu",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "minutes": 30
+    },
+    {
+      "id": "price:miami-blue-peel-60",
+      "service": "peels",
+      "practice": "Miami Blue Spa",
+      "city": "North Miami",
+      "state": "FL",
+      "label": "Pro Power Peel",
+      "amount": 165,
+      "basis": "A 60-minute visit",
+      "source": "https://miamibluespa.com/menu",
+      "status": "published",
+      "readOn": "2026-11-30",
+      "minutes": 60
+    }
+  ],
+  "art": {
+    "services": {
+      "skin": "facial",
+      "micro": "micro",
+      "peels": "facial",
+      "inject": "consultation",
+      "devices": "device",
+      "body": "body"
+    },
+    "treatments": {
+      "trt:signature": "facial",
+      "trt:hydrating": "facial",
+      "trt:acne": "facial",
+      "trt:hydro": "hydro",
+      "trt:dermaplaning": "facial",
+      "trt:led": "led",
+      "trt:neurotoxin": "consultation",
+      "trt:filler": "consultation"
+    }
+  },
+  "assets": [
+    {
+      "id": "asset:mark-circadia",
+      "subject": "brand:circadia",
+      "type": "brand_mark",
+      "referenceUrl": "https://circadia.com/cdn/shop/files/CIRCADIA_Logo.png?v=1709264376&width=180",
+      "rights": "reference",
+      "readOn": "2026-11-30",
+      "status": "held",
+      "withheld": "An address on the company's own site. Nobody has reviewed its use, and no local copy exists."
+    },
+    {
+      "id": "asset:mark-face-reality",
+      "subject": "brand:face-reality",
+      "type": "brand_mark",
+      "referenceUrl": "https://facerealityskincare.com/cdn/shop/files/logo_transparent_square.png?crop=center&height=32&v=1740531490&width=32",
+      "rights": "reference",
+      "readOn": "2026-11-30",
+      "status": "held",
+      "withheld": "An address on the company's own site. Nobody has reviewed its use, and no local copy exists."
+    },
+    {
+      "id": "asset:mark-skin-script",
+      "subject": "brand:skin-script",
+      "type": "brand_mark",
+      "referenceUrl": "https://skinscript.com/wp-content/uploads/2025/05/cropped-favicon-32x32-1-180x180.png",
+      "rights": "reference",
+      "readOn": "2026-11-30",
+      "status": "held",
+      "withheld": "An address on the company's own site. Nobody has reviewed its use, and no local copy exists."
+    },
+    {
+      "id": "asset:mark-glymed",
+      "subject": "brand:glymed",
+      "type": "brand_mark",
+      "referenceUrl": "https://glymedplus.com/logo192.png",
+      "rights": "reference",
+      "readOn": "2026-11-30",
+      "status": "held",
+      "withheld": "An address on the company's own site. Nobody has reviewed its use, and no local copy exists."
+    },
+    {
+      "id": "asset:mark-celluma",
+      "subject": "brand:celluma",
+      "type": "brand_mark",
+      "referenceUrl": "https://www.celluma.com/cdn/shop/files/Celluma_Favicon_Circle_Coral-Charcoal_100x100px.png?crop=center&height=167&v=1725912962&width=167",
+      "rights": "reference",
+      "readOn": "2026-11-30",
+      "status": "held",
+      "withheld": "An address on the company's own site. Nobody has reviewed its use, and no local copy exists."
+    },
+    {
+      "id": "asset:mark-crown",
+      "subject": "brand:crown",
+      "type": "brand_mark",
+      "referenceUrl": "https://info.skinpen.com/hubfs/SkinPen_Jun2016/Images/skinpen_favicon.png",
+      "rights": "reference",
+      "readOn": "2026-11-30",
+      "status": "held",
+      "withheld": "An address on the company's own site. Nobody has reviewed its use, and no local copy exists."
+    },
+    {
+      "id": "asset:mark-glownar",
+      "subject": "brand:glownar",
+      "type": "brand_mark",
+      "referenceUrl": "https://glownar.com/cdn/shop/files/fav_a237b303-f3fb-40d3-bb5f-c75cdaab11e8.png?crop=center&height=32&v=1683031691&width=32",
+      "rights": "reference",
+      "readOn": "2026-11-30",
+      "status": "held",
+      "withheld": "An address on the company's own site. Nobody has reviewed its use, and no local copy exists."
+    },
+    {
+      "id": "asset:mark-zemits",
+      "subject": "brand:zemits",
+      "type": "brand_mark",
+      "referenceUrl": "https://zemits.com/cdn/shop/files/favicon-1.png?crop=center&height=32&v=1788106032&width=32",
+      "rights": "reference",
+      "readOn": "2026-11-30",
+      "status": "held",
+      "withheld": "An address on the company's own site. Nobody has reviewed its use, and no local copy exists."
+    },
+    {
+      "id": "asset:mark-hydrafacial",
+      "subject": "brand:hydrafacial",
+      "type": "brand_mark",
+      "referenceUrl": "https://www.hydrafacial.com/cdn/shop/files/Group_847.png?crop=center&height=32&v=1756336471&width=32",
+      "rights": "reference",
+      "readOn": "2026-11-30",
+      "status": "held",
+      "withheld": "An address on the company's own site. Nobody has reviewed its use, and no local copy exists."
+    },
+    {
+      "id": "asset:mark-glo2facial",
+      "subject": "brand:glo2facial",
+      "type": "brand_mark",
+      "referenceUrl": "https://glo2facial.com/favicon.ico?favicon.28a0f806.ico",
+      "rights": "reference",
+      "readOn": "2026-11-30",
+      "status": "held",
+      "withheld": "An address on the company's own site. Nobody has reviewed its use, and no local copy exists."
+    },
+    {
+      "id": "asset:mark-skinact",
+      "subject": "brand:skinact",
+      "type": "brand_mark",
+      "referenceUrl": "https://www.spaandequipment.com/cdn/shop/files/favicon.png?crop=center&height=180&v=1794249638&width=180",
+      "rights": "reference",
+      "readOn": "2026-11-30",
+      "status": "held",
+      "withheld": "An address on the company's own site. Nobody has reviewed its use, and no local copy exists."
+    },
+    {
+      "id": "asset:mark-lightstim",
+      "subject": "brand:lightstim",
+      "type": "brand_mark",
+      "referenceUrl": "https://lightstim.com/cdn/shop/files/LightStimFavicon-LtPink.png?v=1775162918&width=180",
+      "rights": "reference",
+      "readOn": "2026-11-30",
+      "status": "held",
+      "withheld": "An address on the company's own site. Nobody has reviewed its use, and no local copy exists."
     }
   ]
 }

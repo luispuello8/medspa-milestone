@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-11-30.guide.12",
+  "id": "2026-11-30.guide.13",
   "reviewBy": "2027-05-29",
   "areas": [
     {
@@ -2206,7 +2206,8 @@
       "name": "Facials",
       "needs": "A treatment bed, products and basic supplies.",
       "icon": "face",
-      "researched": true
+      "researched": true,
+      "preferNeed": "skincare"
     },
     {
       "id": "micro",
@@ -2657,6 +2658,18 @@
       "name": "LED-enhanced facial",
       "need": "led",
       "note": "Needs an LED panel. Opening with it adds one to your list."
+    },
+    {
+      "id": "trt:neurotoxin",
+      "service": "inject",
+      "name": "Neurotoxin services",
+      "note": "We have not researched what this needs yet."
+    },
+    {
+      "id": "trt:filler",
+      "service": "inject",
+      "name": "Dermal filler services",
+      "note": "We have not researched what this needs yet."
     }
   ],
   "kits": [
@@ -2697,30 +2710,35 @@
       "id": "kit:medical",
       "name": "Medical Aesthetics Practice",
       "blurb": "A picture of a practice built around medical aesthetic services.",
-      "note": "Professional requirements and training must be confirmed for each of these. We have not researched injectables or peels yet, so they stay in your vision without equipment or costs.",
+      "note": "Professional requirements and training must be confirmed for each of these. We have not researched injectables yet, so they stay in your vision without equipment or costs.",
       "services": {
-        "inject": "considering",
-        "micro": "considering",
-        "peels": "considering"
+        "inject": "considering"
       },
       "treatments": [],
-      "explore": []
+      "explore": [
+        "trt:neurotoxin",
+        "trt:filler"
+      ]
     },
     {
       "id": "kit:boutique",
       "name": "Boutique Medspa",
       "blurb": "A mix of treatment categories, added in phases instead of all at once.",
-      "note": "You open with facials and bring the rest in later. Later services stay off your opening budget.",
+      "note": "You open with facials, keep microneedling in view, and bring the rest in later. Only what you open with reaches your opening budget.",
       "services": {
         "skin": "open",
-        "micro": "later",
-        "inject": "later",
-        "body": "later"
+        "micro": "considering",
+        "inject": "later"
       },
       "treatments": [
-        "trt:signature"
+        "trt:signature",
+        "trt:hydrating"
       ],
-      "explore": []
+      "explore": [],
+      "later": [
+        "trt:neurotoxin",
+        "trt:hydro"
+      ]
     }
   ]
 }

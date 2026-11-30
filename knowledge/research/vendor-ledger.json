@@ -1626,6 +1626,66 @@
         "result": "page_names_product_no_price_to_check",
         "checkedOn": "2026-11-30"
       }
+    },
+    {
+      "id": "MMV-079",
+      "category": "Medical microneedling",
+      "vendor": "Candela",
+      "product": "Exceed",
+      "fit": "Qualified clinical providers",
+      "capability": "Medical microneedling system with a standalone power unit and handpiece",
+      "upfront": null,
+      "monthly": null,
+      "regular": null,
+      "basis": "Sales quote",
+      "otherCosts": "A model-specific single-use cartridge or tip for every visit; clinical costs",
+      "verifyFirst": "Ask for the current package, the price of the single-use cartridges and how they are packed. Their page offers financing: ask for the cash price too",
+      "recorded": "Maker page names the system and says it is sold in the United States only. No price shown; checked 2026-11-30.",
+      "source": "https://marketing.candelamedical.com/NA-EB-2020-01-31-Exceed-Launch_LP.html",
+      "check": {
+        "result": "page_names_product_no_price_to_check",
+        "checkedOn": "2026-11-30"
+      }
+    },
+    {
+      "id": "MMV-080",
+      "category": "Medical microneedling",
+      "vendor": "Refine USA",
+      "product": "Rejuvapen NXT",
+      "fit": "Qualified clinical providers",
+      "capability": "Microneedling system that uses the maker's ISO Tips",
+      "upfront": null,
+      "monthly": null,
+      "regular": null,
+      "basis": "Sales quote",
+      "otherCosts": "A model-specific single-use cartridge or tip for every visit; clinical costs",
+      "verifyFirst": "Ask the maker for the provider package, the price of the tips and how they are packed",
+      "recorded": "Maker page names the system and its tips. No price shown; checked 2026-11-30.",
+      "source": "https://refineusa.com/product/rejuvapen-nxt/",
+      "check": {
+        "result": "page_names_product_no_price_to_check",
+        "checkedOn": "2026-11-30"
+      }
+    },
+    {
+      "id": "MMV-081",
+      "category": "Medical microneedling",
+      "vendor": "Dermalogica",
+      "product": "PRO Pen",
+      "fit": "Qualified clinical providers",
+      "capability": "Microneedling system with a 14-pin cartridge",
+      "upfront": null,
+      "monthly": null,
+      "regular": null,
+      "basis": "Sales quote",
+      "otherCosts": "A model-specific single-use cartridge or tip for every visit; clinical costs",
+      "verifyFirst": "Their page says to start through a business development manager. Ask which kit is current and the price of the cartridges. Earlier versions use different cartridges",
+      "recorded": "Maker page names the system and its 14-pin cartridge. No price shown; checked 2026-11-30.",
+      "source": "https://pro.dermalogica.com/pro-pen-microneedling-system/",
+      "check": {
+        "result": "page_names_product_no_price_to_check",
+        "checkedOn": "2026-11-30"
+      }
     }
   ],
   "note": "Research ledger. A record reaches customers only when it is written into knowledge/guide/guide.json with its source. \"check\" is an automated look at the live source page: whether the recorded price and the product name appear on it. It does not confirm stock, tax, freight or contract terms.",
@@ -1637,6 +1697,10 @@
     {
       "on": "2026-11-30",
       "what": "SkinPen Precision Elite (MMV-078) and the Face Reality offer terms (MMV-040), from the relational Candle 01 research draft on chatgpt/candle-01-relational-research, each read on its live page"
+    },
+    {
+      "on": "2026-11-30",
+      "what": "Candela Exceed (MMV-079), Rejuvapen NXT (MMV-080) and Dermalogica PRO Pen (MMV-081), from the expansion draft on chatgpt/candle-01-relational-research (302f611), each read on its maker page"
     }
   ]
 }

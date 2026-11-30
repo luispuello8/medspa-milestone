@@ -58,9 +58,9 @@ The draft asked that nothing be promoted automatically. This page says what was 
 | --- | --- | --- |
 | `sources` | `sources[]` | Each gains `shows`: the words read on the page |
 | `brands` | `brands[]` | `ledgerIds` kept as `ledger`. Mixi and Skinbetter are in as drafts |
-| `products` | `products[]` | A product that is a ledger record points at it and carries no price. `price.kind` becomes one of seven kinds |
+| `products` | `products[]` and `offers[]` | A product exists once and has no price. Each price observation is an offer, with one of seven kinds. A product that is a ledger record points at it |
 | `links` | `links[]` | Many to many, by brand or by product. `notRequired` is true of every link, so it is the rule, not a field |
-| `dependencies` | `compat[]` and `uses[]` | What a model uses, and what any system of that kind uses up. No dollar figure is accepted in a use |
+| `dependencies` | `relations[]` and `uses[]` | What fits a model, what a package includes, what is a pack of what, and what any system of that kind uses up. No dollar figure is accepted in a use |
 | `legacyLinks` | No change | The needs in the guide already point at these ledger categories |
 | `marketObservations` | `menuPrices[]` | Each has a `basis` so kinds of visit are never mixed |
 | `marketPolicy`, `promotionRules` | The validator in `scripts/library.mjs` and `tests/candle-01-relational.test.mjs` | See [knowledge-library.md](knowledge-library.md) |
@@ -73,7 +73,94 @@ The draft asked that nothing be promoted automatically. This page says what was 
 - **Single products and their prices:** wanted once a brand's professional price list can be read. Today every one is retail, unclear or behind a sign-in.
 - **A cost per treatment:** needs verified yield and her real price. Not attempted.
 
-## For the founder to decide
+## Second pass: the expansion draft
+
+**Draft:** `design/research/candle-01-relational-expansion.json` (commit `302f611`): 10 more brands, 30 more products, 27 more menu prices. Same method, same day. Where a page was read by me and by the draft and they differ, the page wins.
+
+### Result
+
+- 32 pages for brands and products: 21 show what was recorded, 10 do not, and 1 had nothing recorded to compare.
+- 27 menu prices: 25 show the amount beside the service (3 of them with a different or unstated length of visit), 1 shows a different amount, and 1 page did not load.
+- Promoted: 10 brands, 16 products with their offers, 7 relations, 25 menu prices, 3 ledger records (MMV-079 to MMV-081). Held: 15 products, 1 menu price. Left as draft: 1 menu price.
+- After promotion, every quote in the library was re-read on its page.
+
+### Brands and products
+
+| What | On the page | Decision |
+| --- | --- | --- |
+| Skin Script sign-up | "No minimum order requirements". Prices after log-in | Promoted. The brand's account line now says so |
+| Skin Script Discovery Kit | "a total of 39 samples", "limited to 1 per account" | Promoted as a sample, pack of 39 |
+| Skin Script Fundamentals, Power Pack | "It allows for 64 facials", "enough supplies for 96 facials" | Promoted as bundles with a vendor-stated yield. No price, so no cost per facial |
+| Skin Script serum and moisturizer | Named in the catalog. "Please login to view price" | Promoted as single products, account-only |
+| Circadia Dream at $538 | **No price in the text of either page given** | Held. The bundle stays, without a number |
+| Circadia C2O2 as an acne bundle | Yes: "C2O2 Acne Facial Protocol Complete Bundle" | Link changed from signature to acne. Its $725 was again not on the page |
+| IMAGE backbar products (9), I MASK, post-treatment kit | **Every page redirects to sign-in** | All 11 held |
+| GlyMed student kit and three seasonal kits | **The kit pages redirect to the product list.** Prices not on it | All 4 held |
+| DermaplanePro kit | Contents, SKU 1110D, "Sold out" | Promoted as a kit, marked sold out |
+| DermaplanePro #10R and #10D blades | Boxes of 25, 50, 100. "Fits #3 Metal Handle (sold separately)". A public price ($69.00, $86.00) beside the box-size choice | Promoted. The prices are not recorded: the page does not say which box they are for. The draft had them as account-only |
+| SkinPen Precision kit, and case of 24 | FDA device records: catalog F5SP013, and F5SP014 "Case of 24 count of Single Treatment Kits" | Promoted. The case is a pack of the kit, not a second thing to buy |
+| Candela Exceed and its cartridge | Power unit, "Sterile, individually packed for single-use", United States only, financing offered | Promoted. New ledger record MMV-079, by quote |
+| Rejuvapen NXT and ISO Tips | Yes | Promoted. MMV-080, by quote |
+| Dermalogica PRO Pen and 14-pin cartridge | Yes. "Connect with a business development manager" | Promoted. MMV-081, by quote |
+| Glownar, Zemits, Hydrafacial, Glo2Facial, SkinAct, LightStim | Each brand page loads and names its systems | Promoted as brands over their existing ledger records. No record was duplicated |
+| LightStim order form | "This page is for LightStim Pro and Partner accounts" | This is why MMV-021 and MMV-022 never showed a price. The engine marks them "price not seen" |
+
+### Menu prices
+
+| Observation | On the page | Decision |
+| --- | --- | --- |
+| MedBeautyLA acne facial, $335 | **"$355+"** | Held. A starting price is not comparable to a fixed one |
+| Beauty Habit Deluxe Hydrafacial, 75 min | $225 beside **60 min** | Promoted at 60 minutes |
+| Beauty Habit Platinum Hydrafacial, 90 min | $275 beside **75 min** | Promoted at 75 minutes |
+| Skin Vida custom facial, 90 min | $95, with no length beside it | Promoted as "Length not stated" |
+| Allura Hydrafacial MD | The page did not load | Left as draft. Not checked |
+| The other 22 | Amount beside the service name | Promoted |
+
+Each promoted price has a `basis` in plain words, so a 50-minute visit is never compared with a 60-minute one. Three lines from one practice count as one practice. With that, no new group reaches three practices: the widest is still the signature facial at 60 minutes, with five.
+
+### Identities reconciled
+
+- The ledger records ChatGPT listed (MMV-001 to 015, 020 to 022, 026, 036, 040, 061, 062) are referenced from brands and products. None was re-entered.
+- Glownar's two supply records (MMV-061, MMV-062) stay ledger records under the Glownar brand. They are not yet tied to a model with a `fits` relation, because no page we read says which machines they fit.
+- SkinPen Precision (MMV-026) and Precision Elite (MMV-078) are two products with separate kits.
+- The draft's `p:` ids became `prod:` ids. Each price observation became an `offer:`.
+
+### Not done from the expansion
+
+- **The visual asset manifest** (19 marks, 47 product thumbnails). The library carries the 12 marks the earlier harvest already held, all as `reference`, and maps every service and treatment to one of your eleven drawings. Vendor photo references were not brought in: the founder's decision is no manufacturer photos.
+- **The audit index** (383 rows). The audit builds its own index from the library and the ledger, so it cannot drift from them. Your README's event contract is what its events follow.
+
+## Third pass: the evidence file
+
+**File:** `design/research/candle-01-evidence-pass3.json` (commit `c01c2ae`). It uses the agreed format: every source has `shows`. So it was checked with the runner as it stands: `node scripts/verify-research.mjs design/research/candle-01-evidence-pass3.json`.
+
+- 17 pages: 13 show every quote recorded.
+- Not found: the Circadia Luxe figures ($336.00, 28, $12.00) and the C2O2 $725.00, for the third time. Your file already holds them, and so does the library.
+- Not found as written: "active aesthetic or cosmetology license on file" (Skin Script Discovery Kit) and two Face Reality lines. These read as paraphrases. A quote in `shows` has to be the page's own words, or the check cannot find it.
+- "Login to View Pricing" is on the Circadia product pages. That is the best evidence yet that these are account-only.
+- Nothing new to promote: its five products and two fits are already in the library from the second pass. Its account line for Skin Script and its Face Reality terms agree with what is published.
+- Its 13 picture references are not brought in as publishable. See Pictures in [knowledge-library.md](knowledge-library.md).
+- One identity question it raises is still open: the Celluma page names the "PRO Series 2". The ledger record MMV-020 says "PRO". Until someone confirms they are the same model, no exact-model picture should be tied to it.
+
+## What the first audit found
+
+`knowledge/research/audits/2026-11-baseline.json`, run on the final library: 127 pages, 228 records. 163 unchanged, none changed, 19 moved, 1 blocked, 45 with nothing recorded to compare.
+
+Four published records need a person. All four are ledger records whose pages have moved:
+
+- MMV-029: the Cosmo treatment table has a new address on spaandequipment.com.
+- MMV-054 and MMV-055: GlossGenius pricing moved to glossgenius.com/pricing.
+- MMV-059: Cloudflare Registrar moved to cloudflare.com/domains.
+
+Each needs its new page read before the source is changed. The audit did not change them.
+
+The other moved and blocked pages belong to held or draft records (IMAGE, GlyMed, one menu price), which is why they are held.
+
+An earlier run the same day reported the two FDA device pages for the SkinPen Precision kit as blocked: they timed out. They loaded and showed their quotes in the runs before and after. That is the "one failed request is not proof" rule at work.
+
+## Decided by the founder
+
+On November 30, 2026 the founder said yes to all three, "for now".
 
 1. **Real practices' prices inside the app.** They are public and each links to its own page. The engine gives the city and the link, not the business name. Say if you would rather not show them at all.
 2. **Her prices and the Money milestone.** Her prices are saved in her vision. Money does not read them yet, because that milestone is frozen.
