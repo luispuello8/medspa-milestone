@@ -805,5 +805,6 @@ window.MMPlanBridge={
  },
  clear:clearActiveState
 };
+if(/^app\./.test((window.location&&window.location.hostname)||'')&&document.querySelectorAll)document.querySelectorAll('a[href="/"]').forEach(function(a){a.setAttribute('href','https://medspamilestone.com/');});
 render(false);
 })();

@@ -1,0 +1,33 @@
+{
+  // Medspa Milestone, the application: https://app.medspamilestone.com
+  // Its own Worker, separate from the public website (wrangler.jsonc) and from staging
+  // (wrangler.plan-staging.jsonc). Opening the address goes straight into the app:
+  // the assessment for a new visitor, the companion for a returning one.
+  //
+  // Saved plans by email stay off until the founder adds a Turnstile widget for
+  // app.medspamilestone.com (its public site key goes in TURNSTILE_SITE_KEY below) and types
+  // the secrets with `wrangler secret put NAME -c wrangler.app.jsonc`:
+  //   RATE_PEPPER, TURNSTILE_SECRET, RESEND_API_KEY, SETUP_REQUEST_EMAIL
+  // Until then /api/plan/status reports the service as unavailable and nothing is written
+  // to the database. Plans are kept in the visitor's browser, as on the public site today.
+  "name": "medspa-milestone-app",
+  "main": "./server/plan-worker.mjs",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*", "/assessment.html", "/assessment", "/", "/index.html"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "medspa-milestone-plan", "database_id": "ece810a5-0e8a-420d-9b36-42ffb9de8cb0", "migrations_dir": "server/migrations" }
+  ],
+  "routes": [
+    { "pattern": "app.medspamilestone.com", "custom_domain": true }
+  ],
+  "vars": {
+    "APP_HOME": "/assessment",
+    "PLAN_ORIGIN": "https://app.medspamilestone.com",
+    "PLAN_FROM_EMAIL": "Medspa Milestone <plans@send.medspamilestone.com>",
+    "TURNSTILE_SITE_KEY": "",
+    "PLAN_EXECUTION_GATE": "off",
+    "STRIPE_CHECKOUT_MODE": "off",
+    "PLAN_FOLLOWUP_MODE": "off"
+  }
+}

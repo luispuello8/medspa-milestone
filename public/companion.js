@@ -1439,6 +1439,7 @@
   window.addEventListener('storage', function (e) { if (real && e.key === PLAN_KEY && !stack.length) { state = load(); render(); } });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
   history.replaceState({ layer: 0 }, '');
+  if(/^app\./.test((window.location&&window.location.hostname)||'')&&document.querySelectorAll)document.querySelectorAll('a[href="/"]').forEach(function(a){a.setAttribute('href','https://medspamilestone.com/');});
   save(true);
   render();
   connectOnline();

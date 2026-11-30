@@ -72,3 +72,16 @@ test('after the assessment she lands in the companion, and the earlier workspace
   assert.ok(/cameByLink/.test(app) && /state\.phase==='assessment'/.test(app) && /state\.sample/.test(app), 'never during the assessment, the example, or an emailed link being opened');
   assert.ok(/if\(!save\(\)\)return false/.test(app), 'never leaves before her answers are saved');
 });
+
+test('on the app address the home page opens the app, and the public website is unaffected', async () => {
+  const worker = (await import('../server/plan-worker.mjs')).default;
+  const assets = { fetch: async () => new Response('<html>landing</html>', { status: 200, headers: { 'Content-Type': 'text/html' } }) };
+  const app = await worker.fetch(new Request('https://app.medspamilestone.com/'), { ASSETS: assets, APP_HOME: '/assessment' }, {});
+  assert.equal(app.status, 302);
+  assert.equal(app.headers.get('Location'), '/assessment');
+  const site = await worker.fetch(new Request('https://medspamilestone.com/'), { ASSETS: assets }, {});
+  assert.equal(site.status, 200);
+  assert.equal(await site.text(), '<html>landing</html>');
+  const inner = await worker.fetch(new Request('https://app.medspamilestone.com/companion'), { ASSETS: assets, APP_HOME: '/assessment' }, {});
+  assert.equal(inner.status, 200, 'only the home address is redirected');
+});
