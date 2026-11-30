@@ -127,3 +127,26 @@ test('the prototype page keeps away from the working plan and says it is a previ
   assert.ok(html.includes('noindex'));
   assert.ok(!/\bcompliant\b|\bapproved\b|\bcertified\b/i.test(js.replace(/approved your/g, '')), 'no approval wording');
 });
+
+test('the road ahead is dated area milestones then opening day, never invented', () => {
+  const g = build(emma()), list = C.ahead(g, 10);
+  assert.ok(list.length >= 2);
+  assert.equal(list[list.length - 1].kind, 'opening');
+  assert.equal(list[list.length - 1].date, g.openingDate);
+  const dates = list.map(x => x.date);
+  assert.deepEqual(dates, [...dates].sort());
+  list.filter(x => x.kind === 'area').forEach(x => {
+    const a = g.areas.find(y => y.id === x.id);
+    assert.equal(x.date, a.target);
+    assert.ok(!a.done, 'a lit area is not ahead of her');
+  });
+  assert.equal(new Set(list.map(x => x.id)).size, list.length);
+  assert.ok(C.ahead(g, 2).length <= 2);
+});
+
+test('the Practice shelf groups every choice by area without losing any', () => {
+  const g = build(emma()), groups = C.shelfByArea(g);
+  assert.equal(groups.reduce((n, x) => n + x.items.length, 0), C.shelf(g).length);
+  assert.equal(new Set(groups.map(x => x.area)).size, groups.length);
+  groups.forEach(x => assert.equal(x.settled, x.items.filter(s => s.state === 'chosen' || s.state === 'have').length));
+});

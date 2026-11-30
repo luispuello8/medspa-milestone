@@ -102,5 +102,28 @@
     return out;
   }
 
-  return { word: word, plural: plural, sample: sample, greeting: greeting, sky: sky, road: road, headline: headline, openSteps: openSteps, minutesLeft: minutesLeft, duration: duration, diff: diff, pace: pace, shares: shares, shelf: shelf };
+  /* The road ahead as dated milestones: each open area's target, then opening day.
+     Only dates the guide already set. Areas, not tasks, so it never becomes a list of fifty. */
+  function ahead(g, n) {
+    var byId = Object.create(null); g.areas.forEach(function (a) { byId[a.id] = a; });
+    return g.events.filter(function (e) { return e.kind === 'target' || e.kind === 'opening'; }).map(function (e) {
+      var a = e.areaId ? byId[e.areaId] : null;
+      if (e.kind === 'opening' || (a && a.id === 'opening')) return { kind: 'opening', id: 'opening', date: e.date, name: 'Opening day', done: 0, total: 0, locked: false, late: false };
+      return { kind: 'area', id: a.id, date: e.date, name: a.name, done: a.doneCount, total: a.total, locked: !!a.locked, late: e.date < g.asOf };
+    }).filter(function (x, i, all) { return all.findIndex(function (y) { return y.id === x.id; }) === i; }).slice(0, n || 4);
+  }
+
+  /* The shelf grouped by area, in road order, for the Practice list. */
+  function shelfByArea(g) {
+    var groups = [];
+    shelf(g).forEach(function (s) {
+      var last = groups[groups.length - 1];
+      if (!last || last.area !== s.area) groups.push(last = { area: s.area, items: [], settled: 0 });
+      last.items.push(s);
+      if (s.state === 'chosen' || s.state === 'have') last.settled++;
+    });
+    return groups;
+  }
+
+  return { word: word, plural: plural, sample: sample, greeting: greeting, sky: sky, road: road, headline: headline, openSteps: openSteps, minutesLeft: minutesLeft, duration: duration, diff: diff, pace: pace, shares: shares, shelf: shelf, ahead: ahead, shelfByArea: shelfByArea };
 });

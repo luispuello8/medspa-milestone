@@ -35,3 +35,18 @@ Nothing in the working app, the assessment, the PDF, the engine or the server wa
 ## If this direction is adopted
 
 Wire it to the saved plan and accounts instead of its own copy, bring calendar, paperwork, inventory and team into the same design, and replace the old workspace screens rather than keeping two apps.
+
+## Second direction (November 29, 2026, Mobbin research)
+
+Lu's brief: a companion that helps her do the work, not one that assigns it. Four places now:
+
+- **Today** (companion): what we prepared for her, one rail of three (next move, her opening list, her money), then "Worth a look" (only insights computed from her plan: date at risk, paying twice for booking, items waiting on a quote, promotions), then what is already behind her.
+- **Journey**: the candle staircase, milestones ahead with dates, and every decision grouped by area.
+- **Build**: her opening list, made from her services (services and equipment records) and what she owns. Each item opens the checked options; each option opens a detail sheet with regular price, promotion kept apart, the date it was checked, what to check before buying, supplies it uses, and a link to the company page. Add to plan, mark bought (with what she paid), and it moves into "In your practice".
+- **Money**: what she can invest, spent / planned / left, everything still unknown named, her plan line by line, each month (subscriptions from her plan plus her own bills) and break-even.
+
+Rules the code keeps (tests in `tests/companion-shop.test.mjs`): regular price is the baseline; a promotion is never the budget; a quote-only item is "Unknown", never zero; a service moved to later takes its purchases out of the budget; the overlap warning only uses features recorded on the vendor's own page.
+
+Data: `public/companion-catalog.js` is generated from `knowledge/research/vendor-ledger.json` by `node scripts/build-companion-catalog.mjs`; a test fails if they drift. Pictures are line drawings: we have no product photos we may use. Room items without checked prices (lighting, stool, trolley, storage) have no options yet.
+
+Mobbin references: Headspace Today (prepared path), Target and Walmart registry checklists (Babylist is not on Mobbin), Lemonade (line illustrations), Monarch budget (summary bars, unbudgeted folded away), Airbnb listing (sticky price bar, crossed-out price), Duolingo lesson flow (one moment, one Continue), Revolut subscriptions.

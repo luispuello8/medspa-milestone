@@ -3,7 +3,7 @@
    from the working app. See docs/companion-prototype.md. */
 (function () {
   'use strict';
-  var G = window.MMGuide, GK = window.MMGuideKnowledge, C = window.MMCompanion, M = window.MMModel;
+  var G = window.MMGuide, GK = window.MMGuideKnowledge, C = window.MMCompanion, M = window.MMModel, S = window.MMShop, CAT = window.MMCatalog;
   var KEY = 'mm-companion-preview-v1', PLAN_KEY = 'mm-launch-preview-v2';
   var stage = document.getElementById('stage'), layers = document.getElementById('layers'), savedEl = document.getElementById('saved');
   var doc = document.documentElement;
@@ -49,8 +49,41 @@
     return '<svg class="c-candle ' + (lit ? 'is-lit ' : '') + (cls || '') + '" viewBox="0 0 40 64" aria-hidden="true"><circle class="c-candle-halo" cx="20" cy="22" r="20"/><path class="c-candle-wick" d="M20 31v-5"/><path class="c-candle-flame" d="M20 6C25 14 27 18 27 23A7 7 0 0 1 13 23C13 18 15.5 14 20 6Z"/><path class="c-candle-core" d="M20 15C22.5 19 23.5 21 23.5 23.5A3.5 3.5 0 0 1 16.5 23.5C16.5 21 18 19 20 15Z"/><rect class="c-candle-wax" x="12.5" y="31" width="15" height="29" rx="3"/></svg>';
   }
 
+  /* Line drawings in the brand rose. No stock photos: we only show what we can stand behind. */
+  var ART = {
+    bed: '<path d="M12 40h50a4 4 0 0 1 4 4v2H12z"/><path d="M12 44 6 34"/><path d="M6 34l-2 2"/><path d="M34 46v10h14V46"/><path d="M28 60h26"/><path d="M22 46v6M60 46v6"/><path d="M8 64h64" class="a-soft"/>',
+    lamp: '<path d="M40 66V34"/><path d="M30 66h20"/><path d="M40 34 54 22"/><ellipse cx="58" cy="19" rx="9" ry="6"/><ellipse cx="58" cy="19" rx="4.5" ry="3" class="a-soft"/><path d="M52 27l-3 6M64 27l3 6" class="a-soft"/>',
+    stool: '<ellipse cx="40" cy="34" rx="16" ry="5"/><path d="M40 39v15"/><path d="M26 62l14-8 14 8"/><circle cx="25" cy="64" r="2"/><circle cx="55" cy="64" r="2"/><circle cx="40" cy="62" r="2"/>',
+    trolley: '<rect x="24" y="22" width="32" height="38" rx="3"/><path d="M24 36h32M24 48h32"/><circle cx="28" cy="64" r="2.5"/><circle cx="52" cy="64" r="2.5"/><path d="M30 22v-6h4v6M38 22v-8h4v8M47 22v-5h3v5" class="a-soft"/>',
+    cabinet: '<rect x="20" y="16" width="40" height="48" rx="3"/><path d="M40 16v48"/><path d="M36 38v4M44 38v4"/><path d="M24 64v3M56 64v3"/>',
+    linens: '<rect x="18" y="48" width="44" height="10" rx="4"/><rect x="21" y="38" width="38" height="10" rx="4"/><rect x="24" y="28" width="32" height="10" rx="4"/><path d="M30 33h20" class="a-soft"/>',
+    bottles: '<path d="M22 64V36a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v28z"/><path d="M26 32v-6h4v6M24 26h10"/><path d="M38 64V30a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v34z"/><path d="M42 25v-7h4v7M46 18h6"/><path d="M54 64V44h8v20z"/><path d="M56 44v-5h4v5"/><path d="M38 42h12" class="a-soft"/>',
+    pen: '<path d="M22 58 50 30a5 5 0 0 1 7 0l1 1a5 5 0 0 1 0 7L30 66z"/><path d="M22 58l-6 6M18 60l2 2"/><path d="M44 36l8 8" class="a-soft"/><circle cx="60" cy="22" r="1.5"/><circle cx="64" cy="28" r="1"/>',
+    calendar: '<rect x="16" y="20" width="48" height="42" rx="5"/><path d="M16 32h48M28 15v9M52 15v9"/><path d="M26 42h6M37 42h6M48 42h6M26 51h6M37 51h6" class="a-soft"/><path d="M47 50l3 3 6-6"/>',
+    chart: '<rect x="20" y="18" width="40" height="48" rx="4"/><path d="M32 18v-4h16v4"/><path d="M28 32h24M28 41h24M28 50h14" class="a-soft"/><path d="M46 52l4 4 8-9"/>',
+    mail: '<rect x="14" y="24" width="52" height="34" rx="4"/><path d="M15 27l25 18 25-18"/><path d="M15 56l18-14M65 56 47 42" class="a-soft"/>',
+    ledger: '<path d="M40 26c-6-5-16-6-24-4v38c8-2 18-1 24 4 6-5 16-6 24-4V22c-8-2-18-1-24 4z"/><path d="M40 26v38"/><path d="M22 32h12M22 40h12M46 32h12M46 40h12" class="a-soft"/>',
+    machine: '<rect x="28" y="16" width="26" height="16" rx="3"/><path d="M32 32h18v24H32z"/><path d="M30 56h22"/><circle cx="34" cy="62" r="2.5"/><circle cx="48" cy="62" r="2.5"/><path d="M50 40c10 0 12 8 12 14" class="a-soft"/><path d="M60 54l4 6"/>',
+    panel: '<path d="M18 30c10-10 34-10 44 0"/><path d="M22 36c8-8 28-8 36 0"/><circle cx="30" cy="28" r="1.4"/><circle cx="40" cy="25" r="1.4"/><circle cx="50" cy="28" r="1.4"/><path d="M40 34v26M30 64h20"/>',
+    room: '<rect x="14" y="16" width="22" height="26" rx="11"/><path d="M25 16v26M14 30h22" class="a-soft"/><path d="M34 52h32a3 3 0 0 1 3 3v1H34z"/><path d="M34 55l-5-6"/><path d="M42 56v8M62 56v8"/><path d="M14 64h56"/><path d="M60 46c0-8 4-12 8-14-1 6-3 10-8 14zM60 46c-2-6-6-8-10-8 2 4 5 7 10 8z" class="a-soft"/>',
+    coins: '<ellipse cx="34" cy="56" rx="14" ry="5"/><path d="M20 56v-6c0 3 6 5 14 5s14-2 14-5v6"/><path d="M20 50v-6c0 3 6 5 14 5s14-2 14-5v6"/><ellipse cx="34" cy="44" rx="14" ry="5"/><path d="M56 18q1.5 7 8 9-6.5 2-8 9-1.5-7-8-9 6.5-2 8-9z" class="a-gold"/>',
+    menu: '<rect x="20" y="14" width="40" height="52" rx="5"/><path d="M30 28h20" class="a-soft"/><circle cx="31" cy="40" r="3"/><path d="M38 40h12"/><circle cx="31" cy="52" r="3"/><path d="M38 52h12"/>',
+    compass: '<circle cx="40" cy="40" r="22"/><path d="M48 32l-5 11-11 5 5-11z"/><circle cx="40" cy="40" r="1.5"/><path d="M40 14v4M40 62v4M14 40h4M62 40h4" class="a-soft"/>',
+    step: '<path d="M12 62h14V50h14V38h14V26h14"/><path d="M62 10q1.5 7 8 9-6.5 2-8 9-1.5-7-8-9 6.5-2 8-9z" class="a-gold"/><rect x="44" y="30" width="5" height="8" rx="1"/><path d="M46.5 30v-3" class="a-soft"/>'
+  };
+  function art(name) { return '<svg class="c-art" viewBox="0 0 80 80" aria-hidden="true"><circle class="a-bg" cx="40" cy="42" r="30"/>' + (ART[name] || ART.room) + '</svg>'; }
+  var STAR = '<svg class="t-starmark" viewBox="0 0 40 64" aria-hidden="true"><circle class="t-star-orb" cx="20" cy="30" r="16"/><path d="M20 16q2 10 12 14-10 2-12 14-2-12-12-14 10-4 12-14z"/></svg>';
+
   /* ---------- state ---------- */
-  var state = load();
+  var state = withPlan(load());
+  function withPlan(s) {
+    var sim = s.sim || {};
+    if (!s.plan) s.plan = { items: {}, capital: null, bills: { rent: num(sim.rent), insurance: num(sim.insurance), other: num(sim.other) } };
+    s.plan.items = s.plan.items || {}; s.plan.bills = s.plan.bills || {};
+    s.sim = { price: num(sim.price), variable: num(sim.variable) };
+    return s;
+  }
+  function num(v) { return typeof v === 'number' && isFinite(v) ? v : null; }
   function ownPlan() {
     try { var p = JSON.parse(localStorage.getItem(PLAN_KEY)); if (p && p.v === 1 && p.phase === 'workspace' && p.answers && p.answers.role) return p; } catch (e) { volatile = true; }
     return null;
@@ -196,39 +229,133 @@
         '<rect class="c-hit" x="' + (sx - 26) + '" y="' + (sy - 28) + '" width="52" height="56"/></g>' : '') +
       (allLit ? '' : '') + '</svg>';
   }
+  /* ---------- shared: her list and money, rebuilt from one plan every time ---------- */
+  function shopState() {
+    var g = guide(), ch = {};
+    C.shelf(g).forEach(function (s) { if (s.state === 'chosen' && s.label) ch[s.id] = s.label; });
+    var list = S.openingList(state.answers, g.menu, state.plan, CAT, ch);
+    return { g: g, list: list, b: S.budget(list, state.plan) };
+  }
+  function weeksText(g) { return g.weeksToOpening === 0 ? 'this week' : g.weeksToOpening + ' ' + C.plural(g.weeksToOpening, 'week') + ' away'; }
+  function serviceWords(list) {
+    var names = { skin: 'facials', micro: 'microneedling' };
+    var now = list.services.now.map(function (s) { return names[s] || s; });
+    return now.length ? now.join(' and ') : 'your services';
+  }
+  function plannable(list) { return list.needs.filter(function (q) { return q.state !== 'waits' && q.tier !== 'later'; }); }
+  function covered(q) { return q.state === 'owned' || q.state === 'planned' || q.state === 'bought'; }
+
+  /* Things worth her attention, each one computed from her own plan. Never filler. */
+  function insights(g, b) {
+    var out = [];
+    if (g.timing.status === 'tight') {
+      var open = g.areas.filter(function (a) { return !a.done && a.id !== 'opening'; }).map(function (a) { return a.name; });
+      out.push({ tone: 'warn', title: 'Your opening date may need to move', text: 'Still open: ' + open.join(', ') + '. At about two weeks each, that runs past ' + fmt(g.openingDate, 'long') + '.', act: 'tab', v: 'journey' });
+    }
+    b.overlaps.forEach(function (o) {
+      out.push({ tone: 'warn', title: 'You may be paying twice for booking', text: o.keep.record.vendor + ' lists booking and payments, and so ' + (o.drop.length === 1 ? 'does ' : 'do ') + o.drop.map(function (p) { return p.record.vendor + ' ' + p.record.product; }).join(' and ') + '. Check before you sign up for both. ' + money(o.monthly) + ' a month is at stake.', act: 'tab', v: 'money' });
+    });
+    if (b.unpriced.length) out.push({ tone: 'info', title: b.unpriced.length + ' ' + C.plural(b.unpriced.length, 'item') + ' in your plan ' + (b.unpriced.length === 1 ? 'needs' : 'need') + ' a quote', text: b.unpriced.map(function (u) { return u.product.record.vendor; }).join(', ') + ' only price by quote. Your budget stays incomplete until you ask.', act: 'tab', v: 'money' });
+    if (b.promo > 0) out.push({ tone: 'save', title: 'Promotions could save you ' + money(b.promo), text: 'We budget at the regular price. If a promotion is still on when you buy, the difference stays with you.', act: 'tab', v: 'money' });
+    return out;
+  }
+  function insightRow(x) {
+    return '<button type="button" class="t-insight is-' + x.tone + '" data-act="' + x.act + '" data-v="' + esc(x.v) + '"><span class="t-insight-mark" aria-hidden="true">' + (x.tone === 'save' ? '<svg viewBox="0 0 24 24"><path d="M12 3v18M16.5 7.5c-.7-1.4-2.3-2.2-4.3-2.2-2.5 0-4.2 1.3-4.2 3.1 0 4.4 8.8 2 8.8 6.6 0 1.9-1.9 3.3-4.6 3.3-2.1 0-3.8-.9-4.6-2.4"/></svg>' : x.tone === 'warn' ? '<svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/></svg>' : '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg>') + '</span><span class="c-row-main"><strong>' + esc(x.title) + '</strong><small>' + esc(x.text) + '</small></span>' + CHEV + '</button>';
+  }
+
+  /* ---------- Today: what she needs to know, and what we prepared ---------- */
   function todayView() {
-    var g = guide(), r = C.road(g), hour = new Date().getHours(), n = g.next;
+    var x = shopState(), g = x.g, list = x.list, b = x.b, r = C.road(g), hour = new Date().getHours(), n = g.next;
+    var name = state.firstName ? ', ' + esc(state.firstName) : '';
+    var when = g.openingAssumed ? '<button type="button" class="t-when" data-act="date">Set your opening date' + CHEV + '</button>' : '<button type="button" class="t-when" data-act="date">Opening ' + esc(fmt(g.openingDate, 'long')) + ' <i>·</i> ' + esc(weeksText(g)) + '</button>';
+    var strip = '<button type="button" class="t-strip" data-act="tab" data-v="journey" aria-label="Your road: ' + r.lit + ' of ' + r.total + ' candles lit. Open your journey">' +
+      r.stairs.map(function (s, i) { return '<span class="t-c is-' + s.state + '" style="--i:' + i + '">' + candle(s.state === 'lit') + '<small>' + (s.state === 'lit' || s.state === 'next' ? esc(s.name) : '&nbsp;') + '</small></span>'; }).join('') +
+      '<span class="t-c t-star' + (r.star && r.star.state === 'lit' ? ' is-lit' : '') + '" style="--i:' + r.stairs.length + '">' + STAR + '<small>Open</small></span></button>';
+
+    var room = plannable(list), have = room.filter(covered).length, owned = room.filter(function (q) { return q.state === 'owned'; });
+    var options = 0; room.forEach(function (q) { options += q.products.filter(function (p) { return p.price.kind !== 'quote'; }).length; });
+    var prep = [];
+    if (n) prep.push(nextPrep(g, n));
+    prep.push({ art: 'room', kicker: 'Your opening list', title: have > owned.length ? have + ' of ' + room.length + ' things covered' : 'Your room list is ready', text: 'Built for ' + serviceWords(list) + '. ' + (owned.length ? 'You already have ' + owned.map(function (q) { return q.title.toLowerCase(); }).join(' and ') + ', so we left ' + (owned.length === 1 && !/s$/.test(owned[0].title) ? 'it' : 'them') + ' off. ' : '') + options + ' options with checked prices.', meta: room.filter(function (q) { return q.tier === 'essential'; }).length + ' essentials', act: 'tab', v: 'build' });
+    prep.push(b.capital === null
+      ? { art: 'coins', kicker: 'Your money', title: 'What can you invest?', text: 'Tell us once. We keep count as you plan, and an unknown price is never counted as zero.', meta: '1 min', act: 'tab', v: 'money' }
+      : { art: 'coins', kicker: 'Your money', title: money(b.left) + ' left after your plan', text: money(b.committed) + ' planned or spent' + (b.unpriced.length ? ', plus ' + b.unpriced.length + ' waiting on a quote.' : '.'), meta: b.complete ? 'Complete' : 'Not complete yet', act: 'tab', v: 'money' });
+    var prepHtml = '<ol class="t-prep">' + prep.map(function (p, i) {
+      return '<li style="--i:' + i + '"><span class="t-node' + (i === 0 ? ' is-on' : '') + '" aria-hidden="true"></span><button type="button" class="t-card' + (i === 0 ? ' is-lead' : '') + '" data-act="' + p.act + '" data-v="' + esc(p.v || '') + '"><span class="t-card-copy"><small>' + esc(p.kicker) + '</small><strong>' + esc(p.title) + '</strong><span>' + esc(p.text) + '</span><em>' + esc(p.meta) + '</em></span><span class="t-art">' + art(p.art) + '</span></button></li>';
+    }).join('') + '</ol>';
+
+    var notes = insights(g, b);
+    var watch = notes.length ? '<section class="t-block"><h2>Worth a look</h2><div class="t-list">' + notes.map(insightRow).join('') + '</div></section>' : '';
+
+    var done = []; g.areas.forEach(function (a) { a.steps.forEach(function (s) { if (s.fromAssessment) done.push(s); }); });
+    var lit = r.stairs.filter(function (s) { return s.state === 'lit'; });
+    var bought = list.needs.filter(function (q) { return q.state === 'bought'; });
+    var wins = lit.map(function (s) { return '<span class="t-win is-lit">' + candle(true, 'is-mini') + esc(s.name) + ' lit</span>'; })
+      .concat(done.length ? ['<span class="t-win">' + TICK + C.word(done.length) + ' ' + C.plural(done.length, 'step') + ' done from your answers</span>'] : [])
+      .concat(owned.map(function (q) { return '<span class="t-win">' + TICK + esc(q.title) + ' already yours</span>'; }))
+      .concat(bought.map(function (q) { return '<span class="t-win">' + TICK + esc(q.title) + ' bought</span>'; }));
+    var behind = wins.length ? '<section class="t-block"><h2>Already behind you</h2><div class="t-wins">' + wins.join('') + '</div></section>' : '';
+
+    return '<div class="t-today"><header class="t-hello"><p class="t-kicker">' + C.greeting(hour) + name + '</p><h1>' + esc(companionLine(g, r, list, b)) + '</h1>' + when + strip + '</header>' +
+      '<section class="t-block"><h2>Prepared for you</h2>' + prepHtml + '</section>' + watch + behind + '</div>';
+  }
+  /* One honest sentence about where she is. */
+  function companionLine(g, r, list, b) {
+    if (!g.next) return 'Every candle is lit. You are ready to open.';
+    if (g.next.kind === 'menu') return 'Let’s decide what you’ll open with. Everything else follows from it.';
+    if (b.overlaps.length) return 'You’re moving well. One thing in your plan may cost you twice.';
+    var a = g.next.areaId ? areaOf(g, g.next.areaId) : null;
+    return a ? 'You’re on ' + a.name.toLowerCase() + ' now. ' + C.word(r.total - r.lit) + ' candles to go.' : C.headline(g, r);
+  }
+  function nextPrep(g, n) {
+    if (n.kind === 'menu') return { art: 'menu', kicker: 'Your next move', title: 'Choose your launch menu', text: 'One service at a time. Three quick checks each, and we show what every choice changes.', meta: '3 min', act: 'menu', v: '' };
+    if (n.kind === 'decision') {
+      var d = decisionOf(g, n.id);
+      return { art: 'compass', kicker: 'Your next decision', title: n.title, text: d && d.options.length ? 'We narrowed it to ' + C.word(d.options.length).toLowerCase() + ' good options' + (d.options.some(function (o) { return o.pick; }) ? ' and picked one for you, with the reason.' : '.') : 'We’ll recommend one and show you why.', meta: dueText(n), act: 'decide', v: n.id };
+    }
+    return { art: 'step', kicker: 'Your next step', title: n.title, text: n.why || 'One small step, with exactly how to do it.', meta: n.minutes + ' min · ' + dueText(n), act: 'steps', v: n.areaId + '|' + n.id };
+  }
+
+  /* ---------- Journey: the road itself ---------- */
+  function sceneBlock(g, r) {
+    var hour = new Date().getHours();
     var skyMode = state.sky === 'day' || state.sky === 'dusk' ? state.sky : C.sky(hour);
-    var name = state.firstName ? ',<br>' + esc(state.firstName) + '.' : '.';
     var opening = g.openingAssumed
       ? '<button type="button" class="c-when" data-act="date">Set your opening date' + CHEV + '</button>'
       : '<button type="button" class="c-when" data-act="date" aria-label="Opening ' + esc(fmt(g.openingDate, 'long')) + ', ' + g.weeksToOpening + ' weeks away. Change the date">Opening ' + esc(fmt(g.openingDate, 'short')) + '<i>·</i>' + (g.weeksToOpening === 0 ? 'this week' : g.weeksToOpening + ' ' + C.plural(g.weeksToOpening, 'week')) + CHEV + '</button>';
-    var scene = '<section class="c-scene' + (arrived ? ' is-settled' : '') + '" data-sky="' + skyMode + '" style="--warm:' + (r.lit / r.total).toFixed(2) + '">' +
-      '<div class="c-scene-copy">' + opening + '<h1>' + C.greeting(hour) + name + '</h1><p class="c-scene-sub">' + esc(C.headline(g, r)) + '</p></div>' + sceneSvg(r, g) +
+    var html = '<section class="c-scene' + (arrived ? ' is-settled' : '') + '" data-sky="' + skyMode + '" style="--warm:' + (r.lit / r.total).toFixed(2) + '">' +
+      '<div class="c-scene-copy">' + opening + '<h1>Your road<br>to opening.</h1><p class="c-scene-sub">' + esc(C.headline(g, r)) + '</p></div>' + sceneSvg(r, g) +
       '<div class="c-ready"><strong>' + g.readiness.percent + '<small>%</small></strong><span>ready to open</span></div>' +
       '<button type="button" class="c-sky" data-act="sky" aria-label="' + (skyMode === 'dusk' ? 'Switch to daylight' : 'Switch to candlelight') + '">' + (skyMode === 'dusk' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>') + '</button></section>';
     lastLit = r.stairs.filter(function (s) { return s.state === 'lit'; }).map(function (s) { return s.id; });
-
+    return html;
+  }
+  function journeyView() {
+    var g = guide(), r = C.road(g), n = g.next;
     var next;
     if (!n) next = card('Every candle is lit', 'You are ready for opening day.', 'Your paperwork list and calendar live in the full app.', '', '');
     else if (n.kind === 'menu') next = card('Your first decision · 3 min', 'What will you open with?', 'What you open with decides everything after it. We’ll go one service at a time.', 'Build my launch menu', 'menu');
     else if (n.kind === 'decision') next = card('Next · one decision · ' + dueText(n), n.title, 'We’ll recommend a good choice for you. You decide.', 'Let’s decide', 'decide', n.id);
     else next = card('Next · ' + n.minutes + ' min · ' + dueText(n), n.title, n.why, 'Do this now', 'steps', n.areaId + '|' + n.id);
-
-    var area = n && n.areaId ? areaOf(g, n.areaId) : null;
-    var week = g.thisWeek.filter(function (e) { return !(n && e.ref === n.id); }).slice(0, 3);
-    var weekCard = week.length ? '<section class="c-card"><header class="c-card-head"><h2>Also this week</h2><span>' + week.length + ' small ' + C.plural(week.length, 'thing') + '</span></header>' + week.map(function (e) {
-      return '<button type="button" class="c-row" data-act="' + (e.decision ? 'decide' : 'steps') + '" data-v="' + esc(e.decision ? e.ref : e.areaId + '|' + e.ref) + '"><span class="c-dot ' + (e.decision ? 'is-decision' : '') + '"></span><span class="c-row-main"><strong>' + esc(e.title) + '</strong><small>' + (e.decision ? 'A decision' : 'A step') + ' · ' + esc(fmt(e.date)) + '</small></span>' + CHEV + '</button>';
-    }).join('') + '</section>' : '';
+    var miles = C.ahead(g, 5);
     var t = g.timing;
-    var pulse = '<section class="c-card c-pulse"><div class="c-ring" style="--p:' + g.readiness.percent + '"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"/><circle class="c-ring-on" cx="22" cy="22" r="18" pathLength="100"/></svg><b>' + g.readiness.percent + '%</b></div><div>' + (t.status === 'none' ? '' : '<span class="c-tag ' + (t.status === 'tight' ? 'is-warn' : 'is-ok') + '">' + (t.status === 'tight' ? 'At risk' : 'On track') + '</span>') + '<strong>' + (t.status === 'tight' ? 'Your date may need to move' : t.status === 'ok' ? 'Your date looks reachable' : 'No opening date yet') + '</strong><p>' + esc(t.status === 'none' ? 'Set one and we’ll tell you if it looks realistic.' : g.readiness.done + ' of ' + g.readiness.total + ' things you need to open are in place.') + '</p></div></section>';
-    var done = []; g.areas.forEach(function (a) { a.steps.forEach(function (s) { if (s.fromAssessment) done.push(s); }); });
-    var gift = done.length || g.areas.some(function (a) { return a.lit; }) ? '<section class="c-gift"><span class="c-gift-mark">' + TICK + '</span><p><strong>' + (done.length ? C.word(done.length) + ' ' + C.plural(done.length, 'step') + ' already done.' : 'Some of this is already done.') + '</strong> We ticked off what your answers told us you have, so you never do it twice.</p></section>' : '';
-    var areaHint = area && n.kind !== 'menu' ? '<button type="button" class="c-next-area" data-act="stair" data-v="' + esc(area.id) + '"><i class="c-miniring" style="--p:' + (area.total ? Math.round(area.doneCount / area.total * 100) : 0) + '"></i><span>' + esc(area.name) + ' · ' + area.doneCount + ' of ' + area.total + ' done' + (C.minutesLeft(area) ? ' · about ' + C.duration(C.minutesLeft(area)) + ' of steps left' : '') + '</span>' + CHEV + '</button>' : '';
-    return '<div class="c-today">' + scene + '<div class="c-col">' + next.replace('<!--hint-->', areaHint) + weekCard + pulse + gift + '</div></div>';
+    var path = '<section class="c-card c-path"><header class="c-card-head"><h2>Milestones ahead</h2>' + (t.status === 'none' ? '' : '<span class="c-tag ' + (t.status === 'tight' ? 'is-warn' : 'is-ok') + '">' + (t.status === 'tight' ? 'Date at risk' : 'On track') + '</span>') + '</header>' +
+      (miles.length ? '<ol class="c-miles">' + miles.map(function (m, i) {
+        var sub = m.kind === 'opening' ? weeksText(g) : m.locked ? 'Opens after the stretch before it' : m.done + ' of ' + m.total + ' done';
+        return '<li><button type="button" class="c-mile is-' + m.kind + (i === 0 ? ' is-first' : '') + (m.locked ? ' is-locked' : '') + '" data-act="stair" data-v="' + esc(m.id) + '"><span class="c-mile-node" aria-hidden="true"></span><span class="c-row-main"><strong>' + esc(m.name) + '</strong><small>' + esc(sub) + '</small></span><time datetime="' + esc(m.date) + '">' + esc(fmt(m.date, 'short')) + '</time>' + CHEV + '</button></li>';
+      }).join('') + '</ol>' : '') + (t.status === 'tight' ? '<p class="c-path-note">' + esc(t.text) + '</p>' : '') + '</section>';
+    var groups = C.shelfByArea(g);
+    var label = { chosen: 'Chosen', have: 'In place', open: 'To decide', later: 'Later' };
+    var choices = '<section class="c-card c-choices"><header class="c-card-head"><h2>Your decisions</h2><span>' + C.shelf(g).filter(function (s) { return s.state === 'chosen' || s.state === 'have'; }).length + ' of ' + C.shelf(g).length + ' settled</span></header>' + groups.map(function (gr) {
+      return '<p class="c-choices-area">' + esc(gr.area) + '</p>' + gr.items.map(function (s) {
+        var settled = s.state === 'chosen' || s.state === 'have';
+        return '<button type="button" class="c-pick-row is-' + s.state + '" data-act="decide" data-v="' + esc(s.id) + '"><span class="c-row-main"><strong>' + esc(s.label || s.question + '?') + '</strong>' + (s.label ? '<small>' + esc(s.question) + '</small>' : '') + '</span><span class="c-tag ' + (settled ? 'is-ok' : s.state === 'open' ? 'is-warn' : '') + '">' + label[s.state] + '</span>' + CHEV + '</button>';
+      }).join('');
+    }).join('') + '</section>';
+    return '<div class="c-today">' + sceneBlock(g, r) + '<div class="c-col">' + next + path + choices + '</div></div>';
   }
   function card(eyebrow, title, text, cta, action, value) {
-    return '<section class="c-card c-next"><p class="c-eyebrow">' + esc(eyebrow) + '</p><h2>' + esc(title) + '</h2><p>' + esc(text) + '</p>' + (cta ? '<button type="button" class="c-btn" data-act="' + action + '" data-v="' + esc(value || '') + '">' + esc(cta) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' : '') + '<!--hint--></section>';
+    return '<section class="c-card c-next"><p class="c-eyebrow">' + esc(eyebrow) + '</p><h2>' + esc(title) + '</h2><p>' + esc(text) + '</p>' + (cta ? '<button type="button" class="c-btn" data-act="' + action + '" data-v="' + esc(value || '') + '">' + esc(cta) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' : '') + '</section>';
   }
 
   /* ---------- an area: one stretch of the road, as a sheet ---------- */
@@ -488,37 +615,208 @@
     }
   }
 
-  /* ---------- Money ---------- */
-  var BILLS = [['rent', 'Rent'], ['software', 'Software'], ['insurance', 'Insurance'], ['other', 'Everything else']];
-  function moneyView() {
-    var sim = G.simulate(state.sim), i = sim.inputs, g = guide();
-    var picks = [];
-    C.shelf(g).forEach(function (s) { if (s.state === 'chosen' && s.option && s.option.price) picks.push(s); });
-    var field = function (key, label) { return '<label class="c-bill"><span><i class="c-swatch is-' + key + '"></i>' + label + '</span><span class="c-amount"><b>$</b><input type="text" inputmode="decimal" name="' + key + '" value="' + (i[key] === null ? '' : i[key]) + '" placeholder="—" aria-label="' + label + ' each month, in dollars" autocomplete="off"></span></label>'; };
-    var slider = function (key, label, max, step) { return '<div class="c-slide"><div class="c-slide-top"><label for="c-' + key + '">' + label + '</label><span class="c-amount is-big"><b>$</b><input type="text" inputmode="decimal" name="' + key + '" value="' + (i[key] === null ? '' : i[key]) + '" placeholder="—" aria-label="' + label + ', in dollars" autocomplete="off"></span></div><input id="c-' + key + '" type="range" min="0" max="' + max + '" step="' + step + '" value="' + (i[key] === null ? 0 : Math.min(max, i[key])) + '" data-for="' + key + '" style="--f:' + (i[key] === null ? 0 : Math.min(100, i[key] / max * 100)) + '%"></div>'; };
-    return '<div class="c-money"><header class="c-head"><p class="c-eyebrow">Money</p><h1>What it takes to stay open.</h1><p class="c-lead">Put in your own numbers. Move one and watch what it does.</p></header>' +
-      '<div class="c-live" aria-hidden="true"><span data-out="live"></span></div><div class="c-money-grid"><section class="c-card c-total"><p class="c-eyebrow" data-out="label">Each month</p><p class="c-figure"><span data-out="monthly" data-n="0">$—</span></p><div class="c-stack" data-out="stack" aria-hidden="true"></div><p class="c-muted" data-out="note"></p></section>' +
-      '<section class="c-card c-even" data-out="even"></section>' +
-      '<section class="c-card"><header class="c-card-head"><h2>Your monthly bills</h2></header>' + BILLS.map(function (b) { return field(b[0], b[1]); }).join('') +
-      (picks.length ? '<div class="c-hints"><p class="c-eyebrow">From your choices</p>' + picks.map(function (p) { return '<p><strong>' + esc(p.label) + '</strong> ' + esc(p.option.price) + ' <small>Advertised, checked ' + esc(fmt(p.option.priceCheckedOn, 'long')) + '.</small></p>'; }).join('') + '</div>' : '') + '</section>' +
-      '<section class="c-card"><header class="c-card-head"><h2>One treatment</h2></header>' + slider('price', 'What you charge', 600, 5) + slider('variable', 'Supplies it uses', 200, 1) + '</section></div>' +
-      '<p class="c-fine">Your numbers only. Nothing here is an estimate from us, and a blank is not counted as zero.</p></div>';
+  /* ---------- Build: her opening list, curated from her services ---------- */
+  var VENDOR_LOGO = { 'Aesthetic Record': 'ar', GlossGenius: 'gg', Square: 'square', 'Google Workspace': 'google', 'Microsoft 365': 'microsoft' };
+  var VENDOR_IMG = { Mangomint: '/images/brands/mangomint.png', Vagaro: '/images/brands/vagaro.png' };
+  function vendorMark(r, need) {
+    var k = VENDOR_LOGO[r.vendor];
+    if (k) return '<span class="b-logo">' + LOGOS[k] + '</span>';
+    if (VENDOR_IMG[r.vendor]) return '<span class="b-logo"><img src="' + VENDOR_IMG[r.vendor] + '" alt="" width="40" height="40" decoding="async"></span>';
+    return '<span class="b-logo is-art">' + art(need ? need.art : 'room') + '</span>';
   }
-  function paintMoney(first) {
-    var root = stage.querySelector('.c-money'); if (!root) return;
-    var sim = G.simulate(state.sim), i = sim.inputs, out = function (k) { return root.querySelector('[data-out="' + k + '"]'); };
-    var blank = BILLS.filter(function (b) { return i[b[0]] === null; }).length;
-    out('label').textContent = sim.complete ? 'Each month' : 'Each month, so far';
-    if (blank === BILLS.length) { out('monthly').textContent = '$—'; out('monthly').dataset.n = 0; } else countTo(out('monthly'), Math.round(sim.monthly), money);
-    out('stack').innerHTML = C.shares(i).map(function (s) { return '<i class="is-' + s.key + '" style="flex-grow:' + (s.share * 100).toFixed(1) + '"></i>'; }).join('');
-    out('stack').classList.toggle('is-empty', sim.monthly <= 0);
-    out('note').textContent = sim.monthly <= 0 ? 'Start with your rent. Blank is fine for anything you don’t know yet.' : (blank ? blank + ' ' + C.plural(blank, 'bill') + ' still blank. ' : '') + money(Math.round(sim.annual)) + ' a year.';
-    var even = out('even'), p = C.pace(sim.treatments), key = sim.losing ? 'losing' : p ? 'pace' : 'empty';
-    if (even.dataset.key !== key || key !== 'pace') {
+  function priceLine(p, short) {
+    var pr = p.price;
+    if (pr.kind === 'quote') return '<span class="b-price is-quote">Price by quote</span>';
+    if (pr.kind === 'monthly') return '<span class="b-price">' + money2(pr.monthly) + '<small>/mo</small></span>';
+    if (pr.kind === 'lease') return '<span class="b-price">' + money2(pr.monthly) + '<small>/mo lease</small></span>';
+    if (pr.kind === 'setup') return '<span class="b-price">' + money2(pr.monthly) + '<small>/mo</small>' + (short ? '' : '<small> + ' + money(pr.upfront) + ' setup</small>') + '</span>';
+    return '<span class="b-price">' + (pr.promo !== null && pr.promo !== undefined && !short ? '<s>' + money(pr.upfront) + '</s> ' : '') + money(pr.promo !== null && pr.promo !== undefined && !short ? pr.promo : pr.upfront) + '</span>';
+  }
+  function money2(n) { return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+  function needSub(q) {
+    var mine = q.mine[0];
+    if (q.state === 'owned') return 'Already yours';
+    if (q.state === 'bought') return 'Bought · ' + mine.record.vendor + ' ' + mine.record.product;
+    if (q.state === 'planned') return 'Planned · ' + q.mine.map(function (p) { return p.record.vendor + ' ' + p.record.product; }).join(', ');
+    if (q.state === 'waits') return 'Waits until you add ' + q.waitsFor.map(function (s) { return { skin: 'facials', micro: 'microneedling' }[s] || s; }).join(' or ');
+    var priced = q.products.filter(function (p) { return p.price.kind !== 'quote'; });
+    if (!q.products.length) return 'We haven’t checked prices for this yet';
+    if (!priced.length) return q.products.length + ' ' + C.plural(q.products.length, 'option') + ' · price by quote';
+    var from = Math.min.apply(null, priced.map(function (p) { return p.price.kind === 'cash' ? p.price.upfront : p.price.monthly || 0; }));
+    var monthly = priced.every(function (p) { return p.price.kind === 'monthly' || p.price.kind === 'setup'; });
+    return q.products.length + ' checked ' + C.plural(q.products.length, 'option') + (from === 0 ? ' · a free plan is listed' : ' · from ' + money2(from) + (monthly ? '/mo' : ''));
+  }
+  function needRow(q, i) {
+    var done = covered(q);
+    return '<button type="button" class="b-need is-' + q.state + '" data-act="need" data-v="' + esc(q.id) + '" style="--i:' + (i || 0) + '"><span class="b-need-art">' + art(q.art) + (done ? '<span class="b-need-tick">' + TICK + '</span>' : '') + '</span><span class="c-row-main"><strong>' + esc(q.title) + '</strong><small>' + esc(needSub(q)) + '</small></span>' + (q.tier === 'essential' && !done ? '<span class="c-tag is-rose">Essential</span>' : '') + CHEV + '</button>';
+  }
+  function buildView() {
+    var x = shopState(), list = x.list, b = x.b, room = plannable(list), have = room.filter(covered).length;
+    var later = list.needs.filter(function (q) { return q.tier === 'later' && q.state !== 'waits'; });
+    var waits = list.needs.filter(function (q) { return q.state === 'waits'; });
+    var yours = list.needs.filter(function (q) { return q.state === 'owned' || q.state === 'bought'; });
+    var meter = '<div class="b-meter" aria-hidden="true">' + room.map(function (q) { return '<i class="' + (covered(q) ? 'is-on' : '') + '"></i>'; }).join('') + '</div>';
+    var groups = list.groups.map(function (gr) {
+      var rows = gr.needs.filter(function (q) { return q.tier !== 'later' && q.state !== 'waits'; });
+      if (!rows.length) return '';
+      return '<section class="b-group" id="b-' + gr.id + '"><header class="b-group-head"><h2>' + esc(gr.name) + '</h2><span>' + rows.filter(covered).length + ' of ' + rows.length + '</span></header><div class="b-list">' + rows.map(needRow).join('') + '</div></section>';
+    }).join('');
+    var chips = list.groups.map(function (gr) { var rows = gr.needs.filter(function (q) { return q.tier !== 'later' && q.state !== 'waits'; }); return rows.length ? '<button type="button" class="b-chip" data-act="jump" data-v="b-' + gr.id + '">' + art(ART_FOR_GROUP[gr.id]) + esc(gr.name) + '</button>' : ''; }).join('');
+    return '<div class="b-build"><header class="c-head"><p class="c-eyebrow">Build your practice</p><h1>Everything your room needs. Nothing it doesn’t.</h1><p class="c-lead">Made for ' + esc(serviceWords(list)) + '. Prices are each company’s regular price, checked ' + esc(fmt(CAT.checkedOn, 'long')) + '.</p></header>' +
+      '<section class="b-summary"><div><strong data-n="' + have + '">' + have + ' of ' + room.length + '</strong><span>covered for opening</span></div><div><strong>' + money(b.committed) + '</strong><span>' + (b.unpriced.length ? 'planned, plus ' + b.unpriced.length + ' by quote' : 'planned or spent') + '</span></div>' + meter + '</section>' +
+      '<nav class="b-chips" aria-label="Categories">' + chips + '</nav>' + groups +
+      (later.length ? '<section class="b-group"><header class="b-group-head"><h2>When you’re ready to grow</h2><span>Not needed to open</span></header><details class="b-later"><summary>' + later.length + ' add-ons we checked for later' + CHEV + '</summary><div class="b-list">' + later.map(needRow).join('') + '</div></details></section>' : '') +
+      (waits.length ? '<section class="b-group"><header class="b-group-head"><h2>Waiting on your menu</h2><span>Off your budget</span></header><div class="b-list">' + waits.map(needRow).join('') + '</div></section>' : '') +
+      (yours.length ? '<section class="b-group"><header class="b-group-head"><h2>In your practice</h2><span>' + yours.length + ' ' + C.plural(yours.length, 'item') + '</span></header><div class="b-list">' + yours.map(needRow).join('') + '</div></section>' : '') + '</div>';
+  }
+  var ART_FOR_GROUP = { room: 'bed', skincare: 'bottles', devices: 'pen', software: 'calendar' };
+
+  /* One need, as a sheet: why it is on her list and the checked options for it. */
+  function needSheet(id) {
+    var layer = openLayer('sheet', 'Item', '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body"></div>');
+    layer._render = function () {
+      var x = shopState(), q = x.list.needs.find(function (n) { return n.id === id; }); if (!q) return;
+      var ownable = !!(S.NEEDS.find(function (n) { return n.id === id; }) || {}).owned;
+      var head = '<header class="b-sheet-head"><span class="b-sheet-art">' + art(q.art) + '</span><div><p class="c-eyebrow">' + esc(q.tierLabel) + (q.state === 'waits' ? ' · waits on your menu' : '') + '</p><h2>' + esc(q.title) + '</h2><p class="c-muted">' + esc(q.why) + '</p></div></header>';
+      var hint = q.choice && q.products.some(function (p) { return p.match; }) ? '<p class="b-hint">' + candle(true, 'is-mini') + '<span>You chose ' + esc(q.choice.toLowerCase()) + ' in your journey, so those come first.</span></p>' : '';
+      var owned = q.state === 'owned';
+      var ownBtn = ownable ? '<button type="button" class="c-btn is-quiet b-own" data-own="' + (owned ? 'no' : 'yes') + '">' + (owned ? 'I don’t have this after all' : 'I already have one') + '</button>' : '';
+      var cards = q.products.map(function (p, i) {
+        var r = p.record;
+        return '<button type="button" class="b-opt' + (p.status ? ' is-' + p.status : '') + (p.match ? ' is-match' : '') + '" data-product="' + esc(p.id) + '" style="--i:' + i + '">' + vendorMark(r, q) + '<span class="c-row-main"><small>' + esc(r.vendor) + '</small><strong>' + esc(r.product) + '</strong><em>' + esc(r.capability || r.fit || '') + '</em></span><span class="b-opt-side">' + priceLine(p, false) + (p.status ? '<span class="c-tag ' + (p.status === 'bought' ? 'is-ok' : 'is-rose') + '">' + (p.status === 'bought' ? 'Bought' : 'Planned') + '</span>' : '') + '</span></button>';
+      }).join('');
+      var empty = !q.products.length ? '<div class="c-note"><p><strong>We haven’t checked prices for this yet.</strong> It still counts as unknown in your budget, never as zero.</p></div>' : '';
+      layer.querySelector('.c-panel').setAttribute('aria-label', q.title);
+      layer.querySelector('.c-sheet-body').innerHTML = head + hint + (owned ? '<div class="b-owned">' + TICK + '<span><strong>Already yours.</strong> It stays off your purchases and your budget.</span></div>' : '') +
+        (q.products.length && !owned ? '<p class="b-opts-label">' + q.products.length + ' checked ' + C.plural(q.products.length, 'option') + ', regular price first</p><div class="b-opts">' + cards + '</div>' : '') + (owned ? '' : empty) + ownBtn;
+    };
+    layer._render();
+    layer.addEventListener('click', function (e) {
+      var p = e.target.closest('[data-product]'); if (p) return productSheet(p.dataset.product);
+      var own = e.target.closest('[data-own]'); if (!own) return;
+      var key = (S.NEEDS.find(function (n) { return n.id === id; }) || {}).owned, list = (state.answers.owned || []).filter(function (k) { return k !== key; });
+      if (own.dataset.own === 'yes') list.push(key);
+      state.answers.owned = list; save(); buzz(10); layer._render();
+    });
+  }
+
+  /* One product, the way a listing page shows a place: what it is, what it costs, what to check. */
+  function productSheet(recordId) {
+    var layer = openLayer('sheet', 'Product', '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body b-product"></div><footer class="b-bar"></footer>', 'is-tall');
+    layer._render = function () {
+      var x = shopState(), hit = S.find(x.list, recordId); if (!hit) return;
+      var q = hit.need, p = hit.product, r = p.record, pr = p.price, supplies = x.list.supplies(r.id), it = state.plan.items[r.id] || null;
+      var facts = [];
+      if (pr.kind === 'cash') { facts.push(['Regular price', money(pr.upfront)]); if (pr.promo !== null && pr.promo !== undefined) facts.push(['On promotion', money(pr.promo)]); }
+      if (pr.kind === 'monthly') facts.push(['Each month', money2(pr.monthly)]);
+      if (pr.kind === 'setup') { facts.push(['Each month', money2(pr.monthly)]); facts.push(['One-time setup', money(pr.upfront)]); }
+      if (pr.kind === 'lease') { facts.push(['Due upfront', money(pr.upfront)]); facts.push(['Each month', money2(pr.monthly)]); }
+      if (pr.kind === 'quote') facts.push(['Price', 'By quote']);
+      facts.push(['Checked', fmt(r.checkedOn, 'short')]);
+      var capList = S.caps(r);
+      var sections = [
+        ['Why it’s on your list', q.why],
+        r.fit ? ['Good fit for', r.fit] : null,
+        r.capability ? ['What it does', r.capability] : null,
+        capList.length ? ['Also handles', capList.join(', ').replace(/^./, function (c) { return c.toUpperCase(); }) + '. From the company’s own page.'] : null,
+        ['How the price is listed', pr.note || r.basis || ''],
+        r.otherCosts || r.verifyFirst ? ['Before you buy', [r.verifyFirst, r.otherCosts ? 'Also budget for: ' + r.otherCosts : ''].filter(Boolean).join('. ')] : null
+      ].filter(Boolean);
+      var supplyHtml = supplies.length ? '<section class="b-sec"><h3>Supplies it uses</h3>' + supplies.map(function (s) { return '<p class="b-supply"><span>' + esc(s.product) + '</span><b>' + (s.upfront !== null ? money2(s.upfront) : 'Quote') + '</b></p>'; }).join('') + '<p class="c-muted">Recurring. These come back every month you treat, so they belong in your monthly costs.</p></section>' : '';
+      layer.querySelector('.c-panel').setAttribute('aria-label', r.vendor + ' ' + r.product);
+      layer.querySelector('.b-product').innerHTML = '<div class="b-hero">' + vendorMark(r, q) + '<span class="b-hero-art">' + art(q.art) + '</span></div>' +
+        '<p class="c-eyebrow">' + esc(r.vendor) + ' · ' + esc(q.title) + '</p><h2 class="b-title">' + esc(r.product) + '</h2>' +
+        '<dl class="b-facts">' + facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' +
+        (pr.promo ? '<p class="b-promo">We budget at the regular price. Promotions end, and a lower price is a bonus, not a plan.</p>' : '') +
+        sections.map(function (s) { return '<section class="b-sec"><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p></section>'; }).join('') + supplyHtml +
+        '<a class="c-link b-source" href="' + esc(r.source) + '" target="_blank" rel="noopener noreferrer">See it on ' + esc(r.vendor) + '’s site' + OUT + '</a>';
+      var foot = layer.querySelector('.b-bar');
+      var priceHtml = '<div class="b-bar-price">' + priceLine(p, false) + '<small>' + (pr.kind === 'quote' ? 'Counted as unknown' : pr.promo ? 'Regular ' + money(pr.upfront) : 'Regular price') + '</small></div>';
+      if (!it) foot.innerHTML = priceHtml + '<button type="button" class="c-btn" data-plan>Add to my plan</button>';
+      else if (it.status === 'planned') foot.innerHTML = priceHtml + '<div class="b-bar-acts"><button type="button" class="c-text" data-remove>Remove</button><button type="button" class="c-btn" data-buy>I bought it</button></div>';
+      else foot.innerHTML = '<div class="b-bar-price"><span class="b-price">' + (typeof it.paid === 'number' ? money2(it.paid) : 'Bought') + '</span><small>' + (typeof it.paid === 'number' ? 'What you paid' : 'At the listed price') + '</small></div><div class="b-bar-acts"><button type="button" class="c-text" data-unbuy>Undo</button><span class="b-bought">' + TICK + 'In your practice</span></div>';
+    };
+    layer._render();
+    layer.addEventListener('click', function (e) {
+      var x = shopState(), hit = S.find(x.list, recordId); if (!hit) return;
+      var before = x.b;
+      if (e.target.closest('[data-plan]')) {
+        var swapped = hit.need.mine.filter(function (p) { return p.status === 'planned' && hit.need.group !== 'software'; });
+        swapped.forEach(function (p) { delete state.plan.items[p.id]; });
+        state.plan.items[recordId] = { status: 'planned' }; save(true); buzz(12);
+        var after = shopState().b;
+        layer._render(); pulse(layer.querySelector('.b-bar'));
+        var delta = after.committed - before.committed, moDelta = after.monthlyPlan - before.monthlyPlan;
+        toast(swapped.length ? 'Swapped in for ' + swapped[0].record.product : hit.product.price.kind === 'quote' ? 'Added. Ask for a quote to complete your budget.' : 'Added. ' + (delta ? (delta > 0 ? '+' : '') + money(delta) + ' to your plan' : '') + (moDelta ? (delta ? ', ' : '') + '+' + money2(moDelta) + ' a month' : ''), 'Undo', function () { delete state.plan.items[recordId]; swapped.forEach(function (p) { state.plan.items[p.id] = { status: 'planned' }; }); save(true); if (layer.isConnected) layer._render(); refresh(); });
+        refreshBelow(); return;
+      }
+      if (e.target.closest('[data-remove]')) { delete state.plan.items[recordId]; save(true); layer._render(); refreshBelow(); toast('Removed from your plan'); return; }
+      if (e.target.closest('[data-unbuy]')) { state.plan.items[recordId] = { status: 'planned' }; save(true); layer._render(); refreshBelow(); return; }
+      if (e.target.closest('[data-buy]')) {
+        var foot = layer.querySelector('.b-bar');
+        foot.innerHTML = '<form class="b-paid"><label class="c-field"><span>What did you pay? Leave blank to use the listed price.</span><span class="c-amount is-big"><b>$</b><input type="text" inputmode="decimal" name="paid" autocomplete="off" placeholder="' + (hit.product.price.upfront ? String(hit.product.price.upfront) : '') + '"></span></label><button type="submit" class="c-btn">Save</button></form>';
+        var input = foot.querySelector('input'); input.focus();
+        foot.querySelector('form').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var v = input.value.replace(/[^0-9.]/g, '');
+          state.plan.items[recordId] = { status: 'bought', paid: v ? Number(v) : null, on: today() }; save(); buzz([14, 40, 20]);
+          layer._render(); glow(layer.querySelector('.b-hero')); refreshBelow();
+          toast('Recorded. It’s in your practice now.');
+        });
+      }
+    });
+  }
+  function refreshBelow() { stack.forEach(function (w) { if (w._render) w._render(); }); refresh(); }
+  function pulse(node) { if (!node || reduce) return; node.classList.remove('is-pulse'); void node.offsetWidth; node.classList.add('is-pulse'); }
+  function glow(node) { if (!node || reduce) return; node.classList.remove('is-glow'); void node.offsetWidth; node.classList.add('is-glow'); }
+
+  /* ---------- Money: what she has, what is spoken for, what is still unknown ---------- */
+  function moneyView() {
+    var x = shopState(), b = x.b, s = state.sim || {};
+    var lines = b.lines.map(function (l) { return '<button type="button" class="m-line" data-act="product" data-v="' + esc(l.product.id) + '">' + vendorMark(l.product.record, l.need) + '<span class="c-row-main"><strong>' + esc(l.product.record.vendor + ' ' + l.product.record.product) + '</strong><small>' + esc(l.need.title) + ' · ' + (l.product.status === 'bought' ? 'bought' : 'planned') + '</small></span><span class="m-amt">' + (l.upfront ? money(l.upfront) : '') + (l.monthly ? '<small>' + money2(l.monthly) + '/mo</small>' : '') + '</span></button>'; })
+      .concat(b.unpriced.map(function (u) { return '<button type="button" class="m-line is-quote" data-act="product" data-v="' + esc(u.product.id) + '">' + vendorMark(u.product.record, u.need) + '<span class="c-row-main"><strong>' + esc(u.product.record.vendor + ' ' + u.product.record.product) + '</strong><small>' + esc(u.need.title) + ' · needs a quote</small></span><span class="m-amt is-unknown">Unknown</span></button>'; }));
+    var notes = [];
+    b.overlaps.forEach(function (o) { notes.push({ tone: 'warn', title: 'You may be paying twice for booking', text: o.keep.record.vendor + ' lists booking and payments on its own page. So does ' + o.drop.map(function (p) { return p.record.vendor; }).join(' and ') + '. If one covers what you need, that is ' + money(o.monthly) + ' a month, ' + money(o.monthly * 12) + ' a year.', act: 'product', v: o.drop[0].id }); });
+    if (b.promo > 0) notes.push({ tone: 'save', title: 'Promotions could save you ' + money(b.promo), text: 'Your plan uses regular prices. If the promotions are still on when you buy, you keep the difference.', act: 'tab', v: 'build' });
+    var bill = function (key, label) { return '<label class="c-bill"><span>' + label + '</span><span class="c-amount"><b>$</b><input type="text" inputmode="decimal" name="bill-' + key + '" value="' + (b.bills[key] === null ? '' : b.bills[key]) + '" placeholder="Not yet" aria-label="' + label + ' each month, in dollars" autocomplete="off"></span></label>'; };
+    var slider = function (key, label, max, step) { var v = s[key]; return '<div class="c-slide"><div class="c-slide-top"><label for="m-' + key + '">' + label + '</label><span class="c-amount is-big"><b>$</b><input type="text" inputmode="decimal" name="sim-' + key + '" value="' + (v === null || v === undefined ? '' : v) + '" placeholder="0" aria-label="' + label + ', in dollars" autocomplete="off"></span></div><input id="m-' + key + '" type="range" min="0" max="' + max + '" step="' + step + '" value="' + (v ? Math.min(max, v) : 0) + '" data-for="sim-' + key + '" style="--f:' + (v ? Math.min(100, v / max * 100) : 0) + '%"></div>'; };
+    return '<div class="m-money"><header class="c-head"><p class="c-eyebrow">Money</p><h1>Your startup money, honestly counted.</h1></header>' +
+      '<section class="m-hero"><label class="m-capital"><span>What you can invest</span><span class="c-amount"><b>$</b><input type="text" inputmode="decimal" name="capital" value="' + (b.capital === null ? '' : b.capital) + '" placeholder="Add amount" autocomplete="off" aria-label="What you can invest, in dollars"></span></label>' +
+      '<p class="m-big"><span data-out="big" data-n="0"></span><small data-out="bigLabel"></small></p><div class="m-bar" data-out="bar" aria-hidden="true"></div><div class="m-legend" data-out="legend"></div><div class="m-gaps" data-out="gaps"></div></section>' +
+      (notes.length ? '<section class="t-block"><h2>Worth a look</h2><div class="t-list">' + notes.map(insightRow).join('') + '</div></section>' : '') +
+      '<section class="c-card m-plan"><header class="c-card-head"><h2>In your plan</h2><button type="button" class="c-text" data-act="tab" data-v="build">Add from your list</button></header>' + (lines.length ? lines.join('') : '<p class="c-muted m-empty">Nothing yet. Add items from your opening list and they appear here with their regular price.</p>') + '</section>' +
+      '<section class="c-card m-month"><header class="c-card-head"><h2>Each month</h2></header><p class="m-big is-small"><span data-out="monthly" data-n="0"></span><small data-out="monthlyLabel"></small></p>' +
+      (b.subscriptions.length ? b.subscriptions.map(function (sub) { return '<p class="m-sub">' + vendorMark(sub.product.record, sub.need) + '<span>' + esc(sub.product.record.vendor) + '<small>From your plan</small></span><b>' + money2(sub.monthly) + '</b></p>'; }).join('') : '') +
+      bill('rent', 'Rent') + bill('insurance', 'Insurance') + bill('other', 'Everything else') + '</section>' +
+      '<section class="c-card m-even"><p class="c-eyebrow">Keeping the lights on</p><div data-out="even"></div>' + slider('price', 'What you charge for one treatment', 600, 5) + slider('variable', 'Supplies one treatment uses', 200, 1) + '</section>' +
+      '<p class="c-fine">Prices are what each company lists, checked on the date shown. Your own numbers stay yours. Anything unknown is shown as unknown, never as zero.</p></div>';
+  }
+  function paintMoney() {
+    var root = stage.querySelector('.m-money'); if (!root) return;
+    var b = shopState().b, s = state.sim || {}, out = function (k) { return root.querySelector('[data-out="' + k + '"]'); };
+    var cap = b.capital, over = cap !== null && b.left < 0;
+    if (cap === null) { countTo(out('big'), Math.round(b.committed), money); out('bigLabel').textContent = 'planned or spent so far'; }
+    else { countTo(out('big'), Math.abs(Math.round(b.left)), money); out('bigLabel').textContent = over ? 'over what you can invest' : 'left after your plan'; }
+    out('big').parentNode.classList.toggle('is-over', over);
+    var base = Math.max(cap || 0, b.committed, 1);
+    var seg = function (cls, v) { return v > 0 ? '<i class="' + cls + '" style="flex-grow:' + (v / base * 100).toFixed(2) + '"></i>' : ''; };
+    out('bar').innerHTML = seg('is-spent', b.spent) + seg('is-planned', b.planned) + (cap !== null ? seg('is-left', Math.max(0, b.left)) : '') + (b.committed === 0 && cap === null ? '<i class="is-left" style="flex-grow:1"></i>' : '');
+    out('legend').innerHTML = '<span><i class="is-spent"></i>Spent <b>' + money(b.spent) + '</b></span><span><i class="is-planned"></i>Planned <b>' + money(b.planned) + '</b></span>' + (cap !== null ? '<span><i class="is-left"></i>' + (over ? 'Over' : 'Left') + ' <b>' + money(Math.abs(b.left)) + '</b></span>' : '');
+    var gaps = [];
+    if (b.unpriced.length) gaps.push(b.unpriced.length + ' ' + C.plural(b.unpriced.length, 'item') + ' waiting on a quote');
+    if (b.unchecked.length) gaps.push(b.unchecked.map(function (q) { return q.title.toLowerCase(); }).join(', ') + ' not priced yet');
+    if (b.unchosen.length) gaps.push(b.unchosen.map(function (q) { return q.title.toLowerCase(); }).join(', ') + ' not chosen yet');
+    if (b.spentAtList) gaps.push(b.spentAtList + ' purchase counted at its listed price');
+    out('gaps').innerHTML = gaps.length ? '<p><strong>Not complete yet.</strong> Still unknown: ' + esc(gaps.join('; ')) + '.</p>' : '<p class="is-complete"><strong>Every item in your plan has a price.</strong></p>';
+    var sim = G.simulate({ rent: b.bills.rent === null ? '' : b.bills.rent, software: b.monthlyPlan || '', insurance: b.bills.insurance === null ? '' : b.bills.insurance, other: b.bills.other === null ? '' : b.bills.other, price: s.price === null || s.price === undefined ? '' : s.price, variable: s.variable === null || s.variable === undefined ? '' : s.variable });
+    countTo(out('monthly'), Math.round(b.monthly), money);
+    out('monthlyLabel').textContent = b.billsBlank ? 'so far · ' + b.billsBlank + ' ' + C.plural(b.billsBlank, 'bill') + ' not added' : 'a month';
+    var even = out('even'), p = C.pace(sim.treatments), key = sim.losing ? 'losing' : p && b.monthly > 0 ? 'pace' : 'empty';
+    if (even.dataset.key !== key) {
       even.dataset.key = key;
-      even.innerHTML = key === 'losing' ? '<p class="c-eyebrow">To cover it</p><h2>Each treatment costs more than it earns.</h2><p class="c-muted">Raise the price or lower what each one uses.</p>'
-        : key === 'pace' ? '<p class="c-eyebrow">To cover it</p><p class="c-figure is-sage"><span data-out="treat" data-n="0">0</span><small>treatments a month</small></p><div class="c-dotgrid" data-out="dots" aria-hidden="true"></div><p class="c-muted" data-out="week"></p>'
-          : '<p class="c-eyebrow">To cover it</p><h2>How many treatments keep the lights on?</h2><p class="c-muted">Add a bill and your price, and we’ll show you.</p>';
+      even.innerHTML = key === 'losing' ? '<h2>Each treatment costs more than it earns.</h2><p class="c-muted">Raise the price or lower what each one uses.</p>'
+        : key === 'pace' ? '<p class="m-big is-sage"><span data-out="treat" data-n="0">0</span><small>treatments a month cover it</small></p><div class="c-dotgrid" data-out="dots" aria-hidden="true"></div><p class="c-muted" data-out="week"></p>'
+          : '<h2>How many treatments keep the lights on?</h2><p class="c-muted">Add a monthly bill above and your price below.</p>';
     }
     if (key === 'pace') {
       countTo(out('treat'), p.month, String);
@@ -526,43 +824,24 @@
       for (; have < want; have++) dots.appendChild(el('<i style="--d:' + Math.min(have, 30) * 12 + 'ms"></i>'));
       while (dots.children.length > want) dots.lastElementChild.remove();
       dots.classList.toggle('is-many', p.month > 120);
-      out('week').textContent = 'About ' + p.week + ' a week. That is before paying yourself, taxes and loan payments.';
+      out('week').textContent = 'About ' + p.week + ' a week' + (b.billsBlank ? ', before the bills you haven’t added' : '') + '. That is before paying yourself, taxes and loan payments.';
     }
-    out('live').textContent = sim.monthly > 0 ? money(Math.round(sim.monthly)) + ' a month' + (p ? ' · ' + p.month + ' ' + C.plural(p.month, 'treatment') + ' to cover it' : '') : '';
-    if (!first) return;
-    var live = root.querySelector('.c-live'), mark = root.querySelector('.c-even');
-    if (window.IntersectionObserver) new IntersectionObserver(function (entries) { var e = entries[0]; live.classList.toggle('is-on', !e.isIntersecting && e.boundingClientRect.top < 0 && !!out('live').textContent); }).observe(mark);
   }
   function onMoneyInput(e) {
-    var t = e.target, root = stage.querySelector('.c-money'); if (!root || !t.name && !t.dataset.for) return;
+    var t = e.target, root = stage.querySelector('.m-money'); if (!root) return;
     if (t.type === 'range') {
       var input = root.querySelector('input[name="' + t.dataset.for + '"]'); input.value = t.value; t.style.setProperty('--f', (t.value / t.max * 100) + '%');
+      t = input;
     } else {
       var clean = t.value.replace(/[^0-9.]/g, ''); if (clean !== t.value) t.value = clean;
       var range = root.querySelector('input[data-for="' + t.name + '"]'); if (range) { range.value = Math.min(range.max, Number(clean) || 0); range.style.setProperty('--f', (range.value / range.max * 100) + '%'); }
     }
-    var raw = {}; root.querySelectorAll('input[name]').forEach(function (x) { raw[x.name] = x.value; });
-    state.sim = G.simulate(raw).inputs; save(true); paintMoney(false);
-  }
-
-  /* ---------- Practice: everything she has decided, in one place ---------- */
-  function practiceView() {
-    var g = guide(), shelf = C.shelf(g), brand = shelf.find(function (s) { return s.state === 'chosen' && s.palette.length; });
-    var p = brand ? brand.palette : ['#FFFDF9', '#E8EEE4', '#C9A05F', '#35332E'];
-    var owned = (state.answers.owned || []).map(function (x) { return M ? M.label('owned', x) : x; });
-    var chosen = shelf.filter(function (s) { return s.state === 'chosen' || s.state === 'have'; }).length;
-    var tile = function (s) {
-      var label = { chosen: 'Chosen', have: 'Already in place', open: 'To decide', later: 'Opens later' }[s.state];
-      var top = s.state === 'chosen' ? mark(s.option || { palette: s.palette, icon: 'boxes' }) : s.state === 'have' ? '<span class="c-mark is-empty">' + TICK + '</span>' : '<span class="c-marks">' + s.options.slice(0, 3).map(function (o) { return mark(o); }).join('') + '</span>';
-      return '<button type="button" class="c-tile is-' + s.state + '" data-act="decide" data-v="' + esc(s.id) + '">' + top + '<strong>' + esc(s.label || s.question + '?') + '</strong><small>' + esc(s.label ? s.question : s.area) + '</small><span class="c-tag ' + (s.state === 'chosen' || s.state === 'have' ? 'is-ok' : s.state === 'open' ? 'is-warn' : '') + '">' + label + '</span></button>';
-    };
-    var settled = shelf.filter(function (s) { return s.state === 'chosen' || s.state === 'have'; }), ahead = shelf.filter(function (s) { return s.state === 'open' || s.state === 'later'; });
-    return '<div class="c-practice"><header class="c-head"><p class="c-eyebrow">Practice</p><h1>Everything in one place.</h1></header>' +
-      '<section class="c-sign" style="background:' + esc(p[0]) + ';color:' + esc(p[3]) + '"><p style="color:' + esc(p[2]) + '">' + (brand ? esc(brand.label) : 'Your look arrives with Branding') + '</p><h2>' + esc(g.practiceName || 'Your Practice') + '</h2><i style="color:' + esc(p[2]) + '">AESTHETICS</i><span>' + p.map(function (c) { return '<u style="background:' + esc(c) + '"></u>'; }).join('') + '</span></section>' +
-      (settled.length ? '<section class="c-shelf"><header class="c-card-head"><h2>Settled</h2><span>' + chosen + ' of ' + shelf.length + ' choices</span></header><div class="c-tiles">' + settled.map(tile).join('') + '</div></section>' : '') +
-      (ahead.length ? '<section class="c-shelf"><header class="c-card-head"><h2>Still to choose</h2><span>We’ll recommend one for each</span></header><div class="c-tiles">' + ahead.map(tile).join('') + '</div></section>' : '') +
-      (owned.length ? '<section class="c-card"><header class="c-card-head"><h2>Already yours</h2><span>From your answers</span></header><div class="c-owned">' + owned.map(function (x) { return '<span>' + TICK + esc(x) + '</span>'; }).join('') + '</div></section>' : '') +
-      '<a class="c-card c-full" href="/assessment"><div><strong>Calendar, paperwork, inventory and your PDF</strong><span>These live in the working app today. This preview keeps its own copy of your progress.</span></div>' + OUT + '</a></div>';
+    var v = t.value === '' ? null : Number(t.value);
+    if (t.name === 'capital') state.plan.capital = v;
+    else if (t.name.indexOf('bill-') === 0) state.plan.bills[t.name.slice(5)] = v;
+    else if (t.name.indexOf('sim-') === 0) { state.sim = state.sim || {}; state.sim[t.name.slice(4)] = v; }
+    else return;
+    save(true); paintMoney();
   }
 
   /* ---------- small sheets ---------- */
@@ -576,27 +855,27 @@
   }
   function aboutSheet() {
     var own = ownPlan();
-    var real = ['Every word, option, price, step and date comes from the real guide content.', 'Recommendations follow your answers, with the reason shown.', 'Choices, steps, dates and your menu change the plan, and are saved in this browser.', 'The cost numbers are your own. Nothing is estimated.'];
-    var mock = ['It keeps its own copy of progress. It does not change your plan in the working app.', '“Ask us to set it up” does not send anything.', 'No sign-in, no saving across devices, no email.', 'Calendar, paperwork, inventory, team and the PDF are not redesigned yet.'];
+    var real = ['Every step, decision, date and recommendation comes from the real guide content.', 'Your opening list is built from your services and what you own, using the services and equipment records.', 'Every product and price is a record from our vendor research, checked on the company’s own page on the date shown.', 'Your plan, purchases, budget and monthly costs recalculate together, and are saved in this browser.'];
+    var mock = ['It keeps its own copy of progress. It does not change your plan in the working app.', 'Pictures are drawings. We have no product photos we are allowed to use yet.', 'Room items without a checked price (lighting, stool, trolley, storage) have no options yet.', '“Ask us to set it up” sends nothing. No sign-in, no saving across devices.', 'Calendar, paperwork, team, receipts and reorders are not redesigned yet.'];
     var layer = openLayer('sheet', 'About this preview', '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body"><header class="c-sheet-head is-plain"><div><p class="c-eyebrow">Design preview</p><h2>What is real here, and what is not.</h2><p class="c-muted">' + (state.source === 'plan' ? 'You are looking at a copy of your own plan.' : 'You are looking at Emma, a made-up nurse practitioner in Massachusetts.') + '</p></div></header>' +
       '<div class="c-about"><section><h3>Works for real</h3><ul>' + real.map(function (x) { return '<li>' + TICK + '<span>' + x + '</span></li>'; }).join('') + '</ul></section><section class="is-mock"><h3>Not real yet</h3><ul>' + mock.map(function (x) { return '<li><i></i><span>' + x + '</span></li>'; }).join('') + '</ul></section></div>' +
       '<div class="c-about-actions"><button type="button" class="c-btn is-quiet" data-reset="sample">Start over with Emma</button>' + (own ? '<button type="button" class="c-btn is-quiet" data-reset="plan">Start over with my plan</button>' : '<a class="c-btn is-quiet" href="/assessment">Take the assessment</a>') + '</div></div>');
     layer.addEventListener('click', function (e) {
       var b = e.target.closest('[data-reset]'); if (!b) return;
-      state = fresh(b.dataset.reset); lastLit = null; arrived = false; save(); tab = 'today'; close();
+      state = withPlan(fresh(b.dataset.reset)); lastLit = null; arrived = false; save(); tab = 'today'; close();
     });
   }
 
   /* ---------- shell ---------- */
   function render() {
-    stage.innerHTML = tab === 'money' ? moneyView() : tab === 'practice' ? practiceView() : todayView();
+    stage.innerHTML = tab === 'money' ? moneyView() : tab === 'build' ? buildView() : tab === 'journey' ? journeyView() : todayView();
     doc.dataset.tab = tab;
-    if (tab === 'money') paintMoney(true);
-    if (tab === 'today' && !arrived) after(1700, function () { arrived = true; var s = stage.querySelector('.c-scene'); if (s) s.classList.add('is-settled'); });
+    if (tab === 'money') paintMoney();
+    if (tab === 'journey' && !arrived) after(1700, function () { arrived = true; var s = stage.querySelector('.c-scene'); if (s) s.classList.add('is-settled'); });
     document.querySelectorAll('.c-nav button').forEach(function (b) { if (b.dataset.v === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     movePill();
   }
-  function refresh() { if (tab === 'money') return; var y = window.scrollY; render(); window.scrollTo(0, y); }
+  function refresh() { var y = window.scrollY; render(); window.scrollTo(0, y); }
   function movePill() {
     var nav = document.querySelector('.c-nav'), on = nav.querySelector('[aria-current]'); if (!on) return;
     nav.style.setProperty('--x', on.offsetLeft + 'px'); nav.style.setProperty('--w', on.offsetWidth + 'px');
@@ -614,6 +893,9 @@
     menu: menuFlow,
     decide: function (v) { decisionFlow(v); },
     steps: function (v) { var p = v.split('|'); stepFlow(p[0], p[1]); },
+    need: function (v) { needSheet(v); },
+    product: function (v) { productSheet(v); },
+    jump: function (v) { var t = document.getElementById(v); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 70, behavior: reduce ? 'auto' : 'smooth' }); },
     stair: function (v) { if (v === 'menu') menuFlow(); else areaSheet(v); },
     'open-area': function (v) { state.guide = G.openArea(state.guide, GK, v, today()); save(); var top = stack[stack.length - 1]; if (top && top._render) top._render(); },
     sky: function () { var now = stage.querySelector('.c-scene').dataset.sky; state.sky = now === 'dusk' ? 'day' : 'dusk'; save(true); var run = function () { arrived = true; render(); }; if (document.startViewTransition && !reduce) document.startViewTransition(run); else run(); }
