@@ -1,0 +1,1190 @@
+{
+  "id": "candle01-local-art-2026-11-30",
+  "status": "original_fallback_files_committed_legacy_vendor_images_held",
+  "local": [
+    {
+      "key": "skincare",
+      "path": "public/images/candle-01/art/skincare.svg",
+      "src": "/images/candle-01/art/skincare.svg",
+      "kind": "original_category_fallback",
+      "rights": "own",
+      "commit": "ccb99d0260ddf93da8fa5b16486ed9d417a03ac0"
+    },
+    {
+      "key": "kit",
+      "path": "public/images/candle-01/art/kit.svg",
+      "src": "/images/candle-01/art/kit.svg",
+      "kind": "original_category_fallback",
+      "rights": "own",
+      "commit": "07a6963f571c560f5c88e8397b32adfa3ea17d57"
+    },
+    {
+      "key": "micro",
+      "path": "public/images/candle-01/art/micro.svg",
+      "src": "/images/candle-01/art/micro.svg",
+      "kind": "original_category_fallback",
+      "rights": "own",
+      "commit": "43cfd12bf3b200efd81217f4196a1cc8752884ed"
+    },
+    {
+      "key": "hydro",
+      "path": "public/images/candle-01/art/hydro.svg",
+      "src": "/images/candle-01/art/hydro.svg",
+      "kind": "original_category_fallback",
+      "rights": "own",
+      "commit": "60be0627819d9f6fcf8a665efeebbeda3f440a20"
+    },
+    {
+      "key": "led",
+      "path": "public/images/candle-01/art/led.svg",
+      "src": "/images/candle-01/art/led.svg",
+      "kind": "original_category_fallback",
+      "rights": "own",
+      "commit": "23d8d97673bf7cf3628cf91497cb558162f54858"
+    },
+    {
+      "key": "supply",
+      "path": "public/images/candle-01/art/supply.svg",
+      "src": "/images/candle-01/art/supply.svg",
+      "kind": "original_category_fallback",
+      "rights": "own",
+      "commit": "168c316656efba7dbdf075324fbd7bba2b9fd55c"
+    },
+    {
+      "key": "education",
+      "path": "public/images/candle-01/art/education.svg",
+      "src": "/images/candle-01/art/education.svg",
+      "kind": "original_category_fallback",
+      "rights": "own",
+      "commit": "ac18c9a9076775e2923a3a12ca4b56a0202cddde"
+    },
+    {
+      "key": "facial",
+      "path": "public/images/candle-01/art/facial.svg",
+      "src": "/images/candle-01/art/facial.svg",
+      "kind": "original_category_fallback",
+      "rights": "own",
+      "commit": "e65479ebd527ffa6682575a923a78c68c54d8faf"
+    },
+    {
+      "key": "device",
+      "path": "public/images/candle-01/art/device.svg",
+      "src": "/images/candle-01/art/device.svg",
+      "kind": "original_category_fallback",
+      "rights": "own",
+      "commit": "b9203e88ae3f100e06ae8131b0031c5ee998cabf"
+    },
+    {
+      "key": "consultation",
+      "path": "public/images/candle-01/art/consultation.svg",
+      "src": "/images/candle-01/art/consultation.svg",
+      "kind": "original_category_fallback",
+      "rights": "own",
+      "commit": "c1721387b13d84759fb80e1f329ad0f7697a5084"
+    },
+    {
+      "key": "body",
+      "path": "public/images/candle-01/art/body.svg",
+      "src": "/images/candle-01/art/body.svg",
+      "kind": "original_category_fallback",
+      "rights": "own",
+      "commit": "e4950ea4da12f9bf5c302967fec7124dc9fc921b"
+    }
+  ],
+  "brandRefs": [
+    {
+      "id": "asset:review:brand:circadia",
+      "subject": "brand:circadia",
+      "name": "Circadia",
+      "type": "brand_mark",
+      "referenceUrl": "https://circadia.com/cdn/shop/files/CIRCADIA_Logo.png?v=1709264376&width=180",
+      "localPath": null,
+      "rights": "reference",
+      "status": "held",
+      "reviewedOn": "2026-11-30",
+      "visualStatus": "reference_exists_binary_not_acquired",
+      "fallback": {
+        "kind": "plain_text_brand_name",
+        "text": "Circadia"
+      },
+      "categoryFallback": {
+        "art": "skincare",
+        "src": "/images/candle-01/art/skincare.svg",
+        "label": "Representative illustration"
+      },
+      "note": "Not approved; confirm official mark, usage terms, image quality and local checksum before publication."
+    },
+    {
+      "id": "asset:review:brand:face-reality",
+      "subject": "brand:face-reality",
+      "name": "Face Reality",
+      "type": "brand_mark",
+      "referenceUrl": "https://facerealityskincare.com/cdn/shop/files/FR_Logo_Rebrand_2024_Color_2.png?v=1788300217",
+      "localPath": null,
+      "rights": "reference",
+      "status": "held",
+      "reviewedOn": "2026-11-30",
+      "visualStatus": "web_image_rendered_binary_not_acquired",
+      "fallback": {
+        "kind": "plain_text_brand_name",
+        "text": "Face Reality"
+      },
+      "categoryFallback": {
+        "art": "skincare",
+        "src": "/images/candle-01/art/skincare.svg",
+        "label": "Representative illustration"
+      },
+      "note": "Not approved; confirm official mark, usage terms, image quality and local checksum before publication."
+    },
+    {
+      "id": "asset:review:brand:skin-script",
+      "subject": "brand:skin-script",
+      "name": "Skin Script",
+      "type": "brand_mark",
+      "referenceUrl": "https://skinscript.com/wp-content/uploads/2025/05/skin_script_logo_2025.webp",
+      "localPath": null,
+      "rights": "reference",
+      "status": "held",
+      "reviewedOn": "2026-11-30",
+      "visualStatus": "web_image_rendered_binary_not_acquired",
+      "fallback": {
+        "kind": "plain_text_brand_name",
+        "text": "Skin Script"
+      },
+      "categoryFallback": {
+        "art": "skincare",
+        "src": "/images/candle-01/art/skincare.svg",
+        "label": "Representative illustration"
+      },
+      "note": "Not approved; confirm official mark, usage terms, image quality and local checksum before publication."
+    },
+    {
+      "id": "asset:review:brand:glymed",
+      "subject": "brand:glymed",
+      "name": "GlyMed Plus",
+      "type": "brand_mark",
+      "referenceUrl": "https://glymedplus.com/logo192.png",
+      "localPath": null,
+      "rights": "reference",
+      "status": "held",
+      "reviewedOn": "2026-11-30",
+      "visualStatus": "reference_exists_binary_not_acquired",
+      "fallback": {
+        "kind": "plain_text_brand_name",
+        "text": "GlyMed Plus"
+      },
+      "categoryFallback": {
+        "art": "skincare",
+        "src": "/images/candle-01/art/skincare.svg",
+        "label": "Representative illustration"
+      },
+      "note": "Not approved; confirm official mark, usage terms, image quality and local checksum before publication."
+    },
+    {
+      "id": "asset:review:brand:image",
+      "subject": "brand:image",
+      "name": "IMAGE Skincare",
+      "type": "brand_mark",
+      "referenceUrl": null,
+      "localPath": null,
+      "rights": "reference",
+      "status": "held",
+      "reviewedOn": "2026-11-30",
+      "visualStatus": "official_mark_reference_missing",
+      "fallback": {
+        "kind": "plain_text_brand_name",
+        "text": "IMAGE Skincare"
+      },
+      "categoryFallback": {
+        "art": "skincare",
+        "src": "/images/candle-01/art/skincare.svg",
+        "label": "Representative illustration"
+      },
+      "note": "Not approved; confirm official mark, usage terms, image quality and local checksum before publication."
+    },
+    {
+      "id": "asset:review:brand:celluma",
+      "subject": "brand:celluma",
+      "name": "Celluma",
+      "type": "brand_mark",
+      "referenceUrl": "https://www.celluma.com/cdn/shop/files/Celluma_Favicon_Circle_Coral-Charcoal_100x100px.png?crop=center&height=167&v=1725912962&width=167",
+      "localPath": null,
+      "rights": "reference",
+      "status": "held",
+      "reviewedOn": "2026-11-30",
+      "visualStatus": "reference_exists_binary_not_acquired",
+      "fallback": {
+        "kind": "plain_text_brand_name",
+        "text": "Celluma"
+      },
+      "categoryFallback": {
+        "art": "led",
+        "src": "/images/candle-01/art/led.svg",
+        "label": "Representative illustration"
+      },
+      "note": "Not approved; confirm official mark, usage terms, image quality and local checksum before publication."
+    },
+    {
+      "id": "asset:review:brand:crown",
+      "subject": "brand:crown",
+      "name": "Crown Aesthetics",
+      "type": "brand_mark",
+      "referenceUrl": "https://info.skinpen.com/hubfs/SkinPen_Jun2016/Images/skinpen_favicon.png",
+      "localPath": null,
+      "rights": "reference",
+      "status": "held",
+      "reviewedOn": "2026-11-30",
+      "visualStatus": "reference_exists_binary_not_acquired",
+      "fallback": {
+        "kind": "plain_text_brand_name",
+        "text": "Crown Aesthetics"
+      },
+      "categoryFallback": {
+        "art": "device",
+        "src": "/images/candle-01/art/device.svg",
+        "label": "Representative illustration"
+      },
+      "note": "Not approved; confirm official mark, usage terms, image quality and local checksum before publication."
+    },
+    {
+      "id": "asset:review:brand:dermaplanepro",
+      "subject": "brand:dermaplanepro",
+      "name": "DermaplanePro",
+      "type": "brand_mark",
+      "referenceUrl": null,
+      "localPath": null,
+      "rights": "reference",
+      "status": "held",
+      "reviewedOn": "2026-11-30",
+      "visualStatus": "official_mark_reference_missing",
+      "fallback": {
+        "kind": "plain_text_brand_name",
+        "text": "DermaplanePro"
+      },
+      "categoryFallback": {
+        "art": "supply",
+        "src": "/images/candle-01/art/supply.svg",
+        "label": "Representative illustration"
+      },
+      "note": "Not approved; confirm official mark, usage terms, image quality and local checksum before publication."
+    },
+    {
+      "id": "asset:review:brand:candela",
+      "subject": "brand:candela",
+      "name": "Candela",
+      "type": "brand_mark",
+      "referenceUrl": "https://marketing.syneron-candela.com/rs/620-HCU-218/images/Candela-logo250x40.png",
+      "localPath": null,
+      "rights": "reference",
+      "status": "held",
+      "reviewedOn": "2026-11-30",
+      "visualStatus": "reference_exists_binary_not_acquired",
+      "fallback": {
+        "kind": "plain_text_brand_name",
+        "text": "Candela"
+      },
+      "categoryFallback": {
+        "art": "device",
+        "src": "/images/candle-01/art/device.svg",
+        "label": "Representative illustration"
+      },
+      "note": "Not approved; confirm official mark, usage terms, image quality and local checksum before publication."
+    },
+    {
+      "id": "asset:review:brand:refine-usa",
+      "subject": "brand:refine-usa",
+      "name": "Refine USA",
+      "type": "brand_mark",
+      "referenceUrl": "https://refineusa.com/wp-content/uploads/2020/07/logo4.png",
+      "localPath": null,
+      "rights": "reference",
+      "status": "held",
+      "reviewedOn": "2026-11-30",
+      "visualStatus": "reference_exists_binary_not_acquired",
+      "fallback": {
+        "kind": "plain_text_brand_name",
+        "text": "Refine USA"
+      },
+      "categoryFallback": {
+        "art": "device",
+        "src": "/images/candle-01/art/device.svg",
+        "label": "Representative illustration"
+      },
+      "note": "Not approved; confirm official mark, usage terms, image quality and local checksum before publication."
+    },
+    {
+      "id": "asset:review:brand:dermalogica",
+      "subject": "brand:dermalogica",
+      "name": "Dermalogica PRO",
+      "type": "brand_mark",
+      "referenceUrl": null,
+      "localPath": null,
+      "rights": "reference",
+      "status": "held",
+      "reviewedOn": "2026-11-30",
+      "visualStatus": "official_mark_reference_missing",
+      "fallback": {
+        "kind": "plain_text_brand_name",
+        "text": "Dermalogica PRO"
+      },
+      "categoryFallback": {
+        "art": "device",
+        "src": "/images/candle-01/art/device.svg",
+        "label": "Representative illustration"
+      },
+      "note": "Not approved; confirm official mark, usage terms, image quality and local checksum before publication."
+    },
+    {
+      "id": "asset:review:brand:glownar",
+      "subject": "brand:glownar",
+      "name": "Glownar",
+      "type": "brand_mark",
+      "referenceUrl": "https://glownar.com/cdn/shop/files/fav_a237b303-f3fb-40d3-bb5f-c75cdaab11e8.png?crop=center&height=32&v=1683031691&width=32",
+      "localPath": null,
+      "rights": "reference",
+      "status": "held",
+      "reviewedOn": "2026-11-30",
+      "visualStatus": "reference_exists_binary_not_acquired",
+      "fallback": {
+        "kind": "plain_text_brand_name",
+        "text": "Glownar"
+      },
+      "categoryFallback": {
+        "art": "device",
+        "src": "/images/candle-01/art/device.svg",
+        "label": "Representative illustration"
+      },
+      "note": "Not approved; confirm official mark, usage terms, image quality and local checksum before publication."
+    },
+    {
+      "id": "asset:review:brand:zemits",
+      "subject": "brand:zemits",
+      "name": "Zemits",
+      "type": "brand_mark",
+      "referenceUrl": "https://zemits.com/cdn/shop/files/favicon-1.png?crop=center&height=32&v=1788106032&width=32",
+      "localPath": null,
+      "rights": "reference",
+      "status": "held",
+      "reviewedOn": "2026-11-30",
+      "visualStatus": "reference_exists_binary_not_acquired",
+      "fallback": {
+        "kind": "plain_text_brand_name",
+        "text": "Zemits"
+      },
+      "categoryFallback": {
+        "art": "device",
+        "src": "/images/candle-01/art/device.svg",
+        "label": "Representative illustration"
+      },
+      "note": "Not approved; confirm official mark, usage terms, image quality and local checksum before publication."
+    },
+    {
+      "id": "asset:review:brand:hydrafacial",
+      "subject": "brand:hydrafacial",
+      "name": "Hydrafacial",
+      "type": "brand_mark",
+      "referenceUrl": "https://www.hydrafacial.com/cdn/shop/files/Group_847.png?crop=center&height=32&v=1756336471&width=32",
+      "localPath": null,
+      "rights": "reference",
+      "status": "held",
+      "reviewedOn": "2026-11-30",
+      "visualStatus": "reference_exists_binary_not_acquired",
+      "fallback": {
+        "kind": "plain_text_brand_name",
+        "text": "Hydrafacial"
+      },
+      "categoryFallback": {
+        "art": "device",
+        "src": "/images/candle-01/art/device.svg",
+        "label": "Representative illustration"
+      },
+      "note": "Not approved; confirm official mark, usage terms, image quality and local checksum before publication."
+    },
+    {
+      "id": "asset:review:brand:glo2facial",
+      "subject": "brand:glo2facial",
+      "name": "Glo2Facial",
+      "type": "brand_mark",
+      "referenceUrl": "https://glo2facial.com/favicon.ico?favicon.28a0f806.ico",
+      "localPath": null,
+      "rights": "reference",
+      "status": "held",
+      "reviewedOn": "2026-11-30",
+      "visualStatus": "reference_exists_binary_not_acquired",
+      "fallback": {
+        "kind": "plain_text_brand_name",
+        "text": "Glo2Facial"
+      },
+      "categoryFallback": {
+        "art": "device",
+        "src": "/images/candle-01/art/device.svg",
+        "label": "Representative illustration"
+      },
+      "note": "Not approved; confirm official mark, usage terms, image quality and local checksum before publication."
+    },
+    {
+      "id": "asset:review:brand:skinact",
+      "subject": "brand:skinact",
+      "name": "SkinAct",
+      "type": "brand_mark",
+      "referenceUrl": "https://www.spaandequipment.com/cdn/shop/files/favicon.png?crop=center&height=180&v=1794249638&width=180",
+      "localPath": null,
+      "rights": "reference",
+      "status": "held",
+      "reviewedOn": "2026-11-30",
+      "visualStatus": "reference_exists_binary_not_acquired",
+      "fallback": {
+        "kind": "plain_text_brand_name",
+        "text": "SkinAct"
+      },
+      "categoryFallback": {
+        "art": "device",
+        "src": "/images/candle-01/art/device.svg",
+        "label": "Representative illustration"
+      },
+      "note": "Not approved; confirm official mark, usage terms, image quality and local checksum before publication."
+    },
+    {
+      "id": "asset:review:brand:lightstim",
+      "subject": "brand:lightstim",
+      "name": "LightStim",
+      "type": "brand_mark",
+      "referenceUrl": "https://lightstim.com/cdn/shop/files/LightStimFavicon-LtPink.png?v=1775162918&width=180",
+      "localPath": null,
+      "rights": "reference",
+      "status": "held",
+      "reviewedOn": "2026-11-30",
+      "visualStatus": "reference_exists_binary_not_acquired",
+      "fallback": {
+        "kind": "plain_text_brand_name",
+        "text": "LightStim"
+      },
+      "categoryFallback": {
+        "art": "led",
+        "src": "/images/candle-01/art/led.svg",
+        "label": "Representative illustration"
+      },
+      "note": "Not approved; confirm official mark, usage terms, image quality and local checksum before publication."
+    }
+  ],
+  "productMappings": [
+    {
+      "subject": "prod:circadia-sample",
+      "name": "Retail and Pro Treatment Sample Kit",
+      "ledgerId": null,
+      "fallback": {
+        "art": "kit",
+        "src": "/images/candle-01/art/kit.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "prod:circadia-dream",
+      "name": "Dream Signature Facial bundle",
+      "ledgerId": null,
+      "fallback": {
+        "art": "kit",
+        "src": "/images/candle-01/art/kit.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "prod:circadia-luxe",
+      "name": "Luxe Lift Signature Facial bundle",
+      "ledgerId": null,
+      "fallback": {
+        "art": "kit",
+        "src": "/images/candle-01/art/kit.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "prod:circadia-c2o2",
+      "name": "C2O2 Signature Facial bundle",
+      "ledgerId": null,
+      "fallback": {
+        "art": "kit",
+        "src": "/images/candle-01/art/kit.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "prod:circadia-glass",
+      "name": "Glass Skin Professional Protocol",
+      "ledgerId": null,
+      "fallback": {
+        "art": "kit",
+        "src": "/images/candle-01/art/kit.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "prod:circadia-plus",
+      "name": "Circadia Plus Business Accelerator",
+      "ledgerId": null,
+      "fallback": {
+        "art": "education",
+        "src": "/images/candle-01/art/education.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "prod:fr-training",
+      "name": "Acne Expert training",
+      "ledgerId": "MMV-040",
+      "fallback": {
+        "art": "education",
+        "src": "/images/candle-01/art/education.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "prod:skin-script-discovery",
+      "name": "Discovery Kit",
+      "ledgerId": null,
+      "fallback": {
+        "art": "kit",
+        "src": "/images/candle-01/art/kit.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "prod:skin-script-fundamentals",
+      "name": "Pro Bundle: The Fundamentals",
+      "ledgerId": null,
+      "fallback": {
+        "art": "kit",
+        "src": "/images/candle-01/art/kit.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "prod:skin-script-power",
+      "name": "Pro Bundle: The Power Pack",
+      "ledgerId": null,
+      "fallback": {
+        "art": "kit",
+        "src": "/images/candle-01/art/kit.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "prod:skin-script-hydrating-serum",
+      "name": "Ageless Skin Hydrating Serum",
+      "ledgerId": null,
+      "fallback": {
+        "art": "skincare",
+        "src": "/images/candle-01/art/skincare.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "prod:skin-script-moisturizer",
+      "name": "Acai Berry Moisturizer",
+      "ledgerId": null,
+      "fallback": {
+        "art": "skincare",
+        "src": "/images/candle-01/art/skincare.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "prod:dermaplanepro-deluxe",
+      "name": "Deluxe ProStart Kit",
+      "ledgerId": null,
+      "fallback": {
+        "art": "kit",
+        "src": "/images/candle-01/art/kit.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "prod:dermaplanepro-10r",
+      "name": "Classic #10R Butter Blade",
+      "ledgerId": null,
+      "fallback": {
+        "art": "supply",
+        "src": "/images/candle-01/art/supply.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "prod:dermaplanepro-10d",
+      "name": "#10D Dermaplaning Blades",
+      "ledgerId": null,
+      "fallback": {
+        "art": "supply",
+        "src": "/images/candle-01/art/supply.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "prod:skinpen-precision",
+      "name": "SkinPen Precision",
+      "ledgerId": "MMV-026",
+      "fallback": {
+        "art": "micro",
+        "src": "/images/candle-01/art/micro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "prod:skinpen-precision-kit",
+      "name": "SkinPen Precision treatment kit",
+      "ledgerId": null,
+      "fallback": {
+        "art": "supply",
+        "src": "/images/candle-01/art/supply.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "prod:skinpen-precision-case24",
+      "name": "SkinPen Precision treatment kits, case of 24",
+      "ledgerId": null,
+      "fallback": {
+        "art": "supply",
+        "src": "/images/candle-01/art/supply.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "prod:skinpen-elite",
+      "name": "SkinPen Precision Elite",
+      "ledgerId": "MMV-078",
+      "fallback": {
+        "art": "micro",
+        "src": "/images/candle-01/art/micro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "prod:skinpen-elite-kit",
+      "name": "Precision Elite single-use treatment kit",
+      "ledgerId": null,
+      "fallback": {
+        "art": "supply",
+        "src": "/images/candle-01/art/supply.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "prod:candela-exceed",
+      "name": "Exceed",
+      "ledgerId": "MMV-079",
+      "fallback": {
+        "art": "micro",
+        "src": "/images/candle-01/art/micro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "prod:candela-exceed-cartridge",
+      "name": "Exceed single-use cartridge",
+      "ledgerId": null,
+      "fallback": {
+        "art": "supply",
+        "src": "/images/candle-01/art/supply.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "prod:rejuvapen-nxt",
+      "name": "Rejuvapen NXT",
+      "ledgerId": "MMV-080",
+      "fallback": {
+        "art": "micro",
+        "src": "/images/candle-01/art/micro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "prod:rejuvapen-iso-tips",
+      "name": "Rejuvapen ISO Tips",
+      "ledgerId": null,
+      "fallback": {
+        "art": "supply",
+        "src": "/images/candle-01/art/supply.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "prod:dermalogica-pro-pen",
+      "name": "PRO Pen",
+      "ledgerId": "MMV-081",
+      "fallback": {
+        "art": "micro",
+        "src": "/images/candle-01/art/micro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "prod:dermalogica-pro-pen-cartridge",
+      "name": "PRO Pen 14-pin cartridge",
+      "ledgerId": null,
+      "fallback": {
+        "art": "supply",
+        "src": "/images/candle-01/art/supply.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "prod:celluma-pro",
+      "name": "Celluma PRO",
+      "ledgerId": "MMV-020",
+      "fallback": {
+        "art": "led",
+        "src": "/images/candle-01/art/led.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    }
+  ],
+  "deviceMappings": [
+    {
+      "subject": "MMV-001",
+      "name": "Glownar TruHydro 2-in-1",
+      "fallback": {
+        "art": "hydro",
+        "src": "/images/candle-01/art/hydro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "MMV-002",
+      "name": "Glownar Oxylune",
+      "fallback": {
+        "art": "hydro",
+        "src": "/images/candle-01/art/hydro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "MMV-003",
+      "name": "Glownar Hydroglow 3-in-1",
+      "fallback": {
+        "art": "hydro",
+        "src": "/images/candle-01/art/hydro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "MMV-004",
+      "name": "Glownar PureHydro 2-in-1",
+      "fallback": {
+        "art": "hydro",
+        "src": "/images/candle-01/art/hydro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "MMV-005",
+      "name": "Glownar Hydro Soline 4-in-1",
+      "fallback": {
+        "art": "hydro",
+        "src": "/images/candle-01/art/hydro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "MMV-006",
+      "name": "Glownar Hydro Soline 5-in-1",
+      "fallback": {
+        "art": "hydro",
+        "src": "/images/candle-01/art/hydro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "MMV-007",
+      "name": "Glownar Crown 7-in-1",
+      "fallback": {
+        "art": "hydro",
+        "src": "/images/candle-01/art/hydro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "MMV-008",
+      "name": "Zemits DermeLuxx Pro",
+      "fallback": {
+        "art": "hydro",
+        "src": "/images/candle-01/art/hydro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "MMV-009",
+      "name": "Zemits Verstand HD Pro",
+      "fallback": {
+        "art": "hydro",
+        "src": "/images/candle-01/art/hydro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "MMV-010",
+      "name": "Zemits DermeLuxx Ultra",
+      "fallback": {
+        "art": "hydro",
+        "src": "/images/candle-01/art/hydro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "MMV-011",
+      "name": "Zemits Verstand HD",
+      "fallback": {
+        "art": "hydro",
+        "src": "/images/candle-01/art/hydro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "MMV-012",
+      "name": "SkinAct / Spa & Equipment Aquasure H2",
+      "fallback": {
+        "art": "hydro",
+        "src": "/images/candle-01/art/hydro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "MMV-013",
+      "name": "Hydrafacial Syndeo / Elite",
+      "fallback": {
+        "art": "hydro",
+        "src": "/images/candle-01/art/hydro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "MMV-014",
+      "name": "Glo2Facial Geneo X Lease2Own",
+      "fallback": {
+        "art": "hydro",
+        "src": "/images/candle-01/art/hydro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "MMV-015",
+      "name": "Glo2Facial Geneo X + RF Pro Lease2Own",
+      "fallback": {
+        "art": "hydro",
+        "src": "/images/candle-01/art/hydro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "MMV-020",
+      "name": "Celluma PRO",
+      "fallback": {
+        "art": "led",
+        "src": "/images/candle-01/art/led.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "MMV-021",
+      "name": "LightStim Elipsa Standard",
+      "fallback": {
+        "art": "led",
+        "src": "/images/candle-01/art/led.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "MMV-022",
+      "name": "LightStim ProPanel wheel base",
+      "fallback": {
+        "art": "led",
+        "src": "/images/candle-01/art/led.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "MMV-026",
+      "name": "Crown Aesthetics SkinPen Precision",
+      "fallback": {
+        "art": "micro",
+        "src": "/images/candle-01/art/micro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "MMV-078",
+      "name": "Crown Aesthetics SkinPen Precision Elite",
+      "fallback": {
+        "art": "micro",
+        "src": "/images/candle-01/art/micro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "MMV-079",
+      "name": "Candela Exceed",
+      "fallback": {
+        "art": "micro",
+        "src": "/images/candle-01/art/micro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "MMV-080",
+      "name": "Refine USA Rejuvapen NXT",
+      "fallback": {
+        "art": "micro",
+        "src": "/images/candle-01/art/micro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    },
+    {
+      "subject": "MMV-081",
+      "name": "Dermalogica PRO Pen",
+      "fallback": {
+        "art": "micro",
+        "src": "/images/candle-01/art/micro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null,
+      "exactImageStatus": "held_or_not_acquired"
+    }
+  ],
+  "serviceMappings": [
+    {
+      "subject": "skin",
+      "fallback": {
+        "art": "facial",
+        "src": "/images/candle-01/art/facial.svg",
+        "label": "Representative illustration"
+      },
+      "image": null
+    },
+    {
+      "subject": "micro",
+      "fallback": {
+        "art": "micro",
+        "src": "/images/candle-01/art/micro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null
+    },
+    {
+      "subject": "peels",
+      "fallback": {
+        "art": "facial",
+        "src": "/images/candle-01/art/facial.svg",
+        "label": "Representative illustration"
+      },
+      "image": null
+    },
+    {
+      "subject": "inject",
+      "fallback": {
+        "art": "consultation",
+        "src": "/images/candle-01/art/consultation.svg",
+        "label": "Representative illustration"
+      },
+      "image": null
+    },
+    {
+      "subject": "devices",
+      "fallback": {
+        "art": "device",
+        "src": "/images/candle-01/art/device.svg",
+        "label": "Representative illustration"
+      },
+      "image": null
+    },
+    {
+      "subject": "body",
+      "fallback": {
+        "art": "body",
+        "src": "/images/candle-01/art/body.svg",
+        "label": "Representative illustration"
+      },
+      "image": null
+    },
+    {
+      "subject": "trt:signature",
+      "fallback": {
+        "art": "facial",
+        "src": "/images/candle-01/art/facial.svg",
+        "label": "Representative illustration"
+      },
+      "image": null
+    },
+    {
+      "subject": "trt:hydrating",
+      "fallback": {
+        "art": "facial",
+        "src": "/images/candle-01/art/facial.svg",
+        "label": "Representative illustration"
+      },
+      "image": null
+    },
+    {
+      "subject": "trt:acne",
+      "fallback": {
+        "art": "facial",
+        "src": "/images/candle-01/art/facial.svg",
+        "label": "Representative illustration"
+      },
+      "image": null
+    },
+    {
+      "subject": "trt:hydro",
+      "fallback": {
+        "art": "hydro",
+        "src": "/images/candle-01/art/hydro.svg",
+        "label": "Representative illustration"
+      },
+      "image": null
+    },
+    {
+      "subject": "trt:dermaplaning",
+      "fallback": {
+        "art": "facial",
+        "src": "/images/candle-01/art/facial.svg",
+        "label": "Representative illustration"
+      },
+      "image": null
+    },
+    {
+      "subject": "trt:led",
+      "fallback": {
+        "art": "led",
+        "src": "/images/candle-01/art/led.svg",
+        "label": "Representative illustration"
+      },
+      "image": null
+    },
+    {
+      "subject": "trt:neurotoxin",
+      "fallback": {
+        "art": "consultation",
+        "src": "/images/candle-01/art/consultation.svg",
+        "label": "Representative illustration"
+      },
+      "image": null
+    },
+    {
+      "subject": "trt:filler",
+      "fallback": {
+        "art": "consultation",
+        "src": "/images/candle-01/art/consultation.svg",
+        "label": "Representative illustration"
+      },
+      "image": null
+    }
+  ],
+  "conceptPhotos": {
+    "separatePack": "medspa-candle-01-local-assets.zip",
+    "note": "Original generated concept WebP files supplied separately; not committed in GitHub. Register only after review of correct subject and file path."
+  },
+  "rules": [
+    "Do not register a generic category illustration as an exact product image or brand mark.",
+    "Use text brand names until reviewed marks are installed.",
+    "Never hot-link production assets.",
+    "The fallback art is ours, but the integration branch still needs founder/visual review and runtime tests.",
+    "Only Claude promotes canonical assets in the library; this manifest is a handoff input."
+  ]
+}
