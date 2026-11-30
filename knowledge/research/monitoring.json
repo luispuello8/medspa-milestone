@@ -310,5 +310,43 @@
       "maxLinks": 350,
       "note": "Compare observed catalog links. Empty, moved or truncated scopes are not a valid baseline. Selector must be checked on first browser run."
     }
+  ],
+  "structured": [
+    {
+      "id": "structured:celluma-pro",
+      "subject": "MMV-020",
+      "url": "https://www.celluma.com/products/celluma-pro",
+      "note": "First live run must establish a valid metadata snapshot; no current snapshot assumed."
+    },
+    {
+      "id": "structured:celluma-power",
+      "subject": "prod:celluma-power-series-2",
+      "url": "https://www.celluma.com/products/replacement-power-supply-series-2-usb-c-global-adapters",
+      "note": "First live run must establish a valid metadata snapshot; no current snapshot assumed."
+    },
+    {
+      "id": "structured:dermaplane-blades",
+      "subject": "prod:dermaplanepro-10r",
+      "url": "https://dermaplanepro.com/products/classic-10r-dermaplaning-butter-blade",
+      "note": "First live run must establish a valid metadata snapshot; no current snapshot assumed."
+    },
+    {
+      "id": "structured:dermaplane-kit",
+      "subject": "prod:dermaplanepro-deluxe",
+      "url": "https://dermaplanepro.com/products/deluxe-prostart-kit",
+      "note": "First live run must establish a valid metadata snapshot; no current snapshot assumed."
+    },
+    {
+      "id": "structured:skin-script-discovery",
+      "subject": "prod:skin-script-discovery",
+      "url": "https://skinscript.com/product/discovery-kit/",
+      "note": "First live run must establish a valid metadata snapshot; no current snapshot assumed."
+    },
+    {
+      "id": "structured:skin-script-fundamentals",
+      "subject": "prod:skin-script-fundamentals",
+      "url": "https://skinscript.com/product/pro-bundle-the-fundamentals/",
+      "note": "First live run must establish a valid metadata snapshot; no current snapshot assumed."
+    }
   ]
 }
