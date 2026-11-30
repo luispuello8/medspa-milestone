@@ -85,11 +85,20 @@
     var local = LOCAL_MARK[rec.vendor];
     return '<span class="a-mark ' + (cls || '') + '" title="' + esc(rec.vendor) + '">' + (local || '<b aria-hidden="true">' + esc(initials(rec.vendor)) + '</b>' + (rec.mark ? '<img src="' + esc(rec.mark) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-asset>' : '')) + '</span>';
   }
-  /* A product photo from the maker's own page. The drawn silhouette is always there first:
-     it is the loading state and the fallback, so there is never an empty box or a stuck spinner. */
+  /* Our own pictures, one per kind of item (a manual bed, a stack of linens), never a maker's photo.
+     To add one: put the file in public/images/items and list it here. The link beside it goes to the real product. */
+  var PICTURES = {};
+  var CAT_PIC = { 'Medical microneedling': 'microneedling-device', 'Hydro facial systems': 'hydro-machine', 'Branded facial systems': 'hydro-machine', 'Facial equipment': 'facial-machine', 'LED therapy': 'led-panel' };
+  var ART_PIC = { bed: 'bed-manual', lamp: 'task-light', stool: 'stool', trolley: 'trolley', cabinet: 'storage', linens: 'linens', bottles: 'skincare', pen: 'microneedling-device', machine: 'facial-machine', panel: 'led-panel' };
+  /* Which picture stands for a record: equipment has one, software does not (it shows the company's mark). */
+  function picKey(rec) { if (!rec) return ''; if (rec.category === 'Treatment furniture') return /electric/i.test(rec.product) ? 'bed-electric' : 'bed-manual'; return CAT_PIC[rec.category] || ''; }
+  function pic(rec) { return PICTURES[picKey(rec)] || ''; }
+  function picOf(rec, artName) { return pic(rec) || (!rec || picKey(rec) ? PICTURES[ART_PIC[artName]] || '' : ''); }
+  /* The drawn silhouette is always there first: it is the loading state and the fallback,
+     so there is never an empty box or a stuck spinner. */
   function photo(rec, artName, cls) {
-    var has = !!(rec && rec.photo);
-    return '<span class="a-photo ' + (has ? 'is-loading ' : 'is-art ') + (cls || '') + '">' + art(artName) + (has ? '<img src="' + esc(rec.photo) + '" alt="' + esc(rec.vendor + ' ' + rec.product + ', photo from the maker’s own site') + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-asset>' : '') + '</span>';
+    var src = picOf(rec, artName), has = !!src;
+    return '<span class="a-photo ' + (has ? 'is-loading ' : 'is-art ') + (cls || '') + '">' + art(artName) + (has ? '<img src="' + esc(src) + '" alt="Illustration of this kind of item" loading="lazy" decoding="async" data-asset>' : '') + '</span>';
   }
   document.addEventListener('load', function (e) { var t = e.target; if (t && t.matches && t.matches('img[data-asset]')) { t.parentNode.classList.remove('is-loading'); t.parentNode.classList.add('is-loaded'); } }, true);
   document.addEventListener('error', function (e) { var t = e.target; if (t && t.matches && t.matches('img[data-asset]')) { var p = t.parentNode; t.remove(); p.classList.remove('is-loading'); } }, true);
@@ -130,6 +139,8 @@
     clearTimeout(savedTimer); savedTimer = setTimeout(function () { savedEl.classList.remove('is-on'); }, 1400);
   }
   function guide() { return G.build({ answers: state.answers, progress: state.guide, knowledge: GK, asOf: today() }); }
+  /* A small picture for a row: our own picture of the item, the company's mark for software, or the drawing. */
+  function thumb(rec, artName, cls) { return picOf(rec, artName) ? photo(rec, artName, cls || 'is-thumb') : rec && !picKey(rec) ? vmark(rec, cls === 'is-fill' ? 'is-fill' : '') : cls === 'is-fill' ? art(artName) : '<span class="a-photo is-art is-thumb">' + art(artName) + '</span>'; }
   function areaOf(g, id) { return g.areas.find(function (a) { return a.id === id; }); }
   function decisionOf(g, id) { var found = null; g.areas.some(function (a) { found = a.decisions.find(function (d) { return d.id === id; }); return !!found; }); return found; }
   function needOf(g, id) { return g.shop.needs.find(function (n) { return n.id === id; }) || null; }
@@ -237,7 +248,7 @@
   function nextPrep(g, n) {
     if (n.kind === 'menu') return { art: 'menu', kicker: 'Your next move', title: 'Choose your launch menu', text: 'One service at a time. Three quick checks each, and we show what every choice changes in your room, your costs and your steps.', meta: nextCta(n), act: 'menu', v: '' };
     if (n.kind === 'decision') {
-      var d = decisionOf(g, n.id), withPhoto = d && d.options.find(function (o) { return o.product && o.product.photo; });
+      var d = decisionOf(g, n.id), withPhoto = d && d.options.find(function (o) { return o.product && pic(o.product.record); });
       return { art: 'compass', photo: withPhoto ? photo(withPhoto.product.record, 'bed', 'is-thumb') : '', kicker: 'Your next decision', title: n.title, text: d && d.options.length ? 'We narrowed it to ' + C.word(d.options.length).toLowerCase() + ' good options' + (d.options.some(function (o) { return o.pick; }) ? ' and picked one for you, with the reason.' : ', with real prices where we have checked them.') : 'We’ll recommend one and show you why.', meta: nextCta(n), act: 'decide', v: n.id };
     }
     var s = areaOf(g, n.areaId).steps.find(function (x) { return x.id === n.id; }), a = s && s.assist;
@@ -445,7 +456,7 @@
   }
   function chosenTitle(o, label, need) {
     if (o && o.owns) return 'Your own ' + (need ? lower(need.title) : 'equipment') + ' stays.';
-    if (o && (/^(A|An) /.test(o.label) || o.product || o.logo)) return cap(bare(o.label)) + ' selected.';
+    if (o && (/^(A|An) /.test(o.label) || o.product || o.logo || o.palette.length)) return cap(bare(o.label)) + ' selected.';
     return (o ? o.label : label) + (o ? '.' : ' selected.');
   }
   function priceBlock(p) {
@@ -492,7 +503,7 @@
         var badge = chosen ? '<span class="c-pick is-chosen">Your choice</span>' : uses && uses.id === o.id ? '<span class="c-pick is-chosen">You use this</span>' : o.pick && !settled ? '<span class="c-pick">Our pick for you</span>' : '';
         var top = o.palette.length
           ? '<div class="c-brandcard" style="background:' + esc(o.palette[0]) + ';color:' + esc(o.palette[3]) + '"><b data-name>' + esc(name) + '</b><i style="color:' + esc(o.palette[2]) + '">AESTHETICS</i><span>' + o.palette.map(function (c) { return '<u style="background:' + esc(c) + '"></u>'; }).join('') + '</span></div>'
-          : '<div class="d-media' + (rec && rec.photo ? ' has-photo' : '') + '">' + (rec && rec.photo ? photo(rec, ICON_ART[o.icon] || 'bed') : rec ? vmark(rec, 'is-xl') : LOGOS[o.logo] ? mark(o, 'is-big') : '<span class="d-media-art">' + art(ICON_ART[o.icon] || 'room') + '</span>') + (rec && rec.photo ? vmark(rec, 'is-corner') : '') + '<span class="d-check" aria-hidden="true">' + TICK + '</span></div>';
+          : '<div class="d-media' + (rec && pic(rec) ? ' has-photo' : '') + '">' + (rec && pic(rec) ? photo(rec, ICON_ART[o.icon] || 'bed') + '<span class="d-illus">Illustration</span>' : rec && !picKey(rec) ? vmark(rec, 'is-xl') : LOGOS[o.logo] ? mark(o, 'is-big') : '<span class="d-media-art">' + art(ICON_ART[o.icon] || 'room') + '</span>') + (rec && picKey(rec) ? vmark(rec, 'is-corner') : '') + '<span class="d-check" aria-hidden="true">' + TICK + '</span></div>';
         return '<article class="c-opt d-opt' + (o.pick ? ' is-pick' : '') + '" data-i="' + i + '" data-id="' + esc(o.id) + '" tabindex="0" role="radio" aria-checked="false" aria-label="' + esc(o.label) + '">' + top + badge +
           '<h2>' + esc(o.label) + '</h2><p class="c-opt-best">' + esc(o.bestIf) + '</p>' +
           (p ? priceBlock(p) : o.price ? '<div class="c-price"><strong>' + esc(o.price) + '</strong><small>Advertised price, checked ' + esc(fmt(o.priceCheckedOn, 'long')) + '. Confirm before you pay.</small></div>' : '') +
@@ -557,12 +568,13 @@
       // Every line below is read from her plan before and after the choice. Nothing is a stock phrase.
       var items = [];
       if (nn && nn.state === 'owned') items.push(['Your ' + lower(nn.title) + ' is marked as already yours', 'Nothing to buy. It stays off your purchases and your budget.']);
-      else if (nn && nn.state !== 'waits') items.push(['Your purchasing plan now includes ' + (rec ? 'the ' + rec.vendor.split(' / ')[0] + ' ' + rec.product : lower(dd.chosen.label)), nb && nb.product && rec && nb.product.id !== rec.id ? 'It replaces the ' + nb.product.record.product + ' you had before.' : 'It sits in Build with everything else your room needs.']);
+      else if (nn && nn.state !== 'waits') items.push(['Your purchasing plan now includes ' + (rec ? (nn.group === 'software' || nn.group === 'skincare' ? (rec.product === 'Professional account' ? 'a ' + rec.vendor + ' professional account' : rec.vendor + ' ' + rec.product) : 'the ' + rec.vendor.split(' / ')[0] + ' ' + rec.product) : lower(dd.chosen.label)), nb && nb.product && rec && nb.product.id !== rec.id ? 'It replaces the ' + nb.product.record.product + ' you had before.' : 'It sits in Build with everything else your room needs.']);
       var dUp = Math.round((mn.known - mb.known) * 100) / 100, dMo = Math.round((mn.monthlyPlan - mb.monthlyPlan) * 100) / 100;
       if (dUp || dMo) items.push(['Your budget ' + [dUp ? (dUp > 0 ? 'went up by ' : 'came down by ') + money2(Math.abs(dUp)) : '', dMo ? (dMo > 0 ? 'gained ' : 'lost ') + money2(Math.abs(dMo)) + ' a month' : ''].filter(Boolean).join(' and '), (nn && nn.cost.kind === 'listed' ? 'Counted at the regular listed price' + (nn.cost.promo !== null && nn.cost.promo !== undefined ? ', though it is on promotion at ' + money(nn.cost.promo) + ' today' : '') + '. ' : '') + (mn.capital !== null ? (mn.left < 0 ? money(-mn.left) + ' over what you can invest.' : money(mn.left) + ' left of what you can invest.') : '')]);
       if (nn && nn.cost.kind === 'listed' && nn.group !== 'software') items.push(['The delivered price still needs confirming', 'Freight, taxes and assembly are not in the listed price. We wrote the questions to send the supplier.']);
       else if (nn && nn.cost.kind === 'unknown') items.push(['The price is not known yet', 'We wrote the quote request for you. Your budget shows it as unknown until the answer comes back, never as zero.']);
       else if (nn && nn.cost.kind === 'listed') items.push(['The exact plan still needs confirming', 'Prices differ by plan and by how you pay. We wrote the questions to ask before you sign up.']);
+      if (o && o.palette.length) items.push(['Your brand kit now has your colours' + (now.practiceName ? ' and your name, ' + now.practiceName : ''), 'They are in Practice, with each colour code to copy' + (now.practiceName ? ' and a simple logo you can download today.' : '. Add your practice name there to get a simple logo.')]);
       if (x.added.length) items.push([C.word(x.added.length) + ' ' + C.plural(x.added.length, 'step') + ' added to ' + area.name, x.added.slice(0, 4).map(function (s) { return s.title; }).join(' · ') + (x.added.length > 4 ? ' and ' + (x.added.length - 4) + ' more' : '') + '. About ' + C.duration(x.minutes) + ' in all.']);
       if (x.removed.length) items.push([C.word(x.removed.length) + ' ' + C.plural(x.removed.length, 'step') + ' no longer needed', x.removed.slice(0, 4).map(function (s) { return s.title; }).join(' · ') + '.']);
       if (x.alreadyDone.length) items.push([C.word(x.alreadyDone.length) + ' already done from your answers', x.alreadyDone.map(function (s) { return s.title; }).join(' · ') + '.']);
@@ -572,7 +584,7 @@
       var nextDecision = area.decisions.find(function (q) { return q.status === 'open'; });
       var lit = x.lit.find(function (q) { return q.id === area.id; });
       var primary = lit ? ['Light my ' + area.name.toLowerCase() + ' candle', 'lit', ''] : x.first ? [stepCta(x.first), 'first', x.first.title] : nextDecision ? [decideCta(nextDecision), 'decision', nextDecision.title] : C.openSteps(area).length ? [stepCta(C.openSteps(area)[0]), 'steps', C.openSteps(area)[0].title] : ['Back to my road', 'home', ''];
-      var media = rec && rec.photo ? photo(rec, 'bed', 'is-confirm') : rec ? vmark(rec, 'is-xl') : o && LOGOS[o.logo] ? mark(o, 'is-big') : o && o.palette.length ? mark(o, 'is-big') : '<span class="d-media-art is-small">' + art(o ? ICON_ART[o.icon] || 'room' : 'room') + '</span>';
+      var media = rec && pic(rec) ? photo(rec, 'bed', 'is-confirm') : rec && !picKey(rec) ? vmark(rec, 'is-xl') : o && LOGOS[o.logo] ? mark(o, 'is-big') : o && o.palette.length ? mark(o, 'is-big') : '<span class="d-media-art is-small">' + art(o ? ICON_ART[o.icon] || 'room' : 'room') + '</span>';
       var page = swap(body, '<div class="c-pad c-chosen d-done"><div class="d-done-media">' + media + '<span class="c-seal">' + TICK + '</span></div><p class="c-eyebrow">' + esc(area.name) + ' · decision saved</p><h1>' + esc(chosenTitle(o, dd.chosen.label, nn)) + '</h1><p class="c-lead">Here is what changed in your plan.</p>' +
         '<ul class="c-ripple">' + items.map(function (it, i) { return '<li style="--i:' + i + '"><span class="c-ripple-dot"></span><div><p><b>' + esc(it[0]) + '</b></p>' + (it[1] ? '<small>' + esc(it[1]) + '</small>' : '') + '</div></li>'; }).join('') + '</ul>' +
         (x.readiness.after !== x.readiness.before ? '<div class="d-progress"><div class="d-progress-bar"><i style="width:' + x.readiness.before + '%" data-to="' + x.readiness.after + '"></i></div><p>Your plan is ' + x.readiness.after + '% prepared, ' + (x.readiness.after > x.readiness.before ? 'up' : 'down') + ' from ' + x.readiness.before + '%.</p></div>' : '') +
@@ -603,12 +615,26 @@
   function productStrip(n) {
     var rec = n.product ? n.product.record : null, c = n.cost;
     var line = c.kind === 'paid' ? 'Paid ' + money2(c.value) : c.kind === 'quote' ? 'Quoted ' + money2(c.value) + ' delivered' : c.kind === 'listed' || c.kind === 'listed-paid' ? 'Listed at ' + money2(c.value) + (c.monthly ? ' plus ' + money2(c.monthly) + ' a month' : '') : c.monthly ? money2(c.monthly) + ' a month' : n.state === 'owned' ? 'Already yours' : 'Price not known yet';
-    return '<button type="button" class="s-product" data-act="need" data-v="' + esc(n.id) + '">' + (rec && rec.photo ? photo(rec, n.art, 'is-thumb') : rec ? vmark(rec) : '<span class="a-photo is-art is-thumb">' + art(n.art) + '</span>') + '<span class="c-row-main"><small>' + esc(n.title) + ' · ' + esc(STATUS[n.state] || '') + '</small><strong>' + esc(n.name || 'Not chosen yet') + '</strong><em>' + esc(line) + (n.buy && n.buy.eta && n.state !== 'received' ? ' · arrives ' + esc(fmt(n.buy.eta, 'short')) : '') + '</em></span>' + CHEV + '</button>';
+    return '<button type="button" class="s-product" data-act="need" data-v="' + esc(n.id) + '">' + thumb(rec, n.art) + '<span class="c-row-main"><small>' + esc(n.title) + ' · ' + esc(STATUS[n.state] || '') + '</small><strong>' + esc(n.name || 'Not chosen yet') + '</strong><em>' + esc(line) + (n.buy && n.buy.eta && n.state !== 'received' ? ' · arrives ' + esc(fmt(n.buy.eta, 'short')) : '') + '</em></span>' + CHEV + '</button>';
   }
   function field(label, name, type, value, extra) {
     if (type === 'money') return '<label class="s-field"><span>' + label + '</span><span class="s-money"><b>$</b><input type="text" inputmode="decimal" name="' + name + '" value="' + esc(value === null || value === undefined ? '' : value) + '" autocomplete="off" placeholder="0.00"></span></label>';
     if (type === 'area') return '<label class="s-field"><span>' + label + '</span><textarea name="' + name + '" rows="3" maxlength="300">' + esc(value || '') + '</textarea></label>';
     return '<label class="s-field"><span>' + label + '</span><input type="' + type + '" name="' + name + '" value="' + esc(value || '') + '" autocomplete="off" ' + (extra || '') + '></label>';
+  }
+  /* Spaces she is considering, side by side on her own needs. */
+  function spaceName(x, i) { return x.name || 'Space ' + (i + 1); }
+  function spacesBlock(g) {
+    var sp = g.spaces, priced = sp.items.filter(function (x) { return x.rent !== null; }).sort(function (a, b) { return a.rent - b.rent; }), most = sp.items.slice().sort(function (a, b) { return b.met - a.met; })[0];
+    var sum = sp.items.length > 1 ? '<p class="sp-sum">' + [priced.length ? 'Lowest monthly total: ' + esc(spaceName(priced[0], sp.items.indexOf(priced[0]))) + ', ' + money2(priced[0].rent) : '', most && most.met ? 'Meets most of your needs: ' + esc(spaceName(most, sp.items.indexOf(most))) + ', ' + most.met + ' of ' + sp.checks.length : ''].filter(Boolean).join('. ') + '.</p>' : '';
+    return '<section class="s-box sp-box"><header><h2>Spaces you are considering</h2><span>' + sp.items.length + ' of 4</span></header>' + sum +
+      sp.items.map(function (x, i) {
+        return '<div class="sp-card' + (x.picked ? ' is-picked' : '') + '" data-space="' + x.id + '"><div class="sp-top"><b>' + (i + 1) + '</b><input type="text" data-sp="name" maxlength="60" placeholder="Name or address (stays on this device)" value="' + esc(x.name) + '" aria-label="Name or address of space ' + (i + 1) + '"></div>' +
+          '<label class="s-field"><span>Monthly total, with utilities</span><span class="s-money"><b>$</b><input type="text" inputmode="decimal" data-sp="rent" value="' + (x.rent === null ? '' : x.rent) + '" placeholder="0.00" autocomplete="off"></span></label>' +
+          '<div class="sp-checks">' + sp.checks.map(function (c) { return '<button type="button" class="sp-chip" data-has="' + c.id + '" aria-pressed="' + !!x.has[c.id] + '">' + esc(c.label) + '</button>'; }).join('') + '<button type="button" class="sp-chip is-use" data-use aria-pressed="' + (x.use === 'yes') + '">My services are allowed here, in writing</button></div>' +
+          '<div class="sp-acts"><span>' + x.met + ' of ' + sp.checks.length + ' needs met</span>' + (x.picked ? '<span class="c-tag is-ok">Your choice</span>' : '<button type="button" class="c-text" data-pick>This is the one</button>') + '<button type="button" class="c-text" data-drop>Remove</button></div></div>';
+      }).join('') +
+      (sp.items.length < 4 ? '<button type="button" class="c-btn is-quiet" data-add-space>' + (sp.items.length ? 'Add another space' : 'Add the first space you saw') + '</button>' : '') + '</section>';
   }
   function stepFlow(areaId, startId, into) {
     var g = guide(), a = areaOf(g, areaId); if (!a) return;
@@ -640,15 +666,26 @@
       var view = '';
       if (as.view === 'owned') view = '<section class="s-box"><header><h2>What do you already have?</h2></header><div class="s-own">' + g.shop.needs.filter(function (q) { return q.ownable && q.state !== 'waits'; }).map(function (q) { return '<button type="button" class="s-own-row" data-own="' + esc(q.id) + '" aria-pressed="' + (q.state === 'owned') + '"><span class="b-need-art">' + art(q.art) + '</span><span class="c-row-main"><strong>' + esc(q.title) + '</strong><small>' + (q.state === 'owned' ? 'Yours. Off your budget.' : inHand(q) || inPlan(q) ? esc(STATUS[q.state]) : 'Tap if you have one') + '</small></span><span class="s-switch" aria-hidden="true"></span></button>'; }).join('') + '</div></section>';
       if (as.view === 'missing') { var open = plannable(g.shop).filter(function (q) { return q.group !== 'software' && !inHand(q) && q.state !== 'deferred'; }); view = '<section class="s-box"><header><h2>Still open for your room</h2><span>' + open.length + ' ' + C.plural(open.length, 'item') + '</span></header>' + (open.length ? open.map(function (q) { return '<button type="button" class="s-miss" data-act="need" data-v="' + esc(q.id) + '"><span class="b-need-art">' + art(q.art) + '</span><span class="c-row-main"><strong>' + esc(q.title) + '</strong><small>' + esc(needSub(q)) + '</small></span>' + (q.tier === 'essential' ? '<span class="c-tag is-rose">Essential</span>' : '') + CHEV + '</button>'; }).join('') : '<p class="c-muted">Everything for your room is ordered, received or already yours.</p>') + '</section>'; }
+      if (as.view === 'tiers') {
+        var chosenRec = n && n.product ? n.product.record : null;
+        var plans = chosenRec ? Object.keys(g.shop.index).map(function (k) { return g.shop.index[k]; }).filter(function (r) { return r.vendor === chosenRec.vendor && (r.category === 'Booking / POS' || r.category === 'Clinical practice platform'); }) : [];
+        view = plans.length > 1 ? '<section class="s-box"><header><h2>Which ' + esc(chosenRec.vendor) + ' plan?</h2><span>Regular listed prices</span></header>' + plans.map(function (r) { var on = r.id === chosenRec.id; return '<button type="button" class="s-tier' + (on ? ' is-on' : '') + '" data-tier="' + esc(r.id) + '" aria-pressed="' + on + '"><span class="s-radio" aria-hidden="true"></span><span class="c-row-main"><strong>' + esc(r.product) + '</strong><small>' + (r.category === 'Clinical practice platform' ? 'Booking, payments and clinical records' : 'Booking and payments') + ' · ' + esc(r.basis || '') + '</small></span>' + priceLine({ price: G.price(r) }) + '</button>'; }).join('') + '<p class="s-fine">Plans change. Confirm the price and what is included before you sign up.</p></section>' : '';
+      }
+      if (as.view === 'spaces') view = spacesBlock(g);
+      var region = state.answers.region && state.answers.region !== 'undecided' ? state.answers.region : '';
+      var src = as.sources ? '<section class="s-box s-src"><header><h2>Who can confirm this</h2>' + (g.official ? '<span>Links checked ' + esc(fmt(g.official.checkedOn, 'short')) + '</span>' : '') + '</header>' +
+        (g.official ? g.official.links.map(function (l) { return '<a class="s-src-link" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + OUT + '</a>'; }).join('')
+          : '<p class="c-muted">We have not checked ' + esc(region ? region + '’s' : 'your state’s') + ' own pages yet, so we will not guess.' + (g.board ? ' Start with your licensing board.' : '') + '</p>' + (g.board ? '<a class="s-src-link" href="' + esc(g.board.url) + '" target="_blank" rel="noopener noreferrer">' + esc(g.board.label) + OUT + '</a>' : '')) +
+        '<p class="s-fine">We point you to the source. Only they can confirm what applies to you.</p></section>' : '';
       var rec = '';
       if (stage === 'quote') rec = '<section class="s-box s-record"><header><h2>Record the reply</h2></header>' + (n && !n.product ? field('Supplier and model', 'name', 'text', n.buy ? n.buy.name : '', 'maxlength="80"') : '') + field('Total delivered price', 'quote', 'money', n && n.buy ? n.buy.quote : null) + field('Expected delivery date (if they gave one)', 'eta', 'date', n && n.buy ? n.buy.eta : '', 'min="' + g.asOf + '"') + '</section>';
       if (stage === 'order') rec = '<section class="s-box s-record"><header><h2>Record your order</h2></header>' + (n && n.late ? '<p class="s-warn">Delivery is expected ' + esc(fmt(n.buy.eta, 'long')) + ', after your opening date. Ask for an earlier date before you pay.</p>' : '') + field('What you actually paid', 'paid', 'money', n && n.buy && n.buy.paid !== null ? n.buy.paid : n && n.cost.value !== null ? n.cost.value : null) + field('Expected delivery date', 'eta', 'date', n && n.buy ? n.buy.eta : '', 'min="' + g.asOf + '"') + field('Order number or note (stays on this device)', 'ref', 'text', n && n.buy ? n.buy.ref : '', 'maxlength="40"') + '</section>';
       if (stage === 'receive') rec = '<section class="s-box s-record"><header><h2>Record the delivery</h2></header>' + field('The day it arrived', 'receivedOn', 'date', g.asOf, 'max="' + g.asOf + '"') + '<p class="s-fine">Once saved, it moves into your practice as equipment you own.</p></section>';
       if (!stage && as.records && as.records.indexOf('rent') >= 0) rec = '<section class="s-box s-record"><header><h2>Record what they confirmed</h2></header>' + field('Monthly total for the space', 'rent', 'money', typeof state.sim.rent === 'number' ? state.sim.rent : null) + '<p class="s-fine">This becomes the rent in your monthly costs.</p></section>';
-      if ((stage === 'own' || !stage) && as.records && as.records.indexOf('note') >= 0) rec += '<section class="s-box s-record"><header><h2>Your notes</h2><span>Stay on this device</span></header>' + field('What you found out', 'note', 'area', s.note) + '</section>';
+      if ((stage === 'own' || !stage) && as.records && as.records.indexOf('note') >= 0) rec += '<section class="s-box s-record"><header><h2>Your notes</h2><span>Stay on this device</span></header>' + field(esc(as.noteLabel || 'What you found out'), 'note', 'area', s.note) + '</section>';
       var finish = stage === 'quote' ? 'Save my quote' : stage === 'order' ? 'Record my order' : stage === 'receive' ? 'It arrived. Add it to my practice' : stage === 'own' ? 'It suits my services' : as.view === 'owned' ? 'That is everything I own' : as.view === 'missing' ? 'Everything essential is handled' : 'I’ve done this';
       var page = swap(body, '<div class="c-pad s-step"><p class="c-eyebrow">Step ' + where.pos + ' of ' + where.total + ' · ' + s.minutes + ' min · ' + esc(dueText(s)) + '</p><h1>' + esc(s.title) + '</h1><p class="c-lead">' + esc(s.how) + '</p>' +
-        (n && n.state !== 'open' && n.state !== 'waits' ? productStrip(n) : '') + msg + asks + view + rec +
+        (n && n.state !== 'open' && n.state !== 'waits' ? productStrip(n) : '') + msg + src + asks + view + rec +
         (s.link ? '<a class="c-btn is-quiet s-link" href="' + esc(s.link) + '" target="_blank" rel="noopener noreferrer">' + esc(s.linkLabel) + OUT + '</a>' : '') +
         '<p class="s-then">' + (after2.length ? 'After this: ' + esc(after2[0].title) + (after2.length > 1 ? ', then ' + C.word(after2.length - 1).toLowerCase() + ' more' : '') + '.' : 'This is the last step before your ' + esc(a.name.toLowerCase()) + ' candle.') + '</p></div>' +
         '<footer class="c-foot s-foot"><p class="s-hint" data-hint aria-live="polite"></p><button type="button" class="c-btn" data-finish>' + esc(finish) + '</button><div class="c-foot-links">' + (stage === 'quote' && as.message ? '<button type="button" class="c-text" data-wait>I sent it. Waiting for a reply</button>' : '') + '<button type="button" class="c-text" data-pause>Save and stop for now</button>' + (after2.length ? '<button type="button" class="c-text" data-skip>Do another step first</button>' : '') + '</div></footer>', back);
@@ -661,18 +698,38 @@
         if (stage === 'order' && amt('paid') === null) return 'Add what you paid. Leave this step open until you have really ordered.';
         if (stage === 'receive' && (!G.isDate(val('receivedOn')) || val('receivedOn') > g.asOf)) return 'Pick the day it arrived, today or earlier.';
         if (as.view === 'missing') { var left = guide().shop.needs.filter(function (q) { return q.tier === 'essential' && q.group !== 'software' && ['open', 'researching', 'awaiting', 'quoted'].indexOf(q.state) >= 0; }); if (left.length) return 'Still to order or set aside: ' + left.map(function (q) { return lower(q.title); }).join(', ') + '.'; }
+        if (as.view === 'spaces' && !guide().spaces.items.length) return 'Add at least one space you have seen.';
         return '';
       }
       function check() { var p = problem(); btn.disabled = !!p; hintEl.textContent = p; }
       function mailto() { if (mail && ta) mail.href = 'mailto:?subject=' + encodeURIComponent('A question from ' + (g.practiceName || 'a new aesthetic practice')) + '&body=' + encodeURIComponent(ta.value); }
       check(); mailto();
-      page.addEventListener('input', function (e) { if (e.target === ta) mailto(); else check(); });
+      page.addEventListener('input', function (e) {
+        var t = e.target;
+        if (t === ta) return mailto();
+        // A space's name and monthly total save as she types, without redrawing under her fingers.
+        if (t.dataset && t.dataset.sp) { var card = t.closest('[data-space]'), p2 = {}; p2[t.dataset.sp] = t.dataset.sp === 'rent' ? t.value.replace(/[$,\s]/g, '') : t.value; state.guide = G.setSpace(state.guide, card.dataset.space, p2); save(true); return; }
+        check();
+      });
+      function redraw(sel, html) { var box = page.querySelector(sel); if (box) box.outerHTML = html; check(); }
       page.addEventListener('click', function (e) {
         var t = e.target;
         if (t.closest('[data-copy]')) {
           var done = function () { toast('Message copied. Paste it into an email or a contact form.'); };
           if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, function () { ta.select(); toast('Select all and copy.'); }); else { ta.select(); try { document.execCommand('copy'); done(); } catch (err) { toast('Select all and copy.'); } }
           return;
+        }
+        var tier = t.closest('[data-tier]');
+        if (tier) { state.guide = G.setBuy(state.guide, GK, as.need, { product: tier.dataset.tier }, today()); save(true); buzz(8); var kept = page.scrollTop; show(true); var np = body.querySelector('.c-page:last-child'); if (np) np.scrollTop = kept; return; }
+        if (t.closest('[data-add-space]')) { var usedIds = guide().spaces.items.map(function (x) { return x.id; }), free = ['s1', 's2', 's3', 's4'].find(function (i2) { return usedIds.indexOf(i2) < 0; }); if (free) { state.guide = G.setSpace(state.guide, free, {}); save(true); redraw('.sp-box', spacesBlock(guide())); var fresh2 = page.querySelector('[data-space="' + free + '"] [data-sp=name]'); if (fresh2) fresh2.focus(); } return; }
+        var spCard = t.closest('[data-space]');
+        if (spCard && t.closest('button')) {
+          var sid = spCard.dataset.space, cur = guide().spaces.items.find(function (x) { return x.id === sid; }), hasBtn = t.closest('[data-has]');
+          if (hasBtn) { var hp = { has: {} }; hp.has[hasBtn.dataset.has] = !cur.has[hasBtn.dataset.has]; state.guide = G.setSpace(state.guide, sid, hp); }
+          else if (t.closest('[data-use]')) state.guide = G.setSpace(state.guide, sid, { use: cur.use === 'yes' ? '' : 'yes' });
+          else if (t.closest('[data-drop]')) state.guide = G.setSpace(state.guide, sid, null);
+          else if (t.closest('[data-pick]')) { state.guide = G.setSpace(state.guide, sid, { picked: true }); if (cur.rent !== null) { state.sim.rent = cur.rent; toast('Chosen. ' + money2(cur.rent) + ' is now the rent in your monthly costs.'); session.records.push('Chose a space at ' + money2(cur.rent) + ' a month'); } else toast('Chosen. Add its monthly total when you have it.'); }
+          save(true); buzz(8); redraw('.sp-box', spacesBlock(guide())); return;
         }
         var ownBtn = t.closest('[data-own]');
         if (ownBtn) {
@@ -854,7 +911,7 @@
   }
   function needThumb(q) {
     var rec = q.product ? q.product.record : null;
-    return '<span class="b-need-art">' + (rec && rec.photo ? photo(rec, q.art, 'is-fill') : rec ? vmark(rec, 'is-fill') : art(q.art)) + (inHand(q) ? '<span class="b-need-tick">' + TICK + '</span>' : '') + '</span>';
+    return '<span class="b-need-art">' + thumb(rec, q.art, 'is-fill') + (inHand(q) ? '<span class="b-need-tick">' + TICK + '</span>' : '') + '</span>';
   }
   function needRow(q, i) {
     return '<button type="button" class="b-need is-' + q.state + '" data-act="need" data-v="' + esc(q.id) + '" style="--i:' + (i || 0) + '">' + needThumb(q) + '<span class="c-row-main"><strong>' + esc(q.title) + '</strong><small>' + esc(needSub(q)) + '</small></span>' + (q.tier === 'essential' && q.state === 'open' ? '<span class="c-tag is-rose">Essential</span>' : q.late ? '<span class="c-tag is-warn">Late</span>' : '') + CHEV + '</button>';
@@ -899,10 +956,14 @@
           '<ol class="b-track" aria-label="Where this purchase stands">' + TRACK.map(function (t, i) { return '<li class="' + (i < step ? 'is-done' : i === step ? 'is-on' : '') + '"><i></i><span>' + t[1] + '</span></li>'; }).join('') + '</ol>' +
           (q.late ? '<p class="s-warn">Expected ' + esc(fmt(b.eta, 'long')) + ', after your opening date.</p>' : '') + acts + '</section>';
       }
+      var quoted = q.candidates.filter(function (c) { return c.quote !== null; }).sort(function (a, b) { return a.quote - b.quote; });
+      var cmp = q.candidates.length && !committed ? '<section class="b-compare"><header><h3>Comparing ' + C.word(q.candidates.length).toLowerCase() + '</h3><span>Record what each one tells you</span></header>' +
+        (quoted.length > 1 ? '<p class="sp-sum">Lowest quote so far: ' + esc(quoted[0].record.vendor.split(' / ')[0] + ' ' + quoted[0].record.product) + ', ' + money2(quoted[0].quote) + '.</p>' : '') +
+        q.candidates.map(function (c) { var r = c.record; return '<div class="b-cmp" data-cand="' + esc(c.id) + '"><button type="button" class="b-cmp-top" data-product="' + esc(c.id) + '">' + thumb(r, q.art) + '<span class="c-row-main"><strong>' + esc(r.vendor.split(' / ')[0] + ' ' + r.product) + '</strong><small>' + esc(r.verifyFirst || r.basis || '') + '</small></span>' + priceLine(c) + '</button><div class="b-cmp-bot"><span class="s-money"><b>$</b><input type="text" inputmode="decimal" data-cq value="' + (c.quote === null ? '' : c.quote) + '" placeholder="Their quote" aria-label="What ' + esc(r.vendor) + ' quoted you" autocomplete="off"></span><button type="button" class="c-btn is-quiet" data-cpick>Choose this one</button><button type="button" class="c-text" data-cdrop>Remove</button></div></div>'; }).join('') + '</section>' : '';
       var hint = q.choice && q.state === 'open' && q.products.some(function (p) { return p.match; }) ? '<p class="b-hint">' + candle(true, 'is-mini') + '<span>You chose ' + esc(lower(q.choice)) + ' in your journey, so those come first.</span></p>' : '';
       var cards = q.products.map(function (p, i) {
         var r = p.record;
-        return '<button type="button" class="b-opt' + (p.chosen ? ' is-chosen' : '') + (p.match ? ' is-match' : '') + '" data-product="' + esc(p.id) + '" style="--i:' + i + '">' + (r.photo ? photo(r, q.art, 'is-thumb') : vmark(r)) + '<span class="c-row-main"><small>' + esc(r.vendor) + '</small><strong>' + esc(r.product) + '</strong><em>' + esc(r.capability || r.fit || '') + '</em></span><span class="b-opt-side">' + priceLine(p) + (p.chosen ? '<span class="c-tag is-rose">In your plan</span>' : '') + '</span></button>';
+        return '<button type="button" class="b-opt' + (p.chosen ? ' is-chosen' : '') + (p.match ? ' is-match' : '') + '" data-product="' + esc(p.id) + '" style="--i:' + i + '">' + thumb(r, q.art) + '<span class="c-row-main"><small>' + esc(r.vendor) + '</small><strong>' + esc(r.product) + '</strong><em>' + esc(r.capability || r.fit || '') + '</em></span><span class="b-opt-side">' + priceLine(p) + (p.chosen ? '<span class="c-tag is-rose">In your plan</span>' : '') + '</span></button>';
       }).join('');
       var owned = q.state === 'owned';
       var more = owned ? '<button type="button" class="c-btn is-quiet b-own" data-status="' + (q.fromAnswers ? 'researching' : 'open') + '">I do not have this after all</button>'
@@ -910,7 +971,7 @@
           : '<div class="b-more">' + (q.ownable && !committed ? '<button type="button" class="c-text" data-status="owned">I already have one</button>' : '') + (!committed ? '<button type="button" class="c-text" data-other-open>I found another one</button>' : '') + (q.state !== 'deferred' && !committed ? '<button type="button" class="c-text" data-status="deferred">Set aside for later</button>' : '') + (q.state !== 'dropped' && q.tier !== 'essential' && !committed ? '<button type="button" class="c-text" data-status="dropped">I do not need this</button>' : '') + ((q.state === 'deferred' || q.state === 'dropped' || inPlan(q)) && !committed ? '<button type="button" class="c-text" data-status="open">' + (inPlan(q) ? 'Remove from my plan' : 'Put it back on my list') + '</button>' : '') + '</div>' +
           '<form class="b-form" data-form="other"' + (form === 'other' ? '' : ' hidden') + '>' + field('Supplier and model', 'name', 'text', b.product === 'other' ? b.name : '', 'maxlength="80" required') + '<div class="b-form-acts"><button type="submit" class="c-btn is-quiet">Add it to my plan</button></div></form>';
       layer.querySelector('.c-panel').setAttribute('aria-label', q.title);
-      layer.querySelector('.c-sheet-body').innerHTML = head + (owned ? '<div class="b-owned">' + TICK + '<span><strong>Already yours.</strong> It stays off your purchases and your budget.</span></div>' : '') + status + hint +
+      layer.querySelector('.c-sheet-body').innerHTML = head + (owned ? '<div class="b-owned">' + TICK + '<span><strong>Already yours.</strong> It stays off your purchases and your budget.</span></div>' : '') + status + hint + cmp +
         (q.products.length && !owned && !committed ? '<p class="b-opts-label">' + (inPlan(q) ? 'Compare with the other checked options' : q.products.length + ' checked ' + C.plural(q.products.length, 'option') + ', lowest regular price first') + '</p><div class="b-opts">' + cards + '</div>' : '') +
         (!q.products.length && q.state === 'open' ? '<div class="c-note"><p><strong>We have not checked prices for this yet.</strong> Add the one you find and record its price. Until then it counts as unknown, never as zero.</p></div>' : '') + more;
     };
@@ -918,6 +979,16 @@
     layer.addEventListener('click', function (e) {
       var t = e.target, q = needOf(guide(), id);
       var p = t.closest('[data-product]') || t.closest('[data-product-open]'); if (p) { var pid = p.dataset.product || p.dataset.productOpen; if (pid) productSheet(pid, id); return; }
+      var cand = t.closest('[data-cand]');
+      if (cand && t.closest('[data-cpick]')) {
+        var cid = cand.dataset.cand, cq = (q.candidates.find(function (c) { return c.id === cid; }) || {}).quote;
+        var d0 = q.decision ? decisionOf(guide(), q.decision) : null, o0 = d0 ? d0.options.find(function (o) { return o.product && o.product.id === cid; }) : null, r0 = guide().shop.index[cid];
+        if (d0 && d0.status === 'open') state.guide = G.choose(state.guide, GK, d0.id, o0 ? o0.id : 'other', today(), o0 ? '' : r0.vendor + ' ' + r0.product);
+        state.guide = G.setBuy(state.guide, GK, id, { product: cid }, today());
+        if (typeof cq === 'number') state.guide = G.setBuy(state.guide, GK, id, { quote: cq }, today());
+        save(); buzz(12); form = ''; refreshBelow(); toast('Chosen: ' + r0.vendor.split(' / ')[0] + ' ' + r0.product + (typeof cq === 'number' ? ', at the ' + money2(cq) + ' they quoted.' : '. Record their quote when it arrives.')); return;
+      }
+      if (cand && t.closest('[data-cdrop]')) { state.guide = G.setCandidate(state.guide, GK, id, cand.dataset.cand, null); save(true); layer._render(); return; }
       var fo = t.closest('[data-form-open]'); if (fo) { form = fo.dataset.formOpen; layer._render(); var first = layer.querySelector('.b-form input'); if (first) first.focus(); return; }
       if (t.closest('[data-cancel]')) { form = ''; layer._render(); return; }
       if (t.closest('[data-other-open]')) { form = form === 'other' ? '' : 'other'; layer._render(); var inp = layer.querySelector('[data-form=other] input'); if (inp && form) inp.focus(); return; }
@@ -925,6 +996,11 @@
       var st = t.closest('[data-status]'); if (!st) return;
       var to = st.dataset.status;
       buy({ status: to }, to === 'owned' ? 'Marked as yours. It is off your budget.' : to === 'deferred' ? 'Set aside. It is off your opening budget.' : to === 'dropped' ? 'Removed from your opening list.' : to === 'awaiting' ? 'Noted. We will keep it marked as waiting.' : '');
+    });
+    layer.addEventListener('change', function (e) {
+      var inp = e.target; if (!inp.matches || !inp.matches('[data-cq]')) return;
+      var v = inp.value.replace(/[$,\s]/g, '');
+      state.guide = G.setCandidate(state.guide, GK, id, inp.closest('[data-cand]').dataset.cand, { quote: /^\d+(\.\d{1,2})?$/.test(v) ? Number(v) : '' }); save(true); layer._render();
     });
     layer.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -956,17 +1032,17 @@
         r.otherCosts || r.verifyFirst ? ['Before you buy', [r.verifyFirst, r.otherCosts ? 'Also budget for: ' + lower(r.otherCosts) : ''].filter(Boolean).join('. ')] : null].filter(Boolean);
       var supplyHtml = supplies.length ? '<section class="b-sec"><h3>Supplies it uses</h3>' + supplies.map(function (s) { return '<p class="b-supply"><span>' + esc(s.product) + '</span><b>' + (s.upfront !== null ? money2(s.upfront) : 'Quote') + '</b></p>'; }).join('') + '<p class="c-muted">These come back every month you treat, so they belong in your monthly costs.</p></section>' : '';
       layer.querySelector('.c-panel').setAttribute('aria-label', r.vendor + ' ' + r.product);
-      layer.querySelector('.b-product').innerHTML = '<div class="b-hero' + (r.photo ? ' has-photo' : '') + '">' + photo(r, q.art, 'is-hero') + vmark(r, 'is-corner') + '</div>' +
+      layer.querySelector('.b-product').innerHTML = '<div class="b-hero' + (pic(r) ? ' has-photo' : '') + '">' + photo(r, q.art, 'is-hero') + vmark(r, 'is-corner') + '</div>' +
         '<p class="c-eyebrow">' + esc(r.vendor) + ' · ' + esc(q.title) + '</p><h2 class="b-title">' + esc(r.product) + '</h2>' +
         '<dl class="b-facts">' + facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' +
         (pr.promo ? '<p class="b-promo">We budget at the regular price. Promotions end, and a lower price is a bonus, not a plan.</p>' : '') +
         sections.map(function (s) { return '<section class="b-sec"><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p></section>'; }).join('') + supplyHtml +
         '<a class="c-link b-source" href="' + esc(r.source) + '" target="_blank" rel="noopener noreferrer">See it on ' + esc(r.vendor.split(' / ')[0]) + '’s site' + OUT + '</a>' +
-        (r.photo ? '<p class="s-fine">Photo from ' + esc(r.vendor.split(' / ')[0]) + '’s own page.</p>' : '');
+        (pic(r) ? '<p class="s-fine">The picture shows this kind of item. See the real one on ' + esc(r.vendor.split(' / ')[0]) + '’s site.</p>' : '');
       var foot = layer.querySelector('.b-bar'), priceHtml = '<div class="b-bar-price">' + priceLine(p) + '<small>' + (pr.kind === 'quote' ? 'Counted as unknown' : pr.promo ? 'Regular ' + money(pr.upfront) : 'Regular listed price') + '</small></div>';
       if (p.chosen) foot.innerHTML = '<div class="b-bar-price"><span class="b-price">' + esc(STATUS[q.state]) + '</span><small>' + esc(needSub(q).split(' · ')[0]) + '</small></div><div class="b-bar-acts">' + (committed ? '' : '<button type="button" class="c-text" data-remove>Remove</button>') + '<span class="b-bought">' + TICK + 'In your plan</span></div>';
       else if (committed || q.state === 'waits') foot.innerHTML = priceHtml + '<span class="b-bar-note">' + (committed ? 'You already ordered a ' + esc(lower(q.title)) : 'Waits on your menu') + '</span>';
-      else foot.innerHTML = priceHtml + '<button type="button" class="c-btn" data-plan>' + (q.product ? 'Swap this into my plan' : 'Add to my plan') + '</button>';
+      else foot.innerHTML = priceHtml + '<div class="b-bar-acts">' + (q.candidates.some(function (c) { return c.id === r.id; }) ? '<span class="b-bar-note">In your comparison</span>' : q.candidates.length < 3 ? '<button type="button" class="c-text" data-compare>Compare</button>' : '') + '<button type="button" class="c-btn" data-plan>' + (q.product ? 'Swap this in' : 'Add to my plan') + '</button></div>';
     };
     layer._render();
     layer.addEventListener('click', function (e) {
@@ -983,9 +1059,20 @@
         toast(hit.product.price.kind === 'quote' ? 'Added. We wrote the quote request for you. It counts as unknown until then.' : (was ? 'Swapped in for the ' + was + '. ' : 'Added. ') + (dUp ? (dUp > 0 ? '+' : '−') + money2(Math.abs(dUp)) + ' in your plan' : '') + (dMo ? (dUp ? ', ' : '') + (dMo > 0 ? '+' : '−') + money2(Math.abs(dMo)) + ' a month' : ''), 'Undo', function () { state.guide = undo; save(true); if (layer.isConnected) layer._render(); refreshBelow(); });
         return;
       }
+      if (e.target.closest('[data-compare]')) { state.guide = G.setCandidate(state.guide, GK, q.id, r.id, {}); save(true); toast('Added to your comparison. Record what they quote you.'); close(); return; }
       if (e.target.closest('[data-remove]')) { state.guide = G.setBuy(state.guide, GK, q.id, { status: 'open' }, today()); save(true); layer._render(); refreshBelow(); toast('Removed from your plan.'); }
     });
   }
+  /* Practice: copy a brand colour, download the simple logo. */
+  stage.addEventListener('click', function (e) {
+    var hex = e.target.closest('[data-hex]');
+    if (hex) { var code = hex.dataset.hex.toUpperCase(), ok = function () { toast('Copied ' + code); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(ok, function () { toast(code); }); else toast(code); return; }
+    if (e.target.closest('[data-logo]')) {
+      var g = guide(), b = C.shelf(g).find(function (s) { return s.state === 'chosen' && s.palette.length; });
+      var url = URL.createObjectURL(new Blob([G.logoSvg(g.practiceName, b ? b.palette : null)], { type: 'image/svg+xml' })), a = document.createElement('a');
+      a.href = url; a.download = 'my-practice-logo.svg'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000); toast('Logo saved to your downloads.');
+    }
+  });
   function refreshBelow() { stack.forEach(function (w) { if (w._render) w._render(); }); refresh(); }
   function pulse(node) { if (!node || reduce) return; node.classList.remove('is-pulse'); void node.offsetWidth; node.classList.add('is-pulse'); }
 
@@ -993,7 +1080,7 @@
   function moneyRow(n) {
     var c = n.cost, rec = n.product ? n.product.record : null;
     var amount = c.kind === 'unknown' ? '<span class="m-amt is-unknown">Unknown</span>' : '<span class="m-amt">' + (c.value ? money2(c.value) : '') + (c.monthly ? '<small>' + money2(c.monthly) + '/mo</small>' : '') + '</span>';
-    return '<button type="button" class="m-line" data-act="need" data-v="' + esc(n.id) + '">' + (rec && rec.photo ? photo(rec, n.art, 'is-thumb') : rec ? vmark(rec) : '<span class="a-photo is-art is-thumb">' + art(n.art) + '</span>') + '<span class="c-row-main"><strong>' + esc(n.name || n.title) + '</strong><small>' + esc(n.title) + ' · ' + esc(c.kind === 'paid' ? 'paid' : c.kind === 'listed-paid' ? 'ordered, counted at the listed price' : c.kind === 'quote' ? 'quoted, delivered' : c.kind === 'listed' ? 'listed price' : 'needs a quote') + '</small></span>' + amount + '</button>';
+    return '<button type="button" class="m-line" data-act="need" data-v="' + esc(n.id) + '">' + thumb(rec, n.art) + '<span class="c-row-main"><strong>' + esc(n.name || n.title) + '</strong><small>' + esc(n.title) + ' · ' + esc(c.kind === 'paid' ? 'paid' : c.kind === 'listed-paid' ? 'ordered, counted at the listed price' : c.kind === 'quote' ? 'quoted, delivered' : c.kind === 'listed' ? 'listed price' : 'needs a quote') + '</small></span>' + amount + '</button>';
   }
   function moneyView() {
     var g = guide(), b = g.money, s = state.sim || {};
@@ -1076,12 +1163,21 @@
     var extra = state.inventory.filter(function (i) { return i.id.indexOf('buy-') !== 0; });
     var sup = shop.needs.filter(function (n) { return n.group === 'skincare' && n.product; });
     var cs = g.complySummary || { total: 0, onFile: 0 }, WORD = { decision: 'Changed a decision', buy: 'Updated a purchase', menu: 'Changed your menu' };
-    var row = function (n, sub) { var rec = n.product ? n.product.record : null; return '<button type="button" class="p-row" data-act="need" data-v="' + esc(n.id) + '">' + (rec && rec.photo ? photo(rec, n.art, 'is-thumb') : rec ? vmark(rec) : '<span class="a-photo is-art is-thumb">' + art(n.art) + '</span>') + '<span class="c-row-main"><strong>' + esc(n.name || n.title) + '</strong><small>' + esc(sub) + '</small></span>' + CHEV + '</button>'; };
+    var row = function (n, sub) { var rec = n.product ? n.product.record : null; return '<button type="button" class="p-row" data-act="need" data-v="' + esc(n.id) + '">' + thumb(rec, n.art) + '<span class="c-row-main"><strong>' + esc(n.name || n.title) + '</strong><small>' + esc(sub) + '</small></span>' + CHEV + '</button>'; };
     var history = g.log.slice(-4).reverse().map(function (e) { var d = e.kind === 'decision' ? decisionOf(g, e.id) : null, n = e.kind === 'buy' ? needOf(g, e.id) : null; return '<li><span>' + esc(fmt(e.on, 'short')) + '</span>' + esc(d ? d.title.replace(/\?$/, '') + ': ' + (e.from || 'open') + ' to ' + (e.to || 'open') : n ? n.title + ': ' + lower(STATUS[e.from] || e.from) + ' to ' + lower(STATUS[e.to] || e.to) : WORD[e.kind]) + '</li>'; }).join('');
+    var cover = '<ul class="p-cover">' + g.stack.map(function (j) {
+      var txt = j.status === 'covered' ? j.by[0].name : j.status === 'double' ? j.by.map(function (x) { return x.name; }).join(' and ') + '. Check you need both.' : j.status === 'today' ? 'The tool you use today' : 'Not covered yet';
+      return '<li class="is-' + j.status + '"><button type="button" data-act="need" data-v="' + esc(j.by.length ? j.by[0].need : j.need) + '"><span class="p-cover-dot" aria-hidden="true">' + (j.status === 'covered' || j.status === 'today' ? TICK : j.status === 'double' ? '2' : '') + '</span><span class="c-row-main"><strong>' + esc(j.label) + '</strong><small>' + esc(txt) + '</small></span>' + CHEV + '</button></li>';
+    }).join('') + '</ul>';
+    var ba = areaOf(g, 'branding'), feel = decisionOf(g, 'dec:brand-feel');
+    var kit = '<section class="c-card p-card p-kit"><header class="c-card-head"><h2>Brand kit</h2><span>' + (brand ? esc(brand.label) : 'Not chosen yet') + '</span></header>' +
+      (brand ? '<div class="p-swatches">' + pal.map(function (c) { return '<button type="button" class="p-swatch" data-hex="' + esc(c) + '" aria-label="Copy colour ' + esc(c) + '"><i style="background:' + esc(c) + '"></i>' + esc(c.toUpperCase()) + '</button>'; }).join('') + '</div><p class="s-fine">Tap a colour to copy its code for a designer or your booking page.</p>' + (g.practiceName ? '<button type="button" class="p-add" data-logo>Download my simple logo' + CHEV + '</button>' : '<button type="button" class="p-add" data-act="decide" data-v="dec:brand-feel">Add my practice name to get a simple logo' + CHEV + '</button>')
+        : '<p class="c-muted p-empty">' + (ba && ba.locked ? 'Your look comes after ' + esc(ba.unlockedBy.join(' and ')) + '. ' : '') + 'A name, a few colours and a simple logo are all you need to open.</p>' + (feel && ba && !ba.locked ? '<button type="button" class="p-add" data-act="decide" data-v="dec:brand-feel">' + esc(decideCta(feel)) + CHEV + '</button>' : '')) +
+      (ba && ba.later.length ? '<p class="p-wait"><strong>Can wait until after you open:</strong> ' + esc(ba.later.join(', ').toLowerCase()) + '.</p>' : '') + '</section>';
     return '<div class="p-practice"><header class="c-head"><p class="c-eyebrow">Practice</p><h1>Everything you are building.</h1></header>' +
       '<section class="c-sign" style="background:' + esc(pal[0]) + ';color:' + esc(pal[3]) + '"><p style="color:' + esc(pal[2]) + '">' + (brand ? esc(brand.label) : 'Your look arrives with Branding') + '</p><h2>' + esc(g.practiceName || 'Your Practice') + '</h2><i style="color:' + esc(pal[2]) + '">AESTHETICS</i><span>' + pal.map(function (c) { return '<u style="background:' + esc(c) + '"></u>'; }).join('') + '</span></section>' +
       '<section class="c-card p-card"><header class="c-card-head"><h2>My stack</h2><span>' + (softOn.length ? money2(g.money.monthlyPlan) + ' a month' : 'Nothing chosen yet') + '</span></header>' + (softOn.length ? softOn.map(function (n) { return row(n, n.title + ' · ' + STATUS[n.state] + (n.cost.monthly ? ' · ' + money2(n.cost.monthly) + '/mo' : '')); }).join('') : '<p class="c-muted p-empty">Email, booking and records will collect here as you choose them, with what each one costs a month.</p>') +
-      soft.filter(function (n) { return n.state === 'open'; }).slice(0, 2).map(function (n) { return '<button type="button" class="p-add" data-act="need" data-v="' + esc(n.id) + '">Compare ' + esc(lower(n.title)) + ' options' + CHEV + '</button>'; }).join('') + '</section>' +
+      '<p class="p-sub">What your tools cover</p>' + cover + '</section>' + kit +
       '<section class="c-card p-card"><header class="c-card-head"><h2>Equipment and supplies</h2><span>' + (things.length + extra.length) + ' ' + C.plural(things.length + extra.length, 'item') + '</span></header>' + (things.length || extra.length ? things.map(function (n) { return row(n, n.state === 'owned' ? 'Already yours' : n.state === 'ordered' ? 'On the way' + (n.buy.eta ? ' · arrives ' + fmt(n.buy.eta, 'short') : '') : 'Received ' + fmt(n.buy.receivedOn, 'short') + (n.buy.paid !== null ? ' · paid ' + money2(n.buy.paid) : '')); }).join('') + extra.map(function (i) { return '<p class="p-row is-plain"><span class="a-photo is-art is-thumb">' + art('trolley') + '</span><span class="c-row-main"><strong>' + esc(i.name) + '</strong><small>' + i.qty + ' on hand' + (i.where ? ' · ' + esc(i.where) : '') + '</small></span></p>'; }).join('') : '<p class="c-muted p-empty">What you own, and what you receive, appears here. Nothing is added until it has really arrived.</p>') + '</section>' +
       (sup.length ? '<section class="c-card p-card"><header class="c-card-head"><h2>Suppliers</h2></header>' + sup.map(function (n) { return row(n, n.title + ' · ' + STATUS[n.state]); }).join('') + '</section>' : '') +
       '<section class="c-card p-card p-req"><header class="c-card-head"><h2>Requirements</h2><span>' + cs.onFile + ' of ' + cs.total + ' on file</span></header><p class="c-muted">Licenses, insurance and agreements for your services. We list them and keep your dates. Only your board, insurer or adviser can confirm them, and a prepared plan is not permission to open.</p><a class="p-add" href="/assessment">Open my requirements list' + OUT + '</a></section>' +
@@ -1100,7 +1196,7 @@
   }
   function aboutSheet() {
     var works = ['Your decisions, steps, purchases, quotes and dates are saved in your real plan, the same one your assessment and PDF use.', 'Your opening list is built from your services and what you own.', 'Every product and price is a record from our vendor research, checked on the company’s own page on the date shown.', 'Prepared messages use your own details. You can change any word before you send them.', 'A quote, an order and a delivery are one purchase, so nothing is counted twice.'];
-    var notYet = ['Photos and company marks load from each company’s own site. We need their permission before customers see them.', 'Only the treatment beds and one light panel have a true product photo so far. Everything else shows the company mark or a drawing.', 'Lighting, stool, trolley and storage have no checked prices yet.', 'Messages are copied or opened in your own email. The app does not send anything.', 'Calendar, requirements, team and the PDF still open in the earlier workspace.', 'Changes made here reach your online copy the next time that workspace opens.'];
+    var notYet = ['Equipment is shown as drawings for now. Our own pictures of each kind of item are being made, and every option links to the real product.', 'Company marks load from each company’s own site. Before release we keep our own copies.', 'Lighting, stool, trolley and storage have no checked prices yet.', 'Messages are copied or opened in your own email. The app does not send anything.', 'Calendar, requirements, team and the PDF still open in the earlier workspace.', 'Changes made here reach your online copy the next time that workspace opens.'];
     var layer = openLayer('sheet', 'About this preview', '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body"><header class="c-sheet-head is-plain"><div><p class="c-eyebrow">V2 preview</p><h2>What is real here, and what is not.</h2><p class="c-muted">' + (real ? 'You are working on your own saved plan.' : 'You are looking at Emma, a made-up nurse practitioner in Massachusetts.') + '</p></div></header>' +
       '<div class="c-about"><section><h3>Works for real</h3><ul>' + works.map(function (x) { return '<li>' + TICK + '<span>' + x + '</span></li>'; }).join('') + '</ul></section><section class="is-mock"><h3>Not finished</h3><ul>' + notYet.map(function (x) { return '<li><i></i><span>' + x + '</span></li>'; }).join('') + '</ul></section></div>' +
       '<div class="c-about-actions">' + (real ? '<a class="c-btn is-quiet" href="/companion?sample=1">See the example, Emma</a>' : '<button type="button" class="c-btn is-quiet" data-reset>Start Emma over</button><a class="c-btn is-quiet" href="/assessment">Take the assessment</a>') + '</div></div>');

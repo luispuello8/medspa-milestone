@@ -22,8 +22,8 @@ export function buildCatalog() {
     keep.forEach(k => { out[k] = r[k] === undefined ? null : r[k]; });
     out.checkedOn = (r.check && r.check.checkedOn) || ledger.checkedOn;
     out.onPage = !!(r.check && r.check.result === 'price_and_product_on_page');
-    const a = assets.records[r.id] || {}, productPage = /\/products\/|\.html$/.test(new URL(r.source).pathname);
-    if (a.photo && productPage && !/\/collections\//.test(a.photo) && NO_PHOTO.indexOf(r.category) < 0) out.photo = a.photo;
+    // Founder decision, November 30, 2026: no manufacturer photos. Our own pictures of each kind of item are
+    // listed in the companion (PICTURES), and every option links to the real product page.
     const v = assets.vendors[r.vendor]; if (v && v.mark) out.mark = v.mark;
     return out;
   });

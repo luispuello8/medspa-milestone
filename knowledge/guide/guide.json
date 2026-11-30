@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-11-30.guide.8",
+  "id": "2026-11-30.guide.9",
   "reviewBy": "2027-05-29",
   "areas": [
     {
@@ -113,7 +113,8 @@
         "step:sup-list",
         "step:sup-apply",
         "step:sup-terms",
-        "step:sup-order"
+        "step:sup-order",
+        "step:sup-receive"
       ],
       "later": [
         "A second product line",
@@ -985,7 +986,9 @@
           "What they need from you before the call",
           "Their fee, in writing",
           "Who can answer scope questions for your license"
-        ]
+        ],
+        "sources": true,
+        "noteLabel": "Who you booked, and when"
       }
     },
     {
@@ -1037,7 +1040,9 @@
           "Your adviser confirmed the structure for your license",
           "It is filed with your state",
           "You saved the confirmation"
-        ]
+        ],
+        "sources": true,
+        "noteLabel": "Who confirmed it, and when"
       }
     },
     {
@@ -1102,7 +1107,7 @@
       "id": "step:space-tour",
       "title": "Visit two spaces",
       "minutes": 90,
-      "how": "Take photos and write down the monthly total.",
+      "how": "Record each space as you see it. We line them up side by side.",
       "offsetDays": 10,
       "doneWhen": {
         "answer": {
@@ -1111,9 +1116,7 @@
         }
       },
       "assist": {
-        "records": [
-          "note"
-        ],
+        "view": "spaces",
         "asks": [
           "Photos of the room, the sink and the entrance",
           "The monthly total, not just the rent",
@@ -1300,7 +1303,7 @@
       "id": "step:booking-start",
       "title": "Start a trial or book a demo",
       "minutes": 20,
-      "how": "Ask which plan includes what you need.",
+      "how": "Pick the plan that covers what you need, then ask before you sign up.",
       "offsetDays": 3,
       "assist": {
         "to": "The booking company",
@@ -1311,7 +1314,8 @@
           "Setup and card processing fees",
           "That you can export your data"
         ],
-        "need": "booking"
+        "need": "booking",
+        "view": "tiers"
       }
     },
     {
@@ -1623,7 +1627,8 @@
           "Every item is on file or marked as not for you",
           "Renewal dates are saved",
           "Anything unsure is with your board or adviser"
-        ]
+        ],
+        "sources": true
       }
     },
     {
@@ -1737,7 +1742,9 @@
           "The landlord confirmed the use in writing",
           "Your city or county confirmed zoning",
           "Any inspection or permit is on your list"
-        ]
+        ],
+        "sources": true,
+        "noteLabel": "Who confirmed it, and when"
       }
     },
     {
@@ -1788,6 +1795,22 @@
           "It adjusts smoothly and locks in place",
           "The top is intact and easy to wipe clean",
           "It fits the room with space to work around it"
+        ]
+      }
+    },
+    {
+      "id": "step:sup-receive",
+      "title": "Receive and check your first order",
+      "minutes": 15,
+      "how": "Record it once it has arrived. It then moves into your practice.",
+      "offsetDays": 21,
+      "assist": {
+        "stage": "receive",
+        "need": "skincare",
+        "asks": [
+          "Everything on the order arrived",
+          "Expiry dates are far enough out",
+          "You know how each product is stored"
         ]
       }
     }
@@ -2553,5 +2576,27 @@
     "MMV-016": [
       "MMV-063"
     ]
-  }
+  },
+  "spaceChecks": [
+    [
+      "sink",
+      "A sink in or near the room"
+    ],
+    [
+      "door",
+      "A door that closes"
+    ],
+    [
+      "storage",
+      "Storage you can lock"
+    ],
+    [
+      "parking",
+      "Parking and an easy entrance"
+    ],
+    [
+      "laundry",
+      "A place for laundry"
+    ]
+  ]
 }

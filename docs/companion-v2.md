@@ -9,10 +9,10 @@ Open it at `/companion`. With a saved plan from the assessment it works on that 
 V1 kept its own copy of progress and had its own purchasing module. V2 has neither.
 
 - **One plan.** The companion reads and writes the plan the assessment saves (`mm-launch-preview-v2`). It changes only `work.guide`, `work.sim` and `work.inventory`, and reads the latest copy before every write. Her answers are never rewritten.
-- **One engine.** Purchases, quotes, orders, deliveries, startup capital, history and prepared help live in the guide engine (`public/launch-guide.js`, version 1.1.0). The server already validates saved plans through that engine's `shareable`, so the new data is validated the same way.
+- **One engine.** Purchases, quotes, orders, deliveries, startup capital, history, comparisons, spaces and prepared help live in the guide engine (`public/launch-guide.js`, version 1.2.0). The server already validates saved plans through that engine's `shareable`, so the new data is validated the same way.
 - **One knowledge bundle.** Needs, the checked vendor catalog and the prepared help for every step are compiled into `public/launch-guide-knowledge.js` by `scripts/compile-guide.mjs`.
 
-## Engine additions (1.1.0)
+## Engine additions (1.1.0 and 1.2.0)
 
 | Addition | Rule it keeps |
 | --- | --- |
@@ -24,19 +24,22 @@ V1 kept its own copy of progress and had its own purchasing module. V2 has neith
 | `progress.log` | Decision and purchase changes are kept as history. |
 | `progress.lit`, `area.review` | A candle she lit that has new work on it asks for another look. |
 | `step.assist` | Every step carries prepared help: who to ask, a message in her own details, what to confirm, what to record. |
-| `shareable` | Her own words (notes, order references, another product's name) stay on her device. |
+| `progress.compare`, `G.setCandidate` | Up to three options per need, each with the quote she was given. Comparing is not buying: the budget does not move until she chooses. |
+| `progress.spaces`, `G.setSpace` | Up to four spaces, scored on her own needs. Only one can be picked. |
+| `g.stack` | What her tools cover, job by job, from features recorded on each company's own page. Two tools on one job is a question. None is a gap. |
+| `assist.sources`, `assist.view` | Steps someone else must confirm point to checked official pages, or say we have not checked her state. Plans of one company can be compared. |
+| `shareable` | Her own words (notes, order references, space names, another product's name) stay on her device. |
 
-Tests: `tests/guide-purchasing.test.mjs` (16). Full suite: 209.
+Tests: `tests/guide-purchasing.test.mjs` (20). Full suite: 213.
 
-## Visual assets
+## Pictures and company marks
 
-`scripts/harvest-assets.mjs` reads each researched product page and records the photo and site mark that the company itself publishes, into `knowledge/assets/assets.json`. Images are linked from the company's site, never copied here.
+**Founder decision, November 30, 2026:** no manufacturer photos. We make our own picture of each *kind* of item, and every option links to the real product. A picture shows the kind of thing, never a claim about one exact model, and is labelled "Illustration".
 
-- A photo is used only when it comes from that exact product's own page. Collection images and share cards are rejected. Today that is 5 records: four SkinAct beds and the Celluma panel.
-- 61 of 63 records have the company's mark. Known marks we already hold (Google, Microsoft, Square, GlossGenius, Aesthetic Record, Mangomint, Vagaro) are used first.
-- Every picture has a drawn silhouette underneath. It is the loading state and the fallback, so there is never an empty box or a stuck spinner.
-
-**Before customer release:** written permission or a partner program for product photos and marks.
+- Until those pictures exist, equipment shows a drawn silhouette. Nothing is ever an empty box.
+- To add a picture: put the file in `public/images/items/` and list it in `PICTURES` at the top of `public/companion.js`.
+- Pictures needed (square, 1200 by 1200, warm cream background, soft daylight, no logos or text): `bed-manual`, `bed-electric`, `task-light`, `stool`, `trolley`, `storage`, `linens`, `skincare`, `microneedling-device`, `hydro-machine`, `facial-machine`, `led-panel`.
+- Software and suppliers show the company's own mark, to identify the company only. 61 of 63 records have one (`scripts/harvest-assets.mjs`, `knowledge/assets/assets.json`). Before release: keep our own copies instead of loading them from each company's site, and say we are not affiliated.
 
 ## Menu by menu
 
@@ -46,11 +49,11 @@ Status words: **Done** means built, connected and walked in a browser. **Partly*
 | --- | --- | --- | --- |
 | Launch menu | Done | Three checks per service, a recommendation with its reason, a summary that names her opening list, what left her budget and how many requirements apply | Training and consumable costs per service are not priced |
 | Room and equipment | Done | Bed decision with real photos, own or other, confirmation read from the plan, supplier inquiry, quote, order, delivery, inventory, owned items, "what is still open" | Lighting, stool, trolley and storage have no checked prices |
-| Suppliers | Partly | Skincare decision with company marks, account message with her role, state and services, opening order quote and order | No comparison of supplier terms. No delivery step. Consumables are not tracked |
-| Digital foundation | Partly | Email and booking decisions with marks and checked prices, a decision already in place says so, overlap warning, monthly cost in Money and My stack | Domain, website and phone are steps only. Plan tiers are not compared |
-| Business foundation | Partly | Prepared message to an attorney or accountant, questions for the bank, notes kept on her device | No state filing links inside the step. No confirmation record beyond notes |
-| Treatment space | Partly | Landlord questions, zoning message, lease review message, rent recorded into monthly costs | No side by side comparison of candidate spaces |
-| Branding | Partly | Palette decision with live preview, designer brief message | No domain or name availability help |
+| Suppliers | Done | Skincare decision with company marks. Shortlist up to three suppliers, record what each one quotes, see the lowest, choose one. Account message with her role, state and services. Opening order quote, order and delivery, then into her practice | Recurring consumables are not tracked |
+| Digital foundation | Done | Email and booking decisions with marks and checked prices. A decision already in place says so. The plans of the company she chose, side by side. "What your tools cover" in Practice: each job covered, doubled or missing. Monthly cost in Money | Domain, website and phone are steps only |
+| Business foundation | Done | Prepared message to an attorney or accountant, questions for the bank. Steps that someone else must confirm show her state's official pages where we checked them, and say so plainly where we have not. A record of who confirmed it and when, kept on her device | Official pages are checked for MA, RI and FL only |
+| Treatment space | Done | Up to four spaces side by side on her own needs, monthly total and written permission for her services. The one she picks sets her rent in monthly costs. Landlord questions, zoning message with official sources, lease review message | No photos per space |
+| Branding | Done | Palette decision with live preview. Brand kit in Practice: name, colour codes to copy, a simple logo to download, and what can wait until after opening. Designer brief message | No domain or name availability check |
 | Opening and requirements | Not yet in V2 | Counted on Today and Practice, with a link to the earlier requirements screen | The requirements screen itself, renewals, uploads |
 | Today | Done | Prepared path, insights computed from the plan, what is behind her | Notifications and reminders |
 | Journey | Done | Staircase, milestones with dates, decisions by area, candle that needs another look | |
@@ -74,11 +77,12 @@ Headspace Today (prepared path). Target and Walmart registry checklists. Lemonad
 
 ## Tested
 
-Automated: 209 tests. Browser, in real Edge at 390 px and 1280 px, with console errors and sideways overflow checked on every screen:
+Automated: 213 tests. Browser, in real Edge at 390 px and 1280 px, with console errors and sideways overflow checked on every screen:
 
 1. Sample founder: menu, bed decision, swipe guidance, confirmation, supplier inquiry, pause, leave to Menu and return, refresh, quote, own toggles, order, delivery, refusal to change an ordered bed, all five places.
 2. A real saved plan for a different founder (esthetician, Florida, owns a bed and stool, facials only, uses Square, $300 capital, opening in five weeks).
-3. The real path: take the assessment, open the workspace, follow the link to the companion, make a choice, return to the workspace. Her answers were unchanged and the companion's progress survived.
+3. Suppliers, Space, Digital, Business and Branding on that real plan: comparing two supplier quotes, two spaces, three plans, official sources, coverage, brand kit and logo download.
+4. The real path: take the assessment, open the workspace, follow the link to the companion, make a choice, return to the workspace. Her answers were unchanged and the companion's progress survived.
 
 Not tested: screen readers with real assistive technology, real iPhone and Android hardware, slow networks.
 
@@ -93,7 +97,7 @@ Not tested: screen readers with real assistive technology, real iPhone and Andro
 ## Before customer release
 
 1. Founder review of this staging build.
-2. Permission for product photos and company marks.
+2. Our own pictures of each kind of item, and our own copies of company marks.
 3. Companion sync with the online plan, then make it the workspace after the assessment and retire the earlier screens it replaces.
 4. Requirements, calendar and team rebuilt in V2.
 5. Checked prices for the four unpriced room items.
