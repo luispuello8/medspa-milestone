@@ -2,6 +2,13 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
+## 2026-11-30, ChatGPT: human-centered companion standard
+
+- Branch: `chatgpt/adaptive-journey-contract`.
+- Product brief and mobile guidance standard now explicitly describe the emotional job: reduce uncertainty and support entrepreneurial confidence with accurate, actionable help throughout the customer experience. Review the waiting, error, return and conflict states as well as successful completion.
+- Design acceptance requires comprehension and real-world value, not just functional tests or visual rewards. Validate with real prospective founders; no demand guarantee.
+- Documentation only; no engine, screen, schema or production changes. Existing adaptive contract and implementation gates remain.
+
 ## 2026-11-30, ChatGPT: founder-approved progression and entrepreneurial confidence
 
 - Branch: `chatgpt/adaptive-journey-contract`.
