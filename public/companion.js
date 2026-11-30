@@ -1295,7 +1295,7 @@
       var groups = [['Past its date', all.filter(function (x) { return x.date < g.asOf && (x.kind === 'step' || x.kind === 'decision'); })], ['This week', all.filter(function (x) { return x.date >= g.asOf && x.date <= week; })], ['In the next month', all.filter(function (x) { return x.date > week && x.date <= month; })], ['Later', all.filter(function (x) { return x.date > month; })]];
       layer.querySelector('.c-sheet-body').innerHTML = '<header class="c-sheet-head is-plain"><div><p class="c-eyebrow">Calendar</p><h2>Your dates, worked back from opening day.</h2><p class="c-muted">' + (g.openingAssumed ? 'You have not set an opening date, so these are spaced over twelve weeks.' : 'Opening ' + esc(fmt(g.openingDate, 'long')) + '. Move that date and every date here moves with it.') + '</p></div></header>' +
         groups.filter(function (gr) { return gr[1].length; }).map(function (gr) { return '<section class="k-group' + (gr[0] === 'Past its date' ? ' is-late' : '') + '"><h3>' + gr[0] + '</h3>' + gr[1].map(agendaRow).join('') + '</section>'; }).join('') +
-        (all.length ? '<button type="button" class="c-btn is-quiet k-ics" data-ics>Add these dates to my phone’s calendar</button><p class="s-fine">A snapshot of today’s dates. Add it again if your dates move.</p>' : '<p class="c-muted">No dates yet. Choose your launch menu and they appear here.</p>');
+        (all.length ? '<button type="button" class="c-btn is-quiet k-ics" data-ics>Add these dates to my phone’s calendar</button><p class="s-fine">A snapshot of today’s dates. Add it again if your dates move.</p>' : '<p class="c-muted">No dates yet. Build your vision and they appear here.</p>');
     };
     layer._render();
     layer.addEventListener('click', function (e) {
