@@ -62,8 +62,9 @@ test('a pick follows her answers and is never invented', () => {
   assert.equal(decision(build(answers(), G.setBlank(p, K, 'email_today', 'outlook')), 'dec:email').pickId, 'microsoft');
   assert.equal(decision(build(answers({ email: 'microsoft' }), p), 'dec:email').pickId, 'microsoft');
   const medical = decision(build(answers(), p), 'dec:booking');
-  assert.equal(medical.pickId, 'ar');
+  assert.equal(medical.pickId, '', 'facials and microneedling alone do not justify a clinical platform as our pick');
   assert.deepEqual(medical.options.map(o => o.id), ['ar', 'gg']);
+  assert.equal(decision(build(answers({ services: ['skin', 'inject'] }), p), 'dec:booking').pickId, 'ar');
   const studio = decision(build(answers({ role: 'esthetician', services: ['skin'] }), p), 'dec:booking');
   assert.equal(studio.pickId, 'gg');
   assert.deepEqual(studio.options.map(o => o.id), ['gg', 'square']);

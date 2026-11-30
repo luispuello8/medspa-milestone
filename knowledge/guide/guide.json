@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-11-29.guide.6",
+  "id": "2026-11-29.guide.7",
   "reviewBy": "2027-05-29",
   "areas": [
     {
@@ -506,24 +506,12 @@
             ]
           },
           "pickWhen": {
-            "any": [
-              {
-                "role": [
-                  "np",
-                  "rn",
-                  "md",
-                  "pa"
-                ]
-              },
-              {
-                "service": [
-                  "inject",
-                  "devices"
-                ]
-              }
+            "service": [
+              "inject",
+              "devices"
             ]
           },
-          "pickWhy": "Your services need charting, so we lean here.",
+          "pickWhy": "You offer injectables or laser, and this is built for that.",
           "weCanSetUp": true,
           "link": "https://www.aestheticrecord.com/",
           "linkLabel": "See Aesthetic Record",
@@ -856,7 +844,7 @@
           "bestIf": "Only if acne is your focus",
           "points": [
             "An $800 certification comes first",
-            "$800 off a first order of $1,200 or more within 30 days"
+            "An $800 credit on a qualifying first order; see the current terms"
           ],
           "priceCheckedOn": "2026-11-29",
           "link": "https://facerealityskincare.com/pages/800-offer-faq",
@@ -1341,7 +1329,7 @@
       "id": "step:fr-cert",
       "title": "Sign up for the Face Reality certification",
       "minutes": 15,
-      "how": "Order within 30 days of passing to use the $800 discount.",
+      "how": "The fee can come back as a credit on a qualifying first order.",
       "offsetDays": 2,
       "link": "https://facerealityskincare.com/pages/certification-training",
       "linkLabel": "See the certification"

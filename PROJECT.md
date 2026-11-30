@@ -21,7 +21,7 @@ A static site with no build step and no runtime dependencies. Plain HTML, CSS an
 
 ## Checks
 
-- `npm test` runs the whole suite (175 tests on November 29, 2026). It must pass before any merge.
+- `npm test` runs the whole suite (180 tests on November 29, 2026). It must pass before any merge.
 - `npm run knowledge:check` and `npm run guide:check` confirm the compiled bundles match their sources. After editing `knowledge/guide/guide.json`, run `npm run guide:compile`.
 - Knowledge records are released as immutable snapshots: change a record, raise its version, give the manifest a new id, then run `node scripts/compile-knowledge.mjs`. Knowledge files are pinned to LF line endings in `.gitattributes`.
 - `npm run dev` serves a local preview on port 4173. Its `/api/` answers say the backend is not configured; it never fakes saving or email.

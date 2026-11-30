@@ -54,6 +54,11 @@ The guided app is built on the branch `claude/project-reset` and is not on produ
 
 | Piece | State |
 | --- | --- |
+| Five destinations | Today, My plan, My stack, Costs, Practice. Calendar and paperwork sit inside My plan; meetings, inventory and the older sections sit inside Practice. |
+| Today | Opening readiness as a percentage of what she needs to open, an honest "On track" or "At risk" read of her date, what she has priced so far, her one next step, and this week. |
+| My stack | Every choice in one list, marked chosen, already have, decision needed or later, plus what she told us she owns. |
+| Costs | A simulator that uses only her numbers: monthly and yearly overhead, and how many treatments a month cover it. |
+| Team | She adds a partner or friend, gives them steps, and sends them their list by message. Helpers cannot open her plan until sign-in is on. |
 | Essentials first | Each area separates what she needs to open from what can wait until after. Steps that can wait never hold an area back. |
 | Her own dates | She can set her own date on any step. |
 | Her space | Steps ask what the rent includes (deposit, utilities, laundry) and whether the address allows her services (zoning, inspection). |
@@ -87,7 +92,8 @@ In this order:
 2. Set the `SETUP_REQUEST_EMAIL` secret on staging and decide what the setup service costs.
 3. A person checks the six insurer pages before publishing; the automated check read them on November 29, 2026.
 4. Accounts in production, then document upload and renewal reminders. See the plan.
-5. Deepen the content: machine decisions, supply lists with links, waxing as a service, a domain registrar decision, and official links for more states. Vendor research arrives as a list of candidates; nothing from it reaches a customer until its price and source are checked on the vendor's own page.
+5. Deepen the content from the core research file: waxing, lash and brow as services; a domain decision (registration and renewal prices); phone, website and bookkeeping choices; machine decisions only when the menu calls for them; payment fees by channel; official links for more states.
+6. Research claims still to settle before use: Face Reality's order threshold (two figures published), Pabau and DioPulse prices (conflicting), SkinAct regular prices (only sale prices shown), and every quote-only clinical product. Vendor research arrives as a list of candidates; nothing from it reaches a customer until its price and source are checked on the vendor's own page.
 
 ## Business
 

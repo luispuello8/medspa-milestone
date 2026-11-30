@@ -62,7 +62,7 @@
     var later = g.menu.later.length ? '<section class="gd-card"><h2>Later, not now</h2><p class="gd-muted">' + esc(g.menu.later.map(function (x) { return x.name; }).join(', ')) + '. Nothing for ' + (g.menu.later.length === 1 ? 'it' : 'them') + ' is on your list yet.</p>' + act('Change my menu', 'g-menu', '', 'linkbtn') + '</section>' : '';
     var week = g.thisWeek.length ? '<section class="gd-card"><h2>This week</h2>' + g.thisWeek.map(function (e) { return '<button type="button" class="gd-row" data-action="' + (e.decision ? 'g-decide' : 'g-area') + '" data-value="' + esc(e.decision ? e.ref : e.areaId) + '"><span>' + (e.who ? avatar(e.who, 'is-small') : '') + esc(e.title) + '</span><small>' + esc(fmt(e.date)) + '</small></button>'; }).join('') + act('See my plan →', 'nav', 'plan', 'linkbtn') + '</section>' : '';
     return '<div class="gd"><header class="gd-head"><div><p class="gd-eyebrow">' + (started ? 'Today' : 'From your assessment') + '</p><h1>' + esc(ctx.firstName && started ? 'One step closer, ' + ctx.firstName + '.' : title) + '</h1></div>' + chip + '</header>' +
-      '<section class="gd-card gd-candle-card">' + candles(g) + '</section><div class="gd-split">' + nextCard + '<div class="gd-side">' + blanks + week + later + '</div></div></div>';
+      readyCard(g, ctx) + '<section class="gd-card gd-candle-card">' + candles(g) + '</section><div class="gd-split">' + nextCard + '<div class="gd-side">' + blanks + week + later + '</div></div></div>';
   }
 
   var CHECKS = [
@@ -80,7 +80,7 @@
       return '<article class="gd-card gd-menu-item' + (item.place ? ' is-placed' : '') + '"><div class="gd-menu-head">' + picture(item.icon, true) + '<h2>' + esc(item.name) + '</h2>' + (item.place ? '<span class="gd-tag ' + (item.place === 'now' ? 'is-ok' : '') + '">' + (item.place === 'now' ? 'Opening with' : 'Later') + '</span>' : '') + '</div><p class="gd-muted">It needs: ' + esc(item.needs) + '</p>' + checks + scopeHelp + suggestion + '<div class="gd-place">' + pick(item, 'place', 'now', 'Open with this', 'btn' + (item.place === 'now' ? '' : ' secondary')) + pick(item, 'place', 'later', 'Add it later', 'btn' + (item.place === 'later' ? '' : ' secondary')) + '</div></article>';
     }).join('');
     var summary = m.done ? '<section class="gd-note"><div><div><strong>Opening with ' + esc(m.now.map(function (x) { return x.name; }).join(', ') || 'nothing yet') + '.</strong><p>' + (m.later.length ? 'Later: ' + esc(m.later.map(function (x) { return x.name; }).join(', ')) + '. ' : '') + 'Your steps, paperwork and costs now follow this menu.</p></div></div>' + act('Done', 'nav', 'today', 'btn') + '</section>' : '';
-    return '<div class="gd">' + act('← Today', 'nav', 'today', 'linkbtn gd-back') + '<header class="gd-head"><div><p class="gd-eyebrow">Your launch menu</p><h1>What will you open with?</h1><p class="gd-lead">Open with what you can do well and can afford. Add the rest later.</p></div></header>' +
+    return '<div class="gd">' + act('← My plan', 'nav', 'myplan', 'linkbtn gd-back') + '<header class="gd-head"><div><p class="gd-eyebrow">Your launch menu</p><h1>What will you open with?</h1><p class="gd-lead">Open with what you can do well and can afford. Add the rest later.</p></div></header>' +
       (m.needsServices ? '<section class="gd-card"><strong>Choose the services you are thinking about first.</strong>' + act('Choose my services', 'edit', '', 'btn') + '</section>' : cards + summary) +
       '<p class="gd-fine">Your board decides what your license covers. This list is your plan, not permission.</p></div>';
   }
@@ -112,7 +112,7 @@
       (!a.steps.length && a.decisions.some(function (d) { return d.status === 'open'; }) ? '<p class="gd-muted">Your steps appear once you decide.</p>' : '');
     var side = '<section class="gd-card gd-progress"><p class="gd-eyebrow">' + esc(a.done ? 'Lit' : a.doneCount + ' of ' + a.total + ' done') + '</p><div class="gd-bar"><span style="width:' + (a.total ? Math.round(a.doneCount / a.total * 100) : 0) + '%"></span></div>' + (a.done ? '' : '<p class="gd-muted">Aim for ' + esc(fmt(a.target, true)) + '.</p>') + '</section>' +
       (unlocks.length && !a.done ? '<section class="gd-card gd-unlock">' + flame(false) + '<div><strong>Finish this to unlock ' + esc(unlocks.map(function (x) { return x.name; }).join(' and ')) + '</strong></div></section>' : '');
-    return '<div class="gd">' + act('← Today', 'nav', 'today', 'linkbtn gd-back') + '<header class="gd-head"><div><p class="gd-eyebrow">' + esc(a.name) + (a.done ? ' · lit' : '') + '</p><h1>' + esc(a.headline) + '</h1></div></header>' + lock +
+    return '<div class="gd">' + act('← My plan', 'nav', 'myplan', 'linkbtn gd-back') + '<header class="gd-head"><div><p class="gd-eyebrow">' + esc(a.name) + (a.done ? ' · lit' : '') + '</p><h1>' + esc(a.headline) + '</h1></div></header>' + lock +
       '<div class="gd-split"><section class="gd-card gd-list">' + decisions + steps + '</section><div class="gd-side">' + side + '</div></div></div>';
   }
 
@@ -176,7 +176,7 @@
     var prev = new Date(Date.UTC(y, m - 2, 1)).toISOString().slice(0, 7), next = new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 7);
     var title = new Date(first + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', year: 'numeric' });
     var late = g.events.filter(function (e) { return e.kind === 'step' && !e.decision && e.date < g.asOf; }).length;
-    return '<div class="gd"><header class="gd-head"><div><p class="gd-eyebrow">Your plan</p><h1>' + esc(title) + '</h1></div><div class="gd-monthnav">' + act('←', 'g-month', prev, 'gd-chip') + act('Today', 'g-month', g.asOf.slice(0, 7), 'gd-chip') + act('→', 'g-month', next, 'gd-chip') + '</div></header>' +
+    return '<div class="gd">' + act('← My plan', 'nav', 'myplan', 'linkbtn gd-back') + '<header class="gd-head"><div><p class="gd-eyebrow">Calendar</p><h1>' + esc(title) + '</h1></div><div class="gd-monthnav">' + act('←', 'g-month', prev, 'gd-chip') + act('Today', 'g-month', g.asOf.slice(0, 7), 'gd-chip') + act('→', 'g-month', next, 'gd-chip') + '</div></header>' +
       (late ? '<section class="gd-note"><div><div><strong>' + late + ' step' + (late === 1 ? ' has' : 's have') + ' slipped.</strong><p>That is normal. Move them to this week.</p></div></div>' + act('Move them', 'g-move-late', '', 'btn secondary') + '</section>' : '') +
       '<div class="gd-split gd-split-wide"><section class="gd-card gd-cal"><div class="gd-legend"><span><i class="is-step"></i>Your steps</span><span><i class="is-date"></i>Dates to keep</span><span><i class="is-routine"></i>Routine</span></div><div class="gd-grid gd-grid-head">' + ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div><div class="gd-grid">' + cells + '</div>' +
       '<div class="gd-agenda">' + (agenda.length ? agenda.map(function (e) { return '<div class="gd-row"><span><i class="gd-dot is-' + e.kind + '"></i>' + esc(e.title) + '</span><small>' + esc(fmt(e.date)) + '</small></div>'; }).join('') : '<p class="gd-muted">Nothing dated this month.</p>') + '</div></section>' +
@@ -200,7 +200,7 @@
         (c.link ? '<p class="gd-step-links"><a href="' + esc(c.link) + '" target="_blank" rel="noopener noreferrer">' + esc(c.linkLabel) + ' ↗</a></p>' : '') + '<button class="btn secondary" type="submit">Save</button></form></details>';
     }).join('');
     var soon = g.comply.filter(function (c) { return c.dueSoon || c.expired; });
-    return '<div class="gd"><header class="gd-head"><div><p class="gd-eyebrow">' + esc(ctx.who || 'Your paperwork') + '</p><h1>' + (s.scopeOpen ? s.scopeOpen + ' service' + (s.scopeOpen === 1 ? '' : 's') + ' to check first.' : s.onFile + ' of ' + s.total + ' on file.') + '</h1></div></header>' +
+    return '<div class="gd">' + act('← My plan', 'nav', 'myplan', 'linkbtn gd-back') + '<header class="gd-head"><div><p class="gd-eyebrow">' + esc(ctx.who || 'Your paperwork') + '</p><h1>' + (s.scopeOpen ? s.scopeOpen + ' service' + (s.scopeOpen === 1 ? '' : 's') + ' to check first.' : s.onFile + ' of ' + s.total + ' on file.') + '</h1></div></header>' +
       '<div class="gd-split gd-split-wide"><section class="gd-card gd-list">' + rows + '</section><div class="gd-side">' +
       (soon.length ? '<section class="gd-card"><p class="gd-eyebrow">Coming up</p>' + soon.map(function (c) { return '<p><strong>' + esc(c.title) + '</strong><br><span class="gd-muted">' + (c.expired ? 'Renewal date passed ' : 'Renews ') + esc(fmt(c.renews)) + '</span></p>'; }).join('') + '</section>' : '') +
       (g.official && g.official.links.length ? '<section class="gd-card"><p class="gd-eyebrow">From the source · ' + esc(g.official.state) + '</p>' + g.official.links.map(function (l) { return '<a class="gd-row gd-insurer" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer"><span><b>' + esc(l.label) + ' ↗</b></span></a>'; }).join('') + '<p class="gd-fine">Official pages, checked ' + esc(fmt(g.official.checkedOn, true)) + '.</p></section>' : '') +
@@ -216,7 +216,7 @@
     var brand = made.find(function (d) { return d.chosen.palette.length; });
     var dates = g.events.filter(function (e) { return e.kind === 'date' || e.kind === 'opening'; }).slice(0, 4);
     return '<div class="gd"><header class="gd-head"><div><p class="gd-eyebrow">My practice</p><h1>' + esc(g.practiceName || 'Everything in one place.') + '</h1></div>' + act('Download my guide', 'download', '', 'btn secondary') + '</header>' +
-      '<div class="gd-tiles">' + tile('My inventory', ctx.inventoryCount ? ctx.inventoryCount + ' item' + (ctx.inventoryCount === 1 ? '' : 's') + (ctx.inventoryLow ? ', ' + ctx.inventoryLow + ' running low' : '') : 'What you have and where it is', 'nav', 'inventory') + tile('Room and purchases', 'What you own and what to buy', 'nav', 'purchases') + tile('Digital tools', 'Accounts and subscriptions', 'nav', 'digital') + tile('To-dos and team', 'Your own tasks and helpers', 'nav', 'work') + tile('Full written plan', 'Everything from your assessment', 'nav', 'results') + '</div>' +
+      '<div class="gd-tiles">' + tile('My inventory', ctx.inventoryCount ? ctx.inventoryCount + ' item' + (ctx.inventoryCount === 1 ? '' : 's') + (ctx.inventoryLow ? ', ' + ctx.inventoryLow + ' running low' : '') : 'What you have and where it is', 'nav', 'inventory') + tile('Room and purchases', 'What you own and what to buy', 'nav', 'purchases') + tile('Digital tools', 'Accounts and subscriptions', 'nav', 'digital') + tile('To-dos and team', 'Your own tasks and helpers', 'nav', 'work') + tile('Meetings', 'Questions for your landlord, broker and board', 'nav', 'documents') + tile('Full written plan', 'Everything from your assessment', 'nav', 'results') + '</div>' +
       '<p class="gd-muted">' + act('Download the detailed written report (PDF)', 'download-detail', '', 'linkbtn') + '</p>' +
       '<div class="gd-split gd-split-even"><section class="gd-card"><h2>Decided</h2>' + (made.length ? made.map(function (d) { return '<button type="button" class="gd-row" data-action="g-decide" data-value="' + esc(d.id) + '"><span>' + esc(d.title.replace(/\?$/, '')) + '</span><small>' + esc(d.chosen.label) + '</small></button>'; }).join('') : '<p class="gd-muted">Your choices will collect here.</p>') + '</section>' +
       '<section class="gd-card"><h2>Your look</h2>' + (brand ? '<span class="gd-preview" style="background:' + esc(brand.chosen.palette[0]) + ';color:' + esc(brand.chosen.palette[3]) + '"><b>' + esc(g.practiceName || 'Your Practice') + '</b><i style="color:' + esc(brand.chosen.palette[2]) + '">AESTHETICS</i></span>' + swatches(brand.chosen.palette) + '<p class="gd-muted">' + brand.chosen.palette.map(esc).join(' · ') + '</p>' + act('Download logo', 'g-logo', '', 'linkbtn') : '<p class="gd-muted">Unlocks with Branding.</p>') + '</section>' +
@@ -241,5 +241,44 @@
     return head + (inv.count ? list + addPanel : addPanel) + '<p class="gd-fine">A simple count for your own use, saved in this browser. Photos stay on this device. Keep lot numbers, expiry dates and client records in your clinical system.</p></div>';
   }
 
-  root.MMGuideView = { home: home, inventory: inventoryView, menu: menuView, area: areaView, decide: decideView, moment: momentView, plan: planView, comply: complyView, practice: practiceView, fmt: fmt };
+
+  function money(n) { return '$' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 0 }); }
+  /* Today's first card: how ready she is, whether her date is at risk, and her numbers so far. */
+  function readyCard(g, ctx) {
+    var t = g.timing, m = ctx && ctx.money;
+    var tiles = m ? '<div class="gd-money"><button type="button" class="gd-tile" data-action="nav" data-value="costs"><small>Priced so far to open</small><strong>' + money(m.toOpen) + '</strong><small>' + (m.toOpenUnknown ? m.toOpenUnknown + ' still to price' : 'All priced') + '</small></button><button type="button" class="gd-tile" data-action="nav" data-value="costs"><small>Each month so far</small><strong>' + money(m.monthly) + '</strong><small>' + (m.monthlyUnknown ? m.monthlyUnknown + ' still to price' : 'All priced') + '</small></button></div>' : '';
+    return '<section class="gd-card gd-ready"><div class="gd-ready-top"><strong>Your opening readiness</strong>' + (t.status === 'tight' ? '<span class="gd-tag is-warn">At risk</span>' : t.status === 'ok' ? '<span class="gd-tag is-ok">On track</span>' : '') + '</div><p class="gd-ready-num">' + g.readiness.percent + '%</p><div class="gd-bar" role="progressbar" aria-label="Opening readiness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + g.readiness.percent + '"><span style="width:' + g.readiness.percent + '%"></span></div><p class="gd-muted">' + esc(t.text) + '</p>' + tiles + '</section>';
+  }
+  /* My plan: the whole road in one list. */
+  function myPlanView(g) {
+    var row = function (n, title, sub, pct, action, value, state) { return '<button type="button" class="gd-phase is-' + state + '" data-action="' + action + '" data-value="' + esc(value) + '"><span class="gd-phase-n">' + (state === 'done' ? '✓' : n) + '</span><span class="gd-phase-main"><strong>' + esc(title) + '</strong><small>' + esc(sub) + '</small><span class="gd-bar"><span style="width:' + pct + '%"></span></span></span><span class="gd-phase-pct">' + (state === 'locked' ? 'Later' : pct + '%') + '</span></button>'; };
+    var m = g.menu, rows = [row(1, 'Define your practice', m.done ? 'Opening with ' + (m.now.map(function (x) { return x.name; }).join(', ') || 'nothing yet') : 'Choose what you open with', m.done ? 100 : 0, m.needsServices ? 'edit' : 'g-menu', '', m.done ? 'done' : g.next && g.next.kind === 'menu' ? 'next' : 'open')];
+    g.areas.forEach(function (a, i) { rows.push(row(i + 2, a.name, a.headline, a.total ? Math.round(a.doneCount / a.total * 100) : 0, 'g-area', a.id, a.status)); });
+    var c = g.complySummary;
+    rows.push(row(g.areas.length + 2, 'Paperwork', c.onFile + ' of ' + c.total + ' on file', c.total ? Math.round(c.onFile / c.total * 100) : 0, 'nav', 'comply', c.total && c.onFile === c.total ? 'done' : 'open'));
+    return '<div class="gd"><header class="gd-head"><div><p class="gd-eyebrow">My plan</p><h1>Your road to opening.</h1></div><div class="gd-monthnav">' + act('Calendar', 'nav', 'plan', 'gd-chip') + act('Paperwork', 'nav', 'comply', 'gd-chip') + '</div></header><section class="gd-card gd-phases">' + rows.join('') + '</section></div>';
+  }
+  /* My stack: everything she uses, owns or still has to choose, in one list. */
+  function stackView(g, ctx) {
+    ctx = ctx || {};
+    var rows = [];
+    g.areas.forEach(function (a) { a.decisions.forEach(function (d) {
+      var o = d.chosen && d.chosen.option !== 'other' ? d.options.find(function (x) { return x.id === d.chosen.option; }) : null;
+      var status = d.status === 'made' ? ['Chosen', 'is-ok'] : d.status === 'settled' ? ['Already have', 'is-ok'] : a.locked ? ['Later', ''] : ['Decision needed', 'is-warn'];
+      rows.push('<button type="button" class="gd-stack" data-action="g-decide" data-value="' + esc(d.id) + '">' + (o ? logo(o) : picture('boxes')) + '<span class="gd-stack-main"><strong>' + esc(d.chosen ? d.chosen.label : d.title.replace(/\?$/, '')) + '</strong><small>' + esc(a.name) + (d.chosen ? ' · ' + d.title.replace(/\?$/, '') : '') + '</small></span><span class="gd-tag ' + status[1] + '">' + status[0] + '</span></button>');
+    }); });
+    var owned = (ctx.owned || []).map(function (label) { return '<div class="gd-stack">' + picture('boxes') + '<span class="gd-stack-main"><strong>' + esc(label) + '</strong><small>From your answers</small></span><span class="gd-tag is-ok">Already have</span></div>'; }).join('');
+    var insight = ctx.hasBooking ? '<section class="gd-note"><div><div><strong>You already have a booking tool.</strong><p>Check what its plan includes before you pay for another subscription.</p></div></div></section>' : '';
+    return '<div class="gd"><header class="gd-head"><div><p class="gd-eyebrow">My stack</p><h1>What you use and what you still choose.</h1></div></header>' + insight + '<section class="gd-card gd-stack-list">' + rows.join('') + owned + '</section>' +
+      '<section class="gd-card"><div class="gd-ready-top"><strong>Machines, products and supplies</strong>' + act(ctx.inventoryCount ? 'Open my inventory (' + ctx.inventoryCount + ')' : 'Start my inventory', 'nav', 'inventory', 'btn secondary') + '</div></section></div>';
+  }
+  /* Costs: her own numbers in, monthly overhead and break-even out. */
+  function simulatorView(sim) {
+    var i = sim.inputs, field = function (name, label) { return '<label>' + label + '<span class="gd-dollar"><input type="number" name="' + name + '" min="0" max="1000000" step="1" inputmode="decimal" value="' + (i[name] === null ? '' : i[name]) + '"></span></label>'; };
+    var out = sim.monthly > 0 ? '<div class="gd-money"><div class="gd-tile"><small>Monthly overhead' + (sim.complete ? '' : ' so far') + '</small><strong>' + money(sim.monthly) + '</strong></div><div class="gd-tile"><small>Yearly overhead' + (sim.complete ? '' : ' so far') + '</small><strong>' + money(sim.annual) + '</strong></div></div>' : '';
+    var even = sim.losing ? '<p class="gd-suggest"><strong>Each treatment costs more than it earns.</strong> Raise the price or lower the cost per treatment.</p>' : sim.treatments !== null ? '<p class="gd-suggest"><strong>' + sim.treatments + ' treatment' + (sim.treatments === 1 ? '' : 's') + ' a month</strong> covers your overhead. That is before paying yourself, taxes and loan payments.</p>' : '';
+    return '<div class="gd gd-sim"><header class="gd-head"><div><p class="gd-eyebrow">Costs</p><h1>What will it take to stay open?</h1><p class="gd-lead">Put in your own numbers. Change one and see what it does.</p></div></header><section class="gd-card"><form class="gd-sim-form" data-form="g-sim" data-id="">' + field('rent', 'Rent each month') + field('software', 'Software each month') + field('insurance', 'Insurance each month') + field('other', 'Other monthly bills') + field('price', 'Price of one treatment') + field('variable', 'Supplies used per treatment') + '<button class="btn" type="submit">Work it out</button></form>' + out + even + '<p class="gd-fine">Your numbers only. Nothing here is an estimate from us, and a blank is not counted as zero.</p></section></div>';
+  }
+
+  root.MMGuideView = { home: home, myPlan: myPlanView, stack: stackView, simulator: simulatorView, inventory: inventoryView, menu: menuView, area: areaView, decide: decideView, moment: momentView, plan: planView, comply: complyView, practice: practiceView, fmt: fmt };
 })(typeof globalThis === 'object' ? globalThis : this);

@@ -334,12 +334,19 @@
     comply.forEach(function (c) { if (c.status === 'onfile' && c.renews) events.push({ date: c.renews, title: 'Renew: ' + c.title, kind: 'date', ref: c.id }); });
     if (opening) events.push({ date: opening, title: 'Opening day', kind: 'opening' });
     events.sort(function (x, y) { return x.date < y.date ? -1 : x.date > y.date ? 1 : x.title < y.title ? -1 : 1; });
+    /* Is her date realistic? An honest read from what is still open, never a promise. */
+    var stillOpen = areas.filter(function (a) { return !a.done; }).length, daysLeft = opening ? daysBetween(asOf, opening) : null;
+    var timing = !opening ? { status: 'none', text: 'Set your opening date and we will tell you if it looks realistic.' }
+      : daysLeft < stillOpen * 14 ? { status: 'tight', text: 'Your opening date may need to move. ' + stillOpen + ' area' + (stillOpen === 1 ? ' is' : 's are') + ' still open.' }
+        : { status: 'ok', text: 'Your date looks reachable at this pace.' };
+    var needTotal = areas.reduce(function (n, a) { return n + a.total; }, 0), needDone = areas.reduce(function (n, a) { return n + a.doneCount; }, 0);
+    var readiness = { done: needDone, total: needTotal, percent: needTotal ? Math.round(needDone / needTotal * 100) : 0 };
     var weekEnd = addDays(asOf, 7);
     // Until her menu is set, nothing else competes with it on Today.
     var thisWeek = menuFirst ? [] : events.filter(function (e) { return e.kind === 'step' && e.date <= weekEnd; }).slice(0, 5);
 
     return {
-      version: VERSION, knowledgeId: k.id, asOf: asOf, menu: menu, startedOn: start, openingDate: opening, openingAssumed: assumed,
+      version: VERSION, knowledgeId: k.id, asOf: asOf, menu: menu, timing: timing, readiness: readiness, startedOn: start, openingDate: opening, openingAssumed: assumed,
       weeksToOpening: opening ? Math.max(0, Math.ceil(daysBetween(asOf, opening) / 7)) : null,
       areas: areas, litCount: areas.filter(function (a) { return a.done; }).length,
       nextAreaId: nextArea ? nextArea.id : '', next: next, blanks: blanks, homeBlanks: homeBlanks, thisWeek: thisWeek, events: events,
@@ -422,6 +429,17 @@
     return out.join('\r\n') + '\r\n';
   }
 
+  /* The cost simulator: her own numbers in, monthly overhead and break-even out. Nothing is assumed. */
+  function simulate(raw) {
+    var r = obj(raw), inputs = {};
+    ['rent', 'software', 'insurance', 'other', 'price', 'variable'].forEach(function (key) { var n = Number(r[key]); inputs[key] = Number.isFinite(n) && String(r[key]).trim() !== '' ? Math.min(1000000, Math.max(0, Math.round(n * 100) / 100)) : null; });
+    var fixed = ['rent', 'software', 'insurance', 'other'], entered = fixed.filter(function (key) { return inputs[key] !== null; });
+    var monthly = entered.reduce(function (n, key) { return n + inputs[key]; }, 0);
+    var margin = inputs.price !== null && inputs.variable !== null ? inputs.price - inputs.variable : inputs.price;
+    var treatments = entered.length && monthly > 0 && margin !== null && margin > 0 ? Math.ceil(monthly / margin) : null;
+    return { inputs: inputs, complete: entered.length === fixed.length, monthly: Math.round(monthly * 100) / 100, annual: Math.round(monthly * 12 * 100) / 100, margin: margin, treatments: treatments, losing: margin !== null && inputs.price !== null && margin <= 0 };
+  }
+
   /* A plain wordmark she can use on day one. Text only; no font files are embedded. */
   function logoSvg(name, palette) {
     var clean = String(name || '').replace(/[<>&"']/g, '').trim().slice(0, 40) || 'Your Practice';
@@ -433,5 +451,5 @@
       '<text x="400" y="215" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" letter-spacing="7" fill="' + colours[2] + '">AESTHETICS</text></svg>';
   }
 
-  return { VERSION: VERSION, emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
+  return { VERSION: VERSION, emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
 });

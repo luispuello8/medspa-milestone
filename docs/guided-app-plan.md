@@ -35,6 +35,8 @@ Added in the fourth pass: options may carry `price` and `priceCheckedOn` (the va
 
 Added in the fifth pass, from the practitioner interview: steps may be `canWait` and areas list what can wait (`later`); `states` in `guide.json` holds official links per state, checked in a browser, with national directories as the fallback; a step may point at a state link (`stateLink`). The slim inventory is its own pure module, `public/launch-inventory.js`, stored at `work.inventory`; photos are shrunk in the browser and kept in IndexedDB on her device, and are not sent to the server.
 
+Added in the sixth pass: the five-tab shape (Today, My plan, My stack, Costs, Practice); `guide.readiness` and `guide.timing`; `MMGuide.simulate` for the cost simulator (stored at `work.sim`); step assignment (`MMGuide.assignStep`, names kept local); and two content corrections from the research review (Aesthetic Record is the pick only for injectables or laser; Face Reality's credit is described without a threshold).
+
 Still open from the proposal: uploads, email reminders, and merging the libraries into the engine snapshot.
 
 ## Where the engine stands
