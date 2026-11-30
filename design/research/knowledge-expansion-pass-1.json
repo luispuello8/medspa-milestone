@@ -1,0 +1,1052 @@
+{
+  "schemaVersion": 1,
+  "status": "draft_pending_review",
+  "asOf": "2026-11-30",
+  "sourceCount": 40,
+  "sources": [
+    {
+      "id": "exp1:fda-filler",
+      "url": "https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/fda-approved-dermal-fillers",
+      "shows": [
+        "not all of the dermal fillers listed in the above-linked database are currently marketed"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Regulatory source, not supplier catalog. Verify exact US product/label/market status.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:fda-botox-counterfeit",
+      "url": "https://www.fda.gov/drugs/drug-alerts-and-statements/counterfeit-version-botox-found-multiple-states",
+      "shows": [
+        "purchase those products only from authorized sources"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Authorized-source guardrail for prescription drugs.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:fda-peels",
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-warns-against-purchasing-or-using-chemical-peel-skin-products-without-professional-supervision",
+      "shows": [
+        "The agency has not approved any chemical peel products"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Do not describe peels as FDA-approved; scope and professional supervision must be verified.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:fda-rf",
+      "url": "https://www.fda.gov/medical-devices/safety-communications/potential-risks-certain-uses-radiofrequency-rf-microneedling-fda-safety-communication",
+      "shows": [
+        "RF microneedling is a medical procedure, not a cosmetic treatment"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Separate from ordinary microneedling; check specific device clearance and active safety communications.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:fda-body",
+      "url": "https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/non-invasive-body-contouring-technologies",
+      "shows": [
+        "non-surgical procedures that do not remove any tissue"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Separate noninvasive technology classes from injectable/body augmentation.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:ma-advisory",
+      "url": "https://www.mass.gov/advisory/medical-spa-services-advisory",
+      "shows": [
+        "unless otherwise exempt."
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Facility licensure depends on applicable ownership and practice circumstances. No automated exemption determination.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:osha-bbp",
+      "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1030",
+      "shows": [
+        "The Exposure Control Plan shall be reviewed and updated at least annually"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Employer standard where occupational exposure applies; separate jurisdiction/employment applicability.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:botox",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=485d9b71-6881-42c5-a620-a4360c7192ab",
+      "shows": [
+        "BOTOX COSMETIC",
+        "Packager: Allergan, Inc.",
+        "BLA103000"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Identity only, not purchasing authorization.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:xeomin",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ccdc3aae-6e2d-4cd0-a51c-8375bfee9458",
+      "shows": [
+        "XEOMIN (incobotulinumtoxinA)",
+        "Packager: Merz Pharmaceuticals, LLC"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Label updated July 10 2026; distinguish labeler/packager from seller.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:daxxify",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3aaa6e14-a3f7-4fb2-b9f9-d3a9c3ae1f74",
+      "shows": [
+        "daxibotulinumtoxinA-lanm",
+        "Packager: Revance Therapeutics, Inc."
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Label updated November 4 2026.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:letybo",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=910e5d0e-4d0b-4de8-8e2d-97879a044181",
+      "shows": [
+        "LETYBO (letibotulinumtoxinA-wlbg)",
+        "Packager: Hugel, Inc."
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Identity only.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:jeuveau",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=17a914c1-e54b-4b50-965d-b0fd9111bba4",
+      "shows": [
+        "JEUVEAU (prabotulinumtoxinA-xvfs)",
+        "Packager: Evolus, Inc."
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Identity only.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:dysport",
+      "url": "https://nctr-crs.fda.gov/fdalabel/ui/spl-summaries/criteria/437836",
+      "shows": [
+        "Dysport",
+        "125274"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "FDA label search; obtain exact product label on independent review.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:galderma-us",
+      "url": "https://www.galderma.com/us/at-a-glance",
+      "shows": [
+        "Restylane®",
+        "Sculptra®"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "US brand-family identities, not variant or authorized distributor details.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:sculptra",
+      "url": "https://www.fda.gov/medical-devices/recently-approved-devices/sculptra-p030050s039",
+      "shows": [
+        "Product Name:",
+        "Sculptra",
+        "Q-Med AB"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Specific regulatory record; current labeling and distributor still require review.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:rha",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?ID=P170002S041",
+      "shows": [
+        "RHA 2, RHA 3, RHA 4",
+        "Teoxane S.A."
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "PMA supplement, not comprehensive original indication or current stock.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:vi-account",
+      "url": "https://join.vipeel.com/",
+      "shows": [
+        "There is a minimum opening order of $2,500.",
+        "estheticians must have a Medical Director supervising their practice."
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Vendor eligibility and minimum, not statute or complete startup budget.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:vi-provider",
+      "url": "https://vipeel.com/pages/become-a-vi-provider",
+      "shows": [
+        "VI Peel Professional Treatments",
+        "VI Derm Clinical Skincare"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Professional program identity.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:pca-about",
+      "url": "https://pcaskin.com/pages/about-us",
+      "shows": [
+        "sold exclusively to PCA SKIN certified professionals"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Vendor professional certification policy; minimum and prices unknown.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:pca-contact",
+      "url": "https://pcaskin.com/pages/contact",
+      "shows": [
+        "Are you a licensed professional?",
+        "opening a professional account"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Official professional support exists. Do not infer pricing.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:skin-script-peels",
+      "url": "https://skinscript.com/shop/chemical-peels/",
+      "shows": [
+        "Glycolic Peel",
+        "Lactic Peel",
+        "Pro Bundle – The Peels",
+        "Please login to view price and purchase"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Existing brand; professional account-only pricing.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:skin-script-faq",
+      "url": "https://skinscript.com/faqs/",
+      "shows": [
+        "We do not have any order requirements.",
+        "Physician, Registered Nurse, and Nurse Practitioner licenses are accepted"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "General account conditions, product-specific credential requirements may differ.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:skin-script-glycolic",
+      "url": "https://skinscript.com/product/30-glycolic-peel/",
+      "shows": [
+        "Professional Use Only",
+        "requires an active aesthetic or cosmetology license on file"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Specific product purchasing policy differs from general brand account policy. No automatic scope determination.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:dermalogica-peel",
+      "url": "https://www.dermalogica.com/pages/pro-power-peel",
+      "shows": [
+        "pro power peel",
+        "30 minutes / 60 minutes"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Professional treatment identity; no professional pricing or exact package evidence.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:glymed-account",
+      "url": "https://prod.glymedplus.com/become-pro",
+      "shows": [
+        "with no minimum order"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Professional account policy.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:glymed-peels",
+      "url": "https://glymed.global/collections/peel",
+      "shows": [
+        "Professional Oxygen Regenerative Solution",
+        "Professional 5-Berry Solution",
+        "Professional Jessner Solution"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Global catalog. Hold US availability, account and price until separate confirmation.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:glownar-oxygen",
+      "url": "https://glownar.com/products/oxystream-2-in-1-system?_pos=1&_psq=oxystream&_ss=e&_v=1.0",
+      "shows": [
+        "Oxystream 2.0",
+        "SKU: 9003",
+        "$499.00 USD",
+        "$399.00 USD"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Crossed-out reference amount and promotional displayed price; regular status and variant need direct checkout/price review.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:zemits-microcurrent",
+      "url": "https://zemits.com/collections/microcurrent-facial-machines",
+      "shows": [
+        "Zemits Adrinox 2.0",
+        "$1,990.00",
+        "$2,490.00",
+        "Zemits VivoTite",
+        "$199.00"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Collection price candidates, not verified normal price per model. No equivalence between portable and larger equipment.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:skinact-diamond",
+      "url": "https://www.spaandequipment.com/collections/diamond-microdermabrasion-machines",
+      "shows": [
+        "Diamond Microdermabrasion Skin Care Unit",
+        "$899.00"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Existing MMV-016, not new item; confirm exact model, accessories and fit.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:earthlite-portable",
+      "url": "https://www.earthlite.com/massage/massage-tables/massage-table-packages.html?brands=17091",
+      "shows": [
+        "Harmony DX™ Portable Massage Table Package",
+        "Regular Price $449.00",
+        "Avalon XD™ Massage Table Package - Tilt Top",
+        "Regular Price $699.00"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Previously researched models; starting configuration only.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:menu-kb",
+      "url": "https://kbaestheticschicago.glossgenius.com/services",
+      "shows": [
+        "Vi Chemical Peel- Face",
+        "$350",
+        "45 min"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Face, variant unspecified.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:menu-land",
+      "url": "https://landaesthetics.glossgenius.com/services",
+      "shows": [
+        "VI Peel",
+        "$350",
+        "60 min"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Variant and area not explicitly identified; keep separate.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:menu-holistica",
+      "url": "https://holisticadenver.glossgenius.com/services",
+      "shows": [
+        "Sorella Chemical Peel",
+        "$130",
+        "30 min"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Sorella named treatment; not comparable to VI Peel.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:menu-eden",
+      "url": "https://edenesthetics.glossgenius.com/services",
+      "shows": [
+        "The Glow Peel | Chemical Peel",
+        "$95",
+        "40 min",
+        "The Buff | Mircroderm Facial",
+        "$85"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Separate treatment menu observations.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:menu-tiarra",
+      "url": "https://tiarralittle.glossgenius.com/services",
+      "shows": [
+        "Microdermasion Facial",
+        "$120",
+        "Chemical Peel",
+        "$160",
+        "60 min"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Names as written; separate services.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:menu-sugah",
+      "url": "https://sugahmamabeauty.glossgenius.com/services",
+      "shows": [
+        "Bio RePeel Chemical Peel",
+        "$300",
+        "60 min",
+        "Microdermabrasion",
+        "$150",
+        "90 min"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Separate observations, brand and duration differ.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:menu-vee",
+      "url": "https://veeluxespa.glossgenius.com/",
+      "shows": [
+        "Chemical Peel",
+        "$300",
+        "60 min"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Full listed visit price, deposit not counted separately; branded type not named.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:menu-radiant",
+      "url": "https://app.acuityscheduling.com/schedule/b3459cdc",
+      "shows": [
+        "VI Peel Original",
+        "$310.00",
+        "VI Peel Precision Plus",
+        "$360.00"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "City/state not verified. Hold from comparable menu dataset.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:menu-aspire",
+      "url": "https://denvermedispa.com/services/botox-denver/",
+      "shows": [
+        "20 or more units",
+        "$13 per unit",
+        "19 units or fewer",
+        "$15 per unit"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Conditional per-unit prices, not single-visit price; hold pending unit-basis schema.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    },
+    {
+      "id": "exp1:menu-happy",
+      "url": "https://happyclinicdenver.com/pricing",
+      "shows": [
+        "Returning Patient",
+        "$11/u (Dysport)",
+        "$12/u (Botox)"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Product-specific per-unit rates; never compare toxin units across brands.",
+      "evidenceMode": "public_web_text_pending_independent_browser"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "candidate:botox-cosmetic",
+      "name": "BOTOX Cosmetic",
+      "brand": "Allergan",
+      "kind": "neurotoxin",
+      "source": "exp1:botox",
+      "status": "held",
+      "priceKind": "unknown",
+      "amount": null,
+      "market": "US except GlyMed global listing",
+      "clinicalEligibility": "not determined",
+      "note": "Identity / evidence candidate only. No new purchase, clinical protocol, or automated downstream requirement."
+    },
+    {
+      "id": "candidate:xeomin",
+      "name": "Xeomin",
+      "brand": "Merz Pharmaceuticals",
+      "kind": "neurotoxin",
+      "source": "exp1:xeomin",
+      "status": "held",
+      "priceKind": "unknown",
+      "amount": null,
+      "market": "US except GlyMed global listing",
+      "clinicalEligibility": "not determined",
+      "note": "Identity / evidence candidate only. No new purchase, clinical protocol, or automated downstream requirement."
+    },
+    {
+      "id": "candidate:daxxify",
+      "name": "Daxxify",
+      "brand": "Revance Therapeutics",
+      "kind": "neurotoxin",
+      "source": "exp1:daxxify",
+      "status": "held",
+      "priceKind": "unknown",
+      "amount": null,
+      "market": "US except GlyMed global listing",
+      "clinicalEligibility": "not determined",
+      "note": "Identity / evidence candidate only. No new purchase, clinical protocol, or automated downstream requirement."
+    },
+    {
+      "id": "candidate:letybo",
+      "name": "Letybo",
+      "brand": "Hugel",
+      "kind": "neurotoxin",
+      "source": "exp1:letybo",
+      "status": "held",
+      "priceKind": "unknown",
+      "amount": null,
+      "market": "US except GlyMed global listing",
+      "clinicalEligibility": "not determined",
+      "note": "Identity / evidence candidate only. No new purchase, clinical protocol, or automated downstream requirement."
+    },
+    {
+      "id": "candidate:jeuveau",
+      "name": "Jeuveau",
+      "brand": "Evolus",
+      "kind": "neurotoxin",
+      "source": "exp1:jeuveau",
+      "status": "held",
+      "priceKind": "unknown",
+      "amount": null,
+      "market": "US except GlyMed global listing",
+      "clinicalEligibility": "not determined",
+      "note": "Identity / evidence candidate only. No new purchase, clinical protocol, or automated downstream requirement."
+    },
+    {
+      "id": "candidate:dysport",
+      "name": "Dysport",
+      "brand": "Galderma US portfolio; exact labeler to confirm",
+      "kind": "neurotoxin",
+      "source": "exp1:dysport",
+      "status": "held",
+      "priceKind": "unknown",
+      "amount": null,
+      "market": "US except GlyMed global listing",
+      "clinicalEligibility": "not determined",
+      "note": "Identity / evidence candidate only. No new purchase, clinical protocol, or automated downstream requirement."
+    },
+    {
+      "id": "candidate:restylane-family",
+      "name": "Restylane family",
+      "brand": "Galderma",
+      "kind": "filler-family",
+      "source": "exp1:galderma-us",
+      "status": "held",
+      "priceKind": "unknown",
+      "amount": null,
+      "market": "US except GlyMed global listing",
+      "clinicalEligibility": "not determined",
+      "note": "Identity / evidence candidate only. No new purchase, clinical protocol, or automated downstream requirement."
+    },
+    {
+      "id": "candidate:sculptra",
+      "name": "Sculptra",
+      "brand": "Q-Med AB applicant; Galderma brand",
+      "kind": "biostimulator",
+      "source": "exp1:sculptra",
+      "status": "held",
+      "priceKind": "unknown",
+      "amount": null,
+      "market": "US except GlyMed global listing",
+      "clinicalEligibility": "not determined",
+      "note": "Identity / evidence candidate only. No new purchase, clinical protocol, or automated downstream requirement."
+    },
+    {
+      "id": "candidate:rha-family",
+      "name": "RHA 2, RHA 3, RHA 4",
+      "brand": "Teoxane S.A. applicant",
+      "kind": "filler-family",
+      "source": "exp1:rha",
+      "status": "held",
+      "priceKind": "unknown",
+      "amount": null,
+      "market": "US except GlyMed global listing",
+      "clinicalEligibility": "not determined",
+      "note": "Identity / evidence candidate only. No new purchase, clinical protocol, or automated downstream requirement."
+    },
+    {
+      "id": "candidate:vi-peel-professional",
+      "name": "VI Peel Professional Treatments",
+      "brand": "Vitality Institute",
+      "kind": "peel-family",
+      "source": "exp1:vi-provider",
+      "status": "held",
+      "priceKind": "unknown",
+      "amount": null,
+      "market": "US except GlyMed global listing",
+      "clinicalEligibility": "not determined",
+      "note": "Identity / evidence candidate only. No new purchase, clinical protocol, or automated downstream requirement."
+    },
+    {
+      "id": "candidate:pca-professional-peels",
+      "name": "PCA SKIN professional peel line",
+      "brand": "PCA SKIN",
+      "kind": "peel-family",
+      "source": "exp1:pca-about",
+      "status": "held",
+      "priceKind": "unknown",
+      "amount": null,
+      "market": "US except GlyMed global listing",
+      "clinicalEligibility": "not determined",
+      "note": "Identity / evidence candidate only. No new purchase, clinical protocol, or automated downstream requirement."
+    },
+    {
+      "id": "candidate:skin-script-glycolic",
+      "name": "Glycolic Peel",
+      "brand": "brand:skin-script",
+      "kind": "peel",
+      "source": "exp1:skin-script-glycolic",
+      "status": "held",
+      "priceKind": "unknown",
+      "amount": null,
+      "market": "US except GlyMed global listing",
+      "clinicalEligibility": "not determined",
+      "note": "Identity / evidence candidate only. No new purchase, clinical protocol, or automated downstream requirement."
+    },
+    {
+      "id": "candidate:skin-script-lactic",
+      "name": "Lactic Peel",
+      "brand": "brand:skin-script",
+      "kind": "peel",
+      "source": "exp1:skin-script-peels",
+      "status": "held",
+      "priceKind": "unknown",
+      "amount": null,
+      "market": "US except GlyMed global listing",
+      "clinicalEligibility": "not determined",
+      "note": "Identity / evidence candidate only. No new purchase, clinical protocol, or automated downstream requirement."
+    },
+    {
+      "id": "candidate:skin-script-peels-bundle",
+      "name": "Pro Bundle – The Peels",
+      "brand": "brand:skin-script",
+      "kind": "bundle",
+      "source": "exp1:skin-script-peels",
+      "status": "held",
+      "priceKind": "unknown",
+      "amount": null,
+      "market": "US except GlyMed global listing",
+      "clinicalEligibility": "not determined",
+      "note": "Identity / evidence candidate only. No new purchase, clinical protocol, or automated downstream requirement."
+    },
+    {
+      "id": "candidate:dermalogica-pro-power-peel",
+      "name": "Pro Power Peel",
+      "brand": "brand:dermalogica",
+      "kind": "peel-family",
+      "source": "exp1:dermalogica-peel",
+      "status": "held",
+      "priceKind": "unknown",
+      "amount": null,
+      "market": "US except GlyMed global listing",
+      "clinicalEligibility": "not determined",
+      "note": "Identity / evidence candidate only. No new purchase, clinical protocol, or automated downstream requirement."
+    },
+    {
+      "id": "candidate:glymed-peels",
+      "name": "Professional peel collection",
+      "brand": "brand:glymed",
+      "kind": "peel-family",
+      "source": "exp1:glymed-peels",
+      "status": "held",
+      "priceKind": "unknown",
+      "amount": null,
+      "market": "US except GlyMed global listing",
+      "clinicalEligibility": "not determined",
+      "note": "Identity / evidence candidate only. No new purchase, clinical protocol, or automated downstream requirement."
+    },
+    {
+      "id": "candidate:glownar-oxystream",
+      "name": "Oxystream 2.0",
+      "brand": "brand:glownar",
+      "kind": "device",
+      "source": "exp1:glownar-oxygen",
+      "status": "held",
+      "priceKind": "unverified-public",
+      "amount": null,
+      "market": "US except GlyMed global listing",
+      "clinicalEligibility": "not determined",
+      "note": "Identity / evidence candidate only. No new purchase, clinical protocol, or automated downstream requirement."
+    },
+    {
+      "id": "candidate:zemits-adrinox",
+      "name": "Adrinox 2.0",
+      "brand": "brand:zemits",
+      "kind": "device",
+      "source": "exp1:zemits-microcurrent",
+      "status": "held",
+      "priceKind": "unverified-public",
+      "amount": null,
+      "market": "US except GlyMed global listing",
+      "clinicalEligibility": "not determined",
+      "note": "Identity / evidence candidate only. No new purchase, clinical protocol, or automated downstream requirement."
+    },
+    {
+      "id": "candidate:zemits-vivotite",
+      "name": "VivoTite",
+      "brand": "brand:zemits",
+      "kind": "device",
+      "source": "exp1:zemits-microcurrent",
+      "status": "held",
+      "priceKind": "unverified-public",
+      "amount": null,
+      "market": "US except GlyMed global listing",
+      "clinicalEligibility": "not determined",
+      "note": "Identity / evidence candidate only. No new purchase, clinical protocol, or automated downstream requirement."
+    },
+    {
+      "id": "candidate:skinact-diamond-existing",
+      "name": "Diamond Microdermabrasion Skin Care Unit",
+      "brand": "brand:skinact",
+      "kind": "existing-ledger",
+      "source": "exp1:skinact-diamond",
+      "status": "held",
+      "priceKind": "unverified-public",
+      "amount": null,
+      "market": "US except GlyMed global listing",
+      "clinicalEligibility": "not determined",
+      "ledger": "MMV-016",
+      "note": "Identity / evidence candidate only. No new purchase, clinical protocol, or automated downstream requirement."
+    }
+  ],
+  "accountObservations": [
+    {
+      "brandCandidate": "VI Peel",
+      "source": "exp1:vi-account",
+      "minimumOpeningOrder": 2500,
+      "currency": "USD",
+      "basis": "Vendor opening-order threshold, not product price",
+      "status": "draft"
+    },
+    {
+      "brand": "brand:skin-script",
+      "source": "exp1:skin-script-faq",
+      "minimumOrderRequired": false,
+      "status": "draft"
+    },
+    {
+      "brand": "brand:glymed",
+      "source": "exp1:glymed-account",
+      "minimumOrderRequired": false,
+      "status": "draft"
+    }
+  ],
+  "marketObservations": [
+    {
+      "id": "price:exp1-kb-vi",
+      "service": "peels",
+      "practice": "KB Aesthetics Chicago",
+      "city": "Chicago",
+      "state": "IL",
+      "label": "Vi Chemical Peel- Face",
+      "amount": 350,
+      "minutes": 45,
+      "basis": "VI Peel, face; variant not stated",
+      "source": "exp1:menu-kb",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Public posted single visit. Verify amount belongs to named treatment; preserve distinct basis."
+    },
+    {
+      "id": "price:exp1-land-vi",
+      "service": "peels",
+      "practice": "LAND AESTHETICS",
+      "city": "Denver",
+      "state": "CO",
+      "label": "VI Peel",
+      "amount": 350,
+      "minutes": 60,
+      "basis": "VI Peel; area and variant not stated",
+      "source": "exp1:menu-land",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Public posted single visit. Verify amount belongs to named treatment; preserve distinct basis."
+    },
+    {
+      "id": "price:exp1-holistica-sorella",
+      "service": "peels",
+      "practice": "Holistica Skincare & Massage",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Sorella Chemical Peel",
+      "amount": 130,
+      "minutes": 30,
+      "basis": "Sorella chemical peel, 30-minute visit",
+      "source": "exp1:menu-holistica",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Public posted single visit. Verify amount belongs to named treatment; preserve distinct basis."
+    },
+    {
+      "id": "price:exp1-eden-glow",
+      "service": "peels",
+      "practice": "Eden Esthetics",
+      "city": "Denver",
+      "state": "CO",
+      "label": "The Glow Peel | Chemical Peel",
+      "amount": 95,
+      "minutes": 40,
+      "basis": "Chemical peel, brand not stated, 40-minute visit",
+      "source": "exp1:menu-eden",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Public posted single visit. Verify amount belongs to named treatment; preserve distinct basis."
+    },
+    {
+      "id": "price:exp1-tiarra-peel",
+      "service": "peels",
+      "practice": "Skin By Tiarra",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Chemical Peel",
+      "amount": 160,
+      "minutes": 60,
+      "basis": "Chemical peel, brand not stated, 60-minute visit",
+      "source": "exp1:menu-tiarra",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Public posted single visit. Verify amount belongs to named treatment; preserve distinct basis."
+    },
+    {
+      "id": "price:exp1-sugah-bio",
+      "service": "peels",
+      "practice": "Sugah Mama Beauty",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Bio RePeel Chemical Peel",
+      "amount": 300,
+      "minutes": 60,
+      "basis": "Bio RePeel, 60-minute visit",
+      "source": "exp1:menu-sugah",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Public posted single visit. Verify amount belongs to named treatment; preserve distinct basis."
+    },
+    {
+      "id": "price:exp1-vee-peel",
+      "service": "peels",
+      "practice": "VEE LUXE SPA",
+      "city": "Seattle",
+      "state": "WA",
+      "label": "Chemical Peel",
+      "amount": 300,
+      "minutes": 60,
+      "basis": "Chemical peel facial, brand not stated, 60-minute visit",
+      "source": "exp1:menu-vee",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "note": "Public posted single visit. Verify amount belongs to named treatment; preserve distinct basis."
+    },
+    {
+      "id": "price:exp1-eden-microderm",
+      "service": "skin",
+      "practice": "Eden Esthetics",
+      "city": "Denver",
+      "state": "CO",
+      "label": "The Buff | Mircroderm Facial",
+      "amount": 85,
+      "minutes": 60,
+      "basis": "Microdermabrasion facial, 60-minute visit",
+      "source": "exp1:menu-eden",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "proposedTreatment": "trt:microdermabrasion",
+      "note": "Public posted single visit. Verify amount belongs to named treatment; preserve distinct basis."
+    },
+    {
+      "id": "price:exp1-tiarra-microderm",
+      "service": "skin",
+      "practice": "Skin By Tiarra",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Microdermasion Facial",
+      "amount": 120,
+      "minutes": 60,
+      "basis": "Microdermabrasion facial, 60-minute visit",
+      "source": "exp1:menu-tiarra",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "proposedTreatment": "trt:microdermabrasion",
+      "note": "Public posted single visit. Verify amount belongs to named treatment; preserve distinct basis."
+    },
+    {
+      "id": "price:exp1-sugah-microderm",
+      "service": "skin",
+      "practice": "Sugah Mama Beauty",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Microdermabrasion",
+      "amount": 150,
+      "minutes": 90,
+      "basis": "Microdermabrasion, 90-minute visit",
+      "source": "exp1:menu-sugah",
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "proposedTreatment": "trt:microdermabrasion",
+      "note": "Public posted single visit. Verify amount belongs to named treatment; preserve distinct basis."
+    }
+  ],
+  "heldMarketObservations": [
+    {
+      "practice": "Radiant Aesthetics",
+      "source": "exp1:menu-radiant",
+      "reason": "Location not verified"
+    },
+    {
+      "practice": "Aspire Medical Spa",
+      "source": "exp1:menu-aspire",
+      "reason": "Conditional brand-specific per-unit pricing, not supported single-visit basis"
+    },
+    {
+      "practice": "Happy Clinic Denver",
+      "source": "exp1:menu-happy",
+      "reason": "Per-unit rates, not supported by current pricing UI"
+    }
+  ],
+  "proposedTaxonomy": [
+    {
+      "id": "trt:microdermabrasion",
+      "parent": "skin",
+      "status": "candidate_only",
+      "downstream": "none until independent evidence and scope review"
+    },
+    {
+      "id": "trt:oxygen-facial",
+      "parent": "skin",
+      "status": "candidate_only",
+      "downstream": "none until independent evidence and scope review"
+    },
+    {
+      "id": "trt:microcurrent",
+      "parent": "skin",
+      "status": "candidate_only",
+      "downstream": "none until independent evidence and scope review"
+    },
+    {
+      "id": "trt:enzyme-facial",
+      "parent": "skin",
+      "status": "candidate_only",
+      "downstream": "none until independent evidence and scope review"
+    },
+    {
+      "id": "trt:biostimulator",
+      "parent": "inject",
+      "status": "candidate_only",
+      "downstream": "none until independent evidence and scope review"
+    },
+    {
+      "id": "trt:rf-microneedling",
+      "parent": "devices",
+      "status": "candidate_only",
+      "downstream": "none until independent evidence and scope review"
+    },
+    {
+      "id": "trt:laser-hair-removal",
+      "parent": "devices",
+      "status": "candidate_only",
+      "downstream": "none until independent evidence and scope review"
+    },
+    {
+      "id": "trt:ipl",
+      "parent": "devices",
+      "status": "candidate_only",
+      "downstream": "none until independent evidence and scope review"
+    },
+    {
+      "id": "trt:laser-resurfacing",
+      "parent": "devices",
+      "status": "candidate_only",
+      "downstream": "none until independent evidence and scope review"
+    },
+    {
+      "id": "trt:body-contouring",
+      "parent": "body",
+      "status": "candidate_only",
+      "downstream": "none until independent evidence and scope review"
+    },
+    {
+      "id": "trt:body-tightening",
+      "parent": "body",
+      "status": "candidate_only",
+      "downstream": "none until independent evidence and scope review"
+    }
+  ],
+  "openWork": [
+    "Exact US filler variants and original PMA records; no unauthorized sources",
+    "Exact current Dysport label; labeler and commercial seller distinct",
+    "Professional-only peels and account-specific quotes; never infer legal scope from seller eligibility",
+    "Per-unit and per-syringe commercial basis requires explicit engine contract; never convert across toxin brands or calculate dose",
+    "RF, laser, body, regenerative device identity and safety requirements",
+    "Jurisdiction-specific legal review; no nationwide claims",
+    "Verified vendor image rights and exact local assets",
+    "New treatment coverage and menu comparisons across distinct practices and states"
+  ],
+  "rules": [
+    "No medication purchase links, sourcing shortcuts, dosing, clinical protocols, starting inventory quantities, clinical equivalence or treatment suitability recommendations.",
+    "Vendor claims and official safety evidence are distinct.",
+    "All sources are web text observations, pending independent browser review. No promotion into runtime knowledge.",
+    "Use existing stable brands/ledger when available; never duplicate product identity.",
+    "Do not combine memberships, promos, deposits, different durations or brand-specific units."
+  ]
+}

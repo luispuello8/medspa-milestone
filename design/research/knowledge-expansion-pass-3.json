@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "status": "draft_pending_independent_review",
+  "asOf": "2026-11-30",
+  "extends": [
+    "design/research/knowledge-expansion-pass-1.json",
+    "design/research/knowledge-expansion-pass-2.json"
+  ],
+  "sources": [
+    {
+      "id": "exp3:thermage",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K170758&board=8",
+      "shows": [
+        "Thermage FLX System and Accessories",
+        "K170758"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Identity/observed terms only; independent review required."
+    },
+    {
+      "id": "exp3:picoway",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?id=K220853",
+      "shows": [
+        "PicoWay Laser System",
+        "K220853"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Identity/observed terms only; independent review required."
+    },
+    {
+      "id": "exp3:alma-hybrid",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K251230",
+      "shows": [
+        "The Alma Hybrid Laser System",
+        "K251230"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Identity/observed terms only; independent review required."
+    },
+    {
+      "id": "exp3:trusculpt",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K223110",
+      "shows": [
+        "truSculpt iD",
+        "K223110"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Identity/observed terms only; independent review required."
+    },
+    {
+      "id": "exp3:venus-legacy",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K191528",
+      "shows": [
+        "Venus Legacy Pro Device",
+        "K191528"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Identity/observed terms only; independent review required."
+    },
+    {
+      "id": "exp3:regen-bct",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?id=BK120066",
+      "shows": [
+        "RegenKit-ATS-3",
+        "RegenKit-BCT-1 Plus",
+        "RegenKit-BCT-2 Plus",
+        "Platelet And Plasma Separator For Bone Graft Handling"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Identity/observed terms only; independent review required."
+    },
+    {
+      "id": "exp3:regen-bmc",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=BK251274",
+      "shows": [
+        "RegenBMC",
+        "Platelet And Plasma Separator For Bone Graft Handling"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Identity/observed terms only; independent review required."
+    },
+    {
+      "id": "exp3:oxystream",
+      "url": "https://glownar.com/products/oxystream-2-in-1-system?_pos=1&_psq=oxystream&_ss=e&_v=1.0",
+      "shows": [
+        "Oxystream 2.0",
+        "SKU: 9003",
+        "$499.00 USD",
+        "$399.00 USD"
+      ],
+      "readOn": "2026-11-30",
+      "status": "draft",
+      "evidenceMode": "public_web_text",
+      "note": "Identity/observed terms only; independent review required."
+    }
+  ],
+  "candidates": [
+    {
+      "id": "candidate:thermage-flx",
+      "name": "Thermage FLX System and Accessories",
+      "manufacturer": "Solta Medical",
+      "kind": "device",
+      "treatment": "trt:rf-tightening",
+      "source": "exp3:thermage",
+      "regulatoryRecord": "K170758",
+      "status": "held",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Regulatory record does not establish current availability, current label, exact marketed configuration, scope or price. Confirm before purchasing advice."
+    },
+    {
+      "id": "candidate:candela-picoway",
+      "name": "PicoWay Laser System",
+      "manufacturer": "Candela",
+      "kind": "device",
+      "treatment": "trt:laser-tattoo-removal",
+      "source": "exp3:picoway",
+      "regulatoryRecord": "K220853",
+      "status": "held",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Regulatory record does not establish current availability, current label, exact marketed configuration, scope or price. Confirm before purchasing advice."
+    },
+    {
+      "id": "candidate:alma-hybrid",
+      "name": "The Alma Hybrid Laser System",
+      "manufacturer": "Alma Lasers",
+      "kind": "device",
+      "treatment": "trt:laser-resurfacing",
+      "source": "exp3:alma-hybrid",
+      "regulatoryRecord": "K251230",
+      "status": "held",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Regulatory record does not establish current availability, current label, exact marketed configuration, scope or price. Confirm before purchasing advice."
+    },
+    {
+      "id": "candidate:cutera-trusculpt-id",
+      "name": "truSculpt iD",
+      "manufacturer": "Cutera",
+      "kind": "device",
+      "treatment": "trt:body-contouring",
+      "source": "exp3:trusculpt",
+      "regulatoryRecord": "K223110",
+      "status": "held",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Regulatory record does not establish current availability, current label, exact marketed configuration, scope or price. Confirm before purchasing advice."
+    },
+    {
+      "id": "candidate:venus-legacy-pro",
+      "name": "Venus Legacy Pro Device",
+      "manufacturer": "Venus Concept USA",
+      "kind": "device",
+      "treatment": "trt:body-tightening",
+      "source": "exp3:venus-legacy",
+      "regulatoryRecord": "K191528",
+      "status": "held",
+      "priceKind": "unknown",
+      "amount": null,
+      "clinicalEligibility": "not_determined",
+      "purchaseImplication": "none",
+      "asset": {
+        "art": "device",
+        "image": null,
+        "rights": "original_category_fallback_only"
+      },
+      "note": "Regulatory record does not establish current availability, current label, exact marketed configuration, scope or price. Confirm before purchasing advice."
+    }
+  ],
+  "nonEligibleEvidence": [
+    {
+      "id": "hold:regen-bct-bone-graft",
+      "source": "exp3:regen-bct",
+      "regulatoryRecord": "BK120066",
+      "treatments": [
+        "trt:prp",
+        "trt:prp-hair",
+        "trt:prf"
+      ],
+      "reason": "The cited classification is for bone graft handling; this record cannot establish an authorized aesthetic use. No purchasing or procedure recommendation."
+    },
+    {
+      "id": "hold:regen-bmc-bone-graft",
+      "source": "exp3:regen-bmc",
+      "regulatoryRecord": "BK251274",
+      "treatments": [
+        "trt:prp",
+        "trt:prp-hair",
+        "trt:prf"
+      ],
+      "reason": "Bone-graft-handling identity only. Not a recommended aesthetic product."
+    }
+  ],
+  "existingCandidateUpdates": [
+    {
+      "id": "candidate:glownar-oxystream",
+      "source": "exp3:oxystream",
+      "sku": "9003",
+      "regularPublicObservation": 499,
+      "promoObservation": 399,
+      "currency": "USD",
+      "status": "held",
+      "note": "Observed crossed-out public price, not confirmed delivered or professional quote. No promotional end obtained. Review exact product classification, training and suitability before recommending."
+    }
+  ],
+  "validation": "Source-linked draft; independent browser and canonical promotion not run."
+}

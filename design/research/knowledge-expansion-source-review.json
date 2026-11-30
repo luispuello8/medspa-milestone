@@ -1,0 +1,1396 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-11-30",
+  "baseRelease": "2026-11-30.library.5",
+  "status": "public_source_recheck_partial_not_canonical_publication",
+  "method": "Observed accessible public source text through web retrieval. Some pages may be cached. Exact quotes separately recorded; no credentials, checkout, independent clinical/legal review or full Playwright run. Failed attempts retain no successful date. Pending sources keep their previous draft history.",
+  "sources": [
+    {
+      "id": "exp4:skin-script-enzymes",
+      "url": "https://skinscript.com/shop/enzymes/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Blueberry Enzyme",
+        "Coconut Papaya Enzyme",
+        "Pineapple Enzyme",
+        "Please login to view price and purchase"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_text",
+      "note": "All three names and account-only price prompt appeared next to the named entries.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:skin-script-peels",
+      "url": "https://skinscript.com/shop/chemical-peels/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Glycolic Acid Peel",
+        "Lactic Acid Peel",
+        "Pro Bundle – The Peels",
+        "Please login to view price and purchase"
+      ],
+      "status": "draft",
+      "disposition": "corrected_text",
+      "note": "Exact current catalog names include Acid. No numerical price and no scope or concentration recommendation.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:skin-script-faq",
+      "url": "https://skinscript.com/faqs/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "We do not have any order requirements.",
+        "Physician, Registered Nurse, and Nurse Practitioner licenses are accepted"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_text",
+      "note": "Vendor also requires evidence of an aesthetic service menu for medical-provider accounts; account eligibility does not establish legal scope.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:vi-account",
+      "url": "https://join.vipeel.com/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "There is a minimum opening order of $2,500.",
+        "estheticians must have a Medical Director supervising their practice."
+      ],
+      "status": "draft",
+      "disposition": "confirmed_text",
+      "note": "Vendor's opening order threshold, not product price or state law.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:pca-about",
+      "url": "https://pcaskin.com/pages/about-us",
+      "readOn": "2026-11-30",
+      "shows": [
+        "sold exclusively to PCA SKIN certified professionals"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_text",
+      "note": "Account/training policy only.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:glownar-oxygen",
+      "url": "https://glownar.com/products/oxystream-2-in-1-system",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Oxystream™ 2.0",
+        "$399.00 USD",
+        "$499.00 USD",
+        "SKU: 9003"
+      ],
+      "status": "draft",
+      "disposition": "corrected_text",
+      "note": "Current product title includes trademark. $499 displayed crossed out; $399 sale. Neither is a verified professional delivered cost.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp3:oxystream",
+      "url": "https://glownar.com/products/oxystream-2-in-1-system",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Oxystream™ 2.0",
+        "SKU: 9003"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Same model as exp1:glownar-oxygen, not a new product.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:fda-zeltiq",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?id=K233732",
+      "readOn": "2026-11-30",
+      "shows": [
+        "K233732",
+        "CoolSculpting Elite System"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Identity only; retain clinical/commercial hold.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:fda-btl",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K240234",
+      "readOn": "2026-11-30",
+      "shows": [
+        "K240234",
+        "BTL-899MS"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Do not equate filing with a specific marketed EMSCULPT configuration.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:fda-ulthera-prime",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K250418",
+      "readOn": "2026-11-30",
+      "shows": [
+        "K250418",
+        "Ulthera System (UC-1 Control Unit PRIME Model 2.1)"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Exact identity only.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:fda-genius",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm?ID=K253484",
+      "readOn": "2026-11-30",
+      "shows": [
+        "K253484",
+        "LUTRONIC GENIUS"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "RF safety hold retained.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:fda-morpheus",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K231790",
+      "readOn": "2026-11-30",
+      "shows": [
+        "K231790",
+        "The InMode System with the Morpheus8 Applicators"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Separate from the 90 applicator; scope and exact configuration not established.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:fda-morpheus90",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K240017",
+      "readOn": "2026-11-30",
+      "shows": [
+        "K240017",
+        "InMode System with the Morpheus8 90 Applicator"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Separate filing; no compatibility extrapolation.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:fda-allergan",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P110033S102",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Juvéderm Voluma XC",
+        "Juvéderm Vollure XC",
+        "Juvéderm Volbella XC",
+        "Juvéderm Volux XC",
+        "SKINVIVE by Juvéderm",
+        "P110033",
+        "S102"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "PMA supplement only; no product-use, inventory or commercial advice.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:fda-restylane-variants",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P140029S056",
+      "triedOn": "2026-11-30",
+      "status": "held",
+      "disposition": "not_verified",
+      "note": "Source fetch failed; do not refresh earlier verification or promote.",
+      "shows": []
+    },
+    {
+      "id": "exp2:fda-restylane-lyft",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?ID=P040024S142",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Restylane® Lyft with Lidocaine",
+        "P040024",
+        "S142"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Identity only.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:fda-radiesse",
+      "url": "https://www.accessdata.fda.gov/SCRIPTS/cdrh/cfdocs/cfpma/pma.cfm?ID=P050052S162",
+      "readOn": "2026-11-30",
+      "shows": [
+        "RADIESSE® Injectable Implant",
+        "P050052",
+        "S162"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Identity only.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:fda-rha-eye",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?ID=P170002S050",
+      "readOn": "2026-11-30",
+      "shows": [
+        "RHA Redensity® Eye Lido",
+        "RHA Redensity® Eye",
+        "P170002",
+        "S050"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Retain separate variant identities.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp4:fda-vbeam",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K230990",
+      "readOn": "2026-11-30",
+      "shows": [
+        "K230990",
+        "Candela Vbeam Family of Pulsed Dye Lasers (Vbeam Prima, Vbeam Perfecta)"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Family index, not a new purchasable device alongside its models.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:fda-advance-warning",
+      "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/advance-esthetic-llc-729267-08252026",
+      "readOn": "2026-11-30",
+      "shows": [
+        "August 25, 2026",
+        "Zemits CrystalFrax Pro",
+        "Zemits Abigon Pro",
+        "Zemits Bionexis Lite Pro"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_safety_hold",
+      "note": "Exact models only. No automatic lifting of hold or brand-wide claim.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:fda-micro",
+      "url": "https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/microneedling-devices",
+      "readOn": "2026-11-30",
+      "shows": [
+        "not approved for delivery of cosmetics",
+        "Re-use of the needle cartridge is unsafe"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_safety_hold",
+      "note": "No auto combinations or reuse.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:fda-rf",
+      "url": "https://www.fda.gov/medical-devices/safety-communications/potential-risks-certain-uses-radiofrequency-rf-microneedling-fda-safety-communication",
+      "readOn": "2026-11-30",
+      "shows": [
+        "RF microneedling is a medical procedure, not a cosmetic treatment"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_safety_hold",
+      "note": "Medical scope and safety review required.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:fda-peels",
+      "url": "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-warns-against-purchasing-or-using-chemical-peel-skin-products-without-professional-supervision",
+      "readOn": "2026-11-30",
+      "shows": [
+        "The agency has not approved any chemical peel products"
+      ],
+      "status": "draft",
+      "disposition": "moved_verified_at_new_url",
+      "note": "Correct redirected address; professional supervision required. Do not extrapolate to a specific brand's authorization.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:fda-regenerative",
+      "url": "https://www.fda.gov/vaccines-blood-biologics/consumers-biologics/consumer-alert-regenerative-medicine-products-including-stem-cells-and-exosomes",
+      "readOn": "2026-11-30",
+      "shows": [
+        "There are currently no FDA-approved exosome products."
+      ],
+      "status": "draft",
+      "disposition": "confirmed_safety_hold",
+      "note": "Statement on dated FDA alert. Current status needs continuing review.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:fda-botox-counterfeit",
+      "url": "https://www.fda.gov/drugs/drug-alerts-and-statements/counterfeit-version-botox-found-multiple-states",
+      "readOn": "2026-11-30",
+      "shows": [
+        "unsafe counterfeit versions of Botox",
+        "unlicensed sources"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_safety_hold",
+      "note": "FDA safety notice; no procurement instructions.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:menu-kb",
+      "url": "https://kbaestheticschicago.glossgenius.com/services",
+      "triedOn": "2026-11-30",
+      "status": "held",
+      "disposition": "not_verified",
+      "note": "Redirected to GlossGenius home. Clinic service price not verified.",
+      "shows": []
+    },
+    {
+      "id": "exp1:menu-land",
+      "url": "https://landaesthetics.glossgenius.com/services",
+      "readOn": "2026-11-30",
+      "shows": [
+        "VI Peel",
+        "$350",
+        "60 min"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_menu",
+      "note": "Named service row, posted single visit. Variant unspecified.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:menu-holistica",
+      "url": "https://holisticadenver.glossgenius.com/services",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Sorella Chemical Peel",
+        "$130",
+        "30 min"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_menu",
+      "note": "Named service row, posted single visit.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:menu-defy",
+      "url": "https://www.defymedicalspa.com/pricing",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Underarms",
+        "$45.00",
+        "Full Face",
+        "$150.00",
+        "PRP",
+        "$500/treatment",
+        "Fractional CO2 Laser Peels",
+        "$1000",
+        "$200 per area per session"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_menu_with_separate_bases",
+      "note": "Named sections and ordered table rows. Do not pool IPL hair removal with laser or per-area costs with one-session prices.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:menu-lbw",
+      "url": "https://www.laserbeautyworks.com/resources/pricing",
+      "readOn": "2026-11-30",
+      "shows": [
+        "BBL Photofacial",
+        "$375",
+        "Alma Hybrid CO2",
+        "$1,000",
+        "Microdermabrasion",
+        "$100",
+        "Vi Advanced",
+        "$300",
+        "1 Session"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_menu",
+      "note": "Single-session column; package column excluded.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:menu-cape",
+      "url": "https://www.capecodaesthetics.com/menu-pricing",
+      "readOn": "2026-11-30",
+      "shows": [
+        "IPL Photofacial",
+        "$350 / $950",
+        "Underarms",
+        "$200",
+        "Ablative Resurfacing",
+        "Full face$800",
+        "$1,100 / session",
+        "Lip filler, per syringe$700",
+        "One area (11s or crow’s feet)$350"
+      ],
+      "status": "draft",
+      "disposition": "changed_menu",
+      "note": "Full-face ablative resurfacing is now $800, not $750. Per-area and per-syringe held; price confirmation required.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:menu-redbud",
+      "url": "https://www.redbudmedicalspa.com/services/laser-treatments/laser-hair-removal",
+      "triedOn": "2026-11-30",
+      "status": "held",
+      "disposition": "not_verified",
+      "note": "Redirect and fetch error. Previous $100 observation not refreshed.",
+      "shows": []
+    },
+    {
+      "id": "exp2:menu-dew",
+      "url": "https://dewskindenver.com/services/laser-hair-removal",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Underarms$125",
+        "Prices are per session and subject to consult confirmation."
+      ],
+      "status": "draft",
+      "disposition": "confirmed_menu_conditional",
+      "note": "Named area row. Conditional; preserve consultation requirement.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:menu-opulence",
+      "url": "https://www.opulencechicago.com/body-sculpting",
+      "readOn": "2026-11-30",
+      "shows": [
+        "EMSCULPT NEO",
+        "Single session$850",
+        "EMSCULPT Classic",
+        "Single session$700"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_menu",
+      "note": "Separate NEO and Classic commercial bases.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "review:celluma-face",
+      "url": "https://www.celluma.com/products/celluma-face",
+      "readOn": "2026-11-30",
+      "shows": [
+        "The FACE Series 2 is a compact, 2-mode",
+        "$795.00 USD"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_regular_public",
+      "note": "$755 promotional observation omitted from proposal. Professional discount separate.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "review:celluma-lite",
+      "url": "https://www.celluma.com/products/celluma-lite",
+      "readOn": "2026-11-30",
+      "shows": [
+        "The LITE Series 2 is a compact, 3-mode",
+        "$1,195.00 USD"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_regular_public",
+      "note": "$1,075 promotional observation omitted from proposal. Professional discount separate.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "review:celluma-prof",
+      "url": "https://www.celluma.com/pages/for-professionals",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Discounted pricing for Licensed Professionals"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_text",
+      "note": "Public regular price is not professional quote.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "review:skinact-basic",
+      "url": "https://www.spaandequipment.com/products/basic-facial-chair-table-with-stool",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Basic Facial Chair/Table With Stool",
+        "SKU161341",
+        "$199.00",
+        "complimentary matching beauty stool",
+        "stationary height feature",
+        "Height 30 in"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_regular_public",
+      "note": "White variant; sale $159.20 not budget baseline. Final sale and shipping costs; check accessibility, working height and delivered cost.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "review:earthlite-avalon",
+      "url": "https://www.earthlite.com/avalon-xd-massage-table-package-tilt.html",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Avalon XD™ Massage Table Package - Tilt Top",
+        "Regular Price $699.00"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_starting_regular",
+      "note": "Configuration-dependent starting price, not fixed delivered budget.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "review:earthlite-harmony",
+      "url": "https://www.earthlite.com/massage/massage-tables/massage-table-packages.html",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Harmony DX™ Portable Massage Table Package",
+        "Regular Price $449.00"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_starting_regular",
+      "note": "Collection-listed starting regular price; no fixed budget assumption.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:fda-ulthera-2026",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?id=K260618",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Ulthera® System",
+        "K260618"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Different filing; cannot assume PRIME Model 2.1 identity.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:fda-skinvive",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?ID=P110033S099",
+      "readOn": "2026-11-30",
+      "shows": [
+        "SKINVIVE by JUVEDERM®",
+        "P110033",
+        "S099"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Supplement identity; no treatment or purchasing guidance.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:rha",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?ID=P170002S041",
+      "readOn": "2026-11-30",
+      "shows": [
+        "RHA 2, RHA 3, RHA 4",
+        "Teoxane S.A."
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Family index only; no generic clinical equivalence.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp3:thermage",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K170758&board=8",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Thermage FLX System and Accessories",
+        "K170758"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Exact filing, not current availability or intended-use review.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp3:picoway",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?id=K220853",
+      "readOn": "2026-11-30",
+      "shows": [
+        "PicoWay Laser System",
+        "K220853"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Exact filing only.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp3:alma-hybrid",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K251230",
+      "readOn": "2026-11-30",
+      "shows": [
+        "The Alma Hybrid Laser System",
+        "K251230"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Exact filing only.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp3:trusculpt",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K223110",
+      "readOn": "2026-11-30",
+      "shows": [
+        "truSculpt iD",
+        "K223110"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Exact filing only.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp3:venus-legacy",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K191528",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Venus Legacy Pro Device",
+        "K191528"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Exact filing only.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp3:regen-bct",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?id=BK120066",
+      "readOn": "2026-11-30",
+      "shows": [
+        "RegenKit-ATS-3",
+        "RegenKit-BCT-1 Plus",
+        "RegenKit-BCT-2 Plus",
+        "Platelet And Plasma Separator For Bone Graft Handling"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_exclusion",
+      "note": "Does not establish aesthetic indication.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp3:regen-bmc",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=BK251274",
+      "readOn": "2026-11-30",
+      "shows": [
+        "RegenBMC®",
+        "Platelet And Plasma Separator For Bone Graft Handling"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_exclusion",
+      "note": "Does not establish aesthetic indication.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:fda-belotero",
+      "url": "https://www.fda.gov/medical-devices/recently-approved-devices/belotero-balancer-p090016s050",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Belotero Balance® (+)",
+        "P090016/S050"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Identity only.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:sculptra",
+      "url": "https://www.fda.gov/medical-devices/recently-approved-devices/sculptra-p030050s039",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Product Name:",
+        "Sculptra",
+        "Q-Med AB"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Identity only.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:fda-filler",
+      "url": "https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/fda-approved-dermal-fillers",
+      "readOn": "2026-11-30",
+      "shows": [
+        "FDA-Approved Dermal Fillers",
+        "specified areas of facial tissue and the hands"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_context",
+      "note": "Regulatory context only; the older quoted market-status sentence was not rechecked in this retrieval.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:fda-body",
+      "url": "https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/non-invasive-body-contouring-technologies",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Non-Invasive Body Contouring Technologies",
+        "Body contouring, also known as body sculpting"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_context",
+      "note": "Category overview only; no model or scope recommendation. Original quote not rechecked in this retrieval.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:botox",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=485d9b71-6881-42c5-a620-a4360c7192ab",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Packager: Allergan, Inc.",
+        "HUMAN PRESCRIPTION DRUG LABEL"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "DailyMed label; identity and packager only.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:xeomin",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ccdc3aae-6e2d-4cd0-a51c-8375bfee9458",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Packager: Merz Pharmaceuticals, LLC",
+        "HUMAN PRESCRIPTION DRUG LABEL"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "DailyMed label; identity only.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:daxxify",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3aaa6e14-a3f7-4fb2-b9f9-d3a9c3ae1f74",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Packager: Revance Therapeutics, Inc.",
+        "HUMAN PRESCRIPTION DRUG LABEL"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "DailyMed label; identity only.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:letybo",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=910e5d0e-4d0b-4de8-8e2d-97879a044181",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Packager: Hugel, Inc.",
+        "HUMAN PRESCRIPTION DRUG LABEL"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "DailyMed label; identity only.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:jeuveau",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=17a914c1-e54b-4b50-965d-b0fd9111bba4",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Packager: Evolus, Inc.",
+        "HUMAN PRESCRIPTION DRUG LABEL"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "DailyMed label; identity only.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:dysport",
+      "url": "https://nctr-crs.fda.gov/fdalabel/ui/spl-summaries/criteria/437836",
+      "triedOn": "2026-11-30",
+      "shows": [],
+      "status": "held",
+      "disposition": "not_verified",
+      "note": "FDA label page did not expose readable text. No refreshed claim."
+    },
+    {
+      "id": "exp1:galderma-us",
+      "url": "https://www.galderma.com/us/at-a-glance",
+      "triedOn": "2026-11-30",
+      "shows": [],
+      "status": "held",
+      "disposition": "not_verified",
+      "note": "Retrieved page did not expose the expected product identity text."
+    },
+    {
+      "id": "exp1:vi-provider",
+      "url": "https://vipeel.com/pages/become-a-vi-provider",
+      "readOn": "2026-11-30",
+      "shows": [
+        "VI Peel Professional Treatments and VI Derm Clinical Skincare",
+        "you must have a licenced medical director to qualify"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_context",
+      "note": "Manufacturer account qualification, not a legal scope ruling.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:pca-contact",
+      "url": "https://pcaskin.com/pages/contact",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Are you a licensed professional?",
+        "opening a professional account"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_context",
+      "note": "Contact page, no account price.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:skin-script-glycolic",
+      "url": "https://skinscript.com/product/30-glycolic-peel/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Glycolic Acid Peel",
+        "Professional Use Only"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Correct product name. No clinical use recommendation.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:dermalogica-peel",
+      "url": "https://www.dermalogica.com/pages/pro-power-peel",
+      "readOn": "2026-11-30",
+      "shows": [
+        "pro power peel",
+        "30 minutes / 60 minutes"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_context",
+      "note": "Service name and menu duration only; not product cost.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:glymed-account",
+      "url": "https://prod.glymedplus.com/become-pro",
+      "readOn": "2026-11-30",
+      "shows": [
+        "professional pricing, no minimum order",
+        "a valid professional skincare, aesthetics, or medical license is required"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_context",
+      "note": "Canonical library.5 already carries GlyMed account terms; no duplicate.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:glymed-peels",
+      "url": "https://glymed.global/collections/peel",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Professional Oxygen Regenerative Solution",
+        "Professional 5-Berry Solution",
+        "Australia | AUD $"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity_region_hold",
+      "note": "Global catalog displayed Australia region. No US price or availability assumed.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:zemits-microcurrent",
+      "url": "https://zemits.com/collections/microcurrent-facial-machines",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Zemits Adrinox 2.0",
+        "$1,990.00 $2,490.00",
+        "Zemits VivoTite",
+        "$199.00"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_public_listing",
+      "note": "Adrinox sale marker present; no exact delivered professional quote. Device use review remains.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:skinact-diamond",
+      "url": "https://www.spaandequipment.com/collections/diamond-microdermabrasion-machines",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Diamond Microdermabrasion Skin Care Unit",
+        "$899.00"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_public_listing",
+      "note": "Same MMV-016 identity; avoid duplicate.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:ma-advisory",
+      "url": "https://www.mass.gov/advisory/medical-spa-services-advisory",
+      "triedOn": "2026-11-30",
+      "shows": [],
+      "status": "held",
+      "disposition": "not_verified",
+      "note": "403 Forbidden; no refreshed legal claims."
+    },
+    {
+      "id": "exp1:osha-bbp",
+      "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1030",
+      "readOn": "2026-11-30",
+      "shows": [
+        "shall establish a written Exposure Control Plan",
+        "reviewed and updated at least annually"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_context",
+      "note": "29 CFR 1910.1030; covered employers with occupational exposure. Applicability depends on facts.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:earthlite-portable",
+      "url": "https://www.earthlite.com/massage/massage-tables/massage-table-packages.html?brands=17091",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Harmony DX™ Portable Massage Table Package"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Package identity only on original parameterized page; separate canonical price review already recorded.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:menu-eden",
+      "url": "https://edenesthetics.glossgenius.com/services",
+      "readOn": "2026-11-30",
+      "shows": [
+        "The Glow Peel | Chemical Peel",
+        "Price: $95 Duration: 40 min"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_menu",
+      "note": "Denver CO single service. Variant unspecified.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:menu-tiarra",
+      "url": "https://tiarralittle.glossgenius.com/services",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Chemical Peel",
+        "Price: $160 Duration: 60 min"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_menu",
+      "note": "Denver CO single service. Variant unspecified.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:menu-sugah",
+      "url": "https://sugahmamabeauty.glossgenius.com/services",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Bio RePeel Chemical Peel",
+        "Price: $300 Duration: 60 min"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_menu",
+      "note": "Denver CO branded service, keep distinct from generic and VI.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:menu-vee",
+      "url": "https://veeluxespa.glossgenius.com/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Chemical Peel",
+        "$50.00 deposit required",
+        "Price: $300 Duration: 60 min"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_menu",
+      "note": "Seattle WA; $300 full price not $50 deposit. Deposit is booking condition.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:menu-radiant",
+      "url": "https://app.acuityscheduling.com/schedule/b3459cdc",
+      "triedOn": "2026-11-30",
+      "shows": [],
+      "status": "held",
+      "disposition": "not_verified",
+      "note": "Booking page exposed no readable lines; location and price unresolved."
+    },
+    {
+      "id": "exp1:menu-aspire",
+      "url": "https://denvermedispa.com/services/botox-denver/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Botox and Xeomin are priced per unit"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_excluded_basis",
+      "note": "Per-unit and member pricing cannot be a single-session menu price.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp1:menu-happy",
+      "url": "https://happyclinicdenver.com/pricing",
+      "readOn": "2026-11-30",
+      "shows": [
+        "New patients only. Valid for first visit.",
+        "Botox / Dysport — Returning Patient"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_excluded_basis",
+      "note": "Promotional/returning patient and per-unit/syringe observations remain held.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:candela-gentle",
+      "url": "https://candelamedical.com/products/gentle-pro-series/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "GentleMax Pro Plus",
+        "GentleMax Pro",
+        "GentleLase Pro",
+        "GentleYag Pro"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Distinct models within Gentle Pro series; no automatic equivalence.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:cutera-excel",
+      "url": "https://cutera.com/us-en/products/excel-hr/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "excel HR"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Manufacturer product identity only.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:cutera-xeo",
+      "url": "https://cutera.com/us-en/treatments/hair-removal-solutions/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Hair removal",
+        "xeo+"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Manufacturer solution listing; configuration and labeling review needed.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:lumenis-lightsheer",
+      "url": "https://lumenis.com/aesthetics/products/lightsheer-quattro/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "LightSheer",
+        "QUATTRO"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Manufacturer product identity only.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:lumenis-m22",
+      "url": "https://lumenis.com/aesthetics/products/m22/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "M22 Multi-Application Platform"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Distinct from Stellar M22; country-specific premium model not presumed US.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:lumenis-stellar",
+      "url": "https://lumenis.com/aesthetics/products/stellar-m22/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Stellar M22"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Manufacturer platform identity only.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:cynosure-elite",
+      "url": "https://www.cynosure.com/product/elite-iq/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Introducing Elite iQ"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Manufacturer identity only.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:cynosure-clarity",
+      "url": "https://www.cynosure.com/product/clarity-ii/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Clarity II Brochure"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Manufacturer identity only.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:cynosure-genius",
+      "url": "https://www.cynosure.com/product/genius/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Genius"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Manufacturer identity only; RF microneedling safety review remains.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:sciton-platform",
+      "url": "https://sciton.com/joule/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "mJOULE",
+        "Hand Pieces",
+        "MOXI",
+        "BBL HEROic"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "MMV-025 existing platform. Handpiece listing is not evidence of included hardware.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:sciton-moxi",
+      "url": "https://sciton.com/moxi/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "MOXI",
+        "MOXI featured on mJOULE by Sciton"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Platform/handpiece identity; not a separate full-system price.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:fda-device-db",
+      "url": "https://www.fda.gov/medical-devices/device-advice-comprehensive-regulatory-assistance/medical-device-databases",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Medical Device Databases"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_context",
+      "note": "Regulatory search resource, not authorization.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:fda-recalls",
+      "url": "https://www.fda.gov/medical-devices/medical-device-safety/medical-device-recalls-and-early-alerts",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Medical Device Recalls and Early Alerts"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_context",
+      "note": "Discovery source; model-specific safety review remains.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:fda-recall-db",
+      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRes/res.cfm",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Medical Device Recalls"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_context",
+      "note": "Regulatory search resource.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:fda-safety-communications",
+      "url": "https://www.fda.gov/medical-devices/medical-device-safety/safety-communications",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Safety Communications"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_context",
+      "note": "Monitor updates; not blanket safety assurance.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:ri-facility",
+      "url": "https://health.ri.gov/about-us/health-facilities-regulation-center?language=prs",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Medical Spa and IV Therapy Business Guidance Document",
+        "Medical Spa and IV Therapy Business Scope of Practice"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_context",
+      "note": "Official RI index points to both guidance documents.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:ri-guidance",
+      "url": "https://health.ri.gov/sites/g/files/xkgbur1006/files/publications/guidance/Medical-Spa-and-IV-Therapy-Business.pdf",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Medical Spas and Intravenous (IV) Therapy Businesses",
+        "healthcare facility licensure"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_context",
+      "note": "PDF page 1 visually checked. Entity and profession analysis remains required.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:ri-scope",
+      "url": "https://health.ri.gov/sites/g/files/xkgbur1006/files/publications/guidance/Medical-Spa-and-IV-Therapy-Business-Scope-of-Practice-Procedure-Chart.pdf",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Must have appropriate training in these procedures.",
+        "In collaboration with a physician."
+      ],
+      "status": "draft",
+      "disposition": "confirmed_context",
+      "note": "PDF chart page 1 and definitions page 2 visually checked. Role-specific limitations; no blanket eligibility.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:ma-salon-reg",
+      "url": "https://www.mass.gov/regulations/240-CMR-300-cosmetology-salons",
+      "triedOn": "2026-11-30",
+      "shows": [],
+      "status": "held",
+      "disposition": "not_verified",
+      "note": "403 Forbidden; do not refresh Massachusetts legal claims."
+    },
+    {
+      "id": "exp2:ma-salon",
+      "url": "https://www.mass.gov/how-to/apply-for-an-aesthetics-cosmetology-or-manicuring-salon-license",
+      "triedOn": "2026-11-30",
+      "shows": [],
+      "status": "held",
+      "disposition": "not_verified",
+      "note": "403 Forbidden; do not refresh Massachusetts legal claims."
+    },
+    {
+      "id": "exp2:fl-electrology",
+      "url": "https://www.floridahealth.gov/licensing-regulations/regulated-professions/electrologist/exemptions/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Rule Governing Licensure and Inspection of Electrology Facilities.",
+        "does not determine whether individuals qualify for an exemption"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_context",
+      "note": "Facility exemptions are fact-specific. No profession or legal conclusion.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:menu-imagine",
+      "url": "https://www.imaginefloat.com/emsculptneopricing",
+      "readOn": "2026-11-30",
+      "shows": [
+        "AVON, CT",
+        "SINGLE SESSIONS",
+        "$499",
+        "One 30-minute session"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_menu",
+      "note": "Location now grounded. Exclude memberships and packages; single-session observed example.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp2:menu-bromberg",
+      "url": "https://www.brombergwellness.com/pricing/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "The ranges below are typical for the Boston area.",
+        "Ask for our exact pricing"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_excluded_basis",
+      "note": "Regional estimate, not actual practice single-session price.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp4:candela-vbeam",
+      "url": "https://candelamedical.com/products/vbeam-pulsed-dye-laser/",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Vbeam",
+        "Pulsed-Dye Laser (PDL) Devices"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_identity",
+      "note": "Family identity only; distinct models and label review.",
+      "verification": "public_source_text_review_not_playwright"
+    },
+    {
+      "id": "exp4:cleveland-superficial",
+      "url": "https://my.clevelandclinic.org/cosmetic-plastic-surgery/procedures/chemical-peels",
+      "readOn": "2026-11-30",
+      "shows": [
+        "Chemical Peels",
+        "superficial, sun-damaged layer of your skin"
+      ],
+      "status": "draft",
+      "disposition": "confirmed_context",
+      "note": "Clinical category description, not vendor or practitioner authorization.",
+      "verification": "public_source_text_review_not_playwright"
+    }
+  ],
+  "pendingSources": [],
+  "menuCorrections": [
+    {
+      "id": "price:exp2-cape-ablative",
+      "old": 750,
+      "observed": 800,
+      "source": "exp2:menu-cape",
+      "status": "changed_pending_review",
+      "reason": "Full-face price shown in Ablative Resurfacing section, recovery bag included. Preserve previous observation; do not pool with CO2 without modality."
+    },
+    {
+      "id": "price:exp1-kb-vi",
+      "status": "held",
+      "reason": "Redirected"
+    },
+    {
+      "id": "price:exp2-redbud-underarm",
+      "status": "held",
+      "reason": "Fetch failed"
+    }
+  ],
+  "counts": {
+    "reviewed": 104,
+    "read": 95,
+    "failed": 9,
+    "priorSourcesRechecked": 98,
+    "pending": 0
+  }
+}

@@ -1,0 +1,57 @@
+name: Monthly knowledge audit
+on:
+  schedule:
+    - cron: '17 12 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: knowledge-audit-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test and check canonical data
+        run: |
+          npm test
+          npm run guide:check
+      - name: Install browser for audit
+        run: |
+          npm install --no-save --package-lock=false playwright-core@1.52.0
+          npx playwright-core install --with-deps chromium
+      - name: Retrieve most recent successful baseline (same branch)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p research-output previous-audit
+          RUN="$(gh run list --workflow knowledge-audit.yml --branch "$GITHUB_REF_NAME" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty' || true)"
+          if [ -n "$RUN" ]; then
+            gh run download "$RUN" --name knowledge-audit --dir previous-audit || echo 'Previous artifact unavailable; use first-observation behavior.'
+          fi
+      - name: Audit canonical records and monitor sources
+        env:
+          PW: ${{ github.workspace }}/node_modules
+          PW_CHANNEL: chromium
+        run: |
+          if [ -f previous-audit/audit.json ]; then
+            node scripts/verify-research.mjs --audit research-output/audit.json --previous previous-audit/audit.json
+          else
+            node scripts/verify-research.mjs --audit research-output/audit.json
+          fi
+          node scripts/knowledge-center.mjs --audit research-output/audit.json --out research-output/knowledge-center.html
+          git diff --exit-code -- knowledge public
+      - name: Upload internal audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: knowledge-audit
+          path: research-output/
+          retention-days: 90
+          if-no-files-found: warn
