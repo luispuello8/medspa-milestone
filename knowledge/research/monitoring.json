@@ -179,12 +179,12 @@
       "url": "https://prod.glymedplus.com/become-pro",
       "selector": "body",
       "identity": "GlyMed+ Pro account",
-      "expected": "with no minimum order",
+      "expected": "professional pricing, no minimum order",
       "baselineOn": "2026-11-30",
       "status": "reviewed",
       "mode": "contains",
       "severity": "high",
-      "note": "Public source text observation; body scope checks presence, not exhaustive field extraction or clinical suitability."
+      "note": "Expected words corrected to the page's own on 2026-11-30 (the page never said \"with no minimum order\"). Public source text observation; body scope checks presence, not exhaustive field extraction or clinical suitability."
     },
     {
       "id": "watch:fda-rf",
@@ -433,9 +433,9 @@
       "pathPrefixes": [
         "/product/"
       ],
-      "selector": "main",
+      "selector": ".products",
       "maxLinks": 350,
-      "note": "Compare observed catalog links. Empty, moved or truncated scopes are not a valid baseline. Selector must be checked on first browser run."
+      "note": "Calibrated in a browser on 2026-11-30: the page has no main element; its one .products block holds the catalog links. Compare observed catalog links. Empty, moved or truncated scopes are not a valid baseline."
     },
     {
       "id": "discovery:glownar-hydro",
@@ -495,9 +495,9 @@
       "pathPrefixes": [
         "/product/"
       ],
-      "selector": "main",
+      "selector": ".products",
       "maxLinks": 350,
-      "note": "Catalog discovery only; first browser run must calibrate scope and establish baseline. Do not infer discontinuation from absent links."
+      "note": "Calibrated in a browser on 2026-11-30: the page has no main element; its one .products block holds the catalog links. Catalog discovery only; Do not infer discontinuation from absent links."
     }
   ],
   "structured": [
@@ -505,37 +505,37 @@
       "id": "structured:celluma-pro",
       "subject": "MMV-020",
       "url": "https://www.celluma.com/products/celluma-pro",
-      "note": "First live run must establish a valid metadata snapshot; no current snapshot assumed."
+      "note": "Baseline taken on 2026-11-30: one Product record, no SKU and no offers in the metadata. A price is not read from here."
     },
     {
       "id": "structured:celluma-power",
       "subject": "prod:celluma-power-series-2",
       "url": "https://www.celluma.com/products/replacement-power-supply-series-2-usb-c-global-adapters",
-      "note": "First live run must establish a valid metadata snapshot; no current snapshot assumed."
+      "note": "Checked in a browser on 2026-11-30: this page publishes no Product metadata, so there is nothing to compare. Kept so a later run notices if it starts to."
     },
     {
       "id": "structured:dermaplane-blades",
       "subject": "prod:dermaplanepro-10r",
       "url": "https://dermaplanepro.com/products/classic-10r-dermaplaning-butter-blade",
-      "note": "First live run must establish a valid metadata snapshot; no current snapshot assumed."
+      "note": "Checked in a browser on 2026-11-30: this page publishes no Product metadata, so there is nothing to compare. Kept so a later run notices if it starts to."
     },
     {
       "id": "structured:dermaplane-kit",
       "subject": "prod:dermaplanepro-deluxe",
       "url": "https://dermaplanepro.com/products/deluxe-prostart-kit",
-      "note": "First live run must establish a valid metadata snapshot; no current snapshot assumed."
+      "note": "Checked in a browser on 2026-11-30: this page publishes no Product metadata, so there is nothing to compare. Kept so a later run notices if it starts to."
     },
     {
       "id": "structured:skin-script-discovery",
       "subject": "prod:skin-script-discovery",
       "url": "https://skinscript.com/product/discovery-kit/",
-      "note": "First live run must establish a valid metadata snapshot; no current snapshot assumed."
+      "note": "Checked in a browser on 2026-11-30: this page publishes no Product metadata, so there is nothing to compare. Kept so a later run notices if it starts to."
     },
     {
       "id": "structured:skin-script-fundamentals",
       "subject": "prod:skin-script-fundamentals",
       "url": "https://skinscript.com/product/pro-bundle-the-fundamentals/",
-      "note": "First live run must establish a valid metadata snapshot; no current snapshot assumed."
+      "note": "Checked in a browser on 2026-11-30: this page publishes no Product metadata, so there is nothing to compare. Kept so a later run notices if it starts to."
     }
   ]
 }

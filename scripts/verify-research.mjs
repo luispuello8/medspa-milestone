@@ -66,7 +66,8 @@ async function openPages(pages) {
         try {
           r.scoped[w.id] = await page.evaluate(({ selector }) => {
             const nodes = document.querySelectorAll(selector);
-            return { count: nodes.length, text: nodes.length === 1 ? (nodes[0].innerText || '').slice(0, 120000) : '' };
+            // `collapsed` is everything in the scope, shown or not: an answer inside a closed FAQ row is on the page but not in innerText.
+            return { count: nodes.length, text: nodes.length === 1 ? (nodes[0].innerText || '').slice(0, 120000) : '', collapsed: nodes.length === 1 ? (nodes[0].textContent || '').slice(0, 400000) : '' };
           }, { selector: w.selector });
         } catch (e) { r.scoped[w.id] = { count: 0, error: 'Selector did not resolve' }; }
       }

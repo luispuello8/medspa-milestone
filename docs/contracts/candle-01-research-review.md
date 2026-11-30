@@ -212,8 +212,8 @@ Both are brands already in the library. Only the sentence about how ordering wor
 
 | Recorded | What the page showed |
 | --- | --- |
-| Celluma FACE "$795.00 USD" | $995.00 and $1,995.00. No $795 |
-| Celluma LITE "$1,195.00 USD" | $995.00, $1,595.00 and $1,995.00. No $1,195 |
+| Celluma FACE "$795.00 USD" | **Corrected, see below.** The price is on the page as "Was $795". Only the quoted words "$795.00 USD" are not |
+| Celluma LITE "$1,195.00 USD" | **Corrected, see below.** The price is on the page as "Was $1,195" |
 | Skin Script "We do not have any order requirements." | The question is there. The answer is not in the page's text |
 | Earthlite table list, "Regular Price $449.00" and "$699.00" | The product names, with no prices in the text |
 | Aesthetic Back Bar "There's no minimum on back bar products." | Not found |
@@ -221,7 +221,7 @@ Both are brands already in the library. Only the sentence about how ordering wor
 
 Right fact, different words (not promoted either, for the reasons above): Earthlite tilt table shows "$594.15" and "$699.00" apart; Christina says "No minimum order."; Dermatude lists "Backbar Starter $500, 7 salon-size products".
 
-The two Celluma prices matter most. The verification file says they were read by web retrieval that "may be cached". The live pages differ.
+**Correction, the same day.** This pass first said the two Celluma prices were not on their pages. That was wrong, and it was my mistake. The runner looked for the quoted words "$795.00 USD" and "$1,195.00 USD", found neither, and I reported the other dollar figures on the page (prices of other panels) without reading the top of the saved text. Both pages show "On Sale $755, Was $795" and "On Sale $1,075, Was $1,195". ChatGPT's prices were right. What follows from it is in [knowledge-release-6.md](knowledge-release-6.md).
 
 ## What the first audit found
 
