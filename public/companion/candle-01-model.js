@@ -11,7 +11,7 @@ const items=v=>arr(v.services).filter(s=>s.inVision).flatMap(s=>{
 });
 const targets=v=>items(v).filter(x=>x.intent==='open'||x.intent==='considering');
 const find=(v,id)=>items(v).find(x=>x.id===id);
-const group=(v,x)=>arr(v.preferences).find(g=>g.key===x?.group&&g.relevant);
+const group=(v,x)=>arr(v.preferences).find(g=>g.key===x?.group);
 const preference=(v,x)=>{
  const g=group(v,x),p=x.picks||{};
  if(!g)return {brands:[],offers:[],systems:[],other:p.other||x.idea?.other||'',later:!!(p.later||x.idea?.later),owned:false};
