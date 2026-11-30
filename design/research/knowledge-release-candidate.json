@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 1,
+  "status": "review_candidate_not_published",
+  "baseLibrary": "2026-11-30.library.5",
+  "proposedLibrary": "2026-11-30.library.6",
+  "asOf": "2026-11-30",
+  "sourceReview": "design/research/knowledge-expansion-source-review.json",
+  "sources": [
+    {
+      "id": "src:celluma-face-series2",
+      "url": "https://www.celluma.com/products/celluma-face",
+      "readOn": "2026-11-30",
+      "shows": [
+        "The FACE Series 2 is a compact, 2-mode",
+        "$795.00 USD"
+      ]
+    },
+    {
+      "id": "src:celluma-lite-series2",
+      "url": "https://www.celluma.com/products/celluma-lite",
+      "readOn": "2026-11-30",
+      "shows": [
+        "The LITE Series 2 is a compact, 3-mode",
+        "$1,195.00 USD"
+      ]
+    }
+  ],
+  "ledgerRecords": [
+    {
+      "id": "MMV-082",
+      "category": "LED therapy",
+      "vendor": "Celluma",
+      "product": "FACE Series 2",
+      "fit": "Optional comparison for a qualified practice",
+      "capability": "Compact two-mode LED panel",
+      "upfront": 795,
+      "monthly": null,
+      "regular": null,
+      "basis": "Listed cash price",
+      "otherCosts": "Tax, delivery, accessories, maintenance; confirm professional pricing",
+      "verifyFirst": "Public regular price, not a professional quote. Confirm intended use, treatment coverage, professional eligibility and exact accessories. Do not assume equivalence to PRO.",
+      "recorded": "Public regular price and Series 2 identity observed 2026-11-30. Promotional price excluded.",
+      "source": "https://www.celluma.com/products/celluma-face",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-11-30",
+        "detail": "public regular; upfront:yes"
+      }
+    },
+    {
+      "id": "MMV-083",
+      "category": "LED therapy",
+      "vendor": "Celluma",
+      "product": "LITE Series 2",
+      "fit": "Optional comparison for a qualified practice",
+      "capability": "Compact three-mode LED panel",
+      "upfront": 1195,
+      "monthly": null,
+      "regular": null,
+      "basis": "Listed cash price",
+      "otherCosts": "Tax, delivery, accessories, maintenance; confirm professional pricing",
+      "verifyFirst": "Public regular price, not a professional quote. Confirm intended use, treatment coverage, professional eligibility and exact accessories. Do not assume equivalence to PRO.",
+      "recorded": "Public regular price and Series 2 identity observed 2026-11-30. Promotional price excluded.",
+      "source": "https://www.celluma.com/products/celluma-lite",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-11-30",
+        "detail": "public regular; upfront:yes"
+      }
+    }
+  ],
+  "products": [
+    {
+      "id": "prod:celluma-face-series2",
+      "brand": "brand:celluma",
+      "name": "Celluma FACE Series 2",
+      "kind": "device",
+      "ledger": "MMV-082",
+      "sources": [
+        "src:celluma-face-series2",
+        "src:celluma-professionals"
+      ],
+      "status": "published",
+      "note": "Compact model. Public regular price, not a professional quote. Confirm intended use and exact accessories."
+    },
+    {
+      "id": "prod:celluma-lite-series2",
+      "brand": "brand:celluma",
+      "name": "Celluma LITE Series 2",
+      "kind": "device",
+      "ledger": "MMV-083",
+      "sources": [
+        "src:celluma-lite-series2",
+        "src:celluma-professionals"
+      ],
+      "status": "published",
+      "note": "Compact model. Public regular price, not a professional quote. Confirm intended use and exact accessories."
+    }
+  ],
+  "brandLedgerAdditions": [
+    {
+      "brand": "brand:celluma",
+      "ledger": [
+        "MMV-082",
+        "MMV-083"
+      ],
+      "sources": [
+        "src:celluma-face-series2",
+        "src:celluma-lite-series2"
+      ]
+    }
+  ],
+  "treatments": [
+    {
+      "id": "trt:microdermabrasion",
+      "service": "skin",
+      "name": "Microdermabrasion",
+      "art": "facial",
+      "note": "Exploration only. Confirm license scope, training, equipment and facility requirements before offering."
+    },
+    {
+      "id": "trt:ipl",
+      "service": "devices",
+      "name": "IPL / BBL",
+      "art": "device",
+      "note": "Exploration only. Confirm license scope, training, equipment and facility requirements before offering."
+    },
+    {
+      "id": "trt:laser-hair-removal",
+      "service": "devices",
+      "name": "Laser hair removal",
+      "art": "device",
+      "note": "Exploration only. Confirm license scope, training, equipment and facility requirements before offering."
+    },
+    {
+      "id": "trt:laser-resurfacing",
+      "service": "devices",
+      "name": "Laser resurfacing",
+      "art": "device",
+      "note": "Exploration only. Confirm license scope, training, equipment and facility requirements before offering."
+    },
+    {
+      "id": "trt:muscle-stimulation",
+      "service": "body",
+      "name": "Muscle stimulation",
+      "art": "body",
+      "note": "Exploration only. Confirm license scope, training, equipment and facility requirements before offering."
+    }
+  ],
+  "menuPrices": [
+    {
+      "id": "price:exp1-land-vi",
+      "service": "peels",
+      "practice": "LAND AESTHETICS",
+      "city": "Denver",
+      "state": "CO",
+      "label": "VI Peel",
+      "amount": 350,
+      "basis": "VI Peel, 60-minute visit, variant unspecified",
+      "source": "https://landaesthetics.glossgenius.com/services",
+      "readOn": "2026-11-30",
+      "status": "published",
+      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "minutes": 60
+    },
+    {
+      "id": "price:exp1-holistica-sorella",
+      "service": "peels",
+      "practice": "Holistica Skincare & Massage",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Sorella Chemical Peel",
+      "amount": 130,
+      "basis": "Sorella chemical peel, 30-minute visit",
+      "source": "https://holisticadenver.glossgenius.com/services",
+      "readOn": "2026-11-30",
+      "status": "published",
+      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "minutes": 30
+    },
+    {
+      "id": "price:exp1-eden-glow",
+      "service": "peels",
+      "practice": "Eden Esthetics",
+      "city": "Denver",
+      "state": "CO",
+      "label": "The Glow Peel | Chemical Peel",
+      "amount": 95,
+      "basis": "Chemical peel, brand not stated, 40-minute visit",
+      "source": "https://edenesthetics.glossgenius.com/services",
+      "readOn": "2026-11-30",
+      "status": "published",
+      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "minutes": 40
+    },
+    {
+      "id": "price:exp1-tiarra-peel",
+      "service": "peels",
+      "practice": "Skin By Tiarra",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Chemical Peel",
+      "amount": 160,
+      "basis": "Chemical peel, brand not stated, 60-minute visit",
+      "source": "https://tiarralittle.glossgenius.com/services",
+      "readOn": "2026-11-30",
+      "status": "published",
+      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "minutes": 60
+    },
+    {
+      "id": "price:exp1-sugah-bio",
+      "service": "peels",
+      "practice": "Sugah Mama Beauty",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Bio RePeel Chemical Peel",
+      "amount": 300,
+      "basis": "Bio RePeel, 60-minute visit",
+      "source": "https://sugahmamabeauty.glossgenius.com/services",
+      "readOn": "2026-11-30",
+      "status": "published",
+      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "minutes": 60
+    },
+    {
+      "id": "price:exp1-vee-peel",
+      "service": "peels",
+      "practice": "VEE LUXE SPA",
+      "city": "Seattle",
+      "state": "WA",
+      "label": "Chemical Peel",
+      "amount": 300,
+      "basis": "Chemical peel facial, brand not stated, 60-minute visit",
+      "source": "https://veeluxespa.glossgenius.com/",
+      "readOn": "2026-11-30",
+      "status": "published",
+      "note": "Full visit price; booking deposit applies. Confirm current price.",
+      "minutes": 60
+    },
+    {
+      "id": "price:exp1-eden-microderm",
+      "service": "skin",
+      "practice": "Eden Esthetics",
+      "city": "Denver",
+      "state": "CO",
+      "label": "The Buff | Mircroderm Facial",
+      "amount": 85,
+      "basis": "Microdermabrasion facial, 60-minute visit",
+      "source": "https://edenesthetics.glossgenius.com/services",
+      "readOn": "2026-11-30",
+      "status": "published",
+      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "treatment": "trt:microdermabrasion",
+      "minutes": 60
+    },
+    {
+      "id": "price:exp1-tiarra-microderm",
+      "service": "skin",
+      "practice": "Skin By Tiarra",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Microdermasion Facial",
+      "amount": 120,
+      "basis": "Microdermabrasion facial, 60-minute visit",
+      "source": "https://tiarralittle.glossgenius.com/services",
+      "readOn": "2026-11-30",
+      "status": "published",
+      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "treatment": "trt:microdermabrasion",
+      "minutes": 60
+    },
+    {
+      "id": "price:exp1-sugah-microderm",
+      "service": "skin",
+      "practice": "Sugah Mama Beauty",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Microdermabrasion",
+      "amount": 150,
+      "basis": "Microdermabrasion, face/neck/chest, 90 minutes",
+      "source": "https://sugahmamabeauty.glossgenius.com/services",
+      "readOn": "2026-11-30",
+      "status": "published",
+      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "treatment": "trt:microdermabrasion",
+      "minutes": 90
+    },
+    {
+      "id": "price:exp2-lbw-bbl",
+      "service": "devices",
+      "practice": "Laser Beauty Works",
+      "city": "Denver",
+      "state": "CO",
+      "label": "BBL Photofacial",
+      "amount": 375,
+      "basis": "BBL photofacial, one session, area unspecified",
+      "source": "https://www.laserbeautyworks.com/resources/pricing",
+      "readOn": "2026-11-30",
+      "status": "published",
+      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "treatment": "trt:ipl"
+    },
+    {
+      "id": "price:exp2-lbw-hybrid",
+      "service": "devices",
+      "practice": "Laser Beauty Works",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Alma Hybrid CO2",
+      "amount": 1000,
+      "basis": "Alma Hybrid CO2, one session, area unspecified",
+      "source": "https://www.laserbeautyworks.com/resources/pricing",
+      "readOn": "2026-11-30",
+      "status": "published",
+      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "treatment": "trt:laser-resurfacing"
+    },
+    {
+      "id": "price:exp2-lbw-microderm",
+      "service": "skin",
+      "practice": "Laser Beauty Works",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Microdermabrasion",
+      "amount": 100,
+      "basis": "Microdermabrasion, one session, duration unspecified",
+      "source": "https://www.laserbeautyworks.com/resources/pricing",
+      "readOn": "2026-11-30",
+      "status": "published",
+      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "treatment": "trt:microdermabrasion"
+    },
+    {
+      "id": "price:exp2-lbw-vi-advanced",
+      "service": "peels",
+      "practice": "Laser Beauty Works",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Vi Advanced",
+      "amount": 300,
+      "basis": "VI Advanced, one session",
+      "source": "https://www.laserbeautyworks.com/resources/pricing",
+      "readOn": "2026-11-30",
+      "status": "published",
+      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation."
+    },
+    {
+      "id": "price:exp2-cape-ipl",
+      "service": "devices",
+      "practice": "Cape Cod MediSpa",
+      "city": "Falmouth",
+      "state": "MA",
+      "label": "IPL Photofacial, full face",
+      "amount": 350,
+      "basis": "IPL photofacial, full face, one session",
+      "source": "https://www.capecodaesthetics.com/menu-pricing",
+      "readOn": "2026-11-30",
+      "status": "published",
+      "note": "Published menu price subject to consultation confirmation.",
+      "treatment": "trt:ipl"
+    },
+    {
+      "id": "price:exp2-cape-underarms",
+      "service": "devices",
+      "practice": "Cape Cod MediSpa",
+      "city": "Falmouth",
+      "state": "MA",
+      "label": "Laser Hair Removal, underarms",
+      "amount": 200,
+      "basis": "Laser hair removal, underarms, one session",
+      "source": "https://www.capecodaesthetics.com/menu-pricing",
+      "readOn": "2026-11-30",
+      "status": "published",
+      "note": "Published menu price subject to consultation confirmation.",
+      "treatment": "trt:laser-hair-removal"
+    },
+    {
+      "id": "price:exp2-cape-ablative",
+      "service": "devices",
+      "practice": "Cape Cod MediSpa",
+      "city": "Falmouth",
+      "state": "MA",
+      "label": "Ablative Resurfacing, full face",
+      "amount": 800,
+      "basis": "Ablative resurfacing, full face, recovery bag included",
+      "source": "https://www.capecodaesthetics.com/menu-pricing",
+      "readOn": "2026-11-30",
+      "status": "published",
+      "note": "Published menu price subject to consultation confirmation.",
+      "treatment": "trt:laser-resurfacing"
+    },
+    {
+      "id": "price:exp2-dew-underarm",
+      "service": "devices",
+      "practice": "Dewskin",
+      "city": "Denver",
+      "state": "CO",
+      "label": "Underarms",
+      "amount": 125,
+      "basis": "Laser hair removal, underarms, one session",
+      "source": "https://dewskindenver.com/services/laser-hair-removal",
+      "readOn": "2026-11-30",
+      "status": "published",
+      "note": "Published menu price subject to consultation confirmation.",
+      "treatment": "trt:laser-hair-removal"
+    },
+    {
+      "id": "price:exp2-opulence-neo",
+      "service": "body",
+      "practice": "Opulence Chicago",
+      "city": "Chicago",
+      "state": "IL",
+      "label": "EMSCULPT NEO",
+      "amount": 850,
+      "basis": "EMSCULPT NEO, one 30-minute session",
+      "source": "https://www.opulencechicago.com/body-sculpting",
+      "readOn": "2026-11-30",
+      "status": "published",
+      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "treatment": "trt:muscle-stimulation"
+    },
+    {
+      "id": "price:exp2-opulence-classic",
+      "service": "body",
+      "practice": "Opulence Chicago",
+      "city": "Chicago",
+      "state": "IL",
+      "label": "EMSCULPT Classic",
+      "amount": 700,
+      "basis": "EMSCULPT Classic, one session, area unspecified",
+      "source": "https://www.opulencechicago.com/body-sculpting",
+      "readOn": "2026-11-30",
+      "status": "published",
+      "note": "Public single-visit observation. Confirm current price; no treatment or suitability recommendation.",
+      "treatment": "trt:muscle-stimulation"
+    },
+    {
+      "id": "price:exp2-imagine-neo",
+      "service": "body",
+      "treatment": "trt:muscle-stimulation",
+      "practice": "Imagine Float",
+      "city": "Avon",
+      "state": "CT",
+      "label": "EMSCULPT NEO",
+      "amount": 499,
+      "minutes": 30,
+      "basis": "EMSCULPT NEO, one 30-minute session",
+      "source": "https://www.imaginefloat.com/emsculptneopricing",
+      "readOn": "2026-11-30",
+      "status": "published",
+      "note": "Single session, not a package or member rate. Confirm current price."
+    }
+  ],
+  "scope": "Only verified public device regular prices and single-session menu observations. Proposed treatment choices do not introduce purchase needs or permission to perform a service.",
+  "holds": [
+    "All remaining advanced device and prescription product identities stay in the research coverage index; no purchase links or scope inference.",
+    "Account-only peel and enzyme products have no numerical cost. Do not publish across unrelated treatment cards before exact matching review.",
+    "SkinAct chair with included stool remains held until duplicate cost prevention is verified. Earthlite starting prices are not fixed delivered costs.",
+    "PRP, PRF, unverified regenerative combinations and model-specific warning letters remain held.",
+    "Per-unit, syringe, packages, from prices, membership, and inaccessible menus excluded.",
+    "No new state-specific permission conclusions."
+  ]
+}
