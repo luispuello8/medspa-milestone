@@ -231,7 +231,8 @@
     if (g.money.late.length) return 'One delivery is due after your opening date. Let’s look at it.';
     if (g.money.overlaps.length) return 'You’re moving well. One thing in your plan may cost you twice.';
     var a = g.next.areaId ? areaOf(g, g.next.areaId) : null;
-    return a ? 'You’re on ' + a.name.toLowerCase() + ' now. ' + C.word(r.total - r.lit) + ' candles to go.' : C.headline(g, r);
+    var WHERE = { business: 'your business setup', space: 'your space', digital: 'your digital setup', branding: 'your brand', suppliers: 'your suppliers', room: 'your room', opening: 'opening day' }, left = r.total - r.lit;
+    return a ? 'You’re working on ' + (WHERE[a.id] || a.name.toLowerCase()) + '. ' + C.word(left) + ' ' + C.plural(left, 'candle') + ' to go.' : C.headline(g, r);
   }
   function nextPrep(g, n) {
     if (n.kind === 'menu') return { art: 'menu', kicker: 'Your next move', title: 'Choose your launch menu', text: 'One service at a time. Three quick checks each, and we show what every choice changes in your room, your costs and your steps.', meta: nextCta(n), act: 'menu', v: '' };
