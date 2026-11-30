@@ -32,12 +32,12 @@ function paint(next,id,back=false,keepScroll=false){
  const html=V.render(stage,v,active);
  if(same&&keepScroll){
   const top=page.scrollTop,rail=page.querySelector('.mmv-rail'),left=rail?.scrollLeft||0,focus=root.document.activeElement;
-  const target=focus?.dataset?.vAction, targetId=focus?.dataset?.vId;
+  const target=focus?.dataset?.vAction, field=focus?.dataset?.vField, targetId=focus?.dataset?.vId;
   const openDetails=Array.from(page.querySelectorAll('details[open]')).map(d=>d.querySelector('summary')?.textContent);
   page.innerHTML=html;page.scrollTop=top;
   const nr=page.querySelector('.mmv-rail');if(nr)nr.scrollLeft=left;
   page.querySelectorAll('details').forEach(d=>{if(openDetails.includes(d.querySelector('summary')?.textContent))d.open=true});
-  if(target){const found=Array.from(page.querySelectorAll('[data-v-action]')).find(b=>b.dataset.vAction===target&&b.dataset.vId===targetId);if(found)found.focus({preventScroll:true})}
+  if(target||field){const found=Array.from(page.querySelectorAll(target?'[data-v-action]':'[data-v-field]')).find(b=>(target?b.dataset.vAction===target:b.dataset.vField===field)&&b.dataset.vId===targetId);if(found&&!found.disabled)found.focus({preventScroll:true})}
  }else{
   // A rapid next/back action must not leave an exiting page in front of the current one.
   Array.from(body.children).forEach(x=>{if(x!==page)x.remove()});
