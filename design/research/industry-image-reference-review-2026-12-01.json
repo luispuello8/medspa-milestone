@@ -447,6 +447,150 @@
       "rights": "reference",
       "status": "held",
       "localPath": null
+    },
+    {
+      "subject": "prod:celluma-power-series-2",
+      "sourcePage": "https://www.celluma.com/products/replacement-power-supply-series-2-usb-c-global-adapters",
+      "referenceUrl": "https://www.celluma.com/cdn/shop/files/PowerSupply-PDPCarousel-S2-OnWhite.jpg?crop=center&format=pjpg&height=160&v=1780440392&width=160",
+      "alt": "Series 2 USB-C power supply with global adapters",
+      "quality": "low_resolution",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual image from manufacturer product page in this session.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "prod:dermaplanepro-10r",
+      "sourcePage": "https://dermaplanepro.com/products/classic-10r-dermaplaning-butter-blade",
+      "referenceUrl": "https://dermaplanepro.com/cdn/shop/files/BLADES_10R-Dermaplaning-Butter-Blade.webp?v=1762901127&width=2000",
+      "alt": "Classic 10R blade, single component photo, pack count not shown",
+      "quality": "card_candidate",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual image from manufacturer product page in this session.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "prod:dermaplanepro-10d",
+      "sourcePage": "https://dermaplanepro.com/products/10d-dermaplaning-blade",
+      "referenceUrl": "https://dermaplanepro.com/cdn/shop/files/BLADES_10D-Dermaplaning-Blade-badge_9bec0672-eb94-4d04-a513-639e45b5188c.webp?v=1776974640&width=2000",
+      "alt": "10D blade image with promotional award badge; request clean original",
+      "quality": "promotional_art",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual image from manufacturer product page in this session.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "prod:skin-script-moisturizer",
+      "sourcePage": "https://skinscript.com/product/acai-berry-moisturizer/",
+      "referenceUrl": "https://skinscript.com/wp-content/uploads/2025/12/acai_berry_moisturizer_1.7oz-300x300.webp",
+      "alt": "Acai Berry Moisturizer 1.7 oz; confirm intended professional pack",
+      "quality": "low_resolution",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual image from manufacturer product page in this session.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "MMV-017",
+      "sourcePage": "https://www.spaandequipment.com/products/sono-14-function-skincare-facial-machine",
+      "referenceUrl": "https://www.spaandequipment.com/cdn/shop/files/Sono-14__SKU17899_20_1.jpg?crop=center&height=200&v=1792020981&width=200",
+      "alt": "Sono 14-function console SKU 17899",
+      "quality": "low_resolution",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual image from manufacturer product page in this session.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "MMV-018",
+      "sourcePage": "https://www.spaandequipment.com/products/cosmo-15-function-skincare-system",
+      "referenceUrl": "https://www.spaandequipment.com/cdn/shop/files/Untitled_18_5fc1b217-5a7a-4b04-ac8b-a6acccb92590.webp?crop=center&height=200&v=1792021381&width=200",
+      "alt": "Cosmo 15-function skincare system SKU 16148, distinct from the Cosmo treatment bed",
+      "quality": "low_resolution",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual image from manufacturer product page in this session.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "MMV-027",
+      "sourcePage": "https://www.spaandequipment.com/products/elegance-spa-massage-facial-bed-and-table",
+      "referenceUrl": "https://www.spaandequipment.com/cdn/shop/files/260528_Elegance_Main_White_SKU16548_01_b84524a8-03a4-4822-bb7a-5d589d4a251d.jpg?crop=center&height=200&v=1792022441&width=200",
+      "alt": "Elegance white manual treatment bed",
+      "quality": "low_resolution",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual image from manufacturer product page in this session.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "MMV-028",
+      "sourcePage": "https://www.spaandequipment.com/products/versa-hydraulic-facial-spa-bed-chair-table-with-matching-beauty-stool",
+      "referenceUrl": "https://www.spaandequipment.com/cdn/shop/files/skinact_versa_hydraulic_facial_massage_treatment_bed_chair_white_with_beauty_stool.jpg?v=1793123047&width=1600",
+      "alt": "Versa hydraulic white chair and matching stool; pictured bundle",
+      "quality": "card_candidate",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual image from manufacturer product page in this session.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "MMV-030",
+      "sourcePage": "https://www.spaandequipment.com/products/lavo-medical-spa-facial-treatment-table-bed-chair",
+      "referenceUrl": "https://www.spaandequipment.com/cdn/shop/files/LAVO_WHITE_SKU18387_11b7418b-e5f8-4edc-81c2-b1a1822f9f18.jpg?v=1792022361&width=1600",
+      "alt": "Lavo white electric treatment chair",
+      "quality": "card_candidate",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual image from manufacturer product page in this session.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "MMV-031",
+      "sourcePage": "https://www.spaandequipment.com/products/como-electric-spa-treatment-table-massage-facial-bed",
+      "referenceUrl": "https://www.spaandequipment.com/cdn/shop/files/skinact-como-electric-spa-treatment-table-massage-facial-bed-5.jpg?v=1792020636&width=1600",
+      "alt": "Como electric treatment table",
+      "quality": "card_candidate",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual image from manufacturer product page in this session.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "MMV-065",
+      "sourcePage": "https://www.spaandequipment.com/products/moda-led-touch-control-brightening-adjustment-system-magnifying-lamp",
+      "referenceUrl": "https://www.spaandequipment.com/cdn/shop/files/Moda__SKU1654011_1.jpg?v=1792020960&width=1600",
+      "alt": "Moda LED floor magnifying lamp, SKU 1654011",
+      "quality": "card_candidate",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual image from manufacturer product page in this session.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "MMV-077",
+      "sourcePage": "https://www.spaandequipment.com/products/skinact-portable-massage-bed-cover-5-sets",
+      "referenceUrl": "https://www.spaandequipment.com/cdn/shop/files/SkinAct-Portable-Massage-Bed-Cover-5-Sets.png?v=1794421498&width=1600",
+      "alt": "Five-set portable massage bed cover set, SKU 16552",
+      "quality": "card_candidate",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual image from manufacturer product page in this session.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
     }
   ],
   "findings": [
@@ -469,6 +613,10 @@
     {
       "subject": "MMV-064/MMV-070/MMV-073",
       "note": "Product pages could not be reopened through web retrieval."
+    },
+    {
+      "subject": "MMV-029/MMV-064/MMV-066/MMV-068/MMV-069/MMV-070/MMV-071/MMV-072/MMV-073/MMV-074/MMV-076",
+      "note": "Several current furniture product routes could not be opened in this session; keep missing until a new exact image can be retrieved."
     }
   ]
 }
