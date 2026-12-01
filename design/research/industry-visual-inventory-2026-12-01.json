@@ -43,29 +43,34 @@
         "local_candidate_reported": 6
       },
       "skincare_product": {
-        "total": 24,
+        "total": 30,
         "exact_reference_held": 2,
         "quality_or_variant_held": 4,
-        "missing": 18
+        "missing": 24
       },
       "professional_program": {
         "total": 2,
         "missing": 2
       },
       "consumable": {
-        "total": 19,
-        "missing": 17,
-        "exact_reference_held": 2
+        "total": 22,
+        "missing": 19,
+        "exact_reference_held": 2,
+        "quality_or_variant_held": 1
       },
       "device": {
-        "total": 61,
-        "missing": 33,
+        "total": 40,
+        "missing": 13,
         "exact_reference_held": 21,
-        "quality_or_variant_held": 7
+        "quality_or_variant_held": 6
+      },
+      "device_accessory": {
+        "total": 1,
+        "missing": 1
       },
       "furniture": {
-        "total": 15,
-        "missing": 14,
+        "total": 18,
+        "missing": 17,
         "quality_or_variant_held": 1
       },
       "skincare_account": {
@@ -73,8 +78,8 @@
         "missing": 5
       },
       "digital_or_business": {
-        "total": 13,
-        "missing": 13
+        "total": 20,
+        "missing": 20
       },
       "brand_mark": {
         "total": 38,
@@ -82,8 +87,8 @@
         "missing": 9
       },
       "restricted_product_identity": {
-        "total": 2,
-        "missing": 2
+        "total": 3,
+        "missing": 3
       },
       "generic_supply_or_room": {
         "total": 18,
@@ -96,7 +101,8 @@
     "Local candidate reported means existing PR28 metadata; local bytes and app rendering were not retested in this pass.",
     "Held references are research evidence, not permission or deployed coverage.",
     "A shared legacy collection photo is never counted as exact model photography.",
-    "Draft product identities and generic categories are acquisition tasks, not published recommendations or mandatory supplies."
+    "Draft product identities and generic categories are acquisition tasks, not published recommendations or mandatory supplies.",
+    "Device, furniture, business-platform and consumable classifications reconciled against the source ledger categories. Sciton configuration candidate remains explicitly related but distinct until reviewed."
   ],
   "rows": [
     {
@@ -691,7 +697,7 @@
     {
       "id": "prod:dermaplanepro-deluxe",
       "aliases": [],
-      "category": "skincare_product",
+      "category": "consumable",
       "label": "Deluxe ProStart Kit",
       "brand": "brand:dermaplanepro",
       "publication": "published",
@@ -1784,7 +1790,7 @@
     },
     {
       "id": "MMV-022",
-      "category": "device",
+      "category": "device_accessory",
       "label": "ProPanel wheel base",
       "brand": "LightStim",
       "priority": "P1",
@@ -2102,7 +2108,7 @@
       "sourcePages": [
         "https://squareup.com/us/en/appointments/pricing"
       ],
-      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
       "assetStatus": "missing",
       "legacyPhoto": {
         "urls": [
@@ -2124,7 +2130,7 @@
       "sourcePages": [
         "https://squareup.com/us/en/appointments/pricing"
       ],
-      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
       "assetStatus": "missing",
       "legacyPhoto": {
         "urls": [
@@ -2146,7 +2152,7 @@
       "sourcePages": [
         "https://squareup.com/us/en/appointments/pricing"
       ],
-      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
       "assetStatus": "missing",
       "legacyPhoto": {
         "urls": [
@@ -2168,7 +2174,7 @@
       "sourcePages": [
         "https://www.fresha.com/pricing"
       ],
-      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
       "assetStatus": "missing"
     },
     {
@@ -2180,7 +2186,7 @@
       "sourcePages": [
         "https://www.acuityscheduling.com/pricing/"
       ],
-      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
       "assetStatus": "missing",
       "legacyPhoto": {
         "urls": [
@@ -2199,7 +2205,7 @@
       "sourcePages": [
         "https://www.vagaro.com/pro/pricing"
       ],
-      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
       "assetStatus": "missing",
       "legacyPhoto": {
         "urls": [
@@ -2218,7 +2224,7 @@
       "sourcePages": [
         "https://backbarhq.com/pricing"
       ],
-      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
       "assetStatus": "missing",
       "legacyPhoto": {
         "urls": [
@@ -2239,7 +2245,7 @@
       "sourcePages": [
         "https://backbarhq.com/professions/skin"
       ],
-      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
       "assetStatus": "missing",
       "legacyPhoto": {
         "urls": [
@@ -2260,7 +2266,7 @@
       "sourcePages": [
         "https://glossgenius.com/pricing"
       ],
-      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
       "assetStatus": "missing"
     },
     {
@@ -2272,7 +2278,7 @@
       "sourcePages": [
         "https://www.mangomint.com/blog/pricing-update-2026/"
       ],
-      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
       "assetStatus": "missing",
       "legacyPhoto": {
         "urls": [
@@ -2291,7 +2297,7 @@
       "sourcePages": [
         "https://www.joinblvd.com/pricing?fp_sid=20off"
       ],
-      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
       "assetStatus": "missing",
       "legacyPhoto": {
         "urls": [
@@ -2303,14 +2309,14 @@
     },
     {
       "id": "MMV-052",
-      "category": "device",
+      "category": "digital_or_business",
       "label": "Essentials",
       "brand": "Aesthetic Record",
-      "priority": "P1",
+      "priority": "P2",
       "sourcePages": [
         "https://www.aestheticrecord.com/pricing/"
       ],
-      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
       "assetStatus": "missing",
       "legacyPhoto": {
         "urls": [
@@ -2324,14 +2330,14 @@
     },
     {
       "id": "MMV-053",
-      "category": "device",
+      "category": "digital_or_business",
       "label": "Accelerator",
       "brand": "Aesthetic Record",
-      "priority": "P1",
+      "priority": "P2",
       "sourcePages": [
         "https://www.aestheticrecord.com/pricing/"
       ],
-      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
       "assetStatus": "missing",
       "legacyPhoto": {
         "urls": [
@@ -2345,38 +2351,38 @@
     },
     {
       "id": "MMV-054",
-      "category": "device",
+      "category": "digital_or_business",
       "label": "Practice Essentials",
       "brand": "GlossGenius",
-      "priority": "P1",
+      "priority": "P2",
       "sourcePages": [
         "https://webflow.glossgenius.com/pricing"
       ],
-      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
       "assetStatus": "missing"
     },
     {
       "id": "MMV-055",
-      "category": "device",
+      "category": "digital_or_business",
       "label": "Practice Advanced",
       "brand": "GlossGenius",
-      "priority": "P1",
+      "priority": "P2",
       "sourcePages": [
         "https://webflow.glossgenius.com/pricing"
       ],
-      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
       "assetStatus": "missing"
     },
     {
       "id": "MMV-056",
-      "category": "device",
+      "category": "digital_or_business",
       "label": "Solo",
       "brand": "Pabau",
-      "priority": "P1",
+      "priority": "P2",
       "sourcePages": [
         "https://pabau.com/pricing/"
       ],
-      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
       "assetStatus": "missing",
       "legacyPhoto": {
         "urls": [
@@ -2395,7 +2401,7 @@
       "sourcePages": [
         "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans"
       ],
-      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
       "assetStatus": "missing"
     },
     {
@@ -2407,19 +2413,19 @@
       "sourcePages": [
         "https://www.microsoft.com/en-us/microsoft-365/business/microsoft-365-plans-and-pricing"
       ],
-      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
       "assetStatus": "missing"
     },
     {
       "id": "MMV-059",
-      "category": "device",
+      "category": "digital_or_business",
       "label": "Registrar",
       "brand": "Cloudflare",
-      "priority": "P1",
+      "priority": "P2",
       "sourcePages": [
         "https://www.cloudflare.com/products/registrar/"
       ],
-      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
       "assetStatus": "missing",
       "legacyPhoto": {
         "urls": [
@@ -2431,14 +2437,14 @@
     },
     {
       "id": "MMV-060",
-      "category": "device",
+      "category": "digital_or_business",
       "label": "Simple Start",
       "brand": "QuickBooks Online",
-      "priority": "P1",
+      "priority": "P2",
       "sourcePages": [
         "https://quickbooks.intuit.com/pricing/"
       ],
-      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
       "assetStatus": "missing"
     },
     {
@@ -2547,7 +2553,7 @@
     },
     {
       "id": "MMV-064",
-      "category": "device",
+      "category": "furniture",
       "label": "Round 5x magnifying lamp",
       "brand": "SkinAct / Spa & Equipment",
       "priority": "P1",
@@ -2559,7 +2565,7 @@
     },
     {
       "id": "MMV-065",
-      "category": "device",
+      "category": "furniture",
       "label": "Moda LED magnifying lamp",
       "brand": "SkinAct / Spa & Equipment",
       "priority": "P1",
@@ -2571,7 +2577,7 @@
     },
     {
       "id": "MMV-066",
-      "category": "device",
+      "category": "furniture",
       "label": "Sage 5x LED magnifying lamp",
       "brand": "SkinAct / Spa & Equipment",
       "priority": "P1",
@@ -2691,7 +2697,7 @@
     },
     {
       "id": "MMV-075",
-      "category": "device",
+      "category": "consumable",
       "label": "Microfiber towels, 10 count",
       "brand": "SkinAct / Spa & Equipment",
       "priority": "P1",
@@ -2715,7 +2721,7 @@
     },
     {
       "id": "MMV-076",
-      "category": "device",
+      "category": "consumable",
       "label": "Bed cover, 3 sets",
       "brand": "SkinAct / Spa & Equipment",
       "priority": "P1",
@@ -2727,7 +2733,7 @@
     },
     {
       "id": "MMV-077",
-      "category": "device",
+      "category": "consumable",
       "label": "Bed cover, 5 sets",
       "brand": "SkinAct / Spa & Equipment",
       "priority": "P1",
@@ -3237,13 +3243,13 @@
     {
       "id": "candidate:versa-plus",
       "aliases": [],
-      "category": "device",
+      "category": "restricted_product_identity",
       "label": "Revanesse Versa+",
       "brand": "Prollenium Medical Technologies",
       "service": "trt:filler",
       "publication": "draft_not_published",
-      "priority": "P1",
-      "requirement": "Verify exact model, availability and rights before local image use.",
+      "priority": "P2",
+      "requirement": "Identification only; no procurement offer, price, purchase link or clinical claim.",
       "assetStatus": "missing"
     },
     {
@@ -3261,7 +3267,7 @@
     {
       "id": "candidate:gentlemax-dcd-0632",
       "aliases": [],
-      "category": "device",
+      "category": "consumable",
       "label": "6–18 mm DCD Handpiece and Delivery System Cable (No Fiber)",
       "brand": "Candela",
       "service": "trt:laser-hair-removal",
@@ -3279,13 +3285,14 @@
       "service": "devices",
       "publication": "draft_not_published",
       "priority": "P1",
-      "requirement": "Verify exact model, availability and rights before local image use.",
-      "assetStatus": "missing"
+      "requirement": "Distinct package/configuration candidate; do not count the legacy base unit image as this package. Confirm identity and merge only if identical.",
+      "assetStatus": "missing",
+      "relatedCanonicalId": "MMV-025"
     },
     {
       "id": "candidate:vi-precision-plus",
       "aliases": [],
-      "category": "device",
+      "category": "skincare_product",
       "label": "VI Peel Precision Plus",
       "brand": "Vitality Institute",
       "service": "peels",
@@ -3297,7 +3304,7 @@
     {
       "id": "candidate:glymed-five-berry",
       "aliases": [],
-      "category": "consumable",
+      "category": "skincare_product",
       "label": "Professional 5-Berry Solution with 7% TCA",
       "brand": "GlyMed Plus",
       "service": "peels",
@@ -3308,7 +3315,9 @@
     },
     {
       "id": "candidate:emsculpt-neo",
-      "aliases": [],
+      "aliases": [
+        "candidate:btl-emsculpt-neo"
+      ],
       "category": "device",
       "label": "EMSCULPT NEO",
       "brand": "BTL Industries",
@@ -3441,7 +3450,7 @@
     {
       "id": "candidate:skin-therapeutic-sc-124",
       "aliases": [],
-      "category": "device",
+      "category": "skincare_product",
       "label": "Mandelic Acid 30%, 4 oz",
       "brand": "Skin Therapeutic (brand; manufacturing entity unverified)",
       "service": "peels",
@@ -3453,7 +3462,7 @@
     {
       "id": "candidate:skin-therapeutic-sc-106",
       "aliases": [],
-      "category": "device",
+      "category": "skincare_product",
       "label": "Glycolic Acid 30%, 4 oz",
       "brand": "Skin Therapeutic (brand; manufacturing entity unverified)",
       "service": "peels",
@@ -3465,7 +3474,7 @@
     {
       "id": "candidate:dbh-discovery",
       "aliases": [],
-      "category": "consumable",
+      "category": "skincare_product",
       "label": "Discovery Treatment Kit",
       "brand": "Dermaesthetics Beverly Hills",
       "service": "peels",
@@ -3477,7 +3486,7 @@
     {
       "id": "candidate:dbh-wholesale",
       "aliases": [],
-      "category": "device",
+      "category": "skincare_product",
       "label": "Wholesale Opening Package",
       "brand": "Dermaesthetics Beverly Hills",
       "service": "peels",
@@ -3489,7 +3498,7 @@
     {
       "id": "candidate:dbh-elite",
       "aliases": [],
-      "category": "device",
+      "category": "skincare_product",
       "label": "Elite Opening Package",
       "brand": "Dermaesthetics Beverly Hills",
       "service": "peels",
@@ -3501,7 +3510,7 @@
     {
       "id": "candidate:zemits-carbonfrax-pro",
       "category": "device",
-      "label": "CarbonFrax Pro system",
+      "label": "CarbonFrax Pro",
       "priority": "P1",
       "publication": "draft_not_published",
       "requirement": "Resolve subject identity against canonical research; no implied publication.",
@@ -3522,7 +3531,7 @@
     {
       "id": "candidate:zemits-diopulse",
       "category": "device",
-      "label": "DioPulse floor-standing unit; pricing conflict remains held",
+      "label": "DioPulse",
       "priority": "P1",
       "publication": "draft_not_published",
       "requirement": "Resolve subject identity against canonical research; no implied publication.",
@@ -3543,7 +3552,7 @@
     {
       "id": "candidate:cutera-truflex",
       "category": "device",
-      "label": "truFlex console, cropped hero",
+      "label": "truFlex",
       "priority": "P1",
       "publication": "draft_not_published",
       "requirement": "Resolve subject identity against canonical research; no implied publication.",
