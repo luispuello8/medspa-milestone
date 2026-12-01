@@ -48,12 +48,19 @@ function candleArt(id){
  '<path d="M217 127Q223 118 230 127" stroke="#9eb3e4" stroke-width="1" fill="none" opacity=".6"/>'+
  '</g></g></g></svg>';
 }
-function roadArt(road,e){
+function roadArt(road,e,litId){
  const stairs=Array.isArray(road?.stairs)?road.stairs:[];
  if(!stairs.length)return '';
+ // Opening day is a separate star on the road. Include it when that milestone lights.
+ const steps=road.star && litId===road.star.id ? [...stairs,road.star] : stairs;
+ const summit=road.lit===road.total && (!road.star || road.star.state==='lit');
+ function step(s,i){
+  const landing=!!litId && s.id===litId && s.state==='lit';
+  const ember=landing?'<img class="mmc-hopping-ember" src="/images/ember/celebration.svg" alt="">':'';
+  return '<span class="mmc-road-step" style="--mmc-step:'+i+'"'+(landing?' data-ember-landing'+(summit?' data-summit':''):'')+'><i class="mmc-mini-candle'+(s.state==='lit'?' is-lit':'')+'">'+ember+'</i><b></b></span>';
+ }
  // Only represent actual engine-derived states. No completion logic in the renderer.
- return '<div class="mmc-road"><div class="mmc-road-steps" aria-hidden="true">'+stairs.map((s,i)=>
- '<span class="mmc-road-step" style="--mmc-step:'+i+'"><i class="mmc-mini-candle'+(s.state==='lit'?' is-lit':'')+'"></i><b></b></span>').join('')+
+ return '<div class="mmc-road"><div class="mmc-road-steps" aria-hidden="true">'+steps.map(step).join('')+
  '</div><p class="mmc-road-count">'+e(road.lit)+' of '+e(road.total)+' candles lit</p>'+
  (stairs.find(s=>s.state==='next')?'<p class="mmc-road-next">Next: '+e(stairs.find(s=>s.state==='next').name)+'</p>':'')+'</div>';
 }
@@ -65,10 +72,10 @@ function render(host,o={}){
  (!reduced?'<button type="button" class="mmc-tool" data-mmc-skip>Skip animation</button>':'')+
  (soundAvailable?'<button type="button" class="mmc-tool" data-mmc-sound aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg><span data-mmc-sound-label>Play soft sound</span></button>':'')+
  '</div></div><div class="mmc-story">'+
- (o.ember?'<img src="/images/ember/celebration.svg" alt="" width="56" height="60">':'')+'<p class="mmc-kicker">'+e(o.kicker||'Milestone complete')+'</p>'+
+ '<p class="mmc-kicker">'+e(o.kicker||'Milestone complete')+'</p>'+
  '<h1 id="'+id+'-heading" tabindex="-1">'+e(o.heading||'One step closer.')+'</h1>'+
  '<p class="mmc-lead">'+e(o.description||'Your progress is saved.')+'</p>'+
- roadArt(o.road,e)+(o.note?'<p class="mmc-note">'+e(o.note)+'</p>':'')+
+ roadArt(o.road,e,o.litId)+(o.note?'<p class="mmc-note">'+e(o.note)+'</p>':'')+
  '</div><div class="mmc-actions">'+(o.actions||'')+'</div></section>';
 }
 /* A short original cue. No audio file, network or autoplay. Audio is started solely by a sound-button
@@ -140,5 +147,5 @@ function mount(page,layer,host){
  }
  return dispose;
 }
-root.MMCandleCeremony={render,mount,makeCue};
+root.MMCandleCeremony={render,mount,makeCue,roadArt};
 })(typeof window!=='undefined'?window:globalThis);

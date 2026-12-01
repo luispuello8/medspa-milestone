@@ -328,12 +328,13 @@
   }
 
   /* ---------- layers: flows and sheets, closed by the phone's back gesture too ---------- */
-  function openLayer(kind, label, html, cls) {
+  function openLayer(kind, label, html, cls, reuseHistoryEntry) {
     var wrap = el('<div class="c-layer is-' + kind + ' ' + (cls || '') + '"><div class="c-scrim" data-act="close"></div><section class="c-panel" role="dialog" aria-modal="true" aria-label="' + esc(label) + '" tabindex="-1">' + html + '</section></div>');
     wrap._focus = document.activeElement;
     layers.appendChild(wrap); stack.push(wrap);
     doc.classList.add('has-layer');
-    history.pushState({ layer: stack.length }, '');
+    if (reuseHistoryEntry) history.replaceState({ layer: stack.length }, '');
+    else history.pushState({ layer: stack.length }, '');
     void wrap.offsetWidth; wrap.classList.add('is-open');
     wrap.querySelector('.c-panel').focus({ preventScroll: true });
     if (kind === 'sheet') dragToDismiss(wrap);
@@ -373,7 +374,8 @@
     });
     return wrap;
   }
-  window.addEventListener('popstate', function () {
+  window.addEventListener('popstate', function (event) {
+    if (event.state && event.state.layer === stack.length) return;
     var wrap = stack.pop(); if (!wrap) return;
     wrap.classList.remove('is-open'); wrap.classList.add('is-closing');
     after(340, function () { wrap.remove(); });
@@ -847,7 +849,7 @@
     var got = g.shop.needs.filter(function (n) { return inHand(n) && a.steps.some(function (s) { return s.assist && s.assist.need === n.id; }); }).map(function (n) { return n.title + ' ' + lower(STATUS[n.state]); });
     var inPlace = made.concat(got).slice(0, 4);
     swap(body, '<div class="c-moment"><div class="c-moment-candle">' + candle(true, 'is-hero') + '<i></i><i></i><i></i><i></i><i></i></div><p class="c-eyebrow">' + esc(a.name) + ' is complete</p><h1>Another candle lit.</h1><p class="c-lead">' + (all ? 'Every candle on your road is lit. Your plan is prepared.' : C.word(r.lit) + ' of ' + C.word(r.total).toLowerCase() + ' on your road to opening.') + '</p>' +
-      '<div class="c-moment-row" aria-hidden="true">' + r.stairs.map(function (s) { return candle(s.state === 'lit', 'is-mini' + (s.id === a.id ? ' is-new' : '')); }).join('') + '</div>' +
+      window.MMCandleCeremony.roadArt(r,esc,areaId) +
       (inPlace.length ? '<p class="c-moment-list">' + inPlace.map(esc).join(' · ') + '</p>' : '') +
       unlocked.map(function (u) { return '<p class="c-unlocked"><span>Now open</span>' + esc(u.name) + ' · aim for ' + esc(fmt(u.target, 'long')) + '</p>'; }).join('') +
       (all ? '<p class="c-moment-fine">Lighting your candles means your plan is prepared. Only your board, insurer and adviser can confirm what you still need before you open.</p>' : '') + '</div>' +
@@ -923,7 +925,7 @@
   }
 
   /* ---------- Build: her opening list, curated from her services ---------- */
-  var ART_FOR_GROUP = { room: 'bed', skincare: 'bottles', devices: 'pen', software: 'calendar' };
+  var ART_FOR_GROUP = { room: 'bed', skincare: 'bottles', devices: 'pen', software: 'calendar', supplies: 'trolley' };
   function priceLine(p) {
     var pr = p.price;
     if (pr.kind === 'quote') return '<span class="b-price is-quote">By quote</span>';
@@ -1500,7 +1502,7 @@
       saveUi();
     },
     recall: function (key) { return Object.prototype.hasOwnProperty.call(ui.kept, key) ? ui.kept[key] : ''; },
-    openFlow: function (label, tag) { return openLayer('flow', label, flowShell(tag || '', 0, 0)); },
+    openFlow: function (label, tag, reuseEntry) { return openLayer('flow', label, flowShell(tag || '', 0, 0), '', reuseEntry); },
     openSheet: function (label, html, tall) { return openLayer('sheet', label, '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body">' + (html || '') + '</div>', tall ? 'is-tall' : ''); },
     swap: swap, setSegs: setSegs, close: close, closeThen: closeThen, confirmSheet: confirmSheet, toast: toast, buzz: buzz, after: after, refresh: refresh,
     esc: esc, fmt: fmt, money: money, candle: candle, art: art, icon: icon, thumb: thumb, vmark: vmark,
@@ -1552,7 +1554,11 @@
       else { changedInAnotherTab = false; state = load(); render(); }
     } });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
-  history.replaceState({ layer: 0 }, '');
+  var savedReturn = history.state && history.state.brandReturn;
+  var nav = window.performance?.getEntriesByType?.('navigation')[0];
+  if (savedReturn && nav?.type === 'back_forward' && savedReturn.sample === !real && history.state.layer === 1) {
+    document.addEventListener('DOMContentLoaded', function () { openingServices({ brandReturn: savedReturn }); }, { once: true });
+  } else history.replaceState({ layer: 0 }, '');
   if(/^app\./.test((window.location&&window.location.hostname)||'')&&document.querySelectorAll)document.querySelectorAll('a[href="/"]').forEach(function(a){a.setAttribute('href','https://medspamilestone.com/');});
   save(true);
   render();

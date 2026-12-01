@@ -61,3 +61,18 @@
 @media(max-width:370px){.mmc-story{padding-inline:15px;gap:8px}.mmc-story h1{font-size:29px}.mmc-scene{height:clamp(190px,36vh,300px);height:clamp(190px,36dvh,300px);min-height:190px}.mmc-scene-tools{inset:6px 9px auto}.mmc-tool{font-size:10px;padding:7px 8px;min-height:40px}.mmc-actions{padding-inline:15px}.mmc-lead{font-size:13px}}
 @media(min-width:700px){.mmc-scene{height:clamp(230px,33vh,300px);height:clamp(230px,33dvh,300px)}}
 @media(prefers-reduced-motion:reduce){.mmc-ceremony *,.mmc-ceremony-mode .c-panel{animation:none!important;transition:none!important}.mmc-tool[data-mmc-skip]{display:none}.mmc-fire,.mmc-ambient,.mmc-waxlight,.mmc-meltlight,.mmc-reflection{opacity:1}.mmc-spark{opacity:0}}
+
+/* One hop to the wick of the milestone that just lit, including out-of-order completions. */
+.c-moment .mmc-road{margin:8px auto;color:#f8ead4;--mmc-gold:#e5bb78}
+.mmc-road:has([data-ember-landing]) .mmc-road-steps{height:88px}
+.mmc-hopping-ember{position:absolute;z-index:1;bottom:calc(100% + 7px);left:50%;width:35px;height:38px;max-width:none;transform:translateX(-50%);clip-path:polygon(51% 4%,61% 8%,70% 15%,67% 26%,74% 35%,89% 48%,96% 67%,91% 85%,76% 96%,43% 98%,18% 94%,6% 82%,4% 68%,9% 51%,23% 35%,41% 23%,52% 13%);filter:drop-shadow(0 0 4px #efad58)}
+[data-summit] .mmc-mini-candle.is-lit:after{box-shadow:0 0 11px 5px #f7c47c,0 0 23px 9px #d19c5688}
+@keyframes mmc-ember-hop{0%{opacity:0;transform:translate(-126%,7px)}18%{opacity:1}55%{transform:translate(-86%,-14px)}85%{transform:translate(-50%,2px)}100%{transform:translate(-50%,0)}}
+@keyframes mmc-wick-bloom{0%{opacity:0;transform:scale(.25)}68%{opacity:1;transform:scale(1.45)}100%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference){
+ .mmc-ceremony[data-motion="full"] .mmc-road:has([data-ember-landing]){animation-delay:1.2s}
+ .mmc-ceremony[data-motion="full"] .mmc-hopping-ember,.c-moment .mmc-hopping-ember{animation:mmc-ember-hop .78s ease-in-out var(--hop-delay,.5s) both}
+ .mmc-ceremony[data-motion="full"] [data-ember-landing],.c-moment [data-ember-landing]{--hop-delay:1.52s}
+ .c-moment [data-ember-landing]{--hop-delay:.45s}
+ .mmc-ceremony[data-motion="full"] [data-ember-landing] .mmc-mini-candle:after,.c-moment [data-ember-landing] .mmc-mini-candle:after{animation:mmc-wick-bloom .7s ease-out calc(var(--hop-delay) + .64s) both;transform-origin:center bottom}
+}

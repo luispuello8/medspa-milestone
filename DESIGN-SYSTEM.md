@@ -17,6 +17,16 @@ The founder approved the V2 companion and its rose primary actions. This section
 
 White on rose #9A5667 has contrast 5.9:1. Playfair Display is kept for moments (the greeting, a decision's question, a candle lighting). Screens, controls and numbers use Inter. Real product photos and company marks are used where the exact product or company is known, always over a drawn silhouette. No em dashes in customer copy. Details: [docs/companion-v2.md](docs/companion-v2.md).
 
+## Ember and the guided companion experience
+
+**Guided by Ember** is a proposed name for the experience the founder and ChatGPT designed on November 30. The [product brief](PRODUCT-BRIEF.md#product-experience-direction-and-ember-the-founder-with-chatgpt-november-30-2026) and [approved Ember and Candle 01 direction](design/approved/ember-candle-01-direction.md) define how it runs.
+
+Candle 01 follows **Imagine → Personalize → Reveal**. The intended first pass through Personalize uses the engine’s budget reason on each equipment card. E-37 remains open for treatments whose purchasing need is created only when the vision is saved. An owner can see that a device stretches her known budget, explore its impact, and still keep it in her vision. Ember celebrates the saved vision and introduces the next milestone. Use this existing direction when bringing the approved imagery and interaction improvements together.
+
+Use the founder-supplied staircase, arc, flame and MEDSPA MILESTONE lettering for the website and application identity. The canonical full artwork is `public/images/medspa-milestone-logo.png`. Ember guides decisions. Candles are a supporting theme for milestones.
+
+Use Thoughtful for an engine-confirmed budget stretch and show its known dollar gap. Keep the preference selectable and offer an explicit timing choice. Use Attention to ask for a missing quote, label the founder’s estimate as hers, and keep it separate from known costs. Use Caution for unresolved scope with visible text. Exploration never places an order. Use Celebration when a vision is saved. Each new candle gets one hop to its own wick, including milestones reached out of sequence. Reduced motion shows the settled state. The transition should recall an actual unresolved choice and offer one achievable next step when Claude’s engine exposes that summary.
+
 ## Brand principle
 
 Sage represents action. Champagne gold represents progress. Ivory and warm white create calm. The experience should feel like an attentive, premium consultation, not a dense administrative dashboard. Make useful next actions obvious and recognize what the owner has already accomplished.

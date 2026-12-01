@@ -72,3 +72,15 @@ test('shared module is presentation-only and loaded before the view',()=>{
  assert.ok(html.includes('/companion/candle-ceremony.css'));
  assert.ok(!/\blocalStorage\b|\bsessionStorage\b|\bfetch\s*\(|\bhost\.change\b|\bhost\.G\b/.test(source));
 });
+
+test('Ember lands only on the newly lit candle, including an out-of-order milestone and the opening star',()=>{
+ const C=load(),stairs=[{id:'menu',state:'next'},{id:'space',state:'lit'},{id:'brand',state:'lit'}];
+ const road={lit:2,total:3,stairs,star:{id:'opening',state:'open'}};
+ const draw=id=>C.roadArt(road,String,id);
+ assert.equal((draw('space').match(/data-ember-landing/g)||[]).length,1);
+ assert.match(draw('space'),/--mmc-step:1" data-ember-landing/);
+ assert.doesNotMatch(draw('menu'),/data-ember-landing/);
+ assert.doesNotMatch(draw('brand'),/data-summit/);
+ stairs[0].state='lit';road.lit=3;road.star.state='lit';
+ assert.match(draw('opening'),/--mmc-step:3" data-ember-landing data-summit/);
+});

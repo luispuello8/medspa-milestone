@@ -16,6 +16,32 @@
   },
   "builds": [
     {
+      "build": 12,
+      "date": "2026-12-01",
+      "by": "ChatGPT and Claude",
+      "title": "The Medspa Milestone identity and Ember’s candle-lighting journey",
+      "review": "founder",
+      "engine": "1.7.10",
+      "guide": "2026-12-01.guide.19",
+      "library": "2026-12-01.library.11",
+      "whatsNew": [
+        "The founder’s staircase-and-flame logo appears in the app and assessment. Candlelight supports the milestone journey.",
+        "Each newly lit candle gets one Ember hop at its own step. Reduced motion shows the settled flame.",
+        "Five expressions support guidance, celebration, budget exploration, supplier quotes and scope confirmation.",
+        "A return from the brand website restores Personalize. Product imagery is mapped to reviewed records."
+      ],
+      "toTest": [
+        "Open Candle 01. Check the logo and welcome artwork on your phone.",
+        "Complete your vision. Watch Ember hop once onto the candle you just lit. Try again with Reduce Motion enabled.",
+        "After saving a laser treatment, explore a machine beyond the opening budget, then check a quote-only machine."
+      ],
+      "known": [
+        "On a first pass through Laser, purchasing needs, budget tags, estimate entry and Reveal equipment may wait until you save the vision (E-37).",
+        "An estimate belongs to the treatment need. A model-specific estimate and a summary of unresolved choices await engine work.",
+        "Physical iPhone Safari review is pending."
+      ]
+    },
+    {
       "build": 11,
       "date": "2026-12-01",
       "by": "ChatGPT and Claude",

@@ -6,7 +6,8 @@ const M=root.MMCandle01Model.create(host),V=root.MMCandle01Views.create(host,M),
 const stages=['welcome','kits','define','service','personalize','value','review','celebrate'];
 let stage='welcome',active='',page=null,busy=false,disposeCeremony=null;
 let path=host.recall('candle01:path')||M.vision().path||'know';
-const layer=host.openFlow('Build your vision','Your vision');layer.classList.add('mmv-flow');
+const returnPoint=entry?.brandReturn;
+const layer=host.openFlow('Build your vision','Your vision',!!returnPoint);layer.classList.add('mmv-flow');
 const body=layer.querySelector('.c-flow-body');
 C.wireImages(layer);
 // No native dialogs. Only an explicit affirmative sheet action can write a guarded decision.
@@ -47,7 +48,7 @@ function paint(next,id,back=false,keepScroll=false){
   Array.from(body.children).forEach(x=>{if(x!==page)x.remove()});
   page=host.swap(body,html,back);page.classList.add('mmv-page');
   if(stage==='celebrate'){page.classList.add('mmc-ceremony-page');leaveCeremony();disposeCeremony=root.MMCandleCeremony.mount(page,layer,host)}
-  if(stage==='personalize'||stage==='kits')teachRail();
+  if(!returnPoint && (stage==='personalize'||stage==='kits'))teachRail();
  }
 }
 function teachRail(){
@@ -61,6 +62,40 @@ function teachRail(){
 function movePref(delta){
  const ts=M.targets(M.vision()),i=ts.findIndex(x=>x.id===active),n=i+delta;
  if(n<0)paint('define','',true);else if(n>=ts.length)paint('review','');else paint('personalize',ts[n].id,delta<0);
+}
+function modelImpact(modelId){
+ const v=M.vision(), x=M.find(v,active), group=M.group(v,x);
+ const brand=group?.brands.find(b=>b.systems.some(o=>o.id===modelId));
+ if(!brand)return;
+ const model=brand.systems.find(o=>o.id===modelId), fit=host.fit(group.need,modelId);
+ if(!fit)return;
+ const guide=host.guide(), vm=root.MMVisionMoney, pref=M.preference(v,x);
+ const need=guide.shop.needs.find(n=>n.id===group.need);
+ const answer=fit.reason==='over'?vm.note('thoughtful',C.money(fit.over)+' over your opening budget of '+C.money(guide.money.capital)+', based on known costs.'):
+  fit.reason==='quote'?vm.note('attention',C.e(brand.name)+' prices this model by quote. You can record your own estimate for this treatment.') : vm.fitDetail(fit);
+ const sheet=host.openSheet(model.name,'<div class="vm-card mmv-impact-options"><h2>'+C.e(model.name)+'</h2>'+answer+
+  '<button class="mmv-primary" data-impact="keep" '+(pref.owned&&!pref.systems.includes(modelId)?'disabled':'')+'>Keep it in my vision</button>'+
+  '<button class="mmv-button" data-impact="later">Plan treatment for later</button>'+
+  (need?'<button class="mmv-button" data-impact="estimate">Add my estimate or supplier quote</button>':'')+
+  (guide.money.capital==null?'<button class="mmv-button" data-impact="budget">Add my opening budget</button>':'')+
+  C.source(model.source,'Visit '+brand.name)+'</div>');
+ const revision=host.revision();
+ sheet.addEventListener('click',ev=>{
+  const button=ev.target.closest('[data-impact]');if(!button||button.disabled)return;
+  if(revision!==host.revision()||!host.canWrite()){host.toast('Your plan changed. Reopen this model to see its current impact.');return}
+  button.disabled=true;
+  host.closeThen(sheet,()=>{
+   const choice=button.dataset.impact;
+   if(choice==='estimate')return vm.planning(host,group.need,redraw);
+   if(choice==='budget')return vm.investment(host,redraw);
+   if(choice==='later'){
+    const method=x.id===x.service?'setIntent':'setTreatmentIntent';
+    return vm.preview(host,'Plan '+x.name+' for later',p=>host.G[method](p,host.knowledge,x.id,'later',host.today()),redraw);
+   }
+   if(!pref.systems.includes(modelId))prefAction('system',modelId);
+   host.toast('Kept in your vision.');redraw();
+  });
+ });
 }
 function redraw(){paint(stage,active,false,true)}
 function prefAction(cmd,id){
@@ -101,7 +136,16 @@ function prefAction(cmd,id){
  redraw();
 }
 layer.addEventListener('click',ev=>{
- const b=ev.target.closest('[data-v-action]');if(!b||b.disabled||!page?.contains(b)||busy)return;
+ const b=ev.target.closest('[data-v-action]');
+ const link=!b && ev.target.closest('.mmv-brand a.mmv-source');
+ if(link && stage==='personalize' && page.contains(link)) {
+  const brand=link.closest('.mmv-brand').querySelector('[data-v-action="brand"]').dataset.vId;
+  const brandReturn={service:active,brand,list:!!host.recall('candle01:list'),sample:host.isSample()};
+  root.history.replaceState({...root.history.state,brandReturn},'');
+  return;
+ }
+ if(root.history?.state?.brandReturn)root.history.replaceState({layer:root.history.state.layer},'');
+ if(!b||b.disabled||!page?.contains(b)||busy)return;
  const cmd=b.dataset.vAction,id=b.dataset.vId||'';
  if(['brand','offer','system','reuse','inherit','later','owned'].includes(cmd)){prefAction(cmd,id);return}
  if(cmd==='know'||cmd==='discover'){path=cmd;paint(cmd==='know'?'define':'kits','');return}
@@ -114,6 +158,8 @@ layer.addEventListener('click',ev=>{
  }
  if(cmd==='dismiss-tip'){host.keep('ember:'+id,true);redraw();return}
  if(cmd==='layout'){host.keep('candle01:list',!host.recall('candle01:list'));redraw();return}
+ if(cmd==='model-impact'){modelImpact(id);return}
+ if(cmd==='vision-budget'){root.MMVisionMoney.investment(host,redraw);return}
  if(cmd==='plan-cost'){root.MMVisionMoney.planning(host,id,redraw);return}
  if(cmd==='offer-detail') {
   const v=M.vision(),group=M.group(v,M.find(v,active));
@@ -175,7 +221,13 @@ layer.addEventListener('change',ev=>{
  }
 });
 const v=M.vision(),resume=host.recall('candle01:stage'),remembered=host.recall('candle01:active');
-if(entry==='vision'&&v.saved)paint('review','');
+if(returnPoint && M.targets(v).some(t=>t.id===returnPoint.service)) {
+ host.keep('candle01:list',returnPoint.list);
+ paint('personalize',returnPoint.service);
+ const button=Array.from(page.querySelectorAll('[data-v-action="brand"]')).find(b=>b.dataset.vId===returnPoint.brand);
+ const source=button?.closest('.mmv-brand')?.querySelector('a.mmv-source');
+ if(source){source.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});source.focus({preventScroll:true})}
+} else if(entry==='vision'&&v.saved)paint('review','');
 else if(v.saved&&(!resume||resume==='welcome'||resume==='celebrate'||resume==='review'))paint('review','');
 else if(stages.includes(resume)&&resume!=='celebrate')paint(resume,remembered);
 else paint('welcome','');

@@ -1,0 +1,102 @@
+{
+  "library": "2026-12-01.library.11",
+  "sourceInventory": "industry-visual-inventory-2026-12-01.json",
+  "decisions": "december-review-dispositions.json",
+  "use": "Research lookup keyed by published subject. Values identify historical acquisition rows. Preserve each source, configuration and rights hold. A catalog match alone does not authorize displaying an image.",
+  "products": {
+    "MMV-023": [
+      "MMV-023"
+    ],
+    "MMV-024": [
+      "MMV-024"
+    ],
+    "MMV-089": [
+      "candidate:botox-cosmetic-50",
+      "candidate:botox-cosmetic-100"
+    ],
+    "MMV-086": [
+      "candidate:gentlemax-pro-plus"
+    ],
+    "MMV-025": [
+      "MMV-025",
+      "candidate:sciton-mjoule-new"
+    ],
+    "MMV-095": [
+      "candidate:vi-precision-plus"
+    ],
+    "MMV-087": [
+      "candidate:emsculpt-neo"
+    ],
+    "MMV-082": [
+      "candidate:zemits-jolipeel"
+    ],
+    "MMV-083": [
+      "candidate:diamondtome-dt2"
+    ],
+    "MMV-084": [
+      "candidate:zemits-quidion-lite-pro"
+    ],
+    "MMV-085": [
+      "candidate:zemits-quidion-ng"
+    ],
+    "MMV-090": [
+      "candidate:skin-therapeutic-sc-124"
+    ],
+    "MMV-091": [
+      "candidate:skin-therapeutic-sc-106"
+    ],
+    "MMV-092": [
+      "candidate:dbh-discovery"
+    ],
+    "MMV-093": [
+      "candidate:dbh-wholesale"
+    ],
+    "MMV-094": [
+      "candidate:dbh-elite"
+    ],
+    "MMV-088": [
+      "candidate:cutera-truflex"
+    ],
+    "MMV-096": [
+      "candidate:sharps-mailback-11000"
+    ],
+    "MMV-097": [
+      "candidate:sharps-mailback-12000-012"
+    ]
+  },
+  "brandMarks": {
+    "brand:circadia": "brand:circadia",
+    "brand:face-reality": "brand:face-reality",
+    "brand:skin-script": "brand:skin-script",
+    "brand:glymed": "brand:glymed",
+    "brand:image": "brand:image",
+    "brand:celluma": "brand:celluma",
+    "brand:crown": "brand:crown",
+    "brand:dermaplanepro": "brand:dermaplanepro",
+    "brand:candela": "brand:candela",
+    "brand:refine-usa": "brand:refine-usa",
+    "brand:dermalogica": "brand:dermalogica",
+    "brand:glownar": "brand:glownar",
+    "brand:zemits": "brand:zemits",
+    "brand:hydrafacial": "brand:hydrafacial",
+    "brand:glo2facial": "brand:glo2facial",
+    "brand:skinact": "brand:skinact",
+    "brand:lightstim": "brand:lightstim",
+    "brand:id-skin": "brand:id-skin",
+    "brand:christina": "brand:christina",
+    "brand:simple-body": "brand:simple-body",
+    "brand:sciton": "vendor:sciton"
+  },
+  "unpublishedDrafts": [
+    "candidate:versa-plus",
+    "candidate:gentlemax-dcd-0632",
+    "candidate:glymed-five-berry",
+    "candidate:zemits-sisley-2",
+    "candidate:zemits-carbonfrax-pro",
+    "candidate:zemits-diopulse"
+  ],
+  "variantRestrictions": {
+    "MMV-089": "One account-priced record. Both vial-size label references are identification-only. Neither is an exact image of the published record.",
+    "MMV-025": "Base platform and configured package evidence stay distinct. No configured-package image is approved."
+  }
+}

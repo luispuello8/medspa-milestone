@@ -82,10 +82,6 @@ with sync_playwright() as w:
         p.evaluate(
             """() => {const h=MMCompanionHost;h.change(p=>h.G.setCapital(p,200));}"""
         )
-        brand = p.evaluate(
-            "MMCompanionHost.guide().vision.preferences.find(g=>g.key==='hydro').brands.find(b=>b.systems.some(s=>s.id==='MMV-014')).id"
-        )
-        v("brand", brand).click()
         v("system", "MMV-014").click()
         expect(v("system", "MMV-014")).to_have_attribute("aria-pressed", "true")
         expect(p.locator(".mmv-page:last-child")).to_contain_text(
@@ -95,7 +91,11 @@ with sync_playwright() as w:
         if width == 375:
             p.locator(".mmv-page:last-child").evaluate("el=>el.scrollTop=0")
             p.screenshot(path=str(out / "phone-personalize.jpg"), quality=70)
-        v("model-detail", "hydro|MMV-014").click()
+        v("pause").click()
+        settle()
+        tab("build")
+        p.locator('.b-need[data-v="hydro"]').first.click()
+        sheet().locator('[data-product="MMV-014"]').first.click()
         expect(sheet()).to_contain_text("$26,975")
         sheet().locator("[data-plan]").click()
         expect(sheet()).to_contain_text("$23,976")
@@ -103,8 +103,7 @@ with sync_playwright() as w:
         save()
         assert money()["committed"] == 23976 and money()["left"] == -2799
         close()
-        v("pause").click()
-        settle()
+        close()
         tab("money")
         expect(p.locator(".vm-card").first).to_contain_text("$26,975")
         axe("money", ".m-money")

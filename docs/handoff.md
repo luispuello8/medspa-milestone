@@ -3,6 +3,10 @@
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
 
+## December 1 · Build 12 test integration
+
+PRs 32–35 are combined on the Build 11 baseline. The supplied lockup is the identity across web and app. One Ember hop marks each newly lit candle. Scope and budget remain engine decisions. Claude should take E-37 first. Verify the $20,000 first-pass laser scenario before declaring the full Ember experience ready. Defer model-specific estimate persistence pending founder approval. Share only demonstrated next actions until the engine exposes the transition summary.
+
 ## 2026-12-01 · Candle 01 Ember expressions
 
 - Branch `chatgpt/ember-expressions`, based on Build 11 at `ebf35b5`. The branch tip identifies the reviewed change.
@@ -10,6 +14,27 @@ Newest entry first. Each session ends with one entry: branch, commit, what chang
 - Candle 01 model details use the engine’s fit reason and shortfall for Thoughtful or Attention. The service scope question uses Caution. The founder can keep exploring. Shared companion shell files are released for integration.
 - All 400 automated tests and guide, knowledge and release checks passed locally. Chromium at 375 and 1280 px exercised all five expressions, decoded the artwork, and observed no page errors or sideways overflow. [Expression board](../design/review/ember-expressions/five-expressions.png) · [Phone budget detail](../design/review/ember-expressions/budget-on-phone.jpg).
 - For the next integrated build, retain the brand-return changes from PR 34 and check physical iPhone rendering. Default and Celebration still use the small original crops.
+
+## 2026-12-01, ChatGPT: founder approves the Candle 01 imagery
+
+- Branch `chatgpt/reconcile-visual-subjects`, commit at the branch tip. Build 11 already includes Claude’s knowledge review and the illustration changes from PR 31.
+- Added the acquisition lookup by permanent ID for 19 product records and 21 brand identities. Six unpublished draft rows are held. Vial-size and configured-device evidence remain distinct from an exact product image.
+- Recorded founder approval for the imagery and assigned the existing supply trolley drawing to the professional supplies group. Shared companion files released.
+- Verified all 400 tests, guide, knowledge, release and whitespace checks. Chromium verified the supplies chip at 375 and 1280 px.
+- Build 11 deployment stopped before upload because GitHub Actions received empty Cloudflare credentials. The test address returned Build 10. This follow-up is for the next integration.
+
+## 2026-12-01, ChatGPT: name for the approved experience
+
+- Branch `chatgpt/guided-by-ember`. The design standard now points to the existing approved Ember and Candle 01 experience.
+- “Guided by Ember” is a proposed name only. The approved three-stage flow and engine ownership carry forward.
+- Verified the cross-references, current budget reason labels and documentation diff. Documentation only.
+
+## 2026-12-01, ChatGPT: returning from a brand website
+
+- Review branch `chatgpt/candle-brand-return`, based on the deployed Build 11. The commit is the branch tip. Shared companion files released.
+- Candle 01 records the service, brand and layout in the current browser history entry when a brand website opens. Back to a reconstructed companion page restores the brand link in Personalize and reuses the original layer entry. Opening the app fresh still opens the normal home screen.
+- No engine or knowledge changes. All 400 automated tests and guide, knowledge, release and whitespace checks passed. Local Chromium at 375 and 1280 px tested normal new-tab interaction and a forced same-tab trip to a separate local origin with the page cache disabled. Checked selected state, list layout, focus on the brand, closing with one Back, and fresh entry.
+- Ready for review separately from PR 32 (image mappings and supplies) and PR 33 (design wording). Physical iPhone Safari check remains open. Release timing is separate.
 
 ## 2026-12-01, ChatGPT: Candle 01 original illustrations and independent brand links
 

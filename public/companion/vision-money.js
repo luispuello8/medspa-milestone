@@ -264,7 +264,7 @@
     '"' +
     (required ? " required" : "") +
     "></label>";
-  function investment(host) {
+  function investment(host, onSave) {
     const b = host.guide().money;
     const sheet = host.openSheet(
       "Available investment",
@@ -281,7 +281,7 @@
         host,
         "Update available investment",
         (p) => host.G.setCapital(p, value === "" ? null : Number(value)),
-        () => host.close(),
+        () => host.closeThen(sheet, () => { if (onSave) onSave(); }),
       );
     };
   }

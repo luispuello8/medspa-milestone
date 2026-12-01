@@ -1,5 +1,8 @@
 # Industry visual inventory — Build 10 asset candidate
 
+For the integrated catalog, use the [image lookup by permanent product and brand ID](industry-image-subjects-library-11.json). The original acquisition rows below preserve evidence and rights decisions.
+
+
 Updated December 1, 2026. PR #29 is based on the Build 10 test baseline. This is asset-only work: no engine, canonical knowledge, layout, Ember, marketing, production or later-candle changes.
 
 ## Actual results (previous comparable discovery checkpoint)
