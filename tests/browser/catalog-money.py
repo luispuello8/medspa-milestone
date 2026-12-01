@@ -70,15 +70,17 @@ with sync_playwright() as w:
         v("intent", "trt:hydro|open").click()
         v("define").first.click()
         v("personalize").click()
-        v("target", "trt:signature").click()
+        p.get_by_label("Treatment", exact=True).select_option("trt:signature")
         v("brand", "brand:circadia").click()
+        v("back-to-brands", "trt:signature").first.click()
         v("layout").click()
         assert p.locator(".mmv-rail.as-list").count() > 0
+        v("brand-products", "brand:circadia").click()
         v("offer-detail").click()
         expect(sheet()).to_contain_text("Official product page")
         close()
         v("offer").click()
-        v("target", "trt:hydro").click()
+        p.get_by_label("Treatment", exact=True).select_option("trt:hydro")
         p.evaluate(
             """() => {const h=MMCompanionHost;h.change(p=>h.G.setCapital(p,200));}"""
         )
@@ -137,7 +139,7 @@ with sync_playwright() as w:
         )
         p.evaluate("MMCompanionFlows.candle01(MMCompanionHost,'vision')")
         v("personalize").click()
-        v("target", "trt:hydro").click()
+        p.get_by_label("Treatment", exact=True).select_option("trt:hydro")
         v("system", "MMV-015").click()
         expect(v("system", "MMV-015")).to_have_attribute("aria-pressed", "true")
         assert money()["committed"] == 23976

@@ -30,8 +30,9 @@
           const renewal = step.reason === "quote-expired";
           title = "Request " + (renewal ? "an updated " : "a ") + f.name + " quote from " + f.vendor + ".";
           if (f.estimate != null) detail = f.title + " · Your estimate is " + money(f.estimate) + ".";
-          const model = guide.shop.index[step.resolve.product];
-          link = source(model?.source, "Visit " + f.vendor);
+          const group = guide.vision.preferences.find(group => group.need === step.resolve.need);
+          const brand = group?.brands.find(brand => brand.systems.some(model => model.id === step.resolve.product));
+          link = source(brand?.source, "Visit " + f.vendor);
           break;
         }
         case "model-stretches":

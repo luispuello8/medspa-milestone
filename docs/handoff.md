@@ -1,5 +1,13 @@
 # Handoff log
 
+## December 1 · Founder’s mobile walkthrough updates
+
+- The Build 12 candidate includes the saved-vision celebration and the founder’s subsequent service and pricing changes on `chatgpt/build-12-celebration`. Shared shell released. Engine 1.7.11, guide 19 and library 11.
+- Imagine has one toggle per service and a separate Customize control. Selecting an additional service starts it as Considering. Removing a category with selected treatments asks before clearing them. Personalize has a native treatment picker, visible named selections with removal, and an independent product list with Back for a brand with researched packages. No empty package sections.
+- SkinPen Precision (MMV-026) and Precision Elite (MMV-078) already exist under Crown Aesthetics. Both appear in the microneedling device list. Phone tests selected, switched and removed them. At 375 × 667 all six service toggles, and the first brand or device choice on the corresponding screen, were above the primary footer.
+- After saving Vision, Today’s first shortcut becomes **My services & pricing**. Local Chromium at 375 and 1280 px checked the path from a fresh vision through pricing a single service, returning to the menu and reloading. A $125 signature facial survived reload while the acne facial remained undecided. Published examples are optional. Existing plan values and storage use the same engine contract.
+- Phone screenshots: [Imagine](../design/review/branded-candle-lighting/service-toggles-phone.jpg), [selected names](../design/review/branded-candle-lighting/treatment-selections-phone.jpg), [brand products](../design/review/branded-candle-lighting/brand-products-phone.jpg), [SkinPen](../design/review/branded-candle-lighting/skinpen-options-phone.jpg), [service menu](../design/review/branded-candle-lighting/service-pricing-phone.jpg). Claude owns test deployment and the mobile link after independent review. Physical iPhone Safari remains pending.
+
 ## December 1 · Build 12 celebration ready for Claude’s release walk
 
 - Candidate base `claude/build-12` at `06e8009` includes the recorded-quote fix. The celebration change uses engine 1.7.11, guide 19 and library 11. Shared companion files released for integration.

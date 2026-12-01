@@ -244,7 +244,7 @@
     var behind = wins.length ? '<section class="t-block"><h2>Already behind you</h2><div class="t-wins">' + wins.join('') + '</div></section>' : '';
     var demo = real ? '' : '<a class="t-demo" href="/assessment"><span><strong>This is Emma, a made-up example.</strong> Take the assessment and this becomes your own plan.</span>' + OUT + '</a>';
 
-    return '<div class="t-today mm-shell-page"><header class="mm-shell-greeting"><p class="t-kicker">' + C.greeting(hour) + name + '</p><p>A little closer to your dream.</p></header>' + sceneBlock(g, r, 'today') + window.MMCompanionRoad.shortcuts() + demo +
+    return '<div class="t-today mm-shell-page"><header class="mm-shell-greeting"><p class="t-kicker">' + C.greeting(hour) + name + '</p><p>A little closer to your dream.</p></header>' + sceneBlock(g, r, 'today') + window.MMCompanionRoad.shortcuts(g.vision.saved) + demo +
       '<section class="t-block"><h2>Prepared for you</h2>' + prepHtml + '</section>' + watch + behind + '</div>';
   }
   /* One honest sentence about where she is. */
@@ -258,7 +258,7 @@
     return a ? 'You’re working on ' + (WHERE[a.id] || a.name.toLowerCase()) + '. ' + C.word(left) + ' ' + C.plural(left, 'candle') + ' to go.' : C.headline(g, r);
   }
   function nextPrep(g, n) {
-    if (n.kind === 'menu') return { art: 'menu', kicker: 'Your next move', title: 'Build your vision', text: 'Imagine your future practice. Define your services, explore brands and equipment, and set your own proposed prices.', meta: nextCta(n), act: 'menu', v: '' };
+    if (n.kind === 'menu') return { art: 'menu', kicker: 'Your next move', title: 'Build your vision', text: 'Choose the services, brands and equipment you picture for opening day.', meta: nextCta(n), act: 'menu', v: '' };
     if (n.kind === 'decision') {
       var d = decisionOf(g, n.id), withPhoto = d && d.options.find(function (o) { return o.product && pic(o.product.record); });
       return { art: 'compass', photo: withPhoto ? photo(withPhoto.product.record, 'bed', 'is-thumb') : '', kicker: 'Your next decision', title: n.title, text: d && d.options.length ? 'We narrowed it to ' + C.word(d.options.length).toLowerCase() + ' good options' + (d.options.some(function (o) { return o.pick; }) ? ' and picked one for you, with the reason.' : ', with real prices where we have checked them.') : 'We’ll recommend one and show you why.', meta: nextCta(n), act: 'decide', v: n.id };
@@ -1518,6 +1518,7 @@
     about: aboutSheet,
     date: dateSheet,
     menu: function () { fromSheet(openingServices); },
+    'service-menu': function () { fromSheet(function () { openingServices('prices'); }); },
     vision: function () { fromSheet(function () { openingServices('vision'); }); },
     decide: function (v) { fromSheet(function () { decisionFlow(v); }); },
     steps: function (v) {

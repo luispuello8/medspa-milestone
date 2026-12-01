@@ -113,8 +113,8 @@ def walk(browser, width):
     sheet().get_by_role("button", name="Preview changes").click()
     click_save()
     assert state()["quoted"] == 5500 and state()["estimated"] == 0
-    v("value").click()
-    v("review").click()
+    while not v("complete").count():
+        v("pref-next").click()
     page.locator("[data-v-field=practice]").fill("Willow Studio")
     page.locator("[data-v-field=practice]").press("Tab")
     expect(page.locator(".mmv-menu-cover-copy")).to_contain_text("Willow Studio")
