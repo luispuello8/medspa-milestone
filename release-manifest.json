@@ -16,6 +16,28 @@
   },
   "builds": [
     {
+      "build": 13,
+      "date": "2026-12-01",
+      "by": "Claude",
+      "title": "A simpler, faster engine underneath, nothing changed on screen",
+      "review": "internal",
+      "engine": "1.7.12",
+      "guide": "2026-12-01.guide.20",
+      "library": "2026-12-01.library.11",
+      "whatsNew": [
+        "Nothing you can see changes. The engine that works out your plan was reorganised and now answers about three times faster.",
+        "A lease is now recognised from the research record itself, never from the wording of its description."
+      ],
+      "toTest": [
+        "Open the test address. The label should say Test, Build 13.",
+        "Walk the Build 12 path again: every tag, estimate, preview and the Vision candle should behave exactly as before."
+      ],
+      "known": [
+        "An estimate belongs to the treatment need, not to the exact model you prefer.",
+        "Physical iPhone Safari review is pending."
+      ]
+    },
+    {
       "build": 12,
       "date": "2026-12-01",
       "by": "ChatGPT and Claude",

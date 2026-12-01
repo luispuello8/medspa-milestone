@@ -9,8 +9,9 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.11';
+  var VERSION = '1.7.12';
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
+  var AREA_PACE_DAYS = 14; // how long one open candle usually takes, for the honest read of her opening date (companion.js says "about two weeks each")
   var arr = function (v) { return Array.isArray(v) ? v : []; };
   var obj = function (v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; };
   var own = function (o, k) { return Object.prototype.hasOwnProperty.call(o || {}, k); };
@@ -274,7 +275,9 @@
       catIds[r.id] = true; url(r.source, r.id + ' source'); url(r.photo, r.id + ' photo');
       ['upfront', 'monthly', 'regular'].forEach(function (key) { if (r[key] !== null && !(typeof r[key] === 'number' && r[key] >= 0)) errors.push(r.id + ': ' + key + ' must be a number or null'); });
       if (r.partial !== undefined && r.partial !== true) errors.push(r.id + ': partial is true or left out');
-      if (r.leaseMonths !== undefined && !(Number.isInteger(r.leaseMonths) && r.leaseMonths > 0 && /lease/i.test(r.basis || '') && typeof r.monthly === 'number')) errors.push(r.id + ': leaseMonths is a whole number of months on a lease with a monthly payment');
+      if (r.terms !== undefined && r.terms !== 'lease') errors.push(r.id + ': terms must be "lease" when present');
+      if (/\blease\b/i.test(r.basis || '') && r.terms !== 'lease') errors.push(r.id + ': its basis speaks of a lease; mark the record terms "lease" or reword the basis');
+      if (r.leaseMonths !== undefined && !(Number.isInteger(r.leaseMonths) && r.leaseMonths > 0 && r.terms === 'lease' && typeof r.monthly === 'number')) errors.push(r.id + ': leaseMonths is a whole number of months on a lease with a monthly payment');
     });
     var serviceIds = Object.create(null), treatmentIds = Object.create(null);
     arr(k.services).forEach(function (sv) {
@@ -403,7 +406,7 @@
     var basis = r.basis || '';
     /* A lease is the first payment and then a payment every month. When the research recorded the term,
        the payments still to come and the whole commitment are known too. Nothing is assumed when it did not. */
-    if (/lease/i.test(basis)) {
+    if (r.terms === 'lease') {
       var months = Number.isInteger(r.leaseMonths) && r.leaseMonths > 0 && typeof r.monthly === 'number' ? r.leaseMonths : null;
       var payments = months ? Math.round(r.monthly * months * 100) / 100 : null;
       return { kind: 'lease', upfront: r.upfront, monthly: r.monthly, months: months, payments: payments, total: months ? Math.round(((r.upfront || 0) + payments) * 100) / 100 : null, note: basis };
@@ -929,7 +932,8 @@
     var role = answers.role, boards = obj(k.boards);
     var ownBoard = stateLink(BOARD_KIND[role]) || stateLink('licensing');
     var board = ownBoard ? { label: ownBoard.label, url: ownBoard.url } : boards[role] || boards.default || null;
-    var medical = ['np', 'rn', 'md', 'pa'].indexOf(role) >= 0 || arr(facts.answers.services).some(function (s) { return ['inject', 'micro', 'devices'].indexOf(s) >= 0; });
+    var medicalServices = arr(k.services).filter(function (sv) { return sv.medical === true; }).map(function (sv) { return sv.id; });
+    var medical = ['np', 'rn', 'md', 'pa'].indexOf(role) >= 0 || arr(facts.answers.services).some(function (s) { return medicalServices.indexOf(s) >= 0; });
     var official = stateInfo ? { state: answers.region, checkedOn: stateInfo.checkedOn, links: arr(stateInfo.links).filter(function (l) { return l.kind === 'business' || l.kind === 'licensing' || l.kind === BOARD_KIND[role] || (l.kind === 'medspa' && medical) || (l.kind === 'salon' && (role === 'esthetician' || arr(facts.answers.services).indexOf('skin') >= 0)); }).map(function (l) { return { label: l.label, url: l.url }; }) } : null;
     var comply = arr(k.compliance).filter(function (c) { return evaluate(c.appliesWhen, facts); }).map(function (c) {
       var saved = progress.comply[c.id] || {}, status = saved.status || 'todo', renews = saved.renews || '';
@@ -962,7 +966,7 @@
     /* Is her date realistic? An honest read from what is still open, never a promise. */
     var stillOpen = areas.filter(function (a) { return !a.done; }).length, daysLeft = opening ? daysBetween(asOf, opening) : null;
     var timing = !opening ? { status: 'none', text: 'Set your opening date and we will tell you if it looks realistic.' }
-      : daysLeft < stillOpen * 14 ? { status: 'tight', text: 'Your opening date may need to move. ' + stillOpen + ' area' + (stillOpen === 1 ? ' is' : 's are') + ' still open.' }
+      : daysLeft < stillOpen * AREA_PACE_DAYS ? { status: 'tight', text: 'Your opening date may need to move. ' + stillOpen + ' area' + (stillOpen === 1 ? ' is' : 's are') + ' still open.' }
         : { status: 'ok', text: 'Your date looks reachable at this pace.' };
     var needTotal = areas.reduce(function (n, a) { return n + a.total; }, 0), needDone = areas.reduce(function (n, a) { return n + a.doneCount; }, 0);
     var readiness = { done: needDone, total: needTotal, percent: needTotal ? Math.round(needDone / needTotal * 100) : 0 };

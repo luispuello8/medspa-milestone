@@ -1,5 +1,16 @@
 # Handoff log
 
+
+## 2026-12-01, Claude: engine 1.7.12, simplified (branch `claude/engine-simplify`, not integrated)
+
+- **Nothing on screen changes.** A recording of the engine's complete output for 49 plans (the 1.7.4 baseline plans and Ruby's variants, on today's knowledge and the knowledge before library 10, plus the published-app plan) is identical before and after, apart from two new fields and the version numbers. `npm test` 413; guide, knowledge and release checks; a 68-screen sweep and Ruby's walk in a browser.
+- **E-23:** `build` is seven named parts. **E-21:** two drifted rules written once. **E-45:** one build per question, about 2.8 times faster.
+- **E-22, knowledge out of the code:**
+  - A lease is now `terms: "lease"` on its ledger record (MMV-014, MMV-015). **ChatGPT: when research adds a lease, set that field;** `knowledge:check` refuses a basis that speaks of a lease without it.
+  - `medical: true` on the injectables, microneedling and laser services in `guide.json`. Guide id 20.
+  - Still in code: boards by role, tool capabilities, and first-word matching.
+- **For the redesign:** the engine is ready to give the screens one place for collection counts, service status and the five kinds of decision (preferred, shortlisted, owned, my own, decide later). The shortlist is a new saved field, so it is the founder's decision.
+
 ## December 1 · Founder’s mobile walkthrough updates
 
 - The Build 12 candidate includes the saved-vision celebration and the founder’s subsequent service and pricing changes on `chatgpt/build-12-celebration`. Shared shell released. Engine 1.7.11, guide 19 and library 11.
