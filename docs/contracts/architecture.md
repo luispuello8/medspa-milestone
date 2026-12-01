@@ -95,7 +95,7 @@ These are two facts and both are kept. `areas[].litOn` is the day she lit the ca
 
 Nothing was removed or renamed. No screen has to change.
 
-## A third addition, approved by the founder on December 1, 2026
+## A third addition, approved by the founder on November 30, 2026
 
 Planning entries for a treatment or service we have not researched, and her own estimate with its date on any purchase entry. The contract is [candle-01-preliminary-planning.md](candle-01-preliminary-planning.md). It is the first level-2 data.
 
@@ -106,7 +106,7 @@ Both are additive. A plan saved before them reads exactly as before (test: "a pl
 1. `buy[need].listed`: a number, written once, when she places an order without an amount.
 2. A removed service keeps `scope`, `ready` and `afford` beside `removed: true`.
 
-## The plan's format level (the founder's safeguard, December 1, 2026)
+## The plan's format level (the founder's safeguard, November 30, 2026)
 
 The founder's rule: newer saved-plan information is never silently removed by an older version.
 

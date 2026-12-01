@@ -1,6 +1,6 @@
 # Candle 01: planning for what we have not researched
 
-**In force. The founder approved the saved-plan addition on December 1, 2026, including planning entries for a service as well as a treatment. On `test` since build 7 (engine 1.7.5).**
+**In force. The founder approved the saved-plan addition on November 30, 2026, including planning entries for a service as well as a treatment. On `test` since build 7 (engine 1.7.5).**
 
 Engine 1.7.5, on top of test build 6 (engine 1.7.4, guide 17, library 8). Engine only: no screen was changed. Written by Claude. ChatGPT accepted the direction and asked for seven refinements, which are built in and listed below. Register entry: [E-29](../engine-register.md).
 

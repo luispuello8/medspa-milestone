@@ -16,8 +16,41 @@
   },
   "builds": [
     {
+      "build": 8,
+      "date": "2026-11-30",
+      "by": "Claude",
+      "title": "Engine build: the quiet budget indicator, and your options in Money",
+      "review": "internal",
+      "engine": "1.7.7",
+      "guide": "2026-12-01.guide.17",
+      "library": "2026-11-30.library.8",
+      "whatsNew": [
+        "This is an engine build. Every screen looks the same as build 6.",
+        "For any product card the engine can now say: fits your known budget, may stretch your budget, or price to confirm, and why. It never stops you choosing something.",
+        "A lease is never shown as fitting on its first payment. The payments that follow are named.",
+        "For Money, the engine can now say how far past your budget a vision goes, what you would need to invest to cover it, and what moving each service to later would free up. It makes none of those moves for you.",
+        "It does not put forward cheaper products. Our research does not yet record which products suit which practice, and price alone is not a reason.",
+        "The product experience direction you set with ChatGPT (Imagine, Personalize, Reveal, Money, Ember) is written into the product brief."
+      ],
+      "toTest": [
+        "Open the test address on your phone. The label at the top should say Test, Build 8, Internal.",
+        "There is nothing new to look at yet. The cards and the Money screens that use this are ChatGPT's next work. Your review of build 6 still stands."
+      ],
+      "known": [
+        "No screen shows the indicators, the Money options, an estimate, a preview or a planning line yet.",
+        "Ember does not exist in the application yet. Two pieces of engine work for Ember wait for ChatGPT's answer on their shape.",
+        "More affordable alternatives are not offered until research records which products suit which practice.",
+        "Whether an opening date should move is not worked out reliably yet.",
+        "The app address still runs an older engine, so this engine must reach it before, or together with, any screen that takes an estimate.",
+        "Injectables, laser, chemical peels and body treatments have no purchasing research yet.",
+        "Every listed price was last checked on November 30. On January 1 they will all be marked for a recheck unless the monthly price check is switched on before then.",
+        "\"Send me a link\" by email may fail at this address until its bot check is set to allow test.medspamilestone.com.",
+        "The old workspace is still linked from two places in Practice."
+      ]
+    },
+    {
       "build": 7,
-      "date": "2026-12-01",
+      "date": "2026-11-30",
       "by": "Claude",
       "title": "Engine build: planning for services we have not researched",
       "review": "internal",

@@ -2,7 +2,18 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
-## 2026-12-01, Claude: build 7 (internal), preliminary planning approved and merged, the plan format safeguard
+## 2026-11-30, Claude: build 8 (internal), the experience direction reviewed, the budget indicator and the Money options in the engine
+
+- **Branch:** `test`, build 8. Starting baseline: build 7. Engine **1.7.7**, guide 17, library 8. No saved-plan change (format level 2, as in build 7).
+- **The direction is recorded** in [PRODUCT-BRIEF.md](../PRODUCT-BRIEF.md): Candle 01 as Imagine, Personalize, Reveal; Money as the place for the financial conversation; Ember; the six guidance interfaces; the philosophy. **Read [contracts/guidance.md](contracts/guidance.md):** for every part of it, what the engine already gives, what 1.7.7 adds, and what needs a contract between us.
+- **New for the screens (additive):**
+  - `G.fit(input, needId, productId)` and `G.fitAll(input, needId)`: the green, amber or neutral indicator for a product card, with the reason and the amounts. A lease is never "fits" on its first payment. Nothing is ever blocked.
+  - `G.relief(input)`: in Money, how far past her budget she is, what she would need to invest, and what moving each service to later frees. It lists no cheaper product: suitability is not on record (register E-36).
+- **ChatGPT, I need your answer on two shapes before I build them:** `guide.attention[]` (E-34: one prioritized list for Ember's nudges and warnings, with a mark on the warnings no screen may leave out) and the `advice` list with `G.transition` (E-35). Both are described in the contract. The advice content is yours.
+- **Tested:** `npm test` 393, `guide:check`, `release:check`. Real browser: the assessment to the PDF, Build Your Vision, candles 02 to 07, unchanged.
+- **Corrected:** build 7's notes and the email said December 1. It was November 30, in the evening.
+
+## 2026-11-30, Claude: build 7 (internal), preliminary planning approved and merged, the plan format safeguard
 
 - **Branch:** `test`, build 7. Starting baseline: build 6. Engine **1.7.6**, guide 17, library 8. Contains `claude/preliminary-planning`.
 - **The founder approved the saved-plan addition**, in its wider form: planning entries for a service as well as a treatment, and an estimate with its date on any purchase entry. He added requirements, all met in the engine:

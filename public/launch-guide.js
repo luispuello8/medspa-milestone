@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.6';
+  var VERSION = '1.7.7';
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var arr = function (v) { return Array.isArray(v) ? v : []; };
   var obj = function (v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; };
@@ -1587,5 +1587,61 @@
       '<text x="400" y="215" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" letter-spacing="7" fill="' + colours[2] + '">AESTHETICS</text></svg>';
   }
 
-  return { VERSION: VERSION, FORMAT: FORMAT, newer: newer, emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, saveVision: saveVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: preview, previewOpening: previewOpening, setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
+  /* ---------- Quiet guidance (the founder's direction of November 30, 2026) ----------
+     The engine says what is so. The screens decide how and when to say it. Nothing here blocks a choice,
+     changes her plan or recommends a product. */
+
+  /* One product on a card, against what she can invest.
+     fits: with this product her known costs stay within what she can invest.
+     stretches: they go past it, by `over`.
+     confirm: we cannot say, and `reason` says why: no-budget (she has not said what she can invest),
+     quote (priced only by quote), lease (payments continue; `committed` is what follows the first one),
+     partial (only part of the cost is known), stale (the price needs checking again).
+     `knownOnly` is true while other costs in her plan are still unknown: "fits" then means "fits what is known". */
+  function fit(input, needId, productId) {
+    input = input || {};
+    var k = input.knowledge, asOf = input.asOf, g = build(input);
+    var n = g.shop.needs.find(function (x) { return x.id === needId; }), prod = n ? arr(n.products).find(function (x) { return x.id === productId; }) : null;
+    if (!n || !prod) return null;
+    var pr = prod.price, m = g.money, round = function (v) { return Math.round(v * 100) / 100; };
+    var out = { need: needId, product: productId, state: 'confirm', reason: '', amount: typeof pr.upfront === 'number' ? pr.upfront : null, monthly: typeof pr.monthly === 'number' ? pr.monthly : 0,
+      committed: pr.kind === 'lease' && typeof pr.payments === 'number' ? pr.payments : 0, left: m.left, leftAfter: null, over: 0, knownOnly: !m.complete, chosen: !!prod.chosen };
+    if (pr.kind === 'quote') { out.reason = 'quote'; return out; }
+    if (m.capital === null) { out.reason = 'no-budget'; return out; }
+    var look = prod.chosen ? null : preview(input, function (p) { return setBuy(p, k, needId, { product: productId }, asOf); });
+    out.leftAfter = look ? look.after.left : m.left;
+    if (pr.kind === 'lease') { out.reason = 'lease'; return out; }
+    if (prod.record && prod.record.partial === true) { out.reason = 'partial'; return out; }
+    if (pr.stale) { out.reason = 'stale'; return out; }
+    if (out.leftAfter < 0) { out.state = 'stretches'; out.reason = 'over'; out.over = round(-out.leftAfter); }
+    else { out.state = 'fits'; out.reason = 'within'; }
+    return out;
+  }
+  /* Every product offered for one need, each with its indicator, in the order her list shows them. */
+  function fitAll(input, needId) {
+    var g = build(input || {}), n = g.shop.needs.find(function (x) { return x.id === needId; });
+    return n ? arr(n.products).map(function (q) { return fit(input, needId, q.id); }) : [];
+  }
+
+  /* When her plan goes past what she can invest: what each move that is hers to make would do.
+     Facts for the Money workspace. The engine makes none of these moves and recommends none.
+     Lower-priced products are not listed here: suitability is not on record yet, and price alone is no reason. */
+  function relief(input) {
+    input = input || {};
+    var k = input.knowledge, asOf = input.asOf, g = build(input), m = g.money, round = function (v) { return Math.round(v * 100) / 100; };
+    var out = { capital: m.capital, known: m.known, estimated: m.estimated, committed: m.committed, over: m.left !== null && m.left < 0 ? round(-m.left) : 0,
+      overWithEstimates: m.leftAfterEstimates !== null && m.leftAfterEstimates < 0 ? round(-m.leftAfterEstimates) : 0,
+      toCoverKnown: round(m.known), toCoverWithEstimates: round(m.known + m.estimated), knownOnly: !m.complete, later: [] };
+    arr(g.menu.now).forEach(function (s) {
+      var look = preview(input, function (p) { return setIntent(p, k, s.id, 'later', asOf); });
+      if (!look) return;
+      var frees = round(-(look.change.known + look.change.estimated)), monthly = round(-look.change.monthly);
+      // What she already paid, ordered or was quoted for it still stands, so it is not in "frees".
+      if (frees > 0 || monthly > 0) out.later.push({ service: s.id, name: s.name, frees: frees, monthly: monthly, leftAfter: look.after.left, leftAfterEstimates: look.after.leftAfterEstimates, resolves: look.resolved, opens: look.unresolved });
+    });
+    out.later.sort(function (a, b) { return b.frees - a.frees; });
+    return out;
+  }
+
+  return { VERSION: VERSION, FORMAT: FORMAT, newer: newer, fit: fit, fitAll: fitAll, relief: relief, emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, saveVision: saveVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: preview, previewOpening: previewOpening, setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
 });

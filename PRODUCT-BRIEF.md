@@ -2,6 +2,28 @@
 
 **Reset on November 29, 2026.** This is the single source of truth for what the product is, what is live, and what gets built next. It replaces the long layered brief, which is kept unchanged in [docs/history/](docs/history/product-brief-through-2026-11-29.md) for reference only. If anything in `docs/history/` disagrees with this page, this page wins. The founder's newest instruction wins over this page; when that happens, update this page in the same change.
 
+## Product experience direction and Ember (the founder, with ChatGPT, November 30, 2026)
+
+This changes how and when the product's intelligence is shown. It removes none of it. What the engine gives for each part is in [docs/contracts/guidance.md](docs/contracts/guidance.md).
+
+**Candle 01 is three experiences.**
+
+1. **Imagine.** She chooses the services she dreams of offering. Simple, visual, enjoyable, with treatment photography. Her assessment choices are kept. No detailed money questions, purchasing requirements or interruptions.
+2. **Personalize.** Where the product and the knowledge library earn their place: which microneedling pen, which skincare brands, which hydrodermabrasion machine, which injectable preferences. She swipes visual product cards, explores, selects, records what she owns, adds her own, or decides later. The engine evaluates quietly. A small indicator on each card: green, fits your known budget; amber, may stretch your budget; neutral, price to confirm. The indicators come from the engine. She is never stopped from choosing something past her budget.
+3. **Reveal.** The emotional payoff: her practice, menu, products, brands and proposed prices as a beautiful collection, celebrated.
+
+**Money is where the financial conversation happens.** If her vision goes past her budget she is offered: keep her vision and explore funding; adjust what she can invest; explore suitable, more affordable alternatives; introduce some services later; review whether her opening date should move. Changes are previewed before they are made. Never: silently replace her selections, raise her budget for her, or recommend lesser equipment because it is cheaper.
+
+**Ember.** A small flame-inspired companion, the face of the intelligence behind Medspa Milestone: a knowledgeable companion walking beside her, not a computer issuing warnings. Ember belongs with the seven candles and the promise "from uncertainty to clarity". ChatGPT owns Ember's identity, look, motion and words. Claude owns the engine facts Ember speaks from. **Not a chatbot at this stage.**
+
+**Six ways the product speaks:** quiet indicators on cards; gentle nudges when a decision deserves attention; transition slides between candles; guided decisions in the right workspace; celebrations; important warnings. Unresolved licensing, safety and money risks are never hidden to reduce friction. The engine decides what needs attention; the experience decides how and when. The same message is not repeated without need.
+
+**Between candles:** recognise what she accomplished, say what comes next, give one relevant piece of advice from her own practice and circumstances, prepare her for the next decision. No generic motivation.
+
+**The permanent philosophy.** Discovery: inspire, don't overwhelm. Personalization: educate, don't interrupt. Financial planning: protect, don't dictate. Transitions: encourage and prepare. Execution: guide with steps she can act on. Setbacks: help her adapt. **A companion, not a gatekeeper. The founder remains in control of her business.**
+
+**Candle 01 is reopened** and stays open until the founder accepts it. No Candle 02 work before that.
+
 ## Founder direction, November 30, 2026
 
 "We have found our product." The V2 companion is the target experience: no further redesign, only depth. It is built into the real application on the guide engine and her saved plan, on branch `claude/v2-companion`, staging only. V1 is tag `companion-v1`. The earlier workspace stays until V2 is developed and tested enough to replace it. Status, limits and release requirements: [docs/companion-v2.md](docs/companion-v2.md). In the application, rose is the primary action colour and sage means done (see [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md)); the line "sage is action" below now applies to the landing page, assessment, PDF and email only. Pricing and the public offer are unchanged.
