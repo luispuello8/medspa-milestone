@@ -16,6 +16,30 @@
   },
   "builds": [
     {
+      "build": 13,
+      "date": "2026-12-01",
+      "by": "ChatGPT",
+      "title": "Discover, collect and review your opening vision",
+      "review": "founder",
+      "engine": "1.7.11",
+      "guide": "2026-12-01.guide.19",
+      "library": "2026-12-01.library.11",
+      "whatsNew": [
+        "Preview four editable service menus or select from six service categories.",
+        "Explore each service in its workspace. Search devices, open model details, shortlist alternatives, record ownership and edit your collection.",
+        "Review the opening menu, future ideas and optional service prices in separate sections before lighting the Vision candle."
+      ],
+      "toTest": [
+        "Preview Facials + device treatments and check which services open now and which are for exploration.",
+        "Pick Facials and Microneedling. Choose a facial brand and SkinPen model. Open My collection, check the preferred and shortlisted models, then return to the same choice.",
+        "In My services & pricing, add Signature facial, enter a price, reveal the menu and light the candle."
+      ],
+      "known": [
+        "An estimate belongs to the treatment need, not to the exact model you prefer.",
+        "Physical iPhone Safari review is pending."
+      ]
+    },
+    {
       "build": 12,
       "date": "2026-12-01",
       "by": "ChatGPT and Claude",

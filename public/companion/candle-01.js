@@ -3,14 +3,26 @@
 'use strict';
 function open(host,entry){
 const M=root.MMCandle01Model.create(host),V=root.MMCandle01Views.create(host,M),C=V.components;
-const stages=['welcome','kits','define','service','personalize','products','prices','value','review','celebrate'];
+const stages=['welcome','kits','kitPreview','define','service','menuCategory','workspace','ownedChoice','customChoice','model','compare','personalize','products','prices','value','review','celebrate'];
 let stage='welcome',active='',page=null,busy=false,disposeCeremony=null;
-let productBrand='';
+let productBrand='',modelId='',modelParent='personalize',catalogScroll=0,query='',priceFilter='';
+let reviewSection='open',editOrigin='';
+function applyFilters(){
+ const search=page.querySelector('[data-model-search]'),filter=page.querySelector('[data-model-filter]');
+ if(!search||!filter)return;
+ search.value=query;filter.value=priceFilter;
+ const cards=Array.from(page.querySelectorAll('[data-model-name]'));
+ for(const card of cards)card.hidden=!card.dataset.modelName.includes(query.trim().toLowerCase())||(priceFilter&&card.dataset.priceKind!==priceFilter);
+ const empty=page.querySelector('[data-model-empty]');if(empty)empty.hidden=cards.some(card=>!card.hidden);
+}
 let path=host.recall('candle01:path')||M.vision().path||'know';
 const returnPoint=entry?.brandReturn;
 const menuEntry=entry==='prices';
 const layer=host.openFlow(menuEntry?'My services & pricing':'Build your vision',menuEntry?'My services':'Your vision',!!returnPoint);layer.classList.add('mmv-flow');
 const body=layer.querySelector('.c-flow-body');
+const closeButton=layer.querySelector('.c-flow-top .c-x');
+closeButton?.setAttribute?.('aria-label','Save and exit');
+closeButton?.setAttribute?.('title','Save and exit');
 C.wireImages(layer);
 // No native dialogs. Only an explicit affirmative sheet action can write a guarded decision.
 function guarded(title,message,acceptLabel,apply) {
@@ -25,19 +37,25 @@ function guarded(title,message,acceptLabel,apply) {
  } catch(err) {busy=false;throw err}
 }
 function writeAndRedraw(fn){fn();redraw()}
-function persistNav(){host.keep('candle01:stage',['celebrate','prices','value'].includes(stage)?'review':stage==='products'?'personalize':stage);host.keep('candle01:active',active||null);host.keep('candle01:path',path)}
+function persistNav(){host.keep('candle01:stage',stage==='celebrate'?'review':['model','compare','products'].includes(stage)?'personalize':stage);host.keep('candle01:active',active||null);host.keep('candle01:path',path)}
 function leaveCeremony(){if(disposeCeremony){disposeCeremony();disposeCeremony=null}}
 function paint(next,id,back=false,keepScroll=false){
  const v=M.vision();if(!stages.includes(next))next='welcome';
- if((next==='prices'||next==='value')&&!v.saved)next='review';
- if(next==='service'&&!v.services.some(s=>s.id===id))next='define';
- if(next==='personalize'){const ts=M.targets(v);id=ts.some(t=>t.id===id)?id:ts[0]?.id||''}
+ if(next==='value'&&!v.pricing.items.some(row=>row.key===id))next='prices';
+ if(['service','menuCategory'].includes(next)&&!v.services.some(s=>s.id===id))next=next==='service'?'define':'prices';
+ if(['personalize','workspace','ownedChoice','customChoice','model','compare'].includes(next)){const ts=M.productTargets(v);id=M.find(v,id)?id:ts[0]?.id||''}
+ if(active!==id){query='';priceFilter='';catalogScroll=0}
  const same=stage===next&&page&&page.isConnected;
  if(stage==='celebrate'&&next!=='celebrate')leaveCeremony();
  stage=next;active=id||'';persistNav();
  layer.classList.toggle?.('mmc-ceremony-mode',stage==='celebrate');
- host.setSegs(layer,['prices','value'].includes(stage)?0:3,['welcome','kits','define','service'].includes(stage)?0:(stage==='personalize'||stage==='products')?1:stage==='value'?2:3);
- const html=V.render(stage,v,active,productBrand);
+ host.setSegs(layer,menuEntry?0:3,['welcome','kits','kitPreview','define','service'].includes(stage)?0:(['workspace','ownedChoice','customChoice','personalize','products','model','compare'].includes(stage))?1:stage==='review'||stage==='celebrate'?3:2);
+ const tag=layer.querySelector('.c-flow-tag');
+ if(tag){
+  const previewable=['define','service','workspace','ownedChoice','customChoice','model','compare','personalize','products','review','prices','value','menuCategory'].includes(stage);
+  tag.innerHTML=previewable?'<button type="button" class="mmv-vision-link" data-vision-preview aria-label="My collection">My collection</button>':'Your vision';
+ }
+ const html=V.render(stage,v,active,productBrand,modelId,reviewSection);
  if(same&&keepScroll){
   const top=page.scrollTop,rail=page.querySelector('.mmv-rail'),left=rail?.scrollLeft||0,focus=root.document.activeElement;
   const target=focus?.dataset?.vAction, field=focus?.dataset?.vField, targetId=focus?.dataset?.vId;
@@ -52,10 +70,12 @@ function paint(next,id,back=false,keepScroll=false){
   page=host.swap(body,html,back);page.classList.add('mmv-page');
   if(stage==='celebrate'){page.classList.add('mmc-ceremony-page');leaveCeremony();disposeCeremony=root.MMCandleCeremony.mount(page,layer,host)}
  }
+ if(stage==='personalize')applyFilters();
 }
 function movePref(delta){
- const ts=M.targets(M.vision()),i=ts.findIndex(x=>x.id===active),n=i+delta;
- if(n<0)paint('define','',true);else if(n>=ts.length)paint('review','');else paint('personalize',ts[n].id,delta<0);
+ const v=M.vision(),ts=M.productTargets(v),i=ts.findIndex(x=>x.id===active),n=i+delta;
+ if(i<0){paint('prices','',true);return}
+ if(n<0)paint('define','',true);else if(n>=ts.length)paint('prices','');else paint('workspace',ts[n].id,delta<0);
 }
 function modelImpact(modelId){
  const v=M.vision(), x=M.find(v,active), group=M.group(v,x);
@@ -132,6 +152,14 @@ function prefAction(cmd,id){
  finish();
 }
 layer.addEventListener('click',ev=>{
+ if(ev.target.closest('[data-vision-preview]')?.hasAttribute?.('data-vision-preview')){
+  const sheet=host.openSheet('My collection',V.collection(M.vision()),true);
+  sheet.addEventListener('click',event=>{
+   const item=event.target.closest('[data-v-action]');if(!item)return;
+   const {vAction:cmd,vId:id}=item.dataset;
+   host.closeThen(sheet,()=>{editOrigin=stage==='review'?'review':'';paint(cmd==='menu-category'?'menuCategory':cmd==='collection-compare'?'compare':'workspace',id)});
+  });return;
+ }
  const b=ev.target.closest('[data-v-action]');
  const link=!b && ev.target.closest('.mmv-brand a.mmv-source');
  if(link && stage==='personalize' && page.contains(link)) {
@@ -143,6 +171,40 @@ layer.addEventListener('click',ev=>{
  if(root.history?.state?.brandReturn)root.history.replaceState({layer:root.history.state.layer},'');
  if(!b||b.disabled||!page?.contains(b)||busy)return;
  const cmd=b.dataset.vAction,id=b.dataset.vId||'';
+ if(cmd==='review-section'){
+  reviewSection=['open','future','pricing'].includes(id)?id:'open';paint('review','',false,true);return;
+ }
+ if((stage==='review')&&['menu-category','price-service'].includes(cmd))editOrigin='review';
+ if(cmd==='prices'&&editOrigin==='review'&&['value','menuCategory'].includes(stage)){
+  editOrigin='';paint('review','',true);return;
+ }
+ if(cmd==='browse'||cmd==='compare'){paint(cmd==='browse'?'personalize':'compare',id||active);return}
+ if(cmd==='explore-model'){
+  if(!V.modelData(M.vision(),active,id))return;
+  modelId=id;modelParent=stage;catalogScroll=page.scrollTop;paint('model',active);return;
+ }
+ if(cmd==='back-catalog'){
+  paint(modelParent==='compare'?'compare':'personalize',active,true);page.scrollTop=catalogScroll;
+  const button=Array.from(page.querySelectorAll('[data-v-action="explore-model"]')).find(el=>el.dataset.vId===modelId);
+  button?.focus({preventScroll:true});return;
+ }
+ if(cmd==='shortlist'){
+  const data=V.modelData(M.vision(),active,id);if(!data?.need||!host.canWrite())return;
+  const existing=data.need.candidates.find(c=>c.id===id);
+  if(existing&&(existing.quote!=null||existing.note)){
+   guarded('Remove from shortlist?','This also removes the comparison quote or note saved for this option.','Remove option',()=>writeAndRedraw(()=>M.write('setCandidate',data.need.id,id,null)));return;
+  }
+  M.write('setCandidate',data.need.id,id,existing?null:{});redraw();return;
+ }
+ if(cmd==='defer-path'){
+  prefAction('later','');return;
+ }
+ if(cmd==='own-path'||cmd==='custom-path'){paint(cmd==='own-path'?'ownedChoice':'customChoice',id);return}
+ if(cmd==='back-workspace'){paint('workspace',active,true);return}
+ if(cmd==='personalize'){
+  paint('workspace',host.recall('candle01:active'));return;
+ }
+ if(cmd==='menu-category'){paint('menuCategory',id);return}
  if(cmd==='price-service'){paint('value',id);return}
  if(cmd==='back-to-brands'){
   paint('personalize',id,true);
@@ -155,7 +217,7 @@ layer.addEventListener('click',ev=>{
   const v=M.vision(), x=M.find(v,active), g=x && M.group(v,x);
   const b=g?.brands.find(b=>b.id===id);
   const pref=x && M.preference(v,x);
-  if(b && !pref.brands.includes(id) && b.offers.length){
+  if(b && g.kind!=='skincare' && !pref.brands.includes(id) && b.offers.length){
    M.updatePref(x.id,{brands:[...pref.brands,id]});
    productBrand=id;paint('products',active);return;
   }
@@ -181,7 +243,14 @@ layer.addEventListener('click',ev=>{
   return;
  }
  if(cmd==='know'||cmd==='discover'){path=cmd;paint(cmd==='know'?'define':'kits','');return}
- if(cmd==='kit'){guarded('Explore this starting vision?','This editable collection may add or advance services in your current vision. You can refine every choice.','Use this vision',()=>{path='discover';M.write('applyKit',id);paint('define','')});return}
+ if(cmd==='preview-kit'){paint('kitPreview',id);return}
+ if(cmd==='apply-kit'&&stage==='kitPreview'&&M.vision().kits.some(k=>k.id===active)){
+  path='discover';M.write('applyKit',active);paint('define','');return;
+ }
+ if(cmd==='first-product'){
+  const target=M.productTargets(M.vision()).find(x=>x.service===active);
+  paint(target?'personalize':'define',target?.id);return;
+ }
  if(cmd==='intent'){
   const split=id.lastIndexOf('|'),key=id.slice(0,split),value=id.slice(split+1);
   if(split<1||!['open','considering','later','remove'].includes(value)||b.getAttribute('aria-pressed')==='true')return;
@@ -206,10 +275,10 @@ layer.addEventListener('click',ev=>{
  if(cmd==='service'){paint('service',id);return}
  if(cmd==='target'){paint('personalize',id);return}
  if(cmd==='pref-next'){movePref(1);return}
- if(cmd==='pref-back'){movePref(-1);return}
+ if(cmd==='pref-back'){if(stage==='personalize')paint('workspace',active,true);else movePref(-1);return}
  if(cmd==='suggest'){const [key,index]=id.split('|'),x=M.find(M.vision(),key),g=x?.examples[Number(index)];if(g?.suggested!=null){const apply=()=>writeAndRedraw(()=>M.write('setPrice',key,{amount:g.suggested}));if(x.price?.amount!=null&&x.price.amount!==g.suggested)guarded('Replace your proposed price?','Use this observed starting-price suggestion instead of your saved price.','Use suggested price',apply);else apply()}return}
  if(cmd==='clear-price'){const x=M.find(M.vision(),id),apply=()=>writeAndRedraw(()=>M.write('setPrice',id,{amount:null}));if(x?.price?.amount!=null)guarded('Leave this price undecided?','Your saved proposed price will be cleared. You can set a new price later.','Decide later',apply);else apply();return}
- if(cmd==='complete'){if(!M.vision().canSave)return;busy=true;try{const was=M.vision().saved;const result=M.complete(path);if(result.saved){host.remember('your opening vision');host.buzz(14);paint(was?'review':'celebrate','')}}finally{busy=false}return}
+ if(cmd==='complete'){const invalid=page.querySelector('input:invalid');if(invalid){invalid.reportValidity();return}if(!M.vision().canSave)return;busy=true;try{const was=M.vision().saved;const result=M.complete(path);if(result.saved){host.remember('your opening vision');host.buzz(14);paint(was?'review':'celebrate','')}}finally{busy=false}return}
  if(cmd==='pause'||cmd==='close'){leaveCeremony();persistNav();host.close();return}
  if(cmd==='next-milestone'){
   busy=true;leaveCeremony();persistNav();
@@ -224,6 +293,17 @@ layer.addEventListener('click',ev=>{
  if(stages.includes(cmd)&&cmd!=='celebrate'){paint(cmd,cmd==='personalize'?host.recall('candle01:active'):'',cmd==='define'||cmd==='welcome');return}
 });
 layer.addEventListener('submit',ev=>{
+ const choice=ev.target.closest('[data-choice-form]');
+ if(choice){
+  ev.preventDefault();if(!page.contains(choice)||!host.canWrite()||!choice.reportValidity())return;
+  const v=M.vision(),x=M.find(v,active),group=x&&M.group(v,x);if(!x)return;
+  const owned=choice.dataset.choiceForm==='owned',model=choice.elements.model?.value,custom=choice.elements.custom.value.trim();
+  if(!model&&!custom){choice.elements.custom.focus();host.toast('Enter the model you own.');return}
+  const brand=model&&group?.brands.find(b=>b.systems.some(o=>o.id===model));
+  if(model&&!brand)return;
+  const apply=()=>{M.updatePref(active,group?.kind==='device'?{systems:model?[model]:[],brands:brand?[brand.id]:[],other:model?'':custom,owned}: {other:custom});paint('workspace',active,true)};
+  if(owned)guarded('Record this device as yours?','Your opening plan will account for the equipment you own.','Record ownership',apply);else apply();return;
+ }
  const form=ev.target.closest('form.mmv-card-estimate');
  if(!form||!page.contains(form))return;
  ev.preventDefault();
@@ -236,10 +316,16 @@ layer.addEventListener('submit',ev=>{
  root.MMVisionMoney.preview(host,'Your estimate for '+need.title,
   p=>host.G.setBuy(p,host.knowledge,need.id,{estimate},host.today()),redraw);
 });
+layer.addEventListener('input',ev=>{
+ if(ev.target.hasAttribute?.('data-model-search')){query=ev.target.value;applyFilters()}
+});
 layer.addEventListener('change',ev=>{
+ if(ev.target.name==='model'&&ev.target.closest('[data-choice-form]')){ev.target.form.elements.custom.disabled=!!ev.target.value;return}
+ if(ev.target.hasAttribute?.('data-model-filter')){priceFilter=ev.target.value;applyFilters();return}
+
  const input=ev.target;if(!page?.contains(input)||!input.dataset?.vField||busy)return;
  const field=input.dataset.vField,id=input.dataset.vId,value=input.value;
- if(field==='target'){paint('personalize',value);page.querySelector('[data-v-field="target"]')?.focus({preventScroll:true});return}
+ if(field==='target'){paint(stage==='workspace'?'workspace':'personalize',value);page.querySelector('[data-v-field="target"]')?.focus({preventScroll:true});return}
  if(field==='intent'){
   if(value==='remove'){
    // Restore the displayed saved selection before opening the sheet. Cancel leaves it unchanged.
@@ -250,7 +336,7 @@ layer.addEventListener('change',ev=>{
  }
  if(field==='practice'){
   // Saved as she leaves the field. The cover follows without redrawing, so her place on the page is kept.
-  const saved=M.name(value);input.value=saved;const cover=page.querySelector('.mmv-menu-cover-copy h2');if(cover)cover.textContent=saved||'Your future practice.';return
+  const saved=M.name(value);input.value=saved;const heading=page.querySelector('.mmv-head>p:last-child');if(heading)heading.textContent=saved||'Your opening menu and future ideas.';return
  }
  if(field==='other'){
   const x=M.find(M.vision(),id);if(!x)return;
@@ -271,16 +357,16 @@ layer.addEventListener('change',ev=>{
    guarded('Clear this saved '+label+'?','You can leave it undecided and set it again later.','Clear '+label,()=>writeAndRedraw(()=>M.write('setPrice',id,{[field]:null})));return;
   }
   M.write('setPrice',id,{[field]:value===''?null:Number(value)});
-  const q=M.vision().pricing, count=page.querySelector('[data-v-price-count]');if(count)count.textContent=q.set+' of '+q.of+' prices set';
+  const q=M.vision().pricing, count=page.querySelector('[data-v-price-count]');if(count)count.textContent=q.set+' of '+q.of;
  }
 });
 const v=M.vision(),resume=host.recall('candle01:stage'),remembered=host.recall('candle01:active');
-if(returnPoint && M.targets(v).some(t=>t.id===returnPoint.service)) {
+if(returnPoint && M.find(v,returnPoint.service)) {
  host.keep('candle01:list',returnPoint.list);
  paint('personalize',returnPoint.service);
  const button=Array.from(page.querySelectorAll('[data-v-action="brand"]')).find(b=>b.dataset.vId===returnPoint.brand);
  const source=button?.closest('.mmv-brand')?.querySelector('a.mmv-source');
- if(source){const more=source.closest('.mmv-extra-brands');if(more)more.open=true;source.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});source.focus({preventScroll:true})}
+ if(source){const details=source.closest('.mmv-brand-info');if(details)details.open=true;const more=source.closest('.mmv-extra-brands');if(more)more.open=true;source.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});source.focus({preventScroll:true})}
 } else if(menuEntry&&v.saved)paint('prices','');
 else if(entry==='vision'&&v.saved)paint('review','');
 else if(v.saved&&(!resume||resume==='welcome'||resume==='celebrate'||resume==='review'))paint('review','');

@@ -10,7 +10,12 @@ const items=v=>arr(v.services).filter(s=>s.inVision).flatMap(s=>{
  return ts.length?ts.map(t=>({...t,service:s.id,category:s.name,confirmation:s.confirmation,researched:s.researched})): [{...s,service:s.id,category:s.name}];
 });
 const targets=v=>items(v).filter(x=>x.intent==='open'||x.intent==='considering');
-const find=(v,id)=>items(v).find(x=>x.id===id);
+const category=s=>({...s,service:s.id,category:s.name});
+const productTargets=v=>arr(v.services).filter(s=>s.inVision&&s.intent!=='later').flatMap(s=>{
+ const specific=targets(v).filter(t=>t.service===s.id&&t.id!==s.id&&(!s.group||t.group!==s.group));
+ return s.group||!specific.length?[category(s),...specific]:specific;
+});
+const find=(v,id)=>items(v).find(x=>x.id===id)||productTargets(v).find(x=>x.id===id);
 const group=(v,x)=>arr(v.preferences).find(g=>g.key===x?.group);
 const preference=(v,x)=>{
  const g=group(v,x),p=x.picks||{};
@@ -23,7 +28,7 @@ function intent(id,value){const v=vision(),s=arr(v.services).find(s=>s.id===id);
 function complete(path){if(!vision().canSave)return vision();return host.change(p=>host.G.saveVision(p,host.knowledge,host.today(),path==='discover'?'discover':'know')).vision}
 /* Her working name: the existing practice_name blank. It stays on her device and checks nothing. */
 function name(value){return host.change(p=>host.G.setBlank(p,host.knowledge,'practice_name',String(value||''))).practiceName||''}
-return {vision,items,targets,find,group,preference,write,updatePref,intent,complete,toggle,name};
+return {vision,items,targets,productTargets,find,group,preference,write,updatePref,intent,complete,toggle,name};
 }
 root.MMCandle01Model={create};
 })(typeof window !== 'undefined' ? window : globalThis);

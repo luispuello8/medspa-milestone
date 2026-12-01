@@ -24,7 +24,7 @@
   function fitLabel(f) {
     if (!f) return "";
     const reasons = {
-      outside: "Outside opening budget",
+      outside: "Planned outside opening costs",
       "recorded-item": "Compare with recorded item",
       "expired-quote": "Renew supplier quote",
       unconfirmed: "Confirm listed price",

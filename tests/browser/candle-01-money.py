@@ -1,6 +1,8 @@
 """Run against the repository preview server. BROWSER_BIN and PREVIEW_URL are optional."""
 
 import os
+import json
+import subprocess
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -26,6 +28,13 @@ def walk(browser, width):
             else r.fulfill(status=200, body="")
         ),
     )
+    # This regression covers a plan made before a treatment had a researched machine.
+    historical = subprocess.check_output(["node", "--input-type=module", "-e",
+        "import {beforeResearch} from './tests/fixtures/knowledge-before-research.mjs';"
+        "import K from './public/launch-guide-knowledge.js';console.log(JSON.stringify(beforeResearch(K)))"], text=True)
+    def old_knowledge(route):
+        route.fulfill(content_type="text/javascript", body="window.MMGuideKnowledge="+historical+";")
+    page.route("**/launch-guide-knowledge.js*",old_knowledge)
     page.goto(base + "/companion?sample=1")
 
     def v(cmd, id=None):
@@ -76,10 +85,12 @@ def walk(browser, width):
     tab("today")
     page.locator(".cinema-cta").first.click()
     v("know").click()
-    expect(v("service", "skin")).to_contain_text("From your assessment")
+    expect(v("toggle-service", "skin")).to_have_attribute("aria-pressed", "true")
+    if v("toggle-service", "body").get_attribute("aria-pressed")=="false":
+        v("toggle-service", "body").click()
     v("service", "body").click()
     v("intent", "trt:muscle-stimulation|considering").click()
-    v("target", "trt:muscle-stimulation").click()
+    v("first-product").click()
     page.get_by_text("Equipment and costs", exact=True).click()
     v("plan-cost", MUSCLE).click()
     sheet().locator("[name=model]").fill("Studio EMS")
@@ -114,17 +125,18 @@ def walk(browser, width):
     click_save()
     assert state()["quoted"] == 5500 and state()["estimated"] == 0
     while not v("complete").count():
-        v("pref-next").click()
+        (v("review") if v("review").count() else v("pref-next")).click()
+    page.get_by_text("Practice details",exact=True).click()
     page.locator("[data-v-field=practice]").fill("Willow Studio")
     page.locator("[data-v-field=practice]").press("Tab")
-    expect(page.locator(".mmv-menu-cover-copy")).to_contain_text("Willow Studio")
+    expect(page.locator(".mmv-page").last.locator(".mmv-head")).to_contain_text("Willow Studio")
     if width == 375:
         page.locator(".mmv-page:last-child").evaluate("el=>el.scrollTop=0")
         settle()
         page.screenshot(path=str(shots / "phone-reveal.jpg"), quality=72)
     v("complete").click()
     expect(page.locator("[data-mmc-ceremony]")).to_be_visible()
-    v("road").click()
+    page.get_by_role("button", name="Save and exit", exact=True).click()
     settle()
     tab("money")
     expect(page.locator(".vm-card").first).to_contain_text("$5,500")
@@ -135,7 +147,10 @@ def walk(browser, width):
     # Check the current browser plan after removing a service and adding it again.
     tab("today")
     page.evaluate("MMCompanionFlows.candle01(MMCompanionHost,'vision')")
+    page.get_by_text("Practice details",exact=True).click()
     v("define").click()
+    if v("toggle-service", "body").get_attribute("aria-pressed")=="false":
+        v("toggle-service", "body").click()
     v("service", "body").click()
     v("intent", "body|remove").click()
     page.locator("[data-mm-confirm=yes]").click()
@@ -148,7 +163,7 @@ def walk(browser, width):
       k.treatments.find(t=>t.id==='trt:muscle-stimulation').need='ems-device';
       k.needs.push({id:'ems-device',group:'devices',title:'EMS fixture',services:['body'],tier:'essential',cats:[],art:'machine',why:'Browser fixture'});
     }""")
-    v("pause").click()
+    page.get_by_role("button", name="Save and exit", exact=True).click()
     settle()
     tab("money")
     page.locator("[data-act=plan-match]").click()

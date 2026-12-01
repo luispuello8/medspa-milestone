@@ -148,3 +148,7 @@ In this order:
 - Read [PROJECT.md](PROJECT.md) for the code map, checks and the deploy routine.
 
 Candle 01 can use original, unbranded category illustrations labeled “Illustration only.” Brand cards explain that Medspa Milestone is independent and does not resell products. Selecting a brand saves a planning preference. A separate link opens its website.
+
+### Guided candle interaction
+
+Imagine, Personalize, Collect, Review and Complete are the shared interaction standard. Each decision starts with what the founder wants to do. She opens the evidence when it helps her choose. In Vision she selects services, explores products and equipment, reviews her opening menu and sets or defers her service prices before lighting the candle. Her collection stays available while she works.

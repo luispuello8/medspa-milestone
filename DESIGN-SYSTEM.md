@@ -86,3 +86,19 @@ At completion, the plan is built and persisted before a skippable 4-second visua
 Value-first capture: no required name/email before questions or the result. When the service is configured, optional first name and email fields appear within the result, with a visible Continue without email. Both paths access the same plan. Explain the browser-only tradeoff and supported online fields; keep name optional and marketing consent separate. The secure return-link email and generated PDF attachment are implemented in the engine review source; the experience follow-up adds matching email and PDF presentation. Real inbox delivery and mail-client checks still require a configured environment; do not advertise them as deployed until verified. A local report download remains available. Anonymous users can request a link later.
 
 Track assessment starts/completions, snapshot-to-email requests and verified email links, first useful workspace actions, and revenue per unique eligible visitor (or per assessment start, separately labeled). No invented benchmarks, no hard email gate, and no pricing pivot. Existing proposed one-time offer and optional setup service remain undecided commercially. Analytics events/consent, actual browser QA and deployment remain outstanding.
+
+## Interaction standard for the seven candles
+
+| Moment | Question the screen answers | Candle 01 implementation |
+| --- | --- | --- |
+| Imagine | What could my practice look like? | Service photography, assessment selections, opening and future intent, and a separate customization control |
+| Personalize | What works for this service? | One workspace per service. Explore verified options, record ownership, enter a preference or decide later. |
+| Collect | What have I chosen so far? | My collection opens over the current task. Every row comes from the plan and links back to its decision. |
+| Review | What does my plan include? | Opening menu, future ideas and proposed prices each have their own section. Missing prices remain blank. |
+| Complete | What have I accomplished, and what comes next? | The milestone saves explicitly. Ember lands on the newly lit candle and the engine supplies the next action. |
+
+Use the shared route row for a choice leading to another screen, the metric for a count derived from the plan, and the segment control for mutually exclusive review sections. Keep one primary destination in the action area. Give a short list a count, use a vertical reading order, and keep secondary evidence behind a named disclosure. Use the common ceremony with its reduced-motion state.
+
+A work in progress, a shortlist entry, a preferred option and owned equipment carry different meanings. Use each candle’s engine contract to decide which states apply. Show purchase commitments only when the plan contains one. Images of a treatment may identify the service. Exact model photography requires a reviewed model asset. A model lacking one uses the manufacturer name and an explicit photo status.
+
+These patterns are implemented in Vision. Apply them to the other six candles as each candle receives its own end-to-end customer walk.
