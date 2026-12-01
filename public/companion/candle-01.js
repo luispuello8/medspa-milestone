@@ -72,7 +72,8 @@ function modelImpact(modelId){
  const guide=host.guide(), vm=root.MMVisionMoney, pref=M.preference(v,x);
  const need=guide.shop.needs.find(n=>n.id===group.need);
  const answer=fit.reason==='over'?vm.note('thoughtful',C.money(fit.over)+' over your opening budget of '+C.money(guide.money.capital)+', based on known costs.'):
-  fit.reason==='quote'?vm.note('attention',C.e(brand.name)+' prices this model by quote. You can record your own estimate for this treatment.') : vm.fitDetail(fit);
+  fit.reason==='quote'?vm.note('attention',C.e(brand.name)+' prices this model by quote.'+
+   (need?.buy?.estimate!=null?' Your estimate for '+C.e(need.title)+' is '+C.money(need.buy.estimate)+'.':' You can record your own estimate for this treatment.')) : vm.fitDetail(fit);
  const sheet=host.openSheet(model.name,'<div class="vm-card mmv-impact-options"><h2>'+C.e(model.name)+'</h2>'+answer+
   '<button class="mmv-primary" data-impact="keep" '+(pref.owned&&!pref.systems.includes(modelId)?'disabled':'')+'>Keep it in my vision</button>'+
   '<button class="mmv-button" data-impact="later">Plan treatment for later</button>'+
@@ -183,6 +184,19 @@ layer.addEventListener('click',ev=>{
  if(cmd==='road'){busy=true;leaveCeremony();host.keep('candle01:stage','review');host.closeThen(layer,()=>host.showTab('journey'));return}
  if(stages.includes(cmd)&&cmd!=='celebrate'){paint(cmd,cmd==='personalize'?host.recall('candle01:active'):'',cmd==='define'||cmd==='welcome');return}
 });
+layer.addEventListener('submit',ev=>{
+ const form=ev.target.closest('form.mmv-card-estimate');
+ if(!form||!page.contains(form))return;
+ ev.preventDefault();
+ if(!form.reportValidity()||!host.canWrite())return;
+ const need=host.guide().shop.needs.find(n=>n.id===form.dataset.need);
+ if(!need||need.committed||need.fromAnswers||need.buy?.status==='owned'||need.buy?.estimate!=null||need.buy?.quote!=null||need.buy?.paid!=null){
+  redraw();host.toast('Review the latest cost details.');return;
+ }
+ const estimate=form.elements.estimate.valueAsNumber;
+ root.MMVisionMoney.preview(host,'Your estimate for '+need.title,
+  p=>host.G.setBuy(p,host.knowledge,need.id,{estimate},host.today()),redraw);
+});
 layer.addEventListener('change',ev=>{
  const input=ev.target;if(!page?.contains(input)||!input.dataset?.vField||busy)return;
  const field=input.dataset.vField,id=input.dataset.vId,value=input.value;
@@ -204,8 +218,8 @@ layer.addEventListener('change',ev=>{
   if(p.owned&&value.trim()!==p.other){input.value=p.other;host.toast('Remove an incorrect ownership record before changing the named system.');return}
   M.updatePref(id,{other:value.trim(),...(g?.kind==='device'&&value.trim()?{systems:[],owned:false}:{})});
   const owned=page.querySelector('[data-v-action="owned"]');if(owned){const fresh=M.preference(M.vision(),M.find(M.vision(),id));owned.disabled=!fresh.owned&&fresh.systems.length!==1&&!fresh.other.trim()}
-  // An explicit custom model clears an explored model; update its visible state without replacing the focused input.
-  if(g?.kind==='device'&&value.trim())page.querySelectorAll('[data-v-action="system"]').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent='Explore this model';b.closest('.mmv-product')?.querySelector('.mmv-evidence')?.remove()});
+  // A custom model replaces the catalog preference and its contextual finance controls.
+  if(g?.kind==='device'&&value.trim())redraw();
   return
  }
  if(field==='amount'||field==='minutes'){

@@ -56,10 +56,24 @@ function system(o,p,g,x,brand,guide){
  const estimate=need?.buy?.estimate;
  const tag=fit?vm.fitLabel(fit):'';
  const impact=tag?'<button class="mmv-impact" data-v-action="model-impact" data-v-id="'+e(o.id)+'">'+tag+' <span aria-hidden="true">›</span></button>':'';
- const edit=selected&&need?action('Estimate or quote for '+need.title,'plan-cost',need.id):'';
- const question=selected&&fit?.reason==='quote'?vm.note('attention',e(brand.name)+' prices this model by quote. Have an estimate for this treatment?'):'';
+ const byQuote=o.price?.kind==='quote';
+ const inlineEstimate=selected && fit?.reason==='quote' && need && !need.committed &&
+   !need.fromAnswers && !p.owned && need.buy?.quote==null && need.buy?.paid==null && estimate==null;
+ const edit=selected&&need?action(estimate!=null?'Edit estimate or add supplier quote':inlineEstimate?'I have a supplier quote':'Estimate or quote for '+need.title,'plan-cost',need.id):'';
+ let question='';
+ if(selected && byQuote){
+  if(need?.buy?.quote!=null){
+   question=vm.note('attention',e(need.title)+(need.quoteExpired?' has an expired quote. Ask for a current amount.':' has a recorded supplier quote.'));
+  }else if(estimate!=null){
+   question=vm.note('attention','Your estimate for '+e(need.title)+' is '+money(estimate)+'. The supplier price still needs confirmation.');
+  }else{
+   question=vm.note('attention',e(brand.name)+' prices this model by quote.'+(inlineEstimate?' Have an estimate for this treatment?':!need&&!guide.vision.saved?' You can add a treatment estimate after saving your vision.':''));
+  }
+  question+=source(o.source,'Visit '+brand.name);
+ }
+ const field=inlineEstimate?'<form class="mmv-card-estimate" data-need="'+e(need.id)+'"><label>Your estimate for '+e(need.title)+' ($)<input type="number" name="estimate" inputmode="decimal" step=".01" min="0" max="10000000" required></label><button class="mmv-button" type="submit">Preview estimate</button></form>':'';
  const kept=selected&&fit?.reason==='over'?vm.note('thoughtful','Saved in your vision. You can review the budget impact anytime.'):'';
- return `<article class="mmv-product">${categoryPicture(o,x)}<div><small>${e(brand.name)}</small><h3>${e(o.name)}</h3><strong class="mmv-price-label">${e(systemPrice(o))}</strong>${impact}${!fit&&!budgetMissing?'<small>Budget impact is pending for this treatment.</small>':''}${selected&&estimate!=null?'<p>Your estimate for '+e(need.title)+' · '+money(estimate)+'</p>':''}${question}${kept}${edit}${action(selected?'✓ My choice':'I’m interested','system',o.id,{pressed:selected,disabled:p.owned&&!selected})}<details class="mmv-evidence"><summary>Model details</summary>${staleNote(brand.stale,brand.checkedOn,'Brand details')}<small>${e(visualLabel(o))}</small>${staleNote(o.price?.stale,o.price?.checkedOn||o.checkedOn,'Price details')}${o.verifyFirst?'<p>'+e(o.verifyFirst)+'</p>':''}${source(o.source,'Manufacturer details',o.checkedOn)}${arr(o.supplies).length?arr(o.supplies).map(supply).join(''):note('Model-specific supply research is not yet available.')}</details></div></article>`;
+ return `<article class="mmv-product"><div>${categoryPicture(o,x)}<small>${e(visualLabel(o))}</small></div><div><small>${e(brand.name)}</small><h3>${e(o.name)}</h3>${byQuote&&fit?.reason==='quote'?'':'<strong class="mmv-price-label">'+e(systemPrice(o))+'</strong>'}${impact}${!fit&&!budgetMissing?'<small>Budget impact is pending for this treatment.</small>':''}${selected&&estimate!=null&&(!byQuote||need.buy?.quote!=null)?'<p>Your estimate for '+e(need.title)+' · '+money(estimate)+'</p>':''}${question}${field}${kept}${edit}${action(selected?'✓ My choice':'I’m interested','system',o.id,{pressed:selected,disabled:p.owned&&!selected})}<details class="mmv-evidence"><summary>Model details</summary>${staleNote(brand.stale,brand.checkedOn,'Brand details')}${staleNote(o.price?.stale,o.price?.checkedOn||o.checkedOn,'Price details')}${o.verifyFirst?'<p>'+e(o.verifyFirst)+'</p>':''}${source(o.source,'Manufacturer details',o.checkedOn)}${arr(o.supplies).length?arr(o.supplies).map(supply).join(''):note('Model-specific supply research is not yet available.')}</details></div></article>`;
 }
 function personalize(v,id){
 const ts=M.targets(v),x=ts.find(i=>i.id===id)||ts[0];if(!x)return title('Personalize · 2 of 3','Your preferences can wait.','You can revisit your future services anytime.')+foot('Reveal my vision','review','define');

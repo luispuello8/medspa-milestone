@@ -3,6 +3,14 @@
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
 
+## December 1 · First-pass laser walkthrough
+
+- Follow-up to PR 37, based on candidate `0c6c1b0`. Shared shell cache revisions released. The engine, knowledge records and saved-plan format use the candidate baseline.
+- At 375 and 1280 px, the fresh $20,000 plan showed all four hair-removal models immediately. Before the first save, the engine returned no fit for DuoCratus or GentleMax, no laser estimate entry and no laser in Reveal. E-37 remains the engine integration dependency. The selected quote-only model links directly to its published manufacturer while the need is pending.
+- With a saved vision the impact sheet showed $9,900 over budget. Keeping a preference left known and committed costs at zero. A founder can preview a treatment-level estimate directly on the selected quote-only card. A saved estimate replaces the initial question. Moving the treatment to later previews the change, supports cancellation and moves the estimate outside opening on confirmation.
+- Browser evidence: [first pass](../design/review/branded-candle-lighting/laser-first-pass.jpg), [impact](../design/review/branded-candle-lighting/duocratus-impact.jpg), [recorded estimate](../design/review/branded-candle-lighting/candela-estimate.jpg). Run `tests/browser/laser-vision-budget.py` against the candidate alongside the Circadia return and catalog walks. Review first-pass tags, estimate entry and Reveal again after E-37.
+- Local review only. Physical iPhone Safari and the engine-provided post-vision action remain outstanding.
+
 ## December 1 · Build 12 test integration
 
 PRs 32–35 are combined on the Build 11 baseline. The supplied lockup is the identity across web and app. One Ember hop marks each newly lit candle. Scope and budget remain engine decisions. Claude should take E-37 first. Verify the $20,000 first-pass laser scenario before declaring the full Ember experience ready. Defer model-specific estimate persistence pending founder approval. Share only demonstrated next actions until the engine exposes the transition summary.
