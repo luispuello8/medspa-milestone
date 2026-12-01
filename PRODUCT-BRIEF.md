@@ -146,3 +146,5 @@ In this order:
 - Claude leads product, design and engineering under the founder's direction (founder decision, November 29, 2026). Anyone else contributing starts from this page.
 - Work happens on a branch. Nothing reaches production until the founder says "publish" for that specific change.
 - Read [PROJECT.md](PROJECT.md) for the code map, checks and the deploy routine.
+
+Candle 01 can use original, unbranded category illustrations labeled “Illustration only.” Brand cards explain that Medspa Milestone is independent and does not resell products. Selecting a brand saves a planning preference. A separate link opens its website.

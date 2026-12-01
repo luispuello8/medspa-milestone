@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-01.guide.17",
+  "id": "2026-12-01.guide.19",
   "reviewBy": "2027-05-29",
   "areas": [
     {
@@ -1925,6 +1925,30 @@
       }
     },
     {
+      "id": "comp:scope-peels",
+      "title": "Chemical peels",
+      "kind": "scope",
+      "scope": true,
+      "note": "Confirm whether your license, training and space permit the exact peels you plan to offer.",
+      "appliesWhen": {
+        "service": [
+          "peels"
+        ]
+      }
+    },
+    {
+      "id": "comp:scope-body",
+      "title": "Body treatments",
+      "kind": "scope",
+      "scope": true,
+      "note": "Confirm who may operate the exact device you plan to use, and under whose oversight.",
+      "appliesWhen": {
+        "service": [
+          "body"
+        ]
+      }
+    },
+    {
       "id": "comp:supervision",
       "title": "Supervision or collaboration rules",
       "kind": "agreement",
@@ -2248,28 +2272,28 @@
       "name": "Chemical peels",
       "needs": "Professional peel products. What you may use depends on your license.",
       "icon": "bottle",
-      "researched": false
+      "researched": true
     },
     {
       "id": "inject",
       "name": "Injectables",
       "needs": "Product stock, a supplier account, and the oversight your state asks for.",
       "icon": "syringe",
-      "researched": false
+      "researched": true
     },
     {
       "id": "devices",
       "name": "Laser and energy treatments",
       "needs": "A device, often the largest purchase, plus training and safety gear.",
       "icon": "bolt",
-      "researched": false
+      "researched": true
     },
     {
       "id": "body",
       "name": "Body treatments",
       "needs": "It depends on the treatment. Many need their own device.",
       "icon": "body",
-      "researched": false
+      "researched": true
     }
   ],
   "states": {
@@ -2360,6 +2384,10 @@
     [
       "software",
       "Software"
+    ],
+    [
+      "supplies",
+      "Professional stock and supplies"
     ]
   ],
   "needs": [
@@ -2608,7 +2636,8 @@
       ],
       "tier": "later",
       "cats": [
-        "Facial equipment"
+        "Facial equipment",
+        "Microdermabrasion systems"
       ],
       "art": "machine",
       "why": "Not needed to open. Multi-function units for extra services."
@@ -2626,6 +2655,137 @@
       ],
       "art": "panel",
       "why": "Not needed to open. An add-on many clients ask about."
+    },
+    {
+      "id": "microderm-device",
+      "group": "devices",
+      "title": "Microdermabrasion machine",
+      "services": [
+        "skin"
+      ],
+      "tier": "later",
+      "cats": [
+        "Microdermabrasion systems"
+      ],
+      "art": "machine",
+      "why": "Only when you open with microdermabrasion. Ask what tips, filters and serums it uses, and what they cost to replace."
+    },
+    {
+      "id": "laser-hair",
+      "group": "devices",
+      "title": "Hair removal laser",
+      "services": [
+        "devices"
+      ],
+      "tier": "later",
+      "cats": [
+        "Hair removal lasers",
+        "Hair removal and IPL platforms"
+      ],
+      "art": "machine",
+      "why": "A laser made for hair removal. Many are sold by quote. Ask about installation, cooling, training and service before you compare prices."
+    },
+    {
+      "id": "ipl-device",
+      "group": "devices",
+      "title": "IPL system",
+      "services": [
+        "devices"
+      ],
+      "tier": "later",
+      "cats": [
+        "IPL systems",
+        "Hair removal and IPL platforms",
+        "IPL and resurfacing platforms"
+      ],
+      "art": "machine",
+      "why": "An intense pulsed light system. It is a different device from a hair removal laser, unless one platform does both."
+    },
+    {
+      "id": "resurfacing-laser",
+      "group": "devices",
+      "title": "Resurfacing laser",
+      "services": [
+        "devices"
+      ],
+      "tier": "later",
+      "cats": [
+        "Resurfacing lasers",
+        "IPL and resurfacing platforms"
+      ],
+      "art": "machine",
+      "why": "A laser for resurfacing. These are sold by quote; ask which modules and handpieces the quote includes."
+    },
+    {
+      "id": "muscle-device",
+      "group": "devices",
+      "title": "Muscle stimulation device",
+      "services": [
+        "body"
+      ],
+      "tier": "later",
+      "cats": [
+        "Muscle stimulation platforms"
+      ],
+      "art": "machine",
+      "why": "A device made for muscle stimulation. These are sold by quote; ask which applicators are included."
+    },
+    {
+      "id": "neurotoxin-stock",
+      "group": "supplies",
+      "title": "Neurotoxin stock",
+      "services": [
+        "inject"
+      ],
+      "tier": "later",
+      "cats": [
+        "Neurotoxin stock"
+      ],
+      "art": "bottles",
+      "why": "Bought through a professional account with the maker, and only from authorized sources. Prices show once the account is open."
+    },
+    {
+      "id": "filler-stock",
+      "group": "supplies",
+      "title": "Dermal filler stock",
+      "services": [
+        "inject"
+      ],
+      "tier": "later",
+      "cats": [
+        "Dermal filler stock"
+      ],
+      "art": "bottles",
+      "why": "Bought through a professional account. We have not checked a filler maker's terms yet; add the one you plan to use."
+    },
+    {
+      "id": "peel-stock",
+      "group": "supplies",
+      "title": "Professional peels",
+      "services": [
+        "peels"
+      ],
+      "tier": "essential",
+      "cats": [
+        "Professional peels"
+      ],
+      "art": "bottles",
+      "why": "The peels you treat with. Sellers ask for a professional license before you order. Confirm your license covers the peels you plan."
+    },
+    {
+      "id": "sharps-disposal",
+      "group": "supplies",
+      "title": "Sharps disposal",
+      "services": [
+        "micro",
+        "inject"
+      ],
+      "tier": "recommended",
+      "cats": [
+        "Sharps disposal"
+      ],
+      "art": "mail",
+      "why": "Used needles need a way out before your first treatment. A mail-back box is one way; your state and county decide what applies to you."
     }
   ],
   "supplies": {
@@ -2723,43 +2883,50 @@
       "id": "trt:neurotoxin",
       "service": "inject",
       "name": "Neurotoxin services",
-      "note": "We have not researched what this needs yet."
+      "note": "We have not researched what this needs yet.",
+      "need": "neurotoxin-stock"
     },
     {
       "id": "trt:filler",
       "service": "inject",
       "name": "Dermal filler services",
-      "note": "We have not researched what this needs yet."
+      "note": "We have not researched what this needs yet.",
+      "need": "filler-stock"
     },
     {
       "id": "trt:microdermabrasion",
       "service": "skin",
       "name": "Microdermabrasion",
-      "note": "Exploration only. Confirm license scope, training, equipment and facility requirements before offering."
+      "note": "Exploration only. Confirm license scope, training, equipment and facility requirements before offering.",
+      "need": "microderm-device"
     },
     {
       "id": "trt:ipl",
       "service": "devices",
       "name": "IPL / BBL",
-      "note": "Exploration only. Confirm license scope, training, equipment and facility requirements before offering."
+      "note": "Exploration only. Confirm license scope, training, equipment and facility requirements before offering.",
+      "need": "ipl-device"
     },
     {
       "id": "trt:laser-hair-removal",
       "service": "devices",
       "name": "Laser hair removal",
-      "note": "Exploration only. Confirm license scope, training, equipment and facility requirements before offering."
+      "note": "Exploration only. Confirm license scope, training, equipment and facility requirements before offering.",
+      "need": "laser-hair"
     },
     {
       "id": "trt:laser-resurfacing",
       "service": "devices",
       "name": "Laser resurfacing",
-      "note": "Exploration only. Confirm license scope, training, equipment and facility requirements before offering."
+      "note": "Exploration only. Confirm license scope, training, equipment and facility requirements before offering.",
+      "need": "resurfacing-laser"
     },
     {
       "id": "trt:muscle-stimulation",
       "service": "body",
       "name": "Muscle stimulation",
-      "note": "Exploration only. Confirm license scope, training, equipment and facility requirements before offering."
+      "note": "Exploration only. Confirm license scope, training, equipment and facility requirements before offering.",
+      "need": "muscle-device"
     }
   ],
   "kits": [

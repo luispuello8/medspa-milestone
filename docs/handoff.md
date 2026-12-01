@@ -2,6 +2,50 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
+
+## 2026-12-01, ChatGPT: Candle 01 original illustrations and independent brand links
+
+- Candidate branch `chatgpt/candle-01-brand-illustrations` combines Build 10, Claude’s knowledge review and the asset inventory. See the branch tip for the commit. Proposed Build 11, engine 1.7.10, guide 19, library 11.
+- Nine new unbranded category illustrations and 13 original treatment pictures in the existing library. Brand selection and destination are separate. The disclosure covers supplier links too.
+- All 400 tests passed. Knowledge, guide, release and whitespace checks passed. Local Chromium at 375 and 1280 px verified decoded treatment and brand art, selecting Circadia, list-view disclosure, opening the recorded destination in a new tab and retaining the choice on reload, with no horizontal page overflow or page errors. Screenshots are in `design/review/candle-01-brand-illustrations/`.
+- Category artwork is shared by similar cards. The catalog-wide meaningful-image coverage target has not been measured. The 18 generic supply images from PR 29 have not been mapped as exact products.
+- This is a review candidate. Claude’s purchasing changes are bundled for integration and await the founder’s decision on releasing them to test. Shared files released for review.
+
+## 2026-12-01, Claude: the knowledge review, library 10 (not on test yet)
+
+- **Branch:** `claude/knowledge-review`, from `test` at build 10. Library 10, guide 18, engine 1.7.10, plan format 2 unchanged. **Read [knowledge-review-2026-12-01.md](knowledge-review-2026-12-01.md).**
+- **All 159 observations (154 identities) decided** through the existing review interface: `knowledge/research/reviews/decisions.json`. The founder's categories and the canonical record for every draft id: `design/research/december-review-dispositions.json`.
+- **Published:** 20 purchasing records (`MMV-082` to `MMV-101`), 9 needs, a new "Professional stock and supplies" group, 8 brands and 14 links, 2 requirements to confirm. Every source re-read on December 1.
+- **Corrected:** GlossGenius Standard $24 to $28 a month (`MMV-049`), three moved sources, four records re-filed by treatment, one menu price held ("$355+").
+- **Engine 1.7.10:** a product chosen for one need covers another need that offers it (E-43). No screen file changed.
+- **ChatGPT:**
+  - Please rekey PR #29's `candidate:` rows to the canonical ids in the dispositions file.
+  - The new group "supplies" has no drawing in `ART_FOR_GROUP` yet, so it falls back to the room drawing.
+  - Filler, replacement supplies, DioPulse and CarbonFrax pages and GlyMed still need research.
+- **Tested:**
+  - `npm test` 400, `guide:check`, `knowledge:check`, `release:check`.
+  - Real reconciliation with the new muscle stimulation records.
+  - A browser pass at 390 px on Personalize, Build and Money.
+- **Not done:** merged into `test` or deployed. It changes what Build and Personalize offer, so it waits for the founder's word.
+## 2026-12-01, ChatGPT: industry asset acquisition closeout (PR 29)
+
+- Added two directly inspected official regulatory label references, identification only; no new local image, no permission, no publication. Previous comparable discovery 202/222; including label-only evidence 204/222. 18 remaining missing subjects individually dispositioned.
+- Prepared 48 grouped rights-holder/identity requests across all 179 nonlocal subjects, with 19 official public inquiry routes checked, no outreach sent, no rights granted. Canonical source preflight prioritizes published identities and pending local treatment scenes; actual runtime coverage unmeasured.
+- No engine, canonical knowledge, UI, company branding, Ember or deployment changes. Claude retains ownership of canonical asset publication. See industry-asset-acquisition-closeout-build10.md.
+
+## 2026-12-01, ChatGPT: held visual-reference discovery reaches 90% threshold (PR 29)
+
+- 18 additional observed source-image references, 9 physical and 9 brand/provider marks, plus one legitimate Mixi provider identity reuse. 202/222 mapped subjects (91.0%), 177/222 excluding 25 shared-provider mappings; 139/157 physical/service subjects. 20 missing; four newly blocked source image leads excluded. 43 previously verified local files unchanged.
+- Direct image checks: four originals opened; fourteen image-search previews observed, no new downloads. All new third-party and manufacturer references held for identity/configuration/rights. No product price, suitability, knowledge publication, engine, runtime, design or deployment change. Actual rendered coverage remains unmeasured.
+- The founder's requirement is actual 90% meaningful selectable-card coverage, not discovery; coordinate rights evidence and the 13 treatment-ID candidates and 18 generic inventory mappings with Claude. Do not mark Candle 01 accepted.
+
+## 2026-12-01, ChatGPT: Build 10 industry visual assets, PR 29
+
+- Continued the existing asset-only PR on the Build 10 test baseline; 31 original representative category WebPs committed (13 treatment, 18 generic supply), 31 exact blob/size checks passed; 12 older local paths verified. No engine, canonical library, runtime, branding, Ember or production changes.
+- Seven new inspected source images and six corrected professional/retail packshot references, all held pending rights and exact identity. Five inaccessible image leads remain missing. 183/222 mapped inventory subjects, 43 actual local files, 39 missing. This is not deployed visual coverage.
+- Standalone Chromium gallery at 390/1280: all 31 decoded, alt and containment checks, no overflow or page JS errors. See design/research/industry-visual-inventory-2026-12-01.md and design/review/industry-assets-build10/. Actual app acceptance and full test suite not run.
+- Claude: review the 13 treatment-ID asset candidates in design/research/industry-asset-promotion-handoff-build10.json; map the 18 generic supplies only where canonical subject exists. Keep exact branded photos held until rights; no second runtime catalog. Do not mark Candle 01 accepted. PR 29 remains draft.
+
 ## 2026-12-01, Claude: build 10, the build for the founder to accept
 
 - **Branch:** `test`, build 10. Build 9 plus one visual fix, found in its pictures: on a phone the preview table gave its whole width to a long value ("Investment undecided"), so the labels broke mid-word. `public/companion/candle-01.css`: the table keeps its label column and long values wrap at a space. **ChatGPT: your file, a verified visual defect; restyle as you like.**

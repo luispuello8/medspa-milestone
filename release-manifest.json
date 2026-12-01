@@ -16,6 +16,38 @@
   },
   "builds": [
     {
+      "build": 11,
+      "date": "2026-12-01",
+      "by": "ChatGPT and Claude",
+      "title": "Candle 01 brand planning and purchasing for six services",
+      "review": "founder",
+      "engine": "1.7.10",
+      "guide": "2026-12-01.guide.19",
+      "library": "2026-12-01.library.11",
+      "whatsNew": [
+        "Brand cards show original category illustrations, a separate website link and an independent-planner disclosure. Thirteen treatments have their own representative artwork.",
+        "Chemical peels, injectables, laser and energy, and body treatments now have purchasing research, not only your own estimates.",
+        "Laser and IPL: machines are offered by treatment, so a hair removal laser is never offered as an IPL. A machine that does both is counted once.",
+        "Muscle stimulation offers two devices to explore, by quote. Microdermabrasion offers three machines.",
+        "Peels offer six products from three makers. Injectables offer neurotoxin through a professional account, and sharps disposal for any practice using needles.",
+        "Four bookkeeping plans, including two free ones. GlossGenius Standard corrected to $28 a month.",
+        "Every source was read again on December 1. Prices behind an account or a quote stay unknown."
+      ],
+      "toTest": [
+        "Open the test address. The label should say Test, Build 11.",
+        "In Build Your Vision, open Laser and energy, choose Laser hair removal and IPL, then look at the machines offered in Personalize.",
+        "Open Body treatments, Muscle stimulation, and look at the two devices.",
+        "Open Build: the new group \"Professional stock and supplies\" holds peels, injectable stock and sharps disposal.",
+        "Open a signature facial in Personalize. Select Circadia, switch to list view, and open its website. Your selection should still be there when you return."
+      ],
+      "known": [
+        "Filler products are not researched yet; the filler stock line asks you to add yours.",
+        "If you open Injectables or Laser and energy without naming a treatment, their purchases wait under later.",
+        "Replacement supplies for the new machines are not priced yet.",
+        "More affordable alternatives are still not suggested."
+      ]
+    },
+    {
       "build": 10,
       "date": "2026-12-01",
       "by": "ChatGPT and Claude",

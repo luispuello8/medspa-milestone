@@ -54,9 +54,9 @@ test('the category is a shared default, and a machine comes forward only for a t
   assert.deepEqual([trt(g, 'trt:hydrating').intent, trt(g, 'trt:hydrating').ownIntent], ['later', false], 'a facial that follows the category moves with it');
   assert.deepEqual([trt(g, 'trt:signature').intent, trt(g, 'trt:signature').ownIntent], ['open', true], 'one she set herself stays where she put it');
   assert.deepEqual([svc(g, 'skin').intent, svc(g, 'skin').defaultIntent], ['open', 'later'], 'and the service stands with its furthest ahead treatment');
-  // Treatments exist for a service we have not researched, as ideas only.
+  // Considering a treatment brings nothing forward. Injectables have purchasing research since library 10 (December 1, 2026).
   g = build(intent(start(), 'trt:neurotoxin', 'considering'), answers([]));
-  assert.deepEqual([svc(g, 'inject').intent, svc(g, 'inject').confirmation, g.vision.implications.equipment, g.vision.implications.unresearched], ['considering', 'unresearched', [], ['Injectables']]);
+  assert.deepEqual([svc(g, 'inject').intent, svc(g, 'inject').confirmation, g.vision.implications.equipment, g.vision.implications.unresearched], ['considering', 'needed', [], []]);
   // Unticking the only treatment of a service she never chose takes the service out again.
   assert.equal(svc(build(intent(intent(start(), 'trt:neurotoxin', 'later'), 'trt:neurotoxin', 'remove'), answers([])), 'inject').inVision, false);
 });
@@ -82,7 +82,10 @@ test('a group covers the treatments it answers, and is shown when one of them is
   const g = build(p, answers([]));
   assert.deepEqual(g.vision.preferences.map(x => [x.key, x.kind, x.relevant, x.appliesTo.map(a => a.name).join()]), [
     ['skincare', 'skincare', true, 'Signature facial'], ['trt:dermaplaning', 'supplies', true, 'Dermaplaning'], ['hydro', 'device', true, 'Hydrodermabrasion'],
-    ['led', 'device', false, 'LED-enhanced facial'], ['micro-device', 'device', true, 'Microneedling']]);
+    ['led', 'device', false, 'LED-enhanced facial'], ['micro-device', 'device', true, 'Microneedling'],
+    // Library 10: a group for each treatment that now has purchasing research. Not relevant until she picks one.
+    ['microderm-device', 'device', false, ''], ['laser-hair', 'device', false, ''], ['ipl-device', 'device', false, ''], ['resurfacing-laser', 'device', false, ''],
+    ['muscle-device', 'device', false, ''], ['neurotoxin-stock', 'supplies', false, ''], ['peel-stock', 'skincare', false, '']]);
   assert.deepEqual(group(g, 'skincare').brands.map(b => b.name), ['Circadia', 'Face Reality', 'Skin Script', 'GlyMed Plus', 'IMAGE Skincare', 'ID Skin', 'Christina', 'Simple Body']);
   assert.deepEqual(group(g, 'skincare').brands.slice(5).map(b => [b.offers.length, b.systems.length, /minimum/.test(b.account), b.source.startsWith('https://'), b.checkedOn]), [0, 1, 2].map(() => [0, 0, true, true, '2026-11-30']), 'a line to explore: how ordering works and its page, no price and nothing to buy');
   assert.deepEqual(group(g, 'skincare').brands.map(b => b.systems.length), [0, 0, 0, 0, 0, 0, 0, 0], 'a skincare line is not a system');
@@ -217,9 +220,9 @@ test('public menu prices are examples: a range needs three practices with the sa
   assert.deepEqual(of('trt:hydrating')[0], ['A 60-minute visit', 2, 2, null, null, 'thin'], 'two practices are not a range');
   assert.deepEqual(of('trt:hydro')[0], ['A 60-minute visit', 1, 2, null, null, 'thin'], 'two lines from one practice count as one practice');
   assert.deepEqual(svc(g, 'micro').examples.map(e => [e.basis, e.count, e.states, e.low, e.high]), [['Face only, one visit', 5, 2, 200, 400], ['Face and neck, one visit', 3, 2, 250, 550], ['One visit, area not stated', 1, 1, null, null]], 'different body areas are never mixed');
-  assert.deepEqual([svc(g, 'peels').research.plan, svc(g, 'peels').examples.length, svc(g, 'peels').examples.some(e => e.low !== null || e.suggested !== null)], [false, 9, false], 'a service we have not researched can still show what practices publish, one practice at a time');
+  assert.deepEqual([svc(g, 'peels').research.plan, svc(g, 'peels').examples.length, svc(g, 'peels').examples.some(e => e.low !== null || e.suggested !== null)], [true, 9, false], 'peels show what practices publish, one practice at a time, never as a range');
   g.vision.services.flatMap(sv => sv.examples.concat(...sv.treatments.map(t => t.examples))).forEach(e => {
-    e.items.forEach(item => { assert.match(item.source, /^https:\/\//); assert.equal(item.checkedOn, '2026-11-30'); assert.match(item.where, /^[A-Za-z .]+, [A-Z]{2}$/); assert.equal(item.practice, undefined); assert.equal(item.p, undefined); });
+    e.items.forEach(item => { assert.match(item.source, /^https:\/\//); assert.ok(['2026-11-30', '2026-12-01'].includes(item.checkedOn), 'read on November 30, or again on December 1'); assert.match(item.where, /^[A-Za-z .]+, [A-Z]{2}$/); assert.equal(item.practice, undefined); assert.equal(item.p, undefined); });
   });
 });
 
@@ -257,7 +260,7 @@ test('what she uses up at every visit follows what she opens with, and never car
 
 test('every card has a drawing to fall back on, and a picture is only ever our own reviewed file', () => {
   const g = build(intent(start(), 'trt:hydro', 'open')), ART = ['skincare', 'kit', 'micro', 'hydro', 'led', 'supply', 'education', 'facial', 'device', 'consultation', 'body'];
-  g.vision.services.forEach(sv => { assert.ok(ART.includes(sv.art), sv.id); assert.equal(sv.image.kind,'representative_service'); assert.equal(sv.image.rights,'own'); sv.treatments.forEach(t => { assert.ok(ART.includes(t.art), t.id); assert.equal(t.image, null); }); });
+  g.vision.services.forEach(sv => { assert.ok(ART.includes(sv.art), sv.id); assert.equal(sv.image.kind,'representative_service'); assert.equal(sv.image.rights,'own'); sv.treatments.forEach(t => { assert.ok(ART.includes(t.art), t.id); assert.equal(t.image?.rights, 'own', t.id); assert.equal(t.image?.kind, 'representative_service', t.id); }); });
   g.vision.preferences.forEach(x => x.brands.forEach(b => {
     assert.ok(ART.includes(b.art), b.id); assert.equal(b.image, null, 'no mark has been reviewed yet, so none is shown');
     assert.equal(b.mark, undefined, 'and no address on another site is handed to a screen');
@@ -267,6 +270,7 @@ test('every card has a drawing to fall back on, and a picture is only ever our o
   assert.equal(JSON.stringify(K.brands).includes('cdn'), false);
   // When a picture is approved and saved in the repository, it arrives beside the thing it shows.
   const lib = clone(LIBRARY);
+  lib.assets = lib.assets.filter(a => a.subject !== 'trt:signature');
   lib.assets.push({ id: 'asset:circadia-mark', subject: 'brand:circadia', type: 'brand_mark', path: 'public/images/marks/circadia.svg', rights: 'reviewed', alt: 'Circadia', status: 'published' },
     { id: 'asset:elite', subject: 'prod:skinpen-elite', type: 'exact_model_thumbnail', path: 'public/images/products/skinpen-elite.webp', rights: 'reviewed', alt: 'SkinPen Precision Elite handpiece', status: 'published' },
     { id: 'asset:signature', subject: 'trt:signature', type: 'representative_service', path: 'public/images/treatments/signature.webp', rights: 'own', alt: 'A practitioner giving a facial', status: 'published' });
@@ -283,10 +287,11 @@ test('every service says outright what we have and have not researched', () => {
   const g = build(start());
   assert.deepEqual(svc(g, 'skin').research, { plan: true, brands: true, system: false, prices: true, treatments: true });
   assert.deepEqual(svc(g, 'micro').research, { plan: true, brands: true, system: true, prices: true, treatments: false });
-  assert.deepEqual(svc(g, 'inject').research, { plan: false, brands: false, system: false, prices: false, treatments: true });
-  // Release 6 lists treatments to explore under these two, with menu prices of their own. Nothing else is known.
-  assert.deepEqual(svc(g, 'devices').research, { plan: false, brands: false, system: false, prices: true, treatments: true });
-  assert.deepEqual(svc(g, 'body').research, { plan: false, brands: false, system: false, prices: true, treatments: true });
+  // Library 10 (December 1, 2026): purchasing research and brands for the other four. Injectables still have no menu prices.
+  assert.deepEqual(svc(g, 'peels').research, { plan: true, brands: true, system: false, prices: true, treatments: false });
+  assert.deepEqual(svc(g, 'inject').research, { plan: true, brands: true, system: false, prices: false, treatments: true });
+  assert.deepEqual(svc(g, 'devices').research, { plan: true, brands: true, system: false, prices: true, treatments: true });
+  assert.deepEqual(svc(g, 'body').research, { plan: true, brands: true, system: false, prices: true, treatments: true });
 });
 
 test('her choices and prices survive the server; her own words do not leave her device', () => {
@@ -317,14 +322,14 @@ test('malformed saved data is dropped, and a plan saved before this change still
 test('the library on disk is valid, and only published records reach the engine', () => {
   assert.deepEqual(validateLibrary(LIBRARY, CONTEXT), { valid: true, errors: [] });
   const joined = joinLibrary(LIBRARY);
-  assert.deepEqual([joined.brands.length, joined.menuPrices.length, joined.consumables.length, Object.keys(joined.systemSupplies)], [20, 66, 3, ['MMV-026', 'MMV-078', 'MMV-079', 'MMV-080', 'MMV-081', 'MMV-020']]);
+  assert.deepEqual([joined.brands.length, joined.menuPrices.length, joined.consumables.length, Object.keys(joined.systemSupplies)], [34, 66, 3, ['MMV-026', 'MMV-078', 'MMV-079', 'MMV-080', 'MMV-081', 'MMV-020']]);
   assert.equal(joined.brands.some(b => /Mixi|Skinbetter/.test(b.name)), false, 'a draft brand is not shown');
   assert.equal(joined.brands.flatMap(b => b.offers).some(o => /MAX|ORMEDIC|VITAL C|I MASK|Souffle|Student/.test(o.name)), false, 'a product whose page we could not read is held back');
   ['price:castle', 'price:medbeauty-acne', 'price:allura-hydro', 'price:sway-winter-hydrating', 'price:lets-face-it-neck'].forEach(id => assert.equal(joined.menuPrices.some(e => e.id === id), false, id + ' is held back'));
   assert.equal(JSON.stringify(joined).includes('538'), false, 'a figure that was not on the page is nowhere in what customers get');
   ['brands', 'menuPrices', 'consumables', 'systemSupplies', 'art', 'images'].forEach(part => assert.deepEqual(K[part], joined[part], part + ' in the compiled knowledge is exactly the join'));
   assert.equal(K.libraryId, LIBRARY.id);
-  assert.deepEqual(Object.keys(K.images).sort(), K.services.map(s=>s.id).sort(), 'only the six original service scenes are published');
+  assert.deepEqual(Object.keys(K.images).sort(), [...K.services, ...K.treatments].map(s=>s.id).sort(), 'each service and treatment has a reviewed scene');
   assert.equal(G.validateKnowledge(K).valid, true);
 });
 

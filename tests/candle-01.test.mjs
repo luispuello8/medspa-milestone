@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { cleanSnapshot } from '../server/plan-worker.mjs';
 import { fixtures } from '../scripts/build-candle-01-fixtures.mjs';
+import { beforeResearch } from './fixtures/knowledge-before-research.mjs';
 
 const require = createRequire(import.meta.url);
 const G = require('../public/launch-guide.js');
@@ -12,7 +13,9 @@ const C = require('../public/companion-logic.js');
 const TODAY = '2026-12-01';
 const answers = (services = ['skin', 'micro'], more = {}) => ({ blocker: 'digital', stage: 'planning', services, region: 'Massachusetts', role: 'np', foundation: 'started', location: 'searching', owned: [], suppliers: 'new', digital: [], ...more });
 const start = () => G.begin({ openingDate: G.addDays(TODAY, 98) }, TODAY);
-const build = (p, a) => G.build({ answers: a || answers(), progress: p, knowledge: K, asOf: TODAY });
+const build = (p, a, k) => G.build({ answers: a || answers(), progress: p, knowledge: k || K, asOf: TODAY });
+/* The knowledge as it was before every service had purchasing research (library 9), for the tests of what happens to one that has none. */
+const KU = beforeResearch(K);
 const svc = (g, id) => g.vision.services.find(s => s.id === id);
 const need = (g, id) => g.shop.needs.find(n => n.id === id);
 
@@ -77,11 +80,11 @@ test('she can add a service the assessment did not have, and drop one it did, wi
 });
 
 test('a service we have not researched is saved in her vision and produces nothing invented', () => {
-  let p = G.setIntent(start(), K, 'skin', 'open', TODAY);
-  const plain = build(p, answers(['skin']));
-  p = G.setIntent(p, K, 'inject', 'open', TODAY);
-  p = G.setIntent(p, K, 'peels', 'considering', TODAY);
-  const g = build(p, answers(['skin']));
+  let p = G.setIntent(start(), KU, 'skin', 'open', TODAY);
+  const plain = build(p, answers(['skin']), KU);
+  p = G.setIntent(p, KU, 'inject', 'open', TODAY);
+  p = G.setIntent(p, KU, 'peels', 'considering', TODAY);
+  const g = build(p, answers(['skin']), KU);
   assert.deepEqual(g.vision.implications.unresearched, ['Chemical peels', 'Injectables']);
   assert.deepEqual([svc(g, 'inject').confirmation, svc(g, 'inject').researched], ['unresearched', false]);
   assert.deepEqual(g.shop.needs.map(n => n.id), plain.shop.needs.map(n => n.id), 'no equipment appears for it');
@@ -145,7 +148,7 @@ test('an inspiration kit is an editable preset that never removes what she has',
   p = G.setTreatmentIntent(p, K, 'trt:acne', 'later', TODAY);
   assert.equal(svc(build(p, answers(['micro'])), 'skin').intent, 'later', 'everything a kit sets can be changed');
   g = build(G.applyKit(start(), K, 'kit:medical', TODAY), answers([]));
-  assert.deepEqual(g.vision.kits.find(k => k.id === 'kit:medical').unresearched, ['Injectables']);
+  assert.deepEqual(g.vision.kits.find(k => k.id === 'kit:medical').unresearched, [], 'since library 10 every service in a kit has purchasing research');
   assert.deepEqual(svc(g, 'inject').treatments.map(t => [t.name, t.intent]), [['Neurotoxin services', 'considering'], ['Dermal filler services', 'considering']]);
   assert.deepEqual(g.vision.implications.equipment, [], 'a kit of services she is considering buys nothing');
   assert.equal(g.vision.kits.length, 4);
@@ -204,6 +207,6 @@ test('the fixtures in the contract are exactly what the engine produces today', 
   const by = id => onDisk.fixtures.find(f => f.id === id).expect;
   assert.deepEqual([by('undecided').canSave, by('undecided').inVision.length], [false, 0]);
   assert.deepEqual([by('from-assessment').saved, by('from-assessment').inVision[0].chosen, by('from-assessment').implications.alreadyHave], [false, false, ['Treatment bed']]);
-  assert.deepEqual(by('unresearched').implications.unresearched, ['Chemical peels', 'Injectables']);
+  assert.deepEqual(by('unresearched').implications.unresearched, [], 'since library 10 both have purchasing research; the fixture keeps its id');
   assert.deepEqual([by('revising').implications.broughtForward, by('revising').implications.money.counted], [['Hydro facial system'], 3200]);
 });

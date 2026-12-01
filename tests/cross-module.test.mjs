@@ -7,10 +7,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { cleanSnapshot } from '../server/plan-worker.mjs';
+import { beforeResearch } from './fixtures/knowledge-before-research.mjs';
 
 const require = createRequire(import.meta.url);
 const G = require('../public/launch-guide.js');
-const K = require('../public/launch-guide-knowledge.js');
+const K = require('../public/launch-guide-knowledge.js'), KR = K;
 const R = require('../public/launch-guide-report.js');
 const OLD = JSON.parse(readFileSync(new URL('./fixtures/saved-plan-published-app-2026-11-30.json', import.meta.url), 'utf8'));
 const TODAY = '2026-12-01';
@@ -332,7 +333,10 @@ test('a price read more than a month ago is still shown, with its date, and mark
 
 const EXPLORE = ['trt:microdermabrasion', 'trt:ipl', 'trt:laser-hair-removal', 'trt:laser-resurfacing', 'trt:muscle-stimulation'];
 
-test('a treatment we list only to explore asks her to buy nothing and suggests no price', () => {
+test('a treatment we list only to explore asks her to buy nothing and suggests no price (the knowledge before library 10)', () => {
+  const K = beforeResearch(KR);
+  const start = () => { let p = G.begin({ openingDate: G.addDays(TODAY, 98) }, TODAY); for (const s of ['skin', 'micro']) p = G.setIntent(p, K, s, 'open', TODAY); return p; };
+  const build = (p, o = {}) => G.build({ answers: o.a || answers(), progress: p, knowledge: K, asOf: o.on || TODAY });
   EXPLORE.forEach(id => { const t = K.treatments.find(x => x.id === id); assert.ok(t, id); assert.equal(t.need, undefined, id + ' brings no purchase'); assert.match(t.note, /Confirm license scope/); });
   const shape = g => [g.shop.needs.map(n => [n.id, n.state, n.tier, n.promoted].join(':')), g.money.planned, g.money.quoted, g.money.spent, g.money.monthlyPlan, g.money.unchosen.map(n => n.id), g.money.unpriced.map(n => n.id), g.comply.map(c => c.id)];
   const before = build(start());
@@ -344,6 +348,26 @@ test('a treatment we list only to explore asks her to buy nothing and suggests n
   const cards = after.vision.services.flatMap(s => s.treatments).filter(t => EXPLORE.includes(t.id));
   assert.deepEqual(cards.map(t => [t.bringsNeed, t.examples.some(e => e.suggested !== null || e.low !== null), t.price]), EXPLORE.map(() => ['', false, null]), 'no machine, no range, no price written for her');
   assert.ok(cards.every(t => t.examples.length > 0 && t.examples.every(e => e.items.every(i => /^https:\/\//.test(i.source) && i.checkedOn === '2026-11-30'))), 'each shows what practices publish, with its page and the day it was read');
+});
+
+test('since library 10 each of those treatments brings its own researched purchase, and nothing is counted until she chooses', () => {
+  const NEEDS = { 'trt:microdermabrasion': 'microderm-device', 'trt:ipl': 'ipl-device', 'trt:laser-hair-removal': 'laser-hair', 'trt:laser-resurfacing': 'resurfacing-laser', 'trt:muscle-stimulation': 'muscle-device' };
+  assert.deepEqual(EXPLORE.map(id => K.treatments.find(t => t.id === id).need), EXPLORE.map(id => NEEDS[id]));
+  const before = build(start());
+  let p = start(); EXPLORE.forEach(id => { p = G.setTreatmentIntent(p, K, id, 'open', TODAY); });
+  const after = build(p);
+  assert.deepEqual(Object.values(NEEDS).map(id => { const n = after.shop.needs.find(x => x.id === id); return [id, n.tier, n.promoted, n.state]; }), Object.values(NEEDS).map(id => [id, 'essential', true, 'open']), 'each machine comes forward, to be chosen');
+  assert.deepEqual([after.money.planned, after.money.quoted, after.money.spent], [before.money.planned, before.money.quoted, before.money.spent], 'and costs nothing until she chooses one');
+  // No machine is offered for a treatment it does not do.
+  const offered = id => after.shop.needs.find(x => x.id === id).products.map(x => x.id);
+  assert.ok(!offered('ipl-device').some(id => ['MMV-084', 'MMV-085', 'MMV-086'].includes(id)), 'a hair removal laser is not offered as an IPL');
+  assert.ok(!offered('laser-hair').includes('MMV-023'), 'an IPL is not offered as a hair removal laser');
+  assert.deepEqual(offered('resurfacing-laser'), ['MMV-025']);
+  // One platform that does two: choosing it for one covers the other, by name, for her to confirm.
+  const duo = build(G.setBuy(p, K, 'laser-hair', { product: 'MMV-024' }, TODAY)), ipl = duo.shop.needs.find(x => x.id === 'ipl-device');
+  assert.equal(ipl.coveredBy, 'Zemits DuoCratus Pro diode laser + IPL');
+  assert.ok(!duo.money.unchosen.some(n => n.id === 'ipl-device') && !duo.money.unchecked.some(n => n.id === 'ipl-device'), 'and it is not asked for again in her money');
+  assert.equal(duo.money.planned - after.money.planned, 29900, 'the platform is counted once');
 });
 
 test('a price she set for a whole service stands when we later list treatments under it', () => {

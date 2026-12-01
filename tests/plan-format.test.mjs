@@ -3,6 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { beforeResearch } from './fixtures/knowledge-before-research.mjs';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
@@ -22,9 +23,10 @@ test('a plan carries the lowest level that can read all of it', () => {
   const withEstimate = G.setBuy(p, K, one.need, { estimate: 900 }, TODAY);
   assert.equal(withEstimate.v, 2, 'her own estimate needs level 2');
   assert.equal(G.setBuy(withEstimate, K, one.need, { estimate: null }, TODAY).v, 1, 'and without it the plan is level 1 again');
-  const body = G.setIntent(p, K, 'body', 'open', TODAY), line = build(body).shop.planning[0];
+  // A planning line exists only for a service with no purchasing research; since library 10 there is none, so the knowledge before it stands in.
+  const KU = beforeResearch(K), body = G.setIntent(p, KU, 'body', 'open', TODAY), line = build(body, KU).shop.planning[0];
   assert.ok(line, 'an unresearched service has a planning line');
-  assert.equal(G.setBuy(body, K, line.id, { product: 'other', name: 'My own device' }, TODAY).v, 2, 'an entry on a planning line needs level 2');
+  assert.equal(G.setBuy(body, KU, line.id, { product: 'other', name: 'My own device' }, TODAY).v, 2, 'an entry on a planning line needs level 2');
   assert.equal(G.normalize(JSON.parse(JSON.stringify(withEstimate))).v, 2, 'saving and reopening keeps the level');
 });
 

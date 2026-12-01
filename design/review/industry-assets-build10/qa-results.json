@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-01",
+  "scope": "Standalone local Chromium review gallery using embedded copies of the exact WebP files, not an integrated application browser test",
+  "results": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "images": 31,
+      "loaded": 31,
+      "alt": 31,
+      "allSquare": true,
+      "contain": true,
+      "horizontalOverflow": false,
+      "oversizedImages": 0,
+      "subjects": 31,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "images": 31,
+      "loaded": 31,
+      "alt": 31,
+      "allSquare": true,
+      "contain": true,
+      "horizontalOverflow": false,
+      "oversizedImages": 0,
+      "subjects": 31,
+      "pageErrors": []
+    }
+  ],
+  "repoVerification": {
+    "newFiles": 31,
+    "exactGitBlobMatches": 31,
+    "existingLocalPaths": 12,
+    "totalNewBytes": 358964,
+    "dimensions": "309–310px square; intended for small cards, not full-screen detail"
+  },
+  "screenshots": [
+    "gallery-390.jpg",
+    "gallery-1280.jpg"
+  ],
+  "limitations": [
+    "Local file navigation was blocked; gallery set_content used embedded original WebP bytes instead.",
+    "Full app checkout/live browser not available in this session; no actual app coverage measurement, full npm suite, or screen-reader audit run.",
+    "Screenshots show a standalone review gallery, not a changed product design."
+  ]
+}
