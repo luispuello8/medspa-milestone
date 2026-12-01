@@ -591,6 +591,186 @@
       "rights": "reference",
       "status": "held",
       "localPath": null
+    },
+    {
+      "subject": "MMV-012",
+      "sourcePage": "https://www.spaandequipment.com/products/aquasure-h2-hydro-dermabrasion-and-water-galvanic-facial-machine",
+      "referenceUrl": "https://www.spaandequipment.com/cdn/shop/files/aquasure-1.jpg?v=1792019295&width=1600",
+      "alt": "Aquasure H2 tabletop unit, SKU 25937",
+      "quality": "card_candidate",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "MMV-074",
+      "sourcePage": "https://skinact.com/products/pro-double-drawer-cart",
+      "referenceUrl": "https://skinact.com/cdn/shop/files/Pro_Double_Drawer_Cart_SKU18395_3.jpg?v=1792785786&width=2400",
+      "alt": "Pro Double Drawer Cart, SKU 18395",
+      "quality": "card_candidate",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "MMV-073",
+      "sourcePage": "https://skinact.com/products/pro-single-drawer-cart",
+      "referenceUrl": "https://skinact.com/cdn/shop/files/ProSingleDrawerCart_SKU18394_2.jpg?v=1792786971&width=2400",
+      "alt": "Pro Single Drawer Cart, SKU 18394",
+      "quality": "card_candidate",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "MMV-068",
+      "sourcePage": "https://skinact.com/products/lago-pro-stool",
+      "referenceUrl": "https://skinact.com/cdn/shop/files/260211_Lago_BLACK_SKU184189.jpg?v=1770841819&width=2400",
+      "alt": "Lago Pro Stool, black",
+      "quality": "card_candidate",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "MMV-069",
+      "sourcePage": "https://skinact.com/products/esthetician-saddle-stool",
+      "referenceUrl": "https://skinact.com/cdn/shop/files/esthi-saddle-stool_white_8.jpg?v=1793056163&width=2400",
+      "alt": "Esthetician Saddle Stool, white",
+      "quality": "card_candidate",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "MMV-064",
+      "sourcePage": "https://skinact.com/products/round-5x-diopter-magnifying-lamp",
+      "referenceUrl": "https://skinact.com/cdn/shop/files/round-5x-diopter-magnifying-lamp7.jpg?v=1730483497&width=2000",
+      "alt": "Round 5x magnifying floor lamp, SKU 16173",
+      "quality": "card_candidate",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "prod:rejuvapen-nxt",
+      "sourcePage": "https://refineusa.com/",
+      "referenceUrl": "https://refineusa.com/wp-content/uploads/2024/01/Home-RPs.jpg",
+      "alt": "Two blue Rejuvapen NXT pens with different tip configurations; confirm specific supplied device/kit",
+      "quality": "configuration_check",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "MMV-066",
+      "sourcePage": "https://skinact.com/products/sage-5x-diopter-led-magnifying-lamp",
+      "referenceUrl": "https://skinact.com/cdn/shop/files/skinact-sage-5x-diopter-led-magnifying-lamp-main.jpg?v=1728926389&width=2000",
+      "alt": "Sage 5x magnifying lamp, wheeled floor stand",
+      "quality": "card_candidate",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "MMV-071",
+      "sourcePage": "https://skinact.com/products/stainless-steel-salon-tray-on-wheels",
+      "referenceUrl": "https://skinact.com/cdn/shop/files/salon-tray-cart-trolley-silver.webp?v=1763758791&width=2000",
+      "alt": "Stainless-steel single tray on wheeled base; page title overlaps legacy MMV-070; verify SKU before using for both",
+      "quality": "variant_check",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "MMV-072",
+      "sourcePage": "https://skinact.com/products/moda-wooden-spa-trolley-cart-additional-colors-available",
+      "referenceUrl": "https://skinact.com/cdn/shop/files/Moda_Trolley_Cart_BROWN_SKU17724_2.jpg?v=1793740601&width=2400",
+      "alt": "Moda brown wooden trolley, SKU 17724",
+      "quality": "card_candidate",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "MMV-076",
+      "sourcePage": "https://skinact.com/products/skinact-portable-massage-bed-cover-3-sets",
+      "referenceUrl": "https://skinact.com/cdn/shop/files/3-piece-face-cover.png?v=1719359271&width=1000",
+      "alt": "Three-set bed cover pack, SKU 16553",
+      "quality": "card_candidate",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "MMV-029",
+      "sourcePage": "https://skinact.com/products/cosmo-fully-electric-treatment-table-facial-bed-massage-table",
+      "referenceUrl": "https://skinact.com/cdn/shop/files/skinact-cosmo-treatment-table-medical-7.jpg?v=1727994008&width=2000",
+      "alt": "Cosmo fully electric treatment bed, SKU 16284",
+      "quality": "card_candidate",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "MMV-063",
+      "sourcePage": "https://skinact.com/products/skinact-microdermabrasion-crystal",
+      "referenceUrl": "https://skinact.com/cdn/shop/files/Screenshot2025-02-05at3.23.35PM.png?v=1738797845&width=1992",
+      "alt": "SkinAct Microdermabrasion Crystal bottle, SKU 16283; not for generic diamond-tip devices",
+      "quality": "card_candidate",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "MMV-019",
+      "sourcePage": "https://skinact.com/products/oxyfusion-microdermabrasion-plus-oxygen",
+      "referenceUrl": "https://skinact.com/cdn/shop/files/OxyFusion-_1.jpg?v=1770925196&width=1920",
+      "alt": "OxyFusion tabletop console and accessories, SKU 25681",
+      "quality": "card_candidate",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "MMV-021",
+      "sourcePage": "https://lightstim.com/products/elipsa",
+      "referenceUrl": "https://lightstim.com/cdn/shop/files/PDP_elipsa_carousel_4_e2e17622-6200-40a1-9c05-94fe6b44dc7f.jpg?v=1785964136&width=2000",
+      "alt": "LightStim Elipsa standard device; product-only photograph",
+      "quality": "card_candidate",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
     }
   ],
   "findings": [
@@ -617,6 +797,14 @@
     {
       "subject": "MMV-029/MMV-064/MMV-066/MMV-068/MMV-069/MMV-070/MMV-071/MMV-072/MMV-073/MMV-074/MMV-076",
       "note": "Several current furniture product routes could not be opened in this session; keep missing until a new exact image can be retrieved."
+    },
+    {
+      "subject": "MMV-070/MMV-071",
+      "note": "Current SkinAct stainless-steel tray URL uses a title overlapping the legacy removable steel tray. The earlier separate route failed; do not map the same photograph to both until SKU identity is resolved."
+    },
+    {
+      "subject": "MMV-032/MMV-033",
+      "note": "Earthlite exact Ellora and Everest Spa product pages reached, but gallery bytes not exposed by this retrieval; keep missing as no photo independently opened."
     }
   ]
 }
