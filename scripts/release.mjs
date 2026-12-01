@@ -129,6 +129,8 @@ export function emailFor(info, zone) {
 
 const sh = (cmd, opts = {}) => execSync(cmd, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], ...opts }).trim();
 const quiet = cmd => { try { return sh(cmd); } catch { return null; } };
+/* The commit a tag, branch or id names, or null. No ^{commit}: the Windows shell swallows the ^ and the answer is silently wrong. */
+const commitOf = ref => /^[\w./-]+$/.test(String(ref)) ? (quiet('git rev-list -n 1 ' + ref) || null) : null;
 const say = line => console.log(line);
 const stop = lines => { [].concat(lines).forEach(l => console.error('STOPPED: ' + l)); process.exit(1); };
 
@@ -163,10 +165,10 @@ async function deploy(environment, flags) {
   quiet('git fetch --quiet --tags origin ' + manifest.integrationBranch);
   const atRemoteTip = quiet('git rev-parse origin/' + manifest.integrationBranch) === head;
   const live = await liveBuild(env.url);
-  const liveIsAncestor = !!(live && live.commit && quiet('git cat-file -e ' + live.commit + '^{commit}') !== null && quiet('git merge-base --is-ancestor ' + live.commit + ' ' + head) !== null);
+  const liveIsAncestor = !!(live && live.commit && commitOf(live.commit) === live.commit && quiet('git merge-base --is-ancestor ' + live.commit + ' ' + head) !== null);
   const onlyNotes = liveIsAncestor && live.commit !== head && sh('git diff --name-only ' + live.commit + ' ' + head + ' -- ' + DEPLOYED.join(' ')) === '';
   const build = flags.build ? Number(flags.build) : undefined;
-  const tagCommit = Number.isInteger(build) ? quiet('git rev-parse test-build-' + build + '^{commit}') : null;
+  const tagCommit = Number.isInteger(build) ? commitOf('test-build-' + build) : null;
   const verdict = mayDeploy({ environment, manifest, branch, clean, atRemoteTip, live, liveIsAncestor, onlyNotes, head, build, accepted: !!flags.accepted, tagCommit });
   say(env.label + ' now: ' + (live ? 'build ' + live.build + ' (' + String(live.commit).slice(0, 7) + ')' : 'no build label yet') + '. This copy: build ' + top.build + ' (' + head.slice(0, 7) + ').');
   if (!verdict.ok) stop(verdict.reasons);
@@ -204,7 +206,7 @@ async function deploy(environment, flags) {
 }
 
 function ensureTag(tag, head) {
-  const at = quiet('git rev-parse ' + tag + '^{commit}');
+  const at = commitOf(tag);
   if (at === head) return;
   if (at) stop('The tag ' + tag + ' already points at another commit.');
   sh('git tag ' + tag + ' ' + head);
