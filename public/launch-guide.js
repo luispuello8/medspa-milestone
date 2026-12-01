@@ -748,14 +748,9 @@
     return out;
   }
 
-  function build(input) {
-    input = input || {};
-    var k = input.knowledge, asOf = input.asOf;
-    if (!isDate(asOf)) throw new Error('A valid asOf date is required');
-    if (!k || !Array.isArray(k.areas)) throw new Error('Guide knowledge is required');
-    var progress = clean(input.progress), answers = obj(input.answers);
-    var facts = { answers: Object.assign({}, answers, progress.blanks) };
-
+  /* Her launch menu: the services she is considering, where each stands, and what her list follows. A part of build (register E-23). */
+  function menuPart(c) {
+    var k = c.k, answers = c.answers, progress = c.progress, facts = c.facts;
     /* Her launch menu. Each service she is considering gets three quick checks and a place:
        open with it, or add it later. Everything after this follows the services she opens with. */
     var serviceIndex = Object.create(null); arr(k.services).forEach(function (s) { serviceIndex[s.id] = s; });
@@ -794,7 +789,11 @@
        there is any menu, the questionnaire stands. Payments, orders and quotes keep their needs anyway. */
     var listed = { now: menuItems.length ? menu.now.map(function (m) { return m.id; }) : menu.cleared ? [] : arr(answers.services).slice(), later: menuItems.length ? menu.later.map(function (m) { return m.id; }) : [] };
     var menuFirst = menuItems.length > 0 && !menu.done;
-
+    return { serviceIndex: serviceIndex, fromAssessment: fromAssessment, treatmentIndex: treatmentIndex, menuItems: menuItems, menu: menu, listed: listed, menuFirst: menuFirst };
+  }
+  /* Her journey: every candle with its decisions, steps and dates, the next thing to do, and what to ask her. A part of build (register E-23). */
+  function journeyPart(c) {
+    var k = c.k, asOf = c.asOf, progress = c.progress, answers = c.answers, facts = c.facts, menu = c.menu, listed = c.listed, menuFirst = c.menuFirst;
     /* From the source: her state's own pages where we have checked them, else a national directory. */
     var stateInfo = obj(k.states)[answers.region] || null;
     function stateLink(kind) { return stateInfo ? arr(stateInfo.links).find(function (l) { return l.kind === kind; }) || null : null; }
@@ -922,7 +921,11 @@
 
     // Home asks only for what the current area needs, plus her opening date.
     var homeBlanks = blanks.filter(function (b) { return b.id === 'opening_date' || (!menuFirst && nextArea && nextArea.decisions.some(function (x) { return x.status === 'open' && x.blanks.indexOf(b.id) >= 0; })); });
-
+    return { stateInfo: stateInfo, stateLink: stateLink, catIndex: catIndex, needIndex: needIndex, start: start, opening: opening, assumed: assumed, areas: areas, nextArea: nextArea, next: next, blanks: blanks, homeBlanks: homeBlanks };
+  }
+  /* What applies to her license and services: the board, official pages, requirements and insurers. A part of build (register E-23). */
+  function requirementsPart(c) {
+    var k = c.k, asOf = c.asOf, progress = c.progress, answers = c.answers, facts = c.facts, stateInfo = c.stateInfo, stateLink = c.stateLink;
     var role = answers.role, boards = obj(k.boards);
     var ownBoard = stateLink(BOARD_KIND[role]) || stateLink('licensing');
     var board = ownBoard ? { label: ownBoard.label, url: ownBoard.url } : boards[role] || boards.default || null;
@@ -937,7 +940,11 @@
     var insurers = arr(k.insurers).filter(function (i) { return i.covers.indexOf(role) >= 0 || i.covers.indexOf('medspa_business') >= 0; }).map(function (i) { return { id: i.id, name: i.name, statement: i.statement, url: i.url, checkedOn: i.sources[0].retrievedAt }; });
     var counted = comply.filter(function (c) { return c.status !== 'na'; });
     var complySummary = { total: counted.length, onFile: counted.filter(function (c) { return c.status === 'onfile' && !c.expired; }).length, scopeOpen: comply.filter(function (c) { return c.scope && c.status === 'todo'; }).length, attention: comply.filter(function (c) { return c.expired || c.dueSoon; }).length };
-
+    return { board: board, official: official, comply: comply, insurers: insurers, complySummary: complySummary };
+  }
+  /* Her dates: the events on her calendar, whether her opening date looks reachable, and her week. A part of build (register E-23). */
+  function calendarPart(c) {
+    var asOf = c.asOf, areas = c.areas, nextArea = c.nextArea, comply = c.comply, opening = c.opening, menuFirst = c.menuFirst;
     var events = [];
     areas.forEach(function (a) {
       if (a.done || a.locked) return;
@@ -962,7 +969,11 @@
     var weekEnd = addDays(asOf, 7);
     // Until her menu is set, nothing else competes with it on Today.
     var thisWeek = menuFirst ? [] : events.filter(function (e) { return e.kind === 'step' && e.date <= weekEnd; }).slice(0, 5);
-
+    return { events: events, timing: timing, readiness: readiness, thisWeek: thisWeek };
+  }
+  /* Her opening list and her money. A part of build (register E-23). */
+  function purchasesPart(c) {
+    var k = c.k, asOf = c.asOf, progress = c.progress, answers = c.answers, areas = c.areas, menuItems = c.menuItems, treatmentIndex = c.treatmentIndex, menu = c.menu, listed = c.listed;
     var choiceLabels = Object.create(null);
     areas.forEach(function (a) { a.decisions.forEach(function (x) { if (x.chosen) choiceLabels[x.id] = x.chosen.label; }); });
     var promote = Object.create(null);
@@ -980,6 +991,11 @@
        With no service on her menu there is nothing yet to call complete. */
     money.notResearched = menu.now.filter(function (m) { return !m.researched; }).map(function (m) { return m.name; });
     if (money.notResearched.length || !shop.needs.length || menu.needsServices) money.complete = false;
+    return { shop: shop, money: money };
+  }
+  /* Her vision: what she is drawn to, what she plans to charge, and what follows from it. A part of build (register E-23). */
+  function visionPart(c) {
+    var k = c.k, asOf = c.asOf, progress = c.progress, menuItems = c.menuItems, menu = c.menu, serviceIndex = c.serviceIndex, fromAssessment = c.fromAssessment, treatmentIndex = c.treatmentIndex, catIndex = c.catIndex, needIndex = c.needIndex, shop = c.shop, money = c.money, complySummary = c.complySummary;
     var itemById = Object.create(null); menuItems.forEach(function (m) { itemById[m.id] = m; });
     var titles = function (list) { return list.map(function (n) { return n.title; }); };
     var counts = function (n) { return n.state !== 'waits' && n.state !== 'dropped' && n.state !== 'deferred' && n.tier !== 'later'; };
@@ -1152,7 +1168,7 @@
         waiting: titles(shop.needs.filter(function (n) { return n.state === 'waits' && n.tier !== 'later'; })),
         broughtForward: titles(shop.needs.filter(function (n) { return n.promoted; })),
         space: arr(k.spaceChecks).map(function (c) { return c[1]; }),
-        requirements: 0, requirementsToConfirm: 0,
+        requirements: complySummary.total, requirementsToConfirm: complySummary.total - complySummary.onFile,
         needsConfirmation: menuItems.filter(function (m) { return m.intent !== 'later' && (m.confirmation === 'needed' || m.confirmation === 'outside'); }).map(function (m) { return m.name; }),
         unresearched: menuItems.filter(function (m) { return m.confirmation === 'unresearched'; }).map(function (m) { return m.name; }),
         exploring: preferences.filter(function (g) { return g.appliesTo.length; }).reduce(function (list, g) { return list.concat(g.chosen, g.overrides.reduce(function (l, o) { return l.concat(o.chosen); }, [])); }, []).concat(menuItems.map(function (m) { return prefNeedOf(serviceIndex[m.id]) ? '' : slotOf(m.id).other; })).filter(function (n, i, all) { return n && all.indexOf(n) === i; }),
@@ -1161,15 +1177,42 @@
         money: { counted: money.known, monthly: money.monthlyPlan, notYetPriced: money.unpriced.length + money.unchosen.length + money.unchecked.length, complete: money.complete }
       }
     };
+    return { vision: vision };
+  }
+  /* The spaces she is comparing. A part of build (register E-23). */
+  function spacesPart(c) {
+    var k = c.k, progress = c.progress;
     var checks = arr(k.spaceChecks).map(function (c) { return { id: c[0], label: c[1] }; });
     var spaces = { checks: checks, items: progress.spaces.map(function (sp) { return { id: sp.id, name: sp.name || '', note: sp.note || '', rent: own(sp, 'rent') ? sp.rent : null, use: sp.use || '', has: Object.assign({}, sp.has), met: checks.filter(function (c) { return sp.has[c.id]; }).length, picked: !!sp.picked }; }) };
+    return { spaces: spaces };
+  }
+  function build(input) {
+    input = input || {};
+    var k = input.knowledge, asOf = input.asOf;
+    if (!isDate(asOf)) throw new Error('A valid asOf date is required');
+    if (!k || !Array.isArray(k.areas)) throw new Error('Guide knowledge is required');
+    var progress = clean(input.progress), answers = obj(input.answers);
+    var facts = { answers: Object.assign({}, answers, progress.blanks) };
+
+    /* Each part reads what came before it from `c` and adds what it gives. */
+    var c = { input: input, k: k, asOf: asOf, progress: progress, answers: answers, facts: facts };
+    Object.assign(c, menuPart(c));
+    Object.assign(c, journeyPart(c));
+    Object.assign(c, requirementsPart(c));
+    Object.assign(c, calendarPart(c));
+    Object.assign(c, purchasesPart(c));
+    Object.assign(c, visionPart(c));
+    Object.assign(c, spacesPart(c));
+    var shop = c.shop, money = c.money, spaces = c.spaces, vision = c.vision, menu = c.menu, timing = c.timing, readiness = c.readiness, start = c.start, opening = c.opening, assumed = c.assumed,
+      areas = c.areas, nextArea = c.nextArea, next = c.next, blanks = c.blanks, homeBlanks = c.homeBlanks, thisWeek = c.thisWeek, events = c.events,
+      comply = c.comply, complySummary = c.complySummary, board = c.board, official = c.official, insurers = c.insurers;
     return {
       shop: shop, money: money, conflicts: shop.conflicts.slice(), spaces: spaces, stack: buildStack(shop, answers), vision: vision, log: progress.log.slice(), roleWord: ROLE_WORDS[answers.role] || '',
       version: VERSION, format: FORMAT, newerPlan: newer(input.progress), knowledgeId: k.id, asOf: asOf, menu: menu, timing: timing, readiness: readiness, startedOn: start, openingDate: opening, openingAssumed: assumed,
       weeksToOpening: opening ? Math.max(0, Math.ceil(daysBetween(asOf, opening) / 7)) : null,
       areas: areas, litCount: areas.filter(function (a) { return a.done; }).length,
       nextAreaId: nextArea ? nextArea.id : '', next: next, blanks: blanks, homeBlanks: homeBlanks, thisWeek: thisWeek, events: events,
-      comply: (vision.implications.requirements = complySummary.total, vision.implications.requirementsToConfirm = complySummary.total - complySummary.onFile, comply), complySummary: complySummary, board: board, official: official, insurers: insurers, practiceName: progress.blanks.practice_name || ''
+      comply: comply, complySummary: complySummary, board: board, official: official, insurers: insurers, practiceName: progress.blanks.practice_name || ''
     };
   }
 
