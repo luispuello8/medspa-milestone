@@ -22,3 +22,5 @@ Who is working on what, right now. Edit your own rows at the start and at the en
 | Both | Monthly price check and publication (E-11). Every listed price turns stale on January 1 | not started | `.github/workflows/knowledge-audit.yml`, `knowledge/research/` | **The founder's go-ahead to switch the schedule on.** The repository is public, so its report would be downloadable | Blocked |
 | Both | Budget-aware help when she is over (E-16) | not started | engine and screens | The founder's decision on what should happen | Blocked |
 | Founder | Four pipeline secrets in GitHub; the bot check's hostname for the test address; his word on whether build 3's Today screen is the one he approved | | | | Open |
+
+December 1 session in progress: ChatGPT holds companion.js and companion.html for Candle 01, Money and Ember on chatgpt/candle-01-founder-experience from test 416824b. Research stays in design/research. Claude retains engine, publication and audit-runner ownership.

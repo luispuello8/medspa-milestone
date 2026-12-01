@@ -290,3 +290,5 @@ Newest entry first. Each session ends with one entry: branch, commit, what chang
 - **Changed:** `design/approved/companion-v2-swipe.html`, `design/approved/candle-01.md`.
 - **Tested:** files retrieved and committed. No runtime tests.
 - **Open:** production UI for Candle 01, after the contract.
+
+December 1: ChatGPT taking the two shared companion shell files on chatgpt/candle-01-founder-experience. Baseline test 416824b, build 8. No production or marketing release.
