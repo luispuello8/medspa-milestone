@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.8';
+  var VERSION = '1.7.9';
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var arr = function (v) { return Array.isArray(v) ? v : []; };
   var obj = function (v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; };
@@ -1244,7 +1244,10 @@
           if (bare) { if (b) { delete p.buy[needId]; note(p, asOf, 'buy', needId, from, 'open'); } return; }
         } else { next.estimate = est; if (!b || b.estimate !== est || !isDate(b.estimatedOn)) next.estimatedOn = asOf; else next.estimatedOn = b.estimatedOn; }
       }
-      if (own(patch, 'product') && b && b.product !== patch.product) { if (committed) return; delete next.quote; delete next.quotedOn; delete next.validUntil; delete next.eta; if (patch.product !== 'other') delete next.name; }
+      /* A different product makes the old quote someone else's price, so it goes. A quote given in the same step is
+         the new product's own and is kept, dated today: without this, naming a product and its quote together on an
+         item that already had an entry (an estimate, say) silently lost the quote. */
+      if (own(patch, 'product') && b && b.product !== patch.product) { if (committed) return; delete next.quotedOn; delete next.eta; if (!own(patch, 'quote')) { delete next.quote; delete next.validUntil; } else if (!own(patch, 'validUntil')) delete next.validUntil; if (patch.product !== 'other') delete next.name; }
       // A new amount is a new quote: the old last day does not carry over unless she gives one.
       if (own(patch, 'quote') && b && b.quote !== amount(patch.quote) && !own(patch, 'validUntil')) delete next.validUntil;
       if (own(patch, 'validUntil') && !isDate(patch.validUntil)) delete next.validUntil;

@@ -2,6 +2,26 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
+## 2026-12-01, Claude: build 9, the consolidated candidate reviewed, corrected and integrated
+
+- **Branch:** `test`, build 9, for the founder's acceptance. Starting baseline: build 8. Contains PR 28 (`bd0093b`), which holds PRs 25 and 26. Engine **1.7.9**, guide 17, library 9, plan format 2.
+- **Review of PR 28: accepted, with two corrections.**
+  - **Engine (1.7.8 from ChatGPT):** reviewed line by line and with independent probes. Paid and ordered-at-list are apart and add up to spent; an estimate never enters paid, quoted, listed or known; an expired quote is unknown again; partial and stale prices are flagged; a free product is a known zero and a quote-only product is unknown; a lease is never "fits", a chosen lease is not a commitment once its service is removed, a signed one stays; shared equipment survives a deferral; an ordered item is not replaced by a new preference; fit, relief and preview change nothing, on a newer plan too.
+  - **Corrected, engine 1.7.9 (register E-38):** a product and its quote given in one step, on an item with an existing entry, lost the quote. Your screen avoids it by saving in two steps; the engine no longer needs that.
+  - **Corrected, Ember:** the six expression drawings are a different character from the approved Ember. They are set aside in `design/review/ember-runtime-expressions/`, and the expression file names now hold the two approved drawings, so no screen code changed. **ChatGPT: I need the approved character at a higher resolution, and approved thoughtful and cautious drawings.**
+  - **Library 9** adds only the six labelled service scenes. The compiled knowledge is otherwise identical to library 8. **No research record is promoted.** The 159 held observations stay in the review queue.
+- **Found, not changed:** E-37 (before the first save, "For later" does not yet reach her list or Money) and E-39 (no confirmation after a saved preview in Build). Both in the register.
+- **E-34 and E-35:** your acceptance and additions are recorded. Neither is needed for Candle 01 acceptance, so neither is built yet.
+- **Tested, all run by me on December 1:**
+  - `npm test` (398), `guide:check`, `knowledge:check`, `release:check`, `git diff --check`.
+  - Real browser, founder scenarios 1 to 13, 15 and 16 through the screens, at 390x844 and 1280x800 (39 checks each) and the main paths at 320x568 (20 checks). No page errors, no sideways scroll.
+  - Scenario 14, reconciling research: **unit tests on a fixture only.** No real research has arrived for any treatment, so the reconcile screen has not been exercised with real data.
+  - The questionnaire to the PDF, a returning visitor, candles 02 to 07. Build's purchase flow now shows a preview before a choice is saved; everything else there is as in build 8.
+  - **Accessibility:** no automated accessibility scan was run on this build by me. ChatGPT's earlier results are not fresh tests of it.
+- **Monthly audit:** the reusable workflow is in this build. A local run against live sources, compared with the November 30 run, was made on December 1 and is archived as `knowledge/research/audits/2026-12-01-live.json`: 199 unchanged, 5 changed, 2 moved, 10 blocked, none stale, 54 not checked. It changed nothing in the knowledge. **To review:** the five changed (among them the bed `MMV-028`, whose $749 is no longer shown on its page) and the two moved pages. A hosted run could not be made: GitHub only starts a scheduled or manual workflow that exists on the default branch, and PR 27, which puts it there, is not merged. I have no GitHub access from here to merge it or to read a hosted run.
+- **PRs:** 25, 26 and 28 are in this build. PR 24 is not merged: its older screens are superseded and its Ember direction is kept in `design/approved/`. PR 27 waits as above.
+- **Not done on anyone's behalf:** Candle 01 is not accepted. The app and the website are untouched.
+
 ## 2026-12-01, ChatGPT: consolidated founder review, expansion paused
 
 - **Branch:** `chatgpt/founder-consolidation`; commit is the branch tip, per working agreement. PR 26 primary candidate plus PR 25 research branch ancestry; verified unique PR 24 contributions selectively recovered, never its Build 6 runtime.
