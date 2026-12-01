@@ -16,6 +16,34 @@
   },
   "builds": [
     {
+      "build": 3,
+      "date": "2026-11-30",
+      "by": "Claude",
+      "title": "The questionnaire is spacious again",
+      "engine": "1.7.2",
+      "guide": "2026-11-30.guide.15",
+      "library": "2026-11-30.library.8",
+      "whatsNew": [
+        "The questionnaire is back to its roomy layout, exactly as it was before build 2. The tight phone layout from build 2 is removed.",
+        "Still here from build 2: Today and Journey show the approved cinematic road, seven candles on a staircase with your next move under it.",
+        "Still here from build 2: the build label is readable on the questionnaire."
+      ],
+      "toTest": [
+        "Open the test address on your phone. The label at the top should say Test, Build 3.",
+        "Go through the questionnaire and tell us if the spacing feels right again.",
+        "In the companion, look at Today and Journey. Tap each candle, the date, and the Build my vision button.",
+        "Tell us whether this is the Today screen you approved."
+      ],
+      "known": [
+        "On a phone, longer questionnaire screens scroll. On the background screen the state dropdown is below the seven answers.",
+        "On Today, the road fills the first phone screen. Your next move starts just below it.",
+        "A plan saved on your phone under the old test link stays under the old link.",
+        "\"Send me a link\" by email may fail at this address until its bot check is set to allow test.medspamilestone.com.",
+        "The old workspace is still linked from two places in Practice.",
+        "Lower-priced equipment alternatives and the adaptive journey are approved but not built."
+      ]
+    },
+    {
       "build": 2,
       "date": "2026-11-30",
       "by": "ChatGPT and Claude",

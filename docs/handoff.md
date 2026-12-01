@@ -10,6 +10,14 @@ Newest entry first. Each session ends with one entry: branch, commit, what chang
 - **Open:** Claude recheck VEE exact current row; apply wording through canonical owner/compiler; consolidate thin examples in shared UI; verify cinema branch before staging if included; founder decisions on staging, saved-plan additions, contextual low-cost options and neutral vendor due diligence. See [release reconciliation](../design/research/knowledge-release-reconciliation-handoff.md).
 - **Not merged/deployed.** No canonical engine or knowledge changes. Adaptive journey contract remains separate.
 
+## 2026-11-30, Claude: build 3, the questionnaire spacious again
+
+- **Branch:** `test`, build 3.
+- **The founder looked at build 2 and rejected the tightened questionnaire:** "questions have to look nice, spacious, even if they have to scroll." `launch-fit.css` and `launch-fit.js` are removed. The questionnaire is exactly as it was in build 1, which is the same eight screens as the live website. A test now guards against a compaction sheet coming back without him.
+- **Lesson for both of us:** on this product, looks win over fitting the fold. Ask or show a picture before tightening an approved screen.
+- **Kept from build 2:** ChatGPT's restored road on Today and Journey, and the readable build label.
+- **Tested:** `npm test`, `guide:check`, `release:check`. The questionnaire walked on the test address: eight screens, same sizes as before build 2.
+
 ## 2026-11-30, Claude: build 2, the restored road integrated and the questionnaire fitted to the phone
 
 - **Branch:** `test`, build 2. Contains `chatgpt/restore-approved-companion-shell` at `d8632ef`, merged unchanged.
