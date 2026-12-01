@@ -104,11 +104,23 @@ test('both application pages show the label, and the build page exists', () => {
 });
 
 test('the integrated product is whole: assessment, result, PDF, companion, candles, engine and library', () => {
-  for (const file of ['public/assessment.html', 'public/companion.html', 'public/try.html', 'public/launch-app.js', 'public/launch-pdf.js', 'public/launch-guide-report.js', 'public/launch-guide.js', 'public/launch-guide-knowledge.js', 'public/companion.js', 'public/companion-logic.js', 'public/companion/components.js', 'public/companion/candle-01.js', 'public/companion/candle-01-views.js', 'public/companion/candle-01-model.js', 'public/companion/candle-ceremony.js'])
+  for (const file of ['public/assessment.html', 'public/companion.html', 'public/try.html', 'public/launch-app.js', 'public/launch-pdf.js', 'public/launch-guide-report.js', 'public/launch-guide.js', 'public/launch-guide-knowledge.js', 'public/companion.js', 'public/companion-logic.js', 'public/companion/components.js', 'public/companion/candle-01.js', 'public/companion/candle-01-views.js', 'public/companion/candle-01-model.js', 'public/companion/candle-ceremony.js', 'public/companion/road-scene.js', 'public/launch-fit.css', 'public/launch-fit.js'])
     assert.ok(fs.existsSync(new URL('../' + file, import.meta.url)), file + ' is part of the product');
   const companion = read('public/companion.html'), assessment = read('public/assessment.html');
-  for (const script of ['launch-guide-knowledge.js', 'launch-guide.js', 'companion-logic.js', 'companion.js', 'companion/components.js', 'companion/candle-01-model.js', 'companion/candle-ceremony.js', 'companion/candle-01-views.js', 'companion/candle-01.js']) assert.ok(companion.includes('/' + script + '?v='), 'the companion loads ' + script);
+  for (const script of ['launch-guide-knowledge.js', 'launch-guide.js', 'companion-logic.js', 'companion/road-scene.js', 'companion.js', 'companion/components.js', 'companion/candle-01-model.js', 'companion/candle-ceremony.js', 'companion/candle-01-views.js', 'companion/candle-01.js']) assert.ok(companion.includes('/' + script + '?v='), 'the companion loads ' + script);
   for (const script of ['launch-app.js', 'launch-pdf.js', 'launch-guide-report.js', 'launch-guide.js', 'launch-guide-knowledge.js']) assert.ok(assessment.includes('/' + script + '?v='), 'the assessment loads ' + script);
+});
+
+test('the questionnaire keeps its phone layout, loaded last so it wins', () => {
+  const page = read('public/assessment.html'), sheets = [...page.matchAll(/rel="stylesheet" href="\/([\w-]+\.css)/g)].map(m => m[1]);
+  assert.equal(sheets[sheets.length - 1], 'launch-fit.css');
+  assert.match(page, /src="\/launch-fit\.js\?v=\d+" defer/);
+  const css = read('public/launch-fit.css');
+  assert.match(css, /@media \(max-width: 640px\)/);
+  assert.ok(!/display:\s*none[^}]*\}/.test(css.replace(/\.radio \{ display: none; \}/, '').replace(/small \{ display: none; \}/, '')), 'it hides nothing but the small circle in two columns and the progress caption on short phones');
+  assert.ok(!/content:/.test(css), 'it adds no words');
+  const js = read('public/launch-fit.js');
+  assert.ok(!/localStorage|sessionStorage|fetch\(|aria-pressed|\.click\(/.test(js), 'the scroll helper saves nothing and answers nothing');
 });
 
 test('the three environments stay apart', () => {

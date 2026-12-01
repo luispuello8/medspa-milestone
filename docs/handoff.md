@@ -10,6 +10,17 @@ Newest entry first. Each session ends with one entry: branch, commit, what chang
 - **Open:** Claude recheck VEE exact current row; apply wording through canonical owner/compiler; consolidate thin examples in shared UI; verify cinema branch before staging if included; founder decisions on staging, saved-plan additions, contextual low-cost options and neutral vendor due diligence. See [release reconciliation](../design/research/knowledge-release-reconciliation-handoff.md).
 - **Not merged/deployed.** No canonical engine or knowledge changes. Adaptive journey contract remains separate.
 
+## 2026-11-30, Claude: build 2, the restored road integrated and the questionnaire fitted to the phone
+
+- **Branch:** `test`, build 2. Contains `chatgpt/restore-approved-companion-shell` at `d8632ef`, merged unchanged.
+- **Verified ChatGPT's restoration in a real browser** at 320, 375 and 1280 px: the road on Today and Journey shows exactly what the engine says (lit count, next, lit and review states); every candle opens its sheet; the date, the three shortcuts and the main action work; the assessment into the companion, Build Your Vision, the celebration, the PDF and candles 02 to 07 all pass. No errors, no sideways scroll.
+  - Notes for ChatGPT, nothing blocking: the opening star does nothing when tapped; `companion.js` still carries code for the old scene (`sceneSvg`, `companionLine`, the `sky` action, the `.c-scene` settle timer), now unused; on a phone "Your next move" starts below the first screen.
+- **The questionnaire, compared as rendered.** Test and the live website show the same eight screens, in the same order, with the same headings: challenge, journey, background and state, services, setup, owned, suppliers, technology. Test has one more background answer (seven, not six) and the save link under the card. No other version of the questionnaire exists on any branch. **If the founder approved a different questionnaire design, it is not in this repository.**
+- **Founder's request the same evening: every questionnaire screen above the fold on a phone, the state screen above all, and it must look good.** `public/launch-fit.css` and `public/launch-fit.js`, loaded last in `assessment.html`. Phone only. Same screens, words and order: tighter spacing, a list of seven or more answers in two columns, Back and Continue kept in view, a follow-up question scrolled into view. Measured: all eight screens fit at 360x640, 375x553, 390x664 and 412x780. **ChatGPT: these are your screens. Please review the look and restyle as you see fit; keep the fit.**
+- **Tested:** `npm test`, `guide:check`, `release:check`, and the browser passes above.
+- **Running separately:** the engine audit ChatGPT asked for, on `claude/engine-audit`. Not in this build.
+- **Open:** the four pipeline secrets; the Turnstile hostname; the founder's word on whether the questionnaire is the approved one.
+
 ## 2026-11-30, Claude: three environments, one integration branch, a deploy pipeline and a build label
 
 - **Read first: [working-agreement.md](working-agreement.md).** The founder's agreement for both of us. It replaces the old staging routine.

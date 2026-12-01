@@ -13,8 +13,8 @@
     a.setAttribute('aria-label', b.label + ' environment, build ' + b.build + '. Open the build details.');
     a.textContent = wrong ? 'This build label does not match this address. Tap for details.' : b.label + ' · Build ' + b.build + ' · ' + when(b.deployedAt);
     var s = d.createElement('style');
-    s.textContent = '.mm-build{display:block;position:relative;z-index:7;padding:5px 12px;font:600 11px/1.3 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-align:center;text-decoration:none;color:#fffdf9;background:#35332e}' +
-      '.mm-build.is-app{color:#6b675f;background:#f3ecdf}.mm-build.is-wrong{background:#8a2f2f;text-transform:none;letter-spacing:0}.mm-build:focus-visible{outline:2px solid #b8975a;outline-offset:-2px}@media print{.mm-build{display:none}}' +
+    s.textContent = '.mm-build{display:block;position:relative;z-index:7;padding:5px 12px;font:600 11px/1.3 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-align:center;text-decoration:none;color:#fffdf9!important;background:#35332e}' +
+      '.mm-build.is-app{color:#6b675f!important;background:#f3ecdf}.mm-build.is-wrong{background:#8a2f2f;text-transform:none;letter-spacing:0}.mm-build:focus-visible{outline:2px solid #b8975a;outline-offset:-2px}@media print{.mm-build{display:none}}' +
       /* The companion pins its header to the top of the page. Under a label it starts below the label instead. */
       '.mm-build~.c-app{position:relative}';
     d.head.appendChild(s);

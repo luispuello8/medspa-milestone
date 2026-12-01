@@ -3,10 +3,50 @@
   "integrationBranch": "test",
   "timeZone": "America/New_York",
   "environments": {
-    "test": { "label": "Test", "url": "https://test.medspamilestone.com", "config": "wrangler.plan-staging.jsonc" },
-    "app": { "label": "App", "url": "https://app.medspamilestone.com", "config": "wrangler.app.jsonc" }
+    "test": {
+      "label": "Test",
+      "url": "https://test.medspamilestone.com",
+      "config": "wrangler.plan-staging.jsonc"
+    },
+    "app": {
+      "label": "App",
+      "url": "https://app.medspamilestone.com",
+      "config": "wrangler.app.jsonc"
+    }
   },
   "builds": [
+    {
+      "build": 2,
+      "date": "2026-11-30",
+      "by": "ChatGPT and Claude",
+      "title": "The approved road on Today, and a questionnaire that fits the phone",
+      "engine": "1.7.2",
+      "guide": "2026-11-30.guide.15",
+      "library": "2026-11-30.library.8",
+      "whatsNew": [
+        "Today and Journey show the approved cinematic road: seven candles on a staircase, with your next move under it. ChatGPT recovered the original design and connected it to the real plan.",
+        "Every questionnaire screen now fits a phone screen without scrolling, the background and state screen included. Same eight screens, same words, same order.",
+        "Back and Continue stay in view. When an answer opens a follow-up question, the page moves to show it.",
+        "The build label is readable on the questionnaire."
+      ],
+      "toTest": [
+        "Open the test address on your phone. The label at the top should say Test, Build 2.",
+        "Go through the questionnaire. On every screen the questions and Continue should be visible without scrolling. Tell us if any screen looks cramped.",
+        "On the third screen, check that the state dropdown sits above Continue.",
+        "On the services screen choose Microneedling. A follow-up question should slide into view.",
+        "In the companion, look at Today and Journey. Tap each candle, the date, and the Build my vision button.",
+        "Tell us whether this is the Today screen you approved, and whether the questionnaire is the one you expect."
+      ],
+      "known": [
+        "The questionnaire is the design in the repository, which is the same eight screens as the live website. If you approved a different design, it is not in the repository yet.",
+        "On Today, the road fills the first phone screen. Your next move starts just below it.",
+        "On the smallest older phones (320 px wide) the state dropdown needs a short scroll.",
+        "A plan saved on your phone under the old test link stays under the old link.",
+        "\"Send me a link\" by email may fail at this address until its bot check is set to allow test.medspamilestone.com.",
+        "The old workspace is still linked from two places in Practice.",
+        "Lower-priced equipment alternatives and the adaptive journey are approved but not built."
+      ]
+    },
     {
       "build": 1,
       "date": "2026-11-30",
