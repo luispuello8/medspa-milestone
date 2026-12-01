@@ -61,3 +61,19 @@
 @keyframes roadFlicker{0%,100%{transform:rotate(-2deg) scale(1)}45%{transform:rotate(3deg) scale(.94,1.06)}70%{transform:rotate(-1deg) scale(.98,.98)}}
 @media(max-width:700px){.mm-shell-road .cinema-hero{padding-inline:10px}.mm-shell-road .cinema-copy{padding-inline:7px}.mm-shell-road .cinema-staircase{margin-top:42px}.mm-shell-road .cinema-star{right:-4px;top:-44px}.mm-shell-road .cinema-hint{top:-12px}.mm-shell-road .cinema-road.road h1{font-size:36px}}
 @media(prefers-reduced-motion:reduce){.mm-shell-road *,.mm-shell-road *::before,.mm-shell-road *::after{animation:none!important;transition:none!important}}
+
+/* Fit the restored scene in the live shell without changing the other tabs. */
+.mm-shell-page{max-width:1080px;margin:0 auto;padding-inline:16px}
+.mm-shell-page .mm-shell-greeting{margin:0 2px 12px}
+.mm-shell-greeting p{margin:0}
+.mm-shell-greeting p:last-child{color:var(--ink-2);font-size:14px}
+.mm-shell-page .t-block{margin-inline:0}
+.mm-shell-page .t-demo{margin-inline:0}
+.mm-shell-journey{display:block;padding-top:calc(70px + var(--safe-t));padding-bottom:calc(96px + var(--safe-b))}
+.mm-shell-journey .c-col{margin:16px 0 0;padding:0}
+.mm-shell-page .cinema-road.road h1{margin:13px 0;color:#fff4e8}
+.mm-shell-page .cinema-next h3{margin:0}
+.mm-shell-page .cinema-next p{margin-bottom:0}
+@media(min-width:800px){.mm-shell-page{padding-inline:28px}.mm-shell-journey .c-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}}
+@media(max-width:700px){.mm-shell-page{padding-inline:12px}.mm-shell-page .cinema-road.road h1{font-size:39px;margin:9px 0}.mm-shell-road .cinema-node .tier-label .step-name{font-size:9px}}
+@media(max-width:360px){.mm-shell-page{padding-inline:10px}.mm-shell-page .cinema-road.road h1{font-size:34px}.mm-shell-road .cinema-node .tier-label .step-name{font-size:8px}}
