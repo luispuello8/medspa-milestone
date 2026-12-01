@@ -24,9 +24,9 @@
     "total": 222,
     "byStatus": {
       "local_candidate_reported": 12,
-      "missing": 144,
-      "exact_reference_held": 25,
-      "quality_or_variant_held": 12,
+      "missing": 132,
+      "exact_reference_held": 31,
+      "quality_or_variant_held": 18,
       "legacy_mark_held": 29
     },
     "byCategory": {
@@ -45,8 +45,8 @@
       "skincare_product": {
         "total": 30,
         "exact_reference_held": 2,
-        "quality_or_variant_held": 4,
-        "missing": 24
+        "quality_or_variant_held": 5,
+        "missing": 23
       },
       "professional_program": {
         "total": 2,
@@ -54,15 +54,15 @@
       },
       "consumable": {
         "total": 22,
-        "missing": 19,
-        "exact_reference_held": 2,
-        "quality_or_variant_held": 1
+        "missing": 15,
+        "exact_reference_held": 4,
+        "quality_or_variant_held": 3
       },
       "device": {
         "total": 40,
-        "missing": 13,
+        "missing": 11,
         "exact_reference_held": 21,
-        "quality_or_variant_held": 6
+        "quality_or_variant_held": 8
       },
       "device_accessory": {
         "total": 1,
@@ -70,8 +70,9 @@
       },
       "furniture": {
         "total": 18,
-        "missing": 17,
-        "quality_or_variant_held": 1
+        "quality_or_variant_held": 2,
+        "exact_reference_held": 4,
+        "missing": 12
       },
       "skincare_account": {
         "total": 5,
@@ -95,14 +96,15 @@
         "missing": 18
       }
     },
-    "referencesMatched": 37
+    "referencesMatched": 49
   },
   "notes": [
     "Local candidate reported means existing PR28 metadata; local bytes and app rendering were not retested in this pass.",
     "Held references are research evidence, not permission or deployed coverage.",
     "A shared legacy collection photo is never counted as exact model photography.",
     "Draft product identities and generic categories are acquisition tasks, not published recommendations or mandatory supplies.",
-    "Device, furniture, business-platform and consumable classifications reconciled against the source ledger categories. Sciton configuration candidate remains explicitly related but distinct until reviewed."
+    "Device, furniture, business-platform and consumable classifications reconciled against the source ledger categories. Sciton configuration candidate remains explicitly related but distinct until reviewed.",
+    "Second source-image inspection pass adds 12 exact-subject references, held until rights and quality review. No runtime change."
   ],
   "rows": [
     {
@@ -692,7 +694,19 @@
         "https://skinscript.com/shop-all/"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "missing"
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "prod:skin-script-moisturizer",
+        "sourcePage": "https://skinscript.com/product/acai-berry-moisturizer/",
+        "referenceUrl": "https://skinscript.com/wp-content/uploads/2025/12/acai_berry_moisturizer_1.7oz-300x300.webp",
+        "alt": "Acai Berry Moisturizer 1.7 oz; confirm intended professional pack",
+        "quality": "low_resolution",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual image from manufacturer product page in this session.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "prod:dermaplanepro-deluxe",
@@ -720,7 +734,19 @@
         "https://dermaplanepro.com/products/classic-10r-dermaplaning-butter-blade"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "missing"
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "prod:dermaplanepro-10r",
+        "sourcePage": "https://dermaplanepro.com/products/classic-10r-dermaplaning-butter-blade",
+        "referenceUrl": "https://dermaplanepro.com/cdn/shop/files/BLADES_10R-Dermaplaning-Butter-Blade.webp?v=1762901127&width=2000",
+        "alt": "Classic 10R blade, single component photo, pack count not shown",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual image from manufacturer product page in this session.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "prod:dermaplanepro-10d",
@@ -734,7 +760,19 @@
         "https://dermaplanepro.com/products/10d-dermaplaning-blade"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "missing"
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "prod:dermaplanepro-10d",
+        "sourcePage": "https://dermaplanepro.com/products/10d-dermaplaning-blade",
+        "referenceUrl": "https://dermaplanepro.com/cdn/shop/files/BLADES_10D-Dermaplaning-Blade-badge_9bec0672-eb94-4d04-a513-639e45b5188c.webp?v=1776974640&width=2000",
+        "alt": "10D blade image with promotional award badge; request clean original",
+        "quality": "promotional_art",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual image from manufacturer product page in this session.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "prod:skinpen-precision",
@@ -1190,7 +1228,19 @@
         "https://www.celluma.com/products/replacement-power-supply-series-2-usb-c-global-adapters"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "missing"
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "prod:celluma-power-series-2",
+        "sourcePage": "https://www.celluma.com/products/replacement-power-supply-series-2-usb-c-global-adapters",
+        "referenceUrl": "https://www.celluma.com/cdn/shop/files/PowerSupply-PDPCarousel-S2-OnWhite.jpg?crop=center&format=pjpg&height=160&v=1780440392&width=160",
+        "alt": "Series 2 USB-C power supply with global adapters",
+        "quality": "low_resolution",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual image from manufacturer product page in this session.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "MMV-001",
@@ -1705,7 +1755,7 @@
         "https://www.spaandequipment.com/collections/microdermabrasion-machines"
       ],
       "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
-      "assetStatus": "missing",
+      "assetStatus": "quality_or_variant_held",
       "legacyPhoto": {
         "urls": [
           "https://www.spaandequipment.com/cdn/shop/collections/29.png?v=1795623156"
@@ -1717,6 +1767,18 @@
           "MMV-063"
         ],
         "use": "unverified_not_counted"
+      },
+      "reference": {
+        "subject": "MMV-017",
+        "sourcePage": "https://www.spaandequipment.com/products/sono-14-function-skincare-facial-machine",
+        "referenceUrl": "https://www.spaandequipment.com/cdn/shop/files/Sono-14__SKU17899_20_1.jpg?crop=center&height=200&v=1792020981&width=200",
+        "alt": "Sono 14-function console SKU 17899",
+        "quality": "low_resolution",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual image from manufacturer product page in this session.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
       }
     },
     {
@@ -1729,7 +1791,7 @@
         "https://www.spaandequipment.com/collections/microdermabrasion-machines"
       ],
       "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
-      "assetStatus": "missing",
+      "assetStatus": "quality_or_variant_held",
       "legacyPhoto": {
         "urls": [
           "https://www.spaandequipment.com/cdn/shop/collections/29.png?v=1795623156"
@@ -1741,6 +1803,18 @@
           "MMV-063"
         ],
         "use": "unverified_not_counted"
+      },
+      "reference": {
+        "subject": "MMV-018",
+        "sourcePage": "https://www.spaandequipment.com/products/cosmo-15-function-skincare-system",
+        "referenceUrl": "https://www.spaandequipment.com/cdn/shop/files/Untitled_18_5fc1b217-5a7a-4b04-ac8b-a6acccb92590.webp?crop=center&height=200&v=1792021381&width=200",
+        "alt": "Cosmo 15-function skincare system SKU 16148, distinct from the Cosmo treatment bed",
+        "quality": "low_resolution",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual image from manufacturer product page in this session.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
       }
     },
     {
@@ -1904,13 +1978,25 @@
         "https://www.spaandequipment.com/products/elegance-spa-massage-facial-bed-and-table"
       ],
       "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
-      "assetStatus": "missing",
+      "assetStatus": "quality_or_variant_held",
       "legacyPhoto": {
         "urls": [
           "https://www.spaandequipment.com/cdn/shop/files/260528_Elegance_Main_Black_SKU16548_02.jpg?v=1792022441"
         ],
         "sharedWith": [],
         "use": "unverified_not_counted"
+      },
+      "reference": {
+        "subject": "MMV-027",
+        "sourcePage": "https://www.spaandequipment.com/products/elegance-spa-massage-facial-bed-and-table",
+        "referenceUrl": "https://www.spaandequipment.com/cdn/shop/files/260528_Elegance_Main_White_SKU16548_01_b84524a8-03a4-4822-bb7a-5d589d4a251d.jpg?crop=center&height=200&v=1792022441&width=200",
+        "alt": "Elegance white manual treatment bed",
+        "quality": "low_resolution",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual image from manufacturer product page in this session.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
       }
     },
     {
@@ -1923,13 +2009,25 @@
         "https://www.spaandequipment.com/collections/treatment-chairs-tables"
       ],
       "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
-      "assetStatus": "missing",
+      "assetStatus": "exact_reference_held",
       "legacyPhoto": {
         "urls": [
           "https://www.spaandequipment.com/cdn/shop/collections/1.png?v=1795552834"
         ],
         "sharedWith": [],
         "use": "unverified_not_counted"
+      },
+      "reference": {
+        "subject": "MMV-028",
+        "sourcePage": "https://www.spaandequipment.com/products/versa-hydraulic-facial-spa-bed-chair-table-with-matching-beauty-stool",
+        "referenceUrl": "https://www.spaandequipment.com/cdn/shop/files/skinact_versa_hydraulic_facial_massage_treatment_bed_chair_white_with_beauty_stool.jpg?v=1793123047&width=1600",
+        "alt": "Versa hydraulic white chair and matching stool; pictured bundle",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual image from manufacturer product page in this session.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
       }
     },
     {
@@ -1961,13 +2059,25 @@
         "https://www.spaandequipment.com/products/lavo-medical-spa-facial-treatment-table-bed-chair"
       ],
       "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
-      "assetStatus": "missing",
+      "assetStatus": "exact_reference_held",
       "legacyPhoto": {
         "urls": [
           "https://www.spaandequipment.com/cdn/shop/files/LAVO_BLACK_SKU18387_835bdb0a-ebe3-48f3-8bcc-b09597678370.jpg?v=1792022360"
         ],
         "sharedWith": [],
         "use": "unverified_not_counted"
+      },
+      "reference": {
+        "subject": "MMV-030",
+        "sourcePage": "https://www.spaandequipment.com/products/lavo-medical-spa-facial-treatment-table-bed-chair",
+        "referenceUrl": "https://www.spaandequipment.com/cdn/shop/files/LAVO_WHITE_SKU18387_11b7418b-e5f8-4edc-81c2-b1a1822f9f18.jpg?v=1792022361&width=1600",
+        "alt": "Lavo white electric treatment chair",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual image from manufacturer product page in this session.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
       }
     },
     {
@@ -1980,13 +2090,25 @@
         "https://www.spaandequipment.com/products/como-electric-spa-treatment-table-massage-facial-bed"
       ],
       "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
-      "assetStatus": "missing",
+      "assetStatus": "exact_reference_held",
       "legacyPhoto": {
         "urls": [
           "https://www.spaandequipment.com/cdn/shop/files/skinact-como-electric-spa-treatment-table-massage-facial-bed-5.jpg?v=1792020636"
         ],
         "sharedWith": [],
         "use": "unverified_not_counted"
+      },
+      "reference": {
+        "subject": "MMV-031",
+        "sourcePage": "https://www.spaandequipment.com/products/como-electric-spa-treatment-table-massage-facial-bed",
+        "referenceUrl": "https://www.spaandequipment.com/cdn/shop/files/skinact-como-electric-spa-treatment-table-massage-facial-bed-5.jpg?v=1792020636&width=1600",
+        "alt": "Como electric treatment table",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual image from manufacturer product page in this session.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
       }
     },
     {
@@ -2573,7 +2695,19 @@
         "https://www.spaandequipment.com/products/moda-led-touch-control-brightening-adjustment-system-magnifying-lamp"
       ],
       "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
-      "assetStatus": "missing"
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "MMV-065",
+        "sourcePage": "https://www.spaandequipment.com/products/moda-led-touch-control-brightening-adjustment-system-magnifying-lamp",
+        "referenceUrl": "https://www.spaandequipment.com/cdn/shop/files/Moda__SKU1654011_1.jpg?v=1792020960&width=1600",
+        "alt": "Moda LED floor magnifying lamp, SKU 1654011",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual image from manufacturer product page in this session.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "MMV-066",
@@ -2741,7 +2875,19 @@
         "https://www.spaandequipment.com/products/skinact-portable-massage-bed-cover-5-sets"
       ],
       "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
-      "assetStatus": "missing"
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "MMV-077",
+        "sourcePage": "https://www.spaandequipment.com/products/skinact-portable-massage-bed-cover-5-sets",
+        "referenceUrl": "https://www.spaandequipment.com/cdn/shop/files/SkinAct-Portable-Massage-Bed-Cover-5-Sets.png?v=1794421498&width=1600",
+        "alt": "Five-set portable massage bed cover set, SKU 16552",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual image from manufacturer product page in this session.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "brand:circadia",
