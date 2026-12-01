@@ -24,9 +24,11 @@
     "total": 222,
     "byStatus": {
       "local_candidate_reported": 12,
-      "missing": 132,
-      "exact_reference_held": 31,
-      "quality_or_variant_held": 18,
+      "external_pack_pending_ingest": 16,
+      "exact_reference_held": 44,
+      "quality_or_variant_held": 30,
+      "missing": 67,
+      "provider_mark_mapping_held": 24,
       "legacy_mark_held": 29
     },
     "byCategory": {
@@ -36,7 +38,7 @@
       },
       "treatment": {
         "total": 13,
-        "missing": 13
+        "external_pack_pending_ingest": 13
       },
       "room_category": {
         "total": 6,
@@ -45,42 +47,44 @@
       "skincare_product": {
         "total": 30,
         "exact_reference_held": 2,
-        "quality_or_variant_held": 5,
-        "missing": 23
+        "quality_or_variant_held": 11,
+        "missing": 17
       },
       "professional_program": {
         "total": 2,
-        "missing": 2
+        "provider_mark_mapping_held": 2
       },
       "consumable": {
         "total": 22,
-        "missing": 15,
-        "exact_reference_held": 4,
+        "missing": 13,
+        "exact_reference_held": 6,
         "quality_or_variant_held": 3
       },
       "device": {
         "total": 40,
-        "missing": 11,
-        "exact_reference_held": 21,
-        "quality_or_variant_held": 8
+        "quality_or_variant_held": 12,
+        "exact_reference_held": 24,
+        "missing": 4
       },
       "device_accessory": {
         "total": 1,
-        "missing": 1
+        "quality_or_variant_held": 1
       },
       "furniture": {
         "total": 18,
-        "quality_or_variant_held": 2,
-        "exact_reference_held": 4,
-        "missing": 12
+        "quality_or_variant_held": 3,
+        "exact_reference_held": 12,
+        "missing": 3
       },
       "skincare_account": {
         "total": 5,
-        "missing": 5
+        "provider_mark_mapping_held": 4,
+        "missing": 1
       },
       "digital_or_business": {
         "total": 20,
-        "missing": 20
+        "provider_mark_mapping_held": 18,
+        "missing": 2
       },
       "brand_mark": {
         "total": 38,
@@ -93,10 +97,18 @@
       },
       "generic_supply_or_room": {
         "total": 18,
-        "missing": 18
+        "external_pack_pending_ingest": 3,
+        "missing": 15
       }
     },
-    "referencesMatched": 49
+    "referencesMatched": 74,
+    "physicalSubjects": 157,
+    "physicalIdentified": 102,
+    "identifiedWithoutProviderReuse": 131,
+    "identifiedIncludingProviderMappings": 155,
+    "targetSubjects": 200,
+    "remainingToDiscoveryTarget": 45,
+    "runtimeCoverage": null
   },
   "notes": [
     "Local candidate reported means existing PR28 metadata; local bytes and app rendering were not retested in this pass.",
@@ -104,7 +116,8 @@
     "A shared legacy collection photo is never counted as exact model photography.",
     "Draft product identities and generic categories are acquisition tasks, not published recommendations or mandatory supplies.",
     "Device, furniture, business-platform and consumable classifications reconciled against the source ledger categories. Sciton configuration candidate remains explicitly related but distinct until reviewed.",
-    "Second source-image inspection pass adds 12 exact-subject references, held until rights and quality review. No runtime change."
+    "Second source-image inspection pass adds 12 exact-subject references, held until rights and quality review. No runtime change.",
+    "This session adds 37 source-image references (including explicitly held variant and third-party identity leads), 16 separate original small-card category files delivered as an external ZIP, and 24 explicit existing brand mark mappings for nonphysical provider/account/program cards. Do not count the mark mappings as newly acquired distinct images; the 222-subject denominator is unchanged. Generated pack metadata is in industry-representative-asset-pack-2026-12-01.json; binaries are not yet in the repository. Neither 90% generated infographic is actual evidence."
   ],
   "rows": [
     {
@@ -227,8 +240,21 @@
       "label": "Signature facial",
       "service": "skin",
       "priority": "P1",
-      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after.",
-      "assetStatus": "missing"
+      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
+      "assetStatus": "external_pack_pending_ingest",
+      "representativePackAsset": {
+        "subject": "trt:signature",
+        "filename": "signature-facial.webp",
+        "width": 310,
+        "height": 310,
+        "bytes": 18456,
+        "sha256": "757e45656f343ac38677035109d17ca6d798730ae0d91f68d3847a52e52d13ab",
+        "alt": "Facial mask application with brush",
+        "type": "representative_service",
+        "rights": "own_generated_candidate",
+        "status": "external_pack_pending_ingest",
+        "proposedPath": "public/images/industry/treatments/signature-facial.webp"
+      }
     },
     {
       "id": "trt:hydrating",
@@ -236,8 +262,21 @@
       "label": "Hydrating facial",
       "service": "skin",
       "priority": "P1",
-      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after.",
-      "assetStatus": "missing"
+      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
+      "assetStatus": "external_pack_pending_ingest",
+      "representativePackAsset": {
+        "subject": "trt:hydrating",
+        "filename": "hydrating-facial.webp",
+        "width": 309,
+        "height": 309,
+        "bytes": 17198,
+        "sha256": "e0af9016570cb0153a8231bed7131514474038909b2282779d8e313f6d144c74",
+        "alt": "Unbranded serum and hydrating sheet mask",
+        "type": "representative_service",
+        "rights": "own_generated_candidate",
+        "status": "external_pack_pending_ingest",
+        "proposedPath": "public/images/industry/treatments/hydrating-facial.webp"
+      }
     },
     {
       "id": "trt:acne",
@@ -245,8 +284,21 @@
       "label": "Acne-focused facial",
       "service": "skin",
       "priority": "P1",
-      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after.",
-      "assetStatus": "missing"
+      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
+      "assetStatus": "external_pack_pending_ingest",
+      "representativePackAsset": {
+        "subject": "trt:acne",
+        "filename": "acne-focused-facial.webp",
+        "width": 309,
+        "height": 309,
+        "bytes": 12464,
+        "sha256": "7dbe03115c9076c943f69ac59d4c43a53baee2fb0de68d3b5479a4fdbfa3e097",
+        "alt": "Generic skincare consultation setup; no acne-specific procedure depicted",
+        "type": "representative_service",
+        "rights": "own_generated_candidate",
+        "status": "external_pack_pending_ingest",
+        "proposedPath": "public/images/industry/treatments/acne-focused-facial.webp"
+      }
     },
     {
       "id": "trt:hydro",
@@ -254,8 +306,21 @@
       "label": "Hydrodermabrasion",
       "service": "skin",
       "priority": "P1",
-      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after.",
-      "assetStatus": "missing"
+      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
+      "assetStatus": "external_pack_pending_ingest",
+      "representativePackAsset": {
+        "subject": "trt:hydro",
+        "filename": "hydrodermabrasion.webp",
+        "width": 310,
+        "height": 310,
+        "bytes": 15058,
+        "sha256": "74cb5c15081558cf373b92a1f1a8e00ee0bd123353da973c464907cc4aad0802",
+        "alt": "Unbranded hydro facial console",
+        "type": "representative_service",
+        "rights": "own_generated_candidate",
+        "status": "external_pack_pending_ingest",
+        "proposedPath": "public/images/industry/treatments/hydrodermabrasion.webp"
+      }
     },
     {
       "id": "trt:dermaplaning",
@@ -263,8 +328,21 @@
       "label": "Dermaplaning",
       "service": "skin",
       "priority": "P1",
-      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after.",
-      "assetStatus": "missing"
+      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
+      "assetStatus": "external_pack_pending_ingest",
+      "representativePackAsset": {
+        "subject": "trt:dermaplaning",
+        "filename": "dermaplaning.webp",
+        "width": 309,
+        "height": 309,
+        "bytes": 18282,
+        "sha256": "1130fb20ce8b27e4270f722780f042568f1e78b74d1131bcc79b23b160e3e36a",
+        "alt": "Packaged dermaplaning tool and towels",
+        "type": "representative_service",
+        "rights": "own_generated_candidate",
+        "status": "external_pack_pending_ingest",
+        "proposedPath": "public/images/industry/treatments/dermaplaning.webp"
+      }
     },
     {
       "id": "trt:led",
@@ -272,8 +350,21 @@
       "label": "LED-enhanced facial",
       "service": "skin",
       "priority": "P1",
-      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after.",
-      "assetStatus": "missing"
+      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
+      "assetStatus": "external_pack_pending_ingest",
+      "representativePackAsset": {
+        "subject": "trt:led",
+        "filename": "led-enhanced-facial.webp",
+        "width": 309,
+        "height": 309,
+        "bytes": 17804,
+        "sha256": "30f64c722ea0e7014ae89cba20b2e5d8939287c5264d3fd8c6ddc521d510b0f7",
+        "alt": "Representative LED panel and bed",
+        "type": "representative_service",
+        "rights": "own_generated_candidate",
+        "status": "external_pack_pending_ingest",
+        "proposedPath": "public/images/industry/treatments/led-enhanced-facial.webp"
+      }
     },
     {
       "id": "trt:neurotoxin",
@@ -281,8 +372,21 @@
       "label": "Neurotoxin services",
       "service": "inject",
       "priority": "P1",
-      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after.",
-      "assetStatus": "missing"
+      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
+      "assetStatus": "external_pack_pending_ingest",
+      "representativePackAsset": {
+        "subject": "trt:neurotoxin",
+        "filename": "neurotoxin-services.webp",
+        "width": 309,
+        "height": 309,
+        "bytes": 14094,
+        "sha256": "f0497220ce6051f350556e39b2ff5093d6f4273881fb79331eb6eca0ba5310f2",
+        "alt": "Unbranded vial and packaged syringe; no specific drug",
+        "type": "representative_service",
+        "rights": "own_generated_candidate",
+        "status": "external_pack_pending_ingest",
+        "proposedPath": "public/images/industry/treatments/neurotoxin-services.webp"
+      }
     },
     {
       "id": "trt:filler",
@@ -290,8 +394,21 @@
       "label": "Dermal filler services",
       "service": "inject",
       "priority": "P1",
-      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after.",
-      "assetStatus": "missing"
+      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
+      "assetStatus": "external_pack_pending_ingest",
+      "representativePackAsset": {
+        "subject": "trt:filler",
+        "filename": "dermal-filler-services.webp",
+        "width": 309,
+        "height": 309,
+        "bytes": 15284,
+        "sha256": "f8d74892885532eb33ba178f5612986d5cd382fc9715fba45befc2244c3bf359",
+        "alt": "Unbranded treatment packages and syringes",
+        "type": "representative_service",
+        "rights": "own_generated_candidate",
+        "status": "external_pack_pending_ingest",
+        "proposedPath": "public/images/industry/treatments/dermal-filler-services.webp"
+      }
     },
     {
       "id": "trt:microdermabrasion",
@@ -299,8 +416,21 @@
       "label": "Microdermabrasion",
       "service": "skin",
       "priority": "P1",
-      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after.",
-      "assetStatus": "missing"
+      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
+      "assetStatus": "external_pack_pending_ingest",
+      "representativePackAsset": {
+        "subject": "trt:microdermabrasion",
+        "filename": "microdermabrasion.webp",
+        "width": 309,
+        "height": 309,
+        "bytes": 15502,
+        "sha256": "2d52805c8c8bf1f08c328395b2b2b8f04d9039165fae48a393271518f8be9a4d",
+        "alt": "Unbranded tabletop microdermabrasion console",
+        "type": "representative_service",
+        "rights": "own_generated_candidate",
+        "status": "external_pack_pending_ingest",
+        "proposedPath": "public/images/industry/treatments/microdermabrasion.webp"
+      }
     },
     {
       "id": "trt:ipl",
@@ -308,8 +438,21 @@
       "label": "IPL / BBL",
       "service": "devices",
       "priority": "P1",
-      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after.",
-      "assetStatus": "missing"
+      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
+      "assetStatus": "external_pack_pending_ingest",
+      "representativePackAsset": {
+        "subject": "trt:ipl",
+        "filename": "ipl-bbl.webp",
+        "width": 309,
+        "height": 309,
+        "bytes": 12788,
+        "sha256": "de5bec09f2cbad260ce8622cc41dab8ca47f2d5b1f8c38e6754790eb975cde77",
+        "alt": "Representative light treatment console and eyewear",
+        "type": "representative_service",
+        "rights": "own_generated_candidate",
+        "status": "external_pack_pending_ingest",
+        "proposedPath": "public/images/industry/treatments/ipl-bbl.webp"
+      }
     },
     {
       "id": "trt:laser-hair-removal",
@@ -317,8 +460,21 @@
       "label": "Laser hair removal",
       "service": "devices",
       "priority": "P1",
-      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after.",
-      "assetStatus": "missing"
+      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
+      "assetStatus": "external_pack_pending_ingest",
+      "representativePackAsset": {
+        "subject": "trt:laser-hair-removal",
+        "filename": "laser-hair-removal.webp",
+        "width": 309,
+        "height": 309,
+        "bytes": 16742,
+        "sha256": "cbbb752ee5952ecbb8503e9a60fd3816b3850126dcc2ba42329f3092c6453ca0",
+        "alt": "Unbranded laser console in treatment room",
+        "type": "representative_service",
+        "rights": "own_generated_candidate",
+        "status": "external_pack_pending_ingest",
+        "proposedPath": "public/images/industry/treatments/laser-hair-removal.webp"
+      }
     },
     {
       "id": "trt:laser-resurfacing",
@@ -326,8 +482,21 @@
       "label": "Laser resurfacing",
       "service": "devices",
       "priority": "P1",
-      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after.",
-      "assetStatus": "missing"
+      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
+      "assetStatus": "external_pack_pending_ingest",
+      "representativePackAsset": {
+        "subject": "trt:laser-resurfacing",
+        "filename": "laser-resurfacing.webp",
+        "width": 309,
+        "height": 309,
+        "bytes": 12564,
+        "sha256": "5168e30aa6bf58b70bdfd6c2c2511d260f8e4e8ea35a8592085e06478a761de0",
+        "alt": "Representative resurfacing console and handpiece",
+        "type": "representative_service",
+        "rights": "own_generated_candidate",
+        "status": "external_pack_pending_ingest",
+        "proposedPath": "public/images/industry/treatments/laser-resurfacing.webp"
+      }
     },
     {
       "id": "trt:muscle-stimulation",
@@ -335,8 +504,21 @@
       "label": "Muscle stimulation",
       "service": "body",
       "priority": "P1",
-      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after.",
-      "assetStatus": "missing"
+      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
+      "assetStatus": "external_pack_pending_ingest",
+      "representativePackAsset": {
+        "subject": "trt:muscle-stimulation",
+        "filename": "muscle-stimulation.webp",
+        "width": 310,
+        "height": 310,
+        "bytes": 16818,
+        "sha256": "d5e488ebb234f55cd8f75785211005c0604d02e2dd482ef00e1596fe0ea6b782",
+        "alt": "Unbranded body-treatment console and broad applicators",
+        "type": "representative_service",
+        "rights": "own_generated_candidate",
+        "status": "external_pack_pending_ingest",
+        "proposedPath": "public/images/industry/treatments/muscle-stimulation.webp"
+      }
     },
     {
       "id": "chair",
@@ -564,7 +746,10 @@
         "https://circadia.com/collections/best-sellers/products/business-accelerator-program"
       ],
       "requirement": "Program identity, not a purchasable physical product photograph.",
-      "assetStatus": "missing"
+      "assetStatus": "provider_mark_mapping_held",
+      "markSubject": "brand:circadia",
+      "markReference": "https://circadia.com/cdn/shop/files/CIRCADIA_Logo.png?v=1709264376&width=180",
+      "markUse": "Reuse existing provider identity mark on applicable service/account/tier cards only; no claim of unique new asset, software screenshots, plan entitlement or commercial rights."
     },
     {
       "id": "prod:fr-training",
@@ -581,14 +766,17 @@
         "https://facerealityskincare.com/pages/800-offer-faq"
       ],
       "requirement": "Program identity, not a purchasable physical product photograph.",
-      "assetStatus": "missing",
+      "assetStatus": "provider_mark_mapping_held",
       "legacyPhoto": {
         "urls": [
           "https://facerealityskincare.com/cdn/shop/files/FR_Logo_Rebrand_2024_Color_2.png?v=1788300217"
         ],
         "sharedWith": [],
         "use": "unverified_not_counted"
-      }
+      },
+      "markSubject": "brand:face-reality",
+      "markReference": "https://facerealityskincare.com/cdn/shop/files/logo_transparent_square.png?crop=center&height=32&v=1740531490&width=32",
+      "markUse": "Reuse existing provider identity mark on applicable service/account/tier cards only; no claim of unique new asset, software screenshots, plan entitlement or commercial rights."
     },
     {
       "id": "prod:skin-script-discovery",
@@ -788,13 +976,25 @@
         "https://info.skinpen.com/dna"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "missing",
+      "assetStatus": "quality_or_variant_held",
       "legacyPhoto": {
         "urls": [
           "https://info.skinpen.com/hubfs/teamskinpen.jpg"
         ],
         "sharedWith": [],
         "use": "unverified_not_counted"
+      },
+      "reference": {
+        "subject": "prod:skinpen-precision",
+        "sourcePage": "https://www.ecomedic-austria.at/products/skinpen-system-1x-kabelloses-handstuck-1x-ladestation",
+        "referenceUrl": "https://www.ecomedic-austria.at/cdn/shop/files/skinpen_db35ea63-d7f9-49d1-a59e-c3e44dd7b0c6.png?v=1710764578",
+        "alt": "SkinPen Precision handpiece and cradle from overseas reseller; cropped, seek manufacturer US image",
+        "quality": "third_party_variant",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Image search result visually inspected; direct source bytes/usage not established.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
       }
     },
     {
@@ -882,7 +1082,19 @@
         "https://marketing.candelamedical.com/NA-EB-2020-01-31-Exceed-Launch_LP.html"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "missing"
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "prod:candela-exceed",
+        "sourcePage": "https://www.anewuaesthetics.com/microneedling-2/",
+        "referenceUrl": "https://www.anewuaesthetics.com/wp-content/uploads/2021/12/Untitled-design.png",
+        "alt": "Candela Exceed console and pen depicted on clinic website; acquire original permitted manufacturer image",
+        "quality": "third_party_reference",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Image search result visually inspected; direct source bytes/usage not established.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "prod:candela-exceed-cartridge",
@@ -912,7 +1124,19 @@
         "https://refineusa.com/product/rejuvapen-nxt/"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "missing"
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "prod:rejuvapen-nxt",
+        "sourcePage": "https://refineusa.com/",
+        "referenceUrl": "https://refineusa.com/wp-content/uploads/2024/01/Home-RPs.jpg",
+        "alt": "Two blue Rejuvapen NXT pens with different tip configurations; confirm specific supplied device/kit",
+        "quality": "configuration_check",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "prod:rejuvapen-iso-tips",
@@ -1018,7 +1242,19 @@
         "https://professional.imageskincare.com/collections/professional-backbar-products"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "missing"
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "prod:image-max-cleanser",
+        "sourcePage": "https://imageskincare.com/products/the-max-facial-cleanser",
+        "referenceUrl": "https://imageskincare.com/cdn/shop/products/THE_MAX_facial_cleanser_PDP_R01a.jpg?v=1762198031&width=1600",
+        "alt": "the MAX facial cleanser retail 4 fl oz tube; professional backbar pack not confirmed",
+        "quality": "retail_variant",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Manufacturer product gallery image opened and visually inspected.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "prod:image-ormedic-cleanser",
@@ -1032,7 +1268,19 @@
         "https://professional.imageskincare.com/collections/professional-backbar-products"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "missing"
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "prod:image-ormedic-cleanser",
+        "sourcePage": "https://imageskincare.com/products/ormedic-balancing-facial-cleanser",
+        "referenceUrl": "https://imageskincare.com/cdn/shop/products/ORMEDIC_balancing_facial_cleanser_PDP_R01a.jpg?v=1762197971&width=1600",
+        "alt": "ORMEDIC balancing facial cleanser retail 6 fl oz, award badge; request correct professional packshot",
+        "quality": "retail_variant",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Manufacturer product gallery image opened and visually inspected.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "prod:image-vitalc-masque",
@@ -1046,7 +1294,19 @@
         "https://professional.imageskincare.com/collections/professional-backbar-products"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "missing"
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "prod:image-vitalc-masque",
+        "sourcePage": "https://imageskincare.com/products/vital-c-hydrating-enzyme-masque",
+        "referenceUrl": "https://imageskincare.com/cdn/shop/products/VITAL_C_hydrating_enzyme_masque_PDP_R01a.jpg?v=1762198040&width=1600",
+        "alt": "VITAL C hydrating enzyme masque retail 2 oz tube; verify professional packaging",
+        "quality": "retail_variant",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Manufacturer product gallery image opened and visually inspected.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "prod:image-vitalc-creme",
@@ -1060,7 +1320,19 @@
         "https://professional.imageskincare.com/collections/professional-backbar-products"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "missing"
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "prod:image-vitalc-creme",
+        "sourcePage": "https://imageskincare.com/products/hydrating-repair-cr-me",
+        "referenceUrl": "https://imageskincare.com/cdn/shop/files/Packshot-1800x1800.jpg?v=1762197993&width=1600",
+        "alt": "VITAL C hydrating repair creme retail 2 oz, promotional award badges; verify backbar size",
+        "quality": "retail_variant",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Manufacturer product gallery image opened and visually inspected.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "prod:image-clearcell-cleanser",
@@ -1074,7 +1346,19 @@
         "https://professional.imageskincare.com/collections/professional-backbar-products"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "missing"
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "prod:image-clearcell-cleanser",
+        "sourcePage": "https://imageskincare.com/products/clear-cell-salicylic-gel-cleanser",
+        "referenceUrl": "https://imageskincare.com/cdn/shop/products/CLEAR_CELL_clarifying_salicylic_gel_cleanser_PDP_R01a.jpg?v=1762198276&width=1600",
+        "alt": "CLEAR CELL clarifying salicylic gel cleanser retail 6 fl oz; professional size not confirmed",
+        "quality": "retail_variant",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Manufacturer product gallery image opened and visually inspected.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "prod:image-ormedic-masque",
@@ -1144,7 +1428,19 @@
         "https://professional.imageskincare.com/products/i-mask-hydrating-hydrogel-sheet-mask-5-pack-1"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "missing"
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "prod:image-mask",
+        "sourcePage": "https://imageskincare.com/products/i-mask-hydrating-hydrogel-sheet-mask-5-pack",
+        "referenceUrl": "https://imageskincare.com/cdn/shop/products/I_MASK_hydrating_hydrogel_sheet_mask_PDP_R01a.jpg?v=1762197955&width=1600",
+        "alt": "I MASK hydrating hydrogel sheet mask 5 pack with award badge; seek clean professional SKU image",
+        "quality": "retail_variant",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Manufacturer product gallery image opened and visually inspected.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "prod:image-post",
@@ -1628,13 +1924,25 @@
         "https://www.spaandequipment.com/collections/hydro-dermabrasion"
       ],
       "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
-      "assetStatus": "missing",
+      "assetStatus": "exact_reference_held",
       "legacyPhoto": {
         "urls": [
           "https://www.spaandequipment.com/cdn/shop/collections/hydro-dermabrasion.png?v=1795564481"
         ],
         "sharedWith": [],
         "use": "unverified_not_counted"
+      },
+      "reference": {
+        "subject": "MMV-012",
+        "sourcePage": "https://www.spaandequipment.com/products/aquasure-h2-hydro-dermabrasion-and-water-galvanic-facial-machine",
+        "referenceUrl": "https://www.spaandequipment.com/cdn/shop/files/aquasure-1.jpg?v=1792019295&width=1600",
+        "alt": "Aquasure H2 tabletop unit, SKU 25937",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
       }
     },
     {
@@ -1671,7 +1979,7 @@
         "https://glo2facial.com/pages/become-a-provider"
       ],
       "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
-      "assetStatus": "missing",
+      "assetStatus": "quality_or_variant_held",
       "legacyPhoto": {
         "urls": [
           "https://www.datocms-assets.com/144194/1741378488-become-a-provider-page.png?auto=compress%2Cformat"
@@ -1683,7 +1991,19 @@
       },
       "researchCandidates": [
         "MMV-014"
-      ]
+      ],
+      "reference": {
+        "subject": "MMV-014",
+        "sourcePage": "https://glo2facial.com/pages/become-a-provider",
+        "referenceUrl": "https://glo2facial.com/_next/image?q=75&url=https%3A%2F%2Fwww.datocms-assets.com%2F144194%2F1746819031-profitable-med-spa-devices.jpg%3Fauto%3Dcompress%252Cformat&w=640",
+        "alt": "Geneo X on black wheeled stand from vendor image search; package contents, RF Pro inclusion and full resolution require review",
+        "quality": "configuration_check",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Image search result visually inspected; direct source bytes/usage not established.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "MMV-015",
@@ -1827,7 +2147,7 @@
         "https://www.spaandequipment.com/collections/microdermabrasion-machines"
       ],
       "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
-      "assetStatus": "missing",
+      "assetStatus": "exact_reference_held",
       "legacyPhoto": {
         "urls": [
           "https://www.spaandequipment.com/cdn/shop/collections/29.png?v=1795623156"
@@ -1839,6 +2159,18 @@
           "MMV-063"
         ],
         "use": "unverified_not_counted"
+      },
+      "reference": {
+        "subject": "MMV-019",
+        "sourcePage": "https://skinact.com/products/oxyfusion-microdermabrasion-plus-oxygen",
+        "referenceUrl": "https://skinact.com/cdn/shop/files/OxyFusion-_1.jpg?v=1770925196&width=1920",
+        "alt": "OxyFusion tabletop console and accessories, SKU 25681",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
       }
     },
     {
@@ -1851,7 +2183,7 @@
         "https://lightstim.com/pages/order-form"
       ],
       "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
-      "assetStatus": "missing",
+      "assetStatus": "exact_reference_held",
       "legacyPhoto": {
         "urls": [
           "https://lightstim.com/cdn/shop/files/SocialSharePro_1200x628_Optimage.jpg?v=1662771210&width=2048"
@@ -1860,6 +2192,18 @@
           "MMV-022"
         ],
         "use": "unverified_not_counted"
+      },
+      "reference": {
+        "subject": "MMV-021",
+        "sourcePage": "https://lightstim.com/products/elipsa",
+        "referenceUrl": "https://lightstim.com/cdn/shop/files/PDP_elipsa_carousel_4_e2e17622-6200-40a1-9c05-94fe6b44dc7f.jpg?v=1785964136&width=2000",
+        "alt": "LightStim Elipsa standard device; product-only photograph",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
       }
     },
     {
@@ -1872,7 +2216,7 @@
         "https://lightstim.com/pages/order-form"
       ],
       "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
-      "assetStatus": "missing",
+      "assetStatus": "quality_or_variant_held",
       "legacyPhoto": {
         "urls": [
           "https://lightstim.com/cdn/shop/files/SocialSharePro_1200x628_Optimage.jpg?v=1662771210&width=2048"
@@ -1881,6 +2225,18 @@
           "MMV-021"
         ],
         "use": "unverified_not_counted"
+      },
+      "reference": {
+        "subject": "MMV-022",
+        "sourcePage": "https://lightstim.com/products/propanel",
+        "referenceUrl": "https://lightstim.com/cdn/shop/files/PDP_propanel_antiaging_wheelbase_carousel_4_1d3c95c3-4650-4723-a648-c1efde2a8ca7.jpg?v=1785962264&width=2000",
+        "alt": "LightStim ProPanel anti-aging wheel-base configuration, verify exact selected variant",
+        "quality": "variant_check",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Manufacturer product gallery image opened and visually inspected.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
       }
     },
     {
@@ -2040,13 +2396,25 @@
         "https://www.spaandequipment.com/cosmo-electric-treatment-table.html"
       ],
       "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
-      "assetStatus": "missing",
+      "assetStatus": "exact_reference_held",
       "legacyPhoto": {
         "urls": [
           "https://www.spaandequipment.com/cdn/shop/files/skinact-cosmo-treatment-table-medical-bed-white-facial-bed-paper-holder.jpg?v=1792021278"
         ],
         "sharedWith": [],
         "use": "unverified_not_counted"
+      },
+      "reference": {
+        "subject": "MMV-029",
+        "sourcePage": "https://skinact.com/products/cosmo-fully-electric-treatment-table-facial-bed-massage-table",
+        "referenceUrl": "https://skinact.com/cdn/shop/files/skinact-cosmo-treatment-table-medical-7.jpg?v=1727994008&width=2000",
+        "alt": "Cosmo fully electric treatment bed, SKU 16284",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
       }
     },
     {
@@ -2164,7 +2532,10 @@
         "https://skinscript.com/faqs/"
       ],
       "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
-      "assetStatus": "missing"
+      "assetStatus": "provider_mark_mapping_held",
+      "markSubject": "brand:skin-script",
+      "markReference": "https://skinscript.com/wp-content/uploads/2025/05/cropped-favicon-32x32-1-180x180.png",
+      "markUse": "Reuse existing provider identity mark on applicable service/account/tier cards only; no claim of unique new asset, software screenshots, plan entitlement or commercial rights."
     },
     {
       "id": "MMV-036",
@@ -2176,14 +2547,17 @@
         "https://circadia.com/pages/love-letter"
       ],
       "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
-      "assetStatus": "missing",
+      "assetStatus": "provider_mark_mapping_held",
       "legacyPhoto": {
         "urls": [
           "https://cdn.shopify.com/s/files/1/0820/7771/2682/files/CircadiaHomepage.jpg?v=1709431695"
         ],
         "sharedWith": [],
         "use": "unverified_not_counted"
-      }
+      },
+      "markSubject": "brand:circadia",
+      "markReference": "https://circadia.com/cdn/shop/files/CIRCADIA_Logo.png?v=1709264376&width=180",
+      "markUse": "Reuse existing provider identity mark on applicable service/account/tier cards only; no claim of unique new asset, software screenshots, plan entitlement or commercial rights."
     },
     {
       "id": "MMV-037",
@@ -2195,7 +2569,10 @@
         "https://glymedplus.com/become-pro"
       ],
       "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
-      "assetStatus": "missing"
+      "assetStatus": "provider_mark_mapping_held",
+      "markSubject": "brand:glymed",
+      "markReference": "https://glymedplus.com/logo192.png",
+      "markUse": "Reuse existing provider identity mark on applicable service/account/tier cards only; no claim of unique new asset, software screenshots, plan entitlement or commercial rights."
     },
     {
       "id": "MMV-038",
@@ -2219,7 +2596,10 @@
         "https://www.skinbetter.com/professional-partner.html"
       ],
       "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
-      "assetStatus": "missing"
+      "assetStatus": "provider_mark_mapping_held",
+      "markSubject": "brand:skinbetter",
+      "markReference": "https://www.skinbetter.com/favicon.ico",
+      "markUse": "Reuse existing provider identity mark on applicable service/account/tier cards only; no claim of unique new asset, software screenshots, plan entitlement or commercial rights."
     },
     {
       "id": "MMV-041",
@@ -2231,7 +2611,7 @@
         "https://squareup.com/us/en/appointments/pricing"
       ],
       "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
-      "assetStatus": "missing",
+      "assetStatus": "provider_mark_mapping_held",
       "legacyPhoto": {
         "urls": [
           "https://pw-renderer-production-c.squarecdn.com/a426d97d6f24858a83e192e41ed477fac791f2ae/_svelte/social/default.jpg"
@@ -2241,7 +2621,10 @@
           "MMV-043"
         ],
         "use": "unverified_not_counted"
-      }
+      },
+      "markSubject": "vendor:square",
+      "markReference": "https://pw-renderer-production-c.squarecdn.com/a426d97d6f24858a83e192e41ed477fac791f2ae/_svelte/favicon.ico",
+      "markUse": "Reuse existing provider identity mark on applicable service/account/tier cards only; no claim of unique new asset, software screenshots, plan entitlement or commercial rights."
     },
     {
       "id": "MMV-042",
@@ -2253,7 +2636,7 @@
         "https://squareup.com/us/en/appointments/pricing"
       ],
       "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
-      "assetStatus": "missing",
+      "assetStatus": "provider_mark_mapping_held",
       "legacyPhoto": {
         "urls": [
           "https://pw-renderer-production-c.squarecdn.com/a426d97d6f24858a83e192e41ed477fac791f2ae/_svelte/social/default.jpg"
@@ -2263,7 +2646,10 @@
           "MMV-043"
         ],
         "use": "unverified_not_counted"
-      }
+      },
+      "markSubject": "vendor:square",
+      "markReference": "https://pw-renderer-production-c.squarecdn.com/a426d97d6f24858a83e192e41ed477fac791f2ae/_svelte/favicon.ico",
+      "markUse": "Reuse existing provider identity mark on applicable service/account/tier cards only; no claim of unique new asset, software screenshots, plan entitlement or commercial rights."
     },
     {
       "id": "MMV-043",
@@ -2275,7 +2661,7 @@
         "https://squareup.com/us/en/appointments/pricing"
       ],
       "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
-      "assetStatus": "missing",
+      "assetStatus": "provider_mark_mapping_held",
       "legacyPhoto": {
         "urls": [
           "https://pw-renderer-production-c.squarecdn.com/a426d97d6f24858a83e192e41ed477fac791f2ae/_svelte/social/default.jpg"
@@ -2285,7 +2671,10 @@
           "MMV-042"
         ],
         "use": "unverified_not_counted"
-      }
+      },
+      "markSubject": "vendor:square",
+      "markReference": "https://pw-renderer-production-c.squarecdn.com/a426d97d6f24858a83e192e41ed477fac791f2ae/_svelte/favicon.ico",
+      "markUse": "Reuse existing provider identity mark on applicable service/account/tier cards only; no claim of unique new asset, software screenshots, plan entitlement or commercial rights."
     },
     {
       "id": "MMV-044",
@@ -2297,7 +2686,10 @@
         "https://www.fresha.com/pricing"
       ],
       "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
-      "assetStatus": "missing"
+      "assetStatus": "provider_mark_mapping_held",
+      "markSubject": "vendor:fresha",
+      "markReference": "https://www.fresha.com/assets/b2b-mktg/_next/static/media/apple-touch-icon-180x180.7ea10466.png",
+      "markUse": "Reuse existing provider identity mark on applicable service/account/tier cards only; no claim of unique new asset, software screenshots, plan entitlement or commercial rights."
     },
     {
       "id": "MMV-045",
@@ -2309,14 +2701,17 @@
         "https://www.acuityscheduling.com/pricing/"
       ],
       "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
-      "assetStatus": "missing",
+      "assetStatus": "provider_mark_mapping_held",
       "legacyPhoto": {
         "urls": [
           "https://cdn-marketing.acuityscheduling.com/img/brand/logo-og.png"
         ],
         "sharedWith": [],
         "use": "unverified_not_counted"
-      }
+      },
+      "markSubject": "vendor:acuity",
+      "markReference": "https://www.acuityscheduling.com/favicon.ico",
+      "markUse": "Reuse existing provider identity mark on applicable service/account/tier cards only; no claim of unique new asset, software screenshots, plan entitlement or commercial rights."
     },
     {
       "id": "MMV-046",
@@ -2328,14 +2723,17 @@
         "https://www.vagaro.com/pro/pricing"
       ],
       "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
-      "assetStatus": "missing",
+      "assetStatus": "provider_mark_mapping_held",
       "legacyPhoto": {
         "urls": [
           "https://marketingpayloadcms.blob.core.windows.net/media/clgctqvo10wqs0an02vvfsuh1-Vagaro-Pricing-OG-1200x630.png"
         ],
         "sharedWith": [],
         "use": "unverified_not_counted"
-      }
+      },
+      "markSubject": "vendor:vagaro",
+      "markReference": "https://propages-atejfgcedghufzfv.a01.azurefd.net/favicon/apple-touch-icon.png",
+      "markUse": "Reuse existing provider identity mark on applicable service/account/tier cards only; no claim of unique new asset, software screenshots, plan entitlement or commercial rights."
     },
     {
       "id": "MMV-047",
@@ -2347,7 +2745,7 @@
         "https://backbarhq.com/pricing"
       ],
       "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
-      "assetStatus": "missing",
+      "assetStatus": "provider_mark_mapping_held",
       "legacyPhoto": {
         "urls": [
           "https://backbarhq.com/og-logo.png"
@@ -2356,7 +2754,10 @@
           "MMV-048"
         ],
         "use": "unverified_not_counted"
-      }
+      },
+      "markSubject": "vendor:backbarpro",
+      "markReference": "https://backbarhq.com/favicon.ico",
+      "markUse": "Reuse existing provider identity mark on applicable service/account/tier cards only; no claim of unique new asset, software screenshots, plan entitlement or commercial rights."
     },
     {
       "id": "MMV-048",
@@ -2368,7 +2769,7 @@
         "https://backbarhq.com/professions/skin"
       ],
       "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
-      "assetStatus": "missing",
+      "assetStatus": "provider_mark_mapping_held",
       "legacyPhoto": {
         "urls": [
           "https://backbarhq.com/og-logo.png"
@@ -2377,7 +2778,10 @@
           "MMV-047"
         ],
         "use": "unverified_not_counted"
-      }
+      },
+      "markSubject": "vendor:backbarpro",
+      "markReference": "https://backbarhq.com/favicon.ico",
+      "markUse": "Reuse existing provider identity mark on applicable service/account/tier cards only; no claim of unique new asset, software screenshots, plan entitlement or commercial rights."
     },
     {
       "id": "MMV-049",
@@ -2389,7 +2793,10 @@
         "https://glossgenius.com/pricing"
       ],
       "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
-      "assetStatus": "missing"
+      "assetStatus": "provider_mark_mapping_held",
+      "markSubject": "vendor:glossgenius",
+      "markReference": "https://cdn.prod.website-files.com/6292053974c40677f3ec8971/6931ecc523961c04e423951f_Webclip.jpg",
+      "markUse": "Reuse existing provider identity mark on applicable service/account/tier cards only; no claim of unique new asset, software screenshots, plan entitlement or commercial rights."
     },
     {
       "id": "MMV-050",
@@ -2401,14 +2808,17 @@
         "https://www.mangomint.com/blog/pricing-update-2026/"
       ],
       "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
-      "assetStatus": "missing",
+      "assetStatus": "provider_mark_mapping_held",
       "legacyPhoto": {
         "urls": [
           "https://images.ctfassets.net/oco7uqwlyque/7JwwoLuiO65O5nb0NODVOS/8f5cb96b1864991638566439d9cfa223/mt-blog-cover-new-pricing.png?w=1520&h=856&fl=progressive&q=90&fm=jpg&bg=transparent"
         ],
         "sharedWith": [],
         "use": "unverified_not_counted"
-      }
+      },
+      "markSubject": "vendor:mangomint",
+      "markReference": "https://www.mangomint.com/static/favicon-b7ed505e97f475ed5f3c02944a4fa411.ico",
+      "markUse": "Reuse existing provider identity mark on applicable service/account/tier cards only; no claim of unique new asset, software screenshots, plan entitlement or commercial rights."
     },
     {
       "id": "MMV-051",
@@ -2420,14 +2830,17 @@
         "https://www.joinblvd.com/pricing?fp_sid=20off"
       ],
       "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
-      "assetStatus": "missing",
+      "assetStatus": "provider_mark_mapping_held",
       "legacyPhoto": {
         "urls": [
           "https://s3.amazonaws.com/assets.blvd.co/social.png"
         ],
         "sharedWith": [],
         "use": "unverified_not_counted"
-      }
+      },
+      "markSubject": "vendor:boulevard",
+      "markReference": "https://www.joinblvd.com/favicons/apple-touch-icon.png",
+      "markUse": "Reuse existing provider identity mark on applicable service/account/tier cards only; no claim of unique new asset, software screenshots, plan entitlement or commercial rights."
     },
     {
       "id": "MMV-052",
@@ -2439,7 +2852,7 @@
         "https://www.aestheticrecord.com/pricing/"
       ],
       "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
-      "assetStatus": "missing",
+      "assetStatus": "provider_mark_mapping_held",
       "legacyPhoto": {
         "urls": [
           "https://www.aestheticrecord.com/wp-content/uploads/2025/10/Frame-1618878631.svg"
@@ -2448,7 +2861,10 @@
           "MMV-053"
         ],
         "use": "unverified_not_counted"
-      }
+      },
+      "markSubject": "vendor:aestheticrecord",
+      "markReference": "https://www.aestheticrecord.com/wp-content/uploads/2026/02/cropped-Untitled-design-1-180x180.png",
+      "markUse": "Reuse existing provider identity mark on applicable service/account/tier cards only; no claim of unique new asset, software screenshots, plan entitlement or commercial rights."
     },
     {
       "id": "MMV-053",
@@ -2460,7 +2876,7 @@
         "https://www.aestheticrecord.com/pricing/"
       ],
       "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
-      "assetStatus": "missing",
+      "assetStatus": "provider_mark_mapping_held",
       "legacyPhoto": {
         "urls": [
           "https://www.aestheticrecord.com/wp-content/uploads/2025/10/Frame-1618878631.svg"
@@ -2469,7 +2885,10 @@
           "MMV-052"
         ],
         "use": "unverified_not_counted"
-      }
+      },
+      "markSubject": "vendor:aestheticrecord",
+      "markReference": "https://www.aestheticrecord.com/wp-content/uploads/2026/02/cropped-Untitled-design-1-180x180.png",
+      "markUse": "Reuse existing provider identity mark on applicable service/account/tier cards only; no claim of unique new asset, software screenshots, plan entitlement or commercial rights."
     },
     {
       "id": "MMV-054",
@@ -2481,7 +2900,10 @@
         "https://webflow.glossgenius.com/pricing"
       ],
       "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
-      "assetStatus": "missing"
+      "assetStatus": "provider_mark_mapping_held",
+      "markSubject": "vendor:glossgenius",
+      "markReference": "https://cdn.prod.website-files.com/6292053974c40677f3ec8971/6931ecc523961c04e423951f_Webclip.jpg",
+      "markUse": "Reuse existing provider identity mark on applicable service/account/tier cards only; no claim of unique new asset, software screenshots, plan entitlement or commercial rights."
     },
     {
       "id": "MMV-055",
@@ -2493,7 +2915,10 @@
         "https://webflow.glossgenius.com/pricing"
       ],
       "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
-      "assetStatus": "missing"
+      "assetStatus": "provider_mark_mapping_held",
+      "markSubject": "vendor:glossgenius",
+      "markReference": "https://cdn.prod.website-files.com/6292053974c40677f3ec8971/6931ecc523961c04e423951f_Webclip.jpg",
+      "markUse": "Reuse existing provider identity mark on applicable service/account/tier cards only; no claim of unique new asset, software screenshots, plan entitlement or commercial rights."
     },
     {
       "id": "MMV-056",
@@ -2505,14 +2930,17 @@
         "https://pabau.com/pricing/"
       ],
       "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
-      "assetStatus": "missing",
+      "assetStatus": "provider_mark_mapping_held",
       "legacyPhoto": {
         "urls": [
           "https://pabau.com/wp-content/uploads/2026/03/Calendar-final-1.png"
         ],
         "sharedWith": [],
         "use": "unverified_not_counted"
-      }
+      },
+      "markSubject": "vendor:pabau",
+      "markReference": "https://pabau.com/wp-content/uploads/2024/11/pabau_favicon_final.webp",
+      "markUse": "Reuse existing provider identity mark on applicable service/account/tier cards only; no claim of unique new asset, software screenshots, plan entitlement or commercial rights."
     },
     {
       "id": "MMV-057",
@@ -2548,14 +2976,17 @@
         "https://www.cloudflare.com/products/registrar/"
       ],
       "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
-      "assetStatus": "missing",
+      "assetStatus": "provider_mark_mapping_held",
       "legacyPhoto": {
         "urls": [
           "https://www.cloudflare.com/preview.png"
         ],
         "sharedWith": [],
         "use": "unverified_not_counted"
-      }
+      },
+      "markSubject": "vendor:cloudflare",
+      "markReference": "https://www.cloudflare.com/favicon.ico",
+      "markUse": "Reuse existing provider identity mark on applicable service/account/tier cards only; no claim of unique new asset, software screenshots, plan entitlement or commercial rights."
     },
     {
       "id": "MMV-060",
@@ -2567,7 +2998,10 @@
         "https://quickbooks.intuit.com/pricing/"
       ],
       "requirement": "Authentic mark or authorized screenshot if relevant; not a product photo.",
-      "assetStatus": "missing"
+      "assetStatus": "provider_mark_mapping_held",
+      "markSubject": "vendor:quickbooksonline",
+      "markReference": "https://quickbooks.intuit.com/cas/dam/IMAGE/A5p4aLEuk/apple-touch-icon-76x76.png",
+      "markUse": "Reuse existing provider identity mark on applicable service/account/tier cards only; no claim of unique new asset, software screenshots, plan entitlement or commercial rights."
     },
     {
       "id": "MMV-061",
@@ -2659,7 +3093,7 @@
         "https://www.spaandequipment.com/collections/microdermabrasion-machines"
       ],
       "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
-      "assetStatus": "missing",
+      "assetStatus": "exact_reference_held",
       "legacyPhoto": {
         "urls": [
           "https://www.spaandequipment.com/cdn/shop/collections/29.png?v=1795623156"
@@ -2671,6 +3105,18 @@
           "MMV-019"
         ],
         "use": "unverified_not_counted"
+      },
+      "reference": {
+        "subject": "MMV-063",
+        "sourcePage": "https://skinact.com/products/skinact-microdermabrasion-crystal",
+        "referenceUrl": "https://skinact.com/cdn/shop/files/Screenshot2025-02-05at3.23.35PM.png?v=1738797845&width=1992",
+        "alt": "SkinAct Microdermabrasion Crystal bottle, SKU 16283; not for generic diamond-tip devices",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
       }
     },
     {
@@ -2683,7 +3129,19 @@
         "https://www.spaandequipment.com/products/round-5x-diopter-magnifying-lamp"
       ],
       "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
-      "assetStatus": "missing"
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "MMV-064",
+        "sourcePage": "https://skinact.com/products/round-5x-diopter-magnifying-lamp",
+        "referenceUrl": "https://skinact.com/cdn/shop/files/round-5x-diopter-magnifying-lamp7.jpg?v=1730483497&width=2000",
+        "alt": "Round 5x magnifying floor lamp, SKU 16173",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "MMV-065",
@@ -2719,7 +3177,19 @@
         "https://www.spaandequipment.com/products/sage-5x-diopter-led-magnifying-lamp"
       ],
       "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
-      "assetStatus": "missing"
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "MMV-066",
+        "sourcePage": "https://skinact.com/products/sage-5x-diopter-led-magnifying-lamp",
+        "referenceUrl": "https://skinact.com/cdn/shop/files/skinact-sage-5x-diopter-led-magnifying-lamp-main.jpg?v=1728926389&width=2000",
+        "alt": "Sage 5x magnifying lamp, wheeled floor stand",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "MMV-067",
@@ -2755,7 +3225,19 @@
         "https://www.spaandequipment.com/products/lago-pro-stool"
       ],
       "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
-      "assetStatus": "missing"
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "MMV-068",
+        "sourcePage": "https://skinact.com/products/lago-pro-stool",
+        "referenceUrl": "https://skinact.com/cdn/shop/files/260211_Lago_BLACK_SKU184189.jpg?v=1770841819&width=2400",
+        "alt": "Lago Pro Stool, black",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "MMV-069",
@@ -2767,7 +3249,19 @@
         "https://www.spaandequipment.com/products/esthetician-saddle-stool"
       ],
       "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
-      "assetStatus": "missing"
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "MMV-069",
+        "sourcePage": "https://skinact.com/products/esthetician-saddle-stool",
+        "referenceUrl": "https://skinact.com/cdn/shop/files/esthi-saddle-stool_white_8.jpg?v=1793056163&width=2400",
+        "alt": "Esthetician Saddle Stool, white",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "MMV-070",
@@ -2791,7 +3285,19 @@
         "https://www.spaandequipment.com/products/stainless-steel-salon-tray-on-wheels"
       ],
       "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
-      "assetStatus": "missing"
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "MMV-071",
+        "sourcePage": "https://skinact.com/products/stainless-steel-salon-tray-on-wheels",
+        "referenceUrl": "https://skinact.com/cdn/shop/files/salon-tray-cart-trolley-silver.webp?v=1763758791&width=2000",
+        "alt": "Stainless-steel single tray on wheeled base; page title overlaps legacy MMV-070; verify SKU before using for both",
+        "quality": "variant_check",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "MMV-072",
@@ -2803,7 +3309,19 @@
         "https://www.spaandequipment.com/products/moda-wooden-spa-trolley-cart-additional-colors-available"
       ],
       "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
-      "assetStatus": "missing"
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "MMV-072",
+        "sourcePage": "https://skinact.com/products/moda-wooden-spa-trolley-cart-additional-colors-available",
+        "referenceUrl": "https://skinact.com/cdn/shop/files/Moda_Trolley_Cart_BROWN_SKU17724_2.jpg?v=1793740601&width=2400",
+        "alt": "Moda brown wooden trolley, SKU 17724",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "MMV-073",
@@ -2815,7 +3333,19 @@
         "https://www.spaandequipment.com/products/pro-single-drawer-cart"
       ],
       "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
-      "assetStatus": "missing"
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "MMV-073",
+        "sourcePage": "https://skinact.com/products/pro-single-drawer-cart",
+        "referenceUrl": "https://skinact.com/cdn/shop/files/ProSingleDrawerCart_SKU18394_2.jpg?v=1792786971&width=2400",
+        "alt": "Pro Single Drawer Cart, SKU 18394",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "MMV-074",
@@ -2827,7 +3357,19 @@
         "https://www.spaandequipment.com/products/pro-double-drawer-cart"
       ],
       "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
-      "assetStatus": "missing"
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "MMV-074",
+        "sourcePage": "https://skinact.com/products/pro-double-drawer-cart",
+        "referenceUrl": "https://skinact.com/cdn/shop/files/Pro_Double_Drawer_Cart_SKU18395_3.jpg?v=1792785786&width=2400",
+        "alt": "Pro Double Drawer Cart, SKU 18395",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "MMV-075",
@@ -2863,7 +3405,19 @@
         "https://www.spaandequipment.com/products/skinact-portable-massage-bed-cover-3-sets"
       ],
       "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
-      "assetStatus": "missing"
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "MMV-076",
+        "sourcePage": "https://skinact.com/products/skinact-portable-massage-bed-cover-3-sets",
+        "referenceUrl": "https://skinact.com/cdn/shop/files/3-piece-face-cover.png?v=1719359271&width=1000",
+        "alt": "Three-set bed cover pack, SKU 16553",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened actual manufacturer image and matched product page; rights and exact supplied variant require review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "MMV-077",
@@ -3722,8 +4276,21 @@
       "label": "Examination gloves",
       "priority": "P1",
       "publication": "asset_category_only_not_purchase_rule",
-      "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
-      "assetStatus": "missing"
+      "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
+      "assetStatus": "external_pack_pending_ingest",
+      "representativePackAsset": {
+        "subject": "asset-category:examinationgloves",
+        "filename": "examination-gloves.webp",
+        "width": 309,
+        "height": 309,
+        "bytes": 17732,
+        "sha256": "0ab001348de4b313fb392ab3d2ad275b11a3cdcf7c39ae09b5bdcf9f0abd7545",
+        "alt": "Blue examination gloves",
+        "type": "representative_supply",
+        "rights": "own_generated_candidate",
+        "status": "external_pack_pending_ingest",
+        "proposedPath": "public/images/industry/supplies/examination-gloves.webp"
+      }
     },
     {
       "id": "asset-category:gauzepads",
@@ -3731,8 +4298,21 @@
       "label": "Gauze pads",
       "priority": "P1",
       "publication": "asset_category_only_not_purchase_rule",
-      "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
-      "assetStatus": "missing"
+      "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
+      "assetStatus": "external_pack_pending_ingest",
+      "representativePackAsset": {
+        "subject": "asset-category:gauzepads",
+        "filename": "gauze-pads.webp",
+        "width": 309,
+        "height": 309,
+        "bytes": 21204,
+        "sha256": "7178e146a7e423e36793bb31b2be971c8711b11ea8824565432e33f2d8e8153b",
+        "alt": "Stack of white gauze pads",
+        "type": "representative_supply",
+        "rights": "own_generated_candidate",
+        "status": "external_pack_pending_ingest",
+        "proposedPath": "public/images/industry/supplies/gauze-pads.webp"
+      }
     },
     {
       "id": "asset-category:cottonrounds",
@@ -3740,8 +4320,21 @@
       "label": "Cotton rounds",
       "priority": "P1",
       "publication": "asset_category_only_not_purchase_rule",
-      "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
-      "assetStatus": "missing"
+      "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
+      "assetStatus": "external_pack_pending_ingest",
+      "representativePackAsset": {
+        "subject": "asset-category:cottonrounds",
+        "filename": "cotton-rounds.webp",
+        "width": 310,
+        "height": 310,
+        "bytes": 14032,
+        "sha256": "1c873c6d3bead841a72a0184c47aa4fa0b3a646f1aab06354ef1d4006f6a3171",
+        "alt": "White cotton rounds",
+        "type": "representative_supply",
+        "rights": "own_generated_candidate",
+        "status": "external_pack_pending_ingest",
+        "proposedPath": "public/images/industry/supplies/cotton-rounds.webp"
+      }
     },
     {
       "id": "asset-category:facialsponges",
