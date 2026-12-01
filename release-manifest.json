@@ -1,5 +1,5 @@
 {
-  "about": "One entry per build of the application, newest first. Add an entry before you push to the test branch: the pipeline refuses a build without one. Rules: docs/working-agreement.md",
+  "about": "One entry per build of the application, newest first. Add an entry before you push to the test branch: the pipeline refuses a build without one. \"review\" is \"founder\" when there is something for him to look at, \"internal\" when nothing he can see changed. Rules: docs/working-agreement.md",
   "integrationBranch": "test",
   "timeZone": "America/New_York",
   "environments": {
@@ -16,10 +16,40 @@
   },
   "builds": [
     {
+      "build": 5,
+      "date": "2026-11-30",
+      "by": "Claude",
+      "title": "Engine build: what a lease really commits her to",
+      "review": "internal",
+      "engine": "1.7.4",
+      "guide": "2026-12-01.guide.17",
+      "library": "2026-11-30.library.8",
+      "whatsNew": [
+        "This is an engine build. Every screen looks the same as build 3.",
+        "A lease now has a total. For the Geneo X lease the engine knows the 24 payments of $999 still to come ($23,976) and reports them beside her cash, so a first payment of $2,999 no longer looks like the whole cost.",
+        "The microneedling note for a founder who answered \"Not sure yet\" or \"Other\" now reads: \"Confirm whether your license permits microneedling in your state before offering it.\" Estheticians keep their own note.",
+        "The label at the top of the screen and the build page now say when a build is internal, so you know there is nothing new to look at."
+      ],
+      "toTest": [
+        "Open the test address on your phone. The label at the top should say Test, Build 5, Internal.",
+        "There is nothing new to look at. Your review of build 3's screens still stands."
+      ],
+      "known": [
+        "The screens do not show the lease commitment yet. The engine reports it; the Money screen is ChatGPT's next work.",
+        "The screens do not yet show the engine's other notes: which services are not researched, which prices are only part of the cost, which tool covers which job.",
+        "Choosing a treatment we have not researched, such as muscle stimulation, still leads nowhere: no equipment to explore and no cost to plan with. This is why Candle 01 is reopened.",
+        "Every listed price was last checked on November 30. On January 1 they will all be marked for a recheck unless the monthly price check is switched on before then.",
+        "On Today, the road fills the first phone screen. Your next move starts just below it.",
+        "\"Send me a link\" by email may fail at this address until its bot check is set to allow test.medspamilestone.com.",
+        "The old workspace is still linked from two places in Practice."
+      ]
+    },
+    {
       "build": 4,
       "date": "2026-11-30",
       "by": "Claude",
       "title": "Engine build: eight wrong answers fixed. The screens are unchanged",
+      "review": "internal",
       "engine": "1.7.3",
       "guide": "2026-12-01.guide.16",
       "library": "2026-11-30.library.8",
@@ -57,6 +87,7 @@
       "date": "2026-11-30",
       "by": "Claude",
       "title": "The questionnaire is spacious again",
+      "review": "founder",
       "engine": "1.7.2",
       "guide": "2026-11-30.guide.15",
       "library": "2026-11-30.library.8",
@@ -85,6 +116,7 @@
       "date": "2026-11-30",
       "by": "ChatGPT and Claude",
       "title": "The approved road on Today, and a questionnaire that fits the phone",
+      "review": "founder",
       "engine": "1.7.2",
       "guide": "2026-11-30.guide.15",
       "library": "2026-11-30.library.8",
@@ -117,6 +149,7 @@
       "date": "2026-11-30",
       "by": "Claude",
       "title": "The whole application in one place, with a build label",
+      "review": "founder",
       "engine": "1.7.2",
       "guide": "2026-11-30.guide.15",
       "library": "2026-11-30.library.8",

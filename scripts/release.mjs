@@ -51,6 +51,7 @@ export function checkManifest(manifest, actual) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(b.date || '')) errors.push(name + 'the date is written YYYY-MM-DD.');
     if (!text(b.by)) errors.push(name + 'say who made it.');
     if (!text(b.title)) errors.push(name + 'give it a title.');
+    if (b.review !== 'founder' && b.review !== 'internal') errors.push(name + 'say whether it is for the founder to review ("founder") or changes nothing he can see ("internal").');
     if (!list(b.whatsNew) || !b.whatsNew.length) errors.push(name + 'say what is new.');
     if (!list(b.toTest) || !b.toTest.length) errors.push(name + 'say what the founder should test.');
     if (!list(b.known)) errors.push(name + 'list the known limitations, or leave the list empty.');
@@ -98,7 +99,7 @@ export function stamp(manifest, { environment, commit, at, previous }) {
   if (!env) throw new Error('Unknown environment: ' + environment);
   return {
     environment, label: env.label, url: env.url,
-    build: top.build, title: top.title, deployedAt: at, commit, previous: Number.isInteger(previous) ? previous : null,
+    build: top.build, title: top.title, review: top.review, deployedAt: at, commit, previous: Number.isInteger(previous) ? previous : null,
     engine: top.engine, guide: top.guide, library: top.library,
     whatsNew: top.whatsNew, toTest: top.toTest, known: top.known,
     history: manifest.builds.slice(0, 12).map(b => ({ build: b.build, date: b.date, by: b.by, title: b.title, whatsNew: b.whatsNew }))
@@ -113,12 +114,13 @@ export function emailFor(info, zone) {
   const subject = 'Medspa Milestone | New Test Build ' + info.build;
   const time = when(info.deployedAt, zone), short = String(info.commit).slice(0, 7);
   const sections = [['What changed', info.whatsNew], ['What to test', info.toTest], ['Known issues', info.known.length ? info.known : ['None known.']]];
-  const text = [info.title, '', 'Open it: ' + info.url, 'Build details: ' + info.url + '/build', '']
+  const internal = info.review === 'internal', aside = 'Internal build: nothing new for you to review.';
+  const text = [info.title].concat(internal ? ['', aside] : []).concat(['', 'Open it: ' + info.url, 'Build details: ' + info.url + '/build', ''])
     .concat(...sections.map(([h, items]) => [h.toUpperCase(), ...items.map(x => '- ' + x), '']))
     .concat(['Build ' + info.build + ' on ' + info.label + ', deployed ' + time, 'Commit ' + short + ' | engine ' + info.engine + ' | ' + info.guide + ' | ' + info.library]).join('\n');
   const html = '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#2f2d29;max-width:560px">' +
     '<p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7a6a45;margin:0 0 6px">' + esc(info.label) + ' build ' + info.build + '</p>' +
-    '<h1 style="font-size:20px;margin:0 0 14px">' + esc(info.title) + '</h1>' +
+    '<h1 style="font-size:20px;margin:0 0 14px">' + esc(info.title) + '</h1>' + (internal ? '<p style="margin:0 0 14px;color:#6b675f">' + aside + '</p>' : '') +
     '<p style="margin:0 0 18px"><a href="' + esc(info.url) + '" style="display:inline-block;background:#35332e;color:#fffdf9;text-decoration:none;padding:11px 18px;border-radius:999px">Open the test application</a></p>' +
     sections.map(([h, items]) => '<h2 style="font-size:15px;margin:18px 0 6px">' + esc(h) + '</h2><ul style="margin:0;padding-left:20px">' + items.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>').join('') +
     '<p style="font-size:13px;color:#6b675f;margin:22px 0 0">Build ' + info.build + ', deployed ' + esc(time) + '.<br>Commit ' + esc(short) + ' · engine ' + esc(info.engine) + ' · ' + esc(info.guide) + ' · ' + esc(info.library) + '<br><a href="' + esc(info.url) + '/build" style="color:#6b675f">Build details</a></p></div>';

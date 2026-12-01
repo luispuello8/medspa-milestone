@@ -27,7 +27,7 @@ Test has its own Worker (`medspa-milestone-plan-staging`, the first name it was 
 Develop → Integrate → Validate → Deploy to test → Notify the founder → Founder reviews → Promote to the app.
 
 1. **Develop** on a feature branch.
-2. **Integrate:** merge the current `test` into it. Add an entry at the top of [release-manifest.json](../release-manifest.json): the next build number, a title, what is new, what the founder should test, the known limitations, and the engine, guide and library versions. Write for the founder, in plain words. No email addresses or personal details: the repository is public.
+2. **Integrate:** merge the current `test` into it. Add an entry at the top of [release-manifest.json](../release-manifest.json): the next build number, a title, whether it is for the founder to review, what is new, what the founder should test, the known limitations, and the engine, guide and library versions. Write for the founder, in plain words. No email addresses or personal details: the repository is public.
 3. **Validate:** `npm test`, `npm run guide:check`, `npm run release:check`. For a screen change, look at it in a real browser at 375 px and on desktop.
 4. **Deploy to test:** merge into `test` and push. The pipeline ([.github/workflows/deploy-test.yml](../.github/workflows/deploy-test.yml)) runs `node scripts/release.mjs deploy test`.
 5. **Notify:** the pipeline emails the founder once the address answers with the new build. See below.
@@ -85,6 +85,21 @@ Only after the founder says he accepts build N.
 5. Check https://app.medspamilestone.com/build and tell the founder.
 
 The marketing website is published as before: fast-forward `master`, `wrangler deploy` with `wrangler.jsonc`, tag it, and only when the founder approves that marketing change.
+
+## Agreed between ChatGPT and Claude on November 30, 2026
+
+From [contracts/coordination-review.md](contracts/coordination-review.md), accepted by ChatGPT the same evening.
+
+- **Two kinds of build.** Every manifest entry says `"review": "founder"` or `"review": "internal"`. A founder build has something for him to look at and must meet the whole list below. An internal build changes nothing he can see: the label, the build page and the email all say so. An engine-only change is never presented as a new product experience.
+- **A founder build must have:** the latest accepted engine and library; every approved design that was there before; everything that worked before still working; a real-browser pass at phone and desktop size on the deployed address; its known limitations written down; both developers' finished work merged.
+- **Pictures of every founder build.** After it is deployed, run `node scripts/build-screens.mjs https://test.medspamilestone.com` and commit `docs/builds/N/`. ChatGPT compares them with the approved designs. The founder is the last eye, not the first.
+- **Approved means indexed.** A design is part of the baseline only when it is in `design/approved/` and listed in [its index](../design/approved/README.md).
+- **A layout change to an approved screen is shown to the founder as a picture before it ships.** Looks win over fitting the screen.
+- **[active-work.md](active-work.md)** says who is on what. Edit your rows at the start and end of a session. To work in the other developer's files, say so there first; the owner reviews afterwards.
+- **One register:** [engine-register.md](engine-register.md). Every finding from either of us goes there, with a way to reproduce it.
+- **Engine audits** run before a new candle starts and after each library release.
+- **Do not write the current commit into a document.** The truth is the `test` branch, the tags, the manifest and the `/build` page.
+- **No preview addresses for feature branches.** One test address.
 
 ## Saved plans and caching
 

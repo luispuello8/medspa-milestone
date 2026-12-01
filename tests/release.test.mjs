@@ -25,6 +25,8 @@ test('a build entry that misstates the engine, or goes backwards, is refused', (
   const thin = copy(); thin.builds[0].whatsNew = []; thin.builds[0].toTest = [];
   const said = checkManifest(thin).join(' ');
   assert.match(said, /say what is new/); assert.match(said, /what the founder should test/);
+  const kind = copy(); delete kind.builds[0].review;
+  assert.match(checkManifest(kind).join(' '), /for the founder to review/);
   const gap = copy(); gap.builds.unshift({ ...gap.builds[0], build: gap.builds[0].build + 2 });
   assert.match(checkManifest(gap).join(' '), /no gaps or repeats/);
 });
@@ -92,6 +94,11 @@ test('the email after a test deploy has the link, the notes and the build', () =
     assert.ok(body.includes(HEAD.slice(0, 7)));
   }
   assert.ok(mail.text.includes(info.whatsNew[0]) && mail.text.includes(info.toTest[0]));
+  // An internal build still reaches him, and says at the top that there is nothing to review.
+  const quiet = emailFor({ ...info, review: 'internal' }, manifest.timeZone), loud = emailFor({ ...info, review: 'founder' }, manifest.timeZone);
+  assert.equal(quiet.subject, loud.subject);
+  assert.ok(quiet.text.includes('nothing new for you to review') && quiet.html.includes('nothing new for you to review'));
+  assert.ok(!loud.text.includes('nothing new for you to review'));
 });
 
 test('both application pages show the label, and the build page exists', () => {

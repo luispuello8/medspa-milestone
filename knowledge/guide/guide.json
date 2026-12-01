@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-01.guide.16",
+  "id": "2026-12-01.guide.17",
   "reviewBy": "2027-05-29",
   "areas": [
     {
@@ -1843,7 +1843,27 @@
         "all": [
           {
             "role": [
-              "esthetician",
+              "esthetician"
+            ]
+          },
+          {
+            "service": [
+              "micro"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp:scope-micro-license",
+      "title": "Microneedling",
+      "kind": "scope",
+      "scope": true,
+      "note": "Confirm whether your license permits microneedling in your state before offering it.",
+      "appliesWhen": {
+        "all": [
+          {
+            "role": [
               "other",
               "unsure"
             ]

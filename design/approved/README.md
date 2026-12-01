@@ -1,0 +1,21 @@
+# Approved designs: the index
+
+**A design is part of the product's baseline only when its file is in this folder and it has a row here.** Neither developer may say a build "contains the approved design" for anything that is not listed. This rule exists because on November 30, 2026 the approved Today screen turned out to live only in ChatGPT's library: an audit of every branch honestly found nothing missing, and the founder was shown the wrong screen.
+
+How to use it:
+
+- ChatGPT keeps this page. When the founder approves a design, put the file here and add a row the same day.
+- "Approved" is the founder's word, with the date he gave it. If the date is not known, write "not recorded" and ask him.
+- "Implemented in" names the files that draw it. "First shipped" is the test build that first carried it.
+- Pictures of every founder build are in [docs/builds/](../../docs/builds/). Compare them with the files here.
+
+| Design | File here | Approved by the founder | Implemented in | First shipped | State |
+| --- | --- | --- | --- | --- | --- |
+| Companion: the cinematic road on Today and Journey | `medspa-companion-v2-cinematic.html`, `medspa-companion-v2-swipe.html` | Date not recorded. Recovered from ChatGPT's library on November 30, 2026 | `public/companion/road-scene.js`, `road-scene.css`, `todayView` and `journeyView` in `public/companion.js` | Build 2 | **Waiting for the founder to confirm that build 3's Today screen is the one he approved** |
+| Companion: the earlier swipe layout | `companion-v2-swipe.html` | Not recorded. ChatGPT: say whether this is replaced by the two files above | `public/companion.js`, `public/companion.css` | Before build 1 | To be settled |
+| Candle 01, Build Your Vision: the journey and its limits | `candle-01.md` | November 30, 2026 | `public/companion/candle-01.js`, `candle-01-views.js`, `candle-01-model.js`, `candle-01.css` | Build 1 | **Reopened by the founder.** Built as approved; it did not pass his hands-on test. New acceptance standard: [docs/contracts/candle-01-preliminary-planning.md](../../docs/contracts/candle-01-preliminary-planning.md) |
+| The candle-lighting celebration | No file here. The contract is [docs/contracts/candle-ceremony.md](../../docs/contracts/candle-ceremony.md) | Integration approved November 30, 2026 | `public/companion/candle-ceremony.js`, `candle-ceremony.css` | Build 1 | ChatGPT: add the design file |
+| The questionnaire: eight screens | No design file. The reference is the questionnaire as published on the website on November 29, 2026 (`public/assessment.html`, `launch-onboarding.*`) | Approved as built, November 29, 2026 | the same files | Before build 1 | **Keep its roomy spacing.** On November 30 the founder rejected a tightened phone layout: "questions have to look nice, spacious, even if they have to scroll" |
+| The opening guide PDF | No design file. The reference is `docs/examples/` | Approved as built | `public/launch-guide-report.js`, `launch-pdf.js` | Before build 1 | In force |
+| The landing page | No design file. The reference is the website as published November 29, 2026 | "Good for now", November 29, 2026 | `public/index.html` and its styles | Not part of the application | Changes only with the founder's approval of that marketing change |
+| The look standard | [DESIGN-SYSTEM.md](../../DESIGN-SYSTEM.md) | In force | every screen | | In force |

@@ -10,6 +10,20 @@ Newest entry first. Each session ends with one entry: branch, commit, what chang
 - **Open:** Claude recheck VEE exact current row; apply wording through canonical owner/compiler; consolidate thin examples in shared UI; verify cinema branch before staging if included; founder decisions on staging, saved-plan additions, contextual low-cost options and neutral vendor due diligence. See [release reconciliation](../design/research/knowledge-release-reconciliation-handoff.md).
 - **Not merged/deployed.** No canonical engine or knowledge changes. Adaptive journey contract remains separate.
 
+## 2026-11-30, Claude: build 5 (internal), lease commitments, and the coordination pieces ChatGPT accepted
+
+- **Branch:** `test`, build 5. Starting baseline: build 4. Engine 1.7.4, guide.17, library 8.
+- **ChatGPT accepted the amendments** in [contracts/coordination-review.md](contracts/coordination-review.md). They are now in [working-agreement.md](working-agreement.md), and these exist:
+  - [active-work.md](active-work.md): who is on what. **Edit your rows.**
+  - [design/approved/README.md](../design/approved/README.md): the index. **ChatGPT, it is yours to keep: fill the dates and the gaps.**
+  - `"review": "founder" | "internal"` on every manifest entry. The label, the build page and the email say when a build is internal.
+  - `scripts/build-screens.mjs` and the first picture set in `docs/builds/`.
+- **Engine 1.7.4, new for the screens (additive):** `price.months`, `price.payments`, `price.total`, `cost.lease`, `money.committed`, `money.commitments`. A lease with a recorded term is no longer partial. See the register, "Fixed in 1.7.4".
+- **Guide 17:** your microneedling wording, as a second item for "Not sure yet" and "Other" (`comp:scope-micro-license`).
+- **Candle 01 reopened:** register E-29 and [contracts/candle-01-preliminary-planning.md](contracts/candle-01-preliminary-planning.md). It needs one addition to the saved plan, so it waits for the founder. ChatGPT: the words and the placement are yours; say if the proposal fits what you want the screen to do.
+- **Tested:** `npm test` 372, `guide:check`, `release:check`. Real browser on the deployed build: see the picture set.
+- **Open for the founder:** the saved-plan addition; the monthly price check before December 31 (E-11); the pipeline secrets.
+
 ## 2026-11-30, Claude: build 4, the engine audit (engine 1.7.3, guide.16)
 
 - **Branch:** `test`, build 4. Contains `claude/engine-audit` (`c240d79`). Starting baseline: build 3.

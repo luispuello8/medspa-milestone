@@ -282,8 +282,10 @@ test('reaching: the engine says which services to hold, says why, and moves noth
 test('a founder who is not sure of her own license is told the most to confirm, not the least', () => {
   const services = ['micro', 'inject', 'devices'];
   const sure = comply(build(A({ role: 'esthetician', services }), begin())), unsure = comply(build(A({ role: 'unsure', services }), begin())), other = comply(build(A({ role: 'other', services }), begin()));
-  for (const id of ['scope-micro', 'scope-inject', 'scope-devices', 'pro-liability', 'supervision']) { assert.ok(unsure.includes(id), 'not sure yet: ' + id); assert.ok(other.includes(id), 'planning with a provider: ' + id); }
-  assert.ok(sure.every(id => unsure.includes(id)), 'nothing an esthetician is asked is missing for her');
+  for (const id of ['scope-micro-license', 'scope-inject', 'scope-devices', 'pro-liability', 'supervision']) { assert.ok(unsure.includes(id), 'not sure yet: ' + id); assert.ok(other.includes(id), 'planning with a provider: ' + id); }
+  // The microneedling question reaches her in words that fit someone who has not named a license (guide 17).
+  assert.ok(sure.every(id => unsure.includes(id === 'scope-micro' ? 'scope-micro-license' : id)), 'nothing an esthetician is asked is missing for her');
+  assert.ok(!unsure.includes('scope-micro') && !sure.includes('scope-micro-license'), 'and each sees one microneedling question, not two');
   assert.ok(!unsure.includes('malpractice'));
 });
 
@@ -297,11 +299,23 @@ test('a number that is only part of the cost is counted, and her money is never 
   // The Face Reality record is a training fee; its own page says products are extra.
   g = build(a, G.choose(p, K, 'dec:skincare', 'facereality', TODAY));
   assert.deepEqual([need(g, 'skincare').cost.value, need(g, 'skincare').cost.partial, g.money.planned, ids(g.money.partial), g.money.complete], [800, 'part', 1279, ['skincare'], false]);
-  // A lease is counted at its first payment and its monthly amount. The total is not known to us, and we do not say otherwise.
-  p = G.setBuy(G.setTreatmentIntent(p, K, 'trt:hydro', 'open', TODAY), K, 'hydro', { product: 'MMV-014' }, TODAY);
+  // A lease whose term the research recorded. The first payment is cash now; the 24 payments still to come
+  // are reported apart from her cash, so she sees what she is signing for before she signs.
+  p = G.setCapital(G.setBuy(G.setTreatmentIntent(p, K, 'trt:hydro', 'open', TODAY), K, 'hydro', { product: 'MMV-014' }, TODAY), 10000, TODAY);
   g = build(a, p);
-  assert.deepEqual([need(g, 'hydro').cost.value, need(g, 'hydro').cost.monthly, need(g, 'hydro').cost.partial], [2999, 999, 'lease']);
-  assert.deepEqual([ids(g.money.partial), g.money.complete], [['hydro'], false]);
+  assert.deepEqual([need(g, 'hydro').cost.value, need(g, 'hydro').cost.monthly, need(g, 'hydro').cost.partial], [2999, 999, '']);
+  assert.deepEqual(need(g, 'hydro').cost.lease, { months: 24, monthly: 999, payments: 23976, total: 26975 });
+  assert.deepEqual([g.money.committed, g.money.commitments.map(c => [c.need.id, c.months, c.monthly, c.payments, c.total])], [23976, [['hydro', 24, 999, 23976, 26975]]]);
+  assert.equal(g.money.left, 10000 - g.money.known, 'her cash is counted as before: the commitment is beside it, not hidden in it');
+  assert.ok(g.money.subscriptions.some(s => s.need.id === 'hydro' && s.monthly === 999), 'and the payment is in her monthly bills');
+  assert.deepEqual(ids(g.money.partial), []);
+  // The same lease with no term on record: counted at its first payment, never called whole, and no total is invented.
+  const K2 = JSON.parse(JSON.stringify(K)); delete K2.catalog.records.find(r => r.id === 'MMV-014').leaseMonths;
+  const g2 = G.build({ answers: a, progress: p, knowledge: K2, asOf: TODAY }), h2 = g2.shop.needs.find(n => n.id === 'hydro');
+  assert.deepEqual([h2.cost.partial, h2.cost.lease, g2.money.committed, ids(g2.money.partial), g2.money.complete], ['lease', undefined, 0, ['hydro'], false]);
+  // A term that is not a whole number of months on a lease is refused when the knowledge is checked.
+  const K3 = JSON.parse(JSON.stringify(K)); K3.catalog.records.find(r => r.id === 'MMV-012').leaseMonths = 24;
+  assert.match(G.validateKnowledge(K3).errors.join(' '), /MMV-012: leaseMonths/);
   // The same machine at a listed cash price is whole.
   g = build(a, G.setBuy(p, K, 'hydro', { product: 'MMV-012' }, TODAY));
   assert.deepEqual([need(g, 'hydro').cost.partial, g.money.partial, g.money.complete], ['', [], true]);

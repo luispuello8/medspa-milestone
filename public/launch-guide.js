@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.3';
+  var VERSION = '1.7.4';
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var arr = function (v) { return Array.isArray(v) ? v : []; };
   var obj = function (v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; };
@@ -264,6 +264,7 @@
       catIds[r.id] = true; url(r.source, r.id + ' source'); url(r.photo, r.id + ' photo');
       ['upfront', 'monthly', 'regular'].forEach(function (key) { if (r[key] !== null && !(typeof r[key] === 'number' && r[key] >= 0)) errors.push(r.id + ': ' + key + ' must be a number or null'); });
       if (r.partial !== undefined && r.partial !== true) errors.push(r.id + ': partial is true or left out');
+      if (r.leaseMonths !== undefined && !(Number.isInteger(r.leaseMonths) && r.leaseMonths > 0 && /lease/i.test(r.basis || '') && typeof r.monthly === 'number')) errors.push(r.id + ': leaseMonths is a whole number of months on a lease with a monthly payment');
     });
     var serviceIds = Object.create(null), treatmentIds = Object.create(null);
     arr(k.services).forEach(function (sv) {
@@ -387,7 +388,13 @@
   function price(r) {
     if (!r) return { kind: 'quote' };
     var basis = r.basis || '';
-    if (/lease/i.test(basis)) return { kind: 'lease', upfront: r.upfront, monthly: r.monthly, note: basis };
+    /* A lease is the first payment and then a payment every month. When the research recorded the term,
+       the payments still to come and the whole commitment are known too. Nothing is assumed when it did not. */
+    if (/lease/i.test(basis)) {
+      var months = Number.isInteger(r.leaseMonths) && r.leaseMonths > 0 && typeof r.monthly === 'number' ? r.leaseMonths : null;
+      var payments = months ? Math.round(r.monthly * months * 100) / 100 : null;
+      return { kind: 'lease', upfront: r.upfront, monthly: r.monthly, months: months, payments: payments, total: months ? Math.round(((r.upfront || 0) + payments) * 100) / 100 : null, note: basis };
+    }
     if (r.upfront === null && r.monthly === null) return { kind: 'quote', note: basis };
     if (r.upfront === null) return { kind: 'monthly', monthly: r.monthly, note: basis };
     if (r.monthly !== null) return { kind: 'setup', upfront: r.upfront, monthly: r.monthly, note: basis };
@@ -462,9 +469,12 @@
       else if (b && own(b, 'listed') && (b.orderedOn || committed)) cost = { kind: 'listed-paid', value: b.listed, monthly: 0, promo: null, stale: false, checkedOn: b.orderedOn || '' };
       else if (live && pr && pr.kind !== 'quote') cost = { kind: committed ? 'listed-paid' : 'listed', value: pr.upfront || 0, monthly: 0, promo: pr.promo === null || pr.promo === undefined ? null : pr.promo, stale: pr.stale && !committed, checkedOn: pr.checkedOn,
         /* The number is real and it is not the whole cost: the first payment of a lease, or a fee with the goods extra. */
-        partial: pr.kind === 'lease' ? 'lease' : record.partial === true ? 'part' : '' };
+        partial: pr.kind === 'lease' ? (pr.months ? '' : 'lease') : record.partial === true ? 'part' : '' };
       else if (live) cost = { kind: 'unknown', value: null, monthly: 0 };
       if (live && !held && pr && pr.monthly) cost.monthly = pr.monthly;
+      /* What she signs for beyond today's payment. Kept apart from her cash: it is owed over months, not now.
+         Only at the listed terms; a quote she was given has its own terms, which we do not know. */
+      if (live && !held && pr && pr.kind === 'lease' && pr.months && ['listed', 'listed-paid', 'paid'].indexOf(cost.kind) >= 0) cost.lease = { months: pr.months, monthly: pr.monthly, payments: pr.payments, total: pr.total };
       var candidates = Object.keys(progress.compare[n.id] || {}).filter(function (pid) { return index[pid] && !(b && b.product === pid); }).map(function (pid) { var c = progress.compare[n.id][pid]; return { id: pid, record: index[pid], price: priceAt(index[pid], asOf), quote: own(c, 'quote') ? c.quote : null, quotedOn: c.quotedOn || '', validUntil: c.validUntil || '', expired: lapsed(c), note: c.note || '' }; });
       /* Which quote is lowest, said only when it can be: at least two quotes that still stand, and one
          strictly below the rest. A listed price is never set against a quote. */
@@ -584,7 +594,7 @@
   /* Her money: actual spending, confirmed quotes, advertised prices and everything still
      unknown, kept apart. An unknown is never a zero. */
   function buildMoney(shop, progress) {
-    var out = { capital: progress.capital, spent: 0, quoted: 0, planned: 0, promo: 0, monthlyPlan: 0, spentAtList: 0, unpriced: [], unchosen: [], unchecked: [], partial: [], subscriptions: [], lines: [], history: [], late: [], expired: [], stale: [] };
+    var out = { capital: progress.capital, spent: 0, quoted: 0, planned: 0, promo: 0, monthlyPlan: 0, spentAtList: 0, unpriced: [], unchosen: [], unchecked: [], partial: [], subscriptions: [], lines: [], history: [], late: [], expired: [], stale: [], committed: 0, commitments: [] };
     shop.needs.forEach(function (n) {
       var c = n.cost, s = n.state;
       // Money already spent stays spent, whatever happens to the plan afterwards.
@@ -603,10 +613,11 @@
       else if (c.kind === 'expired') { out.unpriced.push(n); out.expired.push(n); }
       else if (c.kind === 'unknown') out.unpriced.push(n);
       if (c.monthly) { out.monthlyPlan += c.monthly; out.subscriptions.push({ need: n, monthly: c.monthly }); }
+      if (c.lease) { out.committed += c.lease.payments; out.commitments.push({ need: n, months: c.lease.months, monthly: c.lease.monthly, payments: c.lease.payments, total: c.lease.total }); }
       if (n.late) out.late.push(n);
       out.lines.push(n);
     });
-    ['spent', 'quoted', 'planned', 'promo', 'monthlyPlan'].forEach(function (f) { out[f] = Math.round(out[f] * 100) / 100; });
+    ['spent', 'quoted', 'planned', 'promo', 'monthlyPlan', 'committed'].forEach(function (f) { out[f] = Math.round(out[f] * 100) / 100; });
     out.known = Math.round((out.spent + out.quoted + out.planned) * 100) / 100;
     out.left = out.capital === null ? null : Math.round((out.capital - out.known) * 100) / 100;
     // A lease counted at its first payment, or a fee whose goods are extra, is a known number and an unfinished one.

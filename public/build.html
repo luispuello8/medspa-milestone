@@ -62,6 +62,7 @@
       '<section class="card"><dl>' +
         '<dt>Environment</dt><dd>' + esc(b.label) + '</dd>' +
         '<dt>Build</dt><dd>' + esc(b.build) + '</dd>' +
+        '<dt>Kind</dt><dd>' + (b.review === 'internal' ? 'Internal. Nothing new to review' : 'For your review') + '</dd>' +
         '<dt>Deployed</dt><dd>' + esc(when(b.deployedAt)) + '</dd>' +
         '<dt>Commit</dt><dd>' + (/^[0-9a-f]{40}$/.test(commit) ? '<a href="https://github.com/luispuello8/medspa-milestone/commit/' + commit + '" rel="noopener">' + short + '</a>' : esc(short || 'unknown')) + '</dd>' +
         '<dt>Engine</dt><dd>MMGuide ' + esc(running.engine || b.engine) + '</dd>' +

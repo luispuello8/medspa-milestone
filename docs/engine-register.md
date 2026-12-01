@@ -31,6 +31,17 @@ Six founders were taken through the real engine from their assessment answers an
 | E-07 | Wrong customer outcome | A number that was only part of a cost was treated as the whole price. Face Reality's $800 is a training fee and its page says products are extra: choosing it made her money read complete, while Circadia (no public price) read incomplete. A lease was counted at its first payment | Reproduced. Test "a number that is only part of the cost…" | The option with a hidden cost looked like the finished budget | `cost.partial` (`'part'` or `'lease'`) and `money.partial`. Her money is never complete while one is in her plan. The ledger record carries `partial: true`. See E-10 for what is still open on leases |
 | E-08 | Wrong customer outcome | A tool chosen for booking that also keeps clinical records (Aesthetic Record) left "Clinical records" on her list as a separate purchase | Reproduced. Test "a tool chosen for one job is not offered again…" | An invitation to buy the same platform twice | `need.coveredBy` names the tool. The need moves to "already have" on her list and out of the amounts still to choose |
 
+### Fixed in 1.7.4 (build 5)
+
+- **E-10, the engine's part.** A lease whose term is on record now has a total. `price` gives `months`, `payments` and `total`; a need gives `cost.lease`; money gives `money.committed` and `money.commitments`, apart from her cash. `money.left` is unchanged, and the payment stays in her monthly bills. Reproduced before and after: Geneo X Lease2Own with $10,000 to invest reads $7,001 left and $23,976 committed. Test "a number that is only part of the cost…". Two ledger records carry `leaseMonths: 24`, taken from their own "24-month lease-to-own" wording. **Still open:** ChatGPT confirms the terms and adds any other lease; the Money screen shows the commitment. A lease with no term on record stays partial, as in 1.7.3.
+- **E-05, the wording.** ChatGPT read guide 16 and asked for a microneedling note that fits a founder who has not named a license. Guide 17: estheticians keep `comp:scope-micro`; "Not sure yet" and "Other" see `comp:scope-micro-license`, "Confirm whether your license permits microneedling in your state before offering it." Each sees one microneedling question.
+
+### Raised after the audit
+
+| Id | Severity | What happens | Evidence | Customer impact | Proposed fix | Owner | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| E-29 | Wrong customer outcome | A treatment with no purchasing research is a dead end. She can open it and cannot explore equipment, record what she owns for it, add her own product, enter an allowance or see what it does to her money | The founder's hands-on test of build 3, November 30: muscle stimulation. Confirmed in the engine: no need exists for it, and `setBuy` refuses an id that is not a researched need | Four of six services. Candle 01 is reopened because of it | [contracts/candle-01-preliminary-planning.md](contracts/candle-01-preliminary-planning.md): a planning line per treatment, her own product and allowance, a preview. One addition to the saved plan | Founder (approval), Claude (engine), ChatGPT (screens, research) | Proposal written. Waiting for the founder |
+
 ### Open, by priority
 
 | Id | Severity | What happens | Evidence | What it means for her | Proposed fix | Owner | Status |
