@@ -16,6 +16,30 @@
   },
   "builds": [
     {
+      "build": 9,
+      "date": "2026-12-01",
+      "by": "ChatGPT",
+      "title": "Imagine, personalize and price your starting vision",
+      "review": "founder",
+      "engine": "1.7.8",
+      "guide": "2026-12-01.guide.17",
+      "library": "2026-12-01.library.9",
+      "whatsNew": [
+        "Explore service scenes, browse brands as cards or a list, and reveal your opening menu before you decide on prices.",
+        "Name an unresearched machine, enter an estimate or supplier quote, and see its impact before saving. Money shows actual payments and future lease payments separately."
+      ],
+      "toTest": [
+        "Choose Body treatments, then Muscle stimulation. In Personalize open Equipment and costs. Enter an estimate, cancel the preview, then repeat and save. Check Money and reopen the plan.",
+        "Pick a facial brand and a device, compare their details, then save your vision with a treatment price left undecided."
+      ],
+      "known": [
+        "Editorial service images are generated. Product images require their own usage review.",
+        "The new purchasing research is a draft. No automatic alternatives or opening-date adjustments.",
+        "Full attention and transition selection still await engine support. Lease amounts use recorded advertised terms, not a signed contract balance.",
+        "Existing shared-test bot-check and production plan-format limitations from Build 8 still apply."
+      ]
+    },
+    {
       "build": 8,
       "date": "2026-11-30",
       "by": "Claude",

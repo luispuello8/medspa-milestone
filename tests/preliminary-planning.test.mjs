@@ -281,7 +281,9 @@ test('a plan saved by engine 1.7.4 builds the same on this engine, apart from wh
   assert.ok(base.plans.length >= 10);
   for (const x of base.plans) {
     assert.deepEqual(G.normalize(x.progress), x.progress, x.name + ': her saved plan reads back unchanged');
-    const g = build(x.answers, x.progress, K, base.asOf);
+    // Compare the same knowledge on both engines. Library 9 added only editorial images.
+    const legacyKnowledge = {...K,libraryId:'2026-11-30.library.8',images:{}};
+    const g = build(x.answers, x.progress, legacyKnowledge, base.asOf);
     assert.equal(hashOf(g), x.fingerprint, x.name + ': everything 1.7.4 said, this engine says');
     // What is new starts neutral: no allowance, nothing outside, nothing to place.
     assert.deepEqual([g.money.estimated, g.money.estimates, g.money.estimatedOutside, g.money.leftAfterEstimates, g.shop.reconcile, g.money.kinds.listed], [0, [], 0, g.money.left, [], g.money.planned], x.name);

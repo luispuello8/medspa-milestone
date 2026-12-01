@@ -150,7 +150,8 @@
     savedEl.classList.add('is-on');
     clearTimeout(savedTimer); savedTimer = setTimeout(function () { savedEl.classList.remove('is-on'); }, 1400);
   }
-  function guide() { return G.build({ answers: state.answers, progress: state.guide, knowledge: GK, asOf: today() }); }
+  function engineInput() { return { answers: state.answers, progress: state.guide, knowledge: GK, asOf: today() }; }
+  function guide() { return G.build(engineInput()); }
   /* A small picture for a row: our own picture of the item, the company's mark for software, or the drawing. */
   function thumb(rec, artName, cls) { return picOf(rec, artName) ? photo(rec, artName, cls || 'is-thumb') : rec && !picKey(rec) ? vmark(rec, cls === 'is-fill' ? 'is-fill' : '') : cls === 'is-fill' ? art(artName) : '<span class="a-photo is-art is-thumb">' + art(artName) + '</span>'; }
   function areaOf(g, id) { return g.areas.find(function (a) { return a.id === id; }); }
@@ -1007,7 +1008,7 @@
           : '<div class="b-more">' + (q.ownable && !committed ? '<button type="button" class="c-text" data-status="owned">I already have one</button>' : '') + (!committed ? '<button type="button" class="c-text" data-other-open>I found another one</button>' : '') + (q.state !== 'deferred' && !committed ? '<button type="button" class="c-text" data-status="deferred">Set aside for later</button>' : '') + (q.state !== 'dropped' && q.tier !== 'essential' && !committed ? '<button type="button" class="c-text" data-status="dropped">I do not need this</button>' : '') + ((q.state === 'deferred' || q.state === 'dropped' || inPlan(q)) && !committed ? '<button type="button" class="c-text" data-status="open">' + (inPlan(q) ? 'Remove from my plan' : 'Put it back on my list') + '</button>' : '') + '</div>' +
           '<form class="b-form" data-form="other"' + (form === 'other' ? '' : ' hidden') + '>' + field('Supplier and model', 'name', 'text', b.product === 'other' ? b.name : '', 'maxlength="80" required') + '<div class="b-form-acts"><button type="submit" class="c-btn is-quiet">Add it to my plan</button></div></form>';
       layer.querySelector('.c-panel').setAttribute('aria-label', q.title);
-      layer.querySelector('.c-sheet-body').innerHTML = head + (q.coveredBy ? '<p class="s-warn">' + esc(q.coveredBy) + ' already lists this function. Verify that it meets your needs before buying another tool.</p>' : '') + (q.quoteExpired ? '<p class="s-warn">Your quote expired. The old amount is not counted. Ask for a current quote.</p>' : '') + (q.cost.stale ? '<p class="s-warn">Check the listed price again. Last checked ' + esc(fmt(q.cost.checkedOn, 'long')) + '.</p>' : '') + (q.cost.partial ? '<p class="s-warn">Only part of this cost is counted. Confirm the full commercial terms.</p>' : '') + (owned ? '<div class="b-owned">' + TICK + '<span><strong>Already yours.</strong> It stays off your purchases and your budget.</span></div>' : '') + status + hint + cmp +
+      layer.querySelector('.c-sheet-body').innerHTML = head + (q.coveredBy ? '<p class="s-warn">' + esc(q.coveredBy) + ' already lists this function. Verify that it meets your needs before buying another tool.</p>' : '') + (q.quoteExpired ? '<p class="s-warn">Your quote expired. The old amount is not counted. Ask for a current quote.</p>' : '') + (q.cost.stale ? '<p class="s-warn">Check the listed price again. Last checked ' + esc(fmt(q.cost.checkedOn, 'long')) + '.</p>' : '') + (q.cost.partial ? '<p class="s-warn">Only part of this cost is counted. Confirm the full commercial terms.</p>' : '') + (owned ? '<div class="b-owned">' + TICK + '<span><strong>Already yours.</strong> It stays off your purchases and your budget.</span></div>' : '') + (q.cost.lease ? window.MMVisionMoney.lease(host,{...q.cost.lease,need:q}) : '') + '<button type="button" class="mmv-button" data-act="plan-cost" data-v="' + esc(q.id) + '">Plan an estimate or quote</button>' + status + hint + cmp +
         (q.products.length && !owned && !committed ? '<p class="b-opts-label">' + (inPlan(q) ? 'Compare with the other checked options' : q.products.length + ' checked ' + C.plural(q.products.length, 'option') + ', lowest regular price first') + '</p><div class="b-opts">' + cards + '</div>' : '') +
         (!q.products.length && q.state === 'open' ? '<div class="c-note"><p><strong>We have not checked prices for this yet.</strong> Add the one you find and record its price. Until then it counts as unknown, never as zero.</p></div>' : '') + more;
     };
@@ -1060,6 +1061,7 @@
       if (pr.kind === 'monthly') facts.push(['Each month', money2(pr.monthly)]);
       if (pr.kind === 'setup') { facts.push(['Each month', money2(pr.monthly)]); facts.push(['One-time setup', money(pr.upfront)]); }
       if (pr.kind === 'lease') { facts.push(['Due upfront', money(pr.upfront)]); facts.push(['Each month', money2(pr.monthly)]); }
+      if (pr.kind === 'lease' && pr.total != null) facts.push(['Total at listed terms',money2(pr.total)]);
       if (pr.kind === 'quote') facts.push(['Price', 'By quote']);
       facts.push(['Checked', fmt(r.checkedOn, 'short')]);
       var capList = G.caps(r);
@@ -1070,7 +1072,7 @@
       layer.querySelector('.c-panel').setAttribute('aria-label', r.vendor + ' ' + r.product);
       layer.querySelector('.b-product').innerHTML = '<div class="b-hero' + (pic(r) ? ' has-photo' : '') + '">' + photo(r, q.art, 'is-hero') + vmark(r, 'is-corner') + '</div>' +
         '<p class="c-eyebrow">' + esc(r.vendor) + ' · ' + esc(q.title) + '</p><h2 class="b-title">' + esc(r.product) + '</h2>' +
-        '<dl class="b-facts">' + facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' +
+        window.MMVisionMoney.fitLabel(host.fit(q.id,r.id)) + '<dl class="b-facts">' + facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' +
         (pr.promo ? '<p class="b-promo">We budget at the regular price. Promotions end, and a lower price is a bonus, not a plan.</p>' : '') +
         sections.map(function (s) { return '<section class="b-sec"><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p></section>'; }).join('') + supplyHtml +
         '<a class="c-link b-source" href="' + esc(r.source) + '" target="_blank" rel="noopener noreferrer">See it on ' + esc(r.vendor.split(' / ')[0]) + '’s site' + OUT + '</a>' +
@@ -1083,16 +1085,17 @@
     layer._render();
     layer.addEventListener('click', function (e) {
       var g = guide(), hit = find(g); if (!hit) return;
-      var q = hit.need, r = hit.product.record, before = g.money;
+      var q = hit.need, r = hit.product.record;
       if (e.target.closest('[data-plan]')) {
-        var was = q.product ? q.product.record.product : '', undo = copy(state.guide);
-        // A matching decision in her journey is settled by this, so she is never asked twice.
-        var d = q.decision ? decisionOf(g, q.decision) : null, opt = d ? d.options.find(function (o) { return o.product && o.product.id === r.id; }) : null;
-        if (d && d.status === 'open') state.guide = G.choose(state.guide, GK, d.id, opt ? opt.id : 'other', today(), opt ? '' : r.vendor + ' ' + r.product);
-        state.guide = G.setBuy(state.guide, GK, q.id, { product: r.id }, today()); save(true); buzz(12);
-        var after2 = guide().money, dUp = Math.round((after2.known - before.known) * 100) / 100, dMo = Math.round((after2.monthlyPlan - before.monthlyPlan) * 100) / 100;
-        layer._render(); pulse(layer.querySelector('.b-bar')); refreshBelow();
-        toast(hit.product.price.kind === 'quote' ? 'Added. We wrote the quote request for you. It counts as unknown until then.' : (was ? 'Swapped in for the ' + was + '. ' : 'Added. ') + (dUp ? (dUp > 0 ? '+' : '−') + money2(Math.abs(dUp)) + ' in your plan' : '') + (dMo ? (dUp ? ', ' : '') + (dMo > 0 ? '+' : '−') + money2(Math.abs(dMo)) + ' a month' : ''), 'Undo', function () { state.guide = undo; save(true); if (layer.isConnected) layer._render(); refreshBelow(); });
+        if (q.committed || q.fromAnswers || q.buy?.status === 'owned' || q.buy?.paid != null || q.buy?.quote != null) {
+          toast('Your recorded item stays in place. Save this model to your comparison instead.'); return;
+        }
+        var d = q.decision ? decisionOf(g,q.decision) : null;
+        var opt = d && d.options.find(o=>o.product && o.product.id===r.id);
+        window.MMVisionMoney.preview(host,'Plan for '+r.product,function (p) {
+          if (d && d.status==='open' && !q.buy) p=G.choose(p,GK,d.id,opt?opt.id:'other',today(),opt?'':r.vendor+' '+r.product);
+          return G.setBuy(p,GK,q.id,{product:r.id},today());
+        },refreshBelow);
         return;
       }
       if (e.target.closest('[data-compare]')) { state.guide = G.setCandidate(state.guide, GK, q.id, r.id, {}); save(true); toast('Added to your comparison. Record what they quote you.'); close(); return; }
@@ -1115,21 +1118,21 @@
   /* ---------- Money: what she has, what is spoken for, what is still unknown ---------- */
   function moneyRow(n) {
     var c = n.cost, rec = n.product ? n.product.record : null;
-    var amount = c.kind === 'unknown' || c.kind === 'expired' ? '<span class="m-amt is-unknown">Unknown</span>' : '<span class="m-amt">' + (c.value ? money2(c.value) : '') + (c.monthly ? '<small>' + money2(c.monthly) + '/mo</small>' : '') + '</span>';
-    return '<button type="button" class="m-line" data-act="need" data-v="' + esc(n.id) + '">' + thumb(rec, n.art) + '<span class="c-row-main"><strong>' + esc(n.name || n.title) + '</strong><small>' + esc(n.title) + ' · ' + esc(c.kind === 'paid' ? 'paid' : c.kind === 'listed-paid' ? 'ordered, counted at the listed price' : c.kind === 'quote' ? 'quoted, delivered' : c.kind === 'listed' ? (c.partial ? 'partial listed cost' : c.stale ? 'listed price, check again' : 'listed price') : c.kind === 'expired' ? 'quote expired' : 'needs a quote') + '</small></span>' + amount + '</button>';
+    var amount = c.kind === 'unknown' || c.kind === 'expired' ? '<span class="m-amt is-unknown">Unknown</span>' : '<span class="m-amt">' + (c.value != null ? money2(c.value) : '') + (c.monthly ? '<small>' + money2(c.monthly) + '/mo</small>' : '') + '</span>';
+    return '<button type="button" class="m-line" data-act="need" data-v="' + esc(n.id) + '">' + thumb(rec, n.art) + '<span class="c-row-main"><strong>' + esc(n.name || n.title) + '</strong><small>' + esc(n.title) + ' · ' + esc(c.kind === 'estimate' ? 'your estimate' : c.kind === 'paid' ? 'paid' : c.kind === 'listed-paid' ? 'ordered, counted at the listed price' : c.kind === 'quote' ? 'supplier quote' : c.kind === 'listed' ? (c.partial ? 'partial listed cost' : c.stale ? 'listed price, check again' : 'listed price') : c.kind === 'expired' ? 'quote expired' : 'needs a quote') + '</small></span>' + amount + '</button>';
   }
   function moneyView() {
     var g = guide(), b = g.money, s = state.sim || {};
     var by = function (kinds) { return b.lines.filter(function (n) { return kinds.indexOf(n.cost.kind) >= 0; }); };
     var block = function (title, note, rows) { return rows.length ? '<p class="m-group"><strong>' + title + '</strong><span>' + note + '</span></p>' + rows.map(moneyRow).join('') : ''; };
-    var plan = block('Spent', 'Money that has left your account', by(['paid', 'listed-paid']).concat(b.history)) + block('Quoted', 'Confirmed by the supplier, not yet paid', by(['quote'])) + block('Planned', 'At the regular listed price', by(['listed'])) + block('Unknown', 'Not counted until you have a price', b.unpriced);
+    var plan = block('Spent', 'Money that has left your account', by(['paid', 'listed-paid']).concat(b.history)) + block('Quoted', 'Confirmed by the supplier, not yet paid', by(['quote'])) + block('Listed prices', 'Amounts recorded from suppliers', by(['listed'])) + block('Your estimates', 'Preliminary amounts you entered', by(['estimate'])) + block('Unknown', 'Not counted until you have a price', b.unpriced);
     var notes = insights(g).filter(function (x) { return x.act !== 'tab' || x.v === 'money'; }).filter(function (x) { return x.tone !== 'info' || /quote/.test(x.title); });
     var bill = function (key, label) { var v = s[key]; return '<label class="c-bill"><span>' + label + '</span><span class="c-amount"><b>$</b><input type="text" inputmode="decimal" name="bill-' + key + '" value="' + (typeof v === 'number' ? v : '') + '" placeholder="Not yet" aria-label="' + label + ' each month, in dollars" autocomplete="off"></span></label>'; };
     var slider = function (key, label, max, step) { var v = typeof s[key] === 'number' ? s[key] : null; return '<div class="c-slide"><div class="c-slide-top"><label for="m-' + key + '">' + label + '</label><span class="c-amount is-big"><b>$</b><input type="text" inputmode="decimal" name="sim-' + key + '" value="' + (v === null ? '' : v) + '" placeholder="0" aria-label="' + label + ', in dollars" autocomplete="off"></span></div><input id="m-' + key + '" type="range" min="0" max="' + max + '" step="' + step + '" value="' + (v ? Math.min(max, v) : 0) + '" data-for="sim-' + key + '" style="--f:' + (v ? Math.min(100, v / max * 100) : 0) + '%"></div>'; };
     return '<div class="m-money"><header class="c-head"><p class="c-eyebrow">Money</p><h1>Your startup money, honestly counted.</h1></header>' +
-      '<section class="m-hero"><label class="m-capital"><span>What you can invest</span><span class="c-amount"><b>$</b><input type="text" inputmode="decimal" name="capital" value="' + (b.capital === null ? '' : b.capital) + '" placeholder="Add amount" autocomplete="off" aria-label="What you can invest, in dollars"></span></label>' +
+      '<section class="m-hero"><button type="button" class="m-capital vm-invest" data-act="plan-capital"><span>What you can invest</span><strong>' + (b.capital == null ? 'Add amount' : money2(b.capital)) + ' · Edit</strong></button>' +
       '<p class="m-big"><span data-out="big" data-n="0"></span><small data-out="bigLabel"></small></p><div class="m-bar" data-out="bar" aria-hidden="true"></div><div class="m-legend" data-out="legend"></div><div class="m-gaps" data-out="gaps"></div></section>' +
-      budgetNotices(g) + (notes.length ? '<section class="t-block"><h2>Worth a look</h2><div class="t-list">' + notes.map(insightRow).join('') + '</div></section>' : '') +
+      window.MMVisionMoney.overview(host,g) + budgetNotices(g) + (notes.length ? '<section class="t-block"><h2>Worth a look</h2><div class="t-list">' + notes.map(insightRow).join('') + '</div></section>' : '') +
       '<section class="c-card m-plan"><header class="c-card-head"><h2>Your purchases</h2><button type="button" class="c-text" data-act="tab" data-v="build">Open my list</button></header>' + (plan || '<p class="c-muted m-empty">Nothing yet. Choose items from your opening list and they appear here: planned first, then quoted, then spent.</p>') + '</section>' +
       '<section class="c-card m-month"><header class="c-card-head"><h2>Each month</h2></header><p class="m-big is-small"><span data-out="monthly" data-n="0"></span><small data-out="monthlyLabel"></small></p>' +
       b.subscriptions.map(function (sub) { return '<p class="m-sub">' + vmark(sub.need.product.record) + '<span>' + esc(sub.need.product.record.vendor) + '<small>' + esc(sub.need.title) + ', from your plan</small></span><b>' + money2(sub.monthly) + '</b></p>'; }).join('') +
@@ -1187,8 +1190,7 @@
       var range = root.querySelector('input[data-for="' + t.name + '"]'); if (range) { range.value = Math.min(range.max, Number(clean) || 0); range.style.setProperty('--f', (range.value / range.max * 100) + '%'); }
     }
     var v = t.value === '' || isNaN(Number(t.value)) ? null : Number(t.value);
-    if (t.name === 'capital') state.guide = G.setCapital(state.guide, v);
-    else if (t.name.indexOf('bill-') === 0) { if (v === null) delete state.sim[t.name.slice(5)]; else state.sim[t.name.slice(5)] = v; }
+    if (t.name.indexOf('bill-') === 0) { if (v === null) delete state.sim[t.name.slice(5)]; else state.sim[t.name.slice(5)] = v; }
     else if (t.name.indexOf('sim-') === 0) { if (v === null) delete state.sim[t.name.slice(4)]; else state.sim[t.name.slice(4)] = v; }
     else return;
     save(true); paintMoney();
@@ -1429,7 +1431,7 @@
     document.querySelectorAll('.c-nav button').forEach(function (b) { if (b.dataset.v === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     movePill();
   }
-  function refresh() { var y = window.scrollY, focus = document.activeElement && document.activeElement.name; if (tab === 'money' && stage.contains(document.activeElement)) { paintMoney(); return; } render(); window.scrollTo(0, y); if (focus) { var again = stage.querySelector('[name="' + focus + '"]'); if (again) again.focus(); } }
+  function refresh() { var y = window.scrollY, focus = document.activeElement && document.activeElement.name; if (tab === 'money' && document.activeElement?.matches('input') && stage.contains(document.activeElement)) { paintMoney(); return; } render(); window.scrollTo(0, y); if (focus) { var again = stage.querySelector('[name="' + focus + '"]'); if (again) again.focus(); } }
   function movePill() {
     var nav = document.querySelector('.c-nav'), on = nav.querySelector('[aria-current]'); if (!on) return;
     nav.style.setProperty('--x', on.offsetLeft + 'px'); nav.style.setProperty('--w', on.offsetWidth + 'px');
@@ -1449,9 +1451,15 @@
      See docs/contracts/candle-01.md. */
   var host = {
     G: G, knowledge: GK, logic: C, reduceMotion: reduce,
-    guide: guide, today: today, isSample: function () { return !real; }, firstName: function () { return state.firstName || ''; }, answers: function () { return copy(state.answers); },
+    guide: guide, today: today,
+    fit: (need,product) => G.fit(engineInput(),need,product),
+    preview: change => G.preview(engineInput(),change),
+    relief: () => G.relief(engineInput()),
+    revision: () => JSON.stringify([state.guide, today(), real ? readPlan()?.work?.guide : null]),
+    canWrite: () => !outdated(),
+    openProduct: (need,product) => productSheet(product,need), isSample: function () { return !real; }, firstName: function () { return state.firstName || ''; }, answers: function () { return copy(state.answers); },
     /* change(fn): fn receives her current progress and returns the new progress from an engine call. */
-    change: function (fn, quiet) { var next = fn(state.guide); if (next && typeof next === 'object') { state.guide = next; save(!!quiet); } return guide(); },
+    change: function (fn, quiet) { if (outdated()) return guide(); var next = fn(state.guide); if (next && typeof next === 'object') { state.guide = next; save(!!quiet); } return guide(); },
     remember: function (text) { session.decisions.push(String(text).slice(0, 80)); },
     /* A small memory for a flow on this device: where she paused, what she has already been shown.
        It is not part of her plan and is never sent anywhere. keep(key) with no value forgets it. */
@@ -1483,7 +1491,14 @@
       if (s && s.done) { if (s.assist && s.assist.need) needSheet(s.assist.need); else toast('That step is done' + (s.doneOn ? ', ' + fmt(s.doneOn, 'long') : '') + '.'); return; }
       fromSheet(function () { stepFlow(p[0], p[1]); });
     },
-    need: function (v) { needSheet(v); },
+    need: function (v) { if (guide().shop.planning.some(n=>n.id===v)) window.MMVisionMoney.planning(host,v); else needSheet(v); },
+    'plan-cost': v => window.MMVisionMoney.planning(host,v),
+    'plan-capital': () => window.MMVisionMoney.investment(host),
+    'plan-match': v => window.MMVisionMoney.match(host,v),
+    'plan-later': function (id) {
+      var service = guide().vision.services.find(s=>s.id===id);
+      if (service) window.MMVisionMoney.preview(host,'Move '+service.name+' to later',p=>G.setIntent(p,GK,id,'later',today()));
+    },
     calendar: function () { fromSheet(calendarSheet); },
     requirements: function () { requirementsSheet(); },
     product: function (v) { productSheet(v); },

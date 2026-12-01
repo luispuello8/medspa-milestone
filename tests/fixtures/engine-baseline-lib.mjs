@@ -7,7 +7,9 @@ import { createHash } from 'node:crypto';
    that is new: never to hide a field whose value changed. */
 export const NEW_IN_1_7_5 = ['version', 'outside', 'estimate', 'estimatedOn', 'planning', 'reconcile', 'estimated', 'estimates', 'estimatedOutside', 'estimatesOutside', 'unplanned', 'leftAfterEstimates', 'unknown', 'kinds', 'planId',
   // Added by 1.7.6, the plan format safeguard: the engine's own level, and whether the plan is newer than it.
-  'format', 'newerPlan'];
+  'format', 'newerPlan',
+  // Added by 1.7.8, the split between actual cash paid and orders carried at list.
+  'actualPaid', 'ordersAtList'];
 
 export function withoutNew(value, drop = NEW_IN_1_7_5) {
   if (Array.isArray(value)) return value.map(v => withoutNew(v, drop));

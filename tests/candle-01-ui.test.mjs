@@ -8,7 +8,7 @@ const K=require('../public/launch-guide-knowledge.js');
 const Logic=require('../public/companion-logic.js');
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const fixtures=JSON.parse(read('docs/contracts/fixtures/candle-01.json')).fixtures;
-const modules=['components.js','candle-01-model.js','candle-ceremony.js','candle-01-views.js','candle-01.js'].map(p=>read('public/companion/'+p));
+const modules=['components.js','vision-money.js','ember-guidance.js','candle-01-model.js','candle-ceremony.js','candle-01-views.js','candle-01.js'].map(p=>read('public/companion/'+p));
 (function(test,assert,G,K,fixtures,modules,shell,hostScript,Logic){
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function setup(f){
@@ -16,6 +16,7 @@ const modules=['components.js','candle-01-model.js','candle-ceremony.js','candle
     let progress=JSON.parse(JSON.stringify(f.progress));
     const memory=new Map();
     const host={G,knowledge:K,logic:Logic,today:()=>f.asOf,fmt:(date)=>new Date(date+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}),guide:()=>G.build({answers:f.answers,progress,knowledge:K,asOf:f.asOf}),change:fn=>{progress=fn(progress);return host.guide()},esc,candle:()=>'<svg></svg>',keep:(k,v)=>v==null?memory.delete(k):memory.set(k,v),recall:k=>memory.get(k)||'',reduceMotion:true,remember:()=>{},buzz:()=>{},toast:()=>{},after:()=>{},setSegs:()=>{}};
+    host.fit=(need,product)=>G.fit({answers:f.answers,progress,knowledge:K,asOf:f.asOf},need,product);
     const M=w.MMCandle01Model.create(host),V=w.MMCandle01Views.create(host,M);
     return {w,host,M,V,progress:()=>progress};
   }
@@ -98,7 +99,7 @@ const modules=['components.js','candle-01-model.js','candle-ceremony.js','candle
     host.close=()=>{closed=true};host.closeThen=(l,fn)=>{closed=true;fn()};host.showTab=()=>{};
     const click=(cmd,id='')=>events.click({target:{closest:()=>({disabled:false,dataset:{vAction:cmd,vId:id}})}});
     const change=(field,id,value)=>{const target={dataset:{vField:field,vId:id},value,options:[{defaultSelected:true,value:'open'}],checkValidity:()=>true,reportValidity:()=>{}};events.change({target});return target};
-    w.MMCompanionFlows.candle01(host);assert.ok(html.includes('Every practice begins'));
+    w.MMCompanionFlows.candle01(host);assert.ok(html.includes('Imagine your opening day'));
     click('discover');click('kit','kit:essential');assert.ok(pending);respond(false);assert.equal(M.vision().kit,'');click('welcome');
     click('know');click('service','skin');change('intent','trt:signature','open');
     const removed=change('intent','trt:signature','remove');assert.equal(removed.value,'open');assert.ok(M.find(M.vision(),'trt:signature'));respond(false);assert.ok(M.find(M.vision(),'trt:signature'));
@@ -109,7 +110,7 @@ const modules=['components.js','candle-01-model.js','candle-ceremony.js','candle
     click('brand','brand:circadia');assert.ok(pending);click('pref-next');assert.ok(html.includes('Make it your own'));respond(false);assert.ok(M.find(M.vision(),'trt:signature').picks.offers.some(x=>x.id==='prod:circadia-dream'));
     click('brand','brand:circadia');respond(true);assert.ok(!M.find(M.vision(),'trt:signature').picks.offers.length);click('brand','brand:circadia');click('offer','prod:circadia-dream');
     click('pause');assert.ok(closed);w.MMCompanionFlows.candle01(host);assert.ok(html.includes('Make it your own'));
-    click('pref-next');assert.ok(html.includes('What might you charge?'));assert.equal(M.find(M.vision(),'trt:signature').price?.amount??null,null);
+    click('pref-next');assert.ok(html.includes('Your opening collection'));click('value');assert.ok(html.includes('What might you charge?'));assert.equal(M.find(M.vision(),'trt:signature').price?.amount??null,null);
     click('suggest','trt:signature|0');assert.equal(M.find(M.vision(),'trt:signature').price.amount,120);
     change('amount','trt:signature','145');click('suggest','trt:signature|0');assert.equal(M.find(M.vision(),'trt:signature').price.amount,145);respond(false);assert.equal(M.find(M.vision(),'trt:signature').price.amount,145);click('suggest','trt:signature|0');respond(true);assert.equal(M.find(M.vision(),'trt:signature').price.amount,120);
     const cleared=change('amount','trt:signature','');assert.equal(cleared.value,120);respond(false);assert.equal(M.find(M.vision(),'trt:signature').price.amount,120);

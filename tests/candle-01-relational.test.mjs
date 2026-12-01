@@ -257,7 +257,7 @@ test('what she uses up at every visit follows what she opens with, and never car
 
 test('every card has a drawing to fall back on, and a picture is only ever our own reviewed file', () => {
   const g = build(intent(start(), 'trt:hydro', 'open')), ART = ['skincare', 'kit', 'micro', 'hydro', 'led', 'supply', 'education', 'facial', 'device', 'consultation', 'body'];
-  g.vision.services.forEach(sv => { assert.ok(ART.includes(sv.art), sv.id); assert.equal(sv.image, null); sv.treatments.forEach(t => { assert.ok(ART.includes(t.art), t.id); assert.equal(t.image, null); }); });
+  g.vision.services.forEach(sv => { assert.ok(ART.includes(sv.art), sv.id); assert.equal(sv.image.kind,'representative_service'); assert.equal(sv.image.rights,'own'); sv.treatments.forEach(t => { assert.ok(ART.includes(t.art), t.id); assert.equal(t.image, null); }); });
   g.vision.preferences.forEach(x => x.brands.forEach(b => {
     assert.ok(ART.includes(b.art), b.id); assert.equal(b.image, null, 'no mark has been reviewed yet, so none is shown');
     assert.equal(b.mark, undefined, 'and no address on another site is handed to a screen');
@@ -324,7 +324,7 @@ test('the library on disk is valid, and only published records reach the engine'
   assert.equal(JSON.stringify(joined).includes('538'), false, 'a figure that was not on the page is nowhere in what customers get');
   ['brands', 'menuPrices', 'consumables', 'systemSupplies', 'art', 'images'].forEach(part => assert.deepEqual(K[part], joined[part], part + ' in the compiled knowledge is exactly the join'));
   assert.equal(K.libraryId, LIBRARY.id);
-  assert.deepEqual(K.images, {}, 'no picture has been approved yet');
+  assert.deepEqual(Object.keys(K.images).sort(), K.services.map(s=>s.id).sort(), 'only the six original service scenes are published');
   assert.equal(G.validateKnowledge(K).valid, true);
 });
 
@@ -385,11 +385,11 @@ test('nothing is published that was not read on its own page', () => {
   rejects(l => { l.brands[0].account = 'The best certified line for approved studios.'; }, /makes a claim we do not make/);
   rejects(l => { l.products[0].note = 'Try it — it is great.'; }, /uses an em dash/);
   rejects(l => { l.sources.push(clone(l.sources[0])); }, /duplicate id/);
-  rejects(l => { l.assets[0].status = 'published'; }, /a picture nobody has reviewed is not published/);
-  rejects(l => { Object.assign(l.assets[0], { status: 'published', rights: 'reviewed', alt: 'Circadia' }); }, /a published picture is a file in the repository, never an address on another site/);
-  rejects(l => { Object.assign(l.assets[0], { subject: 'prod:circadia-dream' }); }, /a mark belongs to a brand/);
-  rejects(l => { l.assets[0].type = 'stock_photo'; }, /unknown type/);
-  rejects(l => { l.assets[0].subject = 'brand:nope'; }, /its subject is not a brand, product, ledger record, service or treatment/);
+  rejects(l => { l.assets.find(a=>a.id==='asset:mark-circadia').status = 'published'; }, /a picture nobody has reviewed is not published/);
+  rejects(l => { Object.assign(l.assets.find(a=>a.id==='asset:mark-circadia'), { status: 'published', rights: 'reviewed', alt: 'Circadia' }); }, /a published picture is a file in the repository, never an address on another site/);
+  rejects(l => { Object.assign(l.assets.find(a=>a.id==='asset:mark-circadia'), { subject: 'prod:circadia-dream' }); }, /a mark belongs to a brand/);
+  rejects(l => { l.assets.find(a=>a.id==='asset:mark-circadia').type = 'stock_photo'; }, /unknown type/);
+  rejects(l => { l.assets.find(a=>a.id==='asset:mark-circadia').subject = 'brand:nope'; }, /its subject is not a brand, product, ledger record, service or treatment/);
   rejects(l => { l.art.treatments['trt:signature'] = 'sparkles'; }, /unknown treatment or drawing/);
   assert.equal(LIBRARY.products.filter(p => p.status === 'held').every(p => typeof p.withheld === 'string'), true, 'a held record says why it was held');
 });
