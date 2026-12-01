@@ -29,9 +29,10 @@
       "exact_reference_held": 55,
       "quality_or_variant_held": 41,
       "provider_mark_mapping_held": 25,
-      "missing": 20,
+      "missing": 18,
       "brand_or_provider_reference_held": 9,
-      "legacy_mark_held": 29
+      "legacy_mark_held": 29,
+      "regulatory_identity_reference_held": 2
     },
     "byCategory": {
       "service": {
@@ -95,24 +96,26 @@
       },
       "restricted_product_identity": {
         "total": 3,
-        "missing": 3
+        "regulatory_identity_reference_held": 2,
+        "missing": 1
       },
       "generic_supply_or_room": {
         "total": 18,
         "repo_local_pending_publication": 18
       }
     },
-    "referencesMatched": 105,
+    "referencesMatched": 107,
     "physicalSubjects": 157,
-    "physicalIdentified": 139,
-    "identifiedWithoutProviderReuse": 177,
-    "identifiedIncludingProviderMappings": 202,
+    "physicalIdentified": 141,
+    "identifiedWithoutProviderReuse": 179,
+    "identifiedIncludingProviderMappings": 204,
     "targetSubjects": 200,
     "remainingToDiscoveryTarget": 0,
     "actualLocalFiles": 43,
     "runtimeCoverage": null,
     "activePhysicalPhotoReferences": 96,
-    "activeIdentityMarkReferences": 9
+    "activeIdentityMarkReferences": 9,
+    "activeRegulatoryLabelReferences": 2
   },
   "notes": [
     "Local candidate reported means existing PR28 metadata; local bytes and app rendering were not retested in this pass.",
@@ -124,7 +127,8 @@
     "This session adds 37 source-image references (including explicitly held variant and third-party identity leads), 16 separate original small-card category files delivered as an external ZIP, and 24 explicit existing brand mark mappings for nonphysical provider/account/program cards. Do not count the mark mappings as newly acquired distinct images; the 222-subject denominator is unchanged. Generated pack metadata is in industry-representative-asset-pack-2026-12-01.json; binaries are not yet in the repository. Neither 90% generated infographic is actual evidence.",
     "Final six visible image search leads include distinct Circadia bundles, DermaplanePro kit and DiamondTome DT2; retailer/overseas photos are explicitly held. Total new source references this session: 43 (80 total). Counts do not assert exact-image approval, source availability at runtime or commercial usage rights.",
     "Build 10 branch work: 31 real representative WebPs installed under public/images/industry; 16 from prior pack plus 15 newly generated. All 31 verified by exact Git blob SHA and file size. Twelve previously existing representative files also present. 13 treatment IDs resolve to current canonical guide; 18 generic category IDs are draft inventory subjects, not new purchasing requirements. Seven additional image references inspected, six prior retail references replaced with backbar candidates and history preserved. Five blocked direct image links are not counted. No canonical publication or deployed coverage claimed. Standalone local gallery: all 31 decode, alt and dimensions verified at 390 and 1280 px, not integrated app.",
-    "Follow-on research: 18 additional held source-image references (9 physical, 9 identity marks) and 1 valid Mixi provider mark reuse. 202/222 mapped (91.0%) including 25 shared-provider mappings; 177/222 (79.7%) without shared-provider reuse; 139/157 physical/service subjects (88.5%). 43 existing local files unchanged. Discovery threshold met only under the existing mapped-subject metric, which includes held references. No photo approved, no new binary, no canonical publication or runtime/browser coverage measured. Four additional failed direct source leads excluded. Third-party identity marks and package variants remain expressly held."
+    "Follow-on research: 18 additional held source-image references (9 physical, 9 identity marks) and 1 valid Mixi provider mark reuse. 202/222 mapped (91.0%) including 25 shared-provider mappings; 177/222 (79.7%) without shared-provider reuse; 139/157 physical/service subjects (88.5%). 43 existing local files unchanged. Discovery threshold met only under the existing mapped-subject metric, which includes held references. No photo approved, no new binary, no canonical publication or runtime/browser coverage measured. Four additional failed direct source leads excluded. Third-party identity marks and package variants remain expressly held.",
+    "Final acquisition disposition: two regulatory package label artworks observed and recorded for restricted identification only; all 18 remaining missing subjects now have an explicit reason and acquisition action. No new customer-facing images, no new binary files or rights cleared. 204/222 mapped including 25 provider reuses and two label-only records; 202/222 under prior photo/mark mapping metric excluding new label-only records. Actual app coverage remains unmeasured."
   ],
   "rows": [
     {
@@ -1166,7 +1170,15 @@
         "https://accessgudid.nlm.nih.gov/devices/00863221000323"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "missing"
+      "assetStatus": "missing",
+      "finalAcquisitionDisposition": {
+        "asOf": "2026-12-01",
+        "sourcePage": "https://accessgudid.awsprod.nlm.nih.gov/devices/00863221000323",
+        "reason": "Single kit F5SP013 confirmed in GUDID; search preview showed a device starter set, not this treatment kit.",
+        "nextAction": "Request current US standalone packshot F5SP013.",
+        "status": "missing_not_counted",
+        "evidence": "Current source check or prior recorded retrieval result as described; no photo or permission claim."
+      }
     },
     {
       "id": "prod:skinpen-precision-case24",
@@ -1180,7 +1192,15 @@
         "https://accessgudid.nlm.nih.gov/devices/00863221000354"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "missing"
+      "assetStatus": "missing",
+      "finalAcquisitionDisposition": {
+        "asOf": "2026-12-01",
+        "sourcePage": "https://accessgudid.nlm.nih.gov/devices/00863221000354",
+        "reason": "Case of 24, catalog F5SP014 confirmed in indexed GUDID records; direct detail retrieval timed out. Single kit or device photo is not a case photo.",
+        "nextAction": "Request actual closed 24-kit case and readable package label, F5SP014.",
+        "status": "missing_not_counted",
+        "evidence": "Current source check or prior recorded retrieval result as described; no photo or permission claim."
+      }
     },
     {
       "id": "prod:skinpen-elite",
@@ -1391,7 +1411,15 @@
         "https://pro.dermalogica.com/pro-pen-microneedling-system/"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "missing"
+      "assetStatus": "missing",
+      "finalAcquisitionDisposition": {
+        "asOf": "2026-12-01",
+        "sourcePage": "https://pro.dermalogica.com/pro-pen-microneedling-system/",
+        "reason": "Official page identifies the 14-pin cartridge but both adjacent image links open certification badges, not cartridge packshots.",
+        "nextAction": "Request isolated US 14-pin cartridge and its sterile package image.",
+        "status": "missing_not_counted",
+        "evidence": "Current source check or prior recorded retrieval result as described; no photo or permission claim."
+      }
     },
     {
       "id": "prod:celluma-pro",
@@ -1818,6 +1846,14 @@
         "status": "blocked_not_counted",
         "rights": "unresolved",
         "reason": "Official SKU US-KT-H263 verified, thumbnail and product icon retrieval failed."
+      },
+      "finalAcquisitionDisposition": {
+        "asOf": "2026-12-01",
+        "sourcePage": "https://prod.glymedplus.com/products/US-KT-H263",
+        "reason": "Prior direct image attempts blocked; product-specific packshot not independently observed.",
+        "nextAction": "Request current kit US-KT-H263 and confirm availability.",
+        "status": "missing_not_counted",
+        "evidence": "Current source check or prior recorded retrieval result as described; no photo or permission claim."
       }
     },
     {
@@ -1841,6 +1877,14 @@
         "status": "blocked_not_counted",
         "rights": "unresolved",
         "reason": "Official SKU US-KT-H265 verified, product icon retrieval failed."
+      },
+      "finalAcquisitionDisposition": {
+        "asOf": "2026-12-01",
+        "sourcePage": "https://prod.glymedplus.com/products/US-KT-H265",
+        "reason": "Prior direct image attempts blocked; product-specific packshot not independently observed.",
+        "nextAction": "Request current kit US-KT-H265 and confirm availability.",
+        "status": "missing_not_counted",
+        "evidence": "Current source check or prior recorded retrieval result as described; no photo or permission claim."
       }
     },
     {
@@ -1864,6 +1908,14 @@
         "status": "blocked_not_counted",
         "rights": "unresolved",
         "reason": "Official SKU US-KT-H264 verified, thumbnail and product icon retrieval failed."
+      },
+      "finalAcquisitionDisposition": {
+        "asOf": "2026-12-01",
+        "sourcePage": "https://prod.glymedplus.com/products/US-KT-H264",
+        "reason": "Prior direct image attempts blocked; product-specific packshot not independently observed.",
+        "nextAction": "Request current kit US-KT-H264 and confirm availability.",
+        "status": "missing_not_counted",
+        "evidence": "Current source check or prior recorded retrieval result as described; no photo or permission claim."
       }
     },
     {
@@ -2381,7 +2433,15 @@
       },
       "researchCandidates": [
         "MMV-015"
-      ]
+      ],
+      "finalAcquisitionDisposition": {
+        "asOf": "2026-12-01",
+        "sourcePage": "https://glo2facial.com/pages/become-a-provider",
+        "reason": "Base Geneo X reference exists; full Geneo X + RF Pro configuration remains unverified.",
+        "nextAction": "Request one image or manufacturer-confirmed component set showing the exact configured system.",
+        "status": "missing_not_counted",
+        "evidence": "Current source check or prior recorded retrieval result as described; no photo or permission claim."
+      }
     },
     {
       "id": "MMV-016",
@@ -2902,6 +2962,14 @@
         ],
         "sharedWith": [],
         "use": "unverified_not_counted"
+      },
+      "finalAcquisitionDisposition": {
+        "asOf": "2026-12-01",
+        "sourcePage": "https://www.universalcompanies.com/pages/waxing-collection",
+        "reason": "Official page identifies a collection of supplies, tools and PPE rather than one orderable SKU.",
+        "nextAction": "Request permitted collection image, or use an explicitly representative generic collection only after canonical owner confirms this record is a category, not a package.",
+        "status": "missing_not_counted",
+        "evidence": "Current source check or prior recorded retrieval result as described; no photo or permission claim."
       }
     },
     {
@@ -3688,7 +3756,15 @@
         "https://www.spaandequipment.com/products/salon-tray-cart-trolley-steel-removable"
       ],
       "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
-      "assetStatus": "missing"
+      "assetStatus": "missing",
+      "finalAcquisitionDisposition": {
+        "asOf": "2026-12-01",
+        "sourcePage": "https://www.spaandequipment.com/products/salon-tray-cart-trolley-steel-removable",
+        "reason": "Prior image/identity overlap with MMV-071 unresolved.",
+        "nextAction": "Confirm distinct SKU or documented alias before selecting photo; do not duplicate cart imagery.",
+        "status": "missing_not_counted",
+        "evidence": "Current source check or prior recorded retrieval result as described; no photo or permission claim."
+      }
     },
     {
       "id": "MMV-071",
@@ -4203,7 +4279,15 @@
         "https://www.idskinpro.com/"
       ],
       "requirement": "Authentic mark with reviewed identity and permitted use; no recreated logo.",
-      "assetStatus": "missing"
+      "assetStatus": "missing",
+      "finalAcquisitionDisposition": {
+        "asOf": "2026-12-01",
+        "sourcePage": "https://www.idskinpro.com/",
+        "reason": "Official page was opened; direct logo image link failed to load.",
+        "nextAction": "Request official current professional brand mark and usage terms.",
+        "status": "missing_not_counted",
+        "evidence": "Current source check or prior recorded retrieval result as described; no photo or permission claim."
+      }
     },
     {
       "id": "brand:christina",
@@ -4251,6 +4335,14 @@
         "status": "blocked_not_counted",
         "rights": "unresolved",
         "reason": "Search preview cropped; direct image fetch failed; full mark not counted."
+      },
+      "finalAcquisitionDisposition": {
+        "asOf": "2026-12-01",
+        "sourcePage": "https://simplebodyproducts.com/pages/wholesale",
+        "reason": "Official professional page confirmed. Search result shows branded bottles, not an isolated wordmark; prior logo link failed.",
+        "nextAction": "Request original wordmark, not product-label crop.",
+        "status": "missing_not_counted",
+        "evidence": "Current source check or prior recorded retrieval result as described; no photo or permission claim."
       }
     },
     {
@@ -4455,7 +4547,22 @@
       "publication": "draft_not_published",
       "priority": "P2",
       "requirement": "Identification only; no procurement offer, price, purchase link or clinical claim.",
-      "assetStatus": "missing"
+      "assetStatus": "regulatory_identity_reference_held",
+      "reference": {
+        "subject": "candidate:botox-cosmetic-50",
+        "sourcePage": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=485d9b71-6881-42c5-a620-a4360c7192ab",
+        "referenceUrl": "https://dailymed.nlm.nih.gov/dailymed/image.cfm?name=botox-0d.jpg&setid=485d9b71-6881-42c5-a620-a4360c7192ab",
+        "alt": "BOTOX Cosmetic 50-unit carton principal display panel, NDC 0023-3919-50; identification-only regulatory label artwork, not a packshot.",
+        "quality": "regulatory_label_identity_only",
+        "assetKind": "regulatory_identity_label",
+        "sourceKind": "official_regulatory_image_opened",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Direct label image opened and visually inspected; manufacturer copyright and trademark remain reserved.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null,
+        "usage": "Identity verification only, not customer-facing imagery, procurement, pricing, or clinical instructions."
+      }
     },
     {
       "id": "candidate:botox-cosmetic-100",
@@ -4467,7 +4574,22 @@
       "publication": "draft_not_published",
       "priority": "P2",
       "requirement": "Identification only; no procurement offer, price, purchase link or clinical claim.",
-      "assetStatus": "missing"
+      "assetStatus": "regulatory_identity_reference_held",
+      "reference": {
+        "subject": "candidate:botox-cosmetic-100",
+        "sourcePage": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=485d9b71-6881-42c5-a620-a4360c7192ab",
+        "referenceUrl": "https://dailymed.nlm.nih.gov/dailymed/image.cfm?name=botox-0e.jpg&setid=485d9b71-6881-42c5-a620-a4360c7192ab",
+        "alt": "BOTOX Cosmetic 100-unit carton principal display panel, NDC 0023-9232-01; identification-only regulatory label artwork, not a packshot.",
+        "quality": "regulatory_label_identity_only",
+        "assetKind": "regulatory_identity_label",
+        "sourceKind": "official_regulatory_image_opened",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Direct label image opened and visually inspected; manufacturer copyright and trademark remain reserved.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null,
+        "usage": "Identity verification only, not customer-facing imagery, procurement, pricing, or clinical instructions."
+      }
     },
     {
       "id": "candidate:versa-plus",
@@ -4479,7 +4601,15 @@
       "publication": "draft_not_published",
       "priority": "P2",
       "requirement": "Identification only; no procurement offer, price, purchase link or clinical claim.",
-      "assetStatus": "missing"
+      "assetStatus": "missing",
+      "finalAcquisitionDisposition": {
+        "asOf": "2026-12-01",
+        "sourcePage": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=P160042S026",
+        "reason": "FDA identity record confirms Versa+; package-photo variant not established.",
+        "nextAction": "Retain identification only; obtain current label artwork from rights holder, no purchase link or clinical claims.",
+        "status": "missing_not_counted",
+        "evidence": "Current source check or prior recorded retrieval result as described; no photo or permission claim."
+      }
     },
     {
       "id": "candidate:gentlemax-pro-plus",
@@ -4515,7 +4645,15 @@
       "publication": "draft_not_published",
       "priority": "P1",
       "requirement": "Verify exact model, availability and rights before local image use.",
-      "assetStatus": "missing"
+      "assetStatus": "missing",
+      "finalAcquisitionDisposition": {
+        "asOf": "2026-12-01",
+        "sourcePage": null,
+        "reason": "Prior exact accessory/cable configuration not established.",
+        "nextAction": "Request model-specific accessory photograph and exact maker part number; exclude configuration with fiber.",
+        "status": "missing_not_counted",
+        "evidence": "Current source check or prior recorded retrieval result as described; no photo or permission claim."
+      }
     },
     {
       "id": "candidate:sciton-mjoule-new",
@@ -4528,7 +4666,15 @@
       "priority": "P1",
       "requirement": "Distinct package/configuration candidate; do not count the legacy base unit image as this package. Confirm identity and merge only if identical.",
       "assetStatus": "missing",
-      "relatedCanonicalId": "MMV-025"
+      "relatedCanonicalId": "MMV-025",
+      "finalAcquisitionDisposition": {
+        "asOf": "2026-12-01",
+        "sourcePage": "https://sciton.com/mjoule-with-super-moxi/",
+        "reason": "Manufacturer page confirms module options; base-unit photo is already mapped to MMV-025. Separate Super MOXI and BBL HEROic images were opened; neither establishes exact full package.",
+        "nextAction": "Request configured-system image or documented component manifest; no base photo reuse counted.",
+        "status": "missing_not_counted",
+        "evidence": "Current source check or prior recorded retrieval result as described; no photo or permission claim."
+      }
     },
     {
       "id": "candidate:vi-precision-plus",
@@ -4795,6 +4941,14 @@
         "status": "blocked_not_counted",
         "rights": "unresolved",
         "reason": "Direct image retrieval failed."
+      },
+      "finalAcquisitionDisposition": {
+        "asOf": "2026-12-01",
+        "sourcePage": "https://pro.dermaestheticsusa.com/collections/opening-packages",
+        "reason": "Prior direct image fetch failed; exact product arrangement not verified.",
+        "nextAction": "Request Discovery Treatment Kit packshot and current contents.",
+        "status": "missing_not_counted",
+        "evidence": "Current source check or prior recorded retrieval result as described; no photo or permission claim."
       }
     },
     {
@@ -4816,6 +4970,14 @@
         "status": "blocked_not_counted",
         "rights": "unresolved",
         "reason": "Direct image retrieval failed."
+      },
+      "finalAcquisitionDisposition": {
+        "asOf": "2026-12-01",
+        "sourcePage": "https://pro.dermaestheticsusa.com/collections/opening-packages",
+        "reason": "Prior direct image fetch failed; exact package not verified.",
+        "nextAction": "Request Wholesale Opening Package image and current contents.",
+        "status": "missing_not_counted",
+        "evidence": "Current source check or prior recorded retrieval result as described; no photo or permission claim."
       }
     },
     {
@@ -4837,6 +4999,14 @@
         "status": "blocked_not_counted",
         "rights": "unresolved",
         "reason": "Direct image retrieval failed."
+      },
+      "finalAcquisitionDisposition": {
+        "asOf": "2026-12-01",
+        "sourcePage": "https://pro.dermaestheticsusa.com/collections/opening-packages",
+        "reason": "Prior direct image fetch failed; exact package not verified.",
+        "nextAction": "Request Elite Opening Package image and current contents.",
+        "status": "missing_not_counted",
+        "evidence": "Current source check or prior recorded retrieval result as described; no photo or permission claim."
       }
     },
     {
@@ -5422,6 +5592,14 @@
         "status": "blocked_not_counted",
         "rights": "unresolved",
         "reason": "Direct image retrieval failed."
+      },
+      "finalAcquisitionDisposition": {
+        "asOf": "2026-12-01",
+        "sourcePage": "https://prod-store.sharpsinc.com/1-Gallon-Sharps-Mailback",
+        "reason": "Official page confirms SKU 11000; prior original-image retrieval blocked. Container alone is not complete mailback package.",
+        "nextAction": "Request full system image, including manufacturer-verified return components, for identification.",
+        "status": "missing_not_counted",
+        "evidence": "Current source check or prior recorded retrieval result as described; no photo or permission claim."
       }
     },
     {

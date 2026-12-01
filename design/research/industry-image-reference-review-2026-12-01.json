@@ -1353,6 +1353,36 @@
       "rights": "reference",
       "status": "held",
       "localPath": null
+    },
+    {
+      "subject": "candidate:botox-cosmetic-50",
+      "sourcePage": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=485d9b71-6881-42c5-a620-a4360c7192ab",
+      "referenceUrl": "https://dailymed.nlm.nih.gov/dailymed/image.cfm?name=botox-0d.jpg&setid=485d9b71-6881-42c5-a620-a4360c7192ab",
+      "alt": "BOTOX Cosmetic 50-unit carton principal display panel, NDC 0023-3919-50; identification-only regulatory label artwork, not a packshot.",
+      "quality": "regulatory_label_identity_only",
+      "assetKind": "regulatory_identity_label",
+      "sourceKind": "official_regulatory_image_opened",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Direct label image opened and visually inspected; manufacturer copyright and trademark remain reserved.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null,
+      "usage": "Identity verification only, not customer-facing imagery, procurement, pricing, or clinical instructions."
+    },
+    {
+      "subject": "candidate:botox-cosmetic-100",
+      "sourcePage": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=485d9b71-6881-42c5-a620-a4360c7192ab",
+      "referenceUrl": "https://dailymed.nlm.nih.gov/dailymed/image.cfm?name=botox-0e.jpg&setid=485d9b71-6881-42c5-a620-a4360c7192ab",
+      "alt": "BOTOX Cosmetic 100-unit carton principal display panel, NDC 0023-9232-01; identification-only regulatory label artwork, not a packshot.",
+      "quality": "regulatory_label_identity_only",
+      "assetKind": "regulatory_identity_label",
+      "sourceKind": "official_regulatory_image_opened",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Direct label image opened and visually inspected; manufacturer copyright and trademark remain reserved.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null,
+      "usage": "Identity verification only, not customer-facing imagery, procurement, pricing, or clinical instructions."
     }
   ],
   "findings": [
@@ -1407,6 +1437,20 @@
     {
       "subject": "December 1 follow-on discovery",
       "note": "18 new image-search/direct references for 9 physical products and 9 identity marks, plus one Mixi provider reuse. Only IMAGE, RefineUSA, Mixi and Google Workspace direct originals were opened in this batch; all other references are visible image-search previews. GlyMed holiday kits and Simple Body mark remain blocked. Steel trolley MMV-070 remains missing because its apparent color/identity overlap with MMV-071 needs owner resolution. Geneo and Sciton bundle images remain missing rather than counting a base device or incomplete configuration."
+    },
+    {
+      "subject": "candidate:sciton-mjoule-new",
+      "note": "Official configured-platform page and two component photos checked; no exact complete-system package image established. Existing base photo not duplicated.",
+      "sourcePage": "https://sciton.com/mjoule-with-super-moxi/",
+      "componentEvidence": [
+        "https://sciton.com/wp-content/uploads/2026/08/Super_Moxi_featured_image.png",
+        "https://sciton.com/wp-content/uploads/2025/05/mJoule_BBLHeroic_Treatment.png"
+      ],
+      "status": "missing_not_counted"
+    },
+    {
+      "subject": "Restricted identification",
+      "note": "Two official label artworks observed directly. Both remain held for identity research only, not product photography or procurement."
     }
   ],
   "blockedImageLeads": [

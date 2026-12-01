@@ -2,7 +2,7 @@
 
 Updated December 1, 2026. PR #29 is based on the Build 10 test baseline. This is asset-only work: no engine, canonical knowledge, layout, Ember, marketing, production or later-candle changes.
 
-## Actual results (continued research)
+## Actual results (previous comparable discovery checkpoint)
 
 - **43 actual local files remain on the branch:** 12 previously existing service/room files plus 31 original representative WebPs from the prior session. No new binary was added in this pass.
 - **202/222 (91.0%) mapped inventory subjects**, including 25 shared-provider mark mappings; 177/222 (79.7%) excluding those reuses. Physical/service discovery: 139/157 (88.5%). 20 subjects remain missing.
@@ -45,8 +45,18 @@ Real Chromium standalone gallery at 390x844 and 1280x800 using exact file bytes:
 - [Manufacturer permissions triage](industry-asset-rights-review-build10.json) and [photo reference queue](industry-image-reference-review-2026-12-01.json).
 - [Machine-readable inventory](industry-visual-inventory-2026-12-01.json).
 
-Do not substitute representative illustrations for exact branded product photos. All manufacturer and reseller photos remain held until permitted use and exact model/SKU/market/pack are established. Manufacturer media portals for provider marketing do not grant an independent platform automatic permission. No external photos were copied to the branch. The remaining 20 missing identities and all held records are retained in the inventory.
+Do not substitute representative illustrations for exact branded product photos. All manufacturer and reseller photos remain held until permitted use and exact model/SKU/market/pack are established. Manufacturer media portals for provider marketing do not grant an independent platform automatic permission. No external photos were copied to the branch. The remaining 18 missing identities and all held records are retained in the inventory.
 
 ## Actual 90% acceptance gate
 
 After canonical asset publication and integrated release, enumerate unique visible selectable industry IDs and all appearances across the six service families on phone and desktop. Verify local load, appropriate semantics, exact product identity where named, approved use, crop and alt. Count only eligible meaningful rendered images, exclude generic placeholders for named models and held references; report overall and per family against 90%. The current guide/renderer may not expose every draft inventory subject as a card, so the 222-item inventory is not the app denominator. No full app checkout or live browser session was available in this chat. Full regression, integrated browser validation, and deployment remain required before founder acceptance.
+
+## Acquisition closeout update
+
+- 31 original representative WebPs committed in the preceding work, with exact hash/size verification. Total local files: 43 including 12 previously existing service/room images.
+- Photo/mark inventory mapping remains 202/222 (91.0%) under the previous comparable metric. Two newly inspected regulatory carton-label artworks add identification-only references: 204/222 (91.9%) when included, not 204 product photographs. Excluding shared mark mappings: 179/222 (80.6%) including label-only records.
+- 107 active distinct URLs: 96 physical photo references, 9 identity-mark references, 2 regulatory label images. All external references remain held. 18 missing subjects now each have an explicit blocker and next action.
+- 48 consolidated rights-holder/identity groups across all 179 nonlocal subjects; 19 official public contact routes checked; **0 outreach sent and 0 permissions granted**. Shared mark mappings are not additional distinct photo requests.
+- Current Build 10 source-level preflight: 67 canonical service/treatment/brand/product identities, 6 published reviewed local asset subjects, 13 treatment candidates pending publication. Static source records are not an actual UI denominator. No new binaries, full app test, or deploy in this pass.
+
+See [acquisition closeout](industry-asset-acquisition-closeout-build10.md) for all remaining dispositions and permission handoff. The earlier table above is the previous comparable photo/mark snapshot before two regulatory-only references.

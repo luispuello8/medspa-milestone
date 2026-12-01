@@ -2,6 +2,12 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
+## 2026-12-01, ChatGPT: industry asset acquisition closeout (PR 29)
+
+- Added two directly inspected official regulatory label references, identification only; no new local image, no permission, no publication. Previous comparable discovery 202/222; including label-only evidence 204/222. 18 remaining missing subjects individually dispositioned.
+- Prepared 48 grouped rights-holder/identity requests across all 179 nonlocal subjects, with 19 official public inquiry routes checked, no outreach sent, no rights granted. Canonical source preflight prioritizes published identities and pending local treatment scenes; actual runtime coverage unmeasured.
+- No engine, canonical knowledge, UI, company branding, Ember or deployment changes. Claude retains ownership of canonical asset publication. See industry-asset-acquisition-closeout-build10.md.
+
 ## 2026-12-01, ChatGPT: held visual-reference discovery reaches 90% threshold (PR 29)
 
 - 18 additional observed source-image references, 9 physical and 9 brand/provider marks, plus one legitimate Mixi provider identity reuse. 202/222 mapped subjects (91.0%), 177/222 excluding 25 shared-provider mappings; 139/157 physical/service subjects. 20 missing; four newly blocked source image leads excluded. 43 previously verified local files unchanged.

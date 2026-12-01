@@ -1,0 +1,605 @@
+{
+  "schema": "mm-canonical-visual-preflight-v1",
+  "date": "2026-12-01",
+  "build": 10,
+  "library": "2026-12-01.library.9",
+  "source": "Canonical published guide and library source records only; not a rendered-card denominator or deployed coverage. Ledger-only and generic room-category subjects excluded from this narrow union.",
+  "counts": {
+    "serviceRecords": 6,
+    "treatmentRecords": 13,
+    "publishedBrands": 20,
+    "publishedProducts": 28,
+    "total": 67,
+    "ownOrReviewedPublishedAssetSubjects": 6,
+    "localTreatmentCandidatesPendingPublication": 13,
+    "remainingWithoutPublishedOrLocalTreatmentCandidate": 48
+  },
+  "rows": [
+    {
+      "id": "skin",
+      "name": "Facials",
+      "kind": "service",
+      "publishedAsset": "asset:imagine-skin",
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "existing_repo_local"
+    },
+    {
+      "id": "micro",
+      "name": "Microneedling",
+      "kind": "service",
+      "publishedAsset": "asset:imagine-micro",
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "existing_repo_local"
+    },
+    {
+      "id": "peels",
+      "name": "Chemical peels",
+      "kind": "service",
+      "publishedAsset": "asset:imagine-peels",
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "existing_repo_local"
+    },
+    {
+      "id": "inject",
+      "name": "Injectables",
+      "kind": "service",
+      "publishedAsset": "asset:imagine-inject",
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "existing_repo_local"
+    },
+    {
+      "id": "devices",
+      "name": "Laser and energy treatments",
+      "kind": "service",
+      "publishedAsset": "asset:imagine-devices",
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "existing_repo_local"
+    },
+    {
+      "id": "body",
+      "name": "Body treatments",
+      "kind": "service",
+      "publishedAsset": "asset:imagine-body",
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "existing_repo_local"
+    },
+    {
+      "id": "trt:signature",
+      "name": "Signature facial",
+      "kind": "treatment",
+      "service": "skin",
+      "publishedAsset": null,
+      "proposedLocalTreatment": "public/images/industry/treatments/signature-facial.webp",
+      "inventoryStatus": "repo_local_pending_publication"
+    },
+    {
+      "id": "trt:hydrating",
+      "name": "Hydrating facial",
+      "kind": "treatment",
+      "service": "skin",
+      "publishedAsset": null,
+      "proposedLocalTreatment": "public/images/industry/treatments/hydrating-facial.webp",
+      "inventoryStatus": "repo_local_pending_publication"
+    },
+    {
+      "id": "trt:acne",
+      "name": "Acne-focused facial",
+      "kind": "treatment",
+      "service": "skin",
+      "publishedAsset": null,
+      "proposedLocalTreatment": "public/images/industry/treatments/acne-focused-facial.webp",
+      "inventoryStatus": "repo_local_pending_publication"
+    },
+    {
+      "id": "trt:hydro",
+      "name": "Hydrodermabrasion",
+      "kind": "treatment",
+      "service": "skin",
+      "publishedAsset": null,
+      "proposedLocalTreatment": "public/images/industry/treatments/hydrodermabrasion.webp",
+      "inventoryStatus": "repo_local_pending_publication"
+    },
+    {
+      "id": "trt:dermaplaning",
+      "name": "Dermaplaning",
+      "kind": "treatment",
+      "service": "skin",
+      "publishedAsset": null,
+      "proposedLocalTreatment": "public/images/industry/treatments/dermaplaning.webp",
+      "inventoryStatus": "repo_local_pending_publication"
+    },
+    {
+      "id": "trt:led",
+      "name": "LED-enhanced facial",
+      "kind": "treatment",
+      "service": "skin",
+      "publishedAsset": null,
+      "proposedLocalTreatment": "public/images/industry/treatments/led-enhanced-facial.webp",
+      "inventoryStatus": "repo_local_pending_publication"
+    },
+    {
+      "id": "trt:neurotoxin",
+      "name": "Neurotoxin services",
+      "kind": "treatment",
+      "service": "inject",
+      "publishedAsset": null,
+      "proposedLocalTreatment": "public/images/industry/treatments/neurotoxin-services.webp",
+      "inventoryStatus": "repo_local_pending_publication"
+    },
+    {
+      "id": "trt:filler",
+      "name": "Dermal filler services",
+      "kind": "treatment",
+      "service": "inject",
+      "publishedAsset": null,
+      "proposedLocalTreatment": "public/images/industry/treatments/dermal-filler-services.webp",
+      "inventoryStatus": "repo_local_pending_publication"
+    },
+    {
+      "id": "trt:microdermabrasion",
+      "name": "Microdermabrasion",
+      "kind": "treatment",
+      "service": "skin",
+      "publishedAsset": null,
+      "proposedLocalTreatment": "public/images/industry/treatments/microdermabrasion.webp",
+      "inventoryStatus": "repo_local_pending_publication"
+    },
+    {
+      "id": "trt:ipl",
+      "name": "IPL / BBL",
+      "kind": "treatment",
+      "service": "devices",
+      "publishedAsset": null,
+      "proposedLocalTreatment": "public/images/industry/treatments/ipl-bbl.webp",
+      "inventoryStatus": "repo_local_pending_publication"
+    },
+    {
+      "id": "trt:laser-hair-removal",
+      "name": "Laser hair removal",
+      "kind": "treatment",
+      "service": "devices",
+      "publishedAsset": null,
+      "proposedLocalTreatment": "public/images/industry/treatments/laser-hair-removal.webp",
+      "inventoryStatus": "repo_local_pending_publication"
+    },
+    {
+      "id": "trt:laser-resurfacing",
+      "name": "Laser resurfacing",
+      "kind": "treatment",
+      "service": "devices",
+      "publishedAsset": null,
+      "proposedLocalTreatment": "public/images/industry/treatments/laser-resurfacing.webp",
+      "inventoryStatus": "repo_local_pending_publication"
+    },
+    {
+      "id": "trt:muscle-stimulation",
+      "name": "Muscle stimulation",
+      "kind": "treatment",
+      "service": "body",
+      "publishedAsset": null,
+      "proposedLocalTreatment": "public/images/industry/treatments/muscle-stimulation.webp",
+      "inventoryStatus": "repo_local_pending_publication"
+    },
+    {
+      "id": "brand:circadia",
+      "name": "Circadia",
+      "kind": "brand",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "legacy_mark_held"
+    },
+    {
+      "id": "brand:face-reality",
+      "name": "Face Reality",
+      "kind": "brand",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "legacy_mark_held"
+    },
+    {
+      "id": "brand:skin-script",
+      "name": "Skin Script",
+      "kind": "brand",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "legacy_mark_held"
+    },
+    {
+      "id": "brand:glymed",
+      "name": "GlyMed Plus",
+      "kind": "brand",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "legacy_mark_held"
+    },
+    {
+      "id": "brand:image",
+      "name": "IMAGE Skincare",
+      "kind": "brand",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "brand_or_provider_reference_held"
+    },
+    {
+      "id": "brand:celluma",
+      "name": "Celluma",
+      "kind": "brand",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "legacy_mark_held"
+    },
+    {
+      "id": "brand:crown",
+      "name": "Crown Aesthetics",
+      "kind": "brand",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "legacy_mark_held"
+    },
+    {
+      "id": "brand:dermaplanepro",
+      "name": "DermaplanePro",
+      "kind": "brand",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "brand_or_provider_reference_held"
+    },
+    {
+      "id": "brand:candela",
+      "name": "Candela",
+      "kind": "brand",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "brand_or_provider_reference_held"
+    },
+    {
+      "id": "brand:refine-usa",
+      "name": "Refine USA",
+      "kind": "brand",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "brand_or_provider_reference_held"
+    },
+    {
+      "id": "brand:dermalogica",
+      "name": "Dermalogica PRO",
+      "kind": "brand",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "brand_or_provider_reference_held"
+    },
+    {
+      "id": "brand:glownar",
+      "name": "Glownar",
+      "kind": "brand",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "legacy_mark_held"
+    },
+    {
+      "id": "brand:zemits",
+      "name": "Zemits",
+      "kind": "brand",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "legacy_mark_held"
+    },
+    {
+      "id": "brand:hydrafacial",
+      "name": "Hydrafacial",
+      "kind": "brand",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "legacy_mark_held"
+    },
+    {
+      "id": "brand:glo2facial",
+      "name": "Glo2Facial",
+      "kind": "brand",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "legacy_mark_held"
+    },
+    {
+      "id": "brand:skinact",
+      "name": "SkinAct",
+      "kind": "brand",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "legacy_mark_held"
+    },
+    {
+      "id": "brand:lightstim",
+      "name": "LightStim",
+      "kind": "brand",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "legacy_mark_held"
+    },
+    {
+      "id": "brand:id-skin",
+      "name": "ID Skin",
+      "kind": "brand",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "missing"
+    },
+    {
+      "id": "brand:christina",
+      "name": "Christina",
+      "kind": "brand",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "brand_or_provider_reference_held"
+    },
+    {
+      "id": "brand:simple-body",
+      "name": "Simple Body",
+      "kind": "brand",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "missing"
+    },
+    {
+      "id": "prod:circadia-sample",
+      "name": "Retail and Pro Treatment Sample Kit",
+      "kind": "product",
+      "ledger": null,
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "exact_reference_held"
+    },
+    {
+      "id": "prod:circadia-dream",
+      "name": "Dream Signature Facial bundle",
+      "kind": "product",
+      "ledger": null,
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "quality_or_variant_held"
+    },
+    {
+      "id": "prod:circadia-luxe",
+      "name": "Luxe Lift Signature Facial bundle",
+      "kind": "product",
+      "ledger": null,
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "exact_reference_held"
+    },
+    {
+      "id": "prod:circadia-c2o2",
+      "name": "C2O2 Signature Facial bundle",
+      "kind": "product",
+      "ledger": null,
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "quality_or_variant_held"
+    },
+    {
+      "id": "prod:circadia-glass",
+      "name": "Glass Skin Professional Protocol",
+      "kind": "product",
+      "ledger": null,
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "exact_reference_held"
+    },
+    {
+      "id": "prod:circadia-plus",
+      "name": "Circadia Plus Business Accelerator",
+      "kind": "product",
+      "ledger": null,
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "provider_mark_mapping_held"
+    },
+    {
+      "id": "prod:fr-training",
+      "name": "Acne Expert training",
+      "kind": "product",
+      "ledger": "MMV-040",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "provider_mark_mapping_held"
+    },
+    {
+      "id": "prod:skin-script-discovery",
+      "name": "Discovery Kit",
+      "kind": "product",
+      "ledger": null,
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "quality_or_variant_held"
+    },
+    {
+      "id": "prod:skin-script-fundamentals",
+      "name": "Pro Bundle: The Fundamentals",
+      "kind": "product",
+      "ledger": null,
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "quality_or_variant_held"
+    },
+    {
+      "id": "prod:skin-script-power",
+      "name": "Pro Bundle: The Power Pack",
+      "kind": "product",
+      "ledger": null,
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "quality_or_variant_held"
+    },
+    {
+      "id": "prod:skin-script-hydrating-serum",
+      "name": "Ageless Skin Hydrating Serum",
+      "kind": "product",
+      "ledger": null,
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "quality_or_variant_held"
+    },
+    {
+      "id": "prod:skin-script-moisturizer",
+      "name": "Acai Berry Moisturizer",
+      "kind": "product",
+      "ledger": null,
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "quality_or_variant_held"
+    },
+    {
+      "id": "prod:dermaplanepro-deluxe",
+      "name": "Deluxe ProStart Kit",
+      "kind": "product",
+      "ledger": null,
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "exact_reference_held"
+    },
+    {
+      "id": "prod:dermaplanepro-10r",
+      "name": "Classic #10R Butter Blade",
+      "kind": "product",
+      "ledger": null,
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "exact_reference_held"
+    },
+    {
+      "id": "prod:dermaplanepro-10d",
+      "name": "#10D Dermaplaning Blades",
+      "kind": "product",
+      "ledger": null,
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "quality_or_variant_held"
+    },
+    {
+      "id": "prod:skinpen-precision",
+      "name": "SkinPen Precision",
+      "kind": "product",
+      "ledger": "MMV-026",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "quality_or_variant_held"
+    },
+    {
+      "id": "prod:skinpen-precision-kit",
+      "name": "SkinPen Precision treatment kit",
+      "kind": "product",
+      "ledger": null,
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "missing"
+    },
+    {
+      "id": "prod:skinpen-precision-case24",
+      "name": "SkinPen Precision treatment kits, case of 24",
+      "kind": "product",
+      "ledger": null,
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "missing"
+    },
+    {
+      "id": "prod:skinpen-elite",
+      "name": "SkinPen Precision Elite",
+      "kind": "product",
+      "ledger": "MMV-078",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "exact_reference_held"
+    },
+    {
+      "id": "prod:skinpen-elite-kit",
+      "name": "Precision Elite single-use treatment kit",
+      "kind": "product",
+      "ledger": null,
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "quality_or_variant_held"
+    },
+    {
+      "id": "prod:candela-exceed",
+      "name": "Exceed",
+      "kind": "product",
+      "ledger": "MMV-079",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "quality_or_variant_held"
+    },
+    {
+      "id": "prod:candela-exceed-cartridge",
+      "name": "Exceed single-use cartridge",
+      "kind": "product",
+      "ledger": null,
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "quality_or_variant_held"
+    },
+    {
+      "id": "prod:rejuvapen-nxt",
+      "name": "Rejuvapen NXT",
+      "kind": "product",
+      "ledger": "MMV-080",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "quality_or_variant_held"
+    },
+    {
+      "id": "prod:rejuvapen-iso-tips",
+      "name": "Rejuvapen ISO Tips",
+      "kind": "product",
+      "ledger": null,
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "quality_or_variant_held"
+    },
+    {
+      "id": "prod:dermalogica-pro-pen",
+      "name": "PRO Pen",
+      "kind": "product",
+      "ledger": "MMV-081",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "exact_reference_held"
+    },
+    {
+      "id": "prod:dermalogica-pro-pen-cartridge",
+      "name": "PRO Pen 14-pin cartridge",
+      "kind": "product",
+      "ledger": null,
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "missing"
+    },
+    {
+      "id": "prod:celluma-pro",
+      "name": "Celluma PRO Series 2",
+      "kind": "product",
+      "ledger": "MMV-020",
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "quality_or_variant_held"
+    },
+    {
+      "id": "prod:celluma-power-series-2",
+      "name": "Replacement power supply, Series 2",
+      "kind": "product",
+      "ledger": null,
+      "publishedAsset": null,
+      "proposedLocalTreatment": null,
+      "inventoryStatus": "quality_or_variant_held"
+    }
+  ],
+  "gate": {
+    "actualRuntimeCoverage": null,
+    "reason": "No integrated PR29 deployment or live browser acceptance run; visible selection paths may exclude some static records, include others and repeat appearances. Never divide by static source total as if it were a customer-facing metric.",
+    "required": [
+      "Claude promotes reviewed 13 treatment asset records and maps applicable 18 generic categories via canonical owner. Keep rights pending for external files.",
+      "On actual integrated test release, capture stable subject ID, source asset ID, viewport, scenario, visible card, loaded image natural dimensions, correct model or explicit representative label, rights and path status, crop and alt checks.",
+      "Report unique eligible subjects and rendered appearances overall and per service. Blank, fallback icon, wrong variant, remote, unloaded, unidentified or unapproved art is not covered. No percentage without denominator. At least 90% on both denominators."
+    ]
+  }
+}
