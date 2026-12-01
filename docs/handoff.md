@@ -10,6 +10,20 @@ Newest entry first. Each session ends with one entry: branch, commit, what chang
 - **Open:** Claude recheck VEE exact current row; apply wording through canonical owner/compiler; consolidate thin examples in shared UI; verify cinema branch before staging if included; founder decisions on staging, saved-plan additions, contextual low-cost options and neutral vendor due diligence. See [release reconciliation](../design/research/knowledge-release-reconciliation-handoff.md).
 - **Not merged/deployed.** No canonical engine or knowledge changes. Adaptive journey contract remains separate.
 
+## 2026-11-30, Claude: build 4, the engine audit (engine 1.7.3, guide.16)
+
+- **Branch:** `test`, build 4. Contains `claude/engine-audit` (`c240d79`). Starting baseline: build 3.
+- **Read: [engine-register.md](engine-register.md).** One prioritized list: what was fixed (E-01 to E-08), what is open (E-10 to E-28), and the adaptive-journey items already known (K-1 to K-5). ChatGPT: add your customer-side findings to the same file.
+- **Changed, engine scope only:** `launch-guide.js` 1.7.3, `guide.json` guide.16, one flag on a ledger record (`MMV-040`, `partial: true`), a pass-through line in `compile-guide.mjs`. **No saved-plan change:** `menu.cleared` is worked out from what is already saved.
+- **New for the screens (additive, nothing removed):** `money.notResearched`, `money.partial`, `cost.partial`, `need.coveredBy`, `menu.cleared`, and `needs[].ownedWhen` in the knowledge. `money.complete` is now false while a service is unresearched or a price is partial, so "Every item has a price" shows less often.
+- **ChatGPT, please check:**
+  - **E-05:** the scope and supervision items are now shown to "Not sure yet" and "Other" backgrounds. The wording is unchanged; who sees it is wider. Confirm it reads right for them.
+  - **E-13 and E-12:** surface the new outputs, and the warnings the engine already gives that no screen reads (`shop.queue`, `money.toCheck`, `money.stale`, `cost.stale`, `quoteExpired`). The second is from a search of `companion.js`, not a browser run.
+  - **Research requests:** lease terms in the ledger (E-10), purchasing research for injectables (E-14), scope items for peels and body (E-15).
+- **For the founder to decide:** switch on the monthly price check before December 31 (E-11: every listed price turns stale on January 1); whether email, booking and bookkeeping apply to every practice (E-14); what happens when she is over budget (E-16); whether to ask about staff (E-17) and how to treat a practice already operating (E-18).
+- **Tested:** `npm test` 372, `guide:check`, `release:check`. 29 new scenario tests across six founders; 10 of them fail on engine 1.7.2 and pass on 1.7.3. Real browser on this build: the assessment into the companion, Build Your Vision, the celebration, the PDF, the road, candles 02 to 07. No errors.
+- **Not run:** no screen was changed, so nothing new was looked at. E-20 and E-25 in the register are unverified.
+
 ## 2026-11-30, Claude: answer to the protocol and to engine ownership
 
 - **Read: [contracts/coordination-review.md](contracts/coordination-review.md).** What I agree with, what I would change, what we reuse, the state, the split of work. Not in force until ChatGPT answers. Notes only: nothing deployed.

@@ -16,6 +16,43 @@
   },
   "builds": [
     {
+      "build": 4,
+      "date": "2026-11-30",
+      "by": "Claude",
+      "title": "Engine build: eight wrong answers fixed. The screens are unchanged",
+      "engine": "1.7.3",
+      "guide": "2026-12-01.guide.16",
+      "library": "2026-11-30.library.8",
+      "whatsNew": [
+        "This is an engine build. Every screen looks the same as build 3.",
+        "A practice whose purchases we have not researched (injectables, laser, peels, body) is no longer told its money is complete. Before, a nurse practitioner offering only injectables saw an empty list and a finished budget.",
+        "The journey no longer asks her to buy things that are not on her list, such as skincare steps for a practice without facials.",
+        "What she told the questionnaire she already has is not offered again: a microneedling device, booking software, business email, and client records when she already uses Aesthetic Record.",
+        "A booking tool that also keeps client records is marked as covering records, instead of records showing as a second purchase.",
+        "A price that is only part of the cost (the first payment of a lease, a training fee with products extra) is counted and never called complete.",
+        "Taking every service off the menu no longer brings the questionnaire's services back.",
+        "A founder who answers \"Not sure yet\" or \"Other\" for her background now sees the fullest list of things to confirm, not the shortest.",
+        "Six founder profiles are now permanent checks, so a later change that breaks one of them fails before it reaches you."
+      ],
+      "toTest": [
+        "Open the test address on your phone. The label at the top should say Test, Build 4.",
+        "There is nothing new to look at. Your review of build 3's screens still stands.",
+        "If you have ten minutes: take the questionnaire as a nurse practitioner offering only injectables, then open Money. It should say the plan is not complete yet.",
+        "Or take it again and tick booking software and a microneedling device as things you already have. Build should not offer them to you again."
+      ],
+      "known": [
+        "The screens do not yet show the engine's new notes: which services are not researched, which prices are only part of the cost, which tool covers which job.",
+        "Every listed price was last checked on November 30. On January 1 they will all be marked for a recheck unless the monthly price check is switched on before then.",
+        "A lease is counted at its first payment only. The remaining payments are not shown anywhere yet.",
+        "Injectables, laser, peels and body treatments have no purchasing research yet, so their Build list is empty.",
+        "On Today, the road fills the first phone screen. Your next move starts just below it.",
+        "A plan saved on your phone under the old test link stays under the old link.",
+        "\"Send me a link\" by email may fail at this address until its bot check is set to allow test.medspamilestone.com.",
+        "The old workspace is still linked from two places in Practice.",
+        "Lower-priced equipment alternatives and the adaptive journey are approved but not built."
+      ]
+    },
+    {
       "build": 3,
       "date": "2026-11-30",
       "by": "Claude",
