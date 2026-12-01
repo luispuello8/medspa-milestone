@@ -3,7 +3,7 @@
 'use strict';
 function open(host,entry){
 const M=root.MMCandle01Model.create(host),V=root.MMCandle01Views.create(host,M),C=V.components;
-const stages=['welcome','kits','define','service','personalize','value','review','celebrate'];
+const stages=['welcome','kits','define','service','personalize','value','review','celebrate','transition'];
 let stage='welcome',active='',page=null,busy=false,disposeCeremony=null;
 let path=host.recall('candle01:path')||M.vision().path||'know';
 const layer=host.openFlow('Build your vision','Your vision');layer.classList.add('mmv-flow');
@@ -22,7 +22,7 @@ function guarded(title,message,acceptLabel,apply) {
  } catch(err) {busy=false;throw err}
 }
 function writeAndRedraw(fn){fn();redraw()}
-function persistNav(){host.keep('candle01:stage',stage==='celebrate'?'review':stage);host.keep('candle01:active',active||null);host.keep('candle01:path',path)}
+function persistNav(){host.keep('candle01:stage',['celebrate','transition'].includes(stage)?'review':stage);host.keep('candle01:active',active||null);host.keep('candle01:path',path)}
 function leaveCeremony(){if(disposeCeremony){disposeCeremony();disposeCeremony=null}}
 function paint(next,id,back=false,keepScroll=false){
  const v=M.vision();if(!stages.includes(next))next='welcome';
@@ -32,7 +32,7 @@ function paint(next,id,back=false,keepScroll=false){
  if(stage==='celebrate'&&next!=='celebrate')leaveCeremony();
  stage=next;active=id||'';persistNav();
  layer.classList.toggle?.('mmc-ceremony-mode',stage==='celebrate');
- host.setSegs(layer,3,['welcome','kits','define','service'].includes(stage)?0:stage==='personalize'?1:stage==='value'?2:3);
+ host.setSegs(layer,3,['welcome','kits','define'].includes(stage)?0:['service','personalize'].includes(stage)?1:['value','review'].includes(stage)?2:3);
  const html=V.render(stage,v,active);
  if(same&&keepScroll){
   const top=page.scrollTop,rail=page.querySelector('.mmv-rail'),left=rail?.scrollLeft||0,focus=root.document.activeElement;
@@ -60,7 +60,7 @@ function teachRail(){
 }
 function movePref(delta){
  const ts=M.targets(M.vision()),i=ts.findIndex(x=>x.id===active),n=i+delta;
- if(n<0)paint('define','',true);else if(n>=ts.length)paint('value','');else paint('personalize',ts[n].id,delta<0);
+ if(n<0)paint('define','',true);else if(n>=ts.length)paint('review','');else paint('personalize',ts[n].id,delta<0);
 }
 function redraw(){paint(stage,active,false,true)}
 function prefAction(cmd,id){
@@ -106,6 +106,25 @@ layer.addEventListener('click',ev=>{
  if(['brand','offer','system','reuse','inherit','later','owned'].includes(cmd)){prefAction(cmd,id);return}
  if(cmd==='know'||cmd==='discover'){path=cmd;paint(cmd==='know'?'define':'kits','');return}
  if(cmd==='kit'){guarded('Explore this starting vision?','This editable collection may add or advance services in your current vision. You can refine every choice.','Use this vision',()=>{path='discover';M.write('applyKit',id);paint('define','')});return}
+ if(cmd==='pick-service'){
+  const s=M.vision().services.find(q=>q.id===id);if(!s)return;
+  if(s.inVision){guarded('Remove from your vision?','Your existing orders and spending stay in your plan.','Remove from vision',()=>writeAndRedraw(()=>M.intent(id,'remove')));return}
+  M.intent(id,'considering');redraw();return;
+ }
+ if(cmd==='pick-treatment'){
+  const v=M.vision(),s=v.services.find(q=>q.treatments.some(t=>t.id===id)),t=s?.treatments.find(t=>t.id===id);if(!t)return;
+  if(t.selected){guarded('Remove this treatment?','Your existing orders and spending stay in your plan.','Remove treatment',()=>{M.intent(id,'remove');paint('personalize',active,false,true)});return}
+  M.intent(id,s.defaultIntent||'considering');paint('personalize',id,false,true);return;
+ }
+ if(cmd==='palette'){
+  const d=host.guide().areas.flatMap(a=>a.decisions).find(d=>d.id==='dec:brand-feel');
+  if(!d?.options.some(o=>o.id===id)||d.chosen?.option===id)return;
+  host.change(p=>host.G.choose(p,host.knowledge,d.id,id,host.today()));redraw();return;
+ }
+ if(cmd==='next-area'){
+  const a=root.MMEmber.nextArea(host.guide());if(!a||a.id!==id){paint('transition','');return}
+  busy=true;host.keep('candle01:stage','review');host.closeThen(layer,()=>{host.showTab('journey');host.openArea(a.id)});return;
+ }
  if(cmd==='intent'){
   const split=id.lastIndexOf('|'),key=id.slice(0,split),value=id.slice(split+1);
   if(split<1||!['open','considering','later','remove'].includes(value)||b.getAttribute('aria-pressed')==='true')return;
@@ -167,7 +186,7 @@ layer.addEventListener('change',ev=>{
 const v=M.vision(),resume=host.recall('candle01:stage'),remembered=host.recall('candle01:active');
 if(entry==='vision'&&v.saved)paint('review','');
 else if(v.saved&&(!resume||resume==='welcome'||resume==='celebrate'||resume==='review'))paint('review','');
-else if(stages.includes(resume)&&resume!=='celebrate')paint(resume,remembered);
+else if(stages.includes(resume)&&!['celebrate','transition'].includes(resume))paint(resume,remembered);
 else paint('welcome','');
 }
 root.MMCompanionFlows=root.MMCompanionFlows||{};
