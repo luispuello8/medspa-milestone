@@ -25,10 +25,10 @@
     "byStatus": {
       "local_candidate_reported": 12,
       "external_pack_pending_ingest": 16,
-      "exact_reference_held": 44,
-      "quality_or_variant_held": 30,
-      "missing": 67,
+      "exact_reference_held": 46,
+      "quality_or_variant_held": 34,
       "provider_mark_mapping_held": 24,
+      "missing": 61,
       "legacy_mark_held": 29
     },
     "byCategory": {
@@ -46,9 +46,9 @@
       },
       "skincare_product": {
         "total": 30,
-        "exact_reference_held": 2,
-        "quality_or_variant_held": 11,
-        "missing": 17
+        "exact_reference_held": 3,
+        "quality_or_variant_held": 13,
+        "missing": 14
       },
       "professional_program": {
         "total": 2,
@@ -56,15 +56,15 @@
       },
       "consumable": {
         "total": 22,
-        "missing": 13,
-        "exact_reference_held": 6,
-        "quality_or_variant_held": 3
+        "exact_reference_held": 7,
+        "quality_or_variant_held": 3,
+        "missing": 12
       },
       "device": {
         "total": 40,
-        "quality_or_variant_held": 12,
+        "quality_or_variant_held": 14,
         "exact_reference_held": 24,
-        "missing": 4
+        "missing": 2
       },
       "device_accessory": {
         "total": 1,
@@ -101,13 +101,13 @@
         "missing": 15
       }
     },
-    "referencesMatched": 74,
+    "referencesMatched": 80,
     "physicalSubjects": 157,
-    "physicalIdentified": 102,
-    "identifiedWithoutProviderReuse": 131,
-    "identifiedIncludingProviderMappings": 155,
+    "physicalIdentified": 108,
+    "identifiedWithoutProviderReuse": 137,
+    "identifiedIncludingProviderMappings": 161,
     "targetSubjects": 200,
-    "remainingToDiscoveryTarget": 45,
+    "remainingToDiscoveryTarget": 39,
     "runtimeCoverage": null
   },
   "notes": [
@@ -117,7 +117,8 @@
     "Draft product identities and generic categories are acquisition tasks, not published recommendations or mandatory supplies.",
     "Device, furniture, business-platform and consumable classifications reconciled against the source ledger categories. Sciton configuration candidate remains explicitly related but distinct until reviewed.",
     "Second source-image inspection pass adds 12 exact-subject references, held until rights and quality review. No runtime change.",
-    "This session adds 37 source-image references (including explicitly held variant and third-party identity leads), 16 separate original small-card category files delivered as an external ZIP, and 24 explicit existing brand mark mappings for nonphysical provider/account/program cards. Do not count the mark mappings as newly acquired distinct images; the 222-subject denominator is unchanged. Generated pack metadata is in industry-representative-asset-pack-2026-12-01.json; binaries are not yet in the repository. Neither 90% generated infographic is actual evidence."
+    "This session adds 37 source-image references (including explicitly held variant and third-party identity leads), 16 separate original small-card category files delivered as an external ZIP, and 24 explicit existing brand mark mappings for nonphysical provider/account/program cards. Do not count the mark mappings as newly acquired distinct images; the 222-subject denominator is unchanged. Generated pack metadata is in industry-representative-asset-pack-2026-12-01.json; binaries are not yet in the repository. Neither 90% generated infographic is actual evidence.",
+    "Final six visible image search leads include distinct Circadia bundles, DermaplanePro kit and DiamondTome DT2; retailer/overseas photos are explicitly held. Total new source references this session: 43 (80 total). Counts do not assert exact-image approval, source availability at runtime or commercial usage rights."
   ],
   "rows": [
     {
@@ -692,7 +693,19 @@
         "https://circadia.com/collections/physical-products/products/luxe-lift-signature-facial-complete-bundle"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "missing"
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "prod:circadia-luxe",
+        "sourcePage": "https://circadia.com/products/luxe-lift-complete-protocol-bundle",
+        "referenceUrl": "https://circadia.com/cdn/shop/files/Luxelift-Products-Bundle-102824.jpg?v=1742258291&width=1920",
+        "alt": "Circadia Luxe Lift Signature Facial complete bundle packshot; confirm current contents",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Image-search result displayed and visually inspected; direct source bytes and usage not cleared.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "prod:circadia-c2o2",
@@ -706,7 +719,19 @@
         "https://circadia.com/collections/physical-products/products/c2o2-signature-facial-complete-bundle"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "missing"
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "prod:circadia-c2o2",
+        "sourcePage": "https://circadia.com/products/c2o2-protocol-complete-bundle",
+        "referenceUrl": "https://circadia.com/cdn/shop/files/C2o2Swipe1.png?v=1723585031&width=1200",
+        "alt": "Circadia C2O2 signature bundle flat lay; confirm pictured contents against current package",
+        "quality": "configuration_check",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Image-search result displayed and visually inspected; direct source bytes and usage not cleared.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "prod:circadia-glass",
@@ -868,7 +893,19 @@
         "https://skinscript.com/shop-all/"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "missing"
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "prod:skin-script-hydrating-serum",
+        "sourcePage": "https://artofskincare.com/products/skin-script-ageless-skin-hydrating-serum",
+        "referenceUrl": "https://artofskincare.com/cdn/shop/files/SkinScriptAgelessSkinHydratingSerum.jpg?v=1778606903&width=1024",
+        "alt": "Skin Script Ageless Skin Hydrating Serum 1 fl oz, third-party retailer photo, verify professional variant",
+        "quality": "third_party_variant",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Image-search result displayed and visually inspected; direct source bytes and usage not cleared.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "prod:skin-script-moisturizer",
@@ -908,7 +945,19 @@
         "https://dermaplanepro.com/products/deluxe-prostart-kit"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "missing"
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "prod:dermaplanepro-deluxe",
+        "sourcePage": "https://dermaplanepro.com/products/deluxe-prostart-kit",
+        "referenceUrl": "https://dermaplanepro.com/cdn/shop/files/KIT_Deluxe-Prostart-Kit.webp?v=1765408297",
+        "alt": "Deluxe ProStart Kit with branded products and tool set",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Image-search result displayed and visually inspected; direct source bytes and usage not cleared.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "prod:dermaplanepro-10r",
@@ -3962,7 +4011,19 @@
       "publication": "draft_not_published",
       "priority": "P1",
       "requirement": "Verify exact model, availability and rights before local image use.",
-      "assetStatus": "missing"
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "candidate:gentlemax-pro-plus",
+        "sourcePage": "https://jemoday.com/medicalcare/1",
+        "referenceUrl": "https://jemoday.s3.ap-northeast-2.amazonaws.com/images/gentlemax_proplus.jpg",
+        "alt": "Candela GentleMax Pro Plus pictured by overseas third party, request US manufacturer photo and verify model",
+        "quality": "third_party_reference",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Image-search result displayed and visually inspected; direct source bytes and usage not cleared.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "candidate:gentlemax-dcd-0632",
@@ -4097,7 +4158,19 @@
       "publication": "draft_not_published",
       "priority": "P1",
       "requirement": "Verify exact model, availability and rights before local image use.",
-      "assetStatus": "missing"
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "candidate:diamondtome-dt2",
+        "sourcePage": "https://www.diamondtomepro.com/products/dt2-skin-resurfacing-system/",
+        "referenceUrl": "https://www.datocms-assets.com/86481/1681415024-dt2-skin-resurfacing-system.jpg?auto=format",
+        "alt": "DiamondTome DT2 console with adjacent products and wands; crop/kit configuration review needed",
+        "quality": "configuration_check",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Image-search result displayed and visually inspected; direct source bytes and usage not cleared.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "candidate:zemits-quidion-lite-pro",
