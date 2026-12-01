@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "asOf": "2026-12-01",
   "scope": "Industry asset inventory only; no Ember or company branding.",
-  "candidateBaseline": "bd0093bc50d7cadb5a8ff1218c961f10e502d194",
+  "candidateBaseline": "test Build 10 at f672ecf8bde02d3566ebef30af6df6d4e709c187, merged into PR29 branch",
   "sourceFiles": [
     "knowledge/research/library.json",
     "knowledge/research/vendor-ledger.json",
@@ -10,7 +10,8 @@
     "knowledge/assets/assets.json",
     "design/research/room-asset-register.json",
     "design/research/purchasing-december-candle-01.json",
-    "design/research/industry-image-reference-review-2026-12-01.json"
+    "design/research/industry-image-reference-review-2026-12-01.json",
+    "design/research/industry-representative-asset-pack-build10.json"
   ],
   "status": "draft_for_review_not_deployed",
   "acceptance": {
@@ -23,32 +24,32 @@
   "counts": {
     "total": 222,
     "byStatus": {
-      "local_candidate_reported": 12,
-      "external_pack_pending_ingest": 16,
-      "exact_reference_held": 46,
+      "existing_repo_local": 12,
+      "repo_local_pending_publication": 31,
+      "exact_reference_held": 53,
       "quality_or_variant_held": 34,
       "provider_mark_mapping_held": 24,
-      "missing": 61,
+      "missing": 39,
       "legacy_mark_held": 29
     },
     "byCategory": {
       "service": {
         "total": 6,
-        "local_candidate_reported": 6
+        "existing_repo_local": 6
       },
       "treatment": {
         "total": 13,
-        "external_pack_pending_ingest": 13
+        "repo_local_pending_publication": 13
       },
       "room_category": {
         "total": 6,
-        "local_candidate_reported": 6
+        "existing_repo_local": 6
       },
       "skincare_product": {
         "total": 30,
-        "exact_reference_held": 3,
-        "quality_or_variant_held": 13,
-        "missing": 14
+        "exact_reference_held": 10,
+        "quality_or_variant_held": 11,
+        "missing": 9
       },
       "professional_program": {
         "total": 2,
@@ -57,8 +58,8 @@
       "consumable": {
         "total": 22,
         "exact_reference_held": 7,
-        "quality_or_variant_held": 3,
-        "missing": 12
+        "quality_or_variant_held": 5,
+        "missing": 10
       },
       "device": {
         "total": 40,
@@ -97,17 +98,17 @@
       },
       "generic_supply_or_room": {
         "total": 18,
-        "external_pack_pending_ingest": 3,
-        "missing": 15
+        "repo_local_pending_publication": 18
       }
     },
-    "referencesMatched": 80,
+    "referencesMatched": 87,
     "physicalSubjects": 157,
-    "physicalIdentified": 108,
-    "identifiedWithoutProviderReuse": 137,
-    "identifiedIncludingProviderMappings": 161,
+    "physicalIdentified": 130,
+    "identifiedWithoutProviderReuse": 159,
+    "identifiedIncludingProviderMappings": 183,
     "targetSubjects": 200,
-    "remainingToDiscoveryTarget": 39,
+    "remainingToDiscoveryTarget": 17,
+    "actualLocalFiles": 43,
     "runtimeCoverage": null
   },
   "notes": [
@@ -118,7 +119,8 @@
     "Device, furniture, business-platform and consumable classifications reconciled against the source ledger categories. Sciton configuration candidate remains explicitly related but distinct until reviewed.",
     "Second source-image inspection pass adds 12 exact-subject references, held until rights and quality review. No runtime change.",
     "This session adds 37 source-image references (including explicitly held variant and third-party identity leads), 16 separate original small-card category files delivered as an external ZIP, and 24 explicit existing brand mark mappings for nonphysical provider/account/program cards. Do not count the mark mappings as newly acquired distinct images; the 222-subject denominator is unchanged. Generated pack metadata is in industry-representative-asset-pack-2026-12-01.json; binaries are not yet in the repository. Neither 90% generated infographic is actual evidence.",
-    "Final six visible image search leads include distinct Circadia bundles, DermaplanePro kit and DiamondTome DT2; retailer/overseas photos are explicitly held. Total new source references this session: 43 (80 total). Counts do not assert exact-image approval, source availability at runtime or commercial usage rights."
+    "Final six visible image search leads include distinct Circadia bundles, DermaplanePro kit and DiamondTome DT2; retailer/overseas photos are explicitly held. Total new source references this session: 43 (80 total). Counts do not assert exact-image approval, source availability at runtime or commercial usage rights.",
+    "Build 10 branch work: 31 real representative WebPs installed under public/images/industry; 16 from prior pack plus 15 newly generated. All 31 verified by exact Git blob SHA and file size. Twelve previously existing representative files also present. 13 treatment IDs resolve to current canonical guide; 18 generic category IDs are draft inventory subjects, not new purchasing requirements. Seven additional image references inspected, six prior retail references replaced with backbar candidates and history preserved. Five blocked direct image links are not counted. No canonical publication or deployed coverage claimed. Standalone local gallery: all 31 decode, alt and dimensions verified at 390 and 1280 px, not integrated app."
   ],
   "rows": [
     {
@@ -135,10 +137,12 @@
         "alt": "Clay mask being brushed onto a cheek",
         "label": "AI-generated service scene",
         "status": "published",
-        "source": "Original generated editorial photography-style scene; unbranded. Visually reviewed 2026-12-01."
+        "source": "Original generated editorial photography-style scene; unbranded. Visually reviewed 2026-12-01.",
+        "gitBlobSha": "c9682676706d9bc26575f8d20d4f2b5beea7da05",
+        "bytes": 23996
       },
       "requirement": "Representative editorial service scene; not a branded device or treatment claim.",
-      "assetStatus": "local_candidate_reported"
+      "assetStatus": "existing_repo_local"
     },
     {
       "id": "micro",
@@ -154,10 +158,12 @@
         "alt": "Generic microneedling pen beside a folded towel",
         "label": "AI-generated service scene",
         "status": "published",
-        "source": "Original generated editorial photography-style scene; unbranded. Visually reviewed 2026-12-01."
+        "source": "Original generated editorial photography-style scene; unbranded. Visually reviewed 2026-12-01.",
+        "gitBlobSha": "c4dd3f2a9f0f542ba7cc79fac4acef08d005e266",
+        "bytes": 22628
       },
       "requirement": "Representative editorial service scene; not a branded device or treatment claim.",
-      "assetStatus": "local_candidate_reported"
+      "assetStatus": "existing_repo_local"
     },
     {
       "id": "peels",
@@ -173,10 +179,12 @@
         "alt": "Fan brush, mixing bowl and amber bottle",
         "label": "AI-generated service scene",
         "status": "published",
-        "source": "Original generated editorial photography-style scene; unbranded. Visually reviewed 2026-12-01."
+        "source": "Original generated editorial photography-style scene; unbranded. Visually reviewed 2026-12-01.",
+        "gitBlobSha": "6f7f3cff7cd36c0c382414bf9c3a3631aca8b214",
+        "bytes": 41824
       },
       "requirement": "Representative editorial service scene; not a branded device or treatment claim.",
-      "assetStatus": "local_candidate_reported"
+      "assetStatus": "existing_repo_local"
     },
     {
       "id": "inject",
@@ -192,10 +200,12 @@
         "alt": "Unbranded vial and syringe on a tray",
         "label": "AI-generated service scene",
         "status": "published",
-        "source": "Original generated editorial photography-style scene; unbranded. Visually reviewed 2026-12-01."
+        "source": "Original generated editorial photography-style scene; unbranded. Visually reviewed 2026-12-01.",
+        "gitBlobSha": "9ec7ff5cf69a55bce3328e94db4a794d4e382683",
+        "bytes": 17062
       },
       "requirement": "Representative editorial service scene; not a branded device or treatment claim.",
-      "assetStatus": "local_candidate_reported"
+      "assetStatus": "existing_repo_local"
     },
     {
       "id": "devices",
@@ -211,10 +221,12 @@
         "alt": "Generic energy-device handpiece and protective glasses",
         "label": "AI-generated service scene",
         "status": "published",
-        "source": "Original generated editorial photography-style scene; unbranded. Visually reviewed 2026-12-01."
+        "source": "Original generated editorial photography-style scene; unbranded. Visually reviewed 2026-12-01.",
+        "gitBlobSha": "eeb597b04873d215e20fa2f9e528734b7d74eba8",
+        "bytes": 15778
       },
       "requirement": "Representative editorial service scene; not a branded device or treatment claim.",
-      "assetStatus": "local_candidate_reported"
+      "assetStatus": "existing_repo_local"
     },
     {
       "id": "body",
@@ -230,10 +242,12 @@
         "alt": "Body-treatment applicator resting on a treatment table",
         "label": "AI-generated service scene",
         "status": "published",
-        "source": "Original generated editorial photography-style scene; unbranded. Visually reviewed 2026-12-01."
+        "source": "Original generated editorial photography-style scene; unbranded. Visually reviewed 2026-12-01.",
+        "gitBlobSha": "73eee1ca1c7534787ee7b66c0008f50988309af2",
+        "bytes": 26944
       },
       "requirement": "Representative editorial service scene; not a branded device or treatment claim.",
-      "assetStatus": "local_candidate_reported"
+      "assetStatus": "existing_repo_local"
     },
     {
       "id": "trt:signature",
@@ -242,19 +256,25 @@
       "service": "skin",
       "priority": "P1",
       "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
-      "assetStatus": "external_pack_pending_ingest",
-      "representativePackAsset": {
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
         "subject": "trt:signature",
+        "path": "public/images/industry/treatments/signature-facial.webp",
         "filename": "signature-facial.webp",
+        "type": "representative_service",
+        "alt": "Professional facial mask application with a brush",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "757e45656f343ac38677035109d17ca6d798730ae0d91f68d3847a52e52d13ab",
         "width": 310,
         "height": 310,
         "bytes": 18456,
-        "sha256": "757e45656f343ac38677035109d17ca6d798730ae0d91f68d3847a52e52d13ab",
-        "alt": "Facial mask application with brush",
-        "type": "representative_service",
-        "rights": "own_generated_candidate",
-        "status": "external_pack_pending_ingest",
-        "proposedPath": "public/images/industry/treatments/signature-facial.webp"
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_high_resolution_photographic_collage_of_1.png",
+        "sourceSheetSha256": "54cf0cf304bfc7e50092eee8ee5754dde24973eb68cdf300e63bcfc13b8e0478",
+        "gitBlobSha": "4c8b5af637842e2c3a9b4d5718b649cfdaf3b4ad",
+        "canonicalMapping": "existing treatment ID"
       }
     },
     {
@@ -264,19 +284,25 @@
       "service": "skin",
       "priority": "P1",
       "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
-      "assetStatus": "external_pack_pending_ingest",
-      "representativePackAsset": {
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
         "subject": "trt:hydrating",
+        "path": "public/images/industry/treatments/hydrating-facial.webp",
         "filename": "hydrating-facial.webp",
+        "type": "representative_service",
+        "alt": "Unbranded facial serum and sheet mask in a treatment-room setup",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "e0af9016570cb0153a8231bed7131514474038909b2282779d8e313f6d144c74",
         "width": 309,
         "height": 309,
         "bytes": 17198,
-        "sha256": "e0af9016570cb0153a8231bed7131514474038909b2282779d8e313f6d144c74",
-        "alt": "Unbranded serum and hydrating sheet mask",
-        "type": "representative_service",
-        "rights": "own_generated_candidate",
-        "status": "external_pack_pending_ingest",
-        "proposedPath": "public/images/industry/treatments/hydrating-facial.webp"
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_high_resolution_photographic_collage_of_1.png",
+        "sourceSheetSha256": "54cf0cf304bfc7e50092eee8ee5754dde24973eb68cdf300e63bcfc13b8e0478",
+        "gitBlobSha": "cd26324e48748ed45eea2508a42ddb89e9438a71",
+        "canonicalMapping": "existing treatment ID"
       }
     },
     {
@@ -286,19 +312,25 @@
       "service": "skin",
       "priority": "P1",
       "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
-      "assetStatus": "external_pack_pending_ingest",
-      "representativePackAsset": {
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
         "subject": "trt:acne",
+        "path": "public/images/industry/treatments/acne-focused-facial.webp",
         "filename": "acne-focused-facial.webp",
+        "type": "representative_service",
+        "alt": "Unbranded skincare products beside a blank consultation clipboard",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "7dbe03115c9076c943f69ac59d4c43a53baee2fb0de68d3b5479a4fdbfa3e097",
         "width": 309,
         "height": 309,
         "bytes": 12464,
-        "sha256": "7dbe03115c9076c943f69ac59d4c43a53baee2fb0de68d3b5479a4fdbfa3e097",
-        "alt": "Generic skincare consultation setup; no acne-specific procedure depicted",
-        "type": "representative_service",
-        "rights": "own_generated_candidate",
-        "status": "external_pack_pending_ingest",
-        "proposedPath": "public/images/industry/treatments/acne-focused-facial.webp"
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_high_resolution_photographic_collage_of_1.png",
+        "sourceSheetSha256": "54cf0cf304bfc7e50092eee8ee5754dde24973eb68cdf300e63bcfc13b8e0478",
+        "gitBlobSha": "27ecc6547eb1d749e9c8cc1b871d3d47d0e7abd9",
+        "canonicalMapping": "existing treatment ID"
       }
     },
     {
@@ -308,19 +340,25 @@
       "service": "skin",
       "priority": "P1",
       "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
-      "assetStatus": "external_pack_pending_ingest",
-      "representativePackAsset": {
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
         "subject": "trt:hydro",
+        "path": "public/images/industry/treatments/hydrodermabrasion.webp",
         "filename": "hydrodermabrasion.webp",
+        "type": "representative_service",
+        "alt": "Representative unbranded hydro facial machine beside a treatment bed",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "74cb5c15081558cf373b92a1f1a8e00ee0bd123353da973c464907cc4aad0802",
         "width": 310,
         "height": 310,
         "bytes": 15058,
-        "sha256": "74cb5c15081558cf373b92a1f1a8e00ee0bd123353da973c464907cc4aad0802",
-        "alt": "Unbranded hydro facial console",
-        "type": "representative_service",
-        "rights": "own_generated_candidate",
-        "status": "external_pack_pending_ingest",
-        "proposedPath": "public/images/industry/treatments/hydrodermabrasion.webp"
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_high_resolution_photographic_collage_of_1.png",
+        "sourceSheetSha256": "54cf0cf304bfc7e50092eee8ee5754dde24973eb68cdf300e63bcfc13b8e0478",
+        "gitBlobSha": "77e234e4257575d6f6587b3a57b76c2ff0696061",
+        "canonicalMapping": "existing treatment ID"
       }
     },
     {
@@ -330,19 +368,25 @@
       "service": "skin",
       "priority": "P1",
       "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
-      "assetStatus": "external_pack_pending_ingest",
-      "representativePackAsset": {
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
         "subject": "trt:dermaplaning",
+        "path": "public/images/industry/treatments/dermaplaning.webp",
         "filename": "dermaplaning.webp",
+        "type": "representative_service",
+        "alt": "Representative sealed dermaplaning tool beside folded towels",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "1130fb20ce8b27e4270f722780f042568f1e78b74d1131bcc79b23b160e3e36a",
         "width": 309,
         "height": 309,
         "bytes": 18282,
-        "sha256": "1130fb20ce8b27e4270f722780f042568f1e78b74d1131bcc79b23b160e3e36a",
-        "alt": "Packaged dermaplaning tool and towels",
-        "type": "representative_service",
-        "rights": "own_generated_candidate",
-        "status": "external_pack_pending_ingest",
-        "proposedPath": "public/images/industry/treatments/dermaplaning.webp"
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_high_resolution_photographic_collage_of_1.png",
+        "sourceSheetSha256": "54cf0cf304bfc7e50092eee8ee5754dde24973eb68cdf300e63bcfc13b8e0478",
+        "gitBlobSha": "b28d1ecf8c86d941326b17593071eafa49679f5a",
+        "canonicalMapping": "existing treatment ID"
       }
     },
     {
@@ -352,19 +396,25 @@
       "service": "skin",
       "priority": "P1",
       "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
-      "assetStatus": "external_pack_pending_ingest",
-      "representativePackAsset": {
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
         "subject": "trt:led",
+        "path": "public/images/industry/treatments/led-enhanced-facial.webp",
         "filename": "led-enhanced-facial.webp",
+        "type": "representative_service",
+        "alt": "Representative red LED panel over an empty treatment bed",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "30f64c722ea0e7014ae89cba20b2e5d8939287c5264d3fd8c6ddc521d510b0f7",
         "width": 309,
         "height": 309,
         "bytes": 17804,
-        "sha256": "30f64c722ea0e7014ae89cba20b2e5d8939287c5264d3fd8c6ddc521d510b0f7",
-        "alt": "Representative LED panel and bed",
-        "type": "representative_service",
-        "rights": "own_generated_candidate",
-        "status": "external_pack_pending_ingest",
-        "proposedPath": "public/images/industry/treatments/led-enhanced-facial.webp"
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_high_resolution_photographic_collage_of_1.png",
+        "sourceSheetSha256": "54cf0cf304bfc7e50092eee8ee5754dde24973eb68cdf300e63bcfc13b8e0478",
+        "gitBlobSha": "99cb3da98af7d4815128f52b666a7b695b600f51",
+        "canonicalMapping": "existing treatment ID"
       }
     },
     {
@@ -374,19 +424,25 @@
       "service": "inject",
       "priority": "P1",
       "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
-      "assetStatus": "external_pack_pending_ingest",
-      "representativePackAsset": {
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
         "subject": "trt:neurotoxin",
+        "path": "public/images/industry/treatments/neurotoxin-services.webp",
         "filename": "neurotoxin-services.webp",
+        "type": "representative_service",
+        "alt": "Unbranded sealed syringe and vial on a clean tray, not a specific drug",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "f0497220ce6051f350556e39b2ff5093d6f4273881fb79331eb6eca0ba5310f2",
         "width": 309,
         "height": 309,
         "bytes": 14094,
-        "sha256": "f0497220ce6051f350556e39b2ff5093d6f4273881fb79331eb6eca0ba5310f2",
-        "alt": "Unbranded vial and packaged syringe; no specific drug",
-        "type": "representative_service",
-        "rights": "own_generated_candidate",
-        "status": "external_pack_pending_ingest",
-        "proposedPath": "public/images/industry/treatments/neurotoxin-services.webp"
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_high_resolution_photographic_collage_of_1.png",
+        "sourceSheetSha256": "54cf0cf304bfc7e50092eee8ee5754dde24973eb68cdf300e63bcfc13b8e0478",
+        "gitBlobSha": "58c120afa70cfd2adffc8608c9614bf5dda54742",
+        "canonicalMapping": "existing treatment ID"
       }
     },
     {
@@ -396,19 +452,25 @@
       "service": "inject",
       "priority": "P1",
       "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
-      "assetStatus": "external_pack_pending_ingest",
-      "representativePackAsset": {
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
         "subject": "trt:filler",
+        "path": "public/images/industry/treatments/dermal-filler-services.webp",
         "filename": "dermal-filler-services.webp",
+        "type": "representative_service",
+        "alt": "Generic sealed treatment packaging and syringes on a tray, not a specific drug",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "f8d74892885532eb33ba178f5612986d5cd382fc9715fba45befc2244c3bf359",
         "width": 309,
         "height": 309,
         "bytes": 15284,
-        "sha256": "f8d74892885532eb33ba178f5612986d5cd382fc9715fba45befc2244c3bf359",
-        "alt": "Unbranded treatment packages and syringes",
-        "type": "representative_service",
-        "rights": "own_generated_candidate",
-        "status": "external_pack_pending_ingest",
-        "proposedPath": "public/images/industry/treatments/dermal-filler-services.webp"
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_high_resolution_photographic_collage_of_1.png",
+        "sourceSheetSha256": "54cf0cf304bfc7e50092eee8ee5754dde24973eb68cdf300e63bcfc13b8e0478",
+        "gitBlobSha": "93b802b828b803c918649ec5ca2922ffb5537ef2",
+        "canonicalMapping": "existing treatment ID"
       }
     },
     {
@@ -418,19 +480,25 @@
       "service": "skin",
       "priority": "P1",
       "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
-      "assetStatus": "external_pack_pending_ingest",
-      "representativePackAsset": {
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
         "subject": "trt:microdermabrasion",
+        "path": "public/images/industry/treatments/microdermabrasion.webp",
         "filename": "microdermabrasion.webp",
+        "type": "representative_service",
+        "alt": "Representative unbranded tabletop microdermabrasion device and handpiece",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "2d52805c8c8bf1f08c328395b2b2b8f04d9039165fae48a393271518f8be9a4d",
         "width": 309,
         "height": 309,
         "bytes": 15502,
-        "sha256": "2d52805c8c8bf1f08c328395b2b2b8f04d9039165fae48a393271518f8be9a4d",
-        "alt": "Unbranded tabletop microdermabrasion console",
-        "type": "representative_service",
-        "rights": "own_generated_candidate",
-        "status": "external_pack_pending_ingest",
-        "proposedPath": "public/images/industry/treatments/microdermabrasion.webp"
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_high_resolution_photographic_collage_of_1.png",
+        "sourceSheetSha256": "54cf0cf304bfc7e50092eee8ee5754dde24973eb68cdf300e63bcfc13b8e0478",
+        "gitBlobSha": "a641d395ffe191df140c4dae2c23aadeab40bc80",
+        "canonicalMapping": "existing treatment ID"
       }
     },
     {
@@ -440,19 +508,25 @@
       "service": "devices",
       "priority": "P1",
       "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
-      "assetStatus": "external_pack_pending_ingest",
-      "representativePackAsset": {
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
         "subject": "trt:ipl",
+        "path": "public/images/industry/treatments/ipl-bbl.webp",
         "filename": "ipl-bbl.webp",
+        "type": "representative_service",
+        "alt": "Generic light-treatment console and protective eyewear; not a named IPL or BBL model",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "de5bec09f2cbad260ce8622cc41dab8ca47f2d5b1f8c38e6754790eb975cde77",
         "width": 309,
         "height": 309,
         "bytes": 12788,
-        "sha256": "de5bec09f2cbad260ce8622cc41dab8ca47f2d5b1f8c38e6754790eb975cde77",
-        "alt": "Representative light treatment console and eyewear",
-        "type": "representative_service",
-        "rights": "own_generated_candidate",
-        "status": "external_pack_pending_ingest",
-        "proposedPath": "public/images/industry/treatments/ipl-bbl.webp"
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_high_resolution_photographic_collage_of_1.png",
+        "sourceSheetSha256": "54cf0cf304bfc7e50092eee8ee5754dde24973eb68cdf300e63bcfc13b8e0478",
+        "gitBlobSha": "36263a6b49c1fe5dd342dbcd88e90b78c7cc1d92",
+        "canonicalMapping": "existing treatment ID"
       }
     },
     {
@@ -462,19 +536,25 @@
       "service": "devices",
       "priority": "P1",
       "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
-      "assetStatus": "external_pack_pending_ingest",
-      "representativePackAsset": {
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
         "subject": "trt:laser-hair-removal",
+        "path": "public/images/industry/treatments/laser-hair-removal.webp",
         "filename": "laser-hair-removal.webp",
+        "type": "representative_service",
+        "alt": "Representative unbranded laser console beside a treatment bed",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "cbbb752ee5952ecbb8503e9a60fd3816b3850126dcc2ba42329f3092c6453ca0",
         "width": 309,
         "height": 309,
         "bytes": 16742,
-        "sha256": "cbbb752ee5952ecbb8503e9a60fd3816b3850126dcc2ba42329f3092c6453ca0",
-        "alt": "Unbranded laser console in treatment room",
-        "type": "representative_service",
-        "rights": "own_generated_candidate",
-        "status": "external_pack_pending_ingest",
-        "proposedPath": "public/images/industry/treatments/laser-hair-removal.webp"
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_high_resolution_photographic_collage_of_1.png",
+        "sourceSheetSha256": "54cf0cf304bfc7e50092eee8ee5754dde24973eb68cdf300e63bcfc13b8e0478",
+        "gitBlobSha": "798bb29880a333bc3e8388ebdd069f1b5b3f0b6e",
+        "canonicalMapping": "existing treatment ID"
       }
     },
     {
@@ -484,19 +564,25 @@
       "service": "devices",
       "priority": "P1",
       "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
-      "assetStatus": "external_pack_pending_ingest",
-      "representativePackAsset": {
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
         "subject": "trt:laser-resurfacing",
+        "path": "public/images/industry/treatments/laser-resurfacing.webp",
         "filename": "laser-resurfacing.webp",
+        "type": "representative_service",
+        "alt": "Representative unbranded laser resurfacing console and handpiece",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "5168e30aa6bf58b70bdfd6c2c2511d260f8e4e8ea35a8592085e06478a761de0",
         "width": 309,
         "height": 309,
         "bytes": 12564,
-        "sha256": "5168e30aa6bf58b70bdfd6c2c2511d260f8e4e8ea35a8592085e06478a761de0",
-        "alt": "Representative resurfacing console and handpiece",
-        "type": "representative_service",
-        "rights": "own_generated_candidate",
-        "status": "external_pack_pending_ingest",
-        "proposedPath": "public/images/industry/treatments/laser-resurfacing.webp"
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_high_resolution_photographic_collage_of_1.png",
+        "sourceSheetSha256": "54cf0cf304bfc7e50092eee8ee5754dde24973eb68cdf300e63bcfc13b8e0478",
+        "gitBlobSha": "1f9fa5255fe6c7c2f985efd79b1e1c074bad3d58",
+        "canonicalMapping": "existing treatment ID"
       }
     },
     {
@@ -506,19 +592,25 @@
       "service": "body",
       "priority": "P1",
       "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
-      "assetStatus": "external_pack_pending_ingest",
-      "representativePackAsset": {
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
         "subject": "trt:muscle-stimulation",
+        "path": "public/images/industry/treatments/muscle-stimulation.webp",
         "filename": "muscle-stimulation.webp",
+        "type": "representative_service",
+        "alt": "Representative body-treatment console and broad applicators on a bed",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "d5e488ebb234f55cd8f75785211005c0604d02e2dd482ef00e1596fe0ea6b782",
         "width": 310,
         "height": 310,
         "bytes": 16818,
-        "sha256": "d5e488ebb234f55cd8f75785211005c0604d02e2dd482ef00e1596fe0ea6b782",
-        "alt": "Unbranded body-treatment console and broad applicators",
-        "type": "representative_service",
-        "rights": "own_generated_candidate",
-        "status": "external_pack_pending_ingest",
-        "proposedPath": "public/images/industry/treatments/muscle-stimulation.webp"
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_high_resolution_photographic_collage_of_1.png",
+        "sourceSheetSha256": "54cf0cf304bfc7e50092eee8ee5754dde24973eb68cdf300e63bcfc13b8e0478",
+        "gitBlobSha": "5bb5900a80d4f530075962990341faf5175d87fc",
+        "canonicalMapping": "existing treatment ID"
       }
     },
     {
@@ -534,10 +626,12 @@
         "source": "Original generated representative furniture scene",
         "status": "reviewed",
         "checkedOn": "2026-12-01",
-        "kind": "category_example"
+        "kind": "category_example",
+        "gitBlobSha": "5fd48b50b2870cd4aca31ab10463f76297fc0863",
+        "bytes": 15898
       },
       "requirement": "Representative room item; never substitute for an exact model.",
-      "assetStatus": "local_candidate_reported"
+      "assetStatus": "existing_repo_local"
     },
     {
       "id": "light",
@@ -552,10 +646,12 @@
         "source": "Original generated representative furniture scene",
         "status": "reviewed",
         "checkedOn": "2026-12-01",
-        "kind": "category_example"
+        "kind": "category_example",
+        "gitBlobSha": "1c6bdd729c6e4ac5387935de982a1f23eb44afcf",
+        "bytes": 6760
       },
       "requirement": "Representative room item; never substitute for an exact model.",
-      "assetStatus": "local_candidate_reported"
+      "assetStatus": "existing_repo_local"
     },
     {
       "id": "stool",
@@ -570,10 +666,12 @@
         "source": "Original generated representative furniture scene",
         "status": "reviewed",
         "checkedOn": "2026-12-01",
-        "kind": "category_example"
+        "kind": "category_example",
+        "gitBlobSha": "577c7e2097d151bbb2501c4156e3746558e96a25",
+        "bytes": 12090
       },
       "requirement": "Representative room item; never substitute for an exact model.",
-      "assetStatus": "local_candidate_reported"
+      "assetStatus": "existing_repo_local"
     },
     {
       "id": "linens",
@@ -588,10 +686,12 @@
         "source": "Original generated representative furniture scene",
         "status": "reviewed",
         "checkedOn": "2026-12-01",
-        "kind": "category_example"
+        "kind": "category_example",
+        "gitBlobSha": "4f1102c26066bedd4139fad80413f4d18be53bfc",
+        "bytes": 15862
       },
       "requirement": "Representative room item; never substitute for an exact model.",
-      "assetStatus": "local_candidate_reported"
+      "assetStatus": "existing_repo_local"
     },
     {
       "id": "trolley",
@@ -606,10 +706,12 @@
         "source": "Original generated representative furniture scene",
         "status": "reviewed",
         "checkedOn": "2026-12-01",
-        "kind": "category_example"
+        "kind": "category_example",
+        "gitBlobSha": "9e4eebfd552e2553f62731e2b5773d713075b72c",
+        "bytes": 12872
       },
       "requirement": "Representative room item; never substitute for an exact model.",
-      "assetStatus": "local_candidate_reported"
+      "assetStatus": "existing_repo_local"
     },
     {
       "id": "storage",
@@ -624,10 +726,12 @@
         "source": "Original generated representative furniture scene",
         "status": "reviewed",
         "checkedOn": "2026-12-01",
-        "kind": "category_example"
+        "kind": "category_example",
+        "gitBlobSha": "f2e108c82039ac513392bb5fd9614d8446faf732",
+        "bytes": 9154
       },
       "requirement": "Representative room item; never substitute for an exact model.",
-      "assetStatus": "local_candidate_reported"
+      "assetStatus": "existing_repo_local"
     },
     {
       "id": "prod:circadia-sample",
@@ -1291,18 +1395,27 @@
         "https://professional.imageskincare.com/collections/professional-backbar-products"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "quality_or_variant_held",
+      "assetStatus": "exact_reference_held",
       "reference": {
         "subject": "prod:image-max-cleanser",
-        "sourcePage": "https://imageskincare.com/products/the-max-facial-cleanser",
-        "referenceUrl": "https://imageskincare.com/cdn/shop/products/THE_MAX_facial_cleanser_PDP_R01a.jpg?v=1762198031&width=1600",
-        "alt": "the MAX facial cleanser retail 4 fl oz tube; professional backbar pack not confirmed",
-        "quality": "retail_variant",
+        "sourcePage": "https://professional.imageskincare.com/collections/professional-backbar-products",
+        "referenceUrl": "https://professional.imageskincare.com/cdn/shop/products/THE-MAX-FACIAL-CLEANSER-PDP-BB01a.jpg?v=1681945089&width=1800",
+        "alt": "the MAX facial cleanser professional pump bottle, 12 fl oz.",
+        "quality": "card_candidate",
         "observedOn": "2026-12-01",
-        "visualCheck": "Manufacturer product gallery image opened and visually inspected.",
+        "visualCheck": "Opened and visually inspected actual source image; exact canonical variant and rights remain subject to owner review.",
         "rights": "reference",
         "status": "held",
-        "localPath": null
+        "localPath": null,
+        "previousObservations": [
+          {
+            "sourcePage": "https://imageskincare.com/products/the-max-facial-cleanser",
+            "referenceUrl": "https://imageskincare.com/cdn/shop/products/THE_MAX_facial_cleanser_PDP_R01a.jpg?v=1762198031&width=1600",
+            "alt": "the MAX facial cleanser retail 4 fl oz tube; professional backbar pack not confirmed",
+            "quality": "retail_variant",
+            "observedOn": "2026-12-01"
+          }
+        ]
       }
     },
     {
@@ -1320,15 +1433,24 @@
       "assetStatus": "quality_or_variant_held",
       "reference": {
         "subject": "prod:image-ormedic-cleanser",
-        "sourcePage": "https://imageskincare.com/products/ormedic-balancing-facial-cleanser",
-        "referenceUrl": "https://imageskincare.com/cdn/shop/products/ORMEDIC_balancing_facial_cleanser_PDP_R01a.jpg?v=1762197971&width=1600",
-        "alt": "ORMEDIC balancing facial cleanser retail 6 fl oz, award badge; request correct professional packshot",
-        "quality": "retail_variant",
+        "sourcePage": "https://professional.imageskincare.com/collections/ormedic-collection",
+        "referenceUrl": "https://professional.imageskincare.com/cdn/shop/products/PPB7b.jpg?v=1629301655&width=1800",
+        "alt": "ORMEDIC balancing facial cleanser professional 12 fl oz pump; promotional improved formula badge.",
+        "quality": "promotional_art",
         "observedOn": "2026-12-01",
-        "visualCheck": "Manufacturer product gallery image opened and visually inspected.",
+        "visualCheck": "Opened and visually inspected actual source image; exact canonical variant and rights remain subject to owner review.",
         "rights": "reference",
         "status": "held",
-        "localPath": null
+        "localPath": null,
+        "previousObservations": [
+          {
+            "sourcePage": "https://imageskincare.com/products/ormedic-balancing-facial-cleanser",
+            "referenceUrl": "https://imageskincare.com/cdn/shop/products/ORMEDIC_balancing_facial_cleanser_PDP_R01a.jpg?v=1762197971&width=1600",
+            "alt": "ORMEDIC balancing facial cleanser retail 6 fl oz, award badge; request correct professional packshot",
+            "quality": "retail_variant",
+            "observedOn": "2026-12-01"
+          }
+        ]
       }
     },
     {
@@ -1343,18 +1465,27 @@
         "https://professional.imageskincare.com/collections/professional-backbar-products"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "quality_or_variant_held",
+      "assetStatus": "exact_reference_held",
       "reference": {
         "subject": "prod:image-vitalc-masque",
-        "sourcePage": "https://imageskincare.com/products/vital-c-hydrating-enzyme-masque",
-        "referenceUrl": "https://imageskincare.com/cdn/shop/products/VITAL_C_hydrating_enzyme_masque_PDP_R01a.jpg?v=1762198040&width=1600",
-        "alt": "VITAL C hydrating enzyme masque retail 2 oz tube; verify professional packaging",
-        "quality": "retail_variant",
+        "sourcePage": "https://professional.imageskincare.com/collections/professional-backbar-products",
+        "referenceUrl": "https://professional.imageskincare.com/cdn/shop/products/vital-c-hydrating-enzyme-masque-bb_92910c7e-f0d1-48d5-ae5a-c1aa052b2b88.jpg?v=1624370175&width=1800",
+        "alt": "VITAL C hydrating enzyme masque professional 6 oz tube.",
+        "quality": "card_candidate",
         "observedOn": "2026-12-01",
-        "visualCheck": "Manufacturer product gallery image opened and visually inspected.",
+        "visualCheck": "Opened and visually inspected actual source image; exact canonical variant and rights remain subject to owner review.",
         "rights": "reference",
         "status": "held",
-        "localPath": null
+        "localPath": null,
+        "previousObservations": [
+          {
+            "sourcePage": "https://imageskincare.com/products/vital-c-hydrating-enzyme-masque",
+            "referenceUrl": "https://imageskincare.com/cdn/shop/products/VITAL_C_hydrating_enzyme_masque_PDP_R01a.jpg?v=1762198040&width=1600",
+            "alt": "VITAL C hydrating enzyme masque retail 2 oz tube; verify professional packaging",
+            "quality": "retail_variant",
+            "observedOn": "2026-12-01"
+          }
+        ]
       }
     },
     {
@@ -1372,15 +1503,24 @@
       "assetStatus": "quality_or_variant_held",
       "reference": {
         "subject": "prod:image-vitalc-creme",
-        "sourcePage": "https://imageskincare.com/products/hydrating-repair-cr-me",
-        "referenceUrl": "https://imageskincare.com/cdn/shop/files/Packshot-1800x1800.jpg?v=1762197993&width=1600",
-        "alt": "VITAL C hydrating repair creme retail 2 oz, promotional award badges; verify backbar size",
-        "quality": "retail_variant",
+        "sourcePage": "https://professional.imageskincare.com/collections/professional-backbar-products",
+        "referenceUrl": "https://professional.imageskincare.com/cdn/shop/files/VITAL-C-HYDRATING-REPAIR-CREME-PDP-BB01d_5682a7a6-a772-4133-a0f0-b1771418387f.jpg?v=1704982168&width=1800",
+        "alt": "VITAL C hydrating repair creme professional 5 oz tube; award badge.",
+        "quality": "promotional_art",
         "observedOn": "2026-12-01",
-        "visualCheck": "Manufacturer product gallery image opened and visually inspected.",
+        "visualCheck": "Opened and visually inspected actual source image; exact canonical variant and rights remain subject to owner review.",
         "rights": "reference",
         "status": "held",
-        "localPath": null
+        "localPath": null,
+        "previousObservations": [
+          {
+            "sourcePage": "https://imageskincare.com/products/hydrating-repair-cr-me",
+            "referenceUrl": "https://imageskincare.com/cdn/shop/files/Packshot-1800x1800.jpg?v=1762197993&width=1600",
+            "alt": "VITAL C hydrating repair creme retail 2 oz, promotional award badges; verify backbar size",
+            "quality": "retail_variant",
+            "observedOn": "2026-12-01"
+          }
+        ]
       }
     },
     {
@@ -1395,18 +1535,27 @@
         "https://professional.imageskincare.com/collections/professional-backbar-products"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "quality_or_variant_held",
+      "assetStatus": "exact_reference_held",
       "reference": {
         "subject": "prod:image-clearcell-cleanser",
-        "sourcePage": "https://imageskincare.com/products/clear-cell-salicylic-gel-cleanser",
-        "referenceUrl": "https://imageskincare.com/cdn/shop/products/CLEAR_CELL_clarifying_salicylic_gel_cleanser_PDP_R01a.jpg?v=1762198276&width=1600",
-        "alt": "CLEAR CELL clarifying salicylic gel cleanser retail 6 fl oz; professional size not confirmed",
-        "quality": "retail_variant",
+        "sourcePage": "https://professional.imageskincare.com/collections/professional-backbar-products",
+        "referenceUrl": "https://professional.imageskincare.com/cdn/shop/products/CLEAR-CELL-SALICYLIC-FACIAL-CLEANSER-PDP-BB01.jpg?v=1639061045&width=1800",
+        "alt": "CLEAR CELL clarifying salicylic gel cleanser, professional 12 fl oz.",
+        "quality": "card_candidate",
         "observedOn": "2026-12-01",
-        "visualCheck": "Manufacturer product gallery image opened and visually inspected.",
+        "visualCheck": "Opened and visually inspected actual source image; exact canonical variant and rights remain subject to owner review.",
         "rights": "reference",
         "status": "held",
-        "localPath": null
+        "localPath": null,
+        "previousObservations": [
+          {
+            "sourcePage": "https://imageskincare.com/products/clear-cell-salicylic-gel-cleanser",
+            "referenceUrl": "https://imageskincare.com/cdn/shop/products/CLEAR_CELL_clarifying_salicylic_gel_cleanser_PDP_R01a.jpg?v=1762198276&width=1600",
+            "alt": "CLEAR CELL clarifying salicylic gel cleanser retail 6 fl oz; professional size not confirmed",
+            "quality": "retail_variant",
+            "observedOn": "2026-12-01"
+          }
+        ]
       }
     },
     {
@@ -1421,7 +1570,19 @@
         "https://professional.imageskincare.com/collections/professional-backbar-products"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "missing"
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "prod:image-ormedic-masque",
+        "sourcePage": "https://professional.imageskincare.com/collections/ormedic-collection",
+        "referenceUrl": "https://professional.imageskincare.com/cdn/shop/products/Ormedic-Balancing-Gel-Masque_339ca3f8-027e-4d45-bf0d-a941ad59474d.jpg?v=1667916111&width=1800",
+        "alt": "ORMEDIC balancing gel masque 12 fl oz professional pump bottle.",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected actual source image; exact canonical variant and rights remain subject to owner review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "prod:image-spf30",
@@ -1435,7 +1596,19 @@
         "https://professional.imageskincare.com/collections/professional-backbar-products"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "missing"
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "prod:image-spf30",
+        "sourcePage": "https://professional.imageskincare.com/collections/professional-backbar-products",
+        "referenceUrl": "https://professional.imageskincare.com/cdn/shop/files/dailypreventionpuremineralhydratingbb01a.jpg?v=1708966937&width=3933",
+        "alt": "DAILY PREVENTION pure mineral hydrating moisturizer SPF 30, professional 5 oz tube.",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected actual source image; exact canonical variant and rights remain subject to owner review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "prod:image-sponges",
@@ -1449,7 +1622,19 @@
         "https://professional.imageskincare.com/collections/professional-backbar-products"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "missing"
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "prod:image-sponges",
+        "sourcePage": "https://professional.imageskincare.com/collections/treatment-essentials",
+        "referenceUrl": "https://professional.imageskincare.com/cdn/shop/products/Facial_Sponges.png?v=1596245937&width=986",
+        "alt": "IMAGE branded bag of compressed facial sponges; confirm exact pack size.",
+        "quality": "configuration_check",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected actual source image; exact canonical variant and rights remain subject to owner review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "prod:image-gauze",
@@ -1463,7 +1648,19 @@
         "https://professional.imageskincare.com/collections/professional-backbar-products"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "missing"
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "prod:image-gauze",
+        "sourcePage": "https://professional.imageskincare.com/collections/treatment-essentials",
+        "referenceUrl": "https://professional.imageskincare.com/cdn/shop/products/Cotton_Gauze_2x2_65e51157-c4d1-4fe0-bd33-5864676eac90.png?v=1589828040&width=1000",
+        "alt": "IMAGE professional cotton gauzes shown unpacked; verify exact package count.",
+        "quality": "configuration_check",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected actual source image; exact canonical variant and rights remain subject to owner review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "prod:image-mask",
@@ -1480,15 +1677,24 @@
       "assetStatus": "quality_or_variant_held",
       "reference": {
         "subject": "prod:image-mask",
-        "sourcePage": "https://imageskincare.com/products/i-mask-hydrating-hydrogel-sheet-mask-5-pack",
-        "referenceUrl": "https://imageskincare.com/cdn/shop/products/I_MASK_hydrating_hydrogel_sheet_mask_PDP_R01a.jpg?v=1762197955&width=1600",
-        "alt": "I MASK hydrating hydrogel sheet mask 5 pack with award badge; seek clean professional SKU image",
-        "quality": "retail_variant",
+        "sourcePage": "https://professional.imageskincare.com/collections/treatment-essentials",
+        "referenceUrl": "https://professional.imageskincare.com/cdn/shop/files/I-Mask-Hydrating-Hydrogel-Sheet-Mask-PDP-BB01a_1.jpg?v=1758037397&width=1800",
+        "alt": "Professional I MASK hydrogel single packet labelled backbar; the five-pack listing does not show full pack.",
+        "quality": "configuration_check",
         "observedOn": "2026-12-01",
-        "visualCheck": "Manufacturer product gallery image opened and visually inspected.",
+        "visualCheck": "Opened and visually inspected actual source image; exact canonical variant and rights remain subject to owner review.",
         "rights": "reference",
         "status": "held",
-        "localPath": null
+        "localPath": null,
+        "previousObservations": [
+          {
+            "sourcePage": "https://imageskincare.com/products/i-mask-hydrating-hydrogel-sheet-mask-5-pack",
+            "referenceUrl": "https://imageskincare.com/cdn/shop/products/I_MASK_hydrating_hydrogel_sheet_mask_PDP_R01a.jpg?v=1762197955&width=1600",
+            "alt": "I MASK hydrating hydrogel sheet mask 5 pack with award badge; seek clean professional SKU image",
+            "quality": "retail_variant",
+            "observedOn": "2026-12-01"
+          }
+        ]
       }
     },
     {
@@ -1503,7 +1709,19 @@
         "https://professional.imageskincare.com/products/post-treatment-essentials-kit"
       ],
       "requirement": "Exact product, package/size or verified equipment model.",
-      "assetStatus": "missing"
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "prod:image-post",
+        "sourcePage": "https://professional.imageskincare.com/products/post-treatment-essentials-kit",
+        "referenceUrl": "https://professional.imageskincare.com/cdn/shop/files/01_PDP_PostEssentialsKit_Product.jpg?v=1774291428&width=1800",
+        "alt": "IMAGE Post-Treatment Essentials packaging with three pictured components; vendor artwork has promotional copy.",
+        "quality": "configuration_check",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected actual source image; exact canonical variant and rights remain subject to owner review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "prod:glymed-student",
@@ -4230,7 +4448,19 @@
       "publication": "draft_not_published",
       "priority": "P1",
       "requirement": "Verify exact model, availability and rights before local image use.",
-      "assetStatus": "missing"
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "candidate:skin-therapeutic-sc-124",
+        "sourcePage": "https://www.delasco.com/products/skin-therapeutic-mandelic-acid-30-4-oz-1",
+        "referenceUrl": "https://www.delasco.com/cdn/shop/files/800d9c51a4fb7c35f754979e14829645174b21d24b1ada469f9d3957b7a4d833.jpg?v=1788182934&width=750",
+        "alt": "Skin Therapeutic M30 professional package, 4 oz, identified by product page SKU SC-124.",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected actual source image; exact canonical variant and rights remain subject to owner review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "candidate:skin-therapeutic-sc-106",
@@ -4242,7 +4472,19 @@
       "publication": "draft_not_published",
       "priority": "P1",
       "requirement": "Verify exact model, availability and rights before local image use.",
-      "assetStatus": "missing"
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "candidate:skin-therapeutic-sc-106",
+        "sourcePage": "https://www.delasco.com/products/skin-therapeutic-glycolic-acid-30-4-oz",
+        "referenceUrl": "https://www.delasco.com/cdn/shop/files/49e207435ab8cc10302beac08033d29a7fd595470a3af715fdfc12f954a484e6.jpg?v=1788182449&width=750",
+        "alt": "Skin Therapeutic G30 professional package, 4 oz, identified by product page SKU SC-106.",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected actual source image; exact canonical variant and rights remain subject to owner review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
     },
     {
       "id": "candidate:dbh-discovery",
@@ -4254,7 +4496,16 @@
       "publication": "draft_not_published",
       "priority": "P1",
       "requirement": "Verify exact model, availability and rights before local image use.",
-      "assetStatus": "missing"
+      "assetStatus": "missing",
+      "blockedImageLead": {
+        "subject": "candidate:dbh-discovery",
+        "sourcePage": "https://pro.dermaestheticsusa.com/collections/opening-packages",
+        "referenceUrl": "https://pro.dermaestheticsusa.com/cdn/shop/files/discovery-treatment-kit.png?v=1790799597&width=900",
+        "triedOn": "2026-12-01",
+        "status": "blocked_not_counted",
+        "rights": "unresolved",
+        "reason": "Direct image retrieval failed."
+      }
     },
     {
       "id": "candidate:dbh-wholesale",
@@ -4266,7 +4517,16 @@
       "publication": "draft_not_published",
       "priority": "P1",
       "requirement": "Verify exact model, availability and rights before local image use.",
-      "assetStatus": "missing"
+      "assetStatus": "missing",
+      "blockedImageLead": {
+        "subject": "candidate:dbh-wholesale",
+        "sourcePage": "https://pro.dermaestheticsusa.com/collections/opening-packages",
+        "referenceUrl": "https://pro.dermaestheticsusa.com/cdn/shop/files/wholesale-opening-package.png?v=1790799655&width=900",
+        "triedOn": "2026-12-01",
+        "status": "blocked_not_counted",
+        "rights": "unresolved",
+        "reason": "Direct image retrieval failed."
+      }
     },
     {
       "id": "candidate:dbh-elite",
@@ -4278,7 +4538,16 @@
       "publication": "draft_not_published",
       "priority": "P1",
       "requirement": "Verify exact model, availability and rights before local image use.",
-      "assetStatus": "missing"
+      "assetStatus": "missing",
+      "blockedImageLead": {
+        "subject": "candidate:dbh-elite",
+        "sourcePage": "https://pro.dermaestheticsusa.com/collections/opening-packages",
+        "referenceUrl": "https://pro.dermaestheticsusa.com/cdn/shop/files/3_9eefa2e3-d894-4422-ba86-28602532caea.png?v=1790923128&width=900",
+        "triedOn": "2026-12-01",
+        "status": "blocked_not_counted",
+        "rights": "unresolved",
+        "reason": "Direct image retrieval failed."
+      }
     },
     {
       "id": "candidate:zemits-carbonfrax-pro",
@@ -4350,19 +4619,25 @@
       "priority": "P1",
       "publication": "asset_category_only_not_purchase_rule",
       "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
-      "assetStatus": "external_pack_pending_ingest",
-      "representativePackAsset": {
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
         "subject": "asset-category:examinationgloves",
+        "path": "public/images/industry/supplies/examination-gloves.webp",
         "filename": "examination-gloves.webp",
+        "type": "representative_supply",
+        "alt": "Blue examination gloves on a neutral counter",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "0ab001348de4b313fb392ab3d2ad275b11a3cdcf7c39ae09b5bdcf9f0abd7545",
         "width": 309,
         "height": 309,
         "bytes": 17732,
-        "sha256": "0ab001348de4b313fb392ab3d2ad275b11a3cdcf7c39ae09b5bdcf9f0abd7545",
-        "alt": "Blue examination gloves",
-        "type": "representative_supply",
-        "rights": "own_generated_candidate",
-        "status": "external_pack_pending_ingest",
-        "proposedPath": "public/images/industry/supplies/examination-gloves.webp"
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_high_resolution_photographic_collage_of_1.png",
+        "sourceSheetSha256": "54cf0cf304bfc7e50092eee8ee5754dde24973eb68cdf300e63bcfc13b8e0478",
+        "gitBlobSha": "2c49cb2fff00c8603f8ec240a77ecd56165b3400",
+        "canonicalMapping": "inventory category only; requires canonical owner mapping"
       }
     },
     {
@@ -4372,19 +4647,25 @@
       "priority": "P1",
       "publication": "asset_category_only_not_purchase_rule",
       "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
-      "assetStatus": "external_pack_pending_ingest",
-      "representativePackAsset": {
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
         "subject": "asset-category:gauzepads",
+        "path": "public/images/industry/supplies/gauze-pads.webp",
         "filename": "gauze-pads.webp",
+        "type": "representative_supply",
+        "alt": "Stack of white gauze pads",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "7178e146a7e423e36793bb31b2be971c8711b11ea8824565432e33f2d8e8153b",
         "width": 309,
         "height": 309,
         "bytes": 21204,
-        "sha256": "7178e146a7e423e36793bb31b2be971c8711b11ea8824565432e33f2d8e8153b",
-        "alt": "Stack of white gauze pads",
-        "type": "representative_supply",
-        "rights": "own_generated_candidate",
-        "status": "external_pack_pending_ingest",
-        "proposedPath": "public/images/industry/supplies/gauze-pads.webp"
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_high_resolution_photographic_collage_of_1.png",
+        "sourceSheetSha256": "54cf0cf304bfc7e50092eee8ee5754dde24973eb68cdf300e63bcfc13b8e0478",
+        "gitBlobSha": "4399c8b63a674b5dbf638a81a28027265ee477e0",
+        "canonicalMapping": "inventory category only; requires canonical owner mapping"
       }
     },
     {
@@ -4394,19 +4675,25 @@
       "priority": "P1",
       "publication": "asset_category_only_not_purchase_rule",
       "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility. Native small-card candidate produced, pending semantic/crop review and actual repository ingest.",
-      "assetStatus": "external_pack_pending_ingest",
-      "representativePackAsset": {
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
         "subject": "asset-category:cottonrounds",
+        "path": "public/images/industry/supplies/cotton-rounds.webp",
         "filename": "cotton-rounds.webp",
+        "type": "representative_supply",
+        "alt": "White cotton rounds stacked on a neutral counter",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "1c873c6d3bead841a72a0184c47aa4fa0b3a646f1aab06354ef1d4006f6a3171",
         "width": 310,
         "height": 310,
         "bytes": 14032,
-        "sha256": "1c873c6d3bead841a72a0184c47aa4fa0b3a646f1aab06354ef1d4006f6a3171",
-        "alt": "White cotton rounds",
-        "type": "representative_supply",
-        "rights": "own_generated_candidate",
-        "status": "external_pack_pending_ingest",
-        "proposedPath": "public/images/industry/supplies/cotton-rounds.webp"
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_high_resolution_photographic_collage_of_1.png",
+        "sourceSheetSha256": "54cf0cf304bfc7e50092eee8ee5754dde24973eb68cdf300e63bcfc13b8e0478",
+        "gitBlobSha": "fd46744cb44c809318c89db048e1e890de16c641",
+        "canonicalMapping": "inventory category only; requires canonical owner mapping"
       }
     },
     {
@@ -4416,7 +4703,26 @@
       "priority": "P1",
       "publication": "asset_category_only_not_purchase_rule",
       "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
-      "assetStatus": "missing"
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
+        "subject": "asset-category:facialsponges",
+        "path": "public/images/industry/supplies/facial-sponges.webp",
+        "filename": "facial-sponges.webp",
+        "type": "representative_supply",
+        "alt": "Round yellow facial sponges",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "c15359d9e12a9f34c34d4b47b850e0e27234f399e73b2936910b1948ae56ed57",
+        "width": 310,
+        "height": 310,
+        "bytes": 13794,
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_bright_professional_product_photography.png",
+        "sourceSheetSha256": "ce3756416559e045150f08fbe0b5490bb51419b77296d105253a35f177edf797",
+        "gitBlobSha": "933d174434bf3605938a1b4b48f7795dec75182b",
+        "canonicalMapping": "inventory category only; requires canonical owner mapping"
+      }
     },
     {
       "id": "asset-category:disposableheadbands",
@@ -4425,7 +4731,26 @@
       "priority": "P1",
       "publication": "asset_category_only_not_purchase_rule",
       "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
-      "assetStatus": "missing"
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
+        "subject": "asset-category:disposableheadbands",
+        "path": "public/images/industry/supplies/disposable-headbands.webp",
+        "filename": "disposable-headbands.webp",
+        "type": "representative_supply",
+        "alt": "White disposable-style elastic treatment headbands",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "c81cec867ea8c28d6f470b26ec1f2a5b111517a858aa93e1a6f857c2dc8c5adb",
+        "width": 309,
+        "height": 309,
+        "bytes": 4408,
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_bright_professional_product_photography.png",
+        "sourceSheetSha256": "ce3756416559e045150f08fbe0b5490bb51419b77296d105253a35f177edf797",
+        "gitBlobSha": "f22533b1f0515f543303ac72051554c9b0a87f66",
+        "canonicalMapping": "inventory category only; requires canonical owner mapping"
+      }
     },
     {
       "id": "asset-category:applicatorbrushes",
@@ -4434,7 +4759,26 @@
       "priority": "P1",
       "publication": "asset_category_only_not_purchase_rule",
       "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
-      "assetStatus": "missing"
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
+        "subject": "asset-category:applicatorbrushes",
+        "path": "public/images/industry/supplies/applicator-brushes.webp",
+        "filename": "applicator-brushes.webp",
+        "type": "representative_supply",
+        "alt": "Two fan brushes and a clear mixing bowl",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "a43cf9a61ebefd40e09336b7077b72bc356809766d121edf25d64aaa5a0d1ad7",
+        "width": 309,
+        "height": 309,
+        "bytes": 5186,
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_bright_professional_product_photography.png",
+        "sourceSheetSha256": "ce3756416559e045150f08fbe0b5490bb51419b77296d105253a35f177edf797",
+        "gitBlobSha": "c98cd6690cbccd74d7a3c720a90382909bbb0f57",
+        "canonicalMapping": "inventory category only; requires canonical owner mapping"
+      }
     },
     {
       "id": "asset-category:disposablebedcovers",
@@ -4443,7 +4787,26 @@
       "priority": "P1",
       "publication": "asset_category_only_not_purchase_rule",
       "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
-      "assetStatus": "missing"
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
+        "subject": "asset-category:disposablebedcovers",
+        "path": "public/images/industry/supplies/disposable-bed-covers.webp",
+        "filename": "disposable-bed-covers.webp",
+        "type": "representative_supply",
+        "alt": "Folded white disposable-style treatment drapes",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "6f4c54756adbaed4b778c15eba845053fdda3b8fa906d7161e41a38b65b35881",
+        "width": 310,
+        "height": 310,
+        "bytes": 3278,
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_bright_professional_product_photography.png",
+        "sourceSheetSha256": "ce3756416559e045150f08fbe0b5490bb51419b77296d105253a35f177edf797",
+        "gitBlobSha": "2670efece8cd94eae33a5fc735b72432a5f0acb2",
+        "canonicalMapping": "inventory category only; requires canonical owner mapping"
+      }
     },
     {
       "id": "asset-category:protectivemasks",
@@ -4452,7 +4815,26 @@
       "priority": "P1",
       "publication": "asset_category_only_not_purchase_rule",
       "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
-      "assetStatus": "missing"
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
+        "subject": "asset-category:protectivemasks",
+        "path": "public/images/industry/supplies/protective-masks.webp",
+        "filename": "protective-masks.webp",
+        "type": "representative_supply",
+        "alt": "Stack of blue ear-loop face masks; no filtration claim",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "36510d8a5b1e64441b5615cce6616541e231ab042b66d466eaa21d922bcf9465",
+        "width": 309,
+        "height": 309,
+        "bytes": 10046,
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_bright_professional_product_photography.png",
+        "sourceSheetSha256": "ce3756416559e045150f08fbe0b5490bb51419b77296d105253a35f177edf797",
+        "gitBlobSha": "887941333a22bbf17af649b3a744c30cc0cbf7d3",
+        "canonicalMapping": "inventory category only; requires canonical owner mapping"
+      }
     },
     {
       "id": "asset-category:protectiveeyewear",
@@ -4461,7 +4843,26 @@
       "priority": "P1",
       "publication": "asset_category_only_not_purchase_rule",
       "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
-      "assetStatus": "missing"
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
+        "subject": "asset-category:protectiveeyewear",
+        "path": "public/images/industry/supplies/protective-eyewear.webp",
+        "filename": "protective-eyewear.webp",
+        "type": "representative_supply",
+        "alt": "Generic clear protective eyewear; not laser-rated eyewear",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "df00c1cf71210f205ecb48b09d7ece3ccc7f630d2bf10ddeb990c1d2e833e230",
+        "width": 309,
+        "height": 309,
+        "bytes": 3806,
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_bright_professional_product_photography.png",
+        "sourceSheetSha256": "ce3756416559e045150f08fbe0b5490bb51419b77296d105253a35f177edf797",
+        "gitBlobSha": "47752bdab9609d06c58285a48e640abea902fed5",
+        "canonicalMapping": "inventory category only; requires canonical owner mapping"
+      }
     },
     {
       "id": "asset-category:sharpscontainer",
@@ -4470,7 +4871,26 @@
       "priority": "P1",
       "publication": "asset_category_only_not_purchase_rule",
       "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
-      "assetStatus": "missing"
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
+        "subject": "asset-category:sharpscontainer",
+        "path": "public/images/industry/supplies/sharps-container.webp",
+        "filename": "sharps-container.webp",
+        "type": "representative_supply",
+        "alt": "Representative red sharps-style container; not a specific approved waste container",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "6dc36b4b68131b921469b9141b8b17bcbf738b3cf1a756b5cd449cc576589901",
+        "width": 309,
+        "height": 309,
+        "bytes": 4064,
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_bright_professional_product_photography.png",
+        "sourceSheetSha256": "ce3756416559e045150f08fbe0b5490bb51419b77296d105253a35f177edf797",
+        "gitBlobSha": "71a2180d91cbbcee9b7a63c5a828f9ec38d8e15b",
+        "canonicalMapping": "inventory category only; requires canonical owner mapping"
+      }
     },
     {
       "id": "asset-category:surfacecleaningsupplies",
@@ -4479,7 +4899,26 @@
       "priority": "P1",
       "publication": "asset_category_only_not_purchase_rule",
       "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
-      "assetStatus": "missing"
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
+        "subject": "asset-category:surfacecleaningsupplies",
+        "path": "public/images/industry/supplies/surface-cleaning-supplies.webp",
+        "filename": "surface-cleaning-supplies.webp",
+        "type": "representative_supply",
+        "alt": "Unbranded spray bottle and blue cleaning cloth; no disinfectant claim",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "3858cd82879a1ac49579df9ba9606cc447102fd09a504f2425ac40bde8c84026",
+        "width": 309,
+        "height": 309,
+        "bytes": 6612,
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_bright_professional_product_photography.png",
+        "sourceSheetSha256": "ce3756416559e045150f08fbe0b5490bb51419b77296d105253a35f177edf797",
+        "gitBlobSha": "70e842288b745a4410552d3a40d66860828cdab3",
+        "canonicalMapping": "inventory category only; requires canonical owner mapping"
+      }
     },
     {
       "id": "asset-category:handhygienesupplies",
@@ -4488,7 +4927,26 @@
       "priority": "P1",
       "publication": "asset_category_only_not_purchase_rule",
       "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
-      "assetStatus": "missing"
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
+        "subject": "asset-category:handhygienesupplies",
+        "path": "public/images/industry/supplies/hand-hygiene-supplies.webp",
+        "filename": "hand-hygiene-supplies.webp",
+        "type": "representative_supply",
+        "alt": "Unbranded clear pump bottle for hand hygiene",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "f5050c8ace362c04a81956717bd675b72bdfa058aee8c8580c90987f28f2c1b0",
+        "width": 309,
+        "height": 309,
+        "bytes": 4138,
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_bright_professional_product_photography.png",
+        "sourceSheetSha256": "ce3756416559e045150f08fbe0b5490bb51419b77296d105253a35f177edf797",
+        "gitBlobSha": "50a26abf37d07b83131cf6b5920f50bf77ac016d",
+        "canonicalMapping": "inventory category only; requires canonical owner mapping"
+      }
     },
     {
       "id": "asset-category:towelwarmer",
@@ -4497,7 +4955,26 @@
       "priority": "P1",
       "publication": "asset_category_only_not_purchase_rule",
       "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
-      "assetStatus": "missing"
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
+        "subject": "asset-category:towelwarmer",
+        "path": "public/images/industry/supplies/towel-warmer.webp",
+        "filename": "towel-warmer.webp",
+        "type": "representative_supply",
+        "alt": "Generic cabinet-style towel warmer with rolled towels",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "656ca6988cc72d8a67a110c9efdcb398c1069b1efa8447799fcfe544339b51be",
+        "width": 309,
+        "height": 309,
+        "bytes": 7700,
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_bright_professional_product_photography.png",
+        "sourceSheetSha256": "ce3756416559e045150f08fbe0b5490bb51419b77296d105253a35f177edf797",
+        "gitBlobSha": "399254f108afacc77c683a70dbb0b8d80940b632",
+        "canonicalMapping": "inventory category only; requires canonical owner mapping"
+      }
     },
     {
       "id": "asset-category:linenhamper",
@@ -4506,7 +4983,26 @@
       "priority": "P1",
       "publication": "asset_category_only_not_purchase_rule",
       "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
-      "assetStatus": "missing"
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
+        "subject": "asset-category:linenhamper",
+        "path": "public/images/industry/supplies/linen-hamper.webp",
+        "filename": "linen-hamper.webp",
+        "type": "representative_supply",
+        "alt": "Lidded woven linen hamper; illustrative category only",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "6113f5feb57355a406326add960601cddeef2d15d1084f7b131fc2f5a4a62ecc",
+        "width": 309,
+        "height": 309,
+        "bytes": 17890,
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_bright_professional_product_photography.png",
+        "sourceSheetSha256": "ce3756416559e045150f08fbe0b5490bb51419b77296d105253a35f177edf797",
+        "gitBlobSha": "cb34ec31819055f01f4276a9a11633a88b16a8d6",
+        "canonicalMapping": "inventory category only; requires canonical owner mapping"
+      }
     },
     {
       "id": "asset-category:wastebin",
@@ -4515,7 +5011,26 @@
       "priority": "P1",
       "publication": "asset_category_only_not_purchase_rule",
       "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
-      "assetStatus": "missing"
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
+        "subject": "asset-category:wastebin",
+        "path": "public/images/industry/supplies/waste-bin.webp",
+        "filename": "waste-bin.webp",
+        "type": "representative_supply",
+        "alt": "Generic white pedal waste bin; not a medical waste specification",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "62dcc300936b3445aeb1a06f5f32b13dbec1a2244eaf4125ccd4405696bf1a10",
+        "width": 309,
+        "height": 309,
+        "bytes": 2990,
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_bright_professional_product_photography.png",
+        "sourceSheetSha256": "ce3756416559e045150f08fbe0b5490bb51419b77296d105253a35f177edf797",
+        "gitBlobSha": "f2fc5b3e0f4d095f13a5b817dae73d7fb62e79c4",
+        "canonicalMapping": "inventory category only; requires canonical owner mapping"
+      }
     },
     {
       "id": "asset-category:instrumenttray",
@@ -4524,7 +5039,26 @@
       "priority": "P1",
       "publication": "asset_category_only_not_purchase_rule",
       "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
-      "assetStatus": "missing"
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
+        "subject": "asset-category:instrumenttray",
+        "path": "public/images/industry/supplies/instrument-tray.webp",
+        "filename": "instrument-tray.webp",
+        "type": "representative_supply",
+        "alt": "Empty stainless steel instrument tray",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "8806e9e2c416ee0492b12c5a23eaf889a9877a2020cfd04c608fcc7fab08a9fc",
+        "width": 310,
+        "height": 310,
+        "bytes": 6064,
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_bright_professional_product_photography.png",
+        "sourceSheetSha256": "ce3756416559e045150f08fbe0b5490bb51419b77296d105253a35f177edf797",
+        "gitBlobSha": "21c79aaf9e7d0e87744f7964b6adf20400386ebf",
+        "canonicalMapping": "inventory category only; requires canonical owner mapping"
+      }
     },
     {
       "id": "asset-category:treatmentroomsink",
@@ -4533,7 +5067,26 @@
       "priority": "P1",
       "publication": "asset_category_only_not_purchase_rule",
       "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
-      "assetStatus": "missing"
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
+        "subject": "asset-category:treatmentroomsink",
+        "path": "public/images/industry/supplies/treatment-room-sink.webp",
+        "filename": "treatment-room-sink.webp",
+        "type": "representative_supply",
+        "alt": "White sink and chrome faucet",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "fa7d86bc746565d3a700cc2c71d2a395fb73f11fb71f1c12cbc5352dbb636dc0",
+        "width": 309,
+        "height": 309,
+        "bytes": 3818,
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_bright_professional_product_photography.png",
+        "sourceSheetSha256": "ce3756416559e045150f08fbe0b5490bb51419b77296d105253a35f177edf797",
+        "gitBlobSha": "cd6086ed3f903ec076da8c7530d5e80a3a27552d",
+        "canonicalMapping": "inventory category only; requires canonical owner mapping"
+      }
     },
     {
       "id": "asset-category:storageshelves",
@@ -4542,7 +5095,26 @@
       "priority": "P1",
       "publication": "asset_category_only_not_purchase_rule",
       "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
-      "assetStatus": "missing"
+      "assetStatus": "repo_local_pending_publication",
+      "localAsset": {
+        "subject": "asset-category:storageshelves",
+        "path": "public/images/industry/supplies/storage-shelves.webp",
+        "filename": "storage-shelves.webp",
+        "type": "representative_supply",
+        "alt": "Open shelving with folded linens and supplies",
+        "rights": "own",
+        "provenance": "AI-generated original category scene",
+        "sha256": "4fd106c79af9be3c68c5d6c435b4624e92ab3f29b2f07bb8270e2c763f18a776",
+        "width": 309,
+        "height": 309,
+        "bytes": 9148,
+        "label": "AI-generated representative image",
+        "status": "draft_repo_file_pending_canonical_publication",
+        "sourceSheet": "a_clean_bright_professional_product_photography.png",
+        "sourceSheetSha256": "ce3756416559e045150f08fbe0b5490bb51419b77296d105253a35f177edf797",
+        "gitBlobSha": "386556f71c83f49378d2158c9419b3f7639c7deb",
+        "canonicalMapping": "inventory category only; requires canonical owner mapping"
+      }
     },
     {
       "id": "candidate:sharps-mailback-11000",
@@ -4551,7 +5123,16 @@
       "priority": "P1",
       "publication": "draft_not_published",
       "requirement": "Verify model and container capacity; rights review required.",
-      "assetStatus": "missing"
+      "assetStatus": "missing",
+      "blockedImageLead": {
+        "subject": "candidate:sharps-mailback-11000",
+        "sourcePage": "https://prod-store.sharpsinc.com/1-Gallon-Sharps-Mailback",
+        "referenceUrl": "https://prod-store.sharpsinc.com/Website%20Item%20IMages/11000_1-Gal-SCI-MB-01.jpg?resizeh=600&resizeid=3&resizew=600",
+        "triedOn": "2026-12-01",
+        "status": "blocked_not_counted",
+        "rights": "unresolved",
+        "reason": "Direct image retrieval failed."
+      }
     },
     {
       "id": "candidate:sharps-mailback-12000-012",
@@ -4560,7 +5141,16 @@
       "priority": "P1",
       "publication": "draft_not_published",
       "requirement": "Verify model and container capacity; rights review required.",
-      "assetStatus": "missing"
+      "assetStatus": "missing",
+      "blockedImageLead": {
+        "subject": "candidate:sharps-mailback-12000-012",
+        "sourcePage": "https://prod-store.sharpsinc.com/2-Gallon-Sharps-Recovery-System",
+        "referenceUrl": "https://prod-store.sharpsinc.com/Website%20Item%20IMages/12000-012_2-Gal-SCI-MB-01.jpg?resizeh=600&resizeid=3&resizew=600",
+        "triedOn": "2026-12-01",
+        "status": "blocked_not_counted",
+        "rights": "unresolved",
+        "reason": "Direct image retrieval failed."
+      }
     }
   ]
 }
