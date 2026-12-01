@@ -136,13 +136,20 @@ const commitOf = ref => /^[\w./-]+$/.test(String(ref)) ? (quiet('git rev-list -n
 const say = line => console.log(line);
 const stop = lines => { [].concat(lines).forEach(l => console.error('STOPPED: ' + l)); process.exit(1); };
 
-async function liveBuild(url) {
-  try {
-    const r = await fetch(url + '/build.json?t=' + Date.now(), { headers: { 'Cache-Control': 'no-cache' }, redirect: 'manual' });
-    if (!r.ok || !/json/.test(r.headers.get('content-type') || '')) return null;
-    const j = await r.json();
-    return Number.isInteger(j.build) ? j : null;
-  } catch { return null; }
+/* The build an address serves now. null: it answers and carries no label. UNREACHABLE: it did not answer,
+   which is not the same thing: without knowing what is there, nothing may be deployed over it. */
+const UNREACHABLE = { unreachable: true };
+async function liveBuild(url, tries = 4) {
+  for (let i = 0; i < tries; i++) {
+    try {
+      const r = await fetch(url + '/build.json?t=' + Date.now(), { headers: { 'Cache-Control': 'no-cache' }, redirect: 'manual' });
+      if (r.status >= 500) throw new Error('server ' + r.status);
+      if (!r.ok || !/json/.test(r.headers.get('content-type') || '')) return null;
+      const j = await r.json();
+      return Number.isInteger(j.build) ? j : null;
+    } catch { await new Promise(done => setTimeout(done, 2500)); }
+  }
+  return UNREACHABLE;
 }
 
 async function sendEmail(info, zone) {
@@ -167,6 +174,7 @@ async function deploy(environment, flags) {
   quiet('git fetch --quiet --tags origin ' + manifest.integrationBranch);
   const atRemoteTip = quiet('git rev-parse origin/' + manifest.integrationBranch) === head;
   const live = await liveBuild(env.url);
+  if (live === UNREACHABLE) stop('Could not reach ' + env.url + ' to see which build is on it. Nothing was deployed. Try again in a minute.');
   const liveIsAncestor = !!(live && live.commit && commitOf(live.commit) === live.commit && quiet('git merge-base --is-ancestor ' + live.commit + ' ' + head) !== null);
   const onlyNotes = liveIsAncestor && live.commit !== head && sh('git diff --name-only ' + live.commit + ' ' + head + ' -- ' + DEPLOYED.join(' ')) === '';
   const build = flags.build ? Number(flags.build) : undefined;
@@ -198,7 +206,7 @@ async function deploy(environment, flags) {
   say('Cloudflare version ' + version + '.');
 
   let seen = null;
-  for (let i = 0; i < 30 && !(seen && seen.build === info.build && seen.commit === head); i++) { await new Promise(r => setTimeout(r, 3000)); seen = await liveBuild(env.url); }
+  for (let i = 0; i < 30 && !(seen && seen.build === info.build && seen.commit === head); i++) { await new Promise(r => setTimeout(r, 3000)); seen = await liveBuild(env.url, 1); if (seen === UNREACHABLE) seen = null; }
   if (!(seen && seen.build === info.build && seen.commit === head)) stop('Deployed, but ' + env.url + ' does not answer with build ' + info.build + ' yet. Check it by hand before telling the founder.');
   for (const page of ['/assessment', '/companion', '/build']) { const r = await fetch(env.url + page, { redirect: 'follow' }); if (!r.ok) stop(env.url + page + ' answered ' + r.status + ' after the deploy.'); }
   say('Confirmed: ' + env.url + ' serves build ' + info.build + '.');
