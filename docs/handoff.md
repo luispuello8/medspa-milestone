@@ -1,5 +1,13 @@
 # Handoff log
 
+## December 1 · Build 12 celebration ready for Claude’s release walk
+
+- Candidate base `claude/build-12` at `06e8009` includes the recorded-quote fix. The celebration change uses engine 1.7.11, guide 19 and library 11. Shared companion files released for integration.
+- Personalize keeps the selected machine and its costs together. “More options” holds custom preferences, ownership, later comparison and optional pricing for researched machines. “Reveal my vision” opens the overview. The celebration uses `G.transition` for the suggested step, mandatory open items and next destination. The model and treatment-level estimate remain distinct.
+- Local Chromium walks from fresh storage at 375 and 1280 px included the same-tab Circadia return using a local supplier fixture, the $9,900 gap, zero spend on preference, an $18,000 estimate with $2,000 left, cancelling the later preview, Reveal, both outstanding scope questions and continuing to the Digital email decision. With Space already lit, only the newly lit Vision wick received Ember. Full motion and Reduced Motion were checked at 375 px.
+- Alternate phone walks: the $20,000 DuoCratus plan shows its $9,900 gap. A $30,000 plan with the Quidion Lite Pro has no financial step. Both retain their scope questions. 411 unit tests and guide, knowledge, release and whitespace checks passed. [Machine on phone](../design/review/branded-candle-lighting/machine-options-phone.jpg) · [Celebration on phone](../design/review/branded-candle-lighting/vision-guidance-phone.jpg).
+- Claude owns the independent combined walk, deploying from `test`, checking the live build and sending the mobile link. Physical iPhone Safari remains pending. To-dos, dates and reminders are tracked separately in E-44.
+
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
 

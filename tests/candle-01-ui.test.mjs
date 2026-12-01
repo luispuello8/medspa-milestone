@@ -16,6 +16,7 @@ const modules=['components.js','vision-money.js','ember-guidance.js','candle-01-
     let progress=JSON.parse(JSON.stringify(f.progress));
     const memory=new Map();
     const host={G,knowledge:K,logic:Logic,today:()=>f.asOf,fmt:(date)=>new Date(date+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}),guide:()=>G.build({answers:f.answers,progress,knowledge:K,asOf:f.asOf}),change:fn=>{progress=fn(progress);return host.guide()},esc,candle:()=>'<svg></svg>',keep:(k,v)=>v==null?memory.delete(k):memory.set(k,v),recall:k=>memory.get(k)||'',reduceMotion:true,remember:()=>{},buzz:()=>{},toast:()=>{},after:()=>{},setSegs:()=>{}};
+    host.transition=area=>G.transition({answers:f.answers,progress,knowledge:K,asOf:f.asOf},area);
     host.fit=(need,product)=>G.fit({answers:f.answers,progress,knowledge:K,asOf:f.asOf},need,product);
     const M=w.MMCandle01Model.create(host),V=w.MMCandle01Views.create(host,M);
     return {w,host,M,V,progress:()=>progress};

@@ -53,25 +53,25 @@ function system(o,p,g,x,brand,guide){
  const vm=root.MMVisionMoney, fit=host.fit(g.need,o.id), selected=p.systems.includes(o.id);
  const need=guide.shop.needs.find(n=>n.id===g.need);
  const budgetMissing=guide.money.capital==null;
- const estimate=need?.buy?.estimate;
+ const estimate=need?.cost?.kind==='estimate'?need.cost.value:null;
  const tag=fit?vm.fitLabel(fit):'';
  const impact=tag?'<button class="mmv-impact" data-v-action="model-impact" data-v-id="'+e(o.id)+'">'+tag+' <span aria-hidden="true">›</span></button>':'';
  const byQuote=o.price?.kind==='quote';
  const inlineEstimate=selected && fit?.reason==='quote' && need && !need.committed &&
    !need.fromAnswers && !p.owned && need.buy?.quote==null && need.buy?.paid==null && estimate==null;
- const edit=selected&&need?action(estimate!=null?'Edit estimate or add supplier quote':inlineEstimate?'I have a supplier quote':'Estimate or quote for '+need.title,'plan-cost',need.id):'';
+ const edit=selected&&need&&!impact?action(estimate!=null?'Edit estimate or add supplier quote':inlineEstimate?'I have a supplier quote':'Estimate or quote for '+need.title,'plan-cost',need.id):'';
  let question='';
  if(selected && byQuote){
   if(need?.buy?.quote!=null){
    question=vm.note('attention',e(need.title)+(need.quoteExpired?' has an expired quote. Ask for a current amount.':' has a recorded supplier quote.'));
   }else if(estimate!=null){
-   question=vm.note('attention','Your estimate for '+e(need.title)+' is '+money(estimate)+'. The supplier price still needs confirmation.');
+   question=vm.note('attention',e(need.title)+' · Your estimate is '+money(estimate)+'.');
   }else{
-   question=vm.note('attention',e(brand.name)+' prices this model by quote.'+(inlineEstimate?' Have an estimate for this treatment?':!need&&!guide.vision.saved?' You can add a treatment estimate after saving your vision.':''));
+   question=vm.note('attention','Ask '+e(brand.name)+' for this model’s price.');
   }
   question+=source(o.source,'Visit '+brand.name);
  }
- const field=inlineEstimate?'<form class="mmv-card-estimate" data-need="'+e(need.id)+'"><label>Your estimate for '+e(need.title)+' ($)<input type="number" name="estimate" inputmode="decimal" step=".01" min="0" max="10000000" required></label><button class="mmv-button" type="submit">Preview estimate</button></form>':'';
+ const field=inlineEstimate?'<details class="mmv-evidence"><summary>Add my estimate</summary><form class="mmv-card-estimate" data-need="'+e(need.id)+'"><label>Your estimate for '+e(need.title)+' ($)<input type="number" name="estimate" inputmode="decimal" step=".01" min="0" max="10000000" required></label><button class="mmv-button" type="submit">Preview estimate</button></form></details>':'';
  const kept=selected&&fit?.reason==='over'?vm.note('thoughtful','Saved in your vision. You can review the budget impact anytime.'):'';
  return `<article class="mmv-product"><div>${categoryPicture(o,x)}<small>${e(visualLabel(o))}</small></div><div><small>${e(brand.name)}</small><h3>${e(o.name)}</h3>${byQuote&&fit?.reason==='quote'?'':'<strong class="mmv-price-label">'+e(systemPrice(o))+'</strong>'}${impact}${!fit&&!budgetMissing?'<small>Budget impact is pending for this treatment.</small>':''}${selected&&estimate!=null&&(!byQuote||need.buy?.quote!=null)?'<p>Your estimate for '+e(need.title)+' · '+money(estimate)+'</p>':''}${question}${field}${kept}${edit}${action(selected?'✓ My choice':'I’m interested','system',o.id,{pressed:selected,disabled:p.owned&&!selected})}<details class="mmv-evidence"><summary>Model details</summary>${staleNote(brand.stale,brand.checkedOn,'Brand details')}${staleNote(o.price?.stale,o.price?.checkedOn||o.checkedOn,'Price details')}${o.verifyFirst?'<p>'+e(o.verifyFirst)+'</p>':''}${source(o.source,'Manufacturer details',o.checkedOn)}${arr(o.supplies).length?arr(o.supplies).map(supply).join(''):note('Model-specific supply research is not yet available.')}</details></div></article>`;
 }
@@ -98,8 +98,18 @@ return title('Personalize · 2 of 3','Make it your own.','Choose what you’d li
  '<div class="mmv-product-rail as-list">'+models.join('')+'</div></section>':'')+
 (device&&models.length?'':brands.length?`<div class="mmv-sectionhead"><h2>${g.kind==='device'?'Explore manufacturers':'Explore brands'}</h2>${action(host.recall('candle01:list')?'Card view':'List view','layout','',{pressed:!!host.recall('candle01:list')})}</div><p class="mmv-disclosure">Medspa Milestone is independent. We’re not affiliated with these brands and don’t resell their products. Links open brand or supplier websites.</p><div class="mmv-rail ${host.recall('candle01:list')?'as-list':''}">${brands.map(brandCard).join('')}</div><div class="mmv-rail-nav" ${host.recall('candle01:list')?'hidden':''}>${action('‹ Previous','scroll','-1')}${action('Next ›','scroll','1')}</div>`:note('Specific brand and system research is not available yet. Add your own preference or decide later.'))+
 brands.filter(b=>!device && (p.brands.includes(b.id)||arr(b.systems).some(s=>p.systems.includes(s.id)))).map(b=>`<section class="mmv-options"><h2>${e(b.name)} · ${g.kind==='device'?'Models':'Products & packages'}</h2><div class="mmv-product-rail ${host.recall('candle01:list')?'as-list':''}">${arr(b.offers).length?arr(b.offers).map(o=>product(o,p)).join(''):''}${arr(b.systems).length?arr(b.systems).map(o=>system(o,p,g,x,b,guide)).join(''):''}${!arr(b.offers).length&&!arr(b.systems).length?note('Specific product details are still being researched.'):''}</div></section>`).join('')+
-`<section class="mmv-card mmv-block"><h3>Make this your own</h3><label>Another brand, product or system (optional)<input type="text" maxlength="60" data-v-field="other" data-v-id="${e(x.id)}" value="${e(p.other)}" placeholder="Enter your preference"></label>${action(p.later?'✓ Help me compare later':'Help me compare later','later','',{pressed:p.later})}${g?.kind==='device'?action(p.owned?'✓ I already own this system':'I already own this system','owned','',{pressed:p.owned,disabled:!p.owned&&p.systems.length!==1&&!p.other.trim()}):''}</section>`+(models.length && p.systems.length && guide.shop.needs.some(n=>n.id===g.need)?'':purchaseContext(v,x,g))+
-action('Set optional menu prices','value','',{text:true})+foot(ts[ts.length-1].id===x.id?'Reveal my vision':'Explore next service','pref-next','pref-back');
+preferenceOptions(x,p,g,models.length>0)+
+(brands.some(b=>arr(b.systems).some(o=>p.systems.includes(o.id))) && guide.shop.needs.some(n=>n.id===g?.need)?'':purchaseContext(v,x,g))+
+(models.length?'':action('Set optional menu prices','value','',{text:true}))+foot(ts[ts.length-1].id===x.id?'Reveal my vision':'Explore next service','pref-next','pref-back');
+}
+function preferenceOptions(x,p,g,hasMachines){
+ const custom=`<label>Another brand, product or system<input type="text" maxlength="60" data-v-field="other" data-v-id="${e(x.id)}" value="${e(p.other)}" placeholder="Enter your preference"></label>`;
+ const later=action(p.later?'✓ Compare later':'Compare later','later','',{pressed:p.later});
+ const owned=g?.kind==='device'?action(p.owned?'✓ I own this system':'I own this system','owned','',{pressed:p.owned,disabled:!p.owned&&p.systems.length!==1&&!p.other.trim()}):'';
+ if(!hasMachines)return '<section class="mmv-card mmv-block"><h3>Make this your own</h3>'+custom+later+owned+'</section>';
+ const summary=p.other?'Your preference · '+p.other:p.owned?'You own this system':p.later?'Saved to compare later':'More options';
+ return '<details class="mmv-card mmv-evidence mmv-more"><summary>'+e(summary)+'</summary><div class="mmv-block">'+custom+later+owned+
+  action('Set optional menu prices','value','',{text:true})+'</div></details>';
 }
 function examples(x){
 // A kind of visit with a range stays a card. Single observations are one list, by visit length (engine `browse`): never a range of their own.
@@ -114,15 +124,25 @@ const section=(k,h)=>{const rows=all.filter(x=>x.intent===k);return rows.length?
 return title(v.saved?'My Vision':'Reveal · 3 of 3','Look what you’re creating.','Your opening menu and the ideas you’re keeping for later.')+`<div class="mmv-menu"><div class="mmv-menu-cover">${scene(v.services.find(s=>s.inVision)||{id:'skin'})}<div class="mmv-menu-cover-copy"><p>A DREAM TAKING SHAPE</p><h2>${e(host.guide().practiceName||'Your future practice.')}</h2><span>Personalized service collection</span></div></div><div class="mmv-menu-body"><p class="mmv-kicker">Planning preview · ${e(v.pricing?.set??0)} of ${e(v.pricing?.of??0)} opening prices set</p>${section('open','Your opening collection')}${section('considering','Explore what’s possible')}${section('later','Your future chapter')}<p class="mmv-menu-end"><img class="ember-avatar" src="/images/ember/celebration.svg" alt="Ember celebrating"><br>Imagined today. Refined as you grow.</p></div></div>`+
 `<section class="mmv-card mmv-block mmv-name"><h2>Your working name</h2><label>Working practice name (optional)<input type="text" maxlength="60" autocomplete="organization" data-v-field="practice" data-v-id="practice_name" value="${e(host.guide().practiceName||'')}" placeholder="I haven’t decided yet"></label>${note('A name to plan with. It does not check that the name is available and it registers nothing. Change it whenever you like.')}</section>`+
 `<section class="mmv-card mmv-block"><h2>What follows from your vision</h2>${[['Equipment to explore',imp.equipment],['Already yours',imp.alreadyHave],['Can wait',imp.waiting],['Research still needed',imp.unresearched],['Requirements to confirm',imp.needsConfirmation]].filter(a=>arr(a[1]).length).map(([h,a])=>`<div class="mmv-summary"><strong>${e(h)}</strong><p>${e(a.join(', '))}</p></div>`).join('')}${arr(host.guide().comply).filter(c=>c.scope&&(c.expired||c.status==='todo')).map(c=>note(c.title+' · '+c.note,'warning')).join('')}${note('A starting vision is not permission to offer services or confirmation of readiness. Nothing is purchased here.')}</section><div class="mmv-edits">${action('Edit services','define')}${action('Edit preferences','personalize')}${action('Edit prices','value')}</div>`+foot(v.saved?'Done reviewing':'Complete my vision & light my candle',v.saved?'close':'complete','value',!v.canSave&&!v.saved);}
-function celebrate(){return root.MMCandleCeremony.render(host,{
+function celebrate(){
+ const summary=host.transition('vision'), guide=host.guide();
+ const {opening,treatments}=summary.accomplished;
+ const names=treatments.length?treatments.map(t=>t.name):opening;
+ const selected=new Intl.ListFormat('en-US').format(names);
+ const nextArea=guide.areas.find(area=>area.id===summary.next?.area);
+ const proceed=nextArea?action('Continue to '+nextArea.name,'next-milestone','',{primary:true}):
+   action('Continue my journey','road','',{primary:true});
+ return root.MMCandleCeremony.render(host,{
   litId:'menu',
   kicker:'Candle 01 complete',
   heading:'Your dream has a direction.',
-  description:'Your vision is saved. Your practice is beginning to take shape.',
-  note:'This celebrates a starting plan, not professional or financial readiness.',
-  road:host.logic?.road(host.guide()),
-  actions:action('Continue my journey','road','',{primary:true})+action('View my vision','review','',{text:true})
- });}
+  description:selected?'Saved in your opening vision: '+selected+'.':'Your opening vision is saved.',
+  road:host.logic?.road(guide),
+  guided:true,
+  guidance:root.MMEmber.transition(host,summary,guide),
+  actions:proceed+action('View my vision','review','',{text:true})
+ });
+}
 function render(stage,v,id){if(stage==='celebrate')return celebrate();const pages={welcome:()=>welcome(v),kits:()=>kits(v),define:()=>define(v),service:()=>service(v,id),personalize:()=>personalize(v,id),value:()=>value(v),review:()=>review(v),celebrate};return `<div class="mmv-content">${(pages[stage]||pages.welcome)()}</div>`}
 return {render,offerDetails,components:C};
 }

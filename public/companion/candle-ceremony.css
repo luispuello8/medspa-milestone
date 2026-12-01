@@ -76,3 +76,13 @@
  .c-moment [data-ember-landing]{--hop-delay:.45s}
  .mmc-ceremony[data-motion="full"] [data-ember-landing] .mmc-mini-candle:after,.c-moment [data-ember-landing] .mmc-mini-candle:after{animation:mmc-wick-bloom .7s ease-out calc(var(--hop-delay) + .64s) both;transform-origin:center bottom}
 }
+
+.mmc-step,.mmc-pending{box-sizing:border-box;width:100%;text-align:left;overflow-wrap:anywhere}
+.mmc-step{padding:14px 16px;background:#282018;border:1px solid #67523b;border-radius:14px}
+.mmc-step h2,.mmc-pending h2{margin:0 0 5px;color:var(--mmc-gold);font:600 13px/1.4 var(--sans,system-ui)}
+.mmc-step p,.mmc-pending li,.mmc-pending p{margin:0;color:var(--mmc-ivory);font-size:15px;line-height:1.45}
+.mmc-step .mmc-detail,.mmc-pending li{color:var(--mmc-muted);font-size:13px}
+.mmc-step .mmv-source,.mmc-step .mmv-text{display:inline-flex;align-items:center;min-height:44px;color:#ffe3b6}
+.mmc-pending{padding:3px 8px}
+.mmc-pending ul{margin:0;padding-inline-start:19px;list-style:disc}
+.mmc-story:has(.mmc-step,.mmc-pending) + .mmc-actions{position:static}

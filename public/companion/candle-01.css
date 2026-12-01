@@ -115,3 +115,6 @@
 .mmv-impact-options{display:grid;gap:10px}
 
 .mmv-card-estimate{display:grid;gap:8px;margin:10px 0}.mmv-card-estimate label{display:grid;gap:5px;font-size:13px}.mmv-card-estimate input{width:100%;min-height:44px;padding:8px;border:1px solid #c8b6ab;border-radius:8px;background:#fff;color:inherit;font:inherit}
+
+.mmv-more>summary{padding:14px 16px;min-height:44px}
+.mmv-more .mmv-block{padding-top:0}

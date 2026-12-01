@@ -181,6 +181,15 @@ layer.addEventListener('click',ev=>{
  if(cmd==='clear-price'){const x=M.find(M.vision(),id),apply=()=>writeAndRedraw(()=>M.write('setPrice',id,{amount:null}));if(x?.price?.amount!=null)guarded('Leave this price undecided?','Your saved proposed price will be cleared. You can set a new price later.','Decide later',apply);else apply();return}
  if(cmd==='complete'){if(!M.vision().canSave)return;busy=true;try{const was=M.vision().saved;const result=M.complete(path);if(result.saved){host.remember('your opening vision');host.buzz(14);paint(was?'review':'celebrate','')}}finally{busy=false}return}
  if(cmd==='pause'||cmd==='close'){leaveCeremony();persistNav();host.close();return}
+ if(cmd==='next-milestone'){
+  busy=true;leaveCeremony();persistNav();
+  host.closeThen(layer,()=>{
+   const next=host.guide().next;
+   if(next?.kind==='decision')host.startDecision(next.id);
+   else if(next?.kind==='step')host.startSteps(next.areaId,next.id);
+   else host.showTab('journey');
+  });return;
+ }
  if(cmd==='road'){busy=true;leaveCeremony();host.keep('candle01:stage','review');host.closeThen(layer,()=>host.showTab('journey'));return}
  if(stages.includes(cmd)&&cmd!=='celebrate'){paint(cmd,cmd==='personalize'?host.recall('candle01:active'):'',cmd==='define'||cmd==='welcome');return}
 });

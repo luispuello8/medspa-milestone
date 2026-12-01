@@ -11,16 +11,56 @@
       '" aria-label="Dismiss this tip">Dismiss</button></aside>'
     );
   }
-  function transition(host, details) {
-    const e = host.esc;
-    return (
-      '<section class="ember-transition"><img width="96" height="96" src="/images/ember/celebration.svg" alt=""><h2>' +
-      e(details.accomplished) +
-      "</h2>" +
-      (details.next ? "<p>" + e(details.next) + "</p>" : "") +
-      (details.advice ? "<p>" + e(details.advice) + "</p>" : "") +
-      "</section>"
-    );
+  function shortfall(facts, money) {
+    if (facts.estimated > 0 && facts.overWithEstimates > 0) {
+      return "With your estimates, opening costs are " + money(facts.overWithEstimates) + " over your budget.";
+    }
+    return "Known opening costs are " + money(facts.over) + " over your budget.";
+  }
+
+  function transition(host, summary, guide) {
+    const { e, money, source, action } = root.MMCompanionUI.create(host);
+    const step = summary.step;
+    let title = "", detail = "", link = "";
+    if (step) {
+      const f = step.facts;
+      switch (step.reason) {
+        case "quote-needed":
+        case "quote-expired": {
+          const renewal = step.reason === "quote-expired";
+          title = "Request " + (renewal ? "an updated " : "a ") + f.name + " quote from " + f.vendor + ".";
+          if (f.estimate != null) detail = f.title + " · Your estimate is " + money(f.estimate) + ".";
+          const model = guide.shop.index[step.resolve.product];
+          link = source(model?.source, "Visit " + f.vendor);
+          break;
+        }
+        case "model-stretches":
+          title = "Review how " + f.name + " fits your budget.";
+          detail = "With this model, known opening costs would be " + money(f.over) + " over your budget.";
+          link = action("See model details", "model-detail", step.resolve.need + "|" + step.resolve.product, {text:true});
+          break;
+        case "budget-shortfall":
+          title = "Review your opening budget.";
+          detail = shortfall(f, money);
+          link = action("View my money", "view-money", "", {text:true});
+          break;
+        case "no-budget":
+          title = "Set an opening budget to see how your choices fit.";
+          link = action("View my money", "view-money", "", {text:true});
+          break;
+      }
+    }
+    const questions = summary.unresolved.filter(item => summary.mustShow.includes(item.id) && item.id !== step?.id);
+    const scopes = questions.filter(item => item.reason === "scope-unconfirmed");
+    const budget = questions.find(item => item.reason === "budget-shortfall");
+    const nextStep = title ? '<section class="mmc-step"><h2>One next step</h2><p>' + e(title) +
+      '</p>' + (detail ? '<p class="mmc-detail">' + e(detail) + '</p>' : '') + link + '</section>' : "";
+    const scopeList = scopes.length ? '<section class="mmc-pending"><h2>Does your license cover ' +
+      (scopes.length === 1 ? 'this service' : 'these services') + ' in your state?</h2><ul>' +
+      scopes.map(item => '<li>' + e(item.facts.name) + '</li>').join('') + '</ul></section>' : "";
+    const budgetNote = budget ? '<section class="mmc-pending"><h2>Opening budget</h2><p>' +
+      e(shortfall(budget.facts, money)) + '</p></section>' : "";
+    return nextStep + scopeList + budgetNote;
   }
   root.MMEmber = { nudge, transition };
 })(window);
