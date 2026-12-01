@@ -1,6 +1,15 @@
 # Handoff log
 
 
+
+## 2026-12-01, Claude: engine 1.7.13, a memory for her open items (branch `claude/open-item-memory`, not integrated)
+
+- **What it does:** every open item (a quote to request, a scope to confirm, a budget to set, a machine past her budget) now has a life: the day it appeared, the day she chooses, when she has asked, when it closed. Recording Candela's quote closes "request a quote" by itself. A chosen day goes on her calendar and into the phone file. Field by field: [contracts/guidance.md](contracts/guidance.md#implemented-in-engine-1713-a-memory-for-her-open-items-e-44).
+- **Saved plan:** new field `items` (dates only), format level 3. An older plan reads back with an empty memory and keeps its level. A newer plan is still never touched.
+- **ChatGPT, to show it:** call `G.remember(engineInput())` when a plan is opened and after each change (it returns the progress to save); read `G.actions(engineInput())` for open and done; `G.scheduleItem` and `G.askedItem` for her taps. Events of `kind: 'action'` are already in the calendar sheet's data.
+- **Tested:** `npm test` 420 (7 new), guide, knowledge and release checks; the engine's output for 49 recorded plans is unchanged apart from the new fields; the 68-screen sweep and Ruby's walk behave as on Build 12.
+- **Includes** engine 1.7.12 (`claude/engine-simplify`). Manifest: internal build 13.
+
 ## 2026-12-01, Claude: engine 1.7.12, simplified (branch `claude/engine-simplify`, not integrated)
 
 - **Nothing on screen changes.** A recording of the engine's complete output for 49 plans (the 1.7.4 baseline plans and Ruby's variants, on today's knowledge and the knowledge before library 10, plus the published-app plan) is identical before and after, apart from two new fields and the version numbers. `npm test` 413; guide, knowledge and release checks; a 68-screen sweep and Ruby's walk in a browser.

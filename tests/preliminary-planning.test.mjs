@@ -284,7 +284,11 @@ test('a plan saved by engine 1.7.4 builds the same on this engine, apart from wh
   assert.equal(base.knowledge, KR.id, 'the baseline was made with this knowledge; make a new one with tests/fixtures/build-engine-baseline.mjs when the knowledge changes');
   assert.ok(base.plans.length >= 10);
   for (const x of base.plans) {
-    assert.deepEqual(G.normalize(x.progress), x.progress, x.name + ': her saved plan reads back unchanged');
+    // Since 1.7.13 every plan carries an open-item memory; a plan from before has an empty one, and its level does not rise.
+    const read = G.normalize(x.progress);
+    assert.deepEqual(read.items, {}, x.name + ': nothing is remembered that she never had');
+    delete read.items;
+    assert.deepEqual(read, x.progress, x.name + ': her saved plan reads back unchanged');
     // The same knowledge on both engines: the baseline was made with today's.
     const g = build(x.answers, x.progress, KR, base.asOf);
     assert.equal(hashOf(g), x.fingerprint, x.name + ': everything 1.7.4 said, this engine says');

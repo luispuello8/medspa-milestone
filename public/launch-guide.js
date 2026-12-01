@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.12';
+  var VERSION = '1.7.13';
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var AREA_PACE_DAYS = 14; // how long one open candle usually takes, for the honest read of her opening date (companion.js says "about two weeks each")
   var arr = function (v) { return Array.isArray(v) ? v : []; };
@@ -48,16 +48,18 @@
      Below that the evidence is too thin to put a number in front of her. */
   var MIN_EXAMPLES = 3, SUGGEST_MENUS = 8, SUGGEST_STATES = 3;
 
-  function emptyProgress() { return { v: 1, startedOn: '', openingDate: '', blanks: {}, decisions: {}, steps: {}, comply: {}, opened: {}, setup: {}, menu: {}, buy: {}, capital: null, lit: {}, log: [], compare: {}, spaces: [], vision: {}, prices: {}, prefer: {} }; }
+  function emptyProgress() { return { v: 1, startedOn: '', openingDate: '', blanks: {}, decisions: {}, steps: {}, comply: {}, opened: {}, setup: {}, menu: {}, buy: {}, capital: null, lit: {}, log: [], compare: {}, spaces: [], vision: {}, prices: {}, prefer: {}, items: {} }; }
 
   /* The format of a saved plan, as a level. 1: everything up to engine 1.7.4. 2: planning lines and her own
-     estimates. A plan carries the lowest level that can read all of it, in `v`. Every new saved field raises
+     estimates. 3: the memory of her open items (engine 1.7.13). A plan carries the lowest level that can read all of it, in `v`. Every new saved field raises
      FORMAT, and an engine that meets a plan above its own level changes nothing in it: it cannot know what it
      would be throwing away. It still reads what it understands and says the plan is newer (`newerPlan`). */
-  var FORMAT = 2;
+  var FORMAT = 3;
   function newer(raw) { var r = obj(raw); return Number.isInteger(r.v) && r.v > FORMAT; }
   function untouched(raw) { return JSON.parse(JSON.stringify(raw)); }
-  function level(p) { return Object.keys(p.buy).some(function (k) { return k.indexOf('plan:') === 0 || own(p.buy[k], 'estimate'); }) ? 2 : 1; }
+  function level(p) { return Object.keys(p.items).length ? 3 : Object.keys(p.buy).some(function (k) { return k.indexOf('plan:') === 0 || own(p.buy[k], 'estimate'); }) ? 2 : 1; }
+  /* The id of an open item: its reason, then what it is about (a service, a product, a date). */
+  var itemKey = function (k) { return typeof k === 'string' && /^[a-z][a-z-]{1,30}(:[A-Za-z0-9_-]{1,40}){0,3}$/.test(k); };
   function normalize(raw) { if (newer(raw)) return untouched(raw); var p = clean(raw); p.v = level(p); return p; }
 
   /* Keep only well-formed saved progress. Unknown or malformed entries are dropped, never trusted. */
@@ -148,6 +150,13 @@
       p.spaces.push(out);
     });
     Object.keys(obj(r.lit)).slice(0, 40).forEach(function (k) { if (safeKey(k) && isDate(r.lit[k])) p.lit[k] = r.lit[k]; });
+    /* Her open items, remembered: the day each appeared, the day she chose for it, the day she said she had
+       asked, and the day it closed. Dates only; the words come from the live plan. */
+    Object.keys(obj(r.items)).slice(0, 80).forEach(function (k) {
+      var x = obj(r.items[k]); if (!itemKey(k) || !isDate(x.since)) return;
+      var e = { since: x.since }; ['due', 'asked', 'done'].forEach(function (d) { if (isDate(x[d])) e[d] = x[d]; });
+      p.items[k] = e;
+    });
     arr(r.log).slice(-100).forEach(function (e) {
       var x = obj(e), ok = function (v) { return typeof v === 'string' && /^[A-Za-z0-9:_-]{0,40}$/.test(v); };
       if (isDate(x.on) && ['decision', 'buy', 'menu'].indexOf(x.kind) >= 0 && safeKey(x.id) && ok(x.from) && ok(x.to)) p.log.push({ on: x.on, kind: x.kind, id: x.id, from: x.from, to: x.to });
@@ -948,7 +957,7 @@
   }
   /* Her dates: the events on her calendar, whether her opening date looks reachable, and her week. A part of build (register E-23). */
   function calendarPart(c) {
-    var asOf = c.asOf, areas = c.areas, nextArea = c.nextArea, comply = c.comply, opening = c.opening, menuFirst = c.menuFirst;
+    var asOf = c.asOf, areas = c.areas, nextArea = c.nextArea, comply = c.comply, opening = c.opening, menuFirst = c.menuFirst, k = c.k, progress = c.progress, catIndex = c.catIndex, serviceIndex = c.serviceIndex;
     var events = [];
     areas.forEach(function (a) {
       if (a.done || a.locked) return;
@@ -962,6 +971,11 @@
     });
     comply.forEach(function (c) { if (c.status === 'onfile' && c.renews) events.push({ date: c.renews, title: 'Renew: ' + c.title, kind: 'date', ref: c.id }); });
     if (opening) events.push({ date: opening, title: 'Opening day', kind: 'opening' });
+    /* An open item she gave a day to. Its label is plain and factual; the screen may say it in Ember's words. */
+    Object.keys(progress.items).forEach(function (id) {
+      var it = progress.items[id]; if (!it.due || it.done) return;
+      events.push({ date: it.due, title: itemLabel(k, catIndex, serviceIndex, id), kind: 'action', ref: id, since: it.since, waiting: !!it.asked });
+    });
     events.sort(function (x, y) { return x.date < y.date ? -1 : x.date > y.date ? 1 : x.title < y.title ? -1 : 1; });
     /* Is her date realistic? An honest read from what is still open, never a promise. */
     var stillOpen = areas.filter(function (a) { return !a.done; }).length, daysLeft = opening ? daysBetween(asOf, opening) : null;
@@ -972,7 +986,7 @@
     var readiness = { done: needDone, total: needTotal, percent: needTotal ? Math.round(needDone / needTotal * 100) : 0 };
     var weekEnd = addDays(asOf, 7);
     // Until her menu is set, nothing else competes with it on Today.
-    var thisWeek = menuFirst ? [] : events.filter(function (e) { return e.kind === 'step' && e.date <= weekEnd; }).slice(0, 5);
+    var thisWeek = menuFirst ? [] : events.filter(function (e) { return (e.kind === 'step' || e.kind === 'action') && e.date <= weekEnd; }).slice(0, 5);
     return { events: events, timing: timing, readiness: readiness, thisWeek: thisWeek };
   }
   /* Her opening list and her money. A part of build (register E-23). */
@@ -1770,7 +1784,7 @@
   function attention(input) {
     input = input || {};
     var k = input.knowledge, g = built(input), m = g.money, progress = clean(input.progress), out = [];
-    var since = progress.vision.revisedOn || progress.vision.savedOn || '';
+    var since = progress.vision.revisedOn || progress.vision.savedOn || '', asOf = input.asOf;
     var round = function (v) { return Math.round(v * 100) / 100; };
     // `area` is the candle a situation belongs to: her vision, or '' for her money, which belongs to every candle.
     var add = function (x) { out.push(Object.assign({ kind: 'nudge', severity: 'informational', mustShow: false, area: x.context && x.context.screen === 'money' ? '' : 'vision', context: null, resolve: null, facts: {}, since: since }, x)); };
@@ -1811,7 +1825,71 @@
 
     var ORDER = ['scope-unconfirmed', 'budget-shortfall', 'quote-expired', 'model-stretches', 'quote-needed', 'no-budget', 'price-to-recheck', 'unpriced'];
     out.sort(function (a, b) { return (b.mustShow - a.mustShow) || (SEVERITY[a.severity] - SEVERITY[b.severity]) || (ORDER.indexOf(a.reason) - ORDER.indexOf(b.reason)); });
+    /* What she remembers about each item: when it really appeared, the day she chose, whether she is waiting on someone. */
+    out.forEach(function (x) {
+      var m = progress.items[x.id] || null;
+      if (m && m.since) x.since = m.since;
+      x.due = m && m.due ? m.due : ''; x.asked = m && m.asked ? m.asked : '';
+      // Once she has asked, she has done her part: she is waiting, not late.
+      x.waiting = !!x.asked; x.overdue = !!x.due && x.due < asOf && !x.asked;
+      x.status = x.overdue ? 'overdue' : x.waiting ? 'waiting' : x.due ? 'scheduled' : 'open';
+    });
     return out;
+  }
+
+  /* A plain label for an open item, from its id and the knowledge. */
+  function itemLabel(k, catIndex, serviceIndex, id) {
+    var bits = id.split(':'), reason = bits[0], subject = bits[1] || '', rec = catIndex[bits[2] || subject] || null, sv = serviceIndex[subject] || null;
+    var what = rec ? rec.vendor + ' ' + rec.product : sv ? sv.name : '';
+    if (reason === 'quote-needed') return 'Request a quote: ' + what;
+    if (reason === 'quote-expired') return 'Renew the quote: ' + what;
+    if (reason === 'model-stretches') return 'Decide: ' + what;
+    if (reason === 'price-to-recheck') return 'Recheck the price: ' + what;
+    if (reason === 'scope-unconfirmed') return 'Confirm your scope: ' + what;
+    if (reason === 'budget-shortfall') return 'Review your opening budget';
+    if (reason === 'no-budget') return 'Set your opening budget';
+    if (reason === 'unpriced') return 'Price what is still unpriced';
+    return what || id;
+  }
+
+  /* Her open items, remembered (register E-44; the founder's decision of December 1, 2026). The engine works
+     out what is open; this records its life: the day it appeared, the day she chose for it, the day she said she
+     had asked, and the day it closed. Dates only, nothing decided for her, nothing else in her plan touched.
+     The screens call `remember` when her plan is opened and after each change, so an item that her own
+     action resolved (she recorded the quote) is closed on the day it happened. */
+  function remember(input) {
+    input = obj(input); var asOf = input.asOf; if (!isDate(asOf)) return normalize(input.progress);
+    var open = attention(input).map(function (x) { return x.id; });
+    return withProgress(input.progress, function (p) {
+      open.forEach(function (id) {
+        var m = p.items[id];
+        if (!m) p.items[id] = { since: asOf };
+        // Back again after it closed: a new occurrence, with its own start. A day she chose that is still ahead is kept.
+        else if (m.done) { var e = { since: asOf }; if (m.due && m.due >= asOf) e.due = m.due; p.items[id] = e; }
+      });
+      Object.keys(p.items).forEach(function (id) { var m = p.items[id]; if (!m.done && open.indexOf(id) < 0) m.done = asOf; });
+      // Room for the recent past only: the oldest closed items go first.
+      var closed = Object.keys(p.items).filter(function (id) { return p.items[id].done; }).sort(function (a, b) { return p.items[a].done < p.items[b].done ? -1 : 1; });
+      while (Object.keys(p.items).length > 80 && closed.length) delete p.items[closed.shift()];
+    });
+  }
+  /* The day she chose to do it; null clears it. Only an item that has been remembered. */
+  function scheduleItem(raw, id, due) {
+    return withProgress(raw, function (p) { var m = p.items[id]; if (!m || m.done) return; if (due === null) delete m.due; else if (isDate(due)) m.due = due; });
+  }
+  /* She has asked someone and is waiting on the answer; null takes it back. */
+  function askedItem(raw, id, asOf) {
+    return withProgress(raw, function (p) { var m = p.items[id]; if (!m || m.done) return; if (asOf === null) delete m.asked; else if (isDate(asOf)) m.asked = asOf; });
+  }
+  /* Everything she remembers: what is open now, with its memory, and what she finished. */
+  function actions(input) {
+    input = obj(input); var progress = clean(input.progress), open = attention(input), seen = Object.create(null);
+    open.forEach(function (x) { seen[x.id] = true; });
+    var done = Object.keys(progress.items).filter(function (id) { return progress.items[id].done && !seen[id]; }).map(function (id) {
+      var m = progress.items[id], bits = id.split(':');
+      return { id: id, reason: bits[0], subject: bits[1] || '', since: m.since, due: m.due || '', asked: m.asked || '', done: m.done };
+    }).sort(function (a, b) { return a.done < b.done ? 1 : a.done > b.done ? -1 : 0; });
+    return { open: open, done: done };
   }
 
   /* The moment a candle lights (register E-35). What she accomplished, what is still open from her own choices,
@@ -1845,5 +1923,5 @@
     };
   }
 
-  return { VERSION: VERSION, FORMAT: FORMAT, newer: newer, fit: oneQuestion(fit), fitAll: oneQuestion(fitAll), relief: oneQuestion(relief), attention: oneQuestion(attention), transition: oneQuestion(transition), emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, saveVision: saveVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: oneQuestion(preview), previewOpening: oneQuestion(previewOpening), setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
+  return { VERSION: VERSION, FORMAT: FORMAT, newer: newer, fit: oneQuestion(fit), fitAll: oneQuestion(fitAll), relief: oneQuestion(relief), attention: oneQuestion(attention), transition: oneQuestion(transition), actions: oneQuestion(actions), remember: oneQuestion(remember), scheduleItem: scheduleItem, askedItem: askedItem, emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, saveVision: saveVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: oneQuestion(preview), previewOpening: oneQuestion(previewOpening), setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
 });

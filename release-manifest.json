@@ -19,20 +19,22 @@
       "build": 13,
       "date": "2026-12-01",
       "by": "Claude",
-      "title": "A simpler, faster engine underneath, nothing changed on screen",
+      "title": "A simpler, faster engine, and a memory for what is still open",
       "review": "internal",
-      "engine": "1.7.12",
+      "engine": "1.7.13",
       "guide": "2026-12-01.guide.20",
       "library": "2026-12-01.library.11",
       "whatsNew": [
         "Nothing you can see changes. The engine that works out your plan was reorganised and now answers about three times faster.",
-        "A lease is now recognised from the research record itself, never from the wording of its description."
+        "A lease is now recognised from the research record itself, never from the wording of its description.",
+        "Her open items (a quote to request, a scope to confirm, a budget to set) now have a memory: the day each appeared, the day she chooses for it, when she has asked, and when it closed. Recording the quote closes the request by itself. The screens that show this come next."
       ],
       "toTest": [
         "Open the test address. The label should say Test, Build 13.",
         "Walk the Build 12 path again: every tag, estimate, preview and the Vision candle should behave exactly as before."
       ],
       "known": [
+        "The memory of open items is in the engine; no screen shows it yet, so nothing changes on screen until the screens call it.",
         "An estimate belongs to the treatment need, not to the exact model you prefer.",
         "Physical iPhone Safari review is pending."
       ]

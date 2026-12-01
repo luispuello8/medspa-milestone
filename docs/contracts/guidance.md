@@ -125,3 +125,22 @@ Ruby, Candela preferred, $18,000 estimate, saved: `step` is `quote-needed` with 
 **`G.fit` and her own quote.** A quote she recorded for the model she chose is a known price already in her money. `fit` now judges it against her budget (`within` or `over`, with `amount` set to her quote and `quoted: true`) instead of asking for a quote she already has. Once she records it, the `quote-needed` item is gone, so a later to-do can tell it is done (E-44).
 
 **Not done:** her estimate is a fact about the need ("hair removal laser"), and her preferred model is a separate fact. Tying an estimate to a model would need a new saved field: a founder decision. A model she marks is not counted in Money at its listed price; that is held until the founder asks for it.
+
+## Implemented in engine 1.7.13: a memory for her open items (E-44)
+
+The founder's decision of December 1, 2026. The engine works out what is open (`G.attention`); this records its life. **Saved field `items`**, plan format level 3: one entry per open-item id, dates only.
+
+| Saved | Meaning |
+| --- | --- |
+| `since` | The day it appeared (written by `remember`) |
+| `due` | The day she chose (`scheduleItem`) |
+| `asked` | The day she said she had asked someone (`askedItem`) |
+| `done` | The day it closed (written by `remember` when the item is no longer open) |
+
+- **`G.remember(input)`** returns her progress with the memory brought up to date: a new entry for each open item, `done` for each remembered item that is no longer open, and a fresh start for an item that comes back after closing. Nothing else in her plan changes. **The screens call it when her plan is opened and after each change**, with the same input as `build`; without it nothing is remembered.
+- **`G.scheduleItem(progress, id, due | null)`**, **`G.askedItem(progress, id, asOf | null)`**: setters like the others; they write only to an item already remembered and not closed.
+- **`G.attention`** items now carry `since` from the memory when it has one, and `due`, `asked`, `waiting`, `overdue` and `status` (`open`, `scheduled`, `waiting`, `overdue`). Once she has asked, a passed day is not overdue: she did her part.
+- **`G.actions(input)`**: `{ open, done }`. `open` is the attention list; `done` is what she finished, newest first, as `{ id, reason, subject, since, due, asked, done }` (the facts are gone with the situation; the id says what it was).
+- **Her calendar:** an item with a chosen day is in `guide.events` as `kind: 'action'` with `ref` (the id), `since` and `waiting`, in `thisWeek`, and in the file for her phone (`G.ics`). Its `title` is a plain label from the id and the knowledge ("Request a quote: Candela GentleMax Pro Plus"); a screen may say it in Ember's words instead.
+- The memory travels in the shareable copy (dates only). A damaged entry is dropped, never trusted. The oldest closed items make way after 80.
+- **Not done:** reminders that reach her (email, phone). The data for them is here; how they are sent is a separate decision. Tests: `tests/open-item-memory.test.mjs`.

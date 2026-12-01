@@ -18,7 +18,7 @@ const cashProduct = () => { const g = build(started()); for (const n of g.shop.n
 test('a plan carries the lowest level that can read all of it', () => {
   let p = started();
   assert.equal(p.v, 1, 'nothing new in it: an older engine reads it fully');
-  assert.equal(G.FORMAT, 2);
+  assert.equal(G.FORMAT, 3);
   const one = cashProduct();
   const withEstimate = G.setBuy(p, K, one.need, { estimate: 900 }, TODAY);
   assert.equal(withEstimate.v, 2, 'her own estimate needs level 2');
@@ -28,6 +28,11 @@ test('a plan carries the lowest level that can read all of it', () => {
   assert.ok(line, 'an unresearched service has a planning line');
   assert.equal(G.setBuy(body, KU, line.id, { product: 'other', name: 'My own device' }, TODAY).v, 2, 'an entry on a planning line needs level 2');
   assert.equal(G.normalize(JSON.parse(JSON.stringify(withEstimate))).v, 2, 'saving and reopening keeps the level');
+  // The memory of her open items (1.7.13) needs level 3; an empty memory does not.
+  const remembered = G.remember({ knowledge: K, asOf: TODAY, progress: G.saveVision(G.setIntent(withEstimate, K, 'skin', 'open', TODAY), K, TODAY), answers: A });
+  assert.ok(Object.keys(remembered.items).length > 0);
+  assert.equal(remembered.v, 3, 'remembered open items need level 3');
+  assert.equal(G.normalize(JSON.parse(JSON.stringify(remembered))).v, 3);
 });
 
 test('a plan from a newer version is never changed by this one', () => {
