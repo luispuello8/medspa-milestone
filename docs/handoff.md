@@ -2,6 +2,14 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
+## 2026-12-01, ChatGPT, Candle 01 and Money release candidate
+
+- Branch `chatgpt/candle-01-founder-experience`, [PR 26](https://github.com/luispuello8/medspa-milestone/pull/26), from integrated `test` at `416824b`. Implementation checkpoint `98e797b`; the PR head includes the final price-verification split and evidence. Candidate Build 9, engine 1.7.8, guide 17, library 9, saved-plan format 2.
+- Imagine, Personalize, Reveal, Ember and Money now share the existing engine. Named equipment, estimates, quote expiry, reconciliation, lease schedules, spending categories and substitution previews are available in the companion. The [review report](../design/review/candle-01-experience/README.md) includes images and scenario evidence.
+- Checked 397 automated tests, knowledge, guide, manifest and whitespace. Chromium at 375 and 1280 px covered the questionnaire, PDF, financial changes, ownership, held leases and saved plans. Axe checked four surfaces at each width. The browser research-match test uses a fixture.
+- Research for owner review covers 23 purchasing records, 22 official sources, nine suitability hypotheses and six published audit flags. The 270-record static audit generated its review report. [PR 27](https://github.com/luispuello8/medspa-milestone/pull/27), `chatgpt/monthly-audit-trigger` at `bbb3bea`, connects the default-branch schedule after the reusable workflow reaches test.
+- Released the shared companion files. Claude reviews engine changes, library assets, research publication and monthly workflow before integration. E-34/E-35 remain proposed. No deployment has occurred; shared test still reports Build 8. Founder acceptance is open.
+
 ## 2026-11-30, Claude: build 8 (internal), the experience direction reviewed, the budget indicator and the Money options in the engine
 
 - **Branch:** `test`, build 8. Starting baseline: build 7. Engine **1.7.7**, guide 17, library 8. No saved-plan change (format level 2, as in build 7).

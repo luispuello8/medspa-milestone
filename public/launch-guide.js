@@ -678,7 +678,7 @@
      (payments she signs for beyond today) and unknown (still needs research or a price).
      An unknown is never a zero, and her own allowance is never called a price. */
   function buildMoney(shop, progress) {
-    var out = { capital: progress.capital, actualPaid: 0, ordersAtList: 0, spent: 0, quoted: 0, planned: 0, promo: 0, monthlyPlan: 0, spentAtList: 0, unpriced: [], unchosen: [], unchecked: [], partial: [], subscriptions: [], lines: [], history: [], late: [], expired: [], stale: [], committed: 0, commitments: [], estimated: 0, estimates: [], estimatedOutside: 0, estimatesOutside: [], unplanned: [] };
+    var out = { capital: progress.capital, actualPaid: 0, ordersAtList: 0, verifiedListed: 0, listedToCheck: 0, spent: 0, quoted: 0, planned: 0, promo: 0, monthlyPlan: 0, spentAtList: 0, unpriced: [], unchosen: [], unchecked: [], partial: [], subscriptions: [], lines: [], history: [], late: [], expired: [], stale: [], committed: 0, commitments: [], estimated: 0, estimates: [], estimatedOutside: 0, estimatesOutside: [], unplanned: [] };
     shop.needs.concat(arr(shop.planning)).forEach(function (n) {
       var c = n.cost, s = n.state;
       if (c.kind === 'paid') out.actualPaid += c.value;
@@ -700,7 +700,10 @@
       if (c.kind === 'paid') out.spent += c.value;
       else if (c.kind === 'listed-paid') { out.spent += c.value; out.spentAtList++; }
       else if (c.kind === 'quote') out.quoted += c.value;
-      else if (c.kind === 'listed') { out.planned += c.value; if (c.promo !== null && c.promo !== undefined) out.promo += c.value - c.promo; if (c.stale) out.stale.push(n); if (c.partial) out.partial.push(n); }
+      else if (c.kind === 'listed') {
+        if (n.product && n.product.record.onPage === true && !c.stale) out.verifiedListed += c.value;
+        else out.listedToCheck += c.value;
+        out.planned += c.value; if (c.promo !== null && c.promo !== undefined) out.promo += c.value - c.promo; if (c.stale) out.stale.push(n); if (c.partial) out.partial.push(n); }
       // A quote that has run out is unknown again. It is not counted, and no listed price takes its place.
       else if (c.kind === 'expired') { out.unpriced.push(n); out.expired.push(n); }
       else if (c.kind === 'unknown') out.unpriced.push(n);
@@ -711,7 +714,7 @@
       if (n.late) out.late.push(n);
       out.lines.push(n);
     });
-    ['actualPaid', 'ordersAtList', 'spent', 'quoted', 'planned', 'promo', 'monthlyPlan', 'committed', 'estimated', 'estimatedOutside'].forEach(function (f) { out[f] = Math.round(out[f] * 100) / 100; });
+    ['actualPaid', 'ordersAtList', 'verifiedListed', 'listedToCheck', 'spent', 'quoted', 'planned', 'promo', 'monthlyPlan', 'committed', 'estimated', 'estimatedOutside'].forEach(function (f) { out[f] = Math.round(out[f] * 100) / 100; });
     out.known = Math.round((out.spent + out.quoted + out.planned) * 100) / 100;
     out.left = out.capital === null ? null : Math.round((out.capital - out.known) * 100) / 100;
     // A lease counted at its first payment, or a fee whose goods are extra, is a known number and an unfinished one.
@@ -1526,7 +1529,7 @@
     var after = build(Object.assign({}, input, { progress: next }));
     var sum = function (g) {
       var m = g.money;
-      return { actualPaid:m.actualPaid, ordersAtList:m.ordersAtList, spent: m.spent, quoted: m.quoted, listed: m.planned, estimated: m.estimated, committed: m.committed, unknown: m.unknown.map(function (u) { return { id: u.id, title: u.title, reason: u.reason }; }),
+      return { actualPaid:m.actualPaid, ordersAtList:m.ordersAtList, verifiedListed:m.verifiedListed, listedToCheck:m.listedToCheck, spent: m.spent, quoted: m.quoted, listed: m.planned, estimated: m.estimated, committed: m.committed, unknown: m.unknown.map(function (u) { return { id: u.id, title: u.title, reason: u.reason }; }),
         monthly: m.monthlyPlan, known: m.known, left: m.left, leftAfterEstimates: m.leftAfterEstimates, estimatedOutside: m.estimatedOutside,
         notResearched: m.notResearched.map(function (name) { return { id: name, title: name }; }), requirements: g.comply.map(function (c) { return { id: c.id, title: c.title }; }), complete: m.complete };
     };

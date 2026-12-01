@@ -8,8 +8,8 @@ import { createHash } from 'node:crypto';
 export const NEW_IN_1_7_5 = ['version', 'outside', 'estimate', 'estimatedOn', 'planning', 'reconcile', 'estimated', 'estimates', 'estimatedOutside', 'estimatesOutside', 'unplanned', 'leftAfterEstimates', 'unknown', 'kinds', 'planId',
   // Added by 1.7.6, the plan format safeguard: the engine's own level, and whether the plan is newer than it.
   'format', 'newerPlan',
-  // Added by 1.7.8, the split between actual cash paid and orders carried at list.
-  'actualPaid', 'ordersAtList'];
+  // Added by 1.7.8, how receipts, orders at list and source-verified prices contribute to the existing total.
+  'actualPaid', 'ordersAtList', 'verifiedListed', 'listedToCheck'];
 
 export function withoutNew(value, drop = NEW_IN_1_7_5) {
   if (Array.isArray(value)) return value.map(v => withoutNew(v, drop));

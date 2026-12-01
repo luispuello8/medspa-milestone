@@ -21,3 +21,15 @@ The pre-existing relational library contains 12 held marks. The older asset harv
 E-34: the proposed id, kind, mustShow, area, subject, facts and since fields work for the UI. A stable ID is scoped to one occurrence; a newly expired quote must not inherit dismissal of an earlier one. Non-dismissible licensing and financial warnings remain at the decision. Unknown subjects need a factual fallback from a reviewed copy key; avoid a generic all-clear. Only an optional nudge currently uses device UI memory.
 
 E-35: accept a nullable next step and advice, plus area and the actual completed facts. Supply a destination with its existing area or decision ID. Show the engine's selection and allow a return to the road. The review board has examples for Vision and all seven existing areas. It is a standalone template. The proposed selector is not called in the app. The separate advice JSON is editorial input for Claude, not a second engine.
+
+## Follow-up on the six published flags
+
+Reviewed December 1. These are proposed source corrections. The canonical amounts and verification dates still need a reviewed knowledge release.
+
+| Record | Source-level finding | Proposed action |
+| --- | --- | --- |
+| brand:crown and prod:skinpen-precision | The official provider page names Crown and SkinPen Precision. The heading now says “Become a SkinPen Provider”. | Update the monitored phrase on the existing source. Provider account terms and acquisition price remain open. [Provider page](https://info.skinpen.com/dna) |
+| price:miami-blue-led | The menu still displays $170 under the LED Aging or Acne Facial, describing a 45-minute facial plus 30 minutes of LED. The static collector missed this match. | Keep the observed amount tied to this combined service. Inspect the selector and price-to-service matching. [Spa menu](https://miamibluespa.com/menu) |
+| MMV-028 | The general collection did not reproduce the Versa price. The variant listing shows $749 for white, black, sand and taupe. The public product feed returned 74900 cents for all four, without a comparison price. | Propose the exact product URL and retain $749. Confirm any separate delivery charge. [Versa](https://www.spaandequipment.com/products/versa-hydraulic-facial-spa-bed-chair-table-with-matching-beauty-stool) |
+| MMV-029 | The old Cosmo URL redirects to the fully electric treatment table. Its public product feed returned 89900 cents for the default variant, with no comparison price. | Replace the old URL after review and retain $899. [Cosmo](https://www.spaandequipment.com/products/cosmo-fully-electric-treatment-table-facial-bed-massage-table) |
+| MMV-059 | The old Cloudflare Registrar address redirects to its domains page. The page describes registration, transfer and renewal at registry and ICANN cost. | Update the source. Keep the amount domain-specific. [Registrar](https://www.cloudflare.com/domains/) |

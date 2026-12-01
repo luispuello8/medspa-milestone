@@ -6,7 +6,7 @@
   const facts = [
     ["actualPaid", "Actually paid"],
     ["quoted", "Supplier quotes"],
-    ["listed", "Listed prices"],
+    ["verifiedListed", "Verified listed prices"],
     ["estimated", "Your estimates"],
     ["committed", "Future lease payments"],
     ["unknown", "Unpriced items"],
@@ -75,14 +75,13 @@
     );
   }
   function overview(host, guide) {
-    const b = guide.money,
-      escape = host.esc;
+    const b = guide.money;
     const labels = facts
       .map(([key, title]) => {
         const value =
           key === "unknown"
             ? String(b.kinds.unknown)
-            : currency(key === "actualPaid" ? b.actualPaid : b.kinds[key]);
+            : currency(b[key] ?? b.kinds[key]);
         return "<div><dt>" + title + "</dt><dd>" + value + "</dd></div>";
       })
       .join("");
@@ -98,6 +97,11 @@
       '<section class="c-card vm-card"><h2>Your opening investment</h2><dl class="vm-kinds">' +
       labels +
       "</dl>" +
+      (b.listedToCheck
+        ? "<p>Listed amounts to recheck · " +
+          currency(b.listedToCheck) +
+          " provisionally included in known costs.</p>"
+        : "") +
       (b.spentAtList
         ? "<p>Also counted in known costs · " +
           currency(b.ordersAtList) +
@@ -174,6 +178,7 @@
     const fields = [
       ...facts,
       ["ordersAtList", "Orders at listed value"],
+      ["listedToCheck", "Listed amounts to recheck"],
       ...balance,
       ["monthly", "Monthly plan"],
       ["estimatedOutside", "Estimates outside opening"],

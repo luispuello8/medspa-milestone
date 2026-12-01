@@ -93,4 +93,10 @@ test('a listed amount without a confirmed source stays neutral even with investm
   knowledge.catalog.records.find(record => record.id === 'MMV-027').onPage = false;
   const result = G.fit({answers, progress, knowledge, asOf: TODAY}, 'chair', 'MMV-027');
   assert.deepEqual([result.state, result.reason], ['confirm', 'unconfirmed']);
+  const plan = G.setBuy(progress, knowledge, 'chair', {product:'MMV-027'}, TODAY);
+  const unconfirmed = G.build({answers, progress:plan, knowledge, asOf:TODAY}).money;
+  assert.equal(unconfirmed.verifiedListed, 0);
+  assert.equal(unconfirmed.listedToCheck, 479);
+  assert.equal(unconfirmed.planned, 479);
+  assert.equal(G.build({answers, progress:plan, knowledge:K, asOf:TODAY}).money.verifiedListed, 479);
 });

@@ -226,7 +226,7 @@
     prep.push({ art: 'room', kicker: 'Your opening list', title: !room.length || !options ? 'Explore your opening needs' : hand + planned > owned.length ? hand + ' in hand, ' + planned + ' in your plan' : 'Review your opening list', text: !room.length || !options ? 'Your current service plans do not have a checked-price room comparison yet. You can review what is known without committing to a purchase.' : 'Built for ' + serviceWords(shop) + '. ' + (owned.length ? 'You already have ' + owned.map(function (q) { return lower(q.title); }).join(' and ') + ', so nothing to buy there. ' : '') + options + ' options with checked prices.', meta: 'Open my list', act: 'tab', v: 'build' });
     prep.push(b.capital === null
       ? { art: 'coins', kicker: 'Your money', title: 'What can you invest?', text: 'Tell us once. We keep count as you plan, and an unknown price is never counted as zero.', meta: 'Add my amount', act: 'tab', v: 'money' }
-      : { art: 'coins', kicker: 'Your money', title: (b.left < 0 ? money(-b.left) + ' over' : money(b.left) + ' left') + ' after your plan', text: money(b.spent) + ' spent, ' + money(b.quoted + b.planned) + ' still to pay' + (b.unpriced.length ? ', plus ' + b.unpriced.length + ' waiting on a quote.' : '.'), meta: b.complete ? 'Every item has a price' : 'Not complete yet', act: 'tab', v: 'money' });
+      : { art: 'coins', kicker: 'Your money', title: (b.left < 0 ? money(-b.left) + ' over' : money(b.left) + ' left') + ' after your plan', text: money(b.actualPaid) + ' paid, ' + money(b.known) + ' in known costs' + (b.unpriced.length ? ', plus ' + b.unpriced.length + ' waiting on a quote.' : '.'), meta: b.complete ? 'Every item has a price' : 'Not complete yet', act: 'tab', v: 'money' });
     var prepHtml = '<ol class="t-prep">' + prep.map(function (p, i) {
       return '<li style="--i:' + i + '"><span class="t-node' + (i === 0 ? ' is-on' : '') + '" aria-hidden="true"></span><button type="button" class="t-card' + (i === 0 ? ' is-lead' : '') + '" data-act="' + p.act + '" data-v="' + esc(p.v || '') + '"><span class="t-card-copy"><small>' + esc(p.kicker) + '</small><strong>' + esc(p.title) + '</strong><span>' + esc(p.text) + '</span><em>' + esc(p.meta) + (i === 0 ? ' <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' : '') + '</em></span><span class="t-art">' + (p.photo || art(p.art)) + '</span></button></li>';
     }).join('') + '</ol>';
@@ -1172,14 +1172,14 @@
   function paintMoney() {
     var root = stage.querySelector('.m-money'); if (!root) return;
     var b = guide().money, s = state.sim || {}, out = function (k) { return root.querySelector('[data-out="' + k + '"]'); };
-    var capital = b.capital, over = capital !== null && b.left < 0, toPay = Math.round((b.quoted + b.planned) * 100) / 100;
+    var capital = b.capital, over = capital !== null && b.left < 0;
     if (capital === null) { countTo(out('big'), Math.round(b.known), money); out('bigLabel').textContent = 'spent, quoted or planned so far'; }
     else { countTo(out('big'), Math.abs(Math.round(b.left)), money); out('bigLabel').textContent = over ? 'over what you can invest' : b.complete && !b.toCheck ? 'left after your plan' : 'left after known costs, not final'; }
     out('big').parentNode.classList.toggle('is-over', over);
     var base = Math.max(capital || 0, b.known, 1);
     var seg = function (cls, v) { return v > 0 ? '<i class="' + cls + '" style="flex-grow:' + (v / base * 100).toFixed(2) + '"></i>' : ''; };
-    out('bar').innerHTML = seg('is-spent', b.spent) + seg('is-quoted', b.quoted) + seg('is-planned', b.planned) + (capital !== null ? seg('is-left', Math.max(0, b.left)) : '') + (b.known === 0 && capital === null ? '<i class="is-left" style="flex-grow:1"></i>' : '');
-    out('legend').innerHTML = '<span><i class="is-spent"></i>Spent <b>' + money(b.spent) + '</b></span><span><i class="is-quoted"></i>Quoted <b>' + money(b.quoted) + '</b></span><span><i class="is-planned"></i>Planned <b>' + money(b.planned) + '</b></span>' + (capital !== null ? '<span><i class="is-left"></i>' + (over ? 'Over' : 'Left') + ' <b>' + money(Math.abs(b.left)) + '</b></span>' : '');
+    out('bar').innerHTML = seg('is-spent', b.actualPaid) + seg('is-planned', b.ordersAtList) + seg('is-quoted', b.quoted) + seg('is-planned', b.planned) + (capital !== null ? seg('is-left', Math.max(0, b.left)) : '') + (b.known === 0 && capital === null ? '<i class="is-left" style="flex-grow:1"></i>' : '');
+    out('legend').innerHTML = '<span><i class="is-spent"></i>Paid <b>' + money(b.actualPaid) + '</b></span>' + (b.ordersAtList ? '<span><i class="is-planned"></i>Orders at list <b>'+money(b.ordersAtList)+'</b></span>' : '') + '<span><i class="is-quoted"></i>Quoted <b>' + money(b.quoted) + '</b></span><span><i class="is-planned"></i>Planned <b>' + money(b.planned) + '</b></span>' + (capital !== null ? '<span><i class="is-left"></i>' + (over ? 'Over' : 'Left') + ' <b>' + money(Math.abs(b.left)) + '</b></span>' : '');
     var gaps = [];
     if (b.unpriced.length) gaps.push(b.unpriced.map(function (n) { return lower(n.title); }).join(', ') + ' waiting on a quote');
     if (b.unchecked.length) gaps.push(b.unchecked.map(function (n) { return lower(n.title); }).join(', ') + ' not priced yet');
