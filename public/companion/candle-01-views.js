@@ -21,9 +21,9 @@ function collection(v){
  }
  const sections=Object.entries(intentLabel).map(([intent,label])=>{
   const rows=items.filter(x=>x.intent===intent);
-  return rows.length?'<details class="mj-section" open><summary>'+e(label)+' ('+rows.length+')</summary>'+rows.map(x=>{
+  return rows.length?'<details class="mj-section" data-intent="'+e(intent)+'" open><summary>'+e(label)+' ('+rows.length+')</summary>'+rows.map(x=>{
    const p=M.preference(v,x),caption=[...new Set([...arr(x.prefers),...arr(x.picks?.offers).map(o=>o.name)])].join(' · ');
-   return menuRow(x,caption||'Preferences open',p.owned?'Owned':p.later?'Decide later':'',intent==='later'?'menu-category':'collection-edit',intent==='later'?x.service:x.id);
+   return menuRow(x,caption||'Preferences open',p.owned?'Owned':p.later?'Decide later':'',intent==='later'?'menu-category':'collection-edit',x.id);
   }).join('')+'</details>':'';
  }).join('');
  const lists=guide.shop.needs.filter(n=>relevant.has(n.id)&&n.candidates.length).map(n=>
@@ -84,7 +84,7 @@ function scopeGuidance(s) {
  if(s.confirmation==='needed')return root.MMVisionMoney.note('caution','Confirm the requirements for your license before offering this service. You can keep it in your vision.');
  return '';
 }
-function menuCategory(v,id){
+function menuCategory(v,id,editing=false){
  const s=arr(v.services).find(row=>row.id===id);
  if(!s)return serviceMenu(v);
  function timing(key,name,selected){
@@ -93,7 +93,7 @@ function menuCategory(v,id){
    options.map(([value,label])=>'<option value="'+value+'"'+(selected===value?' selected':'')+'>'+label+'</option>').join('')+'</select></label>';
  }
  const choices=s.treatments.length?s.treatments.map(t=>timing(t.id,t.name,t.selected?t.intent:'remove')).join(''):timing(s.id,s.name,s.intent);
- return title('My service menu',s.name,'Which services will clients be able to book?')+choices+foot('Back to my menu','prices');
+ return title('My service menu',s.name,'Which services will clients be able to book?')+choices+(editing?foot('Back to collection','close'):foot('Back to my menu','prices'));
 }
 function service(v,id){
  const s=arr(v.services).find(x=>x.id===id);
@@ -197,7 +197,7 @@ function treatmentPicker(targets,x,g,p,primary=false,context=''){
  return '<div class="mmv-picker"><div class="mmv-picker-row">'+heading+filter+'</div>'+
   (chosen.length?'<details class="mmv-chosen"><summary><strong>Selected</strong> '+e(preview)+'</summary><ul>'+list+'</ul></details>':'')+'</div>';
 }
-function workspace(v,id){
+function workspace(v,id,editing=false){
  const targets=M.productTargets(v),x=M.find(v,id)||targets[0];
  if(!x)return personalize(v,id);
  const p=M.preference(v,x),g=M.group(v,x),device=g?.kind==='device',i=targets.findIndex(t=>t.id===x.id);
@@ -207,7 +207,7 @@ function workspace(v,id){
  const next=targets[i+1];
  return nav+'<div class="mj-routes">'+C.route(browse,'browse',x.id,selected)+(device?C.route(p.owned?'Review my device':'I already own a device','own-path',x.id):'')+
   C.route(p.other?'Edit my preference':'Add my own preference','custom-path',x.id)+C.route(p.later?'✓ Deciding later':'Decide later','defer-path',x.id)+'</div>'+
-  foot(next?'Next · '+next.name:'Build my service menu','pref-next','pref-back');
+  (editing?foot('Back to collection','close'):foot(next?'Next · '+next.name:'Build my service menu','pref-next','pref-back'));
 }
 function personalChoice(v,id,owned){
  const x=M.find(v,id);if(!x)return workspace(v,id);
@@ -249,7 +249,7 @@ function deviceDetail(v,id,modelId){
   '<div class="mj-detail">'+system(o,M.preference(v,x),g,x,brand,host.guide())+'</div>'+
   shortlistButton(need,o.id)+scopeGuidance(v.services.find(s=>s.id===x.service)||{});
 }
-function comparison(v,id){
+function comparison(v,id,editing=false){
  const x=M.find(v,id),g=x&&M.group(v,x),need=host.guide().shop.needs.find(n=>n.id===g?.need);
  if(!x||!g)return workspace(v,id);
  const cards=arr(need?.candidates).map(c=>{
@@ -258,9 +258,9 @@ function comparison(v,id){
   const {o,brand}=data;
   return '<article class="mj-compare"><h2>'+e(o.name)+'</h2><p>'+e(brand.name)+'</p><dl><dt>Equipment</dt><dd>'+e(systemPrice(o))+'</dd><dt>Consumables</dt><dd>'+e(arr(o.supplies).map(s=>s.name).join(', ')||'Confirm with supplier')+'</dd><dt>Training and terms</dt><dd>'+e(o.verifyFirst||'Confirm with supplier')+'</dd></dl>'+action('Explore','explore-model',o.id)+shortlistButton(need,o.id)+'</article>';
  }).join('');
- return title(x.name,'Your shortlist')+(cards?'<div class="mj-comparisons">'+cards+'</div>':note('Shortlist devices as you explore to compare them here.'))+foot('Back to devices','browse');
+ return title(x.name,'Your shortlist')+(cards?'<div class="mj-comparisons">'+cards+'</div>':note('Shortlist devices as you explore to compare them here.'))+(editing?foot('Back to collection','close'):foot('Back to devices','browse'));
 }
-function personalize(v,id){
+function personalize(v,id,editing=false){
 const ts=M.productTargets(v),x=M.find(v,id)||ts[0];if(!x)return title('Products & equipment · 2 of 3','Your preferences can wait.')+foot('Build my service menu','prices','define');
 const g=M.group(v,x),p=M.preference(v,x),others=ts.filter(t=>t.id!==x.id&&g&&M.group(v,t)?.key===g.key&&g.kind==='skincare'&&M.preference(v,t).brands.length);
 const brands=arr(g?.brands).slice().sort((a,b)=>Number(arr(b.forTreatments).includes(x.name))-Number(arr(a.forTreatments).includes(x.name)));
@@ -310,7 +310,7 @@ return treatmentPicker(ts.some(t=>t.id===x.id)?ts:[x,...ts],x,g,p,true)+
 (device&&models.length?'':brands.length?`<div class="mmv-sectionhead"><h2>${g.kind==='device'?'Explore manufacturers':x.service==='skin'?'Facial products':'Explore brands'}</h2>${skincare?'<small>'+brands.length+' brands</small>':action(host.recall('candle01:list')?'Card view':'List view','layout','',{pressed:!!host.recall('candle01:list')})}</div><p class="mmv-disclosure">${skincare?'Independent guide · Illustrative thumbnails':'Independent guide. We don’t resell these brands or have an affiliation with them.'}</p>${brandList}`:(!g && x.treatments?.some(t=>t.group)?action('Choose a treatment to see its options','service',x.id):note('You can add your own preference or decide later.')))+
 preferenceOptions(x,p,g,others)+
 (brands.some(b=>arr(b.systems).some(o=>p.systems.includes(o.id))) && guide.shop.needs.some(n=>n.id===g?.need)?'':purchaseContext(v,x,g))+
-foot(ts.at(-1)?.id===x.id?'Build my service menu':'Next service','pref-next','pref-back');
+(editing?foot('Back to collection','close','pref-back'):foot(ts.at(-1)?.id===x.id?'Build my service menu':'Next service','pref-next','pref-back'));
 }
 function preferenceOptions(x,p,g,others){
  const custom=`<label>Another brand, product or system<input type="text" maxlength="60" data-v-field="other" data-v-id="${e(x.id)}" value="${e(p.other)}" placeholder="Enter your preference"></label>`;
@@ -397,7 +397,7 @@ function celebrate(){
   actions:proceed+action('View my vision','review','',{text:true})
  });
 }
-function render(stage,v,id,brandId,modelId,section){if(stage==='celebrate')return celebrate();const pages={welcome:()=>welcome(v),kits:()=>kits(v),kitPreview:()=>kitPreview(v,id),define:()=>define(v),service:()=>service(v,id),menuCategory:()=>menuCategory(v,id),workspace:()=>workspace(v,id),ownedChoice:()=>personalChoice(v,id,true),customChoice:()=>personalChoice(v,id,false),model:()=>deviceDetail(v,id,modelId),compare:()=>comparison(v,id),personalize:()=>personalize(v,id),products:()=>brandProducts(v,id,brandId),prices:()=>serviceMenu(v),value:()=>value(v,id),review:()=>review(v,section),celebrate};return `<div class="mmv-content">${(pages[stage]||pages.welcome)()}</div>`}
+function render(stage,v,id,brandId,modelId,section,editing=false){if(stage==='celebrate')return celebrate();const pages={welcome:()=>welcome(v),kits:()=>kits(v),kitPreview:()=>kitPreview(v,id),define:()=>define(v),service:()=>service(v,id),menuCategory:()=>menuCategory(v,id,editing),workspace:()=>workspace(v,id,editing),ownedChoice:()=>personalChoice(v,id,true),customChoice:()=>personalChoice(v,id,false),model:()=>deviceDetail(v,id,modelId),compare:()=>comparison(v,id,editing),personalize:()=>personalize(v,id,editing),products:()=>brandProducts(v,id,brandId),prices:()=>serviceMenu(v),value:()=>value(v,id),review:()=>review(v,section),celebrate};return `<div class="mmv-content">${(pages[stage]||pages.welcome)()}</div>`}
 return {render,offerDetails,collection,modelData,components:C};
 }
 root.MMCandle01Views={create};

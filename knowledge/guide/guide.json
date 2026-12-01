@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-01.guide.19",
+  "id": "2026-12-01.guide.20",
   "reviewBy": "2027-05-29",
   "areas": [
     {
@@ -2265,7 +2265,8 @@
       "needs": "A device, a new tip for every treatment, and sharps pickup.",
       "icon": "needle",
       "researched": true,
-      "systemNeed": "micro-device"
+      "systemNeed": "micro-device",
+      "medical": true
     },
     {
       "id": "peels",
@@ -2279,14 +2280,16 @@
       "name": "Injectables",
       "needs": "Product stock, a supplier account, and the oversight your state asks for.",
       "icon": "syringe",
-      "researched": true
+      "researched": true,
+      "medical": true
     },
     {
       "id": "devices",
       "name": "Laser and energy treatments",
       "needs": "A device, often the largest purchase, plus training and safety gear.",
       "icon": "bolt",
-      "researched": true
+      "researched": true,
+      "medical": true
     },
     {
       "id": "body",

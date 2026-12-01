@@ -26,6 +26,8 @@ export function buildCatalog() {
     out.onPage = !!(r.check && r.check.result === 'price_and_product_on_page');
     // The recorded amount is only part of what the item costs (a fee, with the goods extra). The engine never calls it the whole price.
     if (r.partial === true) out.partial = true;
+    // A lease says so in a field (register E-22), never in the wording of its basis.
+    if (r.terms === 'lease') out.terms = 'lease';
     if (Number.isInteger(r.leaseMonths)) out.leaseMonths = r.leaseMonths;
     // Founder decision, November 30, 2026: no manufacturer photos. Our own pictures of each kind of item are
     // listed in the companion (PICTURES), and every option links to the real product page.

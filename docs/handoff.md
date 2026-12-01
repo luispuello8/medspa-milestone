@@ -1,5 +1,20 @@
 # Handoff log
 
+## December 1 · Candle 01 release chat V1, integrated Build 14
+
+- Combined test `ea9d1ea`, collection editor `1b9806f` and engine simplification `2817bca` on `chatgpt/candle-01-test-release`. Engine 1.7.12, guide 20, library 11.
+- Kept the original Build 13 entry and reconciled both candidate manifests into founder-facing Build 14. The saved-plan redesign remains a proposal.
+- 414 unit tests passed. Guide, knowledge and manifest checks passed. Chromium passed guided Vision and consolidation at 375, 768 and 1280 px, plus the NP and esthetician assessment walks.
+- Confirm the live stamp after deployment. Physical iPhone Safari and an unassisted user walk remain pending.
+- [V2 continuation prompt](candle-01-release-handoff.md)
+
+## December 1 · Return to a collection item after editing
+
+- Branch `chatgpt/collection-edit-return` starts at integrated Build 13, `ea9d1ea`. Engine 1.7.11, guide 19, library 11.
+- A collection item opens in a focused editor. Closing it refreshes the collection from the plan and restores focus to the edited item when it still exists. Closing the collection returns to the original workspace, search or review section.
+- Local Chromium at 375, 768 and 1280 px covered editing and undoing a service preference, returning from a shortlist with browser Back, retained device search, ownership, pricing and completion. All 412 unit tests passed. [Phone editor](../design/review/guided-vision/collection-edit-phone.jpg).
+- Proposed Build 14 for independent review. The Build 13 staging workflow stopped at the missing Cloudflare credential. Physical iPhone Safari and live staging verification remain open.
+
 ## December 1 · Guided Vision implementation for the integrated test release
 
 - Started from `f5033f4`, the Build 13 candidate on top of integrated Build 12 at `8ee1cc4`. The existing engine is 1.7.11, guide 19 and library 11. UI and shared interaction components are ChatGPT’s change. Product research and the plan format use the existing contracts.
@@ -17,6 +32,16 @@ The four sample menus preview their opening, exploration and later services. Cho
 The service grid now labels opening, considering and later choices on each selected card. Facial brands use full-width rows, with a separate View products action and supplier details. Brand toggles keep the founder in the list.
 
 Chromium at 320, 375, 390 and 1280 px covered all six choices, all four template rows, Circadia, SkinPen, summary dismissal, pricing and candle completion. Physical iPhone Safari remains pending. [Services](../design/review/branded-candle-lighting/choose-services-phone.jpg) · [Templates](../design/review/branded-candle-lighting/sample-menus-phone.jpg) · [Facials](../design/review/branded-candle-lighting/facials-timing-phone.jpg) · [Products](../design/review/branded-candle-lighting/facial-products-phone.jpg) · [Pricing](../design/review/branded-candle-lighting/opening-service-menu-phone.jpg).
+
+## 2026-12-01, Claude: engine 1.7.12, simplified (branch `claude/engine-simplify`, not integrated)
+
+- **Nothing on screen changes.** A recording of the engine's complete output for 49 plans (the 1.7.4 baseline plans and Ruby's variants, on today's knowledge and the knowledge before library 10, plus the published-app plan) is identical before and after, apart from two new fields and the version numbers. `npm test` 413; guide, knowledge and release checks; a 68-screen sweep and Ruby's walk in a browser.
+- **E-23:** `build` is seven named parts. **E-21:** two drifted rules written once. **E-45:** one build per question, about 2.8 times faster.
+- **E-22, knowledge out of the code:**
+  - A lease is now `terms: "lease"` on its ledger record (MMV-014, MMV-015). **ChatGPT: when research adds a lease, set that field;** `knowledge:check` refuses a basis that speaks of a lease without it.
+  - `medical: true` on the injectables, microneedling and laser services in `guide.json`. Guide id 20.
+  - Still in code: boards by role, tool capabilities, and first-word matching.
+- **For the redesign:** the engine is ready to give the screens one place for collection counts, service status and the five kinds of decision (preferred, shortlisted, owned, my own, decide later). The shortlist is a new saved field, so it is the founder's decision.
 
 ## December 1 · Founder’s mobile walkthrough updates
 
