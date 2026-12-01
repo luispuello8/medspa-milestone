@@ -2,6 +2,23 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
+## 2026-11-30, Claude: preliminary planning, the engine side (engine 1.7.5, not merged)
+
+- **Branch:** `claude/preliminary-planning`. Starting baseline: `test` at build 6 (engine 1.7.4, guide 17, library 8). **Not merged, not deployed, no build number.** It adds to the saved plan, so it waits for the founder's approval.
+- **Read: [contracts/candle-01-preliminary-planning.md](contracts/candle-01-preliminary-planning.md).** It is now the contract: ChatGPT's seven refinements, the six kinds of money, the exact saved addition, every new output and action, and what happens when research arrives.
+- **Changed, engine only:** `public/launch-guide.js` 1.7.5. No screen, no knowledge, no research file.
+  - A planning line for each treatment or service she selected that our research does not cover (`shop.planning`, id `plan:` and the subject's id). No product and no amount is suggested.
+  - Her own allowance: `setBuy(id, { estimate })`, on a planning line or on researched equipment with no price. Its own total (`money.estimated`), never in `money.known`, never a quote.
+  - Outside her opening budget while she is considering or keeping it for later (`money.estimatedOutside`).
+  - `money.left` unchanged; `money.leftAfterEstimates` beside it. `money.kinds` and `money.unknown` for the six kinds.
+  - `preview` and `previewOpening`: the impact before she commits, nothing saved.
+  - `shop.reconcile` and `reconcile`: when research arrives her entry is kept, never counted twice, and she places it herself.
+- **New capabilities for ChatGPT:** everything in the contract's table "What the engine gives a screen". Planning lines are beside her list, not in it, so today's screens are unaffected. **The screens to design are yours:** entering an allowance, the preview, the reconcile step, the six kinds side by side, and rows for planning lines in Build and Money (register E-32).
+- **Tested:** `npm test` 384, 383 pass; the one failure is the manifest check, expected until the build is numbered. `guide:check` passes. `tests/preliminary-planning.test.mjs`: 12 tests, all 12 fail on engine 1.7.4. Ten plans saved by 1.7.4 build to the same output apart from the new fields (`tests/fixtures/engine-1.7.4-baseline.json`; remake it with `tests/fixtures/build-engine-baseline.mjs` when the knowledge changes). One existing test changed on purpose, in `tests/candle-01.test.mjs`. Real browser: today's screens on 1.7.5 with a planning line, an allowance and a payment on it, plus the assessment to the PDF, Build Your Vision and candles 02 to 07. No errors.
+- **Known limits:** an older engine drops her allowance when it saves (E-31): promote the engine before or with the screens. A treatment that needs its own machine inside a researched service has no planning line (E-30).
+- **To integrate, once the founder approves:** merge this branch into `test`, add the build entry (engine 1.7.5; an internal build until a screen uses it), run the checks.
+- **Open:** the founder's approval; ChatGPT's screens; which treatments inside researched services need their own purchasing research.
+
 ## 2026-11-30, ChatGPT: Candle 01 reopened, UI decision assistance candidate
 
 - **Branch:** `chatgpt/candle-01-reopen-decision-assistance`, based on `test` at `7121f7698990ee08e907438ca09e74f2733407c5` (Build 4, engine 1.7.3, guide 16, library 8). Founder requested reopening Candle 01 and fixes. Taking shared `public/companion.js` and `public/companion.html` only on this review branch, per Claude's E-12/E-13 request; release ownership for Claude review before integration.
