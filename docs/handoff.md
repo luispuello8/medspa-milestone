@@ -3,6 +3,13 @@
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
 
+## 2026-12-01, ChatGPT: returning from a brand website
+
+- Review branch `chatgpt/candle-brand-return`, based on the deployed Build 11. The commit is the branch tip. Shared companion files released.
+- Candle 01 records the service, brand and layout in the current browser history entry when a brand website opens. Back to a reconstructed companion page restores the brand link in Personalize and reuses the original layer entry. Opening the app fresh still opens the normal home screen.
+- No engine or knowledge changes. All 400 automated tests and guide, knowledge, release and whitespace checks passed. Local Chromium at 375 and 1280 px tested normal new-tab interaction and a forced same-tab trip to a separate local origin with the page cache disabled. Checked selected state, list layout, focus on the brand, closing with one Back, and fresh entry.
+- Ready for review separately from PR 32 (image mappings and supplies) and PR 33 (design wording). Physical iPhone Safari check remains open. Release timing is separate.
+
 ## 2026-12-01, ChatGPT: Candle 01 original illustrations and independent brand links
 
 - Candidate branch `chatgpt/candle-01-brand-illustrations` combines Build 10, Claude’s knowledge review and the asset inventory. See the branch tip for the commit. Proposed Build 11, engine 1.7.10, guide 19, library 11.

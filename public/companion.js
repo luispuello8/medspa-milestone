@@ -328,12 +328,13 @@
   }
 
   /* ---------- layers: flows and sheets, closed by the phone's back gesture too ---------- */
-  function openLayer(kind, label, html, cls) {
+  function openLayer(kind, label, html, cls, reuseHistoryEntry) {
     var wrap = el('<div class="c-layer is-' + kind + ' ' + (cls || '') + '"><div class="c-scrim" data-act="close"></div><section class="c-panel" role="dialog" aria-modal="true" aria-label="' + esc(label) + '" tabindex="-1">' + html + '</section></div>');
     wrap._focus = document.activeElement;
     layers.appendChild(wrap); stack.push(wrap);
     doc.classList.add('has-layer');
-    history.pushState({ layer: stack.length }, '');
+    if (reuseHistoryEntry) history.replaceState({ layer: stack.length }, '');
+    else history.pushState({ layer: stack.length }, '');
     void wrap.offsetWidth; wrap.classList.add('is-open');
     wrap.querySelector('.c-panel').focus({ preventScroll: true });
     if (kind === 'sheet') dragToDismiss(wrap);
@@ -373,7 +374,8 @@
     });
     return wrap;
   }
-  window.addEventListener('popstate', function () {
+  window.addEventListener('popstate', function (event) {
+    if (event.state && event.state.layer === stack.length) return;
     var wrap = stack.pop(); if (!wrap) return;
     wrap.classList.remove('is-open'); wrap.classList.add('is-closing');
     after(340, function () { wrap.remove(); });
@@ -1499,7 +1501,7 @@
       saveUi();
     },
     recall: function (key) { return Object.prototype.hasOwnProperty.call(ui.kept, key) ? ui.kept[key] : ''; },
-    openFlow: function (label, tag) { return openLayer('flow', label, flowShell(tag || '', 0, 0)); },
+    openFlow: function (label, tag, reuseEntry) { return openLayer('flow', label, flowShell(tag || '', 0, 0), '', reuseEntry); },
     openSheet: function (label, html, tall) { return openLayer('sheet', label, '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body">' + (html || '') + '</div>', tall ? 'is-tall' : ''); },
     swap: swap, setSegs: setSegs, close: close, closeThen: closeThen, confirmSheet: confirmSheet, toast: toast, buzz: buzz, after: after, refresh: refresh,
     esc: esc, fmt: fmt, money: money, candle: candle, art: art, icon: icon, thumb: thumb, vmark: vmark,
@@ -1551,7 +1553,11 @@
       else { changedInAnotherTab = false; state = load(); render(); }
     } });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
-  history.replaceState({ layer: 0 }, '');
+  var savedReturn = history.state && history.state.brandReturn;
+  var nav = window.performance?.getEntriesByType?.('navigation')[0];
+  if (savedReturn && nav?.type === 'back_forward' && savedReturn.sample === !real && history.state.layer === 1) {
+    document.addEventListener('DOMContentLoaded', function () { openingServices({ brandReturn: savedReturn }); }, { once: true });
+  } else history.replaceState({ layer: 0 }, '');
   if(/^app\./.test((window.location&&window.location.hostname)||'')&&document.querySelectorAll)document.querySelectorAll('a[href="/"]').forEach(function(a){a.setAttribute('href','https://medspamilestone.com/');});
   save(true);
   render();

@@ -8,6 +8,7 @@ Who is working on what, right now. Edit your own rows at the start and at the en
 
 | Who | Work | Branch | Shared files it touches | Waits on | State |
 | --- | --- | --- | --- | --- | --- |
+| ChatGPT | Restore Personalize on Back from a supplier website | chatgpt/candle-brand-return | Companion HTML, shell, Candle 01 | Review | Phone and desktop browser checks passed; shared files released |
 | ChatGPT | Candle 01 original category art and brand preference controls | chatgpt/candle-01-brand-illustrations | Companion markup, brief, proposed treatment asset registrations and compiled guide for Claude review | Combined purchasing release decision | Local phone and desktop checks passed; shared files released |
 | ChatGPT | Industry asset library, 90% actual visible-card acceptance target | [PR 29](https://github.com/luispuello8/medspa-milestone/pull/29) | `public/images/industry/`, research drafts only | Claude canonical asset publication, vendor rights, integrated browser QA | 31 new local files; 202 photo/mark mappings + 2 regulatory label references, 18 missing with dispositions; permission queue prepared; actual app coverage pending |
 | ChatGPT | The consolidated candidate (PR 28) is integrated and on test as **build 9**. Next from ChatGPT: Ember at a higher resolution and with approved thoughtful and cautious drawings; a confirmation after a saved preview (E-39); the held research queue | done for build 9 | `public/images/ember/`, `public/companion.js` | The founder's acceptance of build 9 | Waiting for the founder |

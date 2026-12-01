@@ -6,7 +6,8 @@ const M=root.MMCandle01Model.create(host),V=root.MMCandle01Views.create(host,M),
 const stages=['welcome','kits','define','service','personalize','value','review','celebrate'];
 let stage='welcome',active='',page=null,busy=false,disposeCeremony=null;
 let path=host.recall('candle01:path')||M.vision().path||'know';
-const layer=host.openFlow('Build your vision','Your vision');layer.classList.add('mmv-flow');
+const returnPoint=entry?.brandReturn;
+const layer=host.openFlow('Build your vision','Your vision',!!returnPoint);layer.classList.add('mmv-flow');
 const body=layer.querySelector('.c-flow-body');
 C.wireImages(layer);
 // No native dialogs. Only an explicit affirmative sheet action can write a guarded decision.
@@ -47,7 +48,7 @@ function paint(next,id,back=false,keepScroll=false){
   Array.from(body.children).forEach(x=>{if(x!==page)x.remove()});
   page=host.swap(body,html,back);page.classList.add('mmv-page');
   if(stage==='celebrate'){page.classList.add('mmc-ceremony-page');leaveCeremony();disposeCeremony=root.MMCandleCeremony.mount(page,layer,host)}
-  if(stage==='personalize'||stage==='kits')teachRail();
+  if(!returnPoint && (stage==='personalize'||stage==='kits'))teachRail();
  }
 }
 function teachRail(){
@@ -101,7 +102,16 @@ function prefAction(cmd,id){
  redraw();
 }
 layer.addEventListener('click',ev=>{
- const b=ev.target.closest('[data-v-action]');if(!b||b.disabled||!page?.contains(b)||busy)return;
+ const b=ev.target.closest('[data-v-action]');
+ const link=!b && ev.target.closest('.mmv-brand a.mmv-source');
+ if(link && stage==='personalize' && page.contains(link)) {
+  const brand=link.closest('.mmv-brand').querySelector('[data-v-action="brand"]').dataset.vId;
+  const brandReturn={service:active,brand,list:!!host.recall('candle01:list'),sample:host.isSample()};
+  root.history.replaceState({...root.history.state,brandReturn},'');
+  return;
+ }
+ if(root.history?.state?.brandReturn)root.history.replaceState({layer:root.history.state.layer},'');
+ if(!b||b.disabled||!page?.contains(b)||busy)return;
  const cmd=b.dataset.vAction,id=b.dataset.vId||'';
  if(['brand','offer','system','reuse','inherit','later','owned'].includes(cmd)){prefAction(cmd,id);return}
  if(cmd==='know'||cmd==='discover'){path=cmd;paint(cmd==='know'?'define':'kits','');return}
@@ -175,7 +185,13 @@ layer.addEventListener('change',ev=>{
  }
 });
 const v=M.vision(),resume=host.recall('candle01:stage'),remembered=host.recall('candle01:active');
-if(entry==='vision'&&v.saved)paint('review','');
+if(returnPoint && M.targets(v).some(t=>t.id===returnPoint.service)) {
+ host.keep('candle01:list',returnPoint.list);
+ paint('personalize',returnPoint.service);
+ const button=Array.from(page.querySelectorAll('[data-v-action="brand"]')).find(b=>b.dataset.vId===returnPoint.brand);
+ const source=button?.closest('.mmv-brand')?.querySelector('a.mmv-source');
+ if(source){source.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});source.focus({preventScroll:true})}
+} else if(entry==='vision'&&v.saved)paint('review','');
 else if(v.saved&&(!resume||resume==='welcome'||resume==='celebrate'||resume==='review'))paint('review','');
 else if(stages.includes(resume)&&resume!=='celebrate')paint(resume,remembered);
 else paint('welcome','');
