@@ -6,6 +6,12 @@
 
 "We have found our product." The V2 companion is the target experience: no further redesign, only depth. It is built into the real application on the guide engine and her saved plan, on branch `claude/v2-companion`, staging only. V1 is tag `companion-v1`. The earlier workspace stays until V2 is developed and tested enough to replace it. Status, limits and release requirements: [docs/companion-v2.md](docs/companion-v2.md). In the application, rose is the primary action colour and sage means done (see [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md)); the line "sage is action" below now applies to the landing page, assessment, PDF and email only. Pricing and the public offer are unchanged.
 
+## Founder direction, November 30, 2026: companionship and Candle 01
+
+Preserve the existing visual identity. Ember is the approved warm flame with a luminous star on her chest. She represents MMGuide's guidance, not a separate chatbot. The founder makes decisions. Quiet product price/budget indicators, contextual tips, and brief milestone introductions guide rather than interrupt. Significant scope and safety issues remain visible. Detailed budget decisions belong in Build and Money.
+
+Candle 01 is reopened: Imagine (simple service selection), Personalize (specific treatments and products), Reveal (personalized menu, optional working name/colors/prices and celebration). A vision may be saved without resolving every cost. New preferences do not automatically purchase anything. Existing orders and spending remain intact. Branding uses simple identity fields, not a graphic design suite; guide to official name checks and external design tools. Transitions explain the purpose and outcome of the next actual milestone and its connection to opening day. See [approved direction](design/approved/ember-candle-01-direction.md). Do not expand the other candles until founder acceptance. Engine allowance/affordability contracts remain with Claude, subject to the required founder approval.
+
 ## The product in one paragraph
 
 Medspa Milestone is a guided launch companion for a practitioner opening her first medspa. She is good at her clinical work and new to everything else: business setup, IT, domains, software, insurance, suppliers. Her problem, in the founder's words, is **"I don't know what I'm doing. How can I launch?"** The app answers that by taking her through opening one decision at a time, recommending a good choice at each one, and giving her dates so that she is open on time.
