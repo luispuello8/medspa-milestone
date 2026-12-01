@@ -103,6 +103,7 @@ From [contracts/coordination-review.md](contracts/coordination-review.md), accep
 
 ## Saved plans and caching
 
+- **Engine before screens.** A build whose screens write a newer plan format reaches an address only after, or together with, the engine that understands it. Every new saved field raises the engine's `FORMAT` ([contracts/architecture.md](contracts/architecture.md)).
 - A deploy never clears a browser's saved plan and never touches the database. Do not change the names or shapes of saved data without the founder's approval ([contracts/architecture.md](contracts/architecture.md)).
 - Each address keeps its own saved data in the browser. Test, the app and the website do not share it.
 - Cloudflare serves every file with "check again before using", so a phone picks up a new build without clearing its cache. Still raise the `?v=` number on a script or stylesheet when you change it.

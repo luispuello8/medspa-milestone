@@ -16,6 +16,41 @@
   },
   "builds": [
     {
+      "build": 7,
+      "date": "2026-12-01",
+      "by": "Claude",
+      "title": "Engine build: planning for services we have not researched",
+      "review": "internal",
+      "engine": "1.7.6",
+      "guide": "2026-12-01.guide.17",
+      "library": "2026-11-30.library.8",
+      "whatsNew": [
+        "This is an engine build. Every screen looks the same as build 6.",
+        "The engine can now hold a planning line for a treatment or service we have not researched, such as muscle stimulation: equipment you already own, your own product, a supplier quote, or your own estimate. It suggests no product and no amount.",
+        "Six kinds of money are kept apart: spent, quoted, listed, your own estimates, committed lease payments, and unknown.",
+        "Your own estimate is never mixed into verified prices. What is left after known costs and what would be left after your estimates are two separate numbers.",
+        "An estimate on a service you are only considering, or keeping for later, stays outside your opening budget.",
+        "The engine can preview what a choice would do to your money before you make it, and saves nothing while it does.",
+        "When research for a service arrives later, your entries are kept and you decide where they go. Nothing is counted twice.",
+        "A safeguard you asked for: a plan now carries the level of what is saved in it. A version of the app that meets a plan newer than itself changes nothing in it and asks you to reload, so newer information is never trimmed away silently.",
+        "You approved the one addition this makes to how a plan is saved. Plans saved before open unchanged."
+      ],
+      "toTest": [
+        "Open the test address on your phone. The label at the top should say Test, Build 7, Internal.",
+        "There is nothing new to look at yet. The screens that use this are ChatGPT's next work. Your review of build 6 still stands."
+      ],
+      "known": [
+        "The safeguard protects from this build on. The app address still runs an older engine, so the new engine must reach it before, or together with, any screen that takes an estimate.",
+        "No screen offers an estimate, a preview or the planning line yet. Muscle stimulation looks the same as in build 6 until those screens arrive.",
+        "Microdermabrasion gets no planning line: it sits inside facials, and nothing in our research marks it as needing its own machine yet.",
+        "The lease commitment the engine works out is not shown on Money yet.",
+        "Injectables, laser, chemical peels and body treatments have no purchasing research yet.",
+        "Every listed price was last checked on November 30. On January 1 they will all be marked for a recheck unless the monthly price check is switched on before then.",
+        "\"Send me a link\" by email may fail at this address until its bot check is set to allow test.medspamilestone.com.",
+        "The old workspace is still linked from two places in Practice."
+      ]
+    },
+    {
       "build": 6,
       "date": "2026-11-30",
       "by": "ChatGPT and Claude",

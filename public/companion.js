@@ -129,7 +129,17 @@
   var savedTimer = 0;
   /* Her plan is one saved object shared with the rest of the app. Read the latest copy,
      change only what the companion owns, and write it back. */
+  /* A newer version of the app saved this plan, in another tab or after an update. This copy does not know
+     everything in it, so it writes nothing over it and asks her to reload. */
+  var outdatedTold = false;
+  function outdated() {
+    var newer = false;
+    try { var p = real ? readPlan() : null; newer = !!(G.newer && ((p && p.work && G.newer(p.work.guide)) || G.newer(state.guide))); } catch (e) { newer = false; }
+    if (newer && !outdatedTold) { outdatedTold = true; toast('Your plan was saved by a newer version. Reload to keep working.', 'Reload', function () { location.reload(); }); }
+    return newer;
+  }
   function save(quiet) {
+    if (outdated()) return;
     try {
       if (real) { var p = readPlan(); if (p) { p.work.guide = state.guide; p.work.sim = state.sim; p.work.inventory = state.inventory; p.work.team = state.team; localStorage.setItem(PLAN_KEY, JSON.stringify(p)); } else volatile = true; }
       else localStorage.setItem(SAMPLE_KEY, JSON.stringify(state));

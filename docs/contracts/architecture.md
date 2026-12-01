@@ -95,12 +95,29 @@ These are two facts and both are kept. `areas[].litOn` is the day she lit the ca
 
 Nothing was removed or renamed. No screen has to change.
 
+## A third addition, approved by the founder on December 1, 2026
+
+Planning entries for a treatment or service we have not researched, and her own estimate with its date on any purchase entry. The contract is [candle-01-preliminary-planning.md](candle-01-preliminary-planning.md). It is the first level-2 data.
+
 ## Two additions to her saved plan (approved by the founder on November 30, 2026)
 
 Both are additive. A plan saved before them reads exactly as before (test: "a plan saved by the published app reads the same in today's engine", which loads a plan written by the published engine 1.2.0).
 
 1. `buy[need].listed`: a number, written once, when she places an order without an amount.
 2. A removed service keeps `scope`, `ready` and `afford` beside `removed: true`.
+
+## The plan's format level (the founder's safeguard, December 1, 2026)
+
+The founder's rule: newer saved-plan information is never silently removed by an older version.
+
+- **A saved plan carries a level in `v`:** the lowest format that can read all of it. Level 1 is everything up to engine 1.7.4. Level 2 adds planning entries (`plan:` ids) and her own estimates. A plan with nothing new in it stays at level 1, so an older engine still reads it fully.
+- **The engine knows its own level:** `G.FORMAT`, 2 today.
+- **An engine that meets a plan above its level changes nothing in it.** Every action returns the plan exactly as it was, unknown fields included. `G.build` still shows what it understands and sets `newerPlan: true`. `G.newer(plan)` answers the question directly.
+- **The companion checks the plan on the device before it writes.** If a newer version saved it, in another tab or after an update, it writes nothing and asks her to reload.
+- **Every new saved field raises `FORMAT`.** That is the whole rule for whoever adds one. A field added without raising it is unprotected.
+- **What this cannot do:** reach engines that shipped before it. Engine 1.7.4 and earlier drop what they do not know when they save. So the order is fixed: **an engine reaches an address before, or together with, any screen that writes its level.** The app address runs engine 1.2.0 until the founder accepts a build.
+
+Tests: `tests/plan-format.test.mjs`.
 
 ## Older plans
 

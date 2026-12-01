@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.5';
+  var VERSION = '1.7.6';
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var arr = function (v) { return Array.isArray(v) ? v : []; };
   var obj = function (v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; };
@@ -49,8 +49,18 @@
 
   function emptyProgress() { return { v: 1, startedOn: '', openingDate: '', blanks: {}, decisions: {}, steps: {}, comply: {}, opened: {}, setup: {}, menu: {}, buy: {}, capital: null, lit: {}, log: [], compare: {}, spaces: [], vision: {}, prices: {}, prefer: {} }; }
 
+  /* The format of a saved plan, as a level. 1: everything up to engine 1.7.4. 2: planning lines and her own
+     estimates. A plan carries the lowest level that can read all of it, in `v`. Every new saved field raises
+     FORMAT, and an engine that meets a plan above its own level changes nothing in it: it cannot know what it
+     would be throwing away. It still reads what it understands and says the plan is newer (`newerPlan`). */
+  var FORMAT = 2;
+  function newer(raw) { var r = obj(raw); return Number.isInteger(r.v) && r.v > FORMAT; }
+  function untouched(raw) { return JSON.parse(JSON.stringify(raw)); }
+  function level(p) { return Object.keys(p.buy).some(function (k) { return k.indexOf('plan:') === 0 || own(p.buy[k], 'estimate'); }) ? 2 : 1; }
+  function normalize(raw) { if (newer(raw)) return untouched(raw); var p = clean(raw); p.v = level(p); return p; }
+
   /* Keep only well-formed saved progress. Unknown or malformed entries are dropped, never trusted. */
-  function normalize(raw) {
+  function clean(raw) {
     var p = emptyProgress(), r = obj(raw);
     if (isDate(r.startedOn)) p.startedOn = r.startedOn;
     if (isDate(r.openingDate)) p.openingDate = r.openingDate;
@@ -724,7 +734,7 @@
     var k = input.knowledge, asOf = input.asOf;
     if (!isDate(asOf)) throw new Error('A valid asOf date is required');
     if (!k || !Array.isArray(k.areas)) throw new Error('Guide knowledge is required');
-    var progress = normalize(input.progress), answers = obj(input.answers);
+    var progress = clean(input.progress), answers = obj(input.answers);
     var facts = { answers: Object.assign({}, answers, progress.blanks) };
 
     /* Her launch menu. Each service she is considering gets three quick checks and a place:
@@ -1136,7 +1146,7 @@
     var spaces = { checks: checks, items: progress.spaces.map(function (sp) { return { id: sp.id, name: sp.name || '', note: sp.note || '', rent: own(sp, 'rent') ? sp.rent : null, use: sp.use || '', has: Object.assign({}, sp.has), met: checks.filter(function (c) { return sp.has[c.id]; }).length, picked: !!sp.picked }; }) };
     return {
       shop: shop, money: money, conflicts: shop.conflicts.slice(), spaces: spaces, stack: buildStack(shop, answers), vision: vision, log: progress.log.slice(), roleWord: ROLE_WORDS[answers.role] || '',
-      version: VERSION, knowledgeId: k.id, asOf: asOf, menu: menu, timing: timing, readiness: readiness, startedOn: start, openingDate: opening, openingAssumed: assumed,
+      version: VERSION, format: FORMAT, newerPlan: newer(input.progress), knowledgeId: k.id, asOf: asOf, menu: menu, timing: timing, readiness: readiness, startedOn: start, openingDate: opening, openingAssumed: assumed,
       weeksToOpening: opening ? Math.max(0, Math.ceil(daysBetween(asOf, opening) / 7)) : null,
       areas: areas, litCount: areas.filter(function (a) { return a.done; }).length,
       nextAreaId: nextArea ? nextArea.id : '', next: next, blanks: blanks, homeBlanks: homeBlanks, thisWeek: thisWeek, events: events,
@@ -1147,7 +1157,7 @@
   /* The copy that may leave her browser: choices, dates and statuses only.
      Her own words (practice name, notes, the name of another provider) stay local. */
   function shareable(raw) {
-    var p = normalize(raw);
+    var p = clean(raw); p.v = level(p);
     Object.keys(p.decisions).forEach(function (k) { delete p.decisions[k].other; });
     Object.keys(p.comply).forEach(function (k) { delete p.comply[k].note; });
     Object.keys(p.buy).forEach(function (k) { delete p.buy[k].name; delete p.buy[k].ref; });
@@ -1180,7 +1190,7 @@
   }
 
   /* Progress changes return a new object; the caller saves it. */
-  function withProgress(raw, change) { var p = normalize(raw); change(p); return p; }
+  function withProgress(raw, change) { if (newer(raw)) return untouched(raw); var p = clean(raw); change(p); p.v = level(p); return p; }
   function begin(raw, asOf) { return withProgress(raw, function (p) { if (!p.startedOn && isDate(asOf)) p.startedOn = asOf; }); }
   function choose(raw, knowledge, decisionId, optionId, asOf, other) {
     var d = arr(knowledge.decisions).find(function (x) { return x.id === decisionId; });
@@ -1577,5 +1587,5 @@
       '<text x="400" y="215" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" letter-spacing="7" fill="' + colours[2] + '">AESTHETICS</text></svg>';
   }
 
-  return { VERSION: VERSION, emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, saveVision: saveVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: preview, previewOpening: previewOpening, setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
+  return { VERSION: VERSION, FORMAT: FORMAT, newer: newer, emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, saveVision: saveVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: preview, previewOpening: previewOpening, setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
 });

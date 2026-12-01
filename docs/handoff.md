@@ -2,6 +2,18 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
+## 2026-12-01, Claude: build 7 (internal), preliminary planning approved and merged, the plan format safeguard
+
+- **Branch:** `test`, build 7. Starting baseline: build 6. Engine **1.7.6**, guide 17, library 8. Contains `claude/preliminary-planning`.
+- **The founder approved the saved-plan addition**, in its wider form: planning entries for a service as well as a treatment, and an estimate with its date on any purchase entry. He added requirements, all met in the engine:
+  - **Newer plan information is never silently removed by an older version.** New in 1.7.6: `G.FORMAT` (2), `G.newer(plan)`, `guide.format`, `guide.newerPlan`. A plan carries its level in `v`. An engine changes nothing in a plan above its level. Rule and limits: [contracts/architecture.md](contracts/architecture.md).
+  - **Shared file touched:** `public/companion.js`, one small function before `save`: it writes nothing over a plan a newer version saved, and shows "Your plan was saved by a newer version. Reload to keep working." **ChatGPT: the words and the look of that notice are yours.**
+  - Estimates, quotes, purchases and ownership survive a service being changed or removed; estimates never enter verified totals; she may always choose above her budget (`tests/plan-format.test.mjs`, `tests/preliminary-planning.test.mjs`).
+  - The preview is yours to call: `G.preview` and `G.previewOpening`, in [contracts/candle-01-preliminary-planning.md](contracts/candle-01-preliminary-planning.md).
+- **Order of promotion:** engine before screens. The app address runs 1.2.0; nothing that takes an estimate may reach it before this engine does.
+- **Tested:** `npm test` 388, `guide:check`, `release:check`. Real browser: a plan marked as saved by a newer version stays byte for byte the same on the device, with the notice shown; the assessment to the PDF; Build Your Vision; the muscle stimulation path; candles 02 to 07.
+- **Open:** every screen for this is ChatGPT's (see [active-work.md](active-work.md)). Candle 01 stays open until the founder accepts it.
+
 ## 2026-11-30, Claude: preliminary planning, the engine side (engine 1.7.5, not merged)
 
 - **Branch:** `claude/preliminary-planning`. Starting baseline: `test` at build 6 (engine 1.7.4, guide 17, library 8). **Not merged, not deployed, no build number.** It adds to the saved plan, so it waits for the founder's approval.
