@@ -3,6 +3,14 @@
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
 
+## 2026-12-01, ChatGPT: founder approves the Candle 01 imagery
+
+- Branch `chatgpt/reconcile-visual-subjects`, commit at the branch tip. Build 11 already includes Claude’s knowledge review and the illustration changes from PR 31.
+- Added the acquisition lookup by permanent ID for 19 product records and 21 brand identities. Six unpublished draft rows are held. Vial-size and configured-device evidence remain distinct from an exact product image.
+- Recorded founder approval for the imagery and assigned the existing supply trolley drawing to the professional supplies group. Shared companion files released.
+- Verified all 400 tests, guide, knowledge, release and whitespace checks. Chromium verified the supplies chip at 375 and 1280 px.
+- Build 11 deployment stopped before upload because GitHub Actions received empty Cloudflare credentials. The test address returned Build 10. This follow-up is for the next integration.
+
 ## 2026-12-01, ChatGPT: Candle 01 original illustrations and independent brand links
 
 - Candidate branch `chatgpt/candle-01-brand-illustrations` combines Build 10, Claude’s knowledge review and the asset inventory. See the branch tip for the commit. Proposed Build 11, engine 1.7.10, guide 19, library 11.

@@ -923,7 +923,7 @@
   }
 
   /* ---------- Build: her opening list, curated from her services ---------- */
-  var ART_FOR_GROUP = { room: 'bed', skincare: 'bottles', devices: 'pen', software: 'calendar' };
+  var ART_FOR_GROUP = { room: 'bed', skincare: 'bottles', devices: 'pen', software: 'calendar', supplies: 'trolley' };
   function priceLine(p) {
     var pr = p.price;
     if (pr.kind === 'quote') return '<span class="b-price is-quote">By quote</span>';
