@@ -48,7 +48,7 @@ export function fixtures() {
   p = G.setIntent(p, K, 'inject', 'open', AS_OF);
   p = G.setIntent(p, K, 'peels', 'considering', AS_OF);
   p = G.saveVision(p, K, AS_OF, 'discover');
-  add('unresearched', 'Includes services we have not researched', 'A nurse practitioner opening with facials and injectables and considering peels. Injectables and peels are saved in her vision with no equipment, costs or steps.', { ...base, services: ['skin'], region: 'Massachusetts', role: 'np' }, p);
+  add('unresearched', 'Includes injectables and peels', 'A nurse practitioner opening with facials and injectables and considering peels. The id is kept for screens that already use it: until library 10 (December 1, 2026) these two had no purchasing research. Now injectable stock waits until she names a treatment, and peels wait while she is only considering them.', { ...base, services: ['skin'], region: 'Massachusetts', role: 'np' }, p);
 
   // 5. She revises a saved vision after money was spent.
   const earlier = G.addDays(AS_OF, -10);

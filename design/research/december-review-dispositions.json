@@ -1,0 +1,1609 @@
+{
+ "reviewedOn": "2026-12-01",
+ "reviewedBy": "Claude",
+ "audit": "consolidation-2026-12-01-owner-review",
+ "identities": 154,
+ "observations": 159,
+ "counts": {
+  "Quote-only or professional-account pricing": 14,
+  "Requires additional evidence": 16,
+  "Duplicate of an existing record": 21,
+  "Verified and ready for publication": 59,
+  "Held for qualified regulatory review": 27,
+  "Conflicting information": 1,
+  "Held for a founder decision": 21
+ },
+ "note": "One row per observation. \"canonical\" is the record a draft id now maps to: use it, not the draft id, for pictures and links. \"published\" says whether it reaches customers in library 10.",
+ "rows": [
+  {
+   "identity": "candidate:botox-cosmetic-50",
+   "packet": "purchasing-december-candle-01.json",
+   "field": "candidates",
+   "draftId": "candidate:botox-cosmetic-50",
+   "category": "Quote-only or professional-account pricing",
+   "canonical": "MMV-089",
+   "published": true,
+   "reason": "Published as one account-priced record for BOTOX Cosmetic. The 50-unit SKU and the 2024 WAC come from a PDF read only in the draft; the variant is not recorded and the historical WAC is never a cost."
+  },
+  {
+   "identity": "candidate:botox-cosmetic-100",
+   "packet": "purchasing-december-candle-01.json",
+   "field": "candidates",
+   "draftId": "candidate:botox-cosmetic-100",
+   "category": "Quote-only or professional-account pricing",
+   "canonical": "MMV-089",
+   "published": true,
+   "reason": "Same account record as the 50-unit vial; the 100-unit variant is not recorded separately until its own page is read."
+  },
+  {
+   "identity": "candidate:versa-plus",
+   "packet": "purchasing-december-candle-01.json",
+   "field": "candidates",
+   "draftId": "candidate:versa-plus",
+   "category": "Requires additional evidence",
+   "canonical": null,
+   "published": false,
+   "reason": "Its only source is a PDF of directions that could not be read in this review. No filler product is published; the filler stock need asks her to add her own."
+  },
+  {
+   "identity": "candidate:gentlemax-pro-plus",
+   "packet": "purchasing-december-candle-01.json",
+   "field": "candidates",
+   "draftId": "candidate:gentlemax-pro-plus",
+   "category": "Quote-only or professional-account pricing",
+   "canonical": "MMV-086",
+   "published": true,
+   "reason": "Published as a quote-only hair removal laser. Candela's parts store names it; the spec sheet is a PDF not read here."
+  },
+  {
+   "identity": "candidate:gentlemax-dcd-0632",
+   "packet": "purchasing-december-candle-01.json",
+   "field": "candidates",
+   "draftId": "candidate:gentlemax-dcd-0632",
+   "category": "Quote-only or professional-account pricing",
+   "canonical": null,
+   "published": false,
+   "reason": "A replacement handpiece behind a signed-in store: a later part, not an opening purchase. Kept for the fits relation once GentleMax products are in the library."
+  },
+  {
+   "identity": "candidate:sciton-mjoule-new",
+   "packet": "purchasing-december-candle-01.json",
+   "field": "candidates",
+   "draftId": "candidate:sciton-mjoule-new",
+   "category": "Duplicate of an existing record",
+   "canonical": "MMV-025",
+   "published": true,
+   "reason": "The existing mJOULE record. Re-filed under IPL and resurfacing platforms; the dual-module wording is recorded."
+  },
+  {
+   "identity": "candidate:vi-precision-plus",
+   "packet": "purchasing-december-candle-01.json",
+   "field": "candidates",
+   "draftId": "candidate:vi-precision-plus",
+   "category": "Quote-only or professional-account pricing",
+   "canonical": "MMV-095",
+   "published": true,
+   "reason": "Published as an account-priced peel for trained VI providers."
+  },
+  {
+   "identity": "candidate:glymed-five-berry",
+   "packet": "purchasing-december-candle-01.json",
+   "field": "candidates",
+   "draftId": "candidate:glymed-five-berry",
+   "category": "Requires additional evidence",
+   "canonical": null,
+   "published": false,
+   "reason": "The GlyMed document answered 404 on December 1. Nothing is published until a current page shows the product and its pack."
+  },
+  {
+   "identity": "candidate:emsculpt-neo",
+   "packet": "purchasing-december-candle-01.json",
+   "field": "candidates",
+   "draftId": "candidate:emsculpt-neo",
+   "category": "Quote-only or professional-account pricing",
+   "canonical": "MMV-087",
+   "published": true,
+   "reason": "Published as a quote-only muscle stimulation device. The draft page dec:neo answered 404; BTL's current product page (d:btl) shows it."
+  },
+  {
+   "identity": "candidate:emsculpt-neo",
+   "packet": "coverage-evidence-2026-12-01.json",
+   "field": "newProductCandidates",
+   "draftId": "candidate:btl-emsculpt-neo",
+   "category": "Quote-only or professional-account pricing",
+   "canonical": "MMV-087",
+   "published": true,
+   "reason": "Published as a quote-only muscle stimulation device. The draft page dec:neo answered 404; BTL's current product page (d:btl) shows it."
+  },
+  {
+   "identity": "candidate:zemits-sisley-2",
+   "packet": "purchasing-december-candle-01.json",
+   "field": "candidates",
+   "draftId": "candidate:zemits-sisley-2",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "Price verified ($2,890 regular, SKU 030522), but it is a compression device and does not do muscle stimulation. No compression treatment exists in the guide; adding one is a founder decision."
+  },
+  {
+   "identity": "candidate:zemits-jolipeel",
+   "packet": "purchasing-december-candle-01.json",
+   "field": "candidates",
+   "draftId": "candidate:zemits-jolipeel",
+   "category": "Verified and ready for publication",
+   "canonical": "MMV-082",
+   "published": true,
+   "reason": "Regular price $1,290 on the maker's product page (SKU 104823). The sale price has no end date and is not recorded."
+  },
+  {
+   "identity": "candidate:diamondtome-dt2",
+   "packet": "purchasing-december-candle-01.json",
+   "field": "candidates",
+   "draftId": "candidate:diamondtome-dt2",
+   "category": "Quote-only or professional-account pricing",
+   "canonical": "MMV-083",
+   "published": true,
+   "reason": "Published as quote-only. The distributor listing's amount sits behind a login and is not used."
+  },
+  {
+   "identity": "ledger:MMV-014",
+   "packet": "purchasing-december-candle-01.json",
+   "field": "candidates",
+   "draftId": "MMV-014",
+   "category": "Duplicate of an existing record",
+   "canonical": "MMV-014",
+   "published": true,
+   "reason": "The existing lease record. The 24-month term and \"as low as\" monthly are confirmed on the provider page; the written agreement controls."
+  },
+  {
+   "identity": "ledger:MMV-014",
+   "packet": "coverage-evidence-2026-12-01.json",
+   "field": "existingLedgerReview",
+   "draftId": "MMV-014",
+   "category": "Duplicate of an existing record",
+   "canonical": "MMV-014",
+   "published": true,
+   "reason": "The existing lease record. The 24-month term and \"as low as\" monthly are confirmed on the provider page; the written agreement controls."
+  },
+  {
+   "identity": "ledger:MMV-015",
+   "packet": "purchasing-december-candle-01.json",
+   "field": "candidates",
+   "draftId": "MMV-015",
+   "category": "Duplicate of an existing record",
+   "canonical": "MMV-015",
+   "published": true,
+   "reason": "The existing lease record with RF Pro. Term confirmed as 24 months."
+  },
+  {
+   "identity": "ledger:MMV-015",
+   "packet": "coverage-evidence-2026-12-01.json",
+   "field": "existingLedgerReview",
+   "draftId": "MMV-015",
+   "category": "Duplicate of an existing record",
+   "canonical": "MMV-015",
+   "published": true,
+   "reason": "The existing lease record with RF Pro. Term confirmed as 24 months."
+  },
+  {
+   "identity": "candidate:zemits-quidion-lite-pro",
+   "packet": "purchasing-december-candle-01.json",
+   "field": "candidates",
+   "draftId": "candidate:zemits-quidion-lite-pro",
+   "category": "Verified and ready for publication",
+   "canonical": "MMV-084",
+   "published": true,
+   "reason": "Regular price $22,990 on the product page (SKU 311239111)."
+  },
+  {
+   "identity": "candidate:zemits-quidion-lite-pro",
+   "packet": "coverage-evidence-2026-12-01.json",
+   "field": "newProductCandidates",
+   "draftId": "candidate:zemits-quidion-lite-pro",
+   "category": "Verified and ready for publication",
+   "canonical": "MMV-084",
+   "published": true,
+   "reason": "Regular price $22,990 on the product page (SKU 311239111)."
+  },
+  {
+   "identity": "candidate:zemits-quidion-ng",
+   "packet": "purchasing-december-candle-01.json",
+   "field": "candidates",
+   "draftId": "candidate:zemits-quidion-ng",
+   "category": "Verified and ready for publication",
+   "canonical": "MMV-085",
+   "published": true,
+   "reason": "Regular price $28,800 on the product page (SKU 3112425)."
+  },
+  {
+   "identity": "candidate:zemits-quidion-ng",
+   "packet": "coverage-evidence-2026-12-01.json",
+   "field": "newProductCandidates",
+   "draftId": "candidate:zemits-quidion-ng",
+   "category": "Verified and ready for publication",
+   "canonical": "MMV-085",
+   "published": true,
+   "reason": "Regular price $28,800 on the product page (SKU 3112425)."
+  },
+  {
+   "identity": "candidate:zemits-duocratus-pro",
+   "packet": "purchasing-december-candle-01.json",
+   "field": "candidates",
+   "draftId": "candidate:zemits-duocratus-pro",
+   "category": "Duplicate of an existing record",
+   "canonical": "MMV-024",
+   "published": true,
+   "reason": "The existing record; same regular price ($29,900). Source moved to the exact product page and re-filed under hair removal and IPL platforms."
+  },
+  {
+   "identity": "candidate:zemits-light-expert-pro",
+   "packet": "purchasing-december-candle-01.json",
+   "field": "candidates",
+   "draftId": "candidate:zemits-light-expert-pro",
+   "category": "Duplicate of an existing record",
+   "canonical": "MMV-023",
+   "published": true,
+   "reason": "The existing record; same regular price ($17,900). Source moved to the exact product page and re-filed under IPL systems."
+  },
+  {
+   "identity": "candidate:skin-therapeutic-sc-124",
+   "packet": "purchasing-december-candle-01.json",
+   "field": "candidates",
+   "draftId": "candidate:skin-therapeutic-sc-124",
+   "category": "Verified and ready for publication",
+   "canonical": "MMV-090",
+   "published": true,
+   "reason": "$75.99 for one 4 oz bottle; the seller's product feed has a single 30% variant."
+  },
+  {
+   "identity": "candidate:skin-therapeutic-sc-106",
+   "packet": "purchasing-december-candle-01.json",
+   "field": "candidates",
+   "draftId": "candidate:skin-therapeutic-sc-106",
+   "category": "Verified and ready for publication",
+   "canonical": "MMV-091",
+   "published": true,
+   "reason": "$42.99 for one 4 oz bottle; single 30% variant in the feed."
+  },
+  {
+   "identity": "candidate:dbh-discovery",
+   "packet": "purchasing-december-candle-01.json",
+   "field": "candidates",
+   "draftId": "candidate:dbh-discovery",
+   "category": "Verified and ready for publication",
+   "canonical": "MMV-092",
+   "published": true,
+   "reason": "$250, listed for licensed professionals, no account needed."
+  },
+  {
+   "identity": "candidate:dbh-wholesale",
+   "packet": "purchasing-december-candle-01.json",
+   "field": "candidates",
+   "draftId": "candidate:dbh-wholesale",
+   "category": "Verified and ready for publication",
+   "canonical": "MMV-093",
+   "published": true,
+   "reason": "$1,275, listed for licensed professionals."
+  },
+  {
+   "identity": "candidate:dbh-elite",
+   "packet": "purchasing-december-candle-01.json",
+   "field": "candidates",
+   "draftId": "candidate:dbh-elite",
+   "category": "Verified and ready for publication",
+   "canonical": "MMV-094",
+   "published": true,
+   "reason": "$3,600, listed. The draft says it includes the Wholesale package; the page did not show those words, so no includes relation is recorded."
+  },
+  {
+   "identity": "ledger:MMV-016",
+   "packet": "coverage-evidence-2026-12-01.json",
+   "field": "existingLedgerReview",
+   "draftId": "MMV-016",
+   "category": "Duplicate of an existing record",
+   "canonical": "MMV-016",
+   "published": true,
+   "reason": "The existing diamond microdermabrasion unit, re-filed under microdermabrasion systems so it serves both facial equipment and microdermabrasion. Its page lists nine diamond tips and two handles."
+  },
+  {
+   "identity": "ledger:MMV-063",
+   "packet": "coverage-evidence-2026-12-01.json",
+   "field": "existingLedgerReview",
+   "draftId": "MMV-063",
+   "category": "Requires additional evidence",
+   "canonical": "MMV-063",
+   "published": false,
+   "reason": "Crystal for a crystal machine. No page connects it to any published device, so it is not attached to one."
+  },
+  {
+   "identity": "ledger:MMV-023",
+   "packet": "coverage-evidence-2026-12-01.json",
+   "field": "existingLedgerReview",
+   "draftId": "MMV-023",
+   "category": "Duplicate of an existing record",
+   "canonical": "MMV-023",
+   "published": true,
+   "reason": "Confirmed at $17,900 and re-filed under IPL systems."
+  },
+  {
+   "identity": "ledger:MMV-024",
+   "packet": "coverage-evidence-2026-12-01.json",
+   "field": "existingLedgerReview",
+   "draftId": "MMV-024",
+   "category": "Duplicate of an existing record",
+   "canonical": "MMV-024",
+   "published": true,
+   "reason": "Confirmed at $29,900 and re-filed under hair removal and IPL platforms."
+  },
+  {
+   "identity": "ledger:MMV-025",
+   "packet": "coverage-evidence-2026-12-01.json",
+   "field": "existingLedgerReview",
+   "draftId": "MMV-025",
+   "category": "Duplicate of an existing record",
+   "canonical": "MMV-025",
+   "published": true,
+   "reason": "Confirmed as quote-only and re-filed under IPL and resurfacing platforms."
+  },
+  {
+   "identity": "candidate:zemits-diopulse",
+   "packet": "coverage-evidence-2026-12-01.json",
+   "field": "newProductCandidates",
+   "draftId": "candidate:zemits-diopulse",
+   "category": "Requires additional evidence",
+   "canonical": null,
+   "published": false,
+   "reason": "The collection page names it but shows no price without running its scripts; no product page was recorded."
+  },
+  {
+   "identity": "candidate:zemits-carbonfrax-pro",
+   "packet": "coverage-evidence-2026-12-01.json",
+   "field": "newProductCandidates",
+   "draftId": "candidate:zemits-carbonfrax-pro",
+   "category": "Requires additional evidence",
+   "canonical": null,
+   "published": false,
+   "reason": "Same as DioPulse: named on a collection page, price not visible there."
+  },
+  {
+   "identity": "candidate:cutera-truflex",
+   "packet": "coverage-evidence-2026-12-01.json",
+   "field": "newProductCandidates",
+   "draftId": "candidate:cutera-truflex",
+   "category": "Quote-only or professional-account pricing",
+   "canonical": "MMV-088",
+   "published": true,
+   "reason": "Published as a quote-only muscle stimulation device."
+  },
+  {
+   "identity": "microdermabrasion-device",
+   "packet": "coverage-evidence-2026-12-01.json",
+   "field": "needCandidates",
+   "draftId": "microdermabrasion-device",
+   "category": "Verified and ready for publication",
+   "canonical": "need:microderm-device",
+   "published": true,
+   "reason": "New need for trt:microdermabrasion, with three machines (MMV-016, MMV-082, MMV-083)."
+  },
+  {
+   "identity": "microdermabrasion-supplies",
+   "packet": "coverage-evidence-2026-12-01.json",
+   "field": "needCandidates",
+   "draftId": "microdermabrasion-supplies",
+   "category": "Requires additional evidence",
+   "canonical": null,
+   "published": false,
+   "reason": "No model-specific replacement tip, filter or serum price was read. The machines' notes ask her to request them."
+  },
+  {
+   "identity": "laser-platform",
+   "packet": "coverage-evidence-2026-12-01.json",
+   "field": "needCandidates",
+   "draftId": "laser-platform",
+   "category": "Verified and ready for publication",
+   "canonical": "need:laser-hair, need:ipl-device, need:resurfacing-laser",
+   "published": true,
+   "reason": "Published as three needs, one per treatment, so a hair removal laser is never offered as an IPL. A platform that does two is listed under both and counted once."
+  },
+  {
+   "identity": "laser-safety-and-facility",
+   "packet": "coverage-evidence-2026-12-01.json",
+   "field": "needCandidates",
+   "draftId": "laser-safety-and-facility",
+   "category": "Requires additional evidence",
+   "canonical": null,
+   "published": false,
+   "reason": "Its federal source (OSHA) answered 403. The device records ask her to confirm operator, space and oversight."
+  },
+  {
+   "identity": "muscle-stimulation-platform",
+   "packet": "coverage-evidence-2026-12-01.json",
+   "field": "needCandidates",
+   "draftId": "muscle-stimulation-platform",
+   "category": "Verified and ready for publication",
+   "canonical": "need:muscle-device",
+   "published": true,
+   "reason": "New need for trt:muscle-stimulation, with two quote-only devices."
+  },
+  {
+   "identity": "muscle-stimulation-accessories",
+   "packet": "coverage-evidence-2026-12-01.json",
+   "field": "needCandidates",
+   "draftId": "muscle-stimulation-accessories",
+   "category": "Requires additional evidence",
+   "canonical": null,
+   "published": false,
+   "reason": "Which applicators come with each device is not on a page we read. The device records ask."
+  },
+  {
+   "identity": "peel-stock",
+   "packet": "coverage-evidence-2026-12-01.json",
+   "field": "needCandidates",
+   "draftId": "peel-stock",
+   "category": "Verified and ready for publication",
+   "canonical": "need:peel-stock",
+   "published": true,
+   "reason": "New need for chemical peels, with six products from three makers."
+  },
+  {
+   "identity": "peel-account-training",
+   "packet": "coverage-evidence-2026-12-01.json",
+   "field": "needCandidates",
+   "draftId": "peel-account-training",
+   "category": "Requires additional evidence",
+   "canonical": null,
+   "published": false,
+   "reason": "A vendor-specific condition with no cost read. The VI Peel record says to ask how to become a provider."
+  },
+  {
+   "identity": "injectable-stock",
+   "packet": "coverage-evidence-2026-12-01.json",
+   "field": "needCandidates",
+   "draftId": "injectable-stock",
+   "category": "Verified and ready for publication",
+   "canonical": "need:neurotoxin-stock, need:filler-stock",
+   "published": true,
+   "reason": "Two needs, one per injectable treatment. Neurotoxin has one account-priced record; filler has none yet and asks her to add hers."
+  },
+  {
+   "identity": "sharps-and-exposure-controls",
+   "packet": "coverage-evidence-2026-12-01.json",
+   "field": "needCandidates",
+   "draftId": "sharps-and-exposure-controls",
+   "category": "Verified and ready for publication",
+   "canonical": "need:sharps-disposal",
+   "published": true,
+   "reason": "The disposal half is published as a need with two mail-back products. Staff exposure controls depend on employees and are held with osha-staff-exposure."
+  },
+  {
+   "identity": "injectable-storage-and-supply",
+   "packet": "coverage-evidence-2026-12-01.json",
+   "field": "needCandidates",
+   "draftId": "injectable-storage-and-supply",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "Storage, transport and stock tracking are a clinical lead's call. Not published as guidance."
+  },
+  {
+   "identity": "scope-peels",
+   "packet": "coverage-evidence-2026-12-01.json",
+   "field": "needCandidates",
+   "draftId": "scope-peels",
+   "category": "Verified and ready for publication",
+   "canonical": "comp:scope-peels",
+   "published": true,
+   "reason": "Published as a question to confirm, for every founder opening peels. It decides nothing."
+  },
+  {
+   "identity": "scope-body",
+   "packet": "coverage-evidence-2026-12-01.json",
+   "field": "needCandidates",
+   "draftId": "scope-body",
+   "category": "Verified and ready for publication",
+   "canonical": "comp:scope-body",
+   "published": true,
+   "reason": "Published as a question to confirm, for every founder opening body treatments."
+  },
+  {
+   "identity": "ma-facility",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "scopeAndOperatingCandidates",
+   "draftId": "ma-facility",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision."
+  },
+  {
+   "identity": "ma-salon-space",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "scopeAndOperatingCandidates",
+   "draftId": "ma-salon-space",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision."
+  },
+  {
+   "identity": "ma-salon-name",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "scopeAndOperatingCandidates",
+   "draftId": "ma-salon-name",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision."
+  },
+  {
+   "identity": "ma-laser-registration",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "scopeAndOperatingCandidates",
+   "draftId": "ma-laser-registration",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision."
+  },
+  {
+   "identity": "ma-treatment-scope",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "scopeAndOperatingCandidates",
+   "draftId": "ma-treatment-scope",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision."
+  },
+  {
+   "identity": "ma-nursing-scope",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "scopeAndOperatingCandidates",
+   "draftId": "ma-nursing-scope",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision."
+  },
+  {
+   "identity": "ri-facility",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "scopeAndOperatingCandidates",
+   "draftId": "ri-facility",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision."
+  },
+  {
+   "identity": "ri-inject-rn",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "scopeAndOperatingCandidates",
+   "draftId": "ri-inject-rn",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision."
+  },
+  {
+   "identity": "ri-micro-scope",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "scopeAndOperatingCandidates",
+   "draftId": "ri-micro-scope",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision."
+  },
+  {
+   "identity": "ri-ipl-scope",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "scopeAndOperatingCandidates",
+   "draftId": "ri-ipl-scope",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision."
+  },
+  {
+   "identity": "ri-body-scope",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "scopeAndOperatingCandidates",
+   "draftId": "ri-body-scope",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision."
+  },
+  {
+   "identity": "ri-peel-scope",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "scopeAndOperatingCandidates",
+   "draftId": "ri-peel-scope",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision."
+  },
+  {
+   "identity": "ri-dermaplane-scope",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "scopeAndOperatingCandidates",
+   "draftId": "ri-dermaplane-scope",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision."
+  },
+  {
+   "identity": "ri-waste-generator",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "scopeAndOperatingCandidates",
+   "draftId": "ri-waste-generator",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision."
+  },
+  {
+   "identity": "fl-cosmo-treatment",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "scopeAndOperatingCandidates",
+   "draftId": "fl-cosmo-treatment",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision."
+  },
+  {
+   "identity": "fl-electrolysis-supervision",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "scopeAndOperatingCandidates",
+   "draftId": "fl-electrolysis-supervision",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision."
+  },
+  {
+   "identity": "fl-laser-registration",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "scopeAndOperatingCandidates",
+   "draftId": "fl-laser-registration",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision."
+  },
+  {
+   "identity": "fl-clinic-route",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "scopeAndOperatingCandidates",
+   "draftId": "fl-clinic-route",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision."
+  },
+  {
+   "identity": "fl-waste-permit",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "scopeAndOperatingCandidates",
+   "draftId": "fl-waste-permit",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision."
+  },
+  {
+   "identity": "ma-waste-route",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "scopeAndOperatingCandidates",
+   "draftId": "ma-waste-route",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision."
+  },
+  {
+   "identity": "osha-staff-exposure",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "scopeAndOperatingCandidates",
+   "draftId": "osha-staff-exposure",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "Applies to employers with exposed employees; the assessment does not ask about staff (register E-17), and the OSHA page answered 403."
+  },
+  {
+   "identity": "fee:ma-salon-application",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "governmentFeeCandidates",
+   "draftId": "fee:ma-salon-application",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "Whether the fee applies depends on a licence or permit route that needs qualified review. The knowledge also has no record type for a state fee (register E-40)."
+  },
+  {
+   "identity": "fee:fl-waste-initial",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "governmentFeeCandidates",
+   "draftId": "fee:fl-waste-initial",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "Whether the fee applies depends on a licence or permit route that needs qualified review. The knowledge also has no record type for a state fee (register E-40)."
+  },
+  {
+   "identity": "fee:fl-waste-renewal",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "governmentFeeCandidates",
+   "draftId": "fee:fl-waste-renewal",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "Whether the fee applies depends on a licence or permit route that needs qualified review. The knowledge also has no record type for a state fee (register E-40)."
+  },
+  {
+   "identity": "fee:fl-waste-late-renewal",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "governmentFeeCandidates",
+   "draftId": "fee:fl-waste-late-renewal",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "Whether the fee applies depends on a licence or permit route that needs qualified review. The knowledge also has no record type for a state fee (register E-40)."
+  },
+  {
+   "identity": "candidate:sharps-mailback-11000",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "wasteServiceCandidates",
+   "draftId": "candidate:sharps-mailback-11000",
+   "category": "Verified and ready for publication",
+   "canonical": "MMV-096",
+   "published": true,
+   "reason": "$82.50, SKU 11000, freight and tax extra."
+  },
+  {
+   "identity": "candidate:sharps-mailback-12000-012",
+   "packet": "state-operating-evidence-2026-12-01.json",
+   "field": "wasteServiceCandidates",
+   "draftId": "candidate:sharps-mailback-12000-012",
+   "category": "Verified and ready for publication",
+   "canonical": "MMV-097",
+   "published": true,
+   "reason": "$1,157.75 for a case of 12, SKU 12000-012."
+  },
+  {
+   "identity": "plan:opsplan:square-free",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:square-free",
+   "category": "Duplicate of an existing record",
+   "canonical": "MMV-041",
+   "published": true,
+   "reason": "Already in the ledger (MMV-041, MMV-042, MMV-043) at the same monthly amounts."
+  },
+  {
+   "identity": "plan:opsplan:square-plus",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:square-plus",
+   "category": "Duplicate of an existing record",
+   "canonical": "MMV-042",
+   "published": true,
+   "reason": "Already in the ledger (MMV-041, MMV-042, MMV-043) at the same monthly amounts."
+  },
+  {
+   "identity": "plan:opsplan:square-premium",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:square-premium",
+   "category": "Duplicate of an existing record",
+   "canonical": "MMV-043",
+   "published": true,
+   "reason": "Already in the ledger (MMV-041, MMV-042, MMV-043) at the same monthly amounts."
+  },
+  {
+   "identity": "plan:opsplan:gg-standard",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:gg-standard",
+   "category": "Conflicting information",
+   "canonical": "MMV-049",
+   "published": true,
+   "reason": "Conflict resolved: the ledger had $24, the draft $28. The page shows $28 a month, or $24 a month billed annually. MMV-049 corrected to $28 with the annual figure in its basis."
+  },
+  {
+   "identity": "plan:opsplan:gg-essentials",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:gg-essentials",
+   "category": "Duplicate of an existing record",
+   "canonical": "MMV-054",
+   "published": true,
+   "reason": "Same as the ledger: $168 a month, $148 billed annually."
+  },
+  {
+   "identity": "plan:opsplan:gg-advanced",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:gg-advanced",
+   "category": "Duplicate of an existing record",
+   "canonical": "MMV-055",
+   "published": true,
+   "reason": "Same as the ledger: $298 a month, $248 billed annually."
+  },
+  {
+   "identity": "plan:opsplan:gg-payroll",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:gg-payroll",
+   "category": "Held for a founder decision",
+   "canonical": null,
+   "published": false,
+   "reason": "Price verified, but no need for payroll or reception exists. Whether to offer them to every practice is a founder decision (register E-14, E-17)."
+  },
+  {
+   "identity": "plan:opsplan:gg-reception",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:gg-reception",
+   "category": "Held for a founder decision",
+   "canonical": null,
+   "published": false,
+   "reason": "Price verified, but no need for payroll or reception exists. Whether to offer them to every practice is a founder decision (register E-14, E-17)."
+  },
+  {
+   "identity": "plan:opsplan:ar-essentials",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:ar-essentials",
+   "category": "Duplicate of an existing record",
+   "canonical": "MMV-052",
+   "published": true,
+   "reason": "Already in the ledger (MMV-052, MMV-053)."
+  },
+  {
+   "identity": "plan:opsplan:ar-accelerator",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:ar-accelerator",
+   "category": "Duplicate of an existing record",
+   "canonical": "MMV-053",
+   "published": true,
+   "reason": "Already in the ledger (MMV-052, MMV-053)."
+  },
+  {
+   "identity": "plan:opsplan:workspace-flex",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:workspace-flex",
+   "category": "Duplicate of an existing record",
+   "canonical": "MMV-057",
+   "published": true,
+   "reason": "One record, MMV-057, whose basis already gives both the annual $7 and the flexible $8.40."
+  },
+  {
+   "identity": "plan:opsplan:workspace-annual",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:workspace-annual",
+   "category": "Duplicate of an existing record",
+   "canonical": "MMV-057",
+   "published": true,
+   "reason": "One record, MMV-057, whose basis already gives both the annual $7 and the flexible $8.40."
+  },
+  {
+   "identity": "plan:opsplan:voice-starter",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:voice-starter",
+   "category": "Held for a founder decision",
+   "canonical": null,
+   "published": false,
+   "reason": "Price verified; no business phone need exists. A founder decision (opsneed:communications)."
+  },
+  {
+   "identity": "plan:opsplan:quo-starter",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:quo-starter",
+   "category": "Held for a founder decision",
+   "canonical": null,
+   "published": false,
+   "reason": "Price verified; no business phone need exists. A founder decision (opsneed:communications)."
+  },
+  {
+   "identity": "plan:opsplan:gusto-simple",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:gusto-simple",
+   "category": "Requires additional evidence",
+   "canonical": null,
+   "published": false,
+   "reason": "The Gusto pricing page answered 403 on December 1."
+  },
+  {
+   "identity": "plan:opsplan:gusto-plus",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:gusto-plus",
+   "category": "Requires additional evidence",
+   "canonical": null,
+   "published": false,
+   "reason": "The Gusto pricing page answered 403 on December 1."
+  },
+  {
+   "identity": "plan:opsplan:qb-simple",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:qb-simple",
+   "category": "Duplicate of an existing record",
+   "canonical": "MMV-060",
+   "published": true,
+   "reason": "Confirmed at $38 a month; the page now shows a different 3-month discount, recorded in the basis."
+  },
+  {
+   "identity": "plan:opsplan:wave-starter",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:wave-starter",
+   "category": "Verified and ready for publication",
+   "canonical": "MMV-098",
+   "published": true,
+   "reason": "Free plan, published as a known $0, not as unknown."
+  },
+  {
+   "identity": "plan:opsplan:wave-pro",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:wave-pro",
+   "category": "Verified and ready for publication",
+   "canonical": "MMV-099",
+   "published": true,
+   "reason": "$19 a month billed monthly; the 3-month discount is not recorded as the price."
+  },
+  {
+   "identity": "plan:opsplan:zoho-free",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:zoho-free",
+   "category": "Verified and ready for publication",
+   "canonical": "MMV-100",
+   "published": true,
+   "reason": "Free with a $50K revenue threshold, recorded in its notes."
+  },
+  {
+   "identity": "plan:opsplan:zoho-standard",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:zoho-standard",
+   "category": "Verified and ready for publication",
+   "canonical": "MMV-101",
+   "published": true,
+   "reason": "$20 a month, $15 billed annually."
+  },
+  {
+   "identity": "plan:opsplan:ascp-professional",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:ascp-professional",
+   "category": "Held for a founder decision",
+   "canonical": null,
+   "published": false,
+   "reason": "Price verified, but insurance is a requirement to confirm, not a purchase in her list. Whether to suggest a policy is a founder decision."
+  },
+  {
+   "identity": "plan:opsplan:ppib-medspa",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:ppib-medspa",
+   "category": "Quote-only or professional-account pricing",
+   "canonical": null,
+   "published": false,
+   "reason": "Priced by application only."
+  },
+  {
+   "identity": "plan:opsplan:mdco",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:mdco",
+   "category": "Quote-only or professional-account pricing",
+   "canonical": null,
+   "published": false,
+   "reason": "Starting-from or range prices for oversight services. A starting price is not an acquisition price, and whether she needs oversight is a regulatory question."
+  },
+  {
+   "identity": "plan:opsplan:accessplus-collab",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:accessplus-collab",
+   "category": "Quote-only or professional-account pricing",
+   "canonical": null,
+   "published": false,
+   "reason": "Starting-from or range prices for oversight services. A starting price is not an acquisition price, and whether she needs oversight is a regulatory question."
+  },
+  {
+   "identity": "plan:opsplan:accessplus-md",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:accessplus-md",
+   "category": "Quote-only or professional-account pricing",
+   "canonical": null,
+   "published": false,
+   "reason": "Starting-from or range prices for oversight services. A starting price is not an acquisition price, and whether she needs oversight is a regulatory question."
+  },
+  {
+   "identity": "plan:opsplan:mso-full",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:mso-full",
+   "category": "Quote-only or professional-account pricing",
+   "canonical": null,
+   "published": false,
+   "reason": "Starting-from or range prices for oversight services. A starting price is not an acquisition price, and whether she needs oversight is a regulatory question."
+  },
+  {
+   "identity": "plan:opsplan:mso-exams",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "planCandidates",
+   "draftId": "opsplan:mso-exams",
+   "category": "Held for qualified regulatory review",
+   "canonical": null,
+   "published": false,
+   "reason": "A listed price, but whether an exam service applies to her practice is a regulatory question."
+  },
+  {
+   "identity": "rate:opsplan:square-free|card_present_domestic",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:square-free|card_present_domestic",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:square-free|online_or_invoice_card",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:square-free|online_or_invoice_card",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:square-free|online_api_card",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:square-free|online_api_card",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:square-free|manual_or_card_on_file",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:square-free|manual_or_card_on_file",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:square-free|invoice_ach",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:square-free|invoice_ach",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:square-free|api_ach",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:square-free|api_ach",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:square-free|afterpay",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:square-free|afterpay",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:square-plus|card_present_domestic",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:square-plus|card_present_domestic",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:square-plus|online_or_invoice_card",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:square-plus|online_or_invoice_card",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:square-plus|online_api_card",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:square-plus|online_api_card",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:square-plus|manual_or_card_on_file",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:square-plus|manual_or_card_on_file",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:square-plus|invoice_ach",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:square-plus|invoice_ach",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:square-plus|api_ach",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:square-plus|api_ach",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:square-plus|afterpay",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:square-plus|afterpay",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:square-premium|card_present_domestic",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:square-premium|card_present_domestic",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:square-premium|online_or_invoice_card",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:square-premium|online_or_invoice_card",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:square-premium|online_api_card",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:square-premium|online_api_card",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:square-premium|manual_or_card_on_file",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:square-premium|manual_or_card_on_file",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:square-premium|invoice_ach",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:square-premium|invoice_ach",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:square-premium|api_ach",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:square-premium|api_ach",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:square-premium|afterpay",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:square-premium|afterpay",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:gg-standard|card_present",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:gg-standard|card_present",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:gg-standard|invoice_card",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:gg-standard|invoice_card",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:gg-standard|bnpl",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:gg-standard|bnpl",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:gg-essentials|card_present",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:gg-essentials|card_present",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:gg-essentials|invoice_card",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:gg-essentials|invoice_card",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:gg-essentials|bnpl",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:gg-essentials|bnpl",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:gg-advanced|card_present",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:gg-advanced|card_present",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:gg-advanced|invoice_card",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:gg-advanced|invoice_card",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:gg-advanced|bnpl",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:gg-advanced|bnpl",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:wave-starter|online_card_non_amex",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:wave-starter|online_card_non_amex",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:wave-starter|online_amex",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:wave-starter|online_amex",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:wave-pro|online_card_non_amex",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:wave-pro|online_card_non_amex",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "rate:opsplan:wave-pro|online_amex",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "paymentRateCandidates",
+   "draftId": "opsplan:wave-pro|online_amex",
+   "category": "Verified and ready for publication",
+   "canonical": null,
+   "published": false,
+   "reason": "The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists."
+  },
+  {
+   "identity": "opsfee:ein",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "governmentFeeCandidates",
+   "draftId": "opsfee:ein",
+   "category": "Held for a founder decision",
+   "canonical": null,
+   "published": false,
+   "reason": "Free from the IRS, verified; there is no record type for a government filing (register E-40)."
+  },
+  {
+   "identity": "opsfee:ri-llc-formation",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "governmentFeeCandidates",
+   "draftId": "opsfee:ri-llc-formation",
+   "category": "Held for a founder decision",
+   "canonical": null,
+   "published": false,
+   "reason": "Rhode Island amounts verified, but they apply only to a Rhode Island LLC, which is her accountant's and her decision; no record type for a state fee (register E-40)."
+  },
+  {
+   "identity": "opsfee:ri-llc-report",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "governmentFeeCandidates",
+   "draftId": "opsfee:ri-llc-report",
+   "category": "Held for a founder decision",
+   "canonical": null,
+   "published": false,
+   "reason": "Rhode Island amounts verified, but they apply only to a Rhode Island LLC, which is her accountant's and her decision; no record type for a state fee (register E-40)."
+  },
+  {
+   "identity": "opsfee:ri-llc-minimum-tax",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "governmentFeeCandidates",
+   "draftId": "opsfee:ri-llc-minimum-tax",
+   "category": "Held for a founder decision",
+   "canonical": null,
+   "published": false,
+   "reason": "Rhode Island amounts verified, but they apply only to a Rhode Island LLC, which is her accountant's and her decision; no record type for a state fee (register E-40)."
+  },
+  {
+   "identity": "opsfee:ma-llc-formation",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "governmentFeeCandidates",
+   "draftId": "opsfee:ma-llc-formation",
+   "category": "Requires additional evidence",
+   "canonical": null,
+   "published": false,
+   "reason": "The government pages were blocked or recorded with nothing to check; the amounts are indexed observations only."
+  },
+  {
+   "identity": "opsfee:ma-llc-report",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "governmentFeeCandidates",
+   "draftId": "opsfee:ma-llc-report",
+   "category": "Requires additional evidence",
+   "canonical": null,
+   "published": false,
+   "reason": "The government pages were blocked or recorded with nothing to check; the amounts are indexed observations only."
+  },
+  {
+   "identity": "opsfee:fl-llc-formation",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "governmentFeeCandidates",
+   "draftId": "opsfee:fl-llc-formation",
+   "category": "Requires additional evidence",
+   "canonical": null,
+   "published": false,
+   "reason": "The government pages were blocked or recorded with nothing to check; the amounts are indexed observations only."
+  },
+  {
+   "identity": "opsfee:fl-llc-report",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "governmentFeeCandidates",
+   "draftId": "opsfee:fl-llc-report",
+   "category": "Requires additional evidence",
+   "canonical": null,
+   "published": false,
+   "reason": "The government pages were blocked or recorded with nothing to check; the amounts are indexed observations only."
+  },
+  {
+   "identity": "opsfee:fl-llc-report-late",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "governmentFeeCandidates",
+   "draftId": "opsfee:fl-llc-report-late",
+   "category": "Requires additional evidence",
+   "canonical": null,
+   "published": false,
+   "reason": "The government pages were blocked or recorded with nothing to check; the amounts are indexed observations only."
+  },
+  {
+   "identity": "opsneed:banking",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "sharedNeedCandidates",
+   "draftId": "opsneed:banking",
+   "category": "Held for a founder decision",
+   "canonical": null,
+   "published": false,
+   "reason": "A proposed rule for when a business job applies to her, not a fact to verify. Which jobs apply to every practice is the founder's decision (register E-14)."
+  },
+  {
+   "identity": "opsneed:entity-renewal",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "sharedNeedCandidates",
+   "draftId": "opsneed:entity-renewal",
+   "category": "Held for a founder decision",
+   "canonical": null,
+   "published": false,
+   "reason": "A proposed rule for when a business job applies to her, not a fact to verify. Which jobs apply to every practice is the founder's decision (register E-14)."
+  },
+  {
+   "identity": "opsneed:professional-oversight",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "sharedNeedCandidates",
+   "draftId": "opsneed:professional-oversight",
+   "category": "Held for a founder decision",
+   "canonical": null,
+   "published": false,
+   "reason": "A proposed rule for when a business job applies to her, not a fact to verify. Which jobs apply to every practice is the founder's decision (register E-14)."
+  },
+  {
+   "identity": "opsneed:insurance",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "sharedNeedCandidates",
+   "draftId": "opsneed:insurance",
+   "category": "Held for a founder decision",
+   "canonical": null,
+   "published": false,
+   "reason": "A proposed rule for when a business job applies to her, not a fact to verify. Which jobs apply to every practice is the founder's decision (register E-14)."
+  },
+  {
+   "identity": "opsneed:payroll",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "sharedNeedCandidates",
+   "draftId": "opsneed:payroll",
+   "category": "Held for a founder decision",
+   "canonical": null,
+   "published": false,
+   "reason": "A proposed rule for when a business job applies to her, not a fact to verify. Which jobs apply to every practice is the founder's decision (register E-14)."
+  },
+  {
+   "identity": "opsneed:communications",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "sharedNeedCandidates",
+   "draftId": "opsneed:communications",
+   "category": "Held for a founder decision",
+   "canonical": null,
+   "published": false,
+   "reason": "A proposed rule for when a business job applies to her, not a fact to verify. Which jobs apply to every practice is the founder's decision (register E-14)."
+  },
+  {
+   "identity": "opsneed:payment-cost",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "sharedNeedCandidates",
+   "draftId": "opsneed:payment-cost",
+   "category": "Held for a founder decision",
+   "canonical": null,
+   "published": false,
+   "reason": "A proposed rule for when a business job applies to her, not a fact to verify. Which jobs apply to every practice is the founder's decision (register E-14)."
+  },
+  {
+   "identity": "opsneed:bookkeeping",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "sharedNeedCandidates",
+   "draftId": "opsneed:bookkeeping",
+   "category": "Held for a founder decision",
+   "canonical": null,
+   "published": false,
+   "reason": "A proposed rule for when a business job applies to her, not a fact to verify. Which jobs apply to every practice is the founder's decision (register E-14)."
+  },
+  {
+   "identity": "opsneed:contract-risk",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "sharedNeedCandidates",
+   "draftId": "opsneed:contract-risk",
+   "category": "Held for a founder decision",
+   "canonical": null,
+   "published": false,
+   "reason": "A proposed rule for when a business job applies to her, not a fact to verify. Which jobs apply to every practice is the founder's decision (register E-14)."
+  },
+  {
+   "identity": "opsneed:maintenance",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "sharedNeedCandidates",
+   "draftId": "opsneed:maintenance",
+   "category": "Held for a founder decision",
+   "canonical": null,
+   "published": false,
+   "reason": "A proposed rule for when a business job applies to her, not a fact to verify. Which jobs apply to every practice is the founder's decision (register E-14)."
+  },
+  {
+   "identity": "opsneed:privacy",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "sharedNeedCandidates",
+   "draftId": "opsneed:privacy",
+   "category": "Held for a founder decision",
+   "canonical": null,
+   "published": false,
+   "reason": "A proposed rule for when a business job applies to her, not a fact to verify. Which jobs apply to every practice is the founder's decision (register E-14)."
+  },
+  {
+   "identity": "opsneed:staff",
+   "packet": "business-operating-cost-evidence-2026-12-01.json",
+   "field": "sharedNeedCandidates",
+   "draftId": "opsneed:staff",
+   "category": "Held for a founder decision",
+   "canonical": null,
+   "published": false,
+   "reason": "A proposed rule for when a business job applies to her, not a fact to verify. Which jobs apply to every practice is the founder's decision (register E-14)."
+  }
+ ]
+}

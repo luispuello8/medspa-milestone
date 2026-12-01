@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.9';
+  var VERSION = '1.7.10';
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var arr = function (v) { return Array.isArray(v) ? v : []; };
   var obj = function (v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; };
@@ -616,6 +616,15 @@
       if (!target || target.coveredBy) return;
       var by = chosenTools.find(function (n) { return n.id !== target.id && covers(n.product.record).indexOf(j[0]) >= 0; });
       if (by && JOB_OF[target.id] === j[0]) target.coveredBy = by.name;
+    });
+    /* One machine can serve two of her treatments: a platform for hair removal and IPL, a diamond unit for facials
+       and microdermabrasion. Once she has a product in hand or in her plan for one need, another need that offers
+       the same product is marked as covered by it, by name, for her to confirm. Nothing is bought twice by default. */
+    var inHandOrPlan = ['researching', 'awaiting', 'quoted', 'ordered', 'received'];
+    needs.forEach(function (target) {
+      if (target.state !== 'open' || target.coveredBy) return;
+      var by = needs.find(function (n) { return n.id !== target.id && n.product && n.product.id && inHandOrPlan.indexOf(n.state) >= 0 && arr(target.products).some(function (p) { return p.id === n.product.id; }); });
+      if (by) target.coveredBy = by.name;
     });
     var groups = arr(k.needGroups).map(function (g) { return { id: g[0], name: g[1], needs: needs.filter(function (n) { return n.group === g[0]; }) }; }).filter(function (g) { return g.needs.length; });
     var conflicts = needs.concat(planning).reduce(function (list, n) { return list.concat(n.conflicts); }, []);

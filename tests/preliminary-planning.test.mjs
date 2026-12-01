@@ -7,10 +7,14 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { hashOf, TODAY } from './fixtures/engine-baseline-lib.mjs';
+import { beforeResearch } from './fixtures/knowledge-before-research.mjs';
 
 const require = createRequire(import.meta.url);
 const G = require('../public/launch-guide.js');
-const K = require('../public/launch-guide-knowledge.js');
+/* Since library 10 every service has purchasing research. The mechanism is tested on the knowledge as it was before
+   (a fixture, tests/fixtures/knowledge-before-research.mjs); the real hand-over is tested on today's knowledge, KR. */
+const KR = require('../public/launch-guide-knowledge.js');
+const K = beforeResearch(KR);
 
 const A = (more = {}) => ({ blocker: 'unsure', stage: 'planning', role: 'esthetician', region: 'Massachusetts', services: ['skin'], foundation: 'new', location: 'looking', owned: [], suppliers: 'new', digital: [], ...more });
 const build = (a, p, k = K, on = TODAY) => G.build({ answers: a, progress: p, knowledge: k, asOf: on });
@@ -277,13 +281,12 @@ test('when research arrives, money she paid or ordered on her own line still sta
 test('a plan saved by engine 1.7.4 builds the same on this engine, apart from what is new', () => {
   const base = JSON.parse(readFileSync(new URL('./fixtures/engine-1.7.4-baseline.json', import.meta.url), 'utf8'));
   assert.equal(base.engine, '1.7.4');
-  assert.equal(base.knowledge, K.id, 'the baseline was made with this knowledge; make a new one with tests/fixtures/build-engine-baseline.mjs when the knowledge changes');
+  assert.equal(base.knowledge, KR.id, 'the baseline was made with this knowledge; make a new one with tests/fixtures/build-engine-baseline.mjs when the knowledge changes');
   assert.ok(base.plans.length >= 10);
   for (const x of base.plans) {
     assert.deepEqual(G.normalize(x.progress), x.progress, x.name + ': her saved plan reads back unchanged');
-    // Compare the same knowledge on both engines. Library 9 added only editorial images.
-    const legacyKnowledge = {...K,libraryId:'2026-11-30.library.8',images:{}};
-    const g = build(x.answers, x.progress, legacyKnowledge, base.asOf);
+    // The same knowledge on both engines: the baseline was made with today's.
+    const g = build(x.answers, x.progress, KR, base.asOf);
     assert.equal(hashOf(g), x.fingerprint, x.name + ': everything 1.7.4 said, this engine says');
     // What is new starts neutral: no allowance, nothing outside, nothing to place.
     assert.deepEqual([g.money.estimated, g.money.estimates, g.money.estimatedOutside, g.money.leftAfterEstimates, g.shop.reconcile, g.money.kinds.listed], [0, [], 0, g.money.left, [], g.money.planned], x.name);
@@ -309,4 +312,30 @@ test('an order at the listed price stays out of actual cash paid', () => {
   assert.equal(m.actualPaid,0);
   assert.equal(m.ordersAtList,479);
   assert.equal(m.spent,479);
+});
+
+test('the real hand-over: a plan made before library 10 meets the research that arrived for muscle stimulation', () => {
+  // Made on the knowledge as it was: muscle stimulation unresearched, her own device and her estimate on its planning line.
+  const a = A({ services: ['body'] });
+  let p = G.setCapital(G.saveVision(G.setTreatmentIntent(G.setIntent(G.begin({ openingDate: G.addDays(TODAY, 98) }, TODAY), K, 'body', 'open', TODAY), K, 'trt:muscle-stimulation', 'open', TODAY), K, TODAY), 20000);
+  const line = build(a, p).shop.planning.find(n => n.id === 'plan:trt:muscle-stimulation');
+  assert.ok(line, 'before: a planning line');
+  p = G.setBuy(p, K, line.id, { product: 'other', name: 'Her chosen device', estimate: 8000 }, TODAY);
+  const saved = JSON.stringify(p);
+  assert.equal(build(a, p).money.estimated, 8000);
+  // Opened on today's knowledge, where BTL and Cutera devices were published on December 1.
+  const g = build(a, p, KR), need = g.shop.needs.find(n => n.id === 'muscle-device');
+  assert.ok(need && need.products.some(x => x.id === 'MMV-087') && need.products.some(x => x.id === 'MMV-088'), 'the researched need is there, with the two devices published on December 1');
+  assert.equal(g.shop.planning.length, 0, 'the planning line no longer counts on its own');
+  assert.equal(g.shop.reconcile.length, 1, 'her entry waits for her to place it');
+  assert.equal(g.shop.reconcile[0].id, 'plan:trt:muscle-stimulation');
+  assert.ok(JSON.stringify(g.shop.reconcile[0]).includes('muscle-device'), 'and names the researched need it could move to');
+  assert.equal(g.money.estimated, 0, 'her estimate is not counted beside the researched need: nothing twice');
+  assert.equal(JSON.stringify(p), saved, 'nothing she entered was rewritten by opening it');
+  // She places it herself.
+  const placed = G.reconcile(p, KR, 'plan:trt:muscle-stimulation', { to: 'muscle-device' }, TODAY);
+  const after = build(a, placed, KR), moved = after.shop.needs.find(n => n.id === 'muscle-device');
+  assert.equal(after.shop.reconcile.length, 0);
+  assert.deepEqual([moved.buy && moved.buy.name, moved.buy && moved.buy.estimate], ['Her chosen device', 8000], 'her device and her estimate moved with her choice');
+  assert.equal(after.money.estimated, 8000, 'and are counted once, on the researched need, while the devices there are priced by quote');
 });

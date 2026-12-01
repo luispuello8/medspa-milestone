@@ -57,7 +57,10 @@ test('MMDecision "stale vendor evidence": a listed price read long ago is marked
   assert.deepEqual([need(old, 'chair').cost.kind, need(old, 'chair').cost.stale, need(old, 'chair').cost.checkedOn], ['listed', true, '2026-11-30']);
   assert.deepEqual([old.money.planned, old.money.stale.map(n => n.id), old.money.toCheck, where(old, 'chair')], [fresh.money.planned, ['chair'], 1, 'review'], 'her plan does not jump: the number stays, with a flag');
   assert.match(old.shop.queue.groups.review[0].why, /last checked on 2026-11-30/);
-  assert.equal(need(old, 'chair').products.every(x => x.price.stale), true, 'every option says its price is old');
+  // Each option ages from the day its own page was read: two beds were read again on December 1, 2026.
+  const oldOn = G.addDays('2026-11-30', G.FRESH_DAYS + 1);
+  assert.equal(need(old, 'chair').products.every(x => x.price.stale === G.daysBetween(x.price.checkedOn, oldOn) > G.FRESH_DAYS), true, 'every option says whether its own price is old');
+  assert.ok(need(old, 'chair').products.filter(x => x.price.checkedOn === '2026-11-30').every(x => x.price.stale));
   // What she has paid is a fact, not evidence that ages.
   const paid = build(bed(p, { status: 'ordered', paid: 598 }), '2027-06-01');
   assert.deepEqual([need(paid, 'chair').cost.kind, paid.money.stale.length, paid.money.spent], ['paid', 0, 598]);

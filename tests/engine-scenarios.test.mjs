@@ -132,7 +132,8 @@ test('esthetician: adding microneedling brings its device, supplies and paperwor
   const before = build(a, p);
   p = G.setIntent(p, K, 'micro', 'open', TODAY);
   let g = build(a, p);
-  assert.deepEqual(ids(g.shop.needs).filter(id => !need(before, id)), ['micro-device', 'records']);
+  // Since library 10 (December 1, 2026) needles also bring a way to dispose of them.
+  assert.deepEqual(ids(g.shop.needs).filter(id => !need(before, id)), ['micro-device', 'records', 'sharps-disposal']);
   assert.deepEqual(comply(g).filter(id => !comply(before).includes(id)), ['scope-micro', 'device-training', 'waste', 'privacy']);
   assert.ok(ids(g.vision.implications.consumables).includes('use:micro-kit'));
   assert.deepEqual(ids(steps(g)).filter(id => !ids(steps(before)).includes(id)), ['step:room-device']);
@@ -156,16 +157,20 @@ test('esthetician: adding microneedling brings its device, supplies and paperwor
 
 /* ---- 2. A nurse practitioner opening an injectable practice ---- */
 
-test('injector: her requirements are a nurse practitioner\'s, and we say we have not researched her purchases', () => {
+test('injector: her requirements are a nurse practitioner\'s, and her stock is bought through accounts that show no price', () => {
   const a = FOUNDERS.injector, g = build(a, G.setCapital(opened(a), 20000));
   assert.deepEqual(comply(g), ['license', 'supervision', 'malpractice', 'business-liability', 'business-license', 'establishment', 'waste', 'privacy']);
   assert.equal(g.comply.find(c => c.id === 'comp:supervision').title, 'Collaboration or supervision rules');
   assert.deepEqual([decision(g, 'dec:biz-help').pickId, decision(g, 'dec:booking').pickId], ['attorney', 'ar']);
-  assert.deepEqual(g.vision.implications.unresearched, ['Injectables']);
-  // By contract an unresearched service brings no purchases. That is never reported as a finished budget.
-  assert.deepEqual(g.shop.needs, []);
-  assert.deepEqual([g.money.known, g.money.left, g.money.complete, g.money.notResearched], [0, 20000, false, ['Injectables']]);
+  // Researched on December 1, 2026: stock through a professional account, and sharps disposal.
+  assert.deepEqual(g.vision.implications.unresearched, []);
+  assert.deepEqual(g.shop.needs.map(n => [n.id, n.tier]), [['neurotoxin-stock', 'later'], ['filler-stock', 'later'], ['sharps-disposal', 'recommended']], 'stock waits for her to say which injectables she offers (register E-41)');
+  assert.deepEqual([g.money.known, g.money.left, g.money.complete, g.money.notResearched], [0, 20000, false, []]);
   assert.equal(g.vision.implications.money.complete, false);
+  // Once she names them, each brings its stock. An account price is never a number, so her budget stays open.
+  const t = build(a, G.setCapital(G.setTreatmentIntent(G.setTreatmentIntent(opened(a), K, 'trt:neurotoxin', 'open', TODAY), K, 'trt:filler', 'open', TODAY), 20000));
+  assert.deepEqual(t.shop.needs.filter(n => n.group === 'supplies').map(n => [n.id, n.tier, n.products.map(x => x.id + ':' + x.price.kind).join('/')]), [['neurotoxin-stock', 'essential', 'MMV-089:quote'], ['filler-stock', 'essential', ''], ['sharps-disposal', 'recommended', 'MMV-096:cash/MMV-097:cash']]);
+  assert.deepEqual([t.money.known, t.money.complete, ids(t.money.unchecked)], [0, false, ['neurotoxin-stock', 'filler-stock']]);
 });
 
 test('injector: a choice she makes in her journey reaches her list and her money', () => {
@@ -198,7 +203,7 @@ test('owner: nothing she already has is offered to her again', () => {
   const has = ['chair', 'light', 'stool', 'trolley', 'storage', 'linens', 'micro-device', 'booking', 'records', 'email'];
   assert.deepEqual(has.map(id => [need(g, id).state, queueOf(g, id)]), has.map(() => ['owned', 'alreadyHave']));
   assert.ok(has.every(id => need(g, id).fromAnswers));
-  assert.deepEqual(ids(g.money.unchosen).concat(ids(g.money.unchecked)), ['skincare']);
+  assert.deepEqual(ids(g.money.unchosen).concat(ids(g.money.unchecked)), ['skincare', 'sharps-disposal']);
   assert.deepEqual(g.vision.implications.equipment, []);
   assert.deepEqual(g.vision.implications.alreadyHave.length, has.length);
   assert.deepEqual(g.stack.map(s => s.status), ['today', 'today', 'today', 'today', 'today']);
@@ -214,7 +219,8 @@ test('owner: her own later action outranks the assessment, and a different tool 
   assert.equal(need(build({ ...a, microDevice: 'consider' }, p), 'micro-device').state, 'open');
   p = G.setBuy(p, K, 'booking', { product: 'MMV-049' }, TODAY);
   const g = build(a, p);
-  assert.deepEqual([need(g, 'booking').state, need(g, 'booking').fromAnswers, g.money.monthlyPlan], ['researching', false, 24]);
+  // GlossGenius Standard is $28 a month month to month ($24 only when billed annually); corrected December 1, 2026.
+  assert.deepEqual([need(g, 'booking').state, need(g, 'booking').fromAnswers, g.money.monthlyPlan], ['researching', false, 28]);
 });
 
 test('a tool chosen for one job is not offered again for a job it already does', () => {
@@ -232,12 +238,12 @@ test('a tool chosen for one job is not offered again for a job it already does',
 
 /* ---- 5. A multiservice medspa with staff ---- */
 
-test('multiservice: five services make one list, and the three we have not researched are named', () => {
+test('multiservice: five services make one list, each with its purchasing research and its unknowns left unknown', () => {
   const a = FOUNDERS.multiservice; let p = opened(a);
   let g = build(a, p);
-  assert.deepEqual(comply(g), ['license', 'supervision', 'malpractice', 'business-liability', 'business-license', 'establishment', 'device-training', 'waste', 'privacy']);
-  assert.deepEqual(g.vision.implications.unresearched, ['Injectables', 'Laser and energy treatments', 'Body treatments']);
-  assert.deepEqual([g.money.complete, g.money.notResearched.length], [false, 3]);
+  assert.deepEqual(comply(g), ['license', 'scope-body', 'supervision', 'malpractice', 'business-liability', 'business-license', 'establishment', 'device-training', 'waste', 'privacy']);
+  assert.deepEqual(g.vision.implications.unresearched, []);
+  assert.deepEqual([g.money.complete, g.money.notResearched.length], [false, 0]);
   assert.equal(decision(g, 'dec:space-type').pickId, 'lease', 'a team points her to a space of her own');
   assert.equal(decision(build({ ...a, team: 'solo' }, p), 'dec:space-type').pickId, 'suite');
   // Moving services to later: each requirement stays while any service she opens with still needs it.
@@ -249,7 +255,7 @@ test('multiservice: five services make one list, and the three we have not resea
   assert.ok(!comply(g).includes('waste') && comply(g).includes('device-training') && comply(g).includes('supervision'), 'laser still needs these two');
   p = G.setIntent(p, K, 'devices', 'later', TODAY);
   g = build(a, p);
-  assert.deepEqual(comply(g), ['license', 'malpractice', 'business-liability', 'business-license', 'establishment', 'privacy']);
+  assert.deepEqual(comply(g), ['license', 'scope-body', 'malpractice', 'business-liability', 'business-license', 'establishment', 'privacy']);
   assert.deepEqual([need(g, 'micro-device').state, need(g, 'chair').state], ['waits', 'open']);
 });
 
@@ -268,7 +274,7 @@ test('reaching: the engine says which services to hold, says why, and moves noth
   assert.deepEqual(['skin', 'inject', 'devices', 'micro'].map(id => item(id).suggest), ['now', 'later', 'later', 'later']);
   assert.deepEqual([item('inject').reason, item('devices').reason, item('micro').reason], ['It is outside what your license covers today.', 'Add it once you can fund what it needs.', 'Open with it once you have checked your scope and finished your training.']);
   assert.ok(g.menu.items.every(m => m.intent === 'open'), 'she said open, so they are open until she changes them');
-  assert.deepEqual([item('inject').confirmation, item('skin').confirmation], ['unresearched', 'reported']);
+  assert.deepEqual([item('inject').confirmation, item('skin').confirmation], ['outside', 'reported'], 'researched now, and she said it is outside her license');
   // An esthetician reaching into clinical services is asked to confirm each one.
   assert.ok(['scope-micro', 'scope-inject', 'scope-devices'].every(id => comply(g).includes(id)));
   // She takes the suggestion. What belongs to those services leaves her plan; her answers stay.

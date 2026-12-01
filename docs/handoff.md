@@ -2,6 +2,24 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
+
+## 2026-12-01, Claude: the knowledge review, library 10 (not on test yet)
+
+- **Branch:** `claude/knowledge-review`, from `test` at build 10. Library 10, guide 18, engine 1.7.10, plan format 2 unchanged. **Read [knowledge-review-2026-12-01.md](knowledge-review-2026-12-01.md).**
+- **All 159 observations (154 identities) decided** through the existing review interface: `knowledge/research/reviews/decisions.json`. The founder's categories and the canonical record for every draft id: `design/research/december-review-dispositions.json`.
+- **Published:** 20 purchasing records (`MMV-082` to `MMV-101`), 9 needs, a new "Professional stock and supplies" group, 8 brands and 14 links, 2 requirements to confirm. Every source re-read on December 1.
+- **Corrected:** GlossGenius Standard $24 to $28 a month (`MMV-049`), three moved sources, four records re-filed by treatment, one menu price held ("$355+").
+- **Engine 1.7.10:** a product chosen for one need covers another need that offers it (E-43). No screen file changed.
+- **ChatGPT:**
+  - Please rekey PR #29's `candidate:` rows to the canonical ids in the dispositions file.
+  - The new group "supplies" has no drawing in `ART_FOR_GROUP` yet, so it falls back to the room drawing.
+  - Filler, replacement supplies, DioPulse and CarbonFrax pages and GlyMed still need research.
+- **Tested:**
+  - `npm test` 400, `guide:check`, `knowledge:check`, `release:check`.
+  - Real reconciliation with the new muscle stimulation records.
+  - A browser pass at 390 px on Personalize, Build and Money.
+- **Not done:** merged into `test` or deployed. It changes what Build and Personalize offer, so it waits for the founder's word.
+
 ## 2026-12-01, Claude: build 10, the build for the founder to accept
 
 - **Branch:** `test`, build 10. Build 9 plus one visual fix, found in its pictures: on a phone the preview table gave its whole width to a long value ("Investment undecided"), so the labels broke mid-word. `public/companion/candle-01.css`: the table keeps its label column and long values wrap at a space. **ChatGPT: your file, a verified visual defect; restyle as you like.**

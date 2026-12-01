@@ -288,11 +288,11 @@
       "leaseMonths": 24,
       "otherCosts": "Two boxes / 12 treatments per month advertised; additional consumables, tax, service",
       "verifyFirst": "Verify contract, RF scope, included supplies, return terms",
-      "recorded": "Official price observed; checked 2026-11-29.",
+      "recorded": "Provider page: 24-month program, \"as low as\" monthly; checked 2026-12-01. The written agreement controls.",
       "source": "https://glo2facial.com/pages/become-a-provider",
       "check": {
         "result": "price_and_product_on_page",
-        "checkedOn": "2026-11-30",
+        "checkedOn": "2026-12-01",
         "detail": "upfront:yes monthly:yes"
       }
     },
@@ -310,17 +310,17 @@
       "leaseMonths": 24,
       "otherCosts": "Two boxes / 12 treatments per month advertised; additional consumables, tax, service",
       "verifyFirst": "Verify contract, RF scope, included supplies, return terms",
-      "recorded": "Official price observed; checked 2026-11-29.",
+      "recorded": "Provider page: 24-month program, \"as low as\" monthly; checked 2026-12-01. The written agreement controls.",
       "source": "https://glo2facial.com/pages/become-a-provider",
       "check": {
         "result": "price_and_product_on_page",
-        "checkedOn": "2026-11-30",
+        "checkedOn": "2026-12-01",
         "detail": "upfront:yes monthly:yes"
       }
     },
     {
       "id": "MMV-016",
-      "category": "Facial equipment",
+      "category": "Microdermabrasion systems",
       "vendor": "SkinAct / Spa & Equipment",
       "product": "Diamond Microdermabrasion Skin Care Unit",
       "fit": "Solo facial studio",
@@ -329,13 +329,13 @@
       "monthly": null,
       "regular": null,
       "basis": "Listed cash price",
-      "otherCosts": "Tips, filters, applicable supplies, maintenance",
+      "otherCosts": "Their page lists nine diamond tips and two handles with it. Replacement filters and tips are extra; ask their price",
       "verifyFirst": "Confirm functions are needed and authorized; distinguish from hydrodermabrasion",
-      "recorded": "Official price observed; checked 2026-11-29.",
-      "source": "https://www.spaandequipment.com/collections/microdermabrasion-machines",
+      "recorded": "Exact product page shows the unit and $899.00; checked 2026-12-01.",
+      "source": "https://www.spaandequipment.com/products/diamond-microdermabrasion-skin-care-unit",
       "check": {
         "result": "price_and_product_on_page",
-        "checkedOn": "2026-11-30",
+        "checkedOn": "2026-12-01",
         "detail": "upfront:yes"
       }
     },
@@ -467,49 +467,49 @@
     },
     {
       "id": "MMV-023",
-      "category": "Laser / light equipment",
+      "category": "IPL systems",
       "vendor": "Zemits",
       "product": "Light Expert Pro",
-      "fit": "Qualified practice with verified service scope",
+      "fit": "Practices whose operators and space are confirmed for this device",
       "capability": "Laser / light platform; verify exact indications",
       "upfront": 17900,
       "monthly": null,
       "regular": null,
-      "basis": "Published catalog price",
+      "basis": "Regular price on the maker's product page; a sale price was also shown, with no end date",
       "otherCosts": "Service, safety equipment, handpieces; room setup",
-      "verifyFirst": "Do not recommend until license, device labeling, facility and oversight verified",
-      "recorded": "Official price observed; checked 2026-11-29.",
-      "source": "https://zemits.com/pages/treatments-catalog",
+      "verifyFirst": "Who may operate this is set by your state. Confirm the device labeling, your space and any oversight it needs before you buy",
+      "recorded": "Product page, SKU 40625, regular price $17,900.00; checked 2026-12-01.",
+      "source": "https://zemits.com/products/zemits-light-expert-pro",
       "check": {
         "result": "price_and_product_on_page",
-        "checkedOn": "2026-11-30",
+        "checkedOn": "2026-12-01",
         "detail": "upfront:yes"
       }
     },
     {
       "id": "MMV-024",
-      "category": "Laser / light equipment",
+      "category": "Hair removal and IPL platforms",
       "vendor": "Zemits",
       "product": "DuoCratus Pro diode laser + IPL",
-      "fit": "Qualified practice with verified service scope",
+      "fit": "Practices whose operators and space are confirmed for this device",
       "capability": "Laser / light platform; verify exact indications",
       "upfront": 29900,
       "monthly": null,
       "regular": null,
-      "basis": "Published catalog price",
+      "basis": "Regular price on the maker's product page; a sale price was also shown, with no end date",
       "otherCosts": "Service, safety equipment, handpieces; room setup",
-      "verifyFirst": "Do not recommend until license, device labeling, facility and oversight verified",
-      "recorded": "Official price observed; checked 2026-11-29.",
-      "source": "https://zemits.com/pages/treatments-catalog",
+      "verifyFirst": "Who may operate this is set by your state. Confirm the device labeling, your space and any oversight it needs before you buy",
+      "recorded": "Product page, SKU 1119219, regular price $29,900.00; checked 2026-12-01.",
+      "source": "https://zemits.com/products/zemits-duocratus-pro",
       "check": {
         "result": "price_and_product_on_page",
-        "checkedOn": "2026-11-30",
+        "checkedOn": "2026-12-01",
         "detail": "upfront:yes"
       }
     },
     {
       "id": "MMV-025",
-      "category": "Laser / light equipment",
+      "category": "IPL and resurfacing platforms",
       "vendor": "Sciton",
       "product": "mJOULE",
       "fit": "Established qualified medical aesthetics clinic",
@@ -518,13 +518,13 @@
       "monthly": null,
       "regular": null,
       "basis": "Sales quote",
-      "otherCosts": "Modules, service contract, room power, safety supplies",
+      "otherCosts": "One base with two modules (BBL HEROic and Super MOXI). Count the base once; ask which modules the quote includes",
       "verifyFirst": "Verify configured modalities; compare installed cost and service",
-      "recorded": "Official terms; quote needed; checked 2026-11-29.",
+      "recorded": "Maker page names the dual-module platform; no price shown; checked 2026-12-01.",
       "source": "https://sciton.com/mjoule-with-super-moxi/",
       "check": {
         "result": "page_names_product_no_price_to_check",
-        "checkedOn": "2026-11-30"
+        "checkedOn": "2026-12-01"
       }
     },
     {
@@ -581,11 +581,11 @@
       "basis": "Listed cash price",
       "otherCosts": "Freight, assembly, upholstery care, warranty",
       "verifyFirst": "Confirm current model capacity, dimensions, cleaning, access and delivered price",
-      "recorded": "Official price observed; checked 2026-11-29.",
-      "source": "https://www.spaandequipment.com/collections/treatment-chairs-tables",
+      "recorded": "The collection page no longer showed the price; the exact product page shows $749 for every colour; checked 2026-12-01.",
+      "source": "https://www.spaandequipment.com/products/versa-hydraulic-facial-spa-bed-chair-table-with-matching-beauty-stool",
       "check": {
         "result": "price_and_product_on_page",
-        "checkedOn": "2026-11-30",
+        "checkedOn": "2026-12-01",
         "detail": "upfront:yes"
       }
     },
@@ -602,11 +602,11 @@
       "basis": "Listed cash price",
       "otherCosts": "Freight, assembly, upholstery care, warranty",
       "verifyFirst": "Confirm current model capacity, dimensions, cleaning, access and delivered price",
-      "recorded": "Official price observed; checked 2026-11-29.",
-      "source": "https://www.spaandequipment.com/cosmo-electric-treatment-table.html",
+      "recorded": "The old address moved to this product page, which shows $899; checked 2026-12-01.",
+      "source": "https://www.spaandequipment.com/products/cosmo-fully-electric-treatment-table-facial-bed-massage-table",
       "check": {
         "result": "price_and_product_on_page",
-        "checkedOn": "2026-11-30",
+        "checkedOn": "2026-12-01",
         "detail": "upfront:yes"
       }
     },
@@ -1011,16 +1011,16 @@
       "fit": "Solo beauty or nonclinical esthetics",
       "capability": "Booking, site builder, POS, basic marketing",
       "upfront": null,
-      "monthly": 24,
+      "monthly": 28,
       "regular": null,
-      "basis": "From; annual-billing equivalent",
+      "basis": "Monthly; $24/month when billed annually",
       "otherCosts": "Processing, add-ons; confirm current rate",
       "verifyFirst": "Not clinical medspa plan; test booking and exports",
-      "recorded": "Official price observed; checked 2026-11-29.",
+      "recorded": "Pricing page shows Standard at $28 a month, or $24 a month billed annually. Corrected from $24 on 2026-12-01.",
       "source": "https://glossgenius.com/pricing",
       "check": {
         "result": "price_and_product_on_page",
-        "checkedOn": "2026-11-30",
+        "checkedOn": "2026-12-01",
         "detail": "monthly:yes"
       }
     },
@@ -1225,11 +1225,11 @@
       "basis": "At-cost registration and renewal; TLD-specific",
       "otherCosts": "Domain renewal annually; hosting and mailbox separate",
       "verifyFirst": "Owner-controlled account; compare renewal and transfer terms",
-      "recorded": "Official terms; quote needed; checked 2026-11-29.",
-      "source": "https://www.cloudflare.com/products/registrar/",
+      "recorded": "The old Registrar address moved to the domains page; at-cost and TLD-specific; checked 2026-12-01.",
+      "source": "https://www.cloudflare.com/domains/",
       "check": {
         "result": "page_names_product_no_price_to_check",
-        "checkedOn": "2026-11-30"
+        "checkedOn": "2026-12-01"
       }
     },
     {
@@ -1242,14 +1242,14 @@
       "upfront": null,
       "monthly": 38,
       "regular": null,
-      "basis": "Regular monthly; $19 promotional displayed",
+      "basis": "Regular monthly; a 3-month introductory discount was also shown",
       "otherCosts": "Payroll, payment services, accountant extra",
       "verifyFirst": "Do not duplicate bookkeeping subscription; check tax/accounting needs",
-      "recorded": "Official price observed; checked 2026-11-29.",
+      "recorded": "Pricing page shows Simple Start at $38 a month, with 70% off for 3 months; checked 2026-12-01.",
       "source": "https://quickbooks.intuit.com/pricing/",
       "check": {
         "result": "price_and_product_on_page",
-        "checkedOn": "2026-11-30",
+        "checkedOn": "2026-12-01",
         "detail": "monthly:yes"
       }
     },
@@ -1689,6 +1689,420 @@
         "result": "page_names_product_no_price_to_check",
         "checkedOn": "2026-11-30"
       }
+    },
+    {
+      "monthly": null,
+      "regular": null,
+      "id": "MMV-082",
+      "category": "Microdermabrasion systems",
+      "vendor": "Zemits",
+      "product": "JoliPeel",
+      "fit": "Facial studios adding microdermabrasion",
+      "capability": "Diamond microdermabrasion with serum application, one unit",
+      "upfront": 1290,
+      "basis": "Regular price on the maker's product page; a sale price was also shown, with no end date",
+      "otherCosts": "Replacement filters and serums extra; ask what tips and wands come in the box",
+      "verifyFirst": "Confirm what is in the box, the 3-year warranty terms and the price of replacement filters and serums",
+      "recorded": "Product page, SKU 104823, regular price $1,290.00; checked 2026-12-01.",
+      "source": "https://zemits.com/products/zemits-jolipeel",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-12-01",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "upfront": null,
+      "monthly": null,
+      "regular": null,
+      "id": "MMV-083",
+      "category": "Microdermabrasion systems",
+      "vendor": "Altair Instruments / DiamondTome",
+      "product": "DT2 Skin Resurfacing System",
+      "fit": "Studios adding crystal-free resurfacing",
+      "capability": "Diamond-tip resurfacing with reusable wands",
+      "basis": "Sales quote",
+      "otherCosts": "A replaceable HEPA filter; ask its price and how often it is changed",
+      "verifyFirst": "Ask the maker for a package quote and what the package includes",
+      "recorded": "Maker product list names the DT2 system; no price shown; checked 2026-12-01.",
+      "source": "https://www.diamondtomepro.com/products/",
+      "check": {
+        "result": "page_names_product_no_price_to_check",
+        "checkedOn": "2026-12-01"
+      }
+    },
+    {
+      "monthly": null,
+      "regular": null,
+      "id": "MMV-084",
+      "category": "Hair removal lasers",
+      "vendor": "Zemits",
+      "product": "Quidion Lite Pro",
+      "fit": "Practices adding laser hair removal",
+      "capability": "Diode laser for hair removal",
+      "upfront": 22990,
+      "basis": "Regular price on the maker's product page; a sale price was also shown, with no end date",
+      "otherCosts": "Handpiece replacement, service and training; ask what is delivered",
+      "verifyFirst": "Who may operate a laser is set by your state. Ask about delivery, installation, training and the handpiece warranty",
+      "recorded": "Product page, SKU 311239111, regular price $22,990.00; checked 2026-12-01.",
+      "source": "https://zemits.com/products/zemits-quidion-lite-pro",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-12-01",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "monthly": null,
+      "regular": null,
+      "id": "MMV-085",
+      "category": "Hair removal lasers",
+      "vendor": "Zemits",
+      "product": "Quidion NG",
+      "fit": "Practices adding laser hair removal",
+      "capability": "Diode laser for hair removal, with contact cooling",
+      "upfront": 28800,
+      "basis": "Regular price on the maker's product page; a sale price was also shown, with no end date",
+      "otherCosts": "Cooling service, handpiece replacement and training; ask what is delivered",
+      "verifyFirst": "Who may operate a laser is set by your state. Ask about the cooling service and handpiece coverage for your volume",
+      "recorded": "Product page, SKU 3112425, regular price $28,800.00; checked 2026-12-01.",
+      "source": "https://zemits.com/products/zemits-quidion-ng",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-12-01",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "upfront": null,
+      "monthly": null,
+      "regular": null,
+      "id": "MMV-086",
+      "category": "Hair removal lasers",
+      "vendor": "Candela",
+      "product": "GentleMax Pro Plus",
+      "fit": "Medical practices with laser oversight",
+      "capability": "Laser platform for hair removal with selectable delivery and cooling",
+      "basis": "Sales quote",
+      "otherCosts": "Installation, delivery system, cooling and replacement handpieces; parts are sold through a signed-in account",
+      "verifyFirst": "Ask for an itemized quote: configuration, installation, training and service",
+      "recorded": "Candela's parts store names the GentleMax Pro Plus and sells its parts after sign-in; checked 2026-12-01.",
+      "source": "https://shop.candelamedical.com/products/dcd-hand-piece-medium-spot-gmpp",
+      "check": {
+        "result": "page_names_product_no_price_to_check",
+        "checkedOn": "2026-12-01"
+      }
+    },
+    {
+      "upfront": null,
+      "monthly": null,
+      "regular": null,
+      "id": "MMV-087",
+      "category": "Muscle stimulation platforms",
+      "vendor": "BTL Industries",
+      "product": "EMSCULPT NEO",
+      "fit": "Practices specifically planning muscle stimulation",
+      "capability": "Body device with muscle stimulation and RF heating in one applicator",
+      "basis": "Sales quote",
+      "otherCosts": "Applicators (large, small, edge); ask which are included and the replacement schedule",
+      "verifyFirst": "BTL sells to licensed practitioners. Ask for the configuration and the label for your country",
+      "recorded": "BTL's page names the device and its applicators; no price shown; checked 2026-12-01.",
+      "source": "https://bodybybtl.com/solutions/emsculpt-neo",
+      "check": {
+        "result": "page_names_product_no_price_to_check",
+        "checkedOn": "2026-12-01"
+      }
+    },
+    {
+      "upfront": null,
+      "monthly": null,
+      "regular": null,
+      "id": "MMV-088",
+      "category": "Muscle stimulation platforms",
+      "vendor": "Cutera",
+      "product": "truFlex",
+      "fit": "Practices specifically planning muscle stimulation",
+      "capability": "Muscle-stimulating device",
+      "basis": "Sales quote",
+      "otherCosts": "Handpieces and service; ask what is included",
+      "verifyFirst": "Ask Cutera for a quote and what training and service come with it",
+      "recorded": "Cutera's page names truFlex, a muscle-stimulating device; no price shown; checked 2026-12-01.",
+      "source": "https://cutera.com/us-en/products/truflex/",
+      "check": {
+        "result": "page_names_product_no_price_to_check",
+        "checkedOn": "2026-12-01"
+      }
+    },
+    {
+      "upfront": null,
+      "monthly": null,
+      "regular": null,
+      "id": "MMV-089",
+      "category": "Neurotoxin stock",
+      "vendor": "Allergan Aesthetics",
+      "product": "BOTOX Cosmetic, professional account",
+      "fit": "Practices whose prescriber can order neurotoxins",
+      "capability": "Neurotoxin product stock",
+      "basis": "Account pricing",
+      "otherCosts": "Vial size, order minimum and freight are set by your account",
+      "verifyFirst": "Who may order and inject is set by your state. Buy only from authorized sources; open the account before you plan your first order",
+      "recorded": "Allergan's ordering page: orders through Allergan Direct after establishing an account; no price shown; checked 2026-12-01.",
+      "source": "https://www.allerganaesthetics.com/providers/placing-an-order",
+      "check": {
+        "result": "page_names_product_no_price_to_check",
+        "checkedOn": "2026-12-01"
+      }
+    },
+    {
+      "monthly": null,
+      "regular": null,
+      "id": "MMV-090",
+      "category": "Professional peels",
+      "vendor": "Skin Therapeutic / Delasco",
+      "product": "Mandelic Acid 30%, 4 oz",
+      "fit": "Licensed professionals offering peels",
+      "capability": "One professional peel solution, one 4 oz bottle",
+      "upfront": 75.99,
+      "basis": "Seller's listed price, one bottle",
+      "otherCosts": "Prep and aftercare products extra; shipping calculated at checkout",
+      "verifyFirst": "The seller requires a medical, esthetician, cosmetologist or facial specialist license. Confirm your license covers the peels you plan",
+      "recorded": "Seller product page, SKU SC-124, $75.99, one variant in its feed; checked 2026-12-01.",
+      "source": "https://www.delasco.com/products/skin-therapeutic-mandelic-acid-30-4-oz-1",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-12-01",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "monthly": null,
+      "regular": null,
+      "id": "MMV-091",
+      "category": "Professional peels",
+      "vendor": "Skin Therapeutic / Delasco",
+      "product": "Glycolic Acid 30%, 4 oz",
+      "fit": "Licensed professionals offering peels",
+      "capability": "One professional peel solution, one 4 oz bottle",
+      "upfront": 42.99,
+      "basis": "Seller's listed price, one bottle",
+      "otherCosts": "Prep and aftercare products extra; shipping calculated at checkout",
+      "verifyFirst": "The seller requires a medical, esthetician, cosmetologist or facial specialist license. Confirm your license covers the peels you plan",
+      "recorded": "Seller product page, SKU SC-106, $42.99, one variant in its feed; checked 2026-12-01.",
+      "source": "https://www.delasco.com/products/skin-therapeutic-glycolic-acid-30-4-oz",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-12-01",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "monthly": null,
+      "regular": null,
+      "id": "MMV-092",
+      "category": "Professional peels",
+      "vendor": "Dermaesthetics Beverly Hills",
+      "product": "Discovery Treatment Kit",
+      "fit": "Licensed professionals trying the line",
+      "capability": "Prep products with two peels",
+      "upfront": 250,
+      "basis": "Listed price for licensed professionals; no account needed to order",
+      "otherCosts": "Reorder sizes and prices are separate",
+      "verifyFirst": "Sold to licensed professionals. Confirm what the kit holds and the reorder prices",
+      "recorded": "Opening packages page, $250; checked 2026-12-01.",
+      "source": "https://pro.dermaestheticsusa.com/collections/opening-packages",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-12-01",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "monthly": null,
+      "regular": null,
+      "id": "MMV-093",
+      "category": "Professional peels",
+      "vendor": "Dermaesthetics Beverly Hills",
+      "product": "Wholesale Opening Package",
+      "fit": "The seller describes it for a new spa or treatment room",
+      "capability": "Prep, enzyme and peel products with recovery and retail items",
+      "upfront": 1275,
+      "basis": "Listed price for licensed professionals; no account needed to order",
+      "otherCosts": "Reorder sizes and prices are separate",
+      "verifyFirst": "Sold to licensed professionals. Confirm the contents against the menu you plan",
+      "recorded": "Opening packages page, $1,275; checked 2026-12-01.",
+      "source": "https://pro.dermaestheticsusa.com/collections/opening-packages",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-12-01",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "monthly": null,
+      "regular": null,
+      "id": "MMV-094",
+      "category": "Professional peels",
+      "vendor": "Dermaesthetics Beverly Hills",
+      "product": "Elite Opening Package",
+      "fit": "The seller describes it for a growth-focused spa or medical spa",
+      "capability": "A wide treatment and retail assortment from one line",
+      "upfront": 3600,
+      "basis": "Listed price for licensed professionals; no account needed to order",
+      "otherCosts": "Reorder sizes and prices are separate",
+      "verifyFirst": "Sold to licensed professionals. Compare its contents with the Wholesale package before choosing",
+      "recorded": "Opening packages page, $3,600; checked 2026-12-01.",
+      "source": "https://pro.dermaestheticsusa.com/collections/opening-packages",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-12-01",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "upfront": null,
+      "monthly": null,
+      "regular": null,
+      "id": "MMV-095",
+      "category": "Professional peels",
+      "vendor": "Vitality Institute",
+      "product": "VI Peel Precision Plus",
+      "fit": "Trained VI providers",
+      "capability": "Professional peel with post-peel towelettes",
+      "basis": "Account pricing",
+      "otherCosts": "Post-peel towelettes come with each peel; ask the pack size and minimum order",
+      "verifyFirst": "The maker refers to trained VI providers. Ask how to become one and the price per peel",
+      "recorded": "Maker FAQ names the Precision Plus peel and trained VI providers; no price shown; checked 2026-12-01.",
+      "source": "https://vipeel.com/pages/vi-peel-faq",
+      "check": {
+        "result": "page_names_product_no_price_to_check",
+        "checkedOn": "2026-12-01"
+      }
+    },
+    {
+      "monthly": null,
+      "regular": null,
+      "id": "MMV-096",
+      "category": "Sharps disposal",
+      "vendor": "Sharps Compliance",
+      "product": "1-Gallon Sharps Mailback System",
+      "fit": "Low-volume practices that use needles",
+      "capability": "A sharps container with return shipping and disposal",
+      "upfront": 82.5,
+      "basis": "Listed price, one system; outbound freight and sales tax extra",
+      "otherCosts": "Outbound freight and sales tax",
+      "verifyFirst": "Your state and county set how medical waste must be handled. Confirm a mail-back system is allowed for you",
+      "recorded": "Seller page, SKU 11000, $82.50; checked 2026-12-01.",
+      "source": "https://prod-store.sharpsinc.com/1-Gallon-Sharps-Mailback",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-12-01",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "monthly": null,
+      "regular": null,
+      "id": "MMV-097",
+      "category": "Sharps disposal",
+      "vendor": "Sharps Compliance",
+      "product": "2-Gallon Sharps Recovery System, case of 12",
+      "fit": "Practices with steady needle use",
+      "capability": "Twelve sharps containers with return shipping and disposal",
+      "upfront": 1157.75,
+      "basis": "Listed price for a case of 12",
+      "otherCosts": "Outbound freight and sales tax",
+      "verifyFirst": "Your state and county set how medical waste must be handled. A case of 12 is a lot for a new practice; confirm your volume",
+      "recorded": "Seller page, SKU 12000-012, case of 12, $1,157.75; checked 2026-12-01.",
+      "source": "https://prod-store.sharpsinc.com/2-Gallon-Sharps-Recovery-System",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-12-01",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "upfront": null,
+      "regular": null,
+      "id": "MMV-098",
+      "category": "Bookkeeping",
+      "vendor": "Wave",
+      "product": "Starter",
+      "fit": "A new business keeping its own books",
+      "capability": "Invoices, estimates, bills and bookkeeping records",
+      "monthly": 0,
+      "basis": "Free plan",
+      "otherCosts": "Card and bank payment fees are separate",
+      "verifyFirst": "Ask your accountant whether the free plan covers what they need from you",
+      "recorded": "Pricing page shows the Starter plan at $0; checked 2026-12-01.",
+      "source": "https://www.waveapps.com/pricing",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-12-01",
+        "detail": "monthly:yes"
+      }
+    },
+    {
+      "upfront": null,
+      "regular": null,
+      "id": "MMV-099",
+      "category": "Bookkeeping",
+      "vendor": "Wave",
+      "product": "Pro",
+      "fit": "A new business keeping its own books",
+      "capability": "Starter plus bank import, receipt capture and payment reminders",
+      "monthly": 19,
+      "basis": "Monthly; an introductory discount for the first 3 months was also shown",
+      "otherCosts": "Card and bank payment fees are separate",
+      "verifyFirst": "Ask your accountant which features they need",
+      "recorded": "Pricing page shows Pro at $19 USD a month, billed monthly; checked 2026-12-01.",
+      "source": "https://www.waveapps.com/pricing",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-12-01",
+        "detail": "monthly:yes"
+      }
+    },
+    {
+      "upfront": null,
+      "regular": null,
+      "id": "MMV-100",
+      "category": "Bookkeeping",
+      "vendor": "Zoho Books",
+      "product": "Free",
+      "fit": "A business under the free plan limits",
+      "capability": "Bookkeeping for 1 user and 1 accountant",
+      "monthly": 0,
+      "basis": "Free plan, with limits",
+      "otherCosts": "Limited to revenue under $50K and up to 1,000 invoices a year",
+      "verifyFirst": "Check that your expected revenue stays under the free plan limit",
+      "recorded": "Pricing page shows the Free plan at $0 with a $50K revenue threshold; checked 2026-12-01.",
+      "source": "https://www.zoho.com/us/books/pricing/",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-12-01",
+        "detail": "monthly:yes"
+      }
+    },
+    {
+      "upfront": null,
+      "regular": null,
+      "id": "MMV-101",
+      "category": "Bookkeeping",
+      "vendor": "Zoho Books",
+      "product": "Standard",
+      "fit": "A small business keeping its own books",
+      "capability": "Bookkeeping for 3 users",
+      "monthly": 20,
+      "basis": "Monthly; $15/month when billed annually",
+      "otherCosts": "Payment fees are separate",
+      "verifyFirst": "Ask your accountant which features they need",
+      "recorded": "Pricing page shows Standard at $20 a month, or $15 billed annually; checked 2026-12-01.",
+      "source": "https://www.zoho.com/us/books/pricing/",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-12-01",
+        "detail": "monthly:yes"
+      }
     }
   ],
   "note": "Research ledger. A record reaches customers only when it is written into knowledge/guide/guide.json with its source. \"check\" is an automated look at the live source page: whether the recorded price and the product name appear on it. It does not confirm stock, tax, freight or contract terms.",
@@ -1708,6 +2122,10 @@
     {
       "on": "2026-11-30",
       "what": "MMV-020 named PRO Series 2, from the maker's product page, its manuals page and its Series 2 power supply page"
+    },
+    {
+      "on": "2026-12-01",
+      "what": "Purchasing for microdermabrasion, laser and energy, muscle stimulation, injectables, peels and sharps disposal (MMV-082 to MMV-097), from ChatGPT's December drafts, each read on its live page. Four records re-filed by treatment (MMV-016, 023, 024, 025); three sources moved (MMV-028, 029, 059). Review: docs/knowledge-review-2026-12-01.md Four bookkeeping plans (MMV-098 to MMV-101); GlossGenius Standard corrected from $24 to $28 a month (MMV-049)."
     }
   ]
 }

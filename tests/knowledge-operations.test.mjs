@@ -50,7 +50,7 @@ const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
    const before=JSON.stringify(library)+JSON.stringify(ledger)+JSON.stringify(guide);
    const rows=O.coverage(library,ledger,guide,"2026-11-30");
    assert.equal(rows.length,guide.services.length+guide.treatments.length);
-   assert.equal(rows.find(x=>x.id==="inject").flags.requirements,false);
+   assert.equal(rows.find(x=>x.id==="inject").flags.requirements,true,"injectables have purchasing research since library 10");
    assert.equal(rows.find(x=>x.id==="skin").flags.brands,true);
    assert.equal(rows.find(x=>x.id==="trt:signature").flags.marketEvidence,true);
    assert.equal(rows.find(x=>x.id==="trt:signature").flags.approvedVisual,false);

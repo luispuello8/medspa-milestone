@@ -1,1 +1,2161 @@
-[]
+[
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|candidate:botox-cosmetic-50",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Quote-only or professional-account pricing. Published as one account-priced record for BOTOX Cosmetic. The 50-unit SKU and the 2024 WAC come from a PDF read only in the draft; the variant is not recorded and the historical WAC is never a cost. Canonical: MMV-089.",
+  "evidence": [
+   {
+    "url": "https://www.allerganaesthetics.com/providers/placing-an-order",
+    "shows": "After establishing an account with Allergan Aesthetics"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 1
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|candidate:botox-cosmetic-100",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Quote-only or professional-account pricing. Same account record as the 50-unit vial; the 100-unit variant is not recorded separately until its own page is read. Canonical: MMV-089.",
+  "evidence": [
+   {
+    "url": "https://www.allerganaesthetics.com/providers/placing-an-order",
+    "shows": "After establishing an account with Allergan Aesthetics"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 2
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|candidate:versa-plus",
+  "disposition": "unresolved",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Requires additional evidence. Its only source is a PDF of directions that could not be read in this review. No filler product is published; the filler stock need asks her to add her own.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 3
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|candidate:gentlemax-pro-plus",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Quote-only or professional-account pricing. Published as a quote-only hair removal laser. Candela's parts store names it; the spec sheet is a PDF not read here. Canonical: MMV-086.",
+  "evidence": [
+   {
+    "url": "https://shop.candelamedical.com/products/dcd-hand-piece-medium-spot-gmpp",
+    "shows": "GentleMax Pro Plus"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 4
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|candidate:gentlemax-dcd-0632",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Quote-only or professional-account pricing. A replacement handpiece behind a signed-in store: a later part, not an opening purchase. Kept for the fits relation once GentleMax products are in the library.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 5
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|candidate:sciton-mjoule-new",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Duplicate of an existing record. The existing mJOULE record. Re-filed under IPL and resurfacing platforms; the dual-module wording is recorded. Canonical: MMV-025.",
+  "evidence": [
+   {
+    "url": "https://sciton.com/mjoule-with-super-moxi/",
+    "shows": "BBL HEROic"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 6
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|candidate:vi-precision-plus",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Quote-only or professional-account pricing. Published as an account-priced peel for trained VI providers. Canonical: MMV-095.",
+  "evidence": [
+   {
+    "url": "https://vipeel.com/pages/vi-peel-faq",
+    "shows": "trained VI provider"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 7
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|candidate:glymed-five-berry",
+  "disposition": "unresolved",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Requires additional evidence. The GlyMed document answered 404 on December 1. Nothing is published until a current page shows the product and its pack.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 8
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|candidate:emsculpt-neo",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Quote-only or professional-account pricing. Published as a quote-only muscle stimulation device. The draft page dec:neo answered 404; BTL's current product page (d:btl) shows it. Canonical: MMV-087.",
+  "evidence": [
+   {
+    "url": "https://bodybybtl.com/solutions/emsculpt-neo",
+    "shows": "Large Applicator"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 9
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|candidate:zemits-sisley-2",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. Price verified ($2,890 regular, SKU 030522), but it is a compression device and does not do muscle stimulation. No compression treatment exists in the guide; adding one is a founder decision.",
+  "evidence": [
+   {
+    "url": "https://zemits.com/products/zemits-sisley-2-0",
+    "shows": "$2,890.00"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 10
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|candidate:zemits-jolipeel",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. Regular price $1,290 on the maker's product page (SKU 104823). The sale price has no end date and is not recorded. Canonical: MMV-082.",
+  "evidence": [
+   {
+    "url": "https://zemits.com/products/zemits-jolipeel",
+    "shows": "$1,290.00"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 11
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|candidate:diamondtome-dt2",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Quote-only or professional-account pricing. Published as quote-only. The distributor listing's amount sits behind a login and is not used. Canonical: MMV-083.",
+  "evidence": [
+   {
+    "url": "https://www.diamondtomepro.com/products/",
+    "shows": "DT2 Skin Resurfacing System"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 12
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|ledger:MMV-014",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Duplicate of an existing record. The existing lease record. The 24-month term and \"as low as\" monthly are confirmed on the provider page; the written agreement controls. Canonical: MMV-014.",
+  "evidence": [
+   {
+    "url": "https://glo2facial.com/pages/become-a-provider",
+    "shows": "as low as $999/month"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 13
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|ledger:MMV-015",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Duplicate of an existing record. The existing lease record with RF Pro. Term confirmed as 24 months. Canonical: MMV-015.",
+  "evidence": [
+   {
+    "url": "https://glo2facial.com/pages/become-a-provider",
+    "shows": "$1,099/month"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 14
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|candidate:zemits-quidion-lite-pro",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. Regular price $22,990 on the product page (SKU 311239111). Canonical: MMV-084.",
+  "evidence": [
+   {
+    "url": "https://zemits.com/products/zemits-quidion-lite-pro",
+    "shows": "$22,990.00"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 15
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|candidate:zemits-quidion-ng",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. Regular price $28,800 on the product page (SKU 3112425). Canonical: MMV-085.",
+  "evidence": [
+   {
+    "url": "https://zemits.com/products/zemits-quidion-ng",
+    "shows": "$28,800.00"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 16
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|candidate:zemits-duocratus-pro",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Duplicate of an existing record. The existing record; same regular price ($29,900). Source moved to the exact product page and re-filed under hair removal and IPL platforms. Canonical: MMV-024.",
+  "evidence": [
+   {
+    "url": "https://zemits.com/products/zemits-duocratus-pro",
+    "shows": "$29,900.00"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 17
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|candidate:zemits-light-expert-pro",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Duplicate of an existing record. The existing record; same regular price ($17,900). Source moved to the exact product page and re-filed under IPL systems. Canonical: MMV-023.",
+  "evidence": [
+   {
+    "url": "https://zemits.com/products/zemits-light-expert-pro",
+    "shows": "$17,900.00"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 18
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|candidate:skin-therapeutic-sc-124",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. $75.99 for one 4 oz bottle; the seller's product feed has a single 30% variant. Canonical: MMV-090.",
+  "evidence": [
+   {
+    "url": "https://www.delasco.com/products/skin-therapeutic-mandelic-acid-30-4-oz-1",
+    "shows": "$75.99"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 19
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|candidate:skin-therapeutic-sc-106",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. $42.99 for one 4 oz bottle; single 30% variant in the feed. Canonical: MMV-091.",
+  "evidence": [
+   {
+    "url": "https://www.delasco.com/products/skin-therapeutic-glycolic-acid-30-4-oz",
+    "shows": "$42.99"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 20
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|candidate:dbh-discovery",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. $250, listed for licensed professionals, no account needed. Canonical: MMV-092.",
+  "evidence": [
+   {
+    "url": "https://pro.dermaestheticsusa.com/collections/opening-packages",
+    "shows": "$250"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 21
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|candidate:dbh-wholesale",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. $1,275, listed for licensed professionals. Canonical: MMV-093.",
+  "evidence": [
+   {
+    "url": "https://pro.dermaestheticsusa.com/collections/opening-packages",
+    "shows": "$1,275"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 22
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|candidate:dbh-elite",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. $3,600, listed. The draft says it includes the Wholesale package; the page did not show those words, so no includes relation is recorded. Canonical: MMV-094.",
+  "evidence": [
+   {
+    "url": "https://pro.dermaestheticsusa.com/collections/opening-packages",
+    "shows": "$3,600"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 23
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|ledger:MMV-016",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Duplicate of an existing record. The existing diamond microdermabrasion unit, re-filed under microdermabrasion systems so it serves both facial equipment and microdermabrasion. Its page lists nine diamond tips and two handles. Canonical: MMV-016.",
+  "evidence": [
+   {
+    "url": "https://www.spaandequipment.com/products/diamond-microdermabrasion-skin-care-unit",
+    "shows": "$899.00"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 24
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|ledger:MMV-063",
+  "disposition": "unresolved",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Requires additional evidence. Crystal for a crystal machine. No page connects it to any published device, so it is not attached to one. Canonical: MMV-063.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 25
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|ledger:MMV-023",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Duplicate of an existing record. Confirmed at $17,900 and re-filed under IPL systems. Canonical: MMV-023.",
+  "evidence": [
+   {
+    "url": "https://zemits.com/products/zemits-light-expert-pro",
+    "shows": "$17,900.00"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 26
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|ledger:MMV-024",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Duplicate of an existing record. Confirmed at $29,900 and re-filed under hair removal and IPL platforms. Canonical: MMV-024.",
+  "evidence": [
+   {
+    "url": "https://zemits.com/products/zemits-duocratus-pro",
+    "shows": "$29,900.00"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 27
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|ledger:MMV-025",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Duplicate of an existing record. Confirmed as quote-only and re-filed under IPL and resurfacing platforms. Canonical: MMV-025.",
+  "evidence": [
+   {
+    "url": "https://sciton.com/mjoule-with-super-moxi/",
+    "shows": "BBL HEROic"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 28
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|candidate:zemits-diopulse",
+  "disposition": "unresolved",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Requires additional evidence. The collection page names it but shows no price without running its scripts; no product page was recorded.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 29
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|candidate:zemits-carbonfrax-pro",
+  "disposition": "unresolved",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Requires additional evidence. Same as DioPulse: named on a collection page, price not visible there.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 30
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|candidate:cutera-truflex",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Quote-only or professional-account pricing. Published as a quote-only muscle stimulation device. Canonical: MMV-088.",
+  "evidence": [
+   {
+    "url": "https://cutera.com/us-en/products/truflex/",
+    "shows": "truFlex, a muscle-stimulating device"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 31
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|microdermabrasion-device",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. New need for trt:microdermabrasion, with three machines (MMV-016, MMV-082, MMV-083). Canonical: need:microderm-device.",
+  "evidence": [
+   {
+    "url": "https://www.spaandequipment.com/products/diamond-microdermabrasion-skin-care-unit",
+    "shows": "nine diamond microdermabrasion tips"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 32
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|microdermabrasion-supplies",
+  "disposition": "unresolved",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Requires additional evidence. No model-specific replacement tip, filter or serum price was read. The machines' notes ask her to request them.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 33
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|laser-platform",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. Published as three needs, one per treatment, so a hair removal laser is never offered as an IPL. A platform that does two is listed under both and counted once. Canonical: need:laser-hair, need:ipl-device, need:resurfacing-laser.",
+  "evidence": [
+   {
+    "url": "https://zemits.com/products/zemits-duocratus-pro",
+    "shows": "$29,900.00"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 34
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|laser-safety-and-facility",
+  "disposition": "unresolved",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Requires additional evidence. Its federal source (OSHA) answered 403. The device records ask her to confirm operator, space and oversight.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 35
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|muscle-stimulation-platform",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. New need for trt:muscle-stimulation, with two quote-only devices. Canonical: need:muscle-device.",
+  "evidence": [
+   {
+    "url": "https://bodybybtl.com/solutions/emsculpt-neo",
+    "shows": "Large Applicator"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 36
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|muscle-stimulation-accessories",
+  "disposition": "unresolved",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Requires additional evidence. Which applicators come with each device is not on a page we read. The device records ask.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 37
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|peel-stock",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. New need for chemical peels, with six products from three makers. Canonical: need:peel-stock.",
+  "evidence": [
+   {
+    "url": "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-warns-against-purchasing-or-using-chemical-peel-skin-products-without-professional-supervision",
+    "shows": "without appropriate professional supervision due to risk of serious skin injuries."
+   }
+  ],
+  "supersedes": null,
+  "sequence": 38
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|peel-account-training",
+  "disposition": "unresolved",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Requires additional evidence. A vendor-specific condition with no cost read. The VI Peel record says to ask how to become a provider.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 39
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|injectable-stock",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. Two needs, one per injectable treatment. Neurotoxin has one account-priced record; filler has none yet and asks her to add hers. Canonical: need:neurotoxin-stock, need:filler-stock.",
+  "evidence": [
+   {
+    "url": "https://www.fda.gov/drugs/drug-alerts-and-statements/counterfeit-version-botox-found-multiple-states",
+    "shows": "purchase those products only from authorized sources."
+   }
+  ],
+  "supersedes": null,
+  "sequence": 40
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|sharps-and-exposure-controls",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The disposal half is published as a need with two mail-back products. Staff exposure controls depend on employees and are held with osha-staff-exposure. Canonical: need:sharps-disposal.",
+  "evidence": [
+   {
+    "url": "https://www.cdc.gov/healthcare-associated-infections/hcp/prevention-healthcare/outpatient-expectations.html",
+    "shows": "minimum infection prevention expectations for safe care in ambulatory care settings"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 41
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|injectable-storage-and-supply",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. Storage, transport and stock tracking are a clinical lead's call. Not published as guidance.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 42
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|scope-peels",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. Published as a question to confirm, for every founder opening peels. It decides nothing. Canonical: comp:scope-peels.",
+  "evidence": [
+   {
+    "url": "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-warns-against-purchasing-or-using-chemical-peel-skin-products-without-professional-supervision",
+    "shows": "without appropriate professional supervision due to risk of serious skin injuries."
+   }
+  ],
+  "supersedes": null,
+  "sequence": 43
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|scope-body",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. Published as a question to confirm, for every founder opening body treatments. Canonical: comp:scope-body.",
+  "evidence": [
+   {
+    "url": "https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/non-invasive-body-contouring-technologies",
+    "shows": "noninvasive body contouring is a medical procedure with benefits and risks."
+   }
+  ],
+  "supersedes": null,
+  "sequence": 44
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|ma-facility",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 45
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|ma-salon-space",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 46
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|ma-salon-name",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 47
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|ma-laser-registration",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 48
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|ma-treatment-scope",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 49
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|ma-nursing-scope",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 50
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|ri-facility",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 51
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|ri-inject-rn",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 52
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|ri-micro-scope",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 53
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|ri-ipl-scope",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 54
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|ri-body-scope",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 55
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|ri-peel-scope",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 56
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|ri-dermaplane-scope",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 57
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|ri-waste-generator",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 58
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|fl-cosmo-treatment",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 59
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|fl-electrolysis-supervision",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 60
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|fl-laser-registration",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 61
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|fl-clinic-route",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 62
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|fl-waste-permit",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 63
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|ma-waste-route",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. State-specific scope, facility or permit guidance. The research packet itself says applicability needs current qualified review. Not turned into anything that reads as an eligibility decision.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 64
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|osha-staff-exposure",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. Applies to employers with exposed employees; the assessment does not ask about staff (register E-17), and the OSHA page answered 403.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 65
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|fee:ma-salon-application",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. Whether the fee applies depends on a licence or permit route that needs qualified review. The knowledge also has no record type for a state fee (register E-40).",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 66
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|fee:fl-waste-initial",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. Whether the fee applies depends on a licence or permit route that needs qualified review. The knowledge also has no record type for a state fee (register E-40).",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 67
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|fee:fl-waste-renewal",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. Whether the fee applies depends on a licence or permit route that needs qualified review. The knowledge also has no record type for a state fee (register E-40).",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 68
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|fee:fl-waste-late-renewal",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. Whether the fee applies depends on a licence or permit route that needs qualified review. The knowledge also has no record type for a state fee (register E-40).",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 69
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|candidate:sharps-mailback-11000",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. $82.50, SKU 11000, freight and tax extra. Canonical: MMV-096.",
+  "evidence": [
+   {
+    "url": "https://prod-store.sharpsinc.com/1-Gallon-Sharps-Mailback",
+    "shows": "$82.50"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 70
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|candidate:sharps-mailback-12000-012",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. $1,157.75 for a case of 12, SKU 12000-012. Canonical: MMV-097.",
+  "evidence": [
+   {
+    "url": "https://prod-store.sharpsinc.com/2-Gallon-Sharps-Recovery-System",
+    "shows": "$1,157.75"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 71
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:square-free",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Duplicate of an existing record. Already in the ledger (MMV-041, MMV-042, MMV-043) at the same monthly amounts. Canonical: MMV-041.",
+  "evidence": [
+   {
+    "url": "https://squareup.com/us/en/point-of-sale/software/pricing",
+    "shows": "$0/mo."
+   }
+  ],
+  "supersedes": null,
+  "sequence": 72
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:square-plus",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Duplicate of an existing record. Already in the ledger (MMV-041, MMV-042, MMV-043) at the same monthly amounts. Canonical: MMV-042.",
+  "evidence": [
+   {
+    "url": "https://squareup.com/us/en/point-of-sale/software/pricing",
+    "shows": "$0/mo."
+   }
+  ],
+  "supersedes": null,
+  "sequence": 73
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:square-premium",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Duplicate of an existing record. Already in the ledger (MMV-041, MMV-042, MMV-043) at the same monthly amounts. Canonical: MMV-043.",
+  "evidence": [
+   {
+    "url": "https://squareup.com/us/en/point-of-sale/software/pricing",
+    "shows": "$0/mo."
+   }
+  ],
+  "supersedes": null,
+  "sequence": 74
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:gg-standard",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Conflicting information. Conflict resolved: the ledger had $24, the draft $28. The page shows $28 a month, or $24 a month billed annually. MMV-049 corrected to $28 with the annual figure in its basis. Canonical: MMV-049.",
+  "evidence": [
+   {
+    "url": "https://glossgenius.com/pricing",
+    "shows": "Standard $28 $24 / monthly Billed annually"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 75
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:gg-essentials",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Duplicate of an existing record. Same as the ledger: $168 a month, $148 billed annually. Canonical: MMV-054.",
+  "evidence": [
+   {
+    "url": "https://glossgenius.com/pricing",
+    "shows": "$168"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 76
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:gg-advanced",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Duplicate of an existing record. Same as the ledger: $298 a month, $248 billed annually. Canonical: MMV-055.",
+  "evidence": [
+   {
+    "url": "https://glossgenius.com/pricing",
+    "shows": "$298"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 77
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:gg-payroll",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for a founder decision. Price verified, but no need for payroll or reception exists. Whether to offer them to every practice is a founder decision (register E-14, E-17).",
+  "evidence": [
+   {
+    "url": "https://glossgenius.com/pricing",
+    "shows": "$40/month + $6/seat"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 78
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:gg-reception",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for a founder decision. Price verified, but no need for payroll or reception exists. Whether to offer them to every practice is a founder decision (register E-14, E-17).",
+  "evidence": [
+   {
+    "url": "https://glossgenius.com/pricing",
+    "shows": "$40/month + $6/seat"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 79
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:ar-essentials",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Duplicate of an existing record. Already in the ledger (MMV-052, MMV-053). Canonical: MMV-052.",
+  "evidence": [
+   {
+    "url": "https://www.aestheticrecord.com/pricing/",
+    "shows": "$15"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 80
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:ar-accelerator",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Duplicate of an existing record. Already in the ledger (MMV-052, MMV-053). Canonical: MMV-053.",
+  "evidence": [
+   {
+    "url": "https://www.aestheticrecord.com/pricing/",
+    "shows": "$15"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 81
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:workspace-flex",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Duplicate of an existing record. One record, MMV-057, whose basis already gives both the annual $7 and the flexible $8.40. Canonical: MMV-057.",
+  "evidence": [
+   {
+    "url": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans",
+    "shows": "Business Starter: $8.40 USD per user"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 82
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:workspace-annual",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Duplicate of an existing record. One record, MMV-057, whose basis already gives both the annual $7 and the flexible $8.40. Canonical: MMV-057.",
+  "evidence": [
+   {
+    "url": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans",
+    "shows": "Business Starter: $8.40 USD per user"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 83
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:voice-starter",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for a founder decision. Price verified; no business phone need exists. A founder decision (opsneed:communications).",
+  "evidence": [
+   {
+    "url": "https://knowledge.workspace.google.com/admin/voice/how-voice-billing-works",
+    "shows": "Google Voice Starter (add-on)"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 84
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:quo-starter",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for a founder decision. Price verified; no business phone need exists. A founder decision (opsneed:communications).",
+  "evidence": [
+   {
+    "url": "https://knowledge.workspace.google.com/admin/voice/how-voice-billing-works",
+    "shows": "Google Voice Starter (add-on)"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 85
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:gusto-simple",
+  "disposition": "unresolved",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Requires additional evidence. The Gusto pricing page answered 403 on December 1.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 86
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:gusto-plus",
+  "disposition": "unresolved",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Requires additional evidence. The Gusto pricing page answered 403 on December 1.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 87
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:qb-simple",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Duplicate of an existing record. Confirmed at $38 a month; the page now shows a different 3-month discount, recorded in the basis. Canonical: MMV-060.",
+  "evidence": [
+   {
+    "url": "https://quickbooks.intuit.com/pricing/",
+    "shows": "Simple Start Top pick for you $38"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 88
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:wave-starter",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. Free plan, published as a known $0, not as unknown. Canonical: MMV-098.",
+  "evidence": [
+   {
+    "url": "https://www.waveapps.com/pricing",
+    "shows": "STARTERPlan Just starting your business or looking for the basics? This is the place. $0"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 89
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:wave-pro",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. $19 a month billed monthly; the 3-month discount is not recorded as the price. Canonical: MMV-099.",
+  "evidence": [
+   {
+    "url": "https://www.waveapps.com/pricing",
+    "shows": "$19USD/month Billed monthly"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 90
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:zoho-free",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. Free with a $50K revenue threshold, recorded in its notes. Canonical: MMV-100.",
+  "evidence": [
+   {
+    "url": "https://www.zoho.com/us/books/pricing/",
+    "shows": "threshold of $50K"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 91
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:zoho-standard",
+  "disposition": "confirm",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. $20 a month, $15 billed annually. Canonical: MMV-101.",
+  "evidence": [
+   {
+    "url": "https://www.zoho.com/us/books/pricing/",
+    "shows": "STANDARD Efficiently organize your transactions, accounts, reports, and books $20 $15"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 92
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:ascp-professional",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for a founder decision. Price verified, but insurance is a requirement to confirm, not a purchase in her list. Whether to suggest a policy is a founder decision.",
+  "evidence": [
+   {
+    "url": "https://www.ascpskincare.com/liability-insurance-estheticians",
+    "shows": "$259 per year or $23 per month"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 93
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:ppib-medspa",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Quote-only or professional-account pricing. Priced by application only.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 94
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:mdco",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Quote-only or professional-account pricing. Starting-from or range prices for oversight services. A starting price is not an acquisition price, and whether she needs oversight is a regulatory question.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 95
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:accessplus-collab",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Quote-only or professional-account pricing. Starting-from or range prices for oversight services. A starting price is not an acquisition price, and whether she needs oversight is a regulatory question.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 96
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:accessplus-md",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Quote-only or professional-account pricing. Starting-from or range prices for oversight services. A starting price is not an acquisition price, and whether she needs oversight is a regulatory question.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 97
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:mso-full",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Quote-only or professional-account pricing. Starting-from or range prices for oversight services. A starting price is not an acquisition price, and whether she needs oversight is a regulatory question.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 98
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:mso-exams",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for qualified regulatory review. A listed price, but whether an exam service applies to her practice is a regulatory question.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 99
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-free|card_present_domestic",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+    "shows": "Tap, dip, or swipe: 2.6% + 15¢"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 100
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-free|online_or_invoice_card",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+    "shows": "Tap, dip, or swipe: 2.6% + 15¢"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 101
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-free|online_api_card",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+    "shows": "Tap, dip, or swipe: 2.6% + 15¢"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 102
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-free|manual_or_card_on_file",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+    "shows": "Tap, dip, or swipe: 2.6% + 15¢"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 103
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-free|invoice_ach",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+    "shows": "Tap, dip, or swipe: 2.6% + 15¢"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 104
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-free|api_ach",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+    "shows": "Tap, dip, or swipe: 2.6% + 15¢"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 105
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-free|afterpay",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+    "shows": "Tap, dip, or swipe: 2.6% + 15¢"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 106
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-plus|card_present_domestic",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+    "shows": "Tap, dip, or swipe: 2.6% + 15¢"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 107
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-plus|online_or_invoice_card",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+    "shows": "Tap, dip, or swipe: 2.6% + 15¢"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 108
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-plus|online_api_card",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+    "shows": "Tap, dip, or swipe: 2.6% + 15¢"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 109
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-plus|manual_or_card_on_file",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+    "shows": "Tap, dip, or swipe: 2.6% + 15¢"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 110
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-plus|invoice_ach",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+    "shows": "Tap, dip, or swipe: 2.6% + 15¢"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 111
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-plus|api_ach",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+    "shows": "Tap, dip, or swipe: 2.6% + 15¢"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 112
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-plus|afterpay",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+    "shows": "Tap, dip, or swipe: 2.6% + 15¢"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 113
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-premium|card_present_domestic",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+    "shows": "Tap, dip, or swipe: 2.6% + 15¢"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 114
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-premium|online_or_invoice_card",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+    "shows": "Tap, dip, or swipe: 2.6% + 15¢"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 115
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-premium|online_api_card",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+    "shows": "Tap, dip, or swipe: 2.6% + 15¢"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 116
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-premium|manual_or_card_on_file",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+    "shows": "Tap, dip, or swipe: 2.6% + 15¢"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 117
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-premium|invoice_ach",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+    "shows": "Tap, dip, or swipe: 2.6% + 15¢"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 118
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-premium|api_ach",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+    "shows": "Tap, dip, or swipe: 2.6% + 15¢"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 119
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-premium|afterpay",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+    "shows": "Tap, dip, or swipe: 2.6% + 15¢"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 120
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:gg-standard|card_present",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://glossgenius.com/payment-processing",
+    "shows": "2.4% + $0.15"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 121
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:gg-standard|invoice_card",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://glossgenius.com/payment-processing",
+    "shows": "2.4% + $0.15"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 122
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:gg-standard|bnpl",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://glossgenius.com/payment-processing",
+    "shows": "2.4% + $0.15"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 123
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:gg-essentials|card_present",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://glossgenius.com/payment-processing",
+    "shows": "2.4% + $0.15"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 124
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:gg-essentials|invoice_card",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://glossgenius.com/payment-processing",
+    "shows": "2.4% + $0.15"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 125
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:gg-essentials|bnpl",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://glossgenius.com/payment-processing",
+    "shows": "2.4% + $0.15"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 126
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:gg-advanced|card_present",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://glossgenius.com/payment-processing",
+    "shows": "2.4% + $0.15"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 127
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:gg-advanced|invoice_card",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://glossgenius.com/payment-processing",
+    "shows": "2.4% + $0.15"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 128
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:gg-advanced|bnpl",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://glossgenius.com/payment-processing",
+    "shows": "2.4% + $0.15"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 129
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:wave-starter|online_card_non_amex",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://www.waveapps.com/pricing",
+    "shows": "$19 USD/month"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 130
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:wave-starter|online_amex",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://www.waveapps.com/pricing",
+    "shows": "$19 USD/month"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 131
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:wave-pro|online_card_non_amex",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://www.waveapps.com/pricing",
+    "shows": "$19 USD/month"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 132
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:wave-pro|online_amex",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Verified and ready for publication. The rate is on the payment page, but the knowledge has no field for a percentage and fixed fee per transaction, and nothing to multiply it by without her volume (register E-40). Kept for when that exists.",
+  "evidence": [
+   {
+    "url": "https://www.waveapps.com/pricing",
+    "shows": "$19 USD/month"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 133
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|opsfee:ein",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for a founder decision. Free from the IRS, verified; there is no record type for a government filing (register E-40).",
+  "evidence": [
+   {
+    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+    "shows": "You never have to pay a fee for an EIN."
+   }
+  ],
+  "supersedes": null,
+  "sequence": 134
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|opsfee:ri-llc-formation",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for a founder decision. Rhode Island amounts verified, but they apply only to a Rhode Island LLC, which is her accountant's and her decision; no record type for a state fee (register E-40).",
+  "evidence": [
+   {
+    "url": "https://www.sos.ri.gov/divisions/business-services/business-basics/costs-and-fees",
+    "shows": "$150"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 135
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|opsfee:ri-llc-report",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for a founder decision. Rhode Island amounts verified, but they apply only to a Rhode Island LLC, which is her accountant's and her decision; no record type for a state fee (register E-40).",
+  "evidence": [
+   {
+    "url": "https://www.sos.ri.gov/divisions/business-services/business-basics/costs-and-fees",
+    "shows": "$150"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 136
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|opsfee:ri-llc-minimum-tax",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for a founder decision. Rhode Island amounts verified, but they apply only to a Rhode Island LLC, which is her accountant's and her decision; no record type for a state fee (register E-40).",
+  "evidence": [
+   {
+    "url": "https://www.sos.ri.gov/divisions/business-services/business-basics/costs-and-fees",
+    "shows": "$150"
+   }
+  ],
+  "supersedes": null,
+  "sequence": 137
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|opsfee:ma-llc-formation",
+  "disposition": "unresolved",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Requires additional evidence. The government pages were blocked or recorded with nothing to check; the amounts are indexed observations only.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 138
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|opsfee:ma-llc-report",
+  "disposition": "unresolved",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Requires additional evidence. The government pages were blocked or recorded with nothing to check; the amounts are indexed observations only.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 139
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|opsfee:fl-llc-formation",
+  "disposition": "unresolved",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Requires additional evidence. The government pages were blocked or recorded with nothing to check; the amounts are indexed observations only.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 140
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|opsfee:fl-llc-report",
+  "disposition": "unresolved",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Requires additional evidence. The government pages were blocked or recorded with nothing to check; the amounts are indexed observations only.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 141
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|opsfee:fl-llc-report-late",
+  "disposition": "unresolved",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Requires additional evidence. The government pages were blocked or recorded with nothing to check; the amounts are indexed observations only.",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 142
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|opsneed:banking",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for a founder decision. A proposed rule for when a business job applies to her, not a fact to verify. Which jobs apply to every practice is the founder's decision (register E-14).",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 143
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|opsneed:entity-renewal",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for a founder decision. A proposed rule for when a business job applies to her, not a fact to verify. Which jobs apply to every practice is the founder's decision (register E-14).",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 144
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|opsneed:professional-oversight",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for a founder decision. A proposed rule for when a business job applies to her, not a fact to verify. Which jobs apply to every practice is the founder's decision (register E-14).",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 145
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|opsneed:insurance",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for a founder decision. A proposed rule for when a business job applies to her, not a fact to verify. Which jobs apply to every practice is the founder's decision (register E-14).",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 146
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|opsneed:payroll",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for a founder decision. A proposed rule for when a business job applies to her, not a fact to verify. Which jobs apply to every practice is the founder's decision (register E-14).",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 147
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|opsneed:communications",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for a founder decision. A proposed rule for when a business job applies to her, not a fact to verify. Which jobs apply to every practice is the founder's decision (register E-14).",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 148
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|opsneed:payment-cost",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for a founder decision. A proposed rule for when a business job applies to her, not a fact to verify. Which jobs apply to every practice is the founder's decision (register E-14).",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 149
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|opsneed:bookkeeping",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for a founder decision. A proposed rule for when a business job applies to her, not a fact to verify. Which jobs apply to every practice is the founder's decision (register E-14).",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 150
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|opsneed:contract-risk",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for a founder decision. A proposed rule for when a business job applies to her, not a fact to verify. Which jobs apply to every practice is the founder's decision (register E-14).",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 151
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|opsneed:maintenance",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for a founder decision. A proposed rule for when a business job applies to her, not a fact to verify. Which jobs apply to every practice is the founder's decision (register E-14).",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 152
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|opsneed:privacy",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for a founder decision. A proposed rule for when a business job applies to her, not a fact to verify. Which jobs apply to every practice is the founder's decision (register E-14).",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 153
+ },
+ {
+  "runId": "consolidation-2026-12-01-owner-review",
+  "eventId": "consolidation-2026-12-01-owner-review|opsneed:staff",
+  "disposition": "hold",
+  "reviewedBy": "Claude",
+  "reviewedOn": "2026-12-01",
+  "reason": "Held for a founder decision. A proposed rule for when a business job applies to her, not a fact to verify. Which jobs apply to every practice is the founder's decision (register E-14).",
+  "evidence": [],
+  "supersedes": null,
+  "sequence": 154
+ }
+]

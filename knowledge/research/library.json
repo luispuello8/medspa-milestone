@@ -1,6 +1,6 @@
 {
   "schemaVersion": "library-2",
-  "id": "2026-12-01.library.9",
+  "id": "2026-12-01.library.10",
   "note": "The shared research library. Records point at each other by id. Rules and how to add to it: docs/contracts/knowledge-library.md. Filled from the drafts on chatgpt/candle-01-relational-research (cd68676, 302f611); what was and was not promoted is in docs/contracts/candle-01-research-review.md.",
   "sources": [
     {
@@ -108,9 +108,9 @@
     {
       "id": "src:skinpen-us",
       "url": "https://info.skinpen.com/dna",
-      "readOn": "2026-11-30",
+      "readOn": "2026-12-01",
       "shows": [
-        "BECOME A PROVIDER"
+        "Become a SkinPen Provider"
       ]
     },
     {
@@ -162,9 +162,9 @@
     {
       "id": "src:celluma-professionals",
       "url": "https://www.celluma.com/pages/for-professionals",
-      "readOn": "2026-11-30",
+      "readOn": "2026-12-01",
       "shows": [
-        "on top of professional pricing",
+        "professional pricing",
         "Register To Unlock Your Deal"
       ]
     },
@@ -450,6 +450,172 @@
         "There is no opening or reorder minimum.",
         "Submit your business and resale information for review and private pricing access."
       ]
+    },
+    {
+      "id": "src:zemits-jolipeel",
+      "url": "https://zemits.com/products/zemits-jolipeel",
+      "readOn": "2026-12-01",
+      "shows": [
+        "104823",
+        "$1,290.00"
+      ]
+    },
+    {
+      "id": "src:zemits-quidion-lite-pro",
+      "url": "https://zemits.com/products/zemits-quidion-lite-pro",
+      "readOn": "2026-12-01",
+      "shows": [
+        "311239111",
+        "$22,990.00"
+      ]
+    },
+    {
+      "id": "src:zemits-quidion-ng",
+      "url": "https://zemits.com/products/zemits-quidion-ng",
+      "readOn": "2026-12-01",
+      "shows": [
+        "3112425",
+        "$28,800.00"
+      ]
+    },
+    {
+      "id": "src:zemits-light-expert-pro",
+      "url": "https://zemits.com/products/zemits-light-expert-pro",
+      "readOn": "2026-12-01",
+      "shows": [
+        "40625",
+        "$17,900.00"
+      ]
+    },
+    {
+      "id": "src:zemits-duocratus-pro",
+      "url": "https://zemits.com/products/zemits-duocratus-pro",
+      "readOn": "2026-12-01",
+      "shows": [
+        "1119219",
+        "$29,900.00"
+      ]
+    },
+    {
+      "id": "src:diamondtome-products",
+      "url": "https://www.diamondtomepro.com/products/",
+      "readOn": "2026-12-01",
+      "shows": [
+        "DT2 Skin Resurfacing System",
+        "DiamondTome Wands"
+      ]
+    },
+    {
+      "id": "src:diamondtome-care",
+      "url": "https://www.diamondtomepro.com/resources/cleaning-and-sterilization/",
+      "readOn": "2026-12-01",
+      "shows": [
+        "DiamondTome HEPA Filter"
+      ]
+    },
+    {
+      "id": "src:candela-gentlemax-part",
+      "url": "https://shop.candelamedical.com/products/dcd-hand-piece-medium-spot-gmpp",
+      "readOn": "2026-12-01",
+      "shows": [
+        "GentleMax Pro Plus",
+        "7123-CE-0632",
+        "Sign in to Continue"
+      ]
+    },
+    {
+      "id": "src:sciton-mjoule",
+      "url": "https://sciton.com/mjoule-with-super-moxi/",
+      "readOn": "2026-12-01",
+      "shows": [
+        "BBL HEROic",
+        "Super MOXI",
+        "dual-module platform"
+      ]
+    },
+    {
+      "id": "src:btl-neo",
+      "url": "https://bodybybtl.com/solutions/emsculpt-neo",
+      "readOn": "2026-12-01",
+      "shows": [
+        "Large Applicator",
+        "Edge Applicator",
+        "Small Applicator"
+      ]
+    },
+    {
+      "id": "src:btl-request",
+      "url": "https://bodybybtl.com/request-info",
+      "readOn": "2026-12-01",
+      "shows": [
+        "BTL Industries",
+        "licensed practitioner"
+      ]
+    },
+    {
+      "id": "src:cutera-truflex",
+      "url": "https://cutera.com/us-en/products/truflex/",
+      "readOn": "2026-12-01",
+      "shows": [
+        "truFlex, a muscle-stimulating device"
+      ]
+    },
+    {
+      "id": "src:allergan-ordering",
+      "url": "https://www.allerganaesthetics.com/providers/placing-an-order",
+      "readOn": "2026-12-01",
+      "shows": [
+        "After establishing an account with Allergan Aesthetics",
+        "Allergan Direct",
+        "BOTOX Cosmetic (onabotulinumtoxinA)"
+      ]
+    },
+    {
+      "id": "src:dbh-opening-packages",
+      "url": "https://pro.dermaestheticsusa.com/collections/opening-packages",
+      "readOn": "2026-12-01",
+      "shows": [
+        "Discovery Treatment Kit",
+        "Wholesale Opening Package",
+        "Elite Opening Package",
+        "No account needed to order"
+      ]
+    },
+    {
+      "id": "src:delasco-mandelic-30",
+      "url": "https://www.delasco.com/products/skin-therapeutic-mandelic-acid-30-4-oz-1",
+      "readOn": "2026-12-01",
+      "shows": [
+        "SC-124",
+        "$75.99"
+      ]
+    },
+    {
+      "id": "src:delasco-glycolic-30",
+      "url": "https://www.delasco.com/products/skin-therapeutic-glycolic-acid-30-4-oz",
+      "readOn": "2026-12-01",
+      "shows": [
+        "SC-106",
+        "$42.99"
+      ]
+    },
+    {
+      "id": "src:vi-peel-faq",
+      "url": "https://vipeel.com/pages/vi-peel-faq",
+      "readOn": "2026-12-01",
+      "shows": [
+        "trained VI provider",
+        "Precision Plus"
+      ]
+    },
+    {
+      "id": "src:skinact-diamond-unit",
+      "url": "https://www.spaandequipment.com/products/diamond-microdermabrasion-skin-care-unit",
+      "readOn": "2026-12-01",
+      "shows": [
+        "Diamond Microdermabrasion Skin Care Unit",
+        "$899.00"
+      ]
     }
   ],
   "brands": [
@@ -566,12 +732,14 @@
       "name": "Candela",
       "kind": "device",
       "ledger": [
-        "MMV-079"
+        "MMV-079",
+        "MMV-086"
       ],
       "account": "Sold in the United States through their team, by quote. Their page also offers financing.",
       "sources": [
         "src:candela-exceed",
-        "src:candela-exceed-financing"
+        "src:candela-exceed-financing",
+        "src:candela-gentlemax-part"
       ],
       "status": "published"
     },
@@ -630,11 +798,17 @@
         "MMV-008",
         "MMV-009",
         "MMV-010",
-        "MMV-011"
+        "MMV-011",
+        "MMV-023",
+        "MMV-024",
+        "MMV-082",
+        "MMV-084",
+        "MMV-085"
       ],
       "account": "Sold from their own site, with prices listed. Sales are frequent, so note the regular price.",
       "sources": [
-        "src:zemits-hydro"
+        "src:zemits-hydro",
+        "src:zemits-quidion-lite-pro"
       ],
       "status": "published"
     },
@@ -670,11 +844,13 @@
       "name": "SkinAct",
       "kind": "device",
       "ledger": [
-        "MMV-012"
+        "MMV-012",
+        "MMV-016"
       ],
       "account": "Sold from the Spa & Equipment site, with prices listed.",
       "sources": [
-        "src:skinact-hydro"
+        "src:skinact-hydro",
+        "src:skinact-diamond-unit"
       ],
       "status": "published"
     },
@@ -742,6 +918,116 @@
       "account": "Their page says there is no opening or reorder minimum. You apply with your business details to see wholesale prices.",
       "sources": [
         "src:simple-body"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "brand:sciton",
+      "name": "Sciton",
+      "kind": "device",
+      "ledger": [
+        "MMV-025"
+      ],
+      "account": "Sold by quote. The platform takes modules, so the quote names which ones are included.",
+      "sources": [
+        "src:sciton-mjoule"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "brand:diamondtome",
+      "name": "DiamondTome",
+      "kind": "device",
+      "ledger": [
+        "MMV-083"
+      ],
+      "account": "Sold by quote from the maker, Altair Instruments.",
+      "sources": [
+        "src:diamondtome-products",
+        "src:diamondtome-care"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "brand:btl",
+      "name": "BTL",
+      "kind": "device",
+      "ledger": [
+        "MMV-087"
+      ],
+      "account": "Sold to licensed practitioners through a request to BTL, by quote.",
+      "sources": [
+        "src:btl-neo",
+        "src:btl-request"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "brand:cutera",
+      "name": "Cutera",
+      "kind": "device",
+      "ledger": [
+        "MMV-088"
+      ],
+      "account": "Sold by quote.",
+      "sources": [
+        "src:cutera-truflex"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "brand:allergan",
+      "name": "Allergan Aesthetics",
+      "kind": "supplies",
+      "ledger": [
+        "MMV-089"
+      ],
+      "account": "You order through Allergan Direct once your account is set up. Prices show only to account holders.",
+      "sources": [
+        "src:allergan-ordering"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "brand:dbh",
+      "name": "Dermaesthetics Beverly Hills",
+      "kind": "skincare",
+      "ledger": [
+        "MMV-092",
+        "MMV-093",
+        "MMV-094"
+      ],
+      "account": "Licensed professionals can order opening packages without an account. Prices are listed.",
+      "sources": [
+        "src:dbh-opening-packages"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "brand:skin-therapeutic",
+      "name": "Skin Therapeutic",
+      "kind": "skincare",
+      "ledger": [
+        "MMV-090",
+        "MMV-091"
+      ],
+      "account": "Sold through Delasco to licensed professionals, with prices listed.",
+      "sources": [
+        "src:delasco-mandelic-30",
+        "src:delasco-glycolic-30"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "brand:vi-peel",
+      "name": "VI Peel",
+      "kind": "skincare",
+      "ledger": [
+        "MMV-095"
+      ],
+      "account": "For trained VI providers. Ask the maker how to become one and for the price per peel.",
+      "sources": [
+        "src:vi-peel-faq"
       ],
       "status": "published"
     }
@@ -1794,6 +2080,126 @@
       "need": "skincare",
       "treatments": [],
       "relation": "explore"
+    },
+    {
+      "subject": "brand:skinact",
+      "service": "skin",
+      "need": "microderm-device",
+      "treatments": [
+        "trt:microdermabrasion"
+      ],
+      "relation": "system"
+    },
+    {
+      "subject": "brand:zemits",
+      "service": "skin",
+      "need": "microderm-device",
+      "treatments": [
+        "trt:microdermabrasion"
+      ],
+      "relation": "system"
+    },
+    {
+      "subject": "brand:diamondtome",
+      "service": "skin",
+      "need": "microderm-device",
+      "treatments": [
+        "trt:microdermabrasion"
+      ],
+      "relation": "system"
+    },
+    {
+      "subject": "brand:zemits",
+      "service": "devices",
+      "need": "laser-hair",
+      "treatments": [
+        "trt:laser-hair-removal"
+      ],
+      "relation": "system"
+    },
+    {
+      "subject": "brand:candela",
+      "service": "devices",
+      "need": "laser-hair",
+      "treatments": [
+        "trt:laser-hair-removal"
+      ],
+      "relation": "system"
+    },
+    {
+      "subject": "brand:zemits",
+      "service": "devices",
+      "need": "ipl-device",
+      "treatments": [
+        "trt:ipl"
+      ],
+      "relation": "system"
+    },
+    {
+      "subject": "brand:sciton",
+      "service": "devices",
+      "need": "ipl-device",
+      "treatments": [
+        "trt:ipl"
+      ],
+      "relation": "system"
+    },
+    {
+      "subject": "brand:sciton",
+      "service": "devices",
+      "need": "resurfacing-laser",
+      "treatments": [
+        "trt:laser-resurfacing"
+      ],
+      "relation": "system"
+    },
+    {
+      "subject": "brand:btl",
+      "service": "body",
+      "need": "muscle-device",
+      "treatments": [
+        "trt:muscle-stimulation"
+      ],
+      "relation": "system"
+    },
+    {
+      "subject": "brand:cutera",
+      "service": "body",
+      "need": "muscle-device",
+      "treatments": [
+        "trt:muscle-stimulation"
+      ],
+      "relation": "system"
+    },
+    {
+      "subject": "brand:allergan",
+      "service": "inject",
+      "need": "neurotoxin-stock",
+      "treatments": [
+        "trt:neurotoxin"
+      ],
+      "relation": "explore"
+    },
+    {
+      "subject": "brand:dbh",
+      "service": "peels",
+      "need": "peel-stock",
+      "treatments": [],
+      "relation": "explore"
+    },
+    {
+      "subject": "brand:skin-therapeutic",
+      "service": "peels",
+      "need": "peel-stock",
+      "treatments": [],
+      "relation": "explore"
+    },
+    {
+      "subject": "brand:vi-peel",
+      "service": "peels",
+      "need": "peel-stock",
+      "treatments": [],
+      "relation": "explore"
     }
   ],
   "relations": [
@@ -1977,7 +2383,8 @@
       "status": "held",
       "treatment": "trt:signature",
       "minutes": 60,
-      "withheld": "No price was on the page on 2026-11-30."
+      "withheld": "No price was on the page on 2026-11-30.",
+      "readOn": "2026-12-01"
     },
     {
       "id": "price:mint",
@@ -2100,7 +2507,7 @@
       "basis": "A 60-minute visit",
       "source": "https://www.medbeautyla.com/pricing",
       "from": true,
-      "withheld": "The draft gave $335. The page shows \"$355+\", a starting price, which is not comparable to a fixed one.",
+      "withheld": "On 2026-12-01 the menu shows $355+, a starting price. A published menu price is never a from price. Kept for the record; read again at the next audit.",
       "status": "held",
       "treatment": "trt:acne",
       "minutes": 60
@@ -2375,7 +2782,7 @@
       "source": "https://miamibluespa.com/menu",
       "note": "A 45-minute facial with 30 minutes of LED.",
       "status": "published",
-      "readOn": "2026-11-30",
+      "readOn": "2026-12-01",
       "treatment": "trt:led",
       "minutes": 75
     },
