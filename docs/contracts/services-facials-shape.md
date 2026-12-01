@@ -49,13 +49,13 @@ Under a line, a curated set of **products**, about 8 to 15, chosen for a treatme
 | Name | As the brand writes it |
 | Category | Cleanser, enzyme or exfoliant, mask, serum, moisturiser, SPF, tool, kit |
 | For | One line in plain words: cleansing, exfoliation, hydration, calming |
-| Price | The published retail price where the brand shows one; otherwise **account** (shown after login) or unknown. Never an invented wholesale price |
+| Price | The published price, which for most lines is the retail price the brand shows. **A product with no published price is not included** (founder, December 1). Professional pricing is said to come with an account, never invented |
 | Picture | Only with rights we have; otherwise the line's approved illustration |
 | Source, date checked | As for every record |
 
 Money rule (unchanged): a product with an account or unknown price is collected and listed, and counts as unpriced, never as zero and never as a guess.
 
-What we hold today for facials: the lines and their account terms; bundles and kits (Circadia's signature-facial bundles and sample kit, Skin Script's Pro Bundles and Discovery Kit, Face Reality's training); and priced equipment. **Individual products under a line do not exist yet.** That is research (section 8).
+Which lines to start with: the most prominent, not a thousand; a line whose products have no published price is left out until it does. What we hold today for facials: the lines and their account terms; bundles and kits (Circadia's signature-facial bundles and sample kit, Skin Script's Pro Bundles and Discovery Kit, Face Reality's training); and priced equipment. **Individual products under a line do not exist yet.** That is research (section 8).
 
 ## 5. Her collection (mostly exists)
 
@@ -102,7 +102,7 @@ The summary at the end of Discover and collect, which Build, Money and the menu 
 
 **Founder decisions, open:**
 1. The offerings field: a new saved field, and her plan's format rises with it.
-2. The four lines we know but have not priced (IMAGE, ID Skin, Christina, Simple Body): show as "explore on their site" cards, or hide until priced.
+2. **Decided (December 1):** a line or product with no published price is not included. Whether IMAGE, ID Skin, Christina and Simple Body publish prices is a research check, not a decision.
 3. The tab: Services needs one of the five slots on the phone bar.
 
 ## 9. The walk that will decide it is done (facials)
