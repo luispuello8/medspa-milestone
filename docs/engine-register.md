@@ -78,7 +78,7 @@ These are in [contracts/adaptive-journey-review.md](contracts/adaptive-journey-r
 
 ### What I ran and what I only read
 
-- **Ran:** the whole suite, `npm test`: 370 tests, 369 pass. The one failure is expected: `release-manifest.json` still says engine 1.7.2 and guide 15, and build numbering belongs to the session that deploys. `npm run guide:check` passes. The 29 scenario tests were also run against engine 1.7.2 to confirm they catch what they claim: ten fail there.
+- **Ran:** the whole suite, `npm test`: 371 tests, 370 pass. The one failure is expected: `release-manifest.json` still says engine 1.7.2 and guide 15, and build numbering belongs to the session that deploys. `npm run guide:check` passes. The 29 scenario tests were also run against engine 1.7.2 to confirm they catch what they claim: ten fail there.
 - **Read only:** the companion's use of engine output (E-12, E-13, E-20), by searching the files. No browser was run in this audit. No screen file was changed.
 - **Not checked:** the older workspace (`launch-guide-view.js`) beyond its tests, and the PDF beyond its tests.
 
