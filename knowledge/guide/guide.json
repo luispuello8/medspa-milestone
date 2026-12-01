@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-11-30.guide.15",
+  "id": "2026-12-01.guide.16",
   "reviewBy": "2027-05-29",
   "areas": [
     {
@@ -1844,7 +1844,8 @@
           {
             "role": [
               "esthetician",
-              "other"
+              "other",
+              "unsure"
             ]
           },
           {
@@ -1867,7 +1868,8 @@
             "role": [
               "rn",
               "esthetician",
-              "other"
+              "other",
+              "unsure"
             ]
           },
           {
@@ -1890,7 +1892,8 @@
             "role": [
               "rn",
               "esthetician",
-              "other"
+              "other",
+              "unsure"
             ]
           },
           {
@@ -1918,7 +1921,9 @@
             "role": [
               "np",
               "rn",
-              "pa"
+              "pa",
+              "other",
+              "unsure"
             ]
           },
           {
@@ -1957,7 +1962,8 @@
       "appliesWhen": {
         "role": [
           "esthetician",
-          "other"
+          "other",
+          "unsure"
         ]
       }
     },
@@ -2461,7 +2467,13 @@
         "Medical microneedling"
       ],
       "art": "pen",
-      "why": "The device itself, plus a new tip or cartridge for every treatment. Ask for the manufacturer instructions and a current quote."
+      "why": "The device itself, plus a new tip or cartridge for every treatment. Ask for the manufacturer instructions and a current quote.",
+      "ownedWhen": {
+        "answer": {
+          "q": "microDevice",
+          "is": "owned"
+        }
+      }
     },
     {
       "id": "booking",
@@ -2477,7 +2489,13 @@
       ],
       "art": "calendar",
       "decision": "dec:booking",
-      "why": "Clients book themselves and pay you in one place."
+      "why": "Clients book themselves and pay you in one place.",
+      "ownedWhen": {
+        "has": {
+          "q": "digital",
+          "value": "booking"
+        }
+      }
     },
     {
       "id": "records",
@@ -2491,7 +2509,23 @@
         "Clinical practice platform"
       ],
       "art": "chart",
-      "why": "Consent forms and treatment notes for clinical services. Some of these also do booking."
+      "why": "Consent forms and treatment notes for clinical services. Some of these also do booking.",
+      "ownedWhen": {
+        "all": [
+          {
+            "has": {
+              "q": "digital",
+              "value": "booking"
+            }
+          },
+          {
+            "answer": {
+              "q": "platform",
+              "is": "ar"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "email",
@@ -2507,7 +2541,13 @@
       ],
       "art": "mail",
       "decision": "dec:email",
-      "why": "An address on your own name looks established and keeps business mail apart."
+      "why": "An address on your own name looks established and keeps business mail apart.",
+      "ownedWhen": {
+        "has": {
+          "q": "digital",
+          "value": "email"
+        }
+      }
     },
     {
       "id": "books",

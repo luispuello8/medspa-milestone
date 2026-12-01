@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.2';
+  var VERSION = '1.7.3';
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var arr = function (v) { return Array.isArray(v) ? v : []; };
   var obj = function (v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; };
@@ -257,11 +257,13 @@
       if (!TIERS[n.tier]) errors.push('need ' + n.id + ': unknown tier');
       if (!Array.isArray(n.services) || !n.services.length) errors.push('need ' + n.id + ': services required');
       if (n.decision && !decisions[n.decision]) errors.push('need ' + n.id + ': unknown decision');
+      cond(n.ownedWhen, 'need ' + n.id + ' ownedWhen');
     });
     arr(obj(k.catalog).records).forEach(function (r) {
       if (!r || typeof r.id !== 'string' || !/^MMV-\d{3}$/.test(r.id)) { errors.push('catalog: invalid id'); return; }
       catIds[r.id] = true; url(r.source, r.id + ' source'); url(r.photo, r.id + ' photo');
       ['upfront', 'monthly', 'regular'].forEach(function (key) { if (r[key] !== null && !(typeof r[key] === 'number' && r[key] >= 0)) errors.push(r.id + ': ' + key + ' must be a number or null'); });
+      if (r.partial !== undefined && r.partial !== true) errors.push(r.id + ': partial is true or left out');
     });
     var serviceIds = Object.create(null), treatmentIds = Object.create(null);
     arr(k.services).forEach(function (sv) {
@@ -417,28 +419,33 @@
 
   /* Her opening list: every need her services create, the state each one is in, and the
      checked options for it. */
-  function buildShop(k, answers, menu, progress, choiceLabels, promote, asOf) {
+  function buildShop(k, answers, menu, progress, choiceLabels, promote, asOf, listed) {
     promote = promote || {};
     /* A quote with a last day stops counting the day after. It is never replaced by a listed price. */
     var lapsed = function (x) { return !!x && typeof x.quote === 'number' && isDate(x.validUntil) && isDate(asOf) && x.validUntil < asOf; };
     var cat = obj(k.catalog), records = arr(cat.records), index = Object.create(null);
     records.forEach(function (r) { index[r.id] = r; });
-    var now = menu.done ? menu.now.map(function (m) { return m.id; }) : arr(answers.services).slice();
-    var later = menu.done ? menu.later.map(function (m) { return m.id; }) : [];
+    var now = listed ? listed.now : menu.done ? menu.now.map(function (m) { return m.id; }) : arr(answers.services).slice();
+    var later = listed ? listed.later : menu.done ? menu.later.map(function (m) { return m.id; }) : [];
     var owned = arr(answers.owned);
     var serviceName = Object.create(null); arr(k.services).forEach(function (sv) { serviceName[sv.id] = sv.name; });
     /* Money she paid, or an order she placed, keeps a need on her list whatever her plan says now. */
     var paidFor = function (n) { var b = progress.buy[n.id]; return !!b && (typeof b.paid === 'number' || b.status === 'ordered' || b.status === 'received' || own(b, 'listed')); };
-    var needs = arr(k.needs).filter(function (n) { return paidFor(n) || arr(n.services).some(function (s) { return now.indexOf(s) >= 0 || later.indexOf(s) >= 0; }); }).map(function (n) {
+    /* A need is on her list when one of her services brings it, when money is committed to it, or when
+       she made its choice in her journey. A choice she made never disappears from her list or her money. */
+    var onMenu = function (n) { return arr(n.services).some(function (s) { return now.indexOf(s) >= 0 || later.indexOf(s) >= 0; }); };
+    var viaChoice = function (n) { return !!n.decision && !!choiceLabels[n.decision]; };
+    var needs = arr(k.needs).filter(function (n) { return paidFor(n) || onMenu(n) || viaChoice(n); }).map(function (n) {
       var tier = promote[n.id] && n.tier === 'later' ? 'essential' : n.tier;
-      var waits = !arr(n.services).some(function (s) { return now.indexOf(s) >= 0; });
+      var waits = onMenu(n) ? !arr(n.services).some(function (s) { return now.indexOf(s) >= 0; }) : !viaChoice(n);
       var b = progress.buy[n.id] || null, hint = choiceLabels[n.decision] || '';
       var products = records.filter(function (r) { return arr(n.cats).indexOf(r.category) >= 0; }).map(function (r) {
         var first = hint ? hint.toLowerCase().replace(/^an? /, '').split(' ')[0] : '';
         return { id: r.id, record: r, price: priceAt(r, asOf), match: !!first && (r.vendor + ' ' + r.product).toLowerCase().indexOf(first) >= 0, chosen: !!b && b.product === r.id };
       }).sort(function (x, y) { return (y.match - x.match) || (rank(x.price) - rank(y.price)); });
       var record = b && b.product && b.product !== 'other' ? index[b.product] || null : null;
-      var fromAnswers = !!n.owned && owned.indexOf(n.owned) >= 0;
+      /* What the assessment already told us she has: a ticked item, or an answer the need names. */
+      var fromAnswers = (!!n.owned && owned.indexOf(n.owned) >= 0) || (!!n.ownedWhen && evaluate(n.ownedWhen, { answers: answers }));
       var state = waits ? 'waits' : b ? b.status : fromAnswers ? 'owned' : 'open';
       /* An order she placed is a commitment whatever her plan says now. It goes on counting while its
          service waits, at the amount it was placed at. */
@@ -453,7 +460,9 @@
       else if (live && b && typeof b.quote === 'number') cost = { kind: 'quote', value: b.quote, monthly: 0 };
       // The listed price on the day she ordered, kept with the order. Later research never rewrites it.
       else if (b && own(b, 'listed') && (b.orderedOn || committed)) cost = { kind: 'listed-paid', value: b.listed, monthly: 0, promo: null, stale: false, checkedOn: b.orderedOn || '' };
-      else if (live && pr && pr.kind !== 'quote') cost = { kind: committed ? 'listed-paid' : 'listed', value: pr.upfront || 0, monthly: 0, promo: pr.promo === null || pr.promo === undefined ? null : pr.promo, stale: pr.stale && !committed, checkedOn: pr.checkedOn };
+      else if (live && pr && pr.kind !== 'quote') cost = { kind: committed ? 'listed-paid' : 'listed', value: pr.upfront || 0, monthly: 0, promo: pr.promo === null || pr.promo === undefined ? null : pr.promo, stale: pr.stale && !committed, checkedOn: pr.checkedOn,
+        /* The number is real and it is not the whole cost: the first payment of a lease, or a fee with the goods extra. */
+        partial: pr.kind === 'lease' ? 'lease' : record.partial === true ? 'part' : '' };
       else if (live) cost = { kind: 'unknown', value: null, monthly: 0 };
       if (live && !held && pr && pr.monthly) cost.monthly = pr.monthly;
       var candidates = Object.keys(progress.compare[n.id] || {}).filter(function (pid) { return index[pid] && !(b && b.product === pid); }).map(function (pid) { var c = progress.compare[n.id][pid]; return { id: pid, record: index[pid], price: priceAt(index[pid], asOf), quote: own(c, 'quote') ? c.quote : null, quotedOn: c.quotedOn || '', validUntil: c.validUntil || '', expired: lapsed(c), note: c.note || '' }; });
@@ -489,7 +498,7 @@
         name: b && b.product === 'other' ? b.name || 'Your own choice' : record ? record.vendor.split(' / ')[0] + ' ' + record.product : '',
         buy: b ? buyOut(b) : null, committed: committed, held: held, conflicts: conflicts, retired: false,
         quoteExpired: quoteExpired, candidates: candidates, comparison: comparison,
-        cost: cost, priced: products.some(function (p) { return p.price.kind !== 'quote'; }),
+        cost: cost, priced: products.some(function (p) { return p.price.kind !== 'quote'; }), coveredBy: '',
         late: !!(b && b.eta && progress.openingDate && b.eta > progress.openingDate && state !== 'received')
       };
     });
@@ -500,12 +509,21 @@
       var b = progress.buy[id], placed = !!b.orderedOn || b.status === 'ordered' || b.status === 'received', value = typeof b.paid === 'number' ? b.paid : own(b, 'listed') ? b.listed : null;
       if (listedNeed[id] || !placed || value === null) return;
       var record = b.product && b.product !== 'other' ? index[b.product] || null : null;
-      needs.push({ id: id, group: '', title: 'An earlier purchase', tier: 'later', tierLabel: TIERS.later, promoted: false, art: '', why: '', decision: '', choice: '', ownable: false,
+      needs.push({ id: id, group: '', title: 'An earlier purchase', tier: 'later', tierLabel: TIERS.later, promoted: false, art: '', why: '', decision: '', choice: '', ownable: false, coveredBy: '',
         state: 'dropped', fromAnswers: false, waitsFor: [], products: [], product: record ? { id: record.id, record: record, price: priceAt(record, asOf), supplies: [] } : null,
         name: b.product === 'other' ? b.name || 'Your own choice' : record ? record.vendor.split(' / ')[0] + ' ' + record.product : '',
         buy: buyOut(b), committed: b.status === 'ordered' || b.status === 'received', held: false, conflicts: [], retired: true, quoteExpired: false, candidates: [],
         comparison: { options: [], quotes: 0, lowest: '', complete: false, waitingOn: [], reason: 'one-option' },
         cost: { kind: typeof b.paid === 'number' ? 'paid' : 'listed-paid', value: value, monthly: 0 }, priced: false, late: false });
+    });
+    /* A tool she chose for one job may already do another. That second job is not offered again:
+       it is marked as covered, by name, and left for her to confirm. */
+    var chosenTools = needs.filter(function (n) { return n.group === 'software' && n.product && ['researching', 'awaiting', 'quoted', 'ordered', 'received'].indexOf(n.state) >= 0; });
+    JOBS.forEach(function (j) {
+      var target = needs.find(function (n) { return n.id === j[2] && n.state === 'open'; });
+      if (!target || target.coveredBy) return;
+      var by = chosenTools.find(function (n) { return n.id !== target.id && covers(n.product.record).indexOf(j[0]) >= 0; });
+      if (by && JOB_OF[target.id] === j[0]) target.coveredBy = by.name;
     });
     var groups = arr(k.needGroups).map(function (g) { return { id: g[0], name: g[1], needs: needs.filter(function (n) { return n.group === g[0]; }) }; }).filter(function (g) { return g.needs.length; });
     var conflicts = needs.reduce(function (list, n) { return list.concat(n.conflicts); }, []);
@@ -523,6 +541,7 @@
       var put = function (g, why) { groups[g].push({ id: n.id, title: n.title, state: n.state, tier: n.tier, why: why }); };
       if (arr(n.conflicts).length) put('review', n.conflicts[0].text);
       else if (n.state === 'owned') put('alreadyHave', 'You already have it.');
+      else if (n.coveredBy) put('alreadyHave', n.coveredBy + ' already lists this. Check that it does what you need.');
       else if (n.state === 'received') put('alreadyHave', 'It has arrived.');
       else if (n.state === 'ordered') put('review', n.late ? 'Ordered, and due after your opening date.' : 'Ordered. Check it when it arrives.');
       else if (n.quoteExpired) put('review', 'Your quote has run out. Ask them to confirm the price.');
@@ -543,6 +562,9 @@
      count. A job with two tools is a question to check; a job with none is a gap. */
   var WEB_PAGE = { GlossGenius: true, Square: true };
   var JOBS = [['email', 'Business email', 'email'], ['booking', 'Online booking', 'booking'], ['payments', 'Card payments', 'booking'], ['clinical records', 'Clinical records', 'records'], ['booking page', 'A booking page clients can find', 'booking']];
+  var JOB_OF = { email: 'email', booking: 'booking', records: 'clinical records' };
+  /* What she told the assessment she already runs, job by job. */
+  var HAS_TODAY = { email: 'email', booking: 'booking', payments: 'payments', 'booking page': 'website' };
   function covers(r) {
     var c = caps(r).slice();
     if (r.category === 'Business email / productivity') c.push('email');
@@ -554,7 +576,7 @@
     var needsRecords = shop.needs.some(function (n) { return n.id === 'records' && n.state !== 'waits'; });
     return JOBS.filter(function (j) { return j[0] !== 'clinical records' || needsRecords; }).map(function (j) {
       var by = tools.filter(function (n) { return covers(n.product.record).indexOf(j[0]) >= 0; });
-      var today = !by.length && j[0] === 'booking' && arr(answers.digital).indexOf('booking') >= 0;
+      var today = !by.length && ((!!HAS_TODAY[j[0]] && arr(answers.digital).indexOf(HAS_TODAY[j[0]]) >= 0) || (j[0] === 'clinical records' && shop.needs.some(function (n) { return n.id === 'records' && n.state === 'owned'; })));
       return { id: j[0], label: j[1], need: j[2], by: by.map(function (n) { return { need: n.id, name: n.name }; }), status: by.length > 1 ? 'double' : by.length === 1 ? 'covered' : today ? 'today' : 'open' };
     });
   }
@@ -562,7 +584,7 @@
   /* Her money: actual spending, confirmed quotes, advertised prices and everything still
      unknown, kept apart. An unknown is never a zero. */
   function buildMoney(shop, progress) {
-    var out = { capital: progress.capital, spent: 0, quoted: 0, planned: 0, promo: 0, monthlyPlan: 0, spentAtList: 0, unpriced: [], unchosen: [], unchecked: [], subscriptions: [], lines: [], history: [], late: [], expired: [], stale: [] };
+    var out = { capital: progress.capital, spent: 0, quoted: 0, planned: 0, promo: 0, monthlyPlan: 0, spentAtList: 0, unpriced: [], unchosen: [], unchecked: [], partial: [], subscriptions: [], lines: [], history: [], late: [], expired: [], stale: [] };
     shop.needs.forEach(function (n) {
       var c = n.cost, s = n.state;
       // Money already spent stays spent, whatever happens to the plan afterwards.
@@ -572,11 +594,11 @@
       // An order placed at a quoted price, for a service she has since moved to later, is still owed.
       if (aside && n.held && c.kind === 'quote') { out.quoted += c.value; out.lines.push(n); return; }
       if (aside) return;
-      if (s === 'open') { if (n.tier === 'essential' || n.tier === 'recommended') (n.priced ? out.unchosen : out.unchecked).push(n); return; }
+      if (s === 'open') { if (!n.coveredBy && (n.tier === 'essential' || n.tier === 'recommended')) (n.priced ? out.unchosen : out.unchecked).push(n); return; }
       if (c.kind === 'paid') out.spent += c.value;
       else if (c.kind === 'listed-paid') { out.spent += c.value; out.spentAtList++; }
       else if (c.kind === 'quote') out.quoted += c.value;
-      else if (c.kind === 'listed') { out.planned += c.value; if (c.promo !== null && c.promo !== undefined) out.promo += c.value - c.promo; if (c.stale) out.stale.push(n); }
+      else if (c.kind === 'listed') { out.planned += c.value; if (c.promo !== null && c.promo !== undefined) out.promo += c.value - c.promo; if (c.stale) out.stale.push(n); if (c.partial) out.partial.push(n); }
       // A quote that has run out is unknown again. It is not counted, and no listed price takes its place.
       else if (c.kind === 'expired') { out.unpriced.push(n); out.expired.push(n); }
       else if (c.kind === 'unknown') out.unpriced.push(n);
@@ -587,7 +609,8 @@
     ['spent', 'quoted', 'planned', 'promo', 'monthlyPlan'].forEach(function (f) { out[f] = Math.round(out[f] * 100) / 100; });
     out.known = Math.round((out.spent + out.quoted + out.planned) * 100) / 100;
     out.left = out.capital === null ? null : Math.round((out.capital - out.known) * 100) / 100;
-    out.complete = !out.unpriced.length && !out.unchosen.length && !out.unchecked.length;
+    // A lease counted at its first payment, or a fee whose goods are extra, is a known number and an unfinished one.
+    out.complete = !out.unpriced.length && !out.unchosen.length && !out.unchecked.length && !out.partial.length;
     /* How many amounts in her plan need another look: a quote that ran out, or a listed price read too long ago. */
     out.toCheck = out.expired.length + out.stale.length;
     // Two tools in her plan that both list the same job. A question to check, never a verdict.
@@ -640,7 +663,12 @@
         treatments: ticked, tIntent: tIntent };
     });
     var menu = { items: menuItems, needsServices: menuItems.length === 0, done: menuItems.length > 0 && (!!progress.vision.savedOn || menuItems.every(function (m) { return m.place; })), now: menuItems.filter(function (m) { return m.place !== 'later'; }), later: menuItems.filter(function (m) { return m.place === 'later'; }) };
+    /* She took every service off her menu. Nothing from the assessment comes back in its place:
+       no requirement, no purchase, no step. What she paid for or ordered still stands. */
+    menu.cleared = menuItems.length === 0 && Object.keys(progress.menu).some(function (sid) { return progress.menu[sid].removed === true && serviceIndex[sid]; });
     if (menuItems.length) facts.answers.services = menu.now.map(function (m) { return m.id; });
+    else if (menu.cleared) facts.answers.services = [];
+    var listed = { now: menu.done ? menu.now.map(function (m) { return m.id; }) : menu.cleared ? [] : arr(answers.services).slice(), later: menu.done ? menu.later.map(function (m) { return m.id; }) : [] };
     var menuFirst = menuItems.length > 0 && !menu.done;
 
     /* From the source: her state's own pages where we have checked them, else a national directory. */
@@ -666,6 +694,15 @@
         return b && b.product === 'other' && b.name ? b.name : rec ? 'the ' + rec.vendor.split(' / ')[0] + ' ' + rec.product : n ? 'a ' + n.title.toLowerCase() : 'this item';
       });
     }
+    /* The same test her list uses, so her journey never asks her to buy something her list does not hold. */
+    function needListed(needId) {
+      var n = needIndex[needId]; if (!n) return true;
+      var b = progress.buy[needId] || null;
+      if (b && (typeof b.paid === 'number' || b.status === 'ordered' || b.status === 'received' || own(b, 'listed'))) return true;
+      if (arr(n.services).some(function (sv) { return listed.now.indexOf(sv) >= 0 || listed.later.indexOf(sv) >= 0; })) return true;
+      var d = n.decision ? decIndex[n.decision] : null, saved = d ? progress.decisions[d.id] : null;
+      return !!d && !!saved && evaluate(d.appliesWhen, facts) && (saved.option === 'other' || arr(d.options).some(function (o) { return o.id === saved.option; }));
+    }
     var start = progress.startedOn || asOf;
     var opening = progress.openingDate || (isDate(answers.target) ? answers.target : '');
     var assumed = !opening;
@@ -681,8 +718,8 @@
         seen[s.id] = true;
         var saved = progress.steps[s.id] || {}, pre = !!s.doneWhen && evaluate(s.doneWhen, facts);
         var as = s.assist ? obj(s.assist) : null, b = as && as.need ? progress.buy[as.need] || null : null, bs = b ? b.status : '';
-        // A purchase she set aside takes its steps with it.
-        if (as && as.stage && (bs === 'deferred' || bs === 'dropped')) return;
+        // A purchase she set aside takes its steps with it. So does one that is not on her list at all.
+        if (as && as.stage && (bs === 'deferred' || bs === 'dropped' || !needListed(as.need))) return;
         // A purchase step is done when the purchase really reached that stage, never by a tick alone.
         var reached = !as || !as.stage ? null
           : as.stage === 'quote' ? !!b && (typeof b.quote === 'number' || ['ordered', 'received', 'owned'].indexOf(bs) >= 0)
@@ -806,7 +843,12 @@
     areas.forEach(function (a) { a.decisions.forEach(function (x) { if (x.chosen) choiceLabels[x.id] = x.chosen.label; }); });
     var promote = Object.create(null);
     menuItems.forEach(function (m) { m.treatments.forEach(function (t) { if (m.tIntent[t] === 'open' && treatmentIndex[t].need) promote[treatmentIndex[t].need] = true; }); });
-    var shop = buildShop(k, answers, menu, progress, choiceLabels, promote, asOf), money = buildMoney(shop, progress);
+    var shop = buildShop(k, answers, menu, progress, choiceLabels, promote, asOf, listed), money = buildMoney(shop, progress);
+    /* Her money is only complete when there is a list to price and every service on it has been researched.
+       A service we have not researched has costs we cannot see: that is never the same as no cost.
+       With no service on her menu there is nothing yet to call complete. */
+    money.notResearched = menu.now.filter(function (m) { return !m.researched; }).map(function (m) { return m.name; });
+    if (money.notResearched.length || !shop.needs.length || menu.needsServices) money.complete = false;
     var itemById = Object.create(null); menuItems.forEach(function (m) { itemById[m.id] = m; });
     var titles = function (list) { return list.map(function (n) { return n.title; }); };
     var counts = function (n) { return n.state !== 'waits' && n.state !== 'dropped' && n.state !== 'deferred' && n.tier !== 'later'; };
