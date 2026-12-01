@@ -773,12 +773,8 @@
         var first = [saved.scope === 'unsure' ? 'checked your scope' : '', saved.ready === 'training' ? 'finished your training' : '', saved.afford === 'tight' ? 'priced what it needs' : ''].filter(Boolean);
         suggest = 'later'; reason = 'Open with it once you have ' + first.join(' and ') + '.';
       }
-      var defaultIntent = saved.intent || (saved.place === 'later' ? 'later' : 'open');
-      var ticked = arr(saved.treatments).filter(function (t) { return treatmentIndex[t] && treatmentIndex[t].service === sid; }), tIntent = Object.create(null);
-      /* What she set for the category is a shared default. A treatment she set herself keeps its own
-         intent, and once treatments are ticked the service stands where the furthest ahead of them stands. */
-      ticked.forEach(function (t) { tIntent[t] = obj(saved.tIntent)[t] || defaultIntent; });
-      var standing = ticked.length ? ticked.reduce(function (best, t) { return RANK[tIntent[t]] > RANK[best] ? tIntent[t] : best; }, 'later') : defaultIntent;
+      var ticked = arr(saved.treatments).filter(function (t) { return treatmentIndex[t] && treatmentIndex[t].service === sid; });
+      var intents = intentsOf(saved, ticked), defaultIntent = intents.def, tIntent = intents.tIntent, standing = intents.standing;
       return { id: sid, name: def.name, icon: def.icon || '', needs: def.needs, scope: saved.scope || '', ready: saved.ready || '', afford: saved.afford || '', answered: answered, suggest: suggest, reason: reason, place: saved.place || ticked.length ? (standing === 'open' ? 'now' : 'later') : '',
         // Candle 01: what she intends, and separately what is confirmed.
         intent: standing, defaultIntent: defaultIntent, chosen: !!(saved.intent || saved.place || ticked.length), fromAssessment: fromAssessment.indexOf(sid) >= 0,
@@ -992,9 +988,9 @@
        device) or, where there is no need, a treatment. A treatment may carry a choice of its own.
        A preference is never a purchase, and no amount shown here is counted in her money. */
     var imageOf = function (subject) { return imageFor(k, subject); };
-    var art = obj(k.art), prefNeedOf = function (sv) { return sv ? sv.preferNeed || sv.systemNeed || '' : ''; };
-    var groupKeys = []; arr(k.brands).forEach(function (b) { if (groupKeys.indexOf(b.key) < 0) groupKeys.push(b.key); });
-    var groupOf = function (t) { var tr = treatmentIndex[t]; return !tr ? '' : groupKeys.indexOf(t) >= 0 ? t : tr.need && groupKeys.indexOf(tr.need) >= 0 ? tr.need : prefNeedOf(serviceIndex[tr.service]); };
+    var art = obj(k.art), prefNeedOf = serviceGroupNeed;
+    var groupKeys = prefKeys(k);
+    var groupOf = function (t) { return treatmentIndex[t] ? groupFor(k, groupKeys, t) : ''; };
     var slotOf = function (key) { var x = progress.prefer[key] || {}; return { brands: arr(x.brands), offers: arr(x.offers), systems: arr(x.systems), other: x.other || '', later: x.later === true, owned: x.owned === true }; };
     var brandName = function (id) { var b = arr(k.brands).find(function (x) { return x.id === id; }); return b ? b.name : ''; };
     var systemName = function (id) { var r = catIndex[id]; return r ? (r.product.indexOf(r.vendor) === 0 || /^SkinPen/.test(r.product) ? r.product : r.vendor + ' ' + r.product) : ''; };
@@ -1371,11 +1367,21 @@
   function serviceOf(knowledge, id) { return arr(knowledge.services).find(function (sv) { return sv.id === id; }) || null; }
   function touched(p, asOf) { if (p.vision.savedOn && isDate(asOf)) p.vision.revisedOn = asOf > p.vision.savedOn ? asOf : p.vision.savedOn; }
   /* Where a service stands: the furthest ahead of its ticked treatments, else what she set for it. */
+  /* Where a service stands (register E-21: written once, used by build and by the change log).
+     What she set for the category is a shared default; a treatment she set herself keeps its own
+     intent, and once treatments are ticked the service stands where the furthest ahead of them stands. */
+  function baseIntent(m) { return m.intent || (m.place === 'later' ? 'later' : m.place === 'now' ? 'open' : ''); }
+  function intentsOf(m, ticked) {
+    var def = baseIntent(m) || 'open', tIntent = Object.create(null);
+    ticked.forEach(function (t) { tIntent[t] = obj(m.tIntent)[t] || def; });
+    var standing = ticked.length ? ticked.reduce(function (best, t) { return RANK[tIntent[t]] > RANK[best] ? tIntent[t] : best; }, 'later') : def;
+    return { def: def, tIntent: tIntent, standing: standing };
+  }
+  /* For the change log: a service nothing was set for is 'unset', not 'open'. */
   function standingOf(m) {
     if (m.removed) return 'remove';
-    var base = m.intent || (m.place === 'later' ? 'later' : m.place === 'now' ? 'open' : ''), ticked = arr(m.treatments);
-    if (!ticked.length) return base || 'unset';
-    return ticked.reduce(function (best, t) { var v = obj(m.tIntent)[t] || base || 'open'; return RANK[v] > RANK[best] ? v : best; }, 'later');
+    var ticked = arr(m.treatments);
+    return ticked.length ? intentsOf(m, ticked).standing : baseIntent(m) || 'unset';
   }
   function place(m, intent) { delete m.removed; m.added = true; m.intent = intent; m.place = intent === 'open' ? 'now' : 'later'; }
   /* What she intends for a whole service: open with it, considering it, or later. For a service
@@ -1430,13 +1436,18 @@
   /* ---- What she is drawn to ---- */
   function prefKeys(knowledge) { var keys = []; arr(knowledge.brands).forEach(function (b) { if (keys.indexOf(b.key) < 0) keys.push(b.key); }); return keys; }
   /* The group a key belongs to: the key itself when it is a group, else the group of that treatment. */
-  function prefGroup(knowledge, key) {
-    var keys = prefKeys(knowledge); if (keys.indexOf(key) >= 0) return key;
+  /* Which preference group a key belongs to (register E-21: written once, used by build and by setPreference).
+     A group key is itself. A treatment about one machine files under that machine's group; any other
+     treatment files under the group its service's own choice answers, when that group exists. */
+  function serviceGroupNeed(sv) { return sv ? sv.preferNeed || sv.systemNeed || '' : ''; }
+  function groupFor(knowledge, keys, key) {
+    if (keys.indexOf(key) >= 0) return key;
     var t = arr(knowledge.treatments).find(function (x) { return x.id === key; }); if (!t) return '';
     if (t.need && keys.indexOf(t.need) >= 0) return t.need;
-    var sv = serviceOf(knowledge, t.service), need = sv ? sv.preferNeed || sv.systemNeed || '' : '';
+    var need = serviceGroupNeed(serviceOf(knowledge, t.service));
     return keys.indexOf(need) >= 0 ? need : '';
   }
+  function prefGroup(knowledge, key) { return groupFor(knowledge, prefKeys(knowledge), key); }
   function prefAllowed(knowledge, group) {
     var entries = arr(knowledge.brands).filter(function (b) { return b.key === group; }), need = arr(knowledge.needs).find(function (n) { return n.id === group; }) || null;
     return { need: need, brands: entries.map(function (b) { return b.id; }), offers: entries.reduce(function (list, b) { return list.concat(arr(b.offers).map(function (o) { return o.id; })); }, []),
