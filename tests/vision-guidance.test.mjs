@@ -143,3 +143,20 @@ test('attention and the transition only read: her plan is the same afterwards', 
   G.attention(input(p)); G.transition(input(p), 'vision'); G.transition(input(p), 'business');
   assert.equal(JSON.stringify(p), before);
 });
+
+test('the step changes with her choices, and recording the quote closes it', () => {
+  const saved = p => G.transition(input(G.saveVision(p, K, D)), 'vision');
+  const candela = G.setPreference(ruby(), K, 'trt:laser-hair-removal', { systems: ['MMV-086'] }, D);
+  assert.equal(saved(candela).step.id, 'quote-needed:laser-hair:MMV-086');
+  // She loves the DuoCratus instead: the step is its $9,900 gap, not a quote.
+  const duo = saved(G.setPreference(ruby(), K, 'trt:laser-hair-removal', { systems: ['MMV-024'] }, D)).step;
+  assert.deepEqual([duo.reason, duo.facts.name, duo.facts.over], ['model-stretches', 'DuoCratus Pro diode laser + IPL', 9900]);
+  // A larger budget and the Quidion Lite Pro: it fits, so nothing about the laser is asked of her.
+  const fits = saved(G.setPreference(G.setCapital(ruby(), 30000), K, 'trt:laser-hair-removal', { systems: ['MMV-084'] }, D));
+  assert.ok(!fits.unresolved.some(x => x.subject === 'MMV-084'));
+  assert.equal(fits.step, null, 'no step is invented');
+  // She records Candela's quote: the open item is gone, which is how a later to-do will know it is done.
+  const quoted = G.setBuy(candela, K, 'laser-hair', { product: 'MMV-086', quote: 21000, validUntil: G.addDays(D, 30) }, D);
+  assert.ok(!G.attention(input(quoted)).some(x => x.id === 'quote-needed:laser-hair:MMV-086'));
+  assert.notEqual(saved(quoted).step && saved(quoted).step.id, 'quote-needed:laser-hair:MMV-086');
+});

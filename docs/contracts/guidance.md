@@ -122,4 +122,6 @@ Order: must-show first, then by severity, then a fixed order of reasons. Model i
 
 Ruby, Candela preferred, $18,000 estimate, saved: `step` is `quote-needed` with `{ vendor: 'Candela', name: 'GentleMax Pro Plus', estimate: 18000 }`, and `mustShow` holds her two scope questions.
 
+**`G.fit` and her own quote.** A quote she recorded for the model she chose is a known price already in her money. `fit` now judges it against her budget (`within` or `over`, with `amount` set to her quote and `quoted: true`) instead of asking for a quote she already has. Once she records it, the `quote-needed` item is gone, so a later to-do can tell it is done (E-44).
+
 **Not done:** her estimate is a fact about the need ("hair removal laser"), and her preferred model is a separate fact. Tying an estimate to a model would need a new saved field: a founder decision. A model she marks is not counted in Money at its listed price; that is held until the founder asks for it.

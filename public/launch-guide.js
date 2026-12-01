@@ -1635,6 +1635,15 @@
     if (n.state === 'waits' || n.state === 'deferred' || n.state === 'dropped') { out.reason = 'outside'; return out; }
     if (!prod.chosen && (n.committed || n.state === 'owned' || n.buy && n.buy.quote !== null && n.buy.quote !== undefined)) { out.reason = 'recorded-item'; return out; }
     if (n.quoteExpired && prod.chosen) { out.reason = 'expired-quote'; return out; }
+    /* Her own quote for the model she chose is a known price, already in her money: judge it like one. */
+    var quoted = prod.chosen && n.buy && typeof n.buy.quote === 'number' ? n.buy.quote : null;
+    if (quoted !== null) {
+      out.amount = quoted; out.quoted = true;
+      if (m.capital === null) { out.reason = 'no-budget'; return out; }
+      out.leftAfter = m.left;
+      if (m.left < 0) { out.state = 'stretches'; out.reason = 'over'; out.over = round(-m.left); } else { out.state = 'fits'; out.reason = 'within'; }
+      return out;
+    }
     if (pr.kind === 'quote') { out.reason = 'quote'; return out; }
     if (m.capital === null) { out.reason = 'no-budget'; return out; }
     var look = prod.chosen ? null : preview(input, function (p) { return setBuy(p, k, needId, { product: productId }, asOf); });
