@@ -1,0 +1,1139 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-01",
+  "status": "draft_pending_independent_review",
+  "nullMeaning": "Not verified from the listed sources. No claim of zero cost or unrestricted use.",
+  "sources": [
+    {
+      "id": "dec:aa-order",
+      "url": "https://www.allerganaesthetics.com/providers/placing-an-order",
+      "shows": [
+        "After establishing an account with Allergan Aesthetics",
+        "Allergan Direct"
+      ],
+      "readOn": "2026-12-01",
+      "evidenceMode": "manufacturer_public_text",
+      "status": "draft"
+    },
+    {
+      "id": "dec:aa-wac",
+      "url": "https://www.allerganaesthetics.com/content/dam/aa-corporate/us/en/disclosure/CT_WAC_Botox_Cosmetic_Feb_2024.pdf",
+      "shows": [
+        "Current as of February 2024",
+        "BOTOX COSMETIC 100 UNIT VIAL",
+        "BOTOX COSMETIC 50 UNIT VIAL"
+      ],
+      "readOn": "2026-12-01",
+      "evidenceMode": "manufacturer_public_text",
+      "status": "draft"
+    },
+    {
+      "id": "dec:versa",
+      "url": "https://revanesse.com/wp-content/uploads/2024/06/PN13582-Rev-06-Revanesse-Versa-Professional-Directions-for-Use.pdf",
+      "shows": [
+        "Prollenium Medical Technologies",
+        "two sterile needles"
+      ],
+      "readOn": "2026-12-01",
+      "evidenceMode": "manufacturer_public_text",
+      "status": "draft"
+    },
+    {
+      "id": "dec:candela-spec",
+      "url": "https://marketing.candelamedical.com/rs/620-HCU-218/images/PU07645EN-Rev-102-GentleMaxPro-Plus-GLX%20Product%20Brochure%20LR_EN.pdf?version=0",
+      "shows": [
+        "GentleMax Pro Plus",
+        "200-240 VAC"
+      ],
+      "readOn": "2026-12-01",
+      "evidenceMode": "manufacturer_public_text",
+      "status": "draft"
+    },
+    {
+      "id": "dec:candela-part",
+      "url": "https://shop.candelamedical.com/products/dcd-hand-piece-medium-spot-gmpp",
+      "shows": [
+        "7123-CE-0632",
+        "Sign in to Continue"
+      ],
+      "readOn": "2026-12-01",
+      "evidenceMode": "manufacturer_public_text",
+      "status": "draft"
+    },
+    {
+      "id": "dec:sciton",
+      "url": "https://sciton.com/mjoule-with-super-moxi/",
+      "shows": [
+        "BBL HEROic",
+        "Super MOXI",
+        "dual-module platform"
+      ],
+      "readOn": "2026-12-01",
+      "evidenceMode": "manufacturer_public_text",
+      "status": "draft"
+    },
+    {
+      "id": "dec:vi",
+      "url": "https://vipeel.com/pages/vi-peel-faq",
+      "shows": [
+        "trained VI provider",
+        "Precision Plus"
+      ],
+      "readOn": "2026-12-01",
+      "evidenceMode": "manufacturer_public_text",
+      "status": "draft"
+    },
+    {
+      "id": "dec:glymed-document",
+      "url": "https://assets.ctfassets.net/kjtei6catb6v/7j6GjzHhmVuUSlIC7YDf7r/16d1dcd8fb425b84a0754559385c8def/5_Berry_Solution___CBD_Booster.pdf",
+      "shows": [
+        "PROFESSIONAL 5 BERRY SOLUTION",
+        "CBD BOOSTER"
+      ],
+      "readOn": "2026-12-01",
+      "evidenceMode": "manufacturer_public_text",
+      "status": "draft"
+    },
+    {
+      "id": "dec:neo",
+      "url": "https://bodybybtl.com/assets/Downloads/Emsculpt-Neo/2-Product-Brochure_Emsculpt_Neo_ENUS101.pdf",
+      "shows": [
+        "EMSCULPT NEO",
+        "same applicator"
+      ],
+      "readOn": "2026-12-01",
+      "evidenceMode": "manufacturer_public_text",
+      "status": "draft"
+    },
+    {
+      "id": "dec:btl-contact",
+      "url": "https://bodybybtl.com/request-info",
+      "shows": [
+        "BTL Industries",
+        "licensed practitioner"
+      ],
+      "readOn": "2026-12-01",
+      "evidenceMode": "manufacturer_public_text",
+      "status": "draft"
+    },
+    {
+      "id": "dec:sisley",
+      "url": "https://zemits.com/products/zemits-sisley-2-0",
+      "shows": [
+        "030522",
+        "$2,890.00",
+        "$2,100.00",
+        "$2,230.00",
+        "24 air chambers"
+      ],
+      "readOn": "2026-12-01",
+      "evidenceMode": "manufacturer_public_text",
+      "status": "draft"
+    },
+    {
+      "id": "dec:jolipeel",
+      "url": "https://zemits.com/products/zemits-jolipeel",
+      "shows": [
+        "104823",
+        "$1,290.00",
+        "$990.00",
+        "3-year warranty"
+      ],
+      "readOn": "2026-12-01",
+      "evidenceMode": "manufacturer_public_text",
+      "status": "draft"
+    },
+    {
+      "id": "dec:dt-systems",
+      "url": "https://www.diamondtomepro.com/products/",
+      "shows": [
+        "DT2 Skin Resurfacing System",
+        "DiamondTome Wands"
+      ],
+      "readOn": "2026-12-01",
+      "evidenceMode": "manufacturer_public_text",
+      "status": "draft"
+    },
+    {
+      "id": "dec:dt-care",
+      "url": "https://www.diamondtomepro.com/resources/cleaning-and-sterilization/",
+      "shows": [
+        "DiamondTome HEPA Filter",
+        "reusable"
+      ],
+      "readOn": "2026-12-01",
+      "evidenceMode": "manufacturer_public_text",
+      "status": "draft"
+    },
+    {
+      "id": "dec:geneo",
+      "url": "https://glo2facial.com/pages/become-a-provider",
+      "shows": [
+        "24-Month Program",
+        "as low as $999/month",
+        "$1,099/month",
+        "2 Boxes of Consumables"
+      ],
+      "readOn": "2026-12-01",
+      "evidenceMode": "manufacturer_public_text",
+      "status": "draft"
+    },
+    {
+      "id": "dec:quidion-lite-pro",
+      "url": "https://zemits.com/products/zemits-quidion-lite-pro",
+      "shows": [
+        "311239111",
+        "Cash price (pay in full)",
+        "$22,990.00",
+        "$19,200.00"
+      ],
+      "readOn": "2026-12-01",
+      "evidenceMode": "manufacturer_public_text",
+      "status": "draft"
+    },
+    {
+      "id": "dec:quidion-ng",
+      "url": "https://zemits.com/products/zemits-quidion-ng",
+      "shows": [
+        "3112425",
+        "Cash price (pay in full)",
+        "$28,800.00",
+        "$23,040.00"
+      ],
+      "readOn": "2026-12-01",
+      "evidenceMode": "manufacturer_public_text",
+      "status": "draft"
+    },
+    {
+      "id": "dec:duocratus-pro",
+      "url": "https://zemits.com/products/zemits-duocratus-pro",
+      "shows": [
+        "1119219",
+        "Cash price (pay in full)",
+        "$29,900.00",
+        "$23,920.00"
+      ],
+      "readOn": "2026-12-01",
+      "evidenceMode": "manufacturer_public_text",
+      "status": "draft"
+    },
+    {
+      "id": "dec:light-expert-pro",
+      "url": "https://zemits.com/products/zemits-light-expert-pro",
+      "shows": [
+        "40625",
+        "Cash price (pay in full)",
+        "$17,900.00",
+        "$14,590.00"
+      ],
+      "readOn": "2026-12-01",
+      "evidenceMode": "manufacturer_public_text",
+      "status": "draft"
+    },
+    {
+      "id": "dec:sc-124",
+      "url": "https://www.delasco.com/products/skin-therapeutic-mandelic-acid-30-4-oz-1",
+      "shows": [
+        "SC-124",
+        "$75.99"
+      ],
+      "readOn": "2026-12-01",
+      "evidenceMode": "official_seller_product_page",
+      "status": "draft"
+    },
+    {
+      "id": "dec:sc-106",
+      "url": "https://www.delasco.com/products/skin-therapeutic-glycolic-acid-30-4-oz",
+      "shows": [
+        "SC-106",
+        "$42.99"
+      ],
+      "readOn": "2026-12-01",
+      "evidenceMode": "official_seller_product_page",
+      "status": "draft"
+    },
+    {
+      "id": "dec:dbh-opening",
+      "url": "https://pro.dermaestheticsusa.com/collections/opening-packages",
+      "shows": [
+        "Discovery Treatment Kit",
+        "Wholesale Opening Package",
+        "Elite Opening Package",
+        "$250",
+        "$1,275",
+        "$3,600"
+      ],
+      "readOn": "2026-12-01",
+      "evidenceMode": "manufacturer_public_text",
+      "status": "draft"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "candidate:botox-cosmetic-50",
+      "manufacturer": "Allergan Aesthetics / AbbVie",
+      "model": "BOTOX Cosmetic 50 Unit Vial",
+      "subject": "trt:neurotoxin",
+      "use": "Inventory for a practice planning neurotoxin services.",
+      "market": "US",
+      "currency": "USD",
+      "sources": [
+        "dec:aa-order",
+        "dec:aa-wac"
+      ],
+      "verifiedOn": "2026-12-01",
+      "regularUSD": null,
+      "professionalUSD": null,
+      "promotionUSD": null,
+      "priceStatus": "account",
+      "quoteOnlyConfirmed": null,
+      "purchasing": "Establish an Allergan account before ordering. Confirm account eligibility and minimum order directly.",
+      "financing": null,
+      "initialSupplies": "One vial per described unit of sale. Manufacturer case size is separate from a practice order minimum.",
+      "recurring": "Replenished vial inventory; purchasing price and freight require the practice account.",
+      "training": null,
+      "warranty": null,
+      "maintenance": null,
+      "infrastructure": null,
+      "sharedEquipment": null,
+      "status": "draft_pending_independent_review",
+      "extends": "candidate:botox-cosmetic",
+      "sku": "00023-3919-50",
+      "historical": {
+        "kind": "US WAC per vial",
+        "asOf": "2024-02",
+        "amountUSD": 362,
+        "includeInBudget": false
+      }
+    },
+    {
+      "id": "candidate:botox-cosmetic-100",
+      "manufacturer": "Allergan Aesthetics / AbbVie",
+      "model": "BOTOX Cosmetic 100 Unit Vial",
+      "subject": "trt:neurotoxin",
+      "use": "Inventory for a practice planning neurotoxin services.",
+      "market": "US",
+      "currency": "USD",
+      "sources": [
+        "dec:aa-order",
+        "dec:aa-wac"
+      ],
+      "verifiedOn": "2026-12-01",
+      "regularUSD": null,
+      "professionalUSD": null,
+      "promotionUSD": null,
+      "priceStatus": "account",
+      "quoteOnlyConfirmed": null,
+      "purchasing": "Establish an Allergan account before ordering. Confirm account eligibility and minimum order directly.",
+      "financing": null,
+      "initialSupplies": "One vial per described unit of sale. Manufacturer case size is separate from a practice order minimum.",
+      "recurring": "Replenished vial inventory; purchasing price and freight require the practice account.",
+      "training": null,
+      "warranty": null,
+      "maintenance": null,
+      "infrastructure": null,
+      "sharedEquipment": null,
+      "status": "draft_pending_independent_review",
+      "extends": "candidate:botox-cosmetic",
+      "sku": "00023-9232-01",
+      "historical": {
+        "kind": "US WAC per vial",
+        "asOf": "2024-02",
+        "amountUSD": 656,
+        "includeInBudget": false
+      }
+    },
+    {
+      "id": "candidate:versa-plus",
+      "manufacturer": "Prollenium Medical Technologies",
+      "model": "Revanesse Versa+",
+      "subject": "trt:filler",
+      "use": "Prefilled dermal filler inventory.",
+      "market": "US",
+      "currency": "USD",
+      "sources": [
+        "dec:versa"
+      ],
+      "verifiedOn": "2026-12-01",
+      "regularUSD": null,
+      "professionalUSD": null,
+      "promotionUSD": null,
+      "priceStatus": "unknown",
+      "quoteOnlyConfirmed": null,
+      "purchasing": "Manufacturer directions restrict ordering to a physician or properly licensed practitioner. Verify the ordering account.",
+      "financing": null,
+      "initialSupplies": "Box includes two prefilled syringes and two sterile needles. Confirm the volume variant on the order.",
+      "recurring": "Disposable units. Exclude included needles from a duplicate kit entry.",
+      "training": "Label calls for trained users. Course cost and practice eligibility unconfirmed.",
+      "warranty": null,
+      "maintenance": null,
+      "infrastructure": null,
+      "sharedEquipment": null,
+      "status": "draft_pending_independent_review"
+    },
+    {
+      "id": "candidate:gentlemax-pro-plus",
+      "manufacturer": "Candela",
+      "model": "GentleMax Pro Plus",
+      "subject": "trt:laser-hair-removal",
+      "use": "Professional laser platform with selectable cooling and delivery configurations.",
+      "market": "US",
+      "currency": "USD",
+      "sources": [
+        "dec:candela-spec",
+        "dec:candela-part"
+      ],
+      "verifiedOn": "2026-12-01",
+      "regularUSD": null,
+      "professionalUSD": null,
+      "promotionUSD": null,
+      "priceStatus": "unknown",
+      "quoteOnlyConfirmed": null,
+      "purchasing": "Request an itemized configuration and installation quote.",
+      "financing": null,
+      "initialSupplies": "Confirm supplied delivery system and cooling configuration.",
+      "recurring": null,
+      "training": null,
+      "warranty": null,
+      "maintenance": "Obtain service coverage for the exact console, handpiece, optics and fiber.",
+      "infrastructure": "Manufacturer lists single-phase 200–240 VAC, 30 A. Check the proposed room with the vendor and electrician before signing.",
+      "sharedEquipment": "Associate replacement handpiece with its exact console.",
+      "status": "draft_pending_independent_review"
+    },
+    {
+      "id": "candidate:gentlemax-dcd-0632",
+      "manufacturer": "Candela",
+      "model": "6–18 mm DCD Handpiece and Delivery System Cable (No Fiber)",
+      "subject": "trt:laser-hair-removal",
+      "use": "Replacement applicator for the GentleMax Pro Plus.",
+      "market": "US",
+      "currency": "USD",
+      "sources": [
+        "dec:candela-part"
+      ],
+      "verifiedOn": "2026-12-01",
+      "regularUSD": null,
+      "professionalUSD": null,
+      "promotionUSD": null,
+      "priceStatus": "account",
+      "quoteOnlyConfirmed": null,
+      "purchasing": "Manufacturer shop requires sign-in to continue.",
+      "financing": null,
+      "initialSupplies": "Replacement kit excludes fiber, sliders and other optics.",
+      "recurring": null,
+      "training": null,
+      "warranty": null,
+      "maintenance": null,
+      "infrastructure": null,
+      "sharedEquipment": "Fits GentleMax Pro Plus. Confirm regional part and installed configuration.",
+      "status": "draft_pending_independent_review",
+      "sku": "7123-CE-0632"
+    },
+    {
+      "id": "candidate:sciton-mjoule-new",
+      "manufacturer": "Sciton",
+      "model": "mJOULE with Super MOXI and BBL HEROic",
+      "subject": "devices",
+      "use": "Shared platform for practices planning compatible light and laser modules.",
+      "market": "US",
+      "currency": "USD",
+      "sources": [
+        "dec:sciton"
+      ],
+      "verifiedOn": "2026-12-01",
+      "regularUSD": null,
+      "professionalUSD": null,
+      "promotionUSD": null,
+      "priceStatus": "unknown",
+      "quoteOnlyConfirmed": null,
+      "purchasing": null,
+      "financing": "Lease marketing is present. No usable contract terms verified.",
+      "initialSupplies": "Request the modules named on the quote. Platform compatibility does not establish that both are included.",
+      "recurring": null,
+      "training": null,
+      "warranty": null,
+      "maintenance": null,
+      "infrastructure": "Manufacturer describes a compact platform. Obtain installation specifications before committing.",
+      "sharedEquipment": "One base supports multiple modules; count the base once.",
+      "status": "draft_pending_independent_review"
+    },
+    {
+      "id": "candidate:vi-precision-plus",
+      "manufacturer": "Vitality Institute",
+      "model": "VI Peel Precision Plus",
+      "subject": "peels",
+      "use": "Professional in-office peel with post-peel supplies.",
+      "market": "US",
+      "currency": "USD",
+      "sources": [
+        "dec:vi"
+      ],
+      "verifiedOn": "2026-12-01",
+      "regularUSD": null,
+      "professionalUSD": null,
+      "promotionUSD": null,
+      "priceStatus": "unknown",
+      "quoteOnlyConfirmed": null,
+      "purchasing": "Manufacturer specifies trained VI providers.",
+      "financing": null,
+      "initialSupplies": "Variant-specific post-peel towelettes are identified; verify pack contents and minimum order.",
+      "recurring": "Peel and aftercare. Per-kit acquisition cost unavailable.",
+      "training": "Verify provider enrollment, course fee and exact licensed purchaser.",
+      "warranty": null,
+      "maintenance": null,
+      "infrastructure": null,
+      "sharedEquipment": null,
+      "status": "draft_pending_independent_review",
+      "extends": "candidate:vi-peel-professional"
+    },
+    {
+      "id": "candidate:glymed-five-berry",
+      "manufacturer": "GlyMed Plus",
+      "model": "Professional 5-Berry Solution with 7% TCA",
+      "subject": "peels",
+      "use": "Professional peel stock.",
+      "market": "US",
+      "currency": "USD",
+      "sources": [
+        "dec:glymed-document"
+      ],
+      "verifiedOn": "2026-12-01",
+      "regularUSD": null,
+      "professionalUSD": null,
+      "promotionUSD": null,
+      "priceStatus": "unknown",
+      "quoteOnlyConfirmed": null,
+      "purchasing": null,
+      "financing": null,
+      "initialSupplies": "Published product pairing names a separate CBD booster. Inclusion in a purchased kit is unverified.",
+      "recurring": "Solution and associated supplies need separate pack and price verification.",
+      "training": null,
+      "warranty": null,
+      "maintenance": null,
+      "infrastructure": null,
+      "sharedEquipment": null,
+      "status": "draft_pending_independent_review",
+      "extends": "candidate:glymed-peels",
+      "hold": "Former US product page redirects to the global homepage. Clinical service charge examples are excluded from acquisition costs."
+    },
+    {
+      "id": "candidate:emsculpt-neo",
+      "manufacturer": "BTL Industries",
+      "model": "EMSCULPT NEO",
+      "subject": "trt:muscle-stimulation",
+      "use": "Specialized body platform for practices specifically exploring muscle stimulation.",
+      "market": "US",
+      "currency": "USD",
+      "sources": [
+        "dec:neo",
+        "dec:btl-contact"
+      ],
+      "verifiedOn": "2026-12-01",
+      "regularUSD": null,
+      "professionalUSD": null,
+      "promotionUSD": null,
+      "priceStatus": "unknown",
+      "quoteOnlyConfirmed": null,
+      "purchasing": "Request configuration through BTL. Country and label variant matter.",
+      "financing": null,
+      "initialSupplies": null,
+      "recurring": null,
+      "training": "Manufacturer describes practitioner supervision. Training delivery and cost require supplier confirmation.",
+      "warranty": null,
+      "maintenance": null,
+      "infrastructure": null,
+      "sharedEquipment": "Brochure describes electromagnetic and RF functions in one applicator.",
+      "status": "draft_pending_independent_review",
+      "hold": "Do not equate this commercial name with the earlier BTL-899MS filing without supporting configuration evidence."
+    },
+    {
+      "id": "candidate:zemits-sisley-2",
+      "manufacturer": "Zemits",
+      "model": "Sisley 2.0",
+      "subject": "body",
+      "use": "Compression-based body treatment. It does not deliver muscle stimulation.",
+      "market": "US",
+      "currency": "USD",
+      "sources": [
+        "dec:sisley"
+      ],
+      "verifiedOn": "2026-12-01",
+      "regularUSD": 2890,
+      "professionalUSD": null,
+      "promotionUSD": 2100,
+      "priceStatus": "regular_and_promo",
+      "quoteOnlyConfirmed": null,
+      "purchasing": null,
+      "financing": {
+        "kind": "in_house_example",
+        "upfrontUSD": 1115,
+        "monthlyUSD": 139.37,
+        "months": 8,
+        "advertisedTotalUSD": 2230,
+        "apr": 0,
+        "excludes": [
+          "tax",
+          "shipping"
+        ],
+        "verification": "The rounded installment schedule is four cents below the displayed total. Use the signed schedule; do not infer a final payment."
+      },
+      "initialSupplies": "24-chamber compression suit described.",
+      "recurring": null,
+      "training": "Site advertises training. Confirm delivery and coverage per operator.",
+      "warranty": "Site advertises a three-year warranty. Written coverage and exclusions require confirmation.",
+      "maintenance": "Request garment replacement and cleaning costs.",
+      "infrastructure": null,
+      "sharedEquipment": null,
+      "status": "draft_pending_independent_review",
+      "sku": "030522",
+      "availability": "Product page contains conflicting stock signals. Confirm before ordering."
+    },
+    {
+      "id": "candidate:zemits-jolipeel",
+      "manufacturer": "Zemits",
+      "model": "JoliPeel",
+      "subject": "trt:microdermabrasion",
+      "use": "Compact diamond microdermabrasion and serum application system.",
+      "market": "US",
+      "currency": "USD",
+      "sources": [
+        "dec:jolipeel"
+      ],
+      "verifiedOn": "2026-12-01",
+      "regularUSD": 1290,
+      "professionalUSD": null,
+      "promotionUSD": 990,
+      "priceStatus": "regular_and_promo",
+      "quoteOnlyConfirmed": null,
+      "purchasing": null,
+      "financing": null,
+      "initialSupplies": "Product imagery identifies diamond tips, wands and filters in the kit.",
+      "recurring": "Confirm filter replacement and serum replenishment quantities and costs.",
+      "training": "Manufacturer describes training for device operation.",
+      "warranty": "Three-year warranty stated for this model. Review exclusions and shipping responsibility.",
+      "maintenance": null,
+      "infrastructure": "Manufacturer describes a portable device. Confirm countertop footprint and power.",
+      "sharedEquipment": "One unit supports microdermabrasion and serum application.",
+      "status": "draft_pending_independent_review",
+      "sku": "104823"
+    },
+    {
+      "id": "candidate:diamondtome-dt2",
+      "manufacturer": "Altair Instruments / DiamondTome",
+      "model": "DT2 Skin Resurfacing System",
+      "subject": "trt:microdermabrasion",
+      "use": "Professional crystal-free resurfacing system.",
+      "market": "US",
+      "currency": "USD",
+      "sources": [
+        "dec:dt-systems",
+        "dec:dt-care"
+      ],
+      "verifiedOn": "2026-12-01",
+      "regularUSD": null,
+      "professionalUSD": null,
+      "promotionUSD": null,
+      "priceStatus": "unknown",
+      "quoteOnlyConfirmed": null,
+      "purchasing": "Request a manufacturer package quote; distributor listing contains both a dollar amount and a login prompt.",
+      "financing": null,
+      "initialSupplies": null,
+      "recurring": "Replaceable HEPA filter. Verify model-specific replacement cost and schedule.",
+      "training": null,
+      "warranty": null,
+      "maintenance": "Reusable wands require a documented reprocessing workflow.",
+      "infrastructure": null,
+      "sharedEquipment": null,
+      "status": "draft_pending_independent_review",
+      "hold": "Distributor display is not verified as manufacturer regular price."
+    },
+    {
+      "id": "MMV-014",
+      "manufacturer": "Glo2Facial / Geneo",
+      "model": "Geneo X Lease2Own",
+      "subject": "trt:hydro",
+      "use": "Recheck existing ledger offer. Do not create another product.",
+      "market": "US",
+      "currency": "USD",
+      "sources": [
+        "dec:geneo"
+      ],
+      "verifiedOn": "2026-12-01",
+      "regularUSD": null,
+      "professionalUSD": null,
+      "promotionUSD": null,
+      "priceStatus": "advertised_lease_floor",
+      "quoteOnlyConfirmed": null,
+      "purchasing": null,
+      "financing": {
+        "months": 24,
+        "upfrontUSD": 2999,
+        "monthlyFromUSD": 999,
+        "futureAtFloorUSD": 23976,
+        "totalAtFloorUSD": 26975,
+        "qualifier": "as low as; written agreement controls"
+      },
+      "initialSupplies": "Two consumable boxes per month are described in Lease2Own terms.",
+      "recurring": "Twelve treatments in the two monthly boxes. Cost of additional boxes unknown.",
+      "training": "Provider page offers staff training and support.",
+      "warranty": "Provider page describes two years of coverage. Verify written agreement.",
+      "maintenance": null,
+      "infrastructure": null,
+      "sharedEquipment": null,
+      "status": "draft_pending_independent_review"
+    },
+    {
+      "id": "MMV-015",
+      "manufacturer": "Glo2Facial / Geneo",
+      "model": "Geneo X + RF Pro Lease2Own",
+      "subject": "trt:hydro",
+      "use": "Recheck existing ledger offer. Do not create another product.",
+      "market": "US",
+      "currency": "USD",
+      "sources": [
+        "dec:geneo"
+      ],
+      "verifiedOn": "2026-12-01",
+      "regularUSD": null,
+      "professionalUSD": null,
+      "promotionUSD": null,
+      "priceStatus": "advertised_lease_floor",
+      "quoteOnlyConfirmed": null,
+      "purchasing": null,
+      "financing": {
+        "months": 24,
+        "upfrontUSD": 3999,
+        "monthlyFromUSD": 1099,
+        "futureAtFloorUSD": 26376,
+        "totalAtFloorUSD": 30375,
+        "qualifier": "as low as; written agreement controls"
+      },
+      "initialSupplies": "Two consumable boxes per month are described in Lease2Own terms.",
+      "recurring": "Twelve treatments in the two monthly boxes. Cost of additional boxes unknown.",
+      "training": "Provider page offers staff training and support.",
+      "warranty": "Provider page describes two years of coverage. Verify written agreement.",
+      "maintenance": null,
+      "infrastructure": null,
+      "sharedEquipment": null,
+      "status": "draft_pending_independent_review"
+    },
+    {
+      "id": "candidate:zemits-quidion-lite-pro",
+      "manufacturer": "Zemits",
+      "model": "Quidion Lite Pro",
+      "subject": "trt:laser-hair-removal",
+      "use": "Dedicated diode hair-removal platform.",
+      "market": "US",
+      "currency": "USD",
+      "sources": [
+        "dec:quidion-lite-pro"
+      ],
+      "verifiedOn": "2026-12-01",
+      "regularUSD": 22990,
+      "professionalUSD": null,
+      "promotionUSD": 19200,
+      "priceStatus": "regular_and_promo",
+      "quoteOnlyConfirmed": null,
+      "purchasing": null,
+      "financing": {
+        "kind": "in_house_example",
+        "upfrontUSD": 7752,
+        "monthlyUSD": 790.5,
+        "months": 16,
+        "advertisedTotalUSD": 20400,
+        "apr": 0,
+        "excludes": [
+          "tax",
+          "shipping"
+        ],
+        "verification": "Final agreement controls including installment rounding."
+      },
+      "initialSupplies": "Model-specific handpiece. Request delivered contents and replacement price.",
+      "recurring": null,
+      "training": "Confirm operator training and local practice requirements separately.",
+      "warranty": "Site advertises three years; obtain exact coverage and exclusions for the quoted model.",
+      "maintenance": "Request service, lamp or handpiece lifespan and replacement prices as applicable.",
+      "infrastructure": null,
+      "sharedEquipment": null,
+      "status": "draft_pending_independent_review",
+      "sku": "311239111",
+      "hold": null
+    },
+    {
+      "id": "candidate:zemits-quidion-ng",
+      "manufacturer": "Zemits",
+      "model": "Quidion NG",
+      "subject": "trt:laser-hair-removal",
+      "use": "Dedicated diode hair-removal platform with contact cooling.",
+      "market": "US",
+      "currency": "USD",
+      "sources": [
+        "dec:quidion-ng"
+      ],
+      "verifiedOn": "2026-12-01",
+      "regularUSD": 28800,
+      "professionalUSD": null,
+      "promotionUSD": 23040,
+      "priceStatus": "regular_and_promo",
+      "quoteOnlyConfirmed": null,
+      "purchasing": null,
+      "financing": {
+        "kind": "in_house_example",
+        "upfrontUSD": 9302.4,
+        "monthlyUSD": 948.6,
+        "months": 16,
+        "advertisedTotalUSD": 24480,
+        "apr": 0,
+        "excludes": [
+          "tax",
+          "shipping"
+        ],
+        "verification": "Final agreement controls including installment rounding."
+      },
+      "initialSupplies": "Verify cooling service and replacement handpiece coverage for planned volume.",
+      "recurring": null,
+      "training": "Confirm operator training and local practice requirements separately.",
+      "warranty": "Site advertises three years; obtain exact coverage and exclusions for the quoted model.",
+      "maintenance": "Request service, lamp or handpiece lifespan and replacement prices as applicable.",
+      "infrastructure": null,
+      "sharedEquipment": null,
+      "status": "draft_pending_independent_review",
+      "sku": "3112425",
+      "hold": null
+    },
+    {
+      "id": "candidate:zemits-duocratus-pro",
+      "manufacturer": "Zemits",
+      "model": "DuoCratus Pro",
+      "subject": "devices",
+      "use": "One console combines diode hair removal and IPL.",
+      "market": "US",
+      "currency": "USD",
+      "sources": [
+        "dec:duocratus-pro"
+      ],
+      "verifiedOn": "2026-12-01",
+      "regularUSD": 29900,
+      "professionalUSD": null,
+      "promotionUSD": 23920,
+      "priceStatus": "regular_and_promo",
+      "quoteOnlyConfirmed": null,
+      "purchasing": null,
+      "financing": {
+        "kind": "in_house_example",
+        "upfrontUSD": 9657.7,
+        "monthlyUSD": 984.83,
+        "months": 16,
+        "advertisedTotalUSD": 25415,
+        "apr": 0,
+        "excludes": [
+          "tax",
+          "shipping"
+        ],
+        "verification": "Final agreement controls including installment rounding."
+      },
+      "initialSupplies": "Verify included handpieces for both modalities. Count the console once.",
+      "recurring": null,
+      "training": "Confirm operator training and local practice requirements separately.",
+      "warranty": "Site advertises three years; obtain exact coverage and exclusions for the quoted model.",
+      "maintenance": "Request service, lamp or handpiece lifespan and replacement prices as applicable.",
+      "infrastructure": null,
+      "sharedEquipment": null,
+      "status": "draft_pending_independent_review",
+      "sku": "1119219",
+      "hold": "Recheck regular amount on the exact product page. Older collection pages displayed different comparators."
+    },
+    {
+      "id": "candidate:zemits-light-expert-pro",
+      "manufacturer": "Zemits",
+      "model": "Light Expert Pro",
+      "subject": "trt:ipl",
+      "use": "IPL platform, distinct from a dedicated diode laser.",
+      "market": "US",
+      "currency": "USD",
+      "sources": [
+        "dec:light-expert-pro"
+      ],
+      "verifiedOn": "2026-12-01",
+      "regularUSD": 17900,
+      "professionalUSD": null,
+      "promotionUSD": 14590,
+      "priceStatus": "regular_and_promo",
+      "quoteOnlyConfirmed": null,
+      "purchasing": null,
+      "financing": {
+        "kind": "in_house_example",
+        "upfrontUSD": 5890,
+        "monthlyUSD": 600.62,
+        "months": 16,
+        "advertisedTotalUSD": 15500,
+        "apr": 0,
+        "excludes": [
+          "tax",
+          "shipping"
+        ],
+        "verification": "Final agreement controls including installment rounding."
+      },
+      "initialSupplies": "Model uses a handpiece and exchangeable filters. Confirm the purchased set and warranty for each part.",
+      "recurring": null,
+      "training": "Confirm operator training and local practice requirements separately.",
+      "warranty": "Site advertises three years; obtain exact coverage and exclusions for the quoted model.",
+      "maintenance": "Request service, lamp or handpiece lifespan and replacement prices as applicable.",
+      "infrastructure": null,
+      "sharedEquipment": null,
+      "status": "draft_pending_independent_review",
+      "sku": "40625",
+      "hold": "Recheck regular amount on the exact product page. Older collection pages displayed different comparators."
+    },
+    {
+      "id": "candidate:skin-therapeutic-sc-124",
+      "manufacturer": "Skin Therapeutic (brand; manufacturing entity unverified)",
+      "model": "Mandelic Acid 30%, 4 oz",
+      "subject": "peels",
+      "use": "Single professional backbar product sold by Delasco.",
+      "market": "US",
+      "currency": "USD",
+      "sources": [
+        "dec:sc-124"
+      ],
+      "verifiedOn": "2026-12-01",
+      "regularUSD": 75.99,
+      "professionalUSD": null,
+      "promotionUSD": null,
+      "priceStatus": "public_seller_list",
+      "quoteOnlyConfirmed": null,
+      "purchasing": "Seller specifies a medical, esthetician, cosmetologist or facial specialist license. Verify local scope independently.",
+      "financing": null,
+      "initialSupplies": "One four-ounce bottle. No additional starter materials verified.",
+      "recurring": "Replenishment bottles. Yield unverified.",
+      "training": null,
+      "warranty": null,
+      "maintenance": null,
+      "infrastructure": null,
+      "sharedEquipment": null,
+      "status": "draft_pending_independent_review",
+      "sku": "SC-124",
+      "seller": "Delasco",
+      "freight": "Calculated at checkout."
+    },
+    {
+      "id": "candidate:skin-therapeutic-sc-106",
+      "manufacturer": "Skin Therapeutic (brand; manufacturing entity unverified)",
+      "model": "Glycolic Acid 30%, 4 oz",
+      "subject": "peels",
+      "use": "Single professional backbar product sold by Delasco.",
+      "market": "US",
+      "currency": "USD",
+      "sources": [
+        "dec:sc-106"
+      ],
+      "verifiedOn": "2026-12-01",
+      "regularUSD": 42.99,
+      "professionalUSD": null,
+      "promotionUSD": null,
+      "priceStatus": "public_seller_list",
+      "quoteOnlyConfirmed": null,
+      "purchasing": "Seller specifies a medical, esthetician, cosmetologist or facial specialist license. Verify local scope independently.",
+      "financing": null,
+      "initialSupplies": "One four-ounce bottle. No additional starter materials verified.",
+      "recurring": "Replenishment bottles. Yield unverified.",
+      "training": null,
+      "warranty": null,
+      "maintenance": null,
+      "infrastructure": null,
+      "sharedEquipment": null,
+      "status": "draft_pending_independent_review",
+      "sku": "SC-106",
+      "seller": "Delasco",
+      "freight": "Shipping calculated at checkout; seller flags possible air-shipping surcharge."
+    },
+    {
+      "id": "candidate:dbh-discovery",
+      "manufacturer": "Dermaesthetics Beverly Hills",
+      "model": "Discovery Treatment Kit",
+      "subject": "peels",
+      "use": "Solo room evaluating a first DBH service.",
+      "market": "US",
+      "currency": "USD",
+      "sources": [
+        "dec:dbh-opening"
+      ],
+      "verifiedOn": "2026-12-01",
+      "regularUSD": 250,
+      "professionalUSD": 250,
+      "promotionUSD": null,
+      "priceStatus": "public_professional_list",
+      "quoteOnlyConfirmed": null,
+      "purchasing": "Licensed professionals. Page says no account needed to order.",
+      "financing": null,
+      "initialSupplies": "Four prep products, Green Apple Fruit Peel and Pumpkin Peel.",
+      "recurring": "Confirm reorder sizes and prices separately.",
+      "training": "Account manager supplies product education materials.",
+      "warranty": null,
+      "maintenance": null,
+      "infrastructure": null,
+      "sharedEquipment": "Each kit is a standalone option; the Elite package already includes Wholesale contents.",
+      "status": "draft_pending_independent_review"
+    },
+    {
+      "id": "candidate:dbh-wholesale",
+      "manufacturer": "Dermaesthetics Beverly Hills",
+      "model": "Wholesale Opening Package",
+      "subject": "peels",
+      "use": "New room with a broader commissioned menu and a small retail shelf.",
+      "market": "US",
+      "currency": "USD",
+      "sources": [
+        "dec:dbh-opening"
+      ],
+      "verifiedOn": "2026-12-01",
+      "regularUSD": 1275,
+      "professionalUSD": 1275,
+      "promotionUSD": null,
+      "priceStatus": "public_professional_list",
+      "quoteOnlyConfirmed": null,
+      "purchasing": "Licensed professionals. Page says no account needed to order.",
+      "financing": null,
+      "initialSupplies": "Prep products, enzyme and peel selections, neutralizer, recovery and retail items.",
+      "recurring": "Confirm reorder sizes and prices separately.",
+      "training": "Account manager supplies product education materials.",
+      "warranty": null,
+      "maintenance": null,
+      "infrastructure": null,
+      "sharedEquipment": "Each kit is a standalone option; the Elite package already includes Wholesale contents.",
+      "status": "draft_pending_independent_review"
+    },
+    {
+      "id": "candidate:dbh-elite",
+      "manufacturer": "Dermaesthetics Beverly Hills",
+      "model": "Elite Opening Package",
+      "subject": "peels",
+      "use": "Practice intentionally launching a broad DBH menu and retail assortment.",
+      "market": "US",
+      "currency": "USD",
+      "sources": [
+        "dec:dbh-opening"
+      ],
+      "verifiedOn": "2026-12-01",
+      "regularUSD": 3600,
+      "professionalUSD": 3600,
+      "promotionUSD": null,
+      "priceStatus": "public_professional_list",
+      "quoteOnlyConfirmed": null,
+      "purchasing": "Licensed professionals. Page says no account needed to order.",
+      "financing": null,
+      "initialSupplies": "Includes the wholesale package and added treatments and retail stock.",
+      "recurring": "Confirm reorder sizes and prices separately.",
+      "training": "Account manager supplies product education materials.",
+      "warranty": null,
+      "maintenance": null,
+      "infrastructure": null,
+      "sharedEquipment": "Each kit is a standalone option; the Elite package already includes Wholesale contents.",
+      "status": "draft_pending_independent_review"
+    }
+  ],
+  "suitability": [
+    {
+      "product": "candidate:zemits-jolipeel",
+      "practiceStyleHypothesis": "lean",
+      "reason": "Portable console combines two functions where the menu specifically includes diamond microdermabrasion.",
+      "limitation": "Check filters, training, room and total costs. A lean practice without the service needs neither machine.",
+      "sources": [
+        "dec:jolipeel"
+      ],
+      "decision": "neutral_comparison_only",
+      "status": "draft"
+    },
+    {
+      "product": "candidate:diamondtome-dt2",
+      "practiceStyleHypothesis": "balanced",
+      "reason": "Reusable wands may match a practice with an established reprocessing workflow.",
+      "limitation": "Filter and cleaning capacity matter; no verified total-cost comparison.",
+      "sources": [
+        "dec:dt-systems",
+        "dec:dt-care"
+      ],
+      "decision": "neutral_comparison_only",
+      "status": "draft"
+    },
+    {
+      "product": "candidate:sciton-mjoule-new",
+      "practiceStyleHypothesis": "premium",
+      "reason": "Two named modalities can share a base where both belong on the actual menu.",
+      "limitation": "Confirm module licenses, room, training and a written quote. No volume or profit assumed.",
+      "sources": [
+        "dec:sciton"
+      ],
+      "decision": "neutral_comparison_only",
+      "status": "draft"
+    },
+    {
+      "product": "candidate:gentlemax-pro-plus",
+      "practiceStyleHypothesis": "balanced_or_premium",
+      "reason": "Relevant to a hair-removal menu with the required electrical supply.",
+      "limitation": "Room compatibility and maintenance agreement override budget style.",
+      "sources": [
+        "dec:candela-spec",
+        "dec:candela-part"
+      ],
+      "decision": "neutral_comparison_only",
+      "status": "draft"
+    },
+    {
+      "product": "candidate:emsculpt-neo",
+      "practiceStyleHypothesis": "unassigned",
+      "reason": "Evaluate when muscle stimulation is the actual goal.",
+      "limitation": "No verified price, local scope or room assessment. Compression is a different modality.",
+      "sources": [
+        "dec:neo",
+        "dec:btl-contact"
+      ],
+      "decision": "neutral_comparison_only",
+      "status": "draft"
+    },
+    {
+      "product": "candidate:zemits-sisley-2",
+      "practiceStyleHypothesis": "unassigned",
+      "reason": "Evaluate for a compression-based menu.",
+      "limitation": "Exclude from muscle-stimulation substitutions. Garment and consumable costs are unresolved.",
+      "sources": [
+        "dec:sisley"
+      ],
+      "decision": "neutral_comparison_only",
+      "status": "draft"
+    },
+    {
+      "product": "candidate:dbh-discovery",
+      "practiceStyleHypothesis": "lean",
+      "reason": "Solo room evaluating a first DBH service",
+      "limitation": "Limited trial inventory. Confirm replacement bottle costs.",
+      "sources": [
+        "dec:dbh-opening"
+      ],
+      "decision": "neutral_comparison_only",
+      "status": "draft"
+    },
+    {
+      "product": "candidate:dbh-wholesale",
+      "practiceStyleHypothesis": "balanced",
+      "reason": "New room with a broader commissioned menu and a small retail shelf",
+      "limitation": "Check overlap against existing inventory and anticipated retail demand.",
+      "sources": [
+        "dec:dbh-opening"
+      ],
+      "decision": "neutral_comparison_only",
+      "status": "draft"
+    },
+    {
+      "product": "candidate:dbh-elite",
+      "practiceStyleHypothesis": "premium",
+      "reason": "Practice intentionally launching a broad DBH menu and retail assortment",
+      "limitation": "The advertised reorder benefit depends on $3,000 annual purchases. No savings assumed.",
+      "sources": [
+        "dec:dbh-opening"
+      ],
+      "decision": "neutral_comparison_only",
+      "status": "draft"
+    }
+  ]
+}

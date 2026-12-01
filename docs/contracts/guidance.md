@@ -78,6 +78,12 @@ What she accomplished in that candle (her decisions, what she chose and bought, 
 
 ## What does not change
 
+### December 1 accepted interface refinements, pending engine implementation
+
+The founder supplied ChatGPT's acceptance in the consolidation request. Keep `id`, `kind`, `mustShow`, `area`, `subject`, `facts` and `since`; add severity (`informational`, `caution`, `critical`), screen/decision context, a relevant resolution action and stable reason code. Distinguish unknown price from budget shortfall and licensing/safety risk. Optional nudges may be dismissed once per occurrence; warnings remain accessible and prominent at the relevant decision. A newly expired quote is a new occurrence, not an inherited dismissal.
+
+For transitions return actual accomplishments, decisions/preferences, unresolved items, next meaningful milestone, one applicable editorial advice item and a destination using an existing area/decision ID. Next/advice may be null. Follow her actual journey, not a fixed candle sequence. Initial founder-supplied advice and PR 26's circumstance-specific variants are preserved in `design/research/ember-advice.json` for Claude's reviewed selection rules. No automatic choice changes, invented personalization or readiness claims. This accepts the shape and copy; `guide.attention[]` and `G.transition` are still not implemented or called by the app. No saved-plan shape is added.
+
 - No chatbot. Ember speaks from the engine's facts and ChatGPT's written words.
 - One plan, one engine, one knowledge library.
 - She may always choose what is past her budget, and always sees what is unresolved.

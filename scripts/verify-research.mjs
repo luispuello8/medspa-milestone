@@ -26,7 +26,7 @@ const out = valueOf('--out'), textDir = valueOf('--text'), auditOut = valueOf('-
 const taken = ['--out', '--text', '--audit', '--previous'].map(f => args.indexOf(f)).filter(i => i >= 0).map(i => i + 1);
 const file = args.find((a, i) => !a.startsWith('--') && !taken.includes(i)) || new URL('../knowledge/research/library.json', import.meta.url);
 if (!process.env.PW) { console.error('Set PW to a node_modules folder that holds playwright-core.'); process.exit(2); }
-const { chromium } = createRequire(process.env.PW.replace(/[\\/]$/, '') + '/')('playwright-core');
+const { chromium, request } = createRequire(process.env.PW.replace(/[\\/]$/, '') + '/')('playwright-core');
 if (textDir) mkdirSync(textDir, { recursive: true });
 const today = new Date().toISOString().slice(0, 10);
 
@@ -36,23 +36,42 @@ const flat = s => String(s).replace(/[®™]/g, '').replace(/\s+/g, ' ').trim().
 const priceShown = priceEvidence;
 
 async function openPages(pages) {
-  const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || 'msedge', headless: true, args: ['--disable-blink-features=AutomationControlled'] });
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'en-US', userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' });
+  // Read only the registered public URL. Render its HTML locally without executing vendor code,
+  // loading subresources, sending cookies or following redirects. A moved source needs review.
+  const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || 'msedge', headless: true });
+  const context = await browser.newContext({ javaScriptEnabled: false, serviceWorkers: 'block' });
+  await context.route('**/*', route => route.abort());
   const results = new Map();
   async function visit(pg) {
     const r = { id: pg.id, url: pg.url, status: null, movedTo: '', found: [], missing: [], foundKeys: [], missingKeys: [], error: '', scoped: {}, catalogs: {}, jsonLd: [] };
-    if (pg.asset) {
-      // A picture is only asked for, never opened as a page.
-      try { const res = await context.request.get(pg.url, { timeout: 30000 }); r.status = res.status(); if (!/^image\//.test(res.headers()['content-type'] || '')) r.error = 'Not an image any more.'; } catch (e) { r.error = String(e.message).split('\n')[0]; }
-      results.set(pg.url, r); return;
-    }
+    if (!pg.url.startsWith('https://')) { r.error = 'HTTPS source required'; results.set(pg.url, r); return; }
+    const client = await request.newContext({
+      ...(process.env.PW_PROXY ? { proxy: { server: process.env.PW_PROXY } } : {})
+    });
     const page = await context.newPage();
     try {
-      const response = await page.goto(pg.url, { waitUntil: 'domcontentloaded', timeout: 45000 });
-      r.status = response ? response.status() : null;
-      await page.waitForTimeout(3500);
-      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight)).catch(() => {});
-      await page.waitForTimeout(1500);
+      const response = await client.get(pg.url, { timeout: 20000, maxRedirects: 0 });
+      r.status = response.status();
+      const headers = response.headers();
+      if (r.status >= 300 && r.status < 400 && headers.location) {
+        r.movedTo = new URL(headers.location, pg.url).href;
+        return;
+      }
+      if (pg.asset) {
+        if (!/^image\//.test(headers['content-type'] || '')) r.error = 'No image at the registered URL.';
+        return;
+      }
+      if (r.status !== 200) return;
+      if (!/text\/html|application\/xhtml/.test(headers['content-type'] || '')) {
+        r.error = 'Non-HTML source requires manual review.';
+        return;
+      }
+      const html = await response.body();
+      await page.route(pg.url, route => route.fulfill({
+        status: 200, body: html, contentType: 'text/html',
+        headers: { 'content-security-policy': "default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" }
+      }), {times: 1});
+      await page.goto(pg.url, {waitUntil: 'domcontentloaded'});
       const strip = u => u.replace(/^https?:\/\/(www\.)?/, '').replace(/[/?#]+$/, '');
       if (strip(page.url().split('?')[0]) !== strip(pg.url.split('?')[0])) r.movedTo = page.url();
       const raw = await page.evaluate(() => (document.body ? document.body.innerText : ''));
@@ -97,7 +116,7 @@ async function openPages(pages) {
         (yes ? r.foundKeys : r.missingKeys).push(observationKey(w));
       }
     } catch (e) { r.error = String(e.message).split('\n')[0]; }
-    await page.close(); results.set(pg.url, r);
+    finally { await page.close(); await client.dispose(); results.set(pg.url, r); }
   }
   const queue = pages.slice();
   await Promise.all([0, 1, 2, 3].map(async () => { while (queue.length) await visit(queue.shift()); }));

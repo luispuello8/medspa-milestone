@@ -1,0 +1,168 @@
+{
+  "runId": "audit-2026-12-01T06:05:36.417Z",
+  "startedAt": "2026-12-01T06:05:36.417Z",
+  "finishedAt": "2026-12-01T06:08:22.497Z",
+  "baselineRelease": "2026-12-01.library.9",
+  "pages": 173,
+  "canonicalPages": 153,
+  "summary": {
+    "unchanged": 200,
+    "changed": 4,
+    "moved": 2,
+    "blocked": 10,
+    "stale": 0,
+    "not_checked": 54
+  },
+  "toReview": 6,
+  "method": "Unauthenticated direct retrieval of registered public URLs. No redirect following, site Javascript or third-party resources. Reviewed text or amount matches do not republish a price.",
+  "flags": [
+    {
+      "recordId": "brand:crown",
+      "recordStatus": "published",
+      "status": "changed",
+      "field": "evidence",
+      "sourceUrl": "https://info.skinpen.com/dna",
+      "candidateObservation": {
+        "noLongerShown": [
+          "BECOME A PROVIDER"
+        ]
+      }
+    },
+    {
+      "recordId": "prod:skinpen-precision",
+      "recordStatus": "published",
+      "status": "changed",
+      "field": "evidence",
+      "sourceUrl": "https://info.skinpen.com/dna",
+      "candidateObservation": {
+        "noLongerShown": [
+          "BECOME A PROVIDER"
+        ]
+      }
+    },
+    {
+      "recordId": "prod:image-max-cleanser",
+      "recordStatus": "held",
+      "status": "blocked",
+      "field": "evidence",
+      "sourceUrl": "https://professional.imageskincare.com/collections/professional-backbar-products",
+      "candidateObservation": null
+    },
+    {
+      "recordId": "prod:image-ormedic-cleanser",
+      "recordStatus": "held",
+      "status": "blocked",
+      "field": "evidence",
+      "sourceUrl": "https://professional.imageskincare.com/collections/professional-backbar-products",
+      "candidateObservation": null
+    },
+    {
+      "recordId": "prod:image-vitalc-masque",
+      "recordStatus": "held",
+      "status": "blocked",
+      "field": "evidence",
+      "sourceUrl": "https://professional.imageskincare.com/collections/professional-backbar-products",
+      "candidateObservation": null
+    },
+    {
+      "recordId": "prod:image-vitalc-creme",
+      "recordStatus": "held",
+      "status": "blocked",
+      "field": "evidence",
+      "sourceUrl": "https://professional.imageskincare.com/collections/professional-backbar-products",
+      "candidateObservation": null
+    },
+    {
+      "recordId": "prod:image-clearcell-cleanser",
+      "recordStatus": "held",
+      "status": "blocked",
+      "field": "evidence",
+      "sourceUrl": "https://professional.imageskincare.com/collections/professional-backbar-products",
+      "candidateObservation": null
+    },
+    {
+      "recordId": "prod:image-ormedic-masque",
+      "recordStatus": "held",
+      "status": "blocked",
+      "field": "evidence",
+      "sourceUrl": "https://professional.imageskincare.com/collections/professional-backbar-products",
+      "candidateObservation": null
+    },
+    {
+      "recordId": "prod:image-spf30",
+      "recordStatus": "held",
+      "status": "blocked",
+      "field": "evidence",
+      "sourceUrl": "https://professional.imageskincare.com/collections/professional-backbar-products",
+      "candidateObservation": null
+    },
+    {
+      "recordId": "prod:image-sponges",
+      "recordStatus": "held",
+      "status": "blocked",
+      "field": "evidence",
+      "sourceUrl": "https://professional.imageskincare.com/collections/professional-backbar-products",
+      "candidateObservation": null
+    },
+    {
+      "recordId": "prod:image-gauze",
+      "recordStatus": "held",
+      "status": "blocked",
+      "field": "evidence",
+      "sourceUrl": "https://professional.imageskincare.com/collections/professional-backbar-products",
+      "candidateObservation": null
+    },
+    {
+      "recordId": "prod:image-post",
+      "recordStatus": "held",
+      "status": "blocked",
+      "field": "evidence",
+      "sourceUrl": "https://professional.imageskincare.com/products/post-treatment-essentials-kit",
+      "candidateObservation": null
+    },
+    {
+      "recordId": "price:miami-blue-led",
+      "recordStatus": "published",
+      "status": "changed",
+      "field": "price",
+      "sourceUrl": "https://miamibluespa.com/menu",
+      "candidateObservation": {
+        "noLongerShown": [
+          "$170"
+        ]
+      }
+    },
+    {
+      "recordId": "MMV-028",
+      "recordStatus": "published",
+      "status": "changed",
+      "field": "price",
+      "sourceUrl": "https://www.spaandequipment.com/collections/treatment-chairs-tables",
+      "candidateObservation": {
+        "noLongerShown": [
+          "$749"
+        ]
+      }
+    },
+    {
+      "recordId": "MMV-029",
+      "recordStatus": "published",
+      "status": "moved",
+      "field": "price",
+      "sourceUrl": "https://www.spaandequipment.com/cosmo-electric-treatment-table.html",
+      "candidateObservation": {
+        "movedTo": "https://www.spaandequipment.com/products/cosmo-fully-electric-treatment-table-facial-bed-massage-table"
+      }
+    },
+    {
+      "recordId": "MMV-059",
+      "recordStatus": "published",
+      "status": "moved",
+      "field": "evidence",
+      "sourceUrl": "https://www.cloudflare.com/products/registrar/",
+      "candidateObservation": {
+        "movedTo": "https://www.cloudflare.com/domains/"
+      }
+    }
+  ]
+}
