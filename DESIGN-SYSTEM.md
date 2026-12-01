@@ -17,6 +17,12 @@ The founder approved the V2 companion and its rose primary actions. This section
 
 White on rose #9A5667 has contrast 5.9:1. Playfair Display is kept for moments (the greeting, a decision's question, a candle lighting). Screens, controls and numbers use Inter. Real product photos and company marks are used where the exact product or company is known, always over a drawn silhouette. No em dashes in customer copy. Details: [docs/companion-v2.md](docs/companion-v2.md).
 
+## Ember and the guided companion experience
+
+**Guided by Ember** is a proposed name for the experience the founder and ChatGPT designed on November 30. The [product brief](PRODUCT-BRIEF.md#product-experience-direction-and-ember-the-founder-with-chatgpt-november-30-2026) and [approved Ember and Candle 01 direction](design/approved/ember-candle-01-direction.md) define how it runs.
+
+Candle 01 follows **Imagine → Personalize → Reveal**. In Personalize, the engine supplies the budget reason shown on an equipment card. An owner can see that a device stretches her known budget, explore its impact, and still keep it in her vision. Ember celebrates the saved vision and introduces the next milestone. Use this existing direction when bringing the approved imagery and interaction improvements together.
+
 ## Brand principle
 
 Sage represents action. Champagne gold represents progress. Ivory and warm white create calm. The experience should feel like an attentive, premium consultation, not a dense administrative dashboard. Make useful next actions obvious and recognize what the owner has already accomplished.

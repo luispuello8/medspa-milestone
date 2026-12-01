@@ -3,6 +3,12 @@
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
 
+## 2026-12-01, ChatGPT: name for the approved experience
+
+- Branch `chatgpt/guided-by-ember`. The design standard now points to the existing approved Ember and Candle 01 experience.
+- “Guided by Ember” is a proposed name only. The approved three-stage flow and engine ownership carry forward.
+- Verified the cross-references, current budget reason labels and documentation diff. Documentation only.
+
 ## 2026-12-01, ChatGPT: Candle 01 original illustrations and independent brand links
 
 - Candidate branch `chatgpt/candle-01-brand-illustrations` combines Build 10, Claude’s knowledge review and the asset inventory. See the branch tip for the commit. Proposed Build 11, engine 1.7.10, guide 19, library 11.
