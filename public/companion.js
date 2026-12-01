@@ -913,6 +913,10 @@
   }
   function needSub(q) {
     var b = q.buy || {}, nm = q.name ? ' · ' + q.name : '';
+    if (q.coveredBy) return 'Already covered by ' + q.coveredBy + '. Confirm it meets your needs.';
+    if (q.quoteExpired) return 'Quote expired. Confirm the price again.';
+    if (q.cost && q.cost.stale) return 'Listed price needs checking again' + nm;
+    if (q.cost && q.cost.partial) return 'Only part of the cost is known' + nm;
     if (q.state === 'owned') return 'Already yours';
     if (q.state === 'received') return 'Received ' + fmt(b.receivedOn, 'short') + nm;
     if (q.state === 'ordered') return 'Ordered' + (b.eta ? ' · arrives ' + fmt(b.eta, 'short') : '') + nm;
@@ -936,6 +940,8 @@
   function needRow(q, i) {
     return '<button type="button" class="b-need is-' + q.state + '" data-act="need" data-v="' + esc(q.id) + '" style="--i:' + (i || 0) + '">' + needThumb(q) + '<span class="c-row-main"><strong>' + esc(q.title) + '</strong><small>' + esc(needSub(q)) + '</small></span>' + (q.tier === 'essential' && q.state === 'open' ? '<span class="c-tag is-rose">Essential</span>' : q.late ? '<span class="c-tag is-warn">Late</span>' : '') + CHEV + '</button>';
   }
+  function budgetNotices(g){var b=g.money, rows=[];if(g.menu&&g.menu.cleared)rows.push(['No opening services selected','Your original assessment choices will not return automatically. Choose your services again when you are ready.']);if((b.notResearched||[]).length)rows.push(['Research still needed',b.notResearched.join(', ')+'. These costs are not in your known total.']);(b.partial||[]).forEach(function(n){rows.push([n.title,n.cost.partial==='lease'?'Only the first payment is counted. Confirm the full lease commitment.':'Only part of this cost is counted. Confirm what else you must pay.',n.id])});(b.expired||[]).forEach(function(n){rows.push([n.title,'Your quote has expired. Ask the supplier to confirm it.',n.id])});(b.stale||[]).forEach(function(n){rows.push([n.title,'Check the listed price again. Last checked '+fmt(n.cost.checkedOn,'long')+'.',n.id])});return rows.length?'<section class="c-card m-plan"><header class="c-card-head"><h2>Before you count on this budget</h2><span>'+ (b.toCheck?esc(String(b.toCheck))+' prices to recheck':'')+'</span></header>'+rows.map(function(r){return '<div class="c-note"><p><strong>'+esc(r[0])+'</strong> '+esc(r[1])+'</p>'+(r[2]?'<button type="button" class="c-text" data-act="need" data-v="'+esc(r[2])+'">Review item</button>':'<button type="button" class="c-text" data-act="vision">Review my vision</button>')+'</div>'}).join('')+'</section>':''}
+  function purchaseQueue(shop){var groups=shop.queue&&shop.queue.groups||{}, names={review:'Review first',compare:'Compare before buying',planned:'In your plan',buyWhenConvenient:'Buy when convenient',alreadyHave:'Already covered or in hand',later:'For later'};return shop.queue&&shop.queue.count?'<section class="c-card m-plan"><header class="c-card-head"><h2>What to do next</h2></header>'+shop.queue.order.map(function(key){var rows=groups[key]||[];return rows.length?'<details class="b-later"'+(key==='review'?' open':'')+'><summary>'+esc(names[key]||key)+' · '+rows.length+'</summary><div class="b-list">'+rows.map(function(r){return '<button type="button" class="m-line" data-act="need" data-v="'+esc(r.id)+'"><span class="c-row-main"><strong>'+esc(r.title)+'</strong><small>'+esc(r.why)+'</small></span>'+CHEV+'</button>'}).join('')+'</div></details>':''}).join('')+'</section>':''}
   function buildView() {
     var g = guide(), shop = g.shop, b = g.money, room = plannable(shop), hand = room.filter(inHand).length, planned = room.filter(inPlan).length;
     var later = shop.needs.filter(function (q) { return q.tier === 'later' && q.state !== 'waits'; });
@@ -948,9 +954,9 @@
       return '<section class="b-group" id="b-' + gr.id + '"><header class="b-group-head"><h2>' + esc(gr.name) + '</h2><span>' + rows.filter(inHand).length + ' of ' + rows.length + ' in hand</span></header><div class="b-list">' + rows.map(needRow).join('') + '</div></section>';
     }).join('');
     var chips = shop.groups.map(function (gr) { return gr.needs.some(live) ? '<button type="button" class="b-chip" data-act="jump" data-v="b-' + gr.id + '">' + art(ART_FOR_GROUP[gr.id]) + esc(gr.name) + '</button>' : ''; }).join('');
-    return '<div class="b-build"><header class="c-head"><p class="c-eyebrow">Build your practice</p><h1>Everything your room needs. Nothing it doesn’t.</h1><p class="c-lead">Made for ' + esc(serviceWords(shop)) + '. Prices are each company’s regular listed price, checked ' + esc(fmt(shop.checkedOn, 'long')) + '.</p></header>' +
-      '<section class="b-summary"><div><strong>' + hand + ' of ' + room.length + '</strong><span>in hand' + (planned ? ', ' + planned + ' more in your plan' : '') + '</span></div><div><strong>' + money(b.known) + '</strong><span>' + (b.unpriced.length ? 'known so far, ' + b.unpriced.length + ' by quote' : 'spent, quoted or planned') + '</span></div>' + meter + '<p class="b-legend"><span><i class="is-on"></i>In hand</span><span><i class="is-plan"></i>In your plan</span><span><i></i>To choose</span></p></section>' +
-      '<nav class="b-chips" aria-label="Categories">' + chips + '</nav>' + groups +
+    return '<div class="b-build"><header class="c-head"><p class="c-eyebrow">Build your practice</p><h1>Your opening list, as it takes shape.</h1><p class="c-lead">Made for ' + esc(serviceWords(shop)) + '. Prices are each company’s regular listed price, checked ' + esc(fmt(shop.checkedOn, 'long')) + '.</p></header>' +
+      '<section class="b-summary"><div><strong>' + hand + ' of ' + room.length + '</strong><span>in hand' + (planned ? ', ' + planned + ' more in your plan' : '') + '</span></div><div><strong>' + money(b.known) + '</strong><span>' + (!b.complete || b.toCheck ? 'known so far, more to confirm' : 'spent, quoted or planned') + '</span></div>' + meter + '<p class="b-legend"><span><i class="is-on"></i>In hand</span><span><i class="is-plan"></i>In your plan</span><span><i></i>To choose</span></p></section>' +
+      budgetNotices(g) + purchaseQueue(shop) + '<nav class="b-chips" aria-label="Categories">' + chips + '</nav>' + groups +
       (later.length ? '<section class="b-group"><header class="b-group-head"><h2>When you’re ready to grow</h2><span>Not needed to open</span></header><details class="b-later"><summary>' + later.length + ' add-ons we checked for later' + CHEV + '</summary><div class="b-list">' + later.map(needRow).join('') + '</div></details></section>' : '') +
       (waits.length ? '<section class="b-group"><header class="b-group-head"><h2>Waiting on your menu</h2><span>Off your budget</span></header><div class="b-list">' + waits.map(needRow).join('') + '</div></section>' : '') +
       (aside.length ? '<section class="b-group"><header class="b-group-head"><h2>Set aside</h2><span>Off your budget</span></header><div class="b-list">' + aside.map(needRow).join('') + '</div></section>' : '') + '</div>';
@@ -991,7 +997,7 @@
           : '<div class="b-more">' + (q.ownable && !committed ? '<button type="button" class="c-text" data-status="owned">I already have one</button>' : '') + (!committed ? '<button type="button" class="c-text" data-other-open>I found another one</button>' : '') + (q.state !== 'deferred' && !committed ? '<button type="button" class="c-text" data-status="deferred">Set aside for later</button>' : '') + (q.state !== 'dropped' && q.tier !== 'essential' && !committed ? '<button type="button" class="c-text" data-status="dropped">I do not need this</button>' : '') + ((q.state === 'deferred' || q.state === 'dropped' || inPlan(q)) && !committed ? '<button type="button" class="c-text" data-status="open">' + (inPlan(q) ? 'Remove from my plan' : 'Put it back on my list') + '</button>' : '') + '</div>' +
           '<form class="b-form" data-form="other"' + (form === 'other' ? '' : ' hidden') + '>' + field('Supplier and model', 'name', 'text', b.product === 'other' ? b.name : '', 'maxlength="80" required') + '<div class="b-form-acts"><button type="submit" class="c-btn is-quiet">Add it to my plan</button></div></form>';
       layer.querySelector('.c-panel').setAttribute('aria-label', q.title);
-      layer.querySelector('.c-sheet-body').innerHTML = head + (owned ? '<div class="b-owned">' + TICK + '<span><strong>Already yours.</strong> It stays off your purchases and your budget.</span></div>' : '') + status + hint + cmp +
+      layer.querySelector('.c-sheet-body').innerHTML = head + (q.coveredBy ? '<p class="s-warn">' + esc(q.coveredBy) + ' already lists this function. Verify that it meets your needs before buying another tool.</p>' : '') + (q.quoteExpired ? '<p class="s-warn">Your quote expired. The old amount is not counted. Ask for a current quote.</p>' : '') + (q.cost.stale ? '<p class="s-warn">Check the listed price again. Last checked ' + esc(fmt(q.cost.checkedOn, 'long')) + '.</p>' : '') + (q.cost.partial ? '<p class="s-warn">Only part of this cost is counted. Confirm the full commercial terms.</p>' : '') + (owned ? '<div class="b-owned">' + TICK + '<span><strong>Already yours.</strong> It stays off your purchases and your budget.</span></div>' : '') + status + hint + cmp +
         (q.products.length && !owned && !committed ? '<p class="b-opts-label">' + (inPlan(q) ? 'Compare with the other checked options' : q.products.length + ' checked ' + C.plural(q.products.length, 'option') + ', lowest regular price first') + '</p><div class="b-opts">' + cards + '</div>' : '') +
         (!q.products.length && q.state === 'open' ? '<div class="c-note"><p><strong>We have not checked prices for this yet.</strong> Add the one you find and record its price. Until then it counts as unknown, never as zero.</p></div>' : '') + more;
     };
@@ -1099,8 +1105,8 @@
   /* ---------- Money: what she has, what is spoken for, what is still unknown ---------- */
   function moneyRow(n) {
     var c = n.cost, rec = n.product ? n.product.record : null;
-    var amount = c.kind === 'unknown' ? '<span class="m-amt is-unknown">Unknown</span>' : '<span class="m-amt">' + (c.value ? money2(c.value) : '') + (c.monthly ? '<small>' + money2(c.monthly) + '/mo</small>' : '') + '</span>';
-    return '<button type="button" class="m-line" data-act="need" data-v="' + esc(n.id) + '">' + thumb(rec, n.art) + '<span class="c-row-main"><strong>' + esc(n.name || n.title) + '</strong><small>' + esc(n.title) + ' · ' + esc(c.kind === 'paid' ? 'paid' : c.kind === 'listed-paid' ? 'ordered, counted at the listed price' : c.kind === 'quote' ? 'quoted, delivered' : c.kind === 'listed' ? 'listed price' : 'needs a quote') + '</small></span>' + amount + '</button>';
+    var amount = c.kind === 'unknown' || c.kind === 'expired' ? '<span class="m-amt is-unknown">Unknown</span>' : '<span class="m-amt">' + (c.value ? money2(c.value) : '') + (c.monthly ? '<small>' + money2(c.monthly) + '/mo</small>' : '') + '</span>';
+    return '<button type="button" class="m-line" data-act="need" data-v="' + esc(n.id) + '">' + thumb(rec, n.art) + '<span class="c-row-main"><strong>' + esc(n.name || n.title) + '</strong><small>' + esc(n.title) + ' · ' + esc(c.kind === 'paid' ? 'paid' : c.kind === 'listed-paid' ? 'ordered, counted at the listed price' : c.kind === 'quote' ? 'quoted, delivered' : c.kind === 'listed' ? (c.partial ? 'partial listed cost' : c.stale ? 'listed price, check again' : 'listed price') : c.kind === 'expired' ? 'quote expired' : 'needs a quote') + '</small></span>' + amount + '</button>';
   }
   function moneyView() {
     var g = guide(), b = g.money, s = state.sim || {};
@@ -1113,7 +1119,7 @@
     return '<div class="m-money"><header class="c-head"><p class="c-eyebrow">Money</p><h1>Your startup money, honestly counted.</h1></header>' +
       '<section class="m-hero"><label class="m-capital"><span>What you can invest</span><span class="c-amount"><b>$</b><input type="text" inputmode="decimal" name="capital" value="' + (b.capital === null ? '' : b.capital) + '" placeholder="Add amount" autocomplete="off" aria-label="What you can invest, in dollars"></span></label>' +
       '<p class="m-big"><span data-out="big" data-n="0"></span><small data-out="bigLabel"></small></p><div class="m-bar" data-out="bar" aria-hidden="true"></div><div class="m-legend" data-out="legend"></div><div class="m-gaps" data-out="gaps"></div></section>' +
-      (notes.length ? '<section class="t-block"><h2>Worth a look</h2><div class="t-list">' + notes.map(insightRow).join('') + '</div></section>' : '') +
+      budgetNotices(g) + (notes.length ? '<section class="t-block"><h2>Worth a look</h2><div class="t-list">' + notes.map(insightRow).join('') + '</div></section>' : '') +
       '<section class="c-card m-plan"><header class="c-card-head"><h2>Your purchases</h2><button type="button" class="c-text" data-act="tab" data-v="build">Open my list</button></header>' + (plan || '<p class="c-muted m-empty">Nothing yet. Choose items from your opening list and they appear here: planned first, then quoted, then spent.</p>') + '</section>' +
       '<section class="c-card m-month"><header class="c-card-head"><h2>Each month</h2></header><p class="m-big is-small"><span data-out="monthly" data-n="0"></span><small data-out="monthlyLabel"></small></p>' +
       b.subscriptions.map(function (sub) { return '<p class="m-sub">' + vmark(sub.need.product.record) + '<span>' + esc(sub.need.product.record.vendor) + '<small>' + esc(sub.need.title) + ', from your plan</small></span><b>' + money2(sub.monthly) + '</b></p>'; }).join('') +
@@ -1126,7 +1132,7 @@
     var b = guide().money, s = state.sim || {}, out = function (k) { return root.querySelector('[data-out="' + k + '"]'); };
     var capital = b.capital, over = capital !== null && b.left < 0, toPay = Math.round((b.quoted + b.planned) * 100) / 100;
     if (capital === null) { countTo(out('big'), Math.round(b.known), money); out('bigLabel').textContent = 'spent, quoted or planned so far'; }
-    else { countTo(out('big'), Math.abs(Math.round(b.left)), money); out('bigLabel').textContent = over ? 'over what you can invest' : 'left after your plan'; }
+    else { countTo(out('big'), Math.abs(Math.round(b.left)), money); out('bigLabel').textContent = over ? 'over what you can invest' : b.complete && !b.toCheck ? 'left after your plan' : 'left after known costs, not final'; }
     out('big').parentNode.classList.toggle('is-over', over);
     var base = Math.max(capital || 0, b.known, 1);
     var seg = function (cls, v) { return v > 0 ? '<i class="' + cls + '" style="flex-grow:' + (v / base * 100).toFixed(2) + '"></i>' : ''; };
@@ -1137,7 +1143,11 @@
     if (b.unchecked.length) gaps.push(b.unchecked.map(function (n) { return lower(n.title); }).join(', ') + ' not priced yet');
     if (b.unchosen.length) gaps.push(b.unchosen.map(function (n) { return lower(n.title); }).join(', ') + ' not chosen yet');
     if (b.spentAtList) gaps.push(b.spentAtList + ' order counted at its listed price');
-    out('gaps').innerHTML = gaps.length ? '<p><strong>Not a complete budget yet.</strong> Still unknown: ' + esc(gaps.join('; ')) + '.</p>' : b.lines.length ? '<p class="is-complete"><strong>Every item in your plan has a price.</strong>' + (b.planned ? ' ' + money(b.planned) + ' is still at listed prices, before delivery.' : '') + '</p>' : '';
+    if ((b.notResearched || []).length) gaps.push('opening costs for ' + b.notResearched.join(', ') + ' not researched');
+    if ((b.partial || []).length) gaps.push(b.partial.map(function(n){return lower(n.title)}).join(', ') + ' only partly priced');
+    if (b.toCheck) gaps.push(b.toCheck + ' prices or quotes to recheck');
+    if (!b.complete && !gaps.length) gaps.push('your opening list is not complete');
+    out('gaps').innerHTML = !b.complete || gaps.length ? '<p><strong>Not a complete budget yet.</strong> ' + esc(gaps.join('; ')) + '.</p>' : '<p class="is-complete"><strong>Every item in your plan has a price.</strong>' + (b.planned ? ' ' + money(b.planned) + ' is still at listed prices, before delivery.' : '') + '</p>';
     var blank = ['rent', 'insurance', 'other'].filter(function (k) { return typeof s[k] !== 'number'; }).length, bills = ['rent', 'insurance', 'other'].reduce(function (t, k) { return t + (typeof s[k] === 'number' ? s[k] : 0); }, 0), monthly = b.monthlyPlan + bills;
     var sim = G.simulate({ rent: typeof s.rent === 'number' ? s.rent : '', software: b.monthlyPlan || '', insurance: typeof s.insurance === 'number' ? s.insurance : '', other: typeof s.other === 'number' ? s.other : '', price: typeof s.price === 'number' ? s.price : '', variable: typeof s.variable === 'number' ? s.variable : '' });
     countTo(out('monthly'), Math.round(monthly), money);

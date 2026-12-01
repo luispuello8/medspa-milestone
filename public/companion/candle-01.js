@@ -106,6 +106,15 @@ layer.addEventListener('click',ev=>{
  if(['brand','offer','system','reuse','inherit','later','owned'].includes(cmd)){prefAction(cmd,id);return}
  if(cmd==='know'||cmd==='discover'){path=cmd;paint(cmd==='know'?'define':'kits','');return}
  if(cmd==='kit'){guarded('Explore this starting vision?','This editable collection may add or advance services in your current vision. You can refine every choice.','Use this vision',()=>{path='discover';M.write('applyKit',id);paint('define','')});return}
+ if(cmd==='intent'){
+  const split=id.lastIndexOf('|'),key=id.slice(0,split),value=id.slice(split+1);
+  if(split<1||!['open','considering','later','remove'].includes(value)||b.getAttribute('aria-pressed')==='true')return;
+  if(value==='remove'){guarded('Remove from your vision?','This service or treatment will be removed from your vision. Existing orders and spending stay in your plan.','Remove from vision',()=>writeAndRedraw(()=>M.intent(key,value)));return}
+  M.intent(key,value);redraw();return;
+ }
+ if(cmd==='view-money'||cmd==='view-build'||cmd==='view-need'){
+  persistNav();busy=true;host.closeThen(layer,()=>{host.showTab(cmd==='view-money'?'money':'build');if(cmd==='view-need')host.openNeed(id)});return;
+ }
  if(cmd==='service'){paint('service',id);return}
  if(cmd==='target'){paint('personalize',id);return}
  if(cmd==='pref-next'){movePref(1);return}

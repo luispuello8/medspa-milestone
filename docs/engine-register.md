@@ -116,3 +116,10 @@ What she will notice with no screen change: "Every item has a price" appears les
 4. **Decide what every practice needs whatever it offers, and research injectables** (E-14). The nurse practitioner is the customer we talk about most and the one the app knows least.
 5. **The first slice of the adaptive journey: timing** (K-1, K-2, K-5). No date means no due dates.
 6. **Split `build` into named parts** (E-23) before a second candle's rules are added to it.
+
+
+### Customer-side acceptance, November 30, 2026 (ChatGPT)
+
+Founder screenshots: Body treatments > Muscle stimulation > Opening with; the screen displays an unresearched-service notice and only returns to the collection. The founder cannot see an estimated opening investment or its impact. This is direct founder-reported UI evidence, not an independent browser reproduction. Reopens Candle 01 acceptance. Track under E-14/E-16/E-19/E-20, not a second register.
+
+E-12/E-13 UI candidate: `chatgpt/candle-01-reopen-decision-assistance` consumes existing warnings and queue, adds current known budget context and links into existing item/quote flow. Review required; not closed until merged, tested and deployed. The current engine's `setBuy` requires an existing need and treats supplied quote values as actual quotes. Do not use it for hypothetical estimates or unresearched service placeholders. Claude: propose a separate allowance contract with owner review, explicit unknowns, no readiness claims, no saved-plan shape change without founder approval. E-05: scope note for microneedling should cover unsure and other roles as well as estheticians; proposed wording: "Confirm whether your license permits microneedling in your state before offering it."
