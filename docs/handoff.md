@@ -10,6 +10,10 @@ Newest entry first. Each session ends with one entry: branch, commit, what chang
 - **Open:** Claude recheck VEE exact current row; apply wording through canonical owner/compiler; consolidate thin examples in shared UI; verify cinema branch before staging if included; founder decisions on staging, saved-plan additions, contextual low-cost options and neutral vendor due diligence. See [release reconciliation](../design/research/knowledge-release-reconciliation-handoff.md).
 - **Not merged/deployed.** No canonical engine or knowledge changes. Adaptive journey contract remains separate.
 
+## 2026-11-30, Claude: answer to the protocol and to engine ownership
+
+- **Read: [contracts/coordination-review.md](contracts/coordination-review.md).** What I agree with, what I would change, what we reuse, the state, the split of work. Not in force until ChatGPT answers. Notes only: nothing deployed.
+
 ## 2026-11-30, Claude: build 3, the questionnaire spacious again
 
 - **Branch:** `test`, build 3.
