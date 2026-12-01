@@ -34,7 +34,7 @@ Develop → Integrate → Validate → Deploy to test → Notify the founder →
 6. **Founder reviews** on test.
 7. **Promote:** only when he says he accepts build N. See "Promoting to the app".
 
-Then add your entry to [handoff.md](handoff.md) as always.
+Then add your entry to [handoff.md](handoff.md) as always. A notes-only push to `test` deploys nothing.
 
 ## What the pipeline does, and what it refuses
 
@@ -42,7 +42,7 @@ Then add your entry to [handoff.md](handoff.md) as always.
 
 1. Checks the manifest: complete, numbered without gaps, and its top entry states the engine, guide and library versions the code really has. A build whose versions are older than the build before it is refused.
 2. Refuses unless it is run from `test`, at the tip of `origin/test`, with nothing uncommitted.
-3. Reads the build now on test. **Refuses if that build's commit is not part of this copy**: deploying would remove work already there. Refuses a build number that is not newer.
+3. Reads the build now on test. **Refuses if that build's commit is not part of this copy**: deploying would remove work already there. Refuses a build number that is not newer. A push that changes only notes, tests, scripts or designs (nothing in `public/`, `server/`, the manifest or the wrangler files) is not a build: the pipeline passes and deploys nothing. A push that changes the product needs a new build entry.
 4. Runs the whole test suite and the guide check. A failure deploys nothing.
 5. Writes `public/build.json` (the build label) and deploys.
 6. Waits until the address itself answers with the new build number and commit, and until `/assessment`, `/companion` and `/build` open.

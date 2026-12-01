@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { readManifest, actualVersions, checkManifest, compareVersions, mayDeploy, stamp, emailFor } from '../scripts/release.mjs';
+import { readManifest, actualVersions, checkManifest, compareVersions, mayDeploy, stamp, emailFor, DEPLOYED } from '../scripts/release.mjs';
 
 const read = rel => fs.readFileSync(new URL('../' + rel, import.meta.url), 'utf8');
 const config = rel => JSON.parse(read(rel).split('\n').filter(l => !l.trim().startsWith('//')).join('\n'));
@@ -57,6 +57,11 @@ test('a copy that does not contain what is on test may not replace it', () => {
   // The same commit again is not a new deploy, and a newer commit needs a new build number.
   assert.deepEqual(mayDeploy(ok({ live: { environment: 'test', build: top, commit: HEAD } })).already, true);
   assert.match(mayDeploy(ok({ live: { environment: 'test', build: top, commit: OLD }, liveIsAncestor: true })).reasons.join(' '), /Add a new build entry/);
+  // A handoff note or a new test after the deploy is not a build: nothing goes out and nothing fails.
+  const notes = mayDeploy(ok({ live: { environment: 'test', build: top, commit: OLD }, liveIsAncestor: true, onlyNotes: true }));
+  assert.equal(notes.ok, true); assert.equal(notes.already, true);
+  assert.ok(DEPLOYED.includes('public') && DEPLOYED.includes('server') && DEPLOYED.includes('release-manifest.json'));
+  assert.ok(!DEPLOYED.some(p => p.startsWith('docs') || p.startsWith('tests')));
 });
 
 test('the app takes only a build that ran on test and that the founder accepted', () => {

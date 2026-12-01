@@ -63,8 +63,12 @@ export function checkManifest(manifest, actual) {
   return errors;
 }
 
-/* May this copy be deployed over what is live? `live` is the build.json the address serves now, or null. */
-export function mayDeploy({ environment, manifest, branch, clean, atRemoteTip, live, liveIsAncestor, head, build, accepted, tagCommit }) {
+/* What a deploy sends out. A commit that changes none of these (notes, tests, scripts, designs) is not a new build. */
+export const DEPLOYED = ['public', 'server', 'release-manifest.json', 'wrangler.plan-staging.jsonc', 'wrangler.app.jsonc'];
+
+/* May this copy be deployed over what is live? `live` is the build.json the address serves now, or null.
+   `onlyNotes`: this copy contains the live build and differs from it in nothing that is deployed. */
+export function mayDeploy({ environment, manifest, branch, clean, atRemoteTip, live, liveIsAncestor, onlyNotes, head, build, accepted, tagCommit }) {
   const reasons = [], top = manifest.builds[0];
   if (!manifest.environments[environment]) return { ok: false, reasons: ['There is no environment called ' + environment + '.'], already: false };
   if (!clean) reasons.push('There are uncommitted changes. Commit them first: a build is always a commit.');
@@ -73,7 +77,7 @@ export function mayDeploy({ environment, manifest, branch, clean, atRemoteTip, l
     if (!atRemoteTip) reasons.push('This copy is not the tip of origin/' + manifest.integrationBranch + '. Pull, merge and push first.');
     if (live && live.commit && live.commit !== head && !liveIsAncestor) reasons.push('The build on test (build ' + live.build + ', ' + String(live.commit).slice(0, 7) + ') is not part of this copy. Deploying would remove work that is already there.');
     if (live && live.build > top.build) reasons.push('Test already runs build ' + live.build + '. This copy stops at build ' + top.build + '.');
-    if (live && live.build === top.build && live.commit !== head) reasons.push('Build ' + top.build + ' is already on test from another commit. Add a new build entry to release-manifest.json.');
+    if (live && live.build === top.build && live.commit !== head && !onlyNotes) reasons.push('Build ' + top.build + ' is already on test from another commit. Add a new build entry to release-manifest.json.');
   } else {
     if (!accepted) reasons.push('The app takes a build only after the founder accepted it on test. Pass --accepted when he has.');
     if (!Number.isInteger(build)) reasons.push('Say which build to promote: --build N.');
@@ -84,7 +88,7 @@ export function mayDeploy({ environment, manifest, branch, clean, atRemoteTip, l
       if (live && live.build > build) reasons.push('The app already runs build ' + live.build + ', which is newer.');
     }
   }
-  const already = !!(live && live.environment === environment && live.build === top.build && live.commit === head);
+  const already = !!(live && live.environment === environment && live.build === top.build && (live.commit === head || (environment === 'test' && onlyNotes)));
   return { ok: reasons.length === 0, reasons, already };
 }
 
@@ -160,13 +164,18 @@ async function deploy(environment, flags) {
   const atRemoteTip = quiet('git rev-parse origin/' + manifest.integrationBranch) === head;
   const live = await liveBuild(env.url);
   const liveIsAncestor = !!(live && live.commit && quiet('git cat-file -e ' + live.commit + '^{commit}') !== null && quiet('git merge-base --is-ancestor ' + live.commit + ' ' + head) !== null);
+  const onlyNotes = liveIsAncestor && live.commit !== head && sh('git diff --name-only ' + live.commit + ' ' + head + ' -- ' + DEPLOYED.join(' ')) === '';
   const build = flags.build ? Number(flags.build) : undefined;
   const tagCommit = Number.isInteger(build) ? quiet('git rev-parse test-build-' + build + '^{commit}') : null;
-  const verdict = mayDeploy({ environment, manifest, branch, clean, atRemoteTip, live, liveIsAncestor, head, build, accepted: !!flags.accepted, tagCommit });
+  const verdict = mayDeploy({ environment, manifest, branch, clean, atRemoteTip, live, liveIsAncestor, onlyNotes, head, build, accepted: !!flags.accepted, tagCommit });
   say(env.label + ' now: ' + (live ? 'build ' + live.build + ' (' + String(live.commit).slice(0, 7) + ')' : 'no build label yet') + '. This copy: build ' + top.build + ' (' + head.slice(0, 7) + ').');
   if (!verdict.ok) stop(verdict.reasons);
   const tag = environment + '-build-' + top.build;
-  if (verdict.already) { say('Build ' + top.build + ' is already live on ' + env.label + '. Nothing to deploy.'); ensureTag(tag, head); return; }
+  if (verdict.already) {
+    if (live.commit === head) { say('Build ' + top.build + ' is already live on ' + env.label + '. Nothing to deploy.'); ensureTag(tag, head); }
+    else say('Only notes, tests or scripts changed since build ' + top.build + '. Nothing to deploy, and no email.');
+    return;
+  }
 
   say('Running the tests.');
   for (const cmd of ['npm test --silent', 'npm run guide:check --silent']) {
