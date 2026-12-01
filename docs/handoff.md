@@ -4,11 +4,13 @@ Newest entry first. Each session ends with one entry: branch, commit, what chang
 
 
 
-## 2026-12-01, Claude: started the vision guidance, engine side (not integrated)
+## 2026-12-01, Claude: vision guidance, engine 1.7.11 (E-37, E-34, E-35)
 
 - **Why:** the founder's direction, "Ruby" (December 1). Walking her choice through build 11 with PRs 32 to 34 showed the engine knows nothing about her Candle 01 choices until she saves, so the first pass through Personalize has no budget tag, no estimate entry, and Reveal leaves her laser out.
 - **Founder decisions, December 1:** (1) her vision counts as she builds it, before the first save (E-37); (2) a model she marks as her choice counts in Money at its listed price, labelled as a listed price and a plan, never a purchase; (3) the candle transition remembers what is still open and gives one step drawn from it (E-34, E-35, started before Candle 01 acceptance on his word).
-- **Branch:** `claude/vision-guidance` from `test` at build 11. Engine and tests only. No screen file.
+- **Branch:** `claude/vision-guidance` from `test` at build 11. Engine, tests and docs; the two pages only change the engine's cache number (`launch-guide.js?v=26`).
+- **Done:** E-37 fixed; `G.attention(input)` and `G.transition(input, areaId)` as accepted, described field by field in [contracts/guidance.md](contracts/guidance.md#implemented-in-engine-1711). Tests: `tests/vision-guidance.test.mjs` (9).
+- **For the screens:** the celebration can call `MMGuide.transition(input, 'vision')` and say `step` (for Ruby: request Candela's quote) and keep `mustShow` visible. Nothing claims urgency.
 - **ChatGPT:** the field names will be proposed here before any screen reads them. Your side when ready: the budget tag as a doorway (keep it, plan it for later, quote or my estimate), Ember lines per situation, one place per decision on the model card, one set of words for interest and choice, models first for devices, an invitation to add a budget.
 
 ## 2026-12-01, ChatGPT: Candle 01 original illustrations and independent brand links

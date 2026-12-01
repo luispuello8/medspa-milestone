@@ -87,3 +87,39 @@ For transitions return actual accomplishments, decisions/preferences, unresolved
 - No chatbot. Ember speaks from the engine's facts and ChatGPT's written words.
 - One plan, one engine, one knowledge library.
 - She may always choose what is past her budget, and always sees what is unresolved.
+
+## Implemented in engine 1.7.11
+
+December 1, 2026, on the founder's word. Tests: `tests/vision-guidance.test.mjs` (Ruby's walk: $20,000, a signature facial, laser hair removal, before and after her first save).
+
+**Her vision counts as she builds it (E-37).** Her opening list and Money follow her menu as it stands, saved or not. So on the first pass through Personalize, `G.fit` answers for every machine, the estimate entry exists, and Reveal's `vision.implications.equipment` includes the laser. A service she has not touched keeps its questionnaire answer. One set to consider or later waits, and one she took off is gone. Orders, payments and quotes keep their needs whatever her menu says.
+
+**`G.attention(input)`** returns the list (E-34). It is a function rather than `guide.attention`, because a model's budget gap is a preview of her plan, and `build` cannot preview itself. Each item:
+
+| Field | Meaning |
+| --- | --- |
+| `id` | Stable while the situation lasts: `scope-unconfirmed:<service>`, `quote-needed:<need>:<model>`, `model-stretches:<need>:<model>`, `quote-expired:<need>:<validUntil>` (a new expiry is a new id), `price-to-recheck:<need>:<model>`, `budget-shortfall`, `no-budget`, `unpriced` |
+| `kind` | `warning` or `nudge` (celebrations stay with the candle) |
+| `severity` | `critical` (licensing), `caution` (money at risk, an expired quote, a model past her budget), `informational` |
+| `mustShow` | `true` for an unconfirmed scope and a budget shortfall. Ember chooses when and how, never whether |
+| `area` | `vision`, or `''` for her money, which belongs to every candle |
+| `reason` | The stable code Ember's words are keyed by (same values as the start of `id`) |
+| `subject` | The service, the model id, or `money` |
+| `context` | Where it applies: `{ screen: 'personalize', need, product }`, `{ screen: 'vision', service }`, `{ screen: 'money' }` |
+| `resolve` | What resolves it: `quote` (need, product), `impact` (need, product), `source`, `confirm-scope` (service), `relief`, `capital`, `money` |
+| `facts` | The numbers and names the words need. A model: `need, title, product, vendor, name, estimate` (her estimate for that need, or null), and for `model-stretches` also `amount, left, over, knownOnly`. `budget-shortfall`: `capital, known, estimated, over, overWithEstimates, knownOnly`. `unpriced`: `count`. Scope: `service, name` |
+| `since` | The day it became true when known (the day after a quote lapsed), else the day her vision was last saved, else `''` |
+
+Order: must-show first, then by severity, then a fixed order of reasons. Model items come only from the models she marked (a preference), never from products she has not chosen. **No lower-priced product is suggested** (E-36).
+
+**`G.transition(input, areaId)`** (E-35). `areaId` is `'vision'` for Candle 01, or an area id. It returns `null` for an unknown id.
+
+- `accomplished`, for her vision: `saved, savedOn, opening, later` (service names), `treatments` (`{ id, name }` she is opening with), `preferences` (`{ key, title, chosen }`, including a treatment's own choice). For an area: `lit`, `decisions` made.
+- `unresolved`: the attention list. `mustShow`: the ids that must stay visible beside the celebration.
+- `step`: one thing she can do, drawn from her own choices, or `null`. In order: renew an expired quote, request a quote for a model she prefers, look at a model past her budget, a shortfall, set a budget. **No urgency or lead time** is given, because none is on record.
+- `next`: the next milestone from her actual journey (`guide.next`): `{ kind, area, id, title }`.
+- `advice`: `null` until reviewed advice is in the knowledge.
+
+Ruby, Candela preferred, $18,000 estimate, saved: `step` is `quote-needed` with `{ vendor: 'Candela', name: 'GentleMax Pro Plus', estimate: 18000 }`, and `mustShow` holds her two scope questions.
+
+**Not done:** her estimate is a fact about the need ("hair removal laser"), and her preferred model is a separate fact. Tying an estimate to a model would need a new saved field: a founder decision. A model she marks is not counted in Money at its listed price; that is held until the founder asks for it.
