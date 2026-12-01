@@ -1,0 +1,3745 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-01",
+  "scope": "Industry asset inventory only; no Ember or company branding.",
+  "candidateBaseline": "bd0093bc50d7cadb5a8ff1218c961f10e502d194",
+  "sourceFiles": [
+    "knowledge/research/library.json",
+    "knowledge/research/vendor-ledger.json",
+    "knowledge/guide/guide.json",
+    "knowledge/assets/assets.json",
+    "design/research/room-asset-register.json",
+    "design/research/purchasing-december-candle-01.json",
+    "design/research/industry-image-reference-review-2026-12-01.json"
+  ],
+  "status": "draft_for_review_not_deployed",
+  "acceptance": {
+    "target": 0.9,
+    "runtimeCoverage": null,
+    "denominator": "Unique visible selectable industry card identities and separately total card appearances across founder mobile and desktop scenarios.",
+    "numerator": "Meaningful local rights-reviewed image, exact product model/variant for named merchandise, clearly labeled representative image for generic service/category. Exclude missing, blank, unrelated, duplicate wrong-model, unapproved, remote placeholder imagery. Both unique identity and appearance coverage must meet target.",
+    "minimum": "90% per service family for visible cards; review every remaining placeholder."
+  },
+  "counts": {
+    "total": 222,
+    "byStatus": {
+      "local_candidate_reported": 12,
+      "missing": 144,
+      "exact_reference_held": 25,
+      "quality_or_variant_held": 12,
+      "legacy_mark_held": 29
+    },
+    "byCategory": {
+      "service": {
+        "total": 6,
+        "local_candidate_reported": 6
+      },
+      "treatment": {
+        "total": 13,
+        "missing": 13
+      },
+      "room_category": {
+        "total": 6,
+        "local_candidate_reported": 6
+      },
+      "skincare_product": {
+        "total": 24,
+        "exact_reference_held": 2,
+        "quality_or_variant_held": 4,
+        "missing": 18
+      },
+      "professional_program": {
+        "total": 2,
+        "missing": 2
+      },
+      "consumable": {
+        "total": 19,
+        "missing": 17,
+        "exact_reference_held": 2
+      },
+      "device": {
+        "total": 61,
+        "missing": 33,
+        "exact_reference_held": 21,
+        "quality_or_variant_held": 7
+      },
+      "furniture": {
+        "total": 15,
+        "missing": 14,
+        "quality_or_variant_held": 1
+      },
+      "skincare_account": {
+        "total": 5,
+        "missing": 5
+      },
+      "digital_or_business": {
+        "total": 13,
+        "missing": 13
+      },
+      "brand_mark": {
+        "total": 38,
+        "legacy_mark_held": 29,
+        "missing": 9
+      },
+      "restricted_product_identity": {
+        "total": 2,
+        "missing": 2
+      },
+      "generic_supply_or_room": {
+        "total": 18,
+        "missing": 18
+      }
+    },
+    "referencesMatched": 37
+  },
+  "notes": [
+    "Local candidate reported means existing PR28 metadata; local bytes and app rendering were not retested in this pass.",
+    "Held references are research evidence, not permission or deployed coverage.",
+    "A shared legacy collection photo is never counted as exact model photography.",
+    "Draft product identities and generic categories are acquisition tasks, not published recommendations or mandatory supplies."
+  ],
+  "rows": [
+    {
+      "id": "skin",
+      "category": "service",
+      "label": "Facials",
+      "priority": "P1",
+      "localAsset": {
+        "id": "asset:imagine-skin",
+        "subject": "skin",
+        "type": "representative_service",
+        "path": "public/images/candle-01/scene-skin.webp",
+        "rights": "own",
+        "alt": "Clay mask being brushed onto a cheek",
+        "label": "AI-generated service scene",
+        "status": "published",
+        "source": "Original generated editorial photography-style scene; unbranded. Visually reviewed 2026-12-01."
+      },
+      "requirement": "Representative editorial service scene; not a branded device or treatment claim.",
+      "assetStatus": "local_candidate_reported"
+    },
+    {
+      "id": "micro",
+      "category": "service",
+      "label": "Microneedling",
+      "priority": "P1",
+      "localAsset": {
+        "id": "asset:imagine-micro",
+        "subject": "micro",
+        "type": "representative_service",
+        "path": "public/images/candle-01/scene-micro.webp",
+        "rights": "own",
+        "alt": "Generic microneedling pen beside a folded towel",
+        "label": "AI-generated service scene",
+        "status": "published",
+        "source": "Original generated editorial photography-style scene; unbranded. Visually reviewed 2026-12-01."
+      },
+      "requirement": "Representative editorial service scene; not a branded device or treatment claim.",
+      "assetStatus": "local_candidate_reported"
+    },
+    {
+      "id": "peels",
+      "category": "service",
+      "label": "Chemical peels",
+      "priority": "P1",
+      "localAsset": {
+        "id": "asset:imagine-peels",
+        "subject": "peels",
+        "type": "representative_service",
+        "path": "public/images/candle-01/scene-peels.webp",
+        "rights": "own",
+        "alt": "Fan brush, mixing bowl and amber bottle",
+        "label": "AI-generated service scene",
+        "status": "published",
+        "source": "Original generated editorial photography-style scene; unbranded. Visually reviewed 2026-12-01."
+      },
+      "requirement": "Representative editorial service scene; not a branded device or treatment claim.",
+      "assetStatus": "local_candidate_reported"
+    },
+    {
+      "id": "inject",
+      "category": "service",
+      "label": "Injectables",
+      "priority": "P1",
+      "localAsset": {
+        "id": "asset:imagine-inject",
+        "subject": "inject",
+        "type": "representative_service",
+        "path": "public/images/candle-01/scene-inject.webp",
+        "rights": "own",
+        "alt": "Unbranded vial and syringe on a tray",
+        "label": "AI-generated service scene",
+        "status": "published",
+        "source": "Original generated editorial photography-style scene; unbranded. Visually reviewed 2026-12-01."
+      },
+      "requirement": "Representative editorial service scene; not a branded device or treatment claim.",
+      "assetStatus": "local_candidate_reported"
+    },
+    {
+      "id": "devices",
+      "category": "service",
+      "label": "Laser and energy treatments",
+      "priority": "P1",
+      "localAsset": {
+        "id": "asset:imagine-devices",
+        "subject": "devices",
+        "type": "representative_service",
+        "path": "public/images/candle-01/scene-devices.webp",
+        "rights": "own",
+        "alt": "Generic energy-device handpiece and protective glasses",
+        "label": "AI-generated service scene",
+        "status": "published",
+        "source": "Original generated editorial photography-style scene; unbranded. Visually reviewed 2026-12-01."
+      },
+      "requirement": "Representative editorial service scene; not a branded device or treatment claim.",
+      "assetStatus": "local_candidate_reported"
+    },
+    {
+      "id": "body",
+      "category": "service",
+      "label": "Body treatments",
+      "priority": "P1",
+      "localAsset": {
+        "id": "asset:imagine-body",
+        "subject": "body",
+        "type": "representative_service",
+        "path": "public/images/candle-01/scene-body.webp",
+        "rights": "own",
+        "alt": "Body-treatment applicator resting on a treatment table",
+        "label": "AI-generated service scene",
+        "status": "published",
+        "source": "Original generated editorial photography-style scene; unbranded. Visually reviewed 2026-12-01."
+      },
+      "requirement": "Representative editorial service scene; not a branded device or treatment claim.",
+      "assetStatus": "local_candidate_reported"
+    },
+    {
+      "id": "trt:signature",
+      "category": "treatment",
+      "label": "Signature facial",
+      "service": "skin",
+      "priority": "P1",
+      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "trt:hydrating",
+      "category": "treatment",
+      "label": "Hydrating facial",
+      "service": "skin",
+      "priority": "P1",
+      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "trt:acne",
+      "category": "treatment",
+      "label": "Acne-focused facial",
+      "service": "skin",
+      "priority": "P1",
+      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "trt:hydro",
+      "category": "treatment",
+      "label": "Hydrodermabrasion",
+      "service": "skin",
+      "priority": "P1",
+      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "trt:dermaplaning",
+      "category": "treatment",
+      "label": "Dermaplaning",
+      "service": "skin",
+      "priority": "P1",
+      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "trt:led",
+      "category": "treatment",
+      "label": "LED-enhanced facial",
+      "service": "skin",
+      "priority": "P1",
+      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "trt:neurotoxin",
+      "category": "treatment",
+      "label": "Neurotoxin services",
+      "service": "inject",
+      "priority": "P1",
+      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "trt:filler",
+      "category": "treatment",
+      "label": "Dermal filler services",
+      "service": "inject",
+      "priority": "P1",
+      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "trt:microdermabrasion",
+      "category": "treatment",
+      "label": "Microdermabrasion",
+      "service": "skin",
+      "priority": "P1",
+      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "trt:ipl",
+      "category": "treatment",
+      "label": "IPL / BBL",
+      "service": "devices",
+      "priority": "P1",
+      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "trt:laser-hair-removal",
+      "category": "treatment",
+      "label": "Laser hair removal",
+      "service": "devices",
+      "priority": "P1",
+      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "trt:laser-resurfacing",
+      "category": "treatment",
+      "label": "Laser resurfacing",
+      "service": "devices",
+      "priority": "P1",
+      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "trt:muscle-stimulation",
+      "category": "treatment",
+      "label": "Muscle stimulation",
+      "service": "body",
+      "priority": "P1",
+      "requirement": "Treatment-specific representative editorial scene, no graphic procedure, no patient before/after.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "chair",
+      "category": "room_category",
+      "label": "Cream treatment bed",
+      "priority": "P1",
+      "localAsset": {
+        "subject": "chair",
+        "path": "public/images/items/bed.webp",
+        "alt": "Cream treatment bed",
+        "rights": "own",
+        "source": "Original generated representative furniture scene",
+        "status": "reviewed",
+        "checkedOn": "2026-12-01",
+        "kind": "category_example"
+      },
+      "requirement": "Representative room item; never substitute for an exact model.",
+      "assetStatus": "local_candidate_reported"
+    },
+    {
+      "id": "light",
+      "category": "room_category",
+      "label": "Adjustable task lamp",
+      "priority": "P1",
+      "localAsset": {
+        "subject": "light",
+        "path": "public/images/items/task-light.webp",
+        "alt": "Adjustable task lamp",
+        "rights": "own",
+        "source": "Original generated representative furniture scene",
+        "status": "reviewed",
+        "checkedOn": "2026-12-01",
+        "kind": "category_example"
+      },
+      "requirement": "Representative room item; never substitute for an exact model.",
+      "assetStatus": "local_candidate_reported"
+    },
+    {
+      "id": "stool",
+      "category": "room_category",
+      "label": "Saddle stool",
+      "priority": "P1",
+      "localAsset": {
+        "subject": "stool",
+        "path": "public/images/items/stool.webp",
+        "alt": "Saddle stool",
+        "rights": "own",
+        "source": "Original generated representative furniture scene",
+        "status": "reviewed",
+        "checkedOn": "2026-12-01",
+        "kind": "category_example"
+      },
+      "requirement": "Representative room item; never substitute for an exact model.",
+      "assetStatus": "local_candidate_reported"
+    },
+    {
+      "id": "linens",
+      "category": "room_category",
+      "label": "Folded towels and treatment covers",
+      "priority": "P1",
+      "localAsset": {
+        "subject": "linens",
+        "path": "public/images/items/linens.webp",
+        "alt": "Folded towels and treatment covers",
+        "rights": "own",
+        "source": "Original generated representative furniture scene",
+        "status": "reviewed",
+        "checkedOn": "2026-12-01",
+        "kind": "category_example"
+      },
+      "requirement": "Representative room item; never substitute for an exact model.",
+      "assetStatus": "local_candidate_reported"
+    },
+    {
+      "id": "trolley",
+      "category": "room_category",
+      "label": "Three-shelf rolling trolley",
+      "priority": "P1",
+      "localAsset": {
+        "subject": "trolley",
+        "path": "public/images/items/trolley.webp",
+        "alt": "Three-shelf rolling trolley",
+        "rights": "own",
+        "source": "Original generated representative furniture scene",
+        "status": "reviewed",
+        "checkedOn": "2026-12-01",
+        "kind": "category_example"
+      },
+      "requirement": "Representative room item; never substitute for an exact model.",
+      "assetStatus": "local_candidate_reported"
+    },
+    {
+      "id": "storage",
+      "category": "room_category",
+      "label": "Closed storage cabinet",
+      "priority": "P1",
+      "localAsset": {
+        "subject": "storage",
+        "path": "public/images/items/storage.webp",
+        "alt": "Closed storage cabinet",
+        "rights": "own",
+        "source": "Original generated representative furniture scene",
+        "status": "reviewed",
+        "checkedOn": "2026-12-01",
+        "kind": "category_example"
+      },
+      "requirement": "Representative room item; never substitute for an exact model.",
+      "assetStatus": "local_candidate_reported"
+    },
+    {
+      "id": "prod:circadia-sample",
+      "aliases": [],
+      "category": "skincare_product",
+      "label": "Retail and Pro Treatment Sample Kit",
+      "brand": "brand:circadia",
+      "publication": "published",
+      "priority": "P1",
+      "sourcePages": [
+        "https://circadia.com/products/sample-pack"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "prod:circadia-sample",
+        "sourcePage": "https://circadia.com/products/sample-pack",
+        "referenceUrl": "https://circadia.com/cdn/shop/files/SampleBundle2.jpg?v=1726522793&width=3264",
+        "alt": "Circadia sample kit and brush",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
+    },
+    {
+      "id": "prod:circadia-dream",
+      "aliases": [],
+      "category": "skincare_product",
+      "label": "Dream Signature Facial bundle",
+      "brand": "brand:circadia",
+      "publication": "published",
+      "priority": "P1",
+      "sourcePages": [
+        "https://circadia.com/collections/physical-products/products/dream-signature-facial-complete-bundle"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "prod:circadia-dream",
+        "sourcePage": "https://circadia.com/collections/physical-products/products/dream-signature-facial-complete-bundle",
+        "referenceUrl": "https://circadia.com/cdn/shop/files/CIR_Dream_Facial_bafffb97-b494-4124-a81e-19ce713ec91c.png?v=1791997443&width=1254",
+        "alt": "Dream Facial Bundle promotional art",
+        "quality": "promotional_art",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
+    },
+    {
+      "id": "prod:circadia-luxe",
+      "aliases": [],
+      "category": "skincare_product",
+      "label": "Luxe Lift Signature Facial bundle",
+      "brand": "brand:circadia",
+      "publication": "published",
+      "priority": "P1",
+      "sourcePages": [
+        "https://circadia.com/collections/physical-products/products/luxe-lift-signature-facial-complete-bundle"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:circadia-c2o2",
+      "aliases": [],
+      "category": "skincare_product",
+      "label": "C2O2 Signature Facial bundle",
+      "brand": "brand:circadia",
+      "publication": "published",
+      "priority": "P1",
+      "sourcePages": [
+        "https://circadia.com/collections/physical-products/products/c2o2-signature-facial-complete-bundle"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:circadia-glass",
+      "aliases": [],
+      "category": "skincare_product",
+      "label": "Glass Skin Professional Protocol",
+      "brand": "brand:circadia",
+      "publication": "published",
+      "priority": "P1",
+      "sourcePages": [
+        "https://circadia.com/collections/new-products/products/glass-skin-professional-protocol"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "prod:circadia-glass",
+        "sourcePage": "https://circadia.com/collections/new-products/products/glass-skin-professional-protocol",
+        "referenceUrl": "https://circadia.com/cdn/shop/files/glass-skin-protocol-1_a61f01b0-1092-4503-a2e5-eb1a2d8d20eb.jpg?v=1791402441&width=1280",
+        "alt": "Circadia Glass Skin Protocol products",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
+    },
+    {
+      "id": "prod:circadia-plus",
+      "aliases": [],
+      "category": "professional_program",
+      "label": "Circadia Plus Business Accelerator",
+      "brand": "brand:circadia",
+      "publication": "published",
+      "priority": "P2",
+      "sourcePages": [
+        "https://circadia.com/collections/best-sellers/products/business-accelerator-program"
+      ],
+      "requirement": "Program identity, not a purchasable physical product photograph.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:fr-training",
+      "aliases": [
+        "MMV-040"
+      ],
+      "category": "professional_program",
+      "label": "Acne Expert training",
+      "brand": "brand:face-reality",
+      "publication": "published",
+      "priority": "P2",
+      "sourcePages": [
+        "https://facerealityskincare.com/pages/certification-training",
+        "https://facerealityskincare.com/pages/800-offer-faq"
+      ],
+      "requirement": "Program identity, not a purchasable physical product photograph.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://facerealityskincare.com/cdn/shop/files/FR_Logo_Rebrand_2024_Color_2.png?v=1788300217"
+        ],
+        "sharedWith": [],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "prod:skin-script-discovery",
+      "aliases": [],
+      "category": "skincare_product",
+      "label": "Discovery Kit",
+      "brand": "brand:skin-script",
+      "publication": "published",
+      "priority": "P1",
+      "sourcePages": [
+        "https://skinscript.com/product/discovery-kit/"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "prod:skin-script-discovery",
+        "sourcePage": "https://skinscript.com/product/discovery-kit/",
+        "referenceUrl": "https://skinscript.com/wp-content/uploads/2026/04/DiscoveryKit2_optimized-300x300.webp",
+        "alt": "Skin Script Discovery Kit",
+        "quality": "low_resolution",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
+    },
+    {
+      "id": "prod:skin-script-fundamentals",
+      "aliases": [],
+      "category": "skincare_product",
+      "label": "Pro Bundle: The Fundamentals",
+      "brand": "brand:skin-script",
+      "publication": "published",
+      "priority": "P1",
+      "sourcePages": [
+        "https://skinscript.com/product/pro-bundle-the-fundamentals/"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "prod:skin-script-fundamentals",
+        "sourcePage": "https://skinscript.com/product/pro-bundle-the-fundamentals/",
+        "referenceUrl": "https://skinscript.com/wp-content/uploads/2025/04/Fundamentals2_Website-min-300x300.webp",
+        "alt": "The Fundamentals Pro Bundle",
+        "quality": "low_resolution",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
+    },
+    {
+      "id": "prod:skin-script-power",
+      "aliases": [],
+      "category": "skincare_product",
+      "label": "Pro Bundle: The Power Pack",
+      "brand": "brand:skin-script",
+      "publication": "published",
+      "priority": "P1",
+      "sourcePages": [
+        "https://skinscript.com/product/pro-bundle-the-power-pack/"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "prod:skin-script-power",
+        "sourcePage": "https://skinscript.com/product/pro-bundle-the-power-pack/",
+        "referenceUrl": "https://skinscript.com/wp-content/uploads/2025/04/PowerPack2_Website-min-300x300.webp",
+        "alt": "The Power Pack Pro Bundle",
+        "quality": "low_resolution",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
+    },
+    {
+      "id": "prod:skin-script-hydrating-serum",
+      "aliases": [],
+      "category": "skincare_product",
+      "label": "Ageless Skin Hydrating Serum",
+      "brand": "brand:skin-script",
+      "publication": "published",
+      "priority": "P1",
+      "sourcePages": [
+        "https://skinscript.com/shop-all/"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:skin-script-moisturizer",
+      "aliases": [],
+      "category": "skincare_product",
+      "label": "Acai Berry Moisturizer",
+      "brand": "brand:skin-script",
+      "publication": "published",
+      "priority": "P1",
+      "sourcePages": [
+        "https://skinscript.com/shop-all/"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:dermaplanepro-deluxe",
+      "aliases": [],
+      "category": "skincare_product",
+      "label": "Deluxe ProStart Kit",
+      "brand": "brand:dermaplanepro",
+      "publication": "published",
+      "priority": "P1",
+      "sourcePages": [
+        "https://dermaplanepro.com/products/deluxe-prostart-kit"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:dermaplanepro-10r",
+      "aliases": [],
+      "category": "consumable",
+      "label": "Classic #10R Butter Blade",
+      "brand": "brand:dermaplanepro",
+      "publication": "published",
+      "priority": "P1",
+      "sourcePages": [
+        "https://dermaplanepro.com/products/classic-10r-dermaplaning-butter-blade"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:dermaplanepro-10d",
+      "aliases": [],
+      "category": "consumable",
+      "label": "#10D Dermaplaning Blades",
+      "brand": "brand:dermaplanepro",
+      "publication": "published",
+      "priority": "P1",
+      "sourcePages": [
+        "https://dermaplanepro.com/products/10d-dermaplaning-blade"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:skinpen-precision",
+      "aliases": [
+        "MMV-026"
+      ],
+      "category": "device",
+      "label": "SkinPen Precision",
+      "brand": "brand:crown",
+      "publication": "published",
+      "priority": "P1",
+      "sourcePages": [
+        "https://info.skinpen.com/dna"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://info.skinpen.com/hubfs/teamskinpen.jpg"
+        ],
+        "sharedWith": [],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "prod:skinpen-precision-kit",
+      "aliases": [],
+      "category": "consumable",
+      "label": "SkinPen Precision treatment kit",
+      "brand": "brand:crown",
+      "publication": "published",
+      "priority": "P1",
+      "sourcePages": [
+        "https://accessgudid.nlm.nih.gov/devices/00863221000323"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:skinpen-precision-case24",
+      "aliases": [],
+      "category": "consumable",
+      "label": "SkinPen Precision treatment kits, case of 24",
+      "brand": "brand:crown",
+      "publication": "published",
+      "priority": "P1",
+      "sourcePages": [
+        "https://accessgudid.nlm.nih.gov/devices/00863221000354"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:skinpen-elite",
+      "aliases": [
+        "MMV-078"
+      ],
+      "category": "device",
+      "label": "SkinPen Precision Elite",
+      "brand": "brand:crown",
+      "publication": "published",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?id=K241400",
+        "https://skinpeninternational.com/for-providers/skinpen-precision-elite/"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "prod:skinpen-elite",
+        "sourcePage": "https://skinpeninternational.com/for-providers/skinpen-precision-elite/",
+        "referenceUrl": "https://skinpeninternational.com/wp-content/uploads/2025/12/image-40.png",
+        "alt": "Blue SkinPen Precision Elite; confirm US configuration before release",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
+    },
+    {
+      "id": "prod:skinpen-elite-kit",
+      "aliases": [],
+      "category": "consumable",
+      "label": "Precision Elite single-use treatment kit",
+      "brand": "brand:crown",
+      "publication": "published",
+      "priority": "P1",
+      "sourcePages": [
+        "https://skinpeninternational.com/for-providers/single-use-precision-kit/"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:candela-exceed",
+      "aliases": [
+        "MMV-079"
+      ],
+      "category": "device",
+      "label": "Exceed",
+      "brand": "brand:candela",
+      "publication": "published",
+      "priority": "P1",
+      "sourcePages": [
+        "https://marketing.candelamedical.com/NA-EB-2020-01-31-Exceed-Launch_LP.html"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:candela-exceed-cartridge",
+      "aliases": [],
+      "category": "consumable",
+      "label": "Exceed single-use cartridge",
+      "brand": "brand:candela",
+      "publication": "published",
+      "priority": "P1",
+      "sourcePages": [
+        "https://marketing.candelamedical.com/NA-EB-2020-01-31-Exceed-Launch_LP.html"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:rejuvapen-nxt",
+      "aliases": [
+        "MMV-080"
+      ],
+      "category": "device",
+      "label": "Rejuvapen NXT",
+      "brand": "brand:refine-usa",
+      "publication": "published",
+      "priority": "P1",
+      "sourcePages": [
+        "https://refineusa.com/product/rejuvapen-nxt/"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:rejuvapen-iso-tips",
+      "aliases": [],
+      "category": "consumable",
+      "label": "Rejuvapen ISO Tips",
+      "brand": "brand:refine-usa",
+      "publication": "published",
+      "priority": "P1",
+      "sourcePages": [
+        "https://refineusa.com/product/rejuvapen-nxt/"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:dermalogica-pro-pen",
+      "aliases": [
+        "MMV-081"
+      ],
+      "category": "device",
+      "label": "PRO Pen",
+      "brand": "brand:dermalogica",
+      "publication": "published",
+      "priority": "P1",
+      "sourcePages": [
+        "https://pro.dermalogica.com/pro-pen-microneedling-system/"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "prod:dermalogica-pro-pen",
+        "sourcePage": "https://pro.dermalogica.com/pro-pen-microneedling-system/",
+        "referenceUrl": "https://pro.dermalogica.com/wp-content/uploads/2026/04/71270d756839e6449d0069b91b907b9ecd4e7309-Large-1-1024x682.jpeg",
+        "alt": "Dermalogica PRO Pen held in a gloved hand",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
+    },
+    {
+      "id": "prod:dermalogica-pro-pen-cartridge",
+      "aliases": [],
+      "category": "consumable",
+      "label": "PRO Pen 14-pin cartridge",
+      "brand": "brand:dermalogica",
+      "publication": "published",
+      "priority": "P1",
+      "sourcePages": [
+        "https://pro.dermalogica.com/pro-pen-microneedling-system/"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:celluma-pro",
+      "aliases": [
+        "MMV-020"
+      ],
+      "category": "device",
+      "label": "Celluma PRO Series 2",
+      "brand": "brand:celluma",
+      "publication": "published",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.celluma.com/products/celluma-pro",
+        "https://www.celluma.com/pages/user-manuals"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "prod:celluma-pro",
+        "sourcePage": "https://www.celluma.com/products/celluma-pro",
+        "referenceUrl": "https://www.celluma.com/cdn/shop/files/Celluma-PRO-LED-Light-Therapy-Panel-Pain-HSA-FSA-Eligible2000x2000_1024x1024.jpg?v=1764318554",
+        "alt": "Celluma PRO lifestyle scene; confirm Series 2/controller",
+        "quality": "variant_check",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      },
+      "legacyPhoto": {
+        "urls": [
+          "https://www.celluma.com/cdn/shop/files/Celluma-PRO-LED-Light-Therapy-Panel-Pain-HSA-FSA-Eligible2000x2000_1024x1024.jpg?v=1764318554"
+        ],
+        "sharedWith": [],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "prod:image-max-cleanser",
+      "aliases": [],
+      "category": "skincare_product",
+      "label": "the MAX facial cleanser",
+      "brand": "brand:image",
+      "publication": "held",
+      "priority": "P1",
+      "sourcePages": [
+        "https://professional.imageskincare.com/collections/professional-backbar-products"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:image-ormedic-cleanser",
+      "aliases": [],
+      "category": "skincare_product",
+      "label": "ORMEDIC balancing facial cleanser",
+      "brand": "brand:image",
+      "publication": "held",
+      "priority": "P1",
+      "sourcePages": [
+        "https://professional.imageskincare.com/collections/professional-backbar-products"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:image-vitalc-masque",
+      "aliases": [],
+      "category": "skincare_product",
+      "label": "VITAL C hydrating enzyme masque",
+      "brand": "brand:image",
+      "publication": "held",
+      "priority": "P1",
+      "sourcePages": [
+        "https://professional.imageskincare.com/collections/professional-backbar-products"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:image-vitalc-creme",
+      "aliases": [],
+      "category": "skincare_product",
+      "label": "VITAL C hydrating repair creme",
+      "brand": "brand:image",
+      "publication": "held",
+      "priority": "P1",
+      "sourcePages": [
+        "https://professional.imageskincare.com/collections/professional-backbar-products"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:image-clearcell-cleanser",
+      "aliases": [],
+      "category": "skincare_product",
+      "label": "CLEAR CELL salicylic gel cleanser",
+      "brand": "brand:image",
+      "publication": "held",
+      "priority": "P1",
+      "sourcePages": [
+        "https://professional.imageskincare.com/collections/professional-backbar-products"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:image-ormedic-masque",
+      "aliases": [],
+      "category": "skincare_product",
+      "label": "ORMEDIC balancing gel masque",
+      "brand": "brand:image",
+      "publication": "held",
+      "priority": "P1",
+      "sourcePages": [
+        "https://professional.imageskincare.com/collections/professional-backbar-products"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:image-spf30",
+      "aliases": [],
+      "category": "skincare_product",
+      "label": "DAILY PREVENTION pure mineral moisturizer SPF 30",
+      "brand": "brand:image",
+      "publication": "held",
+      "priority": "P1",
+      "sourcePages": [
+        "https://professional.imageskincare.com/collections/professional-backbar-products"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:image-sponges",
+      "aliases": [],
+      "category": "consumable",
+      "label": "Compressed Facial Sponges",
+      "brand": "brand:image",
+      "publication": "held",
+      "priority": "P1",
+      "sourcePages": [
+        "https://professional.imageskincare.com/collections/professional-backbar-products"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:image-gauze",
+      "aliases": [],
+      "category": "consumable",
+      "label": "Cotton Gauzes",
+      "brand": "brand:image",
+      "publication": "held",
+      "priority": "P1",
+      "sourcePages": [
+        "https://professional.imageskincare.com/collections/professional-backbar-products"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:image-mask",
+      "aliases": [],
+      "category": "skincare_product",
+      "label": "I MASK hydrating hydrogel sheet mask, 5-pack",
+      "brand": "brand:image",
+      "publication": "held",
+      "priority": "P1",
+      "sourcePages": [
+        "https://professional.imageskincare.com/products/i-mask-hydrating-hydrogel-sheet-mask-5-pack-1"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:image-post",
+      "aliases": [],
+      "category": "skincare_product",
+      "label": "Post-Treatment Essentials Kit",
+      "brand": "brand:image",
+      "publication": "held",
+      "priority": "P1",
+      "sourcePages": [
+        "https://professional.imageskincare.com/products/post-treatment-essentials-kit"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:glymed-student",
+      "aliases": [],
+      "category": "skincare_product",
+      "label": "Basic Student Kit",
+      "brand": "brand:glymed",
+      "publication": "held",
+      "priority": "P1",
+      "sourcePages": [
+        "https://glymedplus.com/home/products/ourline/skin_essentials_kits"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:glymed-frozen",
+      "aliases": [],
+      "category": "skincare_product",
+      "label": "Frozen Souffle Recovery",
+      "brand": "brand:glymed",
+      "publication": "held",
+      "priority": "P1",
+      "sourcePages": [
+        "https://glymedplus.com/home/products/ourline/skin_essentials_kits"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:glymed-orange",
+      "aliases": [],
+      "category": "skincare_product",
+      "label": "Brightening Orange Madeleine",
+      "brand": "brand:glymed",
+      "publication": "held",
+      "priority": "P1",
+      "sourcePages": [
+        "https://glymedplus.com/home/products/ourline/skin_essentials_kits"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:glymed-chocolate",
+      "aliases": [],
+      "category": "skincare_product",
+      "label": "Hydrating Chocolate Mousse",
+      "brand": "brand:glymed",
+      "publication": "held",
+      "priority": "P1",
+      "sourcePages": [
+        "https://glymedplus.com/home/products/ourline/skin_essentials_kits"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "prod:celluma-power-series-2",
+      "aliases": [],
+      "category": "consumable",
+      "label": "Replacement power supply, Series 2",
+      "brand": "brand:celluma",
+      "publication": "published",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.celluma.com/products/replacement-power-supply-series-2-usb-c-global-adapters"
+      ],
+      "requirement": "Exact product, package/size or verified equipment model.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "MMV-001",
+      "category": "device",
+      "label": "TruHydro 2-in-1",
+      "brand": "Glownar",
+      "priority": "P1",
+      "sourcePages": [
+        "https://glownar.com/collections/hydrodermabrasion-machines-professional"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "MMV-001",
+        "sourcePage": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+        "referenceUrl": "https://glownar.com/cdn/shop/files/2_2_1.png?v=1724248755&width=533",
+        "alt": "TruHydro 2-in-1, compact unit with green containers",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      },
+      "legacyPhoto": {
+        "urls": [
+          "https://glownar.com/cdn/shop/collections/Hydrodermabrasion_Machines_b96b1e20-6c5e-409a-9a69-1bddb180dfae.png?v=1785110942"
+        ],
+        "sharedWith": [
+          "MMV-002",
+          "MMV-003",
+          "MMV-004",
+          "MMV-005",
+          "MMV-006",
+          "MMV-007",
+          "MMV-061",
+          "MMV-062"
+        ],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-002",
+      "category": "device",
+      "label": "Oxylune",
+      "brand": "Glownar",
+      "priority": "P1",
+      "sourcePages": [
+        "https://glownar.com/collections/hydrodermabrasion-machines-professional"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "MMV-002",
+        "sourcePage": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+        "referenceUrl": "https://glownar.com/cdn/shop/files/w8.jpg?v=1742918369&width=533",
+        "alt": "Oxylune labeled console",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      },
+      "legacyPhoto": {
+        "urls": [
+          "https://glownar.com/cdn/shop/collections/Hydrodermabrasion_Machines_b96b1e20-6c5e-409a-9a69-1bddb180dfae.png?v=1785110942"
+        ],
+        "sharedWith": [
+          "MMV-001",
+          "MMV-003",
+          "MMV-004",
+          "MMV-005",
+          "MMV-006",
+          "MMV-007",
+          "MMV-061",
+          "MMV-062"
+        ],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-003",
+      "category": "device",
+      "label": "Hydroglow 3-in-1",
+      "brand": "Glownar",
+      "priority": "P1",
+      "sourcePages": [
+        "https://glownar.com/collections/hydrodermabrasion-machines-professional"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "MMV-003",
+        "sourcePage": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+        "referenceUrl": "https://glownar.com/cdn/shop/files/ms-4462pro-_1.jpg?v=1763664389&width=533",
+        "alt": "Hydroglow console",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      },
+      "legacyPhoto": {
+        "urls": [
+          "https://glownar.com/cdn/shop/collections/Hydrodermabrasion_Machines_b96b1e20-6c5e-409a-9a69-1bddb180dfae.png?v=1785110942"
+        ],
+        "sharedWith": [
+          "MMV-001",
+          "MMV-002",
+          "MMV-004",
+          "MMV-005",
+          "MMV-006",
+          "MMV-007",
+          "MMV-061",
+          "MMV-062"
+        ],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-004",
+      "category": "device",
+      "label": "PureHydro 2-in-1",
+      "brand": "Glownar",
+      "priority": "P1",
+      "sourcePages": [
+        "https://glownar.com/collections/hydrodermabrasion-machines-professional"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "MMV-004",
+        "sourcePage": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+        "referenceUrl": "https://glownar.com/cdn/shop/files/3_6.png?v=1701373690&width=533",
+        "alt": "PureHydro 2-in-1 tabletop unit",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      },
+      "legacyPhoto": {
+        "urls": [
+          "https://glownar.com/cdn/shop/collections/Hydrodermabrasion_Machines_b96b1e20-6c5e-409a-9a69-1bddb180dfae.png?v=1785110942"
+        ],
+        "sharedWith": [
+          "MMV-001",
+          "MMV-002",
+          "MMV-003",
+          "MMV-005",
+          "MMV-006",
+          "MMV-007",
+          "MMV-061",
+          "MMV-062"
+        ],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-005",
+      "category": "device",
+      "label": "Hydro Soline 4-in-1",
+      "brand": "Glownar",
+      "priority": "P1",
+      "sourcePages": [
+        "https://glownar.com/collections/hydrodermabrasion-machines-professional"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "MMV-005",
+        "sourcePage": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+        "referenceUrl": "https://glownar.com/cdn/shop/files/w3_ade03667-0ae9-4cc2-b597-28a08c9a29ba.jpg?v=1769827057&width=533",
+        "alt": "Hydro Soline 4-in-1 on its own vendor card",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      },
+      "legacyPhoto": {
+        "urls": [
+          "https://glownar.com/cdn/shop/collections/Hydrodermabrasion_Machines_b96b1e20-6c5e-409a-9a69-1bddb180dfae.png?v=1785110942"
+        ],
+        "sharedWith": [
+          "MMV-001",
+          "MMV-002",
+          "MMV-003",
+          "MMV-004",
+          "MMV-006",
+          "MMV-007",
+          "MMV-061",
+          "MMV-062"
+        ],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-006",
+      "category": "device",
+      "label": "Hydro Soline 5-in-1",
+      "brand": "Glownar",
+      "priority": "P1",
+      "sourcePages": [
+        "https://glownar.com/collections/hydrodermabrasion-machines-professional"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "MMV-006",
+        "sourcePage": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+        "referenceUrl": "https://glownar.com/cdn/shop/files/w3_c19010df-7726-46ef-8f8f-1a8883655377.jpg?v=1763143510&width=533",
+        "alt": "Hydro Soline 5-in-1 on its own vendor card",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      },
+      "legacyPhoto": {
+        "urls": [
+          "https://glownar.com/cdn/shop/collections/Hydrodermabrasion_Machines_b96b1e20-6c5e-409a-9a69-1bddb180dfae.png?v=1785110942"
+        ],
+        "sharedWith": [
+          "MMV-001",
+          "MMV-002",
+          "MMV-003",
+          "MMV-004",
+          "MMV-005",
+          "MMV-007",
+          "MMV-061",
+          "MMV-062"
+        ],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-007",
+      "category": "device",
+      "label": "Crown 7-in-1",
+      "brand": "Glownar",
+      "priority": "P1",
+      "sourcePages": [
+        "https://glownar.com/collections/hydrodermabrasion-machines-professional"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "MMV-007",
+        "sourcePage": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+        "referenceUrl": "https://glownar.com/cdn/shop/files/4_35b49422-0cd6-40cb-86d1-1da8a8889729.jpg?v=1763965982&width=533",
+        "alt": "Crown Hydro Skin and Scalp console",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      },
+      "legacyPhoto": {
+        "urls": [
+          "https://glownar.com/cdn/shop/collections/Hydrodermabrasion_Machines_b96b1e20-6c5e-409a-9a69-1bddb180dfae.png?v=1785110942"
+        ],
+        "sharedWith": [
+          "MMV-001",
+          "MMV-002",
+          "MMV-003",
+          "MMV-004",
+          "MMV-005",
+          "MMV-006",
+          "MMV-061",
+          "MMV-062"
+        ],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-008",
+      "category": "device",
+      "label": "DermeLuxx Pro",
+      "brand": "Zemits",
+      "priority": "P1",
+      "sourcePages": [
+        "https://zemits.com/collections/hydradermabrasion-machine"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "MMV-008",
+        "sourcePage": "https://zemits.com/products/zemits-dermeluxx-pro",
+        "referenceUrl": "https://zemits.com/cdn/shop/files/Zemits_DermeLuxx_Pro_1.jpg?v=1789670044&width=1600",
+        "alt": "DermeLuxx Pro tabletop system",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
+    },
+    {
+      "id": "MMV-009",
+      "category": "device",
+      "label": "Verstand HD Pro",
+      "brand": "Zemits",
+      "priority": "P1",
+      "sourcePages": [
+        "https://zemits.com/collections/hydradermabrasion-machine"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "MMV-009",
+        "sourcePage": "https://zemits.com/products/zemits-verstand-hd-pro",
+        "referenceUrl": "https://zemits.com/cdn/shop/files/Zemits_Verstand_HD_p.jpg?v=1788469788&width=1600",
+        "alt": "Verstand HD Pro touchscreen model",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
+    },
+    {
+      "id": "MMV-010",
+      "category": "device",
+      "label": "DermeLuxx Ultra",
+      "brand": "Zemits",
+      "priority": "P1",
+      "sourcePages": [
+        "https://zemits.com/collections/hydradermabrasion-machine"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "MMV-010",
+        "sourcePage": "https://zemits.com/products/zemits-dermeluxx-ultra",
+        "referenceUrl": "https://zemits.com/cdn/shop/files/DermeLuxx_Ultra.jpg?v=1791392538&width=1600",
+        "alt": "DermeLuxx Ultra touchscreen system",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
+    },
+    {
+      "id": "MMV-011",
+      "category": "device",
+      "label": "Verstand HD",
+      "brand": "Zemits",
+      "priority": "P1",
+      "sourcePages": [
+        "https://zemits.com/collections/hydradermabrasion-machine"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "MMV-011",
+        "sourcePage": "https://zemits.com/products/zemits-verstand-hd",
+        "referenceUrl": "https://zemits.com/cdn/shop/files/be0afe72b2c77e2c60adc62c434e29c3.jpg?v=1788559364&width=1600",
+        "alt": "Verstand HD with small screen and physical controls",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
+    },
+    {
+      "id": "MMV-012",
+      "category": "device",
+      "label": "Aquasure H2",
+      "brand": "SkinAct / Spa & Equipment",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.spaandequipment.com/collections/hydro-dermabrasion"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://www.spaandequipment.com/cdn/shop/collections/hydro-dermabrasion.png?v=1795564481"
+        ],
+        "sharedWith": [],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-013",
+      "category": "device",
+      "label": "Syndeo / Elite",
+      "brand": "Hydrafacial",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.hydrafacial.com/pages/frequently-asked-questions"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "MMV-013",
+        "sourcePage": "https://www.hydrafacial.com/pages/the-device",
+        "referenceUrl": "https://www.hydrafacial.com/cdn/shop/files/Untitled_design_17.png?v=1756408706",
+        "alt": "Hydrafacial console; grouped Syndeo/Elite ledger identity requires split",
+        "quality": "variant_check",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
+    },
+    {
+      "id": "MMV-014",
+      "category": "device",
+      "label": "Geneo X Lease2Own",
+      "brand": "Glo2Facial",
+      "priority": "P1",
+      "sourcePages": [
+        "https://glo2facial.com/pages/become-a-provider"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://www.datocms-assets.com/144194/1741378488-become-a-provider-page.png?auto=compress%2Cformat"
+        ],
+        "sharedWith": [
+          "MMV-015"
+        ],
+        "use": "unverified_not_counted"
+      },
+      "researchCandidates": [
+        "MMV-014"
+      ]
+    },
+    {
+      "id": "MMV-015",
+      "category": "device",
+      "label": "Geneo X + RF Pro Lease2Own",
+      "brand": "Glo2Facial",
+      "priority": "P1",
+      "sourcePages": [
+        "https://glo2facial.com/pages/become-a-provider"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://www.datocms-assets.com/144194/1741378488-become-a-provider-page.png?auto=compress%2Cformat"
+        ],
+        "sharedWith": [
+          "MMV-014"
+        ],
+        "use": "unverified_not_counted"
+      },
+      "researchCandidates": [
+        "MMV-015"
+      ]
+    },
+    {
+      "id": "MMV-016",
+      "category": "device",
+      "label": "Diamond Microdermabrasion Skin Care Unit",
+      "brand": "SkinAct / Spa & Equipment",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.spaandequipment.com/collections/microdermabrasion-machines"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "MMV-016",
+        "sourcePage": "https://www.spaandequipment.com/products/diamond-microdermabrasion-skin-care-unit",
+        "referenceUrl": "https://www.spaandequipment.com/cdn/shop/files/skinact_diamond_microdermabrasion_skincare_unit_front_quarter_view.jpg?v=1792020242&width=1600",
+        "alt": "SkinAct diamond microdermabrasion console and tips",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      },
+      "legacyPhoto": {
+        "urls": [
+          "https://www.spaandequipment.com/cdn/shop/collections/29.png?v=1795623156"
+        ],
+        "sharedWith": [
+          "MMV-017",
+          "MMV-018",
+          "MMV-019",
+          "MMV-063"
+        ],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-017",
+      "category": "device",
+      "label": "Sono 14-function",
+      "brand": "SkinAct / Spa & Equipment",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.spaandequipment.com/collections/microdermabrasion-machines"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://www.spaandequipment.com/cdn/shop/collections/29.png?v=1795623156"
+        ],
+        "sharedWith": [
+          "MMV-016",
+          "MMV-018",
+          "MMV-019",
+          "MMV-063"
+        ],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-018",
+      "category": "device",
+      "label": "Cosmo 15-function",
+      "brand": "SkinAct / Spa & Equipment",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.spaandequipment.com/collections/microdermabrasion-machines"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://www.spaandequipment.com/cdn/shop/collections/29.png?v=1795623156"
+        ],
+        "sharedWith": [
+          "MMV-016",
+          "MMV-017",
+          "MMV-019",
+          "MMV-063"
+        ],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-019",
+      "category": "device",
+      "label": "OxyFusion",
+      "brand": "SkinAct / Spa & Equipment",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.spaandequipment.com/collections/microdermabrasion-machines"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://www.spaandequipment.com/cdn/shop/collections/29.png?v=1795623156"
+        ],
+        "sharedWith": [
+          "MMV-016",
+          "MMV-017",
+          "MMV-018",
+          "MMV-063"
+        ],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-021",
+      "category": "device",
+      "label": "Elipsa Standard",
+      "brand": "LightStim",
+      "priority": "P1",
+      "sourcePages": [
+        "https://lightstim.com/pages/order-form"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://lightstim.com/cdn/shop/files/SocialSharePro_1200x628_Optimage.jpg?v=1662771210&width=2048"
+        ],
+        "sharedWith": [
+          "MMV-022"
+        ],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-022",
+      "category": "device",
+      "label": "ProPanel wheel base",
+      "brand": "LightStim",
+      "priority": "P1",
+      "sourcePages": [
+        "https://lightstim.com/pages/order-form"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://lightstim.com/cdn/shop/files/SocialSharePro_1200x628_Optimage.jpg?v=1662771210&width=2048"
+        ],
+        "sharedWith": [
+          "MMV-021"
+        ],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-023",
+      "category": "device",
+      "label": "Light Expert Pro",
+      "brand": "Zemits",
+      "priority": "P1",
+      "sourcePages": [
+        "https://zemits.com/pages/treatments-catalog"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "MMV-023",
+        "sourcePage": "https://zemits.com/products/zemits-light-expert-pro",
+        "referenceUrl": "https://zemits.com/cdn/shop/files/Light_Exprert_02.jpg?v=1788489326&width=1600",
+        "alt": "Light Expert Pro with handpiece",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      },
+      "researchCandidates": [
+        "candidate:zemits-light-expert-pro"
+      ]
+    },
+    {
+      "id": "MMV-024",
+      "category": "device",
+      "label": "DuoCratus Pro diode laser + IPL",
+      "brand": "Zemits",
+      "priority": "P1",
+      "sourcePages": [
+        "https://zemits.com/pages/treatments-catalog"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "MMV-024",
+        "sourcePage": "https://zemits.com/products/zemits-duocratus-pro",
+        "referenceUrl": "https://zemits.com/cdn/shop/files/duocratus_1.jpg?v=1788465530&width=1600",
+        "alt": "DuoCratus Pro with two handpieces",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      },
+      "researchCandidates": [
+        "candidate:zemits-duocratus-pro"
+      ]
+    },
+    {
+      "id": "MMV-025",
+      "category": "device",
+      "label": "mJOULE",
+      "brand": "Sciton",
+      "priority": "P1",
+      "sourcePages": [
+        "https://sciton.com/mjoule-with-super-moxi/"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "MMV-025",
+        "sourcePage": "https://sciton.com/mjoule-with-super-moxi/",
+        "referenceUrl": "https://sciton.com/wp-content/uploads/2026/08/Super_mJoule-Shadow-1.png",
+        "alt": "mJOULE platform with pictured modules",
+        "quality": "configuration_check",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      },
+      "legacyPhoto": {
+        "urls": [
+          "https://sciton.com/wp-content/uploads/2026/08/Super_mJoule.png"
+        ],
+        "sharedWith": [],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-027",
+      "category": "furniture",
+      "label": "Elegance manual",
+      "brand": "SkinAct / Spa & Equipment",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.spaandequipment.com/products/elegance-spa-massage-facial-bed-and-table"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://www.spaandequipment.com/cdn/shop/files/260528_Elegance_Main_Black_SKU16548_02.jpg?v=1792022441"
+        ],
+        "sharedWith": [],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-028",
+      "category": "furniture",
+      "label": "Versa hydraulic",
+      "brand": "SkinAct / Spa & Equipment",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.spaandequipment.com/collections/treatment-chairs-tables"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://www.spaandequipment.com/cdn/shop/collections/1.png?v=1795552834"
+        ],
+        "sharedWith": [],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-029",
+      "category": "furniture",
+      "label": "Cosmo electric",
+      "brand": "SkinAct / Spa & Equipment",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.spaandequipment.com/cosmo-electric-treatment-table.html"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://www.spaandequipment.com/cdn/shop/files/skinact-cosmo-treatment-table-medical-bed-white-facial-bed-paper-holder.jpg?v=1792021278"
+        ],
+        "sharedWith": [],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-030",
+      "category": "furniture",
+      "label": "Lavo electric",
+      "brand": "SkinAct / Spa & Equipment",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.spaandequipment.com/products/lavo-medical-spa-facial-treatment-table-bed-chair"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://www.spaandequipment.com/cdn/shop/files/LAVO_BLACK_SKU18387_835bdb0a-ebe3-48f3-8bcc-b09597678370.jpg?v=1792022360"
+        ],
+        "sharedWith": [],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-031",
+      "category": "furniture",
+      "label": "Como electric",
+      "brand": "SkinAct / Spa & Equipment",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.spaandequipment.com/products/como-electric-spa-treatment-table-massage-facial-bed"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://www.spaandequipment.com/cdn/shop/files/skinact-como-electric-spa-treatment-table-massage-facial-bed-5.jpg?v=1792020636"
+        ],
+        "sharedWith": [],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-032",
+      "category": "furniture",
+      "label": "Ellora electric",
+      "brand": "Earthlite",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.earthlite.com/med-spa/facial-massage-beds/electric-lift-tables.html"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "MMV-033",
+      "category": "furniture",
+      "label": "Everest Spa electric",
+      "brand": "Earthlite",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.earthlite.com/med-spa/facial-massage-beds/electric-lift-tables.html"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "MMV-034",
+      "category": "consumable",
+      "label": "Waxing / treatment supplies",
+      "brand": "Universal Companies",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.universalcompanies.com/pages/waxing-collection"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://www.universalcompanies.com/cdn/shop/files/universal_we_know_spa.png?v=1789577820"
+        ],
+        "sharedWith": [],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-035",
+      "category": "skincare_account",
+      "label": "Professional account",
+      "brand": "Skin Script",
+      "priority": "P2",
+      "sourcePages": [
+        "https://skinscript.com/faqs/"
+      ],
+      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "MMV-036",
+      "category": "skincare_account",
+      "label": "Professional account",
+      "brand": "Circadia",
+      "priority": "P2",
+      "sourcePages": [
+        "https://circadia.com/pages/love-letter"
+      ],
+      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://cdn.shopify.com/s/files/1/0820/7771/2682/files/CircadiaHomepage.jpg?v=1709431695"
+        ],
+        "sharedWith": [],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-037",
+      "category": "skincare_account",
+      "label": "Professional account",
+      "brand": "GlyMed Plus",
+      "priority": "P2",
+      "sourcePages": [
+        "https://glymedplus.com/become-pro"
+      ],
+      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "MMV-038",
+      "category": "skincare_account",
+      "label": "Professional account",
+      "brand": "Mixi",
+      "priority": "P2",
+      "sourcePages": [
+        "https://mixipros.com/"
+      ],
+      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "MMV-039",
+      "category": "skincare_account",
+      "label": "Professional account",
+      "brand": "Skinbetter Science",
+      "priority": "P2",
+      "sourcePages": [
+        "https://www.skinbetter.com/professional-partner.html"
+      ],
+      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "MMV-041",
+      "category": "digital_or_business",
+      "label": "Free",
+      "brand": "Square",
+      "priority": "P2",
+      "sourcePages": [
+        "https://squareup.com/us/en/appointments/pricing"
+      ],
+      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://pw-renderer-production-c.squarecdn.com/a426d97d6f24858a83e192e41ed477fac791f2ae/_svelte/social/default.jpg"
+        ],
+        "sharedWith": [
+          "MMV-042",
+          "MMV-043"
+        ],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-042",
+      "category": "digital_or_business",
+      "label": "Plus",
+      "brand": "Square",
+      "priority": "P2",
+      "sourcePages": [
+        "https://squareup.com/us/en/appointments/pricing"
+      ],
+      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://pw-renderer-production-c.squarecdn.com/a426d97d6f24858a83e192e41ed477fac791f2ae/_svelte/social/default.jpg"
+        ],
+        "sharedWith": [
+          "MMV-041",
+          "MMV-043"
+        ],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-043",
+      "category": "digital_or_business",
+      "label": "Premium",
+      "brand": "Square",
+      "priority": "P2",
+      "sourcePages": [
+        "https://squareup.com/us/en/appointments/pricing"
+      ],
+      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://pw-renderer-production-c.squarecdn.com/a426d97d6f24858a83e192e41ed477fac791f2ae/_svelte/social/default.jpg"
+        ],
+        "sharedWith": [
+          "MMV-041",
+          "MMV-042"
+        ],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-044",
+      "category": "digital_or_business",
+      "label": "Independent",
+      "brand": "Fresha",
+      "priority": "P2",
+      "sourcePages": [
+        "https://www.fresha.com/pricing"
+      ],
+      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "MMV-045",
+      "category": "digital_or_business",
+      "label": "Starter",
+      "brand": "Acuity",
+      "priority": "P2",
+      "sourcePages": [
+        "https://www.acuityscheduling.com/pricing/"
+      ],
+      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://cdn-marketing.acuityscheduling.com/img/brand/logo-og.png"
+        ],
+        "sharedWith": [],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-046",
+      "category": "digital_or_business",
+      "label": "1 calendar",
+      "brand": "Vagaro",
+      "priority": "P2",
+      "sourcePages": [
+        "https://www.vagaro.com/pro/pricing"
+      ],
+      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://marketingpayloadcms.blob.core.windows.net/media/clgctqvo10wqs0an02vvfsuh1-Vagaro-Pricing-OG-1200x630.png"
+        ],
+        "sharedWith": [],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-047",
+      "category": "digital_or_business",
+      "label": "Basic",
+      "brand": "BackBar Pro",
+      "priority": "P2",
+      "sourcePages": [
+        "https://backbarhq.com/pricing"
+      ],
+      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://backbarhq.com/og-logo.png"
+        ],
+        "sharedWith": [
+          "MMV-048"
+        ],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-048",
+      "category": "digital_or_business",
+      "label": "Premium",
+      "brand": "BackBar Pro",
+      "priority": "P2",
+      "sourcePages": [
+        "https://backbarhq.com/professions/skin"
+      ],
+      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://backbarhq.com/og-logo.png"
+        ],
+        "sharedWith": [
+          "MMV-047"
+        ],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-049",
+      "category": "digital_or_business",
+      "label": "Standard",
+      "brand": "GlossGenius",
+      "priority": "P2",
+      "sourcePages": [
+        "https://glossgenius.com/pricing"
+      ],
+      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "MMV-050",
+      "category": "digital_or_business",
+      "label": "1 location + 1 user",
+      "brand": "Mangomint",
+      "priority": "P2",
+      "sourcePages": [
+        "https://www.mangomint.com/blog/pricing-update-2026/"
+      ],
+      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://images.ctfassets.net/oco7uqwlyque/7JwwoLuiO65O5nb0NODVOS/8f5cb96b1864991638566439d9cfa223/mt-blog-cover-new-pricing.png?w=1520&h=856&fl=progressive&q=90&fm=jpg&bg=transparent"
+        ],
+        "sharedWith": [],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-051",
+      "category": "digital_or_business",
+      "label": "Essentials",
+      "brand": "Boulevard",
+      "priority": "P2",
+      "sourcePages": [
+        "https://www.joinblvd.com/pricing?fp_sid=20off"
+      ],
+      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://s3.amazonaws.com/assets.blvd.co/social.png"
+        ],
+        "sharedWith": [],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-052",
+      "category": "device",
+      "label": "Essentials",
+      "brand": "Aesthetic Record",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.aestheticrecord.com/pricing/"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://www.aestheticrecord.com/wp-content/uploads/2025/10/Frame-1618878631.svg"
+        ],
+        "sharedWith": [
+          "MMV-053"
+        ],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-053",
+      "category": "device",
+      "label": "Accelerator",
+      "brand": "Aesthetic Record",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.aestheticrecord.com/pricing/"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://www.aestheticrecord.com/wp-content/uploads/2025/10/Frame-1618878631.svg"
+        ],
+        "sharedWith": [
+          "MMV-052"
+        ],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-054",
+      "category": "device",
+      "label": "Practice Essentials",
+      "brand": "GlossGenius",
+      "priority": "P1",
+      "sourcePages": [
+        "https://webflow.glossgenius.com/pricing"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "MMV-055",
+      "category": "device",
+      "label": "Practice Advanced",
+      "brand": "GlossGenius",
+      "priority": "P1",
+      "sourcePages": [
+        "https://webflow.glossgenius.com/pricing"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "MMV-056",
+      "category": "device",
+      "label": "Solo",
+      "brand": "Pabau",
+      "priority": "P1",
+      "sourcePages": [
+        "https://pabau.com/pricing/"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://pabau.com/wp-content/uploads/2026/03/Calendar-final-1.png"
+        ],
+        "sharedWith": [],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-057",
+      "category": "digital_or_business",
+      "label": "Business Starter",
+      "brand": "Google Workspace",
+      "priority": "P2",
+      "sourcePages": [
+        "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans"
+      ],
+      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "MMV-058",
+      "category": "digital_or_business",
+      "label": "Business Basic",
+      "brand": "Microsoft 365",
+      "priority": "P2",
+      "sourcePages": [
+        "https://www.microsoft.com/en-us/microsoft-365/business/microsoft-365-plans-and-pricing"
+      ],
+      "requirement": "Verified brand mark or original editorial category icon; no fabricated UI screenshot.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "MMV-059",
+      "category": "device",
+      "label": "Registrar",
+      "brand": "Cloudflare",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.cloudflare.com/products/registrar/"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://www.cloudflare.com/preview.png"
+        ],
+        "sharedWith": [],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-060",
+      "category": "device",
+      "label": "Simple Start",
+      "brand": "QuickBooks Online",
+      "priority": "P1",
+      "sourcePages": [
+        "https://quickbooks.intuit.com/pricing/"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "MMV-061",
+      "category": "consumable",
+      "label": "3-in-1 Hydro Exfoliator 400mL",
+      "brand": "Glownar",
+      "priority": "P1",
+      "sourcePages": [
+        "https://glownar.com/collections/hydrodermabrasion-machines-professional"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "MMV-061",
+        "sourcePage": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+        "referenceUrl": "https://glownar.com/cdn/shop/products/IMG-3774.jpg?v=1666454271&width=533",
+        "alt": "3 in 1 Hydro Exfoliator 400 mL bottle",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      },
+      "legacyPhoto": {
+        "urls": [
+          "https://glownar.com/cdn/shop/collections/Hydrodermabrasion_Machines_b96b1e20-6c5e-409a-9a69-1bddb180dfae.png?v=1785110942"
+        ],
+        "sharedWith": [
+          "MMV-001",
+          "MMV-002",
+          "MMV-003",
+          "MMV-004",
+          "MMV-005",
+          "MMV-006",
+          "MMV-007",
+          "MMV-062"
+        ],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-062",
+      "category": "consumable",
+      "label": "Reusable Hydro Tips",
+      "brand": "Glownar",
+      "priority": "P1",
+      "sourcePages": [
+        "https://glownar.com/collections/hydrodermabrasion-machines-professional"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "MMV-062",
+        "sourcePage": "https://glownar.com/products/truhydro-tips",
+        "referenceUrl": "https://glownar.com/cdn/shop/products/image_590x_6ee09a41-5650-4d28-a512-f5d9d07ee825.jpg?v=1579966745&width=533",
+        "alt": "Reusable tips listed for Soline, Oxylune, Hydroglow and Crown; not interchangeable with TruHydro/PureHydro tips",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      },
+      "legacyPhoto": {
+        "urls": [
+          "https://glownar.com/cdn/shop/collections/Hydrodermabrasion_Machines_b96b1e20-6c5e-409a-9a69-1bddb180dfae.png?v=1785110942"
+        ],
+        "sharedWith": [
+          "MMV-001",
+          "MMV-002",
+          "MMV-003",
+          "MMV-004",
+          "MMV-005",
+          "MMV-006",
+          "MMV-007",
+          "MMV-061"
+        ],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-063",
+      "category": "consumable",
+      "label": "Microdermabrasion Crystal",
+      "brand": "SkinAct / Spa & Equipment",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.spaandequipment.com/collections/microdermabrasion-machines"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing",
+      "legacyPhoto": {
+        "urls": [
+          "https://www.spaandequipment.com/cdn/shop/collections/29.png?v=1795623156"
+        ],
+        "sharedWith": [
+          "MMV-016",
+          "MMV-017",
+          "MMV-018",
+          "MMV-019"
+        ],
+        "use": "unverified_not_counted"
+      }
+    },
+    {
+      "id": "MMV-064",
+      "category": "device",
+      "label": "Round 5x magnifying lamp",
+      "brand": "SkinAct / Spa & Equipment",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.spaandequipment.com/products/round-5x-diopter-magnifying-lamp"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "MMV-065",
+      "category": "device",
+      "label": "Moda LED magnifying lamp",
+      "brand": "SkinAct / Spa & Equipment",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.spaandequipment.com/products/moda-led-touch-control-brightening-adjustment-system-magnifying-lamp"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "MMV-066",
+      "category": "device",
+      "label": "Sage 5x LED magnifying lamp",
+      "brand": "SkinAct / Spa & Equipment",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.spaandequipment.com/products/sage-5x-diopter-led-magnifying-lamp"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "MMV-067",
+      "category": "furniture",
+      "label": "Econo hydraulic stool",
+      "brand": "SkinAct / Spa & Equipment",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.spaandequipment.com/products/econo-hydraulic-stool"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "MMV-067",
+        "sourcePage": "https://www.spaandequipment.com/products/econo-hydraulic-stool",
+        "referenceUrl": "https://www.spaandequipment.com/cdn/shop/files/Econo_Stool_White_Short-02_SKU165501.jpg?crop=center&height=200&v=1792022439&width=200",
+        "alt": "Econo stool, white",
+        "quality": "low_resolution",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
+    },
+    {
+      "id": "MMV-068",
+      "category": "furniture",
+      "label": "Lago Pro stool",
+      "brand": "SkinAct / Spa & Equipment",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.spaandequipment.com/products/lago-pro-stool"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "MMV-069",
+      "category": "furniture",
+      "label": "Esthetician saddle stool",
+      "brand": "SkinAct / Spa & Equipment",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.spaandequipment.com/products/esthetician-saddle-stool"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "MMV-070",
+      "category": "furniture",
+      "label": "Steel tray cart",
+      "brand": "SkinAct / Spa & Equipment",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.spaandequipment.com/products/salon-tray-cart-trolley-steel-removable"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "MMV-071",
+      "category": "furniture",
+      "label": "Stainless steel tray on wheels",
+      "brand": "SkinAct / Spa & Equipment",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.spaandequipment.com/products/stainless-steel-salon-tray-on-wheels"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "MMV-072",
+      "category": "furniture",
+      "label": "Moda wooden spa trolley",
+      "brand": "SkinAct / Spa & Equipment",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.spaandequipment.com/products/moda-wooden-spa-trolley-cart-additional-colors-available"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "MMV-073",
+      "category": "furniture",
+      "label": "Pro single drawer cart",
+      "brand": "SkinAct / Spa & Equipment",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.spaandequipment.com/products/pro-single-drawer-cart"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "MMV-074",
+      "category": "furniture",
+      "label": "Pro double drawer cart",
+      "brand": "SkinAct / Spa & Equipment",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.spaandequipment.com/products/pro-double-drawer-cart"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "MMV-075",
+      "category": "device",
+      "label": "Microfiber towels, 10 count",
+      "brand": "SkinAct / Spa & Equipment",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.spaandequipment.com/products/skinact-microfiber-towels-10-count"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "MMV-075",
+        "sourcePage": "https://www.spaandequipment.com/products/skinact-microfiber-towels-10-count",
+        "referenceUrl": "https://www.spaandequipment.com/cdn/shop/files/Skinact_Microfiber_Towels.jpg?crop=center&height=200&v=1794358545&width=200",
+        "alt": "SkinAct microfiber towel pack, white",
+        "quality": "low_resolution",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
+    },
+    {
+      "id": "MMV-076",
+      "category": "device",
+      "label": "Bed cover, 3 sets",
+      "brand": "SkinAct / Spa & Equipment",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.spaandequipment.com/products/skinact-portable-massage-bed-cover-3-sets"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "MMV-077",
+      "category": "device",
+      "label": "Bed cover, 5 sets",
+      "brand": "SkinAct / Spa & Equipment",
+      "priority": "P1",
+      "sourcePages": [
+        "https://www.spaandequipment.com/products/skinact-portable-massage-bed-cover-5-sets"
+      ],
+      "requirement": "Exact SKU/model and pack size, confirm variant and image permission.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "brand:circadia",
+      "category": "brand_mark",
+      "label": "Circadia",
+      "priority": "P2",
+      "publication": "published",
+      "sourcePages": [
+        "https://circadia.com/pages/california-skin-care",
+        "https://circadia.com/pages/love-letter"
+      ],
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://circadia.com/cdn/shop/files/CIRCADIA_Logo.png?v=1709264376&width=180",
+      "requirement": "Authentic mark with reviewed identity and permitted use; no recreated logo."
+    },
+    {
+      "id": "brand:face-reality",
+      "category": "brand_mark",
+      "label": "Face Reality",
+      "priority": "P2",
+      "publication": "published",
+      "sourcePages": [
+        "https://facerealityskincare.com/pages/certification-training",
+        "https://facerealityskincare.com/pages/800-offer-faq"
+      ],
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://facerealityskincare.com/cdn/shop/files/logo_transparent_square.png?crop=center&height=32&v=1740531490&width=32",
+      "requirement": "Authentic mark with reviewed identity and permitted use; no recreated logo."
+    },
+    {
+      "id": "brand:skin-script",
+      "category": "brand_mark",
+      "label": "Skin Script",
+      "priority": "P2",
+      "publication": "published",
+      "sourcePages": [
+        "https://skinscript.com/signup/",
+        "https://skinscript.com/shop-all/"
+      ],
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://skinscript.com/wp-content/uploads/2025/05/cropped-favicon-32x32-1-180x180.png",
+      "requirement": "Authentic mark with reviewed identity and permitted use; no recreated logo."
+    },
+    {
+      "id": "brand:glymed",
+      "category": "brand_mark",
+      "label": "GlyMed Plus",
+      "priority": "P2",
+      "publication": "published",
+      "sourcePages": [
+        "https://glymedplus.com/products",
+        "https://glymedplus.com/become-pro"
+      ],
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://glymedplus.com/logo192.png",
+      "requirement": "Authentic mark with reviewed identity and permitted use; no recreated logo."
+    },
+    {
+      "id": "brand:image",
+      "category": "brand_mark",
+      "label": "IMAGE Skincare",
+      "priority": "P2",
+      "publication": "published",
+      "sourcePages": [
+        "https://imageskincare.com/pages/the-image-skincare-advantage"
+      ],
+      "requirement": "Authentic mark with reviewed identity and permitted use; no recreated logo.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "brand:celluma",
+      "category": "brand_mark",
+      "label": "Celluma",
+      "priority": "P2",
+      "publication": "published",
+      "sourcePages": [
+        "https://www.celluma.com/pages/for-professionals",
+        "https://www.celluma.com/products/celluma-pro"
+      ],
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://www.celluma.com/cdn/shop/files/Celluma_Favicon_Circle_Coral-Charcoal_100x100px.png?crop=center&height=167&v=1725912962&width=167",
+      "requirement": "Authentic mark with reviewed identity and permitted use; no recreated logo."
+    },
+    {
+      "id": "brand:crown",
+      "category": "brand_mark",
+      "label": "Crown Aesthetics",
+      "priority": "P2",
+      "publication": "published",
+      "sourcePages": [
+        "https://info.skinpen.com/dna",
+        "https://skinpeninternational.com/for-providers/find-distributor/"
+      ],
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://info.skinpen.com/hubfs/SkinPen_Jun2016/Images/skinpen_favicon.png",
+      "requirement": "Authentic mark with reviewed identity and permitted use; no recreated logo."
+    },
+    {
+      "id": "brand:dermaplanepro",
+      "category": "brand_mark",
+      "label": "DermaplanePro",
+      "priority": "P2",
+      "publication": "published",
+      "sourcePages": [
+        "https://dermaplanepro.com/products/classic-10r-dermaplaning-butter-blade",
+        "https://dermaplanepro.com/products/deluxe-prostart-kit"
+      ],
+      "requirement": "Authentic mark with reviewed identity and permitted use; no recreated logo.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "brand:candela",
+      "category": "brand_mark",
+      "label": "Candela",
+      "priority": "P2",
+      "publication": "published",
+      "sourcePages": [
+        "https://marketing.candelamedical.com/NA-EB-2020-01-31-Exceed-Launch_LP.html",
+        "https://marketing.candelamedical.com/Exceed-Financing_LP.html"
+      ],
+      "requirement": "Authentic mark with reviewed identity and permitted use; no recreated logo.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "brand:refine-usa",
+      "category": "brand_mark",
+      "label": "Refine USA",
+      "priority": "P2",
+      "publication": "published",
+      "sourcePages": [
+        "https://refineusa.com/product/rejuvapen-nxt/"
+      ],
+      "requirement": "Authentic mark with reviewed identity and permitted use; no recreated logo.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "brand:dermalogica",
+      "category": "brand_mark",
+      "label": "Dermalogica PRO",
+      "priority": "P2",
+      "publication": "published",
+      "sourcePages": [
+        "https://pro.dermalogica.com/pro-pen-microneedling-system/"
+      ],
+      "requirement": "Authentic mark with reviewed identity and permitted use; no recreated logo.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "brand:glownar",
+      "category": "brand_mark",
+      "label": "Glownar",
+      "priority": "P2",
+      "publication": "published",
+      "sourcePages": [
+        "https://glownar.com/collections/hydrodermabrasion-machines-professional"
+      ],
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://glownar.com/cdn/shop/files/fav_a237b303-f3fb-40d3-bb5f-c75cdaab11e8.png?crop=center&height=32&v=1683031691&width=32",
+      "requirement": "Authentic mark with reviewed identity and permitted use; no recreated logo."
+    },
+    {
+      "id": "brand:zemits",
+      "category": "brand_mark",
+      "label": "Zemits",
+      "priority": "P2",
+      "publication": "published",
+      "sourcePages": [
+        "https://zemits.com/collections/hydradermabrasion-machine"
+      ],
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://zemits.com/cdn/shop/files/favicon-1.png?crop=center&height=32&v=1788106032&width=32",
+      "requirement": "Authentic mark with reviewed identity and permitted use; no recreated logo."
+    },
+    {
+      "id": "brand:hydrafacial",
+      "category": "brand_mark",
+      "label": "Hydrafacial",
+      "priority": "P2",
+      "publication": "published",
+      "sourcePages": [
+        "https://www.hydrafacial.com/pages/frequently-asked-questions"
+      ],
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://www.hydrafacial.com/cdn/shop/files/Group_847.png?crop=center&height=32&v=1756336471&width=32",
+      "requirement": "Authentic mark with reviewed identity and permitted use; no recreated logo."
+    },
+    {
+      "id": "brand:glo2facial",
+      "category": "brand_mark",
+      "label": "Glo2Facial",
+      "priority": "P2",
+      "publication": "published",
+      "sourcePages": [
+        "https://glo2facial.com/pages/become-a-provider"
+      ],
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://glo2facial.com/favicon.ico?favicon.28a0f806.ico",
+      "requirement": "Authentic mark with reviewed identity and permitted use; no recreated logo."
+    },
+    {
+      "id": "brand:skinact",
+      "category": "brand_mark",
+      "label": "SkinAct",
+      "priority": "P2",
+      "publication": "published",
+      "sourcePages": [
+        "https://www.spaandequipment.com/collections/hydro-dermabrasion"
+      ],
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://www.spaandequipment.com/cdn/shop/files/favicon.png?crop=center&height=180&v=1794249638&width=180",
+      "requirement": "Authentic mark with reviewed identity and permitted use; no recreated logo."
+    },
+    {
+      "id": "brand:lightstim",
+      "category": "brand_mark",
+      "label": "LightStim",
+      "priority": "P2",
+      "publication": "published",
+      "sourcePages": [
+        "https://lightstim.com/pages/order-form"
+      ],
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://lightstim.com/cdn/shop/files/LightStimFavicon-LtPink.png?v=1775162918&width=180",
+      "requirement": "Authentic mark with reviewed identity and permitted use; no recreated logo."
+    },
+    {
+      "id": "brand:mixi",
+      "category": "brand_mark",
+      "label": "Mixi",
+      "priority": "P2",
+      "publication": "draft",
+      "sourcePages": [],
+      "requirement": "Authentic mark with reviewed identity and permitted use; no recreated logo.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "brand:skinbetter",
+      "category": "brand_mark",
+      "label": "Skinbetter Science",
+      "priority": "P2",
+      "publication": "draft",
+      "sourcePages": [],
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://www.skinbetter.com/favicon.ico",
+      "requirement": "Authentic mark with reviewed identity and permitted use; no recreated logo."
+    },
+    {
+      "id": "brand:id-skin",
+      "category": "brand_mark",
+      "label": "ID Skin",
+      "priority": "P2",
+      "publication": "published",
+      "sourcePages": [
+        "https://www.idskinpro.com/"
+      ],
+      "requirement": "Authentic mark with reviewed identity and permitted use; no recreated logo.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "brand:christina",
+      "category": "brand_mark",
+      "label": "Christina",
+      "priority": "P2",
+      "publication": "published",
+      "sourcePages": [
+        "https://christina-cosmeceuticals.com/pages/work-with-christina"
+      ],
+      "requirement": "Authentic mark with reviewed identity and permitted use; no recreated logo.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "brand:simple-body",
+      "category": "brand_mark",
+      "label": "Simple Body",
+      "priority": "P2",
+      "publication": "published",
+      "sourcePages": [
+        "https://simplebodyproducts.com/pages/wholesalers"
+      ],
+      "requirement": "Authentic mark with reviewed identity and permitted use; no recreated logo.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "vendor:acuity",
+      "category": "brand_mark",
+      "label": "Acuity",
+      "priority": "P2",
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://www.acuityscheduling.com/favicon.ico",
+      "sourcePages": [
+        "https://www.acuityscheduling.com"
+      ],
+      "requirement": "Secondary vendor identity reference; not a product photograph."
+    },
+    {
+      "id": "vendor:aestheticrecord",
+      "category": "brand_mark",
+      "label": "Aesthetic Record",
+      "priority": "P2",
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://www.aestheticrecord.com/wp-content/uploads/2026/02/cropped-Untitled-design-1-180x180.png",
+      "sourcePages": [
+        "https://www.aestheticrecord.com"
+      ],
+      "requirement": "Secondary vendor identity reference; not a product photograph."
+    },
+    {
+      "id": "vendor:backbarpro",
+      "category": "brand_mark",
+      "label": "BackBar Pro",
+      "priority": "P2",
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://backbarhq.com/favicon.ico",
+      "sourcePages": [
+        "https://backbarhq.com"
+      ],
+      "requirement": "Secondary vendor identity reference; not a product photograph."
+    },
+    {
+      "id": "vendor:boulevard",
+      "category": "brand_mark",
+      "label": "Boulevard",
+      "priority": "P2",
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://www.joinblvd.com/favicons/apple-touch-icon.png",
+      "sourcePages": [
+        "https://www.joinblvd.com"
+      ],
+      "requirement": "Secondary vendor identity reference; not a product photograph."
+    },
+    {
+      "id": "vendor:cloudflare",
+      "category": "brand_mark",
+      "label": "Cloudflare",
+      "priority": "P2",
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://www.cloudflare.com/favicon.ico",
+      "sourcePages": [
+        "https://www.cloudflare.com"
+      ],
+      "requirement": "Secondary vendor identity reference; not a product photograph."
+    },
+    {
+      "id": "vendor:earthlite",
+      "category": "brand_mark",
+      "label": "Earthlite",
+      "priority": "P2",
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://www.earthlite.com/media/favicon/stores/1/earthlite.ico",
+      "sourcePages": [
+        "https://www.earthlite.com"
+      ],
+      "requirement": "Secondary vendor identity reference; not a product photograph."
+    },
+    {
+      "id": "vendor:fresha",
+      "category": "brand_mark",
+      "label": "Fresha",
+      "priority": "P2",
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://www.fresha.com/assets/b2b-mktg/_next/static/media/apple-touch-icon-180x180.7ea10466.png",
+      "sourcePages": [
+        "https://www.fresha.com"
+      ],
+      "requirement": "Secondary vendor identity reference; not a product photograph."
+    },
+    {
+      "id": "vendor:glossgenius",
+      "category": "brand_mark",
+      "label": "GlossGenius",
+      "priority": "P2",
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://cdn.prod.website-files.com/6292053974c40677f3ec8971/6931ecc523961c04e423951f_Webclip.jpg",
+      "sourcePages": [
+        "https://glossgenius.com"
+      ],
+      "requirement": "Secondary vendor identity reference; not a product photograph."
+    },
+    {
+      "id": "vendor:mangomint",
+      "category": "brand_mark",
+      "label": "Mangomint",
+      "priority": "P2",
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://www.mangomint.com/static/favicon-b7ed505e97f475ed5f3c02944a4fa411.ico",
+      "sourcePages": [
+        "https://www.mangomint.com"
+      ],
+      "requirement": "Secondary vendor identity reference; not a product photograph."
+    },
+    {
+      "id": "vendor:microsoft365",
+      "category": "brand_mark",
+      "label": "Microsoft 365",
+      "priority": "P2",
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://www.microsoft.com/favicon.ico?v2",
+      "sourcePages": [
+        "https://www.microsoft.com"
+      ],
+      "requirement": "Secondary vendor identity reference; not a product photograph."
+    },
+    {
+      "id": "vendor:pabau",
+      "category": "brand_mark",
+      "label": "Pabau",
+      "priority": "P2",
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://pabau.com/wp-content/uploads/2024/11/pabau_favicon_final.webp",
+      "sourcePages": [
+        "https://pabau.com"
+      ],
+      "requirement": "Secondary vendor identity reference; not a product photograph."
+    },
+    {
+      "id": "vendor:quickbooksonline",
+      "category": "brand_mark",
+      "label": "QuickBooks Online",
+      "priority": "P2",
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://quickbooks.intuit.com/cas/dam/IMAGE/A5p4aLEuk/apple-touch-icon-76x76.png",
+      "sourcePages": [
+        "https://quickbooks.intuit.com"
+      ],
+      "requirement": "Secondary vendor identity reference; not a product photograph."
+    },
+    {
+      "id": "vendor:sciton",
+      "category": "brand_mark",
+      "label": "Sciton",
+      "priority": "P2",
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://sciton.com/wp-content/uploads/2022/01/cropped-Sciton-Favicon-1-180x180.png",
+      "sourcePages": [
+        "https://sciton.com"
+      ],
+      "requirement": "Secondary vendor identity reference; not a product photograph."
+    },
+    {
+      "id": "vendor:square",
+      "category": "brand_mark",
+      "label": "Square",
+      "priority": "P2",
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://pw-renderer-production-c.squarecdn.com/a426d97d6f24858a83e192e41ed477fac791f2ae/_svelte/favicon.ico",
+      "sourcePages": [
+        "https://squareup.com"
+      ],
+      "requirement": "Secondary vendor identity reference; not a product photograph."
+    },
+    {
+      "id": "vendor:universalcompanies",
+      "category": "brand_mark",
+      "label": "Universal Companies",
+      "priority": "P2",
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://www.universalcompanies.com/cdn/shop/files/Universal_Favicon.png?crop=center&height=32&v=1790110168&width=32",
+      "sourcePages": [
+        "https://www.universalcompanies.com"
+      ],
+      "requirement": "Secondary vendor identity reference; not a product photograph."
+    },
+    {
+      "id": "vendor:vagaro",
+      "category": "brand_mark",
+      "label": "Vagaro",
+      "priority": "P2",
+      "assetStatus": "legacy_mark_held",
+      "markReference": "https://propages-atejfgcedghufzfv.a01.azurefd.net/favicon/apple-touch-icon.png",
+      "sourcePages": [
+        "https://www.vagaro.com"
+      ],
+      "requirement": "Secondary vendor identity reference; not a product photograph."
+    },
+    {
+      "id": "candidate:botox-cosmetic-50",
+      "aliases": [],
+      "category": "restricted_product_identity",
+      "label": "BOTOX Cosmetic 50 Unit Vial",
+      "brand": "Allergan Aesthetics / AbbVie",
+      "service": "trt:neurotoxin",
+      "publication": "draft_not_published",
+      "priority": "P2",
+      "requirement": "Identification only; no procurement offer, price, purchase link or clinical claim.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "candidate:botox-cosmetic-100",
+      "aliases": [],
+      "category": "restricted_product_identity",
+      "label": "BOTOX Cosmetic 100 Unit Vial",
+      "brand": "Allergan Aesthetics / AbbVie",
+      "service": "trt:neurotoxin",
+      "publication": "draft_not_published",
+      "priority": "P2",
+      "requirement": "Identification only; no procurement offer, price, purchase link or clinical claim.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "candidate:versa-plus",
+      "aliases": [],
+      "category": "device",
+      "label": "Revanesse Versa+",
+      "brand": "Prollenium Medical Technologies",
+      "service": "trt:filler",
+      "publication": "draft_not_published",
+      "priority": "P1",
+      "requirement": "Verify exact model, availability and rights before local image use.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "candidate:gentlemax-pro-plus",
+      "aliases": [],
+      "category": "device",
+      "label": "GentleMax Pro Plus",
+      "brand": "Candela",
+      "service": "trt:laser-hair-removal",
+      "publication": "draft_not_published",
+      "priority": "P1",
+      "requirement": "Verify exact model, availability and rights before local image use.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "candidate:gentlemax-dcd-0632",
+      "aliases": [],
+      "category": "device",
+      "label": "6–18 mm DCD Handpiece and Delivery System Cable (No Fiber)",
+      "brand": "Candela",
+      "service": "trt:laser-hair-removal",
+      "publication": "draft_not_published",
+      "priority": "P1",
+      "requirement": "Verify exact model, availability and rights before local image use.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "candidate:sciton-mjoule-new",
+      "aliases": [],
+      "category": "device",
+      "label": "mJOULE with Super MOXI and BBL HEROic",
+      "brand": "Sciton",
+      "service": "devices",
+      "publication": "draft_not_published",
+      "priority": "P1",
+      "requirement": "Verify exact model, availability and rights before local image use.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "candidate:vi-precision-plus",
+      "aliases": [],
+      "category": "device",
+      "label": "VI Peel Precision Plus",
+      "brand": "Vitality Institute",
+      "service": "peels",
+      "publication": "draft_not_published",
+      "priority": "P1",
+      "requirement": "Verify exact model, availability and rights before local image use.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "candidate:glymed-five-berry",
+      "aliases": [],
+      "category": "consumable",
+      "label": "Professional 5-Berry Solution with 7% TCA",
+      "brand": "GlyMed Plus",
+      "service": "peels",
+      "publication": "draft_not_published",
+      "priority": "P1",
+      "requirement": "Verify exact model, availability and rights before local image use.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "candidate:emsculpt-neo",
+      "aliases": [],
+      "category": "device",
+      "label": "EMSCULPT NEO",
+      "brand": "BTL Industries",
+      "service": "trt:muscle-stimulation",
+      "publication": "draft_not_published",
+      "priority": "P1",
+      "requirement": "Verify exact model, availability and rights before local image use.",
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "candidate:emsculpt-neo",
+        "sourcePage": "https://bodybybtl.com/solutions/emsculpt-neo",
+        "referenceUrl": "https://bodybybtl.com/assets/Banners/emsculpt-neo-diagram-desktop__ScaleWidthWzEwMjRd.jpg",
+        "alt": "EMSCULPT NEO promotional diagram; request clean machine image",
+        "quality": "promotional_art",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
+    },
+    {
+      "id": "candidate:zemits-sisley-2",
+      "aliases": [],
+      "category": "device",
+      "label": "Sisley 2.0",
+      "brand": "Zemits",
+      "service": "body",
+      "publication": "draft_not_published",
+      "priority": "P1",
+      "requirement": "Verify exact model, availability and rights before local image use.",
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "candidate:zemits-sisley-2",
+        "sourcePage": "https://zemits.com/products/zemits-sisley-2-0",
+        "referenceUrl": "https://zemits.com/cdn/shop/files/Sisley_2_0_Gallery_01.jpg?v=1788092297&width=1600",
+        "alt": "Sisley 2.0 with compression garments; not muscle stimulation",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
+    },
+    {
+      "id": "candidate:zemits-jolipeel",
+      "aliases": [],
+      "category": "device",
+      "label": "JoliPeel",
+      "brand": "Zemits",
+      "service": "trt:microdermabrasion",
+      "publication": "draft_not_published",
+      "priority": "P1",
+      "requirement": "Verify exact model, availability and rights before local image use.",
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "candidate:zemits-jolipeel",
+        "sourcePage": "https://zemits.com/products/zemits-jolipeel",
+        "referenceUrl": "https://zemits.com/cdn/shop/files/Zemits_JoliPeel_1_530acd28-8312-4ba1-b63f-2cc6fc2f4878.jpg?v=1788497292&width=1600",
+        "alt": "JoliPeel tabletop unit",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
+    },
+    {
+      "id": "candidate:diamondtome-dt2",
+      "aliases": [],
+      "category": "device",
+      "label": "DT2 Skin Resurfacing System",
+      "brand": "Altair Instruments / DiamondTome",
+      "service": "trt:microdermabrasion",
+      "publication": "draft_not_published",
+      "priority": "P1",
+      "requirement": "Verify exact model, availability and rights before local image use.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "candidate:zemits-quidion-lite-pro",
+      "aliases": [],
+      "category": "device",
+      "label": "Quidion Lite Pro",
+      "brand": "Zemits",
+      "service": "trt:laser-hair-removal",
+      "publication": "draft_not_published",
+      "priority": "P1",
+      "requirement": "Verify exact model, availability and rights before local image use.",
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "candidate:zemits-quidion-lite-pro",
+        "sourcePage": "https://zemits.com/products/zemits-quidion-lite-pro",
+        "referenceUrl": "https://zemits.com/cdn/shop/files/DioPulse-1_1.jpg?v=1788467708&width=1600",
+        "alt": "Pictured console says Quidion Lite, filename says DioPulse; confirm Pro variant",
+        "quality": "variant_check",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
+    },
+    {
+      "id": "candidate:zemits-quidion-ng",
+      "aliases": [],
+      "category": "device",
+      "label": "Quidion NG",
+      "brand": "Zemits",
+      "service": "trt:laser-hair-removal",
+      "publication": "draft_not_published",
+      "priority": "P1",
+      "requirement": "Verify exact model, availability and rights before local image use.",
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "candidate:zemits-quidion-ng",
+        "sourcePage": "https://zemits.com/products/zemits-quidion-ng",
+        "referenceUrl": "https://zemits.com/cdn/shop/files/QuidionNG_01_3.jpg?v=1788465835&width=1600",
+        "alt": "Quidion NG floor-standing system",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
+    },
+    {
+      "id": "candidate:skin-therapeutic-sc-124",
+      "aliases": [],
+      "category": "device",
+      "label": "Mandelic Acid 30%, 4 oz",
+      "brand": "Skin Therapeutic (brand; manufacturing entity unverified)",
+      "service": "peels",
+      "publication": "draft_not_published",
+      "priority": "P1",
+      "requirement": "Verify exact model, availability and rights before local image use.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "candidate:skin-therapeutic-sc-106",
+      "aliases": [],
+      "category": "device",
+      "label": "Glycolic Acid 30%, 4 oz",
+      "brand": "Skin Therapeutic (brand; manufacturing entity unverified)",
+      "service": "peels",
+      "publication": "draft_not_published",
+      "priority": "P1",
+      "requirement": "Verify exact model, availability and rights before local image use.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "candidate:dbh-discovery",
+      "aliases": [],
+      "category": "consumable",
+      "label": "Discovery Treatment Kit",
+      "brand": "Dermaesthetics Beverly Hills",
+      "service": "peels",
+      "publication": "draft_not_published",
+      "priority": "P1",
+      "requirement": "Verify exact model, availability and rights before local image use.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "candidate:dbh-wholesale",
+      "aliases": [],
+      "category": "device",
+      "label": "Wholesale Opening Package",
+      "brand": "Dermaesthetics Beverly Hills",
+      "service": "peels",
+      "publication": "draft_not_published",
+      "priority": "P1",
+      "requirement": "Verify exact model, availability and rights before local image use.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "candidate:dbh-elite",
+      "aliases": [],
+      "category": "device",
+      "label": "Elite Opening Package",
+      "brand": "Dermaesthetics Beverly Hills",
+      "service": "peels",
+      "publication": "draft_not_published",
+      "priority": "P1",
+      "requirement": "Verify exact model, availability and rights before local image use.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "candidate:zemits-carbonfrax-pro",
+      "category": "device",
+      "label": "CarbonFrax Pro system",
+      "priority": "P1",
+      "publication": "draft_not_published",
+      "requirement": "Resolve subject identity against canonical research; no implied publication.",
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "candidate:zemits-carbonfrax-pro",
+        "sourcePage": "https://zemits.com/products/zemits-carbonfrax-pro-new-co2",
+        "referenceUrl": "https://zemits.com/cdn/shop/files/CarbonFrax_PRO_CO2_l_dceb0ed3-6f45-4232-aab3-67e15ef2ac2e.jpg?v=1788466616&width=1600",
+        "alt": "CarbonFrax Pro system",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
+    },
+    {
+      "id": "candidate:zemits-diopulse",
+      "category": "device",
+      "label": "DioPulse floor-standing unit; pricing conflict remains held",
+      "priority": "P1",
+      "publication": "draft_not_published",
+      "requirement": "Resolve subject identity against canonical research; no implied publication.",
+      "assetStatus": "exact_reference_held",
+      "reference": {
+        "subject": "candidate:zemits-diopulse",
+        "sourcePage": "https://zemits.com/products/zemits-diopulse",
+        "referenceUrl": "https://zemits.com/cdn/shop/files/DioPulse_Gallery_01_f51431f6-6a77-48c2-b237-5c9c51a9b4ef.jpg?v=1788093194&width=1600",
+        "alt": "DioPulse floor-standing unit; pricing conflict remains held",
+        "quality": "card_candidate",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
+    },
+    {
+      "id": "candidate:cutera-truflex",
+      "category": "device",
+      "label": "truFlex console, cropped hero",
+      "priority": "P1",
+      "publication": "draft_not_published",
+      "requirement": "Resolve subject identity against canonical research; no implied publication.",
+      "assetStatus": "quality_or_variant_held",
+      "reference": {
+        "subject": "candidate:cutera-truflex",
+        "sourcePage": "https://cutera.com/us-en/products/truflex/",
+        "referenceUrl": "https://cutera.com/us-en/wp-content/uploads/sites/22/2023/10/cutera_truflex_product_hero-1.png",
+        "alt": "truFlex console, cropped hero",
+        "quality": "cropped_hero",
+        "observedOn": "2026-12-01",
+        "visualCheck": "Opened and visually inspected source image; product identity to confirm during rights review.",
+        "rights": "reference",
+        "status": "held",
+        "localPath": null
+      }
+    },
+    {
+      "id": "asset-category:examinationgloves",
+      "category": "generic_supply_or_room",
+      "label": "Examination gloves",
+      "priority": "P1",
+      "publication": "asset_category_only_not_purchase_rule",
+      "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "asset-category:gauzepads",
+      "category": "generic_supply_or_room",
+      "label": "Gauze pads",
+      "priority": "P1",
+      "publication": "asset_category_only_not_purchase_rule",
+      "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "asset-category:cottonrounds",
+      "category": "generic_supply_or_room",
+      "label": "Cotton rounds",
+      "priority": "P1",
+      "publication": "asset_category_only_not_purchase_rule",
+      "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "asset-category:facialsponges",
+      "category": "generic_supply_or_room",
+      "label": "Facial sponges",
+      "priority": "P1",
+      "publication": "asset_category_only_not_purchase_rule",
+      "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "asset-category:disposableheadbands",
+      "category": "generic_supply_or_room",
+      "label": "Disposable headbands",
+      "priority": "P1",
+      "publication": "asset_category_only_not_purchase_rule",
+      "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "asset-category:applicatorbrushes",
+      "category": "generic_supply_or_room",
+      "label": "Applicator brushes",
+      "priority": "P1",
+      "publication": "asset_category_only_not_purchase_rule",
+      "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "asset-category:disposablebedcovers",
+      "category": "generic_supply_or_room",
+      "label": "Disposable bed covers",
+      "priority": "P1",
+      "publication": "asset_category_only_not_purchase_rule",
+      "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "asset-category:protectivemasks",
+      "category": "generic_supply_or_room",
+      "label": "Protective masks",
+      "priority": "P1",
+      "publication": "asset_category_only_not_purchase_rule",
+      "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "asset-category:protectiveeyewear",
+      "category": "generic_supply_or_room",
+      "label": "Protective eyewear",
+      "priority": "P1",
+      "publication": "asset_category_only_not_purchase_rule",
+      "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "asset-category:sharpscontainer",
+      "category": "generic_supply_or_room",
+      "label": "Sharps container",
+      "priority": "P1",
+      "publication": "asset_category_only_not_purchase_rule",
+      "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "asset-category:surfacecleaningsupplies",
+      "category": "generic_supply_or_room",
+      "label": "Surface cleaning supplies",
+      "priority": "P1",
+      "publication": "asset_category_only_not_purchase_rule",
+      "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "asset-category:handhygienesupplies",
+      "category": "generic_supply_or_room",
+      "label": "Hand hygiene supplies",
+      "priority": "P1",
+      "publication": "asset_category_only_not_purchase_rule",
+      "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "asset-category:towelwarmer",
+      "category": "generic_supply_or_room",
+      "label": "Towel warmer",
+      "priority": "P1",
+      "publication": "asset_category_only_not_purchase_rule",
+      "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "asset-category:linenhamper",
+      "category": "generic_supply_or_room",
+      "label": "Linen hamper",
+      "priority": "P1",
+      "publication": "asset_category_only_not_purchase_rule",
+      "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "asset-category:wastebin",
+      "category": "generic_supply_or_room",
+      "label": "Waste bin",
+      "priority": "P1",
+      "publication": "asset_category_only_not_purchase_rule",
+      "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "asset-category:instrumenttray",
+      "category": "generic_supply_or_room",
+      "label": "Instrument tray",
+      "priority": "P1",
+      "publication": "asset_category_only_not_purchase_rule",
+      "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "asset-category:treatmentroomsink",
+      "category": "generic_supply_or_room",
+      "label": "Treatment room sink",
+      "priority": "P1",
+      "publication": "asset_category_only_not_purchase_rule",
+      "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "asset-category:storageshelves",
+      "category": "generic_supply_or_room",
+      "label": "Storage shelves",
+      "priority": "P1",
+      "publication": "asset_category_only_not_purchase_rule",
+      "requirement": "Original unbranded representative photo, no implied product recommendation or compatibility.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "candidate:sharps-mailback-11000",
+      "category": "consumable",
+      "label": "Sharps mail-back system, model 11000",
+      "priority": "P1",
+      "publication": "draft_not_published",
+      "requirement": "Verify model and container capacity; rights review required.",
+      "assetStatus": "missing"
+    },
+    {
+      "id": "candidate:sharps-mailback-12000-012",
+      "category": "consumable",
+      "label": "Sharps mail-back system, model 12000-012",
+      "priority": "P1",
+      "publication": "draft_not_published",
+      "requirement": "Verify model and container capacity; rights review required.",
+      "assetStatus": "missing"
+    }
+  ]
+}
