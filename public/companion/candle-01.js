@@ -18,11 +18,12 @@ function applyFilters(){
 let path=host.recall('candle01:path')||M.vision().path||'know';
 const returnPoint=entry?.brandReturn;
 const menuEntry=entry==='prices';
-const layer=host.openFlow(menuEntry?'My services & pricing':'Build your vision',menuEntry?'My services':'Your vision',!!returnPoint);layer.classList.add('mmv-flow');
+const collectionEdit=entry?.collectionEdit;
+const layer=host.openFlow(collectionEdit?'Edit collection item':menuEntry?'My services & pricing':'Build your vision',menuEntry?'My services':'Your vision',!!returnPoint);layer.classList.add('mmv-flow');
 const body=layer.querySelector('.c-flow-body');
 const closeButton=layer.querySelector('.c-flow-top .c-x');
-closeButton?.setAttribute?.('aria-label','Save and exit');
-closeButton?.setAttribute?.('title','Save and exit');
+closeButton?.setAttribute?.('aria-label',collectionEdit?'Return to My collection':'Save and exit');
+closeButton?.setAttribute?.('title',collectionEdit?'Return to My collection':'Save and exit');
 C.wireImages(layer);
 // No native dialogs. Only an explicit affirmative sheet action can write a guarded decision.
 function guarded(title,message,acceptLabel,apply) {
@@ -37,7 +38,7 @@ function guarded(title,message,acceptLabel,apply) {
  } catch(err) {busy=false;throw err}
 }
 function writeAndRedraw(fn){fn();redraw()}
-function persistNav(){host.keep('candle01:stage',stage==='celebrate'?'review':['model','compare','products'].includes(stage)?'personalize':stage);host.keep('candle01:active',active||null);host.keep('candle01:path',path)}
+function persistNav(){if(collectionEdit)return;host.keep('candle01:stage',stage==='celebrate'?'review':['model','compare','products'].includes(stage)?'personalize':stage);host.keep('candle01:active',active||null);host.keep('candle01:path',path)}
 function leaveCeremony(){if(disposeCeremony){disposeCeremony();disposeCeremony=null}}
 function paint(next,id,back=false,keepScroll=false){
  const v=M.vision();if(!stages.includes(next))next='welcome';
@@ -49,13 +50,13 @@ function paint(next,id,back=false,keepScroll=false){
  if(stage==='celebrate'&&next!=='celebrate')leaveCeremony();
  stage=next;active=id||'';persistNav();
  layer.classList.toggle?.('mmc-ceremony-mode',stage==='celebrate');
- host.setSegs(layer,menuEntry?0:3,['welcome','kits','kitPreview','define','service'].includes(stage)?0:(['workspace','ownedChoice','customChoice','personalize','products','model','compare'].includes(stage))?1:stage==='review'||stage==='celebrate'?3:2);
+ host.setSegs(layer,(menuEntry||collectionEdit)?0:3,['welcome','kits','kitPreview','define','service'].includes(stage)?0:(['workspace','ownedChoice','customChoice','personalize','products','model','compare'].includes(stage))?1:stage==='review'||stage==='celebrate'?3:2);
  const tag=layer.querySelector('.c-flow-tag');
  if(tag){
   const previewable=['define','service','workspace','ownedChoice','customChoice','model','compare','personalize','products','review','prices','value','menuCategory'].includes(stage);
-  tag.innerHTML=previewable?'<button type="button" class="mmv-vision-link" data-vision-preview aria-label="My collection">My collection</button>':'Your vision';
+  tag.innerHTML=collectionEdit?'My collection':previewable?'<button type="button" class="mmv-vision-link" data-vision-preview aria-label="My collection">My collection</button>':'Your vision';
  }
- const html=V.render(stage,v,active,productBrand,modelId,reviewSection);
+ const html=V.render(stage,v,active,productBrand,modelId,reviewSection,!!collectionEdit);
  if(same&&keepScroll){
   const top=page.scrollTop,rail=page.querySelector('.mmv-rail'),left=rail?.scrollLeft||0,focus=root.document.activeElement;
   const target=focus?.dataset?.vAction, field=focus?.dataset?.vField, targetId=focus?.dataset?.vId;
@@ -154,10 +155,31 @@ function prefAction(cmd,id){
 layer.addEventListener('click',ev=>{
  if(ev.target.closest('[data-vision-preview]')?.hasAttribute?.('data-vision-preview')){
   const sheet=host.openSheet('My collection',V.collection(M.vision()),true);
+  const contents=sheet.querySelector('.c-sheet-body');
   sheet.addEventListener('click',event=>{
    const item=event.target.closest('[data-v-action]');if(!item)return;
    const {vAction:cmd,vId:id}=item.dataset;
-   host.closeThen(sheet,()=>{editOrigin=stage==='review'?'review':'';paint(cmd==='menu-category'?'menuCategory':cmd==='collection-compare'?'compare':'workspace',id)});
+   const targetStage={'menu-category':'menuCategory','collection-compare':'compare','collection-edit':'workspace'}[cmd];
+   if(!targetStage)return;
+   const targetId=cmd==='menu-category'?M.find(M.vision(),id)?.service:id;
+   if(!targetId)return;
+   const scrollTop=contents.scrollTop;
+   const collapsed=new Set(Array.from(contents.querySelectorAll('details:not([open])'),d=>d.dataset.intent));
+   sheet._render=()=>{
+    sheet._render=null;
+    contents.innerHTML=V.collection(M.vision());
+    contents.querySelectorAll('details').forEach(d=>{if(collapsed.has(d.dataset.intent))d.open=false});
+    const rows=Array.from(contents.querySelectorAll('[data-v-action]'));
+    const focus=rows.find(row=>row.dataset.vId===id&&row.dataset.vAction===cmd)||
+     rows.find(row=>row.dataset.vId===id)||contents.querySelector('[data-act="close"]');
+    const section=focus.closest('details');
+    if(section)section.open=true;
+    contents.scrollTop=scrollTop;
+    focus.focus({preventScroll:true});
+    focus.scrollIntoView({block:'nearest'});
+   };
+   sheet._then=()=>{redraw();layer.querySelector('[data-vision-preview]')?.focus({preventScroll:true})};
+   open(host,{collectionEdit:{stage:targetStage,id:targetId}});
   });return;
  }
  const b=ev.target.closest('[data-v-action]');
@@ -361,7 +383,8 @@ layer.addEventListener('change',ev=>{
  }
 });
 const v=M.vision(),resume=host.recall('candle01:stage'),remembered=host.recall('candle01:active');
-if(returnPoint && M.find(v,returnPoint.service)) {
+if(collectionEdit)paint(collectionEdit.stage,collectionEdit.id);
+else if(returnPoint && M.find(v,returnPoint.service)) {
  host.keep('candle01:list',returnPoint.list);
  paint('personalize',returnPoint.service);
  const button=Array.from(page.querySelectorAll('[data-v-action="brand"]')).find(b=>b.dataset.vId===returnPoint.brand);

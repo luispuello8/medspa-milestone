@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 14,
+      "date": "2026-12-01",
+      "by": "ChatGPT",
+      "title": "Return to the same item in My collection",
+      "review": "founder",
+      "engine": "1.7.11",
+      "guide": "2026-12-01.guide.19",
+      "library": "2026-12-01.library.11",
+      "whatsNew": [
+        "Edit a service or review a shortlisted device from My collection. When you return, the collection shows your changes and puts the edited item back in focus."
+      ],
+      "toTest": [
+        "Search for a device, open My collection and edit a facial preference. Return to the collection, then close it and check that your device search is still there."
+      ],
+      "known": [
+        "Physical iPhone Safari review is pending."
+      ]
+    },
+    {
       "build": 13,
       "date": "2026-12-01",
       "by": "ChatGPT",

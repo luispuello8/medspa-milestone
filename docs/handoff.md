@@ -1,5 +1,12 @@
 # Handoff log
 
+## December 1 · Return to a collection item after editing
+
+- Branch `chatgpt/collection-edit-return` starts at integrated Build 13, `ea9d1ea`. Engine 1.7.11, guide 19, library 11.
+- A collection item opens in a focused editor. Closing it refreshes the collection from the plan and restores focus to the edited item when it still exists. Closing the collection returns to the original workspace, search or review section.
+- Local Chromium at 375, 768 and 1280 px covered editing and undoing a service preference, returning from a shortlist with browser Back, retained device search, ownership, pricing and completion. All 412 unit tests passed. [Phone editor](../design/review/guided-vision/collection-edit-phone.jpg).
+- Proposed Build 14 for independent review. The Build 13 staging workflow stopped at the missing Cloudflare credential. Physical iPhone Safari and live staging verification remain open.
+
 ## December 1 · Guided Vision implementation for the integrated test release
 
 - Started from `f5033f4`, the Build 13 candidate on top of integrated Build 12 at `8ee1cc4`. The existing engine is 1.7.11, guide 19 and library 11. UI and shared interaction components are ChatGPT’s change. Product research and the plan format use the existing contracts.

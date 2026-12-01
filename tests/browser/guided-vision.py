@@ -68,7 +68,33 @@ def walk(browser, width, height):
     expect(collection).to_contain_text("Precision Elite")
     expect(collection).to_contain_text("Circadia")
     capture("05-collection")
+    # Edit a treatment from the collection without losing our device search.
+    facial = collection.locator('[data-v-action="collection-edit"][data-v-id="trt:signature"]')
+    facial.click()
+    editor = page.get_by_role("dialog",name="Edit collection item")
+    editor.locator('[data-v-action="defer-path"]').click()
+    capture("collection-edit")
+    editor.locator('[data-v-action="close"]').click()
+    expect(facial).to_be_focused()
+    expect(facial).to_contain_text("Decide later")
+    facial.click()
+    editor.locator('[data-v-action="defer-path"]').click()
+    page.keyboard.press("Escape")
+    expect(facial).to_be_focused()
+    shortlist = collection.locator('[data-v-action="collection-compare"]').first
+    shortlist.click()
+    expect(editor).to_contain_text("Precision Elite")
+    page.go_back()
+    expect(shortlist).to_be_focused()
+    future = collection.locator('[data-v-action="menu-category"]').first
+    if future.count():
+        future.click()
+        editor.locator('[data-v-action="close"]').click()
+        expect(future).to_be_focused()
     collection.get_by_role("button",name="Back to where I was").click()
+    expect(page.get_by_role("button",name="My collection",exact=True)).to_be_focused()
+    if search.count():
+        expect(search).to_have_value("skinpen")
     act("pref-next").click()
     act("review").click()
     capture("06-reveal")
