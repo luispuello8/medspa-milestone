@@ -204,16 +204,10 @@
   function todayView() {
     var g = guide(), shop = g.shop, b = g.money, r = C.road(g), hour = new Date().getHours(), n = g.next;
     var name = state.firstName ? ', ' + esc(state.firstName) : '';
-    var when = g.openingAssumed ? '<button type="button" class="t-when" data-act="date">Set your opening date' + CHEV + '</button>' : '<button type="button" class="t-when" data-act="date">Opening ' + esc(fmt(g.openingDate, 'long')) + ' <i>·</i> ' + esc(weeksText(g)) + '</button>';
-    var strip = '<button type="button" class="t-strip" data-act="tab" data-v="journey" aria-label="Your road: ' + r.lit + ' of ' + r.total + ' candles lit. Open your journey">' +
-      r.stairs.map(function (s, i) { return '<span class="t-c is-' + s.state + '" style="--i:' + i + '">' + candle(s.state === 'lit') + '<small>' + (s.state === 'lit' || s.state === 'next' || s.state === 'review' ? esc(s.name) : '&nbsp;') + '</small></span>'; }).join('') +
-      '<span class="t-c t-star' + (r.star && r.star.state === 'lit' ? ' is-lit' : '') + '" style="--i:' + r.stairs.length + '">' + STAR + '<small>Open</small></span></button>';
-
     var room = plannable(shop), hand = room.filter(inHand).length, planned = room.filter(inPlan).length, owned = room.filter(function (q) { return q.state === 'owned'; });
     var options = 0; room.forEach(function (q) { options += q.products.filter(function (p) { return p.price.kind !== 'quote'; }).length; });
     var prep = [];
-    if (n) prep.push(nextPrep(g, n));
-    prep.push({ art: 'room', kicker: 'Your opening list', title: hand + planned > owned.length ? hand + ' in hand, ' + planned + ' in your plan' : 'Your room list is ready', text: 'Built for ' + serviceWords(shop) + '. ' + (owned.length ? 'You already have ' + owned.map(function (q) { return lower(q.title); }).join(' and ') + ', so nothing to buy there. ' : '') + options + ' options with checked prices.', meta: 'Open my list', act: 'tab', v: 'build' });
+    prep.push({ art: 'room', kicker: 'Your opening list', title: !room.length || !options ? 'Explore your opening needs' : hand + planned > owned.length ? hand + ' in hand, ' + planned + ' in your plan' : 'Review your opening list', text: !room.length || !options ? 'Your current service plans do not have a checked-price room comparison yet. You can review what is known without committing to a purchase.' : 'Built for ' + serviceWords(shop) + '. ' + (owned.length ? 'You already have ' + owned.map(function (q) { return lower(q.title); }).join(' and ') + ', so nothing to buy there. ' : '') + options + ' options with checked prices.', meta: 'Open my list', act: 'tab', v: 'build' });
     prep.push(b.capital === null
       ? { art: 'coins', kicker: 'Your money', title: 'What can you invest?', text: 'Tell us once. We keep count as you plan, and an unknown price is never counted as zero.', meta: 'Add my amount', act: 'tab', v: 'money' }
       : { art: 'coins', kicker: 'Your money', title: (b.left < 0 ? money(-b.left) + ' over' : money(b.left) + ' left') + ' after your plan', text: money(b.spent) + ' spent, ' + money(b.quoted + b.planned) + ' still to pay' + (b.unpriced.length ? ', plus ' + b.unpriced.length + ' waiting on a quote.' : '.'), meta: b.complete ? 'Every item has a price' : 'Not complete yet', act: 'tab', v: 'money' });
@@ -234,7 +228,7 @@
     var behind = wins.length ? '<section class="t-block"><h2>Already behind you</h2><div class="t-wins">' + wins.join('') + '</div></section>' : '';
     var demo = real ? '' : '<a class="t-demo" href="/assessment"><span><strong>This is Emma, a made-up example.</strong> Take the assessment and this becomes your own plan.</span>' + OUT + '</a>';
 
-    return '<div class="t-today"><header class="t-hello"><p class="t-kicker">' + C.greeting(hour) + name + '</p><h1>' + esc(companionLine(g, r)) + '</h1>' + when + strip + '</header>' + demo +
+    return '<div class="t-today mm-shell-page"><header class="mm-shell-greeting"><p class="t-kicker">' + C.greeting(hour) + name + '</p><p>A little closer to your dream.</p></header>' + sceneBlock(g, r, 'today') + window.MMCompanionRoad.shortcuts() + demo +
       '<section class="t-block"><h2>Prepared for you</h2>' + prepHtml + '</section>' + watch + behind + '</div>';
   }
   /* One honest sentence about where she is. */
@@ -258,24 +252,12 @@
   }
 
   /* ---------- Journey: the road itself ---------- */
-  function sceneBlock(g, r) {
-    var hour = new Date().getHours(), skyMode = ui.sky || C.sky(hour);
-    var opening = g.openingAssumed
-      ? '<button type="button" class="c-when" data-act="date">Set your opening date' + CHEV + '</button>'
-      : '<button type="button" class="c-when" data-act="date" aria-label="Opening ' + esc(fmt(g.openingDate, 'long')) + ', ' + g.weeksToOpening + ' weeks away. Change the date">Opening ' + esc(fmt(g.openingDate, 'short')) + '<i>·</i>' + (g.weeksToOpening === 0 ? 'this week' : g.weeksToOpening + ' ' + C.plural(g.weeksToOpening, 'week')) + CHEV + '</button>';
-    var html = '<section class="c-scene' + (arrived ? ' is-settled' : '') + '" data-sky="' + skyMode + '" style="--warm:' + (r.lit / r.total).toFixed(2) + '">' +
-      '<div class="c-scene-copy">' + opening + '<h1>Your road<br>to opening.</h1><p class="c-scene-sub">' + esc(C.headline(g, r)) + '</p></div>' + sceneSvg(r, g) +
-      '<div class="c-ready"><strong>' + g.readiness.percent + '<small>%</small></strong><span>of your plan prepared</span><em>Preparation, not permission to open</em></div>' +
-      '<button type="button" class="c-sky" data-act="sky" aria-label="' + (skyMode === 'dusk' ? 'Switch to daylight' : 'Switch to candlelight') + '">' + (skyMode === 'dusk' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>') + '</button></section>';
-    lastLit = r.stairs.filter(function (s) { return s.state === 'lit'; }).map(function (s) { return s.id; });
-    return html;
+  function sceneBlock(g, r, page) {
+    var dateLabel = g.openingAssumed ? 'Set your opening date' : 'Target: ' + fmt(g.openingDate, 'long');
+    return window.MMCompanionRoad.render(r, g.next ? nextPrep(g, g.next) : null, { page: page || 'journey', dateLabel: dateLabel });
   }
   function journeyView() {
-    var g = guide(), r = C.road(g), n = g.next, next;
-    if (!n) next = card('Every candle is lit', 'Your plan is prepared.', 'Your requirements list and calendar are in Practice. Only your board, insurer and adviser can confirm what you still need before you open.', '', '');
-    else if (n.kind === 'menu') next = card('Candle 01 · Your vision', 'What kind of practice will you build?', 'Define, personalize and give your services a value. Your vision will grow with your business.', nextCta(n), 'menu');
-    else if (n.kind === 'decision') next = card('Next · one decision · ' + dueText(n), n.title, n.why, nextCta(n), 'decide', n.id);
-    else next = card('Next · ' + n.minutes + ' min · ' + dueText(n), n.title, n.why, nextCta(n), 'steps', n.areaId + '|' + n.id);
+    var g = guide(), r = C.road(g);
     var miles = C.ahead(g, 5), t = g.timing;
     var path = '<section class="c-card c-path"><header class="c-card-head"><h2>Milestones ahead</h2>' + (t.status === 'none' ? '' : '<span class="c-tag ' + (t.status === 'tight' ? 'is-warn' : 'is-ok') + '">' + (t.status === 'tight' ? 'Date at risk' : 'On track') + '</span>') + '</header>' +
       (miles.length ? '<ol class="c-miles">' + miles.map(function (m, i) {
@@ -290,7 +272,7 @@
         return '<button type="button" class="c-pick-row is-' + s.state + '" data-act="decide" data-v="' + esc(s.id) + '"><span class="c-row-main"><strong>' + esc(s.label || s.question + '?') + '</strong>' + (s.label ? '<small>' + esc(s.question) + '</small>' : '') + '</span><span class="c-tag ' + (settled ? 'is-ok' : s.state === 'open' ? 'is-rose' : '') + '">' + label[s.state] + '</span>' + CHEV + '</button>';
       }).join('');
     }).join('') + '</section>';
-    return '<div class="c-today">' + sceneBlock(g, r) + '<div class="c-col">' + next + path + choices + '</div></div>';
+    return '<div class="c-today mm-shell-page mm-shell-journey">' + sceneBlock(g, r, 'journey') + '<div class="c-col">' + path + choices + '</div></div>';
   }
   function card(eyebrow, title, text, cta, action, value) {
     return '<section class="c-card c-next"><p class="c-eyebrow">' + esc(eyebrow) + '</p><h2>' + esc(title) + '</h2><p>' + esc(text) + '</p>' + (cta ? '<button type="button" class="c-btn" data-act="' + action + '" data-v="' + esc(value || '') + '">' + esc(cta) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' : '') + '</section>';
