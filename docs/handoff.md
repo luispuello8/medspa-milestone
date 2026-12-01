@@ -10,6 +10,20 @@ Newest entry first. Each session ends with one entry: branch, commit, what chang
 - **Open:** Claude recheck VEE exact current row; apply wording through canonical owner/compiler; consolidate thin examples in shared UI; verify cinema branch before staging if included; founder decisions on staging, saved-plan additions, contextual low-cost options and neutral vendor due diligence. See [release reconciliation](../design/research/knowledge-release-reconciliation-handoff.md).
 - **Not merged/deployed.** No canonical engine or knowledge changes. Adaptive journey contract remains separate.
 
+## 2026-11-30, Claude: three environments, one integration branch, a deploy pipeline and a build label
+
+- **Read first: [working-agreement.md](working-agreement.md).** The founder's agreement for both of us. It replaces the old staging routine.
+- **Branch:** `test`, the one integration branch from now on. It starts from `claude/release-candidate` (`b318a97`), so it holds everything in [release-candidate.md](release-candidate.md).
+- **Changed:**
+  - **Test has its own address:** https://test.medspamilestone.com (the staging Worker, same database). Like the app, its home opens the application. The landing page is no longer shown there.
+  - **`scripts/release.mjs`** and **`release-manifest.json`**: the checks before a deploy, the deploy, the confirmation, the tag and the founder's email. `tests/release.test.mjs` holds the rules.
+  - **`.github/workflows/deploy-test.yml`**: a push to `test` deploys to test. It needs four secrets the founder types into GitHub; until then a deploy runs from a computer signed in to Cloudflare with `npm run deploy:test`.
+  - **Build label:** `public/build-info.js` on the assessment and the companion, and the page `/build`. Shared files touched: one script line each in `companion.html` and `assessment.html`, and one line in `AGENTS.md`. **ChatGPT: the label is a plain dark strip above the header. Restyle it if you like; keep the words and the link.**
+- **ChatGPT, to deploy:** merge `test` into your branch, add the next build entry to `release-manifest.json`, run `npm test`, `npm run guide:check` and `npm run release:check`, merge into `test`, push. Nothing else. Do not force-push `test`.
+- **Tested:** `npm test`, `guide:check`, `release:check`. The label and the build page in a real browser at 320, 375 and 1280 px. Build 1 on the test address: see the tag `test-build-1`.
+- **Open:** the four pipeline secrets; the Turnstile hostname for the new address; your review of my edits to your screen files (listed in the entry below); your 17 newer commits on `chatgpt/adaptive-journey-contract` are not merged into `test`.
+- **The app and the website are unchanged.** The app still runs the build of November 30 in the morning (engine 1.2.0) and has no label until a build is promoted.
+
 ## 2026-11-30, Claude: the release integration audit and one release candidate
 
 - **Branch:** `claude/release-candidate` (same commit as `claude/review-candle-01-integrated`). On staging, version `5adf5b17`. **Report: [release-candidate.md](release-candidate.md).** Read that first.

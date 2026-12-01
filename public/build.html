@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF6EE">
+<title>Which build is this? | Medspa Milestone</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root { --ivory: #fbf6ee; --card: #fffdf9; --ink: #35332e; --soft: #6b675f; --gold: #b8975a; --line: rgba(53, 51, 46, .12); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ivory); color: var(--ink); font: 15px/1.55 Inter, system-ui, -apple-system, Segoe UI, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 620px; margin: 0 auto; padding: 28px 18px 56px; }
+  .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #7a6a45; margin: 0 0 6px; }
+  h1 { font: 600 28px/1.15 "Playfair Display", Georgia, serif; margin: 0 0 6px; }
+  h2 { font-size: 15px; margin: 0 0 8px; }
+  .lede { color: var(--soft); margin: 0 0 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin: 0 0 12px; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; }
+  dt { color: var(--soft); } dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+  ul { margin: 0; padding-left: 20px; } li { margin: 0 0 5px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 22px; }
+  .btn { display: inline-block; padding: 11px 18px; border-radius: 999px; background: var(--ink); color: var(--card); text-decoration: none; font-weight: 600; }
+  .btn.is-quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+  a { color: inherit; } a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .warn { border-color: #8a2f2f; color: #8a2f2f; }
+  details { margin: 0 0 10px; } summary { cursor: pointer; font-weight: 600; }
+  details ul { margin-top: 6px; color: var(--soft); }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: var(--ink); color: var(--card); vertical-align: middle; }
+</style>
+</head>
+<body>
+<main id="page"><p class="lede">Reading the build label…</p></main>
+<script src="/launch-guide-knowledge.js"></script>
+<script src="/launch-guide.js"></script>
+<script>
+(function () {
+  'use strict';
+  var page = document.getElementById('page');
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function list(items) { return '<ul>' + items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
+  function when(iso) { try { return new Date(iso).toLocaleString(undefined, { weekday: 'short', year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }); } catch (e) { return iso; } }
+  var running = { engine: window.MMGuide && window.MMGuide.VERSION, guide: window.MMGuideKnowledge && window.MMGuideKnowledge.id, library: window.MMGuideKnowledge && window.MMGuideKnowledge.libraryId };
+  function none() {
+    page.innerHTML = '<p class="eyebrow">Medspa Milestone</p><h1>No build label at this address</h1><p class="lede">This address was not deployed through the release pipeline, so it cannot say which build it is.</p>' +
+      '<section class="card"><h2>What is running here</h2><dl><dt>Engine</dt><dd>' + esc(running.engine || 'unknown') + '</dd><dt>Guide</dt><dd>' + esc(running.guide || 'unknown') + '</dd><dt>Library</dt><dd>' + esc(running.library || 'unknown') + '</dd></dl></section>' +
+      '<div class="actions"><a class="btn" href="/assessment">Open the application</a></div>';
+  }
+  function render(b) {
+    var host = location.hostname, wrong = (/^app\./.test(host) && b.environment !== 'app') || (/^test\./.test(host) && b.environment !== 'test');
+    var differs = ['engine', 'guide', 'library'].filter(function (k) { return running[k] && b[k] && running[k] !== b[k]; });
+    var since = (b.history || []).filter(function (h) { return h.build < b.build && b.previous !== null && h.build > b.previous; });
+    var earlier = (b.history || []).filter(function (h) { return h.build < b.build && since.indexOf(h) < 0; });
+    var commit = String(b.commit || ''), short = commit.slice(0, 7);
+    document.title = b.label + ' build ' + b.build + ' | Medspa Milestone';
+    page.innerHTML =
+      '<p class="eyebrow">Medspa Milestone <span class="tag">' + esc(b.label) + '</span></p>' +
+      '<h1>Build ' + esc(b.build) + '</h1><p class="lede">' + esc(b.title) + '</p>' +
+      (wrong ? '<section class="card warn"><h2>This label does not match this address</h2><p>The label says "' + esc(b.label) + '" but this is ' + esc(host) + '. Tell Claude or ChatGPT.</p></section>' : '') +
+      (differs.length ? '<section class="card warn"><h2>The label and the code disagree</h2><p>The label records ' + differs.map(function (k) { return k + ' ' + esc(b[k]); }).join(', ') + ' but this address is running ' + differs.map(function (k) { return k + ' ' + esc(running[k]); }).join(', ') + '.</p></section>' : '') +
+      '<section class="card"><dl>' +
+        '<dt>Environment</dt><dd>' + esc(b.label) + '</dd>' +
+        '<dt>Build</dt><dd>' + esc(b.build) + '</dd>' +
+        '<dt>Deployed</dt><dd>' + esc(when(b.deployedAt)) + '</dd>' +
+        '<dt>Commit</dt><dd>' + (/^[0-9a-f]{40}$/.test(commit) ? '<a href="https://github.com/luispuello8/medspa-milestone/commit/' + commit + '" rel="noopener">' + short + '</a>' : esc(short || 'unknown')) + '</dd>' +
+        '<dt>Engine</dt><dd>MMGuide ' + esc(running.engine || b.engine) + '</dd>' +
+        '<dt>Guide</dt><dd>' + esc(running.guide || b.guide) + '</dd>' +
+        '<dt>Library</dt><dd>' + esc(running.library || b.library) + '</dd>' +
+      '</dl></section>' +
+      '<div class="actions"><a class="btn" href="/assessment">Open the application</a><a class="btn is-quiet" href="/try">Start the example over</a></div>' +
+      '<section class="card"><h2>What’s new</h2>' + list(b.whatsNew || []) + since.map(function (h) { return '<h2 style="margin-top:14px">Also new since build ' + esc(b.previous) + ': build ' + esc(h.build) + ', ' + esc(h.title) + '</h2>' + list(h.whatsNew || []); }).join('') + '</section>' +
+      '<section class="card"><h2>What to test</h2>' + list(b.toTest || []) + '</section>' +
+      '<section class="card"><h2>Known limitations</h2>' + ((b.known || []).length ? list(b.known) : '<p style="margin:0">None known.</p>') + '</section>' +
+      (earlier.length ? '<section class="card"><h2>Earlier builds</h2>' + earlier.map(function (h) { return '<details><summary>Build ' + esc(h.build) + ' · ' + esc(h.date) + ' · ' + esc(h.title) + '</summary>' + list(h.whatsNew || []) + '</details>'; }).join('') + '</section>' : '');
+  }
+  fetch('/build.json', { cache: 'no-store' }).then(function (r) { return r.ok && /json/.test(r.headers.get('content-type') || '') ? r.json() : null; })
+    .then(function (b) { if (b && b.build) render(b); else none(); }).catch(none);
+})();
+</script>
+</body>
+</html>

@@ -10,6 +10,8 @@
     "guide:compile": "node scripts/compile-guide.mjs",
     "research:audit": "node scripts/verify-research.mjs --audit research-output/audit.json",
     "research:report": "node scripts/knowledge-center.mjs",
-    "research:review": "node scripts/knowledge-center.mjs --review"
+    "research:review": "node scripts/knowledge-center.mjs --review",
+    "release:check": "node scripts/release.mjs check",
+    "deploy:test": "node scripts/release.mjs deploy test"
   }
 }

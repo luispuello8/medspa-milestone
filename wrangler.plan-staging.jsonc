@@ -1,18 +1,26 @@
 {
-  // Medspa Milestone STAGING. Separate Worker and database; production (wrangler.jsonc) is untouched.
-  // Deploy: wrangler deploy -c wrangler.plan-staging.jsonc
+  // Medspa Milestone TEST: https://test.medspamilestone.com
+  // The latest integrated application, for the founder to test on his phone. Its own Worker and its own
+  // database: nothing here touches the app (wrangler.app.jsonc) or the website (wrangler.jsonc).
+  // Like the app, its home address opens the application. The Worker keeps its first name ("staging").
+  // Deploy: push to the test branch (the pipeline runs `node scripts/release.mjs deploy test`).
+  // Rules: docs/working-agreement.md
   // Secrets (set with `wrangler secret put NAME -c wrangler.plan-staging.jsonc`, never committed):
   //   RATE_PEPPER, TURNSTILE_SECRET, RESEND_API_KEY, STRIPE_TEST_SECRET, STRIPE_TEST_WEBHOOK_SECRET
   "name": "medspa-milestone-plan-staging",
   "main": "./server/plan-worker.mjs",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
-  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/assessment.html", "/assessment"] },
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*", "/assessment.html", "/assessment", "/", "/index.html"] },
   "d1_databases": [
     { "binding": "DB", "database_name": "medspa-milestone-plan-staging", "database_id": "bc72d440-d784-400f-ac49-82b5d00b2b22", "migrations_dir": "server/migrations" }
   ],
+  "routes": [
+    { "pattern": "test.medspamilestone.com", "custom_domain": true }
+  ],
   "vars": {
-    "PLAN_ORIGIN": "https://medspa-milestone-plan-staging.luispuello8.workers.dev",
+    "APP_HOME": "/assessment",
+    "PLAN_ORIGIN": "https://test.medspamilestone.com",
     "PLAN_FROM_EMAIL": "Medspa Milestone <plans@send.medspamilestone.com>",
     "TURNSTILE_SITE_KEY": "0x4AAAAAAGXlQBSwd2ODF-8H",
     "PLAN_EXECUTION_GATE": "off",

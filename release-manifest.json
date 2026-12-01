@@ -1,0 +1,41 @@
+{
+  "about": "One entry per build of the application, newest first. Add an entry before you push to the test branch: the pipeline refuses a build without one. Rules: docs/working-agreement.md",
+  "integrationBranch": "test",
+  "timeZone": "America/New_York",
+  "environments": {
+    "test": { "label": "Test", "url": "https://test.medspamilestone.com", "config": "wrangler.plan-staging.jsonc" },
+    "app": { "label": "App", "url": "https://app.medspamilestone.com", "config": "wrangler.app.jsonc" }
+  },
+  "builds": [
+    {
+      "build": 1,
+      "date": "2026-11-30",
+      "by": "Claude",
+      "title": "The whole application in one place, with a build label",
+      "engine": "1.7.2",
+      "guide": "2026-11-30.guide.15",
+      "library": "2026-11-30.library.8",
+      "whatsNew": [
+        "The test address now opens the application itself: the assessment for a new visitor, the companion for a returning one.",
+        "A label at the top of every screen says which build you are looking at. Tap it for the details.",
+        "Everything approved so far is in: the assessment and result, the opening guide PDF, the companion, Build Your Vision, the candle-lighting celebration and the other six candles.",
+        "Build Your Vision: an optional working practice name on My Vision, and single price examples gathered in one list.",
+        "The celebration fits small phones and desktop, with both buttons in view."
+      ],
+      "toTest": [
+        "Open the test address on your phone. The label at the top should say Test, Build 1.",
+        "Take the assessment to the end and download the opening guide PDF.",
+        "In the companion, open Build Your Vision, save it and watch the candle light.",
+        "Close the browser, come back to the test address, and check that your plan is still there.",
+        "Open /try to start the example over from the beginning."
+      ],
+      "known": [
+        "A plan saved on your phone under the old test link stays under the old link. The new address starts fresh.",
+        "\"Send me a link\" by email may fail at the new address until its bot check is set to allow test.medspamilestone.com.",
+        "The landing page is not shown here. It lives on medspamilestone.com and changes only with marketing approval.",
+        "The old workspace is still linked from two places in Practice.",
+        "Lower-priced equipment alternatives and the adaptive journey are approved but not built."
+      ]
+    }
+  ]
+}

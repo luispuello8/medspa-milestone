@@ -6,6 +6,7 @@ Two assistants work in this repository, under the founder's direction: ChatGPT (
 
 ## Read first, in this order
 
+0. [docs/working-agreement.md](docs/working-agreement.md): the three environments, the one integration branch (`test`), and how a build reaches the founder. Set by the founder on November 30, 2026.
 1. [docs/handoff.md](docs/handoff.md): what the last session changed and what is open.
 2. [PRODUCT-BRIEF.md](PRODUCT-BRIEF.md): what the product is. It wins over anything older.
 3. [docs/companion-v2.md](docs/companion-v2.md): what is built, candle by candle, and what is not.

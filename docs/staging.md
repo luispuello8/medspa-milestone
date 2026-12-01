@@ -1,5 +1,7 @@
 # Staging environment (Claude, November 28, 2026)
 
+> **Since November 30, 2026 this environment is "test", at https://test.medspamilestone.com.** Its home address opens the application, and it is deployed by pushing to the `test` branch. Rules: [working-agreement.md](working-agreement.md). The rest of this page is the record of how it was set up. One step is owed for the new address: add the hostname `test.medspamilestone.com` to the Turnstile widget, or "send me a link" fails its bot check there.
+
 Separate from production. `wrangler.jsonc` and medspamilestone.com are untouched.
 
 | Piece | Status |

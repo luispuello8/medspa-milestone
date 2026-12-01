@@ -1,4 +1,7 @@
 node_modules/
+
+# Written by each deploy (scripts/release.mjs). Never committed: it says where and when a build went out.
+/public/build.json
 .wrangler/
 
 # Internal generated research outputs

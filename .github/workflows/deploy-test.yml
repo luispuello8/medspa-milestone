@@ -1,0 +1,35 @@
+name: Deploy to test
+# Every push to the test branch goes to https://test.medspamilestone.com.
+# Either assistant deploys by merging into test and pushing. No approval is needed for test.
+# The script refuses a build that would remove work already on test, fails if the tests fail,
+# confirms the address answers with the new build, tags it and emails the founder.
+# This workflow never deploys the app or the marketing website. Rules: docs/working-agreement.md
+on:
+  push:
+    branches: [test]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: deploy-test
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/test'
+    runs-on: ubuntu-latest
+    environment: test
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check, test, deploy, confirm, tag and email
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          BUILD_NOTIFY_EMAIL: ${{ secrets.BUILD_NOTIFY_EMAIL }}
+        run: node scripts/release.mjs deploy test
