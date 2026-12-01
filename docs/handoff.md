@@ -2,6 +2,14 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
+## 2026-11-30, ChatGPT: Test Build 1 review
+
+- **Branch:** `chatgpt/test-build-1-review` from `test`, review commit `8d9ac52`. Acknowledge `docs/working-agreement.md` as governing baseline and deployment process.
+- **Changed:** [review note](../design/research/test-build-1-review.md), documentation only. Reviewed Claude's seven screen changes. Data-flow and interaction-contract approval; two minor price-copy/qualifier follow-ups and one build-label access observation. No runtime changes.
+- **Tested:** 14 targeted checks against actual fetched MMGuide 1.7.2/library.8 and UI modules in isolated JS harness; all pass. Build 1 tag versions match manifest. No new full npm or browser test. Independent public retrieval of live build metadata unavailable.
+- **Open:** four pipeline secrets and first verified CI notification; Turnstile test hostname; account-level token scope and restricted GitHub test environment; reconcile adaptive journey documentation and begin canonical timing/Identity work.
+- **Not merged/deployed.** No changes to the app or website.
+
 ## 2026-11-30, ChatGPT: reconcile independently reviewed releases 6 and 7
 
 - **Branch:** `chatgpt/knowledge-release-reconciliation`, based on `claude/review-candle-01-integrated` (library.7, guide.15, engine 1.7.1). Research/presentation handoff: `eb01ad8`, historical handoff superseded at `2cd8ddb`.
