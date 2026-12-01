@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.4';
+  var VERSION = '1.7.5';
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var arr = function (v) { return Array.isArray(v) ? v : []; };
   var obj = function (v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; };
@@ -377,6 +377,9 @@
     var name = words(b.name, 80); if (name) out.name = name;
     var ref = words(b.ref, 40); if (ref) out.ref = ref;
     ['quote', 'paid', 'listed'].forEach(function (f) { var n = amount(b[f]); if (n !== null) out[f] = n; });
+    /* Her own allowance for something that has no price yet. It is her number: never a quote, never a
+       listed price, never money paid. The day she entered it is kept beside it. */
+    var est = amount(b.estimate); if (est !== null) { out.estimate = est; if (isDate(b.estimatedOn)) out.estimatedOn = b.estimatedOn; }
     ['eta', 'quotedOn', 'orderedOn', 'receivedOn', 'validUntil'].forEach(function (f) { if (isDate(b[f])) out[f] = b[f]; });
     if (!own(out, 'quote')) delete out.validUntil;
     // The listed price is only kept beside an order that was placed.
@@ -417,16 +420,38 @@
   }
   function rank(p) { return p.kind === 'quote' ? 1e9 : (p.upfront || 0) + (p.monthly || 0) * 12; }
 
-  function buyOut(b) { return { status: b.status, product: b.product || '', name: b.name || '', ref: b.ref || '', quote: own(b, 'quote') ? b.quote : null, paid: own(b, 'paid') ? b.paid : null, listed: own(b, 'listed') ? b.listed : null, eta: b.eta || '', quotedOn: b.quotedOn || '', validUntil: b.validUntil || '', orderedOn: b.orderedOn || '', receivedOn: b.receivedOn || '' }; }
+  function buyOut(b) { return { status: b.status, product: b.product || '', name: b.name || '', ref: b.ref || '', quote: own(b, 'quote') ? b.quote : null, paid: own(b, 'paid') ? b.paid : null, listed: own(b, 'listed') ? b.listed : null, eta: b.eta || '', quotedOn: b.quotedOn || '', validUntil: b.validUntil || '', orderedOn: b.orderedOn || '', receivedOn: b.receivedOn || '', estimate: own(b, 'estimate') ? b.estimate : null, estimatedOn: b.estimatedOn || '' }; }
   function imageFor(k, subject) { var im = arr(obj(k.images)[subject])[0]; return im ? { src: im.src, alt: im.alt, kind: im.kind, label: im.label || '', rights: im.rights } : null; }
   /* What goes with one exact model, where a page says so: what it uses at every visit, and parts to
      replace now and then. The same list wherever that model appears. Empty means not recorded, never "nothing". */
   function staleOn(on, asOf) { return isDate(on) && isDate(asOf) && daysBetween(on, asOf) > FRESH_DAYS; }
   function modelSupplies(k, id, asOf) { return arr(obj(k.systemSupplies)[id]).map(function (x) { return { id: x.id, name: x.name, art: x.art || 'supply', image: imageFor(k, x.id), note: x.note || '', package: x.package || '', packs: arr(x.packs).slice(), perVisit: x.perVisit === true, priceKind: x.priceKind || 'unknown', amount: typeof x.amount === 'number' ? x.amount : null, source: x.source, checkedOn: x.checkedOn, stale: staleOn(x.checkedOn, asOf) }; }); }
 
+  /* Planning lines. A treatment or a service whose purchases we have not researched still gets a line she
+     can plan on: say she owns the equipment, name her own product, record a quote or a payment, or enter
+     her own allowance. The engine suggests no product and no amount for it. Its id is "plan:" and the id
+     of the treatment, or of the service when she ticked no treatment under it. */
+  var PLAN = 'plan:';
+  var PLAN_WHY = 'We have not researched what this needs or what it costs. Nothing here is a recommendation.';
+  function planSubject(k, id) {
+    if (typeof id !== 'string' || id.indexOf(PLAN) !== 0) return null;
+    var key = id.slice(PLAN.length), kk = obj(k);
+    var t = arr(kk.treatments).find(function (x) { return x.id === key; });
+    if (t) { var sv = arr(kk.services).find(function (x) { return x.id === t.service; }) || null; return { kind: 'treatment', id: t.id, name: t.name, service: t.service, need: t.need || '', researched: !!t.need || !sv || sv.researched === true }; }
+    var s = arr(kk.services).find(function (x) { return x.id === key; });
+    return s ? { kind: 'service', id: s.id, name: s.name, service: s.id, need: '', researched: s.researched === true } : null;
+  }
+  /* The planning line's id for a treatment or a service, or '' when our research already covers it. */
+  function planId(k, key) { var sub = planSubject(k, PLAN + key); return sub && !sub.researched ? PLAN + key : ''; }
+  /* Once research arrives for it: the researched needs her own entry could move to, the closest first. */
+  function planOptions(k, sub) {
+    return arr(obj(k).needs).filter(function (n) { return n.id === sub.need || arr(n.services).indexOf(sub.service) >= 0; }).sort(function (a, b) { return (b.id === sub.need) - (a.id === sub.need); });
+  }
+  function plainName(name) { return /^[A-Z][a-z]/.test(name) ? name.charAt(0).toLowerCase() + name.slice(1) : name; }
+
   /* Her opening list: every need her services create, the state each one is in, and the
      checked options for it. */
-  function buildShop(k, answers, menu, progress, choiceLabels, promote, asOf, listed) {
+  function buildShop(k, answers, menu, progress, choiceLabels, promote, asOf, listed, plans) {
     promote = promote || {};
     /* A quote with a last day stops counting the day after. It is never replaced by a listed price. */
     var lapsed = function (x) { return !!x && typeof x.quote === 'number' && isDate(x.validUntil) && isDate(asOf) && x.validUntil < asOf; };
@@ -470,8 +495,14 @@
       else if (live && pr && pr.kind !== 'quote') cost = { kind: committed ? 'listed-paid' : 'listed', value: pr.upfront || 0, monthly: 0, promo: pr.promo === null || pr.promo === undefined ? null : pr.promo, stale: pr.stale && !committed, checkedOn: pr.checkedOn,
         /* The number is real and it is not the whole cost: the first payment of a lease, or a fee with the goods extra. */
         partial: pr.kind === 'lease' ? (pr.months ? '' : 'lease') : record.partial === true ? 'part' : '' };
+      /* No paid amount, no standing quote, no listed price: her own allowance stands in, labelled as hers.
+         It never stands in for a service that waits. */
+      else if (live && !held && b && own(b, 'estimate')) cost = { kind: 'estimate', value: b.estimate, monthly: 0, estimatedOn: b.estimatedOn || '' };
       else if (live) cost = { kind: 'unknown', value: null, monthly: 0 };
       if (live && !held && pr && pr.monthly) cost.monthly = pr.monthly;
+      /* An allowance on something that waits, or that she set aside, is outside her opening budget. It is
+         reported apart, and only where it is the number that would count if she included it. */
+      var outside = (waits || state === 'deferred') && !held && b && own(b, 'estimate') && typeof b.paid !== 'number' && typeof b.quote !== 'number' && !(pr && pr.kind !== 'quote') && ['owned', 'dropped'].indexOf(b.status) < 0 ? { kind: 'estimate', value: b.estimate, estimatedOn: b.estimatedOn || '' } : null;
       /* What she signs for beyond today's payment. Kept apart from her cash: it is owed over months, not now.
          Only at the listed terms; a quote she was given has its own terms, which we do not know. */
       if (live && !held && pr && pr.kind === 'lease' && pr.months && ['listed', 'listed-paid', 'paid'].indexOf(cost.kind) >= 0) cost.lease = { months: pr.months, monthly: pr.monthly, payments: pr.payments, total: pr.total };
@@ -508,16 +539,57 @@
         name: b && b.product === 'other' ? b.name || 'Your own choice' : record ? record.vendor.split(' / ')[0] + ' ' + record.product : '',
         buy: b ? buyOut(b) : null, committed: committed, held: held, conflicts: conflicts, retired: false,
         quoteExpired: quoteExpired, candidates: candidates, comparison: comparison,
-        cost: cost, priced: products.some(function (p) { return p.price.kind !== 'quote'; }), coveredBy: '',
+        cost: cost, outside: outside, priced: products.some(function (p) { return p.price.kind !== 'quote'; }), coveredBy: '',
         late: !!(b && b.eta && progress.openingDate && b.eta > progress.openingDate && state !== 'received')
       };
+    });
+    /* Planning lines: one for each treatment or service she selected that our research does not cover, and
+       one for any saved planning entry that carries real money, whatever her vision says now. When research
+       has arrived for the subject, her entry is listed for her to place and is not counted on its own,
+       except an order or a payment, which always stands. */
+    var planning = [], reconcile = [], handled = Object.create(null), chosenPlans = arr(plans);
+    var planKeys = chosenPlans.map(function (x) { return x.id; });
+    Object.keys(progress.buy).forEach(function (id) { if (id.indexOf(PLAN) === 0 && planKeys.indexOf(id) < 0) planKeys.push(id); });
+    planKeys.forEach(function (id) {
+      var sub = planSubject(k, id); if (!sub) return;
+      var sel = chosenPlans.find(function (x) { return x.id === id; }) || null, b = progress.buy[id] || null;
+      var placed = !!b && (typeof b.paid === 'number' || b.status === 'ordered' || b.status === 'received');
+      var pending = sub.researched;
+      if (pending) {
+        if (!b || (b.status === 'dropped' && !placed)) return;
+        reconcile.push({ id: id, subject: { kind: sub.kind, id: sub.id, name: sub.name, service: sub.service }, entry: buyOut(b), stands: placed,
+          options: planOptions(k, sub).map(function (n) { return { need: n.id, title: n.title, occupied: !!progress.buy[n.id], closest: n.id === sub.need }; }) });
+        if (!placed) return;
+      } else if (!sel && !placed) return;
+      var intent = sel && !pending ? sel.intent : '', waits = intent !== 'open';
+      var committed = !!b && (b.status === 'ordered' || b.status === 'received'), held = waits && committed;
+      var state = waits ? 'waits' : b ? b.status : 'open';
+      var live = ['researching', 'awaiting', 'quoted', 'ordered', 'received'].indexOf(state) >= 0 || held;
+      var quoteExpired = live && !committed && lapsed(b);
+      var cost = { kind: 'none', value: null, monthly: 0 };
+      if (b && typeof b.paid === 'number' && (b.orderedOn || committed)) cost = { kind: 'paid', value: b.paid, monthly: 0 };
+      else if (quoteExpired) cost = { kind: 'expired', value: null, was: b.quote, monthly: 0 };
+      else if (live && typeof b.quote === 'number') cost = { kind: 'quote', value: b.quote, monthly: 0 };
+      else if (live && !held && own(b, 'estimate')) cost = { kind: 'estimate', value: b.estimate, monthly: 0, estimatedOn: b.estimatedOn || '' };
+      else if (live) cost = { kind: 'unknown', value: null, monthly: 0 };
+      var outside = (waits || state === 'deferred') && !held && b && own(b, 'estimate') && typeof b.paid !== 'number' && typeof b.quote !== 'number' && ['owned', 'dropped'].indexOf(b.status) < 0 ? { kind: 'estimate', value: b.estimate, estimatedOn: b.estimatedOn || '' } : null;
+      var forWhat = plainName(sub.name), conflicts = [];
+      if (committed && waits) conflicts.push({ kind: 'service-later', need: id, title: 'Equipment and supplies for ' + forWhat, status: b.status,
+        text: 'You ordered ' + (b.product === 'other' && b.name ? b.name : 'equipment') + ' for ' + forWhat + (pending ? ', which now has researched options.' : sel ? ', which is not in your opening plan now.' : ', which is no longer in your vision.') + ' The order stands. Check whether you still want it.' });
+      planning.push({ id: id, plan: true, researched: false, reconcile: pending, subject: { kind: sub.kind, id: sub.id, name: sub.name, service: sub.service }, intent: intent,
+        group: 'plan', title: 'Equipment and supplies for ' + forWhat, tier: '', tierLabel: '', promoted: false, art: '', why: PLAN_WHY, decision: '', choice: '', ownable: true,
+        state: state, fromAnswers: false, waitsFor: waits && sel ? [sub.service] : [], products: [], product: null,
+        name: b && b.product === 'other' ? b.name || 'Your own choice' : '', buy: b ? buyOut(b) : null, committed: committed, held: held, conflicts: conflicts, retired: false,
+        quoteExpired: quoteExpired, candidates: [], comparison: { options: [], quotes: 0, lowest: '', complete: false, waitingOn: [], reason: 'one-option' },
+        cost: cost, outside: outside, priced: false, coveredBy: '', late: !!(b && b.eta && progress.openingDate && b.eta > progress.openingDate && state !== 'received') });
+      handled[id] = true;
     });
     /* Money she spent on something this knowledge no longer lists is still her money. It is kept as
        history, under the name she saw, and nothing else is said about it. */
     var listedNeed = Object.create(null); arr(k.needs).forEach(function (n) { listedNeed[n.id] = true; });
     Object.keys(progress.buy).forEach(function (id) {
       var b = progress.buy[id], placed = !!b.orderedOn || b.status === 'ordered' || b.status === 'received', value = typeof b.paid === 'number' ? b.paid : own(b, 'listed') ? b.listed : null;
-      if (listedNeed[id] || !placed || value === null) return;
+      if (listedNeed[id] || handled[id] || !placed || value === null) return;
       var record = b.product && b.product !== 'other' ? index[b.product] || null : null;
       needs.push({ id: id, group: '', title: 'An earlier purchase', tier: 'later', tierLabel: TIERS.later, promoted: false, art: '', why: '', decision: '', choice: '', ownable: false, coveredBy: '',
         state: 'dropped', fromAnswers: false, waitsFor: [], products: [], product: record ? { id: record.id, record: record, price: priceAt(record, asOf), supplies: [] } : null,
@@ -536,8 +608,8 @@
       if (by && JOB_OF[target.id] === j[0]) target.coveredBy = by.name;
     });
     var groups = arr(k.needGroups).map(function (g) { return { id: g[0], name: g[1], needs: needs.filter(function (n) { return n.group === g[0]; }) }; }).filter(function (g) { return g.needs.length; });
-    var conflicts = needs.reduce(function (list, n) { return list.concat(n.conflicts); }, []);
-    return { checkedOn: cat.checkedOn || '', needs: needs, groups: groups, conflicts: conflicts, queue: buildQueue(needs, answers), services: { now: now, later: later }, supplies: obj(k.supplies), index: index };
+    var conflicts = needs.concat(planning).reduce(function (list, n) { return list.concat(n.conflicts); }, []);
+    return { checkedOn: cat.checkedOn || '', needs: needs, planning: planning, reconcile: reconcile, groups: groups, conflicts: conflicts, queue: buildQueue(needs, answers), services: { now: now, later: later }, supplies: obj(k.supplies), index: index };
   }
 
   /* What to do about each thing on her list, in the order it deserves attention. Every need is in
@@ -591,11 +663,13 @@
     });
   }
 
-  /* Her money: actual spending, confirmed quotes, advertised prices and everything still
-     unknown, kept apart. An unknown is never a zero. */
+  /* Her money, in six kinds that are never mixed: spent (she paid), quoted (a supplier confirmed), listed
+     (an advertised price we checked, called "planned" here), estimated (her own allowance), committed
+     (payments she signs for beyond today) and unknown (still needs research or a price).
+     An unknown is never a zero, and her own allowance is never called a price. */
   function buildMoney(shop, progress) {
-    var out = { capital: progress.capital, spent: 0, quoted: 0, planned: 0, promo: 0, monthlyPlan: 0, spentAtList: 0, unpriced: [], unchosen: [], unchecked: [], partial: [], subscriptions: [], lines: [], history: [], late: [], expired: [], stale: [], committed: 0, commitments: [] };
-    shop.needs.forEach(function (n) {
+    var out = { capital: progress.capital, spent: 0, quoted: 0, planned: 0, promo: 0, monthlyPlan: 0, spentAtList: 0, unpriced: [], unchosen: [], unchecked: [], partial: [], subscriptions: [], lines: [], history: [], late: [], expired: [], stale: [], committed: 0, commitments: [], estimated: 0, estimates: [], estimatedOutside: 0, estimatesOutside: [], unplanned: [] };
+    shop.needs.concat(arr(shop.planning)).forEach(function (n) {
       var c = n.cost, s = n.state;
       // Money already spent stays spent, whatever happens to the plan afterwards.
       var aside = ['waits', 'deferred', 'dropped', 'owned'].indexOf(s) >= 0;
@@ -603,8 +677,9 @@
       if (aside && c.kind === 'listed-paid') { out.spent += c.value; out.spentAtList++; out.history.push(n); return; }
       // An order placed at a quoted price, for a service she has since moved to later, is still owed.
       if (aside && n.held && c.kind === 'quote') { out.quoted += c.value; out.lines.push(n); return; }
-      if (aside) return;
-      if (s === 'open') { if (!n.coveredBy && (n.tier === 'essential' || n.tier === 'recommended')) (n.priced ? out.unchosen : out.unchecked).push(n); return; }
+      // An allowance on something outside her opening budget is reported, and counted in no total of that budget.
+      if (aside) { if (n.outside) { out.estimatedOutside += n.outside.value; out.estimatesOutside.push(n); } return; }
+      if (s === 'open') { if (n.plan) out.unplanned.push(n); else if (!n.coveredBy && (n.tier === 'essential' || n.tier === 'recommended')) (n.priced ? out.unchosen : out.unchecked).push(n); return; }
       if (c.kind === 'paid') out.spent += c.value;
       else if (c.kind === 'listed-paid') { out.spent += c.value; out.spentAtList++; }
       else if (c.kind === 'quote') out.quoted += c.value;
@@ -612,16 +687,25 @@
       // A quote that has run out is unknown again. It is not counted, and no listed price takes its place.
       else if (c.kind === 'expired') { out.unpriced.push(n); out.expired.push(n); }
       else if (c.kind === 'unknown') out.unpriced.push(n);
+      // Her own allowance: its own total, never added to what is known.
+      else if (c.kind === 'estimate') { out.estimated += c.value; out.estimates.push(n); }
       if (c.monthly) { out.monthlyPlan += c.monthly; out.subscriptions.push({ need: n, monthly: c.monthly }); }
       if (c.lease) { out.committed += c.lease.payments; out.commitments.push({ need: n, months: c.lease.months, monthly: c.lease.monthly, payments: c.lease.payments, total: c.lease.total }); }
       if (n.late) out.late.push(n);
       out.lines.push(n);
     });
-    ['spent', 'quoted', 'planned', 'promo', 'monthlyPlan', 'committed'].forEach(function (f) { out[f] = Math.round(out[f] * 100) / 100; });
+    ['spent', 'quoted', 'planned', 'promo', 'monthlyPlan', 'committed', 'estimated', 'estimatedOutside'].forEach(function (f) { out[f] = Math.round(out[f] * 100) / 100; });
     out.known = Math.round((out.spent + out.quoted + out.planned) * 100) / 100;
     out.left = out.capital === null ? null : Math.round((out.capital - out.known) * 100) / 100;
     // A lease counted at its first payment, or a fee whose goods are extra, is a known number and an unfinished one.
-    out.complete = !out.unpriced.length && !out.unchosen.length && !out.unchecked.length && !out.partial.length;
+    /* What is left after known costs, and apart from it what would be left if her own allowances held. */
+    out.leftAfterEstimates = out.capital === null ? null : Math.round((out.capital - out.known - out.estimated) * 100) / 100;
+    // An allowance is a plan, not a price: her money is never complete because of one, nor while a planning line is empty.
+    out.complete = !out.unpriced.length && !out.unchosen.length && !out.unchecked.length && !out.partial.length && !out.estimates.length && !out.unplanned.length;
+    /* Everything in her opening budget that has no number yet, in one list, with the reason. */
+    var why = function (list, reason) { return list.map(function (n) { return { id: n.id, title: n.title, plan: n.plan === true, reason: typeof reason === 'function' ? reason(n) : reason }; }); };
+    out.unknown = why(out.unpriced, function (n) { return n.cost.kind === 'expired' ? 'quote-expired' : n.plan ? 'not-researched' : 'needs-a-price'; }).concat(why(out.unchosen, 'not-chosen'), why(out.unchecked, 'no-checked-price'), why(out.unplanned, 'not-researched'));
+    out.kinds = { spent: out.spent, quoted: out.quoted, listed: out.planned, estimated: out.estimated, committed: out.committed, unknown: out.unknown.length };
     /* How many amounts in her plan need another look: a quote that ran out, or a listed price read too long ago. */
     out.toCheck = out.expired.length + out.stale.length;
     // Two tools in her plan that both list the same job. A question to check, never a verdict.
@@ -854,7 +938,14 @@
     areas.forEach(function (a) { a.decisions.forEach(function (x) { if (x.chosen) choiceLabels[x.id] = x.chosen.label; }); });
     var promote = Object.create(null);
     menuItems.forEach(function (m) { m.treatments.forEach(function (t) { if (m.tIntent[t] === 'open' && treatmentIndex[t].need) promote[treatmentIndex[t].need] = true; }); });
-    var shop = buildShop(k, answers, menu, progress, choiceLabels, promote, asOf, listed), money = buildMoney(shop, progress);
+    /* What she selected that our research does not cover: each ticked treatment, or the service itself when
+       she ticked none under it. Open means it is in her opening budget; considering or later means it waits. */
+    var plans = [];
+    menuItems.forEach(function (m) {
+      if (m.treatments.length) m.treatments.forEach(function (t) { var pid = planId(k, t); if (pid) plans.push({ id: pid, intent: m.tIntent[t] }); });
+      else { var sid = planId(k, m.id); if (sid) plans.push({ id: sid, intent: m.intent }); }
+    });
+    var shop = buildShop(k, answers, menu, progress, choiceLabels, promote, asOf, listed, plans), money = buildMoney(shop, progress);
     /* Her money is only complete when there is a list to price and every service on it has been researched.
        A service we have not researched has costs we cannot see: that is never the same as no cost.
        With no service on her menu there is nothing yet to call complete. */
@@ -997,13 +1088,13 @@
         var m = itemById[sv.id] || null, need = sv.systemNeed ? shop.needs.find(function (n) { return n.id === sv.systemNeed; }) || null : null;
         var sysGroup = sv.systemNeed ? preferences.find(function (g) { return g.key === sv.systemNeed; }) || null : null, sys = sv.systemNeed ? slotOf(sv.systemNeed) : null, idea = slotOf(sv.id);
         return {
-          id: sv.id, name: sv.name, icon: sv.icon || '', art: obj(art.services)[sv.id] || 'facial', image: imageOf(sv.id), needs: sv.needs, researched: sv.researched === true, inVision: !!m,
+          id: sv.id, name: sv.name, icon: sv.icon || '', art: obj(art.services)[sv.id] || 'facial', image: imageOf(sv.id), needs: sv.needs, researched: sv.researched === true, inVision: !!m, planId: planId(k, sv.id),
           intent: m ? m.intent : '', defaultIntent: m ? m.defaultIntent : '', chosen: m ? m.chosen : false, fromAssessment: fromAssessment.indexOf(sv.id) >= 0,
           confirmation: m ? m.confirmation : sv.researched === true ? 'needed' : 'unresearched',
           scope: m ? m.scope : '', ready: m ? m.ready : '', afford: m ? m.afford : '', suggest: m ? m.suggest : '', reason: m ? m.reason : '',
           treatments: arr(k.treatments).filter(function (t) { return t.service === sv.id; }).map(function (t) {
             var on = !!m && m.treatments.indexOf(t.id) >= 0;
-            return { id: t.id, name: t.name, note: t.note || '', art: obj(art.treatments)[t.id] || obj(art.services)[sv.id] || 'facial', image: imageOf(t.id), selected: on, intent: on ? m.tIntent[t.id] : '', ownIntent: on && !!obj(obj(progress.menu[sv.id]).tIntent)[t.id], bringsNeed: t.need && needIndex[t.need] ? needIndex[t.need].title : '',
+            return { id: t.id, name: t.name, note: t.note || '', art: obj(art.treatments)[t.id] || obj(art.services)[sv.id] || 'facial', image: imageOf(t.id), selected: on, planId: planId(k, t.id), intent: on ? m.tIntent[t.id] : '', ownIntent: on && !!obj(obj(progress.menu[sv.id]).tIntent)[t.id], bringsNeed: t.need && needIndex[t.need] ? needIndex[t.need].title : '',
               group: groupOf(t.id), prefers: on ? prefersFor(t.id, true) : [], picks: on ? picksFor(t.id, true) : null, price: priceOf(t.id), examples: examplesFor(sv.id, t.id), browse: browseOf(examplesFor(sv.id, t.id)) };
           }),
           group: prefNeedOf(sv), prefers: m ? prefersFor(sv.id, false) : [], picks: m ? picksFor(sv.id, false) : null, price: priceOf(sv.id), examples: examplesFor(sv.id, ''), browse: browseOf(examplesFor(sv.id, '')),
@@ -1111,13 +1202,28 @@
   /* Her purchase of one need. A patch merges into what is saved; a cleared field is removed.
      Received is never dated in the future, and an order keeps its date. */
   function setBuy(raw, knowledge, needId, patch, asOf) {
-    if (!arr(knowledge.needs).some(function (n) { return n.id === needId; }) || !isDate(asOf)) return normalize(raw);
-    patch = obj(patch);
+    var isNeed = arr(knowledge.needs).some(function (n) { return n.id === needId; });
+    /* A planning line is only for a treatment or service in the knowledge that our research does not cover. */
+    var isPlan = !isNeed && typeof needId === 'string' && needId.indexOf(PLAN) === 0 && planId(knowledge, needId.slice(PLAN.length)) === needId;
+    if ((!isNeed && !isPlan) || !isDate(asOf)) return normalize(raw);
+    patch = Object.assign({}, obj(patch));
+    // A planning line has no researched products: only her own.
+    if (isPlan && own(patch, 'product') && patch.product !== 'other') delete patch.product;
     return withProgress(raw, function (p) {
       var b = p.buy[needId] || null, from = b ? b.status : 'open', committed = !!b && (b.status === 'ordered' || b.status === 'received');
       if (patch.status === 'open') { if (committed) return; delete p.buy[needId]; if (b) note(p, asOf, 'buy', needId, from, 'open'); return; }
       var next = Object.assign({}, b || {}, patch);
       if (BUY.indexOf(next.status) < 0) next.status = 'researching';
+      /* Her own allowance. It is never a quote: it sets no quoted day and no quoted status. An empty value takes it away,
+         and an entry that held nothing else goes with it. */
+      if (own(patch, 'estimate')) {
+        var est = amount(patch.estimate);
+        if (est === null) {
+          delete next.estimate; delete next.estimatedOn;
+          var bare = !committed && !own(patch, 'status') && next.status === 'researching' && !next.product && !next.name && !next.ref && amount(next.quote) === null && amount(next.paid) === null;
+          if (bare) { if (b) { delete p.buy[needId]; note(p, asOf, 'buy', needId, from, 'open'); } return; }
+        } else { next.estimate = est; if (!b || b.estimate !== est || !isDate(b.estimatedOn)) next.estimatedOn = asOf; else next.estimatedOn = b.estimatedOn; }
+      }
       if (own(patch, 'product') && b && b.product !== patch.product) { if (committed) return; delete next.quote; delete next.quotedOn; delete next.validUntil; delete next.eta; if (patch.product !== 'other') delete next.name; }
       // A new amount is a new quote: the old last day does not carry over unless she gives one.
       if (own(patch, 'quote') && b && b.quote !== amount(patch.quote) && !own(patch, 'validUntil')) delete next.validUntil;
@@ -1132,6 +1238,22 @@
       else delete next.receivedOn;
       var clean = cleanBuy(next); if (!clean) return;
       p.buy[needId] = clean; if (from !== clean.status) note(p, asOf, 'buy', needId, from, clean.status);
+    });
+  }
+  /* Research has arrived for something she planned on her own. Her entry is never moved or replaced for her:
+     she places it. { to: needId } moves her own product, quote, allowance, payment or "already own" to the
+     researched need she picks, if she has decided nothing there yet. { aside: true } keeps her entry and stops
+     asking, unless it is an order or a payment, which stays in her money until she places it. */
+  function reconcile(raw, knowledge, id, how, asOf) {
+    var sub = planSubject(knowledge, id); how = obj(how);
+    if (!sub || !sub.researched || !isDate(asOf)) return normalize(raw);
+    return withProgress(raw, function (p) {
+      var b = p.buy[id]; if (!b) return;
+      var placed = typeof b.paid === 'number' || b.status === 'ordered' || b.status === 'received';
+      if (how.aside === true) { if (placed || b.status === 'dropped') return; note(p, asOf, 'buy', id, b.status, 'dropped'); b.status = 'dropped'; return; }
+      var to = planOptions(knowledge, sub).find(function (n) { return n.id === how.to; });
+      if (!to || p.buy[to.id]) return;
+      p.buy[to.id] = b; delete p.buy[id]; note(p, asOf, 'buy', to.id, 'plan', b.status);
     });
   }
   /* One option she is weighing for a need. A null patch takes it off the comparison. Three at most. */
@@ -1378,6 +1500,40 @@
       if (path === 'know' || path === 'discover') p.vision.path = path;
     });
   }
+  /* What one change would do to her money, before she commits to it. Nothing is saved. `change` receives a copy
+     of her progress and returns the progress as it would be: the same engine calls a screen makes on save.
+     The answer keeps the six kinds apart, and names what the change would leave unresolved. */
+  function preview(input, change) {
+    input = obj(input);
+    var before = build(input), next = typeof change === 'function' ? normalize(change(normalize(input.progress))) : normalize(input.progress);
+    var after = build(Object.assign({}, input, { progress: next }));
+    var sum = function (g) {
+      var m = g.money;
+      return { spent: m.spent, quoted: m.quoted, listed: m.planned, estimated: m.estimated, committed: m.committed, unknown: m.unknown.map(function (u) { return { id: u.id, title: u.title, reason: u.reason }; }),
+        monthly: m.monthlyPlan, known: m.known, left: m.left, leftAfterEstimates: m.leftAfterEstimates, estimatedOutside: m.estimatedOutside,
+        notResearched: m.notResearched.map(function (name) { return { id: name, title: name }; }), requirements: g.comply.map(function (c) { return { id: c.id, title: c.title }; }), complete: m.complete };
+    };
+    var a = sum(before), z = sum(after);
+    var diff = function (f) { return a[f] === null || z[f] === null ? null : Math.round((z[f] - a[f]) * 100) / 100; };
+    var only = function (x, y, f) { return x[f].filter(function (i) { return !y[f].some(function (j) { return j.id === i.id; }); }); };
+    return { before: a, after: z,
+      change: { spent: diff('spent'), quoted: diff('quoted'), listed: diff('listed'), estimated: diff('estimated'), committed: diff('committed'), monthly: diff('monthly'), known: diff('known'), left: diff('left'), leftAfterEstimates: diff('leftAfterEstimates'), estimatedOutside: diff('estimatedOutside') },
+      unresolved: { unknown: only(z, a, 'unknown'), notResearched: only(z, a, 'notResearched'), requirements: only(z, a, 'requirements') },
+      resolved: { unknown: only(a, z, 'unknown'), notResearched: only(a, z, 'notResearched'), requirements: only(a, z, 'requirements') },
+      progress: next };
+  }
+  /* The ready case: "what if I opened this treatment or service I am only considering, with this allowance?"
+     The allowance is used only where a planning line exists for it; our research is never overridden. */
+  function previewOpening(input, key, allowance) {
+    input = obj(input);
+    var k = input.knowledge, asOf = input.asOf, isTreatment = arr(obj(k).treatments).some(function (t) { return t.id === key; }), pid = planId(k, key);
+    var out = preview(input, function (p) {
+      p = isTreatment ? setTreatmentIntent(p, k, key, 'open', asOf) : setIntent(p, k, key, 'open', asOf);
+      return pid && amount(allowance) !== null ? setBuy(p, k, pid, { estimate: allowance }, asOf) : p;
+    });
+    out.planId = pid;
+    return out;
+  }
   function requestSetup(raw, knowledge, decisionId) {
     if (!arr(knowledge.decisions).some(function (d) { return d.id === decisionId; })) return normalize(raw);
     return withProgress(raw, function (p) { p.setup[decisionId] = true; });
@@ -1421,5 +1577,5 @@
       '<text x="400" y="215" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" letter-spacing="7" fill="' + colours[2] + '">AESTHETICS</text></svg>';
   }
 
-  return { VERSION: VERSION, emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, saveVision: saveVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
+  return { VERSION: VERSION, emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, saveVision: saveVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: preview, previewOpening: previewOpening, setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
 });

@@ -1,0 +1,902 @@
+{
+ "engine": "1.7.4",
+ "from": "test-build-6",
+ "knowledge": "2026-12-01.guide.17",
+ "asOf": "2026-12-01",
+ "plans": [
+  {
+   "name": "esthetician, just started",
+   "answers": {
+    "blocker": "unsure",
+    "stage": "planning",
+    "role": "esthetician",
+    "region": "Massachusetts",
+    "services": [
+     "skin"
+    ],
+    "foundation": "new",
+    "location": "looking",
+    "owned": [],
+    "suppliers": "new",
+    "digital": []
+   },
+   "progress": {
+    "v": 1,
+    "startedOn": "2026-12-01",
+    "openingDate": "2027-03-09",
+    "blanks": {},
+    "decisions": {},
+    "steps": {},
+    "comply": {},
+    "opened": {},
+    "setup": {},
+    "menu": {},
+    "buy": {},
+    "capital": null,
+    "lit": {},
+    "log": [],
+    "compare": {},
+    "spaces": [],
+    "vision": {},
+    "prices": {},
+    "prefer": {}
+   },
+   "fingerprint": "ecefff5adaa17b8a00db838f0a255226383c88d0e64b44f22691c6989f036925"
+  },
+  {
+   "name": "esthetician, vision saved",
+   "answers": {
+    "blocker": "unsure",
+    "stage": "planning",
+    "role": "esthetician",
+    "region": "Massachusetts",
+    "services": [
+     "skin"
+    ],
+    "foundation": "new",
+    "location": "looking",
+    "owned": [],
+    "suppliers": "new",
+    "digital": []
+   },
+   "progress": {
+    "v": 1,
+    "startedOn": "2026-12-01",
+    "openingDate": "2027-03-09",
+    "blanks": {},
+    "decisions": {},
+    "steps": {},
+    "comply": {},
+    "opened": {},
+    "setup": {},
+    "menu": {
+     "skin": {
+      "place": "now",
+      "intent": "open",
+      "added": true
+     }
+    },
+    "buy": {},
+    "capital": null,
+    "lit": {},
+    "log": [
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "skin",
+      "from": "unset",
+      "to": "open"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "vision",
+      "from": "draft",
+      "to": "saved"
+     }
+    ],
+    "compare": {},
+    "spaces": [],
+    "vision": {
+     "savedOn": "2026-12-01"
+    },
+    "prices": {},
+    "prefer": {}
+   },
+   "fingerprint": "facdab16dfb5d57fe4d1d9059a4e435eec5b74ffa9701b127961d4d84d6430e6"
+  },
+  {
+   "name": "injector, nothing researched",
+   "answers": {
+    "blocker": "unsure",
+    "stage": "planning",
+    "role": "np",
+    "region": "Massachusetts",
+    "services": [
+     "inject"
+    ],
+    "foundation": "new",
+    "location": "looking",
+    "owned": [],
+    "suppliers": "new",
+    "digital": []
+   },
+   "progress": {
+    "v": 1,
+    "startedOn": "2026-12-01",
+    "openingDate": "2027-03-09",
+    "blanks": {},
+    "decisions": {},
+    "steps": {},
+    "comply": {},
+    "opened": {},
+    "setup": {},
+    "menu": {
+     "inject": {
+      "place": "now",
+      "intent": "open",
+      "added": true
+     }
+    },
+    "buy": {},
+    "capital": null,
+    "lit": {},
+    "log": [
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "inject",
+      "from": "unset",
+      "to": "open"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "vision",
+      "from": "draft",
+      "to": "saved"
+     }
+    ],
+    "compare": {},
+    "spaces": [],
+    "vision": {
+     "savedOn": "2026-12-01"
+    },
+    "prices": {},
+    "prefer": {}
+   },
+   "fingerprint": "3ac827af9bd0b8329d4f2d0eefc268d14b4b5fba17efdf95eed8127aab2961db"
+  },
+  {
+   "name": "multiservice, a quote, an order, a payment and a listed price",
+   "answers": {
+    "blocker": "unsure",
+    "stage": "planning",
+    "role": "np",
+    "region": "Massachusetts",
+    "services": [
+     "skin",
+     "micro",
+     "inject",
+     "devices",
+     "body"
+    ],
+    "foundation": "new",
+    "location": "looking",
+    "owned": [],
+    "suppliers": "new",
+    "digital": [],
+    "team": "team"
+   },
+   "progress": {
+    "v": 1,
+    "startedOn": "2026-12-01",
+    "openingDate": "2027-03-09",
+    "blanks": {},
+    "decisions": {},
+    "steps": {},
+    "comply": {},
+    "opened": {},
+    "setup": {},
+    "menu": {
+     "skin": {
+      "place": "now",
+      "intent": "open",
+      "added": true
+     },
+     "micro": {
+      "place": "now",
+      "intent": "open",
+      "added": true
+     },
+     "inject": {
+      "place": "now",
+      "intent": "open",
+      "added": true
+     },
+     "devices": {
+      "place": "now",
+      "intent": "open",
+      "added": true
+     },
+     "body": {
+      "place": "now",
+      "intent": "open",
+      "added": true
+     }
+    },
+    "buy": {
+     "skincare": {
+      "status": "quoted",
+      "product": "other",
+      "name": "Her own line",
+      "quote": 500,
+      "quotedOn": "2026-12-01"
+     },
+     "chair": {
+      "status": "ordered",
+      "product": "MMV-027",
+      "listed": 479,
+      "orderedOn": "2026-12-01"
+     },
+     "light": {
+      "status": "received",
+      "product": "MMV-064",
+      "paid": 95,
+      "orderedOn": "2026-12-01",
+      "receivedOn": "2026-12-01"
+     },
+     "stool": {
+      "status": "researching",
+      "product": "MMV-067"
+     }
+    },
+    "capital": 40000,
+    "lit": {},
+    "log": [
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "skin",
+      "from": "unset",
+      "to": "open"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "micro",
+      "from": "unset",
+      "to": "open"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "inject",
+      "from": "unset",
+      "to": "open"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "devices",
+      "from": "unset",
+      "to": "open"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "body",
+      "from": "unset",
+      "to": "open"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "vision",
+      "from": "draft",
+      "to": "saved"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "buy",
+      "id": "skincare",
+      "from": "open",
+      "to": "quoted"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "buy",
+      "id": "chair",
+      "from": "open",
+      "to": "ordered"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "buy",
+      "id": "light",
+      "from": "open",
+      "to": "received"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "buy",
+      "id": "stool",
+      "from": "open",
+      "to": "researching"
+     }
+    ],
+    "compare": {},
+    "spaces": [],
+    "vision": {
+     "savedOn": "2026-12-01"
+    },
+    "prices": {},
+    "prefer": {}
+   },
+   "fingerprint": "9eb6b07a12bd529a5d9629294bb640423938b12ce0b65034043c5f0179cc7fdd"
+  },
+  {
+   "name": "owner, most things already hers",
+   "answers": {
+    "blocker": "unsure",
+    "stage": "planning",
+    "role": "np",
+    "region": "Massachusetts",
+    "services": [
+     "skin",
+     "micro"
+    ],
+    "foundation": "new",
+    "location": "looking",
+    "owned": [
+     "chair",
+     "light",
+     "stool",
+     "trolley",
+     "storage",
+     "linens"
+    ],
+    "suppliers": "new",
+    "digital": [
+     "domain",
+     "email",
+     "booking",
+     "website",
+     "payments"
+    ],
+    "microDevice": "owned",
+    "platform": "ar"
+   },
+   "progress": {
+    "v": 1,
+    "startedOn": "2026-12-01",
+    "openingDate": "2027-03-09",
+    "blanks": {},
+    "decisions": {},
+    "steps": {},
+    "comply": {},
+    "opened": {},
+    "setup": {},
+    "menu": {
+     "skin": {
+      "place": "now",
+      "intent": "open",
+      "added": true
+     },
+     "micro": {
+      "place": "now",
+      "intent": "open",
+      "added": true
+     }
+    },
+    "buy": {},
+    "capital": null,
+    "lit": {},
+    "log": [
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "skin",
+      "from": "unset",
+      "to": "open"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "micro",
+      "from": "unset",
+      "to": "open"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "vision",
+      "from": "draft",
+      "to": "saved"
+     }
+    ],
+    "compare": {},
+    "spaces": [],
+    "vision": {
+     "savedOn": "2026-12-01"
+    },
+    "prices": {},
+    "prefer": {}
+   },
+   "fingerprint": "fde9c9ddaf6b61bdcda2fbf44a5260eb39451693f86d2017409e9e8991f214df"
+  },
+  {
+   "name": "an order for a service she moved to later",
+   "answers": {
+    "blocker": "unsure",
+    "stage": "planning",
+    "role": "esthetician",
+    "region": "Massachusetts",
+    "services": [
+     "skin",
+     "micro"
+    ],
+    "foundation": "new",
+    "location": "looking",
+    "owned": [],
+    "suppliers": "new",
+    "digital": []
+   },
+   "progress": {
+    "v": 1,
+    "startedOn": "2026-12-01",
+    "openingDate": "2027-03-09",
+    "blanks": {},
+    "decisions": {},
+    "steps": {},
+    "comply": {},
+    "opened": {},
+    "setup": {},
+    "menu": {
+     "skin": {
+      "place": "now",
+      "intent": "open",
+      "added": true
+     },
+     "micro": {
+      "place": "later",
+      "intent": "later",
+      "added": true
+     }
+    },
+    "buy": {
+     "micro-device": {
+      "status": "ordered",
+      "product": "MMV-026",
+      "quote": 4100,
+      "quotedOn": "2026-12-01",
+      "orderedOn": "2026-12-01"
+     }
+    },
+    "capital": null,
+    "lit": {},
+    "log": [
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "skin",
+      "from": "unset",
+      "to": "open"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "micro",
+      "from": "unset",
+      "to": "open"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "vision",
+      "from": "draft",
+      "to": "saved"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "buy",
+      "id": "micro-device",
+      "from": "open",
+      "to": "ordered"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "micro",
+      "from": "open",
+      "to": "later"
+     }
+    ],
+    "compare": {},
+    "spaces": [],
+    "vision": {
+     "savedOn": "2026-12-01",
+     "revisedOn": "2026-12-01"
+    },
+    "prices": {},
+    "prefer": {}
+   },
+   "fingerprint": "3150c4531d2b28e066256d15e9e7ecd965c5d1446e5fc1147dd212a4c42fb24f"
+  },
+  {
+   "name": "a lease with a recorded term",
+   "answers": {
+    "blocker": "unsure",
+    "stage": "planning",
+    "role": "esthetician",
+    "region": "Massachusetts",
+    "services": [
+     "skin"
+    ],
+    "foundation": "new",
+    "location": "looking",
+    "owned": [],
+    "suppliers": "new",
+    "digital": []
+   },
+   "progress": {
+    "v": 1,
+    "startedOn": "2026-12-01",
+    "openingDate": "2027-03-09",
+    "blanks": {},
+    "decisions": {},
+    "steps": {},
+    "comply": {},
+    "opened": {},
+    "setup": {},
+    "menu": {
+     "skin": {
+      "place": "now",
+      "intent": "open",
+      "added": true,
+      "treatments": [
+       "trt:hydro"
+      ],
+      "tIntent": {
+       "trt:hydro": "open"
+      }
+     }
+    },
+    "buy": {
+     "hydro": {
+      "status": "researching",
+      "product": "MMV-014"
+     }
+    },
+    "capital": 10000,
+    "lit": {},
+    "log": [
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "skin",
+      "from": "unset",
+      "to": "open"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "vision",
+      "from": "draft",
+      "to": "saved"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "trt:hydro",
+      "from": "unset",
+      "to": "open"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "buy",
+      "id": "hydro",
+      "from": "open",
+      "to": "researching"
+     }
+    ],
+    "compare": {},
+    "spaces": [],
+    "vision": {
+     "savedOn": "2026-12-01",
+     "revisedOn": "2026-12-01"
+    },
+    "prices": {},
+    "prefer": {}
+   },
+   "fingerprint": "57dfd3f14ad2e687aa9129361af8b1b25a2ccaf88b938395ad52dee9b6f9d087"
+  },
+  {
+   "name": "every service taken off her menu",
+   "answers": {
+    "blocker": "unsure",
+    "stage": "planning",
+    "role": "esthetician",
+    "region": "Massachusetts",
+    "services": [
+     "skin"
+    ],
+    "foundation": "new",
+    "location": "looking",
+    "owned": [],
+    "suppliers": "new",
+    "digital": []
+   },
+   "progress": {
+    "v": 1,
+    "startedOn": "2026-12-01",
+    "openingDate": "2027-03-09",
+    "blanks": {},
+    "decisions": {},
+    "steps": {},
+    "comply": {},
+    "opened": {},
+    "setup": {},
+    "menu": {
+     "skin": {
+      "removed": true
+     }
+    },
+    "buy": {},
+    "capital": null,
+    "lit": {},
+    "log": [
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "skin",
+      "from": "unset",
+      "to": "open"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "vision",
+      "from": "draft",
+      "to": "saved"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "skin",
+      "from": "open",
+      "to": "remove"
+     }
+    ],
+    "compare": {},
+    "spaces": [],
+    "vision": {
+     "savedOn": "2026-12-01",
+     "revisedOn": "2026-12-01"
+    },
+    "prices": {},
+    "prefer": {}
+   },
+   "fingerprint": "1799c3e936b831f60ee2baa195d6a6a14c22b1a2f1d49127edd0041d394e0832"
+  },
+  {
+   "name": "treatments we have not researched, one opening and one considered",
+   "answers": {
+    "blocker": "unsure",
+    "stage": "planning",
+    "role": "esthetician",
+    "region": "Massachusetts",
+    "services": [
+     "skin",
+     "body",
+     "inject"
+    ],
+    "foundation": "new",
+    "location": "looking",
+    "owned": [],
+    "suppliers": "new",
+    "digital": []
+   },
+   "progress": {
+    "v": 1,
+    "startedOn": "2026-12-01",
+    "openingDate": "2027-03-09",
+    "blanks": {},
+    "decisions": {},
+    "steps": {},
+    "comply": {},
+    "opened": {},
+    "setup": {},
+    "menu": {
+     "skin": {
+      "place": "now",
+      "intent": "open",
+      "added": true
+     },
+     "body": {
+      "place": "now",
+      "intent": "open",
+      "added": true,
+      "treatments": [
+       "trt:muscle-stimulation"
+      ],
+      "tIntent": {
+       "trt:muscle-stimulation": "open"
+      }
+     },
+     "inject": {
+      "place": "now",
+      "intent": "open",
+      "added": true,
+      "treatments": [
+       "trt:neurotoxin"
+      ],
+      "tIntent": {
+       "trt:neurotoxin": "considering"
+      }
+     }
+    },
+    "buy": {},
+    "capital": null,
+    "lit": {},
+    "log": [
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "skin",
+      "from": "unset",
+      "to": "open"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "body",
+      "from": "unset",
+      "to": "open"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "inject",
+      "from": "unset",
+      "to": "open"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "vision",
+      "from": "draft",
+      "to": "saved"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "trt:muscle-stimulation",
+      "from": "unset",
+      "to": "open"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "trt:neurotoxin",
+      "from": "unset",
+      "to": "considering"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "inject",
+      "from": "open",
+      "to": "considering"
+     }
+    ],
+    "compare": {},
+    "spaces": [],
+    "vision": {
+     "savedOn": "2026-12-01",
+     "revisedOn": "2026-12-01"
+    },
+    "prices": {},
+    "prefer": {}
+   },
+   "fingerprint": "7a706f8f20ff0492271be6e1d3bcb96bcc6c4c3ff607f80339e5398c4490adb4"
+  },
+  {
+   "name": "a quote that ran out and an option she is weighing",
+   "answers": {
+    "blocker": "unsure",
+    "stage": "planning",
+    "role": "esthetician",
+    "region": "Massachusetts",
+    "services": [
+     "skin",
+     "micro"
+    ],
+    "foundation": "new",
+    "location": "looking",
+    "owned": [],
+    "suppliers": "new",
+    "digital": []
+   },
+   "progress": {
+    "v": 1,
+    "startedOn": "2026-12-01",
+    "openingDate": "2027-03-09",
+    "blanks": {},
+    "decisions": {},
+    "steps": {},
+    "comply": {},
+    "opened": {},
+    "setup": {},
+    "menu": {
+     "skin": {
+      "place": "now",
+      "intent": "open",
+      "added": true
+     },
+     "micro": {
+      "place": "now",
+      "intent": "open",
+      "added": true
+     }
+    },
+    "buy": {
+     "micro-device": {
+      "status": "quoted",
+      "product": "MMV-026",
+      "quote": 4100,
+      "quotedOn": "2026-11-10",
+      "validUntil": "2026-11-20"
+     }
+    },
+    "capital": null,
+    "lit": {},
+    "log": [
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "skin",
+      "from": "unset",
+      "to": "open"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "micro",
+      "from": "unset",
+      "to": "open"
+     },
+     {
+      "on": "2026-12-01",
+      "kind": "menu",
+      "id": "vision",
+      "from": "draft",
+      "to": "saved"
+     },
+     {
+      "on": "2026-11-10",
+      "kind": "buy",
+      "id": "micro-device",
+      "from": "open",
+      "to": "quoted"
+     }
+    ],
+    "compare": {
+     "micro-device": {
+      "MMV-078": {
+       "quote": 3900,
+       "quotedOn": "2026-12-01"
+      }
+     }
+    },
+    "spaces": [],
+    "vision": {
+     "savedOn": "2026-12-01"
+    },
+    "prices": {},
+    "prefer": {}
+   },
+   "fingerprint": "2fc9178294bbc058960f67a4347a09cd7a547b7cf4e54171f26e354cdd993bcb"
+  }
+ ]
+}

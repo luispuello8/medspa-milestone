@@ -1,0 +1,55 @@
+// Shared by the baseline generator and tests/preliminary-planning.test.mjs.
+// A plan saved by engine 1.7.4 must build to the same output on a later engine, apart from fields that are new.
+import { createHash } from 'node:crypto';
+
+/* Every field engine 1.7.5 added to the output, wherever it appears. They are removed from both sides before
+   comparing, so the comparison is about everything that existed before. Add to this list only for a field
+   that is new: never to hide a field whose value changed. */
+export const NEW_IN_1_7_5 = ['version', 'outside', 'estimate', 'estimatedOn', 'planning', 'reconcile', 'estimated', 'estimates', 'estimatedOutside', 'estimatesOutside', 'unplanned', 'leftAfterEstimates', 'unknown', 'kinds', 'planId'];
+
+export function withoutNew(value, drop = NEW_IN_1_7_5) {
+  if (Array.isArray(value)) return value.map(v => withoutNew(v, drop));
+  if (value && typeof value === 'object') { const out = {}; Object.keys(value).sort().forEach(k => { if (drop.indexOf(k) < 0) out[k] = withoutNew(value[k], drop); }); return out; }
+  return value;
+}
+export function hashOf(output) { return createHash('sha256').update(JSON.stringify(withoutNew(output))).digest('hex'); }
+
+export const TODAY = '2026-12-01';
+const A = (more = {}) => ({ blocker: 'unsure', stage: 'planning', role: 'esthetician', region: 'Massachusetts', services: ['skin'], foundation: 'new', location: 'looking', owned: [], suppliers: 'new', digital: [], ...more });
+
+/* Plans made with the engine's own actions, the way a customer's plan is made. Only actions that exist in 1.7.4. */
+export function plans(G, K) {
+  const begin = () => G.begin({ openingDate: G.addDays(TODAY, 98) }, TODAY);
+  const opened = (a, p = begin()) => { for (const s of a.services) p = G.setIntent(p, K, s, 'open', TODAY); return G.saveVision(p, K, TODAY); };
+  const list = [];
+  const add = (name, answers, progress) => list.push({ name, answers, progress });
+  let a = A();
+  add('esthetician, just started', a, begin());
+  add('esthetician, vision saved', a, opened(a));
+  a = A({ role: 'np', services: ['inject'] });
+  add('injector, nothing researched', a, opened(a));
+  a = A({ role: 'np', services: ['skin', 'micro', 'inject', 'devices', 'body'], team: 'team' });
+  let p = G.setCapital(opened(a), 40000);
+  p = G.setBuy(p, K, 'skincare', { product: 'other', name: 'Her own line', quote: 500 }, TODAY);
+  p = G.setBuy(p, K, 'chair', { product: 'MMV-027', status: 'ordered' }, TODAY);
+  p = G.setBuy(p, K, 'light', { product: 'MMV-064', status: 'received', paid: 95 }, TODAY);
+  p = G.setBuy(p, K, 'stool', { product: 'MMV-067' }, TODAY);
+  add('multiservice, a quote, an order, a payment and a listed price', a, p);
+  a = A({ role: 'np', services: ['skin', 'micro'], microDevice: 'owned', owned: ['chair', 'light', 'stool', 'trolley', 'storage', 'linens'], digital: ['domain', 'email', 'booking', 'website', 'payments'], platform: 'ar' });
+  add('owner, most things already hers', a, opened(a));
+  a = A({ services: ['skin', 'micro'] });
+  p = opened(a); p = G.setBuy(p, K, 'micro-device', { product: 'MMV-026', quote: 4100, status: 'ordered' }, TODAY); p = G.setIntent(p, K, 'micro', 'later', TODAY);
+  add('an order for a service she moved to later', a, p);
+  a = A();
+  p = G.setCapital(G.setBuy(G.setTreatmentIntent(opened(a), K, 'trt:hydro', 'open', TODAY), K, 'hydro', { product: 'MMV-014' }, TODAY), 10000);
+  add('a lease with a recorded term', a, p);
+  p = G.setIntent(opened(a), K, 'skin', 'remove', TODAY);
+  add('every service taken off her menu', a, p);
+  a = A({ services: ['skin', 'body', 'inject'] });
+  p = opened(a); p = G.setTreatmentIntent(p, K, 'trt:muscle-stimulation', 'open', TODAY); p = G.setTreatmentIntent(p, K, 'trt:neurotoxin', 'considering', TODAY);
+  add('treatments we have not researched, one opening and one considered', a, p);
+  a = A({ services: ['skin', 'micro'] });
+  p = opened(a); p = G.setBuy(p, K, 'micro-device', { product: 'MMV-026', quote: 4100, validUntil: '2026-11-20' }, '2026-11-10'); p = G.setCandidate(p, K, 'micro-device', 'MMV-078', { quote: 3900 }, TODAY);
+  add('a quote that ran out and an option she is weighing', a, p);
+  return list;
+}

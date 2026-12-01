@@ -86,7 +86,11 @@ test('a service we have not researched is saved in her vision and produces nothi
   assert.deepEqual([svc(g, 'inject').confirmation, svc(g, 'inject').researched], ['unresearched', false]);
   assert.deepEqual(g.shop.needs.map(n => n.id), plain.shop.needs.map(n => n.id), 'no equipment appears for it');
   // Her money is the same in every amount. The one difference: it can no longer be called complete, and it says why.
-  assert.deepEqual({ ...g.money, complete: null, notResearched: null }, { ...plain.money, complete: null, notResearched: null }, 'no cost appears for it');
+  // Since 1.7.5 it also names the service as an unknown line she can plan on. That line carries no amount.
+  const amounts = m => ({ ...m, complete: null, notResearched: null, unplanned: null, unknown: null, kinds: { ...m.kinds, unknown: null } });
+  assert.deepEqual(amounts(g.money), amounts(plain.money), 'no cost appears for it');
+  assert.deepEqual(g.shop.planning.map(n => [n.id, n.state, n.cost.kind, n.products.length, n.researched]), [['plan:peels', 'waits', 'none', 0, false], ['plan:inject', 'open', 'none', 0, false]], 'a planning line for each, with no product and no amount');
+  assert.deepEqual([g.money.unplanned.map(n => n.id), g.money.kinds.unknown - plain.money.kinds.unknown], [['plan:inject'], 1], 'the one she opens with is counted as unknown, the one she is considering is not in her opening budget');
   assert.deepEqual([plain.money.notResearched, g.money.notResearched, g.money.complete], [[], ['Injectables'], false]);
   assert.equal(g.areas.reduce((n, a) => n + a.steps.length, 0), plain.areas.reduce((n, a) => n + a.steps.length, 0), 'no steps appear for it');
 });
