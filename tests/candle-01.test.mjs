@@ -85,7 +85,9 @@ test('a service we have not researched is saved in her vision and produces nothi
   assert.deepEqual(g.vision.implications.unresearched, ['Chemical peels', 'Injectables']);
   assert.deepEqual([svc(g, 'inject').confirmation, svc(g, 'inject').researched], ['unresearched', false]);
   assert.deepEqual(g.shop.needs.map(n => n.id), plain.shop.needs.map(n => n.id), 'no equipment appears for it');
-  assert.deepEqual(g.money, plain.money, 'no cost appears for it');
+  // Her money is the same in every amount. The one difference: it can no longer be called complete, and it says why.
+  assert.deepEqual({ ...g.money, complete: null, notResearched: null }, { ...plain.money, complete: null, notResearched: null }, 'no cost appears for it');
+  assert.deepEqual([plain.money.notResearched, g.money.notResearched, g.money.complete], [[], ['Injectables'], false]);
   assert.equal(g.areas.reduce((n, a) => n + a.steps.length, 0), plain.areas.reduce((n, a) => n + a.steps.length, 0), 'no steps appear for it');
 });
 

@@ -823,6 +823,7 @@
       "monthly": null,
       "regular": null,
       "basis": "Training fee, not products",
+      "partial": true,
       "otherCosts": "Conditional $800 off one first order of $1,200 or more, within 30 days of finishing; products extra",
       "verifyFirst": "Offer FAQ and training page both say $1,200 as of 2026-11-30 (the training page said $1,000 a day earlier). Confirm the offer is current",
       "recorded": "Official price observed; checked 2026-11-29.",
