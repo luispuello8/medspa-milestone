@@ -9,8 +9,9 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.11';
+  var VERSION = '1.7.12';
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
+  var AREA_PACE_DAYS = 14; // how long one open candle usually takes, for the honest read of her opening date (companion.js says "about two weeks each")
   var arr = function (v) { return Array.isArray(v) ? v : []; };
   var obj = function (v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; };
   var own = function (o, k) { return Object.prototype.hasOwnProperty.call(o || {}, k); };
@@ -274,7 +275,9 @@
       catIds[r.id] = true; url(r.source, r.id + ' source'); url(r.photo, r.id + ' photo');
       ['upfront', 'monthly', 'regular'].forEach(function (key) { if (r[key] !== null && !(typeof r[key] === 'number' && r[key] >= 0)) errors.push(r.id + ': ' + key + ' must be a number or null'); });
       if (r.partial !== undefined && r.partial !== true) errors.push(r.id + ': partial is true or left out');
-      if (r.leaseMonths !== undefined && !(Number.isInteger(r.leaseMonths) && r.leaseMonths > 0 && /lease/i.test(r.basis || '') && typeof r.monthly === 'number')) errors.push(r.id + ': leaseMonths is a whole number of months on a lease with a monthly payment');
+      if (r.terms !== undefined && r.terms !== 'lease') errors.push(r.id + ': terms must be "lease" when present');
+      if (/\blease\b/i.test(r.basis || '') && r.terms !== 'lease') errors.push(r.id + ': its basis speaks of a lease; mark the record terms "lease" or reword the basis');
+      if (r.leaseMonths !== undefined && !(Number.isInteger(r.leaseMonths) && r.leaseMonths > 0 && r.terms === 'lease' && typeof r.monthly === 'number')) errors.push(r.id + ': leaseMonths is a whole number of months on a lease with a monthly payment');
     });
     var serviceIds = Object.create(null), treatmentIds = Object.create(null);
     arr(k.services).forEach(function (sv) {
@@ -403,7 +406,7 @@
     var basis = r.basis || '';
     /* A lease is the first payment and then a payment every month. When the research recorded the term,
        the payments still to come and the whole commitment are known too. Nothing is assumed when it did not. */
-    if (/lease/i.test(basis)) {
+    if (r.terms === 'lease') {
       var months = Number.isInteger(r.leaseMonths) && r.leaseMonths > 0 && typeof r.monthly === 'number' ? r.leaseMonths : null;
       var payments = months ? Math.round(r.monthly * months * 100) / 100 : null;
       return { kind: 'lease', upfront: r.upfront, monthly: r.monthly, months: months, payments: payments, total: months ? Math.round(((r.upfront || 0) + payments) * 100) / 100 : null, note: basis };
@@ -748,14 +751,9 @@
     return out;
   }
 
-  function build(input) {
-    input = input || {};
-    var k = input.knowledge, asOf = input.asOf;
-    if (!isDate(asOf)) throw new Error('A valid asOf date is required');
-    if (!k || !Array.isArray(k.areas)) throw new Error('Guide knowledge is required');
-    var progress = clean(input.progress), answers = obj(input.answers);
-    var facts = { answers: Object.assign({}, answers, progress.blanks) };
-
+  /* Her launch menu: the services she is considering, where each stands, and what her list follows. A part of build (register E-23). */
+  function menuPart(c) {
+    var k = c.k, answers = c.answers, progress = c.progress, facts = c.facts;
     /* Her launch menu. Each service she is considering gets three quick checks and a place:
        open with it, or add it later. Everything after this follows the services she opens with. */
     var serviceIndex = Object.create(null); arr(k.services).forEach(function (s) { serviceIndex[s.id] = s; });
@@ -773,12 +771,8 @@
         var first = [saved.scope === 'unsure' ? 'checked your scope' : '', saved.ready === 'training' ? 'finished your training' : '', saved.afford === 'tight' ? 'priced what it needs' : ''].filter(Boolean);
         suggest = 'later'; reason = 'Open with it once you have ' + first.join(' and ') + '.';
       }
-      var defaultIntent = saved.intent || (saved.place === 'later' ? 'later' : 'open');
-      var ticked = arr(saved.treatments).filter(function (t) { return treatmentIndex[t] && treatmentIndex[t].service === sid; }), tIntent = Object.create(null);
-      /* What she set for the category is a shared default. A treatment she set herself keeps its own
-         intent, and once treatments are ticked the service stands where the furthest ahead of them stands. */
-      ticked.forEach(function (t) { tIntent[t] = obj(saved.tIntent)[t] || defaultIntent; });
-      var standing = ticked.length ? ticked.reduce(function (best, t) { return RANK[tIntent[t]] > RANK[best] ? tIntent[t] : best; }, 'later') : defaultIntent;
+      var ticked = arr(saved.treatments).filter(function (t) { return treatmentIndex[t] && treatmentIndex[t].service === sid; });
+      var intents = intentsOf(saved, ticked), defaultIntent = intents.def, tIntent = intents.tIntent, standing = intents.standing;
       return { id: sid, name: def.name, icon: def.icon || '', needs: def.needs, scope: saved.scope || '', ready: saved.ready || '', afford: saved.afford || '', answered: answered, suggest: suggest, reason: reason, place: saved.place || ticked.length ? (standing === 'open' ? 'now' : 'later') : '',
         // Candle 01: what she intends, and separately what is confirmed.
         intent: standing, defaultIntent: defaultIntent, chosen: !!(saved.intent || saved.place || ticked.length), fromAssessment: fromAssessment.indexOf(sid) >= 0,
@@ -798,7 +792,11 @@
        there is any menu, the questionnaire stands. Payments, orders and quotes keep their needs anyway. */
     var listed = { now: menuItems.length ? menu.now.map(function (m) { return m.id; }) : menu.cleared ? [] : arr(answers.services).slice(), later: menuItems.length ? menu.later.map(function (m) { return m.id; }) : [] };
     var menuFirst = menuItems.length > 0 && !menu.done;
-
+    return { serviceIndex: serviceIndex, fromAssessment: fromAssessment, treatmentIndex: treatmentIndex, menuItems: menuItems, menu: menu, listed: listed, menuFirst: menuFirst };
+  }
+  /* Her journey: every candle with its decisions, steps and dates, the next thing to do, and what to ask her. A part of build (register E-23). */
+  function journeyPart(c) {
+    var k = c.k, asOf = c.asOf, progress = c.progress, answers = c.answers, facts = c.facts, menu = c.menu, listed = c.listed, menuFirst = c.menuFirst;
     /* From the source: her state's own pages where we have checked them, else a national directory. */
     var stateInfo = obj(k.states)[answers.region] || null;
     function stateLink(kind) { return stateInfo ? arr(stateInfo.links).find(function (l) { return l.kind === kind; }) || null : null; }
@@ -926,11 +924,16 @@
 
     // Home asks only for what the current area needs, plus her opening date.
     var homeBlanks = blanks.filter(function (b) { return b.id === 'opening_date' || (!menuFirst && nextArea && nextArea.decisions.some(function (x) { return x.status === 'open' && x.blanks.indexOf(b.id) >= 0; })); });
-
+    return { stateInfo: stateInfo, stateLink: stateLink, catIndex: catIndex, needIndex: needIndex, start: start, opening: opening, assumed: assumed, areas: areas, nextArea: nextArea, next: next, blanks: blanks, homeBlanks: homeBlanks };
+  }
+  /* What applies to her license and services: the board, official pages, requirements and insurers. A part of build (register E-23). */
+  function requirementsPart(c) {
+    var k = c.k, asOf = c.asOf, progress = c.progress, answers = c.answers, facts = c.facts, stateInfo = c.stateInfo, stateLink = c.stateLink;
     var role = answers.role, boards = obj(k.boards);
     var ownBoard = stateLink(BOARD_KIND[role]) || stateLink('licensing');
     var board = ownBoard ? { label: ownBoard.label, url: ownBoard.url } : boards[role] || boards.default || null;
-    var medical = ['np', 'rn', 'md', 'pa'].indexOf(role) >= 0 || arr(facts.answers.services).some(function (s) { return ['inject', 'micro', 'devices'].indexOf(s) >= 0; });
+    var medicalServices = arr(k.services).filter(function (sv) { return sv.medical === true; }).map(function (sv) { return sv.id; });
+    var medical = ['np', 'rn', 'md', 'pa'].indexOf(role) >= 0 || arr(facts.answers.services).some(function (s) { return medicalServices.indexOf(s) >= 0; });
     var official = stateInfo ? { state: answers.region, checkedOn: stateInfo.checkedOn, links: arr(stateInfo.links).filter(function (l) { return l.kind === 'business' || l.kind === 'licensing' || l.kind === BOARD_KIND[role] || (l.kind === 'medspa' && medical) || (l.kind === 'salon' && (role === 'esthetician' || arr(facts.answers.services).indexOf('skin') >= 0)); }).map(function (l) { return { label: l.label, url: l.url }; }) } : null;
     var comply = arr(k.compliance).filter(function (c) { return evaluate(c.appliesWhen, facts); }).map(function (c) {
       var saved = progress.comply[c.id] || {}, status = saved.status || 'todo', renews = saved.renews || '';
@@ -941,7 +944,11 @@
     var insurers = arr(k.insurers).filter(function (i) { return i.covers.indexOf(role) >= 0 || i.covers.indexOf('medspa_business') >= 0; }).map(function (i) { return { id: i.id, name: i.name, statement: i.statement, url: i.url, checkedOn: i.sources[0].retrievedAt }; });
     var counted = comply.filter(function (c) { return c.status !== 'na'; });
     var complySummary = { total: counted.length, onFile: counted.filter(function (c) { return c.status === 'onfile' && !c.expired; }).length, scopeOpen: comply.filter(function (c) { return c.scope && c.status === 'todo'; }).length, attention: comply.filter(function (c) { return c.expired || c.dueSoon; }).length };
-
+    return { board: board, official: official, comply: comply, insurers: insurers, complySummary: complySummary };
+  }
+  /* Her dates: the events on her calendar, whether her opening date looks reachable, and her week. A part of build (register E-23). */
+  function calendarPart(c) {
+    var asOf = c.asOf, areas = c.areas, nextArea = c.nextArea, comply = c.comply, opening = c.opening, menuFirst = c.menuFirst;
     var events = [];
     areas.forEach(function (a) {
       if (a.done || a.locked) return;
@@ -959,14 +966,18 @@
     /* Is her date realistic? An honest read from what is still open, never a promise. */
     var stillOpen = areas.filter(function (a) { return !a.done; }).length, daysLeft = opening ? daysBetween(asOf, opening) : null;
     var timing = !opening ? { status: 'none', text: 'Set your opening date and we will tell you if it looks realistic.' }
-      : daysLeft < stillOpen * 14 ? { status: 'tight', text: 'Your opening date may need to move. ' + stillOpen + ' area' + (stillOpen === 1 ? ' is' : 's are') + ' still open.' }
+      : daysLeft < stillOpen * AREA_PACE_DAYS ? { status: 'tight', text: 'Your opening date may need to move. ' + stillOpen + ' area' + (stillOpen === 1 ? ' is' : 's are') + ' still open.' }
         : { status: 'ok', text: 'Your date looks reachable at this pace.' };
     var needTotal = areas.reduce(function (n, a) { return n + a.total; }, 0), needDone = areas.reduce(function (n, a) { return n + a.doneCount; }, 0);
     var readiness = { done: needDone, total: needTotal, percent: needTotal ? Math.round(needDone / needTotal * 100) : 0 };
     var weekEnd = addDays(asOf, 7);
     // Until her menu is set, nothing else competes with it on Today.
     var thisWeek = menuFirst ? [] : events.filter(function (e) { return e.kind === 'step' && e.date <= weekEnd; }).slice(0, 5);
-
+    return { events: events, timing: timing, readiness: readiness, thisWeek: thisWeek };
+  }
+  /* Her opening list and her money. A part of build (register E-23). */
+  function purchasesPart(c) {
+    var k = c.k, asOf = c.asOf, progress = c.progress, answers = c.answers, areas = c.areas, menuItems = c.menuItems, treatmentIndex = c.treatmentIndex, menu = c.menu, listed = c.listed;
     var choiceLabels = Object.create(null);
     areas.forEach(function (a) { a.decisions.forEach(function (x) { if (x.chosen) choiceLabels[x.id] = x.chosen.label; }); });
     var promote = Object.create(null);
@@ -984,6 +995,11 @@
        With no service on her menu there is nothing yet to call complete. */
     money.notResearched = menu.now.filter(function (m) { return !m.researched; }).map(function (m) { return m.name; });
     if (money.notResearched.length || !shop.needs.length || menu.needsServices) money.complete = false;
+    return { shop: shop, money: money };
+  }
+  /* Her vision: what she is drawn to, what she plans to charge, and what follows from it. A part of build (register E-23). */
+  function visionPart(c) {
+    var k = c.k, asOf = c.asOf, progress = c.progress, menuItems = c.menuItems, menu = c.menu, serviceIndex = c.serviceIndex, fromAssessment = c.fromAssessment, treatmentIndex = c.treatmentIndex, catIndex = c.catIndex, needIndex = c.needIndex, shop = c.shop, money = c.money, complySummary = c.complySummary;
     var itemById = Object.create(null); menuItems.forEach(function (m) { itemById[m.id] = m; });
     var titles = function (list) { return list.map(function (n) { return n.title; }); };
     var counts = function (n) { return n.state !== 'waits' && n.state !== 'dropped' && n.state !== 'deferred' && n.tier !== 'later'; };
@@ -992,9 +1008,9 @@
        device) or, where there is no need, a treatment. A treatment may carry a choice of its own.
        A preference is never a purchase, and no amount shown here is counted in her money. */
     var imageOf = function (subject) { return imageFor(k, subject); };
-    var art = obj(k.art), prefNeedOf = function (sv) { return sv ? sv.preferNeed || sv.systemNeed || '' : ''; };
-    var groupKeys = []; arr(k.brands).forEach(function (b) { if (groupKeys.indexOf(b.key) < 0) groupKeys.push(b.key); });
-    var groupOf = function (t) { var tr = treatmentIndex[t]; return !tr ? '' : groupKeys.indexOf(t) >= 0 ? t : tr.need && groupKeys.indexOf(tr.need) >= 0 ? tr.need : prefNeedOf(serviceIndex[tr.service]); };
+    var art = obj(k.art), prefNeedOf = serviceGroupNeed;
+    var groupKeys = prefKeys(k);
+    var groupOf = function (t) { return treatmentIndex[t] ? groupFor(k, groupKeys, t) : ''; };
     var slotOf = function (key) { var x = progress.prefer[key] || {}; return { brands: arr(x.brands), offers: arr(x.offers), systems: arr(x.systems), other: x.other || '', later: x.later === true, owned: x.owned === true }; };
     var brandName = function (id) { var b = arr(k.brands).find(function (x) { return x.id === id; }); return b ? b.name : ''; };
     var systemName = function (id) { var r = catIndex[id]; return r ? (r.product.indexOf(r.vendor) === 0 || /^SkinPen/.test(r.product) ? r.product : r.vendor + ' ' + r.product) : ''; };
@@ -1156,7 +1172,7 @@
         waiting: titles(shop.needs.filter(function (n) { return n.state === 'waits' && n.tier !== 'later'; })),
         broughtForward: titles(shop.needs.filter(function (n) { return n.promoted; })),
         space: arr(k.spaceChecks).map(function (c) { return c[1]; }),
-        requirements: 0, requirementsToConfirm: 0,
+        requirements: complySummary.total, requirementsToConfirm: complySummary.total - complySummary.onFile,
         needsConfirmation: menuItems.filter(function (m) { return m.intent !== 'later' && (m.confirmation === 'needed' || m.confirmation === 'outside'); }).map(function (m) { return m.name; }),
         unresearched: menuItems.filter(function (m) { return m.confirmation === 'unresearched'; }).map(function (m) { return m.name; }),
         exploring: preferences.filter(function (g) { return g.appliesTo.length; }).reduce(function (list, g) { return list.concat(g.chosen, g.overrides.reduce(function (l, o) { return l.concat(o.chosen); }, [])); }, []).concat(menuItems.map(function (m) { return prefNeedOf(serviceIndex[m.id]) ? '' : slotOf(m.id).other; })).filter(function (n, i, all) { return n && all.indexOf(n) === i; }),
@@ -1165,15 +1181,42 @@
         money: { counted: money.known, monthly: money.monthlyPlan, notYetPriced: money.unpriced.length + money.unchosen.length + money.unchecked.length, complete: money.complete }
       }
     };
+    return { vision: vision };
+  }
+  /* The spaces she is comparing. A part of build (register E-23). */
+  function spacesPart(c) {
+    var k = c.k, progress = c.progress;
     var checks = arr(k.spaceChecks).map(function (c) { return { id: c[0], label: c[1] }; });
     var spaces = { checks: checks, items: progress.spaces.map(function (sp) { return { id: sp.id, name: sp.name || '', note: sp.note || '', rent: own(sp, 'rent') ? sp.rent : null, use: sp.use || '', has: Object.assign({}, sp.has), met: checks.filter(function (c) { return sp.has[c.id]; }).length, picked: !!sp.picked }; }) };
+    return { spaces: spaces };
+  }
+  function build(input) {
+    input = input || {};
+    var k = input.knowledge, asOf = input.asOf;
+    if (!isDate(asOf)) throw new Error('A valid asOf date is required');
+    if (!k || !Array.isArray(k.areas)) throw new Error('Guide knowledge is required');
+    var progress = clean(input.progress), answers = obj(input.answers);
+    var facts = { answers: Object.assign({}, answers, progress.blanks) };
+
+    /* Each part reads what came before it from `c` and adds what it gives. */
+    var c = { input: input, k: k, asOf: asOf, progress: progress, answers: answers, facts: facts };
+    Object.assign(c, menuPart(c));
+    Object.assign(c, journeyPart(c));
+    Object.assign(c, requirementsPart(c));
+    Object.assign(c, calendarPart(c));
+    Object.assign(c, purchasesPart(c));
+    Object.assign(c, visionPart(c));
+    Object.assign(c, spacesPart(c));
+    var shop = c.shop, money = c.money, spaces = c.spaces, vision = c.vision, menu = c.menu, timing = c.timing, readiness = c.readiness, start = c.start, opening = c.opening, assumed = c.assumed,
+      areas = c.areas, nextArea = c.nextArea, next = c.next, blanks = c.blanks, homeBlanks = c.homeBlanks, thisWeek = c.thisWeek, events = c.events,
+      comply = c.comply, complySummary = c.complySummary, board = c.board, official = c.official, insurers = c.insurers;
     return {
       shop: shop, money: money, conflicts: shop.conflicts.slice(), spaces: spaces, stack: buildStack(shop, answers), vision: vision, log: progress.log.slice(), roleWord: ROLE_WORDS[answers.role] || '',
       version: VERSION, format: FORMAT, newerPlan: newer(input.progress), knowledgeId: k.id, asOf: asOf, menu: menu, timing: timing, readiness: readiness, startedOn: start, openingDate: opening, openingAssumed: assumed,
       weeksToOpening: opening ? Math.max(0, Math.ceil(daysBetween(asOf, opening) / 7)) : null,
       areas: areas, litCount: areas.filter(function (a) { return a.done; }).length,
       nextAreaId: nextArea ? nextArea.id : '', next: next, blanks: blanks, homeBlanks: homeBlanks, thisWeek: thisWeek, events: events,
-      comply: (vision.implications.requirements = complySummary.total, vision.implications.requirementsToConfirm = complySummary.total - complySummary.onFile, comply), complySummary: complySummary, board: board, official: official, insurers: insurers, practiceName: progress.blanks.practice_name || ''
+      comply: comply, complySummary: complySummary, board: board, official: official, insurers: insurers, practiceName: progress.blanks.practice_name || ''
     };
   }
 
@@ -1371,11 +1414,21 @@
   function serviceOf(knowledge, id) { return arr(knowledge.services).find(function (sv) { return sv.id === id; }) || null; }
   function touched(p, asOf) { if (p.vision.savedOn && isDate(asOf)) p.vision.revisedOn = asOf > p.vision.savedOn ? asOf : p.vision.savedOn; }
   /* Where a service stands: the furthest ahead of its ticked treatments, else what she set for it. */
+  /* Where a service stands (register E-21: written once, used by build and by the change log).
+     What she set for the category is a shared default; a treatment she set herself keeps its own
+     intent, and once treatments are ticked the service stands where the furthest ahead of them stands. */
+  function baseIntent(m) { return m.intent || (m.place === 'later' ? 'later' : m.place === 'now' ? 'open' : ''); }
+  function intentsOf(m, ticked) {
+    var def = baseIntent(m) || 'open', tIntent = Object.create(null);
+    ticked.forEach(function (t) { tIntent[t] = obj(m.tIntent)[t] || def; });
+    var standing = ticked.length ? ticked.reduce(function (best, t) { return RANK[tIntent[t]] > RANK[best] ? tIntent[t] : best; }, 'later') : def;
+    return { def: def, tIntent: tIntent, standing: standing };
+  }
+  /* For the change log: a service nothing was set for is 'unset', not 'open'. */
   function standingOf(m) {
     if (m.removed) return 'remove';
-    var base = m.intent || (m.place === 'later' ? 'later' : m.place === 'now' ? 'open' : ''), ticked = arr(m.treatments);
-    if (!ticked.length) return base || 'unset';
-    return ticked.reduce(function (best, t) { var v = obj(m.tIntent)[t] || base || 'open'; return RANK[v] > RANK[best] ? v : best; }, 'later');
+    var ticked = arr(m.treatments);
+    return ticked.length ? intentsOf(m, ticked).standing : baseIntent(m) || 'unset';
   }
   function place(m, intent) { delete m.removed; m.added = true; m.intent = intent; m.place = intent === 'open' ? 'now' : 'later'; }
   /* What she intends for a whole service: open with it, considering it, or later. For a service
@@ -1430,13 +1483,18 @@
   /* ---- What she is drawn to ---- */
   function prefKeys(knowledge) { var keys = []; arr(knowledge.brands).forEach(function (b) { if (keys.indexOf(b.key) < 0) keys.push(b.key); }); return keys; }
   /* The group a key belongs to: the key itself when it is a group, else the group of that treatment. */
-  function prefGroup(knowledge, key) {
-    var keys = prefKeys(knowledge); if (keys.indexOf(key) >= 0) return key;
+  /* Which preference group a key belongs to (register E-21: written once, used by build and by setPreference).
+     A group key is itself. A treatment about one machine files under that machine's group; any other
+     treatment files under the group its service's own choice answers, when that group exists. */
+  function serviceGroupNeed(sv) { return sv ? sv.preferNeed || sv.systemNeed || '' : ''; }
+  function groupFor(knowledge, keys, key) {
+    if (keys.indexOf(key) >= 0) return key;
     var t = arr(knowledge.treatments).find(function (x) { return x.id === key; }); if (!t) return '';
     if (t.need && keys.indexOf(t.need) >= 0) return t.need;
-    var sv = serviceOf(knowledge, t.service), need = sv ? sv.preferNeed || sv.systemNeed || '' : '';
+    var need = serviceGroupNeed(serviceOf(knowledge, t.service));
     return keys.indexOf(need) >= 0 ? need : '';
   }
+  function prefGroup(knowledge, key) { return groupFor(knowledge, prefKeys(knowledge), key); }
   function prefAllowed(knowledge, group) {
     var entries = arr(knowledge.brands).filter(function (b) { return b.key === group; }), need = arr(knowledge.needs).find(function (n) { return n.id === group; }) || null;
     return { need: need, brands: entries.map(function (b) { return b.id; }), offers: entries.reduce(function (list, b) { return list.concat(arr(b.offers).map(function (o) { return o.id; })); }, []),
@@ -1536,12 +1594,31 @@
       if (path === 'know' || path === 'discover') p.vision.path = path;
     });
   }
+  /* One question, one build of her plan. While a public question is being answered (a fit, every fit for a need,
+     relief, attention, a transition, a preview), the guide built from one input object is kept and reused; it is
+     dropped when the answer is returned, so nothing can go stale between questions. The engine never changes an
+     input or a built guide, so reuse gives exactly the answer a fresh build would. */
+  var session = null;
+  function built(input) {
+    if (session && session.has(input)) return session.get(input);
+    var g = build(input);
+    if (session) session.set(input, g);
+    return g;
+  }
+  function oneQuestion(fn) {
+    return function () {
+      var mine = !session, args = arguments;
+      if (mine) session = new Map();
+      try { return fn.apply(null, args); } finally { if (mine) session = null; }
+    };
+  }
+
   /* What one change would do to her money, before she commits to it. Nothing is saved. `change` receives a copy
      of her progress and returns the progress as it would be: the same engine calls a screen makes on save.
      The answer keeps the six kinds apart, and names what the change would leave unresolved. */
   function preview(input, change) {
     input = obj(input);
-    var before = build(input), next = typeof change === 'function' ? normalize(change(normalize(input.progress))) : normalize(input.progress);
+    var before = built(input), next = typeof change === 'function' ? normalize(change(normalize(input.progress))) : normalize(input.progress);
     var after = build(Object.assign({}, input, { progress: next }));
     var sum = function (g) {
       var m = g.money;
@@ -1626,7 +1703,7 @@
      `knownOnly` is true while other costs in her plan are still unknown: "fits" then means "fits what is known". */
   function fit(input, needId, productId) {
     input = input || {};
-    var k = input.knowledge, asOf = input.asOf, g = build(input);
+    var k = input.knowledge, asOf = input.asOf, g = built(input);
     var n = g.shop.needs.find(function (x) { return x.id === needId; }), prod = n ? arr(n.products).find(function (x) { return x.id === productId; }) : null;
     if (!n || !prod) return null;
     var pr = prod.price, m = g.money, round = function (v) { return Math.round(v * 100) / 100; };
@@ -1658,7 +1735,7 @@
   }
   /* Every product offered for one need, each with its indicator, in the order her list shows them. */
   function fitAll(input, needId) {
-    var g = build(input || {}), n = g.shop.needs.find(function (x) { return x.id === needId; });
+    var g = built(input || {}), n = g.shop.needs.find(function (x) { return x.id === needId; });
     return n ? arr(n.products).map(function (q) { return fit(input, needId, q.id); }) : [];
   }
 
@@ -1667,7 +1744,7 @@
      Lower-priced products are not listed here: suitability is not on record yet, and price alone is no reason. */
   function relief(input) {
     input = input || {};
-    var k = input.knowledge, asOf = input.asOf, g = build(input), m = g.money, round = function (v) { return Math.round(v * 100) / 100; };
+    var k = input.knowledge, asOf = input.asOf, g = built(input), m = g.money, round = function (v) { return Math.round(v * 100) / 100; };
     var out = { capital: m.capital, known: m.known, estimated: m.estimated, committed: m.committed, over: m.left !== null && m.left < 0 ? round(-m.left) : 0,
       overWithEstimates: m.leftAfterEstimates !== null && m.leftAfterEstimates < 0 ? round(-m.leftAfterEstimates) : 0,
       toCoverKnown: round(m.known), toCoverWithEstimates: round(m.known + m.estimated), knownOnly: !m.complete, later: [] };
@@ -1692,7 +1769,7 @@
   var SEVERITY = { critical: 0, caution: 1, informational: 2 };
   function attention(input) {
     input = input || {};
-    var k = input.knowledge, g = build(input), m = g.money, progress = clean(input.progress), out = [];
+    var k = input.knowledge, g = built(input), m = g.money, progress = clean(input.progress), out = [];
     var since = progress.vision.revisedOn || progress.vision.savedOn || '';
     var round = function (v) { return Math.round(v * 100) / 100; };
     // `area` is the candle a situation belongs to: her vision, or '' for her money, which belongs to every candle.
@@ -1744,7 +1821,7 @@
   var STEP_ORDER = ['quote-expired', 'quote-needed', 'model-stretches', 'budget-shortfall', 'no-budget'];
   function transition(input, areaId) {
     input = input || {};
-    var g = build(input), list = attention(input), area = areaId === 'vision' ? null : arr(g.areas).find(function (a) { return a.id === areaId; }) || null;
+    var g = built(input), list = attention(input), area = areaId === 'vision' ? null : arr(g.areas).find(function (a) { return a.id === areaId; }) || null;
     if (areaId !== 'vision' && !area) return null;
     var names = function (xs) { return arr(xs).map(function (x) { return x.name; }); };
     var accomplished = areaId === 'vision'
@@ -1768,5 +1845,5 @@
     };
   }
 
-  return { VERSION: VERSION, FORMAT: FORMAT, newer: newer, fit: fit, fitAll: fitAll, relief: relief, attention: attention, transition: transition, emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, saveVision: saveVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: preview, previewOpening: previewOpening, setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
+  return { VERSION: VERSION, FORMAT: FORMAT, newer: newer, fit: oneQuestion(fit), fitAll: oneQuestion(fitAll), relief: oneQuestion(relief), attention: oneQuestion(attention), transition: oneQuestion(transition), emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, saveVision: saveVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: oneQuestion(preview), previewOpening: oneQuestion(previewOpening), setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
 });

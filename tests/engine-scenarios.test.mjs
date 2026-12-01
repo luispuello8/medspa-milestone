@@ -371,3 +371,24 @@ test('her state changes where we send her, and an unlisted state gets a director
   assert.deepEqual([tx.official, tx.board.label], [null, 'Find your nursing board']);
   assert.deepEqual(comply(tx), comply(ma), 'what she must have in place is asked the same way in every state');
 });
+
+test('a lease is a field, never a word in its description (register E-22)', () => {
+  const lease = K.catalog.records.find(r => r.id === 'MMV-014');
+  assert.equal(lease.terms, 'lease');
+  assert.equal(G.price(lease).kind, 'lease');
+  // "Please call" or "new release" is not a lease: only the field decides.
+  const cash = { ...K.catalog.records.find(r => r.id === 'MMV-012'), basis: 'Listed price; please call for a new release date' };
+  assert.notEqual(G.price(cash).kind, 'lease');
+  // A description that speaks of a lease without the field is refused, so a lease can never pass as a cash price.
+  const K4 = JSON.parse(JSON.stringify(K)); K4.catalog.records.find(r => r.id === 'MMV-012').basis = '36-month lease';
+  assert.match(G.validateKnowledge(K4).errors.join(' '), /MMV-012: its basis speaks of a lease/);
+  const K5 = JSON.parse(JSON.stringify(K)); K5.catalog.records.find(r => r.id === 'MMV-012').terms = 'rent';
+  assert.match(G.validateKnowledge(K5).errors.join(' '), /MMV-012: terms must be "lease"/);
+  // A lease whose term was not recorded is still a lease, with nothing assumed about the months.
+  const open = G.price({ ...lease, leaseMonths: undefined });
+  assert.deepEqual([open.kind, open.months, open.payments], ['lease', null, null]);
+});
+
+test('which services count as medical lives with the services, not in the engine (register E-22)', () => {
+  assert.deepEqual(K.services.filter(s => s.medical).map(s => s.id).sort(), ['devices', 'inject', 'micro']);
+});
