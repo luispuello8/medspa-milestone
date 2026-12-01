@@ -78,3 +78,19 @@ test('money she already ordered is not counted as freed by moving a service to l
   const r = G.relief(input(a, ordered));
   assert.ok(!r.later.some(x => x.service === 'skin' && x.frees > 0), 'an order stands whatever she does with the service');
 });
+
+test('a hypothetical replacement for a committed item does not inherit its budget fit', () => {
+  const a=A(), p=G.setBuy(opened(a,30000),K,'chair',{product:'MMV-027',status:'ordered',quote:400},TODAY);
+  const f=G.fit(input(a,p),'chair','MMV-028');
+  assert.deepEqual([f.state,f.reason,f.leftAfter],['confirm','recorded-item',null]);
+});
+
+
+test('a listed amount without a confirmed source stays neutral even with investment left', () => {
+  const answers = A();
+  const progress = opened(answers, 50000);
+  const knowledge = structuredClone(K);
+  knowledge.catalog.records.find(record => record.id === 'MMV-027').onPage = false;
+  const result = G.fit({answers, progress, knowledge, asOf: TODAY}, 'chair', 'MMV-027');
+  assert.deepEqual([result.state, result.reason], ['confirm', 'unconfirmed']);
+});

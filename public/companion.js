@@ -83,11 +83,15 @@
   function vmark(rec, cls) {
     if (!rec) return '';
     var local = LOCAL_MARK[rec.vendor];
-    return '<span class="a-mark ' + (cls || '') + '" title="' + esc(rec.vendor) + '">' + (local || '<b aria-hidden="true">' + esc(initials(rec.vendor)) + '</b>' + (rec.mark ? '<img src="' + esc(rec.mark) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-asset>' : '')) + '</span>';
+    return '<span class="a-mark ' + (cls || '') + '" title="' + esc(rec.vendor) + '">' + (local || '<b aria-hidden="true">' + esc(initials(rec.vendor)) + '</b>') + '</span>';
   }
   /* Our own pictures, one per kind of item (a manual bed, a stack of linens), never a maker's photo.
      To add one: put the file in public/images/items and list it here. The link beside it goes to the real product. */
-  var PICTURES = {};
+  var PICTURES = {
+    'bed-manual':'/images/items/bed.webp', 'bed-electric':'/images/items/bed.webp',
+    'task-light':'/images/items/task-light.webp', stool:'/images/items/stool.webp',
+    linens:'/images/items/linens.webp', trolley:'/images/items/trolley.webp', storage:'/images/items/storage.webp'
+  };
   var CAT_PIC = { 'Task lighting': 'task-light', 'Practitioner stools': 'stool', 'Storage trolleys': 'trolley', 'Closed storage': 'storage', 'Linens and covers': 'linens', 'Medical microneedling': 'microneedling-device', 'Hydro facial systems': 'hydro-machine', 'Branded facial systems': 'hydro-machine', 'Facial equipment': 'facial-machine', 'LED therapy': 'led-panel' };
   var ART_PIC = { bed: 'bed-manual', lamp: 'task-light', stool: 'stool', trolley: 'trolley', cabinet: 'storage', linens: 'linens', bottles: 'skincare', pen: 'microneedling-device', machine: 'facial-machine', panel: 'led-panel' };
   /* Which picture stands for a record: equipment has one, software does not (it shows the company's mark). */
@@ -98,7 +102,7 @@
      so there is never an empty box or a stuck spinner. */
   function photo(rec, artName, cls) {
     var src = picOf(rec, artName), has = !!src;
-    return '<span class="a-photo ' + (has ? 'is-loading ' : 'is-art ') + (cls || '') + '">' + art(artName) + (has ? '<img src="' + esc(src) + '" alt="Illustration of this kind of item" loading="lazy" decoding="async" data-asset>' : '') + '</span>';
+    return '<span class="a-photo ' + (has ? 'is-loading ' : 'is-art ') + (cls || '') + '">' + art(artName) + (has ? '<img src="' + esc(src) + '" alt="AI-generated example of this kind of item" loading="lazy" decoding="async" data-asset>' : '') + '</span>';
   }
   document.addEventListener('load', function (e) { var t = e.target; if (t && t.matches && t.matches('img[data-asset]')) { t.parentNode.classList.remove('is-loading'); t.parentNode.classList.add('is-loaded'); } }, true);
   document.addEventListener('error', function (e) { var t = e.target; if (t && t.matches && t.matches('img[data-asset]')) { var p = t.parentNode; t.remove(); p.classList.remove('is-loading'); } }, true);
@@ -131,12 +135,13 @@
      change only what the companion owns, and write it back. */
   /* A newer version of the app saved this plan, in another tab or after an update. This copy does not know
      everything in it, so it writes nothing over it and asks her to reload. */
-  var outdatedTold = false;
+  var outdatedTold = false, changedInAnotherTab = false;
   function outdated() {
     var newer = false;
     try { var p = real ? readPlan() : null; newer = !!(G.newer && ((p && p.work && G.newer(p.work.guide)) || G.newer(state.guide))); } catch (e) { newer = false; }
     if (newer && !outdatedTold) { outdatedTold = true; toast('Your plan was saved by a newer version. Reload to keep working.', 'Reload', function () { location.reload(); }); }
-    return newer;
+    if (changedInAnotherTab && !newer) toast('This plan changed in another tab. Reload before saving.', 'Reload', function () { location.reload(); });
+    return newer || changedInAnotherTab;
   }
   function save(quiet) {
     if (outdated()) return;
@@ -751,7 +756,12 @@
         var whoBtn = t.closest('[data-who]');
         if (whoBtn) { state.guide = G.assignStep(state.guide, GK, s.id, whoBtn.dataset.who); save(true); page.querySelectorAll('[data-who]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === whoBtn)); }); toast(whoBtn.dataset.who ? 'Given to ' + whoBtn.dataset.who + '. Send their list from Practice.' : 'Back with you.'); return; }
         var tier = t.closest('[data-tier]');
-        if (tier) { state.guide = G.setBuy(state.guide, GK, as.need, { product: tier.dataset.tier }, today()); save(true); buzz(8); var kept = page.scrollTop; show(true); var np = body.querySelector('.c-page:last-child'); if (np) np.scrollTop = kept; return; }
+        if (tier) {
+          const need = needOf(guide(), as.need);
+          if (hasRecordedItem(need)) { toast('Your recorded item stays in place.'); return; }
+          window.MMVisionMoney.preview(host, need.title, p=>G.setBuy(p,GK,as.need,{product:tier.dataset.tier},today()),()=>show(true));
+          return;
+        }
         if (t.closest('[data-add-space]')) { var usedIds = guide().spaces.items.map(function (x) { return x.id; }), free = ['s1', 's2', 's3', 's4'].find(function (i2) { return usedIds.indexOf(i2) < 0; }); if (free) { state.guide = G.setSpace(state.guide, free, {}); save(true); redraw('.sp-box', spacesBlock(guide())); var fresh2 = page.querySelector('[data-space="' + free + '"] [data-sp=name]'); if (fresh2) fresh2.focus(); } return; }
         var spCard = t.closest('[data-space]');
         if (spCard && t.closest('button')) {
@@ -973,11 +983,23 @@
       (aside.length ? '<section class="b-group"><header class="b-group-head"><h2>Set aside</h2><span>Off your budget</span></header><div class="b-list">' + aside.map(needRow).join('') + '</div></section>' : '') + '</div>';
   }
 
+  function hasRecordedItem(q) {
+    return !!q && (q.fromAnswers || q.committed || q.buy?.status === 'owned' || q.buy?.quote != null || q.buy?.paid != null);
+  }
   /* One need, as a sheet: where its purchase stands, what to do next, and the checked options. */
   var TRACK = [['researching', 'In plan'], ['quoted', 'Quoted'], ['ordered', 'Ordered'], ['received', 'Received']];
   function needSheet(id) {
     var layer = openLayer('sheet', 'Item', '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body"></div>'), form = '';
-    function buy(patch, said) { state.guide = G.setBuy(state.guide, GK, id, patch, today()); if (patch.status === 'received') toInventory(needOf(guide(), id)); save(); buzz(12); form = ''; refreshBelow(); if (said) toast(said); }
+    function buy(patch, said) {
+      const need = needOf(guide(), id);
+      if (hasRecordedItem(need) && patch.product && (patch.product !== need.buy?.product || patch.name !== need.buy?.name)) {
+        toast('Your recorded item stays in place. Compare the new option separately.'); return;
+      }
+      window.MMVisionMoney.preview(host,need.title,plan => G.setBuy(plan,GK,id,patch,today()),function () {
+        if (patch.status === 'received') { toInventory(needOf(guide(), id)); save(true); }
+        form = ''; refreshBelow(); if (said) toast(said);
+      });
+    }
     layer._render = function () {
       var g = guide(), q = needOf(g, id); if (!q) return;
       var b = q.buy || {}, committed = q.state === 'ordered' || q.state === 'received', step = Math.max(0, TRACK.findIndex(function (t) { return t[0] === (q.state === 'awaiting' ? 'researching' : q.state); }));
@@ -1018,12 +1040,17 @@
       var p = t.closest('[data-product]') || t.closest('[data-product-open]'); if (p) { var pid = p.dataset.product || p.dataset.productOpen; if (pid) productSheet(pid, id); return; }
       var cand = t.closest('[data-cand]');
       if (cand && t.closest('[data-cpick]')) {
-        var cid = cand.dataset.cand, cq = (q.candidates.find(function (c) { return c.id === cid; }) || {}).quote;
-        var d0 = q.decision ? decisionOf(guide(), q.decision) : null, o0 = d0 ? d0.options.find(function (o) { return o.product && o.product.id === cid; }) : null, r0 = guide().shop.index[cid];
-        if (d0 && d0.status === 'open') state.guide = G.choose(state.guide, GK, d0.id, o0 ? o0.id : 'other', today(), o0 ? '' : r0.vendor + ' ' + r0.product);
-        state.guide = G.setBuy(state.guide, GK, id, { product: cid }, today());
-        if (typeof cq === 'number') state.guide = G.setBuy(state.guide, GK, id, { quote: cq }, today());
-        save(); buzz(12); form = ''; refreshBelow(); toast('Chosen: ' + r0.vendor.split(' / ')[0] + ' ' + r0.product + (typeof cq === 'number' ? ', at the ' + money2(cq) + ' they quoted.' : '. Record their quote when it arrives.')); return;
+        if (hasRecordedItem(q)) { toast('Your recorded item stays in place. You can keep comparing these options.'); return; }
+        const cid = cand.dataset.cand, candidate = q.candidates.find(c => c.id === cid);
+        const decision = q.decision ? decisionOf(guide(),q.decision) : null;
+        const option = decision?.options.find(o => o.product?.id === cid);
+        const record = guide().shop.index[cid];
+        window.MMVisionMoney.preview(host, 'Choose '+record.product, function (plan) {
+          if (decision?.status === 'open') plan = G.choose(plan,GK,decision.id,option?.id || 'other',today(),option ? '' : record.vendor+' '+record.product);
+          plan = G.setBuy(plan,GK,id,{product:cid},today());
+          return candidate?.quote != null ? G.setBuy(plan,GK,id,{quote:candidate.quote,quotedOn:candidate.quotedOn,validUntil:candidate.validUntil},today()) : plan;
+        }, refreshBelow);
+        return;
       }
       if (cand && t.closest('[data-cdrop]')) { state.guide = G.setCandidate(state.guide, GK, id, cand.dataset.cand, null); save(true); layer._render(); return; }
       var fo = t.closest('[data-form-open]'); if (fo) { form = fo.dataset.formOpen; layer._render(); var first = layer.querySelector('.b-form input'); if (first) first.focus(); return; }
@@ -1076,9 +1103,9 @@
         (pr.promo ? '<p class="b-promo">We budget at the regular price. Promotions end, and a lower price is a bonus, not a plan.</p>' : '') +
         sections.map(function (s) { return '<section class="b-sec"><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p></section>'; }).join('') + supplyHtml +
         '<a class="c-link b-source" href="' + esc(r.source) + '" target="_blank" rel="noopener noreferrer">See it on ' + esc(r.vendor.split(' / ')[0]) + '’s site' + OUT + '</a>' +
-        (pic(r) ? '<p class="s-fine">The picture shows this kind of item. See the real one on ' + esc(r.vendor.split(' / ')[0]) + '’s site.</p>' : '');
+        (pic(r) ? '<p class="s-fine">AI-generated example. See the exact model on ' + esc(r.vendor.split(' / ')[0]) + '’s site.</p>' : '');
       var foot = layer.querySelector('.b-bar'), priceHtml = '<div class="b-bar-price">' + priceLine(p) + '<small>' + (pr.kind === 'quote' ? 'Counted as unknown' : pr.promo ? 'Regular ' + money(pr.upfront) : 'Regular listed price') + '</small></div>';
-      if (p.chosen) foot.innerHTML = '<div class="b-bar-price"><span class="b-price">' + esc(STATUS[q.state]) + '</span><small>' + esc(needSub(q).split(' · ')[0]) + '</small></div><div class="b-bar-acts">' + (committed ? '' : '<button type="button" class="c-text" data-remove>Remove</button>') + '<span class="b-bought">' + TICK + 'In your plan</span></div>';
+      if (p.chosen) foot.innerHTML = '<div class="b-bar-price"><span class="b-price">' + esc(STATUS[q.state]) + '</span><small>' + esc(needSub(q).split(' · ')[0]) + '</small></div><div class="b-bar-acts">' + (hasRecordedItem(q) ? '' : '<button type="button" class="c-text" data-remove>Remove</button>') + '<span class="b-bought">' + TICK + 'In your plan</span></div>';
       else if (committed || q.state === 'waits') foot.innerHTML = priceHtml + '<span class="b-bar-note">' + (committed ? 'You already ordered a ' + esc(lower(q.title)) : 'Waits on your menu') + '</span>';
       else foot.innerHTML = priceHtml + '<div class="b-bar-acts">' + (q.candidates.some(function (c) { return c.id === r.id; }) ? '<span class="b-bar-note">In your comparison</span>' : q.candidates.length < 3 ? '<button type="button" class="c-text" data-compare>Compare</button>' : '') + '<button type="button" class="c-btn" data-plan>' + (q.product ? 'Swap this in' : 'Add to my plan') + '</button></div>';
     };
@@ -1087,7 +1114,7 @@
       var g = guide(), hit = find(g); if (!hit) return;
       var q = hit.need, r = hit.product.record;
       if (e.target.closest('[data-plan]')) {
-        if (q.committed || q.fromAnswers || q.buy?.status === 'owned' || q.buy?.paid != null || q.buy?.quote != null) {
+        if (hasRecordedItem(q)) {
           toast('Your recorded item stays in place. Save this model to your comparison instead.'); return;
         }
         var d = q.decision ? decisionOf(g,q.decision) : null;
@@ -1099,7 +1126,9 @@
         return;
       }
       if (e.target.closest('[data-compare]')) { state.guide = G.setCandidate(state.guide, GK, q.id, r.id, {}); save(true); toast('Added to your comparison. Record what they quote you.'); close(); return; }
-      if (e.target.closest('[data-remove]')) { state.guide = G.setBuy(state.guide, GK, q.id, { status: 'open' }, today()); save(true); layer._render(); refreshBelow(); toast('Removed from your plan.'); }
+      if (e.target.closest('[data-remove]') && !hasRecordedItem(q)) {
+        window.MMVisionMoney.preview(host,'Remove '+r.product,p=>G.setBuy(p,GK,q.id,{status:'open'},today()),refreshBelow);
+      }
     });
   }
   /* Practice: copy a brand colour, download the simple logo. */
@@ -1517,7 +1546,10 @@
   stage.addEventListener('input', onMoneyInput);
   window.addEventListener('resize', movePill);
   /* Another tab (the earlier workspace) may change the same plan. Pick it up rather than overwrite it. */
-  window.addEventListener('storage', function (e) { if (real && e.key === PLAN_KEY && !stack.length) { state = load(); render(); } });
+  window.addEventListener('storage', function (e) { if (real && e.key === PLAN_KEY) {
+      if (stack.length) { changedInAnotherTab = true; }
+      else { changedInAnotherTab = false; state = load(); render(); }
+    } });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
   history.replaceState({ layer: 0 }, '');
   if(/^app\./.test((window.location&&window.location.hostname)||'')&&document.querySelectorAll)document.querySelectorAll('a[href="/"]').forEach(function(a){a.setAttribute('href','https://medspamilestone.com/');});

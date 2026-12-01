@@ -1,7 +1,6 @@
 name: Monthly knowledge audit
 on:
-  schedule:
-    - cron: '17 12 1 * *'
+  workflow_call:
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,6 +14,9 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: test
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -22,6 +24,7 @@ jobs:
         run: |
           npm test
           npm run guide:check
+          npm run knowledge:check
       - name: Install browser for audit
         run: |
           npm install --no-save --package-lock=false playwright-core@1.52.0
@@ -43,11 +46,11 @@ jobs:
           if [ -f previous-audit/audit.json ]; then
             node scripts/verify-research.mjs --audit research-output/audit.json --previous previous-audit/audit.json
           else
-            node scripts/verify-research.mjs --audit research-output/audit.json
+            node scripts/verify-research.mjs --audit research-output/audit.json --previous knowledge/research/audits/2026-11-30-live.json
           fi
           node scripts/knowledge-center.mjs --audit research-output/audit.json --out research-output/knowledge-center.html
           git diff --exit-code -- knowledge public
-      - name: Upload internal audit report
+      - name: Upload public-source review artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -55,3 +58,6 @@ jobs:
           path: research-output/
           retention-days: 90
           if-no-files-found: warn
+      - name: Keep an unreachable audit out of successful baselines
+        run: |
+          node -e "const {summary:s}=require('./research-output/audit.json'); if (!(s.unchanged || s.changed || s.moved)) throw Error('No sources verified. Keep the previous successful baseline.')"

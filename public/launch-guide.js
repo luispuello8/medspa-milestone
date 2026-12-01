@@ -1613,6 +1613,9 @@
     var pr = prod.price, m = g.money, round = function (v) { return Math.round(v * 100) / 100; };
     var out = { need: needId, product: productId, state: 'confirm', reason: '', amount: typeof pr.upfront === 'number' ? pr.upfront : null, monthly: typeof pr.monthly === 'number' ? pr.monthly : 0,
       committed: pr.kind === 'lease' && typeof pr.payments === 'number' ? pr.payments : 0, left: m.left, leftAfter: null, over: 0, knownOnly: !m.complete, chosen: !!prod.chosen };
+    if (n.state === 'waits' || n.state === 'deferred' || n.state === 'dropped') { out.reason = 'outside'; return out; }
+    if (!prod.chosen && (n.committed || n.state === 'owned' || n.buy && n.buy.quote !== null && n.buy.quote !== undefined)) { out.reason = 'recorded-item'; return out; }
+    if (n.quoteExpired && prod.chosen) { out.reason = 'expired-quote'; return out; }
     if (pr.kind === 'quote') { out.reason = 'quote'; return out; }
     if (m.capital === null) { out.reason = 'no-budget'; return out; }
     var look = prod.chosen ? null : preview(input, function (p) { return setBuy(p, k, needId, { product: productId }, asOf); });
@@ -1620,6 +1623,7 @@
     if (pr.kind === 'lease') { out.reason = 'lease'; return out; }
     if (prod.record && prod.record.partial === true) { out.reason = 'partial'; return out; }
     if (pr.stale) { out.reason = 'stale'; return out; }
+    if (!prod.record || prod.record.onPage !== true) { out.reason = 'unconfirmed'; return out; }
     if (out.leftAfter < 0) { out.state = 'stretches'; out.reason = 'over'; out.over = round(-out.leftAfter); }
     else { out.state = 'fits'; out.reason = 'within'; }
     return out;

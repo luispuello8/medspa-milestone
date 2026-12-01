@@ -80,3 +80,14 @@
 @keyframes ember-arrive{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:540px){.vm-kinds{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.ember-note img{animation:none}.mmv-product-rail,.mmv-rail{scroll-behavior:auto}}
+.vm-card>.mmv-picture{display:block;width:min(100%,220px);margin:10px auto}
+.ember-note .mmv-text{margin-left:auto}
+.mmv-menu-cover>.mmv-scene{width:100%;height:clamp(114px,26vw,190px);aspect-ratio:auto}
+.mmv-card-link::after{content:"";display:inline-block;width:.38em;height:.38em;border-top:1.5px solid;border-right:1.5px solid;transform:rotate(45deg);margin-left:.4em;vertical-align:.12em}
+.mmv-menu-cover-copy{position:relative;z-index:1}
+.vm-card{--mmv-rose:#87465f;--mmv-deep:#653348;--mmv-paper:#fffaf3;--mmv-blush:#f4e3e7}
+.vm-table th:first-child{width:48%}
+.vm-table td{white-space:nowrap;overflow-wrap:normal}
+.vm-breakdown{margin:12px 0 20px}
+.vm-breakdown summary{padding:8px 0;font-weight:600}
+@media(max-width:430px){.vm-table{font-size:.8rem}.vm-card .vm-table th:first-child{width:44%}.vm-card{padding:15px}.vm-table th,.vm-table td{padding:8px 2px}}

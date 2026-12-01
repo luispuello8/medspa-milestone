@@ -1,0 +1,14 @@
+{
+  "status": "draft_for_engine_review",
+  "contract": "docs/contracts/guidance.md",
+  "advice": [
+    {"area":"menu","subject":"research-pending","when":"The saved vision includes an unresearched opening service","text":"Give the equipment a working name. You can add a supplier quote when you have one."},
+    {"area":"business","subject":"scope-open","when":"A scope requirement remains unresolved","text":"Keep the board’s answer beside the service it covers so you can find it before booking."},
+    {"area":"space","subject":"room-unconfirmed","when":"The candidate space has unresolved requirements","text":"Take your equipment list to the viewing and ask the landlord about the room requirements."},
+    {"area":"digital","subject":"covered-by-tool","when":"A selected tool covers another software need","text":"Check what your current subscription includes before adding another one."},
+    {"area":"branding","subject":"working-name","when":"The founder has recorded a working name","text":"Use your working name on the draft menu. You can revise it as your practice takes shape."},
+    {"area":"suppliers","subject":"quote-expired","when":"An expired quote contributes an unknown cost","text":"Ask the supplier for a new written total and a date through which it is valid."},
+    {"area":"room","subject":"already-owned","when":"At least one item for the room is recorded as owned","text":"Start your room list with the equipment you already have."},
+    {"area":"opening","subject":"outstanding-requirements","when":"At least one opening requirement still needs confirmation","text":"Open the items still marked to confirm before setting your first appointment."}
+  ]
+}

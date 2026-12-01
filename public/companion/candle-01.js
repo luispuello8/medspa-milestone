@@ -115,6 +115,12 @@ layer.addEventListener('click',ev=>{
  if(cmd==='dismiss-tip'){host.keep('ember:'+id,true);redraw();return}
  if(cmd==='layout'){host.keep('candle01:list',!host.recall('candle01:list'));redraw();return}
  if(cmd==='plan-cost'){root.MMVisionMoney.planning(host,id,redraw);return}
+ if(cmd==='offer-detail') {
+  const v=M.vision(),group=M.group(v,M.find(v,active));
+  const offer=group?.brands.flatMap(b=>b.offers||[]).find(o=>o.id===id);
+  if(offer)host.openSheet(offer.name,V.offerDetails(offer),true);
+  return;
+ }
  if(cmd==='model-detail'){const [need,model]=id.split('|');host.openProduct(need,model);return}
  if(cmd==='view-money'||cmd==='view-build'||cmd==='view-need'){
   persistNav();busy=true;host.closeThen(layer,()=>{host.showTab(cmd==='view-money'?'money':'build');if(cmd==='view-need')host.openNeed(id)});return;

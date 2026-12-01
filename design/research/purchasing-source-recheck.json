@@ -1,0 +1,260 @@
+{
+  "asOf": "2026-12-01",
+  "method": "Unauthenticated HTTPS GET with certificate verification and visible HTML or PDF text matching. A partial match, blocker or redirect requires manual review. See source-specific evidence in the purchasing draft.",
+  "results": [
+    {
+      "source": "dec:aa-order",
+      "checkedOn": "2026-12-01",
+      "http": 200,
+      "finalURL": "https://www.allerganaesthetics.com/providers/placing-an-order",
+      "matched": [
+        "After establishing an account with Allergan Aesthetics",
+        "Allergan Direct"
+      ],
+      "missing": [],
+      "status": "matched"
+    },
+    {
+      "source": "dec:aa-wac",
+      "checkedOn": "2026-12-01",
+      "http": 200,
+      "finalURL": "https://www.allerganaesthetics.com/content/dam/aa-corporate/us/en/disclosure/CT_WAC_Botox_Cosmetic_Feb_2024.pdf",
+      "matched": [
+        "Current as of February 2024",
+        "BOTOX COSMETIC 100 UNIT VIAL",
+        "BOTOX COSMETIC 50 UNIT VIAL"
+      ],
+      "missing": [],
+      "status": "matched"
+    },
+    {
+      "source": "dec:versa",
+      "checkedOn": "2026-12-01",
+      "http": 200,
+      "finalURL": "https://revanesse.com/wp-content/uploads/2024/06/PN13582-Rev-06-Revanesse-Versa-Professional-Directions-for-Use.pdf",
+      "matched": [
+        "Prollenium Medical Technologies",
+        "two sterile needles"
+      ],
+      "missing": [],
+      "status": "matched"
+    },
+    {
+      "source": "dec:candela-spec",
+      "checkedOn": "2026-12-01",
+      "http": 200,
+      "finalURL": "https://marketing.candelamedical.com/rs/620-HCU-218/images/PU07645EN-Rev-102-GentleMaxPro-Plus-GLX%20Product%20Brochure%20LR_EN.pdf",
+      "matched": [
+        "GentleMax Pro Plus",
+        "200-240 VAC"
+      ],
+      "missing": [],
+      "status": "matched"
+    },
+    {
+      "source": "dec:candela-part",
+      "checkedOn": "2026-12-01",
+      "http": 200,
+      "finalURL": "https://shop.candelamedical.com/products/dcd-hand-piece-medium-spot-gmpp",
+      "matched": [
+        "7123-CE-0632",
+        "Sign in to Continue"
+      ],
+      "missing": [],
+      "status": "matched"
+    },
+    {
+      "source": "dec:sciton",
+      "checkedOn": "2026-12-01",
+      "status": "unavailable",
+      "errorClass": "HTTPError"
+    },
+    {
+      "source": "dec:vi",
+      "checkedOn": "2026-12-01",
+      "http": 200,
+      "finalURL": "https://vipeel.com/pages/vi-peel-faq",
+      "matched": [
+        "trained VI provider",
+        "Precision Plus"
+      ],
+      "missing": [],
+      "status": "matched"
+    },
+    {
+      "source": "dec:glymed-document",
+      "checkedOn": "2026-12-01",
+      "status": "unavailable",
+      "errorClass": "HTTPError"
+    },
+    {
+      "source": "dec:neo",
+      "checkedOn": "2026-12-01",
+      "status": "unavailable",
+      "errorClass": "HTTPError"
+    },
+    {
+      "source": "dec:btl-contact",
+      "checkedOn": "2026-12-01",
+      "http": 200,
+      "finalURL": "https://bodybybtl.com/request-info",
+      "matched": [
+        "BTL Industries",
+        "licensed practitioner"
+      ],
+      "missing": [],
+      "status": "matched"
+    },
+    {
+      "source": "dec:sisley",
+      "checkedOn": "2026-12-01",
+      "http": 200,
+      "finalURL": "https://zemits.com/products/zemits-sisley-2-0",
+      "matched": [
+        "030522",
+        "$2,890.00",
+        "$2,100.00",
+        "$2,230.00",
+        "24 air chambers"
+      ],
+      "missing": [],
+      "status": "matched"
+    },
+    {
+      "source": "dec:jolipeel",
+      "checkedOn": "2026-12-01",
+      "http": 200,
+      "finalURL": "https://zemits.com/products/zemits-jolipeel",
+      "matched": [
+        "104823",
+        "$1,290.00",
+        "$990.00",
+        "3-year warranty"
+      ],
+      "missing": [],
+      "status": "matched"
+    },
+    {
+      "source": "dec:dt-systems",
+      "checkedOn": "2026-12-01",
+      "status": "unavailable",
+      "errorClass": "HTTPError"
+    },
+    {
+      "source": "dec:dt-care",
+      "checkedOn": "2026-12-01",
+      "status": "unavailable",
+      "errorClass": "HTTPError"
+    },
+    {
+      "source": "dec:geneo",
+      "checkedOn": "2026-12-01",
+      "http": 200,
+      "finalURL": "https://glo2facial.com/pages/become-a-provider",
+      "matched": [
+        "24-Month Program",
+        "as low as $999/month",
+        "$1,099/month",
+        "2 Boxes of Consumables"
+      ],
+      "missing": [],
+      "status": "matched"
+    },
+    {
+      "source": "dec:quidion-lite-pro",
+      "checkedOn": "2026-12-01",
+      "http": 200,
+      "finalURL": "https://zemits.com/products/zemits-quidion-lite-pro",
+      "matched": [
+        "311239111",
+        "Cash price (pay in full)",
+        "$22,990.00",
+        "$19,200.00"
+      ],
+      "missing": [],
+      "status": "matched"
+    },
+    {
+      "source": "dec:quidion-ng",
+      "checkedOn": "2026-12-01",
+      "http": 200,
+      "finalURL": "https://zemits.com/products/zemits-quidion-ng",
+      "matched": [
+        "3112425",
+        "Cash price (pay in full)",
+        "$28,800.00",
+        "$23,040.00"
+      ],
+      "missing": [],
+      "status": "matched"
+    },
+    {
+      "source": "dec:duocratus-pro",
+      "checkedOn": "2026-12-01",
+      "http": 200,
+      "finalURL": "https://zemits.com/products/zemits-duocratus-pro",
+      "matched": [
+        "1119219",
+        "Cash price (pay in full)",
+        "$29,900.00",
+        "$23,920.00"
+      ],
+      "missing": [],
+      "status": "matched"
+    },
+    {
+      "source": "dec:light-expert-pro",
+      "checkedOn": "2026-12-01",
+      "http": 200,
+      "finalURL": "https://zemits.com/products/zemits-light-expert-pro",
+      "matched": [
+        "40625",
+        "Cash price (pay in full)",
+        "$17,900.00",
+        "$14,590.00"
+      ],
+      "missing": [],
+      "status": "matched"
+    },
+    {
+      "source": "dec:sc-124",
+      "checkedOn": "2026-12-01",
+      "http": 200,
+      "finalURL": "https://www.delasco.com/products/skin-therapeutic-mandelic-acid-30-4-oz-1",
+      "matched": [
+        "SC-124",
+        "$75.99"
+      ],
+      "missing": [],
+      "status": "matched"
+    },
+    {
+      "source": "dec:sc-106",
+      "checkedOn": "2026-12-01",
+      "http": 200,
+      "finalURL": "https://www.delasco.com/products/skin-therapeutic-glycolic-acid-30-4-oz",
+      "matched": [
+        "SC-106",
+        "$42.99"
+      ],
+      "missing": [],
+      "status": "matched"
+    },
+    {
+      "source": "dec:dbh-opening",
+      "checkedOn": "2026-12-01",
+      "http": 200,
+      "finalURL": "https://pro.dermaestheticsusa.com/collections/opening-packages",
+      "matched": [
+        "Discovery Treatment Kit",
+        "Wholesale Opening Package",
+        "Elite Opening Package",
+        "$250",
+        "$1,275",
+        "$3,600"
+      ],
+      "missing": [],
+      "status": "matched"
+    }
+  ]
+}

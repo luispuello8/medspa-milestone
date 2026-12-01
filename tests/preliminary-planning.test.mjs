@@ -290,3 +290,23 @@ test('a plan saved by engine 1.7.4 builds the same on this engine, apart from wh
     assert.ok(g.shop.planning.every(n => n.buy === null && n.cost.kind === 'none'), x.name + ': a planning line with nothing entered');
   }
 });
+
+test('a signed device lease stays in Money when its service is removed', () => {
+  const a=A({services:['skin']});
+  let p=G.setTreatmentIntent(opened(a),K,'trt:hydro','open',TODAY);
+  p=G.setBuy(p,K,'hydro',{product:'MMV-014',status:'ordered',paid:2999},TODAY);
+  p=G.setIntent(p,K,'skin','remove',TODAY);
+  const m=build(a,p).money;
+  assert.equal(m.actualPaid,2999);
+  assert.equal(m.committed,23976);
+  assert.equal(m.monthlyPlan,999);
+  assert.equal(m.commitments[0].total,26975);
+});
+
+test('an order at the listed price stays out of actual cash paid', () => {
+  const a=A(), p=G.setBuy(opened(a),K,'chair',{product:'MMV-027',status:'ordered'},TODAY);
+  const m=build(a,p).money;
+  assert.equal(m.actualPaid,0);
+  assert.equal(m.ordersAtList,479);
+  assert.equal(m.spent,479);
+});
