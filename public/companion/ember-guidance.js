@@ -4,7 +4,7 @@
   function nudge(host, id, text) {
     if (host.recall("ember:" + id)) return "";
     return (
-      '<aside class="ember-note"><img src="/images/ember/encouragement.svg" alt=""><p>' +
+      '<aside class="ember-note"><img src="/images/ember/default.svg" alt=""><p>' +
       host.esc(text) +
       '</p><button type="button" class="mmv-text" data-v-action="dismiss-tip" data-v-id="' +
       host.esc(id) +

@@ -64,7 +64,8 @@ function render(host,o={}){
  '<div class="mmc-scene">'+candleArt(id)+'<div class="mmc-scene-tools">'+
  (!reduced?'<button type="button" class="mmc-tool" data-mmc-skip>Skip animation</button>':'')+
  (soundAvailable?'<button type="button" class="mmc-tool" data-mmc-sound aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg><span data-mmc-sound-label>Play soft sound</span></button>':'')+
- '</div></div><div class="mmc-story"><p class="mmc-kicker">'+e(o.kicker||'Milestone complete')+'</p>'+
+ '</div></div><div class="mmc-story">'+
+ (o.ember?'<img src="/images/ember/celebration.svg" alt="" width="56" height="60">':'')+'<p class="mmc-kicker">'+e(o.kicker||'Milestone complete')+'</p>'+
  '<h1 id="'+id+'-heading" tabindex="-1">'+e(o.heading||'One step closer.')+'</h1>'+
  '<p class="mmc-lead">'+e(o.description||'Your progress is saved.')+'</p>'+
  roadArt(o.road,e)+(o.note?'<p class="mmc-note">'+e(o.note)+'</p>':'')+

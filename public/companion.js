@@ -1077,12 +1077,13 @@
   }
 
   /* One product, the way a listing shows a place: what it is, what it costs, what to check. */
-  function productSheet(recordId, needId) {
+  function productSheet(recordId, needId, fromVision) {
     var layer = openLayer('sheet', 'Product', '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body b-product"></div><footer class="b-bar"></footer>', 'is-tall');
     function find(g) { var hit = null; g.shop.needs.some(function (n) { if (needId && n.id !== needId) return false; var p = n.products.find(function (x) { return x.id === recordId; }); if (p) hit = { need: n, product: p }; return !!p; }); return hit; }
     layer._render = function () {
       var g = guide(), hit = find(g); if (!hit) return;
       var q = hit.need, p = hit.product, r = p.record, pr = p.price, supplies = (g.shop.supplies[r.id] || []).map(function (x) { return g.shop.index[x]; }).filter(Boolean), committed = q.state === 'ordered' || q.state === 'received';
+      var fit = host.fit(q.id, r.id);
       var facts = [];
       if (pr.kind === 'cash') { facts.push(['Regular price', money(pr.upfront)]); if (pr.promo !== null && pr.promo !== undefined) facts.push(['On promotion', money(pr.promo)]); }
       if (pr.kind === 'monthly') facts.push(['Each month', money2(pr.monthly)]);
@@ -1099,7 +1100,7 @@
       layer.querySelector('.c-panel').setAttribute('aria-label', r.vendor + ' ' + r.product);
       layer.querySelector('.b-product').innerHTML = '<div class="b-hero' + (pic(r) ? ' has-photo' : '') + '">' + photo(r, q.art, 'is-hero') + vmark(r, 'is-corner') + '</div>' +
         '<p class="c-eyebrow">' + esc(r.vendor) + ' · ' + esc(q.title) + '</p><h2 class="b-title">' + esc(r.product) + '</h2>' +
-        window.MMVisionMoney.fitLabel(host.fit(q.id,r.id)) + '<dl class="b-facts">' + facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' +
+        (fromVision ? window.MMVisionMoney.fitDetail(fit) : window.MMVisionMoney.fitLabel(fit)) + '<dl class="b-facts">' + facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' +
         (pr.promo ? '<p class="b-promo">We budget at the regular price. Promotions end, and a lower price is a bonus, not a plan.</p>' : '') +
         sections.map(function (s) { return '<section class="b-sec"><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p></section>'; }).join('') + supplyHtml +
         '<a class="c-link b-source" href="' + esc(r.source) + '" target="_blank" rel="noopener noreferrer">See it on ' + esc(r.vendor.split(' / ')[0]) + '’s site' + OUT + '</a>' +
@@ -1486,7 +1487,7 @@
     relief: () => G.relief(engineInput()),
     revision: () => JSON.stringify([state.guide, today(), real ? readPlan()?.work?.guide : null]),
     canWrite: () => !outdated(),
-    openProduct: (need,product) => productSheet(product,need), isSample: function () { return !real; }, firstName: function () { return state.firstName || ''; }, answers: function () { return copy(state.answers); },
+    openProduct: (need,product) => productSheet(product,need,true), isSample: function () { return !real; }, firstName: function () { return state.firstName || ''; }, answers: function () { return copy(state.answers); },
     /* change(fn): fn receives her current progress and returns the new progress from an engine call. */
     change: function (fn, quiet) { if (outdated()) return guide(); var next = fn(state.guide); if (next && typeof next === 'object') { state.guide = next; save(!!quiet); } return guide(); },
     remember: function (text) { session.decisions.push(String(text).slice(0, 80)); },

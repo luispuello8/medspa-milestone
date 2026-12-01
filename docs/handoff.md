@@ -3,6 +3,14 @@
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
 
+## 2026-12-01 · Candle 01 Ember expressions
+
+- Branch `chatgpt/ember-expressions`, based on Build 11 at `ebf35b5`. The branch tip identifies the reviewed change.
+- Default uses the original Guide illustration for welcome and encouragement. Celebration uses the original joyful artwork alongside the saved-vision candle. Three transparent illustrations are exported from the founder-reviewed expression sheet.
+- Candle 01 model details use the engine’s fit reason and shortfall for Thoughtful or Attention. The service scope question uses Caution. The founder can keep exploring. Shared companion shell files are released for integration.
+- All 400 automated tests and guide, knowledge and release checks passed locally. Chromium at 375 and 1280 px exercised all five expressions, decoded the artwork, and observed no page errors or sideways overflow. [Expression board](../design/review/ember-expressions/five-expressions.png) · [Phone budget detail](../design/review/ember-expressions/budget-on-phone.jpg).
+- For the next integrated build, retain the brand-return changes from PR 34 and check physical iPhone rendering. Default and Celebration still use the small original crops.
+
 ## 2026-12-01, ChatGPT: Candle 01 original illustrations and independent brand links
 
 - Candidate branch `chatgpt/candle-01-brand-illustrations` combines Build 10, Claude’s knowledge review and the asset inventory. See the branch tip for the commit. Proposed Build 11, engine 1.7.10, guide 19, library 11.

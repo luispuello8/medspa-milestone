@@ -18,7 +18,7 @@
   const note = (mood, words) =>
     '<div class="ember-note"><img alt="" src="/images/ember/' +
     mood +
-    '.svg"><p>' +
+    '.webp"><p>' +
     words +
     "</p></div>";
   function fitLabel(f) {
@@ -43,6 +43,17 @@
       (reasons[f.reason] || "Confirm cost") +
       "</small>"
     );
+  }
+  function fitDetail(fit) {
+    const label = fitLabel(fit);
+    if (fit?.reason === "over") {
+      return label + note("thoughtful", "With this model, known opening costs would be " +
+        currency(fit.over) + " over your budget. You can keep it in your vision.");
+    }
+    if (fit?.reason === "quote") {
+      return label + note("attention", "Ask the supplier for a quote. You can keep exploring while you wait.");
+    }
+    return label;
   }
   function button(host, label, act, id = "") {
     return (
@@ -139,7 +150,7 @@
       (relief
         ? '<section class="c-card vm-card"><h2>Keep the vision within reach</h2>' +
           note(
-            "caution",
+            "thoughtful",
             (relief.over
               ? "Known costs are " +
                 currency(relief.over) +
@@ -466,6 +477,7 @@
   }
   root.MMVisionMoney = {
     fitLabel,
+    fitDetail,
     overview,
     planning,
     investment,
