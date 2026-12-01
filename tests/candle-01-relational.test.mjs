@@ -260,7 +260,7 @@ test('what she uses up at every visit follows what she opens with, and never car
 
 test('every card has a drawing to fall back on, and a picture is only ever our own reviewed file', () => {
   const g = build(intent(start(), 'trt:hydro', 'open')), ART = ['skincare', 'kit', 'micro', 'hydro', 'led', 'supply', 'education', 'facial', 'device', 'consultation', 'body'];
-  g.vision.services.forEach(sv => { assert.ok(ART.includes(sv.art), sv.id); assert.equal(sv.image.kind,'representative_service'); assert.equal(sv.image.rights,'own'); sv.treatments.forEach(t => { assert.ok(ART.includes(t.art), t.id); assert.equal(t.image, null); }); });
+  g.vision.services.forEach(sv => { assert.ok(ART.includes(sv.art), sv.id); assert.equal(sv.image.kind,'representative_service'); assert.equal(sv.image.rights,'own'); sv.treatments.forEach(t => { assert.ok(ART.includes(t.art), t.id); assert.equal(t.image?.rights, 'own', t.id); assert.equal(t.image?.kind, 'representative_service', t.id); }); });
   g.vision.preferences.forEach(x => x.brands.forEach(b => {
     assert.ok(ART.includes(b.art), b.id); assert.equal(b.image, null, 'no mark has been reviewed yet, so none is shown');
     assert.equal(b.mark, undefined, 'and no address on another site is handed to a screen');
@@ -270,6 +270,7 @@ test('every card has a drawing to fall back on, and a picture is only ever our o
   assert.equal(JSON.stringify(K.brands).includes('cdn'), false);
   // When a picture is approved and saved in the repository, it arrives beside the thing it shows.
   const lib = clone(LIBRARY);
+  lib.assets = lib.assets.filter(a => a.subject !== 'trt:signature');
   lib.assets.push({ id: 'asset:circadia-mark', subject: 'brand:circadia', type: 'brand_mark', path: 'public/images/marks/circadia.svg', rights: 'reviewed', alt: 'Circadia', status: 'published' },
     { id: 'asset:elite', subject: 'prod:skinpen-elite', type: 'exact_model_thumbnail', path: 'public/images/products/skinpen-elite.webp', rights: 'reviewed', alt: 'SkinPen Precision Elite handpiece', status: 'published' },
     { id: 'asset:signature', subject: 'trt:signature', type: 'representative_service', path: 'public/images/treatments/signature.webp', rights: 'own', alt: 'A practitioner giving a facial', status: 'published' });
@@ -328,7 +329,7 @@ test('the library on disk is valid, and only published records reach the engine'
   assert.equal(JSON.stringify(joined).includes('538'), false, 'a figure that was not on the page is nowhere in what customers get');
   ['brands', 'menuPrices', 'consumables', 'systemSupplies', 'art', 'images'].forEach(part => assert.deepEqual(K[part], joined[part], part + ' in the compiled knowledge is exactly the join'));
   assert.equal(K.libraryId, LIBRARY.id);
-  assert.deepEqual(Object.keys(K.images).sort(), K.services.map(s=>s.id).sort(), 'only the six original service scenes are published');
+  assert.deepEqual(Object.keys(K.images).sort(), [...K.services, ...K.treatments].map(s=>s.id).sort(), 'each service and treatment has a reviewed scene');
   assert.equal(G.validateKnowledge(K).valid, true);
 });
 

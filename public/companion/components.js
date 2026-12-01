@@ -10,8 +10,16 @@
     const e=host.esc;
     const safeImage = im => im && ['own','reviewed'].includes(im.rights) && /^\/images\/[a-zA-Z0-9/_\-.]+$/.test(im.src) && !im.src.includes('..');
     const art = (r,key='skincare') => {const k=keys.has(r?.art)?r.art:keys.has(key)?key:'skincare';return `<svg class="mmv-art" viewBox="0 0 300 220" aria-hidden="true"><use href="/images/candle-01/art.svg#${k}"></use></svg>`;};
-    const pic=(r={},key='skincare')=>`<span class="mmv-picture">${art(r,key)}${safeImage(r.image)&&r.image.kind!=='brand_mark'?`<img class="mmv-real-image" src="${e(r.image.src)}" alt="${e(r.image.alt||r.name||'')}" loading="lazy" decoding="async">`:''}</span>`;
-    const visualLabel=(r={})=>safeImage(r.image)&&r.image.kind!=='brand_mark'?(r.image.label||''):'Representative illustration';
+    const illustratedKeys = new Set(['skincare','kit','micro','hydro','led','supply','facial','device','education']);
+    const hasPhoto = r => safeImage(r.image) && r.image.kind !== 'brand_mark';
+    function pic(r={}, key='skincare') {
+      const category = keys.has(r.art) ? r.art : key;
+      const image = hasPhoto(r) ? r.image : illustratedKeys.has(category)
+        ? {src:'/images/candle-01/illustrations/'+category+'.webp',alt:''} : null;
+      const photo = image ? `<img class="mmv-real-image" src="${e(image.src)}" alt="${e(image.alt||'')}" loading="lazy" decoding="async">` : '';
+      return `<span class="mmv-picture">${art(r,key)}${photo}</span>`;
+    }
+    const visualLabel=(r={})=>hasPhoto(r)?(r.image.label||''):'Illustration only';
     const mark=(r={})=>`<span class="mmv-mark">${safeImage(r.image)&&r.image.kind==='brand_mark'?`<img src="${e(r.image.src)}" alt="" loading="lazy" decoding="async">`:''}<span>${e(r.name||'')}</span></span>`;
     const shortDate=date=>{
       if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return '';
