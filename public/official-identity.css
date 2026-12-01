@@ -1,0 +1,3 @@
+.brand img.mm-official-logo,.logo img.mm-official-logo,.c-brand img.mm-official-logo{display:block;width:auto;height:59px;max-width:100%;object-fit:contain;border-radius:4px;filter:none}
+.c-brand img.mm-official-logo{height:44px}
+@media(max-width:620px){.brand img.mm-official-logo,.logo img.mm-official-logo{height:52px}}
