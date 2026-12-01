@@ -2,6 +2,13 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
+## 2026-11-30, ChatGPT: Candle 01 reopened, UI decision assistance candidate
+
+- **Branch:** `chatgpt/candle-01-reopen-decision-assistance`, based on `test` at `7121f7698990ee08e907438ca09e74f2733407c5` (Build 4, engine 1.7.3, guide 16, library 8). Founder requested reopening Candle 01 and fixes. Taking shared `public/companion.js` and `public/companion.html` only on this review branch, per Claude's E-12/E-13 request; release ownership for Claude review before integration.
+- **Changed:** visible intent controls, existing engine budget context, direct existing purchase links; Build and Money display the engine's queue, unresearched/partial/stale/expired costs and coverage. No assessment, engine, knowledge, saved-plan or production changes.
+- **Tested:** source-level checks in this session only; full npm, guide and real-browser checks remain required. No build number assigned, no deploy.
+- **Open:** scope/readiness conflict handling, honest preliminary allowance separate from supplier quote (new engine contract required), four missing purchasing relations, rights-reviewed assets, lease commitments, founder acceptance. Claude: review these changes and coordinate remaining work against the shared engine register. Accept coordination-review amendments; do not duplicate active-work/design index already assigned to Claude.
+
 ## 2026-11-30, ChatGPT: reconcile independently reviewed releases 6 and 7
 
 - **Branch:** `chatgpt/knowledge-release-reconciliation`, based on `claude/review-candle-01-integrated` (library.7, guide.15, engine 1.7.1). Research/presentation handoff: `eb01ad8`, historical handoff superseded at `2cd8ddb`.
