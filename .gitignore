@@ -7,3 +7,6 @@ node_modules/
 # Internal generated research outputs
 /research-output/
 /previous-audit/
+
+# Screenshots from local browser checks
+/shots/
