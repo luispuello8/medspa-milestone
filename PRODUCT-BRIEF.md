@@ -12,7 +12,7 @@ This changes how and when the product's intelligence is shown. It removes none o
 
 1. **Imagine.** She chooses the services she dreams of offering. Simple, visual, enjoyable, with treatment photography. Her assessment choices are kept. No detailed money questions, purchasing requirements or interruptions.
 2. **Personalize.** Where the product and the knowledge library earn their place: which microneedling pen, which skincare brands, which hydrodermabrasion machine, which injectable preferences. She swipes visual product cards, explores, selects, records what she owns, adds her own, or decides later. The engine evaluates quietly. A small indicator on each card: green, fits your known budget; amber, may stretch your budget; neutral, price to confirm. The indicators come from the engine. She is never stopped from choosing something past her budget.
-3. **Reveal.** The emotional payoff: her practice, menu, products, brands and proposed prices as a beautiful collection, celebrated.
+3. **Reveal.** The founder asks for the overview with “Reveal my vision.” Personalize presents one decision at a time and opens related options on request. She sees her practice, menu, products and brands together. After saving Vision, she can open “My services & pricing” from Today and price one service at a time.
 
 **Money is where the financial conversation happens.** If her vision goes past her budget she is offered: keep her vision and explore funding; adjust what she can invest; explore suitable, more affordable alternatives; introduce some services later; review whether her opening date should move. Changes are previewed before they are made. Never: silently replace her selections, raise her budget for her, or recommend lesser equipment because it is cheaper.
 

@@ -16,6 +16,7 @@ const modules=['components.js','vision-money.js','ember-guidance.js','candle-01-
     let progress=JSON.parse(JSON.stringify(f.progress));
     const memory=new Map();
     const host={G,knowledge:K,logic:Logic,today:()=>f.asOf,fmt:(date)=>new Date(date+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}),guide:()=>G.build({answers:f.answers,progress,knowledge:K,asOf:f.asOf}),change:fn=>{progress=fn(progress);return host.guide()},esc,candle:()=>'<svg></svg>',keep:(k,v)=>v==null?memory.delete(k):memory.set(k,v),recall:k=>memory.get(k)||'',reduceMotion:true,remember:()=>{},buzz:()=>{},toast:()=>{},after:()=>{},setSegs:()=>{}};
+    host.transition=area=>G.transition({answers:f.answers,progress,knowledge:K,asOf:f.asOf},area);
     host.fit=(need,product)=>G.fit({answers:f.answers,progress,knowledge:K,asOf:f.asOf},need,product);
     const M=w.MMCandle01Model.create(host),V=w.MMCandle01Views.create(host,M);
     return {w,host,M,V,progress:()=>progress};
@@ -33,7 +34,7 @@ const modules=['components.js','vision-money.js','ember-guidance.js','candle-01-
     M.write('setPrice','trt:signature',{amount:null});
     const g=M.find(M.vision(),'trt:signature').examples.find(x=>x.suggested!=null);
     assert.equal(g.suggested,120);assert.equal(g.count,9);assert.equal(g.states,5);
-    const html=V.render('value',M.vision(),'');
+    const html=V.render('value',M.vision(),'trt:signature');
     assert.ok(html.includes('data-v-id="trt:signature" value=""'));assert.ok(html.includes('Use $120 as my starting price'));
     assert.equal(M.find(M.vision(),'trt:signature').price?.amount??null,null);
     M.write('setPrice','trt:signature',{amount:g.suggested});assert.equal(M.find(M.vision(),'trt:signature').price.amount,120);
@@ -107,16 +108,16 @@ const modules=['components.js','vision-money.js','ember-guidance.js','candle-01-
     assert.ok(html.includes('Signature facial'));click('brand','brand:circadia');click('offer','prod:circadia-dream');
     assert.ok(M.find(M.vision(),'trt:signature').picks.brands.some(x=>x.id==='brand:circadia'));
     assert.ok(M.find(M.vision(),'trt:signature').picks.offers.some(x=>x.id==='prod:circadia-dream'));
-    click('brand','brand:circadia');assert.ok(pending);click('pref-next');assert.ok(html.includes('Make it your own'));respond(false);assert.ok(M.find(M.vision(),'trt:signature').picks.offers.some(x=>x.id==='prod:circadia-dream'));
-    click('brand','brand:circadia');respond(true);assert.ok(!M.find(M.vision(),'trt:signature').picks.offers.length);click('brand','brand:circadia');click('offer','prod:circadia-dream');
+    click('unpick-brand','brand:circadia');assert.ok(pending);click('pref-next');assert.ok(html.includes('Back to brands'));respond(false);assert.ok(M.find(M.vision(),'trt:signature').picks.offers.some(x=>x.id==='prod:circadia-dream'));
+    click('unpick-brand','brand:circadia');respond(true);assert.ok(!M.find(M.vision(),'trt:signature').picks.offers.length);click('brand','brand:circadia');click('offer','prod:circadia-dream');
     click('pause');assert.ok(closed);w.MMCompanionFlows.candle01(host);assert.ok(html.includes('Make it your own'));
-    click('pref-next');assert.ok(html.includes('Your opening collection'));click('value');assert.ok(html.includes('What might you charge?'));assert.equal(M.find(M.vision(),'trt:signature').price?.amount??null,null);
+    click('pref-next');assert.ok(html.includes('Your opening collection'));    click('review');assert.ok(!M.vision().saved);assert.ok(html.includes('Complete my vision'));
+    click('complete');assert.ok(M.vision().saved);assert.ok(html.includes('Your dream has a direction'));assert.ok(html.includes('data-mmc-ceremony'));assert.ok(html.includes('data-motion="still"'));const road=Logic.road(host.guide());assert.equal(road.stairs.find(s=>s.id==='menu').state,'lit');assert.ok(road.lit>=1);assert.ok(html.includes(road.lit+' of '+road.total+' candles lit'));assert.equal((html.match(/class="mmc-mini-candle is-lit"/g)||[]).length,road.lit);
+    click('prices');click('price-service','trt:signature');assert.ok(html.includes('Proposed price'));assert.equal(M.find(M.vision(),'trt:signature').price?.amount??null,null);
     click('suggest','trt:signature|0');assert.equal(M.find(M.vision(),'trt:signature').price.amount,120);
     change('amount','trt:signature','145');click('suggest','trt:signature|0');assert.equal(M.find(M.vision(),'trt:signature').price.amount,145);respond(false);assert.equal(M.find(M.vision(),'trt:signature').price.amount,145);click('suggest','trt:signature|0');respond(true);assert.equal(M.find(M.vision(),'trt:signature').price.amount,120);
     const cleared=change('amount','trt:signature','');assert.equal(cleared.value,120);respond(false);assert.equal(M.find(M.vision(),'trt:signature').price.amount,120);
     click('clear-price','trt:signature');respond(true);assert.equal(M.find(M.vision(),'trt:signature').price?.amount??null,null);click('suggest','trt:signature|0');assert.equal(M.find(M.vision(),'trt:signature').price.amount,120);
-    click('review');assert.ok(!M.vision().saved);assert.ok(html.includes('Complete my vision'));
-    click('complete');assert.ok(M.vision().saved);assert.ok(html.includes('Your dream has a direction'));assert.ok(html.includes('data-mmc-ceremony'));assert.ok(html.includes('data-motion="still"'));const road=Logic.road(host.guide());assert.equal(road.stairs.find(s=>s.id==='menu').state,'lit');assert.ok(road.lit>=1);assert.ok(html.includes(road.lit+' of '+road.total+' candles lit'));assert.equal((html.match(/class="mmc-mini-candle is-lit"/g)||[]).length,road.lit);
     const savedOn=M.vision().savedOn;click('road');w.MMCompanionFlows.candle01(host);assert.ok(html.includes('My Vision'));assert.ok(!html.includes('data-mmc-ceremony'));assert.equal(M.vision().savedOn,savedOn);click('close');w.MMCompanionFlows.candle01(host,'vision');assert.ok(html.includes('My Vision'));assert.ok(html.includes('Dream Signature Facial bundle'));assert.ok(!html.includes('data-mmc-ceremony'));click('complete');assert.ok(!html.includes('data-mmc-ceremony'));
   });
 })(test,assert,G,K,fixtures,modules,read('public/companion.html'),read('public/companion.js'),Logic);

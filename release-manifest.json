@@ -25,6 +25,7 @@
       "guide": "2026-12-01.guide.19",
       "library": "2026-12-01.library.11",
       "whatsNew": [
+        "A treatment picker shows your selected brands, models and products. A brand’s packages open in a separate list. After Vision is saved, My services & pricing on Today opens one service price at a time.",
         "Your vision counts while you build it. Before you save, Personalize shows how each machine fits your budget, lets you add your own estimate, and Reveal includes your laser.",
         "When your vision is saved, the engine remembers what is still open from your own choices (a supplier quote, a machine past your budget, a scope question) and offers one next step.",
         "The founder’s staircase-and-flame logo appears in the app and assessment. Candlelight supports the milestone journey.",
@@ -36,10 +37,9 @@
         "Start a fresh plan with a $20,000 budget, a signature facial and laser hair removal. Before saving, open Laser: each machine should show its budget tag and the Candela should accept your own estimate.",
         "Open Candle 01. Check the logo and welcome artwork on your phone.",
         "Complete your vision. Watch Ember hop once onto the candle you just lit. Try again with Reduce Motion enabled.",
-        "After saving a laser treatment, explore a machine beyond the opening budget, then check a quote-only machine."
+        "Prefer the Candela and enter your own $18,000 estimate for the hair removal laser. Save your vision and check Ember’s quote step, both license questions and the button to your next milestone."
       ],
       "known": [
-        "Ember's candle celebration does not yet read the engine's new summary of what is still open (G.transition); the screens add it next.",
         "An estimate belongs to the treatment need, not to the exact model you prefer.",
         "Physical iPhone Safari review is pending."
       ]

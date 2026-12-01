@@ -1,14 +1,19 @@
 """Walk the $20,000 laser vision against PREVIEW_URL. Use isolated browser storage."""
 import os
+import re
 
 from playwright.sync_api import expect, sync_playwright
 
 
-def walk(browser, width):
-    page = browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+def walk(browser, width, motion, model="Candela"):
+    page = browser.new_page(viewport={"width": width, "height": 844}, reduced_motion=motion)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.clock.set_fixed_time("2026-12-01T12:00:00")
+    page.on("console", lambda msg: errors.append((msg.text, msg.location)) if msg.type == "error" else None)
+    page.set_default_timeout(6000)
+    # The static preview has no deployment metadata. Exercise the app with local font fallbacks.
+    page.route("**/build.json", lambda route: route.fulfill(json={}))
+    page.route(re.compile(r"^https://fonts\.googleapis\.com/"), lambda route: route.fulfill(content_type="text/css", body="/* offline */"))
     page.goto(os.environ.get("PREVIEW_URL", "http://127.0.0.1:4173") + "/companion?sample=1")
     flow = page.locator(".mmv-page").last
     sheet = page.locator(".c-layer.is-open").last
@@ -24,15 +29,50 @@ def walk(browser, width):
 
     page.locator(".cinema-cta").first.click()
     action("know").click()
+    toggle = action("toggle-service", "body")
+    expect(toggle).to_have_attribute("aria-pressed", "false")
+    toggle.click()
+    expect(toggle).to_have_attribute("aria-pressed", "true")
+    toggle.click()
+    expect(toggle).to_have_attribute("aria-pressed", "false")
+    action("service", "micro").click()
+    action("intent", "micro|later").click()
+    action("define").click()
     action("service", "skin").click()
     action("intent", "trt:signature|open").click()
+    action("define").click()
+    action("personalize").click()
+    flow.get_by_label("Treatment", exact=True).select_option("trt:signature")
+    action("brand", "brand:circadia").click()
+    expect(flow.get_by_role("heading", name="Circadia",exact=True)).to_be_visible()
+    offer = action("offer")
+    offer.click()
+    expect(offer).to_have_attribute("aria-pressed", "true")
+    expect(flow.locator(".mmv-chosen summary")).to_contain_text("Circadia")
+    offer.click()
+    expect(offer).to_have_attribute("aria-pressed", "false")
+    action("back-to-brands", "trt:signature").first.click()
+    action("layout").click()
+    brand = flow.locator('.mmv-brand:has([data-v-id="brand:circadia"]) a')
+    assert brand.get_attribute("href").startswith("https://circadia.com/")
+    supplier = "http://127.0.0.1:4888/supplier-fixture"
+    page.route(supplier, lambda route: route.fulfill(content_type="text/html", body="Supplier"))
+    brand.evaluate("(a, url) => { a.target = '_self'; a.href = url; }", supplier)
+    brand.click()
+    page.wait_for_url(supplier)
+    page.go_back()
+    expect(brand).to_be_focused()
+    page.clock.set_fixed_time("2026-12-01T12:00:00")
+    expect(flow.locator(".mmv-rail.as-list").first).to_be_visible()
+    expect(action("brand", "brand:circadia")).to_have_attribute("aria-pressed", "true")
+    action("pref-next").click()
     action("define").click()
     action("service", "devices").click()
     expect(flow.locator('img[src$="caution.webp"]')).to_be_visible()
     action("intent", "trt:laser-hair-removal|open").click()
     action("target", "trt:laser-hair-removal").click()
     action("vision-budget").click()
-    sheet.locator("[name=capital]").fill("20000")
+    sheet.locator("[name=capital]").fill("30000" if model == "Quidion" else "20000")
     sheet.get_by_text("Preview investment", exact=True).click()
     sheet.locator("[data-confirm-cost]").click()
     expect(action("vision-budget")).to_have_count(0)
@@ -42,20 +82,29 @@ def walk(browser, width):
     candela = cards.filter(has_text="GentleMax")
     expect(duo).to_have_count(1)
     expect(candela).to_have_count(1)
-    print(f"{width}px first pass: {cards.count()} machines, "
-          f"{flow.locator('[data-v-action=model-impact]').count()} budget tags")
-    candela.locator("[data-v-action=system]").click()
-    expect(candela.locator('img[src$="attention.webp"]')).to_be_visible()
-    assert cost("estimated") == cost("committed") == 0
-    action("value").click()
-    action("review").click()
-    action("complete").click()
-    expect(flow.locator("[data-ember-landing]")).to_have_count(1)
-    assert flow.locator(".mmc-hopping-ember").evaluate("el => getComputedStyle(el).animationName") == "none"
+    expect(cards).to_have_count(4)
+    if model in ("DuoCratus", "Quidion"):
+        choice = duo if model == "DuoCratus" else cards.filter(has_text="Quidion Lite Pro")
+        choice.locator("[data-v-action=system]").click()
+        action("pref-next").click()
+        action("complete").click()
+        expect(flow.locator(".mmc-pending li")).to_have_count(2)
+        step = flow.locator(".mmc-step")
+        if model == "Quidion":
+            expect(step).to_have_count(0)
+        else:
+            expect(step).to_contain_text("DuoCratus")
+            expect(step).to_contain_text("$9,900")
+            expect(step).not_to_contain_text("Candela")
+        assert cost("known") == cost("committed") == 0
+        assert not errors, errors
+        page.context.close()
+        print(f"PASS {width}px {model} alternative")
+        return
 
-    action("review").click()
-    action("personalize").click()
-    action("target", "trt:laser-hair-removal").click()
+    expect(flow.get_by_text("Stretches known budget", exact=True)).to_have_count(3)
+    expect(candela).to_contain_text("Supplier quote needed")
+    assert not page.evaluate("MMCompanionHost.guide().vision.saved")
     duo.locator("[data-v-action=model-impact]").click()
     expect(sheet).to_contain_text("$9,900")
     expect(sheet).to_contain_text("$20,000")
@@ -63,6 +112,8 @@ def walk(browser, width):
     expect(duo.locator("[data-v-action=system]")).to_have_attribute("aria-pressed", "true")
     assert cost("known") == cost("committed") == 0
     candela.locator("[data-v-action=system]").click()
+    expect(candela.get_by_role("spinbutton")).to_have_count(0)
+    candela.get_by_text("Add my estimate", exact=True).click()
     candela.get_by_role("spinbutton").fill("18000")
     candela.get_by_role("button", name="Preview estimate").click()
     expect(sheet).to_contain_text("$2,000")
@@ -73,24 +124,77 @@ def walk(browser, width):
     assert cost("estimated") == 18000 and cost("leftAfterEstimates") == 2000
     assert cost("quoted") == cost("committed") == 0
 
-    for commit in (False, True):
+    def preview_later():
         candela.locator("[data-v-action=model-impact]").click()
-        expect(sheet).to_contain_text("$18,000")
         sheet.locator("[data-impact=later]").click()
+        expect(sheet).to_contain_text("$18,000")
         expect(sheet).to_contain_text("$20,000")
-        if commit:
-            sheet.locator("[data-confirm-cost]").click()
-            expect(action("target", "trt:laser-hair-removal")).to_have_count(0)
-            assert cost("estimated") == 0 and cost("estimatedOutside") == 18000
-        else:
-            sheet.get_by_text("Keep as is", exact=True).click()
-            assert cost("estimated") == 18000
+
+    preview_later()
+    sheet.get_by_text("Keep as is", exact=True).click()
+    assert cost("estimated") == 18000
+    expect(flow.locator(".mmv-more")).not_to_have_attribute("open", "")
+    expect(flow.locator("summary").filter(has_text="Equipment and costs")).to_have_count(0)
+    more = flow.locator(".mmv-more")
+    more.locator("summary").click()
+    expect(more.get_by_text("I own this system", exact=True)).to_be_visible()
+    more.locator("summary").click()
+    if os.environ.get("MACHINE_SCREENSHOT") and width == 375 and motion == "reduce":
+        candela.locator("summary").filter(has_text="Model details").scroll_into_view_if_needed()
+        expect(page.get_by_text("Kept in your vision.", exact=True)).not_to_be_visible()
+        page.screenshot(path=os.environ["MACHINE_SCREENSHOT"])
+    action("pref-next").click()
+    expect(flow.locator(".mmv-summary").filter(has_text="Equipment to explore")).to_contain_text("Hair removal laser")
+    action("complete").click()
+    step = flow.locator(".mmc-step")
+    expect(step).to_contain_text("Request a GentleMax Pro Plus quote from Candela.")
+    expect(step).to_contain_text("Hair removal laser · Your estimate is $18,000.")
+    assert "candelamedical.com" in step.get_by_role("link").get_attribute("href")
+    expect(flow.locator(".mmc-pending li")).to_have_count(2)
+    expect(flow.locator(".mmc-pending")).to_contain_text("Facials")
+    expect(flow.locator(".mmc-pending")).to_contain_text("Laser and energy treatments")
+    expect(flow.locator(".mmc-lead")).to_contain_text("Signature facial")
+    expect(flow.locator(".mmc-lead")).to_contain_text("Laser hair removal")
+
+    # In the sample, Space was lit before Vision. Ember lands only on the newly lit wick.
+    expect(flow.locator(".mmc-mini-candle.is-lit")).to_have_count(2)
+    expect(flow.locator("[data-ember-landing]")).to_have_count(1)
+    ember = flow.locator(".mmc-road-step").first.locator(".is-lit .mmc-hopping-ember")
+    expect(ember).to_have_count(1)
+    animation = ember.evaluate("el => [getComputedStyle(el).animationName, getComputedStyle(el).animationIterationCount]")
+    assert animation == ["mmc-ember-hop" if motion == "no-preference" else "none", "1"], animation
+    assert flow.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    assert cost("estimated") == 18000 and cost("quoted") == cost("committed") == 0
+
+    if motion == "no-preference":
+        flow.locator("[data-mmc-skip]").click()
+        assert ember.evaluate("el => getComputedStyle(el).animationName") == "none"
+    if os.environ.get("CEREMONY_SCREENSHOT") and width == 375 and motion == "reduce":
+        flow.locator(".mmc-actions").scroll_into_view_if_needed()
+        expect(page.get_by_text("Kept in your vision.", exact=True)).not_to_be_visible()
+        page.screenshot(path=os.environ["CEREMONY_SCREENSHOT"])
+    if width == 1280:
+        action("review").click()
+        action("personalize").click()
+        flow.get_by_label("Treatment", exact=True).select_option("trt:laser-hair-removal")
+        preview_later()
+        sheet.locator("[data-confirm-cost]").click()
+        assert cost("estimated") == 0 and cost("estimatedOutside") == 18000
+    else:
+        title = page.evaluate("MMCompanionHost.transition('vision').next.title")
+        expect(action("next-milestone")).to_have_text("Continue to Digital")
+        action("next-milestone").click()
+        expect(page.get_by_role("dialog", name=title)).to_be_visible()
+    print(f"PASS {width}px {motion}: first pass, candle, scopes, quote, estimate and navigation")
     assert not errors, errors
     page.context.close()
 
 
 with sync_playwright() as driver:
-    browser = driver.chromium.launch(executable_path=os.environ.get("BROWSER_BIN"))
-    for width in (375, 1280):
-        walk(browser, width)
+    browser = driver.chromium.launch(executable_path=os.environ.get("BROWSER_BIN"), args=["--disable-back-forward-cache"])
+    for width, motion in ((375, "reduce"), (375, "no-preference"), (1280, "reduce")):
+        walk(browser, width, motion)
+    for model in ("DuoCratus", "Quidion"):
+        walk(browser, 375, "reduce", model)
     browser.close()

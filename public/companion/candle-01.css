@@ -115,3 +115,41 @@
 .mmv-impact-options{display:grid;gap:10px}
 
 .mmv-card-estimate{display:grid;gap:8px;margin:10px 0}.mmv-card-estimate label{display:grid;gap:5px;font-size:13px}.mmv-card-estimate input{width:100%;min-height:44px;padding:8px;border:1px solid #c8b6ab;border-radius:8px;background:#fff;color:inherit;font:inherit}
+
+.mmv-more>summary{padding:14px 16px;min-height:44px}
+.mmv-more .mmv-block{padding-top:0}
+
+.mmv-service-choice{position:relative;display:flex;flex-direction:column}
+.mmv-service-choice .mmv-service-card{position:relative;flex:1}
+.mmv-service-choice .mmv-scene{height:clamp(48px,9dvh,100px);aspect-ratio:auto}
+.mmv-check{position:absolute;top:7px;right:7px;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#fffaf5eb;border:1px solid #b8a79b;color:#674c48;font:600 17px/1 var(--sans)}
+[aria-pressed=true]>.mmv-check{background:#55694f;color:white;border-color:#55694f}
+.mmv-service-card>strong{display:block;padding:7px 10px 0;font-size:14px;text-align:left}
+.mmv-customize{min-height:40px;padding:4px 10px;text-align:left;color:var(--mmv-deep);font-size:12px;font-weight:600}
+.mmv-service-grid{gap:8px}
+.mmv-picker{position:sticky;top:0;z-index:2;display:grid;gap:5px;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:#fffaf5;box-shadow:0 3px 10px #4930230a}
+.mmv-picker label{display:flex;align-items:center;gap:10px}
+.mmv-picker select{flex:1;min-width:0;min-height:44px;padding:6px 8px;color:var(--ink);background:var(--white);border:1px solid var(--line-2);border-radius:9px;font:600 16px var(--sans)}
+.mmv-chosen summary{cursor:pointer;overflow-wrap:anywhere;padding:8px 0;color:var(--sage-dark);font-size:13px}
+.mmv-chosen ul{max-height:24dvh;overflow-y:auto;padding:0;list-style:none}
+.mmv-chosen li{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.mmv-chosen li button{color:var(--mmv-deep);font-weight:650;min-height:44px}
+.mmv-rail:not(.as-list){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+.mmv-rail:not(.as-list) .mmv-brand .mmv-picture{height:clamp(72px,12dvh,155px);aspect-ratio:auto}
+.mmv-content:has(.mmv-service-grid) .mmv-head h1{font-size:clamp(25px,4.8vw,40px)}
+@media(max-height:700px){.mmv-service-choice .mmv-scene{height:40px}.mmv-content:has(.mmv-service-grid){gap:8px}}
+
+.mmv-brand-toggle{position:relative;display:grid;gap:3px;width:100%;padding:0 0 6px;text-align:left}
+.mmv-brand-toggle>.mmv-mark{padding:0 10px}
+.mmv-rail.as-list>.mmv-brand{grid-template-columns:minmax(100px,40%) minmax(0,1fr)}
+.mmv-brand .mmv-card-copy{padding:4px 10px 10px;align-content:start}
+.mmv-extra-brands>summary{padding:12px 3px;min-height:44px;color:var(--mmv-deep);font-size:14px;font-weight:650;cursor:pointer}
+.mmv-package-list{display:grid;gap:10px}
+.mmv-picker{scroll-margin-top:0}
+.mmv-page:has(.mmv-picker){scroll-padding-top:115px}
+.mmv-brand-toggle:focus-visible,.mmv-service-card:focus-visible{outline:2px solid var(--mmv-deep);outline-offset:-3px}
+
+.mmv-price-list{border:1px solid var(--line);border-radius:14px;background:var(--white);overflow:hidden}
+.mmv-price-list button{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;width:100%;padding:14px;min-height:52px;color:var(--ink)}
+.mmv-price-list button+button{border-top:1px solid var(--line)}
+.mmv-price-list button span{white-space:nowrap;color:var(--mmv-deep);font-weight:600}

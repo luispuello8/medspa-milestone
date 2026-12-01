@@ -48,7 +48,7 @@ function candleArt(id){
  '<path d="M217 127Q223 118 230 127" stroke="#9eb3e4" stroke-width="1" fill="none" opacity=".6"/>'+
  '</g></g></g></svg>';
 }
-function roadArt(road,e,litId){
+function roadArt(road,e,litId,showNext=true){
  const stairs=Array.isArray(road?.stairs)?road.stairs:[];
  if(!stairs.length)return '';
  // Opening day is a separate star on the road. Include it when that milestone lights.
@@ -62,7 +62,7 @@ function roadArt(road,e,litId){
  // Only represent actual engine-derived states. No completion logic in the renderer.
  return '<div class="mmc-road"><div class="mmc-road-steps" aria-hidden="true">'+steps.map(step).join('')+
  '</div><p class="mmc-road-count">'+e(road.lit)+' of '+e(road.total)+' candles lit</p>'+
- (stairs.find(s=>s.state==='next')?'<p class="mmc-road-next">Next: '+e(stairs.find(s=>s.state==='next').name)+'</p>':'')+'</div>';
+ (showNext && stairs.find(s=>s.state==='next')?'<p class="mmc-road-next">Next: '+e(stairs.find(s=>s.state==='next').name)+'</p>':'')+'</div>';
 }
 function render(host,o={}){
  const e=host.esc||escFallback, id='mmc-'+(++serial), reduced=!!host.reduceMotion;
@@ -75,7 +75,7 @@ function render(host,o={}){
  '<p class="mmc-kicker">'+e(o.kicker||'Milestone complete')+'</p>'+
  '<h1 id="'+id+'-heading" tabindex="-1">'+e(o.heading||'One step closer.')+'</h1>'+
  '<p class="mmc-lead">'+e(o.description||'Your progress is saved.')+'</p>'+
- roadArt(o.road,e,o.litId)+(o.note?'<p class="mmc-note">'+e(o.note)+'</p>':'')+
+ roadArt(o.road,e,o.litId,!o.guided)+(o.guidance||'')+(o.note?'<p class="mmc-note">'+e(o.note)+'</p>':'')+
  '</div><div class="mmc-actions">'+(o.actions||'')+'</div></section>';
 }
 /* A short original cue. No audio file, network or autoplay. Audio is started solely by a sound-button

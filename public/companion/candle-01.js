@@ -3,11 +3,13 @@
 'use strict';
 function open(host,entry){
 const M=root.MMCandle01Model.create(host),V=root.MMCandle01Views.create(host,M),C=V.components;
-const stages=['welcome','kits','define','service','personalize','value','review','celebrate'];
+const stages=['welcome','kits','define','service','personalize','products','prices','value','review','celebrate'];
 let stage='welcome',active='',page=null,busy=false,disposeCeremony=null;
+let productBrand='';
 let path=host.recall('candle01:path')||M.vision().path||'know';
 const returnPoint=entry?.brandReturn;
-const layer=host.openFlow('Build your vision','Your vision',!!returnPoint);layer.classList.add('mmv-flow');
+const menuEntry=entry==='prices';
+const layer=host.openFlow(menuEntry?'My services & pricing':'Build your vision',menuEntry?'My services':'Your vision',!!returnPoint);layer.classList.add('mmv-flow');
 const body=layer.querySelector('.c-flow-body');
 C.wireImages(layer);
 // No native dialogs. Only an explicit affirmative sheet action can write a guarded decision.
@@ -23,18 +25,19 @@ function guarded(title,message,acceptLabel,apply) {
  } catch(err) {busy=false;throw err}
 }
 function writeAndRedraw(fn){fn();redraw()}
-function persistNav(){host.keep('candle01:stage',stage==='celebrate'?'review':stage);host.keep('candle01:active',active||null);host.keep('candle01:path',path)}
+function persistNav(){host.keep('candle01:stage',['celebrate','prices','value'].includes(stage)?'review':stage==='products'?'personalize':stage);host.keep('candle01:active',active||null);host.keep('candle01:path',path)}
 function leaveCeremony(){if(disposeCeremony){disposeCeremony();disposeCeremony=null}}
 function paint(next,id,back=false,keepScroll=false){
  const v=M.vision();if(!stages.includes(next))next='welcome';
+ if((next==='prices'||next==='value')&&!v.saved)next='review';
  if(next==='service'&&!v.services.some(s=>s.id===id))next='define';
  if(next==='personalize'){const ts=M.targets(v);id=ts.some(t=>t.id===id)?id:ts[0]?.id||''}
  const same=stage===next&&page&&page.isConnected;
  if(stage==='celebrate'&&next!=='celebrate')leaveCeremony();
  stage=next;active=id||'';persistNav();
  layer.classList.toggle?.('mmc-ceremony-mode',stage==='celebrate');
- host.setSegs(layer,3,['welcome','kits','define','service'].includes(stage)?0:stage==='personalize'?1:stage==='value'?2:3);
- const html=V.render(stage,v,active);
+ host.setSegs(layer,['prices','value'].includes(stage)?0:3,['welcome','kits','define','service'].includes(stage)?0:(stage==='personalize'||stage==='products')?1:stage==='value'?2:3);
+ const html=V.render(stage,v,active,productBrand);
  if(same&&keepScroll){
   const top=page.scrollTop,rail=page.querySelector('.mmv-rail'),left=rail?.scrollLeft||0,focus=root.document.activeElement;
   const target=focus?.dataset?.vAction, field=focus?.dataset?.vField, targetId=focus?.dataset?.vId;
@@ -42,22 +45,13 @@ function paint(next,id,back=false,keepScroll=false){
   page.innerHTML=html;page.scrollTop=top;
   const nr=page.querySelector('.mmv-rail');if(nr)nr.scrollLeft=left;
   page.querySelectorAll('details').forEach(d=>{if(openDetails.includes(d.querySelector('summary')?.textContent))d.open=true});
-  if(target||field){const found=Array.from(page.querySelectorAll(target?'[data-v-action]':'[data-v-field]')).find(b=>(target?b.dataset.vAction===target:b.dataset.vField===field)&&b.dataset.vId===targetId);if(found&&!found.disabled)found.focus({preventScroll:true})}
+  if(target||field){const found=Array.from(page.querySelectorAll(target?'[data-v-action]':'[data-v-field]')).find(b=>(target?b.dataset.vAction===target:b.dataset.vField===field)&&b.dataset.vId===targetId);if(found&&!found.disabled)found.focus({preventScroll:true});else if(target?.startsWith('unpick-'))(page.querySelector('.mmv-chosen summary')||page.querySelector('[data-v-field=target]'))?.focus({preventScroll:true})}
  }else{
   // A rapid next/back action must not leave an exiting page in front of the current one.
   Array.from(body.children).forEach(x=>{if(x!==page)x.remove()});
   page=host.swap(body,html,back);page.classList.add('mmv-page');
   if(stage==='celebrate'){page.classList.add('mmc-ceremony-page');leaveCeremony();disposeCeremony=root.MMCandleCeremony.mount(page,layer,host)}
-  if(!returnPoint && (stage==='personalize'||stage==='kits'))teachRail();
  }
-}
-function teachRail(){
- if(host.reduceMotion||host.recall('candle01:swipe'))return;
- const rail=page.querySelector('.mmv-rail');if(!rail||rail.scrollWidth<=rail.clientWidth+8)return;
- let stopped=false;const stop=()=>{stopped=true;host.keep('candle01:swipe',true)};
- rail.addEventListener('pointerdown',stop,{once:true,passive:true});
- rail.addEventListener('wheel',stop,{once:true,passive:true});
- host.after(550,()=>{if(stopped||!rail.isConnected||!page.contains(rail))return;host.keep('candle01:swipe',true);rail.scrollBy({left:42,behavior:'smooth'});host.after(700,()=>{if(!stopped&&rail.isConnected)rail.scrollTo({left:0,behavior:'smooth'})})});
 }
 function movePref(delta){
  const ts=M.targets(M.vision()),i=ts.findIndex(x=>x.id===active),n=i+delta;
@@ -79,7 +73,7 @@ function modelImpact(modelId){
   '<button class="mmv-button" data-impact="later">Plan treatment for later</button>'+
   (need?'<button class="mmv-button" data-impact="estimate">Add my estimate or supplier quote</button>':'')+
   (guide.money.capital==null?'<button class="mmv-button" data-impact="budget">Add my opening budget</button>':'')+
-  C.source(model.source,'Visit '+brand.name)+'</div>');
+  C.source(brand.source,'Visit '+brand.name)+'</div>');
  const revision=host.revision();
  sheet.addEventListener('click',ev=>{
   const button=ev.target.closest('[data-impact]');if(!button||button.disabled)return;
@@ -102,10 +96,11 @@ function redraw(){paint(stage,active,false,true)}
 function prefAction(cmd,id){
  const v=M.vision(),x=M.find(v,active);if(!x)return;
  const g=M.group(v,x),p=M.preference(v,x);
+ const finish=()=>{if(stage==='products' && cmd==='brand' && id===productBrand)paint('personalize',active);else redraw()};
  if(cmd==='brand'){
   const b=g?.brands.find(b=>b.id===id);if(!b)return;
   if(p.brands.includes(id)&&p.offers.some(o=>b.offers.some(r=>r.id===o))){
-   guarded('Remove this brand?','Its saved package preferences will also be removed from this treatment. Existing purchases stay in your plan.','Remove brand',()=>writeAndRedraw(()=>M.updatePref(x.id,{brands:M.toggle(p.brands,id)})));return;
+   guarded('Remove this brand?','Its saved package preferences will also be removed from this treatment. Existing purchases stay in your plan.','Remove brand',()=>{M.updatePref(x.id,{brands:M.toggle(p.brands,id)});finish()});return;
   }
   M.updatePref(x.id,{brands:M.toggle(p.brands,id)});
  }else if(cmd==='offer'){
@@ -134,7 +129,7 @@ function prefAction(cmd,id){
   if(p.systems.length!==1&&!p.other.trim()){host.toast('Name the exact model you own first.');return}
   guarded('Already yours?','Record the named system as yours. This may remove an unnecessary new-purchase need from your plan.','Record ownership',()=>writeAndRedraw(()=>M.updatePref(x.id,{owned:true})));return;
  }
- redraw();
+ finish();
 }
 layer.addEventListener('click',ev=>{
  const b=ev.target.closest('[data-v-action]');
@@ -148,7 +143,43 @@ layer.addEventListener('click',ev=>{
  if(root.history?.state?.brandReturn)root.history.replaceState({layer:root.history.state.layer},'');
  if(!b||b.disabled||!page?.contains(b)||busy)return;
  const cmd=b.dataset.vAction,id=b.dataset.vId||'';
+ if(cmd==='price-service'){paint('value',id);return}
+ if(cmd==='back-to-brands'){
+  paint('personalize',id,true);
+  const card=Array.from(page.querySelectorAll('.mmv-brand-toggle')).find(button=>button.dataset.vId===productBrand);
+  if(card){const more=card.closest('.mmv-extra-brands');if(more)more.open=true;card.scrollIntoView({block:'nearest'});card.focus({preventScroll:true})}
+  return;
+ }
+ if(cmd==='brand-products'){productBrand=id;paint('products',active);return}
+ if(cmd==='brand'){
+  const v=M.vision(), x=M.find(v,active), g=x && M.group(v,x);
+  const b=g?.brands.find(b=>b.id===id);
+  const pref=x && M.preference(v,x);
+  if(b && !pref.brands.includes(id) && b.offers.length){
+   M.updatePref(x.id,{brands:[...pref.brands,id]});
+   productBrand=id;paint('products',active);return;
+  }
+ }
  if(['brand','offer','system','reuse','inherit','later','owned'].includes(cmd)){prefAction(cmd,id);return}
+ if(cmd==='toggle-service'){
+  const service=M.vision().services.find(s=>s.id===id);
+  if(!service)return;
+  const toggle=()=>writeAndRedraw(()=>M.intent(id,service.inVision?'remove':'considering'));
+  if(service.inVision && service.treatments.some(t=>t.selected)){
+   guarded('Remove '+service.name+'?', 'This also removes its selected treatments from your vision. Existing purchases stay in your plan.', 'Remove service',toggle);
+  }else toggle();
+  return;
+ }
+ if(cmd.startsWith('unpick-')){
+  const kind=cmd.slice(7), x=M.find(M.vision(),active);
+  if(x && ['brand','system','offer'].includes(kind)){
+   const field={brand:'brands',system:'systems',offer:'offers'}[kind];
+   if(M.preference(M.vision(),x)[field].includes(id)){
+    prefAction(kind,id);
+   }
+  }
+  return;
+ }
  if(cmd==='know'||cmd==='discover'){path=cmd;paint(cmd==='know'?'define':'kits','');return}
  if(cmd==='kit'){guarded('Explore this starting vision?','This editable collection may add or advance services in your current vision. You can refine every choice.','Use this vision',()=>{path='discover';M.write('applyKit',id);paint('define','')});return}
  if(cmd==='intent'){
@@ -176,11 +207,19 @@ layer.addEventListener('click',ev=>{
  if(cmd==='target'){paint('personalize',id);return}
  if(cmd==='pref-next'){movePref(1);return}
  if(cmd==='pref-back'){movePref(-1);return}
- if(cmd==='scroll'){page.querySelector('.mmv-rail')?.scrollBy({left:Number(id)*Math.max(180,page.querySelector('.mmv-rail').clientWidth*.8),behavior:host.reduceMotion?'auto':'smooth'});return}
  if(cmd==='suggest'){const [key,index]=id.split('|'),x=M.find(M.vision(),key),g=x?.examples[Number(index)];if(g?.suggested!=null){const apply=()=>writeAndRedraw(()=>M.write('setPrice',key,{amount:g.suggested}));if(x.price?.amount!=null&&x.price.amount!==g.suggested)guarded('Replace your proposed price?','Use this observed starting-price suggestion instead of your saved price.','Use suggested price',apply);else apply()}return}
  if(cmd==='clear-price'){const x=M.find(M.vision(),id),apply=()=>writeAndRedraw(()=>M.write('setPrice',id,{amount:null}));if(x?.price?.amount!=null)guarded('Leave this price undecided?','Your saved proposed price will be cleared. You can set a new price later.','Decide later',apply);else apply();return}
  if(cmd==='complete'){if(!M.vision().canSave)return;busy=true;try{const was=M.vision().saved;const result=M.complete(path);if(result.saved){host.remember('your opening vision');host.buzz(14);paint(was?'review':'celebrate','')}}finally{busy=false}return}
  if(cmd==='pause'||cmd==='close'){leaveCeremony();persistNav();host.close();return}
+ if(cmd==='next-milestone'){
+  busy=true;leaveCeremony();persistNav();
+  host.closeThen(layer,()=>{
+   const next=host.guide().next;
+   if(next?.kind==='decision')host.startDecision(next.id);
+   else if(next?.kind==='step')host.startSteps(next.areaId,next.id);
+   else host.showTab('journey');
+  });return;
+ }
  if(cmd==='road'){busy=true;leaveCeremony();host.keep('candle01:stage','review');host.closeThen(layer,()=>host.showTab('journey'));return}
  if(stages.includes(cmd)&&cmd!=='celebrate'){paint(cmd,cmd==='personalize'?host.recall('candle01:active'):'',cmd==='define'||cmd==='welcome');return}
 });
@@ -200,6 +239,7 @@ layer.addEventListener('submit',ev=>{
 layer.addEventListener('change',ev=>{
  const input=ev.target;if(!page?.contains(input)||!input.dataset?.vField||busy)return;
  const field=input.dataset.vField,id=input.dataset.vId,value=input.value;
+ if(field==='target'){paint('personalize',value);page.querySelector('[data-v-field="target"]')?.focus({preventScroll:true});return}
  if(field==='intent'){
   if(value==='remove'){
    // Restore the displayed saved selection before opening the sheet. Cancel leaves it unchanged.
@@ -240,8 +280,9 @@ if(returnPoint && M.targets(v).some(t=>t.id===returnPoint.service)) {
  paint('personalize',returnPoint.service);
  const button=Array.from(page.querySelectorAll('[data-v-action="brand"]')).find(b=>b.dataset.vId===returnPoint.brand);
  const source=button?.closest('.mmv-brand')?.querySelector('a.mmv-source');
- if(source){source.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});source.focus({preventScroll:true})}
-} else if(entry==='vision'&&v.saved)paint('review','');
+ if(source){const more=source.closest('.mmv-extra-brands');if(more)more.open=true;source.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});source.focus({preventScroll:true})}
+} else if(menuEntry&&v.saved)paint('prices','');
+else if(entry==='vision'&&v.saved)paint('review','');
 else if(v.saved&&(!resume||resume==='welcome'||resume==='celebrate'||resume==='review'))paint('review','');
 else if(stages.includes(resume)&&resume!=='celebrate')paint(resume,remembered);
 else paint('welcome','');

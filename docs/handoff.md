@@ -1,5 +1,21 @@
 # Handoff log
 
+## December 1 · Founder’s mobile walkthrough updates
+
+- The Build 12 candidate includes the saved-vision celebration and the founder’s subsequent service and pricing changes on `chatgpt/build-12-celebration`. Shared shell released. Engine 1.7.11, guide 19 and library 11.
+- Imagine has one toggle per service and a separate Customize control. Selecting an additional service starts it as Considering. Removing a category with selected treatments asks before clearing them. Personalize has a native treatment picker, visible named selections with removal, and an independent product list with Back for a brand with researched packages. No empty package sections.
+- SkinPen Precision (MMV-026) and Precision Elite (MMV-078) already exist under Crown Aesthetics. Both appear in the microneedling device list. Phone tests selected, switched and removed them. At 375 × 667 all six service toggles, and the first brand or device choice on the corresponding screen, were above the primary footer.
+- After saving Vision, Today’s first shortcut becomes **My services & pricing**. Local Chromium at 375 and 1280 px checked the path from a fresh vision through pricing a single service, returning to the menu and reloading. A $125 signature facial survived reload while the acne facial remained undecided. Published examples are optional. Existing plan values and storage use the same engine contract.
+- Phone screenshots: [Imagine](../design/review/branded-candle-lighting/service-toggles-phone.jpg), [selected names](../design/review/branded-candle-lighting/treatment-selections-phone.jpg), [brand products](../design/review/branded-candle-lighting/brand-products-phone.jpg), [SkinPen](../design/review/branded-candle-lighting/skinpen-options-phone.jpg), [service menu](../design/review/branded-candle-lighting/service-pricing-phone.jpg). Claude owns test deployment and the mobile link after independent review. Physical iPhone Safari remains pending.
+
+## December 1 · Build 12 celebration ready for Claude’s release walk
+
+- Candidate base `claude/build-12` at `06e8009` includes the recorded-quote fix. The celebration change uses engine 1.7.11, guide 19 and library 11. Shared companion files released for integration.
+- Personalize keeps the selected machine and its costs together. “More options” holds custom preferences, ownership, later comparison and optional pricing for researched machines. “Reveal my vision” opens the overview. The celebration uses `G.transition` for the suggested step, mandatory open items and next destination. The model and treatment-level estimate remain distinct.
+- Local Chromium walks from fresh storage at 375 and 1280 px included the same-tab Circadia return using a local supplier fixture, the $9,900 gap, zero spend on preference, an $18,000 estimate with $2,000 left, cancelling the later preview, Reveal, both outstanding scope questions and continuing to the Digital email decision. With Space already lit, only the newly lit Vision wick received Ember. Full motion and Reduced Motion were checked at 375 px.
+- Alternate phone walks: the $20,000 DuoCratus plan shows its $9,900 gap. A $30,000 plan with the Quidion Lite Pro has no financial step. Both retain their scope questions. 411 unit tests and guide, knowledge, release and whitespace checks passed. [Machine on phone](../design/review/branded-candle-lighting/machine-options-phone.jpg) · [Celebration on phone](../design/review/branded-candle-lighting/vision-guidance-phone.jpg).
+- Claude owns the independent combined walk, deploying from `test`, checking the live build and sending the mobile link. Physical iPhone Safari remains pending. To-dos, dates and reminders are tracked separately in E-44.
+
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
 
