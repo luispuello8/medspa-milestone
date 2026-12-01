@@ -1,6 +1,6 @@
 {
   "schemaVersion": "library-2",
-  "id": "2026-11-30.library.8",
+  "id": "2026-12-01.library.9",
   "note": "The shared research library. Records point at each other by id. Rules and how to add to it: docs/contracts/knowledge-library.md. Filled from the drafts on chatgpt/candle-01-relational-research (cd68676, 302f611); what was and was not promoted is in docs/contracts/candle-01-research-review.md.",
   "sources": [
     {
@@ -2956,6 +2956,72 @@
     }
   },
   "assets": [
+    {
+      "id": "asset:imagine-skin",
+      "subject": "skin",
+      "type": "representative_service",
+      "path": "public/images/candle-01/scene-skin.webp",
+      "rights": "own",
+      "alt": "Clay mask being brushed onto a cheek",
+      "label": "AI-generated service scene",
+      "status": "published",
+      "source": "Original generated editorial photography-style scene; unbranded. Visually reviewed 2026-12-01."
+    },
+    {
+      "id": "asset:imagine-micro",
+      "subject": "micro",
+      "type": "representative_service",
+      "path": "public/images/candle-01/scene-micro.webp",
+      "rights": "own",
+      "alt": "Generic microneedling pen beside a folded towel",
+      "label": "AI-generated service scene",
+      "status": "published",
+      "source": "Original generated editorial photography-style scene; unbranded. Visually reviewed 2026-12-01."
+    },
+    {
+      "id": "asset:imagine-inject",
+      "subject": "inject",
+      "type": "representative_service",
+      "path": "public/images/candle-01/scene-inject.webp",
+      "rights": "own",
+      "alt": "Unbranded vial and syringe on a tray",
+      "label": "AI-generated service scene",
+      "status": "published",
+      "source": "Original generated editorial photography-style scene; unbranded. Visually reviewed 2026-12-01."
+    },
+    {
+      "id": "asset:imagine-devices",
+      "subject": "devices",
+      "type": "representative_service",
+      "path": "public/images/candle-01/scene-devices.webp",
+      "rights": "own",
+      "alt": "Generic energy-device handpiece and protective glasses",
+      "label": "AI-generated service scene",
+      "status": "published",
+      "source": "Original generated editorial photography-style scene; unbranded. Visually reviewed 2026-12-01."
+    },
+    {
+      "id": "asset:imagine-peels",
+      "subject": "peels",
+      "type": "representative_service",
+      "path": "public/images/candle-01/scene-peels.webp",
+      "rights": "own",
+      "alt": "Fan brush, mixing bowl and amber bottle",
+      "label": "AI-generated service scene",
+      "status": "published",
+      "source": "Original generated editorial photography-style scene; unbranded. Visually reviewed 2026-12-01."
+    },
+    {
+      "id": "asset:imagine-body",
+      "subject": "body",
+      "type": "representative_service",
+      "path": "public/images/candle-01/scene-body.webp",
+      "rights": "own",
+      "alt": "Body-treatment applicator resting on a treatment table",
+      "label": "AI-generated service scene",
+      "status": "published",
+      "source": "Original generated editorial photography-style scene; unbranded. Visually reviewed 2026-12-01."
+    },
     {
       "id": "asset:mark-circadia",
       "subject": "brand:circadia",

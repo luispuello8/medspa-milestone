@@ -33,3 +33,68 @@
 
 /* Candle 01 reopening: visible, touch-friendly intentions and a real budget context. */
 .mmv-row.mmv-intent-row{grid-template-columns:minmax(0,1fr);align-items:start;gap:10px}.mmv-intents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0}.mmv-intent{min-height:44px;white-space:normal;overflow-wrap:anywhere;padding:9px 7px;border:1px solid var(--line-2);border-radius:10px;background:#fffdf9;color:var(--mmv-deep);font:inherit;font-size:12px;font-weight:600;text-align:center}.mmv-intent[aria-pressed=true]{border-color:var(--mmv-rose);background:var(--mmv-blush);box-shadow:inset 0 0 0 1px var(--mmv-rose)}.mmv-intent:focus-visible{outline:2px solid var(--mmv-deep);outline-offset:2px}.mmv-budget-amount{display:grid;gap:3px}.mmv-budget-amount>strong{font:500 30px var(--serif);color:var(--mmv-deep)}.mmv-budget-amount>span{font-size:12px;color:var(--ink-2)}
+
+/* Imagine's editorial imagery and Personalize's two browsing layouts. */
+.mmv-scene{display:block;position:relative;overflow:hidden;background:#eee2d6;aspect-ratio:1.65}
+.mmv-scene>.mmv-picture,.mmv-scene>img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover}
+.mmv-service-card .mmv-scene{aspect-ratio:1.48}
+.mmv-service-card .mmv-card-copy small:first-child{font-weight:650}
+.mmv-card.is-selected{outline:2px solid #727e6a;outline-offset:-2px}
+.mmv-fine,.vm-card p{font-size:.9rem;line-height:1.55}
+.mmv-fine{color:#685c54}
+.mmv-product-rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(86%,360px);gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 3px 14px}
+.mmv-product-rail>.mmv-product{display:flex;flex-direction:column;min-width:0;scroll-snap-align:start}
+.mmv-product-rail>.mmv-product>div{padding:12px}
+.mmv-product-rail>.mmv-product>.mmv-picture{width:100%;height:140px}
+.mmv-rail.as-list,.mmv-product-rail.as-list{display:grid;grid-auto-flow:row;grid-template-columns:1fr;grid-auto-columns:auto;overflow:visible}
+.mmv-rail.as-list>.mmv-brand,.mmv-product-rail.as-list>.mmv-product{display:grid;grid-template-columns:minmax(72px,26%) 1fr;width:100%;min-width:0;align-items:center}
+.mmv-rail.as-list .mmv-art-label{display:none}
+.mmv-rail-nav[hidden]{display:none}
+.ember-avatar{width:64px;height:64px}
+.ember-note{display:flex;align-items:center;gap:12px;margin:12px 0;padding:12px;border-radius:15px;background:#f5ede4;color:#513f39;text-align:left}
+.ember-note img{width:48px;height:48px;flex:none}
+.ember-note p{margin:0}
+.ember-fit{display:inline-flex!important;align-items:center;gap:.45em;width:fit-content;font:600 .76rem/1.4 Inter,system-ui,sans-serif;padding:.35rem .65rem;margin:.4rem 0;border-radius:99px;background:#ede8e2;color:#544a45}
+.ember-fit:before{content:'';width:.5em;height:.5em;border-radius:50%;background:currentColor}
+.ember-fit.fit-fits{background:#e5ede1;color:#3e5b37}
+.ember-fit.fit-stretches{background:#faebcd;color:#765211}
+.vm-card{padding:clamp(16px,3vw,28px);color:#473934}
+.vm-card h2{font-family:'Playfair Display',Georgia,serif;line-height:1.18;margin:.25em 0 .75em}
+.vm-card .mmv-button{margin:3px;white-space:normal;overflow-wrap:anywhere}
+.vm-invest{width:100%;color:inherit;background:transparent;text-align:left;cursor:pointer}
+.vm-kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.vm-kinds div{background:#f5f0e9;padding:12px;border-radius:12px;min-width:0}
+.vm-kinds dt{font-size:.78rem;color:#5c514a}
+.vm-kinds dd,.vm-balance strong{display:block;margin:5px 0 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.vm-balance{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid #dfd3c5;padding-top:10px}
+.vm-table{width:100%;border-collapse:collapse;font-size:.85rem;text-align:left;margin-bottom:1.3em}
+.vm-table th,.vm-table td{padding:8px 4px;border-bottom:1px solid #ded1c5;overflow-wrap:anywhere}
+.vm-table td,.vm-table th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.vm-form label{display:grid;gap:6px;margin:14px 0;font-size:.92rem}
+.vm-form input{box-sizing:border-box;width:100%;font:inherit;font-size:16px;border:1px solid #ad9c8e;background:#fffdfa;color:#432f2c;padding:12px;border-radius:9px}
+.vm-form .vm-check{display:flex;align-items:center}
+.vm-check input{width:auto}
+.vm-form fieldset{margin:16px 0;border:1px solid #d2c1b2;border-radius:12px}
+.vm-form fieldset:disabled{opacity:.55}
+.ember-note img{animation:ember-arrive .45s ease-out both}
+@keyframes ember-arrive{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:540px){.vm-kinds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.ember-note img{animation:none}.mmv-product-rail,.mmv-rail{scroll-behavior:auto}}
+.vm-card>.mmv-picture{display:block;width:min(100%,220px);margin:10px auto}
+.ember-note .mmv-text{margin-left:auto}
+.mmv-menu-cover>.mmv-scene{width:100%;height:clamp(114px,26vw,190px);aspect-ratio:auto}
+.mmv-card-link::after{content:"";display:inline-block;width:.38em;height:.38em;border-top:1.5px solid;border-right:1.5px solid;transform:rotate(45deg);margin-left:.4em;vertical-align:.12em}
+.mmv-menu-cover-copy{position:relative;z-index:1}
+.vm-card{--mmv-rose:#87465f;--mmv-deep:#653348;--mmv-paper:#fffaf3;--mmv-blush:#f4e3e7}
+.vm-table th:first-child{width:48%}
+.vm-table td{white-space:nowrap;overflow-wrap:normal}
+.vm-breakdown{margin:12px 0 20px}
+.vm-breakdown summary{padding:8px 0;font-weight:600}
+@media(max-width:430px){.vm-table{font-size:.8rem}.vm-card .vm-table th:first-child{width:44%}.vm-card{padding:15px}.vm-table th,.vm-table td{padding:8px 2px}}
+
+/* The money tables keep their label column. A long value such as "Investment undecided" wraps at a space;
+   before this it took the whole row and the labels broke in the middle of a word on a phone. */
+.vm-table{table-layout:fixed}
+.vm-table th,.vm-table td{overflow-wrap:break-word;word-break:normal;hyphens:none}
+.vm-table td{white-space:normal}
+.vm-table th:first-child{width:46%}

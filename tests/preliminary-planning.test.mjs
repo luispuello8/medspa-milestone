@@ -281,10 +281,32 @@ test('a plan saved by engine 1.7.4 builds the same on this engine, apart from wh
   assert.ok(base.plans.length >= 10);
   for (const x of base.plans) {
     assert.deepEqual(G.normalize(x.progress), x.progress, x.name + ': her saved plan reads back unchanged');
-    const g = build(x.answers, x.progress, K, base.asOf);
+    // Compare the same knowledge on both engines. Library 9 added only editorial images.
+    const legacyKnowledge = {...K,libraryId:'2026-11-30.library.8',images:{}};
+    const g = build(x.answers, x.progress, legacyKnowledge, base.asOf);
     assert.equal(hashOf(g), x.fingerprint, x.name + ': everything 1.7.4 said, this engine says');
     // What is new starts neutral: no allowance, nothing outside, nothing to place.
     assert.deepEqual([g.money.estimated, g.money.estimates, g.money.estimatedOutside, g.money.leftAfterEstimates, g.shop.reconcile, g.money.kinds.listed], [0, [], 0, g.money.left, [], g.money.planned], x.name);
     assert.ok(g.shop.planning.every(n => n.buy === null && n.cost.kind === 'none'), x.name + ': a planning line with nothing entered');
   }
+});
+
+test('a signed device lease stays in Money when its service is removed', () => {
+  const a=A({services:['skin']});
+  let p=G.setTreatmentIntent(opened(a),K,'trt:hydro','open',TODAY);
+  p=G.setBuy(p,K,'hydro',{product:'MMV-014',status:'ordered',paid:2999},TODAY);
+  p=G.setIntent(p,K,'skin','remove',TODAY);
+  const m=build(a,p).money;
+  assert.equal(m.actualPaid,2999);
+  assert.equal(m.committed,23976);
+  assert.equal(m.monthlyPlan,999);
+  assert.equal(m.commitments[0].total,26975);
+});
+
+test('an order at the listed price stays out of actual cash paid', () => {
+  const a=A(), p=G.setBuy(opened(a),K,'chair',{product:'MMV-027',status:'ordered'},TODAY);
+  const m=build(a,p).money;
+  assert.equal(m.actualPaid,0);
+  assert.equal(m.ordersAtList,479);
+  assert.equal(m.spent,479);
 });

@@ -75,3 +75,20 @@ test('she is free to choose above her budget: nothing is refused, and the number
   assert.ok(look && look.after && look.before, 'a preview comes back');
   assert.deepEqual(G.normalize(fresh), fresh, 'and her plan is as it was');
 });
+
+test('a product and its quote recorded in one step are both kept, even on an item that already had an entry', () => {
+  // Found on December 1, 2026 while reviewing build 9: the quote was dropped when the item already held her estimate.
+  let p = G.setBuy(started(), K, 'chair', { estimate: 3000 }, TODAY);
+  p = G.setBuy(p, K, 'chair', { product: 'MMV-027', quote: 450 }, TODAY);
+  assert.deepEqual([p.buy['chair'].product, p.buy['chair'].quote, p.buy['chair'].quotedOn, p.buy['chair'].status], ['MMV-027', 450, TODAY, 'quoted']);
+  assert.equal(p.buy['chair'].estimate, 3000, 'her own estimate stays on record beside the quote');
+  const m = build(p).money;
+  assert.deepEqual([m.quoted, m.estimated], [450, 0], 'the quote is what counts; the estimate is not counted twice');
+  // Changing the product without giving a quote still drops the old product's quote.
+  const other = G.setBuy(p, K, 'chair', { product: 'MMV-028' }, TODAY);
+  assert.equal(other.buy['chair'].quote, undefined, 'a quote belongs to the product it was given for');
+  assert.equal(other.buy['chair'].validUntil, undefined);
+  // A new product with a new quote takes the new day, not the old quote's day.
+  const later = G.addDays(TODAY, 5), again = G.setBuy(p, K, 'chair', { product: 'MMV-028', quote: 700 }, later);
+  assert.deepEqual([again.buy['chair'].quote, again.buy['chair'].quotedOn], [700, later]);
+});

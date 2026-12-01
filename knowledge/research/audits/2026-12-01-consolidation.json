@@ -1,0 +1,4749 @@
+{
+  "runId": "consolidation-2026-12-01-owner-review",
+  "startedAt": "2026-12-01T00:00:00Z",
+  "finishedAt": null,
+  "baselineRelease": "2026-12-01.library.9",
+  "method": "Offline reconciliation of existing drafts; no source recheck, no publication, no freshness reset. Existing reviewQueue and decisions interface.",
+  "summary": {
+    "unchanged": 0,
+    "changed": 0,
+    "moved": 0,
+    "blocked": 0,
+    "stale": 0,
+    "not_checked": 154
+  },
+  "events": [
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|candidate:botox-cosmetic-50",
+      "recordId": "candidate:botox-cosmetic-50",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.allerganaesthetics.com/providers/placing-an-order",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/purchasing-december-candle-01.json",
+            "field": "candidates",
+            "index": 0,
+            "id": "candidate:botox-cosmetic-50",
+            "sourceIds": [
+              "dec:aa-order",
+              "dec:aa-wac"
+            ],
+            "status": "draft_pending_independent_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|candidate:botox-cosmetic-100",
+      "recordId": "candidate:botox-cosmetic-100",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.allerganaesthetics.com/providers/placing-an-order",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/purchasing-december-candle-01.json",
+            "field": "candidates",
+            "index": 1,
+            "id": "candidate:botox-cosmetic-100",
+            "sourceIds": [
+              "dec:aa-order",
+              "dec:aa-wac"
+            ],
+            "status": "draft_pending_independent_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|candidate:versa-plus",
+      "recordId": "candidate:versa-plus",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://revanesse.com/wp-content/uploads/2024/06/PN13582-Rev-06-Revanesse-Versa-Professional-Directions-for-Use.pdf",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/purchasing-december-candle-01.json",
+            "field": "candidates",
+            "index": 2,
+            "id": "candidate:versa-plus",
+            "sourceIds": [
+              "dec:versa"
+            ],
+            "status": "draft_pending_independent_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|candidate:gentlemax-pro-plus",
+      "recordId": "candidate:gentlemax-pro-plus",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://marketing.candelamedical.com/rs/620-HCU-218/images/PU07645EN-Rev-102-GentleMaxPro-Plus-GLX%20Product%20Brochure%20LR_EN.pdf?version=0",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/purchasing-december-candle-01.json",
+            "field": "candidates",
+            "index": 3,
+            "id": "candidate:gentlemax-pro-plus",
+            "sourceIds": [
+              "dec:candela-spec",
+              "dec:candela-part"
+            ],
+            "status": "draft_pending_independent_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|candidate:gentlemax-dcd-0632",
+      "recordId": "candidate:gentlemax-dcd-0632",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://shop.candelamedical.com/products/dcd-hand-piece-medium-spot-gmpp",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/purchasing-december-candle-01.json",
+            "field": "candidates",
+            "index": 4,
+            "id": "candidate:gentlemax-dcd-0632",
+            "sourceIds": [
+              "dec:candela-part"
+            ],
+            "status": "draft_pending_independent_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|candidate:sciton-mjoule-new",
+      "recordId": "candidate:sciton-mjoule-new",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://sciton.com/mjoule-with-super-moxi/",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/purchasing-december-candle-01.json",
+            "field": "candidates",
+            "index": 5,
+            "id": "candidate:sciton-mjoule-new",
+            "sourceIds": [
+              "dec:sciton"
+            ],
+            "status": "draft_pending_independent_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|candidate:vi-precision-plus",
+      "recordId": "candidate:vi-precision-plus",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://vipeel.com/pages/vi-peel-faq",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/purchasing-december-candle-01.json",
+            "field": "candidates",
+            "index": 6,
+            "id": "candidate:vi-precision-plus",
+            "sourceIds": [
+              "dec:vi"
+            ],
+            "status": "draft_pending_independent_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|candidate:glymed-five-berry",
+      "recordId": "candidate:glymed-five-berry",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://assets.ctfassets.net/kjtei6catb6v/7j6GjzHhmVuUSlIC7YDf7r/16d1dcd8fb425b84a0754559385c8def/5_Berry_Solution___CBD_Booster.pdf",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/purchasing-december-candle-01.json",
+            "field": "candidates",
+            "index": 7,
+            "id": "candidate:glymed-five-berry",
+            "sourceIds": [
+              "dec:glymed-document"
+            ],
+            "status": "draft_pending_independent_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|candidate:emsculpt-neo",
+      "recordId": "candidate:emsculpt-neo",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://bodybybtl.com/assets/Downloads/Emsculpt-Neo/2-Product-Brochure_Emsculpt_Neo_ENUS101.pdf",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/purchasing-december-candle-01.json",
+            "field": "candidates",
+            "index": 8,
+            "id": "candidate:emsculpt-neo",
+            "sourceIds": [
+              "dec:neo",
+              "dec:btl-contact"
+            ],
+            "status": "draft_pending_independent_review",
+            "ledger": null
+          },
+          {
+            "path": "design/research/coverage-evidence-2026-12-01.json",
+            "field": "newProductCandidates",
+            "index": 4,
+            "id": "candidate:btl-emsculpt-neo",
+            "sourceIds": [
+              "d:btl"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|candidate:zemits-sisley-2",
+      "recordId": "candidate:zemits-sisley-2",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://zemits.com/products/zemits-sisley-2-0",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/purchasing-december-candle-01.json",
+            "field": "candidates",
+            "index": 9,
+            "id": "candidate:zemits-sisley-2",
+            "sourceIds": [
+              "dec:sisley"
+            ],
+            "status": "draft_pending_independent_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|candidate:zemits-jolipeel",
+      "recordId": "candidate:zemits-jolipeel",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://zemits.com/products/zemits-jolipeel",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/purchasing-december-candle-01.json",
+            "field": "candidates",
+            "index": 10,
+            "id": "candidate:zemits-jolipeel",
+            "sourceIds": [
+              "dec:jolipeel"
+            ],
+            "status": "draft_pending_independent_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|candidate:diamondtome-dt2",
+      "recordId": "candidate:diamondtome-dt2",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.diamondtomepro.com/products/",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/purchasing-december-candle-01.json",
+            "field": "candidates",
+            "index": 11,
+            "id": "candidate:diamondtome-dt2",
+            "sourceIds": [
+              "dec:dt-systems",
+              "dec:dt-care"
+            ],
+            "status": "draft_pending_independent_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|ledger:MMV-014",
+      "recordId": "ledger:MMV-014",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://glo2facial.com/pages/become-a-provider",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/purchasing-december-candle-01.json",
+            "field": "candidates",
+            "index": 12,
+            "id": "MMV-014",
+            "sourceIds": [
+              "dec:geneo"
+            ],
+            "status": "draft_pending_independent_review",
+            "ledger": "MMV-014"
+          },
+          {
+            "path": "design/research/coverage-evidence-2026-12-01.json",
+            "field": "existingLedgerReview",
+            "index": 5,
+            "id": "MMV-014",
+            "sourceIds": [
+              "d:glo-lease"
+            ],
+            "status": "draft",
+            "ledger": "MMV-014"
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|ledger:MMV-015",
+      "recordId": "ledger:MMV-015",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://glo2facial.com/pages/become-a-provider",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/purchasing-december-candle-01.json",
+            "field": "candidates",
+            "index": 13,
+            "id": "MMV-015",
+            "sourceIds": [
+              "dec:geneo"
+            ],
+            "status": "draft_pending_independent_review",
+            "ledger": "MMV-015"
+          },
+          {
+            "path": "design/research/coverage-evidence-2026-12-01.json",
+            "field": "existingLedgerReview",
+            "index": 6,
+            "id": "MMV-015",
+            "sourceIds": [
+              "d:glo-lease"
+            ],
+            "status": "draft",
+            "ledger": "MMV-015"
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|candidate:zemits-quidion-lite-pro",
+      "recordId": "candidate:zemits-quidion-lite-pro",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://zemits.com/products/zemits-quidion-lite-pro",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/purchasing-december-candle-01.json",
+            "field": "candidates",
+            "index": 14,
+            "id": "candidate:zemits-quidion-lite-pro",
+            "sourceIds": [
+              "dec:quidion-lite-pro"
+            ],
+            "status": "draft_pending_independent_review",
+            "ledger": null
+          },
+          {
+            "path": "design/research/coverage-evidence-2026-12-01.json",
+            "field": "newProductCandidates",
+            "index": 0,
+            "id": "candidate:zemits-quidion-lite-pro",
+            "sourceIds": [
+              "d:zemits-hair"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|candidate:zemits-quidion-ng",
+      "recordId": "candidate:zemits-quidion-ng",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://zemits.com/products/zemits-quidion-ng",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/purchasing-december-candle-01.json",
+            "field": "candidates",
+            "index": 15,
+            "id": "candidate:zemits-quidion-ng",
+            "sourceIds": [
+              "dec:quidion-ng"
+            ],
+            "status": "draft_pending_independent_review",
+            "ledger": null
+          },
+          {
+            "path": "design/research/coverage-evidence-2026-12-01.json",
+            "field": "newProductCandidates",
+            "index": 1,
+            "id": "candidate:zemits-quidion-ng",
+            "sourceIds": [
+              "d:zemits-hair"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|candidate:zemits-duocratus-pro",
+      "recordId": "candidate:zemits-duocratus-pro",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://zemits.com/products/zemits-duocratus-pro",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/purchasing-december-candle-01.json",
+            "field": "candidates",
+            "index": 16,
+            "id": "candidate:zemits-duocratus-pro",
+            "sourceIds": [
+              "dec:duocratus-pro"
+            ],
+            "status": "draft_pending_independent_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|candidate:zemits-light-expert-pro",
+      "recordId": "candidate:zemits-light-expert-pro",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://zemits.com/products/zemits-light-expert-pro",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/purchasing-december-candle-01.json",
+            "field": "candidates",
+            "index": 17,
+            "id": "candidate:zemits-light-expert-pro",
+            "sourceIds": [
+              "dec:light-expert-pro"
+            ],
+            "status": "draft_pending_independent_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|candidate:skin-therapeutic-sc-124",
+      "recordId": "candidate:skin-therapeutic-sc-124",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.delasco.com/products/skin-therapeutic-mandelic-acid-30-4-oz-1",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/purchasing-december-candle-01.json",
+            "field": "candidates",
+            "index": 18,
+            "id": "candidate:skin-therapeutic-sc-124",
+            "sourceIds": [
+              "dec:sc-124"
+            ],
+            "status": "draft_pending_independent_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|candidate:skin-therapeutic-sc-106",
+      "recordId": "candidate:skin-therapeutic-sc-106",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.delasco.com/products/skin-therapeutic-glycolic-acid-30-4-oz",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/purchasing-december-candle-01.json",
+            "field": "candidates",
+            "index": 19,
+            "id": "candidate:skin-therapeutic-sc-106",
+            "sourceIds": [
+              "dec:sc-106"
+            ],
+            "status": "draft_pending_independent_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|candidate:dbh-discovery",
+      "recordId": "candidate:dbh-discovery",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://pro.dermaestheticsusa.com/collections/opening-packages",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/purchasing-december-candle-01.json",
+            "field": "candidates",
+            "index": 20,
+            "id": "candidate:dbh-discovery",
+            "sourceIds": [
+              "dec:dbh-opening"
+            ],
+            "status": "draft_pending_independent_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|candidate:dbh-wholesale",
+      "recordId": "candidate:dbh-wholesale",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://pro.dermaestheticsusa.com/collections/opening-packages",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/purchasing-december-candle-01.json",
+            "field": "candidates",
+            "index": 21,
+            "id": "candidate:dbh-wholesale",
+            "sourceIds": [
+              "dec:dbh-opening"
+            ],
+            "status": "draft_pending_independent_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|candidate:dbh-elite",
+      "recordId": "candidate:dbh-elite",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://pro.dermaestheticsusa.com/collections/opening-packages",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/purchasing-december-candle-01.json",
+            "field": "candidates",
+            "index": 22,
+            "id": "candidate:dbh-elite",
+            "sourceIds": [
+              "dec:dbh-opening"
+            ],
+            "status": "draft_pending_independent_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|ledger:MMV-016",
+      "recordId": "ledger:MMV-016",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.spaandequipment.com/products/diamond-microdermabrasion-skin-care-unit",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/coverage-evidence-2026-12-01.json",
+            "field": "existingLedgerReview",
+            "index": 0,
+            "id": "MMV-016",
+            "sourceIds": [
+              "d:skinact-diamond"
+            ],
+            "status": "draft",
+            "ledger": "MMV-016"
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|ledger:MMV-063",
+      "recordId": "ledger:MMV-063",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://github.com/luispuello8/medspa-milestone/blob/chatgpt/founder-consolidation/design/research/coverage-evidence-2026-12-01.json",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/coverage-evidence-2026-12-01.json",
+            "field": "existingLedgerReview",
+            "index": 1,
+            "id": "MMV-063",
+            "sourceIds": [],
+            "status": "held",
+            "ledger": "MMV-063"
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|ledger:MMV-023",
+      "recordId": "ledger:MMV-023",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://zemits.com/collections/lasers",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/coverage-evidence-2026-12-01.json",
+            "field": "existingLedgerReview",
+            "index": 2,
+            "id": "MMV-023",
+            "sourceIds": [
+              "d:zemits-lasers"
+            ],
+            "status": "draft",
+            "ledger": "MMV-023"
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|ledger:MMV-024",
+      "recordId": "ledger:MMV-024",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://zemits.com/products/zemits-duocratus-pro",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/coverage-evidence-2026-12-01.json",
+            "field": "existingLedgerReview",
+            "index": 3,
+            "id": "MMV-024",
+            "sourceIds": [
+              "d:zemits-duo"
+            ],
+            "status": "draft",
+            "ledger": "MMV-024"
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|ledger:MMV-025",
+      "recordId": "ledger:MMV-025",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://sciton.com/mjoule-with-super-moxi/",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/coverage-evidence-2026-12-01.json",
+            "field": "existingLedgerReview",
+            "index": 4,
+            "id": "MMV-025",
+            "sourceIds": [
+              "d:sciton"
+            ],
+            "status": "draft",
+            "ledger": "MMV-025"
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|candidate:zemits-diopulse",
+      "recordId": "candidate:zemits-diopulse",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://zemits.com/collections/hair-removal-machines",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/coverage-evidence-2026-12-01.json",
+            "field": "newProductCandidates",
+            "index": 2,
+            "id": "candidate:zemits-diopulse",
+            "sourceIds": [
+              "d:zemits-hair"
+            ],
+            "status": "held",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|candidate:zemits-carbonfrax-pro",
+      "recordId": "candidate:zemits-carbonfrax-pro",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://zemits.com/collections/lasers",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/coverage-evidence-2026-12-01.json",
+            "field": "newProductCandidates",
+            "index": 3,
+            "id": "candidate:zemits-carbonfrax-pro",
+            "sourceIds": [
+              "d:zemits-lasers"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|candidate:cutera-truflex",
+      "recordId": "candidate:cutera-truflex",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://cutera.com/us-en/products/truflex/",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/coverage-evidence-2026-12-01.json",
+            "field": "newProductCandidates",
+            "index": 5,
+            "id": "candidate:cutera-truflex",
+            "sourceIds": [
+              "d:cutera"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|microdermabrasion-device",
+      "recordId": "microdermabrasion-device",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.spaandequipment.com/products/diamond-microdermabrasion-skin-care-unit",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/coverage-evidence-2026-12-01.json",
+            "field": "needCandidates",
+            "index": 0,
+            "id": "microdermabrasion-device",
+            "sourceIds": [
+              "d:skinact-diamond"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|microdermabrasion-supplies",
+      "recordId": "microdermabrasion-supplies",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.spaandequipment.com/products/diamond-microdermabrasion-skin-care-unit",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/coverage-evidence-2026-12-01.json",
+            "field": "needCandidates",
+            "index": 1,
+            "id": "microdermabrasion-supplies",
+            "sourceIds": [
+              "d:skinact-diamond"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|laser-platform",
+      "recordId": "laser-platform",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://zemits.com/collections/lasers",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/coverage-evidence-2026-12-01.json",
+            "field": "needCandidates",
+            "index": 2,
+            "id": "laser-platform",
+            "sourceIds": [
+              "d:zemits-duo",
+              "d:sciton",
+              "d:zemits-lasers"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|laser-safety-and-facility",
+      "recordId": "laser-safety-and-facility",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://sciton.com/mjoule-with-super-moxi/",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/coverage-evidence-2026-12-01.json",
+            "field": "needCandidates",
+            "index": 3,
+            "id": "laser-safety-and-facility",
+            "sourceIds": [
+              "d:osha-laser",
+              "d:sciton"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|muscle-stimulation-platform",
+      "recordId": "muscle-stimulation-platform",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://cutera.com/us-en/products/truflex/",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/coverage-evidence-2026-12-01.json",
+            "field": "needCandidates",
+            "index": 4,
+            "id": "muscle-stimulation-platform",
+            "sourceIds": [
+              "d:btl",
+              "d:cutera",
+              "d:fda-body"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|muscle-stimulation-accessories",
+      "recordId": "muscle-stimulation-accessories",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://bodybybtl.com/solutions/emsculpt-neo",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/coverage-evidence-2026-12-01.json",
+            "field": "needCandidates",
+            "index": 5,
+            "id": "muscle-stimulation-accessories",
+            "sourceIds": [
+              "d:btl"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|peel-stock",
+      "recordId": "peel-stock",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-warns-against-purchasing-or-using-chemical-peel-skin-products-without-professional-supervision",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/coverage-evidence-2026-12-01.json",
+            "field": "needCandidates",
+            "index": 6,
+            "id": "peel-stock",
+            "sourceIds": [
+              "d:circadia-peels",
+              "d:fda-peels"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|peel-account-training",
+      "recordId": "peel-account-training",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://circadia.com/pages/wholesale-ordering-policy",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/coverage-evidence-2026-12-01.json",
+            "field": "needCandidates",
+            "index": 7,
+            "id": "peel-account-training",
+            "sourceIds": [
+              "d:circadia-peels"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|injectable-stock",
+      "recordId": "injectable-stock",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.fda.gov/drugs/drug-alerts-and-statements/counterfeit-version-botox-found-multiple-states",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/coverage-evidence-2026-12-01.json",
+            "field": "needCandidates",
+            "index": 8,
+            "id": "injectable-stock",
+            "sourceIds": [
+              "d:fda-inject",
+              "d:fda-filler"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|sharps-and-exposure-controls",
+      "recordId": "sharps-and-exposure-controls",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.osha.gov/bloodborne-pathogens/quick-reference",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/coverage-evidence-2026-12-01.json",
+            "field": "needCandidates",
+            "index": 9,
+            "id": "sharps-and-exposure-controls",
+            "sourceIds": [
+              "d:osha-bbp",
+              "d:cdc-outpatient"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|injectable-storage-and-supply",
+      "recordId": "injectable-storage-and-supply",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.fda.gov/drugs/drug-alerts-and-statements/counterfeit-version-botox-found-multiple-states",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/coverage-evidence-2026-12-01.json",
+            "field": "needCandidates",
+            "index": 10,
+            "id": "injectable-storage-and-supply",
+            "sourceIds": [
+              "d:fda-inject",
+              "d:cdc-outpatient"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|scope-peels",
+      "recordId": "scope-peels",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-warns-against-purchasing-or-using-chemical-peel-skin-products-without-professional-supervision",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/coverage-evidence-2026-12-01.json",
+            "field": "needCandidates",
+            "index": 11,
+            "id": "scope-peels",
+            "sourceIds": [
+              "d:fda-peels"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|scope-body",
+      "recordId": "scope-body",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/non-invasive-body-contouring-technologies",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/coverage-evidence-2026-12-01.json",
+            "field": "needCandidates",
+            "index": 12,
+            "id": "scope-body",
+            "sourceIds": [
+              "d:fda-body"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|ma-facility",
+      "recordId": "ma-facility",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.mass.gov/advisory/medical-spa-services-advisory",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "scopeAndOperatingCandidates",
+            "index": 0,
+            "id": "ma-facility",
+            "sourceIds": [
+              "state:ma-clinic"
+            ],
+            "status": "draft_pending_qualified_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|ma-salon-space",
+      "recordId": "ma-salon-space",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.mass.gov/how-to/apply-for-an-aesthetics-cosmetology-or-manicuring-salon-license",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "scopeAndOperatingCandidates",
+            "index": 1,
+            "id": "ma-salon-space",
+            "sourceIds": [
+              "state:ma-salon"
+            ],
+            "status": "draft_pending_qualified_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|ma-salon-name",
+      "recordId": "ma-salon-name",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.mass.gov/how-to/apply-for-an-aesthetics-cosmetology-or-manicuring-salon-license",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "scopeAndOperatingCandidates",
+            "index": 2,
+            "id": "ma-salon-name",
+            "sourceIds": [
+              "state:ma-salon"
+            ],
+            "status": "draft_pending_qualified_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|ma-laser-registration",
+      "recordId": "ma-laser-registration",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.mass.gov/how-to/laser-device-services-registration-disposal-transfer-and-temporary-use",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "scopeAndOperatingCandidates",
+            "index": 3,
+            "id": "ma-laser-registration",
+            "sourceIds": [
+              "state:ma-laser"
+            ],
+            "status": "draft_pending_qualified_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|ma-treatment-scope",
+      "recordId": "ma-treatment-scope",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.mass.gov/doc/cosmo-board-policy-on-practices-outside-the-scope-of-licensure/download",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "scopeAndOperatingCandidates",
+            "index": 4,
+            "id": "ma-treatment-scope",
+            "sourceIds": [
+              "state:ma-cosmo-scope",
+              "state:ma-ipl"
+            ],
+            "status": "held",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|ma-nursing-scope",
+      "recordId": "ma-nursing-scope",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.mass.gov/doc/ar-1301-cosmetic-and-dermatologic-procedures-pdf/download",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "scopeAndOperatingCandidates",
+            "index": 5,
+            "id": "ma-nursing-scope",
+            "sourceIds": [
+              "state:ma-nursing"
+            ],
+            "status": "held",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|ri-facility",
+      "recordId": "ri-facility",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://health.ri.gov/publications/guidance/Medical-Spa-and-IV-Therapy-Business.pdf",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "scopeAndOperatingCandidates",
+            "index": 6,
+            "id": "ri-facility",
+            "sourceIds": [
+              "state:ri-medspa"
+            ],
+            "status": "draft_pending_qualified_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|ri-inject-rn",
+      "recordId": "ri-inject-rn",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://health.ri.gov/publications/guidance/Medical-Spa-and-IV-Therapy-Business.pdf",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "scopeAndOperatingCandidates",
+            "index": 7,
+            "id": "ri-inject-rn",
+            "sourceIds": [
+              "state:ri-medspa"
+            ],
+            "status": "draft_pending_qualified_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|ri-micro-scope",
+      "recordId": "ri-micro-scope",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://health.ri.gov/publications/guidance/Medical-Spa-and-IV-Therapy-Business.pdf",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "scopeAndOperatingCandidates",
+            "index": 8,
+            "id": "ri-micro-scope",
+            "sourceIds": [
+              "state:ri-medspa"
+            ],
+            "status": "draft_pending_qualified_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|ri-ipl-scope",
+      "recordId": "ri-ipl-scope",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://health.ri.gov/publications/guidance/Medical-Spa-and-IV-Therapy-Business.pdf",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "scopeAndOperatingCandidates",
+            "index": 9,
+            "id": "ri-ipl-scope",
+            "sourceIds": [
+              "state:ri-medspa"
+            ],
+            "status": "draft_pending_qualified_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|ri-body-scope",
+      "recordId": "ri-body-scope",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://health.ri.gov/publications/guidance/Medical-Spa-and-IV-Therapy-Business.pdf",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "scopeAndOperatingCandidates",
+            "index": 10,
+            "id": "ri-body-scope",
+            "sourceIds": [
+              "state:ri-medspa"
+            ],
+            "status": "draft_pending_qualified_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|ri-peel-scope",
+      "recordId": "ri-peel-scope",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://health.ri.gov/publications/guidance/Medical-Spa-and-IV-Therapy-Business.pdf",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "scopeAndOperatingCandidates",
+            "index": 11,
+            "id": "ri-peel-scope",
+            "sourceIds": [
+              "state:ri-medspa"
+            ],
+            "status": "draft_pending_qualified_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|ri-dermaplane-scope",
+      "recordId": "ri-dermaplane-scope",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://health.ri.gov/publications/guidance/Medical-Spa-and-IV-Therapy-Business.pdf",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "scopeAndOperatingCandidates",
+            "index": 12,
+            "id": "ri-dermaplane-scope",
+            "sourceIds": [
+              "state:ri-medspa"
+            ],
+            "status": "draft_pending_qualified_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|ri-waste-generator",
+      "recordId": "ri-waste-generator",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://rules.sos.ri.gov/regulations/Part/250-140-15-1",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "scopeAndOperatingCandidates",
+            "index": 13,
+            "id": "ri-waste-generator",
+            "sourceIds": [
+              "state:ri-waste"
+            ],
+            "status": "draft_pending_qualified_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|fl-cosmo-treatment",
+      "recordId": "fl-cosmo-treatment",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www2.myfloridalicense.com/cosmetology/faqs/",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "scopeAndOperatingCandidates",
+            "index": 14,
+            "id": "fl-cosmo-treatment",
+            "sourceIds": [
+              "state:fl-cosmo"
+            ],
+            "status": "draft_pending_qualified_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|fl-electrolysis-supervision",
+      "recordId": "fl-electrolysis-supervision",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.floridahealth.gov/licensing-regulations/regulated-professions/electrologist/",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "scopeAndOperatingCandidates",
+            "index": 15,
+            "id": "fl-electrolysis-supervision",
+            "sourceIds": [
+              "state:fl-electrology",
+              "state:fl-electrology-faq"
+            ],
+            "status": "held_conflicting_guidance",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|fl-laser-registration",
+      "recordId": "fl-laser-registration",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.floridahealth.gov/licensing-regulations/radiation-control/laser-radiation/",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "scopeAndOperatingCandidates",
+            "index": 16,
+            "id": "fl-laser-registration",
+            "sourceIds": [
+              "state:fl-laser"
+            ],
+            "status": "draft_pending_qualified_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|fl-clinic-route",
+      "recordId": "fl-clinic-route",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://ahca.myflorida.com/health-quality-assurance/hqa-applications-for-licensure.html",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "scopeAndOperatingCandidates",
+            "index": 17,
+            "id": "fl-clinic-route",
+            "sourceIds": [
+              "state:fl-clinic"
+            ],
+            "status": "draft_pending_qualified_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|fl-waste-permit",
+      "recordId": "fl-waste-permit",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.floridahealth.gov/licensing-regulations/regulated-facilities/biomedical-waste-regulation/",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "scopeAndOperatingCandidates",
+            "index": 18,
+            "id": "fl-waste-permit",
+            "sourceIds": [
+              "state:fl-waste",
+              "state:fl-waste-fee"
+            ],
+            "status": "draft_pending_qualified_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|ma-waste-route",
+      "recordId": "ma-waste-route",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.mass.gov/regulations/105-CMR-48000-minimum-requirements-for-the-management-of-medical-or-biological-waste-state-sanitary-code-chapter-viii",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "scopeAndOperatingCandidates",
+            "index": 19,
+            "id": "ma-waste-route",
+            "sourceIds": [
+              "state:ma-waste"
+            ],
+            "status": "draft_pending_qualified_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|osha-staff-exposure",
+      "recordId": "osha-staff-exposure",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1030",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "scopeAndOperatingCandidates",
+            "index": 20,
+            "id": "osha-staff-exposure",
+            "sourceIds": [
+              "federal:osha-exposure"
+            ],
+            "status": "draft_pending_qualified_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|fee:ma-salon-application",
+      "recordId": "fee:ma-salon-application",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.mass.gov/how-to/apply-for-an-aesthetics-cosmetology-or-manicuring-salon-license",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "governmentFeeCandidates",
+            "index": 0,
+            "id": "fee:ma-salon-application",
+            "sourceIds": [
+              "state:ma-salon"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|fee:fl-waste-initial",
+      "recordId": "fee:fl-waste-initial",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.floridahealth.gov/licensing-regulations/regulated-facilities/biomedical-waste-regulation/",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "governmentFeeCandidates",
+            "index": 1,
+            "id": "fee:fl-waste-initial",
+            "sourceIds": [
+              "state:fl-waste",
+              "state:fl-waste-fee"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|fee:fl-waste-renewal",
+      "recordId": "fee:fl-waste-renewal",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.floridahealth.gov/wp-content/uploads/2026/05/Application-for-Biomedical-Waste-Generator-Permit-5.19.26.pdf",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "governmentFeeCandidates",
+            "index": 2,
+            "id": "fee:fl-waste-renewal",
+            "sourceIds": [
+              "state:fl-waste-fee"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|fee:fl-waste-late-renewal",
+      "recordId": "fee:fl-waste-late-renewal",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.floridahealth.gov/wp-content/uploads/2026/05/Application-for-Biomedical-Waste-Generator-Permit-5.19.26.pdf",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "governmentFeeCandidates",
+            "index": 3,
+            "id": "fee:fl-waste-late-renewal",
+            "sourceIds": [
+              "state:fl-waste-fee"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|candidate:sharps-mailback-11000",
+      "recordId": "candidate:sharps-mailback-11000",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://prod-store.sharpsinc.com/1-Gallon-Sharps-Mailback",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "wasteServiceCandidates",
+            "index": 0,
+            "id": "candidate:sharps-mailback-11000",
+            "sourceIds": [
+              "vendor:sharps-11000"
+            ],
+            "status": "held_price_recheck",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|candidate:sharps-mailback-12000-012",
+      "recordId": "candidate:sharps-mailback-12000-012",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://prod-store.sharpsinc.com/2-Gallon-Sharps-Recovery-System",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/state-operating-evidence-2026-12-01.json",
+            "field": "wasteServiceCandidates",
+            "index": 1,
+            "id": "candidate:sharps-mailback-12000-012",
+            "sourceIds": [
+              "vendor:sharps-12000-012"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:square-free",
+      "recordId": "plan:opsplan:square-free",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://squareup.com/us/en/point-of-sale/software/pricing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 0,
+            "id": "opsplan:square-free",
+            "sourceIds": [
+              "ops:square-plans",
+              "ops:square-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": "MMV-041"
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:square-plus",
+      "recordId": "plan:opsplan:square-plus",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://squareup.com/us/en/point-of-sale/software/pricing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 1,
+            "id": "opsplan:square-plus",
+            "sourceIds": [
+              "ops:square-plans",
+              "ops:square-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": "MMV-042"
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:square-premium",
+      "recordId": "plan:opsplan:square-premium",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://squareup.com/us/en/point-of-sale/software/pricing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 2,
+            "id": "opsplan:square-premium",
+            "sourceIds": [
+              "ops:square-plans",
+              "ops:square-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": "MMV-043"
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:gg-standard",
+      "recordId": "plan:opsplan:gg-standard",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://glossgenius.com/pricing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 3,
+            "id": "opsplan:gg-standard",
+            "sourceIds": [
+              "ops:gg-plans",
+              "ops:gg-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": "MMV-049"
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:gg-essentials",
+      "recordId": "plan:opsplan:gg-essentials",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://glossgenius.com/pricing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 4,
+            "id": "opsplan:gg-essentials",
+            "sourceIds": [
+              "ops:gg-plans",
+              "ops:gg-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": "MMV-054"
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:gg-advanced",
+      "recordId": "plan:opsplan:gg-advanced",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://glossgenius.com/pricing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 5,
+            "id": "opsplan:gg-advanced",
+            "sourceIds": [
+              "ops:gg-plans",
+              "ops:gg-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": "MMV-055"
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:gg-payroll",
+      "recordId": "plan:opsplan:gg-payroll",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://glossgenius.com/pricing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 6,
+            "id": "opsplan:gg-payroll",
+            "sourceIds": [
+              "ops:gg-plans"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:gg-reception",
+      "recordId": "plan:opsplan:gg-reception",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://glossgenius.com/pricing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 7,
+            "id": "opsplan:gg-reception",
+            "sourceIds": [
+              "ops:gg-plans"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:ar-essentials",
+      "recordId": "plan:opsplan:ar-essentials",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.aestheticrecord.com/pricing/",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 8,
+            "id": "opsplan:ar-essentials",
+            "sourceIds": [
+              "ops:ar-price",
+              "ops:ar-terms"
+            ],
+            "status": "draft_pending_review",
+            "ledger": "MMV-052"
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:ar-accelerator",
+      "recordId": "plan:opsplan:ar-accelerator",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.aestheticrecord.com/pricing/",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 9,
+            "id": "opsplan:ar-accelerator",
+            "sourceIds": [
+              "ops:ar-price",
+              "ops:ar-terms"
+            ],
+            "status": "draft_pending_review",
+            "ledger": "MMV-053"
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:workspace-flex",
+      "recordId": "plan:opsplan:workspace-flex",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 10,
+            "id": "opsplan:workspace-flex",
+            "sourceIds": [
+              "ops:workspace"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:workspace-annual",
+      "recordId": "plan:opsplan:workspace-annual",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 11,
+            "id": "opsplan:workspace-annual",
+            "sourceIds": [
+              "ops:workspace"
+            ],
+            "status": "draft_pending_review",
+            "ledger": "MMV-057"
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:voice-starter",
+      "recordId": "plan:opsplan:voice-starter",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://knowledge.workspace.google.com/admin/voice/how-voice-billing-works",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 12,
+            "id": "opsplan:voice-starter",
+            "sourceIds": [
+              "ops:voice"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:quo-starter",
+      "recordId": "plan:opsplan:quo-starter",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.quo.com/pricing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 13,
+            "id": "opsplan:quo-starter",
+            "sourceIds": [
+              "ops:quo"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:gusto-simple",
+      "recordId": "plan:opsplan:gusto-simple",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://gusto.com/product/pricing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 14,
+            "id": "opsplan:gusto-simple",
+            "sourceIds": [
+              "ops:gusto",
+              "ops:irs-employer"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:gusto-plus",
+      "recordId": "plan:opsplan:gusto-plus",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://gusto.com/product/pricing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 15,
+            "id": "opsplan:gusto-plus",
+            "sourceIds": [
+              "ops:gusto"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:qb-simple",
+      "recordId": "plan:opsplan:qb-simple",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://quickbooks.intuit.com/pricing/",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 16,
+            "id": "opsplan:qb-simple",
+            "sourceIds": [
+              "ops:qb"
+            ],
+            "status": "draft_pending_review",
+            "ledger": "MMV-060"
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:wave-starter",
+      "recordId": "plan:opsplan:wave-starter",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.waveapps.com/pricing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 17,
+            "id": "opsplan:wave-starter",
+            "sourceIds": [
+              "ops:wave"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:wave-pro",
+      "recordId": "plan:opsplan:wave-pro",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.waveapps.com/pricing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 18,
+            "id": "opsplan:wave-pro",
+            "sourceIds": [
+              "ops:wave"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:zoho-free",
+      "recordId": "plan:opsplan:zoho-free",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.zoho.com/us/books/pricing/",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 19,
+            "id": "opsplan:zoho-free",
+            "sourceIds": [
+              "ops:zoho"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:zoho-standard",
+      "recordId": "plan:opsplan:zoho-standard",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.zoho.com/us/books/pricing/",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 20,
+            "id": "opsplan:zoho-standard",
+            "sourceIds": [
+              "ops:zoho"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:ascp-professional",
+      "recordId": "plan:opsplan:ascp-professional",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.ascpskincare.com/liability-insurance-estheticians",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 21,
+            "id": "opsplan:ascp-professional",
+            "sourceIds": [
+              "ops:ascp"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:ppib-medspa",
+      "recordId": "plan:opsplan:ppib-medspa",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.ppibcorp.com/medispa-insurance/",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 22,
+            "id": "opsplan:ppib-medspa",
+            "sourceIds": [
+              "ops:ppib"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:mdco",
+      "recordId": "plan:opsplan:mdco",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.medicaldirectorco.com/services/",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 23,
+            "id": "opsplan:mdco",
+            "sourceIds": [
+              "ops:mdco"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:accessplus-collab",
+      "recordId": "plan:opsplan:accessplus-collab",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://accessplushealth.com/pricing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 24,
+            "id": "opsplan:accessplus-collab",
+            "sourceIds": [
+              "ops:accessplus"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:accessplus-md",
+      "recordId": "plan:opsplan:accessplus-md",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://accessplushealth.com/pricing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 25,
+            "id": "opsplan:accessplus-md",
+            "sourceIds": [
+              "ops:accessplus"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:mso-full",
+      "recordId": "plan:opsplan:mso-full",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://medspaoversight.com/",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 26,
+            "id": "opsplan:mso-full",
+            "sourceIds": [
+              "ops:mso"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|plan:opsplan:mso-exams",
+      "recordId": "plan:opsplan:mso-exams",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://medspaoversight.com/",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "planCandidates",
+            "index": 27,
+            "id": "opsplan:mso-exams",
+            "sourceIds": [
+              "ops:mso"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-free|card_present_domestic",
+      "recordId": "rate:opsplan:square-free|card_present_domestic",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 0,
+            "id": "opsplan:square-free|card_present_domestic",
+            "sourceIds": [
+              "ops:square-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-free|online_or_invoice_card",
+      "recordId": "rate:opsplan:square-free|online_or_invoice_card",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 1,
+            "id": "opsplan:square-free|online_or_invoice_card",
+            "sourceIds": [
+              "ops:square-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-free|online_api_card",
+      "recordId": "rate:opsplan:square-free|online_api_card",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 2,
+            "id": "opsplan:square-free|online_api_card",
+            "sourceIds": [
+              "ops:square-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-free|manual_or_card_on_file",
+      "recordId": "rate:opsplan:square-free|manual_or_card_on_file",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 3,
+            "id": "opsplan:square-free|manual_or_card_on_file",
+            "sourceIds": [
+              "ops:square-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-free|invoice_ach",
+      "recordId": "rate:opsplan:square-free|invoice_ach",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 4,
+            "id": "opsplan:square-free|invoice_ach",
+            "sourceIds": [
+              "ops:square-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-free|api_ach",
+      "recordId": "rate:opsplan:square-free|api_ach",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 5,
+            "id": "opsplan:square-free|api_ach",
+            "sourceIds": [
+              "ops:square-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-free|afterpay",
+      "recordId": "rate:opsplan:square-free|afterpay",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 6,
+            "id": "opsplan:square-free|afterpay",
+            "sourceIds": [
+              "ops:square-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-plus|card_present_domestic",
+      "recordId": "rate:opsplan:square-plus|card_present_domestic",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 7,
+            "id": "opsplan:square-plus|card_present_domestic",
+            "sourceIds": [
+              "ops:square-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-plus|online_or_invoice_card",
+      "recordId": "rate:opsplan:square-plus|online_or_invoice_card",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 8,
+            "id": "opsplan:square-plus|online_or_invoice_card",
+            "sourceIds": [
+              "ops:square-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-plus|online_api_card",
+      "recordId": "rate:opsplan:square-plus|online_api_card",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 9,
+            "id": "opsplan:square-plus|online_api_card",
+            "sourceIds": [
+              "ops:square-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-plus|manual_or_card_on_file",
+      "recordId": "rate:opsplan:square-plus|manual_or_card_on_file",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 10,
+            "id": "opsplan:square-plus|manual_or_card_on_file",
+            "sourceIds": [
+              "ops:square-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-plus|invoice_ach",
+      "recordId": "rate:opsplan:square-plus|invoice_ach",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 11,
+            "id": "opsplan:square-plus|invoice_ach",
+            "sourceIds": [
+              "ops:square-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-plus|api_ach",
+      "recordId": "rate:opsplan:square-plus|api_ach",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 12,
+            "id": "opsplan:square-plus|api_ach",
+            "sourceIds": [
+              "ops:square-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-plus|afterpay",
+      "recordId": "rate:opsplan:square-plus|afterpay",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 13,
+            "id": "opsplan:square-plus|afterpay",
+            "sourceIds": [
+              "ops:square-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-premium|card_present_domestic",
+      "recordId": "rate:opsplan:square-premium|card_present_domestic",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 14,
+            "id": "opsplan:square-premium|card_present_domestic",
+            "sourceIds": [
+              "ops:square-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-premium|online_or_invoice_card",
+      "recordId": "rate:opsplan:square-premium|online_or_invoice_card",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 15,
+            "id": "opsplan:square-premium|online_or_invoice_card",
+            "sourceIds": [
+              "ops:square-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-premium|online_api_card",
+      "recordId": "rate:opsplan:square-premium|online_api_card",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 16,
+            "id": "opsplan:square-premium|online_api_card",
+            "sourceIds": [
+              "ops:square-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-premium|manual_or_card_on_file",
+      "recordId": "rate:opsplan:square-premium|manual_or_card_on_file",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 17,
+            "id": "opsplan:square-premium|manual_or_card_on_file",
+            "sourceIds": [
+              "ops:square-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-premium|invoice_ach",
+      "recordId": "rate:opsplan:square-premium|invoice_ach",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 18,
+            "id": "opsplan:square-premium|invoice_ach",
+            "sourceIds": [
+              "ops:square-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-premium|api_ach",
+      "recordId": "rate:opsplan:square-premium|api_ach",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 19,
+            "id": "opsplan:square-premium|api_ach",
+            "sourceIds": [
+              "ops:square-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:square-premium|afterpay",
+      "recordId": "rate:opsplan:square-premium|afterpay",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 20,
+            "id": "opsplan:square-premium|afterpay",
+            "sourceIds": [
+              "ops:square-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:gg-standard|card_present",
+      "recordId": "rate:opsplan:gg-standard|card_present",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://glossgenius.com/pricing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 21,
+            "id": "opsplan:gg-standard|card_present",
+            "sourceIds": [
+              "ops:gg-plans",
+              "ops:gg-fees"
+            ],
+            "status": "held_rate_change",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:gg-standard|invoice_card",
+      "recordId": "rate:opsplan:gg-standard|invoice_card",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://glossgenius.com/payment-processing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 22,
+            "id": "opsplan:gg-standard|invoice_card",
+            "sourceIds": [
+              "ops:gg-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:gg-standard|bnpl",
+      "recordId": "rate:opsplan:gg-standard|bnpl",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://glossgenius.com/payment-processing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 23,
+            "id": "opsplan:gg-standard|bnpl",
+            "sourceIds": [
+              "ops:gg-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:gg-essentials|card_present",
+      "recordId": "rate:opsplan:gg-essentials|card_present",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://glossgenius.com/pricing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 24,
+            "id": "opsplan:gg-essentials|card_present",
+            "sourceIds": [
+              "ops:gg-plans",
+              "ops:gg-fees"
+            ],
+            "status": "held_rate_change",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:gg-essentials|invoice_card",
+      "recordId": "rate:opsplan:gg-essentials|invoice_card",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://glossgenius.com/payment-processing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 25,
+            "id": "opsplan:gg-essentials|invoice_card",
+            "sourceIds": [
+              "ops:gg-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:gg-essentials|bnpl",
+      "recordId": "rate:opsplan:gg-essentials|bnpl",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://glossgenius.com/payment-processing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 26,
+            "id": "opsplan:gg-essentials|bnpl",
+            "sourceIds": [
+              "ops:gg-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:gg-advanced|card_present",
+      "recordId": "rate:opsplan:gg-advanced|card_present",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://glossgenius.com/pricing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 27,
+            "id": "opsplan:gg-advanced|card_present",
+            "sourceIds": [
+              "ops:gg-plans",
+              "ops:gg-fees"
+            ],
+            "status": "held_rate_change",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:gg-advanced|invoice_card",
+      "recordId": "rate:opsplan:gg-advanced|invoice_card",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://glossgenius.com/payment-processing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 28,
+            "id": "opsplan:gg-advanced|invoice_card",
+            "sourceIds": [
+              "ops:gg-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:gg-advanced|bnpl",
+      "recordId": "rate:opsplan:gg-advanced|bnpl",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://glossgenius.com/payment-processing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 29,
+            "id": "opsplan:gg-advanced|bnpl",
+            "sourceIds": [
+              "ops:gg-fees"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:wave-starter|online_card_non_amex",
+      "recordId": "rate:opsplan:wave-starter|online_card_non_amex",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.waveapps.com/pricing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 30,
+            "id": "opsplan:wave-starter|online_card_non_amex",
+            "sourceIds": [
+              "ops:wave"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:wave-starter|online_amex",
+      "recordId": "rate:opsplan:wave-starter|online_amex",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.waveapps.com/pricing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 31,
+            "id": "opsplan:wave-starter|online_amex",
+            "sourceIds": [
+              "ops:wave"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:wave-pro|online_card_non_amex",
+      "recordId": "rate:opsplan:wave-pro|online_card_non_amex",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.waveapps.com/pricing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 32,
+            "id": "opsplan:wave-pro|online_card_non_amex",
+            "sourceIds": [
+              "ops:wave"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|rate:opsplan:wave-pro|online_amex",
+      "recordId": "rate:opsplan:wave-pro|online_amex",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.waveapps.com/pricing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "paymentRateCandidates",
+            "index": 33,
+            "id": "opsplan:wave-pro|online_amex",
+            "sourceIds": [
+              "ops:wave"
+            ],
+            "status": "draft_pending_review",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|opsfee:ein",
+      "recordId": "opsfee:ein",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "governmentFeeCandidates",
+            "index": 0,
+            "id": "opsfee:ein",
+            "sourceIds": [
+              "ops:ein"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|opsfee:ri-llc-formation",
+      "recordId": "opsfee:ri-llc-formation",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.sos.ri.gov/divisions/business-services/business-basics/costs-and-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "governmentFeeCandidates",
+            "index": 1,
+            "id": "opsfee:ri-llc-formation",
+            "sourceIds": [
+              "ops:ri-fees"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|opsfee:ri-llc-report",
+      "recordId": "opsfee:ri-llc-report",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.sos.ri.gov/divisions/business-services/business-basics/costs-and-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "governmentFeeCandidates",
+            "index": 2,
+            "id": "opsfee:ri-llc-report",
+            "sourceIds": [
+              "ops:ri-fees",
+              "ops:ri-annual"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|opsfee:ri-llc-minimum-tax",
+      "recordId": "opsfee:ri-llc-minimum-tax",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.sos.ri.gov/divisions/business-services/business-basics/costs-and-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "governmentFeeCandidates",
+            "index": 3,
+            "id": "opsfee:ri-llc-minimum-tax",
+            "sourceIds": [
+              "ops:ri-fees",
+              "ops:ri-tax"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|opsfee:ma-llc-formation",
+      "recordId": "opsfee:ma-llc-formation",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.mass.gov/info-details/starting-a-limited-liability-company-llc-in-massachusetts",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "governmentFeeCandidates",
+            "index": 4,
+            "id": "opsfee:ma-llc-formation",
+            "sourceIds": [
+              "ops:ma-llc"
+            ],
+            "status": "held_direct_source_blocked",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|opsfee:ma-llc-report",
+      "recordId": "opsfee:ma-llc-report",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.mass.gov/info-details/starting-a-limited-liability-company-llc-in-massachusetts",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "governmentFeeCandidates",
+            "index": 5,
+            "id": "opsfee:ma-llc-report",
+            "sourceIds": [
+              "ops:ma-llc"
+            ],
+            "status": "held_direct_source_blocked",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|opsfee:fl-llc-formation",
+      "recordId": "opsfee:fl-llc-formation",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://dos.fl.gov/sunbiz/forms/fees/llc-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "governmentFeeCandidates",
+            "index": 6,
+            "id": "opsfee:fl-llc-formation",
+            "sourceIds": [
+              "ops:fl-llc"
+            ],
+            "status": "held_direct_source_blocked",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|opsfee:fl-llc-report",
+      "recordId": "opsfee:fl-llc-report",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://dos.fl.gov/sunbiz/forms/fees/llc-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "governmentFeeCandidates",
+            "index": 7,
+            "id": "opsfee:fl-llc-report",
+            "sourceIds": [
+              "ops:fl-llc"
+            ],
+            "status": "held_direct_source_blocked",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|opsfee:fl-llc-report-late",
+      "recordId": "opsfee:fl-llc-report-late",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://dos.fl.gov/sunbiz/forms/fees/llc-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "governmentFeeCandidates",
+            "index": 8,
+            "id": "opsfee:fl-llc-report-late",
+            "sourceIds": [
+              "ops:fl-llc"
+            ],
+            "status": "held_direct_source_blocked",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|opsneed:banking",
+      "recordId": "opsneed:banking",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "sharedNeedCandidates",
+            "index": 0,
+            "id": "opsneed:banking",
+            "sourceIds": [
+              "ops:sba",
+              "ops:ein"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|opsneed:entity-renewal",
+      "recordId": "opsneed:entity-renewal",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.sos.ri.gov/divisions/business-services/business-basics/costs-and-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "sharedNeedCandidates",
+            "index": 1,
+            "id": "opsneed:entity-renewal",
+            "sourceIds": [
+              "ops:ri-fees",
+              "ops:ri-tax",
+              "ops:ri-annual",
+              "ops:ma-llc",
+              "ops:fl-llc"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|opsneed:professional-oversight",
+      "recordId": "opsneed:professional-oversight",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.medicaldirectorco.com/services/",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "sharedNeedCandidates",
+            "index": 2,
+            "id": "opsneed:professional-oversight",
+            "sourceIds": [
+              "ops:mdco",
+              "ops:accessplus",
+              "ops:mso"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|opsneed:insurance",
+      "recordId": "opsneed:insurance",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.ascpskincare.com/liability-insurance-estheticians",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "sharedNeedCandidates",
+            "index": 3,
+            "id": "opsneed:insurance",
+            "sourceIds": [
+              "ops:ascp",
+              "ops:ppib"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|opsneed:payroll",
+      "recordId": "opsneed:payroll",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://glossgenius.com/pricing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "sharedNeedCandidates",
+            "index": 4,
+            "id": "opsneed:payroll",
+            "sourceIds": [
+              "ops:gusto",
+              "ops:gg-plans",
+              "ops:irs-employer"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|opsneed:communications",
+      "recordId": "opsneed:communications",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.aestheticrecord.com/pricing/",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "sharedNeedCandidates",
+            "index": 5,
+            "id": "opsneed:communications",
+            "sourceIds": [
+              "ops:voice",
+              "ops:quo",
+              "ops:hhs",
+              "ops:ar-price"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|opsneed:payment-cost",
+      "recordId": "opsneed:payment-cost",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "sharedNeedCandidates",
+            "index": 6,
+            "id": "opsneed:payment-cost",
+            "sourceIds": [
+              "ops:square-fees",
+              "ops:gg-fees",
+              "ops:wave"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|opsneed:bookkeeping",
+      "recordId": "opsneed:bookkeeping",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://quickbooks.intuit.com/pricing/",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "sharedNeedCandidates",
+            "index": 7,
+            "id": "opsneed:bookkeeping",
+            "sourceIds": [
+              "ops:qb",
+              "ops:wave",
+              "ops:zoho"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|opsneed:contract-risk",
+      "recordId": "opsneed:contract-risk",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://www.aestheticrecord.com/terms-of-service/",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "sharedNeedCandidates",
+            "index": 8,
+            "id": "opsneed:contract-risk",
+            "sourceIds": [
+              "ops:workspace",
+              "ops:accessplus",
+              "ops:ar-terms"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|opsneed:maintenance",
+      "recordId": "opsneed:maintenance",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://candelamedical.com/service-commitment/",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "sharedNeedCandidates",
+            "index": 9,
+            "id": "opsneed:maintenance",
+            "sourceIds": [
+              "ops:candela",
+              "ops:candela-faq",
+              "ops:hydrafacial"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|opsneed:privacy",
+      "recordId": "opsneed:privacy",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://glossgenius.com/pricing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "sharedNeedCandidates",
+            "index": 10,
+            "id": "opsneed:privacy",
+            "sourceIds": [
+              "ops:hhs",
+              "ops:ar-price",
+              "ops:gg-plans"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    },
+    {
+      "eventId": "consolidation-2026-12-01-owner-review|opsneed:staff",
+      "recordId": "opsneed:staff",
+      "recordKind": "draft-review",
+      "recordStatus": "monitor",
+      "field": "evidence",
+      "sourceUrl": "https://gusto.com/product/pricing",
+      "status": "not_checked",
+      "attemptedAt": "2026-12-01",
+      "lastVerifiedAt": null,
+      "previousObservation": [],
+      "candidateObservation": {
+        "references": [
+          {
+            "path": "design/research/business-operating-cost-evidence-2026-12-01.json",
+            "field": "sharedNeedCandidates",
+            "index": 11,
+            "id": "opsneed:staff",
+            "sourceIds": [
+              "ops:irs-employer",
+              "ops:gusto"
+            ],
+            "status": "draft",
+            "ledger": null
+          }
+        ]
+      },
+      "severity": "high",
+      "note": "Owner review required. Draft references only, not verified or published facts. Preserve source and price history in the referenced packets. Join only exact model/SKU/variant/market/subject; missing identity stays unresolved. No suitability or legal inference.",
+      "reviewDisposition": "pending"
+    }
+  ],
+  "monitoring": {
+    "events": []
+  }
+}

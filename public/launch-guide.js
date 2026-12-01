@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.7';
+  var VERSION = '1.7.9';
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var arr = function (v) { return Array.isArray(v) ? v : []; };
   var obj = function (v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; };
@@ -515,7 +515,7 @@
       var outside = (waits || state === 'deferred') && !held && b && own(b, 'estimate') && typeof b.paid !== 'number' && typeof b.quote !== 'number' && !(pr && pr.kind !== 'quote') && ['owned', 'dropped'].indexOf(b.status) < 0 ? { kind: 'estimate', value: b.estimate, estimatedOn: b.estimatedOn || '' } : null;
       /* What she signs for beyond today's payment. Kept apart from her cash: it is owed over months, not now.
          Only at the listed terms; a quote she was given has its own terms, which we do not know. */
-      if (live && !held && pr && pr.kind === 'lease' && pr.months && ['listed', 'listed-paid', 'paid'].indexOf(cost.kind) >= 0) cost.lease = { months: pr.months, monthly: pr.monthly, payments: pr.payments, total: pr.total };
+      if (live && pr && pr.kind === 'lease' && pr.months && ['listed', 'listed-paid', 'paid'].indexOf(cost.kind) >= 0) cost.lease = { months: pr.months, monthly: pr.monthly, payments: pr.payments, total: pr.total };
       var candidates = Object.keys(progress.compare[n.id] || {}).filter(function (pid) { return index[pid] && !(b && b.product === pid); }).map(function (pid) { var c = progress.compare[n.id][pid]; return { id: pid, record: index[pid], price: priceAt(index[pid], asOf), quote: own(c, 'quote') ? c.quote : null, quotedOn: c.quotedOn || '', validUntil: c.validUntil || '', expired: lapsed(c), note: c.note || '' }; });
       /* Which quote is lowest, said only when it can be: at least two quotes that still stand, and one
          strictly below the rest. A listed price is never set against a quote. */
@@ -678,9 +678,16 @@
      (payments she signs for beyond today) and unknown (still needs research or a price).
      An unknown is never a zero, and her own allowance is never called a price. */
   function buildMoney(shop, progress) {
-    var out = { capital: progress.capital, spent: 0, quoted: 0, planned: 0, promo: 0, monthlyPlan: 0, spentAtList: 0, unpriced: [], unchosen: [], unchecked: [], partial: [], subscriptions: [], lines: [], history: [], late: [], expired: [], stale: [], committed: 0, commitments: [], estimated: 0, estimates: [], estimatedOutside: 0, estimatesOutside: [], unplanned: [] };
+    var out = { capital: progress.capital, actualPaid: 0, ordersAtList: 0, verifiedListed: 0, listedToCheck: 0, spent: 0, quoted: 0, planned: 0, promo: 0, monthlyPlan: 0, spentAtList: 0, unpriced: [], unchosen: [], unchecked: [], partial: [], subscriptions: [], lines: [], history: [], late: [], expired: [], stale: [], committed: 0, commitments: [], estimated: 0, estimates: [], estimatedOutside: 0, estimatesOutside: [], unplanned: [] };
     shop.needs.concat(arr(shop.planning)).forEach(function (n) {
       var c = n.cost, s = n.state;
+      if (c.kind === 'paid') out.actualPaid += c.value;
+      if (c.kind === 'listed-paid') out.ordersAtList += c.value;
+      if (c.lease) { out.committed += c.lease.payments; out.commitments.push({ need: n, months: c.lease.months, monthly: c.lease.monthly, payments: c.lease.payments, total: c.lease.total }); }
+      if (n.held && c.lease) {
+        out.monthlyPlan += c.lease.monthly;
+        out.subscriptions.push({ need: n, monthly: c.lease.monthly });
+      }
       // Money already spent stays spent, whatever happens to the plan afterwards.
       var aside = ['waits', 'deferred', 'dropped', 'owned'].indexOf(s) >= 0;
       if (aside && c.kind === 'paid') { out.spent += c.value; out.history.push(n); return; }
@@ -693,18 +700,21 @@
       if (c.kind === 'paid') out.spent += c.value;
       else if (c.kind === 'listed-paid') { out.spent += c.value; out.spentAtList++; }
       else if (c.kind === 'quote') out.quoted += c.value;
-      else if (c.kind === 'listed') { out.planned += c.value; if (c.promo !== null && c.promo !== undefined) out.promo += c.value - c.promo; if (c.stale) out.stale.push(n); if (c.partial) out.partial.push(n); }
+      else if (c.kind === 'listed') {
+        if (n.product && n.product.record.onPage === true && !c.stale) out.verifiedListed += c.value;
+        else out.listedToCheck += c.value;
+        out.planned += c.value; if (c.promo !== null && c.promo !== undefined) out.promo += c.value - c.promo; if (c.stale) out.stale.push(n); if (c.partial) out.partial.push(n); }
       // A quote that has run out is unknown again. It is not counted, and no listed price takes its place.
       else if (c.kind === 'expired') { out.unpriced.push(n); out.expired.push(n); }
       else if (c.kind === 'unknown') out.unpriced.push(n);
       // Her own allowance: its own total, never added to what is known.
       else if (c.kind === 'estimate') { out.estimated += c.value; out.estimates.push(n); }
       if (c.monthly) { out.monthlyPlan += c.monthly; out.subscriptions.push({ need: n, monthly: c.monthly }); }
-      if (c.lease) { out.committed += c.lease.payments; out.commitments.push({ need: n, months: c.lease.months, monthly: c.lease.monthly, payments: c.lease.payments, total: c.lease.total }); }
+
       if (n.late) out.late.push(n);
       out.lines.push(n);
     });
-    ['spent', 'quoted', 'planned', 'promo', 'monthlyPlan', 'committed', 'estimated', 'estimatedOutside'].forEach(function (f) { out[f] = Math.round(out[f] * 100) / 100; });
+    ['actualPaid', 'ordersAtList', 'verifiedListed', 'listedToCheck', 'spent', 'quoted', 'planned', 'promo', 'monthlyPlan', 'committed', 'estimated', 'estimatedOutside'].forEach(function (f) { out[f] = Math.round(out[f] * 100) / 100; });
     out.known = Math.round((out.spent + out.quoted + out.planned) * 100) / 100;
     out.left = out.capital === null ? null : Math.round((out.capital - out.known) * 100) / 100;
     // A lease counted at its first payment, or a fee whose goods are extra, is a known number and an unfinished one.
@@ -1234,7 +1244,10 @@
           if (bare) { if (b) { delete p.buy[needId]; note(p, asOf, 'buy', needId, from, 'open'); } return; }
         } else { next.estimate = est; if (!b || b.estimate !== est || !isDate(b.estimatedOn)) next.estimatedOn = asOf; else next.estimatedOn = b.estimatedOn; }
       }
-      if (own(patch, 'product') && b && b.product !== patch.product) { if (committed) return; delete next.quote; delete next.quotedOn; delete next.validUntil; delete next.eta; if (patch.product !== 'other') delete next.name; }
+      /* A different product makes the old quote someone else's price, so it goes. A quote given in the same step is
+         the new product's own and is kept, dated today: without this, naming a product and its quote together on an
+         item that already had an entry (an estimate, say) silently lost the quote. */
+      if (own(patch, 'product') && b && b.product !== patch.product) { if (committed) return; delete next.quotedOn; delete next.eta; if (!own(patch, 'quote')) { delete next.quote; delete next.validUntil; } else if (!own(patch, 'validUntil')) delete next.validUntil; if (patch.product !== 'other') delete next.name; }
       // A new amount is a new quote: the old last day does not carry over unless she gives one.
       if (own(patch, 'quote') && b && b.quote !== amount(patch.quote) && !own(patch, 'validUntil')) delete next.validUntil;
       if (own(patch, 'validUntil') && !isDate(patch.validUntil)) delete next.validUntil;
@@ -1519,7 +1532,7 @@
     var after = build(Object.assign({}, input, { progress: next }));
     var sum = function (g) {
       var m = g.money;
-      return { spent: m.spent, quoted: m.quoted, listed: m.planned, estimated: m.estimated, committed: m.committed, unknown: m.unknown.map(function (u) { return { id: u.id, title: u.title, reason: u.reason }; }),
+      return { actualPaid:m.actualPaid, ordersAtList:m.ordersAtList, verifiedListed:m.verifiedListed, listedToCheck:m.listedToCheck, spent: m.spent, quoted: m.quoted, listed: m.planned, estimated: m.estimated, committed: m.committed, unknown: m.unknown.map(function (u) { return { id: u.id, title: u.title, reason: u.reason }; }),
         monthly: m.monthlyPlan, known: m.known, left: m.left, leftAfterEstimates: m.leftAfterEstimates, estimatedOutside: m.estimatedOutside,
         notResearched: m.notResearched.map(function (name) { return { id: name, title: name }; }), requirements: g.comply.map(function (c) { return { id: c.id, title: c.title }; }), complete: m.complete };
     };
@@ -1606,6 +1619,9 @@
     var pr = prod.price, m = g.money, round = function (v) { return Math.round(v * 100) / 100; };
     var out = { need: needId, product: productId, state: 'confirm', reason: '', amount: typeof pr.upfront === 'number' ? pr.upfront : null, monthly: typeof pr.monthly === 'number' ? pr.monthly : 0,
       committed: pr.kind === 'lease' && typeof pr.payments === 'number' ? pr.payments : 0, left: m.left, leftAfter: null, over: 0, knownOnly: !m.complete, chosen: !!prod.chosen };
+    if (n.state === 'waits' || n.state === 'deferred' || n.state === 'dropped') { out.reason = 'outside'; return out; }
+    if (!prod.chosen && (n.committed || n.state === 'owned' || n.buy && n.buy.quote !== null && n.buy.quote !== undefined)) { out.reason = 'recorded-item'; return out; }
+    if (n.quoteExpired && prod.chosen) { out.reason = 'expired-quote'; return out; }
     if (pr.kind === 'quote') { out.reason = 'quote'; return out; }
     if (m.capital === null) { out.reason = 'no-budget'; return out; }
     var look = prod.chosen ? null : preview(input, function (p) { return setBuy(p, k, needId, { product: productId }, asOf); });
@@ -1613,6 +1629,7 @@
     if (pr.kind === 'lease') { out.reason = 'lease'; return out; }
     if (prod.record && prod.record.partial === true) { out.reason = 'partial'; return out; }
     if (pr.stale) { out.reason = 'stale'; return out; }
+    if (!prod.record || prod.record.onPage !== true) { out.reason = 'unconfirmed'; return out; }
     if (out.leftAfter < 0) { out.state = 'stretches'; out.reason = 'over'; out.over = round(-out.leftAfter); }
     else { out.state = 'fits'; out.reason = 'within'; }
     return out;

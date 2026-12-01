@@ -83,11 +83,15 @@
   function vmark(rec, cls) {
     if (!rec) return '';
     var local = LOCAL_MARK[rec.vendor];
-    return '<span class="a-mark ' + (cls || '') + '" title="' + esc(rec.vendor) + '">' + (local || '<b aria-hidden="true">' + esc(initials(rec.vendor)) + '</b>' + (rec.mark ? '<img src="' + esc(rec.mark) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-asset>' : '')) + '</span>';
+    return '<span class="a-mark ' + (cls || '') + '" title="' + esc(rec.vendor) + '">' + (local || '<b aria-hidden="true">' + esc(initials(rec.vendor)) + '</b>') + '</span>';
   }
   /* Our own pictures, one per kind of item (a manual bed, a stack of linens), never a maker's photo.
      To add one: put the file in public/images/items and list it here. The link beside it goes to the real product. */
-  var PICTURES = {};
+  var PICTURES = {
+    'bed-manual':'/images/items/bed.webp', 'bed-electric':'/images/items/bed.webp',
+    'task-light':'/images/items/task-light.webp', stool:'/images/items/stool.webp',
+    linens:'/images/items/linens.webp', trolley:'/images/items/trolley.webp', storage:'/images/items/storage.webp'
+  };
   var CAT_PIC = { 'Task lighting': 'task-light', 'Practitioner stools': 'stool', 'Storage trolleys': 'trolley', 'Closed storage': 'storage', 'Linens and covers': 'linens', 'Medical microneedling': 'microneedling-device', 'Hydro facial systems': 'hydro-machine', 'Branded facial systems': 'hydro-machine', 'Facial equipment': 'facial-machine', 'LED therapy': 'led-panel' };
   var ART_PIC = { bed: 'bed-manual', lamp: 'task-light', stool: 'stool', trolley: 'trolley', cabinet: 'storage', linens: 'linens', bottles: 'skincare', pen: 'microneedling-device', machine: 'facial-machine', panel: 'led-panel' };
   /* Which picture stands for a record: equipment has one, software does not (it shows the company's mark). */
@@ -98,7 +102,7 @@
      so there is never an empty box or a stuck spinner. */
   function photo(rec, artName, cls) {
     var src = picOf(rec, artName), has = !!src;
-    return '<span class="a-photo ' + (has ? 'is-loading ' : 'is-art ') + (cls || '') + '">' + art(artName) + (has ? '<img src="' + esc(src) + '" alt="Illustration of this kind of item" loading="lazy" decoding="async" data-asset>' : '') + '</span>';
+    return '<span class="a-photo ' + (has ? 'is-loading ' : 'is-art ') + (cls || '') + '">' + art(artName) + (has ? '<img src="' + esc(src) + '" alt="AI-generated example of this kind of item" loading="lazy" decoding="async" data-asset>' : '') + '</span>';
   }
   document.addEventListener('load', function (e) { var t = e.target; if (t && t.matches && t.matches('img[data-asset]')) { t.parentNode.classList.remove('is-loading'); t.parentNode.classList.add('is-loaded'); } }, true);
   document.addEventListener('error', function (e) { var t = e.target; if (t && t.matches && t.matches('img[data-asset]')) { var p = t.parentNode; t.remove(); p.classList.remove('is-loading'); } }, true);
@@ -131,12 +135,13 @@
      change only what the companion owns, and write it back. */
   /* A newer version of the app saved this plan, in another tab or after an update. This copy does not know
      everything in it, so it writes nothing over it and asks her to reload. */
-  var outdatedTold = false;
+  var outdatedTold = false, changedInAnotherTab = false;
   function outdated() {
     var newer = false;
     try { var p = real ? readPlan() : null; newer = !!(G.newer && ((p && p.work && G.newer(p.work.guide)) || G.newer(state.guide))); } catch (e) { newer = false; }
     if (newer && !outdatedTold) { outdatedTold = true; toast('Your plan was saved by a newer version. Reload to keep working.', 'Reload', function () { location.reload(); }); }
-    return newer;
+    if (changedInAnotherTab && !newer) toast('This plan changed in another tab. Reload before saving.', 'Reload', function () { location.reload(); });
+    return newer || changedInAnotherTab;
   }
   function save(quiet) {
     if (outdated()) return;
@@ -150,7 +155,8 @@
     savedEl.classList.add('is-on');
     clearTimeout(savedTimer); savedTimer = setTimeout(function () { savedEl.classList.remove('is-on'); }, 1400);
   }
-  function guide() { return G.build({ answers: state.answers, progress: state.guide, knowledge: GK, asOf: today() }); }
+  function engineInput() { return { answers: state.answers, progress: state.guide, knowledge: GK, asOf: today() }; }
+  function guide() { return G.build(engineInput()); }
   /* A small picture for a row: our own picture of the item, the company's mark for software, or the drawing. */
   function thumb(rec, artName, cls) { return picOf(rec, artName) ? photo(rec, artName, cls || 'is-thumb') : rec && !picKey(rec) ? vmark(rec, cls === 'is-fill' ? 'is-fill' : '') : cls === 'is-fill' ? art(artName) : '<span class="a-photo is-art is-thumb">' + art(artName) + '</span>'; }
   function areaOf(g, id) { return g.areas.find(function (a) { return a.id === id; }); }
@@ -220,7 +226,7 @@
     prep.push({ art: 'room', kicker: 'Your opening list', title: !room.length || !options ? 'Explore your opening needs' : hand + planned > owned.length ? hand + ' in hand, ' + planned + ' in your plan' : 'Review your opening list', text: !room.length || !options ? 'Your current service plans do not have a checked-price room comparison yet. You can review what is known without committing to a purchase.' : 'Built for ' + serviceWords(shop) + '. ' + (owned.length ? 'You already have ' + owned.map(function (q) { return lower(q.title); }).join(' and ') + ', so nothing to buy there. ' : '') + options + ' options with checked prices.', meta: 'Open my list', act: 'tab', v: 'build' });
     prep.push(b.capital === null
       ? { art: 'coins', kicker: 'Your money', title: 'What can you invest?', text: 'Tell us once. We keep count as you plan, and an unknown price is never counted as zero.', meta: 'Add my amount', act: 'tab', v: 'money' }
-      : { art: 'coins', kicker: 'Your money', title: (b.left < 0 ? money(-b.left) + ' over' : money(b.left) + ' left') + ' after your plan', text: money(b.spent) + ' spent, ' + money(b.quoted + b.planned) + ' still to pay' + (b.unpriced.length ? ', plus ' + b.unpriced.length + ' waiting on a quote.' : '.'), meta: b.complete ? 'Every item has a price' : 'Not complete yet', act: 'tab', v: 'money' });
+      : { art: 'coins', kicker: 'Your money', title: (b.left < 0 ? money(-b.left) + ' over' : money(b.left) + ' left') + ' after your plan', text: money(b.actualPaid) + ' paid, ' + money(b.known) + ' in known costs' + (b.unpriced.length ? ', plus ' + b.unpriced.length + ' waiting on a quote.' : '.'), meta: b.complete ? 'Every item has a price' : 'Not complete yet', act: 'tab', v: 'money' });
     var prepHtml = '<ol class="t-prep">' + prep.map(function (p, i) {
       return '<li style="--i:' + i + '"><span class="t-node' + (i === 0 ? ' is-on' : '') + '" aria-hidden="true"></span><button type="button" class="t-card' + (i === 0 ? ' is-lead' : '') + '" data-act="' + p.act + '" data-v="' + esc(p.v || '') + '"><span class="t-card-copy"><small>' + esc(p.kicker) + '</small><strong>' + esc(p.title) + '</strong><span>' + esc(p.text) + '</span><em>' + esc(p.meta) + (i === 0 ? ' <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' : '') + '</em></span><span class="t-art">' + (p.photo || art(p.art)) + '</span></button></li>';
     }).join('') + '</ol>';
@@ -750,7 +756,12 @@
         var whoBtn = t.closest('[data-who]');
         if (whoBtn) { state.guide = G.assignStep(state.guide, GK, s.id, whoBtn.dataset.who); save(true); page.querySelectorAll('[data-who]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === whoBtn)); }); toast(whoBtn.dataset.who ? 'Given to ' + whoBtn.dataset.who + '. Send their list from Practice.' : 'Back with you.'); return; }
         var tier = t.closest('[data-tier]');
-        if (tier) { state.guide = G.setBuy(state.guide, GK, as.need, { product: tier.dataset.tier }, today()); save(true); buzz(8); var kept = page.scrollTop; show(true); var np = body.querySelector('.c-page:last-child'); if (np) np.scrollTop = kept; return; }
+        if (tier) {
+          const need = needOf(guide(), as.need);
+          if (hasRecordedItem(need)) { toast('Your recorded item stays in place.'); return; }
+          window.MMVisionMoney.preview(host, need.title, p=>G.setBuy(p,GK,as.need,{product:tier.dataset.tier},today()),()=>show(true));
+          return;
+        }
         if (t.closest('[data-add-space]')) { var usedIds = guide().spaces.items.map(function (x) { return x.id; }), free = ['s1', 's2', 's3', 's4'].find(function (i2) { return usedIds.indexOf(i2) < 0; }); if (free) { state.guide = G.setSpace(state.guide, free, {}); save(true); redraw('.sp-box', spacesBlock(guide())); var fresh2 = page.querySelector('[data-space="' + free + '"] [data-sp=name]'); if (fresh2) fresh2.focus(); } return; }
         var spCard = t.closest('[data-space]');
         if (spCard && t.closest('button')) {
@@ -972,11 +983,23 @@
       (aside.length ? '<section class="b-group"><header class="b-group-head"><h2>Set aside</h2><span>Off your budget</span></header><div class="b-list">' + aside.map(needRow).join('') + '</div></section>' : '') + '</div>';
   }
 
+  function hasRecordedItem(q) {
+    return !!q && (q.fromAnswers || q.committed || q.buy?.status === 'owned' || q.buy?.quote != null || q.buy?.paid != null);
+  }
   /* One need, as a sheet: where its purchase stands, what to do next, and the checked options. */
   var TRACK = [['researching', 'In plan'], ['quoted', 'Quoted'], ['ordered', 'Ordered'], ['received', 'Received']];
   function needSheet(id) {
     var layer = openLayer('sheet', 'Item', '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body"></div>'), form = '';
-    function buy(patch, said) { state.guide = G.setBuy(state.guide, GK, id, patch, today()); if (patch.status === 'received') toInventory(needOf(guide(), id)); save(); buzz(12); form = ''; refreshBelow(); if (said) toast(said); }
+    function buy(patch, said) {
+      const need = needOf(guide(), id);
+      if (hasRecordedItem(need) && patch.product && (patch.product !== need.buy?.product || patch.name !== need.buy?.name)) {
+        toast('Your recorded item stays in place. Compare the new option separately.'); return;
+      }
+      window.MMVisionMoney.preview(host,need.title,plan => G.setBuy(plan,GK,id,patch,today()),function () {
+        if (patch.status === 'received') { toInventory(needOf(guide(), id)); save(true); }
+        form = ''; refreshBelow(); if (said) toast(said);
+      });
+    }
     layer._render = function () {
       var g = guide(), q = needOf(g, id); if (!q) return;
       var b = q.buy || {}, committed = q.state === 'ordered' || q.state === 'received', step = Math.max(0, TRACK.findIndex(function (t) { return t[0] === (q.state === 'awaiting' ? 'researching' : q.state); }));
@@ -1007,7 +1030,7 @@
           : '<div class="b-more">' + (q.ownable && !committed ? '<button type="button" class="c-text" data-status="owned">I already have one</button>' : '') + (!committed ? '<button type="button" class="c-text" data-other-open>I found another one</button>' : '') + (q.state !== 'deferred' && !committed ? '<button type="button" class="c-text" data-status="deferred">Set aside for later</button>' : '') + (q.state !== 'dropped' && q.tier !== 'essential' && !committed ? '<button type="button" class="c-text" data-status="dropped">I do not need this</button>' : '') + ((q.state === 'deferred' || q.state === 'dropped' || inPlan(q)) && !committed ? '<button type="button" class="c-text" data-status="open">' + (inPlan(q) ? 'Remove from my plan' : 'Put it back on my list') + '</button>' : '') + '</div>' +
           '<form class="b-form" data-form="other"' + (form === 'other' ? '' : ' hidden') + '>' + field('Supplier and model', 'name', 'text', b.product === 'other' ? b.name : '', 'maxlength="80" required') + '<div class="b-form-acts"><button type="submit" class="c-btn is-quiet">Add it to my plan</button></div></form>';
       layer.querySelector('.c-panel').setAttribute('aria-label', q.title);
-      layer.querySelector('.c-sheet-body').innerHTML = head + (q.coveredBy ? '<p class="s-warn">' + esc(q.coveredBy) + ' already lists this function. Verify that it meets your needs before buying another tool.</p>' : '') + (q.quoteExpired ? '<p class="s-warn">Your quote expired. The old amount is not counted. Ask for a current quote.</p>' : '') + (q.cost.stale ? '<p class="s-warn">Check the listed price again. Last checked ' + esc(fmt(q.cost.checkedOn, 'long')) + '.</p>' : '') + (q.cost.partial ? '<p class="s-warn">Only part of this cost is counted. Confirm the full commercial terms.</p>' : '') + (owned ? '<div class="b-owned">' + TICK + '<span><strong>Already yours.</strong> It stays off your purchases and your budget.</span></div>' : '') + status + hint + cmp +
+      layer.querySelector('.c-sheet-body').innerHTML = head + (q.coveredBy ? '<p class="s-warn">' + esc(q.coveredBy) + ' already lists this function. Verify that it meets your needs before buying another tool.</p>' : '') + (q.quoteExpired ? '<p class="s-warn">Your quote expired. The old amount is not counted. Ask for a current quote.</p>' : '') + (q.cost.stale ? '<p class="s-warn">Check the listed price again. Last checked ' + esc(fmt(q.cost.checkedOn, 'long')) + '.</p>' : '') + (q.cost.partial ? '<p class="s-warn">Only part of this cost is counted. Confirm the full commercial terms.</p>' : '') + (owned ? '<div class="b-owned">' + TICK + '<span><strong>Already yours.</strong> It stays off your purchases and your budget.</span></div>' : '') + (q.cost.lease ? window.MMVisionMoney.lease(host,{...q.cost.lease,need:q}) : '') + '<button type="button" class="mmv-button" data-act="plan-cost" data-v="' + esc(q.id) + '">Plan an estimate or quote</button>' + status + hint + cmp +
         (q.products.length && !owned && !committed ? '<p class="b-opts-label">' + (inPlan(q) ? 'Compare with the other checked options' : q.products.length + ' checked ' + C.plural(q.products.length, 'option') + ', lowest regular price first') + '</p><div class="b-opts">' + cards + '</div>' : '') +
         (!q.products.length && q.state === 'open' ? '<div class="c-note"><p><strong>We have not checked prices for this yet.</strong> Add the one you find and record its price. Until then it counts as unknown, never as zero.</p></div>' : '') + more;
     };
@@ -1017,12 +1040,17 @@
       var p = t.closest('[data-product]') || t.closest('[data-product-open]'); if (p) { var pid = p.dataset.product || p.dataset.productOpen; if (pid) productSheet(pid, id); return; }
       var cand = t.closest('[data-cand]');
       if (cand && t.closest('[data-cpick]')) {
-        var cid = cand.dataset.cand, cq = (q.candidates.find(function (c) { return c.id === cid; }) || {}).quote;
-        var d0 = q.decision ? decisionOf(guide(), q.decision) : null, o0 = d0 ? d0.options.find(function (o) { return o.product && o.product.id === cid; }) : null, r0 = guide().shop.index[cid];
-        if (d0 && d0.status === 'open') state.guide = G.choose(state.guide, GK, d0.id, o0 ? o0.id : 'other', today(), o0 ? '' : r0.vendor + ' ' + r0.product);
-        state.guide = G.setBuy(state.guide, GK, id, { product: cid }, today());
-        if (typeof cq === 'number') state.guide = G.setBuy(state.guide, GK, id, { quote: cq }, today());
-        save(); buzz(12); form = ''; refreshBelow(); toast('Chosen: ' + r0.vendor.split(' / ')[0] + ' ' + r0.product + (typeof cq === 'number' ? ', at the ' + money2(cq) + ' they quoted.' : '. Record their quote when it arrives.')); return;
+        if (hasRecordedItem(q)) { toast('Your recorded item stays in place. You can keep comparing these options.'); return; }
+        const cid = cand.dataset.cand, candidate = q.candidates.find(c => c.id === cid);
+        const decision = q.decision ? decisionOf(guide(),q.decision) : null;
+        const option = decision?.options.find(o => o.product?.id === cid);
+        const record = guide().shop.index[cid];
+        window.MMVisionMoney.preview(host, 'Choose '+record.product, function (plan) {
+          if (decision?.status === 'open') plan = G.choose(plan,GK,decision.id,option?.id || 'other',today(),option ? '' : record.vendor+' '+record.product);
+          plan = G.setBuy(plan,GK,id,{product:cid},today());
+          return candidate?.quote != null ? G.setBuy(plan,GK,id,{quote:candidate.quote,quotedOn:candidate.quotedOn,validUntil:candidate.validUntil},today()) : plan;
+        }, refreshBelow);
+        return;
       }
       if (cand && t.closest('[data-cdrop]')) { state.guide = G.setCandidate(state.guide, GK, id, cand.dataset.cand, null); save(true); layer._render(); return; }
       var fo = t.closest('[data-form-open]'); if (fo) { form = fo.dataset.formOpen; layer._render(); var first = layer.querySelector('.b-form input'); if (first) first.focus(); return; }
@@ -1060,6 +1088,7 @@
       if (pr.kind === 'monthly') facts.push(['Each month', money2(pr.monthly)]);
       if (pr.kind === 'setup') { facts.push(['Each month', money2(pr.monthly)]); facts.push(['One-time setup', money(pr.upfront)]); }
       if (pr.kind === 'lease') { facts.push(['Due upfront', money(pr.upfront)]); facts.push(['Each month', money2(pr.monthly)]); }
+      if (pr.kind === 'lease' && pr.total != null) facts.push(['Total at listed terms',money2(pr.total)]);
       if (pr.kind === 'quote') facts.push(['Price', 'By quote']);
       facts.push(['Checked', fmt(r.checkedOn, 'short')]);
       var capList = G.caps(r);
@@ -1070,33 +1099,36 @@
       layer.querySelector('.c-panel').setAttribute('aria-label', r.vendor + ' ' + r.product);
       layer.querySelector('.b-product').innerHTML = '<div class="b-hero' + (pic(r) ? ' has-photo' : '') + '">' + photo(r, q.art, 'is-hero') + vmark(r, 'is-corner') + '</div>' +
         '<p class="c-eyebrow">' + esc(r.vendor) + ' · ' + esc(q.title) + '</p><h2 class="b-title">' + esc(r.product) + '</h2>' +
-        '<dl class="b-facts">' + facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' +
+        window.MMVisionMoney.fitLabel(host.fit(q.id,r.id)) + '<dl class="b-facts">' + facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' +
         (pr.promo ? '<p class="b-promo">We budget at the regular price. Promotions end, and a lower price is a bonus, not a plan.</p>' : '') +
         sections.map(function (s) { return '<section class="b-sec"><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p></section>'; }).join('') + supplyHtml +
         '<a class="c-link b-source" href="' + esc(r.source) + '" target="_blank" rel="noopener noreferrer">See it on ' + esc(r.vendor.split(' / ')[0]) + '’s site' + OUT + '</a>' +
-        (pic(r) ? '<p class="s-fine">The picture shows this kind of item. See the real one on ' + esc(r.vendor.split(' / ')[0]) + '’s site.</p>' : '');
+        (pic(r) ? '<p class="s-fine">AI-generated example. See the exact model on ' + esc(r.vendor.split(' / ')[0]) + '’s site.</p>' : '');
       var foot = layer.querySelector('.b-bar'), priceHtml = '<div class="b-bar-price">' + priceLine(p) + '<small>' + (pr.kind === 'quote' ? 'Counted as unknown' : pr.promo ? 'Regular ' + money(pr.upfront) : 'Regular listed price') + '</small></div>';
-      if (p.chosen) foot.innerHTML = '<div class="b-bar-price"><span class="b-price">' + esc(STATUS[q.state]) + '</span><small>' + esc(needSub(q).split(' · ')[0]) + '</small></div><div class="b-bar-acts">' + (committed ? '' : '<button type="button" class="c-text" data-remove>Remove</button>') + '<span class="b-bought">' + TICK + 'In your plan</span></div>';
+      if (p.chosen) foot.innerHTML = '<div class="b-bar-price"><span class="b-price">' + esc(STATUS[q.state]) + '</span><small>' + esc(needSub(q).split(' · ')[0]) + '</small></div><div class="b-bar-acts">' + (hasRecordedItem(q) ? '' : '<button type="button" class="c-text" data-remove>Remove</button>') + '<span class="b-bought">' + TICK + 'In your plan</span></div>';
       else if (committed || q.state === 'waits') foot.innerHTML = priceHtml + '<span class="b-bar-note">' + (committed ? 'You already ordered a ' + esc(lower(q.title)) : 'Waits on your menu') + '</span>';
       else foot.innerHTML = priceHtml + '<div class="b-bar-acts">' + (q.candidates.some(function (c) { return c.id === r.id; }) ? '<span class="b-bar-note">In your comparison</span>' : q.candidates.length < 3 ? '<button type="button" class="c-text" data-compare>Compare</button>' : '') + '<button type="button" class="c-btn" data-plan>' + (q.product ? 'Swap this in' : 'Add to my plan') + '</button></div>';
     };
     layer._render();
     layer.addEventListener('click', function (e) {
       var g = guide(), hit = find(g); if (!hit) return;
-      var q = hit.need, r = hit.product.record, before = g.money;
+      var q = hit.need, r = hit.product.record;
       if (e.target.closest('[data-plan]')) {
-        var was = q.product ? q.product.record.product : '', undo = copy(state.guide);
-        // A matching decision in her journey is settled by this, so she is never asked twice.
-        var d = q.decision ? decisionOf(g, q.decision) : null, opt = d ? d.options.find(function (o) { return o.product && o.product.id === r.id; }) : null;
-        if (d && d.status === 'open') state.guide = G.choose(state.guide, GK, d.id, opt ? opt.id : 'other', today(), opt ? '' : r.vendor + ' ' + r.product);
-        state.guide = G.setBuy(state.guide, GK, q.id, { product: r.id }, today()); save(true); buzz(12);
-        var after2 = guide().money, dUp = Math.round((after2.known - before.known) * 100) / 100, dMo = Math.round((after2.monthlyPlan - before.monthlyPlan) * 100) / 100;
-        layer._render(); pulse(layer.querySelector('.b-bar')); refreshBelow();
-        toast(hit.product.price.kind === 'quote' ? 'Added. We wrote the quote request for you. It counts as unknown until then.' : (was ? 'Swapped in for the ' + was + '. ' : 'Added. ') + (dUp ? (dUp > 0 ? '+' : '−') + money2(Math.abs(dUp)) + ' in your plan' : '') + (dMo ? (dUp ? ', ' : '') + (dMo > 0 ? '+' : '−') + money2(Math.abs(dMo)) + ' a month' : ''), 'Undo', function () { state.guide = undo; save(true); if (layer.isConnected) layer._render(); refreshBelow(); });
+        if (hasRecordedItem(q)) {
+          toast('Your recorded item stays in place. Save this model to your comparison instead.'); return;
+        }
+        var d = q.decision ? decisionOf(g,q.decision) : null;
+        var opt = d && d.options.find(o=>o.product && o.product.id===r.id);
+        window.MMVisionMoney.preview(host,'Plan for '+r.product,function (p) {
+          if (d && d.status==='open' && !q.buy) p=G.choose(p,GK,d.id,opt?opt.id:'other',today(),opt?'':r.vendor+' '+r.product);
+          return G.setBuy(p,GK,q.id,{product:r.id},today());
+        },refreshBelow);
         return;
       }
       if (e.target.closest('[data-compare]')) { state.guide = G.setCandidate(state.guide, GK, q.id, r.id, {}); save(true); toast('Added to your comparison. Record what they quote you.'); close(); return; }
-      if (e.target.closest('[data-remove]')) { state.guide = G.setBuy(state.guide, GK, q.id, { status: 'open' }, today()); save(true); layer._render(); refreshBelow(); toast('Removed from your plan.'); }
+      if (e.target.closest('[data-remove]') && !hasRecordedItem(q)) {
+        window.MMVisionMoney.preview(host,'Remove '+r.product,p=>G.setBuy(p,GK,q.id,{status:'open'},today()),refreshBelow);
+      }
     });
   }
   /* Practice: copy a brand colour, download the simple logo. */
@@ -1115,21 +1147,21 @@
   /* ---------- Money: what she has, what is spoken for, what is still unknown ---------- */
   function moneyRow(n) {
     var c = n.cost, rec = n.product ? n.product.record : null;
-    var amount = c.kind === 'unknown' || c.kind === 'expired' ? '<span class="m-amt is-unknown">Unknown</span>' : '<span class="m-amt">' + (c.value ? money2(c.value) : '') + (c.monthly ? '<small>' + money2(c.monthly) + '/mo</small>' : '') + '</span>';
-    return '<button type="button" class="m-line" data-act="need" data-v="' + esc(n.id) + '">' + thumb(rec, n.art) + '<span class="c-row-main"><strong>' + esc(n.name || n.title) + '</strong><small>' + esc(n.title) + ' · ' + esc(c.kind === 'paid' ? 'paid' : c.kind === 'listed-paid' ? 'ordered, counted at the listed price' : c.kind === 'quote' ? 'quoted, delivered' : c.kind === 'listed' ? (c.partial ? 'partial listed cost' : c.stale ? 'listed price, check again' : 'listed price') : c.kind === 'expired' ? 'quote expired' : 'needs a quote') + '</small></span>' + amount + '</button>';
+    var amount = c.kind === 'unknown' || c.kind === 'expired' ? '<span class="m-amt is-unknown">Unknown</span>' : '<span class="m-amt">' + (c.value != null ? money2(c.value) : '') + (c.monthly ? '<small>' + money2(c.monthly) + '/mo</small>' : '') + '</span>';
+    return '<button type="button" class="m-line" data-act="need" data-v="' + esc(n.id) + '">' + thumb(rec, n.art) + '<span class="c-row-main"><strong>' + esc(n.name || n.title) + '</strong><small>' + esc(n.title) + ' · ' + esc(c.kind === 'estimate' ? 'your estimate' : c.kind === 'paid' ? 'paid' : c.kind === 'listed-paid' ? 'ordered, counted at the listed price' : c.kind === 'quote' ? 'supplier quote' : c.kind === 'listed' ? (c.partial ? 'partial listed cost' : c.stale ? 'listed price, check again' : 'listed price') : c.kind === 'expired' ? 'quote expired' : 'needs a quote') + '</small></span>' + amount + '</button>';
   }
   function moneyView() {
     var g = guide(), b = g.money, s = state.sim || {};
     var by = function (kinds) { return b.lines.filter(function (n) { return kinds.indexOf(n.cost.kind) >= 0; }); };
     var block = function (title, note, rows) { return rows.length ? '<p class="m-group"><strong>' + title + '</strong><span>' + note + '</span></p>' + rows.map(moneyRow).join('') : ''; };
-    var plan = block('Spent', 'Money that has left your account', by(['paid', 'listed-paid']).concat(b.history)) + block('Quoted', 'Confirmed by the supplier, not yet paid', by(['quote'])) + block('Planned', 'At the regular listed price', by(['listed'])) + block('Unknown', 'Not counted until you have a price', b.unpriced);
+    var plan = block('Spent', 'Money that has left your account', by(['paid', 'listed-paid']).concat(b.history)) + block('Quoted', 'Confirmed by the supplier, not yet paid', by(['quote'])) + block('Listed prices', 'Amounts recorded from suppliers', by(['listed'])) + block('Your estimates', 'Preliminary amounts you entered', by(['estimate'])) + block('Unknown', 'Not counted until you have a price', b.unpriced);
     var notes = insights(g).filter(function (x) { return x.act !== 'tab' || x.v === 'money'; }).filter(function (x) { return x.tone !== 'info' || /quote/.test(x.title); });
     var bill = function (key, label) { var v = s[key]; return '<label class="c-bill"><span>' + label + '</span><span class="c-amount"><b>$</b><input type="text" inputmode="decimal" name="bill-' + key + '" value="' + (typeof v === 'number' ? v : '') + '" placeholder="Not yet" aria-label="' + label + ' each month, in dollars" autocomplete="off"></span></label>'; };
     var slider = function (key, label, max, step) { var v = typeof s[key] === 'number' ? s[key] : null; return '<div class="c-slide"><div class="c-slide-top"><label for="m-' + key + '">' + label + '</label><span class="c-amount is-big"><b>$</b><input type="text" inputmode="decimal" name="sim-' + key + '" value="' + (v === null ? '' : v) + '" placeholder="0" aria-label="' + label + ', in dollars" autocomplete="off"></span></div><input id="m-' + key + '" type="range" min="0" max="' + max + '" step="' + step + '" value="' + (v ? Math.min(max, v) : 0) + '" data-for="sim-' + key + '" style="--f:' + (v ? Math.min(100, v / max * 100) : 0) + '%"></div>'; };
     return '<div class="m-money"><header class="c-head"><p class="c-eyebrow">Money</p><h1>Your startup money, honestly counted.</h1></header>' +
-      '<section class="m-hero"><label class="m-capital"><span>What you can invest</span><span class="c-amount"><b>$</b><input type="text" inputmode="decimal" name="capital" value="' + (b.capital === null ? '' : b.capital) + '" placeholder="Add amount" autocomplete="off" aria-label="What you can invest, in dollars"></span></label>' +
+      '<section class="m-hero"><button type="button" class="m-capital vm-invest" data-act="plan-capital"><span>What you can invest</span><strong>' + (b.capital == null ? 'Add amount' : money2(b.capital)) + ' · Edit</strong></button>' +
       '<p class="m-big"><span data-out="big" data-n="0"></span><small data-out="bigLabel"></small></p><div class="m-bar" data-out="bar" aria-hidden="true"></div><div class="m-legend" data-out="legend"></div><div class="m-gaps" data-out="gaps"></div></section>' +
-      budgetNotices(g) + (notes.length ? '<section class="t-block"><h2>Worth a look</h2><div class="t-list">' + notes.map(insightRow).join('') + '</div></section>' : '') +
+      window.MMVisionMoney.overview(host,g) + budgetNotices(g) + (notes.length ? '<section class="t-block"><h2>Worth a look</h2><div class="t-list">' + notes.map(insightRow).join('') + '</div></section>' : '') +
       '<section class="c-card m-plan"><header class="c-card-head"><h2>Your purchases</h2><button type="button" class="c-text" data-act="tab" data-v="build">Open my list</button></header>' + (plan || '<p class="c-muted m-empty">Nothing yet. Choose items from your opening list and they appear here: planned first, then quoted, then spent.</p>') + '</section>' +
       '<section class="c-card m-month"><header class="c-card-head"><h2>Each month</h2></header><p class="m-big is-small"><span data-out="monthly" data-n="0"></span><small data-out="monthlyLabel"></small></p>' +
       b.subscriptions.map(function (sub) { return '<p class="m-sub">' + vmark(sub.need.product.record) + '<span>' + esc(sub.need.product.record.vendor) + '<small>' + esc(sub.need.title) + ', from your plan</small></span><b>' + money2(sub.monthly) + '</b></p>'; }).join('') +
@@ -1140,14 +1172,14 @@
   function paintMoney() {
     var root = stage.querySelector('.m-money'); if (!root) return;
     var b = guide().money, s = state.sim || {}, out = function (k) { return root.querySelector('[data-out="' + k + '"]'); };
-    var capital = b.capital, over = capital !== null && b.left < 0, toPay = Math.round((b.quoted + b.planned) * 100) / 100;
+    var capital = b.capital, over = capital !== null && b.left < 0;
     if (capital === null) { countTo(out('big'), Math.round(b.known), money); out('bigLabel').textContent = 'spent, quoted or planned so far'; }
     else { countTo(out('big'), Math.abs(Math.round(b.left)), money); out('bigLabel').textContent = over ? 'over what you can invest' : b.complete && !b.toCheck ? 'left after your plan' : 'left after known costs, not final'; }
     out('big').parentNode.classList.toggle('is-over', over);
     var base = Math.max(capital || 0, b.known, 1);
     var seg = function (cls, v) { return v > 0 ? '<i class="' + cls + '" style="flex-grow:' + (v / base * 100).toFixed(2) + '"></i>' : ''; };
-    out('bar').innerHTML = seg('is-spent', b.spent) + seg('is-quoted', b.quoted) + seg('is-planned', b.planned) + (capital !== null ? seg('is-left', Math.max(0, b.left)) : '') + (b.known === 0 && capital === null ? '<i class="is-left" style="flex-grow:1"></i>' : '');
-    out('legend').innerHTML = '<span><i class="is-spent"></i>Spent <b>' + money(b.spent) + '</b></span><span><i class="is-quoted"></i>Quoted <b>' + money(b.quoted) + '</b></span><span><i class="is-planned"></i>Planned <b>' + money(b.planned) + '</b></span>' + (capital !== null ? '<span><i class="is-left"></i>' + (over ? 'Over' : 'Left') + ' <b>' + money(Math.abs(b.left)) + '</b></span>' : '');
+    out('bar').innerHTML = seg('is-spent', b.actualPaid) + seg('is-planned', b.ordersAtList) + seg('is-quoted', b.quoted) + seg('is-planned', b.planned) + (capital !== null ? seg('is-left', Math.max(0, b.left)) : '') + (b.known === 0 && capital === null ? '<i class="is-left" style="flex-grow:1"></i>' : '');
+    out('legend').innerHTML = '<span><i class="is-spent"></i>Paid <b>' + money(b.actualPaid) + '</b></span>' + (b.ordersAtList ? '<span><i class="is-planned"></i>Orders at list <b>'+money(b.ordersAtList)+'</b></span>' : '') + '<span><i class="is-quoted"></i>Quoted <b>' + money(b.quoted) + '</b></span><span><i class="is-planned"></i>Planned <b>' + money(b.planned) + '</b></span>' + (capital !== null ? '<span><i class="is-left"></i>' + (over ? 'Over' : 'Left') + ' <b>' + money(Math.abs(b.left)) + '</b></span>' : '');
     var gaps = [];
     if (b.unpriced.length) gaps.push(b.unpriced.map(function (n) { return lower(n.title); }).join(', ') + ' waiting on a quote');
     if (b.unchecked.length) gaps.push(b.unchecked.map(function (n) { return lower(n.title); }).join(', ') + ' not priced yet');
@@ -1187,8 +1219,7 @@
       var range = root.querySelector('input[data-for="' + t.name + '"]'); if (range) { range.value = Math.min(range.max, Number(clean) || 0); range.style.setProperty('--f', (range.value / range.max * 100) + '%'); }
     }
     var v = t.value === '' || isNaN(Number(t.value)) ? null : Number(t.value);
-    if (t.name === 'capital') state.guide = G.setCapital(state.guide, v);
-    else if (t.name.indexOf('bill-') === 0) { if (v === null) delete state.sim[t.name.slice(5)]; else state.sim[t.name.slice(5)] = v; }
+    if (t.name.indexOf('bill-') === 0) { if (v === null) delete state.sim[t.name.slice(5)]; else state.sim[t.name.slice(5)] = v; }
     else if (t.name.indexOf('sim-') === 0) { if (v === null) delete state.sim[t.name.slice(4)]; else state.sim[t.name.slice(4)] = v; }
     else return;
     save(true); paintMoney();
@@ -1429,7 +1460,7 @@
     document.querySelectorAll('.c-nav button').forEach(function (b) { if (b.dataset.v === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     movePill();
   }
-  function refresh() { var y = window.scrollY, focus = document.activeElement && document.activeElement.name; if (tab === 'money' && stage.contains(document.activeElement)) { paintMoney(); return; } render(); window.scrollTo(0, y); if (focus) { var again = stage.querySelector('[name="' + focus + '"]'); if (again) again.focus(); } }
+  function refresh() { var y = window.scrollY, focus = document.activeElement && document.activeElement.name; if (tab === 'money' && document.activeElement?.matches('input') && stage.contains(document.activeElement)) { paintMoney(); return; } render(); window.scrollTo(0, y); if (focus) { var again = stage.querySelector('[name="' + focus + '"]'); if (again) again.focus(); } }
   function movePill() {
     var nav = document.querySelector('.c-nav'), on = nav.querySelector('[aria-current]'); if (!on) return;
     nav.style.setProperty('--x', on.offsetLeft + 'px'); nav.style.setProperty('--w', on.offsetWidth + 'px');
@@ -1449,9 +1480,15 @@
      See docs/contracts/candle-01.md. */
   var host = {
     G: G, knowledge: GK, logic: C, reduceMotion: reduce,
-    guide: guide, today: today, isSample: function () { return !real; }, firstName: function () { return state.firstName || ''; }, answers: function () { return copy(state.answers); },
+    guide: guide, today: today,
+    fit: (need,product) => G.fit(engineInput(),need,product),
+    preview: change => G.preview(engineInput(),change),
+    relief: () => G.relief(engineInput()),
+    revision: () => JSON.stringify([state.guide, today(), real ? readPlan()?.work?.guide : null]),
+    canWrite: () => !outdated(),
+    openProduct: (need,product) => productSheet(product,need), isSample: function () { return !real; }, firstName: function () { return state.firstName || ''; }, answers: function () { return copy(state.answers); },
     /* change(fn): fn receives her current progress and returns the new progress from an engine call. */
-    change: function (fn, quiet) { var next = fn(state.guide); if (next && typeof next === 'object') { state.guide = next; save(!!quiet); } return guide(); },
+    change: function (fn, quiet) { if (outdated()) return guide(); var next = fn(state.guide); if (next && typeof next === 'object') { state.guide = next; save(!!quiet); } return guide(); },
     remember: function (text) { session.decisions.push(String(text).slice(0, 80)); },
     /* A small memory for a flow on this device: where she paused, what she has already been shown.
        It is not part of her plan and is never sent anywhere. keep(key) with no value forgets it. */
@@ -1483,7 +1520,14 @@
       if (s && s.done) { if (s.assist && s.assist.need) needSheet(s.assist.need); else toast('That step is done' + (s.doneOn ? ', ' + fmt(s.doneOn, 'long') : '') + '.'); return; }
       fromSheet(function () { stepFlow(p[0], p[1]); });
     },
-    need: function (v) { needSheet(v); },
+    need: function (v) { if (guide().shop.planning.some(n=>n.id===v)) window.MMVisionMoney.planning(host,v); else needSheet(v); },
+    'plan-cost': v => window.MMVisionMoney.planning(host,v),
+    'plan-capital': () => window.MMVisionMoney.investment(host),
+    'plan-match': v => window.MMVisionMoney.match(host,v),
+    'plan-later': function (id) {
+      var service = guide().vision.services.find(s=>s.id===id);
+      if (service) window.MMVisionMoney.preview(host,'Move '+service.name+' to later',p=>G.setIntent(p,GK,id,'later',today()));
+    },
     calendar: function () { fromSheet(calendarSheet); },
     requirements: function () { requirementsSheet(); },
     product: function (v) { productSheet(v); },
@@ -1502,7 +1546,10 @@
   stage.addEventListener('input', onMoneyInput);
   window.addEventListener('resize', movePill);
   /* Another tab (the earlier workspace) may change the same plan. Pick it up rather than overwrite it. */
-  window.addEventListener('storage', function (e) { if (real && e.key === PLAN_KEY && !stack.length) { state = load(); render(); } });
+  window.addEventListener('storage', function (e) { if (real && e.key === PLAN_KEY) {
+      if (stack.length) { changedInAnotherTab = true; }
+      else { changedInAnotherTab = false; state = load(); render(); }
+    } });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
   history.replaceState({ layer: 0 }, '');
   if(/^app\./.test((window.location&&window.location.hostname)||'')&&document.querySelectorAll)document.querySelectorAll('a[href="/"]').forEach(function(a){a.setAttribute('href','https://medspamilestone.com/');});

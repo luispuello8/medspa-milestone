@@ -1,0 +1,679 @@
+{
+  "schema": "research-evidence-draft/1",
+  "status": "draft",
+  "date": "2026-12-01",
+  "baseline": {
+    "ref": "416824bf3e994b72c4cabc0d17524ebd93079930",
+    "guide": "2026-12-01.guide.17",
+    "library": "2026-11-30.library.8"
+  },
+  "owner": "ChatGPT",
+  "scope": "E-10, E-14, E-15, E-30, E-36. Independent additive evidence packet for the existing knowledge-library contract; not canonical or compilable. Check for overlapping Work-session drafts before promotion.",
+  "method": "Official manufacturer and agency page text retrieved through web research on 2026-12-01. A retrieved page can be cached. Reopen exact sources and record verification result with existing runner before publication; evidence checks are not clinical/legal review.",
+  "baselineCounts": {
+    "services": 6,
+    "treatments": 13,
+    "needs": 15,
+    "ledgerRecords": 81,
+    "librarySources": 52,
+    "brands": 22,
+    "products": 43,
+    "offers": 22,
+    "links": 26,
+    "relations": 9,
+    "uses": 3,
+    "menuPrices": 71,
+    "assetReferences": 12,
+    "servicesWithPublishedPurchasingResearch": 2
+  },
+  "sources": [
+    {
+      "id": "d:skinact-diamond",
+      "url": "https://www.spaandequipment.com/products/diamond-microdermabrasion-skin-care-unit",
+      "readOn": "2026-12-01",
+      "shows": [
+        "Diamond Microdermabrasion Skin Care Unit",
+        "$899.00",
+        "nine diamond microdermabrasion tips",
+        "two microdermabrasion handles"
+      ],
+      "note": "Official exact product listing; price visible as a single listed amount, no sale identified in retrieved text."
+    },
+    {
+      "id": "d:zemits-hair",
+      "url": "https://zemits.com/collections/hair-removal-machines",
+      "readOn": "2026-12-01",
+      "shows": [
+        "Zemits Quidion Lite Pro",
+        "$19,200.00 $22,990.00",
+        "Zemits Quidion NG",
+        "$23,040.00 $28,800.00",
+        "Zemits DioPulse",
+        "$27,900.00 $32,900.00"
+      ],
+      "note": "Official collection marks these entries Sale. First amount promotional, second comparison/list amount; verify exact SKU page before publishing."
+    },
+    {
+      "id": "d:zemits-lasers",
+      "url": "https://zemits.com/collections/lasers",
+      "readOn": "2026-12-01",
+      "shows": [
+        "Zemits CarbonFrax Pro",
+        "$28,791.00 $31,990.00",
+        "Zemits DuoCratus Pro",
+        "$23,920.00 $29,900.00",
+        "Zemits Light Expert Pro",
+        "$14,590.00 $17,900.00"
+      ],
+      "note": "Official collection; sale and comparison amounts separated. Exact variants, US commercial terms and intended use still require model-page review."
+    },
+    {
+      "id": "d:zemits-duo",
+      "url": "https://zemits.com/products/zemits-duocratus-pro",
+      "readOn": "2026-12-01",
+      "shows": [
+        "SKU: 1119219",
+        "$29,900.00",
+        "38% Down Payment",
+        "16 Months Interest-Free Financing"
+      ],
+      "note": "Exact-model product page lists financing and amount. Financing eligibility and agreement not verified. Do not treat financing as lease."
+    },
+    {
+      "id": "d:sciton",
+      "url": "https://sciton.com/mjoule-with-super-moxi/",
+      "readOn": "2026-12-01",
+      "shows": [
+        "Customize your mJOULE with these in-demand treatments.",
+        "Super MOXI",
+        "BBL HEROic",
+        "110 volts/20 amp"
+      ],
+      "note": "Vendor page reports configurable modules and utility specification. No exact configuration price was established. Obtain written configuration-specific quote and verify install requirements."
+    },
+    {
+      "id": "d:cutera",
+      "url": "https://cutera.com/us-en/products/truflex/",
+      "readOn": "2026-12-01",
+      "shows": [
+        "truFlex, a muscle-stimulating device",
+        "Can be paired with truSculpt"
+      ],
+      "note": "Manufacturer identifies a distinct muscle stimulation system. No price observed. Paired system is optional exploration, not a dependency."
+    },
+    {
+      "id": "d:btl",
+      "url": "https://bodybybtl.com/solutions/emsculpt-neo",
+      "readOn": "2026-12-01",
+      "shows": [
+        "Large Applicator",
+        "Edge Applicator",
+        "Small Applicator",
+        "Two Technologies."
+      ],
+      "note": "Manufacturer identifies model and multiple applicators. No price or package terms observed. No performance claims imported."
+    },
+    {
+      "id": "d:fda-body",
+      "url": "https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/non-invasive-body-contouring-technologies",
+      "readOn": "2026-12-01",
+      "shows": [
+        "noninvasive body contouring is a medical procedure with benefits and risks."
+      ],
+      "note": "FDA distinguishes multiple technologies and intended uses. Does not establish a founder's eligibility or exact model fit."
+    },
+    {
+      "id": "d:fda-peels",
+      "url": "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-warns-against-purchasing-or-using-chemical-peel-skin-products-without-professional-supervision",
+      "readOn": "2026-12-01",
+      "shows": [
+        "without appropriate professional supervision due to risk of serious skin injuries."
+      ],
+      "note": "Safety and scope inquiry only. No formulation, concentration, technique or clinical recommendation."
+    },
+    {
+      "id": "d:circadia-peels",
+      "url": "https://circadia.com/pages/wholesale-ordering-policy",
+      "readOn": "2026-12-01",
+      "shows": [
+        "Purchaser must complete the Circadia chemical peel certification prior to purchasing.",
+        "Purchaser must submit proof of liability insurance"
+      ],
+      "note": "Vendor's specific purchasing prerequisites; not a state licensing determination. No peel-stock price was established."
+    },
+    {
+      "id": "d:fda-inject",
+      "url": "https://www.fda.gov/drugs/drug-alerts-and-statements/counterfeit-version-botox-found-multiple-states",
+      "readOn": "2026-12-01",
+      "shows": [
+        "purchase those products only from authorized sources."
+      ],
+      "note": "FDA's provider guidance on prescription drug sourcing. No purchase links, dosages or clinical recommendations."
+    },
+    {
+      "id": "d:fda-filler",
+      "url": "https://www.fda.gov/consumers/consumer-updates/dermal-filler-dos-and-donts-wrinkles-lips-and-more",
+      "readOn": "2026-12-01",
+      "shows": [
+        "FDA-approved dermal fillers are indicated for prescription use only."
+      ],
+      "note": "Safety and authorized professional procurement review. No public seller or price recommendation."
+    },
+    {
+      "id": "d:osha-bbp",
+      "url": "https://www.osha.gov/bloodborne-pathogens/quick-reference",
+      "readOn": "2026-12-01",
+      "shows": [
+        "safer medical devices, sharps disposal containers, hand hygiene",
+        "Personal protective equipment"
+      ],
+      "note": "Employer occupational exposure guidance; applicability depends on employment and exposure. Use as planning prompts, not a blanket compliance determination."
+    },
+    {
+      "id": "d:cdc-outpatient",
+      "url": "https://www.cdc.gov/healthcare-associated-infections/hcp/prevention-healthcare/outpatient-expectations.html",
+      "readOn": "2026-12-01",
+      "shows": [
+        "minimum infection prevention expectations for safe care in ambulatory care settings"
+      ],
+      "note": "CDC overview page; underlying PDF not reviewed in this pass. Reference as general planning resource only."
+    },
+    {
+      "id": "d:osha-laser",
+      "url": "https://www.osha.gov/etools/hospitals/surgical-suite/laser-hazards",
+      "readOn": "2026-12-01",
+      "shows": [
+        "laser protective eyewear that provides adequate protection against the specific laser wavelengths being used"
+      ],
+      "note": "Healthcare laser safety planning. Specific controls, applicability and equipment determined with qualified adviser and manufacturer."
+    },
+    {
+      "id": "d:glo-lease",
+      "url": "https://glo2facial.com/pages/become-a-provider",
+      "readOn": "2026-12-01",
+      "shows": [
+        "24-Month Program with payments as low as $999/month (Device Only), $2,999 Down Payment or $1,099/month (with RF Pro), $3,999 Down Payment."
+      ],
+      "note": "Both terms confirmed in retrieved page. As-low-as qualifier matters: do not present as firm offer for a particular founder; contract and additional charges unresolved."
+    }
+  ],
+  "existingLedgerReview": [
+    {
+      "ledger": "MMV-016",
+      "service": "skin",
+      "treatment": "trt:microdermabrasion",
+      "source": "d:skinact-diamond",
+      "observation": {
+        "kind": "regular",
+        "amount": 899,
+        "per": "once",
+        "basis": "Listed device cash price; not delivered total"
+      },
+      "proposed": "Reuse existing ledger record, link exact product to a treatment-specific device need; do not create duplicate equipment record. Included tips and handles should not be automatically purchased again."
+    },
+    {
+      "ledger": "MMV-063",
+      "service": "skin",
+      "treatment": "trt:microdermabrasion",
+      "proposed": "Hold as crystal-based supply; no source in this pass supports compatibility with MMV-016 diamond-tip unit. Do not attach it to that device.",
+      "status": "held"
+    },
+    {
+      "ledger": "MMV-023",
+      "service": "devices",
+      "treatment": "trt:ipl",
+      "source": "d:zemits-lasers",
+      "observation": {
+        "kind": "regular",
+        "amount": 17900,
+        "per": "once",
+        "basis": "Vendor comparison/list price"
+      },
+      "promo": {
+        "amount": 14590,
+        "terms": "Observed sale; end date unknown"
+      },
+      "proposed": "Reuse record; review exact page and regulatory scope before linking."
+    },
+    {
+      "ledger": "MMV-024",
+      "service": "devices",
+      "treatments": [
+        "trt:laser-hair-removal",
+        "trt:ipl"
+      ],
+      "source": "d:zemits-duo",
+      "observation": {
+        "kind": "regular",
+        "amount": 29900,
+        "per": "once",
+        "basis": "Exact product page, SKU 1119219"
+      },
+      "promo": {
+        "amount": 23920,
+        "source": "d:zemits-lasers",
+        "terms": "Observed sale; end date unknown"
+      },
+      "financing": {
+        "downPercent": 38,
+        "months": 16,
+        "terms": "Advertised interest-free financing, eligibility and fees unverified"
+      },
+      "proposed": "Reuse same platform for both service interests; do not count twice. Separate financing terms from listed price."
+    },
+    {
+      "ledger": "MMV-025",
+      "service": "devices",
+      "treatments": [
+        "trt:ipl",
+        "trt:laser-resurfacing"
+      ],
+      "source": "d:sciton",
+      "observation": {
+        "kind": "quote",
+        "amount": null,
+        "basis": "Configurable platform; obtain exact module-specific commercial quote"
+      },
+      "proposed": "Reuse existing record. Model supports different modules; selected modules and installation must be confirmed before assigning coverage or price."
+    },
+    {
+      "ledger": "MMV-014",
+      "source": "d:glo-lease",
+      "observation": {
+        "kind": "financing",
+        "upfront": 2999,
+        "monthly": 999,
+        "months": 24,
+        "basis": "Advertised as-low-as lease-to-own; not a firm quote"
+      },
+      "proposed": "Confirm term 24; keep qualifier in UI, request contract to confirm fees and terms."
+    },
+    {
+      "ledger": "MMV-015",
+      "source": "d:glo-lease",
+      "observation": {
+        "kind": "financing",
+        "upfront": 3999,
+        "monthly": 1099,
+        "months": 24,
+        "basis": "Advertised as-low-as lease-to-own with RF Pro; not a firm quote"
+      },
+      "proposed": "Confirm term 24; keep qualifier in UI, request contract to confirm fees and terms."
+    }
+  ],
+  "newProductCandidates": [
+    {
+      "id": "candidate:zemits-quidion-lite-pro",
+      "brand": "brand:zemits",
+      "name": "Quidion Lite Pro",
+      "kind": "device",
+      "service": "devices",
+      "treatments": [
+        "trt:laser-hair-removal"
+      ],
+      "source": "d:zemits-hair",
+      "price": {
+        "kind": "regular",
+        "amount": 22990,
+        "per": "once",
+        "basis": "Comparison/list amount on Sale listing"
+      },
+      "promo": {
+        "amount": 19200,
+        "terms": "Observed sale, duration unknown"
+      },
+      "status": "draft",
+      "verifyFirst": [
+        "Exact model page and US intended use",
+        "Installation",
+        "Training and safety requirements",
+        "Warranty, service plan and consumables"
+      ]
+    },
+    {
+      "id": "candidate:zemits-quidion-ng",
+      "brand": "brand:zemits",
+      "name": "Quidion NG",
+      "kind": "device",
+      "service": "devices",
+      "treatments": [
+        "trt:laser-hair-removal"
+      ],
+      "source": "d:zemits-hair",
+      "price": {
+        "kind": "regular",
+        "amount": 28800,
+        "per": "once",
+        "basis": "Comparison/list amount on Sale listing"
+      },
+      "promo": {
+        "amount": 23040,
+        "terms": "Observed sale, duration unknown"
+      },
+      "status": "draft",
+      "verifyFirst": [
+        "Exact variant and regulatory intended use",
+        "Installation and training",
+        "Service and consumables"
+      ]
+    },
+    {
+      "id": "candidate:zemits-diopulse",
+      "brand": "brand:zemits",
+      "name": "DioPulse",
+      "kind": "device",
+      "service": "devices",
+      "treatments": [
+        "trt:laser-hair-removal"
+      ],
+      "source": "d:zemits-hair",
+      "price": {
+        "kind": "regular",
+        "amount": 32900,
+        "per": "once",
+        "basis": "Comparison/list amount on Sale listing"
+      },
+      "promo": {
+        "amount": 27900,
+        "terms": "Observed sale, duration unknown"
+      },
+      "status": "held",
+      "withheld": "Existing product brief flags conflicting observations; reconcile SKU, current exact-model price and old evidence before publishing."
+    },
+    {
+      "id": "candidate:zemits-carbonfrax-pro",
+      "brand": "brand:zemits",
+      "name": "CarbonFrax Pro",
+      "kind": "device",
+      "service": "devices",
+      "treatments": [
+        "trt:laser-resurfacing"
+      ],
+      "source": "d:zemits-lasers",
+      "price": {
+        "kind": "regular",
+        "amount": 31990,
+        "per": "once",
+        "basis": "Comparison/list amount on Sale listing"
+      },
+      "promo": {
+        "amount": 28791,
+        "terms": "Observed sale, duration unknown"
+      },
+      "status": "draft",
+      "verifyFirst": [
+        "Exact model regulatory status and intended use",
+        "Qualified operator and supervision",
+        "Room, ventilation, service and training"
+      ]
+    },
+    {
+      "id": "candidate:btl-emsculpt-neo",
+      "brandCandidate": "BTL",
+      "name": "EMSCULPT NEO",
+      "kind": "device",
+      "service": "body",
+      "treatments": [
+        "trt:muscle-stimulation"
+      ],
+      "source": "d:btl",
+      "price": {
+        "kind": "unknown",
+        "amount": null,
+        "basis": "No public amount observed"
+      },
+      "status": "draft",
+      "verifyFirst": [
+        "Quote for exact configuration",
+        "Applicators included versus separately purchased",
+        "Training, service, maintenance, installation",
+        "Confirm scope, insurance and model-specific intended use"
+      ]
+    },
+    {
+      "id": "candidate:cutera-truflex",
+      "brandCandidate": "Cutera",
+      "name": "truFlex",
+      "kind": "device",
+      "service": "body",
+      "treatments": [
+        "trt:muscle-stimulation"
+      ],
+      "source": "d:cutera",
+      "price": {
+        "kind": "unknown",
+        "amount": null,
+        "basis": "No public amount observed"
+      },
+      "status": "draft",
+      "verifyFirst": [
+        "Quote and exact commercial configuration",
+        "Included and recurring accessories",
+        "Service, training and installation",
+        "Confirm scope and intended use"
+      ],
+      "note": "Not interchangeable with EMSCULPT NEO; differences in technology and configuration must be evaluated. Do not recommend on price alone."
+    }
+  ],
+  "needCandidates": [
+    {
+      "key": "microdermabrasion-device",
+      "service": "skin",
+      "treatments": [
+        "trt:microdermabrasion"
+      ],
+      "kind": "equipment",
+      "evidence": [
+        "d:skinact-diamond"
+      ],
+      "reuseLedger": [
+        "MMV-016"
+      ],
+      "rule": "Only opening with this treatment activates device need. Verify other owned/chosen equipment covers it; no second machine automatically."
+    },
+    {
+      "key": "microdermabrasion-supplies",
+      "service": "skin",
+      "treatments": [
+        "trt:microdermabrasion"
+      ],
+      "kind": "recurring-or-replacement",
+      "evidence": [
+        "d:skinact-diamond"
+      ],
+      "rule": "Separate included reusable accessories from model-specific replacements and consumables; no generic crystal compatibility claim.",
+      "amount": null
+    },
+    {
+      "key": "laser-platform",
+      "service": "devices",
+      "treatments": [
+        "trt:ipl",
+        "trt:laser-hair-removal",
+        "trt:laser-resurfacing"
+      ],
+      "kind": "equipment",
+      "evidence": [
+        "d:zemits-duo",
+        "d:sciton",
+        "d:zemits-lasers"
+      ],
+      "rule": "Use one exact platform plus selected modules; shared treatment coverage only when documented; do not assume all platforms support all treatments."
+    },
+    {
+      "key": "laser-safety-and-facility",
+      "service": "devices",
+      "kind": "verification",
+      "evidence": [
+        "d:osha-laser",
+        "d:sciton"
+      ],
+      "rule": "Ask qualified laser safety adviser and manufacturer about model-specific eye protection, room/electrical requirements and ventilation; only budget applicable controls."
+    },
+    {
+      "key": "muscle-stimulation-platform",
+      "service": "body",
+      "treatments": [
+        "trt:muscle-stimulation"
+      ],
+      "kind": "equipment",
+      "evidence": [
+        "d:btl",
+        "d:cutera",
+        "d:fda-body"
+      ],
+      "rule": "Show neutral model exploration after validation, not equivalent alternatives. Allow custom product or user estimate; no default price."
+    },
+    {
+      "key": "muscle-stimulation-accessories",
+      "service": "body",
+      "treatments": [
+        "trt:muscle-stimulation"
+      ],
+      "kind": "verification",
+      "evidence": [
+        "d:btl"
+      ],
+      "rule": "Ask which applicators are included, costs of extras and manufacturer-required replacement schedule; do not infer per-visit consumables."
+    },
+    {
+      "key": "peel-stock",
+      "service": "peels",
+      "kind": "professional-product",
+      "evidence": [
+        "d:circadia-peels",
+        "d:fda-peels"
+      ],
+      "existingBrand": "brand:circadia",
+      "rule": "Confirm professional scope, supplier-specific conditions, exact products and account pricing. No product concentration or clinical protocol."
+    },
+    {
+      "key": "peel-account-training",
+      "service": "peels",
+      "kind": "verification",
+      "evidence": [
+        "d:circadia-peels"
+      ],
+      "rule": "Vendor-specific prerequisite, not general state requirement. Confirm cost of its course and insurance separately; reuse existing professional account if applicable."
+    },
+    {
+      "key": "injectable-stock",
+      "service": "inject",
+      "treatments": [
+        "trt:neurotoxin",
+        "trt:filler"
+      ],
+      "kind": "professional-stock-planning",
+      "evidence": [
+        "d:fda-inject",
+        "d:fda-filler"
+      ],
+      "rule": "Professional-only procurement through authorized sources, check exact supplier eligibility and terms. No public retail offers or assumed prices; separate stock by type with professional review."
+    },
+    {
+      "key": "sharps-and-exposure-controls",
+      "services": [
+        "inject",
+        "micro"
+      ],
+      "kind": "verification",
+      "evidence": [
+        "d:osha-bbp",
+        "d:cdc-outpatient"
+      ],
+      "rule": "Reuse existing comp:waste; distinguish initial supplies, disposal service and staff-related exposure obligations. Confirm applicability; do not duplicate by service."
+    },
+    {
+      "key": "injectable-storage-and-supply",
+      "service": "inject",
+      "kind": "verification",
+      "evidence": [
+        "d:fda-inject",
+        "d:cdc-outpatient"
+      ],
+      "rule": "Ask licensed clinical lead to confirm product-specific storage, transport, stock tracking, appropriate supplies and infection prevention. No generic storage or clinical protocol."
+    },
+    {
+      "key": "scope-peels",
+      "service": "peels",
+      "kind": "scope-question",
+      "evidence": [
+        "d:fda-peels"
+      ],
+      "rule": "Confirm whether your license, training and facility permit the exact peel services you intend to offer. No conclusion for any state or license."
+    },
+    {
+      "key": "scope-body",
+      "service": "body",
+      "kind": "scope-question",
+      "evidence": [
+        "d:fda-body"
+      ],
+      "rule": "Confirm exact treatment, device, operator and oversight requirements with appropriate authority; do not infer eligibility from a broad body category."
+    }
+  ],
+  "sharedNeedReview": {
+    "existingIds": [
+      "booking",
+      "email",
+      "books",
+      "records",
+      "chair",
+      "light",
+      "stool",
+      "trolley",
+      "storage",
+      "linens"
+    ],
+    "proposal": "Decouple common business jobs from facials/microneedling. Apply to each opening practice as verification questions, not automatically separate purchases. Clinical records where relevant to the chosen services and workflow; existing tools, bundles and ownership suppress duplicate costs. Physical furnishings depend on service and facility. Owner review required."
+  },
+  "suitabilityCandidateShape": {
+    "status": "proposal",
+    "criteria": [
+      "exact intended use and selected modules",
+      "documented model-specific consumables and accessories",
+      "room and utility requirements",
+      "professional access requirements",
+      "training, installation and support",
+      "comparable commercial terms",
+      "known ongoing costs",
+      "evidence and verification date"
+    ],
+    "rule": "No ranked or lower-price alternatives until compatibility and practice suitability have evidence. All six device candidates above are exploration only."
+  },
+  "coverageAcceptance": {
+    "denominator": "All six service categories and all thirteen treatments currently in guide 17, plus common practice needs.",
+    "requiredDimensions": [
+      "specific supported service/treatment needs and ownership rules",
+      "neutral product exploration or explicit no-product/quote-only path",
+      "regular price or honest unknown with source",
+      "model-specific consumables and shared dependencies",
+      "professional access and scope confirmation route",
+      "commercial terms and recurring costs",
+      "reviewed assets or labelled fallback",
+      "app projection and regression test"
+    ],
+    "states": [
+      "not researched",
+      "draft evidence",
+      "reviewed",
+      "published",
+      "verified in customer flow"
+    ],
+    "notClaimed": [
+      "Complete catalog",
+      "All 50 states researched",
+      "Eligibility or clinical suitability",
+      "Verified complete cost",
+      "100% publication"
+    ]
+  },
+  "remaining": [
+    "Reopen exact source pages and run existing verifier; review promotions and historical price conflicts",
+    "Research licensed professional supplier terms and nonclinical supplies for injectables, product-specific peel prices, more exact laser models, model-specific body accessories and contracts",
+    "Check MA/RI/FL and prioritized state scope guidance with primary sources and qualified review",
+    "Review legal/clinical boundaries, evidence for suitability, image rights and all regulatory claims",
+    "Link existing records in canonical knowledge with Claude; compile and test all service-only profiles",
+    "Compare overlapping overnight Work-session research before promotion"
+  ]
+}

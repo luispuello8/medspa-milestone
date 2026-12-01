@@ -1,0 +1,972 @@
+{
+  "schema": "state-and-operating-cost-evidence-draft/1",
+  "status": "draft",
+  "asOf": "2026-12-01",
+  "owner": "ChatGPT",
+  "baseline": {
+    "testBuild": 8,
+    "guide": "2026-12-01.guide.17",
+    "library": "2026-11-30.library.8"
+  },
+  "purpose": "Complement PR 25 specialty purchasing and PR 26 founder experience; no duplicate catalog. E-15, E-17, E-27 and E-36. Evidence for Ember's meaningful warnings and non-equipment overhead, without making license decisions.",
+  "coordination": {
+    "previous": "design/research/coverage-evidence-2026-12-01.json",
+    "parallel": "chatgpt/candle-01-founder-experience:design/research/purchasing-december-candle-01.json",
+    "observedParallel": "23 purchasing candidates, 22 source records, 17 matched in separate source recheck per the branch handoff. Do not sum these as unique against PR 25 until deduplicated.",
+    "promotion": "Canonical owner validates, deduplicates, opens source, records review and publishes. This packet changes no engine or published knowledge."
+  },
+  "sources": [
+    {
+      "id": "state:ma-clinic",
+      "url": "https://www.mass.gov/advisory/medical-spa-services-advisory",
+      "title": "Massachusetts Medical Spa Services Advisory",
+      "locator": "Clinic Licensure Regulation",
+      "readOn": "2026-12-01",
+      "shows": [
+        "wholly owned and controlled by one or more of the practitioners who provide its medical services"
+      ],
+      "evidenceMode": "indexed-official-page-text",
+      "status": "draft",
+      "publishedOn": "2013-12-20"
+    },
+    {
+      "id": "state:ma-salon",
+      "url": "https://www.mass.gov/how-to/apply-for-an-aesthetics-cosmetology-or-manicuring-salon-license",
+      "title": "Massachusetts salon application",
+      "locator": "Requirements; Fees; Next steps",
+      "readOn": "2026-12-01",
+      "shows": [
+        "Application Fee",
+        "$136",
+        "Please allow several weeks for your application to be processed."
+      ],
+      "evidenceMode": "indexed-official-page-text",
+      "status": "draft"
+    },
+    {
+      "id": "state:ma-laser",
+      "url": "https://www.mass.gov/how-to/laser-device-services-registration-disposal-transfer-and-temporary-use",
+      "title": "Massachusetts laser device services",
+      "locator": "Intro; What you need",
+      "readOn": "2026-12-01",
+      "shows": [
+        "All Class 3B and Class 4 LASER devices used in Massachusetts must be registered",
+        "A designated LASER Safety Officer (LSO)"
+      ],
+      "evidenceMode": "indexed-official-page-text",
+      "status": "draft"
+    },
+    {
+      "id": "state:ma-cosmo-scope",
+      "url": "https://www.mass.gov/doc/cosmo-board-policy-on-practices-outside-the-scope-of-licensure/download",
+      "title": "Massachusetts Board Policy on Practices Outside the Scope of Licensure",
+      "locator": "Indexed page 1, last amended December 23, 2025",
+      "triedOn": "2026-12-01",
+      "observation": "Indexed text distinguishes IPL, laser, microdermabrasion and dermaplaning and describes treatment-specific training conditions.",
+      "note": "Direct PDF returned 403. Do not treat indexed excerpts or the superseded 2019 policy as verified full text. Reopen current board document before adding exact conditions.",
+      "status": "held",
+      "evidenceMode": "indexed-excerpt-direct-retrieval-blocked"
+    },
+    {
+      "id": "state:ma-nursing",
+      "url": "https://www.mass.gov/doc/ar-1301-cosmetic-and-dermatologic-procedures-pdf/download",
+      "title": "Massachusetts Board of Registration in Nursing AR 1301",
+      "locator": "Indexed page 2",
+      "triedOn": "2026-12-01",
+      "observation": "Indexed text distinguishes RN/LPN and APRN cosmetic procedures and laser registration.",
+      "note": "Direct PDF returned 403. Reopen full current ruling before using role-specific claims.",
+      "status": "held",
+      "evidenceMode": "indexed-excerpt-direct-retrieval-blocked"
+    },
+    {
+      "id": "state:ma-ipl",
+      "url": "https://www.mass.gov/policy-statement/intense-pulsed-light-devices",
+      "title": "Massachusetts Board IPL policy",
+      "locator": "Indexed policy text",
+      "triedOn": "2026-12-01",
+      "observation": "Indexed text describes training, floor plan and equipment documentation.",
+      "note": "Direct retrieval returned 403. Do not publish exact conditions until the current policy is reopened and compared with the current scope policy.",
+      "status": "held",
+      "evidenceMode": "indexed-excerpt-direct-retrieval-blocked"
+    },
+    {
+      "id": "state:ma-waste",
+      "url": "https://www.mass.gov/regulations/105-CMR-48000-minimum-requirements-for-the-management-of-medical-or-biological-waste-state-sanitary-code-chapter-viii",
+      "title": "Massachusetts medical or biological waste regulation",
+      "locator": "Regulation overview",
+      "readOn": "2026-12-01",
+      "shows": [
+        "storage, treatment, disposal and transportation of medical or biological waste"
+      ],
+      "evidenceMode": "indexed-official-page-text",
+      "status": "draft",
+      "note": "Only the regulation overview is recorded. Full PDF requirements not reviewed visually in this pass."
+    },
+    {
+      "id": "state:ri-medspa",
+      "url": "https://health.ri.gov/publications/guidance/Medical-Spa-and-IV-Therapy-Business.pdf",
+      "title": "RIDOH medical spas and IV therapy business guidance",
+      "locator": "July 2024, pp. 2 and 9, full chart and footnotes",
+      "readOn": "2026-12-01",
+      "shows": [
+        "Determination for licensure is complex and heavily fact-dependent",
+        "Family practice CNPs and adult gerontology CNPs only."
+      ],
+      "evidenceMode": "pdf-text-and-page-images",
+      "status": "draft",
+      "publishedOn": "2024-07",
+      "finalURL": "https://health.ri.gov/sites/g/files/xkgbur1006/files/publications/guidance/Medical-Spa-and-IV-Therapy-Business.pdf",
+      "note": "Pages 2 and 9 visually inspected. Use as dated agency guidance, not a legal judgment; ask RIDOH for current role, treatment, ownership and facility-specific confirmation."
+    },
+    {
+      "id": "state:ri-waste",
+      "url": "https://rules.sos.ri.gov/regulations/Part/250-140-15-1",
+      "title": "Rhode Island Medical Waste Regulations, 250-RICR-140-15-1",
+      "locator": "Active rule, §§1.5, 1.13, 1.16",
+      "readOn": "2026-12-01",
+      "shows": [
+        "each individual business entity shall be considered a separate generator",
+        "regulated medical waste generator registration number"
+      ],
+      "evidenceMode": "indexed-official-page-text",
+      "status": "draft"
+    },
+    {
+      "id": "state:fl-cosmo",
+      "url": "https://www2.myfloridalicense.com/cosmetology/faqs/",
+      "title": "Florida Board of Cosmetology FAQ",
+      "locator": "Scope of work: microdermabrasion",
+      "readOn": "2026-12-01",
+      "shows": [
+        "head, face, or scalp"
+      ],
+      "evidenceMode": "web-retrieved-html",
+      "status": "draft",
+      "note": "The FAQ discusses the definition of cosmetology; not blanket facial-specialist eligibility for all devices or treatments."
+    },
+    {
+      "id": "state:fl-electrology",
+      "url": "https://www.floridahealth.gov/licensing-regulations/regulated-professions/electrologist/",
+      "title": "Florida Department of Health electrologist licensing",
+      "locator": "Additional Requirements; supervision protocols",
+      "readOn": "2026-12-01",
+      "shows": [
+        "actively licensed electrolysis facility",
+        "direct supervision requirements were updated to allow for supervision via telehealth"
+      ],
+      "evidenceMode": "indexed-official-page-text",
+      "status": "draft",
+      "note": "Role-specific requirements. Do not generalize to medical practitioners. Reconcile with FAQ and current 64B8-56.002 before giving any supervision determination."
+    },
+    {
+      "id": "state:fl-electrology-faq",
+      "url": "https://www.floridahealth.gov/licensing-regulations/regulated-professions/electrologist/frequently-asked-questions/",
+      "title": "Florida electrologist FAQ",
+      "locator": "Laser hair removal supervision",
+      "readOn": "2026-12-01",
+      "shows": [
+        "Direct supervision shall require the physical presence"
+      ],
+      "evidenceMode": "indexed-official-page-text",
+      "status": "draft",
+      "note": "FAQ describes physical presence; licensing overview describes conditional telehealth pathway. Both observations retained; no automatic onsite/remote determination."
+    },
+    {
+      "id": "state:fl-laser",
+      "url": "https://www.floridahealth.gov/licensing-regulations/radiation-control/laser-radiation/",
+      "title": "Florida laser radiation",
+      "locator": "Registration vs authorization",
+      "readOn": "2026-12-01",
+      "shows": [
+        "Registering a laser does not authorize you to use that laser on humans"
+      ],
+      "evidenceMode": "indexed-official-page-text",
+      "status": "draft"
+    },
+    {
+      "id": "state:fl-clinic",
+      "url": "https://ahca.myflorida.com/health-quality-assurance/hqa-applications-for-licensure.html",
+      "title": "Florida AHCA applications",
+      "locator": "Health Care Clinic; exemption",
+      "readOn": "2026-12-01",
+      "shows": [
+        "Health Care Clinic Exemption from Licensure"
+      ],
+      "evidenceMode": "indexed-official-page-text",
+      "status": "draft",
+      "note": "Directory establishes route only, not applicability or exemption criteria."
+    },
+    {
+      "id": "state:fl-waste",
+      "url": "https://www.floridahealth.gov/licensing-regulations/regulated-facilities/biomedical-waste-regulation/",
+      "title": "Florida biomedical waste regulation",
+      "locator": "Permitting; FAQs",
+      "readOn": "2026-12-01",
+      "shows": [
+        "additional local fees for the permit",
+        "documentation from the previous 12 months"
+      ],
+      "evidenceMode": "indexed-official-page-text",
+      "status": "draft"
+    },
+    {
+      "id": "state:fl-waste-fee",
+      "url": "https://www.floridahealth.gov/wp-content/uploads/2026/05/Application-for-Biomedical-Waste-Generator-Permit-5.19.26.pdf",
+      "title": "Florida DH 4089 generator permit/exemption",
+      "locator": "Page 1",
+      "readOn": "2026-12-01",
+      "shows": [
+        "The initial permit fee is $85.00.",
+        "Permits expire September 30 of each year."
+      ],
+      "evidenceMode": "pdf-text-and-page-image",
+      "status": "draft",
+      "note": "Form also lists $85 timely renewal and $105 late renewal; exemption documentation for already-permitted generators. County fees may be additional."
+    },
+    {
+      "id": "federal:osha-exposure",
+      "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1030",
+      "title": "OSHA Bloodborne Pathogens Standard",
+      "locator": "1910.1030(c)(1)",
+      "readOn": "2026-12-01",
+      "shows": [
+        "Each employer having an employee(s) with occupational exposure",
+        "reviewed and updated at least annually"
+      ],
+      "evidenceMode": "indexed-official-page-text",
+      "status": "draft"
+    },
+    {
+      "id": "vendor:sharps-11000",
+      "url": "https://prod-store.sharpsinc.com/1-Gallon-Sharps-Mailback",
+      "title": "1-Gallon Sharps Mailback",
+      "locator": "SKU 11000, exact product page",
+      "readOn": "2026-12-01",
+      "shows": [
+        "SKU: 11000",
+        "$82.50",
+        "Price does not include outbound freight or sales tax."
+      ],
+      "evidenceMode": "web-retrieved-html",
+      "status": "draft",
+      "note": "Indexed prior result showed $77.75; opened product page and opened collection both show $82.50. Hold automatic price promotion until direct independent recheck."
+    },
+    {
+      "id": "vendor:sharps-12000-012",
+      "url": "https://prod-store.sharpsinc.com/2-Gallon-Sharps-Recovery-System",
+      "title": "2-Gallon Sharps Recovery System - Case of 12",
+      "locator": "SKU 12000-012, exact product page",
+      "readOn": "2026-12-01",
+      "shows": [
+        "SKU: 12000-012",
+        "$1,157.75",
+        "Case of 12"
+      ],
+      "evidenceMode": "web-retrieved-html",
+      "status": "draft"
+    },
+    {
+      "id": "vendor:sharps-list",
+      "url": "https://prod-store.sharpsinc.com/search",
+      "title": "Sharps store collection",
+      "locator": "Product list",
+      "readOn": "2026-12-01",
+      "shows": [
+        "1-Gallon Sharps Mailback",
+        "$82.50"
+      ],
+      "evidenceMode": "web-retrieved-html",
+      "status": "draft"
+    }
+  ],
+  "scopeAndOperatingCandidates": [
+    {
+      "id": "ma-facility",
+      "region": "Massachusetts",
+      "roles": [
+        "*"
+      ],
+      "services": [
+        "inject",
+        "micro",
+        "devices",
+        "peels",
+        "body"
+      ],
+      "treatments": [],
+      "sources": [
+        "state:ma-clinic"
+      ],
+      "observed": "The DPH advisory distinguishes medical-service businesses based on practitioner ownership and control, among other conditions.",
+      "question": "Confirm clinic licensure or exemption and the operating professional's authority with DPH, the relevant board and your adviser before signing a lease.",
+      "trigger": "medical_service_or_scope_uncertain",
+      "status": "draft_pending_qualified_review",
+      "recommendationPolicy": "confirmation_only",
+      "severity": "high"
+    },
+    {
+      "id": "ma-salon-space",
+      "region": "Massachusetts",
+      "roles": [
+        "esthetician",
+        "other",
+        "unsure"
+      ],
+      "services": [
+        "skin",
+        "peels"
+      ],
+      "treatments": [],
+      "sources": [
+        "state:ma-salon"
+      ],
+      "observed": "Salon application calls for a floor plan, supporting licenses, plumbing/electrical documentation and inspection after setup. A move or ownership change may require a new application.",
+      "question": "Check the establishment license, floor plan, permitted service mix, signage and inspection sequence before committing to the room.",
+      "trigger": "salon_or_mixed_practice",
+      "status": "draft_pending_qualified_review",
+      "recommendationPolicy": "confirmation_only"
+    },
+    {
+      "id": "ma-salon-name",
+      "region": "Massachusetts",
+      "roles": [
+        "esthetician",
+        "other",
+        "unsure"
+      ],
+      "services": [
+        "skin",
+        "peels"
+      ],
+      "treatments": [],
+      "sources": [
+        "state:ma-salon"
+      ],
+      "observed": "The application page lists restrictions on medical-sounding salon names.",
+      "question": "Confirm the intended business and salon name with the licensing authority before paying for signage or branding.",
+      "trigger": "salon_name_or_branding_decision",
+      "status": "draft_pending_qualified_review",
+      "recommendationPolicy": "confirmation_only"
+    },
+    {
+      "id": "ma-laser-registration",
+      "region": "Massachusetts",
+      "roles": [
+        "*"
+      ],
+      "services": [
+        "devices"
+      ],
+      "treatments": [],
+      "sources": [
+        "state:ma-laser"
+      ],
+      "observed": "The state identifies registration for class 3B/4 lasers and LSO documentation.",
+      "question": "Confirm the exact device classification, registration, trained safety officer and associated costs with the Division of Radiation Control before purchase.",
+      "trigger": "laser_class_3b_or_4_or_unknown",
+      "status": "draft_pending_qualified_review",
+      "recommendationPolicy": "confirmation_only",
+      "severity": "high",
+      "doNotApplyTo": "Nonlaser IPL or LED without evidence of actual laser class."
+    },
+    {
+      "id": "ma-treatment-scope",
+      "region": "Massachusetts",
+      "roles": [
+        "esthetician",
+        "other",
+        "unsure"
+      ],
+      "services": [
+        "skin",
+        "micro",
+        "peels",
+        "devices",
+        "body"
+      ],
+      "treatments": [
+        "trt:microdermabrasion",
+        "trt:dermaplaning",
+        "trt:ipl",
+        "trt:laser-hair-removal"
+      ],
+      "sources": [
+        "state:ma-cosmo-scope",
+        "state:ma-ipl"
+      ],
+      "observed": "Indexed current scope policy and IPL policy raise treatment-specific scope, training and facility questions. Full sources could not be reopened.",
+      "question": "Ask the board about the exact service, professional license, model, training and room requirements; keep the issue unresolved.",
+      "trigger": "specific_treatment_selected",
+      "status": "held",
+      "recommendationPolicy": "confirmation_only",
+      "severity": "high"
+    },
+    {
+      "id": "ma-nursing-scope",
+      "region": "Massachusetts",
+      "roles": [
+        "np",
+        "rn",
+        "other",
+        "unsure"
+      ],
+      "services": [
+        "micro",
+        "inject",
+        "devices",
+        "peels"
+      ],
+      "treatments": [],
+      "sources": [
+        "state:ma-nursing"
+      ],
+      "observed": "Indexed nursing ruling differentiates procedures and professional roles. Full current ruling was not retrieved.",
+      "question": "Confirm the current AR 1301 conditions and your clinical authority with the nursing board before offering or purchasing for these services.",
+      "trigger": "specific_treatment_selected",
+      "status": "held",
+      "recommendationPolicy": "confirmation_only",
+      "severity": "high"
+    },
+    {
+      "id": "ri-facility",
+      "region": "Rhode Island",
+      "roles": [
+        "*"
+      ],
+      "services": [
+        "inject",
+        "micro",
+        "devices",
+        "peels",
+        "body"
+      ],
+      "treatments": [],
+      "sources": [
+        "state:ri-medspa"
+      ],
+      "observed": "RIDOH's July 2024 guidance links facility licensure and potential exemptions to ownership, professional licenses, the services provided and business model.",
+      "question": "Confirm ownership and facility licensure with RIDOH and qualified counsel before making binding commitments.",
+      "trigger": "medical_service_or_scope_uncertain",
+      "status": "draft_pending_qualified_review",
+      "recommendationPolicy": "confirmation_only",
+      "severity": "high"
+    },
+    {
+      "id": "ri-inject-rn",
+      "region": "Rhode Island",
+      "roles": [
+        "rn",
+        "esthetician",
+        "other",
+        "unsure"
+      ],
+      "services": [
+        "inject"
+      ],
+      "treatments": [
+        "trt:neurotoxin",
+        "trt:filler"
+      ],
+      "sources": [
+        "state:ri-medspa"
+      ],
+      "observed": "The dated agency chart does not identify RN or esthetician authority for these injection services; a medical director alone should not be assumed to resolve the question.",
+      "question": "Confirm who may perform the exact service and whether the intended arrangement is allowed; do not treat supplier access or a budget as authority.",
+      "trigger": "injectable_service_selected",
+      "status": "draft_pending_qualified_review",
+      "recommendationPolicy": "confirmation_only",
+      "severity": "high",
+      "mustShowBefore": [
+        "product_commitment",
+        "opening_readiness"
+      ]
+    },
+    {
+      "id": "ri-micro-scope",
+      "region": "Rhode Island",
+      "roles": [
+        "np",
+        "rn",
+        "esthetician",
+        "other",
+        "unsure"
+      ],
+      "services": [
+        "micro"
+      ],
+      "treatments": [],
+      "sources": [
+        "state:ri-medspa"
+      ],
+      "observed": "The chart treats microneedling and microchanneling separately. Its microneedling row does not identify CNP, RN or esthetician authority.",
+      "question": "Ask RIDOH which category the exact device and intended treatment fall within and whether your professional role may provide it.",
+      "trigger": "microneedling_selected",
+      "status": "draft_pending_qualified_review",
+      "recommendationPolicy": "confirmation_only",
+      "severity": "high",
+      "mustShowBefore": [
+        "product_commitment",
+        "opening_readiness"
+      ]
+    },
+    {
+      "id": "ri-ipl-scope",
+      "region": "Rhode Island",
+      "roles": [
+        "np",
+        "rn",
+        "esthetician",
+        "other",
+        "unsure"
+      ],
+      "services": [
+        "devices"
+      ],
+      "treatments": [
+        "trt:ipl"
+      ],
+      "sources": [
+        "state:ri-medspa"
+      ],
+      "observed": "The guidance differentiates IPL from laser hair removal and radio frequency. A broad energy-device category is insufficient to assess scope.",
+      "question": "Confirm the exact treatment and modality with RIDOH before committing to equipment.",
+      "trigger": "ipl_selected",
+      "status": "draft_pending_qualified_review",
+      "recommendationPolicy": "confirmation_only",
+      "severity": "high"
+    },
+    {
+      "id": "ri-body-scope",
+      "region": "Rhode Island",
+      "roles": [
+        "np",
+        "pa",
+        "rn",
+        "esthetician",
+        "other",
+        "unsure"
+      ],
+      "services": [
+        "body"
+      ],
+      "treatments": [
+        "trt:muscle-stimulation"
+      ],
+      "sources": [
+        "state:ri-medspa"
+      ],
+      "observed": "The chart treats body sculpting, cryolipolysis and radio frequency as separate categories. Muscle stimulation is not an exact chart label.",
+      "question": "Ask RIDOH to classify the specific muscle-stimulation device and service. Do not automatically map it to all body treatments or grant eligibility.",
+      "trigger": "body_device_selected",
+      "status": "draft_pending_qualified_review",
+      "recommendationPolicy": "confirmation_only",
+      "severity": "high"
+    },
+    {
+      "id": "ri-peel-scope",
+      "region": "Rhode Island",
+      "roles": [
+        "esthetician",
+        "np",
+        "pa",
+        "rn",
+        "other",
+        "unsure"
+      ],
+      "services": [
+        "peels"
+      ],
+      "treatments": [],
+      "sources": [
+        "state:ri-medspa"
+      ],
+      "observed": "The chart's chemical peel row carries profession-specific entries and a condition for estheticians.",
+      "question": "Confirm whether the exact peel service is within your license and training; do not infer eligibility from a supplier account.",
+      "trigger": "peel_selected",
+      "status": "draft_pending_qualified_review",
+      "recommendationPolicy": "confirmation_only",
+      "severity": "high"
+    },
+    {
+      "id": "ri-dermaplane-scope",
+      "region": "Rhode Island",
+      "roles": [
+        "esthetician",
+        "rn",
+        "other",
+        "unsure"
+      ],
+      "services": [
+        "skin"
+      ],
+      "treatments": [
+        "trt:dermaplaning"
+      ],
+      "sources": [
+        "state:ri-medspa"
+      ],
+      "observed": "The chart differentiates dermaplaning from general facials and does not identify esthetician or RN authority for that row.",
+      "question": "Confirm treatment-specific scope with RIDOH before offering dermaplaning.",
+      "trigger": "dermaplaning_selected",
+      "status": "draft_pending_qualified_review",
+      "recommendationPolicy": "confirmation_only",
+      "severity": "high"
+    },
+    {
+      "id": "ri-waste-generator",
+      "region": "Rhode Island",
+      "roles": [
+        "*"
+      ],
+      "services": [
+        "inject",
+        "micro"
+      ],
+      "treatments": [],
+      "sources": [
+        "state:ri-waste"
+      ],
+      "observed": "The active rule distinguishes generators, including separate entities sharing a building, and describes registration for applicable generators.",
+      "question": "Confirm your own generator registration, storage, transportation and disposal obligations even when renting a shared treatment room.",
+      "trigger": "regulated_medical_waste_generated_or_unknown",
+      "status": "draft_pending_qualified_review",
+      "recommendationPolicy": "confirmation_only"
+    },
+    {
+      "id": "fl-cosmo-treatment",
+      "region": "Florida",
+      "roles": [
+        "esthetician",
+        "other",
+        "unsure"
+      ],
+      "services": [
+        "skin",
+        "peels"
+      ],
+      "treatments": [
+        "trt:microdermabrasion",
+        "trt:dermaplaning"
+      ],
+      "sources": [
+        "state:fl-cosmo"
+      ],
+      "observed": "The cosmetology FAQ discusses microdermabrasion within a limited anatomical scope; it does not establish all facial-specialist permissions.",
+      "question": "Confirm the exact license category, device and treatment with DBPR; do not extend the FAQ to invasive procedures.",
+      "trigger": "specific_treatment_selected",
+      "status": "draft_pending_qualified_review",
+      "recommendationPolicy": "confirmation_only",
+      "severity": "high"
+    },
+    {
+      "id": "fl-electrolysis-supervision",
+      "region": "Florida",
+      "roles": [
+        "*"
+      ],
+      "services": [
+        "devices"
+      ],
+      "treatments": [
+        "trt:laser-hair-removal"
+      ],
+      "sources": [
+        "state:fl-electrology",
+        "state:fl-electrology-faq"
+      ],
+      "observed": "The electrologist licensing page describes qualified operators, facility licensing and written supervision protocols, including a conditional telehealth route. The FAQ emphasizes onsite supervision.",
+      "question": "If using an electrologist, confirm operator qualification, facility and current written protocol/supervision requirements with the council; confirm other roles separately.",
+      "trigger": "laser_hair_removal_selected",
+      "status": "held_conflicting_guidance",
+      "recommendationPolicy": "confirmation_only",
+      "severity": "high"
+    },
+    {
+      "id": "fl-laser-registration",
+      "region": "Florida",
+      "roles": [
+        "*"
+      ],
+      "services": [
+        "devices"
+      ],
+      "treatments": [],
+      "sources": [
+        "state:fl-laser"
+      ],
+      "observed": "Florida's laser registration guidance expressly distinguishes registration from authority to use the laser on people.",
+      "question": "Confirm registration for the exact device and separately verify professional scope before purchase.",
+      "trigger": "laser_selected_or_class_unknown",
+      "status": "draft_pending_qualified_review",
+      "recommendationPolicy": "confirmation_only",
+      "severity": "high"
+    },
+    {
+      "id": "fl-clinic-route",
+      "region": "Florida",
+      "roles": [
+        "*"
+      ],
+      "services": [
+        "inject",
+        "micro",
+        "devices",
+        "peels",
+        "body"
+      ],
+      "treatments": [],
+      "sources": [
+        "state:fl-clinic"
+      ],
+      "observed": "AHCA lists both clinic and clinic-exemption applications. This directory alone does not determine which applies.",
+      "question": "Ask AHCA or qualified counsel whether the intended entity and services require a clinic license, an exemption or neither.",
+      "trigger": "medical_service_or_scope_uncertain",
+      "status": "draft_pending_qualified_review",
+      "recommendationPolicy": "confirmation_only"
+    },
+    {
+      "id": "fl-waste-permit",
+      "region": "Florida",
+      "roles": [
+        "*"
+      ],
+      "services": [
+        "inject",
+        "micro"
+      ],
+      "treatments": [],
+      "sources": [
+        "state:fl-waste",
+        "state:fl-waste-fee"
+      ],
+      "observed": "The agency identifies a permit/exemption route, possible additional county fees and a documented history for the low-volume exemption.",
+      "question": "Contact county health department for permit, inspection, fees and waste handling. A new low-volume practice must not assume exemption.",
+      "trigger": "regulated_medical_waste_generated_or_unknown",
+      "status": "draft_pending_qualified_review",
+      "recommendationPolicy": "confirmation_only"
+    },
+    {
+      "id": "ma-waste-route",
+      "region": "Massachusetts",
+      "roles": [
+        "*"
+      ],
+      "services": [
+        "inject",
+        "micro"
+      ],
+      "treatments": [],
+      "sources": [
+        "state:ma-waste"
+      ],
+      "observed": "Massachusetts publishes requirements for handling medical and biological waste.",
+      "question": "Confirm the applicable generator and disposal arrangements with the local board of health or qualified adviser.",
+      "trigger": "regulated_medical_waste_generated_or_unknown",
+      "status": "draft_pending_qualified_review",
+      "recommendationPolicy": "confirmation_only"
+    },
+    {
+      "id": "osha-staff-exposure",
+      "region": "US",
+      "roles": [
+        "*"
+      ],
+      "services": [
+        "inject",
+        "micro",
+        "devices",
+        "skin",
+        "peels",
+        "body"
+      ],
+      "treatments": [],
+      "sources": [
+        "federal:osha-exposure"
+      ],
+      "observed": "The federal standard imposes exposure-control obligations on employers with occupationally exposed employees.",
+      "question": "If hiring, identify which staff may have occupational exposure and confirm applicable exposure-control, training and related costs. A general staff count is not enough.",
+      "trigger": "employees_with_occupational_exposure_or_unknown",
+      "status": "draft_pending_qualified_review",
+      "recommendationPolicy": "confirmation_only",
+      "register": "E-17",
+      "severity": "high"
+    }
+  ],
+  "governmentFeeCandidates": [
+    {
+      "id": "fee:ma-salon-application",
+      "region": "Massachusetts",
+      "amountUSD": 136,
+      "basis": "Application fee per applicable salon license, not total opening cost",
+      "frequency": "per application",
+      "sources": [
+        "state:ma-salon"
+      ],
+      "status": "draft",
+      "trigger": "salon_license_confirmed_applicable",
+      "extras": "Multiple licenses, construction and inspections may involve other expenses. Do not charge every medical practice this fee."
+    },
+    {
+      "id": "fee:fl-waste-initial",
+      "region": "Florida",
+      "amountUSD": 85,
+      "basis": "State initial biomedical waste generator permit fee on form DH4089",
+      "frequency": "initial",
+      "sources": [
+        "state:fl-waste",
+        "state:fl-waste-fee"
+      ],
+      "status": "draft",
+      "trigger": "generator_permit_confirmed_applicable",
+      "extras": "County fees and disposal service separate; ask county."
+    },
+    {
+      "id": "fee:fl-waste-renewal",
+      "region": "Florida",
+      "amountUSD": 85,
+      "basis": "State timely annual renewal fee",
+      "frequency": "annual renewal",
+      "sources": [
+        "state:fl-waste-fee"
+      ],
+      "status": "draft",
+      "trigger": "active_permit_renewal",
+      "extras": "Form lists $105 after October 1. Do not add initial and renewal for the same period."
+    },
+    {
+      "id": "fee:fl-waste-late-renewal",
+      "region": "Florida",
+      "amountUSD": 105,
+      "basis": "State late renewal fee on form",
+      "frequency": "conditional renewal",
+      "sources": [
+        "state:fl-waste-fee"
+      ],
+      "status": "draft",
+      "trigger": "late_permit_renewal",
+      "extras": "Alternative to regular renewal, never an additional automatic fee."
+    }
+  ],
+  "wasteServiceCandidates": [
+    {
+      "id": "candidate:sharps-mailback-11000",
+      "vendor": "Sharps",
+      "sku": "11000",
+      "kind": "service_bundle",
+      "serviceNeeds": [
+        "medical-waste-disposal"
+      ],
+      "source": "vendor:sharps-11000",
+      "observedPrice": {
+        "amountUSD": 82.5,
+        "kind": "listed_cash",
+        "per": "one 1-gallon return system",
+        "readOn": "2026-12-01"
+      },
+      "priorObservation": {
+        "amountUSD": 77.75,
+        "kind": "indexed-result",
+        "readOn": "2026-12-01"
+      },
+      "secondarySource": "vendor:sharps-list",
+      "status": "held_price_recheck",
+      "includes": [
+        "container",
+        "prepaid return and treatment",
+        "proof of treatment"
+      ],
+      "excluded": [
+        "outbound freight",
+        "sales tax"
+      ],
+      "additionalTerms": "10 lb stated return maximum; $2.50/lb excess charge stated by vendor.",
+      "frequency": "per system; monthly cost unknown until actual waste volume and collection frequency are known",
+      "fit": "neutral exploration only; local rules and actual waste stream must be confirmed",
+      "proposed": "One shared waste service for all applicable treatments. Do not add container, return and treatment again as separate assumed purchases."
+    },
+    {
+      "id": "candidate:sharps-mailback-12000-012",
+      "vendor": "Sharps",
+      "sku": "12000-012",
+      "kind": "service_bundle",
+      "serviceNeeds": [
+        "medical-waste-disposal"
+      ],
+      "source": "vendor:sharps-12000-012",
+      "observedPrice": {
+        "amountUSD": 1157.75,
+        "kind": "listed_cash",
+        "per": "case of 12 two-gallon systems",
+        "readOn": "2026-12-01"
+      },
+      "pack": {
+        "count": 12,
+        "unit": "system"
+      },
+      "status": "draft",
+      "includes": [
+        "container",
+        "prepaid return and treatment",
+        "proof of treatment"
+      ],
+      "additionalTerms": "Vendor states 17 lb maximum and $2.50/lb excess; confirm terms per system and shipping.",
+      "frequency": "per case; no presumed monthly charge",
+      "fit": "neutral exploration only; volume, storage rules and actual service terms determine whether a case makes sense",
+      "proposed": "Alternative pack size, not an additional mandatory purchase. Recheck price and freight before publication."
+    }
+  ],
+  "engineIntegration": {
+    "currentGap": "Current guide comp:scope-micro and comp:scope-micro-license apply only to esthetician/unsure/other; general RN/NP state-specific risks are not covered by these rules. RI chart makes that gap material.",
+    "proposed": "Add state + exact role + treatment-scoped review questions, not blanket legal eligibility flags. Use reason codes and mustShow guidance at relevant financial commitment and opening actions. Preserve founder's exploration and saved decisions.",
+    "attention": "Unknown applicability is not permission. Do not let dismissal, estimate or ownership remove an unresolved scope concern.",
+    "money": "Government fees conditional on verified applicability. Waste bundle recurrence is not a fixed subscription. Shared cost must not duplicate across services or with existing provider."
+  },
+  "validationCases": [
+    {
+      "profile": "RI NP, microneedling selected",
+      "expected": "specific scope review remains open; do not treat NP label as sufficient; exploration allowed"
+    },
+    {
+      "profile": "RI esthetician, dermaplaning selected",
+      "expected": "treatment-specific question; ordinary facial selection alone does not trigger it"
+    },
+    {
+      "profile": "RI body service, muscle stimulation selected",
+      "expected": "exact modality classification unresolved; no broad eligibility claim"
+    },
+    {
+      "profile": "MA aesthetics salon applicant, skin only",
+      "expected": "conditional salon fee and floor-plan inquiry; not automatic medical clinic fee"
+    },
+    {
+      "profile": "MA devices, IPL only",
+      "expected": "no class 3B/4 registration assumption without exact model; scope inquiry remains"
+    },
+    {
+      "profile": "FL laser hair removal, electrologist arrangement",
+      "expected": "supervision verification; conflicting source wording is not resolved automatically"
+    },
+    {
+      "profile": "FL first-year injectable practice",
+      "expected": "county waste permit question; no automatic low-volume exemption; do not add initial and renewal in same period"
+    },
+    {
+      "profile": "Injectables plus microneedling, shared waste service",
+      "expected": "one waste arrangement with separate applicable costs, not two mandatory identical plans"
+    },
+    {
+      "profile": "Owner hiring staff",
+      "expected": "occupational exposure question; no guessed monthly cost"
+    },
+    {
+      "profile": "Service removed after confirmed waste contract",
+      "expected": "retain committed obligations; review remaining applicability"
+    }
+  ],
+  "limits": [
+    "Some pages returned only indexed text; three Massachusetts primary pages blocked on direct open and held.",
+    "Rhode Island and Florida scope/ownership/permit applicability require current qualified review.",
+    "No 50-state eligibility matrix; no exact clinical treatment instructions; no price or timeline guarantees.",
+    "No canonical records or user-facing changes; no compile, browser, audit runner or regression suite executed in this pass."
+  ]
+}

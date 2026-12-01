@@ -1,0 +1,35 @@
+# December purchasing, assets and guidance review
+
+The purchasing draft contains 23 purchasing records across 22 official manufacturer, platform and commercial seller pages. Two extend existing Geneo ledger records. The 50- and 100-unit BOTOX Cosmetic vials are separate purchase variants. The February 2024 WAC figures are historical and excluded from current acquisition costs. The GlyMed storefront redirected. Its professional document identifies the solution, but a current pack and account price remain open. A separate direct retrieval reproduced the recorded evidence for 17 of the 22 URLs. Recheck the Sciton page, GlyMed document, BTL NEO page and both DiamondTome sources before publication. Each null in the draft identifies a missing fact. No model is cleared for automatic substitution.
+
+Join on the existing subject and ledger IDs. For a new model, resolve the brand and product once, then attach offers, sources, dependencies and consumables. Keep a proposed suitability relation on the product and treatment with practice characteristics, supporting source IDs, limitations, unresolved conditions, review date and disposition. The nine examples in the JSON are review hypotheses. A founder's preferred spending style alone cannot establish fit. Compression equipment and muscle stimulation require separate treatment relations. A shared module platform requires one base record and separate modules.
+
+## Monthly pricing review
+
+The last committed live audit (November 30) recorded 196 unchanged, 1 changed, 19 moved, 8 blocked and 45 unchecked observations. The test branch already had the audit runner, browser workflow, prior-run retrieval, report builder and a read-only token. The default branch is master. It had no audit workflow, so its scheduled event could not start the runner. The two PRs connect the existing runner to the default-branch schedule. The wrapper belongs on master after the reusable workflow reaches test. Its job checks out test with read-only permissions and uses no deployment, email or vendor credentials.
+
+Read each flagged official page for model, market, unit, regular advertised amount and date. Separate sale cash, account price, financing price, down payment, term and remaining payments. Record both sources for discrepancies. Keep the prior verified observation and mark it stale when a page blocks or redirects. Confirm manufacturer and variant before replacing a moved URL. Run the report with the prior successful comparison artifact. An audit where no source could be checked must fail after uploading diagnostics. Artifacts contain public-source observations and are downloadable; do not run the collector with authenticated vendor sessions or add raw browser captures.
+
+Claude reviews and promotes verified records into the existing ledger/library, runs compilation, validates the guide and release, and records the new knowledge version. The schedule only creates a review artifact. The December 1 static-source run completed against 153 canonical URLs and 20 additional monitored URLs. Of 270 canonical observations, 200 matched, four changed, two moved, ten were blocked and 54 lacked a checkable claim. Six published records need review. The attached queue identifies them. A match confirms the recorded words or amount were visible, not commercial suitability or a new price verification. Static retrieval reads the registered URL, does not follow redirects or execute third-party code, and can miss content revealed by interactive scripts. Review these cases at the official source. The separate purchasing source recheck covers the new drafts.
+
+## Asset review
+
+The pre-existing relational library contains 12 held marks. The older asset harvest has 63 record references and 29 vendor references. These are discovery records, never evidence of a commercial image license. The companion previously requested remote vendor marks in purchase views. This candidate falls back to initials or existing local marks. Review provenance of those legacy local marks separately. The six new unbranded, generated category photographs use the published asset interface and keep the local vector fallback. The candidate adds no exact-model photos or new manufacturer logos. Review the exact subject, rights and crop before adding a photo to a catalog card.
+
+## Guidance interfaces
+
+E-34: the proposed id, kind, mustShow, area, subject, facts and since fields work for the UI. A stable ID is scoped to one occurrence; a newly expired quote must not inherit dismissal of an earlier one. Non-dismissible licensing and financial warnings remain at the decision. Unknown subjects need a factual fallback from a reviewed copy key; avoid a generic all-clear. Only an optional nudge currently uses device UI memory.
+
+E-35: accept a nullable next step and advice, plus area and the actual completed facts. Supply a destination with its existing area or decision ID. Show the engine's selection and allow a return to the road. The review board has examples for Vision and all seven existing areas. It is a standalone template. The proposed selector is not called in the app. The separate advice JSON is editorial input for Claude, not a second engine.
+
+## Follow-up on the six published flags
+
+Reviewed December 1. These are proposed source corrections. The canonical amounts and verification dates still need a reviewed knowledge release.
+
+| Record | Source-level finding | Proposed action |
+| --- | --- | --- |
+| brand:crown and prod:skinpen-precision | The official provider page names Crown and SkinPen Precision. The heading now says “Become a SkinPen Provider”. | Update the monitored phrase on the existing source. Provider account terms and acquisition price remain open. [Provider page](https://info.skinpen.com/dna) |
+| price:miami-blue-led | The menu still displays $170 under the LED Aging or Acne Facial, describing a 45-minute facial plus 30 minutes of LED. The static collector missed this match. | Keep the observed amount tied to this combined service. Inspect the selector and price-to-service matching. [Spa menu](https://miamibluespa.com/menu) |
+| MMV-028 | The general collection did not reproduce the Versa price. The variant listing shows $749 for white, black, sand and taupe. The public product feed returned 74900 cents for all four, without a comparison price. | Propose the exact product URL and retain $749. Confirm any separate delivery charge. [Versa](https://www.spaandequipment.com/products/versa-hydraulic-facial-spa-bed-chair-table-with-matching-beauty-stool) |
+| MMV-029 | The old Cosmo URL redirects to the fully electric treatment table. Its public product feed returned 89900 cents for the default variant, with no comparison price. | Replace the old URL after review and retain $899. [Cosmo](https://www.spaandequipment.com/products/cosmo-fully-electric-treatment-table-facial-bed-massage-table) |
+| MMV-059 | The old Cloudflare Registrar address redirects to its domains page. The page describes registration, transfer and renewal at registry and ICANN cost. | Update the source. Keep the amount domain-specific. [Registrar](https://www.cloudflare.com/domains/) |

@@ -60,7 +60,7 @@ function teachRail(){
 }
 function movePref(delta){
  const ts=M.targets(M.vision()),i=ts.findIndex(x=>x.id===active),n=i+delta;
- if(n<0)paint('define','',true);else if(n>=ts.length)paint('value','');else paint('personalize',ts[n].id,delta<0);
+ if(n<0)paint('define','',true);else if(n>=ts.length)paint('review','');else paint('personalize',ts[n].id,delta<0);
 }
 function redraw(){paint(stage,active,false,true)}
 function prefAction(cmd,id){
@@ -112,6 +112,16 @@ layer.addEventListener('click',ev=>{
   if(value==='remove'){guarded('Remove from your vision?','This service or treatment will be removed from your vision. Existing orders and spending stay in your plan.','Remove from vision',()=>writeAndRedraw(()=>M.intent(key,value)));return}
   M.intent(key,value);redraw();return;
  }
+ if(cmd==='dismiss-tip'){host.keep('ember:'+id,true);redraw();return}
+ if(cmd==='layout'){host.keep('candle01:list',!host.recall('candle01:list'));redraw();return}
+ if(cmd==='plan-cost'){root.MMVisionMoney.planning(host,id,redraw);return}
+ if(cmd==='offer-detail') {
+  const v=M.vision(),group=M.group(v,M.find(v,active));
+  const offer=group?.brands.flatMap(b=>b.offers||[]).find(o=>o.id===id);
+  if(offer)host.openSheet(offer.name,V.offerDetails(offer),true);
+  return;
+ }
+ if(cmd==='model-detail'){const [need,model]=id.split('|');host.openProduct(need,model);return}
  if(cmd==='view-money'||cmd==='view-build'||cmd==='view-need'){
   persistNav();busy=true;host.closeThen(layer,()=>{host.showTab(cmd==='view-money'?'money':'build');if(cmd==='view-need')host.openNeed(id)});return;
  }

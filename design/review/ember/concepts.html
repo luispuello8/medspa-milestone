@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ember studio · design review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4ece4;color:#44332e;font:16px/1.55 system-ui}main{max-width:990px;margin:auto;padding:32px 20px}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.12}h1{font-size:clamp(42px,8vw,70px)}h2{font-size:32px}section{background:#fffaf5;border-radius:20px;padding:24px;margin:18px 0}button,select{font:inherit;padding:.6em;border-radius:8px;border:1px solid #93796e;background:white;color:inherit}figure{display:inline-grid;justify-items:center;margin:8px}figure img{width:80px}figcaption,small{font-size:.82rem}.lockup,.hero{display:flex;align-items:center;gap:16px}.lockup img{width:56px}.lockup{font:28px Georgia,serif}.hero img{width:min(32vw,180px)}.icon{display:grid;place-items:center;width:90px;height:90px;border-radius:22px;background:#4f333c}.icon img{width:80%}.ember-transition{margin:16px 0 0;background:#edece2}label{display:block}summary{cursor:pointer}
+</style>
+<main><header><small>Founder design review</small><h1>Meet Ember.</h1></header><section><h2>Expressions</h2><div id="expressions"></div></section>
+<section><h2>Logo and app icon concepts</h2><p class="lockup"><img src="../../../public/images/ember/default.svg" alt="">Medspa Milestone</p><img width="90" height="90" src="app-icon.svg" alt="Ember app icon concept"></section>
+<section class="hero"><div><small>Landing-page concept</small><h2>What would you love to offer?</h2><p>Build your opening menu, one service at a time.</p></div><img src="../../../public/images/ember/encouragement.svg" alt="Ember smiling"></section>
+<section><h2>Journey transitions</h2><label>Preview an example <select id="area"></select></label><div id="slide"></div><small>Illustrative copy for design review. Each next step and advice item needs an engine-selected fact in the app.</small></section></main>
+<script src="../../../public/companion/ember-guidance.js"></script>
+<script>
+const names=['default','encouragement','celebration','thoughtful','caution','attention'];
+for(const name of names){const f=document.createElement('figure'),im=document.createElement('img'),label=document.createElement('figcaption');im.src='../../../public/images/ember/'+name+'.svg';im.alt='';label.textContent=name;f.append(im,label);expressions.append(f)}
+const scenarios=[
+ ['Vision','Your first menu is taking shape.','Choose which part of the practice you’d like to work on next.','Give unfamiliar equipment a working name while you research it.'],
+ ['Business','Your business decisions are recorded.','Open the next requirement that needs your attention.','Keep the board’s answer with the service it covers.'],
+ ['Space','You’ve recorded a space to explore.','Look at the room details before committing.','Take your equipment list to the viewing.'],
+ ['Digital','You’ve chosen a tool for your practice.','Check which jobs your current tools already cover.','Review what your subscription includes.'],
+ ['Branding','Your practice has a working name.','See how it looks on your service menu.','You can revise the name while you plan.'],
+ ['Suppliers','Your supplier choices are together.','Review the quote that needs updating.','Ask when the new price expires.'],
+ ['Room','You’ve recorded what is already yours.','Check the equipment still on your list.','Bring the dimensions of what you own to the space.'],
+ ['Opening','You’ve recorded your opening tasks.','Choose an item that still needs confirmation.','Check outstanding requirements before setting a first appointment.']
+];
+scenarios.forEach(([name],i)=>area.add(new Option(name,i)));
+function show(){const [,accomplished,next,advice]=scenarios[area.value];slide.innerHTML=MMEmber.transition({esc:x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;')},{accomplished,next,advice});slide.querySelector('img').src='../../../public/images/ember/celebration.svg'}
+area.onchange=show;show();
+</script></html>

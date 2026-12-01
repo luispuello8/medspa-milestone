@@ -1,0 +1,62 @@
+[
+  {
+    "subject": "chair",
+    "path": "public/images/items/bed.webp",
+    "alt": "Cream treatment bed",
+    "rights": "own",
+    "source": "Original generated representative furniture scene",
+    "status": "reviewed",
+    "checkedOn": "2026-12-01",
+    "kind": "category_example"
+  },
+  {
+    "subject": "light",
+    "path": "public/images/items/task-light.webp",
+    "alt": "Adjustable task lamp",
+    "rights": "own",
+    "source": "Original generated representative furniture scene",
+    "status": "reviewed",
+    "checkedOn": "2026-12-01",
+    "kind": "category_example"
+  },
+  {
+    "subject": "stool",
+    "path": "public/images/items/stool.webp",
+    "alt": "Saddle stool",
+    "rights": "own",
+    "source": "Original generated representative furniture scene",
+    "status": "reviewed",
+    "checkedOn": "2026-12-01",
+    "kind": "category_example"
+  },
+  {
+    "subject": "linens",
+    "path": "public/images/items/linens.webp",
+    "alt": "Folded towels and treatment covers",
+    "rights": "own",
+    "source": "Original generated representative furniture scene",
+    "status": "reviewed",
+    "checkedOn": "2026-12-01",
+    "kind": "category_example"
+  },
+  {
+    "subject": "trolley",
+    "path": "public/images/items/trolley.webp",
+    "alt": "Three-shelf rolling trolley",
+    "rights": "own",
+    "source": "Original generated representative furniture scene",
+    "status": "reviewed",
+    "checkedOn": "2026-12-01",
+    "kind": "category_example"
+  },
+  {
+    "subject": "storage",
+    "path": "public/images/items/storage.webp",
+    "alt": "Closed storage cabinet",
+    "rights": "own",
+    "source": "Original generated representative furniture scene",
+    "status": "reviewed",
+    "checkedOn": "2026-12-01",
+    "kind": "category_example"
+  }
+]

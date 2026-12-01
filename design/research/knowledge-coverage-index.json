@@ -7,7 +7,12 @@
     "design/research/knowledge-expansion-pass-1.json",
     "design/research/knowledge-expansion-pass-2.json",
     "design/research/knowledge-expansion-pass-3.json",
-    "design/research/knowledge-expansion-pass-4.json"
+    "design/research/knowledge-expansion-pass-4.json",
+    "design/research/purchasing-december-candle-01.json",
+    "design/research/coverage-evidence-2026-12-01.json",
+    "design/research/state-operating-evidence-2026-12-01.json",
+    "design/research/business-operating-cost-evidence-2026-12-01.json",
+    "design/research/candle-01-purchasing-coverage-draft.md"
   ],
   "counts": {
     "existingCategories": 6,
@@ -1439,5 +1444,14 @@
       "allSubjectsMapped": true,
       "canonicalPromotion": "none"
     }
+  },
+  "consolidation": {
+    "asOf": "2026-12-01",
+    "canonicalLibrary": "2026-12-01.library.9 (candidate, not deployed)",
+    "queue": "knowledge/research/audits/2026-12-01-consolidation.json",
+    "decisions": "knowledge/research/reviews/decisions.json",
+    "groups": 154,
+    "observations": 159,
+    "policy": "Exact explicit aliases only. Original packets remain unchanged; historical counts above are November 30 observations, not current coverage. No summed coverage claims. All new research remains pending owner review."
   }
 }

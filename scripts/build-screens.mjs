@@ -48,14 +48,26 @@ async function walk(name, viewport, phone) {
   await page.locator('[data-act="tab"][data-v="today"]').first().click(); await wait(page, 600);
   await page.locator('.t-today .cinema-cta').click().catch(() => {}); await wait(page, 1200);
   await snap('vision', 'Build Your Vision, as it opens');
-  // One service we have researched and one we have not, as she meets them in Define.
+  // Imagine, Personalize and Reveal as she meets them, with one service we have not researched.
   try {
-    await page.locator('.mmv-page [data-v-action="know"]').click(); await wait(page, 900); await snap('vision-define', 'Build Your Vision, Define', true);
-    await page.locator('.mmv-page [data-v-action="service"][data-v-id="body"]').click(); await wait(page, 900);
-    await page.evaluate(() => { const el = document.querySelector('.mmv-page'); if (el) el.scrollTop = 0; });
-    await snap('vision-body', 'Build Your Vision, Body treatments (not researched)');
-    const sheet = page.locator('.mmv-page'); await sheet.evaluate(el => { el.scrollTop = el.scrollHeight; }); await wait(page, 300);
-    await snap('vision-body-end', 'Build Your Vision, Body treatments, lower part');
+    const v = async (action, id) => { await page.locator('.mmv-page [data-v-action="' + action + '"]' + (id ? '[data-v-id="' + id + '"]' : '')).first().click(); await wait(page, 900); };
+    await v('know'); await snap('imagine', 'Imagine: what would you love to offer', true);
+    await v('service', 'body'); await v('intent', 'trt:muscle-stimulation|open'); await snap('imagine-body', 'Imagine: Body treatments, muscle stimulation opening with', true);
+    await v('target', 'trt:muscle-stimulation'); await snap('personalize-unresearched', 'Personalize: muscle stimulation, not researched', true);
+    const costs = page.locator('.mmv-page details').filter({ has: page.locator('[data-v-action="plan-cost"]') }).first();
+    await costs.locator('summary').click(); await wait(page, 300); await v('plan-cost', 'plan:trt:muscle-stimulation');
+    await snap('equipment-and-costs', 'Equipment and costs: her own equipment, estimate and quote');
+    await page.locator('#layers input[name="model"]').last().fill('My own device'); await page.locator('#layers input[name="estimate"]').last().fill('8000');
+    await page.locator('#layers button', { hasText: 'Preview changes' }).last().click(); await wait(page, 900);
+    await snap('preview', 'The preview before anything is saved');
+    await page.locator('#layers button', { hasText: 'Save this change' }).last().click(); await wait(page, 900);
+    const first = (await page.locator('.mmv-page [data-v-action="target"]').evaluateAll(x => x.map(e => e.dataset.vId)))[0];
+    if (first) { await v('target', first); await snap('personalize', 'Personalize: brands as cards', true); }
+    for (let i = 0; i < 8 && !(await page.locator('.mmv-page [data-v-action="complete"]').count()); i++) await v('pref-next');
+    await snap('reveal', 'Reveal: her collection', true);
+    await v('complete'); await wait(page, 2600); await snap('celebration', 'The candle is lit');
+    await page.goto(origin + '/companion', { waitUntil: 'networkidle' }); await wait(page, 1200);
+    await page.locator('[data-act="tab"][data-v="money"]').first().click(); await wait(page, 1500); await snap('money-after', 'Money after her estimate: the six kinds apart', true);
   } catch { /* an older build has no such screens */ }
   await ctx.close();
 }
