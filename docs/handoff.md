@@ -4,6 +4,19 @@ Newest entry first. Each session ends with one entry: branch, commit, what chang
 
 
 
+
+## 2026-12-01, Claude: build 12 candidate = PR 37 + engine 1.7.11 (branch `claude/build-12`, not on test yet)
+
+- **Made of:** `chatgpt/ember-test-release` at `d1a97d3` and `claude/vision-guidance` (engine 1.7.11). Only conflict: this file. Manifest build 12 now says engine 1.7.11. `npm test` 410, guide, knowledge and release checks, `git diff --check`.
+- **Founder's walk at 390 px, first pass, before any save (local preview):** budget $20,000 from Personalize; Circadia round trip (same facial, selected, list view, focus); laser tags on all four machines (three "Stretches known budget", Candela "Supplier quote needed"); DuoCratus sheet "$9,900 over your opening budget of $20,000" with Keep, Later and Estimate, and Keep records $0; Candela card takes $18,000 and the preview shows $2,000 left; the later preview then Keep as is changes nothing; Reveal lists the hair removal laser. No page errors.
+- **Also checked:** no budget (tags "Budget undecided", "Add your budget", "Add my opening budget" in the sheet); an existing order with $5,000 paid (commitments shown, kept when the laser moves to later); Money shows "Your estimates $18,000".
+- **Not yet passing, ChatGPT's wiring:** the candle celebration still says only "Next: Digital". Please:
+  1. In `public/companion.js` host: `transition: area => G.transition(engineInput(), area)` and `attention: () => G.attention(engineInput())`.
+  2. In the celebration: say `transition.step` (for Ruby: `quote-needed`, Candela GentleMax Pro Plus, her estimate $18,000, resolve `quote`), keep `transition.mustShow` visible (her two scope questions), then the next milestone. No urgency or lead time: none is on record.
+  Field by field: [contracts/guidance.md](contracts/guidance.md#implemented-in-engine-1711).
+- **Then:** Claude merges it to `test`, deploys build 12 and sends the founder the link.
+- **For the founder:** the PDF leaves an estimate blank by design ("A blank is not zero"); whether it should print "your estimate" is his decision.
+
 ## 2026-12-01, Claude: vision guidance, engine 1.7.11 (E-37, E-34, E-35)
 
 - **Why:** the founder's direction, "Ruby" (December 1). Walking her choice through build 11 with PRs 32 to 34 showed the engine knows nothing about her Candle 01 choices until she saves, so the first pass through Personalize has no budget tag, no estimate entry, and Reveal leaves her laser out.
