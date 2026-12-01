@@ -16,6 +16,41 @@
   },
   "builds": [
     {
+      "build": 6,
+      "date": "2026-11-30",
+      "by": "ChatGPT and Claude",
+      "title": "Candle 01: clearer choices, and honest warnings about what is not priced",
+      "review": "founder",
+      "engine": "1.7.4",
+      "guide": "2026-12-01.guide.17",
+      "library": "2026-11-30.library.8",
+      "whatsNew": [
+        "In Build Your Vision, every service and treatment now has four clear buttons: Opening with, Considering, For later, Not included. Before, this was a small dropdown.",
+        "A service we have not researched, such as muscle stimulation, now says so plainly: its opening costs are not researched, and it is not a zero-cost service.",
+        "Build Your Vision shows your opening budget so far, with a button to review it in Money. Coming back returns you to where you were.",
+        "Removing a service asks first, and tells you that orders and spending stay in your plan.",
+        "Build has a \"What to do next\" list, and a \"Before you count on this budget\" section: services not researched, prices only partly known, quotes that ran out, prices that need checking again.",
+        "Money says \"not final\" whenever something is still unknown, and says what.",
+        "Underneath is the engine from builds 4 and 5."
+      ],
+      "toTest": [
+        "Open the test address on your phone. The label at the top should say Test, Build 6.",
+        "Build Your Vision, then \"I know what I want to offer\", Body treatments, Muscle stimulation, Opening with. This is the path that led nowhere. Tell us what is still missing for you there.",
+        "On that screen tap Review my budget. You should land on Money. Open Build Your Vision again: you should be back on Body treatments.",
+        "Open Build. Look at \"What to do next\" and \"Before you count on this budget\". Do they help, or get in the way?",
+        "Open Money. It should read as not final, and say why."
+      ],
+      "known": [
+        "Muscle stimulation and the other services we have not researched still have no equipment to explore and no place to enter your own estimate. A proposal for that is written and waits for your approval, because it adds one thing to how a plan is saved.",
+        "The lease commitment the engine now works out ($23,976 for the Geneo X lease) is not shown on Money yet.",
+        "Injectables, laser, chemical peels and body treatments have no purchasing research yet.",
+        "Every listed price was last checked on November 30. On January 1 they will all be marked for a recheck unless the monthly price check is switched on before then.",
+        "On Today, the road fills the first phone screen. Your next move starts just below it.",
+        "\"Send me a link\" by email may fail at this address until its bot check is set to allow test.medspamilestone.com.",
+        "The old workspace is still linked from two places in Practice."
+      ]
+    },
+    {
       "build": 5,
       "date": "2026-11-30",
       "by": "Claude",

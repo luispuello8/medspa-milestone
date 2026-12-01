@@ -125,7 +125,8 @@ test('the companion works on her real plan and changes only its own parts of it'
   assert.equal((js.match(/setItem\(PLAN_KEY/g) || []).length, 1, 'one place writes the plan');
   assert.ok(!/p\.answers\s*=[^=]|p\.phase\s*=[^=]|removeItem\(PLAN_KEY/.test(js), 'never rewrites her answers or clears her plan');
   assert.ok(html.includes('noindex'));
-  assert.ok(!/\bcompliant\b|\bapproved\b|\bcertified\b|\bcleared\b/i.test(js), 'no approval wording');
+  // menu.cleared is an engine field (she took every service off her menu), not a word she reads.
+  assert.ok(!/\bcompliant\b|\bapproved\b|\bcertified\b|\bcleared\b/i.test(js.replace(/menu\.cleared/g, '')), 'no approval wording');
   const strings = js.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
   assert.ok(!/\u2014/.test(strings), 'no em dashes in customer copy');
   assert.ok(!/Start the first step/.test(js), 'buttons say what she is about to do');

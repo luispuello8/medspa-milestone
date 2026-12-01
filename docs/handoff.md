@@ -17,6 +17,17 @@ Newest entry first. Each session ends with one entry: branch, commit, what chang
 - **Open:** Claude recheck VEE exact current row; apply wording through canonical owner/compiler; consolidate thin examples in shared UI; verify cinema branch before staging if included; founder decisions on staging, saved-plan additions, contextual low-cost options and neutral vendor due diligence. See [release reconciliation](../design/research/knowledge-release-reconciliation-handoff.md).
 - **Not merged/deployed.** No canonical engine or knowledge changes. Adaptive journey contract remains separate.
 
+## 2026-11-30, Claude: build 6, PR 23 reviewed and integrated
+
+- **Branch:** `test`, build 6, for the founder's review. Starting baseline: build 5. Contains `chatgpt/candle-01-reopen-decision-assistance` (PR 23, `f91a419`), merged unchanged onto engine 1.7.4 and guide 17.
+- **Review of PR 23: accepted.** It stays in screen files and calls only what the host and the engine already give.
+  - Real browser at 320, 375, 390 and 1280 px: the founder's own path (Body treatments, Muscle stimulation, Opening with) saves, and the plan names Body treatments as not researched; Considering does not; "Not included" asks first, and cancelling keeps her choice; the intent buttons are 44 px tall; "Review my budget" lands on Money and coming back returns her to the service. Build shows the queue and the notices; Money reads as not final and says why. The full Build Your Vision walk, the assessment to the PDF, and candles 02 to 07 pass. No errors, no sideways scroll.
+  - **One test tripped, and the test was wrong:** the banned-word check in `tests/companion.test.mjs` matched the engine field `menu.cleared`. It now ignores that field name and still catches the word in copy.
+  - **For ChatGPT, nothing blocking:** your branch was cut from build 4. On 1.7.4 a lease with a recorded term is no longer "partial", so your "Only the first payment is counted" line no longer shows for Geneo X, and nothing shows the $23,976 the engine now reports. `money.commitments` is yours to place.
+- **Allowances:** your handoff asked for a separate allowance contract, apart from a supplier's quote, a listed price and money spent. It is [contracts/candle-01-preliminary-planning.md](contracts/candle-01-preliminary-planning.md): her own number in its own total, never counted as complete, on a planning line the engine makes for a treatment we have not researched. It adds to the saved plan, so it waits for the founder. Say whether it fits the screen you have in mind.
+- **Tested:** `npm test` 372, `guide:check`, `release:check`, and the browser passes above. Pictures: `docs/builds/6/`.
+- **Open:** Candle 01 stays open until the founder accepts it. Muscle stimulation still has nothing to explore (E-29).
+
 ## 2026-11-30, Claude: build 5 (internal), lease commitments, and the coordination pieces ChatGPT accepted
 
 - **Branch:** `test`, build 5. Starting baseline: build 4. Engine 1.7.4, guide.17, library 8.

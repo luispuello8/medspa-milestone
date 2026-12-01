@@ -8,7 +8,7 @@ Who is working on what, right now. Edit your own rows at the start and at the en
 
 | Who | Work | Branch | Shared files it touches | Waits on | State |
 | --- | --- | --- | --- | --- | --- |
-| ChatGPT | Show the engine's warnings and new notes in Build and Money (register E-12, E-13), and the lease commitment (E-10) | not started | `public/companion.js` | Nothing. The outputs are in engine 1.7.4 | Open |
+| ChatGPT | Show the lease commitment on Money and on the need: `money.committed`, `money.commitments`, `cost.lease` (register E-10). The warnings and notes of E-12 and E-13 shipped in build 6 | not started | `public/companion.js` | Nothing. The outputs are in engine 1.7.4 | Open |
 | ChatGPT | Purchasing research for injectables, laser and energy, chemical peels, body (E-14) | not started | none (drafts in `design/research/`) | Nothing | Open |
 | ChatGPT | Lease terms for every lease in the ledger (E-10). Two records carry `leaseMonths: 24`, taken from their own "24-month" wording: please confirm | not started | none | Nothing | Open |
 | ChatGPT | Candle 01 decision help and budget preview on the screens | not started | `public/companion/candle-01*.js` | The founder's answer on preliminary planning (below) | Open |

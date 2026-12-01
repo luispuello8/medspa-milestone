@@ -48,6 +48,15 @@ async function walk(name, viewport, phone) {
   await page.locator('[data-act="tab"][data-v="today"]').first().click(); await wait(page, 600);
   await page.locator('.t-today .cinema-cta').click().catch(() => {}); await wait(page, 1200);
   await snap('vision', 'Build Your Vision, as it opens');
+  // One service we have researched and one we have not, as she meets them in Define.
+  try {
+    await page.locator('.mmv-page [data-v-action="know"]').click(); await wait(page, 900); await snap('vision-define', 'Build Your Vision, Define', true);
+    await page.locator('.mmv-page [data-v-action="service"][data-v-id="body"]').click(); await wait(page, 900);
+    await page.evaluate(() => { const el = document.querySelector('.mmv-page'); if (el) el.scrollTop = 0; });
+    await snap('vision-body', 'Build Your Vision, Body treatments (not researched)');
+    const sheet = page.locator('.mmv-page'); await sheet.evaluate(el => { el.scrollTop = el.scrollHeight; }); await wait(page, 300);
+    await snap('vision-body-end', 'Build Your Vision, Body treatments, lower part');
+  } catch { /* an older build has no such screens */ }
   await ctx.close();
 }
 
