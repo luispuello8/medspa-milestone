@@ -2,31 +2,35 @@
 
 Updated December 1, 2026. PR #29 is based on the Build 10 test baseline. This is asset-only work: no engine, canonical knowledge, layout, Ember, marketing, production or later-candle changes.
 
-## Actual results
+## Actual results (continued research)
 
-- **31 original representative WebP files committed and hash-verified:** 13 treatment scenes and 18 supply/room-category images, including the previous 16-image pack plus 15 newly generated supplies. 358,964 bytes total, native 309–310px square.
-- **43 actual local image files confirmed in the branch:** the 31 new files plus 12 existing service/room assets.
-- 87 distinct active source photo references, including 7 newly inspected missing subjects and 6 corrected retail/backbar reference replacements with history. 5 direct image requests failed; not counted.
-- 183/222 (82.4%) inventory subjects have local files or held/mapped reference evidence. Excluding 24 shared provider mappings, 159/222 (71.6%). Physical/service subjects: 130/157 (82.8%). 39 subjects remain missing; 17 more mapped subjects would reach 90% *discovery*.
-- **Actual integrated app visual coverage: not measured. 90% customer-facing target is not reached or verified.** Local assets are not necessarily rendered, and held references are not images ready for customers.
+- **43 actual local files remain on the branch:** 12 previously existing service/room files plus 31 original representative WebPs from the prior session. No new binary was added in this pass.
+- **202/222 (91.0%) mapped inventory subjects**, including 25 shared-provider mark mappings; 177/222 (79.7%) excluding those reuses. Physical/service discovery: 139/157 (88.5%). 20 subjects remain missing.
+- 105 distinct active image-reference URLs: 96 physical-photo references and 9 newly recorded brand/provider mark references. This pass adds 9 physical references, 9 identity-mark references and 1 provider mapping. All new references are held. Four direct original images opened; the remaining 14 were observed in image-search previews, not downloaded.
+- 20 missing subjects retained; 4 new blocked source leads not counted. Earlier blocked links remain historical even when an alternate lead is found.
+- **90% discovery reached under the mapped-subject metric. Actual customer-facing image coverage remains unmeasured and not accepted.** No held or mismatched image is a completed local asset.
 
 | Category | Inventory subjects | Local file present | Held reference/mapping | Missing |
 |---|---:|---:|---:|---:|
 | service | 6 | 6 | 0 | 0 |
 | treatment | 13 | 13 | 0 | 0 |
 | room category | 6 | 6 | 0 | 0 |
-| skincare product | 30 | 0 | 21 | 9 |
+| skincare product | 30 | 0 | 24 | 6 |
 | professional program | 2 | 0 | 2 | 0 |
-| consumable | 22 | 0 | 12 | 10 |
+| consumable | 22 | 0 | 16 | 6 |
 | device | 40 | 0 | 38 | 2 |
 | device accessory | 1 | 0 | 1 | 0 |
-| furniture | 18 | 0 | 15 | 3 |
-| skincare account | 5 | 0 | 4 | 1 |
-| digital or business | 20 | 0 | 18 | 2 |
-| brand mark | 38 | 0 | 29 | 9 |
+| furniture | 18 | 0 | 17 | 1 |
+| skincare account | 5 | 0 | 5 | 0 |
+| digital or business | 20 | 0 | 20 | 0 |
+| brand mark | 38 | 0 | 36 | 2 |
 | restricted product identity | 3 | 0 | 0 | 3 |
 | generic supply or room | 18 | 18 | 0 | 0 |
-| Total | 222 | 43 | 140 | 39 |
+| Total | 222 | 43 | 159 | 20 |
+
+### Follow-on findings
+
+Earthlite Ellora and Everest Spa each have distinct configuration evidence. VI Peel Precision Plus is the 10-unit box reference, not an assumed selected package. GlyMed Basic Student Kit has an exact visible reference; its three seasonal holiday kits have confirmed official identifiers but inaccessible image bytes. SkinPen Elite treatment-kit, Exceed cartridge, ISO Tips and Sharps case references remain configuration/third-party holds. Brand leads are not product photos. Keep the disputed SkinAct tray identity and newer Sciton/Geneo packages unresolved rather than duplicating base-device imagery.
 
 ## Local asset QA
 
@@ -41,7 +45,7 @@ Real Chromium standalone gallery at 390x844 and 1280x800 using exact file bytes:
 - [Manufacturer permissions triage](industry-asset-rights-review-build10.json) and [photo reference queue](industry-image-reference-review-2026-12-01.json).
 - [Machine-readable inventory](industry-visual-inventory-2026-12-01.json).
 
-Do not substitute representative illustrations for exact branded product photos. All manufacturer and reseller photos remain held until permitted use and exact model/SKU/market/pack are established. Manufacturer media portals for provider marketing do not grant an independent platform automatic permission. No external photos were copied to the branch. The remaining 39 missing identities and all held records are retained in the inventory.
+Do not substitute representative illustrations for exact branded product photos. All manufacturer and reseller photos remain held until permitted use and exact model/SKU/market/pack are established. Manufacturer media portals for provider marketing do not grant an independent platform automatic permission. No external photos were copied to the branch. The remaining 20 missing identities and all held records are retained in the inventory.
 
 ## Actual 90% acceptance gate
 

@@ -2,6 +2,12 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
+## 2026-12-01, ChatGPT: held visual-reference discovery reaches 90% threshold (PR 29)
+
+- 18 additional observed source-image references, 9 physical and 9 brand/provider marks, plus one legitimate Mixi provider identity reuse. 202/222 mapped subjects (91.0%), 177/222 excluding 25 shared-provider mappings; 139/157 physical/service subjects. 20 missing; four newly blocked source image leads excluded. 43 previously verified local files unchanged.
+- Direct image checks: four originals opened; fourteen image-search previews observed, no new downloads. All new third-party and manufacturer references held for identity/configuration/rights. No product price, suitability, knowledge publication, engine, runtime, design or deployment change. Actual rendered coverage remains unmeasured.
+- The founder's requirement is actual 90% meaningful selectable-card coverage, not discovery; coordinate rights evidence and the 13 treatment-ID candidates and 18 generic inventory mappings with Claude. Do not mark Candle 01 accepted.
+
 ## 2026-12-01, ChatGPT: Build 10 industry visual assets, PR 29
 
 - Continued the existing asset-only PR on the Build 10 test baseline; 31 original representative category WebPs committed (13 treatment, 18 generic supply), 31 exact blob/size checks passed; 12 older local paths verified. No engine, canonical library, runtime, branding, Ember or production changes.
