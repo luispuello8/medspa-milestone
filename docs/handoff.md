@@ -6,6 +6,8 @@ Based on Build 12 at `8ee1cc4`. Claude owns review and deployment to test. Engin
 
 The four sample menus preview their opening, exploration and later services. Choosing a category leads to its shared products or relevant models. The separate service menu supports opening treatments, optional prices and visit lengths before Reveal and the first candle. Existing treatment-specific preferences remain editable. The header opens a read-only vision summary.
 
+The service grid now labels opening, considering and later choices on each selected card. Facial brands use full-width rows, with a separate View products action and supplier details. Brand toggles keep the founder in the list.
+
 Chromium at 320, 375, 390 and 1280 px covered all six choices, all four template rows, Circadia, SkinPen, summary dismissal, pricing and candle completion. Physical iPhone Safari remains pending. [Services](../design/review/branded-candle-lighting/choose-services-phone.jpg) · [Templates](../design/review/branded-candle-lighting/sample-menus-phone.jpg) · [Facials](../design/review/branded-candle-lighting/facials-timing-phone.jpg) · [Products](../design/review/branded-candle-lighting/facial-products-phone.jpg) · [Pricing](../design/review/branded-candle-lighting/opening-service-menu-phone.jpg).
 
 ## December 1 · Founder’s mobile walkthrough updates

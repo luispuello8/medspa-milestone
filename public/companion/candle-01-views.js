@@ -58,7 +58,7 @@ function kitPreview(v,id){
 function define(v){
  const cards=v.services.map(s=>`<article class="mmv-card mmv-service-choice ${s.inVision?'is-selected':''}">
   <button type="button" class="mmv-service-card" data-v-action="toggle-service" data-v-id="${e(s.id)}" aria-label="${e(s.name)}" title="${e(intentLabel[s.intent]||s.name)}" aria-pressed="${!!s.inVision}">
-   ${scene(s)}<span class="mmv-check" aria-hidden="true">${s.inVision?'✓':'+'}</span><strong>${e(s.name)}</strong>
+   ${scene(s)}<span class="mmv-check" aria-hidden="true">${s.inVision?'✓':'+'}</span><span class="mmv-service-caption"><strong>${e(s.name)}</strong><small>${e(s.inVision?intentLabel[s.intent]:'Add service')}</small></span>
   </button>
   ${s.inVision?'<button type="button" class="mmv-customize" data-v-action="service" data-v-id="'+e(s.id)+'" aria-label="Options for '+e(s.name)+'" title="Service options">›</button>':''}
  </article>`).join('');
@@ -193,9 +193,23 @@ const brandCard=b=>{
   </button><div class="mmv-card-copy">${browse}${website(b)}
    ${b.account?'<details class="mmv-evidence"><summary>Account details</summary><p>'+e(b.account)+'</p></details>':''}${staleNote(b.stale,b.checkedOn,'Brand details')}</div></article>`;
 };
-const layout=host.recall('candle01:list')?'as-list':'';
-const grid=rows=>'<div class="mmv-rail '+layout+'">'+rows.map(brandCard).join('')+'</div>';
-const brandList=grid(brands.slice(0,4))+(brands.length>4?
+const skincare=g?.kind==='skincare';
+function brandRow(b){
+ const selected=p.brands.includes(b.id);
+ const thumbnail=b.image?b:arr(b.offers)[0]||b;
+ const products=selected&&arr(b.offers).length?action('View products','brand-products',b.id,{text:true}):'';
+ return `<article class="mmv-brand mmv-brand-row ${selected?'is-selected':''}">
+  <button type="button" class="mmv-brand-toggle" data-v-action="brand" data-v-id="${e(b.id)}" aria-pressed="${selected}" aria-label="${e(b.name)}">
+   <span class="mmv-row-label">${mark(b)}<small>${selected?'✓ Selected':'+ Select brand'}</small></span>
+   <span class="mmv-row-thumb">${categoryPicture(thumbnail,x)}</span>
+  </button>
+  <details class="mmv-brand-info"><summary aria-label="Brand details for ${e(b.name)}" title="Brand details"><span aria-hidden="true">ⓘ</span><span class="mmv-sr">Details for ${e(b.name)}</span></summary><div>
+   ${website(b)}<small>Medspa Milestone is independent. We don’t resell these brands or have an affiliation with them.</small>${b.account?'<p>'+e(b.account)+'</p>':''}${staleNote(b.stale,b.checkedOn,'Brand details')}
+  </div></details>${products}</article>`;
+}
+const layout=skincare?'as-list mmv-brand-rows':host.recall('candle01:list')?'as-list':'';
+const grid=rows=>'<div class="mmv-rail '+layout+'">'+rows.map(skincare?brandRow:brandCard).join('')+'</div>';
+const brandList=skincare?grid(brands):grid(brands.slice(0,4))+(brands.length>4?
  '<details class="mmv-extra-brands"><summary>More brands ('+e(brands.length-4)+')</summary>'+grid(brands.slice(4))+'</details>':'');
 return treatmentPicker(ts.some(t=>t.id===x.id)?ts:[x,...ts],x,g,p,true)+
 (g?.committed||arr(g?.conflicts).length?`<section class="mmv-card mmv-block mmv-order-context"><h3>Your existing commitments</h3>${g.committed?note((g.committed.name||g.committed.product||'A purchase')+' is already recorded in your plan. Your preferences do not cancel it.'):''}${arr(g.conflicts).map(c=>note(c.text,'warning')).join('')}</section>`:'')+
@@ -203,7 +217,7 @@ return treatmentPicker(ts.some(t=>t.id===x.id)?ts:[x,...ts],x,g,p,true)+
  (guide.money.capital==null?action('Add your budget to see how this fits','vision-budget',''):'')+
  '<p class="mmv-disclosure">Independent guide. We don’t resell these brands or have an affiliation with them.</p>'+
  '<div class="mmv-product-rail as-list">'+models.join('')+'</div></section>':'')+
-(device&&models.length?'':brands.length?`<div class="mmv-sectionhead"><h2>${g.kind==='device'?'Explore manufacturers':x.service==='skin'?'Facial products':'Explore brands'}</h2>${action(host.recall('candle01:list')?'Card view':'List view','layout','',{pressed:!!host.recall('candle01:list')})}</div><p class="mmv-disclosure">Independent guide. We don’t resell these brands or have an affiliation with them.</p>${brandList}`:(!g && x.treatments?.some(t=>t.group)?action('Choose a treatment to see its options','service',x.id):note('You can add your own preference or decide later.')))+
+(device&&models.length?'':brands.length?`<div class="mmv-sectionhead"><h2>${g.kind==='device'?'Explore manufacturers':x.service==='skin'?'Facial products':'Explore brands'}</h2>${skincare?'<small>'+brands.length+' brands</small>':action(host.recall('candle01:list')?'Card view':'List view','layout','',{pressed:!!host.recall('candle01:list')})}</div><p class="mmv-disclosure">${skincare?'Independent guide · Illustrative thumbnails':'Independent guide. We don’t resell these brands or have an affiliation with them.'}</p>${brandList}`:(!g && x.treatments?.some(t=>t.group)?action('Choose a treatment to see its options','service',x.id):note('You can add your own preference or decide later.')))+
 preferenceOptions(x,p,g,others)+
 (brands.some(b=>arr(b.systems).some(o=>p.systems.includes(o.id))) && guide.shop.needs.some(n=>n.id===g?.need)?'':purchaseContext(v,x,g))+
 foot(ts.at(-1)?.id===x.id?'Build my service menu':'Next service','pref-next','pref-back');

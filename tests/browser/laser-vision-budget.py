@@ -44,6 +44,7 @@ def walk(browser, width, motion, model="Candela"):
     action("personalize").click()
     flow.get_by_label("Filter by service", exact=True).select_option("skin")
     action("brand", "brand:circadia").click()
+    action("brand-products", "brand:circadia").click()
     expect(flow.get_by_role("heading", name="Circadia",exact=True)).to_be_visible()
     offer = action("offer")
     offer.click()
@@ -52,7 +53,7 @@ def walk(browser, width, motion, model="Candela"):
     offer.click()
     expect(offer).to_have_attribute("aria-pressed", "false")
     action("back-to-brands", "skin").first.click()
-    action("layout").click()
+    flow.get_by_label("Brand details for Circadia").click()
     brand = flow.locator('.mmv-brand:has([data-v-id="brand:circadia"]) a')
     assert brand.get_attribute("href").startswith("https://circadia.com/")
     supplier = "http://127.0.0.1:4888/supplier-fixture"

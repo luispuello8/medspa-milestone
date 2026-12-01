@@ -73,8 +73,9 @@ with sync_playwright() as w:
         v("personalize").click()
         p.get_by_label("Filter by service", exact=True).select_option("skin")
         v("brand", "brand:circadia").click()
+        v("brand-products", "brand:circadia").click()
         v("back-to-brands", "skin").first.click()
-        v("layout").click()
+
         assert p.locator(".mmv-rail.as-list").count() > 0
         v("brand-products", "brand:circadia").click()
         v("offer-detail").click()

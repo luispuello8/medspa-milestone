@@ -166,7 +166,7 @@ layer.addEventListener('click',ev=>{
   const v=M.vision(), x=M.find(v,active), g=x && M.group(v,x);
   const b=g?.brands.find(b=>b.id===id);
   const pref=x && M.preference(v,x);
-  if(b && !pref.brands.includes(id) && b.offers.length){
+  if(b && g.kind!=='skincare' && !pref.brands.includes(id) && b.offers.length){
    M.updatePref(x.id,{brands:[...pref.brands,id]});
    productBrand=id;paint('products',active);return;
   }
@@ -298,7 +298,7 @@ if(returnPoint && M.find(v,returnPoint.service)) {
  paint('personalize',returnPoint.service);
  const button=Array.from(page.querySelectorAll('[data-v-action="brand"]')).find(b=>b.dataset.vId===returnPoint.brand);
  const source=button?.closest('.mmv-brand')?.querySelector('a.mmv-source');
- if(source){const more=source.closest('.mmv-extra-brands');if(more)more.open=true;source.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});source.focus({preventScroll:true})}
+ if(source){const details=source.closest('.mmv-brand-info');if(details)details.open=true;const more=source.closest('.mmv-extra-brands');if(more)more.open=true;source.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});source.focus({preventScroll:true})}
 } else if(menuEntry&&v.saved)paint('prices','');
 else if(entry==='vision'&&v.saved)paint('review','');
 else if(v.saved&&(!resume||resume==='welcome'||resume==='celebrate'||resume==='review'))paint('review','');

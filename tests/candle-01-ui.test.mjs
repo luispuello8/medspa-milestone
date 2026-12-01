@@ -124,11 +124,11 @@ const modules=['components.js','vision-money.js','ember-guidance.js','candle-01-
     click('know');click('service','skin');change('intent','trt:signature','open');
     const removed=change('intent','trt:signature','remove');assert.equal(removed.value,'open');assert.ok(M.find(M.vision(),'trt:signature'));respond(false);assert.ok(M.find(M.vision(),'trt:signature'));
     change('intent','trt:signature','remove');respond(true);assert.ok(!M.find(M.vision(),'trt:signature'));change('intent','trt:signature','open');click('define');click('personalize');
-    assert.ok(html.includes('<h1>Facials</h1>'));click('brand','brand:circadia');click('offer','prod:circadia-dream');
+    assert.ok(html.includes('<h1>Facials</h1>'));click('brand','brand:circadia');click('brand-products','brand:circadia');click('offer','prod:circadia-dream');
     assert.ok(M.find(M.vision(),'trt:signature').picks.brands.some(x=>x.id==='brand:circadia'));
     assert.ok(M.find(M.vision(),'trt:signature').picks.offers.some(x=>x.id==='prod:circadia-dream'));
     click('unpick-brand','brand:circadia');assert.ok(pending);click('pref-next');assert.ok(html.includes('Back to brands'));respond(false);assert.ok(M.find(M.vision(),'trt:signature').picks.offers.some(x=>x.id==='prod:circadia-dream'));
-    click('unpick-brand','brand:circadia');respond(true);assert.ok(!M.find(M.vision(),'trt:signature').picks.offers.length);click('brand','brand:circadia');click('offer','prod:circadia-dream');
+    click('unpick-brand','brand:circadia');respond(true);assert.ok(!M.find(M.vision(),'trt:signature').picks.offers.length);click('brand','brand:circadia');click('brand-products','brand:circadia');click('offer','prod:circadia-dream');
     click('pause');assert.ok(closed);w.MMCompanionFlows.candle01(host);assert.ok(html.includes('<h1>Facials</h1>'));assert.ok(html.includes('Filter by service'));
     click('pref-next');assert.ok(html.includes('My services &amp; pricing'));click('price-service','trt:signature');change('amount','trt:signature','90');assert.equal(M.find(M.vision(),'trt:signature').price.amount,90);change('amount','trt:signature','');respond(true);click('prices');click('review');assert.ok(!M.vision().saved);assert.ok(html.includes('Complete my vision'));
     click('complete');assert.ok(M.vision().saved);assert.ok(html.includes('Your dream has a direction'));assert.ok(html.includes('data-mmc-ceremony'));assert.ok(html.includes('data-motion="still"'));const road=Logic.road(host.guide());assert.equal(road.stairs.find(s=>s.id==='menu').state,'lit');assert.ok(road.lit>=1);assert.ok(html.includes(road.lit+' of '+road.total+' candles lit'));assert.equal((html.match(/class="mmc-mini-candle is-lit"/g)||[]).length,road.lit);
