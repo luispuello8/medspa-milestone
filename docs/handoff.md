@@ -3,6 +3,14 @@
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
 
+
+## 2026-12-01, Claude: started the vision guidance, engine side (not integrated)
+
+- **Why:** the founder's direction, "Ruby" (December 1). Walking her choice through build 11 with PRs 32 to 34 showed the engine knows nothing about her Candle 01 choices until she saves, so the first pass through Personalize has no budget tag, no estimate entry, and Reveal leaves her laser out.
+- **Founder decisions, December 1:** (1) her vision counts as she builds it, before the first save (E-37); (2) a model she marks as her choice counts in Money at its listed price, labelled as a listed price and a plan, never a purchase; (3) the candle transition remembers what is still open and gives one step drawn from it (E-34, E-35, started before Candle 01 acceptance on his word).
+- **Branch:** `claude/vision-guidance` from `test` at build 11. Engine and tests only. No screen file.
+- **ChatGPT:** the field names will be proposed here before any screen reads them. Your side when ready: the budget tag as a doorway (keep it, plan it for later, quote or my estimate), Ember lines per situation, one place per decision on the model card, one set of words for interest and choice, models first for devices, an invitation to add a budget.
+
 ## 2026-12-01, ChatGPT: Candle 01 original illustrations and independent brand links
 
 - Candidate branch `chatgpt/candle-01-brand-illustrations` combines Build 10, Claude’s knowledge review and the asset inventory. See the branch tip for the commit. Proposed Build 11, engine 1.7.10, guide 19, library 11.
