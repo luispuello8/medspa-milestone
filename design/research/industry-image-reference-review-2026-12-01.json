@@ -891,6 +891,78 @@
       "rights": "reference",
       "status": "held",
       "localPath": null
+    },
+    {
+      "subject": "prod:circadia-c2o2",
+      "sourcePage": "https://circadia.com/products/c2o2-protocol-complete-bundle",
+      "referenceUrl": "https://circadia.com/cdn/shop/files/C2o2Swipe1.png?v=1723585031&width=1200",
+      "alt": "Circadia C2O2 signature bundle flat lay; confirm pictured contents against current package",
+      "quality": "configuration_check",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Image-search result displayed and visually inspected; direct source bytes and usage not cleared.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "prod:circadia-luxe",
+      "sourcePage": "https://circadia.com/products/luxe-lift-complete-protocol-bundle",
+      "referenceUrl": "https://circadia.com/cdn/shop/files/Luxelift-Products-Bundle-102824.jpg?v=1742258291&width=1920",
+      "alt": "Circadia Luxe Lift Signature Facial complete bundle packshot; confirm current contents",
+      "quality": "card_candidate",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Image-search result displayed and visually inspected; direct source bytes and usage not cleared.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "candidate:diamondtome-dt2",
+      "sourcePage": "https://www.diamondtomepro.com/products/dt2-skin-resurfacing-system/",
+      "referenceUrl": "https://www.datocms-assets.com/86481/1681415024-dt2-skin-resurfacing-system.jpg?auto=format",
+      "alt": "DiamondTome DT2 console with adjacent products and wands; crop/kit configuration review needed",
+      "quality": "configuration_check",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Image-search result displayed and visually inspected; direct source bytes and usage not cleared.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "prod:dermaplanepro-deluxe",
+      "sourcePage": "https://dermaplanepro.com/products/deluxe-prostart-kit",
+      "referenceUrl": "https://dermaplanepro.com/cdn/shop/files/KIT_Deluxe-Prostart-Kit.webp?v=1765408297",
+      "alt": "Deluxe ProStart Kit with branded products and tool set",
+      "quality": "card_candidate",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Image-search result displayed and visually inspected; direct source bytes and usage not cleared.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "prod:skin-script-hydrating-serum",
+      "sourcePage": "https://artofskincare.com/products/skin-script-ageless-skin-hydrating-serum",
+      "referenceUrl": "https://artofskincare.com/cdn/shop/files/SkinScriptAgelessSkinHydratingSerum.jpg?v=1778606903&width=1024",
+      "alt": "Skin Script Ageless Skin Hydrating Serum 1 fl oz, third-party retailer photo, verify professional variant",
+      "quality": "third_party_variant",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Image-search result displayed and visually inspected; direct source bytes and usage not cleared.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "candidate:gentlemax-pro-plus",
+      "sourcePage": "https://jemoday.com/medicalcare/1",
+      "referenceUrl": "https://jemoday.s3.ap-northeast-2.amazonaws.com/images/gentlemax_proplus.jpg",
+      "alt": "Candela GentleMax Pro Plus pictured by overseas third party, request US manufacturer photo and verify model",
+      "quality": "third_party_reference",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Image-search result displayed and visually inspected; direct source bytes and usage not cleared.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
     }
   ],
   "findings": [
