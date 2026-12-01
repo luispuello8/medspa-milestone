@@ -786,75 +786,129 @@
     },
     {
       "subject": "prod:image-max-cleanser",
-      "sourcePage": "https://imageskincare.com/products/the-max-facial-cleanser",
-      "referenceUrl": "https://imageskincare.com/cdn/shop/products/THE_MAX_facial_cleanser_PDP_R01a.jpg?v=1762198031&width=1600",
-      "alt": "the MAX facial cleanser retail 4 fl oz tube; professional backbar pack not confirmed",
-      "quality": "retail_variant",
+      "sourcePage": "https://professional.imageskincare.com/collections/professional-backbar-products",
+      "referenceUrl": "https://professional.imageskincare.com/cdn/shop/products/THE-MAX-FACIAL-CLEANSER-PDP-BB01a.jpg?v=1681945089&width=1800",
+      "alt": "the MAX facial cleanser professional pump bottle, 12 fl oz.",
+      "quality": "card_candidate",
       "observedOn": "2026-12-01",
-      "visualCheck": "Manufacturer product gallery image opened and visually inspected.",
+      "visualCheck": "Opened and visually inspected actual source image; exact canonical variant and rights remain subject to owner review.",
       "rights": "reference",
       "status": "held",
-      "localPath": null
+      "localPath": null,
+      "previousObservations": [
+        {
+          "sourcePage": "https://imageskincare.com/products/the-max-facial-cleanser",
+          "referenceUrl": "https://imageskincare.com/cdn/shop/products/THE_MAX_facial_cleanser_PDP_R01a.jpg?v=1762198031&width=1600",
+          "alt": "the MAX facial cleanser retail 4 fl oz tube; professional backbar pack not confirmed",
+          "quality": "retail_variant",
+          "observedOn": "2026-12-01"
+        }
+      ]
     },
     {
       "subject": "prod:image-ormedic-cleanser",
-      "sourcePage": "https://imageskincare.com/products/ormedic-balancing-facial-cleanser",
-      "referenceUrl": "https://imageskincare.com/cdn/shop/products/ORMEDIC_balancing_facial_cleanser_PDP_R01a.jpg?v=1762197971&width=1600",
-      "alt": "ORMEDIC balancing facial cleanser retail 6 fl oz, award badge; request correct professional packshot",
-      "quality": "retail_variant",
+      "sourcePage": "https://professional.imageskincare.com/collections/ormedic-collection",
+      "referenceUrl": "https://professional.imageskincare.com/cdn/shop/products/PPB7b.jpg?v=1629301655&width=1800",
+      "alt": "ORMEDIC balancing facial cleanser professional 12 fl oz pump; promotional improved formula badge.",
+      "quality": "promotional_art",
       "observedOn": "2026-12-01",
-      "visualCheck": "Manufacturer product gallery image opened and visually inspected.",
+      "visualCheck": "Opened and visually inspected actual source image; exact canonical variant and rights remain subject to owner review.",
       "rights": "reference",
       "status": "held",
-      "localPath": null
+      "localPath": null,
+      "previousObservations": [
+        {
+          "sourcePage": "https://imageskincare.com/products/ormedic-balancing-facial-cleanser",
+          "referenceUrl": "https://imageskincare.com/cdn/shop/products/ORMEDIC_balancing_facial_cleanser_PDP_R01a.jpg?v=1762197971&width=1600",
+          "alt": "ORMEDIC balancing facial cleanser retail 6 fl oz, award badge; request correct professional packshot",
+          "quality": "retail_variant",
+          "observedOn": "2026-12-01"
+        }
+      ]
     },
     {
       "subject": "prod:image-clearcell-cleanser",
-      "sourcePage": "https://imageskincare.com/products/clear-cell-salicylic-gel-cleanser",
-      "referenceUrl": "https://imageskincare.com/cdn/shop/products/CLEAR_CELL_clarifying_salicylic_gel_cleanser_PDP_R01a.jpg?v=1762198276&width=1600",
-      "alt": "CLEAR CELL clarifying salicylic gel cleanser retail 6 fl oz; professional size not confirmed",
-      "quality": "retail_variant",
+      "sourcePage": "https://professional.imageskincare.com/collections/professional-backbar-products",
+      "referenceUrl": "https://professional.imageskincare.com/cdn/shop/products/CLEAR-CELL-SALICYLIC-FACIAL-CLEANSER-PDP-BB01.jpg?v=1639061045&width=1800",
+      "alt": "CLEAR CELL clarifying salicylic gel cleanser, professional 12 fl oz.",
+      "quality": "card_candidate",
       "observedOn": "2026-12-01",
-      "visualCheck": "Manufacturer product gallery image opened and visually inspected.",
+      "visualCheck": "Opened and visually inspected actual source image; exact canonical variant and rights remain subject to owner review.",
       "rights": "reference",
       "status": "held",
-      "localPath": null
+      "localPath": null,
+      "previousObservations": [
+        {
+          "sourcePage": "https://imageskincare.com/products/clear-cell-salicylic-gel-cleanser",
+          "referenceUrl": "https://imageskincare.com/cdn/shop/products/CLEAR_CELL_clarifying_salicylic_gel_cleanser_PDP_R01a.jpg?v=1762198276&width=1600",
+          "alt": "CLEAR CELL clarifying salicylic gel cleanser retail 6 fl oz; professional size not confirmed",
+          "quality": "retail_variant",
+          "observedOn": "2026-12-01"
+        }
+      ]
     },
     {
       "subject": "prod:image-mask",
-      "sourcePage": "https://imageskincare.com/products/i-mask-hydrating-hydrogel-sheet-mask-5-pack",
-      "referenceUrl": "https://imageskincare.com/cdn/shop/products/I_MASK_hydrating_hydrogel_sheet_mask_PDP_R01a.jpg?v=1762197955&width=1600",
-      "alt": "I MASK hydrating hydrogel sheet mask 5 pack with award badge; seek clean professional SKU image",
-      "quality": "retail_variant",
+      "sourcePage": "https://professional.imageskincare.com/collections/treatment-essentials",
+      "referenceUrl": "https://professional.imageskincare.com/cdn/shop/files/I-Mask-Hydrating-Hydrogel-Sheet-Mask-PDP-BB01a_1.jpg?v=1758037397&width=1800",
+      "alt": "Professional I MASK hydrogel single packet labelled backbar; the five-pack listing does not show full pack.",
+      "quality": "configuration_check",
       "observedOn": "2026-12-01",
-      "visualCheck": "Manufacturer product gallery image opened and visually inspected.",
+      "visualCheck": "Opened and visually inspected actual source image; exact canonical variant and rights remain subject to owner review.",
       "rights": "reference",
       "status": "held",
-      "localPath": null
+      "localPath": null,
+      "previousObservations": [
+        {
+          "sourcePage": "https://imageskincare.com/products/i-mask-hydrating-hydrogel-sheet-mask-5-pack",
+          "referenceUrl": "https://imageskincare.com/cdn/shop/products/I_MASK_hydrating_hydrogel_sheet_mask_PDP_R01a.jpg?v=1762197955&width=1600",
+          "alt": "I MASK hydrating hydrogel sheet mask 5 pack with award badge; seek clean professional SKU image",
+          "quality": "retail_variant",
+          "observedOn": "2026-12-01"
+        }
+      ]
     },
     {
       "subject": "prod:image-vitalc-creme",
-      "sourcePage": "https://imageskincare.com/products/hydrating-repair-cr-me",
-      "referenceUrl": "https://imageskincare.com/cdn/shop/files/Packshot-1800x1800.jpg?v=1762197993&width=1600",
-      "alt": "VITAL C hydrating repair creme retail 2 oz, promotional award badges; verify backbar size",
-      "quality": "retail_variant",
+      "sourcePage": "https://professional.imageskincare.com/collections/professional-backbar-products",
+      "referenceUrl": "https://professional.imageskincare.com/cdn/shop/files/VITAL-C-HYDRATING-REPAIR-CREME-PDP-BB01d_5682a7a6-a772-4133-a0f0-b1771418387f.jpg?v=1704982168&width=1800",
+      "alt": "VITAL C hydrating repair creme professional 5 oz tube; award badge.",
+      "quality": "promotional_art",
       "observedOn": "2026-12-01",
-      "visualCheck": "Manufacturer product gallery image opened and visually inspected.",
+      "visualCheck": "Opened and visually inspected actual source image; exact canonical variant and rights remain subject to owner review.",
       "rights": "reference",
       "status": "held",
-      "localPath": null
+      "localPath": null,
+      "previousObservations": [
+        {
+          "sourcePage": "https://imageskincare.com/products/hydrating-repair-cr-me",
+          "referenceUrl": "https://imageskincare.com/cdn/shop/files/Packshot-1800x1800.jpg?v=1762197993&width=1600",
+          "alt": "VITAL C hydrating repair creme retail 2 oz, promotional award badges; verify backbar size",
+          "quality": "retail_variant",
+          "observedOn": "2026-12-01"
+        }
+      ]
     },
     {
       "subject": "prod:image-vitalc-masque",
-      "sourcePage": "https://imageskincare.com/products/vital-c-hydrating-enzyme-masque",
-      "referenceUrl": "https://imageskincare.com/cdn/shop/products/VITAL_C_hydrating_enzyme_masque_PDP_R01a.jpg?v=1762198040&width=1600",
-      "alt": "VITAL C hydrating enzyme masque retail 2 oz tube; verify professional packaging",
-      "quality": "retail_variant",
+      "sourcePage": "https://professional.imageskincare.com/collections/professional-backbar-products",
+      "referenceUrl": "https://professional.imageskincare.com/cdn/shop/products/vital-c-hydrating-enzyme-masque-bb_92910c7e-f0d1-48d5-ae5a-c1aa052b2b88.jpg?v=1624370175&width=1800",
+      "alt": "VITAL C hydrating enzyme masque professional 6 oz tube.",
+      "quality": "card_candidate",
       "observedOn": "2026-12-01",
-      "visualCheck": "Manufacturer product gallery image opened and visually inspected.",
+      "visualCheck": "Opened and visually inspected actual source image; exact canonical variant and rights remain subject to owner review.",
       "rights": "reference",
       "status": "held",
-      "localPath": null
+      "localPath": null,
+      "previousObservations": [
+        {
+          "sourcePage": "https://imageskincare.com/products/vital-c-hydrating-enzyme-masque",
+          "referenceUrl": "https://imageskincare.com/cdn/shop/products/VITAL_C_hydrating_enzyme_masque_PDP_R01a.jpg?v=1762198040&width=1600",
+          "alt": "VITAL C hydrating enzyme masque retail 2 oz tube; verify professional packaging",
+          "quality": "retail_variant",
+          "observedOn": "2026-12-01"
+        }
+      ]
     },
     {
       "subject": "MMV-014",
@@ -963,6 +1017,90 @@
       "rights": "reference",
       "status": "held",
       "localPath": null
+    },
+    {
+      "subject": "prod:image-post",
+      "sourcePage": "https://professional.imageskincare.com/products/post-treatment-essentials-kit",
+      "referenceUrl": "https://professional.imageskincare.com/cdn/shop/files/01_PDP_PostEssentialsKit_Product.jpg?v=1774291428&width=1800",
+      "alt": "IMAGE Post-Treatment Essentials packaging with three pictured components; vendor artwork has promotional copy.",
+      "quality": "configuration_check",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened and visually inspected actual source image; exact canonical variant and rights remain subject to owner review.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "prod:image-ormedic-masque",
+      "sourcePage": "https://professional.imageskincare.com/collections/ormedic-collection",
+      "referenceUrl": "https://professional.imageskincare.com/cdn/shop/products/Ormedic-Balancing-Gel-Masque_339ca3f8-027e-4d45-bf0d-a941ad59474d.jpg?v=1667916111&width=1800",
+      "alt": "ORMEDIC balancing gel masque 12 fl oz professional pump bottle.",
+      "quality": "card_candidate",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened and visually inspected actual source image; exact canonical variant and rights remain subject to owner review.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "prod:image-spf30",
+      "sourcePage": "https://professional.imageskincare.com/collections/professional-backbar-products",
+      "referenceUrl": "https://professional.imageskincare.com/cdn/shop/files/dailypreventionpuremineralhydratingbb01a.jpg?v=1708966937&width=3933",
+      "alt": "DAILY PREVENTION pure mineral hydrating moisturizer SPF 30, professional 5 oz tube.",
+      "quality": "card_candidate",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened and visually inspected actual source image; exact canonical variant and rights remain subject to owner review.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "candidate:skin-therapeutic-sc-106",
+      "sourcePage": "https://www.delasco.com/products/skin-therapeutic-glycolic-acid-30-4-oz",
+      "referenceUrl": "https://www.delasco.com/cdn/shop/files/49e207435ab8cc10302beac08033d29a7fd595470a3af715fdfc12f954a484e6.jpg?v=1788182449&width=750",
+      "alt": "Skin Therapeutic G30 professional package, 4 oz, identified by product page SKU SC-106.",
+      "quality": "card_candidate",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened and visually inspected actual source image; exact canonical variant and rights remain subject to owner review.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "candidate:skin-therapeutic-sc-124",
+      "sourcePage": "https://www.delasco.com/products/skin-therapeutic-mandelic-acid-30-4-oz-1",
+      "referenceUrl": "https://www.delasco.com/cdn/shop/files/800d9c51a4fb7c35f754979e14829645174b21d24b1ada469f9d3957b7a4d833.jpg?v=1788182934&width=750",
+      "alt": "Skin Therapeutic M30 professional package, 4 oz, identified by product page SKU SC-124.",
+      "quality": "card_candidate",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened and visually inspected actual source image; exact canonical variant and rights remain subject to owner review.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "prod:image-gauze",
+      "sourcePage": "https://professional.imageskincare.com/collections/treatment-essentials",
+      "referenceUrl": "https://professional.imageskincare.com/cdn/shop/products/Cotton_Gauze_2x2_65e51157-c4d1-4fe0-bd33-5864676eac90.png?v=1589828040&width=1000",
+      "alt": "IMAGE professional cotton gauzes shown unpacked; verify exact package count.",
+      "quality": "configuration_check",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened and visually inspected actual source image; exact canonical variant and rights remain subject to owner review.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "prod:image-sponges",
+      "sourcePage": "https://professional.imageskincare.com/collections/treatment-essentials",
+      "referenceUrl": "https://professional.imageskincare.com/cdn/shop/products/Facial_Sponges.png?v=1596245937&width=986",
+      "alt": "IMAGE branded bag of compressed facial sponges; confirm exact pack size.",
+      "quality": "configuration_check",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Opened and visually inspected actual source image; exact canonical variant and rights remain subject to owner review.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
     }
   ],
   "findings": [
@@ -1005,6 +1143,61 @@
     {
       "subject": "SkinPen Precision and Candela Exceed",
       "note": "Third-party imagery is held as identification lead only; not a manufacturer's authorized image or local asset."
+    },
+    {
+      "subject": "IMAGE backbar packaging",
+      "note": "Professional portal now exposes packshots for six existing subjects and four newly mapped products (post-treatment kit, masque, SPF, sponges/gauze counted separately). Retail variants preserved in history. No change to knowledge prices."
+    },
+    {
+      "subject": "DBH and Sharps",
+      "note": "Exact source-page image links discovered but all five image fetches failed; no visual verification and not counted."
+    }
+  ],
+  "blockedImageLeads": [
+    {
+      "subject": "candidate:dbh-discovery",
+      "sourcePage": "https://pro.dermaestheticsusa.com/collections/opening-packages",
+      "referenceUrl": "https://pro.dermaestheticsusa.com/cdn/shop/files/discovery-treatment-kit.png?v=1790799597&width=900",
+      "triedOn": "2026-12-01",
+      "status": "blocked_not_counted",
+      "rights": "unresolved",
+      "reason": "Direct image retrieval failed."
+    },
+    {
+      "subject": "candidate:dbh-wholesale",
+      "sourcePage": "https://pro.dermaestheticsusa.com/collections/opening-packages",
+      "referenceUrl": "https://pro.dermaestheticsusa.com/cdn/shop/files/wholesale-opening-package.png?v=1790799655&width=900",
+      "triedOn": "2026-12-01",
+      "status": "blocked_not_counted",
+      "rights": "unresolved",
+      "reason": "Direct image retrieval failed."
+    },
+    {
+      "subject": "candidate:dbh-elite",
+      "sourcePage": "https://pro.dermaestheticsusa.com/collections/opening-packages",
+      "referenceUrl": "https://pro.dermaestheticsusa.com/cdn/shop/files/3_9eefa2e3-d894-4422-ba86-28602532caea.png?v=1790923128&width=900",
+      "triedOn": "2026-12-01",
+      "status": "blocked_not_counted",
+      "rights": "unresolved",
+      "reason": "Direct image retrieval failed."
+    },
+    {
+      "subject": "candidate:sharps-mailback-11000",
+      "sourcePage": "https://prod-store.sharpsinc.com/1-Gallon-Sharps-Mailback",
+      "referenceUrl": "https://prod-store.sharpsinc.com/Website%20Item%20IMages/11000_1-Gal-SCI-MB-01.jpg?resizeh=600&resizeid=3&resizew=600",
+      "triedOn": "2026-12-01",
+      "status": "blocked_not_counted",
+      "rights": "unresolved",
+      "reason": "Direct image retrieval failed."
+    },
+    {
+      "subject": "candidate:sharps-mailback-12000-012",
+      "sourcePage": "https://prod-store.sharpsinc.com/2-Gallon-Sharps-Recovery-System",
+      "referenceUrl": "https://prod-store.sharpsinc.com/Website%20Item%20IMages/12000-012_2-Gal-SCI-MB-01.jpg?resizeh=600&resizeid=3&resizew=600",
+      "triedOn": "2026-12-01",
+      "status": "blocked_not_counted",
+      "rights": "unresolved",
+      "reason": "Direct image retrieval failed."
     }
   ]
 }
