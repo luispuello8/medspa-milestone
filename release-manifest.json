@@ -16,11 +16,52 @@
   },
   "builds": [
     {
-      "build": 9,
+      "build": 10,
       "date": "2026-12-01",
       "by": "ChatGPT and Claude",
       "title": "Candle 01, consolidated: Imagine, Personalize, Reveal, and honest money",
       "review": "founder",
+      "engine": "1.7.9",
+      "guide": "2026-12-01.guide.17",
+      "library": "2026-12-01.library.9",
+      "whatsNew": [
+        "Build Your Vision is now three steps. Imagine: choose your services from photographs, with your assessment choices already there. Personalize: brands and equipment as cards or a list, with details. Reveal: your practice as a collection, then the candle is lit.",
+        "A service we have not researched, such as muscle stimulation, is no longer a dead end. Under \"Equipment and costs\" you can name your own equipment, say you already own it, enter your own estimate, or record a supplier quote with its last day.",
+        "Every change to your money is shown first, as now and with the change. Nothing is saved until you choose Save this change.",
+        "Money keeps six kinds apart: actually paid, supplier quotes, verified listed prices, your estimates, future lease payments, and what is still unpriced. It shows what is left after known costs and, separately, after your estimates.",
+        "Equipment cards carry a quiet note from the engine: fits your known budget, stretches it, or price to confirm. You can always choose the card anyway. A lease is never shown as fitting on its first payment.",
+        "Ember appears with short tips you can dismiss. She is the approved Ember, the rounded flame with the star on her chest, on every screen.",
+        "Fixed during review: recording a product and its supplier quote in one step, on an item that already had an estimate, lost the quote.",
+        "Fixed after looking at build 9 on a phone: in the preview, labels such as \"Left after known costs\" broke in the middle of a word. The table now keeps its label column."
+      ],
+      "toTest": [
+        "Open https://test.medspamilestone.com on your phone. The label at the top should say Test, Build 10.",
+        "Take the questionnaire as a new owner, then open Build my vision. On Imagine, check that your questionnaire choices are already marked \"Opening with\".",
+        "Open Body treatments, set Muscle stimulation to Opening with, then tap it in Personalize. Open \"Equipment and costs\". Type a name and an estimate, tap Preview changes, then Keep as is. Do it again and tap Save this change.",
+        "Open Money. Your estimate should sit under \"Your estimates\", apart from everything else, with two \"left\" figures.",
+        "Back in Personalize, open Facials or Microneedling. Swipe the brand cards, open one, and choose something. Try \"I already own this\".",
+        "Finish with Reveal my vision and save. The candle should light. Close the browser, come back, and check everything is still there.",
+        "Tell us what looks wrong, feels slow, or reads badly. This is the build to accept or send back."
+      ],
+      "known": [
+        "Ember: the two approved drawings are small and look soft on a phone, and there is no approved drawing yet for a cautious or thoughtful Ember, so she smiles beside every note. Sharper artwork and more expressions are needed.",
+        "Until you save your vision the first time, marking a service \"For later\" does not yet change your opening list or Money, which still follow the questionnaire. After the first save it takes effect at once.",
+        "No purchasing research is published yet for injectables, laser, chemical peels or body treatments. Your own entries stand in. 159 research observations are held for review, none published in this build.",
+        "More affordable alternatives are not suggested, and nothing advises on moving your opening date. Both wait for research and timing work.",
+        "Lease amounts come from advertised terms, not a signed contract.",
+        "After saving a previewed purchase choice in Build, no confirmation message appears. The choice is saved and shown on the item.",
+        "Service photographs are generated images, labelled as such. Product photographs wait for a usage review.",
+        "\"Send me a link\" by email may fail at this address until its bot check is set to allow test.medspamilestone.com.",
+        "The app address still runs an older engine. Nothing here may be promoted there without this engine.",
+        "Every listed price was last checked on November 30 and will be marked for a recheck on January 1 unless the monthly check runs first."
+      ]
+    },
+    {
+      "build": 9,
+      "date": "2026-12-01",
+      "by": "ChatGPT and Claude",
+      "title": "Candle 01, consolidated: Imagine, Personalize, Reveal, and honest money (replaced by build 10 within the hour)",
+      "review": "internal",
       "engine": "1.7.9",
       "guide": "2026-12-01.guide.17",
       "library": "2026-12-01.library.9",

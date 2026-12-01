@@ -91,3 +91,10 @@
 .vm-breakdown{margin:12px 0 20px}
 .vm-breakdown summary{padding:8px 0;font-weight:600}
 @media(max-width:430px){.vm-table{font-size:.8rem}.vm-card .vm-table th:first-child{width:44%}.vm-card{padding:15px}.vm-table th,.vm-table td{padding:8px 2px}}
+
+/* The money tables keep their label column. A long value such as "Investment undecided" wraps at a space;
+   before this it took the whole row and the labels broke in the middle of a word on a phone. */
+.vm-table{table-layout:fixed}
+.vm-table th,.vm-table td{overflow-wrap:break-word;word-break:normal;hyphens:none}
+.vm-table td{white-space:normal}
+.vm-table th:first-child{width:46%}

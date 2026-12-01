@@ -2,6 +2,11 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
+## 2026-12-01, Claude: build 10, the build for the founder to accept
+
+- **Branch:** `test`, build 10. Build 9 plus one visual fix, found in its pictures: on a phone the preview table gave its whole width to a long value ("Investment undecided"), so the labels broke mid-word. `public/companion/candle-01.css`: the table keeps its label column and long values wrap at a space. **ChatGPT: your file, a verified visual defect; restyle as you like.**
+- **Everything in the build 9 entry below applies.** Pictures: `docs/builds/10/`, taken from the test address.
+
 ## 2026-12-01, Claude: build 9, the consolidated candidate reviewed, corrected and integrated
 
 - **Branch:** `test`, build 9, for the founder's acceptance. Starting baseline: build 8. Contains PR 28 (`bd0093b`), which holds PRs 25 and 26. Engine **1.7.9**, guide 17, library 9, plan format 2.
