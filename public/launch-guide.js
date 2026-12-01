@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.10';
+  var VERSION = '1.7.11';
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var arr = function (v) { return Array.isArray(v) ? v : []; };
   var obj = function (v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; };
@@ -792,7 +792,11 @@
     menu.cleared = menuItems.length === 0 && Object.keys(progress.menu).some(function (sid) { return progress.menu[sid].removed === true && serviceIndex[sid]; });
     if (menuItems.length) facts.answers.services = menu.now.map(function (m) { return m.id; });
     else if (menu.cleared) facts.answers.services = [];
-    var listed = { now: menu.done ? menu.now.map(function (m) { return m.id; }) : menu.cleared ? [] : arr(answers.services).slice(), later: menu.done ? menu.later.map(function (m) { return m.id; }) : [] };
+    /* Her vision counts as she builds it (E-37, the founder, December 1, 2026). Her opening list and
+       money follow her menu as it stands, saved or not: a service she has not touched keeps its
+       questionnaire answer, one she set to consider or later waits, one she took off is gone. Before
+       there is any menu, the questionnaire stands. Payments, orders and quotes keep their needs anyway. */
+    var listed = { now: menuItems.length ? menu.now.map(function (m) { return m.id; }) : menu.cleared ? [] : arr(answers.services).slice(), later: menuItems.length ? menu.later.map(function (m) { return m.id; }) : [] };
     var menuFirst = menuItems.length > 0 && !menu.done;
 
     /* From the source: her state's own pages where we have checked them, else a national directory. */
@@ -1669,5 +1673,91 @@
     return out;
   }
 
-  return { VERSION: VERSION, FORMAT: FORMAT, newer: newer, fit: fit, fitAll: fitAll, relief: relief, emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, saveVision: saveVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: preview, previewOpening: previewOpening, setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
+  /* What deserves her attention now, most important first (register E-34; contract accepted by ChatGPT on
+     December 1, 2026: docs/contracts/guidance.md). Facts only: Ember's words are ChatGPT's, keyed by `reason`.
+     It is a function, not a property of the guide, because a model's budget gap is a preview of her plan.
+     - `id` stays the same while the situation lasts; a new occurrence (a quote that expires again) gets a new id.
+     - `mustShow`: an unresolved licensing or money risk. Ember chooses the moment and the words, never whether.
+     - An unknown price, a budget shortfall and a licensing question are different reasons, never merged.
+     Nothing here changes her plan, and nothing suggests a product. */
+  var SEVERITY = { critical: 0, caution: 1, informational: 2 };
+  function attention(input) {
+    input = input || {};
+    var k = input.knowledge, g = build(input), m = g.money, progress = clean(input.progress), out = [];
+    var since = progress.vision.revisedOn || progress.vision.savedOn || '';
+    var round = function (v) { return Math.round(v * 100) / 100; };
+    // `area` is the candle a situation belongs to: her vision, or '' for her money, which belongs to every candle.
+    var add = function (x) { out.push(Object.assign({ kind: 'nudge', severity: 'informational', mustShow: false, area: x.context && x.context.screen === 'money' ? '' : 'vision', context: null, resolve: null, facts: {}, since: since }, x)); };
+    var treatmentsOf = function (needId) { return arr(k.treatments).filter(function (t) { return t.need === needId; }).map(function (t) { return t.id; }); };
+    var recordOf = function (n, id) { var q = arr(n.products).find(function (x) { return x.id === id; }); return q ? q.record : null; };
+
+    /* Her preferred models, from what she marked for a need or for one of its treatments. A preference is
+       never a purchase: these items say what is still open about a model she likes, nothing more. */
+    g.shop.needs.forEach(function (n) {
+      var keys = [n.id].concat(treatmentsOf(n.id)), seen = [];
+      keys.forEach(function (key) { arr(obj(progress.prefer[key]).systems).forEach(function (id) { if (seen.indexOf(id) < 0 && arr(n.products).some(function (q) { return q.id === id; })) seen.push(id); }); });
+      seen.forEach(function (id) {
+        var f = fit(input, n.id, id), r = recordOf(n, id); if (!f || !r) return;
+        var model = { need: n.id, title: n.title, product: id, vendor: r.vendor, name: r.product, estimate: n.cost && n.cost.kind === 'estimate' ? n.cost.value : null };
+        var ctx = { screen: 'personalize', need: n.id, product: id };
+        if (f.reason === 'quote') add({ id: 'quote-needed:' + n.id + ':' + id, reason: 'quote-needed', subject: id, context: ctx, resolve: { action: 'quote', need: n.id, product: id }, facts: model });
+        else if (f.reason === 'expired-quote') add({ id: 'quote-expired:' + n.id + ':' + (n.buy && n.buy.validUntil || ''), reason: 'quote-expired', severity: 'caution', subject: id, context: ctx, resolve: { action: 'quote', need: n.id, product: id }, facts: model, since: n.buy && isDate(n.buy.validUntil) ? addDays(n.buy.validUntil, 1) : since });
+        else if (f.reason === 'over') add({ id: 'model-stretches:' + n.id + ':' + id, reason: 'model-stretches', severity: 'caution', subject: id, context: ctx, resolve: { action: 'impact', need: n.id, product: id }, facts: Object.assign(model, { amount: f.amount, left: f.left, over: f.over, knownOnly: f.knownOnly }) });
+        else if (f.reason === 'stale') add({ id: 'price-to-recheck:' + n.id + ':' + id, reason: 'price-to-recheck', subject: id, context: ctx, resolve: { action: 'source', need: n.id, product: id }, facts: model });
+      });
+    });
+
+    /* Money. A shortfall is a risk she must see; no budget yet is an invitation. */
+    var opening = g.shop.needs.some(function (n) { return n.tier !== 'later' && ['waits', 'deferred', 'dropped', 'owned'].indexOf(n.state) < 0; });
+    if (m.capital === null) { if (opening) add({ id: 'no-budget', reason: 'no-budget', subject: 'money', context: { screen: 'money' }, resolve: { action: 'capital' } }); }
+    else if ((m.left !== null && m.left < 0) || (m.leftAfterEstimates !== null && m.leftAfterEstimates < 0)) {
+      var withEstimates = m.leftAfterEstimates !== null && m.leftAfterEstimates < 0;
+      add({ id: 'budget-shortfall', kind: 'warning', severity: 'caution', mustShow: true, reason: 'budget-shortfall', subject: 'money', context: { screen: 'money' }, resolve: { action: 'relief' },
+        facts: { capital: m.capital, known: m.known, estimated: m.estimated, over: m.left < 0 ? round(-m.left) : 0, overWithEstimates: withEstimates ? round(-m.leftAfterEstimates) : 0, knownOnly: !m.complete } });
+    }
+    if (m.kinds && m.kinds.unknown > 0) add({ id: 'unpriced', reason: 'unpriced', subject: 'money', context: { screen: 'money' }, resolve: { action: 'money' }, facts: { count: m.kinds.unknown } });
+
+    /* Licensing: a service she is opening with whose scope she has not confirmed. Never resolved by a preference or an amount. */
+    arr(g.menu.now).forEach(function (s) {
+      if (s.confirmation !== 'needed') return;
+      add({ id: 'scope-unconfirmed:' + s.id, kind: 'warning', severity: 'critical', mustShow: true, reason: 'scope-unconfirmed', subject: s.id, context: { screen: 'vision', service: s.id }, resolve: { action: 'confirm-scope', service: s.id }, facts: { service: s.id, name: s.name } });
+    });
+
+    var ORDER = ['scope-unconfirmed', 'budget-shortfall', 'quote-expired', 'model-stretches', 'quote-needed', 'no-budget', 'price-to-recheck', 'unpriced'];
+    out.sort(function (a, b) { return (b.mustShow - a.mustShow) || (SEVERITY[a.severity] - SEVERITY[b.severity]) || (ORDER.indexOf(a.reason) - ORDER.indexOf(b.reason)); });
+    return out;
+  }
+
+  /* The moment a candle lights (register E-35). What she accomplished, what is still open from her own choices,
+     one step drawn from them, and the next milestone from her actual journey (not a fixed order).
+     `step` is something she can do now; it carries no urgency or lead time, because none is on record.
+     Advice stays null until reviewed advice is in the knowledge. `areaId` 'vision' is Candle 01. */
+  var STEP_ORDER = ['quote-expired', 'quote-needed', 'model-stretches', 'budget-shortfall', 'no-budget'];
+  function transition(input, areaId) {
+    input = input || {};
+    var g = build(input), list = attention(input), area = areaId === 'vision' ? null : arr(g.areas).find(function (a) { return a.id === areaId; }) || null;
+    if (areaId !== 'vision' && !area) return null;
+    var names = function (xs) { return arr(xs).map(function (x) { return x.name; }); };
+    var accomplished = areaId === 'vision'
+      ? { saved: !!g.vision.saved, savedOn: g.vision.savedOn, opening: names(g.menu.now), later: names(g.menu.later),
+          treatments: arr(g.menu.now).reduce(function (all, s) { return all.concat(s.treatments.filter(function (t) { return s.tIntent[t] === 'open'; })); }, []).map(function (t) { var tr = arr(input.knowledge.treatments).find(function (x) { return x.id === t; }); return { id: t, name: tr ? tr.name : t }; }),
+          // What she prefers for a group, and for a treatment with a choice of its own. Preferences, not purchases.
+          preferences: arr(g.vision.preferences).filter(function (p) { return p.relevant; }).map(function (p) {
+            var chosen = arr(p.chosen).concat(arr(p.overrides).reduce(function (all, o) { return all.concat(arr(o.chosen)); }, [])).filter(function (n, i, all) { return n && all.indexOf(n) === i; });
+            return { key: p.key, title: p.title, chosen: chosen };
+          }).filter(function (p) { return p.chosen.length; }) }
+      : { lit: !!area.lit, decisions: arr(area.decisions).filter(function (d) { return d.status === 'done' || !!d.chosen; }).map(function (d) { return { id: d.id, title: d.title, chosen: d.chosen || null }; }) };
+    var step = STEP_ORDER.reduce(function (found, reason) { return found || list.find(function (x) { return x.reason === reason; }) || null; }, null);
+    return {
+      area: areaId,
+      accomplished: accomplished,
+      unresolved: list,
+      mustShow: list.filter(function (x) { return x.mustShow; }).map(function (x) { return x.id; }),
+      step: step ? { id: step.id, reason: step.reason, facts: step.facts, resolve: step.resolve } : null,
+      next: g.next ? { kind: g.next.kind, area: g.next.areaId, id: g.next.id, title: g.next.title } : null,
+      advice: null
+    };
+  }
+
+  return { VERSION: VERSION, FORMAT: FORMAT, newer: newer, fit: fit, fitAll: fitAll, relief: relief, attention: attention, transition: transition, emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, saveVision: saveVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: preview, previewOpening: previewOpening, setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
 });
