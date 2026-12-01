@@ -771,6 +771,126 @@
       "rights": "reference",
       "status": "held",
       "localPath": null
+    },
+    {
+      "subject": "MMV-022",
+      "sourcePage": "https://lightstim.com/products/propanel",
+      "referenceUrl": "https://lightstim.com/cdn/shop/files/PDP_propanel_antiaging_wheelbase_carousel_4_1d3c95c3-4650-4723-a648-c1efde2a8ca7.jpg?v=1785962264&width=2000",
+      "alt": "LightStim ProPanel anti-aging wheel-base configuration, verify exact selected variant",
+      "quality": "variant_check",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Manufacturer product gallery image opened and visually inspected.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "prod:image-max-cleanser",
+      "sourcePage": "https://imageskincare.com/products/the-max-facial-cleanser",
+      "referenceUrl": "https://imageskincare.com/cdn/shop/products/THE_MAX_facial_cleanser_PDP_R01a.jpg?v=1762198031&width=1600",
+      "alt": "the MAX facial cleanser retail 4 fl oz tube; professional backbar pack not confirmed",
+      "quality": "retail_variant",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Manufacturer product gallery image opened and visually inspected.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "prod:image-ormedic-cleanser",
+      "sourcePage": "https://imageskincare.com/products/ormedic-balancing-facial-cleanser",
+      "referenceUrl": "https://imageskincare.com/cdn/shop/products/ORMEDIC_balancing_facial_cleanser_PDP_R01a.jpg?v=1762197971&width=1600",
+      "alt": "ORMEDIC balancing facial cleanser retail 6 fl oz, award badge; request correct professional packshot",
+      "quality": "retail_variant",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Manufacturer product gallery image opened and visually inspected.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "prod:image-clearcell-cleanser",
+      "sourcePage": "https://imageskincare.com/products/clear-cell-salicylic-gel-cleanser",
+      "referenceUrl": "https://imageskincare.com/cdn/shop/products/CLEAR_CELL_clarifying_salicylic_gel_cleanser_PDP_R01a.jpg?v=1762198276&width=1600",
+      "alt": "CLEAR CELL clarifying salicylic gel cleanser retail 6 fl oz; professional size not confirmed",
+      "quality": "retail_variant",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Manufacturer product gallery image opened and visually inspected.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "prod:image-mask",
+      "sourcePage": "https://imageskincare.com/products/i-mask-hydrating-hydrogel-sheet-mask-5-pack",
+      "referenceUrl": "https://imageskincare.com/cdn/shop/products/I_MASK_hydrating_hydrogel_sheet_mask_PDP_R01a.jpg?v=1762197955&width=1600",
+      "alt": "I MASK hydrating hydrogel sheet mask 5 pack with award badge; seek clean professional SKU image",
+      "quality": "retail_variant",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Manufacturer product gallery image opened and visually inspected.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "prod:image-vitalc-creme",
+      "sourcePage": "https://imageskincare.com/products/hydrating-repair-cr-me",
+      "referenceUrl": "https://imageskincare.com/cdn/shop/files/Packshot-1800x1800.jpg?v=1762197993&width=1600",
+      "alt": "VITAL C hydrating repair creme retail 2 oz, promotional award badges; verify backbar size",
+      "quality": "retail_variant",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Manufacturer product gallery image opened and visually inspected.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "prod:image-vitalc-masque",
+      "sourcePage": "https://imageskincare.com/products/vital-c-hydrating-enzyme-masque",
+      "referenceUrl": "https://imageskincare.com/cdn/shop/products/VITAL_C_hydrating_enzyme_masque_PDP_R01a.jpg?v=1762198040&width=1600",
+      "alt": "VITAL C hydrating enzyme masque retail 2 oz tube; verify professional packaging",
+      "quality": "retail_variant",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Manufacturer product gallery image opened and visually inspected.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "MMV-014",
+      "sourcePage": "https://glo2facial.com/pages/become-a-provider",
+      "referenceUrl": "https://glo2facial.com/_next/image?q=75&url=https%3A%2F%2Fwww.datocms-assets.com%2F144194%2F1746819031-profitable-med-spa-devices.jpg%3Fauto%3Dcompress%252Cformat&w=640",
+      "alt": "Geneo X on black wheeled stand from vendor image search; package contents, RF Pro inclusion and full resolution require review",
+      "quality": "configuration_check",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Image search result visually inspected; direct source bytes/usage not established.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "prod:skinpen-precision",
+      "sourcePage": "https://www.ecomedic-austria.at/products/skinpen-system-1x-kabelloses-handstuck-1x-ladestation",
+      "referenceUrl": "https://www.ecomedic-austria.at/cdn/shop/files/skinpen_db35ea63-d7f9-49d1-a59e-c3e44dd7b0c6.png?v=1710764578",
+      "alt": "SkinPen Precision handpiece and cradle from overseas reseller; cropped, seek manufacturer US image",
+      "quality": "third_party_variant",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Image search result visually inspected; direct source bytes/usage not established.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
+    },
+    {
+      "subject": "prod:candela-exceed",
+      "sourcePage": "https://www.anewuaesthetics.com/microneedling-2/",
+      "referenceUrl": "https://www.anewuaesthetics.com/wp-content/uploads/2021/12/Untitled-design.png",
+      "alt": "Candela Exceed console and pen depicted on clinic website; acquire original permitted manufacturer image",
+      "quality": "third_party_reference",
+      "observedOn": "2026-12-01",
+      "visualCheck": "Image search result visually inspected; direct source bytes/usage not established.",
+      "rights": "reference",
+      "status": "held",
+      "localPath": null
     }
   ],
   "findings": [
@@ -805,6 +925,14 @@
     {
       "subject": "MMV-032/MMV-033",
       "note": "Earthlite exact Ellora and Everest Spa product pages reached, but gallery bytes not exposed by this retrieval; keep missing as no photo independently opened."
+    },
+    {
+      "subject": "IMAGE Skincare professional backbar",
+      "note": "Retail packshots are real product-identity evidence but do not establish the professional package size, purchase terms or rights; no change to previously held knowledge records."
+    },
+    {
+      "subject": "SkinPen Precision and Candela Exceed",
+      "note": "Third-party imagery is held as identification lead only; not a manufacturer's authorized image or local asset."
     }
   ]
 }
