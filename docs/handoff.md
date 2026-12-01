@@ -2,6 +2,13 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
+## 2026-12-01, ChatGPT: targeted specialty coverage evidence packet
+
+- **Branch:** `chatgpt/knowledge-coverage-evidence-dec01`, from `test` at `416824bf3e994b72c4cabc0d17524ebd93079930` (guide 17/library 8). Research commit `6a550ac`. Isolated draft, not a new canonical catalog. Coordinate against the founder's concurrently assigned Work session before promotion.
+- **Changed:** [coverage-evidence-2026-12-01.json](../design/research/coverage-evidence-2026-12-01.json) contains 16 official-page evidence records, 7 existing ledger reviews, 6 new product candidates (one held for price conflict), 13 candidate needs/verification relationships, common-practice needs and suitability criteria. E-10: the two Glo2Facial 24-month terms were observed again, with advertised as-low-as qualifiers; E-30: reuse MMV-016 diamond microdermabrasion unit, do not attach crystal supplies without model evidence; E-14/E-15/E-36: specialty research, scope questions and neutral comparison drafts.
+- **Checked:** source text retrieved via web on Dec 1; JSON construction, source-reference integrity for the candidate rows and nonzero unknown-price checks. This is not the existing verification runner, clinical/legal approval, full test suite or a new knowledge release. Reopen exact pages before publication. No new ledger IDs allocated.
+- **Open:** Claude/Work session reconcile overlapping drafts, exact model and variant checks, source verifier, model-specific accessories, professional purchasing terms, applicability and state research, asset rights, compile and customer-flow regression. No canonical knowledge, engine, screen, release or deployment changes.
+
 ## 2026-11-30, Claude: build 8 (internal), the experience direction reviewed, the budget indicator and the Money options in the engine
 
 - **Branch:** `test`, build 8. Starting baseline: build 7. Engine **1.7.7**, guide 17, library 8. No saved-plan change (format level 2, as in build 7).
