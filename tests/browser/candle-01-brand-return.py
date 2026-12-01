@@ -27,6 +27,7 @@ with sync_playwright() as runner:
         action("define").click()
         action("personalize").click()
         page.get_by_label("Filter by service", exact=True).select_option("skin")
+        action("browse","skin").click()
         action("brand", "brand:circadia").click()
         action("brand-products", "brand:circadia").click()
         action("back-to-brands", "skin").click()

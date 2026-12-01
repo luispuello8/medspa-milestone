@@ -43,6 +43,7 @@ def walk(browser, width, motion, model="Candela"):
     action("define").click()
     action("personalize").click()
     flow.get_by_label("Filter by service", exact=True).select_option("skin")
+    action("browse","skin").click()
     action("brand", "brand:circadia").click()
     action("brand-products", "brand:circadia").click()
     expect(flow.get_by_role("heading", name="Circadia",exact=True)).to_be_visible()
@@ -67,6 +68,7 @@ def walk(browser, width, motion, model="Candela"):
     expect(flow.locator(".mmv-rail.as-list").first).to_be_visible()
     expect(action("brand", "brand:circadia")).to_have_attribute("aria-pressed", "true")
     action("pref-back").click()
+    action("pref-back").click()
     if action("toggle-service", "devices").get_attribute("aria-pressed")=="false":
         action("toggle-service", "devices").click()
     action("service", "devices").click()
@@ -79,7 +81,7 @@ def walk(browser, width, motion, model="Candela"):
     sheet.locator("[data-confirm-cost]").click()
     expect(action("vision-budget")).to_have_count(0)
 
-    cards = flow.locator(".mmv-product")
+    cards = flow.locator(".mj-model")
     duo = cards.filter(has_text="DuoCratus")
     candela = cards.filter(has_text="GentleMax")
     expect(duo).to_have_count(1)
@@ -87,7 +89,9 @@ def walk(browser, width, motion, model="Candela"):
     expect(cards).to_have_count(4)
     if model in ("DuoCratus", "Quidion"):
         choice = duo if model == "DuoCratus" else cards.filter(has_text="Quidion Lite Pro")
-        choice.locator("[data-v-action=system]").click()
+        choice.locator("[data-v-action=explore-model]").click()
+        action("system").click()
+        action("back-catalog").click()
         action("pref-next").click()
         action("menu-category", "skin").click()
         flow.get_by_label("Signature facial", exact=True).select_option("open")
@@ -115,9 +119,11 @@ def walk(browser, width, motion, model="Candela"):
     expect(sheet).to_contain_text("$9,900")
     expect(sheet).to_contain_text("$20,000")
     sheet.locator("[data-impact=keep]").click()
-    expect(duo.locator("[data-v-action=system]")).to_have_attribute("aria-pressed", "true")
+    expect(duo).to_contain_text("My preference")
     assert cost("known") == cost("committed") == 0
-    candela.locator("[data-v-action=system]").click()
+    candela.locator("[data-v-action=explore-model]").click()
+    candela=flow.locator(".mj-product-detail")
+    action("system").click()
     expect(candela.get_by_role("spinbutton")).to_have_count(0)
     candela.get_by_text("Add my estimate", exact=True).click()
     candela.get_by_role("spinbutton").fill("18000")
@@ -139,6 +145,7 @@ def walk(browser, width, motion, model="Candela"):
     preview_later()
     sheet.get_by_text("Keep as is", exact=True).click()
     assert cost("estimated") == 18000
+    action("back-catalog").click()
     expect(flow.locator(".mmv-more")).not_to_have_attribute("open", "")
     expect(flow.locator("summary").filter(has_text="Equipment and costs")).to_have_count(0)
     more = flow.locator(".mmv-more")
@@ -146,7 +153,7 @@ def walk(browser, width, motion, model="Candela"):
     expect(more.get_by_text("I own this system", exact=True)).to_be_visible()
     more.locator("summary").click()
     if os.environ.get("MACHINE_SCREENSHOT") and width == 375 and motion == "reduce":
-        candela.locator("summary").filter(has_text="Model details").scroll_into_view_if_needed()
+        cards.filter(has_text="GentleMax").scroll_into_view_if_needed()
         expect(page.get_by_text("Kept in your vision.", exact=True)).not_to_be_visible()
         page.screenshot(path=os.environ["MACHINE_SCREENSHOT"])
     action("pref-next").click()
@@ -154,6 +161,7 @@ def walk(browser, width, motion, model="Candela"):
     flow.get_by_label("Signature facial", exact=True).select_option("open")
     action("prices").click()
     action("review").click()
+    flow.get_by_text("What follows from your vision",exact=True).click()
     expect(flow.locator(".mmv-summary").filter(has_text="Equipment to explore")).to_contain_text("Hair removal laser")
     action("complete").click()
     step = flow.locator(".mmc-step")
@@ -186,8 +194,11 @@ def walk(browser, width, motion, model="Candela"):
         page.screenshot(path=os.environ["CEREMONY_SCREENSHOT"])
     if width == 1280:
         action("review").click()
+        flow.get_by_text("Practice details",exact=True).click()
         action("personalize").click()
         flow.get_by_label("Filter by service", exact=True).select_option("trt:laser-hair-removal")
+        action("browse").click()
+        flow.locator(".mj-model").filter(has_text="GentleMax").locator("[data-v-action=explore-model]").click()
         preview_later()
         sheet.locator("[data-confirm-cost]").click()
         assert cost("estimated") == 0 and cost("estimatedOutside") == 18000

@@ -93,7 +93,7 @@ const modules=['components.js','vision-money.js','ember-guidance.js','candle-01-
   test('stale details and existing order conflicts are displayed using engine fields',()=>{
     const f={...fixtures.find(f=>f.id==='revising'),asOf:'2027-01-15'}, {M,V}=setup(f);
     M.intent('micro','open');M.updatePref('micro',{systems:['MMV-078'],brands:['brand:crown']});
-    const v=M.vision(),g=v.preferences.find(p=>p.key==='micro-device'),html=V.render('personalize',v,'micro');
+    const v=M.vision(),g=v.preferences.find(p=>p.key==='micro-device'),html=V.render('personalize',v,'micro')+V.render('model',v,'micro','','MMV-078');
     assert.ok(g.committed);assert.ok(g.conflicts.length);assert.ok(html.includes('Your existing commitments'));
     assert.ok(html.includes('The order stands until you change it.'));
     assert.ok(html.includes('Brand details need checking again'));assert.ok(html.includes('Supply details need checking again'));
@@ -124,7 +124,7 @@ const modules=['components.js','vision-money.js','ember-guidance.js','candle-01-
     click('know');click('service','skin');change('intent','trt:signature','open');
     const removed=change('intent','trt:signature','remove');assert.equal(removed.value,'open');assert.ok(M.find(M.vision(),'trt:signature'));respond(false);assert.ok(M.find(M.vision(),'trt:signature'));
     change('intent','trt:signature','remove');respond(true);assert.ok(!M.find(M.vision(),'trt:signature'));change('intent','trt:signature','open');click('define');click('personalize');
-    assert.ok(html.includes('<h1>Facials</h1>'));click('brand','brand:circadia');click('brand-products','brand:circadia');click('offer','prod:circadia-dream');
+    assert.ok(html.includes('<h1>Facials</h1>'));click('browse','skin');click('brand','brand:circadia');click('brand-products','brand:circadia');click('offer','prod:circadia-dream');
     assert.ok(M.find(M.vision(),'trt:signature').picks.brands.some(x=>x.id==='brand:circadia'));
     assert.ok(M.find(M.vision(),'trt:signature').picks.offers.some(x=>x.id==='prod:circadia-dream'));
     click('unpick-brand','brand:circadia');assert.ok(pending);click('pref-next');assert.ok(html.includes('Back to brands'));respond(false);assert.ok(M.find(M.vision(),'trt:signature').picks.offers.some(x=>x.id==='prod:circadia-dream'));

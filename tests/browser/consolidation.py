@@ -20,7 +20,7 @@ with sync_playwright() as pw:
         page.locator('[data-v-action=know]').first.click()
         page.screenshot(path=str(out / f'{width}-imagine.png'))
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
-        page.locator('[data-v-action=pause]').first.click()
+        page.get_by_role('button',name='Save and exit',exact=True).click()
         page.locator('.c-nav [data-v=money]').click()
         page.screenshot(path=str(out / f'{width}-money.png'), full_page=True)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')

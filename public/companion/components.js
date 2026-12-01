@@ -33,7 +33,10 @@
     const systemPrice=(s={})=>{const p=s.price||{};if(p.kind==='quote')return 'Request a quote';if(s.priceSeen===false||p.kind==null)return 'Price not confirmed';if(p.kind==='cash'&&p.upfront!=null)return money(p.upfront)+' listed purchase price';if(p.kind==='lease')return 'Lease terms, not purchase price';if(p.kind==='monthly')return p.monthly!=null?money(p.monthly)+' per month':'Monthly terms to confirm';if(p.kind==='setup')return p.upfront!=null?money(p.upfront)+' setup':'Setup terms to confirm';return 'Confirm commercial terms';};
     const offerPrice=(o={})=>o.priceKind==='account'?'Professional account pricing':o.priceKind==='quote'?'Request a quote':o.amount!=null&&['regular','wholesale'].includes(o.priceKind)?`${money(o.amount)}${o.per==='month'?'/month':o.per==='year'?'/year':''} · ${o.priceKind==='wholesale'?'professional':'regular'} price`:'Price to confirm';
     const wireImages=layer=>layer.addEventListener('error',ev=>{if(ev.target?.tagName==='IMG'&&ev.target.closest('.mmv-picture,.mmv-mark'))ev.target.remove();},true);
-    return {e,pic,mark,source,action,note,visualLabel,systemPrice,offerPrice,wireImages,money,shortDate,staleNote};
+    const metric=(value,label)=>'<div class="mj-metric"><strong>'+e(value)+'</strong><span>'+e(label)+'</span></div>';
+    const route=(label,cmd,id='',detail='')=>'<button type="button" class="mj-route" data-v-action="'+e(cmd)+'" data-v-id="'+e(id)+'"><span><strong>'+e(label)+'</strong>'+(detail?'<small>'+e(detail)+'</small>':'')+'</span><span aria-hidden="true">›</span></button>';
+    const segments=(choices,selected,command)=>'<div class="mj-segments" role="group" aria-label="Review sections">'+choices.map(([id,label])=>action(label,command,id,{pressed:selected===id})).join('')+'</div>';
+    return {metric,route,segments,e,pic,mark,source,action,note,visualLabel,systemPrice,offerPrice,wireImages,money,shortDate,staleNote};
   }
   root.MMCompanionUI={create,arr,ids,toggle,money};
 })(typeof window !== 'undefined' ? window : globalThis);

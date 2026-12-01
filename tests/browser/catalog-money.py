@@ -72,6 +72,7 @@ with sync_playwright() as w:
         v("define").first.click()
         v("personalize").click()
         p.get_by_label("Filter by service", exact=True).select_option("skin")
+        v("browse","skin").click()
         v("brand", "brand:circadia").click()
         v("brand-products", "brand:circadia").click()
         v("back-to-brands", "skin").first.click()
@@ -86,6 +87,7 @@ with sync_playwright() as w:
         p.evaluate(
             """() => {const h=MMCompanionHost;h.change(p=>h.G.setCapital(p,200));}"""
         )
+        v("explore-model","MMV-014").click()
         v("system", "MMV-014").click()
         expect(v("system", "MMV-014")).to_have_attribute("aria-pressed", "true")
         expect(p.locator(".mmv-page:last-child")).to_contain_text(
@@ -140,8 +142,11 @@ with sync_playwright() as w:
             "MMCompanionHost.change(p=>MMGuide.saveVision(p,MMCompanionHost.knowledge,MMCompanionHost.today()))"
         )
         p.evaluate("MMCompanionFlows.candle01(MMCompanionHost,'vision')")
+        p.get_by_text("Practice details", exact=True).click()
         v("personalize").click()
         p.get_by_label("Filter by service", exact=True).select_option("trt:hydro")
+        v("browse").click()
+        v("explore-model","MMV-015").click()
         v("system", "MMV-015").click()
         expect(v("system", "MMV-015")).to_have_attribute("aria-pressed", "true")
         assert money()["committed"] == 23976

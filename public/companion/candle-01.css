@@ -208,3 +208,55 @@
 .mmv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 .mmv-content:has(.mmv-brand-rows) .mmv-disclosure{margin:0;font-size:12px}
+
+/* Journey patterns shared by collection, discovery and milestone review. */
+.mj-count{font-size:12px;color:var(--mmv-deep);font-weight:650}
+.mj-work-context{display:flex;align-items:center;gap:14px}
+.mj-work-context>.mmv-scene{width:84px;height:76px;border-radius:14px;flex:none}
+.mj-work-context h2,.mj-review-pane h2,.mj-compare h2{font:500 23px/1.12 var(--serif)}
+.mj-work-context p,.mj-route small,.mj-menu-row small,.mj-model-open span,.mj-model-open small{font-size:13px;color:var(--ink-2)}
+.mj-routes,.mj-comparisons{display:grid;gap:10px}
+.mj-route,.mj-menu-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--white);text-align:left}
+.mj-route>span:first-child,.mj-menu-row>span:nth-child(2){display:grid;gap:3px}
+.mj-section{border-block-end:1px solid var(--line);padding:6px 0}
+.mj-section>summary{min-height:44px;padding:12px 4px;cursor:pointer;font-weight:600}
+.mj-metrics{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.mj-metric{display:grid;align-content:start;gap:4px;padding:10px 3px;border-radius:10px;text-align:center;background:#f6e9e5}
+.mj-metric strong{font:550 24px/1 var(--serif);color:var(--mmv-deep)}.mj-metric span{font-size:12px}
+.mj-segments{display:flex;border:1px solid var(--line);padding:3px;border-radius:30px;background:var(--white)}
+.mj-segments .mmv-button{flex:1;padding:4px;min-height:44px;border:0;border-radius:24px;font-size:13px}
+.mj-segments [aria-pressed=true]{background:var(--mmv-deep);color:white}
+.mj-menu-row{border:0;border-bottom:1px solid var(--line);background:transparent;border-radius:0;padding:8px 0}
+.mj-menu-row>.mmv-picture,.mj-price>.mmv-picture{width:46px;height:46px;border-radius:9px;flex:none}
+.mj-menu-row>span:nth-child(2){flex:1}.mj-menu-row>span:last-child{font-size:12px;color:var(--mmv-deep)}
+.mj-price{display:grid;grid-template-columns:44px 1fr minmax(60px,21%);gap:9px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0}.mj-price .mmv-text{padding:3px 0;font-size:12px}
+.mj-models{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.mj-model{display:grid;align-content:start;min-width:0;padding:8px;background:var(--white);border:1px solid var(--line);border-radius:14px}
+.mj-model[hidden],[data-model-empty][hidden]{display:none}
+.mj-model-open{display:grid;gap:4px;text-align:left;min-width:0}
+.mj-model-open strong{font:550 18px/1.12 var(--serif)}
+.mj-model-fallback{display:grid;align-content:center;gap:4px;text-align:center;height:72px;border-radius:9px;background:#f1e6dd;padding:6px;overflow-wrap:anywhere}
+.mj-model-fallback strong{font:500 16px var(--serif)}.mj-model-fallback small,.mj-model-open .mj-model-fallback small{font-size:10px}
+.mj-model-open>.mmv-picture{height:80px;width:100%}
+.mj-model .mmv-impact{justify-self:start}.mj-current{color:var(--mmv-deep);padding:5px 0}
+.mj-compare{border:1px solid var(--line);border-radius:12px;padding:14px}
+.mj-compare dl{margin:10px 0}.mj-compare dd{margin:0 0 6px}.mj-compare dt{font-weight:650}
+.mj-filters{display:grid;grid-template-columns:1fr minmax(80px,32%);gap:8px;margin:10px 0}
+.mj-filters select{min-height:45px;width:100%;font-size:16px;color:var(--ink);border:1px solid var(--line);border-radius:9px;background:var(--white)}
+.mj-detail .mmv-product{display:block}.mj-detail .mmv-product>div:first-child{display:none}
+.mj-review-pane{display:grid;gap:6px}
+.mmv-snapshot{display:grid;gap:12px}
+@media(min-width:800px){.mj-models{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}.mj-routes,.mj-comparisons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.mmv-service-card,.mj-route,.mj-model{transition:background-color .15s ease,box-shadow .15s ease}.mj-route:hover,.mj-model:focus-within{box-shadow:0 2px 10px #44252719}}
+.mj-detail .mj-product-detail>div:first-child{display:block}
+.mj-product-detail>div{display:grid;gap:9px}
+.mj-product-detail>.mmv-picture{width:100%;height:clamp(90px,18vh,170px)}
+.mj-choice-form{display:grid;gap:14px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+.mj-choice-form select{min-height:44px;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:white;font-size:16px;width:100%}
+.mj-work-context .mmv-head h1{font-size:26px}
+@media(max-width:400px){.mmv-picker-row .mj-work-context{gap:8px}.mmv-picker-row .mj-work-context>.mmv-scene{width:46px;height:52px}.mj-work-context .mmv-head h1{font-size:22px}}
+
+.mj-treatment-context{position:relative;margin:0;overflow:hidden;border-radius:14px}
+.mj-treatment-context .mmv-scene{height:clamp(80px,14vh,150px);aspect-ratio:auto}
+.mj-treatment-context figcaption{position:absolute;bottom:6px;left:8px;padding:3px 7px;border-radius:8px;background:#fffaf4ed;color:#513d36;font-size:11px}
+@media(min-width:900px){.c-layer.is-flow.mmv-flow .c-panel{width:820px}.mj-comparisons{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.mmv-service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

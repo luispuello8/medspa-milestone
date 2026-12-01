@@ -1,5 +1,13 @@
 # Handoff log
 
+## December 1 · Guided Vision implementation for the integrated test release
+
+- Started from `f5033f4`, the Build 13 candidate on top of integrated Build 12 at `8ee1cc4`. The existing engine is 1.7.11, guide 19 and library 11. UI and shared interaction components are ChatGPT’s change. Product research and the plan format use the existing contracts.
+- The service workspace opens discovery on request. Model details retain dated source, separate supply and purchase information, quote and estimate actions and budget impact. Comparison uses the existing three-option setCandidate contract. A named owned device uses setPreference and its ownership confirmation.
+- My collection links to a service or comparison. Reveal has opening, future and pricing sections. Each opening price can be edited directly. Its guidance and duration open on demand and return to the selected review section. Vision completion uses the existing engine transition. The shared design system describes reuse across seven candles.
+- Chromium walked discovery, comparison, ownership, pricing, saved-plan return and celebration on phone, tablet and desktop. Additional browser walks included NP and esthetician assessments, PDF download, a laser budget stretch, a quote-only device, deferred costs, existing orders, old-knowledge reconciliation, newer-plan protection and downstream candle screens. Contact sheets are in design/review/guided-vision. Build 13 before images remain in design/review/branded-candle-lighting.
+- Physical iPhone Safari and an unassisted founder usability session remain pending. When an exact product image is missing, discovery labels it and the detail screen uses the identified treatment scene.
+
 ## December 1 · Build 13 candidate for the founder’s mobile menu walk
 
 Based on Build 12 at `8ee1cc4`. Claude owns review and deployment to test. Engine 1.7.11, guide 19 and library 11.
