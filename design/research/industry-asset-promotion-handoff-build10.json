@@ -1,0 +1,288 @@
+{
+  "schema": "asset-promotion-handoff/1",
+  "status": "draft_for_canonical_owner",
+  "date": "2026-12-01",
+  "source": "industry-representative-asset-pack-build10.json",
+  "rules": "No parallel runtime map. Only Claude's existing reviewed library and compiler should attach these to canonical IDs. Validate treatment subject applicability and visual semantic accuracy before publication.",
+  "assetCandidates": [
+    {
+      "id": "asset:industry-signature",
+      "subject": "trt:signature",
+      "type": "representative_service",
+      "path": "public/images/industry/treatments/signature-facial.webp",
+      "rights": "own",
+      "alt": "Professional facial mask application with a brush",
+      "label": "AI-generated representative image",
+      "status": "draft",
+      "source": "Original generated editorial category photograph, local file integrity checked 2026-12-01.",
+      "sha256": "757e45656f343ac38677035109d17ca6d798730ae0d91f68d3847a52e52d13ab",
+      "gitBlobSha": "4c8b5af637842e2c3a9b4d5718b649cfdaf3b4ad"
+    },
+    {
+      "id": "asset:industry-hydrating",
+      "subject": "trt:hydrating",
+      "type": "representative_service",
+      "path": "public/images/industry/treatments/hydrating-facial.webp",
+      "rights": "own",
+      "alt": "Unbranded facial serum and sheet mask in a treatment-room setup",
+      "label": "AI-generated representative image",
+      "status": "draft",
+      "source": "Original generated editorial category photograph, local file integrity checked 2026-12-01.",
+      "sha256": "e0af9016570cb0153a8231bed7131514474038909b2282779d8e313f6d144c74",
+      "gitBlobSha": "cd26324e48748ed45eea2508a42ddb89e9438a71"
+    },
+    {
+      "id": "asset:industry-acne",
+      "subject": "trt:acne",
+      "type": "representative_service",
+      "path": "public/images/industry/treatments/acne-focused-facial.webp",
+      "rights": "own",
+      "alt": "Unbranded skincare products beside a blank consultation clipboard",
+      "label": "AI-generated representative image",
+      "status": "draft",
+      "source": "Original generated editorial category photograph, local file integrity checked 2026-12-01.",
+      "sha256": "7dbe03115c9076c943f69ac59d4c43a53baee2fb0de68d3b5479a4fdbfa3e097",
+      "gitBlobSha": "27ecc6547eb1d749e9c8cc1b871d3d47d0e7abd9"
+    },
+    {
+      "id": "asset:industry-hydro",
+      "subject": "trt:hydro",
+      "type": "representative_service",
+      "path": "public/images/industry/treatments/hydrodermabrasion.webp",
+      "rights": "own",
+      "alt": "Representative unbranded hydro facial machine beside a treatment bed",
+      "label": "AI-generated representative image",
+      "status": "draft",
+      "source": "Original generated editorial category photograph, local file integrity checked 2026-12-01.",
+      "sha256": "74cb5c15081558cf373b92a1f1a8e00ee0bd123353da973c464907cc4aad0802",
+      "gitBlobSha": "77e234e4257575d6f6587b3a57b76c2ff0696061"
+    },
+    {
+      "id": "asset:industry-dermaplaning",
+      "subject": "trt:dermaplaning",
+      "type": "representative_service",
+      "path": "public/images/industry/treatments/dermaplaning.webp",
+      "rights": "own",
+      "alt": "Representative sealed dermaplaning tool beside folded towels",
+      "label": "AI-generated representative image",
+      "status": "draft",
+      "source": "Original generated editorial category photograph, local file integrity checked 2026-12-01.",
+      "sha256": "1130fb20ce8b27e4270f722780f042568f1e78b74d1131bcc79b23b160e3e36a",
+      "gitBlobSha": "b28d1ecf8c86d941326b17593071eafa49679f5a"
+    },
+    {
+      "id": "asset:industry-led",
+      "subject": "trt:led",
+      "type": "representative_service",
+      "path": "public/images/industry/treatments/led-enhanced-facial.webp",
+      "rights": "own",
+      "alt": "Representative red LED panel over an empty treatment bed",
+      "label": "AI-generated representative image",
+      "status": "draft",
+      "source": "Original generated editorial category photograph, local file integrity checked 2026-12-01.",
+      "sha256": "30f64c722ea0e7014ae89cba20b2e5d8939287c5264d3fd8c6ddc521d510b0f7",
+      "gitBlobSha": "99cb3da98af7d4815128f52b666a7b695b600f51"
+    },
+    {
+      "id": "asset:industry-neurotoxin",
+      "subject": "trt:neurotoxin",
+      "type": "representative_service",
+      "path": "public/images/industry/treatments/neurotoxin-services.webp",
+      "rights": "own",
+      "alt": "Unbranded sealed syringe and vial on a clean tray, not a specific drug",
+      "label": "AI-generated representative image",
+      "status": "draft",
+      "source": "Original generated editorial category photograph, local file integrity checked 2026-12-01.",
+      "sha256": "f0497220ce6051f350556e39b2ff5093d6f4273881fb79331eb6eca0ba5310f2",
+      "gitBlobSha": "58c120afa70cfd2adffc8608c9614bf5dda54742"
+    },
+    {
+      "id": "asset:industry-filler",
+      "subject": "trt:filler",
+      "type": "representative_service",
+      "path": "public/images/industry/treatments/dermal-filler-services.webp",
+      "rights": "own",
+      "alt": "Generic sealed treatment packaging and syringes on a tray, not a specific drug",
+      "label": "AI-generated representative image",
+      "status": "draft",
+      "source": "Original generated editorial category photograph, local file integrity checked 2026-12-01.",
+      "sha256": "f8d74892885532eb33ba178f5612986d5cd382fc9715fba45befc2244c3bf359",
+      "gitBlobSha": "93b802b828b803c918649ec5ca2922ffb5537ef2"
+    },
+    {
+      "id": "asset:industry-microdermabrasion",
+      "subject": "trt:microdermabrasion",
+      "type": "representative_service",
+      "path": "public/images/industry/treatments/microdermabrasion.webp",
+      "rights": "own",
+      "alt": "Representative unbranded tabletop microdermabrasion device and handpiece",
+      "label": "AI-generated representative image",
+      "status": "draft",
+      "source": "Original generated editorial category photograph, local file integrity checked 2026-12-01.",
+      "sha256": "2d52805c8c8bf1f08c328395b2b2b8f04d9039165fae48a393271518f8be9a4d",
+      "gitBlobSha": "a641d395ffe191df140c4dae2c23aadeab40bc80"
+    },
+    {
+      "id": "asset:industry-ipl",
+      "subject": "trt:ipl",
+      "type": "representative_service",
+      "path": "public/images/industry/treatments/ipl-bbl.webp",
+      "rights": "own",
+      "alt": "Generic light-treatment console and protective eyewear; not a named IPL or BBL model",
+      "label": "AI-generated representative image",
+      "status": "draft",
+      "source": "Original generated editorial category photograph, local file integrity checked 2026-12-01.",
+      "sha256": "de5bec09f2cbad260ce8622cc41dab8ca47f2d5b1f8c38e6754790eb975cde77",
+      "gitBlobSha": "36263a6b49c1fe5dd342dbcd88e90b78c7cc1d92"
+    },
+    {
+      "id": "asset:industry-laser-hair-removal",
+      "subject": "trt:laser-hair-removal",
+      "type": "representative_service",
+      "path": "public/images/industry/treatments/laser-hair-removal.webp",
+      "rights": "own",
+      "alt": "Representative unbranded laser console beside a treatment bed",
+      "label": "AI-generated representative image",
+      "status": "draft",
+      "source": "Original generated editorial category photograph, local file integrity checked 2026-12-01.",
+      "sha256": "cbbb752ee5952ecbb8503e9a60fd3816b3850126dcc2ba42329f3092c6453ca0",
+      "gitBlobSha": "798bb29880a333bc3e8388ebdd069f1b5b3f0b6e"
+    },
+    {
+      "id": "asset:industry-laser-resurfacing",
+      "subject": "trt:laser-resurfacing",
+      "type": "representative_service",
+      "path": "public/images/industry/treatments/laser-resurfacing.webp",
+      "rights": "own",
+      "alt": "Representative unbranded laser resurfacing console and handpiece",
+      "label": "AI-generated representative image",
+      "status": "draft",
+      "source": "Original generated editorial category photograph, local file integrity checked 2026-12-01.",
+      "sha256": "5168e30aa6bf58b70bdfd6c2c2511d260f8e4e8ea35a8592085e06478a761de0",
+      "gitBlobSha": "1f9fa5255fe6c7c2f985efd79b1e1c074bad3d58"
+    },
+    {
+      "id": "asset:industry-muscle-stimulation",
+      "subject": "trt:muscle-stimulation",
+      "type": "representative_service",
+      "path": "public/images/industry/treatments/muscle-stimulation.webp",
+      "rights": "own",
+      "alt": "Representative body-treatment console and broad applicators on a bed",
+      "label": "AI-generated representative image",
+      "status": "draft",
+      "source": "Original generated editorial category photograph, local file integrity checked 2026-12-01.",
+      "sha256": "d5e488ebb234f55cd8f75785211005c0604d02e2dd482ef00e1596fe0ea6b782",
+      "gitBlobSha": "5bb5900a80d4f530075962990341faf5175d87fc"
+    }
+  ],
+  "heldCategoryMappings": [
+    {
+      "subject": "asset-category:examinationgloves",
+      "path": "public/images/industry/supplies/examination-gloves.webp",
+      "alt": "Blue examination gloves on a neutral counter",
+      "reason": "Inventory category only. Canonical need/subject ID and accepted asset type must be reviewed by Claude; no purchase requirement implied."
+    },
+    {
+      "subject": "asset-category:gauzepads",
+      "path": "public/images/industry/supplies/gauze-pads.webp",
+      "alt": "Stack of white gauze pads",
+      "reason": "Inventory category only. Canonical need/subject ID and accepted asset type must be reviewed by Claude; no purchase requirement implied."
+    },
+    {
+      "subject": "asset-category:cottonrounds",
+      "path": "public/images/industry/supplies/cotton-rounds.webp",
+      "alt": "White cotton rounds stacked on a neutral counter",
+      "reason": "Inventory category only. Canonical need/subject ID and accepted asset type must be reviewed by Claude; no purchase requirement implied."
+    },
+    {
+      "subject": "asset-category:facialsponges",
+      "path": "public/images/industry/supplies/facial-sponges.webp",
+      "alt": "Round yellow facial sponges",
+      "reason": "Inventory category only. Canonical need/subject ID and accepted asset type must be reviewed by Claude; no purchase requirement implied."
+    },
+    {
+      "subject": "asset-category:disposableheadbands",
+      "path": "public/images/industry/supplies/disposable-headbands.webp",
+      "alt": "White disposable-style elastic treatment headbands",
+      "reason": "Inventory category only. Canonical need/subject ID and accepted asset type must be reviewed by Claude; no purchase requirement implied."
+    },
+    {
+      "subject": "asset-category:applicatorbrushes",
+      "path": "public/images/industry/supplies/applicator-brushes.webp",
+      "alt": "Two fan brushes and a clear mixing bowl",
+      "reason": "Inventory category only. Canonical need/subject ID and accepted asset type must be reviewed by Claude; no purchase requirement implied."
+    },
+    {
+      "subject": "asset-category:disposablebedcovers",
+      "path": "public/images/industry/supplies/disposable-bed-covers.webp",
+      "alt": "Folded white disposable-style treatment drapes",
+      "reason": "Inventory category only. Canonical need/subject ID and accepted asset type must be reviewed by Claude; no purchase requirement implied."
+    },
+    {
+      "subject": "asset-category:protectivemasks",
+      "path": "public/images/industry/supplies/protective-masks.webp",
+      "alt": "Stack of blue ear-loop face masks; no filtration claim",
+      "reason": "Inventory category only. Canonical need/subject ID and accepted asset type must be reviewed by Claude; no purchase requirement implied."
+    },
+    {
+      "subject": "asset-category:protectiveeyewear",
+      "path": "public/images/industry/supplies/protective-eyewear.webp",
+      "alt": "Generic clear protective eyewear; not laser-rated eyewear",
+      "reason": "Inventory category only. Canonical need/subject ID and accepted asset type must be reviewed by Claude; no purchase requirement implied."
+    },
+    {
+      "subject": "asset-category:sharpscontainer",
+      "path": "public/images/industry/supplies/sharps-container.webp",
+      "alt": "Representative red sharps-style container; not a specific approved waste container",
+      "reason": "Inventory category only. Canonical need/subject ID and accepted asset type must be reviewed by Claude; no purchase requirement implied."
+    },
+    {
+      "subject": "asset-category:surfacecleaningsupplies",
+      "path": "public/images/industry/supplies/surface-cleaning-supplies.webp",
+      "alt": "Unbranded spray bottle and blue cleaning cloth; no disinfectant claim",
+      "reason": "Inventory category only. Canonical need/subject ID and accepted asset type must be reviewed by Claude; no purchase requirement implied."
+    },
+    {
+      "subject": "asset-category:handhygienesupplies",
+      "path": "public/images/industry/supplies/hand-hygiene-supplies.webp",
+      "alt": "Unbranded clear pump bottle for hand hygiene",
+      "reason": "Inventory category only. Canonical need/subject ID and accepted asset type must be reviewed by Claude; no purchase requirement implied."
+    },
+    {
+      "subject": "asset-category:towelwarmer",
+      "path": "public/images/industry/supplies/towel-warmer.webp",
+      "alt": "Generic cabinet-style towel warmer with rolled towels",
+      "reason": "Inventory category only. Canonical need/subject ID and accepted asset type must be reviewed by Claude; no purchase requirement implied."
+    },
+    {
+      "subject": "asset-category:linenhamper",
+      "path": "public/images/industry/supplies/linen-hamper.webp",
+      "alt": "Lidded woven linen hamper; illustrative category only",
+      "reason": "Inventory category only. Canonical need/subject ID and accepted asset type must be reviewed by Claude; no purchase requirement implied."
+    },
+    {
+      "subject": "asset-category:wastebin",
+      "path": "public/images/industry/supplies/waste-bin.webp",
+      "alt": "Generic white pedal waste bin; not a medical waste specification",
+      "reason": "Inventory category only. Canonical need/subject ID and accepted asset type must be reviewed by Claude; no purchase requirement implied."
+    },
+    {
+      "subject": "asset-category:instrumenttray",
+      "path": "public/images/industry/supplies/instrument-tray.webp",
+      "alt": "Empty stainless steel instrument tray",
+      "reason": "Inventory category only. Canonical need/subject ID and accepted asset type must be reviewed by Claude; no purchase requirement implied."
+    },
+    {
+      "subject": "asset-category:treatmentroomsink",
+      "path": "public/images/industry/supplies/treatment-room-sink.webp",
+      "alt": "White sink and chrome faucet",
+      "reason": "Inventory category only. Canonical need/subject ID and accepted asset type must be reviewed by Claude; no purchase requirement implied."
+    },
+    {
+      "subject": "asset-category:storageshelves",
+      "path": "public/images/industry/supplies/storage-shelves.webp",
+      "alt": "Open shelving with folded linens and supplies",
+      "reason": "Inventory category only. Canonical need/subject ID and accepted asset type must be reviewed by Claude; no purchase requirement implied."
+    }
+  ]
+}

@@ -1,61 +1,48 @@
-# Industry visual inventory: founder acceptance gate
+# Industry visual inventory — Build 10 asset candidate
 
-Updated December 1, 2026. Research-only PR #29. Build 9 integration and Ember/company branding remain outside this work.
+Updated December 1, 2026. PR #29 is based on the Build 10 test baseline. This is asset-only work: no engine, canonical knowledge, layout, Ember, marketing, production or later-candle changes.
 
-**Goal: 90% actual meaningful visual coverage on selectable industry cards in the integrated founder test.** The inventory is an acquisition/review queue, not an app coverage measurement.
+## Actual results
 
-## Current measured inventory
+- **31 original representative WebP files committed and hash-verified:** 13 treatment scenes and 18 supply/room-category images, including the previous 16-image pack plus 15 newly generated supplies. 358,964 bytes total, native 309–310px square.
+- **43 actual local image files confirmed in the branch:** the 31 new files plus 12 existing service/room assets.
+- 87 distinct active source photo references, including 7 newly inspected missing subjects and 6 corrected retail/backbar reference replacements with history. 5 direct image requests failed; not counted.
+- 183/222 (82.4%) inventory subjects have local files or held/mapped reference evidence. Excluding 24 shared provider mappings, 159/222 (71.6%). Physical/service subjects: 130/157 (82.8%). 39 subjects remain missing; 17 more mapped subjects would reach 90% *discovery*.
+- **Actual integrated app visual coverage: not measured. 90% customer-facing target is not reached or verified.** Local assets are not necessarily rendered, and held references are not images ready for customers.
 
-- 222 distinct inventory subjects (unchanged denominator).
-- 161/222 (72.5%) have a candidate image or mapped held reference, including 24 provider identity mark reuses.
-- 137/222 (61.7%) excluding those provider mark mappings.
-- 108/157 (68.8%) physical/service subjects have candidate imagery or held photo references.
-- 61 inventory subjects remain missing. 39 additional mapped subjects would reach the 200/222 discovery threshold.
-- 12 existing PR28 local candidate images; 16 original images produced as external pack, pending repository ingest.
-- 80 unique source photo URLs: 46 straightforward card candidates held for rights/model review; 34 also held for variant, source, configuration, promotional art or resolution review.
-- 29 legacy held manufacturer marks and 24 explicit reuse mappings for nonphysical cards. These are not 53 distinct newly acquired marks.
-- Actual deployed visual coverage: **not measured. No claim of 90% completion.**
+| Category | Inventory subjects | Local file present | Held reference/mapping | Missing |
+|---|---:|---:|---:|---:|
+| service | 6 | 6 | 0 | 0 |
+| treatment | 13 | 13 | 0 | 0 |
+| room category | 6 | 6 | 0 | 0 |
+| skincare product | 30 | 0 | 21 | 9 |
+| professional program | 2 | 0 | 2 | 0 |
+| consumable | 22 | 0 | 12 | 10 |
+| device | 40 | 0 | 38 | 2 |
+| device accessory | 1 | 0 | 1 | 0 |
+| furniture | 18 | 0 | 15 | 3 |
+| skincare account | 5 | 0 | 4 | 1 |
+| digital or business | 20 | 0 | 18 | 2 |
+| brand mark | 38 | 0 | 29 | 9 |
+| restricted product identity | 3 | 0 | 0 | 3 |
+| generic supply or room | 18 | 18 | 0 | 0 |
+| Total | 222 | 43 | 140 | 39 |
 
-| Category | Subjects | PR28 local* | External pack | Held card reference | Held quality/variant | Held mark | Mapped existing mark | Missing |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| service | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
-| treatment | 13 | 0 | 13 | 0 | 0 | 0 | 0 | 0 |
-| room category | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
-| skincare product | 30 | 0 | 0 | 3 | 13 | 0 | 0 | 14 |
-| professional program | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
-| consumable | 22 | 0 | 0 | 7 | 3 | 0 | 0 | 12 |
-| device | 40 | 0 | 0 | 24 | 14 | 0 | 0 | 2 |
-| device accessory | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| furniture | 18 | 0 | 0 | 12 | 3 | 0 | 0 | 3 |
-| skincare account | 5 | 0 | 0 | 0 | 0 | 0 | 4 | 1 |
-| digital or business | 20 | 0 | 0 | 0 | 0 | 0 | 18 | 2 |
-| brand mark | 38 | 0 | 0 | 0 | 0 | 29 | 0 | 9 |
-| restricted product identity | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
-| generic supply or room | 18 | 0 | 3 | 0 | 0 | 0 | 0 | 15 |
-| Total | 222 | 12 | 16 | 46 | 34 | 29 | 24 | 61 |
+## Local asset QA
 
-*12 local candidates are from PR28 metadata, not re-tested in this pass. The 16 new WebP category assets are real files produced in the conversation, with native dimensions 309–310 px, alt text and SHA-256 recorded in the pack manifest. The binary ZIP is delivered separately; proposed repo paths do not exist merely because the manifest names them. Two generated infographic mockups displayed invented 90% totals; neither is part of the asset inventory or proof of coverage.
+Real Chromium standalone gallery at 390x844 and 1280x800 using exact file bytes: 31/31 decoded at each width, 31/31 nonempty alt, all square and contain-fit, no oversized images, no horizontal overflow, no page JS errors. This is not app acceptance or a full accessibility audit. Browser local file navigation was blocked, so the test used embedded copies of the same bytes.
 
-## Work this pass
+[Phone screenshot](../review/industry-assets-build10/gallery-390.jpg) · [Desktop screenshot](../review/industry-assets-build10/gallery-1280.jpg) · [QA evidence](../review/industry-assets-build10/qa-results.json)
 
-- 43 additional distinct source image references, including exact equipment, furniture, skincare and consumables. Source images opened or visually inspected in image search as documented per record. A retail image is not proof of a backbar package; foreign and third-party product images are identity leads only.
-- 13 treatment and three generic supply photo candidates cropped and packaged. Native small-card resolution only; verify semantic fit. No named model or actual patient claim. Remaining 15 generic supplies still missing.
-- Explicitly map 24 existing provider marks to nonphysical digital/account/program cards, without falsely claiming new unique marks. Microsoft 365 and Google Workspace remain missing pending exact identity references.
-- No new clinical, price, purchase, regulatory, suitability or brand-use claims.
-- Validate unique subject IDs, unique photo URLs, one-to-one reference and pack mapping, held rights, and provider mark identity links. No browser or integrated acceptance test run.
+## Canonical integration handoff
 
-## 90% release test
+- [31 exact file records](industry-representative-asset-pack-build10.json): file paths, hashes, sizes, alt, original-generated provenance. This supersedes the earlier external-pack manifest as installation evidence.
+- [13 existing treatment-ID asset candidates and 18 held category mappings](industry-asset-promotion-handoff-build10.json). Claude owns publication. Generic supply subjects are not new required purchases or a second runtime map.
+- [Manufacturer permissions triage](industry-asset-rights-review-build10.json) and [photo reference queue](industry-image-reference-review-2026-12-01.json).
+- [Machine-readable inventory](industry-visual-inventory-2026-12-01.json).
 
-1. Enumerate unique selectable industry card subjects and rendered appearances across all six service families and representative founder scenarios at phone and desktop widths.
-2. For each image, verify actual local file, reviewed rights, correct exact model/SKU/pack or clearly labeled original representative category image, semantic fit, crop and alt text.
-3. Exclude blank, unrelated, wrong model, unapproved, remote and generic placeholders for named products. Separate meaningful category images and exact branded product images in results.
-4. Require at least 90% unique subject and appearance coverage, and at least 90% within each service family. List remaining uncovered cards.
-5. Obtain permitted manufacturer media and professional packaging images, ingest the original category pack, produce or acquire the missing supply images, reconcile through Claude's canonical asset publication process, then test the integrated app. Do not alter PR28 while it is being reviewed.
+Do not substitute representative illustrations for exact branded product photos. All manufacturer and reseller photos remain held until permitted use and exact model/SKU/market/pack are established. Manufacturer media portals for provider marketing do not grant an independent platform automatic permission. No external photos were copied to the branch. The remaining 39 missing identities and all held records are retained in the inventory.
 
-## Files
+## Actual 90% acceptance gate
 
-- [Machine-readable inventory](industry-visual-inventory-2026-12-01.json)
-- [Source-photo reference queue](industry-image-reference-review-2026-12-01.json)
-- [Representative category asset manifest](industry-representative-asset-pack-2026-12-01.json)
-
-No changes to engine, runtime, canonical research, saved plans, company branding or deployment. All external photos remain held. No manufacturer authorization inferred from public availability.
+After canonical asset publication and integrated release, enumerate unique visible selectable industry IDs and all appearances across the six service families on phone and desktop. Verify local load, appropriate semantics, exact product identity where named, approved use, crop and alt. Count only eligible meaningful rendered images, exclude generic placeholders for named models and held references; report overall and per family against 90%. The current guide/renderer may not expose every draft inventory subject as a card, so the 222-item inventory is not the app denominator. No full app checkout or live browser session was available in this chat. Full regression, integrated browser validation, and deployment remain required before founder acceptance.

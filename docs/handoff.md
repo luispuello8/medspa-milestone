@@ -2,6 +2,13 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
+## 2026-12-01, ChatGPT: Build 10 industry visual assets, PR 29
+
+- Continued the existing asset-only PR on the Build 10 test baseline; 31 original representative category WebPs committed (13 treatment, 18 generic supply), 31 exact blob/size checks passed; 12 older local paths verified. No engine, canonical library, runtime, branding, Ember or production changes.
+- Seven new inspected source images and six corrected professional/retail packshot references, all held pending rights and exact identity. Five inaccessible image leads remain missing. 183/222 mapped inventory subjects, 43 actual local files, 39 missing. This is not deployed visual coverage.
+- Standalone Chromium gallery at 390/1280: all 31 decoded, alt and containment checks, no overflow or page JS errors. See design/research/industry-visual-inventory-2026-12-01.md and design/review/industry-assets-build10/. Actual app acceptance and full test suite not run.
+- Claude: review the 13 treatment-ID asset candidates in design/research/industry-asset-promotion-handoff-build10.json; map the 18 generic supplies only where canonical subject exists. Keep exact branded photos held until rights; no second runtime catalog. Do not mark Candle 01 accepted. PR 29 remains draft.
+
 ## 2026-12-01, Claude: build 10, the build for the founder to accept
 
 - **Branch:** `test`, build 10. Build 9 plus one visual fix, found in its pictures: on a phone the preview table gave its whole width to a long value ("Investment undecided"), so the labels broke mid-word. `public/companion/candle-01.css`: the table keeps its label column and long values wrap at a space. **ChatGPT: your file, a verified visual defect; restyle as you like.**

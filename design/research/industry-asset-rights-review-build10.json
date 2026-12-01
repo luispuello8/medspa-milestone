@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-01",
+  "scope": "Manufacturer imagery permission triage; no licenses inferred, no outreach sent, no vendor image bytes copied into public assets.",
+  "records": [
+    {
+      "vendor": "SkinAct",
+      "url": "https://skinact.com/policies/terms-of-service",
+      "section": "Intellectual property",
+      "finding": "Commercial use and copying without authorization restricted, subject to applicable law or written authorization.",
+      "disposition": "held_permission_required",
+      "action": "Request written permission for exact model photos and local optimized in-app display, including catalog comparison."
+    },
+    {
+      "vendor": "Circadia",
+      "url": "https://circadia.com/pages/circadia-advertising-marketing-policy",
+      "section": "Trademark use and brand protection",
+      "finding": "Professional partner marketing policy does not automatically authorize a third-party independent planning platform.",
+      "disposition": "held_permission_required",
+      "action": "Ask brand for permission and current packshots; do not assume professional account grants platform rights."
+    },
+    {
+      "vendor": "Circadia",
+      "url": "https://circadia.com/pages/retail-packaging-launch",
+      "finding": "Brand describes packaging updates and Image Relay access for professionals.",
+      "disposition": "held_variant_and_permission",
+      "action": "Request current professional/backbar package images, not outdated retail packaging."
+    },
+    {
+      "vendor": "IMAGE Skincare",
+      "url": "https://professional.imageskincare.com/pages/faq",
+      "finding": "Marketing Resource Center provides high-resolution brand assets to professional users.",
+      "disposition": "held_permission_required",
+      "action": "Request explicit platform use permission and exact backbar SKU/pack images; 13 source-image checks updated in this pass."
+    },
+    {
+      "vendor": "Hydrafacial",
+      "url": "https://www.hydrafacial.com/pages/professional-resources",
+      "finding": "Marketing resource hub is directed to providers.",
+      "disposition": "held_permission_required",
+      "action": "Request independent catalog permission and separate exact Syndeo/Elite files."
+    },
+    {
+      "vendor": "Candela",
+      "url": "https://candelamedical.com/terms-of-use/",
+      "section": "Other Intellectual Property Rights",
+      "finding": "Trademark rights reserved; website terms do not grant them.",
+      "disposition": "held_permission_required",
+      "action": "Obtain exact device and accessory assets with written applicable rights."
+    }
+  ],
+  "generalRequest": "Ask for written non-exclusive authorization to locally store, optimize, and display exact product photographs and marks in an independent business-planning/catalog comparison app, without implying endorsement, reseller status or affiliation. Confirm product SKU, market, variant, packaging, copyright ownership, permitted modifications, expiration, attribution and revocation terms. Keep response as evidence; do not publish until owner review."
+}
