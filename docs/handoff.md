@@ -2,6 +2,13 @@
 
 Newest entry first. Each session ends with one entry: branch, commit, what changed, what was tested, what is open. Report what you actually ran.
 
+## 2026-12-01, ChatGPT: state and operating-cost evidence, PR 25 continuation
+
+- **Branch:** `chatgpt/knowledge-coverage-evidence-dec01`, research commit `e277300`; test manifest remains Build 8 at inspection. The concurrent `chatgpt/candle-01-founder-experience` branch (PR 26) already has 23 purchasing candidates, 22 source records, a source-recheck file and an audit workflow proposal. Its reported 17 source matches were not independently rerun here. Avoid summing or duplicating overlap.
+- **Changed:** [state-operating-evidence-2026-12-01.json](../design/research/state-operating-evidence-2026-12-01.json). 20 source records (3 held after direct retrieval failures); 21 state/federal scope, facility and operations review-question candidates; 4 conditional government-fee observations; 2 waste-service bundle candidates; 10 proposed engine validation scenarios. E-15/E-17/E-27/E-36. Rhode Island's July 2024 guidance, pp. 2 and 9, and Florida permit form p. 1 were visually inspected. RI's exact treatment/role distinctions expose a real risk in the current NP/RN scope coverage. Preserve exploration but surface a must-confirm warning before commitment/opening. Do not convert this guidance into an automatic legal determination.
+- **Evidence:** Florida laser/electrology source wording differs on supervision; hold automatic interpretation. Massachusetts policy and nursing PDF direct requests returned 403, and IPL policy direct request returned 403. Held without claiming a successful full-page check. Sharps SKU 11000 opened at $82.50, while an indexed earlier observation was $77.75; exact page and collection corroborate the former, but price promotion held pending independent recheck. Government fees are conditional, not default costs. Separate waste service, bundle contents, volume and local permit fees.
+- **Validation:** draft JSON source IDs, candidate IDs, 32 cross-references, evidence excerpt bounds and fee triggers checked in memory. No canonical publication, qualified legal review, full source runner, npm, compilation or browser test. Merge no product/engine changes from this research branch. Review with PR 26 and promote through the existing owner/compilers.
+
 ## 2026-12-01, ChatGPT: targeted specialty coverage evidence packet
 
 - **Branch:** `chatgpt/knowledge-coverage-evidence-dec01`, from `test` at `416824bf3e994b72c4cabc0d17524ebd93079930` (guide 17/library 8). Research commit `6a550ac`. Isolated draft, not a new canonical catalog. Coordinate against the founder's concurrently assigned Work session before promotion.
