@@ -66,13 +66,14 @@ with sync_playwright() as w:
         v("know").click()
         axe("imagine", ".mmv-page:last-child")
         v("service", "skin").click()
-        v("intent", "trt:signature|open").click()
+        v("intent", "skin|open").click()
+        p.get_by_text("Choose a treatment for equipment or supplies", exact=True).click()
         v("intent", "trt:hydro|open").click()
         v("define").first.click()
         v("personalize").click()
-        p.get_by_label("Treatment", exact=True).select_option("trt:signature")
+        p.get_by_label("Filter by service", exact=True).select_option("skin")
         v("brand", "brand:circadia").click()
-        v("back-to-brands", "trt:signature").first.click()
+        v("back-to-brands", "skin").first.click()
         v("layout").click()
         assert p.locator(".mmv-rail.as-list").count() > 0
         v("brand-products", "brand:circadia").click()
@@ -80,7 +81,7 @@ with sync_playwright() as w:
         expect(sheet()).to_contain_text("Official product page")
         close()
         v("offer").click()
-        p.get_by_label("Treatment", exact=True).select_option("trt:hydro")
+        p.get_by_label("Filter by service", exact=True).select_option("trt:hydro")
         p.evaluate(
             """() => {const h=MMCompanionHost;h.change(p=>h.G.setCapital(p,200));}"""
         )
@@ -93,7 +94,7 @@ with sync_playwright() as w:
         if width == 375:
             p.locator(".mmv-page:last-child").evaluate("el=>el.scrollTop=0")
             p.screenshot(path=str(out / "phone-personalize.jpg"), quality=70)
-        v("pause").click()
+        p.get_by_role("button", name="Save and exit", exact=True).click()
         settle()
         tab("build")
         p.locator('.b-need[data-v="hydro"]').first.click()
@@ -139,11 +140,11 @@ with sync_playwright() as w:
         )
         p.evaluate("MMCompanionFlows.candle01(MMCompanionHost,'vision')")
         v("personalize").click()
-        p.get_by_label("Treatment", exact=True).select_option("trt:hydro")
+        p.get_by_label("Filter by service", exact=True).select_option("trt:hydro")
         v("system", "MMV-015").click()
         expect(v("system", "MMV-015")).to_have_attribute("aria-pressed", "true")
         assert money()["committed"] == 23976
-        v("pause").click()
+        p.get_by_role("button", name="Save and exit", exact=True).click()
         settle()
         # The quoted-only equipment accepts an editable estimate, kept out of known costs.
         quote_only = p.evaluate("""() => MMCompanionHost.guide().shop.needs.flatMap(n=>

@@ -76,10 +76,12 @@ def walk(browser, width):
     tab("today")
     page.locator(".cinema-cta").first.click()
     v("know").click()
-    expect(v("service", "skin")).to_contain_text("From your assessment")
+    expect(v("toggle-service", "skin")).to_have_attribute("aria-pressed", "true")
+    if v("toggle-service", "body").get_attribute("aria-pressed")=="false":
+        v("toggle-service", "body").click()
     v("service", "body").click()
     v("intent", "trt:muscle-stimulation|considering").click()
-    v("target", "trt:muscle-stimulation").click()
+    v("first-product").click()
     page.get_by_text("Equipment and costs", exact=True).click()
     v("plan-cost", MUSCLE).click()
     sheet().locator("[name=model]").fill("Studio EMS")
@@ -114,7 +116,7 @@ def walk(browser, width):
     click_save()
     assert state()["quoted"] == 5500 and state()["estimated"] == 0
     while not v("complete").count():
-        v("pref-next").click()
+        (v("review") if v("review").count() else v("pref-next")).click()
     page.locator("[data-v-field=practice]").fill("Willow Studio")
     page.locator("[data-v-field=practice]").press("Tab")
     expect(page.locator(".mmv-menu-cover-copy")).to_contain_text("Willow Studio")
@@ -136,6 +138,8 @@ def walk(browser, width):
     tab("today")
     page.evaluate("MMCompanionFlows.candle01(MMCompanionHost,'vision')")
     v("define").click()
+    if v("toggle-service", "body").get_attribute("aria-pressed")=="false":
+        v("toggle-service", "body").click()
     v("service", "body").click()
     v("intent", "body|remove").click()
     page.locator("[data-mm-confirm=yes]").click()
@@ -148,7 +152,7 @@ def walk(browser, width):
       k.treatments.find(t=>t.id==='trt:muscle-stimulation').need='ems-device';
       k.needs.push({id:'ems-device',group:'devices',title:'EMS fixture',services:['body'],tier:'essential',cats:[],art:'machine',why:'Browser fixture'});
     }""")
-    v("pause").click()
+    page.get_by_role("button", name="Save and exit", exact=True).click()
     settle()
     tab("money")
     page.locator("[data-act=plan-match]").click()
