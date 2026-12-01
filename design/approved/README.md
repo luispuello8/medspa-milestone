@@ -19,3 +19,4 @@ How to use it:
 | The opening guide PDF | No design file. The reference is `docs/examples/` | Approved as built | `public/launch-guide-report.js`, `launch-pdf.js` | Before build 1 | In force |
 | The landing page | No design file. The reference is the website as published November 29, 2026 | "Good for now", November 29, 2026 | `public/index.html` and its styles | Not part of the application | Changes only with the founder's approval of that marketing change |
 | The look standard | [DESIGN-SYSTEM.md](../../DESIGN-SYSTEM.md) | In force | every screen | | In force |
+| Ember and revised Candle 01 experience | `ember-candle-01-direction.md`; artwork crops in `public/images/ember/` | November 30, 2026 (founder approved appearance and flow; implementation not accepted) | `public/companion/ember.js`, Candle 01 views/controller/CSS | Not shipped | In review; earlier menu preserved, guidance timing refined |

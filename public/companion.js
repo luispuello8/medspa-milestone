@@ -997,7 +997,7 @@
           : '<div class="b-more">' + (q.ownable && !committed ? '<button type="button" class="c-text" data-status="owned">I already have one</button>' : '') + (!committed ? '<button type="button" class="c-text" data-other-open>I found another one</button>' : '') + (q.state !== 'deferred' && !committed ? '<button type="button" class="c-text" data-status="deferred">Set aside for later</button>' : '') + (q.state !== 'dropped' && q.tier !== 'essential' && !committed ? '<button type="button" class="c-text" data-status="dropped">I do not need this</button>' : '') + ((q.state === 'deferred' || q.state === 'dropped' || inPlan(q)) && !committed ? '<button type="button" class="c-text" data-status="open">' + (inPlan(q) ? 'Remove from my plan' : 'Put it back on my list') + '</button>' : '') + '</div>' +
           '<form class="b-form" data-form="other"' + (form === 'other' ? '' : ' hidden') + '>' + field('Supplier and model', 'name', 'text', b.product === 'other' ? b.name : '', 'maxlength="80" required') + '<div class="b-form-acts"><button type="submit" class="c-btn is-quiet">Add it to my plan</button></div></form>';
       layer.querySelector('.c-panel').setAttribute('aria-label', q.title);
-      layer.querySelector('.c-sheet-body').innerHTML = head + (q.coveredBy ? '<p class="s-warn">' + esc(q.coveredBy) + ' already lists this function. Verify that it meets your needs before buying another tool.</p>' : '') + (q.quoteExpired ? '<p class="s-warn">Your quote expired. The old amount is not counted. Ask for a current quote.</p>' : '') + (q.cost.stale ? '<p class="s-warn">Check the listed price again. Last checked ' + esc(fmt(q.cost.checkedOn, 'long')) + '.</p>' : '') + (q.cost.partial ? '<p class="s-warn">Only part of this cost is counted. Confirm the full commercial terms.</p>' : '') + (owned ? '<div class="b-owned">' + TICK + '<span><strong>Already yours.</strong> It stays off your purchases and your budget.</span></div>' : '') + status + hint + cmp +
+      layer.querySelector('.c-sheet-body').innerHTML = head + leaseDetail(q.cost.lease) + (q.coveredBy ? '<p class="s-warn">' + esc(q.coveredBy) + ' already lists this function. Verify that it meets your needs before buying another tool.</p>' : '') + (q.quoteExpired ? '<p class="s-warn">Your quote expired. The old amount is not counted. Ask for a current quote.</p>' : '') + (q.cost.stale ? '<p class="s-warn">Check the listed price again. Last checked ' + esc(fmt(q.cost.checkedOn, 'long')) + '.</p>' : '') + (q.cost.partial ? '<p class="s-warn">Only part of this cost is counted. Confirm the full commercial terms.</p>' : '') + (owned ? '<div class="b-owned">' + TICK + '<span><strong>Already yours.</strong> It stays off your purchases and your budget.</span></div>' : '') + status + hint + cmp +
         (q.products.length && !owned && !committed ? '<p class="b-opts-label">' + (inPlan(q) ? 'Compare with the other checked options' : q.products.length + ' checked ' + C.plural(q.products.length, 'option') + ', lowest regular price first') + '</p><div class="b-opts">' + cards + '</div>' : '') +
         (!q.products.length && q.state === 'open' ? '<div class="c-note"><p><strong>We have not checked prices for this yet.</strong> Add the one you find and record its price. Until then it counts as unknown, never as zero.</p></div>' : '') + more;
     };
@@ -1049,7 +1049,7 @@
       if (pr.kind === 'cash') { facts.push(['Regular price', money(pr.upfront)]); if (pr.promo !== null && pr.promo !== undefined) facts.push(['On promotion', money(pr.promo)]); }
       if (pr.kind === 'monthly') facts.push(['Each month', money2(pr.monthly)]);
       if (pr.kind === 'setup') { facts.push(['Each month', money2(pr.monthly)]); facts.push(['One-time setup', money(pr.upfront)]); }
-      if (pr.kind === 'lease') { facts.push(['Due upfront', money(pr.upfront)]); facts.push(['Each month', money2(pr.monthly)]); }
+      if (pr.kind === 'lease') { facts.push(['Due upfront', money(pr.upfront)]); facts.push(['Each month', money2(pr.monthly)]); if(pr.months!=null){facts.push(['Listed payment term',String(pr.months)+' payments']);facts.push(['Future payments',money2(pr.payments)]);facts.push(['Listed total',money2(pr.total)]);}else{facts.push(['Full commitment','Term to confirm']);} }
       if (pr.kind === 'quote') facts.push(['Price', 'By quote']);
       facts.push(['Checked', fmt(r.checkedOn, 'short')]);
       var capList = G.caps(r);
@@ -1108,6 +1108,19 @@
     var amount = c.kind === 'unknown' || c.kind === 'expired' ? '<span class="m-amt is-unknown">Unknown</span>' : '<span class="m-amt">' + (c.value ? money2(c.value) : '') + (c.monthly ? '<small>' + money2(c.monthly) + '/mo</small>' : '') + '</span>';
     return '<button type="button" class="m-line" data-act="need" data-v="' + esc(n.id) + '">' + thumb(rec, n.art) + '<span class="c-row-main"><strong>' + esc(n.name || n.title) + '</strong><small>' + esc(n.title) + ' · ' + esc(c.kind === 'paid' ? 'paid' : c.kind === 'listed-paid' ? 'ordered, counted at the listed price' : c.kind === 'quote' ? 'quoted, delivered' : c.kind === 'listed' ? (c.partial ? 'partial listed cost' : c.stale ? 'listed price, check again' : 'listed price') : c.kind === 'expired' ? 'quote expired' : 'needs a quote') + '</small></span>' + amount + '</button>';
   }
+  function leaseDetail(c) {
+    if(!c||c.months==null||c.payments==null||c.total==null)return '';
+    return '<div class="c-note"><p><strong>Listed lease commitment</strong></p><p>'+esc(String(c.months))+' payments of '+money2(c.monthly)+' per month. Future payments: <strong>'+money2(c.payments)+'</strong>. Listed total including upfront: '+money2(c.total)+'. Confirm contract terms, taxes and fees before signing.</p></div>';
+}
+  function leaseSummary(b) {
+    var rows=Array.isArray(b.commitments)?b.commitments:[];
+    if(!rows.length)return '';
+    return '<section class="c-card m-plan"><header class="c-card-head"><h2>Future lease payments</h2><span>'+money2(b.committed)+'</span></header><p class="c-muted">If you proceed with these listed lease terms, these future payments are separate from your opening cash total. They are not a second monthly bill.</p>'+rows.map(function(r){return '<button type="button" class="m-line" data-act="need" data-v="'+esc(r.need.id)+'"><span class="c-row-main"><strong>'+esc(r.need.name||r.need.title)+'</strong><small>'+esc(String(r.months))+' payments · '+money2(r.monthly)+'/mo · listed total '+money2(r.total)+'</small></span><span class="m-amt">'+money2(r.payments)+'</span></button>'}).join('')+'</section>';
+}
+  function moneyGuidance(b) {
+    if(b.capital==null||!(b.left<0))return '';
+    return '<section class="c-card m-plan"><header class="c-card-head"><h2>Let’s find your balance.</h2></header>'+window.MMEmber.tip(esc,'Your known opening costs are above your available investment. You can keep your preferences, review alternatives, or update what you can invest. No date or selection changes automatically.')+'<div class="b-more"><button type="button" class="c-btn is-quiet" data-act="tab" data-v="build">Review purchasing options</button><button type="button" class="c-text" data-act="vision">Revisit my vision</button><button type="button" class="c-text" data-act="edit-capital">Review my available investment</button></div></section>';
+}
   function moneyView() {
     var g = guide(), b = g.money, s = state.sim || {};
     var by = function (kinds) { return b.lines.filter(function (n) { return kinds.indexOf(n.cost.kind) >= 0; }); };
@@ -1119,7 +1132,7 @@
     return '<div class="m-money"><header class="c-head"><p class="c-eyebrow">Money</p><h1>Your startup money, honestly counted.</h1></header>' +
       '<section class="m-hero"><label class="m-capital"><span>What you can invest</span><span class="c-amount"><b>$</b><input type="text" inputmode="decimal" name="capital" value="' + (b.capital === null ? '' : b.capital) + '" placeholder="Add amount" autocomplete="off" aria-label="What you can invest, in dollars"></span></label>' +
       '<p class="m-big"><span data-out="big" data-n="0"></span><small data-out="bigLabel"></small></p><div class="m-bar" data-out="bar" aria-hidden="true"></div><div class="m-legend" data-out="legend"></div><div class="m-gaps" data-out="gaps"></div></section>' +
-      budgetNotices(g) + (notes.length ? '<section class="t-block"><h2>Worth a look</h2><div class="t-list">' + notes.map(insightRow).join('') + '</div></section>' : '') +
+      '<div data-out="moneyGuidance">'+moneyGuidance(b)+'</div>' + budgetNotices(g) + leaseSummary(b) + (notes.length ? '<section class="t-block"><h2>Worth a look</h2><div class="t-list">' + notes.map(insightRow).join('') + '</div></section>' : '') +
       '<section class="c-card m-plan"><header class="c-card-head"><h2>Your purchases</h2><button type="button" class="c-text" data-act="tab" data-v="build">Open my list</button></header>' + (plan || '<p class="c-muted m-empty">Nothing yet. Choose items from your opening list and they appear here: planned first, then quoted, then spent.</p>') + '</section>' +
       '<section class="c-card m-month"><header class="c-card-head"><h2>Each month</h2></header><p class="m-big is-small"><span data-out="monthly" data-n="0"></span><small data-out="monthlyLabel"></small></p>' +
       b.subscriptions.map(function (sub) { return '<p class="m-sub">' + vmark(sub.need.product.record) + '<span>' + esc(sub.need.product.record.vendor) + '<small>' + esc(sub.need.title) + ', from your plan</small></span><b>' + money2(sub.monthly) + '</b></p>'; }).join('') +
@@ -1138,6 +1151,7 @@
     var seg = function (cls, v) { return v > 0 ? '<i class="' + cls + '" style="flex-grow:' + (v / base * 100).toFixed(2) + '"></i>' : ''; };
     out('bar').innerHTML = seg('is-spent', b.spent) + seg('is-quoted', b.quoted) + seg('is-planned', b.planned) + (capital !== null ? seg('is-left', Math.max(0, b.left)) : '') + (b.known === 0 && capital === null ? '<i class="is-left" style="flex-grow:1"></i>' : '');
     out('legend').innerHTML = '<span><i class="is-spent"></i>Spent <b>' + money(b.spent) + '</b></span><span><i class="is-quoted"></i>Quoted <b>' + money(b.quoted) + '</b></span><span><i class="is-planned"></i>Planned <b>' + money(b.planned) + '</b></span>' + (capital !== null ? '<span><i class="is-left"></i>' + (over ? 'Over' : 'Left') + ' <b>' + money(Math.abs(b.left)) + '</b></span>' : '');
+    var guidance=out('moneyGuidance'); if(guidance){var showGuidance=capital!==null&&over; if(guidance.dataset.visible!==String(showGuidance)){guidance.dataset.visible=String(showGuidance);guidance.innerHTML=moneyGuidance(b);}}
     var gaps = [];
     if (b.unpriced.length) gaps.push(b.unpriced.map(function (n) { return lower(n.title); }).join(', ') + ' waiting on a quote');
     if (b.unchecked.length) gaps.push(b.unchecked.map(function (n) { return lower(n.title); }).join(', ') + ' not priced yet');
@@ -1463,6 +1477,7 @@
   var ACTIONS = {
     tab: function (v) { if (stack.length) { var top = stack[stack.length - 1]; closeThen(top, function () { if (stack.length) ACTIONS.tab(v); else show(v); }); return; } show(v); },
     close: function () { close(); },
+    'edit-capital': function () { var i=stage.querySelector('input[name="capital"]'); if(i){i.focus();i.scrollIntoView({block:'center'});} },
     about: aboutSheet,
     date: dateSheet,
     menu: function () { fromSheet(openingServices); },

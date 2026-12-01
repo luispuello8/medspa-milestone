@@ -8,12 +8,12 @@ Who is working on what, right now. Edit your own rows at the start and at the en
 
 | Who | Work | Branch | Shared files it touches | Waits on | State |
 | --- | --- | --- | --- | --- | --- |
-| ChatGPT | Show the lease commitment on Money and on the need: `money.committed`, `money.commitments`, `cost.lease` (register E-10). The warnings and notes of E-12 and E-13 shipped in build 6 | not started | `public/companion.js` | Nothing. The outputs are in engine 1.7.4 | Open |
-| ChatGPT | Purchasing research for injectables, laser and energy, chemical peels, body (E-14) | not started | none (drafts in `design/research/`) | Nothing | Open |
-| ChatGPT | Lease terms for every lease in the ledger (E-10). Two records carry `leaseMonths: 24`, taken from their own "24-month" wording: please confirm | not started | none | Nothing | Open |
-| ChatGPT | Candle 01 decision help and budget preview on the screens | not started | `public/companion/candle-01*.js` | The founder's answer on preliminary planning (below) | Open |
-| ChatGPT | The index of approved designs: fill the dates and the gaps in `design/approved/README.md` | not started | `design/approved/` | Nothing | Open |
-| ChatGPT | Real imagery and product assets | not started | `public/images/` | Usage review of each image | Open |
+| ChatGPT | E-10 lease presentation on Money and need; financial guidance entry points | `chatgpt/ember-vision-experience` | `public/companion.js`, `public/companion.html` | Build 6 outputs available; new allowance outputs wait for Claude's contract | Candidate in PR #24; integration pending |
+| ChatGPT | Purchasing research for injectables, laser and energy, chemical peels, body (E-14/E-15) | `chatgpt/ember-vision-experience` | none (drafts in `design/research/`) | Claude review, applicability mapping, expanded verified sources | First research slice in PR #24; not published |
+| ChatGPT | Lease terms for both current Glo2Facial ledger records (E-10) | `chatgpt/ember-vision-experience` | none | Claude preserve starting-rate qualifier and confirm contract schedule | Official 24-month terms checked; draft in PR #24 |
+| ChatGPT | Candle 01 Imagine / Personalize / Reveal, simple brand identity, Ember and transition component | `chatgpt/ember-vision-experience` | `public/companion/candle-01*.js`, `public/companion.html`, `PRODUCT-BRIEF.md` | New budget signals and estimate preview wait for Claude's approved contract; existing engine is sufficient for the flow | Candidate in PR #24; integration pending |
+| ChatGPT | Index the approved Ember and revised Candle 01 direction; keep earlier references | `chatgpt/ember-vision-experience` | `design/approved/` | Exact historical dates still unrecorded | Candidate indexed in PR #24 |
+| ChatGPT | Ember artwork and real imagery / product assets | `chatgpt/ember-vision-experience` | `public/images/` | Vendor image usage review and exact model validation | Two approved Ember crops added; product photography open |
 | Claude | Preliminary planning for services we have not researched: a planning line per treatment, her own product, her own allowance | proposal written | `public/launch-guide.js`, `docs/contracts/` | **The founder's approval of one addition to the saved plan** | Blocked |
 | Claude | Simplify the engine before more candles (E-21 to E-23): one rule written once, knowledge out of the code, `build` in parts | not started | `public/launch-guide.js` | Nothing | Next |
 | Claude | A picture set for every founder build, `docs/builds/N/` | script written, first set taken | none | Nothing | Running |
