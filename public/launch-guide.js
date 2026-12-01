@@ -1547,12 +1547,31 @@
       if (path === 'know' || path === 'discover') p.vision.path = path;
     });
   }
+  /* One question, one build of her plan. While a public question is being answered (a fit, every fit for a need,
+     relief, attention, a transition, a preview), the guide built from one input object is kept and reused; it is
+     dropped when the answer is returned, so nothing can go stale between questions. The engine never changes an
+     input or a built guide, so reuse gives exactly the answer a fresh build would. */
+  var session = null;
+  function built(input) {
+    if (session && session.has(input)) return session.get(input);
+    var g = build(input);
+    if (session) session.set(input, g);
+    return g;
+  }
+  function oneQuestion(fn) {
+    return function () {
+      var mine = !session, args = arguments;
+      if (mine) session = new Map();
+      try { return fn.apply(null, args); } finally { if (mine) session = null; }
+    };
+  }
+
   /* What one change would do to her money, before she commits to it. Nothing is saved. `change` receives a copy
      of her progress and returns the progress as it would be: the same engine calls a screen makes on save.
      The answer keeps the six kinds apart, and names what the change would leave unresolved. */
   function preview(input, change) {
     input = obj(input);
-    var before = build(input), next = typeof change === 'function' ? normalize(change(normalize(input.progress))) : normalize(input.progress);
+    var before = built(input), next = typeof change === 'function' ? normalize(change(normalize(input.progress))) : normalize(input.progress);
     var after = build(Object.assign({}, input, { progress: next }));
     var sum = function (g) {
       var m = g.money;
@@ -1637,7 +1656,7 @@
      `knownOnly` is true while other costs in her plan are still unknown: "fits" then means "fits what is known". */
   function fit(input, needId, productId) {
     input = input || {};
-    var k = input.knowledge, asOf = input.asOf, g = build(input);
+    var k = input.knowledge, asOf = input.asOf, g = built(input);
     var n = g.shop.needs.find(function (x) { return x.id === needId; }), prod = n ? arr(n.products).find(function (x) { return x.id === productId; }) : null;
     if (!n || !prod) return null;
     var pr = prod.price, m = g.money, round = function (v) { return Math.round(v * 100) / 100; };
@@ -1669,7 +1688,7 @@
   }
   /* Every product offered for one need, each with its indicator, in the order her list shows them. */
   function fitAll(input, needId) {
-    var g = build(input || {}), n = g.shop.needs.find(function (x) { return x.id === needId; });
+    var g = built(input || {}), n = g.shop.needs.find(function (x) { return x.id === needId; });
     return n ? arr(n.products).map(function (q) { return fit(input, needId, q.id); }) : [];
   }
 
@@ -1678,7 +1697,7 @@
      Lower-priced products are not listed here: suitability is not on record yet, and price alone is no reason. */
   function relief(input) {
     input = input || {};
-    var k = input.knowledge, asOf = input.asOf, g = build(input), m = g.money, round = function (v) { return Math.round(v * 100) / 100; };
+    var k = input.knowledge, asOf = input.asOf, g = built(input), m = g.money, round = function (v) { return Math.round(v * 100) / 100; };
     var out = { capital: m.capital, known: m.known, estimated: m.estimated, committed: m.committed, over: m.left !== null && m.left < 0 ? round(-m.left) : 0,
       overWithEstimates: m.leftAfterEstimates !== null && m.leftAfterEstimates < 0 ? round(-m.leftAfterEstimates) : 0,
       toCoverKnown: round(m.known), toCoverWithEstimates: round(m.known + m.estimated), knownOnly: !m.complete, later: [] };
@@ -1703,7 +1722,7 @@
   var SEVERITY = { critical: 0, caution: 1, informational: 2 };
   function attention(input) {
     input = input || {};
-    var k = input.knowledge, g = build(input), m = g.money, progress = clean(input.progress), out = [];
+    var k = input.knowledge, g = built(input), m = g.money, progress = clean(input.progress), out = [];
     var since = progress.vision.revisedOn || progress.vision.savedOn || '';
     var round = function (v) { return Math.round(v * 100) / 100; };
     // `area` is the candle a situation belongs to: her vision, or '' for her money, which belongs to every candle.
@@ -1755,7 +1774,7 @@
   var STEP_ORDER = ['quote-expired', 'quote-needed', 'model-stretches', 'budget-shortfall', 'no-budget'];
   function transition(input, areaId) {
     input = input || {};
-    var g = build(input), list = attention(input), area = areaId === 'vision' ? null : arr(g.areas).find(function (a) { return a.id === areaId; }) || null;
+    var g = built(input), list = attention(input), area = areaId === 'vision' ? null : arr(g.areas).find(function (a) { return a.id === areaId; }) || null;
     if (areaId !== 'vision' && !area) return null;
     var names = function (xs) { return arr(xs).map(function (x) { return x.name; }); };
     var accomplished = areaId === 'vision'
@@ -1779,5 +1798,5 @@
     };
   }
 
-  return { VERSION: VERSION, FORMAT: FORMAT, newer: newer, fit: fit, fitAll: fitAll, relief: relief, attention: attention, transition: transition, emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, saveVision: saveVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: preview, previewOpening: previewOpening, setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
+  return { VERSION: VERSION, FORMAT: FORMAT, newer: newer, fit: oneQuestion(fit), fitAll: oneQuestion(fitAll), relief: oneQuestion(relief), attention: oneQuestion(attention), transition: oneQuestion(transition), emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, saveVision: saveVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: oneQuestion(preview), previewOpening: oneQuestion(previewOpening), setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
 });
