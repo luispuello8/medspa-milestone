@@ -1,5 +1,13 @@
 # Handoff log
 
+## December 1 · Resume‑V2, Candle 01 release verification
+
+- Branch `chatgpt/candle-01-resume-v2` checked the test merge from PR #41.
+- Build 14 passed 414 unit tests and the guide, knowledge and release checks. Chromium walked Vision at 375, 768 and 1280 pixels and both assessment profiles.
+- The live stamp still identified Build 12. GitHub run 46768876802 stopped before Cloudflare upload because the runner had no API token.
+- Added the integrated phone review and pricing pictures, traced existing shortlist persistence and checked Claude’s separate format-3 proposal.
+- [Resume‑V3 handoff and launch instructions](candle-01-release-handoff.md). Live verification, physical Safari and first-time usability are pending.
+
 ## December 1 · Candle 01 release chat V1, integrated Build 14
 
 - Combined test `ea9d1ea`, collection editor `1b9806f` and engine simplification `2817bca` on `chatgpt/candle-01-test-release`. Engine 1.7.12, guide 20, library 11.
