@@ -2,7 +2,9 @@
 
 ## Saved skincare desktop review · Build 16 integration
 
-The Services review includes shared test commit `72ba464`. Discovery saves the selected approach with `setApproaches` and adds or removes products with `collect`. The checkmark uses the returned collection. My collection reads saved and legacy products from `vision.collection`, including items that left the library. Category filters and list/grid layout are local display choices. The review shows recorded retail prices and preserves the existing Money calculation.
+The Services review includes shared test commit `72ba464`. Discovery saves the selected approach with `setApproaches` and adds or removes products with `collect`. Before showing the checkmark, the UI calls `G.collectState` on the current plan. Removal also checks the returned collection so an unreleased legacy preference cannot appear removed. My collection reads saved and legacy products from `vision.collection`, including items that left the library. Category filters and list/grid layout are local display choices.
+
+The browser walk starts with a format-2 preference containing the Skin Script hydrating serum and the Face Reality cleanser from the handoff example. Both appear once after switching to device-assisted and reopening. They can be removed on hands-on, the brand picks persist and Money is unchanged. A full-collection check also confirmed a refused addition leaves the product unmarked.
 
 ## Candle 01 V3 · Facial discovery in Services
 

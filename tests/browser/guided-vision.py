@@ -4,6 +4,49 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 
+def check_older_skincare_picks(page, act):
+    cleanser = "prod:face-reality-ultra-gentle-cleanser"
+    serum = "prod:skin-script-hydrating-serum"
+    # The serum was in Build 14. The later cleanser exercises Claude's example using that same saved shape.
+    page.evaluate("""ids => {
+        const key = 'mm-companion-sample-v2', sample = JSON.parse(localStorage.getItem(key));
+        sample.guide.v = 2;
+        delete sample.guide.collect;
+        sample.guide.prefer.skincare = {brands:['brand:face-reality','brand:skin-script'], offers:ids};
+        localStorage.setItem(key, JSON.stringify(sample));
+    }""", [cleanser, serum])
+    def reopen():
+        page.reload()
+        page.get_by_role("navigation").get_by_role("button",name="Services").click()
+    reopen()
+    before = page.evaluate("MMCompanionHost.guide().money")
+    act("personalize").click()
+    act("facial-path","device-assisted").click()
+    reopen()
+    assert page.evaluate("MMCompanionHost.guide().vision.services.find(s=>s.id==='skin').approaches.chosen") == ["device-assisted"]
+    page.get_by_role("button",name="My collection",exact=True).click()
+    shelf = page.get_by_role("region",name="Saved skincare")
+    for product in [cleanser, serum]:
+        expect(shelf.locator(f'[data-saved-id="{product}"]')).to_have_count(1)
+        assert page.evaluate("id=>MMCompanionHost.guide().vision.collection.byService.skin.items.find(i=>i.id===id).legacy", product)
+        assert page.evaluate("id=>MMCompanionHost.collectState(id)", product) is None
+    page.get_by_role("button",name="Close collection",exact=True).click()
+    page.get_by_role("button",name="Change approach").click()
+    act("facial-path","hands-on").click()
+    for brand,product in [("brand:face-reality",cleanser),("brand:skin-script",serum)]:
+        page.get_by_label("Brand",exact=True).select_option(brand)
+        button = act("facial-item",product)
+        expect(button).to_have_attribute("aria-pressed","true")
+        button.click()
+        expect(button).to_have_attribute("aria-pressed","false")
+    reopen()
+    saved = page.evaluate("JSON.parse(localStorage.getItem('mm-companion-sample-v2')).guide.prefer.skincare")
+    assert not saved.get("offers")
+    assert set(saved["brands"]) == {"brand:face-reality","brand:skin-script"}
+    assert page.evaluate("MMCompanionHost.guide().vision.collection.byService.skin?.items.filter(i=>i.kind==='product').length || 0") == 0
+    assert page.evaluate("MMCompanionHost.guide().money") == before
+
+
 def walk(browser, width, height):
     page = browser.new_page(viewport={"width":width,"height":height}, reduced_motion="reduce")
     page.set_default_timeout(6500)
@@ -32,8 +75,7 @@ def walk(browser, width, height):
     act("preview-kit","kit:advanced").click()
     act("apply-kit").click()
     capture("01-services")
-    act("personalize").click()
-    act("facial-path","hands-on").click()
+    check_older_skincare_picks(page,act)
     assert page.evaluate("MMCompanionHost.guide().vision.services.find(s=>s.id==='skin').approaches.chosen") == ["hands-on"]
     expect(act("facial-brand","brand:face-reality")).to_contain_text("14 products")
     expect(act("facial-more")).to_have_count(0)
@@ -46,6 +88,7 @@ def walk(browser, width, height):
     expect(detail).to_contain_text("A sulfate-free")
     detail.get_by_role("button",name="Add to collection").click()
     expect(detail.get_by_role("button",name="✓ Collected")).to_have_attribute("aria-pressed","true")
+    assert page.evaluate("id=>MMCompanionHost.collectState(id).state",cleanser) == "interested"
     collected = page.evaluate("id=>MMCompanionHost.guide().vision.collection.byService.skin.items.filter(i=>i.id===id)",cleanser)
     assert len(collected)==1 and collected[0]["state"]=="interested" and not collected[0]["legacy"]
     detail.get_by_role("button",name="Back to products").click()

@@ -150,8 +150,10 @@ function toggleFacialItem(id,button){
  if(!host.canWrite())return;
  const wasCollected=button.getAttribute('aria-pressed')==='true';
  const updated=M.write('collect',id,wasCollected?null:{service:'skin',state:'interested'});
- const collected=updated.collection.byService.skin?.items.some(item=>item.id===id)??false;
- if(collected===wasCollected){host.toast('Your collection could not be updated.');return}
+ const collected=!!host.collectState(id);
+ // An older preference has no collectState entry. Its removal also has to release the old pick.
+ const stillInCollection=wasCollected && updated.collection.byService.skin?.items.some(item=>item.id===id);
+ if(collected===wasCollected || stillInCollection){host.toast('Your collection could not be updated.');return}
  button.setAttribute('aria-pressed',String(collected));button.textContent=facial.collectLabel(collected);
 }
 function prefAction(cmd,id){

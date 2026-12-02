@@ -1503,6 +1503,7 @@
     G: G, knowledge: GK, logic: C, reduceMotion: reduce,
     guide: guide, today: today,
     discover: query => G.discover(engineInput(),query),
+    collectState: id => G.collectState(state.guide,id),
     transition: area => G.transition(engineInput(), area),
     attention: () => G.attention(engineInput()),
     fit: (need,product) => G.fit(engineInput(),need,product),
