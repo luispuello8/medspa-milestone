@@ -39,7 +39,8 @@
         const visual={image:p.image||images[p.id]?.find(im=>['product_thumbnail','exact_model_thumbnail','vendor_bundle_art'].includes(im.kind))};
         if(c.visualLabel(visual)==='Illustration only')usesIllustration=true;
         const art=kind==='system'?({hydro:'hydro',led:'led','micro-device':'micro'}[p.need]||'device'):/\b(?:kit|bundle)\b/i.test(name)?'kit':'skincare';
-        return '<li title="'+c.e(name)+'"><span class="fa-pick-thumb" aria-hidden="true">'+c.pic(visual,art)+'</span><span>'+c.e(label)+(p.unavailable?'<small>Unavailable</small>':'')+'</span></li>';
+        const brand=p.brandName?'<small class="fa-pick-brand">'+c.e(p.brandName)+'</small>':'';
+        return '<li title="'+c.e(name)+'"><span class="fa-pick-thumb" aria-hidden="true">'+c.pic(visual,art)+'</span><span>'+brand+'<strong>'+c.e(label)+'</strong>'+(p.unavailable?'<small>Unavailable</small>':'')+'</span></li>';
       }).join('');
       return '<section class="fa-pick-group"><h3>'+title+' <small>'+list.length+'</small></h3><ul>'+tiles+'</ul></section>';
     }
@@ -49,7 +50,7 @@
     const hasParts=vision.offerings.some(o=>o.kind!=='package');
     return '<div class="mmv-content fa-menu"><header class="mmv-head"><p class="mmv-kicker">Candle 01 · Services</p><h1>My service vision</h1></header>'+
       (serviceRows?'<section class="fa-vision-section"><h2>Selected services</h2>'+serviceRows+'</section>':c.action('Choose my services','define'))+
-      '<section class="fa-vision-section"><div class="fa-vision-title"><h2>My saved picks <small>'+picks.length+'</small></h2><button type="button" class="mmv-text" data-vision-preview>Manage picks</button></div>'+
+      '<section class="fa-vision-section fa-saved-picks"><div class="fa-vision-title"><h2><img src="/images/ember/default.svg" alt="" width="27" height="30">My saved picks <small>'+picks.length+'</small></h2><button type="button" class="mmv-text" data-vision-preview>Manage picks</button></div>'+
       (picks.length?pickList('product','Products')+pickList('system','Equipment')+(usesIllustration?'<small class="fa-pick-caption">Includes category illustrations</small>':''):'<p>Products and equipment you save will appear here.</p>')+'</section>'+
       '<section class="fa-vision-section"><h2>My service menu</h2>'+
       (vision.offerings.length?'<div class="mj-routes">'+rows(vision,c,true)+'</div>':'<p>Turn your saved picks into a named service when you’re ready.</p>')+
