@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 45,
+      "date": "2026-12-02",
+      "by": "Claude",
+      "title": "Back sits above the title in Discover",
+      "review": "founder",
+      "engine": "1.7.24",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.16",
+      "whatsNew": [
+        "On desktop, the back button in Facials, Discover (All brands, or Approach) is now above the title, the first thing on the page."
+      ],
+      "toTest": [
+        "On a computer, open Services, Facials, pick an approach and a brand. All brands should sit above Facials, Discover. Click it: you should return to the list of brands."
+      ],
+      "known": [
+        "Changing the career path you chose in the assessment from the Services list is not built yet.",
+        "My Menu does not yet lead you from suggestions to your own signature service and then packages.",
+        "Microneedling, peels, laser, injectables and body still open the older product screens."
+      ]
+    },
+    {
       "build": 44,
       "date": "2026-12-02",
       "by": "Claude",

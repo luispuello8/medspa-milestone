@@ -1070,7 +1070,8 @@ button.fd-filter-icon {flex:none;margin-left:auto;padding:0;cursor:pointer;borde
 @media (min-width:900px) {
   /* On desktop the back button sits beside the title, where she looks for it. */
   .mm-services:has(.fd-content) .c-flow-top .mmv-nav-back {display:none;}
-  .fd-content .fd-head {display:flex;align-items:center;gap:14px;}
+  /* Back sits above the title, the first thing on the page (the founder, Build 44). */
+  .fd-content .fd-head {display:flex;flex-direction:column;align-items:flex-start;gap:12px;}
   .fd-back {display:inline-flex;align-items:center;gap:6px;flex:none;min-height:40px;padding:6px 16px 6px 12px;border:1.5px solid #c9a0ad;border-radius:999px;background:#fff9f4;color:#82465d;font:650 13px/1 var(--sans);box-shadow:0 2px 8px #6b443326;cursor:pointer;}
   .fd-back span {font:400 20px/0.8 var(--sans);}
   .fd-back:focus-visible {outline:2px solid var(--mmv-deep);outline-offset:2px;}

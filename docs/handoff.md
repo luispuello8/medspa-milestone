@@ -5,6 +5,11 @@
 
 
 
+
+## Build 45 · Claude: Discover's back button above the title on desktop (the founder, December 2)
+
+The founder, on Build 44: "all brand above all". On desktop `.fd-back` is now the first thing in `.fd-head`, above "Facials · Discover" and left-aligned with it, on the brand list and inside a brand. One CSS rule; phones are unchanged.
+
 ## Build 44 · Claude: no Service options page, and the founder's notes on Build 43 (December 2)
 
 The founder, on Build 43: "this screen needs to be removed at once... if they click facials they expect the facials not this screen", plus notes on Discover, My service vision, the celebration and the treatment editor. No engine, guide or library change.
