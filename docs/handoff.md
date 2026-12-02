@@ -4,6 +4,8 @@
 
 A first personal completion opens the guide, with its PDF and a direct path to Services. My Practice reopens it. The test landing entry is /landing. The guide reads the assessed service and a published same-state price when available. Opening timing and estimates use the existing plan. No plan format change.
 
+Verified on the shared test address at `7ef9d59`. A fresh phone session completed the landing popup in Rhode Island, downloaded its PDF, opened Services with Facials selected and reopened the guide from My Practice. A desktop session in Alaska verified the no-local-price path. Returning plans reopened on Today. All 454 unit checks passed. [Build pictures](builds/24/README.md). The local publisher completed the release after the hosted workflow failed. Email delivery was unavailable.
+
 ## Services · six categories with pictures · Build 23
 
 Build 23 was released to the shared test address and verified there. [Deployment pictures and walkthroughs](builds/23/README.md). The local release command confirmed the build and tag after the hosted workflow failed. The release email was unavailable. The founder received the direct test link in chat. Shared files released.
