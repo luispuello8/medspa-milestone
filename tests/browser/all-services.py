@@ -54,7 +54,8 @@ def walk(browser, width):
         if status.input_value() == "remove":
             status.select_option("considering")
         if sid == "skin":
-            status.select_option("later")
+            status.focus()
+            status.press("End")
             expect(status).to_have_value("later")
             expect(status).to_be_focused()
             status.select_option("open")

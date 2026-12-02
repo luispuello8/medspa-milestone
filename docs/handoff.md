@@ -2,7 +2,7 @@
 
 ## Build 31 · Opening status on service cards
 
-Services now uses a labeled native status dropdown on each card. Opening with, Considering, For later and Not included use the existing intent write. Opening details is a separate action. Removing a service uses the existing confirmation. The shelf navigation uses the existing back control. Library 15 can use the next available build number.
+Services now uses a labeled native status dropdown on each card. Opening with, Considering, For later and Not included use the existing intent write. Opening details is a separate action. Removing a service uses the existing confirmation. The shelf navigation uses the existing back control. The deployed build passed the phone and desktop service-card walkthrough, including keyboard selection and focus. The older laser-budget walkthrough stops at its Filter by service step on both Build 30 and this change. Library 15 can use the next available build number.
 
 
 ## Build 30 · Test-site menu walkthrough
