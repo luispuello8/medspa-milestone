@@ -53,12 +53,12 @@ function kitContents(v,k,intent,ids){
  }
  return entries.join(' · ');
 }
-function kits(v){
+function kits(v,workspace=false){
  const choices=arr(v.kits);
  return title('Imagine · 1 of 3','Pick a starting menu.','Preview a menu to see what it includes.')+
  '<section class="mmv-kits"><h2>'+choices.length+' sample menus</h2>'+choices.map(k=>
   '<button type="button" class="mmv-kit-row" data-v-action="preview-kit" data-v-id="'+e(k.id)+'">'+kitArt(k)+
-  '<strong>'+e(kitVisuals[k.id]?.[0]||k.name)+'</strong><span>'+ (k.applied?'Applied ✓':'Preview ›')+'</span></button>').join('')+'</section>'+foot('Choose my own services','define','welcome');
+  '<strong>'+e(kitVisuals[k.id]?.[0]||k.name)+'</strong><span>'+ (k.applied?'Applied ✓':'Preview ›')+'</span></button>').join('')+'</section>'+foot('Choose my own services','define',workspace?'':'welcome');
 }
 function kitPreview(v,id){
  const k=arr(v.kits).find(row=>row.id===id);
@@ -78,7 +78,8 @@ function define(v,selectionWorkspace){
   </button>
   ${s.inVision?statusPill(s.id,s.name,s.intent):`<button type="button" class="mmv-status-add" data-v-action="status-add" data-v-id="${e(s.id)}" aria-label="Add ${e(s.name)} to my vision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>`}
  </article>`).join('');
- return title('Imagine · 1 of 3','What would you love to offer?',v.services.some(s=>s.fromAssessment)?'Your assessment choices are included.':'Select the services you envision.')+'<p class="mj-count">'+v.services.length+' services · '+v.services.filter(s=>s.inVision).length+' selected</p>'+`<div class="mmv-grid mmv-service-grid">${cards}</div>`+
+ return title('Imagine · 1 of 3','What would you love to offer?',v.services.some(s=>s.fromAssessment&&s.inVision)?'Your assessment choices are included.':'Select the services you envision.')+'<p class="mj-count">'+v.services.length+' services · '+v.services.filter(s=>s.inVision).length+' selected</p>'+`<div class="mmv-grid mmv-service-grid">${cards}</div>`+
+  (selectionWorkspace?'<button type="button" class="mmv-text mmv-sample-link" data-v-action="kits">Not sure where to start? See sample menus</button>':'')+
   foot('Personalize my services','personalize',selectionWorkspace?'':'welcome',!v.canSave);
 }
 function scopeGuidance(s) {
@@ -417,7 +418,7 @@ function celebrate(){
   actions:proceed+action('View my vision','review','',{text:true})
  });
 }
-function render(stage,v,id,brandId,modelId,section,editing=false,selectionWorkspace=false){if(stage==='celebrate')return celebrate();const pages={welcome:()=>welcome(v),kits:()=>kits(v),kitPreview:()=>kitPreview(v,id),define:()=>define(v,selectionWorkspace),service:()=>service(v,id),menuCategory:()=>menuCategory(v,id,editing),workspace:()=>workspace(v,id,editing),ownedChoice:()=>personalChoice(v,id,true),customChoice:()=>personalChoice(v,id,false),model:()=>deviceDetail(v,id,modelId),compare:()=>comparison(v,id,editing),personalize:()=>personalize(v,id,editing),products:()=>brandProducts(v,id,brandId),prices:()=>serviceMenu(v),value:()=>value(v,id),review:()=>review(v,section),celebrate};return `<div class="mmv-content">${(pages[stage]||pages.welcome)()}</div>`}
+function render(stage,v,id,brandId,modelId,section,editing=false,selectionWorkspace=false){if(stage==='celebrate')return celebrate();const pages={welcome:()=>welcome(v),kits:()=>kits(v,selectionWorkspace),kitPreview:()=>kitPreview(v,id),define:()=>define(v,selectionWorkspace),service:()=>service(v,id),menuCategory:()=>menuCategory(v,id,editing),workspace:()=>workspace(v,id,editing),ownedChoice:()=>personalChoice(v,id,true),customChoice:()=>personalChoice(v,id,false),model:()=>deviceDetail(v,id,modelId),compare:()=>comparison(v,id,editing),personalize:()=>personalize(v,id,editing),products:()=>brandProducts(v,id,brandId),prices:()=>serviceMenu(v),value:()=>value(v,id),review:()=>review(v,section),celebrate};return `<div class="mmv-content">${(pages[stage]||pages.welcome)()}</div>`}
 return {render,offerDetails,collection,modelData,components:C};
 }
 root.MMCandle01Views={create};

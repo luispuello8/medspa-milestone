@@ -2,6 +2,17 @@
 
 
 
+
+## Build 42 · Claude: the services list is the home of the Services tab (the founder, December 2)
+
+The founder, on Build 41: when every service is removed, "What would you love to offer?" is the page that should show, and it should be the main menu. No engine, guide or library change.
+
+- **Services opens on the list.** In the workspace the tab always opens on `define` ("What would you love to offer?"), saved plan or not. It no longer opens on My service vision, and it no longer resumes the last screen. My service vision is one tap away on Build My Vision.
+- **The list has no back button.** It is the home, so there is nothing behind it. In the workspace `welcome` is never painted (`paint` turns it into `define`). The sample menus the welcome page led to are a link under the list ("Not sure where to start? See sample menus", `kits`), and their back button returns to the list.
+- **An empty vision returns to the list.** `paint('offerings')` with no service in her vision and nothing saved becomes `define`: after she removes her last service, and when she taps Build My Vision with nothing chosen (a toast says "Tap + on a service to start your vision."). The empty My service vision page with two "Choose a service" buttons can no longer be reached; with saved products and no service it shows one button.
+- The list's subtitle says "Your assessment choices are included." only while one of them is still in her vision.
+- **Checked:** 475 of 475 tests; a real browser at 375, 451 and 1280 px (open Services, vision, leave and return, remove every service, vision button with nothing, sample menus and back), no page errors.
+
 ## Build 41 · Claude: one polish pass over Services, Discover, My service vision and My Menu (the founder's review of Build 39, December 2)
 
 The founder walked the flow with screenshots and asked Claude for uniformity, ease of use and navigation. No engine, guide or library change. What changed, and the rule behind each:

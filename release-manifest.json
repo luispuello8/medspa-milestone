@@ -16,6 +16,32 @@
   },
   "builds": [
     {
+      "build": 42,
+      "date": "2026-12-02",
+      "by": "Claude",
+      "title": "Services opens on What would you love to offer",
+      "review": "founder",
+      "engine": "1.7.24",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.16",
+      "whatsNew": [
+        "The Services tab now opens on What would you love to offer?, every time. It is the home of Services, so it has no back button.",
+        "My service vision is one tap away on Build My Vision. If you remove every service, you land back on What would you love to offer? instead of an empty page.",
+        "Tapping Build My Vision with nothing chosen keeps you on the list and tells you to tap + on a service.",
+        "Under the list there is a link, Not sure where to start? See sample menus. Its back button returns to the list."
+      ],
+      "toTest": [
+        "Open the test address on your phone and tap Services. You should see What would you love to offer?, with no back button.",
+        "Tap + on two services, then Build My Vision. Remove both with the x. After the second one you should be back on What would you love to offer?.",
+        "With nothing selected, tap Build My Vision. You should stay on the list and see a short note.",
+        "Go to Money, then back to Services. You should land on the list again."
+      ],
+      "known": [
+        "The list still says Imagine, 1 of 3 above the title, and still ends with Personalize my services.",
+        "Services no longer reopens the last screen you were on. It always starts from the list."
+      ]
+    },
+    {
       "build": 41,
       "date": "2026-12-02",
       "by": "Claude",

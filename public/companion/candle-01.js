@@ -112,6 +112,9 @@ function visionInNotes(sheet){
 }
 function paint(next,id,back=false,keepScroll=false){
  const v=M.vision();if(!stages.includes(next))next='welcome';
+ /* In the workspace the list of services is home (Build 42): no welcome page in front of it, and an empty vision returns to it. */
+ if(workspace && next==='welcome')next='define';
+ if(next==='offerings' && !v.services.some(s=>s.inVision) && !savedPicks(v).length)next='define';
  if(next==='facialDiscovery' && !['hands-on','device-assisted','hybrid'].includes(filter.path))next='facialApproach';
  if(['facialApproach','facialDiscovery'].includes(next)){
   if(!facial || !M.productTargets(v).some(x=>x.id==='skin'))next='define';
@@ -139,11 +142,11 @@ function paint(next,id,back=false,keepScroll=false){
    tag.innerHTML=stage==='myMenu'?'':collectionEdit?'My collection':previewable?'<button type="button" class="mmv-vision-link" data-vision-preview aria-label="My collection">My collection</button>':'Your vision';
   }
  }
- const selectionWorkspace=Boolean(workspace && stage==='define');
+ const selectionWorkspace=Boolean(workspace && (stage==='define'||stage==='kits'));
  if(workspace){
   const toolbar=workspace.querySelector('.c-flow-top');
   let back=toolbar.querySelector('.mmv-nav-back');
-  const backTo={define:['welcome','Back'],facialApproach:['define','Back to services'],facialDiscovery:['facialApproach','Change approach']}[stage];
+  const backTo={kits:['define','Back to services'],facialApproach:['define','Back to services'],facialDiscovery:['facialApproach','Change approach']}[stage];
   if(backTo && !back){
    back=root.document.createElement('button');
    back.type='button';
@@ -319,6 +322,7 @@ layer.addEventListener('click',ev=>{
  if(swipedRow && swipedRow.contains(ev.target)){ev.preventDefault();return}
  if(workspace && ev.target.closest('[data-open-vision]')){
   paint('offerings','');
+  if(stage!=='offerings')host.toast('Tap + on a service to start your vision.');
   const heading=page.querySelector('h1');heading.tabIndex=-1;heading.focus({preventScroll:true});
   return;
  }
@@ -819,7 +823,7 @@ else if(returnPoint && M.find(v,returnPoint.service)) {
  const source=button?.closest('.mmv-brand')?.querySelector('a.mmv-source');
  if(source){const details=source.closest('.mmv-brand-info');if(details)details.open=true;const more=source.closest('.mmv-extra-brands');if(more)more.open=true;source.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});source.focus({preventScroll:true})}
 } else if(menuEntry&&v.saved)paint('prices','');
-else if(workspace && v.saved)paint('offerings','');
+else if(workspace)paint('define','');
 else if(entry==='vision'&&v.saved)paint('review','');
 else if(v.saved&&(!resume||resume==='welcome'||resume==='celebrate'||resume==='review'))paint('review','');
 else if(stages.includes(resume)&&resume!=='celebrate')paint(resume,remembered);

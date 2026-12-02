@@ -1047,3 +1047,8 @@ button.fd-filter-icon {flex:none;margin-left:auto;padding:0;cursor:pointer;borde
 .fa-world-manage {justify-self:start;margin-top:10px;}
 .fa-cart-lines > .fa-pick-caption {display:block;margin-top:10px;}
 @media (min-width: 900px) {.fd-content:has(.fd-brands) .fd-head h1 span {color:#f8dfb5;}}
+
+/* ==== Build 42: the services list is home ==== */
+/* Without a back button the progress line still needs its own row under the logo. */
+.mm-services:has(.mmv-service-grid) .c-flow-top{min-height:44px}
+.mmv-sample-link{display:block;width:100%;margin:14px 0 0;text-align:center;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#95536b55}

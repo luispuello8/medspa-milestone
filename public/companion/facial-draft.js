@@ -56,7 +56,7 @@
       (count?'<button type="button" class="mmv-text fa-world-manage" data-vision-preview>Manage my collection</button>':'')+'</section>'+
       '<aside class="fa-cart-summary"><h2>Your menu</h2><dl><div><dt>Services</dt><dd>'+services.length+'</dd></div><div><dt>Products & equipment</dt><dd>'+count+'</dd></div></dl>'+
       '<p>Use these to build your treatments and set your client prices.</p>'+primary+
-      c.action(services.length?'＋ Add a service':'＋ Choose a service','define')+'</aside></div>'+
+      (vision.saved || vision.canSave?c.action('＋ Add a service','define'):'')+'</aside></div>'+
       (vision.saved?c.action('Practice details','review','',{text:true}):'')+'</div>';
   }
 
