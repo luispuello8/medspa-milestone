@@ -355,15 +355,25 @@
   .mm-services .mmv-service-card .mmv-scene {width: 100%; flex-grow: 1;}
   .mm-services .mmv-service-caption {width: 100%;}
 }
-/* A candlelit upper rim on the Services back button. */
+/* The lower half carries the mark; the full button remains easy to tap. */
 .mm-services .c-flow-top .mmv-nav-back {
-  border: 1px solid transparent;
-  background:
-    radial-gradient(ellipse at top, #fff1d8, #fffaf4 68%) padding-box,
-    conic-gradient(from 270deg, #e7d9c0, #c9a05f 65deg, #e9be77 110deg,
-      #e7d9c0 180deg, #e7e0d6 205deg 335deg, #e7d9c0) border-box;
-  box-shadow: 0 -2px 5px -1px rgb(201 160 95 / 32%);
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: transparent;
+  padding: 10px 0 0;
+  line-height: 1;
+}
+.mm-services .c-flow-top .mmv-nav-back::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 15px 2px 5px;
+  border: 1px solid #e4cda7;
+  border-radius: 3px 3px 22px 22px;
+  background: linear-gradient(#fffcf7, #fcf0da);
+  box-shadow: 0 2px 4px rgb(201 160 95 / 17%);
 }
 @media (forced-colors: active) {
-  .mm-services .c-flow-top .mmv-nav-back {border-color: ButtonText;}
+  .mm-services .c-flow-top .mmv-nav-back::before {border-color: ButtonText;}
 }
