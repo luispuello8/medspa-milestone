@@ -1,0 +1,838 @@
+{
+ "schemaVersion": "research-draft-1",
+ "title": "Face Reality: individual products for an acne-focused facial practice",
+ "researchedOn": "2026-12-01",
+ "by": "Claude",
+ "note": "Read in a real browser on December 1, 2026, one page at a time. Prices are the retail prices the brand shows publicly; the professional price needs their account. The site says products are sold to licensed skincare professionals in the United States.",
+ "sources": [
+  {
+   "id": "src:face-reality-ultra-gentle-cleanser",
+   "url": "https://facerealityskincare.com/products/ultra-gentle-cleanser?variant=19895980425305",
+   "readOn": "2026-12-01",
+   "shows": [
+    "ULTRA GENTLE GEL CLEANSER",
+    "$33.00"
+   ]
+  },
+  {
+   "id": "src:face-reality-barrier-balance-creamy-cleanser",
+   "url": "https://facerealityskincare.com/products/barrier-balance-creamy-cleanser?variant=42808571756683",
+   "readOn": "2026-12-01",
+   "shows": [
+    "BARRIER BALANCE CREAMY CLEANSER",
+    "$37.00"
+   ]
+  },
+  {
+   "id": "src:face-reality-active-clarity-gel-cleanser",
+   "url": "https://facerealityskincare.com/products/active-clarity-gel-cleanser?variant=50528667107467",
+   "readOn": "2026-12-01",
+   "shows": [
+    "ACTIVE CLARITY GEL CLEANSER",
+    "$38.00"
+   ]
+  },
+  {
+   "id": "src:face-reality-antioxidant-scrub",
+   "url": "https://facerealityskincare.com/products/antioxidant-scrub?variant=41394079924363",
+   "readOn": "2026-12-01",
+   "shows": [
+    "ANTIOXIDANT SCRUB",
+    "$34.00"
+   ]
+  },
+  {
+   "id": "src:face-reality-mandelic-face-and-body-scrub",
+   "url": "https://facerealityskincare.com/products/mandelic-face-and-body-scrub?variant=41394079858827",
+   "readOn": "2026-12-01",
+   "shows": [
+    "L-MANDELIC FACE AND BODY SCRUB",
+    "$38.00"
+   ]
+  },
+  {
+   "id": "src:face-reality-hydracalm-mask",
+   "url": "https://facerealityskincare.com/products/hydracalm-mask?variant=41394079563915",
+   "readOn": "2026-12-01",
+   "shows": [
+    "HYDRACALM MASK",
+    "$42.00"
+   ]
+  },
+  {
+   "id": "src:face-reality-soothing-clay-mask",
+   "url": "https://facerealityskincare.com/products/soothing-clay-mask?variant=41394079465611",
+   "readOn": "2026-12-01",
+   "shows": [
+    "SOOTHING CLAY MASK",
+    "$42.00"
+   ]
+  },
+  {
+   "id": "src:face-reality-8-l-mandelic-serum",
+   "url": "https://facerealityskincare.com/products/8-mandelic-serum?variant=41394080055435",
+   "readOn": "2026-12-01",
+   "shows": [
+    "8% L-MANDELIC SERUM",
+    "$44.00"
+   ]
+  },
+  {
+   "id": "src:face-reality-salicylic-serum",
+   "url": "https://facerealityskincare.com/products/salicylic-serum?variant=41394079400075",
+   "readOn": "2026-12-01",
+   "shows": [
+    "SALICYLIC+ SERUM",
+    "$34.00"
+   ]
+  },
+  {
+   "id": "src:face-reality-hydrabalance",
+   "url": "https://facerealityskincare.com/products/hydrabalance?variant=19895979540569",
+   "readOn": "2026-12-01",
+   "shows": [
+    "HYDRABALANCE GEL",
+    "$34.00"
+   ]
+  },
+  {
+   "id": "src:face-reality-clearderma-moisturizer",
+   "url": "https://facerealityskincare.com/products/clearderma-moisturizer?variant=41394079891595",
+   "readOn": "2026-12-01",
+   "shows": [
+    "CLEARDERMA MOISTURIZER",
+    "$33.00"
+   ]
+  },
+  {
+   "id": "src:face-reality-cran-peptide-cream",
+   "url": "https://facerealityskincare.com/products/cran-peptide-cream?variant=20756032061529",
+   "readOn": "2026-12-01",
+   "shows": [
+    "CRAN-PEPTIDE CREAM",
+    "$33.00"
+   ]
+  },
+  {
+   "id": "src:face-reality-daily-spf-30-plus",
+   "url": "https://facerealityskincare.com/products/daily-spf-30-plus?variant=43013423366283",
+   "readOn": "2026-12-01",
+   "shows": [
+    "DAILY SPF 30 PLUS",
+    "$36.00"
+   ]
+  },
+  {
+   "id": "src:face-reality-sulfur-spot-treatment",
+   "url": "https://facerealityskincare.com/products/sulfur-spot-treatment?variant=31556263116939",
+   "readOn": "2026-12-01",
+   "shows": [
+    "SULFUR SPOT TREATMENT",
+    "$35.00"
+   ]
+  }
+ ],
+ "products": [
+  {
+   "id": "prod:face-reality-ultra-gentle-cleanser",
+   "brand": "brand:face-reality",
+   "name": "Ultra Gentle Gel Cleanser",
+   "kind": "item",
+   "category": "cleanser",
+   "for": "Face Reality's #1 best-selling sulfate-free, antioxidant gel cleanser is the perfect way to wash away the day.",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "acne"
+   ],
+   "sources": [
+    "src:face-reality-ultra-gentle-cleanser"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 6,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:face-reality-barrier-balance-creamy-cleanser",
+   "brand": "brand:face-reality",
+   "name": "Barrier Balance Creamy Cleanser",
+   "kind": "item",
+   "category": "cleanser",
+   "for": "Experience a super hydrating boost with our Barrier Balance Creamy Cleanser.",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "acne"
+   ],
+   "sources": [
+    "src:face-reality-barrier-balance-creamy-cleanser"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 6,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:face-reality-active-clarity-gel-cleanser",
+   "brand": "brand:face-reality",
+   "name": "Active Clarity Gel Cleanser",
+   "kind": "item",
+   "category": "cleanser",
+   "for": "Active Clarity Gel Cleanser is a professional-grade, dual-action treatment cleanser that delivers a deep clean",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "acne"
+   ],
+   "sources": [
+    "src:face-reality-active-clarity-gel-cleanser"
+   ],
+   "status": "published"
+  },
+  {
+   "id": "prod:face-reality-antioxidant-scrub",
+   "brand": "brand:face-reality",
+   "name": "Antioxidant Scrub",
+   "kind": "item",
+   "category": "exfoliant",
+   "for": "A sulfate-free scrub cleanser that is ideal for anyone with skin prone to noninflamed acne and has non-sensiti",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "acne"
+   ],
+   "sources": [
+    "src:face-reality-antioxidant-scrub"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 6,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:face-reality-mandelic-face-and-body-scrub",
+   "brand": "brand:face-reality",
+   "name": "L-Mandelic Face And Body Scrub",
+   "kind": "item",
+   "category": "exfoliant",
+   "for": "Mandelic Face and Body Scrub uses L-Mandelic Acid to cleanse, exfoliate, and fight acne-causing bacteria.",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "acne"
+   ],
+   "sources": [
+    "src:face-reality-mandelic-face-and-body-scrub"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 6,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:face-reality-hydracalm-mask",
+   "brand": "brand:face-reality",
+   "name": "Hydracalm Mask",
+   "kind": "item",
+   "category": "mask",
+   "for": "The HydraCalm Mask from Face Reality Skincare provides intense hydration with ultra-soothing and calming ingre",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "acne"
+   ],
+   "sources": [
+    "src:face-reality-hydracalm-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 2.5,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:face-reality-soothing-clay-mask",
+   "brand": "brand:face-reality",
+   "name": "Soothing Clay Mask",
+   "kind": "item",
+   "category": "mask",
+   "for": "Purify and refresh your skin with our Soothing Clay Mask.",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "acne"
+   ],
+   "sources": [
+    "src:face-reality-soothing-clay-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 2.5,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:face-reality-8-l-mandelic-serum",
+   "brand": "brand:face-reality",
+   "name": "8% L-Mandelic Serum",
+   "kind": "item",
+   "category": "serum",
+   "for": "An alpha hydroxy acid serum that contains the chirally correct versions of L-Mandelic acid and L-Lactic acid f",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "acne"
+   ],
+   "sources": [
+    "src:face-reality-8-l-mandelic-serum"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 1,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:face-reality-salicylic-serum",
+   "brand": "brand:face-reality",
+   "name": "Salicylic+ Serum",
+   "kind": "item",
+   "category": "serum",
+   "for": "Salicylic+ Serum exfoliates and clears pores with beta hydroxy acid and antioxidant support.",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "acne"
+   ],
+   "sources": [
+    "src:face-reality-salicylic-serum"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 1,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:face-reality-hydrabalance",
+   "brand": "brand:face-reality",
+   "name": "Hydrabalance Gel",
+   "kind": "item",
+   "category": "moisturiser",
+   "for": "Hydrate and rebalance your skin with HydraBalance Gel.",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "acne"
+   ],
+   "sources": [
+    "src:face-reality-hydrabalance"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 1.7,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:face-reality-clearderma-moisturizer",
+   "brand": "brand:face-reality",
+   "name": "Clearderma Moisturizer",
+   "kind": "item",
+   "category": "moisturiser",
+   "for": "A soothing moisturizer and is while acclimating to benzoyl peroxide to prevent skin from becoming too dry.",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "acne"
+   ],
+   "sources": [
+    "src:face-reality-clearderma-moisturizer"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 2,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:face-reality-cran-peptide-cream",
+   "brand": "brand:face-reality",
+   "name": "Cran-Peptide Cream",
+   "kind": "item",
+   "category": "moisturiser",
+   "for": "Dry skin deserves ultra-rich moisture.",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "acne"
+   ],
+   "sources": [
+    "src:face-reality-cran-peptide-cream"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 2,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:face-reality-daily-spf-30-plus",
+   "brand": "brand:face-reality",
+   "name": "Daily SPF 30 Plus",
+   "kind": "item",
+   "category": "spf",
+   "for": "Daily SPF 30 Plus is a lightweight, broad-spectrum sunscreen with acne-supportive ingredients.",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "acne"
+   ],
+   "sources": [
+    "src:face-reality-daily-spf-30-plus"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 2,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:face-reality-sulfur-spot-treatment",
+   "brand": "brand:face-reality",
+   "name": "Sulfur Spot Treatment",
+   "kind": "item",
+   "category": "treatment",
+   "for": "Face Reality’s advanced sulfur spot treatment with 6% sulfur and peptides targets red, inflamed acne fast.",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "acne"
+   ],
+   "sources": [
+    "src:face-reality-sulfur-spot-treatment"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 1.5,
+    "unit": "oz"
+   }
+  }
+ ],
+ "offers": [
+  {
+   "id": "offer:face-reality-ultra-gentle-cleanser",
+   "product": "prod:face-reality-ultra-gentle-cleanser",
+   "seller": "brand:face-reality",
+   "market": "US",
+   "source": "src:face-reality-ultra-gentle-cleanser",
+   "variant": "6 oz",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-01",
+     "kind": "retail",
+     "amount": 33,
+     "per": "once",
+     "basis": "6 oz, retail price shown on their site; professional pricing needs their account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:face-reality-barrier-balance-creamy-cleanser",
+   "product": "prod:face-reality-barrier-balance-creamy-cleanser",
+   "seller": "brand:face-reality",
+   "market": "US",
+   "source": "src:face-reality-barrier-balance-creamy-cleanser",
+   "variant": "6 oz",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-01",
+     "kind": "retail",
+     "amount": 37,
+     "per": "once",
+     "basis": "6 oz, retail price shown on their site; professional pricing needs their account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:face-reality-active-clarity-gel-cleanser",
+   "product": "prod:face-reality-active-clarity-gel-cleanser",
+   "seller": "brand:face-reality",
+   "market": "US",
+   "source": "src:face-reality-active-clarity-gel-cleanser",
+   "variant": "Retail size",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-01",
+     "kind": "retail",
+     "amount": 38,
+     "per": "once",
+     "basis": "retail price shown on their site; professional pricing needs their account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:face-reality-antioxidant-scrub",
+   "product": "prod:face-reality-antioxidant-scrub",
+   "seller": "brand:face-reality",
+   "market": "US",
+   "source": "src:face-reality-antioxidant-scrub",
+   "variant": "6 oz",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-01",
+     "kind": "retail",
+     "amount": 34,
+     "per": "once",
+     "basis": "6 oz, retail price shown on their site; professional pricing needs their account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:face-reality-mandelic-face-and-body-scrub",
+   "product": "prod:face-reality-mandelic-face-and-body-scrub",
+   "seller": "brand:face-reality",
+   "market": "US",
+   "source": "src:face-reality-mandelic-face-and-body-scrub",
+   "variant": "6 oz",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-01",
+     "kind": "retail",
+     "amount": 38,
+     "per": "once",
+     "basis": "6 oz, retail price shown on their site; professional pricing needs their account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:face-reality-hydracalm-mask",
+   "product": "prod:face-reality-hydracalm-mask",
+   "seller": "brand:face-reality",
+   "market": "US",
+   "source": "src:face-reality-hydracalm-mask",
+   "variant": "2.5 oz",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-01",
+     "kind": "retail",
+     "amount": 42,
+     "per": "once",
+     "basis": "2.5 oz, retail price shown on their site; professional pricing needs their account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:face-reality-soothing-clay-mask",
+   "product": "prod:face-reality-soothing-clay-mask",
+   "seller": "brand:face-reality",
+   "market": "US",
+   "source": "src:face-reality-soothing-clay-mask",
+   "variant": "2.5 oz",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-01",
+     "kind": "retail",
+     "amount": 42,
+     "per": "once",
+     "basis": "2.5 oz, retail price shown on their site; professional pricing needs their account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:face-reality-8-l-mandelic-serum",
+   "product": "prod:face-reality-8-l-mandelic-serum",
+   "seller": "brand:face-reality",
+   "market": "US",
+   "source": "src:face-reality-8-l-mandelic-serum",
+   "variant": "1 oz",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-01",
+     "kind": "retail",
+     "amount": 44,
+     "per": "once",
+     "basis": "1 oz, retail price shown on their site; professional pricing needs their account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:face-reality-salicylic-serum",
+   "product": "prod:face-reality-salicylic-serum",
+   "seller": "brand:face-reality",
+   "market": "US",
+   "source": "src:face-reality-salicylic-serum",
+   "variant": "1 oz",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-01",
+     "kind": "retail",
+     "amount": 34,
+     "per": "once",
+     "basis": "1 oz, retail price shown on their site; professional pricing needs their account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:face-reality-hydrabalance",
+   "product": "prod:face-reality-hydrabalance",
+   "seller": "brand:face-reality",
+   "market": "US",
+   "source": "src:face-reality-hydrabalance",
+   "variant": "1.7 oz",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-01",
+     "kind": "retail",
+     "amount": 34,
+     "per": "once",
+     "basis": "1.7 oz, retail price shown on their site; professional pricing needs their account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:face-reality-clearderma-moisturizer",
+   "product": "prod:face-reality-clearderma-moisturizer",
+   "seller": "brand:face-reality",
+   "market": "US",
+   "source": "src:face-reality-clearderma-moisturizer",
+   "variant": "2 oz",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-01",
+     "kind": "retail",
+     "amount": 33,
+     "per": "once",
+     "basis": "2 oz, retail price shown on their site; professional pricing needs their account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:face-reality-cran-peptide-cream",
+   "product": "prod:face-reality-cran-peptide-cream",
+   "seller": "brand:face-reality",
+   "market": "US",
+   "source": "src:face-reality-cran-peptide-cream",
+   "variant": "2 oz",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-01",
+     "kind": "retail",
+     "amount": 33,
+     "per": "once",
+     "basis": "2 oz, retail price shown on their site; professional pricing needs their account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:face-reality-daily-spf-30-plus",
+   "product": "prod:face-reality-daily-spf-30-plus",
+   "seller": "brand:face-reality",
+   "market": "US",
+   "source": "src:face-reality-daily-spf-30-plus",
+   "variant": "2 oz",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-01",
+     "kind": "retail",
+     "amount": 36,
+     "per": "once",
+     "basis": "2 oz, retail price shown on their site; professional pricing needs their account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:face-reality-sulfur-spot-treatment",
+   "product": "prod:face-reality-sulfur-spot-treatment",
+   "seller": "brand:face-reality",
+   "market": "US",
+   "source": "src:face-reality-sulfur-spot-treatment",
+   "variant": "1.5 oz",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-01",
+     "kind": "retail",
+     "amount": 35,
+     "per": "once",
+     "basis": "1.5 oz, retail price shown on their site; professional pricing needs their account"
+    }
+   ],
+   "status": "published"
+  }
+ ],
+ "links": [
+  {
+   "subject": "prod:face-reality-ultra-gentle-cleanser",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [
+    "trt:acne"
+   ],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:face-reality-barrier-balance-creamy-cleanser",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [
+    "trt:acne"
+   ],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:face-reality-active-clarity-gel-cleanser",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [
+    "trt:acne"
+   ],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:face-reality-antioxidant-scrub",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [
+    "trt:acne"
+   ],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:face-reality-mandelic-face-and-body-scrub",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [
+    "trt:acne"
+   ],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:face-reality-hydracalm-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [
+    "trt:acne"
+   ],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:face-reality-soothing-clay-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [
+    "trt:acne"
+   ],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:face-reality-8-l-mandelic-serum",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [
+    "trt:acne"
+   ],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:face-reality-salicylic-serum",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [
+    "trt:acne"
+   ],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:face-reality-hydrabalance",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [
+    "trt:acne"
+   ],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:face-reality-clearderma-moisturizer",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [
+    "trt:acne"
+   ],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:face-reality-cran-peptide-cream",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [
+    "trt:acne"
+   ],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:face-reality-daily-spf-30-plus",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [
+    "trt:acne"
+   ],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:face-reality-sulfur-spot-treatment",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [
+    "trt:acne"
+   ],
+   "relation": "explore"
+  }
+ ],
+ "withheld": []
+}

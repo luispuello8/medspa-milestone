@@ -11,7 +11,9 @@ export const NEW_IN_1_7_5 = ['version', 'outside', 'estimate', 'estimatedOn', 'p
   // Added by 1.7.8, how receipts, orders at list and source-verified prices contribute to the existing total.
   'actualPaid', 'ordersAtList', 'verifiedListed', 'listedToCheck',
   // Added by 1.7.12 (register E-22): a lease says so in a field, and which services are medical lives with the services.
-  'terms', 'medical'];
+  'terms', 'medical',
+  // Added by 1.7.14 (V3 step 2): approaches on a service and a brand; what an individual product is, is for, and how much one unit holds.
+  'approaches', 'focus', 'category', 'purpose', 'quantity'];
 
 export function withoutNew(value, drop = NEW_IN_1_7_5) {
   if (Array.isArray(value)) return value.map(v => withoutNew(v, drop));

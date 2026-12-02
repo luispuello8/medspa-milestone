@@ -16,6 +16,28 @@
   },
   "builds": [
     {
+      "build": 15,
+      "date": "2026-12-01",
+      "by": "Claude",
+      "title": "Facials research underneath: approaches and Face Reality products (nothing new on screen yet)",
+      "review": "internal",
+      "engine": "1.7.14",
+      "guide": "2026-12-01.guide.21",
+      "library": "2026-12-01.library.12",
+      "whatsNew": [
+        "Library 12: fourteen individual Face Reality products (cleansers, exfoliants, masks, serums, moisturisers, SPF, a spot treatment), each with its published retail price as a reference, its purpose in the brand's words, its size, its source and the day it was read.",
+        "Guide 21: Facials declares two approaches, hands-on and device-assisted; every facial line and machine says which it serves.",
+        "Engine 1.7.14: the read side for the Services redesign (approaches with coverage, products with category and purpose, G.discover for one service by approach, shelf, brand, category and words). No new saved field. Nothing changes on screen until ChatGPT's screens read it."
+      ],
+      "toTest": [
+        "Nothing to look at yet: an internal build."
+      ],
+      "known": [
+        "Circadia and Skin Script show no product prices without a login, so no individual products of theirs are published (the founder's rule). Their lines and bundles stay as they were.",
+        "Face Reality's professional price needs their account; the retail price is shown as a reference only."
+      ]
+    },
+    {
       "build": 14,
       "date": "2026-12-01",
       "by": "ChatGPT and Claude",

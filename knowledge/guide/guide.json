@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-01.guide.20",
+  "id": "2026-12-01.guide.21",
   "reviewBy": "2027-05-29",
   "areas": [
     {
@@ -2257,7 +2257,27 @@
       "needs": "A treatment bed, products and basic supplies.",
       "icon": "face",
       "researched": true,
-      "preferNeed": "skincare"
+      "preferNeed": "skincare",
+      "approaches": [
+        {
+          "id": "hands-on",
+          "name": "Hands-on",
+          "note": "Professional skincare and manual techniques.",
+          "shelves": [
+            "skincare",
+            "essentials"
+          ]
+        },
+        {
+          "id": "device-assisted",
+          "name": "Device-assisted",
+          "note": "Facial equipment and technology.",
+          "shelves": [
+            "technology",
+            "essentials"
+          ]
+        }
+      ]
     },
     {
       "id": "micro",

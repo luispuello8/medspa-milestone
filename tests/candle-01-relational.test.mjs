@@ -365,12 +365,13 @@ test('what a number is can never be blurred', () => {
   rejects(l => { delete l.offers[0].prices[0].readOn; }, /the day it was read is required/);
   rejects(l => { l.products.find(p => p.yield).yield.basis = 'our estimate'; }, /whether the vendor stated it or a founder observed it/);
   rejects(l => { l.products.find(p => p.pack).pack = { count: 0, unit: 'kits' }; }, /pack needs a count/);
-  // A retail price, a sale and a regular price can sit side by side. Only the regular one is offered as her cost.
+  // A retail price, a sale and a regular price can sit side by side. A retail number is passed on as a reference
+  // price (V3 contract, December 1, 2026: shown as retail, never counted in her money); a professional reading replaces it.
   const lib = clone(LIBRARY);
   lib.offers.find(o => o.id === 'offer:circadia-dream').prices = [{ kind: 'retail', amount: 43, per: 'once', basis: 'Public retail price', readOn: '2026-11-30' }, { kind: 'promo', amount: 30, per: 'once', basis: 'Sale price', endsOn: '2026-12-02', readOn: '2026-11-30' }];
   assert.equal(validateLibrary(lib, CONTEXT).valid, true);
   let offer = joinLibrary(lib).brands[0].offers.find(o => o.id === 'prod:circadia-dream');
-  assert.deepEqual([offer.priceKind, offer.amount], ['retail', undefined], 'the kind is passed on, the number is not offered as her cost');
+  assert.deepEqual([offer.priceKind, offer.amount], ['retail', 43], 'the retail number is passed on as a reference, with its kind');
   lib.offers.find(o => o.id === 'offer:circadia-dream').prices.push({ kind: 'wholesale', amount: 28, per: 'once', basis: 'Professional price', readOn: '2026-12-15' });
   offer = joinLibrary(lib).brands[0].offers.find(o => o.id === 'prod:circadia-dream');
   assert.deepEqual([offer.priceKind, offer.amount, offer.priceReadOn, lib.offers.find(o => o.id === 'offer:circadia-dream').prices.length], ['wholesale', 28, '2026-12-15', 3], 'a newer reading is added, and the older ones stay as history');

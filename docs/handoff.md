@@ -1,5 +1,16 @@
 # Handoff log
 
+
+## 2026-12-01, Claude: V3 step 2, facials research and the read side (branch `claude/facials-library`, from `test` at Build 14)
+
+- **Research, read in a real browser one page at a time:** Face Reality publishes a retail price on every product page; 14 products promoted (cleansers, exfoliants, masks, serums, moisturisers, SPF, a spot treatment), each with the brand's own purpose line, size, source and the day it was read; `verify-research` found all 14 as recorded. **Circadia ("Login to View Pricing") and Skin Script ("Please login to view price and purchase") publish no product prices, so no individual products of theirs are published** (the founder's rule). Their existing records are untouched. Draft: `design/research/facials-face-reality-2026-12-01.json`.
+- **Library 12** (`scripts/library.mjs`): product kind `item` with `category`, `for`, `approaches`, optional `focus` and `quantity`; a published item must have a published price; `approaches` and `focus` on brands; a retail number is passed on as a reference (`priceKind: 'retail'`), a professional reading replaces it. Seventeen facial lines and device brands carry their approach.
+- **Guide 21:** Facials declares `approaches` (hands-on: skincare and essentials; device-assisted: technology and essentials; both may be chosen).
+- **Engine 1.7.14:** `vision.services[].approaches` (available, coverage per approach, `hybrid`; `chosen` empty until the saved field exists), `category`, `purpose`, `approaches`, `focus`, `quantity` on offers, `approaches` and `focus` on brands, and `G.discover(input, { service, approaches, shelf, brand, category, query })`: items of one service as a visitor browses them, with price kind and reference flag, provenance, stale flag, collected and shortlisted states from her plan, machines with their need, fit and supplies. Read-only. **No new saved field; nothing on screen changes.** (1.7.13 is the deferred open-item memory on its own branch.)
+- **Tests:** `tests/facials-discovery.test.mjs` (7); `npm test` 421; guide, knowledge and release checks; the 49 recorded plans build identically apart from the new fields and the fourteen new items in Face Reality's offer list. One guard in `candle-01-relational.test.mjs` was updated on purpose: a retail number is passed on as a reference, as the V3 contract says.
+- **For ChatGPT:** discovery screens can read `G.discover` now with real data; "Explore Face Reality" has fourteen real cards. Hands-on only: no machine; device-assisted: machines only. The card must say "retail price; professional pricing with your account" where `price.reference` is true.
+- **Not done:** step 3 (saved fields and writes, format bump), the collection view, offerings. Build 15 is internal and not deployed.
+
 ## December 1 · Resume‑V2, Candle 01 release verification
 
 - Branch `chatgpt/candle-01-resume-v2` checked the test merge from PR #41.

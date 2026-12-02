@@ -55,7 +55,7 @@ Under a line, a curated set of **products**, about 8 to 15, chosen for a treatme
 
 Money rule (unchanged): a product with an account or unknown price is collected and listed, and counts as unpriced, never as zero and never as a guess.
 
-Which lines to start with: the most prominent, not a thousand; a line whose products have no published price is left out until it does. What we hold today for facials: the lines and their account terms; bundles and kits (Circadia's signature-facial bundles and sample kit, Skin Script's Pro Bundles and Discovery Kit, Face Reality's training); and priced equipment. **Individual products under a line do not exist yet.** That is research (section 8).
+**Read on December 1 in a real browser:** Face Reality publishes a retail price for every product (fourteen are now in library 12); Circadia shows "Login to View Pricing" on every product page; Skin Script shows "Please login to view price and purchase". So of the three lines the founder named, only Face Reality has individual products published; the other two keep their lines, bundles and account terms as before. Which lines to start with: the most prominent, not a thousand; a line whose products have no published price is left out until it does. What we held before December 1 for facials: the lines and their account terms; bundles and kits (Circadia's signature-facial bundles and sample kit, Skin Script's Pro Bundles and Discovery Kit, Face Reality's training); and priced equipment. **Individual products under a line do not exist yet.** That is research (section 8).
 
 ## 5. Her collection (mostly exists)
 

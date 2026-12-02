@@ -64,7 +64,7 @@ Compiled for the engine: `services` (id, name, needs, researched, preferNeed, me
 
 Format levels are assigned at acceptance. Today `FORMAT = 2`. The separate open-item memory on `claude/open-item-memory` takes level 3 if accepted; the fields below take the next free level. Every new field: absent in older plans and read as empty; a plan above the engine's level is never touched (`newer`); `clean` validates and drops malformed entries. The reading rule that changes: a collected or referenced id that is no longer in the library is **kept and marked `stale: true`** in the engine's output, instead of being dropped, so her collection never loses an item silently.
 
-### 4a. Knowledge additions (library, then compile)
+### 4a. Knowledge additions (library, then compile). **Implemented for facials in library 12, guide 21, engine 1.7.14 (December 1).**
 
 - A service gains `approaches`: `[{ "id": "hands-on", "name": "Hands-on", "shelves": ["skincare", "essentials"] }, { "id": "device-assisted", "name": "Device-assisted", "shelves": ["technology", "essentials"] }]`. **Hybrid is both ids chosen, never a third record.**
 - A line, a product, a machine and a consumable gain `approaches` (a machine: `["device-assisted"]`; a hand tool: `["hands-on"]`). An optional `focus` on a line (`["acne"]`) brings it forward.
@@ -115,7 +115,7 @@ All deterministic: the same call on the same plan gives the same plan; a plan fr
 | `setOffering(p, K, patch, asOf)` | `{ id?, name, service, kind, approaches?, visit?, uses?, includes?, minutes?, amount?, status? }` | No `id`: creates `off:n` from the highest existing; with `id`: merges fields given; `kind` fixed after creation; `includes` only on a package and only treatments or enhancements; `uses` ids must be collected or canonical, unknown ones dropped on write; `amount` and `minutes` as `setPrice`; `status` `draft` or `ready` |
 | `removeOffering(p, id, asOf)` | | Removes it; packages that included it keep an unresolved reference (flagged `missing`); nothing else changes |
 
-### 4d. Reads
+### 4d. Reads. **Implemented in engine 1.7.14:** `G.discover`, `vision.services[].approaches` (available, coverage, hybrid; `chosen` stays empty until the saved field of 4b exists), `category`, `purpose`, `approaches`, `focus`, `quantity` on every offer, `approaches` and `focus` on every brand. Not yet: the collection view, offerings, the new attention items (they need 4b).
 
 - **Discovery:** `G.discover(input, { service, approaches, shelf, brand, category, query })` returns items from the canonical library only: id, name, brand, category, `for`, price (`retail` amount, `account`, `quote` or unknown), provenance (source, checkedOn), `priceStale`, `approaches`, required supporting items (from `systemSupplies`, `fits`, `includes`), and `collected` state. Filters are facts from the library; the screen never keeps a catalogue of its own.
 - **One collection view:** `guide.vision.collection` deduplicated across products (`collect`) and equipment decisions (`prefer`, `compare`, `buy`), by service, each item with `state`, `shelf`, `outOfView`, and **two separate signals**: `unavailable` (the record is no longer in the library) and `priceStale` (the record exists, its price was read too long ago). Counts per state and per shelf; `coverage` per shelf (published records, 0 is "still exploring").

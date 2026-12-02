@@ -40,7 +40,7 @@ export function buildCatalog() {
 /* The shared research library, checked and flattened. Only published records reach the engine. */
 export function buildLibrary(knowledge) {
   const library = JSON.parse(readFileSync(new URL('../knowledge/research/library.json', import.meta.url), 'utf8'));
-  const context = { ledgerIds: new Set(knowledge.catalog.records.map(r => r.id)), services: new Set(knowledge.services.map(s => s.id)), treatments: new Map(knowledge.treatments.map(t => [t.id, t.service])), needs: new Set(knowledge.needs.map(n => n.id)) };
+  const context = { ledgerIds: new Set(knowledge.catalog.records.map(r => r.id)), services: new Set(knowledge.services.map(s => s.id)), treatments: new Map(knowledge.treatments.map(t => [t.id, t.service])), approaches: new Set(knowledge.services.flatMap(s => (s.approaches || []).map(a => a.id))), needs: new Set(knowledge.needs.map(n => n.id)) };
   const checked = validateLibrary(library, context);
   if (!checked.valid) throw new Error('The research library is invalid:\n- ' + checked.errors.join('\n- '));
   return joinLibrary(library);
