@@ -76,7 +76,7 @@ function define(v){
   </button>
   ${s.inVision?'<button type="button" class="mmv-customize" data-v-action="service" data-v-id="'+e(s.id)+'" aria-label="Options for '+e(s.name)+'" title="Service options">›</button>':''}
  </article>`).join('');
- return title('Imagine · 1 of 3','What would you love to offer?',v.services.some(s=>s.fromAssessment)?'Your assessment choices are here. Select the services you envision.':'Select the services you envision.')+'<p class="mj-count">'+v.services.length+' services · '+v.services.filter(s=>s.inVision).length+' selected</p>'+`<div class="mmv-grid mmv-service-grid">${cards}</div>`+
+ return title('Imagine · 1 of 3','What would you love to offer?',v.services.some(s=>s.fromAssessment)?'Your assessment choices are included.':'Select the services you envision.')+'<p class="mj-count">'+v.services.length+' services · '+v.services.filter(s=>s.inVision).length+' selected</p>'+`<div class="mmv-grid mmv-service-grid">${cards}</div>`+
   foot('Personalize my services','personalize','welcome',!v.canSave);
 }
 function scopeGuidance(s) {

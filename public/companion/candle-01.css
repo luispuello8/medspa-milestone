@@ -273,3 +273,56 @@
 .mm-service-welcome h2 {font: 500 clamp(28px, 5vw, 38px)/1.12 var(--serif);}
 .mm-service-welcome .c-btn {width: min(100%, 320px);}
 .mm-journey-link {margin: 12px auto 30px; display: flex;}
+
+/* Imagine shares the header row with the brand on wide screens. */
+.mm-services:has(.mmv-service-grid) {
+  --services-width: 1240px;
+  max-width: var(--services-width);
+  padding-top: calc(46px + var(--safe-t));
+  padding-bottom: calc(64px + var(--safe-b));
+}
+.mm-services:has(.mmv-service-grid) .c-flow-top {
+  max-width: none;
+  padding: 0 15px;
+}
+.mm-services .mmv-content:has(.mmv-service-grid) {
+  max-width: none;
+  gap: 8px;
+  padding-top: 2px;
+}
+.mm-services .mmv-content:has(.mmv-service-grid) .mmv-head {gap: 3px;}
+.mm-services .mmv-service-grid + .mmv-foot {padding-top: 6px; padding-bottom: 4px;}
+
+@media (max-height: 740px) and (max-width: 899px) {
+  .mm-services .mmv-service-grid .mmv-scene {height: clamp(36px, calc(30dvh - 155px), 64px);}
+  .mm-services .mmv-content:has(.mmv-service-grid) {gap: 5px;}
+}
+@media (max-height: 650px) and (max-width: 599px) {
+  .mm-services .mmv-service-grid .mmv-service-card {
+    display: grid; grid-template-columns: 44px minmax(0,1fr); align-items: stretch;
+  }
+  .mm-services .mmv-service-grid .mmv-scene {height: auto; min-height: 62px;}
+  .mm-services .mmv-service-grid .mmv-check {left: 3px; right: auto; top: 3px;}
+  .mm-services .mmv-service-grid .mmv-service-caption {padding: 5px; text-align: left;}
+  .mm-services .mmv-service-grid .mmv-customize {left: 0; right: auto; bottom: 0; width: 44px; height: 44px; background: #fffaf3e8;}
+}
+@media (min-width: 900px) {
+  .mm-services:has(.mmv-service-grid) {width: 94%; padding-top: calc(10px + var(--safe-t));}
+  .mm-services:has(.mmv-service-grid) .c-flow-top {width: min(70%, 760px); height: 52px; margin: auto;}
+  .mm-services .mmv-content:has(.mmv-service-grid) {gap: clamp(8px, 1.4dvh, 16px); padding-top: 9px;}
+  .mm-services .mmv-service-grid {gap: 12px;}
+  .mm-services .mmv-service-grid .mmv-scene {height: clamp(54px, calc(47dvh - 232px), 245px);}
+  .mm-services .mmv-service-caption {min-height: 54px; padding-left: 14px;}
+  .mm-services .mmv-service-caption strong {font-size: 20px;}
+}
+@media (max-height: 650px) and (max-width: 599px) {
+  .mm-services:has(.mmv-service-grid) {padding-top: var(--safe-t);}
+  .mm-services:has(.mmv-service-grid) .c-flow-top {height: 52px; margin-left: 92px; margin-right: 78px; padding: 0 4px; justify-content: center;}
+  .mm-services:has(.mmv-service-grid) .c-segs {display: none;}
+}
+@media (min-width: 600px) and (max-width: 899px) and (max-height: 680px) {
+  .mm-services:has(.mmv-service-grid) {padding-top: var(--safe-t);}
+  .mm-services:has(.mmv-service-grid) .c-flow-top {height: 52px; margin-inline: 100px;}
+  .mm-services .mmv-service-grid {grid-template-columns: repeat(3, minmax(0,1fr));}
+  .mm-services .mmv-service-grid .mmv-scene {height: clamp(28px, calc(37dvh - 157px), 84px);}
+}
