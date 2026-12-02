@@ -1,0 +1,125 @@
+# My Menu: the engine contract for what she sees when she first opens it
+
+Claude, December 1, 2026, for the founder and ChatGPT. **Proposal, not built**, except where marked **implemented**. The founder settled the navigation: she completes My Vision in Services, Candle 01 lights, and My Menu takes Build's place in the bottom bar. My Vision holds what she can work with; My Menu turns it into offers a client can book. ChatGPT owns the screens.
+
+## 1. What the engine already supports (implemented, engine 1.7.17, plan format 4)
+
+| Need | Where |
+| --- | --- |
+| Her offers, in her words, built from her collection: `treatment`, `enhancement`, `package` | `offerings[]`; `G.setOffering`, `G.removeOffering`, `G.offeringState`; read `guide.vision.offerings[]` ([v3 coordination, 4b to 4d](candle-01-v3-coordination.md)) |
+| An offer references her picks; a pick she removes later stays referenced and is flagged, never silently repaired | `uses[].missing`, `offering-uses-missing:<id>` in `G.attention`; ids are never reused while referenced (1.7.17) |
+| Removing an offer leaves her Vision picks intact | `removeOffering` touches only `offerings` |
+| Collecting or naming changes nothing in Money | Rule M; tested in `tests/offerings.test.mjs` and `tests/services-collection.test.mjs` |
+| Published price examples with their source, only when the kind of visit and length match | `offerings[].evidence.groups[].items[].source` |
+| What is still unpriced or unconfirmed underneath an offer | `offerings[].dependsOn`, `costing` |
+| Opening a screen creates nothing | every read is a function of her plan; only a write changes it |
+
+## 2. The four menu groups, mapped to the existing kinds
+
+| Group | Meaning | Today | Gap |
+| --- | --- | --- | --- |
+| Core Services | A bookable treatment | `kind: 'treatment'` | None |
+| Enhancements | Added to a treatment in the same appointment | `kind: 'enhancement'` | None |
+| **Bundles** | **One appointment**: a treatment with enhancements, sold as one offer ("Facial + Enzyme, $115") | Not representable. A `treatment` cannot include other offers; a `package` means visits sold together | **Gap A** |
+| Packages | **Several visits sold together** ("three facials, $400") | `kind: 'package'` with `includes[].qty` as the number of visits | None |
+
+**Gap A, the only one that touches the saved format.** A bundle needs a new allowed value, `kind: 'bundle'`, with `includes` of exactly one treatment and one or more enhancements, each `qty: 1`, meaning one appointment. A package may then include treatments, enhancements and bundles; a bundle may include only treatments and enhancements; so nothing ever contains a package, and no loops are possible. An engine at format 4 would **drop** an offering with an unknown kind when it reads the plan, so this is a format change (level 5) and the founder's decision. Until then, the screens have Core Services, Enhancements and Packages; a bundle is shown as the next thing to add. Memberships wait, as asked.
+
+## 3. "Suggested from your vision" (proposed, no new saved field)
+
+**The ideas live in the knowledge, not in the code.** A `menuIdeas` list in `guide.json`, one entry per idea, so ChatGPT and research can add ideas without an engine release:
+
+```json
+{ "id": "idea:hydrating-facial", "name": "Hydrating Facial", "kind": "treatment", "service": "skin", "visit": "trt:hydrating", "approaches": ["hands-on"],
+  "needs": [{ "category": "mask" }], "also": [{ "category": "cleanser" }, { "category": "serum" }],
+  "reason": "You saved a mask; a hydrating facial is built around it." }
+{ "id": "idea:enzyme-enhancement", "name": "Enzyme Enhancement", "kind": "enhancement", "service": "skin", "needs": [{ "category": "exfoliant" }], "reason": "You saved an enzyme exfoliant." }
+{ "id": "idea:led-enhancement", "name": "LED Enhancement", "kind": "enhancement", "service": "skin", "needs": [{ "need": "led" }], "reason": "You chose an LED device." }
+{ "id": "idea:signature-facial", "name": "Signature Facial", "kind": "treatment", "service": "skin", "visit": "trt:signature", "needs": [{ "category": "cleanser" }, { "category": "mask" }], "reason": "You saved a cleanser and a mask." }
+```
+
+- `needs` must all be met by her collection (a product of that category, in any state but `later`) or her equipment planner (a model she preferred, owns, planned or committed to, for that need). `also` items are added to `uses` when she has them.
+- **A combination (facial + LED) is suggested only when the library records that pairing.** It does not today: no relation says which device goes with which treatment. So the first set has no combinations; adding one needs a `pairs-with` relation in the library, which is research, not code (**Gap B**, no format change).
+- Reason text is the idea's own words from the knowledge, shown as written; no Ember copy in the engine.
+
+**Reads.** `G.suggestions(input, { service: 'skin' })` returns, in the knowledge's order:
+
+```
+[{ id: 'idea:hydrating-facial', name: 'Hydrating Facial', kind: 'treatment', service: 'skin', visit: 'trt:hydrating',
+   uses: [{ id: 'prod:face-reality-hydracalm-mask', name: 'HydraCalm Mask', kind: 'product', why: 'needs' },
+          { id: 'prod:face-reality-ultra-gentle-cleanser', name: 'Ultra Gentle Gel Cleanser', kind: 'product', why: 'also' }],
+   reason: 'You saved a mask; a hydrating facial is built around it.', accepted: null },
+ { id: 'idea:led-enhancement', name: 'LED Enhancement', kind: 'enhancement', service: 'skin',
+   uses: [{ id: 'MMV-020', name: 'Celluma PRO Series 2', kind: 'system', why: 'needs' }], reason: 'You chose an LED device.', accepted: null }]
+```
+
+`accepted` is the id of the offering she already made from this idea, or `null`. Ideas whose `needs` she does not have are not returned (a screen that wants them can read `G.suggestions(input, { service, all: true })`, each with `missing: [...]`, for "This needs something from your collection: Add to my Vision").
+
+**Writes.**
+- **Add to menu:** `G.acceptSuggestion(p, K, 'idea:hydrating-facial', null, asOf)` creates one draft offering from the idea: its name, kind, visit, approaches and resolved `uses`, `status: 'draft'`, no price. **Accepting the same idea twice creates nothing the second time**: the engine finds the earlier offering (same service and kind, `uses` holding everything the idea resolved) and returns the plan unchanged; `G.suggestions` then shows `accepted: 'off:1'`. No new saved field: the match is derived.
+- **Customize:** `G.acceptSuggestion(p, K, ideaId, { name, uses, amount, minutes }, asOf)` creates the draft with her changes in one write. The same rule of one.
+- **Skip** is the screen's own memory (`host.keep('menu:skipped')`), not her plan; a skipped idea is not saved. If the founder wants skips to survive a change of device, that is a new saved field and his decision (**Gap C**).
+- Opening My Menu creates zero offerings: `suggestions` is a read.
+
+## 4. What depends on a Vision item (proposed, no new saved field)
+
+- `guide.vision.collection.byService[sid].items[].usedBy`: `['off:1', 'off:3']`, the offerings whose `uses` name this item (products and machines alike).
+- `G.dependents(input, 'MMV-020')` returns `[{ id: 'off:2', label: 'LED Enhancement', kind: 'enhancement' }, { id: 'off:4', label: 'Deluxe Glow Facial', kind: 'treatment' }]`, so the screen can say "This device supports LED Enhancement and Deluxe Glow Facial" before she removes it.
+- If she removes it anyway (`setPreference`, `setCandidate` or `setBuy` for a machine; `collect(id, null)` for a product), her offers and their prices stay; each shows the item as `missing`, and `offering-uses-missing:<id>` is in attention until she edits the offer. **Implemented already** for the keeping and flagging; `usedBy` and `dependents` are the addition.
+
+## 5. Money (proposed, no new saved field)
+
+- `G.scenario(input, { visits: { 'off:1': 20, 'off:2': 12 } })` returns `{ monthly: 3340, lines: [{ offering, label, amount, visits, revenue }], unpriced: ['off:3'] }`: her prices times the visits she enters, offers without a price listed as unpriced and excluded, nothing about costs. Visits are passed by the screen for the scenario; saving them is a new field and the founder's decision (**Gap D**).
+- Collecting, accepting a suggestion or naming an offer leaves `guide.money` unchanged (Rule M, implemented).
+- Unknown costs stay open (`dependsOn`, `costing: 'incomplete'`). A published price example carries its practice, city, state, source and the day it was read (`evidence.groups[].items[]`, implemented).
+- No cost per treatment is calculated: brands do not publish what one treatment uses, and we agreed never to invent it.
+
+## 6. The worked example: a cleanser, a hydrating mask and an LED device
+
+Her plan after Services: she chose hands-on and device-assisted facials, collected the Face Reality cleanser and HydraCalm mask (planned), and preferred the Celluma PRO for LED.
+
+```
+p = G.setApproaches(p, K, 'skin', ['hands-on', 'device-assisted'], D)
+p = G.collect(p, K, 'prod:face-reality-ultra-gentle-cleanser', { state: 'planned' }, D)
+p = G.collect(p, K, 'prod:face-reality-hydracalm-mask', { state: 'planned' }, D)
+p = G.setPreference(p, K, 'led', { systems: ['MMV-020'] }, D)
+```
+
+**1. She opens My Menu.** `G.suggestions(input, { service: 'skin' })`, with `p.offerings` still `[]`:
+
+```
+[ { id: 'idea:signature-facial', name: 'Signature Facial', kind: 'treatment', visit: 'trt:signature',
+    uses: [cleanser (needs), HydraCalm Mask (needs)], reason: 'You saved a cleanser and a mask.', accepted: null },
+  { id: 'idea:hydrating-facial', name: 'Hydrating Facial', kind: 'treatment', visit: 'trt:hydrating',
+    uses: [HydraCalm Mask (needs), cleanser (also)], reason: 'You saved a mask; a hydrating facial is built around it.', accepted: null },
+  { id: 'idea:led-enhancement', name: 'LED Enhancement', kind: 'enhancement',
+    uses: [Celluma PRO (needs)], reason: 'You chose an LED device.', accepted: null } ]
+```
+
+No enzyme enhancement: she has no exfoliant. No "Hydrating Facial + LED" combination: the library has no pairing on record (Gap B).
+
+**2. She taps Add to menu on Hydrating Facial.** `p = G.acceptSuggestion(p, K, 'idea:hydrating-facial', null, D)` saves:
+
+```
+{ id: 'off:1', service: 'skin', kind: 'treatment', on: '2026-12-01', name: 'Hydrating Facial', approaches: ['hands-on'],
+  visit: 'trt:hydrating', uses: ['prod:face-reality-hydracalm-mask', 'prod:face-reality-ultra-gentle-cleanser'], status: 'draft' }
+```
+
+`G.offeringState(p, 'off:1')` confirms it. `G.suggestions` now shows that idea with `accepted: 'off:1'`. Tapping Add again changes nothing. `guide.money` is unchanged.
+
+**3. She customizes LED Enhancement before saving.** `p = G.acceptSuggestion(p, K, 'idea:led-enhancement', { name: 'LED Glow Boost', amount: 25, minutes: 15 }, D)` saves `off:2` with her name and price, `uses: ['MMV-020']`.
+
+**4. Before she removes the LED device.** `G.dependents(input, 'MMV-020')` returns `[{ id: 'off:2', label: 'LED Glow Boost', kind: 'enhancement' }]`; the collection item for the Celluma shows `usedBy: ['off:2']`. The screen can say "This device supports LED Glow Boost".
+
+**5. She removes it anyway.** `p = G.setPreference(p, K, 'led', { systems: [] }, D)`. Then `guide.vision.offerings[1]` reads `{ id: 'off:2', label: 'LED Glow Boost', amount: 25, uses: [{ id: 'MMV-020', missing: true, ... }], missing: true }`, and `G.attention` holds `offering-uses-missing:off:2`. Her price stands. `G.suggestions` no longer offers the LED idea (its need is gone), and `off:2` stays hers to edit or remove.
+
+**6. A revenue scenario.** `G.scenario(input, { visits: { 'off:1': 20, 'off:2': 12 } })` gives `{ monthly: 300, lines: [...], unpriced: ['off:1'] }` until she prices the facial; with `off:1` at $125 it gives `2800`.
+
+## 7. The smallest addition the screens need, in order
+
+1. `menuIdeas` in the guide knowledge (a first set of four for facials) and `G.suggestions` with `G.acceptSuggestion`: no saved-format change.
+2. `usedBy` on collection items and `G.dependents`: no saved-format change.
+3. `G.scenario`: no saved-format change.
+4. **Gap A, `kind: 'bundle'`**: a format change, the founder's decision. **Gap B**, a `pairs-with` relation in the library for combinations: research. **Gap C** (saved skips) and **Gap D** (saved visit volumes): the founder's decision, both small.
+
+Steps 1 to 3 are one internal build. Nothing here deploys anything.
