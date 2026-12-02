@@ -16,6 +16,19 @@
   },
   "builds": [
     {
+      "build": 31,
+      "date": "2026-12-02",
+      "by": "ChatGPT",
+      "title": "Choose the opening status on each service card",
+      "review": "founder",
+      "engine": "1.7.22",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.14",
+      "whatsNew": ["Services has roomier cards with a status dropdown beneath each name. Tap the photo or title to open the service details."],
+      "toTest": ["Change Facials from Considering to Opening with or For later. Reopen Services to see the saved choice. Try Not included, then cancel the removal."],
+      "known": []
+    },
+    {
       "build": 30,
       "date": "2026-12-02",
       "by": "Claude",

@@ -70,11 +70,13 @@ function kitPreview(v,id){
   foot(k.applied?'Continue with this menu':'Use this menu',k.applied?'define':'apply-kit','kits');
 }
 function define(v,selectionWorkspace){
- const cards=v.services.map(s=>`<article class="mmv-card mmv-service-choice ${s.inVision?'is-selected':''}">
-  <button type="button" class="mmv-service-card" data-v-action="toggle-service" data-v-id="${e(s.id)}" aria-label="${e(s.name)}" title="${e(intentLabel[s.intent]||s.name)}" aria-pressed="${!!s.inVision}">
-   ${scene(s)}<span class="mmv-check" aria-hidden="true">${s.inVision?'✓':'+'}</span><span class="mmv-service-caption"><strong>${e(s.name)}</strong><small>${e(s.inVision?intentLabel[s.intent]:'Add service')}</small></span>
+ const cards=v.services.map(s=>`<article class="mmv-status-card" data-intent="${e(s.inVision?s.intent:'remove')}">
+  <button type="button" class="mmv-status-detail" data-v-action="service" data-v-id="${e(s.id)}" aria-label="Options for ${e(s.name)}">
+   ${scene(s)}<strong>${e(s.name)}</strong><span aria-hidden="true">›</span>
   </button>
-  ${s.inVision?'<button type="button" class="mmv-customize" data-v-action="service" data-v-id="'+e(s.id)+'" aria-label="Options for '+e(s.name)+'" title="Service options">›</button>':''}
+  <select class="mmv-status-select" aria-label="Opening plan for ${e(s.name)}" data-v-field="intent" data-v-id="${e(s.id)}">
+   ${Object.entries({remove:'Not included',considering:'Considering',open:'Opening with',later:'For later'}).map(([key,label])=>`<option value="${key}"${key===(s.inVision?s.intent:'remove')?' selected':''}>${label}</option>`).join('')}
+  </select>
  </article>`).join('');
  return title('Imagine · 1 of 3','What would you love to offer?',v.services.some(s=>s.fromAssessment)?'Your assessment choices are included.':'Select the services you envision.')+'<p class="mj-count">'+v.services.length+' services · '+v.services.filter(s=>s.inVision).length+' selected</p>'+`<div class="mmv-grid mmv-service-grid">${cards}</div>`+
   foot('Personalize my services','personalize',selectionWorkspace?'':'welcome',!v.canSave);

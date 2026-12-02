@@ -1,5 +1,10 @@
 # Handoff log
 
+## Build 31 · Opening status on service cards
+
+Services now uses a labeled native status dropdown on each card. Opening with, Considering, For later and Not included use the existing intent write. Opening details is a separate action. Removing a service uses the existing confirmation. The shelf navigation uses the existing back control. Library 15 can use the next available build number.
+
+
 ## Build 30 · Test-site menu walkthrough
 
 The deployed sample companion passed the six-service walkthrough at 375 and 1280 pixels. It saved a priced optional product on a facial, kept it through reload, used it in a one-visit bundle, saved a three-visit package at its own price, then completed and unlocked the menu. All 466 tests passed. The test site served build 30 with library 14. The separate login-priced skincare and Celluma expansion belongs to the next library release.

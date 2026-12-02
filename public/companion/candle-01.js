@@ -567,15 +567,6 @@ layer.addEventListener('click',ev=>{
   }
  }
  if(['brand','offer','system','reuse','inherit','later','owned'].includes(cmd)){prefAction(cmd,id);return}
- if(cmd==='toggle-service'){
-  const service=M.vision().services.find(s=>s.id===id);
-  if(!service)return;
-  const toggle=()=>writeAndRedraw(()=>M.intent(id,service.inVision?'remove':'considering'));
-  if(service.inVision && service.treatments.some(t=>t.selected)){
-   guarded('Remove '+service.name+'?', 'This also removes its selected treatments from your vision. Existing purchases stay in your plan.', 'Remove service',toggle);
-  }else toggle();
-  return;
- }
  if(cmd.startsWith('unpick-')){
   const kind=cmd.slice(7), x=M.find(M.vision(),active);
   if(x && ['brand','system','offer'].includes(kind)){
@@ -698,7 +689,7 @@ layer.addEventListener('change',ev=>{
   if(value==='remove'){
    // Restore the displayed saved selection before opening the sheet. Cancel leaves it unchanged.
    const selected=Array.from(input.options||[]).find(o=>o.defaultSelected);if(selected)input.value=selected.value;
-   guarded('Remove from your vision?','This service or treatment will be removed from your vision. Existing orders and spending stay in your plan.','Remove from vision',()=>writeAndRedraw(()=>M.intent(id,value)));return;
+   guarded('Remove from your vision?','This removes the selection and its planned treatments. Existing orders and spending stay in your plan.','Remove from vision',()=>writeAndRedraw(()=>M.intent(id,value)));return;
   }
   M.intent(id,value);redraw();return
  }

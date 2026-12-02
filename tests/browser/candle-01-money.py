@@ -85,9 +85,9 @@ def walk(browser, width):
     tab("today")
     page.locator(".cinema-cta").first.click()
     v("know").click()
-    expect(v("toggle-service", "skin")).to_have_attribute("aria-pressed", "true")
-    if v("toggle-service", "body").get_attribute("aria-pressed")=="false":
-        v("toggle-service", "body").click()
+    expect(page.get_by_label("Opening plan for Facials")).not_to_have_value("remove")
+    if page.get_by_label("Opening plan for Body treatments").input_value()=="remove":
+        page.get_by_label("Opening plan for Body treatments").select_option("considering")
     v("service", "body").click()
     page.get_by_label("Timing for Muscle stimulation").select_option("considering")
     v("first-product").click()
@@ -149,8 +149,8 @@ def walk(browser, width):
     page.evaluate("MMCompanionFlows.candle01(MMCompanionHost,'vision')")
     page.get_by_text("Practice details",exact=True).click()
     v("define").click()
-    if v("toggle-service", "body").get_attribute("aria-pressed")=="false":
-        v("toggle-service", "body").click()
+    if page.get_by_label("Opening plan for Body treatments").input_value()=="remove":
+        page.get_by_label("Opening plan for Body treatments").select_option("considering")
     v("service", "body").click()
     v("intent", "body|remove").click()
     page.locator("[data-mm-confirm=yes]").click()

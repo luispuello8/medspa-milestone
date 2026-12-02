@@ -49,9 +49,17 @@ def walk(browser, width):
     if act("know").is_visible():
         act("know").click()
     for sid, name, treatment in CASES:
-        card = act("toggle-service", sid)
-        if card.get_attribute("aria-pressed") != "true":
-            card.click()
+        card = act("service", sid)
+        status = page.get_by_role("combobox", name="Opening plan for "+name, exact=True)
+        if status.input_value() == "remove":
+            status.select_option("considering")
+        if sid == "skin":
+            status.select_option("later")
+            expect(status).to_have_value("later")
+            expect(status).to_be_focused()
+            status.select_option("open")
+            expect(status).to_have_value("open")
+            shot("opening-status")
         photo(card.locator("img"))
         act("service", sid).click()
         expect(page.get_by_role("heading", name=name, exact=True)).to_be_visible()
