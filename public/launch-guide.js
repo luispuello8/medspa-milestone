@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.16'; // 1.7.13 is the open-item memory on its own branch, deferred from V3
+  var VERSION = '1.7.17'; // 1.7.13 is the open-item memory on its own branch, deferred from V3
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var AREA_PACE_DAYS = 14; // how long one open candle usually takes, for the honest read of her opening date (companion.js says "about two weeks each")
   var arr = function (v) { return Array.isArray(v) ? v : []; };
@@ -74,6 +74,15 @@
   var OFFERING_KINDS = ['treatment', 'enhancement', 'package'], OFFERING_STATUS = ['draft', 'ready'];
   var offeringKey = function (k) { return typeof k === 'string' && /^off:[1-9][0-9]{0,3}$/.test(k); };
   var usesKey = function (k) { return productKey(k) || customKey(k) || (typeof k === 'string' && /^MMV-\d{3}$/.test(k)); };
+  /* The next number for her own entries, or for her offerings. A number stays taken while anything in her plan still
+     points at it (a facial that used a removed product, a package that included a removed treatment), so a new item
+     can never silently take a deleted item's place. Nothing new is saved for this: the references themselves hold it. */
+  function nextNumber(p, prefix) {
+    var n = 0, note = function (id) { if (typeof id === 'string' && id.indexOf(prefix) === 0) n = Math.max(n, Number(id.slice(prefix.length)) || 0); };
+    Object.keys(p.collect).forEach(note);
+    p.offerings.forEach(function (o) { note(o.id); arr(o.uses).forEach(note); arr(o.includes).forEach(function (e) { note(e.offering); }); });
+    return n + 1;
+  }
   function normalize(raw) { if (newer(raw)) return untouched(raw); var p = clean(raw); p.v = level(p); return p; }
 
   /* Keep only well-formed saved progress. Unknown or malformed entries are dropped, never trusted. */
@@ -1759,7 +1768,7 @@
       if (patch === null) { if (p.collect[id]) delete p.collect[id]; release(id); return; }
       if (!isDate(asOf)) return;
       var key = id;
-      if (id === 'my:') { var n = 0; Object.keys(p.collect).forEach(function (k) { if (customKey(k)) n = Math.max(n, Number(k.slice(3))); }); key = 'my:' + (n + 1); }
+      if (id === 'my:') key = 'my:' + nextNumber(p, 'my:');
       var was = p.collect[key] || null;
       if (!was && Object.keys(p.collect).length >= 120) return;
       var service = was ? was.service : '';
@@ -1794,7 +1803,7 @@
     Object.keys(p0.buy).forEach(function (need) { var b = p0.buy[need]; if (b && b.product && b.product !== 'other') inPlanner[b.product] = true; });
     return withProgress(p0, function (p) {
       var o = was ? p.offerings.find(function (x) { return x.id === was.id; }) : null;
-      if (!o) { var n = 0; p.offerings.forEach(function (x) { n = Math.max(n, Number(x.id.slice(4))); }); o = { id: 'off:' + (n + 1), service: service, kind: kind, on: asOf, status: 'draft' }; p.offerings.push(o); }
+      if (!o) { o = { id: 'off:' + nextNumber(p, 'off:'), service: service, kind: kind, on: asOf, status: 'draft' }; p.offerings.push(o); }
       if (name) o.name = name; else delete o.name;
       if (own(src, 'approaches')) { var ap = arr(src.approaches).filter(function (a, i, all) { return declared.indexOf(a) >= 0 && all.indexOf(a) === i; }); if (ap.length) o.approaches = ap; else delete o.approaches; }
       if (own(src, 'visit')) { var t = arr(knowledge.treatments).find(function (x) { return x.id === src.visit && x.service === service; }); if (t) o.visit = t.id; else delete o.visit; }

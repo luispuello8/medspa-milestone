@@ -3,6 +3,13 @@
 
 
 
+
+## 2026-12-01, Claude: engine 1.7.17, a new item never takes a deleted item's place (internal build 18)
+
+- **Reported by ChatGPT on Build 17, reproduced, fixed:** a package that included a deleted `off:3` could be silently filled by the next treatment created; a facial that used a removed `my:1` could silently pick up the next custom product. Cause: the next number was the highest existing one plus one, so a deleted number came back. Now `nextNumber` counts every id the plan still points at (offerings, their `uses`, their `includes`), so a number stays taken while anything references it. No new saved field.
+- **Tests:** two regressions in `tests/offerings.test.mjs`, each with save and reopen, the missing item still flagged, her $400 package price and her money intact, and the package whole again only when she chooses a replacement. `npm test` 441.
+- **UI change needed:** none. A missing part keeps showing as missing until she edits the offering.
+
 ## 2026-12-01, Claude: V3 step 4, her offerings (engine 1.7.16, plan format 4, branch `claude/facials-library`)
 
 What clients will book, in her words, built from her collection. For the Assemble screen. Her names stay private, collecting and naming never reach her money, and a package never holds a package.
