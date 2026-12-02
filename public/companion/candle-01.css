@@ -355,22 +355,22 @@
   .mm-services .mmv-service-card .mmv-scene {width: 100%; flex-grow: 1;}
   .mm-services .mmv-service-caption {width: 100%;}
 }
-/* The lower half carries the mark; the full button remains easy to tap. */
+/* Keep the tap target generous around the compact circle. */
 .mm-services .c-flow-top .mmv-nav-back {
   position: relative;
   isolation: isolate;
   border: 0;
   background: transparent;
-  padding: 10px 0 0;
+  padding: 0;
   line-height: 1;
 }
 .mm-services .c-flow-top .mmv-nav-back::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 15px 2px 5px;
+  inset: 5px;
   border: 1px solid #e4cda7;
-  border-radius: 3px 3px 22px 22px;
+  border-radius: 50%;
   background: linear-gradient(#fffcf7, #fcf0da);
   box-shadow: 0 2px 4px rgb(201 160 95 / 17%);
 }
