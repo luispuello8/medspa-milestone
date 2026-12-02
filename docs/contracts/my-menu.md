@@ -1,6 +1,6 @@
 # My Menu: the engine contract for what she sees when she first opens it
 
-Claude, December 1, 2026, for the founder and ChatGPT. **Proposal, not built**, except where marked **implemented**. The founder settled the navigation: she completes My Vision in Services, Candle 01 lights, and My Menu takes Build's place in the bottom bar. My Vision holds what she can work with; My Menu turns it into offers a client can book. ChatGPT owns the screens.
+Claude, December 1, 2026, for the founder and ChatGPT. **Proposal, not built**, except where marked **implemented**. Sections 3 and 4 are **implemented in engine 1.7.18** (no format change); their text below is the contract as built, with the differences from the first proposal called out. The founder settled the navigation: she completes My Vision in Services, Candle 01 lights, and My Menu takes Build's place in the bottom bar. My Vision holds what she can work with; My Menu turns it into offers a client can book. ChatGPT owns the screens.
 
 ## 1. What the engine already supports (implemented, engine 1.7.17, plan format 4)
 
@@ -25,15 +25,15 @@ Claude, December 1, 2026, for the founder and ChatGPT. **Proposal, not built**, 
 
 **Gap A, the only one that touches the saved format.** A bundle needs a new allowed value, `kind: 'bundle'`, with `includes` of exactly one treatment and one or more enhancements, each `qty: 1`, meaning one appointment. A package may then include treatments, enhancements and bundles; a bundle may include only treatments and enhancements; so nothing ever contains a package, and no loops are possible. An engine at format 4 would **drop** an offering with an unknown kind when it reads the plan, so this is a format change (level 5) and the founder's decision. Until then, the screens have Core Services, Enhancements and Packages; a bundle is shown as the next thing to add. Memberships wait, as asked.
 
-## 3. "Suggested from your vision" (proposed, no new saved field)
+## 3. "Suggested from your vision" (implemented, engine 1.7.18, no new saved field)
 
-**The ideas live in the knowledge, not in the code.** A `menuIdeas` list in `guide.json`, one entry per idea, so ChatGPT and research can add ideas without an engine release:
+**The ideas live in the knowledge, not in the code.** A `menuIdeas` list in `knowledge/guide/guide.json`, one entry per idea, so ChatGPT and research can add ideas without an engine release. The first set is four, for facials; `validateKnowledge` checks each (kind `treatment` or `enhancement`, a known service, a visit of that service, declared approaches, needs as `{ category }` from the product categories or `{ need }` from the needs, reason text without a price or a clearance word). **As built, the third idea is `idea:exfoliating-enhancement`, "Exfoliating Enhancement", reason "You saved an exfoliant."**, not "Enzyme Enhancement": the category `exfoliant` also holds scrubs and acid peels, and the knowledge must not call a scrub an enzyme. ChatGPT can rename it in the knowledge.
 
 ```json
 { "id": "idea:hydrating-facial", "name": "Hydrating Facial", "kind": "treatment", "service": "skin", "visit": "trt:hydrating", "approaches": ["hands-on"],
   "needs": [{ "category": "mask" }], "also": [{ "category": "cleanser" }, { "category": "serum" }],
   "reason": "You saved a mask; a hydrating facial is built around it." }
-{ "id": "idea:enzyme-enhancement", "name": "Enzyme Enhancement", "kind": "enhancement", "service": "skin", "needs": [{ "category": "exfoliant" }], "reason": "You saved an enzyme exfoliant." }
+{ "id": "idea:exfoliating-enhancement", "name": "Exfoliating Enhancement", "kind": "enhancement", "service": "skin", "needs": [{ "category": "exfoliant" }], "reason": "You saved an exfoliant." }
 { "id": "idea:led-enhancement", "name": "LED Enhancement", "kind": "enhancement", "service": "skin", "needs": [{ "need": "led" }], "reason": "You chose an LED device." }
 { "id": "idea:signature-facial", "name": "Signature Facial", "kind": "treatment", "service": "skin", "visit": "trt:signature", "needs": [{ "category": "cleanser" }, { "category": "mask" }], "reason": "You saved a cleanser and a mask." }
 ```
@@ -53,19 +53,23 @@ Claude, December 1, 2026, for the founder and ChatGPT. **Proposal, not built**, 
    uses: [{ id: 'MMV-020', name: 'Celluma PRO Series 2', kind: 'system', why: 'needs' }], reason: 'You chose an LED device.', accepted: null }]
 ```
 
-`accepted` is the id of the offering she already made from this idea, or `null`. Ideas whose `needs` she does not have are not returned (a screen that wants them can read `G.suggestions(input, { service, all: true })`, each with `missing: [...]`, for "This needs something from your collection: Add to my Vision").
+Each entry also carries `approaches` (the idea's, as declared) and `visit: ''` when the idea has none. `accepted` is the id of the offering she already made from this idea, or `null`. Ideas whose `needs` she does not have are not returned (a screen that wants them can read `G.suggestions(input, { service, all: true })`, each with `missing: [{ category } | { need }, ...]`, for "This needs something from your collection: Add to my Vision"). Without `service`, every service's ideas. A `needs` entry met by several items (two masks) lists them all, in collection order.
+
+**What "having it" means, as built.** A product of that category in her collection in any state but `later`, and not one that left the library; a machine she **preferred, owns, planned or committed to** for that need. A **shortlisted** machine is being weighed, not had, and meets nothing.
 
 **Writes.**
-- **Add to menu:** `G.acceptSuggestion(p, K, 'idea:hydrating-facial', null, asOf)` creates one draft offering from the idea: its name, kind, visit, approaches and resolved `uses`, `status: 'draft'`, no price. **Accepting the same idea twice creates nothing the second time**: the engine finds the earlier offering (same service and kind, `uses` holding everything the idea resolved) and returns the plan unchanged; `G.suggestions` then shows `accepted: 'off:1'`. No new saved field: the match is derived.
-- **Customize:** `G.acceptSuggestion(p, K, ideaId, { name, uses, amount, minutes }, asOf)` creates the draft with her changes in one write. The same rule of one.
+- **Add to menu:** `G.acceptSuggestion(p, K, 'idea:hydrating-facial', null, asOf)` creates one draft offering from the idea: its name, kind, visit, approaches and resolved `uses`, `status: 'draft'`, no price. **Accepting the same idea twice creates nothing the second time**: the engine finds the earlier offering and returns the plan unchanged; `G.suggestions` then shows `accepted: 'off:1'`. No new saved field: the match is derived.
+- **The derived match, precisely.** An offering is "the one she made from this idea" when it has the idea's service, kind and visit (an enhancement idea matches only an offering with no visit), and **each of the idea's `needs` is met by one of its `uses`, by what the knowledge says that use is** (the product's category; the need the machine's brand answers). The match reads the knowledge, not her collection, so it holds after she removes the item (the offering is then flagged `missing`, and with `all: true` the idea still shows `accepted`). Her own entries (`my:`) have no category the knowledge can vouch for and meet nothing, so a facial built only on `my:1` is never read as an idea. The earliest matching offering wins when several match.
+- **What the saved format cannot tell apart, and how it is kept safe.** An offering saves no idea id. Two ideas of the same service, kind and visit whose `needs` nest (one's needs a subset of the other's, such as an LED enhancement and an "LED and mask" enhancement) would make one offering match both, and the engine could name the wrong one. Telling them apart durably would need a saved idea id on the offering: a format change, the founder's decision. Until then **`validateKnowledge` refuses such a pair**, so the knowledge can only hold ideas the derived match distinguishes, and no ambiguous match is ever shown. The first four never collide: the two facials differ by visit, the two enhancements by need.
+- **Customize:** `G.acceptSuggestion(p, K, ideaId, { name, uses, amount, minutes }, asOf)` creates the draft with her changes in one write. The same rule of one. **Her `uses` keep every item the idea needs** (the needs are what make it that idea, and what the match recognises); what she lists is added after them, filtered as `setOffering` filters (an item not in her collection or her equipment planner is dropped). Her `name` replaces the idea's; an empty one keeps the idea's. An idea whose needs her vision does not meet, an unknown idea or a bad day creates nothing; a plan above the engine's format is returned untouched.
 - **Skip** is the screen's own memory (`host.keep('menu:skipped')`), not her plan; a skipped idea is not saved. If the founder wants skips to survive a change of device, that is a new saved field and his decision (**Gap C**).
 - Opening My Menu creates zero offerings: `suggestions` is a read.
 
-## 4. What depends on a Vision item (proposed, no new saved field)
+## 4. What depends on a Vision item (implemented, engine 1.7.18, no new saved field)
 
 - `guide.vision.collection.byService[sid].items[].usedBy`: `['off:1', 'off:3']`, the offerings whose `uses` name this item (products and machines alike).
 - `G.dependents(input, 'MMV-020')` returns `[{ id: 'off:2', label: 'LED Enhancement', kind: 'enhancement' }, { id: 'off:4', label: 'Deluxe Glow Facial', kind: 'treatment' }]`, so the screen can say "This device supports LED Enhancement and Deluxe Glow Facial" before she removes it.
-- If she removes it anyway (`setPreference`, `setCandidate` or `setBuy` for a machine; `collect(id, null)` for a product), her offers and their prices stay; each shows the item as `missing`, and `offering-uses-missing:<id>` is in attention until she edits the offer. **Implemented already** for the keeping and flagging; `usedBy` and `dependents` are the addition.
+- If she removes it anyway (`setPreference`, `setCandidate` or `setBuy` for a machine; `collect(id, null)` for a product), her offers and their prices stay; each shows the item as `missing`, and `offering-uses-missing:<id>` is in attention until she edits the offer. `dependents` still lists an offering whose use of the item is `missing`, so the screen can say it after the fact too. In the shareable copy the label is the engine's plain one ("Facial enhancement"), never her name.
 
 ## 5. Money (proposed, no new saved field)
 
@@ -117,9 +121,9 @@ No enzyme enhancement: she has no exfoliant. No "Hydrating Facial + LED" combina
 
 ## 7. The smallest addition the screens need, in order
 
-1. `menuIdeas` in the guide knowledge (a first set of four for facials) and `G.suggestions` with `G.acceptSuggestion`: no saved-format change.
-2. `usedBy` on collection items and `G.dependents`: no saved-format change.
-3. `G.scenario`: no saved-format change.
+1. **Done (1.7.18):** `menuIdeas` in the guide knowledge (a first set of four for facials) and `G.suggestions` with `G.acceptSuggestion`: no saved-format change. Tests: `tests/my-menu.test.mjs`, the worked example of section 6 end to end.
+2. **Done (1.7.18):** `usedBy` on collection items and `G.dependents`: no saved-format change.
+3. `G.scenario`: no saved-format change. Not built yet.
 4. **Gap A, `kind: 'bundle'`**: a format change, the founder's decision. **Gap B**, a `pairs-with` relation in the library for combinations: research. **Gap C** (saved skips) and **Gap D** (saved visit volumes): the founder's decision, both small.
 
 Steps 1 to 3 are one internal build. Nothing here deploys anything.

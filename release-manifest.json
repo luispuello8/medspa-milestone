@@ -16,6 +16,51 @@
   },
   "builds": [
     {
+      "build": 21,
+      "date": "2026-12-01",
+      "by": "ChatGPT and Claude",
+      "title": "My Vision and My Menu",
+      "review": "founder",
+      "engine": "1.7.18",
+      "guide": "2026-12-01.guide.22",
+      "library": "2026-12-01.library.13",
+      "whatsNew": [
+        "Swipe a service or saved pick to reveal its removal action. Add a service from My Vision.",
+        "Complete Vision to light Candle 01 and build draft offerings from your choices in My Menu.",
+        "Skincare category pictures carry through discovery, saved picks, menu ingredients, planned skincare and the downloaded opening guide."
+      ],
+      "toTest": [
+        "Try the swipe and the ×, then add a service.",
+        "Choose a hands-on facial, save a mask, complete Vision and customize a suggested facial. Reopen Money and My Menu."
+      ],
+      "known": [
+        "Manufacturer packshots require an approved local image. Other cards use labeled category illustrations.",
+        "Single-appointment bundles and task calendar integration are separate contracts."
+      ]
+    },
+    {
+      "build": 20,
+      "date": "2026-12-01",
+      "by": "Claude",
+      "title": "My Menu: suggestions from her vision, what depends on an item (engine 1.7.18, nothing new on screen yet)",
+      "review": "internal",
+      "engine": "1.7.18",
+      "guide": "2026-12-01.guide.21",
+      "library": "2026-12-01.library.13",
+      "whatsNew": [
+        "Four menu ideas for facials live in the guide knowledge (menuIdeas): a signature facial, a hydrating facial, an exfoliating enhancement and an LED enhancement. G.suggestions returns the ones her collection and equipment planner support, with the items each would use and the offering she already made from it; G.acceptSuggestion creates one draft offering from an idea, with her changes in the same write, and never a second one for the same idea.",
+        "Each collection item says which offerings use it (usedBy), and G.dependents lists them for one item, so a screen can say what removing a product or a device would touch.",
+        "No new saved field. No prices, no clinical pairings: an idea is suggested only from categories she saved and needs she chose."
+      ],
+      "toTest": [
+        "Nothing to look at yet: an internal build."
+      ],
+      "known": [
+        "Bundles (one appointment, a treatment with enhancements, one price) are not representable: a format change for the founder to decide.",
+        "A skipped idea is not saved; a skip survives only on the device."
+      ]
+    },
+    {
       "build": 19,
       "date": "2026-12-01",
       "by": "Claude",

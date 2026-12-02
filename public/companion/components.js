@@ -11,15 +11,25 @@
     const safeImage = im => im && ['own','reviewed'].includes(im.rights) && /^\/images\/[a-zA-Z0-9/_\-.]+$/.test(im.src) && !im.src.includes('..');
     const art = (r,key='skincare') => {const k=keys.has(r?.art)?r.art:keys.has(key)?key:'skincare';return `<svg class="mmv-art" viewBox="0 0 300 220" aria-hidden="true"><use href="/images/candle-01/art.svg#${k}"></use></svg>`;};
     const illustratedKeys = new Set(['skincare','kit','micro','hydro','led','supply','facial','device','education']);
-    const hasPhoto = r => safeImage(r.image) && r.image.kind !== 'brand_mark';
-    function pic(r={}, key='skincare') {
-      const category = keys.has(r.art) ? r.art : key;
-      const image = hasPhoto(r) ? r.image : illustratedKeys.has(category)
-        ? {src:'/images/candle-01/illustrations/'+category+'.webp',alt:''} : null;
+    const skincarePhotos=new Set(['cleanser','exfoliant','mask','serum','moisturiser','spf']);
+    function catalogImage(item){
+      const allowed=['product_thumbnail','exact_model_thumbnail','vendor_bundle_art'];
+      if(safeImage(item.image) && item.image.kind!=='brand_mark')return item.image;
+      return host.knowledge?.images?.[item.id]?.find(im=>allowed.includes(im.kind) && safeImage(im));
+    }
+    function pictureSource(r={},key='skincare'){
+      const category = skincarePhotos.has(r.category)?r.category:
+        r.kind==='system'?({led:'led',hydro:'hydro','micro-device':'micro'}[r.need]||r.art||'device'):
+        ['kit','bundle','sample'].includes(r.productKind || r.category || r.kind)?'kit':keys.has(r.art)?r.art:key;
+      return catalogImage(r) || (illustratedKeys.has(category) || skincarePhotos.has(category)
+        ? {src:'/images/candle-01/illustrations/'+category+'.webp',alt:''} : null);
+    }
+    function pic(r={},key='skincare'){
+      const image=pictureSource(r,key);
       const photo = image ? `<img class="mmv-real-image" src="${e(image.src)}" alt="${e(image.alt||'')}" loading="lazy" decoding="async">` : '';
       return `<span class="mmv-picture">${art(r,key)}${photo}</span>`;
     }
-    const visualLabel=(r={})=>hasPhoto(r)?(r.image.label||''):'Illustration only';
+    const visualLabel=(r={})=>{const image=catalogImage(r);return image?(image.label||''):'Illustration only'};
     const mark=(r={})=>`<span class="mmv-mark">${safeImage(r.image)&&r.image.kind==='brand_mark'?`<img src="${e(r.image.src)}" alt="" loading="lazy" decoding="async">`:''}<span>${e(r.name||'')}</span></span>`;
     const shortDate=date=>{
       if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return '';
@@ -36,7 +46,7 @@
     const metric=(value,label)=>'<div class="mj-metric"><strong>'+e(value)+'</strong><span>'+e(label)+'</span></div>';
     const route=(label,cmd,id='',detail='')=>'<button type="button" class="mj-route" data-v-action="'+e(cmd)+'" data-v-id="'+e(id)+'"><span><strong>'+e(label)+'</strong>'+(detail?'<small>'+e(detail)+'</small>':'')+'</span><span aria-hidden="true">›</span></button>';
     const segments=(choices,selected,command)=>'<div class="mj-segments" role="group" aria-label="Review sections">'+choices.map(([id,label])=>action(label,command,id,{pressed:selected===id})).join('')+'</div>';
-    return {metric,route,segments,e,pic,mark,source,action,note,visualLabel,systemPrice,offerPrice,wireImages,money,shortDate,staleNote};
+    return {metric,route,segments,e,pic,pictureSource,mark,source,action,note,visualLabel,systemPrice,offerPrice,wireImages,money,shortDate,staleNote};
   }
   root.MMCompanionUI={create,arr,ids,toggle,money};
 })(typeof window !== 'undefined' ? window : globalThis);

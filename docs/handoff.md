@@ -1,6 +1,14 @@
 # Handoff log
 
-Saved picks in the service vision use small thumbnails and short display names. Exact approved images take precedence over labeled category illustrations. Full names remain in Manage picks and in the plan.
+## Joint Services review · My Vision and My Menu
+
+On the Services review branch, Guide 22 and engine 1.7.18 feed the founder-facing Build 21. The same saved pick supplies the image for discovery, collection, menu ingredients, planned skincare and the locally downloaded opening guide. Exact approved catalog images take priority over category illustrations. The PDF omits custom product names.
+
+My Vision supports swipe or tap to reveal removal, and names any dependent offerings before confirming. Purchased and owned devices open their planner. The plus tile opens the service picker. My Menu shows saved offerings first, then eligible ideas with the knowledge reason. Creating a suggestion opens the existing editor with required ingredients selected. Price and time start undecided. A missing ingredient leads back to its shelf.
+
+The six new skincare illustrations are unbranded still lifes generated with ImageGen for their respective categories. Full product names remain in Manage picks and in the plan.
+
+Verified on `chatgpt/services-workspace` for PR 44: 451 tests passed, along with guide, knowledge and release checks. The guided browser walk passed at 375, 768 and 1280 pixels. Touch checks covered swipe, cancel, remove and reselect. The end-to-end example saved a suggested service, restored a missing ingredient, reopened the menu and downloaded the guide with the same pick imagery. The review build awaits integration and a separate deployment decision.
 
 ## Build My Vision · saved service overview
 
@@ -54,6 +62,14 @@ Ember welcomes the founder when she begins Candle 01. Her next action opens the 
 
 
 
+
+## 2026-12-01, Claude: engine 1.7.18, My Menu suggestions and dependents (internal build 20, branch `chatgpt/services-workspace`, uncommitted)
+
+- **What changed:** `docs/contracts/my-menu.md` sections 3 and 4 are built, no saved-format change. `knowledge/guide/guide.json` gains `menuIdeas` (four for facials: `idea:signature-facial`, `idea:hydrating-facial`, `idea:exfoliating-enhancement`, `idea:led-enhancement`), checked by `validateKnowledge`. `public/launch-guide.js`: `G.suggestions(input, { service?, all? })`, `G.acceptSuggestion(p, K, ideaId, custom | null, asOf)`, `G.dependents(input, itemId)`, and `usedBy: ['off:n']` on every `vision.collection` item. Whether an idea was accepted is derived (same service, kind, visit; each need met by a use, by what the knowledge says the use is); the knowledge refuses two ideas the match could confuse, so nothing ambiguous is shown. "Enzyme Enhancement" is "Exfoliating Enhancement" in the knowledge because the category holds scrubs and peels too.
+- **Not run:** this session had no shell. `npm test`, `npm run guide:check` and `node scripts/compile-guide.mjs` were **not** run. **Run the compile first**: `public/launch-guide-knowledge.js` is stale until then, and `tests/my-menu.test.mjs` says so in its first assertion. Then `npm test`.
+- **Versions:** engine 1.7.18 with a build 20 entry in `release-manifest.json`. The guide id stays `2026-12-01.guide.21` on purpose: bumping it needs the 1.7.4 baseline fixture regenerated (`node tests/fixtures/build-engine-baseline.mjs`), which also needs a shell. Whoever runs the compile decides: bump to `.22` and regenerate, or leave it.
+- **UI change needed:** none required; My Menu can now read `G.suggestions` and write `G.acceptSuggestion`. ChatGPT owns the screens.
+- **Open:** `G.scenario` (section 5); Gap A (`kind: 'bundle'`, a format change), Gap B (`pairs-with` in the library), Gaps C and D are the founder's decisions.
 
 ## 2026-12-01, Claude: library 13, Christina masks and exfoliators (internal build 19)
 

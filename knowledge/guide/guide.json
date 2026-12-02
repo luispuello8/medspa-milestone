@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-01.guide.21",
+  "id": "2026-12-01.guide.22",
   "reviewBy": "2027-05-29",
   "areas": [
     {
@@ -3023,6 +3023,47 @@
         "trt:hydro"
       ],
       "art": "body"
+    }
+  ],
+  "menuIdeas": [
+    {
+      "id": "idea:signature-facial",
+      "name": "Signature Facial",
+      "kind": "treatment",
+      "service": "skin",
+      "visit": "trt:signature",
+      "approaches": ["hands-on"],
+      "needs": [{ "category": "cleanser" }, { "category": "mask" }],
+      "reason": "You saved a cleanser and a mask."
+    },
+    {
+      "id": "idea:hydrating-facial",
+      "name": "Hydrating Facial",
+      "kind": "treatment",
+      "service": "skin",
+      "visit": "trt:hydrating",
+      "approaches": ["hands-on"],
+      "needs": [{ "category": "mask" }],
+      "also": [{ "category": "cleanser" }, { "category": "serum" }],
+      "reason": "You saved a mask; a hydrating facial is built around it."
+    },
+    {
+      "id": "idea:exfoliating-enhancement",
+      "name": "Exfoliating Enhancement",
+      "kind": "enhancement",
+      "service": "skin",
+      "approaches": ["hands-on"],
+      "needs": [{ "category": "exfoliant" }],
+      "reason": "You saved an exfoliant."
+    },
+    {
+      "id": "idea:led-enhancement",
+      "name": "LED Enhancement",
+      "kind": "enhancement",
+      "service": "skin",
+      "approaches": ["device-assisted"],
+      "needs": [{ "need": "led" }],
+      "reason": "You chose an LED device."
     }
   ]
 }

@@ -505,6 +505,25 @@
 .fa-field select,.fa-menu select {display:block;width:100%;min-height:44px;border:1px solid var(--line);border-radius:9px;background:#fffdf9;color:var(--ink);padding:8px;font-size:16px;}
 .fa-part[hidden],.fa-qty[hidden] {display:none;}
 .fa-menu {padding-bottom:20px;}
+.fa-menu-group {display:grid;gap:10px;}
+.fa-menu-group h2 {margin:0;font:600 24px/1.15 var(--serif);color:#613349;}
+.fa-idea {display:grid;grid-template-columns:minmax(72px,26%) 1fr;align-items:stretch;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:#fffaf5;}
+.fa-idea.is-featured {grid-template-columns:36% 1fr;background:#f8ede7;}
+.fa-idea>.mmv-picture {width:100%;height:100%;min-height:112px;border-radius:0;}
+.fa-idea>div {padding:14px;display:grid;gap:7px;}
+.fa-idea h3,.fa-idea p {margin:0;}
+.fa-idea h3 {font:600 23px/1.1 var(--serif);}
+.fa-idea p,.fa-origins {font-size:13px;color:var(--ink-2);}
+.fa-idea small {font-size:11px;color:#784459;}
+.fa-idea-origin {display:flex;align-items:center;gap:6px;color:var(--ink-2);font-size:12px;}
+.fa-idea-origin>.mmv-picture {width:28px;height:28px;flex:none;border-radius:7px;}
+.fa-idea button {justify-self:start;}
+.fa-offer-card {background:#fffcf8;border-radius:14px;}
+.fa-origins {padding:4px 14px 10px;}
+.fa-origins small {display:block;}
+.fa-origins .mmv-text {min-height:36px;padding:4px 7px 4px 0;text-align:left;}
+.fa-choice .fa-pick-thumb {flex:none;}
+.fa-pick-group li:focus {outline:2px solid #98536a;outline-offset:2px;}
 .fa-menu-intro {overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#fffcf8;}
 .fa-menu-intro>.mmv-picture {width:100%;height:clamp(120px,22vh,220px);border-radius:0;}
 .fa-menu-intro p {margin:0;padding:14px;}
@@ -523,6 +542,21 @@
 .fa-pick-group li small {display:block;color:var(--ink-2);font:500 11px var(--sans);}
 .fa-pick-group li .fa-pick-brand {margin-bottom:3px;color:#784459;font:650 10px/1.2 var(--sans);letter-spacing:.03em;}
 .fa-pick-group li strong {font-weight:600;}
+.fa-swipe {position:relative;overflow:hidden;touch-action:pan-y pinch-zoom;user-select:none;}
+.fa-service-pick {border:1px solid var(--line);border-radius:12px;}
+.fa-pick-group li.fa-swipe {display:block;padding:0;}
+.fa-swipe-face {position:relative;display:flex;align-items:center;gap:7px;height:100%;min-height:52px;padding:5px 24px 5px 5px;background:#faf6f0;transition:transform .18s ease;}
+.fa-service-pick .fa-swipe-face {background:#fffaf5;}
+.fa-pick-group .fa-swipe-face:has(.fa-pick-brand) {padding-right:6px;}
+.fa-swipe-face .fa-pick-brand {padding-right:18px;}
+.fa-swipe-action {position:absolute;inset:0 0 0 auto;width:72px;display:grid;place-items:center;padding:0;background:#864257;color:white;border:0;font:600 12px var(--sans);visibility:hidden;}
+.fa-swipe.is-revealed .fa-swipe-action {visibility:visible;}
+.fa-swipe.is-revealed .fa-swipe-face {transform:translateX(-72px);}
+.fa-swipe.is-revealed .fa-dismiss {visibility:hidden;}
+.fa-dismiss {position:absolute;top:0;right:0;width:26px;height:32px;display:grid;place-items:center;border:0;background:transparent;color:#795363;font:500 17px/1 var(--sans);}
+.fa-dismiss span {display:grid;place-items:center;width:17px;height:17px;border-radius:100%;background:#efdfdb;}
+.fa-add-service {min-height:42px;border:1px dashed #c9a9b1;border-radius:10px;background:#fffaf8;color:#773d55;font:600 13px var(--sans);}
+@media(prefers-reduced-motion:reduce){.fa-swipe-face{transition:none;}}
 .fa-saved-picks {border-color:#dfc9ca;}
 .fa-saved-picks .fa-vision-title {margin:-14px -14px 0;padding:2px 12px;background:#f7ece8;border-radius:14px 14px 0 0;border-bottom:1px solid #e6d4cd;gap:4px;}
 .fa-saved-picks .fa-vision-title h2 {display:flex;align-items:center;gap:5px;color:#683d4c;}
@@ -700,3 +734,4 @@
   .mm-services .fd-content {padding-top: 9px; gap: 18px;}
   .fd-brand {min-height: 84px; padding-inline: 14px;}
 }
+.fa-origins .fa-origin{display:inline-flex;align-items:center;gap:5px;margin-right:6px}.fa-origin>.mmv-picture{width:30px;height:30px;flex:none;border-radius:6px}.fa-order-pick>.mmv-picture{width:44px;height:44px;flex:none;border-radius:8px}.fa-order-pick{text-align:left;}

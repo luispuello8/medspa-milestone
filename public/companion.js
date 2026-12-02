@@ -965,6 +965,22 @@
   }
   function budgetNotices(g){var b=g.money, rows=[];if(g.menu&&g.menu.cleared)rows.push(['No opening services selected','Your original assessment choices will not return automatically. Choose your services again when you are ready.']);if((b.notResearched||[]).length)rows.push(['Research still needed',b.notResearched.join(', ')+'. These costs are not in your known total.']);(b.partial||[]).forEach(function(n){rows.push([n.title,n.cost.partial==='lease'?'Only the first payment is counted. Confirm the full lease commitment.':'Only part of this cost is counted. Confirm what else you must pay.',n.id])});(b.expired||[]).forEach(function(n){rows.push([n.title,'Your quote has expired. Ask the supplier to confirm it.',n.id])});(b.stale||[]).forEach(function(n){rows.push([n.title,'Check the listed price again. Last checked '+fmt(n.cost.checkedOn,'long')+'.',n.id])});return rows.length?'<section class="c-card m-plan"><header class="c-card-head"><h2>Before you count on this budget</h2><span>'+ (b.toCheck?esc(String(b.toCheck))+' prices to recheck':'')+'</span></header>'+rows.map(function(r){return '<div class="c-note"><p><strong>'+esc(r[0])+'</strong> '+esc(r[1])+'</p>'+(r[2]?'<button type="button" class="c-text" data-act="need" data-v="'+esc(r[2])+'">Review item</button>':'<button type="button" class="c-text" data-act="vision">Review my vision</button>')+'</div>'}).join('')+'</section>':''}
   function purchaseQueue(shop){var groups=shop.queue&&shop.queue.groups||{}, names={review:'Review first',compare:'Compare before buying',planned:'In your plan',buyWhenConvenient:'Buy when convenient',alreadyHave:'Already covered or in hand',later:'For later'};return shop.queue&&shop.queue.count?'<section class="c-card m-plan"><header class="c-card-head"><h2>What to do next</h2></header>'+shop.queue.order.map(function(key){var rows=groups[key]||[];return rows.length?'<details class="b-later"'+(key==='review'?' open':'')+'><summary>'+esc(names[key]||key)+' · '+rows.length+'</summary><div class="b-list">'+rows.map(function(r){return '<button type="button" class="m-line" data-act="need" data-v="'+esc(r.id)+'"><span class="c-row-main"><strong>'+esc(r.title)+'</strong><small>'+esc(r.why)+'</small></span>'+CHEV+'</button>'}).join('')+'</div></details>':''}).join('')+'</section>':''}
+  function visionItems(vision) {
+    var items = new Map();
+    Object.values(vision.collection.byService).forEach(function (group) {
+      group.items.forEach(function (item) { items.set(item.id,item); });
+    });
+    return Array.from(items.values());
+  }
+  function openingOrderPicks(v) {
+    var products = visionItems(v).filter(function (p) { return p.kind === 'product' && p.state === 'planned'; });
+    if (!products.length) return '';
+    var ui = window.MMCompanionUI.create(host);
+    return '<section class="c-card m-plan"><h2>Planned skincare</h2>'+products.map(function (p) {
+      var coverage = p.covered === 'uncosted' ? 'Cost still open' : p.covered ? 'Covered by your opening order estimate' : 'Cost to confirm';
+      return '<button class="m-line fa-order-pick" data-act="vision-item" data-v="'+esc(p.id)+'">'+ui.pic(p)+'<span class="c-row-main"><strong>'+esc(p.name)+'</strong><small>'+coverage+(ui.visualLabel(p)==='Illustration only'?' · Category illustration':'')+'</small></span>'+CHEV+'</button>';
+    }).join('')+'</section>';
+  }
   function buildView() {
     var g = guide(), shop = g.shop, b = g.money, room = plannable(shop), hand = room.filter(inHand).length, planned = room.filter(inPlan).length;
     var later = shop.needs.filter(function (q) { return q.tier === 'later' && q.state !== 'waits'; });
@@ -979,7 +995,7 @@
     var chips = shop.groups.map(function (gr) { return gr.needs.some(live) ? '<button type="button" class="b-chip" data-act="jump" data-v="b-' + gr.id + '">' + art(ART_FOR_GROUP[gr.id]) + esc(gr.name) + '</button>' : ''; }).join('');
     return '<div class="b-build"><header class="c-head"><p class="c-eyebrow">Build your practice</p><h1>Your opening list, as it takes shape.</h1><p class="c-lead">Made for ' + esc(serviceWords(shop)) + '. Prices are each company’s regular listed price, checked ' + esc(fmt(shop.checkedOn, 'long')) + '.</p></header>' +
       '<section class="b-summary"><div><strong>' + hand + ' of ' + room.length + '</strong><span>in hand' + (planned ? ', ' + planned + ' more in your plan' : '') + '</span></div><div><strong>' + money(b.known) + '</strong><span>' + (!b.complete || b.toCheck ? 'known so far, more to confirm' : 'spent, quoted or planned') + '</span></div>' + meter + '<p class="b-legend"><span><i class="is-on"></i>In hand</span><span><i class="is-plan"></i>In your plan</span><span><i></i>To choose</span></p></section>' +
-      budgetNotices(g) + purchaseQueue(shop) + '<nav class="b-chips" aria-label="Categories">' + chips + '</nav>' + groups +
+      budgetNotices(g) + openingOrderPicks(g.vision) + purchaseQueue(shop) + '<nav class="b-chips" aria-label="Categories">' + chips + '</nav>' + groups +
       (later.length ? '<section class="b-group"><header class="b-group-head"><h2>When you’re ready to grow</h2><span>Not needed to open</span></header><details class="b-later"><summary>' + later.length + ' add-ons we checked for later' + CHEV + '</summary><div class="b-list">' + later.map(needRow).join('') + '</div></details></section>' : '') +
       (waits.length ? '<section class="b-group"><header class="b-group-head"><h2>Waiting on your menu</h2><span>Off your budget</span></header><div class="b-list">' + waits.map(needRow).join('') + '</div></section>' : '') +
       (aside.length ? '<section class="b-group"><header class="b-group-head"><h2>Set aside</h2><span>Off your budget</span></header><div class="b-list">' + aside.map(needRow).join('') + '</div></section>' : '') + '</div>';
@@ -1405,6 +1421,31 @@
   /* ---------- her opening guide as a PDF, built by the same code the assessment uses ---------- */
   var pdfBusy = false;
   function loadScript(src) { return new Promise(function (ok, bad) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { bad(new Error('load')); }; document.head.appendChild(s); }); }
+  async function guideThumbnail(src) {
+    var image = new Image();
+    image.src = src;
+    await image.decode();
+    var size = 88, side = Math.min(image.naturalWidth,image.naturalHeight);
+    var canvas = document.createElement('canvas');
+    canvas.width = canvas.height = size;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fffaf5'; ctx.fillRect(0,0,size,size);
+    ctx.drawImage(image,(image.naturalWidth-side)/2,(image.naturalHeight-side)/2,side,side,0,0,size,size);
+    var bytes = atob(canvas.toDataURL('image/jpeg',0.8).split(',')[1]);
+    return Array.from(bytes,b=>b.charCodeAt(0).toString(16).padStart(2,'0')).join('');
+  }
+  async function addVisionPicksToGuide(model,vision) {
+    var items = visionItems(vision).filter(p=>!p.custom && !p.id.startsWith('my:'));
+    if (!items.length) return;
+    var ui = window.MMCompanionUI.create(host), photos = new Map();
+    var blocks = await Promise.all(items.map(async function (p) {
+      var src = ui.pictureSource(p)?.src;
+      if (src && !photos.has(src)) photos.set(src,guideThumbnail(src).catch(()=>null));
+      return { type:'visionPick', title:p.name || 'Unavailable item', jpeg:src ? await photos.get(src) : null,
+        text:[p.brandName,p.unavailable?'Unavailable':null,ui.visualLabel(p)==='Illustration only'?'Category illustration':null].filter(Boolean).join(' · ') };
+    }));
+    model.pages.push({id:'visionpicks',kicker:'My Vision',title:'My saved picks',blocks:blocks});
+  }
   function downloadGuide(btn) {
     if (pdfBusy) return; pdfBusy = true;
     var label = btn ? btn.innerHTML : ''; if (btn) btn.firstChild.textContent = 'Preparing your guide';
@@ -1413,11 +1454,14 @@
       var list = (html.match(/\/launch-(?:model|personalization|knowledge|engine|vendors|engine-adapter|report|pdf|guide-report)\.js\?v=\d+/g) || []);
       return list.reduce(function (chain, src) { return chain.then(function () { return loadScript(src); }); }, Promise.resolve());
     });
-    ready.then(function () {
+    ready.then(async function () {
       var M = window.MMModel, A = window.MMEngineAdapter, P = window.MMPdf, R = window.MMGuideReport, plan = real ? readPlan() : null;
       var work = plan ? copy(plan.work) : { tasks: {}, vendors: {}, costs: {}, purchases: {}, digital: {}, docs: {}, routines: {}, team: [], custom: [], inbox: [], calendar: [], seq: 0 }, canonical = null;
       try { if (A) A.prepareWork(state.answers, work); canonical = M.build(state.answers, work).canonical || null; } catch (err) { canonical = null; }
-      var data = P.buildGuide(R.model({ answers: state.answers, guide: guide(), canonical: canonical, firstName: real ? state.firstName || '' : '', sample: !real, returnUrl: 'https://app.medspamilestone.com/assessment' }));
+      var currentGuide=guide();
+      var model = R.model({ answers: state.answers, guide: currentGuide, canonical: canonical, firstName: real ? state.firstName || '' : '', sample: !real, returnUrl: 'https://app.medspamilestone.com/assessment' });
+      await addVisionPicksToGuide(model,currentGuide.vision);
+      var data=P.buildGuide(model);
       saveFile(data, 'application/pdf', real ? 'medspa-milestone-opening-guide.pdf' : 'medspa-milestone-example-guide.pdf'); toast('Your opening guide is in your downloads.');
     }).catch(function () { toast('We could not build the PDF just now. Please try again.'); }).then(function () { pdfBusy = false; if (btn) btn.innerHTML = label; });
   }
@@ -1512,6 +1556,9 @@
     G: G, knowledge: GK, logic: C, syncMenuTab: syncMenuTab, reduceMotion: reduce,
     guide: guide, today: today,
     discover: query => G.discover(engineInput(),query),
+    menuSuggestions: service => G.suggestions ? G.suggestions(engineInput(),{service}) : [],
+    menuDependents: id => G.dependents(engineInput(),id),
+    showVisionPick: id => openingServices({pickId:id}),
     collectState: id => G.collectState(state.guide,id),
     offeringState: id => G.offeringState(state.guide,id),
     transition: area => G.transition(engineInput(), area),
@@ -1562,6 +1609,7 @@
     about: aboutSheet,
     date: dateSheet,
     menu: function () { fromSheet(openingServices); },
+    'vision-item': function (id) { fromSheet(function () { openingServices({pickId:id}); }); },
     'service-menu': function () { fromSheet(function () { if (guide().vision.saved) show('myMenu'); else openingServices(); }); },
     vision: function () { fromSheet(function () { openingServices('vision'); }); },
     decide: function (v) { fromSheet(function () { decisionFlow(v); }); },

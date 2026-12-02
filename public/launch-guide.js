@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.17'; // 1.7.13 is the open-item memory on its own branch, deferred from V3
+  var VERSION = '1.7.18'; // 1.7.13 is the open-item memory on its own branch, deferred from V3. 1.7.18: My Menu suggestions, usedBy, dependents (no format change)
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var AREA_PACE_DAYS = 14; // how long one open candle usually takes, for the honest read of her opening date (companion.js says "about two weeks each")
   var arr = function (v) { return Array.isArray(v) ? v : []; };
@@ -355,6 +355,37 @@
       arr(kit.treatments).concat(arr(kit.explore), arr(kit.later)).forEach(function (tid) { if (!treatmentIds[tid] || listed.indexOf(treatmentIds[tid]) < 0) errors.push(kit.id + ': treatment ' + tid + ' is not in one of its services'); });
       if (/\b(eligible|qualif|certif|approved|licensed to)\b/i.test(kit.name + ' ' + kit.blurb + ' ' + kit.note)) errors.push(kit.id + ': a kit must not read as an eligibility statement');
     });
+    /* Ideas for her menu (docs/contracts/my-menu.md, 3). Each names what it needs from her collection or her equipment
+       planner, in categories and needs, never a specific product; its reason is shown as written. Two ideas of the same
+       service, kind and visit whose needs nest could not be told apart in a saved plan (an offering saves no idea id,
+       the match is derived from what it uses), so the knowledge refuses them: the derived match stays unambiguous. */
+    var ideaIds = Object.create(null), ideaShapes = [];
+    arr(k.menuIdeas).forEach(function (idea) {
+      if (!idea || typeof idea.id !== 'string' || idea.id.indexOf('idea:') !== 0 || !safeKey(idea.id) || ideaIds[idea.id]) { errors.push('menuIdeas: invalid or duplicate id'); return; }
+      ideaIds[idea.id] = true; text(idea.name, idea.id + ' name', 60); text(idea.reason, idea.id + ' reason', 140);
+      if (/—/.test(idea.name + ' ' + idea.reason)) errors.push(idea.id + ': no em dashes in customer copy');
+      if (/\bcomplian(t|ce)\b|\bapproved\b|\bcertified\b|\bcleared\b|\$\s?\d/i.test(idea.name + ' ' + idea.reason)) errors.push(idea.id + ': an idea states no clearance and no price');
+      if (['treatment', 'enhancement'].indexOf(idea.kind) < 0) errors.push(idea.id + ': kind must be treatment or enhancement');
+      if (!serviceIds[idea.service]) errors.push(idea.id + ': unknown service');
+      if (idea.visit !== undefined && treatmentIds[idea.visit] !== idea.service) errors.push(idea.id + ': visit is not a treatment of its service');
+      var svc = arr(k.services).find(function (sv) { return sv && sv.id === idea.service; }), declared = svc ? arr(svc.approaches).map(function (a) { return a.id; }) : [];
+      arr(idea.approaches).forEach(function (a) { if (declared.indexOf(a) < 0) errors.push(idea.id + ': unknown approach ' + a); });
+      var spec = function (s, where) {
+        if (!s || typeof s !== 'object' || Object.keys(s).length !== 1) { errors.push(where + ': a need is { category } or { need }'); return ''; }
+        if (own(s, 'category')) { if (CATEGORIES.indexOf(s.category) < 0) errors.push(where + ': unknown category ' + s.category); return 'category:' + s.category; }
+        if (own(s, 'need')) { if (!needIds[s.need]) errors.push(where + ': unknown need ' + s.need); return 'need:' + s.need; }
+        errors.push(where + ': a need is { category } or { need }'); return '';
+      };
+      if (!Array.isArray(idea.needs) || !idea.needs.length) errors.push(idea.id + ': needs required');
+      var needKeys = arr(idea.needs).map(function (s) { return spec(s, idea.id + ' needs'); }).filter(Boolean);
+      arr(idea.also).forEach(function (s) { spec(s, idea.id + ' also'); });
+      ideaShapes.push({ id: idea.id, group: idea.service + '|' + idea.kind + '|' + (idea.visit || ''), needs: needKeys });
+    });
+    ideaShapes.forEach(function (a, i) { ideaShapes.slice(i + 1).forEach(function (b) {
+      if (a.group !== b.group) return;
+      var nested = a.needs.every(function (x) { return b.needs.indexOf(x) >= 0; }) || b.needs.every(function (x) { return a.needs.indexOf(x) >= 0; });
+      if (nested) errors.push(a.id + ' and ' + b.id + ': the same service, kind and visit with nested needs cannot be told apart in a saved plan; give one a visit of its own or a need the other lacks');
+    }); });
     /* Brands to explore, public menu prices and per-visit supplies. Each carries the page it came
        from and the day we read it. An amount is never accepted without the words that say what it is. */
     var brandIds = Object.create(null);
@@ -1209,6 +1240,9 @@
         uses: uses, includes: includes, minutes: own(o, 'minutes') ? o.minutes : null, amount: own(o, 'amount') ? o.amount : null, status: o.status, on: o.on,
         evidence: matched.length ? { kind: 'examples', groups: matched } : { kind: 'none' }, dependsOn: dependsOn, costing: uncosted ? 'incomplete' : 'known', missing: uses.some(function (u) { return u.missing; }) || includes.some(function (i) { return i.missing; }) };
     });
+    /* What depends on each item in her collection (my-menu.md, 4): the offerings whose `uses` name it, products and
+       machines alike, so a screen can say what a removal would touch. Derived; nothing new is saved. */
+    Object.keys(collection.byService).forEach(function (sid) { collection.byService[sid].items.forEach(function (it) { it.usedBy = progress.offerings.filter(function (o) { return arr(o.uses).indexOf(it.id) >= 0; }).map(function (o) { return o.id; }); }); });
     var vision = {
       saved: !!progress.vision.savedOn, savedOn: progress.vision.savedOn || '', revisedOn: progress.vision.revisedOn || '', kit: progress.vision.kit || '', path: progress.vision.path || '',
       canSave: menuItems.length > 0,
@@ -1827,6 +1861,90 @@
   }
   /* What her plan says about one offering, without building anything. */
   function offeringState(raw, id) { var p = newer(raw) ? null : clean(raw), o = p && p.offerings.find(function (x) { return x.id === id; }); return o ? JSON.parse(JSON.stringify(o)) : null; }
+
+  /* ---------- My Menu: ideas suggested from her vision (docs/contracts/my-menu.md, 3 and 4) ----------
+     The ideas live in the knowledge (`menuIdeas`), not here. An idea names what it needs as a category of product or a
+     need a machine answers; it is suggested when her collection or her equipment planner meets every need. Nothing is
+     saved by reading. Accepting creates one ordinary draft offering through setOffering; no idea id is saved, so whether
+     an idea was already accepted is derived: an offering of the same service, kind and visit whose `uses` meet each of
+     the idea's needs, by what the knowledge says each use is. Two ideas this rule could confuse are refused by
+     validateKnowledge, so the derived match never names the wrong offering. */
+  var IDEA_SYSTEM_STATES = ['preferred', 'owned', 'planned', 'committed'];
+  function ideaOf(k, id) { return arr(k.menuIdeas).find(function (x) { return x && x.id === id; }) || null; }
+  /* Does an item of her collection meet a spec right now? A product of that category in any state but later;
+     a machine she preferred, owns, planned or committed to, for that need. Shortlisted is weighing, not having. */
+  function itemMeets(it, s) {
+    if (own(s, 'category')) return it.kind === 'product' && !it.unavailable && it.state !== 'later' && it.category === s.category;
+    if (own(s, 'need')) return it.kind === 'system' && it.need === s.need && IDEA_SYSTEM_STATES.indexOf(it.state) >= 0;
+    return false;
+  }
+  /* Does a saved use meet a spec, by what the knowledge says it is? Used for the derived match, so an offering made
+     from an idea is still recognised after she removes the item from her collection. Her own entries (`my:`) have no
+     category in the knowledge and never meet one. */
+  function useMeets(k, id, s) {
+    if (own(s, 'category')) { var hit = offerIndex(k)[id]; return !!hit && hit.offer.category === s.category; }
+    if (own(s, 'need')) return /^MMV-\d{3}$/.test(id) && arr(k.brands).some(function (b) { return b.key === s.need && arr(b.ledger).indexOf(id) >= 0; });
+    return false;
+  }
+  /* The offering she already made from this idea, or null. Same service, kind and visit (or none), and every need of
+     the idea met by one of its uses. The earliest such offering wins when there are several. */
+  function acceptedFor(k, p, idea) {
+    var o = p.offerings.find(function (x) {
+      if (x.service !== idea.service || x.kind !== idea.kind || (x.visit || '') !== (idea.visit || '')) return false;
+      return arr(idea.needs).every(function (s) { return arr(x.uses).some(function (id) { return useMeets(k, id, s); }); });
+    });
+    return o ? o.id : null;
+  }
+  /* What an idea resolves to against her collection: each need's items (all of them, in collection order), then the
+     `also` items she has. `missing` lists the needs nothing meets. */
+  function resolveIdea(k, items, idea) {
+    var uses = [], missing = [], seen = Object.create(null);
+    var take = function (it, why) { if (seen[it.id]) return; seen[it.id] = true; uses.push({ id: it.id, name: it.name, kind: it.kind, why: why }); };
+    arr(idea.needs).forEach(function (s) { var hits = items.filter(function (it) { return itemMeets(it, s); }); if (!hits.length) missing.push(Object.assign({}, s)); hits.forEach(function (it) { take(it, 'needs'); }); });
+    arr(idea.also).forEach(function (s) { items.filter(function (it) { return itemMeets(it, s); }).forEach(function (it) { take(it, 'also'); }); });
+    return { uses: uses, missing: missing };
+  }
+  /* Read: the ideas her vision supports, in the knowledge's order. `opts` is { service?, all? }. Without `all`, an idea
+     whose needs she does not have is left out; with it, every idea of the service is returned, each with `missing`. */
+  function suggestions(input, opts) {
+    input = obj(input); opts = obj(opts);
+    var g = built(input), k = input.knowledge, p = clean(input.progress), out = [];
+    arr(k.menuIdeas).forEach(function (idea) {
+      if (!idea || typeof idea.id !== 'string' || (opts.service && idea.service !== opts.service)) return;
+      var items = arr((g.vision.collection.byService[idea.service] || {}).items), r = resolveIdea(k, items, idea);
+      if (r.missing.length && !opts.all) return;
+      var entry = { id: idea.id, name: idea.name, kind: idea.kind, service: idea.service, visit: idea.visit || '', approaches: arr(idea.approaches).slice(), uses: r.uses, reason: idea.reason, accepted: acceptedFor(k, p, idea) };
+      if (opts.all) entry.missing = r.missing;
+      out.push(entry);
+    });
+    return out;
+  }
+  /* Write: one draft offering from an idea, through setOffering. `custom` is null, or { name, uses, amount, minutes } for
+     her changes in the same write. An idea she already accepted creates nothing (the plan comes back unchanged), as does
+     an idea whose needs her vision does not meet. Her customised `uses` keep every item the idea needs: the needs are what
+     make it that idea, and what the derived match recognises. Nothing here reaches her money (Rule M). */
+  function acceptSuggestion(raw, knowledge, ideaId, custom, asOf) {
+    var idea = ideaOf(knowledge, ideaId); if (!idea || !isDate(asOf)) return normalize(raw);
+    var p0 = normalize(raw); if (newer(raw)) return p0;
+    if (acceptedFor(knowledge, p0, idea)) return p0;
+    var items = arr((collectionOf(knowledge, p0, { needs: [] }, asOf).byService[idea.service] || {}).items), r = resolveIdea(knowledge, items, idea);
+    if (r.missing.length) return p0;
+    var src = obj(custom), needed = r.uses.filter(function (u) { return u.why === 'needs'; }).map(function (u) { return u.id; });
+    var extra = own(src, 'uses') ? arr(src.uses).filter(function (u) { return usesKey(u); }) : r.uses.filter(function (u) { return u.why === 'also'; }).map(function (u) { return u.id; });
+    var uses = needed.concat(extra).filter(function (u, i, all) { return all.indexOf(u) === i; });
+    var patch = { name: words(src.name, 60) || idea.name, service: idea.service, kind: idea.kind, uses: uses };
+    if (arr(idea.approaches).length) patch.approaches = arr(idea.approaches).slice();
+    if (idea.visit) patch.visit = idea.visit;
+    if (own(src, 'amount')) patch.amount = src.amount;
+    if (own(src, 'minutes')) patch.minutes = src.minutes;
+    return setOffering(p0, knowledge, patch, asOf);
+  }
+  /* Read: the offerings whose `uses` name one item of her vision, a product or a machine, so a screen can say what a
+     removal would touch before she removes it. */
+  function dependents(input, id) {
+    var g = built(obj(input));
+    return arr(g.vision.offerings).filter(function (o) { return o.uses.some(function (u) { return u.id === id; }); }).map(function (o) { return { id: o.id, label: o.label, kind: o.kind }; });
+  }
   /* What her plan says about one product, without building anything: null when it is not in her collection. */
   function collectState(raw, id) { var p = newer(raw) ? null : clean(raw), e = p && p.collect[id]; return e ? { id: id, state: e.state, on: e.on } : null; }
   /* Saving her starting vision lights the first candle. It records a plan, not readiness. */
@@ -2142,5 +2260,5 @@
     };
   }
 
-  return { VERSION: VERSION, FORMAT: FORMAT, newer: newer, fit: oneQuestion(fit), fitAll: oneQuestion(fitAll), relief: oneQuestion(relief), attention: oneQuestion(attention), transition: oneQuestion(transition), discover: oneQuestion(discover), emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, saveVision: saveVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setApproaches: setApproaches, collect: collect, collectState: collectState, setOffering: setOffering, removeOffering: removeOffering, offeringState: offeringState, setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: oneQuestion(preview), previewOpening: oneQuestion(previewOpening), setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
+  return { VERSION: VERSION, FORMAT: FORMAT, newer: newer, fit: oneQuestion(fit), fitAll: oneQuestion(fitAll), relief: oneQuestion(relief), attention: oneQuestion(attention), transition: oneQuestion(transition), discover: oneQuestion(discover), emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, saveVision: saveVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setApproaches: setApproaches, collect: collect, collectState: collectState, setOffering: setOffering, removeOffering: removeOffering, offeringState: offeringState, suggestions: oneQuestion(suggestions), acceptSuggestion: acceptSuggestion, dependents: oneQuestion(dependents), setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: oneQuestion(preview), previewOpening: oneQuestion(previewOpening), setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
 });

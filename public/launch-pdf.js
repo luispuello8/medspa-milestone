@@ -231,6 +231,7 @@ function makeGuide(source,pageOf){
   y-=20;
  }
  function height(b){
+  if(b.type==='visionPick')return Math.max(58,16+h(b.title,W-64,13,'B',16)+h(b.text,W-64,10,'R',14));
   if(b.type==='box')return 22+(b.label?15:0)+h(b.text,W-40,11.2,'R',16)+16+12;
   if(b.type==='check')return h(b.title,W-34,12.2,'B',16)+h(b.text,W-34,10.4,'R',15)+(b.meta?14:0)+linkRows(b.links,W-34)+20;
   if(b.type==='num')return Math.max(26,h(b.title,W-52,12.2,'B',16)+h(b.text,W-52,10.4,'R',15)+linkRows(b.links,W-52))+20;
@@ -249,7 +250,13 @@ function makeGuide(source,pageOf){
  function cardHeight(c){var cw=(W-14)/2;return 18+20+h(c.title,cw-36,13.2,'B',17)+6+c.items.reduce(function(n,t){return n+h(t,cw-52,10,'R',14)+5;},0)+14;}
  function draw(b){
   var top=y,total=height(b),yy;
-  if(b.type==='box'){
+  if(b.type==='visionPick'){
+   if(typeof b.jpeg==='string' && b.jpeg.length<100000 && /^[0-9a-f]+$/.test(b.jpeg)){
+    page.stream+='q 44 0 0 44 '+L+' '+f(y-38)+' cm BI /W 88 /H 88 /CS /RGB /BPC 8 /F [/AHx /DCT] ID\n'+b.jpeg+'>\nEI Q\n';
+   }
+   var nameHeight=para(b.title,L+56,y,W-64,13,'B',C.ink,16);
+   para(b.text,L+56,y-nameHeight-3,W-64,10,'R',C.muted,14);
+  }else if(b.type==='box'){
    var bh=total-12,solid=b.tone==='solid';round(L,y-bh,W,bh,8,solid?G.deep:b.tone==='sage'?G.pale:G.blush);
    yy=y-22;if(b.label){txt(String(b.label).toUpperCase(),L+18,yy,8,'B',solid?C.white:C.ink);yy-=17;}
    para(b.text,L+18,yy,W-40,11.2,'R',solid?C.white:C.ink,16);

@@ -9,16 +9,6 @@
   const kindLabels = { line: 'Individual products', sample: 'Samples', kit: 'Kits', bundle: 'Bundles', cleanser: 'Cleansers', exfoliant: 'Exfoliants', mask: 'Masks', serum: 'Serums', moisturiser: 'Moisturizers', spf: 'SPF', treatment: 'Treatments' };
   const pageSize = 5;
   const isSkincareProduct = item => item.kind === 'product' && ['item','line','sample','kit','bundle'].includes(item.productKind);
-  const categoryIcons = {
-    cleanser:'M13 10V6h9l3 2M12 10h6v4h-6z M11 14h8a2 2 0 0 1 2 2v10H9V16a2 2 0 0 1 2-2z M12 20h6',
-    mask:'M6 13h20v4H6z M8 17v6a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-6 M13 21h6',
-    serum:'M18 7l3-3a2 2 0 0 1 3 3l-3 3 M15 8l7 7 M16 10L6 20l-1 5 5-1 10-10 M10 19l3 3',
-    exfoliant:'M9 7h14l-2 16H11z M11 23h10v3H11z M13 12h.1m4 2h.1m2-3h.1m-5 6h.1',
-    spf:'M21 16a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M16 5v3m0 16v3M5 16h3m16 0h3M8 8l2 2m12 12 2 2m0-16-2 2M10 22l-2 2',
-    kit:'M5 13l11-6 11 6-11 6z M5 13v10l11 6 11-6V13 M16 19v10 M11 10l11 6',
-    skincare:'M16 5c-3 5-9 10-9 15a9 9 0 0 0 18 0c0-5-6-10-9-15z M12 21a4 4 0 0 0 4 4'
-  };
-
   function create(host, model, components) {
     const { e, action, pic, mark, visualLabel, offerPrice, systemPrice, source } = components;
     const collectLabel = collected => collected ? '✓ Collected' : 'Add to collection';
@@ -129,8 +119,7 @@
       const rows=matching.map((item,index)=>{
         const category=keyOf(item);
         const iconKey=({moisturiser:'mask',bundle:'kit'})[category] || category;
-        const thumb=item.image && item.image.kind!=='brand_mark' && ['own','reviewed'].includes(item.image.rights) ? pic(item) :
-          '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(categoryIcons[iconKey]||categoryIcons.skincare)+'"/></svg>';
+        const thumb=pic(item,artKey(item));
         const categoryLabel=({line:'',item:'',spf:'SPF',moisturiser:'Moisturizer'})[category] ?? category;
         const size=item.quantity && item.quantity.amount+' '+item.quantity.unit;
         const meta=[categoryLabel,size].filter(Boolean).join(' · ');
@@ -141,7 +130,7 @@
           '<span class="fd-category-icon" data-category="'+e(iconKey)+'" aria-hidden="true">'+thumb+'</span>'+
           '<span class="fd-saved-name"><small>'+e(item.brandName)+'</small><strong>'+e(item.name||'Unavailable product')+'</strong>'+(meta?'<span>'+e(meta)+'</span>':'')+'</span>'+
           (item.price.reference && item.price.amount!=null?'<span class="fd-summary-price"><small>Retail</small>'+e(components.money(item.price.amount))+'</span>':'')+'</summary>'+
-          '<div class="fd-saved-body">'+(item.purpose?'<p class="fd-product-purpose">'+e(item.purpose.length===110 && !/[.!?]$/.test(item.purpose)?item.purpose.replace(/\s+\S*$/,'')+'…':item.purpose)+'</p>':'')+
+          '<div class="fd-saved-body">'+(visualLabel(item)==='Illustration only'?'<small>Category illustration</small>':'')+(item.purpose?'<p class="fd-product-purpose">'+e(item.purpose.length===110 && !/[.!?]$/.test(item.purpose)?item.purpose.replace(/\s+\S*$/,'')+'…':item.purpose)+'</p>':'')+
           '<div class="fd-price-details">'+(item.unavailable?'<p>This saved product is no longer in the library.</p>':price)+
           (item.covered?'<small>'+e(item.covered==='uncosted'?'Planned · Cost still open':'Planned · Covered by your opening order')+'</small>':'')+components.staleNote(item.priceStale,item.checkedOn,'Price')+
           '<div class="fd-saved-source">'+source(item.source,'Official product page',item.checkedOn)+'</div>'+

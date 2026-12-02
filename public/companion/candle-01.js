@@ -118,12 +118,12 @@ function paint(next,id,back=false,keepScroll=false){
    back.dataset.destination=backTo[0];back.setAttribute('aria-label',backTo[1]);back.title=backTo[1];
   }else if(back)back.remove();
  }
- const html=stage==='myMenu'?root.MMFacialDraft.serviceMenu(v,C):
+ const html=stage==='myMenu'?root.MMFacialDraft.serviceMenu(v,C,v.services.filter(s=>s.inVision).flatMap(s=>host.menuSuggestions(s.id))):
    stage==='celebrate' && workspace?root.MMCandleCeremony.render(host,{
     litId:'menu',kicker:'Candle 01 complete',heading:'Your vision is saved.',
     description:'Let’s turn your picks into services your clients can book.',road:host.logic.road(host.guide()),guided:true,
     actions:C.action('Open My Menu','open-menu','',{primary:true})+C.action('Maybe later','pause','',{text:true})
-   }):stage==='offerings'?root.MMFacialDraft.menu(v,C,savedPicks(v),host.knowledge.images):stage==='facialApproach'?facial.approach():
+   }):stage==='offerings'?root.MMFacialDraft.menu(v,C,savedPicks(v)):stage==='facialApproach'?facial.approach():
    stage==='facialDiscovery'?facial.discovery(v,filter):V.render(stage,v,active,productBrand,modelId,reviewSection,!!collectionEdit,selectionWorkspace);
  if(same&&keepScroll){
   const top=page.scrollTop,rail=page.querySelector('.mmv-rail'),left=rail?.scrollLeft||0,focus=root.document.activeElement;
@@ -188,9 +188,17 @@ function quickState(button,saved){
  button.textContent=saved?'✓':'+';
  button.setAttribute('aria-label',(saved?'Remove ':'Add ')+button.dataset.name+(saved?' from ':' to ')+button.dataset.destination);
 }
-function toggleFacialItem(id,button){
+function dependencyMessage(id){
+ const offers=host.menuDependents(id);
+ return offers.length?'Used by '+offers.map(o=>o.label).join(', ')+'. Removing it will flag the missing item in your menu.':'';
+}
+function toggleFacialItem(id,button,confirmed=false){
  if(!host.canWrite())return;
  const wasCollected=button.getAttribute('aria-pressed')==='true';
+ if(wasCollected && !confirmed){
+  const warning=dependencyMessage(id);
+  if(warning){guarded('Remove this product?',warning,'Remove product',()=>toggleFacialItem(id,button,true));return}
+ }
  const updated=M.write('collect',id,wasCollected?null:{service:'skin',state:'interested'});
  const collected=!!host.collectState(id);
  // An older preference has no collectState entry. Its removal also has to release the old pick.
@@ -240,6 +248,31 @@ function prefAction(cmd,id){
  }
  finish();
 }
+let gesture=null,revealed=null;
+function revealRow(row){
+ if(revealed){
+  revealed.classList.remove('is-revealed');
+  const button=revealed.querySelector('.fa-swipe-action');button.tabIndex=-1;button.setAttribute('aria-hidden','true');
+ }
+ revealed=row;
+ if(row){
+  row.classList.add('is-revealed');
+  const button=row.querySelector('.fa-swipe-action');button.tabIndex=0;button.removeAttribute('aria-hidden');
+ }
+}
+layer.addEventListener('pointerdown',ev=>{
+ const row=ev.target.closest('.fa-swipe');
+ if(revealed && revealed!==row)revealRow(null);
+ gesture=row && ev.isPrimary && ev.button===0?{row,x:ev.clientX,y:ev.clientY,id:ev.pointerId}:null;
+});
+layer.addEventListener('pointercancel',()=>{gesture=null});
+layer.addEventListener('pointerup',ev=>{
+ if(!gesture || gesture.id!==ev.pointerId)return;
+ const {row,x,y}=gesture;gesture=null;
+ const dx=ev.clientX-x;
+ if(Math.abs(dx)>36 && Math.abs(dx)>Math.abs(ev.clientY-y)*1.4)revealRow(dx<0?row:null);
+});
+layer.addEventListener('keydown',ev=>{if(ev.key==='Escape' && revealed){const row=revealed;revealRow(null);row.querySelector('.fa-dismiss').focus();}});
 layer.addEventListener('click',ev=>{
  if(workspace && ev.target.closest('[data-open-vision]')){
   paint('offerings','');
@@ -286,7 +319,7 @@ layer.addEventListener('click',ev=>{
    const item=event.target.closest('[data-v-action]');if(!item)return;
    const {vAction:cmd,vId:id}=item.dataset;
    if(cmd==='remove-collected'){
-    host.confirmSheet({title:'Remove this product?',message:'Treatments that use it will flag the missing product.',acceptLabel:'Remove product',cancelLabel:'Keep product'},ok=>{
+    host.confirmSheet({title:'Remove this product?',message:dependencyMessage(id)||'Treatments that use it will flag the missing product.',acceptLabel:'Remove product',cancelLabel:'Keep product'},ok=>{
      if(!ok||!host.canWrite())return;
      const result=M.write('collect',id,null);
      if(result.collection.byService.skin?.items.some(i=>i.id===id)){host.toast('The product could not be removed.');return;}
@@ -359,6 +392,45 @@ layer.addEventListener('click',ev=>{
   }
   workspace?.querySelector('.mmv-vision-pill')?.focus({preventScroll:true});return;
  }
+ if(cmd==='manage-device'){
+  const device=savedPicks(M.vision()).find(p=>p.id===id);
+  if(device?.need)host.openNeed(device.need);
+  return;
+ }
+ if(cmd==='remove-vision-pick'||cmd==='remove-vision-service'){
+  if(!host.canWrite())return;
+  const service=cmd==='remove-vision-service', v=M.vision();
+  const item=service?v.services.find(s=>s.id===id && s.inVision):savedPicks(v).find(p=>p.id===id);
+  if(!item)return;
+  const message=service?'This removes the service and its selected treatment choices from your vision. Your saved products and menu offers stay in your plan.':
+    [dependencyMessage(id),item.kind==='system'?'This also removes its shortlist notes and comparison quote.':''].filter(Boolean).join(' ')||'Remove this product from your vision?';
+  guarded('Remove '+item.name+'?',message,'Remove',()=>{
+   if(!host.canWrite())return;
+   if(service)M.intent(id,'remove');
+   else if(item.kind==='product')M.write('collect',id,null);
+   else {
+    const current=savedPicks(M.vision()).find(p=>p.id===id);
+    if(!current || !['shortlisted','preferred'].includes(current.state)){redraw();return}
+    host.change(p=>{
+     const selected=p.prefer?.[item.need]?.systems||[];
+     let next=selected.includes(id)?host.G.setPreference(p,host.knowledge,item.need,{systems:selected.filter(model=>model!==id)},host.today()):p;
+     if(next.compare?.[item.need]?.[id])next=host.G.setCandidate(next,host.knowledge,item.need,id,null,host.today());
+     return next;
+    });
+   }
+   revealRow(null);redraw();
+   const remaining=service?M.vision().services.some(s=>s.id===id && s.inVision):savedPicks(M.vision()).some(p=>p.id===id);
+   host.toast(remaining?'Review this item in its planner.':'Removed from your vision.');
+   page.querySelector('.fa-add-service, [data-vision-preview]')?.focus({preventScroll:true});
+  });
+  return;
+ }
+ if(cmd==='vision-pick'){host.keep('menu:return',b.dataset.offering);host.showVisionPick(id);return}
+ if(cmd==='customize-idea'){
+  const idea=M.vision().services.filter(s=>s.inVision).flatMap(s=>host.menuSuggestions(s.id)).find(i=>i.id===id);
+  if(idea)root.MMFacialDraft.open(host,{id:idea.accepted||undefined,service:idea.service,kind:idea.kind,idea:idea.accepted?undefined:idea,onSave:redraw});
+  return;
+ }
  if(cmd==='new-offering'||cmd==='edit-offering'){
   const saved=cmd==='edit-offering'?M.vision().offerings.find(o=>o.id===id):null;
   const service=saved?.service||page.querySelector('[data-offering-service]')?.value;
@@ -420,7 +492,7 @@ layer.addEventListener('click',ev=>{
    if(current)quickState(current,after.shortlisted);
    updateVisionCount(M.vision());
   };
-  if(device.shortlisted)guarded('Remove from shortlist?','Any comparison quote or note for this option will also be removed.','Remove option',save);
+  if(device.shortlisted)guarded('Remove from shortlist?',[dependencyMessage(id),'Any comparison quote or note for this option will also be removed.'].filter(Boolean).join(' '),'Remove option',save);
   else save();
   return;
  }
@@ -647,6 +719,31 @@ else if(entry==='vision'&&v.saved)paint('review','');
 else if(v.saved&&(!resume||resume==='welcome'||resume==='celebrate'||resume==='review'))paint('review','');
 else if(stages.includes(resume)&&resume!=='celebrate')paint(resume,remembered);
 else paint(workspace?'define':'welcome','');
+if(entry==='myMenu'){
+ const target=host.recall('menu:return');
+ if(target){
+  host.keep('menu:return',null);
+  page.querySelectorAll('[data-v-action="edit-offering"]').forEach(button=>{if(button.dataset.vId===target)button.focus();});
+ }
+}
+if(entry?.pickId && workspace){
+ const pick=Array.from(page.querySelectorAll('[data-pick-id]')).find(el=>el.dataset.pickId===entry.pickId);
+ if(pick){pick.tabIndex=-1;pick.focus();pick.scrollIntoView({block:'center'});}
+ else if(M.productTargets(v).some(s=>s.id==='skin') && facial){
+  const catalog=host.discover({service:'skin',approaches:['hands-on','device-assisted']}).items;
+  const record=catalog.find(i=>i.id===entry.pickId);
+  if(record){
+   filter.path=record.kind==='system'?'device-assisted':'hands-on';
+   filter.brand=record.brand||'';filter.category='';
+   const position=catalog.filter(i=>i.brand===record.brand && i.kind===record.kind).findIndex(i=>i.id===record.id);
+   filter.batch=Math.floor(Math.max(0,position)/5)+1;
+   if(record.kind==='system')for(let i=1;i<filter.batch;i++)facial.moreDevices(record.brandName);
+   paint('facialDiscovery','skin');
+   const target=Array.from(page.querySelectorAll('.fd-plus')).find(btn=>btn.dataset.vId===record.id);
+   if(target){const details=target.closest('details');if(details)details.open=true;target.focus();}
+  }
+ }
+}
 }
 root.MMCompanionFlows=root.MMCompanionFlows||{};
 root.MMCompanionFlows.candle01=open;

@@ -6,7 +6,7 @@
 
 In the saved Services menu, treatment cards use a compact photo on the left with the name, duration and client price beside it. Tapping the card opens the saved treatment. Enhancements and packages use short text rows.
 
-Build My Vision opens one overview of selected services, collected products, equipment, and named menu items. She can complete Candle 01 there, or first turn her picks into treatments, optional add-ons, and packages.
+Build My Vision shows her selected services, products and equipment. She can swipe left or use the small × to remove a choice, or tap “Add a service” to return to the picker. Completing her vision lights Candle 01. My Menu then takes Build’s place in the bottom navigation. There she can turn her saved picks into named treatments, enhancements and packages. On return, her own menu appears first. Services keeps her vision available to edit.
 
 **December 1 consolidation direction:** pause expansion and assemble the existing work for founder acceptance. PR 26 is the primary Build 9 candidate; PR 25 contributes held research, and PR 24 contributes the [approved Ember direction](design/approved/ember-candle-01-direction.md), original artwork and research history. Do not merge the Build 6 UI over the candidate. No Candle 02, production or marketing changes. The approved Ember has a luminous four-point star on her chest; PR 26's six new expressions are proposals and do not replace that approval. E-34/E-35 refinements and editorial advice are accepted as implementation inputs, not implemented selectors. Integration waits for the owner/release gates and real-browser verification required by the working agreement.
 
