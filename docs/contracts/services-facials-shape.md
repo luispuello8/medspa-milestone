@@ -94,16 +94,15 @@ Our fixed treatment names (Signature facial, Hydrating facial, Acne-focused faci
 
 The summary at the end of Discover and collect, which Build, Money and the menu builder read: her approaches; the lines and machine she chose; tools and consumables; what each needs her to confirm (scope, training, account); what is still unpriced; and the room counted once.
 
-## 8. Who does what
+## 8. Who does what (corrected December 1, after ChatGPT's review)
 
-**Research (ChatGPT):** the product catalogue for the facial lines we keep, with the fields in section 4; the approach and focus each line and machine serves; consumables per hydro machine. Pictures only with rights.
+**Research, library and engine (Claude):** the product catalogue for the facial lines, with the fields in section 4, starting with Circadia, Face Reality and Skin Script, each only with verified published prices and adequate coverage; the approach each line, machine and product serves; consumables per hydro machine; the approach layer; product records under a line; the offerings field (a new format level, once approved); the derived summaries; an honest "still exploring" state for a thin shelf. Pictures only with rights.
 
-**Engine and knowledge (Claude):** the approach layer; product records under a line; the offerings field (a new format level); the derived summaries; an honest "still exploring" state for a shelf with little research (injectables, laser, body), never a padded catalogue. Built on the simplified engine, with the golden-master check that nothing else changes.
+**Screens, interaction and visual assets (ChatGPT):** the responsive discovery, collection, menu, pricing and review screens; the visual assets; browser interaction verification on phone, tablet and desktop.
 
-**Founder decisions, open:**
-1. The offerings field: a new saved field, and her plan's format rises with it.
-2. **Decided (December 1):** a line or product with no published price is not included. Whether IMAGE, ID Skin, Christina and Simple Body publish prices is a research check, not a decision.
-3. The tab: Services needs one of the five slots on the phone bar.
+**Both:** integration through `test`, the walk in section 9, review of each other's changes.
+
+**Founder decisions, open:** see [candle-01-v3-coordination.md, section 6](candle-01-v3-coordination.md#6-remaining-founder-decisions).
 
 ## 9. The walk that will decide it is done (facials)
 

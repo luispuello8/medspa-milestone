@@ -60,25 +60,30 @@ Compiled for the engine: `services` (id, name, needs, researched, preferNeed, me
 | Engine counts and completion | `vision.pricing.set/of`, `implications`, `canSave`, `attention`, `transition` | No collection counts per service; no "approach chosen" state; no offerings in completion |
 | Provenance and coverage | Every record carries source and checked date; `stale` after `FRESH_DAYS`; `researched` per service; `account` and `training` requirements on brands | No per-approach coverage signal (a shelf with nothing researched needs an honest "still exploring" state) |
 
-## 4. Proposed contracts (proposed, not built)
+## 4. Proposed contracts (proposed, not built; amended December 1 after ChatGPT's coordination response)
 
 Format levels are assigned at acceptance. Today `FORMAT = 2`. The separate open-item memory on `claude/open-item-memory` takes level 3 if accepted; the fields below take the next free level. Every new field: absent in older plans and read as empty; a plan above the engine's level is never touched (`newer`); `clean` validates and drops malformed entries. The reading rule that changes: a collected or referenced id that is no longer in the library is **kept and marked `stale: true`** in the engine's output, instead of being dropped, so her collection never loses an item silently.
 
 ### 4a. Knowledge additions (library, then compile)
 
-- A service gains `approaches`: `[{ "id": "hands-on", "name": "Hands-on", "shelves": ["skincare", "essentials"] }, { "id": "device-assisted", "name": "Device-assisted", "shelves": ["technology", "essentials"] }]`. Hybrid is both ids chosen, never a third record.
-- A line, a product, a machine and a consumable gain `approaches: ["hands-on"]` (a machine: `["device-assisted"]`; a hand tool: `["hands-on"]`). An optional `focus: ["acne"]` on a line brings it forward.
-- A product gains `category` (one of `cleanser`, `exfoliant`, `mask`, `serum`, `moisturiser`, `spf`, `tool`, `kit`, `consumable`, `program`) and `for` (one short line). Its offer carries a price of kind `retail` when the brand publishes one. **A product with no published price is not published** (the founder, December 1): status `held`.
-- The knowledge check refuses a published product without `category`, `approaches`, a source and a price, and refuses an approach id a service does not declare.
+- A service gains `approaches`: `[{ "id": "hands-on", "name": "Hands-on", "shelves": ["skincare", "essentials"] }, { "id": "device-assisted", "name": "Device-assisted", "shelves": ["technology", "essentials"] }]`. **Hybrid is both ids chosen, never a third record.**
+- A line, a product, a machine and a consumable gain `approaches` (a machine: `["device-assisted"]`; a hand tool: `["hands-on"]`). An optional `focus` on a line (`["acne"]`) brings it forward.
+- A product gains `category` (`cleanser`, `exfoliant`, `mask`, `serum`, `moisturiser`, `spf`, `tool`, `kit`, `consumable`, `program`) and `for` (one short line). Its offer carries a price of kind `retail` when the brand publishes one. **Retail is a reference price, never her acquisition cost**, and every card says so.
+- **The published-price rule applies to new publication only.** A new product without a published price is `held`. Nothing already saved in a plan, no existing brand, and no quote-only equipment is removed by it.
+- **Supporting items stay discoverable for device-assisted treatments** through the existing equipment relationships (`systemSupplies`, `relation` kinds `fits` and `includes`, `consumables`), so a hydro machine brings its tips, solutions and the skincare it is used with, whatever the approach filter says.
+- Approaches **filter discovery only**. Changing them deletes nothing collected and changes no commitment; items out of the current view stay in her collection, marked `outOfView`, and she can review them.
+- The knowledge check refuses a published product without `category`, `approaches`, a source and a price, and an approach id its service does not declare.
 
 ### 4b. Saved plan additions
+
+Format: the next level is taken from the **actual integrated state** at acceptance (`test` is at level 2 today). The independent open-item memory is **deferred from V3** unless the founder accepts it separately; if accepted later it takes the level after.
 
 ```json
 "menu": { "skin": { "intent": "open", "approaches": ["hands-on", "device-assisted"], "focus": "acne" } },
 "collect": {
   "prod:circadia-vitamin-veil": { "on": "2026-12-01", "state": "interested" },
-  "prod:skinscript-discovery": { "on": "2026-12-01", "state": "later" },
-  "my:1": { "on": "2026-12-01", "state": "owned", "name": "Dermalogica pro kit", "service": "skin" }
+  "prod:skinscript-discovery": { "on": "2026-12-01", "state": "planned" },
+  "my:1": { "on": "2026-12-01", "state": "later", "name": "Dermalogica pro kit", "service": "skin" }
 },
 "offerings": [
   { "id": "off:1", "name": "HydroGlow Facial", "service": "skin", "kind": "treatment", "approaches": ["device-assisted"],
@@ -88,52 +93,68 @@ Format levels are assigned at acceptance. Today `FORMAT = 2`. The separate open-
 ]
 ```
 
-- `menu[service].approaches`: ids the service declares; `focus` optional. Changing approaches changes the shelves only; nothing collected is removed.
-- `collect[id]`: `id` is a library id (`prod:`, `MMV-`) or a custom `my:n`. `state` is one of `interested` (default), `planned`, `owned`, `later`. Up to 120 entries. A custom entry has `name` (60 characters, stripped from the shareable copy like `prefer.other`) and `service`. **Rule M (money):** a collected product never reaches her money by itself. Equipment and quotes keep using `setBuy` on the need; her skincare opening order keeps using `setBuy('skincare', { estimate | quote })`. A `planned` product is listed under what she means to buy, with its retail price shown as retail; the need's amount is what counts. `owned` keeps it out of purchases. This keeps one money path.
-- `offerings[]`: up to 24. `kind` is `treatment`, `enhancement` or `package`. `visit` is the fixed treatment id whose published price evidence it borrows (optional). `uses` are collected ids; `includes` is for a package, with `qty`. `amount` and `minutes` as today (`null` is unset, never zero). `status` `draft` or `ready`. Names are her words: **the current privacy rule would strip them from the shareable (online) copy, as it strips the practice name** (question 2 below).
-- Where `prices[key]` exists for a fixed treatment today, it is read unchanged; an offering with `visit` set shows that treatment's examples. No migration rewrites `prices`.
+**`menu[service].approaches`**: ids the service declares; `focus` optional.
 
-### 4c. Engine functions (proposed names)
+**`collect`**: products only. Keys are `prod:` ids or custom `my:n`; **`MMV-` ids are refused**, because equipment keeps its one canonical source: preference in `prefer`, shortlist in `compare`, ownership and commitments in `buy`. The collection view (4d) mirrors those; nothing about equipment is saved twice. States: `interested` (default), `planned`, `later`. Up to 120 entries. A custom entry has `name` (60 characters, stripped from the shareable copy like `prefer.other`) and `service`; the engine supplies a fallback label ("Your own skincare item") where the name is unavailable.
 
-`setApproaches(p, K, serviceId, ids, asOf)`, `setFocus(p, K, serviceId, focus, asOf)`, `collect(p, K, id, { state, name, service } or null, asOf)`, `setOffering(p, K, patch, asOf)` (creates with a new `off:n` when `id` is absent), `removeOffering(p, id, asOf)`.
+**Rule M (money), accepted for the first implementation:** collecting never changes Money. Her opening order for products keeps living on the existing need (`setBuy('skincare', { estimate | quote })`). For every `planned` product the engine says whether it is **covered** by that need's estimate or quote, or **uncosted** because no amount is on the need yet; the collection view shows "N planned products · opening order $X" or "N planned products · opening order not set".
 
-### 4d. What `build` adds (read side)
+**`offerings[]`**: up to 24. `kind` is `treatment`, `enhancement` or `package`. `visit` is the fixed treatment id whose published evidence it may borrow (optional). `uses` are collected or canonical ids. **Existing `prices[key]` and preferences are never migrated or overwritten**; an offering only references them. **Names are her words and stay private under the existing shareable rule** until the founder changes that policy; the engine gives a fallback label built from kind, visit and service ("Hydro facial treatment", "Facial package of 3"). `status` is `draft` or `ready`; **ready means she considers the entry ready, and never implies clinical clearance or authorization.**
 
-- `vision.services[].approaches` `{ chosen: [], available: [], shelves: [] }` and `researched` per shelf (`{ skincare: 7, technology: 12, essentials: 6 }` published records; `0` is the honest "still exploring").
-- `vision.collection` `{ byService: { skin: { items: [ { id, name, brand, category, for, price: { kind: 'retail', amount } | { kind: 'account' }, state, on, stale, shelf } ], counts: { interested, planned, owned, later } } }, counts }`. Machines and their shortlist stay where they are (`shop.needs`, `candidates`) and are mirrored here read-only.
-- `vision.offerings[]` with `uses` resolved to names, `stale` ids flagged, `examples` borrowed from `visit`, `dependsOn` (needs still unpriced or unconfirmed), and `menu` counts `{ offerings, priced, drafts }`.
-- `attention` gains `shelf-unresearched` (informational) and `offering-uses-missing` (she named a treatment that uses something no longer in the library).
-- `canSave` stays `menuItems.length > 0`: a draft menu never blocks the candle.
+**Package validation:** `includes` holds 1 to 12 entries; each `qty` is an integer from 1 to 20; offering ids are unique within the plan; a package may include only treatments and enhancements, never a package (so no self-reference and no cycles are possible); an included offering that was removed stays as an unresolved reference, flagged `missing` in output, and the package's `amount` (her number) is left as she set it.
+
+### 4c. Writes: patch semantics
+
+All deterministic: the same call on the same plan gives the same plan; a plan from a newer level is returned untouched; unknown fields in a patch are ignored; a cleared field is removed, never set to null; `on` is set at creation and never changed; each write marks the vision revised (`touched`).
+
+| Call | Patch | Rules |
+| --- | --- | --- |
+| `setApproaches(p, K, serviceId, ids, asOf)` | `ids`: array of approach ids the service declares; `[]` clears | Unknown ids dropped; order kept; no other field touched |
+| `setFocus(p, K, serviceId, focus or null, asOf)` | one declared focus | null removes |
+| `collect(p, K, id, patch or null, asOf)` | `{ state, name, service }`; `id` is `prod:` (must exist in the library) or `my:` (created when `id` is `'my:'`, numbered from the highest existing) | null removes the entry; a `prod:` id not in the library is refused on write, kept and flagged if already saved; `name` only for `my:`; limits as in 4b |
+| `setOffering(p, K, patch, asOf)` | `{ id?, name, service, kind, approaches?, visit?, uses?, includes?, minutes?, amount?, status? }` | No `id`: creates `off:n` from the highest existing; with `id`: merges fields given; `kind` fixed after creation; `includes` only on a package and only treatments or enhancements; `uses` ids must be collected or canonical, unknown ones dropped on write; `amount` and `minutes` as `setPrice`; `status` `draft` or `ready` |
+| `removeOffering(p, id, asOf)` | | Removes it; packages that included it keep an unresolved reference (flagged `missing`); nothing else changes |
+
+### 4d. Reads
+
+- **Discovery:** `G.discover(input, { service, approaches, shelf, brand, category, query })` returns items from the canonical library only: id, name, brand, category, `for`, price (`retail` amount, `account`, `quote` or unknown), provenance (source, checkedOn), `priceStale`, `approaches`, required supporting items (from `systemSupplies`, `fits`, `includes`), and `collected` state. Filters are facts from the library; the screen never keeps a catalogue of its own.
+- **One collection view:** `guide.vision.collection` deduplicated across products (`collect`) and equipment decisions (`prefer`, `compare`, `buy`), by service, each item with `state`, `shelf`, `outOfView`, and **two separate signals**: `unavailable` (the record is no longer in the library) and `priceStale` (the record exists, its price was read too long ago). Counts per state and per shelf; `coverage` per shelf (published records, 0 is "still exploring").
+- **Offerings:** `guide.vision.offerings[]` with `uses` resolved to names, `missing` and `unavailable` flags, `dependsOn` (needs still unpriced or unconfirmed), `costing: 'incomplete'` whenever any used item is uncosted, and `evidence`: published examples only when `visit` is set **and the basis and duration match** (her `minutes` within the example's visit length, or the basis has no length); otherwise `evidence: 'none'`, said outright. Menu counts `{ offerings, priced, drafts, packagesUnresolved }`.
+- `attention` gains `shelf-unresearched` (informational), `offering-uses-missing` and `package-unresolved`.
+- `canSave` is unchanged: a draft menu never blocks the candle.
 
 ### 4e. Tests the engine side will carry
 
-A golden-master recording of every existing plan must build identically apart from the new fields (the method used for 1.7.12 and 1.7.13); hands-on only exposes no machine; hybrid counts the room once; collecting changes no money; a shortlist of two machines counts neither; owned equipment adds no cost; a quote-only product has no amount; an offering that uses an uncollected machine says so; prices and review follow a changed collection; removing a service keeps its orders, payments and quotes; a plan from a newer level is untouched.
+A golden-master recording of every existing plan builds identically apart from the new fields; hands-on only exposes no machine; hybrid counts the room once; changing approaches removes nothing collected; collecting changes no money; a planned product is reported covered or uncosted; a shortlist of two machines counts neither; owned equipment adds no cost; a quote-only product has no amount; an offering that uses an uncollected or removed item says so; a package cannot include a package; prices and review follow a changed collection; removing a service keeps its orders, payments and quotes; a plan from a newer level is untouched; the shareable copy carries no custom or offering name.
 
-## 5. Ownership, reservations, order
+## 5. Ownership, reservations, order (corrected)
 
 | Files | Owner |
 | --- | --- |
-| `public/launch-guide.js`, `knowledge/**`, `scripts/compile-guide.mjs`, `scripts/knowledge-*.mjs`, `scripts/verify-research.mjs`, `tests/*.test.mjs`, `tests/fixtures/**`, `docs/contracts/**`, `docs/engine-register.md`, `server/**` | Claude |
-| `public/companion.js`, `public/companion/**`, `public/*.html`, `public/*.css`, `public/images/**`, `design/**`, `tests/browser/**`, `DESIGN-SYSTEM.md` | ChatGPT |
-| `release-manifest.json`, `docs/handoff.md`, `docs/active-work.md`, the `?v=` cache numbers in `public/companion.html` and `public/assessment.html` | Shared: reserve in `active-work.md` before editing; keep both sides on conflict |
+| `public/launch-guide.js`, `knowledge/**` (research, library, guide), `scripts/compile-guide.mjs`, `scripts/knowledge-*.mjs`, `scripts/verify-research.mjs`, `tests/*.test.mjs`, `tests/fixtures/**`, `docs/contracts/**`, `docs/engine-register.md`, `server/**` | Claude: engine, research, library, backend, data validation and tests |
+| The Candle 01 and Services screens (`public/companion/candle-01*.js`, `candle-01.css`, new Services files), discovery and collection interactions, menu assembly, pricing workspace, review, `public/images/**`, `design/**`, `tests/browser/**`, `DESIGN-SYSTEM.md` | ChatGPT: UI/UX, responsive screens, visual assets, browser interaction verification |
+| `public/companion.js` (the shell), `public/companion.html`, `public/assessment.html`, other candles' screens, `release-manifest.json`, `docs/handoff.md`, `docs/active-work.md` | Shared or frozen: **reserve each file individually in `active-work.md` before editing**; V3 transfers no ownership of the shell, of other candles or of approved screens; keep both sides on conflict |
 
 Order, each step merged through `test` after `npm test`, `guide:check`, `knowledge:check`, `release:check`:
 
-1. Founder decisions (section 6). Deploy Build 14 if he wants the live address current first.
-2. Claude: library additions for facials (approach tags, categories, products with retail prices, held without a price), compile, and the read side of 4d with the new fields absent. Internal build: nothing on screen changes.
-3. Claude: the saved fields of 4b and the functions of 4c, with the format bump. Internal build. ChatGPT reviews the contract diff.
-4. ChatGPT: the Services tab and discovery screens against real engine output; no mock catalogue. Claude reviews the calls used.
+1. The founder's decisions (section 6). Build 14's deployment is a separate release decision, not a dependency.
+2. Claude: facials research and library additions (Circadia, Face Reality, Skin Script first; approach tags, categories, retail prices, held without a price), compile, and the read side with the new fields absent. Internal build.
+3. Claude: the saved fields of 4b and the writes of 4c, with the format bump. Internal build. ChatGPT reviews the contract diff.
+4. ChatGPT: discovery, collection and the Services entry within Candle 01, against real engine output; no mock catalogue (a mock-backed screen is not an integrated release).
 5. ChatGPT: menu assembly, pricing workspace and review against `vision.offerings`.
 6. Both: the facials walk of [services-facials-shape.md](services-facials-shape.md#9) on phone, tablet and desktop, keyboard, reduced motion, reload, an old saved plan, downstream candles and the PDF; pictures into `docs/builds/N/`; founder build.
-7. Then the next service, same order.
+7. The next service, same order.
 
-## 6. Questions that need agreement first
+## 6. Remaining founder decisions
 
-1. **The open-item memory (format 3, built on `claude/open-item-memory`):** accept, defer, or drop? It is independent of V3, but it decides the next format number.
-2. **Her offerings** as a saved field (4b), and whether her offering names may travel in the online copy (today the privacy rule strips her words; an online plan would then hold her menu without its names).
-3. **Rule M:** collected products are informational at their retail price; the need's opening order is what counts in Money. Agree, or should a `planned` product carry an amount into Money?
-4. **Hybrid as both approaches** (no third record). Agree?
-5. **Stale ids:** keep and flag (proposed) instead of silently dropping (today). Agree?
-6. **Which lines first for facials**, under the no-published-price rule; and the retail label on cards ("retail price; professional pricing with your account").
-7. **The tab slot** on the phone bar (Services replaces which of Today, Journey, Build, Money, Practice).
-8. **Deploy Build 14 now** from a signed-in computer, or hold the live address at Build 12 until V3?
+Agreed between Claude and ChatGPT on December 1 and **not** needing the founder: hybrid is both approaches; approaches filter only; unavailable records are kept and flagged, separately from stale prices; retail is a reference price; names stay private under the existing rule; the Build 14 deployment is a separate decision; ownership as in section 5.
+
+| # | Decision | ChatGPT recommends | Claude |
+| --- | --- | --- | --- |
+| 1 | **Offerings as a saved field** (her named treatments, enhancements, packages; names private; a new format level) | Accept | Accept |
+| 2 | **Rule M**: collecting never changes Money; planned products say covered or uncosted; the need's opening order is what counts | Accept | Accept |
+| 3 | **The open-item memory** (format 3, built on `claude/open-item-memory`): defer from V3 | Defer | Defer; it is ready whenever wanted |
+| 4 | **Navigation**: the founder said on December 1 that Services becomes a main tab and Candle 01 leaves the popup. ChatGPT recommends keeping the five tabs for now and entering Services through Candle 01, because replacing a tab touches the whole application | Keep the tabs initially | Either works for the engine; the founder's stated direction is the tab, so this one is his call |
+| 5 | **First lines for facials**: Circadia, Face Reality, Skin Script, each only with verified published prices and adequate coverage | Accept | Accept |
+
+No V3 implementation on either side until 1, 2 and 4 are answered.
