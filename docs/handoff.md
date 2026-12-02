@@ -4,6 +4,15 @@
 
 
 
+
+## 2026-12-01, Claude: library 13, Christina masks and exfoliators (internal build 19)
+
+- **The founder asked for individual enzymes and masks with verified published prices.** Read in a real browser, one page at a time: **Christina** publishes a regular retail price on every product; eleven promoted (six masks, five exfoliators and enzyme peels; $50 to $96; 50 to 75 ml), the 25% sale beside each left out of her cost; the verifier found all eleven as recorded. Draft: `design/research/facials-christina-2026-12-01.json`.
+- **Photos:** each product's photo on the brand page is a held `asset:` reference (`rights: reference`, `status: held`, `referenceUrl`, size in `note`, permission not requested). Held references never reach the app; ChatGPT can request permission from that list.
+- **Checked and left out:** ID Skin (the price is only in the page's machine data; a visitor sees "wholesale pricing" and a login), GlyMed (no prices on the site), Simple Body (a consumer line with one $9 kit). **IMAGE** shows public prices for its masques and enzymes but rate-limited the reader after four pages and lists two sizes with no clear default: it needs a slower, size-aware read before anything is recorded.
+- **For the screens:** `G.discover(..., { approaches: ['hands-on'], category: 'mask' })` now returns Face Reality and Christina masks; `category: 'exfoliant'` returns Face Reality scrubs and Christina peels. No UI change needed.
+- **A note on process:** this build's documentation was committed one step after the code because the first attempt failed on shell quoting; the suite and checks were run on the integrated commit before this entry was written.
+
 ## 2026-12-01, Claude: engine 1.7.17, a new item never takes a deleted item's place (internal build 18)
 
 - **Reported by ChatGPT on Build 17, reproduced, fixed:** a package that included a deleted `off:3` could be silently filled by the next treatment created; a facial that used a removed `my:1` could silently pick up the next custom product. Cause: the next number was the highest existing one plus one, so a deleted number came back. Now `nextNumber` counts every id the plan still points at (offerings, their `uses`, their `includes`), so a number stays taken while anything references it. No new saved field.
