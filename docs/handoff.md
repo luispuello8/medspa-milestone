@@ -1,5 +1,9 @@
 # Handoff log
 
+## Services menu card approved · December 1
+
+On `chatgpt/services-workspace`, following `2be292f`, the first treatment now uses the same thumbnail layout as subsequent treatments. ChatGPT updated and released the companion HTML asset versions. A phone browser walk checked the actual arrow, saved enzyme and mask, treatment preview, optional price, package quantity, review and candle. The full guided walk passed at 375, 768 and 1280 pixels, along with the guide and release checks and 440 tests. Pricing navigation and deployment remain founder decisions.
+
 ## Services review branch · Build 17 integration
 
 Services reads the Build 17 offerings and collection from the guide. A founder can assemble, preview, save, reopen, edit and remove a treatment, enhancement or package. Package rows retain individual visit quantities. Duration and client price are optional inside the editor. The placement of future pricing tools is an open design decision.

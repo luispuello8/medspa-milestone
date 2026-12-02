@@ -474,10 +474,6 @@
 .fa-menu-row .fa-menu-photo {align-self:stretch;min-height:88px;display:block;position:relative;}
 .fa-menu-photo .mmv-picture {position:absolute;inset:0;width:100%;height:100%;border-radius:0;aspect-ratio:auto;}
 .fa-menu-row:has(.fa-menu-photo) > span:nth-child(2) {padding-block:10px;}
-.fa-menu .fa-featured {grid-template-columns:minmax(0,1fr) auto;padding:0;gap:0;}
-.fa-featured .fa-menu-photo {grid-column:1/-1;height:clamp(82px,13dvh,145px);min-height:0;}
-.fa-menu .fa-featured > span:nth-child(2) {padding:10px 13px;}
-.fa-featured i {margin-right:13px;}
 .fa-menu-row:focus-visible {outline:2px solid var(--mmv-deep);outline-offset:2px;}
 .fa-menu-row:active {background:#f8edef;box-shadow:inset 0 0 0 1px #c796a6;}
 @media (prefers-reduced-motion:no-preference) {

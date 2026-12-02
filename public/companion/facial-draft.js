@@ -5,14 +5,13 @@
   const caption=(kind,service)=>kind==='treatment' && service==='skin'?'Draft a facial':'Draft '+(kind==='enhancement'?'an enhancement':kind==='package'?'a package':'a treatment');
 
   function rows(vision,c,withPhotos=false){
-    const firstTreatment=vision.offerings.find(o=>o.kind==='treatment');
     return vision.offerings.map(o=>{
       const parts=o.kind==='package'?o.includes.reduce((n,p)=>n+p.qty,0):0;
       const info=[o.minutes!=null?o.minutes+' min':'',parts?parts+(parts===1?' visit':' visits'):'',o.amount!=null?c.money(o.amount):'',o.status==='ready'?'Ready':'Draft',o.missing?'Review missing items':''].filter(Boolean).join(' · ');
       const group=vision.services.find(s=>s.id===o.service);
       const visual=withPhotos && o.kind==='treatment' && (group?.treatments.find(t=>t.id===o.visit)||group);
       const photo=visual?'<span class="fa-menu-photo" aria-hidden="true">'+c.pic(visual)+'</span>':'';
-      return '<button type="button" class="fa-menu-row'+(photo && o===firstTreatment?' fa-featured':'')+'" data-kind="'+c.e(o.kind)+'" data-v-action="edit-offering" data-v-id="'+c.e(o.id)+'">'+photo+'<span><small>'+kinds[o.kind]+'</small><strong>'+c.e(o.label)+'</strong><span>'+c.e(info)+'</span></span><i aria-hidden="true">›</i></button>';
+      return '<button type="button" class="fa-menu-row" data-kind="'+c.e(o.kind)+'" data-v-action="edit-offering" data-v-id="'+c.e(o.id)+'">'+photo+'<span><small>'+kinds[o.kind]+'</small><strong>'+c.e(o.label)+'</strong><span>'+c.e(info)+'</span></span><i aria-hidden="true">›</i></button>';
     }).join('');
   }
   function menu(vision,c){
