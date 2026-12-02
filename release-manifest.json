@@ -16,6 +16,37 @@
   },
   "builds": [
     {
+      "build": 48,
+      "date": "2026-12-02",
+      "by": "Claude",
+      "title": "Every service in the Facials look",
+      "review": "founder",
+      "engine": "1.7.24",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.16",
+      "whatsNew": [
+        "Microneedling, peels, laser, injectables and body now open the same Discover screen as Facials: cards with a picture and a plus, brand chips across the top, notes when you tap a card, and the one Build My Vision button.",
+        "A device gets a plus that puts it in your vision. A maker with no listed products (peels, neurotoxin) gets a plus that marks it as one you would like to work with.",
+        "Add my own product works on every service.",
+        "Where we have not gathered verified products yet (dermal filler), Ember says so in one sentence instead of showing an empty page.",
+        "Phones: I checked 21 screens of the Services path at seven phone widths, from 320 to 430. Facials Discover used to slide sideways on phones 360 wide and narrower; that is fixed. Two small tap targets are larger.",
+        "Brand names in the chips are never cut short. The row slides sideways and the filter button stays in place."
+      ],
+      "toTest": [
+        "Open Services and tap Microneedling. You should land on Microneedling · Discover with five devices. Tap a plus and watch Build My Vision count up.",
+        "Tap a brand chip, then the filter button on the right.",
+        "Go back and tap Chemical peels. Tap the plus on a maker, then tap the card for its notes.",
+        "Open Laser and energy treatments and tap one. Back should return to the laser list.",
+        "On your own phone, open Facials, pick a brand and check nothing slides sideways."
+      ],
+      "known": [
+        "The older Microneedling screen had a shortlist compare page, I own this system, and budget-fit labels. They are not on the new screen. A device you add is still managed from your vision (Manage), where compare and the estimate live.",
+        "Picking a maker for peels or neurotoxin does not raise the Build My Vision count yet.",
+        "From your mockup, not built yet: Add to a package and Add add-ons inside the service editor. That is the next piece.",
+        "Changing the career path you chose in the assessment from the Services list is not built yet."
+      ]
+    },
+    {
       "build": 47,
       "date": "2026-12-02",
       "by": "Claude",

@@ -15,24 +15,25 @@
     const collectButton = (id,collected) => action(collectLabel(collected),'facial-item',id,{pressed:collected,disabled:!host.canWrite()});
     function artKey(item) {
       if(item.kind!=='system')return ['bundle','kit','sample'].includes(item.productKind)?'kit':'skincare';
-      return item.need==='hydro'?'hydro':item.need==='led'?'led':'device';
+      return item.need==='hydro'?'hydro':item.need==='led'?'led':item.need==='micro-device'?'micro':'device';
     }
+    const ownArt = item => ['tool','consumable'].includes(item.category) ? 'supply' : 'skincare';
     /* Her own product: the picture of its type, her price if she gave one, and a tap to change it. */
     function ownCard(item) {
       return '<article class="fd-catalog-card fd-own-card"><button type="button" class="fd-inspect" data-v-action="own-detail" data-v-id="'+e(item.id)+'" aria-label="'+e('Edit '+item.name)+'">'+
-        '<span class="fd-tile-photo" aria-hidden="true">'+pic(item,'skincare')+'</span><span class="fd-tile-copy"><strong>'+e(item.name)+'</strong><small>'+e(components.ownPrice(item))+'</small>'+
+        '<span class="fd-tile-photo" aria-hidden="true">'+pic(item,ownArt(item))+'</span><span class="fd-tile-copy"><strong>'+e(item.name)+'</strong><small>'+e(components.ownPrice(item))+'</small>'+
         '<small class="fd-art-caption">Illustration only</small></span></button><span class="fd-own-badge">Yours</span>'+
         '<div class="fd-tags">'+components.productTags(item).filter(tag=>tag!=='item').map(tag=>action(kindLabels[tag]||tag,'facial-tag',tag)).join('')+'</div></article>';
     }
     const skinBrands=vision=>(model.group(vision,model.find(vision,'skin'))?.brands||[]).map(b=>({id:b.id,name:b.name}));
-    function ownDetail(item,vision) {
-      return '<div class="vm-card fd-detail fd-own-detail"><header class="fd-detail-head"><div>'+pic(item,'skincare')+'<small>Illustration only</small></div><div><p class="mmv-kicker">'+e(item.brandName||'Your product')+'</p><h2>'+e(item.name)+'</h2><small>'+e(components.ownPrice(item))+'</small></div></header>'+
-        components.ownProductForm({service:'skin',brands:skinBrands(vision),item,canWrite:host.canWrite()})+
+    function ownDetail(item,vision,service='skin') {
+      return '<div class="vm-card fd-detail fd-own-detail"><header class="fd-detail-head"><div>'+pic(item,ownArt(item))+'<small>Illustration only</small></div><div><p class="mmv-kicker">'+e(item.brandName||'Your product')+'</p><h2>'+e(item.name)+'</h2><small>'+e(components.ownPrice(item))+'</small></div></header>'+
+        components.ownProductForm({service,brands:service==='skin'?skinBrands(vision):[],item,canWrite:host.canWrite()})+
         action('Remove product','own-remove',item.id,{text:true,disabled:!host.canWrite()})+'<button class="mmv-button" type="button" data-act="close">Back to products</button></div>';
     }
-    function addOwn(vision,filter,open) {
+    function addOwn(vision,filter,open,service='skin') {
       return '<details class="fd-custom-product fd-own-add"'+(open?' open':'')+'><summary>Add my own product</summary>'+
-        components.ownProductForm({service:'skin',brands:skinBrands(vision),brand:filter.brand,type:filter.category,canWrite:host.canWrite()})+'</details>';
+        components.ownProductForm({service,brands:service==='skin'?skinBrands(vision):[],brand:filter.brand,type:filter.category,canWrite:host.canWrite()})+'</details>';
     }
     function catalogCard(item) {
       if(item.custom)return ownCard(item);
@@ -40,7 +41,7 @@
       const price=device?systemPrice(item):offerPrice({amount:item.price.amount,priceKind:item.price.kind,per:item.price.per});
       const destination=device?'equipment shortlist':'collection';
       return '<article class="fd-catalog-card"><button type="button" class="fd-inspect" data-v-action="'+(device?'facial-device-detail':'offer-detail')+'" data-v-id="'+e(item.id)+'" aria-label="'+e('View notes for '+item.name)+'">'+
-        '<span class="fd-tile-photo" aria-hidden="true">'+pic(item,artKey(item))+'</span><span class="fd-tile-copy"><strong>'+e(item.name)+'</strong><small>'+e(price)+'</small>'+
+        '<span class="fd-tile-photo" aria-hidden="true">'+pic(item,artKey(item))+'</span><span class="fd-tile-copy">'+(item.kicker?'<small class="fd-tile-maker">'+e(item.kicker)+'</small>':'')+'<strong>'+e(item.name)+'</strong><small>'+e(price)+'</small>'+
         (item.priceStale?'<small>Price needs checking again.</small>':'')+'<small class="fd-art-caption">'+e(visualLabel(item))+'</small></span></button>'+
         '<button type="button" class="fd-plus" data-v-action="'+(device?'facial-device-add':'facial-item')+'" data-v-id="'+e(item.id)+'" data-destination="'+destination+'" data-name="'+e(item.name)+'" aria-label="'+e((saved?'Remove ':'Add ')+item.name+(saved?' from ':' to ')+destination)+'" aria-pressed="'+Boolean(saved)+'"'+(!host.canWrite()?' disabled':'')+'>'+(saved?'✓':'+')+'</button>'+(!device?'<div class="fd-tags">'+components.productTags(item).map(tag=>action(kindLabels[tag]||tag,'facial-tag',tag)).join('')+'</div>':'')+'</article>';
     }
@@ -129,6 +130,81 @@
         selector+(equipment?devices(catalog):skincare(vision,filter,catalog))+
         (next?'<div class="fd-next">'+next+'</div>':'')+'</div>';
     }
+    /* ---- Every other service in the Facials look (the founder, Build 48) ----
+       The engine's discovery covers facials only, so these cards are read from the service's own research group: its devices,
+       its products, or the makers who supply it. Nothing new is stored. A device's plus is the shortlist, a product's plus is
+       her collection and a maker's plus is her brand preference, exactly as the older screens wrote them. */
+    function serviceCatalog(vision, x) {
+      const g = model.group(vision, x), brands = g?.brands || [];
+      const need = g?.need ? host.guide().shop.needs.find(n => n.id === g.need) : null;
+      const records = host.knowledge?.catalog?.records || [];
+      const saved = vision.collection.byService[x.service]?.items || [];
+      const devices = brands.flatMap(b => (b.systems || []).map(o => ({
+        id:o.id, kind:'system', kicker:b.name, name:o.name, brand:b.id, brandName:b.name, need:g.need || '', art:o.art, image:o.image, price:o.price, priceSeen:o.priceSeen,
+        priceStale:!!o.price?.stale, source:o.source, checkedOn:o.checkedOn, verifyFirst:o.verifyFirst || '', purpose:records.find(r => r.id === o.id)?.capability || '',
+        supplies:(o.supplies || []).map(s => s.name),
+        shortlisted:!!need?.candidates.some(c => c.id === o.id) || saved.some(i => i.id === o.id && ['shortlisted','preferred'].includes(i.state))
+      })));
+      const stocked = new Set(brands.filter(b => (b.offers || []).length).map(b => b.id));
+      const library = stocked.size ? host.discover({service:x.service,approaches:[]}).items.filter(i => i.kind === 'product' && !i.custom && stocked.has(i.brand)) : [];
+      const products = (library.length ? library : brands.flatMap(b => (b.offers || []).map(o => ({
+        id:o.id, kind:'product', name:o.name, brand:b.id, brandName:b.name, productKind:o.kind, category:o.category || '', tags:o.tags || [], purpose:o.purpose || '',
+        price:{amount:o.amount, kind:o.priceKind, per:o.per}, priceStale:!!o.stale, source:o.source, checkedOn:o.checkedOn, image:o.image, art:o.art,
+        collected:saved.some(i => i.id === o.id)
+      })))).map(i => ({...i, kicker:i.brandName}));
+      const makers = brands.filter(b => !(b.systems || []).length && !(b.offers || []).length);
+      return { g, devices, products, makers, chosen:new Set(model.preference(vision, x).brands), mine:saved.filter(i => i.custom),
+        brands:brands.filter(b => devices.some(i => i.brand === b.id) || products.some(i => i.brand === b.id)) };
+    }
+    const firstSentence = text => { const s = String(text || '').trim(), end = s.indexOf('. '); return end > 0 ? s.slice(0, end + 1) : s; };
+    function makerCard(b, chosen) {
+      const on = chosen.has(b.id);
+      return '<article class="fd-catalog-card"><button type="button" class="fd-inspect" data-v-action="brand-detail" data-v-id="'+e(b.id)+'" aria-label="'+e('View notes for '+b.name)+'">'+
+        '<span class="fd-tile-photo" aria-hidden="true">'+pic(b,b.art||'supply',b.name)+'</span><span class="fd-tile-copy"><strong>'+e(b.name)+'</strong><small>'+e(firstSentence(b.account)||'Professional supplier')+'</small>'+
+        '<small class="fd-art-caption">'+e(visualLabel(b))+'</small></span></button>'+
+        '<button type="button" class="fd-plus" data-v-action="brand-add" data-v-id="'+e(b.id)+'" data-destination="vision" data-name="'+e(b.name)+'" aria-label="'+e((on?'Remove ':'Add ')+b.name+(on?' from ':' to ')+'my vision')+'" aria-pressed="'+on+'"'+(!host.canWrite()?' disabled':'')+'>'+(on?'✓':'+')+'</button></article>';
+    }
+    function makerNotes(b) {
+      return '<div class="vm-card fd-detail"><header class="fd-detail-head"><div>'+pic(b,b.art||'supply',b.name)+'<small>'+e(visualLabel(b))+'</small></div><div><p class="mmv-kicker">Supplier</p><h2>'+e(b.name)+'</h2></div></header>'+
+        '<h3>Our notes</h3>'+(b.account?'<p>'+e(b.account)+'</p>':'<p>Ask this supplier how to open a professional account.</p>')+
+        components.staleNote(b.stale,b.checkedOn,'Supplier details')+source(b.source,'Visit their site',b.checkedOn)+
+        '<p class="fd-own-note">Medspa Milestone is independent. We do not resell these brands or have an affiliation with them.</p>'+
+        '<button class="mmv-button" type="button" data-act="close">Back to suppliers</button></div>';
+    }
+    function brandChips(brands, state) {
+      if (brands.length < 2) return '';
+      const shown = brands.slice(0,3), current = brands.find(b => b.id === state.brand);
+      if (current && !shown.includes(current)) shown.splice(2,1,current);
+      return '<div class="fd-filters"><div class="fd-brand-row"><div class="fd-type-options fd-brand-chips" role="group" aria-label="Filter by brand">' +
+        [{id:'',name:'All'},...shown].map(b => action(b.name,'service-brand',b.id,{pressed:b.id === (state.brand || '')})).join('') + '</div>' +
+        (brands.length > shown.length ? '<button type="button" class="fd-filter-icon" data-v-action="service-brand-pick" aria-label="More brands"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 7h8m5 0h5M3 17h3m5 0h10"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>' : '') + '</div></div>';
+    }
+    function servicePicker(vision, id) {
+      const x = model.find(vision, id), c = x ? serviceCatalog(vision, x) : {brands:[],devices:[],products:[]};
+      const count = b => { const n = c.devices.filter(i => i.brand === b.id).length + c.products.filter(i => i.brand === b.id).length; return n + (n === 1 ? ' option' : ' options'); };
+      return [{id:'',label:'All brands',detail:c.brands.length+' brands'}, ...c.brands.map(b => ({id:b.id,label:b.name,detail:count(b),mark:components.brandMark(b.name)}))];
+    }
+    function serviceDiscovery(vision, id, state) {
+      const x = model.find(vision, id);
+      if (!x) return '';
+      const c = serviceCatalog(vision, x), parent = vision.services.find(s => s.id === x.service);
+      const nested = x.id !== x.service && parent && !parent.group;
+      if (state.brand && !c.brands.some(b => b.id === state.brand)) state.brand = '';
+      const shown = i => !state.brand || i.brand === state.brand;
+      const cards = [...c.devices, ...c.products].filter(shown).map(catalogCard).join('');
+      const makers = c.makers.map(b => makerCard(b, c.chosen)).join('');
+      const empty = !c.devices.length && !c.products.length && !c.makers.length;
+      const photo = components.pictureSource(x, x.art || 'facial');
+      return '<div class="mmv-content fd-content fd-service"><header class="mmv-head fd-head">'+(photo?'<img class="fd-hero-photo" src="'+e(photo.src)+'" alt="" loading="lazy" decoding="async">':'')+
+        '<button type="button" class="fd-back" data-v-action="discover-back"><span aria-hidden="true">‹</span> '+e(nested?parent.name:'Services')+'</button><h1>'+e(x.name)+' <span>· Discover</span></h1></header>'+
+        '<section class="fd-section" aria-label="'+e(x.name)+' options">'+
+        (empty ? '<p class="fd-service-note"><img src="/images/ember/default.svg" alt="" width="34" height="37"><span>We have not gathered verified products for '+e(x.name.toLowerCase())+' yet. It stays in your vision. If you have something in mind, add it below.</span></p>' : '') +
+        brandChips(c.brands, state) +
+        (c.mine.length ? '<div class="fd-yours"><h2>Your products</h2><div class="fd-items">' + c.mine.map(ownCard).join('') + '</div></div>' : '') +
+        (cards ? '<div class="fd-items">' + cards + '</div>' : '') +
+        (makers ? '<p class="fd-service-lead">Makers who supply '+e(x.name.toLowerCase())+'. Tap + on the ones you would like to work with.</p><div class="fd-items">' + makers + '</div>' : '') +
+        addOwn(vision, {brand:'',category:''}, false, x.service) + '</section></div>';
+    }
     function collectedProducts() {
       const saved=model.vision().collection.byService.skin?.items || [];
       const library=new Map(host.discover({service:'skin',approaches:['hands-on']}).items.map(item=>[item.id,item]));
@@ -192,7 +268,7 @@
         types: [{id:'',label:'All types',detail:count(inBrand.length)}, ...kinds.map(k => ({id:k,label:kindLabels[k]||k,detail:count(inBrand.filter(item => components.productTags(item).includes(k)).length),tone:k}))]
       };
     }
-    return { approach, discovery, savedSkincare, collectedProducts, pageSize, collectButton, collectLabel, deviceNotes, moreDevices, ownDetail, pickerOptions };
+    return { approach, discovery, savedSkincare, collectedProducts, pageSize, collectButton, collectLabel, deviceNotes, moreDevices, ownDetail, pickerOptions, serviceDiscovery, serviceCatalog, servicePicker, makerNotes };
   }
   root.MMFacialDiscovery = { create };
 })(window);

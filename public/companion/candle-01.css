@@ -1140,3 +1140,45 @@ button.fd-filter-icon {flex:none;margin-left:auto;padding:0;cursor:pointer;borde
 .fa-draft footer [data-save] {flex:1 1 100%;}
 .fa-draft footer [data-act=close]::before {content:'\2039\00a0';}
 .fa-draft footer [data-remove] {margin-left:auto;color:#9a4a3c;}
+
+/* ==== Build 48: every service opens in the Facials look ==== */
+.fd-hero-photo {display:none;}
+.fd-tile-copy .fd-tile-maker {font:650 10.5px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#8a5a6b;}
+.fd-service-lead {margin:0;color:var(--ink-2);font:400 14.5px/1.45 var(--sans);}
+.fd-service-note {display:flex;align-items:center;gap:12px;margin:0;padding:14px 16px;border-radius:16px;background:#f5ece3;color:var(--ink-2);font:400 14.5px/1.45 var(--sans);}
+.fd-service-note img {flex:none;width:34px;height:34px;border-radius:50%;object-fit:cover;background:#fff3e8;box-shadow:0 0 0 1px #ecdccb;}
+.fd-service .fd-section {display:grid;grid-template-columns:minmax(0,1fr);gap:14px;}
+.fd-service .fd-filters {grid-template-columns:minmax(0,1fr);}
+.fd-service .fd-type-options {min-width:0;}
+.fd-brand-chips .mmv-button:nth-child(3) {background:#f7ead2;color:#704a26;}
+.fd-brand-chips .mmv-button:nth-child(4) {background:#f3e3e8;color:#764658;}
+@media (min-width:900px) {
+  /* The same banner as the first Facials screen, with this service's own picture. */
+  .fd-service .fd-head {position:relative;overflow:hidden;justify-content:center;min-height:clamp(140px,19vh,205px);padding:24px clamp(26px,3vw,48px);border-radius:18px;background:#553145;}
+  .fd-service .fd-hero-photo {display:block;position:absolute;inset:0 0 0 auto;width:68%;height:100%;object-fit:cover;}
+  .fd-service .fd-head::after {content:'';position:absolute;inset:0;background:linear-gradient(90deg,#553145 0%,#684253 37%,#684253dd 48%,transparent 76%);}
+  .fd-service .fd-head > :is(.fd-back,h1) {position:relative;z-index:1;}
+  .fd-service .fd-head h1 {max-width:56%;color:#fffaf4;font-size:clamp(38px,3.7vw,58px);}
+  .fd-service .fd-head h1 span {color:#f8dfb5;}
+}
+
+/* Phone audit (Build 48). Below 372px wide the row of type chips pushed the whole page wider than the screen. */
+.fd-content .fd-filters {grid-template-columns:minmax(0,1fr);}
+.fd-content .fd-type-options {min-width:0;}
+@media (max-width:374px) {
+  .fd-content .fd-type-options {gap:5px;}
+  .fd-content .fd-type-options .mmv-button {padding:6px 9px;font-size:12.5px;}
+}
+@media (max-width:349px) {.fd-content .fd-type-options .mmv-button:nth-child(4):not([aria-pressed=true]) {display:none;}}
+/* Comfortable tap targets: a brand's row in Equipment, and the small type tags on a product. */
+.fd-equipment > summary {padding:11px 0;margin:-11px 0;}
+.fd-tags .mmv-button {position:relative;}
+.fd-tags .mmv-button::after {content:'';position:absolute;inset:-8px -2px;}
+
+/* Brand names are never cut short: the chips slide sideways, the filter button stays put. */
+.fd-brand-row {display:flex;align-items:center;gap:8px;min-width:0;}
+.fd-content .fd-brand-chips {flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;padding:3px 18px 3px 3px;margin:-3px 0 -3px -3px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);}
+.fd-content .fd-brand-chips::-webkit-scrollbar {display:none;}
+.fd-content .fd-brand-chips .mmv-button {flex:none;overflow:visible;}
+@media (max-width:349px) {.fd-content .fd-brand-chips .mmv-button:nth-child(4):not([aria-pressed=true]) {display:inline-flex;}}
+.fd-brand-row > .fd-filter-icon {margin-left:0;}

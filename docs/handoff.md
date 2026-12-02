@@ -8,6 +8,33 @@
 
 
 
+
+## Build 48 · Claude: every service opens in the Facials look; phone audit (the founder, December 2)
+
+The founder sent the old Microneedling product screen next to Facials · Discover: "This menu is in microneedling. All the services should copy the facial menu. Microneedling has its own menu. Ensure we have nice phone compatibility and the screen looks good on all phones."
+
+**One Discover screen for every service (`facial-discovery.js`).** New `serviceDiscovery(vision,id,state)`, with `serviceCatalog`, `servicePicker`, `makerCard`, `makerNotes` and `brandChips`. It is a screen adapter over what the engine already returns in `vision.preferences` groups; there is no engine change. A service shows whichever of these it has:
+
+- devices (the group's brands and their systems) as cards with a plus. The plus shortlists the device (`setCandidate`), the same call the old screen made;
+- products (the group's offers) as cards with a plus that adds to her collection for that service;
+- makers with no listed products (peels, neurotoxin) as cards with a plus that records the brand preference (`updatePref` brands);
+- "Add my own product", the same form as Facials, saved against the service on screen;
+- a plain note from Ember when we hold no verified research for the service yet (dermal filler today).
+
+Brand chips filter the cards (All plus three brands, the filter button opens the one picker sheet for the rest). Tapping a card opens its notes sheet with one button back. Desktop gets the banner with the service picture, as Facials has.
+
+**Flow (`candle-01.js`).** New stage `discover`. In the workspace flow `personalize` and `workspace` now resolve to `discover`; Facials keeps its own approach and brand steps. Back goes to where she came from (`discoverOrigin`: the services list, or the parent's treatments list). The `facial-item`, `own-detail`, `facial-device-add`, `facial-device-detail` and `offer-detail` handlers serve both Discover stages. The older `personalize` and `workspace` screens remain only for the collection editor outside the workspace flow.
+
+**Not carried over from the older screen**, to keep one choice per screen: the "My shortlist" compare page, "More options" (a preference in her own words, compare later, "I own this system"), the model detail page (consumables, training, purchase options, estimate), budget-fit labels, the device search and price filter, and the "Next service / Review my vision" footer. A shortlisted device is still managed from her vision (Manage opens the Build tab's page for that need), where compare, owned and the estimate live.
+
+**Phone audit.** `audit48.mjs` (scratch, not in the repo) walks 21 screens of the Services path at 320, 344, 360, 375, 390, 412 and 430 px and reports sideways overflow, anything off screen and tap targets under 30 px. Found and fixed in `candle-01.css`:
+
+- Facials · Discover (the brand list and inside a brand) was 371 px wide, so it slid sideways on phones narrower than that (320, 344, 360). The no-wrap chip row sat in a grid column with an automatic minimum; the column is now `minmax(0,1fr)`.
+- Product type tags were 24 px high and the Equipment brand row 23 px; both have a larger tap area now.
+- Brand chips are never cut short ("Ca…"): the row slides sideways and the filter button stays put.
+
+Open: a brand preference (peels, neurotoxin) does not raise the Build My Vision count; the own-product form still has a native brand select on Facials and a facial example in its placeholder; `tests/browser/*.py` still describe older screens.
+
 ## Build 47 · Claude: My Menu as her working menu; the editor without dropdowns (the founder, December 2)
 
 The founder sent a four-phone mockup ("can we build something like this, this is a nice UI"), then: "I love the concept that you have too, simple, but I like the screenshots, so it is a blend of solutions". On the end of My Menu: "a lot of buttons all clustered up". On the editor's Menu details: "I love this because it focuses on the type of treatment, it just needs to come together". Earlier the same day: My Menu should lead from a suggestion she can add or ignore, to her own signature service by Add service, and then to packages, "teaching them by guiding".

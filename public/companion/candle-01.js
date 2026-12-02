@@ -6,8 +6,10 @@ const M=root.MMCandle01Model.create(host),V=root.MMCandle01Views.create(host,M),
 const facial=root.MMFacialDiscovery?.create(host,M,C);
 const treatmentMenu=root.MMTreatmentMenu.create(host,C,opts=>root.MMFacialDraft.open(host,{...opts,onSave:redraw}));
 const chosenApproaches=M.vision().services.find(s=>s.id==='skin')?.approaches?.chosen||[];
+/* Which brand she is looking at on another service's Discover screen (Build 48). */
+const serviceFilter={brand:''};
 const filter={path:chosenApproaches.length>1?'hybrid':chosenApproaches[0]||host.recall('facials:browse'),brand:'',category:'',batch:1};
-const stages=['myMenu','offerings','facialApproach','facialDiscovery','welcome','kits','kitPreview','define','treatments','service','menuCategory','workspace','ownedChoice','customChoice','model','compare','personalize','products','prices','value','review','celebrate'];
+const stages=['myMenu','offerings','facialApproach','facialDiscovery','discover','welcome','kits','kitPreview','define','treatments','service','menuCategory','workspace','ownedChoice','customChoice','model','compare','personalize','products','prices','value','review','celebrate'];
 let stage='welcome',active='',page=null,busy=false,disposeCeremony=null;
 let productBrand='',modelId='',modelParent='personalize',catalogScroll=0,query='',priceFilter='';
 let reviewSection='open',editOrigin='';
@@ -112,6 +114,13 @@ function openService(id){
  if(!target){redraw();askStatus(id);return}
  paint(target.id==='skin' && workspace && facial?(filter.path?'facialDiscovery':'facialApproach'):'personalize',target.id);
 }
+/* The service whose products are on screen: facials on its own Discover, otherwise the one she opened. */
+function browsing(){return stage==='discover'?M.find(M.vision(),active)?.service||'skin':'skin'}
+/* Where Back leads from another service's Discover: its treatments when it has several kinds, otherwise the list of services. */
+function discoverOrigin(){
+ const v=M.vision(),x=M.find(v,active),parent=x&&v.services.find(s=>s.id===x.service);
+ return x && parent && x.id!==parent.id && !parent.group && parent.treatments?.length?['treatments',parent.name,parent.id]:['define','Back to services',''];
+}
 function openTreatment(id){
  let x=chosen(id);if(!x?.treatment)return;
  if(!x.on){
@@ -145,6 +154,14 @@ function paint(next,id,back=false,keepScroll=false){
  if(workspace && (next==='welcome'||next==='service'))next='define';
  if(next==='treatments' && !v.services.some(s=>s.id===id && s.inVision && !s.group && s.treatments?.length))next='define';
  if(next==='offerings' && !v.services.some(s=>s.inVision) && !savedPicks(v).length)next='define';
+ /* In the Services tab every service's products open in the Facials look (Build 48); the older screens stay for the collection editor. */
+ if(workspace && facial && !collectionEdit && ['personalize','workspace'].includes(next))next='discover';
+ if(next==='discover'){
+  const ts=M.productTargets(v),x=M.find(v,id)||ts[0];
+  if(!x)next='define';
+  else if(x.id==='skin')next=filter.path?'facialDiscovery':'facialApproach';
+  else id=x.id;
+ }
  if(next==='facialDiscovery' && !['hands-on','device-assisted','hybrid'].includes(filter.path))next='facialApproach';
  if(['facialApproach','facialDiscovery'].includes(next)){
   if(!facial || !M.productTargets(v).some(x=>x.id==='skin'))next='define';
@@ -154,15 +171,15 @@ function paint(next,id,back=false,keepScroll=false){
  if(['service','menuCategory'].includes(next)&&!v.services.some(s=>s.id===id))next=next==='service'?'define':'prices';
  if(['personalize','workspace','ownedChoice','customChoice','model','compare'].includes(next)){const ts=M.productTargets(v);id=M.find(v,id)?id:ts[0]?.id||''}
  if(next==='offerings' && stage!=='offerings' && page)visionReturn={stage,active,scroll:root.scrollY,query,priceFilter,openBrands:Array.from(page.querySelectorAll('[data-device-brand][open]'),el=>el.dataset.deviceBrand)};
- if(active!==id){query='';priceFilter='';catalogScroll=0}
+ if(active!==id){query='';priceFilter='';catalogScroll=0;serviceFilter.brand=''}
  const same=stage===next&&page&&page.isConnected;
  if(stage==='celebrate'&&next!=='celebrate')leaveCeremony();
  stage=next;active=id||'';persistNav();
  layer.classList.toggle?.('mmc-ceremony-mode',stage==='celebrate');
- host.setSegs(layer,(menuEntry||collectionEdit||stage==='myMenu')?0:3,['welcome','kits','kitPreview','define','treatments','service'].includes(stage)?0:(['facialApproach','facialDiscovery','workspace','ownedChoice','customChoice','personalize','products','model','compare'].includes(stage))?1:stage==='review'||stage==='celebrate'?3:2);
+ host.setSegs(layer,(menuEntry||collectionEdit||stage==='myMenu')?0:3,['welcome','kits','kitPreview','define','treatments','service'].includes(stage)?0:(['facialApproach','facialDiscovery','discover','workspace','ownedChoice','customChoice','personalize','products','model','compare'].includes(stage))?1:stage==='review'||stage==='celebrate'?3:2);
  const tag=layer.querySelector('.c-flow-tag');
  if(tag){
-  const previewable=['facialApproach','facialDiscovery','define','treatments','service','workspace','ownedChoice','customChoice','model','compare','personalize','products','review','prices','value','menuCategory'].includes(stage);
+  const previewable=['facialApproach','facialDiscovery','discover','define','treatments','service','workspace','ownedChoice','customChoice','model','compare','personalize','products','review','prices','value','menuCategory'].includes(stage);
   if(workspace && !['myMenu','celebrate','offerings'].includes(stage)){
    tag.textContent='';
    if(!workspace.querySelector('.mmv-vision-pill'))workspace.insertAdjacentHTML('beforeend',visionButton('mm-vision-count'));
@@ -176,7 +193,7 @@ function paint(next,id,back=false,keepScroll=false){
  if(workspace){
   const toolbar=workspace.querySelector('.c-flow-top');
   let back=toolbar.querySelector('.mmv-nav-back');
-  const backTo={kits:['define','Back to services'],treatments:['define','Back to services'],facialApproach:['define','Back to services'],facialDiscovery:inBrand()?['brands','All brands']:['facialApproach','Change approach']}[stage];
+  const backTo={kits:['define','Back to services'],treatments:['define','Back to services'],facialApproach:['define','Back to services'],facialDiscovery:inBrand()?['brands','All brands']:['facialApproach','Change approach'],discover:stage==='discover'?discoverOrigin():null}[stage];
   if(backTo && !back){
    back=root.document.createElement('button');
    back.type='button';
@@ -195,7 +212,7 @@ function paint(next,id,back=false,keepScroll=false){
     description:'Let’s turn your picks into services your clients can book.',road:host.logic.road(host.guide()),guided:true,
     actions:C.action('Open My Menu','open-menu','',{primary:true})+C.action('Maybe later','pause','',{text:true})
    }):stage==='offerings'?root.MMFacialDraft.menu(v,C,...visionWorld(v)):stage==='facialApproach'?facial.approach():
-   stage==='facialDiscovery'?facial.discovery(v,filter):V.render(stage,v,active,productBrand,modelId,reviewSection,!!collectionEdit,selectionWorkspace);
+   stage==='facialDiscovery'?facial.discovery(v,filter):stage==='discover'?facial.serviceDiscovery(v,active,serviceFilter):V.render(stage,v,active,productBrand,modelId,reviewSection,!!collectionEdit,selectionWorkspace);
  if(same&&keepScroll){
   const top=page.scrollTop,rail=page.querySelector('.mmv-rail'),left=rail?.scrollLeft||0,focus=root.document.activeElement;
   const target=focus?.dataset?.vAction, field=focus?.dataset?.vField, targetId=focus?.dataset?.vId;
@@ -222,6 +239,7 @@ function paint(next,id,back=false,keepScroll=false){
 function inBrand(){return !!filter.brand && (filter.shelf||(filter.path==='device-assisted'?'equipment':'skincare'))==='skincare'}
 function goBack(destination){
  if(destination==='brands'){filter.brand='';filter.category='';filter.batch=1;paint('facialDiscovery','skin',true);return}
+ if(destination==='treatments'){paint('treatments',discoverOrigin()[2],true);return}
  paint(destination,'',true);
 }
 function movePref(delta){
@@ -281,10 +299,11 @@ function toggleFacialItem(id,button,confirmed=false){
   const warning=dependencyMessage(id);
   if(warning){guarded('Remove this product?',warning,'Remove product',()=>toggleFacialItem(id,button,true));return}
  }
- const updated=M.write('collect',id,wasCollected?null:{service:'skin',state:'interested'});
+ const service=browsing();
+ const updated=M.write('collect',id,wasCollected?null:{service,state:'interested'});
  const collected=!!host.collectState(id);
  // An older preference has no collectState entry. Its removal also has to release the old pick.
- const stillInCollection=wasCollected && updated.collection.byService.skin?.items.some(item=>item.id===id);
+ const stillInCollection=wasCollected && updated.collection.byService[service]?.items.some(item=>item.id===id);
  if(collected===wasCollected || stillInCollection){host.toast('Your collection could not be updated.');return}
  if(!button.classList.contains('fd-plus')){
   button.setAttribute('aria-pressed',String(collected));button.textContent=facial.collectLabel(collected);
@@ -563,24 +582,41 @@ layer.addEventListener('click',ev=>{
   }
   return;
  }
- if(stage==='facialDiscovery' && cmd==='facial-item'){
+ if(['facialDiscovery','discover'].includes(stage) && cmd==='facial-item'){
   toggleFacialItem(id,b);return;
  }
- if(stage==='facialDiscovery' && cmd==='own-detail'){
-  const item=M.vision().collection.byService.skin?.items.find(i=>i.id===id && i.custom);if(!item)return;
-  const sheet=host.openSheet(item.name,facial.ownDetail(item,M.vision()),true);
+ if(stage==='discover' && cmd==='service-brand'){
+  serviceFilter.brand=id;redraw();
+  page.querySelector('.fd-brand-chips [aria-pressed=true]')?.focus({preventScroll:true});return;
+ }
+ if(stage==='discover' && cmd==='service-brand-pick'){
+  choose('Choose a brand',facial.servicePicker(M.vision(),active),serviceFilter.brand,value=>{serviceFilter.brand=value;redraw()});return;
+ }
+ if(stage==='discover' && (cmd==='brand-add'||cmd==='brand-detail')){
+  const v=M.vision(),x=M.find(v,active),maker=x&&M.group(v,x)?.brands.find(r=>r.id===id);if(!maker)return;
+  if(cmd==='brand-detail'){host.openSheet(maker.name,facial.makerNotes(maker));return}
+  if(!host.canWrite())return;
+  const picked=M.preference(v,x).brands,adding=!picked.includes(id);
+  M.updatePref(x.id,{brands:M.toggle(picked,id)});redraw();
+  host.toast(maker.name+(adding?' added to your vision.':' removed from your vision.'));
+  page.querySelector('[data-v-action="brand-add"][data-v-id="'+root.CSS.escape(id)+'"]')?.focus({preventScroll:true});return;
+ }
+ if(['facialDiscovery','discover'].includes(stage) && cmd==='own-detail'){
+  const service=browsing();
+  const item=M.vision().collection.byService[service]?.items.find(i=>i.id===id && i.custom);if(!item)return;
+  const sheet=host.openSheet(item.name,facial.ownDetail(item,M.vision(),service),true);
   const back=()=>{redraw();page.querySelector('[data-v-action="own-detail"][data-v-id="'+root.CSS.escape(id)+'"]')?.focus({preventScroll:true})};
   sheet.addEventListener('submit',event=>{
    const form=event.target.closest('.fd-own-form');if(!form)return;
    event.preventDefault();
-   if(collectOwnProduct('skin',form))host.closeThen(sheet,back);
+   if(collectOwnProduct(service,form))host.closeThen(sheet,back);
   });
   sheet.addEventListener('click',event=>{
    if(!event.target.closest('[data-v-action="own-remove"]'))return;
    host.confirmSheet({title:'Remove this product?',message:dependencyMessage(id)||'It will leave your collection.',acceptLabel:'Remove product',cancelLabel:'Keep product'},ok=>{
     if(!ok||!host.canWrite())return;
     const result=M.write('collect',id,null);
-    if(result.collection.byService.skin?.items.some(i=>i.id===id)){host.toast('The product could not be removed.');return}
+    if(result.collection.byService[service]?.items.some(i=>i.id===id)){host.toast('The product could not be removed.');return}
     updateVisionCount(M.vision());host.closeThen(sheet,()=>{redraw();page.querySelector('.fd-own-add summary')?.focus({preventScroll:true})});
    });
   });
@@ -593,8 +629,9 @@ layer.addEventListener('click',ev=>{
   group?.querySelectorAll('.fd-inspect')[count]?.focus();
   return;
  }
- if(stage==='facialDiscovery' && (cmd==='facial-device-add'||cmd==='facial-device-detail')){
-  const read=()=>host.discover({service:'skin',approaches:['device-assisted']}).items.find(item=>item.kind==='system' && item.id===id);
+ if(['facialDiscovery','discover'].includes(stage) && (cmd==='facial-device-add'||cmd==='facial-device-detail')){
+  const read=()=>stage==='discover'?facial.serviceCatalog(M.vision(),M.find(M.vision(),active)||{}).devices.find(item=>item.id===id):
+   host.discover({service:'skin',approaches:['device-assisted']}).items.find(item=>item.kind==='system' && item.id===id);
   const device=read();if(!device)return;
   if(cmd==='facial-device-detail'){host.openSheet(device.name,facial.deviceNotes(device));return}
   if(!device.need || !host.canWrite())return;
@@ -741,7 +778,7 @@ layer.addEventListener('click',ev=>{
   const brand=group?.brands.find(b=>b.offers.some(o=>o.id===id));
   const offer=brand?.offers.find(o=>o.id===id);
   if(!offer)return;
-  const discovery=stage==='facialDiscovery' ? {brand:brand.name,collectButton:facial.collectButton(id,!!v.collection.byService.skin?.items.some(item=>item.id===id))} : null;
+  const discovery=['facialDiscovery','discover'].includes(stage) ? {brand:brand.name,collectButton:facial.collectButton(id,!!v.collection.byService[browsing()]?.items.some(item=>item.id===id))} : null;
   const sheet=host.openSheet(offer.name,V.offerDetails({...offer,brandName:brand.name},discovery),!discovery);
   if(discovery){
    const collect=sheet.querySelector('[data-v-action="facial-item"]');
@@ -753,7 +790,7 @@ layer.addEventListener('click',ev=>{
  if(cmd==='view-money'||cmd==='view-build'||cmd==='view-need'){
   persistNav();busy=true;exitWorkspace(()=>{host.showTab(cmd==='view-money'?'money':'build');if(cmd==='view-need')host.openNeed(id)});return;
  }
- if(cmd==='discover-back'){goBack(inBrand()?'brands':'facialApproach');return}
+ if(cmd==='discover-back'){goBack(stage==='discover'?discoverOrigin()[0]:inBrand()?'brands':'facialApproach');return}
  if(cmd==='service'){if(workspace)openService(id);else paint('service',id);return}
  if(cmd==='treatment'){openTreatment(id);return}
  if(cmd==='target'){paint('personalize',id);return}
@@ -782,7 +819,7 @@ layer.addEventListener('submit',ev=>{
   const saved=collectOwnProduct(product.dataset.ownProduct,product);
   if(!saved)return;
   updateVisionCount(M.vision());
-  if(stage==='facialDiscovery'){
+  if(['facialDiscovery','discover'].includes(stage)){
    /* It appears where she is browsing: first under the brand and type she gave it. */
    redraw();
    for(const el of page.querySelectorAll('.fd-own-add'))el.open=false;
