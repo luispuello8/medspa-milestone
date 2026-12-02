@@ -101,11 +101,19 @@ def walk(browser, width):
     act("complete").click()
     act("open-menu").click()
     for sid, name, _ in CASES:
-        page.locator("[data-offering-service]").select_option(sid)
-        act("new-offering", "treatment").click()
+        act("menu-add").click()
+        sheet = page.get_by_role("dialog").last
+        sheet.locator("[data-offering-service]").select_option(sid)
+        sheet.get_by_role("button", name="Build a service").click()
         form = page.get_by_role("dialog").last
         form.get_by_label("Treatment name").fill(name+" test")
         form.get_by_label("Client price").fill("125")
+        if sid == "skin":
+            form.get_by_role("button", name="Quick add from Vision").click()
+            shelf = page.get_by_role("dialog").last
+            shelf.get_by_role("searchbox").fill("Barrier Balance")
+            shelf.locator("[data-pick]").first.click()
+            expect(form.get_by_role("checkbox", name="Barrier Balance", exact=False)).to_be_checked()
         if sid == "peels":
             form.get_by_role("checkbox",name="My studio peel",exact=False).check()
         form.get_by_role("button",name="Preview treatment").click()
@@ -118,6 +126,30 @@ def walk(browser, width):
         photo(saved.locator("img"))
         expect(saved).to_contain_text("$125")
     shot("six-menu")
+    act("menu-add").click()
+    sheet = page.get_by_role("dialog").last
+    sheet.get_by_role("button", name="Create a package").click()
+    form = page.get_by_role("dialog").last
+    form.get_by_label("Package name").fill("Facial series")
+    form.get_by_role("checkbox", name="Facials test", exact=False).check()
+    form.get_by_label("Quantity").first.fill("3")
+    form.get_by_label("Package price").fill("325")
+    form.get_by_role("button", name="Preview package").click()
+    form.get_by_role("button", name="Save package").click()
+    package = page.locator(".tm-entry").filter(has_text="Facial series")
+    expect(package).to_contain_text("3 × Facials test")
+    photo(package.locator("img"))
+    act("menu-preview").click()
+    expect(page.locator(".tm-edit")).to_have_count(0)
+    expect(package).to_contain_text("$325")
+    act("menu-preview").click()
+    act("menu-done").click()
+    expect(page.get_by_text("Menu completed", exact=True).first).to_be_visible()
+    page.reload()
+    nav.get_by_role("button", name="My Menu", exact=True).click()
+    act("menu-unlock").click()
+    expect(page.get_by_role("button", name="Edit Facial series", exact=True)).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not errors, errors
     page.close()
     print(f"PASS all six services, six persisted offers with pictures, {width}px", flush=True)
