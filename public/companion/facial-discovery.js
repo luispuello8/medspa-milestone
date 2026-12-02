@@ -105,7 +105,7 @@
       return '<div class="mmv-content fd-content">' + heading('Facials · ' + path.label, title, filter.brand || filter.category?'':subtitle) +
         (path.id === 'device-assisted' ? '' : skincare(vision, filter, catalog)) +
         (path.id === 'hands-on' ? '' : devices(catalog)) +
-        action('Build my service menu','offerings','',{primary:true})+action('Continue planning my services', 'facial-continue', '', { text: true }) + '</div>';
+        action('Continue planning my services', 'facial-continue', '', { text: true }) + '</div>';
     }
     function collectedProducts() {
       const saved=model.vision().collection.byService.skin?.items || [];

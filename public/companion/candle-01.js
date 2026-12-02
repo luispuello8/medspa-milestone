@@ -48,6 +48,29 @@ function exitWorkspace(then){
 }
 function persistNav(){if(collectionEdit)return;host.keep('candle01:stage',stage==='celebrate'?'review':['model','compare','products'].includes(stage)?'personalize':stage);host.keep('candle01:active',active||null);host.keep('candle01:path',path)}
 function leaveCeremony(){if(disposeCeremony){disposeCeremony();disposeCeremony=null}}
+function savedPicks(v){
+ const picks=new Map();
+ for(const group of Object.values(v.collection.byService))for(const item of group.items)picks.set(item.id,item);
+ return [...picks.values()];
+}
+function visionButton(id){
+ return '<button type="button" class="mmv-vision-pill" data-vision-preview aria-label="Build My Vision" aria-haspopup="dialog" aria-describedby="'+id+'"><img src="/images/ember/default.svg" alt="" width="33" height="35"><span>Build My Vision</span><span id="'+id+'" data-vision-count role="status"></span></button>';
+}
+function updateVisionCount(v){
+ if(!workspace)return;
+ const count=String(savedPicks(v).length);
+ for(const badge of root.document.querySelectorAll('[data-vision-count]')){
+  if(badge.textContent!==count)badge.textContent=count;
+  badge.setAttribute('aria-label',count+(count==='1'?' saved pick':' saved picks'));
+ }
+}
+function visionInNotes(sheet){
+ if(!workspace)return;
+ const panel=sheet.querySelector('.fd-detail');
+ panel.insertAdjacentHTML('afterbegin',visionButton('mm-vision-notes-count'));
+ updateVisionCount(M.vision());
+ panel.querySelector('.mmv-vision-pill').addEventListener('click',()=>host.closeThen(sheet,()=>workspace.querySelector('.mmv-vision-pill')?.click()));
+}
 function paint(next,id,back=false,keepScroll=false){
  const v=M.vision();if(!stages.includes(next))next='welcome';
  if(next==='facialDiscovery' && !['hands-on','device-assisted','hybrid'].includes(filter.path))next='facialApproach';
@@ -67,7 +90,10 @@ function paint(next,id,back=false,keepScroll=false){
  const tag=layer.querySelector('.c-flow-tag');
  if(tag){
   const previewable=['facialApproach','facialDiscovery','define','service','workspace','ownedChoice','customChoice','model','compare','personalize','products','review','prices','value','menuCategory'].includes(stage);
-  tag.innerHTML=collectionEdit?'My collection':previewable?'<button type="button" class="mmv-vision-link" data-vision-preview aria-label="My collection">My collection</button>':'Your vision';
+  if(workspace && stage!=='celebrate'){
+   if(!tag.querySelector('.mmv-vision-pill'))tag.innerHTML=visionButton('mm-vision-count');
+   updateVisionCount(v);
+  }else tag.innerHTML=collectionEdit?'My collection':previewable?'<button type="button" class="mmv-vision-link" data-vision-preview aria-label="My collection">My collection</button>':'Your vision';
  }
  const selectionWorkspace=Boolean(workspace && stage==='define');
  if(workspace){
@@ -163,6 +189,7 @@ function toggleFacialItem(id,button){
   button.setAttribute('aria-pressed',String(collected));button.textContent=facial.collectLabel(collected);
  }
  for(const quick of page.querySelectorAll('.fd-plus'))if(quick.dataset.vId===id)quickState(quick,collected);
+ updateVisionCount(updated);
 }
 function prefAction(cmd,id){
  const v=M.vision(),x=M.find(v,active);if(!x)return;
@@ -206,10 +233,18 @@ layer.addEventListener('click',ev=>{
  if(ev.target.closest('[data-vision-preview]')?.hasAttribute?.('data-vision-preview')){
   const shelfState={batch:1,category:'',layout:'list'};
   const savedShelf=()=>facial?.savedSkincare(shelfState,stage==='facialDiscovery');
-  const snapshot=()=>V.collection(M.vision(),savedShelf());
+  const snapshot=()=>{
+   const v=M.vision(), picks=savedPicks(v);
+   const skinIds=new Set((facial?.collectedProducts()||[]).map(item=>item.id));
+   const other=picks.filter(item=>!skinIds.has(item.id));
+   const more=other.length?'<section class="mj-section"><h3>Other saved picks</h3><ul>'+other.map(item=>'<li>'+C.e(item.name||'Unavailable item')+'</li>').join('')+'</ul></section>':'';
+   const menu=workspace?C.action('Build my service menu','vision-menu','',{primary:true}):'';
+   return V.collection(v,menu+savedShelf()+more);
+  };
   const sheet=host.openSheet('My collection',snapshot(),true);
   const contents=sheet.querySelector('.c-sheet-body');
   function refreshShelf(focusOn){
+   updateVisionCount(M.vision());
    const section=contents.querySelector('.fd-saved');
    const expanded=new Set(Array.from(section.querySelectorAll('.fd-saved-item[open]'),d=>d.dataset.savedId));
    section.outerHTML=savedShelf()||'';
@@ -235,6 +270,7 @@ layer.addEventListener('click',ev=>{
   sheet.addEventListener('click',event=>{
    const item=event.target.closest('[data-v-action]');if(!item)return;
    const {vAction:cmd,vId:id}=item.dataset;
+   if(cmd==='vision-menu'){host.closeThen(sheet,()=>paint('offerings',''));return}
    if(cmd==='remove-collected'){
     host.confirmSheet({title:'Remove this product?',message:'Treatments that use it will flag the missing product.',acceptLabel:'Remove product',cancelLabel:'Keep product'},ok=>{
      if(!ok||!host.canWrite())return;
@@ -339,7 +375,7 @@ layer.addEventListener('click',ev=>{
  if(stage==='facialDiscovery' && (cmd==='facial-device-add'||cmd==='facial-device-detail')){
   const read=()=>host.discover({service:'skin',approaches:['device-assisted']}).items.find(item=>item.kind==='system' && item.id===id);
   const device=read();if(!device)return;
-  if(cmd==='facial-device-detail'){host.openSheet(device.name,facial.deviceNotes(device));return}
+  if(cmd==='facial-device-detail'){visionInNotes(host.openSheet(device.name,facial.deviceNotes(device)));return}
   if(!device.need || !host.canWrite())return;
   const save=()=>{
    if(!host.canWrite())return;
@@ -348,6 +384,7 @@ layer.addEventListener('click',ev=>{
    if(!after || after.shortlisted===device.shortlisted){host.toast('The shortlist did not change. You can compare up to three options for this need.');return}
    const current=Array.from(page.querySelectorAll('.fd-plus')).find(el=>el.dataset.vId===id);
    if(current)quickState(current,after.shortlisted);
+   updateVisionCount(M.vision());
   };
   if(device.shortlisted)guarded('Remove from shortlist?','Any comparison quote or note for this option will also be removed.','Remove option',save);
   else save();
@@ -456,6 +493,7 @@ layer.addEventListener('click',ev=>{
   const discovery=stage==='facialDiscovery' ? {brand:brand.name,collectButton:facial.collectButton(id,!!v.collection.byService.skin?.items.some(item=>item.id===id))} : null;
   const sheet=host.openSheet(offer.name,V.offerDetails(offer,discovery),!discovery);
   if(discovery){
+   visionInNotes(sheet);
    const collect=sheet.querySelector('[data-v-action="facial-item"]');
    collect.addEventListener('click',()=>toggleFacialItem(id,collect));
   }

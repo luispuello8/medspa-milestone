@@ -24,7 +24,7 @@ def check_older_skincare_picks(page, act):
     act("facial-path","device-assisted").click()
     reopen()
     assert page.evaluate("MMCompanionHost.guide().vision.services.find(s=>s.id==='skin').approaches.chosen") == ["device-assisted"]
-    page.get_by_role("button",name="My collection",exact=True).click()
+    page.get_by_role("button",name="Build My Vision",exact=True).click()
     shelf = page.get_by_role("region",name="Saved skincare")
     for product in [cleanser, serum]:
         expect(shelf.locator(f'[data-saved-id="{product}"]')).to_have_count(1)
@@ -83,9 +83,12 @@ def walk(browser, width, height):
     cleanser = "prod:face-reality-ultra-gentle-cleanser"
     before = page.evaluate("MMCompanionHost.guide().money")
     quick_add = act("facial-item",cleanser)
+    count = page.locator(".mm-services [data-vision-count]")
+    initial = int(count.inner_text())
     expect(quick_add).to_have_text("+")
     quick_add.click()
     expect(quick_add).to_have_text("✓")
+    expect(count).to_have_text(str(initial+1))
     expect(page.locator(".fd-detail")).to_have_count(0)
     quick_add.click()
     act("offer-detail",cleanser).locator(".fd-tile-photo").click()
@@ -93,6 +96,7 @@ def walk(browser, width, height):
     expect(detail).to_contain_text("6 oz")
     expect(detail).to_contain_text("A sulfate-free")
     detail.get_by_role("button",name="Add to collection").click()
+    expect(detail.locator("[data-vision-count]")).to_have_text(str(initial+1))
     expect(detail.get_by_role("button",name="✓ Collected")).to_have_attribute("aria-pressed","true")
     assert page.evaluate("id=>MMCompanionHost.collectState(id).state",cleanser) == "interested"
     collected = page.evaluate("id=>MMCompanionHost.guide().vision.collection.byService.skin.items.filter(i=>i.id===id)",cleanser)
@@ -100,7 +104,7 @@ def walk(browser, width, height):
     detail.get_by_role("button",name="Back to products").click()
     expect(act("facial-item",cleanser)).to_have_attribute("aria-pressed","true")
     expect(act("offer-detail",cleanser)).to_be_focused()
-    page.get_by_role("button",name="My collection",exact=True).click()
+    page.get_by_role("button",name="Build My Vision",exact=True).click()
     shelf = page.get_by_role("region",name="Saved skincare")
     saved_cleanser = shelf.locator("details").filter(has_text="Ultra Gentle Gel Cleanser")
     expect(saved_cleanser).to_have_count(1)
@@ -122,7 +126,7 @@ def walk(browser, width, height):
     page.get_by_role("button",name="Close collection",exact=True).click()
     act("facial-item",cleanser).click()
     expect(act("facial-item",cleanser)).to_have_attribute("aria-pressed","false")
-    page.get_by_role("button",name="My collection",exact=True).click()
+    page.get_by_role("button",name="Build My Vision",exact=True).click()
     expect(shelf.locator("details").filter(has_text="Ultra Gentle Gel Cleanser")).to_have_count(0)
     page.get_by_role("button",name="Back to where I was").click()
     assert page.evaluate("MMCompanionHost.guide().money") == before
@@ -187,7 +191,7 @@ def walk(browser, width, height):
     expect(act("explore-model","MMV-026")).to_be_focused()
     if search.count():
         expect(search).to_have_value("skinpen")
-    page.get_by_role("button",name="My collection",exact=True).click()
+    page.get_by_role("button",name="Build My Vision",exact=True).click()
     collection=page.get_by_role("dialog",name="My collection")
     expect(collection).to_contain_text("SkinPen Precision")
     expect(collection).to_contain_text("Precision Elite")
@@ -217,7 +221,7 @@ def walk(browser, width, height):
         editor.locator('[data-v-action="close"]').click()
         expect(future).to_be_focused()
     collection.get_by_role("button",name="Back to where I was").click()
-    expect(page.get_by_role("button",name="My collection",exact=True)).to_be_focused()
+    expect(page.get_by_role("button",name="Build My Vision",exact=True)).to_be_focused()
     if search.count():
         expect(search).to_have_value("skinpen")
     act("pref-next").click()
@@ -280,7 +284,7 @@ def walk(browser, width, height):
     expect(act("own-path")).to_contain_text("Review my device")
     assert page.evaluate("MMCompanionHost.guide().shop.needs.find(n=>n.id==='micro-device').buy.status")== "owned"
     assert page.evaluate("MMCompanionHost.guide().money.committed")==0
-    page.get_by_role("button",name="My collection",exact=True).click()
+    page.get_by_role("button",name="Build My Vision",exact=True).click()
     expect(collection.locator(".mj-metric").filter(has_text="Owned devices")).to_contain_text("1")
     assert not errors,errors
     page.close()

@@ -1,5 +1,9 @@
 # Handoff log
 
+## Build My Vision · Services review
+
+Ember’s floating button opens the saved collection and leads to the service menu. The badge counts distinct saved products and equipment across services, including older picks and shortlisted equipment. The same item counts once across approaches. The button stays visible while browsing and in product and equipment notes. Completing review still controls the candle ceremony.
+
 ## Discovery cards · Services review
 
 Skincare and device discovery now open notes from the photo or name. The separate plus saves products through the collection and devices through their equipment shortlist. Both check for a successful save before showing a checkmark. Each device brand opens with five models. Exact photos come from the library when available. The private walkthrough includes the founder’s earlier cleanser image as a labeled design example.
