@@ -69,7 +69,7 @@ function kitPreview(v,id){
   '<p class="mmv-muted">This template adds services to your vision. You choose equipment and check its budget impact separately.</p>'+
   foot(k.applied?'Continue with this menu':'Use this menu',k.applied?'define':'apply-kit','kits');
 }
-function define(v){
+function define(v,selectionWorkspace){
  const cards=v.services.map(s=>`<article class="mmv-card mmv-service-choice ${s.inVision?'is-selected':''}">
   <button type="button" class="mmv-service-card" data-v-action="toggle-service" data-v-id="${e(s.id)}" aria-label="${e(s.name)}" title="${e(intentLabel[s.intent]||s.name)}" aria-pressed="${!!s.inVision}">
    ${scene(s)}<span class="mmv-check" aria-hidden="true">${s.inVision?'✓':'+'}</span><span class="mmv-service-caption"><strong>${e(s.name)}</strong><small>${e(s.inVision?intentLabel[s.intent]:'Add service')}</small></span>
@@ -77,7 +77,7 @@ function define(v){
   ${s.inVision?'<button type="button" class="mmv-customize" data-v-action="service" data-v-id="'+e(s.id)+'" aria-label="Options for '+e(s.name)+'" title="Service options">›</button>':''}
  </article>`).join('');
  return title('Imagine · 1 of 3','What would you love to offer?',v.services.some(s=>s.fromAssessment)?'Your assessment choices are included.':'Select the services you envision.')+'<p class="mj-count">'+v.services.length+' services · '+v.services.filter(s=>s.inVision).length+' selected</p>'+`<div class="mmv-grid mmv-service-grid">${cards}</div>`+
-  foot('Personalize my services','personalize','welcome',!v.canSave);
+  foot('Personalize my services','personalize',selectionWorkspace?'':'welcome',!v.canSave);
 }
 function scopeGuidance(s) {
  if(s.confirmation==='outside')return root.MMVisionMoney.note('caution','You recorded that this service is outside your current scope. Confirm eligibility before offering it.');
@@ -397,7 +397,7 @@ function celebrate(){
   actions:proceed+action('View my vision','review','',{text:true})
  });
 }
-function render(stage,v,id,brandId,modelId,section,editing=false){if(stage==='celebrate')return celebrate();const pages={welcome:()=>welcome(v),kits:()=>kits(v),kitPreview:()=>kitPreview(v,id),define:()=>define(v),service:()=>service(v,id),menuCategory:()=>menuCategory(v,id,editing),workspace:()=>workspace(v,id,editing),ownedChoice:()=>personalChoice(v,id,true),customChoice:()=>personalChoice(v,id,false),model:()=>deviceDetail(v,id,modelId),compare:()=>comparison(v,id,editing),personalize:()=>personalize(v,id,editing),products:()=>brandProducts(v,id,brandId),prices:()=>serviceMenu(v),value:()=>value(v,id),review:()=>review(v,section),celebrate};return `<div class="mmv-content">${(pages[stage]||pages.welcome)()}</div>`}
+function render(stage,v,id,brandId,modelId,section,editing=false,selectionWorkspace=false){if(stage==='celebrate')return celebrate();const pages={welcome:()=>welcome(v),kits:()=>kits(v),kitPreview:()=>kitPreview(v,id),define:()=>define(v,selectionWorkspace),service:()=>service(v,id),menuCategory:()=>menuCategory(v,id,editing),workspace:()=>workspace(v,id,editing),ownedChoice:()=>personalChoice(v,id,true),customChoice:()=>personalChoice(v,id,false),model:()=>deviceDetail(v,id,modelId),compare:()=>comparison(v,id,editing),personalize:()=>personalize(v,id,editing),products:()=>brandProducts(v,id,brandId),prices:()=>serviceMenu(v),value:()=>value(v,id),review:()=>review(v,section),celebrate};return `<div class="mmv-content">${(pages[stage]||pages.welcome)()}</div>`}
 return {render,offerDetails,collection,modelData,components:C};
 }
 root.MMCandle01Views={create};

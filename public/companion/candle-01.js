@@ -61,7 +61,21 @@ function paint(next,id,back=false,keepScroll=false){
   const previewable=['define','service','workspace','ownedChoice','customChoice','model','compare','personalize','products','review','prices','value','menuCategory'].includes(stage);
   tag.innerHTML=collectionEdit?'My collection':previewable?'<button type="button" class="mmv-vision-link" data-vision-preview aria-label="My collection">My collection</button>':'Your vision';
  }
- const html=V.render(stage,v,active,productBrand,modelId,reviewSection,!!collectionEdit);
+ const selectionWorkspace=Boolean(workspace && stage==='define');
+ if(workspace){
+  const toolbar=workspace.querySelector('.c-flow-top');
+  let back=toolbar.querySelector('.mmv-nav-back');
+  if(selectionWorkspace && !back){
+   back=root.document.createElement('button');
+   back.type='button';
+   back.className='mmv-nav-back';
+   back.setAttribute('aria-label','Back');
+   back.textContent='‹';
+   back.addEventListener('click',()=>paint('welcome','',true));
+   toolbar.prepend(back);
+  }else if(!selectionWorkspace && back)back.remove();
+ }
+ const html=V.render(stage,v,active,productBrand,modelId,reviewSection,!!collectionEdit,selectionWorkspace);
  if(same&&keepScroll){
   const top=page.scrollTop,rail=page.querySelector('.mmv-rail'),left=rail?.scrollLeft||0,focus=root.document.activeElement;
   const target=focus?.dataset?.vAction, field=focus?.dataset?.vField, targetId=focus?.dataset?.vId;

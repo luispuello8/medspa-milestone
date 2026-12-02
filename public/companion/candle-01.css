@@ -326,3 +326,26 @@
   .mm-services .mmv-service-grid {grid-template-columns: repeat(3, minmax(0,1fr));}
   .mm-services .mmv-service-grid .mmv-scene {height: clamp(28px, calc(37dvh - 157px), 84px);}
 }
+
+/* The phone action follows the grid on short screens and takes the last row
+   above the app navigation when the selection fits with room to spare. */
+@media (max-width: 899px) {
+  .mm-build ~ .c-app {--services-build-strip: 25px;}
+  .mm-services:has(.mmv-service-grid) {
+    min-height: calc(100dvh - var(--services-build-strip, 0px));
+    display: flex;
+    flex-direction: column;
+    padding-bottom: calc(68px + var(--safe-b));
+  }
+  .mm-services:has(.mmv-service-grid) .c-flow-top {width: 100%; margin-block: 0;}
+  .mm-services:has(.mmv-service-grid) .c-flow-body,
+  .mm-services .mmv-page:has(.mmv-service-grid),
+  .mm-services .mmv-content:has(.mmv-service-grid) {display: flex; flex-direction: column; flex: 1;}
+  .mm-services .mmv-service-grid + .mmv-foot {margin-top: auto;}
+}
+@media (max-height: 650px) and (max-width: 599px) {
+  .mm-services:has(.mmv-service-grid) .c-flow-top {width: auto; margin-inline: 90px 77px; gap: 4px;}
+}
+@media (min-width: 600px) and (max-width: 899px) and (max-height: 680px) {
+  .mm-services:has(.mmv-service-grid) .c-flow-top {width: auto;}
+}
