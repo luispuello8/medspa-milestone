@@ -769,7 +769,50 @@ button.fa-service-summary strong {color:var(--mmv-deep);}
   .mm-services:has(.fd-content) {padding-top: calc(10px + var(--safe-t));}
   .mm-services:has(.fd-content) .c-flow-top {width: min(70%,760px); height: 52px;}
   .mm-services .fd-content {padding-top: 9px; gap: 18px;}
-  .fd-brand {min-height: 84px; padding-inline: 14px;}
+  .fd-content:has(.fd-brands) .mmv-head {
+    align-content: center;
+    gap: 10px;
+    min-height: clamp(140px, 19vh, 205px);
+    padding: 24px clamp(26px,3vw,48px);
+    border-radius: 18px;
+    background: linear-gradient(90deg,#553145 0%,#684253 37%,#684253dd 48%,transparent 76%),
+      url(/images/candle-01/treatment-menu.jpg) right 53% / 68% auto no-repeat, #553145;
+  }
+  .fd-content:has(.fd-brands) .mmv-head h1 {max-width: 56%; color: #fffaf4; font-size: clamp(38px,3.7vw,58px);}
+  .fd-content:has(.fd-brands) .mmv-kicker {color: #f8dfb5;}
+  .fd-brands {grid-template-columns: repeat(4,minmax(0,1fr));}
+  .fd-brand, .fd-brand:has(.mmv-mark img) {
+    --shelf-photo: url(/images/candle-01/illustrations/skincare.webp);
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-rows: auto 1fr;
+    gap: 0;
+    align-items: center;
+    padding: 0;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px #4c35220c;
+  }
+  .fd-brand::before {
+    content: "";
+    grid-column: 1 / -1;
+    width: 100%;
+    height: clamp(120px,16vh,185px);
+    border-bottom: 1px solid var(--line);
+    background: #eee5df var(--shelf-photo) center / cover no-repeat;
+  }
+  .fd-brand[data-v-id="brand:circadia"] {--shelf-photo: url(/images/candle-01/illustrations/kit.webp);}
+  .fd-brand[data-v-id="brand:face-reality"] {--shelf-photo: url(/images/candle-01/illustrations/cleanser.webp);}
+  .fd-brand[data-v-id="brand:skin-script"] {--shelf-photo: url(/images/candle-01/illustrations/exfoliant.webp);}
+  .fd-brand[data-v-id="brand:christina"] {--shelf-photo: url(/images/candle-01/illustrations/mask.webp);}
+  .fd-brand .fd-initials {display: none;}
+  .fd-brand-name {gap: 5px; padding: 17px 0 17px 16px;}
+  .fd-brand-name .mmv-mark {font-size: clamp(21px,1.9vw,27px);}
+  .fd-brand-name small {font-size: 13px;}
+  .fd-brand > span:last-child {
+    display: grid; place-items: center; margin: 0 12px 0 6px;
+    width: 29px; height: 29px; background: #f5ecee; border-radius: 50%;
+  }
+  .fd-brand:focus-visible {outline: 3px solid var(--mmv-deep); outline-offset: 3px;}
 }
 .fa-origins .fa-origin{display:inline-flex;align-items:center;gap:5px;margin-right:6px}.fa-origin>.mmv-picture{width:30px;height:30px;flex:none;border-radius:6px}.fa-order-pick>.mmv-picture{width:44px;height:44px;flex:none;border-radius:8px}.fa-order-pick{text-align:left;}
 

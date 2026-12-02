@@ -16,6 +16,19 @@
   },
   "builds": [
     {
+      "build": 33,
+      "date": "2026-12-02",
+      "by": "ChatGPT",
+      "title": "A photo-led skincare shelf on desktop",
+      "review": "founder",
+      "engine": "1.7.22",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.14",
+      "whatsNew": ["Discover your skincare has a plum photo banner and larger brand cards with category imagery on desktop."],
+      "toTest": ["Open the desktop skincare shelf, choose a brand and filter its products. Build My Vision is at the bottom right."],
+      "known": []
+    },
+    {
       "build": 32,
       "date": "2026-12-02",
       "by": "ChatGPT",
