@@ -80,6 +80,11 @@ def walk(browser, width, height):
     capture("01-services")
     check_older_skincare_picks(page,act)
     assert page.evaluate("MMCompanionHost.guide().vision.services.find(s=>s.id==='skin').approaches.chosen") == ["hands-on"]
+    if width >= 900:
+        page.evaluate("window.scrollTo(0,0)")
+        button = page.get_by_role("button",name="Build My Vision",exact=True).bounding_box()
+        assert height - 155 <= button["y"] + button["height"] <= height
+        capture("desktop-vision-brands")
     brand_count = page.evaluate("""MMCompanionHost.discover({service:"skin",approaches:["hands-on"],brand:"brand:face-reality"}).items.filter(i=>i.kind==="product" && ["item","line","sample","kit","bundle"].includes(i.productKind)).length""")
     expect(act("facial-brand","brand:face-reality")).to_contain_text(f"{brand_count} products")
     expect(act("facial-more")).to_have_count(0)
@@ -139,13 +144,29 @@ def walk(browser, width, height):
     expect(cards).to_have_count(brand_count)
     expect(act("facial-more")).to_have_count(0)
     vision_button = page.get_by_role("button",name="Build My Vision",exact=True)
-    initial_y = vision_button.bounding_box()["y"]
-    for card in (cards.first, cards.last):
-        card.scroll_into_view_if_needed()
+    if width >= 900:
+        page.evaluate("window.scrollTo(0,0)")
         bounds = vision_button.bounding_box()
-        nav_y = page.locator(".c-nav").bounding_box()["y"]
-        assert abs(bounds["y"] - initial_y) < 2
-        assert 0 <= nav_y - bounds["y"] - bounds["height"] < 40
+        last_card = cards.last.bounding_box()
+        workspace = page.locator(".mm-services").bounding_box()
+        assert bounds["y"] >= last_card["y"] + last_card["height"]
+        assert bounds["height"] >= 60
+        assert 0 <= workspace["x"] + workspace["width"] - bounds["x"] - bounds["width"] <= 30
+        page.evaluate("window.scrollTo(0,document.documentElement.scrollHeight)")
+        scroll = page.evaluate("window.scrollY")
+        end = vision_button.bounding_box()
+        assert scroll > 50
+        assert abs(bounds["y"] - end["y"] - scroll) < 2
+        assert 0 <= end["y"] < end["y"] + end["height"] <= page.locator(".c-nav").bounding_box()["y"]
+        capture("desktop-vision-shelf-end")
+    else:
+        initial_y = vision_button.bounding_box()["y"]
+        for card in (cards.first, cards.last):
+            card.scroll_into_view_if_needed()
+            bounds = vision_button.bounding_box()
+            nav_y = page.locator(".c-nav").bounding_box()["y"]
+            assert abs(bounds["y"] - initial_y) < 2
+            assert 0 <= nav_y - bounds["y"] - bounds["height"] < 40
     flow.get_by_label("Category",exact=True).select_option("mask")
     expect(cards).to_have_count(3)
     flow.get_by_label("Category",exact=True).select_option("")

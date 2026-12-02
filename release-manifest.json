@@ -16,7 +16,7 @@
   },
   "builds": [
     {
-      "build": 32,
+      "build": 34,
       "date": "2026-12-02",
       "by": "Claude",
       "title": "Circadia and Skin Script by brand, enzymes as masks, Celluma LED devices",
@@ -41,6 +41,32 @@
         "The professional price of every Circadia and Skin Script item is unknown until a licensed account reads it. Skin Script pages show no size, so their items have none.",
         "Celluma ELITE, CONTOUR, CONTOUR PLUS and DELUX are held: their price depends on a configuration we have not read. Celluma shows a sale price today; we record the regular price."
       ]
+    },
+    {
+      "build": 33,
+      "date": "2026-12-02",
+      "by": "ChatGPT",
+      "title": "A photo-led skincare shelf on desktop",
+      "review": "founder",
+      "engine": "1.7.22",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.14",
+      "whatsNew": ["Discover your skincare has a plum photo banner and larger brand cards with category imagery on desktop."],
+      "toTest": ["Open the desktop skincare shelf, choose a brand and filter its products. Build My Vision is at the bottom right."],
+      "known": []
+    },
+    {
+      "build": 32,
+      "date": "2026-12-02",
+      "by": "ChatGPT",
+      "title": "A larger Build My Vision button at the end of desktop Services",
+      "review": "founder",
+      "engine": "1.7.22",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.14",
+      "whatsNew": ["On desktop, Build My Vision sits at the bottom right of the Services content with a larger Ember and pick count."],
+      "toTest": ["Open the skincare shelf on desktop. Expand a brand’s product list and scroll to the end to see Build My Vision on the right. Select it to review your picks."],
+      "known": []
     },
     {
       "build": 31,

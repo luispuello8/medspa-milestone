@@ -1,7 +1,6 @@
 # Handoff log
 
-
-## 2026-12-02, Claude: library 15, engine 1.7.23, Build 32 (Circadia and Skin Script with Professional login for pricing, tags, activators, Celluma devices)
+## 2026-12-02, Claude: library 15, engine 1.7.23, Build 34 (Circadia and Skin Script with Professional login for pricing, tags, activators, Celluma devices)
 
 - **Library 15** (founder, December 2): 40 professional-only items, every price behind the maker's login. Circadia: 16 masks (4 of them enzyme masks: Cocoa, Raspberry, Zymase, Caviar Lime & Passionfruit), 5 activators, 7 cleansers. Skin Script: 6 enzymes, 2 masks, the Retinol Exfoliating Scrub, 3 cleansers. Christina's Glow Oxygen Peel is tagged enzyme (its page says "gentle enzyme peel gel"). Eight library 14 descriptions that were cut mid-word now end on a whole word with an ellipsis.
 - **Celluma:** PRO PLUS Series 2 (MMV-102, $1,995), NOVA (MMV-103, $1,595), MYSTIQUE LED Mask (MMV-104, $995), each the regular listed price. Flex Goggles, 20 pack, $49.95, a supply of PRO, PRO PLUS and NOVA only. Held: ELITE, CONTOUR, CONTOUR PLUS, DELUX (configuration prices). Left out: FACE and LITE (no professional wording on their pages), POD S2 (a handheld spot device), HOME, SPORT, RESTORE.
@@ -9,9 +8,17 @@
 - **Three small screen edits I made, please keep or restyle:** `offerPrice` says "Professional login for pricing" for an account price (founder's words; the UI test updated); `kindLabels.activator = 'Activators'`; `offerDetails` shows "Needs · …, sold separately", "For · …" and "Sold with · …" with the maker's note.
 - **Tests:** `tests/library-15.test.mjs`, 4 tests, with the founder's acceptance path first (Circadia, Enzymes, Cocoa Enzyme Mask saved, added to her Signature Facial as an optional $20 upgrade, the same id, name, tags and picture after reopening, the price still unknown, the budget unchanged). Whole suite 470 of 470.
 
+## Build 33 · Desktop skincare brand shelf
+
+The desktop skincare shelf uses the existing treatment-menu photograph for its banner and category illustrations for the four brand cards. The brand filters and product lists keep their existing behavior. The guided Vision walk passed at 375, 768 and 1280 px. All 466 tests passed. The companion stylesheet cache update is complete.
+
+## Build 32 · Desktop Build My Vision placement
+
+At desktop widths of 900 px and up, Build My Vision sits at the lower right of the Services page. It follows the final row on a long shelf and clears the navigation on a short shelf. The guided browser walk checked both cases at 1280 px and the floating control at 375 and 768 px. All 466 tests passed. The companion stylesheet cache update is complete.
+
 ## Build 31 · Opening status on service cards
 
-Services now uses a labeled native status dropdown on each card. Opening with, Considering, For later and Not included use the existing intent write. Opening details is a separate action. Removing a service uses the existing confirmation. The shelf navigation uses the existing back control. Library 15 can use the next available build number.
+Services now uses a labeled native status dropdown on each card. Opening with, Considering, For later and Not included use the existing intent write. Opening details is a separate action. Removing a service uses the existing confirmation. The shelf navigation uses the existing back control. The deployed build passed the phone and desktop service-card walkthrough, including keyboard selection and focus. The older laser-budget walkthrough stops at its Filter by service step on both Build 30 and this change. Library 15 can use the next available build number.
 
 
 ## Build 30 · Test-site menu walkthrough
