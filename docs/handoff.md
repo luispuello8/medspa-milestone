@@ -1,5 +1,9 @@
 # Handoff log
 
+## Build 39 · Skincare filter icon
+
+The sliders icon beside the product-type tags opens the full category list. The native picker supports touch and keyboard selection. The broader Vision navigation and cart edits are paused for discussion.
+
 ## Build 38 · Vision cart and skincare filters
 
 Build My Vision opens a single review of the founder's selected services and saved products and equipment. She can edit a service, manage picks, remove an item or resume browsing. Make my menu completes the first Vision through the Candle 01 ceremony. On later visits the action opens My Menu directly. Creating an offering still requires the founder's choice in My Menu.

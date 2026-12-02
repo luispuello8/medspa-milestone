@@ -59,9 +59,10 @@
       const filters = '<div class="fd-filters"><label>Brand<select aria-label="Brand" data-facial-filter="brand"><option value="">All brands</option>' +
         brands.map(b => '<option value="' + e(b.id) + '"' + (brand === b ? ' selected' : '') + '>' + e(b.name) + '</option>').join('') +
         '</select></label><div class="fd-type-filter"><span class="fd-type-label">Product type</span><div class="fd-type-options" role="group" aria-label="Filter by product type">' + chips +
-        '<select aria-label="Category" title="Browse all product types" data-facial-filter="category"><option value="">All categories</option>' +
+        '<span class="fd-filter-icon" title="Filter by product type"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 7h8m5 0h5M3 17h3m5 0h10"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>' +
+        '<select aria-label="Category" title="Filter by product type" data-facial-filter="category"><option value="">All categories</option>' +
         kinds.map(k => '<option value="' + e(k) + '"' + (k === filter.category ? ' selected' : '') + '>' + e(kindLabels[k] || k) + '</option>').join('') +
-        '</select></div></div></div>';
+        '</select></span></div></div></div>';
       const limit = filter.batch * pageSize;
       const brandList = brands.slice(0,limit).map(b => {
         const count = products.filter(item => item.brand === b.id).length;
