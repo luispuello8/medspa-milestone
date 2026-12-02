@@ -140,7 +140,7 @@ Order, each step merged through `test` after `npm test`, `guide:check`, `knowled
 1. The founder's decisions (section 6). Build 14's deployment is a separate release decision, not a dependency.
 2. Claude: facials research and library additions (Circadia, Face Reality, Skin Script first; approach tags, categories, retail prices, held without a price), compile, and the read side with the new fields absent. Internal build.
 3. Claude: the saved fields of 4b and the writes of 4c, with the format bump. Internal build. ChatGPT reviews the contract diff.
-4. ChatGPT: discovery, collection and the Services entry within Candle 01, against real engine output; no mock catalogue (a mock-backed screen is not an integrated release).
+4. ChatGPT: Services as a main tab, with Candle 01 leaving the popup; discovery and collection against real engine output. Preserve access to all existing sections. No mock catalogue (a mock-backed screen is not an integrated release).
 5. ChatGPT: menu assembly, pricing workspace and review against `vision.offerings`.
 6. Both: the facials walk of [services-facials-shape.md](services-facials-shape.md#9) on phone, tablet and desktop, keyboard, reduced motion, reload, an old saved plan, downstream candles and the PDF; pictures into `docs/builds/N/`; founder build.
 7. The next service, same order.
@@ -157,4 +157,19 @@ Agreed between Claude and ChatGPT on December 1 and **not** needing the founder:
 | 4 | **Navigation**: the founder said on December 1 that Services becomes a main tab and Candle 01 leaves the popup. ChatGPT recommends keeping the five tabs for now and entering Services through Candle 01, because replacing a tab touches the whole application | Keep the tabs initially | Either works for the engine; the founder's stated direction is the tab, so this one is his call |
 | 5 | **First lines for facials**: Circadia, Face Reality, Skin Script, each only with verified published prices and adequate coverage | Accept | Accept |
 
-No V3 implementation on either side until 1, 2 and 4 are answered.
+## 7. Founder approval, December 1, 2026
+
+The founder answered "Yes" to ChatGPT's explicit request to approve saved offerings, Rule M, the three initial facial lines, and Services as a main tab now. This resolves the implementation gate in section 6.
+
+- Accepted: offerings as a saved field, including named treatments, enhancements and packages. Custom names stay private under the existing shareable rule.
+- Accepted: Rule M. Collecting never changes Money. Planned products show whether an opening-order estimate covers them or they remain uncosted.
+- Accepted: Circadia, Face Reality and Skin Script first, with verified published prices and adequate coverage.
+- Accepted: Services becomes a main tab now, and Candle 01 leaves the popup. The earlier recommendation to keep Services inside Candle 01 is superseded.
+- Deferred: independent open-item memory.
+- Separate decision: Build 14 deployment. This approval does not authorize stable-app promotion or marketing publication.
+
+Claude may begin the research/library and engine steps in section 5. ChatGPT owns the responsive Services workspace, discovery, collection, assembly, pricing and review. Persisted V3 choices wait for the implemented versioned engine interface; screens must not write unsupported fields.
+
+Navigation implementation proposal: keep five primary destinations: Today, Services, Build, Money and Practice. Preserve Journey as a clearly labeled destination reachable from Today and Practice, including direct links from candle progress. This relocates access without removing any milestone functionality. Show the changed layout for founder review before release.
+
+The table in section 6 records the earlier recommendations; this approval supersedes its open status.
