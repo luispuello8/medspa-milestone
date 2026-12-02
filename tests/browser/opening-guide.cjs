@@ -51,6 +51,12 @@ async function journey(browser, embedded) {
   await intro.waitFor();
   assert.equal(await page.evaluate(() => MMCompanionHost.isSample()), false);
   assert.match(await intro.innerText(), embedded ? /North Providence/ : /verified menu price in your state/);
+  assert.equal(await intro.getByText('Example', {exact:true}).count(), embedded ? 1 : 0);
+  if (embedded) {
+    assert.equal(await intro.locator('.og-location').innerText(), 'North Providence, RI');
+    assert.equal(await intro.locator('.og-rate strong').innerText(), '$111');
+    assert.match(await intro.getByRole('link', {name:'Published menu'}).getAttribute('href'), /^https:/);
+  }
   assert.equal(await intro.locator('.og-photo').evaluate(img => img.complete && img.naturalWidth > 0), true);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   assert.ok(await page.evaluate(() =>

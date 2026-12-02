@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 25,
+      "date": "2026-12-01",
+      "by": "ChatGPT",
+      "title": "A clearer local menu example in your opening guide",
+      "review": "founder",
+      "engine": "1.7.21",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-01.library.13",
+      "whatsNew": [
+        "The service photo, location and published price sit together, with a soft yellow Example badge and the dated source below."
+      ],
+      "toTest": [
+        "Complete the assessment with Facials and Rhode Island. Check the North Providence location tag and follow the published menu link."
+      ],
+      "known": [
+        "Published menu examples are available for selected services and states."
+      ]
+    },
+    {
       "build": 24,
       "date": "2026-12-01",
       "by": "ChatGPT",

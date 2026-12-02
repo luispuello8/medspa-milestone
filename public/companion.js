@@ -1551,11 +1551,26 @@
     var example=result && result.example, need=result && result.need;
     var image=result && result.image;
     var cover=image && image.src.startsWith('/images/') ? '<img class="og-photo" alt="'+esc(image.alt||'')+'" src="'+esc(image.src)+'">' : '';
-    var details=result ? '<section class="og-service">'+cover+'<div><p class="c-eyebrow">From your '+esc(result.name.toLowerCase())+' choice</p><h2>'+esc(result.title)+'</h2>'+
-      (example?'<p>Published menu example · <strong>'+money2(example.amount)+'</strong> · '+esc(example.label)+' in '+esc(example.city)+', '+esc(example.state)+'</p><p class="og-source">'+esc(example.basis)+' · Checked '+esc(example.checkedOn)+' · <a href="'+esc(example.source)+'" target="_blank" rel="noopener noreferrer">Published menu ↗</a></p>':
-        '<p>We don’t have a verified menu price in your state for this service yet. You can set your own price in My Menu.</p>')+'</div></section>' : '';
+    var details = '';
+    if (result) {
+      var badge = example ? '<span class="og-example">Example</span>' : '';
+      var title = example ? example.label : result.title;
+      var info = '<h2>' + esc(title) + '</h2>';
+      var source = '';
+      if (example) {
+        var location = [example.city, example.state].filter(Boolean).join(', ');
+        var pin = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19.5 10c0 5.4-7.5 11.5-7.5 11.5S4.5 15.4 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.4"/></svg>';
+        if (location) info += '<span class="og-location">' + pin + esc(location) + '</span>';
+        info += '<div class="og-rate"><strong>' + money2(example.amount) + '</strong><span>' + esc(example.basis) + '</span></div>';
+        source = '<footer class="og-source"><a href="' + esc(example.source) + '" target="_blank" rel="noopener noreferrer">Published menu ↗</a><time datetime="' + esc(example.checkedOn) + '">Checked ' + fmt(example.checkedOn,'short') + ', ' + esc(example.checkedOn.slice(0,4)) + '</time></footer>';
+      } else {
+        info += '<p class="og-no-price">We don’t have a verified menu price in your state for this service yet. You can set yours in My Menu.</p>';
+      }
+      details = '<section class="og-service"><div class="og-card-top"><span class="c-eyebrow">' + esc(result.name) + '</span>' + badge + '</div>' +
+        '<div class="og-card-body">' + cover + '<div class="og-card-copy">' + info + '</div></div>' + source + '</section>';
+    }
     var budget=state.answers.budget && window.MMModel?.label('budget',state.answers.budget);
-    return '<article class="og-intro"><header><p class="c-eyebrow">Your assessment '+(state.firstName?'· '+esc(state.firstName):'')+'</p><h1>Your opening guide is ready.</h1><p>Your answers are saved. Start with your services, then turn your choices into a menu you can price.</p></header>'+
+    return '<article class="og-intro"><header><p class="c-eyebrow">Your assessment '+(state.firstName?'· '+esc(state.firstName):'')+'</p><h1>Your opening guide is ready.</h1><p>Your answers are saved. Build your service vision, then set your menu prices.</p></header>'+
       details+(result && !vision.saved?'<details class="og-budget"><summary>Plan the timing and budget</summary><p>'+(budget?'Your assessment budget: '+esc(budget)+'. ':'')+'Your timing applies to '+esc(result.name)+'.'+(need?.estimate!=null?' Your estimate for '+esc(need.title)+': '+money2(need.estimate)+'.':'')+'</p>'+
       '<button class="c-text" data-act="intro-keep" aria-pressed="'+(result.intent==='open')+'">Keep for opening</button><button class="c-text" data-act="intro-later" aria-pressed="'+(result.intent==='later')+'">Plan for later</button>'+
       (need?'<button class="c-text" data-act="intro-estimate">My estimate for '+esc(need.title)+'</button>':'')+'</details>':'')+
