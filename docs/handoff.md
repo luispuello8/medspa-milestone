@@ -1,5 +1,14 @@
 # Handoff log
 
+## Build 29 · Illustrated treatment menu and Vision shelves
+
+- The Services checkout opens My Menu. Saved treatments and packages show their own prices and Vision pictures. The pencil edits a saved offering. The Add to menu sheet uses icons and retires the facial recommendation after a facial is saved.
+- The service editor can browse the Vision catalog in a sheet, keep edits during quick add, reorder products, and save a draft. Client preview and explicit menu completion have separate controls. Ember reopens a completed menu.
+- Includes library 14. Exact brand photography follows the existing reviewed-image rules. The menu uses the same category illustrations as Vision where a product photograph is unavailable.
+- Tested the Vision journey at 375, 768, and 1280 pixels, and six saved services, three-visit package, reload, client preview, completion and unlock at 375 and 1280 pixels. Engine 1.7.21 keeps separate enhancements. With the in-progress format 5 engine loaded for a local integration check, the same screens also saved a $20 service-specific upgrade and a one-visit bundle.
+- Build 29 is the screen release. Claude can use the next available number for the engine and library expansion. Public app promotion remains a separate founder decision.
+
+
 
 ## 2026-12-02, Claude: library 14, more masks and peels (build 28, on test December 2 with the founder's approval)
 

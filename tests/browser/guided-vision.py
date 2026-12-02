@@ -147,7 +147,7 @@ def walk(browser, width, height):
         assert abs(bounds["y"] - initial_y) < 2
         assert 0 <= nav_y - bounds["y"] - bounds["height"] < 40
     flow.get_by_label("Category",exact=True).select_option("mask")
-    expect(cards).to_have_count(2)
+    expect(cards).to_have_count(3)
     flow.get_by_label("Category",exact=True).select_option("")
     expect(cards).to_have_count(5)
     flow.get_by_label("Category",exact=True).select_option("mask")

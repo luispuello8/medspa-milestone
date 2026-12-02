@@ -11,15 +11,17 @@
       field.innerHTML='<option value="">'+all+'</option>'+[...new Map(pairs)].sort((a,b)=>a[1].localeCompare(b[1])).map(([k,v])=>'<option value="'+e(k)+'">'+e(v)+'</option>').join('');
       field.value=[...field.options].some(o=>o.value===value)?value:'';
     }
-    const categoryId=i=>i.kind==='system'?i.need:i.category;
     function render(){
       const items=catalog.filter(i=>i.kind===kind);
       choices(brand,'All brands',items.filter(i=>i.brand).map(i=>[i.brand,i.brandName||i.brand]));
       const matching=items.filter(i=>!brand.value||i.brand===brand.value);
-      choices(category,'All categories',matching.map(categoryId).filter(Boolean).map(k=>[k,k==='led'?'LED':k[0].toUpperCase()+k.slice(1)]));
-      const found=matching.filter(i=>(!category.value||categoryId(i)===category.value)&&[i.name,i.brandName,i.category].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()));
+      choices(category,'All categories',matching.flatMap(ui.productTags).map(k=>[k,k==='led'?'LED':k[0].toUpperCase()+k.slice(1)]));
+      const found=matching.filter(i=>(!category.value||ui.productTags(i).includes(category.value))&&[i.name,i.brandName,...ui.productTags(i)].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()));
       sheet.querySelector('.tm-shelf-tabs').innerHTML=[['product','Skincare'],['system','Equipment']].filter(([k])=>catalog.some(i=>i.kind===k)).map(([k,title])=>'<button type="button" data-shelf="'+k+'" aria-pressed="'+(k===kind)+'">'+title+'</button>').join('');
-      sheet.querySelector('.tm-shelf-items').innerHTML=found.map(i=>'<button class="tm-route" data-pick="'+e(i.id)+'">'+ui.pic(i)+'<span><small>'+e(i.brandName)+'</small><strong>'+e(i.name)+'</strong><small>'+e(ui.visualLabel(i))+'</small></span><i aria-hidden="true">＋</i></button>').join('')||'<p>No matching items.</p>';
+      sheet.querySelector('.tm-shelf-items').innerHTML=found.map(i=>{
+        const price=i.kind==='system'?ui.systemPrice(i):ui.offerPrice({amount:i.price.amount,priceKind:i.price.kind,per:i.price.per});
+        return '<button class="tm-route" data-pick="'+e(i.id)+'">'+ui.pic(i)+'<span><small>'+e(i.brandName)+'</small><strong>'+e(i.name)+'</strong><small>'+e(price)+'</small><small>'+e(ui.visualLabel(i))+'</small></span><i aria-hidden="true">＋</i></button>';
+      }).join('')||'<p>No matching items.</p>';
     }
     sheet.addEventListener('click',ev=>{
       const tab=ev.target.closest('[data-shelf]');

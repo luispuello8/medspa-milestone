@@ -114,6 +114,10 @@ def walk(browser, width):
             shelf.get_by_role("searchbox").fill("Barrier Balance")
             shelf.locator("[data-pick]").first.click()
             expect(form.get_by_role("checkbox", name="Barrier Balance", exact=False)).to_be_checked()
+            if page.evaluate("typeof MMCompanionHost.G.completeMenu === 'function'"):
+                product = form.locator(".fa-part").filter(has_text="Barrier Balance")
+                product.get_by_label("Use in this service").select_option("optional")
+                product.get_by_label("Upgrade price").fill("20")
         if sid == "peels":
             form.get_by_role("checkbox",name="My studio peel",exact=False).check()
         form.get_by_role("button",name="Preview treatment").click()
@@ -126,6 +130,19 @@ def walk(browser, width):
         photo(saved.locator("img"))
         expect(saved).to_contain_text("$125")
     shot("six-menu")
+    upgrades_supported = page.evaluate("typeof MMCompanionHost.G.completeMenu === 'function'")
+    if upgrades_supported:
+        expect(page.locator(".tm-upgrade")).to_contain_text("+$20")
+        act("menu-add").click()
+        page.get_by_role("button", name="Create a bundle").click()
+        bundle = page.get_by_role("dialog").last
+        bundle.get_by_label("Bundle name").fill("Deluxe facial")
+        bundle.get_by_role("checkbox", name="Facials test", exact=False).check()
+        bundle.get_by_role("checkbox", name="Include Barrier Balance", exact=False).check()
+        bundle.get_by_label("Client price").fill("140")
+        bundle.get_by_role("button", name="Preview bundle").click()
+        bundle.get_by_role("button", name="Save bundle").click()
+        expect(page.get_by_role("button", name="Edit Deluxe facial")).to_be_visible()
     act("menu-add").click()
     sheet = page.get_by_role("dialog").last
     sheet.get_by_role("button", name="Create a package").click()

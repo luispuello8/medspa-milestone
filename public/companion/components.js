@@ -46,7 +46,8 @@
     const metric=(value,label)=>'<div class="mj-metric"><strong>'+e(value)+'</strong><span>'+e(label)+'</span></div>';
     const route=(label,cmd,id='',detail='')=>'<button type="button" class="mj-route" data-v-action="'+e(cmd)+'" data-v-id="'+e(id)+'"><span><strong>'+e(label)+'</strong>'+(detail?'<small>'+e(detail)+'</small>':'')+'</span><span aria-hidden="true">›</span></button>';
     const segments=(choices,selected,command)=>'<div class="mj-segments" role="group" aria-label="Review sections">'+choices.map(([id,label])=>action(label,command,id,{pressed:selected===id})).join('')+'</div>';
-    return {metric,route,segments,e,pic,pictureSource,mark,source,action,note,visualLabel,systemPrice,offerPrice,wireImages,money,shortDate,staleNote};
+    const productTags=item=>[...new Set([item.kind==='system'?item.need:item.category||item.productKind,...arr(item.tags)].filter(t=>typeof t==='string'&&t))];
+    return {metric,route,segments,e,pic,pictureSource,mark,source,action,note,visualLabel,systemPrice,offerPrice,wireImages,money,shortDate,staleNote,productTags};
   }
   root.MMCompanionUI={create,arr,ids,toggle,money};
 })(typeof window !== 'undefined' ? window : globalThis);

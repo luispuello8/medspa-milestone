@@ -391,6 +391,7 @@ layer.addEventListener('click',ev=>{
  if(!b||b.disabled||!page?.contains(b)||busy)return;
  const cmd=b.dataset.vAction,id=b.dataset.vId||'';
  if(stage==='offerings' && cmd==='review')reviewSection='pricing';
+ if(stage==='facialDiscovery' && cmd==='facial-tag'){filter.category=id;filter.batch=1;redraw();page.querySelector('[data-facial-filter=category]')?.focus({preventScroll:true});return}
  if(cmd==='open-menu'){leaveCeremony();exitWorkspace(()=>host.showTab('myMenu'));return}
  if(cmd==='vision-return'){
   const origin=visionReturn;visionReturn=null;

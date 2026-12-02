@@ -21,25 +21,30 @@
     function ready(o){return o.status==='ready'&&!o.missing}
     function row(o,vision,owner,picks){
       const group=vision.services.find(s=>s.id===o.service);
-      const children=o.includes.map(p=>vision.offerings.find(item=>item.id===p.offering)).filter(Boolean);
-      const refs=o.kind==='package'?children.flatMap(item=>item.uses):o.uses;
+      const composite=['bundle','package'].includes(o.kind);
+      const refs=composite?o.includes.flatMap(part=>{
+        const child=vision.offerings.find(item=>item.id===part.offering);
+        return (child?.uses||[]).filter(r=>r.role!=='optional'||part.with?.some(w=>w.id===r.id));
+      }):o.uses.filter(r=>r.role!=='optional');
+      const extras=o.uses.filter(r=>r.role==='optional');
       const tiles=[...new Set(refs.map(r=>picks.get(r.id)).filter(Boolean))];
       const title=c.e(o.label);
       const parts=o.includes.map(p=>p.qty+' × '+c.e(vision.offerings.find(item=>item.id===p.offering)?.label||'Missing menu item'));
-      const details=[o.minutes!=null?o.minutes+' min':'',o.kind==='treatment'?'One visit':'',...parts].filter(Boolean).join(' · ');
+      const details=[o.minutes!=null?o.minutes+' min':'',['treatment','bundle'].includes(o.kind)?'One visit':'',...parts].filter(Boolean).join(' · ');
       const edit=owner?'<button class="tm-edit" data-v-action="edit-offering" data-v-id="'+c.e(o.id)+'" aria-label="Edit '+title+'">'+icon('edit')+'</button>':'';
       const photo=tiles.length?'':group?'<span class="tm-thumb">'+c.pic(group)+'</span>':'';
       return '<article class="fa-menu-row tm-entry"><div class="tm-line">'+photo+'<h3>'+title+'</h3><strong>'+(o.amount!=null?c.money(o.amount):'')+'</strong>'+edit+'</div>'+
         (details?'<p>'+details+'</p>':'')+(owner && (o.missing||o.status==='draft'||o.amount==null)?'<small>'+[o.missing?'Review missing items':'',o.status==='draft'?'Draft':'',o.amount==null?'Price to set':''].filter(Boolean).join(' · ')+'</small>':'')+
-        (tiles.length?'<ul class="tm-products">'+tiles.map(p=>'<li>'+c.pic(p)+'<span>'+c.e(p.name)+'</span></li>').join('')+'</ul>':'')+'</article>';
+        (tiles.length?'<ul class="tm-products">'+tiles.map(p=>'<li>'+c.pic(p)+'<span>'+c.e(p.name)+'</span></li>').join('')+'</ul>':'')+
+        extras.map(r=>'<div class="tm-upgrade">'+c.pic(picks.get(r.id)||r)+'<em>Optional · '+c.e(r.upgrade?.name||r.name||'Missing item')+'</em><b>'+(r.upgrade?.amount!=null?'+'+c.money(r.upgrade.amount):owner?'Price to set':'')+'</b></div>').join('')+'</article>';
     }
     function render(vision){
-      const locked=vision.offerings.length>0 && host.recall('menu:completed')===completionKey(vision);
+      const locked=vision.myMenu?vision.myMenu.locked:vision.offerings.length>0 && host.recall('menu:completed')===completionKey(vision);
       const owner=!preview&&!locked;
       const listed=owner?vision.offerings:vision.offerings.filter(ready);
       const picks=new Map(Object.values(vision.collection.byService).flatMap(g=>g.items).map(i=>[i.id,i]));
       const groups=options(vision).map(s=>[s.name,listed.filter(o=>o.service===s.id&&o.kind==='treatment')]);
-      groups.push(['Optional add-ons',listed.filter(o=>o.kind==='enhancement')],['Packages',listed.filter(o=>o.kind==='package')]);
+      groups.push(['Optional add-ons',listed.filter(o=>o.kind==='enhancement')],['Bundles',listed.filter(o=>o.kind==='bundle')],['Packages',listed.filter(o=>o.kind==='package')]);
       const sections=groups.filter(([,items])=>items.length).map(([name,items])=>'<section class="tm-section"><h2>'+c.e(name)+'</h2>'+items.map(o=>row(o,vision,owner,picks)).join('')+'</section>').join('');
       const toggle=vision.offerings.length && !locked?c.action(preview?'Back to editing':'Client preview','menu-preview','',{text:true}):'';
       const footer=locked?'<div class="tm-finished">'+host.candle(true)+'<strong>Menu completed</strong><button class="mmv-button" data-v-action="menu-unlock"><img src="/images/ember/celebrate.svg" alt=""> Unlock menu</button></div>':
@@ -56,7 +61,9 @@
         (idea?'<article class="tm-recommended"><small>Recommended</small><span>From My Vision</span><h3>'+e(idea.name)+'</h3><p>'+e(idea.reason)+'</p><button class="mmv-primary" data-idea>Add to menu</button></article>':'')+
         (services.length>1?'<label>Service category<select data-offering-service>'+services.map(s=>'<option value="'+e(s.id)+'">'+e(s.name)+'</option>').join('')+'</select></label>':'')+
         (services.length?route('treatment','leaf','Build a service','Choose products and set your client price.'):'')+
-        (hasParts?route('package','package','Create a package','Sell visits from your saved menu together.')+route('enhancement','extra','Create an add-on','Price an optional extra.'):'')+
+        (hasParts?route('package','package','Create a package','Sell visits from your saved menu together.'):'')+
+        (vision.myMenu && vision.offerings.some(o=>o.kind==='treatment' && (o.uses.some(r=>r.role==='optional')||vision.offerings.some(a=>a.kind==='enhancement')))?route('bundle','leaf','Create a bundle','Combine a service and upgrades in one visit.'):'')+
+        (hasParts&&!vision.myMenu?route('enhancement','extra','Create an add-on','Price an optional extra.'):'')+
         '<button class="mmv-text" data-open-vision>Explore services in My Vision</button></div>');
       sheet.querySelector('[data-open-vision]').onclick=()=>host.closeThen(sheet,()=>host.showTab('services'));
       sheet.querySelector('[data-idea]')?.addEventListener('click',()=>host.closeThen(sheet,()=>onEdit({service:idea.service,kind:idea.kind,idea})));
@@ -65,8 +72,15 @@
     function act(cmd,vision,redraw){
       if(cmd==='menu-add')add(vision);
       else if(cmd==='menu-preview'){preview=!preview;redraw()}
-      else if(cmd==='menu-done'&&vision.offerings.some(ready)){host.keep('menu:completed',completionKey(vision));preview=false;redraw();host.toast('Menu completed.')}
-      else if(cmd==='menu-unlock'){host.keep('menu:completed',null);preview=false;redraw()}
+      else if(cmd==='menu-done'&&vision.offerings.some(ready)){
+        if(vision.myMenu){if(!host.canWrite()||!host.change(p=>host.G.completeMenu(p,host.knowledge,host.today())).vision.myMenu.completed)return true}
+        else host.keep('menu:completed',completionKey(vision));
+        preview=false;redraw();host.toast('Menu completed.');
+      }
+      else if(cmd==='menu-unlock'){
+        if(vision.myMenu && host.canWrite())host.change(p=>host.G.unlockMenu(p,host.today()));
+        host.keep('menu:completed',null);preview=false;redraw();
+      }
       else return false;
       return true;
     }
