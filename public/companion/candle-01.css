@@ -341,11 +341,17 @@
   .mm-services:has(.mmv-service-grid) .c-flow-body,
   .mm-services .mmv-page:has(.mmv-service-grid),
   .mm-services .mmv-content:has(.mmv-service-grid) {display: flex; flex-direction: column; flex: 1;}
-  .mm-services .mmv-service-grid + .mmv-foot {margin-top: auto;}
+  .mm-services .mmv-service-grid {flex: 1 0 auto; align-content: stretch;}
 }
 @media (max-height: 650px) and (max-width: 599px) {
   .mm-services:has(.mmv-service-grid) .c-flow-top {width: auto; margin-inline: 90px 77px; gap: 4px;}
 }
 @media (min-width: 600px) and (max-width: 899px) and (max-height: 680px) {
   .mm-services:has(.mmv-service-grid) .c-flow-top {width: auto;}
+}
+
+@media (max-width: 899px) and (min-height: 651px) {
+  .mm-services .mmv-service-card {display: flex; flex-direction: column;}
+  .mm-services .mmv-service-card .mmv-scene {width: 100%; flex-grow: 1;}
+  .mm-services .mmv-service-caption {width: 100%;}
 }
