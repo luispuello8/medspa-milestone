@@ -396,6 +396,25 @@
 .fd-equipment summary {cursor: pointer; font-weight: 650;}
 .fd-equipment article {padding: 12px 0; border-top: 1px solid var(--line);}
 .fd-items .mmv-button[aria-pressed=true] {background: var(--sage-soft);}
+.fd-device-list {display:grid;gap:8px;margin-top:10px;}
+.fd-items .fd-catalog-card,.fd-equipment .fd-catalog-card {display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:4px;padding:5px 7px 5px 5px;background:#fffcf8;border:1px solid #e4d7c8;border-radius:14px;}
+.fd-catalog-card[hidden],.fd-equipment .fd-catalog-card[hidden] {display:none;}
+.fd-inspect {display:flex;align-items:center;width:100%;gap:10px;min-width:0;padding:2px;background:transparent;border:0;border-radius:11px;color:var(--ink);text-align:left;cursor:pointer;}
+.fd-tile-photo {width:clamp(60px,19vw,84px);flex:none;}
+.fd-tile-photo .mmv-picture {aspect-ratio:1;border-radius:9px;}
+.fd-tile-copy {display:grid;gap:4px;min-width:0;padding:5px 0;overflow-wrap:anywhere;}
+.fd-tile-copy strong {font:600 17px/1.15 var(--serif);}
+.fd-tile-copy small {font:400 12px/1.35 var(--sans);color:var(--ink-2);}
+.fd-tile-copy .fd-art-caption {font-size:10px;}
+.fd-plus {width:44px;height:44px;display:grid;place-items:center;position:relative;isolation:isolate;padding:0;border:0;background:transparent;color:#82465d;font:500 23px/1 var(--sans);border-radius:50%;cursor:pointer;}
+.fd-plus::before {content:'';position:absolute;inset:5px;border:1px solid #dcc2ca;border-radius:50%;background:#f8edf0;z-index:-1;}
+.fd-catalog-card .fd-plus[aria-pressed=true] {background:transparent;color:#42603a;font-size:18px;}
+.fd-plus[aria-pressed=true]::before {background:#e5eddc;border-color:#aab99c;}
+.fd-plus:disabled {opacity:.55;}
+@media(prefers-reduced-motion:no-preference){
+ .fd-plus:active::before {transform:scale(.92);box-shadow:0 0 9px #bf96a45c;}
+ .fd-plus::before {transition:transform .13s,background .16s,box-shadow .16s;}
+}
 .mm-services:has(.fd-content) {padding-top: calc(46px + var(--safe-t));}
 .mm-services:has(.fd-content) .c-flow-top {height: 44px; padding: 0 12px;}
 .mm-services .fd-content {gap: 14px; padding-top: 4px;}

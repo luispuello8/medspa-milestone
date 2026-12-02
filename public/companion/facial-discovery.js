@@ -23,8 +23,29 @@
     const { e, action, pic, mark, visualLabel, offerPrice, systemPrice, source } = components;
     const collectLabel = collected => collected ? '✓ Collected' : 'Add to collection';
     const collectButton = (id,collected) => action(collectLabel(collected),'facial-item',id,{pressed:collected,disabled:!host.canWrite()});
+    function artKey(item) {
+      if(item.kind!=='system')return ['bundle','kit','sample'].includes(item.productKind)?'kit':'skincare';
+      return item.need==='hydro'?'hydro':item.need==='led'?'led':'device';
+    }
+    function catalogCard(item) {
+      const device=item.kind==='system',saved=device?item.shortlisted:item.collected;
+      const price=device?systemPrice(item):offerPrice({amount:item.price.amount,priceKind:item.price.kind,per:item.price.per});
+      const destination=device?'equipment shortlist':'collection';
+      return '<article class="fd-catalog-card"><button type="button" class="fd-inspect" data-v-action="'+(device?'facial-device-detail':'offer-detail')+'" data-v-id="'+e(item.id)+'" aria-label="'+e('View notes for '+item.name)+'">'+
+        '<span class="fd-tile-photo" aria-hidden="true">'+pic(item,artKey(item))+'</span><span class="fd-tile-copy"><strong>'+e(item.name)+'</strong><small>'+e(price)+'</small>'+
+        (item.priceStale?'<small>Price needs checking again.</small>':'')+'<small class="fd-art-caption">'+e(visualLabel(item))+'</small></span></button>'+
+        '<button type="button" class="fd-plus" data-v-action="'+(device?'facial-device-add':'facial-item')+'" data-v-id="'+e(item.id)+'" data-destination="'+destination+'" data-name="'+e(item.name)+'" aria-label="'+e((saved?'Remove ':'Add ')+item.name+(saved?' from ':' to ')+destination)+'" aria-pressed="'+Boolean(saved)+'"'+(!host.canWrite()?' disabled':'')+'>'+(saved?'✓':'+')+'</button></article>';
+    }
+    function deviceNotes(item){
+      return '<div class="vm-card fd-detail"><header class="fd-detail-head"><div>'+pic(item,artKey(item))+'<small>'+e(visualLabel(item))+'</small></div><div><p class="mmv-kicker">'+e(item.brandName)+'</p><h2>'+e(item.name)+'</h2></div></header>'+
+        '<p>'+e(systemPrice(item))+'</p><h3>Our notes</h3>'+
+        (item.purpose?'<p>'+e(item.purpose)+'</p>':'')+(item.verifyFirst?'<p>'+e(item.verifyFirst)+'</p>':'')+
+        (item.supplies?.length?'<p>Supporting supplies · '+e(item.supplies.join(', '))+'</p>':'')+
+        components.staleNote(item.priceStale,item.checkedOn,'Price')+source(item.source,'Manufacturer details',item.checkedOn)+
+        '<button class="mmv-button" type="button" data-act="close">Back to equipment</button></div>';
+    }
     function heading(kicker, title, subtitle) {
-      return '<header class="mmv-head"><p class="mmv-kicker">' + e(kicker) + '</p><h1>' + e(title) + '</h1><p>' + e(subtitle) + '</p></header>';
+      return '<header class="mmv-head"><p class="mmv-kicker">' + e(kicker) + '</p><h1>' + e(title) + '</h1>'+(subtitle?'<p>'+e(subtitle)+'</p>':'')+'</header>';
     }
     function approach() {
       const cards = paths.map(path =>
@@ -60,22 +81,20 @@
       const total = browsingBrands ? brands.length : items.length;
       return '<section class="fd-section" aria-label="Professional skincare">' + (filter.path === 'hybrid' ? '<h2>Professional skincare</h2>' : '') + filters +
         (browsingBrands ? '<div class="fd-brands">' + brandList + '</div>' :
-          '<div class="fd-items">' + (items.slice(0,limit).map(o =>
-            '<article class="mmv-product">' + pic(o) + '<div><small>' + e([o.brandName, visualLabel(o)].filter(Boolean).join(' · ')) + '</small><h3>' + e(o.name) + '</h3><p>' + e(offerPrice({amount:o.price.amount,priceKind:o.price.kind,per:o.price.per})) + '</p>' +
-            (o.priceStale ? '<small>Price needs checking again.</small>' : '') +
-            action('Details', 'offer-detail', o.id, { text: true }) +
-            collectButton(o.id,o.collected) + '</div></article>').join('') ||
+          '<div class="fd-items">' + (items.slice(0,limit).map(catalogCard).join('') ||
             '<p>No published items match these filters.</p>') + '</div>') +
         (total > limit ? action('See more', 'facial-more') : '') + '</section>';
     }
+    const deviceLimits=new Map();
+    function moreDevices(brand){deviceLimits.set(brand,(deviceLimits.get(brand)||pageSize)+pageSize);}
     function devices(catalog) {
       const systems = catalog.filter(item => item.kind === 'system');
       const brands = [...new Set(systems.map(item => item.brandName))];
-      return '<section class="fd-section"><h2>Facial technology</h2>' + (brands.map(brand =>
-        '<details class="fd-equipment"><summary>' + e(brand) + '</summary>' + systems.filter(item => item.brandName === brand).map(s =>
-          '<article><h3>' + e(s.name) + '</h3><p>' + e(systemPrice(s)) + '</p>' +
-          (s.supplies?.length ? '<p>Supporting supplies: ' + s.supplies.map(e).join(', ') + '</p>' : '') +
-          source(s.source, 'Manufacturer details', s.checkedOn) + '</article>').join('') + '</details>').join('') || '<p>Equipment research is pending.</p>') + '</section>';
+      return '<section class="fd-section"><h2>Facial technology</h2>' + (brands.map(brand => {
+        const items=systems.filter(item=>item.brandName===brand),limit=deviceLimits.get(brand)||pageSize;
+        return '<details class="fd-equipment" data-device-brand="'+e(brand)+'"><summary>' + e(brand) + '</summary><div class="fd-device-list">'+items.slice(0,limit).map(catalogCard).join('')+
+          (items.length>limit?action('See more','facial-device-more',brand):'')+'</div></details>';
+      }).join('') || '<p>Equipment research is pending.</p>') + '</section>';
     }
     function discovery(vision, filter) {
       const path = paths.find(p => p.id === filter.path);
@@ -83,7 +102,7 @@
       const catalog = host.discover({service:'skin', approaches:path.id === 'hybrid' ? ['hands-on','device-assisted'] : [path.id]}).items;
       const title = path.id === 'hands-on' ? 'Discover your skincare' : path.id === 'hybrid' ? 'Build your facial collection' : 'Explore facial technology';
       const subtitle = path.id === 'hands-on' ? 'Choose a brand to explore its products.' : path.id === 'hybrid' ? 'Explore skincare and equipment for your facials.' : 'Explore devices and their supporting supplies.';
-      return '<div class="mmv-content fd-content">' + heading('Facials · ' + path.label, title, subtitle) +
+      return '<div class="mmv-content fd-content">' + heading('Facials · ' + path.label, title, filter.brand || filter.category?'':subtitle) +
         (path.id === 'device-assisted' ? '' : skincare(vision, filter, catalog)) +
         (path.id === 'hands-on' ? '' : devices(catalog)) +
         action('Build my service menu','offerings','',{primary:true})+action('Continue planning my services', 'facial-continue', '', { text: true }) + '</div>';
@@ -140,7 +159,7 @@
         '<details class="fd-custom-product"><summary>Add my own product</summary><form><label class="fa-field">Private product name<input name="productName" maxlength="60" required placeholder="e.g. My enzyme exfoliant"></label>'+
         '<button class="mmv-button" type="submit"'+(!host.canWrite()?' disabled':'')+'>Add to collection</button></form></details></section>';
     }
-    return { approach, discovery, savedSkincare, collectedProducts, pageSize, collectButton, collectLabel };
+    return { approach, discovery, savedSkincare, collectedProducts, pageSize, collectButton, collectLabel, deviceNotes, moreDevices };
   }
   root.MMFacialDiscovery = { create };
 })(window);

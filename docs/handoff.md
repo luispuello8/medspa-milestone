@@ -1,5 +1,9 @@
 # Handoff log
 
+## Discovery cards · Services review
+
+Skincare and device discovery now open notes from the photo or name. The separate plus saves products through the collection and devices through their equipment shortlist. Both check for a successful save before showing a checkmark. Each device brand opens with five models. Exact photos come from the library when available. The private walkthrough includes the founder’s earlier cleanser image as a labeled design example.
+
 ## Services menu card approved · December 1
 
 On `chatgpt/services-workspace`, following `2be292f`, the first treatment now uses the same thumbnail layout as subsequent treatments. ChatGPT updated and released the companion HTML asset versions. A phone browser walk checked the actual arrow, saved enzyme and mask, treatment preview, optional price, package quantity, review and candle. The full guided walk passed at 375, 768 and 1280 pixels, along with the guide and release checks and 440 tests. Pricing navigation and deployment remain founder decisions.

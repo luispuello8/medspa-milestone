@@ -146,6 +146,11 @@ function modelImpact(modelId){
  });
 }
 function redraw(){paint(stage,active,false,true)}
+function quickState(button,saved){
+ button.setAttribute('aria-pressed',String(saved));
+ button.textContent=saved?'✓':'+';
+ button.setAttribute('aria-label',(saved?'Remove ':'Add ')+button.dataset.name+(saved?' from ':' to ')+button.dataset.destination);
+}
 function toggleFacialItem(id,button){
  if(!host.canWrite())return;
  const wasCollected=button.getAttribute('aria-pressed')==='true';
@@ -154,7 +159,10 @@ function toggleFacialItem(id,button){
  // An older preference has no collectState entry. Its removal also has to release the old pick.
  const stillInCollection=wasCollected && updated.collection.byService.skin?.items.some(item=>item.id===id);
  if(collected===wasCollected || stillInCollection){host.toast('Your collection could not be updated.');return}
- button.setAttribute('aria-pressed',String(collected));button.textContent=facial.collectLabel(collected);
+ if(!button.classList.contains('fd-plus')){
+  button.setAttribute('aria-pressed',String(collected));button.textContent=facial.collectLabel(collected);
+ }
+ for(const quick of page.querySelectorAll('.fd-plus'))if(quick.dataset.vId===id)quickState(quick,collected);
 }
 function prefAction(cmd,id){
  const v=M.vision(),x=M.find(v,active);if(!x)return;
@@ -320,6 +328,30 @@ layer.addEventListener('click',ev=>{
  }
  if(stage==='facialDiscovery' && cmd==='facial-item'){
   toggleFacialItem(id,b);return;
+ }
+ if(stage==='facialDiscovery' && cmd==='facial-device-more'){
+  const count=b.parentElement.querySelectorAll('article').length;
+  facial.moreDevices(id);redraw();
+  const group=Array.from(page.querySelectorAll('[data-device-brand]')).find(el=>el.dataset.deviceBrand===id);
+  group?.querySelectorAll('.fd-inspect')[count]?.focus();
+  return;
+ }
+ if(stage==='facialDiscovery' && (cmd==='facial-device-add'||cmd==='facial-device-detail')){
+  const read=()=>host.discover({service:'skin',approaches:['device-assisted']}).items.find(item=>item.kind==='system' && item.id===id);
+  const device=read();if(!device)return;
+  if(cmd==='facial-device-detail'){host.openSheet(device.name,facial.deviceNotes(device));return}
+  if(!device.need || !host.canWrite())return;
+  const save=()=>{
+   if(!host.canWrite())return;
+   M.write('setCandidate',device.need,id,device.shortlisted?null:{});
+   const after=read();
+   if(!after || after.shortlisted===device.shortlisted){host.toast('The shortlist did not change. You can compare up to three options for this need.');return}
+   const current=Array.from(page.querySelectorAll('.fd-plus')).find(el=>el.dataset.vId===id);
+   if(current)quickState(current,after.shortlisted);
+  };
+  if(device.shortlisted)guarded('Remove from shortlist?','Any comparison quote or note for this option will also be removed.','Remove option',save);
+  else save();
+  return;
  }
  if(cmd==='facial-continue'){paint('workspace','skin');return}
  if(cmd==='review-section'){
