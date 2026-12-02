@@ -1187,7 +1187,7 @@ h1:focus, h2:focus, .c-panel:focus, .c-opts:focus, #stage:focus { outline: none;
 [data-pdf] { cursor: pointer; }
 
 /* First visit after the personal assessment. */
-.og-intro { max-width: 48rem; margin: 0 auto; padding: clamp(16px,4vw,46px) clamp(12px,3vw,32px) 6rem; }
+.og-intro { max-width: 48rem; margin: 0 auto; padding: calc(var(--safe-t) + clamp(66px,8vw,92px)) clamp(12px,3vw,32px) 6rem; }
 .og-intro h1 { margin: .25em 0; font: 500 clamp(2rem,5vw,3.5rem)/1.1 var(--serif); color: #613249; }
 .og-intro p { line-height: 1.5; }
 .og-intro header > p:last-child { max-width: 52ch; color: var(--ink-2); }

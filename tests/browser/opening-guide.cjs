@@ -53,6 +53,9 @@ async function journey(browser, embedded) {
   assert.match(await intro.innerText(), embedded ? /North Providence/ : /verified menu price in your state/);
   assert.equal(await intro.locator('.og-photo').evaluate(img => img.complete && img.naturalWidth > 0), true);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  assert.ok(await page.evaluate(() =>
+    document.querySelector('.og-intro header').getBoundingClientRect().top >=
+    document.querySelector('.c-top').getBoundingClientRect().bottom));
   if (process.env.SHOT_DIR) await page.screenshot({path:path.join(process.env.SHOT_DIR, embedded ? 'opening-guide-phone.png' : 'opening-guide-desktop.png')});
   await intro.locator('summary').click();
   await intro.locator('[data-act=intro-later]').click();
