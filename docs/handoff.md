@@ -1,5 +1,9 @@
 # Handoff log
 
+## Build 25 · Opening guide price card
+
+Verified the published example on the test site at phone width and the state without a published price on desktop. The badge, pin, price, visit basis and dated source use the existing assessment preview. The guide download, Services handoff and return through My Practice passed. [Build gallery](builds/25/README.md).
+
 ## Opening guide after the assessment · Build 24
 
 A first personal completion opens the guide, with its PDF and a direct path to Services. My Practice reopens it. The test landing entry is /landing. The guide reads the assessed service and a published same-state price when available. Opening timing and estimates use the existing plan. No plan format change.
