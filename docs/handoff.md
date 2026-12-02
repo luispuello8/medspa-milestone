@@ -1,5 +1,11 @@
 # Handoff log
 
+## Build 37 · One-visit pricing on the recommendation
+
+Recommendations show editable price and time per visit. A founder's terms take priority. When both fields are empty, a matching published treatment example with a duration can populate both fields together, with its source beside them. Quick add saves a ready treatment with those terms and its Vision references. Customize carries the same inputs into the editor. Saved treatments show the service photo alongside price and duration, plus their included product photos and optional upgrades.
+
+All 470 tests passed. Guided browser checks covered changing price and time before Customize, canceling, saving and removing. The phone and desktop six-service walk quick-added a facial at $89.50 for 45 minutes and verified its products, photograph and persistence through reload.
+
 ## Build 36 · Recommendations on My Menu
 
 The owner sees photographed Vision recommendations beneath her saved services. Signature Facial is available with Facials selected, including when only part of the starter recipe is in her collection. Customization carries matching picks and any recorded visit price and length into the ordinary offering editor. A saved signature visit, including a renamed one, retires the recommendation. Removal restores it. The outlined custom-service action starts an independent offering. Brand monograms use a shared presentation component across discovery, saved picks and menu product pictures.

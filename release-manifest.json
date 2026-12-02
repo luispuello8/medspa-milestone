@@ -16,6 +16,19 @@
   },
   "builds": [
     {
+      "build": 37,
+      "date": "2026-12-02",
+      "by": "ChatGPT",
+      "title": "Set a price and visit length directly on My Menu",
+      "review": "founder",
+      "engine": "1.7.23",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.15",
+      "whatsNew": ["Treatment recommendations show photos, saved products, price per visit and time per visit. Use Add to menu or carry those details into Customize."],
+      "toTest": ["Change a Signature Facial price and duration, then add it. Reopen My Menu to check the photo, products, price and time."],
+      "known": []
+    },
+    {
       "build": 36,
       "date": "2026-12-02",
       "by": "ChatGPT",

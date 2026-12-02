@@ -32,7 +32,8 @@
       const parts=o.includes.map(p=>p.qty+' × '+c.e(vision.offerings.find(item=>item.id===p.offering)?.label||'Missing menu item'));
       const details=[o.minutes!=null?o.minutes+' min':'',['treatment','bundle'].includes(o.kind)?'One visit':'',...parts].filter(Boolean).join(' · ');
       const edit=owner?'<button class="tm-edit" data-v-action="edit-offering" data-v-id="'+c.e(o.id)+'" aria-label="Edit '+title+'">'+icon('edit')+'</button>':'';
-      const photo=tiles.length?'':group?'<span class="tm-thumb">'+c.pic(group)+'</span>':'';
+      const treatment=group?.treatments.find(t=>t.id===o.visit)||group;
+      const photo=treatment?'<span class="tm-thumb">'+c.pic(treatment)+'</span>':'';
       return '<article class="fa-menu-row tm-entry"><div class="tm-line">'+photo+'<h3>'+title+'</h3><strong>'+(o.amount!=null?c.money(o.amount):'')+'</strong>'+edit+'</div>'+
         (details?'<p>'+details+'</p>':'')+(owner && (o.missing||o.status==='draft'||o.amount==null)?'<small>'+[o.missing?'Review missing items':'',o.status==='draft'?'Draft':'',o.amount==null?'Price to set':''].filter(Boolean).join(' · ')+'</small>':'')+
         (tiles.length?'<ul class="tm-products">'+tiles.map(p=>'<li>'+c.pic(p)+'<span>'+c.e(p.name)+'</span></li>').join('')+'</ul>':'')+
@@ -56,8 +57,12 @@
           if(!name)continue;
         }
         if(saved.some(o=>(visit && o.visit===visit.id) || o.label.trim().toLowerCase()===name.toLowerCase()))continue;
-        const price=vision.pricing?.items.find(p=>p.key===(visit?.id||service.id));
-        result.push({service:service.id,category:service.name,name,visit:visit?.id||'',photo:visit||service,uses,amount:price?.amount??null,minutes:price?.minutes??null});
+        const subject=visit||service, price=subject.price;
+        const example=price?.amount==null && price?.minutes==null
+          ? subject.examples.flatMap(g=>g.items).find(x=>x.label.toLowerCase()===name.toLowerCase() && x.minutes && x.amount!=null)
+          : null;
+        result.push({service:service.id,category:service.name,name,visit:visit?.id||'',photo:subject,uses,
+          amount:price?.amount??example?.amount??null,minutes:price?.minutes??example?.minutes??null,example});
       }
       return result;
     }
@@ -67,13 +72,36 @@
         const picks=vision.collection.byService[item.service]?.items||[];
         const origins=item.uses.map(ref=>picks.find(p=>p.id===ref.id)).filter(Boolean);
         const products=origins.slice(0,2).map(p=>'<li>'+c.pic(p)+'<span>'+c.e(p.name)+'</span></li>').join('');
-        return '<article class="tm-idea"><div class="tm-idea-photo">'+c.pic(item.photo)+'</div><div class="tm-idea-copy"><small>'+c.e(item.category)+'</small><h3>'+c.e(item.name)+'</h3><span class="tm-visit">'+(item.minutes!=null?c.e(String(item.minutes))+' min · ':'')+'1 visit</span>'+
-          (products?'<ul class="tm-idea-products">'+products+'</ul>':'')+'</div><div class="tm-idea-action">'+(item.amount!=null?'<strong>'+c.money(item.amount)+'</strong><small>Your planned price</small>':'')+'<button type="button" class="tm-customize" data-v-action="menu-customize" data-v-id="'+c.e(item.service)+'" aria-label="Customize '+c.e(item.name)+'">Customize <span aria-hidden="true">›</span></button></div></article>';
+        const key=c.e(item.service), name=c.e(item.name);
+        const terms='<div class="tm-terms"><label>Price per visit<span><i>$</i><input type="number" data-term="amount" min="0" max="10000000" step=".01" placeholder="Set price" value="'+(item.amount??'')+'"></span></label>'+
+          '<label>Time per visit<span><input type="number" data-term="minutes" min="5" max="600" step="1" placeholder="Set time" value="'+(item.minutes??'')+'"><i>min</i></span></label></div>';
+        const source=item.example?c.source(item.example.source,'Published example · '+item.example.where):'';
+        return '<article class="tm-idea"><div class="tm-idea-photo">'+c.pic(item.photo)+'</div><div class="tm-idea-copy"><small>'+c.e(item.category)+'</small><h3>'+name+'</h3><span class="tm-visit">1 visit</span>'+
+          (products?'<ul class="tm-idea-products">'+products+'</ul>':'')+'</div><div class="tm-idea-action">'+terms+source+'<div class="tm-idea-buttons"><button type="button" class="tm-customize" data-v-action="menu-customize" data-v-id="'+key+'" aria-label="Customize '+name+'">Customize</button>'+
+          '<button type="button" class="tm-quick-add" data-v-action="menu-quick-add" data-v-id="'+key+'" aria-label="Add '+name+' to menu">＋ Add to menu</button></div></div></article>';
       }).join('');
       return '<section class="tm-ideas"><h2>Recommended from your Vision</h2>'+rows+'</section>';
     }
-    function customize(item){
-      if(item)onEdit({service:item.service,kind:'treatment',starter:item});
+    function choose(button,finish){
+      const vision=host.guide().vision;
+      const item=suggestions(vision).find(i=>i.service===button.dataset.vId);
+      if(!item || vision.myMenu?.locked || !host.canWrite())return;
+      const quick=button.dataset.vAction==='menu-quick-add';
+      for(const input of button.closest('.tm-idea').querySelectorAll('[data-term]')){
+        input.required=quick;
+        if(!input.reportValidity())return;
+        item[input.dataset.term]=input.value===''?null:input.valueAsNumber;
+      }
+      if(!quick){finish(()=>onEdit({service:item.service,kind:'treatment',starter:item}));return;}
+      const before=new Set(vision.offerings.map(o=>o.id));
+      const after=host.change(p=>host.G.setOffering(p,host.knowledge,{
+        service:item.service,kind:'treatment',visit:item.visit,name:item.name,uses:item.uses.map(r=>r.id),
+        approaches:vision.services.find(s=>s.id===item.service)?.approaches.chosen||[],
+        amount:item.amount,minutes:item.minutes,status:'ready'
+      },host.today())).vision.offerings;
+      if(!after.some(o=>!before.has(o.id))){host.toast('This service could not be added.');return;}
+      host.toast(item.name+' added to your menu.');
+      finish();
     }
     function render(vision){
       const locked=vision.myMenu?vision.myMenu.locked:vision.offerings.length>0 && host.recall('menu:completed')===completionKey(vision);
@@ -91,7 +119,7 @@
       return '<div class="mmv-content tm-menu"><div class="tm-toolbar">'+(name?'<span>My Menu</span>':'')+toggle+'</div><header><h1>'+c.e(name||'My Menu')+'</h1>'+(name?'<p>Treatment Menu</p>':'')+'</header><img class="tm-banner" src="/images/candle-01/treatment-menu.jpg" alt="">'+sections+recommended(recs,vision)+
         (!sections&&!recs.length?'<p class="tm-empty">'+(owner?'Choose a service in My Vision to start your menu.':'Services marked ready appear here.')+'</p>':'')+footer+(owner?'<button type="button" class="mmv-text" data-act="vision">View my vision</button>':'')+'</div>';
     }
-    function add(vision,customOnly=false){
+    function add(vision,redraw,customOnly=false){
       const services=options(vision), e=c.e;
       if(customOnly && services.length<2){
         if(services.length)onEdit({service:services[0].id,kind:'treatment'});
@@ -109,13 +137,13 @@
         (hasParts&&!vision.myMenu?route('enhancement','extra','Create an add-on','Price an optional extra.'):'')+
         '<button class="mmv-text" data-open-vision>Explore services in My Vision</button></div>');
       sheet.querySelector('[data-open-vision]').onclick=()=>host.closeThen(sheet,()=>host.showTab('services'));
-      sheet.querySelectorAll('[data-v-action="menu-customize"]').forEach(button=>button.onclick=()=>host.closeThen(sheet,()=>customize(suggestions(vision).find(i=>i.service===button.dataset.vId))));
+      sheet.querySelectorAll('.tm-idea-buttons button').forEach(button=>button.onclick=()=>choose(button,next=>host.closeThen(sheet,next||redraw)));
       sheet.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{const service=sheet.querySelector('select')?.value||services[0]?.id;host.closeThen(sheet,()=>onEdit({service,kind:b.dataset.kind}));});
     }
-    function act(cmd,vision,redraw,id){
-      if(cmd==='menu-add')add(vision);
-      else if(cmd==='menu-create')add(vision,true);
-      else if(cmd==='menu-customize')customize(suggestions(vision).find(i=>i.service===id));
+    function act(cmd,vision,redraw,button){
+      if(cmd==='menu-add')add(vision,redraw);
+      else if(cmd==='menu-create')add(vision,redraw,true);
+      else if(cmd==='menu-customize'||cmd==='menu-quick-add')choose(button,next=>next?next():redraw());
       else if(cmd==='menu-preview'){preview=!preview;redraw()}
       else if(cmd==='menu-done'&&vision.offerings.some(ready)){
         if(vision.myMenu){if(!host.canWrite()||!host.change(p=>host.G.completeMenu(p,host.knowledge,host.today())).vision.myMenu.completed)return true}

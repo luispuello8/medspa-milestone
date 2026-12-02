@@ -436,7 +436,7 @@ layer.addEventListener('click',ev=>{
   });
   return;
  }
- if(stage==='myMenu' && treatmentMenu.act(cmd,M.vision(),redraw,id))return;
+ if(stage==='myMenu' && treatmentMenu.act(cmd,M.vision(),redraw,b))return;
  if(cmd==='vision-pick'){host.keep('menu:return',b.dataset.offering);host.showVisionPick(id);return}
  if(cmd==='customize-idea'){
   const idea=M.vision().services.filter(s=>s.inVision).flatMap(s=>host.menuSuggestions(s.id)).find(i=>i.id===id);
