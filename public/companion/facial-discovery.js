@@ -6,7 +6,7 @@
     { id: 'device-assisted', label: 'Device-assisted', copy: 'Facial technology and the supplies that go with it.', image: 'hydrodermabrasion' },
     { id: 'hybrid', label: 'Hybrid', copy: 'Explore both skincare and facial technology.', image: 'led-enhanced-facial' }
   ];
-  const kindLabels = { enzyme: 'Enzymes', activator: 'Activators', line: 'Individual products', sample: 'Samples', kit: 'Kits', bundle: 'Bundles', cleanser: 'Cleansers', exfoliant: 'Exfoliants', mask: 'Masks', serum: 'Serums', moisturiser: 'Moisturizers', spf: 'SPF', treatment: 'Treatments' };
+  const kindLabels = { item: 'Other', other: 'Other', enzyme: 'Enzymes', activator: 'Activators', line: 'Individual products', sample: 'Samples', kit: 'Kits', bundle: 'Bundles', cleanser: 'Cleansers', exfoliant: 'Exfoliants', mask: 'Masks', serum: 'Serums', moisturiser: 'Moisturizers', spf: 'SPF', treatment: 'Treatments' };
   const pageSize = 5;
   const isSkincareProduct = item => item.kind === 'product' && ['item','line','sample','kit','bundle'].includes(item.productKind);
   function create(host, model, components) {
@@ -17,7 +17,25 @@
       if(item.kind!=='system')return ['bundle','kit','sample'].includes(item.productKind)?'kit':'skincare';
       return item.need==='hydro'?'hydro':item.need==='led'?'led':'device';
     }
+    /* Her own product: the picture of its type, her price if she gave one, and a tap to change it. */
+    function ownCard(item) {
+      return '<article class="fd-catalog-card fd-own-card"><button type="button" class="fd-inspect" data-v-action="own-detail" data-v-id="'+e(item.id)+'" aria-label="'+e('Edit '+item.name)+'">'+
+        '<span class="fd-tile-photo" aria-hidden="true">'+pic(item,'skincare')+'</span><span class="fd-tile-copy"><strong>'+e(item.name)+'</strong><small>'+e(components.ownPrice(item))+'</small>'+
+        '<small class="fd-art-caption">Illustration only</small></span></button><span class="fd-own-badge">Yours</span>'+
+        '<div class="fd-tags">'+components.productTags(item).filter(tag=>tag!=='item').map(tag=>action(kindLabels[tag]||tag,'facial-tag',tag)).join('')+'</div></article>';
+    }
+    const skinBrands=vision=>(model.group(vision,model.find(vision,'skin'))?.brands||[]).map(b=>({id:b.id,name:b.name}));
+    function ownDetail(item,vision) {
+      return '<div class="vm-card fd-detail fd-own-detail"><header class="fd-detail-head"><div>'+pic(item,'skincare')+'<small>Illustration only</small></div><div><p class="mmv-kicker">'+e(item.brandName||'Your product')+'</p><h2>'+e(item.name)+'</h2><small>'+e(components.ownPrice(item))+'</small></div></header>'+
+        components.ownProductForm({service:'skin',brands:skinBrands(vision),item,canWrite:host.canWrite()})+
+        action('Remove product','own-remove',item.id,{text:true,disabled:!host.canWrite()})+'<button class="mmv-button" type="button" data-act="close">Back to products</button></div>';
+    }
+    function addOwn(vision,filter,open) {
+      return '<details class="fd-custom-product fd-own-add"'+(open?' open':'')+'><summary>Add my own product</summary>'+
+        components.ownProductForm({service:'skin',brands:skinBrands(vision),brand:filter.brand,type:filter.category,canWrite:host.canWrite()})+'</details>';
+    }
     function catalogCard(item) {
+      if(item.custom)return ownCard(item);
       const device=item.kind==='system',saved=device?item.shortlisted:item.collected;
       const price=device?systemPrice(item):offerPrice({amount:item.price.amount,priceKind:item.price.kind,per:item.price.per});
       const destination=device?'equipment shortlist':'collection';
@@ -49,6 +67,7 @@
       const skin = model.find(vision, 'skin');
       const products = catalog.filter(isSkincareProduct);
       const brands = (model.group(vision, skin)?.brands || []).filter(b => products.some(item => item.brand === b.id));
+      const yours = products.filter(item => item.custom);
       const brand = brands.find(b => b.id === filter.brand);
       const inBrand = brand ? products.filter(item => item.brand === brand.id) : products;
       const kinds = [...new Set(inBrand.flatMap(components.productTags))];
@@ -74,10 +93,11 @@
       const items = products.filter(item => (!brand || item.brand === brand.id) && (!filter.category || components.productTags(item).includes(filter.category)));
       const browsingBrands = !brand && !filter.category;
       const total = browsingBrands ? brands.length : items.length;
-      return '<section class="fd-section" aria-label="Professional skincare">' + filters +
-        (browsingBrands ? '<div class="fd-brands">' + brandList + '</div>' :
+      return '<section class="fd-section" aria-label="Professional skincare">' + filters + addOwn(vision, filter, false) +
+        (browsingBrands ? (yours.length ? '<div class="fd-yours"><h2>Your products</h2><div class="fd-items">' + yours.map(ownCard).join('') + '</div></div>' : '') +
+          '<div class="fd-brands">' + brandList + '</div>' :
           '<div class="fd-items">' + (items.slice(0,limit).map(catalogCard).join('') ||
-            '<p>No published items match these filters.</p>') + '</div>') +
+            '<p>Nothing here yet. Add your own product above.</p>') + '</div>') +
         (total > limit ? action('See more', 'facial-more') : '') + '</section>';
     }
     const deviceLimits=new Map();
@@ -128,17 +148,18 @@
         const categoryLabel=({line:'',item:'',spf:'SPF',moisturiser:'Moisturizer'})[category] ?? category;
         const size=item.quantity && item.quantity.amount+' '+item.quantity.unit;
         const meta=[categoryLabel,size].filter(Boolean).join(' · ');
-        const price=item.price.reference && item.price.amount!=null ?
+        const price=item.custom ? (item.price.kind==='own'?'<p class="fd-other-price">'+e(components.ownPrice(item))+'</p>':'') : item.price.reference && item.price.amount!=null ?
           '<div class="fd-retail"><div><small>retail price</small><b>'+e(components.money(item.price.amount))+'</b></div><p>Professional pricing with your account</p></div>' :
           '<p class="fd-other-price">'+e(offerPrice({amount:item.price.amount,priceKind:item.price.kind,per:item.price.per}))+'</p>';
         return '<details class="fd-saved-item" data-saved-id="'+e(item.id)+'"'+(index>=limit?' hidden':'')+'><summary>'+
           '<span class="fd-category-icon" data-category="'+e(iconKey)+'" aria-hidden="true">'+thumb+'</span>'+
-          '<span class="fd-saved-name"><small>'+e(item.brandName)+'</small><strong>'+e(item.name||'Unavailable product')+'</strong>'+(meta?'<span>'+e(meta)+'</span>':'')+'</span>'+
+          '<span class="fd-saved-name"><small>'+e(item.brandName||(item.custom?'Your product':''))+'</small><strong>'+e(item.name||'Unavailable product')+'</strong>'+(meta?'<span>'+e(meta)+'</span>':'')+'</span>'+
           (item.price.reference && item.price.amount!=null?'<span class="fd-summary-price"><small>Retail</small>'+e(components.money(item.price.amount))+'</span>':'')+'</summary>'+
-          '<div class="fd-saved-body">'+(visualLabel(item)==='Illustration only'?'<small>Category illustration</small>':'')+(item.purpose?'<p class="fd-product-purpose">'+e(item.purpose.length===110 && !/[.!?]$/.test(item.purpose)?item.purpose.replace(/\s+\S*$/,'')+'…':item.purpose)+'</p>':'')+
+          '<div class="fd-saved-body">'+(visualLabel(item)==='Illustration only'?'<small>Category illustration</small>':'')+(item.purpose?'<p class="fd-product-purpose'+(item.custom?' fd-own-purpose':'')+'">'+e(item.purpose.length===110 && !/[.!?]$/.test(item.purpose)?item.purpose.replace(/\s+\S*$/,'')+'…':item.purpose)+'</p>':'')+
           '<div class="fd-price-details">'+(item.unavailable?'<p>This saved product is no longer in the library.</p>':price)+
           (item.covered?'<small>'+e(item.covered==='uncosted'?'Planned · Cost still open':'Planned · Covered by your opening order')+'</small>':'')+components.staleNote(item.priceStale,item.checkedOn,'Price')+
           '<div class="fd-saved-source">'+source(item.source,'Official product page',item.checkedOn)+'</div>'+
+          (item.custom?'<details class="fd-custom-product fd-own-edit"><summary>Edit details</summary>'+components.ownProductForm({service:'skin',brands:skinBrands(model.vision()),item,canWrite:host.canWrite()})+'</details>':'')+
           '<div class="fd-item-plan"><label>In my plan<select data-product-state="'+e(item.id)+'"'+(!host.canWrite()||item.unavailable?' disabled':'')+'>'+
           [['interested','Interested'],['planned','Planned'],['later','For later']].map(([id,name])=>'<option value="'+id+'"'+(item.state===id?' selected':'')+'>'+name+'</option>').join('')+
           '</select></label>'+action('Remove product','remove-collected',item.id,{text:true,disabled:!host.canWrite()})+'</div></div></div></details>';
@@ -151,10 +172,9 @@
         (filters||layouts?'<div class="fd-shelf-tools">'+filters+layouts+'</div>':'')+
         (rows?'<div class="fd-saved-list">'+rows+'</div>':'<p>Products you collect while exploring Facials will appear here.</p>')+
         (matching.length>limit?action('See more','collection-more'):'')+
-        '<details class="fd-custom-product"><summary>Add my own product</summary><form><label class="fa-field">Private product name<input name="productName" maxlength="60" required placeholder="e.g. My enzyme exfoliant"></label>'+
-        '<button class="mmv-button" type="submit"'+(!host.canWrite()?' disabled':'')+'>Add to collection</button></form></details></section>';
+        '<details class="fd-custom-product fd-own-add"><summary>Add my own product</summary>'+components.ownProductForm({service:'skin',brands:skinBrands(model.vision()),canWrite:host.canWrite()})+'</details></section>';
     }
-    return { approach, discovery, savedSkincare, collectedProducts, pageSize, collectButton, collectLabel, deviceNotes, moreDevices };
+    return { approach, discovery, savedSkincare, collectedProducts, pageSize, collectButton, collectLabel, deviceNotes, moreDevices, ownDetail };
   }
   root.MMFacialDiscovery = { create };
 })(window);

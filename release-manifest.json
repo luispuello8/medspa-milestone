@@ -16,6 +16,35 @@
   },
   "builds": [
     {
+      "build": 40,
+      "date": "2026-12-02",
+      "by": "Claude",
+      "title": "Nine more skincare brands, and add your own product in one step",
+      "review": "founder",
+      "engine": "1.7.24",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.16",
+      "whatsNew": [
+        "Discover your skincare now has 305 more products from nine brands: Dermalogica, PCA Skin, IMAGE Skincare, Cosmedix, iS Clinical, Jan Marini, Lira Clinical, more of Face Reality, and Simple Body. Each shows the retail price from the brand's own site as a reference, and links to its page there.",
+        "Add my own product is now one short form, right where you are browsing. Only the name is needed. The brand and type you are looking at are already chosen.",
+        "Pick a type by its picture and your product carries that picture. You can add a description and what you pay. Your product sits first under its brand, marked Yours, and is ready to use in My Menu.",
+        "Tap your product to change it or remove it. What you pay is a note for you: it does not change your budget."
+      ],
+      "toTest": [
+        "Open the test address on your phone. Services, Facials, Opening with, then Explore products & equipment, then Hands-on. Open the Brand list: you should see Dermalogica, PCA Skin, Cosmedix, iS Clinical, Jan Marini and Lira Clinical.",
+        "Choose Circadia, then Masks. Tap Add my own product. Circadia and Mask should already be chosen. Type a name, add a price if you like, and tap Add to collection. It should appear first, marked Yours.",
+        "Tap your product, change its price, and save. Then choose All brands: it should be under Your products at the top.",
+        "Tap Build My Vision. Your product should be in Saved picks with Circadia above its name and the mask picture. Check that Money did not change."
+      ],
+      "known": [
+        "The new prices are retail prices, the price a client pays. Your professional price needs your own account with the brand.",
+        "No brand photos: every product shows our illustration of its type, labelled Illustration only, with a link to the maker's page.",
+        "About thirty of the new products have only a one-line description, and many have no size, because the brand's list gave none.",
+        "Not in yet: HydroPeptide, ID Skin, Bioelements, Naturopathica, and brands with no public price list such as Eminence and SkinCeuticals. You can add any of their products yourself.",
+        "Your own product stays in your plan. It is not added to the shared catalog."
+      ]
+    },
+    {
       "build": 39,
       "date": "2026-12-02",
       "by": "ChatGPT",

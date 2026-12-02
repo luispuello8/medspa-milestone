@@ -112,7 +112,7 @@ function service(v,id){
  return '<div class="mmv-service-intro">'+scene(s)+title('Service options',s.name)+'</div>'+
   '<section class="mmv-service-timing"><h2>When would you offer this?</h2>'+intentions(s.id,s.defaultIntent||s.intent,s.name)+'</section>'+
   (options.length?'<details class="mmv-sofar"'+(!s.group?' open':'')+'><summary>Choose a treatment for equipment or supplies</summary>'+specialties+'</details>':'')+
-  (s.inVision?'<details class="fd-custom-product"><summary>Add my own product</summary><form data-service-product="'+e(s.id)+'"><label class="fa-field">Private product name<input name="productName" maxlength="60" required></label><button type="submit" class="mmv-button">Add to my vision</button></form></details>':'')+
+  (s.inVision?'<details class="fd-custom-product fd-own-add"><summary>Add my own product</summary>'+C.ownProductForm({service:s.id,brands:s.id==='skin'?(M.group(v,M.find(v,'skin'))?.brands||[]).map(b=>({id:b.id,name:b.name})):[],canWrite:host.canWrite?.()!==false})+'</details>':'')+
   scopeGuidance(s)+(!s.researched?note('Equipment, scope and prices still need research.'):
    s.confirmation==='reported'?note('Confirm requirements for your license before committing.'):'')+details+
   foot(target?'Explore products & equipment':'Back to services',target?'first-product':'define',target?'define':'');

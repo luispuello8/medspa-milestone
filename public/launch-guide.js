@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.23'; // Library 15: tags (a mask that is an enzyme), the price label, activators. Plan format 5 unchanged.
+  var VERSION = '1.7.24'; // Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var AREA_PACE_DAYS = 14; // how long one open candle usually takes, for the honest read of her opening date (companion.js says "about two weeks each")
   var arr = function (v) { return Array.isArray(v) ? v : []; };
@@ -49,7 +49,7 @@
   /* Where she finds a product while browsing: its category first, and any other the maker gives it (a mask that is an enzyme). */
   var TAGS = CATEGORIES.concat(['enzyme']);
   /* What a price is, in the words she sees. A login price and a quote have no number: the amount stays unknown. */
-  var PRICE_LABELS = { account: 'Professional login for pricing', retail: 'Retail price', regular: 'Listed price', wholesale: 'Professional price', promo: 'Promotional price', financing: 'Financing terms', quote: 'Request a quote', unknown: 'Price to confirm' };
+  var PRICE_LABELS = { own: 'Your price', account: 'Professional login for pricing', retail: 'Retail price', regular: 'Listed price', wholesale: 'Professional price', promo: 'Promotional price', financing: 'Financing terms', quote: 'Request a quote', unknown: 'Price to confirm' };
   var SHELVES = { skincare: ['skincare', 'supplies'], technology: ['device'] };
   /* Public menu prices. A range is only shown from MIN_EXAMPLES menus of the same kind of visit.
      A starting price is only suggested from SUGGEST_MENUS menus across SUGGEST_STATES states.
@@ -62,11 +62,14 @@
      estimates. A plan carries the lowest level that can read all of it, in `v`. Every new saved field raises
      FORMAT, and an engine that meets a plan above its own level changes nothing in it: it cannot know what it
      would be throwing away. It still reads what it understands and says the plan is newer (`newerPlan`). */
-  var FORMAT = 5; // 3: her approach on a service, and her collection (1.7.15). 4: her offerings (1.7.16). Both approved by the founder on December 1, 2026.
+  var FORMAT = 6; // 3: her approach on a service, and her collection (1.7.15). 4: her offerings (1.7.16). Both approved by the founder on December 1, 2026.
   // 5: optional upgrades on an offering, bundles, and "Done with menu" (1.7.22), asked for by the founder on December 2, 2026 (docs/contracts/my-menu.md, 8).
+  // 6: what she says about her own product (1.7.24): its brand, type, description and her price (docs/contracts/my-menu.md, 9).
   function newer(raw) { var r = obj(raw); return Number.isInteger(r.v) && r.v > FORMAT; }
   function untouched(raw) { return JSON.parse(JSON.stringify(raw)); }
+  var OWN_FIELDS = ['brand', 'brandName', 'category', 'tags', 'about', 'amount'];
   function level(p) {
+    if (Object.keys(p.collect).some(function (id) { return OWN_FIELDS.some(function (f) { return own(p.collect[id], f); }); })) return 6;
     if (p.vision.menuDoneOn || p.offerings.some(function (o) { return o.kind === 'bundle' || arr(o.upgrades).length > 0; })) return 5;
     if (p.offerings.length) return 4;
     if (Object.keys(p.collect).length || Object.keys(p.menu).some(function (k) { return arr(p.menu[k].approaches).length > 0; })) return 3;
@@ -76,6 +79,23 @@
   var COLLECT_STATES = ['interested', 'planned', 'later'];
   var productKey = function (k) { return typeof k === 'string' && /^prod:[a-z0-9][a-z0-9-]{0,50}$/.test(k); };
   var customKey = function (k) { return typeof k === 'string' && /^my:[1-9][0-9]{0,3}$/.test(k); };
+  /* Format 6: what she says about her own product, so it can sit beside the catalog's. The brand it belongs to (one of
+     ours by id, or a name in her words, never both), its type and where else it is found (as a catalog product's
+     category and tags), a description in her words, and what she pays for it. Every one is optional, and none of them
+     reaches her money: her price here is a note on her product, not a purchase. */
+  var brandKey = function (k) { return typeof k === 'string' && /^brand:[a-z0-9][a-z0-9-]{0,50}$/.test(k); };
+  function ownDetails(src, out) {
+    src = obj(src);
+    if (brandKey(src.brand)) out.brand = src.brand; else { var bn = words(src.brandName, 40); if (bn) out.brandName = bn; }
+    if (CATEGORIES.indexOf(src.category) >= 0) {
+      out.category = src.category;
+      var tags = []; arr(src.tags).forEach(function (t) { if (TAGS.indexOf(t) >= 0 && t !== src.category && tags.indexOf(t) < 0 && tags.length < 3) tags.push(t); });
+      if (tags.length) out.tags = tags;
+    }
+    var ab = words(src.about, 160); if (ab) out.about = ab;
+    var a = amount(src.amount); if (a !== null && a > 0 && a <= 100000) out.amount = a;
+    return out;
+  }
   /* What clients will book, in her words: a treatment, an enhancement to one, a bundle (one appointment: one treatment with
      enhancements or its optional upgrades, sold as one), or a package (several visits sold together). A package never holds a
      package, and a bundle holds only one treatment and enhancements, so nothing can contain itself. */
@@ -200,7 +220,7 @@
       var c = obj(r.collect[id]), out = {};
       if (!(productKey(id) || customKey(id)) || !isDate(c.on) || COLLECT_STATES.indexOf(c.state) < 0 || !safeKey(c.service)) return;
       out.on = c.on; out.state = c.state; out.service = c.service;
-      if (customKey(id)) { var nm = words(c.name, 60); if (nm) out.name = nm; }
+      if (customKey(id)) { var nm = words(c.name, 60); if (nm) out.name = nm; ownDetails(c, out); }
       p.collect[id] = out;
     });
     /* Her offerings. Ids only, her name in her words, her price and length, and what each one uses or includes. */
@@ -1430,6 +1450,13 @@
         priceStale: !!o && staleOn(o.checkedOn || b.checkedOn, asOf), source: o ? o.source || b.source : '', checkedOn: o ? o.checkedOn || b.checkedOn : '', approaches: o ? arr(o.approaches).slice() : [],
         state: entry.state || 'interested', on: entry.on || '', legacy: !!legacy, custom: customKey(id), unavailable: !o && !customKey(id), covered: '', image: o ? imageFor(k, id) : null };
       if (o) { var gw = goesWith(o); it.requires = gw.requires; it.requiredBy = gw.requiredBy; it.soldWith = gw.soldWith; }
+      if (it.custom) {
+        var ob = entry.brand ? arr(k.brands).find(function (x) { return x.id === entry.brand; }) || null : null;
+        it.brand = ob ? ob.id : ''; it.brandName = ob ? ob.name : entry.brandName || '';
+        it.category = entry.category || ''; it.tags = entry.category ? [entry.category].concat(arr(entry.tags)) : [];
+        it.purpose = entry.about || '';
+        if (typeof entry.amount === 'number') it.price = { kind: 'own', amount: entry.amount, per: 'once', label: PRICE_LABELS.own };
+      }
       if (it.custom && !it.name) { var svc = arr(k.services).find(function (x) { return x.id === sid; }); it.name = 'Your own ' + (svc ? svc.name.toLowerCase().replace(/s$/, '') : 'practice') + ' item'; }
       it.outOfView = outOfView(sid, it.approaches);
       return { sid: sid, item: it };
@@ -1504,9 +1531,11 @@
     Object.keys(p.compare).forEach(function (k) { Object.keys(p.compare[k]).forEach(function (pid) { delete p.compare[k][pid].note; }); });
     p.spaces.forEach(function (sp) { delete sp.name; delete sp.note; });
     Object.keys(p.steps).forEach(function (k) { delete p.steps[k].who; delete p.steps[k].note; if (!Object.keys(p.steps[k]).length) delete p.steps[k]; });
-    Object.keys(p.collect).forEach(function (k) { delete p.collect[k].name; });
+    /* Her own product: its name, a brand in her words, her description and what she pays are hers. Its type and a catalog brand say nothing about her. */
+    Object.keys(p.collect).forEach(function (k) { delete p.collect[k].name; delete p.collect[k].brandName; delete p.collect[k].about; delete p.collect[k].amount; });
     p.offerings.forEach(function (o) { delete o.name; arr(o.upgrades).forEach(function (u) { delete u.name; }); });
     delete p.blanks.practice_name;
+    p.v = level(p);
     return p;
   }
 
@@ -1874,7 +1903,8 @@
     });
   }
   /* Her collection, the one saved home for a product (V3 step 3). `id` is a product the knowledge offers, or 'my:' for her
-     own entry (named in her words, for one service). `patch` is { state, name, service }; null removes the entry. A machine
+     own entry (named in her words, for one service). `patch` is { state, name, service }, and for her own entry also
+     { brand | brandName, category, tags, about, amount } (format 6; an empty value clears one); null removes the entry. A machine
      is refused: equipment keeps its own planner. A pick an older screen saved as a preference is released when she touches
      the product here, so it is seen exactly once. Nothing here reaches her money (Rule M). */
   function collect(raw, knowledge, id, patch, asOf) {
@@ -1893,7 +1923,15 @@
       if (customKey(key)) { if (own(src, 'service') && serviceOf(knowledge, src.service)) service = src.service; if (!service) return; }
       else { var b = index[id].brand; if (own(src, 'service') && arr(b.services).indexOf(src.service) >= 0) service = src.service; if (!service) service = arr(b.services)[0] || ''; if (!service) return; }
       var e = { on: was ? was.on : asOf, state: own(src, 'state') ? src.state : was ? was.state : 'interested', service: service };
-      if (customKey(key)) { var nm = own(src, 'name') ? words(src.name, 60) : was ? was.name : ''; if (!nm) return; e.name = nm; }
+      if (customKey(key)) {
+        var nm = own(src, 'name') ? words(src.name, 60) : was ? was.name : ''; if (!nm) return; e.name = nm;
+        /* A brand is one of ours, or a name in her words: naming one replaces the other. A brand we do not have is refused. */
+        if (own(src, 'brand') && src.brand && !arr(knowledge.brands).some(function (x) { return x.id === src.brand; })) return;
+        var d = {}; OWN_FIELDS.forEach(function (f) { if (own(src, f)) d[f] = src[f]; else if (was && own(was, f)) d[f] = was[f]; });
+        if (own(src, 'brand') && src.brand) delete d.brandName; else if (own(src, 'brandName') && words(src.brandName, 40)) delete d.brand;
+        if (own(src, 'category') && !own(src, 'tags')) delete d.tags;
+        ownDetails(d, e);
+      }
       p.collect[key] = e;
       if (!customKey(key)) release(key);
       touched(p, asOf);
@@ -2025,7 +2063,7 @@
   /* Does an item of her collection meet a spec right now? A product of that category in any state but later;
      a machine she preferred, owns, planned or committed to, for that need. Shortlisted is weighing, not having. */
   function itemMeets(it, s) {
-    if (own(s, 'category')) return it.kind === 'product' && !it.unavailable && it.state !== 'later' && it.category === s.category;
+    if (own(s, 'category')) return it.kind === 'product' && !it.custom && !it.unavailable && it.state !== 'later' && it.category === s.category;
     if (own(s, 'need')) return it.kind === 'system' && it.need === s.need && IDEA_SYSTEM_STATES.indexOf(it.state) >= 0;
     return false;
   }
@@ -2197,7 +2235,19 @@
       });
     });
     var coverage = {}; shelvesOpen.forEach(function (sname) { coverage[sname] = items.filter(function (i) { return i.shelf === sname; }).length; });
-    return { service: sv.id, approaches: wanted, shelves: shelvesOpen, items: items, coverage: coverage, researched: items.length > 0 };
+    var researched = items.length > 0;
+    /* Her own products (format 6) sit with the brand and type she gave them, first and marked as hers. They are not
+       research: they are never counted in what the library covers. */
+    if (shelvesOpen.indexOf('skincare') >= 0 && (!q.shelf || q.shelf === 'skincare')) {
+      var mine = arr(obj(g.vision.collection.byService[sv.id]).items).filter(function (it) {
+        return it.custom && (!q.brand || it.brand === q.brand) && (!q.category || arr(it.tags).indexOf(q.category) >= 0) && (!words || (it.name + ' ' + it.brandName + ' ' + it.purpose).toLowerCase().indexOf(words) >= 0);
+      }).map(function (it) {
+        return { id: it.id, kind: 'product', shelf: 'skincare', name: it.name, brand: it.brand, brandName: it.brandName, category: it.category, tags: it.tags.slice(), purpose: it.purpose, productKind: 'item', quantity: null,
+          price: it.price, priceStale: false, source: '', checkedOn: '', approaches: [], focus: [], image: null, collected: true, custom: true, state: it.state, account: '', usedBy: usedBy(it.id), requires: [], requiredBy: [], soldWith: [] };
+      });
+      items = mine.concat(items);
+    }
+    return { service: sv.id, approaches: wanted, shelves: shelvesOpen, items: items, coverage: coverage, researched: researched };
   }
 
   /* One question, one build of her plan. While a public question is being answered (a fit, every fit for a need,

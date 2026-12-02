@@ -54,13 +54,21 @@ function savedPicks(v){
  for(const group of Object.values(v.collection.byService))for(const item of group.items)picks.set(item.id,item);
  return [...picks.values()];
 }
+/* Her own product: a new one, or (the form names it) a change to one she has. Returns its id, or '' when nothing was saved. */
 function collectOwnProduct(service,form){
- if(!host.canWrite()||!form.reportValidity())return false;
+ if(!host.canWrite()||!form.reportValidity())return '';
+ const values=C.ownProductValues(form),editing=form.dataset.ownId||'';
+ if(editing){
+  const updated=M.write('collect',editing,values);
+  const now=updated.collection.byService[service]?.items.find(i=>i.id===editing);
+  if(!now){host.toast('Check the product name and try again.');return ''}
+  host.toast('Product updated.');return editing;
+ }
  const prior=new Set(M.vision().collection.byService[service]?.items.map(i=>i.id)||[]);
- const updated=M.write('collect','my:',{name:form.elements.productName.value.trim(),state:'interested',service});
+ const updated=M.write('collect','my:',{...values,state:'interested',service});
  const added=updated.collection.byService[service]?.items.find(i=>i.custom&&!prior.has(i.id));
- if(!added||!host.collectState(added.id)){host.toast('Check the product name and try again.');return false}
- host.toast('Product collected.');return true;
+ if(!added||!host.collectState(added.id)){host.toast('Check the product name and try again.');return ''}
+ host.toast('Added to your collection.');return added.id;
 }
 let visionReturn=null;
 function visionButton(id){
@@ -317,7 +325,8 @@ layer.addEventListener('click',ev=>{
   sheet.addEventListener('submit',event=>{
    const form=event.target.closest('.fd-custom-product form');if(!form)return;
    event.preventDefault();if(!host.canWrite())return;
-   if(collectOwnProduct('skin',form)){shelfState.category='';refreshShelf('.fd-custom-product summary')}
+   const saved=collectOwnProduct('skin',form);
+   if(saved){shelfState.category='';refreshShelf(form.dataset.ownId?'.fd-saved-item[data-saved-id="'+root.CSS.escape(saved)+'"] summary':'.fd-own-add summary')}
   });
   sheet.addEventListener('change',event=>{
    const select=event.target.closest('[data-product-state]');if(!select||!host.canWrite())return;
@@ -486,6 +495,26 @@ layer.addEventListener('click',ev=>{
  if(stage==='facialDiscovery' && cmd==='facial-item'){
   toggleFacialItem(id,b);return;
  }
+ if(stage==='facialDiscovery' && cmd==='own-detail'){
+  const item=M.vision().collection.byService.skin?.items.find(i=>i.id===id && i.custom);if(!item)return;
+  const sheet=host.openSheet(item.name,facial.ownDetail(item,M.vision()),true);
+  const back=()=>{redraw();page.querySelector('[data-v-action="own-detail"][data-v-id="'+root.CSS.escape(id)+'"]')?.focus({preventScroll:true})};
+  sheet.addEventListener('submit',event=>{
+   const form=event.target.closest('.fd-own-form');if(!form)return;
+   event.preventDefault();
+   if(collectOwnProduct('skin',form))host.closeThen(sheet,back);
+  });
+  sheet.addEventListener('click',event=>{
+   if(!event.target.closest('[data-v-action="own-remove"]'))return;
+   host.confirmSheet({title:'Remove this product?',message:dependencyMessage(id)||'It will leave your collection.',acceptLabel:'Remove product',cancelLabel:'Keep product'},ok=>{
+    if(!ok||!host.canWrite())return;
+    const result=M.write('collect',id,null);
+    if(result.collection.byService.skin?.items.some(i=>i.id===id)){host.toast('The product could not be removed.');return}
+    updateVisionCount(M.vision());host.closeThen(sheet,()=>{redraw();page.querySelector('.fd-own-add summary')?.focus({preventScroll:true})});
+   });
+  });
+  return;
+ }
  if(stage==='facialDiscovery' && cmd==='facial-device-more'){
   const count=b.parentElement.querySelectorAll('article').length;
   facial.moreDevices(id);redraw();
@@ -644,10 +673,19 @@ layer.addEventListener('click',ev=>{
  if(stages.includes(cmd)&&cmd!=='celebrate'){paint(cmd,cmd==='personalize'?host.recall('candle01:active'):'',cmd==='define'||cmd==='welcome');return}
 });
 layer.addEventListener('submit',ev=>{
- const product=ev.target.closest('[data-service-product]');
+ const product=ev.target.closest('[data-own-product]');
  if(product && page.contains(product)){
   ev.preventDefault();
-  if(collectOwnProduct(product.dataset.serviceProduct,product)){product.reset();product.closest('details').open=false;updateVisionCount(M.vision());product.closest('details').querySelector('summary').focus()}
+  const saved=collectOwnProduct(product.dataset.ownProduct,product);
+  if(!saved)return;
+  updateVisionCount(M.vision());
+  if(stage==='facialDiscovery'){
+   /* It appears where she is browsing: first under the brand and type she gave it. */
+   redraw();
+   for(const el of page.querySelectorAll('.fd-own-add'))el.open=false;
+   const card=page.querySelector('[data-v-action="own-detail"][data-v-id="'+root.CSS.escape(saved)+'"]');
+   (card||page.querySelector('.fd-own-add summary'))?.focus({preventScroll:true});card?.scrollIntoView({block:'nearest'});
+  }else{product.reset();product.closest('details').open=false;product.closest('details').querySelector('summary').focus()}
   return;
  }
  const choice=ev.target.closest('[data-choice-form]');

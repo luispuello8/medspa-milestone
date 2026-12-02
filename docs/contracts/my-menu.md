@@ -172,3 +172,26 @@ The founder asked for this on December 2, 2026, and approved the saved fields it
 ```
 
 `G.menuPreview` then reads `Haven Hydration Facial · 60 min · $95` with `Optional enzyme upgrade +$20` under it. The Signature Facial suggestion shows `accepted: 'off:1'` (retired, although renamed). A second facial can include the same enzyme in its base price; both reference the one product in her Vision.
+
+## 9. Her own product (implemented, engine 1.7.24, plan format 6)
+
+The founder, December 2, 2026: we will never hold every product, so adding her own must be as easy as saving one of ours. Only a name is needed.
+
+**Saved.** A `my:N` entry of `collect` may also carry, all optional:
+
+| Field | What it is | Limits |
+| --- | --- | --- |
+| `brand` | The brand it belongs to, when it is one of ours | A brand id of the knowledge. One we do not have is refused |
+| `brandName` | The brand in her words, when it is not one of ours | 40 characters. Never together with `brand`: naming one removes the other |
+| `category` | Its type | One of the product categories |
+| `tags` | Where else it is found | Up to three of the product tags, other than its category (an enzyme exfoliant is `exfoliant` with `['enzyme']`) |
+| `about` | Her description | 160 characters |
+| `amount` | What she pays for it | Above zero, to the cent |
+
+A plan with any of these is format 6. A plan whose own products have only a name stays at its level. `G.collect(p, K, 'my:' or 'my:N', { name, service, state, brand | brandName, category, tags, about, amount }, asOf)`; an empty value clears one field; the rest are kept. A catalog product takes none of them.
+
+**Read.** Her collection item and each offering `uses[]` entry carry `brand`, `brandName`, `category`, `tags` and `purpose` (her description) as a catalog product does, with `custom: true` and `image: null`: the screens show the illustration of its type. With a price, `price` is `{ kind: 'own', amount, per: 'once', label: 'Your price' }`; without, it is unknown as before. `G.discover` lists her own products first on the skincare shelf, under the brand and types she gave them, with `custom: true` and `collected: true`; they are never counted in `coverage` or `researched`.
+
+**What it never does.** Her price is a note on her product: it never reaches her money or her opening budget. Her product never meets a menu idea's need (ideas are met by what the library knows, as before). Nothing she adds enters the shared catalog. `G.shareable` removes its name, `brandName`, `about` and `amount`; its type and a catalog brand stay.
+
+**Screens (Build 40).** One form, `components.ownProductForm`, in three places: Discover your skincare (under the filters, with the brand and type she is browsing already chosen), My collection, and a service's page. A type is chosen by its picture. Her product's card says "Yours"; tapping it opens the same form to change or remove it.

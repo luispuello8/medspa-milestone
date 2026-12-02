@@ -18,7 +18,7 @@ const collection = p => G.build(input(p)).vision.collection;
 const item = (p, id) => (collection(p).byService.skin || { items: [] }).items.find(i => i.id === id);
 
 test('the format: her approach and her collection are level 3 (offerings, level 4, came after); an empty plan stays level 1; a newer plan is untouched', () => {
-  assert.equal(G.FORMAT, 5);
+  assert.equal(G.FORMAT, 6);
   const p = fresh();
   assert.equal(p.v, 1);
   assert.deepEqual([p.collect, p.menu.skin.approaches], [{}, undefined]);

@@ -1,5 +1,13 @@
 # Handoff log
 
+
+## Build 40 · Claude: library 16, engine 1.7.24, add your own product (the founder asked Claude for one build with the screens, December 2)
+
+- **Library 16.** 305 products from nine brands whose own sites list a retail price: Dermalogica, PCA Skin, IMAGE Skincare, Cosmedix, iS Clinical, Jan Marini, Lira Clinical, Face Reality (now 30), Simple Body. Every product page was read once; the rule and what is held are in [contracts/knowledge-library.md](contracts/knowledge-library.md), last section. Prices are retail references, never her cost. No maker's photos: the illustration of its type and a link to the maker's page.
+- **Engine 1.7.24, plan format 6.** Her own product (`my:N`) may carry a brand (ours by id, or her words), a type, tags, a description and what she pays. It reads like a catalog product, is listed first in `G.discover` under its brand and type with `custom: true`, never reaches money, never meets a menu idea, and `G.shareable` removes what she wrote. Contract: [contracts/my-menu.md](contracts/my-menu.md) section 9. Tests: `tests/own-product.test.mjs` (5).
+- **For ChatGPT, screens I changed (the founder asked for a single build while you were unavailable; please keep or restyle, the behaviour is in the contract):** `components.js` gains `ownProductForm`, `ownProductValues`, `ownPrice`, and `offerPrice` knows `own`. `facial-discovery.js`: "Add my own product" under the filters, her card ("Yours") in the lists, "Your products" above the brand list, the same form in Saved skincare with "Edit details". `candle-01-views.js`: the service page uses the same form. `candle-01.js`: `collectOwnProduct` now returns the id and also saves a change; `own-detail` opens the sheet to change or remove. Styles are one block in `candle-01.css` after `.fd-custom-product`. Your browse, filters, cart and Vision review are untouched.
+- **Checked:** whole suite, knowledge, guide and release checks; a real browser at 375 px and 1280 px (add under Circadia, Masks; add with only a name and a typed brand; change the price; Vision review and My collection).
+
 ## Build 39 · Skincare filter icon
 
 The sliders icon beside the product-type tags opens the full category list. The native picker supports touch and keyboard selection. The broader Vision navigation and cart edits are paused for discussion.

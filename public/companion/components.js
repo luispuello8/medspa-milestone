@@ -46,13 +46,56 @@
     const action=(label,cmd,id='',opts={})=>`<button type="button" class="${opts.primary?'mmv-primary':opts.text?'mmv-text':'mmv-button'}" data-v-action="${e(cmd)}" data-v-id="${e(id)}"${opts.disabled?' disabled':''}${opts.pressed==null?'':` aria-pressed="${!!opts.pressed}"`}>${e(label)}</button>`;
     const note=(s,tone='')=>`<p class="mmv-note ${tone?'mmv-'+tone:''}">${e(s)}</p>`;
     const systemPrice=(s={})=>{const p=s.price||{};if(p.kind==='quote')return 'Request a quote';if(s.priceSeen===false||p.kind==null)return 'Price not confirmed';if(p.kind==='cash'&&p.upfront!=null)return money(p.upfront)+' listed purchase price';if(p.kind==='lease')return 'Lease terms, not purchase price';if(p.kind==='monthly')return p.monthly!=null?money(p.monthly)+' per month':'Monthly terms to confirm';if(p.kind==='setup')return p.upfront!=null?money(p.upfront)+' setup':'Setup terms to confirm';return 'Confirm commercial terms';};
-    const offerPrice=(o={})=>o.priceKind==='retail' && o.amount!=null ? money(o.amount)+' retail price. Professional pricing with your account' : o.priceKind==='account'?'Professional login for pricing':o.priceKind==='quote'?'Request a quote':o.amount!=null&&['regular','wholesale'].includes(o.priceKind)?`${money(o.amount)}${o.per==='month'?'/month':o.per==='year'?'/year':''} · ${o.priceKind==='wholesale'?'professional':'regular'} price`:'Price to confirm';
+    /* Her own product (engine 1.7.24): one form everywhere. Only the name is needed. The brand and type she is browsing
+       arrive filled in; a type is chosen by its picture, which is the picture her product then carries. */
+    const ownTypes=[['cleanser','Cleanser','cleanser'],['enzyme','Enzyme','exfoliant'],['exfoliant','Exfoliant','exfoliant'],['mask','Mask','mask'],['serum','Serum','serum'],['moisturiser','Moisturizer','moisturiser'],['spf','SPF','spf'],['treatment','Treatment','skincare'],['activator','Activator','skincare'],['tool','Tool','supply'],['consumable','Supply','supply'],['kit','Kit','kit']];
+    const ownTypeOf=item=>item?.category==='exfoliant'&&arr(item.tags).includes('enzyme')?'enzyme':item?.category||'';
+    const ownPrice=item=>item?.price?.kind==='own'&&item.price.amount!=null?money(item.price.amount)+' · your price':'Your product';
+    function ownProductForm(o={}){
+      const item=o.item||null,types=o.service==='skin'?ownTypes:ownTypes.filter(t=>['tool','consumable','kit'].includes(t[0]));
+      const type=item?ownTypeOf(item):types.some(t=>t[0]===o.type)?o.type:'';
+      const brands=arr(o.brands),brand=item?item.brand||'':brands.some(b=>b.id===o.brand)?o.brand:'',other=item&&!item.brand?item.brandName||'':'';
+      const tiles=types.map(([id,label,picture])=>'<label class="fd-own-type"><input type="radio" name="type" value="'+id+'"'+(id===type?' checked':'')+'><img src="/images/candle-01/illustrations/'+picture+'.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span>'+label+'</span></label>').join('');
+      const brandField=brands.length?'<label class="fa-field">Brand<select name="brand"><option value="">No brand</option>'+brands.map(b=>'<option value="'+e(b.id)+'"'+(b.id===brand?' selected':'')+'>'+e(b.name)+'</option>').join('')+'<option value="other"'+(other?' selected':'')+'>Another brand</option></select></label>'+
+        '<label class="fa-field" data-own-other'+(other?'':' hidden')+'>Brand name<input name="brandName" maxlength="40" value="'+e(other)+'" placeholder="Type the brand"></label>':
+        '<label class="fa-field"><span>Brand <small>optional</small></span><input name="brandName" maxlength="40" value="'+e(other)+'"></label>';
+      return '<form class="fd-own-form" data-own-product="'+e(o.service||'')+'"'+(item?' data-own-id="'+e(item.id)+'"':'')+'>'+
+        '<label class="fa-field">Product name<input name="productName" maxlength="60" required value="'+e(item?.name||'')+'" placeholder="e.g. Pumpkin enzyme mask"></label>'+brandField+
+        '<fieldset class="fd-own-types"><legend>Type <small>pick a picture</small></legend><div>'+tiles+'</div></fieldset>'+
+        '<label class="fa-field"><span>Description <small>optional</small></span><textarea name="about" maxlength="160" rows="2" placeholder="What you use it for">'+e(item?.purpose||'')+'</textarea></label>'+
+        '<label class="fa-field"><span>What you pay <small>optional</small></span><span class="fd-own-money"><span aria-hidden="true">$</span><input name="amount" inputmode="decimal" autocomplete="off" pattern="[0-9]{1,6}([.][0-9]{1,2})?" title="A number, like 38 or 38.50" value="'+(item?.price?.kind==='own'?e(String(item.price.amount)):'')+'" placeholder="0.00"></span></label>'+
+        '<p class="fd-own-note">Only the name is needed. It stays in your plan, and your budget does not change.</p>'+
+        '<button class="mmv-primary" type="submit"'+(o.canWrite===false?' disabled':'')+'>'+(item?'Save changes':'Add to collection')+'</button></form>';
+    }
+    function ownProductValues(form){
+      const f=form.elements,type=f.type?.value||'',picked=f.brand?.value||'',brand=picked&&picked!=='other'?picked:'';
+      return {name:f.productName.value.trim(),brand,brandName:brand||(f.brand&&picked!=='other')?'':(f.brandName?.value||'').trim(),category:type==='enzyme'?'exfoliant':type,tags:type==='enzyme'?['enzyme']:[],about:f.about.value.trim(),amount:f.amount.value.replace(/[$,\s]/g,'')};
+    }
+    const offerPrice=(o={})=>o.priceKind==='own'?(o.amount!=null?money(o.amount)+' · your price':'Your product'):o.priceKind==='retail' && o.amount!=null ? money(o.amount)+' retail price. Professional pricing with your account' : o.priceKind==='account'?'Professional login for pricing':o.priceKind==='quote'?'Request a quote':o.amount!=null&&['regular','wholesale'].includes(o.priceKind)?`${money(o.amount)}${o.per==='month'?'/month':o.per==='year'?'/year':''} · ${o.priceKind==='wholesale'?'professional':'regular'} price`:'Price to confirm';
     const wireImages=layer=>layer.addEventListener('error',ev=>{if(ev.target?.tagName==='IMG'&&ev.target.closest('.mmv-picture,.mmv-mark'))ev.target.remove();},true);
     const metric=(value,label)=>'<div class="mj-metric"><strong>'+e(value)+'</strong><span>'+e(label)+'</span></div>';
     const route=(label,cmd,id='',detail='')=>'<button type="button" class="mj-route" data-v-action="'+e(cmd)+'" data-v-id="'+e(id)+'"><span><strong>'+e(label)+'</strong>'+(detail?'<small>'+e(detail)+'</small>':'')+'</span><span aria-hidden="true">›</span></button>';
     const segments=(choices,selected,command)=>'<div class="mj-segments" role="group" aria-label="Review sections">'+choices.map(([id,label])=>action(label,command,id,{pressed:selected===id})).join('')+'</div>';
     const productTags=item=>[...new Set([item.kind==='system'?item.need:item.category||item.productKind,...arr(item.tags)].filter(t=>typeof t==='string'&&t))];
-    return {metric,route,segments,e,pic,pictureSource,mark,brandMark,source,action,note,visualLabel,systemPrice,offerPrice,wireImages,money,shortDate,staleNote,productTags};
+    return {metric,route,segments,e,pic,pictureSource,mark,brandMark,source,action,note,visualLabel,systemPrice,offerPrice,wireImages,money,shortDate,staleNote,productTags,ownProductForm,ownProductValues,ownPrice};
   }
+  /* "Another brand" in her own product's form opens the field to type it. */
+  if(root.document)root.document.addEventListener('change',ev=>{
+    const select=ev.target;
+    if(select?.name!=='brand' || !select.form?.classList.contains('fd-own-form'))return;
+    const other=select.form.querySelector('[data-own-other]');
+    if(!other)return;
+    other.hidden=select.value!=='other';
+    if(!other.hidden)other.querySelector('input').focus();
+  });
+  /* "Another brand" in her own product's form opens the field to type it. */
+  if(root.document)root.document.addEventListener('change',ev=>{
+    const select=ev.target;
+    if(select?.name!=='brand' || !select.form?.classList.contains('fd-own-form'))return;
+    const other=select.form.querySelector('[data-own-other]');
+    if(!other)return;
+    other.hidden=select.value!=='other';
+    if(!other.hidden)other.querySelector('input').focus();
+  });
   root.MMCompanionUI={create,arr,ids,toggle,money};
 })(typeof window !== 'undefined' ? window : globalThis);
