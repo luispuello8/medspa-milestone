@@ -135,3 +135,40 @@ test('refused writes and damaged plans: nothing is guessed', () => {
   assert.deepEqual(read.map(o => o.id), ['off:1', 'off:2'], 'a duplicate and a bad id are dropped');
   assert.equal(read[1].includes, undefined, 'a self-reference and a zero quantity are dropped');
 });
+
+/* Found by ChatGPT on Build 17: a new item could take a deleted item's number and silently fill a dangling reference. */
+test('regression: a new treatment never takes a deleted treatment\'s place inside a package, even after save and reopen', () => {
+  let p = facial(collected());
+  p = G.setOffering(p, K, { name: 'LED boost', service: 'skin', kind: 'enhancement', amount: 35 }, D);
+  p = G.setOffering(p, K, { name: 'Brightening Facial', service: 'skin', kind: 'treatment', uses: [CLEANSER], amount: 150 }, D);
+  p = G.setOffering(p, K, { name: 'Glow Series', service: 'skin', kind: 'package', includes: [{ offering: 'off:3', qty: 3 }], amount: 400 }, D);
+  const money = G.build(input(p)).money;
+  p = G.removeOffering(p, 'off:3', LATER);
+  assert.equal(one(p, 'off:4').includes[0].missing, true);
+  p = G.normalize(JSON.parse(JSON.stringify(p)));
+  p = G.setOffering(p, K, { name: 'Unrelated Peel', service: 'skin', kind: 'treatment', amount: 90 }, LATER);
+  assert.equal(p.offerings[p.offerings.length - 1].id, 'off:5', 'the deleted number is not reused while the package still points at it');
+  const pkg = one(p, 'off:4');
+  assert.deepEqual([pkg.includes[0].offering, pkg.includes[0].missing, pkg.includes[0].name, pkg.amount], ['off:3', true, '', 400], 'still missing, her price intact');
+  assert.equal(G.build(input(p, LATER)).vision.menuCounts.packagesUnresolved, 1);
+  const after = G.build(input(p, LATER)).money;
+  assert.deepEqual([after.known, after.estimated, after.committed], [money.known, money.estimated, money.committed]);
+  // She chooses a replacement herself: only then is the package whole again.
+  p = G.setOffering(p, K, { id: 'off:4', includes: [{ offering: 'off:5', qty: 3 }] }, LATER);
+  assert.deepEqual(one(p, 'off:4').includes.map(i => [i.offering, i.missing]), [['off:5', false]]);
+});
+
+test('regression: a new custom product never takes a removed custom product\'s place inside a facial, even after save and reopen', () => {
+  let p = G.collect(collected(), K, 'my:', { state: 'planned', name: 'Papaya enzyme', service: 'skin' }, D);
+  p = G.setOffering(p, K, { name: 'Enzyme Facial', service: 'skin', kind: 'treatment', uses: ['my:1', CLEANSER], amount: 120 }, D);
+  p = G.collect(p, K, 'my:1', null, LATER);
+  assert.deepEqual(one(p, 'off:1').uses.map(u => [u.id, u.missing]), [['my:1', true], [CLEANSER, false]]);
+  p = G.normalize(JSON.parse(JSON.stringify(p)));
+  p = G.collect(p, K, 'my:', { state: 'planned', name: 'Pumpkin mask', service: 'skin' }, LATER);
+  assert.deepEqual(Object.keys(p.collect).filter(k => k.startsWith('my:')), ['my:2'], 'the removed number stays taken while the facial still points at it');
+  assert.deepEqual(one(p, 'off:1').uses.map(u => [u.id, u.missing, u.name]), [['my:1', true, ''], [CLEANSER, false, 'Ultra Gentle Gel Cleanser']], 'still missing, nothing silently filled');
+  assert.ok(G.attention(input(p, LATER)).some(x => x.id === 'offering-uses-missing:off:1'));
+  // Once nothing points at my:1 any more, the number may be used again: no reference, no harm.
+  p = G.setOffering(p, K, { id: 'off:1', uses: ['my:2', CLEANSER] }, LATER);
+  assert.deepEqual(one(p, 'off:1').uses.map(u => [u.id, u.missing]), [['my:2', false], [CLEANSER, false]]);
+});
