@@ -32,20 +32,23 @@
       "build": 28,
       "date": "2026-12-02",
       "by": "Claude",
-      "title": "Library 14: more masks and peels with published prices (nothing new on screen yet)",
-      "review": "internal",
+      "title": "Library 14: more masks and peels with published prices",
+      "review": "founder",
       "engine": "1.7.21",
       "guide": "2026-12-01.guide.23",
       "library": "2026-12-02.library.14",
       "whatsNew": [
-        "Fifteen more products for a hands-on facial, each with its regular retail price as a reference, its size, the brand purpose line, its source and the day it was read: Christina adds ten masks and four peels; Face Reality adds its Brighten-C Mask. Face Reality publishes three masks and no enzyme, so its mask shelf is now complete.",
+        "Fifteen more products for a hands-on facial, each with its regular retail price as a reference, its size, the brand purpose line, its source and the day it was read: Christina adds eleven masks and three peels; Face Reality adds its Brighten-C Mask. Face Reality publishes three masks and no enzyme, so its mask shelf is now complete. Masks in the library: 19 (Christina 16, Face Reality 3); exfoliants and peels: 11.",
         "Each new photo is a held reference, permission not yet requested; nothing is shown until it is reviewed.",
         "Research notes, not in the app: the full Celluma LED range with public prices (the vendor ledger still has only the PRO), and the enzyme, mask and peel names that Circadia and Skin Script keep behind a login."
       ],
       "toTest": [
-        "Nothing to look at yet: an internal build."
+        "In My Vision, open Facials, then the skincare shelf, and tap Masks: Christina and Face Reality masks should be there, including Illustrious Mask and Brighten-C Mask, each with a retail price marked as a reference.",
+        "Tap a Christina peel such as Illustrious Peeling: it should be under exfoliants, not masks."
       ],
       "known": [
+        "New product photos are held until permission is requested, so the new items show no photo.",
+        "Circadia and Skin Script are not on the shelves yet: they keep prices behind a login. The next library pass adds them with Professional login for pricing.",
         "Four Celluma devices show two different prices for their configurations and need a variant-by-variant read before any of them is recorded.",
         "Focus inside an approach (acne, hydration) is not saved yet."
       ]
