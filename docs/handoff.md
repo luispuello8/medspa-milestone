@@ -9,6 +9,23 @@
 
 
 
+
+## Build 49 · Claude: the service editor is one screen (the founder, December 2)
+
+The founder sent the "Create a facial service" sheet on a desktop, with its scrollbar: "it has to be one screen".
+
+**Layout (`facial-draft.js` `open()`, `candle-01.css` block "Build 49").** The editor root is `.fa-draft.fa-one`.
+
+- Wide screens (900 px and up): two columns and nothing scrolls. Left: title, name, type of treatment, price and time, menu status. Right: the live preview beside the title (picture, name, "75 min · $140 · 3 items"), then her products down the rest of the sheet. The form is `display:contents` so its fields and the product group sit in one grid. Only the product list (`.fa-parts`) may scroll, and only when it is longer than the sheet.
+- A chosen product shows how it is used (Included / Optional, with the upgrade price) and the order arrows on the same tile. The checkbox is a round tick. "Quick add" sits in the list's heading.
+- Phones: a compact live preview on top, the form, and a footer that stays in reach with Back and Save. A phone still scrolls; six products do not fit one phone screen.
+
+**One step.** The preview is live, so "Preview treatment" then "Save treatment" became one button, "Save treatment" (`commit()`; the footer button submits the form by its `form` attribute). `reviewing()` and "Edit draft" are removed; the `.is-reviewing` rules in `candle-01.css` are now unused. The menu status toggle and Remove sit outside the form (`.fa-status`); the hidden `status` input carries the form's id, and the chip listener moved from the form to the editor root.
+
+**Removed.** The drag handle between the order arrows (the arrows do the same job; focus now stays on the arrow she pressed). On wide screens every product shows at once, so "See more" is a phone-only control.
+
+Checked in a browser at 946x834 (the founder's window), 1024x768, 1280x720, 1440x900: no scrolling anywhere with six products, three chosen and one optional. At 1366x650 the product list scrolls 65 px inside the sheet. No engine change.
+
 ## Build 48 · Claude: every service opens in the Facials look; phone audit (the founder, December 2)
 
 The founder sent the old Microneedling product screen next to Facials · Discover: "This menu is in microneedling. All the services should copy the facial menu. Microneedling has its own menu. Ensure we have nice phone compatibility and the screen looks good on all phones."

@@ -16,6 +16,37 @@
   },
   "builds": [
     {
+      "build": 49,
+      "date": "2026-12-02",
+      "by": "Claude",
+      "title": "The service editor is one screen",
+      "review": "founder",
+      "engine": "1.7.24",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.16",
+      "whatsNew": [
+        "Create a service fits one screen on a computer, with no scrolling. On the left: name, type of treatment, price, time, and ready or draft. On the right: the preview, then your products.",
+        "The preview updates as you type, so there is one button now, Save treatment. It was Preview treatment, then Save.",
+        "A product you choose shows Included or Optional, its upgrade price and its order on the same line.",
+        "Quick add moved beside the From My Vision heading.",
+        "On a phone the preview is a small card on top, and Back and Save stay at the bottom of the screen while you scroll."
+      ],
+      "toTest": [
+        "On your computer, open My Menu and tap Add service under Facials. Everything, including Save treatment, should be in view without scrolling.",
+        "Pick a type of treatment and watch the picture change. Tick three products, set one to Optional and give it a price.",
+        "Tap Save treatment once. The card should appear on My Menu.",
+        "Open the pencil on that card. Your answers should be there. Remove treatment is under the ready or draft switch.",
+        "Do the same on your phone."
+      ],
+      "known": [
+        "On a phone the editor still scrolls, because the products do not fit one phone screen. Save stays in view.",
+        "On a very short laptop screen (about 650 tall) the product list scrolls a little inside the editor. The editor itself does not.",
+        "With more products than fit, the product list scrolls inside the editor.",
+        "From your mockup, not built yet: Add to a package and Add add-ons inside the service editor.",
+        "Changing the career path you chose in the assessment from the Services list is not built yet."
+      ]
+    },
+    {
       "build": 48,
       "date": "2026-12-02",
       "by": "Claude",

@@ -1182,3 +1182,96 @@ button.fd-filter-icon {flex:none;margin-left:auto;padding:0;cursor:pointer;borde
 .fd-content .fd-brand-chips .mmv-button {flex:none;overflow:visible;}
 @media (max-width:349px) {.fd-content .fd-brand-chips .mmv-button:nth-child(4):not([aria-pressed=true]) {display:inline-flex;}}
 .fd-brand-row > .fd-filter-icon {margin-left:0;}
+
+/* Build 49: the service editor is one screen (the founder: "it has to be one screen").
+   Phone: a compact live preview on top, the form, and Save always in reach.
+   Wide: nothing scrolls but the product grid, and only when her vision is long. */
+.fa-one {gap:14px;padding-bottom:0;}
+.fa-one header {gap:2px;}
+.fa-one h2 {font-size:clamp(24px,2.6vw,30px);}
+.fa-one .fa-layout {gap:14px;}
+.fa-one form {gap:12px;}
+.fa-one .fa-field {font-size:13px;}
+.fa-one .fa-field input {padding:9px 12px;}
+.fa-one .fa-chips {gap:6px;}
+.fa-one .fa-chips button {min-height:36px;padding:6px 13px;font-size:13px;}
+.fa-group {display:grid;gap:8px;min-width:0;}
+.fa-group-head {display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;min-height:32px;}
+.fa-group-head .fa-quick {margin-left:auto;}
+.fa-group-head .fa-pick-caption {order:3;flex:1 1 100%;}
+.fa-legend {font-size:13px;font-weight:650;}
+.fa-draft .fa-quick {display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:4px 13px 4px 5px;border:0;border-radius:999px;background:#f3e6ea;color:#7c3f58;font:650 12.5px/1 var(--sans);cursor:pointer;}
+.fa-quick span {display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#7c3f58;color:#fff;font:500 16px/1 var(--sans);}
+.fa-parts {display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0;align-content:start;}
+.fa-parts-empty {margin:0;padding:12px 14px;border:1px dashed #dccfc6;border-radius:14px;font-size:13px;line-height:1.45;color:#6b5560;}
+.fa-one .fa-part:not([hidden]) {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 8px;min-width:0;padding:7px 10px;border:1px solid var(--line);border-radius:14px;background:#fffdf9;}
+.fa-one .fa-part:has([name=part]:checked) {background:#f9f0f2;border-color:#d9b9c4;}
+.fa-one .fa-choice,.fa-one .fa-choice:has(:checked) {grid-column:1/-1;min-width:0;padding:0;border:0;background:none;gap:10px;}
+.fa-one .fa-choice input[type=checkbox] {appearance:none;-webkit-appearance:none;display:grid;place-items:center;flex:none;width:22px;height:22px;margin:0;border:1.5px solid #cdb9c1;border-radius:50%;background:#fff;cursor:pointer;}
+.fa-one .fa-choice input[type=checkbox]:checked {background:#7c3f58;border-color:#7c3f58;}
+.fa-one .fa-choice input[type=checkbox]:checked::after {content:'';width:10px;height:6px;border:solid #fff;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg);}
+.fa-one .fa-choice input[type=checkbox]:disabled {opacity:.6;}
+.fa-one .fa-pick-thumb {flex:0 0 38px;}
+.fa-one .fa-pick-thumb .mmv-picture {width:38px;height:38px;border-radius:9px;}
+.fa-one .fa-choice > span:last-child {min-width:0;gap:1px;}
+.fa-one .fa-choice strong {font-size:15px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
+/* Phone: the product on the first line; how it is used and its order on the second. */
+.fa-one .fa-part > .tm-role {grid-column:1;grid-row:2;}
+.fa-one .fa-part > .tm-arrange {grid-column:2;grid-row:2;align-self:start;margin-top:8px;}
+.fa-one .fa-part > .fa-qty,.fa-one .fa-part > [data-bundle-options] {grid-column:1/-1;}
+.fa-one .fa-use > span {display:none;}
+.fa-one .fa-use .fa-seg button {white-space:nowrap;}
+@media (max-width:359px) {.fa-one .fa-long {display:none;}}
+.fa-one .tm-arrange button {min-width:30px;min-height:30px;border-radius:8px;color:#7c3f58;}
+.fa-one .tm-role {align-items:center;gap:6px 10px;padding:7px 0 1px;}
+.fa-one .fa-use {display:flex;align-items:center;gap:8px;font-size:12px;color:#6b5560;}
+.fa-one .fa-use .fa-seg {padding:3px;border-radius:11px;}
+.fa-one .fa-use .fa-seg button {min-height:30px;padding:4px 10px;border-radius:8px;font-size:12.5px;}
+.fa-one .tm-role [data-extra-price]:not([hidden]) {display:flex;align-items:center;gap:6px;font-size:12px;color:#6b5560;}
+.fa-one .tm-role [data-extra-price] input {width:84px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;}
+.fa-one .fa-qty {justify-content:flex-start;padding:6px 0 0;}
+.fa-one .fa-preview {display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:12px;order:-1;padding:8px;border-radius:16px;}
+.fa-one .fa-scene {height:64px;border-radius:11px;}
+.fa-one .fa-preview-copy {padding:0;gap:2px;}
+.fa-one .fa-preview-copy .mmv-kicker,.fa-one .fa-preview ul {display:none;}
+.fa-one .fa-preview h3 {font-size:19px;}
+.fa-status {display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 12px;}
+.fa-draft .fa-status [data-remove] {min-height:40px;padding:6px 2px;color:#9a4a3c;}
+.c-sheet-body:has(.fa-one) {padding-bottom:0;}
+.fa-one footer {position:sticky;bottom:0;z-index:2;flex-wrap:nowrap;gap:10px;margin:0 -20px;padding:14px 20px calc(14px + var(--safe-b));background:linear-gradient(to bottom,transparent,var(--ivory) 14px);}
+.fa-one footer [data-save] {flex:1 1 auto;width:auto;min-height:50px;}
+.fa-one footer [data-act=close] {flex:none;}
+.fa-one .fa-layout > header {order:-2;}
+@media (min-width:900px) {
+  .c-layer.is-sheet .c-panel:has(.fa-one) {width:min(1080px,calc(100vw - 64px));height:auto;max-height:calc(100dvh - 32px);}
+  .c-panel:has(.fa-one) .c-grab-zone {height:12px;}
+  .c-sheet-body:has(.fa-one) {display:flex;flex-direction:column;flex:1 1 auto;min-height:0;padding:0 30px;}
+  .fa-one {flex:1 1 auto;grid-template-rows:minmax(0,1fr) auto;min-height:440px;padding:6px 0 0;gap:14px;}
+  /* Left: title, name, type, price and time, menu status. Right: the live preview beside the title, then her products down the rest of the sheet. */
+  .fa-one .fa-layout {grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);grid-template-rows:auto auto auto auto auto minmax(0,1fr);gap:12px 30px;min-height:0;align-items:start;}
+  .fa-one .fa-layout > header {grid-column:1;order:0;}
+  .fa-one form {display:contents;}
+  .fa-one form > *,.fa-one .fa-status {grid-column:1;}
+  .fa-one .fa-preview {grid-column:2;grid-row:1/3;order:0;align-self:stretch;grid-template-columns:minmax(0,44%) minmax(0,1fr);align-items:center;gap:18px;min-height:118px;padding:0;border-radius:18px;}
+  .fa-one .fa-scene {position:relative;align-self:stretch;height:auto;min-height:118px;border-radius:0;}
+  .fa-one .fa-scene > .mmv-picture {position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;}
+  .fa-one .fa-preview-copy {padding:12px 16px 12px 0;gap:5px;}
+  .fa-one .fa-preview-copy .mmv-kicker {display:block;}
+  .fa-one .fa-preview h3 {font-size:24px;}
+  .fa-one form > .fa-group {grid-column:2;grid-row:3/-1;align-self:stretch;display:flex;flex-direction:column;min-height:0;}
+  .fa-one .fa-parts {flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px;margin:-2px;scrollbar-width:thin;}
+  .fa-one .fa-part:not([hidden]) {grid-template-columns:minmax(0,1fr) auto auto;padding:5px 10px;}
+  .fa-group-head .fa-pick-caption {order:0;flex:0 1 auto;}
+  .fa-one .fa-choice,.fa-one .fa-choice:has(:checked) {grid-column:1;grid-row:1;}
+  .fa-one .fa-part > .tm-role {grid-column:2;grid-row:1;flex-direction:column;flex-wrap:nowrap;align-items:flex-end;gap:5px;padding:0;}
+  .fa-one .fa-part > .tm-arrange {grid-column:3;grid-row:1;align-self:center;margin-top:0;}
+  .fa-one .fa-long {display:none;}
+  .fa-one .tm-role [data-extra-price]:not([hidden]) {font-size:0;gap:5px;}
+  .fa-one .tm-role [data-extra-price]::before {content:'+ $';font:600 13px/1 var(--sans);color:#6b5560;}
+  .fa-one .tm-role [data-extra-price] input {font-size:14px;}
+  .fa-one footer {position:static;margin:0;padding:8px 0 14px;border-top:1px solid var(--line);background:none;}
+  .fa-one footer [data-save] {flex:0 0 auto;min-width:280px;min-height:48px;margin-left:auto;}
+}
+@media (min-width:900px) and (max-width:1099px) {
+  .fa-one .fa-part > .tm-role {grid-column:1/-1;grid-row:2;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:3px 0 1px 32px;}
+}
