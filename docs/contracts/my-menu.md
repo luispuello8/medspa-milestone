@@ -50,7 +50,7 @@ Claude, December 1, 2026, for the founder and ChatGPT. **Proposal, not built**, 
           { id: 'prod:face-reality-ultra-gentle-cleanser', name: 'Ultra Gentle Gel Cleanser', kind: 'product', why: 'also' }],
    reason: 'You saved a mask; a hydrating facial is built around it.', accepted: null },
  { id: 'idea:led-enhancement', name: 'LED Enhancement', kind: 'enhancement', service: 'skin',
-   uses: [{ id: 'MMV-031', name: 'Celluma PRO', kind: 'system', why: 'needs' }], reason: 'You chose an LED device.', accepted: null }]
+   uses: [{ id: 'MMV-020', name: 'Celluma PRO Series 2', kind: 'system', why: 'needs' }], reason: 'You chose an LED device.', accepted: null }]
 ```
 
 `accepted` is the id of the offering she already made from this idea, or `null`. Ideas whose `needs` she does not have are not returned (a screen that wants them can read `G.suggestions(input, { service, all: true })`, each with `missing: [...]`, for "This needs something from your collection: Add to my Vision").
@@ -64,7 +64,7 @@ Claude, December 1, 2026, for the founder and ChatGPT. **Proposal, not built**, 
 ## 4. What depends on a Vision item (proposed, no new saved field)
 
 - `guide.vision.collection.byService[sid].items[].usedBy`: `['off:1', 'off:3']`, the offerings whose `uses` name this item (products and machines alike).
-- `G.dependents(input, 'MMV-031')` returns `[{ id: 'off:2', label: 'LED Enhancement', kind: 'enhancement' }, { id: 'off:4', label: 'Deluxe Glow Facial', kind: 'treatment' }]`, so the screen can say "This device supports LED Enhancement and Deluxe Glow Facial" before she removes it.
+- `G.dependents(input, 'MMV-020')` returns `[{ id: 'off:2', label: 'LED Enhancement', kind: 'enhancement' }, { id: 'off:4', label: 'Deluxe Glow Facial', kind: 'treatment' }]`, so the screen can say "This device supports LED Enhancement and Deluxe Glow Facial" before she removes it.
 - If she removes it anyway (`setPreference`, `setCandidate` or `setBuy` for a machine; `collect(id, null)` for a product), her offers and their prices stay; each shows the item as `missing`, and `offering-uses-missing:<id>` is in attention until she edits the offer. **Implemented already** for the keeping and flagging; `usedBy` and `dependents` are the addition.
 
 ## 5. Money (proposed, no new saved field)
@@ -82,7 +82,7 @@ Her plan after Services: she chose hands-on and device-assisted facials, collect
 p = G.setApproaches(p, K, 'skin', ['hands-on', 'device-assisted'], D)
 p = G.collect(p, K, 'prod:face-reality-ultra-gentle-cleanser', { state: 'planned' }, D)
 p = G.collect(p, K, 'prod:face-reality-hydracalm-mask', { state: 'planned' }, D)
-p = G.setPreference(p, K, 'led', { systems: ['MMV-031'] }, D)
+p = G.setPreference(p, K, 'led', { systems: ['MMV-020'] }, D)
 ```
 
 **1. She opens My Menu.** `G.suggestions(input, { service: 'skin' })`, with `p.offerings` still `[]`:
@@ -107,11 +107,11 @@ No enzyme enhancement: she has no exfoliant. No "Hydrating Facial + LED" combina
 
 `G.offeringState(p, 'off:1')` confirms it. `G.suggestions` now shows that idea with `accepted: 'off:1'`. Tapping Add again changes nothing. `guide.money` is unchanged.
 
-**3. She customizes LED Enhancement before saving.** `p = G.acceptSuggestion(p, K, 'idea:led-enhancement', { name: 'LED Glow Boost', amount: 25, minutes: 15 }, D)` saves `off:2` with her name and price, `uses: ['MMV-031']`.
+**3. She customizes LED Enhancement before saving.** `p = G.acceptSuggestion(p, K, 'idea:led-enhancement', { name: 'LED Glow Boost', amount: 25, minutes: 15 }, D)` saves `off:2` with her name and price, `uses: ['MMV-020']`.
 
-**4. Before she removes the LED device.** `G.dependents(input, 'MMV-031')` returns `[{ id: 'off:2', label: 'LED Glow Boost', kind: 'enhancement' }]`; the collection item for the Celluma shows `usedBy: ['off:2']`. The screen can say "This device supports LED Glow Boost".
+**4. Before she removes the LED device.** `G.dependents(input, 'MMV-020')` returns `[{ id: 'off:2', label: 'LED Glow Boost', kind: 'enhancement' }]`; the collection item for the Celluma shows `usedBy: ['off:2']`. The screen can say "This device supports LED Glow Boost".
 
-**5. She removes it anyway.** `p = G.setPreference(p, K, 'led', { systems: [] }, D)`. Then `guide.vision.offerings[1]` reads `{ id: 'off:2', label: 'LED Glow Boost', amount: 25, uses: [{ id: 'MMV-031', missing: true, ... }], missing: true }`, and `G.attention` holds `offering-uses-missing:off:2`. Her price stands. `G.suggestions` no longer offers the LED idea (its need is gone), and `off:2` stays hers to edit or remove.
+**5. She removes it anyway.** `p = G.setPreference(p, K, 'led', { systems: [] }, D)`. Then `guide.vision.offerings[1]` reads `{ id: 'off:2', label: 'LED Glow Boost', amount: 25, uses: [{ id: 'MMV-020', missing: true, ... }], missing: true }`, and `G.attention` holds `offering-uses-missing:off:2`. Her price stands. `G.suggestions` no longer offers the LED idea (its need is gone), and `off:2` stays hers to edit or remove.
 
 **6. A revenue scenario.** `G.scenario(input, { visits: { 'off:1': 20, 'off:2': 12 } })` gives `{ monthly: 300, lines: [...], unpriced: ['off:1'] }` until she prices the facial; with `off:1` at $125 it gives `2800`.
 
