@@ -1,0 +1,733 @@
+{
+ "schemaVersion": "research-draft-1",
+ "title": "Christina: masks and exfoliators for a hands-on facial practice",
+ "researchedOn": "2026-12-01",
+ "by": "Claude",
+ "note": "Read in a real browser on December 1, 2026, one page at a time. The regular retail price is recorded; the 25% sale shown beside it is not. Professional pricing needs their account. Product photos are recorded as held references with no permission requested yet.",
+ "sources": [
+  {
+   "id": "src:christina-soothe-and-regulate-mask",
+   "url": "https://christina-cosmeceuticals.com/products/soothe-and-regulate-mask",
+   "readOn": "2026-12-01",
+   "shows": [
+    "COMODEX SOOTHE & REGULATE MASK",
+    "$54.00"
+   ]
+  },
+  {
+   "id": "src:christina-comodex-extract-refine-peel-off-mask",
+   "url": "https://christina-cosmeceuticals.com/products/comodex-extract-refine-peel-off-mask",
+   "readOn": "2026-12-01",
+   "shows": [
+    "COMODEX EXTRACT & REFINE PEEL-OFF MASK",
+    "$66.00"
+   ]
+  },
+  {
+   "id": "src:christina-revitalizing-mask",
+   "url": "https://christina-cosmeceuticals.com/products/revitalizing-mask",
+   "readOn": "2026-12-01",
+   "shows": [
+    "BIOPHYTO REVITALIZING MASK",
+    "$64.00"
+   ]
+  },
+  {
+   "id": "src:christina-radiance-moisturizing-mask",
+   "url": "https://christina-cosmeceuticals.com/products/radiance-moisturizing-mask",
+   "readOn": "2026-12-01",
+   "shows": [
+    "FOREVER YOUNG RADIANCE MOISTURIZING MASK",
+    "$64.00"
+   ]
+  },
+  {
+   "id": "src:christina-10-aha-pha-peel-mask",
+   "url": "https://christina-cosmeceuticals.com/products/10-aha-pha-peel-mask-75-ml",
+   "readOn": "2026-12-01",
+   "shows": [
+    "NUANCE 10% AHA+PHA PEEL MASK",
+    "$96.00"
+   ]
+  },
+  {
+   "id": "src:christina-replenishing-mask",
+   "url": "https://christina-cosmeceuticals.com/products/replenishing-mask",
+   "readOn": "2026-12-01",
+   "shows": [
+    "UNSTRESS REPLENISHING MASK",
+    "$70.00"
+   ]
+  },
+  {
+   "id": "src:christina-herbal-complex",
+   "url": "https://christina-cosmeceuticals.com/products/herbal-complex",
+   "readOn": "2026-12-01",
+   "shows": [
+    "BIOPHYTO HERBAL COMPLEX",
+    "$92.00"
+   ]
+  },
+  {
+   "id": "src:christina-line-repair-glow-oxygen-peel",
+   "url": "https://christina-cosmeceuticals.com/products/line-repair-glow-oxygen-peel-60",
+   "readOn": "2026-12-01",
+   "shows": [
+    "LINE REPAIR GLOW OXYGEN PEEL",
+    "$72.00"
+   ]
+  },
+  {
+   "id": "src:christina-line-repair-nutrient-wood-pulp-scrub",
+   "url": "https://christina-cosmeceuticals.com/products/line-repair-nutrient-wood-pulp-scrub-75",
+   "readOn": "2026-12-01",
+   "shows": [
+    "LINE REPAIR NUTRIENT WOOD PULP SCRUB",
+    "$50.00"
+   ]
+  },
+  {
+   "id": "src:christina-line-repair-hydra-lactic-intense-peel",
+   "url": "https://christina-cosmeceuticals.com/products/line-repair-hydra-lactic-intense-peel-50",
+   "readOn": "2026-12-01",
+   "shows": [
+    "LINE REPAIR HYDRA LACTIC INTENSE PEEL",
+    "$74.00"
+   ]
+  },
+  {
+   "id": "src:christina-scrub-and-smooth-exfoliator",
+   "url": "https://christina-cosmeceuticals.com/products/scrub-and-smooth-exfoliator",
+   "readOn": "2026-12-01",
+   "shows": [
+    "COMODEX SCRUB & SMOOTH EXFOLIATOR",
+    "$62.00"
+   ]
+  }
+ ],
+ "products": [
+  {
+   "id": "prod:christina-soothe-and-regulate-mask",
+   "brand": "brand:christina",
+   "name": "Comodex Soothe & Regulate Mask",
+   "kind": "item",
+   "category": "mask",
+   "for": "A calming mask for oily or blemish-prone skin.",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:christina-soothe-and-regulate-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 75,
+    "unit": "ml"
+   }
+  },
+  {
+   "id": "prod:christina-comodex-extract-refine-peel-off-mask",
+   "brand": "brand:christina",
+   "name": "Comodex Extract & Refine Peel-Off Mask",
+   "kind": "item",
+   "category": "mask",
+   "for": "A weekly peel-off mask for oily, blemish-prone or combination skin.",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:christina-comodex-extract-refine-peel-off-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 75,
+    "unit": "ml"
+   }
+  },
+  {
+   "id": "prod:christina-revitalizing-mask",
+   "brand": "brand:christina",
+   "name": "Biophyto Revitalizing Mask",
+   "kind": "item",
+   "category": "mask",
+   "for": "An energizing mask for dull, lackluster skin.",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:christina-revitalizing-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 75,
+    "unit": "ml"
+   }
+  },
+  {
+   "id": "prod:christina-radiance-moisturizing-mask",
+   "brand": "brand:christina",
+   "name": "Forever Young Radiance Moisturizing Mask",
+   "kind": "item",
+   "category": "mask",
+   "for": "A velvety mask for dull, dry or tired-looking skin.",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:christina-radiance-moisturizing-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 50,
+    "unit": "ml"
+   }
+  },
+  {
+   "id": "prod:christina-10-aha-pha-peel-mask",
+   "brand": "brand:christina",
+   "name": "Nuance 10% AHA+PHA Peel Mask",
+   "kind": "item",
+   "category": "exfoliant",
+   "for": "An exfoliating mask with 10% AHA and PHA acids, tranexamic acid and niacinamide that targets dullness and unev",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:christina-10-aha-pha-peel-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 75,
+    "unit": "ml"
+   }
+  },
+  {
+   "id": "prod:christina-replenishing-mask",
+   "brand": "brand:christina",
+   "name": "Unstress Replenishing Mask",
+   "kind": "item",
+   "category": "mask",
+   "for": "A rich mask for dry, stressed skin.",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:christina-replenishing-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 50,
+    "unit": "ml"
+   }
+  },
+  {
+   "id": "prod:christina-herbal-complex",
+   "brand": "brand:christina",
+   "name": "Biophyto Herbal Complex",
+   "kind": "item",
+   "category": "exfoliant",
+   "for": "A weekly herbal exfoliator for oily or congested skin.",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:christina-herbal-complex"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 75,
+    "unit": "ml"
+   }
+  },
+  {
+   "id": "prod:christina-line-repair-glow-oxygen-peel",
+   "brand": "brand:christina",
+   "name": "Line Repair Glow Oxygen Peel",
+   "kind": "item",
+   "category": "exfoliant",
+   "for": "A gentle enzyme peel gel with pineapple, mulberry and plankton algae that removes dead surface cells to refres",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:christina-line-repair-glow-oxygen-peel"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 60,
+    "unit": "ml"
+   }
+  },
+  {
+   "id": "prod:christina-line-repair-nutrient-wood-pulp-scrub",
+   "brand": "brand:christina",
+   "name": "Line Repair Nutrient Wood Pulp Scrub",
+   "kind": "item",
+   "category": "exfoliant",
+   "for": "A peeling cream with wood pulp granules, citrus vitamin C and Centella Asiatica that gently exfoliates and unc",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:christina-line-repair-nutrient-wood-pulp-scrub"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 75,
+    "unit": "ml"
+   }
+  },
+  {
+   "id": "prod:christina-line-repair-hydra-lactic-intense-peel",
+   "brand": "brand:christina",
+   "name": "Line Repair Hydra Lactic Intense Peel",
+   "kind": "item",
+   "category": "exfoliant",
+   "for": "A 10% lactic acid peeling gel with vitamin C and liquorice that enhances renewal and helps even skin tone, lea",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:christina-line-repair-hydra-lactic-intense-peel"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 50,
+    "unit": "ml"
+   }
+  },
+  {
+   "id": "prod:christina-scrub-and-smooth-exfoliator",
+   "brand": "brand:christina",
+   "name": "Comodex Scrub & Smooth Exfoliator",
+   "kind": "item",
+   "category": "exfoliant",
+   "for": "A gentle exfoliating cream with apricot grains for oily skin.",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:christina-scrub-and-smooth-exfoliator"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 75,
+    "unit": "ml"
+   }
+  }
+ ],
+ "offers": [
+  {
+   "id": "offer:christina-soothe-and-regulate-mask",
+   "product": "prod:christina-soothe-and-regulate-mask",
+   "seller": "brand:christina",
+   "market": "US",
+   "source": "src:christina-soothe-and-regulate-mask",
+   "variant": "75 ml",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-01",
+     "kind": "retail",
+     "amount": 54,
+     "per": "once",
+     "basis": "75 ml, regular retail price on their site; a sale was shown beside it"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:christina-comodex-extract-refine-peel-off-mask",
+   "product": "prod:christina-comodex-extract-refine-peel-off-mask",
+   "seller": "brand:christina",
+   "market": "US",
+   "source": "src:christina-comodex-extract-refine-peel-off-mask",
+   "variant": "75 ml",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-01",
+     "kind": "retail",
+     "amount": 66,
+     "per": "once",
+     "basis": "75 ml, regular retail price on their site; a sale was shown beside it"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:christina-revitalizing-mask",
+   "product": "prod:christina-revitalizing-mask",
+   "seller": "brand:christina",
+   "market": "US",
+   "source": "src:christina-revitalizing-mask",
+   "variant": "75 ml",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-01",
+     "kind": "retail",
+     "amount": 64,
+     "per": "once",
+     "basis": "75 ml, regular retail price on their site; a sale was shown beside it"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:christina-radiance-moisturizing-mask",
+   "product": "prod:christina-radiance-moisturizing-mask",
+   "seller": "brand:christina",
+   "market": "US",
+   "source": "src:christina-radiance-moisturizing-mask",
+   "variant": "50 ml",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-01",
+     "kind": "retail",
+     "amount": 64,
+     "per": "once",
+     "basis": "50 ml, regular retail price on their site; a sale was shown beside it"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:christina-10-aha-pha-peel-mask",
+   "product": "prod:christina-10-aha-pha-peel-mask",
+   "seller": "brand:christina",
+   "market": "US",
+   "source": "src:christina-10-aha-pha-peel-mask",
+   "variant": "75 ml",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-01",
+     "kind": "retail",
+     "amount": 96,
+     "per": "once",
+     "basis": "75 ml, regular retail price on their site; a sale was shown beside it"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:christina-replenishing-mask",
+   "product": "prod:christina-replenishing-mask",
+   "seller": "brand:christina",
+   "market": "US",
+   "source": "src:christina-replenishing-mask",
+   "variant": "50 ml",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-01",
+     "kind": "retail",
+     "amount": 70,
+     "per": "once",
+     "basis": "50 ml, regular retail price on their site; a sale was shown beside it"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:christina-herbal-complex",
+   "product": "prod:christina-herbal-complex",
+   "seller": "brand:christina",
+   "market": "US",
+   "source": "src:christina-herbal-complex",
+   "variant": "75 ml",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-01",
+     "kind": "retail",
+     "amount": 92,
+     "per": "once",
+     "basis": "75 ml, regular retail price on their site; a sale was shown beside it"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:christina-line-repair-glow-oxygen-peel",
+   "product": "prod:christina-line-repair-glow-oxygen-peel",
+   "seller": "brand:christina",
+   "market": "US",
+   "source": "src:christina-line-repair-glow-oxygen-peel",
+   "variant": "60 ml",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-01",
+     "kind": "retail",
+     "amount": 72,
+     "per": "once",
+     "basis": "60 ml, regular retail price on their site; a sale was shown beside it"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:christina-line-repair-nutrient-wood-pulp-scrub",
+   "product": "prod:christina-line-repair-nutrient-wood-pulp-scrub",
+   "seller": "brand:christina",
+   "market": "US",
+   "source": "src:christina-line-repair-nutrient-wood-pulp-scrub",
+   "variant": "75 ml",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-01",
+     "kind": "retail",
+     "amount": 50,
+     "per": "once",
+     "basis": "75 ml, regular retail price on their site; a sale was shown beside it"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:christina-line-repair-hydra-lactic-intense-peel",
+   "product": "prod:christina-line-repair-hydra-lactic-intense-peel",
+   "seller": "brand:christina",
+   "market": "US",
+   "source": "src:christina-line-repair-hydra-lactic-intense-peel",
+   "variant": "50 ml",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-01",
+     "kind": "retail",
+     "amount": 74,
+     "per": "once",
+     "basis": "50 ml, regular retail price on their site; a sale was shown beside it"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:christina-scrub-and-smooth-exfoliator",
+   "product": "prod:christina-scrub-and-smooth-exfoliator",
+   "seller": "brand:christina",
+   "market": "US",
+   "source": "src:christina-scrub-and-smooth-exfoliator",
+   "variant": "75 ml",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-01",
+     "kind": "retail",
+     "amount": 62,
+     "per": "once",
+     "basis": "75 ml, regular retail price on their site; a sale was shown beside it"
+    }
+   ],
+   "status": "published"
+  }
+ ],
+ "links": [
+  {
+   "subject": "prod:christina-soothe-and-regulate-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:christina-comodex-extract-refine-peel-off-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:christina-revitalizing-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:christina-radiance-moisturizing-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:christina-10-aha-pha-peel-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:christina-replenishing-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:christina-herbal-complex",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:christina-line-repair-glow-oxygen-peel",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:christina-line-repair-nutrient-wood-pulp-scrub",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:christina-line-repair-hydra-lactic-intense-peel",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:christina-scrub-and-smooth-exfoliator",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  }
+ ],
+ "assets": [
+  {
+   "id": "asset:christina-soothe-and-regulate-mask",
+   "subject": "prod:christina-soothe-and-regulate-mask",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://christina-cosmeceuticals.com/cdn/shop/files/0042_comodex-SOOTHE_MASK_1.jpg",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "Comodex Soothe & Regulate Mask by Christina, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: 75 ml FORMULATED FOR."
+  },
+  {
+   "id": "asset:christina-comodex-extract-refine-peel-off-mask",
+   "subject": "prod:christina-comodex-extract-refine-peel-off-mask",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://christina-cosmeceuticals.com/cdn/shop/files/0039_comodex-peel_off_mask_1.jpg",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "Comodex Extract & Refine Peel-Off Mask by Christina, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: 75 ml FORMULATED FOR."
+  },
+  {
+   "id": "asset:christina-revitalizing-mask",
+   "subject": "prod:christina-revitalizing-mask",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://christina-cosmeceuticals.com/cdn/shop/files/0032_bio-revitalizing_mask_1.jpg",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "Biophyto Revitalizing Mask by Christina, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: 75 ml FORMULATED FOR."
+  },
+  {
+   "id": "asset:christina-radiance-moisturizing-mask",
+   "subject": "prod:christina-radiance-moisturizing-mask",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://christina-cosmeceuticals.com/cdn/shop/files/0028_fy-mosturizing_mask_1.jpg",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "Forever Young Radiance Moisturizing Mask by Christina, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: 50 ml FORMULATED FOR."
+  },
+  {
+   "id": "asset:christina-10-aha-pha-peel-mask",
+   "subject": "prod:christina-10-aha-pha-peel-mask",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://christina-cosmeceuticals.com/cdn/shop/files/0066_nuance-peel_mask_1.jpg",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "Nuance 10% AHA+PHA Peel Mask by Christina, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: 75 ml FORMULATED FOR."
+  },
+  {
+   "id": "asset:christina-replenishing-mask",
+   "subject": "prod:christina-replenishing-mask",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://christina-cosmeceuticals.com/cdn/shop/files/0020_unstress_replenishing_mask_1.jpg",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "Unstress Replenishing Mask by Christina, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: 50 ml FORMULATED FOR."
+  },
+  {
+   "id": "asset:christina-herbal-complex",
+   "subject": "prod:christina-herbal-complex",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://christina-cosmeceuticals.com/cdn/shop/files/0038_bio-herbal_complex_1.jpg",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "Biophyto Herbal Complex by Christina, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: 75 ml FORMULATED FOR."
+  },
+  {
+   "id": "asset:christina-line-repair-glow-oxygen-peel",
+   "subject": "prod:christina-line-repair-glow-oxygen-peel",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://christina-cosmeceuticals.com/cdn/shop/files/0050_lr-glow-peel_1.jpg",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "Line Repair Glow Oxygen Peel by Christina, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: 60 ml FORMULATED FOR."
+  },
+  {
+   "id": "asset:christina-line-repair-nutrient-wood-pulp-scrub",
+   "subject": "prod:christina-line-repair-nutrient-wood-pulp-scrub",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://christina-cosmeceuticals.com/cdn/shop/files/0060_lr-nutri-scrub_1.jpg",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "Line Repair Nutrient Wood Pulp Scrub by Christina, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: 75 ml FORMULATED FOR."
+  },
+  {
+   "id": "asset:christina-line-repair-hydra-lactic-intense-peel",
+   "subject": "prod:christina-line-repair-hydra-lactic-intense-peel",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://christina-cosmeceuticals.com/cdn/shop/files/0024_LR_Hydra-Lactic_Intense_Peel_1.jpg",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "Line Repair Hydra Lactic Intense Peel by Christina, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: 50 ml FORMULATED FOR."
+  },
+  {
+   "id": "asset:christina-scrub-and-smooth-exfoliator",
+   "subject": "prod:christina-scrub-and-smooth-exfoliator",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://christina-cosmeceuticals.com/cdn/shop/files/0041_comodex-SCRUB_1.jpg",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "Comodex Scrub & Smooth Exfoliator by Christina, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: 75 ml FORMULATED FOR."
+  }
+ ],
+ "withheld": []
+}

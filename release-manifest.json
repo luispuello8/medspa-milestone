@@ -16,6 +16,28 @@
   },
   "builds": [
     {
+      "build": 19,
+      "date": "2026-12-01",
+      "by": "Claude",
+      "title": "Library 13: Christina masks and exfoliators with published prices (nothing new on screen yet)",
+      "review": "internal",
+      "engine": "1.7.17",
+      "guide": "2026-12-01.guide.21",
+      "library": "2026-12-01.library.13",
+      "whatsNew": [
+        "Eleven Christina products for a hands-on facial: six masks and five exfoliators or enzyme peels, each with its regular retail price as a reference, its size, the brand's own purpose line, its source and the day it was read. The 25% sale shown beside each price is not recorded as her cost.",
+        "Each product's photo on the brand's page is recorded as a held reference with its address and size, permission not yet requested; nothing is shown until it is reviewed.",
+        "Checked and left out: ID Skin (prices only behind a wholesale login), GlyMed (no prices shown), Simple Body (a consumer line). IMAGE shows prices but rate-limits reading and lists two sizes without a clear default; it waits for a slower, size-aware read."
+      ],
+      "toTest": [
+        "Nothing to look at yet: an internal build."
+      ],
+      "known": [
+        "Focus inside an approach (acne, hydration) is not saved yet.",
+        "Older saved plans read back with no offerings and keep their level; a plan saved by a newer version is never touched."
+      ]
+    },
+    {
       "build": 18,
       "date": "2026-12-01",
       "by": "Claude",
