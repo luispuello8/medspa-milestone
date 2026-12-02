@@ -10,7 +10,11 @@
 export const SCHEMA = 'library-2';
 export const STATUS = ['draft', 'published', 'held'];
 export const BRAND_KINDS = ['skincare', 'device', 'supplies', 'software'];
-export const PRODUCT_KINDS = ['line', 'bundle', 'kit', 'sample', 'training', 'program', 'device', 'consumable', 'accessory'];
+export const PRODUCT_KINDS = ['line', 'bundle', 'kit', 'sample', 'training', 'program', 'device', 'consumable', 'accessory', 'item'];
+/* An individual product she would stock (an item) says what it is, what it is for, and which approach it serves.
+   It is published only with a published price (the founder, December 1, 2026). */
+export const CATEGORIES = ['cleanser', 'exfoliant', 'mask', 'serum', 'moisturiser', 'spf', 'treatment', 'tool', 'kit', 'consumable', 'program'];
+export const FOCUS = ['general', 'acne', 'hydration', 'aging', 'brightening'];
 /* What a number is. A retail price is never a professional cost, a promotion is never the
    regular price, and an account-only or quote-only price has no number at all. */
 export const PRICE_KINDS = ['regular', 'retail', 'wholesale', 'promo', 'financing', 'account', 'quote'];
@@ -24,8 +28,8 @@ export const ART = ['skincare', 'kit', 'micro', 'hydro', 'led', 'supply', 'educa
 export const RIGHTS = ['own', 'reviewed', 'reference'];
 /* What a picture is of. A representative picture is never offered as the exact product. */
 export const ASSET_TYPES = ['brand_mark', 'product_thumbnail', 'exact_model_thumbnail', 'vendor_bundle_art', 'representative_service'];
-const SHOWN_AS_OFFER = ['sample', 'bundle', 'kit', 'training', 'program', 'line', 'consumable', 'accessory'];
-const KIND_ART = { line: 'skincare', bundle: 'kit', kit: 'kit', sample: 'kit', training: 'education', program: 'education', device: 'device', consumable: 'supply', accessory: 'supply' };
+const SHOWN_AS_OFFER = ['sample', 'bundle', 'kit', 'training', 'program', 'line', 'consumable', 'accessory', 'item'];
+const KIND_ART = { line: 'skincare', bundle: 'kit', kit: 'kit', sample: 'kit', training: 'education', program: 'education', device: 'device', consumable: 'supply', accessory: 'supply', item: 'skincare' };
 
 const isDate = v => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) && !Number.isNaN(Date.parse(v + 'T00:00:00Z'));
 const isUrl = v => typeof v === 'string' && /^https:\/\/[^\s/@]+(?:\/[^\s]*)?$/.test(v);
@@ -43,6 +47,9 @@ export function validateLibrary(lib, context) {
   const ctx = context || { ledgerIds: new Set(), services: new Set(), treatments: new Map(), needs: new Set() };
   const seen = new Set(), unique = id => { if (seen.has(id)) { push(id, 'duplicate id'); return false; } seen.add(id); return true; };
   const status = r => { if (!STATUS.includes(r.status)) push(r.id, 'status must be draft, published or held'); return r.status === 'published'; };
+  /* Which approach a brand, product or machine serves, as the guide declares them for its services. */
+  const approachesOk = (r, list) => { if (!Array.isArray(list) || !list.length) { push(r.id, 'approaches must be a nonempty list'); return; } list.forEach(a => { if (!(ctx.approaches ? ctx.approaches.has(a) : true) || typeof a !== 'string') push(r.id, 'unknown approach ' + a); }); };
+  const focusOk = (r, list) => { if (!Array.isArray(list) || list.some(f => !FOCUS.includes(f))) push(r.id, 'focus must be from ' + FOCUS.join(', ')); };
   const words = (r, fields) => fields.forEach(([name, max]) => { if (r[name] !== undefined) { if (!said(r[name], max)) push(r.id, name + ' must be text of at most ' + max); else { if (/—/.test(r[name])) push(r.id, name + ' uses an em dash'); if (CLAIMS.test(r[name])) push(r.id, name + ' makes a claim we do not make'); } } });
 
   const sources = new Map();
@@ -72,9 +79,11 @@ export function validateLibrary(lib, context) {
     if (!BRAND_KINDS.includes(b.kind)) push(b.id, 'unknown kind');
     if (live && !said(b.account, 200)) push(b.id, 'a published brand says how ordering works');
     words(b, [['account', 200]]); ledger(b, b.ledger); cited(b, live);
+    if (b.approaches !== undefined) approachesOk(b, b.approaches);
+    if (b.focus !== undefined) focusOk(b, b.focus);
   });
 
-  const products = new Map(), ledgerOwner = new Map();
+  const products = new Map(), ledgerOwner = new Map(), items = new Set(), priced = new Set();
   arr(lib.products).forEach(p => {
     if (!p || !key(p.id, 'prod') || !unique(p.id)) { push(p && p.id, 'invalid product id'); return; }
     products.set(p.id, p); const live = status(p);
@@ -83,7 +92,11 @@ export function validateLibrary(lib, context) {
     if (!said(p.name, 60)) push(p.id, 'name required');
     if (!PRODUCT_KINDS.includes(p.kind)) push(p.id, 'unknown kind');
     if (p.prices !== undefined) push(p.id, 'a product has no price of its own. A price belongs to an offer');
-    words(p, [['note', 220], ['package', 200], ['sku', 40]]);
+    words(p, [['note', 220], ['package', 200], ['sku', 40], ['for', 110]]);
+    if (p.category !== undefined && !CATEGORIES.includes(p.category)) push(p.id, 'unknown category');
+    if (p.approaches !== undefined) approachesOk(p, p.approaches);
+    if (p.focus !== undefined) focusOk(p, p.focus);
+    if (p.kind === 'item') { if (!CATEGORIES.includes(p.category)) push(p.id, 'an item needs a category'); if (!said(p.for, 110)) push(p.id, 'an item says what it is for'); if (p.approaches === undefined) push(p.id, 'an item says which approach it serves'); if (live) items.add(p.id); }
     if (p.ledger !== undefined) {
       ledger(p, [p.ledger]);
       // One product, one ledger record: the same thing is never entered twice.
@@ -116,6 +129,7 @@ export function validateLibrary(lib, context) {
     if (o.variant !== undefined) words(o, [['variant', 80]]);
     if (o.availability !== undefined && !['listed', 'sold-out', 'unknown'].includes(o.availability)) push(o.id, 'availability must be listed, sold-out or unknown');
     if (!arr(o.prices).length) push(o.id, 'at least one price entry is required, even when it has no number');
+    if (live && arr(o.prices).some(x => x && typeof x.amount === 'number' && x.amount > 0)) priced.add(o.product);
     arr(o.prices).forEach((x, i) => {
       const at = o.id + ' price ' + (i + 1);
       if (!x || !PRICE_KINDS.includes(x.kind)) { push(at, 'unknown price kind'); return; }
@@ -131,6 +145,9 @@ export function validateLibrary(lib, context) {
       if (x.terms !== undefined) words({ id: at, terms: x.terms }, [['terms', 200]]);
     });
   });
+
+  /* The founder's rule of December 1, 2026: an individual product with no published price is not published. */
+  items.forEach(id => { if (!priced.has(id)) push(id, 'a published item needs a published price; hold it until one is read'); });
 
   arr(lib.links).forEach((l, i) => {
     const at = 'link ' + (i + 1), isBrand = l && brands.has(l.subject);
@@ -223,13 +240,20 @@ export function joinLibrary(lib) {
     const offers = arr(lib.offers).filter(o => live(o) && o.product === p.id);
     const all = offers.flatMap(o => arr(o.prices).map(x => Object.assign({ offer: o }, x))).sort((a, b) => (a.readOn < b.readOn ? 1 : a.readOn > b.readOn ? -1 : 0));
     const shown = all.find(x => typeof x.amount === 'number' && (x.kind === 'regular' || x.kind === 'wholesale')) || null, any = all[0] || null;
-    const out = { priceKind: shown ? shown.kind : any ? any.kind : 'unknown', availability: offers.some(o => o.availability === 'sold-out') ? 'sold-out' : '' };
-    if (shown) { out.amount = shown.amount; out.per = shown.per; out.basis = shown.basis; out.offerId = shown.offer.id; out.priceReadOn = shown.readOn; }
+    /* A retail number is a reference price: shown as retail, never as what she would pay. */
+    const retail = !shown ? all.find(x => typeof x.amount === 'number' && x.kind === 'retail') || null : null;
+    const out = { priceKind: shown ? shown.kind : retail ? 'retail' : any ? any.kind : 'unknown', availability: offers.some(o => o.availability === 'sold-out') ? 'sold-out' : '' };
+    const use = shown || retail;
+    if (use) { out.amount = use.amount; out.per = use.per; out.basis = use.basis; out.offerId = use.offer.id; out.priceReadOn = use.readOn; }
     return out;
   };
   const describe = p => {
     const src = first(p), out = Object.assign({ id: p.id, name: p.name, kind: p.kind, art: KIND_ART[p.kind] || 'kit', note: p.note || '' }, priceOf(p));
     if (p.package) out.package = p.package;
+    if (p.category) out.category = p.category;
+    if (p.for) out.for = p.for;
+    if (p.approaches) out.approaches = p.approaches.slice();
+    if (p.focus) out.focus = p.focus.slice();
     if (p.pack) out.pack = { count: p.pack.count, unit: p.pack.unit };
     if (p.quantity) out.quantity = { amount: p.quantity.amount, unit: p.quantity.unit };
     /* What the vendor says, passed on as words. Nothing is divided by it. */
@@ -254,7 +278,7 @@ export function joinLibrary(lib) {
       let entry = at.get(b.id + '|' + k);
       if (!entry) {
         const src = first(b);
-        entry = { id: b.id, name: b.name, kind: b.kind, key: k, need: l.need || '', relation: l.relation, services: [], treatments: [], account: b.account, source: src.url, checkedOn: src.readOn, ledger: arr(b.ledger).slice(), art: b.kind === 'skincare' ? 'skincare' : b.kind === 'device' ? 'device' : 'supply', offers: [] };
+        entry = { id: b.id, name: b.name, kind: b.kind, key: k, need: l.need || '', relation: l.relation, services: [], treatments: [], account: b.account, source: src.url, checkedOn: src.readOn, ledger: arr(b.ledger).slice(), approaches: arr(b.approaches).slice(), focus: arr(b.focus).slice(), art: b.kind === 'skincare' ? 'skincare' : b.kind === 'device' ? 'device' : 'supply', offers: [] };
         at.set(b.id + '|' + k, entry); brands.push(entry);
       }
       if (!entry.services.includes(l.service)) entry.services.push(l.service);

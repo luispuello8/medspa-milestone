@@ -1502,6 +1502,7 @@
   var host = {
     G: G, knowledge: GK, logic: C, reduceMotion: reduce,
     guide: guide, today: today,
+    discover: query => G.discover(engineInput(),query),
     transition: area => G.transition(engineInput(), area),
     attention: () => G.attention(engineInput()),
     fit: (need,product) => G.fit(engineInput(),need,product),
