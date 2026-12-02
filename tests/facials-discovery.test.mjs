@@ -26,17 +26,17 @@ test('the knowledge declares two approaches for facials, and says how much resea
   assert.deepEqual(skin.approaches.chosen, [], 'nothing is saved for her choice yet (no new field in this build)');
 });
 
-test('Face Reality: fourteen individual products with a category, a purpose and a published retail price, as a reference', () => {
+test('Face Reality: fifteen individual products with a category, a purpose and a published retail price, as a reference', () => {
   const fr = G.build(input(fresh())).vision.preferences.find(g => g.key === 'skincare').brands.find(b => b.id === 'brand:face-reality');
   const items = fr.offers.filter(o => o.kind === 'item');
-  assert.equal(items.length, 14);
+  assert.equal(items.length, 15); // library 14 added the Brighten-C Mask: all three published masks
   assert.deepEqual(fr.approaches, ['hands-on']); assert.deepEqual(fr.focus, ['acne']);
   for (const it of items) {
     assert.ok(['cleanser', 'exfoliant', 'mask', 'serum', 'moisturiser', 'spf', 'treatment'].includes(it.category), it.id + ' category');
     assert.ok(it.purpose.length > 10 && !/best|cheapest|approved|guaranteed/i.test(it.purpose), it.id + ' purpose');
     assert.equal(it.priceKind, 'retail', it.id + ' is a retail reference price');
     assert.ok(it.amount > 0 && it.per === 'once' && /retail price/i.test(it.basis), it.id + ' price words');
-    assert.ok(it.checkedOn === D && it.source.startsWith('https://facerealityskincare.com/products/'), it.id + ' provenance');
+    assert.ok((it.checkedOn === D || (it.id === 'prod:face-reality-brighten-c-mask' && it.checkedOn === '2026-12-02')) && it.source.startsWith('https://facerealityskincare.com/products/'), it.id + ' provenance');
     assert.deepEqual(it.approaches, ['hands-on']);
   }
   const cleanser = items.find(i => i.id === CLEANSER);
@@ -73,7 +73,7 @@ test('discovery: filters by brand, category and words; a quote-only machine has 
   const masks = G.discover(input(p), { service: 'skin', approaches: ['hands-on'], category: 'mask' });
   assert.ok(masks.items.length >= 2 && masks.items.every(i => i.category === 'mask'));
   const fr = G.discover(input(p), { service: 'skin', brand: 'brand:face-reality' });
-  assert.ok(fr.items.length === 14 + 1 && fr.items.every(i => i.brand === 'brand:face-reality'), 'the fourteen items and the training');
+  assert.ok(fr.items.length === 15 + 1 && fr.items.every(i => i.brand === 'brand:face-reality'), 'the fifteen items and the training');
   const spf = G.discover(input(p), { service: 'skin', query: 'spf' });
   assert.ok(spf.items.length >= 1 && spf.items.every(i => /spf/i.test(i.name + i.purpose)));
   const quote = G.discover(input(p), { service: 'skin', approaches: ['device-assisted'] }).items.find(i => i.price.kind === 'quote');

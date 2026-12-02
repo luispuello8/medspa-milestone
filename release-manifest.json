@@ -16,6 +16,28 @@
   },
   "builds": [
     {
+      "build": 28,
+      "date": "2026-12-02",
+      "by": "Claude",
+      "title": "Library 14: more masks and peels with published prices (nothing new on screen yet)",
+      "review": "internal",
+      "engine": "1.7.21",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.14",
+      "whatsNew": [
+        "Fifteen more products for a hands-on facial, each with its regular retail price as a reference, its size, the brand purpose line, its source and the day it was read: Christina adds ten masks and four peels; Face Reality adds its Brighten-C Mask. Face Reality publishes three masks and no enzyme, so its mask shelf is now complete.",
+        "Each new photo is a held reference, permission not yet requested; nothing is shown until it is reviewed.",
+        "Research notes, not in the app: the full Celluma LED range with public prices (the vendor ledger still has only the PRO), and the enzyme, mask and peel names that Circadia and Skin Script keep behind a login."
+      ],
+      "toTest": [
+        "Nothing to look at yet: an internal build."
+      ],
+      "known": [
+        "Four Celluma devices show two different prices for their configurations and need a variant-by-variant read before any of them is recorded.",
+        "Focus inside an approach (acne, hydration) is not saved yet."
+      ]
+    },
+    {
       "build": 27,
       "date": "2026-12-01",
       "by": "ChatGPT",

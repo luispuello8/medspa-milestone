@@ -1,5 +1,13 @@
 # Handoff log
 
+
+## 2026-12-02, Claude: library 14, more masks and peels (internal build 28, branch claude/library-14, not on test)
+
+- **The founder asked for a deeper pass on enzymes, masks, Face Reality masks and Celluma, and on what the login-only lines show.** Read in a real browser, one page at a time; the verifier found all fifteen new prices as recorded.
+- **In the library:** Christina adds ten masks and four peels (regular retail price; a sale beside it is not her cost). Face Reality adds the Brighten-C Mask; it publishes three masks and no enzyme, so its mask shelf is complete. A Christina body polish was left out (not facial), as were Christina's numbered professional Step products (login). Drafts: `design/research/facials-christina-more-2026-12-02.json`, `design/research/facials-face-reality-masks-2026-12-02.json`.
+- **Research notes only, nothing promoted:** `design/research/led-celluma-range-2026-12-02.json` (eight Celluma items with public regular prices, including the MYSTIQUE LED mask at $995 and Flex Goggles 20-pack at $49.95; four devices show two prices for their configurations and need a variant read; the vendor ledger still has only MMV-020) and `design/research/facials-login-only-lines-2026-12-02.json` (Circadia's three enzyme masks, thirteen masks and peels; Skin Script's six enzymes and three masks; every price behind a login).
+- **For the screens:** `G.discover(..., { approaches: ['hands-on'], category: 'mask' })` now returns twenty masks across two lines. No UI change needed.
+
 ## Build 25 · Opening guide price card
 
 Verified the published example on the test site at phone width and the state without a published price on desktop. The badge, pin, price, visit basis and dated source use the existing assessment preview. The guide download, Services handoff and return through My Practice passed. [Build gallery](builds/25/README.md).
