@@ -505,6 +505,20 @@
 .fa-field select,.fa-menu select {display:block;width:100%;min-height:44px;border:1px solid var(--line);border-radius:9px;background:#fffdf9;color:var(--ink);padding:8px;font-size:16px;}
 .fa-part[hidden],.fa-qty[hidden] {display:none;}
 .fa-menu {padding-bottom:20px;}
+.fa-vision-section {display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fffcf8;}
+.fa-vision-section h2,.fa-vision-section h3,.fa-vision-section p {margin:0;}
+.fa-vision-section h2 {font:600 21px/1.2 var(--serif);}
+.fa-vision-title,.fa-service-summary {display:flex;align-items:center;gap:10px;}
+.fa-vision-title {justify-content:space-between;}
+.fa-vision-title button {min-height:44px;padding:5px;}
+.fa-service-summary>.mmv-picture {flex:none;width:48px;height:45px;border-radius:8px;}
+.fa-service-summary small {display:block;color:var(--ink-2);}
+.fa-vision-section :is(h2,h3) small {font:600 12px var(--sans);color:#795066;}
+.fa-pick-group h3 {font:650 13px var(--sans);color:#744957;}
+.fa-pick-group ul {margin:5px 0 0;padding-left:18px;font:400 14px/1.5 var(--sans);overflow-wrap:anywhere;}
+.fa-vision-section .fa-options {border-top:1px solid var(--line);padding-top:3px;}
+.fa-vision-section .fa-options p {font-size:14px;}
+.fa-vision-saved {color:#52664e;}
 .fa-menu .mj-route {min-height:62px;}
 .fa-menu-row {width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 17px;border:1px solid var(--line);border-left:4px solid #8c9e7f;border-radius:14px;text-align:left;background:#fffdf9;}
 .fa-menu-row[data-kind=enhancement] {border-left-color:#d0ac79;}

@@ -1,8 +1,8 @@
 /* Offering editor. All plan writes go through the same host as the other Services screens. */
 (function(root){
   'use strict';
-  const kinds={treatment:'Treatment',enhancement:'Enhancement',package:'Package'};
-  const caption=(kind,service)=>kind==='treatment' && service==='skin'?'Create a facial service':'Draft '+(kind==='enhancement'?'an enhancement':kind==='package'?'a package':'a treatment');
+  const kinds={treatment:'Treatment',enhancement:'Add-on',package:'Package'};
+  const caption=(kind,service)=>kind==='treatment' && service==='skin'?'Create a facial service':kind==='enhancement'?'Create an add-on':'Create a '+kinds[kind].toLowerCase();
 
   function rows(vision,c,withPhotos=false){
     return vision.offerings.map(o=>{
@@ -14,13 +14,32 @@
       return '<button type="button" class="fa-menu-row" data-kind="'+c.e(o.kind)+'" data-v-action="edit-offering" data-v-id="'+c.e(o.id)+'">'+photo+'<span><small>'+kinds[o.kind]+'</small><strong>'+c.e(o.label)+'</strong><span>'+c.e(info)+'</span></span><i aria-hidden="true">›</i></button>';
     }).join('');
   }
-  function menu(vision,c){
+  function menu(vision,c,picks){
     const services=vision.services.filter(s=>s.inVision || vision.offerings.some(o=>o.service===s.id));
-    return '<div class="mmv-content fa-menu"><header class="mmv-head"><p class="mmv-kicker">Services · Assemble</p><h1>My service menu</h1></header>'+
-      (vision.offerings.length?'<div class="mj-routes">'+rows(vision,c,true)+'</div>':'<p>Build your first treatment from the products and equipment you’ve chosen.</p>')+
-      (services.length?'<label>Service<select data-offering-service>'+services.map(s=>'<option value="'+c.e(s.id)+'">'+c.e(s.name)+'</option>').join('')+'</select></label><div class="fa-create">'+
-        Object.entries(kinds).map(([key,label])=>c.action('Add '+label.toLowerCase(),'new-offering',key,{disabled:key==='package'&&!vision.offerings.some(o=>o.kind!=='package')})).join('')+'</div>':'')+
-      c.action('Review my services','review','',{primary:true})+c.action('Back to preferences','personalize','',{text:true})+'</div>';
+    const serviceRows=services.map(s=>{
+      const choices=s.treatments.filter(t=>t.selected).map(t=>t.name);
+      const intent={open:'Planned for opening',considering:'Considering',later:'For later'}[s.intent];
+      return '<div class="fa-service-summary">'+c.pic(s)+'<div><strong>'+c.e(s.name)+'</strong><small>'+c.e([intent,...choices].filter(Boolean).join(' · '))+'</small></div></div>';
+    }).join('');
+    function pickList(kind,title){
+      const list=picks.filter(p=>p.kind===kind);
+      if(!list.length)return '';
+      return '<section class="fa-pick-group"><h3>'+title+' <small>'+list.length+'</small></h3><ul>'+list.map(p=>'<li>'+c.e(p.name||'Unavailable item')+(p.unavailable?' <small>Unavailable</small>':'')+'</li>').join('')+'</ul></section>';
+    }
+    const selector=services.length===1?'<input type="hidden" data-offering-service value="'+c.e(services[0].id)+'">':
+      '<label>Build a menu item for<select data-offering-service>'+services.map(s=>'<option value="'+c.e(s.id)+'">'+c.e(s.name)+'</option>').join('')+'</select></label>';
+    const createTreatment=services.length===1 && services[0].id==='skin'?'Create a facial service':'Create a treatment';
+    const hasParts=vision.offerings.some(o=>o.kind!=='package');
+    return '<div class="mmv-content fa-menu"><header class="mmv-head"><p class="mmv-kicker">Candle 01 · Services</p><h1>My service vision</h1></header>'+
+      (serviceRows?'<section class="fa-vision-section"><h2>Selected services</h2>'+serviceRows+'</section>':c.action('Choose my services','define'))+
+      '<section class="fa-vision-section"><div class="fa-vision-title"><h2>My saved picks <small>'+picks.length+'</small></h2><button type="button" class="mmv-text" data-vision-preview>Manage picks</button></div>'+
+      (picks.length?pickList('product','Products')+pickList('system','Equipment'):'<p>Products and equipment you save will appear here.</p>')+'</section>'+
+      '<section class="fa-vision-section"><h2>My service menu</h2>'+
+      (vision.offerings.length?'<div class="mj-routes">'+rows(vision,c,true)+'</div>':'<p>Turn your saved picks into a named service when you’re ready.</p>')+
+      (services.length?selector+c.action(createTreatment,'new-offering','treatment')+'<details class="fa-options"><summary>Optional add-ons and packages</summary><p>An add-on is an extra a client can book with a treatment.</p>'+c.action('Create an add-on','new-offering','enhancement')+
+        (hasParts?'<p>Group visits or add-ons into a package.</p>'+c.action('Create a package','new-offering','package'):'<p>Save a treatment or add-on to start a package.</p>')+'</details>':'')+'</section>'+
+      (vision.saved?'<p class="fa-vision-saved">✓ Candle 01 complete</p>':c.action('Complete my vision','complete','',{primary:true,disabled:!vision.canSave}))+
+      c.action('Service pricing and practice details','review','',{text:true})+c.action('Back to browsing','vision-return','',{text:true})+'</div>';
   }
 
   function open(host,{service,kind,id,backLabel='Back to menu',onSave}){
@@ -41,9 +60,9 @@
         (pack?'<label class="fa-qty"'+(ref?'':' hidden')+'>Quantity<input type="number" min="1" max="20" step="1" value="'+(ref?.qty||1)+'"'+(ref?'':' disabled')+'></label>':'')+'</div>';
     }).join('');
     const heading=existing?'Edit '+label:caption(kind,service);
-    const sheet=host.openSheet(heading,'<div class="fa-draft"><header><p class="mmv-kicker">'+e(group.name)+' · Assemble</p><h2>'+heading+'</h2></header>'+
+    const sheet=host.openSheet(heading,'<div class="fa-draft"><header><p class="mmv-kicker">'+e(group.name)+'</p><h2>'+heading+'</h2>'+(kind==='enhancement'?'<p>An optional extra a client can book with a treatment.</p>':'')+'</header>'+
       '<div class="fa-layout"><form><label class="fa-field">'+kinds[kind]+' name<input name="name" maxlength="60" placeholder="'+e(existing?.label||(service==='skin' && kind==='treatment'?'e.g. Signature Hydrating Facial':'Give it a name'))+'" value="'+e(initialState?.name||'')+'"'+(id?'':' required')+'></label>'+
-      (options.length?'<fieldset><legend>'+ (pack?'Treatments and enhancements':'Choose products and equipment')+'</legend>'+choices+'</fieldset>':'')+
+      (options.length?'<fieldset><legend>'+ (pack?'Which menu items are in this package?':'Which saved items does this '+(kind==='enhancement'?'add-on':'treatment')+' use?')+'</legend>'+choices+'</fieldset>':'')+
       (options.some((o,i)=>i>=5&&!refs.has(o.id))?'<button type="button" class="mmv-text" data-draft-more>See more</button>':'')+
       '<details class="fa-options"><summary>Timing and menu details</summary><div class="fa-fields"><label class="fa-field">Duration (min)<input name="minutes" type="number" min="5" max="600" step="1" value="'+(existing?.minutes??'')+'"></label>'+
       '<label class="fa-field">Client price ($)<input name="amount" type="number" min="0" max="10000000" step=".01" value="'+(existing?.amount??'')+'"></label></div>'+

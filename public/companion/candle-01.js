@@ -53,8 +53,9 @@ function savedPicks(v){
  for(const group of Object.values(v.collection.byService))for(const item of group.items)picks.set(item.id,item);
  return [...picks.values()];
 }
+let visionReturn=null;
 function visionButton(id){
- return '<button type="button" class="mmv-vision-pill" data-vision-preview aria-label="Build My Vision" aria-haspopup="dialog" aria-describedby="'+id+'"><img src="/images/ember/default.svg" alt="" width="33" height="35"><span>Build My Vision</span><span id="'+id+'" data-vision-count role="status"></span></button>';
+ return '<button type="button" class="mmv-vision-pill" data-open-vision aria-label="Build My Vision" aria-describedby="'+id+'"><img src="/images/ember/default.svg" alt="" width="33" height="35"><span>Build My Vision</span><span id="'+id+'" data-vision-count role="status"></span></button>';
 }
 function updateVisionCount(v){
  if(!workspace)return;
@@ -81,6 +82,7 @@ function paint(next,id,back=false,keepScroll=false){
  if(next==='value'&&!v.pricing.items.some(row=>row.key===id))next='prices';
  if(['service','menuCategory'].includes(next)&&!v.services.some(s=>s.id===id))next=next==='service'?'define':'prices';
  if(['personalize','workspace','ownedChoice','customChoice','model','compare'].includes(next)){const ts=M.productTargets(v);id=M.find(v,id)?id:ts[0]?.id||''}
+ if(next==='offerings' && stage!=='offerings' && page)visionReturn={stage,active,scroll:root.scrollY,query,priceFilter,openBrands:Array.from(page.querySelectorAll('[data-device-brand][open]'),el=>el.dataset.deviceBrand)};
  if(active!==id){query='';priceFilter='';catalogScroll=0}
  const same=stage===next&&page&&page.isConnected;
  if(stage==='celebrate'&&next!=='celebrate')leaveCeremony();
@@ -90,7 +92,7 @@ function paint(next,id,back=false,keepScroll=false){
  const tag=layer.querySelector('.c-flow-tag');
  if(tag){
   const previewable=['facialApproach','facialDiscovery','define','service','workspace','ownedChoice','customChoice','model','compare','personalize','products','review','prices','value','menuCategory'].includes(stage);
-  if(workspace && stage!=='celebrate'){
+  if(workspace && stage!=='celebrate' && stage!=='offerings'){
    tag.textContent='';
    if(!workspace.querySelector('.mmv-vision-pill'))workspace.insertAdjacentHTML('beforeend',visionButton('mm-vision-count'));
    updateVisionCount(v);
@@ -116,7 +118,7 @@ function paint(next,id,back=false,keepScroll=false){
    back.dataset.destination=backTo[0];back.setAttribute('aria-label',backTo[1]);back.title=backTo[1];
   }else if(back)back.remove();
  }
- const html=stage==='offerings'?root.MMFacialDraft.menu(v,C):stage==='facialApproach'?facial.approach():
+ const html=stage==='offerings'?root.MMFacialDraft.menu(v,C,savedPicks(v)):stage==='facialApproach'?facial.approach():
    stage==='facialDiscovery'?facial.discovery(v,filter):V.render(stage,v,active,productBrand,modelId,reviewSection,!!collectionEdit,selectionWorkspace);
  if(same&&keepScroll){
   const top=page.scrollTop,rail=page.querySelector('.mmv-rail'),left=rail?.scrollLeft||0,focus=root.document.activeElement;
@@ -234,6 +236,11 @@ function prefAction(cmd,id){
  finish();
 }
 layer.addEventListener('click',ev=>{
+ if(workspace && ev.target.closest('[data-open-vision]')){
+  paint('offerings','');
+  const heading=page.querySelector('h1');heading.tabIndex=-1;heading.focus({preventScroll:true});
+  return;
+ }
  if(ev.target.closest('[data-vision-preview]')?.hasAttribute?.('data-vision-preview')){
   const shelfState={batch:1,category:'',layout:'list'};
   const savedShelf=()=>facial?.savedSkincare(shelfState,stage==='facialDiscovery');
@@ -242,8 +249,7 @@ layer.addEventListener('click',ev=>{
    const skinIds=new Set((facial?.collectedProducts()||[]).map(item=>item.id));
    const other=picks.filter(item=>!skinIds.has(item.id));
    const more=other.length?'<section class="mj-section"><h3>Other saved picks</h3><ul>'+other.map(item=>'<li>'+C.e(item.name||'Unavailable item')+'</li>').join('')+'</ul></section>':'';
-   const menu=workspace?C.action('Build my service menu','vision-menu','',{primary:true}):'';
-   return V.collection(v,menu+savedShelf()+more);
+   return V.collection(v,savedShelf()+more);
   };
   const sheet=host.openSheet('My collection',snapshot(),true);
   const contents=sheet.querySelector('.c-sheet-body');
@@ -274,7 +280,6 @@ layer.addEventListener('click',ev=>{
   sheet.addEventListener('click',event=>{
    const item=event.target.closest('[data-v-action]');if(!item)return;
    const {vAction:cmd,vId:id}=item.dataset;
-   if(cmd==='vision-menu'){host.closeThen(sheet,()=>paint('offerings',''));return}
    if(cmd==='remove-collected'){
     host.confirmSheet({title:'Remove this product?',message:'Treatments that use it will flag the missing product.',acceptLabel:'Remove product',cancelLabel:'Keep product'},ok=>{
      if(!ok||!host.canWrite())return;
@@ -337,6 +342,17 @@ layer.addEventListener('click',ev=>{
  if(root.history?.state?.brandReturn)root.history.replaceState({layer:root.history.state.layer},'');
  if(!b||b.disabled||!page?.contains(b)||busy)return;
  const cmd=b.dataset.vAction,id=b.dataset.vId||'';
+ if(stage==='offerings' && cmd==='review')reviewSection='pricing';
+ if(cmd==='vision-return'){
+  const origin=visionReturn;visionReturn=null;
+  paint(origin?.stage||'define',origin?.active||'',true);
+  if(origin){
+   query=origin.query;priceFilter=origin.priceFilter;if(stage==='personalize')applyFilters();
+   for(const el of page.querySelectorAll('[data-device-brand]'))el.open=origin.openBrands.includes(el.dataset.deviceBrand);
+   root.scrollTo?.(0,origin.scroll);
+  }
+  workspace?.querySelector('.mmv-vision-pill')?.focus({preventScroll:true});return;
+ }
  if(cmd==='new-offering'||cmd==='edit-offering'){
   const saved=cmd==='edit-offering'?M.vision().offerings.find(o=>o.id===id):null;
   const service=saved?.service||page.querySelector('[data-offering-service]')?.value;
