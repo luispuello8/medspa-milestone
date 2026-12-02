@@ -39,24 +39,30 @@
     const blocks=world.map(({service:s,items})=>{
       const choices=s.treatments.filter(t=>t.selected).map(t=>t.name);
       const intent={open:'Opening with',considering:'Considering',later:'For later'}[s.intent];
-      const body='<button type="button" class="fa-service-summary" data-v-action="service" data-v-id="'+c.e(s.id)+'" aria-label="Edit '+c.e(s.name)+'">'+c.pic(s)+'<span><strong>'+c.e(s.name)+'</strong><small>'+c.e([intent,...choices].filter(Boolean).join(' · '))+'</small></span><span class="fa-cart-edit">Edit</span></button>';
+      const body='<button type="button" class="fa-service-summary" data-v-action="status" data-v-id="'+c.e(s.id)+'" aria-label="'+c.e(s.name+': '+(intent||'')+'. Change')+'">'+c.pic(s)+'<span><strong>'+c.e(s.name)+'</strong><small>'+c.e([intent,...choices].filter(Boolean).join(' · '))+'</small></span><span class="fa-cart-edit">Change</span></button>';
       return '<section class="fa-world" data-world="'+c.e(s.id)+'"><div class="fa-swipe fa-service-pick">'+swipeContent(c,s.id,s.name,body,'remove-vision-service')+'</div>'+
-        (items.length?'<ul class="fa-world-items">'+items.map(pickRow).join('')+'</ul>':'<p class="fa-world-empty">Nothing chosen for '+c.e(s.name.toLowerCase())+' yet.</p>')+
+        (s.confirmation==='outside'?'<p class="fa-world-scope">You recorded that this is outside your current scope. Confirm you are eligible before offering it.</p>':'')+
+        (items.length?'<ul class="fa-world-items">'+items.map(pickRow).join('')+'</ul>':'<p class="fa-world-empty">'+c.e(s.needs?'What it takes: '+s.needs:'Nothing chosen for '+s.name.toLowerCase()+' yet.')+'</p>')+
         '<button type="button" class="fa-world-add" data-v-action="world-add" data-v-id="'+c.e(s.id)+'"><span aria-hidden="true">+</span> '+c.e(items.length?'Add to '+s.name.toLowerCase():'Explore products & equipment')+'</button></section>';
     }).join('');
     const extra=other.length?'<section class="fa-world"><h3 class="fa-world-other">Also saved</h3><ul class="fa-world-items">'+other.map(pickRow).join('')+'</ul></section>':'';
     const hasMenu=vision.offerings.length>0;
-    const primary=vision.saved || vision.canSave
-      ? c.action(hasMenu?'Open my menu':'Make my menu',vision.saved?'open-menu':'complete','',{primary:true})
+    /* The end of her vision is a moment with Ember and one choice, never an order summary (Build 44). */
+    const ready=vision.saved || vision.canSave;
+    const primary=ready
+      ? '<button type="button" class="mmv-primary fa-dream-button" data-v-action="'+(vision.saved?'open-menu':'complete')+'"><img src="/images/ember/default.svg" alt="" width="26" height="28">'+(hasMenu?'Open my dream menu':'Create my dream menu')+'</button>'
       : c.action('Choose a service','define','',{primary:true});
+    const plural=(n,word)=>n+' '+word+(n===1?'':'s');
     return '<div class="mmv-content fa-menu fa-cart"><header class="mmv-head"><p class="mmv-kicker">Candle 01 · Services</p><h1>My service vision</h1><p>The services you are dreaming up, and what goes into each. Nothing here is a purchase.</p></header>'+
       '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Your vision">'+
       (blocks||'<p>Choose the first service you want to offer.</p>')+extra+
+      (ready && services.length?'<button type="button" class="fa-world-add fa-world-service" data-v-action="define"><span aria-hidden="true">+</span> Add another service</button>':'')+
+      (world.some(w=>w.service.confirmation==='needed')?'<p class="fa-world-license"><img src="/images/ember/default.svg" alt="" width="26" height="28"><span>Before you offer a service, confirm the requirements for your license. Everything can stay in your vision while you check.</span></p>':'')+
       (usesIllustration?'<small class="fa-pick-caption">Pictures show the type of product, not the product itself.</small>':'')+
       (count?'<button type="button" class="mmv-text fa-world-manage" data-vision-preview>Manage my collection</button>':'')+'</section>'+
-      '<aside class="fa-cart-summary"><h2>Your menu</h2><dl><div><dt>Services</dt><dd>'+services.length+'</dd></div><div><dt>Products & equipment</dt><dd>'+count+'</dd></div></dl>'+
-      '<p>Use these to build your treatments and set your client prices.</p>'+primary+
-      (vision.saved || vision.canSave?c.action('＋ Add a service','define'):'')+'</aside></div>'+
+      '<aside class="fa-cart-summary fa-dream"><img class="fa-dream-ember" src="/images/ember/celebrate.svg" alt="" width="84" height="91">'+
+      '<h2>'+(hasMenu?'Your dream menu is waiting.':'Your dream is taking shape.')+'</h2>'+
+      '<p>'+c.e(plural(services.length,'service')+(count?' and '+plural(count,'pick')+' to bring '+(services.length===1?'it':'them')+' to life':''))+'. '+(hasMenu?'Ember kept your menu where you left it.':'When it feels right, Ember turns it into the menu your clients will see.')+'</p>'+primary+'</aside></div>'+
       (vision.saved?c.action('Practice details','review','',{text:true}):'')+'</div>';
   }
 
@@ -88,12 +94,14 @@
     const heading=existing?'Edit '+label:caption(kind,service);
     const sheet=host.openSheet(heading,'<div class="fa-draft"><header><p class="mmv-kicker">'+e(group.name)+'</p><h2>'+heading+'</h2>'+(kind==='enhancement'?'<p>An optional extra a client can book with a treatment.</p>':'')+'</header>'+
       '<div class="fa-layout"><form><label class="fa-field">'+kinds[kind]+' name<input name="name" maxlength="60" placeholder="'+e(existing?.label||(service==='skin' && kind==='treatment'?'e.g. Signature Hydrating Facial':'Give it a name'))+'" value="'+e(initialState?.name||idea?.name||starter?.name||'')+'"'+(id?'':' required')+'></label>'+
+      /* Price and time sit with the name, so she sets them beside the preview without scrolling past her products (Build 44). */
+      '<div class="fa-pair">'+'<label class="fa-field">'+(pack?'Package price ($)':'Client price ($)')+'<input name="amount" type="number" min="0" max="10000000" step=".01" value="'+(existing?.amount??starter?.amount??'')+'"></label>'+
+      '<label class="fa-field">Visit length (minutes)<input name="minutes" type="number" min="5" max="600" step="1" value="'+(existing?.minutes??starter?.minutes??'')+'"></label></div>'+
       '<fieldset><legend>'+ (pack?'Services in this package':bundle?'Service and upgrades in this visit':'From My Vision')+'</legend>'+choices+'</fieldset>'+
       (!composite?'<button type="button" class="mmv-button" data-shelf-add>＋ Quick add from Vision</button>':'')+
       (options.some(o=>o.item && ui.visualLabel(o.item)==='Illustration only')?'<small class="fa-pick-caption">Includes category illustrations</small>':'')+
       (options.some((o,i)=>i>=5&&!refs.has(o.id))?'<button type="button" class="mmv-text" data-draft-more>See more</button>':'')+
-      '<label class="fa-field">'+(pack?'Package price ($)':'Client price ($)')+'<input name="amount" type="number" min="0" max="10000000" step=".01" value="'+(existing?.amount??starter?.amount??'')+'"></label>'+
-      '<label class="fa-field">Visit length (minutes)<input name="minutes" type="number" min="5" max="600" step="1" value="'+(existing?.minutes??starter?.minutes??'')+'"></label><details class="fa-options"><summary>Menu details</summary>'+
+      '<details class="fa-options"><summary>Menu details</summary>'+
       (!idea && !pack && group.treatments.length?'<label class="fa-field">Visit type<select name="visit"><option value="">Choose later</option>'+group.treatments.map(t=>'<option value="'+e(t.id)+'"'+((existing?.visit||starter?.visit)===t.id?' selected':'')+'>'+e(t.name)+'</option>').join('')+'</select></label>':'')+
       '</details><label class="fa-field">Menu status<select name="status"><option value="ready">Ready for menu</option><option value="draft"'+(existing?.status==='draft'?' selected':'')+'>Draft</option></select></label>'+
       '<button class="mmv-primary" type="submit">Preview '+label+'</button></form>'+

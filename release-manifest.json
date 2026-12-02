@@ -16,6 +16,36 @@
   },
   "builds": [
     {
+      "build": 44,
+      "date": "2026-12-02",
+      "by": "Claude",
+      "title": "Tap a service and you are in it",
+      "review": "founder",
+      "engine": "1.7.24",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.16",
+      "whatsNew": [
+        "The Service options page is gone. Tap Facials and you are in Facials. Tap Microneedling and you see its devices. Laser, Injectables and Body open their treatments, with the same plus as the services list.",
+        "Discover: Back returns to the brand list when you are inside a brand, and on desktop it sits beside the title. Skincare ends with Next: choose your equipment when you chose Hybrid; otherwise the page ends with Build My Vision. Equipment starts with its first brand open.",
+        "On desktop, Build My Vision stays in view at the bottom right while you scroll.",
+        "My service vision ends with Ember and one button, Create my dream menu, instead of a count that read like a checkout. Add another service is a row at the end of your services. The license reminder moved here.",
+        "The celebration when your vision is saved is its own full screen, with your logo, and the candle no longer sits in a visible square. Maybe later takes you to Today.",
+        "Editing a treatment: price and visit length are right under the name, beside the preview on desktop."
+      ],
+      "toTest": [
+        "Services: tap Facials. You should land in Facials, with no page in between. Tap Laser and energy treatments: you should see its three treatments with a plus on each.",
+        "In Facials choose Hybrid, open a brand, then scroll to the end. Tap Next: choose your equipment. The first equipment brand should be open.",
+        "Inside a brand, tap Back. You should return to the list of brands.",
+        "Open Build My Vision. The end of the page should show Ember and Create my dream menu. Tap it and look at the celebration: full screen, your logo at the top.",
+        "On My Menu, tap Customize first on a suggestion. Price and visit length should be under the name."
+      ],
+      "known": [
+        "Changing the career path you chose in the assessment from the Services list is not built yet.",
+        "My Menu does not yet lead you from suggestions to your own signature service and then packages.",
+        "Microneedling, peels, laser, injectables and body still open the older product screens."
+      ]
+    },
+    {
       "build": 43,
       "date": "2026-12-02",
       "by": "Claude",

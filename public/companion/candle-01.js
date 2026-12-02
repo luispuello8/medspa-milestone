@@ -7,7 +7,7 @@ const facial=root.MMFacialDiscovery?.create(host,M,C);
 const treatmentMenu=root.MMTreatmentMenu.create(host,C,opts=>root.MMFacialDraft.open(host,{...opts,onSave:redraw}));
 const chosenApproaches=M.vision().services.find(s=>s.id==='skin')?.approaches?.chosen||[];
 const filter={path:chosenApproaches.length>1?'hybrid':chosenApproaches[0]||host.recall('facials:browse'),brand:'',category:'',batch:1};
-const stages=['myMenu','offerings','facialApproach','facialDiscovery','welcome','kits','kitPreview','define','service','menuCategory','workspace','ownedChoice','customChoice','model','compare','personalize','products','prices','value','review','celebrate'];
+const stages=['myMenu','offerings','facialApproach','facialDiscovery','welcome','kits','kitPreview','define','treatments','service','menuCategory','workspace','ownedChoice','customChoice','model','compare','personalize','products','prices','value','review','celebrate'];
 let stage='welcome',active='',page=null,busy=false,disposeCeremony=null;
 let productBrand='',modelId='',modelParent='personalize',catalogScroll=0,query='',priceFilter='';
 let reviewSection='open',editOrigin='';
@@ -85,13 +85,49 @@ function setStatus(id,value,after){
  if(value==='remove'){guarded('Remove from your vision?','This removes the selection and its planned treatments. Existing orders and spending stay in your plan.','Remove from vision',()=>{M.intent(id,value);done()});return}
  M.intent(id,value);done();
 }
+/* A service or one of its treatments, by id, with whether it is in her vision. */
+function chosen(id){
+ const v=M.vision(),s=v.services.find(x=>x.id===id);
+ if(s)return {name:s.name,on:!!s.inVision,intent:s.intent,service:s};
+ const t=v.services.flatMap(x=>x.treatments||[]).find(x=>x.id===id);
+ return t?{name:t.name,on:!!t.selected,intent:t.intent,treatment:t}:null;
+}
+function askStatus(id){
+ if(!host.canWrite())return;
+ const x=chosen(id);if(!x)return;
+ const now=x.on?x.intent:'remove',find=cmd=>page.querySelector('[data-v-action="'+cmd+'"][data-v-id="'+root.CSS.escape(id)+'"]');
+ choose('When would you offer '+x.name.toLowerCase()+'?',statusChoices,now,value=>{
+  if(value!==now)setStatus(id,value,()=>(find('status')||find('status-add'))?.focus({preventScroll:true}));
+ });
+}
+/* Tapping a service opens what she expects: its products, or its treatments where it has several kinds (Build 44). There is no page in between. */
+function openService(id){
+ let x=chosen(id);if(!x?.service)return;
+ if(!x.on){
+  if(!host.canWrite())return;
+  M.intent(id,'open');host.toast(x.name+' added to your vision.');x=chosen(id);
+ }
+ const s=x.service,target=M.productTargets(M.vision()).find(t=>t.service===id);
+ if(!s.group && s.treatments?.length && s.intent!=='later'){paint('treatments',id);return}
+ if(!target){redraw();askStatus(id);return}
+ paint(target.id==='skin' && workspace && facial?(filter.path?'facialDiscovery':'facialApproach'):'personalize',target.id);
+}
+function openTreatment(id){
+ let x=chosen(id);if(!x?.treatment)return;
+ if(!x.on){
+  if(!host.canWrite())return;
+  M.intent(id,'open');host.toast(x.name+' added to your vision.');x=chosen(id);
+ }
+ if(x.intent==='later'){redraw();askStatus(id);return}
+ paint('personalize',id);
+}
 /* Her vision as her world: each service in it with what she saved for it, and anything saved for a service no longer in it. */
 function visionWorld(v){
  const inVision=v.services.filter(s=>s.inVision),ids=new Set(inVision.map(s=>s.id));
  const withKind=sid=>{const kinds=new Map(host.discover({service:sid}).items.map(i=>[i.id,i.productKind||'']));return (v.collection.byService[sid]?.items||[]).map(i=>({...i,productKind:kinds.get(i.id)||''}))};
  return [inVision.map(s=>({service:s,items:withKind(s.id)})),Object.keys(v.collection.byService).filter(sid=>!ids.has(sid)).flatMap(withKind)];
 }
-let visionReturn=null,serviceOrigin='define';
+let visionReturn=null;
 function visionButton(id){
  return '<button type="button" class="mmv-vision-pill" data-open-vision aria-label="Build My Vision" aria-describedby="'+id+'"><img src="/images/ember/default.svg" alt="" width="33" height="35"><span>Build My Vision</span><span id="'+id+'" data-vision-count role="status"></span></button>';
 }
@@ -113,7 +149,8 @@ function visionInNotes(sheet){
 function paint(next,id,back=false,keepScroll=false){
  const v=M.vision();if(!stages.includes(next))next='welcome';
  /* In the workspace the list of services is home (Build 42): no welcome page in front of it, and an empty vision returns to it. */
- if(workspace && next==='welcome')next='define';
+ if(workspace && (next==='welcome'||next==='service'))next='define';
+ if(next==='treatments' && !v.services.some(s=>s.id===id && s.inVision && !s.group && s.treatments?.length))next='define';
  if(next==='offerings' && !v.services.some(s=>s.inVision) && !savedPicks(v).length)next='define';
  if(next==='facialDiscovery' && !['hands-on','device-assisted','hybrid'].includes(filter.path))next='facialApproach';
  if(['facialApproach','facialDiscovery'].includes(next)){
@@ -124,16 +161,15 @@ function paint(next,id,back=false,keepScroll=false){
  if(['service','menuCategory'].includes(next)&&!v.services.some(s=>s.id===id))next=next==='service'?'define':'prices';
  if(['personalize','workspace','ownedChoice','customChoice','model','compare'].includes(next)){const ts=M.productTargets(v);id=M.find(v,id)?id:ts[0]?.id||''}
  if(next==='offerings' && stage!=='offerings' && page)visionReturn={stage,active,scroll:root.scrollY,query,priceFilter,openBrands:Array.from(page.querySelectorAll('[data-device-brand][open]'),el=>el.dataset.deviceBrand)};
- if(next==='service' && stage!=='service')serviceOrigin=stage==='offerings' && page?'offerings':'define';
  if(active!==id){query='';priceFilter='';catalogScroll=0}
  const same=stage===next&&page&&page.isConnected;
  if(stage==='celebrate'&&next!=='celebrate')leaveCeremony();
  stage=next;active=id||'';persistNav();
  layer.classList.toggle?.('mmc-ceremony-mode',stage==='celebrate');
- host.setSegs(layer,(menuEntry||collectionEdit||stage==='myMenu')?0:3,['welcome','kits','kitPreview','define','service'].includes(stage)?0:(['facialApproach','facialDiscovery','workspace','ownedChoice','customChoice','personalize','products','model','compare'].includes(stage))?1:stage==='review'||stage==='celebrate'?3:2);
+ host.setSegs(layer,(menuEntry||collectionEdit||stage==='myMenu')?0:3,['welcome','kits','kitPreview','define','treatments','service'].includes(stage)?0:(['facialApproach','facialDiscovery','workspace','ownedChoice','customChoice','personalize','products','model','compare'].includes(stage))?1:stage==='review'||stage==='celebrate'?3:2);
  const tag=layer.querySelector('.c-flow-tag');
  if(tag){
-  const previewable=['facialApproach','facialDiscovery','define','service','workspace','ownedChoice','customChoice','model','compare','personalize','products','review','prices','value','menuCategory'].includes(stage);
+  const previewable=['facialApproach','facialDiscovery','define','treatments','service','workspace','ownedChoice','customChoice','model','compare','personalize','products','review','prices','value','menuCategory'].includes(stage);
   if(workspace && !['myMenu','celebrate','offerings'].includes(stage)){
    tag.textContent='';
    if(!workspace.querySelector('.mmv-vision-pill'))workspace.insertAdjacentHTML('beforeend',visionButton('mm-vision-count'));
@@ -143,17 +179,17 @@ function paint(next,id,back=false,keepScroll=false){
    tag.innerHTML=stage==='myMenu'?'':collectionEdit?'My collection':previewable?'<button type="button" class="mmv-vision-link" data-vision-preview aria-label="My collection">My collection</button>':'Your vision';
   }
  }
- const selectionWorkspace=Boolean(workspace && ['define','kits','service'].includes(stage));
+ const selectionWorkspace=Boolean(workspace && ['define','kits'].includes(stage));
  if(workspace){
   const toolbar=workspace.querySelector('.c-flow-top');
   let back=toolbar.querySelector('.mmv-nav-back');
-  const backTo={kits:['define','Back to services'],service:serviceOrigin==='offerings'?['offerings','Back to my vision']:['define','Back to services'],facialApproach:['define','Back to services'],facialDiscovery:['facialApproach','Change approach']}[stage];
+  const backTo={kits:['define','Back to services'],treatments:['define','Back to services'],facialApproach:['define','Back to services'],facialDiscovery:inBrand()?['brands','All brands']:['facialApproach','Change approach']}[stage];
   if(backTo && !back){
    back=root.document.createElement('button');
    back.type='button';
    back.className='mmv-nav-back';
    back.textContent='‹';
-   back.addEventListener('click',()=>paint(back.dataset.destination,'',true));
+   back.addEventListener('click',()=>goBack(back.dataset.destination));
    toolbar.prepend(back);
   }
   if(backTo){
@@ -162,7 +198,7 @@ function paint(next,id,back=false,keepScroll=false){
  }
  const html=stage==='myMenu'?treatmentMenu.render(v):
    stage==='celebrate' && workspace?root.MMCandleCeremony.render(host,{
-    litId:'menu',kicker:'Candle 01 complete',heading:'Your vision is saved.',
+    litId:'menu',brand:'/images/medspa-milestone-header.png',kicker:'Candle 01 complete',heading:'Your vision is saved.',
     description:'Let’s turn your picks into services your clients can book.',road:host.logic.road(host.guide()),guided:true,
     actions:C.action('Open My Menu','open-menu','',{primary:true})+C.action('Maybe later','pause','',{text:true})
    }):stage==='offerings'?root.MMFacialDraft.menu(v,C,...visionWorld(v)):stage==='facialApproach'?facial.approach():
@@ -183,6 +219,17 @@ function paint(next,id,back=false,keepScroll=false){
   if(stage==='celebrate'){page.classList.add('mmc-ceremony-page');leaveCeremony();disposeCeremony=root.MMCandleCeremony.mount(page,layer,host)}
  }
  if(stage==='personalize')applyFilters();
+ /* Equipment opens on its first brand, so the page is never a stack of closed rows (Build 44). After that her own opening and closing stands. */
+ if(stage==='facialDiscovery' && !filter.devicesSeen){
+  const first=page.querySelector('[data-device-brand]');
+  if(first){filter.devicesSeen=true;if(!page.querySelector('[data-device-brand][open]'))first.open=true}
+ }
+}
+/* Inside a skincare brand, Back means the list of brands; anywhere else in Discover it means the approach. */
+function inBrand(){return !!filter.brand && (filter.shelf||(filter.path==='device-assisted'?'equipment':'skincare'))==='skincare'}
+function goBack(destination){
+ if(destination==='brands'){filter.brand='';filter.category='';filter.batch=1;paint('facialDiscovery','skin',true);return}
+ paint(destination,'',true);
 }
 function movePref(delta){
  const v=M.vision(),ts=M.productTargets(v),i=ts.findIndex(x=>x.id===active),n=i+delta;
@@ -443,8 +490,7 @@ layer.addEventListener('click',ev=>{
  }
  if(cmd==='world-add'){
   /* From her vision, straight to what that service can use. */
-  const target=M.productTargets(M.vision()).find(x=>x.service===id);
-  paint(target?.id==='skin' && workspace && facial?(filter.path?'facialDiscovery':'facialApproach'):target?'personalize':'service',target?.id||id);return;
+  openService(id);return;
  }
  if(cmd==='manage-device'){
   const device=savedPicks(M.vision()).find(p=>p.id===id);
@@ -495,7 +541,7 @@ layer.addEventListener('click',ev=>{
  if(stage==='facialApproach' && cmd==='facial-path'){
   if(!['hands-on','device-assisted','hybrid'].includes(id))return;
   if(host.canWrite())M.write('setApproaches','skin',id==='hybrid'?['hands-on','device-assisted']:[id]);
-  filter.path=id;filter.shelf='';filter.openBrands=[];filter.brand='';filter.category='';filter.batch=1;
+  filter.path=id;filter.shelf='';filter.openBrands=[];filter.devicesSeen=false;filter.brand='';filter.category='';filter.batch=1;
   host.keep('facials:browse',id);
   paint('facialDiscovery','skin');return;
  }
@@ -507,7 +553,8 @@ layer.addEventListener('click',ev=>{
   if(!['skincare','equipment'].includes(id)||b.getAttribute('aria-pressed')==='true')return;
   if(id==='skincare')filter.openBrands=Array.from(page.querySelectorAll('[data-device-brand][open]'),el=>el.dataset.deviceBrand);
   filter.shelf=id;redraw();
-  if(id==='equipment')for(const el of page.querySelectorAll('[data-device-brand]'))el.open=filter.openBrands?.includes(el.dataset.deviceBrand)||false;
+  if(id==='equipment' && filter.openBrands?.length)for(const el of page.querySelectorAll('[data-device-brand]'))el.open=filter.openBrands.includes(el.dataset.deviceBrand);
+  if(!b.closest('.fd-shelf-switch'))root.scrollTo?.(0,0);
   page.querySelector('.fd-shelf-switch [aria-pressed="true"]')?.focus({preventScroll:true});
   return;
  }
@@ -656,16 +703,12 @@ layer.addEventListener('click',ev=>{
  }
  if(cmd==='status-add'){
   if(!host.canWrite())return;
-  const name=M.vision().services.find(s=>s.id===id)?.name||'Service';
+  const name=chosen(id)?.name||'Service';
   M.intent(id,'open');redraw();host.toast(name+' added to your vision.');
   page.querySelector('[data-v-action="status"][data-v-id="'+root.CSS.escape(id)+'"]')?.focus({preventScroll:true});return;
  }
  if(cmd==='status'){
-  if(!host.canWrite())return;
-  const v=M.vision(),s=v.services.find(x=>x.id===id);if(!s)return;
-  choose('When would you offer '+s.name.toLowerCase()+'?',statusChoices,s.inVision?s.intent:'remove',value=>{
-   if(value!==(s.inVision?s.intent:'remove'))setStatus(id,value,()=>(page.querySelector('[data-v-action="status"][data-v-id="'+root.CSS.escape(id)+'"]')||page.querySelector('[data-v-action="status-add"][data-v-id="'+root.CSS.escape(id)+'"]'))?.focus({preventScroll:true}));
-  });return;
+  askStatus(id);return;
  }
  if(stage==='facialDiscovery' && (cmd==='brand-pick'||cmd==='type-pick')){
   const options=facial.pickerOptions(M.vision(),filter),brands=cmd==='brand-pick';
@@ -704,7 +747,9 @@ layer.addEventListener('click',ev=>{
  if(cmd==='view-money'||cmd==='view-build'||cmd==='view-need'){
   persistNav();busy=true;exitWorkspace(()=>{host.showTab(cmd==='view-money'?'money':'build');if(cmd==='view-need')host.openNeed(id)});return;
  }
- if(cmd==='service'){paint('service',id);return}
+ if(cmd==='discover-back'){goBack(inBrand()?'brands':'facialApproach');return}
+ if(cmd==='service'){if(workspace)openService(id);else paint('service',id);return}
+ if(cmd==='treatment'){openTreatment(id);return}
  if(cmd==='target'){paint('personalize',id);return}
  if(cmd==='pref-next'){movePref(1);return}
  if(cmd==='pref-back'){if(stage==='personalize')paint('workspace',active,true);else movePref(-1);return}

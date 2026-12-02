@@ -119,6 +119,18 @@ function service(v,id,workspace=false){
    s.confirmation==='reported'?note('Confirm requirements for your license before committing.'):'')+details+
   foot(target?'Explore products & equipment':'Back to services',target?'first-product':'define',target&&!workspace?'define':'');
 }
+/* A service with several kinds of treatment (laser, injectables, body): the same cards as the services list, one level in. */
+function treatments(v,id){
+ const s=arr(v.services).find(x=>x.id===id);
+ if(!s)return define(v);
+ const cards=arr(s.treatments).map(t=>`<article class="mmv-status-card" data-intent="${e(t.selected?t.intent:'remove')}">
+  <button type="button" class="mmv-status-detail" data-v-action="treatment" data-v-id="${e(t.id)}" aria-label="${e((t.selected?'Options for ':'Add ')+t.name)}">
+   ${scene(t)}<strong>${e(t.name)}</strong>${t.selected?'<span aria-hidden="true">›</span>':''}
+  </button>
+  ${t.selected?statusPill(t.id,t.name,t.intent):`<button type="button" class="mmv-status-add" data-v-action="status-add" data-v-id="${e(t.id)}" aria-label="Add ${e(t.name)} to my vision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>`}
+ </article>`).join('');
+ return title('Your services',s.name,'Tap + on each one you would offer.')+`<div class="mmv-grid mmv-service-grid">${cards}</div>`;
+}
 function purchaseContext(v,x,g) {
  const shop=host.guide().shop;
  const needId=g?.need || host.knowledge?.treatments?.find(t=>t.id===x.id)?.need;
@@ -417,7 +429,7 @@ function celebrate(){
   actions:proceed+action('View my vision','review','',{text:true})
  });
 }
-function render(stage,v,id,brandId,modelId,section,editing=false,selectionWorkspace=false){if(stage==='celebrate')return celebrate();const pages={welcome:()=>welcome(v),kits:()=>kits(v,selectionWorkspace),kitPreview:()=>kitPreview(v,id),define:()=>define(v,selectionWorkspace),service:()=>service(v,id,selectionWorkspace),menuCategory:()=>menuCategory(v,id,editing),workspace:()=>workspace(v,id,editing),ownedChoice:()=>personalChoice(v,id,true),customChoice:()=>personalChoice(v,id,false),model:()=>deviceDetail(v,id,modelId),compare:()=>comparison(v,id,editing),personalize:()=>personalize(v,id,editing),products:()=>brandProducts(v,id,brandId),prices:()=>serviceMenu(v),value:()=>value(v,id),review:()=>review(v,section),celebrate};return `<div class="mmv-content">${(pages[stage]||pages.welcome)()}</div>`}
+function render(stage,v,id,brandId,modelId,section,editing=false,selectionWorkspace=false){if(stage==='celebrate')return celebrate();const pages={welcome:()=>welcome(v),kits:()=>kits(v,selectionWorkspace),kitPreview:()=>kitPreview(v,id),define:()=>define(v,selectionWorkspace),treatments:()=>treatments(v,id),service:()=>service(v,id,selectionWorkspace),menuCategory:()=>menuCategory(v,id,editing),workspace:()=>workspace(v,id,editing),ownedChoice:()=>personalChoice(v,id,true),customChoice:()=>personalChoice(v,id,false),model:()=>deviceDetail(v,id,modelId),compare:()=>comparison(v,id,editing),personalize:()=>personalize(v,id,editing),products:()=>brandProducts(v,id,brandId),prices:()=>serviceMenu(v),value:()=>value(v,id),review:()=>review(v,section),celebrate};return `<div class="mmv-content">${(pages[stage]||pages.welcome)()}</div>`}
 return {render,offerDetails,collection,modelData,components:C};
 }
 root.MMCandle01Views={create};

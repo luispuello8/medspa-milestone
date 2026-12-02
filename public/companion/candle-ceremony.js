@@ -68,6 +68,7 @@ function render(host,o={}){
  const e=host.esc||escFallback, id='mmc-'+(++serial), reduced=!!host.reduceMotion;
  const soundAvailable=typeof (root.AudioContext||root.webkitAudioContext)==='function';
  return '<section class="mmc-ceremony" data-mmc-ceremony data-motion="'+(reduced?'still':'full')+'" aria-labelledby="'+id+'-heading">'+
+ (o.brand?'<p class="mmc-brand"><img src="'+e(o.brand)+'" alt="Medspa Milestone" width="313" height="186"></p>':'')+
  '<div class="mmc-scene">'+candleArt(id)+'<div class="mmc-scene-tools">'+
  (!reduced?'<button type="button" class="mmc-tool" data-mmc-skip>Skip animation</button>':'')+
  (soundAvailable?'<button type="button" class="mmc-tool" data-mmc-sound aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg><span data-mmc-sound-label>Play soft sound</span></button>':'')+

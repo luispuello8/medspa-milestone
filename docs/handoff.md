@@ -4,6 +4,21 @@
 
 
 
+
+## Build 44 · Claude: no Service options page, and the founder's notes on Build 43 (December 2)
+
+The founder, on Build 43: "this screen needs to be removed at once... if they click facials they expect the facials not this screen", plus notes on Discover, My service vision, the celebration and the treatment editor. No engine, guide or library change.
+
+- **The Service options page is gone from the workspace.** `openService(id)` in `candle-01.js`: tapping a service (card, or `world-add`) adds it if needed and opens what it has. Facials opens its approach or Discover. A service with one product group (microneedling, peels) opens its products. A service with several kinds (laser, injectables, body) opens a new stage, `treatments`: the same plus and status cards as the services list, one level in (`treatment`, `openTreatment`). `paint('service')` in the workspace becomes `define`; the page still exists outside the workspace. `chosen(id)` and `askStatus(id)` work for a service or a treatment.
+- **What the page carried, and where it went.** Status: the card's label, and Change on My service vision (the row now opens the status sheet). License: one Ember note at the end of My service vision when a service needs confirming, and a caution line under a service she marked outside her scope. "What this involves": the line under a service with nothing chosen ("What it takes: ..."). Facial treatment timing (signature, hydro, LED...) has no screen now; Discover's Skincare and Equipment cover what she picks.
+- **Discover.** Back is contextual: inside a skincare brand it returns to the brand list (`inBrand`, `goBack`); otherwise to the approach. On desktop the back button sits beside the title (`.fd-back`, `discover-back`) and the top-bar one is hidden. The page ends with a next step (`.fd-next`): hybrid on Skincare says "Next: choose your equipment"; everything else says Build My Vision. "Continue planning my services" is gone. Equipment opens with its first brand open (`filter.devicesSeen`).
+- **Build My Vision is fixed on desktop** (bottom right, in view while she scrolls), as on phones.
+- **My service vision ends as a moment, with one choice.** The "Your menu" count card is now Ember, "Your dream is taking shape." and one button, "Create my dream menu". "Add another service" is a row at the end of the list.
+- **The vision celebration is its own screen** in the workspace: fixed, edge to edge, over the top bar and bottom bar (`.mm-services.mmc-ceremony-mode` in `candle-ceremony.css`), with the logo in ivory (`render({ brand })`) and the candle picture masked so no square edge shows. ChatGPT: your ceremony's markup and motion are unchanged.
+- **Treatment editor:** price and visit length sit side by side under the name (`.fa-pair`), beside the preview on desktop.
+- **Open, from the founder, not built:** a way to change the career path she chose in the assessment from the Services list; My Menu guiding her from quick-add suggestions to her own signature service and then packages.
+- **Checked:** 475 of 475 tests; browser walks at 375, 768 and 1280 px with no page errors.
+
 ## Build 43 · Claude: my own review of Builds 41 and 42 before the founder tests (December 2)
 
 The founder asked me to double check before he tests. I walked Services to My Menu again at 375, 768 and 1280 px and fixed what I found. No engine, guide or library change.

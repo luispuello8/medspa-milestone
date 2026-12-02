@@ -1058,3 +1058,35 @@ button.fd-filter-icon {flex:none;margin-left:auto;padding:0;cursor:pointer;borde
 @media(min-width:900px) {.mmv-grid.mmv-service-grid:has(.mmv-status-card) {grid-auto-rows:1fr;}}
 /* Nothing shows through under the action bar of My service vision while it is pinned. */
 @media(max-width:799px) {.mm-services .fa-cart-summary {box-shadow:0 -3px 14px #4d342214,0 14px 0 2px #faf7f2;}.mm-services .fa-cart-layout {margin-bottom:16px;}}
+
+/* ==== Build 44: no Service options page; Discover back, next step and Build My Vision in view ==== */
+.fd-back {display:none;}
+.fd-next {display:grid;gap:10px;justify-items:center;margin-top:8px;padding:22px 0 6px;border-top:1px solid #eadfd2;text-align:center;}
+.fd-next p {margin:0;color:var(--ink-2);font:italic 400 16px/1.4 var(--serif);}
+.fd-next .mmv-primary {max-width:420px;}
+.fa-cart-lines .fa-world-scope {margin:10px 0 0;padding:9px 12px;border-radius:10px;background:#f8ecdf;color:#6d4322;font:500 13px/1.45 var(--sans);}
+.fa-cart-lines .fa-world-license {display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#f5ece3;color:var(--ink-2);font:400 14px/1.45 var(--sans);}
+.fa-world-license img {flex:none;}
+@media (min-width:900px) {
+  /* On desktop the back button sits beside the title, where she looks for it. */
+  .mm-services:has(.fd-content) .c-flow-top .mmv-nav-back {display:none;}
+  .fd-content .fd-head {display:flex;align-items:center;gap:14px;}
+  .fd-back {display:inline-flex;align-items:center;gap:6px;flex:none;min-height:40px;padding:6px 16px 6px 12px;border:1.5px solid #c9a0ad;border-radius:999px;background:#fff9f4;color:#82465d;font:650 13px/1 var(--sans);box-shadow:0 2px 8px #6b443326;cursor:pointer;}
+  .fd-back span {font:400 20px/0.8 var(--sans);}
+  .fd-back:focus-visible {outline:2px solid var(--mmv-deep);outline-offset:2px;}
+  /* Build My Vision stays in view while she scrolls, as it does on a phone. */
+  .mm-services > .mmv-vision-pill {position:fixed;z-index:19;left:auto;right:max(24px,calc((100vw - 1180px)/2));bottom:calc(92px + var(--safe-b));margin:0;transform:none;align-self:auto;}
+  .mm-services:has(> .mmv-vision-pill) {padding-bottom:84px;}
+}
+@media (min-width:1280px) {.mm-services > .mmv-vision-pill {bottom:calc(20px + var(--safe-b));}}
+/* My service vision ends as a moment with Ember and one choice. */
+.fa-cart-lines .fa-world-add.fa-world-service {width:100%;margin:12px 0 0;padding:16px 18px;border:1.5px dashed #d8c3b4;border-radius:16px;background:#fffdf9;}
+.fa-dream {justify-items:center;text-align:center;background:linear-gradient(180deg,#fbf1e2,#f6ecea);border-color:#ead9c4;}
+.fa-dream h2 {margin:0;font:500 26px/1.15 var(--serif);letter-spacing:-.01em;color:var(--mmv-deep);}
+.fa-dream p {margin:0;max-width:30ch;}
+.fa-dream-ember {display:block;width:88px;height:88px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 5px #fff6ea,0 6px 18px #b98f4a33;}
+.fa-dream-button {display:flex;align-items:center;justify-content:center;gap:10px;}
+.fa-dream-button img {flex:none;width:30px;height:30px;padding:2px;border-radius:50%;background:#fff6ea;object-fit:contain;}
+@media(max-width:799px) {.fa-dream {background:#fffdf9;}.fa-dream .fa-dream-ember {display:none;}.fa-dream .fa-dream-button {flex:1;}}
+/* Treatment editor: price and visit length side by side under the name. */
+.fa-layout .fa-pair {display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end;}
