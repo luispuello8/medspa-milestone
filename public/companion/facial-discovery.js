@@ -121,13 +121,13 @@
       const selector='<div class="fd-shelf-switch" role="group" aria-label="Browse facial supplies">'+
         action('Skincare','facial-shelf','skincare',{pressed:!equipment})+action('Equipment','facial-shelf','equipment',{pressed:equipment})+'</div>';
       const inBrand=!equipment && !!filter.brand;
-      /* The next step sits where she finishes reading (Build 44). Hybrid means skincare and a machine, so skincare leads to equipment. */
+      /* Hybrid means skincare and a machine, so skincare leads to equipment (Build 44). Build My Vision is the one button that stays in view on every Services screen (Build 46). */
       const next=path.id==='hybrid' && !equipment
         ? '<p>A hybrid facial pairs skincare with a machine.</p>'+action('Next: choose your equipment','facial-shelf','equipment',{primary:true})
-        : '<p>'+(path.id==='hybrid'?'Skincare and equipment chosen?':'Done choosing?')+' See everything together.</p><button type="button" class="mmv-primary" data-open-vision>Build My Vision</button>';
+        : '';
       return '<div class="mmv-content fd-content"><header class="mmv-head fd-head"><button type="button" class="fd-back" data-v-action="discover-back"><span aria-hidden="true">‹</span> '+(inBrand?'All brands':'Approach')+'</button><h1>Facials <span>· Discover</span></h1></header>'+
         selector+(equipment?devices(catalog):skincare(vision,filter,catalog))+
-        '<div class="fd-next">'+next+'</div></div>';
+        (next?'<div class="fd-next">'+next+'</div>':'')+'</div>';
     }
     function collectedProducts() {
       const saved=model.vision().collection.byService.skin?.items || [];

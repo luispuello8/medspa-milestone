@@ -1091,3 +1091,39 @@ button.fd-filter-icon {flex:none;margin-left:auto;padding:0;cursor:pointer;borde
 @media(max-width:799px) {.fa-dream {background:#fffdf9;}.fa-dream .fa-dream-ember {display:none;}.fa-dream .fa-dream-button {flex:1;}}
 /* Treatment editor: price and visit length side by side under the name. */
 .fa-layout .fa-pair {display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end;}
+
+/* ==== Build 46: one Build My Vision button that stays in view; modern buttons; quick remove ==== */
+.mmv-primary {min-height:52px;border-radius:14px;background:#7c3f58;font-size:15px;letter-spacing:.01em;box-shadow:0 8px 20px #5b2a3f2e;}
+.mmv-primary:hover {background:#6c3349;}
+.mmv-button {min-height:46px;border-radius:14px;font-size:14px;}
+/* A sheet's way back is a soft filled button, not an outlined box. */
+.vm-card > .mmv-button[data-act=close],.fd-detail > .mmv-button[data-act=close] {min-height:52px;border:0;background:#f3e6ea;color:#6d3550;font-size:15px;}
+.vm-card > .mmv-button[data-act=close]:hover,.fd-detail > .mmv-button[data-act=close]:hover {background:#ecd9df;}
+.fd-next .mmv-primary {background:#f3e6ea;color:#6d3550;box-shadow:none;}
+.fd-next .mmv-primary:hover {background:#ecd9df;}
+.mm-services > .mmv-vision-pill {
+  left:50%;right:auto;transform:translateX(-50%);justify-content:center;gap:10px;
+  width:min(420px,calc(100vw - 32px));min-height:54px;padding:6px 14px 6px 8px;
+  border:0;border-radius:16px;background:#7c3f58;color:#fff;font:650 15.5px/1.1 var(--sans);letter-spacing:.01em;
+  box-shadow:0 10px 26px #5b2a3f47,0 2px 6px #5b2a3f2e;
+}
+.mm-services > .mmv-vision-pill img {width:36px;height:36px;padding:2px;box-sizing:border-box;border-radius:50%;background:#fff6ee;object-fit:contain;}
+.mm-services > .mmv-vision-pill [data-vision-count] {min-width:26px;height:26px;background:#fff;color:#7c3f58;font-size:13px;}
+.mm-services > .mmv-vision-pill:hover,.mm-services > .mmv-vision-pill:active {background:#6c3349;}
+.mm-services > .mmv-vision-pill:focus-visible {outline:2px solid #7c3f58;outline-offset:3px;}
+.mm-services:has(> .mmv-vision-pill) {margin-bottom:66px;}
+@media (min-width:900px) {
+  /* On desktop it rides the bottom of the page, centred under the content. */
+  .mm-services > .mmv-vision-pill {position:sticky;z-index:19;left:auto;right:auto;transform:none;align-self:center;bottom:calc(92px + var(--safe-b));margin:28px auto 0;}
+  .mm-services:has(> .mmv-vision-pill) {margin-bottom:0;padding-bottom:calc(92px + var(--safe-b));}
+}
+/* The bottom bar is centred at every width, so the button always rides just above it. */
+@media (min-width:1280px) {.mm-services > .mmv-vision-pill {bottom:calc(92px + var(--safe-b));}}
+.mmv-status-remove {position:absolute;right:12px;bottom:10px;display:grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid #e2d3c8;border-radius:50%;background:#fffaf4;color:#9a6f7c;cursor:pointer;transition:transform .14s ease,background-color .16s ease,color .16s ease;}
+.mmv-status-remove::after {content:'';position:absolute;inset:-5px;}
+.mmv-status-remove svg {width:18px;height:18px;}
+.mmv-status-remove:hover {background:#f7e9ec;border-color:#d9b9c3;color:#7c3f58;}
+.mmv-status-remove:active {transform:scale(.92);}
+.mmv-status-remove:focus-visible {outline:2px solid var(--mmv-deep);outline-offset:2px;}
+@media (min-width:701px) {.mmv-status-remove {right:14px;bottom:14px;width:40px;height:40px;}}
+@media (prefers-reduced-motion:reduce) {.mmv-status-remove {transition:none;}}

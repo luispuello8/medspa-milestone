@@ -139,13 +139,6 @@ function updateVisionCount(v){
   badge.setAttribute('aria-label',count+' in your vision');
  }
 }
-function visionInNotes(sheet){
- if(!workspace)return;
- const panel=sheet.querySelector('.c-panel');
- panel.insertAdjacentHTML('beforeend',visionButton('mm-vision-notes-count'));
- updateVisionCount(M.vision());
- panel.querySelector('.mmv-vision-pill').addEventListener('click',()=>host.closeThen(sheet,()=>workspace.querySelector('.mmv-vision-pill')?.click()));
-}
 function paint(next,id,back=false,keepScroll=false){
  const v=M.vision();if(!stages.includes(next))next='welcome';
  /* In the workspace the list of services is home (Build 42): no welcome page in front of it, and an empty vision returns to it. */
@@ -603,7 +596,7 @@ layer.addEventListener('click',ev=>{
  if(stage==='facialDiscovery' && (cmd==='facial-device-add'||cmd==='facial-device-detail')){
   const read=()=>host.discover({service:'skin',approaches:['device-assisted']}).items.find(item=>item.kind==='system' && item.id===id);
   const device=read();if(!device)return;
-  if(cmd==='facial-device-detail'){visionInNotes(host.openSheet(device.name,facial.deviceNotes(device)));return}
+  if(cmd==='facial-device-detail'){host.openSheet(device.name,facial.deviceNotes(device));return}
   if(!device.need || !host.canWrite())return;
   const save=()=>{
    if(!host.canWrite())return;
@@ -701,6 +694,20 @@ layer.addEventListener('click',ev=>{
   if(t)paint(workspace && facial && t.service==='skin' && t.group==='skincare'?'facialApproach':'personalize',t.id);
   return;
  }
+ if(cmd==='quick-remove'){
+  /* One tap, no question; Undo puts it back with the treatments it had. */
+  if(!host.canWrite())return;
+  const x=chosen(id);if(!x?.on)return;
+  const was=x.intent,kids=(x.service?.treatments||[]).filter(t=>t.selected).map(t=>[t.id,t.intent]);
+  M.intent(id,'remove');redraw();
+  page.querySelector('[data-v-action="status-add"][data-v-id="'+root.CSS.escape(id)+'"]')?.focus({preventScroll:true});
+  host.toast(x.name+' removed from your vision.','Undo',()=>{
+   if(!host.canWrite())return;
+   M.intent(id,was);for(const [kid,value] of kids)M.intent(kid,value);
+   redraw();
+  });
+  return;
+ }
  if(cmd==='status-add'){
   if(!host.canWrite())return;
   const name=chosen(id)?.name||'Service';
@@ -737,7 +744,6 @@ layer.addEventListener('click',ev=>{
   const discovery=stage==='facialDiscovery' ? {brand:brand.name,collectButton:facial.collectButton(id,!!v.collection.byService.skin?.items.some(item=>item.id===id))} : null;
   const sheet=host.openSheet(offer.name,V.offerDetails({...offer,brandName:brand.name},discovery),!discovery);
   if(discovery){
-   visionInNotes(sheet);
    const collect=sheet.querySelector('[data-v-action="facial-item"]');
    collect.addEventListener('click',()=>toggleFacialItem(id,collect));
   }

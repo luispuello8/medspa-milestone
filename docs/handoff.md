@@ -6,6 +6,18 @@
 
 
 
+
+## Build 46 · Claude: one Build My Vision button that stays in view, modern buttons, quick remove (the founder, December 2)
+
+The founder, on Builds 44 and 45: "all I wanted was the button Build My Vision to be sticky"; on the product notes sheet, "Build My Vision should just be there, or Back to equipment, but all these buttons are antiquated"; on the services list, "add a way to quick remove just like we can quick add".
+
+- **One Build My Vision button.** `.mm-services > .mmv-vision-pill` is restyled as a wide filled button (Ember, label, count) and is the only Build My Vision control on every Services screen. Phones and tablets: fixed, centred above the bottom bar. Desktop: `position:sticky`, centred under the content, above the bottom bar. The second button at the end of Discover (`.fd-next`, Build 44) is gone; `.fd-next` now appears only for Hybrid on the skincare shelf ("Next: choose your equipment"), as a soft filled button.
+- **Sheets carry one way out.** `visionInNotes` is removed: product and equipment notes no longer get their own Build My Vision pill. The close button of a notes sheet is a soft filled button.
+- **Buttons.** Base `.mmv-primary` (52px, 14px radius, 15px text, deeper plum) and `.mmv-button` (46px, 14px radius) changed in `candle-01.css`; rules with their own sizes (chips, segments) are untouched.
+- **Quick remove.** A selected service or treatment card has a minus button (`.mmv-status-remove`, action `quick-remove`) where the plus was. One tap removes it with no question; the message offers Undo, which restores the status and the treatments that were selected. The status picker still offers "Not included" with its confirmation.
+
+Not in this build, asked the same day: My Menu in the look of the founder's mockup (blended with the current simple menu), fewer buttons at the end of My Menu, and the treatment editor's "Menu details" (native selects, three buttons). Those are next.
+
 ## Build 45 · Claude: Discover's back button above the title on desktop (the founder, December 2)
 
 The founder, on Build 44: "all brand above all". On desktop `.fd-back` is now the first thing in `.fd-head`, above "Facials · Discover" and left-aligned with it, on the brand list and inside a brand. One CSS rule; phones are unchanged.

@@ -16,6 +16,32 @@
   },
   "builds": [
     {
+      "build": 46,
+      "date": "2026-12-02",
+      "by": "Claude",
+      "title": "Build My Vision stays in view, and quick remove",
+      "review": "founder",
+      "engine": "1.7.24",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.16",
+      "whatsNew": [
+        "There is one Build My Vision button now. It is a wide filled button that stays at the bottom of every Services screen while you scroll, on a phone and on a computer. The second one at the end of Discover is gone.",
+        "Product and equipment notes have one button: the way back.",
+        "Buttons are cleaner: filled, rounder and a little larger.",
+        "A selected service has a minus button where the plus was. One tap removes it, and the message offers Undo."
+      ],
+      "toTest": [
+        "Open Services, Facials, pick an approach and scroll through the products and the equipment. Build My Vision should always be in view, once.",
+        "Tap a product or a machine to read its notes. You should see one button.",
+        "On the services list, tap the minus on a selected service. It should leave at once. Tap Undo in the message: it should come back as it was."
+      ],
+      "known": [
+        "Changing the career path you chose in the assessment from the Services list is not built yet.",
+        "My Menu does not yet lead you from suggestions to your own signature service and then packages.",
+        "Microneedling, peels, laser, injectables and body still open the older product screens."
+      ]
+    },
+    {
       "build": 45,
       "date": "2026-12-02",
       "by": "Claude",
