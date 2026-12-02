@@ -33,7 +33,7 @@
     var services = launchIds.filter(function (s) { return SERVICES[s]; }).map(function (s) { return SERVICES[s]; });
     var laterNames = g.menu ? g.menu.later.map(function (m) { return m.name; }) : [];
     var role = ROLES[a.role] || '';
-    var returnUrl = input.returnUrl || 'https://app.medspamilestone.com/assessment';
+    var returnUrl = input.returnUrl || api.returnUrl('', input.sample);
     var owner = (name || 'Your practice') + (state ? ' / ' + state : '');
     var done = g.areas.filter(function (x) { return x.done; });
     var open = g.areas.filter(function (x) { return !x.done; });
@@ -186,7 +186,7 @@
         { type: 'check', title: 'What date does my insurance start?', text: 'Ask your insurer to confirm the treatments, the address and the first day of cover in writing.' },
         { type: 'check', title: 'Are my business papers and opening money in order?', text: 'Finish the filings that apply to your practice. On page {{money}}, add up the bills due before opening and check you can still keep cash for the first month.' },
         { type: 'box', tone: 'blush', label: 'Choosing your first appointment', text: 'Check when the room, insurance and supplies will all be ready. Then leave time to set up the room and test booking and payment.' },
-        { type: 'qr', url: returnUrl, title: 'Open your plan', text: 'Tick steps, change dates and download a fresh copy of this guide whenever your plan moves.' },
+        { type: 'qr', url: returnUrl, title: 'Open your plan', text: 'Open this link in the browser where you saved your plan to revisit your guide and services.' },
         { type: 'para', small: true, text: 'Planning guidance, not professional approval. Prepared ' + fmt(g.asOf, true) + ' from the answers and progress in your plan.' }
       ]
     });
@@ -194,7 +194,11 @@
     return { title: (name ? name + '’s' : 'Your') + ' opening guide', owner: owner, templateVersion: VERSION, asOf: g.asOf, pages: pages };
   }
 
-  var api = { VERSION: VERSION, model: model };
+  function returnUrl(hostname, sample) {
+    var origin = hostname === 'test.medspamilestone.com' ? 'https://test.medspamilestone.com' : 'https://app.medspamilestone.com';
+    return origin + (sample ? '/companion?sample=1' : '/companion?from=guide');
+  }
+  var api = { VERSION: VERSION, model: model, returnUrl: returnUrl };
   root.MMGuideReport = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof globalThis === 'object' ? globalThis : this);

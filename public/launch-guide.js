@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.20'; // Chemical peel preferences now share the existing professional peel shelf.
+  var VERSION = '1.7.21'; // Read-only starting service and published local example for the assessment guide.
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var AREA_PACE_DAYS = 14; // how long one open candle usually takes, for the honest read of her opening date (companion.js says "about two weeks each")
   var arr = function (v) { return Array.isArray(v) ? v : []; };
@@ -1950,6 +1950,27 @@
     var g = built(obj(input));
     return arr(g.vision.offerings).filter(function (o) { return o.uses.some(function (u) { return u.id === id; }); }).map(function (o) { return { id: o.id, label: o.label, kind: o.kind }; });
   }
+  function assessmentPreview(input) {
+    var k = input.knowledge, answers = obj(input.answers), g = built(input);
+    var selected = arr(answers.services).map(function (id) {
+      return g.vision.services.find(function (s) { return s.id === id && s.inVision; });
+    }).filter(Boolean);
+    if (!selected.length) return null;
+    var stateNames = { AL:'Alabama', AK:'Alaska', AZ:'Arizona', AR:'Arkansas', CA:'California', CO:'Colorado', CT:'Connecticut', DE:'Delaware', DC:'District of Columbia', FL:'Florida', GA:'Georgia', HI:'Hawaii', ID:'Idaho', IL:'Illinois', IN:'Indiana', IA:'Iowa', KS:'Kansas', KY:'Kentucky', LA:'Louisiana', ME:'Maine', MD:'Maryland', MA:'Massachusetts', MI:'Michigan', MN:'Minnesota', MS:'Mississippi', MO:'Missouri', MT:'Montana', NE:'Nebraska', NV:'Nevada', NH:'New Hampshire', NJ:'New Jersey', NM:'New Mexico', NY:'New York', NC:'North Carolina', ND:'North Dakota', OH:'Ohio', OK:'Oklahoma', OR:'Oregon', PA:'Pennsylvania', RI:'Rhode Island', SC:'South Carolina', SD:'South Dakota', TN:'Tennessee', TX:'Texas', UT:'Utah', VT:'Vermont', VA:'Virginia', WA:'Washington', WV:'West Virginia', WI:'Wisconsin', WY:'Wyoming' };
+    var service = selected[0], candidates = arr(k.menuPrices).filter(function (r) {
+      return r.service === service.id && answers.region && stateNames[r.state] === answers.region &&
+        Number.isFinite(r.amount) && r.amount > 0 && /^https:\/\//.test(r.source) && isDate(r.checkedOn) &&
+        (!r.treatment || service.treatments.some(function (t) { return t.id === r.treatment; }));
+    });
+    var example = candidates[0] || null;
+    var treatment = example ? service.treatments.find(function (t) { return t.id === example.treatment; }) : service.treatments[0];
+    var record = treatment && arr(k.treatments).find(function (t) { return t.id === treatment.id; });
+    var base = serviceOf(k, service.id);
+    var needId = (record && record.need) || serviceGroupNeed(base);
+    var need = g.shop.needs.find(function (n) { return n.id === needId; });
+    return { service:service.id, name:service.name, intent:service.intent, title:treatment ? treatment.name : service.name,
+      image:(treatment && treatment.image) || service.image, example:example, need:need ? {id:need.id,title:need.title,estimate:need.buy && need.buy.estimate} : null };
+  }
   function scenario(input, options) {
     var offers = built(obj(input)).vision.offerings, visits = obj(obj(options).visits);
     var totalCents = 0, lines = [], unpriced = [];
@@ -2278,5 +2299,5 @@
     };
   }
 
-  return { VERSION: VERSION, FORMAT: FORMAT, newer: newer, fit: oneQuestion(fit), fitAll: oneQuestion(fitAll), relief: oneQuestion(relief), attention: oneQuestion(attention), transition: oneQuestion(transition), discover: oneQuestion(discover), emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, saveVision: saveVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setApproaches: setApproaches, collect: collect, collectState: collectState, setOffering: setOffering, removeOffering: removeOffering, offeringState: offeringState, suggestions: oneQuestion(suggestions), acceptSuggestion: acceptSuggestion, dependents: oneQuestion(dependents), scenario: oneQuestion(scenario), setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: oneQuestion(preview), previewOpening: oneQuestion(previewOpening), setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
+  return { VERSION: VERSION, FORMAT: FORMAT, newer: newer, fit: oneQuestion(fit), fitAll: oneQuestion(fitAll), relief: oneQuestion(relief), attention: oneQuestion(attention), transition: oneQuestion(transition), discover: oneQuestion(discover), emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, saveVision: saveVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setApproaches: setApproaches, collect: collect, collectState: collectState, setOffering: setOffering, removeOffering: removeOffering, offeringState: offeringState, suggestions: oneQuestion(suggestions), acceptSuggestion: acceptSuggestion, dependents: oneQuestion(dependents), assessmentPreview: oneQuestion(assessmentPreview), scenario: oneQuestion(scenario), setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: oneQuestion(preview), previewOpening: oneQuestion(previewOpening), setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
 });

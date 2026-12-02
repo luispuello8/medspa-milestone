@@ -128,6 +128,9 @@
     return sample();
   }
   var state = load();
+  var guideEntry = /[?&]from=(assessment|guide)(?:&|$)/.test(location.search);
+  if (guideEntry && !real) { location.replace('/assessment'); return; }
+  if (guideEntry) tab = 'openingGuide';
   var ui = (function () { try { var u = JSON.parse(localStorage.getItem(UI_KEY)); if (u && typeof u === 'object') return { resume: u.resume && typeof u.resume === 'object' ? u.resume : {}, kept: u.kept && typeof u.kept === 'object' ? u.kept : {}, swiped: !!u.swiped, sky: u.sky === 'day' || u.sky === 'dusk' ? u.sky : '' }; } catch (e) { /* first visit */ } return { resume: {}, kept: {}, swiped: false, sky: '' }; })();
   function saveUi() { try { localStorage.setItem(UI_KEY, JSON.stringify(ui)); } catch (e) { /* not essential */ } }
   var savedTimer = 0;
@@ -1482,7 +1485,7 @@
       var work = plan ? copy(plan.work) : { tasks: {}, vendors: {}, costs: {}, purchases: {}, digital: {}, docs: {}, routines: {}, team: [], custom: [], inbox: [], calendar: [], seq: 0 }, canonical = null;
       try { if (A) A.prepareWork(state.answers, work); canonical = M.build(state.answers, work).canonical || null; } catch (err) { canonical = null; }
       var currentGuide=guide();
-      var model = R.model({ answers: state.answers, guide: currentGuide, canonical: canonical, firstName: real ? state.firstName || '' : '', sample: !real, returnUrl: 'https://app.medspamilestone.com/assessment' });
+      var model = R.model({ answers: state.answers, guide: currentGuide, canonical: canonical, firstName: real ? state.firstName || '' : '', sample: !real, returnUrl: window.MMGuideReport.returnUrl(window.location.hostname, !real) });
       await addVisionPicksToGuide(model,currentGuide.vision);
       var data=P.buildGuide(model);
       saveFile(data, 'application/pdf', real ? 'medspa-milestone-opening-guide.pdf' : 'medspa-milestone-example-guide.pdf'); toast('Your opening guide is in your downloads.');
@@ -1496,7 +1499,7 @@
     return '<section class="c-card p-card"><header class="c-card-head"><h2>Calendar</h2><span>' + (g.openingAssumed ? 'No opening date yet' : 'Opening ' + esc(fmt(g.openingDate, 'short'))) + '</span></header>' + (soon.length ? soon.map(agendaRow).join('') : '<p class="c-muted p-empty">Your dates appear once your launch menu is set.</p>') + '<button type="button" class="p-add" data-act="calendar">Open my calendar' + CHEV + '</button></section>' +
       '<section class="c-card p-card p-req"><header class="c-card-head"><h2>Requirements</h2><span>' + cs.onFile + ' of ' + cs.total + ' on file</span></header><div class="p-reqbar" aria-hidden="true">' + g.comply.filter(function (c) { return c.status !== 'na'; }).map(function (c) { return '<i class="' + (c.status === 'onfile' ? (c.expired || c.dueSoon ? 'is-warn' : 'is-on') : '') + '"></i>'; }).join('') + '</div><p class="c-muted">Licenses, insurance and agreements for your services. We keep the list and your dates. Only your board, insurer or adviser can confirm them.</p>' + (cs.attention ? '<p class="s-warn">' + cs.attention + ' renewal ' + C.plural(cs.attention, 'date') + ' ' + (cs.attention === 1 ? 'needs' : 'need') + ' a look.</p>' : '') + '<button type="button" class="p-add" data-act="requirements">Open my requirements' + CHEV + '</button></section>' +
       teamCard(g) +
-      '<section class="c-card p-card"><header class="c-card-head"><h2>Documents</h2></header><button type="button" class="p-add" data-pdf><span>Download my opening guide (PDF)</span>' + CHEV + '</button><p class="s-fine">Your plan as it stands today, to print or share with an adviser.</p></section>' +
+      '<section class="c-card p-card"><header class="c-card-head"><h2>Documents</h2></header>' + (real ? '<button class="p-add" type="button" data-act="tab" data-v="openingGuide">View my opening guide ' + CHEV + '</button>' : '') + '<button type="button" class="p-add" data-pdf><span>Download my opening guide (PDF)</span>' + CHEV + '</button><p class="s-fine">Your plan as it stands today, to print or share with an adviser.</p></section>' +
       onlineCard();
   }
 
@@ -1531,9 +1534,37 @@
     slot.querySelector('svg').innerHTML = saved ? '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>' : '<path d="M4 12h16v2H4zM4 13 2 9M9 14v5h6v-5M6 21h12"/>';
   }
   var servicesEntry;
+  function refreshIntroBudget() {
+    refresh();
+    var budget = stage.querySelector('.og-budget');
+    if (budget) budget.open = true;
+  }
+  function changeIntroTiming(intent) {
+    var item = G.assessmentPreview(engineInput());
+    if (!item || item.intent === intent || !host.canWrite()) return;
+    host.change(function (plan) { return G.setIntent(plan, GK, item.service, intent, today()); });
+    refreshIntroBudget();
+    stage.querySelector('.og-budget [aria-pressed="true"]')?.focus();
+  }
+  function openingGuideView() {
+    var result=G.assessmentPreview(engineInput()), vision=guide().vision;
+    var example=result && result.example, need=result && result.need;
+    var image=result && result.image;
+    var cover=image && image.src.startsWith('/images/') ? '<img class="og-photo" alt="'+esc(image.alt||'')+'" src="'+esc(image.src)+'">' : '';
+    var details=result ? '<section class="og-service">'+cover+'<div><p class="c-eyebrow">From your '+esc(result.name.toLowerCase())+' choice</p><h2>'+esc(result.title)+'</h2>'+
+      (example?'<p>Published menu example · <strong>'+money2(example.amount)+'</strong> · '+esc(example.label)+' in '+esc(example.city)+', '+esc(example.state)+'</p><p class="og-source">'+esc(example.basis)+' · Checked '+esc(example.checkedOn)+' · <a href="'+esc(example.source)+'" target="_blank" rel="noopener noreferrer">Published menu ↗</a></p>':
+        '<p>We don’t have a verified menu price in your state for this service yet. You can set your own price in My Menu.</p>')+'</div></section>' : '';
+    var budget=state.answers.budget && window.MMModel?.label('budget',state.answers.budget);
+    return '<article class="og-intro"><header><p class="c-eyebrow">Your assessment '+(state.firstName?'· '+esc(state.firstName):'')+'</p><h1>Your opening guide is ready.</h1><p>Your answers are saved. Start with your services, then turn your choices into a menu you can price.</p></header>'+
+      details+(result && !vision.saved?'<details class="og-budget"><summary>Plan the timing and budget</summary><p>'+(budget?'Your assessment budget: '+esc(budget)+'. ':'')+'Your timing applies to '+esc(result.name)+'.'+(need?.estimate!=null?' Your estimate for '+esc(need.title)+': '+money2(need.estimate)+'.':'')+'</p>'+
+      '<button class="c-text" data-act="intro-keep" aria-pressed="'+(result.intent==='open')+'">Keep for opening</button><button class="c-text" data-act="intro-later" aria-pressed="'+(result.intent==='later')+'">Plan for later</button>'+
+      (need?'<button class="c-text" data-act="intro-estimate">My estimate for '+esc(need.title)+'</button>':'')+'</details>':'')+
+      '<div class="og-actions"><button class="c-btn" data-act="'+(vision.saved?'service-menu':'menu')+'">'+(vision.saved?'Open My Menu':'Build my service vision')+'</button><button class="c-btn is-quiet" data-pdf><span>Download my opening guide (PDF)</span></button></div></article>';
+  }
   function render() {
     syncMenuTab(guide().vision.saved);
-    if (tab === 'services' || tab === 'myMenu') {
+    if (tab === 'openingGuide' && real) stage.innerHTML=openingGuideView();
+    else if (tab === 'services' || tab === 'myMenu') {
       var workspace = document.createElement('section');
       workspace.className = 'mm-services';
       workspace.setAttribute('aria-label', tab === 'myMenu' ? 'My Menu' : 'Services');
@@ -1564,6 +1595,12 @@
   }
   function show(next) {
     if (next === tab) { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
+    if (tab === 'openingGuide' && guideEntry) {
+      var url = new URL(location.href);
+      url.searchParams.delete('from');
+      history.replaceState(history.state, '', url);
+      guideEntry = false;
+    }
     var run = function () { tab = next; render(); window.scrollTo(0, 0); };
     if (document.startViewTransition && !reduce) document.startViewTransition(run); else run();
   }
@@ -1627,6 +1664,12 @@
       });
     }); }
   var ACTIONS = {
+    'intro-keep': function () { changeIntroTiming('open'); },
+    'intro-later': function () { changeIntroTiming('later'); },
+    'intro-estimate': function () {
+      var item=G.assessmentPreview(engineInput());
+      if(item?.need) window.MMVisionMoney.planning(host,item.need.id,refreshIntroBudget);
+    },
     tab: function (v) { if (stack.length) { var top = stack[stack.length - 1]; closeThen(top, function () { if (stack.length) ACTIONS.tab(v); else show(v); }); return; } show(v); },
     close: function () { close(); },
     about: aboutSheet,

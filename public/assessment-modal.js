@@ -63,7 +63,7 @@
     if (e.data.persisted === true) {
       // Both pages share the same storage; navigate to the real plan once, not a second assessment.
       openingPlan = true;
-      window.location.assign('/assessment');
+      window.location.assign(e.data.openingGuide === true ? '/companion?from=assessment' : '/assessment');
       return;
     }
     // Storage can be blocked. Expand the same live frame rather than losing unsaved answers.

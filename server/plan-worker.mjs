@@ -146,7 +146,7 @@ export function createPlanReport(raw,{asOf,origin,unverified=false}={}){
  let guide=null,guidePdf="";
  try{
   guide=globalThis.MMGuide.build({answers:snapshot.answers,progress:snapshot.work?.guide,knowledge:globalThis.MMGuideKnowledge,asOf});
-  guidePdf=globalThis.MMPdf.buildGuide(globalThis.MMGuideReport.model({answers:snapshot.answers,guide,canonical:plan,firstName:snapshot.firstName||"",returnUrl}));
+  guidePdf=globalThis.MMPdf.buildGuide(globalThis.MMGuideReport.model({answers:snapshot.answers,guide,canonical:plan,firstName:snapshot.firstName||"",returnUrl:globalThis.MMGuideReport.returnUrl(new URL(returnUrl).hostname,false)}));
  }catch(error){console.error("Opening guide unavailable:",error?.name||"Error");guide=null;guidePdf="";}
  return {plan,pdf,snapshot,returnUrl,filename:"medspa-milestone-launch-plan.pdf",guide,guidePdf,guideFilename:"medspa-milestone-opening-guide.pdf"};
 }
@@ -181,6 +181,10 @@ async function issue(env,id,email,targetView="results"){
 export const PRODUCT_PATHS=["/assessment","/assessment.html","/companion","/companion.html","/try","/try.html"];
 export default {async fetch(req,env,ctx){
  const url=new URL(req.url),path=url.pathname;
+ // The test home stays on the assessment. This entry exercises the real landing page on the same test origin.
+ if(path==="/landing" && env.PLAN_ORIGIN==="https://test.medspamilestone.com" && req.method==="GET"){
+  return env.ASSETS.fetch(new Request(new URL("/",url),{headers:req.headers}));
+ }
  // The marketing site leads to the app and never serves the product itself. A link from an email keeps its #access part: browsers carry it across.
  if(env.APP_ORIGIN&&env.APP_ORIGIN!==url.origin&&req.method==="GET"&&PRODUCT_PATHS.includes(path))return new Response(null,{status:302,headers:{Location:env.APP_ORIGIN+path+url.search,"Cache-Control":"no-store"}});
  if(env.APP_HOME&&(path==="/"||path==="/index.html")&&req.method==="GET")return new Response(null,{status:302,headers:{Location:env.APP_HOME,"Cache-Control":"no-store"}});

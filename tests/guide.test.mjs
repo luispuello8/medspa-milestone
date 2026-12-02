@@ -277,3 +277,18 @@ test('the assessment page loads the guide before the workspace', () => {
   assert.deepEqual([...order].sort((a, b) => a - b), order);
   assert.ok(html.includes('/launch-guide.css'));
 });
+
+test('opening guide shows a selected service and only a published example from her state', () => {
+  const progress = G.begin(null, TODAY);
+  const before = structuredClone(progress);
+  const preview = (region, services) => G.assessmentPreview({ answers: answers({region, services}), progress, knowledge: K, asOf: TODAY });
+  const match = preview('Rhode Island', ['skin']);
+  assert.equal(match.service, 'skin');
+  assert.equal(match.example.state, 'RI');
+  assert.equal(match.example.service, match.service);
+  assert.ok(K.menuPrices.some(r => r.id === match.example.id && r.source === match.example.source));
+  assert.ok(match.image.src);
+  assert.equal(preview('Alaska', ['skin']).example, null);
+  assert.equal(preview('Rhode Island', []), null);
+  assert.deepEqual(progress, before);
+});

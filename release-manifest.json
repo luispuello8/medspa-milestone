@@ -16,6 +16,28 @@
   },
   "builds": [
     {
+      "build": 24,
+      "date": "2026-12-01",
+      "by": "ChatGPT",
+      "title": "From your assessment to your opening guide and service vision",
+      "review": "founder",
+      "engine": "1.7.21",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-01.library.13",
+      "whatsNew": [
+        "Finish the assessment to see your personalized opening guide and download the PDF.",
+        "Explore a first service based on your answers and see a published price example when your state is covered.",
+        "Carry your choices into Services and return to your guide from My Practice."
+      ],
+      "toTest": [
+        "Start on /landing, finish the assessment and download the guide.",
+        "Open your service vision, check your selected services and revisit the guide from My Practice."
+      ],
+      "known": [
+        "Published menu examples are available for selected services and states."
+      ]
+    },
+    {
       "build": 23,
       "date": "2026-12-01",
       "by": "ChatGPT",

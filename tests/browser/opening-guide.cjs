@@ -1,0 +1,91 @@
+// PW points to a node_modules directory containing playwright-core.
+const { chromium } = require(require.resolve('playwright-core', { paths: [process.env.PW || process.cwd()] }));
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const origin = process.env.PREVIEW_URL || 'http://localhost:4274';
+const local = new URL(origin).hostname === 'localhost';
+const assetRoot = path.resolve(__dirname, '../../public');
+
+async function journey(browser, embedded) {
+  const width = embedded ? 375 : 1280;
+  const ctx = await browser.newContext({ viewport: { width, height: 812 }, reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.setDefaultTimeout(9000);
+  if (local) {
+    await ctx.route(origin + '/**', async route => {
+      const name = new URL(route.request().url()).pathname;
+      if (name.startsWith('/api/')) return route.fulfill({status:503, json:{available:false}});
+      const file = name === '/landing' ? 'index.html' : name.slice(1) + (path.extname(name) ? '' : '.html');
+      try { await route.fulfill({path:path.join(assetRoot,file)}); }
+      catch { await route.fulfill({status:404,body:''}); }
+    });
+    await ctx.route('https://**', route => route.abort());
+  }
+  await page.goto(origin + (embedded ? '/landing' : '/assessment'));
+  let form = page;
+  if (embedded) {
+    await page.locator('a[data-bridge-cta]:visible').first().click();
+    form = page.frameLocator('dialog iframe');
+  }
+  const submit = form.locator('[data-action="continue"]');
+  await submit.first().waitFor();
+  for (let i = 0; i < 8; i++) {
+    for (const group of await form.locator('#app .choices').all()) {
+      const preferred = group.locator('[data-value="esthetician"],[data-value="skin"]').first();
+      if (await preferred.count()) {
+        if (await preferred.getAttribute('aria-pressed') !== 'true') await preferred.click();
+      } else if (!await group.locator('[aria-pressed="true"]').count()) await group.locator('button').first().click();
+    }
+    for (const s of await form.locator('#app select').all()) {
+      const target = embedded ? 'Rhode Island' : 'Alaska';
+      if (await s.locator('option').filter({hasText:target}).count()) await s.selectOption({label:target});
+      else await s.selectOption({index:1});
+    }
+    await submit.click();
+  }
+  await page.waitForURL('**/companion?from=assessment');
+  const intro = page.locator('.og-intro');
+  await intro.waitFor();
+  assert.equal(await page.evaluate(() => MMCompanionHost.isSample()), false);
+  assert.match(await intro.innerText(), embedded ? /North Providence/ : /verified menu price in your state/);
+  assert.equal(await intro.locator('.og-photo').evaluate(img => img.complete && img.naturalWidth > 0), true);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  if (process.env.SHOT_DIR) await page.screenshot({path:path.join(process.env.SHOT_DIR, embedded ? 'opening-guide-phone.png' : 'opening-guide-desktop.png')});
+  await intro.locator('summary').click();
+  await intro.locator('[data-act=intro-later]').click();
+  assert.equal(await intro.locator('[data-act=intro-later]').getAttribute('aria-pressed'),'true');
+  await intro.locator('[data-act=intro-keep]').click();
+  const downloaded = page.waitForEvent('download');
+  await intro.locator('[data-pdf]').click();
+  const pdf = await downloaded;
+  assert.match(pdf.suggestedFilename(),/opening-guide\.pdf$/);
+  const bytes = await fs.readFile(await pdf.path());
+  assert.equal(bytes.subarray(0,4).toString(),'%PDF');
+  await intro.getByRole('button',{name:'Build my service vision'}).click();
+  await page.locator('[data-v-action=know]').click();
+  await page.locator('.mmv-card.is-selected').first().waitFor();
+  assert.match(await page.locator('.mmv-card.is-selected').allTextContents().then(v=>v.join(' ')),/Facials/);
+  await page.locator('.c-nav [data-v=practice]').click();
+  await page.getByRole('button',{name:'View my opening guide'}).click();
+  await intro.waitFor();
+  await page.goto(origin+'/assessment');
+  await page.waitForURL('**/companion');
+  assert.deepEqual(errors,[]);
+  console.log('PASS', embedded ? 'phone landing and popup' : 'desktop direct assessment', '→ guide → PDF → Services → My Practice → returning plan');
+  await ctx.close();
+}
+(async () => {
+  const browser = await chromium.launch({channel:process.env.PW_CHANNEL || 'chrome'});
+  try {
+    await journey(browser,true);
+    await journey(browser,false);
+    const page=await browser.newPage();
+    if(!local){
+      await page.goto(origin+'/companion?from=guide');
+      await page.waitForURL('**/assessment');
+    }
+  } finally { await browser.close(); }
+})().catch(err=>{console.error(err);process.exitCode=1;});

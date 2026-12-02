@@ -11,7 +11,7 @@
   "main": "./server/plan-worker.mjs",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
-  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*", "/assessment.html", "/assessment", "/", "/index.html"] },
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*", "/landing", "/assessment.html", "/assessment", "/", "/index.html"] },
   "d1_databases": [
     { "binding": "DB", "database_name": "medspa-milestone-plan-staging", "database_id": "bc72d440-d784-400f-ac49-82b5d00b2b22", "migrations_dir": "server/migrations" }
   ],

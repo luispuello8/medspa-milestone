@@ -1185,3 +1185,23 @@ h1:focus, h2:focus, .c-panel:focus, .c-opts:focus, #stage:focus { outline: none;
 .o-acts { display: grid; gap: 8px; padding-bottom: 8px; }
 .p-online .s-fine { padding-bottom: 8px; }
 [data-pdf] { cursor: pointer; }
+
+/* First visit after the personal assessment. */
+.og-intro { max-width: 48rem; margin: 0 auto; padding: clamp(16px,4vw,46px) clamp(12px,3vw,32px) 6rem; }
+.og-intro h1 { margin: .25em 0; font: 500 clamp(2rem,5vw,3.5rem)/1.1 var(--serif); color: #613249; }
+.og-intro p { line-height: 1.5; }
+.og-intro header > p:last-child { max-width: 52ch; color: var(--ink-2); }
+.og-service { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(12px,3vw,24px); background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: clamp(12px,3vw,22px); margin: 1.3rem 0 .75rem; }
+.og-service > div:only-child { grid-column: 1/-1; }
+.og-photo { width: clamp(74px,21vw,146px); aspect-ratio: 4/5; border-radius: 12px; object-fit: cover; }
+.og-service h2 { font: 500 clamp(1.35rem,3vw,2rem)/1.15 var(--serif); margin: .25em 0; }
+.og-service p { margin: .35em 0; }
+.og-source { font-size: .8rem; color: var(--ink-2); }
+.og-source a, .og-budget button { color: #7a3e58; }
+.og-budget { border-bottom: 1px solid var(--line); padding: .6rem 0; }
+.og-budget summary { cursor: pointer; font-weight: 600; padding: .5em 0; }
+.og-budget button { min-height: 44px; margin-right: 6px; }
+.og-budget button[aria-pressed="true"] { background: #f5e6eb; border-radius: 8px; }
+.og-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
+.og-actions .c-btn { flex: 1 1 13rem; width: auto; }
+.og-actions .c-btn:first-child { background: #82435e; color: white; }

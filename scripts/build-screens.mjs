@@ -40,9 +40,14 @@ async function walk(name, viewport, phone) {
     await answer(page); await page.locator('[data-action="continue"]').click(); await wait(page, 550);
   }
   await wait(page, 2200); await snap('result', 'The result after the questionnaire', true);
-  await page.waitForURL('**/companion', { timeout: 20000 }).catch(() => {});
-  if (!/\/companion/.test(page.url())) { const go = page.locator('a[href*="companion"], [data-action="open-plan"], .btn').first(); await go.click().catch(() => {}); await page.waitForURL('**/companion', { timeout: 15000 }).catch(() => {}); }
+  await page.waitForURL('**/companion*', { timeout: 20000 }).catch(() => {});
+  if (!/\/companion/.test(page.url())) { const go = page.locator('a[href*="companion"], [data-action="open-plan"], .btn').first(); await go.click().catch(() => {}); await page.waitForURL('**/companion*', { timeout: 15000 }).catch(() => {}); }
   await page.waitForLoadState('networkidle'); await wait(page, 1500);
+  if (await page.locator('.og-intro').count()) {
+    await snap('opening-guide', 'Your personal opening guide', true);
+    await page.locator('.c-nav [data-v="today"]').click();
+    await page.locator('.t-today').waitFor();
+  }
   await snap('today', 'Today, first screen'); await snap('today-full', 'Today, whole page', true);
   for (const tab of ['journey', 'build', 'money', 'practice']) { await page.locator('[data-act="tab"][data-v="' + tab + '"]').first().click(); await wait(page, 900); await snap(tab, tab[0].toUpperCase() + tab.slice(1), true); }
   await page.locator('[data-act="tab"][data-v="today"]').first().click(); await wait(page, 600);
