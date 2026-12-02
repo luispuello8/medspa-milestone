@@ -16,6 +16,36 @@
   },
   "builds": [
     {
+      "build": 47,
+      "date": "2026-12-02",
+      "by": "Claude",
+      "title": "My Menu in the new look",
+      "review": "founder",
+      "engine": "1.7.24",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.16",
+      "whatsNew": [
+        "My Menu follows your mockup, blended with the simple menu: Ember at the top, a count of services, packages and add-ons, each service as its own section with Add service, and each treatment as a card with its picture, time, price and a pencil.",
+        "A suggestion sits inside its service. Add it as it is, change it first, or leave it.",
+        "One sentence near the top says what could come next: a suggestion first, then a service of your own, then packages, then completing your menu.",
+        "Packages have their own section, marked optional.",
+        "The end of the page has one main button, Add to My Menu. Complete my menu is a quiet row under it. My vision moved to the top left.",
+        "The treatment editor has no dropdowns. Type of treatment is a row of choices under the name, and Ready or Draft is a switch."
+      ],
+      "toTest": [
+        "Open My Menu from your vision. Add the suggested facial, then tap Add service under Facials and create one of your own. Watch the sentence near the top change.",
+        "Tap Add package, create one, and check it lands under Packages.",
+        "Tap Client preview: you should see the menu your clients would see. Tap Back to my menu.",
+        "Tap Complete my menu, then Unlock menu."
+      ],
+      "known": [
+        "From your mockup, not built yet: Add to a package and Add add-ons inside the service editor. That is the next piece.",
+        "From your mockup, left out on purpose: the typical price range for your area (we only hold single published examples, not area ranges) and a price range per service (the plan stores one price).",
+        "Changing the career path you chose in the assessment from the Services list is not built yet.",
+        "Microneedling, peels, laser, injectables and body still open the older product screens."
+      ]
+    },
+    {
       "build": 46,
       "date": "2026-12-02",
       "by": "Claude",

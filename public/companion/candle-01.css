@@ -1127,3 +1127,16 @@ button.fd-filter-icon {flex:none;margin-left:auto;padding:0;cursor:pointer;borde
 .mmv-status-remove:focus-visible {outline:2px solid var(--mmv-deep);outline-offset:2px;}
 @media (min-width:701px) {.mmv-status-remove {right:14px;bottom:14px;width:40px;height:40px;}}
 @media (prefers-reduced-motion:reduce) {.mmv-status-remove {transition:none;}}
+
+/* ==== Build 47: the editor's choices are chips and toggles, not dropdowns; one tidy row of ways out ==== */
+.fa-chips {display:flex;flex-wrap:wrap;gap:8px;}
+.fa-draft .fa-chips button {min-height:40px;padding:8px 14px;border:1px solid #dccfc6;border-radius:999px;background:#fffdf9;color:#5d4650;font:600 13.5px/1.2 var(--sans);cursor:pointer;}
+.fa-draft .fa-chips [aria-pressed=true] {background:#7c3f58;border-color:#7c3f58;color:#fff;}
+.fa-draft .fa-seg {display:inline-flex;flex-wrap:nowrap;gap:0;justify-self:start;padding:4px;border-radius:14px;background:#f1e8e2;}
+.fa-draft .fa-seg button {min-height:38px;border:0;border-radius:10px;background:transparent;color:#6b5560;}
+.fa-draft .fa-seg [aria-pressed=true] {background:#fff;color:#6d3550;box-shadow:0 1px 4px #5b2a3f26;}
+.fa-use {display:grid;gap:4px;font-size:.8rem;}
+.fa-draft footer {gap:6px 14px;padding-top:4px;}
+.fa-draft footer [data-save] {flex:1 1 100%;}
+.fa-draft footer [data-act=close]::before {content:'\2039\00a0';}
+.fa-draft footer [data-remove] {margin-left:auto;color:#9a4a3c;}

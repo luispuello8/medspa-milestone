@@ -7,6 +7,22 @@
 
 
 
+
+## Build 47 · Claude: My Menu as her working menu; the editor without dropdowns (the founder, December 2)
+
+The founder sent a four-phone mockup ("can we build something like this, this is a nice UI"), then: "I love the concept that you have too, simple, but I like the screenshots, so it is a blend of solutions". On the end of My Menu: "a lot of buttons all clustered up". On the editor's Menu details: "I love this because it focuses on the type of treatment, it just needs to come together". Earlier the same day: My Menu should lead from a suggestion she can add or ignore, to her own signature service by Add service, and then to packages, "teaching them by guiding".
+
+**My Menu (`treatment-menu.js`, `treatment-menu.css`).** `render` now chooses between two views:
+
+- `studio(vision,locked)`, the default: "My Menu" with Ember, a counts strip (services, packages, add-ons), one sentence on what could come next (`nextIdea`: suggestion, then her own service, then packages, then complete), a section per service with its count and its own "+ Add service" (`menu-add-service`), compact cards (`card`: picture, name, time | price, pencil), the suggestion for that service inside its section as a dashed card she can add, change first or leave, one main green button "Add to My Menu", a Packages section with "+ Add package" (`menu-add-package`) and a line saying packages are optional, and "Complete my menu" as one quiet row with Ember. A completed menu shows the same cards without the adding controls, and "Unlock menu".
+- `clientMenu(vision)`, behind "Client preview": the centred menu with the practice name, as before.
+
+"＋ Add more" and "View my vision" are gone from the end of the page; "‹ My vision" sits top left, where a back button belongs. The Add to menu sheet picks the service with chips instead of a native select. No engine change: the same `setOffering`, `completeMenu`, `unlockMenu` calls.
+
+**Editor (`facial-draft.js`).** No native selects: "Type of treatment" is a row of chips right under the name (it was a select inside the "Menu details" disclosure, which is removed), "On my menu" is a two-way toggle (Ready for my menu, Still a draft), and "Use in this service" on a product is a two-way toggle. Each sets a hidden input with the old name (`visit`, `status`, `data-role`) and fires `input`, so saving is unchanged. Footer: Save on its own line, Back at the left, Remove at the right.
+
+Not built from the mockup, on purpose: "Typical range, based on similar medspas in your area" (we hold single published examples, not area ranges, and only verified data goes on screen), a price range per service (the plan stores one price; that is a plan-format change to decide first), and the bell, profile and bottom-bar restyle (app-wide chrome). The mockup's "Add to a package" and "Add add-ons" inside the service editor are the next piece. `tests/browser/*.py` still describe older screens.
+
 ## Build 46 · Claude: one Build My Vision button that stays in view, modern buttons, quick remove (the founder, December 2)
 
 The founder, on Builds 44 and 45: "all I wanted was the button Build My Vision to be sticky"; on the product notes sheet, "Build My Vision should just be there, or Back to equipment, but all these buttons are antiquated"; on the services list, "add a way to quick remove just like we can quick add".

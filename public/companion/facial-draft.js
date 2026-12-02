@@ -81,29 +81,33 @@
     for(const [key,ref] of refs)if(!options.some(o=>o.id===key))options.push({id:key,name:ref.name||key,detail:ref.unavailable?'Unavailable in the library':'Missing from your plan',missing:true});
     const order=new Map([...refs.keys()].map((key,index)=>[key,index]));
     options.sort((a,b)=>(order.get(a.id)??Infinity)-(order.get(b.id)??Infinity));
+    const chip=(value,text,on)=>'<button type="button" data-chip="'+e(value)+'" aria-pressed="'+on+'">'+e(text)+'</button>';
     function choice(o,i){
       const ref=refs.get(o.id),required=idea?.uses.some(u=>u.id===o.id && u.why==='needs');
       const upgrade=ref?.upgrade;
-      const role=allowUpgrades?'<div class="tm-role"'+(ref?'':' hidden')+'><label>Use in this service<select data-role><option value="included">Included</option><option value="optional"'+(upgrade?' selected':'')+'>Optional add-on</option></select></label><label '+(upgrade?'':'hidden')+' data-extra-price>Upgrade price ($)<input type="number" step=".01" min="0" max="10000000" value="'+(upgrade?.amount??'')+'"></label></div>':'';
+      const role=allowUpgrades?'<div class="tm-role"'+(ref?'':' hidden')+'><div class="fa-use"><span>Use in this service</span><input type="hidden" data-role value="'+(upgrade?'optional':'included')+'"><div class="fa-chips fa-seg" role="group" aria-label="Use in this service">'+chip('included','Included',!upgrade)+chip('optional','Optional add-on',!!upgrade)+'</div></div><label '+(upgrade?'':'hidden')+' data-extra-price>Upgrade price ($)<input type="number" step=".01" min="0" max="10000000" value="'+(upgrade?.amount??'')+'"></label></div>':'';
       const arrange=composite?'':'<span class="tm-arrange" '+(ref?'':'hidden')+'><button type="button" data-step="-1" aria-label="Move '+e(o.name)+' earlier">↑</button><button type="button" data-grip aria-label="Drag to reorder '+e(o.name)+'">⠿</button><button type="button" data-step="1" aria-label="Move '+e(o.name)+' later">↓</button></span>';
       const extraChoices=bundle?(o.uses||[]).filter(u=>u.role==='optional').map(u=>'<label class="tm-bundle-extra"><input type="checkbox" data-bundle-extra="'+e(u.id)+'"'+(ref?.with?.some(w=>w.id===u.id)?' checked':'')+'> Include '+e(u.upgrade?.name||u.name)+'</label>').join(''):'';
       return '<div class="fa-part"'+(i>=5 && !ref?' hidden':'')+'><label class="fa-choice"><input type="checkbox" name="part" value="'+e(o.id)+'"'+(ref?' checked':'')+(required?' disabled':'')+'>'+(o.item?'<span class="fa-pick-thumb" aria-hidden="true">'+ui.pic(o.item)+'</span>':'')+'<span><small>'+e(o.detail)+(required?' · Required for this idea':'')+'</small><strong>'+e(o.name)+'</strong></span></label>'+
         (pack?'<label class="fa-qty"'+(ref?'':' hidden')+'>Quantity<input type="number" min="1" max="20" step="1" value="'+(ref?.qty||1)+'"'+(ref?'':' disabled')+'></label>':'')+role+arrange+(extraChoices?'<div data-bundle-options '+(ref?'':'hidden')+'>'+extraChoices+'</div>':'')+'</div>';
     }
     const choices=options.map(choice).join('');
+    const visitNow=group.treatments.some(t=>t.id===(existing?.visit||starter?.visit))?(existing?.visit||starter?.visit):'';
+    /* The kind of treatment leads the form as chips (the founder, Build 47): no dropdowns, nothing tucked under a disclosure. */
+    const typeField=!idea && !pack && group.treatments.length?'<div class="fa-field"><span>Type of treatment</span><input type="hidden" name="visit" value="'+e(visitNow)+'"><div class="fa-chips" role="group" aria-label="Type of treatment">'+group.treatments.map(t=>chip(t.id,t.name,visitNow===t.id)).join('')+chip('','Decide later',!visitNow)+'</div></div>':'';
+    const draftNow=existing?.status==='draft';
+    const statusField='<div class="fa-field"><span>On my menu</span><input type="hidden" name="status" value="'+(draftNow?'draft':'ready')+'"><div class="fa-chips fa-seg" role="group" aria-label="Menu status">'+chip('ready','Ready for my menu',!draftNow)+chip('draft','Still a draft',draftNow)+'</div></div>';
     const heading=existing?'Edit '+label:caption(kind,service);
     const sheet=host.openSheet(heading,'<div class="fa-draft"><header><p class="mmv-kicker">'+e(group.name)+'</p><h2>'+heading+'</h2>'+(kind==='enhancement'?'<p>An optional extra a client can book with a treatment.</p>':'')+'</header>'+
       '<div class="fa-layout"><form><label class="fa-field">'+kinds[kind]+' name<input name="name" maxlength="60" placeholder="'+e(existing?.label||(service==='skin' && kind==='treatment'?'e.g. Signature Hydrating Facial':'Give it a name'))+'" value="'+e(initialState?.name||idea?.name||starter?.name||'')+'"'+(id?'':' required')+'></label>'+
       /* Price and time sit with the name, so she sets them beside the preview without scrolling past her products (Build 44). */
-      '<div class="fa-pair">'+'<label class="fa-field">'+(pack?'Package price ($)':'Client price ($)')+'<input name="amount" type="number" min="0" max="10000000" step=".01" value="'+(existing?.amount??starter?.amount??'')+'"></label>'+
+      typeField+'<div class="fa-pair">'+'<label class="fa-field">'+(pack?'Package price ($)':'Client price ($)')+'<input name="amount" type="number" min="0" max="10000000" step=".01" value="'+(existing?.amount??starter?.amount??'')+'"></label>'+
       '<label class="fa-field">Visit length (minutes)<input name="minutes" type="number" min="5" max="600" step="1" value="'+(existing?.minutes??starter?.minutes??'')+'"></label></div>'+
       '<fieldset><legend>'+ (pack?'Services in this package':bundle?'Service and upgrades in this visit':'From My Vision')+'</legend>'+choices+'</fieldset>'+
       (!composite?'<button type="button" class="mmv-button" data-shelf-add>＋ Quick add from Vision</button>':'')+
       (options.some(o=>o.item && ui.visualLabel(o.item)==='Illustration only')?'<small class="fa-pick-caption">Includes category illustrations</small>':'')+
       (options.some((o,i)=>i>=5&&!refs.has(o.id))?'<button type="button" class="mmv-text" data-draft-more>See more</button>':'')+
-      '<details class="fa-options"><summary>Menu details</summary>'+
-      (!idea && !pack && group.treatments.length?'<label class="fa-field">Visit type<select name="visit"><option value="">Choose later</option>'+group.treatments.map(t=>'<option value="'+e(t.id)+'"'+((existing?.visit||starter?.visit)===t.id?' selected':'')+'>'+e(t.name)+'</option>').join('')+'</select></label>':'')+
-      '</details><label class="fa-field">Menu status<select name="status"><option value="ready">Ready for menu</option><option value="draft"'+(existing?.status==='draft'?' selected':'')+'>Draft</option></select></label>'+
+      statusField+
       '<button class="mmv-primary" type="submit">Preview '+label+'</button></form>'+
       '<section class="fa-preview" aria-label="'+kinds[kind]+' preview"><div class="fa-scene">'+ui.pic(group.treatments.find(t=>t.id===(existing?.visit||idea?.visit))||group)+'</div><div class="fa-preview-copy"><p class="mmv-kicker">'+kinds[kind]+' preview</p><h3 tabindex="-1"></h3><p class="fa-count"></p><ul></ul></div></section></div>'+
       '<footer><button class="mmv-primary" type="button" data-save hidden>Save '+label+'</button><button class="mmv-button" type="button" data-edit hidden>Edit draft</button>'+
@@ -197,6 +201,14 @@
         host.toast('Choose one service and at least one upgrade or add-on for this visit.');return;
       }
       update();reviewing(true);
+    });
+    /* A chip sets the hidden field beside it and tells the form, so the preview follows. */
+    form.addEventListener('click',event=>{
+      const picked=event.target.closest('[data-chip]');if(!picked)return;
+      const box=picked.parentElement,input=box.previousElementSibling;
+      input.value=picked.dataset.chip;
+      for(const b of box.children)b.setAttribute('aria-pressed',String(b===picked));
+      input.dispatchEvent(new Event('input',{bubbles:true}));
     });
     edit.addEventListener('click',()=>reviewing(false));
     const current=()=>host.canWrite() && (!id || JSON.stringify(host.offeringState(id))===JSON.stringify(initialState));
