@@ -1,5 +1,7 @@
 # Handoff log
 
+Saved picks in the service vision use small thumbnails and short display names. Exact approved images take precedence over labeled category illustrations. Full names remain in Manage picks and in the plan.
+
 ## Build My Vision · saved service overview
 
 The floating Ember button opens the complete vision directly. Selected services, saved products and equipment, and named menu items are visible together. Manage picks opens the collection editor. Creating a treatment, add-on, or package is optional. Complete my vision uses the existing save and candle ceremony directly. Back to browsing restores the previous shelf.

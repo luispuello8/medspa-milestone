@@ -14,17 +14,34 @@
       return '<button type="button" class="fa-menu-row" data-kind="'+c.e(o.kind)+'" data-v-action="edit-offering" data-v-id="'+c.e(o.id)+'">'+photo+'<span><small>'+kinds[o.kind]+'</small><strong>'+c.e(o.label)+'</strong><span>'+c.e(info)+'</span></span><i aria-hidden="true">›</i></button>';
     }).join('');
   }
-  function menu(vision,c,picks){
+  const pickTitles={
+    'prod:circadia-sample':'Pro Sample Kit',
+    'prod:face-reality-barrier-balance-creamy-cleanser':'Barrier Balance Cleanser'
+  };
+  function pickTitle(p,name){
+    if(p.custom)return name;
+    if(p.kind==='system' && p.brandName && name.startsWith(p.brandName+' '))return name.slice(p.brandName.length+1);
+    return pickTitles[p.id]||name.replace(/ Signature Facial bundle$/i,' Bundle');
+  }
+  function menu(vision,c,picks,images={}){
     const services=vision.services.filter(s=>s.inVision || vision.offerings.some(o=>o.service===s.id));
     const serviceRows=services.map(s=>{
       const choices=s.treatments.filter(t=>t.selected).map(t=>t.name);
       const intent={open:'Planned for opening',considering:'Considering',later:'For later'}[s.intent];
       return '<div class="fa-service-summary">'+c.pic(s)+'<div><strong>'+c.e(s.name)+'</strong><small>'+c.e([intent,...choices].filter(Boolean).join(' · '))+'</small></div></div>';
     }).join('');
+    let usesIllustration=false;
     function pickList(kind,title){
       const list=picks.filter(p=>p.kind===kind);
       if(!list.length)return '';
-      return '<section class="fa-pick-group"><h3>'+title+' <small>'+list.length+'</small></h3><ul>'+list.map(p=>'<li>'+c.e(p.name||'Unavailable item')+(p.unavailable?' <small>Unavailable</small>':'')+'</li>').join('')+'</ul></section>';
+      const tiles=list.map(p=>{
+        const name=p.name||'Unavailable item',label=pickTitle(p,name);
+        const visual={image:p.image||images[p.id]?.find(im=>['product_thumbnail','exact_model_thumbnail','vendor_bundle_art'].includes(im.kind))};
+        if(c.visualLabel(visual)==='Illustration only')usesIllustration=true;
+        const art=kind==='system'?({hydro:'hydro',led:'led','micro-device':'micro'}[p.need]||'device'):/\b(?:kit|bundle)\b/i.test(name)?'kit':'skincare';
+        return '<li title="'+c.e(name)+'"><span class="fa-pick-thumb" aria-hidden="true">'+c.pic(visual,art)+'</span><span>'+c.e(label)+(p.unavailable?'<small>Unavailable</small>':'')+'</span></li>';
+      }).join('');
+      return '<section class="fa-pick-group"><h3>'+title+' <small>'+list.length+'</small></h3><ul>'+tiles+'</ul></section>';
     }
     const selector=services.length===1?'<input type="hidden" data-offering-service value="'+c.e(services[0].id)+'">':
       '<label>Build a menu item for<select data-offering-service>'+services.map(s=>'<option value="'+c.e(s.id)+'">'+c.e(s.name)+'</option>').join('')+'</select></label>';
@@ -33,7 +50,7 @@
     return '<div class="mmv-content fa-menu"><header class="mmv-head"><p class="mmv-kicker">Candle 01 · Services</p><h1>My service vision</h1></header>'+
       (serviceRows?'<section class="fa-vision-section"><h2>Selected services</h2>'+serviceRows+'</section>':c.action('Choose my services','define'))+
       '<section class="fa-vision-section"><div class="fa-vision-title"><h2>My saved picks <small>'+picks.length+'</small></h2><button type="button" class="mmv-text" data-vision-preview>Manage picks</button></div>'+
-      (picks.length?pickList('product','Products')+pickList('system','Equipment'):'<p>Products and equipment you save will appear here.</p>')+'</section>'+
+      (picks.length?pickList('product','Products')+pickList('system','Equipment')+(usesIllustration?'<small class="fa-pick-caption">Includes category illustrations</small>':''):'<p>Products and equipment you save will appear here.</p>')+'</section>'+
       '<section class="fa-vision-section"><h2>My service menu</h2>'+
       (vision.offerings.length?'<div class="mj-routes">'+rows(vision,c,true)+'</div>':'<p>Turn your saved picks into a named service when you’re ready.</p>')+
       (services.length?selector+c.action(createTreatment,'new-offering','treatment')+'<details class="fa-options"><summary>Optional add-ons and packages</summary><p>An add-on is an extra a client can book with a treatment.</p>'+c.action('Create an add-on','new-offering','enhancement')+

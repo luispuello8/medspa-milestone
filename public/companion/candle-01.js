@@ -118,7 +118,7 @@ function paint(next,id,back=false,keepScroll=false){
    back.dataset.destination=backTo[0];back.setAttribute('aria-label',backTo[1]);back.title=backTo[1];
   }else if(back)back.remove();
  }
- const html=stage==='offerings'?root.MMFacialDraft.menu(v,C,savedPicks(v)):stage==='facialApproach'?facial.approach():
+ const html=stage==='offerings'?root.MMFacialDraft.menu(v,C,savedPicks(v),host.knowledge.images):stage==='facialApproach'?facial.approach():
    stage==='facialDiscovery'?facial.discovery(v,filter):V.render(stage,v,active,productBrand,modelId,reviewSection,!!collectionEdit,selectionWorkspace);
  if(same&&keepScroll){
   const top=page.scrollTop,rail=page.querySelector('.mmv-rail'),left=rail?.scrollLeft||0,focus=root.document.activeElement;
