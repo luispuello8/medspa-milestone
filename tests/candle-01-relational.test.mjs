@@ -86,9 +86,9 @@ test('a group covers the treatments it answers, and is shown when one of them is
     // Library 10: a group for each treatment that now has purchasing research. Not relevant until she picks one.
     ['microderm-device', 'device', false, ''], ['laser-hair', 'device', false, ''], ['ipl-device', 'device', false, ''], ['resurfacing-laser', 'device', false, ''],
     ['muscle-device', 'device', false, ''], ['neurotoxin-stock', 'supplies', false, ''], ['peel-stock', 'skincare', false, '']]);
-  assert.deepEqual(group(g, 'skincare').brands.map(b => b.name), ['Circadia', 'Face Reality', 'Skin Script', 'GlyMed Plus', 'IMAGE Skincare', 'ID Skin', 'Christina', 'Simple Body']);
-  assert.deepEqual(group(g, 'skincare').brands.slice(5).map(b => [b.offers.length, b.systems.length, /minimum/.test(b.account), b.source.startsWith('https://'), b.checkedOn]), /* ID Skin and Simple Body: a line to explore. Christina: twenty-five individual products since library 14. */ [0, 25, 0].map(n => [n, 0, true, true, '2026-11-30']), 'a line to explore: how ordering works and its page, no price and nothing to buy');
-  assert.deepEqual(group(g, 'skincare').brands.map(b => b.systems.length), [0, 0, 0, 0, 0, 0, 0, 0], 'a skincare line is not a system');
+  assert.deepEqual(group(g, 'skincare').brands.map(b => b.name), ['Circadia', 'Face Reality', 'Skin Script', 'GlyMed Plus', 'IMAGE Skincare', 'ID Skin', 'Christina', 'Simple Body', /* library 16: brands whose own site lists a retail price */ 'Dermalogica', 'PCA Skin', 'Cosmedix', 'iS Clinical', 'Jan Marini', 'Lira Clinical']);
+  assert.deepEqual(group(g, 'skincare').brands.slice(5, 8).map(b => [b.offers.length, b.systems.length, /minimum/.test(b.account), b.source.startsWith('https://'), b.checkedOn]), /* ID Skin: a line to explore. Christina: twenty-five individual products since library 14. Simple Body: eighteen since library 16. */ [0, 25, 18].map(n => [n, 0, true, true, '2026-11-30']), 'a line to explore: how ordering works and its page, no price and nothing to buy');
+  assert.deepEqual(group(g, 'skincare').brands.map(b => b.systems.length), new Array(14).fill(0), 'a skincare line is not a system');
   assert.deepEqual(group(g, 'hydro').brands.map(b => [b.name, b.systems.length]), [['Glownar', 7], ['Zemits', 4], ['Hydrafacial', 1], ['Glo2Facial', 2], ['SkinAct', 1]]);
   assert.deepEqual(group(g, 'led').brands.map(b => [b.name, b.systems.map(s => s.priceSeen)]), [['Celluma', [true, true, true, true]], ['LightStim', [false, false]]], 'a price we could not see on the page says so (library 15: PRO PLUS, NOVA and MYSTIQUE beside the PRO)');
   assert.deepEqual(group(g, 'hydro').brands[3].systems.map(s => s.price.kind), ['lease', 'lease'], 'a lease is shown as a lease, never as the price');
@@ -324,9 +324,10 @@ test('malformed saved data is dropped, and a plan saved before this change still
 test('the library on disk is valid, and only published records reach the engine', () => {
   assert.deepEqual(validateLibrary(LIBRARY, CONTEXT), { valid: true, errors: [] });
   const joined = joinLibrary(LIBRARY);
-  assert.deepEqual([joined.brands.length, joined.menuPrices.length, joined.consumables.length, Object.keys(joined.systemSupplies)], [34, 66, 3, ['MMV-026', 'MMV-078', 'MMV-079', 'MMV-080', 'MMV-081', 'MMV-020', 'MMV-102', 'MMV-103']]);
+  assert.deepEqual([joined.brands.length, joined.menuPrices.length, joined.consumables.length, Object.keys(joined.systemSupplies)], [40, 66, 3, ['MMV-026', 'MMV-078', 'MMV-079', 'MMV-080', 'MMV-081', 'MMV-020', 'MMV-102', 'MMV-103']]);
   assert.equal(joined.brands.some(b => /Mixi|Skinbetter/.test(b.name)), false, 'a draft brand is not shown');
-  assert.equal(joined.brands.flatMap(b => b.offers).some(o => /MAX|ORMEDIC|VITAL C|I MASK|Souffle|Student/.test(o.name)), false, 'a product whose page we could not read is held back');
+  assert.equal(joined.brands.flatMap(b => b.offers).some(o => /Sponges|Gauzes|Post-Treatment|Souffle|Student|Madeleine|Mousse/.test(o.name)), false, 'a product whose page we could not read is held back');
+  assert.equal(joined.brands.flatMap(b => b.offers).some(o => /^prod:image-(max|ormedic|vitalc|clearcell|spf30|mask|post)/.test(o.id)), false, 'the held IMAGE records stay held; library 16 reads the same products on their public pages under their own ids');
   ['price:castle', 'price:medbeauty-acne', 'price:allura-hydro', 'price:sway-winter-hydrating', 'price:lets-face-it-neck'].forEach(id => assert.equal(joined.menuPrices.some(e => e.id === id), false, id + ' is held back'));
   assert.equal(JSON.stringify(joined).includes('538'), false, 'a figure that was not on the page is nowhere in what customers get');
   ['brands', 'menuPrices', 'consumables', 'systemSupplies', 'art', 'images'].forEach(part => assert.deepEqual(K[part], joined[part], part + ' in the compiled knowledge is exactly the join'));
