@@ -1,6 +1,12 @@
 # Handoff log
 
-## Assemble design preview
+## Services review branch · Build 17 integration
+
+Services reads the Build 17 offerings and collection from the guide. A founder can assemble, preview, save, reopen, edit and remove a treatment, enhancement or package. Package rows retain individual visit quantities. Duration and client price are optional inside the editor. The placement of future pricing tools is an open design decision.
+
+My collection accepts private product names, including an enzyme exfoliant the founder already uses. Service menu photography uses the selected visit or service image. Review and save completes Candle 01. The existing online plan endpoint stores the shareable plan, while the original device keeps private product and offering names.
+
+## Earlier Assemble design preview
 
 In the sample, **My collection → Draft a facial** opens an editable treatment preview using the founder’s available saved skincare. Desktop shows the editor and treatment card together. Phone shows the card after **Preview treatment**. The form keeps its name and selected product IDs only while the sheet is open. Claude’s offerings contract will provide persistence. No product prices enter the draft or Money.
 

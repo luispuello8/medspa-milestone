@@ -127,7 +127,7 @@
 
   /* The online copy is her saved snapshot with the guide progress replaced. Nothing else changes. */
   function sameFounder(remote, mine) { var a = remote || {}, b = mine || {}, list = function (x) { return JSON.stringify((x || []).slice().sort()); }; return a.role === b.role && a.region === b.region && list(a.services) === list(b.services); }
-  function hasProgress(guide) { var p = guide || {}; return ['decisions', 'steps', 'menu', 'buy', 'comply', 'compare'].some(function (k) { return p[k] && Object.keys(p[k]).length > 0; }) || (p.spaces || []).length > 0 || typeof p.capital === 'number'; }
+  function hasProgress(guide) { var p = guide || {}; return ['decisions', 'steps', 'menu', 'buy', 'comply', 'compare', 'collect', 'offerings'].some(function (k) { return p[k] && Object.keys(p[k]).length > 0; }) || (p.spaces || []).length > 0 || typeof p.capital === 'number'; }
   function mergeOnline(snapshot, shareableGuide) { var out = JSON.parse(JSON.stringify(snapshot)); out.work = out.work || {}; out.work.guide = JSON.parse(JSON.stringify(shareableGuide)); return out; }
 
   /* Her dates in one list: steps, decisions, milestones, renewals, opening day and expected deliveries. */

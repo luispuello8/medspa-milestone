@@ -6,7 +6,7 @@ const M=root.MMCandle01Model.create(host),V=root.MMCandle01Views.create(host,M),
 const facial=root.MMFacialDiscovery?.create(host,M,C);
 const chosenApproaches=M.vision().services.find(s=>s.id==='skin')?.approaches?.chosen||[];
 const filter={path:chosenApproaches.length>1?'hybrid':chosenApproaches[0]||host.recall('facials:browse'),brand:'',category:'',batch:1};
-const stages=['facialApproach','facialDiscovery','welcome','kits','kitPreview','define','service','menuCategory','workspace','ownedChoice','customChoice','model','compare','personalize','products','prices','value','review','celebrate'];
+const stages=['offerings','facialApproach','facialDiscovery','welcome','kits','kitPreview','define','service','menuCategory','workspace','ownedChoice','customChoice','model','compare','personalize','products','prices','value','review','celebrate'];
 let stage='welcome',active='',page=null,busy=false,disposeCeremony=null;
 let productBrand='',modelId='',modelParent='personalize',catalogScroll=0,query='',priceFilter='';
 let reviewSection='open',editOrigin='';
@@ -86,7 +86,7 @@ function paint(next,id,back=false,keepScroll=false){
    back.dataset.destination=backTo[0];back.setAttribute('aria-label',backTo[1]);back.title=backTo[1];
   }else if(back)back.remove();
  }
- const html=stage==='facialApproach'?facial.approach():
+ const html=stage==='offerings'?root.MMFacialDraft.menu(v,C):stage==='facialApproach'?facial.approach():
    stage==='facialDiscovery'?facial.discovery(v,filter):V.render(stage,v,active,productBrand,modelId,reviewSection,!!collectionEdit,selectionWorkspace);
  if(same&&keepScroll){
   const top=page.scrollTop,rail=page.querySelector('.mmv-rail'),left=rail?.scrollLeft||0,focus=root.document.activeElement;
@@ -108,7 +108,7 @@ function paint(next,id,back=false,keepScroll=false){
 function movePref(delta){
  const v=M.vision(),ts=M.productTargets(v),i=ts.findIndex(x=>x.id===active),n=i+delta;
  if(i<0){paint('prices','',true);return}
- if(n<0)paint('define','',true);else if(n>=ts.length)paint('prices','');else paint('workspace',ts[n].id,delta<0);
+ if(n<0)paint('define','',true);else if(n>=ts.length)paint(workspace?'offerings':'prices','');else paint('workspace',ts[n].id,delta<0);
 }
 function modelImpact(modelId){
  const v=M.vision(), x=M.find(v,active), group=M.group(v,x);
@@ -201,26 +201,52 @@ layer.addEventListener('click',ev=>{
   const snapshot=()=>V.collection(M.vision(),savedShelf());
   const sheet=host.openSheet('My collection',snapshot(),true);
   const contents=sheet.querySelector('.c-sheet-body');
+  function refreshShelf(focusOn){
+   const section=contents.querySelector('.fd-saved');
+   const expanded=new Set(Array.from(section.querySelectorAll('.fd-saved-item[open]'),d=>d.dataset.savedId));
+   section.outerHTML=savedShelf()||'';
+   const shelf=contents.querySelector('.fd-saved');
+   if(shelf)shelf.querySelectorAll('.fd-saved-item').forEach(d=>{d.open=expanded.has(d.dataset.savedId)});
+   (shelf?.querySelector(focusOn)||contents.querySelector('.fd-collection-back'))?.focus({preventScroll:true});
+  }
+  sheet.addEventListener('submit',event=>{
+   const form=event.target.closest('.fd-custom-product form');if(!form)return;
+   event.preventDefault();if(!host.canWrite())return;
+   const prior=new Set(M.vision().collection.byService.skin?.items.map(i=>i.id)||[]);
+   const updated=M.write('collect','my:',{name:form.elements.productName.value.trim(),state:'interested',service:'skin'});
+   const added=updated.collection.byService.skin?.items.find(i=>i.custom&&!prior.has(i.id));
+   if(!added||!host.collectState(added.id)){host.toast('This product could not be added. Check its name and try again.');return;}
+   shelfState.category='';refreshShelf('.fd-custom-product summary');host.toast('Product collected.');
+  });
+  sheet.addEventListener('change',event=>{
+   const select=event.target.closest('[data-product-state]');if(!select||!host.canWrite())return;
+   const id=select.dataset.productState;M.write('collect',id,{state:select.value});
+   if(host.collectState(id)?.state!==select.value)host.toast('Your product could not be updated.');
+   refreshShelf('[data-product-state="'+root.CSS.escape(id)+'"]');
+  });
   sheet.addEventListener('click',event=>{
    const item=event.target.closest('[data-v-action]');if(!item)return;
    const {vAction:cmd,vId:id}=item.dataset;
-   if(cmd==='draft-facial' && host.isSample()){
-    root.MMFacialDraft.open(host,facial.collectedProducts().filter(product=>!product.unavailable));return;
+   if(cmd==='remove-collected'){
+    host.confirmSheet({title:'Remove this product?',message:'Treatments that use it will flag the missing product.',acceptLabel:'Remove product',cancelLabel:'Keep product'},ok=>{
+     if(!ok||!host.canWrite())return;
+     const result=M.write('collect',id,null);
+     if(result.collection.byService.skin?.items.some(i=>i.id===id)){host.toast('The product could not be removed.');return;}
+     refreshShelf('.fd-saved-item:not([hidden]) summary');
+    });return;
+   }
+   if(cmd==='draft-facial'){
+    root.MMFacialDraft.open(host,{service:'skin',kind:'treatment',backLabel:'Back to collection',onSave:()=>host.closeThen(sheet,()=>paint('offerings',''))});return;
    }
    if(cmd==='collection-category'||cmd==='collection-layout'){
     if(cmd==='collection-category'){shelfState.category=id;shelfState.batch=1;}
     else shelfState.layout=id;
-    const section=item.closest('.fd-saved');
-    const expanded=new Set(Array.from(section.querySelectorAll('details[open]'),d=>d.dataset.savedId));
-    section.outerHTML=savedShelf();
-    const shelf=contents.querySelector('.fd-saved');
-    shelf.querySelectorAll('details').forEach(d=>{d.open=expanded.has(d.dataset.savedId)});
-    shelf.querySelector('[data-v-action="'+cmd+'"][aria-pressed="true"]')?.focus({preventScroll:true});
+    refreshShelf('[data-v-action="'+cmd+'"][aria-pressed="true"]');
     return;
    }
    if(cmd==='collection-more'){
     const section=item.closest('.fd-saved');
-    const hidden=Array.from(section.querySelectorAll('details[hidden]'));
+    const hidden=Array.from(section.querySelectorAll('.fd-saved-item[hidden]'));
     shelfState.batch++;
     hidden.slice(0,facial.pageSize).forEach(d=>{d.hidden=false});
     hidden[0]?.querySelector('summary').focus();
@@ -263,6 +289,12 @@ layer.addEventListener('click',ev=>{
  if(root.history?.state?.brandReturn)root.history.replaceState({layer:root.history.state.layer},'');
  if(!b||b.disabled||!page?.contains(b)||busy)return;
  const cmd=b.dataset.vAction,id=b.dataset.vId||'';
+ if(cmd==='new-offering'||cmd==='edit-offering'){
+  const saved=cmd==='edit-offering'?M.vision().offerings.find(o=>o.id===id):null;
+  const service=saved?.service||page.querySelector('[data-offering-service]')?.value;
+  if(service)root.MMFacialDraft.open(host,{id:saved?.id,service,kind:saved?.kind||id,onSave:()=>paint('offerings','')});
+  return;
+ }
  if(stage==='facialApproach' && cmd==='facial-path'){
   if(!['hands-on','device-assisted','hybrid'].includes(id))return;
   if(host.canWrite())M.write('setApproaches','skin',id==='hybrid'?['hands-on','device-assisted']:[id]);

@@ -377,6 +377,7 @@ function review(v,section='open'){
  '<div class="mj-metrics">'+C.metric(opening.length,'Opening services')+C.metric(future.length,'Future ideas')+'<div class="mj-metric"><strong data-v-price-count>'+q.set+' of '+q.of+'</strong><span>Prices set</span></div></div>'+
  C.segments([['open','Opening menu'],['future','Future ideas'],['pricing','Pricing']],section,'review-section')+
  '<section class="mj-review-pane">'+content+'</section>'+
+ (v.offerings?.length?'<section class="mj-section"><h2>Your offerings</h2>'+root.MMFacialDraft.rows(v,C)+'</section>':'')+action('Manage service menu','offerings')+
  '<details class="mj-section"><summary>What follows from your vision</summary>'+details+note('Confirm scope and requirements before offering services.')+'</details>'+
  '<details class="mj-section"><summary>Practice details</summary><label>Working practice name<input type="text" maxlength="60" data-v-field="practice" value="'+e(host.guide().practiceName||'')+'"></label>'+action('Edit services','define')+action('Edit products & equipment','personalize')+'</details>'+
  foot(v.saved?'Done reviewing':'Complete my vision',v.saved?'close':'complete','prices',!v.canSave&&!v.saved);
@@ -393,7 +394,7 @@ function celebrate(){
   litId:'menu',
   kicker:'Candle 01 complete',
   heading:'Your dream has a direction.',
-  description:selected?'Saved in your opening vision: '+selected+'.':'Your opening vision is saved.',
+  description:guide.vision.offerings?.length ? 'Your service menu is saved with '+guide.vision.offerings.length+(guide.vision.offerings.length===1?' offering.':' offerings.') : selected?'Saved in your opening vision: '+selected+'.':'Your opening vision is saved.',
   road:host.logic?.road(guide),
   guided:true,
   guidance:root.MMEmber.transition(host,summary,guide),

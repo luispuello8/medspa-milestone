@@ -451,6 +451,44 @@
 .fa-draft button:active {box-shadow:inset 0 0 0 2px #bd9a6780;}
 .fa-draft :is(button,input):focus-visible {outline:2px solid #794258;outline-offset:2px;}
 .fa-draft footer {display:flex;align-items:center;gap:12px;}
+.fa-draft footer {flex-wrap:wrap;}
+.fa-fields,.fa-create {display:flex;flex-wrap:wrap;gap:10px;}
+.fa-fields > label {flex:1 1 110px;min-width:0;}
+.fa-options > summary {cursor:pointer;color:#794258;font-weight:600;padding:8px 0;}
+.fa-options[open] > :not(summary) {margin-top:9px;}
+.fa-qty {display:flex;gap:9px;align-items:center;justify-content:flex-end;padding:5px 0;font-size:13px;}
+.fa-qty input {width:60px;padding:6px;border:1px solid var(--line);border-radius:7px;background:#fffdf9;}
+.fa-field select,.fa-menu select {display:block;width:100%;min-height:44px;border:1px solid var(--line);border-radius:9px;background:#fffdf9;color:var(--ink);padding:8px;font-size:16px;}
+.fa-part[hidden],.fa-qty[hidden] {display:none;}
+.fa-menu {padding-bottom:20px;}
+.fa-menu .mj-route {min-height:62px;}
+.fa-menu-row {width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 17px;border:1px solid var(--line);border-left:4px solid #8c9e7f;border-radius:14px;text-align:left;background:#fffdf9;}
+.fa-menu-row[data-kind=enhancement] {border-left-color:#d0ac79;}
+.fa-menu-row[data-kind=package] {border-left-color:#ad7188;}
+.fa-menu-row > span {display:grid;gap:4px;min-width:0;}
+.fa-menu-row small {font:600 10px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:#785264;}
+.fa-menu-row strong {font:600 21px/1.15 var(--serif);overflow-wrap:anywhere;}
+.fa-menu-row span span {font-size:12px;color:var(--ink-2);}
+.fa-menu-row i {color:#81455e;font-size:20px;}
+.fa-menu-row:has(.fa-menu-photo) {overflow:hidden;display:grid;grid-template-columns:72px minmax(0,1fr) auto;padding:0 12px 0 0;gap:12px;border-left-width:1px;}
+.fa-menu-row .fa-menu-photo {align-self:stretch;min-height:88px;display:block;position:relative;}
+.fa-menu-photo .mmv-picture {position:absolute;inset:0;width:100%;height:100%;border-radius:0;aspect-ratio:auto;}
+.fa-menu-row:has(.fa-menu-photo) > span:nth-child(2) {padding-block:10px;}
+.fa-menu .fa-featured {grid-template-columns:minmax(0,1fr) auto;padding:0;gap:0;}
+.fa-featured .fa-menu-photo {grid-column:1/-1;height:clamp(82px,13dvh,145px);min-height:0;}
+.fa-menu .fa-featured > span:nth-child(2) {padding:10px 13px;}
+.fa-featured i {margin-right:13px;}
+.fa-menu-row:focus-visible {outline:2px solid var(--mmv-deep);outline-offset:2px;}
+.fa-menu-row:active {background:#f8edef;box-shadow:inset 0 0 0 1px #c796a6;}
+@media (prefers-reduced-motion:no-preference) {
+  .fa-menu-row {transition:background-color .15s,box-shadow .15s;}
+}
+.fd-custom-product {padding:8px 0;}
+.fd-custom-product summary {cursor:pointer;font-weight:650;color:#794258;}
+.fd-custom-product form {display:grid;gap:8px;padding:10px 0;}
+.fd-item-plan {display:flex;align-items:end;gap:8px;justify-content:space-between;}
+.fd-item-plan label {display:grid;gap:3px;font-size:12px;}
+.fd-item-plan select {min-height:38px;border-radius:8px;background:#fffdf9;border:1px solid var(--line);color:var(--ink);padding:4px;}
 .fa-draft.is-reviewing .fa-preview {display:block;}
 .fa-preview {border:1px solid #deccbe;border-radius:18px;overflow:hidden;background:#fffaf3;align-self:start;}
 .fa-scene {height:clamp(95px,18dvh,155px);background:url('/images/industry/treatments/hydrating-facial.webp') center 46% / cover;}

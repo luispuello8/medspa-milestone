@@ -86,7 +86,7 @@
       return '<div class="mmv-content fd-content">' + heading('Facials · ' + path.label, title, subtitle) +
         (path.id === 'device-assisted' ? '' : skincare(vision, filter, catalog)) +
         (path.id === 'hands-on' ? '' : devices(catalog)) +
-        action('Continue planning my services', 'facial-continue', '', { primary: true }) + '</div>';
+        action('Build my service menu','offerings','',{primary:true})+action('Continue planning my services', 'facial-continue', '', { text: true }) + '</div>';
     }
     function collectedProducts() {
       const saved=model.vision().collection.byService.skin?.items || [];
@@ -124,16 +124,21 @@
           '<div class="fd-saved-body">'+(item.purpose?'<p class="fd-product-purpose">'+e(item.purpose.length===110 && !/[.!?]$/.test(item.purpose)?item.purpose.replace(/\s+\S*$/,'')+'…':item.purpose)+'</p>':'')+
           '<div class="fd-price-details">'+(item.unavailable?'<p>This saved product is no longer in the library.</p>':price)+
           (item.covered?'<small>'+e(item.covered==='uncosted'?'Planned · Cost still open':'Planned · Covered by your opening order')+'</small>':'')+components.staleNote(item.priceStale,item.checkedOn,'Price')+
-          '<div class="fd-saved-source">'+source(item.source,'Official product page',item.checkedOn)+'</div></div></div></details>';
+          '<div class="fd-saved-source">'+source(item.source,'Official product page',item.checkedOn)+'</div>'+
+          '<div class="fd-item-plan"><label>In my plan<select data-product-state="'+e(item.id)+'"'+(!host.canWrite()||item.unavailable?' disabled':'')+'>'+
+          [['interested','Interested'],['planned','Planned'],['later','For later']].map(([id,name])=>'<option value="'+id+'"'+(item.state===id?' selected':'')+'>'+name+'</option>').join('')+
+          '</select></label>'+action('Remove product','remove-collected',item.id,{text:true,disabled:!host.canWrite()})+'</div></div></div></details>';
       }).join('');
       const layouts=items.length>1?'<div class="fd-layout-options" role="group" aria-label="Collection layout">'+
         action('List','collection-layout','list',{pressed:layout==='list'})+action('Grid','collection-layout','grid',{pressed:layout==='grid'})+'</div>':'';
       return '<section class="fd-saved" aria-label="Saved skincare" data-layout="'+e(layout)+'"><header><h2>Saved skincare</h2><span>'+items.length+'</span>'+
         '<p>The products you’ve collected for your treatments.</p></header>'+
-        (host.isSample() && items.some(item=>!item.unavailable)?action('Draft a facial','draft-facial','',{primary:true}):'')+
+        (items.some(item=>!item.unavailable)?action('Draft a facial','draft-facial','',{primary:true,disabled:!host.canWrite()}):'')+
         (filters||layouts?'<div class="fd-shelf-tools">'+filters+layouts+'</div>':'')+
         (rows?'<div class="fd-saved-list">'+rows+'</div>':'<p>Products you collect while exploring Facials will appear here.</p>')+
-        (matching.length>limit?action('See more','collection-more'):'')+'</section>';
+        (matching.length>limit?action('See more','collection-more'):'')+
+        '<details class="fd-custom-product"><summary>Add my own product</summary><form><label class="fa-field">Private product name<input name="productName" maxlength="60" required placeholder="e.g. My enzyme exfoliant"></label>'+
+        '<button class="mmv-button" type="submit"'+(!host.canWrite()?' disabled':'')+'>Add to collection</button></form></details></section>';
     }
     return { approach, discovery, savedSkincare, collectedProducts, pageSize, collectButton, collectLabel };
   }

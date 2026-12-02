@@ -43,6 +43,23 @@ test('the online copy is only kept in step when it is the same founder', () => {
   assert.equal(C.sameFounder(null, answers), false);
 });
 
+test('a collection or service menu restores as progress and keeps names on the original device', () => {
+  let p = G.collect({}, K, 'my:', { service: 'skin', name: 'My enzyme exfoliant', state: 'planned' }, TODAY);
+  assert.equal(C.hasProgress(p), true);
+  p = G.setOffering(p, K, { service: 'skin', kind: 'treatment', name: 'Signature Hydrating Facial', uses: ['my:1'], amount: 145 }, TODAY);
+  p = G.setOffering(p, K, { service: 'skin', kind: 'package', name: 'Glow Series', includes: [{ offering: 'off:1', qty: 3 }], amount: 400 }, TODAY);
+  assert.equal(C.hasProgress({ offerings: p.offerings }), true);
+  const stored = cleanSnapshot({ answers, work: {} });
+  const restored = cleanSnapshot(C.mergeOnline(stored, G.shareable(p))).work.guide;
+  assert.deepEqual(restored.offerings[0].uses, ['my:1']);
+  assert.deepEqual(restored.offerings[1].includes, [{ offering: 'off:1', qty: 3 }]);
+  assert.equal(restored.offerings[1].amount, 400);
+  for (const name of ['My enzyme exfoliant', 'Signature Hydrating Facial', 'Glow Series']) {
+    assert.ok(JSON.stringify(p).includes(name));
+    assert.ok(!JSON.stringify(restored).includes(name));
+  }
+});
+
 test('a device with nothing done takes the online copy; real work on both sides asks her', () => {
   assert.equal(C.hasProgress(G.begin({}, TODAY)), false);
   assert.equal(C.hasProgress(progress()), true);

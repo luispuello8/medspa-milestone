@@ -1504,6 +1504,7 @@
     guide: guide, today: today,
     discover: query => G.discover(engineInput(),query),
     collectState: id => G.collectState(state.guide,id),
+    offeringState: id => G.offeringState(state.guide,id),
     transition: area => G.transition(engineInput(), area),
     attention: () => G.attention(engineInput()),
     fit: (need,product) => G.fit(engineInput(),need,product),
