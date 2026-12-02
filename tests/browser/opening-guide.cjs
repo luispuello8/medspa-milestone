@@ -24,12 +24,13 @@ async function journey(browser, embedded) {
     });
     await ctx.route('https://**', route => route.abort());
   }
-  const marketing = embedded && new URL(origin).hostname === 'app.medspamilestone.com';
-  await page.goto(marketing ? 'https://medspamilestone.com/' : origin + (embedded ? '/landing' : '/assessment'));
+  // /landing is the integrated test entry. The published app starts at /assessment.
+  const popup = embedded && new URL(origin).hostname !== 'app.medspamilestone.com';
+  await page.goto(origin + (popup ? '/landing' : '/assessment'));
   let form = page;
-  if (embedded) {
+  if (popup) {
     await page.locator('a[data-bridge-cta]:visible').first().click();
-    if (!marketing) form = page.frameLocator('dialog iframe');
+    form = page.frameLocator('dialog iframe');
   }
   const submit = form.locator('[data-action="continue"]');
   await submit.first().waitFor();
@@ -86,7 +87,7 @@ async function journey(browser, embedded) {
   await page.goto(origin+'/assessment');
   await page.waitForURL('**/companion');
   assert.deepEqual(errors,[]);
-  console.log('PASS', embedded ? 'phone landing and popup' : 'desktop direct assessment', '→ guide → PDF → Services → My Practice → returning plan');
+  console.log('PASS', popup ? 'phone landing and popup' : embedded ? 'phone app assessment' : 'desktop direct assessment', '→ guide → PDF → Services → My Practice → returning plan');
   await ctx.close();
 }
 (async () => {
