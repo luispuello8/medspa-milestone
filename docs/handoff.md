@@ -1,5 +1,10 @@
 # Handoff log
 
+## Candle 01 V3 · Welcome and Services navigation
+
+Ember welcomes the founder when she begins Candle 01. Her next action opens the existing service selection in the Services main tab. Journey is reachable from Today and Practice. The original completion action lights the candle once. This first UI change uses the integrated Build 14 engine. Approach discovery, granular product collection and custom offerings await the V3 engine and research. The release manifest belongs to the combined release.
+
+
 ## December 1 · Resume‑V2, Candle 01 release verification
 
 - Branch `chatgpt/candle-01-resume-v2` checked the test merge from PR #41.

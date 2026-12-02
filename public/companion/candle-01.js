@@ -1,7 +1,7 @@
 /* Candle 01 controller: navigation is local UI memory; business writes use MMGuide. */
 (function(root){
 'use strict';
-function open(host,entry){
+function open(host,entry,workspace){
 const M=root.MMCandle01Model.create(host),V=root.MMCandle01Views.create(host,M),C=V.components;
 const stages=['welcome','kits','kitPreview','define','service','menuCategory','workspace','ownedChoice','customChoice','model','compare','personalize','products','prices','value','review','celebrate'];
 let stage='welcome',active='',page=null,busy=false,disposeCeremony=null;
@@ -19,7 +19,7 @@ let path=host.recall('candle01:path')||M.vision().path||'know';
 const returnPoint=entry?.brandReturn;
 const menuEntry=entry==='prices';
 const collectionEdit=entry?.collectionEdit;
-const layer=host.openFlow(collectionEdit?'Edit collection item':menuEntry?'My services & pricing':'Build your vision',menuEntry?'My services':'Your vision',!!returnPoint);layer.classList.add('mmv-flow');
+const layer=workspace || host.openFlow(collectionEdit?'Edit collection item':menuEntry?'My services & pricing':'Build your vision',menuEntry?'My services':'Your vision',!!returnPoint);layer.classList.add('mmv-flow');
 const body=layer.querySelector('.c-flow-body');
 const closeButton=layer.querySelector('.c-flow-top .c-x');
 closeButton?.setAttribute?.('aria-label',collectionEdit?'Return to My collection':'Save and exit');
@@ -38,6 +38,11 @@ function guarded(title,message,acceptLabel,apply) {
  } catch(err) {busy=false;throw err}
 }
 function writeAndRedraw(fn){fn();redraw()}
+function exitWorkspace(then){
+ if(workspace){if(then)then();else host.showTab('today')}
+ else if(then)host.closeThen(layer,then);
+ else host.close();
+}
 function persistNav(){if(collectionEdit)return;host.keep('candle01:stage',stage==='celebrate'?'review':['model','compare','products'].includes(stage)?'personalize':stage);host.keep('candle01:active',active||null);host.keep('candle01:path',path)}
 function leaveCeremony(){if(disposeCeremony){disposeCeremony();disposeCeremony=null}}
 function paint(next,id,back=false,keepScroll=false){
@@ -292,7 +297,7 @@ layer.addEventListener('click',ev=>{
  }
  if(cmd==='model-detail'){const [need,model]=id.split('|');host.openProduct(need,model);return}
  if(cmd==='view-money'||cmd==='view-build'||cmd==='view-need'){
-  persistNav();busy=true;host.closeThen(layer,()=>{host.showTab(cmd==='view-money'?'money':'build');if(cmd==='view-need')host.openNeed(id)});return;
+  persistNav();busy=true;exitWorkspace(()=>{host.showTab(cmd==='view-money'?'money':'build');if(cmd==='view-need')host.openNeed(id)});return;
  }
  if(cmd==='service'){paint('service',id);return}
  if(cmd==='target'){paint('personalize',id);return}
@@ -301,17 +306,17 @@ layer.addEventListener('click',ev=>{
  if(cmd==='suggest'){const [key,index]=id.split('|'),x=M.find(M.vision(),key),g=x?.examples[Number(index)];if(g?.suggested!=null){const apply=()=>writeAndRedraw(()=>M.write('setPrice',key,{amount:g.suggested}));if(x.price?.amount!=null&&x.price.amount!==g.suggested)guarded('Replace your proposed price?','Use this observed starting-price suggestion instead of your saved price.','Use suggested price',apply);else apply()}return}
  if(cmd==='clear-price'){const x=M.find(M.vision(),id),apply=()=>writeAndRedraw(()=>M.write('setPrice',id,{amount:null}));if(x?.price?.amount!=null)guarded('Leave this price undecided?','Your saved proposed price will be cleared. You can set a new price later.','Decide later',apply);else apply();return}
  if(cmd==='complete'){const invalid=page.querySelector('input:invalid');if(invalid){invalid.reportValidity();return}if(!M.vision().canSave)return;busy=true;try{const was=M.vision().saved;const result=M.complete(path);if(result.saved){host.remember('your opening vision');host.buzz(14);paint(was?'review':'celebrate','')}}finally{busy=false}return}
- if(cmd==='pause'||cmd==='close'){leaveCeremony();persistNav();host.close();return}
+ if(cmd==='pause'||cmd==='close'){leaveCeremony();persistNav();exitWorkspace();return}
  if(cmd==='next-milestone'){
   busy=true;leaveCeremony();persistNav();
-  host.closeThen(layer,()=>{
+  exitWorkspace(()=>{
    const next=host.guide().next;
    if(next?.kind==='decision')host.startDecision(next.id);
    else if(next?.kind==='step')host.startSteps(next.areaId,next.id);
    else host.showTab('journey');
   });return;
  }
- if(cmd==='road'){busy=true;leaveCeremony();host.keep('candle01:stage','review');host.closeThen(layer,()=>host.showTab('journey'));return}
+ if(cmd==='road'){busy=true;leaveCeremony();host.keep('candle01:stage','review');exitWorkspace(()=>host.showTab('journey'));return}
  if(stages.includes(cmd)&&cmd!=='celebrate'){paint(cmd,cmd==='personalize'?host.recall('candle01:active'):'',cmd==='define'||cmd==='welcome');return}
 });
 layer.addEventListener('submit',ev=>{
@@ -383,7 +388,9 @@ layer.addEventListener('change',ev=>{
  }
 });
 const v=M.vision(),resume=host.recall('candle01:stage'),remembered=host.recall('candle01:active');
-if(collectionEdit)paint(collectionEdit.stage,collectionEdit.id);
+if(workspace)workspace._refreshServices=redraw;
+if(entry==='kits'||entry==='define')paint(entry);
+else if(collectionEdit)paint(collectionEdit.stage,collectionEdit.id);
 else if(returnPoint && M.find(v,returnPoint.service)) {
  host.keep('candle01:list',returnPoint.list);
  paint('personalize',returnPoint.service);
@@ -394,7 +401,7 @@ else if(returnPoint && M.find(v,returnPoint.service)) {
 else if(entry==='vision'&&v.saved)paint('review','');
 else if(v.saved&&(!resume||resume==='welcome'||resume==='celebrate'||resume==='review'))paint('review','');
 else if(stages.includes(resume)&&resume!=='celebrate')paint(resume,remembered);
-else paint('welcome','');
+else paint(workspace?'define':'welcome','');
 }
 root.MMCompanionFlows=root.MMCompanionFlows||{};
 root.MMCompanionFlows.candle01=open;

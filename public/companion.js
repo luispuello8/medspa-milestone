@@ -1455,17 +1455,35 @@
   }
 
   /* ---------- shell ---------- */
+  var servicesEntry;
   function render() {
-    stage.innerHTML = tab === 'money' ? moneyView() : tab === 'build' ? buildView() : tab === 'journey' ? journeyView() : tab === 'practice' ? practiceView() : todayView();
+    if (tab === 'services') {
+      var workspace = document.createElement('section');
+      workspace.className = 'mm-services';
+      workspace.setAttribute('aria-label', 'Services');
+      workspace.innerHTML = flowShell('Services', 3, 0);
+      workspace.querySelector('.c-x').remove();
+      stage.replaceChildren(workspace);
+      window.MMCompanionFlows.candle01(host, servicesEntry, workspace);
+      servicesEntry = undefined;
+    } else stage.innerHTML = tab === 'money' ? moneyView() : tab === 'build' ? buildView() : tab === 'journey' ? journeyView() : tab === 'practice' ? practiceView() : todayView();
+    if (tab === 'today' || tab === 'practice') {
+      stage.firstElementChild.insertAdjacentHTML('beforeend', '<button class="p-add mm-journey-link" type="button" data-act="tab" data-v="journey">View my Journey ' + CHEV + '</button>');
+    }
     doc.dataset.tab = tab;
     if (tab === 'money') paintMoney();
     if (tab === 'journey' && !arrived) after(1700, function () { arrived = true; var s = stage.querySelector('.c-scene'); if (s) s.classList.add('is-settled'); });
     document.querySelectorAll('.c-nav button').forEach(function (b) { if (b.dataset.v === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     movePill();
   }
-  function refresh() { var y = window.scrollY, focus = document.activeElement && document.activeElement.name; if (tab === 'money' && document.activeElement?.matches('input') && stage.contains(document.activeElement)) { paintMoney(); return; } render(); window.scrollTo(0, y); if (focus) { var again = stage.querySelector('[name="' + focus + '"]'); if (again) again.focus(); } }
+  function refresh() {
+    if (tab === 'services' && stage.firstElementChild?._refreshServices) {
+      stage.firstElementChild._refreshServices();
+      return;
+    }
+    var y = window.scrollY, focus = document.activeElement && document.activeElement.name; if (tab === 'money' && document.activeElement?.matches('input') && stage.contains(document.activeElement)) { paintMoney(); return; } render(); window.scrollTo(0, y); if (focus) { var again = stage.querySelector('[name="' + focus + '"]'); if (again) again.focus(); } }
   function movePill() {
-    var nav = document.querySelector('.c-nav'), on = nav.querySelector('[aria-current]'); if (!on) return;
+    var nav = document.querySelector('.c-nav'), on = nav.querySelector('[aria-current]'); if (!on) { nav.style.setProperty('--w', '0px'); return; }
     nav.style.setProperty('--x', on.offsetLeft + 'px'); nav.style.setProperty('--w', on.offsetWidth + 'px');
   }
   function show(next) {
@@ -1511,7 +1529,21 @@
     nextCta: nextCta, startDecision: function (id, layer) { decisionFlow(id, layer); }, startSteps: function (areaId, stepId, layer) { stepFlow(areaId, stepId, layer); }, openArea: function (id) { areaSheet(id); }, openNeed: function (id) { needSheet(id); }, showTab: function (t) { show(t); }
   };
   window.MMCompanionHost = host;
-  function openingServices(entry) { var flows = window.MMCompanionFlows || {}; if (typeof flows.candle01 === 'function') flows.candle01(host, entry); else menuFlow(); }
+  function openingServices(entry) { var flows = window.MMCompanionFlows || {}; if (typeof flows.candle01 !== 'function') return menuFlow();
+    function enter(nextEntry) {
+      servicesEntry = nextEntry;
+      if (tab === 'services') render(); else show('services');
+    }
+    if (entry || guide().vision.saved || host.recall('services:started')) return enter(entry);
+    var welcome = host.openSheet('Let’s build your vision', '<div class="mm-service-welcome mmv-page"><div class="mm-welcome-scene"><img src="/images/ember/default.svg" width="112" height="120" alt="Ember"></div><p class="c-eyebrow">Candle 01 · Your vision</p><h2>Let’s build your vision.</h2><p>What would you love to offer on opening day?</p><button class="c-btn" data-v-action="know">Let’s get started</button><button class="c-btn is-quiet" data-v-action="discover">Explore sample menus</button></div>');
+    welcome.addEventListener('click', function (event) {
+      var action = event.target.closest('[data-v-action]');
+      if (!action || welcome._closeRequested) return;
+      closeThen(welcome, function () {
+        host.keep('services:started', true);
+        enter(action.dataset.vAction === 'discover' ? 'kits' : 'define');
+      });
+    }); }
   var ACTIONS = {
     tab: function (v) { if (stack.length) { var top = stack[stack.length - 1]; closeThen(top, function () { if (stack.length) ACTIONS.tab(v); else show(v); }); return; } show(v); },
     close: function () { close(); },
@@ -1559,8 +1591,8 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
   var savedReturn = history.state && history.state.brandReturn;
   var nav = window.performance?.getEntriesByType?.('navigation')[0];
-  if (savedReturn && nav?.type === 'back_forward' && savedReturn.sample === !real && history.state.layer === 1) {
-    document.addEventListener('DOMContentLoaded', function () { openingServices({ brandReturn: savedReturn }); }, { once: true });
+  if (savedReturn && nav?.type === 'back_forward' && savedReturn.sample === !real && [0, 1].includes(history.state.layer)) {
+    document.addEventListener('DOMContentLoaded', function () { history.replaceState({layer: 0}, ''); openingServices({ brandReturn: savedReturn }); }, { once: true });
   } else history.replaceState({ layer: 0 }, '');
   if(/^app\./.test((window.location&&window.location.hostname)||'')&&document.querySelectorAll)document.querySelectorAll('a[href="/"]').forEach(function(a){a.setAttribute('href','https://medspamilestone.com/');});
   save(true);
