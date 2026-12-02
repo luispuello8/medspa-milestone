@@ -110,7 +110,7 @@ def walk(browser, width):
         form.get_by_label("Client price").fill("125")
         if sid == "skin":
             form.get_by_role("button", name="Quick add from Vision").click()
-            shelf = page.get_by_role("dialog").last
+            shelf = page.get_by_role("dialog", name="Quick add from Vision", exact=True)
             shelf.get_by_role("searchbox").fill("Barrier Balance")
             shelf.locator("[data-pick]").first.click()
             expect(form.get_by_role("checkbox", name="Barrier Balance", exact=False)).to_be_checked()

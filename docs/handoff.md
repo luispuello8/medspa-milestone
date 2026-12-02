@@ -1,5 +1,10 @@
 # Handoff log
 
+## Build 30 · Test-site menu walkthrough
+
+The deployed sample companion passed the six-service walkthrough at 375 and 1280 pixels. It saved a priced optional product on a facial, kept it through reload, used it in a one-visit bundle, saved a three-visit package at its own price, then completed and unlocked the menu. All 466 tests passed. The test site served build 30 with library 14. The separate login-priced skincare and Celluma expansion belongs to the next library release.
+
+
 
 ## 2026-12-02, Claude: engine 1.7.22, plan format 5, Build 30 (My Menu: included and optional products, bundles, Done with menu)
 
