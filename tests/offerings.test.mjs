@@ -1,0 +1,137 @@
+// Engine 1.7.16, plan format 4 (V3 step 4): her offerings, named in her words and built from her collection. One example end
+// to end: she collects a cleanser and a mask, creates a Signature Hydrating Facial that uses them, then includes that facial in
+// a package. Names stay private in the shareable copy. Collecting and naming never reach her money. A package never holds a package.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const G = require('../public/launch-guide.js');
+const K = require('../public/launch-guide-knowledge.js');
+const D = '2026-12-01', LATER = G.addDays(D, 3);
+const A = { blocker: 'unsure', stage: 'planning', role: 'esthetician', region: 'Massachusetts', services: ['skin'], foundation: 'new', location: 'looking', owned: [], suppliers: 'new', digital: [] };
+const input = (p, asOf = D) => ({ knowledge: K, asOf, progress: p, answers: A });
+const CLEANSER = 'prod:face-reality-ultra-gentle-cleanser', MASK = 'prod:face-reality-hydracalm-mask';
+const offerings = p => G.build(input(p)).vision.offerings;
+const one = (p, id) => offerings(p).find(o => o.id === id);
+
+/* Ruby collects a cleanser and a mask on the hands-on shelf. */
+function collected() {
+  let p = G.setIntent(G.setCapital(G.begin({ openingDate: G.addDays(D, 98) }, D), 20000), K, 'skin', 'open', D);
+  p = G.setApproaches(p, K, 'skin', ['hands-on'], D);
+  p = G.collect(p, K, CLEANSER, { state: 'planned' }, D);
+  return G.collect(p, K, MASK, { state: 'planned' }, D);
+}
+const facial = p => G.setOffering(p, K, { name: 'Signature Hydrating Facial', service: 'skin', kind: 'treatment', approaches: ['hands-on'], visit: 'trt:hydrating', uses: [CLEANSER, MASK], minutes: 60 }, D);
+
+test('the format: an offering is level 4; a plan without one keeps its level; a newer plan is untouched', () => {
+  assert.equal(G.FORMAT, 4);
+  const p = collected();
+  assert.equal(p.v, 3);
+  assert.deepEqual(p.offerings, []);
+  assert.equal(facial(p).v, 4);
+  const future = Object.assign(JSON.parse(JSON.stringify(p)), { v: G.FORMAT + 1, reminders: [] });
+  assert.equal(JSON.stringify(G.setOffering(future, K, { name: 'X', service: 'skin', kind: 'treatment' }, D)), JSON.stringify(future));
+});
+
+test('she creates a Signature Hydrating Facial from her cleanser and mask: what the engine saves and what it reads back', () => {
+  const p = facial(collected());
+  assert.deepEqual(p.offerings, [{ id: 'off:1', service: 'skin', kind: 'treatment', on: D, status: 'draft', name: 'Signature Hydrating Facial', approaches: ['hands-on'], visit: 'trt:hydrating', uses: [CLEANSER, MASK], minutes: 60 }]);
+  assert.deepEqual(G.offeringState(p, 'off:1').uses, [CLEANSER, MASK]);
+  const o = one(p, 'off:1');
+  assert.deepEqual([o.label, o.named, o.kind, o.visitName, o.minutes, o.amount, o.status], ['Signature Hydrating Facial', true, 'treatment', 'Hydrating facial', 60, null, 'draft']);
+  assert.deepEqual(o.uses.map(u => [u.id, u.name, u.kind, u.state, u.missing]), [[CLEANSER, 'Ultra Gentle Gel Cleanser', 'product', 'planned', false], [MASK, 'HydraCalm Mask', 'product', 'planned', false]]);
+  assert.equal(o.costing, 'incomplete', 'her opening order for products is not entered yet');
+  assert.equal(o.evidence.kind, 'examples', 'published prices for a hydrating facial of about an hour');
+  assert.ok(o.evidence.groups.every(g => g.items.every(x => !x.minutes || Math.abs(x.minutes - 60) <= 15)));
+  const counts = G.build(input(p)).vision.menuCounts;
+  assert.deepEqual(counts, { offerings: 1, priced: 0, drafts: 1, packagesUnresolved: 0 });
+});
+
+test('edits: her price and length, a second write with the same patch, ready as her word, and a cleared field', () => {
+  let p = facial(collected());
+  p = G.setOffering(p, K, { id: 'off:1', amount: 145, minutes: 75 }, LATER);
+  assert.deepEqual([p.offerings[0].amount, p.offerings[0].minutes, p.offerings[0].on, p.offerings[0].name], [145, 75, D, 'Signature Hydrating Facial'], 'the day she created it does not move');
+  assert.equal(JSON.stringify(G.setOffering(p, K, { id: 'off:1', amount: 145, minutes: 75 }, LATER)), JSON.stringify(p), 'the same write twice is the same plan');
+  assert.equal(G.build(input(p)).vision.menuCounts.priced, 1);
+  p = G.setOffering(p, K, { id: 'off:1', status: 'ready' }, LATER);
+  assert.equal(one(p, 'off:1').status, 'ready');
+  assert.ok(!JSON.stringify(one(p, 'off:1')).match(/clear|approv|certif/i), 'ready says nothing about clearance');
+  p = G.setOffering(p, K, { id: 'off:1', amount: null }, LATER);
+  assert.equal(one(p, 'off:1').amount, null, 'unset is not zero');
+  assert.equal(JSON.stringify(G.setOffering(p, K, { id: 'off:1', kind: 'package' }, LATER)), JSON.stringify(p), 'the kind is fixed');
+  assert.equal(JSON.stringify(G.setOffering(p, K, { id: 'off:9', amount: 1 }, LATER)), JSON.stringify(p), 'an unknown id writes nothing');
+  assert.deepEqual(G.normalize(JSON.parse(JSON.stringify(p))).offerings, p.offerings, 'saved and reopened, the same');
+});
+
+test('her prices by treatment are never rewritten by an offering', () => {
+  // Her price by treatment lives on a treatment she ticked; the offering has its own price beside it.
+  let p = G.setPrice(G.setTreatments(collected(), K, 'skin', ['trt:hydrating'], D), K, 'trt:hydrating', { amount: 120 }, D);
+  p = G.setOffering(facial(p), K, { id: 'off:1', amount: 145 }, D);
+  assert.equal(p.prices['trt:hydrating'].amount, 120);
+  assert.equal(G.build(input(p)).vision.pricing.items.find(x => x.key === 'trt:hydrating').amount, 120);
+});
+
+test('a package of her offerings: quantities, no package inside a package, no self-reference, unknown parts dropped', () => {
+  let p = facial(collected());
+  p = G.setOffering(p, K, { name: 'LED boost', service: 'skin', kind: 'enhancement', minutes: 15, amount: 35 }, D);
+  p = G.setOffering(p, K, { name: 'Glow Series', service: 'skin', kind: 'package', includes: [{ offering: 'off:1', qty: 3 }, { offering: 'off:2', qty: 3 }, { offering: 'off:9', qty: 1 }], amount: 540 }, D);
+  assert.deepEqual(p.offerings[2].includes, [{ offering: 'off:1', qty: 3 }, { offering: 'off:2', qty: 3 }]);
+  const pkg = one(p, 'off:3');
+  assert.deepEqual(pkg.includes.map(i => [i.offering, i.qty, i.name, i.kind, i.missing]), [['off:1', 3, 'Signature Hydrating Facial', 'treatment', false], ['off:2', 3, 'LED boost', 'enhancement', false]]);
+  p = G.setOffering(p, K, { name: 'Season pass', service: 'skin', kind: 'package', includes: [{ offering: 'off:3', qty: 2 }, { offering: 'off:1', qty: 1 }] }, D);
+  assert.deepEqual(p.offerings[3].includes, [{ offering: 'off:1', qty: 1 }], 'a package is never included in a package');
+  const self = G.setOffering(p, K, { id: 'off:3', includes: [{ offering: 'off:3', qty: 1 }, { offering: 'off:1', qty: 25 }, { offering: 'off:1', qty: 2 }] }, D);
+  assert.deepEqual(self.offerings[2].includes, [{ offering: 'off:1', qty: 2 }], 'no self-reference, no quantity above 20, no duplicate');
+  assert.equal(JSON.stringify(G.setOffering(p, K, { id: 'off:1', includes: [{ offering: 'off:2', qty: 1 }] }, D)), JSON.stringify(p), 'only a package includes');
+});
+
+test('what happens when she removes a referenced product, or a packaged offering: kept, flagged, never silently repaired', () => {
+  let p = facial(collected());
+  p = G.setOffering(p, K, { name: 'Glow Series', service: 'skin', kind: 'package', includes: [{ offering: 'off:1', qty: 3 }], amount: 540 }, D);
+  p = G.collect(p, K, MASK, null, LATER);
+  let o = one(p, 'off:1');
+  assert.deepEqual(o.uses.map(u => [u.id, u.missing, u.name]), [[CLEANSER, false, 'Ultra Gentle Gel Cleanser'], [MASK, true, '']], 'the reference is kept and marked missing');
+  assert.equal(o.missing, true);
+  assert.ok(G.attention(input(p, LATER)).some(x => x.id === 'offering-uses-missing:off:1' && x.facts.missing[0] === MASK));
+  p = G.removeOffering(p, 'off:1', LATER);
+  assert.equal(one(p, 'off:1'), undefined);
+  const pkg = one(p, 'off:2');
+  assert.deepEqual(pkg.includes, [{ offering: 'off:1', qty: 3, name: '', kind: '', missing: true }]);
+  assert.equal(pkg.amount, 540, 'her package price is hers; it is not recalculated');
+  assert.equal(G.build(input(p, LATER)).vision.menuCounts.packagesUnresolved, 1);
+  assert.ok(G.attention(input(p, LATER)).some(x => x.id === 'package-unresolved:off:2'));
+  assert.equal(JSON.stringify(G.removeOffering(p, 'off:1', LATER)), JSON.stringify(G.normalize(p)), 'removing twice is harmless');
+});
+
+test('uses may name her equipment from its own planner, and the offering says what is still unpriced underneath', () => {
+  let p = G.setPreference(collected(), K, 'hydro', { systems: ['MMV-012'] }, D);
+  p = G.setOffering(p, K, { name: 'HydroGlow Facial', service: 'skin', kind: 'treatment', approaches: ['device-assisted'], visit: 'trt:hydro', uses: ['MMV-012', CLEANSER, 'MMV-999'] }, D);
+  assert.deepEqual(p.offerings[0].uses, ['MMV-012', CLEANSER], 'a machine she never planned for is dropped');
+  const o = one(p, 'off:1');
+  assert.deepEqual(o.uses[0].kind, 'system');
+  assert.deepEqual(o.dependsOn.map(d => d.need), ['hydro'], 'the hydro machine is not priced in her plan yet');
+  assert.equal(o.costing, 'incomplete');
+  const g = G.build(input(p));
+  assert.deepEqual([g.money.known, g.money.estimated], [0, 0], 'naming a facial reaches no money');
+});
+
+test('her names are private: the shareable copy drops them and the engine supplies a plain label', () => {
+  let p = facial(collected());
+  p = G.setOffering(p, K, { name: 'Glow Series', service: 'skin', kind: 'package', includes: [{ offering: 'off:1', qty: 3 }] }, D);
+  const shared = G.shareable(p);
+  assert.ok(shared.offerings.every(o => o.name === undefined));
+  const out = G.build(input(shared)).vision.offerings;
+  assert.deepEqual(out.map(o => [o.label, o.named]), [['Hydrating facial treatment', false], ['Facial package', false]]);
+  assert.equal(out[1].includes[0].name, '', 'a private name is not leaked through the package either');
+});
+
+test('refused writes and damaged plans: nothing is guessed', () => {
+  const p = collected();
+  for (const patch of [{ service: 'skin', kind: 'treatment' }, { name: 'X', service: 'nope', kind: 'treatment' }, { name: 'X', service: 'skin', kind: 'bundle' }]) assert.equal(JSON.stringify(G.setOffering(p, K, patch, D)), JSON.stringify(G.normalize(p)), JSON.stringify(patch));
+  const q = facial(p), bad = JSON.parse(JSON.stringify(q));
+  bad.offerings.push({ id: 'off:1', service: 'skin', kind: 'treatment', on: D }, { id: 'x', service: 'skin', kind: 'treatment', on: D }, { id: 'off:2', service: 'skin', kind: 'package', on: D, includes: [{ offering: 'off:2', qty: 1 }, { offering: 'off:1', qty: 0 }], name: 'P' });
+  const read = G.normalize(bad).offerings;
+  assert.deepEqual(read.map(o => o.id), ['off:1', 'off:2'], 'a duplicate and a bad id are dropped');
+  assert.equal(read[1].includes, undefined, 'a self-reference and a zero quantity are dropped');
+});

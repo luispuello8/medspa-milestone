@@ -16,6 +16,29 @@
   },
   "builds": [
     {
+      "build": 17,
+      "date": "2026-12-01",
+      "by": "Claude",
+      "title": "Her offerings are saved: treatments, enhancements and packages in her words (nothing new on screen yet)",
+      "review": "internal",
+      "engine": "1.7.16",
+      "guide": "2026-12-01.guide.21",
+      "library": "2026-12-01.library.12",
+      "whatsNew": [
+        "Engine 1.7.16, plan format 4: what clients will book, named by her, built from her collection: treatments, enhancements and packages with quantities. A package never holds a package.",
+        "Her names stay private in the copy that leaves her browser; the engine supplies a plain label there. Naming a facial reaches no money. Her prices by treatment are never rewritten.",
+        "A product she later removes from her collection stays referenced and is flagged, never silently repaired. Published price examples are shown only when the kind of visit and its length match hers.",
+        "New calls for the Assemble screen: setOffering, removeOffering, offeringState; vision.offerings and vision.menuCounts."
+      ],
+      "toTest": [
+        "Nothing to look at yet: an internal build."
+      ],
+      "known": [
+        "Focus inside an approach (acne, hydration) is not saved yet.",
+        "Older saved plans read back with no offerings and keep their level; a plan saved by a newer version is never touched."
+      ]
+    },
+    {
       "build": 16,
       "date": "2026-12-01",
       "by": "Claude",

@@ -74,7 +74,7 @@ Format levels are assigned at acceptance. Today `FORMAT = 2`. The separate open-
 - Approaches **filter discovery only**. Changing them deletes nothing collected and changes no commitment; items out of the current view stay in her collection, marked `outOfView`, and she can review them.
 - The knowledge check refuses a published product without `category`, `approaches`, a source and a price, and an approach id its service does not declare.
 
-### 4b. Saved plan additions. **Implemented in engine 1.7.15, plan format 3: `menu[service].approaches` and `collect` (see the handoff of December 1 for the exact shape; `collect` entries also carry `service`, and `offerings` is not yet built).**
+### 4b. Saved plan additions. **Implemented in engine 1.7.15, plan format 3: `menu[service].approaches` and `collect` (see the handoff of December 1 for the exact shape; `collect` entries also carry `service`). **`offerings` implemented in engine 1.7.16, plan format 4** (an entry also carries `on`; `includes` only on a package and only of treatments and enhancements).**
 
 Format: the next level is taken from the **actual integrated state** at acceptance (`test` is at level 2 today). The independent open-item memory is **deferred from V3** unless the founder accepts it separately; if accepted later it takes the level after.
 
@@ -103,7 +103,7 @@ Format: the next level is taken from the **actual integrated state** at acceptan
 
 **Package validation:** `includes` holds 1 to 12 entries; each `qty` is an integer from 1 to 20; offering ids are unique within the plan; a package may include only treatments and enhancements, never a package (so no self-reference and no cycles are possible); an included offering that was removed stays as an unresolved reference, flagged `missing` in output, and the package's `amount` (her number) is left as she set it.
 
-### 4c. Writes: patch semantics. **Implemented in 1.7.15: `setApproaches`, `collect` (with `my:` for her own entry), `collectState`. Not yet: `setFocus`, `setOffering`, `removeOffering`.**
+### 4c. Writes: patch semantics. **Implemented in 1.7.15: `setApproaches`, `collect` (with `my:` for her own entry), `collectState`. `setOffering`, `removeOffering` and `offeringState` in 1.7.16. Not yet: `setFocus`.**
 
 All deterministic: the same call on the same plan gives the same plan; a plan from a newer level is returned untouched; unknown fields in a patch are ignored; a cleared field is removed, never set to null; `on` is set at creation and never changed; each write marks the vision revised (`touched`).
 
@@ -115,7 +115,7 @@ All deterministic: the same call on the same plan gives the same plan; a plan fr
 | `setOffering(p, K, patch, asOf)` | `{ id?, name, service, kind, approaches?, visit?, uses?, includes?, minutes?, amount?, status? }` | No `id`: creates `off:n` from the highest existing; with `id`: merges fields given; `kind` fixed after creation; `includes` only on a package and only treatments or enhancements; `uses` ids must be collected or canonical, unknown ones dropped on write; `amount` and `minutes` as `setPrice`; `status` `draft` or `ready` |
 | `removeOffering(p, id, asOf)` | | Removes it; packages that included it keep an unresolved reference (flagged `missing`); nothing else changes |
 
-### 4d. Reads. **Implemented in engine 1.7.14:** `G.discover`, `vision.services[].approaches` (available, coverage, hybrid; `chosen` stays empty until the saved field of 4b exists), `category`, `purpose`, `approaches`, `focus`, `quantity` on every offer, `approaches` and `focus` on every brand. Not yet: the collection view, offerings, the new attention items (they need 4b).
+### 4d. Reads. **Implemented in engine 1.7.14:** `G.discover`, `vision.services[].approaches` (available, coverage, hybrid; `chosen` stays empty until the saved field of 4b exists), `category`, `purpose`, `approaches`, `focus`, `quantity` on every offer, `approaches` and `focus` on every brand. The collection view (1.7.15), `vision.offerings` and `vision.menuCounts` (1.7.16), and the attention items `collection-unavailable`, `collection-price-stale`, `offering-uses-missing`, `package-unresolved` are implemented.
 
 - **Discovery:** `G.discover(input, { service, approaches, shelf, brand, category, query })` returns items from the canonical library only: id, name, brand, category, `for`, price (`retail` amount, `account`, `quote` or unknown), provenance (source, checkedOn), `priceStale`, `approaches`, required supporting items (from `systemSupplies`, `fits`, `includes`), and `collected` state. Filters are facts from the library; the screen never keeps a catalogue of its own.
 - **One collection view:** `guide.vision.collection` deduplicated across products (`collect`) and equipment decisions (`prefer`, `compare`, `buy`), by service, each item with `state`, `shelf`, `outOfView`, and **two separate signals**: `unavailable` (the record is no longer in the library) and `priceStale` (the record exists, its price was read too long ago). Counts per state and per shelf; `coverage` per shelf (published records, 0 is "still exploring").

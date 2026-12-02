@@ -1815,7 +1815,7 @@
   {
    "id": "prod:face-reality-mandelic-face-and-body-scrub",
    "brand": "brand:face-reality",
-   "name": "L-Mandelic Face And Body Scrub",
+   "name": "L-Mandelic Face and Body Scrub",
    "kind": "item",
    "category": "exfoliant",
    "for": "Mandelic Face and Body Scrub uses L-Mandelic Acid to cleanse, exfoliate, and fight acne-causing bacteria.",
@@ -1837,7 +1837,7 @@
   {
    "id": "prod:face-reality-hydracalm-mask",
    "brand": "brand:face-reality",
-   "name": "Hydracalm Mask",
+   "name": "HydraCalm Mask",
    "kind": "item",
    "category": "mask",
    "for": "The HydraCalm Mask from Face Reality Skincare provides intense hydration with ultra-soothing and calming ingre",
@@ -1925,7 +1925,7 @@
   {
    "id": "prod:face-reality-hydrabalance",
    "brand": "brand:face-reality",
-   "name": "Hydrabalance Gel",
+   "name": "HydraBalance Gel",
    "kind": "item",
    "category": "moisturiser",
    "for": "Hydrate and rebalance your skin with HydraBalance Gel.",
@@ -1947,7 +1947,7 @@
   {
    "id": "prod:face-reality-clearderma-moisturizer",
    "brand": "brand:face-reality",
-   "name": "Clearderma Moisturizer",
+   "name": "ClearDerma Moisturizer",
    "kind": "item",
    "category": "moisturiser",
    "for": "A soothing moisturizer for skin acclimating to benzoyl peroxide.",

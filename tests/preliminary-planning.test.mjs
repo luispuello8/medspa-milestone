@@ -286,8 +286,8 @@ test('a plan saved by engine 1.7.4 builds the same on this engine, apart from wh
   for (const x of base.plans) {
     // Since 1.7.15 every plan carries a collection; a plan from before has an empty one, and its level does not rise.
     const read = G.normalize(x.progress);
-    assert.deepEqual(read.collect, {}, x.name + ': nothing is collected that she never had');
-    delete read.collect;
+    assert.deepEqual([read.collect, read.offerings], [{}, []], x.name + ': nothing is collected or named that she never had');
+    delete read.collect; delete read.offerings;
     assert.deepEqual(read, x.progress, x.name + ': her saved plan reads back unchanged');
     // The same knowledge on both engines: the baseline was made with today's.
     const g = build(x.answers, x.progress, KR, base.asOf);
