@@ -11,6 +11,8 @@
 
   function create(host, model, components) {
     const { e, action, pic, mark, visualLabel, offerPrice, systemPrice, source } = components;
+    const collectLabel = collected => collected ? '✓ Collected' : 'Add to collection';
+    const collectButton = (id,collected) => action(collectLabel(collected),'facial-item',id,{pressed:collected,disabled:!host.canWrite()});
     function heading(kicker, title, subtitle) {
       return '<header class="mmv-head"><p class="mmv-kicker">' + e(kicker) + '</p><h1>' + e(title) + '</h1><p>' + e(subtitle) + '</p></header>';
     }
@@ -52,7 +54,7 @@
             '<article class="mmv-product">' + pic(o) + '<div><small>' + e([o.brandName, visualLabel(o)].filter(Boolean).join(' · ')) + '</small><h3>' + e(o.name) + '</h3><p>' + e(offerPrice({amount:o.price.amount,priceKind:o.price.kind,per:o.price.per})) + '</p>' +
             (o.priceStale ? '<small>Price needs checking again.</small>' : '') +
             action('Details', 'offer-detail', o.id, { text: true }) +
-            action(o.collected ? '✓ Collected' : 'Add to collection', 'facial-item', o.id, { pressed: o.collected, disabled: !host.canWrite() }) + '</div></article>').join('') ||
+            collectButton(o.id,o.collected) + '</div></article>').join('') ||
             '<p>No published items match these filters.</p>') + '</div>') +
         (total > limit ? action('See more', 'facial-more') : '') + '</section>';
     }
@@ -76,7 +78,7 @@
         (path.id === 'hands-on' ? '' : devices(catalog)) +
         action('Continue planning my services', 'facial-continue', '', { primary: true }) + '</div>';
     }
-    return { approach, discovery };
+    return { approach, discovery, collectButton, collectLabel };
   }
   root.MMFacialDiscovery = { create };
 })(window);

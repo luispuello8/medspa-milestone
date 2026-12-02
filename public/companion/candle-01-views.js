@@ -120,15 +120,18 @@ function purchaseContext(v,x,g) {
    (!n.plan?action('Compare purchase options','view-need',n.id):'')+'</details>';
 }
 function supply(o){return `<div class="mmv-supply">${pic(o,'supply')}<div><small>${e(visualLabel(o))}</small><strong>${e(o.name)}</strong><p>${e(o.package||o.note||'')}</p>${o.perVisit?'<small>Per visit, as recorded by the manufacturer</small>':'<small>Replacement or accessory, not a per-visit cost</small>'}${arr(o.packs).map(p=>`<small>${e(p.name)}${p.count?' · '+e(p.count)+' units':''}</small>`).join('')}${o.amount!=null&&o.priceKind==='regular'?`<small>${money(o.amount)} listed price</small>`:'<small>Cost to confirm</small>'}${staleNote(o.stale,o.checkedOn,'Supply details')}${source(o.source,'Supply details',o.checkedOn)}</div></div>`}
-function offerDetails(o) {
- return '<div class="vm-card"><p class="mmv-kicker">'+e(o.kind||'Product')+'</p><h2>'+e(o.name)+'</h2>'+pic(o)+
-   '<small>'+e(visualLabel(o))+'</small><p>'+e(offerPrice(o))+'</p>'+(o.package?'<p>'+e(o.package)+'</p>':'')+
+function offerDetails(o,discovery) {
+ const purpose=o.purpose?.length===110 && !/[.!?]$/.test(o.purpose) ? o.purpose.replace(/\s+\S*$/,'')+'…' : o.purpose;
+ const head=discovery ? '<header class="fd-detail-head"><div>'+pic(o)+'<small>'+e(visualLabel(o))+'</small></div><div><p class="mmv-kicker">'+e(discovery.brand)+'</p><h2>'+e(o.name)+'</h2><small>'+e([o.category,o.quantity && o.quantity.amount+' '+o.quantity.unit].filter(Boolean).join(' · '))+'</small></div></header>' :
+   '<p class="mmv-kicker">'+e(o.kind||'Product')+'</p><h2>'+e(o.name)+'</h2>'+pic(o)+'<small>'+e(visualLabel(o))+'</small>';
+ return '<div class="vm-card'+(discovery?' fd-detail':'')+'">'+head+
+   (purpose?'<p>'+e(purpose)+'</p>':'')+'<p>'+e(offerPrice(o))+'</p>'+(o.package?'<p>'+e(o.package)+'</p>':'')+
    (o.pack?'<p>'+e(o.pack.count)+' '+e(o.pack.unit)+' per package</p>':'')+
    (o.vendorYield!=null?'<p>Manufacturer’s estimated yield · '+e(o.vendorYield)+' treatments</p>':'')+
    (arr(o.includes).length?'<p>Included · '+e(o.includes.join(', '))+'</p>':'')+
    (o.note?'<p>'+e(o.note)+'</p>':'')+(o.soldOut?note('Sold out when checked. Confirm availability.','warning'):'')+
    staleNote(o.stale,o.checkedOn,'Product details')+source(o.source,'Official product page',o.checkedOn)+
-   '<button class="mmv-button" type="button" data-act="close">Back to collection</button></div>';
+   (discovery?discovery.collectButton:'')+'<button class="mmv-button" type="button" data-act="close">'+(discovery?'Back to products':'Back to collection')+'</button></div>';
 }
 function product(o,p) {
  return '<article class="mmv-product">'+pic(o)+'<div><small>'+e(visualLabel(o))+'</small><h3>'+e(o.name)+'</h3><strong class="mmv-price-label">'+e(offerPrice(o))+'</strong>'+

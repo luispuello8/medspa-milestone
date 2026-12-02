@@ -1,5 +1,5 @@
 /* Candle 01 only. No styling changes to the other milestones. */
-.mmv-flow{--mmv-rose:#95536b;--mmv-deep:#794258;--mmv-blush:#f4e3e7;--mmv-paper:#fffaf3}
+.mmv-flow,.fd-detail{--mmv-rose:#95536b;--mmv-deep:#794258;--mmv-blush:#f4e3e7;--mmv-paper:#fffaf3}
 .mmv-flow .c-panel{background:#faf7f2}.mmv-flow .c-segs .is-on{background:var(--mmv-rose)}.mmv-page{overflow-x:hidden}
 .mmv-examples{display:grid;gap:10px;margin-top:6px}.mmv-examples-intro,.mmv-examples-foot{margin:0;font-size:13px;color:var(--ink-2)}.mmv-singles .mmv-kicker{margin:14px 0 2px}.mmv-singles summary{font-weight:600}.mmv-name label{display:grid;gap:6px;font-weight:600}.mmv-name input{font:inherit;font-weight:400;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;min-height:46px;width:100%;box-sizing:border-box}
 .mmv-content{width:100%;max-width:820px;margin:0 auto;padding:18px 22px 0;display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:18px;align-content:start;color:var(--ink)}
@@ -420,6 +420,21 @@
 .fd-brand:has(.mmv-mark img) .fd-initials {display: none;}
 .fd-section [data-v-action="facial-more"] {justify-self: center; min-width: 136px; min-height: 44px;}
 .fd-items > article,.fd-brands > button {scroll-margin-block: 12px 80px;}
+.fd-detail {display: grid; gap: 10px; color: var(--ink);}
+.fd-detail-head {display: grid; grid-template-columns: 76px minmax(0,1fr); align-items: center; gap: 14px;}
+.fd-detail-head h2 {margin: 3px 0; font: 500 clamp(24px,4vw,31px)/1.12 var(--serif);}
+.fd-detail-head .mmv-picture {width: 100%; aspect-ratio: 1; border-radius: 10px;}
+.fd-detail-head small {color: var(--ink-2); font-size: 12px;}
+.fd-detail-head > div:first-child small {display: block; font-size: 10px; text-align: center;}
+.fd-detail .mmv-button {margin: 0; min-height: 44px;}
+.fd-detail [data-v-action="facial-item"] {background: var(--mmv-deep); color: white;}
+:is(.fd-content,.fd-detail) [data-v-action="facial-item"][aria-pressed="true"] {background: #e6edde; border-color: #819075; color: #374c32;}
+:is(.fd-content,.fd-detail) button:focus-visible {outline: 2px solid var(--mmv-deep); outline-offset: 2px; box-shadow: 0 0 0 5px #d4b17a38;}
+:is(.fd-content,.fd-detail) button:enabled:active {box-shadow: inset 0 0 0 2px #b38b4c77;}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.fd-content,.fd-detail) button {transition: transform 100ms ease-out, background-color 160ms, box-shadow 160ms;}
+  :is(.fd-content,.fd-detail) button:enabled:active {transform: translateY(1px);}
+}
 @media (max-width: 759px) {
   .mm-services:has(.fd-brands):not(:has(.fd-equipment)) {
     min-height: calc(100dvh - var(--services-build-strip, 0px));

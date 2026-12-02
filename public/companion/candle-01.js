@@ -145,6 +145,20 @@ function modelImpact(modelId){
  });
 }
 function redraw(){paint(stage,active,false,true)}
+function toggleFacialItem(id,button){
+ if(!host.canWrite())return;
+ const v=M.vision(),skin=M.find(v,'skin'),group=skin && M.group(v,skin);
+ const brand=group?.brands.find(b=>b.offers.some(o=>o.id===id));
+ if(!brand)return;
+ const pref=M.preference(v,skin),wasCollected=pref.offers.includes(id);
+ if(!wasCollected && (pref.offers.length>=12 || (!pref.brands.includes(brand.id) && pref.brands.length>=8))){
+  host.toast('Your saved preferences are full. Remove an item before adding another.');return;
+ }
+ const updated=M.updatePref('skin',{brands:[...new Set([...pref.brands,brand.id])],offers:M.toggle(pref.offers,id)});
+ const collected=M.preference(updated,M.find(updated,'skin')).offers.includes(id);
+ if(collected===wasCollected){host.toast('Your collection could not be updated.');return}
+ button.setAttribute('aria-pressed',String(collected));button.textContent=facial.collectLabel(collected);
+}
 function prefAction(cmd,id){
  const v=M.vision(),x=M.find(v,active);if(!x)return;
  const g=M.group(v,x),p=M.preference(v,x);
@@ -247,16 +261,7 @@ layer.addEventListener('click',ev=>{
   return;
  }
  if(stage==='facialDiscovery' && cmd==='facial-item'){
-  if(!host.canWrite())return;
-  const v=M.vision(),skin=M.find(v,'skin'),group=skin && M.group(v,skin);
-  const brand=group?.brands.find(b=>b.offers.some(o=>o.id===id));
-  if(!brand)return;
-  const pref=M.preference(v,skin);
-  if(!pref.offers.includes(id) && (pref.offers.length>=12 || (!pref.brands.includes(brand.id) && pref.brands.length>=8))){
-   host.toast('Your saved preferences are full. Remove an item before adding another.');return;
-  }
-  M.updatePref('skin',{brands:[...new Set([...pref.brands,brand.id])],offers:M.toggle(pref.offers,id)});
-  redraw();return;
+  toggleFacialItem(id,b);return;
  }
  if(cmd==='facial-continue'){paint('workspace','skin');return}
  if(cmd==='review-section'){
@@ -355,8 +360,15 @@ layer.addEventListener('click',ev=>{
  if(cmd==='plan-cost'){root.MMVisionMoney.planning(host,id,redraw);return}
  if(cmd==='offer-detail') {
   const v=M.vision(),group=M.group(v,M.find(v,active));
-  const offer=group?.brands.flatMap(b=>b.offers||[]).find(o=>o.id===id);
-  if(offer)host.openSheet(offer.name,V.offerDetails(offer),true);
+  const brand=group?.brands.find(b=>b.offers.some(o=>o.id===id));
+  const offer=brand?.offers.find(o=>o.id===id);
+  if(!offer)return;
+  const discovery=stage==='facialDiscovery' ? {brand:brand.name,collectButton:facial.collectButton(id,offer.selected)} : null;
+  const sheet=host.openSheet(offer.name,V.offerDetails(offer,discovery),!discovery);
+  if(discovery){
+   const collect=sheet.querySelector('[data-v-action="facial-item"]');
+   collect.addEventListener('click',()=>toggleFacialItem(id,collect));
+  }
   return;
  }
  if(cmd==='model-detail'){const [need,model]=id.split('|');host.openProduct(need,model);return}
