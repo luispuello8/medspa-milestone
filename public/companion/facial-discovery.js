@@ -8,6 +8,7 @@
   ];
   const kindLabels = { line: 'Individual products', sample: 'Samples', kit: 'Kits', bundle: 'Bundles', cleanser: 'Cleansers', exfoliant: 'Exfoliants', mask: 'Masks', serum: 'Serums', moisturiser: 'Moisturizers', spf: 'SPF', treatment: 'Treatments' };
   const pageSize = 5;
+  const isSkincareProduct = item => item.kind === 'product' && ['item','line','sample','kit','bundle'].includes(item.productKind);
 
   function create(host, model, components) {
     const { e, action, pic, mark, visualLabel, offerPrice, systemPrice, source } = components;
@@ -26,7 +27,7 @@
     }
     function skincare(vision, filter, catalog) {
       const skin = model.find(vision, 'skin');
-      const products = catalog.filter(item => item.kind === 'product' && ['item','line','sample','kit','bundle'].includes(item.productKind));
+      const products = catalog.filter(isSkincareProduct);
       const brands = (model.group(vision, skin)?.brands || []).filter(b => products.some(item => item.brand === b.id));
       const categoryOf = item => item.category || item.productKind;
       const brand = brands.find(b => b.id === filter.brand);
@@ -78,7 +79,22 @@
         (path.id === 'hands-on' ? '' : devices(catalog)) +
         action('Continue planning my services', 'facial-continue', '', { primary: true }) + '</div>';
     }
-    return { approach, discovery, collectButton, collectLabel };
+    function savedSkincare(batch,showEmpty) {
+      const items=host.discover({service:'skin',approaches:['hands-on']}).items.filter(item=>item.collected && isSkincareProduct(item));
+      if(!items.length && !showEmpty)return '';
+      const limit=batch*pageSize;
+      const rows=items.map((item,index)=>{
+        const price=offerPrice({amount:item.price.amount,priceKind:item.price.kind,per:item.price.per});
+        const size=item.quantity && item.quantity.amount+' '+item.quantity.unit;
+        return '<details class="fd-saved-item" data-saved-id="'+e(item.id)+'"'+(index>=limit?' hidden':'')+'><summary><span><small>'+e(item.brandName)+'</small><strong>'+e(item.name)+'</strong></span></summary>'+
+          '<div>'+(size?'<small>'+e(size)+'</small>':'')+'<p>'+e(price)+'</p>'+
+          components.staleNote(item.priceStale,item.checkedOn,'Price')+source(item.source,'Official product page',item.checkedOn)+'</div></details>';
+      }).join('');
+      return '<section class="fd-saved" aria-label="Saved skincare"><header><h2>Saved skincare</h2><span>'+items.length+'</span></header>'+
+        (rows || '<p>Products you collect while exploring Facials will appear here.</p>')+
+        (items.length>limit?action('See more','collection-more'):'')+'</section>';
+    }
+    return { approach, discovery, savedSkincare, pageSize, collectButton, collectLabel };
   }
   root.MMFacialDiscovery = { create };
 })(window);

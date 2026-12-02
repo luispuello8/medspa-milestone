@@ -9,7 +9,7 @@ const intentLabel={open:'Opening with',considering:'Considering',later:'For late
 function intentions(id,val,name){return `<div class="mmv-intents" role="group" aria-label="${e(name||id)} intention">${[['open','Opening with'],['considering','Considering'],['later','For later'],['remove','Not included']].map(([k,l])=>`<button type="button" class="mmv-intent" data-v-action="intent" data-v-id="${e(id+'|'+k)}" aria-pressed="${k===(val||'remove')}">${e(l)}</button>`).join('')}</div>`;}
 const localConcept=(key,alt)=>`<div class="mmv-concept">${pic({art:key})}<span>Representative illustration</span></div>`;
 const scene=s=>'<span class="mmv-scene">'+pic(s)+'</span>';
-function collection(v){
+function collection(v,savedSkincare=''){
  const items=M.items(v), guide=host.guide(), opening=items.filter(x=>x.intent==='open');
  const owned=new Set(), prefs=new Set(), relevant=new Map();
  for(const x of [...M.productTargets(v),...items]){
@@ -28,7 +28,7 @@ function collection(v){
  }).join('');
  const lists=guide.shop.needs.filter(n=>relevant.has(n.id)&&n.candidates.length).map(n=>
   C.route(n.title,'collection-compare',relevant.get(n.id).id,n.candidates.map(c=>c.record.product||c.record.vendor).join(' · '))).join('');
- return '<div class="vm-card mmv-snapshot">'+title('Your vision','My collection')+
+ return '<div class="vm-card mmv-snapshot"><div class="fd-collection-head"><button class="fd-collection-back" type="button" data-act="close" aria-label="Close collection">‹</button>'+title('Your vision','My collection')+'</div>'+savedSkincare+
   '<div class="mj-metrics">'+C.metric(opening.length,'Opening')+C.metric(items.length-opening.length,'Future ideas')+C.metric(prefs.size,'Preferences')+C.metric(owned.size,'Owned devices')+'</div>'+
   sections+(lists?'<h3>Shortlisted for comparison</h3>'+lists:'')+
   '<button class="mmv-button" data-act="close">Back to where I was</button></div>';

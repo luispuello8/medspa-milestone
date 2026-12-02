@@ -427,6 +427,23 @@
 .fd-detail-head small {color: var(--ink-2); font-size: 12px;}
 .fd-detail-head > div:first-child small {display: block; font-size: 10px; text-align: center;}
 .fd-detail .mmv-button {margin: 0; min-height: 44px;}
+.fd-saved {display: grid; gap: 7px;}
+.fd-collection-head {display: flex; align-items: center; gap: 8px;}
+.fd-collection-back {display: grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; color: #794258; font: 24px/1 var(--sans); border: 0; background: radial-gradient(circle,#fcf3e4 15px,#e4cda7 16px,transparent 17px);}
+.fd-collection-back:focus-visible {outline: 2px solid #794258; border-radius: 50%;}
+.fd-saved header,.fd-saved-item summary {display: flex; align-items: center; justify-content: space-between; gap: 10px;}
+.fd-saved header h2 {margin: 0; font: 500 23px/1.2 var(--serif);}
+.fd-saved header > span {color: #526549; background: #e6edde; padding: 2px 9px; border-radius: 12px; font-size: 13px;}
+.fd-saved-item {border: 1px solid var(--line); border-radius: 12px; background: #fffdf9;}
+.fd-saved-item summary {padding: 10px 13px; min-height: 48px; list-style: none; cursor: pointer; border-radius: inherit;}
+.fd-saved-item summary::-webkit-details-marker {display: none;}
+.fd-saved-item summary::after {content: ''; width: 7px; height: 7px; flex: none; border: solid #794258; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);}
+.fd-saved-item[open] summary::after {transform: rotate(225deg);}
+.fd-saved-item summary:focus-visible {outline: 2px solid #794258; outline-offset: 2px;}
+.fd-saved-item summary:active {background: #f7eee7;}
+.fd-saved-item summary strong {font: 600 17px/1.18 var(--serif);}
+.fd-saved-item small {color: var(--ink-2); font-size: 12px;}
+.fd-saved-item > div {display: grid; gap: 4px; padding: 0 13px 12px;}
 .fd-detail [data-v-action="facial-item"] {background: var(--mmv-deep); color: white;}
 :is(.fd-content,.fd-detail) [data-v-action="facial-item"][aria-pressed="true"] {background: #e6edde; border-color: #819075; color: #374c32;}
 :is(.fd-content,.fd-detail) button:focus-visible {outline: 2px solid var(--mmv-deep); outline-offset: 2px; box-shadow: 0 0 0 5px #d4b17a38;}

@@ -199,21 +199,34 @@ function prefAction(cmd,id){
 }
 layer.addEventListener('click',ev=>{
  if(ev.target.closest('[data-vision-preview]')?.hasAttribute?.('data-vision-preview')){
-  const sheet=host.openSheet('My collection',V.collection(M.vision()),true);
+  let savedBatch=1;
+  const snapshot=()=>V.collection(M.vision(),facial?.savedSkincare(savedBatch,stage==='facialDiscovery'));
+  const sheet=host.openSheet('My collection',snapshot(),true);
   const contents=sheet.querySelector('.c-sheet-body');
   sheet.addEventListener('click',event=>{
    const item=event.target.closest('[data-v-action]');if(!item)return;
    const {vAction:cmd,vId:id}=item.dataset;
+   if(cmd==='collection-more'){
+    const section=item.closest('.fd-saved');
+    const hidden=Array.from(section.querySelectorAll('details[hidden]'));
+    savedBatch++;
+    hidden.slice(0,facial.pageSize).forEach(d=>{d.hidden=false});
+    hidden[0]?.querySelector('summary').focus();
+    if(hidden.length<=facial.pageSize)item.remove();
+    return;
+   }
    const targetStage={'menu-category':'menuCategory','collection-compare':'compare','collection-edit':'workspace'}[cmd];
    if(!targetStage)return;
    const targetId=cmd==='menu-category'?M.find(M.vision(),id)?.service:id;
    if(!targetId)return;
    const scrollTop=contents.scrollTop;
-   const collapsed=new Set(Array.from(contents.querySelectorAll('details:not([open])'),d=>d.dataset.intent));
+   const collapsed=new Set(Array.from(contents.querySelectorAll('details[data-intent]:not([open])'),d=>d.dataset.intent));
+   const expandedProducts=new Set(Array.from(contents.querySelectorAll('.fd-saved-item[open]'),d=>d.dataset.savedId));
    sheet._render=()=>{
     sheet._render=null;
-    contents.innerHTML=V.collection(M.vision());
-    contents.querySelectorAll('details').forEach(d=>{if(collapsed.has(d.dataset.intent))d.open=false});
+    contents.innerHTML=snapshot();
+    contents.querySelectorAll('details[data-intent]').forEach(d=>{if(collapsed.has(d.dataset.intent))d.open=false});
+    contents.querySelectorAll('.fd-saved-item').forEach(d=>{d.open=expandedProducts.has(d.dataset.savedId)});
     const rows=Array.from(contents.querySelectorAll('[data-v-action]'));
     const focus=rows.find(row=>row.dataset.vId===id&&row.dataset.vAction===cmd)||
      rows.find(row=>row.dataset.vId===id)||contents.querySelector('[data-act="close"]');
