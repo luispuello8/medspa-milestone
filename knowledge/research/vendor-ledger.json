@@ -2105,6 +2105,69 @@
         "checkedOn": "2026-12-01",
         "detail": "monthly:yes"
       }
+    },
+    {
+      "id": "MMV-102",
+      "category": "LED therapy",
+      "vendor": "Celluma",
+      "product": "PRO PLUS Series 2",
+      "fit": "Solo facial studio; medspa",
+      "capability": "Large four-mode LED panel, battery powered, hairline-to-chin coverage per vendor",
+      "upfront": 1995,
+      "monthly": null,
+      "regular": null,
+      "basis": "Listed cash price",
+      "otherCosts": "Eye goggles and cleaning supplies; repairs",
+      "verifyFirst": "Their page shows a sale price below the regular one, and separate pricing for registered professionals. Confirm which applies",
+      "recorded": "Regular price $1,995 (a sale price of $1,795 shown beside it); the page names the model; checked 2026-12-02.",
+      "source": "https://www.celluma.com/products/celluma-pro-plus",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-12-02",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "id": "MMV-103",
+      "category": "LED therapy",
+      "vendor": "Celluma",
+      "product": "NOVA",
+      "fit": "Solo facial studio; medspa",
+      "capability": "Compact five-mode LED panel, battery powered, with two facial rest stands per vendor",
+      "upfront": 1595,
+      "monthly": null,
+      "regular": null,
+      "basis": "Listed cash price",
+      "otherCosts": "Eye goggles and cleaning supplies; repairs",
+      "verifyFirst": "A compact panel: check that it covers the face the way you want before choosing it over a full panel. Professional pricing after registering",
+      "recorded": "Regular price $1,595 (a sale price of $1,435 shown beside it); the page names the model; checked 2026-12-02.",
+      "source": "https://www.celluma.com/products/celluma-nova-led-red-light-therapy-device-5-mode",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-12-02",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "id": "MMV-104",
+      "category": "LED therapy",
+      "vendor": "Celluma",
+      "product": "MYSTIQUE LED Mask",
+      "fit": "Solo facial studio; medspa",
+      "capability": "Wearable LED mask for face and scalp with a rechargeable controller per vendor",
+      "upfront": 995,
+      "monthly": null,
+      "regular": null,
+      "basis": "Listed cash price",
+      "otherCosts": "Eye goggles and cleaning supplies; repairs",
+      "verifyFirst": "Their page says goggles are not included and may interfere with the fit of the mask. Professional pricing after registering",
+      "recorded": "Regular price $995 (a sale price of $945 shown beside it); the page names the model; checked 2026-12-02.",
+      "source": "https://www.celluma.com/products/celluma-mystique-led-light-therapy-mask",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-12-02",
+        "detail": "upfront:yes"
+      }
     }
   ],
   "note": "Research ledger. A record reaches customers only when it is written into knowledge/guide/guide.json with its source. \"check\" is an automated look at the live source page: whether the recorded price and the product name appear on it. It does not confirm stock, tax, freight or contract terms.",
@@ -2128,6 +2191,10 @@
     {
       "on": "2026-12-01",
       "what": "Purchasing for microdermabrasion, laser and energy, muscle stimulation, injectables, peels and sharps disposal (MMV-082 to MMV-097), from ChatGPT's December drafts, each read on its live page. Four records re-filed by treatment (MMV-016, 023, 024, 025); three sources moved (MMV-028, 029, 059). Review: docs/knowledge-review-2026-12-01.md Four bookkeeping plans (MMV-098 to MMV-101); GlossGenius Standard corrected from $24 to $28 a month (MMV-049)."
+    },
+    {
+      "on": "2026-12-02",
+      "what": "Celluma PRO PLUS, NOVA and MYSTIQUE LED Mask (MMV-102 to MMV-104), the maker's professional-grade facial devices, each read on its product page. ELITE, CONTOUR, CONTOUR PLUS and DELUX are held until each configuration's price is read"
     }
   ]
 }

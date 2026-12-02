@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.22'; // My Menu: included and optional products per offering, bundles, Done with menu (plan format 5).
+  var VERSION = '1.7.23'; // Library 15: tags (a mask that is an enzyme), the price label, activators. Plan format 5 unchanged.
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var AREA_PACE_DAYS = 14; // how long one open candle usually takes, for the honest read of her opening date (companion.js says "about two weeks each")
   var arr = function (v) { return Array.isArray(v) ? v : []; };
@@ -45,7 +45,11 @@
   var OFFER_KINDS = ['sample', 'bundle', 'kit', 'training', 'program', 'line', 'consumable', 'accessory', 'item'];
   /* An individual product she would stock says what it is and what it is for. Its number, when it has one, is a retail
      reference price unless the library read a professional one; it is never counted in her money (V3 contract, Rule M). */
-  var CATEGORIES = ['cleanser', 'exfoliant', 'mask', 'serum', 'moisturiser', 'spf', 'treatment', 'tool', 'kit', 'consumable', 'program'];
+  var CATEGORIES = ['cleanser', 'exfoliant', 'mask', 'serum', 'moisturiser', 'spf', 'treatment', 'tool', 'kit', 'consumable', 'program', 'activator'];
+  /* Where she finds a product while browsing: its category first, and any other the maker gives it (a mask that is an enzyme). */
+  var TAGS = CATEGORIES.concat(['enzyme']);
+  /* What a price is, in the words she sees. A login price and a quote have no number: the amount stays unknown. */
+  var PRICE_LABELS = { account: 'Professional login for pricing', retail: 'Retail price', regular: 'Listed price', wholesale: 'Professional price', promo: 'Promotional price', financing: 'Financing terms', quote: 'Request a quote', unknown: 'Price to confirm' };
   var SHELVES = { skincare: ['skincare', 'supplies'], technology: ['device'] };
   /* Public menu prices. A range is only shown from MIN_EXAMPLES menus of the same kind of visit.
      A starting price is only suggested from SUGGEST_MENUS menus across SUGGEST_STATES states.
@@ -442,6 +446,7 @@
         offerIds[o.id] = true; text(o.name, o.id + ' name', 60); if (o.note) text(o.note, o.id + ' note', 220); url(o.source, o.id + ' source');
         if (OFFER_KINDS.indexOf(o.kind) < 0) errors.push(o.id + ': unknown kind');
         if (o.category !== undefined && CATEGORIES.indexOf(o.category) < 0) errors.push(o.id + ': unknown category');
+        if (o.tags !== undefined && (!Array.isArray(o.tags) || o.tags.some(function (t) { return TAGS.indexOf(t) < 0; }) || (o.category !== undefined && o.tags[0] !== o.category))) errors.push(o.id + ': tags must come from the list and start with its category');
         if (o.for !== undefined) text(o.for, o.id + ' for', 110);
         if (o.kind === 'item' && (CATEGORIES.indexOf(o.category) < 0 || !o.for || !arr(o.approaches).length)) errors.push(o.id + ': an item needs a category, what it is for, and the approach it serves');
         if (o.amount !== undefined && !(typeof o.amount === 'number' && o.amount >= 0)) errors.push(o.id + ': amount must be a number');
@@ -562,6 +567,17 @@
   /* What goes with one exact model, where a page says so: what it uses at every visit, and parts to
      replace now and then. The same list wherever that model appears. Empty means not recorded, never "nothing". */
   function staleOn(on, asOf) { return isDate(on) && isDate(asOf) && daysBetween(on, asOf) > FRESH_DAYS; }
+  function tagsOf(o) { return o && arr(o.tags).length ? arr(o.tags).slice() : o && o.category ? [o.category] : []; }
+  /* A product's price as every screen shows it: the same kind, number and words in discovery and in her collection. */
+  function productPrice(o) {
+    if (!o) return { kind: 'unknown', label: PRICE_LABELS.unknown };
+    var out = typeof o.amount === 'number' ? { kind: o.priceKind || 'regular', amount: o.amount, per: o.per || 'once', basis: o.basis || '', reference: o.priceKind === 'retail' } : { kind: o.priceKind || 'unknown' };
+    out.label = PRICE_LABELS[out.kind] || PRICE_LABELS.unknown;
+    return out;
+  }
+  /* What the maker says goes with a product: an activator its directions name (requires), the product an activator is for
+     (requiredBy), or one it sells with it as a set (soldWith). Names and the maker's words, never a cost. */
+  function goesWith(o) { var list = function (v) { return arr(v).map(function (x) { return { id: x.id, name: x.name, note: x.note || '' }; }); }; return { requires: list(o && o.requires), requiredBy: list(o && o.requiredBy), soldWith: list(o && o.soldWith) }; }
   function modelSupplies(k, id, asOf) { return arr(obj(k.systemSupplies)[id]).map(function (x) { return { id: x.id, name: x.name, art: x.art || 'supply', image: imageFor(k, x.id), note: x.note || '', package: x.package || '', packs: arr(x.packs).slice(), perVisit: x.perVisit === true, priceKind: x.priceKind || 'unknown', amount: typeof x.amount === 'number' ? x.amount : null, source: x.source, checkedOn: x.checkedOn, stale: staleOn(x.checkedOn, asOf) }; }); }
 
   /* Planning lines. A treatment or a service whose purchases we have not researched still gets a line she
@@ -1156,7 +1172,8 @@
         /* Read more than a month ago: still shown, with its date, and never as a fresh price. */
         stale: staleOn(o.checkedOn || b.checkedOn, asOf),
         /* An individual product: what it is, what it is for, which approach it serves, how much is in one unit. */
-        category: o.category || '', purpose: o.for || '', approaches: arr(o.approaches).slice(), focus: arr(o.focus).slice(), quantity: o.quantity ? { amount: o.quantity.amount, unit: o.quantity.unit } : null };
+        category: o.category || '', tags: tagsOf(o), purpose: o.for || '', approaches: arr(o.approaches).slice(), focus: arr(o.focus).slice(), quantity: o.quantity ? { amount: o.quantity.amount, unit: o.quantity.unit } : null,
+        requires: goesWith(o).requires, requiredBy: goesWith(o).requiredBy, soldWith: goesWith(o).soldWith };
     };
     var picksFor = function (id, isTreatment) {
       var mine = isTreatment && !!progress.prefer[id] && groupKeys.indexOf(id) < 0, key = mine ? id : isTreatment ? groupOf(id) : prefNeedOf(serviceIndex[id]) || id;
@@ -1273,8 +1290,8 @@
       var upOf = Object.create(null); arr(o.upgrades).forEach(function (u) { upOf[u.use] = u; });
       var uses = arr(o.uses).map(function (id) {
         var it = collectedAll[id] || null, known = it ? null : catalogItem(id), up = upOf[id];
-        var base = it ? { id: id, name: it.name, kind: it.kind, brand: it.brand || '', brandName: it.brandName || '', category: it.category || '', image: it.image || null, state: it.state, missing: false, unavailable: !!it.unavailable, covered: it.covered || '', need: it.need || '' }
-          : { id: id, name: known ? known.name : '', kind: productKey(id) || customKey(id) ? 'product' : 'system', brand: known ? known.brand : '', brandName: known ? known.brandName : '', category: known ? known.category : '', image: known ? known.image : null, state: '', missing: true, unavailable: false, covered: '', need: '' };
+        var base = it ? { id: id, name: it.name, kind: it.kind, brand: it.brand || '', brandName: it.brandName || '', category: it.category || '', tags: arr(it.tags).slice(), image: it.image || null, state: it.state, missing: false, unavailable: !!it.unavailable, covered: it.covered || '', need: it.need || '' }
+          : { id: id, name: known ? known.name : '', kind: productKey(id) || customKey(id) ? 'product' : 'system', brand: known ? known.brand : '', brandName: known ? known.brandName : '', category: known ? known.category : '', tags: known ? arr(known.tags).slice() : [], image: known ? known.image : null, state: '', missing: true, unavailable: false, covered: '', need: '' };
         base.role = up ? 'optional' : 'included';
         base.upgrade = up ? { amount: own(up, 'amount') ? up.amount : null, name: up.name || '' } : null;
         return base;
@@ -1390,9 +1407,9 @@
   function brandOfSystem(k, id) { return arr(k.brands).find(function (b) { return arr(b.ledger).indexOf(id) >= 0; }) || null; }
   function catalogIdentity(k, id) {
     var hit = offerIndex(k)[id];
-    if (hit) return { id: id, kind: 'product', name: hit.offer.name, brand: hit.brand.id, brandName: hit.brand.name, category: hit.offer.category || '', image: imageFor(k, id) };
+    if (hit) return { id: id, kind: 'product', name: hit.offer.name, brand: hit.brand.id, brandName: hit.brand.name, category: hit.offer.category || '', tags: tagsOf(hit.offer), image: imageFor(k, id) };
     var r = arr(obj(k.catalog).records).find(function (x) { return x.id === id; });
-    if (r) { var b = brandOfSystem(k, id); return { id: id, kind: 'system', name: r.vendor + ' ' + r.product, brand: b ? b.id : '', brandName: b ? b.name : r.vendor, category: 'system', image: imageFor(k, id) }; }
+    if (r) { var b = brandOfSystem(k, id); return { id: id, kind: 'system', name: r.vendor + ' ' + r.product, brand: b ? b.id : '', brandName: b ? b.name : r.vendor, category: 'system', tags: [], image: imageFor(k, id) }; }
     return null;
   }
   function coveredBy(need) { var kind = need && need.cost ? need.cost.kind : 'none'; return ['estimate', 'quote', 'paid', 'listed', 'listed-paid', 'lease'].indexOf(kind) >= 0 ? kind : 'uncosted'; }
@@ -1408,11 +1425,11 @@
     var product = function (id, entry, legacy) {
       var hit = index[id], o = hit ? hit.offer : null, b = hit ? hit.brand : null;
       var sid = entry.service || (b ? arr(b.services)[0] : '') || '';
-      var has = !!o && typeof o.amount === 'number';
-      var it = { id: id, kind: 'product', shelf: 'skincare', name: o ? o.name : entry.name || '', brand: b ? b.id : '', brandName: b ? b.name : '', category: o ? o.category || '' : '', purpose: o ? o.for || '' : '', quantity: o && o.quantity ? { amount: o.quantity.amount, unit: o.quantity.unit } : null,
-        price: o ? (has ? { kind: o.priceKind || 'regular', amount: o.amount, per: o.per || 'once', basis: o.basis || '', reference: o.priceKind === 'retail' } : { kind: o.priceKind || 'unknown' }) : { kind: 'unknown' },
+      var it = { id: id, kind: 'product', shelf: 'skincare', name: o ? o.name : entry.name || '', brand: b ? b.id : '', brandName: b ? b.name : '', category: o ? o.category || '' : '', tags: tagsOf(o), purpose: o ? o.for || '' : '', quantity: o && o.quantity ? { amount: o.quantity.amount, unit: o.quantity.unit } : null,
+        price: productPrice(o),
         priceStale: !!o && staleOn(o.checkedOn || b.checkedOn, asOf), source: o ? o.source || b.source : '', checkedOn: o ? o.checkedOn || b.checkedOn : '', approaches: o ? arr(o.approaches).slice() : [],
         state: entry.state || 'interested', on: entry.on || '', legacy: !!legacy, custom: customKey(id), unavailable: !o && !customKey(id), covered: '', image: o ? imageFor(k, id) : null };
+      if (o) { var gw = goesWith(o); it.requires = gw.requires; it.requiredBy = gw.requiredBy; it.soldWith = gw.soldWith; }
       if (it.custom && !it.name) { var svc = arr(k.services).find(function (x) { return x.id === sid; }); it.name = 'Your own ' + (svc ? svc.name.toLowerCase().replace(/s$/, '') : 'practice') + ' item'; }
       it.outOfView = outOfView(sid, it.approaches);
       return { sid: sid, item: it };
@@ -2161,14 +2178,14 @@
       if (wanted.length && !wanted.some(function (a) { return serves(b, a); })) return;
       var brandStale = staleOn(b.checkedOn, asOf);
       arr(b.offers).forEach(function (o) {
-        if (q.category && o.category !== q.category) return;
+        if (q.category && tagsOf(o).indexOf(q.category) < 0) return;
         if (wanted.length && !wanted.some(function (a) { return serves(o, a); })) return;
         if (words && (o.name + ' ' + b.name + ' ' + (o.for || '')).toLowerCase().indexOf(words) < 0) return;
-        var has = typeof o.amount === 'number';
-        items.push({ id: o.id, kind: 'product', shelf: shelf, name: o.name, brand: b.id, brandName: b.name, category: o.category || '', purpose: o.for || '', productKind: o.kind, quantity: o.quantity ? { amount: o.quantity.amount, unit: o.quantity.unit } : null,
-          price: has ? { kind: o.priceKind || 'regular', amount: o.amount, per: o.per || 'once', basis: o.basis || '', reference: o.priceKind === 'retail' } : { kind: o.priceKind || 'unknown' },
+        items.push({ id: o.id, kind: 'product', shelf: shelf, name: o.name, brand: b.id, brandName: b.name, category: o.category || '', tags: tagsOf(o), purpose: o.for || '', productKind: o.kind, quantity: o.quantity ? { amount: o.quantity.amount, unit: o.quantity.unit } : null,
+          price: productPrice(o),
           priceStale: staleOn(o.checkedOn || b.checkedOn, asOf), source: o.source || b.source, checkedOn: o.checkedOn || b.checkedOn, approaches: arr(o.approaches).slice(), focus: arr(o.focus).slice(), image: imageFor(k, o.id),
           collected: collected.indexOf(o.id) >= 0, account: b.account, usedBy: usedBy(o.id) });
+        var gw = goesWith(o), last = items[items.length - 1]; last.requires = gw.requires; last.requiredBy = gw.requiredBy; last.soldWith = gw.soldWith;
       });
       systemsFor(k, sv.id, b).forEach(function (r) {
         if (q.category && q.category !== 'system') return;

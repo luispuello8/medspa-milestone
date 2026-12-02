@@ -1,6 +1,6 @@
 {
  "schemaVersion": "library-2",
- "id": "2026-12-02.library.14",
+ "id": "2026-12-02.library.15",
  "note": "The shared research library. Records point at each other by id. Rules and how to add to it: docs/contracts/knowledge-library.md. Filled from the drafts on chatgpt/candle-01-relational-research (cd68676, 302f611); what was and was not promoted is in docs/contracts/candle-01-research-review.md. Library 12 (December 1, 2026): individual Face Reality products with published retail prices, and the approach each facial line serves. Library 13 (December 1, 2026): eleven Christina masks and exfoliators with regular retail prices, and held photo references with no permission requested yet. Library 14 (December 2): fourteen more Christina masks and peels and the Face Reality Brighten-C Mask, all with published retail prices; Face Reality publishes three masks and no enzyme.",
  "sources": [
   {
@@ -976,6 +976,430 @@
     "BRIGHTEN-C MASK",
     "$49.00"
    ]
+  },
+  {
+   "id": "src:circadia-enzyme-masks",
+   "url": "https://circadia.com/products/cocoa-enzyme-mask-2-3-oz",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Cocoa Enzyme Mask",
+    "Login to View Pricing",
+    "Find a Pro"
+   ]
+  },
+  {
+   "id": "src:skin-script-enzymes",
+   "url": "https://skinscript.com/product/pineapple-enzyme/",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Pineapple Enzyme",
+    "Professional Use Only.",
+    "Please login to view price and purchase"
+   ]
+  },
+  {
+   "id": "src:circadia-cocoa-enzyme-mask",
+   "url": "https://circadia.com/products/cocoa-enzyme-mask-2-3-oz",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Cocoa Enzyme Mask",
+    "Login to View Pricing",
+    "Often used with this product Cocoa Enzyme Activator Cocoa Enzyme Set",
+    "DIRECTIONS Follow Professional Protocol."
+   ]
+  },
+  {
+   "id": "src:circadia-cocoa-enzyme-activator",
+   "url": "https://circadia.com/products/cocoa-activator-8-oz",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Cocoa Enzyme Activator",
+    "Login to View Pricing"
+   ]
+  },
+  {
+   "id": "src:circadia-raspberry-enzyme-mask",
+   "url": "https://circadia.com/products/raspberry-enzyme-mask-2-3-oz",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Raspberry Enzyme Mask",
+    "Login to View Pricing",
+    "Often used with this product Raspberry Enzyme Activator Raspberry Enzyme Set",
+    "DIRECTIONS Follow Professional Protocol."
+   ]
+  },
+  {
+   "id": "src:circadia-raspberry-enzyme-activator",
+   "url": "https://circadia.com/products/raspberry-enzyme-activator",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Raspberry Enzyme Activator",
+    "Login to View Pricing"
+   ]
+  },
+  {
+   "id": "src:circadia-zymase-enzyme-mask",
+   "url": "https://circadia.com/products/zymase-enzyme-mask-2-3-oz",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Zymase Enzyme Mask",
+    "Login to View Pricing",
+    "Often used with this product Zymase Enzyme Activator Zymase Enzyme Set",
+    "DIRECTIONS Follow Professional Protocol."
+   ]
+  },
+  {
+   "id": "src:circadia-zymase-enzyme-activator",
+   "url": "https://circadia.com/products/zymase-activator-8-oz",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Zymase Enzyme Activator",
+    "Login to View Pricing"
+   ]
+  },
+  {
+   "id": "src:circadia-caviar-lime-passionfruit-mask",
+   "url": "https://circadia.com/products/caviar-lime-passionfruit-mask-8oztube",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Caviar Lime & Passionfruit Mask",
+    "Login to View Pricing"
+   ]
+  },
+  {
+   "id": "src:circadia-marshmallow-whip-hydrating-mask",
+   "url": "https://circadia.com/products/marshmallow-whip-hydrating-mask-8-oz-tube",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Marshmallow Whip Hydrating Mask",
+    "Login to View Pricing"
+   ]
+  },
+  {
+   "id": "src:circadia-pumpkin-perfecting-mask",
+   "url": "https://circadia.com/products/pumpkin-perfecting-mask-with-bakuchiol-8-oz-tube",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Pumpkin Perfecting Mask with Bakuchiol",
+    "Login to View Pricing"
+   ]
+  },
+  {
+   "id": "src:circadia-australian-super-berry-mask",
+   "url": "https://circadia.com/products/australian-super-berry-antioxidant-mask-8-oz-tube",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Australian Super-Berry Antioxidant Mask",
+    "Login to View Pricing"
+   ]
+  },
+  {
+   "id": "src:circadia-pre-post-biotic-mask",
+   "url": "https://circadia.com/products/pre-post-biotic-nourishing-mask-with-royal-tea",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Pre & Post Biotic Nourishing Mask with Royal Tea",
+    "Login to View Pricing"
+   ]
+  },
+  {
+   "id": "src:circadia-snow-algae-spirulina-mask",
+   "url": "https://circadia.com/products/snow-algae-spirulina-cooling-mask-8-oz-tube",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Snow Algae & Spirulina Cooling Mask",
+    "Login to View Pricing"
+   ]
+  },
+  {
+   "id": "src:circadia-green-tea-mask",
+   "url": "https://circadia.com/products/green-tea-mask-8-oz-tube",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Green Tea Mask",
+    "Login to View Pricing"
+   ]
+  },
+  {
+   "id": "src:circadia-circadian-time-balancing-mask",
+   "url": "https://circadia.com/products/circadian",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Circadian Time Balancing Mask with Malachite",
+    "Login to View Pricing"
+   ]
+  },
+  {
+   "id": "src:circadia-firming-peptide-mask",
+   "url": "https://circadia.com/products/firming-peptide-mask-110-g",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Firming Peptide Mask",
+    "Login to View Pricing",
+    "Mix 1 tsp Firming Peptide Mask with 1 tsp Firming Peptide Mask Activator"
+   ]
+  },
+  {
+   "id": "src:circadia-firming-peptide-mask-activator",
+   "url": "https://circadia.com/products/firming-peptide-mask-activator-8oz",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Firming Peptide Mask Activator",
+    "Login to View Pricing"
+   ]
+  },
+  {
+   "id": "src:circadia-red-tea-mask",
+   "url": "https://circadia.com/products/red-tea-mask-8-oz-tube",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Red Tea Mask",
+    "Login to View Pricing"
+   ]
+  },
+  {
+   "id": "src:circadia-charcoal-milk-clarifying-mask",
+   "url": "https://circadia.com/products/charcoal",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Charcoal Milk Clarifying Mask",
+    "Login to View Pricing",
+    "After, follow Activator directions."
+   ]
+  },
+  {
+   "id": "src:circadia-charcoal-milk-clarifying-activator",
+   "url": "https://circadia.com/products/charcoal-milk-clarifying-activator",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Charcoal Milk Clarifying Mask Activator",
+    "Login to View Pricing"
+   ]
+  },
+  {
+   "id": "src:circadia-green-coffee-adaptogen-mask",
+   "url": "https://circadia.com/products/green-coffee-mask",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Green Coffee & Adaptogen Brightening Mask",
+    "Login to View Pricing"
+   ]
+  },
+  {
+   "id": "src:circadia-alpha-gel-mask",
+   "url": "https://circadia.com/products/alpha-gel-mask",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Alpha Gel Mask",
+    "Login to View Pricing"
+   ]
+  },
+  {
+   "id": "src:circadia-lipid-replacing-cleansing-gel",
+   "url": "https://circadia.com/products/lipid-replacing-cleansing-gel-tube",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Lipid Replacing Cleansing Gel",
+    "Login to View Pricing"
+   ]
+  },
+  {
+   "id": "src:circadia-amandola-milk-cleanser",
+   "url": "https://circadia.com/products/amandola-milk-cleanser-6-7-oz",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Amandola Milk Cleanser",
+    "Login to View Pricing"
+   ]
+  },
+  {
+   "id": "src:circadia-vitamin-veil-cleansing-oil",
+   "url": "https://circadia.com/products/vitamin-veil-8-oz",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Vitamin Veil Cleansing Oil (formerly Vitamin Veil Cleanser)",
+    "Login to View Pricing"
+   ]
+  },
+  {
+   "id": "src:circadia-micro-exfoliating-honey-cleanser",
+   "url": "https://circadia.com/products/micro-exfoliating-honey-cleanser-retailtube",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Micro-Exfoliating Honey Cleanser®",
+    "Login to View Pricing"
+   ]
+  },
+  {
+   "id": "src:circadia-cleansing-gel-mandelic",
+   "url": "https://circadia.com/products/cleansing-gel-with-mandelic-acid-6-7-oz",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Cleansing Gel with Mandelic Acid",
+    "Login to View Pricing"
+   ]
+  },
+  {
+   "id": "src:circadia-nourish-cream-cleanser",
+   "url": "https://circadia.com/products/nourish-cream-cleanser",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Nourish Cream Cleanser",
+    "Login to View Pricing"
+   ]
+  },
+  {
+   "id": "src:circadia-cleansing-gel-salicylic",
+   "url": "https://circadia.com/products/cleansing-gel-with-salicylic-acid-6-7-oz",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Cleansing Gel with Salicylic Acid",
+    "Login to View Pricing"
+   ]
+  },
+  {
+   "id": "src:skin-script-pineapple-enzyme",
+   "url": "https://skinscript.com/product/pineapple-enzyme/",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Pineapple Enzyme",
+    "Please login to view price and purchase"
+   ]
+  },
+  {
+   "id": "src:skin-script-lemon-zest-enzyme",
+   "url": "https://skinscript.com/product/lemon-zest-enzyme/",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Lemon Zest Enzyme",
+    "Please login to view price and purchase"
+   ]
+  },
+  {
+   "id": "src:skin-script-agave-enzyme",
+   "url": "https://skinscript.com/product/agave-enzyme/",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Agave Enzyme",
+    "Please login to view price and purchase"
+   ]
+  },
+  {
+   "id": "src:skin-script-aloe-enzyme",
+   "url": "https://skinscript.com/product/aloe-enzyme/",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Aloe Enzyme",
+    "Please login to view price and purchase"
+   ]
+  },
+  {
+   "id": "src:skin-script-arctic-cranberry-enzyme",
+   "url": "https://skinscript.com/product/arctic-cranberry-enzyme/",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Arctic Cranberry Enzyme",
+    "Please login to view price and purchase"
+   ]
+  },
+  {
+   "id": "src:skin-script-blueberry-enzyme",
+   "url": "https://skinscript.com/product/blueberry-enzyme/",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Blueberry Enzyme",
+    "Please login to view price and purchase"
+   ]
+  },
+  {
+   "id": "src:skin-script-botanical-bloom-hydrating-mask",
+   "url": "https://skinscript.com/product/botanical-bloom-hydrating-mask/",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Botanical Bloom Hydrating Mask",
+    "Please login to view price and purchase"
+   ]
+  },
+  {
+   "id": "src:skin-script-charcoal-refining-mask",
+   "url": "https://skinscript.com/product/charcoal-refining-mask/",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Charcoal Refining Mask",
+    "Please login to view price and purchase"
+   ]
+  },
+  {
+   "id": "src:skin-script-retinol-exfoliating-scrub",
+   "url": "https://skinscript.com/product/retinol-exfoliating-scrub-mask/",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Retinol Exfoliating Scrub",
+    "Please login to view price and purchase"
+   ]
+  },
+  {
+   "id": "src:skin-script-green-tea-citrus-cleanser",
+   "url": "https://skinscript.com/product/green-tea-citrus-cleanser/",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Green Tea Citrus Cleanser",
+    "Please login to view price and purchase"
+   ]
+  },
+  {
+   "id": "src:skin-script-glycolic-cleanser",
+   "url": "https://skinscript.com/product/glycolic-cleanser/",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Glycolic Cleanser",
+    "Please login to view price and purchase"
+   ]
+  },
+  {
+   "id": "src:skin-script-charcoal-clay-cleanser",
+   "url": "https://skinscript.com/product/charcoal-clay-cleanser/",
+   "readOn": "2026-12-02",
+   "shows": [
+    "Charcoal Clay Cleanser",
+    "Please login to view price and purchase"
+   ]
+  },
+  {
+   "id": "src:celluma-pro-plus",
+   "url": "https://www.celluma.com/products/celluma-pro-plus",
+   "readOn": "2026-12-02",
+   "shows": [
+    "The PRO PLUS Series 2 is a large 4-mode, battery-powered LED light therapy panel.",
+    "Was $1,995"
+   ]
+  },
+  {
+   "id": "src:celluma-nova",
+   "url": "https://www.celluma.com/products/celluma-nova-led-red-light-therapy-device-5-mode",
+   "readOn": "2026-12-02",
+   "shows": [
+    "The powerful 5-mode Celluma NOVA is a compact, battery-powered LED light therapy panel.",
+    "Was $1,595"
+   ]
+  },
+  {
+   "id": "src:celluma-mystique",
+   "url": "https://www.celluma.com/products/celluma-mystique-led-light-therapy-mask",
+   "readOn": "2026-12-02",
+   "shows": [
+    "The only LED mask that treats the face & scalp at the same time.",
+    "Was $995"
+   ]
+  },
+  {
+   "id": "src:celluma-flex-goggles",
+   "url": "https://www.celluma.com/products/celluma-protective-goggles",
+   "readOn": "2026-12-02",
+   "shows": [
+    "20 Pack of Celluma Flex Goggles for use with any Celluma model.",
+    "$49.95"
+   ]
   }
  ],
  "brands": [
@@ -989,7 +1413,8 @@
    "account": "Their page says there are no opening order packages and no minimum order. A professional account opens wholesale pricing and the full catalog.",
    "sources": [
     "src:circadia-account",
-    "src:circadia-terms"
+    "src:circadia-terms",
+    "src:circadia-enzyme-masks"
    ],
    "status": "published",
    "approaches": [
@@ -1026,7 +1451,8 @@
    "account": "Their sign-up page says there is no minimum order. Prices show after you log in.",
    "sources": [
     "src:skin-script-signup",
-    "src:skin-script-catalog"
+    "src:skin-script-catalog",
+    "src:skin-script-enzymes"
    ],
    "status": "published",
    "approaches": [
@@ -1069,7 +1495,10 @@
    "name": "Celluma",
    "kind": "device",
    "ledger": [
-    "MMV-020"
+    "MMV-020",
+    "MMV-102",
+    "MMV-103",
+    "MMV-104"
    ],
    "account": "Their site lists a cash price, and separate pricing for professionals who register.",
    "sources": [
@@ -2012,7 +2441,7 @@
    "name": "Active Clarity Gel Cleanser",
    "kind": "item",
    "category": "cleanser",
-   "for": "Active Clarity Gel Cleanser is a professional-grade, dual-action treatment cleanser that delivers a deep clean",
+   "for": "Active Clarity Gel Cleanser is a professional-grade, dual-action treatment cleanser that delivers a deep…",
    "approaches": [
     "hands-on"
    ],
@@ -2030,7 +2459,7 @@
    "name": "Antioxidant Scrub",
    "kind": "item",
    "category": "exfoliant",
-   "for": "A sulfate-free scrub cleanser that is ideal for anyone with skin prone to noninflamed acne and has non-sensiti",
+   "for": "A sulfate-free scrub cleanser that is ideal for anyone with skin prone to noninflamed acne and has…",
    "approaches": [
     "hands-on"
    ],
@@ -2074,7 +2503,7 @@
    "name": "HydraCalm Mask",
    "kind": "item",
    "category": "mask",
-   "for": "The HydraCalm Mask from Face Reality Skincare provides intense hydration with ultra-soothing and calming ingre",
+   "for": "The HydraCalm Mask from Face Reality Skincare provides intense hydration with ultra-soothing and calming…",
    "approaches": [
     "hands-on"
    ],
@@ -2118,7 +2547,7 @@
    "name": "8% L-Mandelic Serum",
    "kind": "item",
    "category": "serum",
-   "for": "An alpha hydroxy acid serum that contains the chirally correct versions of L-Mandelic acid and L-Lactic acid f",
+   "for": "An alpha hydroxy acid serum that contains the chirally correct versions of L-Mandelic acid and L-Lactic…",
    "approaches": [
     "hands-on"
    ],
@@ -2348,7 +2777,7 @@
    "name": "Nuance 10% AHA+PHA Peel Mask",
    "kind": "item",
    "category": "exfoliant",
-   "for": "An exfoliating mask with 10% AHA and PHA acids, tranexamic acid and niacinamide that targets dullness and unev",
+   "for": "An exfoliating mask with 10% AHA and PHA acids, tranexamic acid and niacinamide that targets dullness…",
    "approaches": [
     "hands-on"
    ],
@@ -2405,7 +2834,7 @@
    "name": "Line Repair Glow Oxygen Peel",
    "kind": "item",
    "category": "exfoliant",
-   "for": "A gentle enzyme peel gel with pineapple, mulberry and plankton algae that removes dead surface cells to refres",
+   "for": "A gentle enzyme peel gel with pineapple, mulberry and plankton algae that removes dead surface cells…",
    "approaches": [
     "hands-on"
    ],
@@ -2416,7 +2845,11 @@
    "quantity": {
     "amount": 60,
     "unit": "ml"
-   }
+   },
+   "tags": [
+    "exfoliant",
+    "enzyme"
+   ]
   },
   {
    "id": "prod:christina-line-repair-nutrient-wood-pulp-scrub",
@@ -2424,7 +2857,7 @@
    "name": "Line Repair Nutrient Wood Pulp Scrub",
    "kind": "item",
    "category": "exfoliant",
-   "for": "A peeling cream with wood pulp granules, citrus vitamin C and Centella Asiatica that gently exfoliates and unc",
+   "for": "A peeling cream with wood pulp granules, citrus vitamin C and Centella Asiatica that gently exfoliates…",
    "approaches": [
     "hands-on"
    ],
@@ -2443,7 +2876,7 @@
    "name": "Line Repair Hydra Lactic Intense Peel",
    "kind": "item",
    "category": "exfoliant",
-   "for": "A 10% lactic acid peeling gel with vitamin C and liquorice that enhances renewal and helps even skin tone, lea",
+   "for": "A 10% lactic acid peeling gel with vitamin C and liquorice that enhances renewal and helps even skin tone…",
    "approaches": [
     "hands-on"
    ],
@@ -2758,6 +3191,982 @@
     "amount": 2.5,
     "unit": "oz"
    }
+  },
+  {
+   "id": "prod:circadia-cocoa-enzyme-mask",
+   "brand": "brand:circadia",
+   "name": "Cocoa Enzyme Mask",
+   "kind": "item",
+   "category": "mask",
+   "tags": [
+    "mask",
+    "enzyme"
+   ],
+   "for": "A soothing cocoa enzyme mask with natural antioxidants, for any skin type",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "general"
+   ],
+   "sources": [
+    "src:circadia-cocoa-enzyme-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 2.3,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:circadia-cocoa-enzyme-activator",
+   "brand": "brand:circadia",
+   "name": "Cocoa Enzyme Activator",
+   "kind": "item",
+   "category": "activator",
+   "tags": [
+    "activator"
+   ],
+   "for": "The activator Circadia sells with its Cocoa Enzyme Mask, together as the Cocoa Enzyme Set",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "general"
+   ],
+   "sources": [
+    "src:circadia-cocoa-enzyme-activator"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 8,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:circadia-raspberry-enzyme-mask",
+   "brand": "brand:circadia",
+   "name": "Raspberry Enzyme Mask",
+   "kind": "item",
+   "category": "mask",
+   "tags": [
+    "mask",
+    "enzyme"
+   ],
+   "for": "A brightening enzyme mask with red raspberry seed extract and antioxidants",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "brightening"
+   ],
+   "sources": [
+    "src:circadia-raspberry-enzyme-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 2.3,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:circadia-raspberry-enzyme-activator",
+   "brand": "brand:circadia",
+   "name": "Raspberry Enzyme Activator",
+   "kind": "item",
+   "category": "activator",
+   "tags": [
+    "activator"
+   ],
+   "for": "The activator Circadia sells with its Raspberry Enzyme Mask, together as the Raspberry Enzyme Set",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "brightening"
+   ],
+   "sources": [
+    "src:circadia-raspberry-enzyme-activator"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 8,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:circadia-zymase-enzyme-mask",
+   "brand": "brand:circadia",
+   "name": "Zymase Enzyme Mask",
+   "kind": "item",
+   "category": "mask",
+   "tags": [
+    "mask",
+    "enzyme"
+   ],
+   "for": "An enzyme mask with several forms of vitamin C, to brighten, tighten and exfoliate",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "brightening"
+   ],
+   "sources": [
+    "src:circadia-zymase-enzyme-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 2.3,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:circadia-zymase-enzyme-activator",
+   "brand": "brand:circadia",
+   "name": "Zymase Enzyme Activator",
+   "kind": "item",
+   "category": "activator",
+   "tags": [
+    "activator"
+   ],
+   "for": "The activator Circadia sells with its Zymase Enzyme Mask, together as the Zymase Enzyme Set",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "brightening"
+   ],
+   "sources": [
+    "src:circadia-zymase-enzyme-activator"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 8,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:circadia-caviar-lime-passionfruit-mask",
+   "brand": "brand:circadia",
+   "name": "Caviar Lime & Passionfruit Mask",
+   "kind": "item",
+   "category": "mask",
+   "tags": [
+    "mask",
+    "enzyme"
+   ],
+   "for": "An enzyme mask with lime pearl caviar for gentle exfoliation",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "general"
+   ],
+   "sources": [
+    "src:circadia-caviar-lime-passionfruit-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 8,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:circadia-marshmallow-whip-hydrating-mask",
+   "brand": "brand:circadia",
+   "name": "Marshmallow Whip Hydrating Mask",
+   "kind": "item",
+   "category": "mask",
+   "tags": [
+    "mask"
+   ],
+   "for": "A hydrating mask with comforting, soothing botanicals",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "hydration"
+   ],
+   "sources": [
+    "src:circadia-marshmallow-whip-hydrating-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 8,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:circadia-pumpkin-perfecting-mask",
+   "brand": "brand:circadia",
+   "name": "Pumpkin Perfecting Mask with Bakuchiol",
+   "kind": "item",
+   "category": "mask",
+   "tags": [
+    "mask"
+   ],
+   "for": "An antioxidant mask with bakuchiol, for firmer looking skin",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "aging"
+   ],
+   "sources": [
+    "src:circadia-pumpkin-perfecting-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 8,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:circadia-australian-super-berry-mask",
+   "brand": "brand:circadia",
+   "name": "Australian Super-Berry Antioxidant Mask",
+   "kind": "item",
+   "category": "mask",
+   "tags": [
+    "mask"
+   ],
+   "for": "Australian berries with lactic and mandelic acids, an antioxidant mask that exfoliates",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "brightening"
+   ],
+   "sources": [
+    "src:circadia-australian-super-berry-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 8,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:circadia-pre-post-biotic-mask",
+   "brand": "brand:circadia",
+   "name": "Pre & Post Biotic Nourishing Mask with Royal Tea",
+   "kind": "item",
+   "category": "mask",
+   "tags": [
+    "mask"
+   ],
+   "for": "Supports the skin microbiome with deep hydration and antioxidant protection",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "hydration"
+   ],
+   "sources": [
+    "src:circadia-pre-post-biotic-mask"
+   ],
+   "status": "published"
+  },
+  {
+   "id": "prod:circadia-snow-algae-spirulina-mask",
+   "brand": "brand:circadia",
+   "name": "Snow Algae & Spirulina Cooling Mask",
+   "kind": "item",
+   "category": "mask",
+   "tags": [
+    "mask"
+   ],
+   "for": "A cooling, soothing mask with snow algae, vitamins, minerals and antioxidants",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "general"
+   ],
+   "sources": [
+    "src:circadia-snow-algae-spirulina-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 8,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:circadia-green-tea-mask",
+   "brand": "brand:circadia",
+   "name": "Green Tea Mask",
+   "kind": "item",
+   "category": "mask",
+   "tags": [
+    "mask"
+   ],
+   "for": "A clay mask that lifts impurities and keratin build-up, with soothing antioxidants",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "acne"
+   ],
+   "sources": [
+    "src:circadia-green-tea-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 8,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:circadia-circadian-time-balancing-mask",
+   "brand": "brand:circadia",
+   "name": "Circadian Time Balancing Mask with Malachite",
+   "kind": "item",
+   "category": "mask",
+   "tags": [
+    "mask"
+   ],
+   "for": "Made for the skin daily rhythm and against oxidative stress from blue light",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "general"
+   ],
+   "sources": [
+    "src:circadia-circadian-time-balancing-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 8,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:circadia-firming-peptide-mask",
+   "brand": "brand:circadia",
+   "name": "Firming Peptide Mask",
+   "kind": "item",
+   "category": "mask",
+   "tags": [
+    "mask"
+   ],
+   "for": "A firming, tightening peptide mask, mixed with its activator before use",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "aging"
+   ],
+   "sources": [
+    "src:circadia-firming-peptide-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 3.7,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:circadia-firming-peptide-mask-activator",
+   "brand": "brand:circadia",
+   "name": "Firming Peptide Mask Activator",
+   "kind": "item",
+   "category": "activator",
+   "tags": [
+    "activator"
+   ],
+   "for": "Mixed one to one with the Firming Peptide Mask, by Circadia directions",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "aging"
+   ],
+   "sources": [
+    "src:circadia-firming-peptide-mask-activator"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 8,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:circadia-red-tea-mask",
+   "brand": "brand:circadia",
+   "name": "Red Tea Mask",
+   "kind": "item",
+   "category": "mask",
+   "tags": [
+    "mask"
+   ],
+   "for": "Antioxidants, vitamins and minerals with hydration",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "hydration"
+   ],
+   "sources": [
+    "src:circadia-red-tea-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 8,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:circadia-charcoal-milk-clarifying-mask",
+   "brand": "brand:circadia",
+   "name": "Charcoal Milk Clarifying Mask",
+   "kind": "item",
+   "category": "mask",
+   "tags": [
+    "mask"
+   ],
+   "for": "Bamboo charcoal, lactic acids and kaolin clay for congestion, finished with its activator",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "acne"
+   ],
+   "sources": [
+    "src:circadia-charcoal-milk-clarifying-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 8,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:circadia-charcoal-milk-clarifying-activator",
+   "brand": "brand:circadia",
+   "name": "Charcoal Milk Clarifying Mask Activator",
+   "kind": "item",
+   "category": "activator",
+   "tags": [
+    "activator"
+   ],
+   "for": "Sprayed over the Charcoal Milk Clarifying Mask before it is removed, by Circadia directions",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "acne"
+   ],
+   "sources": [
+    "src:circadia-charcoal-milk-clarifying-activator"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 4,
+    "unit": "oz"
+   }
+  },
+  {
+   "id": "prod:circadia-green-coffee-adaptogen-mask",
+   "brand": "brand:circadia",
+   "name": "Green Coffee & Adaptogen Brightening Mask",
+   "kind": "item",
+   "category": "mask",
+   "tags": [
+    "mask"
+   ],
+   "for": "A brightening mask that works without exfoliation",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "brightening"
+   ],
+   "sources": [
+    "src:circadia-green-coffee-adaptogen-mask"
+   ],
+   "status": "published"
+  },
+  {
+   "id": "prod:circadia-alpha-gel-mask",
+   "brand": "brand:circadia",
+   "name": "Alpha Gel Mask",
+   "kind": "item",
+   "category": "mask",
+   "tags": [
+    "mask"
+   ],
+   "for": "A hydrating, soothing gel base for Circadia powder masks",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "hydration"
+   ],
+   "sources": [
+    "src:circadia-alpha-gel-mask"
+   ],
+   "status": "published"
+  },
+  {
+   "id": "prod:circadia-lipid-replacing-cleansing-gel",
+   "brand": "brand:circadia",
+   "name": "Lipid Replacing Cleansing Gel",
+   "kind": "item",
+   "category": "cleanser",
+   "tags": [
+    "cleanser"
+   ],
+   "for": "A pH-balanced foaming cleanser that keeps the skin barrier and its hydration",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "general"
+   ],
+   "sources": [
+    "src:circadia-lipid-replacing-cleansing-gel"
+   ],
+   "status": "published"
+  },
+  {
+   "id": "prod:circadia-amandola-milk-cleanser",
+   "brand": "brand:circadia",
+   "name": "Amandola Milk Cleanser",
+   "kind": "item",
+   "category": "cleanser",
+   "tags": [
+    "cleanser"
+   ],
+   "for": "A creamy, non-foaming cleanser for dry, pigmented and aging skin",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "brightening"
+   ],
+   "sources": [
+    "src:circadia-amandola-milk-cleanser"
+   ],
+   "status": "published"
+  },
+  {
+   "id": "prod:circadia-vitamin-veil-cleansing-oil",
+   "brand": "brand:circadia",
+   "name": "Vitamin Veil Cleansing Oil",
+   "kind": "item",
+   "category": "cleanser",
+   "tags": [
+    "cleanser"
+   ],
+   "for": "A non-foaming cleansing oil that dissolves makeup and leaves an antioxidant veil",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "general"
+   ],
+   "sources": [
+    "src:circadia-vitamin-veil-cleansing-oil"
+   ],
+   "status": "published"
+  },
+  {
+   "id": "prod:circadia-micro-exfoliating-honey-cleanser",
+   "brand": "brand:circadia",
+   "name": "Micro-Exfoliating Honey Cleanser",
+   "kind": "item",
+   "category": "cleanser",
+   "tags": [
+    "cleanser",
+    "exfoliant"
+   ],
+   "for": "Cleanses and gently exfoliates with beeswax microbeads",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "general"
+   ],
+   "sources": [
+    "src:circadia-micro-exfoliating-honey-cleanser"
+   ],
+   "status": "published"
+  },
+  {
+   "id": "prod:circadia-cleansing-gel-mandelic",
+   "brand": "brand:circadia",
+   "name": "Cleansing Gel with Mandelic Acid",
+   "kind": "item",
+   "category": "cleanser",
+   "tags": [
+    "cleanser"
+   ],
+   "for": "An exfoliating gel cleanser for texture and congestion",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "brightening"
+   ],
+   "sources": [
+    "src:circadia-cleansing-gel-mandelic"
+   ],
+   "status": "published"
+  },
+  {
+   "id": "prod:circadia-nourish-cream-cleanser",
+   "brand": "brand:circadia",
+   "name": "Nourish Cream Cleanser",
+   "kind": "item",
+   "category": "cleanser",
+   "tags": [
+    "cleanser"
+   ],
+   "for": "A rich cream cleanser for dry, sensitive or compromised skin",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "hydration"
+   ],
+   "sources": [
+    "src:circadia-nourish-cream-cleanser"
+   ],
+   "status": "published"
+  },
+  {
+   "id": "prod:circadia-cleansing-gel-salicylic",
+   "brand": "brand:circadia",
+   "name": "Cleansing Gel with Salicylic Acid",
+   "kind": "item",
+   "category": "cleanser",
+   "tags": [
+    "cleanser"
+   ],
+   "for": "A foaming gel with salicylic acid for oily, congested skin",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "acne"
+   ],
+   "sources": [
+    "src:circadia-cleansing-gel-salicylic"
+   ],
+   "status": "published"
+  },
+  {
+   "id": "prod:skin-script-pineapple-enzyme",
+   "brand": "brand:skin-script",
+   "name": "Pineapple Enzyme",
+   "kind": "item",
+   "category": "exfoliant",
+   "tags": [
+    "exfoliant",
+    "enzyme"
+   ],
+   "for": "A pineapple and papaya enzyme for dull, rough or breakout-prone skin",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "acne"
+   ],
+   "sources": [
+    "src:skin-script-pineapple-enzyme"
+   ],
+   "status": "published"
+  },
+  {
+   "id": "prod:skin-script-lemon-zest-enzyme",
+   "brand": "brand:skin-script",
+   "name": "Lemon Zest Enzyme",
+   "kind": "item",
+   "category": "exfoliant",
+   "tags": [
+    "exfoliant",
+    "enzyme"
+   ],
+   "for": "An enzyme exfoliant for uneven tone and dull skin",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "brightening"
+   ],
+   "sources": [
+    "src:skin-script-lemon-zest-enzyme"
+   ],
+   "status": "published"
+  },
+  {
+   "id": "prod:skin-script-agave-enzyme",
+   "brand": "brand:skin-script",
+   "name": "Agave Enzyme",
+   "kind": "item",
+   "category": "exfoliant",
+   "tags": [
+    "exfoliant",
+    "enzyme"
+   ],
+   "for": "Agave with glycolic and kojic acids and arbutin, to brighten and exfoliate",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "brightening"
+   ],
+   "sources": [
+    "src:skin-script-agave-enzyme"
+   ],
+   "status": "published"
+  },
+  {
+   "id": "prod:skin-script-aloe-enzyme",
+   "brand": "brand:skin-script",
+   "name": "Aloe Enzyme",
+   "kind": "item",
+   "category": "exfoliant",
+   "tags": [
+    "exfoliant",
+    "enzyme"
+   ],
+   "for": "Lactic and mandelic acids with antioxidants and soothing botanicals",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "general"
+   ],
+   "sources": [
+    "src:skin-script-aloe-enzyme"
+   ],
+   "status": "published"
+  },
+  {
+   "id": "prod:skin-script-arctic-cranberry-enzyme",
+   "brand": "brand:skin-script",
+   "name": "Arctic Cranberry Enzyme",
+   "kind": "item",
+   "category": "exfoliant",
+   "tags": [
+    "exfoliant",
+    "enzyme"
+   ],
+   "for": "Cranberry fruit and Arctic cranberry seed oil, an antioxidant enzyme",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "general"
+   ],
+   "sources": [
+    "src:skin-script-arctic-cranberry-enzyme"
+   ],
+   "status": "published"
+  },
+  {
+   "id": "prod:skin-script-blueberry-enzyme",
+   "brand": "brand:skin-script",
+   "name": "Blueberry Enzyme",
+   "kind": "item",
+   "category": "exfoliant",
+   "tags": [
+    "exfoliant",
+    "enzyme"
+   ],
+   "for": "A resurfacing enzyme for dullness and mild congestion",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "general"
+   ],
+   "sources": [
+    "src:skin-script-blueberry-enzyme"
+   ],
+   "status": "published"
+  },
+  {
+   "id": "prod:skin-script-botanical-bloom-hydrating-mask",
+   "brand": "brand:skin-script",
+   "name": "Botanical Bloom Hydrating Mask",
+   "kind": "item",
+   "category": "mask",
+   "tags": [
+    "mask"
+   ],
+   "for": "A silky floral mask to restore hydration and radiance",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "hydration"
+   ],
+   "sources": [
+    "src:skin-script-botanical-bloom-hydrating-mask"
+   ],
+   "status": "published"
+  },
+  {
+   "id": "prod:skin-script-charcoal-refining-mask",
+   "brand": "brand:skin-script",
+   "name": "Charcoal Refining Mask",
+   "kind": "item",
+   "category": "mask",
+   "tags": [
+    "mask"
+   ],
+   "for": "A creamy clay mask with charcoal for oily or congested skin",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "acne"
+   ],
+   "sources": [
+    "src:skin-script-charcoal-refining-mask"
+   ],
+   "status": "published"
+  },
+  {
+   "id": "prod:skin-script-retinol-exfoliating-scrub",
+   "brand": "brand:skin-script",
+   "name": "Retinol Exfoliating Scrub",
+   "kind": "item",
+   "category": "exfoliant",
+   "tags": [
+    "exfoliant"
+   ],
+   "for": "Retinol with fine jojoba beads, to smooth skin texture",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "aging"
+   ],
+   "sources": [
+    "src:skin-script-retinol-exfoliating-scrub"
+   ],
+   "status": "published"
+  },
+  {
+   "id": "prod:skin-script-green-tea-citrus-cleanser",
+   "brand": "brand:skin-script",
+   "name": "Green Tea Citrus Cleanser",
+   "kind": "item",
+   "category": "cleanser",
+   "tags": [
+    "cleanser"
+   ],
+   "for": "A foaming cleanser with green tea for antioxidant support",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "general"
+   ],
+   "sources": [
+    "src:skin-script-green-tea-citrus-cleanser"
+   ],
+   "status": "published"
+  },
+  {
+   "id": "prod:skin-script-glycolic-cleanser",
+   "brand": "brand:skin-script",
+   "name": "Glycolic Cleanser",
+   "kind": "item",
+   "category": "cleanser",
+   "tags": [
+    "cleanser",
+    "exfoliant"
+   ],
+   "for": "An exfoliating cleanser with glycolic acid for smoother texture",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "general"
+   ],
+   "sources": [
+    "src:skin-script-glycolic-cleanser"
+   ],
+   "status": "published"
+  },
+  {
+   "id": "prod:skin-script-charcoal-clay-cleanser",
+   "brand": "brand:skin-script",
+   "name": "Charcoal Clay Cleanser",
+   "kind": "item",
+   "category": "cleanser",
+   "tags": [
+    "cleanser"
+   ],
+   "for": "Charcoal and kaolin clay for oily, combination and congested skin",
+   "approaches": [
+    "hands-on"
+   ],
+   "focus": [
+    "acne"
+   ],
+   "sources": [
+    "src:skin-script-charcoal-clay-cleanser"
+   ],
+   "status": "published"
+  },
+  {
+   "id": "prod:celluma-pro-plus",
+   "brand": "brand:celluma",
+   "name": "Celluma PRO PLUS Series 2",
+   "kind": "device",
+   "ledger": "MMV-102",
+   "sources": [
+    "src:celluma-pro-plus"
+   ],
+   "status": "published",
+   "note": "The maker calls it professional-grade. Professionals who register see separate pricing."
+  },
+  {
+   "id": "prod:celluma-nova",
+   "brand": "brand:celluma",
+   "name": "Celluma NOVA",
+   "kind": "device",
+   "ledger": "MMV-103",
+   "sources": [
+    "src:celluma-nova"
+   ],
+   "status": "published",
+   "note": "The maker calls it professional-grade. Professionals who register see separate pricing."
+  },
+  {
+   "id": "prod:celluma-mystique",
+   "brand": "brand:celluma",
+   "name": "Celluma MYSTIQUE LED Mask",
+   "kind": "device",
+   "ledger": "MMV-104",
+   "sources": [
+    "src:celluma-mystique"
+   ],
+   "status": "published",
+   "note": "The maker calls it professional-grade. Professionals who register see separate pricing."
+  },
+  {
+   "id": "prod:celluma-flex-goggles",
+   "brand": "brand:celluma",
+   "name": "Celluma Flex Goggles, 20 pack",
+   "kind": "accessory",
+   "package": "Twenty soft, flexible goggles",
+   "pack": {
+    "count": 20,
+    "unit": "goggles"
+   },
+   "note": "For use with any Celluma model, at home or in clinic, per their page. Not listed with the MYSTIQUE mask, whose page says goggles may interfere with its fit.",
+   "sources": [
+    "src:celluma-flex-goggles"
+   ],
+   "status": "published"
   }
  ],
  "offers": [
@@ -3840,6 +5249,624 @@
     }
    ],
    "status": "published"
+  },
+  {
+   "id": "offer:circadia-cocoa-enzyme-mask",
+   "product": "prod:circadia-cocoa-enzyme-mask",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-cocoa-enzyme-mask",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-cocoa-enzyme-activator",
+   "product": "prod:circadia-cocoa-enzyme-activator",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-cocoa-enzyme-activator",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-raspberry-enzyme-mask",
+   "product": "prod:circadia-raspberry-enzyme-mask",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-raspberry-enzyme-mask",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-raspberry-enzyme-activator",
+   "product": "prod:circadia-raspberry-enzyme-activator",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-raspberry-enzyme-activator",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-zymase-enzyme-mask",
+   "product": "prod:circadia-zymase-enzyme-mask",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-zymase-enzyme-mask",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-zymase-enzyme-activator",
+   "product": "prod:circadia-zymase-enzyme-activator",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-zymase-enzyme-activator",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-caviar-lime-passionfruit-mask",
+   "product": "prod:circadia-caviar-lime-passionfruit-mask",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-caviar-lime-passionfruit-mask",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-marshmallow-whip-hydrating-mask",
+   "product": "prod:circadia-marshmallow-whip-hydrating-mask",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-marshmallow-whip-hydrating-mask",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-pumpkin-perfecting-mask",
+   "product": "prod:circadia-pumpkin-perfecting-mask",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-pumpkin-perfecting-mask",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-australian-super-berry-mask",
+   "product": "prod:circadia-australian-super-berry-mask",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-australian-super-berry-mask",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-pre-post-biotic-mask",
+   "product": "prod:circadia-pre-post-biotic-mask",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-pre-post-biotic-mask",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-snow-algae-spirulina-mask",
+   "product": "prod:circadia-snow-algae-spirulina-mask",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-snow-algae-spirulina-mask",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-green-tea-mask",
+   "product": "prod:circadia-green-tea-mask",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-green-tea-mask",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-circadian-time-balancing-mask",
+   "product": "prod:circadia-circadian-time-balancing-mask",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-circadian-time-balancing-mask",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-firming-peptide-mask",
+   "product": "prod:circadia-firming-peptide-mask",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-firming-peptide-mask",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-firming-peptide-mask-activator",
+   "product": "prod:circadia-firming-peptide-mask-activator",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-firming-peptide-mask-activator",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-red-tea-mask",
+   "product": "prod:circadia-red-tea-mask",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-red-tea-mask",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-charcoal-milk-clarifying-mask",
+   "product": "prod:circadia-charcoal-milk-clarifying-mask",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-charcoal-milk-clarifying-mask",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-charcoal-milk-clarifying-activator",
+   "product": "prod:circadia-charcoal-milk-clarifying-activator",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-charcoal-milk-clarifying-activator",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-green-coffee-adaptogen-mask",
+   "product": "prod:circadia-green-coffee-adaptogen-mask",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-green-coffee-adaptogen-mask",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-alpha-gel-mask",
+   "product": "prod:circadia-alpha-gel-mask",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-alpha-gel-mask",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-lipid-replacing-cleansing-gel",
+   "product": "prod:circadia-lipid-replacing-cleansing-gel",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-lipid-replacing-cleansing-gel",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-amandola-milk-cleanser",
+   "product": "prod:circadia-amandola-milk-cleanser",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-amandola-milk-cleanser",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-vitamin-veil-cleansing-oil",
+   "product": "prod:circadia-vitamin-veil-cleansing-oil",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-vitamin-veil-cleansing-oil",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-micro-exfoliating-honey-cleanser",
+   "product": "prod:circadia-micro-exfoliating-honey-cleanser",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-micro-exfoliating-honey-cleanser",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-cleansing-gel-mandelic",
+   "product": "prod:circadia-cleansing-gel-mandelic",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-cleansing-gel-mandelic",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-nourish-cream-cleanser",
+   "product": "prod:circadia-nourish-cream-cleanser",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-nourish-cream-cleanser",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:circadia-cleansing-gel-salicylic",
+   "product": "prod:circadia-cleansing-gel-salicylic",
+   "seller": "brand:circadia",
+   "market": "US",
+   "source": "src:circadia-cleansing-gel-salicylic",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:skin-script-pineapple-enzyme",
+   "product": "prod:skin-script-pineapple-enzyme",
+   "seller": "brand:skin-script",
+   "market": "US",
+   "source": "src:skin-script-pineapple-enzyme",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:skin-script-lemon-zest-enzyme",
+   "product": "prod:skin-script-lemon-zest-enzyme",
+   "seller": "brand:skin-script",
+   "market": "US",
+   "source": "src:skin-script-lemon-zest-enzyme",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:skin-script-agave-enzyme",
+   "product": "prod:skin-script-agave-enzyme",
+   "seller": "brand:skin-script",
+   "market": "US",
+   "source": "src:skin-script-agave-enzyme",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:skin-script-aloe-enzyme",
+   "product": "prod:skin-script-aloe-enzyme",
+   "seller": "brand:skin-script",
+   "market": "US",
+   "source": "src:skin-script-aloe-enzyme",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:skin-script-arctic-cranberry-enzyme",
+   "product": "prod:skin-script-arctic-cranberry-enzyme",
+   "seller": "brand:skin-script",
+   "market": "US",
+   "source": "src:skin-script-arctic-cranberry-enzyme",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:skin-script-blueberry-enzyme",
+   "product": "prod:skin-script-blueberry-enzyme",
+   "seller": "brand:skin-script",
+   "market": "US",
+   "source": "src:skin-script-blueberry-enzyme",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:skin-script-botanical-bloom-hydrating-mask",
+   "product": "prod:skin-script-botanical-bloom-hydrating-mask",
+   "seller": "brand:skin-script",
+   "market": "US",
+   "source": "src:skin-script-botanical-bloom-hydrating-mask",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:skin-script-charcoal-refining-mask",
+   "product": "prod:skin-script-charcoal-refining-mask",
+   "seller": "brand:skin-script",
+   "market": "US",
+   "source": "src:skin-script-charcoal-refining-mask",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:skin-script-retinol-exfoliating-scrub",
+   "product": "prod:skin-script-retinol-exfoliating-scrub",
+   "seller": "brand:skin-script",
+   "market": "US",
+   "source": "src:skin-script-retinol-exfoliating-scrub",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:skin-script-green-tea-citrus-cleanser",
+   "product": "prod:skin-script-green-tea-citrus-cleanser",
+   "seller": "brand:skin-script",
+   "market": "US",
+   "source": "src:skin-script-green-tea-citrus-cleanser",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:skin-script-glycolic-cleanser",
+   "product": "prod:skin-script-glycolic-cleanser",
+   "seller": "brand:skin-script",
+   "market": "US",
+   "source": "src:skin-script-glycolic-cleanser",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:skin-script-charcoal-clay-cleanser",
+   "product": "prod:skin-script-charcoal-clay-cleanser",
+   "seller": "brand:skin-script",
+   "market": "US",
+   "source": "src:skin-script-charcoal-clay-cleanser",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "account"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:celluma-flex-goggles",
+   "product": "prod:celluma-flex-goggles",
+   "seller": "brand:celluma",
+   "market": "US",
+   "source": "src:celluma-flex-goggles",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "regular",
+     "amount": 49.95,
+     "per": "once",
+     "basis": "20 pack, listed price on their site"
+    }
+   ],
+   "status": "published"
   }
  ],
  "links": [
@@ -4479,6 +6506,286 @@
    "need": "skincare",
    "treatments": [],
    "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-cocoa-enzyme-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-cocoa-enzyme-activator",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-raspberry-enzyme-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-raspberry-enzyme-activator",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-zymase-enzyme-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-zymase-enzyme-activator",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-caviar-lime-passionfruit-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-marshmallow-whip-hydrating-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-pumpkin-perfecting-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-australian-super-berry-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-pre-post-biotic-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-snow-algae-spirulina-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-green-tea-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-circadian-time-balancing-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-firming-peptide-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-firming-peptide-mask-activator",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-red-tea-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-charcoal-milk-clarifying-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-charcoal-milk-clarifying-activator",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-green-coffee-adaptogen-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-alpha-gel-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-lipid-replacing-cleansing-gel",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-amandola-milk-cleanser",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-vitamin-veil-cleansing-oil",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-micro-exfoliating-honey-cleanser",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-cleansing-gel-mandelic",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-nourish-cream-cleanser",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:circadia-cleansing-gel-salicylic",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:skin-script-pineapple-enzyme",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:skin-script-lemon-zest-enzyme",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:skin-script-agave-enzyme",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:skin-script-aloe-enzyme",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:skin-script-arctic-cranberry-enzyme",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:skin-script-blueberry-enzyme",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:skin-script-botanical-bloom-hydrating-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:skin-script-charcoal-refining-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:skin-script-retinol-exfoliating-scrub",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:skin-script-green-tea-citrus-cleanser",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:skin-script-glycolic-cleanser",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:skin-script-charcoal-clay-cleanser",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
   }
  ],
  "relations": [
@@ -4547,6 +6854,65 @@
    "source": "src:celluma-power-series-2",
    "perVisit": false,
    "note": "A spare part, not something used up at each visit. Series 2 only."
+  },
+  {
+   "from": "prod:circadia-firming-peptide-mask",
+   "to": "prod:circadia-firming-peptide-mask-activator",
+   "kind": "requires",
+   "source": "src:circadia-firming-peptide-mask",
+   "note": "Their directions mix the mask one to one with this activator."
+  },
+  {
+   "from": "prod:circadia-charcoal-milk-clarifying-mask",
+   "to": "prod:circadia-charcoal-milk-clarifying-activator",
+   "kind": "requires",
+   "source": "src:circadia-charcoal-milk-clarifying-mask",
+   "note": "Their directions finish the mask with this activator."
+  },
+  {
+   "from": "prod:circadia-cocoa-enzyme-mask",
+   "to": "prod:circadia-cocoa-enzyme-activator",
+   "kind": "sold-with",
+   "source": "src:circadia-cocoa-enzyme-mask",
+   "note": "Circadia sells them together as the Cocoa Enzyme Set. Its page does not say whether the activator is required."
+  },
+  {
+   "from": "prod:circadia-raspberry-enzyme-mask",
+   "to": "prod:circadia-raspberry-enzyme-activator",
+   "kind": "sold-with",
+   "source": "src:circadia-raspberry-enzyme-mask",
+   "note": "Circadia sells them together as the Raspberry Enzyme Set. Its page does not say whether the activator is required."
+  },
+  {
+   "from": "prod:circadia-zymase-enzyme-mask",
+   "to": "prod:circadia-zymase-enzyme-activator",
+   "kind": "sold-with",
+   "source": "src:circadia-zymase-enzyme-mask",
+   "note": "Circadia sells them together as the Zymase Enzyme Set. Its page does not say whether the activator is required."
+  },
+  {
+   "from": "prod:celluma-pro",
+   "to": "prod:celluma-flex-goggles",
+   "kind": "fits",
+   "source": "src:celluma-flex-goggles",
+   "perVisit": false,
+   "note": "Their goggles page says for use with any Celluma model; the panel pages list goggles as optional."
+  },
+  {
+   "from": "prod:celluma-pro-plus",
+   "to": "prod:celluma-flex-goggles",
+   "kind": "fits",
+   "source": "src:celluma-flex-goggles",
+   "perVisit": false,
+   "note": "Their goggles page says for use with any Celluma model; the panel pages list goggles as optional."
+  },
+  {
+   "from": "prod:celluma-nova",
+   "to": "prod:celluma-flex-goggles",
+   "kind": "fits",
+   "source": "src:celluma-flex-goggles",
+   "perVisit": false,
+   "note": "Their goggles page says for use with any Celluma model; the panel pages list goggles as optional."
   }
  ],
  "uses": [
@@ -6256,6 +8622,258 @@
    "label": "Brand product photo, not reviewed",
    "alt": "Brighten-C Mask by Face Reality, as pictured on their product page",
    "note": "Permission not requested. Size on the page: 2.5 oz."
+  },
+  {
+   "id": "asset:circadia-cocoa-enzyme-mask",
+   "subject": "prod:circadia-cocoa-enzyme-mask",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/2.3oz-Jar---Cocoa-Enzyme-Mask---Front_1.jpg?v=1782922051&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-cocoa-enzyme-activator",
+   "subject": "prod:circadia-cocoa-enzyme-activator",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/2.3oz-Jar---Cocoa-Mask-Activator---Front_1.jpg?v=1782922230&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-raspberry-enzyme-mask",
+   "subject": "prod:circadia-raspberry-enzyme-mask",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/2.3oz-Jar---Raspberry-Enzyme-Mask---Front.jpg?v=1782923579&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-raspberry-enzyme-activator",
+   "subject": "prod:circadia-raspberry-enzyme-activator",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/8oz-Bottle---Raspberry-Mask-Activator---Front.jpg?v=1782923379&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-zymase-enzyme-mask",
+   "subject": "prod:circadia-zymase-enzyme-mask",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/2.3oz-Jar---Zymase-Enzyme-Mask---Front.jpg?v=1782924093&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-zymase-enzyme-activator",
+   "subject": "prod:circadia-zymase-enzyme-activator",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/8oz-Bottle---Zymase-Mask-Activator---Front.jpg?v=1782924247&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-caviar-lime-passionfruit-mask",
+   "subject": "prod:circadia-caviar-lime-passionfruit-mask",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/caviar-lime-and-passionfruit-mask-circadia-1.jpg?v=1709269339&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-marshmallow-whip-hydrating-mask",
+   "subject": "prod:circadia-marshmallow-whip-hydrating-mask",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/marshmallow-whip-hydrating-mask-circadia-1.jpg?v=1709269443&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-pumpkin-perfecting-mask",
+   "subject": "prod:circadia-pumpkin-perfecting-mask",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/pumpkin-perfecting-mask-with-bakuchiol-circadia-1.jpg?v=1709269484&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-australian-super-berry-mask",
+   "subject": "prod:circadia-australian-super-berry-mask",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/AUSTRALIAN_SUPER-BERRY_ANTIOXIDANT_MASK_06884d86-603e-4d2d-971d-6dfe773b0a54.png?v=1742847816&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-pre-post-biotic-mask",
+   "subject": "prod:circadia-pre-post-biotic-mask",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/1-Pre_PostBioticMask.png?v=1771598272&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-snow-algae-spirulina-mask",
+   "subject": "prod:circadia-snow-algae-spirulina-mask",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/Snow_Algae_Spirulina_Cooling_Mask.png?v=1742496762&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-green-tea-mask",
+   "subject": "prod:circadia-green-tea-mask",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/GREEN_TEA_MASK.png?v=1742496313&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-circadian-time-balancing-mask",
+   "subject": "prod:circadia-circadian-time-balancing-mask",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/CIRCADIAN_TIME_BALANCING_MASK.png?v=1742496081&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-firming-peptide-mask",
+   "subject": "prod:circadia-firming-peptide-mask",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/firming-peptide-mask-circadia2.jpg?v=1757607181&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-firming-peptide-mask-activator",
+   "subject": "prod:circadia-firming-peptide-mask-activator",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/firming-peptide-mask-activator-circadia.jpg?v=1709269400&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-red-tea-mask",
+   "subject": "prod:circadia-red-tea-mask",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/red-tea-mask-circadia-1.jpg?v=1709269489&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-charcoal-milk-clarifying-mask",
+   "subject": "prod:circadia-charcoal-milk-clarifying-mask",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/CHARCOAL_MILK_CLARIFYING_MASK_5a155552-cac1-4553-a6b8-cd6710529d6c.png?v=1742488327&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-charcoal-milk-clarifying-activator",
+   "subject": "prod:circadia-charcoal-milk-clarifying-activator",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/charcoal-milk-clarifying-mask-activator-circadia.jpg?v=1709269344&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-green-coffee-adaptogen-mask",
+   "subject": "prod:circadia-green-coffee-adaptogen-mask",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/Green_Coffee_Adaptogen_Brightening_Mask_-_1.png?v=1780334893&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-alpha-gel-mask",
+   "subject": "prod:circadia-alpha-gel-mask",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/AlphaGel.png?v=1718912831&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-lipid-replacing-cleansing-gel",
+   "subject": "prod:circadia-lipid-replacing-cleansing-gel",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/1-LipidReplacingCleansingGel.png?v=1771600408&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-amandola-milk-cleanser",
+   "subject": "prod:circadia-amandola-milk-cleanser",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/AmandolaWeb_1.jpg?v=1779667960&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-vitamin-veil-cleansing-oil",
+   "subject": "prod:circadia-vitamin-veil-cleansing-oil",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/1-VitaminVeilCleaningOil.png?v=1771599514&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-micro-exfoliating-honey-cleanser",
+   "subject": "prod:circadia-micro-exfoliating-honey-cleanser",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/1-Micro-ExfoliatingHoneyCleanser.png?v=1771600816&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-cleansing-gel-mandelic",
+   "subject": "prod:circadia-cleansing-gel-mandelic",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/1-CleansingGelwithMandelicAcid.png?v=1771602818&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-nourish-cream-cleanser",
+   "subject": "prod:circadia-nourish-cream-cleanser",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/1-NourishCreamCleanser.png?v=1771598445&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
+  },
+  {
+   "id": "asset:circadia-cleansing-gel-salicylic",
+   "subject": "prod:circadia-cleansing-gel-salicylic",
+   "type": "product_thumbnail",
+   "rights": "reference",
+   "referenceUrl": "https://circadia.com/cdn/shop/files/1-CleansingGelwithSalicylicAcid.png?v=1771597475&width=1200",
+   "status": "held",
+   "label": "Maker photo, not reviewed"
   }
  ]
 }

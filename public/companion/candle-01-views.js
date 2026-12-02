@@ -138,6 +138,10 @@ function offerDetails(o,discovery) {
    (o.pack?'<p>'+e(o.pack.count)+' '+e(o.pack.unit)+' per package</p>':'')+
    (o.vendorYield!=null?'<p>Manufacturer’s estimated yield · '+e(o.vendorYield)+' treatments</p>':'')+
    (arr(o.includes).length?'<p>Included · '+e(o.includes.join(', '))+'</p>':'')+
+   /* What the maker says goes with it (library 15): an activator its directions name, or one it sells with it as a set. */
+   (arr(o.requires).length?'<p>Needs · '+e(o.requires.map(x=>x.name).join(', '))+', sold separately</p>':'')+
+   (arr(o.requiredBy).length?'<p>For · '+e(o.requiredBy.map(x=>x.name).join(', '))+'</p>':'')+
+   (arr(o.soldWith).length?'<p>Sold with · '+e(o.soldWith.map(x=>x.name).join(', '))+'</p><small>'+e(o.soldWith[0].note)+'</small>':'')+
    (o.note?'<p>'+e(o.note)+'</p>':'')+(o.soldOut?note('Sold out when checked. Confirm availability.','warning'):'')+
    staleNote(o.stale,o.checkedOn,'Product details')+source(o.source,'Official product page',o.checkedOn)+
    (discovery?discovery.collectButton:'')+'<button class="mmv-button" type="button" data-act="close">'+(discovery?'Back to products':'Back to collection')+'</button></div>';

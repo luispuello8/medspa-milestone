@@ -94,8 +94,9 @@ test('discovery and the approaches only read: her plan is the same afterwards, a
   assert.deepEqual(G.discover(input(p), { service: 'nope' }), { items: [], shelves: [], coverage: {} });
 });
 
-test('every shelf product is published only with a price: no item in the library lacks one', () => {
+test('every shelf product is published only with a price, or behind the maker’s professional login (founder, December 2)', () => {
   const items = K.brands.flatMap(b => b.offers.filter(o => o.kind === 'item'));
-  assert.ok(items.length >= 14);
-  assert.ok(items.every(i => typeof i.amount === 'number' && i.amount > 0 && i.category && i.for));
+  assert.ok(items.length >= 54);
+  assert.ok(items.every(i => ((typeof i.amount === 'number' && i.amount > 0) || (i.priceKind === 'account' && i.amount === undefined)) && i.category && i.for));
+  assert.ok(items.filter(i => i.priceKind === 'account').length >= 40, 'Circadia and Skin Script items carry no number');
 });

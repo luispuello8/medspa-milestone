@@ -17,7 +17,9 @@ export const NEW_IN_1_7_5 = ['version', 'outside', 'estimate', 'estimatedOn', 'p
   // Added by 1.7.15 (V3 step 3): her collection. By 1.7.16 (step 4): her offerings and her menu in numbers.
   'collection', 'offerings', 'menuCounts',
   // Added by 1.7.22 (plan format 5): her menu's completion, and the same identity for an item everywhere (picture, brand), and what uses it.
-  'myMenu', 'image', 'usedBy'];
+  'myMenu', 'image', 'usedBy',
+  // Added by 1.7.23 (library 15): browsing tags, the words for a price, and what the maker says goes with a product.
+  'tags', 'label', 'requires', 'requiredBy', 'soldWith'];
 
 export function withoutNew(value, drop = NEW_IN_1_7_5) {
   if (Array.isArray(value)) return value.map(v => withoutNew(v, drop));

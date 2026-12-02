@@ -86,7 +86,7 @@ const modules=['components.js','vision-money.js','ember-guidance.js','candle-01-
     assert.equal(C.source('javascript:alert(1)'),'');
     assert.equal(C.systemPrice({price:{kind:'lease',upfront:2999,monthly:999},priceSeen:true}),'Lease terms, not purchase price');
     assert.equal(C.systemPrice({price:{kind:'cash',upfront:1795},priceSeen:false}),'Price not confirmed');
-    assert.equal(C.offerPrice({priceKind:'account',amount:336}),'Professional account pricing');
+    assert.equal(C.offerPrice({priceKind:'account',amount:336}),'Professional login for pricing','the founder’s words, December 2');
     assert.ok(modules.every(s=>!/\b(localStorage|sessionStorage)\b/.test(s)));
     assert.ok(shell.includes('/companion/candle-01.js'));assert.ok(hostScript.includes("openingServices('vision')"));
   });

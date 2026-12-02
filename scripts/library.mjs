@@ -12,8 +12,11 @@ export const STATUS = ['draft', 'published', 'held'];
 export const BRAND_KINDS = ['skincare', 'device', 'supplies', 'software'];
 export const PRODUCT_KINDS = ['line', 'bundle', 'kit', 'sample', 'training', 'program', 'device', 'consumable', 'accessory', 'item'];
 /* An individual product she would stock (an item) says what it is, what it is for, and which approach it serves.
-   It is published only with a published price (the founder, December 1, 2026). */
-export const CATEGORIES = ['cleanser', 'exfoliant', 'mask', 'serum', 'moisturiser', 'spf', 'treatment', 'tool', 'kit', 'consumable', 'program'];
+   It is published only with a published price (the founder, December 1, 2026), or, for professional-only skincare,
+   when the maker's page says the price shows after a professional logs in (the founder, December 2, 2026). */
+export const CATEGORIES = ['cleanser', 'exfoliant', 'mask', 'serum', 'moisturiser', 'spf', 'treatment', 'tool', 'kit', 'consumable', 'program', 'activator'];
+/* Where she can find an item while browsing. Its category first; a product can carry more than one (a mask that is an enzyme). */
+export const TAGS = CATEGORIES.concat(['enzyme']);
 export const FOCUS = ['general', 'acne', 'hydration', 'aging', 'brightening'];
 /* What a number is. A retail price is never a professional cost, a promotion is never the
    regular price, and an account-only or quote-only price has no number at all. */
@@ -23,7 +26,9 @@ export const NO_NUMBER = ['account', 'quote'];
 export const LINKS = ['explore', 'system'];
 /* How two products stand to each other. "includes" and "pack-of" exist so the same thing is
    never counted twice: a case is its units, a kit is its parts. */
-export const RELATIONS = ['fits', 'requires', 'includes', 'pack-of', 'alternative'];
+export const RELATIONS = ['fits', 'requires', 'includes', 'pack-of', 'alternative', 'sold-with'];
+/* "requires": the maker's directions name the other product as part of using this one (a mask and its activator).
+   "sold-with": the maker sells the two together, and its page does not say whether one needs the other. */
 export const ART = ['skincare', 'kit', 'micro', 'hydro', 'led', 'supply', 'education', 'facial', 'device', 'consultation', 'body'];
 export const RIGHTS = ['own', 'reviewed', 'reference'];
 /* What a picture is of. A representative picture is never offered as the exact product. */
@@ -83,7 +88,7 @@ export function validateLibrary(lib, context) {
     if (b.focus !== undefined) focusOk(b, b.focus);
   });
 
-  const products = new Map(), ledgerOwner = new Map(), items = new Set(), priced = new Set();
+  const products = new Map(), ledgerOwner = new Map(), items = new Set(), priced = new Set(), loginPriced = new Set();
   arr(lib.products).forEach(p => {
     if (!p || !key(p.id, 'prod') || !unique(p.id)) { push(p && p.id, 'invalid product id'); return; }
     products.set(p.id, p); const live = status(p);
@@ -94,6 +99,10 @@ export function validateLibrary(lib, context) {
     if (p.prices !== undefined) push(p.id, 'a product has no price of its own. A price belongs to an offer');
     words(p, [['note', 220], ['package', 200], ['sku', 40], ['for', 110]]);
     if (p.category !== undefined && !CATEGORIES.includes(p.category)) push(p.id, 'unknown category');
+    if (p.tags !== undefined) {
+      if (!Array.isArray(p.tags) || !p.tags.length || p.tags.some(t => !TAGS.includes(t)) || new Set(p.tags).size !== p.tags.length) push(p.id, 'tags must be a list of different tags from ' + TAGS.join(', '));
+      else if (p.category !== undefined && p.tags[0] !== p.category) push(p.id, 'its tags start with its category');
+    }
     if (p.approaches !== undefined) approachesOk(p, p.approaches);
     if (p.focus !== undefined) focusOk(p, p.focus);
     if (p.kind === 'item') { if (!CATEGORIES.includes(p.category)) push(p.id, 'an item needs a category'); if (!said(p.for, 110)) push(p.id, 'an item says what it is for'); if (p.approaches === undefined) push(p.id, 'an item says which approach it serves'); if (live) items.add(p.id); }
@@ -130,6 +139,8 @@ export function validateLibrary(lib, context) {
     if (o.availability !== undefined && !['listed', 'sold-out', 'unknown'].includes(o.availability)) push(o.id, 'availability must be listed, sold-out or unknown');
     if (!arr(o.prices).length) push(o.id, 'at least one price entry is required, even when it has no number');
     if (live && arr(o.prices).some(x => x && typeof x.amount === 'number' && x.amount > 0)) priced.add(o.product);
+    /* The maker shows the price only after a professional logs in: read as such, on a page that says so. */
+    if (live && read(o.source) && arr(o.prices).some(x => x && x.kind === 'account')) loginPriced.add(o.product);
     arr(o.prices).forEach((x, i) => {
       const at = o.id + ' price ' + (i + 1);
       if (!x || !PRICE_KINDS.includes(x.kind)) { push(at, 'unknown price kind'); return; }
@@ -146,8 +157,9 @@ export function validateLibrary(lib, context) {
     });
   });
 
-  /* The founder's rule of December 1, 2026: an individual product with no published price is not published. */
-  items.forEach(id => { if (!priced.has(id)) push(id, 'a published item needs a published price; hold it until one is read'); });
+  /* The founder's rule of December 1, 2026: an individual product with no published price is not published.
+     December 2, 2026: professional-only skincare is published when the maker identifies it and hides the price behind a login. */
+  items.forEach(id => { if (!priced.has(id) && !loginPriced.has(id)) push(id, 'a published item needs a published price, or a page that says the price shows after a professional logs in; hold it until one is read'); });
 
   arr(lib.links).forEach((l, i) => {
     const at = 'link ' + (i + 1), isBrand = l && brands.has(l.subject);
@@ -169,6 +181,7 @@ export function validateLibrary(lib, context) {
     const from = products.get(c.from), to = products.get(c.to);
     if (c.kind === 'fits' && (from.kind !== 'device' || !['consumable', 'accessory', 'kit'].includes(to.kind))) push(at, 'fits runs from a device to a consumable, accessory or kit');
     if (c.kind === 'pack-of' && !whole(c.count, 2, 10000)) push(at, 'pack-of needs how many units are in the pack');
+    if ((c.kind === 'requires' || c.kind === 'sold-with') && !said(c.note, 200)) push(at, c.kind + ' says in a note what the maker says');
     if (c.note !== undefined) words({ id: at, note: c.note }, [['note', 200]]);
   });
 
@@ -251,6 +264,7 @@ export function joinLibrary(lib) {
     const src = first(p), out = Object.assign({ id: p.id, name: p.name, kind: p.kind, art: KIND_ART[p.kind] || 'kit', note: p.note || '' }, priceOf(p));
     if (p.package) out.package = p.package;
     if (p.category) out.category = p.category;
+    if (p.tags) out.tags = p.tags.slice(); else if (p.category) out.tags = [p.category];
     if (p.for) out.for = p.for;
     if (p.approaches) out.approaches = p.approaches.slice();
     if (p.focus) out.focus = p.focus.slice();
@@ -264,6 +278,14 @@ export function joinLibrary(lib) {
     if (parts.length) out.includes = parts;
     const packs = relations.filter(c => c.kind === 'pack-of' && c.to === p.id).map(c => ({ name: productById.get(c.from).name, count: c.count }));
     if (packs.length) out.packs = packs;
+    /* What the maker says goes with it, both ways: the activator a mask needs, the mask an activator is for, a set of the two. */
+    const named = (c, id) => ({ id: id, name: productById.get(id).name, note: c.note || '' });
+    const requires = relations.filter(c => c.kind === 'requires' && c.from === p.id).map(c => named(c, c.to));
+    const requiredBy = relations.filter(c => c.kind === 'requires' && c.to === p.id).map(c => named(c, c.from));
+    const soldWith = relations.filter(c => c.kind === 'sold-with' && (c.from === p.id || c.to === p.id)).map(c => named(c, c.from === p.id ? c.to : c.from));
+    if (requires.length) out.requires = requires;
+    if (requiredBy.length) out.requiredBy = requiredBy;
+    if (soldWith.length) out.soldWith = soldWith;
     return out;
   };
 

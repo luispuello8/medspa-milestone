@@ -90,10 +90,10 @@ test('a group covers the treatments it answers, and is shown when one of them is
   assert.deepEqual(group(g, 'skincare').brands.slice(5).map(b => [b.offers.length, b.systems.length, /minimum/.test(b.account), b.source.startsWith('https://'), b.checkedOn]), /* ID Skin and Simple Body: a line to explore. Christina: twenty-five individual products since library 14. */ [0, 25, 0].map(n => [n, 0, true, true, '2026-11-30']), 'a line to explore: how ordering works and its page, no price and nothing to buy');
   assert.deepEqual(group(g, 'skincare').brands.map(b => b.systems.length), [0, 0, 0, 0, 0, 0, 0, 0], 'a skincare line is not a system');
   assert.deepEqual(group(g, 'hydro').brands.map(b => [b.name, b.systems.length]), [['Glownar', 7], ['Zemits', 4], ['Hydrafacial', 1], ['Glo2Facial', 2], ['SkinAct', 1]]);
-  assert.deepEqual(group(g, 'led').brands.map(b => [b.name, b.systems.map(s => s.priceSeen)]), [['Celluma', [true]], ['LightStim', [false, false]]], 'a price we could not see on the page says so');
+  assert.deepEqual(group(g, 'led').brands.map(b => [b.name, b.systems.map(s => s.priceSeen)]), [['Celluma', [true, true, true, true]], ['LightStim', [false, false]]], 'a price we could not see on the page says so (library 15: PRO PLUS, NOVA and MYSTIQUE beside the PRO)');
   assert.deepEqual(group(g, 'hydro').brands[3].systems.map(s => s.price.kind), ['lease', 'lease'], 'a lease is shown as a lease, never as the price');
   const celluma = group(g, 'led').brands[0].systems[0];
-  assert.deepEqual([celluma.name, celluma.supplies.map(x => [x.name, x.perVisit, x.priceKind, x.amount])], ['Celluma PRO Series 2', [['Replacement power supply, Series 2', false, 'regular', 49.95]]], 'the model the maker sells today, with a spare part that fits it and no other series');
+  assert.deepEqual([celluma.name, celluma.supplies.map(x => [x.name, x.perVisit, x.priceKind, x.amount])], ['Celluma PRO Series 2', [['Replacement power supply, Series 2', false, 'regular', 49.95], ['Celluma Flex Goggles, 20 pack', false, 'regular', 49.95]]], 'the model the maker sells today, with a spare part that fits it and no other series, and the goggles the maker says fit any Celluma (library 15)');
   assert.match(celluma.verifyFirst, /older Celluma PRO is a Series 1/);
   assert.deepEqual(group(g, 'micro-device').brands.map(b => b.systems.map(s => s.name)), [['SkinPen Precision', 'SkinPen Precision Elite'], ['Candela Exceed'], ['Refine USA Rejuvapen NXT'], ['Dermalogica PRO Pen']]);
   // A facial studio that ticked no facial is covered as a whole.
@@ -173,12 +173,14 @@ test('a device she already owns is recognised, and money already committed is le
 
 test('offers carry what the vendor says, and nothing is worked out from it', () => {
   const g = build(intent(start(), 'trt:signature', 'open')), by = name => group(g, 'skincare').brands.find(b => b.name === name);
-  assert.deepEqual(by('Circadia').offers.map(o => [o.name, o.priceKind, o.amount, o.forTreatments.join()]), [
+  assert.deepEqual(by('Circadia').offers.slice(0, 6).map(o => [o.name, o.priceKind, o.amount, o.forTreatments.join()]), [
     ['Retail and Pro Treatment Sample Kit', 'account', null, ''], ['Dream Signature Facial bundle', 'account', null, 'Signature facial'], ['Luxe Lift Signature Facial bundle', 'account', null, 'Signature facial'],
     ['C2O2 Signature Facial bundle', 'account', null, 'Acne-focused facial'], ['Glass Skin Professional Protocol', 'account', null, 'Hydrating facial'], ['Circadia Plus Business Accelerator', 'regular', 49, '']]);
+  // Library 15: its individual masks, enzymes, activators and cleansers, every one behind the professional login, with no number.
+  assert.deepEqual(by('Circadia').offers.slice(6).map(o => [o.kind, o.priceKind, o.amount]), Array(28).fill(['item', 'account', null]));
   const training = by('Face Reality').offers[0];
   assert.deepEqual([training.amount, training.per, training.basis, training.ledgerId], [800, 'once', 'Training fee, not products', 'MMV-040'], 'one price, kept once, in the ledger');
-  assert.deepEqual(by('Skin Script').offers.map(o => [o.name, o.kind, o.vendorYield, o.pack && o.pack.count]), [['Discovery Kit', 'sample', null, 39], ['Pro Bundle: The Fundamentals', 'bundle', 64, null], ['Pro Bundle: The Power Pack', 'bundle', 96, null], ['Ageless Skin Hydrating Serum', 'line', null, null], ['Acai Berry Moisturizer', 'line', null, null]]);
+  assert.deepEqual(by('Skin Script').offers.slice(0, 5).map(o => [o.name, o.kind, o.vendorYield, o.pack && o.pack.count]), [['Discovery Kit', 'sample', null, 39], ['Pro Bundle: The Fundamentals', 'bundle', 64, null], ['Pro Bundle: The Power Pack', 'bundle', 96, null], ['Ageless Skin Hydrating Serum', 'line', null, null], ['Acai Berry Moisturizer', 'line', null, null]]);
   by('Skin Script').offers.forEach(o => assert.deepEqual([o.amount, o.priceKind], [null, 'account'], 'a yield with no price gives no cost per facial'));
   const kit = group(build(intent(start(), 'trt:dermaplaning', 'open')), 'trt:dermaplaning').brands[0].offers[0];
   assert.deepEqual([kit.name, kit.soldOut, kit.includes], ['Deluxe ProStart Kit', true, ['Classic #10R Butter Blade']], 'what a kit already holds is named, so it is not bought twice');
@@ -322,7 +324,7 @@ test('malformed saved data is dropped, and a plan saved before this change still
 test('the library on disk is valid, and only published records reach the engine', () => {
   assert.deepEqual(validateLibrary(LIBRARY, CONTEXT), { valid: true, errors: [] });
   const joined = joinLibrary(LIBRARY);
-  assert.deepEqual([joined.brands.length, joined.menuPrices.length, joined.consumables.length, Object.keys(joined.systemSupplies)], [34, 66, 3, ['MMV-026', 'MMV-078', 'MMV-079', 'MMV-080', 'MMV-081', 'MMV-020']]);
+  assert.deepEqual([joined.brands.length, joined.menuPrices.length, joined.consumables.length, Object.keys(joined.systemSupplies)], [34, 66, 3, ['MMV-026', 'MMV-078', 'MMV-079', 'MMV-080', 'MMV-081', 'MMV-020', 'MMV-102', 'MMV-103']]);
   assert.equal(joined.brands.some(b => /Mixi|Skinbetter/.test(b.name)), false, 'a draft brand is not shown');
   assert.equal(joined.brands.flatMap(b => b.offers).some(o => /MAX|ORMEDIC|VITAL C|I MASK|Souffle|Student/.test(o.name)), false, 'a product whose page we could not read is held back');
   ['price:castle', 'price:medbeauty-acne', 'price:allura-hydro', 'price:sway-winter-hydrating', 'price:lets-face-it-neck'].forEach(id => assert.equal(joined.menuPrices.some(e => e.id === id), false, id + ' is held back'));

@@ -16,6 +16,33 @@
   },
   "builds": [
     {
+      "build": 32,
+      "date": "2026-12-02",
+      "by": "Claude",
+      "title": "Circadia and Skin Script by brand, enzymes as masks, Celluma LED devices",
+      "review": "founder",
+      "engine": "1.7.23",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.15",
+      "whatsNew": [
+        "In Facials, Discover your skincare, Circadia and Skin Script now have their individual masks, enzymes and cleansers: 40 products. Their price shows only after a professional logs in, so each says Professional login for pricing and has no amount.",
+        "A product can be in two categories. Circadia's Cocoa, Raspberry, Zymase and Caviar Lime enzyme masks show under Masks and under Enzymes. Activators have their own category.",
+        "A product's notes name its activator where Circadia does: Needs for the Firming Peptide and Charcoal Milk masks (their directions say so), Sold with for the Cocoa, Raspberry and Zymase masks (sold as a set; the page does not say it is required).",
+        "Celluma PRO PLUS, NOVA and the MYSTIQUE LED Mask join the PRO under LED. Save one to compare or mark that you own it: neither changes your opening budget. Goggles are listed under each panel's supplies."
+      ],
+      "toTest": [
+        "Open the test address on your phone. Services, Facials, Opening with, then Explore products & equipment. Choose Hands-on, then Circadia, then Category: Enzymes. You should see four enzyme masks, each saying Professional login for pricing.",
+        "Tap Cocoa Enzyme Mask. Its notes should say Sold with Cocoa Enzyme Activator. Add it to your collection.",
+        "Build My Vision, then My Menu. Add Cocoa Enzyme Mask to your Signature Facial as optional at $20. Leave and come back: it should still be there with the same name and picture, at $20, and your budget should not have moved.",
+        "In Discover, choose Device-assisted, then Equipment, and look for the four Celluma devices. Save one to compare, then check that Money did not change."
+      ],
+      "known": [
+        "No product photos yet: every product shows our illustration of its kind, labelled Illustration only. The makers' photos are recorded and held until their use is reviewed.",
+        "The professional price of every Circadia and Skin Script item is unknown until a licensed account reads it. Skin Script pages show no size, so their items have none.",
+        "Celluma ELITE, CONTOUR, CONTOUR PLUS and DELUX are held: their price depends on a configuration we have not read. Celluma shows a sale price today; we record the regular price."
+      ]
+    },
+    {
       "build": 31,
       "date": "2026-12-02",
       "by": "ChatGPT",

@@ -165,7 +165,7 @@ test('what goes with a model follows the model, wherever that model appears', ()
   assert.deepEqual(need(build(p), 'micro-device').product.supplies.map(x => x.id), ['prod:skinpen-precision-kit']);
   // A part is told apart from something used up at each visit, and a model with nothing recorded says so with an empty list.
   const celluma = group(build(G.setTreatmentIntent(start(), K, 'trt:led', 'open', TODAY)), 'led').brands.flatMap(b => b.systems).find(s => s.id === 'MMV-020');
-  assert.deepEqual(celluma.supplies.map(x => [x.id, x.perVisit]), [['prod:celluma-power-series-2', false]]);
+  assert.deepEqual(celluma.supplies.map(x => [x.id, x.perVisit]), [['prod:celluma-power-series-2', false], ['prod:celluma-flex-goggles', false]]);
   assert.deepEqual(need(build(buy(start(), 'chair', { product: 'MMV-027' })), 'chair').product.supplies, []);
   // No supply has a cost per treatment worked out for it.
   assert.equal(/perTreatment|costPerVisit/.test(JSON.stringify(build(p).vision)), false);

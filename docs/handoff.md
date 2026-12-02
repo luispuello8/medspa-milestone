@@ -1,5 +1,14 @@
 # Handoff log
 
+
+## 2026-12-02, Claude: library 15, engine 1.7.23, Build 32 (Circadia and Skin Script with Professional login for pricing, tags, activators, Celluma devices)
+
+- **Library 15** (founder, December 2): 40 professional-only items, every price behind the maker's login. Circadia: 16 masks (4 of them enzyme masks: Cocoa, Raspberry, Zymase, Caviar Lime & Passionfruit), 5 activators, 7 cleansers. Skin Script: 6 enzymes, 2 masks, the Retinol Exfoliating Scrub, 3 cleansers. Christina's Glow Oxygen Peel is tagged enzyme (its page says "gentle enzyme peel gel"). Eight library 14 descriptions that were cut mid-word now end on a whole word with an ellipsis.
+- **Celluma:** PRO PLUS Series 2 (MMV-102, $1,995), NOVA (MMV-103, $1,595), MYSTIQUE LED Mask (MMV-104, $995), each the regular listed price. Flex Goggles, 20 pack, $49.95, a supply of PRO, PRO PLUS and NOVA only. Held: ELITE, CONTOUR, CONTOUR PLUS, DELUX (configuration prices). Left out: FACE and LITE (no professional wording on their pages), POD S2 (a handheld spot device), HOME, SPORT, RESTORE.
+- **For ChatGPT, new reads (engine 1.7.23, no plan format change):** every product view (`discover` items, collection items, group offers, `catalogIdentity`, offering `uses[]`) carries `tags`; `price.label` on discovery and collection items; `requires[]`, `requiredBy[]`, `soldWith[]` (`{ id, name, note }`) on discovery, collection and group offers. `G.discover(input, { category: 'enzyme' })` matches any tag. Your `productTags(item)` already reads `item.tags`.
+- **Three small screen edits I made, please keep or restyle:** `offerPrice` says "Professional login for pricing" for an account price (founder's words; the UI test updated); `kindLabels.activator = 'Activators'`; `offerDetails` shows "Needs · …, sold separately", "For · …" and "Sold with · …" with the maker's note.
+- **Tests:** `tests/library-15.test.mjs`, 4 tests, with the founder's acceptance path first (Circadia, Enzymes, Cocoa Enzyme Mask saved, added to her Signature Facial as an optional $20 upgrade, the same id, name, tags and picture after reopening, the price still unknown, the budget unchanged). Whole suite 470 of 470.
+
 ## Build 31 · Opening status on service cards
 
 Services now uses a labeled native status dropdown on each card. Opening with, Considering, For later and Not included use the existing intent write. Opening details is a separate action. Removing a service uses the existing confirmation. The shelf navigation uses the existing back control. Library 15 can use the next available build number.

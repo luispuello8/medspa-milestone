@@ -46,7 +46,8 @@ A thing lives in one place. A product that is also a ledger record points at it 
 | `kind` | Meaning | Why it exists |
 | --- | --- | --- |
 | `fits` | This consumable, accessory or kit is made for this exact device | So supplies of one model are never shown for another |
-| `requires` | This cannot be used without that | A documented dependency |
+| `requires` | This cannot be used without that | A documented dependency: the maker's directions name it (a mask mixed with its activator). Needs a `note` in the maker's terms |
+| `sold-with` | The maker sells the two together, and its page does not say one needs the other | So a matching activator is shown, never as required (library 15). Needs a `note` |
 | `includes` | This package already holds that | So the part is not bought again with the package |
 | `pack-of` | This is `count` of that, packed together | A case is a way to buy the unit, not something extra |
 | `alternative` | Comparable choices, where a page supports it | For later comparison |
@@ -70,7 +71,7 @@ They are never interchangeable. The engine passes a vendor's yield on as their w
 | `retail` | A public consumer price | Recorded, and never shown as what she would pay |
 | `promo` | A sale price | Needs `endsOn` or `terms`. Never replaces the regular price |
 | `financing` | A deposit or a payment | Needs `terms`. Never the price of the thing |
-| `account` | Only visible after signing in | No number |
+| `account` | Only visible after signing in | No number. Shown as **Professional login for pricing**; the amount stays unknown |
 | `quote` | Only by asking | No number |
 
 - Unknown is left out. A zero is rejected.
@@ -188,3 +189,10 @@ The contract for all of it is [candle-01.md](candle-01.md). None of it is a reco
 2. Detecting a changed variant, package or yield directly.
 3. Supplier records of their own, when a second seller of one product turns up. Until then `seller` on an offer is enough.
 4. Whether a founder's observed yield ever feeds back into shared research. Today it cannot: her data stays hers.
+
+## Professional-only skincare, tags and activators (library 15, December 2, 2026)
+
+- **Login-priced items.** An `item` is published with a published price, or, for professional-only skincare the brand identifies on its own public page, with an `account` price read from a page that says the price shows after a professional logs in (the founder, December 2, 2026). The engine shows `price: { kind: 'account', label: 'Professional login for pricing' }` with no `amount`. A retail number reads `label: 'Retail price'` and `reference: true`.
+- **Tags.** `tags` on a product is where she can find it while browsing: its category first, then any other from `TAGS` (the categories and `enzyme`). A Circadia enzyme mask is `['mask', 'enzyme']`: it is listed under Masks and under Enzymes, once each. An item without tags is found under its category only. `activator` is a category.
+- **Activators.** `requires` only where the directions name the activator (Circadia Firming Peptide Mask, Charcoal Milk Clarifying Mask). `sold-with` where the maker sells a matching activator and a set and its directions only say to follow the professional protocol (Circadia Cocoa, Raspberry and Zymase Enzyme Masks). Saving a mask never saves its activator.
+- **Devices and their supplies.** A professional device enters the vendor ledger with its regular listed price ("Was"), never the sale price beside it, and joins its brand's `ledger`. A supply the maker says fits it is a `fits` relation and appears only under that model (Celluma Flex Goggles under PRO, PRO PLUS and NOVA; not MYSTIQUE, whose page says goggles may interfere with the mask). A model whose price depends on a configuration is held until each configuration's price is read.
