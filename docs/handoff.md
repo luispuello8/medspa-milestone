@@ -2,6 +2,8 @@
 
 ## Services · six categories with pictures · Build 23
 
+Build 23 was released to the shared test address and verified there. [Deployment pictures and walkthroughs](builds/23/README.md). The local release command confirmed the build and tag after the hosted workflow failed. The release email was unavailable. The founder received the direct test link in chat. Shared files released.
+
 The service picker, treatment choices, equipment discovery, saved cards and menu preview use the existing approved images. Every selected service now opens for editing directly from My Vision and can collect a private custom product. Each selected treatment has a direct Explore action. Equipment without an exact image shows the relevant treatment scene with a visible illustration label. Saved offers, enhancements and packages use their service artwork.
 
 Chemical peels exposes the three professional lines already in the library. Earlier private peel preferences and “later” selections carry into the same shelf. Filler stock opens its existing purchasing line. Unknown supplier terms stay open.

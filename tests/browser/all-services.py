@@ -35,6 +35,15 @@ def walk(browser, width):
         if folder:
             path = Path(folder)
             path.mkdir(parents=True, exist_ok=True)
+            page.locator(".c-toast.is-on").wait_for(state="hidden")
+            page.evaluate("""async () => {
+              const images = [...document.images].filter(img => {
+                const r=img.getBoundingClientRect(); return r.width && r.height && r.right>0 && r.left<innerWidth && r.bottom>0 && r.top<innerHeight && img.currentSrc;
+              });
+              for(const img of images) img.loading='eager';
+              await Promise.race([Promise.all(images.map(img => img.decode())),
+                new Promise((_,reject)=>setTimeout(()=>reject(Error('Image decoding timed out')),8000))]);
+            }""")
             page.screenshot(path=str(path / f"{width}-{slug}.jpg"), quality=85)
     nav.get_by_role("button", name="Services", exact=True).click()
     if act("know").is_visible():
@@ -75,6 +84,8 @@ def walk(browser, width):
             model.click()
             expect(act("back-catalog")).to_be_visible()
             act("back-catalog").click()
+        if sid in ("micro","devices","body"):
+            page.locator(".mj-model-open").first.evaluate("el => el.scrollIntoView({block:'center'})")
         shot(sid+"-options")
         page.get_by_role("button",name="Build My Vision",exact=True).click()
         expect(page.get_by_role("button", name="Edit "+name, exact=True)).to_be_visible()
