@@ -16,6 +16,19 @@
   },
   "builds": [
     {
+      "build": 29,
+      "date": "2026-12-02",
+      "by": "ChatGPT",
+      "title": "An illustrated treatment menu from My Vision",
+      "review": "founder",
+      "engine": "1.7.21",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.14",
+      "whatsNew": ["Find 15 additional skincare products from Face Reality and Christina. My Menu shows your services, their products and your prices on a practice-branded menu.", "Browse Vision while building a service, preview the menu, then complete it and reopen it with Ember."],
+      "toTest": ["Save a facial with a product and price. Create a package from it, preview the two entries, complete the menu, then unlock it."],
+      "known": ["Add-ons have their own menu section. Product categories with no approved product photo use illustrations. Menu completion is saved on this device."]
+    },
+    {
       "build": 28,
       "date": "2026-12-02",
       "by": "Claude",

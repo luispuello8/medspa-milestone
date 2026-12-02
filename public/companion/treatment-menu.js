@@ -21,9 +21,9 @@
     function ready(o){return o.status==='ready'&&!o.missing}
     function row(o,vision,owner,picks){
       const group=vision.services.find(s=>s.id===o.service);
-      const child=o.includes.map(p=>vision.offerings.find(item=>item.id===p.offering)).find(Boolean);
-      const refs=o.kind==='package'?(child?.uses||[]):o.uses;
-      const tiles=refs.map(r=>picks.get(r.id)).filter(Boolean);
+      const children=o.includes.map(p=>vision.offerings.find(item=>item.id===p.offering)).filter(Boolean);
+      const refs=o.kind==='package'?children.flatMap(item=>item.uses):o.uses;
+      const tiles=[...new Set(refs.map(r=>picks.get(r.id)).filter(Boolean))];
       const title=c.e(o.label);
       const parts=o.includes.map(p=>p.qty+' × '+c.e(vision.offerings.find(item=>item.id===p.offering)?.label||'Missing menu item'));
       const details=[o.minutes!=null?o.minutes+' min':'',o.kind==='treatment'?'One visit':'',...parts].filter(Boolean).join(' · ');
@@ -42,10 +42,10 @@
       groups.push(['Optional add-ons',listed.filter(o=>o.kind==='enhancement')],['Packages',listed.filter(o=>o.kind==='package')]);
       const sections=groups.filter(([,items])=>items.length).map(([name,items])=>'<section class="tm-section"><h2>'+c.e(name)+'</h2>'+items.map(o=>row(o,vision,owner,picks)).join('')+'</section>').join('');
       const toggle=vision.offerings.length && !locked?c.action(preview?'Back to editing':'Client preview','menu-preview','',{text:true}):'';
-      const footer=locked?'<div class="tm-finished"><img src="/images/ember/default.svg" alt=""><strong>Menu completed</strong>'+c.action('Unlock menu','menu-unlock')+'</div>':
+      const footer=locked?'<div class="tm-finished">'+host.candle(true)+'<strong>Menu completed</strong><button class="mmv-button" data-v-action="menu-unlock"><img src="/images/ember/celebrate.svg" alt=""> Unlock menu</button></div>':
         owner?'<footer>'+c.action('＋ Add to menu','menu-add','',{primary:!listed.length})+(vision.offerings.some(ready)?c.action('Done with menu','menu-done','',{primary:true}):'')+'</footer>':'';
       return '<div class="mmv-content tm-menu"><div class="tm-toolbar"><span>My Menu</span>'+toggle+'</div><header><h1>'+c.e(host.guide().practiceName||'My practice')+'</h1><p>Treatment Menu</p></header><img class="tm-banner" src="/images/candle-01/treatment-menu.jpg" alt="">'+sections+
-        (!sections?'<p class="tm-empty">'+(owner?'Choose a service from your Vision to start your menu.':'Services marked ready appear here.')+'</p>':'')+footer+'</div>';
+        (!sections?'<p class="tm-empty">'+(owner?'Choose a service from your Vision to start your menu.':'Services marked ready appear here.')+'</p>':'')+footer+(owner?'<button type="button" class="mmv-text" data-act="vision">View my vision</button>':'')+'</div>';
     }
     function add(vision){
       const services=options(vision), e=c.e;
