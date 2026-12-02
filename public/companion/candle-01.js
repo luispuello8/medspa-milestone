@@ -4,7 +4,7 @@
 function open(host,entry,workspace){
 const M=root.MMCandle01Model.create(host),V=root.MMCandle01Views.create(host,M),C=V.components;
 const facial=root.MMFacialDiscovery?.create(host,M,C);
-const filter={path:host.recall('facials:browse'),brand:'',category:''};
+const filter={path:host.recall('facials:browse'),brand:'',category:'',batch:1};
 const stages=['facialApproach','facialDiscovery','welcome','kits','kitPreview','define','service','menuCategory','workspace','ownedChoice','customChoice','model','compare','personalize','products','prices','value','review','celebrate'];
 let stage='welcome',active='',page=null,busy=false,disposeCeremony=null;
 let productBrand='',modelId='',modelParent='personalize',catalogScroll=0,query='',priceFilter='';
@@ -226,13 +226,25 @@ layer.addEventListener('click',ev=>{
  const cmd=b.dataset.vAction,id=b.dataset.vId||'';
  if(stage==='facialApproach' && cmd==='facial-path'){
   if(!['hands-on','device-assisted','hybrid'].includes(id))return;
-  filter.path=id;filter.brand='';filter.category='';
+  filter.path=id;filter.brand='';filter.category='';filter.batch=1;
   host.keep('facials:browse',id);
   paint('facialDiscovery','skin');return;
  }
  if(stage==='facialDiscovery' && cmd==='facial-brand'){
-  filter.brand=id;filter.category='';paint(stage,active);
+  filter.brand=id;filter.category='';filter.batch=1;paint(stage,active);
   page.querySelector('[data-facial-filter="brand"]')?.focus({preventScroll:true});return;
+ }
+ if(stage==='facialDiscovery' && cmd==='facial-more'){
+  const rows='.fd-brands > button, .fd-items > article';
+  const previous=page.querySelectorAll(rows).length;
+  filter.batch++;redraw();
+  const firstNew=page.querySelectorAll(rows)[previous];
+  if(firstNew){
+   if(!firstNew.matches('button'))firstNew.tabIndex=-1;
+   firstNew.focus({preventScroll:true});
+   firstNew.scrollIntoView({block:'nearest'});
+  }
+  return;
  }
  if(stage==='facialDiscovery' && cmd==='facial-item'){
   if(!host.canWrite())return;
@@ -401,7 +413,7 @@ layer.addEventListener('input',ev=>{
 layer.addEventListener('change',ev=>{
  const filterKey=ev.target.dataset.facialFilter;
  if(stage==='facialDiscovery' && (filterKey==='brand'||filterKey==='category')){
-  filter[filterKey]=ev.target.value;
+  filter[filterKey]=ev.target.value;filter.batch=1;
   redraw();page.querySelector('[data-facial-filter="'+filterKey+'"]')?.focus({preventScroll:true});return;
  }
  if(ev.target.name==='model'&&ev.target.closest('[data-choice-form]')){ev.target.form.elements.custom.disabled=!!ev.target.value;return}

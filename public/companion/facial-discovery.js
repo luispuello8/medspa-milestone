@@ -7,6 +7,7 @@
     { id: 'hybrid', label: 'Hybrid', copy: 'Explore both skincare and facial technology.', image: 'led-enhanced-facial' }
   ];
   const kindLabels = { line: 'Individual products', sample: 'Samples', kit: 'Kits', bundle: 'Bundles', cleanser: 'Cleansers', exfoliant: 'Exfoliants', mask: 'Masks', serum: 'Serums', moisturiser: 'Moisturizers', spf: 'SPF', treatment: 'Treatments' };
+  const pageSize = 5;
 
   function create(host, model, components) {
     const { e, action, pic, mark, visualLabel, offerPrice, systemPrice, source } = components;
@@ -33,7 +34,8 @@
         '</select></label><label>Category<select aria-label="Category" data-facial-filter="category"><option value="">All categories</option>' +
         kinds.map(k => '<option value="' + e(k) + '"' + (k === filter.category ? ' selected' : '') + '>' + e(kindLabels[k] || k) + '</option>').join('') +
         '</select></label></div>';
-      const brandList = brands.map(b => {
+      const limit = filter.batch * pageSize;
+      const brandList = brands.slice(0,limit).map(b => {
         const count = products.filter(item => item.brand === b.id).length;
         const initials = b.name.split(/\s+/).map(word => word[0]).slice(0,2).join('');
         return '<button type="button" class="fd-brand" data-v-action="facial-brand" data-v-id="' + e(b.id) + '">' +
@@ -42,14 +44,17 @@
           '</small></span><span aria-hidden="true">›</span></button>';
       }).join('');
       const items = products.filter(item => (!brand || item.brand === brand.id) && (!filter.category || categoryOf(item) === filter.category));
+      const browsingBrands = !brand && !filter.category;
+      const total = browsingBrands ? brands.length : items.length;
       return '<section class="fd-section" aria-label="Professional skincare">' + (filter.path === 'hybrid' ? '<h2>Professional skincare</h2>' : '') + filters +
-        (!brand && !filter.category ? '<div class="fd-brands">' + brandList + '</div>' :
-          '<div class="fd-items">' + (items.map(o =>
+        (browsingBrands ? '<div class="fd-brands">' + brandList + '</div>' :
+          '<div class="fd-items">' + (items.slice(0,limit).map(o =>
             '<article class="mmv-product">' + pic(o) + '<div><small>' + e([o.brandName, visualLabel(o)].filter(Boolean).join(' · ')) + '</small><h3>' + e(o.name) + '</h3><p>' + e(offerPrice({amount:o.price.amount,priceKind:o.price.kind,per:o.price.per})) + '</p>' +
             (o.priceStale ? '<small>Price needs checking again.</small>' : '') +
             action('Details', 'offer-detail', o.id, { text: true }) +
             action(o.collected ? '✓ Collected' : 'Add to collection', 'facial-item', o.id, { pressed: o.collected, disabled: !host.canWrite() }) + '</div></article>').join('') ||
-            '<p>No published items match these filters.</p>') + '</div>') + '</section>';
+            '<p>No published items match these filters.</p>') + '</div>') +
+        (total > limit ? action('See more', 'facial-more') : '') + '</section>';
     }
     function devices(catalog) {
       const systems = catalog.filter(item => item.kind === 'system');
