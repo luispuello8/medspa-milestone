@@ -89,18 +89,22 @@
         action('Continue planning my services', 'facial-continue', '', { primary: true }) + '</div>';
     }
     function savedSkincare({batch,category:chosen,layout},showEmpty) {
-      const items=host.discover({service:'skin',approaches:['hands-on']}).items.filter(item=>item.collected && isSkincareProduct(item));
+      const saved=model.vision().collection.byService.skin?.items || [];
+      const library=new Map(host.discover({service:'skin',approaches:['hands-on']}).items.map(item=>[item.id,item]));
+      const items=saved.filter(item=>item.kind==='product' && (item.custom || item.unavailable || isSkincareProduct(library.get(item.id)||{})))
+        .map(item=>({...library.get(item.id),...item}));
       if(!items.length && !showEmpty)return '';
       const limit=batch*pageSize;
       const counts=new Map();
-      const keyOf=item=>item.category || item.productKind;
+      const keyOf=item=>item.category || item.productKind || 'other';
+      if(!items.some(item=>keyOf(item)===chosen))chosen='';
       for(const item of items)counts.set(keyOf(item),(counts.get(keyOf(item))||0)+1);
       const filter=(label,id,count)=>action(label+' ('+count+')','collection-category',id,{pressed:id===chosen});
       const filters=counts.size>1 ? '<div class="fd-shelf-filters" role="group" aria-label="Filter saved skincare">'+filter('All','',items.length)+
         Array.from(counts,([key,count])=>filter(kindLabels[key]||key,key,count)).join('')+'</div>' : '';
       const matching=items.filter(item=>!chosen || keyOf(item)===chosen);
       const rows=matching.map((item,index)=>{
-        const category=item.category || item.productKind;
+        const category=keyOf(item);
         const iconKey=({moisturiser:'mask',bundle:'kit'})[category] || category;
         const thumb=item.image && item.image.kind!=='brand_mark' && ['own','reviewed'].includes(item.image.rights) ? pic(item) :
           '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(categoryIcons[iconKey]||categoryIcons.skincare)+'"/></svg>';
@@ -112,10 +116,11 @@
           '<p class="fd-other-price">'+e(offerPrice({amount:item.price.amount,priceKind:item.price.kind,per:item.price.per}))+'</p>';
         return '<details class="fd-saved-item" data-saved-id="'+e(item.id)+'"'+(index>=limit?' hidden':'')+'><summary>'+
           '<span class="fd-category-icon" data-category="'+e(iconKey)+'" aria-hidden="true">'+thumb+'</span>'+
-          '<span class="fd-saved-name"><small>'+e(item.brandName)+'</small><strong>'+e(item.name)+'</strong>'+(meta?'<span>'+e(meta)+'</span>':'')+'</span>'+
+          '<span class="fd-saved-name"><small>'+e(item.brandName)+'</small><strong>'+e(item.name||'Unavailable product')+'</strong>'+(meta?'<span>'+e(meta)+'</span>':'')+'</span>'+
           (item.price.reference && item.price.amount!=null?'<span class="fd-summary-price"><small>Retail</small>'+e(components.money(item.price.amount))+'</span>':'')+'</summary>'+
           '<div class="fd-saved-body">'+(item.purpose?'<p class="fd-product-purpose">'+e(item.purpose.length===110 && !/[.!?]$/.test(item.purpose)?item.purpose.replace(/\s+\S*$/,'')+'…':item.purpose)+'</p>':'')+
-          '<div class="fd-price-details">'+price+components.staleNote(item.priceStale,item.checkedOn,'Price')+
+          '<div class="fd-price-details">'+(item.unavailable?'<p>This saved product is no longer in the library.</p>':price)+
+          (item.covered?'<small>'+e(item.covered==='uncosted'?'Planned · Cost still open':'Planned · Covered by your opening order')+'</small>':'')+components.staleNote(item.priceStale,item.checkedOn,'Price')+
           '<div class="fd-saved-source">'+source(item.source,'Official product page',item.checkedOn)+'</div></div></div></details>';
       }).join('');
       const layouts=items.length>1?'<div class="fd-layout-options" role="group" aria-label="Collection layout">'+

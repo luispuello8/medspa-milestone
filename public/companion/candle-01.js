@@ -4,7 +4,8 @@
 function open(host,entry,workspace){
 const M=root.MMCandle01Model.create(host),V=root.MMCandle01Views.create(host,M),C=V.components;
 const facial=root.MMFacialDiscovery?.create(host,M,C);
-const filter={path:host.recall('facials:browse'),brand:'',category:'',batch:1};
+const chosenApproaches=M.vision().services.find(s=>s.id==='skin')?.approaches?.chosen||[];
+const filter={path:chosenApproaches.length>1?'hybrid':chosenApproaches[0]||host.recall('facials:browse'),brand:'',category:'',batch:1};
 const stages=['facialApproach','facialDiscovery','welcome','kits','kitPreview','define','service','menuCategory','workspace','ownedChoice','customChoice','model','compare','personalize','products','prices','value','review','celebrate'];
 let stage='welcome',active='',page=null,busy=false,disposeCeremony=null;
 let productBrand='',modelId='',modelParent='personalize',catalogScroll=0,query='',priceFilter='';
@@ -147,15 +148,9 @@ function modelImpact(modelId){
 function redraw(){paint(stage,active,false,true)}
 function toggleFacialItem(id,button){
  if(!host.canWrite())return;
- const v=M.vision(),skin=M.find(v,'skin'),group=skin && M.group(v,skin);
- const brand=group?.brands.find(b=>b.offers.some(o=>o.id===id));
- if(!brand)return;
- const pref=M.preference(v,skin),wasCollected=pref.offers.includes(id);
- if(!wasCollected && (pref.offers.length>=12 || (!pref.brands.includes(brand.id) && pref.brands.length>=8))){
-  host.toast('Your saved preferences are full. Remove an item before adding another.');return;
- }
- const updated=M.updatePref('skin',{brands:[...new Set([...pref.brands,brand.id])],offers:M.toggle(pref.offers,id)});
- const collected=M.preference(updated,M.find(updated,'skin')).offers.includes(id);
+ const wasCollected=button.getAttribute('aria-pressed')==='true';
+ const updated=M.write('collect',id,wasCollected?null:{service:'skin',state:'interested'});
+ const collected=updated.collection.byService.skin?.items.some(item=>item.id===id)??false;
  if(collected===wasCollected){host.toast('Your collection could not be updated.');return}
  button.setAttribute('aria-pressed',String(collected));button.textContent=facial.collectLabel(collected);
 }
@@ -265,6 +260,7 @@ layer.addEventListener('click',ev=>{
  const cmd=b.dataset.vAction,id=b.dataset.vId||'';
  if(stage==='facialApproach' && cmd==='facial-path'){
   if(!['hands-on','device-assisted','hybrid'].includes(id))return;
+  if(host.canWrite())M.write('setApproaches','skin',id==='hybrid'?['hands-on','device-assisted']:[id]);
   filter.path=id;filter.brand='';filter.category='';filter.batch=1;
   host.keep('facials:browse',id);
   paint('facialDiscovery','skin');return;
@@ -388,7 +384,7 @@ layer.addEventListener('click',ev=>{
   const brand=group?.brands.find(b=>b.offers.some(o=>o.id===id));
   const offer=brand?.offers.find(o=>o.id===id);
   if(!offer)return;
-  const discovery=stage==='facialDiscovery' ? {brand:brand.name,collectButton:facial.collectButton(id,offer.selected)} : null;
+  const discovery=stage==='facialDiscovery' ? {brand:brand.name,collectButton:facial.collectButton(id,!!v.collection.byService.skin?.items.some(item=>item.id===id))} : null;
   const sheet=host.openSheet(offer.name,V.offerDetails(offer,discovery),!discovery);
   if(discovery){
    const collect=sheet.querySelector('[data-v-action="facial-item"]');

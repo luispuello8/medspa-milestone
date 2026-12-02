@@ -482,7 +482,7 @@
   .fd-saved header {
     display: grid; grid-template-columns: auto 1fr; justify-content: start; align-content: center;
     gap: 6px 10px; min-height: 110px; padding: 20px 26px; border-radius: 17px;
-    background: linear-gradient(90deg,#f8eee7 35%,#f8eee7ea 55%,#f8eee700 80%),url('/images/candle-01/illustrations/skincare.webp') right 45% / 45% auto no-repeat,#f8eee7;
+    background: linear-gradient(90deg,#f8eee7 55%,#f8eee7e8 61%,#f8eee700 84%),url('/images/candle-01/illustrations/skincare.webp') right 45% / 45% auto no-repeat,#f8eee7;
   }
   .fd-saved header h2 {font: 500 36px/1.08 var(--serif); letter-spacing: -.03em;}
   .fd-saved header > span {justify-self: start; background: #fffaf5;}
@@ -504,6 +504,8 @@
   .fd-saved-body {grid-template-columns: minmax(0,1fr) minmax(260px,38%); padding: 0 18px 14px 83px; gap: 16px;}
   .fd-product-purpose {display: block; max-width: 52ch; color: #615451; align-self: center;}
   .fd-price-details {grid-column: 2; padding-left: 16px; border-left: 1px solid var(--line);}
+  .fd-saved-body:has(> .fd-price-details:only-child) {display: block;}
+  .fd-price-details:only-child {border: 0; padding: 0;}
   .fd-saved[data-layout=grid] .fd-saved-list {grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start;}
   .fd-saved[data-layout=grid] .fd-saved-name {grid-template-columns: 1fr;}
   .fd-saved[data-layout=grid] .fd-saved-body {grid-template-columns: 1fr; padding: 0 18px 14px;}

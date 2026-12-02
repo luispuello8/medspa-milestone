@@ -1,5 +1,9 @@
 # Handoff log
 
+## Saved skincare desktop review · Build 16 integration
+
+The Services review includes shared test commit `72ba464`. Discovery saves the selected approach with `setApproaches` and adds or removes products with `collect`. The checkmark uses the returned collection. My collection reads saved and legacy products from `vision.collection`, including items that left the library. Category filters and list/grid layout are local display choices. The review shows recorded retail prices and preserves the existing Money calculation.
+
 ## Candle 01 V3 · Facial discovery in Services
 
 Personalizing an opening plan that includes Facials now opens three paths. Hands-on shows skincare products, device-assisted shows equipment and its supporting supplies, and hybrid shows both. The approach is a local browsing preference. Switching paths keeps saved choices. The collection uses the existing guide's product selections and leaves Money unchanged. Equipment stays in its existing planner.

@@ -34,6 +34,7 @@ def walk(browser, width, height):
     capture("01-services")
     act("personalize").click()
     act("facial-path","hands-on").click()
+    assert page.evaluate("MMCompanionHost.guide().vision.services.find(s=>s.id==='skin').approaches.chosen") == ["hands-on"]
     expect(act("facial-brand","brand:face-reality")).to_contain_text("14 products")
     expect(act("facial-more")).to_have_count(0)
     act("facial-brand","brand:face-reality").click()
@@ -45,6 +46,8 @@ def walk(browser, width, height):
     expect(detail).to_contain_text("A sulfate-free")
     detail.get_by_role("button",name="Add to collection").click()
     expect(detail.get_by_role("button",name="✓ Collected")).to_have_attribute("aria-pressed","true")
+    collected = page.evaluate("id=>MMCompanionHost.guide().vision.collection.byService.skin.items.filter(i=>i.id===id)",cleanser)
+    assert len(collected)==1 and collected[0]["state"]=="interested" and not collected[0]["legacy"]
     detail.get_by_role("button",name="Back to products").click()
     expect(act("facial-item",cleanser)).to_have_attribute("aria-pressed","true")
     expect(act("offer-detail",cleanser)).to_be_focused()
