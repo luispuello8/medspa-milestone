@@ -1,0 +1,184 @@
+// Engine 1.7.22, plan format 5 (founder, December 2, 2026): My Vision to My Menu for Ruby, end to end.
+// Ruby saves a cleanser, a mask and an enzyme product in Vision, completes Vision, and builds her menu: the same product is
+// included in one facial and an optional paid upgrade in another; bundles and packages keep her prices; Done with menu
+// locks her offers until Unlock menu. Money never moves: reusing a product is not a purchase, an upgrade is not revenue.
+// Every product here is a verified catalog item with a published price (library 13 and later).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const G = require('../public/launch-guide.js');
+const K = require('../public/launch-guide-knowledge.js');
+const D = '2026-12-02', LATER = G.addDays(D, 2);
+const A = { blocker: 'unsure', stage: 'planning', role: 'esthetician', region: 'Massachusetts', services: ['skin', 'micro'], foundation: 'new', location: 'looking', owned: [], suppliers: 'new', digital: [] };
+const input = (p, asOf = D) => ({ knowledge: K, asOf, progress: p, answers: A });
+const CLEANSER = 'prod:face-reality-ultra-gentle-cleanser', MASK = 'prod:face-reality-hydracalm-mask', ENZYME = 'prod:christina-line-repair-glow-oxygen-peel';
+const CLAY = 'prod:face-reality-soothing-clay-mask', LED = 'MMV-020';
+const g = (p, asOf) => G.build(input(p, asOf));
+const one = (p, id) => g(p).vision.offerings.find(o => o.id === id);
+const reopen = p => G.normalize(JSON.parse(JSON.stringify(p)));
+
+// Ruby's Vision: hands-on facials, a cleanser, a mask and an enzyme product; microneedling is on her list but its device is not chosen.
+function rubysVision() {
+  let p = G.begin({ openingDate: G.addDays(D, 120) }, D);
+  p = G.setIntent(p, K, 'skin', 'open', D);
+  p = G.setIntent(p, K, 'micro', 'open', D);
+  p = G.setApproaches(p, K, 'skin', ['hands-on'], D);
+  p = G.collect(p, K, CLEANSER, { state: 'planned' }, D);
+  p = G.collect(p, K, MASK, { state: 'planned' }, D);
+  p = G.collect(p, K, ENZYME, { state: 'interested' }, D);
+  return p;
+}
+// She completes Vision, takes the Signature Facial suggestion and makes it hers.
+function haven() {
+  let p = G.saveVision(rubysVision(), K, D, 'know');
+  p = G.acceptSuggestion(p, K, 'idea:signature-facial', { name: 'Haven Hydration Facial', uses: [ENZYME], upgrades: [{ use: ENZYME, amount: 20, name: 'enzyme upgrade' }], minutes: 60, amount: 95 }, D);
+  return p;
+}
+
+test('completing Vision lights Candle 01 with facials alone, while the microneedling device and requirements are still open', () => {
+  const before = rubysVision(), p = G.saveVision(before, K, D, 'know'), built = g(p);
+  assert.equal(built.vision.saved, true, 'Candle 01: her vision is saved');
+  assert.ok(built.shop.needs.some(n => n.id === 'micro-device' && n.state !== 'owned'), 'her microneedling device still needs research, and that does not hold Vision back');
+  assert.deepEqual(built.vision.myMenu, { completed: false, completedOn: '', canComplete: false, locked: false }, 'My Menu is open and not done; nothing to complete before a facial exists');
+  assert.equal(p.v, 3, 'nothing of format 5 yet');
+});
+
+test('Ruby: Signature Facial is suggested from her picks, and once she saves it as Haven Hydration Facial the suggestion retires', () => {
+  const vis = G.saveVision(rubysVision(), K, D, 'know');
+  const sig = G.suggestions(input(vis), { service: 'skin' }).find(s => s.id === 'idea:signature-facial');
+  assert.deepEqual([sig.accepted, sig.uses.map(u => u.id)], [null, [CLEANSER, MASK]], 'suggested because she saved a cleanser and a mask');
+  const p = haven();
+  assert.deepEqual(p.offerings, [{ id: 'off:1', service: 'skin', kind: 'treatment', on: D, name: 'Haven Hydration Facial', approaches: ['hands-on'], visit: 'trt:signature',
+    uses: [CLEANSER, MASK, ENZYME], upgrades: [{ use: ENZYME, amount: 20, name: 'enzyme upgrade' }], minutes: 60, amount: 95, status: 'draft' }], 'exactly what is saved');
+  assert.equal(p.v, 5, 'an optional upgrade is format 5');
+  assert.equal(G.suggestions(input(p), { service: 'skin' }).find(s => s.id === 'idea:signature-facial').accepted, 'off:1', 'retired although she renamed it');
+  assert.equal(JSON.stringify(G.acceptSuggestion(p, K, 'idea:signature-facial', null, D)), JSON.stringify(G.normalize(p)), 'taking it again creates nothing');
+});
+
+test('her products come back in her order, included apart from optional, and the same after she reopens the plan', () => {
+  const p = haven(), o = one(reopen(p), 'off:1');
+  assert.deepEqual(o.uses.map(u => [u.id, u.role, u.upgrade]), [[CLEANSER, 'included', null], [MASK, 'included', null], [ENZYME, 'optional', { amount: 20, name: 'enzyme upgrade' }]]);
+  assert.deepEqual(o.uses.map(u => [u.name, u.brand, u.category]), [['Ultra Gentle Gel Cleanser', 'brand:face-reality', 'cleanser'], ['HydraCalm Mask', 'brand:face-reality', 'mask'], ['Line Repair Glow Oxygen Peel', 'brand:christina', 'exfoliant']]);
+  assert.equal(o.amount, 95, 'the base price is hers and the upgrade does not change it');
+  assert.deepEqual(reopen(p), G.normalize(p), 'saving and reopening is the same plan');
+  // She reorders: the enzyme first. The order holds, and its upgrade price stays with it.
+  const q = G.setOffering(p, K, { id: 'off:1', uses: [ENZYME, CLEANSER, MASK] }, D);
+  assert.deepEqual(one(reopen(q), 'off:1').uses.map(u => [u.id, u.role]), [[ENZYME, 'optional'], [CLEANSER, 'included'], [MASK, 'included']]);
+  assert.deepEqual(q.offerings[0].upgrades, [{ use: ENZYME, amount: 20, name: 'enzyme upgrade' }]);
+});
+
+test('her client preview: the facial line, the optional upgrade under it, the base price unchanged', () => {
+  const pv = G.menuPreview(input(haven()), { service: 'skin' });
+  assert.deepEqual(pv.groups.map(x => x.title), ['Core services']);
+  const item = pv.groups[0].items[0];
+  assert.equal(item.text, 'Haven Hydration Facial · 60 min · $95');
+  assert.deepEqual(item.upgrades.map(u => u.text), ['Optional enzyme upgrade +$20']);
+  assert.equal(item.amount, 95);
+});
+
+test('the same enzyme is included in her second facial: role and upgrade price belong to each service, and both use the one product she saved', () => {
+  let p = haven();
+  p = G.setOffering(p, K, { name: 'Bright Reset Facial', service: 'skin', kind: 'treatment', visit: 'trt:signature', uses: [ENZYME, CLEANSER], minutes: 75, amount: 120 }, D);
+  assert.deepEqual([one(p, 'off:1').uses.find(u => u.id === ENZYME).role, one(p, 'off:2').uses.find(u => u.id === ENZYME).role], ['optional', 'included']);
+  assert.deepEqual(G.dependents(input(p), ENZYME).map(d => d.id), ['off:1', 'off:2']);
+  assert.deepEqual(g(p).vision.collection.byService.skin.items.find(i => i.id === ENZYME).usedBy, ['off:1', 'off:2']);
+  assert.deepEqual(Object.keys(p.collect).filter(id => id === ENZYME), [ENZYME], 'one product in her Vision, not a copy per facial');
+  const pv = G.menuPreview(input(p)).groups[0].items;
+  assert.deepEqual(pv.map(i => [i.text, i.upgrades.map(u => u.text)]), [['Haven Hydration Facial · 60 min · $95', ['Optional enzyme upgrade +$20']], ['Bright Reset Facial · 75 min · $120', []]]);
+});
+
+test('an upgrade price she has not set stays unset', () => {
+  let p = haven();
+  p = G.setOffering(p, K, { name: 'Bright Reset Facial', service: 'skin', kind: 'treatment', uses: [CLEANSER], amount: 120 }, D);
+  p = G.useInOffering(p, K, 'off:2', MASK, { optional: true }, D);
+  assert.deepEqual(p.offerings[1].upgrades, [{ use: MASK }], 'no amount saved');
+  const u = one(p, 'off:2').uses.find(x => x.id === MASK);
+  assert.deepEqual([u.role, u.upgrade], ['optional', { amount: null, name: '' }]);
+  assert.equal(G.menuPreview(input(p)).groups[0].items[1].upgrades[0].text, 'Optional HydraCalm Mask', 'no price is shown, and none is made up');
+});
+
+test('removing a product from one facial leaves it in Vision and in her other facial, and she can add it back', () => {
+  let p = haven();
+  p = G.setOffering(p, K, { name: 'Bright Reset Facial', service: 'skin', kind: 'treatment', uses: [ENZYME, MASK], amount: 120 }, D);
+  p = G.setOffering(p, K, { id: 'off:1', uses: [CLEANSER, ENZYME] }, LATER);
+  assert.deepEqual(p.offerings[0].uses, [CLEANSER, ENZYME]);
+  assert.deepEqual(p.offerings[0].upgrades, [{ use: ENZYME, amount: 20, name: 'enzyme upgrade' }], 'the enzyme keeps its upgrade price');
+  assert.equal(G.collectState(p, MASK).state, 'planned', 'the mask is still in her Vision');
+  assert.deepEqual(p.offerings[1].uses, [ENZYME, MASK], 'her other facial still uses it');
+  assert.equal(one(p, 'off:1').missing, false, 'taking it out is not a missing reference');
+  p = G.useInOffering(p, K, 'off:1', MASK, {}, LATER);
+  assert.deepEqual(one(p, 'off:1').uses.map(u => [u.id, u.role]), [[CLEANSER, 'included'], [ENZYME, 'optional'], [MASK, 'included']], 'added back, included, at the end of her order');
+});
+
+test('quick add from the menu editor: the same catalog item as the Vision browser, saved to Vision, used in the facial; a machine is weighed, never bought', () => {
+  let p = haven();
+  const before = g(p).money;
+  const shelf = G.discover(input(p), { service: 'skin', approaches: ['hands-on'], category: 'mask' }).items.find(i => i.id === CLAY);
+  assert.ok(shelf && shelf.collected === false && shelf.usedBy.length === 0, 'the editor browses the same shelf');
+  p = G.useInOffering(p, K, 'off:1', CLAY, {}, D);
+  assert.equal(G.collectState(p, CLAY).state, 'interested', 'saved to her Vision first');
+  const used = one(p, 'off:1').uses.find(u => u.id === CLAY), again = G.discover(input(p), { service: 'skin', category: 'mask' }).items.find(i => i.id === CLAY);
+  assert.deepEqual([used.id, used.name, used.brand, used.brandName, used.image], [again.id, again.name, again.brand, again.brandName, again.image], 'the same identity everywhere');
+  assert.deepEqual(again.usedBy, ['off:1']);
+  p = G.useInOffering(p, K, 'off:1', LED, { optional: true, amount: 25, name: 'LED add-on' }, D);
+  assert.ok(p.compare.led && p.compare.led[LED], 'the LED device is on her comparison, not chosen or bought');
+  const led = one(p, 'off:1').uses.find(u => u.id === LED), browse = G.discover(input(p), { service: 'skin', approaches: ['device-assisted'] }).items.find(i => i.id === LED);
+  assert.deepEqual([led.kind, led.role, led.upgrade.amount, led.brand], ['system', 'optional', 25, browse.brand]);
+  assert.deepEqual(g(p).money, before, 'her opening budget has not moved');
+});
+
+test('bundles and packages keep her prices; removing what they reference keeps the reference and flags it', () => {
+  let p = haven();
+  assert.equal(JSON.stringify(G.setOffering(p, K, { name: 'Just the facial', service: 'skin', kind: 'bundle', includes: [{ offering: 'off:1' }] }, D)), JSON.stringify(G.normalize(p)), 'a bundle needs something beside the treatment');
+  p = G.setOffering(p, K, { name: 'Haven + Enzyme', service: 'skin', kind: 'bundle', includes: [{ offering: 'off:1', with: [ENZYME] }], amount: 110 }, D);
+  p = G.setOffering(p, K, { name: 'Haven Series', service: 'skin', kind: 'package', includes: [{ offering: 'off:1', qty: 3 }], amount: 255 }, D);
+  assert.deepEqual(p.offerings.slice(1).map(o => [o.id, o.kind, o.includes, o.amount]), [['off:2', 'bundle', [{ offering: 'off:1', qty: 1, with: [ENZYME] }], 110], ['off:3', 'package', [{ offering: 'off:1', qty: 3 }], 255]]);
+  const pv = G.menuPreview(input(p));
+  assert.deepEqual(pv.groups.map(x => [x.title, x.items.map(i => i.text)]), [['Core services', ['Haven Hydration Facial · 60 min · $95']], ['Bundles', ['Haven + Enzyme · $110']], ['Packages', ['Haven Series · $255']]]);
+  assert.deepEqual(pv.groups[1].items[0].parts.map(x => x.text), ['Haven Hydration Facial with Line Repair Glow Oxygen Peel']);
+  assert.deepEqual(pv.groups[2].items[0].parts.map(x => x.text), ['Haven Hydration Facial × 3']);
+  // She stops offering the enzyme as an upgrade on the facial: the bundle keeps it and says so.
+  p = G.setOffering(p, K, { id: 'off:1', upgrades: [] }, LATER);
+  const b = one(p, 'off:2');
+  assert.deepEqual([b.amount, b.missing, b.includes[0].with], [110, true, [{ id: ENZYME, name: 'Line Repair Glow Oxygen Peel', missing: true }]]);
+  assert.ok(G.attention(input(p, LATER)).some(x => x.id === 'bundle-unresolved:off:2'));
+  // She removes the facial: both keep the reference and are flagged; her prices stand.
+  p = G.removeOffering(p, 'off:1', LATER);
+  assert.deepEqual([one(p, 'off:2').missing, one(p, 'off:3').missing, one(p, 'off:2').amount, one(p, 'off:3').amount], [true, true, 110, 255]);
+  assert.deepEqual(g(p, LATER).vision.menuCounts.bundlesUnresolved, 1);
+  assert.ok(G.attention(input(p, LATER)).some(x => x.id === 'package-unresolved:off:3'));
+});
+
+test('money: reusing a product adds no opening purchase, and an optional upgrade adds no revenue', () => {
+  const vis = G.saveVision(rubysVision(), K, D, 'know'), p = haven();
+  assert.deepEqual(g(p).money, g(vis).money, 'building her menu leaves her budget where Vision left it');
+  assert.deepEqual(G.scenario(input(p), { visits: { 'off:1': 10 } }), { monthly: 950, lines: [{ offering: 'off:1', label: 'Haven Hydration Facial', amount: 95, visits: 10, revenue: 950 }], unpriced: [] }, 'ten facials at $95; the $20 upgrade is not assumed');
+});
+
+test('Done with menu is a later, explicit step: it locks her offers until Unlock menu', () => {
+  assert.equal(JSON.stringify(G.completeMenu(rubysVision(), K, D)), JSON.stringify(G.normalize(rubysVision())), 'not before her vision is saved and a facial exists');
+  let p = G.completeMenu(haven(), K, LATER);
+  assert.deepEqual(g(p).vision.myMenu, { completed: true, completedOn: LATER, canComplete: false, locked: true });
+  assert.equal(p.v, 5);
+  assert.equal(JSON.stringify(G.setOffering(p, K, { id: 'off:1', amount: 99 }, LATER)), JSON.stringify(G.normalize(p)), 'locked: no edit');
+  assert.equal(JSON.stringify(G.removeOffering(p, 'off:1', LATER)), JSON.stringify(G.normalize(p)));
+  assert.equal(JSON.stringify(G.useInOffering(p, K, 'off:1', CLAY, {}, LATER)), JSON.stringify(G.normalize(p)));
+  assert.equal(G.collect(p, K, CLAY, { state: 'interested' }, LATER).collect[CLAY].state, 'interested', 'her Vision stays open');
+  assert.equal(G.menuPreview(input(p)).completed, true);
+  p = G.unlockMenu(p, LATER);
+  assert.equal(g(p).vision.myMenu.completed, false);
+  assert.equal(G.setOffering(p, K, { id: 'off:1', amount: 99 }, LATER).offerings[0].amount, 99, 'unlocked: she can edit again');
+});
+
+test('format 5 is protected and private: an older plan reads as before, a newer one is untouched, her names stay out of the shared copy', () => {
+  const p = haven();
+  const future = Object.assign(JSON.parse(JSON.stringify(p)), { v: G.FORMAT + 1, memberships: [] });
+  assert.equal(JSON.stringify(G.setOffering(future, K, { id: 'off:1', amount: 1 }, D)), JSON.stringify(future));
+  assert.equal(JSON.stringify(G.completeMenu(future, K, D)), JSON.stringify(future));
+  const shared = G.shareable(p);
+  assert.deepEqual([shared.offerings[0].name, shared.offerings[0].upgrades], [undefined, [{ use: ENZYME, amount: 20 }]], 'her facial and upgrade names are private; the price is not a name');
+  const v4 = G.setOffering(G.saveVision(rubysVision(), K, D), K, { name: 'Plain', service: 'skin', kind: 'treatment', uses: [CLEANSER] }, D);
+  assert.equal(v4.v, 4, 'an offering without upgrades is still format 4: an engine of format 4 reads it whole');
+});

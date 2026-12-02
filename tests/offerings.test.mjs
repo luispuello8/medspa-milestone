@@ -25,7 +25,7 @@ function collected() {
 const facial = p => G.setOffering(p, K, { name: 'Signature Hydrating Facial', service: 'skin', kind: 'treatment', approaches: ['hands-on'], visit: 'trt:hydrating', uses: [CLEANSER, MASK], minutes: 60 }, D);
 
 test('the format: an offering is level 4; a plan without one keeps its level; a newer plan is untouched', () => {
-  assert.equal(G.FORMAT, 4);
+  assert.equal(G.FORMAT, 5, 'level 5 since 1.7.22: optional upgrades, bundles, Done with menu');
   const p = collected();
   assert.equal(p.v, 3);
   assert.deepEqual(p.offerings, []);
@@ -45,7 +45,7 @@ test('she creates a Signature Hydrating Facial from her cleanser and mask: what 
   assert.equal(o.evidence.kind, 'examples', 'published prices for a hydrating facial of about an hour');
   assert.ok(o.evidence.groups.every(g => g.items.every(x => !x.minutes || Math.abs(x.minutes - 60) <= 15)));
   const counts = G.build(input(p)).vision.menuCounts;
-  assert.deepEqual(counts, { offerings: 1, priced: 0, drafts: 1, packagesUnresolved: 0 });
+  assert.deepEqual(counts, { offerings: 1, priced: 0, drafts: 1, packagesUnresolved: 0, bundlesUnresolved: 0 });
 });
 
 test('edits: her price and length, a second write with the same patch, ready as her word, and a cleared field', () => {
@@ -91,13 +91,13 @@ test('what happens when she removes a referenced product, or a packaged offering
   p = G.setOffering(p, K, { name: 'Glow Series', service: 'skin', kind: 'package', includes: [{ offering: 'off:1', qty: 3 }], amount: 540 }, D);
   p = G.collect(p, K, MASK, null, LATER);
   let o = one(p, 'off:1');
-  assert.deepEqual(o.uses.map(u => [u.id, u.missing, u.name]), [[CLEANSER, false, 'Ultra Gentle Gel Cleanser'], [MASK, true, '']], 'the reference is kept and marked missing');
+  assert.deepEqual(o.uses.map(u => [u.id, u.missing, u.name]), [[CLEANSER, false, 'Ultra Gentle Gel Cleanser'], [MASK, true, 'HydraCalm Mask']], 'the reference is kept and marked missing, still named from the catalog (1.7.22) so she recognises it');
   assert.equal(o.missing, true);
   assert.ok(G.attention(input(p, LATER)).some(x => x.id === 'offering-uses-missing:off:1' && x.facts.missing[0] === MASK));
   p = G.removeOffering(p, 'off:1', LATER);
   assert.equal(one(p, 'off:1'), undefined);
   const pkg = one(p, 'off:2');
-  assert.deepEqual(pkg.includes, [{ offering: 'off:1', qty: 3, name: '', kind: '', missing: true }]);
+  assert.deepEqual(pkg.includes, [{ offering: 'off:1', qty: 3, name: '', label: '', kind: '', with: [], missing: true }]);
   assert.equal(pkg.amount, 540, 'her package price is hers; it is not recalculated');
   assert.equal(G.build(input(p, LATER)).vision.menuCounts.packagesUnresolved, 1);
   assert.ok(G.attention(input(p, LATER)).some(x => x.id === 'package-unresolved:off:2'));

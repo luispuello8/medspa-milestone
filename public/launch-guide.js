@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.21'; // Read-only starting service and published local example for the assessment guide.
+  var VERSION = '1.7.22'; // My Menu: included and optional products per offering, bundles, Done with menu (plan format 5).
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var AREA_PACE_DAYS = 14; // how long one open candle usually takes, for the honest read of her opening date (companion.js says "about two weeks each")
   var arr = function (v) { return Array.isArray(v) ? v : []; };
@@ -58,10 +58,12 @@
      estimates. A plan carries the lowest level that can read all of it, in `v`. Every new saved field raises
      FORMAT, and an engine that meets a plan above its own level changes nothing in it: it cannot know what it
      would be throwing away. It still reads what it understands and says the plan is newer (`newerPlan`). */
-  var FORMAT = 4; // 3: her approach on a service, and her collection (1.7.15). 4: her offerings (1.7.16). Both approved by the founder on December 1, 2026
+  var FORMAT = 5; // 3: her approach on a service, and her collection (1.7.15). 4: her offerings (1.7.16). Both approved by the founder on December 1, 2026.
+  // 5: optional upgrades on an offering, bundles, and "Done with menu" (1.7.22), asked for by the founder on December 2, 2026 (docs/contracts/my-menu.md, 8).
   function newer(raw) { var r = obj(raw); return Number.isInteger(r.v) && r.v > FORMAT; }
   function untouched(raw) { return JSON.parse(JSON.stringify(raw)); }
   function level(p) {
+    if (p.vision.menuDoneOn || p.offerings.some(function (o) { return o.kind === 'bundle' || arr(o.upgrades).length > 0; })) return 5;
     if (p.offerings.length) return 4;
     if (Object.keys(p.collect).length || Object.keys(p.menu).some(function (k) { return arr(p.menu[k].approaches).length > 0; })) return 3;
     return Object.keys(p.buy).some(function (k) { return k.indexOf('plan:') === 0 || own(p.buy[k], 'estimate'); }) ? 2 : 1;
@@ -70,8 +72,10 @@
   var COLLECT_STATES = ['interested', 'planned', 'later'];
   var productKey = function (k) { return typeof k === 'string' && /^prod:[a-z0-9][a-z0-9-]{0,50}$/.test(k); };
   var customKey = function (k) { return typeof k === 'string' && /^my:[1-9][0-9]{0,3}$/.test(k); };
-  /* What clients will book, in her words: a treatment, an enhancement to one, or a package of them. A package never holds a package. */
-  var OFFERING_KINDS = ['treatment', 'enhancement', 'package'], OFFERING_STATUS = ['draft', 'ready'];
+  /* What clients will book, in her words: a treatment, an enhancement to one, a bundle (one appointment: one treatment with
+     enhancements or its optional upgrades, sold as one), or a package (several visits sold together). A package never holds a
+     package, and a bundle holds only one treatment and enhancements, so nothing can contain itself. */
+  var OFFERING_KINDS = ['treatment', 'enhancement', 'bundle', 'package'], OFFERING_STATUS = ['draft', 'ready'];
   var offeringKey = function (k) { return typeof k === 'string' && /^off:[1-9][0-9]{0,3}$/.test(k); };
   var usesKey = function (k) { return productKey(k) || customKey(k) || (typeof k === 'string' && /^MMV-\d{3}$/.test(k)); };
   /* The next number for her own entries, or for her offerings. A number stays taken while anything in her plan still
@@ -80,10 +84,32 @@
   function nextNumber(p, prefix) {
     var n = 0, note = function (id) { if (typeof id === 'string' && id.indexOf(prefix) === 0) n = Math.max(n, Number(id.slice(prefix.length)) || 0); };
     Object.keys(p.collect).forEach(note);
-    p.offerings.forEach(function (o) { note(o.id); arr(o.uses).forEach(note); arr(o.includes).forEach(function (e) { note(e.offering); }); });
+    p.offerings.forEach(function (o) { note(o.id); arr(o.uses).forEach(note); arr(o.includes).forEach(function (e) { note(e.offering); arr(e.with).forEach(note); }); });
     return n + 1;
   }
   function normalize(raw) { if (newer(raw)) return untouched(raw); var p = clean(raw); p.v = level(p); return p; }
+  /* Format 5: the optional upgrades of one offering. Each names one of its uses, once, with her price for it (or none yet)
+     and a short name in her words; they are kept in the order of the uses, so the order she gave the products holds. */
+  function cleanUpgrades(list, uses) {
+    var byUse = Object.create(null);
+    arr(list).forEach(function (x) { var u = obj(x); if (arr(uses).indexOf(u.use) < 0 || byUse[u.use]) return; var e = { use: u.use }, a = amount(u.amount), nm = words(u.name, 40); if (a !== null) e.amount = a; if (nm) e.name = nm; byUse[u.use] = e; });
+    return arr(uses).filter(function (u) { return byUse[u]; }).map(function (u) { return byUse[u]; });
+  }
+  /* Everything an offering may use: her collection, the products and machines of her preferences, the machines she is
+     comparing, and a machine she bought or plans to. */
+  function plannerIds(p) {
+    var inPlanner = Object.create(null);
+    Object.keys(p.collect).forEach(function (id) { inPlanner[id] = true; });
+    Object.keys(p.prefer).forEach(function (key) { arr(p.prefer[key].offers).forEach(function (id) { inPlanner[id] = true; }); arr(p.prefer[key].systems).forEach(function (id) { inPlanner[id] = true; }); });
+    Object.keys(p.compare).forEach(function (need) { Object.keys(p.compare[need]).forEach(function (id) { inPlanner[id] = true; }); });
+    Object.keys(p.buy).forEach(function (need) { var b = p.buy[need]; if (b && b.product && b.product !== 'other') inPlanner[b.product] = true; });
+    return inPlanner;
+  }
+  /* The device need a machine of the catalog answers for one service, as discovery finds it. */
+  function deviceNeedFor(k, serviceId, id) {
+    var r = arr(obj(k.catalog).records).find(function (x) { return x.id === id; }); if (!r) return null;
+    return arr(k.needs).find(function (n) { return n.group === 'devices' && arr(n.services).indexOf(serviceId) >= 0 && arr(n.cats).indexOf(r.category) >= 0; }) || null;
+  }
 
   /* Keep only well-formed saved progress. Unknown or malformed entries are dropped, never trusted. */
   function clean(raw) {
@@ -139,6 +165,8 @@
     if (isDate(v.savedOn)) { p.vision.savedOn = v.savedOn; if (isDate(v.revisedOn) && v.revisedOn >= v.savedOn) p.vision.revisedOn = v.revisedOn; }
     if (safeKey(v.kit)) p.vision.kit = v.kit;
     if (v.path === 'know' || v.path === 'discover') p.vision.path = v.path;
+    // "Done with menu" (format 5): the day she said her menu was complete. Unlocking removes it.
+    if (isDate(v.menuDoneOn)) p.vision.menuDoneOn = v.menuDoneOn;
     /* What she is drawn to, by group (a need or a treatment), with an optional choice of its own for
        one treatment. Ids only, plus one line in her own words. */
     Object.keys(obj(r.prefer)).slice(0, 40).forEach(function (key) {
@@ -181,7 +209,11 @@
       var ap = arr(o.approaches).filter(function (a, i, all) { return typeof a === 'string' && /^[a-z][a-z-]{1,30}$/.test(a) && all.indexOf(a) === i; }).slice(0, 4); if (ap.length) out.approaches = ap;
       if (safeKey(o.visit)) out.visit = o.visit;
       var uses = arr(o.uses).filter(function (u, i, all) { return usesKey(u) && all.indexOf(u) === i; }).slice(0, 24); if (uses.length) out.uses = uses;
+      // Format 5: which of her uses are optional upgrades on this offering, each with its own price (or none yet) and her own words.
+      if ((o.kind === 'treatment' || o.kind === 'enhancement') && uses.length) { var ups = cleanUpgrades(o.upgrades, uses); if (ups.length) out.upgrades = ups; }
       if (o.kind === 'package') { var inc = []; arr(o.includes).forEach(function (e) { var y = obj(e); if (offeringKey(y.offering) && y.offering !== o.id && Number.isInteger(y.qty) && y.qty >= 1 && y.qty <= 20 && !inc.some(function (z) { return z.offering === y.offering; })) inc.push({ offering: y.offering, qty: y.qty }); }); if (inc.length) out.includes = inc.slice(0, 12); }
+      // A bundle is one appointment: each part once, and the treatment's upgrades she sells with it named in `with`.
+      if (o.kind === 'bundle') { var binc = []; arr(o.includes).forEach(function (e) { var y = obj(e); if (offeringKey(y.offering) && y.offering !== o.id && (y.qty === undefined || y.qty === 1) && !binc.some(function (z) { return z.offering === y.offering; })) { var part = { offering: y.offering, qty: 1 }, w = arr(y.with).filter(function (u, i, all) { return usesKey(u) && all.indexOf(u) === i; }).slice(0, 8); if (w.length) part.with = w; binc.push(part); } }); if (binc.length) out.includes = binc.slice(0, 8); }
       var mins = minutes(o.minutes); if (mins !== null) out.minutes = mins;
       var amt = amount(o.amount); if (amt !== null) out.amount = amt;
       out.status = OFFERING_STATUS.indexOf(o.status) >= 0 ? o.status : 'draft';
@@ -1231,11 +1263,27 @@
        plain label. Ready is her word for ready; it says nothing about clearance. */
     var collectedAll = Object.create(null);
     Object.keys(collection.byService).forEach(function (sid) { collection.byService[sid].items.forEach(function (it) { collectedAll[it.id] = it; }); });
+    var catalogItem = function (id) { return catalogIdentity(k, id); };
     var offeringsOut = progress.offerings.map(function (o) {
       var sv = serviceIndex[o.service] || null, visit = o.visit && treatmentIndex[o.visit] && treatmentIndex[o.visit].service === o.service ? treatmentIndex[o.visit] : null;
-      var fallback = (visit ? visit.name : sv ? sv.name.replace(/s$/, '') : 'Service') + (o.kind === 'package' ? ' package' : o.kind === 'enhancement' ? ' enhancement' : ' treatment');
-      var uses = arr(o.uses).map(function (id) { var it = collectedAll[id] || null; return it ? { id: id, name: it.name, kind: it.kind, state: it.state, missing: false, unavailable: !!it.unavailable, covered: it.covered || '', need: it.need || '' } : { id: id, name: '', kind: productKey(id) || customKey(id) ? 'product' : 'system', state: '', missing: true, unavailable: false, covered: '', need: '' }; });
-      var includes = arr(o.includes).map(function (e) { var t = progress.offerings.find(function (x) { return x.id === e.offering; }); return { offering: e.offering, qty: e.qty, name: t ? t.name || '' : '', kind: t ? t.kind : '', missing: !t }; });
+      var fallback = (visit ? visit.name : sv ? sv.name.replace(/s$/, '') : 'Service') + (o.kind === 'package' ? ' package' : o.kind === 'bundle' ? ' bundle' : o.kind === 'enhancement' ? ' enhancement' : ' treatment');
+      /* Each use in her order, with its role on this offering (included in the base price, or an optional upgrade with its
+         own price, null until she sets one) and the same identity the Vision browser shows: id, name, brand, category,
+         picture. A use that left her Vision is kept and marked missing, still named from the catalog when we know it. */
+      var upOf = Object.create(null); arr(o.upgrades).forEach(function (u) { upOf[u.use] = u; });
+      var uses = arr(o.uses).map(function (id) {
+        var it = collectedAll[id] || null, known = it ? null : catalogItem(id), up = upOf[id];
+        var base = it ? { id: id, name: it.name, kind: it.kind, brand: it.brand || '', brandName: it.brandName || '', category: it.category || '', image: it.image || null, state: it.state, missing: false, unavailable: !!it.unavailable, covered: it.covered || '', need: it.need || '' }
+          : { id: id, name: known ? known.name : '', kind: productKey(id) || customKey(id) ? 'product' : 'system', brand: known ? known.brand : '', brandName: known ? known.brandName : '', category: known ? known.category : '', image: known ? known.image : null, state: '', missing: true, unavailable: false, covered: '', need: '' };
+        base.role = up ? 'optional' : 'included';
+        base.upgrade = up ? { amount: own(up, 'amount') ? up.amount : null, name: up.name || '' } : null;
+        return base;
+      });
+      var includes = arr(o.includes).map(function (e) {
+        var t = progress.offerings.find(function (x) { return x.id === e.offering; });
+        var withOut = arr(e.with).map(function (id) { var still = !!t &&arr(t.upgrades).some(function (x) { return x.use === id; }), it = collectedAll[id] || catalogItem(id); return { id: id, name: it ? it.name : '', missing: !still }; });
+        return { offering: e.offering, qty: e.qty, name: t ? t.name || '' : '', label: '', kind: t ? t.kind : '', with: withOut, missing: !t || withOut.some(function (w) { return w.missing; }) };
+      });
       var needs = uses.filter(function (u) { return u.kind === 'system' && u.need; }).map(function (u) { return shop.needs.find(function (n) { return n.id === u.need; }) || null; }).filter(Boolean);
       var dependsOn = needs.filter(function (n) { return n.cost.kind === 'none' || n.cost.kind === 'unknown' || n.state === 'open' || n.state === 'researching'; }).map(function (n) { return { need: n.id, title: n.title, cost: n.cost.kind }; });
       var uncosted = uses.some(function (u) { return u.kind === 'product' && u.state === 'planned' && u.covered === 'uncosted'; }) || dependsOn.length > 0;
@@ -1245,6 +1293,8 @@
         uses: uses, includes: includes, minutes: own(o, 'minutes') ? o.minutes : null, amount: own(o, 'amount') ? o.amount : null, status: o.status, on: o.on,
         evidence: matched.length ? { kind: 'examples', groups: matched } : { kind: 'none' }, dependsOn: dependsOn, costing: uncosted ? 'incomplete' : 'known', missing: uses.some(function (u) { return u.missing; }) || includes.some(function (i) { return i.missing; }) };
     });
+    // A part of a bundle or package is shown by the label its own offering shows.
+    offeringsOut.forEach(function (o) { o.includes.forEach(function (i) { var t = offeringsOut.find(function (x) { return x.id === i.offering; }); i.label = t ? t.label : ''; }); });
     /* What depends on each item in her collection (my-menu.md, 4): the offerings whose `uses` name it, products and
        machines alike, so a screen can say what a removal would touch. Derived; nothing new is saved. */
     Object.keys(collection.byService).forEach(function (sid) { collection.byService[sid].items.forEach(function (it) { it.usedBy = progress.offerings.filter(function (o) { return arr(o.uses).indexOf(it.id) >= 0; }).map(function (o) { return o.id; }); }); });
@@ -1280,7 +1330,9 @@
       collection: collection,
       offerings: offeringsOut,
       /* Her menu in numbers: what she named, what has a price, what is still a draft, which packages wait on a missing part. */
-      menuCounts: { offerings: offeringsOut.length, priced: offeringsOut.filter(function (o) { return o.amount !== null; }).length, drafts: offeringsOut.filter(function (o) { return o.status === 'draft'; }).length, packagesUnresolved: offeringsOut.filter(function (o) { return o.kind === 'package' && o.includes.some(function (i) { return i.missing; }); }).length },
+      menuCounts: { offerings: offeringsOut.length, priced: offeringsOut.filter(function (o) { return o.amount !== null; }).length, drafts: offeringsOut.filter(function (o) { return o.status === 'draft'; }).length, packagesUnresolved: offeringsOut.filter(function (o) { return o.kind === 'package' && o.includes.some(function (i) { return i.missing; }); }).length, bundlesUnresolved: offeringsOut.filter(function (o) { return o.kind === 'bundle' && o.includes.some(function (i) { return i.missing; }); }).length },
+      /* My Menu's own completion, separate from Candle 01 (format 5). Done locks her offerings; Unlock menu opens them again. */
+      myMenu: { completed: !!progress.vision.menuDoneOn, completedOn: progress.vision.menuDoneOn || '', canComplete: !!progress.vision.savedOn && !progress.vision.menuDoneOn && progress.offerings.some(function (o) { return o.kind === 'treatment'; }), locked: !!progress.vision.menuDoneOn },
       /* What she plans to charge for what she opens with. `set` of `of` have a number. */
       pricing: { items: priced, set: priced.filter(function (x) { return x.amount !== null; }).length, of: priced.length },
       kits: arr(k.kits).map(function (kit) { return { id: kit.id, name: kit.name, blurb: kit.blurb, note: kit.note, art: kit.art || 'kit', services: Object.assign({}, kit.services), treatments: arr(kit.treatments).slice(), explore: arr(kit.explore).slice(), later: arr(kit.later).slice(), applied: progress.vision.kit === kit.id, unresearched: arr(k.services).filter(function (sv) { return kit.services[sv.id] && sv.researched !== true; }).map(function (sv) { return sv.name; }) }; }),
@@ -1334,6 +1386,15 @@
   }
   /* Every product the knowledge offers, by id, with the brand entry that offers it. */
   function offerIndex(k) { var out = Object.create(null); arr(k.brands).forEach(function (b) { arr(b.offers).forEach(function (o) { if (!out[o.id]) out[o.id] = { offer: o, brand: b }; }); }); return out; }
+  /* One item's identity, the same in discovery, her collection and her menu: id, name, brand, category and picture. */
+  function brandOfSystem(k, id) { return arr(k.brands).find(function (b) { return arr(b.ledger).indexOf(id) >= 0; }) || null; }
+  function catalogIdentity(k, id) {
+    var hit = offerIndex(k)[id];
+    if (hit) return { id: id, kind: 'product', name: hit.offer.name, brand: hit.brand.id, brandName: hit.brand.name, category: hit.offer.category || '', image: imageFor(k, id) };
+    var r = arr(obj(k.catalog).records).find(function (x) { return x.id === id; });
+    if (r) { var b = brandOfSystem(k, id); return { id: id, kind: 'system', name: r.vendor + ' ' + r.product, brand: b ? b.id : '', brandName: b ? b.name : r.vendor, category: 'system', image: imageFor(k, id) }; }
+    return null;
+  }
   function coveredBy(need) { var kind = need && need.cost ? need.cost.kind : 'none'; return ['estimate', 'quote', 'paid', 'listed', 'listed-paid', 'lease'].indexOf(kind) >= 0 ? kind : 'uncosted'; }
   /* Her collection (V3 contract 4d): one view of what she gathered. Products come from `collect`, and, until she touches
      them, from the picks older screens saved as preferences (seen once, marked legacy). Equipment is mirrored from its own
@@ -1351,7 +1412,7 @@
       var it = { id: id, kind: 'product', shelf: 'skincare', name: o ? o.name : entry.name || '', brand: b ? b.id : '', brandName: b ? b.name : '', category: o ? o.category || '' : '', purpose: o ? o.for || '' : '', quantity: o && o.quantity ? { amount: o.quantity.amount, unit: o.quantity.unit } : null,
         price: o ? (has ? { kind: o.priceKind || 'regular', amount: o.amount, per: o.per || 'once', basis: o.basis || '', reference: o.priceKind === 'retail' } : { kind: o.priceKind || 'unknown' }) : { kind: 'unknown' },
         priceStale: !!o && staleOn(o.checkedOn || b.checkedOn, asOf), source: o ? o.source || b.source : '', checkedOn: o ? o.checkedOn || b.checkedOn : '', approaches: o ? arr(o.approaches).slice() : [],
-        state: entry.state || 'interested', on: entry.on || '', legacy: !!legacy, custom: customKey(id), unavailable: !o && !customKey(id), covered: '' };
+        state: entry.state || 'interested', on: entry.on || '', legacy: !!legacy, custom: customKey(id), unavailable: !o && !customKey(id), covered: '', image: o ? imageFor(k, id) : null };
       if (it.custom && !it.name) { var svc = arr(k.services).find(function (x) { return x.id === sid; }); it.name = 'Your own ' + (svc ? svc.name.toLowerCase().replace(/s$/, '') : 'practice') + ' item'; }
       it.outOfView = outOfView(sid, it.approaches);
       return { sid: sid, item: it };
@@ -1371,7 +1432,8 @@
         arr(n.services).forEach(function (sid) {
           if (at(sid).items.some(function (x) { return x.id === id; })) return;
           var pr = priceAt(r, asOf);
-          at(sid).items.push({ id: id, kind: 'system', shelf: 'technology', name: r.vendor + ' ' + r.product, brand: '', brandName: r.vendor, category: 'system', purpose: r.capability || '', need: n.id, price: pr, priceStale: !!pr.stale, source: r.source, checkedOn: r.checkedOn, approaches: ['device-assisted'], state: states[id], on: '', legacy: false, custom: false, unavailable: false, covered: '', outOfView: outOfView(sid, ['device-assisted']), fit: need ? null : null });
+          var sb = brandOfSystem(k, id);
+          at(sid).items.push({ id: id, kind: 'system', shelf: 'technology', name: r.vendor + ' ' + r.product, brand: sb ? sb.id : '', brandName: sb ? sb.name : r.vendor, image: imageFor(k, id), category: 'system', purpose: r.capability || '', need: n.id, price: pr, priceStale: !!pr.stale, source: r.source, checkedOn: r.checkedOn, approaches: ['device-assisted'], state: states[id], on: '', legacy: false, custom: false, unavailable: false, covered: '', outOfView: outOfView(sid, ['device-assisted']), fit: need ? null : null });
         });
       });
     });
@@ -1426,7 +1488,7 @@
     p.spaces.forEach(function (sp) { delete sp.name; delete sp.note; });
     Object.keys(p.steps).forEach(function (k) { delete p.steps[k].who; delete p.steps[k].note; if (!Object.keys(p.steps[k]).length) delete p.steps[k]; });
     Object.keys(p.collect).forEach(function (k) { delete p.collect[k].name; });
-    p.offerings.forEach(function (o) { delete o.name; });
+    p.offerings.forEach(function (o) { delete o.name; arr(o.upgrades).forEach(function (u) { delete u.name; }); });
     delete p.blanks.practice_name;
     return p;
   }
@@ -1828,6 +1890,8 @@
   function setOffering(raw, knowledge, patch, asOf) {
     var src = obj(patch); if (!isDate(asOf)) return normalize(raw);
     var p0 = normalize(raw); if (newer(raw)) return p0;
+    // "Done with menu" locks her offerings until she unlocks it (format 5). Her Vision stays open.
+    if (p0.vision.menuDoneOn) return p0;
     var was = src.id !== undefined ? p0.offerings.find(function (o) { return o.id === src.id; }) || null : null;
     if (src.id !== undefined && !was) return p0;
     var service = was ? was.service : src.service, sv = serviceOf(knowledge, service); if (!sv) return p0;
@@ -1835,18 +1899,44 @@
     var name = own(src, 'name') ? words(src.name, 60) : was ? was.name || '' : ''; if (!name && !was) return p0;
     if (!was && p0.offerings.length >= 24) return p0;
     var declared = arr(sv.approaches).map(function (a) { return a.id; });
-    var inPlanner = Object.create(null);
-    Object.keys(p0.collect).forEach(function (id) { inPlanner[id] = true; });
-    Object.keys(p0.prefer).forEach(function (key) { arr(p0.prefer[key].offers).forEach(function (id) { inPlanner[id] = true; }); arr(p0.prefer[key].systems).forEach(function (id) { inPlanner[id] = true; }); });
-    Object.keys(p0.compare).forEach(function (need) { Object.keys(p0.compare[need]).forEach(function (id) { inPlanner[id] = true; }); });
-    Object.keys(p0.buy).forEach(function (need) { var b = p0.buy[need]; if (b && b.product && b.product !== 'other') inPlanner[b.product] = true; });
+    var inPlanner = plannerIds(p0);
+    /* A bundle is one appointment: exactly one treatment, any of its optional upgrades sold with it (`with`), and
+       enhancements, each once; at least one thing beside the treatment. A bundle that does not hold together is refused. */
+    var bundleParts = null;
+    if (kind === 'bundle') {
+      if (!was && !own(src, 'includes')) return p0;
+      if (own(src, 'includes')) {
+        var parts = [], bad = false;
+        arr(src.includes).forEach(function (e) {
+          var y = obj(e), t2 = p0.offerings.find(function (x) { return x.id === y.offering; });
+          if (!t2 || (was && t2.id === was.id) || (t2.kind !== 'treatment' && t2.kind !== 'enhancement') || (y.qty !== undefined && y.qty !== 1) || parts.some(function (z) { return z.offering === t2.id; })) { bad = true; return; }
+          var part = { offering: t2.id, qty: 1 }, w = arr(y.with).filter(function (u, i, all) { return all.indexOf(u) === i; });
+          if (w.length) { if (t2.kind !== 'treatment' || !w.every(function (u) { return arr(t2.upgrades).some(function (x) { return x.use === u; }); })) { bad = true; return; } part.with = w; }
+          parts.push(part);
+        });
+        var treatments = parts.filter(function (z) { return p0.offerings.find(function (x) { return x.id === z.offering; }).kind === 'treatment'; });
+        if (bad || treatments.length !== 1 || parts.length - 1 + arr(treatments[0].with).length < 1 || parts.length > 8) return p0;
+        bundleParts = parts;
+      }
+    }
     return withProgress(p0, function (p) {
       var o = was ? p.offerings.find(function (x) { return x.id === was.id; }) : null;
       if (!o) { o = { id: 'off:' + nextNumber(p, 'off:'), service: service, kind: kind, on: asOf, status: 'draft' }; p.offerings.push(o); }
       if (name) o.name = name; else delete o.name;
       if (own(src, 'approaches')) { var ap = arr(src.approaches).filter(function (a, i, all) { return declared.indexOf(a) >= 0 && all.indexOf(a) === i; }); if (ap.length) o.approaches = ap; else delete o.approaches; }
       if (own(src, 'visit')) { var t = arr(knowledge.treatments).find(function (x) { return x.id === src.visit && x.service === service; }); if (t) o.visit = t.id; else delete o.visit; }
-      if (own(src, 'uses')) { var uses = arr(src.uses).filter(function (u, i, all) { return usesKey(u) && inPlanner[u] && all.indexOf(u) === i; }).slice(0, 24); if (uses.length) o.uses = uses; else delete o.uses; }
+      if (own(src, 'uses')) {
+        // A use already on this offering stays even if it has since left her Vision: it is kept and flagged, never silently dropped.
+        var kept = arr(o.uses);
+        var uses = arr(src.uses).filter(function (u, i, all) { return usesKey(u) && (inPlanner[u] || kept.indexOf(u) >= 0) && all.indexOf(u) === i; }).slice(0, 24); if (uses.length) o.uses = uses; else delete o.uses;
+      }
+      /* Which of its uses she offers as a paid upgrade, each with its own price on this offering only. Given, it replaces the
+         list; not given, an upgrade whose product is still used keeps its price and the rest are dropped with their product. */
+      if (kind === 'treatment' || kind === 'enhancement') {
+        var ups = cleanUpgrades(own(src, 'upgrades') ? src.upgrades : o.upgrades, o.uses);
+        if (ups.length) o.upgrades = ups; else delete o.upgrades;
+      }
+      if (bundleParts) o.includes = bundleParts;
       if (own(src, 'includes') && kind === 'package') {
         var inc = []; arr(src.includes).forEach(function (e) { var y = obj(e), t2 = p.offerings.find(function (x) { return x.id === y.offering; }); if (t2 && t2.kind !== 'package' && t2.id !== o.id && Number.isInteger(y.qty) && y.qty >= 1 && y.qty <= 20 && !inc.some(function (z) { return z.offering === y.offering; })) inc.push({ offering: y.offering, qty: y.qty }); });
         if (inc.length) o.includes = inc.slice(0, 12); else delete o.includes;
@@ -1855,14 +1945,53 @@
       if (own(src, 'amount')) { var amt = amount(src.amount); if (amt !== null) o.amount = amt; else delete o.amount; }
       if (own(src, 'status') && OFFERING_STATUS.indexOf(src.status) >= 0) o.status = src.status;
       // Written in the order a saved plan reads back, so the same write twice is the same plan, byte for byte.
-      var ordered = {}; ['id', 'service', 'kind', 'on', 'name', 'approaches', 'visit', 'uses', 'includes', 'minutes', 'amount', 'status'].forEach(function (key) { if (own(o, key)) ordered[key] = o[key]; });
+      var ordered = {}; ['id', 'service', 'kind', 'on', 'name', 'approaches', 'visit', 'uses', 'upgrades', 'includes', 'minutes', 'amount', 'status'].forEach(function (key) { if (own(o, key)) ordered[key] = o[key]; });
       p.offerings[p.offerings.indexOf(o)] = ordered;
       touched(p, asOf);
     });
   }
-  /* Removes one offering. A package that included it keeps the reference, shown as missing until she edits the package. */
+  /* Removes one offering. A package or bundle that included it keeps the reference, shown as missing until she edits it.
+     Refused while her menu is marked done. */
   function removeOffering(raw, id, asOf) {
-    return withProgress(raw, function (p) { var i = p.offerings.findIndex(function (x) { return x.id === id; }); if (i < 0) return; p.offerings.splice(i, 1); touched(p, asOf); });
+    return withProgress(raw, function (p) { if (p.vision.menuDoneOn) return; var i = p.offerings.findIndex(function (x) { return x.id === id; }); if (i < 0) return; p.offerings.splice(i, 1); touched(p, asOf); });
+  }
+  /* Quick add from the menu editor: one item of the same catalog the Vision browser shows, put to use in the offering she
+     is editing. A product not yet in her Vision is saved to her collection first (state `interested` unless she says
+     otherwise), a machine is added to her comparison for its need (weighing, never a purchase: her money does not move).
+     `opts` is { optional, amount, name, state }. Without `optional` an item already on the offering keeps its role; a new
+     one is included in the base price. Refused while her menu is marked done. */
+  function useInOffering(raw, knowledge, offeringId, itemId, opts, asOf) {
+    var src = obj(opts); if (!isDate(asOf)) return normalize(raw);
+    var p0 = normalize(raw); if (newer(raw) || p0.vision.menuDoneOn) return p0;
+    var o = p0.offerings.find(function (x) { return x.id === offeringId; }); if (!o || (o.kind !== 'treatment' && o.kind !== 'enhancement')) return p0;
+    var p = p0, have = plannerIds(p0);
+    if (productKey(itemId)) {
+      if (!offerIndex(knowledge)[itemId]) return p0;
+      if (!have[itemId]) { p = collect(p, knowledge, itemId, { state: COLLECT_STATES.indexOf(src.state) >= 0 ? src.state : 'interested', service: o.service }, asOf); if (!p.collect[itemId]) return p0; }
+    } else if (customKey(itemId)) {
+      if (!have[itemId]) return p0;
+    } else if (/^MMV-\d{3}$/.test(itemId)) {
+      if (!have[itemId]) { var need = deviceNeedFor(knowledge, o.service, itemId); if (!need) return p0; p = setCandidate(p, knowledge, need.id, itemId, {}, asOf); if (!obj(p.compare[need.id])[itemId]) return p0; }
+    } else return p0;
+    var uses = arr(o.uses).indexOf(itemId) >= 0 ? arr(o.uses).slice() : arr(o.uses).concat([itemId]);
+    var ups = arr(o.upgrades).map(function (u) { return Object.assign({}, u); });
+    if (own(src, 'optional')) {
+      var prev = ups.find(function (u) { return u.use === itemId; }) || { use: itemId };
+      ups = ups.filter(function (u) { return u.use !== itemId; });
+      if (src.optional === true) { if (own(src, 'amount')) { if (amount(src.amount) !== null) prev.amount = src.amount; else delete prev.amount; } if (own(src, 'name')) prev.name = src.name; ups.push(prev); }
+    }
+    return setOffering(p, knowledge, { id: o.id, uses: uses, upgrades: ups }, asOf);
+  }
+  /* "Done with menu": a later, explicit step after Candle 01. It needs her vision saved and at least one treatment on her
+     menu, and locks her offerings until "Unlock menu". Nothing here touches her money or her candles. */
+  function completeMenu(raw, knowledge, asOf) {
+    if (!isDate(asOf)) return normalize(raw);
+    var p0 = normalize(raw); if (newer(raw)) return p0;
+    if (!p0.vision.savedOn || !p0.offerings.some(function (o) { return o.kind === 'treatment'; }) || p0.vision.menuDoneOn) return p0;
+    return withProgress(p0, function (p) { p.vision.menuDoneOn = asOf; });
+  }
+  function unlockMenu(raw, asOf) {
+    return withProgress(raw, function (p) { delete p.vision.menuDoneOn; });
   }
   /* What her plan says about one offering, without building anything. */
   function offeringState(raw, id) { var p = newer(raw) ? null : clean(raw), o = p && p.offerings.find(function (x) { return x.id === id; }); return o ? JSON.parse(JSON.stringify(o)) : null; }
@@ -1942,6 +2071,7 @@
     if (idea.visit) patch.visit = idea.visit;
     if (own(src, 'amount')) patch.amount = src.amount;
     if (own(src, 'minutes')) patch.minutes = src.minutes;
+    if (own(src, 'upgrades')) patch.upgrades = src.upgrades;
     return setOffering(p0, knowledge, patch, asOf);
   }
   /* Read: the offerings whose `uses` name one item of her vision, a product or a machine, so a screen can say what a
@@ -1984,6 +2114,21 @@
     });
     return { monthly: totalCents / 100, lines: lines, unpriced: unpriced };
   }
+  /* Read: her menu as a client would see it, in the four groups (Core services, Enhancements, Bundles, Packages). Each line
+     is her label, length and price ("Haven Hydration Facial · 60 min · $95"); a treatment's optional upgrades follow it with
+     their own price ("Optional enzyme upgrade +$20") and never change its base price. Nothing is saved. `opts` is { service }. */
+  function menuPreview(input, opts) {
+    opts = obj(opts); var g = built(obj(input)), offers = g.vision.offerings.filter(function (o) { return !opts.service || o.service === opts.service; });
+    var dollars = function (a) { return '$' + (Math.round(a) === a ? String(a) : a.toFixed(2)); };
+    var GROUPS = [['treatment', 'Core services'], ['enhancement', 'Enhancements'], ['bundle', 'Bundles'], ['package', 'Packages']];
+    return { completed: g.vision.myMenu.completed, groups: GROUPS.map(function (gr) {
+      return { kind: gr[0], title: gr[1], items: offers.filter(function (o) { return o.kind === gr[0]; }).map(function (o) {
+        var upgrades = o.uses.filter(function (u) { return u.role === 'optional'; }).map(function (u) { var label = u.upgrade.name || u.name; return { use: u.id, label: label, amount: u.upgrade.amount, text: 'Optional ' + label + (u.upgrade.amount !== null ? ' +' + dollars(u.upgrade.amount) : ''), missing: u.missing }; });
+        var parts = o.includes.map(function (i) { return { offering: i.offering, label: i.label, qty: i.qty, with: i.with.map(function (w) { return w.name; }), missing: i.missing, text: i.label + (o.kind === 'package' ? ' × ' + i.qty : '') + (i.with.length ? ' with ' + i.with.map(function (w) { return w.name; }).join(', ') : '') }; });
+        return { id: o.id, kind: o.kind, title: o.label, minutes: o.minutes, amount: o.amount, text: [o.label].concat(o.minutes !== null ? [o.minutes + ' min'] : [], o.amount !== null ? [dollars(o.amount)] : []).join(' · '), upgrades: upgrades, parts: parts, priced: o.amount !== null, missing: o.missing };
+      }) };
+    }).filter(function (gr) { return gr.items.length; }) };
+  }
   /* What her plan says about one product, without building anything: null when it is not in her collection. */
   function collectState(raw, id) { var p = newer(raw) ? null : clean(raw), e = p && p.collect[id]; return e ? { id: id, state: e.state, on: e.on } : null; }
   /* Saving her starting vision lights the first candle. It records a plan, not readiness. */
@@ -2008,6 +2153,7 @@
     var collected = Object.keys(progress.collect); Object.keys(progress.prefer).forEach(function (key) { collected = collected.concat(arr(progress.prefer[key].offers)); });
     var chosenSystems = []; Object.keys(progress.prefer).forEach(function (key) { chosenSystems = chosenSystems.concat(arr(progress.prefer[key].systems)); });
     var shortlisted = []; Object.keys(progress.compare).forEach(function (need) { shortlisted = shortlisted.concat(Object.keys(progress.compare[need])); });
+    var usedBy = function (id) { return progress.offerings.filter(function (o) { return arr(o.uses).indexOf(id) >= 0; }).map(function (o) { return o.id; }); };
     var items = [];
     brandsFor(k, sv.id).forEach(function (b) {
       var shelf = shelfOf(b);
@@ -2022,7 +2168,7 @@
         items.push({ id: o.id, kind: 'product', shelf: shelf, name: o.name, brand: b.id, brandName: b.name, category: o.category || '', purpose: o.for || '', productKind: o.kind, quantity: o.quantity ? { amount: o.quantity.amount, unit: o.quantity.unit } : null,
           price: has ? { kind: o.priceKind || 'regular', amount: o.amount, per: o.per || 'once', basis: o.basis || '', reference: o.priceKind === 'retail' } : { kind: o.priceKind || 'unknown' },
           priceStale: staleOn(o.checkedOn || b.checkedOn, asOf), source: o.source || b.source, checkedOn: o.checkedOn || b.checkedOn, approaches: arr(o.approaches).slice(), focus: arr(o.focus).slice(), image: imageFor(k, o.id),
-          collected: collected.indexOf(o.id) >= 0, account: b.account });
+          collected: collected.indexOf(o.id) >= 0, account: b.account, usedBy: usedBy(o.id) });
       });
       systemsFor(k, sv.id, b).forEach(function (r) {
         if (q.category && q.category !== 'system') return;
@@ -2030,7 +2176,7 @@
         var pr = priceAt(r, asOf), need = arr(k.needs).find(function (n) { return n.group === 'devices' && arr(n.services).indexOf(sv.id) >= 0 && arr(n.cats).indexOf(r.category) >= 0; });
         items.push({ id: r.id, kind: 'system', shelf: 'technology', name: r.vendor + ' ' + r.product, brand: b.id, brandName: b.name, category: 'system', purpose: r.capability || '', need: need ? need.id : '',
           price: pr, priceStale: !!pr.stale, source: r.source, checkedOn: r.checkedOn, verifyFirst: r.verifyFirst || '', approaches: ['device-assisted'], image: imageFor(k, r.id),
-          supplies: arr(obj(k.systemSupplies)[r.id]).map(function (x) { return x.name; }), shortlisted: shortlisted.indexOf(r.id) >= 0, preferred: chosenSystems.indexOf(r.id) >= 0, fit: need ? fit(input, need.id, r.id) : null });
+          supplies: arr(obj(k.systemSupplies)[r.id]).map(function (x) { return x.name; }), shortlisted: shortlisted.indexOf(r.id) >= 0, preferred: chosenSystems.indexOf(r.id) >= 0, fit: need ? fit(input, need.id, r.id) : null, usedBy: usedBy(r.id) });
       });
     });
     var coverage = {}; shelvesOpen.forEach(function (sname) { coverage[sname] = items.filter(function (i) { return i.shelf === sname; }).length; });
@@ -2261,9 +2407,10 @@
       var gone = o.uses.filter(function (u) { return u.missing; }).map(function (u) { return u.id; });
       if (gone.length) add({ id: 'offering-uses-missing:' + o.id, reason: 'offering-uses-missing', subject: o.id, context: { screen: 'menu', offering: o.id }, resolve: { action: 'offering', offering: o.id }, facts: { offering: o.id, label: o.label, missing: gone } });
       var parts = o.includes.filter(function (i) { return i.missing; }).map(function (i) { return i.offering; });
-      if (parts.length) add({ id: 'package-unresolved:' + o.id, reason: 'package-unresolved', subject: o.id, context: { screen: 'menu', offering: o.id }, resolve: { action: 'offering', offering: o.id }, facts: { offering: o.id, label: o.label, missing: parts } });
+      if (parts.length && o.kind === 'bundle') add({ id: 'bundle-unresolved:' + o.id, reason: 'bundle-unresolved', subject: o.id, context: { screen: 'menu', offering: o.id }, resolve: { action: 'offering', offering: o.id }, facts: { offering: o.id, label: o.label, missing: parts, upgrades: o.includes.reduce(function (l, i) { return l.concat(i.with.filter(function (w) { return w.missing; }).map(function (w) { return w.id; })); }, []) } });
+      else if (parts.length) add({ id: 'package-unresolved:' + o.id, reason: 'package-unresolved', subject: o.id, context: { screen: 'menu', offering: o.id }, resolve: { action: 'offering', offering: o.id }, facts: { offering: o.id, label: o.label, missing: parts } });
     });
-    var ORDER = ['scope-unconfirmed', 'budget-shortfall', 'quote-expired', 'model-stretches', 'quote-needed', 'no-budget', 'price-to-recheck', 'unpriced', 'collection-unavailable', 'collection-price-stale', 'offering-uses-missing', 'package-unresolved'];
+    var ORDER = ['scope-unconfirmed', 'budget-shortfall', 'quote-expired', 'model-stretches', 'quote-needed', 'no-budget', 'price-to-recheck', 'unpriced', 'collection-unavailable', 'collection-price-stale', 'offering-uses-missing', 'bundle-unresolved', 'package-unresolved'];
     out.sort(function (a, b) { return (b.mustShow - a.mustShow) || (SEVERITY[a.severity] - SEVERITY[b.severity]) || (ORDER.indexOf(a.reason) - ORDER.indexOf(b.reason)); });
     return out;
   }
@@ -2299,5 +2446,5 @@
     };
   }
 
-  return { VERSION: VERSION, FORMAT: FORMAT, newer: newer, fit: oneQuestion(fit), fitAll: oneQuestion(fitAll), relief: oneQuestion(relief), attention: oneQuestion(attention), transition: oneQuestion(transition), discover: oneQuestion(discover), emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, saveVision: saveVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setApproaches: setApproaches, collect: collect, collectState: collectState, setOffering: setOffering, removeOffering: removeOffering, offeringState: offeringState, suggestions: oneQuestion(suggestions), acceptSuggestion: acceptSuggestion, dependents: oneQuestion(dependents), assessmentPreview: oneQuestion(assessmentPreview), scenario: oneQuestion(scenario), setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: oneQuestion(preview), previewOpening: oneQuestion(previewOpening), setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
+  return { VERSION: VERSION, FORMAT: FORMAT, newer: newer, fit: oneQuestion(fit), fitAll: oneQuestion(fitAll), relief: oneQuestion(relief), attention: oneQuestion(attention), transition: oneQuestion(transition), discover: oneQuestion(discover), emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, saveVision: saveVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setApproaches: setApproaches, collect: collect, collectState: collectState, setOffering: setOffering, removeOffering: removeOffering, offeringState: offeringState, useInOffering: useInOffering, completeMenu: completeMenu, unlockMenu: unlockMenu, menuPreview: oneQuestion(menuPreview), suggestions: oneQuestion(suggestions), acceptSuggestion: acceptSuggestion, dependents: oneQuestion(dependents), assessmentPreview: oneQuestion(assessmentPreview), scenario: oneQuestion(scenario), setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: oneQuestion(preview), previewOpening: oneQuestion(previewOpening), setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
 });
