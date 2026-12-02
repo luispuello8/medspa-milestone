@@ -594,7 +594,20 @@
 .fd-item-plan select {min-height:38px;border-radius:8px;background:#fffdf9;border:1px solid var(--line);color:var(--ink);padding:4px;}
 .fa-draft.is-reviewing .fa-preview {display:block;}
 .fa-preview {border:1px solid #deccbe;border-radius:18px;overflow:hidden;background:#fffaf3;align-self:start;}
-.fa-scene {height:clamp(95px,18dvh,155px);background:url('/images/industry/treatments/hydrating-facial.webp') center 46% / cover;}
+.fa-scene {height:clamp(95px,18dvh,155px);overflow:hidden;}
+.fa-scene>.mmv-picture {width:100%;height:100%;}
+.mmv-treatment-choice {display:flex;align-items:center;gap:12px;}
+.mmv-treatment-choice>.mmv-picture {width:58px;height:50px;flex:none;border-radius:9px;}
+.mmv-treatment-tile {display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line);}
+.mmv-treatment-tile>.mmv-picture {width:64px;height:62px;flex:none;border-radius:9px;}
+.mmv-treatment-tile>span:last-child {display:flex;flex:1;min-width:0;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.mmv-treatment-tile strong {font:600 16px/1.15 var(--serif);}
+.mmv-treatment-tile select {width:auto;max-width:100%;min-height:36px;border-radius:8px;color:var(--mmv-deep);}
+.mmv-model-context {display:block;position:relative;}
+.mmv-model-context>.mmv-picture {width:100%;height:80px;border-radius:9px;}
+.mj-model-open .mmv-model-context>small {position:absolute;bottom:4px;left:5px;padding:2px 5px;border-radius:5px;background:#fffaf5;color:#513e38;font-size:10px;}
+button.fa-service-summary {background:transparent;border:0;text-align:left;color:inherit;font:inherit;padding:0;min-height:44px;width:100%;}
+button.fa-service-summary strong {color:var(--mmv-deep);}
 .fa-preview-copy {padding:16px;display:grid;gap:7px;}
 .fa-preview h3,.fa-choice strong,.fa-preview li strong {overflow-wrap:anywhere;}
 .fa-preview ul {list-style:none;padding:0;margin:0;}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-01.guide.22",
+  "id": "2026-12-01.guide.23",
   "reviewBy": "2027-05-29",
   "areas": [
     {
@@ -2291,6 +2291,7 @@
     {
       "id": "peels",
       "name": "Chemical peels",
+      "preferNeed": "peel-stock",
       "needs": "Professional peel products. What you may use depends on your license.",
       "icon": "bottle",
       "researched": true

@@ -1,5 +1,13 @@
 # Handoff log
 
+## Services · six categories with pictures · Build 23
+
+The service picker, treatment choices, equipment discovery, saved cards and menu preview use the existing approved images. Every selected service now opens for editing directly from My Vision and can collect a private custom product. Each selected treatment has a direct Explore action. Equipment without an exact image shows the relevant treatment scene with a visible illustration label. Saved offers, enhancements and packages use their service artwork.
+
+Chemical peels exposes the three professional lines already in the library. Earlier private peel preferences and “later” selections carry into the same shelf. Filler stock opens its existing purchasing line. Unknown supplier terms stay open.
+
+Verified the six services in order at 375 and 1280 pixels, including treatment and brand selection, a private product used in an offer, six pictured menu offers, client prices and reload. The guided walk also passed at tablet width. Engine 1.7.20, guide 23, library 13 and saved format 4. The 453-test suite and the release, knowledge and guide checks passed. The founder can review this build on test.
+
 ## Services founder test · Build 22
 
 Combined the latest test branch and the Services review. Money now reads prices from My Menu and takes temporary monthly sales counts. The engine calculates gross revenue once per sale, including a multi-visit package as one sale, and lists any offer still missing a price. No saved fields changed.

@@ -99,19 +99,26 @@ function service(v,id){
  const s=arr(v.services).find(x=>x.id===id);
  if(!s)return define(v);
  const target=M.productTargets(v).find(x=>x.service===id);
- const options=arr(s.treatments).filter(t=>!s.group||t.group!==s.group);
- const specialties=options.map(t=>'<div class="mmv-row mmv-intent-row"><strong>'+e(t.name)+'</strong>'+intentions(t.id,t.selected?t.intent:'',t.name)+'</div>').join('');
+ const options=arr(s.treatments);
+ const specialties=options.map(t=>{
+  const timing=t.selected?t.intent:'remove';
+  return '<div class="mmv-treatment-tile">'+pic(t)+'<span><strong>'+e(t.name)+'</strong><select data-v-field="intent" data-v-id="'+e(t.id)+'" aria-label="Timing for '+e(t.name)+'">'+
+   Object.entries({remove:'Not included',...intentLabel}).map(([key,label])=>'<option value="'+key+'"'+(key===timing?' selected':'')+'>'+label+'</option>').join('')+'</select>'+
+   (t.selected && t.intent!=='later'?action('Explore '+t.name,'explore-treatment',t.id,{text:true}):'')+'</span></div>';
+ }).join('');
  const details='<details class="mmv-sofar"><summary>What this involves</summary><p>'+e(s.needs||'Requirements and purchasing details still need research.')+'</p></details>';
  return '<div class="mmv-service-intro">'+scene(s)+title('Service options',s.name)+'</div>'+
   '<section class="mmv-service-timing"><h2>When would you offer this?</h2>'+intentions(s.id,s.defaultIntent||s.intent,s.name)+'</section>'+
   (options.length?'<details class="mmv-sofar"'+(!s.group?' open':'')+'><summary>Choose a treatment for equipment or supplies</summary>'+specialties+'</details>':'')+
+  (s.inVision?'<details class="fd-custom-product"><summary>Add my own product</summary><form data-service-product="'+e(s.id)+'"><label class="fa-field">Private product name<input name="productName" maxlength="60" required></label><button type="submit" class="mmv-button">Add to my vision</button></form></details>':'')+
   scopeGuidance(s)+(!s.researched?note('Equipment, scope and prices still need research.'):
    s.confirmation==='reported'?note('Confirm requirements for your license before committing.'):'')+details+
   foot(target?'Explore products & equipment':'Back to services',target?'first-product':'define',target?'define':'');
 }
 function purchaseContext(v,x,g) {
  const shop=host.guide().shop;
- const n=shop.planning?.find(q=>q.id===x.planId) || shop.needs.find(q=>q.id===g?.need);
+ const needId=g?.need || host.knowledge?.treatments?.find(t=>t.id===x.id)?.need;
+ const n=shop.planning?.find(q=>q.id===x.planId) || shop.needs.find(q=>q.id===needId);
  if(!n)return '';
  return '<details class="mmv-card mmv-block"><summary>Equipment and costs</summary>'+
    (n.plan?note(n.why):'')+(n.quoteExpired?note('Your supplier quote has expired.','warning'):'')+
@@ -196,7 +203,7 @@ function treatmentPicker(targets,x,g,p,primary=false,context=''){
  const options=targets.map(t=>'<option value="'+e(t.id)+'"'+(t.id===x.id?' selected':'')+'>'+e(t.name)+(t.id===x.id?' · Current':t.prefers?.length?' · Personalized':' · To explore')+'</option>').join('');
  const filter='<label class="mmv-filter"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 7h8m4 0h6M3 17h3m4 0h11"/><circle cx="13" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span aria-hidden="true">Filter</span>'+
   '<select aria-label="Filter by service" data-v-field="target">'+options+'</select></label>';
- const heading=context?'<div class="mj-work-context">'+scene(x)+title(context,x.name,intentLabel[x.intent])+'</div>':primary?title('Discover · 2 of 3',x.name):'<span class="mmv-treatment-name">'+e(x.name)+'</span>';
+ const heading=context||primary?'<div class="mj-work-context">'+scene(x)+title(context||'Discover · 2 of 3',x.name,context?intentLabel[x.intent]:'')+'</div>':'<span class="mmv-treatment-name">'+e(x.name)+'</span>';
  return '<div class="mmv-picker"><div class="mmv-picker-row">'+heading+filter+'</div>'+
   (chosen.length?'<details class="mmv-chosen"><summary><strong>Selected</strong> '+e(preview)+'</summary><ul>'+list+'</ul></details>':'')+'</div>';
 }
@@ -206,11 +213,12 @@ function workspace(v,id,editing=false){
  const p=M.preference(v,x),g=M.group(v,x),device=g?.kind==='device',i=targets.findIndex(t=>t.id===x.id);
  const selected=[...arr(x.prefers),...arr(x.picks?.offers).map(o=>o.name)].join(' · ');
  const nav=treatmentPicker(targets.some(t=>t.id===x.id)?targets:[x,...targets],x,g,p,false,'Personalize · '+(i>=0?'Service '+(i+1)+' of '+targets.length:'Service preferences'));
- const browse=device?'Explore devices':g?.kind==='skincare'?'Explore facial products':g?'Explore brands and products':'Explore service options';
+ const browse=device?'Explore devices':g?.kind==='skincare'?(x.service==='peels'?'Explore professional peels':'Explore facial products'):g?'Explore brands and products':'Explore service options';
  const next=targets[i+1];
- return nav+'<div class="mj-routes">'+C.route(browse,'browse',x.id,selected)+(device?C.route(p.owned?'Review my device':'I already own a device','own-path',x.id):'')+
+ const chooseTreatment=!g && x.treatments?.length;
+ return nav+'<div class="mj-routes">'+(chooseTreatment?C.route('Choose treatments','service',x.id):C.route(browse,'browse',x.id,selected))+(device?C.route(p.owned?'Review my device':'I already own a device','own-path',x.id):'')+
   C.route(p.other?'Edit my preference':'Add my own preference','custom-path',x.id)+C.route(p.later?'✓ Deciding later':'Decide later','defer-path',x.id)+'</div>'+
-  (editing?foot('Back to collection','close'):foot(next?'Next · '+next.name:'Build my service menu','pref-next','pref-back'));
+  (editing?foot('Back to collection','close'):foot(next?'Next · '+next.name:'Review my vision','pref-next','pref-back'));
 }
 function personalChoice(v,id,owned){
  const x=M.find(v,id);if(!x)return workspace(v,id);
@@ -228,8 +236,8 @@ function modelData(v,id,modelId){
  if(!brand)return null;
  return {x,g,brand,o:brand.systems.find(o=>o.id===modelId),need:host.guide().shop.needs.find(n=>n.id===g.need)};
 }
-function photo(o,brand){
- return o.image?pic(o):'<span class="mj-model-fallback"><strong>'+e(brand.name)+'</strong><small>Product photo unavailable</small></span>';
+function photo(o,treatment){
+ return o.image?pic(o):'<span class="mmv-model-context">'+pic(treatment)+'<small>Treatment illustration</small></span>';
 }
 function shortlistButton(need,id){
  if(!need||need.product?.id===id)return '';
@@ -240,7 +248,7 @@ function modelCard(o,p,g,x,b,guide){
  const need=guide.shop.needs.find(n=>n.id===g.need),fit=host.fit(g.need,o.id);
  const label=fit?root.MMVisionMoney.fitLabel(fit):'';
  return '<article class="mj-model" data-model-name="'+e((b.name+' '+o.name).toLowerCase())+'" data-price-kind="'+e(o.price?.kind||'unknown')+'">'+
-  '<button type="button" class="mj-model-open" data-v-action="explore-model" data-v-id="'+e(o.id)+'">'+photo(o,b)+'<span>'+e(b.name)+'</span><strong>'+e(o.name)+'</strong><small>'+e(systemPrice(o))+'</small></button>'+
+  '<button type="button" class="mj-model-open" data-v-action="explore-model" data-v-id="'+e(o.id)+'">'+photo(o,x)+'<span>'+e(b.name)+'</span><strong>'+e(o.name)+'</strong><small>'+e(systemPrice(o))+'</small></button>'+
   (p.systems.includes(o.id)?'<small class="mj-current">✓ '+(p.owned?'Owned':'My preference')+'</small>':'')+
   (label?'<button class="mmv-impact" data-v-action="model-impact" data-v-id="'+e(o.id)+'">'+label+' ›</button>':'')+
   shortlistButton(need,o.id)+'</article>';
@@ -264,7 +272,7 @@ function comparison(v,id,editing=false){
  return title(x.name,'Your shortlist')+(cards?'<div class="mj-comparisons">'+cards+'</div>':note('Shortlist devices as you explore to compare them here.'))+(editing?foot('Back to collection','close'):foot('Back to devices','browse'));
 }
 function personalize(v,id,editing=false){
-const ts=M.productTargets(v),x=M.find(v,id)||ts[0];if(!x)return title('Products & equipment · 2 of 3','Your preferences can wait.')+foot('Build my service menu','prices','define');
+const ts=M.productTargets(v),x=M.find(v,id)||ts[0];if(!x)return title('Products & equipment · 2 of 3','Your preferences can wait.')+foot('Review my vision','prices','define');
 const g=M.group(v,x),p=M.preference(v,x),others=ts.filter(t=>t.id!==x.id&&g&&M.group(v,t)?.key===g.key&&g.kind==='skincare'&&M.preference(v,t).brands.length);
 const brands=arr(g?.brands).slice().sort((a,b)=>Number(arr(b.forTreatments).includes(x.name))-Number(arr(a.forTreatments).includes(x.name)));
 function website(b) {
@@ -313,7 +321,7 @@ return treatmentPicker(ts.some(t=>t.id===x.id)?ts:[x,...ts],x,g,p,true)+
 (device&&models.length?'':brands.length?`<div class="mmv-sectionhead"><h2>${g.kind==='device'?'Explore manufacturers':x.service==='skin'?'Facial products':'Explore brands'}</h2>${skincare?'<small>'+brands.length+' brands</small>':action(host.recall('candle01:list')?'Card view':'List view','layout','',{pressed:!!host.recall('candle01:list')})}</div><p class="mmv-disclosure">${skincare?'Independent guide · Illustrative thumbnails':'Independent guide. We don’t resell these brands or have an affiliation with them.'}</p>${brandList}`:(!g && x.treatments?.some(t=>t.group)?action('Choose a treatment to see its options','service',x.id):note('You can add your own preference or decide later.')))+
 preferenceOptions(x,p,g,others)+
 (brands.some(b=>arr(b.systems).some(o=>p.systems.includes(o.id))) && guide.shop.needs.some(n=>n.id===g?.need)?'':purchaseContext(v,x,g))+
-(editing?foot('Back to collection','close','pref-back'):foot(ts.at(-1)?.id===x.id?'Build my service menu':'Next service','pref-next','pref-back'));
+(editing?foot('Back to collection','close','pref-back'):foot(ts.at(-1)?.id===x.id?'Review my vision':'Next service','pref-next','pref-back'));
 }
 function preferenceOptions(x,p,g,others){
  const custom=`<label>Another brand, product or system<input type="text" maxlength="60" data-v-field="other" data-v-id="${e(x.id)}" value="${e(p.other)}" placeholder="Enter your preference"></label>`;

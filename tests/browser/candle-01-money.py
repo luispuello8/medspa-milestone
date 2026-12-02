@@ -89,7 +89,7 @@ def walk(browser, width):
     if v("toggle-service", "body").get_attribute("aria-pressed")=="false":
         v("toggle-service", "body").click()
     v("service", "body").click()
-    v("intent", "trt:muscle-stimulation|considering").click()
+    page.get_by_label("Timing for Muscle stimulation").select_option("considering")
     v("first-product").click()
     page.get_by_text("Equipment and costs", exact=True).click()
     v("plan-cost", MUSCLE).click()
@@ -155,7 +155,7 @@ def walk(browser, width):
     v("intent", "body|remove").click()
     page.locator("[data-mm-confirm=yes]").click()
     settle()
-    v("intent", "trt:muscle-stimulation|open").click()
+    page.get_by_label("Timing for Muscle stimulation").select_option("open")
     assert state()["quoted"] == 5500
     # Simulate the reviewed knowledge arriving through the same in-memory seam as the engine fixture.
     page.evaluate("""() => {

@@ -1,0 +1,119 @@
+"""Walk every Services card using the same controls as the founder. Optional SERVICES_SHOTS saves pictures."""
+import os
+from pathlib import Path
+from playwright.sync_api import expect, sync_playwright
+
+
+CASES = [
+    ("skin", "Facials", None),
+    ("micro", "Microneedling", None),
+    ("peels", "Chemical peels", None),
+    ("inject", "Injectables", "trt:neurotoxin"),
+    ("devices", "Laser and energy treatments", "trt:ipl"),
+    ("body", "Body treatments", "trt:muscle-stimulation"),
+]
+
+
+def walk(browser, width):
+    page = browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.set_default_timeout(8000)
+    page.goto(os.environ.get("PREVIEW_URL", "http://127.0.0.1:4173") + "/companion?sample=1")
+    nav = page.get_by_role("navigation")
+    def act(command, key=None):
+        selector = f'[data-v-action="{command}"]'
+        if key is not None:
+            selector += f'[data-v-id="{key}"]'
+        return page.locator(".mmv-page").last.locator(selector).first
+    def photo(locator):
+        expect(locator.first).to_be_visible()
+        locator.first.evaluate("img => img.decode()")
+    def shot(slug):
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        folder = os.getenv("SERVICES_SHOTS")
+        if folder:
+            path = Path(folder)
+            path.mkdir(parents=True, exist_ok=True)
+            page.screenshot(path=str(path / f"{width}-{slug}.jpg"), quality=85)
+    nav.get_by_role("button", name="Services", exact=True).click()
+    if act("know").is_visible():
+        act("know").click()
+    for sid, name, treatment in CASES:
+        card = act("toggle-service", sid)
+        if card.get_attribute("aria-pressed") != "true":
+            card.click()
+        photo(card.locator("img"))
+        act("service", sid).click()
+        expect(page.get_by_role("heading", name=name, exact=True)).to_be_visible()
+        act("intent", sid+"|open").click()
+        shot(sid)
+        if sid == "peels":
+            page.get_by_text("Add my own product",exact=True).click()
+            page.get_by_label("Private product name").fill("My studio peel")
+            page.get_by_role("button",name="Add to my vision",exact=True).click()
+        if treatment:
+            row = page.locator(f'.mmv-treatment-tile select[data-v-id="{treatment}"]')
+            if not row.is_visible():
+                page.get_by_text("Choose a treatment for equipment or supplies", exact=True).click()
+            photo(row.locator("xpath=ancestor::div[contains(@class,'mmv-treatment-tile')][1]").locator("img"))
+            row.select_option("open")
+        (act("explore-treatment", treatment) if treatment else act("first-product")).click()
+        if sid == "skin":
+            act("facial-path", "hands-on").click()
+            act("facial-brand", "brand:face-reality").click()
+            page.get_by_label("Category", exact=True).select_option("mask")
+            act("facial-item", "prod:face-reality-hydracalm-mask").click()
+        elif sid == "peels":
+            act("brand", "brand:vi-peel").click()
+            expect(act("brand", "brand:vi-peel")).to_have_attribute("aria-pressed", "true")
+        elif sid == "inject":
+            expect(page.locator(".mmv-brand-toggle").first).to_be_visible()
+        else:
+            model = page.locator(".mj-model-open").first
+            photo(model.locator("img"))
+            model.click()
+            expect(act("back-catalog")).to_be_visible()
+            act("back-catalog").click()
+        shot(sid+"-options")
+        page.get_by_role("button",name="Build My Vision",exact=True).click()
+        expect(page.get_by_role("button", name="Edit "+name, exact=True)).to_be_visible()
+        if sid != "body":
+            # If the sample already includes all six, the saved cards still open their options.
+            if act("define").is_visible():
+                act("define").click()
+            else:
+                page.get_by_role("button",name="Edit "+name,exact=True).click()
+                act("define").click()
+    expect(page.locator(".fa-service-pick")).to_have_count(6)
+    shot("six-saved")
+    act("complete").click()
+    act("open-menu").click()
+    for sid, name, _ in CASES:
+        page.locator("[data-offering-service]").select_option(sid)
+        act("new-offering", "treatment").click()
+        form = page.get_by_role("dialog").last
+        form.get_by_label("Treatment name").fill(name+" test")
+        form.get_by_label("Client price").fill("125")
+        if sid == "peels":
+            form.get_by_role("checkbox",name="My studio peel",exact=False).check()
+        form.get_by_role("button",name="Preview treatment").click()
+        photo(form.locator(".fa-scene img"))
+        form.get_by_role("button",name="Save treatment").click()
+    page.reload()
+    nav.get_by_role("button",name="My Menu",exact=True).click()
+    for _, name, _ in CASES:
+        saved = page.locator(".fa-menu-row").filter(has_text=name+" test")
+        photo(saved.locator("img"))
+        expect(saved).to_contain_text("$125")
+    shot("six-menu")
+    assert not errors, errors
+    page.close()
+    print(f"PASS all six services, six persisted offers with pictures, {width}px", flush=True)
+
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(executable_path=os.getenv("BROWSER_BIN"))
+    for width in (375, 1280):
+        walk(browser, width)
+    browser.close()

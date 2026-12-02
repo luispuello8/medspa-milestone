@@ -9,7 +9,7 @@
       const parts=o.kind==='package'?o.includes.reduce((n,p)=>n+p.qty,0):0;
       const info=[o.minutes!=null?o.minutes+' min':'',parts?parts+(parts===1?' visit':' visits'):'',o.amount!=null?c.money(o.amount):'',o.status==='ready'?'Ready':'Draft',o.missing?'Review missing items':''].filter(Boolean).join(' · ');
       const group=vision.services.find(s=>s.id===o.service);
-      const visual=withPhotos && o.kind==='treatment' && (group?.treatments.find(t=>t.id===o.visit)||group);
+      const visual=withPhotos && (group?.treatments.find(t=>t.id===o.visit)||group);
       const photo=visual?'<span class="fa-menu-photo" aria-hidden="true">'+c.pic(visual)+'</span>':'';
       const origins=withPhotos?(o.uses||[]).map(ref=>{
         const pick=vision.collection.byService[o.service]?.items.find(item=>item.id===ref.id);
@@ -39,7 +39,8 @@
     const serviceRows=services.map(s=>{
       const choices=s.treatments.filter(t=>t.selected).map(t=>t.name);
       const intent={open:'Planned for opening',considering:'Considering',later:'For later'}[s.intent];
-      const body='<div class="fa-service-summary">'+c.pic(s)+'<div><strong>'+c.e(s.name)+'</strong><small>'+c.e([intent,...choices].filter(Boolean).join(' · '))+'</small></div></div>';
+      const preferences=[...(s.prefers||[]),...s.treatments.filter(t=>t.selected).flatMap(t=>t.prefers||[])];
+      const body='<button type="button" class="fa-service-summary" data-v-action="service" data-v-id="'+c.e(s.id)+'" aria-label="Edit '+c.e(s.name)+'">'+c.pic(s)+'<span><strong>'+c.e(s.name)+'</strong><small>'+c.e([intent,...choices,...new Set(preferences)].filter(Boolean).join(' · '))+'</small></span></button>';
       return '<div class="fa-swipe fa-service-pick">'+swipeContent(c,s.id,s.name,body,'remove-vision-service')+'</div>';
     }).join('');
     let usesIllustration=false;
@@ -105,7 +106,7 @@
     const pack=kind==='package',label=kinds[kind].toLowerCase();
     const savedRefs=pack?(existing?.includes||[]):(existing?.uses||idea?.uses||[]);
     const refs=new Map(savedRefs.map(r=>[pack?r.offering:r.id,r]));
-    const options=pack?vision.offerings.filter(o=>o.kind!=='package').map(o=>({id:o.id,name:o.label,detail:kinds[o.kind]})):
+    const options=pack?vision.offerings.filter(o=>o.kind!=='package').map(o=>({id:o.id,name:o.label,detail:kinds[o.kind],item:vision.services.find(s=>s.id===o.service)})):
       (vision.collection.byService[service]?.items||[]).filter(o=>!o.unavailable).map(o=>({item:o,id:o.id,name:o.name,detail:o.brandName||(o.id.startsWith('my:')?'Your own product':o.kind)}));
     for(const [key,ref] of refs)if(!options.some(o=>o.id===key))options.push({id:key,name:ref.name||key,detail:ref.unavailable?'Unavailable in the library':'Missing from your plan',missing:true});
     const choices=options.map((o,i)=>{
@@ -124,7 +125,7 @@
       (!idea && !pack && group.treatments.length?'<label class="fa-field">Visit type<select name="visit"><option value="">Choose later</option>'+group.treatments.map(t=>'<option value="'+e(t.id)+'"'+((existing?.visit||idea?.visit)===t.id?' selected':'')+'>'+e(t.name)+'</option>').join('')+'</select></label>':'')+
       (idea?'':'<label class="fa-field">Menu status<select name="status"><option value="draft">Draft</option><option value="ready"'+(existing?.status==='ready'?' selected':'')+' >Ready</option></select></label>')+'</details>'+
       '<button class="mmv-primary" type="submit">Preview '+label+'</button></form>'+
-      '<section class="fa-preview" aria-label="'+kinds[kind]+' preview">'+(service==='skin'?'<div class="fa-scene"></div>':'')+'<div class="fa-preview-copy"><p class="mmv-kicker">'+kinds[kind]+' preview</p><h3 tabindex="-1"></h3><p class="fa-count"></p><ul></ul></div></section></div>'+
+      '<section class="fa-preview" aria-label="'+kinds[kind]+' preview"><div class="fa-scene">'+ui.pic(group.treatments.find(t=>t.id===(existing?.visit||idea?.visit))||group)+'</div><div class="fa-preview-copy"><p class="mmv-kicker">'+kinds[kind]+' preview</p><h3 tabindex="-1"></h3><p class="fa-count"></p><ul></ul></div></section></div>'+
       '<footer><button class="mmv-primary" type="button" data-save hidden>Save '+label+'</button><button class="mmv-button" type="button" data-edit hidden>Edit draft</button>'+
       '<button class="mmv-text" type="button" data-act="close">'+e(backLabel)+'</button>'+(id?'<button class="mmv-text" type="button" data-remove>Remove '+label+'</button>':'')+'</footer></div>',true);
     const draft=sheet.querySelector('.fa-draft'), form=draft.querySelector('form'),field=k=>form.elements.namedItem(k);
@@ -132,6 +133,9 @@
     const selection=()=>Array.from(form.querySelectorAll('[name=part]:checked'),input=>({id:input.value,qty:pack?Number(input.closest('.fa-part').querySelector('[type=number]').value):1}));
     function update(){
       const picked=selection();
+      const visual=group.treatments.find(t=>t.id===(field('visit')?.value||idea?.visit))||group;
+      const cover=draft.querySelector('.fa-scene');
+      if(cover.dataset.subject!==visual.id){cover.innerHTML=ui.pic(visual);cover.dataset.subject=visual.id}
       title.textContent=field('name').value.trim()||existing?.label||'Your '+label;
       const price=field('amount').value;
       draft.querySelector('.fa-count').textContent=[field('minutes').value?field('minutes').value+' min':'',price!==''?'$'+price:'',picked.length+' '+(pack?'part':'item')+(picked.length===1?'':'s')].filter(Boolean).join(' · ');

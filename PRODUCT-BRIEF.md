@@ -4,6 +4,8 @@
 
 ## Product experience direction and Ember (the founder, with ChatGPT, November 30, 2026)
 
+Each of the six Services categories has its own pictured choices and supports a named menu offering. She can open a selected service from her saved vision, record her own product for that service, and see the same service or treatment picture in its menu preview. Where a manufacturer picture is unavailable, a labeled treatment illustration provides context.
+
 In the saved Services menu, treatment cards use a compact photo on the left with the name, duration and client price beside it. Tapping the card opens the saved treatment. Enhancements and packages use short text rows.
 
 Build My Vision shows her selected services, products and equipment. She can swipe left or use the small × to remove a choice, or tap “Add a service” to return to the picker. Completing her vision lights Candle 01. My Menu then takes Build’s place in the bottom navigation. There she can turn her saved picks into named treatments, enhancements and packages. On return, her own menu appears first. Services keeps her vision available to edit.

@@ -68,7 +68,7 @@ with sync_playwright() as w:
         v("service", "skin").click()
         v("intent", "skin|open").click()
         p.get_by_text("Choose a treatment for equipment or supplies", exact=True).click()
-        v("intent", "trt:hydro|open").click()
+        p.get_by_label("Timing for Hydrodermabrasion").select_option("open")
         v("define").first.click()
         v("personalize").click()
         p.get_by_label("Filter by service", exact=True).select_option("skin")

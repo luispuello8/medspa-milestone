@@ -53,6 +53,14 @@ function savedPicks(v){
  for(const group of Object.values(v.collection.byService))for(const item of group.items)picks.set(item.id,item);
  return [...picks.values()];
 }
+function collectOwnProduct(service,form){
+ if(!host.canWrite()||!form.reportValidity())return false;
+ const prior=new Set(M.vision().collection.byService[service]?.items.map(i=>i.id)||[]);
+ const updated=M.write('collect','my:',{name:form.elements.productName.value.trim(),state:'interested',service});
+ const added=updated.collection.byService[service]?.items.find(i=>i.custom&&!prior.has(i.id));
+ if(!added||!host.collectState(added.id)){host.toast('Check the product name and try again.');return false}
+ host.toast('Product collected.');return true;
+}
 let visionReturn=null;
 function visionButton(id){
  return '<button type="button" class="mmv-vision-pill" data-open-vision aria-label="Build My Vision" aria-describedby="'+id+'"><img src="/images/ember/default.svg" alt="" width="33" height="35"><span>Build My Vision</span><span id="'+id+'" data-vision-count role="status"></span></button>';
@@ -266,14 +274,19 @@ layer.addEventListener('pointerdown',ev=>{
  gesture=row && ev.isPrimary && ev.button===0?{row,x:ev.clientX,y:ev.clientY,id:ev.pointerId}:null;
 });
 layer.addEventListener('pointercancel',()=>{gesture=null});
+let swipedRow=null;
 layer.addEventListener('pointerup',ev=>{
  if(!gesture || gesture.id!==ev.pointerId)return;
  const {row,x,y}=gesture;gesture=null;
  const dx=ev.clientX-x;
- if(Math.abs(dx)>36 && Math.abs(dx)>Math.abs(ev.clientY-y)*1.4)revealRow(dx<0?row:null);
+ if(Math.abs(dx)>36 && Math.abs(dx)>Math.abs(ev.clientY-y)*1.4){
+  swipedRow=row;revealRow(dx<0?row:null);
+  root.setTimeout(()=>{if(swipedRow===row)swipedRow=null},0);
+ }
 });
 layer.addEventListener('keydown',ev=>{if(ev.key==='Escape' && revealed){const row=revealed;revealRow(null);row.querySelector('.fa-dismiss').focus();}});
 layer.addEventListener('click',ev=>{
+ if(swipedRow && swipedRow.contains(ev.target)){ev.preventDefault();return}
  if(workspace && ev.target.closest('[data-open-vision]')){
   paint('offerings','');
   const heading=page.querySelector('h1');heading.tabIndex=-1;heading.focus({preventScroll:true});
@@ -286,7 +299,7 @@ layer.addEventListener('click',ev=>{
    const v=M.vision(), picks=savedPicks(v);
    const skinIds=new Set((facial?.collectedProducts()||[]).map(item=>item.id));
    const other=picks.filter(item=>!skinIds.has(item.id));
-   const more=other.length?'<section class="mj-section"><h3>Other saved picks</h3><ul>'+other.map(item=>'<li>'+C.e(item.name||'Unavailable item')+'</li>').join('')+'</ul></section>':'';
+   const more=other.length?'<section class="mj-section"><h3>Other saved picks</h3><ul>'+other.map(item=>'<li class="mmv-treatment-choice">'+C.pic(item)+'<span>'+C.e(item.name||'Unavailable item')+'</span></li>').join('')+'</ul></section>':'';
    return V.collection(v,savedShelf()+more);
   };
   const sheet=host.openSheet('My collection',snapshot(),true);
@@ -303,11 +316,7 @@ layer.addEventListener('click',ev=>{
   sheet.addEventListener('submit',event=>{
    const form=event.target.closest('.fd-custom-product form');if(!form)return;
    event.preventDefault();if(!host.canWrite())return;
-   const prior=new Set(M.vision().collection.byService.skin?.items.map(i=>i.id)||[]);
-   const updated=M.write('collect','my:',{name:form.elements.productName.value.trim(),state:'interested',service:'skin'});
-   const added=updated.collection.byService.skin?.items.find(i=>i.custom&&!prior.has(i.id));
-   if(!added||!host.collectState(added.id)){host.toast('This product could not be added. Check its name and try again.');return;}
-   shelfState.category='';refreshShelf('.fd-custom-product summary');host.toast('Product collected.');
+   if(collectOwnProduct('skin',form)){shelfState.category='';refreshShelf('.fd-custom-product summary')}
   });
   sheet.addEventListener('change',event=>{
    const select=event.target.closest('[data-product-state]');if(!select||!host.canWrite())return;
@@ -528,10 +537,13 @@ layer.addEventListener('click',ev=>{
  if(cmd==='own-path'||cmd==='custom-path'){paint(cmd==='own-path'?'ownedChoice':'customChoice',id);return}
  if(cmd==='back-workspace'){paint('workspace',active,true);return}
  if(cmd==='personalize'){
-  if(workspace && stage==='define' && facial && M.productTargets(M.vision()).some(x=>x.id==='skin')){
+  const targets=M.productTargets(M.vision());
+  if(!targets.length){paint(workspace?'offerings':'prices','');return}
+  if(workspace && stage==='define' && facial && targets.some(x=>x.id==='skin')){
    paint('facialApproach','skin');return;
   }
-  paint('workspace',host.recall('candle01:active'));return;
+  const last=host.recall('candle01:active');
+  paint('workspace',targets.some(t=>t.id===last)?last:targets[0].id);return;
  }
  if(cmd==='menu-category'){paint('menuCategory',id);return}
  if(cmd==='price-service'){paint('value',id);return}
@@ -578,7 +590,12 @@ layer.addEventListener('click',ev=>{
  }
  if(cmd==='first-product'){
   const target=M.productTargets(M.vision()).find(x=>x.service===active);
-  paint(target?'personalize':'define',target?.id);return;
+  paint(target?.id==='skin' && workspace && facial?'facialApproach':target?'personalize':'define',target?.id);return;
+ }
+ if(cmd==='explore-treatment'){
+  const v=M.vision(), t=M.find(v,id);
+  if(t)paint(workspace && facial && t.service==='skin' && t.group==='skincare'?'facialApproach':'personalize',t.id);
+  return;
  }
  if(cmd==='intent'){
   const split=id.lastIndexOf('|'),key=id.slice(0,split),value=id.slice(split+1);
@@ -630,6 +647,12 @@ layer.addEventListener('click',ev=>{
  if(stages.includes(cmd)&&cmd!=='celebrate'){paint(cmd,cmd==='personalize'?host.recall('candle01:active'):'',cmd==='define'||cmd==='welcome');return}
 });
 layer.addEventListener('submit',ev=>{
+ const product=ev.target.closest('[data-service-product]');
+ if(product && page.contains(product)){
+  ev.preventDefault();
+  if(collectOwnProduct(product.dataset.serviceProduct,product)){product.reset();product.closest('details').open=false;updateVisionCount(M.vision());product.closest('details').querySelector('summary').focus()}
+  return;
+ }
  const choice=ev.target.closest('[data-choice-form]');
  if(choice){
   ev.preventDefault();if(!page.contains(choice)||!host.canWrite()||!choice.reportValidity())return;

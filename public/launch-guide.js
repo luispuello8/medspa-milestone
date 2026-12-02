@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.19'; // Read-only monthly menu revenue. Saved plan format stays at 4.
+  var VERSION = '1.7.20'; // Chemical peel preferences now share the existing professional peel shelf.
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var AREA_PACE_DAYS = 14; // how long one open candle usually takes, for the honest read of her opening date (companion.js says "about two weeks each")
   var arr = function (v) { return Array.isArray(v) ? v : []; };
@@ -149,6 +149,11 @@
       if (x.later === true) out.later = true; if (x.owned === true) out.owned = true; if (x.own === true) out.own = true;
       if (Object.keys(out).length) p.prefer[key] = out;
     });
+    // Before chemical peels had a brand shelf, her own name and "later" choice used the service key.
+    if (p.prefer.peels) {
+      p.prefer['peel-stock'] = Object.assign({}, p.prefer.peels, p.prefer['peel-stock']);
+      delete p.prefer.peels;
+    }
     // What she plans to charge. Her numbers only: nothing here is suggested by us.
     Object.keys(obj(r.prices)).slice(0, 30).forEach(function (key) {
       var x = obj(r.prices[key]), a = amount(x.amount), mins = minutes(x.minutes), out = {};

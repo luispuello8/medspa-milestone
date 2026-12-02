@@ -52,7 +52,7 @@ async function walk(name, viewport, phone) {
   try {
     const v = async (action, id) => { await page.locator('.mmv-page [data-v-action="' + action + '"]' + (id ? '[data-v-id="' + id + '"]' : '')).first().click(); await wait(page, 900); };
     await v('know'); await snap('imagine', 'Imagine: what would you love to offer', true);
-    await v('service', 'body'); await v('intent', 'trt:muscle-stimulation|open'); await snap('imagine-body', 'Imagine: Body treatments, muscle stimulation opening with', true);
+    await v('service', 'body'); await page.getByLabel('Timing for Muscle stimulation').selectOption('open'); await snap('imagine-body', 'Imagine: Body treatments, muscle stimulation opening with', true);
     await v('target', 'trt:muscle-stimulation'); await snap('personalize-unresearched', 'Personalize: muscle stimulation, not researched', true);
     const costs = page.locator('.mmv-page details').filter({ has: page.locator('[data-v-action="plan-cost"]') }).first();
     await costs.locator('summary').click(); await wait(page, 300); await v('plan-cost', 'plan:trt:muscle-stimulation');

@@ -34,6 +34,19 @@ test('monthly revenue uses saved prices and temporary sales counts without chang
   for (const count of [1.5, 100000, Infinity]) assert.equal(G.scenario(input(p), { visits: { 'off:1': count } }).monthly, 0);
 });
 const EXFOLIANT = K.brands.find(b => b.id === 'brand:face-reality').offers.find(o => o.category === 'exfoliant').id;
+test('an older chemical peel preference survives the professional peel shelf and stays private', () => {
+  const older = G.setIntent({}, K, 'peels', 'open', D);
+  older.prefer.peels = { other: 'My supplier', later: true };
+  const read = p => G.build(input(p)).vision.services.find(s => s.id === 'peels');
+  assert.equal(read(older).picks.other, 'My supplier');
+  assert.equal(read(older).group, 'peel-stock');
+  const updated = G.setPreference(older, K, 'peels', { brands: ['brand:vi-peel'] }, D);
+  assert.equal(read(updated).picks.brands[0].id, 'brand:vi-peel');
+  assert.equal(read(updated).picks.other, 'My supplier');
+  assert.equal(read(updated).picks.later, true);
+  assert.equal(updated.prefer.peels, undefined);
+  assert.ok(!JSON.stringify(G.shareable(updated)).includes('My supplier'));
+});
 const ideas = (p, opts = { service: 'skin' }) => G.suggestions(input(p), opts);
 const one = (p, id) => G.build(input(p)).vision.offerings.find(o => o.id === id);
 const item = (p, id) => G.build(input(p)).vision.collection.byService.skin.items.find(i => i.id === id);

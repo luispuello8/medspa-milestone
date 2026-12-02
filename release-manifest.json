@@ -16,6 +16,29 @@
   },
   "builds": [
     {
+      "build": 23,
+      "date": "2026-12-01",
+      "by": "ChatGPT",
+      "title": "All six opening services, from selection to a saved menu",
+      "review": "founder",
+      "engine": "1.7.20",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-01.library.13",
+      "whatsNew": [
+        "Explore all six service categories with illustrated treatment choices, device cards and menu previews.",
+        "Chemical peels now opens its three professional lines. Injectables, laser and body services lead to their individual treatment choices.",
+        "Tap a service in the saved vision to edit it. Menu previews and packages carry pictures from the selected services."
+      ],
+      "toTest": [
+        "Go down the six Services cards, open their options, and choose the treatments or brands you want.",
+        "Complete your vision, open My Menu, save a priced offering and check its monthly sales in Money."
+      ],
+      "known": [
+        "Treatment illustrations identify the service when an exact manufacturer image is unavailable.",
+        "Unpublished professional prices need a supplier quote. Suggestions from collected ingredients currently cover facials. Every selected category supports custom menu offers."
+      ]
+    },
+    {
       "build": 22,
       "date": "2026-12-01",
       "by": "ChatGPT",
