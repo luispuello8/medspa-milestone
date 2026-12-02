@@ -199,17 +199,29 @@ function prefAction(cmd,id){
 }
 layer.addEventListener('click',ev=>{
  if(ev.target.closest('[data-vision-preview]')?.hasAttribute?.('data-vision-preview')){
-  let savedBatch=1;
-  const snapshot=()=>V.collection(M.vision(),facial?.savedSkincare(savedBatch,stage==='facialDiscovery'));
+  const shelfState={batch:1,category:'',layout:'list'};
+  const savedShelf=()=>facial?.savedSkincare(shelfState,stage==='facialDiscovery');
+  const snapshot=()=>V.collection(M.vision(),savedShelf());
   const sheet=host.openSheet('My collection',snapshot(),true);
   const contents=sheet.querySelector('.c-sheet-body');
   sheet.addEventListener('click',event=>{
    const item=event.target.closest('[data-v-action]');if(!item)return;
    const {vAction:cmd,vId:id}=item.dataset;
+   if(cmd==='collection-category'||cmd==='collection-layout'){
+    if(cmd==='collection-category'){shelfState.category=id;shelfState.batch=1;}
+    else shelfState.layout=id;
+    const section=item.closest('.fd-saved');
+    const expanded=new Set(Array.from(section.querySelectorAll('details[open]'),d=>d.dataset.savedId));
+    section.outerHTML=savedShelf();
+    const shelf=contents.querySelector('.fd-saved');
+    shelf.querySelectorAll('details').forEach(d=>{d.open=expanded.has(d.dataset.savedId)});
+    shelf.querySelector('[data-v-action="'+cmd+'"][aria-pressed="true"]')?.focus({preventScroll:true});
+    return;
+   }
    if(cmd==='collection-more'){
     const section=item.closest('.fd-saved');
     const hidden=Array.from(section.querySelectorAll('details[hidden]'));
-    savedBatch++;
+    shelfState.batch++;
     hidden.slice(0,facial.pageSize).forEach(d=>{d.hidden=false});
     hidden[0]?.querySelector('summary').focus();
     if(hidden.length<=facial.pageSize)item.remove();

@@ -88,11 +88,18 @@
         (path.id === 'hands-on' ? '' : devices(catalog)) +
         action('Continue planning my services', 'facial-continue', '', { primary: true }) + '</div>';
     }
-    function savedSkincare(batch,showEmpty) {
+    function savedSkincare({batch,category:chosen,layout},showEmpty) {
       const items=host.discover({service:'skin',approaches:['hands-on']}).items.filter(item=>item.collected && isSkincareProduct(item));
       if(!items.length && !showEmpty)return '';
       const limit=batch*pageSize;
-      const rows=items.map((item,index)=>{
+      const counts=new Map();
+      const keyOf=item=>item.category || item.productKind;
+      for(const item of items)counts.set(keyOf(item),(counts.get(keyOf(item))||0)+1);
+      const filter=(label,id,count)=>action(label+' ('+count+')','collection-category',id,{pressed:id===chosen});
+      const filters=counts.size>1 ? '<div class="fd-shelf-filters" role="group" aria-label="Filter saved skincare">'+filter('All','',items.length)+
+        Array.from(counts,([key,count])=>filter(kindLabels[key]||key,key,count)).join('')+'</div>' : '';
+      const matching=items.filter(item=>!chosen || keyOf(item)===chosen);
+      const rows=matching.map((item,index)=>{
         const category=item.category || item.productKind;
         const iconKey=({moisturiser:'mask',bundle:'kit'})[category] || category;
         const thumb=item.image && item.image.kind!=='brand_mark' && ['own','reviewed'].includes(item.image.rights) ? pic(item) :
@@ -105,13 +112,19 @@
           '<p class="fd-other-price">'+e(offerPrice({amount:item.price.amount,priceKind:item.price.kind,per:item.price.per}))+'</p>';
         return '<details class="fd-saved-item" data-saved-id="'+e(item.id)+'"'+(index>=limit?' hidden':'')+'><summary>'+
           '<span class="fd-category-icon" data-category="'+e(iconKey)+'" aria-hidden="true">'+thumb+'</span>'+
-          '<span class="fd-saved-name"><small>'+e(item.brandName)+'</small><strong>'+e(item.name)+'</strong>'+(meta?'<span>'+e(meta)+'</span>':'')+'</span></summary>'+
-          '<div class="fd-saved-body">'+price+components.staleNote(item.priceStale,item.checkedOn,'Price')+
-          '<div class="fd-saved-source">'+source(item.source,'Official product page',item.checkedOn)+'</div></div></details>';
+          '<span class="fd-saved-name"><small>'+e(item.brandName)+'</small><strong>'+e(item.name)+'</strong>'+(meta?'<span>'+e(meta)+'</span>':'')+'</span>'+
+          (item.price.reference && item.price.amount!=null?'<span class="fd-summary-price"><small>Retail</small>'+e(components.money(item.price.amount))+'</span>':'')+'</summary>'+
+          '<div class="fd-saved-body">'+(item.purpose?'<p class="fd-product-purpose">'+e(item.purpose.length===110 && !/[.!?]$/.test(item.purpose)?item.purpose.replace(/\s+\S*$/,'')+'…':item.purpose)+'</p>':'')+
+          '<div class="fd-price-details">'+price+components.staleNote(item.priceStale,item.checkedOn,'Price')+
+          '<div class="fd-saved-source">'+source(item.source,'Official product page',item.checkedOn)+'</div></div></div></details>';
       }).join('');
-      return '<section class="fd-saved" aria-label="Saved skincare"><header><h2>Saved skincare</h2><span>'+items.length+'</span></header>'+
-        (rows || '<p>Products you collect while exploring Facials will appear here.</p>')+
-        (items.length>limit?action('See more','collection-more'):'')+'</section>';
+      const layouts=items.length>1?'<div class="fd-layout-options" role="group" aria-label="Collection layout">'+
+        action('List','collection-layout','list',{pressed:layout==='list'})+action('Grid','collection-layout','grid',{pressed:layout==='grid'})+'</div>':'';
+      return '<section class="fd-saved" aria-label="Saved skincare" data-layout="'+e(layout)+'"><header><h2>Saved skincare</h2><span>'+items.length+'</span>'+
+        '<p>The products you’ve collected for your treatments.</p></header>'+
+        (filters||layouts?'<div class="fd-shelf-tools">'+filters+layouts+'</div>':'')+
+        (rows?'<div class="fd-saved-list">'+rows+'</div>':'<p>Products you collect while exploring Facials will appear here.</p>')+
+        (matching.length>limit?action('See more','collection-more'):'')+'</section>';
     }
     return { approach, discovery, savedSkincare, pageSize, collectButton, collectLabel };
   }

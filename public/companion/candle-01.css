@@ -461,6 +461,54 @@
 .fd-saved-source {display: flex; flex-wrap: wrap; gap: 2px 12px; justify-content: space-between; align-items: center;}
 .fd-saved-source .mmv-source {padding-block: 6px; color: #794258; font-size: 12px; text-underline-offset: 3px;}
 .fd-saved-source .mmv-date {font-size: 11px;}
+.fd-saved-list,.fd-price-details {display: grid; gap: 7px; min-width: 0;}
+.fd-saved header > p,.fd-product-purpose,.fd-summary-price,.fd-layout-options {display: none;}
+.fd-shelf-tools:has(.fd-layout-options:only-child) {display: none;}
+.fd-shelf-filters,.fd-layout-options {gap: 6px;}
+.fd-shelf-filters {display: flex; overflow-x: auto; padding: 4px 2px;}
+.fd-shelf-filters .mmv-button,.fd-layout-options .mmv-button {
+  margin: 0; padding: 6px 12px; min-height: 36px; width: auto; white-space: nowrap;
+  border-radius: 24px; font-size: 12px; font-weight: 600; background: #fffdf9; color: #624650;
+}
+.fd-shelf-tools button[aria-pressed=true] {background: #80455e; color: white; border-color: #80455e;}
+@media (min-width: 900px) {
+  .c-layer.is-sheet .c-panel:has(.fd-saved) {width: min(1110px,calc(100vw - 80px)); max-height: calc(100dvh - 64px);}
+  .c-sheet-body:has(.fd-saved) {padding: 0 26px 24px;}
+  .mmv-snapshot:has(.fd-saved) {padding: 0; gap: 16px;}
+  .mmv-snapshot:has(.fd-saved) .fd-collection-head {gap: 6px;}
+  .mmv-snapshot:has(.fd-saved) .fd-collection-head .mmv-kicker {display: none;}
+  .mmv-snapshot:has(.fd-saved) .fd-collection-head h1 {font: 600 14px var(--sans); letter-spacing: 0;}
+  .fd-saved {gap: 13px;}
+  .fd-saved header {
+    display: grid; grid-template-columns: auto 1fr; justify-content: start; align-content: center;
+    gap: 6px 10px; min-height: 110px; padding: 20px 26px; border-radius: 17px;
+    background: linear-gradient(90deg,#f8eee7 35%,#f8eee7ea 55%,#f8eee700 80%),url('/images/candle-01/illustrations/skincare.webp') right 45% / 45% auto no-repeat,#f8eee7;
+  }
+  .fd-saved header h2 {font: 500 36px/1.08 var(--serif); letter-spacing: -.03em;}
+  .fd-saved header > span {justify-self: start; background: #fffaf5;}
+  .fd-saved header > p {display: block; grid-column: 1/-1; color: #6b5752;}
+  .fd-shelf-tools,.fd-shelf-tools:has(.fd-layout-options:only-child) {display: flex; align-items: center; justify-content: space-between; gap: 12px;}
+  .fd-shelf-filters {flex-wrap: wrap; overflow: visible;}
+  .fd-layout-options {display: flex; margin-left: auto;}
+  .fd-saved-list {gap: 9px;}
+  .fd-saved-item summary {grid-template-columns: 54px minmax(0,1fr) auto 12px; padding: 9px 18px;}
+  .fd-saved-item summary::after {grid-column: -2;}
+  .fd-saved-name {grid-template-columns: auto 1fr; align-items: baseline; gap: 3px 12px;}
+  .fd-saved-name > span {grid-column: 1/-1;}
+  .fd-summary-price {display: block; text-align: right; font: 600 18px var(--serif);}
+  .fd-summary-price small {font: 500 10px var(--sans);}
+  .fd-saved-item[open] .fd-summary-price {visibility: hidden;}
+  .fd-saved-item[open] .fd-saved-name {display: grid; grid-template-columns: 1fr;}
+  .fd-saved-item[open] .fd-saved-name strong {font-size: 25px;}
+  .fd-saved-item[open] summary {padding-top: 15px;}
+  .fd-saved-body {grid-template-columns: minmax(0,1fr) minmax(260px,38%); padding: 0 18px 14px 83px; gap: 16px;}
+  .fd-product-purpose {display: block; max-width: 52ch; color: #615451; align-self: center;}
+  .fd-price-details {grid-column: 2; padding-left: 16px; border-left: 1px solid var(--line);}
+  .fd-saved[data-layout=grid] .fd-saved-list {grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start;}
+  .fd-saved[data-layout=grid] .fd-saved-name {grid-template-columns: 1fr;}
+  .fd-saved[data-layout=grid] .fd-saved-body {grid-template-columns: 1fr; padding: 0 18px 14px;}
+  .fd-saved[data-layout=grid] .fd-price-details {grid-column: 1; padding: 0; border: 0;}
+}
 @media(prefers-reduced-motion:no-preference) {
   .fd-saved-item,.fd-saved-item summary::after {transition: border-color 150ms, box-shadow 150ms, transform 150ms;}
 }
