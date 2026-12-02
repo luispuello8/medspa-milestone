@@ -16,6 +16,35 @@
   },
   "builds": [
     {
+      "build": 41,
+      "date": "2026-12-02",
+      "by": "Claude",
+      "title": "A cleaner path from your services to your menu",
+      "review": "founder",
+      "engine": "1.7.24",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.16",
+      "whatsNew": [
+        "Services: tap the plus on a service to add it. Your answer shows as a small label you can tap to change. No more dropdown boxes.",
+        "A service you already answered no longer asks When would you offer this? again.",
+        "Discover: the title is just Facials · Discover, the brands start higher, and product types are one row of four with a filter button for the rest. Inside a brand, tap Change to pick another.",
+        "My service vision now shows each service with what goes into it, labelled the way you would say it: cleanser, enzyme, mask. Add a service takes you back to What would you love to offer.",
+        "My Menu: Add more and Complete my menu, with Ember. Completing now tells you what it did. A service you add is shown to you at the top of your menu."
+      ],
+      "toTest": [
+        "Open the test address on your phone. Services: tap the plus on Chemical peels. Then tap its Opening with label and choose Considering.",
+        "Tap Facials. It should show In your vision with your answer, not ask again. Tap Explore products & equipment, then Hands-on.",
+        "Tap Circadia, then Change, and pick Face Reality. Tap the filter button and pick Serums. Add two or three products.",
+        "Tap Build My Vision (now in the middle). Check Facials shows your products with their type. Tap Make my menu.",
+        "In My Menu, tap Add to menu on Signature Facial, then Complete my menu."
+      ],
+      "known": [
+        "Kits and bundles from Circadia show as Sample kit or Bundle; they carry no description yet.",
+        "Equipment and the other services still use the older product screens. This pass covered the Facials path you reviewed.",
+        "The picture on a product is still the illustration of its type."
+      ]
+    },
+    {
       "build": 40,
       "date": "2026-12-02",
       "by": "Claude",

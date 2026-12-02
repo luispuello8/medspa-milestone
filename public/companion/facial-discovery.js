@@ -72,16 +72,17 @@
       const inBrand = brand ? products.filter(item => item.brand === brand.id) : products;
       const kinds = [...new Set(inBrand.flatMap(components.productTags))];
       if(filter.category && !kinds.includes(filter.category))kinds.push(filter.category);
-      const shortcuts = ['cleanser','enzyme','mask','serum','moisturiser'].filter(tag=>kinds.includes(tag));
-      if(filter.category && !shortcuts.includes(filter.category))shortcuts.push(filter.category);
+      /* One row: All and three types, each its own colour; the filter button opens the rest (the founder, December 2). */
+      const shortcuts = ['cleanser','enzyme','mask','serum','moisturiser'].filter(tag=>kinds.includes(tag)).slice(0,3);
+      if(filter.category && !shortcuts.includes(filter.category))shortcuts.splice(Math.min(shortcuts.length,2),1,filter.category);
       const chips = ['',...shortcuts].map(tag=>action(tag?(kindLabels[tag]||tag):'All','facial-tag',tag,{pressed:tag===(filter.category||'')})).join('');
-      const filters = '<div class="fd-filters"><label>Brand<select aria-label="Brand" data-facial-filter="brand"><option value="">All brands</option>' +
-        brands.map(b => '<option value="' + e(b.id) + '"' + (brand === b ? ' selected' : '') + '>' + e(b.name) + '</option>').join('') +
-        '</select></label><div class="fd-type-filter"><span class="fd-type-label">Product type</span><div class="fd-type-options" role="group" aria-label="Filter by product type">' + chips +
-        '<span class="fd-filter-icon" title="Filter by product type"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 7h8m5 0h5M3 17h3m5 0h10"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>' +
-        '<select aria-label="Category" title="Filter by product type" data-facial-filter="category"><option value="">All categories</option>' +
-        kinds.map(k => '<option value="' + e(k) + '"' + (k === filter.category ? ' selected' : '') + '>' + e(kindLabels[k] || k) + '</option>').join('') +
-        '</select></span></div></div></div>';
+      const more = kinds.length > shortcuts.length;
+      const browsing = !brand && !filter.category;
+      const brandBar = browsing ? '' : '<button type="button" class="fd-brand-bar" data-v-action="brand-pick" aria-label="'+e('Brand: '+(brand?brand.name:'All brands')+'. Change')+'">'+
+        (brand?components.brandMark(brand.name):'')+'<span><strong>'+e(brand?brand.name:'All brands')+'</strong><small>'+(brand?inBrand.length+(inBrand.length===1?' product':' products'):brands.length+' brands')+'</small></span><em>Change</em></button>';
+      const filters = '<div class="fd-filters">' + brandBar + '<div class="fd-type-options" role="group" aria-label="Filter by product type">' + chips +
+        (more ? '<button type="button" class="fd-filter-icon" data-v-action="type-pick" aria-label="More product types"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 7h8m5 0h5M3 17h3m5 0h10"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>' : '') +
+        '</div></div>';
       const limit = filter.batch * pageSize;
       const brandList = brands.slice(0,limit).map(b => {
         const count = products.filter(item => item.brand === b.id).length;
@@ -93,12 +94,12 @@
       const items = products.filter(item => (!brand || item.brand === brand.id) && (!filter.category || components.productTags(item).includes(filter.category)));
       const browsingBrands = !brand && !filter.category;
       const total = browsingBrands ? brands.length : items.length;
-      return '<section class="fd-section" aria-label="Professional skincare">' + filters + addOwn(vision, filter, false) +
+      return '<section class="fd-section" aria-label="Professional skincare">' + filters +
         (browsingBrands ? (yours.length ? '<div class="fd-yours"><h2>Your products</h2><div class="fd-items">' + yours.map(ownCard).join('') + '</div></div>' : '') +
           '<div class="fd-brands">' + brandList + '</div>' :
           '<div class="fd-items">' + (items.slice(0,limit).map(catalogCard).join('') ||
-            '<p>Nothing here yet. Add your own product above.</p>') + '</div>') +
-        (total > limit ? action('See more', 'facial-more') : '') + '</section>';
+            '<p>Nothing here yet. Add your own product below.</p>') + '</div>') +
+        (total > limit ? action('See more', 'facial-more') : '') + addOwn(vision, filter, false) + '</section>';
     }
     const deviceLimits=new Map();
     function moreDevices(brand){deviceLimits.set(brand,(deviceLimits.get(brand)||pageSize)+pageSize);}
@@ -119,7 +120,7 @@
       const catalog=host.discover({service:'skin',approaches:[equipment?'device-assisted':'hands-on']}).items;
       const selector='<div class="fd-shelf-switch" role="group" aria-label="Browse facial supplies">'+
         action('Skincare','facial-shelf','skincare',{pressed:!equipment})+action('Equipment','facial-shelf','equipment',{pressed:equipment})+'</div>';
-      return '<div class="mmv-content fd-content">' + heading('Facials · Discover',equipment?'Explore facial technology':'Discover your skincare','')+
+      return '<div class="mmv-content fd-content"><header class="mmv-head fd-head"><h1>Facials <span>· Discover</span></h1></header>'+
         selector+(equipment?devices(catalog):skincare(vision,filter,catalog))+
         action('Continue planning my services', 'facial-continue', '', { text: true }) + '</div>';
     }
@@ -174,7 +175,19 @@
         (matching.length>limit?action('See more','collection-more'):'')+
         '<details class="fd-custom-product fd-own-add"><summary>Add my own product</summary>'+components.ownProductForm({service:'skin',brands:skinBrands(model.vision()),canWrite:host.canWrite()})+'</details></section>';
     }
-    return { approach, discovery, savedSkincare, collectedProducts, pageSize, collectButton, collectLabel, deviceNotes, moreDevices, ownDetail };
+    /* What the pickers offer while she browses: every brand with products, and every type in the brand she is in. */
+    function pickerOptions(vision, filter) {
+      const products = host.discover({service:'skin',approaches:['hands-on']}).items.filter(isSkincareProduct);
+      const brands = (model.group(vision, model.find(vision,'skin'))?.brands || []).filter(b => products.some(item => item.brand === b.id));
+      const inBrand = filter.brand ? products.filter(item => item.brand === filter.brand) : products;
+      const count = n => n + (n === 1 ? ' product' : ' products');
+      const kinds = [...new Set(inBrand.flatMap(components.productTags))].filter(k => k !== 'item');
+      return {
+        brands: [{id:'',label:'All brands',detail:brands.length+' brands'}, ...brands.map(b => ({id:b.id,label:b.name,detail:count(products.filter(item => item.brand === b.id).length),mark:components.brandMark(b.name)}))],
+        types: [{id:'',label:'All types',detail:count(inBrand.length)}, ...kinds.map(k => ({id:k,label:kindLabels[k]||k,detail:count(inBrand.filter(item => components.productTags(item).includes(k)).length),tone:k}))]
+      };
+    }
+    return { approach, discovery, savedSkincare, collectedProducts, pageSize, collectButton, collectLabel, deviceNotes, moreDevices, ownDetail, pickerOptions };
   }
   root.MMFacialDiscovery = { create };
 })(window);

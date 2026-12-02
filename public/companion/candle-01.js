@@ -70,6 +70,27 @@ function collectOwnProduct(service,form){
  if(!added||!host.collectState(added.id)){host.toast('Check the product name and try again.');return ''}
  host.toast('Added to your collection.');return added.id;
 }
+/* One picker for every choice in this flow (when she would offer a service, a brand, a product type): a sheet of rows,
+    the current one checked. It replaces the browser's own dropdowns (the founder, December 2). */
+function choose(title,options,current,onPick){
+ const sheet=host.openSheet(title,'<div class="mm-choices"><h2>'+C.e(title)+'</h2><div role="listbox" aria-label="'+C.e(title)+'">'+options.map(o=>
+  '<button type="button" class="mm-choice" role="option" aria-selected="'+(o.id===current)+'" data-choice="'+C.e(o.id)+'"'+(o.tone?' data-tone="'+C.e(o.tone)+'"':'')+'>'+(o.mark||'<span class="mm-choice-dot" aria-hidden="true"></span>')+
+  '<span><strong>'+C.e(o.label)+'</strong>'+(o.detail?'<small>'+C.e(o.detail)+'</small>':'')+'</span><i aria-hidden="true">'+(o.id===current?'✓':'')+'</i></button>').join('')+'</div></div>');
+ sheet.addEventListener('click',ev=>{const picked=ev.target.closest('[data-choice]');if(picked)host.closeThen(sheet,()=>onPick(picked.dataset.choice))});
+ sheet.querySelector('[aria-selected=true]')?.focus({preventScroll:true});
+}
+const statusChoices=[{id:'open',label:'Opening with',detail:'On your menu the day you open',tone:'open'},{id:'considering',label:'Considering',detail:'You are still deciding',tone:'considering'},{id:'later',label:'For later',detail:'An idea for after you open',tone:'later'},{id:'remove',label:'Not included',detail:'Take it out of your vision',tone:'remove'}];
+function setStatus(id,value,after){
+ const done=()=>{redraw();after?.()};
+ if(value==='remove'){guarded('Remove from your vision?','This removes the selection and its planned treatments. Existing orders and spending stay in your plan.','Remove from vision',()=>{M.intent(id,value);done()});return}
+ M.intent(id,value);done();
+}
+/* Her vision as her world: each service in it with what she saved for it, and anything saved for a service no longer in it. */
+function visionWorld(v){
+ const inVision=v.services.filter(s=>s.inVision),ids=new Set(inVision.map(s=>s.id));
+ const withKind=sid=>{const kinds=new Map(host.discover({service:sid}).items.map(i=>[i.id,i.productKind||'']));return (v.collection.byService[sid]?.items||[]).map(i=>({...i,productKind:kinds.get(i.id)||''}))};
+ return [inVision.map(s=>({service:s,items:withKind(s.id)})),Object.keys(v.collection.byService).filter(sid=>!ids.has(sid)).flatMap(withKind)];
+}
 let visionReturn=null;
 function visionButton(id){
  return '<button type="button" class="mmv-vision-pill" data-open-vision aria-label="Build My Vision" aria-describedby="'+id+'"><img src="/images/ember/default.svg" alt="" width="33" height="35"><span>Build My Vision</span><span id="'+id+'" data-vision-count role="status"></span></button>';
@@ -140,7 +161,7 @@ function paint(next,id,back=false,keepScroll=false){
     litId:'menu',kicker:'Candle 01 complete',heading:'Your vision is saved.',
     description:'Let’s turn your picks into services your clients can book.',road:host.logic.road(host.guide()),guided:true,
     actions:C.action('Open My Menu','open-menu','',{primary:true})+C.action('Maybe later','pause','',{text:true})
-   }):stage==='offerings'?root.MMFacialDraft.menu(v,C,savedPicks(v)):stage==='facialApproach'?facial.approach():
+   }):stage==='offerings'?root.MMFacialDraft.menu(v,C,...visionWorld(v)):stage==='facialApproach'?facial.approach():
    stage==='facialDiscovery'?facial.discovery(v,filter):V.render(stage,v,active,productBrand,modelId,reviewSection,!!collectionEdit,selectionWorkspace);
  if(same&&keepScroll){
   const top=page.scrollTop,rail=page.querySelector('.mmv-rail'),left=rail?.scrollLeft||0,focus=root.document.activeElement;
@@ -415,6 +436,11 @@ layer.addEventListener('click',ev=>{
   }
   workspace?.querySelector('.mmv-vision-pill')?.focus({preventScroll:true});return;
  }
+ if(cmd==='world-add'){
+  /* From her vision, straight to what that service can use. */
+  const target=M.productTargets(M.vision()).find(x=>x.service===id);
+  paint(target?.id==='skin' && workspace && facial?(filter.path?'facialDiscovery':'facialApproach'):target?'personalize':'service',target?.id||id);return;
+ }
  if(cmd==='manage-device'){
   const device=savedPicks(M.vision()).find(p=>p.id===id);
   if(device?.need)host.openNeed(device.need);
@@ -622,6 +648,27 @@ layer.addEventListener('click',ev=>{
   const v=M.vision(), t=M.find(v,id);
   if(t)paint(workspace && facial && t.service==='skin' && t.group==='skincare'?'facialApproach':'personalize',t.id);
   return;
+ }
+ if(cmd==='status-add'){
+  if(!host.canWrite())return;
+  const name=M.vision().services.find(s=>s.id===id)?.name||'Service';
+  M.intent(id,'open');redraw();host.toast(name+' added to your vision.');
+  page.querySelector('[data-v-action="status"][data-v-id="'+root.CSS.escape(id)+'"]')?.focus({preventScroll:true});return;
+ }
+ if(cmd==='status'){
+  if(!host.canWrite())return;
+  const v=M.vision(),s=v.services.find(x=>x.id===id);if(!s)return;
+  choose('When would you offer '+s.name.toLowerCase()+'?',statusChoices,s.inVision?s.intent:'remove',value=>{
+   if(value!==(s.inVision?s.intent:'remove'))setStatus(id,value,()=>(page.querySelector('[data-v-action="status"][data-v-id="'+root.CSS.escape(id)+'"]')||page.querySelector('[data-v-action="status-add"][data-v-id="'+root.CSS.escape(id)+'"]'))?.focus({preventScroll:true}));
+  });return;
+ }
+ if(stage==='facialDiscovery' && (cmd==='brand-pick'||cmd==='type-pick')){
+  const options=facial.pickerOptions(M.vision(),filter),brands=cmd==='brand-pick';
+  choose(brands?'Choose a brand':'Product type',brands?options.brands:options.types,brands?filter.brand:filter.category,value=>{
+   if(brands){filter.brand=value;filter.category=''}else filter.category=value;
+   filter.batch=1;redraw();
+   page.querySelector(brands?'[data-v-action="brand-pick"],.fd-brand':'.fd-type-options [aria-pressed=true]')?.focus({preventScroll:true});
+  });return;
  }
  if(cmd==='intent'){
   const split=id.lastIndexOf('|'),key=id.slice(0,split),value=id.slice(split+1);

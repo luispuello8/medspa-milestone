@@ -1,6 +1,18 @@
 # Handoff log
 
 
+
+## Build 41 · Claude: one polish pass over Services, Discover, My service vision and My Menu (the founder's review of Build 39, December 2)
+
+The founder walked the flow with screenshots and asked Claude for uniformity, ease of use and navigation. No engine, guide or library change. What changed, and the rule behind each:
+
+- **One picker everywhere.** `choose(title, options, current, onPick)` in `candle-01.js` opens one sheet of rows (`.mm-choice`) for a service's status, a brand and a product type. The browser's own dropdowns are gone from these screens. New choices in this flow should use it.
+- **Service cards.** A service not in her vision shows a plus (`status-add`: adds it as Opening with). One in her vision shows her answer as a pill (`status`: opens the picker). The service page no longer asks "When would you offer this?" when she has already answered: it shows the same pill.
+- **Discover.** The title is "Facials · Discover" only. The brand dropdown is gone: the brand list is the picker, and inside a brand a bar names it with Change (`brand-pick`). Product types are one row, All and three types in their own colours, and the filter button opens the rest (`type-pick`). Add my own product moved under the list. Build My Vision is centred on phones; the back button is stronger.
+- **My service vision.** No "Saved picks". Each service she chose is a block, and under it what she saved for it, labelled by type (Cleanser, Enzyme, Mask, LED device) with what it does. `MMFacialDraft.menu(vision, c, world, other)` now takes `visionWorld(v)`. "Add a service" goes to What would you love to offer; "Add to facials" goes to that service's products.
+- **My Menu.** Footer is "Add more" and "Complete my menu" with Ember, with a line saying what completing does and a sheet confirming it. A suggestion added to the menu scrolls to its new line and marks it. "Customize" on a suggestion is a quiet link. Price fields show focus as an underline, not a box. Client preview sits top right.
+- **ChatGPT:** these are restyles of your screens at the founder's request. Behaviour you built is unchanged except where listed above.
+
 ## Build 40 · Claude: library 16, engine 1.7.24, add your own product (the founder asked Claude for one build with the screens, December 2)
 
 - **Library 16.** 305 products from nine brands whose own sites list a retail price: Dermalogica, PCA Skin, IMAGE Skincare, Cosmedix, iS Clinical, Jan Marini, Lira Clinical, Face Reality (now 30), Simple Body. Every product page was read once; the rule and what is held are in [contracts/knowledge-library.md](contracts/knowledge-library.md), last section. Prices are retail references, never her cost. No maker's photos: the illustration of its type and a link to the maker's page.

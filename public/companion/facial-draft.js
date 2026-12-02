@@ -10,44 +10,53 @@
     return '<button type="button" class="fa-swipe-action" tabindex="-1" aria-hidden="true"'+attrs+'>'+label+'</button>'+
       '<div class="fa-swipe-face">'+body+'<button type="button" class="fa-dismiss"'+attrs+'><span aria-hidden="true">'+(manage?'›':'×')+'</span></button></div>';
   }
-  function menu(vision,c,picks){
+  /* My service vision (Build 41): her world as she is creating it. Each service she chose, and under it what goes into
+     it, named the way an esthetician would: a cleanser, an enzyme, an LED device, and what each one does. Nothing here is
+     a purchase, so nothing reads like a cart. `world` is [{ service, items }], and `other` is anything saved for a service
+     that is no longer in her vision. */
+  const typeNames={cleanser:'Cleanser',exfoliant:'Exfoliant',mask:'Mask',serum:'Serum',moisturiser:'Moisturizer',spf:'SPF',treatment:'Treatment',activator:'Activator',tool:'Tool',consumable:'Supply',kit:'Kit',program:'Training',sample:'Sample kit',bundle:'Bundle',line:'Product line'};
+  const deviceNames={led:'LED device',hydro:'Hydrodermabrasion device','micro-device':'Microneedling device'};
+  function typeOf(p){
+    if(p.kind==='system')return {key:'device',label:deviceNames[p.need]||'Device'};
+    if((p.tags||[]).includes('enzyme'))return {key:'enzyme',label:p.category==='mask'?'Enzyme mask':'Enzyme'};
+    const key=p.category||p.productKind||'';
+    return {key:key||'product',label:typeNames[key]||(p.custom?'Your product':'Product')};
+  }
+  function menu(vision,c,world,other=[]){
     const services=vision.services.filter(s=>s.inVision);
-    const serviceRows=services.map(s=>{
-      const choices=s.treatments.filter(t=>t.selected).map(t=>t.name);
-      const intent={open:'Planned for opening',considering:'Considering',later:'For later'}[s.intent];
-      const preferences=[...(s.prefers||[]),...s.treatments.filter(t=>t.selected).flatMap(t=>t.prefers||[])];
-      const body='<button type="button" class="fa-service-summary" data-v-action="service" data-v-id="'+c.e(s.id)+'" aria-label="Edit '+c.e(s.name)+'">'+c.pic(s)+'<span><strong>'+c.e(s.name)+'</strong><small>'+c.e([intent,...choices,...new Set(preferences)].filter(Boolean).join(' · '))+'</small></span><span class="fa-cart-edit">Edit</span></button>';
-      return '<div class="fa-swipe fa-service-pick">'+swipeContent(c,s.id,s.name,body,'remove-vision-service')+'</div>';
-    }).join('');
+    const count=world.reduce((n,w)=>n+w.items.length,0)+other.length;
     let usesIllustration=false;
-    function pickList(kind,title){
-      const list=picks.filter(p=>p.kind===kind);
-      if(!list.length)return '';
-      const tiles=list.map(p=>{
-        const name=p.name||'Unavailable item';
-        if(c.visualLabel(p)==='Illustration only')usesIllustration=true;
-        const brand=p.brandName?'<small class="fa-pick-brand">'+c.e(p.brandName)+'</small>':'';
-        const body='<span class="fa-pick-thumb" aria-hidden="true">'+c.pic(p)+'</span><span>'+brand+'<strong>'+c.e(name)+'</strong>'+(p.unavailable?'<small>Unavailable</small>':'')+
-          vision.offerings.filter(o=>(p.usedBy||[]).includes(o.id)).map(o=>'<small>Used by '+c.e(o.label)+'</small>').join('')+'</span>';
-        const manage=kind==='system' && !['shortlisted','preferred'].includes(p.state);
-        return '<li class="fa-swipe" data-pick-id="'+c.e(p.id)+'" title="'+c.e(name)+'">'+swipeContent(c,p.id,name,body,manage?'manage-device':'remove-vision-pick',manage)+'</li>';
-      }).join('');
-      return '<section class="fa-pick-group"><h3>'+title+' <small>'+list.length+'</small></h3><ul>'+tiles+'</ul></section>';
+    function pickRow(p){
+      const name=p.name||'Unavailable item',type=typeOf(p);
+      if(c.visualLabel(p)==='Illustration only')usesIllustration=true;
+      const does=p.purpose&&p.purpose.length===110&&!/[.!?…]$/.test(p.purpose)?p.purpose.replace(/\s+\S*$/,'')+'…':p.purpose||'';
+      const body='<span class="fa-pick-thumb" aria-hidden="true">'+c.pic(p)+'</span><span><small class="fa-pick-type" data-type="'+c.e(type.key)+'"><b>'+c.e(type.label)+'</b>'+(p.brandName?' · '+c.e(p.brandName):'')+'</small><strong>'+c.e(name)+'</strong>'+
+        (does?'<small class="fa-pick-does">'+c.e(does)+'</small>':'')+(p.unavailable?'<small>Unavailable</small>':'')+
+        vision.offerings.filter(o=>(p.usedBy||[]).includes(o.id)).map(o=>'<small>Used by '+c.e(o.label)+'</small>').join('')+'</span>';
+      const manage=p.kind==='system' && !['shortlisted','preferred'].includes(p.state);
+      return '<li class="fa-swipe" data-pick-id="'+c.e(p.id)+'" title="'+c.e(name)+'">'+swipeContent(c,p.id,name,body,manage?'manage-device':'remove-vision-pick',manage)+'</li>';
     }
+    const blocks=world.map(({service:s,items})=>{
+      const choices=s.treatments.filter(t=>t.selected).map(t=>t.name);
+      const intent={open:'Opening with',considering:'Considering',later:'For later'}[s.intent];
+      const body='<button type="button" class="fa-service-summary" data-v-action="service" data-v-id="'+c.e(s.id)+'" aria-label="Edit '+c.e(s.name)+'">'+c.pic(s)+'<span><strong>'+c.e(s.name)+'</strong><small>'+c.e([intent,...choices].filter(Boolean).join(' · '))+'</small></span><span class="fa-cart-edit">Edit</span></button>';
+      return '<section class="fa-world" data-world="'+c.e(s.id)+'"><div class="fa-swipe fa-service-pick">'+swipeContent(c,s.id,s.name,body,'remove-vision-service')+'</div>'+
+        (items.length?'<ul class="fa-world-items">'+items.map(pickRow).join('')+'</ul>':'<p class="fa-world-empty">Nothing chosen for '+c.e(s.name.toLowerCase())+' yet.</p>')+
+        '<button type="button" class="fa-world-add" data-v-action="world-add" data-v-id="'+c.e(s.id)+'"><span aria-hidden="true">+</span> '+c.e(items.length?'Add to '+s.name.toLowerCase():'Explore products & equipment')+'</button></section>';
+    }).join('');
+    const extra=other.length?'<section class="fa-world"><h3 class="fa-world-other">Also saved</h3><ul class="fa-world-items">'+other.map(pickRow).join('')+'</ul></section>':'';
     const hasMenu=vision.offerings.length>0;
     const primary=vision.saved || vision.canSave
       ? c.action(hasMenu?'Open my menu':'Make my menu',vision.saved?'open-menu':'complete','',{primary:true})
       : c.action('Choose a service','define','',{primary:true});
-    return '<div class="mmv-content fa-menu fa-cart"><header class="mmv-head"><p class="mmv-kicker">Candle 01 · Services</p><h1>My service vision</h1></header>'+
-      '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Your selections"><div class="fa-cart-heading"><h2>Your services <small>'+services.length+'</small></h2>'+
-      (services.length<vision.services.length?c.action('＋ Add a service','define','',{text:true}):'')+'</div>'+
-      (serviceRows||'<p>Choose the first service you want to offer.</p>')+
-      '<div class="fa-cart-heading"><h2>Saved picks <small>'+picks.length+'</small></h2>'+
-      '<button type="button" class="mmv-text" data-vision-preview>Edit picks</button></div>'+
-      (picks.length?pickList('product','Products')+pickList('system','Equipment')+(usesIllustration?'<small class="fa-pick-caption">Includes category illustrations</small>':''):'<p>Your saved products and equipment will appear here.</p>')+'</section>'+
-      '<aside class="fa-cart-summary"><h2>Your menu</h2><dl><div><dt>Services selected</dt><dd>'+services.length+'</dd></div><div><dt>Saved picks</dt><dd>'+picks.length+'</dd></div></dl>'+
-      '<p>Use these selections to build your treatments and set your client prices.</p>'+primary+
-      (services.length||picks.length?c.action('＋ Add more','vision-return'):'')+'</aside></div>'+
+    return '<div class="mmv-content fa-menu fa-cart"><header class="mmv-head"><p class="mmv-kicker">Candle 01 · Services</p><h1>My service vision</h1><p>The services you are dreaming up, and what goes into each. Nothing here is a purchase.</p></header>'+
+      '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Your vision">'+
+      (blocks||'<p>Choose the first service you want to offer.</p>')+extra+
+      (usesIllustration?'<small class="fa-pick-caption">Pictures show the type of product, not the product itself.</small>':'')+
+      (count?'<button type="button" class="mmv-text fa-world-manage" data-vision-preview>Manage my collection</button>':'')+'</section>'+
+      '<aside class="fa-cart-summary"><h2>Your menu</h2><dl><div><dt>Services</dt><dd>'+services.length+'</dd></div><div><dt>Products & equipment</dt><dd>'+count+'</dd></div></dl>'+
+      '<p>Use these to build your treatments and set your client prices.</p>'+primary+
+      c.action(services.length?'＋ Add a service':'＋ Choose a service','define')+'</aside></div>'+
       (vision.saved?c.action('Practice details','review','',{text:true}):'')+'</div>';
   }
 

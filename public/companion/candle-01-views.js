@@ -69,14 +69,14 @@ function kitPreview(v,id){
   '<p class="mmv-muted">This template adds services to your vision. You choose equipment and check its budget impact separately.</p>'+
   foot(k.applied?'Continue with this menu':'Use this menu',k.applied?'define':'apply-kit','kits');
 }
+/* Her answer to "when would you offer this?", shown once chosen and changed in the shared picker sheet (Build 41). */
+const statusPill=(id,name,intent)=>'<button type="button" class="mmv-status-pill" data-intent="'+e(intent)+'" data-v-action="status" data-v-id="'+e(id)+'" aria-label="'+e(name+': '+(intentLabel[intent]||'Not included')+'. Change')+'">'+e(intentLabel[intent]||'Not included')+'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
 function define(v,selectionWorkspace){
  const cards=v.services.map(s=>`<article class="mmv-status-card" data-intent="${e(s.inVision?s.intent:'remove')}">
   <button type="button" class="mmv-status-detail" data-v-action="service" data-v-id="${e(s.id)}" aria-label="Options for ${e(s.name)}">
-   ${scene(s)}<strong>${e(s.name)}</strong><span aria-hidden="true">›</span>
+   ${scene(s)}<strong>${e(s.name)}</strong>${s.inVision?'<span aria-hidden="true">›</span>':''}
   </button>
-  <select class="mmv-status-select" aria-label="Opening plan for ${e(s.name)}" data-v-field="intent" data-v-id="${e(s.id)}">
-   ${Object.entries({remove:'Not included',considering:'Considering',open:'Opening with',later:'For later'}).map(([key,label])=>`<option value="${key}"${key===(s.inVision?s.intent:'remove')?' selected':''}>${label}</option>`).join('')}
-  </select>
+  ${s.inVision?statusPill(s.id,s.name,s.intent):`<button type="button" class="mmv-status-add" data-v-action="status-add" data-v-id="${e(s.id)}" aria-label="Add ${e(s.name)} to my vision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>`}
  </article>`).join('');
  return title('Imagine · 1 of 3','What would you love to offer?',v.services.some(s=>s.fromAssessment)?'Your assessment choices are included.':'Select the services you envision.')+'<p class="mj-count">'+v.services.length+' services · '+v.services.filter(s=>s.inVision).length+' selected</p>'+`<div class="mmv-grid mmv-service-grid">${cards}</div>`+
   foot('Personalize my services','personalize',selectionWorkspace?'':'welcome',!v.canSave);
@@ -110,7 +110,9 @@ function service(v,id){
  }).join('');
  const details='<details class="mmv-sofar"><summary>What this involves</summary><p>'+e(s.needs||'Requirements and purchasing details still need research.')+'</p></details>';
  return '<div class="mmv-service-intro">'+scene(s)+title('Service options',s.name)+'</div>'+
-  '<section class="mmv-service-timing"><h2>When would you offer this?</h2>'+intentions(s.id,s.defaultIntent||s.intent,s.name)+'</section>'+
+  /* She is asked once. With an answer already given (on the card, or here), it is shown and can be changed. */
+  (s.inVision?'<section class="mmv-service-timing mmv-service-status"><span>In your vision</span>'+statusPill(s.id,s.name,s.intent)+'</section>':
+   '<section class="mmv-service-timing"><h2>When would you offer this?</h2>'+intentions(s.id,s.defaultIntent||s.intent,s.name)+'</section>')+
   (options.length?'<details class="mmv-sofar"'+(!s.group?' open':'')+'><summary>Choose a treatment for equipment or supplies</summary>'+specialties+'</details>':'')+
   (s.inVision?'<details class="fd-custom-product fd-own-add"><summary>Add my own product</summary>'+C.ownProductForm({service:s.id,brands:s.id==='skin'?(M.group(v,M.find(v,'skin'))?.brands||[]).map(b=>({id:b.id,name:b.name})):[],canWrite:host.canWrite?.()!==false})+'</details>':'')+
   scopeGuidance(s)+(!s.researched?note('Equipment, scope and prices still need research.'):
