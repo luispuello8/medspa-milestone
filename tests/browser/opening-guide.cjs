@@ -53,6 +53,8 @@ async function journey(browser, embedded) {
   assert.match(await intro.innerText(), embedded ? /North Providence/ : /verified menu price in your state/);
   assert.equal(await intro.getByText('Example', {exact:true}).count(), embedded ? 1 : 0);
   if (embedded) {
+    await intro.locator('.og-example img[src="/images/ember/default.svg"]').evaluate(img => img.decode());
+    assert.match(await intro.locator('.og-photo').getAttribute('src'), /signature-facial/);
     assert.equal(await intro.locator('.og-location').innerText(), 'North Providence, RI');
     assert.equal(await intro.locator('.og-rate strong').innerText(), '$111');
     assert.match(await intro.getByRole('link', {name:'Published menu'}).getAttribute('href'), /^https:/);

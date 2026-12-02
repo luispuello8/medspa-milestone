@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 26,
+      "date": "2026-12-01",
+      "by": "ChatGPT",
+      "title": "Ember marks the opening guide example",
+      "review": "founder",
+      "engine": "1.7.21",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-01.library.13",
+      "whatsNew": [
+        "Ember sits beside Example on the facial card."
+      ],
+      "toTest": [
+        "Open a Rhode Island facial example and check the small Ember in the badge above the treatment photo."
+      ],
+      "known": [
+        "Published menu examples are available for selected services and states."
+      ]
+    },
+    {
       "build": 25,
       "date": "2026-12-01",
       "by": "ChatGPT",
