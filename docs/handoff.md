@@ -2,6 +2,55 @@
 
 
 
+
+## 2026-12-01, Claude: V3 step 4, her offerings (engine 1.7.16, plan format 4, branch `claude/facials-library`)
+
+What clients will book, in her words, built from her collection. For the Assemble screen. Her names stay private, collecting and naming never reach her money, and a package never holds a package.
+
+**Saved plan, level 4** (a plan without offerings keeps its level; a plan above level 4 is never touched): `offerings[]`, up to 24, each `{ id: 'off:n', service, kind, on, name?, approaches?, visit?, uses?, includes?, minutes?, amount?, status }`.
+- `kind`: `treatment`, `enhancement` or `package`; fixed once created.
+- `name`: hers, up to 60 characters, **stripped from the shareable copy**; the engine then labels it from its kind of visit and service ("Hydrating facial treatment", "Facial package").
+- `visit`: the fixed treatment id of that service whose published price examples it may borrow (optional).
+- `uses`: ids from her collection (`prod:`, `my:`) or her equipment planner (a model she preferred, shortlisted, owns or committed to). Unknown ids are dropped on write; **an id she removes later is kept and flagged `missing`**, never silently repaired.
+- `includes`: only on a package; only treatments and enhancements, never a package and never itself; `qty` a whole number from 1 to 20; up to 12 parts.
+- `minutes`, `amount`: as her treatment prices; unset is not zero. **Her prices by treatment (`prices[key]`) are never rewritten.**
+- `status`: `draft` or `ready`. Ready is her word; it says nothing about clearance.
+
+**Writes** (each returns the new plan; a refused write returns it unchanged; the same write twice gives the same plan, byte for byte):
+- `G.setOffering(p, K, patch, asOf)`. No `id`: creates (needs `name`, `service`, `kind`). With `id`: changes only the fields given; a field set to `null` is cleared.
+- `G.removeOffering(p, id, asOf)`. A package that included it keeps the reference, flagged.
+- `G.offeringState(p, id)`: the saved entry or `null`, cheap, for confirming a save before showing it.
+
+**Reads:** `guide.vision.offerings[]`: `{ id, name, label, named, service, kind, approaches, visit, visitName, uses: [{ id, name, kind, state, missing, unavailable, covered, need }], includes: [{ offering, qty, name, kind, missing }], minutes, amount, status, on, evidence: { kind: 'examples', groups } | { kind: 'none' }, dependsOn: [{ need, title, cost }], costing: 'known' | 'incomplete', missing }`. Evidence is given only when the kind of visit matches and the length is within 15 minutes of hers; otherwise `none`, said outright. `guide.vision.menuCounts`: `{ offerings, priced, drafts, packagesUnresolved }`. `G.attention` adds `offering-uses-missing:<id>` and `package-unresolved:<id>`.
+
+**One example end to end, from the engine as it is:**
+
+```
+1. She collects a cleanser and a mask (planned):
+   collect: {"prod:face-reality-ultra-gentle-cleanser":{"on":"2026-12-01","state":"planned","service":"skin"},"prod:face-reality-hydracalm-mask":{"on":"2026-12-01","state":"planned","service":"skin"}}
+2. G.setOffering(p, K, { name: "Signature Hydrating Facial", service: "skin", kind: "treatment", approaches: ["hands-on"], visit: "trt:hydrating", uses: [cleanser, mask], minutes: 60 }, D) saves:
+   {"id":"off:1","service":"skin","kind":"treatment","on":"2026-12-01","name":"Signature Hydrating Facial","approaches":["hands-on"],"visit":"trt:hydrating","uses":["prod:face-reality-ultra-gentle-cleanser","prod:face-reality-hydracalm-mask"],"minutes":60,"status":"draft"}
+3. G.setOffering(p, K, { id: "off:1", amount: 145 }, D) adds her price; G.offeringState(p, "off:1"):
+   {"id":"off:1","service":"skin","kind":"treatment","on":"2026-12-01","name":"Signature Hydrating Facial","approaches":["hands-on"],"visit":"trt:hydrating","uses":["prod:face-reality-ultra-gentle-cleanser","prod:face-reality-hydracalm-mask"],"minutes":60,"amount":145,"status":"draft"}
+4. G.setOffering(p, K, { name: "Glow Series", service: "skin", kind: "package", includes: [{ offering: "off:1", qty: 3 }], amount: 400 }, D) saves:
+   {"id":"off:2","service":"skin","kind":"package","on":"2026-12-01","name":"Glow Series","includes":[{"offering":"off:1","qty":3}],"amount":400,"status":"draft"}
+5. vision.offerings[0] as read (abridged):
+   {"id":"off:1","label":"Signature Hydrating Facial","named":true,"visitName":"Hydrating facial","uses":[["prod:face-reality-ultra-gentle-cleanser","Ultra Gentle Gel Cleanser","planned",false],["prod:face-reality-hydracalm-mask","HydraCalm Mask","planned",false]],"minutes":60,"amount":145,"status":"draft","costing":"incomplete","evidence":"examples","dependsOn":[],"missing":false}
+   vision.offerings[1]: {"id":"off:2","label":"Glow Series","includes":[{"offering":"off:1","qty":3,"name":"Signature Hydrating Facial","kind":"treatment","missing":false}],"amount":400,"missing":false}
+   vision.menuCounts: {"offerings":2,"priced":2,"drafts":2,"packagesUnresolved":0}
+6. She removes the mask from her collection: G.collect(p, K, mask, null, D). The facial keeps the reference and flags it:
+   uses: [["prod:face-reality-ultra-gentle-cleanser","Ultra Gentle Gel Cleanser",false],["prod:face-reality-hydracalm-mask","",true]]  missing: true
+   G.attention(...) includes: ["offering-uses-missing:off:1"]
+7. She removes the facial itself: G.removeOffering(p, "off:1", D). The package keeps the reference, flagged, and her package price stands:
+   includes: [{"offering":"off:1","qty":3,"name":"","kind":"","missing":true}]  amount: 400  menuCounts.packagesUnresolved: 1
+8. The shareable copy drops her names; the engine labels them: [["Hydrating facial treatment",false],["Facial package",false]]
+9. guide.money before and after all of this: known 0, estimated 0 (unchanged)
+```
+
+**Tests:** `tests/offerings.test.mjs` (9); `npm test` 439; guide, knowledge and release checks; the 49 recorded plans build identically apart from the new fields. Internal build 17; not deployed (a separate decision). Library note: four Face Reality names corrected to the brand's own capitalisation (HydraCalm, HydraBalance, ClearDerma, "Face and Body").
+
+**Not in this build:** `setFocus`; more facial lines with published prices (E-46); visit lengths on more menu prices (E-48).
+
 ## 2026-12-01, Claude: V3 step 3, her approach and her collection are saved (engine 1.7.15, plan format 3, branch `claude/facials-library`)
 
 The founder approved the format bump on December 1. ChatGPT asked for the engine, migration and tests; the screens are ChatGPT's.

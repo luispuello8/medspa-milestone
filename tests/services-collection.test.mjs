@@ -17,8 +17,8 @@ const CLEANSER = 'prod:face-reality-ultra-gentle-cleanser', MASK = 'prod:face-re
 const collection = p => G.build(input(p)).vision.collection;
 const item = (p, id) => (collection(p).byService.skin || { items: [] }).items.find(i => i.id === id);
 
-test('the format: her approach and her collection are level 3; an empty plan stays level 1; a newer plan is untouched', () => {
-  assert.equal(G.FORMAT, 3);
+test('the format: her approach and her collection are level 3 (offerings, level 4, came after); an empty plan stays level 1; a newer plan is untouched', () => {
+  assert.equal(G.FORMAT, 4);
   const p = fresh();
   assert.equal(p.v, 1);
   assert.deepEqual([p.collect, p.menu.skin.approaches], [{}, undefined]);
