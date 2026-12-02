@@ -146,14 +146,14 @@ function offerDetails(o,discovery) {
    staleNote(o.stale,o.checkedOn,'Product details')+source(o.source,'Official product page',o.checkedOn)+
    (discovery?discovery.collectButton:'')+'<button class="mmv-button" type="button" data-act="close">'+(discovery?'Back to products':'Back to collection')+'</button></div>';
 }
-function product(o,p) {
- return '<article class="mmv-product">'+pic(o)+'<div><small>'+e(visualLabel(o))+'</small><h3>'+e(o.name)+'</h3><strong class="mmv-price-label">'+e(offerPrice(o))+'</strong>'+
+function product(o,p,brand) {
+ return '<article class="mmv-product">'+pic(o,'skincare',brand.name)+'<div><small>'+e(visualLabel(o))+'</small><h3>'+e(o.name)+'</h3><strong class="mmv-price-label">'+e(offerPrice(o))+'</strong>'+
    staleNote(o.stale,o.checkedOn,'Product details')+action('Product details','offer-detail',o.id,{text:true})+
    action(p.offers.includes(o.id)?'✓ Saved to vision':'+ Save to vision','offer',o.id,{pressed:p.offers.includes(o.id)})+'</div></article>';
 }
-function categoryPicture(record, treatment) {
+function categoryPicture(record, treatment, brand) {
  const specialized = ['micro','hydro','led'].includes(treatment.art);
- return pic(record.art === 'device' && specialized ? {...record,art:treatment.art} : record);
+ return pic(record.art === 'device' && specialized ? {...record,art:treatment.art} : record,'skincare',brand.name);
 }
 function system(o,p,g,x,brand,guide){
  const vm=root.MMVisionMoney, fit=host.fit(g.need,o.id), selected=p.systems.includes(o.id);
@@ -181,7 +181,7 @@ function system(o,p,g,x,brand,guide){
  const kept=selected&&fit?.reason==='over'?vm.note('thoughtful','Saved in your vision. You can review the budget impact anytime.'):'';
  const record=host.knowledge?.catalog?.records?.find(r=>r.id===o.id)||{};
  const details=(caption,content)=>'<details class="mj-section"><summary>'+caption+'</summary>'+content+'</details>';
- return '<article class="mmv-product mj-product-detail">'+(o.image?pic(o):'')+'<div>'+
+ return '<article class="mmv-product mj-product-detail">'+(o.image?pic(o,'device',brand.name):'')+'<div>'+
   '<strong>'+e(systemPrice(o))+'</strong>'+(record.capability?'<p>'+e(record.capability)+'</p>':'')+
   impact+question+field+kept+edit+(!fit&&!budgetMissing?'<p>Budget impact needs confirmation.</p>':'')+
   (selected&&estimate!=null&&(!byQuote||need.buy?.quote!=null)?'<p>Your estimate for '+e(need.title)+' · '+money(estimate)+'</p>':'')+
@@ -242,8 +242,8 @@ function modelData(v,id,modelId){
  if(!brand)return null;
  return {x,g,brand,o:brand.systems.find(o=>o.id===modelId),need:host.guide().shop.needs.find(n=>n.id===g.need)};
 }
-function photo(o,treatment){
- return o.image?pic(o):'<span class="mmv-model-context">'+pic(treatment)+'<small>Treatment illustration</small></span>';
+function photo(o,treatment,brand){
+ return o.image?pic(o,'device',brand.name):'<span class="mmv-model-context">'+pic(treatment,'device',brand.name)+'<small>Treatment illustration</small></span>';
 }
 function shortlistButton(need,id){
  if(!need||need.product?.id===id)return '';
@@ -254,7 +254,7 @@ function modelCard(o,p,g,x,b,guide){
  const need=guide.shop.needs.find(n=>n.id===g.need),fit=host.fit(g.need,o.id);
  const label=fit?root.MMVisionMoney.fitLabel(fit):'';
  return '<article class="mj-model" data-model-name="'+e((b.name+' '+o.name).toLowerCase())+'" data-price-kind="'+e(o.price?.kind||'unknown')+'">'+
-  '<button type="button" class="mj-model-open" data-v-action="explore-model" data-v-id="'+e(o.id)+'">'+photo(o,x)+'<span>'+e(b.name)+'</span><strong>'+e(o.name)+'</strong><small>'+e(systemPrice(o))+'</small></button>'+
+  '<button type="button" class="mj-model-open" data-v-action="explore-model" data-v-id="'+e(o.id)+'">'+photo(o,x,b)+'<span>'+e(b.name)+'</span><strong>'+e(o.name)+'</strong><small>'+e(systemPrice(o))+'</small></button>'+
   (p.systems.includes(o.id)?'<small class="mj-current">✓ '+(p.owned?'Owned':'My preference')+'</small>':'')+
   (label?'<button class="mmv-impact" data-v-action="model-impact" data-v-id="'+e(o.id)+'">'+label+' ›</button>':'')+
   shortlistButton(need,o.id)+'</article>';
@@ -294,7 +294,7 @@ const brandCard=b=>{
  const browse=selected && arr(b.offers).length ? action('View products','brand-products',b.id,{text:true}):'';
  return `<article class="mmv-brand ${selected?'is-selected':''}">
   <button type="button" class="mmv-brand-toggle" data-v-action="brand" data-v-id="${e(b.id)}" aria-pressed="${selected}" aria-label="${e(b.name)}">
-   <span class="mmv-brand-art">${categoryPicture(b,x)}<small>${e(visualLabel(b))}</small></span>
+   <span class="mmv-brand-art">${categoryPicture(b,x,b)}<small>${e(visualLabel(b))}</small></span>
    <span class="mmv-check" aria-hidden="true">${selected?'✓':'+'}</span>${mark(b)}
   </button><div class="mmv-card-copy">${browse}${website(b)}
    ${b.account?'<details class="mmv-evidence"><summary>Account details</summary><p>'+e(b.account)+'</p></details>':''}${staleNote(b.stale,b.checkedOn,'Brand details')}</div></article>`;
@@ -307,7 +307,7 @@ function brandRow(b){
  return `<article class="mmv-brand mmv-brand-row ${selected?'is-selected':''}">
   <button type="button" class="mmv-brand-toggle" data-v-action="brand" data-v-id="${e(b.id)}" aria-pressed="${selected}" aria-label="${e(b.name)}">
    <span class="mmv-row-label">${mark(b)}<small>${selected?'✓ Selected':'+ Select brand'}</small></span>
-   <span class="mmv-row-thumb">${categoryPicture(thumbnail,x)}</span>
+   <span class="mmv-row-thumb">${categoryPicture(thumbnail,x,b)}</span>
   </button>
   <details class="mmv-brand-info"><summary aria-label="Brand details for ${e(b.name)}" title="Brand details"><span aria-hidden="true">ⓘ</span><span class="mmv-sr">Details for ${e(b.name)}</span></summary><div>
    ${website(b)}<small>Medspa Milestone is independent. We don’t resell these brands or have an affiliation with them.</small>${b.account?'<p>'+e(b.account)+'</p>':''}${staleNote(b.stale,b.checkedOn,'Brand details')}
@@ -344,7 +344,7 @@ function brandProducts(v,id,brandId){
  const p=M.preference(v,x);
  return action('‹ Back to brands','back-to-brands',x.id,{text:true})+
   title('Products',brand.name)+treatmentPicker(M.productTargets(v).some(t=>t.id===x.id)?M.productTargets(v):[x,...M.productTargets(v)],x,g,p)+
-  '<div class="mmv-package-list">'+arr(brand.offers).map(o=>product(o,p)).join('')+'</div>'+
+  '<div class="mmv-package-list">'+arr(brand.offers).map(o=>product(o,p,brand)).join('')+'</div>'+
   '<footer class="mmv-foot">'+action('Done','back-to-brands',x.id,{primary:true})+'</footer>';
 }
 function examples(x){

@@ -16,6 +16,19 @@
   },
   "builds": [
     {
+      "build": 36,
+      "date": "2026-12-02",
+      "by": "ChatGPT",
+      "title": "Your Vision recommendations on My Menu",
+      "review": "founder",
+      "engine": "1.7.23",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.15",
+      "whatsNew": ["My Menu shows personalized treatment ideas with photos and an outlined button to create your own service. Signature Facial stays available until you save one. Brand initials carry through product selection and menu photos."],
+      "toTest": ["Choose Facials in Vision. Open My Menu, customize Signature Facial, then save it. Remove it to see the recommendation again."],
+      "known": []
+    },
+    {
       "build": 35,
       "date": "2026-12-02",
       "by": "Claude",

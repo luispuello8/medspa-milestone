@@ -38,6 +38,43 @@
         (tiles.length?'<ul class="tm-products">'+tiles.map(p=>'<li>'+c.pic(p)+'<span>'+c.e(p.name)+'</span></li>').join('')+'</ul>':'')+
         extras.map(r=>'<div class="tm-upgrade">'+c.pic(picks.get(r.id)||r)+'<em>Optional · '+c.e(r.upgrade?.name||r.name||'Missing item')+'</em><b>'+(r.upgrade?.amount!=null?'+'+c.money(r.upgrade.amount):owner?'Price to set':'')+'</b></div>').join('')+'</article>';
     }
+    function suggestions(vision){
+      const result=[];
+      for(const service of vision.services.filter(s=>s.inVision)){
+        const saved=vision.offerings.filter(o=>o.service===service.id && o.kind==='treatment');
+        let visit, name, uses=[];
+        if(service.id==='skin'){
+          const idea=host.menuSuggestions(service.id,true).find(i=>i.id==='idea:signature-facial');
+          if(!idea)continue;
+          visit=service.treatments.find(t=>t.id===idea.visit);
+          name=idea.name;
+          uses=idea.uses;
+        }else{
+          if(saved.length || service.intent==='later')continue;
+          visit=service.treatments.find(t=>t.selected && t.intent!=='later');
+          name=visit?.name || (service.id==='micro'?'Microneedling session':'');
+          if(!name)continue;
+        }
+        if(saved.some(o=>(visit && o.visit===visit.id) || o.label.trim().toLowerCase()===name.toLowerCase()))continue;
+        const price=vision.pricing?.items.find(p=>p.key===(visit?.id||service.id));
+        result.push({service:service.id,category:service.name,name,visit:visit?.id||'',photo:visit||service,uses,amount:price?.amount??null,minutes:price?.minutes??null});
+      }
+      return result;
+    }
+    function recommended(items,vision){
+      if(!items.length)return '';
+      const rows=items.map(item=>{
+        const picks=vision.collection.byService[item.service]?.items||[];
+        const origins=item.uses.map(ref=>picks.find(p=>p.id===ref.id)).filter(Boolean);
+        const products=origins.slice(0,2).map(p=>'<li>'+c.pic(p)+'<span>'+c.e(p.name)+'</span></li>').join('');
+        return '<article class="tm-idea"><div class="tm-idea-photo">'+c.pic(item.photo)+'</div><div class="tm-idea-copy"><small>'+c.e(item.category)+'</small><h3>'+c.e(item.name)+'</h3><span class="tm-visit">'+(item.minutes!=null?c.e(String(item.minutes))+' min · ':'')+'1 visit</span>'+
+          (products?'<ul class="tm-idea-products">'+products+'</ul>':'')+'</div><div class="tm-idea-action">'+(item.amount!=null?'<strong>'+c.money(item.amount)+'</strong><small>Your planned price</small>':'')+'<button type="button" class="tm-customize" data-v-action="menu-customize" data-v-id="'+c.e(item.service)+'" aria-label="Customize '+c.e(item.name)+'">Customize <span aria-hidden="true">›</span></button></div></article>';
+      }).join('');
+      return '<section class="tm-ideas"><h2>Recommended from your Vision</h2>'+rows+'</section>';
+    }
+    function customize(item){
+      if(item)onEdit({service:item.service,kind:'treatment',starter:item});
+    }
     function render(vision){
       const locked=vision.myMenu?vision.myMenu.locked:vision.offerings.length>0 && host.recall('menu:completed')===completionKey(vision);
       const owner=!preview&&!locked;
@@ -46,19 +83,25 @@
       const groups=options(vision).map(s=>[s.name,listed.filter(o=>o.service===s.id&&o.kind==='treatment')]);
       groups.push(['Optional add-ons',listed.filter(o=>o.kind==='enhancement')],['Bundles',listed.filter(o=>o.kind==='bundle')],['Packages',listed.filter(o=>o.kind==='package')]);
       const sections=groups.filter(([,items])=>items.length).map(([name,items])=>'<section class="tm-section"><h2>'+c.e(name)+'</h2>'+items.map(o=>row(o,vision,owner,picks)).join('')+'</section>').join('');
+      const recs=owner?suggestions(vision):[];
       const toggle=vision.offerings.length && !locked?c.action(preview?'Back to editing':'Client preview','menu-preview','',{text:true}):'';
       const footer=locked?'<div class="tm-finished">'+host.candle(true)+'<strong>Menu completed</strong><button class="mmv-button" data-v-action="menu-unlock"><img src="/images/ember/celebrate.svg" alt=""> Unlock menu</button></div>':
-        owner?'<footer>'+c.action('＋ Add to menu','menu-add','',{primary:!listed.length})+(vision.offerings.some(ready)?c.action('Done with menu','menu-done','',{primary:true}):'')+'</footer>':'';
-      return '<div class="mmv-content tm-menu"><div class="tm-toolbar"><span>My Menu</span>'+toggle+'</div><header><h1>'+c.e(host.guide().practiceName||'My practice')+'</h1><p>Treatment Menu</p></header><img class="tm-banner" src="/images/candle-01/treatment-menu.jpg" alt="">'+sections+
-        (!sections?'<p class="tm-empty">'+(owner?'Choose a service from your Vision to start your menu.':'Services marked ready appear here.')+'</p>':'')+footer+(owner?'<button type="button" class="mmv-text" data-act="vision">View my vision</button>':'')+'</div>';
+        owner?'<footer>'+c.action(listed.length?'+ Add to menu':'+ Create my own service',listed.length?'menu-add':'menu-create')+(vision.offerings.some(ready)?c.action('Done with menu','menu-done','',{primary:true}):'')+'</footer>':'';
+      const name=host.guide().practiceName;
+      return '<div class="mmv-content tm-menu"><div class="tm-toolbar">'+(name?'<span>My Menu</span>':'')+toggle+'</div><header><h1>'+c.e(name||'My Menu')+'</h1>'+(name?'<p>Treatment Menu</p>':'')+'</header><img class="tm-banner" src="/images/candle-01/treatment-menu.jpg" alt="">'+sections+recommended(recs,vision)+
+        (!sections&&!recs.length?'<p class="tm-empty">'+(owner?'Choose a service in My Vision to start your menu.':'Services marked ready appear here.')+'</p>':'')+footer+(owner?'<button type="button" class="mmv-text" data-act="vision">View my vision</button>':'')+'</div>';
     }
-    function add(vision){
+    function add(vision,customOnly=false){
       const services=options(vision), e=c.e;
-      const ideas=services.flatMap(s=>host.menuSuggestions(s.id)).filter(i=>!i.accepted && i.kind==='treatment' && !vision.offerings.some(o=>o.service===i.service && o.kind==='treatment'));
-      const idea=ideas[0], hasParts=vision.offerings.some(o=>o.kind!=='package');
+      if(customOnly && services.length<2){
+        if(services.length)onEdit({service:services[0].id,kind:'treatment'});
+        else host.showTab('services');
+        return;
+      }
+      const hasParts=vision.offerings.some(o=>o.kind!=='package');
       function route(kind,glyph,title,detail){return '<button class="tm-route" data-kind="'+kind+'">'+icon(glyph)+'<span><strong>'+title+'</strong><small>'+detail+'</small></span><i aria-hidden="true">›</i></button>'}
       const sheet=host.openSheet('Add to menu','<div class="tm-add"><button class="tm-cross" data-act="close" aria-label="Close">×</button><h2>Add to menu</h2>'+
-        (idea?'<article class="tm-recommended"><small>Recommended</small><span>From My Vision</span><h3>'+e(idea.name)+'</h3><p>'+e(idea.reason)+'</p><button class="mmv-primary" data-idea>Add to menu</button></article>':'')+
+        (customOnly?'':recommended(suggestions(vision),vision))+
         (services.length>1?'<label>Service category<select data-offering-service>'+services.map(s=>'<option value="'+e(s.id)+'">'+e(s.name)+'</option>').join('')+'</select></label>':'')+
         (services.length?route('treatment','leaf','Build a service','Choose products and set your client price.'):'')+
         (hasParts?route('package','package','Create a package','Sell visits from your saved menu together.'):'')+
@@ -66,11 +109,13 @@
         (hasParts&&!vision.myMenu?route('enhancement','extra','Create an add-on','Price an optional extra.'):'')+
         '<button class="mmv-text" data-open-vision>Explore services in My Vision</button></div>');
       sheet.querySelector('[data-open-vision]').onclick=()=>host.closeThen(sheet,()=>host.showTab('services'));
-      sheet.querySelector('[data-idea]')?.addEventListener('click',()=>host.closeThen(sheet,()=>onEdit({service:idea.service,kind:idea.kind,idea})));
+      sheet.querySelectorAll('[data-v-action="menu-customize"]').forEach(button=>button.onclick=()=>host.closeThen(sheet,()=>customize(suggestions(vision).find(i=>i.service===button.dataset.vId))));
       sheet.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{const service=sheet.querySelector('select')?.value||services[0]?.id;host.closeThen(sheet,()=>onEdit({service,kind:b.dataset.kind}));});
     }
-    function act(cmd,vision,redraw){
+    function act(cmd,vision,redraw,id){
       if(cmd==='menu-add')add(vision);
+      else if(cmd==='menu-create')add(vision,true);
+      else if(cmd==='menu-customize')customize(suggestions(vision).find(i=>i.service===id));
       else if(cmd==='menu-preview'){preview=!preview;redraw()}
       else if(cmd==='menu-done'&&vision.offerings.some(ready)){
         if(vision.myMenu){if(!host.canWrite()||!host.change(p=>host.G.completeMenu(p,host.knowledge,host.today())).vision.myMenu.completed)return true}

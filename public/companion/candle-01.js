@@ -436,7 +436,7 @@ layer.addEventListener('click',ev=>{
   });
   return;
  }
- if(stage==='myMenu' && treatmentMenu.act(cmd,M.vision(),redraw))return;
+ if(stage==='myMenu' && treatmentMenu.act(cmd,M.vision(),redraw,id))return;
  if(cmd==='vision-pick'){host.keep('menu:return',b.dataset.offering);host.showVisionPick(id);return}
  if(cmd==='customize-idea'){
   const idea=M.vision().services.filter(s=>s.inVision).flatMap(s=>host.menuSuggestions(s.id)).find(i=>i.id===id);
@@ -608,7 +608,7 @@ layer.addEventListener('click',ev=>{
   const offer=brand?.offers.find(o=>o.id===id);
   if(!offer)return;
   const discovery=stage==='facialDiscovery' ? {brand:brand.name,collectButton:facial.collectButton(id,!!v.collection.byService.skin?.items.some(item=>item.id===id))} : null;
-  const sheet=host.openSheet(offer.name,V.offerDetails(offer,discovery),!discovery);
+  const sheet=host.openSheet(offer.name,V.offerDetails({...offer,brandName:brand.name},discovery),!discovery);
   if(discovery){
    visionInNotes(sheet);
    const collect=sheet.querySelector('[data-v-action="facial-item"]');

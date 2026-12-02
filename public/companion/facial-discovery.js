@@ -59,9 +59,8 @@
       const limit = filter.batch * pageSize;
       const brandList = brands.slice(0,limit).map(b => {
         const count = products.filter(item => item.brand === b.id).length;
-        const initials = b.name.split(/\s+/).map(word => word[0]).slice(0,2).join('');
         return '<button type="button" class="fd-brand" data-v-action="facial-brand" data-v-id="' + e(b.id) + '">' +
-          '<span class="fd-initials" aria-hidden="true">' + e(initials) + '</span><span class="fd-brand-name">' + mark(b) +
+          components.brandMark(b.name) + '<span class="fd-brand-name">' + mark(b) +
           '<small>' + count + (count === 1 ? ' product' : ' products') +
           '</small></span><span aria-hidden="true">›</span></button>';
       }).join('');

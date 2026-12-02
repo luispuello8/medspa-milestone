@@ -52,7 +52,7 @@
       (vision.saved?c.action('Service pricing and practice details','review','',{text:true}):c.action('Back to browsing','vision-return','',{text:true}))+'</div>';
   }
 
-  function open(host,{service,kind,id,idea,backLabel='Back to menu',onSave}){
+  function open(host,{service,kind,id,idea,starter,backLabel='Back to menu',onSave}){
     const e=host.esc,vision=host.guide().vision,ui=root.MMCompanionUI.create(host);
     const existing=vision.offerings.find(o=>o.id===id), initialState=id?host.offeringState(id):null;
     if(id && !initialState)return;
@@ -60,7 +60,7 @@
     if(!group || !kinds[kind])return;
     const pack=kind==='package',bundle=kind==='bundle',composite=pack||bundle,label=kinds[kind].toLowerCase();
     const allowUpgrades=!composite && typeof host.G.completeMenu==='function';
-    const savedRefs=composite?(existing?.includes||[]):(existing?.uses||idea?.uses||[]);
+    const savedRefs=composite?(existing?.includes||[]):(existing?.uses||idea?.uses||starter?.uses||[]);
     const refs=new Map(savedRefs.map(r=>[composite?r.offering:r.id,r]));
     const options=composite?vision.offerings.filter(o=>['treatment','enhancement'].includes(o.kind)).map(o=>({id:o.id,name:o.label,detail:kinds[o.kind],uses:o.uses,item:vision.services.find(s=>s.id===o.service)})):
       (vision.collection.byService[service]?.items||[]).filter(o=>!o.unavailable).map(o=>({item:o,id:o.id,name:o.name,detail:o.brandName||(o.id.startsWith('my:')?'Your own product':o.kind)}));
@@ -79,14 +79,14 @@
     const choices=options.map(choice).join('');
     const heading=existing?'Edit '+label:caption(kind,service);
     const sheet=host.openSheet(heading,'<div class="fa-draft"><header><p class="mmv-kicker">'+e(group.name)+'</p><h2>'+heading+'</h2>'+(kind==='enhancement'?'<p>An optional extra a client can book with a treatment.</p>':'')+'</header>'+
-      '<div class="fa-layout"><form><label class="fa-field">'+kinds[kind]+' name<input name="name" maxlength="60" placeholder="'+e(existing?.label||(service==='skin' && kind==='treatment'?'e.g. Signature Hydrating Facial':'Give it a name'))+'" value="'+e(initialState?.name||idea?.name||'')+'"'+(id?'':' required')+'></label>'+
+      '<div class="fa-layout"><form><label class="fa-field">'+kinds[kind]+' name<input name="name" maxlength="60" placeholder="'+e(existing?.label||(service==='skin' && kind==='treatment'?'e.g. Signature Hydrating Facial':'Give it a name'))+'" value="'+e(initialState?.name||idea?.name||starter?.name||'')+'"'+(id?'':' required')+'></label>'+
       '<fieldset><legend>'+ (pack?'Services in this package':bundle?'Service and upgrades in this visit':'From My Vision')+'</legend>'+choices+'</fieldset>'+
       (!composite?'<button type="button" class="mmv-button" data-shelf-add>＋ Quick add from Vision</button>':'')+
       (options.some(o=>o.item && ui.visualLabel(o.item)==='Illustration only')?'<small class="fa-pick-caption">Includes category illustrations</small>':'')+
       (options.some((o,i)=>i>=5&&!refs.has(o.id))?'<button type="button" class="mmv-text" data-draft-more>See more</button>':'')+
-      '<label class="fa-field">'+(pack?'Package price ($)':'Client price ($)')+'<input name="amount" type="number" min="0" max="10000000" step=".01" value="'+(existing?.amount??'')+'"></label>'+
-      '<label class="fa-field">Visit length (minutes)<input name="minutes" type="number" min="5" max="600" step="1" value="'+(existing?.minutes??'')+'"></label><details class="fa-options"><summary>Menu details</summary>'+
-      (!idea && !pack && group.treatments.length?'<label class="fa-field">Visit type<select name="visit"><option value="">Choose later</option>'+group.treatments.map(t=>'<option value="'+e(t.id)+'"'+((existing?.visit||idea?.visit)===t.id?' selected':'')+'>'+e(t.name)+'</option>').join('')+'</select></label>':'')+
+      '<label class="fa-field">'+(pack?'Package price ($)':'Client price ($)')+'<input name="amount" type="number" min="0" max="10000000" step=".01" value="'+(existing?.amount??starter?.amount??'')+'"></label>'+
+      '<label class="fa-field">Visit length (minutes)<input name="minutes" type="number" min="5" max="600" step="1" value="'+(existing?.minutes??starter?.minutes??'')+'"></label><details class="fa-options"><summary>Menu details</summary>'+
+      (!idea && !pack && group.treatments.length?'<label class="fa-field">Visit type<select name="visit"><option value="">Choose later</option>'+group.treatments.map(t=>'<option value="'+e(t.id)+'"'+((existing?.visit||starter?.visit)===t.id?' selected':'')+'>'+e(t.name)+'</option>').join('')+'</select></label>':'')+
       '</details><label class="fa-field">Menu status<select name="status"><option value="ready">Ready for menu</option><option value="draft"'+(existing?.status==='draft'?' selected':'')+'>Draft</option></select></label>'+
       '<button class="mmv-primary" type="submit">Preview '+label+'</button></form>'+
       '<section class="fa-preview" aria-label="'+kinds[kind]+' preview"><div class="fa-scene">'+ui.pic(group.treatments.find(t=>t.id===(existing?.visit||idea?.visit))||group)+'</div><div class="fa-preview-copy"><p class="mmv-kicker">'+kinds[kind]+' preview</p><h3 tabindex="-1"></h3><p class="fa-count"></p><ul></ul></div></section></div>'+

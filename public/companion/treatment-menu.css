@@ -7,7 +7,7 @@
 .tm-section{margin:22px 0}.tm-section h2{display:flex;align-items:center;gap:10px;font:600 .83rem Georgia,serif;text-transform:uppercase;letter-spacing:.16em}.tm-section h2:after{content:"";background:#bc9f69;height:1px;flex:1}
 .tm-menu .tm-entry{display:block;width:100%;padding:10px 0;background:transparent;border:0;border-radius:0;color:inherit}
 .tm-entry+.tm-entry{border-top:1px solid #e8e1d4}.tm-line h3{min-width:0;flex:1;margin:0;font:500 clamp(1.15rem,4.4vw,1.5rem)/1.18 Georgia,serif;overflow-wrap:anywhere}
-.tm-line>strong{font:500 1.22rem Georgia,serif}.tm-entry>p,.tm-entry>small{margin:2px 0;font-size:.84rem;color:#536353}.tm-entry .tm-thumb .mmv-picture,.tm-products .mmv-picture{display:block;position:relative;width:40px;height:40px;overflow:hidden;border-radius:6px;flex:none}.tm-entry .mmv-picture>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tm-line>strong{font:500 1.22rem Georgia,serif}.tm-entry>p,.tm-entry>small{margin:2px 0;font-size:.84rem;color:#536353}.tm-entry .tm-thumb .mmv-picture,.tm-products .mmv-picture{display:block;position:relative;width:40px;height:40px;overflow:hidden;border-radius:6px;flex:none}.tm-entry .mmv-picture>:is(img,svg){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tm-products{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:5px 12px;margin:8px 0 0}.tm-products li{gap:6px;font-size:.76rem;max-width:100%;overflow-wrap:anywhere}.tm-products .mmv-picture{width:32px;height:32px}
 .tm-icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.55;flex:none}
 .tm-edit,.tm-cross{width:40px;height:40px;border:0;background:transparent;color:#486149;cursor:pointer}.tm-edit .tm-icon{width:16px;height:16px}
@@ -26,3 +26,28 @@
 .tm-role[hidden],.tm-role [hidden],.tm-arrange[hidden]{display:none}
 .fd-tags{display:flex;flex-wrap:wrap;gap:4px;grid-column:1/-1;padding:1px 6px 5px}.fd-tags .mmv-button{min-height:24px;width:auto;margin:0;border:0;border-radius:14px;padding:3px 9px;color:#384b36;background:#e9eddf;font:500 .74rem/1.3 var(--sans)}.fd-tags [data-v-id=mask]{background:#f3e3e8;color:#764658}.fd-tags [data-v-id=enzyme]{background:#f7ead2;color:#704a26}
 
+
+/* Vision recommendations sit outside the client menu. */
+.tm-menu:has(.tm-ideas) {width:min(100%,900px);}
+.tm-ideas {margin-block:14px; color:#224236;}
+.tm-ideas h2 {display:flex;align-items:center;gap:14px;margin:0 0 10px;font:italic 500 clamp(18px,2.2vw,25px)/1.3 var(--serif);text-align:center;}
+.tm-ideas h2::before,.tm-ideas h2::after {content:"";height:1px;background:#c9ad75;flex:1;}
+.tm-idea {display:grid;grid-template-columns:clamp(66px,10vw,112px) minmax(0,1fr) auto;align-items:center;gap:clamp(10px,2vw,22px);padding:18px 0;border-bottom:1px solid #d5c5a8;}
+.tm-idea-photo .mmv-picture {aspect-ratio:1.12;border-radius:9px;}
+.tm-idea-copy>small {display:block;font:650 10px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;}
+.tm-idea-copy h3 {margin:4px 0;font:500 clamp(20px,2.6vw,29px)/1.16 var(--serif);overflow-wrap:anywhere;}
+.tm-visit {color:#576559;font:500 12px/1.3 var(--sans);}
+.tm-idea-products {display:flex;flex-wrap:wrap;gap:6px 12px;list-style:none;margin:8px 0 0;padding:0;}
+.tm-idea-products li {display:flex;align-items:center;gap:6px;font:500 12px/1.3 var(--sans);max-width:100%;overflow-wrap:anywhere;}
+.tm-idea-products .mmv-picture {width:40px;height:40px;flex:none;border-radius:6px;--mark-size:16px;}
+.tm-idea-action {display:grid;gap:4px;justify-items:end;}
+.tm-idea-action strong {font:500 22px var(--serif);}
+.tm-idea-action small {font-size:12px;}
+.tm-customize,.tm-menu footer [data-v-action="menu-create"],.tm-menu footer [data-v-action="menu-add"] {border:1px solid #416352;border-radius:9px;color:#244c39;background:transparent;font-weight:650;}
+.tm-customize {min-height:42px;padding:8px 14px;cursor:pointer;}
+.tm-customize:hover,.tm-menu footer .mmv-button:hover {background:#e9eee4;}
+.tm-menu .tm-toolbar:empty {display:none;}
+@media (max-width:520px){
+  .tm-idea {grid-template-columns:72px minmax(0,1fr);align-items:start;gap:8px 12px;}
+  .tm-idea-action {grid-column:2;justify-self:end;}
+}

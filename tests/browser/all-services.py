@@ -109,8 +109,18 @@ def walk(browser, width):
     shot("six-saved")
     act("complete").click()
     act("open-menu").click()
+    expect(act("menu-customize","skin")).to_be_visible()
+    recommended = page.locator(".tm-idea").filter(has_text="Signature Facial")
+    expect(recommended).to_contain_text("HydraCalm Mask")
+    photo(recommended.locator(".tm-idea-products img"))
+    shot("menu-recommendations")
     for sid, name, _ in CASES:
-        act("menu-add").click()
+        if sid=="skin":
+            act("menu-create").click()
+        else:
+            # A different facial is already on the menu.
+            expect(act("menu-customize","skin")).to_be_visible()
+            act("menu-add").click()
         sheet = page.get_by_role("dialog").last
         sheet.locator("[data-offering-service]").select_option(sid)
         sheet.get_by_role("button", name="Build a service").click()

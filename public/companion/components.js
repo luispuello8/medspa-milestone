@@ -24,10 +24,15 @@
       return catalogImage(r) || (illustratedKeys.has(category) || skincarePhotos.has(category)
         ? {src:'/images/candle-01/illustrations/'+category+'.webp',alt:''} : null);
     }
-    function pic(r={},key='skincare'){
+    function brandMark(name){
+      if(typeof name!=='string' || !name.trim())return '';
+      const initials=name.trim().split(/\s+/).slice(0,2).map(word=>Array.from(word)[0]).join('').toUpperCase();
+      return `<span class="mmv-monogram" data-brand-name="${e(name)}" aria-hidden="true">${e(initials)}</span>`;
+    }
+    function pic(r={},key='skincare',brandName=r.brandName){
       const image=pictureSource(r,key);
       const photo = image ? `<img class="mmv-real-image" src="${e(image.src)}" alt="${e(image.alt||'')}" loading="lazy" decoding="async">` : '';
-      return `<span class="mmv-picture">${art(r,key)}${photo}</span>`;
+      return `<span class="mmv-picture">${art(r,key)}${photo}${brandMark(brandName)}</span>`;
     }
     const visualLabel=(r={})=>{const image=catalogImage(r);return image?(image.label||''):'Illustration only'};
     const mark=(r={})=>`<span class="mmv-mark">${safeImage(r.image)&&r.image.kind==='brand_mark'?`<img src="${e(r.image.src)}" alt="" loading="lazy" decoding="async">`:''}<span>${e(r.name||'')}</span></span>`;
@@ -47,7 +52,7 @@
     const route=(label,cmd,id='',detail='')=>'<button type="button" class="mj-route" data-v-action="'+e(cmd)+'" data-v-id="'+e(id)+'"><span><strong>'+e(label)+'</strong>'+(detail?'<small>'+e(detail)+'</small>':'')+'</span><span aria-hidden="true">›</span></button>';
     const segments=(choices,selected,command)=>'<div class="mj-segments" role="group" aria-label="Review sections">'+choices.map(([id,label])=>action(label,command,id,{pressed:selected===id})).join('')+'</div>';
     const productTags=item=>[...new Set([item.kind==='system'?item.need:item.category||item.productKind,...arr(item.tags)].filter(t=>typeof t==='string'&&t))];
-    return {metric,route,segments,e,pic,pictureSource,mark,source,action,note,visualLabel,systemPrice,offerPrice,wireImages,money,shortDate,staleNote,productTags};
+    return {metric,route,segments,e,pic,pictureSource,mark,brandMark,source,action,note,visualLabel,systemPrice,offerPrice,wireImages,money,shortDate,staleNote,productTags};
   }
   root.MMCompanionUI={create,arr,ids,toggle,money};
 })(typeof window !== 'undefined' ? window : globalThis);

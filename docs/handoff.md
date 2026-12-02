@@ -1,5 +1,11 @@
 # Handoff log
 
+## Build 36 · Recommendations on My Menu
+
+The owner sees photographed Vision recommendations beneath her saved services. Signature Facial is available with Facials selected, including when only part of the starter recipe is in her collection. Customization carries matching picks and any recorded visit price and length into the ordinary offering editor. A saved signature visit, including a renamed one, retires the recommendation. Removal restores it. The outlined custom-service action starts an independent offering. Brand monograms use a shared presentation component across discovery, saved picks and menu product pictures.
+
+All 470 tests passed. The guided Vision walk passed at 375, 768 and 1280 px, including cancel, save and removal. The six-service walk passed on phone and desktop, including photographed suggestions, custom services, packages, bundles and preview.
+
 <<<<<<< HEAD
 ## 2026-12-02, Claude: library 15, engine 1.7.23, Build 35 (Circadia and Skin Script with Professional login for pricing, tags, activators, Celluma devices)
 

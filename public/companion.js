@@ -1631,7 +1631,7 @@
     G: G, knowledge: GK, logic: C, syncMenuTab: syncMenuTab, reduceMotion: reduce,
     guide: guide, today: today,
     discover: query => G.discover(engineInput(),query),
-    menuSuggestions: service => G.suggestions ? G.suggestions(engineInput(),{service}) : [],
+    menuSuggestions: (service,all=false) => G.suggestions ? G.suggestions(engineInput(),{service,all}) : [],
     menuDependents: id => G.dependents(engineInput(),id),
     showVisionPick: id => openingServices({pickId:id}),
     collectState: id => G.collectState(state.guide,id),
