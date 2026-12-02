@@ -1,5 +1,11 @@
 # Handoff log
 
+## Candle 01 V3 · Facial discovery in Services
+
+Personalizing an opening plan that includes Facials now opens three paths. Hands-on shows skincare products, device-assisted shows equipment and its supporting supplies, and hybrid shows both. The approach is a local browsing preference. Switching paths keeps saved choices. The collection uses the existing guide's product selections and leaves Money unchanged. Equipment stays in its existing planner.
+
+Claude owns the V3 saved fields, cost coverage and research. The preview uses the current library, including Skin Script products and Circadia kits. Face Reality stays visible with a research-pending label until it has a published product. Brand cards use initials until a reviewed logo is available. Verify the new engine and catalog together before a release.
+
 ## Candle 01 V3 · Welcome and Services navigation
 
 Ember welcomes the founder when she begins Candle 01. Her next action opens the existing service selection in the Services main tab. Journey is reachable from Today and Practice. The original completion action lights the candle once. This first UI change uses the integrated Build 14 engine. Approach discovery, granular product collection and custom offerings await the V3 engine and research. The release manifest belongs to the combined release.

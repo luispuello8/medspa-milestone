@@ -3,7 +3,9 @@
 'use strict';
 function open(host,entry,workspace){
 const M=root.MMCandle01Model.create(host),V=root.MMCandle01Views.create(host,M),C=V.components;
-const stages=['welcome','kits','kitPreview','define','service','menuCategory','workspace','ownedChoice','customChoice','model','compare','personalize','products','prices','value','review','celebrate'];
+const facial=root.MMFacialDiscovery?.create(host,M,C);
+const filter={path:host.recall('facials:browse'),brand:'',category:''};
+const stages=['facialApproach','facialDiscovery','welcome','kits','kitPreview','define','service','menuCategory','workspace','ownedChoice','customChoice','model','compare','personalize','products','prices','value','review','celebrate'];
 let stage='welcome',active='',page=null,busy=false,disposeCeremony=null;
 let productBrand='',modelId='',modelParent='personalize',catalogScroll=0,query='',priceFilter='';
 let reviewSection='open',editOrigin='';
@@ -47,6 +49,11 @@ function persistNav(){if(collectionEdit)return;host.keep('candle01:stage',stage=
 function leaveCeremony(){if(disposeCeremony){disposeCeremony();disposeCeremony=null}}
 function paint(next,id,back=false,keepScroll=false){
  const v=M.vision();if(!stages.includes(next))next='welcome';
+ if(next==='facialDiscovery' && !['hands-on','device-assisted','hybrid'].includes(filter.path))next='facialApproach';
+ if(['facialApproach','facialDiscovery'].includes(next)){
+  if(!facial || !M.productTargets(v).some(x=>x.id==='skin'))next='define';
+  else id='skin';
+ }
  if(next==='value'&&!v.pricing.items.some(row=>row.key===id))next='prices';
  if(['service','menuCategory'].includes(next)&&!v.services.some(s=>s.id===id))next=next==='service'?'define':'prices';
  if(['personalize','workspace','ownedChoice','customChoice','model','compare'].includes(next)){const ts=M.productTargets(v);id=M.find(v,id)?id:ts[0]?.id||''}
@@ -55,27 +62,31 @@ function paint(next,id,back=false,keepScroll=false){
  if(stage==='celebrate'&&next!=='celebrate')leaveCeremony();
  stage=next;active=id||'';persistNav();
  layer.classList.toggle?.('mmc-ceremony-mode',stage==='celebrate');
- host.setSegs(layer,(menuEntry||collectionEdit)?0:3,['welcome','kits','kitPreview','define','service'].includes(stage)?0:(['workspace','ownedChoice','customChoice','personalize','products','model','compare'].includes(stage))?1:stage==='review'||stage==='celebrate'?3:2);
+ host.setSegs(layer,(menuEntry||collectionEdit)?0:3,['welcome','kits','kitPreview','define','service'].includes(stage)?0:(['facialApproach','facialDiscovery','workspace','ownedChoice','customChoice','personalize','products','model','compare'].includes(stage))?1:stage==='review'||stage==='celebrate'?3:2);
  const tag=layer.querySelector('.c-flow-tag');
  if(tag){
-  const previewable=['define','service','workspace','ownedChoice','customChoice','model','compare','personalize','products','review','prices','value','menuCategory'].includes(stage);
+  const previewable=['facialApproach','facialDiscovery','define','service','workspace','ownedChoice','customChoice','model','compare','personalize','products','review','prices','value','menuCategory'].includes(stage);
   tag.innerHTML=collectionEdit?'My collection':previewable?'<button type="button" class="mmv-vision-link" data-vision-preview aria-label="My collection">My collection</button>':'Your vision';
  }
  const selectionWorkspace=Boolean(workspace && stage==='define');
  if(workspace){
   const toolbar=workspace.querySelector('.c-flow-top');
   let back=toolbar.querySelector('.mmv-nav-back');
-  if(selectionWorkspace && !back){
+  const backTo={define:['welcome','Back'],facialApproach:['define','Back to services'],facialDiscovery:['facialApproach','Change approach']}[stage];
+  if(backTo && !back){
    back=root.document.createElement('button');
    back.type='button';
    back.className='mmv-nav-back';
-   back.setAttribute('aria-label','Back');
    back.textContent='‹';
-   back.addEventListener('click',()=>paint('welcome','',true));
+   back.addEventListener('click',()=>paint(back.dataset.destination,'',true));
    toolbar.prepend(back);
-  }else if(!selectionWorkspace && back)back.remove();
+  }
+  if(backTo){
+   back.dataset.destination=backTo[0];back.setAttribute('aria-label',backTo[1]);back.title=backTo[1];
+  }else if(back)back.remove();
  }
- const html=V.render(stage,v,active,productBrand,modelId,reviewSection,!!collectionEdit,selectionWorkspace);
+ const html=stage==='facialApproach'?facial.approach():
+   stage==='facialDiscovery'?facial.discovery(v,filter):V.render(stage,v,active,productBrand,modelId,reviewSection,!!collectionEdit,selectionWorkspace);
  if(same&&keepScroll){
   const top=page.scrollTop,rail=page.querySelector('.mmv-rail'),left=rail?.scrollLeft||0,focus=root.document.activeElement;
   const target=focus?.dataset?.vAction, field=focus?.dataset?.vField, targetId=focus?.dataset?.vId;
@@ -88,6 +99,7 @@ function paint(next,id,back=false,keepScroll=false){
   // A rapid next/back action must not leave an exiting page in front of the current one.
   Array.from(body.children).forEach(x=>{if(x!==page)x.remove()});
   page=host.swap(body,html,back);page.classList.add('mmv-page');
+  if(workspace && !same)root.scrollTo?.(0,0);
   if(stage==='celebrate'){page.classList.add('mmc-ceremony-page');leaveCeremony();disposeCeremony=root.MMCandleCeremony.mount(page,layer,host)}
  }
  if(stage==='personalize')applyFilters();
@@ -212,6 +224,29 @@ layer.addEventListener('click',ev=>{
  if(root.history?.state?.brandReturn)root.history.replaceState({layer:root.history.state.layer},'');
  if(!b||b.disabled||!page?.contains(b)||busy)return;
  const cmd=b.dataset.vAction,id=b.dataset.vId||'';
+ if(stage==='facialApproach' && cmd==='facial-path'){
+  if(!['hands-on','device-assisted','hybrid'].includes(id))return;
+  filter.path=id;filter.brand='';filter.category='';
+  host.keep('facials:browse',id);
+  paint('facialDiscovery','skin');return;
+ }
+ if(stage==='facialDiscovery' && cmd==='facial-brand'){
+  filter.brand=id;filter.category='';paint(stage,active);
+  page.querySelector('[data-facial-filter="brand"]')?.focus({preventScroll:true});return;
+ }
+ if(stage==='facialDiscovery' && cmd==='facial-item'){
+  if(!host.canWrite())return;
+  const v=M.vision(),skin=M.find(v,'skin'),group=skin && M.group(v,skin);
+  const brand=group?.brands.find(b=>b.offers.some(o=>o.id===id));
+  if(!brand)return;
+  const pref=M.preference(v,skin);
+  if(!pref.offers.includes(id) && (pref.offers.length>=12 || (!pref.brands.includes(brand.id) && pref.brands.length>=8))){
+   host.toast('Your saved preferences are full. Remove an item before adding another.');return;
+  }
+  M.updatePref('skin',{brands:[...new Set([...pref.brands,brand.id])],offers:M.toggle(pref.offers,id)});
+  redraw();return;
+ }
+ if(cmd==='facial-continue'){paint('workspace','skin');return}
  if(cmd==='review-section'){
   reviewSection=['open','future','pricing'].includes(id)?id:'open';paint('review','',false,true);return;
  }
@@ -243,6 +278,9 @@ layer.addEventListener('click',ev=>{
  if(cmd==='own-path'||cmd==='custom-path'){paint(cmd==='own-path'?'ownedChoice':'customChoice',id);return}
  if(cmd==='back-workspace'){paint('workspace',active,true);return}
  if(cmd==='personalize'){
+  if(workspace && stage==='define' && facial && M.productTargets(M.vision()).some(x=>x.id==='skin')){
+   paint('facialApproach','skin');return;
+  }
   paint('workspace',host.recall('candle01:active'));return;
  }
  if(cmd==='menu-category'){paint('menuCategory',id);return}
@@ -361,6 +399,11 @@ layer.addEventListener('input',ev=>{
  if(ev.target.hasAttribute?.('data-model-search')){query=ev.target.value;applyFilters()}
 });
 layer.addEventListener('change',ev=>{
+ const filterKey=ev.target.dataset.facialFilter;
+ if(stage==='facialDiscovery' && (filterKey==='brand'||filterKey==='category')){
+  filter[filterKey]=ev.target.value;
+  redraw();page.querySelector('[data-facial-filter="'+filterKey+'"]')?.focus({preventScroll:true});return;
+ }
  if(ev.target.name==='model'&&ev.target.closest('[data-choice-form]')){ev.target.form.elements.custom.disabled=!!ev.target.value;return}
  if(ev.target.hasAttribute?.('data-model-filter')){priceFilter=ev.target.value;applyFilters();return}
 
