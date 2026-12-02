@@ -4,15 +4,6 @@
   const kinds={treatment:'Treatment',enhancement:'Add-on',bundle:'Bundle',package:'Package'};
   const caption=(kind,service)=>kind==='treatment' && service==='skin'?'Create a facial service':kind==='enhancement'?'Create an add-on':'Create a '+kinds[kind].toLowerCase();
 
-  const pickTitles={
-    'prod:circadia-sample':'Pro Sample Kit',
-    'prod:face-reality-barrier-balance-creamy-cleanser':'Barrier Balance Cleanser'
-  };
-  function pickTitle(p,name){
-    if(p.custom)return name;
-    if(p.kind==='system' && p.brandName && name.startsWith(p.brandName+' '))return name.slice(p.brandName.length+1);
-    return pickTitles[p.id]||name.replace(/ Signature Facial bundle$/i,' Bundle');
-  }
   function swipeContent(c,id,name,body,command,manage=false){
     const label=manage?'Manage':'Remove';
     const attrs=' data-v-action="'+command+'" data-v-id="'+c.e(id)+'" aria-label="'+c.e(label+' '+name)+'"';
@@ -25,7 +16,7 @@
       const choices=s.treatments.filter(t=>t.selected).map(t=>t.name);
       const intent={open:'Planned for opening',considering:'Considering',later:'For later'}[s.intent];
       const preferences=[...(s.prefers||[]),...s.treatments.filter(t=>t.selected).flatMap(t=>t.prefers||[])];
-      const body='<button type="button" class="fa-service-summary" data-v-action="service" data-v-id="'+c.e(s.id)+'" aria-label="Edit '+c.e(s.name)+'">'+c.pic(s)+'<span><strong>'+c.e(s.name)+'</strong><small>'+c.e([intent,...choices,...new Set(preferences)].filter(Boolean).join(' · '))+'</small></span></button>';
+      const body='<button type="button" class="fa-service-summary" data-v-action="service" data-v-id="'+c.e(s.id)+'" aria-label="Edit '+c.e(s.name)+'">'+c.pic(s)+'<span><strong>'+c.e(s.name)+'</strong><small>'+c.e([intent,...choices,...new Set(preferences)].filter(Boolean).join(' · '))+'</small></span><span class="fa-cart-edit">Edit</span></button>';
       return '<div class="fa-swipe fa-service-pick">'+swipeContent(c,s.id,s.name,body,'remove-vision-service')+'</div>';
     }).join('');
     let usesIllustration=false;
@@ -33,23 +24,31 @@
       const list=picks.filter(p=>p.kind===kind);
       if(!list.length)return '';
       const tiles=list.map(p=>{
-        const name=p.name||'Unavailable item',label=pickTitle(p,name);
+        const name=p.name||'Unavailable item';
         if(c.visualLabel(p)==='Illustration only')usesIllustration=true;
         const brand=p.brandName?'<small class="fa-pick-brand">'+c.e(p.brandName)+'</small>':'';
-        const body='<span class="fa-pick-thumb" aria-hidden="true">'+c.pic(p)+'</span><span>'+brand+'<strong>'+c.e(label)+'</strong>'+(p.unavailable?'<small>Unavailable</small>':'')+
+        const body='<span class="fa-pick-thumb" aria-hidden="true">'+c.pic(p)+'</span><span>'+brand+'<strong>'+c.e(name)+'</strong>'+(p.unavailable?'<small>Unavailable</small>':'')+
           vision.offerings.filter(o=>(p.usedBy||[]).includes(o.id)).map(o=>'<small>Used by '+c.e(o.label)+'</small>').join('')+'</span>';
         const manage=kind==='system' && !['shortlisted','preferred'].includes(p.state);
         return '<li class="fa-swipe" data-pick-id="'+c.e(p.id)+'" title="'+c.e(name)+'">'+swipeContent(c,p.id,name,body,manage?'manage-device':'remove-vision-pick',manage)+'</li>';
       }).join('');
       return '<section class="fa-pick-group"><h3>'+title+' <small>'+list.length+'</small></h3><ul>'+tiles+'</ul></section>';
     }
-    return '<div class="mmv-content fa-menu"><header class="mmv-head"><p class="mmv-kicker">Candle 01 · Services</p><h1>My service vision</h1></header>'+
-      '<section class="fa-vision-section"><h2>Selected services</h2>'+serviceRows+
-      (services.length<vision.services.length?'<button type="button" class="fa-add-service" data-v-action="define">＋ Add a service</button>':'')+'</section>'+
-      '<section class="fa-vision-section fa-saved-picks"><div class="fa-vision-title"><h2><img src="/images/ember/default.svg" alt="" width="27" height="30">My saved picks <small>'+picks.length+'</small></h2><button type="button" class="mmv-text" data-vision-preview>Manage picks</button></div>'+
-      (picks.length?pickList('product','Products')+pickList('system','Equipment')+(usesIllustration?'<small class="fa-pick-caption">Includes category illustrations</small>':''):'<p>Products and equipment you save will appear here.</p>')+'</section>'+
-      (vision.saved?c.action('Edit my vision','define','',{primary:true}):c.action('Complete my vision','complete','',{primary:true,disabled:!vision.canSave}))+
-      (vision.saved?c.action('Service pricing and practice details','review','',{text:true}):c.action('Back to browsing','vision-return','',{text:true}))+'</div>';
+    const hasMenu=vision.offerings.length>0;
+    const primary=vision.saved || vision.canSave
+      ? c.action(hasMenu?'Open my menu':'Make my menu',vision.saved?'open-menu':'complete','',{primary:true})
+      : c.action('Choose a service','define','',{primary:true});
+    return '<div class="mmv-content fa-menu fa-cart"><header class="mmv-head"><p class="mmv-kicker">Candle 01 · Services</p><h1>My service vision</h1></header>'+
+      '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Your selections"><div class="fa-cart-heading"><h2>Your services <small>'+services.length+'</small></h2>'+
+      (services.length<vision.services.length?c.action('＋ Add a service','define','',{text:true}):'')+'</div>'+
+      (serviceRows||'<p>Choose the first service you want to offer.</p>')+
+      '<div class="fa-cart-heading"><h2>Saved picks <small>'+picks.length+'</small></h2>'+
+      '<button type="button" class="mmv-text" data-vision-preview>Edit picks</button></div>'+
+      (picks.length?pickList('product','Products')+pickList('system','Equipment')+(usesIllustration?'<small class="fa-pick-caption">Includes category illustrations</small>':''):'<p>Your saved products and equipment will appear here.</p>')+'</section>'+
+      '<aside class="fa-cart-summary"><h2>Your menu</h2><dl><div><dt>Services selected</dt><dd>'+services.length+'</dd></div><div><dt>Saved picks</dt><dd>'+picks.length+'</dd></div></dl>'+
+      '<p>Use these selections to build your treatments and set your client prices.</p>'+primary+
+      (services.length||picks.length?c.action('＋ Add more','vision-return'):'')+'</aside></div>'+
+      (vision.saved?c.action('Practice details','review','',{text:true}):'')+'</div>';
   }
 
   function open(host,{service,kind,id,idea,starter,backLabel='Back to menu',onSave}){

@@ -16,6 +16,19 @@
   },
   "builds": [
     {
+      "build": 38,
+      "date": "2026-12-02",
+      "by": "ChatGPT",
+      "title": "Review your Vision selections and make your menu",
+      "review": "founder",
+      "engine": "1.7.23",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.15",
+      "whatsNew": ["Review selected services, products and equipment together. Edit a selection, add more, or take your choices into My Menu.", "Find skincare by tapping product types above the brand shelf. Enzyme masks appear under both Enzymes and Masks."],
+      "toTest": ["Open Services, browse Facials and tap Enzymes. Save a product, open Build My Vision, then try Add more and Make my menu. After saving a treatment, revisit Services and open your existing menu."],
+      "known": ["Some product images are category illustrations."]
+    },
+    {
       "build": 37,
       "date": "2026-12-02",
       "by": "ChatGPT",

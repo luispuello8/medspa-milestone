@@ -50,12 +50,18 @@
       const products = catalog.filter(isSkincareProduct);
       const brands = (model.group(vision, skin)?.brands || []).filter(b => products.some(item => item.brand === b.id));
       const brand = brands.find(b => b.id === filter.brand);
-      const kinds = [...new Set(products.flatMap(components.productTags))];
+      const inBrand = brand ? products.filter(item => item.brand === brand.id) : products;
+      const kinds = [...new Set(inBrand.flatMap(components.productTags))];
+      if(filter.category && !kinds.includes(filter.category))kinds.push(filter.category);
+      const shortcuts = ['cleanser','enzyme','mask','serum','moisturiser'].filter(tag=>kinds.includes(tag));
+      if(filter.category && !shortcuts.includes(filter.category))shortcuts.push(filter.category);
+      const chips = ['',...shortcuts].map(tag=>action(tag?(kindLabels[tag]||tag):'All','facial-tag',tag,{pressed:tag===(filter.category||'')})).join('');
       const filters = '<div class="fd-filters"><label>Brand<select aria-label="Brand" data-facial-filter="brand"><option value="">All brands</option>' +
         brands.map(b => '<option value="' + e(b.id) + '"' + (brand === b ? ' selected' : '') + '>' + e(b.name) + '</option>').join('') +
-        '</select></label><label>Category<select aria-label="Category" data-facial-filter="category"><option value="">All categories</option>' +
+        '</select></label><div class="fd-type-filter"><span class="fd-type-label">Product type</span><div class="fd-type-options" role="group" aria-label="Filter by product type">' + chips +
+        '<select aria-label="Category" title="Browse all product types" data-facial-filter="category"><option value="">All categories</option>' +
         kinds.map(k => '<option value="' + e(k) + '"' + (k === filter.category ? ' selected' : '') + '>' + e(kindLabels[k] || k) + '</option>').join('') +
-        '</select></label></div>';
+        '</select></div></div></div>';
       const limit = filter.batch * pageSize;
       const brandList = brands.slice(0,limit).map(b => {
         const count = products.filter(item => item.brand === b.id).length;
