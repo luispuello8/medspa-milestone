@@ -2,7 +2,7 @@
 (function(root){
   'use strict';
   const kinds={treatment:'Treatment',enhancement:'Enhancement',package:'Package'};
-  const caption=(kind,service)=>kind==='treatment' && service==='skin'?'Draft a facial':'Draft '+(kind==='enhancement'?'an enhancement':kind==='package'?'a package':'a treatment');
+  const caption=(kind,service)=>kind==='treatment' && service==='skin'?'Create a facial service':'Draft '+(kind==='enhancement'?'an enhancement':kind==='package'?'a package':'a treatment');
 
   function rows(vision,c,withPhotos=false){
     return vision.offerings.map(o=>{
