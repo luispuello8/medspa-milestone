@@ -6,7 +6,7 @@ const M=root.MMCandle01Model.create(host),V=root.MMCandle01Views.create(host,M),
 const facial=root.MMFacialDiscovery?.create(host,M,C);
 const chosenApproaches=M.vision().services.find(s=>s.id==='skin')?.approaches?.chosen||[];
 const filter={path:chosenApproaches.length>1?'hybrid':chosenApproaches[0]||host.recall('facials:browse'),brand:'',category:'',batch:1};
-const stages=['offerings','facialApproach','facialDiscovery','welcome','kits','kitPreview','define','service','menuCategory','workspace','ownedChoice','customChoice','model','compare','personalize','products','prices','value','review','celebrate'];
+const stages=['myMenu','offerings','facialApproach','facialDiscovery','welcome','kits','kitPreview','define','service','menuCategory','workspace','ownedChoice','customChoice','model','compare','personalize','products','prices','value','review','celebrate'];
 let stage='welcome',active='',page=null,busy=false,disposeCeremony=null;
 let productBrand='',modelId='',modelParent='personalize',catalogScroll=0,query='',priceFilter='';
 let reviewSection='open',editOrigin='';
@@ -46,7 +46,7 @@ function exitWorkspace(then){
  else if(then)host.closeThen(layer,then);
  else host.close();
 }
-function persistNav(){if(collectionEdit)return;host.keep('candle01:stage',stage==='celebrate'?'review':['model','compare','products'].includes(stage)?'personalize':stage);host.keep('candle01:active',active||null);host.keep('candle01:path',path)}
+function persistNav(){if(collectionEdit || entry==='myMenu')return;host.keep('candle01:stage',stage==='celebrate'?'offerings':['model','compare','products'].includes(stage)?'personalize':stage);host.keep('candle01:active',active||null);host.keep('candle01:path',path)}
 function leaveCeremony(){if(disposeCeremony){disposeCeremony();disposeCeremony=null}}
 function savedPicks(v){
  const picks=new Map();
@@ -88,17 +88,17 @@ function paint(next,id,back=false,keepScroll=false){
  if(stage==='celebrate'&&next!=='celebrate')leaveCeremony();
  stage=next;active=id||'';persistNav();
  layer.classList.toggle?.('mmc-ceremony-mode',stage==='celebrate');
- host.setSegs(layer,(menuEntry||collectionEdit)?0:3,['welcome','kits','kitPreview','define','service'].includes(stage)?0:(['facialApproach','facialDiscovery','workspace','ownedChoice','customChoice','personalize','products','model','compare'].includes(stage))?1:stage==='review'||stage==='celebrate'?3:2);
+ host.setSegs(layer,(menuEntry||collectionEdit||stage==='myMenu')?0:3,['welcome','kits','kitPreview','define','service'].includes(stage)?0:(['facialApproach','facialDiscovery','workspace','ownedChoice','customChoice','personalize','products','model','compare'].includes(stage))?1:stage==='review'||stage==='celebrate'?3:2);
  const tag=layer.querySelector('.c-flow-tag');
  if(tag){
   const previewable=['facialApproach','facialDiscovery','define','service','workspace','ownedChoice','customChoice','model','compare','personalize','products','review','prices','value','menuCategory'].includes(stage);
-  if(workspace && stage!=='celebrate' && stage!=='offerings'){
+  if(workspace && !['myMenu','celebrate','offerings'].includes(stage)){
    tag.textContent='';
    if(!workspace.querySelector('.mmv-vision-pill'))workspace.insertAdjacentHTML('beforeend',visionButton('mm-vision-count'));
    updateVisionCount(v);
   }else{
    workspace?.querySelector('.mmv-vision-pill')?.remove();
-   tag.innerHTML=collectionEdit?'My collection':previewable?'<button type="button" class="mmv-vision-link" data-vision-preview aria-label="My collection">My collection</button>':'Your vision';
+   tag.innerHTML=stage==='myMenu'?'':collectionEdit?'My collection':previewable?'<button type="button" class="mmv-vision-link" data-vision-preview aria-label="My collection">My collection</button>':'Your vision';
   }
  }
  const selectionWorkspace=Boolean(workspace && stage==='define');
@@ -118,7 +118,12 @@ function paint(next,id,back=false,keepScroll=false){
    back.dataset.destination=backTo[0];back.setAttribute('aria-label',backTo[1]);back.title=backTo[1];
   }else if(back)back.remove();
  }
- const html=stage==='offerings'?root.MMFacialDraft.menu(v,C,savedPicks(v),host.knowledge.images):stage==='facialApproach'?facial.approach():
+ const html=stage==='myMenu'?root.MMFacialDraft.serviceMenu(v,C):
+   stage==='celebrate' && workspace?root.MMCandleCeremony.render(host,{
+    litId:'menu',kicker:'Candle 01 complete',heading:'Your vision is saved.',
+    description:'Let’s turn your picks into services your clients can book.',road:host.logic.road(host.guide()),guided:true,
+    actions:C.action('Open My Menu','open-menu','',{primary:true})+C.action('Maybe later','pause','',{text:true})
+   }):stage==='offerings'?root.MMFacialDraft.menu(v,C,savedPicks(v),host.knowledge.images):stage==='facialApproach'?facial.approach():
    stage==='facialDiscovery'?facial.discovery(v,filter):V.render(stage,v,active,productBrand,modelId,reviewSection,!!collectionEdit,selectionWorkspace);
  if(same&&keepScroll){
   const top=page.scrollTop,rail=page.querySelector('.mmv-rail'),left=rail?.scrollLeft||0,focus=root.document.activeElement;
@@ -289,7 +294,7 @@ layer.addEventListener('click',ev=>{
     });return;
    }
    if(cmd==='draft-facial'){
-    root.MMFacialDraft.open(host,{service:'skin',kind:'treatment',backLabel:'Back to collection',onSave:()=>host.closeThen(sheet,()=>paint('offerings',''))});return;
+    root.MMFacialDraft.open(host,{service:'skin',kind:'treatment',backLabel:'Back to collection',onSave:()=>host.closeThen(sheet,()=>host.showTab('myMenu'))});return;
    }
    if(cmd==='collection-category'||cmd==='collection-layout'){
     if(cmd==='collection-category'){shelfState.category=id;shelfState.batch=1;}
@@ -343,6 +348,7 @@ layer.addEventListener('click',ev=>{
  if(!b||b.disabled||!page?.contains(b)||busy)return;
  const cmd=b.dataset.vAction,id=b.dataset.vId||'';
  if(stage==='offerings' && cmd==='review')reviewSection='pricing';
+ if(cmd==='open-menu'){leaveCeremony();exitWorkspace(()=>host.showTab('myMenu'));return}
  if(cmd==='vision-return'){
   const origin=visionReturn;visionReturn=null;
   paint(origin?.stage||'define',origin?.active||'',true);
@@ -356,7 +362,7 @@ layer.addEventListener('click',ev=>{
  if(cmd==='new-offering'||cmd==='edit-offering'){
   const saved=cmd==='edit-offering'?M.vision().offerings.find(o=>o.id===id):null;
   const service=saved?.service||page.querySelector('[data-offering-service]')?.value;
-  if(service)root.MMFacialDraft.open(host,{id:saved?.id,service,kind:saved?.kind||id,onSave:()=>paint('offerings','')});
+  if(service)root.MMFacialDraft.open(host,{id:saved?.id,service,kind:saved?.kind||id,onSave:()=>stage==='myMenu'?redraw():host.showTab('myMenu')});
   return;
  }
  if(stage==='facialApproach' && cmd==='facial-path'){
@@ -537,7 +543,7 @@ layer.addEventListener('click',ev=>{
  if(cmd==='pref-back'){if(stage==='personalize')paint('workspace',active,true);else movePref(-1);return}
  if(cmd==='suggest'){const [key,index]=id.split('|'),x=M.find(M.vision(),key),g=x?.examples[Number(index)];if(g?.suggested!=null){const apply=()=>writeAndRedraw(()=>M.write('setPrice',key,{amount:g.suggested}));if(x.price?.amount!=null&&x.price.amount!==g.suggested)guarded('Replace your proposed price?','Use this observed starting-price suggestion instead of your saved price.','Use suggested price',apply);else apply()}return}
  if(cmd==='clear-price'){const x=M.find(M.vision(),id),apply=()=>writeAndRedraw(()=>M.write('setPrice',id,{amount:null}));if(x?.price?.amount!=null)guarded('Leave this price undecided?','Your saved proposed price will be cleared. You can set a new price later.','Decide later',apply);else apply();return}
- if(cmd==='complete'){const invalid=page.querySelector('input:invalid');if(invalid){invalid.reportValidity();return}if(!M.vision().canSave)return;busy=true;try{const was=M.vision().saved;const result=M.complete(path);if(result.saved){host.remember('your opening vision');host.buzz(14);paint(was?'review':'celebrate','')}}finally{busy=false}return}
+ if(cmd==='complete'){const invalid=page.querySelector('input:invalid');if(invalid){invalid.reportValidity();return}if(!M.vision().canSave)return;busy=true;try{const was=M.vision().saved;const result=M.complete(path);if(result.saved){host.syncMenuTab?.(true);host.remember('your opening vision');host.buzz(14);paint(was?'review':'celebrate','')}}finally{busy=false}return}
  if(cmd==='pause'||cmd==='close'){leaveCeremony();persistNav();exitWorkspace();return}
  if(cmd==='next-milestone'){
   busy=true;leaveCeremony();persistNav();
@@ -626,7 +632,8 @@ layer.addEventListener('change',ev=>{
 });
 const v=M.vision(),resume=host.recall('candle01:stage'),remembered=host.recall('candle01:active');
 if(workspace)workspace._refreshServices=redraw;
-if(entry==='kits'||entry==='define')paint(entry);
+if(entry==='myMenu' && v.saved)paint('myMenu','');
+else if(entry==='kits'||entry==='define')paint(entry);
 else if(collectionEdit)paint(collectionEdit.stage,collectionEdit.id);
 else if(returnPoint && M.find(v,returnPoint.service)) {
  host.keep('candle01:list',returnPoint.list);
@@ -635,6 +642,7 @@ else if(returnPoint && M.find(v,returnPoint.service)) {
  const source=button?.closest('.mmv-brand')?.querySelector('a.mmv-source');
  if(source){const details=source.closest('.mmv-brand-info');if(details)details.open=true;const more=source.closest('.mmv-extra-brands');if(more)more.open=true;source.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});source.focus({preventScroll:true})}
 } else if(menuEntry&&v.saved)paint('prices','');
+else if(workspace && v.saved)paint('offerings','');
 else if(entry==='vision'&&v.saved)paint('review','');
 else if(v.saved&&(!resume||resume==='welcome'||resume==='celebrate'||resume==='review'))paint('review','');
 else if(stages.includes(resume)&&resume!=='celebrate')paint(resume,remembered);

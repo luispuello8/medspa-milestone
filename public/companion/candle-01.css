@@ -505,6 +505,9 @@
 .fa-field select,.fa-menu select {display:block;width:100%;min-height:44px;border:1px solid var(--line);border-radius:9px;background:#fffdf9;color:var(--ink);padding:8px;font-size:16px;}
 .fa-part[hidden],.fa-qty[hidden] {display:none;}
 .fa-menu {padding-bottom:20px;}
+.fa-menu-intro {overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#fffcf8;}
+.fa-menu-intro>.mmv-picture {width:100%;height:clamp(120px,22vh,220px);border-radius:0;}
+.fa-menu-intro p {margin:0;padding:14px;}
 .fa-vision-section {display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fffcf8;}
 .fa-vision-section h2,.fa-vision-section h3,.fa-vision-section p {margin:0;}
 .fa-vision-section h2 {font:600 21px/1.2 var(--serif);}

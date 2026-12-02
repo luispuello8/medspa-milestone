@@ -4,7 +4,9 @@ Saved picks in the service vision use small thumbnails and short display names. 
 
 ## Build My Vision · saved service overview
 
-The floating Ember button opens the complete vision directly. Selected services, saved products and equipment, and named menu items are visible together. Manage picks opens the collection editor. Creating a treatment, add-on, or package is optional. Complete my vision uses the existing save and candle ceremony directly. Back to browsing restores the previous shelf.
+The floating Ember button opens the selected services, products and equipment. Manage picks opens the collection editor. Complete my vision saves the plan and lights Candle 01. The transition opens My Menu or returns to Today. The saved vision unlocks My Menu in Build’s bottom navigation slot, including when an older completed plan reopens.
+
+Services reopens her editable vision. My Menu reads her existing offerings and uses the offering editor for treatment, add-on and package prices. Money links to the vision and the purchase planner. Today links to the milestone plan. My Practice keeps its workspace. Recommended tasks and calendar scheduling are awaiting the next engine contract.
 
 ## Facial discovery · Skincare and Equipment
 

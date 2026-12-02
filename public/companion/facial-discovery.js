@@ -153,7 +153,7 @@
         action('List','collection-layout','list',{pressed:layout==='list'})+action('Grid','collection-layout','grid',{pressed:layout==='grid'})+'</div>':'';
       return '<section class="fd-saved" aria-label="Saved skincare" data-layout="'+e(layout)+'"><header><h2>Saved skincare</h2><span>'+items.length+'</span>'+
         '<p>The products you’ve collected for your treatments.</p></header>'+
-        (items.some(item=>!item.unavailable)?action('Create a facial service','draft-facial','',{primary:true,disabled:!host.canWrite()}):'')+
+        (model.vision().saved && items.some(item=>!item.unavailable)?action('Create a facial service','draft-facial','',{primary:true,disabled:!host.canWrite()}):'')+
         (filters||layouts?'<div class="fd-shelf-tools">'+filters+layouts+'</div>':'')+
         (rows?'<div class="fd-saved-list">'+rows+'</div>':'<p>Products you collect while exploring Facials will appear here.</p>')+
         (matching.length>limit?action('See more','collection-more'):'')+

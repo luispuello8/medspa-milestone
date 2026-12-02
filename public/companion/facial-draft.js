@@ -44,20 +44,26 @@
       }).join('');
       return '<section class="fa-pick-group"><h3>'+title+' <small>'+list.length+'</small></h3><ul>'+tiles+'</ul></section>';
     }
-    const selector=services.length===1?'<input type="hidden" data-offering-service value="'+c.e(services[0].id)+'">':
-      '<label>Build a menu item for<select data-offering-service>'+services.map(s=>'<option value="'+c.e(s.id)+'">'+c.e(s.name)+'</option>').join('')+'</select></label>';
-    const createTreatment=services.length===1 && services[0].id==='skin'?'Create a facial service':'Create a treatment';
-    const hasParts=vision.offerings.some(o=>o.kind!=='package');
     return '<div class="mmv-content fa-menu"><header class="mmv-head"><p class="mmv-kicker">Candle 01 · Services</p><h1>My service vision</h1></header>'+
       (serviceRows?'<section class="fa-vision-section"><h2>Selected services</h2>'+serviceRows+'</section>':c.action('Choose my services','define'))+
       '<section class="fa-vision-section fa-saved-picks"><div class="fa-vision-title"><h2><img src="/images/ember/default.svg" alt="" width="27" height="30">My saved picks <small>'+picks.length+'</small></h2><button type="button" class="mmv-text" data-vision-preview>Manage picks</button></div>'+
       (picks.length?pickList('product','Products')+pickList('system','Equipment')+(usesIllustration?'<small class="fa-pick-caption">Includes category illustrations</small>':''):'<p>Products and equipment you save will appear here.</p>')+'</section>'+
-      '<section class="fa-vision-section"><h2>My service menu</h2>'+
-      (vision.offerings.length?'<div class="mj-routes">'+rows(vision,c,true)+'</div>':'<p>Turn your saved picks into a named service when you’re ready.</p>')+
-      (services.length?selector+c.action(createTreatment,'new-offering','treatment')+'<details class="fa-options"><summary>Optional add-ons and packages</summary><p>An add-on is an extra a client can book with a treatment.</p>'+c.action('Create an add-on','new-offering','enhancement')+
-        (hasParts?'<p>Group visits or add-ons into a package.</p>'+c.action('Create a package','new-offering','package'):'<p>Save a treatment or add-on to start a package.</p>')+'</details>':'')+'</section>'+
-      (vision.saved?'<p class="fa-vision-saved">✓ Candle 01 complete</p>':c.action('Complete my vision','complete','',{primary:true,disabled:!vision.canSave}))+
-      c.action('Service pricing and practice details','review','',{text:true})+c.action('Back to browsing','vision-return','',{text:true})+'</div>';
+      (vision.saved?c.action('Edit my vision','define','',{primary:true}):c.action('Complete my vision','complete','',{primary:true,disabled:!vision.canSave}))+
+      (vision.saved?c.action('Service pricing and practice details','review','',{text:true}):c.action('Back to browsing','vision-return','',{text:true}))+'</div>';
+  }
+
+  function serviceMenu(vision,c){
+    const services=vision.services.filter(s=>s.inVision || vision.offerings.some(o=>o.service===s.id));
+    const selector=services.length===1?'<input type="hidden" data-offering-service value="'+c.e(services[0].id)+'">':
+      '<label>Build a menu item for<select data-offering-service>'+services.map(s=>'<option value="'+c.e(s.id)+'">'+c.e(s.name)+'</option>').join('')+'</select></label>';
+    const createTreatment=services.length===1 && services[0].id==='skin'?'Create a facial service':'Create a treatment';
+    const hasParts=vision.offerings.some(o=>o.kind!=='package');
+    return '<div class="mmv-content fa-menu"><header class="mmv-head"><h1>My Menu</h1></header>'+
+      (vision.offerings.length?'<div class="mj-routes">'+rows(vision,c,true)+'</div>':
+        '<section class="fa-menu-intro">'+(services.length?c.pic(services[0]):'')+'<p>Create your first service using the products and equipment in your vision.</p></section>')+
+      (services.length?selector+c.action(createTreatment,'new-offering','treatment',{primary:true}):'')+
+      (hasParts?c.action('Create an add-on','new-offering','enhancement')+c.action('Create a package','new-offering','package'):'')+
+      '<button type="button" class="mmv-text" data-act="vision">View my vision</button></div>';
   }
 
   function open(host,{service,kind,id,backLabel='Back to menu',onSave}){
@@ -82,8 +88,8 @@
       '<div class="fa-layout"><form><label class="fa-field">'+kinds[kind]+' name<input name="name" maxlength="60" placeholder="'+e(existing?.label||(service==='skin' && kind==='treatment'?'e.g. Signature Hydrating Facial':'Give it a name'))+'" value="'+e(initialState?.name||'')+'"'+(id?'':' required')+'></label>'+
       (options.length?'<fieldset><legend>'+ (pack?'Which menu items are in this package?':'Which saved items does this '+(kind==='enhancement'?'add-on':'treatment')+' use?')+'</legend>'+choices+'</fieldset>':'')+
       (options.some((o,i)=>i>=5&&!refs.has(o.id))?'<button type="button" class="mmv-text" data-draft-more>See more</button>':'')+
-      '<details class="fa-options"><summary>Timing and menu details</summary><div class="fa-fields"><label class="fa-field">Duration (min)<input name="minutes" type="number" min="5" max="600" step="1" value="'+(existing?.minutes??'')+'"></label>'+
-      '<label class="fa-field">Client price ($)<input name="amount" type="number" min="0" max="10000000" step=".01" value="'+(existing?.amount??'')+'"></label></div>'+
+      '<label class="fa-field">'+(pack?'Package price ($)':'Client price ($)')+'<input name="amount" type="number" min="0" max="10000000" step=".01" value="'+(existing?.amount??'')+'"></label>'+
+      '<details class="fa-options"><summary>Timing and menu details</summary><label class="fa-field">Duration (min)<input name="minutes" type="number" min="5" max="600" step="1" value="'+(existing?.minutes??'')+'"></label>'+
       (!pack && group.treatments.length?'<label class="fa-field">Visit type<select name="visit"><option value="">Choose later</option>'+group.treatments.map(t=>'<option value="'+e(t.id)+'"'+(existing?.visit===t.id?' selected':'')+'>'+e(t.name)+'</option>').join('')+'</select></label>':'')+
       '<label class="fa-field">Menu status<select name="status"><option value="draft">Draft</option><option value="ready"'+(existing?.status==='ready'?' selected':'')+'>Ready</option></select></label></details>'+
       '<button class="mmv-primary" type="submit">Preview '+label+'</button></form>'+
@@ -151,5 +157,5 @@
     }));
     update();
   }
-  root.MMFacialDraft={open,menu,rows};
+  root.MMFacialDraft={open,menu,serviceMenu,rows};
 })(window);

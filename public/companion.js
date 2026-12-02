@@ -1164,7 +1164,7 @@
     return '<div class="m-money"><header class="c-head"><p class="c-eyebrow">Money</p><h1>Your startup money, honestly counted.</h1></header>' +
       '<section class="m-hero"><button type="button" class="m-capital vm-invest" data-act="plan-capital"><span>What you can invest</span><strong>' + (b.capital == null ? 'Add amount' : money2(b.capital)) + ' · Edit</strong></button>' +
       '<p class="m-big"><span data-out="big" data-n="0"></span><small data-out="bigLabel"></small></p><div class="m-bar" data-out="bar" aria-hidden="true"></div><div class="m-legend" data-out="legend"></div><div class="m-gaps" data-out="gaps"></div></section>' +
-      window.MMVisionMoney.overview(host,g) + budgetNotices(g) + (notes.length ? '<section class="t-block"><h2>Worth a look</h2><div class="t-list">' + notes.map(insightRow).join('') + '</div></section>' : '') +
+      window.MMVisionMoney.overview(host,g) + (g.vision.saved ? '<button type="button" class="p-add" data-act="vision">Edit my vision</button>' : '') + budgetNotices(g) + (notes.length ? '<section class="t-block"><h2>Worth a look</h2><div class="t-list">' + notes.map(insightRow).join('') + '</div></section>' : '') +
       '<section class="c-card m-plan"><header class="c-card-head"><h2>Your purchases</h2><button type="button" class="c-text" data-act="tab" data-v="build">Open my list</button></header>' + (plan || '<p class="c-muted m-empty">Nothing yet. Choose items from your opening list and they appear here: planned first, then quoted, then spent.</p>') + '</section>' +
       '<section class="c-card m-month"><header class="c-card-head"><h2>Each month</h2></header><p class="m-big is-small"><span data-out="monthly" data-n="0"></span><small data-out="monthlyLabel"></small></p>' +
       b.subscriptions.map(function (sub) { return '<p class="m-sub">' + vmark(sub.need.product.record) + '<span>' + esc(sub.need.product.record.vendor) + '<small>' + esc(sub.need.title) + ', from your plan</small></span><b>' + money2(sub.monthly) + '</b></p>'; }).join('') +
@@ -1455,20 +1455,29 @@
   }
 
   /* ---------- shell ---------- */
+  function syncMenuTab(saved) {
+    var slot = document.querySelector('.c-nav [data-menu-slot]');
+    var destination = saved ? 'myMenu' : 'build';
+    if (slot.dataset.v === destination) return;
+    slot.dataset.v = destination;
+    slot.querySelector('span').textContent = saved ? 'My Menu' : 'Build';
+    slot.querySelector('svg').innerHTML = saved ? '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>' : '<path d="M4 12h16v2H4zM4 13 2 9M9 14v5h6v-5M6 21h12"/>';
+  }
   var servicesEntry;
   function render() {
-    if (tab === 'services') {
+    syncMenuTab(guide().vision.saved);
+    if (tab === 'services' || tab === 'myMenu') {
       var workspace = document.createElement('section');
       workspace.className = 'mm-services';
-      workspace.setAttribute('aria-label', 'Services');
+      workspace.setAttribute('aria-label', tab === 'myMenu' ? 'My Menu' : 'Services');
       workspace.innerHTML = flowShell('Services', 3, 0);
       workspace.querySelector('.c-x').remove();
       stage.replaceChildren(workspace);
-      window.MMCompanionFlows.candle01(host, servicesEntry, workspace);
+      window.MMCompanionFlows.candle01(host, tab === 'myMenu' ? 'myMenu' : servicesEntry, workspace);
       servicesEntry = undefined;
     } else stage.innerHTML = tab === 'money' ? moneyView() : tab === 'build' ? buildView() : tab === 'journey' ? journeyView() : tab === 'practice' ? practiceView() : todayView();
-    if (tab === 'today' || tab === 'practice') {
-      stage.firstElementChild.insertAdjacentHTML('beforeend', '<button class="p-add mm-journey-link" type="button" data-act="tab" data-v="journey">View my Journey ' + CHEV + '</button>');
+    if (tab === 'today') {
+      stage.firstElementChild.insertAdjacentHTML('beforeend', '<button class="p-add mm-journey-link" type="button" data-act="tab" data-v="journey">View milestone plan ' + CHEV + '</button>');
     }
     doc.dataset.tab = tab;
     if (tab === 'money') paintMoney();
@@ -1500,7 +1509,7 @@
      applies an engine call and saves. They never write storage or do money arithmetic themselves.
      See docs/contracts/candle-01.md. */
   var host = {
-    G: G, knowledge: GK, logic: C, reduceMotion: reduce,
+    G: G, knowledge: GK, logic: C, syncMenuTab: syncMenuTab, reduceMotion: reduce,
     guide: guide, today: today,
     discover: query => G.discover(engineInput(),query),
     collectState: id => G.collectState(state.guide,id),
@@ -1553,7 +1562,7 @@
     about: aboutSheet,
     date: dateSheet,
     menu: function () { fromSheet(openingServices); },
-    'service-menu': function () { fromSheet(function () { openingServices('prices'); }); },
+    'service-menu': function () { fromSheet(function () { if (guide().vision.saved) show('myMenu'); else openingServices(); }); },
     vision: function () { fromSheet(function () { openingServices('vision'); }); },
     decide: function (v) { fromSheet(function () { decisionFlow(v); }); },
     steps: function (v) {
