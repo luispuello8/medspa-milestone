@@ -1,5 +1,9 @@
 # Handoff log
 
+## Assemble design preview
+
+In the sample, **My collection → Draft a facial** opens an editable treatment preview using the founder’s available saved skincare. Desktop shows the editor and treatment card together. Phone shows the card after **Preview treatment**. The form keeps its name and selected product IDs only while the sheet is open. Claude’s offerings contract will provide persistence. No product prices enter the draft or Money.
+
 ## Saved skincare desktop review · Build 16 integration
 
 The Services review includes shared test commit `72ba464`. Discovery saves the selected approach with `setApproaches` and adds or removes products with `collect`. Before showing the checkmark, the UI calls `G.collectState` on the current plan. Removal also checks the returned collection so an unreleased legacy preference cannot appear removed. My collection reads saved and legacy products from `vision.collection`, including items that left the library. Category filters and list/grid layout are local display choices.

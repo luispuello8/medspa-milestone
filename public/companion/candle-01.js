@@ -204,6 +204,9 @@ layer.addEventListener('click',ev=>{
   sheet.addEventListener('click',event=>{
    const item=event.target.closest('[data-v-action]');if(!item)return;
    const {vAction:cmd,vId:id}=item.dataset;
+   if(cmd==='draft-facial' && host.isSample()){
+    root.MMFacialDraft.open(host,facial.collectedProducts().filter(product=>!product.unavailable));return;
+   }
    if(cmd==='collection-category'||cmd==='collection-layout'){
     if(cmd==='collection-category'){shelfState.category=id;shelfState.batch=1;}
     else shelfState.layout=id;

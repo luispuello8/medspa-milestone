@@ -88,11 +88,14 @@
         (path.id === 'hands-on' ? '' : devices(catalog)) +
         action('Continue planning my services', 'facial-continue', '', { primary: true }) + '</div>';
     }
-    function savedSkincare({batch,category:chosen,layout},showEmpty) {
+    function collectedProducts() {
       const saved=model.vision().collection.byService.skin?.items || [];
       const library=new Map(host.discover({service:'skin',approaches:['hands-on']}).items.map(item=>[item.id,item]));
-      const items=saved.filter(item=>item.kind==='product' && (item.custom || item.unavailable || isSkincareProduct(library.get(item.id)||{})))
+      return saved.filter(item=>item.kind==='product' && (item.custom || item.unavailable || isSkincareProduct(library.get(item.id)||{})))
         .map(item=>({...library.get(item.id),...item}));
+    }
+    function savedSkincare({batch,category:chosen,layout},showEmpty) {
+      const items=collectedProducts();
       if(!items.length && !showEmpty)return '';
       const limit=batch*pageSize;
       const counts=new Map();
@@ -127,11 +130,12 @@
         action('List','collection-layout','list',{pressed:layout==='list'})+action('Grid','collection-layout','grid',{pressed:layout==='grid'})+'</div>':'';
       return '<section class="fd-saved" aria-label="Saved skincare" data-layout="'+e(layout)+'"><header><h2>Saved skincare</h2><span>'+items.length+'</span>'+
         '<p>The products you’ve collected for your treatments.</p></header>'+
+        (host.isSample() && items.some(item=>!item.unavailable)?action('Draft a facial','draft-facial','',{primary:true}):'')+
         (filters||layouts?'<div class="fd-shelf-tools">'+filters+layouts+'</div>':'')+
         (rows?'<div class="fd-saved-list">'+rows+'</div>':'<p>Products you collect while exploring Facials will appear here.</p>')+
         (matching.length>limit?action('See more','collection-more'):'')+'</section>';
     }
-    return { approach, discovery, savedSkincare, pageSize, collectButton, collectLabel };
+    return { approach, discovery, savedSkincare, collectedProducts, pageSize, collectButton, collectLabel };
   }
   root.MMFacialDiscovery = { create };
 })(window);

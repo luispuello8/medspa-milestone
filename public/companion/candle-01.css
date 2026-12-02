@@ -428,6 +428,43 @@
 .fd-detail-head > div:first-child small {display: block; font-size: 10px; text-align: center;}
 .fd-detail .mmv-button {margin: 0; min-height: 44px;}
 .fd-saved {display: grid; gap: 7px;}
+.fd-saved [data-v-action="draft-facial"] {justify-self:start;min-height:44px;padding:9px 19px;background:#80455e;color:#fff;}
+.fa-draft {--mmv-deep:#794258;--mmv-rose:#95536b;display:grid;gap:16px;padding:4px 2px 12px;color:var(--ink);}
+.fa-draft header {display:grid;gap:4px;}
+.fa-draft h2,.fa-preview h3 {font:500 clamp(27px,3vw,38px)/1.12 var(--serif);letter-spacing:-.03em;margin:0;}
+.fa-draft header > p:last-child,.fa-count {color:var(--ink-2);font-size:13px;}
+.fa-layout,.fa-draft form,.fa-field,.fa-draft fieldset {display:grid;gap:12px;min-width:0;}
+.fa-field,.fa-draft legend {font-size:14px;font-weight:650;}
+.fa-field {gap:5px;}
+.fa-field input {width:100%;border:1px solid var(--line);border-radius:10px;background:#fffdf9;padding:11px 12px;font:inherit;font-size:16px;font-weight:400;}
+.fa-draft fieldset {border:0;margin:0;padding:0;gap:7px;}
+.fa-draft legend {margin-bottom:6px;}
+.fa-choice {display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:#fffdf9;}
+.fa-choice[hidden],.fa-draft [hidden],.fa-preview,.fa-draft.is-reviewing form {display:none;}
+.fa-choice input {accent-color:#57704e;width:18px;height:18px;flex:none;}
+.fa-choice:has(:checked) {background:#eff3ea;border-color:#9aad90;}
+.fa-choice span,.fa-preview li {display:grid;gap:3px;}
+.fa-choice small,.fa-preview li small {font-size:11px;color:#765761;}
+.fa-choice strong,.fa-preview li strong {font:600 16px/1.2 var(--serif);}
+.fa-draft .mmv-primary {background:#80455e;color:white;}
+.fa-draft button {min-height:44px;}
+.fa-draft button:active {box-shadow:inset 0 0 0 2px #bd9a6780;}
+.fa-draft :is(button,input):focus-visible {outline:2px solid #794258;outline-offset:2px;}
+.fa-draft footer {display:flex;align-items:center;gap:12px;}
+.fa-draft.is-reviewing .fa-preview {display:block;}
+.fa-preview {border:1px solid #deccbe;border-radius:18px;overflow:hidden;background:#fffaf3;align-self:start;}
+.fa-scene {height:clamp(95px,18dvh,155px);background:url('/images/industry/treatments/hydrating-facial.webp') center 46% / cover;}
+.fa-preview-copy {padding:16px;display:grid;gap:7px;}
+.fa-preview h3,.fa-choice strong,.fa-preview li strong {overflow-wrap:anywhere;}
+.fa-preview ul {list-style:none;padding:0;margin:0;}
+.fa-preview li {border-top:1px solid var(--line);padding:9px 0;}
+@media(min-width:900px) {
+  .c-layer.is-sheet .c-panel:has(.fa-draft) {width:min(960px,calc(100vw - 80px));height:auto;max-height:calc(100dvh - 64px);}
+  .fa-draft {padding:10px 14px 20px;gap:22px;}
+  .fa-layout {grid-template-columns:1fr 1fr;align-items:start;gap:28px;}
+  .fa-preview {display:block;}
+  .fa-draft.is-reviewing .fa-layout {grid-template-columns:minmax(0,600px);justify-content:center;}
+}
 .fd-collection-head {display: flex; align-items: center; gap: 8px;}
 .fd-collection-back {display: grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; color: #794258; font: 24px/1 var(--sans); border: 0; background: radial-gradient(circle,#fcf3e4 15px,#e4cda7 16px,transparent 17px);}
 .fd-collection-back:focus-visible {outline: 2px solid #794258; border-radius: 50%;}
