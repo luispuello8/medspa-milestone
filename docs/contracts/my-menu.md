@@ -71,7 +71,7 @@ Each entry also carries `approaches` (the idea's, as declared) and `visit: ''` w
 - `G.dependents(input, 'MMV-020')` returns `[{ id: 'off:2', label: 'LED Enhancement', kind: 'enhancement' }, { id: 'off:4', label: 'Deluxe Glow Facial', kind: 'treatment' }]`, so the screen can say "This device supports LED Enhancement and Deluxe Glow Facial" before she removes it.
 - If she removes it anyway (`setPreference`, `setCandidate` or `setBuy` for a machine; `collect(id, null)` for a product), her offers and their prices stay; each shows the item as `missing`, and `offering-uses-missing:<id>` is in attention until she edits the offer. `dependents` still lists an offering whose use of the item is `missing`, so the screen can say it after the fact too. In the shareable copy the label is the engine's plain one ("Facial enhancement"), never her name.
 
-## 5. Money (proposed, no new saved field)
+## 5. Money (implemented in 1.7.19, no new saved field)
 
 - `G.scenario(input, { visits: { 'off:1': 20, 'off:2': 12 } })` returns `{ monthly: 3340, lines: [{ offering, label, amount, visits, revenue }], unpriced: ['off:3'] }`: her prices times the visits she enters, offers without a price listed as unpriced and excluded, nothing about costs. Visits are passed by the screen for the scenario; saving them is a new field and the founder's decision (**Gap D**).
 - Collecting, accepting a suggestion or naming an offer leaves `guide.money` unchanged (Rule M, implemented).
@@ -123,7 +123,7 @@ No enzyme enhancement: she has no exfoliant. No "Hydrating Facial + LED" combina
 
 1. **Done (1.7.18):** `menuIdeas` in the guide knowledge (a first set of four for facials) and `G.suggestions` with `G.acceptSuggestion`: no saved-format change. Tests: `tests/my-menu.test.mjs`, the worked example of section 6 end to end.
 2. **Done (1.7.18):** `usedBy` on collection items and `G.dependents`: no saved-format change.
-3. `G.scenario`: no saved-format change. Not built yet.
+3. Implemented in 1.7.19. `G.scenario` reads temporary monthly sales counts (whole numbers from 0 to 99,999). Each priced offering has one line. The total excludes unpriced offers and counts each package sale once.
 4. **Gap A, `kind: 'bundle'`**: a format change, the founder's decision. **Gap B**, a `pairs-with` relation in the library for combinations: research. **Gap C** (saved skips) and **Gap D** (saved visit volumes): the founder's decision, both small.
 
 Steps 1 to 3 are one internal build. Nothing here deploys anything.

@@ -8,7 +8,7 @@ Who is working on what, right now. Edit your own rows at the start and at the en
 
 | Who | Work | Branch | Shared files it touches | Waits on | State |
 | --- | --- | --- | --- | --- | --- |
-| ChatGPT | Ember welcome and Services workspace | chatgpt/services-workspace | public/companion.js, public/companion.html, docs/active-work.md, docs/handoff.md | V3 engine for granular items and offerings | Local browser walk passed. Shared files released for review. |
+| ChatGPT | Integrated Services and My Menu founder test | chatgpt/services-workspace | Shared files released | Founder walkthrough | Build 22 validated for test. |
 | ChatGPT | Return from a collection edit to the same item | chatgpt/collection-edit-return | Candle 01 UI, companion HTML cache, browser regression | Independent review | Browser checks complete. Shared files released |
 | ChatGPT | Candle 01 original category art and brand preference controls | chatgpt/candle-01-brand-illustrations | Companion markup, brief, proposed treatment asset registrations and compiled guide for Claude review | Cloudflare credentials for test deployment | PR 31 merged; founder approved imagery |
 

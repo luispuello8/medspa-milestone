@@ -1169,6 +1169,22 @@
     var amount = c.kind === 'unknown' || c.kind === 'expired' ? '<span class="m-amt is-unknown">Unknown</span>' : '<span class="m-amt">' + (c.value != null ? money2(c.value) : '') + (c.monthly ? '<small>' + money2(c.monthly) + '/mo</small>' : '') + '</span>';
     return '<button type="button" class="m-line" data-act="need" data-v="' + esc(n.id) + '">' + thumb(rec, n.art) + '<span class="c-row-main"><strong>' + esc(n.name || n.title) + '</strong><small>' + esc(n.title) + ' · ' + esc(c.kind === 'estimate' ? 'your estimate' : c.kind === 'paid' ? 'paid' : c.kind === 'listed-paid' ? 'ordered, counted at the listed price' : c.kind === 'quote' ? 'supplier quote' : c.kind === 'listed' ? (c.partial ? 'partial listed cost' : c.stale ? 'listed price, check again' : 'listed price') : c.kind === 'expired' ? 'quote expired' : 'needs a quote') + '</small></span>' + amount + '</button>';
   }
+  var menuVisits = {};
+  function revenueCard(vision) {
+    if (!vision.offerings.length) return '';
+    var result = G.scenario(engineInput(), {visits: menuVisits});
+    var fields = result.lines.map(function (line) {
+      return '<label class="c-bill"><span>' + esc(line.label) + '<small> · ' + money2(line.amount) +
+        '</small></span><span class="c-amount"><input type="number" min="0" max="99999" step="1" inputmode="numeric" placeholder="0" aria-label="Monthly sales for ' +
+        esc(line.label) + '" data-menu-visits="' + esc(line.offering) + '" value="' + (menuVisits[line.offering] || '') + '"></span></label>';
+    }).join('');
+    var missing = vision.offerings.filter(function (offer) { return result.unpriced.includes(offer.id); });
+    return '<section class="c-card m-month"><header class="c-card-head"><h2>Monthly menu revenue</h2></header>' +
+      (fields ? '<p>Try a monthly sales count for each offer. A package counts as one sale.</p>' + fields +
+        '<p class="m-big is-small"><output data-menu-revenue aria-live="polite">' + money2(result.monthly) + '</output><small>Projected revenue before expenses</small></p>' : '') +
+      (missing.length ? '<p>Set a price in My Menu to include ' + missing.map(function (o) { return esc(o.label); }).join(', ') + '.</p>' : '') +
+      (vision.saved ? '<button type="button" class="c-text" data-act="tab" data-v="myMenu">Open My Menu</button>' : '') + '</section>';
+  }
   function moneyView() {
     var g = guide(), b = g.money, s = state.sim || {};
     var by = function (kinds) { return b.lines.filter(function (n) { return kinds.indexOf(n.cost.kind) >= 0; }); };
@@ -1181,6 +1197,7 @@
       '<section class="m-hero"><button type="button" class="m-capital vm-invest" data-act="plan-capital"><span>What you can invest</span><strong>' + (b.capital == null ? 'Add amount' : money2(b.capital)) + ' · Edit</strong></button>' +
       '<p class="m-big"><span data-out="big" data-n="0"></span><small data-out="bigLabel"></small></p><div class="m-bar" data-out="bar" aria-hidden="true"></div><div class="m-legend" data-out="legend"></div><div class="m-gaps" data-out="gaps"></div></section>' +
       window.MMVisionMoney.overview(host,g) + (g.vision.saved ? '<button type="button" class="p-add" data-act="vision">Edit my vision</button>' : '') + budgetNotices(g) + (notes.length ? '<section class="t-block"><h2>Worth a look</h2><div class="t-list">' + notes.map(insightRow).join('') + '</div></section>' : '') +
+      revenueCard(g.vision) +
       '<section class="c-card m-plan"><header class="c-card-head"><h2>Your purchases</h2><button type="button" class="c-text" data-act="tab" data-v="build">Open my list</button></header>' + (plan || '<p class="c-muted m-empty">Nothing yet. Choose items from your opening list and they appear here: planned first, then quoted, then spent.</p>') + '</section>' +
       '<section class="c-card m-month"><header class="c-card-head"><h2>Each month</h2></header><p class="m-big is-small"><span data-out="monthly" data-n="0"></span><small data-out="monthlyLabel"></small></p>' +
       b.subscriptions.map(function (sub) { return '<p class="m-sub">' + vmark(sub.need.product.record) + '<span>' + esc(sub.need.product.record.vendor) + '<small>' + esc(sub.need.title) + ', from your plan</small></span><b>' + money2(sub.monthly) + '</b></p>'; }).join('') +
@@ -1231,6 +1248,12 @@
   }
   function onMoneyInput(e) {
     var t = e.target, root = stage.querySelector('.m-money'); if (!root || !root.contains(t)) return;
+    if (t.hasAttribute('data-menu-visits')) {
+      var output = root.querySelector('[data-menu-revenue]');
+      menuVisits[t.dataset.menuVisits] = t.validity.valid ? t.valueAsNumber || 0 : 0;
+      output.textContent = root.querySelector('[data-menu-visits]:invalid') ? 'Enter a whole number from 0 to 99,999' : money2(G.scenario(engineInput(), {visits: menuVisits}).monthly);
+      return;
+    }
     if (t.type === 'range') {
       var input = root.querySelector('input[name="' + t.dataset.for + '"]'); input.value = t.value; t.style.setProperty('--f', (t.value / t.max * 100) + '%'); t = input;
     } else {

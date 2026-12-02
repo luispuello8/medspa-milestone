@@ -16,6 +16,30 @@
   },
   "builds": [
     {
+      "build": 22,
+      "date": "2026-12-01",
+      "by": "ChatGPT",
+      "title": "From your service vision to your priced menu",
+      "review": "founder",
+      "engine": "1.7.19",
+      "guide": "2026-12-01.guide.22",
+      "library": "2026-12-01.library.13",
+      "whatsNew": [
+        "Choose services, collect skincare and equipment, then complete your vision to light Candle 01.",
+        "My Menu suggests treatments from your choices. Give a service your own price or combine saved offerings into a multi-visit package.",
+        "Money shows projected monthly revenue using your saved menu prices and the sales counts you enter."
+      ],
+      "toTest": [
+        "In Services choose Facials and Hands-on. Collect a Face Reality cleanser and HydraCalm Mask, then complete your vision.",
+        "Open My Menu, customize a suggested facial and save it at $125. Open Money and enter 20 monthly sales. Look for $2,500 before expenses.",
+        "Refresh and reopen your menu. Your facial and price should still be there. Monthly sales counts start fresh."
+      ],
+      "known": [
+        "Some picks show labeled category illustrations. Product retail prices are for reference.",
+        "Single-appointment bundles and scheduling are outside this build. Multi-visit packages are available."
+      ]
+    },
+    {
       "build": 21,
       "date": "2026-12-01",
       "by": "ChatGPT and Claude",

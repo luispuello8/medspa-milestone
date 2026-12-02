@@ -1,5 +1,11 @@
 # Handoff log
 
+## Services founder test · Build 22
+
+Combined the latest test branch and the Services review. Money now reads prices from My Menu and takes temporary monthly sales counts. The engine calculates gross revenue once per sale, including a multi-visit package as one sale, and lists any offer still missing a price. No saved fields changed.
+
+The 452-test suite, compiled knowledge, guide and release checks passed. The guided browser walk passed at 375, 768 and 1280 pixels, including a saved package, monthly sales and return to the same menu. The separate Services walk checked swipe removal, missing ingredient recovery, opening orders and the downloaded PDF. Screens and engine are released for founder testing. Single-appointment bundles still require a saved-format decision.
+
 ## Joint Services review · My Vision and My Menu
 
 On the Services review branch, Guide 22 and engine 1.7.18 feed the founder-facing Build 21. The same saved pick supplies the image for discovery, collection, menu ingredients, planned skincare and the locally downloaded opening guide. Exact approved catalog images take priority over category illustrations. The PDF omits custom product names.
