@@ -16,6 +16,19 @@
   },
   "builds": [
     {
+      "build": 34,
+      "date": "2026-12-02",
+      "by": "ChatGPT",
+      "title": "Brand initials on desktop skincare photos",
+      "review": "founder",
+      "engine": "1.7.22",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.14",
+      "whatsNew": ["Each desktop skincare brand card shows its initials in a small medallion on the photo."],
+      "toTest": ["Open the desktop skincare brand shelf. Select the FR medallion on Face Reality to open its products."],
+      "known": []
+    },
+    {
       "build": 33,
       "date": "2026-12-02",
       "by": "ChatGPT",

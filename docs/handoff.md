@@ -1,5 +1,9 @@
 # Handoff log
 
+## Build 34 · Skincare brand initials
+
+Desktop brand photos carry a small initial medallion at the upper right, with the full brand name beneath. The guided walk selected Face Reality through the FR medallion, verified its products, and passed at 375, 768 and 1280 px. All 466 tests passed. The companion stylesheet cache update is complete.
+
 ## Build 33 · Desktop skincare brand shelf
 
 The desktop skincare shelf uses the existing treatment-menu photograph for its banner and category illustrations for the four brand cards. The brand filters and product lists keep their existing behavior. The guided Vision walk passed at 375, 768 and 1280 px. All 466 tests passed. The companion stylesheet cache update is complete.

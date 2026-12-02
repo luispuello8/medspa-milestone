@@ -88,7 +88,16 @@ def walk(browser, width, height):
     brand_count = page.evaluate("""MMCompanionHost.discover({service:"skin",approaches:["hands-on"],brand:"brand:face-reality"}).items.filter(i=>i.kind==="product" && ["item","line","sample","kit","bundle"].includes(i.productKind)).length""")
     expect(act("facial-brand","brand:face-reality")).to_contain_text(f"{brand_count} products")
     expect(act("facial-more")).to_have_count(0)
-    act("facial-brand","brand:face-reality").click()
+    face_reality = act("facial-brand","brand:face-reality")
+    if width >= 900:
+        badge = face_reality.locator(".fd-initials")
+        expect(badge).to_have_text("FR")
+        box, card = badge.bounding_box(), face_reality.bounding_box()
+        assert 0 < box["y"] - card["y"] < 18
+        assert 0 < card["x"] + card["width"] - box["x"] - box["width"] < 18
+        page.mouse.click(box["x"] + box["width"]/2, box["y"] + box["height"]/2)
+    else:
+        face_reality.click()
     cleanser = "prod:face-reality-ultra-gentle-cleanser"
     before = page.evaluate("MMCompanionHost.guide().money")
     quick_add = act("facial-item",cleanser)
