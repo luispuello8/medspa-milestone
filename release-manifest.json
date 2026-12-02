@@ -16,6 +16,19 @@
   },
   "builds": [
     {
+      "build": 32,
+      "date": "2026-12-02",
+      "by": "ChatGPT",
+      "title": "A larger Build My Vision button at the end of desktop Services",
+      "review": "founder",
+      "engine": "1.7.22",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.14",
+      "whatsNew": ["On desktop, Build My Vision sits at the bottom right of the Services content with a larger Ember and pick count."],
+      "toTest": ["Open the skincare shelf on desktop. Expand a brand’s product list and scroll to the end to see Build My Vision on the right. Select it to review your picks."],
+      "known": []
+    },
+    {
       "build": 31,
       "date": "2026-12-02",
       "by": "ChatGPT",

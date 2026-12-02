@@ -285,6 +285,30 @@
 @media(min-width:760px){
   .mm-services > .mmv-vision-pill {bottom:calc(84px + var(--safe-b));left:max(24px,calc((100vw - 1120px)/2));}
 }
+@media (min-width: 900px) {
+  .mm-build ~ .c-app {--services-build-strip: 25px;}
+  .mm-services:has(> .mmv-vision-pill) {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-height: calc(100dvh - var(--services-build-strip, 0px));
+    margin-bottom: 0;
+  }
+  .mm-services:has(> .mmv-vision-pill) > .c-flow-body {flex: 1 0 auto;}
+  .mm-services > .mmv-vision-pill {
+    position: static;
+    z-index: auto;
+    align-self: flex-end;
+    flex: none;
+    margin: 24px 20px 0;
+    min-height: 60px;
+    padding: 6px 15px 6px 10px;
+    gap: 10px;
+    font-size: 16px;
+  }
+  .mm-services > .mmv-vision-pill img {width: 42px; height: 44px;}
+  .mm-services > .mmv-vision-pill [data-vision-count] {min-width: 30px; height: 30px; font-size: 14px;}
+}
 .mm-services .c-page {position: relative; inset: auto; overflow: visible;}
 .mm-services .c-page.to-next, .mm-services .c-page.to-back {display: none;}
 .mm-services .c-flow-body {overflow: visible;}

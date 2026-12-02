@@ -1,5 +1,9 @@
 # Handoff log
 
+## Build 32 · Desktop Build My Vision placement
+
+At desktop widths of 900 px and up, Build My Vision sits at the lower right of the Services page. It follows the final row on a long shelf and clears the navigation on a short shelf. The guided browser walk checked both cases at 1280 px and the floating control at 375 and 768 px. All 466 tests passed. The companion stylesheet cache update is complete.
+
 ## Build 31 · Opening status on service cards
 
 Services now uses a labeled native status dropdown on each card. Opening with, Considering, For later and Not included use the existing intent write. Opening details is a separate action. Removing a service uses the existing confirmation. The shelf navigation uses the existing back control. The deployed build passed the phone and desktop service-card walkthrough, including keyboard selection and focus. The older laser-budget walkthrough stops at its Filter by service step on both Build 30 and this change. Library 15 can use the next available build number.
