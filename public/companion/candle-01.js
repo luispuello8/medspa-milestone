@@ -66,8 +66,8 @@ function updateVisionCount(v){
 }
 function visionInNotes(sheet){
  if(!workspace)return;
- const panel=sheet.querySelector('.fd-detail');
- panel.insertAdjacentHTML('afterbegin',visionButton('mm-vision-notes-count'));
+ const panel=sheet.querySelector('.c-panel');
+ panel.insertAdjacentHTML('beforeend',visionButton('mm-vision-notes-count'));
  updateVisionCount(M.vision());
  panel.querySelector('.mmv-vision-pill').addEventListener('click',()=>host.closeThen(sheet,()=>workspace.querySelector('.mmv-vision-pill')?.click()));
 }
@@ -91,9 +91,13 @@ function paint(next,id,back=false,keepScroll=false){
  if(tag){
   const previewable=['facialApproach','facialDiscovery','define','service','workspace','ownedChoice','customChoice','model','compare','personalize','products','review','prices','value','menuCategory'].includes(stage);
   if(workspace && stage!=='celebrate'){
-   if(!tag.querySelector('.mmv-vision-pill'))tag.innerHTML=visionButton('mm-vision-count');
+   tag.textContent='';
+   if(!workspace.querySelector('.mmv-vision-pill'))workspace.insertAdjacentHTML('beforeend',visionButton('mm-vision-count'));
    updateVisionCount(v);
-  }else tag.innerHTML=collectionEdit?'My collection':previewable?'<button type="button" class="mmv-vision-link" data-vision-preview aria-label="My collection">My collection</button>':'Your vision';
+  }else{
+   workspace?.querySelector('.mmv-vision-pill')?.remove();
+   tag.innerHTML=collectionEdit?'My collection':previewable?'<button type="button" class="mmv-vision-link" data-vision-preview aria-label="My collection">My collection</button>':'Your vision';
+  }
  }
  const selectionWorkspace=Boolean(workspace && stage==='define');
  if(workspace){

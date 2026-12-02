@@ -263,9 +263,7 @@
 
 .mm-services {max-width: 860px; margin: 0 auto; padding: calc(64px + var(--safe-t)) 0 calc(86px + env(safe-area-inset-bottom));}
 .mm-services .c-flow-top {max-width: 820px; margin: auto; padding: 8px 20px;}
-.mm-services .c-flow-top:has(.mmv-vision-pill) {
-  position:sticky;top:var(--safe-t,0px);z-index:7;background:var(--ivory);
-}
+.mm-services .c-flow-tag:empty {display:none;}
 .mmv-vision-pill {
   display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:3px 7px 3px 5px;
   color:#603649;background:#fff9f4;border:1px solid #d6b7ac;border-radius:999px;
@@ -276,8 +274,17 @@
 .mmv-vision-pill [data-vision-count] {display:grid;place-items:center;min-width:24px;height:24px;border-radius:20px;padding:0 5px;background:#82465c;color:white;font:650 12px/1 var(--sans);font-variant-numeric:tabular-nums;}
 .mmv-vision-pill:focus-visible {outline:2px solid var(--mmv-deep);outline-offset:2px;}
 .mmv-vision-pill:active {background:#f7ebe5;}
-.fd-detail > .mmv-vision-pill {justify-self:end;position:sticky;top:0;z-index:2;}
-.mm-services:has(.mmv-vision-pill) :is(button,summary,input,select) {scroll-margin-top:54px;}
+.mm-services > .mmv-vision-pill {
+  position:fixed;z-index:19;bottom:calc(74px + var(--safe-b));left:max(14px,env(safe-area-inset-left));
+  box-shadow:0 5px 18px #55352d2e,0 1px 3px #55352d19;
+}
+.mm-services:has(> .mmv-vision-pill) {margin-bottom:58px;}
+.mm-services:has(> .mmv-vision-pill) .c-flow-body :is(button,summary,input,select) {scroll-margin-bottom:calc(126px + var(--safe-b));}
+.c-panel > .mmv-vision-pill {position:absolute;bottom:calc(10px + var(--safe-b));left:16px;z-index:3;box-shadow:0 4px 14px #55352d2e;}
+.c-panel:has(> .mmv-vision-pill) .c-sheet-body {padding-bottom:calc(68px + var(--safe-b));scroll-padding-bottom:calc(68px + var(--safe-b));}
+@media(min-width:760px){
+  .mm-services > .mmv-vision-pill {bottom:calc(84px + var(--safe-b));left:max(24px,calc((100vw - 1120px)/2));}
+}
 .mm-services .c-page {position: relative; inset: auto; overflow: visible;}
 .mm-services .c-page.to-next, .mm-services .c-page.to-back {display: none;}
 .mm-services .c-flow-body {overflow: visible;}

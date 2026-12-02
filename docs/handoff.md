@@ -2,7 +2,7 @@
 
 ## Build My Vision · Services review
 
-Ember’s floating button opens the saved collection and leads to the service menu. The badge counts distinct saved products and equipment across services, including older picks and shortlisted equipment. The same item counts once across approaches. The button stays visible while browsing and in product and equipment notes. Completing review still controls the candle ceremony.
+Ember’s floating button opens the saved collection and leads to the service menu. The badge counts distinct saved products and equipment across services, including older picks and shortlisted equipment. The same item counts once across approaches. The button floats at the lower left above the bottom tabs as the list scrolls. Product and equipment notes keep the button at the bottom of the sheet. Completing review still controls the candle ceremony.
 
 ## Discovery cards · Services review
 

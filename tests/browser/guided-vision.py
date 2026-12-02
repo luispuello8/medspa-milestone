@@ -138,6 +138,14 @@ def walk(browser, width, height):
     act("facial-more").click()
     expect(cards).to_have_count(14)
     expect(act("facial-more")).to_have_count(0)
+    vision_button = page.get_by_role("button",name="Build My Vision",exact=True)
+    initial_y = vision_button.bounding_box()["y"]
+    for card in (cards.first, cards.last):
+        card.scroll_into_view_if_needed()
+        bounds = vision_button.bounding_box()
+        nav_y = page.locator(".c-nav").bounding_box()["y"]
+        assert abs(bounds["y"] - initial_y) < 2
+        assert 0 <= nav_y - bounds["y"] - bounds["height"] < 40
     flow.get_by_label("Category",exact=True).select_option("mask")
     expect(cards).to_have_count(2)
     flow.get_by_label("Category",exact=True).select_option("")
