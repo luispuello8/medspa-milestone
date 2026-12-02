@@ -162,7 +162,11 @@ def walk(browser, width, height):
     serum.click()
     page.get_by_role("button",name="Change approach").click()
     act("facial-path","hybrid").click()
-    expect(flow.get_by_role("heading",name="Facial technology")).to_be_visible()
+    act("facial-shelf","equipment").click()
+    expect(flow.get_by_role("region",name="Facial technology")).to_be_visible()
+    act("facial-shelf","skincare").click()
+    expect(act("facial-shelf","skincare")).to_have_attribute("aria-pressed","true")
+    assert set(page.evaluate("MMCompanionHost.guide().vision.services.find(s=>s.id==='skin').approaches.chosen")) == {"hands-on","device-assisted"}
     act("facial-brand","brand:skin-script").click()
     expect(serum).to_have_attribute("aria-pressed","true")
     serum.click()

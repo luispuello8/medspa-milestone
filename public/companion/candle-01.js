@@ -346,13 +346,21 @@ layer.addEventListener('click',ev=>{
  if(stage==='facialApproach' && cmd==='facial-path'){
   if(!['hands-on','device-assisted','hybrid'].includes(id))return;
   if(host.canWrite())M.write('setApproaches','skin',id==='hybrid'?['hands-on','device-assisted']:[id]);
-  filter.path=id;filter.brand='';filter.category='';filter.batch=1;
+  filter.path=id;filter.shelf='';filter.openBrands=[];filter.brand='';filter.category='';filter.batch=1;
   host.keep('facials:browse',id);
   paint('facialDiscovery','skin');return;
  }
  if(stage==='facialDiscovery' && cmd==='facial-brand'){
   filter.brand=id;filter.category='';filter.batch=1;paint(stage,active);
   page.querySelector('[data-facial-filter="brand"]')?.focus({preventScroll:true});return;
+ }
+ if(stage==='facialDiscovery' && cmd==='facial-shelf'){
+  if(!['skincare','equipment'].includes(id)||b.getAttribute('aria-pressed')==='true')return;
+  if(id==='skincare')filter.openBrands=Array.from(page.querySelectorAll('[data-device-brand][open]'),el=>el.dataset.deviceBrand);
+  filter.shelf=id;redraw();
+  if(id==='equipment')for(const el of page.querySelectorAll('[data-device-brand]'))el.open=filter.openBrands?.includes(el.dataset.deviceBrand)||false;
+  page.querySelector('.fd-shelf-switch [aria-pressed="true"]')?.focus({preventScroll:true});
+  return;
  }
  if(stage==='facialDiscovery' && cmd==='facial-more'){
   const rows='.fd-brands > button, .fd-items > article';

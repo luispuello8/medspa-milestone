@@ -411,6 +411,9 @@
 .fd-path i,.fd-brand > span:last-child {color: var(--mmv-deep); font-size: 22px;}
 .fd-path:hover,.fd-brand:hover {border-color: var(--mmv-rose);}
 .fd-section {display: grid; gap: 12px;}
+.fd-shelf-switch {display:inline-flex;align-self:flex-start;justify-self:start;flex:none;gap:2px;padding:2px;border-radius:13px;background:#eee5df;}
+.fd-shelf-switch .mmv-button {width:auto;min-width:90px;min-height:40px;padding:5px 14px;border:0;border-radius:11px;background:transparent;color:#694955;font:600 13px/1.2 var(--sans);}
+.fd-shelf-switch .mmv-button[aria-pressed=true] {background:#864960;color:#fff;}
 .fd-filters {display: grid; grid-template-columns: 1fr 1fr; gap: 10px;}
 .fd-filters select {width: 100%; min-height: 44px; background: var(--white); border: 1px solid var(--line); border-radius: 9px; font-size: 16px;}
 .fd-brand {display: flex; align-items: center; justify-content: space-between; padding: 13px; min-height: 64px;}

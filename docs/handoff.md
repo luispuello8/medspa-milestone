@@ -1,5 +1,9 @@
 # Handoff log
 
+## Facial discovery · Skincare and Equipment
+
+One compact switch below the discovery title browses the two shelves. The founder’s saved approach selects the initial shelf. Switching shelves keeps her approach, saved picks, skincare filters and expanded equipment brands. The mobile preview uses the same control as the application.
+
 ## Build My Vision · Services review
 
 Ember’s floating button opens the saved collection and leads to the service menu. The badge counts distinct saved products and equipment across services, including older picks and shortlisted equipment. The same item counts once across approaches. The button floats at the lower left above the bottom tabs as the list scrolls. Product and equipment notes keep the button at the bottom of the sheet. Completing review still controls the candle ceremony.

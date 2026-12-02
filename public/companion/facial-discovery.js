@@ -79,7 +79,7 @@
       const items = products.filter(item => (!brand || item.brand === brand.id) && (!filter.category || categoryOf(item) === filter.category));
       const browsingBrands = !brand && !filter.category;
       const total = browsingBrands ? brands.length : items.length;
-      return '<section class="fd-section" aria-label="Professional skincare">' + (filter.path === 'hybrid' ? '<h2>Professional skincare</h2>' : '') + filters +
+      return '<section class="fd-section" aria-label="Professional skincare">' + filters +
         (browsingBrands ? '<div class="fd-brands">' + brandList + '</div>' :
           '<div class="fd-items">' + (items.slice(0,limit).map(catalogCard).join('') ||
             '<p>No published items match these filters.</p>') + '</div>') +
@@ -90,7 +90,7 @@
     function devices(catalog) {
       const systems = catalog.filter(item => item.kind === 'system');
       const brands = [...new Set(systems.map(item => item.brandName))];
-      return '<section class="fd-section"><h2>Facial technology</h2>' + (brands.map(brand => {
+      return '<section class="fd-section" aria-label="Facial technology">' + (brands.map(brand => {
         const items=systems.filter(item=>item.brandName===brand),limit=deviceLimits.get(brand)||pageSize;
         return '<details class="fd-equipment" data-device-brand="'+e(brand)+'"><summary>' + e(brand) + '</summary><div class="fd-device-list">'+items.slice(0,limit).map(catalogCard).join('')+
           (items.length>limit?action('See more','facial-device-more',brand):'')+'</div></details>';
@@ -99,12 +99,13 @@
     function discovery(vision, filter) {
       const path = paths.find(p => p.id === filter.path);
       if (!path) return approach();
-      const catalog = host.discover({service:'skin', approaches:path.id === 'hybrid' ? ['hands-on','device-assisted'] : [path.id]}).items;
-      const title = path.id === 'hands-on' ? 'Discover your skincare' : path.id === 'hybrid' ? 'Build your facial collection' : 'Explore facial technology';
-      const subtitle = path.id === 'hands-on' ? 'Choose a brand to explore its products.' : path.id === 'hybrid' ? 'Explore skincare and equipment for your facials.' : 'Explore devices and their supporting supplies.';
-      return '<div class="mmv-content fd-content">' + heading('Facials · ' + path.label, title, filter.brand || filter.category?'':subtitle) +
-        (path.id === 'device-assisted' ? '' : skincare(vision, filter, catalog)) +
-        (path.id === 'hands-on' ? '' : devices(catalog)) +
+      const shelf=filter.shelf || (path.id==='device-assisted'?'equipment':'skincare');
+      const equipment=shelf==='equipment';
+      const catalog=host.discover({service:'skin',approaches:[equipment?'device-assisted':'hands-on']}).items;
+      const selector='<div class="fd-shelf-switch" role="group" aria-label="Browse facial supplies">'+
+        action('Skincare','facial-shelf','skincare',{pressed:!equipment})+action('Equipment','facial-shelf','equipment',{pressed:equipment})+'</div>';
+      return '<div class="mmv-content fd-content">' + heading('Facials · Discover',equipment?'Explore facial technology':'Discover your skincare','')+
+        selector+(equipment?devices(catalog):skincare(vision,filter,catalog))+
         action('Continue planning my services', 'facial-continue', '', { text: true }) + '</div>';
     }
     function collectedProducts() {
