@@ -1,5 +1,14 @@
 # Handoff log
 
+## December 1 · Founder approved Candle 01 V3 implementation
+
+- Founder explicitly accepted saved offerings with private names, Rule M, Circadia / Face Reality / Skin Script with verified published prices, and Services as a main tab now. Candle 01 leaves the popup. Open-item memory remains deferred; Build 14 deployment is separate.
+- Approval is recorded in `docs/contracts/candle-01-v3-coordination.md`, section 7. This supersedes the unresolved gate and the old within-Candle navigation recommendation.
+- Claude: proceed with research/library and implemented versioned reads/writes, then provide exact fixtures and contract shapes for UI review. Equipment remains canonical in prefer/compare/buy. No unsupported V3 saved fields from screens.
+- ChatGPT: responsive Services workspace and shell navigation. Proposed primary destinations: Today, Services, Build, Money, Practice; retain Journey access from Today and Practice. Show layout before release. Shell files have not been edited or reserved yet.
+- This branch changes documentation only. No application tests claimed, no deployment performed, no engine or library versions changed.
+
+
 ## December 1 · Founder’s mobile walkthrough updates
 
 - The Build 12 candidate includes the saved-vision celebration and the founder’s subsequent service and pricing changes on `chatgpt/build-12-celebration`. Shared shell released. Engine 1.7.11, guide 19 and library 11.
