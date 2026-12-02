@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 27,
+      "date": "2026-12-01",
+      "by": "ChatGPT",
+      "title": "Ember on the opening guide",
+      "review": "founder",
+      "engine": "1.7.21",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-01.library.13",
+      "whatsNew": [
+        "Ember marks the published local price card. The facial photo, location and source stay together."
+      ],
+      "toTest": [
+        "Check the facial photo and Ember in the upper-right corner of a Rhode Island facial price card."
+      ],
+      "known": [
+        "Published menu examples are available for selected services and states."
+      ]
+    },
+    {
       "build": 26,
       "date": "2026-12-01",
       "by": "ChatGPT",

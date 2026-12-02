@@ -4,6 +4,7 @@ Newest first. **Test deployments are no longer written here:** each one is a tag
 
 | Date | Who | Place | Branch and commit | Version id | Why |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-01 | ChatGPT | App, app.medspamilestone.com | `test-build-27` | Pending | Founder approved publication with the visible Example label removed. |
 | 2026-11-30 | Claude | Test, test.medspamilestone.com | `test` `1f5a509`, build 1 (tag `test-build-1`) | `25b96289` | First deploy to the new test address. Adds the address to the Worker, opens the application at its home, and shows the build label. Asked for by the founder |
 | 2026-11-30 | Claude | Staging | `claude/review-candle-01-integrated` `0696916` | `5adf5b17` | Consolidated release candidate for the founder's integration audit: everything approved, plus Candle 01 close-out and the landing-to-app routing |
 | 2026-11-30 | Claude | Staging | `claude/review-candle-01-integrated` `d2e6d04` | `e286b528` | The newer build: the candle-lighting celebration, library release 8, engine 1.7.2. The founder asked for it ("new build") |

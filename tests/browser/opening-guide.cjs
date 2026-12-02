@@ -24,11 +24,12 @@ async function journey(browser, embedded) {
     });
     await ctx.route('https://**', route => route.abort());
   }
-  await page.goto(origin + (embedded ? '/landing' : '/assessment'));
+  const marketing = embedded && new URL(origin).hostname === 'app.medspamilestone.com';
+  await page.goto(marketing ? 'https://medspamilestone.com/' : origin + (embedded ? '/landing' : '/assessment'));
   let form = page;
   if (embedded) {
     await page.locator('a[data-bridge-cta]:visible').first().click();
-    form = page.frameLocator('dialog iframe');
+    if (!marketing) form = page.frameLocator('dialog iframe');
   }
   const submit = form.locator('[data-action="continue"]');
   await submit.first().waitFor();
@@ -51,7 +52,7 @@ async function journey(browser, embedded) {
   await intro.waitFor();
   assert.equal(await page.evaluate(() => MMCompanionHost.isSample()), false);
   assert.match(await intro.innerText(), embedded ? /North Providence/ : /verified menu price in your state/);
-  assert.equal(await intro.getByText('Example', {exact:true}).count(), embedded ? 1 : 0);
+  assert.equal(await intro.getByText('Example', {exact:true}).count(), 0);
   if (embedded) {
     await intro.locator('.og-example img[src="/images/ember/default.svg"]').evaluate(img => img.decode());
     assert.match(await intro.locator('.og-photo').getAttribute('src'), /signature-facial/);

@@ -1553,7 +1553,7 @@
     var cover=image && image.src.startsWith('/images/') ? '<img class="og-photo" alt="'+esc(image.alt||'')+'" src="'+esc(image.src)+'">' : '';
     var details = '';
     if (result) {
-      var badge = example ? '<span class="og-example"><img src="/images/ember/default.svg" width="23" height="25" alt="">Example</span>' : '';
+      var badge = example ? '<span class="og-example"><img src="/images/ember/default.svg" width="23" height="25" alt=""></span>' : '';
       var title = example ? example.label : result.title;
       var info = '<h2>' + esc(title) + '</h2>';
       var source = '';
