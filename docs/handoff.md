@@ -1,6 +1,48 @@
 # Handoff log
 
 
+
+## 2026-12-01, Claude: V3 step 3, her approach and her collection are saved (engine 1.7.15, plan format 3, branch `claude/facials-library`)
+
+The founder approved the format bump on December 1. ChatGPT asked for the engine, migration and tests; the screens are ChatGPT's.
+
+**Saved plan, level 3** (an older plan reads back with an empty collection and keeps its level; a plan above level 3 is never touched):
+- `menu[service].approaches`: `["hands-on"]`, `["device-assisted"]` or both (hybrid). Only ids the guide declares for that service.
+- `collect[id]`: `{ on, state, service, name? }`. `id` is a product the knowledge offers (`prod:…`) or her own entry (`my:1`, `my:2`, …). `state` is `interested`, `planned` or `later`. `on` is the day she collected it and never changes. `name` only for her own entry, in her words, stripped from the shareable copy. **Equipment is never written here** (a `MMV-` id is refused): it keeps `prefer`, `compare` and `buy`.
+
+**Writes** (each returns the new plan; a refused write returns the plan unchanged; the same write twice gives the same plan):
+- `G.setApproaches(progress, K, 'skin', ['hands-on', 'device-assisted'], asOf)`; `[]` clears. Filters discovery only; deletes nothing collected; changes no commitment.
+- `G.collect(progress, K, 'prod:face-reality-ultra-gentle-cleanser', { state: 'interested' }, asOf)`; `{ state: 'planned' }` or `{ state: 'later' }` to change; `null` removes. Her own entry: `G.collect(progress, K, 'my:', { state, name, service: 'skin' }, asOf)` creates `my:n`.
+- An older pick saved as a preference (`prefer.skincare.offers`, what PR #44 writes today through `M.updatePref`) is shown in the collection once, marked `legacy: true`, and is **released from the preference when she collects or removes that product here**, so after the upgrade a cleanser she already collected is seen exactly once. Her brand choices in the preference are untouched.
+
+**How the screen knows a save succeeded before the checkmark:** after `host.change(p => G.collect(p, K, id, { state: 'interested' }, host.today()))`, call `G.collectState(host.plan(), id)` (cheap, no build): `{ id, state, on }` or `null`. A refused write (unknown product, equipment, a bad state, more than 120 entries, no write permission) leaves it `null`. The existing `host.canWrite()` check still applies first.
+
+**Reads:**
+- `guide.vision.services[].approaches`: `{ available: [{ id, name, note, shelves, coverage }], chosen: [...], hybrid }`.
+- `guide.vision.collection`: `{ byService: { skin: { items, counts: { interested, planned, later, total }, opening: { need, covered, amount, planned } } }, counts }`. Each product item: `id, kind: 'product', name, brand, brandName, category, purpose, quantity, price { kind, amount, per, basis, reference }, priceStale, source, checkedOn, approaches, state, on, legacy, custom, unavailable, outOfView, covered`. Machines are mirrored as `kind: 'system'` with `state` `owned`, `committed`, `planned`, `preferred` or `shortlisted`, never saved here.
+- **Rule M:** collecting or removing changes nothing in `guide.money`. `opening.covered` is `estimate`, `quote`, `paid`, `listed`, `lease` or `uncosted`, from the service's opening-order need (`skincare`); every `planned` product carries the same `covered`. A retail price has `price.reference: true` and the card says "retail price; professional pricing with your account".
+- **Two flags, apart:** `unavailable` (the product left the library: kept, name empty, your words) and `priceStale` (still there, price read more than 31 days ago). `G.attention` adds `collection-unavailable:<id>` and `collection-price-stale:<id>`, informational.
+- `outOfView`: the item's approaches do not meet the service's chosen approaches; it stays in the collection.
+- `G.discover(input, q)`: when `q.approaches` is omitted it follows the saved approach; `collected` is true for an entry in `collect` or an older preference pick.
+
+**One example, a Face Reality cleanser, from the engine as it is:**
+
+```
+Before (a Build 14 pick, saved as a preference):
+  prefer: {"skincare":{"brands":["brand:face-reality"],"offers":["prod:face-reality-ultra-gentle-cleanser"]}}  collect: {}
+After G.collect(progress, K, "prod:face-reality-ultra-gentle-cleanser", { state: "interested" }, "2026-12-01"):
+  prefer: {"skincare":{"brands":["brand:face-reality"]}}
+  collect: {"prod:face-reality-ultra-gentle-cleanser":{"on":"2026-12-01","state":"interested","service":"skin"}}
+  G.collectState(progress, id): {"id":"prod:face-reality-ultra-gentle-cleanser","state":"interested","on":"2026-12-01"}
+  vision.collection.byService.skin.counts: {"interested":1,"planned":0,"later":0,"total":1}  opening: {"need":"skincare","covered":"uncosted","amount":null,"planned":0}
+  item: {"name":"Ultra Gentle Gel Cleanser","category":"cleanser","price":{"kind":"retail","amount":33,"per":"once","basis":"6 oz, retail price on their site","reference":true},"state":"interested","on":"2026-12-01","legacy":false,"unavailable":false,"priceStale":false,"covered":""}
+  guide.money: unchanged before and after
+```
+
+**Tests:** `tests/services-collection.test.mjs` (9), `npm test` 430; guide, knowledge and release checks; the 49 recorded plans build identically apart from the new fields. Internal build 16; not deployed (a separate decision).
+
+**Not in this build:** named treatments, enhancements and packages (`offerings`), `setFocus`.
+
 ## 2026-12-01, Claude: V3 step 2, facials research and the read side (branch `claude/facials-library`, from `test` at Build 14)
 
 - **Research, read in a real browser one page at a time:** Face Reality publishes a retail price on every product page; 14 products promoted (cleansers, exfoliants, masks, serums, moisturisers, SPF, a spot treatment), each with the brand's own purpose line, size, source and the day it was read; `verify-research` found all 14 as recorded. **Circadia ("Login to View Pricing") and Skin Script ("Please login to view price and purchase") publish no product prices, so no individual products of theirs are published** (the founder's rule). Their existing records are untouched. Draft: `design/research/facials-face-reality-2026-12-01.json`.
