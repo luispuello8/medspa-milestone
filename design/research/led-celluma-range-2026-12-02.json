@@ -1,0 +1,28 @@
+{
+ "schemaVersion": "research-notes-1",
+ "title": "Celluma: the full LED range with its public prices (not yet in the vendor ledger)",
+ "researchedOn": "2026-12-02",
+ "by": "Claude",
+ "note": "Read in a real browser on December 2, 2026, from celluma.com. Every device shows a regular price ('Was') and a sale price beside it; the regular price is listed here. Professionals who register get separate pricing (already recorded on brand:celluma). Only MMV-020, Celluma PRO Series 2, is in the vendor ledger today. Nothing here is promoted: adding devices to the ledger puts them in front of the budget, so it waits for the founder's choice. Customer copy must not repeat the maker's regulatory wording.",
+ "singlePrice": [
+  { "model": "Celluma PRO (Series 2)", "regular": 1795, "saleShown": 1615, "url": "https://www.celluma.com/products/celluma-pro", "maker says": "3-mode panel; home or professional use", "ledger": "MMV-020" },
+  { "model": "Celluma PRO PLUS", "regular": 1995, "saleShown": 1795, "url": "https://www.celluma.com/products/celluma-pro-plus", "maker says": "large 4-mode battery panel; their best seller" },
+  { "model": "Celluma NOVA", "regular": 1595, "saleShown": 1435, "url": "https://www.celluma.com/products/celluma-nova-led-red-light-therapy-device-5-mode", "maker says": "compact 5-mode battery panel" },
+  { "model": "Celluma MYSTIQUE LED mask", "regular": 995, "saleShown": 945, "url": "https://www.celluma.com/products/celluma-mystique-led-light-therapy-mask", "maker says": "a wearable LED mask for face and scalp" },
+  { "model": "Celluma FACE", "regular": 795, "saleShown": 755, "url": "https://www.celluma.com/products/celluma-face", "maker says": "compact 2-mode device (blue, red, near-infrared)" },
+  { "model": "Celluma LITE", "regular": 1195, "saleShown": 1075, "url": "https://www.celluma.com/products/celluma-lite", "maker says": "compact red-light panel" },
+  { "model": "Celluma POD S2", "regular": 499, "saleShown": 474, "url": "https://www.celluma.com/products/celluma-pod-s2-handheld-led-light-therapy", "maker says": "handheld 4-mode device" },
+  { "model": "Celluma Flex Goggles, 20 pack", "regular": 49.95, "saleShown": null, "url": "https://www.celluma.com/products/celluma-protective-goggles", "maker says": "eye protection during light sessions" }
+ ],
+ "needsVariantRead": [
+  { "model": "Celluma ELITE (stand-mounted, 5 modes)", "pricesSeen": "listing $3,995 (sale $3,395); product page $5,995 (sale $5,095)", "url": "https://www.celluma.com/products/celluma-elite" },
+  { "model": "Celluma CONTOUR (body, 3 panels)", "pricesSeen": "listing $2,295; product page $4,495", "url": "https://www.celluma.com/products/celluma-contour" },
+  { "model": "Celluma CONTOUR PLUS (body, 5 modes)", "pricesSeen": "listing $2,995; product page $4,995", "url": "https://www.celluma.com/products/celluma-contour-plus-5-mode-multi-panel-led-light-therapy-system" },
+  { "model": "Celluma DELUX S2 (full-body blanket)", "pricesSeen": "$9,995 and $14,995 on the same page", "url": "https://www.celluma.com/products/celluma-delux-series-2-full-body-light-therapy" }
+ ],
+ "leftOut": [
+  { "model": "Celluma HOME, SPORT", "why": "sold for home use and pain; not a facial treatment device" },
+  { "model": "Celluma RESTORE and RESTORE Hair Serum", "why": "hair growth, outside the services in the guide" },
+  { "model": "Hygienic Barrier Sleeves", "why": "two prices on the page with no clear default, and the maker says they are not for facial positions" }
+ ]
+}

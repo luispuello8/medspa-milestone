@@ -6,7 +6,7 @@
     { id: 'device-assisted', label: 'Device-assisted', copy: 'Facial technology and the supplies that go with it.', image: 'hydrodermabrasion' },
     { id: 'hybrid', label: 'Hybrid', copy: 'Explore both skincare and facial technology.', image: 'led-enhanced-facial' }
   ];
-  const kindLabels = { line: 'Individual products', sample: 'Samples', kit: 'Kits', bundle: 'Bundles', cleanser: 'Cleansers', exfoliant: 'Exfoliants', mask: 'Masks', serum: 'Serums', moisturiser: 'Moisturizers', spf: 'SPF', treatment: 'Treatments' };
+  const kindLabels = { enzyme: 'Enzymes', line: 'Individual products', sample: 'Samples', kit: 'Kits', bundle: 'Bundles', cleanser: 'Cleansers', exfoliant: 'Exfoliants', mask: 'Masks', serum: 'Serums', moisturiser: 'Moisturizers', spf: 'SPF', treatment: 'Treatments' };
   const pageSize = 5;
   const isSkincareProduct = item => item.kind === 'product' && ['item','line','sample','kit','bundle'].includes(item.productKind);
   function create(host, model, components) {
@@ -24,7 +24,7 @@
       return '<article class="fd-catalog-card"><button type="button" class="fd-inspect" data-v-action="'+(device?'facial-device-detail':'offer-detail')+'" data-v-id="'+e(item.id)+'" aria-label="'+e('View notes for '+item.name)+'">'+
         '<span class="fd-tile-photo" aria-hidden="true">'+pic(item,artKey(item))+'</span><span class="fd-tile-copy"><strong>'+e(item.name)+'</strong><small>'+e(price)+'</small>'+
         (item.priceStale?'<small>Price needs checking again.</small>':'')+'<small class="fd-art-caption">'+e(visualLabel(item))+'</small></span></button>'+
-        '<button type="button" class="fd-plus" data-v-action="'+(device?'facial-device-add':'facial-item')+'" data-v-id="'+e(item.id)+'" data-destination="'+destination+'" data-name="'+e(item.name)+'" aria-label="'+e((saved?'Remove ':'Add ')+item.name+(saved?' from ':' to ')+destination)+'" aria-pressed="'+Boolean(saved)+'"'+(!host.canWrite()?' disabled':'')+'>'+(saved?'✓':'+')+'</button></article>';
+        '<button type="button" class="fd-plus" data-v-action="'+(device?'facial-device-add':'facial-item')+'" data-v-id="'+e(item.id)+'" data-destination="'+destination+'" data-name="'+e(item.name)+'" aria-label="'+e((saved?'Remove ':'Add ')+item.name+(saved?' from ':' to ')+destination)+'" aria-pressed="'+Boolean(saved)+'"'+(!host.canWrite()?' disabled':'')+'>'+(saved?'✓':'+')+'</button>'+(!device?'<div class="fd-tags">'+components.productTags(item).map(tag=>action(kindLabels[tag]||tag,'facial-tag',tag)).join('')+'</div>':'')+'</article>';
     }
     function deviceNotes(item){
       return '<div class="vm-card fd-detail"><header class="fd-detail-head"><div>'+pic(item,artKey(item))+'<small>'+e(visualLabel(item))+'</small></div><div><p class="mmv-kicker">'+e(item.brandName)+'</p><h2>'+e(item.name)+'</h2></div></header>'+
@@ -49,9 +49,8 @@
       const skin = model.find(vision, 'skin');
       const products = catalog.filter(isSkincareProduct);
       const brands = (model.group(vision, skin)?.brands || []).filter(b => products.some(item => item.brand === b.id));
-      const categoryOf = item => item.category || item.productKind;
       const brand = brands.find(b => b.id === filter.brand);
-      const kinds = [...new Set(products.map(categoryOf))];
+      const kinds = [...new Set(products.flatMap(components.productTags))];
       const filters = '<div class="fd-filters"><label>Brand<select aria-label="Brand" data-facial-filter="brand"><option value="">All brands</option>' +
         brands.map(b => '<option value="' + e(b.id) + '"' + (brand === b ? ' selected' : '') + '>' + e(b.name) + '</option>').join('') +
         '</select></label><label>Category<select aria-label="Category" data-facial-filter="category"><option value="">All categories</option>' +
@@ -66,7 +65,7 @@
           '<small>' + count + (count === 1 ? ' product' : ' products') +
           '</small></span><span aria-hidden="true">›</span></button>';
       }).join('');
-      const items = products.filter(item => (!brand || item.brand === brand.id) && (!filter.category || categoryOf(item) === filter.category));
+      const items = products.filter(item => (!brand || item.brand === brand.id) && (!filter.category || components.productTags(item).includes(filter.category)));
       const browsingBrands = !brand && !filter.category;
       const total = browsingBrands ? brands.length : items.length;
       return '<section class="fd-section" aria-label="Professional skincare">' + filters +

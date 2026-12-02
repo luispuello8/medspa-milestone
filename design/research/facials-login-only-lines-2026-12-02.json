@@ -1,0 +1,22 @@
+{
+ "schemaVersion": "research-notes-1",
+ "title": "Circadia and Skin Script: enzymes, masks and peels behind a login (not included)",
+ "researchedOn": "2026-12-02",
+ "by": "Claude",
+ "note": "Read in a real browser on December 2, 2026. Both brands show product names, descriptions and photos publicly, and every price asks for a professional login. Under the founder's rule (no published price, not included) nothing here enters the library. Kept so the screens can say honestly why a well-known line is missing, and so a future price list given to us by the brand, with permission, has somewhere to start.",
+ "circadia": {
+  "priceShown": "Login to View Pricing, Find a Pro",
+  "enzymeMasks": ["Cocoa Enzyme Mask (2.3 oz) with Cocoa Enzyme Activator", "Raspberry Enzyme Mask (2.3 oz) with Raspberry Enzyme Activator", "Zymase Enzyme Mask (2.3 oz) with Zymase Enzyme Activator", "each also sold as an Enzyme Set"],
+  "masks": ["Marshmallow Whip Hydrating Mask", "Pumpkin Perfecting Mask with Bakuchiol", "Australian Super-Berry Antioxidant Mask", "Pre & Post Biotic Nourishing Mask with Royal Tea", "Snow Algae & Spirulina Cooling Mask", "Alpha Gel Mask (base for their powder masks)", "Green Tea Mask", "Red Tea Mask", "Caviar Lime & Passionfruit Mask", "Circadian Time Balancing Mask with Malachite", "Firming Peptide Mask and Activator", "Charcoal Milk Clarifying Mask", "Green Coffee & Adaptogen Brightening Mask"],
+  "peels": ["Alpha / Beta Peel", "MandeliClear Peel", "Lactic Acid Peel", "Jessner Peel", "DermaFrost Peel", "Vitamin A Accelerator", "pk Peel Neutralizing Spray", "Post Treatment Balm", "Peel Home Care Kit"],
+  "pages": ["https://circadia.com/search?q=mask&type=product", "https://circadia.com/search?q=enzyme&type=product", "https://circadia.com/search?q=peel&type=product"]
+ },
+ "skinScript": {
+  "priceShown": "login to view price and purchase; several pages say Professional Use Only",
+  "enzymes": ["Pineapple Enzyme", "Lemon Zest Enzyme", "Agave Enzyme", "Aloe Enzyme", "Arctic Cranberry Enzyme", "Blueberry Enzyme"],
+  "masks": ["Botanical Bloom Hydrating Mask", "Charcoal Refining Mask", "Retinol Exfoliating Scrub"],
+  "pages": ["https://skinscript.com/", "https://skinscript.com/shop/"],
+  "notRead": "the shop list is longer than its first page; later pages did not open at the usual address"
+ },
+ "christinaBackbar": "Christina's numbered professional Step products (peels, peel powders and activators) also ask for a login; their retail masks and peels are public and recorded in facials-christina-more-2026-12-02.json."
+}

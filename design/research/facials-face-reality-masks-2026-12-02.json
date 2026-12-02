@@ -1,0 +1,86 @@
+{
+ "schemaVersion": "research-draft-1",
+ "title": "Face Reality: the third published mask",
+ "researchedOn": "2026-12-02",
+ "by": "Claude",
+ "note": "Face Reality publishes three masks and no enzyme on its public site; two were already recorded. Read in a real browser on December 2, 2026.",
+ "sources": [
+  {
+   "id": "src:face-reality-brighten-c-mask",
+   "url": "https://facerealityskincare.com/products/brighten-c-mask",
+   "readOn": "2026-12-02",
+   "shows": [
+    "BRIGHTEN-C MASK",
+    "$49.00"
+   ]
+  }
+ ],
+ "products": [
+  {
+   "id": "prod:face-reality-brighten-c-mask",
+   "brand": "brand:face-reality",
+   "name": "Brighten-C Mask",
+   "kind": "item",
+   "category": "mask",
+   "for": "A vitamin C mask for dull, uneven-looking skin.",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:face-reality-brighten-c-mask"
+   ],
+   "status": "published",
+   "focus": [
+    "acne"
+   ],
+   "quantity": {
+    "amount": 2.5,
+    "unit": "oz"
+   }
+  }
+ ],
+ "offers": [
+  {
+   "id": "offer:face-reality-brighten-c-mask",
+   "product": "prod:face-reality-brighten-c-mask",
+   "seller": "brand:face-reality",
+   "market": "US",
+   "source": "src:face-reality-brighten-c-mask",
+   "variant": "2.5 oz",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "retail",
+     "amount": 49,
+     "per": "once",
+     "basis": "2.5 oz, retail price on their site"
+    }
+   ],
+   "status": "published"
+  }
+ ],
+ "links": [
+  {
+   "subject": "prod:face-reality-brighten-c-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  }
+ ],
+ "assets": [
+  {
+   "id": "asset:face-reality-brighten-c-mask",
+   "subject": "prod:face-reality-brighten-c-mask",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://facerealityskincare.com/cdn/shop/files/FR_2025_PDP_Masks_Eyes_2048x2048_BrightenC_Front.png",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "Brighten-C Mask by Face Reality, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: 2.5 oz."
+  }
+ ],
+ "withheld": []
+}

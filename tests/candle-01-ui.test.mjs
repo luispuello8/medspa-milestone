@@ -8,7 +8,7 @@ const K=require('../public/launch-guide-knowledge.js');
 const Logic=require('../public/companion-logic.js');
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const fixtures=JSON.parse(read('docs/contracts/fixtures/candle-01.json')).fixtures;
-const modules=['components.js','vision-money.js','ember-guidance.js','candle-01-model.js','candle-ceremony.js','candle-01-views.js','candle-01.js'].map(p=>read('public/companion/'+p));
+const modules=['components.js','vision-money.js','ember-guidance.js','candle-01-model.js','candle-ceremony.js','candle-01-views.js','treatment-menu.js','candle-01.js'].map(p=>read('public/companion/'+p));
 (function(test,assert,G,K,fixtures,modules,shell,hostScript,Logic){
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function setup(f){

@@ -1,7 +1,7 @@
 {
  "schemaVersion": "library-2",
- "id": "2026-12-01.library.13",
- "note": "The shared research library. Records point at each other by id. Rules and how to add to it: docs/contracts/knowledge-library.md. Filled from the drafts on chatgpt/candle-01-relational-research (cd68676, 302f611); what was and was not promoted is in docs/contracts/candle-01-research-review.md. Library 12 (December 1, 2026): individual Face Reality products with published retail prices, and the approach each facial line serves. Library 13 (December 1, 2026): eleven Christina masks and exfoliators with regular retail prices, and held photo references with no permission requested yet.",
+ "id": "2026-12-02.library.14",
+ "note": "The shared research library. Records point at each other by id. Rules and how to add to it: docs/contracts/knowledge-library.md. Filled from the drafts on chatgpt/candle-01-relational-research (cd68676, 302f611); what was and was not promoted is in docs/contracts/candle-01-research-review.md. Library 12 (December 1, 2026): individual Face Reality products with published retail prices, and the approach each facial line serves. Library 13 (December 1, 2026): eleven Christina masks and exfoliators with regular retail prices, and held photo references with no permission requested yet. Library 14 (December 2): fourteen more Christina masks and peels and the Face Reality Brighten-C Mask, all with published retail prices; Face Reality publishes three masks and no enzyme.",
  "sources": [
   {
    "id": "src:circadia-account",
@@ -840,6 +840,141 @@
    "shows": [
     "COMODEX SCRUB & SMOOTH EXFOLIATOR",
     "$62.00"
+   ]
+  },
+  {
+   "id": "src:christina-illustrious-mask",
+   "url": "https://christina-cosmeceuticals.com/products/illustrious-mask",
+   "readOn": "2026-12-02",
+   "shows": [
+    "ILLUSTRIOUS MASK",
+    "$60.00"
+   ]
+  },
+  {
+   "id": "src:christina-anti-rougeurs-mask",
+   "url": "https://christina-cosmeceuticals.com/products/anti-rougeurs-mask",
+   "readOn": "2026-12-02",
+   "shows": [
+    "BIOPHYTO ANTI ROUGEURS MASK",
+    "$64.00"
+   ]
+  },
+  {
+   "id": "src:christina-zaatar-mask",
+   "url": "https://christina-cosmeceuticals.com/products/zaatar-mask",
+   "readOn": "2026-12-02",
+   "shows": [
+    "BIOPHYTO ZAATAR MASK",
+    "$64.00"
+   ]
+  },
+  {
+   "id": "src:christina-seb-adjustor-mask",
+   "url": "https://christina-cosmeceuticals.com/products/seb-adjustor-mask",
+   "readOn": "2026-12-02",
+   "shows": [
+    "BIOPHYTO SEB-ADJUSTOR MASK",
+    "$64.00"
+   ]
+  },
+  {
+   "id": "src:christina-line-repair-hydra-orchid-hydration-mask",
+   "url": "https://christina-cosmeceuticals.com/products/line-repair-hydra-orchid-hydration-mask-61",
+   "readOn": "2026-12-02",
+   "shows": [
+    "LINE REPAIR HYDRA ORCHID HYDRATION MASK",
+    "$62.00"
+   ]
+  },
+  {
+   "id": "src:christina-line-repair-firm-collagen-boost-mask",
+   "url": "https://christina-cosmeceuticals.com/products/line-repair-firm-collagen-boost-mask-60",
+   "readOn": "2026-12-02",
+   "shows": [
+    "LINE REPAIR FIRM COLLAGEN BOOST MASK",
+    "$64.00"
+   ]
+  },
+  {
+   "id": "src:christina-forever-young-smooth-eye-mask",
+   "url": "https://christina-cosmeceuticals.com/products/forever-young-smooth-eye-mask",
+   "readOn": "2026-12-02",
+   "shows": [
+    "FOREVER YOUNG SMOOTH EYE MASK",
+    "$70.00"
+   ]
+  },
+  {
+   "id": "src:christina-line-repair-nutrient-berries-beauty-mask",
+   "url": "https://christina-cosmeceuticals.com/products/line-repair-nutrient-berries-beauty-mask-60",
+   "readOn": "2026-12-02",
+   "shows": [
+    "LINE REPAIR NUTRIENT BERRIES BEAUTY MASK",
+    "$48.00"
+   ]
+  },
+  {
+   "id": "src:christina-line-repair-fix-ha-repair-mask",
+   "url": "https://christina-cosmeceuticals.com/products/line-repair-fix-ha-repair-mask-60",
+   "readOn": "2026-12-02",
+   "shows": [
+    "LINE REPAIR FIX HA REPAIR MASK",
+    "$58.00"
+   ]
+  },
+  {
+   "id": "src:christina-red-clover-tightening-mask",
+   "url": "https://christina-cosmeceuticals.com/products/red-clover-tightening-mask-50-ml",
+   "readOn": "2026-12-02",
+   "shows": [
+    "NUANCE RED CLOVER TIGHTENING MASK",
+    "$64.00"
+   ]
+  },
+  {
+   "id": "src:christina-muse-red-mask",
+   "url": "https://christina-cosmeceuticals.com/products/muse-red-mask",
+   "readOn": "2026-12-02",
+   "shows": [
+    "NEW MUSE RED MASK",
+    "$56.00"
+   ]
+  },
+  {
+   "id": "src:christina-line-repair-firm-aha-resveratrol-peel",
+   "url": "https://christina-cosmeceuticals.com/products/line-repair-firm-aha-resveratrol-peel-50-ml",
+   "readOn": "2026-12-02",
+   "shows": [
+    "LINE REPAIR FIRM AHA & RESVERATROL PEEL",
+    "$68.00"
+   ]
+  },
+  {
+   "id": "src:christina-illustrious-peeling",
+   "url": "https://christina-cosmeceuticals.com/products/illustrious-peeling",
+   "readOn": "2026-12-02",
+   "shows": [
+    "ILLUSTRIOUS PEELING",
+    "$108.00"
+   ]
+  },
+  {
+   "id": "src:christina-rose-de-mer-peeling-soap",
+   "url": "https://christina-cosmeceuticals.com/products/rose-de-mer-peeling-soap",
+   "readOn": "2026-12-02",
+   "shows": [
+    "ROSE DE MER PEELING SOAP",
+    "$66.00"
+   ]
+  },
+  {
+   "id": "src:face-reality-brighten-c-mask",
+   "url": "https://facerealityskincare.com/products/brighten-c-mask",
+   "readOn": "2026-12-02",
+   "shows": [
+    "BRIGHTEN-C MASK",
+    "$49.00"
    ]
   }
  ],
@@ -2339,6 +2474,290 @@
     "amount": 75,
     "unit": "ml"
    }
+  },
+  {
+   "id": "prod:christina-illustrious-mask",
+   "brand": "brand:christina",
+   "name": "Illustrious Mask",
+   "kind": "item",
+   "category": "mask",
+   "for": "A marine-blue mineral mask with liquorice and resveratrol that helps refine texture and promote a more...",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:christina-illustrious-mask"
+   ],
+   "status": "published"
+  },
+  {
+   "id": "prod:christina-anti-rougeurs-mask",
+   "brand": "brand:christina",
+   "name": "BioPhyto Anti Rougeurs Mask",
+   "kind": "item",
+   "category": "mask",
+   "for": "A cooling green mineral mask for skin prone to redness or puffiness.",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:christina-anti-rougeurs-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 75,
+    "unit": "ml"
+   }
+  },
+  {
+   "id": "prod:christina-zaatar-mask",
+   "brand": "brand:christina",
+   "name": "BioPhyto Zaatar Mask",
+   "kind": "item",
+   "category": "mask",
+   "for": "A calming mask for delicate, flaky or irritated-feeling skin.",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:christina-zaatar-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 75,
+    "unit": "ml"
+   }
+  },
+  {
+   "id": "prod:christina-seb-adjustor-mask",
+   "brand": "brand:christina",
+   "name": "BioPhyto Seb-Adjustor Mask",
+   "kind": "item",
+   "category": "mask",
+   "for": "A purifying mask for oily, blemish-prone skin.",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:christina-seb-adjustor-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 75,
+    "unit": "ml"
+   }
+  },
+  {
+   "id": "prod:christina-line-repair-hydra-orchid-hydration-mask",
+   "brand": "brand:christina",
+   "name": "Line Repair Hydra Orchid Hydration Mask",
+   "kind": "item",
+   "category": "mask",
+   "for": "An ultra-hydrating mask with encapsulated hyaluronic acid and orchid extract that helps maintain...",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:christina-line-repair-hydra-orchid-hydration-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 60,
+    "unit": "ml"
+   }
+  },
+  {
+   "id": "prod:christina-line-repair-firm-collagen-boost-mask",
+   "brand": "brand:christina",
+   "name": "Line Repair Firm Collagen Boost Mask",
+   "kind": "item",
+   "category": "mask",
+   "for": "A firming mask with Tri-Luronic Acid, micro-algae and vitamin C that helps smooth fine lines and restore...",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:christina-line-repair-firm-collagen-boost-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 60,
+    "unit": "ml"
+   }
+  },
+  {
+   "id": "prod:christina-forever-young-smooth-eye-mask",
+   "brand": "brand:christina",
+   "name": "Forever Young Smooth Eye Mask",
+   "kind": "item",
+   "category": "mask",
+   "for": "A creamy weekly eye mask for tired-looking eyes.",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:christina-forever-young-smooth-eye-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 50,
+    "unit": "ml"
+   }
+  },
+  {
+   "id": "prod:christina-line-repair-nutrient-berries-beauty-mask",
+   "brand": "brand:christina",
+   "name": "Line Repair Nutrient Berries Beauty Mask",
+   "kind": "item",
+   "category": "mask",
+   "for": "A moisture-balancing mask with superfood extracts that helps improve elasticity and reinforce the skin...",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:christina-line-repair-nutrient-berries-beauty-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 60,
+    "unit": "ml"
+   }
+  },
+  {
+   "id": "prod:christina-line-repair-fix-ha-repair-mask",
+   "brand": "brand:christina",
+   "name": "Line Repair Fix HA Repair Mask",
+   "kind": "item",
+   "category": "mask",
+   "for": "An intensive mask with HPR retinol that supports renewal and helps restore firmness, leaving dehydrated or...",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:christina-line-repair-fix-ha-repair-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 60,
+    "unit": "ml"
+   }
+  },
+  {
+   "id": "prod:christina-red-clover-tightening-mask",
+   "brand": "brand:christina",
+   "name": "Nuance Red Clover Tightening Mask",
+   "kind": "item",
+   "category": "mask",
+   "for": "A rich overnight mask with red clover and hyaluronic acid for mature, dry skin that boosts moisture and...",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:christina-red-clover-tightening-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 50,
+    "unit": "ml"
+   }
+  },
+  {
+   "id": "prod:christina-muse-red-mask",
+   "brand": "brand:christina",
+   "name": "Muse Red Mask",
+   "kind": "item",
+   "category": "mask",
+   "for": "A red algae mask with plant-derived exosomes and hyaluronic acid that helps restore radiance and comfort...",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:christina-muse-red-mask"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 75,
+    "unit": "ml"
+   }
+  },
+  {
+   "id": "prod:christina-line-repair-firm-aha-resveratrol-peel",
+   "brand": "brand:christina",
+   "name": "Line Repair Firm AHA & Resveratrol Peel",
+   "kind": "item",
+   "category": "exfoliant",
+   "for": "A clarifying peel with AHA acids and resveratrol that gently exfoliates to refine texture, smooth the look...",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:christina-line-repair-firm-aha-resveratrol-peel"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 50,
+    "unit": "ml"
+   }
+  },
+  {
+   "id": "prod:christina-illustrious-peeling",
+   "brand": "brand:christina",
+   "name": "Illustrious Peeling",
+   "kind": "item",
+   "category": "exfoliant",
+   "for": "A brightening AHA + BHA peel for pigmentation and uneven tone, even on delicate skin.",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:christina-illustrious-peeling"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 50,
+    "unit": "ml"
+   }
+  },
+  {
+   "id": "prod:christina-rose-de-mer-peeling-soap",
+   "brand": "brand:christina",
+   "name": "Rose de Mer Peeling Soap",
+   "kind": "item",
+   "category": "exfoliant",
+   "for": "A renewing peeling soap with natural coral powder that exfoliates dead cells, helps clear keratin plugs...",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:christina-rose-de-mer-peeling-soap"
+   ],
+   "status": "published",
+   "quantity": {
+    "amount": 30,
+    "unit": "g"
+   }
+  },
+  {
+   "id": "prod:face-reality-brighten-c-mask",
+   "brand": "brand:face-reality",
+   "name": "Brighten-C Mask",
+   "kind": "item",
+   "category": "mask",
+   "for": "A vitamin C mask for dull, uneven-looking skin.",
+   "approaches": [
+    "hands-on"
+   ],
+   "sources": [
+    "src:face-reality-brighten-c-mask"
+   ],
+   "status": "published",
+   "focus": [
+    "acne"
+   ],
+   "quantity": {
+    "amount": 2.5,
+    "unit": "oz"
+   }
   }
  ],
  "offers": [
@@ -3136,6 +3555,291 @@
     }
    ],
    "status": "published"
+  },
+  {
+   "id": "offer:christina-illustrious-mask",
+   "product": "prod:christina-illustrious-mask",
+   "seller": "brand:christina",
+   "market": "US",
+   "source": "src:christina-illustrious-mask",
+   "variant": "Retail size",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "retail",
+     "amount": 60,
+     "per": "once",
+     "basis": "retail price on their site"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:christina-anti-rougeurs-mask",
+   "product": "prod:christina-anti-rougeurs-mask",
+   "seller": "brand:christina",
+   "market": "US",
+   "source": "src:christina-anti-rougeurs-mask",
+   "variant": "75 ml",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "retail",
+     "amount": 64,
+     "per": "once",
+     "basis": "75 ml, retail price on their site"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:christina-zaatar-mask",
+   "product": "prod:christina-zaatar-mask",
+   "seller": "brand:christina",
+   "market": "US",
+   "source": "src:christina-zaatar-mask",
+   "variant": "75 ml",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "retail",
+     "amount": 64,
+     "per": "once",
+     "basis": "75 ml, retail price on their site"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:christina-seb-adjustor-mask",
+   "product": "prod:christina-seb-adjustor-mask",
+   "seller": "brand:christina",
+   "market": "US",
+   "source": "src:christina-seb-adjustor-mask",
+   "variant": "75 ml",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "retail",
+     "amount": 64,
+     "per": "once",
+     "basis": "75 ml, retail price on their site"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:christina-line-repair-hydra-orchid-hydration-mask",
+   "product": "prod:christina-line-repair-hydra-orchid-hydration-mask",
+   "seller": "brand:christina",
+   "market": "US",
+   "source": "src:christina-line-repair-hydra-orchid-hydration-mask",
+   "variant": "60 ml",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "retail",
+     "amount": 62,
+     "per": "once",
+     "basis": "60 ml, retail price on their site"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:christina-line-repair-firm-collagen-boost-mask",
+   "product": "prod:christina-line-repair-firm-collagen-boost-mask",
+   "seller": "brand:christina",
+   "market": "US",
+   "source": "src:christina-line-repair-firm-collagen-boost-mask",
+   "variant": "60 ml",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "retail",
+     "amount": 64,
+     "per": "once",
+     "basis": "60 ml, retail price on their site"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:christina-forever-young-smooth-eye-mask",
+   "product": "prod:christina-forever-young-smooth-eye-mask",
+   "seller": "brand:christina",
+   "market": "US",
+   "source": "src:christina-forever-young-smooth-eye-mask",
+   "variant": "50 ml",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "retail",
+     "amount": 70,
+     "per": "once",
+     "basis": "50 ml, retail price on their site"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:christina-line-repair-nutrient-berries-beauty-mask",
+   "product": "prod:christina-line-repair-nutrient-berries-beauty-mask",
+   "seller": "brand:christina",
+   "market": "US",
+   "source": "src:christina-line-repair-nutrient-berries-beauty-mask",
+   "variant": "60 ml",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "retail",
+     "amount": 48,
+     "per": "once",
+     "basis": "60 ml, retail price on their site"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:christina-line-repair-fix-ha-repair-mask",
+   "product": "prod:christina-line-repair-fix-ha-repair-mask",
+   "seller": "brand:christina",
+   "market": "US",
+   "source": "src:christina-line-repair-fix-ha-repair-mask",
+   "variant": "60 ml",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "retail",
+     "amount": 58,
+     "per": "once",
+     "basis": "60 ml, retail price on their site"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:christina-red-clover-tightening-mask",
+   "product": "prod:christina-red-clover-tightening-mask",
+   "seller": "brand:christina",
+   "market": "US",
+   "source": "src:christina-red-clover-tightening-mask",
+   "variant": "50 ml",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "retail",
+     "amount": 64,
+     "per": "once",
+     "basis": "50 ml, retail price on their site"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:christina-muse-red-mask",
+   "product": "prod:christina-muse-red-mask",
+   "seller": "brand:christina",
+   "market": "US",
+   "source": "src:christina-muse-red-mask",
+   "variant": "75 ml",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "retail",
+     "amount": 56,
+     "per": "once",
+     "basis": "75 ml, retail price on their site"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:christina-line-repair-firm-aha-resveratrol-peel",
+   "product": "prod:christina-line-repair-firm-aha-resveratrol-peel",
+   "seller": "brand:christina",
+   "market": "US",
+   "source": "src:christina-line-repair-firm-aha-resveratrol-peel",
+   "variant": "50 ml",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "retail",
+     "amount": 68,
+     "per": "once",
+     "basis": "50 ml, retail price on their site"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:christina-illustrious-peeling",
+   "product": "prod:christina-illustrious-peeling",
+   "seller": "brand:christina",
+   "market": "US",
+   "source": "src:christina-illustrious-peeling",
+   "variant": "50 ml",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "retail",
+     "amount": 108,
+     "per": "once",
+     "basis": "50 ml, retail price on their site"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:christina-rose-de-mer-peeling-soap",
+   "product": "prod:christina-rose-de-mer-peeling-soap",
+   "seller": "brand:christina",
+   "market": "US",
+   "source": "src:christina-rose-de-mer-peeling-soap",
+   "variant": "30 g",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "retail",
+     "amount": 66,
+     "per": "once",
+     "basis": "30 g, regular retail price on their site; a sale was shown beside it"
+    }
+   ],
+   "status": "published"
+  },
+  {
+   "id": "offer:face-reality-brighten-c-mask",
+   "product": "prod:face-reality-brighten-c-mask",
+   "seller": "brand:face-reality",
+   "market": "US",
+   "source": "src:face-reality-brighten-c-mask",
+   "variant": "2.5 oz",
+   "availability": "listed",
+   "prices": [
+    {
+     "readOn": "2026-12-02",
+     "kind": "retail",
+     "amount": 49,
+     "per": "once",
+     "basis": "2.5 oz, retail price on their site"
+    }
+   ],
+   "status": "published"
   }
  ],
  "links": [
@@ -3666,6 +4370,111 @@
   },
   {
    "subject": "prod:christina-scrub-and-smooth-exfoliator",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:christina-illustrious-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:christina-anti-rougeurs-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:christina-zaatar-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:christina-seb-adjustor-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:christina-line-repair-hydra-orchid-hydration-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:christina-line-repair-firm-collagen-boost-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:christina-forever-young-smooth-eye-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:christina-line-repair-nutrient-berries-beauty-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:christina-line-repair-fix-ha-repair-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:christina-red-clover-tightening-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:christina-muse-red-mask",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:christina-line-repair-firm-aha-resveratrol-peel",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:christina-illustrious-peeling",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:christina-rose-de-mer-peeling-soap",
+   "service": "skin",
+   "need": "skincare",
+   "treatments": [],
+   "relation": "explore"
+  },
+  {
+   "subject": "prod:face-reality-brighten-c-mask",
    "service": "skin",
    "need": "skincare",
    "treatments": [],
@@ -5282,6 +6091,171 @@
    "label": "Brand product photo, not reviewed",
    "alt": "Comodex Scrub & Smooth Exfoliator by Christina, as pictured on their product page",
    "note": "Permission not requested. Size on the page: 75 ml FORMULATED FOR."
+  },
+  {
+   "id": "asset:christina-illustrious-mask",
+   "subject": "prod:christina-illustrious-mask",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://christina-cosmeceuticals.com/cdn/shop/files/0049_illustrious-mask_1_d3396a25-e1e0-40f8-85c0-0f76c0abfbec.jpg",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "Illustrious Mask by Christina, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: not read."
+  },
+  {
+   "id": "asset:christina-anti-rougeurs-mask",
+   "subject": "prod:christina-anti-rougeurs-mask",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://christina-cosmeceuticals.com/cdn/shop/files/0034_bio-anti_rougeurs_mask_1.jpg",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "BioPhyto Anti Rougeurs Mask by Christina, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: 75 ml."
+  },
+  {
+   "id": "asset:christina-zaatar-mask",
+   "subject": "prod:christina-zaatar-mask",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://christina-cosmeceuticals.com/cdn/shop/files/0037_bio-ZAATAR_MASK_1.jpg",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "BioPhyto Zaatar Mask by Christina, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: 75 ml."
+  },
+  {
+   "id": "asset:christina-seb-adjustor-mask",
+   "subject": "prod:christina-seb-adjustor-mask",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://christina-cosmeceuticals.com/cdn/shop/files/0033_bio-seb_adjustor_mask_2.jpg",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "BioPhyto Seb-Adjustor Mask by Christina, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: 75 ml."
+  },
+  {
+   "id": "asset:christina-line-repair-hydra-orchid-hydration-mask",
+   "subject": "prod:christina-line-repair-hydra-orchid-hydration-mask",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://christina-cosmeceuticals.com/cdn/shop/files/0057_lr-hydra-orchid_mask_1.jpg",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "Line Repair Hydra Orchid Hydration Mask by Christina, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: 60 ml."
+  },
+  {
+   "id": "asset:christina-line-repair-firm-collagen-boost-mask",
+   "subject": "prod:christina-line-repair-firm-collagen-boost-mask",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://christina-cosmeceuticals.com/cdn/shop/files/0055_lr-firm-boost_mask_1.jpg",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "Line Repair Firm Collagen Boost Mask by Christina, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: 60 ml."
+  },
+  {
+   "id": "asset:christina-forever-young-smooth-eye-mask",
+   "subject": "prod:christina-forever-young-smooth-eye-mask",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://christina-cosmeceuticals.com/cdn/shop/files/0027_fy-eye_mask_1.jpg",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "Forever Young Smooth Eye Mask by Christina, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: 50 ml."
+  },
+  {
+   "id": "asset:christina-line-repair-nutrient-berries-beauty-mask",
+   "subject": "prod:christina-line-repair-nutrient-berries-beauty-mask",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://christina-cosmeceuticals.com/cdn/shop/files/0062_lr-nutri-berries_mask_1.jpg",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "Line Repair Nutrient Berries Beauty Mask by Christina, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: 60 ml."
+  },
+  {
+   "id": "asset:christina-line-repair-fix-ha-repair-mask",
+   "subject": "prod:christina-line-repair-fix-ha-repair-mask",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://christina-cosmeceuticals.com/cdn/shop/files/0052_lr-fix-mask_1.jpg",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "Line Repair Fix HA Repair Mask by Christina, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: 60 ml."
+  },
+  {
+   "id": "asset:christina-red-clover-tightening-mask",
+   "subject": "prod:christina-red-clover-tightening-mask",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://christina-cosmeceuticals.com/cdn/shop/files/0064_nuance-clover_mask_1.jpg",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "Nuance Red Clover Tightening Mask by Christina, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: 50 ml."
+  },
+  {
+   "id": "asset:christina-muse-red-mask",
+   "subject": "prod:christina-muse-red-mask",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://christina-cosmeceuticals.com/cdn/shop/files/0023_MuseNew-Redmask_1.webp",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "Muse Red Mask by Christina, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: 75 ml."
+  },
+  {
+   "id": "asset:christina-line-repair-firm-aha-resveratrol-peel",
+   "subject": "prod:christina-line-repair-firm-aha-resveratrol-peel",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://christina-cosmeceuticals.com/cdn/shop/files/0025_LR_Firm-AHA_Resveratrol_Peel_1.jpg",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "Line Repair Firm AHA & Resveratrol Peel by Christina, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: 50 ml."
+  },
+  {
+   "id": "asset:christina-illustrious-peeling",
+   "subject": "prod:christina-illustrious-peeling",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://christina-cosmeceuticals.com/cdn/shop/files/0045_illustrious-peel_1.jpg",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "Illustrious Peeling by Christina, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: 50 ml."
+  },
+  {
+   "id": "asset:christina-rose-de-mer-peeling-soap",
+   "subject": "prod:christina-rose-de-mer-peeling-soap",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://christina-cosmeceuticals.com/cdn/shop/files/0023_rdm_soap_1.jpg",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "Rose de Mer Peeling Soap by Christina, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: 30 g."
+  },
+  {
+   "id": "asset:face-reality-brighten-c-mask",
+   "subject": "prod:face-reality-brighten-c-mask",
+   "type": "product_thumbnail",
+   "referenceUrl": "https://facerealityskincare.com/cdn/shop/files/FR_2025_PDP_Masks_Eyes_2048x2048_BrightenC_Front.png",
+   "rights": "reference",
+   "status": "held",
+   "label": "Brand product photo, not reviewed",
+   "alt": "Brighten-C Mask by Face Reality, as pictured on their product page",
+   "note": "Permission not requested. Size on the page: 2.5 oz."
   }
  ]
 }

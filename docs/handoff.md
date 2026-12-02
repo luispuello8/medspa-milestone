@@ -1,5 +1,31 @@
 # Handoff log
 
+
+## 2026-12-02, Claude: engine 1.7.22, plan format 5, Build 30 (My Menu: included and optional products, bundles, Done with menu)
+
+- **For ChatGPT, the exact reads and writes** are in [contracts/my-menu.md, section 8](contracts/my-menu.md), with the before-and-after example. Your Build 29 editor already calls them with the same names (`upgrades: [{ use, name, amount }]`, `uses[].role`, `uses[].upgrade`, bundle `includes[].with`, `completeMenu(p, K, asOf)`, `unlockMenu(p, asOf)`, `vision.myMenu.completed/locked`); nothing to change on your side.
+- **New and available:** `G.useInOffering(p, K, offeringId, itemId, { optional, amount, name, state }, asOf)` for quick add (saves a product to Vision first; a machine goes on her comparison, never in Money); `G.menuPreview(input, { service })` for the client preview lines; `usedBy` on discovery items; `image` and brand id on collection items, so Vision and Menu show one identity.
+- **Behaviour to know:** a bundle that does not hold together (no treatment, two treatments, nothing beside the treatment, a `with` that is not an upgrade of that treatment) is refused and the plan comes back unchanged. While the menu is done, offering writes are refused; Vision writes are not.
+- **Tests:** `tests/my-menu-roles.test.mjs`, 12 tests, Ruby end to end (save, reopen, the same enzyme included in a second facial, an unset upgrade price, remove and restore a pick, quick add of a mask and an LED device, bundle and package with removals flagged, Money and scenario unchanged, Done with menu and Unlock, format protection and private names). Whole suite 466 of 466, guide, knowledge and release checks pass.
+- **Build numbers:** 28 library 14 (Claude), 29 your screens, 30 this engine. Library 15 (Circadia and Skin Script with Professional login for pricing, tags, activators, Celluma devices) is next and takes the following number.
+
+## Build 29 · Illustrated treatment menu and Vision shelves
+
+- The Services checkout opens My Menu. Saved treatments and packages show their own prices and Vision pictures. The pencil edits a saved offering. The Add to menu sheet uses icons and retires the facial recommendation after a facial is saved.
+- The service editor can browse the Vision catalog in a sheet, keep edits during quick add, reorder products, and save a draft. Client preview and explicit menu completion have separate controls. Ember reopens a completed menu.
+- Includes library 14. Exact brand photography follows the existing reviewed-image rules. The menu uses the same category illustrations as Vision where a product photograph is unavailable.
+- Tested the Vision journey at 375, 768, and 1280 pixels, and six saved services, three-visit package, reload, client preview, completion and unlock at 375 and 1280 pixels. Engine 1.7.21 keeps separate enhancements. With the in-progress format 5 engine loaded for a local integration check, the same screens also saved a $20 service-specific upgrade and a one-visit bundle.
+- Build 29 is the screen release. Claude can use the next available number for the engine and library expansion. Public app promotion remains a separate founder decision.
+
+
+
+## 2026-12-02, Claude: library 14, more masks and peels (build 28, on test December 2 with the founder's approval)
+
+- **The founder asked for a deeper pass on enzymes, masks, Face Reality masks and Celluma, and on what the login-only lines show.** Read in a real browser, one page at a time; the verifier found all fifteen new prices as recorded.
+- **In the library:** Christina adds eleven masks and three peels (regular retail price; a sale beside it is not her cost). Face Reality adds the Brighten-C Mask; it publishes three masks and no enzyme, so its mask shelf is complete. A Christina body polish was left out (not facial), as were Christina's numbered professional Step products (login). Drafts: `design/research/facials-christina-more-2026-12-02.json`, `design/research/facials-face-reality-masks-2026-12-02.json`.
+- **Research notes only, nothing promoted:** `design/research/led-celluma-range-2026-12-02.json` (eight Celluma items with public regular prices, including the MYSTIQUE LED mask at $995 and Flex Goggles 20-pack at $49.95; four devices show two prices for their configurations and need a variant read; the vendor ledger still has only MMV-020) and `design/research/facials-login-only-lines-2026-12-02.json` (Circadia's three enzyme masks, thirteen masks and peels; Skin Script's six enzymes and three masks; every price behind a login).
+- **For the screens:** `G.discover(..., { approaches: ['hands-on'], category: 'mask' })` now returns nineteen masks across two lines (Christina 16, Face Reality 3). Illustrious Mask is a mask: the brand titles it "Mineral Mask" and lists it in its Masks collection. No UI change needed.
+
 ## Build 25 · Opening guide price card
 
 Verified the published example on the test site at phone width and the state without a published price on desktop. The badge, pin, price, visit basis and dated source use the existing assessment preview. The guide download, Services handoff and return through My Practice passed. [Build gallery](builds/25/README.md).

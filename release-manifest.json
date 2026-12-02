@@ -16,6 +16,80 @@
   },
   "builds": [
     {
+      "build": 30,
+      "date": "2026-12-02",
+      "by": "Claude",
+      "title": "My Menu engine: included and optional products, bundles, Done with menu",
+      "review": "founder",
+      "engine": "1.7.22",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.14",
+      "whatsNew": [
+        "In a facial, each product from your Vision is either included in the price or an optional upgrade with its own price. The same product can be included in one facial and an upgrade in another.",
+        "Your products stay in the order you put them, after you close and reopen the app.",
+        "Bundles: one facial with an upgrade or an add-on, sold as one visit at your price. Packages keep your price for several visits.",
+        "Done with menu marks your menu complete and keeps it as is; Unlock menu lets you edit again. Completing your vision still lights Candle 01 on its own.",
+        "Adding a product or an LED device from the menu editor saves it to your Vision. A device is saved as one you are considering: your opening budget does not change."
+      ],
+      "toTest": [
+        "In My Vision, save a cleanser, a mask and an exfoliant for facials, and complete your vision.",
+        "In My Menu, add the Signature Facial, rename it, set 60 minutes and $95, and make the exfoliant an optional upgrade at $20. Close and reopen the app: the products, their order and the $20 should be the same.",
+        "Open the client preview: the facial line with 60 min and $95, and the optional upgrade with +$20 under it.",
+        "Make a second facial with the same exfoliant included. The first facial should still show it as the $20 upgrade.",
+        "Tap Done with menu, then Unlock menu."
+      ],
+      "known": [
+        "Circadia and Skin Script are not on the shelves yet; the next library pass adds them with Professional login for pricing.",
+        "Product photos are held until permission is reviewed: the menu shows the category illustration instead.",
+        "Plans saved by this build are format 5. The app (Build 27) cannot change a format 5 plan; it leaves it untouched."
+      ]
+    },
+    {
+      "build": 29,
+      "date": "2026-12-02",
+      "by": "ChatGPT",
+      "title": "An illustrated treatment menu from My Vision",
+      "review": "founder",
+      "engine": "1.7.21",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.14",
+      "whatsNew": [
+        "Find 15 additional skincare products from Face Reality and Christina. My Menu shows your services, their products and your prices on a practice-branded menu.",
+        "Browse Vision while building a service, preview the menu, then complete it and reopen it with Ember."
+      ],
+      "toTest": [
+        "Save a facial with a product and price. Create a package from it, preview the two entries, complete the menu, then unlock it."
+      ],
+      "known": [
+        "Add-ons have their own menu section. Product categories with no approved product photo use illustrations. Menu completion is saved on this device."
+      ]
+    },
+    {
+      "build": 28,
+      "date": "2026-12-02",
+      "by": "Claude",
+      "title": "Library 14: more masks and peels with published prices",
+      "review": "founder",
+      "engine": "1.7.21",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.14",
+      "whatsNew": [
+        "Fifteen more products for a hands-on facial, each with its regular retail price as a reference, its size, the brand purpose line, its source and the day it was read: Christina adds eleven masks and three peels; Face Reality adds its Brighten-C Mask. Face Reality publishes three masks and no enzyme, so its mask shelf is now complete. Masks in the library: 19 (Christina 16, Face Reality 3); exfoliants and peels: 11.",
+        "Each new photo is a held reference, permission not yet requested; nothing is shown until it is reviewed.",
+        "Research notes, not in the app: the full Celluma LED range with public prices (the vendor ledger still has only the PRO), and the enzyme, mask and peel names that Circadia and Skin Script keep behind a login."
+      ],
+      "toTest": [
+        "In My Vision, open Facials, then the skincare shelf, and tap Masks: Christina and Face Reality masks should be there, including Illustrious Mask and Brighten-C Mask, each with a retail price marked as a reference.",
+        "Tap a Christina peel such as Illustrious Peeling: it should be under exfoliants, not masks."
+      ],
+      "known": [
+        "New product photos are held until permission is requested, so the new items show no photo.",
+        "Circadia and Skin Script are not on the shelves yet: they keep prices behind a login. The next library pass adds them with Professional login for pricing.",
+        "Four Celluma devices show two different prices for their configurations and need a variant-by-variant read before any of them is recorded.",
+        "Focus inside an approach (acne, hydration) is not saved yet."
+      ]
+    },
+    {
       "build": 27,
       "date": "2026-12-01",
       "by": "ChatGPT",

@@ -4,6 +4,7 @@
 function open(host,entry,workspace){
 const M=root.MMCandle01Model.create(host),V=root.MMCandle01Views.create(host,M),C=V.components;
 const facial=root.MMFacialDiscovery?.create(host,M,C);
+const treatmentMenu=root.MMTreatmentMenu.create(host,C,opts=>root.MMFacialDraft.open(host,{...opts,onSave:redraw}));
 const chosenApproaches=M.vision().services.find(s=>s.id==='skin')?.approaches?.chosen||[];
 const filter={path:chosenApproaches.length>1?'hybrid':chosenApproaches[0]||host.recall('facials:browse'),brand:'',category:'',batch:1};
 const stages=['myMenu','offerings','facialApproach','facialDiscovery','welcome','kits','kitPreview','define','service','menuCategory','workspace','ownedChoice','customChoice','model','compare','personalize','products','prices','value','review','celebrate'];
@@ -126,7 +127,7 @@ function paint(next,id,back=false,keepScroll=false){
    back.dataset.destination=backTo[0];back.setAttribute('aria-label',backTo[1]);back.title=backTo[1];
   }else if(back)back.remove();
  }
- const html=stage==='myMenu'?root.MMFacialDraft.serviceMenu(v,C,v.services.filter(s=>s.inVision).flatMap(s=>host.menuSuggestions(s.id))):
+ const html=stage==='myMenu'?treatmentMenu.render(v):
    stage==='celebrate' && workspace?root.MMCandleCeremony.render(host,{
     litId:'menu',kicker:'Candle 01 complete',heading:'Your vision is saved.',
     description:'Let’s turn your picks into services your clients can book.',road:host.logic.road(host.guide()),guided:true,
@@ -390,6 +391,7 @@ layer.addEventListener('click',ev=>{
  if(!b||b.disabled||!page?.contains(b)||busy)return;
  const cmd=b.dataset.vAction,id=b.dataset.vId||'';
  if(stage==='offerings' && cmd==='review')reviewSection='pricing';
+ if(stage==='facialDiscovery' && cmd==='facial-tag'){filter.category=id;filter.batch=1;redraw();page.querySelector('[data-facial-filter=category]')?.focus({preventScroll:true});return}
  if(cmd==='open-menu'){leaveCeremony();exitWorkspace(()=>host.showTab('myMenu'));return}
  if(cmd==='vision-return'){
   const origin=visionReturn;visionReturn=null;
@@ -434,6 +436,7 @@ layer.addEventListener('click',ev=>{
   });
   return;
  }
+ if(stage==='myMenu' && treatmentMenu.act(cmd,M.vision(),redraw))return;
  if(cmd==='vision-pick'){host.keep('menu:return',b.dataset.offering);host.showVisionPick(id);return}
  if(cmd==='customize-idea'){
   const idea=M.vision().services.filter(s=>s.inVision).flatMap(s=>host.menuSuggestions(s.id)).find(i=>i.id===id);

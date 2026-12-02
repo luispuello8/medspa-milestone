@@ -1,6 +1,6 @@
 # My Menu: the engine contract for what she sees when she first opens it
 
-Claude, December 1, 2026, for the founder and ChatGPT. **Proposal, not built**, except where marked **implemented**. Sections 3 and 4 are **implemented in engine 1.7.18** (no format change); their text below is the contract as built, with the differences from the first proposal called out. The founder settled the navigation: she completes My Vision in Services, Candle 01 lights, and My Menu takes Build's place in the bottom bar. My Vision holds what she can work with; My Menu turns it into offers a client can book. ChatGPT owns the screens.
+Claude, December 1, 2026, for the founder and ChatGPT. **Proposal, not built**, except where marked **implemented**. Sections 3 and 4 are **implemented in engine 1.7.18** (no format change); section 8 (upgrades, bundles, Done with menu) in **engine 1.7.22, plan format 5**; their text below is the contract as built, with the differences from the first proposal called out. The founder settled the navigation: she completes My Vision in Services, Candle 01 lights, and My Menu takes Build's place in the bottom bar. My Vision holds what she can work with; My Menu turns it into offers a client can book. ChatGPT owns the screens.
 
 ## 1. What the engine already supports (implemented, engine 1.7.17, plan format 4)
 
@@ -23,7 +23,7 @@ Claude, December 1, 2026, for the founder and ChatGPT. **Proposal, not built**, 
 | **Bundles** | **One appointment**: a treatment with enhancements, sold as one offer ("Facial + Enzyme, $115") | Not representable. A `treatment` cannot include other offers; a `package` means visits sold together | **Gap A** |
 | Packages | **Several visits sold together** ("three facials, $400") | `kind: 'package'` with `includes[].qty` as the number of visits | None |
 
-**Gap A, the only one that touches the saved format.** A bundle needs a new allowed value, `kind: 'bundle'`, with `includes` of exactly one treatment and one or more enhancements, each `qty: 1`, meaning one appointment. A package may then include treatments, enhancements and bundles; a bundle may include only treatments and enhancements; so nothing ever contains a package, and no loops are possible. An engine at format 4 would **drop** an offering with an unknown kind when it reads the plan, so this is a format change (level 5) and the founder's decision. Until then, the screens have Core Services, Enhancements and Packages; a bundle is shown as the next thing to add. Memberships wait, as asked.
+**Gap A, closed in 1.7.22 (section 8).** A bundle needs a new allowed value, `kind: 'bundle'`, with `includes` of exactly one treatment and one or more enhancements, each `qty: 1`, meaning one appointment. A package may then include treatments, enhancements and bundles; a bundle may include only treatments and enhancements; so nothing ever contains a package, and no loops are possible. An engine at format 4 would **drop** an offering with an unknown kind when it reads the plan, so this is a format change (level 5) and the founder's decision. Until then, the screens have Core Services, Enhancements and Packages; a bundle is shown as the next thing to add. Memberships wait, as asked.
 
 ## 3. "Suggested from your vision" (implemented, engine 1.7.18, no new saved field)
 
@@ -127,3 +127,48 @@ No enzyme enhancement: she has no exfoliant. No "Hydrating Facial + LED" combina
 4. **Gap A, `kind: 'bundle'`**: a format change, the founder's decision. **Gap B**, a `pairs-with` relation in the library for combinations: research. **Gap C** (saved skips) and **Gap D** (saved visit volumes): the founder's decision, both small.
 
 Steps 1 to 3 are one internal build. Nothing here deploys anything.
+
+## 8. Included and optional products, bundles, Done with menu (implemented, engine 1.7.22, plan format 5)
+
+The founder asked for this on December 2, 2026, and approved the saved fields it needs. Gap A (bundles) is closed here.
+
+**What is saved (format 5).** Three additions; a plan that uses none of them stays at its level, so the app (format 4) still reads it whole.
+
+| Field | Shape | Rules |
+| --- | --- | --- |
+| `offerings[].upgrades` | `[{ use, amount?, name? }]` | On a treatment or enhancement. Each `use` is one of its `uses`, once; `amount` is her client price for that upgrade on this offering only (absent: not set); `name` is her words, private like the offering's name. Kept in the order of `uses`. A use not listed is included in the base price. |
+| `kind: 'bundle'` | `includes: [{ offering, qty: 1, with? }]` | One appointment: exactly one treatment, any number of enhancements, each once; `with` names upgrades of that treatment sold in the bundle. At least one thing beside the treatment. A package may include treatments, enhancements and bundles; nothing includes a package. |
+| `vision.menuDoneOn` | a date | "Done with menu". While set, `setOffering`, `removeOffering`, `acceptSuggestion` and `useInOffering` return the plan unchanged. Her Vision stays open. |
+
+**Writes.**
+- `G.setOffering(p, K, { id, uses, upgrades }, asOf)`: `uses` is her order, `upgrades` which of them are optional and at what price. `upgrades` given replaces the list; not given, an upgrade whose product is still used keeps its price. A use already on the offering stays when she re-saves it, even if it has left her Vision (kept and flagged, never dropped).
+- `G.setOffering(p, K, { name, service, kind: 'bundle', includes: [{ offering: 'off:1', with: [id] }, { offering: 'off:2' }], amount }, asOf)`: a bundle that does not hold together is refused (plan unchanged).
+- `G.useInOffering(p, K, offeringId, itemId, { optional, amount, name, state }, asOf)`: quick add from the editor. A product not in her Vision is collected first (`interested` unless `state` says otherwise); a machine is put on her comparison for its need (weighing, never a purchase). Without `optional` an item already on the offering keeps its role and a new one is included.
+- `G.completeMenu(p, K, asOf)` needs her vision saved and at least one treatment. `G.unlockMenu(p, asOf)` removes the mark.
+
+**Reads.**
+- `guide.vision.offerings[].uses[]`: `{ id, name, kind, brand, brandName, category, image, state, role: 'included'|'optional', upgrade: { amount|null, name } | null, missing, ... }`, in her order. A missing use keeps its catalog name, brand and picture.
+- `guide.vision.offerings[].includes[]`: `{ offering, qty, name, label, kind, with: [{ id, name, missing }], missing }`. A `with` item is missing when the treatment no longer offers it as an upgrade.
+- `guide.vision.myMenu`: `{ completed, completedOn, canComplete, locked }`. `guide.vision.menuCounts.bundlesUnresolved`.
+- `G.menuPreview(input, { service })`: `{ completed, groups: [{ kind, title, items: [{ id, title, minutes, amount, text, upgrades: [{ use, label, amount, text }], parts: [{ label, qty, with, text }], priced, missing }] }] }`, groups in the order Core services, Enhancements, Bundles, Packages, empty groups left out.
+- `G.discover` items carry `usedBy`; collection items carry `image`, and a machine its brand id, the same as discovery.
+- Attention: `bundle-unresolved:<id>` (a removed part or upgrade), beside `package-unresolved` and `offering-uses-missing`.
+
+**Money.** Unchanged by any of this. Reusing a product is not a purchase. `G.scenario` counts her base prices only: an optional upgrade is never assumed revenue. A machine added from the editor is on her comparison, which is not in Money.
+
+**Worked example (tests/my-menu-roles.test.mjs).** Ruby collects the Face Reality Ultra Gentle Gel Cleanser and HydraCalm Mask (planned) and the Christina Line Repair Glow Oxygen Peel (interested), saves her vision, and takes the Signature Facial suggestion. Before (format 4):
+
+```
+{ "id": "off:1", "service": "skin", "kind": "treatment", "on": "2026-12-02", "name": "Signature Facial", "approaches": ["hands-on"], "visit": "trt:signature",
+  "uses": ["prod:face-reality-ultra-gentle-cleanser", "prod:face-reality-hydracalm-mask"], "status": "draft" }
+```
+
+`G.setOffering(p, K, { id: 'off:1', name: 'Haven Hydration Facial', uses: [cleanser, mask, enzyme], upgrades: [{ use: enzyme, amount: 20, name: 'enzyme upgrade' }], minutes: 60, amount: 95 }, D)`. After (format 5):
+
+```
+{ "id": "off:1", "service": "skin", "kind": "treatment", "on": "2026-12-02", "name": "Haven Hydration Facial", "approaches": ["hands-on"], "visit": "trt:signature",
+  "uses": ["prod:face-reality-ultra-gentle-cleanser", "prod:face-reality-hydracalm-mask", "prod:christina-line-repair-glow-oxygen-peel"],
+  "upgrades": [{ "use": "prod:christina-line-repair-glow-oxygen-peel", "amount": 20, "name": "enzyme upgrade" }], "minutes": 60, "amount": 95, "status": "draft" }
+```
+
+`G.menuPreview` then reads `Haven Hydration Facial · 60 min · $95` with `Optional enzyme upgrade +$20` under it. The Signature Facial suggestion shows `accepted: 'off:1'` (retired, although renamed). A second facial can include the same enzyme in its base price; both reference the one product in her Vision.

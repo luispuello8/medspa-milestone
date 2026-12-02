@@ -1,24 +1,9 @@
 /* Offering editor. All plan writes go through the same host as the other Services screens. */
 (function(root){
   'use strict';
-  const kinds={treatment:'Treatment',enhancement:'Add-on',package:'Package'};
+  const kinds={treatment:'Treatment',enhancement:'Add-on',bundle:'Bundle',package:'Package'};
   const caption=(kind,service)=>kind==='treatment' && service==='skin'?'Create a facial service':kind==='enhancement'?'Create an add-on':'Create a '+kinds[kind].toLowerCase();
 
-  function rows(vision,c,withPhotos=false,offers=vision.offerings){
-    return offers.map(o=>{
-      const parts=o.kind==='package'?o.includes.reduce((n,p)=>n+p.qty,0):0;
-      const info=[o.minutes!=null?o.minutes+' min':'',parts?parts+(parts===1?' visit':' visits'):'',o.amount!=null?c.money(o.amount):'',o.status==='ready'?'Ready':'Draft',o.missing?'Review missing items':''].filter(Boolean).join(' · ');
-      const group=vision.services.find(s=>s.id===o.service);
-      const visual=withPhotos && (group?.treatments.find(t=>t.id===o.visit)||group);
-      const photo=visual?'<span class="fa-menu-photo" aria-hidden="true">'+c.pic(visual)+'</span>':'';
-      const origins=withPhotos?(o.uses||[]).map(ref=>{
-        const pick=vision.collection.byService[o.service]?.items.find(item=>item.id===ref.id);
-        return '<button type="button" class="mmv-text fa-origin" data-v-action="vision-pick" data-offering="'+c.e(o.id)+'" data-v-id="'+c.e(ref.id)+'">'+
-          (pick?c.pic(pick):'')+c.e((ref.missing?'Review missing item · ':'')+(pick?.name||ref.name||ref.id))+'</button>';
-      }).join(''):'';
-      return '<div class="fa-offer-card"><button type="button" class="fa-menu-row" data-kind="'+c.e(o.kind)+'" data-v-action="edit-offering" data-v-id="'+c.e(o.id)+'">'+photo+'<span><small>'+kinds[o.kind]+'</small><strong>'+c.e(o.label)+'</strong><span>'+c.e(info)+'</span></span><i aria-hidden="true">›</i></button>'+(origins?'<div class="fa-origins"><small>From My Vision</small>'+origins+'</div>':'')+'</div>';
-    }).join('');
-  }
   const pickTitles={
     'prod:circadia-sample':'Pro Sample Kit',
     'prod:face-reality-barrier-balance-creamy-cleanser':'Barrier Balance Cleanser'
@@ -67,71 +52,70 @@
       (vision.saved?c.action('Service pricing and practice details','review','',{text:true}):c.action('Back to browsing','vision-return','',{text:true}))+'</div>';
   }
 
-  function serviceMenu(vision,c,ideas=[]){
-    const services=vision.services.filter(s=>s.inVision || vision.offerings.some(o=>o.service===s.id));
-    const selector=services.length===1?'<input type="hidden" data-offering-service value="'+c.e(services[0].id)+'">':
-      '<label>Build a menu item for<select data-offering-service>'+services.map(s=>'<option value="'+c.e(s.id)+'">'+c.e(s.name)+'</option>').join('')+'</select></label>';
-    const createTreatment=services.length===1 && services[0].id==='skin'?'Create a facial service':'Create a treatment';
-    const hasParts=vision.offerings.some(o=>o.kind!=='package');
-    const picks=Object.values(vision.collection.byService).flatMap(group=>group.items);
-    const suggestions=ideas.filter(idea=>!idea.accepted && (hasParts||idea.kind!=='enhancement'));
-    const savedGroups=[['treatment','Core Services'],['enhancement','Enhancements'],['package','Packages']].map(([kind,title])=>{
-      const saved=vision.offerings.filter(o=>o.kind===kind);
-      return saved.length?'<section class="fa-menu-group"><h2>'+title+'</h2>'+rows(vision,c,true,saved)+'</section>':'';
-    }).join('');
-    const suggested=suggestions.slice(0,5).map((idea,index)=>{
-      const service=services.find(s=>s.id===idea.service);
-      const visual=service?.treatments.find(t=>t.id===idea.visit)||service;
-      const lead=index===0;
-      const origin=picks.find(p=>p.id===idea.uses.find(ref=>ref.why==='needs')?.id);
-      const ingredient=origin?'<span class="fa-idea-origin">'+c.pic(origin)+'<span>'+c.e(origin.name)+'</span></span>':'';
-      return '<article class="fa-idea'+(lead?' is-featured':'')+'">'+(visual?c.pic(visual):'')+'<div><small>'+kinds[idea.kind]+'</small><h3>'+c.e(idea.name)+'</h3><p>'+c.e(idea.reason)+'</p>'+ingredient+
-        c.action(idea.kind==='enhancement'?'Create enhancement':idea.service==='skin'?'Create this facial':'Create this service','customize-idea',idea.id,{primary:lead})+'</div></article>';
-    }).join('');
-    return '<div class="mmv-content fa-menu"><header class="mmv-head"><h1>My Menu</h1><p>The services your clients can book.</p></header>'+savedGroups+
-      (suggested?'<section class="fa-menu-group"><h2>From your vision</h2>'+suggested+'</section>':'')+
-      (!vision.offerings.length && !suggested?'<section class="fa-menu-intro">'+(services.length?c.pic(services[0]):'')+'<p>'+(picks.length?'Create a service with your saved products and equipment.':'Start in My Vision to choose the products and equipment for your service.')+'</p></section>':'')+
-      (!picks.length?'<button type="button" class="mmv-button" data-act="vision">Start in My Vision</button>':'')+
-      (services.length?selector+c.action(createTreatment,'new-offering','treatment',{primary:!suggested && picks.length>0}):'')+
-      (hasParts?c.action('Create an add-on','new-offering','enhancement')+c.action('Create a package','new-offering','package'):'')+
-      (picks.length?'<button type="button" class="mmv-text" data-act="vision">View my vision</button>':'')+'</div>';
-  }
-
   function open(host,{service,kind,id,idea,backLabel='Back to menu',onSave}){
     const e=host.esc,vision=host.guide().vision,ui=root.MMCompanionUI.create(host);
     const existing=vision.offerings.find(o=>o.id===id), initialState=id?host.offeringState(id):null;
     if(id && !initialState)return;
     const group=vision.services.find(s=>s.id===service);
     if(!group || !kinds[kind])return;
-    const pack=kind==='package',label=kinds[kind].toLowerCase();
-    const savedRefs=pack?(existing?.includes||[]):(existing?.uses||idea?.uses||[]);
-    const refs=new Map(savedRefs.map(r=>[pack?r.offering:r.id,r]));
-    const options=pack?vision.offerings.filter(o=>o.kind!=='package').map(o=>({id:o.id,name:o.label,detail:kinds[o.kind],item:vision.services.find(s=>s.id===o.service)})):
+    const pack=kind==='package',bundle=kind==='bundle',composite=pack||bundle,label=kinds[kind].toLowerCase();
+    const allowUpgrades=!composite && typeof host.G.completeMenu==='function';
+    const savedRefs=composite?(existing?.includes||[]):(existing?.uses||idea?.uses||[]);
+    const refs=new Map(savedRefs.map(r=>[composite?r.offering:r.id,r]));
+    const options=composite?vision.offerings.filter(o=>['treatment','enhancement'].includes(o.kind)).map(o=>({id:o.id,name:o.label,detail:kinds[o.kind],uses:o.uses,item:vision.services.find(s=>s.id===o.service)})):
       (vision.collection.byService[service]?.items||[]).filter(o=>!o.unavailable).map(o=>({item:o,id:o.id,name:o.name,detail:o.brandName||(o.id.startsWith('my:')?'Your own product':o.kind)}));
     for(const [key,ref] of refs)if(!options.some(o=>o.id===key))options.push({id:key,name:ref.name||key,detail:ref.unavailable?'Unavailable in the library':'Missing from your plan',missing:true});
-    const choices=options.map((o,i)=>{
+    const order=new Map([...refs.keys()].map((key,index)=>[key,index]));
+    options.sort((a,b)=>(order.get(a.id)??Infinity)-(order.get(b.id)??Infinity));
+    function choice(o,i){
       const ref=refs.get(o.id),required=idea?.uses.some(u=>u.id===o.id && u.why==='needs');
+      const upgrade=ref?.upgrade;
+      const role=allowUpgrades?'<div class="tm-role"'+(ref?'':' hidden')+'><label>Use in this service<select data-role><option value="included">Included</option><option value="optional"'+(upgrade?' selected':'')+'>Optional add-on</option></select></label><label '+(upgrade?'':'hidden')+' data-extra-price>Upgrade price ($)<input type="number" step=".01" min="0" max="10000000" value="'+(upgrade?.amount??'')+'"></label></div>':'';
+      const arrange=composite?'':'<span class="tm-arrange" '+(ref?'':'hidden')+'><button type="button" data-step="-1" aria-label="Move '+e(o.name)+' earlier">↑</button><button type="button" data-grip aria-label="Drag to reorder '+e(o.name)+'">⠿</button><button type="button" data-step="1" aria-label="Move '+e(o.name)+' later">↓</button></span>';
+      const extraChoices=bundle?(o.uses||[]).filter(u=>u.role==='optional').map(u=>'<label class="tm-bundle-extra"><input type="checkbox" data-bundle-extra="'+e(u.id)+'"'+(ref?.with?.some(w=>w.id===u.id)?' checked':'')+'> Include '+e(u.upgrade?.name||u.name)+'</label>').join(''):'';
       return '<div class="fa-part"'+(i>=5 && !ref?' hidden':'')+'><label class="fa-choice"><input type="checkbox" name="part" value="'+e(o.id)+'"'+(ref?' checked':'')+(required?' disabled':'')+'>'+(o.item?'<span class="fa-pick-thumb" aria-hidden="true">'+ui.pic(o.item)+'</span>':'')+'<span><small>'+e(o.detail)+(required?' · Required for this idea':'')+'</small><strong>'+e(o.name)+'</strong></span></label>'+
-        (pack?'<label class="fa-qty"'+(ref?'':' hidden')+'>Quantity<input type="number" min="1" max="20" step="1" value="'+(ref?.qty||1)+'"'+(ref?'':' disabled')+'></label>':'')+'</div>';
-    }).join('');
+        (pack?'<label class="fa-qty"'+(ref?'':' hidden')+'>Quantity<input type="number" min="1" max="20" step="1" value="'+(ref?.qty||1)+'"'+(ref?'':' disabled')+'></label>':'')+role+arrange+(extraChoices?'<div data-bundle-options '+(ref?'':'hidden')+'>'+extraChoices+'</div>':'')+'</div>';
+    }
+    const choices=options.map(choice).join('');
     const heading=existing?'Edit '+label:caption(kind,service);
     const sheet=host.openSheet(heading,'<div class="fa-draft"><header><p class="mmv-kicker">'+e(group.name)+'</p><h2>'+heading+'</h2>'+(kind==='enhancement'?'<p>An optional extra a client can book with a treatment.</p>':'')+'</header>'+
       '<div class="fa-layout"><form><label class="fa-field">'+kinds[kind]+' name<input name="name" maxlength="60" placeholder="'+e(existing?.label||(service==='skin' && kind==='treatment'?'e.g. Signature Hydrating Facial':'Give it a name'))+'" value="'+e(initialState?.name||idea?.name||'')+'"'+(id?'':' required')+'></label>'+
-      (options.length?'<fieldset><legend>'+ (pack?'Which menu items are in this package?':'Which saved items does this '+(kind==='enhancement'?'add-on':'treatment')+' use?')+'</legend>'+choices+'</fieldset>':'')+
+      '<fieldset><legend>'+ (pack?'Services in this package':bundle?'Service and upgrades in this visit':'From My Vision')+'</legend>'+choices+'</fieldset>'+
+      (!composite?'<button type="button" class="mmv-button" data-shelf-add>＋ Quick add from Vision</button>':'')+
       (options.some(o=>o.item && ui.visualLabel(o.item)==='Illustration only')?'<small class="fa-pick-caption">Includes category illustrations</small>':'')+
       (options.some((o,i)=>i>=5&&!refs.has(o.id))?'<button type="button" class="mmv-text" data-draft-more>See more</button>':'')+
       '<label class="fa-field">'+(pack?'Package price ($)':'Client price ($)')+'<input name="amount" type="number" min="0" max="10000000" step=".01" value="'+(existing?.amount??'')+'"></label>'+
-      '<details class="fa-options"><summary>Timing and menu details</summary><label class="fa-field">Duration (min)<input name="minutes" type="number" min="5" max="600" step="1" value="'+(existing?.minutes??'')+'"></label>'+
+      '<label class="fa-field">Visit length (minutes)<input name="minutes" type="number" min="5" max="600" step="1" value="'+(existing?.minutes??'')+'"></label><details class="fa-options"><summary>Menu details</summary>'+
       (!idea && !pack && group.treatments.length?'<label class="fa-field">Visit type<select name="visit"><option value="">Choose later</option>'+group.treatments.map(t=>'<option value="'+e(t.id)+'"'+((existing?.visit||idea?.visit)===t.id?' selected':'')+'>'+e(t.name)+'</option>').join('')+'</select></label>':'')+
-      (idea?'':'<label class="fa-field">Menu status<select name="status"><option value="draft">Draft</option><option value="ready"'+(existing?.status==='ready'?' selected':'')+' >Ready</option></select></label>')+'</details>'+
+      '</details><label class="fa-field">Menu status<select name="status"><option value="ready">Ready for menu</option><option value="draft"'+(existing?.status==='draft'?' selected':'')+'>Draft</option></select></label>'+
       '<button class="mmv-primary" type="submit">Preview '+label+'</button></form>'+
       '<section class="fa-preview" aria-label="'+kinds[kind]+' preview"><div class="fa-scene">'+ui.pic(group.treatments.find(t=>t.id===(existing?.visit||idea?.visit))||group)+'</div><div class="fa-preview-copy"><p class="mmv-kicker">'+kinds[kind]+' preview</p><h3 tabindex="-1"></h3><p class="fa-count"></p><ul></ul></div></section></div>'+
       '<footer><button class="mmv-primary" type="button" data-save hidden>Save '+label+'</button><button class="mmv-button" type="button" data-edit hidden>Edit draft</button>'+
       '<button class="mmv-text" type="button" data-act="close">'+e(backLabel)+'</button>'+(id?'<button class="mmv-text" type="button" data-remove>Remove '+label+'</button>':'')+'</footer></div>',true);
     const draft=sheet.querySelector('.fa-draft'), form=draft.querySelector('form'),field=k=>form.elements.namedItem(k);
     const save=draft.querySelector('[data-save]'),edit=draft.querySelector('[data-edit]'),title=draft.querySelector('h3');
-    const selection=()=>Array.from(form.querySelectorAll('[name=part]:checked'),input=>({id:input.value,qty:pack?Number(input.closest('.fa-part').querySelector('[type=number]').value):1}));
+    const selection=()=>Array.from(form.querySelectorAll('[name=part]:checked'),input=>{
+      const row=input.closest('.fa-part'), part={id:input.value,qty:pack?Number(row.querySelector('[type=number]').value):1};
+      if(row.querySelector('[data-role]')?.value==='optional'){
+        const value=row.querySelector('[data-extra-price] input').value;
+        part.upgrade={use:part.id,...(refs.get(part.id)?.upgrade?.name?{name:refs.get(part.id).upgrade.name}:{}),...(value!==''?{amount:Number(value)}:{})};
+      }
+      if(bundle)part.with=Array.from(row.querySelectorAll('[data-bundle-extra]:checked'),el=>el.dataset.bundleExtra);
+      return part;
+    });
     function update(){
+      const chosenRows=Array.from(form.querySelectorAll('[name=part]:checked'),input=>input.closest('.fa-part'));
+      for(const row of form.querySelectorAll('.fa-part')){
+        const checked=row.querySelector('[name=part]').checked,role=row.querySelector('.tm-role'),extra=row.querySelector('[data-extra-price]');
+        const arrange=row.querySelector('.tm-arrange');
+        if(arrange){
+          arrange.hidden=!checked||chosenRows.length<2;
+          arrange.querySelector('[data-step="-1"]').disabled=row===chosenRows[0];
+          arrange.querySelector('[data-step="1"]').disabled=row===chosenRows.at(-1);
+        }
+        if(role){role.hidden=!checked;extra.hidden=row.querySelector('[data-role]').value!=='optional';extra.querySelector('input').disabled=!checked||extra.hidden}
+        const bundleOptions=row.querySelector('[data-bundle-options]');if(bundleOptions)bundleOptions.hidden=!checked;
+      }
       const picked=selection();
       const visual=group.treatments.find(t=>t.id===(field('visit')?.value||idea?.visit))||group;
       const cover=draft.querySelector('.fa-scene');
@@ -139,9 +123,39 @@
       title.textContent=field('name').value.trim()||existing?.label||'Your '+label;
       const price=field('amount').value;
       draft.querySelector('.fa-count').textContent=[field('minutes').value?field('minutes').value+' min':'',price!==''?'$'+price:'',picked.length+' '+(pack?'part':'item')+(picked.length===1?'':'s')].filter(Boolean).join(' · ');
-      draft.querySelector('ul').innerHTML=picked.map(({id,qty})=>{const o=options.find(x=>x.id===id);return '<li><strong>'+e(o.name)+(pack?' × '+qty:'')+'</strong><small>'+e(o.detail)+'</small></li>'}).join('');
+      draft.querySelector('ul').innerHTML=picked.map(({id,qty,upgrade})=>{const o=options.find(x=>x.id===id);return '<li><strong>'+e(o.name)+(pack?' × '+qty:'')+'</strong><small>'+e(upgrade?'Optional add-on'+(upgrade.amount==null?'':' · +'+ui.money(upgrade.amount)):o.detail)+'</small></li>'}).join('');
     }
     const initialParts=JSON.stringify(selection());
+    function move(row,target,after){
+      if(!row||!target||row===target)return;
+      if(after)target.after(row);else target.before(row);
+      update();
+    }
+    form.addEventListener('click',event=>{
+      const btn=event.target.closest('[data-step]');if(!btn)return;
+      const rows=Array.from(form.querySelectorAll('[name=part]:checked'),i=>i.closest('.fa-part')),row=btn.closest('.fa-part'),step=Number(btn.dataset.step);
+      move(row,rows[rows.indexOf(row)+step],step>0);
+      row.querySelector('[data-grip]').focus();
+    });
+    form.addEventListener('pointerdown',event=>{
+      const grip=event.target.closest('[data-grip]');if(!grip)return;
+      const row=grip.closest('.fa-part'),origin=event.clientY;
+      grip.setPointerCapture(event.pointerId);
+      grip.onpointerup=ev=>{
+        const target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.fa-part');
+        if(target && form.contains(target) && target.querySelector('[name=part]').checked)move(row,target,ev.clientY>origin);
+        grip.onpointerup=null;
+      };
+    });
+    form.querySelector('[data-shelf-add]')?.addEventListener('click',()=>root.MMMenuShelf.open(host,ui,service,pick=>{
+      let input=Array.from(form.querySelectorAll('[name=part]')).find(el=>el.value===pick.id);
+      if(!input){
+        const item={id:pick.id,name:pick.name,detail:pick.brandName||pick.kind,item:pick};
+        options.push(item);form.querySelector('fieldset').insertAdjacentHTML('beforeend',choice(item,0));
+        input=form.querySelector('.fa-part:last-child [name=part]');
+      }
+      input.closest('.fa-part').hidden=false;input.checked=true;input.focus();update();
+    }));
     function reviewing(on){
       draft.classList.toggle('is-reviewing',on);edit.hidden=!on;save.hidden=!on;
       (on?title:field('name')).focus();
@@ -162,6 +176,10 @@
     form.addEventListener('submit',event=>{
       event.preventDefault();
       if(!id && !field('name').value.trim()){field('name').setCustomValidity('Enter a name.');field('name').reportValidity();return;}
+      const parts=selection();
+      if(bundle && (parts.filter(p=>vision.offerings.find(o=>o.id===p.id)?.kind==='treatment').length!==1 || parts.length>8 || (parts.length===1 && !parts[0].with.length))){
+        host.toast('Choose one service and at least one upgrade or add-on for this visit.');return;
+      }
       update();reviewing(true);
     });
     edit.addEventListener('click',()=>reviewing(false));
@@ -176,12 +194,16 @@
       if(JSON.stringify(picked)!==initialParts || !id){
         if(picked.length>(pack?12:24)){host.toast('Choose up to '+(pack?'12 parts.':'24 items.'));return;}
         if(picked.some(p=>options.find(x=>x.id===p.id)?.missing)){host.toast('Deselect the missing items before changing this selection.');return;}
-        if(pack)patch.includes=picked.map(p=>({offering:p.id,qty:p.qty}));else patch.uses=picked.map(p=>p.id);
+        if(composite)patch.includes=picked.map(p=>({offering:p.id,qty:p.qty,...(p.with?.length?{with:p.with}:{})}));
+        else {patch.uses=picked.map(p=>p.id);if(allowUpgrades)patch.upgrades=picked.filter(p=>p.upgrade).map(p=>p.upgrade)}
       }
       const before=new Set(host.guide().vision.offerings.map(o=>o.id));
-      const after=host.change(p=>idea?
-        host.G.acceptSuggestion(p,host.knowledge,idea.id,patch,host.today()):
-        host.G.setOffering(p,host.knowledge,patch,host.today())).vision.offerings;
+      const after=host.change(p=>{
+        if(!idea)return host.G.setOffering(p,host.knowledge,patch,host.today());
+        const next=host.G.acceptSuggestion(p,host.knowledge,idea.id,patch,host.today());
+        const added=next.offerings?.find(o=>!before.has(o.id));
+        return added?host.G.setOffering(next,host.knowledge,{...patch,id:added.id},host.today()):next;
+      }).vision.offerings;
       const key=id||after.find(o=>!before.has(o.id))?.id||(idea && host.menuSuggestions(service).find(i=>i.id===idea.id)?.accepted);
       const saved=key && host.offeringState(key);
       if(!saved){host.toast('This offering could not be saved.');return;}
@@ -194,5 +216,5 @@
     }));
     update();
   }
-  root.MMFacialDraft={open,menu,serviceMenu,rows};
+  root.MMFacialDraft={open,menu};
 })(window);
