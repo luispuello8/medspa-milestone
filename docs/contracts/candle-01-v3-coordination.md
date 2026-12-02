@@ -74,7 +74,7 @@ Format levels are assigned at acceptance. Today `FORMAT = 2`. The separate open-
 - Approaches **filter discovery only**. Changing them deletes nothing collected and changes no commitment; items out of the current view stay in her collection, marked `outOfView`, and she can review them.
 - The knowledge check refuses a published product without `category`, `approaches`, a source and a price, and an approach id its service does not declare.
 
-### 4b. Saved plan additions
+### 4b. Saved plan additions. **Implemented in engine 1.7.15, plan format 3: `menu[service].approaches` and `collect` (see the handoff of December 1 for the exact shape; `collect` entries also carry `service`, and `offerings` is not yet built).**
 
 Format: the next level is taken from the **actual integrated state** at acceptance (`test` is at level 2 today). The independent open-item memory is **deferred from V3** unless the founder accepts it separately; if accepted later it takes the level after.
 
@@ -103,7 +103,7 @@ Format: the next level is taken from the **actual integrated state** at acceptan
 
 **Package validation:** `includes` holds 1 to 12 entries; each `qty` is an integer from 1 to 20; offering ids are unique within the plan; a package may include only treatments and enhancements, never a package (so no self-reference and no cycles are possible); an included offering that was removed stays as an unresolved reference, flagged `missing` in output, and the package's `amount` (her number) is left as she set it.
 
-### 4c. Writes: patch semantics
+### 4c. Writes: patch semantics. **Implemented in 1.7.15: `setApproaches`, `collect` (with `my:` for her own entry), `collectState`. Not yet: `setFocus`, `setOffering`, `removeOffering`.**
 
 All deterministic: the same call on the same plan gives the same plan; a plan from a newer level is returned untouched; unknown fields in a patch are ignored; a cleared field is removed, never set to null; `on` is set at creation and never changed; each write marks the vision revised (`touched`).
 

@@ -16,6 +16,29 @@
   },
   "builds": [
     {
+      "build": 16,
+      "date": "2026-12-01",
+      "by": "Claude",
+      "title": "Her approach and her collection are saved (nothing new on screen until the Services screens use it)",
+      "review": "internal",
+      "engine": "1.7.15",
+      "guide": "2026-12-01.guide.21",
+      "library": "2026-12-01.library.12",
+      "whatsNew": [
+        "Engine 1.7.15, plan format 3: her approach is saved on each service (hands-on, device-assisted, or both), and a product she collects has one saved home, her collection. A pick an older screen saved as a preference is seen once and released when she touches it.",
+        "Collecting changes nothing in Money (Rule M). A planned product says whether her opening order covers it or it is still uncosted.",
+        "A collected product that left the library is kept and flagged; a price read too long ago is flagged apart.",
+        "New calls for the screens: setApproaches, collect, collectState; vision.collection; discovery follows the saved approach."
+      ],
+      "toTest": [
+        "Nothing to look at yet: an internal build."
+      ],
+      "known": [
+        "Named treatments and packages come after this build.",
+        "Older saved plans read back with an empty collection and keep their level; a plan saved by a newer version is never touched."
+      ]
+    },
+    {
       "build": 15,
       "date": "2026-12-01",
       "by": "Claude",

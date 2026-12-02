@@ -13,7 +13,9 @@ export const NEW_IN_1_7_5 = ['version', 'outside', 'estimate', 'estimatedOn', 'p
   // Added by 1.7.12 (register E-22): a lease says so in a field, and which services are medical lives with the services.
   'terms', 'medical',
   // Added by 1.7.14 (V3 step 2): approaches on a service and a brand; what an individual product is, is for, and how much one unit holds.
-  'approaches', 'focus', 'category', 'purpose', 'quantity'];
+  'approaches', 'focus', 'category', 'purpose', 'quantity',
+  // Added by 1.7.15 (V3 step 3): her collection.
+  'collection'];
 
 export function withoutNew(value, drop = NEW_IN_1_7_5) {
   if (Array.isArray(value)) return value.map(v => withoutNew(v, drop));
