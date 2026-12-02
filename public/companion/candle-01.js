@@ -91,16 +91,16 @@ function visionWorld(v){
  const withKind=sid=>{const kinds=new Map(host.discover({service:sid}).items.map(i=>[i.id,i.productKind||'']));return (v.collection.byService[sid]?.items||[]).map(i=>({...i,productKind:kinds.get(i.id)||''}))};
  return [inVision.map(s=>({service:s,items:withKind(s.id)})),Object.keys(v.collection.byService).filter(sid=>!ids.has(sid)).flatMap(withKind)];
 }
-let visionReturn=null;
+let visionReturn=null,serviceOrigin='define';
 function visionButton(id){
  return '<button type="button" class="mmv-vision-pill" data-open-vision aria-label="Build My Vision" aria-describedby="'+id+'"><img src="/images/ember/default.svg" alt="" width="33" height="35"><span>Build My Vision</span><span id="'+id+'" data-vision-count role="status"></span></button>';
 }
 function updateVisionCount(v){
  if(!workspace)return;
- const count=String(savedPicks(v).length);
+ const count=String(v.services.filter(s=>s.inVision).length+savedPicks(v).length);
  for(const badge of root.document.querySelectorAll('[data-vision-count]')){
   if(badge.textContent!==count)badge.textContent=count;
-  badge.setAttribute('aria-label',count+(count==='1'?' saved pick':' saved picks'));
+  badge.setAttribute('aria-label',count+' in your vision');
  }
 }
 function visionInNotes(sheet){
@@ -124,6 +124,7 @@ function paint(next,id,back=false,keepScroll=false){
  if(['service','menuCategory'].includes(next)&&!v.services.some(s=>s.id===id))next=next==='service'?'define':'prices';
  if(['personalize','workspace','ownedChoice','customChoice','model','compare'].includes(next)){const ts=M.productTargets(v);id=M.find(v,id)?id:ts[0]?.id||''}
  if(next==='offerings' && stage!=='offerings' && page)visionReturn={stage,active,scroll:root.scrollY,query,priceFilter,openBrands:Array.from(page.querySelectorAll('[data-device-brand][open]'),el=>el.dataset.deviceBrand)};
+ if(next==='service' && stage!=='service')serviceOrigin=stage==='offerings' && page?'offerings':'define';
  if(active!==id){query='';priceFilter='';catalogScroll=0}
  const same=stage===next&&page&&page.isConnected;
  if(stage==='celebrate'&&next!=='celebrate')leaveCeremony();
@@ -142,11 +143,11 @@ function paint(next,id,back=false,keepScroll=false){
    tag.innerHTML=stage==='myMenu'?'':collectionEdit?'My collection':previewable?'<button type="button" class="mmv-vision-link" data-vision-preview aria-label="My collection">My collection</button>':'Your vision';
   }
  }
- const selectionWorkspace=Boolean(workspace && (stage==='define'||stage==='kits'));
+ const selectionWorkspace=Boolean(workspace && ['define','kits','service'].includes(stage));
  if(workspace){
   const toolbar=workspace.querySelector('.c-flow-top');
   let back=toolbar.querySelector('.mmv-nav-back');
-  const backTo={kits:['define','Back to services'],facialApproach:['define','Back to services'],facialDiscovery:['facialApproach','Change approach']}[stage];
+  const backTo={kits:['define','Back to services'],service:serviceOrigin==='offerings'?['offerings','Back to my vision']:['define','Back to services'],facialApproach:['define','Back to services'],facialDiscovery:['facialApproach','Change approach']}[stage];
   if(backTo && !back){
    back=root.document.createElement('button');
    back.type='button';

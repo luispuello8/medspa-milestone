@@ -16,6 +16,34 @@
   },
   "builds": [
     {
+      "build": 43,
+      "date": "2026-12-02",
+      "by": "Claude",
+      "title": "Fixes from a second look at Services and My Menu",
+      "review": "founder",
+      "engine": "1.7.24",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.16",
+      "whatsNew": [
+        "Build My Vision now counts your services as well as your products. It used to stay at 0 after you added a service.",
+        "The Facials page has its back button at the top left, like Discover. If you opened it from My service vision, Back returns you there.",
+        "What would you love to offer? has one next step, Build My Vision. The Personalize my services button is gone from that page.",
+        "Short messages such as Added to your vision now appear over the top bar. They no longer cover the page title or Client preview.",
+        "My Menu: the service you just added shows as a soft band that no longer runs into the heading above it.",
+        "Tablet and desktop: Build My Vision no longer sits on top of another button, and the plus no longer sits on the edge of a photo."
+      ],
+      "toTest": [
+        "Open Services and tap + on a service. The number on Build My Vision should go up by one.",
+        "Open Facials from the list. Back should be at the top left and return to the list. Open Facials with Edit on My service vision: Back should return to My service vision.",
+        "Scroll My service vision with three services in it. Nothing should show under the bar with Add a service and Make my menu.",
+        "On My Menu, tap Add to menu on a suggestion. The new line should be tinted, with the heading above it clear."
+      ],
+      "known": [
+        "Circadia kits and bundles still have no description line.",
+        "Equipment and the other services' product screens still have the older look."
+      ]
+    },
+    {
       "build": 42,
       "date": "2026-12-02",
       "by": "Claude",

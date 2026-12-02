@@ -1005,8 +1005,8 @@ button.fa-service-summary strong {color:var(--mmv-deep);}
 button.fd-filter-icon {flex:none;margin-left:auto;padding:0;cursor:pointer;border-color:#dcc2ca;background:#f8edf0;color:#82465d;}
 .fd-content .fd-own-add {margin-top:4px;padding-top:10px;border-top:1px solid #eadfd2;}
 
-/* Build My Vision sits in the middle on a phone, where the next step belongs; the back button is easier to find. */
-@media(max-width:700px) {
+/* Build My Vision sits in the middle on a phone and a tablet, where the next step belongs; the back button is easier to find. */
+@media(max-width:899px) {
   .mm-services > .mmv-vision-pill {left:50%;transform:translateX(-50%);min-height:50px;padding:4px 10px 4px 7px;font-size:14px;}
   .c-panel > .mmv-vision-pill {left:50%;transform:translateX(-50%);}
 }
@@ -1052,3 +1052,9 @@ button.fd-filter-icon {flex:none;margin-left:auto;padding:0;cursor:pointer;borde
 /* Without a back button the progress line still needs its own row under the logo. */
 .mm-services:has(.mmv-service-grid) .c-flow-top{min-height:44px}
 .mmv-sample-link{display:block;width:100%;margin:14px 0 0;text-align:center;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#95536b55}
+
+/* ==== Build 43: review fixes ==== */
+/* Desktop service cards share one height, so the plus never sits on the photo. */
+@media(min-width:900px) {.mmv-grid.mmv-service-grid:has(.mmv-status-card) {grid-auto-rows:1fr;}}
+/* Nothing shows through under the action bar of My service vision while it is pinned. */
+@media(max-width:799px) {.mm-services .fa-cart-summary {box-shadow:0 -3px 14px #4d342214,0 14px 0 2px #faf7f2;}.mm-services .fa-cart-layout {margin-bottom:16px;}}

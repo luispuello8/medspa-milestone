@@ -81,8 +81,9 @@
 .tm-menu footer .tm-complete-button {flex:1 1 auto;white-space:nowrap;}
 .tm-complete > img {mix-blend-mode:multiply;}
 .tm-entry.tm-just-added {animation:tm-arrive 2.2s ease-out 1;border-radius:10px;}
-@keyframes tm-arrive {0% {background:#f3e9c9;box-shadow:0 0 0 8px #f3e9c9;} 100% {background:transparent;box-shadow:0 0 0 8px transparent;}}
-@media(prefers-reduced-motion:reduce) {.tm-entry.tm-just-added {animation:none;outline:2px solid #c9ad75;outline-offset:4px;}}
+/* The glow spreads sideways only, so it never runs into the heading above the line. */
+@keyframes tm-arrive {0% {background:#f3e9c9;box-shadow:-8px 0 0 #f3e9c9,8px 0 0 #f3e9c9;} 100% {background:transparent;box-shadow:-8px 0 0 transparent,8px 0 0 transparent;}}
+@media(prefers-reduced-motion:reduce) {.tm-entry.tm-just-added {animation:none;background:#f8f0d8;box-shadow:-8px 0 0 #f8f0d8,8px 0 0 #f8f0d8;}}
 .tm-complete {display:grid;justify-items:center;gap:12px;padding:8px 6px 14px;text-align:center;color:#17382c;}
 .tm-complete h2 {margin:0;font:500 28px/1.15 Georgia,serif;}
 .tm-complete p {margin:0;max-width:34ch;font:400 15px/1.5 var(--sans);color:#3f5246;}
