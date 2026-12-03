@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-03.guide.24",
+  "id": "2026-12-03.guide.25",
   "reviewBy": "2027-05-29",
   "areas": [
     {
@@ -3412,7 +3412,155 @@
       "ring": "other"
     }
   ],
-  "safety": [],
+  "safety": [
+    {
+      "id": "safe:sharps-in-reach",
+      "services": [
+        "micro",
+        "inject"
+      ],
+      "phase": "before",
+      "title": "Sharps container within arm's reach",
+      "note": "Keep it as close as you can to where needles or cartridges are used, so nothing used is carried across the room.",
+      "source": {
+        "label": "OSHA, Bloodborne pathogens standard (29 CFR 1910.1030)",
+        "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1030",
+        "checkedOn": "2026-12-03"
+      }
+    },
+    {
+      "id": "safe:new-cartridge",
+      "services": [
+        "micro"
+      ],
+      "phase": "before",
+      "title": "A new needle cartridge for every client and every session",
+      "note": "A cartridge is not reused, on another client or on the same client at her next session.",
+      "source": {
+        "label": "FDA, Microneedling Devices",
+        "url": "https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/microneedling-devices",
+        "checkedOn": "2026-12-03"
+      }
+    },
+    {
+      "id": "safe:gloves",
+      "services": [
+        "micro",
+        "inject"
+      ],
+      "phase": "during",
+      "title": "Gloves on whenever your hands may touch blood",
+      "note": "The rule covers any treatment where contact with blood can reasonably be expected.",
+      "source": {
+        "label": "OSHA, Bloodborne pathogens standard (29 CFR 1910.1030)",
+        "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1030",
+        "checkedOn": "2026-12-03"
+      }
+    },
+    {
+      "id": "safe:aseptic",
+      "services": [
+        "inject"
+      ],
+      "phase": "during",
+      "title": "Aseptic technique for every injection",
+      "note": "Draw up product in a clean area set aside for preparing it.",
+      "source": {
+        "label": "CDC, Preventing Unsafe Injection Practices",
+        "url": "https://www.cdc.gov/injection-safety/hcp/clinical-safety/index.html",
+        "checkedOn": "2026-12-03"
+      }
+    },
+    {
+      "id": "safe:one-needle",
+      "services": [
+        "inject"
+      ],
+      "phase": "during",
+      "title": "A new sterile needle and syringe for each client",
+      "note": "Once used, both are contaminated and are discarded. A single-dose vial is for one client only.",
+      "source": {
+        "label": "CDC, Preventing Unsafe Injection Practices",
+        "url": "https://www.cdc.gov/injection-safety/hcp/clinical-safety/index.html",
+        "checkedOn": "2026-12-03"
+      }
+    },
+    {
+      "id": "safe:sharps-now",
+      "services": [
+        "micro",
+        "inject"
+      ],
+      "phase": "after",
+      "title": "Used sharps go straight into the container",
+      "note": "Used needles and cartridges are discarded right away, or as soon as you can, into a closable, puncture-resistant container.",
+      "source": {
+        "label": "OSHA, Bloodborne pathogens standard (29 CFR 1910.1030)",
+        "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1030",
+        "checkedOn": "2026-12-03"
+      }
+    },
+    {
+      "id": "safe:surfaces",
+      "services": [
+        "micro",
+        "inject"
+      ],
+      "phase": "after",
+      "title": "Disinfect work surfaces after each treatment",
+      "note": "Surfaces that blood may have reached are cleaned with a suitable disinfectant once the treatment is finished.",
+      "source": {
+        "label": "OSHA, Bloodborne pathogens standard (29 CFR 1910.1030)",
+        "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1030",
+        "checkedOn": "2026-12-03"
+      }
+    },
+    {
+      "id": "safe:device-clean",
+      "services": [
+        "micro"
+      ],
+      "phase": "after",
+      "title": "Clean the device the way its instructions say",
+      "note": "Follow the maker's instructions for cleaning and disinfecting the device between clients.",
+      "source": {
+        "label": "FDA, Microneedling Devices",
+        "url": "https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/microneedling-devices",
+        "checkedOn": "2026-12-03"
+      }
+    },
+    {
+      "id": "safe:disinfectant-label",
+      "services": [
+        "skin",
+        "peels",
+        "devices",
+        "body"
+      ],
+      "phase": "after",
+      "title": "Disinfectant stays wet for the time on its label",
+      "note": "Use a disinfectant as its label directs. The surface should stay visibly wet for the whole contact time, which can mean applying it again.",
+      "source": {
+        "label": "EPA, Selected EPA-Registered Disinfectants",
+        "url": "https://www.epa.gov/pesticide-registration/selected-epa-registered-disinfectants",
+        "checkedOn": "2026-12-03"
+      }
+    },
+    {
+      "id": "safe:aha-sun",
+      "services": [
+        "peels"
+      ],
+      "phase": "after",
+      "title": "After an AHA peel, she leaves with sun protection advice",
+      "note": "Products with alpha hydroxy acids can make skin more sensitive to the sun. FDA advises sun protection while using them.",
+      "source": {
+        "label": "FDA, Alpha Hydroxy Acids",
+        "url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/alpha-hydroxy-acids",
+        "checkedOn": "2026-12-03"
+      }
+    }
+  ],
   "connect": {
     "ledger": {
       "rings": [
@@ -3560,9 +3708,24 @@
       }
     },
     "safety": {
-      "banner": "General readiness, not legal advice. Confirm each item with your state board.",
+      "banner": "General readiness and good practice, not legal advice. Confirm legal rules with your state board.",
       "general": "Every practice",
-      "empty": "Nothing is published for this service yet. Ask your state board what applies."
+      "empty": "Nothing is published for this service yet. Ask your state board what applies.",
+      "kicker": "For your services",
+      "habits": "Safety habits for your services",
+      "credentials": "Legality & credentials",
+      "forServices": "For your services",
+      "phases": {
+        "before": "Before",
+        "during": "During",
+        "after": "After"
+      },
+      "habitStatus": {
+        "todo": "Not yet",
+        "done": "In place"
+      },
+      "noHabits": "No checked habits are published for this service yet.",
+      "pick": "Choose your services to see the safety habits each one brings."
     },
     "foundation": {
       "fields": [

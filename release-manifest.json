@@ -16,6 +16,36 @@
   },
   "builds": [
     {
+      "build": 83,
+      "date": "2026-12-03",
+      "by": "Claude",
+      "title": "Service Safety in two parts, with the first checked safety habits",
+      "review": "founder",
+      "engine": "1.8.2",
+      "guide": "2026-12-03.guide.25",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Service Safety has two parts. Part 1 is the safety habits for each of your services, in the order of a visit: Before, During, After. Part 2 is Legality & credentials.",
+        "Ten habits are published, each read on an official page on December 3 (OSHA, CDC, FDA, EPA). Tap a habit to see its note, its source and the day it was checked, and to mark it In place.",
+        "Facials no longer says nothing is published. It shows the one habit we could source so far.",
+        "A requirement that two of your services share, such as a medical director or sharps pickup, is listed once under For your services, with the services it belongs to.",
+        "The top of the screen says whose list it is: For your services, and your license.",
+        "With no service chosen, nothing is locked. One line points you to Services and Every practice still shows."
+      ],
+      "toTest": [
+        "Open My Milestone, then Service Safety. Read the habits on your service cards.",
+        "Tap a habit. Check the source link opens the official page, then mark it In place.",
+        "In Part 2, tap a row and mark it On file. Check that it shows On file.",
+        "In Foundation, change your license or your services and come back. Both parts follow.",
+        "Check the two columns on a computer."
+      ],
+      "known": [
+        "The ten habits were checked by Claude alone. ChatGPT, who owns research, has not reviewed them yet. Please do not move them to the app before that.",
+        "Facials, Body and Laser show one habit each. Sanitation rules for esthetics come from each state board and are not researched yet.",
+        "The record sheet still uses a dropdown for My record."
+      ]
+    },
+    {
       "build": 82,
       "date": "2026-12-03",
       "by": "Claude",

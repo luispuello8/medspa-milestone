@@ -202,13 +202,16 @@
   function safety(g) {
     var s = g.safety, kids = [text('note', s.banner)];
     var item = function (i) {
-      return row([text('t', i.title), text('s', i.note), div('', [tag(i.status, i.done ? 'sage' : ''), i.confirm ? tag('Hers to confirm with her board', 'sand') : null, i.shared ? tag('Shared: ' + i.sharedWith.join(', ')) : null, i.taskId ? tag('Also on her roadmap: ' + i.tile) : null, i.source ? tag('Source: ' + i.source.label + ', checked ' + i.source.checkedOn) : null])],
+      return row([text('t', i.title), text('s', i.note), div('', [tag(i.status, i.done ? 'sage' : ''), i.confirm ? tag('Hers to confirm with her board', 'sand') : null, i.shared ? tag('Shared: ' + i.sharedWith.join(', ')) : null, i.taskId ? tag('Also on her roadmap: ' + i.tile) : null, i.phase ? tag('Habit: ' + i.phase, 'sand') : null, i.source ? tag('Source: ' + i.source.label + ', checked ' + i.source.checkedOn) : null])],
         [i.from === 'research' && !i.taskId ? btn(i.done ? 'Untick' : 'Tick', function () { change(function (p) { return G.checkSafety(p, K, i.id, !i.done, state.asOf); }); })
           : btn(i.done ? 'To do' : 'On file', function () { change(function (p) { return G.setComply(p, K, i.id, i.done ? 'todo' : 'onfile'); }); }),
          i.from === 'requirement' ? btn(i.skipped ? 'Applies' : 'Not for me', function () { change(function (p) { return G.setComply(p, K, i.id, i.skipped ? 'todo' : 'na'); }); }) : null]);
     };
     s.services.forEach(function (c) { kids.push(el('h3', { text: c.name + ' · ' + c.done + ' of ' + c.total })); if (c.note) kids.push(text('s', c.note)); c.items.forEach(function (i) { kids.push(item(i)); }); });
     kids.push(el('h3', { text: s.general.label + ' · ' + s.general.done + ' of ' + s.general.total })); s.general.items.forEach(function (i) { kids.push(item(i)); });
+    // The two parts the screen draws: habits by service, and what she holds or confirms with each shared item once.
+    kids.push(el('h3', { text: s.credentials.label + ' · ' + s.credentials.services.label }));
+    kids.push(text('s', 'Listed once: ' + (s.credentials.services.items.map(function (i) { return i.title; }).join(', ') || 'nothing') + ' · license: ' + (s.role || 'not named') + (s.state === 'none' ? ' · ' + s.pick : '')));
     return section('safety', 'Service Safety', s.count + ' services with items · ' + s.open + ' open', kids);
   }
 

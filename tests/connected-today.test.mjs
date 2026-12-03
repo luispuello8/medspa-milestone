@@ -9,6 +9,8 @@ import { G, K, D, MONDAY, OPENING, clone, A, input, guide, begin, vision, menu, 
 const item = (g, id) => g.roadmap.items.find(i => i.id === id);
 const candle = (g, id) => g.candles.find(c => c.id === id);
 const card = (g, id) => g.safety.services.find(s => s.id === id);
+// The habits on her screen, each counted once however many of her services share it.
+const habitIds = g => [...new Set(g.safety.services.flatMap(s => s.habits.flatMap(h => h.items.map(i => i.id))))];
 const section = (g, id) => g.blueprint.sections.find(s => s.id === id);
 const line = (g, sectionId, label) => section(g, sectionId).lines.find(l => l.label === label);
 const MICRO = A({ services: ['skin', 'micro'] }), NURSE = A({ role: 'rn', services: ['micro', 'inject'] });
@@ -33,19 +35,23 @@ function finished(p = begin()) {
 test('Service Safety has a card for each service she opens with, and one for what every practice needs', () => {
   const g = guide(begin(), { answers: MICRO });
   assert.deepEqual(g.safety.services.map(s => s.id), ['skin', 'micro']);
-  assert.deepEqual(card(g, 'micro').items.map(i => i.id), ['comp:scope-micro', 'comp:device-training', 'comp:waste', 'comp:privacy']);
+  assert.deepEqual(card(g, 'micro').checks.map(i => i.id), ['comp:scope-micro', 'comp:device-training', 'comp:waste', 'comp:privacy']);
   assert.ok(g.safety.general.items.some(i => i.id === 'comp:license'));
   assert.equal(g.safety.general.label, K.connect.safety.general);
   // Every requirement the engine applies to her is shown once: under its services, or under "every practice".
-  const shown = g.safety.services.flatMap(s => s.items.map(i => i.id)).concat(g.safety.general.items.map(i => i.id));
+  const shown = g.safety.services.flatMap(s => s.checks.map(i => i.id)).concat(g.safety.general.items.map(i => i.id));
   assert.deepEqual(shown.slice().sort(), g.comply.map(r => r.id).sort());
-  assert.equal(g.safety.total, g.comply.length); assert.equal(g.safety.open, g.safety.total); assert.equal(g.safety.done, 0);
+  // The count is her requirements and her habits, each once.
+  assert.equal(g.safety.total, g.comply.length + habitIds(g).length); assert.equal(g.safety.open, g.safety.total); assert.equal(g.safety.done, 0);
 });
 
 test('a service with nothing published still has its card, and the card never reads as "nothing needed"', () => {
-  const g = guide(begin(), { answers: MICRO }), skin = card(g, 'skin');
+  // With no research published at all, which is how every new service starts.
+  const K0 = clone(K); K0.safety = [];
+  const g = G.build({ ...input(begin()), knowledge: K0, answers: MICRO }), skin = card(g, 'skin');
   assert.deepEqual(skin.items, []); assert.equal(skin.note, K.connect.safety.empty); assert.match(skin.note, /state board/);
-  assert.equal(card(g, 'micro').note, '');
+  assert.deepEqual(skin.habits, []); assert.equal(skin.habitNote, K.connect.safety.noHabits);
+  assert.equal(card(g, 'micro').note, ''); assert.equal(card(g, 'micro').habitNote, K.connect.safety.noHabits, 'requirements, and no habit yet');
   assert.equal(g.safety.count, 1, 'the switch counts the services that have items');
 });
 
@@ -66,7 +72,7 @@ test('an item two of her services share is one record: listed under each, counte
   const waste = card(g, 'micro').items.find(i => i.id === 'comp:waste');
   assert.equal(waste.shared, true); assert.deepEqual(waste.sharedWith, ['Microneedling', 'Injectables']);
   assert.equal(card(g, 'micro').items.find(i => i.id === 'comp:device-training').shared, false);
-  assert.equal(g.safety.total, g.comply.length, 'a shared item is counted once');
+  assert.equal(g.safety.total, g.comply.length + habitIds(g).length, 'a shared item is counted once');
   assert.ok(card(g, 'micro').total + card(g, 'inject').total + g.safety.general.total > g.safety.total);
   // On file once: on file under both.
   g = guide(G.setComply(begin(), K, 'comp:waste', 'onfile'), { answers: NURSE });
@@ -90,13 +96,13 @@ test('a readiness item that is also work is the same record on her roadmap, in i
 test('moving a service to Considering takes its card and its rows away, everywhere at once', () => {
   const p = G.setIntent(begin(), K, 'micro', 'considering', D), g = guide(p, { answers: MICRO });
   assert.deepEqual(g.safety.services.map(s => s.id), ['skin']);
-  assert.equal(g.safety.count, 0);
+  assert.equal(g.safety.count, 1, 'Facials keeps its own habit');
+  assert.equal(JSON.stringify(g.safety).includes('safe:new-cartridge'), false, 'and the habits microneedling brought are gone');
   assert.equal(item(g, 'comp:waste'), undefined, 'and its work leaves her roadmap');
   assert.equal(g.comply.some(r => r.id === 'comp:scope-micro'), false);
 });
 
 test('a researched readiness item is shown only with the page it was read on and the day it was checked', () => {
-  assert.deepEqual(K.safety, [], 'nothing is published until research is checked');
   const K2 = clone(K), SHARPS = 'safe:sharps-container';
   K2.safety = [
     { id: SHARPS, services: ['micro', 'inject'], title: 'A sharps container in the room', note: 'Keep it within reach of where you treat.', source: { label: 'Example state board', url: 'https://example.org/sharps', checkedOn: '2026-11-20' } },
@@ -121,6 +127,59 @@ test('a researched readiness item is shown only with the page it was read on and
   const bad = clone(K2); delete bad.safety[0].source; bad.safety[2].title = 'Board approved eyewear';
   const errors = G.validateKnowledge(bad).errors.join(' | ');
   assert.match(errors, /safe:sharps-container: needs the page it was read on/); assert.match(errors, /safe:laser-eyewear: wording must not claim/);
+});
+
+test('Service Safety comes in two parts: habits by service in the order of a visit, and credentials listed once', () => {
+  const g = guide(begin(), { answers: NURSE }), s = g.safety;
+  assert.equal(s.state, 'ready'); assert.equal(s.pick, ''); assert.equal(s.role, 'Registered nurse'); assert.equal(s.kicker, K.connect.safety.kicker);
+  assert.equal(s.habitsLabel, K.connect.safety.habits); assert.equal(s.credentials.label, K.connect.safety.credentials);
+  // Part one: before, during, after, and every line carries the page it was read on.
+  assert.deepEqual(card(g, 'micro').habits.map(h => h.id), ['before', 'during', 'after']);
+  assert.deepEqual(card(g, 'micro').habits.map(h => h.label), ['Before', 'During', 'After']);
+  s.services.forEach(c => c.habits.forEach(h => h.items.forEach(i => {
+    assert.equal(i.from, 'research', i.id); assert.equal(i.phase, h.id, i.id); assert.match(i.source.url, /^https:/, i.id); assert.ok(i.source.checkedOn, i.id);
+  })));
+  assert.ok(card(g, 'inject').habits.find(h => h.id === 'during').items.some(i => i.id === 'safe:one-needle'));
+  assert.equal(card(g, 'micro').habitNote, '');
+  // Part two: a requirement two of her services share is one row, and a habit is not a credential.
+  const ids = s.credentials.services.items.map(i => i.id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.deepEqual(ids.slice().sort(), ['comp:device-training', 'comp:privacy', 'comp:scope-inject', 'comp:supervision', 'comp:waste']);
+  assert.deepEqual(s.credentials.services.items.find(i => i.id === 'comp:waste').serviceNames, ['Microneedling', 'Injectables']);
+  assert.deepEqual(s.credentials.general.items.map(i => i.id), s.general.items.map(i => i.id));
+  assert.equal(s.credentials.services.items.some(i => i.phase), false);
+  // Every item is in exactly one part.
+  assert.equal(habitIds(g).length + ids.length + s.general.items.length, s.total);
+});
+
+test('with no service chosen nothing is locked: every practice still shows, and one line points to Services', () => {
+  const s = guide(begin(), { answers: A({ services: [] }) }).safety;
+  assert.equal(s.state, 'none'); assert.equal(s.pick, K.connect.safety.pick); assert.doesNotMatch(s.pick, /unlock/i);
+  assert.deepEqual(s.services, []); assert.deepEqual(s.credentials.services.items, []);
+  assert.ok(s.general.items.length >= 4, 'what every practice needs is given either way');
+});
+
+test('a habit two of her services share is one tick, and a habit follows the service, not the license', () => {
+  const g = guide(G.checkSafety(begin(), K, 'safe:sharps-in-reach', true, D), { answers: NURSE });
+  ['micro', 'inject'].forEach(id => assert.equal(card(g, id).habits[0].items.find(i => i.id === 'safe:sharps-in-reach').done, true, id));
+  assert.equal(g.safety.done, 1);
+  const habitsOf = answers => card(guide(begin(), { answers }), 'micro').habits.flatMap(h => h.items.map(i => i.id));
+  assert.deepEqual(habitsOf(A({ role: 'esthetician', services: ['micro'] })), habitsOf(A({ role: 'rn', services: ['micro'] })));
+  // A license she has not named is not shown as one.
+  assert.equal(guide(begin(), { answers: A({ role: 'unsure' }) }).safety.role, '');
+  assert.equal(guide(begin()).safety.role, 'Licensed esthetician');
+});
+
+test('every published habit says where it was read and when, and Facials no longer reads as nothing published', () => {
+  assert.ok(K.safety.length >= 10);
+  K.safety.forEach(x => {
+    assert.ok(['before', 'during', 'after'].includes(x.phase), x.id);
+    assert.match(x.source.url, /^https:/, x.id); assert.equal(x.source.checkedOn.length, 10, x.id); assert.ok(x.source.label, x.id);
+  });
+  const skin = card(guide(begin()), 'skin');
+  assert.equal(skin.note, ''); assert.deepEqual(skin.habits.map(h => h.id), ['after']);
+  const bad = clone(K); bad.safety[0].phase = 'sometime';
+  assert.match(G.validateKnowledge(bad).errors.join(' | '), /phase must be before, during or after/);
 });
 
 /* ---------- Foundation ---------- */

@@ -34,21 +34,38 @@
       ui.form(f.label,input,'Save answer', data => ui.host.change(p => ui.G.setFoundation(p,ui.K,id,f.multi ? data.getAll('value') : data.get('value'))));
     });
   };
-  function safetyRows(items) {
-    return items.map(i => '<section class="cx-safety-row"><button class="cx-task" data-cx="safetyItem" data-id="' + esc(i.id) + '"><i aria-hidden="true" class="cx-check ' + (i.done ? 'done' : '') + '">' + (i.done ? '✓' : '') + '</i><span><strong>' + esc(i.title) + '</strong><small>' + (i.done ? 'On file' : i.skipped ? 'Does not apply' : 'To confirm') + (i.shared ? ' · Shared across services' : '') + '</small></span></button></section>').join('');
+  /* Service Safety, in two parts (the founder's review, December 3). Part one: the safety habits each of her services
+     brings, in the order of a visit. Part two: what she holds or confirms, where an item her services share is one row.
+     Every line and every label is the engine's (guide.safety); a row opens the same record sheet as before. */
+  const tick = i => '<i aria-hidden="true" class="cx-check ' + (i.done ? 'done' : '') + '">' + (i.done ? '✓' : '') + '</i>';
+  const stateOf = (i, s) => i.phase ? (i.done ? s.habitStatus.done : s.habitStatus.todo) : i.done ? 'On file' : i.skipped ? 'Does not apply' : 'To confirm';
+  function credentialRows(items, s) {
+    return items.map(i => '<button type="button" class="cx-cred" data-cx="safetyItem" data-id="' + esc(i.id) + '">' + tick(i) + '<span class="cx-cred-text"><strong>' + esc(i.title) + '</strong>' +
+      // A scope question is named after its service, so its line is the engine's note; any other row says which services bring it.
+      (i.confirm && i.note ? '<small>' + esc(i.note) + '</small>' : i.serviceNames.length ? '<small>' + esc(i.serviceNames.join(', ')) + '</small>' : '') + '</span><span class="cx-state' + (i.done ? ' done' : '') + '">' + esc(stateOf(i, s)) + ' ›</span></button>').join('');
+  }
+  function habitCard(c, s) {
+    return '<section class="cx-card cx-habits"><div class="cx-service-head">' + (c.image?.src ? '<img src="' + esc(c.image.src) + '" alt="">' : '') + '<h3>' + esc(c.name) + '</h3></div>' +
+      (c.habitNote ? '<p>' + esc(c.habitNote) + '</p>' : '') +
+      c.habits.map(group => '<div class="cx-phase"><h4>' + esc(group.label) + '</h4><div>' + group.items.map(i => '<button type="button" class="cx-habit" data-cx="safetyItem" data-id="' + esc(i.id) + '" aria-label="' + esc(i.title + '. ' + stateOf(i, s)) + '">' + tick(i) + '<span>' + esc(i.title) + '</span></button>').join('') + '</div></div>').join('') + '</section>';
   }
   ui.safety = g => {
-    const s = g.safety;
-    return '<p class="cx-note">' + esc(s.banner) + '</p><div class="cx-safety-grid">' + s.services.map(c => '<section class="cx-card"><div class="cx-service-head">' +
-      (c.image?.src ? '<img src="' + esc(c.image.src) + '" alt="">' : '') + '<h2>' + esc(c.name) + '</h2></div>' + (c.note ? '<p>' + esc(c.note) + '</p>' : '') +
-      safetyRows(c.items) + '</section>').join('') + '<section class="cx-card"><h2>' + esc(s.general.label) + '</h2>' + safetyRows(s.general.items) +
-      (g.official?.links || []).filter(x => /board|licens/i.test(x.label)).map(x => '<p>' + ui.link(x.url,x.label) + '</p>').join('') + '</section></div>';
+    const s = g.safety, c = s.credentials, part = (n, label) => '<h2 class="cx-part"><span>' + n + '</span>' + esc(label) + '</h2>';
+    const kicker = s.state === 'ready' ? [s.kicker, s.role].filter(Boolean).join(' · ') : '';
+    const board = (g.official?.links || []).filter(x => /board|licens/i.test(x.label)).map(x => '<p>' + ui.link(x.url,x.label) + '</p>').join('');
+    // With no service chosen nothing is locked: one line points to Services, and what every practice needs still shows.
+    const habits = s.state === 'none' ? '<section class="cx-card cx-pick"><p>' + esc(s.pick) + '</p><button type="button" class="cx-button" data-cx="tab" data-id="services">Choose my services</button></section>' : s.services.map(card => habitCard(card, s)).join('');
+    return '<div class="cx-note cx-safety-note">' + (kicker ? '<small>' + esc(kicker) + '</small>' : '') + '<p>' + esc(s.banner) + '</p></div><div class="cx-safety-grid">' +
+      '<div class="cx-safety-part">' + part(1, s.habitsLabel) + habits + '</div>' +
+      '<div class="cx-safety-part">' + part(2, c.label) + '<section class="cx-card cx-creds"><h3>' + esc(c.general.label) + '</h3>' + credentialRows(c.general.items, s) +
+        (c.services.items.length ? '<h4>' + esc(c.services.label) + '</h4>' + credentialRows(c.services.items, s) : '') + board + '</section></div></div>';
   };
   ui.actions.safetyItem = id => {
     const s = ui.guide().safety;
     const i = s.general.items.concat(...s.services.map(c => c.items)).find(x => x.id === id);
     if (!i) return;
-    const choices = [['todo','To confirm'],['onfile','On file']];
+    // A habit is hers to say she has in place; a requirement is on file, to confirm, or not for her.
+    const choices = i.phase ? [['todo',s.habitStatus.todo],['onfile',s.habitStatus.done]] : [['todo','To confirm'],['onfile','On file']];
     if (i.from === 'requirement') choices.push(['na','Does not apply']);
     ui.form(i.title, '<p>' + esc(i.note) + '</p>' + (i.shared ? '<p>Shared with ' + esc(i.sharedWith.join(', ')) + '.</p>' : '') +
       (i.source ? '<p>' + ui.link(i.source.url,i.source.label) + ' · Checked ' + esc(ui.date(i.source.checkedOn)) + '</p>' : '') + ui.link(i.link,i.linkLabel) +

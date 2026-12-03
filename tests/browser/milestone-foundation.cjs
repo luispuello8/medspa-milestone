@@ -51,6 +51,13 @@ async function check(browser,width,f) {
     await selectRow().click();await top().locator('select').selectOption('onfile');await top().getByRole('button',{name:'Save status'}).click();
     await page.waitForFunction(id=>MMCompanionHost.guide().comply.some(x=>x.id===id&&x.status==='onfile'),row.id);
     await page.reload();await nav('milestone');await page.getByRole('button',{name:'Service Safety',exact:true}).click();assert.match(await selectRow().innerText(),/On file/);
+    // Service Safety has two parts. A habit shows the page it was read on, and her tick is saved.
+    assert.equal(await page.locator('.cx-part').count(),2);
+    const habit=(await read()).safety.services[0].habits[0].items[0];
+    await page.locator('.cx-habit[data-id="'+habit.id+'"]').click();assert(await top().getByRole('link',{name:habit.source.label}).isVisible());
+    await top().locator('select').selectOption('onfile');await top().getByRole('button',{name:'Save status'}).click();
+    await page.waitForFunction(()=>MMCompanionHost.guide().safety.services[0].habits[0].items[0].done);
+    assert.equal(await page.locator('.cx-habit .cx-check.done').count(),1);
     // The Launch Blueprint card lives on Today.
     await nav('today');await page.getByRole('button',{name:'Preview my Blueprint'}).click();
     assert.equal(await top().locator('.cx-paper section').count(),5);

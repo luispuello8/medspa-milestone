@@ -1,6 +1,6 @@
 # The engine's parts: what each one gives, and how to add one
 
-**December 3, 2026 · engine 1.8.1 · plan format 8 · built, tested, on `test` as an engine-only build.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
+**December 3, 2026 · engine 1.8.2 · plan format 8 · built, tested, on `test` as an engine-only build.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
 
 ## 1. The idea in five lines
 
@@ -209,8 +209,13 @@ Completing an item uses the writes that already exist: `G.setStep` for a step, `
 | `safety.count`, `total`, `open`, `done` | How many of her services have items; and the items, each counted once |
 | `safety.services[]` | One card per service she opens with: `{ id, name, art, image, items[], note, total, open, done }`. A card with no items has a `note` and must never read as "nothing needed" |
 | `safety.general` | `{ label, items[], total, open, done }`: what every practice needs |
+| `safety.services[].habits[]` | (1.8.2) Part one of the screen: `{ id, label, items[] }` for `before`, `during`, `after`, in that order, only where a line is published. A habit is a researched item with a `phase`. `habitNote` is the line for a card with none |
+| `safety.services[].checks[]` | (1.8.2) The card's items that are not habits |
+| `safety.credentials` | (1.8.2) Part two: `{ label, general, services }`. `general` is the same card as `safety.general`. `services` is `{ label, items[], total, open, done }`: what her services bring, each item once however many services share it |
+| `safety.state`, `pick` | (1.8.2) `none` and the line that points to Services until she opens with one, else `ready` and `''`. Never a lock: `general` is given either way |
+| `safety.kicker`, `role`, `habitsLabel`, `habitStatus` | (1.8.2) Words for the screen: "For your services", her license in words (`''` when she named none), the part-one heading, and `{ todo, done }` for a habit |
 
-**One item:** `{ id, from, title, note, kind, status, done, skipped, confirm, services[], shared, sharedWith[], taskId, tile, week, source, link, linkLabel, renews, expired, dueSoon }`. `from` is `requirement` or `research`. `status` is `todo`, `onfile` or `na`. `confirm: true` means it is hers to confirm with her board. `shared` items are one record under several services. `taskId` is the roadmap item when the two are the same thing. `source` is `{ label, url, checkedOn }` for a researched item.
+**One item:** `{ id, from, title, note, kind, status, done, skipped, confirm, services[], shared, sharedWith[], taskId, tile, week, source, link, linkLabel, renews, expired, dueSoon }`. `from` is `requirement` or `research`. Since 1.8.2 an item also has `phase` (`''` unless it is a habit) and `serviceNames[]`. `status` is `todo`, `onfile` or `na`. `confirm: true` means it is hers to confirm with her board. `shared` items are one record under several services. `taskId` is the roadmap item when the two are the same thing. `source` is `{ label, url, checkedOn }` for a researched item.
 
 **Writes:** a requirement uses `G.setComply`, as before. A researched item uses `G.checkSafety(plan, K, 'safe:...', true, asOf)`.
 

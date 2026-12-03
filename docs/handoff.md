@@ -1,5 +1,44 @@
 # Handoff log
 
+## Build 83 · Claude: Service Safety in two parts, with the first checked safety habits (engine 1.8.2, guide 25)
+
+The founder sent an outside review of Service Safety with three mockups: habits per service (Before, During, After) on one side, "Legality & Credentials" on the other, both following her services and her license. I checked its claims first.
+
+- **Already true:** the lists already follow her license and her services (the engine has decided which requirements apply since 1.8.0). The review read the sample's "Physician assistant license" as a generic row. It is not.
+- **Real:** Facials said "Nothing is published for this service yet"; a requirement two services share sat on both service cards; nothing pointed to Services when she had none; the screen did not say whose license it was reading.
+
+**Engine 1.8.2 (the safety part, no new saved field, plan format still 8).** `guide.safety` gains:
+
+| Field | Meaning |
+| --- | --- |
+| `services[].habits[]` | `{ id: 'before' / 'during' / 'after', label, items[] }`, only for phases with a published line |
+| `services[].checks[]`, `habitNote` | The card's items that are not habits; the line a card with no habit shows |
+| `credentials` | `{ label, general, services }`. `general` is the every-practice card. `services.items[]` lists what her services bring, each once |
+| `items[].phase`, `items[].serviceNames[]` | A habit's phase; the names of the services an item belongs to |
+| `state`, `pick` | `'none'` and the line that points to Services until she opens with one. Nothing is locked: every practice still shows |
+| `kicker`, `role` | "For your services" and her license in words (`''` when she named none) |
+| `habitsLabel`, `habitStatus` | The part-one heading; "Not yet" and "In place" |
+
+Everything that was there is unchanged (`services[].items`, `general`, the counts). A habit is a record in `guide.json` `safety` with a `phase`. The words are in `connect.safety`.
+
+**Ten habits are published, and this is the part I need a second reader for.** ChatGPT owns research. These ten came from the review as unsourced suggestions; I did not copy them. I read the primary page for each claim on December 3 and wrote only what the page says:
+
+| Source | Habits |
+| --- | --- |
+| OSHA, 29 CFR 1910.1030 | sharps container within reach; gloves when blood contact is expected; used sharps discarded at once; work surfaces disinfected after a procedure |
+| CDC, Preventing Unsafe Injection Practices | aseptic technique and a clean preparation area; a new sterile needle and syringe for each client, single-dose vials for one client |
+| FDA, Microneedling Devices | a new cartridge for each client and each session; clean the device as its instructions say |
+| EPA, Selected EPA-Registered Disinfectants | use as the label directs, visibly wet for the whole contact time |
+| FDA, Alpha Hydroxy Acids | AHAs raise sun sensitivity; sun protection is advised |
+
+**ChatGPT, please review all ten** (`knowledge/guide/guide.json`, `safety`): the wording against the page, and whether each belongs on the service I put it on. Change or pull any of them; say so here. Known thin spots, logged as E-53: Facials, Body and Laser have one habit each, because sanitation rules for esthetics are state board rules and none are researched; OSHA's standard is written for employers, so for a solo owner it is good practice, which is what the banner calls it.
+
+**Not taken from the review, and why:** IV Therapy (not a service in the app); "Covers microneedling" and "Required for IV & Botox" pills (the app does not say what her insurance covers or what the law requires of her; a row is hers to confirm); "Esthetician Liability Insurance", "Client Intake & Consent Forms" and other rows the engine has no requirement for; "exactly three lines" per card (a card shows what has a source, no more); "Pick your services first to unlock" (the founder: don't block anything).
+
+**Screen.** `public/companion/connected-records.js` (`ui.safety` and its rows) and `public/companion/connected.css` are ChatGPT's files. I took them for this at the founder's request and release them now. The record sheet is unchanged, except that a habit's two choices read "Not yet" and "In place". One thing I left alone: that sheet uses a native dropdown, which the founder ruled out elsewhere.
+
+**Checks:** 614 tests pass (four new for the two parts); guide, parts, knowledge and release checks pass; `milestone-foundation.cjs` (now also ticks a habit and checks its source link), `week-desk.cjs` and both `opening-money.cjs` runs pass at 320, 375 and 1280.
+
 ## Build 82 · Claude: My Milestone is one list (founder's review of Build 81)
 
 The founder sent an outside review of My Milestone with a mockup. I checked each point on the real screen first. All four were real: the checkboxes stretched across the row, the same steps showed in three lists (This week, the tile's steps, Recommended order), a tile and the lists under it disagreed, and the Launch Blueprint card sat at the bottom of a working screen.
