@@ -78,7 +78,7 @@
     const callToAction=locked?'My Menu':vision.completionMode==='editing'?'Build my vision':'Complete my vision';
     const handoff='<div class="mm-vision-dock">'+
       (locked?'<button type="button" class="mm-unlock-vision" data-v-action="vision-unlock">'+lockIcon+'Unlock to edit</button>':'<button type="button" class="mm-vision-back" data-v-action="define" aria-label="Back to service selection" title="Back to service selection"><span aria-hidden="true">‹</span></button>')+
-      '<button type="button" class="mm-menu-forward" data-v-action="'+(locked?'review-menu':'finish-service-vision')+'"><img src="/images/ember/default.svg" alt="" width="38" height="38"><span>'+callToAction+'</span></button></div>';
+      c.buildButton(callToAction,locked?'review-menu':'finish-service-vision')+'</div>';
     if(locked && state.workspace){
       const e=c.e;
       function picks(items,makers,serviceId){
@@ -102,7 +102,7 @@
     if(finished)return '<div class="mmv-content fa-menu fa-cart fa-finished mm-review'+(editing?' vf-editing':'')+'">'+
       (editing?'<div class="vf-binding"><button class="vf-back" type="button" data-v-action="define" aria-label="Back to service selection">‹</button>'+seal+header+'</div>':header)+
       '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Saved service list">'+blocks+extra+notes+
-      (usesIllustration?'<small class="fa-pick-caption">Pictures show the type of product, not the product itself.</small>':'')+'</section>'+(locked?'':'<button type="button" class="mm-edit-services" data-v-action="define">+ Add or edit services</button>')+'</div>'+(editing?'<div class="mm-vision-dock vf-build-dock"><button type="button" class="mm-menu-forward" data-v-action="finish-service-vision"><img src="/images/ember/default.svg" alt="" width="38" height="38"><span>Build my vision</span></button></div>':handoff)+'</div>';
+      (usesIllustration?'<small class="fa-pick-caption">Pictures show the type of product, not the product itself.</small>':'')+'</section>'+(locked?'':'<button type="button" class="mm-edit-services" data-v-action="define">+ Add or edit services</button>')+'</div>'+(editing?'<div class="mm-vision-dock vf-build-dock">'+c.buildButton('Build my vision','finish-service-vision')+'</div>':handoff)+'</div>';
     return '<div class="mmv-content fa-menu fa-cart mm-review">'+header+
       '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Your vision">'+
       (blocks||'<p>Choose the first service you want to offer.</p>')+extra+
@@ -120,12 +120,12 @@
     const existing=vision.offerings.find(o=>o.id===id), initialState=id?host.offeringState(id):null;
     if(id && !initialState)return;
     const group=vision.services.find(s=>s.id===service);
-    if(!group || !kinds[kind])return;
+    if(!group?.inVision || !kinds[kind])return;
     const pack=kind==='package',bundle=kind==='bundle',composite=pack||bundle,label=kinds[kind].toLowerCase();
     const allowUpgrades=!composite && typeof host.G.completeMenu==='function';
     const savedRefs=composite?(existing?.includes||[]):(existing?.uses||idea?.uses||starter?.uses||[]);
     const refs=new Map(savedRefs.map(r=>[composite?r.offering:r.id,r]));
-    const options=composite?vision.offerings.filter(o=>['treatment','enhancement'].includes(o.kind)).map(o=>({id:o.id,name:o.label,detail:kinds[o.kind],uses:o.uses,item:vision.services.find(s=>s.id===o.service)})):
+    const options=composite?vision.offerings.filter(o=>['treatment','enhancement'].includes(o.kind)&&vision.services.some(s=>s.id===o.service&&s.inVision)).map(o=>({id:o.id,name:o.label,detail:kinds[o.kind],uses:o.uses,item:vision.services.find(s=>s.id===o.service)})):
       (vision.collection.byService[service]?.items||[]).filter(o=>!o.unavailable).map(o=>({item:o,id:o.id,name:o.name,detail:o.brandName||(o.id.startsWith('my:')?'Your own product':o.kind)}));
     for(const [key,ref] of refs)if(!options.some(o=>o.id===key))options.push({id:key,name:ref.name||key,detail:ref.unavailable?'Unavailable in the library':'Missing from your plan',missing:true});
     const order=new Map([...refs.keys()].map((key,index)=>[key,index]));
@@ -145,7 +145,8 @@
     const choices=options.map(choice).join('');
     const visitNow=group.treatments.some(t=>t.id===(existing?.visit||starter?.visit))?(existing?.visit||starter?.visit):'';
     /* The kind of treatment leads the form as chips (the founder, Build 47): no dropdowns, nothing tucked under a disclosure. */
-    const typeField=!idea && !pack && group.treatments.length?'<div class="fa-field"><span>Type of treatment</span><input type="hidden" name="visit" value="'+e(visitNow)+'"><div class="fa-chips" role="group" aria-label="Type of treatment">'+group.treatments.map(t=>chip(t.id,t.name,visitNow===t.id)).join('')+chip('','Decide later',!visitNow)+'</div></div>':'';
+    const visitOptions=group.treatments.filter(t=>t.selected || t.id===existing?.visit);
+    const typeField=!idea && !pack && visitOptions.length?'<div class="fa-field"><span>Type of treatment</span><input type="hidden" name="visit" value="'+e(visitNow)+'"><div class="fa-chips" role="group" aria-label="Type of treatment">'+visitOptions.map(t=>chip(t.id,t.name,visitNow===t.id)).join('')+chip('','Decide later',!visitNow)+'</div></div>':'';
     const draftNow=existing?.status==='draft';
     const statusField='<div class="fa-field"><span>On my menu</span><input type="hidden" name="status" form="'+fid+'" value="'+(draftNow?'draft':'ready')+'"><div class="fa-chips fa-seg" role="group" aria-label="Menu status">'+chip('ready','Ready for my menu',!draftNow)+chip('draft','Still a draft',draftNow)+'</div></div>';
     const heading=existing?'Edit '+label:caption(kind,service);

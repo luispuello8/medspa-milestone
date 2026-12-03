@@ -1,5 +1,9 @@
 # Handoff log
 
+## Build 75 · Shared Ember build control
+
+Vision and My Menu render their build buttons from one component. Menu readiness and lock actions still come from the existing menu flow. The Ember shackle lifts before turning and ends in the same shape as the open badge. My Menu uses selected Vision services and the engine’s saved add-on options. Individually priced enhancements use the existing offering records.
+
 ## Build 74 · Ember unlock and vision editing
 
 Vision and My Menu share the unlock transition. The edited vision uses Build my vision to relock through the existing engine. Reduced motion skips the animation.
