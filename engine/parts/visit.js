@@ -1,0 +1,244 @@
+/* Part: visit. What her finished menu means for her money: which treatments count in her opening numbers, what
+   each visit leaves after its supplies, and how many visits cover her monthly costs.
+   Contract: docs/contracts/connected-engine.md, section 13. It reads My Menu and never changes it.
+
+   WHAT IT GIVES
+     guide.money.visit    the projection: state, treatments, excluded, fixedMonthly, range, mix, sharpen
+     guide.money.review   whether she has looked at her numbers as they stand today (what lights Candle 03)
+     G.visitProjection(input, { perWeek })   her month at a chosen number of visits a week (the slider)
+
+   ONE RULE FOR WHAT COUNTS (eligibility)
+     Her menu is finished (locked), AND the offer is ready, priced and has a length, AND its service is in her
+     vision as "opening". A service she moved to Considering or For later leaves the projection, and `excluded`
+     says why, so a screen never shows a total for something she set aside.
+     While she is editing her menu there is no projection at all: `state` is 'editing' and `message` says what to do.
+
+   WORDS
+     visits      how many appointments one sale delivers: 1, or the count of a series
+     perVisit    what one appointment brings in: the sale divided by its visits
+     supplies    what one appointment uses up, in dollars. HER number: per treatment when she has said, else the one
+                 per-visit figure she gave the earlier simulator. Never a library guess. Zero is a real answer;
+                 unknown is `null`
+     leaves      perVisit minus supplies: what one appointment leaves toward her monthly costs
+     fixedMonthly  her monthly costs that do not change with volume, from the ledger part
+
+   UNTIL SHE GIVES A MIX: A RANGE
+     `range.low` is break-even if every visit were the treatment that leaves the least, `range.high` if every visit
+     were the one that leaves the most. A higher-priced treatment can leave less than a cheaper one, so the range is
+     over what is left, never over price. Nothing is assumed about what she will sell.
+   ONCE SHE GIVES A MIX: ONE ESTIMATE
+     The mix is how many of each offer she expects to sell in a month. A series sale is counted at its visits. An
+     enhancement adds revenue and never adds a visit. `mix.perVisit` is revenue divided by visits delivered.
+
+   BREAK-EVEN
+     fixedMonthly / leaves, rounded up to a whole visit. Per week uses 52 weeks over 12 months.
+
+   HOW LONG HER OPENING COSTS TAKE TO COME BACK (visitProjection(...).recovery)
+     Her Day-1 startup budget as it stands (`basis`, "at least" while lines are unpriced), divided by the estimated
+     operating profit of the month she is looking at. Only from her own mix and complete monthly costs: otherwise
+     `state` is 'incomplete' and there is no number. A month that earns nothing over its costs is 'no-surplus', also
+     with no number. `excludes` names what the profit does not cover (her own pay, taxes, loan payments), and
+     `refundable` is the part of the basis that is a deposit she may get back. It is a planning figure, never a promise.
+     Supplies are taken off each visit, so they are never also in the monthly costs: nothing is counted twice.
+     A treatment that leaves nothing has no break-even, and `sharpen` says so.
+
+   WHAT IT SAVES (plan.ext.visit), all optional
+     mix:      { '<offering id>': sales a month }
+     supplies: { '<offering id>': dollars per visit }
+     review:   { on, rev }
+
+   To extend: product-level costs and yields (so supplies can be worked out from her collection) would replace
+   `suppliesOf` below and nothing else. */
+(function (root, install) {
+  'use strict';
+  // Under Node the engine installs this part (engine/parts/index.js). In a page or the server it installs itself.
+  if (typeof module === 'object' && module.exports) module.exports = install;
+  else install(root.MMGuide);
+})(typeof globalThis === 'object' ? globalThis : this, function (G) {
+  'use strict';
+
+  const OFFER_ID = /^off:[1-9][0-9]{0,3}$/;
+  const WEEKS_PER_MONTH = 52 / 12;
+  const MESSAGES = {
+    editing: 'Finish editing My Menu to update your numbers.',
+    none: 'Finish your menu to see what it takes to cover your costs.',
+    incomplete: 'Give a treatment a price and a length to see your numbers.'
+  };
+
+  function clean(raw, t) {
+    const r = t.obj(raw), out = {}, mix = {}, supplies = {};
+    Object.keys(t.obj(r.mix)).slice(0, 40).forEach(id => { const n = r.mix[id]; if (OFFER_ID.test(id) && Number.isInteger(n) && n > 0 && n <= 9999) mix[id] = n; });
+    // Zero is kept: "this treatment uses nothing I pay for" is an answer, and is not the same as no answer.
+    Object.keys(t.obj(r.supplies)).slice(0, 40).forEach(id => { const a = t.amount(r.supplies[id]); if (OFFER_ID.test(id) && a !== null && a <= 100000) supplies[id] = a; });
+    if (Object.keys(mix).length) out.mix = mix;
+    if (Object.keys(supplies).length) out.supplies = supplies;
+    const review = t.obj(r.review);
+    if (t.isDate(review.on) && typeof review.rev === 'string' && /^[a-f0-9]{8}$/.test(review.rev)) out.review = { on: review.on, rev: review.rev };
+    return Object.keys(out).length ? out : null;
+  }
+
+  /* A short fingerprint of the numbers she would be reviewing. It changes when any of them does. */
+  function fingerprint(value) {
+    const text = JSON.stringify(value);
+    let h = 5381;
+    for (let i = 0; i < text.length; i++) h = ((h << 5) + h + text.charCodeAt(i)) >>> 0;
+    return ('0000000' + h.toString(16)).slice(-8);
+  }
+
+  /* Whole visits needed to cover `fixed` when each leaves `leaves`. Null when there is nothing to divide by. */
+  function breakEven(fixed, leaves) {
+    if (fixed === null || leaves === null || leaves <= 0) return null;
+    const exact = fixed / leaves;
+    return { perMonth: Math.ceil(exact - 1e-9), perWeek: Math.ceil(exact / WEEKS_PER_MONTH - 1e-9) };
+  }
+
+  function read(c, guide, t) {
+    const vision = guide.vision, money = guide.money, slice = t.obj(c.ext.visit), sim = t.obj(c.input.sim);
+    const offers = t.arr(vision.offerings), byId = Object.create(null); offers.forEach(o => { byId[o.id] = o; });
+    const serviceOf = id => t.arr(vision.services).find(s => s.id === id) || null;
+    const locked = !!(vision.myMenu && vision.myMenu.locked);
+    const anyTreatment = offers.some(o => o.kind === 'treatment');
+
+    /* Why an offer is not in her opening numbers, or '' when it is. The same test for every kind of offer. */
+    const reasonOut = o => {
+      const sv = serviceOf(o.service);
+      if (!sv || !sv.inVision) return 'not-in-vision';
+      if (sv.intent === 'later') return 'later';
+      if (sv.intent !== 'open') return 'considering';
+      if (o.status !== 'ready') return 'draft';
+      if (o.missing) return 'missing-product';
+      if (o.amount === null || (o.kind === 'treatment' && !(o.minutes > 0))) return 'unpriced';
+      return '';
+    };
+
+    /* Her per-visit supply cost for an offer: her own number for it, else the one figure she gave the earlier
+       simulator (for anything that is a visit), else unknown. */
+    const perVisitEverywhere = t.amount(sim.variable);
+    const ownSupplies = t.obj(slice.supplies);
+    const suppliesOf = o => {
+      if (t.own(ownSupplies, o.id)) return { value: ownSupplies[o.id], from: 'yours' };
+      if (o.kind !== 'enhancement' && perVisitEverywhere !== null) return { value: perVisitEverywhere, from: 'earlier-entry' };
+      return { value: null, from: '' };
+    };
+    /* How many appointments one sale delivers. */
+    const visitsOf = o => o.kind === 'enhancement' ? 0 : o.kind === 'package' ? t.arr(o.includes).reduce((n, part) => n + part.qty * ((byId[part.offering] && byId[part.offering].seriesVisits) || 1), 0) : o.seriesVisits || 1;
+    /* What the client pays for one sale. For a series the engine keeps the per-visit price and the whole. */
+    const saleOf = o => o.seriesAmount !== undefined && o.seriesAmount !== null ? o.seriesAmount : o.amount;
+
+    const monthly = t.obj(money.monthly), fixedLines = t.arr(monthly.groups).reduce((all, g) => all.concat(g.lines), []);
+    const fixedMonthly = fixedLines.some(l => l.amount !== null) ? monthly.fixed : null;
+
+    const out = { state: 'ready', message: '', treatments: [], excluded: [], fixedMonthly: fixedMonthly, fixedComplete: fixedMonthly !== null && monthly.unknown === 0, range: null, mix: null, sharpen: [] };
+    if (!locked) { out.state = anyTreatment ? 'editing' : 'none'; out.message = MESSAGES[out.state]; out.fixedMonthly = fixedMonthly; }
+    else {
+      offers.forEach(o => {
+        const why = reasonOut(o);
+        if (why) { out.excluded.push({ id: o.id, name: o.label, kind: o.kind, reason: why }); return; }
+        if (o.kind !== 'treatment') return;
+        const visits = visitsOf(o), sale = saleOf(o), perVisit = t.cents(sale / visits), s = suppliesOf(o);
+        out.treatments.push({ id: o.id, name: o.label, serviceId: o.service, amount: sale, visits: visits, perVisit: perVisit, minutes: o.minutes,
+          supplies: s.value, suppliesFrom: s.from, leaves: s.value === null ? null : t.cents(perVisit - s.value), missing: s.value === null ? ['supply-cost'] : [] });
+      });
+      if (!out.treatments.length) { out.state = 'incomplete'; out.message = MESSAGES.incomplete; }
+    }
+
+    if (out.state === 'ready') {
+      /* The range: over what a visit leaves, among treatments where that is known and above zero. */
+      const known = out.treatments.filter(x => x.leaves !== null), earning = known.filter(x => x.leaves > 0);
+      if (earning.length && fixedMonthly !== null) {
+        const end = pick => { const x = earning.reduce((a, b) => pick(a, b) ? a : b), be = breakEven(fixedMonthly, x.leaves); return { treatmentId: x.id, name: x.name, leaves: x.leaves, visitsPerMonth: be.perMonth, visitsPerWeek: be.perWeek }; };
+        out.range = { low: end((a, b) => a.leaves <= b.leaves), high: end((a, b) => a.leaves >= b.leaves) };
+      }
+      /* The mix she expects: sales a month of each offer that counts. Her saved mix, else what she gave the earlier simulator. */
+      const saved = Object.keys(t.obj(slice.mix)).length ? slice.mix : t.obj(sim.menuSales);
+      const lines = offers.filter(o => !reasonOut(o)).map(o => ({ o: o, sales: Number.isInteger(saved[o.id]) && saved[o.id] > 0 ? saved[o.id] : 0 })).filter(x => x.sales > 0);
+      if (lines.length) {
+        let revenue = 0, visits = 0, supplies = 0, unknownSupplies = [];
+        lines.forEach(x => {
+          const v = visitsOf(x.o), s = suppliesOf(x.o);
+          revenue += Math.round(saleOf(x.o) * 100) * x.sales; visits += v * x.sales;
+          // An enhancement has no visit of its own: its supplies are per sale. Everything else is per visit.
+          if (s.value === null) unknownSupplies.push(x.o); else supplies += Math.round(s.value * 100) * x.sales * (x.o.kind === 'enhancement' ? 1 : v);
+        });
+        revenue = revenue / 100; supplies = supplies / 100;
+        const complete = !unknownSupplies.length && visits > 0, leaves = complete ? (revenue - supplies) / visits : null, be = breakEven(fixedMonthly, leaves);
+        out.mix = { from: Object.keys(t.obj(slice.mix)).length ? 'yours' : 'earlier-entry', sales: lines.map(x => ({ id: x.o.id, name: x.o.label, kind: x.o.kind, sales: x.sales, visits: visitsOf(x.o) * x.sales, revenue: t.cents(saleOf(x.o) * x.sales) })),
+          revenue: t.cents(revenue), visits: visits, perVisit: visits > 0 ? t.cents(revenue / visits) : null, supplies: complete ? t.cents(supplies) : null, leaves: leaves === null ? null : t.cents(leaves),
+          breakEvenPerMonth: be ? be.perMonth : null, breakEvenPerWeek: be ? be.perWeek : null, missing: unknownSupplies.map(o => o.id), exactLeaves: leaves };
+      }
+      /* What would make the answer sharper, most useful first. */
+      fixedLines.filter(l => l.amount === null).forEach(l => out.sharpen.push({ kind: 'fixed-cost', ref: l.id, label: l.label }));
+      if (fixedMonthly === null && !out.sharpen.length) out.sharpen.push({ kind: 'fixed-cost', ref: '', label: 'Your monthly costs' });
+      out.treatments.filter(x => x.supplies === null).forEach(x => out.sharpen.push({ kind: 'supply-cost', ref: x.id, label: x.name }));
+      if (out.mix) out.mix.missing.filter(id => !out.treatments.some(x => x.id === id)).forEach(id => out.sharpen.push({ kind: 'supply-cost', ref: id, label: byId[id].label }));
+      known.filter(x => x.leaves <= 0).forEach(x => out.sharpen.push({ kind: 'no-margin', ref: x.id, label: x.name }));
+      if (!out.mix) out.sharpen.push({ kind: 'mix', ref: '', label: 'The visits you expect in a month' });
+    }
+    money.visit = out;
+
+    /* Her review of her numbers. `rev` names the numbers as they stand; she reviews that rev; a later change makes
+       the review stale and the screen asks her to look again. Opening a screen never reviews anything. */
+    const setup = t.obj(money.setup);
+    const rev = fingerprint([setup.total, setup.unknown, monthly.total, monthly.unknown, money.capital, out.state, out.treatments.map(x => [x.id, x.amount, x.visits, x.supplies]), out.mix ? out.mix.sales.map(x => [x.id, x.sales]) : null]);
+    const done = t.obj(slice.review);
+    // There is something to review once her Money holds at least one number: a cost with an amount, or what she can invest.
+    const hasNumber = l => l.amount !== null && l.state !== 'credited';
+    const something = t.arr(setup.groups).some(g => g.lines.some(hasNumber)) || fixedLines.some(hasNumber) || typeof money.capital === 'number';
+    money.review = { rev: rev, reviewedOn: done.on || '', current: something && done.rev === rev, stale: !!done.rev && done.rev !== rev, canReview: something };
+  }
+
+  const commands = {
+    /* The visits she expects: G.setVisitMix(plan, K, { 'off:1': 8, 'off:2': 2 }). The whole mix is replaced at once,
+       so a screen saves it in one step. An empty object takes it away, and Money goes back to the range. */
+    setVisitMix(ctx, mix) { ctx.slice.mix = ctx.tools.obj(mix); },
+    /* What one visit of a treatment uses up, in dollars: G.setSupplyCost(plan, K, 'off:1', 15). Zero is an answer.
+       An empty value takes it away. */
+    setSupplyCost(ctx, offeringId, value) {
+      const t = ctx.tools, supplies = ctx.slice.supplies || (ctx.slice.supplies = {}), a = t.amount(value);
+      if (!OFFER_ID.test(String(offeringId))) return;
+      if (a === null) delete supplies[offeringId]; else supplies[offeringId] = a;
+    },
+    /* She looked at her numbers: G.reviewMoney(plan, K, guide.money.review.rev, asOf). The screen passes back the
+       rev it showed her, so a review is always of the numbers she actually saw. */
+    reviewMoney(ctx, rev, asOf) { if (ctx.tools.isDate(asOf)) ctx.slice.review = { on: asOf, rev: rev }; }
+  };
+
+  /* Her month at a chosen number of visits a week: G.visitProjection(input, { perWeek: 5 }).
+     With a mix: one estimate. Without one: the two ends of the range. `profit` is before her own pay and taxes, so a
+     screen calls it estimated operating profit, never take-home. */
+  function visitProjection(guide, options, t) {
+    const v = t.obj(t.obj(guide.money).visit), perWeek = Number(options.perWeek);
+    const none = { perWeek: 0, perMonth: 0, basis: 'none', estimate: null, low: null, high: null, partial: true, recovery: { state: 'incomplete', basis: null, atLeast: false, refundable: 0, months: null, excludes: ['owner-pay', 'taxes', 'loan-payments'] } };
+    if (!Number.isFinite(perWeek) || perWeek < 0 || perWeek > 500 || v.state !== 'ready') return none;
+    const exactMonth = perWeek * WEEKS_PER_MONTH, fixed = v.fixedMonthly;
+    const at = leaves => {
+      if (leaves === null || leaves === undefined) return null;
+      const toward = exactMonth * leaves;
+      return { toward: t.cents(toward), fixed: fixed, profit: fixed === null ? null : t.cents(toward - fixed), covers: fixed === null ? null : toward + 1e-9 >= fixed };
+    };
+    const out = { perWeek: perWeek, perMonth: t.cents(exactMonth), basis: v.mix && v.mix.leaves !== null ? 'mix' : v.range ? 'range' : 'none', estimate: null, low: null, high: null, partial: !v.fixedComplete };
+    const setup = t.obj(t.obj(guide.money).setup);
+    out.recovery = { state: 'incomplete', basis: setup.total > 0 ? setup.total : null, atLeast: setup.unknown > 0, refundable: setup.refundable || 0, months: null, excludes: ['owner-pay', 'taxes', 'loan-payments'] };
+    if (out.basis === 'mix') {
+      out.estimate = Object.assign(at(v.mix.exactLeaves), { revenue: t.cents(exactMonth * v.mix.revenue / v.mix.visits), supplies: t.cents(exactMonth * v.mix.supplies / v.mix.visits) });
+      // Worked out before rounding, like the profit itself.
+      const profit = fixed === null ? null : exactMonth * v.mix.exactLeaves - fixed;
+      if (profit !== null && v.fixedComplete && out.recovery.basis !== null) {
+        if (profit > 1e-9) Object.assign(out.recovery, { state: 'ready', months: Math.ceil(out.recovery.basis / profit - 1e-9) });
+        else out.recovery.state = 'no-surplus';
+      }
+    } else if (out.basis === 'range') {
+      out.low = Object.assign({ treatmentId: v.range.low.treatmentId }, at(v.range.low.leaves));
+      out.high = Object.assign({ treatmentId: v.range.high.treatmentId }, at(v.range.high.leaves));
+    }
+    return out;
+  }
+
+  G.extend({
+    id: 'visit',
+    needs: ['ledger'],
+    gives: ['money.visit', 'money.review'],
+    clean: clean, read: read, commands: commands,
+    questions: { visitProjection: visitProjection }
+  });
+});

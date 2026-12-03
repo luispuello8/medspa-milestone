@@ -1,0 +1,137 @@
+/* Part: safety. Service Safety: one card for each service she opens with, holding the readiness items that
+   service brings, and one card for what every practice needs.
+   Contract: docs/contracts/connected-engine.md, sections 2, 4 (item 10) and 6.
+
+   WHAT IT GIVES
+     guide.safety   { banner, count, open, total, done, services[], general }
+                    `count` is how many of her services have items (the number on the switch). Every service she
+                    opens with has a card; one with nothing published says so in `note` and is never shown as clear
+
+   WHERE ITS ITEMS COME FROM
+     1. The requirements the engine already works out from her license, her state and her services (guide.comply).
+        This part only groups them. Which rows apply is decided where it always was, so moving a service to
+        Considering or For later takes its rows away here exactly as it does everywhere else.
+     2. Researched readiness items (guide.json `safety`), each with the page it was read on and the day it was
+        checked. That list is EMPTY until research is checked and published; nothing is ever shown without a source.
+
+   THE RULES IT KEEPS
+     - It never says she is compliant, approved, certified or cleared. An item is "to do", "on file" or "not for
+       me", and those are her own statements. The banner says to confirm with her state board.
+     - An item two of her services share is ONE record. It is listed under each service with `shared`, and
+       ticking it anywhere ticks it everywhere. `open` and `total` count it once.
+     - An item that is also work on her roadmap (waste pickup, insurance) is the same record there: `taskId` is the
+       roadmap item, and its tile, its week on her desk and its state are that item's.
+
+   WRITES
+     A requirement is recorded with the write that already exists: G.setComply(plan, K, id, status, renews, note).
+     A researched item is ticked with G.checkSafety(plan, K, id, done, asOf).
+
+   WHAT IT SAVES (plan.ext.safety), only for researched items
+     checks: { '<safe:id>': '<the day she ticked it>' }
+
+   To extend: publish a record in guide.json `safety`:
+     { id: 'safe:...', services: ['micro'], title, note, source: { label, url, checkedOn }, appliesWhen?, task? }
+   `task` names a roadmap item when the two are the same thing; the item then has no tick of its own. */
+(function (root, install) {
+  'use strict';
+  // Under Node the engine installs this part (engine/parts/index.js). In a page or the server it installs itself.
+  if (typeof module === 'object' && module.exports) module.exports = install;
+  else install(root.MMGuide);
+})(typeof globalThis === 'object' ? globalThis : this, function (G) {
+  'use strict';
+
+  const SAFE_ID = /^safe:[a-z][a-z0-9-]{1,40}$/;
+  const CLAIM = /\bcomplian(t|ce)\b|\bapproved\b|\bcertified\b|\bcleared\b/i;
+
+  function clean(raw, t) {
+    const checks = {}, input = t.obj(t.obj(raw).checks);
+    Object.keys(input).slice(0, 200).forEach(id => { if (SAFE_ID.test(id) && t.isDate(input[id])) checks[id] = input[id]; });
+    return Object.keys(checks).length ? { checks: checks } : null;
+  }
+
+  function validate(k, check, t) {
+    const errors = check.errors, cfg = t.obj(t.obj(k.connect).safety), seen = Object.create(null);
+    check.text(cfg.banner, 'safety banner', 160); check.text(cfg.general, 'safety general label', 40); check.text(cfg.empty, 'safety empty note', 160);
+    if (!Array.isArray(k.safety)) { errors.push('safety: knowledge needs a `safety` list (it may be empty)'); return; }
+    const services = t.arr(k.services).map(s => s.id), tasks = Object.create(null);
+    t.arr(k.steps).forEach(s => { tasks[s.id] = true; });
+    t.arr(k.compliance).forEach(x => { tasks[x.id] = true; });
+    k.safety.forEach(item => {
+      const id = item && item.id;
+      if (typeof id !== 'string' || !SAFE_ID.test(id) || seen[id]) { errors.push('safety: invalid or repeated id ' + id); return; }
+      seen[id] = true;
+      check.text(item.title, id + ' title', 60); check.text(item.note, id + ' note', 200);
+      if (!t.arr(item.services).length || t.arr(item.services).some(s => services.indexOf(s) < 0)) errors.push(id + ': needs the services it belongs to');
+      check.cond(item.appliesWhen, id);
+      // Nothing is published without the page it was read on and the day it was checked.
+      const source = t.obj(item.source);
+      check.text(source.label, id + ' source label', 80); check.url(source.url, id + ' source');
+      if (!source.url) errors.push(id + ': needs the page it was read on');
+      if (!t.isDate(source.checkedOn)) errors.push(id + ': needs the day it was checked');
+      if (item.task !== undefined && !tasks[item.task]) errors.push(id + ': unknown task');
+      if (CLAIM.test(item.title + ' ' + item.note)) errors.push(id + ': wording must not claim compliance or approval');
+      if (/—/.test(JSON.stringify(item))) errors.push(id + ': no em dashes in customer copy');
+    });
+  }
+
+  /* The services a requirement is about: every service its condition names, outside a "not". */
+  function servicesIn(cond, t) {
+    const c = t.obj(cond), found = [];
+    if (Array.isArray(c.service)) c.service.forEach(s => found.push(s));
+    t.arr(c.all).concat(t.arr(c.any)).forEach(x => servicesIn(x, t).forEach(s => found.push(s)));
+    return found.filter((s, at) => found.indexOf(s) === at);
+  }
+
+  function read(c, guide, t) {
+    const k = c.k, cfg = t.obj(t.obj(k.connect).safety), checks = t.obj(t.obj(c.ext.safety).checks);
+    const opening = t.arr(c.facts.answers.services), roadmap = Object.create(null), compDef = Object.create(null);
+    t.arr(t.obj(guide.roadmap).items).forEach(i => { roadmap[i.id] = i; });
+    t.arr(k.compliance).forEach(x => { compDef[x.id] = x; });
+    const nameOf = id => { const s = t.arr(k.services).find(x => x.id === id); return s ? s.name : id; };
+
+    const items = [];
+    /* 1. Requirements the engine already applies to her. */
+    t.arr(guide.comply).forEach(row => {
+      const mine = servicesIn(t.obj(compDef[row.id]).appliesWhen, t).filter(s => opening.indexOf(s) >= 0), task = roadmap[row.id] || null;
+      items.push({ id: row.id, from: 'requirement', title: row.title, note: row.note, kind: row.kind, status: row.status, done: row.status === 'onfile', skipped: row.status === 'na',
+        // A scope item is hers to confirm with her board. The app records what she found; it never decides.
+        confirm: !!row.scope, services: mine, link: row.link, linkLabel: row.linkLabel, renews: row.renews, expired: row.expired, dueSoon: row.dueSoon,
+        taskId: task ? task.id : '', tile: task ? task.tile : '', week: task ? task.week : '', source: null });
+    });
+    /* 2. Researched readiness items, each with its source. */
+    t.arr(k.safety).forEach(def => {
+      if (!t.evaluate(def.appliesWhen, c.facts)) return;
+      const mine = t.arr(def.services).filter(s => opening.indexOf(s) >= 0); if (!mine.length) return;
+      const task = def.task ? roadmap[def.task] || null : null, done = task ? task.done : !!checks[def.id];
+      items.push({ id: def.id, from: 'research', title: def.title, note: def.note, kind: 'readiness', status: done ? 'onfile' : 'todo', done: done, skipped: false, confirm: false, services: mine, link: '', linkLabel: '',
+        renews: '', expired: false, dueSoon: false, taskId: task ? task.id : '', tile: task ? task.tile : '', week: task ? task.week : '', checkedOffOn: task ? task.completedOn : checks[def.id] || '',
+        source: { label: def.source.label, url: def.source.url, checkedOn: def.source.checkedOn } });
+    });
+    items.forEach(i => { i.shared = i.services.length > 1; i.sharedWith = i.shared ? i.services.map(nameOf) : []; });
+
+    const tally = list => { const live = list.filter(i => !i.skipped); return { total: live.length, open: live.filter(i => !i.done).length, done: live.filter(i => i.done).length }; };
+    const visionService = id => t.arr(t.obj(guide.vision).services).find(s => s.id === id) || {};
+    const services = opening.filter((s, at) => opening.indexOf(s) === at).map(sid => {
+      const list = items.filter(i => i.services.indexOf(sid) >= 0), v = visionService(sid);
+      // A service with nothing published still has its card, and the card says so: an empty card must never read as "nothing needed".
+      return Object.assign({ id: sid, name: nameOf(sid), art: v.art || '', image: v.image || null, items: list, note: list.length ? '' : cfg.empty || '' }, tally(list));
+    });
+    const general = items.filter(i => !i.services.length);
+    const all = tally(items);
+    guide.safety = { banner: cfg.banner || '', count: services.filter(card => card.items.length).length, total: all.total, open: all.open, done: all.done,
+      services: services, general: Object.assign({ label: cfg.general || '', items: general }, tally(general)) };
+  }
+
+  const commands = {
+    /* Tick a researched readiness item: G.checkSafety(plan, K, 'safe:...', true, asOf). False un-ticks it.
+       An item that is the same as a roadmap task has no tick of its own: complete the task instead. */
+    checkSafety(ctx, id, done, asOf) {
+      const t = ctx.tools, def = t.arr(ctx.knowledge.safety).find(x => x.id === id);
+      if (!def || def.task) return;
+      const checks = ctx.slice.checks || (ctx.slice.checks = {});
+      if (done === false) delete checks[id]; else if (t.isDate(asOf)) checks[id] = asOf;
+    }
+  };
+
+  G.extend({ id: 'safety', needs: ['roadmap'], gives: ['safety'], clean: clean, validate: validate, read: read, commands: commands });
+});

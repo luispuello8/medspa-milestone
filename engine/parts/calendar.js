@@ -1,0 +1,71 @@
+/* Part: calendar. Her commitments as calendar events, and a calendar file she can add to her phone.
+   Contract: docs/contracts/connected-engine.md, sections 4 (item 8), 7 (decision 9) and 8 (Gate E). It saves nothing.
+
+   WHAT IT GIVES
+     guide.calendar          { events[{ uid, ref, kind, date, end, title, note }], count }
+                             `date` is the day it starts and `end` its last day (the same day, except for a week)
+     G.calendarFile(input)   an .ics file (text) of those events
+
+   WHAT IS AN EVENT
+     Only what she committed to, and facts with a date. Never a suggestion: the engine's suggested dates are not hers.
+       'task'      a step with a date she chose
+       'week'      a step she put on a week of her desk without a day: it spans that week, Monday to Sunday, titled
+                   "This week: ...". She committed to a week, so the event does not pretend she chose a day
+       'wait'      the day someone told her a wait would end ("Check on: ..."), from the days SHE entered
+       'renewal'   something on file that renews
+       'opening'   her opening day
+
+   ONE EVENT PER TASK, FOR GOOD
+     An event's `uid` is made from the task's id and nothing else, so moving a date moves the same event in her
+     calendar instead of adding a second one. (The earlier G.ics put the date inside the id; it is kept as it was
+     for the screens that use it.) The file's SEQUENCE grows with the day it was made, so a newer file wins.
+
+   WHAT THIS IS NOT
+     A live link. The file is a snapshot she adds herself. A screen may say "Calendar file saved"; it may say
+     "In Google Calendar" only after Google itself confirms an event, and that connection is not built (it needs a
+     Google sign-in the founder has to set up). When it is, it uses these same events and these same uids.
+
+   To extend: a new kind of event is one push in `read`. */
+(function (root, install) {
+  'use strict';
+  // Under Node the engine installs this part (engine/parts/index.js). In a page or the server it installs itself.
+  if (typeof module === 'object' && module.exports) module.exports = install;
+  else install(root.MMGuide);
+})(typeof globalThis === 'object' ? globalThis : this, function (G) {
+  'use strict';
+
+  const HOST = '@medspamilestone.com';
+  const EPOCH = '2026-01-01';
+
+  function read(c, guide, t) {
+    const events = [];
+    const add = (uid, ref, kind, date, title, note, end) => events.push({ uid: uid.replace(/[^A-Za-z0-9:.-]/g, '') + HOST, ref: ref, kind: kind, date: date, end: end || date, title: title, note: note || '' });
+    t.arr(t.obj(guide.roadmap).items).forEach(i => {
+      if (i.state !== 'open' && i.state !== 'waiting') return;
+      if (i.due) add(i.id, i.id, 'task', i.due, i.title, i.state === 'waiting' ? i.wait.label : i.how);
+      else if (i.week) add(i.id, i.id, 'week', i.week, 'This week: ' + i.title, i.state === 'waiting' ? i.wait.label : i.how, t.addDays(i.week, 6));
+      if (i.wait && i.wait.expectedBy) add(i.id + '-wait', i.id, 'wait', i.wait.expectedBy, 'Check on: ' + i.title, i.wait.label);
+    });
+    t.arr(guide.comply).forEach(row => { if (row.status === 'onfile' && row.renews) add(row.id + '-renewal', row.id, 'renewal', row.renews, 'Renew: ' + row.title, ''); });
+    if (guide.openingDate) add('opening', '', 'opening', guide.openingDate, 'Opening day', '');
+    events.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.title < b.title ? -1 : 1));
+    guide.calendar = { events: events, count: events.length };
+  }
+
+  /* The calendar file: G.calendarFile(input). Events that are over are left out (a week still running is kept); a
+     renewal reminds her a month ahead. */
+  function calendarFile(guide, options, t) {
+    const esc = s => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/[\r\n]+/g, ' ').slice(0, 160);
+    const day = d => d.replace(/-/g, ''), stamp = day(guide.asOf) + 'T000000Z', sequence = Math.max(0, t.daysBetween(EPOCH, guide.asOf));
+    const out = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Medspa Milestone//Launch plan//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:My launch plan'];
+    t.arr(t.obj(guide.calendar).events).filter(e => e.end >= guide.asOf).forEach(e => {
+      out.push('BEGIN:VEVENT', 'UID:' + e.uid, 'SEQUENCE:' + sequence, 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + day(e.date), 'DTEND;VALUE=DATE:' + day(t.addDays(e.end, 1)), 'SUMMARY:' + esc(e.title));
+      if (e.note) out.push('DESCRIPTION:' + esc(e.note));
+      out.push('TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(e.title), 'TRIGGER:' + (e.kind === 'renewal' ? '-P30D' : 'PT9H'), 'END:VALARM', 'END:VEVENT');
+    });
+    out.push('END:VCALENDAR');
+    return out.join('\r\n') + '\r\n';
+  }
+
+  G.extend({ id: 'calendar', needs: ['roadmap'], gives: ['calendar'], read: read, questions: { calendarFile: calendarFile } });
+});

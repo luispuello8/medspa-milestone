@@ -1,0 +1,194 @@
+// The visit part (engine/parts/visit.js): what her finished menu means for her money.
+// Contract: docs/contracts/connected-engine.md section 13 (the first proof), and the income fixture in
+// docs/connected-launch-execution.md section 4. The dollar amounts are test data, never defaults on a screen.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { G, K, D, A, input, guide, clone, vision, menu, lockedMenu, FIVE_VISITS, SINGLE, SERIES, EXTRA, begin } from './fixtures/connected-lib.mjs';
+
+const visit = (p, more) => guide(p, more).money.visit;
+const paid = p => guide(p).money.actualPaid;
+/* Her finished menu, with one real receipt in her plan, so every test can check that money already spent never moves. */
+const withReceipt = p => G.setBuy(p, K, 'skincare', { product: 'other', name: 'Her line', paid: 430, status: 'ordered' }, D);
+const finished = () => withReceipt(lockedMenu());
+/* $15 of supplies a visit and $1,300 of rent: the income fixture. */
+function costed(p = finished()) {
+  p = G.setSupplyCost(p, K, SINGLE, 15); p = G.setSupplyCost(p, K, SERIES, 15); p = G.setSupplyCost(p, K, EXTRA, 0);
+  return G.setCost(p, K, 'cost:rent', { amount: 1300, kind: 'quote' }, D);
+}
+
+test('a finished menu: her eligible treatments, what each visit brings in, and what is still needed for an answer', () => {
+  const v = visit(finished());
+  assert.equal(v.state, 'ready'); assert.equal(v.message, '');
+  assert.deepEqual(v.treatments.map(t => [t.id, t.name, t.serviceId, t.amount, t.visits, t.perVisit, t.supplies, t.leaves, t.missing]), [
+    [SINGLE, 'Classic Facial', 'skin', 80, 1, 80, null, null, ['supply-cost']],
+    [SERIES, 'Glow Series', 'skin', 270, 3, 90, null, null, ['supply-cost']]], 'a series is one sale and three visits; an enhancement is never a visit');
+  assert.deepEqual(v.excluded, []);
+  assert.equal(v.fixedMonthly, null, 'no monthly cost is known yet: null, never zero');
+  assert.equal(v.range, null); assert.equal(v.mix, null);
+  assert.deepEqual(v.sharpen.map(s => s.kind).filter((k, at, all) => all.indexOf(k) === at), ['fixed-cost', 'supply-cost', 'mix'], 'what would sharpen the answer, most useful first');
+  assert.deepEqual(v.sharpen.filter(s => s.kind === 'supply-cost').map(s => s.ref), [SINGLE, SERIES]);
+});
+
+test('the five-visit month: two singles, one series and one enhancement are $450 over five visits, $90 a visit', () => {
+  const p = G.setVisitMix(finished(), K, FIVE_VISITS), m = visit(p).mix;
+  assert.deepEqual([m.revenue, m.visits, m.perVisit, m.from], [450, 5, 90, 'yours']);
+  assert.deepEqual(m.sales.map(s => [s.id, s.kind, s.sales, s.visits, s.revenue]), [[SINGLE, 'treatment', 2, 2, 160], [SERIES, 'treatment', 1, 3, 270], [EXTRA, 'enhancement', 1, 0, 20]]);
+  assert.equal(m.leaves, null, 'without supply costs there is revenue per visit and no break-even yet');
+  assert.equal(m.breakEvenPerMonth, null);
+  assert.deepEqual(m.missing, [SINGLE, SERIES, EXTRA]);
+  assert.equal(G.scenario(input(p), { visits: FIVE_VISITS }).monthly, 450, 'the same total the existing sales helper gives');
+});
+
+test('the income fixture: $15 a visit and $1,300 fixed leave $75 a visit; break-even is 18 visits a month, 4 a week', () => {
+  const p = G.setVisitMix(costed(), K, FIVE_VISITS), v = visit(p), m = v.mix;
+  assert.equal(v.fixedMonthly, 1300);
+  assert.deepEqual([m.perVisit, m.supplies, m.leaves, m.breakEvenPerMonth, m.breakEvenPerWeek], [90, 75, 75, 18, 4]);
+  assert.deepEqual(v.treatments.map(t => [t.id, t.supplies, t.suppliesFrom, t.leaves]), [[SINGLE, 15, 'yours', 65], [SERIES, 15, 'yours', 75]]);
+  // At five visits a week: $325 of estimated operating profit, worked out before rounding.
+  const at5 = G.visitProjection(input(p), { perWeek: 5 });
+  assert.deepEqual([at5.basis, at5.perMonth, at5.estimate.toward, at5.estimate.fixed, at5.estimate.profit, at5.estimate.covers], ['mix', 21.67, 1625, 1300, 325, true]);
+  assert.deepEqual([at5.estimate.revenue, at5.estimate.supplies], [1950, 325], 'supplies are taken off each visit and are in no other total: nothing is counted twice');
+  const at4 = G.visitProjection(input(p), { perWeek: 4 }), at3 = G.visitProjection(input(p), { perWeek: 3 });
+  assert.deepEqual([at4.estimate.profit, at4.estimate.covers, at3.estimate.profit, at3.estimate.covers], [0, true, -325, false], 'four a week is exactly break-even');
+  assert.equal(at5.partial, true, 'other monthly costs are still unknown, and the projection says so');
+  assert.equal(G.visitProjection(input(p), { perWeek: 'lots' }).basis, 'none');
+});
+
+test('until she gives a mix: a range over what each treatment leaves, never over its price', () => {
+  const v = visit(costed());
+  assert.equal(v.mix, null);
+  assert.deepEqual(v.range.low, { treatmentId: SINGLE, name: 'Classic Facial', leaves: 65, visitsPerMonth: 20, visitsPerWeek: 5 });
+  assert.deepEqual(v.range.high, { treatmentId: SERIES, name: 'Glow Series', leaves: 75, visitsPerMonth: 18, visitsPerWeek: 4 });
+  assert.deepEqual(v.sharpen.map(s => s.kind).filter(k => k !== 'fixed-cost'), ['mix']);
+  const at5 = G.visitProjection(input(costed()), { perWeek: 5 });
+  assert.deepEqual([at5.basis, at5.estimate, at5.low.profit, at5.high.profit], ['range', null, 108.33, 325]);
+  // A higher price can leave less. The series costs more per visit and uses far more product.
+  const dear = G.setSupplyCost(costed(), K, SERIES, 40), r = visit(dear).range;
+  assert.deepEqual([r.low.treatmentId, r.low.leaves, r.high.treatmentId, r.high.leaves], [SERIES, 50, SINGLE, 65]);
+});
+
+test('a treatment that leaves nothing has no break-even, and zero is an answer while unknown is not', () => {
+  let p = G.setSupplyCost(costed(), K, SINGLE, 80);
+  let v = visit(p);
+  assert.equal(v.treatments[0].leaves, 0);
+  assert.deepEqual(v.sharpen.filter(s => s.kind === 'no-margin').map(s => s.ref), [SINGLE]);
+  assert.equal(v.range.low.treatmentId, SERIES, 'the range runs over treatments that leave something');
+  p = G.setSupplyCost(G.setSupplyCost(p, K, SINGLE, 95), K, SERIES, 120);
+  v = visit(p);
+  assert.equal(v.range, null); assert.deepEqual(v.treatments.map(t => t.leaves), [-15, -30]);
+  assert.equal(G.visitProjection(input(G.setVisitMix(p, K, FIVE_VISITS)), { perWeek: 5 }).estimate.covers, false);
+  // Zero supplies is a real answer; an empty value takes the answer away.
+  assert.equal(visit(G.setSupplyCost(costed(), K, SINGLE, 0)).treatments[0].leaves, 80);
+  assert.equal(visit(G.setSupplyCost(costed(), K, SINGLE, '')).treatments[0].leaves, null);
+});
+
+test('a service moved to Considering or For later leaves the opening numbers, and the screen is told why', () => {
+  for (const [intent, reason] of [['considering', 'considering'], ['later', 'later']]) {
+    const p = G.setIntent(costed(), K, 'skin', intent, D), v = visit(p);
+    assert.equal(v.state, 'incomplete', intent);
+    assert.deepEqual(v.treatments, []);
+    assert.deepEqual(v.excluded.map(x => [x.id, x.reason]), [[SINGLE, reason], [SERIES, reason], [EXTRA, reason]]);
+    assert.equal(v.range, null); assert.equal(v.mix, null);
+    assert.equal(paid(p), 430);
+  }
+  const g = guide(G.setIntent(costed(), K, 'skin', 'considering', D));
+  assert.equal(g.vision.lockedRates.length, 2, 'the existing field still lists them, as before: the new read is the one that excludes them');
+  assert.equal(G.visitProjection(input(G.setIntent(costed(), K, 'skin', 'considering', D)), { perWeek: 5 }).basis, 'none');
+  // Back to Opening: the numbers return.
+  assert.equal(visit(G.setIntent(G.setIntent(costed(), K, 'skin', 'later', D), K, 'skin', 'open', D)).range.high.visitsPerMonth, 18);
+});
+
+test('while she edits her menu there are no numbers, and what she paid and planned stays in view', () => {
+  const p = G.unlockMenu(G.setVisitMix(costed(), K, FIVE_VISITS), D), g = guide(p), v = g.money.visit;
+  assert.deepEqual([v.state, v.message], ['editing', 'Finish editing My Menu to update your numbers.']);
+  assert.deepEqual([v.treatments, v.range, v.mix], [[], null, null]);
+  assert.equal(v.fixedMonthly, 1300, 'her monthly costs stay visible');
+  assert.equal(g.money.actualPaid, 430);
+  assert.equal(g.money.setup.paid, 430);
+  assert.equal(G.visitProjection(input(p), { perWeek: 5 }).basis, 'none');
+  assert.equal(G.scenario(input(p), { visits: FIVE_VISITS }).monthly, 450, 'the older helper still totals drafts: Money reads the new field instead');
+  // No menu at all yet.
+  assert.deepEqual([visit(vision()).state, visit(vision()).message], ['none', 'Finish your menu to see what it takes to cover your costs.']);
+});
+
+test('she changes a price and finishes again: the revised result, once, and every paid expense unchanged', () => {
+  const first = G.setVisitMix(costed(), K, FIVE_VISITS);
+  let p = G.unlockMenu(first, D);
+  p = G.setOffering(p, K, { id: SINGLE, amount: 100 }, D);
+  p = G.completeMenu(p, K, D);
+  const v = visit(p), m = v.mix;
+  assert.equal(v.state, 'ready');
+  assert.deepEqual(v.treatments.map(t => [t.id, t.amount, t.leaves]), [[SINGLE, 100, 85], [SERIES, 270, 75]]);
+  assert.deepEqual([m.revenue, m.visits, m.perVisit, m.leaves, m.breakEvenPerMonth], [490, 5, 98, 83, 16], 'her mix and her supply costs were kept through the edit');
+  assert.deepEqual([paid(first), paid(G.unlockMenu(first, D)), paid(p)], [430, 430, 430]);
+  assert.deepEqual(guide(p).money.setup.paid, guide(first).money.setup.paid);
+});
+
+test('an offer that is not ready, has no price, or lost a product is excluded with its reason', () => {
+  let p = menu();
+  p = G.setOffering(p, K, { id: SERIES, status: 'draft' }, D);
+  p = G.setOffering(p, K, { name: 'Unpriced Facial', service: 'skin', kind: 'treatment', approaches: ['hands-on'], visit: 'trt:hydrating', uses: [], minutes: 45, status: 'ready' }, D);
+  const v = visit(G.completeMenu(p, K, D));
+  assert.deepEqual(v.treatments.map(t => t.id), [SINGLE]);
+  assert.deepEqual(v.excluded.map(x => [x.id, x.kind, x.reason]), [[SERIES, 'treatment', 'draft'], ['off:4', 'treatment', guide(G.completeMenu(p, K, D)).vision.offerings[3].status === 'ready' ? 'unpriced' : 'draft']]);
+});
+
+test('her supply cost: her own number for a treatment, else the one figure she gave the earlier simulator', () => {
+  const sim = { variable: 12, rent: 1300, menuSales: { [SINGLE]: 4, [SERIES]: 2 } };
+  let v = visit(finished(), { sim });
+  assert.deepEqual(v.treatments.map(t => [t.supplies, t.suppliesFrom, t.leaves]), [[12, 'earlier-entry', 68], [12, 'earlier-entry', 78]]);
+  assert.deepEqual([v.fixedMonthly, v.mix.from, v.mix.visits, v.mix.revenue], [1300, 'earlier-entry', 10, 860], 'the sales she typed before are her mix until she saves one here');
+  v = visit(G.setVisitMix(G.setSupplyCost(finished(), K, SINGLE, 20), K, { [SINGLE]: 1 }), { sim });
+  assert.deepEqual(v.treatments.map(t => [t.supplies, t.suppliesFrom]), [[20, 'yours'], [12, 'earlier-entry']]);
+  assert.deepEqual([v.mix.from, v.mix.visits], ['yours', 1]);
+  assert.equal(visit(G.setVisitMix(G.setVisitMix(finished(), K, FIVE_VISITS), K, {})).mix, null, 'an empty mix takes it away, and Money goes back to the range');
+});
+
+test('her review of her numbers: it names the numbers she saw, and a later change makes it stale', () => {
+  const p = G.setVisitMix(costed(), K, FIVE_VISITS), r = guide(p).money.review;
+  assert.deepEqual([r.current, r.stale, r.reviewedOn, r.canReview], [false, false, '', true]);
+  assert.match(r.rev, /^[a-f0-9]{8}$/);
+  assert.equal(guide(p).money.review.rev, r.rev, 'looking again does not change it, and looking never reviews');
+  const reviewed = G.reviewMoney(p, K, r.rev, D);
+  assert.deepEqual(guide(reviewed).money.review, { rev: r.rev, reviewedOn: D, current: true, stale: false, canReview: true });
+  // A rent change is a material change.
+  const changed = G.setCost(reviewed, K, 'cost:rent', { amount: 1400, kind: 'quote' }, D), after = guide(changed).money.review;
+  assert.deepEqual([after.current, after.stale, after.reviewedOn], [false, true, D]);
+  assert.notEqual(after.rev, r.rev);
+  assert.equal(guide(G.reviewMoney(changed, K, after.rev, G.addDays(D, 1))).money.review.current, true);
+  // Reviewing numbers she did not see is not a review of today's numbers.
+  assert.equal(guide(G.reviewMoney(p, K, 'deadbeef', D)).money.review.current, false);
+  assert.deepEqual(G.reviewMoney(p, K, 'not-a-rev', D), p);
+  assert.equal(guide(G.begin({}, D), { answers: {} }).money.review.canReview, false, 'with nothing in Money there is nothing to review');
+});
+
+test('none of it reaches Services or My Menu: the vision and its offerings read exactly as before', () => {
+  const p = G.setVisitMix(costed(), K, FIVE_VISITS), bare = Object.assign(clone(p), { ext: undefined });
+  assert.equal(JSON.stringify(guide(p).vision), JSON.stringify(guide(bare).vision));
+  assert.deepEqual(p.offerings, bare.offerings);
+});
+
+test('how long her opening costs take to come back: only from her own numbers, and never a promise', () => {
+  // $1,300 of monthly costs, $15 a visit, her five-visit month: $325 of estimated operating profit at five visits a week.
+  let p = G.setVisitMix(costed(), K, FIVE_VISITS);
+  [SINGLE, SERIES, EXTRA].forEach(id => { p = G.setSupplyCost(p, K, id, id === EXTRA ? 0 : 15); });
+  guide(p).money.monthly.groups.flatMap(g => g.lines).filter(l => l.amount === null).forEach(l => { p = G.skipCost(p, K, l.id, true); });
+  const NEEDED = guide(p).money.monthly.groups.flatMap(g => g.lines).filter(l => l.amount === null).map(l => l.id);
+  NEEDED.forEach(id => { p = G.setCost(p, K, id, { amount: 0, kind: 'quote' }, D); });
+  assert.equal(guide(p).money.visit.fixedComplete, true); assert.equal(guide(p).money.visit.fixedMonthly, 1300);
+  p = G.setCost(p, K, 'cost:location-deposit', { amount: 1200 }, D);
+  const setup = guide(p).money.setup, at5 = G.visitProjection(input(p), { perWeek: 5 });
+  assert.equal(at5.estimate.profit, 325);
+  assert.deepEqual(at5.recovery, { state: 'ready', basis: setup.total, atLeast: setup.unknown > 0, refundable: 1200, months: Math.ceil(setup.total / 325), excludes: ['owner-pay', 'taxes', 'loan-payments'] });
+  assert.ok(setup.total >= 1630, 'the basis is her whole Day-1 budget: what she paid for her opening order and her deposit');
+  // Exactly break-even, or below it: there is nothing to recover with, and no number is shown.
+  assert.deepEqual([G.visitProjection(input(p), { perWeek: 4 }).recovery.state, G.visitProjection(input(p), { perWeek: 4 }).recovery.months], ['no-surplus', null]);
+  assert.equal(G.visitProjection(input(p), { perWeek: 3 }).recovery.state, 'no-surplus');
+  // Without her mix it is a range, and a payback time from a range would be a guess.
+  const ranged = G.visitProjection(input(G.setVisitMix(p, K, {})), { perWeek: 5 });
+  assert.deepEqual([ranged.basis, ranged.recovery.state, ranged.recovery.months], ['range', 'incomplete', null]);
+  // With a monthly cost still unknown the profit is partial, so there is no payback time either.
+  const partial = G.visitProjection(input(G.setCost(p, K, NEEDED[0] || 'cost:insurance', { amount: '' })), { perWeek: 5 });
+  assert.deepEqual([partial.partial, partial.recovery.state, partial.recovery.months], [true, 'incomplete', null]);
+  assert.equal(G.visitProjection(input(begin()), { perWeek: 5 }).recovery.state, 'incomplete');
+});

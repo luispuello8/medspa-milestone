@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Engine test bench · Medspa Milestone</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+  /* A test bench, not a design. Plain on purpose: it shows what the engine says, field by field, so the engine can
+     be checked on a phone before any screen exists. Nothing here is the app's look. */
+  :root { color-scheme: light; --ink: #2b2622; --soft: #6f665e; --line: #e4ddd3; --paper: #fbf8f3; --card: #fff; --sage: #5f7a63; --sand: #b08a4f; --ember: #b5552b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--paper); }
+  header { padding: 14px 16px 10px; border-bottom: 1px solid var(--line); background: var(--card); position: sticky; top: 0; z-index: 2; }
+  header h1 { margin: 0; font-size: 17px; }
+  header p { margin: 2px 0 0; color: var(--soft); font-size: 12.5px; }
+  main { max-width: 760px; margin: 0 auto; padding: 12px 12px 80px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; align-items: center; }
+  button, select, input { font: inherit; }
+  button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 12px; min-height: 36px; cursor: pointer; }
+  button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  button.small { padding: 3px 10px; min-height: 30px; font-size: 13px; }
+  button.go { background: var(--sage); color: #fff; border-color: var(--sage); }
+  input[type=date], input[type=number] { border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; min-height: 36px; background: var(--card); }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin: 10px 0; }
+  summary { padding: 12px 14px; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 8px; }
+  summary::-webkit-details-marker { display: none; }
+  summary small { font-weight: 400; color: var(--soft); text-align: right; }
+  .body { padding: 0 14px 14px; }
+  .row { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); align-items: flex-start; }
+  .row:first-child { border-top: 0; }
+  .row > div:first-child { min-width: 0; }
+  .row .acts { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; flex: none; max-width: 46%; }
+  .t { font-weight: 600; }
+  .s { color: var(--soft); font-size: 13px; }
+  .tag { display: inline-block; font-size: 11.5px; border-radius: 10px; padding: 1px 8px; margin: 2px 4px 0 0; background: #f1ece4; color: var(--soft); }
+  .tag.sage { background: #e6efe7; color: var(--sage); } .tag.sand { background: #f5ecdc; color: #8a6a34; } .tag.ember { background: #f8e6dd; color: var(--ember); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tile { border: 1px solid var(--line); border-radius: 10px; padding: 10px; text-align: left; min-height: 74px; }
+  .tile.on { outline: 2px solid var(--ink); }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  h3 { margin: 14px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--soft); }
+  pre { white-space: pre-wrap; word-break: break-word; font: 12.5px/1.45 ui-monospace, Menlo, Consolas, monospace; background: #f6f2ea; border-radius: 8px; padding: 10px; margin: 6px 0 0; max-height: 460px; overflow: auto; }
+  .note { background: #f5ecdc; border-radius: 8px; padding: 8px 10px; font-size: 13px; margin: 6px 0; }
+  .err { background: #f8e6dd; color: var(--ember); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Engine test bench</h1>
+  <p id="about">Internal. This is not the app's design. Nothing here is saved.</p>
+</header>
+<main id="out"></main>
+<script src="/launch-guide.js?v=48"></script>
+<script src="/launch-guide-parts.js?v=1"></script>
+<script src="/launch-guide-knowledge.js?v=37"></script>
+<script src="/engine-preview.js?v=1"></script>
+</body>
+</html>

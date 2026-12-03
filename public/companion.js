@@ -158,7 +158,10 @@
     savedEl.classList.add('is-on');
     clearTimeout(savedTimer); savedTimer = setTimeout(function () { savedEl.classList.remove('is-on'); }, 1400);
   }
-  function engineInput() { return { answers: state.answers, progress: state.guide, knowledge: GK, asOf: today() }; }
+  /* `sim` is what she typed into the earlier simulator (rent, insurance, other costs, supplies per visit, expected sales). It is
+     passed along so the connected engine's Money reads (guide.money.monthly, guide.money.visit) start from her own numbers and
+     never ask twice. The engine only reads it. */
+  function engineInput() { return { answers: state.answers, progress: state.guide, knowledge: GK, asOf: today(), sim: state.sim }; }
   function guide() { return G.build(engineInput()); }
   /* A small picture for a row: our own picture of the item, the company's mark for software, or the drawing. */
   function thumb(rec, artName, cls) { return picOf(rec, artName) ? photo(rec, artName, cls || 'is-thumb') : rec && !picKey(rec) ? vmark(rec, cls === 'is-fill' ? 'is-fill' : '') : cls === 'is-fill' ? art(artName) : '<span class="a-photo is-art is-thumb">' + art(artName) + '</span>'; }
@@ -1300,6 +1303,11 @@
     else if (t.name.indexOf('sim-') === 0) { if (v === null) delete state.sim[t.name.slice(4)]; else state.sim[t.name.slice(4)] = v; }
     else return;
     save(true); paintMoney();
+    var projection = root.querySelector('.om-projection');
+    if (projection) {
+      var g = guide();
+      projection.outerHTML = window.MMOpeningMoney.render(g.money.visit, esc, money2, g.vision.saved);
+    }
   }
 
   /* ---------- Practice: what she has built so far, in one place ---------- */
@@ -1687,6 +1695,31 @@
   var host = {
     G: G, knowledge: GK, logic: C, syncMenuTab: syncMenuTab, reduceMotion: reduce,
     guide: guide, today: today,
+    openingVisitEntries: function () {
+      var saved = state.guide.ext?.visit || {};
+      return {sales: copy(Object.keys(saved.mix || {}).length ? saved.mix : state.sim?.menuSales || {}), supplies: copy(saved.supplies || {})};
+    },
+    saveOpeningVisitEntries: function (updates) {
+      if (outdated()) return;
+      var current = guide();
+      if (current.money.visit.state !== 'ready') return;
+      var excluded = new Set(current.money.visit.excluded.map(row => row.id));
+      var allowed = new Set(current.vision.offerings.filter(row => !excluded.has(row.id)).map(row => row.id));
+      var sales = host.openingVisitEntries().sales, changedSales = false;
+      host.change(function (plan) {
+        updates.filter(row => allowed.has(row.id)).forEach(function (row) {
+          if ('cost' in row) plan = G.setSupplyCost(plan, GK, row.id, row.cost);
+          if ('sales' in row) {
+            if (row.sales > 0) sales[row.id] = row.sales; else delete sales[row.id];
+            changedSales = true;
+          }
+        });
+        if (!changedSales) return plan;
+        // The engine reads this older field when its current mix is empty.
+        if (state.sim?.menuSales) state.sim.menuSales = copy(sales);
+        return G.setVisitMix(plan, GK, sales);
+      });
+    },
     discover: query => G.discover(engineInput(),query),
     addOnOptions: query => G.addOnOptions(engineInput(),query),
     menuSuggestions: (service,all=false) => G.suggestions ? G.suggestions(engineInput(),{service,all}) : [],
@@ -1781,6 +1814,7 @@
     need: function (v) { if (guide().shop.planning.some(n=>n.id===v)) window.MMVisionMoney.planning(host,v); else needSheet(v); },
     'plan-cost': v => window.MMVisionMoney.planning(host,v),
     'plan-capital': () => window.MMVisionMoney.investment(host),
+    'opening-visits': () => window.MMOpeningMoney.edit(host),
     'plan-match': v => window.MMVisionMoney.match(host,v),
     'plan-later': function (id) {
       var service = guide().vision.services.find(s=>s.id===id);

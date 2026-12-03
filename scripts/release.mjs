@@ -190,7 +190,7 @@ async function deploy(environment, flags) {
   }
 
   say('Running the tests.');
-  for (const cmd of ['npm test --silent', 'npm run guide:check --silent']) {
+  for (const cmd of ['npm test --silent', 'npm run guide:check --silent', 'npm run parts:check --silent']) {
     try { execSync(cmd, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024 }); }
     catch (e) { console.error(String(e.stdout || '').split('\n').slice(-60).join('\n')); stop('"' + cmd + '" failed. Nothing was deployed.'); }
   }

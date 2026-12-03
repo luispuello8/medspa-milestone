@@ -1,5 +1,5 @@
 // Run with PW pointing to a directory containing playwright-core.
-// The default check covers a real sourced cost. --menu also requires the connected engine.
+// Run with --menu for the full Menu to Money proof on a disposable plan.
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || require.resolve('playwright-core', {paths: [process.env.PW || process.cwd()]}));
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
@@ -10,6 +10,7 @@ const assets = path.resolve(__dirname, '../../public');
 async function check(browser, width, checkMenu) {
   const context = await browser.newContext({viewport: {width, height:812}, reducedMotion:'reduce'});
   const page = await context.newPage();
+  await page.clock.setFixedTime(new Date('2026-12-03T17:00:00Z'));
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await context.route('**/*', async route => {
@@ -66,29 +67,66 @@ async function check(browser, width, checkMenu) {
       const card=page.locator('.om-projection');
       assert.ok(await page.evaluate(()=>Boolean(MMCompanionHost.guide().money.visit)), 'Requires Claude’s guide.money.visit implementation.');
       assert.match(await card.locator('.om-treatments').innerText(),/Opening facial/);
+      await page.locator('[name="bill-rent"]').fill('1300');
+      const menuId = await page.evaluate(() => MMCompanionHost.guide().money.visit.treatments[0].id);
+      const editNumbers = () => card.getByRole('button', {name:'Edit visit mix and supply costs'}).click();
+      const form = page.locator('.om-inputs');
+      const sales = form.locator('[name="sales:' + menuId + '"]');
+      const supplies = form.locator('[name="cost:' + menuId + '"]');
+      const saveNumbers = async () => {
+        await form.getByRole('button', {name:'Save my numbers'}).click();
+        await form.waitFor({state:'detached'});
+      };
+      await editNumbers();
+      await supplies.fill('15');
+      await saveNumbers();
+      assert.match(await card.innerText(), /Based on the treatments with known supply costs/);
+      assert.match(await card.locator('.om-contribution').innerText(), /\$80/);
+      await editNumbers();
+      await sales.fill('5');
+      await saveNumbers();
+      await reloadMoney();
+      assert.match(await card.innerText(), /With your expected mix of visits/);
+      const mix = () => page.evaluate(() => MMCompanionHost.guide().money.visit.mix);
+      assert.equal((await mix()).revenue, 475);
+      assert.equal((await mix()).visits, 5);
       const intent = value => page.evaluate(value=>{
         const h=MMCompanionHost;h.change(p=>h.G.setIntent(p,h.knowledge,'skin',value,h.today()),true);
       },value);
       await intent('considering'); await reloadMoney();
       assert.equal(await card.locator('.om-treatments li').count(),0);
+      assert.equal(await mix(),null);
       assert.deepEqual(await savedPurchase(),receipt);
       await intent('open'); await tab('myMenu');
       await page.getByRole('button',{name:'Unlock menu to edit'}).click();
       await page.waitForFunction(()=>!MMCompanionHost.guide().vision.myMenu.locked);
       await tab('money'); assert.match(await card.innerText(),/Finish editing My Menu to update your numbers/);
       assert.equal(await card.locator('.om-result').count(),0);
-      const updated = await page.evaluate(()=>{
-        const h=MMCompanionHost,o=h.guide().vision.offerings.find(o=>o.label==='Opening facial');
-        h.change(p=>h.G.setOffering(p,h.knowledge,{...h.G.offeringState(p,o.id),amount:107},h.today()),true);
-        return h.guide().vision.offerings.find(x=>x.id===o.id).amount;
-      });
-      assert.equal(updated,107);
-      await tab('myMenu'); await page.getByRole('button',{name:'Build my menu',exact:true}).click();
+      assert.match(await purchase.innerText(),/\$784/);
+      await tab('myMenu');
+      await page.getByRole('button',{name:'Edit Opening facial',exact:true}).click();
+      const service = page.locator('form.md-form');
+      await service.getByLabel('Price per visit ($)',{exact:true}).fill('107');
+      await service.getByRole('button',{name:'Save changes'}).click();
+      await page.waitForFunction(()=>MMCompanionHost.guide().vision.offerings.some(o=>o.label==='Opening facial' && o.amount===107));
+      await page.getByRole('button',{name:'Build my menu',exact:true}).click();
       await page.waitForFunction(()=>MMCompanionHost.guide().vision.myMenu.locked);
       await reloadMoney();
       assert.equal(await card.locator('.om-treatments li').count(),1);
       assert.match(await card.innerText(),/\$107 per visit/);
       assert.deepEqual(await savedPurchase(),receipt);
+      assert.equal((await mix()).revenue,535);
+      assert.equal((await mix()).visits,5);
+      await editNumbers();
+      assert.equal(await supplies.inputValue(),'15');
+      await sales.fill('');
+      await saveNumbers();
+      await reloadMoney();
+      assert.equal(await mix(),null);
+      assert.match(await card.innerText(),/Based on the treatments with known supply costs/);
+      if (process.env.MM_PROOF_SCREENSHOT && width === 375) {
+        await card.screenshot({path:process.env.MM_PROOF_SCREENSHOT});
+      }
     }
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
     assert.deepEqual(errors,[]);
@@ -97,6 +135,6 @@ async function check(browser, width, checkMenu) {
 }
 (async()=>{
   const browser=await chromium.launch({channel:process.env.PW_CHANNEL||'chrome'});
-  try { for (const width of [375,1280]) await check(browser,width,process.argv.includes('--menu')); }
+  try { for (const width of [320,375,1280]) await check(browser,width,process.argv.includes('--menu')); }
   finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;});

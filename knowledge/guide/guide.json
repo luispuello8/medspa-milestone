@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-01.guide.23",
+  "id": "2026-12-03.guide.24",
   "reviewBy": "2027-05-29",
   "areas": [
     {
@@ -989,7 +989,8 @@
         ],
         "sources": true,
         "noteLabel": "Who you booked, and when"
-      }
+      },
+      "why": "You learn what they need from you and what it will cost before any work starts."
     },
     {
       "id": "step:biz-name",
@@ -1021,7 +1022,8 @@
           "The web address is free too",
           "No practice near you uses a similar name"
         ]
-      }
+      },
+      "why": "Your registration, your bank account and your web address all carry this name."
     },
     {
       "id": "step:biz-register",
@@ -1043,6 +1045,16 @@
         ],
         "sources": true,
         "noteLabel": "Who confirmed it, and when"
+      },
+      "why": "Your tax ID and your bank account both ask for the registered business.",
+      "after": [
+        "dec:biz-help",
+        "step:biz-name"
+      ],
+      "wait": {
+        "kind": "approval",
+        "party": "Your state",
+        "note": "Your state reviews the filing in its own time. Ask how long when you file."
       }
     },
     {
@@ -1066,7 +1078,11 @@
           "You applied on IRS.gov, where it is free",
           "You saved the confirmation letter"
         ]
-      }
+      },
+      "why": "Your bank and your suppliers ask for it.",
+      "after": [
+        "step:biz-register"
+      ]
     },
     {
       "id": "step:bank",
@@ -1082,7 +1098,11 @@
           "The monthly fee and minimum balance",
           "How card payments reach this account"
         ]
-      }
+      },
+      "why": "It keeps the practice's money apart from your own from the first payment.",
+      "after": [
+        "step:ein"
+      ]
     },
     {
       "id": "step:space-needs",
@@ -1101,7 +1121,8 @@
           "Parking and an entrance your clients can use",
           "Where laundry will happen"
         ]
-      }
+      },
+      "why": "It turns every visit into a quick yes or no."
     },
     {
       "id": "step:space-tour",
@@ -1122,7 +1143,12 @@
           "The monthly total, not just the rent",
           "Who else shares the space and when"
         ]
-      }
+      },
+      "why": "Seeing two side by side makes the differences plain.",
+      "after": [
+        "dec:space-type",
+        "step:space-needs"
+      ]
     },
     {
       "id": "step:space-landlord",
@@ -1144,7 +1170,11 @@
           "Deposit, lease length and how you can leave",
           "Changes you are allowed to make"
         ]
-      }
+      },
+      "why": "The answers decide what you can do in the room.",
+      "after": [
+        "step:space-tour"
+      ]
     },
     {
       "id": "step:space-review",
@@ -1160,7 +1190,13 @@
           "How you can leave, and what it costs",
           "Who pays for repairs and changes"
         ]
-      }
+      },
+      "why": "A lease is the largest commitment in your plan.",
+      "after": [
+        "step:space-landlord",
+        "step:space-included",
+        "step:space-zoning"
+      ]
     },
     {
       "id": "step:domain-pick",
@@ -1182,7 +1218,8 @@
           "Close to your practice name",
           "The .com is available"
         ]
-      }
+      },
+      "why": "Your email and your booking page both live at this address."
     },
     {
       "id": "step:domain-buy",
@@ -1202,7 +1239,11 @@
           "Auto-renew is on",
           "The yearly price is noted"
         ]
-      }
+      },
+      "why": "Owning it in your own name keeps it yours whatever tools you change.",
+      "after": [
+        "step:domain-pick"
+      ]
     },
     {
       "id": "step:google-create",
@@ -1218,7 +1259,11 @@
           "Two-step sign-in is on",
           "The plan and price match what you chose"
         ]
-      }
+      },
+      "why": "It gives you an address at your own name.",
+      "after": [
+        "step:domain-buy"
+      ]
     },
     {
       "id": "step:ms-create",
@@ -1234,7 +1279,11 @@
           "Two-step sign-in is on",
           "The plan and price match what you chose"
         ]
-      }
+      },
+      "why": "It gives you an address at your own name.",
+      "after": [
+        "step:domain-buy"
+      ]
     },
     {
       "id": "step:email-own",
@@ -1247,7 +1296,8 @@
           "It ends in your own web address",
           "You can send and receive"
         ]
-      }
+      },
+      "why": "Suppliers and clients trust an address at your own name."
     },
     {
       "id": "step:email-phone",
@@ -1260,7 +1310,8 @@
           "The new address is on your phone",
           "Notifications are on"
         ]
-      }
+      },
+      "why": "Supplier replies reach you wherever you are."
     },
     {
       "id": "step:email-baa",
@@ -1297,7 +1348,8 @@
           "Whether your plan offers the agreement"
         ],
         "need": "email"
-      }
+      },
+      "why": "It decides whether client health details may ever touch this email."
     },
     {
       "id": "step:booking-start",
@@ -1316,7 +1368,8 @@
         ],
         "need": "booking",
         "view": "tiers"
-      }
+      },
+      "why": "You see the tool with your own services before you pay for it."
     },
     {
       "id": "step:booking-services",
@@ -1330,7 +1383,11 @@
           "Each one has a price and a length",
           "Time between clients for cleaning"
         ]
-      }
+      },
+      "why": "Clients can only book what is listed.",
+      "after": [
+        "step:booking-start"
+      ]
     },
     {
       "id": "step:booking-forms",
@@ -1344,7 +1401,11 @@
           "Each service has its own consent",
           "Forms are sent before the visit"
         ]
-      }
+      },
+      "why": "Clients complete them before they arrive.",
+      "after": [
+        "step:booking-start"
+      ]
     },
     {
       "id": "step:booking-pay",
@@ -1364,6 +1425,15 @@
           "The card processing rate is noted",
           "A test payment arrived"
         ]
+      },
+      "why": "Without it you cannot take a card on opening day.",
+      "after": [
+        "step:bank"
+      ],
+      "wait": {
+        "kind": "approval",
+        "party": "The payment provider",
+        "note": "Payment providers check a new business in their own time. Ask how long when you apply."
       }
     },
     {
@@ -1378,7 +1448,12 @@
           "The reminder arrived",
           "The payment and the form both worked"
         ]
-      }
+      },
+      "why": "You find what a client would trip over before a client does.",
+      "after": [
+        "step:booking-services",
+        "step:booking-pay"
+      ]
     },
     {
       "id": "step:web-page",
@@ -1398,7 +1473,8 @@
           "The booking link works on a phone",
           "Your address and contact details are right"
         ]
-      }
+      },
+      "why": "It gives people one link to book you."
     },
     {
       "id": "step:logo-download",
@@ -1412,7 +1488,8 @@
           "Saved where you can find it",
           "It reads clearly when small"
         ]
-      }
+      },
+      "why": "Your name in your colors is enough to open with."
     },
     {
       "id": "step:logo-brief",
@@ -1429,7 +1506,8 @@
           "You own the final files",
           "Price and timeline in writing"
         ]
-      }
+      },
+      "why": "A clear brief gets you a logo you like the first time."
     },
     {
       "id": "step:brand-apply",
@@ -1443,7 +1521,8 @@
           "Logo and colors are on your booking page",
           "One good photo, yours to use"
         ]
-      }
+      },
+      "why": "One look, used everywhere, makes a new practice feel established."
     },
     {
       "id": "step:brand-signature",
@@ -1457,7 +1536,8 @@
           "Name, practice, phone and booking link",
           "It looks right on a phone"
         ]
-      }
+      },
+      "why": "Every email you send then carries your booking link."
     },
     {
       "id": "step:sup-list",
@@ -1474,7 +1554,8 @@
           "What you sell to clients, kept apart from what you treat with",
           "How long each item lasts once opened"
         ]
-      }
+      },
+      "why": "It keeps your first order to what your opening services use."
     },
     {
       "id": "step:sup-apply",
@@ -1499,6 +1580,16 @@
           "Shipping cost and lead time"
         ],
         "need": "skincare"
+      },
+      "why": "Professional lines sell only to approved accounts.",
+      "after": [
+        "dec:skincare",
+        "step:sup-list"
+      ],
+      "wait": {
+        "kind": "approval",
+        "party": "Your supplier",
+        "note": "Suppliers approve professional accounts in their own time. Ask how long when you apply."
       }
     },
     {
@@ -1519,7 +1610,11 @@
           "Returns and expired product terms",
           "How fast a reorder arrives"
         ]
-      }
+      },
+      "why": "The opening order total is one of your largest first costs.",
+      "after": [
+        "step:sup-apply"
+      ]
     },
     {
       "id": "step:sup-order",
@@ -1535,7 +1630,11 @@
           "It will arrive before your first client",
           "You kept the order confirmation"
         ]
-      }
+      },
+      "why": "Your products have to be on the shelf before your first client.",
+      "after": [
+        "step:sup-terms"
+      ]
     },
     {
       "id": "step:room-measure",
@@ -1552,7 +1651,8 @@
           "Door width, for deliveries",
           "Where the sink and outlets are"
         ]
-      }
+      },
+      "why": "Everything you buy has to fit the room you have."
     },
     {
       "id": "step:room-own",
@@ -1565,7 +1665,8 @@
       "assist": {
         "view": "owned",
         "asks": []
-      }
+      },
+      "why": "What you already own comes off your list and out of your budget."
     },
     {
       "id": "step:room-device",
@@ -1601,7 +1702,8 @@
           "Warranty, service and training",
           "The delivery date"
         ]
-      }
+      },
+      "why": "Written terms let you compare offers and hold the vendor to them."
     },
     {
       "id": "step:room-order",
@@ -1612,6 +1714,17 @@
       "assist": {
         "view": "missing",
         "asks": []
+      },
+      "why": "Delivery times are set by each vendor, not by you.",
+      "after": [
+        "dec:room-buy",
+        "step:room-measure",
+        "step:room-own"
+      ],
+      "wait": {
+        "kind": "shipping",
+        "party": "The vendor",
+        "note": "Each vendor ships on its own schedule. Ask for the delivery date when you order."
       }
     },
     {
@@ -1629,7 +1742,10 @@
           "Anything unsure is with your board or adviser"
         ],
         "sources": true
-      }
+      },
+      "why": "Everything is on file before your first client.",
+      "tile": "business",
+      "phase": "opening-week"
     },
     {
       "id": "step:open-test",
@@ -1643,7 +1759,14 @@
           "The room flowed from arrival to payment",
           "You noted what to fix"
         ]
-      }
+      },
+      "why": "You run the whole visit once before a client does.",
+      "tile": "space",
+      "group": "room",
+      "phase": "opening-week",
+      "after": [
+        "step:booking-test"
+      ]
     },
     {
       "id": "step:open-soft",
@@ -1656,7 +1779,10 @@
           "A date before the big announcement",
           "A few friendly clients invited"
         ]
-      }
+      },
+      "why": "A quiet first day lets you settle before the announcement.",
+      "tile": "digital",
+      "phase": "opening-week"
     },
     {
       "id": "step:open-announce",
@@ -1669,7 +1795,13 @@
           "One post, one email, your booking link",
           "Claims about treatments match what your license allows"
         ]
-      }
+      },
+      "why": "People can only book once they know you are open.",
+      "tile": "digital",
+      "phase": "opening-week",
+      "after": [
+        "step:open-test"
+      ]
     },
     {
       "id": "step:fr-cert",
@@ -1684,7 +1816,8 @@
           "The current fee and what it includes",
           "Whether the fee returns as a credit, and on what order"
         ]
-      }
+      },
+      "why": "The line is sold only to certified professionals."
     },
     {
       "id": "step:bed-check",
@@ -1703,7 +1836,8 @@
           "The total delivered price",
           "The expected arrival date"
         ]
-      }
+      },
+      "why": "The delivered price is the one that reaches your budget."
     },
     {
       "id": "step:space-included",
@@ -1722,7 +1856,11 @@
           "The deposit",
           "Utilities, wifi and laundry"
         ]
-      }
+      },
+      "why": "What the rent leaves out becomes a monthly cost of its own.",
+      "after": [
+        "step:space-tour"
+      ]
     },
     {
       "id": "step:space-zoning",
@@ -1745,7 +1883,11 @@
         ],
         "sources": true,
         "noteLabel": "Who confirmed it, and when"
-      }
+      },
+      "why": "It is far easier to check before you sign than after.",
+      "after": [
+        "step:space-tour"
+      ]
     },
     {
       "id": "step:bed-order",
@@ -1761,7 +1903,11 @@
           "The delivery date works with your space and your opening day",
           "You have the receipt or order confirmation"
         ]
-      }
+      },
+      "why": "Your bed has to arrive before your first client.",
+      "after": [
+        "step:bed-check"
+      ]
     },
     {
       "id": "step:bed-receive",
@@ -1777,6 +1923,15 @@
           "No damage to the frame or upholstery",
           "Setup and care instructions are kept"
         ]
+      },
+      "why": "You check it while there is still time to put it right.",
+      "after": [
+        "step:bed-order"
+      ],
+      "wait": {
+        "kind": "shipping",
+        "party": "The vendor",
+        "note": "Each vendor ships on its own schedule. Ask for the delivery date when you order."
       }
     },
     {
@@ -1796,7 +1951,8 @@
           "The top is intact and easy to wipe clean",
           "It fits the room with space to work around it"
         ]
-      }
+      },
+      "why": "It confirms the bed you have suits what you will open with."
     },
     {
       "id": "step:sup-receive",
@@ -1812,6 +1968,15 @@
           "Expiry dates are far enough out",
           "You know how each product is stored"
         ]
+      },
+      "why": "You check what arrived while there is still time to put it right.",
+      "after": [
+        "step:sup-order"
+      ],
+      "wait": {
+        "kind": "shipping",
+        "party": "Your supplier",
+        "note": "Each supplier ships on its own schedule. Ask for the delivery date when you order."
       }
     }
   ],
@@ -1994,6 +2159,15 @@
           "md",
           "pa"
         ]
+      },
+      "tile": "business",
+      "after": [
+        "step:biz-register"
+      ],
+      "wait": {
+        "kind": "approval",
+        "party": "The insurer",
+        "note": "Insurers quote and approve in their own time. Ask how long when you apply."
       }
     },
     {
@@ -2009,6 +2183,15 @@
           "other",
           "unsure"
         ]
+      },
+      "tile": "business",
+      "after": [
+        "step:biz-register"
+      ],
+      "wait": {
+        "kind": "approval",
+        "party": "The insurer",
+        "note": "Insurers quote and approve in their own time. Ask how long when you apply."
       }
     },
     {
@@ -2020,6 +2203,15 @@
       "note": "Your landlord may ask for proof.",
       "appliesWhen": {
         "always": true
+      },
+      "tile": "business",
+      "after": [
+        "step:biz-register"
+      ],
+      "wait": {
+        "kind": "approval",
+        "party": "The insurer",
+        "note": "Insurers quote and approve in their own time. Ask how long when you apply."
       }
     },
     {
@@ -2030,6 +2222,15 @@
       "note": "Your city or county tells you what it needs.",
       "appliesWhen": {
         "always": true
+      },
+      "tile": "business",
+      "after": [
+        "step:biz-register"
+      ],
+      "wait": {
+        "kind": "approval",
+        "party": "Your city or county",
+        "note": "Your city or county issues this in its own time. Ask how long when you apply."
       }
     },
     {
@@ -2040,6 +2241,16 @@
       "note": "Your space may need its own. Ask your board.",
       "appliesWhen": {
         "always": true
+      },
+      "tile": "space",
+      "group": "location",
+      "after": [
+        "step:space-review"
+      ],
+      "wait": {
+        "kind": "inspection",
+        "party": "Your state board",
+        "note": "Your state reviews this and may inspect the space. Ask how long when you apply."
       }
     },
     {
@@ -2065,7 +2276,8 @@
           "micro",
           "inject"
         ]
-      }
+      },
+      "tile": "vendors"
     },
     {
       "id": "comp:privacy",
@@ -3026,6 +3238,464 @@
       "art": "body"
     }
   ],
+  "costs": [
+    {
+      "id": "cost:business-registration",
+      "title": "Business registration and initial filings",
+      "cadence": "once",
+      "from": "milestone",
+      "core": true,
+      "tasks": [
+        "step:biz-register"
+      ]
+    },
+    {
+      "id": "cost:professional-advice",
+      "title": "Professional advice and setup support",
+      "cadence": "once",
+      "from": "milestone",
+      "tasks": [
+        "step:adviser-call",
+        "step:space-review"
+      ]
+    },
+    {
+      "id": "cost:licenses-permits",
+      "title": "Licenses and permits",
+      "cadence": "once",
+      "from": "milestone",
+      "tasks": [
+        "comp:business-license",
+        "comp:establishment"
+      ]
+    },
+    {
+      "id": "cost:location-deposit",
+      "title": "Location deposit or move-in payment",
+      "cadence": "once",
+      "from": "milestone",
+      "core": true,
+      "refundable": true,
+      "tasks": [
+        "step:space-included"
+      ]
+    },
+    {
+      "id": "cost:buildout",
+      "title": "Space preparation or alterations",
+      "cadence": "once",
+      "from": "milestone"
+    },
+    {
+      "id": "cost:opening-marketing",
+      "title": "Opening communications and marketing",
+      "cadence": "once",
+      "from": "milestone",
+      "tasks": [
+        "step:open-announce"
+      ]
+    },
+    {
+      "id": "cost:rent",
+      "title": "Rent or space payment",
+      "cadence": "monthly",
+      "ring": "space",
+      "core": true,
+      "tasks": [
+        "step:space-included"
+      ]
+    },
+    {
+      "id": "cost:utilities",
+      "title": "Electricity and other utilities",
+      "cadence": "monthly",
+      "ring": "space",
+      "tasks": [
+        "step:space-included"
+      ]
+    },
+    {
+      "id": "cost:insurance",
+      "title": "Business and professional insurance",
+      "cadence": "annual",
+      "ring": "space",
+      "core": true,
+      "tasks": [
+        "comp:malpractice",
+        "comp:pro-liability",
+        "comp:business-liability"
+      ]
+    },
+    {
+      "id": "cost:internet",
+      "title": "Business internet",
+      "cadence": "monthly",
+      "ring": "software"
+    },
+    {
+      "id": "cost:phone",
+      "title": "Business phone",
+      "cadence": "monthly",
+      "ring": "software"
+    },
+    {
+      "id": "cost:website",
+      "title": "Website service or hosting",
+      "cadence": "monthly",
+      "ring": "software",
+      "job": "booking page",
+      "tasks": [
+        "step:web-page"
+      ]
+    },
+    {
+      "id": "cost:domain",
+      "title": "Domain renewal",
+      "cadence": "annual",
+      "ring": "software",
+      "tasks": [
+        "step:domain-buy"
+      ]
+    },
+    {
+      "id": "cost:laundry",
+      "title": "Laundry or linen service",
+      "cadence": "monthly",
+      "ring": "supplies"
+    },
+    {
+      "id": "cost:cleaning",
+      "title": "Cleaning and room-reset supplies",
+      "cadence": "monthly",
+      "ring": "supplies"
+    },
+    {
+      "id": "cost:waste",
+      "title": "Sharps and medical waste pickup",
+      "cadence": "monthly",
+      "ring": "supplies",
+      "appliesWhen": {
+        "service": [
+          "micro",
+          "inject"
+        ]
+      },
+      "tasks": [
+        "comp:waste"
+      ]
+    },
+    {
+      "id": "cost:bookkeeping",
+      "title": "Bookkeeping or accounting support",
+      "cadence": "monthly",
+      "ring": "other"
+    },
+    {
+      "id": "cost:equipment-maintenance",
+      "title": "Equipment care and servicing",
+      "cadence": "monthly",
+      "ring": "other"
+    },
+    {
+      "id": "cost:licenses-renewals",
+      "title": "License and registration renewals",
+      "cadence": "annual",
+      "ring": "other",
+      "tasks": [
+        "comp:license"
+      ]
+    },
+    {
+      "id": "cost:other-monthly",
+      "title": "Other monthly costs",
+      "cadence": "monthly",
+      "ring": "other"
+    }
+  ],
+  "safety": [],
+  "connect": {
+    "ledger": {
+      "rings": [
+        {
+          "id": "space",
+          "label": "Space & Insurance"
+        },
+        {
+          "id": "software",
+          "label": "Software & POS"
+        },
+        {
+          "id": "supplies",
+          "label": "Skincare & Waste"
+        },
+        {
+          "id": "other",
+          "label": "Other"
+        }
+      ],
+      "otherRing": "other",
+      "from": {
+        "room": "milestone",
+        "software": "milestone",
+        "skincare": "services",
+        "devices": "services",
+        "supplies": "services"
+      },
+      "ring": {
+        "room": "space",
+        "software": "software",
+        "skincare": "supplies",
+        "supplies": "supplies",
+        "devices": "other"
+      },
+      "recurringGroups": [
+        "software"
+      ],
+      "jobs": {
+        "email": "email",
+        "booking": "booking",
+        "payments": "payments",
+        "booking page": "website"
+      },
+      "overlap": {
+        "twoTools": "Two of the tools you chose do this. Check whether you need both.",
+        "alreadyHave": "You said you already have this, and a tool you chose does it too. Connect the two, or keep one.",
+        "coveredCost": "A tool you chose already does this. Check whether you still need to pay for it separately."
+      },
+      "origins": [
+        {
+          "id": "milestone",
+          "label": "From My Milestone"
+        },
+        {
+          "id": "services",
+          "label": "From Services"
+        },
+        {
+          "id": "foundation",
+          "label": "Credited from Foundation"
+        },
+        {
+          "id": "you",
+          "label": "Added by you"
+        }
+      ]
+    },
+    "roadmap": {
+      "tiles": [
+        {
+          "id": "business",
+          "label": "Business & Insurance"
+        },
+        {
+          "id": "space",
+          "label": "Space & Room"
+        },
+        {
+          "id": "digital",
+          "label": "Digital & POS"
+        },
+        {
+          "id": "vendors",
+          "label": "Vendors & Supplies"
+        }
+      ],
+      "groups": [
+        {
+          "id": "location",
+          "tile": "space",
+          "label": "Location & suite setup"
+        },
+        {
+          "id": "room",
+          "tile": "space",
+          "label": "Treatment room gear"
+        }
+      ],
+      "phases": [
+        {
+          "id": "opening-week",
+          "label": "Opening week"
+        }
+      ],
+      "areaTile": {
+        "business": "business",
+        "space": "space",
+        "room": "space",
+        "digital": "digital",
+        "branding": "digital",
+        "suppliers": "vendors"
+      },
+      "areaGroup": {
+        "space": "location",
+        "room": "room"
+      },
+      "quickMinutes": 15,
+      "deskSize": 3,
+      "feasibility": {
+        "tightDays": 90,
+        "shortDays": 45
+      },
+      "copy": {
+        "waitTag": "Has a wait you don't control",
+        "whyWait": "Start this now. {party} decides how long it takes, and that clock is not yours.",
+        "whyBefore": "This comes before \"{title}\", which has a wait you do not control.",
+        "headsUp": "Usually done after \"{title}\".",
+        "waitingOn": "Waiting on {party}",
+        "planning": "No date yet. Here is the order, and what to start first because it waits on someone else.",
+        "reachable": "Your date looks reachable. Keep the steps that wait on other people moving.",
+        "tightOne": "One of your steps depends on someone else's timing and has not started. Delays here are normal and outside your control.",
+        "tightMany": "{count} of your steps depend on other people's timing, and {started} started. Delays here are normal and outside your control. Most founders move their date once these are under way.",
+        "past": "Your opening date has passed. Pick a new one when you are ready, or plan without a date for now.",
+        "told": "From what you were told, the earliest this can be done is {date}.",
+        "afterOpening": "This date is after your opening day."
+      }
+    },
+    "desk": {
+      "copy": {
+        "onTrack": "On track",
+        "behind": "Pace: {weeks} wk behind",
+        "tight": "Your date is tight",
+        "adjust": "Adjust my launch date"
+      }
+    },
+    "safety": {
+      "banner": "General readiness, not legal advice. Confirm each item with your state board.",
+      "general": "Every practice",
+      "empty": "Nothing is published for this service yet. Ask your state board what applies."
+    },
+    "foundation": {
+      "fields": [
+        {
+          "id": "role",
+          "label": "Your license",
+          "answer": "role",
+          "open": [
+            "unsure"
+          ],
+          "edit": "profile"
+        },
+        {
+          "id": "region",
+          "label": "Your state",
+          "answer": "region",
+          "open": [
+            "undecided"
+          ],
+          "edit": "answer"
+        },
+        {
+          "id": "stage",
+          "label": "Where you are today",
+          "answer": "stage",
+          "edit": "answer"
+        },
+        {
+          "id": "services",
+          "label": "What you want to offer",
+          "answer": "services",
+          "edit": "services"
+        },
+        {
+          "id": "target",
+          "label": "When you want to open",
+          "answer": "target",
+          "edit": "date"
+        },
+        {
+          "id": "foundation",
+          "label": "Your business setup",
+          "answer": "foundation",
+          "edit": "answer"
+        },
+        {
+          "id": "location",
+          "label": "Your space",
+          "answer": "location",
+          "edit": "answer"
+        },
+        {
+          "id": "owned",
+          "label": "What you already own",
+          "answer": "owned",
+          "edit": "answer",
+          "multi": true
+        },
+        {
+          "id": "suppliers",
+          "label": "Your supplier accounts",
+          "answer": "suppliers",
+          "edit": "answer"
+        },
+        {
+          "id": "digital",
+          "label": "What is already set up online",
+          "answer": "digital",
+          "edit": "answer",
+          "multi": true
+        },
+        {
+          "id": "blocker",
+          "label": "What is holding you back",
+          "answer": "blocker",
+          "edit": "answer"
+        },
+        {
+          "id": "team",
+          "label": "Who you work with",
+          "answer": "team",
+          "open": [
+            "unsure"
+          ],
+          "edit": "profile"
+        }
+      ]
+    },
+    "candles": [
+      {
+        "id": "services",
+        "label": "Services"
+      },
+      {
+        "id": "menu",
+        "label": "My Menu"
+      },
+      {
+        "id": "money",
+        "label": "Money"
+      },
+      {
+        "id": "milestone",
+        "label": "My Milestone"
+      }
+    ],
+    "blueprint": {
+      "title": "Launch Blueprint",
+      "disclaimer": "These figures are your own and have not been audited. This is a planning document, not financial or legal advice.",
+      "sections": [
+        {
+          "id": "studio",
+          "title": "Studio concept and what you own"
+        },
+        {
+          "id": "vision",
+          "title": "Clinical vision and suppliers"
+        },
+        {
+          "id": "menu",
+          "title": "Menu and package pricing"
+        },
+        {
+          "id": "money",
+          "title": "Startup budget and break-even"
+        },
+        {
+          "id": "roadmap",
+          "title": "Tech and launch roadmap"
+        }
+      ]
+    }
+  },
   "menuIdeas": [
     {
       "id": "idea:signature-facial",

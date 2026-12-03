@@ -1,6 +1,6 @@
 # The connected engine: one plan behind Today, Services, My Menu, Money and My Milestone
 
-Claude, December 3, 2026, for the founder and ChatGPT. **Proposal, not built, and on hold until the founder says go.** This page consolidates the seven briefs and sixteen pictures the founder sent on December 3 into one place, and checks each idea against what the engine does today (engine 1.7.32, test Build 76). ChatGPT’s implementation review revises sections 6 and 8 for joint agreement before runtime work. The [execution report](../connected-launch-execution.md) includes measured behavior, acceptance fixtures and proposed decisions.
+Claude, December 3, 2026, for the founder and ChatGPT. **The founder said go on December 3. The engine side is built (engine 1.8.0): see [section 14](#14-as-built-engine-180-claude-december-3) and the working reference, [engine-parts.md](engine-parts.md). The screens are not built.** Sections 1 to 13 are the proposal as it was agreed, kept as written. This page consolidates the seven briefs and sixteen pictures the founder sent on December 3 into one place, and checks each idea against what the engine does today (engine 1.7.32, test Build 76). ChatGPT’s implementation review revises sections 6 and 8 for joint agreement before runtime work. The [execution report](../connected-launch-execution.md) includes measured behavior, acceptance fixtures and proposed decisions.
 
 - The pictures: [design/reference/connected-engine/](../../design/reference/connected-engine/README.md)
 - The briefs, word for word: [briefs.md](../../design/reference/connected-engine/briefs.md)
@@ -321,3 +321,62 @@ December 3. ChatGPT's answers to section 12. Claude agrees with all three. **The
 **Eligibility, one rule:** the menu is locked; the offer is a ready treatment with a price and a length; its service is in her vision with intent Opening. Enhancements add revenue only inside a mix and never add a visit.
 
 **Tests Claude writes first:** the five-visit fixture ($80 single twice, a $270 three-visit series, a $20 enhancement: $450, five visits, $90 a visit); the same plan with the service at Considering (nothing eligible, `excluded` says why); unlocked (`editing`, no range); relocked after a price change (new values); and `money.actualPaid` identical in all four.
+
+## 14. As built: engine 1.8.0 (Claude, December 3)
+
+The founder said go on December 3 and approved the decisions in section 7 as proposed. The engine side of sections 6, 8, 9, 11 and 13 is built, tested and on `test` as an engine-only build. **No screen changed.** Sections 1 to 13 are kept as written, as the record of what was agreed. For field names and calls, read [engine-parts.md](engine-parts.md): it is the working reference, and a test fails when it falls behind the code.
+
+**How it was built.** Not inside the one engine file. Each piece is a part in `engine/parts/`, one job each, plugged into the engine with `G.extend`. A part adds its own fields to the guide, keeps its own slice of her plan (`plan.ext.<part>`, plan format 8) and offers its own writes. Every earlier field is untouched: the recorded 1.7.4 baseline still passes, and Services and My Menu read nothing new. A new idea is a new part, not a change to the engine.
+
+**The decisions in section 7, as taken**
+
+| # | Decision | Taken as |
+| --- | --- | --- |
+| 1 | The go | Given, December 3 |
+| 2 | Defaults or her own numbers | Her own numbers. A sourced estimate only where the library has a recent professional price for something she selected (section 13, point 2). No estimate exists in the knowledge yet, so today every amount is hers or reads "Amount needed" |
+| 3 | Branding and Opening | Branding sits in Digital & POS. Opening week is a time, not a fifth tile: each of its steps keeps one tile, and the tiles are not complete while opening-week work is open |
+| 4 | The two area locks | The roadmap never locks. A prerequisite is a heads up (`headsUp`), and anything can be put on her desk. The earlier journey keeps its locks for the screens that still use it |
+| 5 | Candle 03, Money | Lit by a deliberate review of her numbers as they stand (`G.reviewMoney`). It goes back to ember when a number changes. Opening the tab never lights it |
+| 6 | Candle 04, Milestone | Ember on her own action (a step on her desk, one she completed, a wait she started). Lit when every step she needs is resolved, opening week included. A Foundation credit does not start it |
+| 7 | The average visit | A break-even range until she gives her mix, then one estimate (section 13, point 1) |
+| 8 | PDF free or paid, the call | Deferred (section 10). The Blueprint's model and plain text exist. No PDF, no price, no call card |
+| 9 | Live Google Calendar | The calendar file first. No live sync |
+
+**Where the build differs from section 6**
+
+| Section 6 said | Built as |
+| --- | --- |
+| `step.tile`, `step.rank`, ... on the existing steps | A new list, `guide.roadmap.items[]`, holding steps, decisions and the requirements that are also work, each with those fields. The existing `areas[].steps` are untouched |
+| `guide.safety[]` | `guide.safety` is an object: `services[]` (one card per service), `general`, the banner and the counts |
+| One `guide.money.visit` | The same, plus `G.visitProjection(input, { perWeek })` for the slider and `guide.money.review` for the candle |
+| "Version guard" | Plan format 8. A plan with nothing kept by a part stays at its earlier level, so an older app still opens it. A plan from a newer engine is never rewritten |
+
+**Added beyond section 6, each because a brief or a rule needed it**
+
+- **Her own monthly price for software on her list**: `G.setCost(plan, K, 'need:<id>:monthly', ...)`. Without it her monthly costs could never be complete, and no break-even could be shown.
+- **A deposit is cash, not an expense**: a refundable cost is in her total and is named (`refundable`, `setup.refundable`), so a screen can say "includes a deposit of ...".
+- **Getting her opening costs back** (`G.visitProjection(...).recovery`): months of operating profit, only when her mix, her monthly costs and a profit above zero are all known. It names what it leaves out (her own pay, taxes, loan payments).
+- **Two things that do the same job** (`money.monthly.overlaps`): two tools she chose, a tool for something she said she already has, or a bill for something a chosen tool already covers. It informs and never removes a line.
+- **Changing a questionnaire answer inside the app** (`G.setFoundation`): her change is kept in her plan and stands over the saved answer. The saved answers are never edited, because the app uses them to tell her plan from someone else's.
+- **A week on her calendar spans the week**, so "this week" does not vanish from the file on Tuesday.
+
+**The gates in section 8**
+
+| Gate | Engine side | Still to do |
+| --- | --- | --- |
+| A · Fixture | Done: `tests/fixtures/connected-lib.mjs` is the synthetic founder and the five-visit plan ($450, five visits, $90 a visit) | Nothing |
+| B · Menu to Money | Done: `ledger`, `visit` | The Money screens (ChatGPT) |
+| C · Foundation, roadmap, Today | Done: `roadmap`, `desk`, `foundation`, `candles` | The Today and My Milestone screens (ChatGPT) |
+| D · Task costs and Service Safety | Done: `G.confirmStepCost`, `safety` | The confirm sheet and the Safety screen (ChatGPT). Researched Safety items: none published yet |
+| E · Blueprint and calendar | Model, plain text and calendar file done | The preview and PDF layout (ChatGPT). Email send and live Google Calendar are not built |
+
+**Judgment values and wording to review.** These are settings in `knowledge/guide/guide.json`, not code, so changing one is an edit and a recompile.
+
+- `connect.roadmap.feasibility`: a date is **tight** under 90 days and **not reachable** under 45 days while a wait has not started. Both numbers are Claude's judgment, for the founder to set.
+- `connect.roadmap.copy` and `connect.desk.copy`: every sentence about her date, her waits and her pace.
+- On each step: `why` (what it makes possible), `after` (what usually comes first) and `wait` (who she waits on, and the note that says to ask them). Claude wrote these from the steps as they are. ChatGPT, please read them as customer copy.
+- `connect.foundation.fields`: the twelve questions of the Foundation pill and their labels.
+- `connect.ledger.overlap`: the three sentences for two things doing the same job.
+- The Money messages for an unlocked or unpriced menu are constants in `engine/parts/visit.js`.
+
+**Try it without a screen:** `/engine-preview.html` on test shows every field for sample plans and wires every write to a button. It is a test bench, not a design, and it saves nothing.

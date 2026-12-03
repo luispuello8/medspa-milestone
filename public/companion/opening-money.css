@@ -28,3 +28,12 @@
 .om-why ul{list-style:none;padding:0}
 .om-why li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:4px 0;overflow-wrap:anywhere}
 .om-why li span{text-align:right}
+.om-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:12px}
+.om-actions .om-link{margin:0;min-height:44px}
+.om-edit{border:0;background:#673f50;color:white;border-radius:10px;padding:10px 15px;min-height:44px;font:600 .9rem/1.35 var(--sans);cursor:pointer}
+.om-inputs{display:grid;gap:14px;color:#473d36}
+.om-inputs h2,.om-inputs p{margin:0}
+.om-inputs fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;border:1px solid #ded6c8;border-radius:12px;padding:12px;min-width:0}
+.om-inputs legend{font-weight:600;padding:0 5px;overflow-wrap:anywhere}
+.om-inputs label{display:grid;align-content:end;gap:5px;font-size:.88rem}
+.om-inputs input{box-sizing:border-box;width:100%;min-width:0;min-height:44px;border:1px solid #bdaea4;border-radius:8px;padding:6px 10px;font-size:1rem;background:white;color:inherit}

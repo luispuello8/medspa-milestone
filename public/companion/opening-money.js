@@ -66,24 +66,61 @@
     function fieldsToCheck() {
       const entries = (visit.sharpen || []).filter(item => item.label && item.kind !== 'mix');
       return entries.length ? '<div class="om-gaps"><strong>What to fill in</strong><ul>' +
-        entries.map(item => '<li>' + esc(item.label) + '</li>').join('') + '</ul></div>' : '';
+        entries.map(item => '<li>' + esc(item.kind === 'supply-cost' ? 'Supply cost for ' + item.label : item.kind === 'no-margin' ? 'Review price and supplies for ' + item.label : item.label) + '</li>').join('') + '</ul></div>' : '';
     }
 
-    const reasons = {considering: 'Considering', later: 'For later', unpriced: 'Price needed', 'missing-product': 'Review product'};
+    const reasons = {considering: 'Considering', later: 'For later', draft: 'Draft', 'not-in-vision': 'Outside your vision', unpriced: 'Price or duration needed', 'missing-product': 'Review product'};
     const outside = visit.excluded || [];
     const exclusions = outside.length ? '<details class="om-outside"><summary>Outside this projection (' + outside.length +
       ')</summary><ul>' + outside.map(item => '<li><span>' + esc(item.name) + '</span><small>' +
       esc(reasons[item.reason] || 'Review in My Menu') + '</small></li>').join('') + '</ul></details>' : '';
     const ready = visit.state === 'ready';
-    const fixed = number(visit.fixedMonthly) ? '<p class="om-basis">' + amount(visit.fixedMonthly) + ' in known fixed costs per month</p>' : '';
+    const fixed = number(visit.fixedMonthly) ? '<p class="om-basis">' + amount(visit.fixedMonthly) + ' in known fixed costs per month' +
+      (visit.fixedComplete === false ? '. Your break-even may rise as you add the remaining bills.' : '') + '</p>' : '';
     const body = ready ? breakEven() + fixed + '<ul class="om-treatments">' + visit.treatments.map(treatment).join('') +
       '</ul>' + fieldsToCheck() : '<p class="om-message">' + esc(visit.message) + '</p>' +
         (visit.state === 'incomplete' ? fieldsToCheck() : '');
     return '<section class="om-projection" aria-labelledby="om-heading"><header><p class="om-origin">From My Menu</p>' +
       '<h2 id="om-heading">Opening break-even</h2></header><div class="om-body">' + body +
       (ready || visit.state === 'incomplete' ? exclusions : '') +
-      menuLink + '</div></section>';
+      '<div class="om-actions">' + (ready ? '<button type="button" class="om-edit" data-act="opening-visits">Edit visit mix and supply costs</button>' : '') + menuLink + '</div></div></section>';
   }
 
-  root.MMOpeningMoney = {render};
+  function edit(host) {
+    const g = host.guide(), visit = g.money.visit;
+    if (!host.canWrite() || visit.state !== 'ready') return;
+    const entries = host.openingVisitEntries();
+    const excluded = new Set(visit.excluded.map(item => item.id));
+    const offers = g.vision.offerings.filter(item => !excluded.has(item.id));
+    function field(name, label, value, max, step) {
+      return '<label>' + label + '<input type="number" min="0" max="' + max + '" step="' + step +
+        '" inputmode="' + (step === 1 ? 'numeric' : 'decimal') + '" name="' + name + '" value="' + host.esc(value ?? '') + '"></label>';
+    }
+    const rows = offers.map(item => {
+      const treatment = visit.treatments.find(row => row.id === item.id);
+      const addon = item.kind === 'enhancement';
+      const series = item.kind === 'package' || treatment?.visits > 1;
+      return '<fieldset><legend>' + host.esc(item.label) + '</legend>' +
+        field('sales:' + item.id, addon ? 'Add-ons sold per month' : series ? 'Packages sold per month' : 'Visits per month', entries.sales[item.id], 9999, 1) +
+        field('cost:' + item.id, addon ? 'Supply cost per add-on ($)' : 'Supply cost per visit ($)', entries.supplies[item.id] ?? treatment?.supplies, 100000, 0.01) + '</fieldset>';
+    }).join('');
+    const sheet = host.openSheet('Visit mix and supply costs', '<form class="om-inputs"><h2>Visit mix and supply costs</h2>' +
+      '<p>Enter what supplies cost for one visit. Leave monthly sales blank to see the range, or enter your expected sales for a personal estimate.</p>' +
+      rows + '<button class="mmv-primary" type="submit">Save my numbers</button><button type="button" class="om-link" data-act="close">Cancel</button></form>', true);
+    sheet.querySelector('form').onsubmit = event => {
+      event.preventDefault();
+      const inputs = event.currentTarget.elements;
+      const updates = offers.map(item => {
+        const sales = inputs.namedItem('sales:' + item.id), cost = inputs.namedItem('cost:' + item.id);
+        const row = {id: item.id};
+        if (sales.value !== sales.defaultValue) row.sales = sales.valueAsNumber || 0;
+        if (cost.value !== cost.defaultValue) row.cost = cost.value;
+        return row;
+      }).filter(row => 'sales' in row || 'cost' in row);
+      if (updates.length) host.saveOpeningVisitEntries(updates);
+      host.closeThen(sheet, host.refresh);
+    };
+  }
+
+  root.MMOpeningMoney = {render, edit};
 })(typeof window === 'undefined' ? globalThis : window);
