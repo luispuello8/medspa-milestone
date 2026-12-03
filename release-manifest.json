@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 67,
+      "date": "2026-12-03",
+      "by": "Claude",
+      "title": "Back beside the forward button",
+      "review": "founder",
+      "engine": "1.7.31",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "On each service screen there is a round Back button beside the plum button. It takes you to the service before this one, and from your first service back to the list.",
+        "The plum button still takes you forward."
+      ],
+      "toTest": [
+        "Choose three services. Go forward with the plum button to the second and third. Tap Back twice. You should pass back through each service to the list.",
+        "From your saved vision, adjust a service. Back should return you to your vision."
+      ],
+      "known": []
+    },
+    {
       "build": 66,
       "date": "2026-12-03",
       "by": "Claude",

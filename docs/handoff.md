@@ -1,5 +1,14 @@
 # Handoff log
 
+## Build 67 · Claude: Back beside the forward button (the founder, December 3; no engine change)
+
+The founder, on "Continue to Laser and energy treatments": "why don't I have a back button... I don't like it can go forward but not backward."
+
+- `candle-01.js`: a round Back button (`.mmv-pill-back`, `data-pill-back`) is added beside the Ember button on the service screens (Approach, Facials Discover, a service's Discover). `previousStep()` decides where it leads: the chosen service before this one, the list of services from the first one, or her vision while she is adjusting from it. Its label says where ("Back to Facials").
+- The Ember button itself, its labels and counts are untouched. On phones it gives up 56px of width to Back; on desktop Back sits to its left.
+- Hidden on "What would you love to offer?", where there is nothing before it.
+- 484 tests pass. Walked forward and back at 320, 390, 946x834 and 1280x720.
+
 ## Build 66 · Claude: brands rolled up on each menu line (the founder's My Menu mockups, December 3; no engine change)
 
 The founder sent four My Menu mockups and a brief (visual slide-up treatment builder, Single visit or Package / Series, brand filter over a one-row picker from her vision, enhancement tiles with a shared block or a collapsible pill for 4+, Editing | Complete menu, Candle 02, Money sync). This build is the first slice only, the one that needs no decision.

@@ -190,8 +190,21 @@ function finishedService(v){
 function enterMyMenu(){
  leaveCeremony();host.keep('menu:from-vision',true);exitWorkspace(()=>host.showTab('myMenu'));
 }
+/* Where Back beside the forward button leads: her vision while she adjusts a service from it, otherwise the chosen service
+   before this one, and from the first service the list of services. */
+function previousStep(){
+ if(adjustingService)return {vision:true,label:'Back to my vision'};
+ const list=M.vision().services.filter(s=>s.inVision),here=['facialApproach','facialDiscovery'].includes(stage)?'skin':active;
+ const at=list.findIndex(s=>s.id===here),service=at>0?list[at-1]:null;
+ return {service,label:service?'Back to '+service.name:'Back to services'};
+}
 function updateVisionCount(v){
  if(!workspace)return;
+ const backButton=workspace.querySelector('.mmv-pill-back');
+ if(backButton){
+  backButton.hidden=!['facialApproach','facialDiscovery','discover'].includes(stage);
+  if(!backButton.hidden){const label=previousStep().label;backButton.setAttribute('aria-label',label);backButton.title=label}
+ }
  const button=workspace.querySelector('[data-open-vision].mmv-vision-pill');
  if(!button)return;
  const progress=v.buildProgress;
@@ -285,8 +298,10 @@ function paint(next,id,back=false,keepScroll=false){
   const previewable=['facialApproach','facialDiscovery','discover','define','treatments','service','workspace','ownedChoice','customChoice','model','compare','personalize','products','review','prices','value','menuCategory'].includes(stage);
   if(workspace && !['myMenu','celebrate','offerings'].includes(stage)){
    tag.textContent='';
-   if(!workspace.querySelector('.mmv-vision-pill'))workspace.insertAdjacentHTML('beforeend',C.emberButton('Start my vision','Choose your first service',''));
+   /* Back beside the forward button (the founder, Build 67): she can step to the service before this one, not only onward. */
+   if(!workspace.querySelector('.mmv-vision-pill'))workspace.insertAdjacentHTML('beforeend','<button type="button" class="mmv-pill-back" data-pill-back hidden><span aria-hidden="true">‹</span></button>'+C.emberButton('Start my vision','Choose your first service',''));
   }else{
+   workspace?.querySelector('.mmv-pill-back')?.remove();
    workspace?.querySelector('.mmv-vision-pill')?.remove();
    tag.innerHTML=(savedReview||stage==='celebrate'||stage==='myMenu')?'':collectionEdit?'My collection':previewable?'<button type="button" class="mmv-vision-link" data-vision-preview aria-label="My collection">My collection</button>':'Your vision';
   }
@@ -502,6 +517,11 @@ layer.addEventListener('click',ev=>{
  if(swipedRow && swipedRow.contains(ev.target)){ev.preventDefault();return}
  if(workspace && ev.target.closest('[data-open-vision]')){
   continueOn();return;
+ }
+ if(workspace && ev.target.closest('[data-pill-back]')){
+  const to=previousStep();
+  if(to.vision)paint('offerings','',true);else if(to.service)openService(to.service.id);else paint('define','');
+  root.scrollTo?.(0,0);return;
  }
  if(ev.target.closest('[data-vision-preview]')?.hasAttribute?.('data-vision-preview')){
   const shelfState={batch:1,category:'',layout:'list'};
