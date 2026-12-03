@@ -1,5 +1,9 @@
 # Handoff log
 
+## Build 62 · Responsive discovery shelves
+
+Facials discovery shows eight matching cards at a time on desktop (900 px and up), with count-aware expansion and focus on the first newly shown card. Narrow layouts display every match. The same pattern applies to skincare brands, products and equipment within a maker. ChatGPT updated and released the shared companion entry point. No engine or library change.
+
 ## Build 61 · Create my menu with Ember
 
 The saved vision keeps one left back arrow and one Ember action. The back arrow scrolls and focuses the service list. Create my menu opens the existing menu handoff. Built on Build 60 including its pencil edits. ChatGPT updated and released the shared companion entry point.

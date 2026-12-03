@@ -1398,3 +1398,11 @@ button.fd-filter-icon {flex:none;margin-left:auto;padding:0;cursor:pointer;borde
 @media (prefers-reduced-motion:reduce) {.mmv-status-edit {transition:none;}}
 /* On narrow phones the pencil sits above the check, so it never covers her timing. */
 @media (max-width:379px) {.mmv-status-card > .mmv-status-edit {top:10px;bottom:auto;right:12px;width:34px;height:34px;}.mmv-status-card:has(> .mmv-status-edit) .mmv-status-detail strong {padding-right:40px;}}
+/* The narrow shelf is one filterable list. A desktop page holds two rows of four brands. */
+.fd-section .fd-show-more {display:none;}
+@media (min-width:900px) {
+  .fd-section .fd-page-end ~ :is(.fd-brand,.fd-catalog-card) {display:none;}
+  .fd-section .fd-show-more {display:flex;align-items:center;justify-content:center;gap:10px;width:100%;grid-column:1/-1;min-height:48px;border:1px solid #dacdbd;border-radius:14px;background:#fffcf7;color:#6e4052;font:600 14px var(--sans);cursor:pointer;}
+  .fd-show-more small {color:#6c6058;font:400 13px var(--sans);}
+  .fd-show-more:focus-visible {outline:2px solid #744056;outline-offset:2px;}
+}

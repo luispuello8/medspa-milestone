@@ -8,6 +8,7 @@
   ];
   const kindLabels = { item: 'Other', other: 'Other', enzyme: 'Enzymes', activator: 'Activators', line: 'Individual products', sample: 'Samples', kit: 'Kits', bundle: 'Bundles', cleanser: 'Cleansers', exfoliant: 'Exfoliants', mask: 'Masks', serum: 'Serums', moisturiser: 'Moisturizers', spf: 'SPF', treatment: 'Treatments' };
   const pageSize = 5;
+  const shelfPageSize = 8;
   const typeOrder = ['cleanser','exfoliant','enzyme','mask','serum','moisturiser','spf','treatment','activator','line','other','kit','bundle','sample'];
   const typeRank = key => typeOrder.includes(key) ? typeOrder.indexOf(key) : typeOrder.indexOf('other');
   const isSkincareProduct = item => item.kind === 'product' && ['item','line','sample','kit','bundle'].includes(item.productKind);
@@ -70,6 +71,14 @@
       return '<div class="mmv-content fd-content"><button type="button" class="fd-back fd-back-top" data-v-action="discover-back"><span aria-hidden="true">‹</span> Services</button>' + heading('Facials · Discover', 'How do you envision your facials?', 'Choose an approach to explore. You can switch at any time.') +
         '<div class="fd-paths">' + cards + '</div></div>';
     }
+    function shelfCards(items, limit, render) {
+      return items.map((item,i)=>(i===limit?'<template class="fd-page-end"></template>':'')+render(item)).join('');
+    }
+    function shelfMore(total, shown, noun, command, id='') {
+      if(total<=shown)return '';
+      const next=Math.min(shelfPageSize,total-shown);
+      return '<button type="button" class="fd-show-more" data-v-action="'+command+'" data-v-id="'+e(id)+'" data-shown="'+shown+'"><strong>Show '+next+' more '+noun+(next===1?'':'s')+'</strong><small>'+shown+' of '+total+' shown</small></button>';
+    }
     function skincare(vision, filter, catalog) {
       const skin = model.parts(vision, 'skin')[0];
       const products = catalog.filter(isSkincareProduct);
@@ -90,14 +99,14 @@
       const filters = '<div class="fd-filters">' + brandBar + '<div class="fd-type-options" role="group" aria-label="Filter by product type">' + chips +
         (more ? '<button type="button" class="fd-filter-icon" data-v-action="type-pick" aria-label="More product types"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 7h8m5 0h5M3 17h3m5 0h10"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>' : '') +
         '</div></div>';
-      const limit = filter.batch * pageSize;
-      const brandList = brands.slice(0,limit).map(b => {
+      const limit = filter.batch * shelfPageSize;
+      const brandList = shelfCards(brands,limit,b => {
         const count = products.filter(item => item.brand === b.id).length;
         return '<button type="button" class="fd-brand" data-v-action="facial-brand" data-v-id="' + e(b.id) + '">' +
           components.brandMark(b.name) + '<span class="fd-brand-name">' + mark(b) +
           '<small>' + count + (count === 1 ? ' product' : ' products') + ' · ' + e(b.stale || !b.orderingHint ? 'Confirm ordering terms' : b.orderingHint) +
           '</small></span><span aria-hidden="true">›</span></button>';
-      }).join('');
+      });
       const items = products.filter(item => (!brand || item.brand === brand.id) && (!filter.category || components.productTags(item).includes(filter.category)));
       const browsingBrands = !brand && !filter.category;
       const total = browsingBrands ? brands.length : items.length;
@@ -105,19 +114,19 @@
         (brand ? '<div class="fd-brand-crumb"><button type="button" data-v-action="discover-back"><span aria-hidden="true">←</span> All brands</button><span aria-hidden="true">·</span><strong>'+e(brand.name)+'</strong></div>' : '') +
         (browsingBrands ? (yours.length ? '<div class="fd-yours"><h2>Your products</h2><div class="fd-items">' + yours.map(ownCard).join('') + '</div></div>' : '') +
           '<div class="fd-brands">' + brandList + '</div>' :
-          '<div class="fd-items">' + (items.slice(0,limit).map(catalogCard).join('') ||
+          '<div class="fd-items">' + (shelfCards(items,limit,catalogCard) ||
             '<p>Nothing here yet. Add your own product below.</p>') + '</div>') +
-        (total > limit ? action('See more', 'facial-more') : '') + addOwn(vision, filter, false) + '</section>';
+        shelfMore(total,limit,browsingBrands?'brand':'product','facial-more') + addOwn(vision, filter, false) + '</section>';
     }
     const deviceLimits=new Map();
-    function moreDevices(brand){deviceLimits.set(brand,(deviceLimits.get(brand)||pageSize)+pageSize);}
+    function moreDevices(brand){deviceLimits.set(brand,(deviceLimits.get(brand)||shelfPageSize)+shelfPageSize);}
     function devices(catalog) {
       const systems = catalog.filter(item => item.kind === 'system');
       const brands = [...new Set(systems.map(item => item.brandName))];
       return '<section class="fd-section" aria-label="Facial technology">' + (brands.map(brand => {
-        const items=systems.filter(item=>item.brandName===brand),limit=deviceLimits.get(brand)||pageSize;
-        return '<details class="fd-equipment" data-device-brand="'+e(brand)+'"><summary>' + e(brand) + '</summary><div class="fd-device-list">'+items.slice(0,limit).map(catalogCard).join('')+
-          (items.length>limit?action('See more','facial-device-more',brand):'')+'</div></details>';
+        const items=systems.filter(item=>item.brandName===brand),limit=deviceLimits.get(brand)||shelfPageSize;
+        return '<details class="fd-equipment" data-device-brand="'+e(brand)+'"><summary>' + e(brand) + '</summary><div class="fd-device-list">'+shelfCards(items,limit,catalogCard)+
+          shelfMore(items.length,limit,'device','facial-device-more',brand)+'</div></details>';
       }).join('') || '<p>Equipment research is pending.</p>') + '</section>';
     }
     function discovery(vision, filter) {

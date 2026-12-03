@@ -722,8 +722,8 @@ layer.addEventListener('click',ev=>{
   return;
  }
  if(stage==='facialDiscovery' && cmd==='facial-more'){
-  const rows='.fd-brands > button, .fd-items > article';
-  const previous=page.querySelectorAll(rows).length;
+  const rows='.fd-brands > button, .fd-section > .fd-items > article';
+  const previous=Number(b.dataset.shown);
   filter.batch++;redraw();
   const firstNew=page.querySelectorAll(rows)[previous];
   if(firstNew){
@@ -787,7 +787,7 @@ layer.addEventListener('click',ev=>{
   return;
  }
  if(stage==='facialDiscovery' && cmd==='facial-device-more'){
-  const count=b.parentElement.querySelectorAll('article').length;
+  const count=Number(b.dataset.shown);
   facial.moreDevices(id);redraw();
   const group=Array.from(page.querySelectorAll('[data-device-brand]')).find(el=>el.dataset.deviceBrand===id);
   group?.querySelectorAll('.fd-inspect')[count]?.focus();

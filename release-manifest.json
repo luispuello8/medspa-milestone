@@ -16,6 +16,23 @@
   },
   "builds": [
     {
+      "build": 62,
+      "date": "2026-12-03",
+      "by": "ChatGPT",
+      "title": "Eight desktop cards and the full mobile discovery list",
+      "review": "founder",
+      "engine": "1.7.29",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Facials discovery shows eight cards per desktop batch and the full matching list on phones. Desktop shows how many more cards a tap reveals and how many are in the list."
+      ],
+      "toTest": [
+        "Open Facials on desktop and reveal the next row of brands. On a phone, scroll through all brands and try a product filter."
+      ],
+      "known": []
+    },
+    {
       "build": 61,
       "date": "2026-12-03",
       "by": "ChatGPT",
