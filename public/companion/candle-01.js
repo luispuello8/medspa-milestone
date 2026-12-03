@@ -328,7 +328,7 @@ function paint(next,id,back=false,keepScroll=false){
     litId:'menu',brand:'/images/medspa-milestone-header.png',kicker:'Candle 01 complete',heading:'Your vision is complete.',
     description:'Let’s turn your picks into services your clients can book.',road:host.logic.road(host.guide()),guided:true,
     actions:C.action('Continue to My Menu','ceremony-menu','',{primary:true})+C.action('Stay with my vision','ceremony-stay','',{text:true})
-   }):stage==='offerings'?root.MMFacialDraft.menu(v,C,...visionWorld(v),{workspace:!!workspace,candle:host.candle(v.completionMode==='locked','is-mini')}):stage==='facialApproach'?facial.approach():
+   }):stage==='offerings'?root.MMFacialDraft.menu(v,C,...visionWorld(v),{workspace:!!workspace,practiceName:host.guide().practiceName,candle:host.candle(v.completionMode==='locked','is-mini')}):stage==='facialApproach'?facial.approach():
    stage==='facialDiscovery'?facial.discovery(v,filter):stage==='discover'?facial.serviceDiscovery(v,active,serviceFilter):V.render(stage,v,active,productBrand,modelId,reviewSection,!!collectionEdit,selectionWorkspace);
  if(same&&keepScroll){
   const top=page.scrollTop,rail=page.querySelector('.mmv-rail'),left=rail?.scrollLeft||0,focus=root.document.activeElement;

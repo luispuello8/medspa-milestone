@@ -160,3 +160,5 @@ Candle 01 can use original, unbranded category illustrations labeled “Illustra
 Imagine, Personalize, Collect, Review and Complete are the shared interaction standard. Each decision starts with what the founder wants to do. She opens the evidence when it helps her choose. In Vision she selects services, explores products and equipment, reviews her opening menu and sets or defers her service prices before lighting the candle. Her collection stays available while she works.
 
 Every service in the opening vision, including one for later, contributes once to Ember’s progress after a product or device is saved. The founder’s role informs the requirements reminder in the vision review. She can change her current professional role and practice setup on Today. Completing My Menu reveals the printed menu from the top. Ember’s Unlock to edit reopens it for changes.
+
+The locked service vision is one framed summary of the practitioner’s actual selections. My Menu builds single visits or series from those selections in a drawer. The finished menu groups shared enhancements and hands individual product demand and treatment rates to Money.

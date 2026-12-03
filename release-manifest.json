@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 68,
+      "date": "2026-12-03",
+      "by": "ChatGPT",
+      "title": "Your vision on paper and your finished treatment menu",
+      "review": "founder",
+      "engine": "1.7.32",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "A locked vision shows every choice on one framed page.",
+        "Build single visits and series with products across brands and priced enhancements. Complete the menu to see your rates and product refill forecast in Money."
+      ],
+      "toTest": [
+        "Add two brands to a facial, choose a series and four enhancements, then lock your menu.",
+        "Try shared and individual enhancements. Set monthly sales and uses per container in Money."
+      ],
+      "known": [
+        "Container demand depends on the usage and yield you enter. Optional upgrades are counted separately."
+      ]
+    },
+    {
       "build": 67,
       "date": "2026-12-03",
       "by": "Claude",

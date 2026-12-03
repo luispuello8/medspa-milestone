@@ -77,6 +77,26 @@
     const handoff='<div class="mm-vision-dock">'+
       (locked?'<button type="button" class="mm-unlock-vision" data-v-action="vision-unlock">'+lockIcon+'Unlock to edit</button>':'<button type="button" class="mm-vision-back" data-v-action="define" aria-label="Back to service selection" title="Back to service selection"><span aria-hidden="true">‹</span></button>')+
       '<button type="button" class="mm-menu-forward" data-v-action="'+(locked?'review-menu':'finish-service-vision')+'"><img src="/images/ember/default.svg" alt="" width="38" height="38"><span>'+callToAction+'</span></button></div>';
+    if(locked && state.workspace){
+      const e=c.e;
+      function picks(items,makers,serviceId){
+        const brands=new Map();
+        for(const item of items){
+          const brand=item.brandName||'';
+          if(!brands.has(brand))brands.set(brand,[]);
+          const flagged=snap.flags.some(flag=>flag.id===serviceId && flag.devices.some(device=>device.id===item.id));
+          brands.get(brand).push('<li>'+e(item.name||'Unavailable item')+(flagged?' <button type="button" class="vf-rules" data-v-action="review-requirements" data-v-id="'+e(serviceId)+'">Check state rules</button>':'')+'</li>');
+        }
+        for(const maker of makers)if(!brands.has(maker.name))brands.set(maker.name,[]);
+        return Array.from(brands,([brand,rows])=>(brand?'<h4>'+e(brand)+'</h4>':'')+(rows.length?'<ul>'+rows.join('')+'</ul>':'')).join('');
+      }
+      function group(intent,label){
+        const rows=world.filter(w=>w.service.intent===intent);
+        if(!rows.length)return '';
+        return '<section class="vf-group"><h2>'+label+'</h2>'+rows.map(({service,items,makers=[],deviceDecision})=>'<section data-world="'+e(service.id)+'"><h3>'+e(service.name)+'</h3>'+service.treatments.filter(t=>t.selected).map(t=>'<p>'+e(t.name)+'</p>').join('')+(deviceDecision?'<p>'+e(deviceDecision)+'</p>':'')+picks(items,makers,service.id)+'</section>').join('')+'</section>';
+      }
+      return '<div class="mmv-content vf-wrap"><div class="vf-tools"><span>'+lockIcon+'Vision locked</span><button type="button" data-v-action="vision-unlock">Unlock to edit</button></div><article class="vf-paper"><header class="vf-cover">'+(state.practiceName?'<small>'+e(state.practiceName)+'</small>':'')+'<p>'+state.candle+'Candle 01 · Lit</p><h1>My service vision</h1></header><div class="vf-copy">'+group('open','Opening with')+'<div class="vf-future">'+group('considering','Considering')+group('later','For later')+'</div>'+(other.length?'<section class="vf-group"><h2>Other selections</h2>'+picks(other,[],'')+'</section>':'')+'<div class="vf-seal">'+state.candle+'</div></div></article>'+notes+'<button type="button" class="mm-menu-forward vf-menu" data-v-action="review-menu"><img src="/images/ember/default.svg" width="32" height="32" alt="">My Menu</button></div>';
+    }
     if(finished)return '<div class="mmv-content fa-menu fa-cart fa-finished mm-review">'+header+
       '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Saved service list">'+blocks+extra+notes+
       (usesIllustration?'<small class="fa-pick-caption">Pictures show the type of product, not the product itself.</small>':'')+'</section>'+(locked?'':'<button type="button" class="mm-edit-services" data-v-action="define">+ Add or edit services</button>')+'</div>'+handoff+'</div>';

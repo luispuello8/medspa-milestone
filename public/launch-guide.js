@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.31'; // Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
+  var VERSION = '1.7.32'; // Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var AREA_PACE_DAYS = 14; // how long one open candle usually takes, for the honest read of her opening date (companion.js says "about two weeks each")
   var arr = function (v) { return Array.isArray(v) ? v : []; };
@@ -62,13 +62,14 @@
      estimates. A plan carries the lowest level that can read all of it, in `v`. Every new saved field raises
      FORMAT, and an engine that meets a plan above its own level changes nothing in it: it cannot know what it
      would be throwing away. It still reads what it understands and says the plan is newer (`newerPlan`). */
-  var FORMAT = 6; // 3: her approach on a service, and her collection (1.7.15). 4: her offerings (1.7.16). Both approved by the founder on December 1, 2026.
+  var FORMAT = 7; // 3: her approach on a service, and her collection (1.7.15). 4: her offerings (1.7.16). Both approved by the founder on December 1, 2026.
   // 5: optional upgrades on an offering, bundles, and "Done with menu" (1.7.22), asked for by the founder on December 2, 2026 (docs/contracts/my-menu.md, 8).
   // 6: what she says about her own product (1.7.24): its brand, type, description and her price (docs/contracts/my-menu.md, 9).
   function newer(raw) { var r = obj(raw); return Number.isInteger(r.v) && r.v > FORMAT; }
   function untouched(raw) { return JSON.parse(JSON.stringify(raw)); }
   var OWN_FIELDS = ['brand', 'brandName', 'category', 'tags', 'about', 'amount'];
   function level(p) {
+    if (p.offerings.some(function(o) { return o.seriesVisits || o.customExtras || own(o,"sharedExtras") || arr(o.upgrades).some(function(u){ return own(u,"minutes"); }); })) return 7;
     if (Object.keys(p.collect).some(function (id) { return OWN_FIELDS.some(function (f) { return own(p.collect[id], f); }); })) return 6;
     if (p.vision.menuDoneOn || p.offerings.some(function (o) { return o.kind === 'bundle' || arr(o.upgrades).length > 0; })) return 5;
     if (p.offerings.length) return 4;
@@ -114,9 +115,30 @@
   function normalize(raw) { if (newer(raw)) return untouched(raw); var p = clean(raw); p.v = level(p); return p; }
   /* Format 5: the optional upgrades of one offering. Each names one of its uses, once, with her price for it (or none yet)
      and a short name in her words; they are kept in the order of the uses, so the order she gave the products holds. */
+  // Optional format-7 fields. Existing plans retain their lowest compatible version.
+  function menuDetails(out, input) {
+    if (out.kind !== 'treatment') return;
+    if (own(input,'seriesVisits')) {
+      delete out.seriesVisits;
+      if (Number.isInteger(input.seriesVisits) && input.seriesVisits >= 2 && input.seriesVisits <= 20) out.seriesVisits = input.seriesVisits;
+    }
+    if (own(input,'sharedExtras')) { delete out.sharedExtras; if (typeof input.sharedExtras === 'boolean') out.sharedExtras = input.sharedExtras; }
+    if (own(input,'customExtras')) {
+      var extras = [];
+      arr(input.customExtras).slice(0,24).forEach(function(extra) {
+        if (!extra || !words(extra.name,40)) return;
+        var row = {name:words(extra.name,40)}, price = amount(extra.amount);
+        if (price !== null) row.amount = price;
+        if (Number.isInteger(extra.minutes) && extra.minutes >= 0 && extra.minutes <= 600) row.minutes = extra.minutes;
+        extras.push(row);
+      });
+      delete out.customExtras;
+      if (extras.length) out.customExtras = extras;
+    }
+  }
   function cleanUpgrades(list, uses) {
     var byUse = Object.create(null);
-    arr(list).forEach(function (x) { var u = obj(x); if (arr(uses).indexOf(u.use) < 0 || byUse[u.use]) return; var e = { use: u.use }, a = amount(u.amount), nm = words(u.name, 40); if (a !== null) e.amount = a; if (nm) e.name = nm; byUse[u.use] = e; });
+    arr(list).forEach(function (x) { var u = obj(x); if (arr(uses).indexOf(u.use) < 0 || byUse[u.use]) return; var e = { use: u.use }, a = amount(u.amount), nm = words(u.name, 40); if (a !== null) e.amount = a; if (nm) e.name = nm; if (Number.isInteger(u.minutes) && u.minutes >= 0 && u.minutes <= 600) e.minutes = u.minutes; byUse[u.use] = e; });
     return arr(uses).filter(function (u) { return byUse[u]; }).map(function (u) { return byUse[u]; });
   }
   /* Everything an offering may use: her collection, the products and machines of her preferences, the machines she is
@@ -241,6 +263,7 @@
       var mins = minutes(o.minutes); if (mins !== null) out.minutes = mins;
       var amt = amount(o.amount); if (amt !== null) out.amount = amt;
       out.status = OFFERING_STATUS.indexOf(o.status) >= 0 ? o.status : 'draft';
+      menuDetails(out,o);
       p.offerings.push(out);
     });
     p.capital = amount(r.capital);
@@ -1313,7 +1336,7 @@
         var base = it ? { id: id, name: it.name, kind: it.kind, brand: it.brand || '', brandName: it.brandName || '', category: it.category || '', tags: arr(it.tags).slice(), image: it.image || null, state: it.state, missing: false, unavailable: !!it.unavailable, covered: it.covered || '', need: it.need || '' }
           : { id: id, name: known ? known.name : '', kind: productKey(id) || customKey(id) ? 'product' : 'system', brand: known ? known.brand : '', brandName: known ? known.brandName : '', category: known ? known.category : '', tags: known ? arr(known.tags).slice() : [], image: known ? known.image : null, state: '', missing: true, unavailable: false, covered: '', need: '' };
         base.role = up ? 'optional' : 'included';
-        base.upgrade = up ? { amount: own(up, 'amount') ? up.amount : null, name: up.name || '' } : null;
+        base.upgrade = up ? { ...(own(up,'minutes') ? {minutes:up.minutes} : {}), amount: own(up, 'amount') ? up.amount : null, name: up.name || '' } : null;
         return base;
       });
       var includes = arr(o.includes).map(function (e) {
@@ -1327,7 +1350,7 @@
       var examples = visit ? examplesFor(o.service, visit.id) : [];
       var matched = examples.map(function (g) { var items = g.items.filter(function (x) { return o.minutes === undefined || !x.minutes || Math.abs(x.minutes - o.minutes) <= 15; }); return items.length ? Object.assign({}, g, { items: items }) : null; }).filter(Boolean);
       return { id: o.id, name: o.name || '', label: o.name || fallback, named: !!o.name, service: o.service, kind: o.kind, approaches: arr(o.approaches).slice(), visit: visit ? visit.id : '', visitName: visit ? visit.name : '',
-        uses: uses, includes: includes, minutes: own(o, 'minutes') ? o.minutes : null, amount: own(o, 'amount') ? o.amount : null, status: o.status, on: o.on,
+        uses: uses, includes: includes, ...(o.seriesVisits ? {seriesVisits:o.seriesVisits,seriesAmount:own(o,'amount') ? Math.round(o.amount*100)*o.seriesVisits/100 : null} : {}), ...(own(o,'sharedExtras') ? {sharedExtras:o.sharedExtras} : {}), ...(o.customExtras ? {customExtras:o.customExtras} : {}), minutes: own(o, 'minutes') ? o.minutes : null, amount: own(o, 'amount') ? o.amount : null, status: o.status, on: o.on,
         evidence: matched.length ? { kind: 'examples', groups: matched } : { kind: 'none' }, dependsOn: dependsOn, costing: uncosted ? 'incomplete' : 'known', missing: uses.some(function (u) { return u.missing; }) || includes.some(function (i) { return i.missing; }) };
     });
     // A part of a bundle or package is shown by the label its own offering shows.
@@ -1618,7 +1641,7 @@
     Object.keys(p.steps).forEach(function (k) { delete p.steps[k].who; delete p.steps[k].note; if (!Object.keys(p.steps[k]).length) delete p.steps[k]; });
     /* Her own product: its name, a brand in her words, her description and what she pays are hers. Its type and a catalog brand say nothing about her. */
     Object.keys(p.collect).forEach(function (k) { delete p.collect[k].name; delete p.collect[k].brandName; delete p.collect[k].about; delete p.collect[k].amount; });
-    p.offerings.forEach(function (o) { delete o.name; arr(o.upgrades).forEach(function (u) { delete u.name; }); });
+    p.offerings.forEach(function (o) { delete o.name; arr(o.customExtras).forEach(function(x){x.name='Custom enhancement';}); arr(o.upgrades).forEach(function (u) { delete u.name; }); });
     delete p.blanks.practice_name;
     p.v = level(p);
     return p;
@@ -2086,6 +2109,8 @@
       if (own(src, 'status') && OFFERING_STATUS.indexOf(src.status) >= 0) o.status = src.status;
       // Written in the order a saved plan reads back, so the same write twice is the same plan, byte for byte.
       var ordered = {}; ['id', 'service', 'kind', 'on', 'name', 'approaches', 'visit', 'uses', 'upgrades', 'includes', 'minutes', 'amount', 'status'].forEach(function (key) { if (own(o, key)) ordered[key] = o[key]; });
+      menuDetails(ordered,o);
+      menuDetails(ordered,src);
       p.offerings[p.offerings.indexOf(o)] = ordered;
       touched(p, asOf);
     });
@@ -2241,16 +2266,43 @@
     return { service:service.id, name:service.name, intent:service.intent, title:treatment ? treatment.name : service.name,
       image:(treatment && treatment.image) || service.image, example:example, need:need ? {id:need.id,title:need.title,estimate:need.buy && need.buy.estimate} : null };
   }
+  /* Forecast container demand from individual included products. A series contributes one use per visit.
+     Optional upgrades only consume stock for the explicit extra uses the owner enters. */
+  function refillForecast(vision, sales, yields, optionalUses) {
+    if (!vision.myMenu.locked) return [];
+    var rows = new Map(), byId = new Map(vision.offerings.map(function(o){return [o.id,o];}));
+    function count(value) { return Number.isInteger(value) && value >= 0 && value <= 99999 ? value : 0; }
+    function add(o, n, withIds) {
+      if (!o || !vision.services.some(function(s){return s.id===o.service && s.inVision && s.intent!=='later';})) return;
+      if (o.includes.length) { o.includes.forEach(function(p){ var part=byId.get(p.offering); if(!part || part.kind==='package' || (part.kind==='bundle' && o.kind!=='package'))return; add(part, n*p.qty, arr(p.with).map(function(w){return w.id;})); }); return; }
+      o.uses.forEach(function(u){
+        if (u.kind==='system' || u.missing) return;
+        var row=rows.get(u.id) || {id:u.id,name:u.name,uses:0,optional:false};
+        if (u.role==='optional') row.optional=true;
+        if (u.role!=='optional' || arr(withIds).indexOf(u.id)>=0) row.uses+=n*(o.seriesVisits||1);
+        rows.set(u.id,row);
+      });
+    }
+    vision.offerings.forEach(function(o){add(o,count(obj(sales)[o.id]),[]);});
+    return Array.from(rows.values()).map(function(row){
+      if(row.optional)row.uses+=count(obj(optionalUses)[row.id]);
+      var yieldPerUnit=count(obj(yields)[row.id]);
+      row.units=yieldPerUnit ? Math.ceil(row.uses/yieldPerUnit) : null;
+      return row;
+    });
+  }
   function scenario(input, options) {
-    var offers = built(obj(input)).vision.offerings, visits = obj(obj(options).visits);
+    var vision = built(obj(input)).vision, offers = vision.offerings, visits = obj(obj(options).visits);
+    if(vision.myMenu.locked) offers=offers.filter(function(o){ return !vision.services.some(function(s){return s.id===o.service && s.intent==='later';}); });
     var totalCents = 0, lines = [], unpriced = [];
     offers.forEach(function (offer) {
       if (offer.amount == null) { unpriced.push(offer.id); return; }
       var count = visits[offer.id];
       if (!Number.isInteger(count) || count < 0 || count > 99999) count = 0;
-      var cents = Math.round(offer.amount * 100) * count;
+      var sale = offer.seriesAmount == null ? offer.amount : offer.seriesAmount;
+      var cents = Math.round(sale * 100) * count;
       totalCents += cents;
-      lines.push({ offering: offer.id, label: offer.label, amount: offer.amount, visits: count, revenue: cents / 100 });
+      lines.push({ offering: offer.id, label: offer.label, amount: sale, visits: count, revenue: cents / 100 });
     });
     return { monthly: totalCents / 100, lines: lines, unpriced: unpriced };
   }
@@ -2290,8 +2342,10 @@
     return { completed: g.vision.myMenu.completed, groups: GROUPS.map(function (gr) {
       return { kind: gr[0], title: gr[1], items: offers.filter(function (o) { return o.kind === gr[0]; }).map(function (o) {
         var upgrades = o.uses.filter(function (u) { return u.role === 'optional'; }).map(function (u) { var label = u.upgrade.name || u.name; return { use: u.id, label: label, amount: u.upgrade.amount, text: 'Optional ' + label + (u.upgrade.amount !== null ? ' +' + dollars(u.upgrade.amount) : ''), missing: u.missing }; });
+        arr(o.customExtras).forEach(function(x){ upgrades.push({use:null,label:x.name,amount:x.amount==null?null:x.amount,minutes:x.minutes,text:'Optional '+x.name+(x.amount==null?'':' +'+dollars(x.amount)),missing:false}); });
+        var sale=o.seriesAmount==null?o.amount:o.seriesAmount;
         var parts = o.includes.map(function (i) { return { offering: i.offering, label: i.label, qty: i.qty, with: i.with.map(function (w) { return w.name; }), missing: i.missing, text: i.label + (o.kind === 'package' ? ' × ' + i.qty : '') + (i.with.length ? ' with ' + i.with.map(function (w) { return w.name; }).join(', ') : '') }; });
-        return { id: o.id, kind: o.kind, title: o.label, minutes: o.minutes, amount: o.amount, text: [o.label].concat(o.minutes !== null ? [o.minutes + ' min'] : [], o.amount !== null ? [dollars(o.amount)] : []).join(' · '), upgrades: upgrades, parts: parts, priced: o.amount !== null, missing: o.missing };
+        return { id: o.id, kind: o.kind, title: o.label, minutes: o.minutes, amount: sale, text: [o.label].concat(o.seriesVisits?[o.seriesVisits+' visits']:[],o.minutes !== null ? [o.minutes + (o.seriesVisits?' min/visit':' min')] : [], sale !== null ? [dollars(sale)] : []).join(' · '), upgrades: upgrades, parts: parts, priced: o.amount !== null, missing: o.missing };
       }) };
     }).filter(function (gr) { return gr.items.length; }) };
   }
@@ -2634,5 +2688,5 @@
     };
   }
 
-  return { VERSION: VERSION, FORMAT: FORMAT, newer: newer, fit: oneQuestion(fit), fitAll: oneQuestion(fitAll), relief: oneQuestion(relief), attention: oneQuestion(attention), transition: oneQuestion(transition), discover: oneQuestion(discover), emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, profileOptions: profileOptions, setPlanningProfile: setPlanningProfile, saveVision: saveVision, completeServiceVision: completeServiceVision, unlockServiceVision: unlockServiceVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setApproaches: setApproaches, collect: collect, collectState: collectState, setOffering: setOffering, removeOffering: removeOffering, offeringState: offeringState, useInOffering: useInOffering, completeMenu: completeMenu, unlockMenu: unlockMenu, menuPreview: oneQuestion(menuPreview), addOnOptions: oneQuestion(addOnOptions), suggestions: oneQuestion(suggestions), acceptSuggestion: acceptSuggestion, dependents: oneQuestion(dependents), assessmentPreview: oneQuestion(assessmentPreview), scenario: oneQuestion(scenario), setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: oneQuestion(preview), previewOpening: oneQuestion(previewOpening), setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
+  return { VERSION: VERSION, FORMAT: FORMAT, newer: newer, fit: oneQuestion(fit), fitAll: oneQuestion(fitAll), relief: oneQuestion(relief), attention: oneQuestion(attention), transition: oneQuestion(transition), discover: oneQuestion(discover), emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, profileOptions: profileOptions, setPlanningProfile: setPlanningProfile, saveVision: saveVision, completeServiceVision: completeServiceVision, unlockServiceVision: unlockServiceVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setApproaches: setApproaches, collect: collect, collectState: collectState, setOffering: setOffering, removeOffering: removeOffering, offeringState: offeringState, useInOffering: useInOffering, completeMenu: completeMenu, unlockMenu: unlockMenu, refillForecast: refillForecast, menuPreview: oneQuestion(menuPreview), addOnOptions: oneQuestion(addOnOptions), suggestions: oneQuestion(suggestions), acceptSuggestion: acceptSuggestion, dependents: oneQuestion(dependents), assessmentPreview: oneQuestion(assessmentPreview), scenario: oneQuestion(scenario), setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: oneQuestion(preview), previewOpening: oneQuestion(previewOpening), setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
 });

@@ -1172,7 +1172,25 @@
     var amount = c.kind === 'unknown' || c.kind === 'expired' ? '<span class="m-amt is-unknown">Unknown</span>' : '<span class="m-amt">' + (c.value != null ? money2(c.value) : '') + (c.monthly ? '<small>' + money2(c.monthly) + '/mo</small>' : '') + '</span>';
     return '<button type="button" class="m-line" data-act="need" data-v="' + esc(n.id) + '">' + thumb(rec, n.art) + '<span class="c-row-main"><strong>' + esc(n.name || n.title) + '</strong><small>' + esc(n.title) + ' · ' + esc(c.kind === 'estimate' ? 'your estimate' : c.kind === 'paid' ? 'paid' : c.kind === 'listed-paid' ? 'ordered, counted at the listed price' : c.kind === 'quote' ? 'supplier quote' : c.kind === 'listed' ? (c.partial ? 'partial listed cost' : c.stale ? 'listed price, check again' : 'listed price') : c.kind === 'expired' ? 'quote expired' : 'needs a quote') + '</small></span>' + amount + '</button>';
   }
-  var menuVisits = {};
+  var menuVisits = state.sim.menuSales || {};
+  function productForecast(v) { return G.refillForecast(v,menuVisits,state.sim.containerYields,state.sim.extraProductUses); }
+  function refillLabel(row) {
+    return row.uses+' uses · '+(row.units==null?'Enter yield for container count':row.units+' container'+(row.units===1?'':'s')+' needed');
+  }
+  function refillCard(v) {
+    var rows=productForecast(v);
+    if(!rows.length)return '';
+    function field(id,key,label,value){
+      return '<label>'+label+'<input type="number" min="'+(key==='yield'?'1':'0')+'" max="99999" step="1" inputmode="numeric" data-refill="'+key+'" data-product="'+esc(id)+'" value="'+(Number.isInteger(value)?value:'')+'"></label>';
+    }
+    return '<details class="c-card md-refills"><summary>Monthly product refills</summary><p>One use per treatment visit. Enter your uses per container to estimate monthly demand.</p>'+rows.map(function(r){
+      return '<section><strong>'+esc(r.name)+'</strong>'+field(r.id,'yield','Uses per container',(state.sim.containerYields||{})[r.id])+(r.optional?field(r.id,'optional','Optional add-on uses this month',(state.sim.extraProductUses||{})[r.id]):'')+'<output data-refill-output="'+esc(r.id)+'">'+refillLabel(r)+'</output></section>';
+    }).join('')+'</details>';
+  }
+  function updateRefills(root){
+    var rows=new Map(productForecast(guide().vision).map(function(r){return [r.id,r];}));
+    root.querySelectorAll('[data-refill-output]').forEach(function(el){var r=rows.get(el.dataset.refillOutput);if(r)el.textContent=refillLabel(r);});
+  }
   function revenueCard(vision) {
     if (!vision.offerings.length) return '';
     var result = G.scenario(engineInput(), {visits: menuVisits});
@@ -1201,7 +1219,7 @@
       '<p class="m-big"><span data-out="big" data-n="0"></span><small data-out="bigLabel"></small></p><div class="m-bar" data-out="bar" aria-hidden="true"></div><div class="m-legend" data-out="legend"></div><div class="m-gaps" data-out="gaps"></div></section>' +
       window.MMVisionMoney.overview(host,g) + (g.vision.saved ? '<button type="button" class="p-add" data-act="vision">Edit my vision</button>' : '') + budgetNotices(g) + (notes.length ? '<section class="t-block"><h2>Worth a look</h2><div class="t-list">' + notes.map(insightRow).join('') + '</div></section>' : '') +
       (g.vision.lockedRates.length ? '<section class="c-card m-month"><header class="c-card-head"><h2>Locked menu rates</h2></header>'+g.vision.lockedRates.map(function (r) { return '<p class="m-sub"><span>'+esc(r.name)+'<small>'+money2(r.amount)+' per visit · '+r.minutes+' min</small></span><b>'+money2(r.hourly)+'/hr</b></p>'; }).join('')+'<p class="c-fine">Gross treatment rates before supplies and overhead.</p></section>' : '') +
-      revenueCard(g.vision) +
+      revenueCard(g.vision) + refillCard(g.vision) +
       '<section class="c-card m-plan"><header class="c-card-head"><h2>Your purchases</h2><button type="button" class="c-text" data-act="tab" data-v="build">Open my list</button></header>' + (plan || '<p class="c-muted m-empty">Nothing yet. Choose items from your opening list and they appear here: planned first, then quoted, then spent.</p>') + '</section>' +
       '<section class="c-card m-month"><header class="c-card-head"><h2>Each month</h2></header><p class="m-big is-small"><span data-out="monthly" data-n="0"></span><small data-out="monthlyLabel"></small></p>' +
       b.subscriptions.map(function (sub) { return '<p class="m-sub">' + vmark(sub.need.product.record) + '<span>' + esc(sub.need.product.record.vendor) + '<small>' + esc(sub.need.title) + ', from your plan</small></span><b>' + money2(sub.monthly) + '</b></p>'; }).join('') +
@@ -1252,9 +1270,17 @@
   }
   function onMoneyInput(e) {
     var t = e.target, root = stage.querySelector('.m-money'); if (!root || !root.contains(t)) return;
+    if(t.hasAttribute('data-refill')){
+      if(!t.validity.valid)return;
+      var key=t.dataset.refill==='yield'?'containerYields':'extraProductUses';
+      var values=state.sim[key]||(state.sim[key]={});
+      if(t.value==='')delete values[t.dataset.product];else values[t.dataset.product]=t.valueAsNumber;
+      save(true);updateRefills(root);return;
+    }
     if (t.hasAttribute('data-menu-visits')) {
       var output = root.querySelector('[data-menu-revenue]');
       menuVisits[t.dataset.menuVisits] = t.validity.valid ? t.valueAsNumber || 0 : 0;
+      state.sim.menuSales=menuVisits;save(true);updateRefills(root);
       output.textContent = root.querySelector('[data-menu-visits]:invalid') ? 'Enter a whole number from 0 to 99,999' : money2(G.scenario(engineInput(), {visits: menuVisits}).monthly);
       return;
     }
