@@ -16,34 +16,62 @@
   },
   "builds": [
     {
-      "build": 84,
+      "build": 85,
       "date": "2026-12-03",
       "by": "Claude",
-      "title": "Today's staircase is your four candles",
+      "title": "Today's four candles stand on the staircase",
       "review": "founder",
-      "engine": "1.8.3",
+      "engine": "1.8.4",
       "guide": "2026-12-03.guide.26",
       "library": "2026-12-03.library.17",
       "whatsNew": [
-        "Today's staircase now shows your four candles: Services, My Menu, Money and My Milestone. Same look and same movement, four steps instead of seven.",
-        "The card under it is about the candle you are on: the first one that is not lit. A candle you have started burns low and says Continue.",
-        "Tap a candle to open that part of your plan. The star opens your opening date.",
+        "Today's four candles now stand on the staircase: Services, My Menu, Money and My Milestone. Same look and same movement, four steps in place of seven.",
+        "The card under the staircase is about the candle you are on: the first one that is not lit. A candle you have started burns low and says Continue.",
+        "Tap a candle to open that part of your plan. The star and the pace pill open your opening date.",
         "A candle that opens again, such as an unlocked menu or numbers that changed, becomes the one you are on again.",
-        "The plain Your four candles strip is gone. The staircase does that job.",
-        "Service Safety says what it is: a guide to support you, not legal advice. For what your practice must do, it sends you to your state's law and your state board. Part 2 is now called Licenses & credentials."
+        "Everything else from Build 84 is here as it was built: the top line with Foundation and your target date, your week card, your Blueprint, the Money ledger and saved plans.",
+        "Service Safety says what it is: a guide to support you, not legal advice. For what your practice must do, it sends you to your state's law and your state board. Part 2 is now called Licenses & credentials.",
+        "A saved plan always opens and saves, even when its copy into the new practice tables cannot be written."
       ],
       "toTest": [
-        "Open Today on your phone. Four steps, with Start here on Services.",
+        "Open Today on your phone. Four steps, with Start here or Continue on the candle you are on.",
         "Tap each candle. It opens Services, My Menu, Money and My Milestone.",
         "Complete your vision and your menu, then come back to Today. Two candles are lit and the card is about Money.",
-        "Unlock your menu and come back. The card is about My Menu again.",
+        "Open your saved plan from your email link, change something and reload. It is still there.",
         "Open My Milestone, then Service Safety, and read the top line."
       ],
       "known": [
+        "Build 84 drew the four candles as a plain row. That row is still in the code, not shown. Tell Claude if you prefer it to the staircase.",
+        "The test site's database has the new practice tables from Build 84. The app's database does not, and the app stays on its own build.",
         "The seven-step road is still there under Milestone journey, at the bottom of My Milestone.",
-        "Below the staircase, Today still shows the three shortcut cards, Prepared for you, Worth a look and Already behind you from the earlier Today. Tell Claude which to keep.",
         "You cannot add your own task yet. That, and continuing items after My Milestone starts, are noted for a later build.",
         "The ten safety habits from Build 83 still wait for a second review."
+      ]
+    },
+    {
+      "build": 84,
+      "date": "2026-12-03",
+      "by": "ChatGPT",
+      "title": "Four blocks on Today, traceable Money and practice-scoped saved plans",
+      "review": "founder",
+      "engine": "1.8.3",
+      "guide": "2026-12-03.guide.25",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Today has four blocks, editable Foundation and date pills, one current-week card and direct Blueprint export.",
+        "Money separates opening costs, recurring bills and menu contribution. Expand a category to trace each amount and view receipts.",
+        "Assigned tasks export individually to a calendar file or Google Calendar. The Blueprint downloads as a multipage PDF.",
+        "Saved plans keep their D1 identity and gain practice memberships, domain records and an audit trail."
+      ],
+      "toTest": [
+        "Assign the recommended task, export it, confirm it was added, and change its date.",
+        "Open Monthly, expand a bill, enter a quote and record a payment. Unlock and relock a menu, then check the receipts.",
+        "Use a personal plan to request a sign-in link and open the Blueprint. Test the PDF on a phone."
+      ],
+      "known": [
+        "Apply D1 migration 0005 on staging before deploying the Worker. Live email, payment-provider delivery and device-specific share sheets require an integration check.",
+        "Calendar export is a snapshot. Synced means the founder confirmed adding that version of the event.",
+        "Existing verified-plan privacy and checkout gates still apply. Membership enforcement is available in the Worker; invitations are future work."
       ]
     },
     {

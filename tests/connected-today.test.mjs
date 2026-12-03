@@ -371,7 +371,7 @@ test('the Blueprint is her plan, never a promise: no lender language, estimates 
   const g = guide(p), text = G.blueprintText(input(p));
   assert.match(g.blueprint.disclaimer, /not been audited/); assert.match(g.blueprint.disclaimer, /not financial or legal advice/);
   assert.doesNotMatch(text, /lender|investor|guarantee|bank-ready|complian|approved|certified/i);
-  assert.equal(line(g, 'money', 'Of which your own estimates').amount, 400);
+  assert.equal(line(g, 'money', 'Your estimates outside verified costs').amount, 400);
   assert.doesNotMatch(text, /undefined|null|NaN|\[object/);
   assert.doesNotMatch(text, /—/);
   // The text is the same model, line for line.

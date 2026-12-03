@@ -222,7 +222,7 @@ function makeGuide(source,pageOf){
  function begin(p,continued){
   current=p;page={stream:'',links:[]};pages.push(page);if(!continued&&p.id)starts[p.id]=pages.length;
   rect(0,0,612,792,G.paper);rect(0,736,612,56,G.band);rect(0,733,612,3,'0.929 0.847 0.808');
-  emblem(L,750,1,'0.627 0.451 0.165');txt('Medspa Milestone',L+52,755,15.5,'T',C.ink);right('Your personal guide',R,757,8.6,'B',C.ink);
+  emblem(L,750,1,'0.627 0.451 0.165');txt('Medspa Milestone',L+52,755,15.5,'T',C.ink);right(model.documentLabel||'Your personal guide',R,757,8.6,'B',C.ink);
   y=704;
   if(p.type==='cover')return;
   txt(String(p.kicker||'').toUpperCase(),L,y,8.2,'B',G.sage);y-=38;
@@ -332,6 +332,7 @@ function makeGuide(source,pageOf){
   pg.stream+=textCommand(String(model.owner||'YOUR PRACTICE').toUpperCase(),L,44,7.8,'B',G.sage);
   var count=String(i+1).padStart(2,'0')+'  /  '+String(pages.length).padStart(2,'0');
   pg.stream+=textCommand(count,R-width(count,8.4,'R'),44,8.4,'R',C.muted);
+  if(model.footerNote)pg.stream+=textCommand(model.footerNote,L,30,7.4,'R',C.muted);
  });
  if(JSON.stringify(starts)!==JSON.stringify(pageOf)&&!pageOf.__second){starts.__second=true;return makeGuide(source,starts);}
  return assemble(pages,{title:model.title||'Your personal opening guide',templateVersion:model.templateVersion||'guide-1',planHash:''});

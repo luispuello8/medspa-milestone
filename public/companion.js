@@ -129,6 +129,7 @@
   }
   var state = load();
   var guideEntry = /[?&]from=(assessment|guide)(?:&|$)/.test(location.search);
+  if (!real && !new URLSearchParams(location.search).has('sample')) { location.replace('/assessment'); return; }
   if (guideEntry && !real) { location.replace('/assessment'); return; }
   if (guideEntry) tab = 'openingGuide';
   var ui = (function () { try { var u = JSON.parse(localStorage.getItem(UI_KEY)); if (u && typeof u === 'object') return { resume: u.resume && typeof u.resume === 'object' ? u.resume : {}, kept: u.kept && typeof u.kept === 'object' ? u.kept : {}, swiped: !!u.swiped, sky: u.sky === 'day' || u.sky === 'dusk' ? u.sky : '' }; } catch (e) { /* first visit */ } return { resume: {}, kept: {}, swiped: false, sky: '' }; })();
@@ -140,6 +141,7 @@
      everything in it, so it writes nothing over it and asks her to reload. */
   var outdatedTold = false, changedInAnotherTab = false;
   function outdated() {
+    if(online?.role==="advisor"){toast("This practice is read-only.");return true;}
     var newer = false;
     try { var p = real ? readPlan() : null; newer = !!(G.newer && ((p && p.work && G.newer(p.work.guide)) || G.newer(state.guide))); } catch (e) { newer = false; }
     if (newer && !outdatedTold) { outdatedTold = true; toast('Your plan was saved by a newer version. Reload to keep working.', 'Reload', function () { location.reload(); }); }
@@ -225,34 +227,8 @@
 
   /* ---------- Today: what she needs to know, and what we prepared ---------- */
   function todayView() {
-    var g = guide(), shop = g.shop, b = g.money, r = C.road(g), hour = new Date().getHours(), n = g.next;
-    var name = state.firstName ? ', ' + esc(state.firstName) : '';
-    var room = plannable(shop), hand = room.filter(inHand).length, planned = room.filter(inPlan).length, owned = room.filter(function (q) { return q.state === 'owned'; });
-    var options = 0; room.forEach(function (q) { options += q.products.filter(function (p) { return p.price.kind !== 'quote'; }).length; });
-    var prep = [];
-    prep.push({ art: 'room', kicker: 'Your opening list', title: !room.length || !options ? 'Explore your opening needs' : hand + planned > owned.length ? hand + ' in hand, ' + planned + ' in your plan' : 'Review your opening list', text: !room.length || !options ? 'Your current service plans do not have a checked-price room comparison yet. You can review what is known without committing to a purchase.' : 'Built for ' + serviceWords(shop) + '. ' + (owned.length ? 'You already have ' + owned.map(function (q) { return lower(q.title); }).join(' and ') + ', so nothing to buy there. ' : '') + options + ' options with checked prices.', meta: 'Open my list', act: 'tab', v: 'build' });
-    prep.push(b.capital === null
-      ? { art: 'coins', kicker: 'Your money', title: 'What can you invest?', text: 'Tell us once. We keep count as you plan, and an unknown price is never counted as zero.', meta: 'Add my amount', act: 'tab', v: 'money' }
-      : { art: 'coins', kicker: 'Your money', title: (b.left < 0 ? money(-b.left) + ' over' : money(b.left) + ' left') + ' after your plan', text: money(b.actualPaid) + ' paid, ' + money(b.known) + ' in known costs' + (b.unpriced.length ? ', plus ' + b.unpriced.length + ' waiting on a quote.' : '.'), meta: b.complete ? 'Every item has a price' : 'Not complete yet', act: 'tab', v: 'money' });
-    var prepHtml = '<ol class="t-prep">' + prep.map(function (p, i) {
-      return '<li style="--i:' + i + '"><span class="t-node' + (i === 0 ? ' is-on' : '') + '" aria-hidden="true"></span><button type="button" class="t-card' + (i === 0 ? ' is-lead' : '') + '" data-act="' + p.act + '" data-v="' + esc(p.v || '') + '"><span class="t-card-copy"><small>' + esc(p.kicker) + '</small><strong>' + esc(p.title) + '</strong><span>' + esc(p.text) + '</span><em>' + esc(p.meta) + (i === 0 ? ' <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' : '') + '</em></span><span class="t-art">' + (p.photo || art(p.art)) + '</span></button></li>';
-    }).join('') + '</ol>';
-
-    var notes = insights(g);
-    var watch = notes.length ? '<section class="t-block"><h2>Worth a look</h2><div class="t-list">' + notes.map(insightRow).join('') + '</div></section>' : '';
-
-    var done = []; g.areas.forEach(function (a) { a.steps.forEach(function (s) { if (s.fromAssessment) done.push(s); }); });
-    var lit = g.candles.filter(function (c) { return c.state === 'lit'; }).map(function (c) { return { name: c.label }; });
-    var got = shop.needs.filter(function (q) { return q.state === 'received'; });
-    var wins = lit.map(function (s) { return '<span class="t-win is-lit">' + candle(true, 'is-mini') + esc(s.name) + ' lit</span>'; })
-      .concat(done.length ? ['<span class="t-win">' + TICK + C.word(done.length) + ' ' + C.plural(done.length, 'step') + ' done from your answers</span>'] : [])
-      .concat(owned.map(function (q) { return '<span class="t-win">' + TICK + esc(q.title) + ' already yours</span>'; }))
-      .concat(got.map(function (q) { return '<span class="t-win">' + TICK + esc(q.title) + ' received</span>'; }));
-    var behind = wins.length ? '<section class="t-block"><h2>Already behind you</h2><div class="t-wins">' + wins.join('') + '</div></section>' : '';
-    var demo = real ? '' : '<a class="t-demo" href="/assessment"><span><strong>This is Emma, a made-up example.</strong> Take the assessment and this becomes your own plan.</span>' + OUT + '</a>';
-
-    return '<div class="t-today mm-shell-page"><header class="mm-shell-greeting"><p class="t-kicker">' + C.greeting(hour) + name + '</p><p>A little closer to your dream.</p></header>' + sceneBlock(g, r, 'today') + window.MMCompanionRoad.shortcuts(g.vision.saved) + demo +
-      window.MMWeekDesk.card(host,g) + window.MMConnected.blueprintCard(g) + '<section class="t-block"><h2>Prepared for you</h2>' + prepHtml + '</section>' + watch + behind + '</div>';
+    const name = state.firstName ? ', ' + state.firstName : '';
+    return window.MMConnected.today(guide(), C.greeting(new Date().getHours()) + name);
   }
   /* One honest sentence about where she is. */
   function companionLine(g, r) {
@@ -277,20 +253,7 @@
   /* ---------- Journey: the road itself ---------- */
   function sceneBlock(g, r, page) {
     var dateLabel = g.openingAssumed ? 'Set your opening date' : 'Target: ' + fmt(g.openingDate, 'long');
-    if (page === 'today') return candleScene(g, dateLabel);
     return window.MMCompanionRoad.render(r, g.next ? nextPrep(g, g.next) : null, { page: page || 'journey', dateLabel: dateLabel });
-  }
-  /* Today's staircase is the four candles (the founder, December 3): the same scene on four tiers. The engine says
-     which candle she is on and gives every word (guide.candles, guide.candleFocus); nothing is worked out here.
-     The seven-step road is still the Milestone journey tab. */
-  function candleScene(g, dateLabel) {
-    var f = g.candleFocus, icon = { services: 'menu', menu: 'mymenu', money: 'money', milestone: 'milestone' };
-    var road = { lit: f.lit, total: f.total, star: { id: 'opening', state: f.candle ? '' : 'lit', note: dateLabel },
-      stairs: g.candles.map(function (c) { return { id: c.id, name: c.label, n: c.n, icon: icon[c.id], status: c.status, state: c.state === 'lit' ? 'lit' : c.current ? 'next' : 'open', started: c.state === 'ember', hint: c.current ? f.hint : '' }; }) };
-    var card = { kicker: f.kicker, title: f.title, text: f.text, meta: f.cta, v: f.candle };
-    // Services opens the way this card always opened it; the other candles open their tab; with all four lit, her Blueprint.
-    if (!f.candle) card.cx = 'blueprint'; else if (f.candle === 'services') { card.act = 'menu'; card.v = ''; } else card.cx = 'candle';
-    return window.MMCompanionRoad.render(road, card, { page: 'today', dateLabel: dateLabel, four: true, hint: f.tap });
   }
   function journeyView() {
     var g = guide(), r = C.road(g);
@@ -1373,7 +1336,7 @@
     if (!real || !window.fetch) { online.state = 'off'; return; }
     planApi('GET').then(function (r) {
       if (r.status !== 200 || !r.body.snapshot) return setOnline('off');
-      online.planId = r.body.planId; online.revision = r.body.revision; online.snapshot = r.body.snapshot;
+      online.role=r.body.role; online.planId = r.body.planId; online.revision = r.body.revision; online.snapshot = r.body.snapshot;
       if (!C.sameFounder(r.body.snapshot.answers, state.answers)) return setOnline('other');
       if (r.body.access === 'free-saved') return setOnline('free');
       var theirs = JSON.stringify(G.shareable((r.body.snapshot.work || {}).guide)), mine = JSON.stringify(G.shareable(state.guide));
@@ -1598,13 +1561,11 @@
   }
 
   /* ---------- shell ---------- */
-  function syncMenuTab(saved) {
-    var slot = document.querySelector('.c-nav [data-menu-slot]');
-    var destination = saved ? 'myMenu' : 'build';
-    if (slot.dataset.v === destination) return;
-    slot.dataset.v = destination;
-    slot.querySelector('span').textContent = saved ? 'My Menu' : 'Build';
-    slot.querySelector('svg').innerHTML = saved ? '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>' : '<path d="M4 12h16v2H4zM4 13 2 9M9 14v5h6v-5M6 21h12"/>';
+  function syncMenuTab() {
+    var slot=document.querySelector('.c-nav [data-menu-slot]');
+    if(slot.dataset.v==='myMenu')return;
+    slot.dataset.v='myMenu';slot.querySelector('span').textContent='My Menu';
+    slot.querySelector('svg').innerHTML='<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>';
   }
   var servicesEntry;
   function refreshIntroBudget() {
@@ -1651,9 +1612,10 @@
   }
   function render() {
     var current = guide();
-    syncMenuTab(current.vision.saved);
+    syncMenuTab(current.vision.saved || tab === 'today' || tab === 'myMenu');
     window.MMConnected.header(host,current);
     if (tab === 'openingGuide' && real) stage.innerHTML=openingGuideView();
+    else if (tab === 'myMenu' && !current.vision.saved) stage.innerHTML = '<section class="cx-page"><h1>My Menu</h1><p>Choose your opening services to start your menu.</p><button class="cx-button" data-act="tab" data-v="services">Choose my services</button></section>';
     else if (tab === 'services' || tab === 'myMenu') {
       var workspace = document.createElement('section');
       workspace.className = 'mm-services';
@@ -1664,21 +1626,9 @@
       window.MMCompanionFlows.candle01(host, tab === 'myMenu' ? 'myMenu' : servicesEntry, workspace);
       servicesEntry = undefined;
     } else if (tab === 'milestone') stage.innerHTML = window.MMConnected.screens.milestone(current);
-    else stage.innerHTML = tab === 'money' ? moneyView() : tab === 'build' ? buildView() : tab === 'journey' ? journeyView() : tab === 'practice' ? practiceView() : todayView();
-    if (tab === 'today') {
-      var profile = guide().profile, choices = G.profileOptions;
-      var button = document.createElement('button');
-      button.type = 'button'; button.className = 'mm-profile-edit'; button.dataset.act = 'planning-profile';
-      /* A profile picture she taps to change her role or practice (the founder, Build 54), beside her greeting. The words are in its label and its sheet. */
-      var words = choices.role[profile.role] + ' · ' + choices.team[profile.team];
-      button.innerHTML = '<span class="mm-profile-pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="9" r="3.6"/><path d="M4.8 20c.9-3.6 3.7-5.4 7.2-5.4s6.3 1.8 7.2 5.4"/></svg></span>';
-      button.title = words;
-      button.setAttribute('aria-label', 'Your profile: ' + words + '. Change');
-      (stage.querySelector(".mm-shell-greeting") || stage).prepend(button);
-      stage.lastElementChild.insertAdjacentHTML('beforeend', '<button class="p-add mm-journey-link" type="button" data-act="tab" data-v="milestone">View milestone plan ' + CHEV + '</button>');
-    }
+    else stage.innerHTML = tab === 'money' ? window.MMConnected.money(current) : tab === 'build' ? buildView() : tab === 'journey' ? journeyView() : tab === 'practice' ? practiceView() : todayView();
     doc.dataset.tab = tab;
-    if (tab === 'money') paintMoney();
+
     if (tab === 'journey' && !arrived) after(1700, function () { arrived = true; var s = stage.querySelector('.c-scene'); if (s) s.classList.add('is-settled'); });
     document.querySelectorAll('.c-nav button').forEach(function (b) { if (b.dataset.v === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     movePill();
@@ -1688,7 +1638,7 @@
       stage.firstElementChild._refreshServices();
       return;
     }
-    var y = window.scrollY, focus = document.activeElement && document.activeElement.name; if (tab === 'money' && document.activeElement?.matches('input') && stage.contains(document.activeElement)) { paintMoney(); return; } render(); window.scrollTo(0, y); if (focus) { var again = stage.querySelector('[name="' + focus + '"]'); if (again) again.focus(); } }
+    var y = window.scrollY, focus = document.activeElement && document.activeElement.name;  render(); window.scrollTo(0, y); if (focus) { var again = stage.querySelector('[name="' + focus + '"]'); if (again) again.focus(); } }
   function movePill() {
     var nav = document.querySelector('.c-nav'), on = nav.querySelector('[aria-current]'); if (!on) { nav.style.setProperty('--w', '0px'); return; }
     nav.style.setProperty('--x', on.offsetLeft + 'px'); nav.style.setProperty('--w', on.offsetWidth + 'px');
@@ -1714,6 +1664,7 @@
      See docs/contracts/candle-01.md. */
   var host = {
     G: G, knowledge: GK, logic: C, syncMenuTab: syncMenuTab, reduceMotion: reduce,
+    saveFile: saveFile, offerCloudSave: () => real && !online.planId,
     guide: guide, today: today, editProfile: editPlanningProfile,
     downloadBlueprint: () => saveFile(G.blueprintText(engineInput()), "text/plain;charset=utf-8", "launch-blueprint.txt"),
     openWeekItem: function (id) {
@@ -1726,9 +1677,9 @@
     downloadWeekCalendar: function () { saveFile(G.calendarFile(engineInput()), 'text/calendar', 'my-launch-dates.ics'); },
     openingVisitEntries: function () {
       var saved = state.guide.ext?.visit || {};
-      return {sales: copy(Object.keys(saved.mix || {}).length ? saved.mix : state.sim?.menuSales || {}), supplies: copy(saved.supplies || {})};
+      return {period:saved.period||'month',sales: copy(Object.keys(saved.mix || {}).length ? saved.mix : state.sim?.menuSales || {}), supplies: copy(saved.supplies || {})};
     },
-    saveOpeningVisitEntries: function (updates) {
+    saveOpeningVisitEntries: function (updates,period) {
       if (outdated()) return;
       var current = guide();
       if (current.money.visit.state !== 'ready') return;
@@ -1743,10 +1694,10 @@
             changedSales = true;
           }
         });
-        if (!changedSales) return plan;
+        if (!changedSales && period===host.openingVisitEntries().period) return plan;
         // The engine reads this older field when its current mix is empty.
         if (state.sim?.menuSales) state.sim.menuSales = copy(sales);
-        return G.setVisitMix(plan, GK, sales);
+        return G.setVisitMix(plan, GK, sales,period);
       });
     },
     discover: query => G.discover(engineInput(),query),

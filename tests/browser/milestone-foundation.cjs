@@ -22,12 +22,12 @@ async function check(browser,width,f) {
     await page.goto(origin+'/companion?sample=1');await page.locator('.cinema-staircase.is-four').waitFor();
     let plan=f.G.setBuy(f.lockedMenu(),f.K,'microderm-device',{status:'ordered',paid:784,ref:'PROOF-80'},f.D);
     await page.evaluate(({plan,answers})=>{const k='mm-companion-sample-v2',s=JSON.parse(localStorage.getItem(k));s.guide=plan;s.answers=answers;localStorage.setItem(k,JSON.stringify(s));},{plan,answers:f.A()});await page.reload();
-    // Today's staircase is the four candles, and the plain strip is gone. The card under it is about the candle she is on.
-    assert.equal(await page.locator('.cinema-staircase.is-four .cinema-tier').count(),4);assert.equal(await page.locator('.cx-workspaces').count(),0);
-    const focus=(await read()).candleFocus;assert.equal(await page.locator('.cinema-tier.is-current').count(),focus.candle?1:0);
+    // Today's four candles stand on the staircase, and the plain row is not drawn. The card under it is about the candle she is on.
+    assert.equal(await page.locator('.th-home .cinema-staircase.is-four .cinema-tier').count(),4);assert.equal(await page.locator('.cx-workspaces').count(),0);
+    const focus=(await page.evaluate(()=>MMCompanionHost.guide())).candleFocus;assert.equal(await page.locator('.cinema-tier.is-current').count(),focus.candle?1:0);
     assert.match(await page.locator('.cinema-next').innerText(),new RegExp(focus.title.replace(/[.?]/g,'.')));
     assert.match(await page.locator('.road-intro').innerText(),new RegExp('^'+focus.lit+' of 4 candles lit'));
-    await page.locator('.cx-pill').click();await top().locator('[data-foundation-field="region"]').click();
+    await page.locator('.th-pills [data-cx=foundation]').click();await top().locator('[data-foundation-field="region"]').click();
     await top().locator('select').selectOption('Rhode Island');await top().getByRole('button',{name:'Save answer'}).click();
     await page.waitForFunction(()=>MMCompanionHost.guide().foundation.answers.region==='Rhode Island');
     await page.reload();assert.equal((await read()).foundation.answers.region,'Rhode Island');
@@ -38,7 +38,7 @@ async function check(browser,width,f) {
     assert.equal(await page.locator('.cx-list').count(),1);assert.match(await page.locator('.cx-list h2').innerText(),/Recommended order/);
     const ids=()=>page.locator('.cx-list .cx-row-main').evaluateAll(rows=>rows.map(r=>r.dataset.v));
     let shown=await ids();assert(shown.length>0);assert.equal(new Set(shown).size,shown.length);
-    assert.equal(await page.getByText('This week',{exact:true}).count(),0);assert.equal(await page.getByRole('button',{name:'Preview my Blueprint'}).count(),0);
+    assert.equal(await page.getByText('This week',{exact:true}).count(),0);assert.equal(await page.getByRole('button',{name:'Preview your Launch Blueprint'}).count(),0);
     const box=await page.locator('.cx-list .cx-box').first().boundingBox();assert(box.width<=24&&box.height<=24);
     const pill=page.locator('.cx-list .cx-week').first(),pinned=await pill.getAttribute('data-id');
     await pill.click();await page.waitForFunction(id=>MMCompanionHost.guide().desk.steps.some(s=>s.id===id),pinned);
@@ -63,7 +63,7 @@ async function check(browser,width,f) {
     await page.waitForFunction(()=>MMCompanionHost.guide().safety.services[0].habits[0].items[0].done);
     assert.equal(await page.locator('.cx-habit .cx-check.done').count(),1);
     // The Launch Blueprint card lives on Today.
-    await nav('today');await page.getByRole('button',{name:'Preview my Blueprint'}).click();
+    await nav('today');await page.getByRole('button',{name:'Preview your Launch Blueprint'}).click();
     assert.equal(await top().locator('.cx-paper section').count(),5);
     assert.match(await top().innerText(),/Rhode Island/);
     let down=page.waitForEvent('download');await top().getByRole('button',{name:'Download text'}).click();

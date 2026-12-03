@@ -36,7 +36,7 @@ async function check(browser, width, fixture) {
     await page.reload();
     assert.equal((await read()).desk.steps.filter(x=>x.id===suggested.id).length,1);
     // My Milestone has one list and no week card: the step's row says it is on her week, and opens the same step.
-    await page.getByRole('button',{name:'View milestone plan'}).click();
+    await page.locator('nav [data-v=milestone]').click();
     assert.equal(await page.locator('.wd-card').count(),0);
     assert.match(await page.locator('.cx-week[data-id="'+suggested.id+'"]').innerText(),/On this week/);
     await page.locator('.cx-list .cx-row-main[data-v="'+suggested.id+'"]').click();
@@ -82,9 +82,9 @@ async function check(browser, width, fixture) {
     await modal.locator('[data-finish]').click();
     await page.waitForFunction(()=>MMCompanionHost.guide().roadmap.items.find(i=>i.id==='step:room-measure').done);
     await page.locator('.c-layer.is-open').waitFor({state:'detached'});
-    assert.match(await card.locator('[data-v="'+id+'"]').innerText(),/Completed/);
+    assert.equal(await card.locator('[data-v="'+id+'"]').count(),0);assert.match(await card.innerText(),/Recommended next/i);
     await page.reload();
-    assert.match(await card.locator('[data-v="'+id+'"]').innerText(),/Completed/);
+    assert.equal(await card.locator('[data-v="'+id+'"]').count(),0);assert.match(await card.innerText(),/Recommended next/i);
     assert.equal((await read()).calendar.events.filter(x=>x.ref===id).length,0);
     assert.deepEqual(errors,[]);
     console.log(width+' px passed: recommendation, pin, reload, move from Journey, calendar, return and remove.');

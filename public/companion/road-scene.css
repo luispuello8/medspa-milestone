@@ -86,3 +86,6 @@
 /* A started candle burns low. */
 .cinema-road .is-started:not(.is-done) .road-wax-svg .candle-glow{opacity:.38}
 .cinema-road .is-started:not(.is-done) .road-wax-svg .candle-flame{opacity:.82}
+.th-home .cinema-next h3{margin:0}.th-home .cinema-next p{margin-bottom:0}
+/* Today is one 640px column on every screen (today.css). From 981px the scene keeps its tablet measures there, so it reads as it does on a tablet and is not the wide journey scene squeezed into a column. */
+@media(min-width:981px){.th-home .cinema-hero{min-height:446px;--rise:32px;--base:125px;--candle:59px;--tile-depth:111px;--tile-top:13px;--tile-gap:10px;padding:23px 24px 14px}.th-home .cinema-road.road h1{font-size:40px}.th-home .cinema-next h3{font-size:19px}.th-home .cinema-staircase{bottom:39px;left:5%;right:5%}.th-home .cinema-road .cinema-wax{margin-top:0}.th-home .cinema-road .tier-label svg{width:22px;height:22px}.th-home .cinema-road .tier-label .step-name{font-size:11px}.th-home .cinema-next{gap:12px}.th-home .cinema-cta{min-width:150px}}

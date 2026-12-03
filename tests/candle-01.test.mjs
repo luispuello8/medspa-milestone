@@ -91,7 +91,7 @@ test('a service we have not researched is saved in her vision and produces nothi
   // Her money is the same in every amount. The one difference: it can no longer be called complete, and it says why.
   // Since 1.7.5 it also names the service as an unknown line she can plan on. That line carries no amount.
   // Since 1.8.0 the two money pipes name it too, as one line that needs an amount. They are compared on their own below.
-  const amounts = m => ({ ...m, complete: null, notResearched: null, unplanned: null, unknown: null, kinds: { ...m.kinds, unknown: null }, setup: null, monthly: null, expenses: null, visit: null, review: null });
+  const amounts = m => ({ ...m, complete: null, notResearched: null, unplanned: null, unknown: null, kinds: { ...m.kinds, unknown: null }, verified: null, setup: null, monthly: null, expenses: null, visit: null, review: null });
   assert.deepEqual(amounts(g.money), amounts(plain.money), 'no cost appears for it');
   const pipe = s => [s.total, s.known, s.allowances, s.paid, s.remaining];
   assert.deepEqual(pipe(g.money.setup), pipe(plain.money.setup), 'and none in her startup budget');

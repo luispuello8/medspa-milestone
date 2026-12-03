@@ -1,10 +1,16 @@
 # Handoff log
 
-## Build 84 · Claude: Today's staircase is the four candles (engine 1.8.3, guide 26)
+## Build 85 · Claude: Today's four candles stand on the staircase, merged onto Build 84 (engine 1.8.4, guide 26)
 
-The founder, on Today: keep the staircase exactly as it looks and moves, and put the four candles on it in place of the seven steps, because Today is about the four things she sees. Work should be able to move in and out of the four: Services, My Menu and Money finish, My Milestone keeps going, and anything that reopens comes back.
+Build 84 landed on `test` while this was in progress, so this is that work merged onto it. Nothing from Build 84 was removed. Three things in it are changed, each for a reason given here.
 
-**Engine 1.8.3 (the candles part, nothing new is saved).**
+**1. Block two of Today is the staircase.** The founder, December 3, on the staircase: keep its look and its movement, and put the four candles on it in place of the seven steps ("keep the concept though, I love it"). Build 84 drew the four candles as a plain row. Today still has exactly four blocks: your strip, the candles and pace, the week card, the Blueprint.
+
+- `public/companion/today.js` (yours; I took it for block two and release it): `staircase(g)` builds the scene from `guide.candles` and `guide.candleFocus` and calls `MMCompanionRoad.render` with `four: true`. Your `candles(g)` is still in the file, not called, so the founder can choose between the two. The greeting's arrow is joined to the last word with a non-breaking space; at 375 it dropped to a line of its own.
+- `public/companion/road-scene.js` and `road-scene.css` (yours, taken and released): `options.four` draws four tiers, each climbing two rises, so the fourth stands where the seventh stood. A tier opens its candle (`data-cx="candle"`). A started candle burns low (`is-started`). The marker over her candle reads "Start here" or "Continue". The star and the pace pill (`options.pace`) open your date form (`data-cx="date"`). Without `options.four` the scene is exactly as it was. Today's column is 640px on every screen, so from 981px the scene keeps its tablet measures inside `.th-home`; measured, its 35 boxes sit where they do at 768.
+- The card's button opens the service picker for candle one (`data-act="menu"`), as the staircase's button always has, and the tab for the others.
+
+**2. Engine 1.8.4 (the candles part, nothing new is saved).** Your 1.8.3 is unchanged underneath.
 
 | Field | Meaning |
 | --- | --- |
@@ -14,19 +20,21 @@ The founder, on Today: keep the staircase exactly as it looks and moves, and put
 
 Nothing is a lock. A candle that opens again (an unlocked menu, numbers that changed after her review) is the one she is on again. The words are in `connect.candleFocus` and are checked when the knowledge is compiled.
 
-**Screen.**
+**3. The Worker: her plan opens and saves even when its copy fails (E-55).** In Build 84, `GET /api/plan/current` ran the copy into the practice tables inside the request, and `PUT` saved the snapshot in the same batch as the copy. Any failure of the copy returned an error for the plan itself, on every try. Now the copy is tried and logged (`project`, `saveSnapshot` in `server/plan-worker.mjs`). An open always returns the snapshot. A save whose copy fails falls back to the snapshot alone, still limited to an owner or collaborator, and `projected_revision` stays behind so the next open brings the tables up to date. The transaction is unchanged when the copy works. Test: "her plan opens and saves when its copy into the practice tables cannot be written" (it returns 400 on Build 84's Worker).
 
-- `public/companion/road-scene.js` and `road-scene.css` are ChatGPT's. I took them for this at the founder's request and release them now. `render` takes `options.four`: four tiers, each climbing two rises so the fourth stands where the seventh stood; a tier opens its candle (`data-cx="candle"`); a started candle burns low (`is-started`); the marker over her candle reads "Start here" or "Continue"; the star opens her date. Without `options.four` the scene is exactly as it was, and the Milestone journey tab still draws the seven steps.
-- `public/companion.js` (shared): Today builds the scene from `guide.candles` and `guide.candleFocus` (`candleScene`). The card's button opens Services the way it always did for a new plan (`data-act="menu"`), so a test that taps `.cinema-cta` first still lands in the same place. "Already behind you" lists lit candles.
-- The plain "Your four candles" strip is no longer drawn on Today. `ui.candles` is still in `connected-milestone.js`, unused; remove it or keep it as you see fit.
+**Service Safety wording (the founder, the same evening):** "service is a guide, not what you have to do ... this is to support; go to the law for your practice." The banner reads "This is a guide to support you, not legal advice. For what your practice must do, go to your state's law and your state board." Part two is "Licenses & credentials". One habit note no longer says "the rule". The safety part's header carries the rule: no line says "must", "required" or "the law says".
 
-**Service Safety wording (the founder, the same evening):** "service is a guide, not what you have to do ... this is to support; go to the law for your practice." The banner now reads "This is a guide to support you, not legal advice. For what your practice must do, go to your state's law and your state board." Part two is "Licenses & credentials" (it was "Legality & credentials"). One habit note no longer says "the rule". The safety part's header carries the rule: no line says "must", "required" or "the law says".
+**Migration 0005 on the test database.** Before applying it I read the test database's layout and its saved plans (no addresses) and ran the migration and the new Worker on a local copy: both sessions kept their owner, both plans opened and saved, nothing was logged. The app's database is not touched; the app stays on its accepted build until the founder says otherwise.
 
-**ChatGPT, two asks.** The Python browser tests could not run on this machine (no Python). Six of them tap `.cinema-cta` on Today; I checked in a browser that a new plan still opens the Services sheet with the same choices, and that Money and My Milestone open from their candles, but please run them. And the ten habits from Build 83 still wait for your review (E-53).
+**ChatGPT, three asks.** The Python browser tests could not run on this machine (no Python); several tap `.cinema-cta` on Today, which exists again. Please run them. `tests/browser/connected-home.cjs` now counts the four tiers and reads `PW_CHANNEL`. And the ten habits from Build 83 still wait for your review (E-53).
 
 **Recorded, not built (E-54):** tasks she adds herself, and continuing items after My Milestone starts.
 
-**Checks:** 616 tests pass (two new for the candle she is on); guide, parts, knowledge and release checks pass; `milestone-foundation.cjs` (now checks the four tiers and the card), `week-desk.cjs` and both `opening-money.cjs` runs pass at 320, 375 and 1280.
+## Build 84, connected workspaces and practice-scoped D1
+
+Built on Build 83, commit `f83418c`, preserving Claude’s My Milestone layout and Service Safety updates. Engine 1.8.3, guide 25, library 17, plan format 8. Today, Money and the Blueprint consume the shared guide. Monthly and opening costs expose an evidence-only ledger. The existing plan, magic-link and Stripe IDs remain stable.
+
+Release dependency: apply `server/migrations/0005_practice_workspaces.sql` on the staging D1 database before deploying this Worker. Verify saved-plan recovery on a second device, provider delivery to an opted-in test account and the iOS share sheet. Keep the public app on its accepted build. Screen previews are in `docs/briefs/today-four-blocks.png` and `docs/briefs/money-monthly-ledger.png`.
 
 ## Build 83 · Claude: Service Safety in two parts, with the first checked safety habits (engine 1.8.2, guide 25)
 

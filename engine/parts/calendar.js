@@ -49,6 +49,11 @@
     t.arr(guide.comply).forEach(row => { if (row.status === 'onfile' && row.renews) add(row.id + '-renewal', row.id, 'renewal', row.renews, 'Renew: ' + row.title, ''); });
     if (guide.openingDate) add('opening', '', 'opening', guide.openingDate, 'Opening day', '');
     events.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.title < b.title ? -1 : 1));
+    const confirmed=t.obj(t.obj(c.ext.calendar).confirmed);
+    for (const i of guide.roadmap.items) {
+      const event=events.find(e=>e.ref===i.id && (e.kind==='task'||e.kind==='week'));
+      i.calendarSynced=!!event && confirmed[i.id]===event.date+'/'+event.end;
+    }
     guide.calendar = { events: events, count: events.length };
   }
 
@@ -58,14 +63,21 @@
     const esc = s => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/[\r\n]+/g, ' ').slice(0, 160);
     const day = d => d.replace(/-/g, ''), stamp = day(guide.asOf) + 'T000000Z', sequence = Math.max(0, t.daysBetween(EPOCH, guide.asOf));
     const out = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Medspa Milestone//Launch plan//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:My launch plan'];
-    t.arr(t.obj(guide.calendar).events).filter(e => e.end >= guide.asOf).forEach(e => {
+    t.arr(t.obj(guide.calendar).events).filter(e => options.uid ? e.uid===options.uid : e.end >= guide.asOf).forEach(e => {
       out.push('BEGIN:VEVENT', 'UID:' + e.uid, 'SEQUENCE:' + sequence, 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + day(e.date), 'DTEND;VALUE=DATE:' + day(t.addDays(e.end, 1)), 'SUMMARY:' + esc(e.title));
-      if (e.note) out.push('DESCRIPTION:' + esc(e.note));
+      const item=options.uid && guide.roadmap.items.find(i=>i.id===e.ref);
+      const note=item?[item.tileLabel,item.whyFirst||item.why||e.note].filter(Boolean).join(' · '):e.note;
+      if (note) out.push('DESCRIPTION:' + esc(note));
       out.push('TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(e.title), 'TRIGGER:' + (e.kind === 'renewal' ? '-P30D' : 'PT9H'), 'END:VALARM', 'END:VEVENT');
     });
     out.push('END:VCALENDAR');
     return out.join('\r\n') + '\r\n';
   }
 
-  G.extend({ id: 'calendar', needs: ['roadmap'], gives: ['calendar'], read: read, questions: { calendarFile: calendarFile } });
+  G.extend({ id: 'calendar', needs: ['roadmap'], gives: ['calendar'], read: read,
+    clean(raw,t){const confirmed={};for(const [id,value] of Object.entries(t.obj(t.obj(raw).confirmed)).slice(0,200)) {
+      if(/^(step|dec|req):[a-z0-9-]+$/.test(id) && typeof value==='string' && value.length===21 && value.split('/').every(t.isDate)) confirmed[id]=value;
+    }return Object.keys(confirmed).length?{confirmed}:null;},
+    commands:{confirmCalendar(ctx,id,date,end){if(!ctx.tools.isDate(date)||!ctx.tools.isDate(end))return;(ctx.slice.confirmed ||= {})[id]=date+'/'+end;}},
+    questions: { calendarFile: calendarFile } });
 });

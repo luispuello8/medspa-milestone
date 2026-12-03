@@ -1,3 +1,5 @@
+import {membershipQuery,storePractice} from './practice-store.mjs';
+import '../public/blueprint-pdf.js';
 import {preference,setPreference,unsubscribe,runFollowUps} from "./test-followups.mjs";
 import {checkoutConfig,startTestCheckout,handleTestWebhook} from "./test-checkout.mjs";
 import {renderPlanEmail} from "./plan-email.mjs";
@@ -118,7 +120,19 @@ async function rate(env,key,max){const bucket=Math.floor(Date.now()/3600000),id=
 async function challenge(req,env,token){if(typeof token!=="string"||token.length>2048||!token)return false;const params=new URLSearchParams({secret:env.TURNSTILE_SECRET,response:token,remoteip:req.headers.get("CF-Connecting-IP")||""});const r=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",body:params});if(!r.ok)return false;const v=await r.json();return v.success===true&&v.hostname===new URL(env.PLAN_ORIGIN).hostname&&v.action==="save_plan";}
 function cookie(token,maxAge){return COOKIE+"="+token+"; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age="+maxAge;}
 function sessionToken(req){return req.headers.get("Cookie")?.split(";").map(x=>x.trim()).find(x=>x.startsWith(COOKIE+"="))?.slice(COOKIE.length+1);}
-async function session(req,env){const token=sessionToken(req);if(!token||!/^[a-f0-9]{64}$/.test(token))return null;return query(env,"SELECT p.id,p.snapshot,p.revision FROM plan_sessions s JOIN practice_plans p ON p.id=s.plan_id WHERE s.token_hash=? AND s.expires_at>? AND p.verified_at IS NOT NULL",await hash(token),Date.now()).first();}
+function guideFromSnapshot(snapshot) {
+ return globalThis.MMGuide.build({knowledge:globalThis.MMGuideKnowledge,answers:snapshot.answers,progress:snapshot.work?.guide,sim:snapshot.work?.sim,asOf:new Date().toISOString().slice(0,10)});
+}
+/* The snapshot is her plan; the practice tables are a copy of it. A copy that cannot be written (a snapshot the
+   engine cannot read, a row a table refuses) must never keep her from opening or saving her plan. */
+async function project(env,p,saved){try{await storePractice(env,p,saved,guideFromSnapshot(saved),true);}catch(e){console.error("practice-projection","read",e?.name||"Error");}}
+async function saveSnapshot(env,p,next,text){
+ try{return await storePractice(env,p,next,guideFromSnapshot(next));}
+ catch(e){console.error("practice-projection","save",e?.name||"Error");}
+ // Saved without its copy. projected_revision stays behind, so the next open brings the tables up to date.
+ return !!await query(env,"UPDATE practice_plans SET snapshot=?, revision=revision+1, updated_at=? WHERE id=? AND revision=? AND EXISTS(SELECT 1 FROM practice_members m WHERE m.practice_id=practice_plans.id AND m.user_id=? AND m.role IN ('owner','collaborator')) RETURNING revision",text,Date.now(),p.id,p.revision,p.user_id).first();
+}
+async function session(req,env){const token=sessionToken(req);if(!token||!/^[a-f0-9]{64}$/.test(token))return null;return query(env,membershipQuery,await hash(token),Date.now()).first();}
 export function accessFor(gate,record,now=Date.now()){if(gate!=='test')return 'free-preview';return record&&record.source==='staging-test'&&record.revoked_at==null&&Number.isFinite(record.active_until)&&record.active_until>now?'paid-test':'free-saved';}
 async function access(env,id){if(env.PLAN_EXECUTION_GATE!=='test')return 'free-preview';return accessFor('test',await query(env,'SELECT source,active_until,revoked_at FROM plan_entitlements WHERE plan_id=?',id).first());}
 const emailLabels={skin:"Facials and skincare",micro:"Microneedling",inject:"Injectables",devices:"Laser or energy-based treatments",body:"Body treatments",unsure:"Services still being decided"};
@@ -196,6 +210,15 @@ export default {async fetch(req,env,ctx){
  if(path==="/api/plan/test-webhook"&&req.method==="POST")return handleTestWebhook(req,env);
  if(req.method!=="GET"&&req.headers.get("Origin")!==env.PLAN_ORIGIN)return json({error:"Invalid origin."},403);
  try{
+ if(path==="/api/plan/blueprint-email"&&req.method==="POST"){
+  const p=await session(req,env);if(!p||p.role!=="owner")return json({error:"Save your plan and open your verified link to email it."},403);
+  const b=await body(req),g=guideFromSnapshot(JSON.parse(p.snapshot));if(g.blueprint.rev!==b.rev)return json({error:"Your latest changes have not synced. Download the current PDF or save your plan first."},409);
+  if(!await rate(env,"blueprint:"+p.id,3))return json({error:"Try again later."},429);
+  const user=await query(env,"SELECT email FROM users u JOIN practice_members m ON m.user_id=u.id WHERE m.practice_id=? AND u.id=? AND m.role='owner'",p.id,p.user_id).first();
+  if(!user)return json({error:"Practice access changed."},403);
+  const sent=await fetch("https://api.resend.com/emails",{method:"POST",headers:{Authorization:"Bearer "+env.RESEND_API_KEY,"Content-Type":"application/json"},body:JSON.stringify({from:env.PLAN_FROM_EMAIL,to:[user.email],subject:"Your Launch Blueprint",text:"Your current Medspa Milestone Launch Blueprint is attached.",attachments:[{filename:"launch-blueprint.pdf",content:btoa(globalThis.MMBlueprintPdf.build(g,g.asOf))}]})});
+  return sent.ok?json({sent:true}):json({error:"Email delivery is unavailable. Download the PDF."},502);
+ }
  if(path==="/api/plan/report"&&req.method==="GET"){
   const p=await session(req,env);if(!p)return json({error:"Open a verified email link first."},401);
   if(!await rate(env,"report:"+p.id,20))return json({error:"Too many report downloads. Try again later."},429);
@@ -203,7 +226,7 @@ export default {async fetch(req,env,ctx){
   return new Response(report.pdf,{headers:{"Content-Type":"application/pdf","Content-Disposition":'attachment; filename="'+report.filename+'"',"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","X-Plan-Revision":String(p.revision)}});
  }
  if(path==="/api/plan/setup-request"&&req.method==="POST"){
-  const p=await session(req,env);if(!p)return json({error:"Save your plan by email first."},401);
+  const p=await session(req,env);if(!p)return json({error:"Save your plan by email first."},401);if(p.role!=="owner")return json({error:"Practice owner access required."},403);
   const inbox=emailOf(env.SETUP_REQUEST_EMAIL);if(!inbox)return json({error:"Setup requests are not open yet."},503);
   const b=await body(req);if(typeof b.decision!=="string"||b.option!==undefined&&typeof b.option!=="string")return json({error:"Choose a setup we offer."},400);
   if(!await rate(env,"setup:"+p.id,5))return json({error:"Too many requests. We already have yours."},429);
@@ -213,8 +236,8 @@ export default {async fetch(req,env,ctx){
   if(!sent.ok){console.error("Setup request email failed:",sent.status);return json({error:"We could not send that just now. Please try again."},502);}
   return json({ok:true},202);
  }
- if(path==="/api/plan/follow-up"&&req.method==="POST"){const p=await session(req,env);if(!p)return json({error:"Open your verified plan first."},401);const b=await body(req);if(typeof b.enabled!=="boolean")return json({error:"Choose whether to receive optional emails."},400);return json(await setPreference(env,p.id,b.enabled));}
- if(path==="/api/plan/test-checkout"&&req.method==="POST"){const p=await session(req,env);if(!p)return json({error:"Open your verified plan first."},401);if(!checkoutConfig(env))return json({error:"Test checkout is disabled."},503);if(await access(env,p.id)!=="free-saved")return json({error:"This plan already has access."},409);return json(await startTestCheckout(env,p));}
+ if(path==="/api/plan/follow-up"&&req.method==="POST"){const p=await session(req,env);if(!p)return json({error:"Open your verified plan first."},401);if(p.role!=="owner")return json({error:"Practice owner access required."},403);const b=await body(req);if(typeof b.enabled!=="boolean")return json({error:"Choose whether to receive optional emails."},400);return json(await setPreference(env,p.id,b.enabled));}
+ if(path==="/api/plan/test-checkout"&&req.method==="POST"){const p=await session(req,env);if(!p)return json({error:"Open your verified plan first."},401);if(p.role!=="owner")return json({error:"Practice owner access required."},403);if(!checkoutConfig(env))return json({error:"Test checkout is disabled."},503);if(await access(env,p.id)!=="free-saved")return json({error:"This plan already has access."},409);return json(await startTestCheckout(env,p));}
  if(req.method==="POST"&&(path==="/api/plan/request"||path==="/api/plan/reopen")){
  const b=await body(req),email=emailOf(b.email);if(!email)return json({error:"Enter a valid email."},400);
  if(!await rate(env,"ip:"+(req.headers.get("CF-Connecting-IP")||"unknown"),10)||!await rate(env,"email:"+email,4))return json({error:"Too many attempts. Try again later."},429);
@@ -228,7 +251,7 @@ export default {async fetch(req,env,ctx){
  return json({message:"If the address can receive this request, check your email for a one-time link."},202);
  }
  if(path==="/api/plan/claim"&&req.method==="POST"){const b=await body(req),t=b.token;if(typeof t!=="string"||!/^[a-f0-9]{64}$/.test(t))return json({error:"Invalid or expired link."},400);const now=Date.now(),p=await query(env,"UPDATE plan_links SET used_at=? WHERE token_hash=? AND used_at IS NULL AND expires_at>? RETURNING plan_id,target_view",now,await hash(t),now).first();if(!p)return json({error:"Invalid or expired link."},400);const token=rand();await env.DB.batch([query(env,"UPDATE practice_plans SET verified_at=COALESCE(verified_at,?) WHERE id=?",now,p.plan_id),query(env,"INSERT INTO plan_sessions(token_hash,plan_id,expires_at) VALUES(?,?,?)",await hash(token),p.plan_id,now+30*DAY)]);return json({ok:true,targetView:["results","costs","digital","journey","purchases","guide"].includes(p.target_view)?p.target_view:"results"},200,{"Set-Cookie":cookie(token,30*86400)});}
- if(path==="/api/plan/current"&&(req.method==="GET"||req.method==="PUT")){const p=await session(req,env);if(!p)return json({error:"Open a verified email link first."},401);const mode=await access(env,p.id);if(req.method==="GET")return json({snapshot:JSON.parse(p.snapshot),planId:p.id,revision:p.revision,access:mode,testCheckout:mode==="free-saved"&&!!checkoutConfig(env),followUp:await preference(env,p.id)});if(mode==="free-saved")return json({error:"Your free plan remains available. Online execution saves require an active workspace entitlement."},402);const b=await body(req),snapshot=JSON.stringify(cleanSnapshot(b.snapshot));if(b.planId!==p.id||!Number.isInteger(b.revision)||b.revision!==p.revision)return json({error:"A newer version exists. Reopen it before saving."},409);const result=await query(env,"UPDATE practice_plans SET snapshot=?, revision=revision+1, updated_at=? WHERE id=? AND revision=? RETURNING revision",snapshot,Date.now(),p.id,b.revision).first();if(!result)return json({error:"A newer version exists. Reopen it before saving."},409);return json({planId:p.id,revision:result.revision,access:mode});}
+ if(path==="/api/plan/current"&&(req.method==="GET"||req.method==="PUT")){const p=await session(req,env);if(!p)return json({error:"Open a verified email link first."},401);const mode=await access(env,p.id);if(req.method==="GET"){const saved=JSON.parse(p.snapshot);const projection=await query(env,"SELECT projected_revision FROM practices WHERE id=?",p.id).first();if(projection && projection.projected_revision<p.revision)await project(env,p,saved);return json({snapshot:saved,role:p.role,planId:p.id,revision:p.revision,access:mode,testCheckout:mode==="free-saved"&&!!checkoutConfig(env),followUp:p.role==="owner"?await preference(env,p.id):{available:false,subscribed:false}});}if(p.role==="advisor")return json({error:"This workspace is read-only."},403);if(mode==="free-saved")return json({error:"Your free plan remains available. Online execution saves require an active workspace entitlement."},402);const b=await body(req),snapshot=JSON.stringify(cleanSnapshot(b.snapshot));if(b.planId!==p.id||!Number.isInteger(b.revision)||b.revision!==p.revision)return json({error:"A newer version exists. Reopen it before saving."},409);const next=JSON.parse(snapshot);if(!await saveSnapshot(env,p,next,snapshot))return json({error:"A newer version exists. Reopen it before saving."},409);return json({planId:p.id,revision:p.revision+1,access:mode});}
  if(path==="/api/plan/logout"&&req.method==="POST"){const t=sessionToken(req);if(t&&/^[a-f0-9]{64}$/.test(t))await query(env,"DELETE FROM plan_sessions WHERE token_hash=?",await hash(t)).run();return json({ok:true},200,{"Set-Cookie":cookie("",0)});}
  return json({error:"Not found."},404);
  }catch(e){console.error("plan-api",path,e?.name||"Error");return json({error:"The saved-plan request could not be completed. Your local plan is unchanged."},400);}

@@ -5,9 +5,9 @@
 
    WHAT IT GIVES
      guide.candles       [{ id, n, label, state, note, action, current, status }]  in order: services, menu, money, milestone
-     guide.candleFocus   { lit, total, candle, state, action, kicker, title, text, cta, hint, tap }   (engine 1.8.3)
+     guide.candleFocus   { lit, total, candle, state, action, kicker, title, text, cta, hint, tap }   (engine 1.8.4)
 
-   THE CANDLE SHE IS ON (engine 1.8.3)
+   THE CANDLE SHE IS ON (engine 1.8.4)
      Today shows the four candles as its staircase and one card for the candle she is on: the first that is not
      lit. That one has `current: true`. Nothing is a lock: every candle can be opened at any time. A candle that
      opens again (an unlocked menu, numbers that changed after her review) is the one she is on again, so work

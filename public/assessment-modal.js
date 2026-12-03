@@ -28,6 +28,7 @@
     dialog.addEventListener('click', function (e) { if (e.target === dialog) close(); });
   }
   function open(priority) {
+    try {const p=JSON.parse(localStorage.getItem('mm-launch-preview-v2'));if(p && !p.sample && ['workspace','result'].includes(p.phase) && p.work && p.answers?.role){location.assign('/companion');return;}}catch{}
     if (!dialog) build();
     openingPlan = false;
     // If storage was unavailable, the existing live results frame must stay full-screen.

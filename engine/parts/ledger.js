@@ -109,7 +109,7 @@
       const value = t.amount(e.amount);
       if (value !== null) { out.amount = value; out.kind = e.kind === 'quote' ? 'quote' : 'allowance'; if (t.isDate(e.on)) out.on = e.on; }
       // A monthly line from her list keeps her number and whether it has started, and nothing else.
-      const payments = isNeed ? [] : cleanPayments(e.payments, t);
+      const payments = isNeed && !e.settled ? [] : cleanPayments(e.payments, t);
       if (payments.length) { out.payments = payments; if (e.settled === true) out.settled = true; }
       if (e.na === true && !payments.length && !isNeed) { delete out.amount; delete out.kind; delete out.on; out.na = true; }
       if (t.isDate(e.activeOn)) out.activeOn = e.activeOn;
@@ -354,6 +354,63 @@
 
     const expenses = Object.create(null);
     setupLines.concat(monthlyLines).forEach(l => { expenses[l.id] = l; });
+    // The founder's evidence-only view. Personal allowances remain in the planning ledger.
+    const receiptRows = [];
+    // Retain previously paid subscriptions after a service or product is removed.
+    for (const id of Object.keys(slice)) {
+      if (!NEED_MONTHLY_ID.test(id) || !slice[id].payments?.length || monthlyLines.some(l=>l.id===id)) continue;
+      const needId=id.slice(5,-8), def=knowledgeNeed[needId];
+      if (!def) continue;
+      const ring=ringOf(def);
+      const archive={id,need:needId,label:def.title||needId,cadence:'monthly',per:'month',ring,payments:slice[id].payments,amount:null,evidence:'needed',archived:true,tasks:[]};
+      expenses[id]=archive;
+      // A discontinued subscription contributes receipts but no current recurring bill.
+      slice[id].payments.forEach(p=>receiptRows.push({id:p.id,expense:id,label:archive.label,amount:p.amount,on:p.on||'',ref:''}));
+    }
+    function verifiedLine(original) {
+      const line = Object.assign({}, original);
+      const entry = t.obj(slice[line.id]);
+      const payments = t.arr(entry.payments);
+      const need = line.need && guide.shop.needs.find(n => n.id === line.need);
+      const rec = need && need.product && need.product.record;
+      const buy = need && need.buy || {};
+      const rows = payments.map(p => ({id:p.id, amount:p.amount, on:p.on || '', ref:''}));
+      if (!rows.length && original.evidence === 'paid' && line.cadence === 'once' && line.paid > 0)
+        rows.push({id:line.id, amount:line.paid, on:buy.orderedOn || buy.receivedOn || '', ref:buy.ref || ''});
+      rows.forEach(r => receiptRows.push(Object.assign({expense:line.id,label:line.label},r)));
+      if (rows.length) {
+        const recent = rows.slice().sort((a,b)=>a.on.localeCompare(b.on)).pop();
+        const billed = line.cadence === 'once' ? t.cents(rows.reduce((sum,r)=>sum+r.amount,0)) : recent.amount;
+        line.amount = line.per === 'year' ? t.cents(billed/12) : billed;
+        line.billed = billed; line.evidence = 'paid';
+        line.partialPayment = line.cadence === 'once' && original.state === 'part-paid';
+      } else if (line.evidence === 'allowance') {
+        const catalog = k.costs.find(d=>d.id===line.id)?.estimate;
+        const price = catalog || (rec && rec.onPage && {amount:line.cadence==='once'?rec.upfront:rec.monthly,source:rec.vendor,url:rec.source,checkedOn:rec.checkedOn});
+        if (price && typeof price.amount==='number' && price.source && price.url && price.checkedOn) {
+          line.billed=price.amount; line.amount=line.per==='year'?t.cents(price.amount/12):price.amount;
+          Object.assign(line,{evidence:'listed',source:price.source,sourceUrl:price.url,checkedOn:price.checkedOn});
+        }
+      }
+      if (line.evidence==='owned'||line.evidence==='skipped') line.amount=null;
+      else if (line.evidence==='allowance'||(line.evidence==='listed'&&(!line.source||!line.sourceUrl||!line.checkedOn||line.stale))) {
+        line.amount=null;line.evidence='needed';
+      }
+      return line;
+    }
+    function evidenceGroup(group) {
+      const lines=group.lines.map(verifiedLine);
+      return Object.assign({},group,{lines,total:t.cents(lines.reduce((n,l)=>n+(l.amount||0),0)),unknown:lines.filter(l=>l.evidence==='needed'||(l.partialPayment && l.remaining===null)).length});
+    }
+    function evidenceSection(section) {
+      const groups=section.groups.map(evidenceGroup);
+      return {groups,total:t.cents(groups.reduce((n,g)=>n+g.total,0)),unknown:groups.reduce((n,g)=>n+g.unknown,0)};
+    }
+    money.verified={setup:evidenceSection(setup),monthly:evidenceSection(monthly),receipts:receiptRows};
+
+    const vSetup=money.verified.setup;
+    vSetup.paid=t.cents(receiptRows.filter(r=>expenses[r.expense]?.cadence==='once').reduce((sum,r)=>sum+r.amount,0));
+    vSetup.remaining=t.cents(Math.max(0,vSetup.total-vSetup.paid));
     money.setup = setup; money.monthly = monthly; money.expenses = expenses;
   }
 
@@ -387,7 +444,7 @@
        another amount corrects it. `settles: true` says this payment is the whole bill: the receipt replaces the
        planned amount. Without it the cost is part paid, and what is outstanding is kept. */
     payCost(ctx, id, payment) {
-      if (NEED_MONTHLY_ID.test(String(id))) return;
+      if (isNeedMonthly(ctx,id) && (!payment || payment.settles !== true)) return;
       const t = ctx.tools, e = entryOf(ctx, id), p = t.obj(payment), value = t.amount(p.amount); if (!e || value === null || value <= 0) return;
       const list = t.arr(e.payments), key = typeof p.id === 'string' && PAYMENT_ID.test(p.id) ? p.id : 'p' + (list.length + 1);
       const kept = { id: key, amount: value }; if (t.isDate(p.on)) kept.on = p.on;
@@ -465,7 +522,7 @@
 
   G.extend({
     id: 'ledger',
-    gives: ['money.setup', 'money.monthly', 'money.expenses'],
+    gives: ['money.setup', 'money.monthly', 'money.expenses','money.verified'],
     clean: clean, share: share, validate: validate, read: read,
     commands: commands,
     functions: { confirmStepCost: confirmStepCost }
