@@ -9,6 +9,7 @@ import "../public/launch-engine-adapter.js";
 import "../public/launch-report.js";
 import "../public/launch-pdf.js";
 import "../public/launch-guide.js";
+import "../public/launch-guide-parts.js";
 import "../public/launch-guide-knowledge.js";
 import "../public/launch-guide-report.js";
 /* Saved-plan API. Live on staging. Production follows docs/production-accounts.md and stays
@@ -146,7 +147,7 @@ export function createPlanReport(raw,{asOf,origin,unverified=false}={}){
  let guide=null,guidePdf="";
  try{
   guide=globalThis.MMGuide.build({answers:snapshot.answers,progress:snapshot.work?.guide,knowledge:globalThis.MMGuideKnowledge,asOf});
-  guidePdf=globalThis.MMPdf.buildGuide(globalThis.MMGuideReport.model({answers:snapshot.answers,guide,canonical:plan,firstName:snapshot.firstName||"",returnUrl:globalThis.MMGuideReport.returnUrl(new URL(returnUrl).hostname,false)}));
+  guidePdf=globalThis.MMPdf.buildGuide(globalThis.MMGuideReport.model({answers:globalThis.MMGuide.foundationAnswers(snapshot.answers,snapshot.work?.guide,globalThis.MMGuideKnowledge),guide,canonical:plan,firstName:snapshot.firstName||"",returnUrl:globalThis.MMGuideReport.returnUrl(new URL(returnUrl).hostname,false)}));
  }catch(error){console.error("Opening guide unavailable:",error?.name||"Error");guide=null;guidePdf="";}
  return {plan,pdf,snapshot,returnUrl,filename:"medspa-milestone-launch-plan.pdf",guide,guidePdf,guideFilename:"medspa-milestone-opening-guide.pdf"};
 }

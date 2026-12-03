@@ -1,0 +1,35 @@
+/* The engine's parts, in the order they are installed.
+
+   This list is the one place that says which parts exist:
+   - Under Node (every test and script) public/launch-guide.js loads this file and hands it the engine, so the
+     engine always has its parts and no part ever looks for a global.
+   - scripts/compile-parts.mjs writes the same files, in the same order, into public/launch-guide-parts.js, which is
+     what a page and the server load.
+
+   A part may read only what the parts above it gave, so order matters and each part names what it needs.
+
+   To add a part: write engine/parts/<name>.js, add one line below, run `npm run parts:compile`.
+   How to write one, and what each of these gives: docs/contracts/engine-parts.md.
+
+   Each line is a plain `require` with the file name written out, so any bundler can follow it. */
+'use strict';
+
+const INSTALL = {
+  ledger: require('./ledger.js'),          // money in two pipes: one-time setup and monthly costs
+  visit: require('./visit.js'),            // what her finished menu means for her money: break-even, and her review of her numbers
+  roadmap: require('./roadmap.js'),        // everything she has to do, in four tiles and a recommended order, with her waits named
+  desk: require('./desk.js'),              // this week on Today, and the pace pill
+  safety: require('./safety.js'),          // Service Safety: readiness items by service
+  foundation: require('./foundation.js'),  // the questionnaire as a pill, and what it credited
+  candles: require('./candles.js'),        // the four workspace candles
+  blueprint: require('./blueprint.js'),    // the Launch Blueprint, assembled from all of the above
+  calendar: require('./calendar.js')       // her commitments as calendar events and a calendar file
+};
+const PARTS = Object.keys(INSTALL);
+
+/* Install every part into this engine, in order. */
+module.exports = function installParts(G) {
+  PARTS.forEach(name => INSTALL[name](G));
+  return G;
+};
+module.exports.PARTS = PARTS;

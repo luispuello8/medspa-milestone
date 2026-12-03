@@ -1,0 +1,337 @@
+# The engine's parts: what each one gives, and how to add one
+
+**December 3, 2026 · engine 1.8.0 · plan format 8 · built, tested, on `test` as an engine-only build.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
+
+## 1. The idea in five lines
+
+1. There is still **one engine** (`MMGuide`, `public/launch-guide.js`), one plan and one `G.build`.
+2. Everything the connected screens need was added as **parts**: small files in `engine/parts/`, one job each.
+3. A part reads the guide the engine already built and **adds its own fields**. It never changes a field another part gave.
+4. A part may **keep a little of her data**, in its own slice of the plan (`plan.ext.<part>`), and offers the **writes** that change it.
+5. Nothing that existed before changed: every earlier field is as it was (the 1.7.4 baseline test still passes), and Services and My Menu read nothing new.
+
+```
+answers + plan + knowledge + date
+        │
+        ▼
+   G.build  ──►  the guide as before (areas, shop, money, vision, comply ...)
+        │
+        ▼   parts, in this order, each adding its own fields
+   ledger ► visit ► roadmap ► desk ► safety ► foundation ► candles ► blueprint ► calendar
+        │
+        ▼
+   one guide  ──►  every screen reads it; no screen does arithmetic
+```
+
+## 2. Using it from a screen
+
+Nothing new to learn. A screen reads the guide and writes through the engine, exactly as Services and My Menu do.
+
+```js
+const g = host.guide();                       // G.build(...) with every part's fields on it
+g.desk.steps                                  // read
+host.change(G.pinStep(plan, K, 'step:sup-list', today));   // write: returns a new plan, then the guide is rebuilt
+```
+
+Rules a screen keeps:
+
+- **Read, never work out.** Every total, count, percentage, date and sentence on these screens is a field below. If a number is missing, ask for a field.
+- **Write only through `G`.** Each write returns a new plan. A write with a bad value returns the plan unchanged: it never throws and never half-saves.
+- **Opening a screen writes nothing.** A commitment is saved on her tap, never on a visit, a preview or an animation.
+- **`null` is "unknown", `0` is "nothing".** They are never the same. An unknown amount reads "Amount needed".
+- **One id everywhere.** A step, a requirement, an expense: each has one id on every screen it appears on. Tick it once and it is ticked everywhere.
+- `g.parts.errors` is empty when all is well. If a part fails it is left out and named there, and the rest of the guide is still there. (Tests pass `strict: true` to `G.build`, which makes a failing part throw.)
+
+Files a page loads, in this order (already in `companion.html`, `build.html` and `assessment.html`): `launch-guide.js`, then `launch-guide-parts.js`, then `launch-guide-knowledge.js`.
+
+## 3. The parts
+
+Each part's own file starts with the same information in more detail. `saves` is what the part keeps in her plan.
+
+| Part | File | Gives (fields on the guide) | Saves | Needs |
+| --- | --- | --- | --- | --- |
+| `ledger` | `engine/parts/ledger.js` | `money.setup`, `money.monthly`, `money.expenses` | `plan.ext.ledger` | none |
+| `visit` | `engine/parts/visit.js` | `money.visit`, `money.review` | `plan.ext.visit` | ledger |
+| `roadmap` | `engine/parts/roadmap.js` | `roadmap`, `tiles`, `recommended`, `completedSteps`, `feasibility` | `plan.ext.roadmap` | ledger |
+| `desk` | `engine/parts/desk.js` | `desk`, `pace` | nothing | roadmap |
+| `safety` | `engine/parts/safety.js` | `safety` | `plan.ext.safety` | roadmap |
+| `foundation` | `engine/parts/foundation.js` | `foundation` | `plan.ext.foundation` | roadmap |
+| `candles` | `engine/parts/candles.js` | `candles` | nothing | visit, roadmap |
+| `blueprint` | `engine/parts/blueprint.js` | `blueprint` | nothing | visit, roadmap, foundation, candles |
+| `calendar` | `engine/parts/calendar.js` | `calendar` | nothing | roadmap |
+
+### 3.1 `ledger`: her money in two pipes
+
+**Reads:** `g.money.setup` (what she pays once to open), `g.money.monthly` (what she pays every month), `g.money.expenses[id]` (any line of either, by id).
+
+| Field | Meaning |
+| --- | --- |
+| `setup.total`, `known`, `allowances` | `total` is what she is planning for: `known` (paid, quoted, listed) plus `allowances` (her own estimates) |
+| `setup.paid`, `remaining` | Receipts only, and what is still to fund |
+| `setup.unknown` | How many lines have no number. While it is above zero the total is "at least" |
+| `setup.refundable` | How much of the total is a deposit that may come back. Cash she needs, not money spent |
+| `setup.credited` | How many lines cost her nothing (she owns it, or it does not apply) |
+| `setup.groups[]` | `{ from, label, lines[], ...the same sums }`. `from` is `milestone`, `services`, `foundation` or `you` |
+| `setup.more[]`, `monthly.more[]` | Kinds of cost she has not added yet: `{ id, label, cadence, ring, tasks[], coveredBy[] }`. Offer them; never show them as owed. `coveredBy` names a tool she chose that already does this job |
+| `monthly.total`, `known`, `allowances`, `unknown`, `fixed` | The same sums for recurring costs. `fixed` is the total that does not change with her volume |
+| `monthly.groups[]` | `{ ring, label, lines[], total, known, allowances, unknown }`. The rings are `space`, `software`, `supplies`, and `other` only when something is in it |
+| `monthly.overlaps[]` | Two things doing the same job: `{ kind, job, label, by[], line, message }`, kind `two-tools`, `already-have` or `covered-cost`. For her to decide; nothing is ever removed for her |
+
+**One line** (in a group, and in `expenses`):
+
+| Field | Meaning |
+| --- | --- |
+| `id` | `need:<id>` something on her opening list · `need:<id>:monthly` its subscription · `cost:<id>` a kind of cost every practice meets · `mine:<n>` one she added |
+| `label`, `from`, `cadence` | Its name, where it came from, `once` or `monthly` |
+| `amount` | The number, or `null` when there is none |
+| `evidence` | How sure the number is: `paid`, `quote`, `listed` (a sourced estimate), `allowance` (her own estimate), `needed`, `owned`, `skipped` |
+| `state` | `needed`, `planned`, `ordered`, `part-paid`, `paid`, `active` (a bill that has started), `credited` |
+| `paid`, `remaining`, `payments[]` | What she has paid toward it, what is outstanding, and each payment `{ id, amount, on }` |
+| `source`, `sourceUrl`, `checkedOn`, `stale` | For a `listed` amount: where it was read and when. Show these with the word "Estimate" |
+| `tasks[]`, `services[]` | The roadmap items and services this expense belongs to |
+| `refundable`, `job`, `note` | A deposit; the software job it does; a short reason code (`not-chosen`, `quote-expired`, `your-number`, ...) |
+| `ring`, `per`, `billed`, `active`, `activeOn` | Monthly lines only. An annual bill has `per: 'year'`, `billed` its yearly amount and `amount` one twelfth |
+
+**Writes**
+
+| Call | What it does |
+| --- | --- |
+| `G.setCost(plan, K, id, { amount, kind }, asOf)` | Her number for a cost. `kind` is `'quote'` or `'allowance'`. An empty amount takes it away. Also takes `need:<id>:monthly`, for software at a price the library does not have |
+| `G.skipCost(plan, K, id, true)` | "This does not apply to me". `false` brings it back |
+| `G.payCost(plan, K, id, { id, amount, on, settles })` | A payment. `id` names it, so a retry or a second tap is one payment. `settles: true` means the receipt is the whole bill |
+| `G.unpayCost(plan, K, id, paymentId)` | Takes one payment back |
+| `G.startCost(plan, K, id, asOf)` | A recurring bill has started. An empty date undoes it |
+| `G.addCost(plan, K, { label, cadence, ring, amount, kind }, asOf)` | A cost of her own. Its label is her words and stays on her device |
+| `G.removeCost(plan, K, 'mine:1')` | Removes one she added, unless she has paid toward it |
+| `G.confirmStepCost(plan, K, expenseId, { stepId, action, amount, asOf })` | The one write behind "Confirm actual setup cost". `action`: `keep` (writes nothing), `quote`, `paid`, `part`, `active`. Named after the step, so ticking, un-ticking and ticking again is one payment |
+
+Something on her opening list (`need:<id>`) is still bought, quoted and paid with `G.setBuy`, as before. The ledger reads that record and never copies an amount.
+
+### 3.2 `visit`: what her finished menu means for her money
+
+**Reads:** `g.money.visit`, `g.money.review`, and `G.visitProjection(input, { perWeek })` for the slider.
+
+| Field | Meaning |
+| --- | --- |
+| `visit.state` | `ready` · `editing` (menu unlocked) · `none` (no finished menu) · `incomplete` (locked, nothing eligible) |
+| `visit.message` | The sentence to show when it is not `ready` |
+| `visit.treatments[]` | Eligible treatments: `{ id, name, serviceId, amount, visits, perVisit, minutes, supplies, suppliesFrom, leaves, missing[] }` |
+| `visit.excluded[]` | `{ id, name, kind, reason }`, reason `not-in-vision`, `considering`, `later`, `draft`, `missing-product` or `unpriced` |
+| `visit.fixedMonthly`, `fixedComplete` | Her monthly fixed costs, and whether every monthly line has a number |
+| `visit.range` | `{ low, high }`, each `{ treatmentId, name, leaves, visitsPerMonth, visitsPerWeek }`. Break-even if every visit were the treatment that leaves least, and most. `null` until supplies and fixed costs are known |
+| `visit.mix` | `null` until she gives expected sales; then `{ from, sales[], revenue, visits, perVisit, supplies, leaves, breakEvenPerMonth, breakEvenPerWeek, missing[] }` |
+| `visit.sharpen[]` | What would narrow the answer, most useful first: `{ kind, ref, label }`, kind `fixed-cost`, `supply-cost`, `no-margin` or `mix` |
+| `review` | `{ rev, reviewedOn, current, stale, canReview }`. `rev` names her numbers as they stand |
+
+`G.visitProjection(input, { perWeek: 5 })` gives `{ perWeek, perMonth, basis, estimate, low, high, partial, recovery }`. `basis` is `mix` (one `estimate`: `{ toward, fixed, profit, covers, revenue, supplies }`), `range` (`low` and `high`) or `none`. `profit` is before her own pay and taxes: call it estimated operating profit. `recovery` is how long her opening costs take to come back: `{ state, basis, atLeast, refundable, months, excludes[] }`, state `ready`, `incomplete` or `no-surplus`; there is a number of months only when it is `ready`.
+
+**Writes**
+
+| Call | What it does |
+| --- | --- |
+| `G.setVisitMix(plan, K, { 'off:1': 8, 'off:2': 2 })` | The sales she expects in a month. The whole mix is replaced at once. `{}` goes back to the range |
+| `G.setSupplyCost(plan, K, offeringId, dollars)` | What one visit of a treatment uses up. Zero is an answer; empty takes it away |
+| `G.reviewMoney(plan, K, g.money.review.rev, asOf)` | "I have reviewed my opening numbers". Pass back the `rev` she was shown |
+
+### 3.3 `roadmap`: everything she has to do
+
+**Reads:** `g.roadmap`, `g.tiles`, `g.recommended`, `g.completedSteps`, `g.feasibility`.
+
+| Field | Meaning |
+| --- | --- |
+| `roadmap.items[]` | Every step, decision and requirement that is also work, as one list. The same objects are in `recommended`, `completedSteps` and `desk.steps` |
+| `roadmap.counts` | `{ total, done, open, waiting, credited, optional }` over what she needs |
+| `roadmap.complete`, `empty` | Everything she needs is resolved · there are no steps yet. Never both |
+| `roadmap.phases[]` | Time groupings across tiles (today: `opening-week`), each with `items[]` and the same counts |
+| `roadmap.waiting[]` | Ids of items she is waiting on someone for |
+| `tiles[]` | The 2x2 grid: `{ id, label, state, percent, items[], groups[], total, done, open, waiting, credited, optional }`. `state` is `empty`, `open`, `started` or `complete`. `items` are ids in display order (open first, then waiting, then done). `groups` split a tile (Space & Room into Location and Room gear) |
+| `recommended[]` | Her open items in recommended order. The first is "Recommended next". An item she is waiting on is not here (it is not something to start): show those from `roadmap.waiting` |
+| `completedSteps[]` | The drawer: what is done, most recent first |
+| `feasibility` | Her date against the waits she does not control: `{ mode, openingDate, daysLeft, weeksLeft, status, reason, message, waiting[], notStarted, unknownWaits[], earliest, gapDays }` |
+
+**One item**
+
+| Field | Meaning |
+| --- | --- |
+| `id`, `kind` | `step:...`, `dec:...` or `comp:...`; kind `step`, `decision` or `paperwork` |
+| `title`, `how`, `minutes`, `link`, `linkLabel`, `who` | As before |
+| `tile`, `tileLabel`, `group`, `phase`, `areaId` | Where it is shown. A phase is a time, not a place: the item still has one tile |
+| `required` | `false` for what can wait. Optional items are listed and never hold a tile back |
+| `state`, `done` | `open`, `waiting` (she did her part; someone else has it now), `done`, `skipped` (not for her) |
+| `completionSource`, `completedOn` | `you`, `foundation` (credited from an answer), `purchase`, `choice`, `record` |
+| `why`, `whyFirst` | What it makes possible · why it stands where it does in the order |
+| `waitsOn[]`, `headsUp` | Open items that usually come first, and one sentence saying so. **A warning, never a lock** |
+| `wait` | `null`, or `{ kind, party, note, tag, state, startedOn, toldDays, expectedBy, label }`. `kind` is `approval`, `shipping` or `inspection`. `toldDays` exists only when she typed what they told her |
+| `quick` | A short step with nothing in its way |
+| `rank` | Its place in the recommended order, from 1. `0` when it is not something to start |
+| `week`, `deskOrder`, `carried` | The Monday of the week she put it on, its place there, and whether it came over from an earlier week |
+| `due`, `afterOpening`, `overdue` | A date **she** chose, kept as she gave it; whether it falls after her opening day; whether it has passed |
+| `suggestedDue` | The engine's suggestion. Never hers, never a deadline, recalculated when her date moves. Empty in planning mode |
+| `costRefs[]` | The expenses this item pays for: `{ id, label, cadence, amount, evidence, state }`, by the id Money uses |
+
+**Her date (`feasibility`)**: `mode` is `planning` (no date: no countdown, no pace, no suggested dates) or `dated`. `status` is `reachable`, `tight` or `not-reachable`; `reason` is `waits`, `told` or `past`; `message` is the sentence. `earliest` and `gapDays` exist only when every open wait has the days she was told. The engine never predicts a wait.
+
+**Writes**
+
+| Call | What it does |
+| --- | --- |
+| `G.pinStep(plan, K, itemId, weekOf)` | Puts one item on a week of her desk. `weekOf` is any day of that week; empty takes it off |
+| `G.saveWeek(plan, K, weekOf, [itemIds])` | "Save My Week": the whole week replaced at once, in her order |
+| `G.startWait(plan, K, itemId, asOf)` | She did her part and now waits on someone else. An empty date takes it back |
+| `G.setWaitDays(plan, K, itemId, days)` | What they told her. The only place a number of days comes from |
+| `G.dateStep(plan, K, itemId, date)` | A date she chose. Kept as given, also after her opening day |
+
+Completing an item uses the writes that already exist: `G.setStep` for a step, `G.choose` for a decision, `G.setComply` for a requirement.
+
+### 3.4 `desk`: this week on Today, and the pace pill
+
+**Reads:** `g.desk`, `g.pace`. No writes of its own: her weeks are kept by `G.pinStep` and `G.saveWeek`.
+
+| Field | Meaning |
+| --- | --- |
+| `desk.state` | `assigned` (show `steps`) · `cleared` (all done: show them ticked, and `suggested`) · `suggested` (nothing assigned: show `suggested` and its `whyFirst`) · `complete` · `empty` |
+| `desk.steps[]` | Roadmap items on this week, in her order, with unfinished ones carried over |
+| `desk.openCount`, `doneCount`, `size` | Counts, and how many to show on Home |
+| `desk.suggested` | The next roadmap item to offer, or `null` |
+| `desk.later[]` | Weeks she planned ahead: `{ weekOf, steps[] }` |
+| `desk.weekOf`, `weekEnd` | Monday and Sunday of this week |
+| `desk.workspaceFirst` | `'services'` until her vision is built: send her there first |
+| `pace.status` | `none` (planning mode, or a date that cannot work) · `on-track` · `tight` · `behind` |
+| `pace.weeksBehind`, `overdue[]`, `text`, `action` | Whole weeks from the oldest commitment she missed, which items, the pill's words, and the link's words |
+
+### 3.5 `safety`: Service Safety
+
+**Reads:** `g.safety`.
+
+| Field | Meaning |
+| --- | --- |
+| `safety.banner` | The line that says to confirm with her state board. Always shown |
+| `safety.count`, `total`, `open`, `done` | How many of her services have items; and the items, each counted once |
+| `safety.services[]` | One card per service she opens with: `{ id, name, art, image, items[], note, total, open, done }`. A card with no items has a `note` and must never read as "nothing needed" |
+| `safety.general` | `{ label, items[], total, open, done }`: what every practice needs |
+
+**One item:** `{ id, from, title, note, kind, status, done, skipped, confirm, services[], shared, sharedWith[], taskId, tile, week, source, link, linkLabel, renews, expired, dueSoon }`. `from` is `requirement` or `research`. `status` is `todo`, `onfile` or `na`. `confirm: true` means it is hers to confirm with her board. `shared` items are one record under several services. `taskId` is the roadmap item when the two are the same thing. `source` is `{ label, url, checkedOn }` for a researched item.
+
+**Writes:** a requirement uses `G.setComply`, as before. A researched item uses `G.checkSafety(plan, K, 'safe:...', true, asOf)`.
+
+### 3.6 `foundation`: the questionnaire as a pill, and edits inside the app
+
+**Reads:** `g.foundation`.
+
+| Field | Meaning |
+| --- | --- |
+| `foundation.answered`, `total`, `complete` | The pill: "Foundation 7/12" |
+| `foundation.fields[]` | `{ id, label, answered, value, from, edit, multi }`. `from` is `app`, `assessment` or empty. `edit` says which write changes it |
+| `foundation.answers` | Her answers as they stand now. Read her state and her license here, never from the saved questionnaire |
+| `foundation.credited[]`, `creditedCount` | Steps done because of an answer. Say "Credited from Foundation", never "you completed" |
+| `foundation.owned[]`, `ownedCount` | What she said she already has |
+| `foundation.ownedValue` | Always `null`. Show the count, never dollars |
+
+**Writes:** by the field's `edit`. `answer`: `G.setFoundation(plan, K, fieldId, value)`, a value or a list for `multi`; empty takes her change away. `profile`: `G.setPlanningProfile(plan, role, team)`. `services`: her Services tab. `date`: `G.setBlank(plan, K, 'opening_date', date)`. `G.foundationAnswers(answers, plan, K)` gives her current answers without building a guide.
+
+Her saved questionnaire answers are never edited: the app uses them to tell her plan from someone else's.
+
+### 3.7 `candles`: the four workspace candles
+
+**Reads:** `g.candles`: `[{ id, n, label, state, note, action }]`, ids `services`, `menu`, `money`, `milestone`. `state` is `unlit`, `ember` or `lit`. `note` says why in one word (`started`, `editing`, `changed`, `reviewed`, `complete`, `empty`); `action` names the next thing to do there (`start`, `complete`, `review`, `continue`).
+
+Money lights only on `G.reviewMoney`, and goes back to ember (`note: 'changed'`) when her numbers change. Milestone starts on her own action, never on a Foundation credit.
+
+### 3.8 `blueprint`: the Launch Blueprint
+
+**Reads:** `g.blueprint`: `{ ready, missing[], title, asOf, asOfLabel, rev, disclaimer, sections[], openCount }`. Five sections, ids `studio`, `vision`, `menu`, `money`, `roadmap`, each `{ id, title, lines[], open[] }`. A line is `{ label, value, amount? }`; `open` names what she has not given yet. `G.blueprintText(input)` is the same plan as plain text.
+
+The card, the preview, the PDF and an email all read this one model, so they cannot disagree. It is her plan and says so in `disclaimer`. Never "lender-ready".
+
+### 3.9 `calendar`: her commitments as events
+
+**Reads:** `g.calendar`: `{ events[], count }`, each event `{ uid, ref, kind, date, end, title, note }`, kind `task`, `week`, `wait`, `renewal` or `opening`. `G.calendarFile(input)` is an `.ics` file of what is still ahead.
+
+Only what she committed to and facts with a date. A suggestion is never an event. One event per task for good: moving a date moves the same event. The file is a snapshot she adds herself: a screen may say "Calendar file saved", and may say "In Google Calendar" only after Google confirms an event, which is not built.
+
+## 4. Screen by screen: what to read and what to call
+
+| Screen (picture) | Read | Write |
+| --- | --- | --- |
+| Today: Foundation pill (01) | `foundation.answered`, `total`, `fields` | By each field's `edit` |
+| Today: four candles (01, 12) | `candles` | none |
+| Today: weekly card (03, 05) | `desk`, and each step's `title`, `how`, `wait`, `headsUp`, `whyFirst`, `quick` | `G.setStep` / `G.choose` / `G.setComply` to complete; `G.pinStep`, `G.saveWeek`; `G.startWait` |
+| Today: countdown and pace | `feasibility` (`mode`, `weeksLeft`, `status`, `message`), `pace` | `G.setBlank(plan, K, 'opening_date', date)`; empty for planning mode |
+| My Milestone: grid (07 to 10) | `tiles`, `roadmap.items` by id, `roadmap.phases`, `recommended[0]`, `completedSteps` | The same as the weekly card, plus `G.dateStep`, `G.setWaitDays` |
+| Service Safety (11) | `safety` | `G.setComply`, `G.checkSafety` |
+| Money: Day-1 (13) | `money.setup`, `money.capital` | `G.setCost`, `G.payCost`, `G.skipCost`, `G.addCost`, `G.setCapital` |
+| Money: monthly ring (14) | `money.monthly`, `monthly.overlaps` | `G.setCost`, `G.startCost`, `G.addCost` |
+| Money: visits slider (14) | `money.visit`, `G.visitProjection` | `G.setVisitMix`, `G.setSupplyCost` |
+| Money: review | `money.review`, candle `money` | `G.reviewMoney` |
+| Confirm a step's cost (15) | the step's `costRefs`, `money.expenses[id]` | `G.confirmStepCost` |
+| Launch Blueprint (06, 16) | `blueprint`, `G.blueprintText` | none |
+| Calendar | `calendar`, `G.calendarFile` | none |
+
+A page that shows all of this for sample plans, with every write wired, is at `/engine-preview.html` on test. It is a test bench, not a design, and it saves nothing: four sample plans (a new plan with a date, one with no date, a finished menu, and a menu with costs and a visit mix), plus a copy of the plan on the device when there is one. Change "Today is" and "Opening day" at the top to see her date go from reachable to tight to not reachable. Its last section prints any field as the engine gives it, which is the quickest way to see the exact shape a screen will read.
+
+## 5. Writing a new part
+
+A part is one file. Copy this, fill it in, add one line to `engine/parts/index.js`, run `npm run parts:compile`.
+
+```js
+/* Part: example. One sentence on what it is for.
+   WHAT IT GIVES / WHAT IT SAVES / To extend: ... */
+(function (root, install) {
+  'use strict';
+  // Under Node the engine installs this part (engine/parts/index.js). In a page or the server it installs itself.
+  if (typeof module === 'object' && module.exports) module.exports = install;
+  else install(root.MMGuide);
+})(typeof globalThis === 'object' ? globalThis : this, function (G) {
+  'use strict';
+  G.extend({
+    id: 'example',                 // lower-case; also the name of her slice, plan.ext.example
+    needs: ['roadmap'],            // parts that must be installed first
+    gives: ['example'],            // the fields it adds to the guide. Two parts can never give the same field
+    clean(raw, t) { return null; },                 // her slice, checked on the way in. Return null to keep nothing
+    share(slice, t) { return slice; },              // what may leave her device. Strip her own words here
+    validate(knowledge, check, t) {},               // push to check.errors when the knowledge is wrong
+    answers(answers, slice, knowledge, t) {},       // rare: return her answers as they stand now
+    read(c, guide, t) { guide.example = {}; },      // add the fields. Never change a field another part gave
+    commands: { setExample(ctx, value) { ctx.slice.value = value; } },   // becomes G.setExample(plan, K, value)
+    questions: { exampleText(guide, options, t) { return ''; } },        // becomes G.exampleText(input, options)
+    functions: {}                                                         // added to G as they are
+  });
+});
+```
+
+What the engine does for a part, so the part does not have to:
+
+- **Writes are safe.** A command gets `{ plan, slice, knowledge, tools }`, changes its slice, and the engine cleans the slice with `clean` before the plan is returned. An empty slice leaves the plan. A plan saved by a newer version comes back untouched.
+- **Old plans are untouched.** A plan with no slices reads exactly as before and keeps its format level. A plan holding a slice is level 8. A plan holding a slice for a part this engine does not have is treated as newer and is not changed.
+- **Failures are contained.** A part that throws is left out and named in `guide.parts.errors`.
+- **Tools.** `t` (also `G.tools`) has `arr`, `obj`, `own`, `safeKey`, `isDate`, `addDays`, `daysBetween`, `weekday`, `monday`, `longDate`, `amount`, `cents`, `minutes`, `words`, `evaluate`, `freshDays`. A part never reads a clock and never keeps a helper of its own that is already here.
+- **`c`** is what the engine worked out on the way: `input`, `k` (knowledge), `asOf`, `progress` (her plan), `answers`, `facts`, `ext` (every part's slice), and the engine's own pieces.
+
+The rules a part keeps:
+
+1. **One job.** If it needs a second paragraph to describe, it is two parts.
+2. **Nothing invented.** No default amounts, no predicted days, no guessed values. Unknown is `null`.
+3. **Words and numbers that could change are knowledge**, in `knowledge/guide/guide.json` under `connect.<part>`, checked by the part's `validate`.
+4. **Her own words stay on her device.** If the slice holds any, `share` strips them.
+5. **No claims.** Never compliant, approved, certified or cleared. No em dashes in anything she reads.
+6. **A test file** `tests/connected-<part>.test.mjs`, using `tests/fixtures/connected-lib.mjs`, and a section on this page.
+
+## 6. Where things are
+
+| What | Where |
+| --- | --- |
+| The parts | `engine/parts/*.js`; the list and order in `engine/parts/index.js` |
+| The file a page and the server load | `public/launch-guide-parts.js`, generated. Never edit: `npm run parts:compile`; `npm run parts:check` fails when it is stale |
+| Settings and words | `knowledge/guide/guide.json`: `costs`, `safety`, `connect.*`, and on each step `why`, `after`, `wait`, `tile`, `group`, `phase` |
+| Tests | `tests/engine-parts.test.mjs` (the mechanism), `tests/connected-ledger.test.mjs`, `connected-visit`, `connected-roadmap`, `connected-today` (safety, foundation, candles, blueprint, calendar), `tests/engine-preview.test.mjs` (the test bench: every field read, every write pressed) |
+| The synthetic founder used by every test | `tests/fixtures/connected-lib.mjs` |
+| The test bench | `public/engine-preview.html` and `public/engine-preview.js`, at `/engine-preview.html` |
+
+## 7. What is not built
+
+- **No screens.** Today, My Milestone, Service Safety, the Money redesign and the Blueprint preview are ChatGPT's to build on these fields.
+- **No sourced cost estimates and no researched Safety items yet.** Both lists are empty and both are checked: an estimate needs an amount, a source and a date; a Safety item needs the page it was read on and the day. Research is ChatGPT's; publishing is Claude's.
+- **No live Google Calendar.** The calendar file only.
+- **No Blueprint PDF or email.** The model and the plain text are here; the PDF layout and the send are not.
+- **No paid help.** Deferred by the founder.
+- **The earlier journey still has its two area locks**, for the screens that still use it. The roadmap here never locks.

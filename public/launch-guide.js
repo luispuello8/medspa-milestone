@@ -6,10 +6,14 @@
   var api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.MMGuide = api;
+  /* The engine's parts (engine/parts/, see docs/contracts/engine-parts.md). Under Node, which is every test and
+     script, they are always loaded with the engine, so there is one engine and never a bare one. A page loads the
+     compiled copy, /launch-guide-parts.js, right after this file; the server imports the same copy. */
+  if (typeof module === 'object' && module.exports && typeof require === 'function') require('../engine/parts/index.js')(api);
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.32'; // Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
+  var VERSION = '1.8.0'; // Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var AREA_PACE_DAYS = 14; // how long one open candle usually takes, for the honest read of her opening date (companion.js says "about two weeks each")
   var arr = function (v) { return Array.isArray(v) ? v : []; };
@@ -62,13 +66,44 @@
      estimates. A plan carries the lowest level that can read all of it, in `v`. Every new saved field raises
      FORMAT, and an engine that meets a plan above its own level changes nothing in it: it cannot know what it
      would be throwing away. It still reads what it understands and says the plan is newer (`newerPlan`). */
-  var FORMAT = 7; // 3: her approach on a service, and her collection (1.7.15). 4: her offerings (1.7.16). Both approved by the founder on December 1, 2026.
+  var FORMAT = 8; // 8: what an installed part keeps for her, under `ext` (1.8.0, the connected engine; approved by the founder on December 3, 2026).
+  // 3: her approach on a service, and her collection (1.7.15). 4: her offerings (1.7.16). Both approved by the founder on December 1, 2026.
   // 5: optional upgrades on an offering, bundles, and "Done with menu" (1.7.22), asked for by the founder on December 2, 2026 (docs/contracts/my-menu.md, 8).
   // 6: what she says about her own product (1.7.24): its brand, type, description and her price (docs/contracts/my-menu.md, 9).
-  function newer(raw) { var r = obj(raw); return Number.isInteger(r.v) && r.v > FORMAT; }
+  /* ---------- Parts (1.8.0) ----------
+     A part is one self-contained piece of the engine: it may keep a small slice of her plan, add reads to the
+     guide, check its own knowledge, and offer writes and questions. It is installed with G.extend(part) and
+     lives in its own file under engine/parts/. There is still one engine, one plan and one build: a part is a
+     boundary in the code, never a second engine. How to write one: docs/contracts/engine-parts.md.
+
+     What a part may define (all optional except id):
+       id        its name, and the key of its slice in her saved plan: plan.ext[id]
+       needs     ids of parts that must be installed before it (it reads what they gave)
+       gives     the guide fields it adds, for the record and for the test that no two parts give the same one
+       clean     (rawSlice, tools) -> slice. Validates everything it saves. Whatever it returns is all that is kept
+       share     (slice, tools) -> slice. What may leave her device. Her own words never do
+       validate  (knowledge, check, tools). Adds to check.errors when its knowledge is wrong
+       read      (c, guide, tools). Adds its fields to the guide. Pure: no clock, storage or network
+       commands  { name: fn(ctx, ...args) }. Writes. Each becomes G.name(plan, knowledge, ...args) and returns a new plan
+       questions { name: fn(guide, options, tools) }. Reads that take an argument. Each becomes G.name(input, options)
+       functions { name: fn }. Added to the engine as they are. For a write that is made of other writes (it calls
+                 G.setBuy or the part's own commands), so it never touches her plan except through them.
+                 The same helpers are at G.tools
+     A part that throws while reading never takes the app down: the guide is returned without its fields, and
+     guide.parts.errors says which part failed. The tests require that list to be empty. */
+  var PARTS = [], PART_BY_ID = Object.create(null), api = null;
+  var partKey = function (k) { return typeof k === 'string' && /^[a-z][a-z0-9-]{1,30}$/.test(k); };
+  function newer(raw) {
+    var r = obj(raw);
+    if (Number.isInteger(r.v) && r.v > FORMAT) return true;
+    // A slice kept by a part this copy of the engine does not have is information it cannot read: the same safeguard.
+    var ext = obj(r.ext);
+    return Object.keys(ext).some(function (id) { return partKey(id) && !PART_BY_ID[id] && ext[id] && typeof ext[id] === 'object'; });
+  }
   function untouched(raw) { return JSON.parse(JSON.stringify(raw)); }
   var OWN_FIELDS = ['brand', 'brandName', 'category', 'tags', 'about', 'amount'];
   function level(p) {
+    if (p.ext && Object.keys(p.ext).length) return 8;
     if (p.offerings.some(function(o) { return o.seriesVisits || o.customExtras || own(o,"sharedExtras") || arr(o.upgrades).some(function(u){ return own(u,"minutes"); }); })) return 7;
     if (Object.keys(p.collect).some(function (id) { return OWN_FIELDS.some(function (f) { return own(p.collect[id], f); }); })) return 6;
     if (p.vision.menuDoneOn || p.offerings.some(function (o) { return o.kind === 'bundle' || arr(o.upgrades).length > 0; })) return 5;
@@ -288,6 +323,14 @@
     arr(r.log).slice(-100).forEach(function (e) {
       var x = obj(e), ok = function (v) { return typeof v === 'string' && /^[A-Za-z0-9:_-]{0,40}$/.test(v); };
       if (isDate(x.on) && ['decision', 'buy', 'menu'].indexOf(x.kind) >= 0 && safeKey(x.id) && ok(x.from) && ok(x.to)) p.log.push({ on: x.on, kind: x.kind, id: x.id, from: x.from, to: x.to });
+    });
+    /* Format 8: what each installed part keeps for her. A part validates its own slice and nothing else is kept.
+       The key exists only when a part has something to keep, so a plan without any reads exactly as before. */
+    var ext = obj(r.ext);
+    PARTS.forEach(function (part) {
+      if (!part.clean || !own(ext, part.id)) return;
+      var slice = part.clean(ext[part.id], TOOLS);
+      if (slice && typeof slice === 'object' && !Array.isArray(slice) && Object.keys(slice).length) { if (!p.ext) p.ext = {}; p.ext[part.id] = slice; }
     });
     return p;
   }
@@ -542,6 +585,8 @@
       arr(a.records).forEach(function (x) { if (['note', 'rent', 'insurance'].indexOf(x) < 0) errors.push(st.id + ': unknown record ' + x); });
       if (/\u2014/.test(JSON.stringify(a))) errors.push(st.id + ': no em dashes in customer copy');
     });
+    // Each part checks the knowledge it reads, with the same helpers this function uses.
+    PARTS.forEach(function (part) { if (part.validate) part.validate(k, { errors: errors, text: text, url: url, cond: cond, steps: steps, decisions: decisions }, TOOLS); });
     return { valid: errors.length === 0, errors: errors };
   }
 
@@ -1602,6 +1647,13 @@
     if (!isDate(asOf)) throw new Error('A valid asOf date is required');
     if (!k || !Array.isArray(k.areas)) throw new Error('Guide knowledge is required');
     var progress = clean(input.progress), answers = obj(input.answers);
+    /* What she changed inside the app stands over what she first said in the questionnaire. A part may say what her
+       answers are now (the foundation part does): it is handed her answers and its own slice, and returns them. */
+    PARTS.forEach(function (part) {
+      if (typeof part.answers !== 'function') return;
+      try { var now = part.answers(answers, obj(progress.ext)[part.id], k, TOOLS); if (now && typeof now === 'object' && !Array.isArray(now)) answers = now; }
+      catch (error) { if (input.strict === true) throw error; }
+    });
     var profile = planningProfile(answers, progress);
     if (progress.blanks.profile_role || progress.blanks.profile_team) answers = Object.assign({}, answers, profile);
     var facts = { answers: Object.assign({}, answers, progress.blanks) };
@@ -1618,7 +1670,7 @@
     var shop = c.shop, money = c.money, spaces = c.spaces, vision = c.vision, menu = c.menu, timing = c.timing, readiness = c.readiness, start = c.start, opening = c.opening, assumed = c.assumed,
       areas = c.areas, nextArea = c.nextArea, next = c.next, blanks = c.blanks, homeBlanks = c.homeBlanks, thisWeek = c.thisWeek, events = c.events,
       comply = c.comply, complySummary = c.complySummary, board = c.board, official = c.official, insurers = c.insurers;
-    return {
+    var guide = {
       shop: shop, money: money, conflicts: shop.conflicts.slice(), spaces: spaces, stack: buildStack(shop, answers), vision: vision, profile: profile, log: progress.log.slice(), roleWord: ROLE_WORDS[answers.role] || '',
       version: VERSION, format: FORMAT, newerPlan: newer(input.progress), knowledgeId: k.id, asOf: asOf, menu: menu, timing: timing, readiness: readiness, startedOn: start, openingDate: opening, openingAssumed: assumed,
       weeksToOpening: opening ? Math.max(0, Math.ceil(daysBetween(asOf, opening) / 7)) : null,
@@ -1626,7 +1678,64 @@
       nextAreaId: nextArea ? nextArea.id : '', next: next, blanks: blanks, homeBlanks: homeBlanks, thisWeek: thisWeek, events: events,
       comply: comply, complySummary: complySummary, board: board, official: official, insurers: insurers, practiceName: progress.blanks.practice_name || ''
     };
+    /* The parts read last, in the order they were installed, each from the guide so far and from its own slice of
+       her plan. One failing part is left out and named; it never takes the rest of the guide with it. */
+    guide.parts = { installed: PARTS.map(function (part) { return part.id; }), errors: [] };
+    c.ext = obj(progress.ext);
+    PARTS.forEach(function (part) {
+      if (!part.read) return;
+      try { part.read(c, guide, TOOLS); }
+      catch (error) { if (input.strict === true) throw error; guide.parts.errors.push({ part: part.id, message: String(error && error.message || error).slice(0, 200) }); }
+    });
+    return guide;
   }
+
+  /* Install a part. Installing the same part twice is installing it once. */
+  function extend(def) {
+    def = obj(def);
+    if (!partKey(def.id)) throw new Error('A part needs an id of lower-case letters, digits and dashes');
+    if (PART_BY_ID[def.id]) return api;
+    arr(def.needs).forEach(function (id) { if (!PART_BY_ID[id]) throw new Error('Part "' + def.id + '" needs part "' + id + '" installed before it'); });
+    var taken = Object.create(null);
+    PARTS.forEach(function (part) { arr(part.gives).forEach(function (field) { taken[field] = part.id; }); });
+    arr(def.gives).forEach(function (field) { if (taken[field]) throw new Error('Part "' + def.id + '" gives "' + field + '", which part "' + taken[field] + '" already gives'); });
+    var names = Object.keys(obj(def.commands)).concat(Object.keys(obj(def.questions)), Object.keys(obj(def.functions)));
+    names.forEach(function (name, at) {
+      if (own(api, name)) throw new Error('Part "' + def.id + '" defines "' + name + '", which the engine already has');
+      if (names.indexOf(name) !== at) throw new Error('Part "' + def.id + '" defines "' + name + '" twice');
+    });
+    /* A write: G.name(plan, knowledge, ...args). The part's function receives { plan, slice, knowledge, tools } and
+       changes its slice (or, rarely, the plan). Its slice is validated again before the plan is returned, an empty
+       slice leaves the plan, and a plan from a newer version comes back untouched, as with every write. */
+    Object.keys(obj(def.commands)).forEach(function (name) {
+      api[name] = function (raw, knowledge) {
+        var args = Array.prototype.slice.call(arguments, 2);
+        return withProgress(raw, function (p) {
+          var ext = p.ext || (p.ext = {}), slice = ext[def.id] || (ext[def.id] = {});
+          def.commands[name].apply(null, [{ plan: p, slice: slice, knowledge: obj(knowledge), tools: TOOLS }].concat(args));
+          var kept = def.clean ? def.clean(ext[def.id], TOOLS) : ext[def.id];
+          if (kept && typeof kept === 'object' && !Array.isArray(kept) && Object.keys(kept).length) ext[def.id] = kept; else delete ext[def.id];
+          if (!Object.keys(ext).length) delete p.ext;
+        });
+      };
+    });
+    /* A question: G.name(input, options), where input is what G.build takes (or a guide already built). */
+    Object.keys(obj(def.questions)).forEach(function (name) {
+      api[name] = oneQuestion(function (input, options) {
+        var g = input && Array.isArray(input.areas) && input.parts ? input : built(obj(input));
+        return def.questions[name](g, obj(options), TOOLS);
+      });
+    });
+    /* A function: added as it is. It reaches her plan only through other engine writes. */
+    Object.keys(obj(def.functions)).forEach(function (name) {
+      if (typeof def.functions[name] !== 'function') throw new Error('Part "' + def.id + '": "' + name + '" must be a function');
+      api[name] = def.functions[name];
+    });
+    PARTS.push(def); PART_BY_ID[def.id] = def;
+    return api;
+  }
+  /* The installed parts, for the build page, the docs and the tests. */
+  function parts() { return PARTS.map(function (part) { return { id: part.id, needs: arr(part.needs).slice(), gives: arr(part.gives).slice(), commands: Object.keys(obj(part.commands)), questions: Object.keys(obj(part.questions)), functions: Object.keys(obj(part.functions)), saves: !!part.clean }; }); }
 
   /* The copy that may leave her browser: choices, dates and statuses only.
      Her own words (practice name, notes, the name of another provider) stay local. */
@@ -1643,6 +1752,14 @@
     Object.keys(p.collect).forEach(function (k) { delete p.collect[k].name; delete p.collect[k].brandName; delete p.collect[k].about; delete p.collect[k].amount; });
     p.offerings.forEach(function (o) { delete o.name; arr(o.customExtras).forEach(function(x){x.name='Custom enhancement';}); arr(o.upgrades).forEach(function (u) { delete u.name; }); });
     delete p.blanks.practice_name;
+    /* A part's slice leaves her device only as the part allows. A part without `share` keeps ids, dates and numbers only. */
+    if (p.ext) {
+      Object.keys(p.ext).forEach(function (id) {
+        var part = PART_BY_ID[id], out = part && part.share ? part.share(p.ext[id], TOOLS) : p.ext[id];
+        if (out && typeof out === 'object' && Object.keys(out).length) p.ext[id] = out; else delete p.ext[id];
+      });
+      if (!Object.keys(p.ext).length) delete p.ext;
+    }
     p.v = level(p);
     return p;
   }
@@ -2688,5 +2805,17 @@
     };
   }
 
-  return { VERSION: VERSION, FORMAT: FORMAT, newer: newer, fit: oneQuestion(fit), fitAll: oneQuestion(fitAll), relief: oneQuestion(relief), attention: oneQuestion(attention), transition: oneQuestion(transition), discover: oneQuestion(discover), emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, profileOptions: profileOptions, setPlanningProfile: setPlanningProfile, saveVision: saveVision, completeServiceVision: completeServiceVision, unlockServiceVision: unlockServiceVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setApproaches: setApproaches, collect: collect, collectState: collectState, setOffering: setOffering, removeOffering: removeOffering, offeringState: offeringState, useInOffering: useInOffering, completeMenu: completeMenu, unlockMenu: unlockMenu, refillForecast: refillForecast, menuPreview: oneQuestion(menuPreview), addOnOptions: oneQuestion(addOnOptions), suggestions: oneQuestion(suggestions), acceptSuggestion: acceptSuggestion, dependents: oneQuestion(dependents), assessmentPreview: oneQuestion(assessmentPreview), scenario: oneQuestion(scenario), setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: oneQuestion(preview), previewOpening: oneQuestion(previewOpening), setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
+  /* What a part is handed, so it never copies a helper and never reaches for a clock. */
+  var TOOLS = { arr: arr, obj: obj, own: own, safeKey: safeKey, isDate: isDate, addDays: addDays, daysBetween: daysBetween, weekday: weekday, amount: amount, minutes: minutes, words: words, evaluate: evaluate,
+    /* A listed price is trusted for this many days after it was read on its page. */
+    freshDays: FRESH_DAYS,
+    /* Money is rounded once, to the cent. */
+    cents: function (n) { return Math.round(n * 100) / 100; },
+    /* The Monday of the week a date falls in. A week on her desk is named by its Monday. */
+    monday: function (date) { var d = weekday(date); return addDays(date, d === 0 ? -6 : 1 - d); },
+    /* A date the way she reads it: 2027-03-11 becomes March 11, 2027. An invalid date is ''. */
+    longDate: function (date) { return isDate(date) ? MONTH_NAMES[Number(date.slice(5, 7)) - 1] + ' ' + Number(date.slice(8, 10)) + ', ' + date.slice(0, 4) : ''; } };
+  var MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  api = { extend: extend, parts: parts, tools: TOOLS, VERSION: VERSION, FORMAT: FORMAT, newer: newer, fit: oneQuestion(fit), fitAll: oneQuestion(fitAll), relief: oneQuestion(relief), attention: oneQuestion(attention), transition: oneQuestion(transition), discover: oneQuestion(discover), emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, profileOptions: profileOptions, setPlanningProfile: setPlanningProfile, saveVision: saveVision, completeServiceVision: completeServiceVision, unlockServiceVision: unlockServiceVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setApproaches: setApproaches, collect: collect, collectState: collectState, setOffering: setOffering, removeOffering: removeOffering, offeringState: offeringState, useInOffering: useInOffering, completeMenu: completeMenu, unlockMenu: unlockMenu, refillForecast: refillForecast, menuPreview: oneQuestion(menuPreview), addOnOptions: oneQuestion(addOnOptions), suggestions: oneQuestion(suggestions), acceptSuggestion: acceptSuggestion, dependents: oneQuestion(dependents), assessmentPreview: oneQuestion(assessmentPreview), scenario: oneQuestion(scenario), setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: oneQuestion(preview), previewOpening: oneQuestion(previewOpening), setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
+  return api;
 });

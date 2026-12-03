@@ -16,6 +16,37 @@
   },
   "builds": [
     {
+      "build": 77,
+      "date": "2026-12-03",
+      "by": "Claude",
+      "title": "The connected engine: Today, My Milestone, Money, Service Safety and the Launch Blueprint, engine side (engine 1.8.0, nothing new on screen yet)",
+      "review": "internal",
+      "engine": "1.8.0",
+      "guide": "2026-12-03.guide.24",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "The engine now gives everything the connected screens need to read, built as nine parts that plug into the one engine (engine/parts/): her money in two pipes (what she pays once to open, what she pays every month), what her finished menu means for her money (a break-even range until she gives her visit mix, then one estimate), her whole roadmap in four tiles with a recommended order, this week on her desk and her pace, Service Safety, the Foundation pill, the four workspace candles, the Launch Blueprint as one model, and her commitments as calendar events.",
+        "Her date is said honestly: planning mode with no date, or reachable, tight or not reachable with a date. A wait she does not control is named, with who to ask, and never predicted: a number of days exists only when she typed what they told her.",
+        "A prerequisite is a heads up and never a lock. One step, one requirement and one expense each have one id on every screen, so a thing done once is done everywhere.",
+        "Nothing is invented: an unknown amount reads Amount needed and is never zero. A deposit is named as cash that may come back. Two tools doing the same job are pointed out and never removed.",
+        "She can change a questionnaire answer inside the app; her saved questionnaire is never edited. A plan that holds only pins, costs or such a change now counts as progress when two devices meet.",
+        "Plan format 8: each part keeps its own small slice of her plan. A plan with nothing new in it stays at its earlier level, and a plan from a newer version is never rewritten.",
+        "Services, My Menu and every existing screen are unchanged: every earlier engine field is as it was.",
+        "For whoever builds next: docs/contracts/engine-parts.md lists every field and every write, screen by screen, and how to add a part."
+      ],
+      "toTest": [
+        "Nothing new in the app: an internal build. Services and My Menu should look and behave exactly as in Build 76.",
+        "Optional, on a phone: open /engine-preview.html. It is a plain test bench, not a design, and it saves nothing. Pick \"Menu, costs and a visit mix\", then change Opening day at the top and watch the message about her date; open My Milestone and tap a tile; in Money press \"I reviewed my numbers\" and see candle 03 on Today."
+      ],
+      "known": [
+        "No screen reads the new fields yet: Today, My Milestone, Service Safety, the Money redesign and the Blueprint preview are still to be built.",
+        "No sourced cost estimates and no researched Service Safety items are published yet, so every amount is hers or reads Amount needed, and a service card says to ask her state board.",
+        "Not built: live Google Calendar (the calendar file only), the Blueprint PDF layout and its email, paid help.",
+        "A date is called tight under 90 days and not reachable under 45 days while a wait has not started. Both numbers are settings for the founder to tune.",
+        "The earlier journey keeps its two area locks for the screens that still use it. The new roadmap never locks."
+      ]
+    },
+    {
       "build": 76,
       "date": "2026-12-03",
       "by": "ChatGPT",

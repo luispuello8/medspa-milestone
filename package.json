@@ -8,6 +8,8 @@
     "knowledge:check": "node scripts/compile-knowledge.mjs --check",
     "guide:check": "node scripts/compile-guide.mjs --check",
     "guide:compile": "node scripts/compile-guide.mjs",
+    "parts:check": "node scripts/compile-parts.mjs --check",
+    "parts:compile": "node scripts/compile-parts.mjs",
     "research:audit": "node scripts/verify-research.mjs --audit research-output/audit.json",
     "research:report": "node scripts/knowledge-center.mjs",
     "research:review": "node scripts/knowledge-center.mjs --review",

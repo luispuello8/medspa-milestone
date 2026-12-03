@@ -158,7 +158,10 @@
     savedEl.classList.add('is-on');
     clearTimeout(savedTimer); savedTimer = setTimeout(function () { savedEl.classList.remove('is-on'); }, 1400);
   }
-  function engineInput() { return { answers: state.answers, progress: state.guide, knowledge: GK, asOf: today() }; }
+  /* `sim` is what she typed into the earlier simulator (rent, insurance, other costs, supplies per visit, expected sales). It is
+     passed along so the connected engine's Money reads (guide.money.monthly, guide.money.visit) start from her own numbers and
+     never ask twice. The engine only reads it. */
+  function engineInput() { return { answers: state.answers, progress: state.guide, knowledge: GK, asOf: today(), sim: state.sim }; }
   function guide() { return G.build(engineInput()); }
   /* A small picture for a row: our own picture of the item, the company's mark for software, or the drawing. */
   function thumb(rec, artName, cls) { return picOf(rec, artName) ? photo(rec, artName, cls || 'is-thumb') : rec && !picKey(rec) ? vmark(rec, cls === 'is-fill' ? 'is-fill' : '') : cls === 'is-fill' ? art(artName) : '<span class="a-photo is-art is-thumb">' + art(artName) + '</span>'; }

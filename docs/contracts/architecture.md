@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | Knowledge library | `knowledge/research/` (vendor ledger, `library.json`) and `knowledge/guide/guide.json`, compiled into `public/launch-guide-knowledge.js` | Records are linked by stable id. No candle keeps its own catalog. A research change reaches every screen through `npm run guide:compile` |
 | Founder business plan | `work.guide` inside her saved plan (`mm-launch-preview-v2` on her device, `practice_plans.snapshot` online) | Written only through MMGuide functions. Each returns a new plan. A screen never edits it directly |
-| Decision engine | `public/launch-guide.js` (MMGuide 1.7.0) | `MMGuide.build({ answers, progress, knowledge, asOf })` is a pure function. Everything a screen shows is read from its result |
+| Decision engine | `public/launch-guide.js` (MMGuide) and its parts in `engine/parts/` | `MMGuide.build({ answers, progress, knowledge, asOf })` is a pure function. Everything a screen shows is read from its result |
 
 ## Modules
 
@@ -25,6 +25,7 @@ These are boundaries in the code, not separate services. Each has one home.
 | Purchasing and inventory | `buildShop`, `buildQueue`, `setBuy`, `setCandidate`; `public/launch-inventory.js` | The same | `buy`, `compare`; the inventory list |
 | Financial calculations | `buildMoney`, `simulate` | `shop` | Nothing |
 | Milestone progression | `areas[]` in `build`, `markLit`, `openArea`, `saveVision` | The same | `lit`, `opened`, `vision` |
+| The connected engine (engine 1.8.0): money in two pipes, what her menu means, the roadmap and her week, Service Safety, Foundation, the four workspace candles, the Launch Blueprint, the calendar | One part each in `engine/parts/`, installed with `G.extend`; compiled into `public/launch-guide-parts.js` | The guide `build` made, and the fields of the parts before it | Its own slice of her plan, `ext.<part>`, through its own writes |
 | Visual assets | Library `assets` and `art`, compiled into `images` and `art` | Knowledge | Nothing |
 | Shared UI components | `public/companion/components.js` (ChatGPT) | Records from the engine, actions from the caller | Nothing |
 | Candle screens | `public/companion/candle-NN.js`, `public/companion.js` | `host.guide()` | Through `host.change` only |
@@ -118,6 +119,20 @@ The founder's rule: newer saved-plan information is never silently removed by an
 - **What this cannot do:** reach engines that shipped before it. Engine 1.7.4 and earlier drop what they do not know when they save. So the order is fixed: **an engine reaches an address before, or together with, any screen that writes its level.** The app address runs engine 1.2.0 until the founder accepts a build.
 
 Tests: `tests/plan-format.test.mjs`.
+
+## Engine 1.8.0: parts, and plan format 8 (the founder, December 3, 2026)
+
+The founder asked for the connected engine as modules that plug in, so a later idea is added without reopening what works. It is still one engine, one plan and one `G.build`. The reference is [engine-parts.md](engine-parts.md); the agreement is [connected-engine.md](connected-engine.md).
+
+- **A part is one file in `engine/parts/` with one job.** It is installed with `G.extend({ id, needs, gives, clean, share, validate, answers, read, commands, questions, functions })`. `read` adds the part's own fields to the guide `build` already made. It may not change a field another part gave, and two parts may not give the same field.
+- **A part keeps her data only in its own slice, `plan.ext.<id>`.** `clean` is the only way in: whatever it does not return is dropped. `share` says what may leave her device, so her own words stay on it. A part's writes are engine functions like every other write: `G.name(plan, K, ...)` returns a new plan, a bad value returns the plan unchanged.
+- **Plan format 8.** A plan is at level 8 only while a part keeps something for her. A plan with nothing in `ext` stays at its earlier level, so an older engine still reads it fully. A slice for a part this engine does not have is kept exactly as it is and never rewritten.
+- **A part that fails is left out and named** in `guide.parts.errors`; the rest of the guide is still there. Tests pass `strict: true`, which makes it throw.
+- **A page and the server load the parts as one generated file**, `public/launch-guide-parts.js`, right after the engine. `npm run parts:compile` writes it; `npm run parts:check` and a test fail when it is stale. Never edit it by hand.
+- **Nothing earlier changed.** The recorded 1.7.4 baseline passes on 1.8.0 with only the new fields set aside (`tests/fixtures/engine-baseline-lib.mjs` names them).
+- **Settings and customer words are knowledge**: `costs`, `safety` and `connect.*` in `knowledge/guide/guide.json`, checked by each part's `validate` when the guide is compiled.
+
+Tests: `tests/engine-parts.test.mjs` (the plug itself), `tests/connected-*.test.mjs` (each part), `tests/engine-preview.test.mjs` (the test bench at `/engine-preview.html`).
 
 ## Older plans
 

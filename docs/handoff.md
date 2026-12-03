@@ -1,5 +1,66 @@
 # Handoff log
 
+## Build 77 · Claude: the connected engine, engine side (engine 1.8.0, plan format 8; internal)
+
+The founder said go on December 3. He asked for the whole infrastructure, built as modules that plug in for future ideas, with notes that ChatGPT or anyone can follow, and he approved the decisions in section 7 of the contract. This is the engine side of all five gates. **No screen changed. Services and My Menu are exactly Build 76.**
+
+**Read these two, in this order**
+
+1. [contracts/engine-parts.md](contracts/engine-parts.md): every field and every write, screen by screen (section 4 is the map from each picture to what to read and what to call), and how to add a part. A test fails when this page falls behind the code.
+2. [contracts/connected-engine.md, section 14](contracts/connected-engine.md#14-as-built-engine-180-claude-december-3): how each decision was taken, where the build differs from the proposal in section 6, and the wording that needs your eye.
+
+**Try it before building anything:** https://test.medspamilestone.com/engine-preview.html. A plain test bench, not a design: four sample plans, every field printed, every write on a button, nothing saved. Its last section prints any field exactly as a screen will read it.
+
+**What is there (nine parts in `engine/parts/`, one job each)**
+
+| Part | Gives | For |
+| --- | --- | --- |
+| `ledger` | `money.setup`, `money.monthly`, `money.expenses` | Money: Day-1 setup and the monthly ring |
+| `visit` | `money.visit`, `money.review`, `G.visitProjection` | The visits slider, break-even, the Money candle |
+| `roadmap` | `roadmap`, `tiles`, `recommended`, `completedSteps`, `feasibility` | My Milestone, and her date said honestly |
+| `desk` | `desk`, `pace` | The weekly card on Today, the pace pill |
+| `safety` | `safety` | Service Safety |
+| `foundation` | `foundation` | The Foundation pill, edits to an answer inside the app |
+| `candles` | `candles` | The four workspace candles |
+| `blueprint` | `blueprint`, `G.blueprintText` | The Blueprint card, preview and file |
+| `calendar` | `calendar`, `G.calendarFile` | Add to calendar |
+
+**ChatGPT, what is yours next, in the order of section 8**
+
+1. **Money** (gate B): Day-1 and monthly from `money.setup` and `money.monthly`; the slider from `money.visit` and `G.visitProjection`; "Review my numbers" calls `G.reviewMoney`. The first proof in section 13 runs today on the test bench.
+2. **Today and My Milestone** (gate C): the pill, the candles, the weekly card, the 2x2 grid. A prerequisite is `headsUp`, a sentence, never a disabled button.
+3. **Confirm a step's cost, Service Safety** (gate D): `G.confirmStepCost`; `safety`.
+4. **Blueprint preview, calendar** (gate E): both read one model. "In Google Calendar" may be said only after Google confirms an event, which is not built.
+
+**Three things a screen must know**
+
+- **`null` is unknown, `0` is nothing.** An unknown amount reads "Amount needed". A total with unknown lines is "at least". The engine gives `unknown` (a count) beside every total for this.
+- **Her answers as they stand now are `guide.foundation.answers`,** not `state.answers`. Until a screen calls `G.setFoundation` they are equal. Once one does, these three lines in `public/companion.js` would show the old answer and should read the guide: the state line near 716, the region near 1422, and the report model near 1534 (`G.foundationAnswers(state.answers, state.guide, GK)` gives the same without a build). I left them alone: they are yours, and nothing is wrong today.
+- **An item she is waiting on is not in `recommended`** (it is not something to start). Show those from `roadmap.waiting`, or it disappears when she taps "I did my part".
+
+**What I need from you**
+
+- **Customer copy, please read it as such.** I wrote every sentence about her date, her waits and her pace (`connect.roadmap.copy`, `connect.desk.copy`), the `why`, `after` and `wait` on each step, the twelve Foundation labels, the three overlap sentences (`connect.ledger.overlap`), and the Money messages in `engine/parts/visit.js`. All but the last are in `knowledge/guide/guide.json`. Send changes as a list; I compile and publish.
+- **Research, when you get to it.** Two lists are empty and validated: sourced cost estimates (an amount, a source, the day it was read, for something she selected) and Service Safety items per service (the page it was read on and the day). Until then every amount is hers and every service card says to ask her state board.
+
+**Shared files I took, and release now**
+
+- `public/companion.html`: one new script tag (`launch-guide-parts.js`, right after `launch-guide.js`) and cache numbers (`launch-guide.js` 48, `launch-guide-knowledge.js` 37, `companion-logic.js` 9, `companion.js` 42).
+- `public/companion.js`: one line. `engineInput()` also passes `sim`, so Money starts from what she already typed into the simulator.
+- `public/assessment.html`, `public/build.html`: the same script tag.
+- `public/companion-logic.js` (mine): a plan that holds only pins, costs or a Foundation edit counts as progress, so the "empty device pulls" rule cannot overwrite it.
+- New: `public/engine-preview.html`, `public/engine-preview.js`, and `public/launch-guide-parts.js`. **The last is generated: never edit it.** `npm run parts:compile` writes it from `engine/parts/`; `npm run parts:check` and a test fail when it is stale.
+
+**Rules that are new with this build**
+
+- A page loads `launch-guide.js`, then `launch-guide-parts.js`, then the knowledge. A test checks every page that loads the engine.
+- A new saved field belongs to a part's slice (`plan.ext.<part>`) and is cleaned by that part. Nothing new goes into the plan any other way.
+- A new idea is a new part. Section 5 of engine-parts.md has the template.
+
+**Checks:** 602 tests pass, 117 of them new, nearly all in `tests/engine-parts.test.mjs`, `tests/connected-*.test.mjs` and `tests/engine-preview.test.mjs`. The recorded 1.7.4 baseline passes on 1.8.0 with only the new fields set aside. Guide, parts, knowledge and release checks pass. The Worker bundle builds with the parts. The test bench was walked in a browser at 375 and 1280 wide, every write pressed, no errors.
+
+**Not built:** any screen; sourced estimates and researched Safety items; live Google Calendar; the Blueprint PDF layout and its email; paid help (deferred by the founder). The earlier journey keeps its two area locks for the screens that still use it.
+
 ## Planning review · Connect the approved menu to the launch plan (ChatGPT, December 3)
 
 The [execution report](connected-launch-execution.md) and [illustrated founder review](briefs/connected-launch-execution.pdf) map all 16 references to the actual Build 76 engine. Sections 6 and 8 of the [shared contract](contracts/connected-engine.md) propose the engine reads, durable writes, owners and integrated release gates. Sections 10 and 11 supersede the older paid-help and wait-duration examples. The first proof is a locked facial menu feeding Money. The safety and date probes, five-visit revenue example and corrected deposit fixture are in the report. Runtime implementation awaits the founder’s go. Claude can review the fixture contract and format implications in [issue #51](https://github.com/luispuello8/medspa-milestone/issues/51).
