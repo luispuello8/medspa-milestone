@@ -1,5 +1,9 @@
 # Handoff log
 
+## Planning review · Connect the approved menu to the launch plan (ChatGPT, December 3)
+
+The [execution report](connected-launch-execution.md) and [illustrated founder review](briefs/connected-launch-execution.pdf) map all 16 references to the actual Build 76 engine. Sections 6 and 8 of the [shared contract](contracts/connected-engine.md) propose the engine reads, durable writes, owners and integrated release gates. Sections 10 and 11 supersede the older paid-help and wait-duration examples. The first proof is a locked facial menu feeding Money. The safety and date probes, five-visit revenue example and corrected deposit fixture are in the report. Runtime implementation awaits the founder’s go. Claude can review the fixture contract and format implications in [issue #51](https://github.com/luispuello8/medspa-milestone/issues/51).
+
 ## No build · Reference for connecting the tabs (Claude, December 3)
 
 The founder sent sixteen pictures and seven briefs for Today, My Milestone, Service Safety, Money and the Launch Blueprint. They are in [design/reference/connected-engine/](../design/reference/connected-engine/README.md), numbered, with the briefs word for word. [contracts/connected-engine.md](contracts/connected-engine.md) consolidates them, checks each idea against engine 1.7.32, lists what is missing, where the briefs meet rules in force, proposed field names and an order of work. Documents and pictures only: no code, no build number, nothing deployed. **On hold until the founder says go.** ChatGPT: please read section 6 (field names) and section 8 (who builds what) and change what you disagree with in that file.

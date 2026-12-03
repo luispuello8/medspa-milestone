@@ -1,6 +1,6 @@
 # The connected engine: one plan behind Today, Services, My Menu, Money and My Milestone
 
-Claude, December 3, 2026, for the founder and ChatGPT. **Proposal, not built, and on hold until the founder says go.** This page consolidates the seven briefs and sixteen pictures the founder sent on December 3 into one place, and checks each idea against what the engine does today (engine 1.7.32, test Build 76). The field names in section 6 are proposals for ChatGPT to agree or change before either of us builds against them.
+Claude, December 3, 2026, for the founder and ChatGPT. **Proposal, not built, and on hold until the founder says go.** This page consolidates the seven briefs and sixteen pictures the founder sent on December 3 into one place, and checks each idea against what the engine does today (engine 1.7.32, test Build 76). ChatGPT’s implementation review revises sections 6 and 8 for joint agreement before runtime work. The [execution report](../connected-launch-execution.md) includes measured behavior, acceptance fixtures and proposed decisions.
 
 - The pictures: [design/reference/connected-engine/](../../design/reference/connected-engine/README.md)
 - The briefs, word for word: [briefs.md](../../design/reference/connected-engine/briefs.md)
@@ -32,7 +32,7 @@ Where the briefs differ, the later one wins. The picture numbers point at the cu
 - A pace pill on that card: sage `On track`, or sand `Pace: 1 wk behind` with "adjust my launch date". Never red.
 - One weekly card with two states. **My desk this week**: the two or three steps she put there, each with a date and calendar control. **Suggested next · nothing assigned yet**: the one recommended step, its reason, and `Assign to My Desk`.
 - `Pull any task from My Milestone` opens the Customize This Week sheet (picture 05): filter by tile, `Add to Week`, `Save My Week (2 tasks)`.
-- The $100 strategy call, shown quietly.
+- Paid-help placements in these reference pictures are deferred by the founder (§10).
 - The Launch Blueprint card, once it unlocks.
 
 **My Milestone** (pictures 09, 07, 08, 10)
@@ -50,13 +50,13 @@ Where the briefs differ, the later one wins. The picture numbers point at the cu
 **Money** (pictures 13, 14, 15)
 - **Day-1 startup setup**: one total. Opened, its lines are grouped by where they came from (From My Milestone, From Services, Credited from Foundation), each Paid or Planned, with `Add custom quote or receipt`.
 - **Monthly overhead**: one total and a three-part ring (Space & Insurance, Software & POS, Skincare & Waste).
-- **Weekly Client Simulator**: a slider of visits per week, the average visit from her locked menu, break-even visits and monthly take-home.
-- Checking off a step that costs money opens **Confirm actual setup cost**; the line in Money becomes Paid.
+- **Weekly Client Simulator**: a slider of visits per week, the modeled average visit from her locked menu, break-even visits and estimated monthly operating profit.
+- Checking off a cost-bearing step offers **Confirm actual setup cost**. A confirmed payment updates the linked expense. Keeping the estimate leaves its evidence unchanged.
 
 **Launch Blueprint** (picture 06)
 - A card on Today once Services, My Menu and Money have something in them.
 - Five sections: studio concept and what she owns; clinical vision and suppliers; menu and package pricing; startup budget and break-even; tech and launch roadmap.
-- Download or email the PDF, then `Book a 1-on-1 Plan Review ($100)`.
+- Download or explicitly email the PDF. The pictured review offer is deferred (§10).
 
 **Candles**
 - Three states: unlit, ember (something started or assigned), full flame (complete).
@@ -99,7 +99,7 @@ Checked on engine 1.7.32 with the sample founder.
 **Rule 2, smart skip and safety**
 
 9. **Skips are partial.** Owned items and questionnaire answers already credit steps. "Booking software with its own site skips the website step" and "a medical service raises the software requirement" are not rules today.
-10. **Service Safety has no data.** No readiness items per service exist in the library. Each one needs a source before it is shown.
+10. **Service Safety needs its detailed item mapping.** Existing service-aware rows already respond to opening intent: in a Build 76 fixture, opening Injectables added scope and waste records, and moving it to Considering or For later removed those active rows. Reuse that behavior and issue #30 research. Add reviewed mappings for the detailed tasks and shared actions promised by picture 11.
 
 **Rule 3, the two-pipe ledger**
 
@@ -125,40 +125,24 @@ These need the founder's word, because the pictures and the current rules pull i
 
 ## 6. Proposed engine additions
 
-Names are proposals. All are read from `G.build` unless marked as a write. Opening a screen writes nothing.
+Claude’s proposed read names are retained where they fit the existing engine. The following revisions are proposed for joint review. The [execution report and worked examples](../connected-launch-execution.md) show which results have been observed on Build 76 and which require new work.
 
-**Steps**
-
-| Field | Meaning |
+| Read from the shared guide | Proposed semantics for the screen |
 | --- | --- |
-| `step.tile` | `business`, `space`, `digital` or `vendors` |
-| `step.group` | Inside Space & Room: `location` or `room` |
-| `step.rank` | Position in the recommended order, counted back from her opening date |
-| `step.why` | One line: why it comes first. Empty when there is nothing true to say |
-| `step.waitsOn[]` | `{ stepId, title, done }`. Never blocks; drives the heads up |
-| `step.quick` | True for a short step with nothing open before it |
-| `step.week` | The Monday of the week she put it on her desk, or empty |
-| `step.cost` | `{ kind: 'once' or 'monthly', amount, source, checkedOn, hers }`. `amount` is null when nothing is sourced and she has not entered one |
+| `step.tile`, `step.group`, `step.rank`, `step.why`, `step.waitsOn[]`, `step.quick` | One stable step ID and one owning tile. Groups can include Location, Room and Opening week as a time phase. Rank and suggested date use known dependencies, controllable work and the waiting states in §11. A suggested prerequisite can never reject a pin. |
+| `step.week`, `step.due`, `step.suggestedDue`, `step.completionSource` | Keep the user's pin week and explicit date separate from a recalculated suggestion. Use the existing completion date when known. Distinguish manual completion, a Foundation credit and a purchase-stage fact. Purchase-stage steps retain their existing completion authority. |
+| `step.costRefs[]` | Each entry references an expense ID. A task can have multiple costs and multiple tasks can reference the same bill. IDs map to existing purchase needs where possible. A single `step.cost` or amount-only confirmation would lose identity, cadence and payment status. |
+| `guide.tiles[]`, `guide.recommended[]`, `guide.desk`, `guide.completedSteps[]` | Tile counts use unique applicable task IDs. A tile with zero applicable steps has its own empty state. Desk holds committed pins and order for the week. When empty, it may supply one suggestion. The completed drawer distinguishes confirmed work from credited steps; the credited count is the corresponding subset. |
+| `guide.pace`, `guide.feasibility` | Use §11’s planning/dated mode, waiting list and unstarted count. Show a calculated date only for an actual target with sufficient founder-entered wait times. Suppress a numeric pace or gap without support. |
+| `guide.candles[]` | Workspace IDs `services`, `menu`, `money`, `milestone`. Derive state from the approved completion/edit signals and applicable progress. Proposed Money completion is an explicit review of a particular budget revision. A later material change marks the review stale. A milestone flame includes applicable opening-week tasks. |
+| `guide.safety[]` | Service ID, thumbnail key, readiness item ID, linked task ID where appropriate, shared service IDs, state, scope and source/date. Reuse canonical evidence from #30. The readiness count describes applicable services. Shared actions update one record. |
+| `guide.money.setup`, `guide.money.monthly` | Expose known total and unknown count. Setup additionally exposes actually paid and remaining to fund. Every line has a stable ID, origin, evidence kind/date, cadence, applicable service/task links and payment/active status. Include user-added costs. A projection never promotes a quote/estimate to paid. Show the existing lease and retained-commitment distinctions. |
+| `guide.money.visit` | For a locked eligible menu, provide amount, mix basis, coverage and visit denominator. Use offerings to distinguish sales, visits, series, bundles and extras. Expose contribution, volume, costs and assumptions from the same engine projection. Rate-dependent reads identify editing, missing and incomplete states. |
+| `guide.blueprint` | Readiness, calculation date, input revision and five content sections. Use the same projection in the Today preview, export and approved email flow. Retain estimate labels. An already downloaded plan represents that moment. |
 
-**Writes:** `G.pinStep(plan, K, stepId, weekOf)` (empty `weekOf` removes it) and `G.confirmStepCost(plan, K, stepId, amount)`.
+**Proposed writes.** Retain `G.pinStep(plan, K, stepId, weekOf)` for an individual pin, using an empty week to unpin. “Save My Week” commits the complete edit atomically, including swap and removals. Keep the existing date and completion writes where their semantics match. For Money prefer an ID-based operation, e.g. `G.confirmStepCost(plan, K, expenseId, {stepId, action, amount, asOf})`, with explicit quote, payment or activation. Choosing Keep estimate records no payment. Replace the amount for a correction, identify each distinct payment for a partial settlement, and use a stable operation identity for retries. Opening or dismissing a screen writes nothing. Scope naming, precise value types and the version guard are Claude’s first fixture deliverable.
 
-**Plan level**
-
-| Field | Meaning |
-| --- | --- |
-| `guide.tiles[]` | `{ id, name, done, total, complete, quickWins }` for the 2x2 grid |
-| `guide.recommended[]` | Open steps in rank order; the first is Recommended next |
-| `guide.desk` | `{ weekOf, steps[], suggested }`. `suggested` is the one step shown when `steps` is empty |
-| `guide.pace` | `{ status: 'on-track', 'behind' or 'none', weeksBehind, text }` |
-| `guide.candles[]` | `{ id: 'services', 'menu', 'money' or 'milestone', state: 'unlit', 'ember' or 'lit' }` |
-| `guide.credited[]` | Completed and credited steps, with where the credit came from |
-| `guide.safety[]` | `{ serviceId, name, items[] }`; an item has `{ id, title, done, stepId, sharedWith[], source }` |
-| `guide.money.setup` | `{ total, groups[] }`; a group has `{ from: 'milestone', 'services' or 'foundation', lines[] }`; a line has `{ label, amount, state: 'paid', 'planned', 'credited' or 'unknown' }` |
-| `guide.money.monthly` | `{ total, groups[] }` in the three ring groups, each line with its origin |
-| `guide.money.visit` | `{ average, rule, count }` from `lockedRates`; null until the menu is locked |
-| `guide.blueprint` | `{ ready, sections[] }`: the five sections as plain data for the PDF |
-
-**How the seven areas map to four tiles (proposal):** Business → Business & Insurance, with the insurance items from the compliance list. Space and Room → Space & Room, as its two groups. Digital and Branding → Digital & POS. Suppliers → Vendors & Supplies. Opening is not a tile: its steps close the recommended list as "Opening week".
+**Mapping.** Business → Business & Insurance. Space and Room → Space & Room. Digital and Branding → Digital & POS. Suppliers → Vendors & Supplies. Opening is a cross-cutting phase and each applicable opening step gets a single owning tile. This prevents a “four tiles complete” message with outstanding opening work. Keep the original IDs and historical statuses.
 
 ## 7. Decisions for the founder
 
@@ -166,27 +150,29 @@ Names are proposals. All are read from `G.build` unless marked as a write. Openi
 2. **Defaults or her own numbers.** See section 5, first row.
 3. **Branding and Opening.** Agree the mapping above, or say where they belong.
 4. **Remove the two area locks.** The design says so; confirm it.
-5. **What lights Candle 03, Money.** Proposal: ember when any setup or monthly line exists; full flame when she has entered her starting capital and no setup line is unknown.
+5. **What lights Candle 03, Money.** Original option: a capital entry and no unknown setup costs. UI recommendation: a deliberate review of known amounts and gaps, followed by “Review updated numbers” when relevant inputs change. Founder decision.
 6. **What lights Candle 04, Milestone.** Proposal: ember when a step is on her desk or done; full flame when all four tiles are complete.
-7. **The average visit.** Proposal: the plain average of her locked single-visit prices, with a series counted at its per-visit price, labelled as an average. A mix she expects to sell can come later.
+7. **The average visit.** UI recommendation: use her expected mix and delivered visits when available. A simple equal mix of eligible core treatment prices is a labeled illustration. An enhancement adds no appointment. See the tested series example.
 8. **The PDF: free or paid.** And who takes the $100 call.
 9. **Live Google Calendar.** It is the largest piece and needs Google's approval for the sign-in. Proposal: ship with the calendar file first.
 
 ## 8. Order of work (proposal)
 
-| Step | What | Engine (Claude) | Screens (ChatGPT) |
-| --- | --- | --- | --- |
-| 1 | My Menu → Money | `money.setup`, `money.monthly`, `money.visit` from what the plan already holds | Money: setup drawer, ring, simulator |
-| 2 | My Milestone | tiles, backwards dates, rank, why, waitsOn, no locks, `pinStep` | Grid, recommended order, Add to Week, credited drawer |
-| 3 | Today | `desk`, `pace`, `candles` | Launch clock, weekly card, Customize This Week |
-| 4 | Milestone → Money | `step.cost`, `confirmStepCost` | Confirm actual setup cost sheet |
-| 5 | Service Safety | `safety[]`, sourced items | Safety view |
-| 6 | Launch Blueprint | `blueprint` | Preview sheet and PDF |
-| 7 | Live calendar | sign-in and sync | Calendar controls |
+Start with Menu → Money as Claude proposed. Bring the expense-identity and replacement tests forward into the contract gate, so the later My Milestone connection uses the same plan.
 
-Each step is its own build on test. Step 1 changes nothing in Services or My Menu; it only reads the locked menu.
+| Gate | Claude | ChatGPT | First integrated proof |
+| --- | --- | --- | --- |
+| A · Agree on an executable fixture | Effective Vision/offer scope, three-visit sale, expenses, date modes and saved-format implications | Map each field to the existing menu and the pictured UI states | Two single visits + one three-visit series + one enhancement = five visits, $450 on the supplied fixture. See [acceptance calculations](../connected-launch-execution.md#4-financial-and-scheduling-rules-the-ui-can-rely-on). |
+| B · Services and My Menu → Money | Setup/monthly/visit projections, old-plan compatibility, known and missing inputs | Day-1 and monthly details, simulator, editing/relock states | Relock after a price change, see it once in Money, keep purchases intact. |
+| C · Foundation, roadmap and Today | Four-tile map, credits, planning/dated modes, named external waits (§11), pins, pace and workspace candles | Foundation entry, milestone grid, two weekly desk states, pace and three-stage candles | Pin from either surface, refresh, complete, and move the launch date without losing an assigned day. |
+| D · Task costs and Service Safety | ID-based expense transactions and reviewed service-to-step mappings | Confirm amount sheet, Safety switch, shared checkoffs, accessible scope deep link | Update the sample deposit and check one shared safety task. All applicable views agree. |
+| E · Blueprint and calendar | Shared export model and explicit send, calendar export and optional provider-backed sync | Preview/download, email outcome and distinct calendar states. Paid help stays deferred (§10) | Preview/PDF match the reconciled amount. Confirm calendar events and sends from the actual provider. |
+
+Each founder-visible slice goes to integrated `test` when it has passed its checks. Gate A is contract work. The [execution report](../connected-launch-execution.md#5-order-of-delivery-and-proof) gives ownership by surface, QA cases, and the exit conditions.
 
 ## 9. Her date: planning mode, dates that cannot work, and waiting times
+
+**Decision history.** Sections 10 and 11 supersede the paid-help and predicted-wait proposals below. Gate C implements the later decisions.
 
 Added December 3 from the founder, after the briefs. The briefs assume every founder has a date and that the date is possible. Three kinds of founder arrive, and the engine has to tell them apart on the first day, before she is disappointed:
 
@@ -238,7 +224,7 @@ These waits are what most founders do not know about, so they are what the app m
 11. **Where the waits come from.** State approval and inspection times differ by state and are rarely published as a number. Proposal: research them state by state, starting with the states our first founders are in, and until then ask her to enter what her state told her.
 12. **The earliest date when waits are unknown.** Proposal: show "at least [date]" and list what is still unknown, never a firm date built on a guess.
 
-In the order of work (section 8), this belongs to step 2: the backwards scheduler cannot be built without the waits.
+In the order of work (section 8), Gate C implements the waiting-state behavior in section 11.
 
 ## 10. Paid help is deferred
 
