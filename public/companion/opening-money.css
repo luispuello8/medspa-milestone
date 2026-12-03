@@ -1,0 +1,24 @@
+.om-projection{background:#fffcf6;border:1px solid #d8cfc0;border-radius:19px;overflow:hidden;color:#332e29;text-align:left;box-shadow:0 4px 18px #47312108}
+.om-projection>header{padding:22px clamp(18px,4vw,30px) 0}
+.om-projection .om-origin{margin:0 0 7px;color:#6c4a56;font:650 .73rem/1.4 var(--sans);letter-spacing:.065em;text-transform:uppercase}
+.om-projection h2{font:400 clamp(1.7rem,5.5vw,2.2rem)/1.15 var(--serif);margin:0}
+.om-body{padding:12px clamp(18px,4vw,30px) 15px}
+.om-result{margin:2px 0 14px;border-radius:12px;background:#e9eee4;padding:12px 16px;color:#304c39}
+.om-result p,.om-message,.om-note{margin:0;line-height:1.55}
+.om-result p strong{font:500 1.75rem/1.35 var(--serif)}
+.om-result small,.om-treatments span,.om-outside small{display:block;color:#635f56;font-size:.81rem;line-height:1.5}
+.om-projection ul.om-treatments,.om-outside ul{margin:8px 0;padding:0;list-style:none}
+.om-treatments li,.om-outside li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid #e6dfd3;overflow-wrap:anywhere}
+.om-treatments strong{font-size:.94rem}
+.om-contribution,.om-outside small{text-align:right}
+.om-gaps{padding:12px 14px;margin:12px 0;color:#594b37;background:#f6efdf;border-radius:10px;font-size:.87rem;line-height:1.5}
+.om-gaps ul{margin:3px 0 0;padding-left:18px}
+.om-outside summary,.om-link{cursor:pointer;min-height:44px;align-content:center;font:600 .88rem/1.4 var(--sans);color:#5b3848}
+.om-link{background:none;border:0;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+.om-projection :focus-visible{outline:2px solid #79523e;outline-offset:2px}
+.om-basis,.m-plan .om-source{font-size:.83rem;line-height:1.5;color:#625b52;margin:8px 0}
+.m-plan .om-source{padding:0 10px 10px}
+.om-source a{color:#65394d;text-decoration:underline;text-underline-offset:3px}
+.m-money .om-projection{margin:0 16px}
+.m-money .om-head h1{font:500 clamp(2rem,5vw,2.75rem)/1.12 var(--serif)}
+.m-money .om-head p{margin:0;color:#625b52;font-size:.95rem;line-height:1.45}

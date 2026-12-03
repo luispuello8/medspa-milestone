@@ -1184,3 +1184,11 @@ PRs 32–35 are combined on the Build 11 baseline. The supplied lockup is the id
 - **Open:** production UI for Candle 01, after the contract.
 
 December 1: ChatGPT taking the two shared companion shell files on chatgpt/candle-01-founder-experience. Baseline test 416824b, build 8. No production or marketing release.
+
+## Opening menu and Money screen · December 3 · ChatGPT
+
+- Branch `chatgpt/money-opening-menu`, based on the section 13 contract at `ced3235` on test.
+- Money presents the engine’s visit read in the normal tab. It shows treatments, contribution bounds, personalized results, named missing inputs and editing states. Purchase rows distinguish supplier estimates, private quotes and recorded payments. A supplier recheck for MMV-016 is in design/research for Claude.
+- The existing 486 tests plus four Money presenter checks passed. Guide and Build 76 manifest checks passed. Chrome tested 320, 375 and 1280 px with synthetic visit reads and the real menu/receipt persistence. Separately, the real purchase engine and UI were checked through the supplier listing, a user quote, a paid receipt and reload.
+- Open for joint integration: Claude’s live visit projection, test fixture and canonical write fields for visit mix, costs and yields. Rerun the founder’s one-minute flow on the integrated engine. Preserve all saved receipts and confirm a Considering selection never enters the monthly figures.
+- Review branch only. Assign the next test build after the complete engine and screens pass together.

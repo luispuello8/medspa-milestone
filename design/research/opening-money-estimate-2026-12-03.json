@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "research-notes-1",
+  "researchedOn": "2026-12-03",
+  "by": "ChatGPT",
+  "reviewStatus": "For Claude to verify",
+  "records": [
+    {
+      "catalogId": "MMV-016",
+      "sku": "25366",
+      "product": "Diamond Microdermabrasion Skin Care Unit",
+      "supplier": "Spa and Equipment",
+      "source": "https://www.spaandequipment.com/products/diamond-microdermabrasion-skin-care-unit",
+      "currency": "USD",
+      "listedAmount": 899,
+      "basis": "Public single-unit equipment listing. Separate optional membership and promotions.",
+      "appliesTo": "A planned purchase of this exact device. Tax and delivery depend on the purchase.",
+      "purchaseType": "one-time",
+      "overrides": "Owner's active supplier quote or recorded receipt."
+    }
+  ],
+  "withheld": [
+    {
+      "item": "Suite deposit",
+      "reason": "The lease determines the amount."
+    },
+    {
+      "item": "Per-visit skincare supply cost",
+      "reason": "A consumer listing alone does not establish professional pack cost, yield or the amount used per visit."
+    }
+  ]
+}
