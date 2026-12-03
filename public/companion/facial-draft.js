@@ -77,7 +77,7 @@
       (vision.saved?c.action('Practice details','review','',{text:true}):'')+'</div>';
   }
 
-  function open(host,{service,kind,id,idea,starter,backLabel='Back to menu',onSave}){
+  function open(host,{service,kind,id,idea,starter,focusPrice=false,backLabel='Back to menu',onSave}){
     const e=host.esc,vision=host.guide().vision,ui=root.MMCompanionUI.create(host);
     const existing=vision.offerings.find(o=>o.id===id), initialState=id?host.offeringState(id):null;
     if(id && !initialState)return;
@@ -128,6 +128,7 @@
       '<footer><button class="mmv-text" type="button" data-act="close">'+e(backLabel)+'</button>'+
       '<button class="mmv-primary" type="submit" form="'+fid+'" data-save>Save '+label+'</button></footer></div>',true);
     const draft=sheet.querySelector('.fa-draft'), form=draft.querySelector('form'),field=k=>form.elements.namedItem(k);
+    if(focusPrice)field('amount').focus();
     const save=draft.querySelector('[data-save]'),title=draft.querySelector('h3');
     const selection=()=>Array.from(form.querySelectorAll('[name=part]:checked'),input=>{
       const row=input.closest('.fa-part'), part={id:input.value,qty:pack?Number(row.querySelector('[type=number]').value):1};

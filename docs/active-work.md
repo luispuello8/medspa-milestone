@@ -1,5 +1,7 @@
 # Active work
 
+Build 57 · ChatGPT completed the phone selection, directional service button and My Menu controls on `chatgpt/mobile-services-clarity`. Shared companion files are released. Engine 1.7.28 adds a derived completion flag to services.
+
 Who is working on what, right now. Edit your own rows at the start and at the end of every session. Finished work leaves this page and goes into [handoff.md](handoff.md). Findings go into [engine-register.md](engine-register.md), never into a second list. Rules: [working-agreement.md](working-agreement.md).
 
 **Baseline:** the `test` branch. What it holds is in [release-manifest.json](../release-manifest.json) and at https://test.medspamilestone.com/build.

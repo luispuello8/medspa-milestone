@@ -189,9 +189,12 @@ test('Vision progress counts one real choice per service, including For later', 
   assert.deepEqual(result(), {total:3, complete:0, next:'skin', ready:false});
   for (const id of [CLEANSER, MASK]) p = G.collect(p, K, id, {service:'skin',state:'interested'}, D);
   assert.deepEqual(result(), {total:3, complete:1, next:'micro', ready:false});
+  assert.equal(g(p).vision.services.find(s => s.id === 'skin').personalized, true);
+  assert.equal(g(p).vision.services.find(s => s.id === 'inject').personalized, false);
   p = G.collect(p, K, 'my:', {service:'micro',name:'My device',state:'planned'}, D);
   p = G.collect(p, K, 'my:', {service:'inject',name:'My selected product',state:'later'}, D);
   assert.deepEqual(result(), {total:3, complete:3, next:'', ready:true});
+  assert.equal(g(p).vision.services.find(s => s.id === 'inject').personalized, true);
   assert.equal(g(p).vision.services.find(s=>s.id==='inject').intent,'later');
   p = G.collect(p,K,'my:1',null,D);
   assert.deepEqual(result(), {total:3, complete:2, next:'micro', ready:false});

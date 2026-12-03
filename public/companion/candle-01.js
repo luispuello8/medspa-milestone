@@ -81,7 +81,7 @@ function choose(title,options,current,onPick){
  sheet.addEventListener('click',ev=>{const picked=ev.target.closest('[data-choice]');if(picked)host.closeThen(sheet,()=>onPick(picked.dataset.choice))});
  sheet.querySelector('[aria-selected=true]')?.focus({preventScroll:true});
 }
-const statusChoices=[{id:'open',label:'Opening with',detail:'On your menu the day you open',tone:'open'},{id:'considering',label:'Considering',detail:'You are still deciding',tone:'considering'},{id:'later',label:'For later',detail:'An idea for after you open',tone:'later'},{id:'remove',label:'Not included',detail:'Take it out of your vision',tone:'remove'}];
+const statusChoices=[{id:'open',label:'Opening with',detail:'On your menu the day you open',tone:'open'},{id:'considering',label:'Considering',detail:'You are still deciding',tone:'considering'},{id:'later',label:'For later',detail:'Personalize it now. Leave it out of your opening budget.',tone:'later'},{id:'remove',label:'Not included',detail:'Take it out of your vision',tone:'remove'}];
 function setStatus(id,value,after){
  const done=()=>{redraw();after?.()};
  if(value==='remove'){guarded('Remove from your vision?','This removes the selection and its planned treatments. Existing orders and spending stay in your plan.','Remove from vision',()=>{M.intent(id,value);done()});return}
@@ -170,6 +170,9 @@ function currentPickHint(progress){
  if(brand)return {label:'Explore skincare brands',message:'Open a brand, then tap + beside a product to save it.',target:brand};
  return {label:'Add your own product',message:'Open “Add my own product” to save a choice for this service.',target:page.querySelector('.fd-own-add summary')};
 }
+function finishedService(v){
+ return ['facialDiscovery','discover'].includes(stage) && v.services.find(s=>s.id===active && s.personalized);
+}
 function updateVisionCount(v){
  if(!workspace)return;
  const button=workspace.querySelector('[data-open-vision].mmv-vision-pill');
@@ -178,20 +181,24 @@ function updateVisionCount(v){
  const next=v.services.find(s=>s.id===progress.next);
  const hint=currentPickHint(progress);
  let label='Start my vision';
- if(progress.ready)label='Build my vision';
+ const finished=finishedService(v);
+ if(finished)label='Back to services';
+ else if(progress.ready)label='Build my vision';
  else if(hint)label=hint.label;
  else if(next)label=stage==='define'?'Personalize my services':'Continue to '+next.name;
  const detail=progress.total?progress.complete+' of '+progress.total+' services complete':'Choose your first service';
+ button.dataset.direction=finished?'back':stage==='define' && progress.total?'forward':'';
  button.querySelector('[data-ember-label]').textContent=label;
  const status=button.querySelector('[data-ember-detail]');
  if(status.textContent!==detail)status.textContent=detail;
- button.classList.toggle('is-ready',progress.ready);
+ button.classList.toggle('is-ready',progress.ready && !finished);
  if(progress.ready && previouslyReady===false)button.classList.add('mm-ember-bloom');
  if(!progress.ready)button.classList.remove('mm-ember-bloom');
  previouslyReady=progress.ready;
 }
 function continueOn(){
  const v=M.vision(), progress=v.buildProgress;
+ if(finishedService(v)){paint('define','',true);return;}
  const hint=currentPickHint(progress);
  if(hint){
   /* In a hybrid facial the missing half is on the other shelf: take her there. */

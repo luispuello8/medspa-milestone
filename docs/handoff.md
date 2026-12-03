@@ -1,5 +1,11 @@
 # Handoff log
 
+## Build 57 · Phone service selection and menu controls
+
+ChatGPT integrated the mobile changes on top of Build 56. A selected service has a sage check with tap-to-remove and Undo. The plum button points into personalization and returns to the service list after a completed pick. Selected services of all three timings participate. The existing budget treatment of deferred spending applies. The header still opens the preview information.
+
+My Menu has section reordering on phones, larger edit targets, and one task per unfinished row. Set price opens the existing editor at its amount field. Engine 1.7.28 exposes per-service completion to the screen. Guide 23, library 16 and plan format 6 continue. Screenshots are in `docs/builds/57/`. Verified on Chromium at 320, 375, 390 and 1280 pixels.
+
 ## Build 56 · Claude: My Menu keeps her order (the founder, December 2; no engine change)
 
 The founder on My Menu: once you add to the menu "it should go to the top and it should do the indicator", and the lines should be "drag and droppable".

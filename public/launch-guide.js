@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.27'; // Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
+  var VERSION = '1.7.28'; // Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var AREA_PACE_DAYS = 14; // how long one open candle usually takes, for the honest read of her opening date (companion.js says "about two weeks each")
   var arr = function (v) { return Array.isArray(v) ? v : []; };
@@ -1413,7 +1413,8 @@
       if (arr(obj(service.picks).brands).length) return true;
       return arr(service.treatments).some(function (t) { return t.selected && (arr(obj(t.picks).brands).length > 0 || (!service.group && !t.group)); });
     };
-    var pending = selectedServices.filter(function (service) { return !choseFor(service); });
+    selectedServices.forEach(function (service) { service.personalized = choseFor(service); });
+    var pending = selectedServices.filter(function (service) { return !service.personalized; });
     vision.buildProgress = {
       total: selectedServices.length, complete: selectedServices.length - pending.length,
       next: pending.length ? pending[0].id : '', ready: selectedServices.length > 0 && !pending.length

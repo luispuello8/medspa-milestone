@@ -302,3 +302,14 @@
 .tm-card.is-dragging {position:relative;z-index:2;background:#fffaf0;box-shadow:0 10px 26px #5a452a33;border-radius:12px;}
 .tm-card.is-dragging .tm-grip {cursor:grabbing;}
 @media(max-width:380px) {.tm-grip {width:34px;height:34px;}}
+
+.tm-reorder {display:none;}
+.tm-row-task,.tm-reorder {padding:0 6px;border:0;background:transparent;color:#285a43;font:650 13px/1.3 var(--sans);cursor:pointer;}
+.tm-row-task {min-height:44px;text-align:left;text-decoration:underline;text-underline-offset:3px;}
+.tm-row-task:focus-visible,.tm-reorder:focus-visible {outline:2px solid #2c6048;outline-offset:2px;border-radius:5px;}
+@media(max-width:700px) {
+  .tm-reorder {display:inline-flex;align-items:center;min-height:44px;}
+  .tm-sheet .tm-edit,.tm-sheet .tm-grip {width:44px;height:44px;}
+  .tm-sheet .tm-grip,.tm-cat.is-reordering .tm-edit {display:none;}
+  .tm-cat.is-reordering .tm-grip {display:grid;}
+}

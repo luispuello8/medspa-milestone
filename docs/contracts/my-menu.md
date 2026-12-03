@@ -198,6 +198,8 @@ A plan with any of these is format 6. A plan whose own products have only a name
 
 ### Build 52
 
+Build 57 adds the derived boolean `personalized` on each selected service. The service list and the sticky button read the same completion rules for opening, considering and later services. The button can return from a completed service even when another service comes earlier in the list. The field adds no saved state or budget entry.
+
 The guide derives `vision.buildProgress` from service-linked collection items. It returns `total`, `complete`, the next unfinished service ID and `ready`. Both opening and later services participate. Existing saved menus remain readable. The founder can correct her professional role and practice setup with `setPlanningProfile`. Enumerated overrides use the existing progress blanks and survive sync without replacing her assessment. The effective role drives the guide’s requirements guidance.
 
 The optional extras picker reads `addOnOptions(input, {service})` from the collection. Discovery is an explicit second action. Facial masks, serums, exfoliants, enzymes and LED, plus upgrades expressly used for that service, are eligible. The editor excludes items already included in the treatment. An optional price belongs to the offering’s use and leaves its base price intact.

@@ -73,14 +73,16 @@ function kitPreview(v,id){
 const statusPill=(id,name,intent)=>'<button type="button" class="mmv-status-pill" data-intent="'+e(intent)+'" data-v-action="status" data-v-id="'+e(id)+'" aria-label="'+e(name+': '+(intentLabel[intent]||'Not included')+'. Change')+'">'+e(intentLabel[intent]||'Not included')+'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
 /* Quick remove, the twin of the plus: one tap takes it out, and the message offers Undo (the founder, Build 46). */
 const quickRemove=(id,name)=>'<button type="button" class="mmv-status-remove" data-v-action="quick-remove" data-v-id="'+e(id)+'" aria-label="'+e('Remove '+name+' from my vision')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>';
+/* An included service can be removed with the same tap that offers Undo. */
+const includedService=(id,name)=>'<button type="button" class="mmv-status-remove mmv-included" data-v-action="quick-remove" data-v-id="'+e(id)+'" title="Tap to remove" aria-label="'+e(name+' included. Remove from my vision')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12 4.3 4.3 8.7-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
 function define(v,selectionWorkspace){
  const cards=v.services.map(s=>`<article class="mmv-status-card" data-intent="${e(s.inVision?s.intent:'remove')}">
   <button type="button" class="mmv-status-detail" data-v-action="service" data-v-id="${e(s.id)}" aria-label="See what ${e(s.name)} can include">
-   ${scene(s)}<strong>${e(s.name)}</strong><span aria-hidden="true">›</span>
+   ${scene(s)}<strong>${e(s.name)}</strong>
   </button>
-  ${s.inVision?statusPill(s.id,s.name,s.intent)+quickRemove(s.id,s.name):`<button type="button" class="mmv-status-add" data-v-action="status-add" data-v-id="${e(s.id)}" aria-label="Add ${e(s.name)} to my vision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>`}
+  ${s.inVision?statusPill(s.id,s.name,s.intent)+includedService(s.id,s.name):`<button type="button" class="mmv-status-add" data-v-action="status-add" data-v-id="${e(s.id)}" aria-label="Add ${e(s.name)} to my vision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>`}
  </article>`).join('');
- return title('Imagine · 1 of 3','What would you love to offer?',v.services.some(s=>s.fromAssessment&&s.inVision)?'Your assessment choices are included.':'Select the services you envision.')+'<p class="mj-count">'+v.services.length+' services · '+v.services.filter(s=>s.inVision).length+' selected</p>'+`<div class="mmv-grid mmv-service-grid">${cards}</div>`+
+ return title('Imagine · 1 of 3','What would you love to offer?',v.services.some(s=>s.fromAssessment&&s.inVision)?'Your assessment choices are included.':'Select the services you envision.')+'<p class="mj-count">'+v.services.length+' services · '+v.services.filter(s=>s.inVision).length+' selected</p>'+`<div class="mmv-grid mmv-service-grid mmv-opening-choices">${cards}</div>`+
   (selectionWorkspace?'<button type="button" class="mmv-text mmv-sample-link" data-v-action="kits">Not sure where to start? See sample menus</button>':foot('Personalize my services','personalize','welcome',!v.canSave));
 }
 function menuCategory(v,id,editing=false){

@@ -1119,10 +1119,10 @@ button.fd-filter-icon {flex:none;margin-left:auto;padding:0;cursor:pointer;borde
 }
 /* The bottom bar is centred at every width, so the button always rides just above it. */
 @media (min-width:1280px) {.mm-services > .mmv-vision-pill {bottom:calc(92px + var(--safe-b));}}
-.mmv-status-remove {position:absolute;right:12px;bottom:10px;display:grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid #e2d3c8;border-radius:50%;background:#fffaf4;color:#9a6f7c;cursor:pointer;transition:transform .14s ease,background-color .16s ease,color .16s ease;}
+.mmv-status-remove {position:absolute;right:12px;bottom:10px;display:grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid #d59494;border-radius:50%;background:#fbe9e7;color:#973d40;cursor:pointer;transition:transform .14s ease,background-color .16s ease,color .16s ease;}
 .mmv-status-remove::after {content:'';position:absolute;inset:-5px;}
 .mmv-status-remove svg {width:18px;height:18px;}
-.mmv-status-remove:hover {background:#f7e9ec;border-color:#d9b9c3;color:#7c3f58;}
+.mmv-status-remove:hover {background:#f7dbd8;border-color:#bd7273;color:#822f34;}
 .mmv-status-remove:active {transform:scale(.92);}
 .mmv-status-remove:focus-visible {outline:2px solid var(--mmv-deep);outline-offset:2px;}
 @media (min-width:701px) {.mmv-status-remove {right:14px;bottom:14px;width:40px;height:40px;}}
@@ -1317,3 +1317,15 @@ button.fd-filter-icon {flex:none;margin-left:auto;padding:0;cursor:pointer;borde
 .fd-content .fd-kind-chips::-webkit-scrollbar {display:none;}
 .fd-content .fd-kind-chips .mmv-button {flex:none;overflow:visible;}
 .fd-back-top {margin-bottom:14px;justify-self:start;align-self:flex-start;width:max-content;}
+
+.mmv-status-remove.mmv-included {background:#e6efdf;border-color:#a9bc9f;color:#41623b;}
+.mmv-status-remove.mmv-included:hover {background:#dce9d3;border-color:#8ea983;color:#314f2c;}
+@media(max-width:700px) {
+  .mm-services:has(> .mmv-vision-pill) .mmv-content:has(.mmv-opening-choices) {padding-bottom:calc(96px + var(--safe-b,0px));}
+}
+
+.mmv-vision-pill[data-direction=forward]::after,.mmv-vision-pill[data-direction=back]::before {
+  content:'';width:9px;height:9px;flex:none;border-top:2px solid currentColor;border-right:2px solid currentColor;
+}
+.mmv-vision-pill[data-direction=forward]::after {transform:rotate(45deg);}
+.mmv-vision-pill[data-direction=back]::before {transform:rotate(-135deg);}

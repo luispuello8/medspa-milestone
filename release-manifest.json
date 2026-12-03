@@ -16,6 +16,31 @@
   },
   "builds": [
     {
+      "build": 57,
+      "date": "2026-12-03",
+      "by": "ChatGPT",
+      "title": "Clearer controls on your phone",
+      "review": "founder",
+      "engine": "1.7.28",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.16",
+      "whatsNew": [
+        "Selected services have a sage check. Tap it to remove the service, or use the gold plus to add one. Treatment-level removal has a muted red minus.",
+        "Tap Reorder beside a menu section to move its services. Tap Done to return to editing.",
+        "Each unfinished service shows its next task. Set price opens the service editor at the price field.",
+        "Personalize my services points forward. When a service is complete, Back to services points left and returns you to your list."
+      ],
+      "toTest": [
+        "Scroll to the last Services card above the plum button. Tap a sage check to remove the service, then Undo. Choose For later and follow Personalize my services.",
+        "In My Menu on a phone, reorder a section with two services and check the order in Client preview.",
+        "Tap Set price on an unpriced service, enter an amount, and save it.",
+        "Finish one service, tap Back to services, then follow the button to the next unfinished service."
+      ],
+      "known": [
+        "Menu order is saved on this device."
+      ]
+    },
+    {
       "build": 56,
       "date": "2026-12-02",
       "by": "Claude",
