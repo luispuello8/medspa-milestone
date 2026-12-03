@@ -16,6 +16,32 @@
   },
   "builds": [
     {
+      "build": 84,
+      "date": "2026-12-03",
+      "by": "ChatGPT",
+      "title": "Four blocks on Today, traceable Money and practice-scoped saved plans",
+      "review": "founder",
+      "engine": "1.8.3",
+      "guide": "2026-12-03.guide.25",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Today has four blocks, editable Foundation and date pills, one current-week card and direct Blueprint export.",
+        "Money separates opening costs, recurring bills and menu contribution. Expand a category to trace each amount and view receipts.",
+        "Assigned tasks export individually to a calendar file or Google Calendar. The Blueprint downloads as a multipage PDF.",
+        "Saved plans keep their D1 identity and gain practice memberships, domain records and an audit trail."
+      ],
+      "toTest": [
+        "Assign the recommended task, export it, confirm it was added, and change its date.",
+        "Open Monthly, expand a bill, enter a quote and record a payment. Unlock and relock a menu, then check the receipts.",
+        "Use a personal plan to request a sign-in link and open the Blueprint. Test the PDF on a phone."
+      ],
+      "known": [
+        "Apply D1 migration 0005 on staging before deploying the Worker. Live email, payment-provider delivery and device-specific share sheets require an integration check.",
+        "Calendar export is a snapshot. Synced means the founder confirmed adding that version of the event.",
+        "Existing verified-plan privacy and checkout gates still apply. Membership enforcement is available in the Worker; invitations are future work."
+      ]
+    },
+    {
       "build": 83,
       "date": "2026-12-03",
       "by": "Claude",

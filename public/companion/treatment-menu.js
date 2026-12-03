@@ -303,7 +303,7 @@
       else if(cmd==='menu-done'&&vision.offerings.some(ready)){
         if(vision.myMenu){if(!host.canWrite()||!host.change(p=>host.G.completeMenu(p,host.knowledge,host.today())).vision.myMenu.completed)return true}
         else host.keep('menu:completed',completionKey(vision));
-        host.keep('menu:from-vision',null);redraw();showFinished();
+        host.keep('menu:from-vision',null);redraw();showFinished(); if(!host.isSample() && host.offerCloudSave()) window.MMConnected.actions.saveMenu();
       }
       else if(cmd==='menu-unlock'){
         if(vision.myMenu && host.canWrite())host.change(p=>host.G.unlockMenu(p,host.today()));

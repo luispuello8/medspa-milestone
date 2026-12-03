@@ -63,7 +63,7 @@
   function read(c, guide, t) {
     const cfg = t.obj(t.obj(c.k.connect).blueprint), titles = Object.create(null);
     t.arr(cfg.sections).forEach(s => { titles[s.id] = s.title; });
-    const vision = t.obj(guide.vision), money = t.obj(guide.money), setup = t.obj(money.setup), monthly = t.obj(money.monthly), visit = t.obj(money.visit);
+    const vision = t.obj(guide.vision), money = t.obj(guide.money), ledger = money.verified || money, setup = t.obj(ledger.setup), monthly = t.obj(ledger.monthly), visit = t.obj(ledger.visit);
     const decisionOf = id => { let found = null; t.arr(guide.areas).forEach(a => a.decisions.forEach(d => { if (d.id === id) found = d; })); return found; };
     const chosen = id => { const d = decisionOf(id); return d && d.chosen ? d.chosen.label : ''; };
     const section = id => ({ id: id, title: titles[id] || id, lines: [], open: [] });
@@ -105,14 +105,15 @@
     const linesOf = pipe => t.arr(pipe.groups).reduce((all, g) => all.concat(g.lines), []);
     const priced = pipe => linesOf(pipe).some(l => l.amount !== null && l.state !== 'credited');
     // A few open amounts are named; many are counted, so the plan stays a page and not a list of blanks.
-    const amountsNeeded = (pipe, what) => { const open = linesOf(pipe).filter(l => l.amount === null); if (open.length > 3) need(moneyS, open.length + ' ' + what + ' still need an amount'); else open.forEach(l => need(moneyS, 'Amount needed: ' + l.label)); };
+    const amountsNeeded = (pipe, what) => { const open = linesOf(pipe).filter(l => l.evidence === 'needed'); if (open.length > 3) need(moneyS, open.length + ' ' + what + ' still need an amount'); else open.forEach(l => need(moneyS, 'Pending quote: ' + l.label)); };
     if (priced(setup)) {
       line(moneyS, 'Startup budget', atLeast(setup.total, setup.unknown), setup.total);
-      if (setup.allowances > 0) line(moneyS, 'Of which your own estimates', dollars(setup.allowances), setup.allowances);
+
       line(moneyS, 'Paid so far', dollars(setup.paid), setup.paid);
       line(moneyS, 'Still to fund', atLeast(setup.remaining, setup.unknown), setup.remaining);
     }
     amountsNeeded(setup, 'startup costs');
+    if (money.setup.allowances > 0) line(moneyS, 'Your estimates outside verified costs', dollars(money.setup.allowances), money.setup.allowances);
     if (typeof money.capital === 'number') line(moneyS, 'What you can invest', dollars(money.capital), money.capital); else need(moneyS, 'What you can invest');
     if (priced(monthly)) line(moneyS, 'Monthly costs', atLeast(monthly.total, monthly.unknown) + ' a month', monthly.total);
     amountsNeeded(monthly, 'monthly costs');

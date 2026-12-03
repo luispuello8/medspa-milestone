@@ -1,5 +1,11 @@
 # Handoff log
 
+## Build 84, connected workspaces and practice-scoped D1
+
+Built on Build 83, commit `f83418c`, preserving Claude’s My Milestone layout and Service Safety updates. Engine 1.8.3, guide 25, library 17, plan format 8. Today, Money and the Blueprint consume the shared guide. Monthly and opening costs expose an evidence-only ledger. The existing plan, magic-link and Stripe IDs remain stable.
+
+Release dependency: apply `server/migrations/0005_practice_workspaces.sql` on the staging D1 database before deploying this Worker. Verify saved-plan recovery on a second device, provider delivery to an opted-in test account and the iOS share sheet. Keep the public app on its accepted build. Screen previews are in `docs/briefs/today-four-blocks.png` and `docs/briefs/money-monthly-ledger.png`.
+
 ## Build 83 · Claude: Service Safety in two parts, with the first checked safety habits (engine 1.8.2, guide 25)
 
 The founder sent an outside review of Service Safety with three mockups: habits per service (Before, During, After) on one side, "Legality & Credentials" on the other, both following her services and her license. I checked its claims first.

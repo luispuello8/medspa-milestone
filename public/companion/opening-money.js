@@ -57,8 +57,8 @@
 
     function treatment(item) {
       return '<li><div><strong>' + esc(item.name) + '</strong><span>' + amount(item.perVisit) +
-        ' per visit' + (item.visits > 1 ? ' · series of ' + esc(item.visits) : '') +
-        '</span>' + (number(item.supplies) ? '<span>Supplies ' + amount(item.supplies) + '</span>' : '') +
+        ' price' + (item.visits > 1 ? ' · series of ' + esc(item.visits) : '') +
+        '</span>' + (number(item.supplies) ? '<span>− ' + amount(item.supplies) + ' supplies</span>' : '<button class="om-link" data-act="opening-visits" data-offer="'+esc(item.id)+'">Missing supply cost · + Add to sharpen</button>') +
         '</div><div class="om-contribution"><strong>' + amount(item.leaves) +
         '</strong><span>' + (number(item.leaves) ? 'toward fixed costs' : 'supply cost per visit') + '</span></div></li>';
     }
@@ -78,7 +78,7 @@
     const fixed = number(visit.fixedMonthly) ? '<p class="om-basis">' + amount(visit.fixedMonthly) + ' in known fixed costs per month' +
       (visit.fixedComplete === false ? '. Your break-even may rise as you add the remaining bills.' : '') + '</p>' : '';
     const body = ready ? breakEven() + fixed + '<ul class="om-treatments">' + visit.treatments.map(treatment).join('') +
-      '</ul>' + fieldsToCheck() : '<p class="om-message">' + esc(visit.message) + '</p>' +
+      '</ul>' + fieldsToCheck() : '<p class="om-message">' + esc(visit.state === 'editing' ? 'Menu unlocked — lock your opening menu to refresh projections' : visit.message) + '</p>' +
         (visit.state === 'incomplete' ? fieldsToCheck() : '');
     return '<section class="om-projection" aria-labelledby="om-heading"><header><p class="om-origin">From My Menu</p>' +
       '<h2 id="om-heading">Opening break-even</h2></header><div class="om-body">' + body +
@@ -101,11 +101,11 @@
       const addon = item.kind === 'enhancement';
       const series = item.kind === 'package' || treatment?.visits > 1;
       return '<fieldset><legend>' + host.esc(item.label) + '</legend>' +
-        field('sales:' + item.id, addon ? 'Add-ons sold per month' : series ? 'Packages sold per month' : 'Visits per month', entries.sales[item.id], 9999, 1) +
+        field('sales:' + item.id, addon ? 'Add-ons sold' : series ? 'Packages sold' : 'Visits', entries.sales[item.id], 9999, 1) +
         field('cost:' + item.id, addon ? 'Supply cost per add-on ($)' : 'Supply cost per visit ($)', entries.supplies[item.id] ?? treatment?.supplies, 100000, 0.01) + '</fieldset>';
     }).join('');
     const sheet = host.openSheet('Visit mix and supply costs', '<form class="om-inputs"><h2>Visit mix and supply costs</h2>' +
-      '<p>Enter what supplies cost for one visit. Leave monthly sales blank to see the range, or enter your expected sales for a personal estimate.</p>' +
+      '<p>Leave sales blank for the range. Enter the visits or packages you expect for a personal estimate.</p><label>My expected sales per <select name="period"><option value="week"'+(entries.period==='week'?' selected':'')+'>Week</option><option value="month"'+(entries.period!=='week'?' selected':'')+'>Month</option></select></label>' +
       rows + '<button class="mmv-primary" type="submit">Save my numbers</button><button type="button" class="om-link" data-act="close">Cancel</button></form>', true);
     sheet.querySelector('form').onsubmit = event => {
       event.preventDefault();
@@ -117,7 +117,7 @@
         if (cost.value !== cost.defaultValue) row.cost = cost.value;
         return row;
       }).filter(row => 'sales' in row || 'cost' in row);
-      if (updates.length) host.saveOpeningVisitEntries(updates);
+      if (updates.length || entries.period!==inputs.period.value) host.saveOpeningVisitEntries(updates,inputs.period.value);
       host.closeThen(sheet, host.refresh);
     };
   }

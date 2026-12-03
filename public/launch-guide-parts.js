@@ -117,7 +117,7 @@
       const value = t.amount(e.amount);
       if (value !== null) { out.amount = value; out.kind = e.kind === 'quote' ? 'quote' : 'allowance'; if (t.isDate(e.on)) out.on = e.on; }
       // A monthly line from her list keeps her number and whether it has started, and nothing else.
-      const payments = isNeed ? [] : cleanPayments(e.payments, t);
+      const payments = isNeed && !e.settled ? [] : cleanPayments(e.payments, t);
       if (payments.length) { out.payments = payments; if (e.settled === true) out.settled = true; }
       if (e.na === true && !payments.length && !isNeed) { delete out.amount; delete out.kind; delete out.on; out.na = true; }
       if (t.isDate(e.activeOn)) out.activeOn = e.activeOn;
@@ -362,6 +362,63 @@
 
     const expenses = Object.create(null);
     setupLines.concat(monthlyLines).forEach(l => { expenses[l.id] = l; });
+    // The founder's evidence-only view. Personal allowances remain in the planning ledger.
+    const receiptRows = [];
+    // Retain previously paid subscriptions after a service or product is removed.
+    for (const id of Object.keys(slice)) {
+      if (!NEED_MONTHLY_ID.test(id) || !slice[id].payments?.length || monthlyLines.some(l=>l.id===id)) continue;
+      const needId=id.slice(5,-8), def=knowledgeNeed[needId];
+      if (!def) continue;
+      const ring=ringOf(def);
+      const archive={id,need:needId,label:def.title||needId,cadence:'monthly',per:'month',ring,payments:slice[id].payments,amount:null,evidence:'needed',archived:true,tasks:[]};
+      expenses[id]=archive;
+      // A discontinued subscription contributes receipts but no current recurring bill.
+      slice[id].payments.forEach(p=>receiptRows.push({id:p.id,expense:id,label:archive.label,amount:p.amount,on:p.on||'',ref:''}));
+    }
+    function verifiedLine(original) {
+      const line = Object.assign({}, original);
+      const entry = t.obj(slice[line.id]);
+      const payments = t.arr(entry.payments);
+      const need = line.need && guide.shop.needs.find(n => n.id === line.need);
+      const rec = need && need.product && need.product.record;
+      const buy = need && need.buy || {};
+      const rows = payments.map(p => ({id:p.id, amount:p.amount, on:p.on || '', ref:''}));
+      if (!rows.length && original.evidence === 'paid' && line.cadence === 'once' && line.paid > 0)
+        rows.push({id:line.id, amount:line.paid, on:buy.orderedOn || buy.receivedOn || '', ref:buy.ref || ''});
+      rows.forEach(r => receiptRows.push(Object.assign({expense:line.id,label:line.label},r)));
+      if (rows.length) {
+        const recent = rows.slice().sort((a,b)=>a.on.localeCompare(b.on)).pop();
+        const billed = line.cadence === 'once' ? t.cents(rows.reduce((sum,r)=>sum+r.amount,0)) : recent.amount;
+        line.amount = line.per === 'year' ? t.cents(billed/12) : billed;
+        line.billed = billed; line.evidence = 'paid';
+        line.partialPayment = line.cadence === 'once' && original.state === 'part-paid';
+      } else if (line.evidence === 'allowance') {
+        const catalog = k.costs.find(d=>d.id===line.id)?.estimate;
+        const price = catalog || (rec && rec.onPage && {amount:line.cadence==='once'?rec.upfront:rec.monthly,source:rec.vendor,url:rec.source,checkedOn:rec.checkedOn});
+        if (price && typeof price.amount==='number' && price.source && price.url && price.checkedOn) {
+          line.billed=price.amount; line.amount=line.per==='year'?t.cents(price.amount/12):price.amount;
+          Object.assign(line,{evidence:'listed',source:price.source,sourceUrl:price.url,checkedOn:price.checkedOn});
+        }
+      }
+      if (line.evidence==='owned'||line.evidence==='skipped') line.amount=null;
+      else if (line.evidence==='allowance'||(line.evidence==='listed'&&(!line.source||!line.sourceUrl||!line.checkedOn||line.stale))) {
+        line.amount=null;line.evidence='needed';
+      }
+      return line;
+    }
+    function evidenceGroup(group) {
+      const lines=group.lines.map(verifiedLine);
+      return Object.assign({},group,{lines,total:t.cents(lines.reduce((n,l)=>n+(l.amount||0),0)),unknown:lines.filter(l=>l.evidence==='needed'||(l.partialPayment && l.remaining===null)).length});
+    }
+    function evidenceSection(section) {
+      const groups=section.groups.map(evidenceGroup);
+      return {groups,total:t.cents(groups.reduce((n,g)=>n+g.total,0)),unknown:groups.reduce((n,g)=>n+g.unknown,0)};
+    }
+    money.verified={setup:evidenceSection(setup),monthly:evidenceSection(monthly),receipts:receiptRows};
+
+    const vSetup=money.verified.setup;
+    vSetup.paid=t.cents(receiptRows.filter(r=>expenses[r.expense]?.cadence==='once').reduce((sum,r)=>sum+r.amount,0));
+    vSetup.remaining=t.cents(Math.max(0,vSetup.total-vSetup.paid));
     money.setup = setup; money.monthly = monthly; money.expenses = expenses;
   }
 
@@ -395,7 +452,7 @@
        another amount corrects it. `settles: true` says this payment is the whole bill: the receipt replaces the
        planned amount. Without it the cost is part paid, and what is outstanding is kept. */
     payCost(ctx, id, payment) {
-      if (NEED_MONTHLY_ID.test(String(id))) return;
+      if (isNeedMonthly(ctx,id) && (!payment || payment.settles !== true)) return;
       const t = ctx.tools, e = entryOf(ctx, id), p = t.obj(payment), value = t.amount(p.amount); if (!e || value === null || value <= 0) return;
       const list = t.arr(e.payments), key = typeof p.id === 'string' && PAYMENT_ID.test(p.id) ? p.id : 'p' + (list.length + 1);
       const kept = { id: key, amount: value }; if (t.isDate(p.on)) kept.on = p.on;
@@ -473,7 +530,7 @@
 
   G.extend({
     id: 'ledger',
-    gives: ['money.setup', 'money.monthly', 'money.expenses'],
+    gives: ['money.setup', 'money.monthly', 'money.expenses','money.verified'],
     clean: clean, share: share, validate: validate, read: read,
     commands: commands,
     functions: { confirmStepCost: confirmStepCost }
@@ -553,7 +610,7 @@
     Object.keys(t.obj(r.mix)).slice(0, 40).forEach(id => { const n = r.mix[id]; if (OFFER_ID.test(id) && Number.isInteger(n) && n > 0 && n <= 9999) mix[id] = n; });
     // Zero is kept: "this treatment uses nothing I pay for" is an answer, and is not the same as no answer.
     Object.keys(t.obj(r.supplies)).slice(0, 40).forEach(id => { const a = t.amount(r.supplies[id]); if (OFFER_ID.test(id) && a !== null && a <= 100000) supplies[id] = a; });
-    if (Object.keys(mix).length) out.mix = mix;
+    if (Object.keys(mix).length) {out.mix = mix; if(raw.period==='week')out.period='week';}
     if (Object.keys(supplies).length) out.supplies = supplies;
     const review = t.obj(r.review);
     if (t.isDate(review.on) && typeof review.rev === 'string' && /^[a-f0-9]{8}$/.test(review.rev)) out.review = { on: review.on, rev: review.rev };
@@ -575,7 +632,7 @@
     return { perMonth: Math.ceil(exact - 1e-9), perWeek: Math.ceil(exact / WEEKS_PER_MONTH - 1e-9) };
   }
 
-  function read(c, guide, t) {
+  function projection(c, guide, t, monthly) {
     const vision = guide.vision, money = guide.money, slice = t.obj(c.ext.visit), sim = t.obj(c.input.sim);
     const offers = t.arr(vision.offerings), byId = Object.create(null); offers.forEach(o => { byId[o.id] = o; });
     const serviceOf = id => t.arr(vision.services).find(s => s.id === id) || null;
@@ -608,7 +665,7 @@
     /* What the client pays for one sale. For a series the engine keeps the per-visit price and the whole. */
     const saleOf = o => o.seriesAmount !== undefined && o.seriesAmount !== null ? o.seriesAmount : o.amount;
 
-    const monthly = t.obj(money.monthly), fixedLines = t.arr(monthly.groups).reduce((all, g) => all.concat(g.lines), []);
+    const fixedLines = t.arr(monthly.groups).reduce((all, g) => all.concat(g.lines), []);
     const fixedMonthly = fixedLines.some(l => l.amount !== null) ? monthly.fixed : null;
 
     const out = { state: 'ready', message: '', treatments: [], excluded: [], fixedMonthly: fixedMonthly, fixedComplete: fixedMonthly !== null && monthly.unknown === 0, range: null, mix: null, sharpen: [] };
@@ -645,7 +702,7 @@
         });
         revenue = revenue / 100; supplies = supplies / 100;
         const complete = !unknownSupplies.length && visits > 0, leaves = complete ? (revenue - supplies) / visits : null, be = breakEven(fixedMonthly, leaves);
-        out.mix = { from: Object.keys(t.obj(slice.mix)).length ? 'yours' : 'earlier-entry', sales: lines.map(x => ({ id: x.o.id, name: x.o.label, kind: x.o.kind, sales: x.sales, visits: visitsOf(x.o) * x.sales, revenue: t.cents(saleOf(x.o) * x.sales) })),
+        out.mix = { period:slice.period==='week'?'week':'month', from: Object.keys(t.obj(slice.mix)).length ? 'yours' : 'earlier-entry', sales: lines.map(x => ({ id: x.o.id, name: x.o.label, kind: x.o.kind, sales: x.sales, visits: visitsOf(x.o) * x.sales, revenue: t.cents(saleOf(x.o) * x.sales) })),
           revenue: t.cents(revenue), visits: visits, perVisit: visits > 0 ? t.cents(revenue / visits) : null, supplies: complete ? t.cents(supplies) : null, leaves: leaves === null ? null : t.cents(leaves),
           breakEvenPerMonth: be ? be.perMonth : null, breakEvenPerWeek: be ? be.perWeek : null, missing: unknownSupplies.map(o => o.id), exactLeaves: leaves };
       }
@@ -657,8 +714,15 @@
       known.filter(x => x.leaves <= 0).forEach(x => out.sharpen.push({ kind: 'no-margin', ref: x.id, label: x.name }));
       if (!out.mix) out.sharpen.push({ kind: 'mix', ref: '', label: 'The visits you expect in a month' });
     }
-    money.visit = out;
+    return out;
+  }
 
+  function read(c,guide,t) {
+    const money=guide.money, slice=t.obj(c.ext.visit), monthly=money.monthly;
+    const fixedLines=monthly.groups.flatMap(g=>g.lines);
+    const out=projection(c,guide,t,monthly);
+    money.visit=out;
+    if(money.verified)money.verified.visit=projection(c,guide,t,Object.assign({fixed:money.verified.monthly.total},money.verified.monthly));
     /* Her review of her numbers. `rev` names the numbers as they stand; she reviews that rev; a later change makes
        the review stale and the screen asks her to look again. Opening a screen never reviews anything. */
     const setup = t.obj(money.setup);
@@ -673,7 +737,7 @@
   const commands = {
     /* The visits she expects: G.setVisitMix(plan, K, { 'off:1': 8, 'off:2': 2 }). The whole mix is replaced at once,
        so a screen saves it in one step. An empty object takes it away, and Money goes back to the range. */
-    setVisitMix(ctx, mix) { ctx.slice.mix = ctx.tools.obj(mix); },
+    setVisitMix(ctx, mix, period) {ctx.slice.mix=ctx.tools.obj(mix);if(period==='week')ctx.slice.period='week';else delete ctx.slice.period;},
     /* What one visit of a treatment uses up, in dollars: G.setSupplyCost(plan, K, 'off:1', 15). Zero is an answer.
        An empty value takes it away. */
     setSupplyCost(ctx, offeringId, value) {
@@ -1672,7 +1736,7 @@
   function read(c, guide, t) {
     const cfg = t.obj(t.obj(c.k.connect).blueprint), titles = Object.create(null);
     t.arr(cfg.sections).forEach(s => { titles[s.id] = s.title; });
-    const vision = t.obj(guide.vision), money = t.obj(guide.money), setup = t.obj(money.setup), monthly = t.obj(money.monthly), visit = t.obj(money.visit);
+    const vision = t.obj(guide.vision), money = t.obj(guide.money), ledger = money.verified || money, setup = t.obj(ledger.setup), monthly = t.obj(ledger.monthly), visit = t.obj(ledger.visit);
     const decisionOf = id => { let found = null; t.arr(guide.areas).forEach(a => a.decisions.forEach(d => { if (d.id === id) found = d; })); return found; };
     const chosen = id => { const d = decisionOf(id); return d && d.chosen ? d.chosen.label : ''; };
     const section = id => ({ id: id, title: titles[id] || id, lines: [], open: [] });
@@ -1714,14 +1778,15 @@
     const linesOf = pipe => t.arr(pipe.groups).reduce((all, g) => all.concat(g.lines), []);
     const priced = pipe => linesOf(pipe).some(l => l.amount !== null && l.state !== 'credited');
     // A few open amounts are named; many are counted, so the plan stays a page and not a list of blanks.
-    const amountsNeeded = (pipe, what) => { const open = linesOf(pipe).filter(l => l.amount === null); if (open.length > 3) need(moneyS, open.length + ' ' + what + ' still need an amount'); else open.forEach(l => need(moneyS, 'Amount needed: ' + l.label)); };
+    const amountsNeeded = (pipe, what) => { const open = linesOf(pipe).filter(l => l.evidence === 'needed'); if (open.length > 3) need(moneyS, open.length + ' ' + what + ' still need an amount'); else open.forEach(l => need(moneyS, 'Pending quote: ' + l.label)); };
     if (priced(setup)) {
       line(moneyS, 'Startup budget', atLeast(setup.total, setup.unknown), setup.total);
-      if (setup.allowances > 0) line(moneyS, 'Of which your own estimates', dollars(setup.allowances), setup.allowances);
+
       line(moneyS, 'Paid so far', dollars(setup.paid), setup.paid);
       line(moneyS, 'Still to fund', atLeast(setup.remaining, setup.unknown), setup.remaining);
     }
     amountsNeeded(setup, 'startup costs');
+    if (money.setup.allowances > 0) line(moneyS, 'Your estimates outside verified costs', dollars(money.setup.allowances), money.setup.allowances);
     if (typeof money.capital === 'number') line(moneyS, 'What you can invest', dollars(money.capital), money.capital); else need(moneyS, 'What you can invest');
     if (priced(monthly)) line(moneyS, 'Monthly costs', atLeast(monthly.total, monthly.unknown) + ' a month', monthly.total);
     amountsNeeded(monthly, 'monthly costs');
@@ -1817,6 +1882,11 @@
     t.arr(guide.comply).forEach(row => { if (row.status === 'onfile' && row.renews) add(row.id + '-renewal', row.id, 'renewal', row.renews, 'Renew: ' + row.title, ''); });
     if (guide.openingDate) add('opening', '', 'opening', guide.openingDate, 'Opening day', '');
     events.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.title < b.title ? -1 : 1));
+    const confirmed=t.obj(t.obj(c.ext.calendar).confirmed);
+    for (const i of guide.roadmap.items) {
+      const event=events.find(e=>e.ref===i.id && (e.kind==='task'||e.kind==='week'));
+      i.calendarSynced=!!event && confirmed[i.id]===event.date+'/'+event.end;
+    }
     guide.calendar = { events: events, count: events.length };
   }
 
@@ -1826,15 +1896,22 @@
     const esc = s => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/[\r\n]+/g, ' ').slice(0, 160);
     const day = d => d.replace(/-/g, ''), stamp = day(guide.asOf) + 'T000000Z', sequence = Math.max(0, t.daysBetween(EPOCH, guide.asOf));
     const out = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Medspa Milestone//Launch plan//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:My launch plan'];
-    t.arr(t.obj(guide.calendar).events).filter(e => e.end >= guide.asOf).forEach(e => {
+    t.arr(t.obj(guide.calendar).events).filter(e => options.uid ? e.uid===options.uid : e.end >= guide.asOf).forEach(e => {
       out.push('BEGIN:VEVENT', 'UID:' + e.uid, 'SEQUENCE:' + sequence, 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + day(e.date), 'DTEND;VALUE=DATE:' + day(t.addDays(e.end, 1)), 'SUMMARY:' + esc(e.title));
-      if (e.note) out.push('DESCRIPTION:' + esc(e.note));
+      const item=options.uid && guide.roadmap.items.find(i=>i.id===e.ref);
+      const note=item?[item.tileLabel,item.whyFirst||item.why||e.note].filter(Boolean).join(' · '):e.note;
+      if (note) out.push('DESCRIPTION:' + esc(note));
       out.push('TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(e.title), 'TRIGGER:' + (e.kind === 'renewal' ? '-P30D' : 'PT9H'), 'END:VALARM', 'END:VEVENT');
     });
     out.push('END:VCALENDAR');
     return out.join('\r\n') + '\r\n';
   }
 
-  G.extend({ id: 'calendar', needs: ['roadmap'], gives: ['calendar'], read: read, questions: { calendarFile: calendarFile } });
+  G.extend({ id: 'calendar', needs: ['roadmap'], gives: ['calendar'], read: read,
+    clean(raw,t){const confirmed={};for(const [id,value] of Object.entries(t.obj(t.obj(raw).confirmed)).slice(0,200)) {
+      if(/^(step|dec|req):[a-z0-9-]+$/.test(id) && typeof value==='string' && value.length===21 && value.split('/').every(t.isDate)) confirmed[id]=value;
+    }return Object.keys(confirmed).length?{confirmed}:null;},
+    commands:{confirmCalendar(ctx,id,date,end){if(!ctx.tools.isDate(date)||!ctx.tools.isDate(end))return;(ctx.slice.confirmed ||= {})[id]=date+'/'+end;}},
+    questions: { calendarFile: calendarFile } });
 });
 })(typeof globalThis === 'object' ? globalThis : this);
