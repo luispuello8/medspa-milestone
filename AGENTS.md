@@ -16,6 +16,20 @@ Two assistants work in this repository, under the founder's direction: ChatGPT (
 
 Everything in [docs/history/](docs/history/) is a record of past work. Do not take instructions or status from it.
 
+## Connected product constitution
+
+A founder enters each decision once. Foundation, Services, My Menu and My Milestone write to the shared launch plan through MMGuide. Money, Today, Service Safety and the printable Launch Blueprint read the resulting guide. A UI may keep its current tab or expanded row. Business facts, amounts, dates, completion and receipts belong to the engine.
+
+- Services selections feed applicable equipment, supplies, roadmap steps and published safety records. Use the actual catalog, selected services and role. Supplier waits use her supplier's stated timing. Illustrative services, four-week waits, prices and safety protocols in reference images are examples only.
+- A locked opening menu supplies eligible visits, prices and supply costs to Money. Keep missing supply costs explicit. Show the range before a visit mix and pause projections during editing. Preserve payments through editing and relocking.
+- Foundation ownership carries through to Money without a dollar valuation. Follow the expense ID from a milestone to its ledger record. A logged payment supplies receipt evidence. A completed task on its own records work completed. Use payments, her quotes and sourced, dated estimates in that order. Show unresolved figures explicitly. Separate recurring overhead from opening costs.
+- Today contains exactly four blocks: editable Foundation and target-date status, the four workspace candles and pace, one adaptive current-week or recommended-step card, and the Launch Blueprint preview. The five-tab navigation is app chrome. Read pace, commitments, dependencies, calendar events and Blueprint readiness directly from the current guide.
+- Verify a decision across its connected screens and after reload. Copy and sample numbers in a design reference are never a data source.
+
+## Practice boundaries
+
+Cloudflare D1 is the persistent store. Scope operational records to a practice, authorize membership in the Worker and keep identity separate. Owners and collaborators may change planning records. Advisors are read-only. Keep credentials, free-text notes and contact details out of analytics and audit payloads. Patient records belong outside this planning system. Existing magic links, test checkout and practice identifiers must remain usable when the schema grows. Use the shared framework-independent engine for the Worker, the browser and future clients. See [D1 practice storage](docs/practice-storage.md).
+
 ## Source of truth
 
 | Area | Source of truth |

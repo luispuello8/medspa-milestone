@@ -75,7 +75,7 @@
     const g = ui.guide(), b = g.blueprint;
     const sheet = ui.sheet('Launch Blueprint','<article class="cx-paper"><header><small>Medspa Milestone</small><h2>' + esc(g.practiceName || b.title) + '</h2><p>Your Launch Blueprint · ' + esc(b.asOfLabel) + '</p></header>' +
       b.sections.map(s => '<section><h3>' + esc(s.title) + '</h3><dl>' + s.lines.map(l => '<div><dt>' + esc(l.label) + '</dt><dd>' + esc(l.value) + '</dd></div>').join('') + '</dl>' + (s.open.length ? '<p class="cx-pending">Still to fill in · ' + s.open.map(esc).join(', ') + '</p>' : '') + '</section>').join('') + '<footer>' + esc(b.disclaimer) + '</footer></article><div class="cx-actions"><button class="cx-button primary" data-print>Print or save PDF</button><button class="cx-button" data-text>Download text</button></div>');
-    sheet.classList.add('cx-print-layer');
+    sheet.classList.add('cx-print-layer'); ui.blueprintFiles(sheet,g);
     sheet.querySelector('[data-print]').onclick = () => window.print();
     sheet.querySelector('[data-text]').onclick = () => ui.host.downloadBlueprint();
   };

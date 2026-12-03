@@ -282,6 +282,7 @@
         sessionView();
       } catch { guestView(); }
       bridge.refresh();
+      if(/[?&]save=1(?:&|$)/.test(location.search) && accessState==='guest')window.MMPlanAccess.openRequest();
     } catch {
       accessState = "unavailable";
       sync();

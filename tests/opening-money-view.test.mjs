@@ -49,7 +49,7 @@ test('no contribution or missing fixed bills never display a fictitious break-ev
 test('editing, empty, and incomplete reads suppress stale financial output', () => {
   for (const [state, message] of [['editing','Finish editing My Menu to update your numbers.'], ['none','Finish a menu to get started.'], ['incomplete','No eligible treatment has a price.']]) {
     const output = show({state, message});
-    assert.ok(output.includes(message));
+    assert.ok(output.includes(state==='editing'?'Menu unlocked — lock your opening menu to refresh projections':message));
     assert.doesNotMatch(output,/4–8|\$90|Three facial visits/);
   }
 });

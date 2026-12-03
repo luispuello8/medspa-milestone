@@ -154,7 +154,7 @@ test('bundles and packages keep her prices; removing what they reference keeps t
 test('money: reusing a product adds no opening purchase, and an optional upgrade adds no revenue', () => {
   const vis = G.saveVision(rubysVision(), K, D, 'know'), p = haven();
   // Her budget: everything in Money except what her menu is for (what a visit earns, and her review of those numbers).
-  const budget = m => ({ ...m, visit: null, review: null });
+  const budget = m => ({ ...m, verified:{...m.verified,visit:null}, visit: null, review: null });
   assert.deepEqual(budget(g(p).money), budget(g(vis).money), 'building her menu leaves her budget where Vision left it');
   assert.deepEqual(G.scenario(input(p), { visits: { 'off:1': 10 } }), { monthly: 950, lines: [{ offering: 'off:1', label: 'Haven Hydration Facial', amount: 95, visits: 10, revenue: 950 }], unpriced: [] }, 'ten facials at $95; the $20 upgrade is not assumed');
 });

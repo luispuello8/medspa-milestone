@@ -78,9 +78,7 @@
     ui.host.refresh();
   };
   ui.actions.date=()=>ui.form('Your opening date',ui.field('Target opening day','date',ui.guide().openingDate,'type="date"')+'<p>Leave this blank to plan without a date.</p>','Save date',f=>ui.host.change(p=>ui.G.setBlank(p,ui.K,'opening_date',f.get('date'))));
-  ui.candles=g=>'<section class="cx-workspaces"><h2>Your four candles</h2><div class="cx-candle-list">'+g.candles.map(c=>'<button type="button" class="cx-candle '+esc(c.state)+'" data-cx="candle" data-id="'+esc(c.id)+'" aria-label="'+esc(c.label+', '+({lit:'complete',ember:'started',unlit:'not started'}[c.state]||c.state))+'">'+ui.host.candle(c.state==='lit','')+'<strong>'+esc(c.label)+'</strong><small>'+esc({lit:'Complete',ember:'Started',unlit:'Start'}[c.state]||c.state)+'</small></button>').join('')+'</div></section>';
   ui.actions.candle=id=>{
-    if(id==='menu'&&!ui.guide().vision.saved)return ui.host.openServices();
     ui.host.showTab(id==='menu'?'myMenu':id);
   };
   ui.review=r=>'<section class="cx-review"><h2>Review my numbers</h2><p>'+(r.current?'Reviewed '+esc(ui.date(r.reviewedOn))+'.':r.stale?'Your figures have changed since your last review.':'Review this version of your costs and menu figures to light your Money candle.')+'</p>'+(r.canReview&&!r.current?button('Mark these numbers reviewed','review',r.rev):'')+'</section>';

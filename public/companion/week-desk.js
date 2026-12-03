@@ -42,6 +42,9 @@
     const schedule=open(item)?'<div class="wd-links">'+(item.week===g.desk.weekOf?'':'<button type="button" class="wd-button" data-when="this">This week</button>')+(item.week===next?'':'<button type="button" class="wd-button" data-when="next">Next week</button>')+(item.week?'<button type="button" class="wd-button" data-when="remove">Remove from week</button>':'')+'</div>':'';
     const sheet=host.openSheet(item.title,'<div class="wd-sheet"><small>'+host.esc(item.tileLabel)+'</small><h2>'+host.esc(item.title)+'</h2><p>'+host.esc(item.how || item.why)+'</p>'+
       (item.state==='waiting'?'<p>'+host.esc(status(host,item))+'</p>':'')+(item.week?'<p>Assigned to the week of '+host.esc(host.fmt(item.week,'long'))+'.</p>':'')+
+      (g.calendar.events.some(e=>e.ref===id&&['task','week'].includes(e.kind))?'<button class="wd-button" data-cx="taskCalendar" data-id="'+host.esc(id)+'">'+(item.calendarSynced?'Calendar · Synced':'Add to calendar')+'</button>':'')+
+      Object.values(g.money.expenses).filter(l=>l.tasks?.includes(id)).map(l=>'<button class="wd-button" data-cx="ledgerItem" data-id="'+host.esc(l.id)+'">View cost · '+host.esc(l.label)+'</button>').join('')+
+      (open(item)?'<button class="wd-button" data-cx="taskDate" data-id="'+host.esc(id)+'">'+(item.due?'Change due date':'Set a due date')+'</button>':'')+
       schedule+(open(item)?'<button class="wd-button wd-primary" type="button" data-open-item>'+({decision:'Open this decision',paperwork:'Open this requirement'}[item.kind]||'Open this step')+'</button>':'<p>'+host.esc(status(host,item))+'</p>')+control(host,'Close','close')+'</div>',true);
     sheet.addEventListener('click',e=>{
       if(e.target.closest('[data-open-item]')) {

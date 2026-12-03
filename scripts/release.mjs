@@ -200,6 +200,13 @@ async function deploy(environment, flags) {
   const childEnv = { ...process.env };
   if (!ci) delete childEnv.CF_API_TOKEN;                     // a key for another project lives on the founder's computer
   else if (!childEnv.CLOUDFLARE_API_TOKEN) stop('The pipeline has no Cloudflare key yet. The founder adds CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID under the repository secrets.');
+  // The new Worker authorizes sessions through practice_members. Install the schema before switching traffic.
+  if (environment === 'test') {
+    say('Applying pending D1 migrations to the staging binding.');
+    execSync('npx --yes wrangler@4 d1 migrations apply DB --remote -c ' + env.config, {cwd:ROOT,env:childEnv,stdio:['ignore','inherit','inherit']});
+  } else {
+    execSync('npx --yes wrangler@4 d1 execute DB --remote -c ' + env.config + ' --command "SELECT user_id FROM practice_members LIMIT 0"', {cwd:ROOT,env:childEnv,stdio:['ignore','inherit','inherit']});
+  }
   say('Deploying build ' + top.build + ' to ' + env.url + '.');
   const out = execSync('npx --yes wrangler@4 deploy -c ' + env.config, { cwd: ROOT, env: childEnv, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
   const version = (out.match(/Version ID:\s*([0-9a-f-]+)/i) || [])[1] || 'unknown';
