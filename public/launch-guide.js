@@ -13,7 +13,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.8.0'; // Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
+  var VERSION = '1.8.1'; // 1.8.1: a finished step no longer hides what usually comes before the work after it (the roadmap part). Earlier note: Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var AREA_PACE_DAYS = 14; // how long one open candle usually takes, for the honest read of her opening date (companion.js says "about two weeks each")
   var arr = function (v) { return Array.isArray(v) ? v : []; };

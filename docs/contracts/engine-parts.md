@@ -1,6 +1,6 @@
 # The engine's parts: what each one gives, and how to add one
 
-**December 3, 2026 · engine 1.8.0 · plan format 8 · built, tested, on `test` as an engine-only build.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
+**December 3, 2026 · engine 1.8.1 · plan format 8 · built, tested, on `test` as an engine-only build.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
 
 ## 1. The idea in five lines
 
@@ -163,7 +163,7 @@ Something on her opening list (`need:<id>`) is still bought, quoted and paid wit
 | `waitsOn[]`, `headsUp` | Open items that usually come first, and one sentence saying so. **A warning, never a lock** |
 | `wait` | `null`, or `{ kind, party, note, tag, state, startedOn, toldDays, expectedBy, label }`. `kind` is `approval`, `shipping` or `inspection`. `toldDays` exists only when she typed what they told her |
 | `quick` | A short step with nothing in its way |
-| `rank` | Its place in the recommended order, from 1. `0` when it is not something to start |
+| `rank` | Its place in the recommended order, from 1. `0` when it is not something to start. An open item is never ranked behind work that usually follows it, even when she finished a step in between out of order |
 | `week`, `deskOrder`, `carried` | The Monday of the week she put it on, its place there, and whether it came over from an earlier week |
 | `due`, `afterOpening`, `overdue` | A date **she** chose, kept as she gave it; whether it falls after her opening day; whether it has passed |
 | `suggestedDue` | The engine's suggestion. Never hers, never a deadline, recalculated when her date moves. Empty in planning mode |
@@ -267,7 +267,22 @@ Only what she committed to and facts with a date. A suggestion is never an event
 | Launch Blueprint (06, 16) | `blueprint`, `G.blueprintText` | none |
 | Calendar | `calendar`, `G.calendarFile` | none |
 
-A page that shows all of this for sample plans, with every write wired, is at `/engine-preview.html` on test. It is a test bench, not a design, and it saves nothing: four sample plans (a new plan with a date, one with no date, a finished menu, and a menu with costs and a visit mix), plus a copy of the plan on the device when there is one. Change "Today is" and "Opening day" at the top to see her date go from reachable to tight to not reachable. Its last section prints any field as the engine gives it, which is the quickest way to see the exact shape a screen will read.
+A page that shows all of this for sample plans, with every write wired, is at `/engine-preview.html` on test. It is a test bench, not a design, and it saves nothing: eight sample plans, plus a copy of the plan on the device when there is one. Change "Today is" and "Opening day" at the top to see her date go from reachable to tight to not reachable. Its last section prints any field as the engine gives it, which is the quickest way to see the exact shape a screen will read.
+
+The sample plans, each made with the engine's own writes:
+
+| Sample | What it is for |
+| --- | --- |
+| New plan, with a date | The start: a workable date, nothing done |
+| New plan, no date | Planning mode: no countdown, no suggested dates |
+| New plan, date too close | Six weeks out with no wait started: `feasibility.status` is `not-reachable`. `pace` stays `none`: her date and her week are two different readings |
+| Finished menu | Services and My Menu complete, Money empty |
+| Menu, costs and a visit mix | Money with amounts, one payment, a break-even and a Blueprint that is ready |
+| Nurse: injectables and microneedling | A different questionnaire: two Service Safety cards with items, an item shared by both, sharps disposal in Money, waste pickup on the roadmap |
+| Head start: business, bed and booking | Foundation credits (`foundation.credited`), and no dollar value on what she owns |
+| In motion: desk, steps done, a wait | An assigned desk, four kinds of calendar event, "Waiting on ...", the completed drawer, paid beside still to fund |
+
+A sample that needs a different founder names only the answers that differ (`answers` on the sample); a new sample is one entry in `SAMPLES` in `public/engine-preview.js` and one line in `tests/engine-preview.test.mjs`.
 
 ## 5. Writing a new part
 

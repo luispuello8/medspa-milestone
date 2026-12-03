@@ -959,9 +959,11 @@
        wait it has to happen before. Then the rest of what she needs, what can wait, and opening week. */
     const open = items.filter(i => i.state === 'open');
     const usual = (a, b) => a.usual - b.usual || a.place - b.place;
-    // What is still open before an item. The walk goes through a step she is already waiting on (it is not done),
-    // so starting one wait never hides what still has to happen before the next one.
-    const before = i => { const seen = Object.create(null), list = []; const walk = x => afterOf(x).filter(live).forEach(p => { if (!seen[p.id]) { seen[p.id] = true; if (p.state === 'open') list.push(p); walk(p); } }); walk(i); return list; };
+    // What is still open before an item. The walk goes through a step she is waiting on and through a step she has
+    // done, so doing things out of order never hides what usually comes first: a choice she has not made stays ahead
+    // of the work that follows from it. It stops at a step that does not apply to her.
+    const through = p => live(p) || p.state === 'done';
+    const before = i => { const seen = Object.create(null), list = []; const walk = x => afterOf(x).filter(through).forEach(p => { if (!seen[p.id]) { seen[p.id] = true; if (p.state === 'open') list.push(p); walk(p); } }); walk(i); return list; };
     const leads = Object.create(null), first = [];
     open.filter(i => i.wait && i.wait.state === 'not-started' && i.required && !i.phase).map(i => ({ item: i, before: before(i) }))
       .sort((a, b) => a.before.length - b.before.length || usual(a.item, b.item))
@@ -969,10 +971,11 @@
     const bucket = i => i.phase ? 3 : !i.required ? 2 : 1;
     const rest = open.filter(i => !leads[i.id]).sort((a, b) => bucket(a) - bucket(b) || (a.areaId === blockerArea ? 0 : 1) - (b.areaId === blockerArea ? 0 : 1) || usual(a, b));
     const sorted = first.concat(rest);
-    // Nothing comes before something it usually follows.
-    const ranked = [], placed = Object.create(null), left = sorted.slice();
+    // Nothing comes before something it usually follows, however many finished steps lie between the two.
+    const ranked = [], placed = Object.create(null), left = sorted.slice(), ahead = Object.create(null);
+    sorted.forEach(i => { ahead[i.id] = before(i); });
     while (left.length) {
-      let at = left.findIndex(i => afterOf(i).every(p => p.state !== 'open' || placed[p.id]));
+      let at = left.findIndex(i => ahead[i.id].every(p => placed[p.id]));
       if (at < 0) at = 0;
       const next = left.splice(at, 1)[0]; placed[next.id] = true; ranked.push(next);
     }

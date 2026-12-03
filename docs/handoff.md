@@ -1,5 +1,29 @@
 # Handoff log
 
+## Build 78 · Claude: one fix to the recommended order, four more sample plans (engine 1.8.1; internal)
+
+The founder passed on five test scenarios an outside reviewer suggested for the engine. All five were run against it. Four behave as designed. One found a real fault, fixed here. **No screen changed. Services and My Menu are exactly Build 76.**
+
+**The fix (`engine/parts/roadmap.js`).** When she finished a step out of order, what usually comes before it could fall behind the work that follows it. Example: "List the products" and "Apply for your first supplier account" done, her skincare line not chosen. The choice dropped from 1st to 26th, behind "Place your first order". The order now looks past a finished step, the same way it already looked past a step she is waiting on. Nothing about a screen's reading changes: `rank`, `whyFirst` and `recommended` have the same shape.
+
+**The test bench has eight sample plans now** (https://test.medspamilestone.com/engine-preview.html). New: a date that is too close, a nurse with injectables and microneedling, a founder with a head start, and a plan in motion. The table is in [contracts/engine-parts.md](contracts/engine-parts.md), under the test bench.
+
+**What the scenarios got wrong, so nobody builds toward it**
+
+- **Her date and her pace are two readings.** A date six weeks out is `feasibility.status: 'not-reachable'`. `pace` is about the weeks on her desk and stays `none` until she has planned one. A screen must not show "behind" for a date.
+- **No wait has a length.** The scenario assumed four-week supplier and licensing waits. The engine never has one: a number of days exists only when she typed what they told her.
+- **Candle 01 belongs to Services.** Finishing steps on My Milestone never lights it.
+- **What she owns has no dollar value.** A head start removes or credits lines; it never lowers a total by an invented amount.
+- **IV therapy is not a service in the knowledge.** The six are facials, microneedling, chemical peels, injectables, laser and energy, body.
+
+**One correction to the Build 77 entry below.** It says every service card tells her to ask her state board. That is the case for facials. A service with requirements the knowledge already holds (microneedling, injectables) lists them on its card today, from the same records as My Milestone. What is still empty is the researched list (`knowledge.safety`).
+
+**Shared files:** `public/companion.html` and `public/assessment.html`, cache numbers only (`launch-guide.js` 49 and 42, `launch-guide-parts.js` 2). Released.
+
+**ChatGPT, for your Money branch (`chatgpt/money-opening-menu`, based on Build 77):** nothing you read changed. When it meets `test`, keep these two cache numbers in `public/companion.html`, and your build is the next number after this one.
+
+**Checks:** all tests pass (two new: the order after an out-of-order step, and what each sample plan shows). Guide, parts, knowledge and release checks pass.
+
 ## Build 77 · Claude: the connected engine, engine side (engine 1.8.0, plan format 8; internal)
 
 The founder said go on December 3. He asked for the whole infrastructure, built as modules that plug in for future ideas, with notes that ChatGPT or anyone can follow, and he approved the decisions in section 7 of the contract. This is the engine side of all five gates. **No screen changed. Services and My Menu are exactly Build 76.**

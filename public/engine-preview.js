@@ -46,6 +46,9 @@
   var SAMPLES = {
     dated: { label: 'New plan, with a date', make: function () { return G.begin({ openingDate: G.addDays(state.asOf, 98) }, state.asOf); } },
     planning: { label: 'New plan, no date', make: function () { return G.begin({}, state.asOf); } },
+    /* A date that cannot work: six weeks out and no wait started. With the two above, the three founders: a workable
+       date, no date, and a date she has to be told about honestly on day one. */
+    close: { label: 'New plan, date too close', make: function () { return G.begin({ openingDate: G.addDays(state.asOf, 42) }, state.asOf); } },
     menu: { label: 'Finished menu', make: function () {
       var d = state.asOf, p = SAMPLES.dated.make();
       p = G.setIntent(p, K, 'skin', 'open', d); p = G.setApproaches(p, K, 'skin', ['hands-on'], d);
@@ -65,8 +68,27 @@
       p = G.setVisitMix(p, K, { 'off:1': 2, 'off:2': 1, 'off:3': 1 });
       ['off:1', 'off:2'].forEach(function (id) { p = G.setSupplyCost(p, K, id, 15); });
       return G.setSupplyCost(p, K, 'off:3', 0);
+    } },
+    /* A different questionnaire: a nurse opening with injectables and microneedling. Both Service Safety cards have
+       items, sharps disposal is in Money, and waste pickup is on her roadmap. */
+    nurse: { label: 'Nurse: injectables and microneedling', answers: { role: 'rn', services: ['inject', 'micro'] }, make: function () { return SAMPLES.dated.make(); } },
+    /* She said in the questionnaire that her business exists and that she has a bed and a booking tool. Foundation
+       credits the steps that covers. What she owns is never given a dollar value. */
+    headstart: { label: 'Head start: business, bed and booking', answers: { foundation: 'started', owned: ['chair'], digital: ['booking', 'website'] }, make: function () { return SAMPLES.dated.make(); } },
+    /* Part of the way there: two choices made, two steps done, one wait started with the days she was told, and
+       two steps on her desk, one with her own date. */
+    moving: { label: 'In motion: desk, steps done, a wait', make: function () {
+      var d = state.asOf, p = SAMPLES.numbers.make();
+      var first = function (id) { return K.decisions.filter(function (x) { return x.id === id; })[0].options[0].id; };
+      ['dec:biz-help', 'dec:skincare'].forEach(function (id) { p = G.choose(p, K, id, first(id), d); });
+      ['step:biz-name', 'step:sup-list'].forEach(function (id) { p = G.setStep(p, K, id, true, d); });
+      p = G.startWait(p, K, 'step:biz-register', d); p = G.setWaitDays(p, K, 'step:biz-register', 21);
+      p = G.pinStep(p, K, 'step:sup-apply', d); p = G.dateStep(p, K, 'step:sup-apply', G.addDays(d, 1));
+      return G.pinStep(p, K, 'step:space-needs', d);
     } }
   };
+  /* A sample may answer the questionnaire differently. Whatever it does not name is the first founder's answer. */
+  function answersFor(more) { var a = {}, k; for (k in ANSWERS) a[k] = ANSWERS[k]; for (k in more || {}) a[k] = more[k]; return a; }
   /* Her real plan on this device, as a copy. Read once; never written. */
   function mine() {
     try {
@@ -78,7 +100,7 @@
   function load(sample) {
     state.sample = sample; state.tile = '';
     var own = sample === 'mine' ? mine() : null;
-    state.answers = own ? own.answers : ANSWERS; state.sim = own ? own.sim : {};
+    state.answers = own ? own.answers : answersFor(SAMPLES[sample].answers); state.sim = own ? own.sim : {};
     state.plan = own ? own.plan : SAMPLES[sample].make();
     render();
   }

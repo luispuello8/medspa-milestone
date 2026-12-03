@@ -16,6 +16,29 @@
   },
   "builds": [
     {
+      "build": 78,
+      "date": "2026-12-03",
+      "by": "Claude",
+      "title": "A choice stays ahead of the work that follows it, and four more sample plans on the engine test bench (engine 1.8.1, nothing new on screen)",
+      "review": "internal",
+      "engine": "1.8.1",
+      "guide": "2026-12-03.guide.24",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Fixed in the recommended order: when she finished a step out of order (applied to her supplier before recording which skincare line she chose), the choice she had not made fell behind the work that follows it. The order now looks past a finished step, so what usually comes first stays first.",
+        "The engine test bench (/engine-preview.html) has four more sample plans: a date that is too close, a nurse opening with injectables and microneedling, a founder with a head start, and a plan in motion with a desk, finished steps and a wait.",
+        "Services, My Menu and every existing screen are unchanged."
+      ],
+      "toTest": [
+        "Nothing new in the app: an internal build. Services and My Menu should look and behave exactly as in Build 76.",
+        "Optional, on a phone: open /engine-preview.html and tap each sample plan at the top. \"New plan, date too close\" shows how a date that cannot work is said. \"Nurse: injectables and microneedling\" fills Service Safety. \"In motion\" shows a desk, the calendar, and paid beside still to fund."
+      ],
+      "known": [
+        "No screen reads the new fields yet: Today, My Milestone, Service Safety, the Money redesign and the Blueprint preview are still to be built.",
+        "A heads up names only the step directly before an item. A finished step in between is not named."
+      ]
+    },
+    {
       "build": 77,
       "date": "2026-12-03",
       "by": "Claude",

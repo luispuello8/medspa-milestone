@@ -277,6 +277,28 @@ test('starting one wait does not hide what still has to happen before the next o
   assert.match(item(g, 'step:sup-terms').headsUp, /Apply for your first supplier account/);
 });
 
+test('doing a step out of order does not push what usually comes first behind the work that follows it', () => {
+  // She listed her products and applied to her supplier, and has not recorded which line she chose. The roadmap never
+  // locks, so she can. The choice is still open, and it stays ahead of the terms, the order and the delivery.
+  let p = G.setStep(lockedMenu(), K, 'step:sup-list', true, D);
+  p = G.setStep(p, K, 'step:sup-apply', true, D);
+  const g = guide(p);
+  ['step:sup-list', 'step:sup-apply'].forEach(id => assert.equal(item(g, id).state, 'done', id));
+  const chain = ['dec:skincare', 'step:sup-terms', 'step:sup-order', 'step:sup-receive'];
+  chain.forEach(id => assert.equal(item(g, id).state, 'open', id));
+  const ranks = chain.map(id => rank(g, id));
+  assert.deepEqual(ranks, ranks.slice().sort((a, b) => a - b), 'the choice stays ahead of the order it is for');
+  assert.equal(ranks[3] - ranks[0], 3, 'and they stay together, right before the delivery they lead to');
+  assert.match(item(g, 'dec:skincare').whyFirst, /Receive and check your first order/);
+  // The heads up names only what directly comes first, and the step she finished is no longer one.
+  assert.equal(item(g, 'step:sup-terms').headsUp, '');
+  // The same holds for work that is not a wait: a finished registration does not put the EIN ahead of the choice
+  // that usually comes before both.
+  const q = guide(G.setStep(begin(), K, 'step:biz-register', true, D));
+  assert.equal(item(q, 'dec:biz-help').state, 'open');
+  assert.ok(rank(q, 'dec:biz-help') < rank(q, 'step:ein'));
+});
+
 test('a number of days exists only when she typed what they told her', () => {
   let p = G.startWait(begin(), K, 'step:biz-register', D);
   p = G.setWaitDays(p, K, 'step:biz-register', 21);

@@ -52,7 +52,8 @@ const healthy = (bench, when) => {
   assert.doesNotMatch(text, /could not build|A part failed/, when);
   assert.equal(bench.all('details').length, 7, when + ': every section is there');
 };
-const SAMPLES = ['New plan, with a date', 'New plan, no date', 'Finished menu', 'Menu, costs and a visit mix'];
+const SAMPLES = ['New plan, with a date', 'New plan, no date', 'New plan, date too close', 'Finished menu', 'Menu, costs and a visit mix',
+  'Nurse: injectables and microneedling', 'Head start: business, bed and booking', 'In motion: desk, steps done, a wait'];
 
 test('the page loads the engine, its parts, the knowledge and then itself, and says what it is', () => {
   const html = read('public/engine-preview.html'), bench = open();
@@ -70,6 +71,40 @@ test('every sample plan shows every section, and no field it reads is missing', 
   // The costed plan reaches the end of the line: a Blueprint that is ready.
   assert.match(bench.all('summary', bench.section('Launch Blueprint'))[0].textContent, /ready · rev [0-9a-f]{8}/);
   assert.match(bench.all('pre', bench.section('Launch Blueprint'))[0].textContent, /Classic Facial/);
+});
+
+test('each sample shows the state it is named for', () => {
+  const bench = open();
+  const head = name => bench.all('summary', bench.section(name))[0].textContent, body = name => bench.section(name).textContent;
+  // The three founders: a workable date, no date, and a date that cannot work, said on day one and never in red.
+  bench.press('New plan, with a date'); assert.match(body('Today'), /weeks to opening · reachable/);
+  bench.press('New plan, no date'); assert.match(body('Today'), /Planning mode/);
+  bench.press('New plan, date too close');
+  assert.match(body('Today'), /6 weeks to opening · not-reachable/);
+  assert.match(body('Today'), /Delays here are normal and outside your control/);
+  assert.match(body('Today'), /Waits not started: 8 of 8/);
+  assert.match(body('Today'), /Pace: none/, 'her date is one thing and her pace this week another: nothing is behind on day one');
+  // A nurse with injectables and microneedling: both cards have items, and what they share is counted once.
+  bench.press('Nurse: injectables and microneedling');
+  assert.match(head('Service Safety'), /2 services with items · 10 open/);
+  assert.deepEqual(bench.all('h3', bench.section('Service Safety')).map(h => h.textContent), ['Microneedling · 0 of 4', 'Injectables · 0 of 4', 'Every practice · 0 of 5']);
+  assert.match(body('Service Safety'), /Sharps and medical waste pickup[^]*Shared: /, 'the same item on two cards says so');
+  assert.match(body('Service Safety'), /Also on her roadmap: /);
+  assert.match(body('Money'), /sharps/i, 'what the service needs is a line in Money');
+  // A head start: Foundation credits steps, and what she owns has no dollar value.
+  bench.press('Head start: business, bed and booking');
+  assert.match(body('Today'), /3 steps credited · 2 things she already owns · owned value: never shown/);
+  assert.match(head('My Milestone'), /^My Milestone 3 of \d+ done/);
+  assert.match(body('Today'), /04 My Milestone: unlit/, 'a credit is not her own action, so it does not start the candle');
+  // In motion: her desk is hers, her commitments are on the calendar, and Money keeps paid apart from what is left.
+  bench.press('In motion: desk, steps done, a wait');
+  assert.match(head('Today'), /assigned/);
+  assert.match(body('Today'), /04 My Milestone: ember \(started\)/);
+  assert.match(body('Today'), /Waits not started: 7 of 8/);
+  assert.match(head('Calendar'), /4 events/);
+  ['week', 'task', 'wait', 'opening'].forEach(kind => assert.match(body('Calendar'), new RegExp(' ' + kind + ' · [0-9]{4}-'), kind));
+  assert.match(body('My Milestone'), /Waiting on someone else[^]*Register the business[^]*Told 21 days/);
+  assert.match(body('Money'), /Paid \$125 · still to fund \$1,200/);
 });
 
 test('every write on the page goes through the engine and leaves the page whole', () => {
