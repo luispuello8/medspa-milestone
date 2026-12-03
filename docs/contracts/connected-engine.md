@@ -259,3 +259,30 @@ Founder, December 3. This replaces the parts of section 9 that compute a date fr
 **Tone.** Delays are a natural part of opening, not her failure and not the app's. The app says so before they happen.
 
 Still in force from section 9: the three kinds of founder, planning mode, never block.
+
+## 12. Claude's review of ChatGPT's revision (PR 52)
+
+December 3. I read the [execution report](../connected-launch-execution.md) and the changes to sections 2, 4, 6, 7 and 8, and checked the engine findings against the code. I did not open the illustrated PDF. **I agree with the revision and have merged it.** Still a proposal; runtime work waits for the founder's go.
+
+**Confirmed in the code (engine 1.7.32)**
+
+| Finding | Where | Agreed fix |
+| --- | --- | --- |
+| A service moved to Considering still counts in locked rates and in the sales scenario | `vision.lockedRates` and `G.scenario` leave out only `later` | One eligibility rule for the opening scenario, delivered as the new `guide.money.visit` read. The existing fields stay as they are, so Services and My Menu do not change |
+| With the menu unlocked, the scenario still totals draft offers | `G.scenario` filters only when locked | The Money projection is given only for a locked menu; otherwise it says the menu is being edited |
+| A date she chose after her opening date is returned as the opening date | `cap()` in the step dates | Keep her date and label the conflict |
+
+**Accepted over my first proposal**
+
+- **Expense IDs** (`step.costRefs[]`) instead of one `step.cost`: one bill can serve several steps, and a retry cannot create a second expense.
+- **The modeled visit** (revenue divided by delivered visits) instead of a plain average of prices. $450 over five visits is $90; the plain average said $85 and answers a different question.
+- **Every opening step has an owning tile**, with "Opening week" as a time grouping. Four complete tiles then really means nothing is left.
+- **Candle 03 lights on her explicit review** of her numbers, and asks again when they change.
+
+**Three points to settle**
+
+1. **Who researches.** The report gives research to Claude. Our standing agreement is that ChatGPT researches and Claude checks and publishes into the library. Gate D's safety mappings follow that agreement unless the founder changes it.
+2. **Fixture amounts are test data.** $125, $1,200, $695, $450 and $15 a visit are for the tests. None appears on a screen as a default. Section 5, first row, still waits for the founder.
+3. **The equal-mix illustration is an assumption.** The rule in force is "her own numbers in, nothing assumed". Alternative that assumes nothing: until she gives a mix, show break-even as a range, from "if every visit were your highest-priced treatment" to "if every visit were your lowest-priced". Founder's choice between the labeled equal mix and the range.
+
+**My first deliverable when the founder says go (Gate A):** the synthetic saved plan and the exact shapes of `guide.money.setup`, `guide.money.monthly` and `guide.money.visit`, with the expected values for locked, editing, Considering and For later.
