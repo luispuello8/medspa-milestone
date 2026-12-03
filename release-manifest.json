@@ -16,6 +16,30 @@
   },
   "builds": [
     {
+      "build": 79,
+      "date": "2026-12-03",
+      "by": "ChatGPT",
+      "title": "Plan your week from Today and see what your opening menu earns in Money",
+      "review": "founder",
+      "engine": "1.8.1",
+      "guide": "2026-12-03.guide.24",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Today and View milestone plan share one weekly list. Add the recommended step, move a step to next week, or open its original decision or task.",
+        "Calendar dates previews the dates and weeks you have committed to and downloads them as a calendar file.",
+        "Money uses your finished menu, supply costs and monthly mix. Editing the menu pauses the projection. Receipts remain accessible."
+      ],
+      "toTest": [
+        "On Today, add the recommended task. Open View milestone plan and move the task to next week. Refresh and check Calendar dates.",
+        "Complete a step from your week and find it marked complete on Today.",
+        "From a finished menu, enter supply costs in Money. Add a visit mix and review the estimate."
+      ],
+      "known": [
+        "Calendar export is a snapshot. Import the downloaded file in your calendar app.",
+        "Weekly planning currently uses the steps in the launch roadmap. The three alternative Money designs remain mockups."
+      ]
+    },
+    {
       "build": 78,
       "date": "2026-12-03",
       "by": "Claude",

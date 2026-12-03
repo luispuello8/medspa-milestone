@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "research-notes-1",
+  "researchedOn": "2026-12-03",
+  "by": "ChatGPT",
+  "reviewStatus": "For Claude to verify",
+  "records": [
+    {
+      "catalogId": "MMV-016",
+      "sku": "25366",
+      "product": "Diamond Microdermabrasion Skin Care Unit",
+      "supplier": "Spa and Equipment",
+      "source": "https://www.spaandequipment.com/products/diamond-microdermabrasion-skin-care-unit",
+      "currency": "USD",
+      "listedAmount": 899,
+      "basis": "Public single-unit equipment listing. Separate optional membership and promotions.",
+      "appliesTo": "A planned purchase of this exact device. Tax and delivery depend on the purchase.",
+      "purchaseType": "one-time",
+      "overrides": "Owner's active supplier quote or recorded receipt."
+    }
+  ],
+  "withheld": [
+    {
+      "item": "Suite deposit",
+      "reason": "The lease determines the amount."
+    },
+    {
+      "item": "Per-visit skincare supply cost",
+      "reason": "A consumer listing alone does not establish professional pack cost, yield or the amount used per visit."
+    },
+    {
+      "item": "Celluma Flex Goggles",
+      "catalogId": "prod:celluma-flex-goggles",
+      "reason": "Celluma lists a 20-pack for $49.95. The listing establishes an accessory purchase price. It gives no number of treatment visits per pack. Leave the per-visit cost open.",
+      "source": "https://www.celluma.com/products/celluma-protective-goggles"
+    },
+    {
+      "item": "Celluma barrier sleeves for a facial LED add-on",
+      "reason": "The supplier explicitly excludes facial treatment positions. Exclude both sleeve variants from the automatic supply estimate for a facial LED add-on.",
+      "source": "https://www.celluma.com/products/celluma-pro-hygienic-barrier-sleeves"
+    },
+    {
+      "item": "Dermalogica PRO Pen 14-pin cartridge",
+      "catalogId": "prod:dermalogica-pro-pen-cartridge",
+      "reason": "The professional system page identifies the 14-pin cartridge. The older public price sheet lists 9-pin and 24-pin cartridges. Request her current quote for the exact cartridge and pack count.",
+      "source": "https://pro.dermalogica.com/pro-pen-microneedling-system/",
+      "rejectedPriceSource": "https://pro.dermalogica.com/wp-content/uploads/2023/12/2024-Price-Adjustment.pdf"
+    }
+  ]
+}

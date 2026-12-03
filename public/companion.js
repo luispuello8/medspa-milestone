@@ -251,7 +251,7 @@
     var demo = real ? '' : '<a class="t-demo" href="/assessment"><span><strong>This is Emma, a made-up example.</strong> Take the assessment and this becomes your own plan.</span>' + OUT + '</a>';
 
     return '<div class="t-today mm-shell-page"><header class="mm-shell-greeting"><p class="t-kicker">' + C.greeting(hour) + name + '</p><p>A little closer to your dream.</p></header>' + sceneBlock(g, r, 'today') + window.MMCompanionRoad.shortcuts(g.vision.saved) + demo +
-      '<section class="t-block"><h2>Prepared for you</h2>' + prepHtml + '</section>' + watch + behind + '</div>';
+      window.MMWeekDesk.card(host,g) + '<section class="t-block"><h2>Prepared for you</h2>' + prepHtml + '</section>' + watch + behind + '</div>';
   }
   /* One honest sentence about where she is. */
   function companionLine(g, r) {
@@ -294,7 +294,7 @@
         return '<button type="button" class="c-pick-row is-' + s.state + '" data-act="decide" data-v="' + esc(s.id) + '"><span class="c-row-main"><strong>' + esc(s.label || s.question + '?') + '</strong>' + (s.label ? '<small>' + esc(s.question) + '</small>' : '') + '</span><span class="c-tag ' + (settled ? 'is-ok' : s.state === 'open' ? 'is-rose' : '') + '">' + label[s.state] + '</span>' + CHEV + '</button>';
       }).join('');
     }).join('') + '</section>';
-    return '<div class="c-today mm-shell-page mm-shell-journey">' + sceneBlock(g, r, 'journey') + '<div class="c-col">' + path + choices + '</div></div>';
+    return '<div class="c-today mm-shell-page mm-shell-journey">' + sceneBlock(g, r, 'journey') + window.MMWeekDesk.card(host,g) + '<div class="c-col">' + path + choices + '</div></div>';
   }
   function card(eyebrow, title, text, cta, action, value) {
     return '<section class="c-card c-next"><p class="c-eyebrow">' + esc(eyebrow) + '</p><h2>' + esc(title) + '</h2><p>' + esc(text) + '</p>' + (cta ? '<button type="button" class="c-btn" data-act="' + action + '" data-v="' + esc(value || '') + '">' + esc(cta) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' : '') + '</section>';
@@ -677,9 +677,9 @@
       }).join('') +
       (sp.items.length < 4 ? '<button type="button" class="c-btn is-quiet" data-add-space>' + (sp.items.length ? 'Add another space' : 'Add the first space you saw') + '</button>' : '') + '</section>';
   }
-  function stepFlow(areaId, startId, into) {
+  function stepFlow(areaId, startId, into, singleStep) {
     var g = guide(), a = areaOf(g, areaId); if (!a) return;
-    var queue = C.openSteps(a).map(function (s) { return s.id; });
+    var queue = singleStep ? a.steps.filter(s => s.id === startId && !s.done).map(s => s.id) : C.openSteps(a).map(function (s) { return s.id; });
     if (!queue.length) { if (into) close(); return; }
     var at = Math.max(0, queue.indexOf(startId));
     var layer = into || openLayer('flow', a.name, flowShell(a.name, 0, 0));
@@ -814,6 +814,7 @@
       }
     }
     function advance(skipped) {
+      if (singleStep) return closeThen(layer,refresh);
       g = guide(); a = areaOf(g, areaId);
       var open = C.openSteps(a).map(function (s) { return s.id; });
       var later = queue.slice(at + 1).filter(function (id) { return open.indexOf(id) >= 0; }), fresh = open.filter(function (id) { return queue.indexOf(id) < 0; });
@@ -1172,8 +1173,10 @@
   /* ---------- Money: what she has, what is spoken for, what is still unknown ---------- */
   function moneyRow(n) {
     var c = n.cost, rec = n.product ? n.product.record : null;
-    var amount = c.kind === 'unknown' || c.kind === 'expired' ? '<span class="m-amt is-unknown">Unknown</span>' : '<span class="m-amt">' + (c.value != null ? money2(c.value) : '') + (c.monthly ? '<small>' + money2(c.monthly) + '/mo</small>' : '') + '</span>';
-    return '<button type="button" class="m-line" data-act="need" data-v="' + esc(n.id) + '">' + thumb(rec, n.art) + '<span class="c-row-main"><strong>' + esc(n.name || n.title) + '</strong><small>' + esc(n.title) + ' · ' + esc(c.kind === 'estimate' ? 'your estimate' : c.kind === 'paid' ? 'paid' : c.kind === 'listed-paid' ? 'ordered, counted at the listed price' : c.kind === 'quote' ? 'supplier quote' : c.kind === 'listed' ? (c.partial ? 'partial listed cost' : c.stale ? 'listed price, check again' : 'listed price') : c.kind === 'expired' ? 'quote expired' : 'needs a quote') + '</small></span>' + amount + '</button>';
+    var sourced = c.kind === 'listed' && !c.stale && rec && rec.onPage === true && c.checkedOn && /^https:\/\//i.test(rec.source);
+    var evidence = sourced ? '<p class="om-source"><a href="' + esc(rec.source) + '" target="_blank" rel="noopener noreferrer">' + esc(rec.vendor || 'Supplier') + '</a> &middot; Checked <time datetime="' + esc(c.checkedOn) + '">' + esc(c.checkedOn) + '</time></p>' : '';
+    var amount = c.kind === 'unknown' || c.kind === 'expired' ? '<span class="m-amt is-unknown">Amount needed</span>' : '<span class="m-amt">' + (c.value != null ? money2(c.value) : '') + (c.monthly ? '<small>' + money2(c.monthly) + '/mo</small>' : '') + '</span>';
+    return '<button type="button" class="m-line" data-act="need" data-v="' + esc(n.id) + '">' + thumb(rec, n.art) + '<span class="c-row-main"><strong>' + esc(n.name || n.title) + '</strong><small>' + esc(n.title) + ' · ' + esc(sourced ? (c.partial ? 'Estimate · partial listed cost' : 'Estimate') : c.kind === 'estimate' ? 'your estimate' : c.kind === 'paid' ? 'paid' : c.kind === 'listed-paid' ? 'ordered, counted at the listed price' : c.kind === 'quote' ? 'supplier quote' : c.kind === 'listed' ? (c.partial ? 'partial listed cost' : c.stale ? 'listed price, check again' : 'listed price') : c.kind === 'expired' ? 'quote expired' : 'needs a quote') + '</small></span>' + amount + '</button>' + evidence;
   }
   var menuVisits = state.sim.menuSales || {};
   function productForecast(v) { return G.refillForecast(v,menuVisits,state.sim.containerYields,state.sim.extraProductUses); }
@@ -1210,24 +1213,25 @@
       (vision.saved ? '<button type="button" class="c-text" data-act="tab" data-v="myMenu">Open My Menu</button>' : '') + '</section>';
   }
   function moneyView() {
-    var g = guide(), b = g.money, s = state.sim || {};
+    var g = guide(), b = g.money, s = state.sim || {}, visit = b.visit;
     var by = function (kinds) { return b.lines.filter(function (n) { return kinds.indexOf(n.cost.kind) >= 0; }); };
     var block = function (title, note, rows) { return rows.length ? '<p class="m-group"><strong>' + title + '</strong><span>' + note + '</span></p>' + rows.map(moneyRow).join('') : ''; };
-    var plan = block('Spent', 'Money that has left your account', by(['paid', 'listed-paid']).concat(b.history)) + block('Quoted', 'Confirmed by the supplier, not yet paid', by(['quote'])) + block('Listed prices', 'Amounts recorded from suppliers', by(['listed'])) + block('Your estimates', 'Preliminary amounts you entered', by(['estimate'])) + block('Unknown', 'Not counted until you have a price', b.unpriced);
+    var plan = block('Spent', 'Money that has left your account', by(['paid']).concat(b.history.filter(function (n) { return n.cost.kind === 'paid'; }))) + block('Orders at listed prices', 'Payment amount to confirm', by(['listed-paid']).concat(b.history.filter(function (n) { return n.cost.kind === 'listed-paid'; }))) + block('Quoted', 'Confirmed by the supplier, not yet paid', by(['quote'])) + block('Listed prices', 'Amounts recorded from suppliers', by(['listed'])) + block('Your estimates', 'Preliminary amounts you entered', by(['estimate'])) + block('Unknown', 'Not counted until you have a price', b.unpriced);
     var notes = insights(g).filter(function (x) { return x.act !== 'tab' || x.v === 'money'; }).filter(function (x) { return x.tone !== 'info' || /quote/.test(x.title); });
     var bill = function (key, label) { var v = s[key]; return '<label class="c-bill"><span>' + label + '</span><span class="c-amount"><b>$</b><input type="text" inputmode="decimal" name="bill-' + key + '" value="' + (typeof v === 'number' ? v : '') + '" placeholder="Not yet" aria-label="' + label + ' each month, in dollars" autocomplete="off"></span></label>'; };
     var slider = function (key, label, max, step) { var v = typeof s[key] === 'number' ? s[key] : null; return '<div class="c-slide"><div class="c-slide-top"><label for="m-' + key + '">' + label + '</label><span class="c-amount is-big"><b>$</b><input type="text" inputmode="decimal" name="sim-' + key + '" value="' + (v === null ? '' : v) + '" placeholder="0" aria-label="' + label + ', in dollars" autocomplete="off"></span></div><input id="m-' + key + '" type="range" min="0" max="' + max + '" step="' + step + '" value="' + (v ? Math.min(max, v) : 0) + '" data-for="sim-' + key + '" style="--f:' + (v ? Math.min(100, v / max * 100) : 0) + '%"></div>'; };
-    return '<div class="m-money"><header class="c-head"><p class="c-eyebrow">Money</p><h1>Your startup money, honestly counted.</h1></header>' +
+    return '<div class="m-money">' + (visit ? '<header class="c-head om-head"><h1>Money</h1><p>Your opening costs and the visits that cover them.</p></header>' : '<header class="c-head"><p class="c-eyebrow">Money</p><h1>Your startup money, honestly counted.</h1></header>') +
+      (visit ? window.MMOpeningMoney.render(visit, esc, money2, g.vision.saved) : '') +
       '<section class="m-hero"><button type="button" class="m-capital vm-invest" data-act="plan-capital"><span>What you can invest</span><strong>' + (b.capital == null ? 'Add amount' : money2(b.capital)) + ' · Edit</strong></button>' +
       '<p class="m-big"><span data-out="big" data-n="0"></span><small data-out="bigLabel"></small></p><div class="m-bar" data-out="bar" aria-hidden="true"></div><div class="m-legend" data-out="legend"></div><div class="m-gaps" data-out="gaps"></div></section>' +
       window.MMVisionMoney.overview(host,g) + (g.vision.saved ? '<button type="button" class="p-add" data-act="vision">Edit my vision</button>' : '') + budgetNotices(g) + (notes.length ? '<section class="t-block"><h2>Worth a look</h2><div class="t-list">' + notes.map(insightRow).join('') + '</div></section>' : '') +
-      (g.vision.lockedRates.length ? '<section class="c-card m-month"><header class="c-card-head"><h2>Locked menu rates</h2></header>'+g.vision.lockedRates.map(function (r) { return '<p class="m-sub"><span>'+esc(r.name)+'<small>'+money2(r.amount)+' per visit · '+r.minutes+' min</small></span><b>'+money2(r.hourly)+'/hr</b></p>'; }).join('')+'<p class="c-fine">Gross treatment rates before supplies and overhead.</p></section>' : '') +
-      revenueCard(g.vision) + refillCard(g.vision) +
+      (!visit && g.vision.lockedRates.length ? '<section class="c-card m-month"><header class="c-card-head"><h2>Locked menu rates</h2></header>'+g.vision.lockedRates.map(function (r) { return '<p class="m-sub"><span>'+esc(r.name)+'<small>'+money2(r.amount)+' per visit · '+r.minutes+' min</small></span><b>'+money2(r.hourly)+'/hr</b></p>'; }).join('')+'<p class="c-fine">Gross treatment rates before supplies and overhead.</p></section>' : '') +
+      (visit ? '' : revenueCard(g.vision) + refillCard(g.vision)) +
       '<section class="c-card m-plan"><header class="c-card-head"><h2>Your purchases</h2><button type="button" class="c-text" data-act="tab" data-v="build">Open my list</button></header>' + (plan || '<p class="c-muted m-empty">Nothing yet. Choose items from your opening list and they appear here: planned first, then quoted, then spent.</p>') + '</section>' +
       '<section class="c-card m-month"><header class="c-card-head"><h2>Each month</h2></header><p class="m-big is-small"><span data-out="monthly" data-n="0"></span><small data-out="monthlyLabel"></small></p>' +
       b.subscriptions.map(function (sub) { return '<p class="m-sub">' + vmark(sub.need.product.record) + '<span>' + esc(sub.need.product.record.vendor) + '<small>' + esc(sub.need.title) + ', from your plan</small></span><b>' + money2(sub.monthly) + '</b></p>'; }).join('') +
       bill('rent', 'Rent') + bill('insurance', 'Insurance') + bill('other', 'Everything else') + '</section>' +
-      '<section class="c-card m-even"><p class="c-eyebrow">Keeping the lights on</p><div data-out="even"></div>' + slider('price', 'What you charge for one treatment', 600, 5) + slider('variable', 'Supplies one treatment uses', 200, 1) + '</section>' +
+      (visit ? '' : '<section class="c-card m-even"><p class="c-eyebrow">Keeping the lights on</p><div data-out="even"></div>' + slider('price', 'What you charge for one treatment', 600, 5) + slider('variable', 'Supplies one treatment uses', 200, 1) + '</section>') +
       '<p class="c-fine">Listed prices are what each company shows, checked on the date given. Quotes and what you paid are your own numbers. Anything unknown is shown as unknown, never as zero.</p></div>';
   }
   function paintMoney() {
@@ -1252,10 +1256,12 @@
     if (!b.complete && !gaps.length) gaps.push('your opening list is not complete');
     out('gaps').innerHTML = !b.complete || gaps.length ? '<p><strong>Not a complete budget yet.</strong> ' + esc(gaps.join('; ')) + '.</p>' : '<p class="is-complete"><strong>Every item in your plan has a price.</strong>' + (b.planned ? ' ' + money(b.planned) + ' is still at listed prices, before delivery.' : '') + '</p>';
     var blank = ['rent', 'insurance', 'other'].filter(function (k) { return typeof s[k] !== 'number'; }).length, bills = ['rent', 'insurance', 'other'].reduce(function (t, k) { return t + (typeof s[k] === 'number' ? s[k] : 0); }, 0), monthly = b.monthlyPlan + bills;
-    var sim = G.simulate({ rent: typeof s.rent === 'number' ? s.rent : '', software: b.monthlyPlan || '', insurance: typeof s.insurance === 'number' ? s.insurance : '', other: typeof s.other === 'number' ? s.other : '', price: typeof s.price === 'number' ? s.price : '', variable: typeof s.variable === 'number' ? s.variable : '' });
     countTo(out('monthly'), Math.round(monthly), money);
     out('monthlyLabel').textContent = blank ? 'so far · ' + blank + ' ' + C.plural(blank, 'bill') + ' not added' : 'a month';
-    var even = out('even'), p = C.pace(sim.treatments), key = sim.losing ? 'losing' : p && monthly > 0 ? 'pace' : 'empty';
+    var even = out('even');
+    if (!even) return;
+    var sim = G.simulate({ rent: typeof s.rent === 'number' ? s.rent : '', software: b.monthlyPlan || '', insurance: typeof s.insurance === 'number' ? s.insurance : '', other: typeof s.other === 'number' ? s.other : '', price: typeof s.price === 'number' ? s.price : '', variable: typeof s.variable === 'number' ? s.variable : '' });
+    var p = C.pace(sim.treatments), key = sim.losing ? 'losing' : p && monthly > 0 ? 'pace' : 'empty';
     if (even.dataset.key !== key) {
       even.dataset.key = key;
       even.innerHTML = key === 'losing' ? '<h2>Each treatment costs more than it earns.</h2><p class="c-muted">Raise the price or lower what each one uses.</p>'
@@ -1298,6 +1304,11 @@
     else if (t.name.indexOf('sim-') === 0) { if (v === null) delete state.sim[t.name.slice(4)]; else state.sim[t.name.slice(4)] = v; }
     else return;
     save(true); paintMoney();
+    var projection = root.querySelector('.om-projection');
+    if (projection) {
+      var g = guide();
+      projection.outerHTML = window.MMOpeningMoney.render(g.money.visit, esc, money2, g.vision.saved);
+    }
   }
 
   /* ---------- Practice: what she has built so far, in one place ---------- */
@@ -1685,6 +1696,39 @@
   var host = {
     G: G, knowledge: GK, logic: C, syncMenuTab: syncMenuTab, reduceMotion: reduce,
     guide: guide, today: today,
+    openWeekItem: function (id) {
+      var item = guide().roadmap.items.find(x => x.id === id);
+      if (!item) return;
+      if (item.kind === 'decision') return decisionFlow(id);
+      if (item.kind === 'paperwork') return requirementsSheet(id);
+      stepFlow(item.areaId,id,null,true);
+    },
+    downloadWeekCalendar: function () { saveFile(G.calendarFile(engineInput()), 'text/calendar', 'my-launch-dates.ics'); },
+    openingVisitEntries: function () {
+      var saved = state.guide.ext?.visit || {};
+      return {sales: copy(Object.keys(saved.mix || {}).length ? saved.mix : state.sim?.menuSales || {}), supplies: copy(saved.supplies || {})};
+    },
+    saveOpeningVisitEntries: function (updates) {
+      if (outdated()) return;
+      var current = guide();
+      if (current.money.visit.state !== 'ready') return;
+      var excluded = new Set(current.money.visit.excluded.map(row => row.id));
+      var allowed = new Set(current.vision.offerings.filter(row => !excluded.has(row.id)).map(row => row.id));
+      var sales = host.openingVisitEntries().sales, changedSales = false;
+      host.change(function (plan) {
+        updates.filter(row => allowed.has(row.id)).forEach(function (row) {
+          if ('cost' in row) plan = G.setSupplyCost(plan, GK, row.id, row.cost);
+          if ('sales' in row) {
+            if (row.sales > 0) sales[row.id] = row.sales; else delete sales[row.id];
+            changedSales = true;
+          }
+        });
+        if (!changedSales) return plan;
+        // The engine reads this older field when its current mix is empty.
+        if (state.sim?.menuSales) state.sim.menuSales = copy(sales);
+        return G.setVisitMix(plan, GK, sales);
+      });
+    },
     discover: query => G.discover(engineInput(),query),
     addOnOptions: query => G.addOnOptions(engineInput(),query),
     menuSuggestions: (service,all=false) => G.suggestions ? G.suggestions(engineInput(),{service,all}) : [],
@@ -1755,6 +1799,10 @@
     };
   }
   var ACTIONS = {
+    'week-plan': () => fromSheet(() => window.MMWeekDesk.plan(host)),
+    'week-item': id => fromSheet(() => window.MMWeekDesk.detail(host,id)),
+    'week-pin': id => window.MMWeekDesk.pin(host,id),
+    'week-calendar': () => fromSheet(() => window.MMWeekDesk.calendar(host)),
     'planning-profile': editPlanningProfile,
     'intro-keep': function () { changeIntroTiming('open'); },
     'intro-later': function () { changeIntroTiming('later'); },
@@ -1779,6 +1827,7 @@
     need: function (v) { if (guide().shop.planning.some(n=>n.id===v)) window.MMVisionMoney.planning(host,v); else needSheet(v); },
     'plan-cost': v => window.MMVisionMoney.planning(host,v),
     'plan-capital': () => window.MMVisionMoney.investment(host),
+    'opening-visits': () => window.MMOpeningMoney.edit(host),
     'plan-match': v => window.MMVisionMoney.match(host,v),
     'plan-later': function (id) {
       var service = guide().vision.services.find(s=>s.id===id);
