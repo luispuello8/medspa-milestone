@@ -16,6 +16,23 @@
   },
   "builds": [
     {
+      "build": 76,
+      "date": "2026-12-03",
+      "by": "ChatGPT",
+      "title": "Your finished menu starts at the top of the page",
+      "review": "founder",
+      "engine": "1.7.32",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "The practice name, Ember unlock control and first service category sit together at the top of the finished menu."
+      ],
+      "toTest": [
+        "Open a finished menu on phone and desktop, check the first service and price, then tap Ember to edit."
+      ],
+      "known": []
+    },
+    {
       "build": 75,
       "date": "2026-12-03",
       "by": "ChatGPT",

@@ -1,5 +1,9 @@
 # Handoff log
 
+## Build 76 · Finished menu spacing
+
+The practice name and Treatment Menu subtitle sit at the top of the sheet. A compact centered Ember control leads into the first service category. The sheet height follows its contents on phone and desktop.
+
 ## Build 75 · Shared Ember build control
 
 Vision and My Menu render their build buttons from one component. Menu readiness and lock actions still come from the existing menu flow. The Ember shackle lifts before turning and ends in the same shape as the open badge. My Menu uses selected Vision services and the engine’s saved add-on options. Individually priced enhancements use the existing offering records.
