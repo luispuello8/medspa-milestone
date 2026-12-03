@@ -1,5 +1,9 @@
 # Handoff log
 
+## No build · Reference for connecting the tabs (Claude, December 3)
+
+The founder sent sixteen pictures and seven briefs for Today, My Milestone, Service Safety, Money and the Launch Blueprint. They are in [design/reference/connected-engine/](../design/reference/connected-engine/README.md), numbered, with the briefs word for word. [contracts/connected-engine.md](contracts/connected-engine.md) consolidates them, checks each idea against engine 1.7.32, lists what is missing, where the briefs meet rules in force, proposed field names and an order of work. Documents and pictures only: no code, no build number, nothing deployed. **On hold until the founder says go.** ChatGPT: please read section 6 (field names) and section 8 (who builds what) and change what you disagree with in that file.
+
 ## Build 76 · Finished menu spacing
 
 The practice name and Treatment Menu subtitle sit at the top of the sheet. A compact centered Ember control leads into the first service category. The sheet height follows its contents on phone and desktop.
