@@ -16,6 +16,33 @@
   },
   "builds": [
     {
+      "build": 53,
+      "date": "2026-12-02",
+      "by": "Claude",
+      "title": "Peels and Injectables can be completed",
+      "review": "founder",
+      "engine": "1.7.26",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.16",
+      "whatsNew": [
+        "In Build 52, Chemical peels and Injectables could never be marked complete, so the Ember button never reached Build my vision. We list makers for them, not products, and a maker did not count.",
+        "Now a maker you pick counts as your choice for that service. Pick Allergan and Injectables is complete.",
+        "Dermal filler has nothing verified to pick yet, so keeping it in your vision with its plus counts.",
+        "Everything else in Build 52 is as ChatGPT built it."
+      ],
+      "toTest": [
+        "Select Facials, Chemical peels and Injectables. The button should say 0 of 3.",
+        "Save a facial product. 1 of 3, and the button points to the next service.",
+        "In Chemical peels, tap the plus on a maker. 2 of 3.",
+        "In Injectables, tap the plus on Allergan. 3 of 3, and the button says Build my vision.",
+        "Remove that maker again. The count should drop back."
+      ],
+      "known": [
+        "On How do you envision your facials, tapping the Ember button does nothing until you choose an approach.",
+        "The message under an unfinished service still says product or device; it does not mention makers yet."
+      ]
+    },
+    {
       "build": 52,
       "date": "2026-12-02",
       "by": "ChatGPT",

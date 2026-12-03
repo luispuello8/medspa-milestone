@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.25'; // Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
+  var VERSION = '1.7.26'; // Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var AREA_PACE_DAYS = 14; // how long one open candle usually takes, for the honest read of her opening date (companion.js says "about two weeks each")
   var arr = function (v) { return Array.isArray(v) ? v : []; };
@@ -1394,9 +1394,16 @@
       }
     };
     var selectedServices = vision.services.filter(function (s) { return s.inVision; });
-    var pending = selectedServices.filter(function (service) {
-      return !arr(obj(collection.byService[service.id]).items).some(function (item) { return !item.unavailable; });
-    });
+    /* One real choice per service. A saved product or machine is one. So is a maker she chose to work with: peels and
+       neurotoxin are chosen by maker, because we list no products for them. So is a kind of treatment she kept where we
+       hold nothing to choose (dermal filler). Without these two a service like that could never be completed, and her
+       vision could never be built (1.7.26; the engine guides, it never blocks). */
+    var choseFor = function (service) {
+      if (arr(obj(collection.byService[service.id]).items).some(function (item) { return !item.unavailable; })) return true;
+      if (arr(obj(service.picks).brands).length) return true;
+      return arr(service.treatments).some(function (t) { return t.selected && (arr(obj(t.picks).brands).length > 0 || (!service.group && !t.group)); });
+    };
+    var pending = selectedServices.filter(function (service) { return !choseFor(service); });
     vision.buildProgress = {
       total: selectedServices.length, complete: selectedServices.length - pending.length,
       next: pending.length ? pending[0].id : '', ready: selectedServices.length > 0 && !pending.length

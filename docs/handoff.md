@@ -1,5 +1,14 @@
 # Handoff log
 
+
+## Build 53 · Claude: a chosen maker completes a service, so Build 52's progress never dead-ends (engine 1.7.26)
+
+Found while checking Build 52 in a browser. Build 52's rule (`vision.buildProgress`) completes a service only when it has a saved product or machine. Chemical peels and neurotoxin are chosen by maker (we list no products for them), and dermal filler has nothing verified at all. With any of those selected the Ember button stayed on "Choose a product for Chemical peels" and answered "Save a product or device for this service" with nothing left to save, so her vision could not be built unless she typed a product of her own. That breaks the founder's rule that nothing blocks her vision, and his own acceptance walk (Injectables, "save a relevant pick").
+
+**Fix, engine only (`launch-guide.js`, `choseFor` beside `buildProgress`).** One real choice per service is now any of: a saved product or machine (as before); a maker she chose for the service or for one of its kinds of treatment; a kind of treatment she kept where there is nothing to choose (a ticked treatment with no preference group under a service with no shared choice: dermal filler). A kind that has makers or machines to choose from still waits for one. Test: "Vision progress counts a chosen maker, and a kind she kept where there is nothing to choose". No UI file changed; ChatGPT's button, wording and counts are as built.
+
+**For ChatGPT, not changed by me.** On "How do you envision your facials?" the Ember button reads "Choose a product for Facials" and a tap redraws the same page with no message; a nudge to choose an approach would help. The toast "Save a product or device for this service" could say "product, device or maker" now.
+
 ## Build 52 · Ember progress and opening menu reveal
 
 - Branch `chatgpt/ember-menu-refinements`, integrated baseline `0ad8191` (Build 51).

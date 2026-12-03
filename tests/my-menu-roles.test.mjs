@@ -197,6 +197,22 @@ test('Vision progress counts one real choice per service, including For later', 
   assert.deepEqual(result(), {total:3, complete:2, next:'micro', ready:false});
 });
 
+test('Vision progress counts a chosen maker, and a kind she kept where there is nothing to choose', () => {
+  const progress = p => g(p).vision.buildProgress, makerOf = (p, key) => g(p).vision.preferences.find(x => x.key === key).brands[0].id;
+  let p = G.setIntent(G.setIntent(G.setIntent(null, K, 'skin', 'remove', D), K, 'micro', 'remove', D), K, 'peels', 'open', D);
+  assert.deepEqual(progress(p), {total:1, complete:0, next:'peels', ready:false}, 'a service with nothing chosen is still pending');
+  p = G.setPreference(p, K, 'peels', {brands:[makerOf(p, 'peel-stock')]}, D);
+  assert.deepEqual(progress(p), {total:1, complete:1, next:'', ready:true}, 'peels are chosen by maker; that is her choice');
+  p = G.setTreatmentIntent(p, K, 'trt:neurotoxin', 'later', D);
+  assert.equal(progress(p).next, 'inject', 'a kind that has makers to choose from still waits for one');
+  p = G.setPreference(p, K, 'trt:neurotoxin', {brands:[makerOf(p, 'neurotoxin-stock')]}, D);
+  assert.equal(progress(p).ready, true, 'a maker chosen for a kind of treatment counts, For later included');
+  p = G.setTreatmentIntent(G.setTreatmentIntent(p, K, 'trt:neurotoxin', 'remove', D), K, 'trt:filler', 'open', D);
+  assert.equal(progress(p).ready, true, 'dermal filler has nothing verified to choose, so keeping it is the choice');
+  p = G.setTreatmentIntent(G.setTreatmentIntent(p, K, 'trt:filler', 'remove', D), K, 'trt:ipl', 'open', D);
+  assert.equal(progress(p).next, 'devices', 'a kind with machines to choose from still waits for one');
+});
+
 test('planning profile survives a shareable round trip and preserves original answers and picks', () => {
   let p=G.collect(null,K,MASK,{service:'skin',state:'interested'},D);
   p=G.setPlanningProfile(p,'np','solo');
