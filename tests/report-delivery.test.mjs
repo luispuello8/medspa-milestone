@@ -186,7 +186,7 @@ test('existing origin and optimistic revision protection survive report integrat
  const put=(origin,revision,planId='plan-a')=>new Request(ORIGIN+'/api/plan/current',{method:'PUT',headers:{Origin:origin,'Content-Type':'application/json',Cookie:'__Host-mm_plan='+token},body:JSON.stringify({snapshot:fixture(),revision,planId})});
  assert.equal((await worker.fetch(put('https://attacker.example',4),env)).status,403);
  assert.equal((await worker.fetch(put(ORIGIN,3),env)).status,409);
- assert.equal((await worker.fetch(put(ORIGIN,4,'someone-else'),env)).status,409);
+ assert.equal((await worker.fetch(put(ORIGIN,4,'someone-else'),env)).status,404);
  assert.equal(db.plans.get('plan-a').revision,4);
 });
 test('requested email flow sends only a generated attachment through mocked provider and cleans up failures',async()=>{
