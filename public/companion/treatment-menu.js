@@ -152,7 +152,7 @@
       if(!menu)return;
       const view=menu.closest('.mmv-page');
       if(view)view.scrollTop=0;
-      menu.scrollIntoView({block:'start',behavior:'instant'});
+      menu.closest('.tm-menu').scrollIntoView({block:'start',behavior:'instant'});
       const title=menu.querySelector('.tm-plate-name');
       title.tabIndex=-1;title.focus({preventScroll:true});
       if(!host.reduceMotion)menu.classList.add('tm-reveal');
@@ -173,17 +173,11 @@
       return groups.filter(([,items])=>items.length).map(([name,items])=>'<section class="tm-cat">'+heading(name)+items.map(o=>card(o,vision,false)).join('')+sharedBlock(items,name)+'</section>').join('');
     }
     /* A completed menu is a finished thing (the founder, Build 50): the print, the lit candle, and one quiet way to unlock it. */
-    function modeSwitch(locked,canLock) {
-      const edit='<button type="button" data-v-action="menu-unlock" aria-pressed="'+!locked+'" '+(locked?'':'disabled')+'>'+icon('edit')+(locked?'Unlock to edit':'Editing')+'</button>';
-      const complete='<button type="button" data-v-action="menu-done" aria-pressed="'+locked+'" '+(locked||!canLock?'disabled':'')+'>'+icon('lock')+(locked?'Menu complete':'Complete menu')+'</button>';
-      const hint=locked?'':canLock?'Completing your menu sends prices and visit times to Money.':'Save a treatment with a price and visit time to complete your menu.';
-      return '<div class="tm-mode"><div role="group" aria-label="Menu editing mode">'+edit+complete+'</div>'+(hint?'<small>'+hint+'</small>':'')+'</div>';
-    }
     function finishedMenu(vision){
       const on=vision.myMenu?.completedOn, when=on&&host.fmt?host.fmt(on,'long'):'';
-      return '<div class="mmv-content tm-menu tm-studio tm-done"><div class="tm-sheet is-final">'+plate(false)+printed(vision)+
+      return '<div class="mmv-content tm-menu tm-studio tm-done tm-bound"><div class="vf-binding">'+c.emberSeal(true,'menu-unlock','Unlock menu to edit')+'<div class="tm-sheet is-final">'+plate(false)+printed(vision)+
         '<div class="tm-seal">'+host.candle(true,'is-mini')+'<strong>Candle 02 · Menu complete</strong><small>'+(when?c.e(when)+' · ':'')+'Synced to Money'+'</small></div></div>'+
-        modeSwitch(true,false)+'<button type="button" class="tm-money-link" data-act="tab" data-v="money">View my numbers in Money →</button></div>';
+        '</div><button type="button" class="tm-money-link" data-act="tab" data-v="money">View my numbers in Money →</button></div>';
     }
     /* Her working menu: the same sheet her clients would read, with her tools on it. Each category ends in a plus,
        a suggestion she can take or leave sits where it would land, packages are an optional last step, and there is one main button. */
@@ -215,7 +209,8 @@
       const extras=addons.length?section('Add-ons',addons.map(o=>card(o,vision,true)).join(''),addons.length):'';
       const advanced=canPackage?'<details class="tm-more"><summary>Packages &amp; add-ons</summary>'+packages+extras+add('menu-add','','More menu options','More menu options')+'</details>':'';
       const canLock=canFinish && vision.myMenu.canComplete && treatments.some(o=>ready(o) && o.minutes>0 && o.amount!=null) && listed.every(o=>ready(o) && (o.kind!=='treatment'||(o.minutes>0 && o.amount!=null)));
-      return '<div class="mmv-content tm-menu tm-studio"><div class="tm-sheet">'+plate(host.canWrite())+cats+advanced+'</div>'+modeSwitch(false,canLock)+'</div>';
+      const hint=canLock?'':'<p class="tm-lock-hint" id="tm-lock-hint">Save a treatment with a price and visit time to complete your menu.</p>';
+      return '<div class="mmv-content tm-menu tm-studio tm-bound vf-editing"><div class="vf-binding">'+c.emberSeal(false,'menu-done','Complete and lock my menu',!canLock,canLock?'':'tm-lock-hint')+'<div class="tm-sheet">'+plate(host.canWrite())+cats+advanced+'</div></div>'+hint+'</div>';
     }
     function render(vision){
       const locked=vision.myMenu?.locked;

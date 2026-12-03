@@ -81,7 +81,12 @@
       const attrs=actionName?'data-v-action="'+e(actionName)+'"':'data-open-vision';
       return '<button type="button" '+attrs+' class="mm-ember-button'+(celebrate?' mm-ember-bloom':'')+(actionName?'':' mmv-vision-pill')+'"><img src="/images/ember/default.svg" alt="" width="36" height="36"><span class="mm-ember-copy"><strong data-ember-label>'+e(label)+'</strong><small data-ember-detail aria-live="polite" aria-atomic="true">'+e(detail)+'</small></span></button>';
     }
-    return {emberButton,metric,route,segments,e,pic,pictureSource,mark,brandMark,source,action,note,visualLabel,systemPrice,offerPrice,wireImages,money,shortDate,staleNote,productTags,ownProductForm,ownProductValues,ownPrice};
+    function emberSeal(locked,action,label,disabled=false,hintId){
+      const shackle=locked?'M8 10V7a4 4 0 0 1 8 0v3':'M8 10V7a4 4 0 0 1 8 0';
+      const badge='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+shackle+'"/><rect x="5.5" y="10" width="13" height="10" rx="2"/><path d="M12 14v2"/></svg>';
+      return '<button class="vf-ember" type="button" data-v-action="'+e(action)+'" aria-label="'+e(label)+'" title="'+e(label)+'"'+(disabled?' disabled':'')+(hintId?' aria-describedby="'+e(hintId)+'"':'')+'><img src="/images/ember/default.svg" width="48" height="48" alt=""><span>'+badge+'</span></button>';
+    }
+    return {emberSeal,emberButton,metric,route,segments,e,pic,pictureSource,mark,brandMark,source,action,note,visualLabel,systemPrice,offerPrice,wireImages,money,shortDate,staleNote,productTags,ownProductForm,ownProductValues,ownPrice};
   }
   /* "Another brand" in her own product's form opens the field to type it. */
   if(root.document)root.document.addEventListener('change',ev=>{

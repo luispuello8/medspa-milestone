@@ -34,3 +34,26 @@
  @keyframes vf-paper-arrive{from{opacity:.45;transform:translateY(12px)}to{opacity:1;transform:none}}
  @keyframes vf-seal-arrive{from{opacity:.45;transform:translate(-50%,-62%)}to{opacity:1;transform:translate(-50%,-50%)}}
 }
+
+/* Long collections use the drawer's own vertical scroll. */
+.md-form .md-filters{flex-wrap:wrap;overflow:visible;padding-bottom:0}
+.md-picker-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#575d52}
+.md-picker-summary button{min-height:44px;padding:5px 2px;border:0;background:transparent;color:#673c50;text-decoration:underline;text-underline-offset:3px;font:650 .85rem var(--sans)}
+.md-form .md-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;padding:0;gap:6px}
+.md-strip button[data-item]{width:100%;min-width:0;max-width:none;min-height:44px;display:grid;grid-template-columns:32px 1fr 18px;align-items:center;gap:8px;padding:6px 10px;border-radius:12px;white-space:normal}
+.md-strip button[data-item] span{min-width:0;overflow-wrap:anywhere}
+.md-strip button[data-item] small{display:block;color:#635e55;font-weight:400}
+.md-strip button[data-item] span:before{content:none}
+.md-strip button[data-item] b{width:17px;height:17px;display:grid;place-items:center;border:1px solid #aaa697;border-radius:50%;font:700 12px var(--sans)}
+.md-strip button[data-item][aria-pressed=true] b{background:#45664f;color:white;border-color:#45664f}
+.md-strip button[data-item][aria-pressed=true] b:before{content:'✓'}
+@media(max-width:600px){.md-form .md-strip{grid-template-columns:minmax(0,1fr)}}
+
+.tm-menu.tm-bound{padding-top:clamp(48px,7vw,76px)}
+.tm-bound .tm-sheet{padding-top:clamp(46px,6vw,72px);margin-top:0}
+.tm-bound .vf-ember:disabled{cursor:default;filter:saturate(.5)}
+.tm-lock-hint{text-align:center;color:#595448;font-size:.85rem}
+.md-extra-details{background:#f5f1e8;border-radius:10px;padding:0 12px;margin:4px 0}
+.md-extra-details summary{display:list-item;padding:12px 0;cursor:pointer;color:#425b49;font-size:.87rem}
+.md-extra-details[open]{padding-bottom:12px}.md-extra-details label{margin:4px 0}
+@media print{.tm-bound .vf-ember,.tm-lock-hint{display:none}.tm-menu.tm-bound{padding-top:0}}

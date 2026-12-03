@@ -16,6 +16,26 @@
   },
   "builds": [
     {
+      "build": 71,
+      "date": "2026-12-03",
+      "by": "ChatGPT",
+      "title": "One-tap enhancements and a matching Ember menu lock",
+      "review": "founder",
+      "engine": "1.7.32",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "From your vision shows readable product rows. Open larger collections vertically and keep your picks when switching brands.",
+        "Tap an enhancement to select or remove it. Edit its details inline and save the treatment once.",
+        "My Menu uses the same centered Ember lock as My service vision."
+      ],
+      "toTest": [
+        "Open a treatment with ten products from one brand. Show all ten, select the last one and switch brands.",
+        "Select an enhancement, enter a price and time, and save without Apply. Complete, unlock and relock the menu using Ember."
+      ],
+      "known": []
+    },
+    {
       "build": 70,
       "date": "2026-12-03",
       "by": "Claude",

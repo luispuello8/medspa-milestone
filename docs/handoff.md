@@ -1,5 +1,10 @@
 # Handoff log
 
+## Build 71 · Vertical treatment product picker
+
+Based on Build 70. The treatment drawer wraps brand filters and shows full product names in one column on phones and two on desktop. Up to three matches display immediately. Longer groups preview two with Show all. The selection count spans brands. Enhancements toggle immediately. Optional price and time edits stay in the treatment draft until its single save. The treatment menu and service vision share the Ember seal component. Verified at 320, 375 and 1280 pixels, including saving and reopening multi-brand picks, a priced and timed enhancement, and locking, unlocking and relocking the menu. All 485 tests, guide check and release check passed.
+
+
 ## Build 70 · Claude: the product sheet closes once she collects (the founder, December 3; no engine change)
 
 The founder, on a product's detail sheet: "if someone goes into a product and they click collected it should automatically go back down."
