@@ -53,3 +53,10 @@ test('editing, empty, and incomplete reads suppress stale financial output', () 
     assert.doesNotMatch(output,/4–8|\$90|Three facial visits/);
   }
 });
+
+test('known zero bills, missing costs and an unprofitable mix give different next steps', () => {
+  assert.match(show({range:null, fixedMonthly:0}), /entered \$0 in fixed monthly costs/);
+  assert.match(show({range:null, treatments:[{...ready.treatments[0], leaves:-2}]}), /none of your opening treatments leaves money/);
+  assert.match(show({range:null, treatments:[{...ready.treatments[0], leaves:null}]}), /enough cost details/);
+  assert.match(show({mix:{perVisit:90, leaves:-2, breakEvenPerWeek:null}}), /your expected visits leave nothing/);
+});

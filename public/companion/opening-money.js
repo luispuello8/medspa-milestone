@@ -16,14 +16,22 @@
           ? '<p class="om-basis">Your expected visits average ' + amount(visit.mix.perVisit) + ' in revenue per visit.</p>' : '';
         return (number(weekly)
           ? result(weekly, weekly === 1 ? 'visit per week' : 'visits per week', 'With your expected mix of visits')
-          : '<p class="om-note">Your expected mix does not yet give a break-even figure.</p>') + average;
+          : visit.fixedMonthly > 0 && number(visit.mix.leaves) && visit.mix.leaves <= 0
+            ? '<p class="om-note">At these prices, your expected visits leave nothing toward monthly fixed costs.</p>'
+            : '<p class="om-note">Your expected mix does not yet give a break-even figure.</p>') + average;
       }
-      if (!visit.range) return '<p class="om-note">Your break-even range will appear once there are enough cost details.</p>';
+      if (!visit.range) {
+        if (visit.fixedMonthly === 0) return '<p class="om-note">You have entered $0 in fixed monthly costs.</p>';
+        if (visit.fixedMonthly > 0 && visit.treatments.length && visit.treatments.every(item => number(item.leaves) && item.leaves <= 0)) {
+          return '<p class="om-note">At these prices, none of your opening treatments leaves money toward monthly fixed costs.</p>';
+        }
+        return '<p class="om-note">Your break-even range will appear once there are enough cost details.</p>';
+      }
       const bounds = [visit.range.low, visit.range.high].filter(Boolean);
       const counts = bounds.map(item => item.visitsPerWeek).filter(number).sort((a, b) => a - b);
       if (!counts.length) return '<p class="om-note">The current treatment margins do not cover your fixed costs.</p>';
       const last = counts[counts.length - 1];
-      const unbounded = visit.treatments.some(item => number(item.leaves) && item.leaves <= 0);
+      const unbounded = visit.fixedMonthly > 0 && visit.treatments.some(item => number(item.leaves) && item.leaves <= 0);
       const displayed = unbounded ? "From " + counts[0] : last === counts[0] ? String(last) : counts[0] + "–" + last;
       const basis = unbounded ? "Some treatments leave nothing toward fixed costs." : "Based on the treatments with known supply costs";
       const seen = new Set();
