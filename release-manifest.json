@@ -16,6 +16,23 @@
   },
   "builds": [
     {
+      "build": 63,
+      "date": "2026-12-03",
+      "by": "ChatGPT",
+      "title": "Back to services from the vision",
+      "review": "founder",
+      "engine": "1.7.29",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "The recap shows service timing. The left arrow returns to service selection and Ember opens My Menu."
+      ],
+      "toTest": [
+        "Open a saved vision, return to service selection with the back arrow, then reopen the vision and tap Create my menu."
+      ],
+      "known": []
+    },
+    {
       "build": 62,
       "date": "2026-12-03",
       "by": "ChatGPT",

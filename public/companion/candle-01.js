@@ -593,11 +593,6 @@ layer.addEventListener('click',ev=>{
   if(visionOpen)host.toast('Unlocked. Change anything you like.');
   page.querySelector(visionOpen?'[data-v-action="vision-lock"]':'[data-v-action="vision-unlock"]')?.focus({preventScroll:true});return;
  }
- if(cmd==='preview-saved-list'){
-  const list=page.querySelector('#mm-saved-services');
-  if(list){list.focus({preventScroll:true});list.scrollIntoView({block:'start',behavior:root.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
-  return;
- }
  if(cmd==='review-requirements'){exitWorkspace(()=>host.visionRequirements(id));return}
  if(cmd==='edit-review-services'){exitWorkspace(()=>host.openServices('vision'));return}
  if(cmd==='review-menu'){

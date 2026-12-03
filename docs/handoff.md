@@ -1,5 +1,9 @@
 # Handoff log
 
+## Build 63 · Back to services from the vision
+
+Removed the saved-item tally, save confirmation in the review header, and shortcut back to the list. The sticky bar has a left arrow that opens service selection and a Create my menu button with Ember. ChatGPT updated and released the shared companion entry point.
+
 ## Build 62 · Responsive discovery shelves
 
 Facials discovery shows eight matching cards at a time on desktop (900 px and up), with count-aware expansion and focus on the first newly shown card. Narrow layouts display every match. The same pattern applies to skincare brands, products and equipment within a maker. ChatGPT updated and released the shared companion entry point. No engine or library change.
