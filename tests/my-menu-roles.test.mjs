@@ -304,3 +304,21 @@ test('vision completion is explicit, durable and independent of the menu lock', 
   assert.deepEqual(g(opened).vision.collection,g(locked).vision.collection);
   assert.equal(g(G.completeServiceVision(input(opened),'know')).vision.completionMode,'locked');
 });
+
+test('a series keeps its inputs, enhancement settings and individual refill estimates after reopening', () => {
+  let p=G.setOffering(haven(),K,{id:'off:1',seriesVisits:3,amount:80,status:'ready',sharedExtras:false,customExtras:[{name:'Private label',amount:35,minutes:15}],upgrades:[{use:ENZYME,minutes:10,amount:15}]},D);
+  assert.equal(p.v,7);
+  assert.deepEqual(reopen(p),p);
+  assert.equal(one(p,'off:1').seriesAmount,240);
+  assert.equal(one(p,'off:1').uses.find(u=>u.id===ENZYME).upgrade.minutes,10);
+  assert.equal(one(p,'off:1').sharedExtras,false);
+  assert.equal(JSON.stringify(G.shareable(p)).includes('Private label'),false);
+  assert.equal(G.shareable(p).offerings[0].customExtras[0].amount,35);
+  p=G.completeMenu(p,K,D);
+  assert.equal(G.scenario(input(p),{visits:{'off:1':2}}).monthly,480);
+  const rows=G.refillForecast(g(p).vision,{'off:1':2},{[CLEANSER]:4},{[ENZYME]:3});
+  assert.deepEqual(rows.map(r=>[r.id,r.uses,r.units]),[[CLEANSER,6,2],[MASK,6,null],[ENZYME,3,null]]);
+  assert.deepEqual(G.setOffering(p,K,{id:'off:1',seriesVisits:2},D),p);
+  assert.equal(G.refillForecast(g(G.setIntent(p,K,'skin','later',D)).vision,{'off:1':3},{},{}).length,0);
+  assert.equal(G.scenario(input(G.setIntent(p,K,'skin','later',D)),{visits:{'off:1':3}}).monthly,0);
+});

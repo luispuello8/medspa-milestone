@@ -43,6 +43,21 @@
     }
     /* One line of her menu, written the way a medspa prints it: what kind of treatment it is, its name and price,
        how long it takes, and what goes into it. The owner also gets a pencil and anything still to settle. */
+    function enhancementRows(o){
+      return [...o.uses.filter(r=>r.role==='optional').map(r=>({key:r.id,name:r.upgrade?.name||r.name,amount:r.upgrade?.amount,minutes:r.upgrade?.minutes})),...(o.customExtras||[]).map(x=>({...x,key:'custom:'+x.name.toLowerCase()}))];
+    }
+    const enhancementText=x=>c.e(x.name)+[x.amount!=null?'+'+c.money(x.amount):'',x.minutes!=null?x.minutes+' min':''].filter(Boolean).map(t=>' · '+c.e(t)).join('');
+    function shared(o){return o.sharedExtras===true && enhancementRows(o).length>=4;}
+    function sharedBlock(items,category){
+      const rows=new Map();
+      for(const o of items.filter(shared))for(const x of enhancementRows(o)){
+        const key=JSON.stringify([x.key,x.name,x.amount??null,x.minutes??null]);
+        if(!rows.has(key))rows.set(key,{x,offers:new Set()});
+        rows.get(key).offers.add(o);
+      }
+      if(!rows.size)return '';
+      return '<aside class="tm-shared"><h3>'+c.e(category==='Facials'?'Facial':category)+' enhancements ('+rows.size+')</h3><ul>'+[...rows.values()].map(({x,offers})=>'<li>'+enhancementText(x)+(offers.size<items.length?'<small>'+[...offers].map(o=>c.e(o.label)).join(' · ')+'</small>':'')+'</li>').join('')+'</ul></aside>';
+    }
     function card(o,vision,owner){
       const group=vision.services.find(s=>s.id===o.service);
       const composite=['bundle','package'].includes(o.kind);
@@ -56,21 +71,22 @@
          Each product is still kept on the line itself, so Money sees every one. */
       const makers=composite?[]:[...new Set(o.uses.filter(r=>r.role!=='optional' && !r.missing && r.brandName).map(r=>r.brandName))];
       const rollup=makers.length>3?makers.slice(0,2).join(', ')+' & '+(makers.length-2)+' more':makers.length>1?makers.slice(0,-1).join(', ')+' & '+makers.at(-1):makers[0]||'';
-      const kind=[composite?(o.kind==='package'?'Package':'Bundle'):o.kind==='enhancement'?'Add-on':o.visitName&&!same(o.visitName,o.label)?o.visitName:'',...(composite?[]:ways),rollup].filter(Boolean).join(' · ');
+      const kind=[o.seriesVisits?'Series · '+o.seriesVisits+' visits':composite?(o.kind==='package'?'Package':'Bundle'):o.kind==='enhancement'?'Add-on':o.visitName&&!same(o.visitName,o.label)?o.visitName:'',...(composite||o.seriesVisits?[]:ways),rollup].filter(Boolean).join(' · ');
       /* A service she keeps for later still shows on her menu, with its price, and says so (the founder, Build 51). */
       const later=!composite && group?.inVision && group.intent==='later';
-      const facts=[o.minutes!=null?o.minutes+' min':'',composite?count+(o.kind==='package'?' visit':' part')+(count===1?'':'s'):o.kind==='treatment'?'1 visit':''].filter(Boolean).join(' · ');
+      const facts=[o.minutes!=null?o.minutes+(o.seriesVisits?' min/visit':' min'):'',composite?count+(o.kind==='package'?' visit':' part')+(count===1?'':'s'):o.seriesVisits?c.money(o.amount)+'/visit':o.kind==='treatment'?'1 visit':''].filter(Boolean).join(' · ');
       const parts=o.includes.map(p=>p.qty+' × '+c.e(vision.offerings.find(item=>item.id===p.offering)?.label||'Missing menu item')).join(' · ');
-      const extras=o.uses.filter(r=>r.role==='optional').map(r=>'<li>Optional · '+c.e(r.upgrade?.name||r.name||'Missing item')+(r.upgrade?.amount!=null?' <b>+'+c.money(r.upgrade.amount)+'</b>':'')+'</li>').join('');
+      const upgrades=enhancementRows(o),list='<ul class="tm-card-extras">'+upgrades.map(x=>'<li>'+enhancementText(x)+'</li>').join('')+'</ul>';
+      const extras=!upgrades.length||(!owner&&shared(o))?'':upgrades.length>=4?'<details class="tm-extra-list"><summary>+ '+upgrades.length+' enhancements available</summary>'+list+'</details>':list;
       const task=o.missing?'Review missing items':o.amount==null?'Set price':o.status==='draft'?'Review draft':'';
       const flags=owner && task?'<button type="button" class="tm-row-task" data-v-action="'+(task==='Set price'?'menu-set-price':'edit-offering')+'" data-v-id="'+c.e(o.id)+'" aria-label="'+task+' for '+title+'">'+task+'</button>':'';
       const grip=owner?'<button type="button" class="tm-grip" data-menu-grip aria-label="Move '+title+'. Drag it, or use the up and down arrow keys"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></g></svg></button>':'';
       const edit=owner?'<button type="button" class="tm-edit" data-v-action="'+(o.kind==='treatment'?'menu-inline-edit':'edit-offering')+'" data-v-id="'+c.e(o.id)+'" aria-label="Edit '+title+'">'+icon('edit')+'</button>':'';
       return '<article class="tm-entry tm-card'+(owner&&o.id===fresh?' tm-just-added':'')+'" data-menu-line="'+c.e(o.id)+'">'+thumb+'<div class="tm-card-body">'+(kind||later?'<p class="tm-card-kind">'+c.e(kind)+(later?'<span class="tm-later">For later</span>':'')+'</p>':'')+
-        '<div class="tm-card-line"><h3>'+title+'</h3>'+(o.amount!=null?'<i aria-hidden="true"></i><strong>'+c.money(o.amount)+'</strong>':'')+'</div>'+
+        '<div class="tm-card-line"><h3>'+title+'</h3>'+(o.amount!=null?'<i aria-hidden="true"></i><strong>'+c.money(o.seriesAmount??o.amount)+'</strong>':'')+'</div>'+
         '<div class="tm-card-rest"><div>'+(facts?'<p class="tm-card-meta">'+facts+'</p>':'')+
         (composite?'':tags(o.uses.filter(r=>r.role!=='optional'),o.service))+
-        (parts?'<p class="tm-card-parts">'+parts+'</p>':'')+(extras?'<ul class="tm-card-extras">'+extras+'</ul>':'')+
+        (parts?'<p class="tm-card-parts">'+parts+'</p>':'')+extras+
         (flags?'<p class="tm-card-flags">'+flags+'</p>':'')+'</div>'+(owner?'<span class="tm-card-tools">'+edit+grip+'</span>':'')+'</div></div></article>';
     }
     let justAdded='';
@@ -154,17 +170,20 @@
       const listed=sorted(vision.offerings.filter(ready));
       const groups=options(vision).map(s=>[s.name,listed.filter(o=>o.service===s.id&&o.kind==='treatment')]);
       groups.push(['Add-ons',listed.filter(o=>o.kind==='enhancement')],['Bundles',listed.filter(o=>o.kind==='bundle')],['Packages',listed.filter(o=>o.kind==='package')]);
-      return groups.filter(([,items])=>items.length).map(([name,items])=>'<section class="tm-cat">'+heading(name)+items.map(o=>card(o,vision,false)).join('')+'</section>').join('');
+      return groups.filter(([,items])=>items.length).map(([name,items])=>'<section class="tm-cat">'+heading(name)+items.map(o=>card(o,vision,false)).join('')+sharedBlock(items,name)+'</section>').join('');
     }
     /* A completed menu is a finished thing (the founder, Build 50): the print, the lit candle, and one quiet way to unlock it. */
     function modeSwitch(locked,canLock) {
-      return '<div class="tm-mode"><div role="group" aria-label="Menu editing mode"><button type="button" data-v-action="menu-done" aria-pressed="'+locked+'" '+(locked||!canLock?'disabled':'')+'>'+icon('lock')+(locked?'Locked':'Lock menu')+'</button><button type="button" data-v-action="menu-unlock" aria-pressed="'+!locked+'" '+(locked?'':'disabled')+'>'+icon('edit')+(locked?'Unlock to edit':'Editing')+'</button></div><small>'+(locked||canLock?'Locked prices &amp; visit times flow directly into your Money tab.':'Save a treatment with a price and visit time to lock your menu.')+'</small></div>';
+      const edit='<button type="button" data-v-action="menu-unlock" aria-pressed="'+!locked+'" '+(locked?'':'disabled')+'>'+icon('edit')+(locked?'Unlock to edit':'Editing')+'</button>';
+      const complete='<button type="button" data-v-action="menu-done" aria-pressed="'+locked+'" '+(locked||!canLock?'disabled':'')+'>'+icon('lock')+(locked?'Menu complete':'Complete menu')+'</button>';
+      const hint=locked?'':canLock?'Completing your menu sends prices and visit times to Money.':'Save a treatment with a price and visit time to complete your menu.';
+      return '<div class="tm-mode"><div role="group" aria-label="Menu editing mode">'+edit+complete+'</div>'+(hint?'<small>'+hint+'</small>':'')+'</div>';
     }
     function finishedMenu(vision){
       const on=vision.myMenu?.completedOn, when=on&&host.fmt?host.fmt(on,'long'):'';
       return '<div class="mmv-content tm-menu tm-studio tm-done"><div class="tm-sheet is-final">'+plate(false)+printed(vision)+
-        '<div class="tm-seal">'+host.candle(true,'is-mini')+'<strong>Your opening menu</strong><small>'+(when?'Completed '+c.e(when):'Completed')+'</small></div></div>'+
-        modeSwitch(true,false)+'</div>';
+        '<div class="tm-seal">'+host.candle(true,'is-mini')+'<strong>Candle 02 · Menu complete</strong><small>'+(when?c.e(when)+' · ':'')+'Synced to Money'+'</small></div></div>'+
+        modeSwitch(true,false)+'<button type="button" class="tm-money-link" data-act="tab" data-v="money">View my numbers in Money →</button></div>';
     }
     /* Her working menu: the same sheet her clients would read, with her tools on it. Each category ends in a plus,
        a suggestion she can take or leave sits where it would land, packages are an optional last step, and there is one main button. */
@@ -208,36 +227,8 @@
       return '<aside class="mm-menu-receipt"><strong>Ready to build · '+qty(services.length,'service')+'</strong><span>'+services.map(s=>c.e(s.name)).join(' · ')+'</span><small>'+qty(snap.products,'product')+' and '+qty(snap.devices,'device')+' carried over.</small><button class="mmv-text" type="button" data-v-action="edit-review-services">← Back to Services</button></aside>'+view;
     }
     function inlineEditor(button,vision,redraw,existing){
-      if(vision.myMenu.locked || !host.canWrite())return;
-      const previous=root.document.querySelector('.tm-inline-form');
-      if(previous){previous.elements.name.focus();return;}
       const service=vision.services.find(s=>s.id===(existing?.service||button.dataset.vId));
-      if(!service)return;
-      const line=existing?button.closest('[data-menu-line]'):button;
-      const form=root.document.createElement('form');form.className='tm-inline-form';
-      const names=service.id==='skin'?['Signature Facial','Custom Glow Facial','Acne Reset']:[...new Set([...service.treatments.filter(t=>t.selected).map(t=>t.name),...service.treatments.map(t=>t.name),service.name])].slice(0,3);
-      form.innerHTML='<label>Treatment name<input name="name" type="text" maxlength="60" required autocomplete="off" value="'+c.e(existing?.label||'')+'"></label><div class="tm-name-chips">'+names.map(name=>'<button type="button" data-name="'+c.e(name)+'">'+c.e(name)+'</button>').join('')+'</div>'+
-        '<div class="tm-terms"><label>Price per visit<span><i>$</i><input name="amount" required type="number" inputmode="decimal" min="0" max="10000000" step=".01" value="'+(existing?.amount??'')+'"></span></label><label>Time per visit<span><input name="minutes" required type="number" inputmode="numeric" min="5" max="600" step="1" value="'+(existing?.minutes??'')+'"><i>min</i></span></label></div>'+
-        '<div class="tm-form-foot"><button type="button" class="mmv-text" data-cancel>Cancel</button><button type="submit" class="tm-quick-add">Save to menu</button></div>'+
-        (existing?'<button type="button" class="mmv-text" data-details>Treatment details &amp; add-ons</button>':'');
-      line.hidden=true;line.after(form);form.elements.name.focus();
-      const lock=root.document.querySelector('.tm-mode [data-v-action="menu-done"]'),lockWasDisabled=lock?.disabled;
-      if(lock)lock.disabled=true;
-      form.querySelector('[data-cancel]').onclick=()=>{form.remove();if(lock)lock.disabled=lockWasDisabled;line.hidden=false;button.focus();};
-      form.querySelectorAll('[data-name]').forEach(chip=>chip.onclick=()=>{form.elements.name.value=chip.dataset.name;form.elements.amount.focus();});
-      if(existing)form.querySelector('[data-details]').onclick=()=>onEdit({service:service.id,kind:'treatment',id:existing.id});
-      form.onsubmit=event=>{
-        event.preventDefault();
-        const name=form.elements.name.value.trim();
-        if(!name){form.elements.name.focus();return;}
-        const patch={name,amount:form.elements.amount.valueAsNumber,minutes:form.elements.minutes.valueAsNumber,status:'ready'};
-        if(existing)patch.id=existing.id;
-        else Object.assign(patch,{service:service.id,kind:'treatment',approaches:service.approaches.chosen,uses:(vision.collection.byService[service.id]?.items||[]).filter(i=>!i.unavailable).map(i=>i.id)});
-        const result=host.change(p=>host.G.setOffering(p,host.knowledge,patch,host.today()),true).vision;
-        const saved=result.offerings.find(o=>(existing?o.id===existing.id:!vision.offerings.some(old=>old.id===o.id)) && o.label===name && o.amount===patch.amount && o.minutes===patch.minutes);
-        if(!saved){host.toast('This treatment could not be saved. Check the fields and menu limit.');return;}
-        justAdded=saved.id;redraw();settle(root.document);
-      };
+      if(service)root.MMMenuDrawer.open(host,c,vision,service,existing,id=>{justAdded=id;redraw();settle(root.document);},()=>onEdit({service:service.id,kind:"treatment",id:existing.id}));
     }
     function add(vision,redraw,customOnly=false){
       const services=options(vision), e=c.e;
