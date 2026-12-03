@@ -59,13 +59,14 @@
       const parts=o.includes.map(p=>p.qty+' × '+c.e(vision.offerings.find(item=>item.id===p.offering)?.label||'Missing menu item')).join(' · ');
       const extras=o.uses.filter(r=>r.role==='optional').map(r=>'<li>Optional · '+c.e(r.upgrade?.name||r.name||'Missing item')+(r.upgrade?.amount!=null?' <b>+'+c.money(r.upgrade.amount)+'</b>':'')+'</li>').join('');
       const flags=owner?[o.missing?'Review missing items':'',o.status==='draft'?'Draft':'',o.amount==null?'Price to set':''].filter(Boolean).map(f=>'<span>'+f+'</span>').join(''):'';
+      const grip=owner?'<button type="button" class="tm-grip" data-menu-grip aria-label="Move '+title+'. Drag it, or use the up and down arrow keys"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></g></svg></button>':'';
       const edit=owner?'<button type="button" class="tm-edit" data-v-action="edit-offering" data-v-id="'+c.e(o.id)+'" aria-label="Edit '+title+'">'+icon('edit')+'</button>':'';
-      return '<article class="tm-entry tm-card" data-menu-line="'+c.e(o.id)+'">'+thumb+'<div class="tm-card-body">'+(kind||later?'<p class="tm-card-kind">'+c.e(kind)+(later?'<span class="tm-later">For later</span>':'')+'</p>':'')+
+      return '<article class="tm-entry tm-card'+(owner&&o.id===fresh?' tm-just-added':'')+'" data-menu-line="'+c.e(o.id)+'">'+thumb+'<div class="tm-card-body">'+(kind||later?'<p class="tm-card-kind">'+c.e(kind)+(later?'<span class="tm-later">For later</span>':'')+'</p>':'')+
         '<div class="tm-card-line"><h3>'+title+'</h3>'+(o.amount!=null?'<i aria-hidden="true"></i><strong>'+c.money(o.amount)+'</strong>':'')+'</div>'+
         '<div class="tm-card-rest"><div>'+(facts?'<p class="tm-card-meta">'+facts+'</p>':'')+
         (composite?'':tags(o.uses.filter(r=>r.role!=='optional'),o.service))+
         (parts?'<p class="tm-card-parts">'+parts+'</p>':'')+(extras?'<ul class="tm-card-extras">'+extras+'</ul>':'')+
-        (flags?'<p class="tm-card-flags">'+flags+'</p>':'')+'</div>'+edit+'</div></div></article>';
+        (flags?'<p class="tm-card-flags">'+flags+'</p>':'')+'</div>'+(owner?'<span class="tm-card-tools">'+edit+grip+'</span>':'')+'</div></div></article>';
     }
     function suggestions(vision){
       const result=[];
@@ -133,6 +134,56 @@
       finish();
     }
     let justAdded='';
+    /* Her own order (the founder, Build 56): a line she adds goes to the top of its section and is marked for a moment, and she
+       can drag a line, or move it with the arrow keys, to where she wants it. The order is kept on this device (menu:order);
+       the saved plan has no place for it yet. A line the order does not know is new, so it comes first, newest on top. */
+    /* The page is drawn anew when she comes back from the editor, so what was there before is remembered outside this drawing.
+       Her order is kept by the host as one line of text: the ids, in order, with commas between. */
+    const seen=root.__mmMenuSeen||(root.__mmMenuSeen={ids:null,fresh:'',at:0});
+    let fresh='';
+    const readOrder=()=>String(host.recall('menu:order')||'').split(',').filter(Boolean);
+    function sorted(list){
+      const order=readOrder(),at=new Map(order.map((id,i)=>[id,i]));
+      return list.map((o,i)=>({o,i})).sort((a,b)=>{
+        const x=at.has(a.o.id)?at.get(a.o.id):-1,y=at.has(b.o.id)?at.get(b.o.id):-1;
+        return x!==y?x-y:x===-1?b.i-a.i:a.i-b.i;
+      }).map(r=>r.o);
+    }
+    function keepOrder(){
+      const ids=Array.from(root.document.querySelectorAll('.tm-sheet [data-menu-line]'),el=>el.dataset.menuLine);
+      host.keep('menu:order',ids.join(','));
+    }
+    const lines=card=>Array.from(card.parentElement.children).filter(el=>el.matches('.tm-card'));
+    let drag=null;
+    root.document.addEventListener?.('pointerdown',ev=>{
+      const grip=ev.target.closest?.('[data-menu-grip]'),card=grip?.closest('.tm-card');
+      if(!card || (ev.button!=null && ev.button>0))return;
+      ev.preventDefault();drag={card,id:ev.pointerId,moved:false};card.classList.add('is-dragging');
+      try{grip.setPointerCapture(ev.pointerId)}catch(x){}
+    });
+    root.document.addEventListener?.('pointermove',ev=>{
+      if(!drag || ev.pointerId!==drag.id)return;
+      for(const other of lines(drag.card)){
+        if(other===drag.card)continue;
+        const r=other.getBoundingClientRect(),mid=r.top+r.height/2,after=!!(drag.card.compareDocumentPosition(other)&4);
+        if(after && ev.clientY>mid){other.after(drag.card);drag.moved=true}
+        else if(!after && ev.clientY<mid){other.before(drag.card);drag.moved=true}
+      }
+    });
+    const drop=ev=>{
+      if(!drag || ev.pointerId!==drag.id)return;
+      drag.card.classList.remove('is-dragging');if(drag.moved)keepOrder();drag=null;
+    };
+    root.document.addEventListener?.('pointerup',drop);root.document.addEventListener?.('pointercancel',drop);
+    root.document.addEventListener?.('keydown',ev=>{
+      const grip=ev.target.closest?.('[data-menu-grip]'),card=grip?.closest('.tm-card');
+      if(!card || !['ArrowUp','ArrowDown'].includes(ev.key))return;
+      ev.preventDefault();
+      const all=lines(card),i=all.indexOf(card),to=all[i+(ev.key==='ArrowUp'?-1:1)];
+      if(!to)return;
+      if(ev.key==='ArrowUp')to.before(card);else to.after(card);
+      keepOrder();grip.focus();
+    });
     /* After she adds a suggestion, show her where it went: its place in her menu, with the new card marked for a moment. */
     function settle(scope){
       if(!justAdded)return;
@@ -164,7 +215,7 @@
     const heading=title=>'<div class="tm-cat-head"><h2>'+c.e(title)+'</h2></div>';
     /* The menu as print: every ready service by category, then add-ons, bundles and packages. No tools on it. */
     function printed(vision){
-      const listed=vision.offerings.filter(ready);
+      const listed=sorted(vision.offerings.filter(ready));
       const groups=options(vision).map(s=>[s.name,listed.filter(o=>o.service===s.id&&o.kind==='treatment')]);
       groups.push(['Add-ons',listed.filter(o=>o.kind==='enhancement')],['Bundles',listed.filter(o=>o.kind==='bundle')],['Packages',listed.filter(o=>o.kind==='package')]);
       return groups.filter(([,items])=>items.length).map(([name,items])=>'<section class="tm-cat">'+heading(name)+items.map(o=>card(o,vision,false)).join('')+'</section>').join('');
@@ -184,7 +235,11 @@
     /* Her working menu: the same sheet her clients would read, with her tools on it. Each category ends in a plus,
        a suggestion she can take or leave sits where it would land, packages are an optional last step, and there is one main button. */
     function studio(vision){
-      const e=c.e,listed=vision.offerings,recs=suggestions(vision);
+      const e=c.e,listed=sorted(vision.offerings),recs=suggestions(vision);
+      const ids=listed.map(o=>o.id);
+      const added=seen.ids?ids.find(id=>!seen.ids.includes(id))||'':'';seen.ids=ids;
+      if(added){seen.fresh=added;seen.at=Date.now();if(!justAdded)justAdded=added}else if(Date.now()-seen.at>2600)seen.fresh='';
+      fresh=seen.fresh;
       const of=(...kinds)=>listed.filter(o=>kinds.includes(o.kind));
       const treatments=of('treatment'),sets=of('bundle','package'),addons=of('enhancement');
       const services=options(vision),canFinish=vision.offerings.some(ready);

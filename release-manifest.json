@@ -16,6 +16,30 @@
   },
   "builds": [
     {
+      "build": 56,
+      "date": "2026-12-02",
+      "by": "Claude",
+      "title": "My Menu keeps your order",
+      "review": "founder",
+      "engine": "1.7.27",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.16",
+      "whatsNew": [
+        "A service you add goes to the top of its section and is highlighted for a moment, whether you take a suggestion or build your own.",
+        "Each line on your menu has a small grip beside the pencil. Drag it to put your services in the order you want. The up and down arrow keys work too.",
+        "Your order shows on the client preview and on the finished menu."
+      ],
+      "toTest": [
+        "On My Menu, add a suggestion. It should land at the top of its section with a soft highlight.",
+        "Tap Add a service under Facials and save a new one. It should come back highlighted, above the others.",
+        "Hold the grip (six dots) on a line and drag it below another. Leave My Menu and come back. Your order should still be there.",
+        "Open Client preview. The services should be in your order, with no grips."
+      ],
+      "known": [
+        "Your order is kept on this device. On another phone or computer the menu shows its usual order."
+      ]
+    },
+    {
       "build": 55,
       "date": "2026-12-02",
       "by": "Claude",

@@ -1,5 +1,16 @@
 # Handoff log
 
+## Build 56 · Claude: My Menu keeps her order (the founder, December 2; no engine change)
+
+The founder on My Menu: once you add to the menu "it should go to the top and it should do the indicator", and the lines should be "drag and droppable".
+
+- `treatment-menu.js`: `sorted()` puts the menu's lines in her order. A line the order does not know is new, so it comes first in its section, newest on top. Used by the working sheet, the client preview and the finished menu.
+- The just-added marker now shows for a line saved from the editor too, not only for a quick add. The page is redrawn when she returns from the editor, so what was on the menu before is remembered on `root.__mmMenuSeen`.
+- Each line she owns has a grip (`[data-menu-grip]`) beside its pencil. Drag it (pointer events, works by touch) or use the up and down arrow keys. Lines move within their own section. No grip on the client preview or the finished menu.
+- The order is kept with `host.keep('menu:order', ids joined by commas)`. For that one key `companion.js` now keeps up to 6000 characters, not 120. It is on this device only: the saved plan has no order field, so another device shows the default order. Making it part of the plan is a plan format change, to agree first.
+- Sections stay in the order of her services. A new line goes to the top of its section, not above other sections.
+- No engine, guide or library change. 480 tests pass. Walked in a browser at 320, 375, 430, 946x834 and 1280x720.
+
 ## Build 54 · Ember guides the next service choice
 
 - Branch `chatgpt/ember-service-guidance` started from integrated Build 53, commit `47482c6`. Updated the Services screen and released the shared companion HTML after updating its asset version.

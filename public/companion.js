@@ -1662,7 +1662,7 @@
     keep: function (key, value) {
       if (typeof key !== 'string' || !/^[a-z][a-z0-9:_-]{0,40}$/.test(key)) return;
       if (value === undefined || value === null || value === '') delete ui.kept[key];
-      else if (Object.keys(ui.kept).length < 40 || key in ui.kept) ui.kept[key] = typeof value === 'number' || typeof value === 'boolean' ? value : String(value).slice(0, 120);
+      else if (Object.keys(ui.kept).length < 40 || key in ui.kept) ui.kept[key] = typeof value === 'number' || typeof value === 'boolean' ? value : String(value).slice(0, key === 'menu:order' ? 6000 : 120); /* her menu order is a list of ids, longer than a note */
       saveUi();
     },
     recall: function (key) { return Object.prototype.hasOwnProperty.call(ui.kept, key) ? ui.kept[key] : ''; },
