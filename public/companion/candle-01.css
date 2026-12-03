@@ -1386,3 +1386,16 @@ button.fd-filter-icon {flex:none;margin-left:auto;padding:0;cursor:pointer;borde
 .mm-vision-dock button:active {transform:translateY(1px);}
 .mm-saved-review .fa-world,.mm-saved-review .mm-edit-services,.mm-saved-review .mm-rule-card {scroll-margin-bottom:calc(145px + var(--safe-b,0px));}
 @media(min-width:800px){.mm-vision-dock {bottom:calc(90px + var(--safe-b,0px));}}
+/* Build 60: a yellow pencil beside the check on each chosen service, and on each thing in her saved vision. */
+.mmv-status-edit {position:absolute;right:58px;bottom:10px;display:grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid #dcc27a;border-radius:50%;background:#fbf1cf;color:#7a5b12;cursor:pointer;transition:transform .14s ease,background .14s ease;}
+.mmv-status-edit::after {content:'';position:absolute;inset:-4px;}
+.mmv-status-edit svg {width:18px;height:18px;}
+.mmv-status-edit:hover {background:#f6e7b4;border-color:#c9a94f;}
+.mmv-status-edit:active {transform:scale(.92);}
+.mmv-status-edit:focus-visible {outline:2px solid var(--mmv-deep);outline-offset:2px;}
+@media (min-width:701px) {.mmv-status-edit {right:64px;bottom:14px;width:40px;height:40px;}}
+.fa-done-row .fa-pick-edit {position:relative;right:auto;bottom:auto;flex:none;margin-left:auto;align-self:center;}
+.fa-done-row > span:nth-child(2) {min-width:0;flex:1;}
+@media (prefers-reduced-motion:reduce) {.mmv-status-edit {transition:none;}}
+/* On narrow phones the pencil sits above the check, so it never covers her timing. */
+@media (max-width:379px) {.mmv-status-card > .mmv-status-edit {top:10px;bottom:auto;right:12px;width:34px;height:34px;}.mmv-status-card:has(> .mmv-status-edit) .mmv-status-detail strong {padding-right:40px;}}

@@ -39,7 +39,9 @@
         (does?'<small class="fa-pick-does">'+c.e(does)+'</small>':'')+
         (p.supplyNotes||[]).map(s=>'<small class="fa-pick-does">Supply to plan for · '+c.e(s.name)+(s.package?'. '+c.e(s.package):'')+'</small>').join('')+(p.unavailable?'<small>Unavailable</small>':'')+
         vision.offerings.filter(o=>(p.usedBy||[]).includes(o.id)).map(o=>'<small>Used by '+c.e(o.label)+'</small>').join('')+(flag?'<button type="button" class="mm-state-check" data-v-action="review-requirements" data-v-id="'+c.e(serviceId)+'">Check state rules →</button>':'')+'</span>';
-      if(finished)return '<li class="fa-done-row" title="'+c.e(name)+'">'+body+'</li>';
+      /* A pencil on each thing in her saved vision opens the service where that thing lives, on its brand and type. */
+      const pencil=serviceId?'<button type="button" class="mmv-status-edit fa-pick-edit" data-v-action="edit-pick" data-v-id="'+c.e(serviceId)+'" data-brand="'+c.e(p.brand||'')+'" data-type="'+c.e(p.kind==='system'?'device':p.category||'')+'" data-part="'+c.e(p.part||'')+'" aria-label="'+c.e('Edit '+name)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h3.2L18.6 8.6a1.8 1.8 0 0 0 0-2.5l-.7-.7a1.8 1.8 0 0 0-2.5 0L5 15.8V19Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m13.8 7 3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>':'';
+      if(finished)return '<li class="fa-done-row" title="'+c.e(name)+'">'+body+pencil+'</li>';
       const manage=p.kind==='system' && !['shortlisted','preferred'].includes(p.state);
       return '<li class="fa-swipe" data-pick-id="'+c.e(p.id)+'" title="'+c.e(name)+'">'+swipeContent(c,p.id,name,body,manage?'manage-device':'remove-vision-pick',manage)+'</li>';
     }

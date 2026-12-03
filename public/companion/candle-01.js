@@ -624,6 +624,20 @@ layer.addEventListener('click',ev=>{
   sheet.querySelector('[data-adjust="items"]').onclick=()=>host.closeThen(sheet,()=>{adjustingService=id;openService(id)});
   return;
  }
+ if(cmd==='edit-pick'){
+  const service=M.vision().services.find(s=>s.id===id && s.inVision);
+  if(!service || !host.canWrite())return;
+  adjustingService=id;
+  const brand=b.dataset.brand||'',type=b.dataset.type||'';
+  if(id==='skin' && workspace && facial && filter.path){
+   filter.shelf=type==='device'?'equipment':'skincare';filter.brand=type==='device'?'':brand;filter.category=type==='device'?'':type;filter.batch=1;
+   paint('facialDiscovery',id);
+  }else{
+   serviceFilter.brand=brand;serviceFilter.kind=b.dataset.part && b.dataset.part!==id?b.dataset.part:'';
+   openService(id);
+  }
+  root.scrollTo?.(0,0);return;
+ }
  if(cmd==='world-add'){
   /* From her vision, straight to what that service can use. */
   openService(id);return;

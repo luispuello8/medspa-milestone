@@ -1,5 +1,16 @@
 # Handoff log
 
+## Build 60 · Claude: a pencil on finished things (the founder, December 3; no engine change)
+
+The founder on Build 58: after saving his vision and adding a fourth service, the Services list felt locked onto the new one ("3 of 4"); he could not see how to reopen Facials. He asked for a yellow pencil, then corrected my first reading: never at the beginning, only once the vision is done.
+
+The rule (his): going forward is the one Ember button. Edit tools appear only where something is finished, and they open the exact thing.
+
+- `facial-draft.js`: each item in the saved vision has a yellow pencil (`edit-pick`). It opens that service's Discover on the item's brand and type (Facials on its shelf, brand and category; other services on brand and kind), with Back to my vision.
+- `candle-01-views.js`: on "What would you love to offer?" a chosen service shows a pencil beside its check only when `v.saved`. A first-time owner sees none. On phones under 380 wide the pencil sits above the check.
+- `candle-01.js`: the `edit-pick` handler. Adjust, the dock from Build 59 and the progress button are unchanged.
+- 483 tests pass. Walked at 390 wide; card layout checked at 320, 344, 360, 430, 946x834 and 1280x720.
+
 ## Build 59 · Saved vision actions
 
 The saved Services screen has a sticky menu handoff with Ember and a secondary action that scrolls and moves focus to the saved list. Selecting either uses the existing plan. Engine 1.7.29, guide 23, library 17 and plan format 6. ChatGPT updated and released the shared companion entry point.

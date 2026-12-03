@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 60,
+      "date": "2026-12-03",
+      "by": "Claude",
+      "title": "A pencil to change what you chose",
+      "review": "founder",
+      "engine": "1.7.29",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "On your saved vision, each product and device has a yellow pencil. Tap it to go straight to that item in its service, on its brand.",
+        "After your vision is saved, each service you chose on the Services list has a yellow pencil beside its check, so you can reopen Facials or any other service.",
+        "Before your vision is saved there are no pencils. The plum button leads you forward."
+      ],
+      "toTest": [
+        "Open your saved vision. Tap the pencil on a Facials product. You should land in Facials on that brand. The button should say Back to my vision.",
+        "Tap Add or edit services. Each chosen service should show a yellow pencil beside the check. Tap the one on Facials.",
+        "Add a new service. The button counts it, and the pencils on your finished services still work."
+      ],
+      "known": []
+    },
+    {
       "build": 59,
       "date": "2026-12-03",
       "by": "ChatGPT",
