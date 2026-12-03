@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 66,
+      "date": "2026-12-03",
+      "by": "Claude",
+      "title": "Brands on each menu line",
+      "review": "founder",
+      "engine": "1.7.31",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Each treatment on My Menu names the brands that go into it in one tag, for example Hands-on · Circadia & Face Reality."
+      ],
+      "toTest": [
+        "With products from two brands in your Facials vision, add a treatment on My Menu. Its top line should name both brands."
+      ],
+      "known": [
+        "The rest of the new My Menu design (slide-up builder, series, enhancements) is not built yet."
+      ]
+    },
+    {
       "build": 65,
       "date": "2026-12-03",
       "by": "ChatGPT",

@@ -52,7 +52,11 @@
       const count=o.includes.reduce((n,p)=>n+(p.qty||1),0);
       const same=(x,y)=>String(x||'').trim().toLowerCase()===String(y||'').trim().toLowerCase();
       const ways=(group?.approaches?.available||[]).length>1 && o.approaches.length===1?group.approaches.available.filter(w=>w.id===o.approaches[0]).map(w=>w.name):[];
-      const kind=[composite?(o.kind==='package'?'Package':'Bundle'):o.kind==='enhancement'?'Add-on':o.visitName&&!same(o.visitName,o.label)?o.visitName:'',...(composite?[]:ways)].filter(Boolean).join(' · ');
+      /* The brands that go into it, rolled up into one tag (the founder's menu mockup, Build 66): "Circadia & Face Reality".
+         Each product is still kept on the line itself, so Money sees every one. */
+      const makers=composite?[]:[...new Set(o.uses.filter(r=>r.role!=='optional' && !r.missing && r.brandName).map(r=>r.brandName))];
+      const rollup=makers.length>3?makers.slice(0,2).join(', ')+' & '+(makers.length-2)+' more':makers.length>1?makers.slice(0,-1).join(', ')+' & '+makers.at(-1):makers[0]||'';
+      const kind=[composite?(o.kind==='package'?'Package':'Bundle'):o.kind==='enhancement'?'Add-on':o.visitName&&!same(o.visitName,o.label)?o.visitName:'',...(composite?[]:ways),rollup].filter(Boolean).join(' · ');
       /* A service she keeps for later still shows on her menu, with its price, and says so (the founder, Build 51). */
       const later=!composite && group?.inVision && group.intent==='later';
       const facts=[o.minutes!=null?o.minutes+' min':'',composite?count+(o.kind==='package'?' visit':' part')+(count===1?'':'s'):o.kind==='treatment'?'1 visit':''].filter(Boolean).join(' · ');

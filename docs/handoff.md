@@ -1,5 +1,14 @@
 # Handoff log
 
+## Build 66 · Claude: brands rolled up on each menu line (the founder's My Menu mockups, December 3; no engine change)
+
+The founder sent four My Menu mockups and a brief (visual slide-up treatment builder, Single visit or Package / Series, brand filter over a one-row picker from her vision, enhancement tiles with a shared block or a collapsible pill for 4+, Editing | Complete menu, Candle 02, Money sync). This build is the first slice only, the one that needs no decision.
+
+- `treatment-menu.js` `card()`: the kind line of a treatment ends with the brands that go into it, rolled up: "Hands-on · Circadia & Face Reality". Optional add-ons and missing items are not counted. More than three brands reads "A, B & 2 more". Each product stays on the line's `uses`, so Money still sees every one.
+- Nothing else on My Menu changed: Build 58's inline treatment form, the type tags, Editing | Lock menu and the banner are as they were.
+- Still to agree with the founder before building: a series on a treatment (today a package is its own line holding existing treatments), where "show as shared enhancements" is stored, and what the "look" cards are (we hold no treatment names of our own to offer beyond the library's types).
+- 484 tests pass. Checked at 320, 390 and 1280 wide.
+
 ## Build 65 · Complete the vision before My Menu
 
 Building a vision opens the review. Explicit completion lights Candle 01 and records the vision lock in the plan. The ceremony continues to My Menu after seven seconds, with controls to continue immediately or stay. A completed vision opens read-only. Unlock restores its service and product edits, with a separate action to relock. Older saved visions keep their picks and can complete the new handoff. Integrated with Build 64’s hybrid steps. Engine 1.7.31 uses the existing plan blanks map, independent of the menu lock. ChatGPT updated and released the shared companion entry point.
