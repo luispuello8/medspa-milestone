@@ -286,3 +286,38 @@ December 3. I read the [execution report](../connected-launch-execution.md) and 
 3. **The equal-mix illustration is an assumption.** The rule in force is "her own numbers in, nothing assumed". Alternative that assumes nothing: until she gives a mix, show break-even as a range, from "if every visit were your highest-priced treatment" to "if every visit were your lowest-priced". Founder's choice between the labeled equal mix and the range.
 
 **My first deliverable when the founder says go (Gate A):** the synthetic saved plan and the exact shapes of `guide.money.setup`, `guide.money.monthly` and `guide.money.visit`, with the expected values for locked, editing, Considering and For later.
+
+## 13. The three points, as ChatGPT answered them, and the first proof
+
+December 3. ChatGPT's answers to section 12. Claude agrees with all three. **They take effect on the founder's word**; until then nothing is built.
+
+1. **A break-even range until she gives a visit mix.** The range runs over what each treatment *leaves* after its per-visit supplies, not over its price: a higher-priced treatment can leave less toward rent than a lower-priced one. When she enters the visits she expects to deliver, Money shows one estimate. When a supply cost is missing, Money names the number that would sharpen the result. This replaces the equal-mix illustration and the price-only range in section 12.
+2. **Sourced estimates may pre-fill planned costs.** Only where the library has a recent, applicable professional price for something she selected. Shown with the amount, the source, the date and the word Estimate. Her own quote or receipt always takes precedence. What only she can know (her suite deposit) reads **Amount needed** until she has a figure. The mockup's dollar amounts stay in tests. This closes section 5, first row, and decision 2.
+3. **Ownership is unchanged.** ChatGPT researches and builds the screens. Claude verifies and publishes the research, owns the engine, and supplies the test plan and the exact Money fields.
+
+**The first proof (Gate B's first slice), small enough to judge in one minute**
+
+| She does | She sees |
+| --- | --- |
+| Opens Money with a finished menu | Her eligible treatments and the break-even range |
+| Moves a service to Considering | Its treatments leave the opening projection |
+| Unlocks her menu | "Finish editing My Menu to update your numbers." Paid and planned costs stay visible |
+| Locks it again after a price change | The revised result, once |
+| Throughout | Every paid expense is unchanged |
+
+**The read for that proof: `guide.money.visit`** (new; existing fields are untouched, so Services and My Menu do not change)
+
+| Field | Meaning |
+| --- | --- |
+| `state` | `'ready'`, `'editing'` (menu unlocked), `'none'` (no finished menu yet) or `'incomplete'` (locked, but no eligible treatment has a price) |
+| `message` | The one sentence for `editing`, `none` and `incomplete`; empty when ready |
+| `treatments[]` | Eligible treatments only: `{ id, name, serviceId, amount, visits, perVisit, supplies, leaves, missing[] }`. `visits` is 1, or the count for a series; `perVisit` is `amount / visits`. `supplies` is her per-visit supply cost when every product in it has a known professional price and yield, else `null`; `leaves` is `perVisit - supplies`, or `null`. `missing[]` names what is unknown |
+| `excluded[]` | `{ id, name, reason }` with reason `'considering'`, `'later'`, `'unpriced'` or `'missing-product'`, so the screen can say why something is not counted |
+| `fixedMonthly` | Her monthly fixed costs from her own entries and accepted estimates, or `null` when none are known |
+| `range` | `{ low, high }`, each `{ treatmentId, leaves, visitsPerMonth, visitsPerWeek }`: break-even if every visit were the treatment that leaves the least, and the most. `null` when `fixedMonthly` or every `leaves` is unknown. A treatment that leaves nothing or less has no break-even and is reported in `sharpen[]` |
+| `mix` | `null` until she enters expected visits; then `{ visits, perVisit, leaves, breakEvenPerMonth, breakEvenPerWeek }` |
+| `sharpen[]` | The inputs that would narrow the result, most useful first: `{ kind: 'supply-cost', 'fixed-cost' or 'mix', ref, label }` |
+
+**Eligibility, one rule:** the menu is locked; the offer is a ready treatment with a price and a length; its service is in her vision with intent Opening. Enhancements add revenue only inside a mix and never add a visit.
+
+**Tests Claude writes first:** the five-visit fixture ($80 single twice, a $270 three-visit series, a $20 enhancement: $450, five visits, $90 a visit); the same plan with the service at Considering (nothing eligible, `excluded` says why); unlocked (`editing`, no range); relocked after a price change (new values); and `money.actualPaid` identical in all four.
