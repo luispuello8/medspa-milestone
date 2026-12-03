@@ -16,6 +16,39 @@
   },
   "builds": [
     {
+      "build": 50,
+      "date": "2026-12-02",
+      "by": "Claude",
+      "title": "Your menu looks like a real menu, and finished things look finished",
+      "review": "founder",
+      "engine": "1.7.24",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.16",
+      "whatsNew": [
+        "My Menu is now one menu sheet with your practice name on top. Type your name right on it.",
+        "Each service reads like a printed menu line: name, price, time, one visit, and tags for what goes into it (Cleanser, Enzyme mask, Hydrodermabrasion device). Product names no longer show on the menu.",
+        "Each category ends in a round plus to add a service. Add to My Menu is under Packages.",
+        "A category with nothing in it, like Laser, shows only when you have a machine, products or a service for it.",
+        "A completed menu shows as the finished menu, with the lit candle and one Unlock to change.",
+        "After Candle 01 is lit, My service vision shows as finished too, with one Unlock to change."
+      ],
+      "toTest": [
+        "Open My Menu. Type your practice name at the top of the sheet.",
+        "Tap Add to menu on the suggestion. Watch where it lands, and read the line: price, time, tags.",
+        "Tap the round plus under Facials and create one of your own.",
+        "Tap Complete my menu, then See my menu. It should look like a finished menu. Tap Unlock to change and check your tools come back.",
+        "Tap Build My Vision from Services. It should look finished. Tap Unlock to change, then Done changing.",
+        "Do the same on your phone."
+      ],
+      "known": [
+        "A service has no written description yet. The tags and the kind of treatment stand in for it. Tell Claude if you want a line you write yourself.",
+        "Kits, bundles and supplies do not make tags, so a service built only from those shows no tags.",
+        "The finished vision is a look, not a lock: adding from a Discover screen still works.",
+        "From your mockup, not built yet: Add to a package and Add add-ons inside the service editor.",
+        "Changing the career path you chose in the assessment from the Services list is not built yet."
+      ]
+    },
+    {
       "build": 49,
       "date": "2026-12-02",
       "by": "Claude",

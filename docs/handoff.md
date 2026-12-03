@@ -11,6 +11,26 @@
 
 
 
+
+## Build 50 · Claude: her menu reads like a real menu, and finished things look finished (the founder, December 2)
+
+The founder's notes on My Menu and My service vision, in his words: Add to My Menu "should be below packages"; "if you dont have a laser machine or a service then it should not appear"; the added service should land in "the beautiful layout that looks like a real med spa menu", tagged by what goes in it instead of "throwing the product in the signature facial"; and "you forgot to finish dream and make it look elegant with unlock ... after a candle is lit". His frame for the product: **Services is the vision, My Menu is the reality, Money is the foundation, everything else is pillars.** "The function and luxury have to go hand in hand."
+
+**My Menu is one sheet (`treatment-menu.js`, `treatment-menu.css` block "Build 50").** Her working menu, the client preview and the completed menu are the same sheet (`.tm-sheet`); only the tools differ.
+
+- `plate()`: her practice name on top with "Treatment Menu". While she works it is a field (`data-v-field="practice"`, saved by the existing handler in `candle-01.js`); in print it is text.
+- `card()` is now the only menu line (the old `row()` is gone): kind of treatment in small caps (`visitName`, and the approach when the service has two), name, dotted leader, price, "60 min · 1 visit", then `tags()`.
+- `tags()`: what goes into a service by type (Cleanser, Enzyme mask, Hydrodermabrasion device), never by product name. It reuses `typeOf` from `facial-draft.js` (now exported) and the catalog's product kind (`host.discover`, cached per service). Only client-facing types show (`menuTypes`); kits, bundles, supplies and training stay off the menu. The suggestion card uses the same tags.
+- Each category ends in a round plus ("Add a service", "Add a package"). The counts strip is gone; the sheet shows it.
+- An empty category shows only when she has something to build it from: a service, a suggestion, or equipment or products chosen for it. It stays reachable from Add to My Menu. Add to My Menu sits under the sheet (so under Packages), then Complete my menu.
+- `finishedMenu()`: a completed menu is print only, with the lit candle, "Your opening menu · Completed <date>", and one "Unlock to change" row. No pencils, plus rows, tip or client-preview toggle.
+
+**My service vision, finished (`facial-draft.js` `menu()`, `candle-01.css` block "Build 50").** When her vision is saved (Candle 01 lit) the page shows what she created and nothing to operate: no Change, no crosses, no plus rows, no "Add another service". "Unlock to change" (`vision-unlock`) brings the tools back with a "Done changing" row (`vision-lock`). The unlocked state is a variable in `candle-01.js` (`visionOpen`); it is presentation only and resets on reload and on Open my dream menu. The engine is unchanged: her vision was never locked in the plan, and adding from Discover still works.
+
+**Not built, and why.** A written description per service ("what the treatment is" in her own words) needs a new field on an offering, which is a plan format change; the tags and treatment kind stand in for now. Say if you want the field.
+
+Checked in a browser at 320, 344, 360, 390, 412, 430, 946x834 and 1280x720: no sideways scroll, tap targets 34 px or more, the editor walk from Build 49 still passes. No engine change.
+
 ## December 2 · Claude: Build 49 is on the app; the website leads to the app (the founder)
 
 The founder: "publish it and connect it to the landing page, after they complete it it is still going to the old build. I will test. Publish everywhere, app and test."

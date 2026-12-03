@@ -1275,3 +1275,27 @@ button.fd-filter-icon {flex:none;margin-left:auto;padding:0;cursor:pointer;borde
 @media (min-width:900px) and (max-width:1099px) {
   .fa-one .fa-part > .tm-role {grid-column:1/-1;grid-row:2;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:3px 0 1px 32px;}
 }
+
+/* ==== Build 50: a saved vision looks finished, with one quiet way to unlock it ==== */
+.fa-finished .fa-lit {display:inline-flex;align-items:center;gap:8px;color:#9a6a3c;}
+.fa-finished .fa-lit .c-candle {width:16px;height:26px;margin-top:-6px;}
+.fa-finished .fa-world {gap:0;padding:18px 18px 8px;border-color:#e6d6c4;background:linear-gradient(180deg,#fffdf9,#fdf7f0);box-shadow:0 20px 40px -28px #6b3f4d66;}
+.fa-finished .fa-world + .fa-world {margin-top:16px;}
+.fa-done-head {display:flex;align-items:center;gap:14px;padding-bottom:12px;}
+.fa-done-head > .mmv-picture {flex:none;width:64px;height:64px;border-radius:50%;box-shadow:0 0 0 1px #e6d3c4,0 0 0 4px #fff8f1;}
+.fa-done-head > span {display:grid;gap:2px;min-width:0;}
+.fa-done-head small {color:#a06a7c;font:700 10.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;}
+.fa-done-head strong {color:var(--mmv-deep);font:500 clamp(22px,5.6vw,26px)/1.15 var(--serif);overflow-wrap:anywhere;}
+.fa-done-head em {color:var(--ink-2);font:italic 400 15px/1.35 var(--serif);}
+.fa-finished .fa-world-items {border-top-color:#eadccf;}
+.fa-finished .fa-world-items > li:last-child {border-bottom:0;}
+.fa-done-row {display:flex;align-items:flex-start;gap:12px;min-height:64px;padding:12px 0;}
+.fa-done-row > span:last-child {min-width:0;}
+.fa-cart-lines .fa-unlock {display:flex;align-items:center;gap:12px;width:100%;margin:16px 0 0;padding:12px 14px;border:1px solid #e4d7c8;border-radius:16px;background:#fffdf9;color:var(--mmv-deep);text-align:left;cursor:pointer;}
+.fa-unlock:hover {background:#f9f0ee;}
+.fa-unlock .fa-lock-icon {flex:none;box-sizing:content-box;width:19px;height:19px;padding:10px;border-radius:50%;background:#f8edf0;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.fa-unlock > span {flex:1;min-width:0;display:grid;gap:2px;}
+.fa-unlock strong {font:650 15px/1.3 var(--sans);}
+.fa-unlock small {color:var(--ink-2);font:400 13px/1.4 var(--sans);}
+.fa-unlock > i {color:#a58894;font:400 22px/1 var(--sans);font-style:normal;}
+.fa-unlock:focus-visible {outline:2px solid var(--mmv-deep);outline-offset:2px;}

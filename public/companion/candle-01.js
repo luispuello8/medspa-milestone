@@ -137,6 +137,8 @@ function visionWorld(v){
  return [inVision.map(s=>({service:s,items:withKind(s.id)})),Object.keys(v.collection.byService).filter(sid=>!ids.has(sid)).flatMap(withKind)];
 }
 let visionReturn=null;
+/* A saved vision shows as finished until she unlocks it to change something (Build 50). */
+let visionOpen=false;
 function visionButton(id){
  return '<button type="button" class="mmv-vision-pill" data-open-vision aria-label="Build My Vision" aria-describedby="'+id+'"><img src="/images/ember/default.svg" alt="" width="33" height="35"><span>Build My Vision</span><span id="'+id+'" data-vision-count role="status"></span></button>';
 }
@@ -211,7 +213,7 @@ function paint(next,id,back=false,keepScroll=false){
     litId:'menu',brand:'/images/medspa-milestone-header.png',kicker:'Candle 01 complete',heading:'Your vision is saved.',
     description:'Let’s turn your picks into services your clients can book.',road:host.logic.road(host.guide()),guided:true,
     actions:C.action('Open My Menu','open-menu','',{primary:true})+C.action('Maybe later','pause','',{text:true})
-   }):stage==='offerings'?root.MMFacialDraft.menu(v,C,...visionWorld(v)):stage==='facialApproach'?facial.approach():
+   }):stage==='offerings'?root.MMFacialDraft.menu(v,C,...visionWorld(v),{open:visionOpen,candle:host.candle(true,'is-mini')}):stage==='facialApproach'?facial.approach():
    stage==='facialDiscovery'?facial.discovery(v,filter):stage==='discover'?facial.serviceDiscovery(v,active,serviceFilter):V.render(stage,v,active,productBrand,modelId,reviewSection,!!collectionEdit,selectionWorkspace);
  if(same&&keepScroll){
   const top=page.scrollTop,rail=page.querySelector('.mmv-rail'),left=rail?.scrollLeft||0,focus=root.document.activeElement;
@@ -489,7 +491,12 @@ layer.addEventListener('click',ev=>{
   filter.category=id;filter.batch=1;redraw();
   page.querySelector('.fd-type-options [aria-pressed=true]')?.focus({preventScroll:true});return;
  }
- if(cmd==='open-menu'){leaveCeremony();exitWorkspace(()=>host.showTab('myMenu'));return}
+ if(cmd==='vision-unlock'||cmd==='vision-lock'){
+  visionOpen=cmd==='vision-unlock';redraw();root.scrollTo?.(0,0);
+  if(visionOpen)host.toast('Unlocked. Change anything you like.');
+  page.querySelector(visionOpen?'[data-v-action="vision-lock"]':'[data-v-action="vision-unlock"]')?.focus({preventScroll:true});return;
+ }
+ if(cmd==='open-menu'){visionOpen=false;leaveCeremony();exitWorkspace(()=>host.showTab('myMenu'));return}
  if(cmd==='vision-return'){
   const origin=visionReturn;visionReturn=null;
   paint(origin?.stage||'define',origin?.active||'',true);
@@ -876,7 +883,7 @@ layer.addEventListener('change',ev=>{
  }
  if(field==='practice'){
   // Saved as she leaves the field. The cover follows without redrawing, so her place on the page is kept.
-  const saved=M.name(value);input.value=saved;const heading=page.querySelector('.mmv-head>p:last-child');if(heading)heading.textContent=saved||'Your opening menu and future ideas.';return
+  const saved=M.name(value);input.value=saved;if(stage==='myMenu'){if(saved)host.toast('Your menu now carries your name.');return}const heading=page.querySelector('.mmv-head>p:last-child');if(heading)heading.textContent=saved||'Your opening menu and future ideas.';return
  }
  if(field==='other'){
   const x=M.find(M.vision(),id);if(!x)return;

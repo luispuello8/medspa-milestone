@@ -22,9 +22,13 @@
     const key=p.category||p.productKind||'';
     return {key:key||'product',label:typeNames[key]||(p.custom?'Your product':'Product')};
   }
-  function menu(vision,c,world,other=[]){
+  const lockIcon='<svg viewBox="0 0 24 24" aria-hidden="true" class="fa-lock-icon"><path d="M8 11V8a4 4 0 0 1 8 0v3M6.5 11h11a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 18.5v-6A1.5 1.5 0 0 1 6.5 11Z"/></svg>';
+  /* Once Candle 01 is lit her vision is a finished thing (the founder, Build 50): no Change, no crosses, no plus rows,
+     only what she created, with one quiet way to unlock it. `state.open` is true while she has it unlocked. */
+  function menu(vision,c,world,other=[],state={}){
     const services=vision.services.filter(s=>s.inVision);
     const count=world.reduce((n,w)=>n+w.items.length,0)+other.length;
+    const finished=vision.saved && !state.open;
     let usesIllustration=false;
     function pickRow(p){
       const name=p.name||'Unavailable item',type=typeOf(p);
@@ -33,12 +37,16 @@
       const body='<span class="fa-pick-thumb" aria-hidden="true">'+c.pic(p)+'</span><span><small class="fa-pick-type" data-type="'+c.e(type.key)+'"><b>'+c.e(type.label)+'</b>'+(p.brandName?' · '+c.e(p.brandName):'')+'</small><strong>'+c.e(name)+'</strong>'+
         (does?'<small class="fa-pick-does">'+c.e(does)+'</small>':'')+(p.unavailable?'<small>Unavailable</small>':'')+
         vision.offerings.filter(o=>(p.usedBy||[]).includes(o.id)).map(o=>'<small>Used by '+c.e(o.label)+'</small>').join('')+'</span>';
+      if(finished)return '<li class="fa-done-row" title="'+c.e(name)+'">'+body+'</li>';
       const manage=p.kind==='system' && !['shortlisted','preferred'].includes(p.state);
       return '<li class="fa-swipe" data-pick-id="'+c.e(p.id)+'" title="'+c.e(name)+'">'+swipeContent(c,p.id,name,body,manage?'manage-device':'remove-vision-pick',manage)+'</li>';
     }
     const blocks=world.map(({service:s,items})=>{
       const choices=s.treatments.filter(t=>t.selected).map(t=>t.name);
       const intent={open:'Opening with',considering:'Considering',later:'For later'}[s.intent];
+      if(finished)return '<section class="fa-world fa-world-done" data-world="'+c.e(s.id)+'"><div class="fa-done-head">'+c.pic(s)+'<span><small>'+c.e(intent||'In my vision')+'</small><strong>'+c.e(s.name)+'</strong>'+(choices.length?'<em>'+c.e(choices.join(' · '))+'</em>':'')+'</span></div>'+
+        (s.confirmation==='outside'?'<p class="fa-world-scope">You recorded that this is outside your current scope. Confirm you are eligible before offering it.</p>':'')+
+        (items.length?'<ul class="fa-world-items">'+items.map(pickRow).join('')+'</ul>':'')+'</section>';
       const body='<button type="button" class="fa-service-summary" data-v-action="status" data-v-id="'+c.e(s.id)+'" aria-label="'+c.e(s.name+': '+(intent||'')+'. Change')+'">'+c.pic(s)+'<span><strong>'+c.e(s.name)+'</strong><small>'+c.e([intent,...choices].filter(Boolean).join(' · '))+'</small></span><span class="fa-cart-edit">Change</span></button>';
       return '<section class="fa-world" data-world="'+c.e(s.id)+'"><div class="fa-swipe fa-service-pick">'+swipeContent(c,s.id,s.name,body,'remove-vision-service')+'</div>'+
         (s.confirmation==='outside'?'<p class="fa-world-scope">You recorded that this is outside your current scope. Confirm you are eligible before offering it.</p>':'')+
@@ -53,16 +61,23 @@
       ? '<button type="button" class="mmv-primary fa-dream-button" data-v-action="'+(vision.saved?'open-menu':'complete')+'"><img src="/images/ember/default.svg" alt="" width="26" height="28">'+(hasMenu?'Open my dream menu':'Create my dream menu')+'</button>'
       : c.action('Choose a service','define','',{primary:true});
     const plural=(n,word)=>n+' '+word+(n===1?'':'s');
+    const dream='<aside class="fa-cart-summary fa-dream"><img class="fa-dream-ember" src="/images/ember/celebrate.svg" alt="" width="84" height="91">'+
+      '<h2>'+(hasMenu?'Your dream menu is waiting.':'Your dream is taking shape.')+'</h2>'+
+      '<p>'+c.e(plural(services.length,'service')+(count?' and '+plural(count,'pick')+' to bring '+(services.length===1?'it':'them')+' to life':''))+'. '+(hasMenu?'Ember kept your menu where you left it.':'When it feels right, Ember turns it into the menu your clients will see.')+'</p>'+primary+'</aside>';
+    const notes=(world.some(w=>w.service.confirmation==='needed')?'<p class="fa-world-license"><img src="/images/ember/default.svg" alt="" width="26" height="28"><span>Before you offer a service, confirm the requirements for your license. Everything can stay in your vision while you check.</span></p>':'');
+    if(finished)return '<div class="mmv-content fa-menu fa-cart fa-finished"><header class="mmv-head"><p class="mmv-kicker fa-lit">'+(state.candle||'')+'<span>Candle 01 · Lit</span></p><h1>My service vision</h1><p>Your vision is saved. This is the practice you are creating.</p></header>'+
+      '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Your vision">'+blocks+extra+notes+
+      '<button type="button" class="fa-unlock" data-v-action="vision-unlock">'+lockIcon+'<span><strong>Unlock to change</strong><small>Add, swap or remove anything. Your vision stays saved.</small></span><i aria-hidden="true">›</i></button>'+
+      (usesIllustration?'<small class="fa-pick-caption">Pictures show the type of product, not the product itself.</small>':'')+'</section>'+dream+'</div></div>';
     return '<div class="mmv-content fa-menu fa-cart"><header class="mmv-head"><p class="mmv-kicker">Candle 01 · Services</p><h1>My service vision</h1><p>The services you are dreaming up, and what goes into each. Nothing here is a purchase.</p></header>'+
       '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Your vision">'+
       (blocks||'<p>Choose the first service you want to offer.</p>')+extra+
       (ready && services.length?'<button type="button" class="fa-world-add fa-world-service" data-v-action="define"><span aria-hidden="true">+</span> Add another service</button>':'')+
-      (world.some(w=>w.service.confirmation==='needed')?'<p class="fa-world-license"><img src="/images/ember/default.svg" alt="" width="26" height="28"><span>Before you offer a service, confirm the requirements for your license. Everything can stay in your vision while you check.</span></p>':'')+
+      notes+
+      (vision.saved?'<button type="button" class="fa-unlock is-open" data-v-action="vision-lock">'+lockIcon+'<span><strong>Done changing</strong><small>Show my vision as finished again.</small></span><i aria-hidden="true">›</i></button>':'')+
       (usesIllustration?'<small class="fa-pick-caption">Pictures show the type of product, not the product itself.</small>':'')+
       (count?'<button type="button" class="mmv-text fa-world-manage" data-vision-preview>Manage my collection</button>':'')+'</section>'+
-      '<aside class="fa-cart-summary fa-dream"><img class="fa-dream-ember" src="/images/ember/celebrate.svg" alt="" width="84" height="91">'+
-      '<h2>'+(hasMenu?'Your dream menu is waiting.':'Your dream is taking shape.')+'</h2>'+
-      '<p>'+c.e(plural(services.length,'service')+(count?' and '+plural(count,'pick')+' to bring '+(services.length===1?'it':'them')+' to life':''))+'. '+(hasMenu?'Ember kept your menu where you left it.':'When it feels right, Ember turns it into the menu your clients will see.')+'</p>'+primary+'</aside></div>'+
+      dream+'</div>'+
       (vision.saved?c.action('Practice details','review','',{text:true}):'')+'</div>';
   }
 
@@ -234,5 +249,5 @@
     }));
     update();
   }
-  root.MMFacialDraft={open,menu};
+  root.MMFacialDraft={open,menu,typeOf};
 })(window);
