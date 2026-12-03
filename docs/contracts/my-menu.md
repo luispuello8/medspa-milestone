@@ -195,3 +195,9 @@ A plan with any of these is format 6. A plan whose own products have only a name
 **What it never does.** Her price is a note on her product: it never reaches her money or her opening budget. Her product never meets a menu idea's need (ideas are met by what the library knows, as before). Nothing she adds enters the shared catalog. `G.shareable` removes its name, `brandName`, `about` and `amount`; its type and a catalog brand stay.
 
 **Screens (Build 40).** One form, `components.ownProductForm`, in three places: Discover your skincare (under the filters, with the brand and type she is browsing already chosen), My collection, and a service's page. A type is chosen by its picture. Her product's card says "Yours"; tapping it opens the same form to change or remove it.
+
+### Build 52
+
+The guide derives `vision.buildProgress` from service-linked collection items. It returns `total`, `complete`, the next unfinished service ID and `ready`. Both opening and later services participate. Existing saved menus remain readable. The founder can correct her professional role and practice setup with `setPlanningProfile`. Enumerated overrides use the existing progress blanks and survive sync without replacing her assessment. The effective role drives the guide’s requirements guidance.
+
+The optional extras picker reads `addOnOptions(input, {service})` from the collection. Discovery is an explicit second action. Facial masks, serums, exfoliants, enzymes and LED, plus upgrades expressly used for that service, are eligible. The editor excludes items already included in the treatment. An optional price belongs to the offering’s use and leaves its base price intact.

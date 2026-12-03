@@ -13,7 +13,7 @@
   function icon(key){return '<svg viewBox="0 0 24 24" aria-hidden="true" class="tm-icon"><path d="'+paths[key]+'"/></svg>'}
   function options(vision){return vision.services.filter(s=>s.inVision||vision.offerings.some(o=>o.service===s.id))}
   function create(host,c,onEdit){
-    let preview=false;
+    let preview=false, menuWasReady=null;
     function completionKey(vision){
       // A changed collection reference or offering reopens this device's copy for review.
       const data=JSON.stringify(vision.offerings.map(o=>[o.id,o.label,o.status,o.minutes,o.amount,o.uses,o.includes]));
@@ -140,11 +140,15 @@
       if(!line)return;
       line.classList.add('tm-just-added');line.scrollIntoView({block:'center'});
     }
-    function completed(){
-      const sheet=host.openSheet('Your menu is complete','<div class="tm-complete"><img src="/images/ember/celebrate.svg" width="96" height="104" alt=""><h2>Your menu is complete</h2>'+
-        '<p>Your treatments and prices are saved as your opening menu. This is what your clients will choose from.</p><p class="tm-complete-note">Want to change something later? Tap Unlock to change, under your menu.</p>'+
-        '<button type="button" class="mmv-primary" data-act="close">See my menu</button></div>');
-      sheet.querySelector('[data-act=close]')?.focus({preventScroll:true});
+    function showFinished() {
+      const menu=root.document.querySelector('.tm-done .tm-sheet');
+      if(!menu)return;
+      const view=menu.closest('.mmv-page');
+      if(view)view.scrollTop=0;
+      menu.scrollIntoView({block:'start',behavior:'instant'});
+      const title=menu.querySelector('.tm-plate-name');
+      title.tabIndex=-1;title.focus({preventScroll:true});
+      if(!host.reduceMotion)menu.classList.add('tm-reveal');
     }
     function toolbar(vision,back,finished=false){
       const toggle=!finished&&vision.offerings.some(ready)?c.action(preview?back:'Client preview','menu-preview','',{text:true}):'';
@@ -175,14 +179,7 @@
       const on=vision.myMenu?.completedOn, when=on&&host.fmt?host.fmt(on,'long'):'';
       return '<div class="mmv-content tm-menu tm-studio tm-done">'+toolbar(vision,'',true)+'<div class="tm-sheet is-final">'+plate(false)+printed(vision)+
         '<div class="tm-seal">'+host.candle(true,'is-mini')+'<strong>Your opening menu</strong><small>'+(when?'Completed '+c.e(when):'Completed')+'</small></div></div>'+
-        '<button type="button" class="tm-finish tm-unlock" data-v-action="menu-unlock"><span class="tm-unlock-icon" aria-hidden="true">'+icon('lock')+'</span><span><strong>Unlock to change</strong><small>Add, reprice or remove a service. Your menu stays saved.</small></span><i aria-hidden="true">›</i></button></div>';
-    }
-    /* One sentence from Ember on what could come next. It follows what she has done: a suggestion first, then a service of her own, then packages. */
-    function nextIdea(treatments,sets,recs,canFinish){
-      if(!treatments.length)return recs.length?'Start with the suggestion below: set its price and time, then tap Add to menu. Or leave it and build your own.':'Tap the plus under a category to create your first service.';
-      if(treatments.length<2)return 'Have a signature service of your own? Tap the plus under its category.';
-      if(!sets.length)return 'Some practices sell visits together as a package, and others never do. If that is you, tap Add a package.';
-      return canFinish?'Happy with it? Complete your menu to save it as your opening menu.':'Mark a service ready when its price and time feel right.';
+        '<button type="button" class="tm-finish tm-unlock" data-v-action="menu-unlock"><span class="tm-ember-lock" aria-hidden="true"><img src="/images/ember/default.svg" width="42" height="44" alt="">'+icon('lock')+'</span><span><strong>Unlock to edit</strong><small>Add, reprice or remove a service. Your menu stays saved.</small></span><i aria-hidden="true">›</i></button></div>';
     }
     /* Her working menu: the same sheet her clients would read, with her tools on it. Each category ends in a plus,
        a suggestion she can take or leave sits where it would land, packages are an optional last step, and there is one main button. */
@@ -211,10 +208,11 @@
         sets.map(o=>card(o,vision,true)).join('')+(!sets.length?'<p class="tm-cat-hint">Optional. A package sells several visits together at one price.</p>':'')+
         (canPackage?add('menu-add-package','','Add a package','Add a package'):''),' tm-cat-sets'):'';
       const extras=addons.length?section('Add-ons',addons.map(o=>card(o,vision,true)).join('')):'';
-      const tip='<p class="tm-tip"><span aria-hidden="true">'+icon('leaf')+'</span><span>'+nextIdea(treatments,sets,recs,canFinish)+'</span></p>';
       const main='<button type="button" class="tm-add-main" data-v-action="'+(listed.length?'menu-add':'menu-create')+'" data-v-id=""><span aria-hidden="true">+</span> Add to My Menu</button>';
-      const finish=canFinish?'<button type="button" class="tm-finish" data-v-action="menu-done"><img src="/images/ember/default.svg" alt="" width="38" height="41"><span><strong>Complete my menu</strong><small>Happy with it? Save it as your opening menu.</small></span><i aria-hidden="true">›</i></button>':'';
-      return '<div class="mmv-content tm-menu tm-studio">'+toolbar(vision,'')+head+tip+'<div class="tm-sheet">'+plate(host.canWrite())+cats+packages+extras+'</div>'+main+finish+'</div>';
+      const readyToFinish=canFinish && (!vision.myMenu || vision.myMenu.canComplete);
+      const finish=readyToFinish?c.emberButton('Complete my menu','Save your opening menu','menu-done',menuWasReady===false):'';
+      menuWasReady=readyToFinish;
+      return '<div class="mmv-content tm-menu tm-studio">'+toolbar(vision,'')+'<div class="tm-sheet">'+plate(host.canWrite())+cats+packages+extras+'</div>'+main+finish+'</div>';
     }
     function render(vision){
       const locked=vision.myMenu?vision.myMenu.locked:vision.offerings.length>0 && host.recall('menu:completed')===completionKey(vision);
@@ -261,7 +259,7 @@
       else if(cmd==='menu-done'&&vision.offerings.some(ready)){
         if(vision.myMenu){if(!host.canWrite()||!host.change(p=>host.G.completeMenu(p,host.knowledge,host.today())).vision.myMenu.completed)return true}
         else host.keep('menu:completed',completionKey(vision));
-        preview=false;redraw();completed();
+        preview=false;redraw();showFinished();
       }
       else if(cmd==='menu-unlock'){
         if(vision.myMenu && host.canWrite())host.change(p=>host.G.unlockMenu(p,host.today()));

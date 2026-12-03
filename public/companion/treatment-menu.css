@@ -249,3 +249,42 @@
 /* Build 51: a service kept for later says so on her menu */
 .tm-later {display:inline-block;margin-left:8px;padding:1px 8px;border-radius:20px;background:#f3ead8;color:#7a5a1e;letter-spacing:.1em;vertical-align:1px;}
 .tm-card-kind .tm-later:first-child {margin-left:0;}
+
+/* Both milestones use the same Ember control. Gold marks a milestone ready to save. */
+.mm-services .mm-ember-button {
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  width:min(420px,calc(100vw - 32px)); min-height:58px; padding:7px 16px;
+  border:1px solid transparent; border-radius:16px; background:#7c3f58; color:#fff;
+  box-shadow:0 7px 22px #5b2a3f38; font:650 16px/1.2 var(--sans); cursor:pointer;
+}
+.mm-ember-copy {display:grid;gap:3px;text-align:left;}
+.mm-ember-copy small {font-size:12px;color:#fff4f6;font-weight:500;}
+.mm-ember-button img {width:36px;height:36px;border-radius:50%;background:#fff6ee;object-fit:contain;}
+.mm-services .mm-ember-button:is(.is-ready,[data-v-action="menu-done"]) {border:1px solid #e1c187;box-shadow:0 0 0 2px #d9b67640,0 7px 22px #67492338;}
+.tm-studio .mm-ember-button {position:sticky;bottom:calc(82px + var(--safe-b));margin:16px auto;z-index:3;max-width:100%;}
+.tm-studio .tm-add-main:has(+.mm-ember-button) {display:block;margin:18px auto;padding:8px 14px;width:auto;min-height:40px;background:transparent;color:#365644;box-shadow:none;}
+.tm-finish .tm-ember-lock {position:relative;display:inline-flex;flex:none;}
+.tm-ember-lock svg {position:absolute;right:-4px;bottom:0;width:18px;height:18px;padding:2px;border-radius:50%;background:#fff5ee;color:#713b50;}
+.tm-done .tm-sheet {scroll-margin-top:8px;}
+.mm-menu-invite {display:flex;align-items:center;align-self:start;text-align:left;gap:14px;width:100%;padding:18px;border:1px solid #d5b894;border-radius:18px;background:#f6e9ec;color:#643349;cursor:pointer;}
+.mm-menu-invite strong,.mm-menu-invite small {display:block;}
+.mm-menu-invite strong {font:500 24px/1.2 Georgia,serif;}
+.mm-menu-invite small {margin-top:4px;font-size:14px;line-height:1.4;}
+.mm-menu-invite i {margin-left:auto;font-size:24px;}
+.mm-vision-title {display:flex;align-items:center;justify-content:space-between;}
+.mm-ember-flag {position:relative;flex:none;}
+.mm-ember-flag b {position:absolute;right:-4px;top:-4px;color:#a62b42;font-size:18px;}
+.mm-profile-edit {display:block;margin:12px auto;padding:8px 16px;border:1px solid #dfcbd0;border-radius:20px;background:#fbf2f4;color:#713b50;font:600 14px/1.3 var(--sans);cursor:pointer;}
+.mm-profile-form fieldset {border:0;padding:0;margin:16px 0;display:flex;gap:8px;flex-wrap:wrap;}
+.mm-profile-form legend {margin-bottom:8px;font-weight:650;}
+.mm-profile-form label {padding:7px 10px;border:1px solid #d5c5c8;border-radius:14px;}
+.mm-profile-form input {accent-color:#7c3f58;}
+.tm-addon .tm-shelf-items {max-height:52dvh;overflow:auto;}
+@media (prefers-reduced-motion:no-preference) {
+  .mm-ember-bloom {animation:ember-ready .8s ease-out;}
+  @keyframes ember-ready {45% {box-shadow:0 0 0 3px #efd8ae,0 0 24px #d1a351aa;}}
+  .tm-studio:not(.tm-done)>.tm-sheet {animation:menu-arrive .38s ease-out;}
+  .tm-sheet.tm-reveal {animation:menu-arrive .65s ease-out,menu-gild .95s ease-out;}
+  @keyframes menu-arrive {from {transform:translateY(12px);opacity:.72;} to {transform:none;opacity:1;}}
+  @keyframes menu-gild {40% {box-shadow:0 0 0 2px #e2c184,0 8px 36px #bfa36766;}}
+}

@@ -1,5 +1,13 @@
 # Handoff log
 
+## Build 52 · Ember progress and opening menu reveal
+
+- Branch `chatgpt/ember-menu-refinements`, integrated baseline `0ad8191` (Build 51).
+- Ember counts each selected service once, including later services. The founder can correct her planning role and practice setup on Today.
+- A saved vision opens My Menu through an Ember card. Optional extras come from service-linked picks. Completion reveals the printed menu from the top. Ember unlocks it for edits.
+- The unit suite, guide, knowledge and manifest checks passed. Local WebKit exercised role changes, three-service progress, add-ons, locking, unlocking and persistence at 375 and 1280 px.
+- Engine 1.7.25, guide 23, library 16, existing plan format 6. Physical iPhone and founder acceptance are pending.
+
 
 
 

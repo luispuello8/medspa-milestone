@@ -83,11 +83,6 @@ function define(v,selectionWorkspace){
  return title('Imagine · 1 of 3','What would you love to offer?',v.services.some(s=>s.fromAssessment&&s.inVision)?'Your assessment choices are included.':'Select the services you envision.')+'<p class="mj-count">'+v.services.length+' services · '+v.services.filter(s=>s.inVision).length+' selected</p>'+`<div class="mmv-grid mmv-service-grid">${cards}</div>`+
   (selectionWorkspace?'<button type="button" class="mmv-text mmv-sample-link" data-v-action="kits">Not sure where to start? See sample menus</button>':foot('Personalize my services','personalize','welcome',!v.canSave));
 }
-function scopeGuidance(s) {
- if(s.confirmation==='outside')return root.MMVisionMoney.note('caution','You recorded that this service is outside your current scope. Confirm eligibility before offering it.');
- if(s.confirmation==='needed')return root.MMVisionMoney.note('caution','Confirm the requirements for your license before offering this service. You can keep it in your vision.');
- return '';
-}
 function menuCategory(v,id,editing=false){
  const s=arr(v.services).find(row=>row.id===id);
  if(!s)return serviceMenu(v);
@@ -117,8 +112,7 @@ function service(v,id,workspace=false){
    '<section class="mmv-service-timing"><h2>When would you offer this?</h2>'+intentions(s.id,s.defaultIntent||s.intent,s.name)+'</section>')+
   (options.length?'<details class="mmv-sofar"'+(!s.group?' open':'')+'><summary>Choose a treatment for equipment or supplies</summary>'+specialties+'</details>':'')+
   (s.inVision?'<details class="fd-custom-product fd-own-add"><summary>Add my own product</summary>'+C.ownProductForm({service:s.id,brands:s.id==='skin'?(M.group(v,M.find(v,'skin'))?.brands||[]).map(b=>({id:b.id,name:b.name})):[],canWrite:host.canWrite?.()!==false})+'</details>':'')+
-  scopeGuidance(s)+(!s.researched?note('Equipment, scope and prices still need research.'):
-   s.confirmation==='reported'?note('Confirm requirements for your license before committing.'):'')+details+
+  (!s.researched?note('Equipment and prices still need research.'):'')+details+
   foot(target?'Explore products & equipment':'Back to services',target?'first-product':'define',target&&!workspace?'define':'');
 }
 /* A service with several kinds of treatment (laser, injectables, body): the same cards as the services list, one level in. */
@@ -280,7 +274,7 @@ function deviceDetail(v,id,modelId){
  const {x,g,brand,o,need}=data;
  return action('‹ Back to devices','back-catalog','',{text:true})+title(x.name,o.name,brand.name)+(!o.image?'<figure class="mj-treatment-context">'+scene(x)+'<figcaption>Representative treatment</figcaption></figure>':'')+
   '<div class="mj-detail">'+system(o,M.preference(v,x),g,x,brand,host.guide())+'</div>'+
-  shortlistButton(need,o.id)+scopeGuidance(v.services.find(s=>s.id===x.service)||{});
+  shortlistButton(need,o.id);
 }
 function comparison(v,id,editing=false){
  const x=M.find(v,id),g=x&&M.group(v,x),need=host.guide().shop.needs.find(n=>n.id===g?.need);
