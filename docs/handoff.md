@@ -1,5 +1,14 @@
 # Handoff log
 
+## Build 64 · Claude: a hybrid facial is two steps (engine 1.7.30; the founder, December 3)
+
+The founder: with Hybrid chosen she must pick a skincare product and a machine, but the button counted Facials as one service ("0 of 4"), so picking skincare changed nothing and it was confusing. "It should be maybe 5 items instead of 4."
+
+- Engine 1.7.30: when Facials has both ways of working, `vision.buildProgress.total` is one more and `complete` counts each half. New field `buildProgress.facial`: `{skincare, equipment}` for a hybrid facial, otherwise `null`. `next`, `ready`, `buildNeed` and `personalized` are unchanged, so nothing else moves.
+- `candle-01.js`: the button's small line says "N of M steps complete" when the facial is hybrid ("services complete" otherwise). The label code from Builds 52 to 59 is untouched.
+- `facial-discovery.js`: the Skincare / Equipment switch reads "1 Skincare", "2 Equipment", each turning to a check when she has chosen for it, with one line under it: "Hybrid facial: choose one of each."
+- Nothing from Builds 57 to 59 was removed (checked against 2b6f277: additions only, apart from this build's own lines).
+- 483 tests pass, with the Facials test extended. ChatGPT took Builds 61 to 63 while this was in work; rebased onto them, nothing of theirs changed. Walked at 320, 390, 946x834 and 1280x720.
 ## Build 63 · Back to services from the vision
 
 Removed the saved-item tally, save confirmation in the review header, and shortcut back to the list. The sticky bar has a left arrow that opens service selection and a Create my menu button with Ember. ChatGPT updated and released the shared companion entry point.

@@ -16,6 +16,28 @@
   },
   "builds": [
     {
+      "build": 64,
+      "date": "2026-12-03",
+      "by": "Claude",
+      "title": "A hybrid facial is two steps",
+      "review": "founder",
+      "engine": "1.7.30",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "When you choose Hybrid, Facials counts as two steps: your skincare and your equipment. With four services the button counts five steps.",
+        "Picking a skincare product moves the count right away, and the button asks for your facial equipment.",
+        "The Skincare and Equipment tabs are numbered 1 and 2. Each turns to a check when you have chosen for it. A line under them says: Hybrid facial, choose one of each."
+      ],
+      "toTest": [
+        "Choose Hybrid for Facials. The button should count one more step than your number of services.",
+        "Add one skincare product. The count goes up by one and the Skincare tab shows a check.",
+        "Tap the button, add a machine. The Equipment tab shows a check and the button moves on to your next service.",
+        "Change the approach to Hands-on. The count goes back to one step per service."
+      ],
+      "known": []
+    },
+    {
       "build": 63,
       "date": "2026-12-03",
       "by": "ChatGPT",

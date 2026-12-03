@@ -1404,3 +1404,5 @@ button.fd-filter-icon {flex:none;margin-left:auto;padding:0;cursor:pointer;borde
   .fd-show-more small {color:#6c6058;font:400 13px var(--sans);}
   .fd-show-more:focus-visible {outline:2px solid #744056;outline-offset:2px;}
 }
+/* Build 64: a hybrid facial says it is two choices. */
+.fd-hybrid-note {margin:6px 2px 0;color:#6d5560;font:500 13px/1.35 var(--sans);}

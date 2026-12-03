@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.29'; // Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
+  var VERSION = '1.7.30'; // Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var AREA_PACE_DAYS = 14; // how long one open candle usually takes, for the honest read of her opening date (companion.js says "about two weeks each")
   var arr = function (v) { return Array.isArray(v) ? v : []; };
@@ -1417,9 +1417,23 @@
     };
     selectedServices.forEach(function (service) { service.personalized = choseFor(service); });
     var pending = selectedServices.filter(function (service) { return !service.personalized; });
+    /* A hybrid facial is two choices, skincare and a machine, so it counts as two steps (the founder, Build 64; 1.7.30):
+       picking her skincare moves the count, and the screen can show which half is done. 'facial' is null unless she works hybrid. */
+    var skinService = selectedServices.find(function (s) { return s.id === 'skin'; });
+    var skinWays = skinService ? arr(obj(skinService.approaches).chosen) : [];
+    var hybridFacial = null;
+    if (skinWays.indexOf('hands-on') >= 0 && skinWays.indexOf('device-assisted') >= 0) {
+      var skinItems = arr(obj(collection.byService.skin).items).filter(function (i) { return !i.unavailable; });
+      hybridFacial = {
+        skincare: skinItems.some(function (i) { return i.custom || i.kind !== 'system'; }),
+        equipment: skinItems.some(function (i) { return i.custom || i.kind === 'system'; })
+      };
+    }
+    var halfDone = hybridFacial ? (skinService.personalized ? 1 : (hybridFacial.skincare || hybridFacial.equipment ? 1 : 0)) : 0;
     vision.buildProgress = {
-      total: selectedServices.length, complete: selectedServices.length - pending.length,
-      next: pending.length ? pending[0].id : '', ready: selectedServices.length > 0 && !pending.length
+      total: selectedServices.length + (hybridFacial ? 1 : 0), complete: selectedServices.length - pending.length + halfDone,
+      next: pending.length ? pending[0].id : '', ready: selectedServices.length > 0 && !pending.length,
+      facial: hybridFacial
     };
     /* What the next service still needs, where that is more specific than "a pick": 'skincare' or 'equipment' for facials. */
     vision.deferredPen = !!(selectedServices.some(function (s) { return s.id === 'micro'; }) && microGroup && microGroup.later && !microGroup.owned && !arr(obj(collection.byService.micro).items).some(function (i) { return i.kind === 'system' && !i.unavailable; }));

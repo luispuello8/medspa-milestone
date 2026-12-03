@@ -136,9 +136,13 @@
       const hybrid=path.id==='hybrid';
       const shelf=hybrid?(filter.shelf||'skincare'):path.id==='device-assisted'?'equipment':'skincare';
       const equipment=shelf==='equipment';
+      /* A hybrid facial is two steps: each half shows its number until she has chosen for it, then a check (Build 64). */
+      const halves=vision.buildProgress?.facial||{};
+      const half=(key,n)=>halves[key]?'✓':n;
       const catalog=host.discover({service:'skin',approaches:[equipment?'device-assisted':'hands-on']}).items;
       const selector='<div class="fd-shelf-switch" role="group" aria-label="Browse facial supplies">'+
-        action('Skincare','facial-shelf','skincare',{pressed:!equipment})+action('Equipment','facial-shelf','equipment',{pressed:equipment})+'</div>';
+        action(half('skincare','1')+' Skincare','facial-shelf','skincare',{pressed:!equipment})+action(half('equipment','2')+' Equipment','facial-shelf','equipment',{pressed:equipment})+'</div>'+
+        (hybrid?'<p class="fd-hybrid-note">Hybrid facial: choose one of each.</p>':'');
       const inBrand=!equipment && !!filter.brand;
       /* Hybrid means skincare and a machine, so skincare leads to equipment (Build 44). Build My Vision is the one button that stays in view on every Services screen (Build 46). */
       const next=path.id==='hybrid' && !equipment

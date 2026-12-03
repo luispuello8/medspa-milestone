@@ -194,7 +194,9 @@ function updateVisionCount(v){
  else if(progress.ready)label='Build my vision';
  else if(hint)label=hint.label;
  else if(next)label=stage==='define'?'Personalize my services':'Continue to '+next.name;
- const detail=v.deferredPen?progress.complete+' of '+progress.total+' reviewed · Pen deferred':progress.total?progress.complete+' of '+progress.total+' services complete':'Choose your first service';
+ const detail=v.deferredPen?progress.complete+' of '+progress.total+' reviewed · Pen deferred':progress.total?progress.complete+' of '+progress.total+(progress.facial?' steps complete':' services complete'):'Choose your first service'; /* a hybrid facial is two steps (Build 64) */
+ /* The two halves of a hybrid facial show a check as soon as she picks, without redrawing the page. */
+ if(progress.facial)page?.querySelectorAll('.fd-shelf-switch [data-v-action="facial-shelf"]').forEach(tab=>{const key=tab.dataset.vId,text=(progress.facial[key]?'✓':key==='skincare'?'1':'2')+(key==='skincare'?' Skincare':' Equipment');if(tab.textContent!==text)tab.textContent=text});
  button.dataset.direction=(finished && next) || (stage==='define' && progress.total)?'forward':'';
  button.querySelector('[data-ember-label]').textContent=label;
  const status=button.querySelector('[data-ember-detail]');

@@ -186,26 +186,26 @@ test('format 5 is protected and private: an older plan reads as before, a newer 
 test('Vision progress counts one real choice per service, including For later', () => {
   let p = G.setIntent(null, K, 'inject', 'later', D);
   const result = () => g(p).vision.buildProgress;
-  assert.deepEqual(result(), {total:3, complete:0, next:'skin', ready:false});
+  assert.deepEqual(result(), {total:3, complete:0, next:'skin', ready:false, facial:null});
   for (const id of [CLEANSER, MASK]) p = G.collect(p, K, id, {service:'skin',state:'interested'}, D);
-  assert.deepEqual(result(), {total:3, complete:1, next:'micro', ready:false});
+  assert.deepEqual(result(), {total:3, complete:1, next:'micro', ready:false, facial:null});
   assert.equal(g(p).vision.services.find(s => s.id === 'skin').personalized, true);
   assert.equal(g(p).vision.services.find(s => s.id === 'inject').personalized, false);
   p = G.collect(p, K, 'my:', {service:'micro',name:'My device',state:'planned'}, D);
   p = G.collect(p, K, 'my:', {service:'inject',name:'My selected product',state:'later'}, D);
-  assert.deepEqual(result(), {total:3, complete:3, next:'', ready:true});
+  assert.deepEqual(result(), {total:3, complete:3, next:'', ready:true, facial:null});
   assert.equal(g(p).vision.services.find(s => s.id === 'inject').personalized, true);
   assert.equal(g(p).vision.services.find(s=>s.id==='inject').intent,'later');
   p = G.collect(p,K,'my:1',null,D);
-  assert.deepEqual(result(), {total:3, complete:2, next:'micro', ready:false});
+  assert.deepEqual(result(), {total:3, complete:2, next:'micro', ready:false, facial:null});
 });
 
 test('Vision progress counts a chosen maker, and a kind she kept where there is nothing to choose', () => {
   const progress = p => g(p).vision.buildProgress, makerOf = (p, key) => g(p).vision.preferences.find(x => x.key === key).brands[0].id;
   let p = G.setIntent(G.setIntent(G.setIntent(null, K, 'skin', 'remove', D), K, 'micro', 'remove', D), K, 'peels', 'open', D);
-  assert.deepEqual(progress(p), {total:1, complete:0, next:'peels', ready:false}, 'a service with nothing chosen is still pending');
+  assert.deepEqual(progress(p), {total:1, complete:0, next:'peels', ready:false, facial:null}, 'a service with nothing chosen is still pending');
   p = G.setPreference(p, K, 'peels', {brands:[makerOf(p, 'peel-stock')]}, D);
-  assert.deepEqual(progress(p), {total:1, complete:1, next:'', ready:true}, 'peels are chosen by maker; that is her choice');
+  assert.deepEqual(progress(p), {total:1, complete:1, next:'', ready:true, facial:null}, 'peels are chosen by maker; that is her choice');
   p = G.setTreatmentIntent(p, K, 'trt:neurotoxin', 'later', D);
   assert.equal(progress(p).next, 'inject', 'a kind that has makers to choose from still waits for one');
   p = G.setPreference(p, K, 'trt:neurotoxin', {brands:[makerOf(p, 'neurotoxin-stock')]}, D);
@@ -221,10 +221,16 @@ test('Facials are complete when her way of working is covered: skincare, a machi
   const machine = g(null).vision.preferences.find(x => x.key === 'hydro'), HYDRO = machine.brands[0].systems[0].id;
   let p = G.setIntent(G.setApproaches(null, K, 'skin', ['hands-on', 'device-assisted'], D), K, 'micro', 'remove', D);
   assert.deepEqual(need(p), ['skin', 'skincare'], 'hybrid starts with skincare');
+  const steps = q => { const b = g(q).vision.buildProgress; return [b.complete, b.total, b.facial]; };
+  const others = steps(p)[1] - 2;
+  assert.deepEqual(steps(p), [0, others + 2, {skincare:false, equipment:false}], 'a hybrid facial counts as two steps');
   p = G.collect(p, K, CLEANSER, {service:'skin',state:'interested'}, D);
   assert.deepEqual(need(p), ['skin', 'equipment'], 'hybrid with skincare still needs a machine');
+  assert.deepEqual(steps(p), [1, others + 2, {skincare:true, equipment:false}], 'her skincare moves the count');
   p = G.setCandidate(p, K, machine.need, HYDRO, {}, D);
   assert.deepEqual(need(p), ['', ''], 'hybrid with one of each is complete');
+  assert.deepEqual(steps(p).slice(0, 1), [2], 'both halves are counted');
+  assert.equal(g(G.setApproaches(p, K, 'skin', ['hands-on'], D)).vision.buildProgress.facial, null, 'one way of working is one step');
   p = G.setApproaches(G.collect(p, K, CLEANSER, null, D), K, 'skin', ['device-assisted'], D);
   assert.deepEqual(need(p), ['', ''], 'device-assisted needs only the machine');
   p = G.setApproaches(p, K, 'skin', ['hands-on'], D);
