@@ -328,7 +328,7 @@ function paint(next,id,back=false,keepScroll=false){
     litId:'menu',brand:'/images/medspa-milestone-header.png',kicker:'Candle 01 complete',heading:'Your vision is complete.',
     description:'Let’s turn your picks into services your clients can book.',road:host.logic.road(host.guide()),guided:true,
     actions:C.action('Continue to My Menu','ceremony-menu','',{primary:true})+C.action('Stay with my vision','ceremony-stay','',{text:true})
-   }):stage==='offerings'?root.MMFacialDraft.menu(v,C,...visionWorld(v),{workspace:!!workspace,practiceName:host.guide().practiceName,candle:host.candle(v.completionMode==='locked','is-mini')}):stage==='facialApproach'?facial.approach():
+   }):stage==='offerings'?root.MMFacialDraft.menu(v,C,...visionWorld(v),{workspace:!!workspace,practiceName:host.guide().practiceName,candle:host.candle(v.completionMode!=='draft','is-mini')}):stage==='facialApproach'?facial.approach():
    stage==='facialDiscovery'?facial.discovery(v,filter):stage==='discover'?facial.serviceDiscovery(v,active,serviceFilter):V.render(stage,v,active,productBrand,modelId,reviewSection,!!collectionEdit,selectionWorkspace);
  if(same&&keepScroll){
   const top=page.scrollTop,rail=page.querySelector('.mmv-rail'),left=rail?.scrollLeft||0,focus=root.document.activeElement;
@@ -415,6 +415,12 @@ function modelImpact(modelId){
  });
 }
 function redraw(){paint(stage,active,false,true)}
+function revealVision(){
+ const binding=page?.querySelector('.vf-binding');
+ if(!binding)return;
+ binding.classList.add('vf-arriving');
+ binding.querySelector('.vf-ember')?.focus({preventScroll:true});
+}
 function quickState(button,saved){
  button.setAttribute('aria-pressed',String(saved));
  button.textContent=saved?'✓':'+';
@@ -628,7 +634,7 @@ layer.addEventListener('click',ev=>{
  }
  if(cmd==='vision-unlock'){
   if(!host.canWrite())return;
-  host.change(p=>host.G.unlockServiceVision(p),true);redraw();return;
+  host.change(p=>host.G.unlockServiceVision(p),true);redraw();revealVision();return;
  }
  if(cmd==='finish-service-vision'){
   if(!host.canWrite())return;
@@ -637,10 +643,12 @@ layer.addEventListener('click',ev=>{
   const after=host.change(p=>host.G.completeServiceVision({knowledge:host.knowledge,answers:host.answers(),asOf:host.today(),progress:p},path),true).vision;
   if(after.completionMode!=='locked')return;
   host.syncMenuTab?.(true);
-  paint(before.completionMode==='editing'?'offerings':'celebrate','',false);root.scrollTo?.(0,0);return;
+  if(before.completionMode==='editing'){redraw();revealVision();}
+  else paint('celebrate','',false);
+  root.scrollTo?.(0,0);return;
  }
  if(cmd==='ceremony-menu'||cmd==='review-menu'||cmd==='open-menu'){enterMyMenu();return}
- if(cmd==='ceremony-stay'){paint('offerings','',true);return}
+ if(cmd==='ceremony-stay'){paint('offerings','',true);revealVision();return}
  if(cmd==='review-requirements'){exitWorkspace(()=>host.visionRequirements(id));return}
  if(cmd==='edit-review-services'){exitWorkspace(()=>host.openServices('vision'));return}
  if(cmd==='vision-return'){

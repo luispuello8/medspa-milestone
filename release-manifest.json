@@ -16,6 +16,23 @@
   },
   "builds": [
     {
+      "build": 69,
+      "date": "2026-12-03",
+      "by": "ChatGPT",
+      "title": "Ember seals your service vision",
+      "review": "founder",
+      "engine": "1.7.32",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Ember floats over the top edge of your finished vision. Tap the seal to edit or lock it again."
+      ],
+      "toTest": [
+        "Complete a vision, return to Services, and tap Ember to unlock and relock."
+      ],
+      "known": []
+    },
+    {
       "build": 68,
       "date": "2026-12-03",
       "by": "ChatGPT",

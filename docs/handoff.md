@@ -1,5 +1,10 @@
 # Handoff log
 
+## Build 69 · Ember vision seal
+
+Refines the Build 68 vision flyer. Centered Ember lock control on the paper edge in both completed states, with added headroom, focus restoration and reduced-motion support. The initial completion action and ceremony retain their existing flow. Verified at 320, 375 and 1280 px with keyboard, persistence and reduced motion. All 485 tests and the release and guide checks passed. Shared companion entry point released.
+
+
 ## Build 68 · Vision flyer and treatment menu
 
 Integrated on Build 67. The founder approved optional per-treatment fields for format 7. Took and released the companion entry points. Engine 1.7.32 preserves legacy offers. Includes individual product usage, per-visit prices and whole-series sales. The category layout identifies treatment-specific extras. The original setup remains reachable by unlocking. All 485 tests, the guide and release checks passed. Chromium at 375 and 1280 verified multi-brand selection, both enhancement layouts after refresh, series pricing and container demand. Screens are under docs/builds/68. Review the engine and privacy contract in this build.

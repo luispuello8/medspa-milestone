@@ -30,6 +30,13 @@
     const count=world.reduce((n,w)=>n+w.items.length+(w.makers||[]).length,0)+other.length;
     const locked=vision.completionMode==='locked';
     const finished=state.workspace || vision.saved;
+    const editing=state.workspace && vision.completionMode==='editing';
+    function emberSeal(){
+      const label=locked?'Unlock vision to edit':'Lock my vision';
+      const shackle=locked?'M8 10V7a4 4 0 0 1 8 0v3':'M8 10V7a4 4 0 0 1 8 0';
+      const badge='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+shackle+'"/><rect x="5.5" y="10" width="13" height="10" rx="2"/><path d="M12 14v2"/></svg>';
+      return '<button class="vf-ember" type="button" data-v-action="'+(locked?'vision-unlock':'finish-service-vision')+'" aria-label="'+label+'" title="'+label+'"><img src="/images/ember/default.svg" width="48" height="48" alt=""><span>'+badge+'</span></button>';
+    }
     let usesIllustration=false;
     function pickRow(p,serviceId){
       const flag=vision.reviewSnapshot.flags.find(f=>f.id===serviceId && f.devices.some(d=>d.id===p.id));
@@ -70,7 +77,7 @@
       const group=services.filter(s=>s.intent===intent);
       return intent==='later' && !group.length?'':'<div data-intent="'+intent+'"><strong>'+group.length+' '+label+'</strong><small>'+c.e(group.map(s=>s.name).join(', ')||'None yet')+'</small></div>';
     }).join('');
-    const header='<header class="mmv-head mm-review-head"><p class="mmv-kicker fa-lit">'+(state.candle||'')+(locked?'Candle 01 · Lit':'Candle 01 · Your vision')+'</p><div class="mm-vision-title"><h1>My service vision</h1></div><p>This is the practice you are creating.</p><div class="mm-snapshot">'+chips+'</div></header>';
+    const header='<header class="mmv-head mm-review-head"><p class="mmv-kicker fa-lit">'+(state.candle||'')+(locked||editing?'Candle 01 · Lit':'Candle 01 · Your vision')+'</p><div class="mm-vision-title"><h1>My service vision</h1></div><p>This is the practice you are creating.</p><div class="mm-snapshot">'+chips+'</div></header>';
     const names=snap.flags.map(f=>f.name);
     const notes=names.length?'<button type="button" class="mm-rule-card" data-v-action="review-requirements"><img src="/images/ember/default.svg" alt="" width="35" height="38"><span><strong>Heads up on '+c.e(names.join(', '))+'</strong><small>'+c.e(snap.role)+' profile · Check training and oversight rules in your state before buying equipment.</small><b>Requirements ›</b></span></button>':'';
     const callToAction=locked?'My Menu':vision.completionMode==='editing'?'Lock my vision':'Complete my vision';
@@ -95,11 +102,12 @@
         if(!rows.length)return '';
         return '<section class="vf-group"><h2>'+label+'</h2>'+rows.map(({service,items,makers=[],deviceDecision})=>'<section data-world="'+e(service.id)+'"><h3>'+e(service.name)+'</h3>'+service.treatments.filter(t=>t.selected).map(t=>'<p>'+e(t.name)+'</p>').join('')+(deviceDecision?'<p>'+e(deviceDecision)+'</p>':'')+picks(items,makers,service.id)+'</section>').join('')+'</section>';
       }
-      return '<div class="mmv-content vf-wrap"><div class="vf-tools"><span>'+lockIcon+'Vision locked</span><button type="button" data-v-action="vision-unlock">Unlock to edit</button></div><article class="vf-paper"><header class="vf-cover">'+(state.practiceName?'<small>'+e(state.practiceName)+'</small>':'')+'<p>'+state.candle+'Candle 01 · Lit</p><h1>My service vision</h1></header><div class="vf-copy">'+group('open','Opening with')+'<div class="vf-future">'+group('considering','Considering')+group('later','For later')+'</div>'+(other.length?'<section class="vf-group"><h2>Other selections</h2>'+picks(other,[],'')+'</section>':'')+'<div class="vf-seal">'+state.candle+'</div></div></article>'+notes+'<button type="button" class="mm-menu-forward vf-menu" data-v-action="review-menu"><img src="/images/ember/default.svg" width="32" height="32" alt="">My Menu</button></div>';
+      return '<div class="mmv-content vf-wrap vf-complete"><div class="vf-binding">'+emberSeal()+'<article class="vf-paper"><header class="vf-cover">'+(state.practiceName?'<small>'+e(state.practiceName)+'</small>':'')+'<p>'+state.candle+'Candle 01 · Lit</p><h1>My service vision</h1></header><div class="vf-copy">'+group('open','Opening with')+'<div class="vf-future">'+group('considering','Considering')+group('later','For later')+'</div>'+(other.length?'<section class="vf-group"><h2>Other selections</h2>'+picks(other,[],'')+'</section>':'')+'<div class="vf-seal">'+state.candle+'</div></div></article></div>'+notes+'<button type="button" class="mm-menu-forward vf-menu" data-v-action="review-menu"><img src="/images/ember/default.svg" width="32" height="32" alt="">My Menu</button></div>';
     }
-    if(finished)return '<div class="mmv-content fa-menu fa-cart fa-finished mm-review">'+header+
+    if(finished)return '<div class="mmv-content fa-menu fa-cart fa-finished mm-review'+(editing?' vf-editing':'')+'">'+
+      (editing?'<div class="vf-binding"><button class="vf-back" type="button" data-v-action="define" aria-label="Back to service selection">‹</button>'+emberSeal()+header+'</div>':header)+
       '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Saved service list">'+blocks+extra+notes+
-      (usesIllustration?'<small class="fa-pick-caption">Pictures show the type of product, not the product itself.</small>':'')+'</section>'+(locked?'':'<button type="button" class="mm-edit-services" data-v-action="define">+ Add or edit services</button>')+'</div>'+handoff+'</div>';
+      (usesIllustration?'<small class="fa-pick-caption">Pictures show the type of product, not the product itself.</small>':'')+'</section>'+(locked?'':'<button type="button" class="mm-edit-services" data-v-action="define">+ Add or edit services</button>')+'</div>'+(editing?'':handoff)+'</div>';
     return '<div class="mmv-content fa-menu fa-cart mm-review">'+header+
       '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Your vision">'+
       (blocks||'<p>Choose the first service you want to offer.</p>')+extra+
