@@ -1687,6 +1687,24 @@
       const out = RULES[id](c, guide, t);
       return { id: id, n: '0' + (at + 1), label: labels[id] || id, state: out[0], note: out[1], action: out[2] };
     });
+    // Today has two overlapping views. Preserve the four-workspace contract used by other screens.
+    const planning = guide.candles.slice(0, 3).map(c => ({...c, begun:c.state === 'ember'}));
+    const shortLabels = {business:'Business', space:'Space & Room', digital:'Digital & POS', vendors:'Vendors'};
+    const launch = guide.tiles.map((tile, i) => {
+      const rows = guide.roadmap.items.filter(item => item.tile === tile.id);
+      const began = rows.some(item => item.week === guide.desk.weekOf || item.carried ||
+        item.state === 'waiting' || (item.done && item.completionSource !== 'foundation'));
+      return {id:tile.id, begun:rows.some(i => i.state === 'waiting' || (i.done && i.completionSource !== 'foundation')), n:'0' + (i + 4), label:shortLabels[tile.id] || tile.label,
+        state:tile.state === 'complete' ? 'lit' : began ? 'ember' : 'unlit'};
+    });
+    const chapters = planning.concat(launch);
+    const nextChapter = launch.find(x => x.state !== 'lit');
+    const nextPlan = planning.find(x => x.state !== 'lit');
+    const review = [];
+    if (guide.vision.completionMode === 'editing') review.push('services');
+    if (!guide.vision.myMenu?.locked && (c.progress.blanks.menu_reopened === 'yes' || (guide.money.review?.reviewedOn && guide.vision.offerings.length))) review.push('menu');
+    guide.homeJourney = {chapters, review, lit:chapters.filter(x => x.state === 'lit').length,
+      planningComplete:!nextPlan, suggested:(nextPlan || nextChapter)?.id || ''};
     /* The candle she is on: the first that is not lit. */
     const focus = t.obj(t.obj(c.k.connect).candleFocus), states = t.obj(focus.states), hints = t.obj(focus.hints);
     const current = guide.candles.find(x => x.state !== 'lit') || null;
@@ -1700,7 +1718,7 @@
       hint: current ? (current.state === 'ember' ? hints.continue : hints.start) || '' : '', tap: focus.tap || '' };
   }
 
-  G.extend({ id: 'candles', needs: ['visit', 'roadmap'], gives: ['candles', 'candleFocus'], validate: validate, read: read });
+  G.extend({ id: 'candles', needs: ['visit', 'roadmap', 'desk'], gives: ['candles', 'candleFocus', 'homeJourney'], validate: validate, read: read });
 });
 
 /* ---------- engine/parts/blueprint.js ---------- */

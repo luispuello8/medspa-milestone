@@ -25,8 +25,8 @@ async function check(browser,width,f) {
     // Today's four candles stand on the staircase, and the plain row is not drawn. The card under it is about the candle she is on.
     assert.equal(await page.locator('.th-home .cinema-staircase.is-four .cinema-tier').count(),4);assert.equal(await page.locator('.cx-workspaces').count(),0);
     const focus=(await page.evaluate(()=>MMCompanionHost.guide())).candleFocus;assert.equal(await page.locator('.cinema-tier.is-current').count(),focus.candle?1:0);
-    assert.match(await page.locator('.cinema-next').innerText(),new RegExp(focus.title.replace(/[.?]/g,'.')));
-    assert.match(await page.locator('.road-intro').innerText(),new RegExp('^'+focus.lit+' of 4 candles lit'));
+    assert.equal(await page.locator('.cinema-next').count(),0);
+    assert.match(await page.locator('.road-intro').innerText(),new RegExp('^'+focus.lit+' of 7 candles lit'));
     await page.locator('.th-pills [data-cx=foundation]').click();await top().locator('[data-foundation-field="region"]').click();
     await top().locator('select').selectOption('Rhode Island');await top().getByRole('button',{name:'Save answer'}).click();
     await page.waitForFunction(()=>MMCompanionHost.guide().foundation.answers.region==='Rhode Island');
@@ -71,7 +71,7 @@ async function check(browser,width,f) {
     await page.emulateMedia({media:'print'});assert(await top().locator('.cx-paper').isVisible());assert.equal(await page.locator('.c-nav').isVisible(),false);
     const pdf=await page.pdf({format:'Letter'});assert(pdf.length>5000);await page.emulateMedia({media:'screen'});await close();
     await nav('money');await page.getByRole('button',{name:'Mark these numbers reviewed'}).click();assert((await read()).money.review.current);
-    await nav('today');assert.match(await page.locator('[data-cx="candle"][data-id="money"]').getAttribute('aria-label'),/complete/i);
+    await nav('today');if(!await page.locator('.hs-pillar[data-id=money]').count())await page.locator('.hs-window').click();assert.match(await page.locator('.hs-pillar[data-id=money]').getAttribute('aria-label'),/complete/i);
     await nav('milestone');await page.getByRole('button',{name:'My Practice',exact:true}).click();await nav('services');await page.locator('.mm-services').waitFor();
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mm-companion-sample-v2')).guide.buy['microderm-device'].paid),784);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);

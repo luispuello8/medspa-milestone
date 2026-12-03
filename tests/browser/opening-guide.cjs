@@ -79,9 +79,10 @@ async function journey(browser, embedded) {
   assert.equal(bytes.subarray(0,4).toString(),'%PDF');
   await intro.getByRole('button',{name:'Build my service vision'}).click();
   await page.locator('[data-v-action=know]').click();
-  await page.locator('.mmv-card.is-selected').first().waitFor();
-  assert.match(await page.locator('.mmv-card.is-selected').allTextContents().then(v=>v.join(' ')),/Facials/);
-  await page.locator('.c-nav [data-v=practice]').click();
+  await page.getByText('Opening with',{exact:true}).first().waitFor();
+  assert.equal(await page.evaluate(()=>MMCompanionHost.guide().menu.items.find(i=>i.id==='skin')?.intent),'open');
+  await page.locator('.c-nav [data-v=milestone]').click();
+  await page.getByRole('button',{name:'My Practice',exact:true}).click();
   await page.getByRole('button',{name:'View my opening guide'}).click();
   await intro.waitFor();
   await page.goto(origin+'/assessment');

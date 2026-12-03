@@ -1,5 +1,15 @@
 # Handoff log
 
+## Build 87 · Today Sprint 1
+
+Branch `chatgpt/today-sliding-chapters`, based on Build 86 at `957c83c`. Engine 1.8.5, guide 26, library 17, saved plan format 8.
+
+Today now reads seven chapter states and displays four candles. The shared plan, seven screen states, evidence and Claude review questions are in [Today Sprint 1](today-sprint-1.md). The 375 px Card 2/3 comparison and Card 7 are in [the build folder](builds/87/).
+
+625 automated tests, the guide, parts and release checks, and the seven JavaScript browser scripts passed locally. The motion test sampled the Business pivot at 0, 240 and 480 ms and checked the same checkbox position at each point, with 375 px, 430 px and desktop viewports. An older opening-guide test was updated to use the current Services selection and My Practice route. The Python Playwright package was unavailable in this environment.
+
+Open for Claude: review the Home projection, legacy Menu review history, task focus across devices and the ten safety habits. No database migration in this change. Stable app promotion awaits founder review.
+
 ## Build 86 · Claude: Today's four candles stand on the staircase, merged onto Builds 84 and 85 (engine 1.8.4, guide 26)
 
 Builds 84 and 85 landed on `test` while this was in progress, so this is that work merged onto them. Nothing from either was removed. Three things from Build 84 are changed, each for a reason given here. Build 85 is untouched apart from the guard in point 3 sitting around its Worker lines.

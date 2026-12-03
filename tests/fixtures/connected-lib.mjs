@@ -53,3 +53,19 @@ export function freshEngine() {
   globalThis.MMGuide = G;
   return fresh;
 }
+
+/* Everything on her roadmap, done: each step ticked, each decision made, each requirement on file, each order in. */
+export function finished(p = begin()) {
+  for (let round = 0; round < 12; round++) {
+    const live = guide(p).roadmap.items.filter(i => i.state === 'open' || i.state === 'waiting');
+    if (!live.length) break;
+    live.forEach(i => {
+      if (i.kind === 'step') p = G.setStep(p, K, i.id, true, D);
+      else if (i.kind === 'decision') p = G.choose(p, K, i.id, K.decisions.find(d => d.id === i.id).options[0].id, D);
+      else p = G.setComply(p, K, i.id, 'onfile');
+    });
+    ['skincare', 'chair'].forEach(need => { p = G.setBuy(p, K, need, { status: 'received' }, D); });
+  }
+  return p;
+}
+
