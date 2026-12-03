@@ -1406,3 +1406,12 @@ button.fd-filter-icon {flex:none;margin-left:auto;padding:0;cursor:pointer;borde
 }
 /* Build 64: a hybrid facial says it is two choices. */
 .fd-hybrid-note {margin:6px 2px 0;color:#6d5560;font:500 13px/1.35 var(--sans);}
+.mm-review-head {padding:16px 1px 5px;border-top:1px solid #d3b88c;}
+.mm-vision-dock .mm-unlock-vision {display:flex;align-items:center;justify-content:center;gap:5px;min-height:48px;padding:6px 10px;border-radius:15px;border:1px solid #cbbcaa;background:#fffaf3;color:#653b4c;font:650 13px var(--sans);}
+.mm-unlock-vision .fa-lock-icon {width:16px;height:16px;}
+.mm-services.mmc-ceremony-mode .c-flow-top {display:none;}
+.mm-services.mmc-ceremony-mode .mmc-actions {position:relative;bottom:auto;}
+@media(max-width:700px){
+ .mm-vision-dock .mm-menu-forward {gap:8px;padding:6px 10px;font-size:clamp(17px,4.8vw,20px);}
+ .mm-menu-forward img {width:33px;height:33px;}
+}

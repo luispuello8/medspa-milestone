@@ -1,5 +1,9 @@
 # Handoff log
 
+## Build 65 · Complete the vision before My Menu
+
+Building a vision opens the review. Explicit completion lights Candle 01 and records the vision lock in the plan. The ceremony continues to My Menu after seven seconds, with controls to continue immediately or stay. A completed vision opens read-only. Unlock restores its service and product edits, with a separate action to relock. Older saved visions keep their picks and can complete the new handoff. Integrated with Build 64’s hybrid steps. Engine 1.7.31 uses the existing plan blanks map, independent of the menu lock. ChatGPT updated and released the shared companion entry point.
+
 ## Build 64 · Claude: a hybrid facial is two steps (engine 1.7.30; the founder, December 3)
 
 The founder: with Hybrid chosen she must pick a skincare product and a machine, but the button counted Facials as one service ("0 of 4"), so picking skincare changed nothing and it was confusing. "It should be maybe 5 items instead of 4."

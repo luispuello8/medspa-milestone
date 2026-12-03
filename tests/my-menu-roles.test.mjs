@@ -288,3 +288,19 @@ test('locked treatment rates use visit minutes and exclude later services from o
   p=G.setIntent(locked,K,'skin','later',D);
   assert.deepEqual(g(p).vision.lockedRates,[]);
 });
+
+test('vision completion is explicit, durable and independent of the menu lock', () => {
+  assert.equal(g(G.completeServiceVision(input(null),'know')).vision.completionMode,'draft');
+  let p=G.setPreference(rubysVision(),K,'micro',{later:true},D);
+  p=G.saveVision(p,K,D,'know');
+  assert.equal(g(p).vision.completionMode,'draft');
+  const locked=G.completeServiceVision(input(p),'know');
+  assert.equal(g(G.shareable(locked)).vision.completionMode,'locked');
+  assert.equal(g(locked).vision.myMenu.locked,false);
+  assert.deepEqual(G.completeServiceVision(input(locked),'know'),locked);
+  const opened=G.unlockServiceVision(locked);
+  assert.equal(g(opened).vision.completionMode,'editing');
+  assert.equal(g(opened).vision.saved,true);
+  assert.deepEqual(g(opened).vision.collection,g(locked).vision.collection);
+  assert.equal(g(G.completeServiceVision(input(opened),'know')).vision.completionMode,'locked');
+});

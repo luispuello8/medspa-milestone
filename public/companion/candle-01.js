@@ -78,7 +78,14 @@ function choose(title,options,current,onPick){
  const sheet=host.openSheet(title,'<div class="mm-choices"><h2>'+C.e(title)+'</h2><div role="listbox" aria-label="'+C.e(title)+'">'+options.map(o=>
   '<button type="button" class="mm-choice" role="option" aria-selected="'+(o.id===current)+'" data-choice="'+C.e(o.id)+'"'+(o.tone?' data-tone="'+C.e(o.tone)+'"':'')+'>'+(o.mark||'<span class="mm-choice-dot" aria-hidden="true"></span>')+
   '<span><strong>'+C.e(o.label)+'</strong>'+(o.detail?'<small>'+C.e(o.detail)+'</small>':'')+'</span><i aria-hidden="true">'+(o.id===current?'✓':'')+'</i></button>').join('')+'</div></div>');
- sheet.addEventListener('click',ev=>{const picked=ev.target.closest('[data-choice]');if(picked)host.closeThen(sheet,()=>onPick(picked.dataset.choice))});
+ sheet.addEventListener('click',ev=>{
+  const picked=ev.target.closest('[data-choice]');
+  if(!picked || sheet.dataset.chosen)return;
+  sheet.dataset.chosen='true';
+  const choice=picked.dataset.choice;
+  if(choice==='remove'){host.closeThen(sheet,()=>onPick(choice));return}
+  host.close();onPick(choice);
+ });
  sheet.querySelector('[aria-selected=true]')?.focus({preventScroll:true});
 }
 const statusChoices=[{id:'open',label:'Opening with',detail:'On your menu the day you open',tone:'open'},{id:'considering',label:'Considering',detail:'You are still deciding',tone:'considering'},{id:'later',label:'For later',detail:'Personalize it now. Leave it out of your opening budget.',tone:'later'},{id:'remove',label:'Not included',detail:'Take it out of your vision',tone:'remove'}];
@@ -149,7 +156,7 @@ function visionWorld(v){
 function makerPicks(v,s){return s.id==='skin'||!facial?[]:facial.serviceItems(v,s.id).makers.filter(m=>m.on)}
 let visionReturn=null;
 /* A saved vision shows as finished until she unlocks it to change something (Build 50). */
-let visionOpen=false,adjustingService='';
+let adjustingService='';
 let previouslyReady = null;
 /* Guide her to a real control on the current shelf. Only the engine decides what counts. */
 function currentPickHint(progress){
@@ -179,6 +186,9 @@ function currentPickHint(progress){
 }
 function finishedService(v){
  return ['facialDiscovery','discover'].includes(stage) && v.services.find(s=>s.id===active && s.personalized);
+}
+function enterMyMenu(){
+ leaveCeremony();host.keep('menu:from-vision',true);exitWorkspace(()=>host.showTab('myMenu'));
 }
 function updateVisionCount(v){
  if(!workspace)return;
@@ -229,14 +239,13 @@ function continueOn(){
   openService(progress.next);return;
  }
  if(!host.canWrite())return;
- const result=M.complete(path);
- if(!result.saved)return;
- host.syncMenuTab?.(true);visionOpen=false;
+ /* Review her choices before lighting Candle 01. */
  paint('offerings','');root.scrollTo?.(0,0);
  const heading=page.querySelector('h1');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
 }
 function paint(next,id,back=false,keepScroll=false){
  const v=M.vision();if(!stages.includes(next))next='welcome';
+ if(workspace && !collectionEdit && v.completionMode==='locked' && !['myMenu','celebrate','offerings'].includes(next))next='offerings';
  /* In the workspace the list of services is home (Build 42): no welcome page in front of it, and an empty vision returns to it. */
  if(workspace && (next==='welcome'||next==='service'))next='define';
  /* A service's kinds of treatment are on its one Discover screen now (Build 51); the page between is gone from the Services tab. */
@@ -267,10 +276,10 @@ function paint(next,id,back=false,keepScroll=false){
  if(stage==='celebrate'&&next!=='celebrate')leaveCeremony();
  stage=next;active=id||'';persistNav();
  if(stage==='offerings'||stage==='define')adjustingService='';
- const savedReview=stage==='offerings' && v.saved && !visionOpen;
+ const savedReview=stage==='offerings' && (v.saved || v.buildProgress.ready);
  layer.classList.toggle?.('mm-saved-review',savedReview);
  layer.classList.toggle?.('mmc-ceremony-mode',stage==='celebrate');
- host.setSegs(layer,(savedReview||menuEntry||collectionEdit||stage==='myMenu')?0:3,['welcome','kits','kitPreview','define','treatments','service'].includes(stage)?0:(['facialApproach','facialDiscovery','discover','workspace','ownedChoice','customChoice','personalize','products','model','compare'].includes(stage))?1:stage==='review'||stage==='celebrate'?3:2);
+ host.setSegs(layer,(stage==='celebrate'||savedReview||menuEntry||collectionEdit||stage==='myMenu')?0:3,['welcome','kits','kitPreview','define','treatments','service'].includes(stage)?0:(['facialApproach','facialDiscovery','discover','workspace','ownedChoice','customChoice','personalize','products','model','compare'].includes(stage))?1:stage==='review'||stage==='celebrate'?3:2);
  const tag=layer.querySelector('.c-flow-tag');
  if(tag){
   const previewable=['facialApproach','facialDiscovery','discover','define','treatments','service','workspace','ownedChoice','customChoice','model','compare','personalize','products','review','prices','value','menuCategory'].includes(stage);
@@ -279,7 +288,7 @@ function paint(next,id,back=false,keepScroll=false){
    if(!workspace.querySelector('.mmv-vision-pill'))workspace.insertAdjacentHTML('beforeend',C.emberButton('Start my vision','Choose your first service',''));
   }else{
    workspace?.querySelector('.mmv-vision-pill')?.remove();
-   tag.innerHTML=(savedReview||stage==='myMenu')?'':collectionEdit?'My collection':previewable?'<button type="button" class="mmv-vision-link" data-vision-preview aria-label="My collection">My collection</button>':'Your vision';
+   tag.innerHTML=(savedReview||stage==='celebrate'||stage==='myMenu')?'':collectionEdit?'My collection':previewable?'<button type="button" class="mmv-vision-link" data-vision-preview aria-label="My collection">My collection</button>':'Your vision';
   }
  }
  const selectionWorkspace=Boolean(workspace && ['define','kits'].includes(stage));
@@ -301,10 +310,10 @@ function paint(next,id,back=false,keepScroll=false){
  }
  const html=stage==='myMenu'?treatmentMenu.render(v):
    stage==='celebrate' && workspace?root.MMCandleCeremony.render(host,{
-    litId:'menu',brand:'/images/medspa-milestone-header.png',kicker:'Candle 01 complete',heading:'Your vision is saved.',
+    litId:'menu',brand:'/images/medspa-milestone-header.png',kicker:'Candle 01 complete',heading:'Your vision is complete.',
     description:'Let’s turn your picks into services your clients can book.',road:host.logic.road(host.guide()),guided:true,
-    actions:C.action('Open My Menu','open-menu','',{primary:true})+C.action('Maybe later','pause','',{text:true})
-   }):stage==='offerings'?root.MMFacialDraft.menu(v,C,...visionWorld(v),{open:visionOpen,candle:host.candle(true,'is-mini')}):stage==='facialApproach'?facial.approach():
+    actions:C.action('Continue to My Menu','ceremony-menu','',{primary:true})+C.action('Stay with my vision','ceremony-stay','',{text:true})
+   }):stage==='offerings'?root.MMFacialDraft.menu(v,C,...visionWorld(v),{workspace:!!workspace,candle:host.candle(v.completionMode==='locked','is-mini')}):stage==='facialApproach'?facial.approach():
    stage==='facialDiscovery'?facial.discovery(v,filter):stage==='discover'?facial.serviceDiscovery(v,active,serviceFilter):V.render(stage,v,active,productBrand,modelId,reviewSection,!!collectionEdit,selectionWorkspace);
  if(same&&keepScroll){
   const top=page.scrollTop,rail=page.querySelector('.mmv-rail'),left=rail?.scrollLeft||0,focus=root.document.activeElement;
@@ -319,7 +328,15 @@ function paint(next,id,back=false,keepScroll=false){
   Array.from(body.children).forEach(x=>{if(x!==page)x.remove()});
   page=host.swap(body,html,back);page.classList.add('mmv-page');
   if(workspace && !same)root.scrollTo?.(0,0);
-  if(stage==='celebrate'){page.classList.add('mmc-ceremony-page');leaveCeremony();disposeCeremony=root.MMCandleCeremony.mount(page,layer,host)}
+  if(stage==='celebrate'){
+   page.classList.add('mmc-ceremony-page');leaveCeremony();
+   const unmount=root.MMCandleCeremony.mount(page,layer,host);
+   page.querySelector('h1')?.focus({preventScroll:true});
+   const nextMenu=workspace?root.setTimeout(()=>{
+    if(page.isConnected && stage==='celebrate' && !root.document.hidden)enterMyMenu();
+   },7000):null;
+   disposeCeremony=()=>{if(nextMenu!==null)root.clearTimeout(nextMenu);unmount()};
+  }
  }
  updateVisionCount(v);
  if(stage==='personalize')applyFilters();
@@ -589,20 +606,23 @@ layer.addEventListener('click',ev=>{
   filter.category=id;filter.batch=1;redraw();
   page.querySelector('.fd-type-options [aria-pressed=true]')?.focus({preventScroll:true});return;
  }
- if(cmd==='vision-unlock'||cmd==='vision-lock'){
-  if(cmd==='vision-lock'){continueOn();return}
-  visionOpen=cmd==='vision-unlock';redraw();root.scrollTo?.(0,0);
-  if(visionOpen)host.toast('Unlocked. Change anything you like.');
-  page.querySelector(visionOpen?'[data-v-action="vision-lock"]':'[data-v-action="vision-unlock"]')?.focus({preventScroll:true});return;
+ if(cmd==='vision-unlock'){
+  if(!host.canWrite())return;
+  host.change(p=>host.G.unlockServiceVision(p),true);redraw();return;
  }
+ if(cmd==='finish-service-vision'){
+  if(!host.canWrite())return;
+  const before=M.vision();
+  if(!before.buildProgress.ready){continueOn();return}
+  const after=host.change(p=>host.G.completeServiceVision({knowledge:host.knowledge,answers:host.answers(),asOf:host.today(),progress:p},path),true).vision;
+  if(after.completionMode!=='locked')return;
+  host.syncMenuTab?.(true);
+  paint(before.completionMode==='editing'?'offerings':'celebrate','',false);root.scrollTo?.(0,0);return;
+ }
+ if(cmd==='ceremony-menu'||cmd==='review-menu'||cmd==='open-menu'){enterMyMenu();return}
+ if(cmd==='ceremony-stay'){paint('offerings','',true);return}
  if(cmd==='review-requirements'){exitWorkspace(()=>host.visionRequirements(id));return}
  if(cmd==='edit-review-services'){exitWorkspace(()=>host.openServices('vision'));return}
- if(cmd==='review-menu'){
-  if(visionOpen && !M.vision().buildProgress.ready){continueOn();return}
-  host.keep('menu:from-vision',true);
-  visionOpen=false;leaveCeremony();exitWorkspace(()=>host.showTab('myMenu'));return;
- }
- if(cmd==='open-menu'){if(visionOpen && !M.vision().buildProgress.ready){continueOn();return}visionOpen=false;leaveCeremony();exitWorkspace(()=>host.showTab('myMenu'));return}
  if(cmd==='vision-return'){
   const origin=visionReturn;visionReturn=null;
   paint(origin?.stage||'define',origin?.active||'',true);
@@ -1087,7 +1107,7 @@ else if(returnPoint && M.find(v,returnPoint.service)) {
  const source=button?.closest('.mmv-brand')?.querySelector('a.mmv-source');
  if(source){const details=source.closest('.mmv-brand-info');if(details)details.open=true;const more=source.closest('.mmv-extra-brands');if(more)more.open=true;source.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});source.focus({preventScroll:true})}
 } else if(menuEntry&&v.saved)paint('prices','');
-else if(workspace && entry==='vision' && v.saved)paint('offerings','');
+else if(workspace && (entry==='vision'||(!entry && (resume==='offerings'||v.saved))) && (v.saved||v.buildProgress.ready))paint('offerings','');
 else if(workspace)paint('define','');
 else if(entry==='vision'&&v.saved)paint('review','');
 else if(v.saved&&(!resume||resume==='welcome'||resume==='celebrate'||resume==='review'))paint('review','');

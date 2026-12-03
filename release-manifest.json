@@ -16,6 +16,23 @@
   },
   "builds": [
     {
+      "build": 65,
+      "date": "2026-12-03",
+      "by": "ChatGPT",
+      "title": "Complete your vision and light Candle 01",
+      "review": "founder",
+      "engine": "1.7.31",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Review your services, complete your vision with Ember and light the candle before entering My Menu. Unlock the completed vision to adjust it, then lock it again."
+      ],
+      "toTest": [
+        "Review picks before completion. Complete the vision, watch the candle, return from My Menu, then unlock, edit and relock the vision."
+      ],
+      "known": []
+    },
+    {
       "build": 64,
       "date": "2026-12-03",
       "by": "Claude",

@@ -28,7 +28,8 @@
   function menu(vision,c,world,other=[],state={}){
     const services=vision.services.filter(s=>s.inVision);
     const count=world.reduce((n,w)=>n+w.items.length+(w.makers||[]).length,0)+other.length;
-    const finished=vision.saved && !state.open;
+    const locked=vision.completionMode==='locked';
+    const finished=state.workspace || vision.saved;
     let usesIllustration=false;
     function pickRow(p,serviceId){
       const flag=vision.reviewSnapshot.flags.find(f=>f.id===serviceId && f.devices.some(d=>d.id===p.id));
@@ -40,7 +41,7 @@
         (p.supplyNotes||[]).map(s=>'<small class="fa-pick-does">Supply to plan for · '+c.e(s.name)+(s.package?'. '+c.e(s.package):'')+'</small>').join('')+(p.unavailable?'<small>Unavailable</small>':'')+
         vision.offerings.filter(o=>(p.usedBy||[]).includes(o.id)).map(o=>'<small>Used by '+c.e(o.label)+'</small>').join('')+(flag?'<button type="button" class="mm-state-check" data-v-action="review-requirements" data-v-id="'+c.e(serviceId)+'">Check state rules →</button>':'')+'</span>';
       /* A pencil on each thing in her saved vision opens the service where that thing lives, on its brand and type. */
-      const pencil=serviceId?'<button type="button" class="mmv-status-edit fa-pick-edit" data-v-action="edit-pick" data-v-id="'+c.e(serviceId)+'" data-brand="'+c.e(p.brand||'')+'" data-type="'+c.e(p.kind==='system'?'device':p.category||'')+'" data-part="'+c.e(p.part||'')+'" aria-label="'+c.e('Edit '+name)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h3.2L18.6 8.6a1.8 1.8 0 0 0 0-2.5l-.7-.7a1.8 1.8 0 0 0-2.5 0L5 15.8V19Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m13.8 7 3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>':'';
+      const pencil=!locked && serviceId?'<button type="button" class="mmv-status-edit fa-pick-edit" data-v-action="edit-pick" data-v-id="'+c.e(serviceId)+'" data-brand="'+c.e(p.brand||'')+'" data-type="'+c.e(p.kind==='system'?'device':p.category||'')+'" data-part="'+c.e(p.part||'')+'" aria-label="'+c.e('Edit '+name)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h3.2L18.6 8.6a1.8 1.8 0 0 0 0-2.5l-.7-.7a1.8 1.8 0 0 0-2.5 0L5 15.8V19Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m13.8 7 3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>':'';
       if(finished)return '<li class="fa-done-row" title="'+c.e(name)+'">'+body+pencil+'</li>';
       const manage=p.kind==='system' && !['shortlisted','preferred'].includes(p.state);
       return '<li class="fa-swipe" data-pick-id="'+c.e(p.id)+'" title="'+c.e(name)+'">'+swipeContent(c,p.id,name,body,manage?'manage-device':'remove-vision-pick',manage)+'</li>';
@@ -55,35 +56,36 @@
       const penNote=deviceDecision?'<p class="fa-world-empty">'+c.e(deviceDecision)+'</p>':'';
       const choices=s.treatments.filter(t=>t.selected).map(t=>t.name);
       const intent={open:'Opening with',considering:'Considering',later:'For later'}[s.intent];
-      if(finished)return '<section class="fa-world fa-world-done" data-world="'+c.e(s.id)+'"><div class="fa-done-head">'+c.pic(s)+'<span><small'+(s.intent==='later'?' class="fa-later"':'')+'>'+c.e(intent||'In my vision')+'</small><strong>'+c.e(s.name)+'</strong>'+(choices.length?'<em>'+c.e(choices.join(' · '))+'</em>':'')+'</span><button type="button" class="mm-adjust" data-v-action="adjust-service" data-v-id="'+c.e(s.id)+'" aria-label="Adjust '+c.e(s.name)+'">Adjust</button></div>'+
+      if(finished)return '<section class="fa-world fa-world-done" data-world="'+c.e(s.id)+'"><div class="fa-done-head">'+c.pic(s)+'<span><small'+(s.intent==='later'?' class="fa-later"':'')+'>'+c.e(intent||'In my vision')+'</small><strong>'+c.e(s.name)+'</strong>'+(choices.length?'<em>'+c.e(choices.join(' · '))+'</em>':'')+'</span>'+(locked?'':'<button type="button" class="mm-adjust" data-v-action="adjust-service" data-v-id="'+c.e(s.id)+'" aria-label="Adjust '+c.e(s.name)+'">Adjust</button>')+'</div>'+
         penNote+(items.length||makers.length?'<ul class="fa-world-items">'+items.map(p=>pickRow(p,s.id)).join('')+makers.map(makerRow).join('')+'</ul>':'')+'</section>';
       const body='<button type="button" class="fa-service-summary" data-v-action="status" data-v-id="'+c.e(s.id)+'" aria-label="'+c.e(s.name+': '+(intent||'')+'. Change')+'">'+c.pic(s)+'<span><strong>'+c.e(s.name)+'</strong><small>'+(s.intent==='later'?'<b class="fa-later">For later</b> ':'')+c.e([s.intent==='later'?'':intent,...choices].filter(Boolean).join(' · '))+'</small></span><span class="fa-cart-edit">Change</span></button>';
       return '<section class="fa-world" data-world="'+c.e(s.id)+'"><div class="fa-swipe fa-service-pick">'+swipeContent(c,s.id,s.name,body,'remove-vision-service')+'</div>'+
         penNote+(items.length||makers.length?'<ul class="fa-world-items">'+items.map(p=>pickRow(p,s.id)).join('')+makers.map(makerRow).join('')+'</ul>':penNote?'':'<p class="fa-world-empty">'+c.e(s.needs?'What it takes: '+s.needs:'Nothing chosen for '+s.name.toLowerCase()+' yet.')+'</p>')+
         '<button type="button" class="fa-world-add" data-v-action="world-add" data-v-id="'+c.e(s.id)+'"><span aria-hidden="true">+</span> '+c.e(items.length||makers.length?'Add to '+s.name.toLowerCase():'Explore products & equipment')+'</button></section>';
     }).join('');
-    const extra=other.length?'<section class="fa-world"><h3 class="fa-world-other">Also saved</h3><ul class="fa-world-items">'+other.map(pickRow).join('')+'</ul></section>':'';
+    const extra=other.length?'<section class="fa-world"><h3 class="fa-world-other">Also saved</h3><ul class="fa-world-items">'+other.map(p=>pickRow(p,'')).join('')+'</ul></section>':'';
     const ready=vision.buildProgress.ready;
     const snap=vision.reviewSnapshot;
     const chips=[['open','Opening with'],['considering','Considering'],['later','For later']].map(([intent,label])=>{
       const group=services.filter(s=>s.intent===intent);
       return intent==='later' && !group.length?'':'<div data-intent="'+intent+'"><strong>'+group.length+' '+label+'</strong><small>'+c.e(group.map(s=>s.name).join(', ')||'None yet')+'</small></div>';
     }).join('');
-    const header='<header class="mmv-head mm-review-head"><p class="mmv-kicker fa-lit">'+(finished?(state.candle||'')+'Candle 01 · Lit':'Review · 3 of 3')+'</p><div class="mm-vision-title"><h1>'+(finished?'My service vision':'Your Starter Vision')+'</h1></div>'+(finished?'<p>This is the practice you are creating.</p>':'')+'<div class="mm-snapshot">'+chips+'</div>'+(finished?'':'<p>Turn these picks into your client menu and check state rules before you spend.</p>')+'</header>';
+    const header='<header class="mmv-head mm-review-head"><p class="mmv-kicker fa-lit">'+(state.candle||'')+(locked?'Candle 01 · Lit':'Candle 01 · Your vision')+'</p><div class="mm-vision-title"><h1>My service vision</h1></div><p>This is the practice you are creating.</p><div class="mm-snapshot">'+chips+'</div></header>';
     const names=snap.flags.map(f=>f.name);
     const notes=names.length?'<button type="button" class="mm-rule-card" data-v-action="review-requirements"><img src="/images/ember/default.svg" alt="" width="35" height="38"><span><strong>Heads up on '+c.e(names.join(', '))+'</strong><small>'+c.e(snap.role)+' profile · Check training and oversight rules in your state before buying equipment.</small><b>Requirements ›</b></span></button>':'';
+    const callToAction=locked?'My Menu':vision.completionMode==='editing'?'Lock my vision':'Complete my vision';
     const handoff='<div class="mm-vision-dock">'+
-      '<button type="button" class="mm-vision-back" data-v-action="define" aria-label="Back to service selection" title="Back to service selection"><span aria-hidden="true">‹</span></button>'+
-      '<button type="button" class="mm-menu-forward" data-v-action="'+(vision.saved?'review-menu':'complete')+'"><img src="/images/ember/default.svg" alt="" width="38" height="38"><span>'+(vision.saved?'Create my menu':'Save my vision')+'</span></button></div>';
+      (locked?'<button type="button" class="mm-unlock-vision" data-v-action="vision-unlock">'+lockIcon+'Unlock to edit</button>':'<button type="button" class="mm-vision-back" data-v-action="define" aria-label="Back to service selection" title="Back to service selection"><span aria-hidden="true">‹</span></button>')+
+      '<button type="button" class="mm-menu-forward" data-v-action="'+(locked?'review-menu':'finish-service-vision')+'"><img src="/images/ember/default.svg" alt="" width="38" height="38"><span>'+callToAction+'</span></button></div>';
     if(finished)return '<div class="mmv-content fa-menu fa-cart fa-finished mm-review">'+header+
       '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Saved service list">'+blocks+extra+notes+
-      (usesIllustration?'<small class="fa-pick-caption">Pictures show the type of product, not the product itself.</small>':'')+'</section><button type="button" class="mm-edit-services" data-v-action="define">+ Add or edit services</button></div>'+handoff+'</div>';
+      (usesIllustration?'<small class="fa-pick-caption">Pictures show the type of product, not the product itself.</small>':'')+'</section>'+(locked?'':'<button type="button" class="mm-edit-services" data-v-action="define">+ Add or edit services</button>')+'</div>'+handoff+'</div>';
     return '<div class="mmv-content fa-menu fa-cart mm-review">'+header+
       '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Your vision">'+
       (blocks||'<p>Choose the first service you want to offer.</p>')+extra+
       (ready && services.length?'<button type="button" class="fa-world-add fa-world-service" data-v-action="define"><span aria-hidden="true">+</span> Add another service</button>':'')+
       notes+
-      (vision.saved?'<button type="button" class="fa-unlock is-open" data-v-action="vision-lock">'+lockIcon+'<span><strong>Done changing</strong><small>Save my updated vision.</small></span><i aria-hidden="true">›</i></button>':'')+
+      (vision.saved?'<button type="button" class="fa-unlock is-open" data-v-action="finish-service-vision">'+lockIcon+'<span><strong>Done changing</strong><small>Save my updated vision.</small></span><i aria-hidden="true">›</i></button>':'')+
       (usesIllustration?'<small class="fa-pick-caption">Pictures show the type of product, not the product itself.</small>':'')+
       (count?'<button type="button" class="mmv-text fa-world-manage" data-vision-preview>Manage my collection</button>':'')+'</section>'+
       '</div>'+handoff+
