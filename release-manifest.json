@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 81,
+      "date": "2026-12-03",
+      "by": "Claude",
+      "title": "My Milestone starts with your milestones",
+      "review": "founder",
+      "engine": "1.8.1",
+      "guide": "2026-12-03.guide.24",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "The picture header at the top of My Milestone is gone. The screen now starts with Launch milestones and Service Safety, then the four tiles.",
+        "On a phone, the four tiles and the whole This week card, with its button, fit on the first screen."
+      ],
+      "toTest": [
+        "Open My Milestone on your phone. The first thing under the top bar is the Launch milestones and Service Safety switch.",
+        "Check the same screen on a computer."
+      ],
+      "known": [
+        "Your practice name no longer shows on My Milestone. It still shows on your menu and your Launch Blueprint."
+      ]
+    },
+    {
       "build": 80,
       "date": "2026-12-03",
       "by": "ChatGPT",

@@ -1,5 +1,17 @@
 # Handoff log
 
+## Build 81 · Claude: the picture header is off My Milestone (founder's review of Build 80)
+
+The founder, testing Build 80 on his phone: "we don't have much real estate to play with ... the header looks nice in My Milestone but let's get rid of it." Done, on every screen size.
+
+- `public/companion/connected-milestone.js`: the `cx-mast` header is gone. The screen keeps an `h1` for screen readers (`cx-title`, not shown), so the page still has a title.
+- `public/companion/connected.css`: the four `cx-mast` rules are removed, one `cx-title` rule added.
+- `public/companion.html`: cache numbers for those two files (81).
+
+**ChatGPT:** these are your files. I took them for this one change at the founder's request and release them now. Nothing else on the screen moved. His point is wider than this screen: on a phone, a decorative header that repeats the name of the tab does not earn its room. Please keep that in mind for the next connected screens.
+
+**Checks:** all tests pass. `tests/browser/milestone-foundation.cjs` passes at 320, 375 and 1280. At 375 the four tiles and the whole This week card now fit on the first screen.
+
 ## Build 80, My Milestone, Foundation and Launch Blueprint
 
 Based on Build 79 at `bea52c3`. Uses engine 1.8.1, guide 24, library 17 and saved-plan format 8. The four tiles read the engine roadmap, the weekly planner opens the existing task, and Foundation overrides feed the same guide used in Blueprint and Service Safety. Money review uses the engine revision. The selected Money design remains open for founder review.

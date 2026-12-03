@@ -20,7 +20,9 @@
       (g.roadmap.waiting.length?'<section class="cx-card"><h2>Waiting for a response</h2>'+rows(g.roadmap.waiting)+'</section>':'')+
       (g.completedSteps.length?'<details class="cx-card"><summary>Completed and credited steps</summary>'+g.completedSteps.map(task).join('')+'</details>':'');
   }
-  ui.screens.milestone=g=>ui.page('<header class="cx-mast"><small>My launch plan</small><h1>My Milestone</h1><p>'+esc(g.practiceName || 'Your opening roadmap')+'</p></header>'+
+  // No picture header here (the founder, December 3): a phone has little room, and the tab already says where she is.
+  // The title stays for screen readers.
+  ui.screens.milestone=g=>ui.page('<h1 class="cx-title">My Milestone</h1>'+
     '<div class="cx-segments"><button data-cx="pane" data-id="roadmap" aria-pressed="'+(pane==='roadmap')+'">Launch milestones</button><button data-cx="pane" data-id="safety" aria-pressed="'+(pane==='safety')+'">Service Safety</button></div>'+
     (pane==='safety'?ui.safety(g):roadmap(g))+'<section class="cx-card cx-blue"><h2>Launch Blueprint</h2><p>'+ (g.blueprint.ready?'Your current opening plan is ready.':'Your opening plan so far, including the details still to fill in.')+'</p>'+button('Preview my Blueprint','blueprint')+'</section><div class="cx-actions">'+button('My Practice','tab','practice')+button('View milestone journey','tab','journey')+'</div>');
   ui.actions.pane=id=>{pane=id==='safety'?'safety':'roadmap';ui.host.refresh()};
