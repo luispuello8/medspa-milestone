@@ -16,6 +16,30 @@
   },
   "builds": [
     {
+      "build": 75,
+      "date": "2026-12-03",
+      "by": "ChatGPT",
+      "title": "Build your menu from your vision and price individual add-ons",
+      "review": "founder",
+      "engine": "1.7.32",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "My Menu uses the same Ember portrait, plum button and gold border as Vision.",
+        "The lock opens with a small lift and turn.",
+        "Add a service uses the categories, treatments and products selected in your vision.",
+        "Add-ons has its own section. Choose a saved mask or LED device and set its own name and price.",
+        "The service drawer opens on All with roomier product rows and a centered close icon."
+      ],
+      "toTest": [
+        "Save a treatment with a price and visit time, then tap Build my menu.",
+        "Unlock the finished menu with Ember. The same Build my menu button returns.",
+        "Choose only Facials in Vision. In My Menu, add a service and check its choices.",
+        "Add one saved mask as an add-on, lock the menu and check its price."
+      ],
+      "known": []
+    },
+    {
       "build": 74,
       "date": "2026-12-03",
       "by": "ChatGPT",

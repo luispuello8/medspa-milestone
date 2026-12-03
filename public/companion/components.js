@@ -81,12 +81,18 @@
       const attrs=actionName?'data-v-action="'+e(actionName)+'"':'data-open-vision';
       return '<button type="button" '+attrs+' class="mm-ember-button'+(celebrate?' mm-ember-bloom':'')+(actionName?'':' mmv-vision-pill')+'"><img src="/images/ember/default.svg" alt="" width="36" height="36"><span class="mm-ember-copy"><strong data-ember-label>'+e(label)+'</strong><small data-ember-detail aria-live="polite" aria-atomic="true">'+e(detail)+'</small></span></button>';
     }
+    function menuClose(){
+      return '<button type="button" class="md-close" data-act="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16"><path d="m5 5 10 10m0-10L5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>';
+    }
+    function buildButton(label,action,disabled=false,hintId=''){
+      return '<button type="button" class="mm-menu-forward" data-v-action="'+e(action)+'"'+(disabled?' disabled':'')+(hintId?' aria-describedby="'+e(hintId)+'"':'')+'><img src="/images/ember/default.svg" alt="" width="38" height="38"><span>'+e(label)+'</span></button>';
+    }
     function emberSeal(locked,action,label,disabled=false,hintId){
-      const shackle=locked?'M8 10V7a4 4 0 0 1 8 0v3':'M8 10V7a4 4 0 0 1 8 0';
+      const shackle=locked?'M8 11 L8 7.8 C8 2.3 16 2.3 16 7.8 L16 11':'M8 11 L8 6.3 C8 1 18.2 1 18.2 5.1 L18.2 6.2';
       const badge='<svg aria-hidden="true" viewBox="0 0 24 24"><path class="vf-shackle" d="'+shackle+'"/><rect x="5.5" y="10" width="13" height="10" rx="2"/><path d="M12 14v2"/></svg>';
       return '<button class="vf-ember" type="button" data-v-action="'+e(action)+'" aria-label="'+e(label)+'" title="'+e(label)+'"'+(disabled?' disabled':'')+(hintId?' aria-describedby="'+e(hintId)+'"':'')+'><img src="/images/ember/default.svg" width="48" height="48" alt=""><span>'+badge+'</span>'+(locked?'<strong class="vf-unlock-caption">Your '+(action==='vision-unlock'?'vision':'menu')+' is locked<small><b>Click</b><i>Tap</i> Ember to edit</small></strong>':'')+'</button>';
     }
-    return {emberSeal,emberButton,metric,route,segments,e,pic,pictureSource,mark,brandMark,source,action,note,visualLabel,systemPrice,offerPrice,wireImages,money,shortDate,staleNote,productTags,ownProductForm,ownProductValues,ownPrice};
+    return {menuClose,buildButton,emberSeal,emberButton,metric,route,segments,e,pic,pictureSource,mark,brandMark,source,action,note,visualLabel,systemPrice,offerPrice,wireImages,money,shortDate,staleNote,productTags,ownProductForm,ownProductValues,ownPrice};
   }
   /* "Another brand" in her own product's form opens the field to type it. */
   if(root.document)root.document.addEventListener('change',ev=>{
