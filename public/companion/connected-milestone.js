@@ -64,6 +64,10 @@
     (pane==='safety'?ui.safety(g):tiles(g)+list(g)+completed(g))+'<div class="cx-quiet">'+quiet('My Practice','practice')+quiet('Milestone journey','journey')+'</div>');
   /* The Launch Blueprint card. It sits on Today, as what her candles lead to. */
   ui.blueprintCard=g=>'<section class="cx-blueprint"><h2>Launch Blueprint</h2><p>'+(g.blueprint.ready?'Your current opening plan is ready.':'Your opening plan so far, including the details still to fill in.')+'</p>'+button('Preview my Blueprint','blueprint')+'</section>';
+  ui.openLaunchTile = id => {
+    pane='roadmap'; tileId=id; showAll=false;
+    ui.host.showTab('milestone');
+  };
   ui.actions.pane=id=>{pane=id==='safety'?'safety':'roadmap';ui.host.refresh()};
   ui.actions.tile=id=>{
     tileId=tileId===id?'':id;showAll=false;ui.host.refresh();

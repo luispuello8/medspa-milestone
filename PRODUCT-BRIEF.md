@@ -162,3 +162,7 @@ Imagine, Personalize, Collect, Review and Complete are the shared interaction st
 Every service in the opening vision, including one for later, contributes once to Ember’s progress after a product or device is saved. The founder’s role informs the requirements reminder in the vision review. She can change her current professional role and practice setup on Today. Completing My Menu reveals the printed menu from the top. Ember’s Unlock to edit reopens it for changes.
 
 The locked service vision is one framed summary of the practitioner’s actual selections. My Menu builds single visits or series from those selections in a drawer. The finished menu groups shared enhancements and hands individual product demand and treatment rates to Money.
+
+### Today, Sprint 1
+
+Today shows seven launch chapters through two four-pillar views. Business connects both views. The weekly card holds assigned tasks and the Blueprint celebrates a completed launch plan. See [the shared Sprint 1 plan](docs/today-sprint-1.md).

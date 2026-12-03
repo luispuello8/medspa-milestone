@@ -1,6 +1,6 @@
 # The engine's parts: what each one gives, and how to add one
 
-**December 3, 2026 · engine 1.8.4 · plan format 8 · built, tested, on `test` as an engine-only build.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
+**December 3, 2026 · engine 1.8.5 · plan format 8 · built, tested, on `test` as an engine-only build.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
 
 ## 1. The idea in five lines
 
@@ -359,3 +359,5 @@ The rules a part keeps:
 - **The earlier journey still has its two area locks**, for the screens that still use it. The roadmap here never locks.
 
 The ledger supplies `money.verified` for evidence-only setup and monthly lines and their receipt history. Its visit projection uses the same eligibility, margin and rounding rules with verified overhead. Calendar confirmation is saved in `plan.ext.calendar`. G.confirmCalendar(plan, knowledge, itemId, start, end) records the dates the founder confirmed in her calendar. G.calendarFile(input, {uid}) exports one event. Rescheduling makes the old confirmation stale.
+
+Today reads `homeJourney` from the candles part. It exposes seven chapters, the number lit, the first unfinished chapter, planning completion and upstream review IDs. Each launch chapter groups the applicable roadmap rows for its tile. UI focus and browsing are navigation preferences.

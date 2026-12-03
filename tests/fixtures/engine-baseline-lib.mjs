@@ -30,7 +30,7 @@ export const NEW_IN_1_7_5 = ['version', 'outside', 'estimate', 'estimatedOn', 'p
 /* Added by 1.8.0 (the connected engine): whole new branches of the guide, each given by a part (engine/parts/).
    They are named by where they are, not by name alone: a short name such as `monthly` or `safety` may also be an
    older field somewhere else, and that one must still be compared. A branch inside a list is never matched. */
-export const NEW_BRANCHES_1_8_0 = ['parts', 'roadmap', 'tiles', 'recommended', 'completedSteps', 'feasibility', 'desk', 'pace', 'safety', 'foundation', 'candles', 'candleFocus', 'blueprint', 'calendar',
+export const NEW_BRANCHES_1_8_0 = ['parts', 'roadmap', 'tiles', 'recommended', 'completedSteps', 'feasibility', 'desk', 'pace', 'safety', 'foundation', 'candles', 'candleFocus', 'homeJourney', 'blueprint', 'calendar',
   'money.verified', 'money.setup', 'money.monthly', 'money.expenses', 'money.visit', 'money.review'];
 
 export function withoutNew(value, drop = NEW_IN_1_7_5, branches = NEW_BRANCHES_1_8_0, path = '') {

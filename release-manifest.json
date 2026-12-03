@@ -16,6 +16,26 @@
   },
   "builds": [
     {
+      "build": 87,
+      "date": "2026-12-03",
+      "by": "ChatGPT",
+      "title": "Seven launch chapters on the Today staircase",
+      "review": "founder",
+      "engine": "1.8.5",
+      "guide": "2026-12-03.guide.26",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Browse four candles at a time. Business connects the two views. One weekly card sits directly beneath the staircase."
+      ],
+      "toTest": [
+        "Queue a supplier step while reviewing Money. Review your numbers and return to Today. Tap the supplier task, then return to see Vendors highlighted.",
+        "Reopen My Menu and follow the review pill. Preview your current Blueprint, or finish all seven chapters for the completed plan."
+      ],
+      "known": [
+        "Which chapter you were browsing is remembered on this device. Practice records and receipts use the existing saved plan."
+      ]
+    },
+    {
       "build": 86,
       "date": "2026-12-03",
       "by": "Claude",
