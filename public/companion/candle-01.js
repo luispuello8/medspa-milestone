@@ -415,6 +415,41 @@ function modelImpact(modelId){
  });
 }
 function redraw(){paint(stage,active,false,true)}
+function unlockWithEmber(button,apply){
+ const view=button.closest('.mmv-content');
+ if(!view || view.classList.contains('vf-unlocking') || !host.canWrite())return;
+ const reduced=root.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const owner=page;
+ function enterEditor(){
+  if(!button.isConnected || page!==owner || !host.canWrite()){
+   view.classList.remove('vf-unlocking');return;
+  }
+  const selector='[data-menu-line], [data-world]';
+  const anchor=Array.from(view.querySelectorAll(selector)).find(row=>{
+   const rect=row.getBoundingClientRect();
+   return rect.bottom>0 && rect.top<root.innerHeight;
+  });
+  const top=anchor?.getBoundingClientRect().top;
+  apply();
+  const editor=owner.querySelector('.vf-editing');
+  if(!editor)return;
+  if(anchor){
+   const match=Array.from(editor.querySelectorAll(selector)).find(row=>
+    anchor.hasAttribute('data-world')?row.dataset.world===anchor.dataset.world:row.dataset.menuLine===anchor.dataset.menuLine);
+   if(match){
+    const details=match.closest('details');if(details)details.open=true;
+    const delta=match.getBoundingClientRect().top-top;
+    if(owner.scrollHeight>owner.clientHeight && /auto|scroll/.test(root.getComputedStyle(owner).overflowY))owner.scrollTop+=delta;
+    else root.scrollBy({top:delta,behavior:'instant'});
+   }
+  }
+  if(!reduced)editor.classList.add('vf-just-unlocked');
+  (editor.querySelector('.mm-adjust,.tm-edit')||editor.querySelector('.vf-ember'))?.focus({preventScroll:true});
+ }
+ view.classList.add('vf-unlocking');
+ if(reduced)enterEditor();
+ else root.setTimeout(enterEditor,280);
+}
 function revealVision(){
  const binding=page?.querySelector('.vf-binding');
  if(!binding)return;
@@ -633,8 +668,7 @@ layer.addEventListener('click',ev=>{
   page.querySelector('.fd-type-options [aria-pressed=true]')?.focus({preventScroll:true});return;
  }
  if(cmd==='vision-unlock'){
-  if(!host.canWrite())return;
-  host.change(p=>host.G.unlockServiceVision(p),true);redraw();revealVision();return;
+  unlockWithEmber(b,()=>{host.change(p=>host.G.unlockServiceVision(p),true);redraw()});return;
  }
  if(cmd==='finish-service-vision'){
   if(!host.canWrite())return;
@@ -731,6 +765,9 @@ layer.addEventListener('click',ev=>{
    page.querySelector('.fa-add-service, [data-vision-preview]')?.focus({preventScroll:true});
   });
   return;
+ }
+ if(stage==='myMenu' && cmd==='menu-unlock'){
+  unlockWithEmber(b,()=>treatmentMenu.act(cmd,M.vision(),redraw,b));return;
  }
  if(stage==='myMenu' && treatmentMenu.act(cmd,M.vision(),redraw,b))return;
  if(cmd==='vision-pick'){host.keep('menu:return',b.dataset.offering);host.showVisionPick(id);return}

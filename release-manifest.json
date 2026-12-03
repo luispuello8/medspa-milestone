@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 74,
+      "date": "2026-12-03",
+      "by": "ChatGPT",
+      "title": "Unlock with Ember and build your updated vision",
+      "review": "founder",
+      "engine": "1.7.32",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Tap Ember to open the lock and reveal editing controls.",
+        "Build my vision returns on your unlocked service vision."
+      ],
+      "toTest": [
+        "Unlock your vision, adjust a choice, then tap Build my vision to lock it again.",
+        "Open a completed menu, tap Ember and finish with Done editing."
+      ],
+      "known": []
+    },
+    {
       "build": 73,
       "date": "2026-12-03",
       "by": "ChatGPT",
@@ -818,8 +837,12 @@
       "engine": "1.7.23",
       "guide": "2026-12-01.guide.23",
       "library": "2026-12-02.library.15",
-      "whatsNew": ["A sliders icon beside the skincare tags opens the full list of product types."],
-      "toTest": ["Open the skincare shelf, tap the filter icon and select a category. Tap All to return to browsing."],
+      "whatsNew": [
+        "A sliders icon beside the skincare tags opens the full list of product types."
+      ],
+      "toTest": [
+        "Open the skincare shelf, tap the filter icon and select a category. Tap All to return to browsing."
+      ],
       "known": []
     },
     {
@@ -831,9 +854,16 @@
       "engine": "1.7.23",
       "guide": "2026-12-01.guide.23",
       "library": "2026-12-02.library.15",
-      "whatsNew": ["Review selected services, products and equipment together. Edit a selection, add more, or take your choices into My Menu.", "Find skincare by tapping product types above the brand shelf. Enzyme masks appear under both Enzymes and Masks."],
-      "toTest": ["Open Services, browse Facials and tap Enzymes. Save a product, open Build My Vision, then try Add more and Make my menu. After saving a treatment, revisit Services and open your existing menu."],
-      "known": ["Some product images are category illustrations."]
+      "whatsNew": [
+        "Review selected services, products and equipment together. Edit a selection, add more, or take your choices into My Menu.",
+        "Find skincare by tapping product types above the brand shelf. Enzyme masks appear under both Enzymes and Masks."
+      ],
+      "toTest": [
+        "Open Services, browse Facials and tap Enzymes. Save a product, open Build My Vision, then try Add more and Make my menu. After saving a treatment, revisit Services and open your existing menu."
+      ],
+      "known": [
+        "Some product images are category illustrations."
+      ]
     },
     {
       "build": 37,
@@ -844,8 +874,12 @@
       "engine": "1.7.23",
       "guide": "2026-12-01.guide.23",
       "library": "2026-12-02.library.15",
-      "whatsNew": ["Treatment recommendations show photos, saved products, price per visit and time per visit. Use Add to menu or carry those details into Customize."],
-      "toTest": ["Change a Signature Facial price and duration, then add it. Reopen My Menu to check the photo, products, price and time."],
+      "whatsNew": [
+        "Treatment recommendations show photos, saved products, price per visit and time per visit. Use Add to menu or carry those details into Customize."
+      ],
+      "toTest": [
+        "Change a Signature Facial price and duration, then add it. Reopen My Menu to check the photo, products, price and time."
+      ],
       "known": []
     },
     {
@@ -857,8 +891,12 @@
       "engine": "1.7.23",
       "guide": "2026-12-01.guide.23",
       "library": "2026-12-02.library.15",
-      "whatsNew": ["My Menu shows personalized treatment ideas with photos and an outlined button to create your own service. Signature Facial stays available until you save one. Brand initials carry through product selection and menu photos."],
-      "toTest": ["Choose Facials in Vision. Open My Menu, customize Signature Facial, then save it. Remove it to see the recommendation again."],
+      "whatsNew": [
+        "My Menu shows personalized treatment ideas with photos and an outlined button to create your own service. Signature Facial stays available until you save one. Brand initials carry through product selection and menu photos."
+      ],
+      "toTest": [
+        "Choose Facials in Vision. Open My Menu, customize Signature Facial, then save it. Remove it to see the recommendation again."
+      ],
       "known": []
     },
     {
@@ -897,8 +935,12 @@
       "engine": "1.7.22",
       "guide": "2026-12-01.guide.23",
       "library": "2026-12-02.library.14",
-      "whatsNew": ["Each desktop skincare brand card shows its initials in a small medallion on the photo."],
-      "toTest": ["Open the desktop skincare brand shelf. Select the FR medallion on Face Reality to open its products."],
+      "whatsNew": [
+        "Each desktop skincare brand card shows its initials in a small medallion on the photo."
+      ],
+      "toTest": [
+        "Open the desktop skincare brand shelf. Select the FR medallion on Face Reality to open its products."
+      ],
       "known": []
     },
     {
@@ -910,8 +952,12 @@
       "engine": "1.7.22",
       "guide": "2026-12-01.guide.23",
       "library": "2026-12-02.library.14",
-      "whatsNew": ["Discover your skincare has a plum photo banner and larger brand cards with category imagery on desktop."],
-      "toTest": ["Open the desktop skincare shelf, choose a brand and filter its products. Build My Vision is at the bottom right."],
+      "whatsNew": [
+        "Discover your skincare has a plum photo banner and larger brand cards with category imagery on desktop."
+      ],
+      "toTest": [
+        "Open the desktop skincare shelf, choose a brand and filter its products. Build My Vision is at the bottom right."
+      ],
       "known": []
     },
     {
@@ -923,8 +969,12 @@
       "engine": "1.7.22",
       "guide": "2026-12-01.guide.23",
       "library": "2026-12-02.library.14",
-      "whatsNew": ["On desktop, Build My Vision sits at the bottom right of the Services content with a larger Ember and pick count."],
-      "toTest": ["Open the skincare shelf on desktop. Expand a brand’s product list and scroll to the end to see Build My Vision on the right. Select it to review your picks."],
+      "whatsNew": [
+        "On desktop, Build My Vision sits at the bottom right of the Services content with a larger Ember and pick count."
+      ],
+      "toTest": [
+        "Open the skincare shelf on desktop. Expand a brand’s product list and scroll to the end to see Build My Vision on the right. Select it to review your picks."
+      ],
       "known": []
     },
     {
@@ -936,8 +986,12 @@
       "engine": "1.7.22",
       "guide": "2026-12-01.guide.23",
       "library": "2026-12-02.library.14",
-      "whatsNew": ["Services has roomier cards with a status dropdown beneath each name. Tap the photo or title to open the service details."],
-      "toTest": ["Change Facials from Considering to Opening with or For later. Reopen Services to see the saved choice. Try Not included, then cancel the removal."],
+      "whatsNew": [
+        "Services has roomier cards with a status dropdown beneath each name. Tap the photo or title to open the service details."
+      ],
+      "toTest": [
+        "Change Facials from Considering to Opening with or For later. Reopen Services to see the saved choice. Try Not included, then cancel the removal."
+      ],
       "known": []
     },
     {

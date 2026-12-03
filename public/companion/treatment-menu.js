@@ -210,7 +210,7 @@
       const advanced=canPackage?'<details class="tm-more"><summary>Packages &amp; add-ons</summary>'+packages+extras+add('menu-add','','More menu options','More menu options')+'</details>':'';
       const canLock=canFinish && vision.myMenu.canComplete && treatments.some(o=>ready(o) && o.minutes>0 && o.amount!=null) && listed.every(o=>ready(o) && (o.kind!=='treatment'||(o.minutes>0 && o.amount!=null)));
       const hint=canLock?'':'<p class="tm-lock-hint" id="tm-lock-hint">Save a treatment with a price and visit time to complete your menu.</p>';
-      return '<div class="mmv-content tm-menu tm-studio tm-bound vf-editing"><div class="vf-binding">'+c.emberSeal(false,'menu-done','Complete and lock my menu',!canLock,canLock?'':'tm-lock-hint')+'<div class="tm-sheet">'+plate(host.canWrite())+cats+advanced+'</div></div>'+hint+'</div>';
+      return '<div class="mmv-content tm-menu tm-studio tm-bound vf-editing"><div class="vf-binding">'+c.emberSeal(false,'menu-done','Complete and lock my menu',!canLock,canLock?'':'tm-lock-hint')+'<div class="tm-sheet">'+plate(host.canWrite())+cats+advanced+'</div></div>'+hint+(host.recall('menu:editing-finished')?'<div class="mm-vision-dock"><button class="mm-menu-forward" type="button" data-v-action="menu-done"'+(canLock?'':' disabled aria-describedby="tm-lock-hint"')+'>Done editing</button></div>':'')+'</div>';
     }
     function render(vision){
       const locked=vision.myMenu?.locked;
@@ -272,11 +272,11 @@
       else if(cmd==='menu-done'&&vision.offerings.some(ready)){
         if(vision.myMenu){if(!host.canWrite()||!host.change(p=>host.G.completeMenu(p,host.knowledge,host.today())).vision.myMenu.completed)return true}
         else host.keep('menu:completed',completionKey(vision));
-        host.keep('menu:from-vision',null);redraw();showFinished();
+        host.keep('menu:editing-finished',null);host.keep('menu:from-vision',null);redraw();showFinished();
       }
       else if(cmd==='menu-unlock'){
         if(vision.myMenu && host.canWrite())host.change(p=>host.G.unlockMenu(p,host.today()));
-        host.keep('menu:completed',null);redraw();
+        host.keep('menu:editing-finished',true);host.keep('menu:completed',null);redraw();
       }
       else return false;
       return true;

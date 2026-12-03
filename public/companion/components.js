@@ -83,8 +83,8 @@
     }
     function emberSeal(locked,action,label,disabled=false,hintId){
       const shackle=locked?'M8 10V7a4 4 0 0 1 8 0v3':'M8 10V7a4 4 0 0 1 8 0';
-      const badge='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+shackle+'"/><rect x="5.5" y="10" width="13" height="10" rx="2"/><path d="M12 14v2"/></svg>';
-      return '<button class="vf-ember" type="button" data-v-action="'+e(action)+'" aria-label="'+e(label)+'" title="'+e(label)+'"'+(disabled?' disabled':'')+(hintId?' aria-describedby="'+e(hintId)+'"':'')+'><img src="/images/ember/default.svg" width="48" height="48" alt=""><span>'+badge+'</span>'+(locked?'<strong class="vf-unlock-caption"><b>Click</b><i>Tap</i> to unlock</strong>':'')+'</button>';
+      const badge='<svg aria-hidden="true" viewBox="0 0 24 24"><path class="vf-shackle" d="'+shackle+'"/><rect x="5.5" y="10" width="13" height="10" rx="2"/><path d="M12 14v2"/></svg>';
+      return '<button class="vf-ember" type="button" data-v-action="'+e(action)+'" aria-label="'+e(label)+'" title="'+e(label)+'"'+(disabled?' disabled':'')+(hintId?' aria-describedby="'+e(hintId)+'"':'')+'><img src="/images/ember/default.svg" width="48" height="48" alt=""><span>'+badge+'</span>'+(locked?'<strong class="vf-unlock-caption">Your '+(action==='vision-unlock'?'vision':'menu')+' is locked<small><b>Click</b><i>Tap</i> Ember to edit</small></strong>':'')+'</button>';
     }
     return {emberSeal,emberButton,metric,route,segments,e,pic,pictureSource,mark,brandMark,source,action,note,visualLabel,systemPrice,offerPrice,wireImages,money,shortDate,staleNote,productTags,ownProductForm,ownProductValues,ownPrice};
   }

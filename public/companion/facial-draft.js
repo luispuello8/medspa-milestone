@@ -75,7 +75,7 @@
     const header='<header class="mmv-head mm-review-head"><p class="mmv-kicker fa-lit">'+(state.candle||'')+(locked||editing?'Candle 01 · Lit':'Candle 01 · Your vision')+'</p><div class="mm-vision-title"><h1>My service vision</h1></div><p>This is the practice you are creating.</p><div class="mm-snapshot">'+chips+'</div></header>';
     const names=snap.flags.map(f=>f.name);
     const notes=names.length?'<button type="button" class="mm-rule-card" data-v-action="review-requirements"><img src="/images/ember/default.svg" alt="" width="35" height="38"><span><strong>Heads up on '+c.e(names.join(', '))+'</strong><small>'+c.e(snap.role)+' profile · Check training and oversight rules in your state before buying equipment.</small><b>Requirements ›</b></span></button>':'';
-    const callToAction=locked?'My Menu':vision.completionMode==='editing'?'Lock my vision':'Complete my vision';
+    const callToAction=locked?'My Menu':vision.completionMode==='editing'?'Build my vision':'Complete my vision';
     const handoff='<div class="mm-vision-dock">'+
       (locked?'<button type="button" class="mm-unlock-vision" data-v-action="vision-unlock">'+lockIcon+'Unlock to edit</button>':'<button type="button" class="mm-vision-back" data-v-action="define" aria-label="Back to service selection" title="Back to service selection"><span aria-hidden="true">‹</span></button>')+
       '<button type="button" class="mm-menu-forward" data-v-action="'+(locked?'review-menu':'finish-service-vision')+'"><img src="/images/ember/default.svg" alt="" width="38" height="38"><span>'+callToAction+'</span></button></div>';
@@ -102,7 +102,7 @@
     if(finished)return '<div class="mmv-content fa-menu fa-cart fa-finished mm-review'+(editing?' vf-editing':'')+'">'+
       (editing?'<div class="vf-binding"><button class="vf-back" type="button" data-v-action="define" aria-label="Back to service selection">‹</button>'+seal+header+'</div>':header)+
       '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Saved service list">'+blocks+extra+notes+
-      (usesIllustration?'<small class="fa-pick-caption">Pictures show the type of product, not the product itself.</small>':'')+'</section>'+(locked?'':'<button type="button" class="mm-edit-services" data-v-action="define">+ Add or edit services</button>')+'</div>'+(editing?'':handoff)+'</div>';
+      (usesIllustration?'<small class="fa-pick-caption">Pictures show the type of product, not the product itself.</small>':'')+'</section>'+(locked?'':'<button type="button" class="mm-edit-services" data-v-action="define">+ Add or edit services</button>')+'</div>'+(editing?'<div class="mm-vision-dock vf-build-dock"><button type="button" class="mm-menu-forward" data-v-action="finish-service-vision"><img src="/images/ember/default.svg" alt="" width="38" height="38"><span>Build my vision</span></button></div>':handoff)+'</div>';
     return '<div class="mmv-content fa-menu fa-cart mm-review">'+header+
       '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Your vision">'+
       (blocks||'<p>Choose the first service you want to offer.</p>')+extra+

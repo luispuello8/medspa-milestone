@@ -1,5 +1,9 @@
 # Handoff log
 
+## Build 74 · Ember unlock and vision editing
+
+Vision and My Menu share the unlock transition. The edited vision uses Build my vision to relock through the existing engine. Reduced motion skips the animation.
+
 ## Build 73 · Equipment details and labeled unlock
 
 Device details use the same shortlist write and progress update as the row button. A successful add returns to its equipment row. Locked menu and vision share the centered, labeled Ember control.
