@@ -251,3 +251,25 @@ Until then: build no call card, no review card and no price. Decisions 8 (who ta
 - A step she has left open for a long time, or a gray area the library cannot answer
 
 Screens should leave those spots able to take a card later without a redesign.
+
+## 11. Waiting times: we name them, we do not predict them
+
+Founder, December 3. This replaces the parts of section 9 that compute a date from waiting times. Every state moves at its own speed and every vendor ships its own way, so the app will not truly know how long a wait is. What it can do, and what most founders are missing, is tell her **which steps have a wait she does not control, and that this is normal**.
+
+**What changes from section 9**
+
+- **No researched number of days per state or vendor.** Decision 11 is closed: we do not research waits. `step.wait` keeps only `{ kind: 'approval', 'shipping' or 'inspection', note, toldDays }`. `kind` and `note` come from the library ("your state reviews this, then may inspect; ask them how long when you apply"). `toldDays` exists only when she types what the state or the vendor told her.
+- **No earliest date built on guesses.** `feasibility.earliest` and `gapDays` are given only from waits she entered herself. Otherwise the engine does not name a date. Decision 12 is closed the same way.
+- **The honest read is about what has not started.** `guide.feasibility` becomes: `mode` (`planning` or `dated`), `waiting[]` (open steps that have a wait, started or not), `notStarted` (how many of those she has not begun), and `status`. A date is `tight` or `not-reachable` because of how many waiting steps are still unstarted against the days left, never because of a predicted finish.
+
+**What she sees**
+
+- A step with a wait carries a quiet tag: "Has a wait you don't control", with the note saying who she waits on and to ask them how long.
+- These steps come first in the recommended order, and "why first" says so plainly: start it now, because the clock on this one is not yours.
+- When she starts one, the step moves to **Waiting on [the state / the vendor]** instead of sitting open, so her desk does not look stalled while she is doing everything right. She can add what they told her.
+- For a founder with a date 30 or 45 days out and waiting steps unstarted, the message is: "Three of your steps depend on other people's timing, and none has started. Delays here are normal and outside your control. Most founders move their date once these are under way." With one tap to move the date or switch to planning mode.
+- In planning mode there is no date at all: just the order, and which steps to start first because they wait.
+
+**Tone.** Delays are a natural part of opening, not her failure and not the app's. The app says so before they happen.
+
+Still in force from section 9: the three kinds of founder, planning mode, never block.
