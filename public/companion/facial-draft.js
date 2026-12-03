@@ -71,22 +71,23 @@
       return intent==='later' && !group.length?'':'<div><strong>'+group.length+' '+label+'</strong><small>'+c.e(group.map(s=>s.name).join(', ')||'None yet')+'</small></div>';
     }).join('');
     const header='<header class="mmv-head mm-review-head"><p class="mmv-kicker fa-lit">'+(finished?(state.candle||'')+'Candle 01 · Lit':'Review · 3 of 3')+'</p><div class="mm-vision-title"><h1>'+(finished?'My service vision':'Your Starter Vision')+'</h1></div>'+(finished?'<p>Your vision is saved. This is the practice you are creating.</p>':'')+'<div class="mm-snapshot">'+chips+'<div><strong>'+plural(snap.products+snap.devices,'item')+' saved</strong><small>'+plural(snap.products,'product')+' · '+plural(snap.devices,'device')+'</small></div></div>'+(finished?'':'<p>Turn these picks into your client menu and check state rules before you spend.</p>')+'</header>';
-    const dream='<button type="button" class="mm-review-cta" data-v-action="'+(vision.saved?'review-menu':'complete')+'"><strong>Build My Menu From '+(services.length===1?'This Service':'These '+services.length+' Services')+' <span aria-hidden="true">→</span></strong><small>Bring your products and devices into My Menu to name treatments and set prices.</small></button>';
     const names=snap.flags.map(f=>f.name);
     const notes=names.length?'<button type="button" class="mm-rule-card" data-v-action="review-requirements"><img src="/images/ember/default.svg" alt="" width="35" height="38"><span><strong>Heads up on '+c.e(names.join(', '))+'</strong><small>'+c.e(snap.role)+' profile · Check training and oversight rules in your state before buying equipment.</small><b>Requirements ›</b></span></button>':'';
-    const handoff='<div class="mm-vision-dock" role="group" aria-label="Saved vision actions"><button type="button" class="mm-vision-preview" data-v-action="preview-saved-list" aria-controls="mm-saved-services">Preview my vision</button><button type="button" class="mm-menu-forward" data-v-action="review-menu"><img src="/images/ember/default.svg" alt="" width="32" height="35"><span>Build my menu</span><i aria-hidden="true">→</i></button></div>';
+    const handoff='<div class="mm-vision-dock" role="group" aria-label="Vision actions">'+
+      '<button type="button" class="mm-vision-preview" data-v-action="preview-saved-list" aria-label="Back to my service list" title="Back to my service list" aria-controls="mm-saved-services"><span aria-hidden="true">‹</span></button>'+
+      '<button type="button" class="mm-menu-forward" data-v-action="'+(vision.saved?'review-menu':'complete')+'"><img src="/images/ember/default.svg" alt="" width="38" height="38"><span>'+(vision.saved?'Create my menu':'Save my vision')+'</span></button></div>';
     if(finished)return '<div class="mmv-content fa-menu fa-cart fa-finished mm-review">'+header+
       '<div class="fa-cart-layout"><section class="fa-cart-lines" id="mm-saved-services" tabindex="-1" aria-label="Saved service list">'+blocks+extra+notes+
       (usesIllustration?'<small class="fa-pick-caption">Pictures show the type of product, not the product itself.</small>':'')+'</section><button type="button" class="mm-edit-services" data-v-action="define">+ Add or edit services</button></div>'+handoff+'</div>';
     return '<div class="mmv-content fa-menu fa-cart mm-review">'+header+
-      '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Your vision">'+
+      '<div class="fa-cart-layout"><section class="fa-cart-lines" id="mm-saved-services" tabindex="-1" aria-label="Your vision">'+
       (blocks||'<p>Choose the first service you want to offer.</p>')+extra+
       (ready && services.length?'<button type="button" class="fa-world-add fa-world-service" data-v-action="define"><span aria-hidden="true">+</span> Add another service</button>':'')+
       notes+
       (vision.saved?'<button type="button" class="fa-unlock is-open" data-v-action="vision-lock">'+lockIcon+'<span><strong>Done changing</strong><small>Save my updated vision.</small></span><i aria-hidden="true">›</i></button>':'')+
       (usesIllustration?'<small class="fa-pick-caption">Pictures show the type of product, not the product itself.</small>':'')+
       (count?'<button type="button" class="mmv-text fa-world-manage" data-vision-preview>Manage my collection</button>':'')+'</section>'+
-      dream+'</div>'+
+      '</div>'+handoff+
       (vision.saved?c.action('Practice details','review','',{text:true}):'')+'</div>';
   }
 

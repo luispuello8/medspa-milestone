@@ -1,5 +1,9 @@
 # Handoff log
 
+## Build 61 · Create my menu with Ember
+
+The saved vision keeps one left back arrow and one Ember action. The back arrow scrolls and focuses the service list. Create my menu opens the existing menu handoff. Built on Build 60 including its pencil edits. ChatGPT updated and released the shared companion entry point.
+
 ## Build 60 · Claude: a pencil on finished things (the founder, December 3; no engine change)
 
 The founder on Build 58: after saving his vision and adding a fourth service, the Services list felt locked onto the new one ("3 of 4"); he could not see how to reopen Facials. He asked for a yellow pencil, then corrected my first reading: never at the beginning, only once the vision is done.
