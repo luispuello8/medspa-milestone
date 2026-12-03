@@ -185,3 +185,57 @@ Names are proposals. All are read from `G.build` unless marked as a write. Openi
 | 7 | Live calendar | sign-in and sync | Calendar controls |
 
 Each step is its own build on test. Step 1 changes nothing in Services or My Menu; it only reads the locked menu.
+
+## 9. Her date: planning mode, dates that cannot work, and waiting times
+
+Added December 3 from the founder, after the briefs. The briefs assume every founder has a date and that the date is possible. Three kinds of founder arrive, and the engine has to tell them apart on the first day, before she is disappointed:
+
+| She arrives with | What she gets |
+| --- | --- |
+| **No date.** She is planning | **Planning mode.** No countdown and no pace pill. The recommended order still works. Today shows "From today, the earliest you could open is about [date]" and invites her to pick a date when she is ready |
+| **A date that cannot work.** Opening in 30 or 45 days with nothing in place | The truth, at once and kindly: what she is still waiting on, how long each takes, and the earliest date that can work. One tap moves her date. Nothing is hidden and nothing is blocked |
+| **A date that can work** | The countdown, the pace pill and the weekly desk as in the briefs |
+
+**Why this matters.** A founder who expects to open in 30 days and cannot will blame the app. Saying so on day one, with the reasons, is what protects her and the product.
+
+**The missing piece: waiting time.** A step has two lengths: the minutes she spends, and the days she then waits for someone else. The engine has the first only. Examples from the founder:
+
+| Step | Her effort | The wait |
+| --- | --- | --- |
+| Tax ID (EIN) | Minutes | Short |
+| Business bank account | Short | Short |
+| State approval to operate, and a possible inspection | Short | Can be long, and differs by state |
+| A device or a supplier's first order | Short | Shipping and account approval; differs by maker |
+
+These waits are what most founders do not know about, so they are what the app must show first.
+
+**What the engine does today.** `guide.timing` calls a date `tight` when the days left are fewer than the number of open areas times a fixed number of days. It knows nothing about waits, shipping or approvals, and it cannot name an earliest date. With no date, it sets `openingAssumed` and still schedules as if there were one.
+
+**Proposed additions**
+
+| Field | Meaning |
+| --- | --- |
+| `step.wait` | `{ kind: 'approval', 'shipping' or 'inspection', minDays, maxDays, source, checkedOn, hers }`. Empty when nothing is sourced and she has not entered what she was told |
+| `guide.feasibility.mode` | `'planning'` (no date) or `'dated'` |
+| `guide.feasibility.earliest` | The earliest opening date from today: her open steps in order, each with its wait, along the longest chain |
+| `guide.feasibility.status` | `'reachable'`, `'tight'` or `'not-reachable'`; empty in planning mode |
+| `guide.feasibility.gapDays` | How far her date is before `earliest`, when it is |
+| `guide.feasibility.longest[]` | The few steps that decide the date, with their waits, so the screen can say why |
+| `guide.feasibility.unknownWaits[]` | Steps whose wait nobody has told us yet; the date is "at least" until she fills them |
+
+`guide.pace` (section 6) is only given when the date is reachable or tight. A date that is not reachable gets the honest date instead of "X weeks behind".
+
+**Rules that apply**
+- **Verified only.** A wait is shown as a number only with a source and the date it was checked, or when she typed what the state or the maker told her. Otherwise the step says "ask how long this takes" and the earliest date is given as "at least".
+- **Never block.** She may keep a date the engine thinks cannot work. The app keeps saying what stands in the way.
+- **Recommended order follows the waits.** A step with a long wait comes early even if it takes ten minutes, which is the real reason behind "why first".
+
+**Who is offered the $100 call and the plan review.** The founder's direction: offer help to people who are invested, never as a cure for an impossible date. Proposal: the offer appears once she has lit Candle 01 and completed at least one step herself (not one credited from Foundation). When her date is not reachable, the first answer is always the honest date, and the call is not shown on that message.
+
+**Decisions for the founder, added to section 7**
+
+10. **What counts as invested** for the call and the review. The proposal is above.
+11. **Where the waits come from.** State approval and inspection times differ by state and are rarely published as a number. Proposal: research them state by state, starting with the states our first founders are in, and until then ask her to enter what her state told her.
+12. **The earliest date when waits are unknown.** Proposal: show "at least [date]" and list what is still unknown, never a firm date built on a guess.
+
+In the order of work (section 8), this belongs to step 2: the backwards scheduler cannot be built without the waits.
