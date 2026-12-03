@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 85,
+      "date": "2026-12-03",
+      "by": "ChatGPT",
+      "title": "Five saved-plan checks and a fix for custom milestone data",
+      "review": "founder",
+      "engine": "1.8.3",
+      "guide": "2026-12-03.guide.25",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Saved-plan requests for another practice are refused. Saving a milestone preserves additional metadata keys."
+      ],
+      "toTest": [
+        "Begin a personal plan, save it by email, and open the link in a fresh browser. Check your role, owned equipment and opening date.",
+        "In a test workspace with online editing, record a registration payment, update a menu price and move microneedling to For later. Reopen and check Money, Service Safety and Blueprint."
+      ],
+      "known": [
+        "The five Worker checks use all D1 migrations on local SQLite. The phone browser recovery test uses simulated email and verification. Live delivery requires the configured staging account.",
+        "The guest plan preserves catalog selections, prices and payments. Private notes, order references and custom menu names stay on the original browser."
+      ]
+    },
+    {
       "build": 84,
       "date": "2026-12-03",
       "by": "ChatGPT",

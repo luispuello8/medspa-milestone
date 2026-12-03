@@ -1,5 +1,11 @@
 # Handoff log
 
+## Build 85 · Backend foundation checks
+
+Runs the five founder scenarios against the saved-plan Worker and the SQLite schema from every D1 migration. A separate Chrome test exercises the Save form and magic-link claim in two isolated phone contexts. Email and Turnstile are local doubles. Use microneedling, injectables and a recorded business-registration payment in this proof. Workflows include the existing free-save entitlement gate. Device-private names and notes follow the existing sharing policy.
+
+Fixed preservation of custom milestone metadata on save. Explicit requests for another practice return 404. Stale revisions in the same practice return 409. Run `node --test tests/backend-foundation.test.mjs` and `node tests/browser/practice-recovery.mjs` with Playwright available. Reconfirm the staging build and magic-link delivery before inviting the founder to test. No additional D1 schema migration follows 0005.
+
 ## Build 84, connected workspaces and practice-scoped D1
 
 Built on Build 83, commit `f83418c`, preserving Claude’s My Milestone layout and Service Safety updates. Engine 1.8.3, guide 25, library 17, plan format 8. Today, Money and the Blueprint consume the shared guide. Monthly and opening costs expose an evidence-only ledger. The existing plan, magic-link and Stripe IDs remain stable.
