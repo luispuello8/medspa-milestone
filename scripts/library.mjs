@@ -83,7 +83,7 @@ export function validateLibrary(lib, context) {
     if (!said(b.name, 40)) push(b.id, 'name required');
     if (!BRAND_KINDS.includes(b.kind)) push(b.id, 'unknown kind');
     if (live && !said(b.account, 200)) push(b.id, 'a published brand says how ordering works');
-    words(b, [['account', 200]]); ledger(b, b.ledger); cited(b, live);
+    words(b, [['account', 200], ['orderingHint', 60]]); ledger(b, b.ledger); cited(b, live);
     if (b.approaches !== undefined) approachesOk(b, b.approaches);
     if (b.focus !== undefined) focusOk(b, b.focus);
   });
@@ -95,6 +95,7 @@ export function validateLibrary(lib, context) {
     if (!brands.has(p.brand)) push(p.id, 'unknown brand');
     else if (live && brands.get(p.brand).status !== 'published') push(p.id, 'published under a brand that is not');
     if (!said(p.name, 60)) push(p.id, 'name required');
+    if (p.nanoSource && (p.kind !== 'device' || !p.ledger || !sources.has(p.nanoSource))) push(p.id, 'nanoinfusion needs a device, ledger record and verified source');
     if (!PRODUCT_KINDS.includes(p.kind)) push(p.id, 'unknown kind');
     if (p.prices !== undefined) push(p.id, 'a product has no price of its own. A price belongs to an offer');
     words(p, [['note', 220], ['package', 200], ['sku', 40], ['for', 110]]);
@@ -301,6 +302,7 @@ export function joinLibrary(lib) {
       if (!entry) {
         const src = first(b);
         entry = { id: b.id, name: b.name, kind: b.kind, key: k, need: l.need || '', relation: l.relation, services: [], treatments: [], account: b.account, source: src.url, checkedOn: src.readOn, ledger: arr(b.ledger).slice(), approaches: arr(b.approaches).slice(), focus: arr(b.focus).slice(), art: b.kind === 'skincare' ? 'skincare' : b.kind === 'device' ? 'device' : 'supply', offers: [] };
+        if (b.orderingHint) entry.orderingHint = b.orderingHint;
         at.set(b.id + '|' + k, entry); brands.push(entry);
       }
       if (!entry.services.includes(l.service)) entry.services.push(l.service);
@@ -341,6 +343,7 @@ export function joinLibrary(lib) {
   });
   return {
     libraryId: lib.id,
+    nanoSources: Object.fromEntries(lib.products.filter(p => live(p) && p.ledger && p.nanoSource).map(p => [p.ledger, sources.get(p.nanoSource).url])),
     images,
     brands,
     systemSupplies,

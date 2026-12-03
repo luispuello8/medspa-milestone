@@ -1,5 +1,13 @@
 # Handoff log
 
+## Build 58 · Skincare browsing and microneedling planning
+
+ChatGPT integrated these screens on Build 57. Returning from a skincare brand restores its row. A completed service leads to the next unfinished service. Microneedling accepts an existing pen or an explicit decision to defer. Its exact-model supplies appear with the shortlist and in the vision review. The shelf is for planning. It makes no clinical pairing or purchase.
+
+The saved vision hides the wizard and ends with the menu handoff in the scroll. Adjust opens a single service, and Add or edit services returns to the full list. The review snapshot counts items once and flags medical services using the existing role rules. The My Practice sheet links to official resources. My Menu carries categories and saved items into a blank inline editor. Saving a treatment links its products and devices. Locking displays gross hourly and per-visit rates in Money for current services. Later services stay out of those rates.
+
+The existing ownership and preference actions save these decisions. Engine 1.7.29, guide 23, library 17, plan format 6. Phone screenshots are in `docs/builds/58/`.
+
 ## Build 57 · Phone service selection and menu controls
 
 ChatGPT integrated the mobile changes on top of Build 56. A selected service has a sage check with tap-to-remove and Undo. The plum button points into personalization and returns to the service list after a completed pick. Selected services of all three timings participate. The existing budget treatment of deferred spending applies. The header still opens the preview information.

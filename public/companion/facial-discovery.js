@@ -8,6 +8,8 @@
   ];
   const kindLabels = { item: 'Other', other: 'Other', enzyme: 'Enzymes', activator: 'Activators', line: 'Individual products', sample: 'Samples', kit: 'Kits', bundle: 'Bundles', cleanser: 'Cleansers', exfoliant: 'Exfoliants', mask: 'Masks', serum: 'Serums', moisturiser: 'Moisturizers', spf: 'SPF', treatment: 'Treatments' };
   const pageSize = 5;
+  const typeOrder = ['cleanser','exfoliant','enzyme','mask','serum','moisturiser','spf','treatment','activator','line','other','kit','bundle','sample'];
+  const typeRank = key => typeOrder.includes(key) ? typeOrder.indexOf(key) : typeOrder.indexOf('other');
   const isSkincareProduct = item => item.kind === 'product' && ['item','line','sample','kit','bundle'].includes(item.productKind);
   function create(host, model, components) {
     const { e, action, pic, mark, visualLabel, offerPrice, systemPrice, source } = components;
@@ -41,11 +43,13 @@
       const price=device?systemPrice(item):offerPrice({amount:item.price.amount,priceKind:item.price.kind,per:item.price.per});
       const destination=device?'equipment shortlist':'collection';
       /* In a service with several kinds of treatment, each card says which kind it is for (Build 51). */
+      const modes=item.medicalPen?'<span class="fd-pen-mode">Medical microneedling</span>'+(item.nanoSource?'<span class="fd-pen-mode">Nanoinfusion option</span>':''):'';
+      const supplies=item.medicalPen && saved?'<div class="fd-pen-supplies"><strong>Supplies for this pen</strong><p>'+e(item.supplies.join(', ')||'Confirm the cartridge for this model.')+'</p>'+item.supplyDetails.filter(s=>s.package).map(s=>'<p>'+e(s.package)+'</p>').join('')+'<p>Check the maker’s instructions for glide and aftercare before choosing a product.</p>'+source(item.nanoSource||item.source,'Device reference')+'<button type="button" class="mmv-text" data-vision-preview>View my skincare shelf</button></div>':'';
       const kind=item.partName?action(item.partName,'service-kind',item.part):'';
       return '<article class="fd-catalog-card"><button type="button" class="fd-inspect" data-v-action="'+(device?'facial-device-detail':'offer-detail')+'" data-v-id="'+e(item.id)+'" aria-label="'+e('View notes for '+item.name)+'">'+
         '<span class="fd-tile-photo" aria-hidden="true">'+pic(item,artKey(item))+'</span><span class="fd-tile-copy">'+(item.kicker?'<small class="fd-tile-maker">'+e(item.kicker)+'</small>':'')+'<strong>'+e(item.name)+'</strong><small>'+e(price)+'</small>'+
         (item.priceStale?'<small>Price needs checking again.</small>':'')+'<small class="fd-art-caption">'+e(visualLabel(item))+'</small></span></button>'+
-        '<button type="button" class="fd-plus" data-v-action="'+(device?'facial-device-add':'facial-item')+'" data-v-id="'+e(item.id)+'" data-destination="'+destination+'" data-name="'+e(item.name)+'" aria-label="'+e((saved?'Remove ':'Add ')+item.name+(saved?' from ':' to ')+destination)+'" aria-pressed="'+Boolean(saved)+'"'+(!host.canWrite()?' disabled':'')+'>'+(saved?'✓':'+')+'</button>'+(!device||kind?'<div class="fd-tags">'+kind+(device?'':components.productTags(item).map(tag=>action(kindLabels[tag]||tag,'facial-tag',tag)).join(''))+'</div>':'')+'</article>';
+        '<button type="button" class="fd-plus" data-v-action="'+(device?'facial-device-add':'facial-item')+'" data-v-id="'+e(item.id)+'" data-destination="'+destination+'" data-name="'+e(item.name)+'" aria-label="'+e((saved?'Remove ':'Add ')+item.name+(saved?' from ':' to ')+destination)+'" aria-pressed="'+Boolean(saved)+'"'+(!host.canWrite()?' disabled':'')+'>'+(saved?'✓':'+')+'</button>'+(!device||kind||modes?'<div class="fd-tags">'+modes+kind+(device?'':components.productTags(item).map(tag=>action(kindLabels[tag]||tag,'facial-tag',tag)).join(''))+'</div>':'')+supplies+'</article>';
     }
     function deviceNotes(item){
       return '<div class="vm-card fd-detail"><header class="fd-detail-head"><div>'+pic(item,artKey(item))+'<small>'+e(visualLabel(item))+'</small></div><div><p class="mmv-kicker">'+e(item.brandName)+'</p><h2>'+e(item.name)+'</h2></div></header>'+
@@ -81,7 +85,7 @@
       const chips = ['',...shortcuts].map(tag=>action(tag?(kindLabels[tag]||tag):'All','facial-tag',tag,{pressed:tag===(filter.category||'')})).join('');
       const more = kinds.length > shortcuts.length;
       const browsing = !brand && !filter.category;
-      const brandBar = browsing ? '' : '<button type="button" class="fd-brand-bar" data-v-action="brand-pick" aria-label="'+e('Brand: '+(brand?brand.name:'All brands')+'. Change')+'">'+
+      const brandBar = browsing || brand ? '' : '<button type="button" class="fd-brand-bar" data-v-action="brand-pick" aria-label="'+e('Brand: '+(brand?brand.name:'All brands')+'. Change')+'">'+
         (brand?components.brandMark(brand.name):'')+'<span><strong>'+e(brand?brand.name:'All brands')+'</strong><small>'+(brand?inBrand.length+(inBrand.length===1?' product':' products'):brands.length+' brands')+'</small></span><em>Change</em></button>';
       const filters = '<div class="fd-filters">' + brandBar + '<div class="fd-type-options" role="group" aria-label="Filter by product type">' + chips +
         (more ? '<button type="button" class="fd-filter-icon" data-v-action="type-pick" aria-label="More product types"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 7h8m5 0h5M3 17h3m5 0h10"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>' : '') +
@@ -91,13 +95,14 @@
         const count = products.filter(item => item.brand === b.id).length;
         return '<button type="button" class="fd-brand" data-v-action="facial-brand" data-v-id="' + e(b.id) + '">' +
           components.brandMark(b.name) + '<span class="fd-brand-name">' + mark(b) +
-          '<small>' + count + (count === 1 ? ' product' : ' products') +
+          '<small>' + count + (count === 1 ? ' product' : ' products') + ' · ' + e(b.stale || !b.orderingHint ? 'Confirm ordering terms' : b.orderingHint) +
           '</small></span><span aria-hidden="true">›</span></button>';
       }).join('');
       const items = products.filter(item => (!brand || item.brand === brand.id) && (!filter.category || components.productTags(item).includes(filter.category)));
       const browsingBrands = !brand && !filter.category;
       const total = browsingBrands ? brands.length : items.length;
       return '<section class="fd-section" aria-label="Professional skincare">' + filters +
+        (brand ? '<div class="fd-brand-crumb"><button type="button" data-v-action="discover-back"><span aria-hidden="true">←</span> All brands</button><span aria-hidden="true">·</span><strong>'+e(brand.name)+'</strong></div>' : '') +
         (browsingBrands ? (yours.length ? '<div class="fd-yours"><h2>Your products</h2><div class="fd-items">' + yours.map(ownCard).join('') + '</div></div>' : '') +
           '<div class="fd-brands">' + brandList + '</div>' :
           '<div class="fd-items">' + (items.slice(0,limit).map(catalogCard).join('') ||
@@ -146,7 +151,9 @@
       const devices = brands.flatMap(b => (b.systems || []).map(o => ({
         id:o.id, kind:'system', kicker:b.name, name:o.name, brand:b.id, brandName:b.name, need:g.need || '', art:o.art, image:o.image, price:o.price, priceSeen:o.priceSeen,
         priceStale:!!o.price?.stale, source:o.source, checkedOn:o.checkedOn, verifyFirst:o.verifyFirst || '', purpose:records.find(r => r.id === o.id)?.capability || '',
-        supplies:(o.supplies || []).map(s => s.name),
+        medicalPen:g.need === 'micro-device' && records.some(r => r.id === o.id && r.category === 'Medical microneedling'),
+        nanoSource:host.knowledge?.nanoSources?.[o.id] || '',
+        supplyDetails:o.supplies || [], supplies:(o.supplies || []).map(s => s.name),
         shortlisted:!!need?.candidates.some(c => c.id === o.id) || saved.some(i => i.id === o.id && ['shortlisted','preferred'].includes(i.state))
       })));
       const stocked = new Set(brands.filter(b => (b.offers || []).length).map(b => b.id));
@@ -234,12 +241,23 @@
         '<button type="button" class="fd-back" data-v-action="discover-back"><span aria-hidden="true">‹</span> Services</button><h1>'+e(x.name)+' <span>· Discover</span></h1></header>'+
         '<section class="fd-section" aria-label="'+e(x.name)+' options">'+
         (empty ? '<p class="fd-service-note"><img src="/images/ember/default.svg" alt="" width="34" height="37"><span>We have not gathered verified products for '+e(x.name.toLowerCase())+' yet. It stays in your vision. If you have something in mind, add it below.</span></p>' : '') +
+        (id==='micro'?'<p class="fd-scope-note">Check your scope of practice and supplier account requirements for the service you plan to offer.</p>':'')+
         (c.many ? kindChips(c, state) : brandChips(c.brands, state)) +
         (c.mine.length ? '<div class="fd-yours"><h2>Your products</h2><div class="fd-items">' + c.mine.map(ownCard).join('') + '</div></div>' : '') +
         (cards ? '<div class="fd-items">' + cards + '</div>' : '') +
         (makers ? '<p class="fd-service-lead">Makers who supply '+e(x.name.toLowerCase())+'. Tap + on the ones you would like to work with.</p>' : '') +
         (makers || bare ? '<div class="fd-items'+(makers?'':' fd-kind-items')+'">' + makers + bare + '</div>' : '') +
+        (id==='micro'?penChoices(vision,x):'')+
         addOwn(vision, {brand:'',category:''}, false, x.id) + '</section></div>';
+    }
+    function penChoices(vision,service) {
+      const group=model.group(vision,service);
+      if(!group)return '';
+      const owned=group.owned;
+      const deferred=vision.deferredPen;
+      return '<div class="fd-pen-choices">'+
+        (owned?'<span>Using a pen you already own</span>':action('I already own a pen','pen-own',service.id,{text:true}))+
+        (owned?'':deferred?action('Revisit my device choice','pen-resume',service.id,{text:true}):service.personalized?'':action('Skip device for now','pen-skip',service.id,{text:true}))+'</div>';
     }
     function collectedProducts() {
       const saved=model.vision().collection.byService.skin?.items || [];
@@ -298,7 +316,7 @@
       const brands = (model.group(vision, model.parts(vision,'skin')[0])?.brands || []).filter(b => products.some(item => item.brand === b.id));
       const inBrand = filter.brand ? products.filter(item => item.brand === filter.brand) : products;
       const count = n => n + (n === 1 ? ' product' : ' products');
-      const kinds = [...new Set(inBrand.flatMap(components.productTags))].filter(k => k !== 'item');
+      const kinds = [...new Set(inBrand.flatMap(components.productTags))].filter(k => k !== 'item').sort((a,b) => typeRank(a)-typeRank(b));
       return {
         brands: [{id:'',label:'All brands',detail:brands.length+' brands'}, ...brands.map(b => ({id:b.id,label:b.name,detail:count(products.filter(item => item.brand === b.id).length),mark:components.brandMark(b.name)}))],
         types: [{id:'',label:'All types',detail:count(inBrand.length)}, ...kinds.map(k => ({id:k,label:kindLabels[k]||k,detail:count(inBrand.filter(item => components.productTags(item).includes(k)).length),tone:k}))]

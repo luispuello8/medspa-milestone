@@ -16,6 +16,31 @@
   },
   "builds": [
     {
+      "build": 58,
+      "date": "2026-12-03",
+      "by": "ChatGPT",
+      "title": "From service discovery to a locked treatment menu",
+      "review": "founder",
+      "engine": "1.7.29",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Brand rows show ordering terms where known. Inside a brand, All brands takes you back. Product types follow facial steps.",
+        "Each microneedling pen shows its use and matching supplies. You can record your own pen or defer the decision.",
+        "After a service is personalized, the plum button leads to the next service or builds your vision.",
+        "Review shows service timing, saved items and profile-specific board checks. My Menu carries these picks into a blank treatment editor. Lock the completed menu to see per-visit and hourly rates in Money."
+      ],
+      "toTest": [
+        "Open iS Clinical and use All brands to return. Open Product type and find cleansers near the top.",
+        "In Microneedling, shortlist a pen and open its supplies or saved skincare shelf. Try recording an owned pen or deferring it.",
+        "Use the plum button to finish three services and build your vision.",
+        "Review your vision, open Requirements and return. Add a treatment, enter its price and minutes, lock your menu, then check Money and unlock to edit."
+      ],
+      "known": [
+        "Ordering terms and scope can vary. The manufacturer can confirm access for your practice."
+      ]
+    },
+    {
       "build": 57,
       "date": "2026-12-03",
       "by": "ChatGPT",

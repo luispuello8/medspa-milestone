@@ -1200,6 +1200,7 @@
       '<section class="m-hero"><button type="button" class="m-capital vm-invest" data-act="plan-capital"><span>What you can invest</span><strong>' + (b.capital == null ? 'Add amount' : money2(b.capital)) + ' · Edit</strong></button>' +
       '<p class="m-big"><span data-out="big" data-n="0"></span><small data-out="bigLabel"></small></p><div class="m-bar" data-out="bar" aria-hidden="true"></div><div class="m-legend" data-out="legend"></div><div class="m-gaps" data-out="gaps"></div></section>' +
       window.MMVisionMoney.overview(host,g) + (g.vision.saved ? '<button type="button" class="p-add" data-act="vision">Edit my vision</button>' : '') + budgetNotices(g) + (notes.length ? '<section class="t-block"><h2>Worth a look</h2><div class="t-list">' + notes.map(insightRow).join('') + '</div></section>' : '') +
+      (g.vision.lockedRates.length ? '<section class="c-card m-month"><header class="c-card-head"><h2>Locked menu rates</h2></header>'+g.vision.lockedRates.map(function (r) { return '<p class="m-sub"><span>'+esc(r.name)+'<small>'+money2(r.amount)+' per visit · '+r.minutes+' min</small></span><b>'+money2(r.hourly)+'/hr</b></p>'; }).join('')+'<p class="c-fine">Gross treatment rates before supplies and overhead.</p></section>' : '') +
       revenueCard(g.vision) +
       '<section class="c-card m-plan"><header class="c-card-head"><h2>Your purchases</h2><button type="button" class="c-text" data-act="tab" data-v="build">Open my list</button></header>' + (plan || '<p class="c-muted m-empty">Nothing yet. Choose items from your opening list and they appear here: planned first, then quoted, then spent.</p>') + '</section>' +
       '<section class="c-card m-month"><header class="c-card-head"><h2>Each month</h2></header><p class="m-big is-small"><span data-out="monthly" data-n="0"></span><small data-out="monthlyLabel"></small></p>' +
@@ -1385,6 +1386,22 @@
 
   /* ---------- requirements: the list and her dates. We never say she meets them. ---------- */
   function reqStatus(c) { return c.status === 'onfile' ? 'On file' + (c.renews ? ' · renews ' + new Date(c.renews + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '') + (c.expired ? ' · that date has passed' : c.dueSoon ? ' · coming up' : '') : c.status === 'na' ? 'Not for me' : c.scope ? 'Check your scope' : 'To confirm'; }
+  function visionRequirements(serviceId) {
+    if (tab !== 'practice') { show('practice', function () { visionRequirements(serviceId); }); return; }
+    var g = guide(), snapshot = g.vision.reviewSnapshot;
+    var flags = snapshot.flags.filter(function (f) { return !serviceId || f.id === serviceId; });
+    var region = g.official?.state || state.answers.region || 'State to confirm';
+    var links = [g.board].concat(g.official?.links || []).filter(function (link, i, all) {
+      return link && link.url && all.findIndex(function (l) { return l && l.url === link.url; }) === i;
+    });
+    var body = '<header class="c-sheet-head is-plain"><div><p class="c-eyebrow">My Practice</p><h2>Requirements · '+esc(region)+'</h2><p>'+esc(snapshot.role)+'</p></div></header>'+
+      '<div class="mm-req-recap"><strong>Flagged from your vision</strong>'+flags.map(function (f) { return '<p><b>'+esc(f.name)+'</b>'+f.devices.map(function (d) { return '<small>'+esc(d.name)+'</small>'; }).join('')+'</p>'; }).join('')+'</div>'+
+      '<p class="c-muted">Service-specific state rules and medical-oversight guidance will appear here. Before buying equipment, check with your board.</p>'+
+      links.map(function (l) { return '<p><a class="s-src-link" href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer">'+esc(l.label)+OUT+'</a></p>'; }).join('')+
+      '<button type="button" class="c-btn is-quiet" data-back-review>← Back to Review My Vision</button>';
+    var layer = host.openSheet('Requirements · '+region, body, true);
+    layer.querySelector('[data-back-review]').onclick = function () { closeThen(layer, function () { openingServices('vision'); }); };
+  }
   function requirementsSheet(openId) {
     var layer = openLayer('sheet', 'Requirements', '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body"></div>', 'is-tall'), open = openId || '';
     layer._render = function () {
@@ -1497,7 +1514,7 @@
   function practiceExtras(g) {
     var soon = C.agenda(g).filter(function (x) { return x.date >= g.asOf; }).slice(0, 3), cs = g.complySummary || { total: 0, onFile: 0, attention: 0 };
     return '<section class="c-card p-card"><header class="c-card-head"><h2>Calendar</h2><span>' + (g.openingAssumed ? 'No opening date yet' : 'Opening ' + esc(fmt(g.openingDate, 'short'))) + '</span></header>' + (soon.length ? soon.map(agendaRow).join('') : '<p class="c-muted p-empty">Your dates appear once your launch menu is set.</p>') + '<button type="button" class="p-add" data-act="calendar">Open my calendar' + CHEV + '</button></section>' +
-      '<section class="c-card p-card p-req"><header class="c-card-head"><h2>Requirements</h2><span>' + cs.onFile + ' of ' + cs.total + ' on file</span></header><div class="p-reqbar" aria-hidden="true">' + g.comply.filter(function (c) { return c.status !== 'na'; }).map(function (c) { return '<i class="' + (c.status === 'onfile' ? (c.expired || c.dueSoon ? 'is-warn' : 'is-on') : '') + '"></i>'; }).join('') + '</div><p class="c-muted">Licenses, insurance and agreements for your services. We keep the list and your dates. Only your board, insurer or adviser can confirm them.</p>' + (cs.attention ? '<p class="s-warn">' + cs.attention + ' renewal ' + C.plural(cs.attention, 'date') + ' ' + (cs.attention === 1 ? 'needs' : 'need') + ' a look.</p>' : '') + '<button type="button" class="p-add" data-act="requirements">Open my requirements' + CHEV + '</button></section>' +
+      '<section class="c-card p-card p-req"><header class="c-card-head"><h2>Requirements</h2><span>' + cs.onFile + ' of ' + cs.total + ' on file</span></header><div class="p-reqbar" aria-hidden="true">' + g.comply.filter(function (c) { return c.status !== 'na'; }).map(function (c) { return '<i class="' + (c.status === 'onfile' ? (c.expired || c.dueSoon ? 'is-warn' : 'is-on') : '') + '"></i>'; }).join('') + '</div><p class="c-muted">Licenses, insurance and agreements for your services. We keep the list and your dates. Only your board, insurer or adviser can confirm them.</p>' + (cs.attention ? '<p class="s-warn">' + cs.attention + ' renewal ' + C.plural(cs.attention, 'date') + ' ' + (cs.attention === 1 ? 'needs' : 'need') + ' a look.</p>' : '') + (g.vision.reviewSnapshot.flags.length ? '<button type="button" class="p-add" data-act="vision-requirements">Rules for my selected services'+CHEV+'</button>' : '') + '<button type="button" class="p-add" data-act="requirements">Open my requirements' + CHEV + '</button></section>' +
       teamCard(g) +
       '<section class="c-card p-card"><header class="c-card-head"><h2>Documents</h2></header>' + (real ? '<button class="p-add" type="button" data-act="tab" data-v="openingGuide">View my opening guide ' + CHEV + '</button>' : '') + '<button type="button" class="p-add" data-pdf><span>Download my opening guide (PDF)</span>' + CHEV + '</button><p class="s-fine">Your plan as it stands today, to print or share with an adviser.</p></section>' +
       onlineCard();
@@ -1617,15 +1634,15 @@
     var nav = document.querySelector('.c-nav'), on = nav.querySelector('[aria-current]'); if (!on) { nav.style.setProperty('--w', '0px'); return; }
     nav.style.setProperty('--x', on.offsetLeft + 'px'); nav.style.setProperty('--w', on.offsetWidth + 'px');
   }
-  function show(next) {
-    if (next === tab) { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
+  function show(next, afterRender) {
+    if (next === tab) { if (afterRender) afterRender(); window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
     if (tab === 'openingGuide' && guideEntry) {
       var url = new URL(location.href);
       url.searchParams.delete('from');
       history.replaceState(history.state, '', url);
       guideEntry = false;
     }
-    var run = function () { tab = next; render(); window.scrollTo(0, 0); };
+    var run = function () { tab = next; render(); window.scrollTo(0, 0); if (afterRender) afterRender(); };
     if (document.startViewTransition && !reduce) document.startViewTransition(run); else run();
   }
   /* A flow started from a milestone's sheet replaces that sheet, so "Back to my road" really is the road. */
@@ -1643,6 +1660,7 @@
     addOnOptions: query => G.addOnOptions(engineInput(),query),
     menuSuggestions: (service,all=false) => G.suggestions ? G.suggestions(engineInput(),{service,all}) : [],
     menuDependents: id => G.dependents(engineInput(),id),
+    visionRequirements: visionRequirements, openServices: openingServices,
     showVisionPick: id => openingServices({pickId:id}),
     collectState: id => G.collectState(state.guide,id),
     offeringState: id => G.offeringState(state.guide,id),
@@ -1738,6 +1756,7 @@
       if (service) window.MMVisionMoney.preview(host,'Move '+service.name+' to later',p=>G.setIntent(p,GK,id,'later',today()));
     },
     calendar: function () { fromSheet(calendarSheet); },
+    'vision-requirements': function () { visionRequirements(); },
     requirements: function () { requirementsSheet(); },
     product: function (v) { productSheet(v); },
     jump: function (v) { var t = document.getElementById(v); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 70, behavior: reduce ? 'auto' : 'smooth' }); },

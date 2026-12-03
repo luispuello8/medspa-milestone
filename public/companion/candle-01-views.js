@@ -239,7 +239,7 @@ function workspace(v,id,editing=false){
   (editing?foot('Back to collection','close'):foot(next?'Next · '+next.name:'Review my vision','pref-next','pref-back'));
 }
 function personalChoice(v,id,owned){
- const x=M.find(v,id);if(!x)return workspace(v,id);
+ const x=M.find(v,id) || (owned && M.serviceOf(v,id));if(!x)return workspace(v,id);
  const g=M.group(v,x),p=M.preference(v,x);
  const options=arr(g?.brands).flatMap(b=>b.systems.map(o=>'<option value="'+e(o.id)+'"'+(p.systems.includes(o.id)?' selected':'')+'>'+e(b.name+' · '+o.name)+'</option>'));
  const titleText=owned?'Your existing device':'Your own preference';

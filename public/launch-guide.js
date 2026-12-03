@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.28'; // Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
+  var VERSION = '1.7.29'; // Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var AREA_PACE_DAYS = 14; // how long one open candle usually takes, for the honest read of her opening date (companion.js says "about two weeks each")
   var arr = function (v) { return Array.isArray(v) ? v : []; };
@@ -1233,7 +1233,7 @@
         appliesTo: covers.map(function (c) { return { id: c.id, name: c.name, intent: c.intent, treatment: c.treatment, hasOwn: own_(c) }; }),
         brands: entries.map(function (b) {
           var forT = arr(b.treatments).filter(function (t) { return treatmentIndex[t]; });
-          return { id: b.id, name: b.name, kind: b.kind, art: b.art || 'kit', image: imageOf(b.id), account: b.account, approaches: arr(b.approaches).slice(), focus: arr(b.focus).slice(),
+          return { id: b.id, name: b.name, kind: b.kind, art: b.art || 'kit', image: imageOf(b.id), account: b.account, orderingHint: b.orderingHint || '', approaches: arr(b.approaches).slice(), focus: arr(b.focus).slice(),
             forTreatments: forT.map(function (t) { return treatmentIndex[t].name; }), fits: forT.some(function (t) { return ticked.indexOf(t) >= 0; }), selected: sl.brands.indexOf(b.id) >= 0,
             offers: arr(b.offers).map(function (o) { return offerOut(o, b, sl); }),
             systems: arr(obj(k.catalog).records).filter(function (r) { return arr(b.ledger).indexOf(r.id) >= 0 && cats.indexOf(r.category) >= 0; }).map(function (r) { return systemOut(r, sl); }),
@@ -1407,7 +1407,9 @@
       if (ways.indexOf('device-assisted') >= 0 && !has(true)) return 'equipment';
       return '';
     };
+    var microGroup = preferences.find(function (group) { return group.key === 'micro-device'; });
     var choseFor = function (service) {
+      if (service.id === 'micro' && microGroup && (microGroup.owned || microGroup.later)) return true;
       if (service.id === 'skin' && arr(obj(service.approaches).chosen).length) return !facialNeed(service);
       if (arr(obj(collection.byService[service.id]).items).some(function (item) { return !item.unavailable; })) return true;
       if (arr(obj(service.picks).brands).length) return true;
@@ -1420,6 +1422,25 @@
       next: pending.length ? pending[0].id : '', ready: selectedServices.length > 0 && !pending.length
     };
     /* What the next service still needs, where that is more specific than "a pick": 'skincare' or 'equipment' for facials. */
+    vision.deferredPen = !!(selectedServices.some(function (s) { return s.id === 'micro'; }) && microGroup && microGroup.later && !microGroup.owned && !arr(obj(collection.byService.micro).items).some(function (i) { return i.kind === 'system' && !i.unavailable; }));
+    var seen = new Set(), savedProducts = 0, savedDevices = 0, flags = [];
+    selectedServices.forEach(function (service) {
+      var items = arr(obj(collection.byService[service.id]).items).filter(function (item) { return !item.unavailable; });
+      items.forEach(function (item) {
+        if (seen.has(item.id)) return;
+        seen.add(item.id);
+        if (item.kind === 'system') savedDevices++; else savedProducts++;
+      });
+      if (!serviceIndex[service.id].medical) return;
+      var facts = { answers: Object.assign({}, c.answers, { services: [service.id] }) };
+      if (arr(k.compliance).some(function (rule) { return rule.scope && evaluate(rule.appliesWhen, facts); })) {
+        flags.push({ id: service.id, name: service.name, devices: items.filter(function (item) { return item.kind === 'system'; }).map(function (item) { return { id: item.id, name: item.name }; }) });
+      }
+    });
+    vision.lockedRates = vision.myMenu.locked ? vision.offerings.filter(function (o) {
+      return o.kind === 'treatment' && o.status === 'ready' && !o.missing && o.amount != null && o.minutes > 0 && selectedServices.some(function (service) { return service.id === o.service && service.intent !== 'later'; });
+    }).map(function (o) { return { id: o.id, name: o.label, amount: o.amount, minutes: o.minutes, hourly: Math.round(o.amount * 6000 / o.minutes) / 100 }; }) : [];
+    vision.reviewSnapshot = { products: savedProducts, devices: savedDevices, flags: flags, role: profileOptions.role[c.answers.role] || 'Role to confirm' };
     vision.buildNeed = pending.length && pending[0].id === 'skin' && arr(obj(pending[0].approaches).chosen).length ? facialNeed(pending[0]) : '';
     return { vision: vision };
   }

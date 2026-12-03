@@ -1,6 +1,6 @@
 {
  "schemaVersion": "library-2",
- "id": "2026-12-02.library.16",
+ "id": "2026-12-03.library.17",
  "note": "The shared research library. Records point at each other by id. Rules and how to add to it: docs/contracts/knowledge-library.md. Filled from the drafts on chatgpt/candle-01-relational-research (cd68676, 302f611); what was and was not promoted is in docs/contracts/candle-01-research-review.md. Library 12 (December 1, 2026): individual Face Reality products with published retail prices, and the approach each facial line serves. Library 13 (December 1, 2026): eleven Christina masks and exfoliators with regular retail prices, and held photo references with no permission requested yet. Library 14 (December 2): fourteen more Christina masks and peels and the Face Reality Brighten-C Mask, all with published retail prices; Face Reality publishes three masks and no enzyme.",
  "sources": [
   {
@@ -3840,6 +3840,14 @@
    "shows": [
     "Age Defense Serum BAKUCHIOL + COQ10 FACIAL SERUM"
    ]
+  },
+  {
+   "id": "src:dermalogica-pen-modes",
+   "url": "https://pro.dermalogica.com/dermalogica-pro-pen/",
+   "readOn": "2026-12-03",
+   "shows": [
+    "Medical microneedling system and separate non-medical nanoinfusion use with a nanoinfusion cartridge"
+   ]
   }
  ],
  "brands": [
@@ -3859,7 +3867,8 @@
    "status": "published",
    "approaches": [
     "hands-on"
-   ]
+   ],
+   "orderingHint": "No minimum order"
   },
   {
    "id": "brand:face-reality",
@@ -3879,7 +3888,8 @@
    ],
    "focus": [
     "acne"
-   ]
+   ],
+   "orderingHint": "Acne Expert certification required"
   },
   {
    "id": "brand:skin-script",
@@ -3897,7 +3907,8 @@
    "status": "published",
    "approaches": [
     "hands-on"
-   ]
+   ],
+   "orderingHint": "No minimum order"
   },
   {
    "id": "brand:glymed",
@@ -3914,7 +3925,8 @@
    "status": "published",
    "approaches": [
     "hands-on"
-   ]
+   ],
+   "orderingHint": "Pro account · No minimum"
   },
   {
    "id": "brand:image",
@@ -3928,7 +3940,8 @@
    "status": "published",
    "approaches": [
     "hands-on"
-   ]
+   ],
+   "orderingHint": "Opening order minimum"
   },
   {
    "id": "brand:celluma",
@@ -4171,7 +4184,8 @@
    "status": "published",
    "approaches": [
     "hands-on"
-   ]
+   ],
+   "orderingHint": "License required · No minimum"
   },
   {
    "id": "brand:christina",
@@ -4185,7 +4199,8 @@
    "status": "published",
    "approaches": [
     "hands-on"
-   ]
+   ],
+   "orderingHint": "Confirm US ordering terms"
   },
   {
    "id": "brand:simple-body",
@@ -4199,7 +4214,8 @@
    "status": "published",
    "approaches": [
     "hands-on"
-   ]
+   ],
+   "orderingHint": "No opening minimum"
   },
   {
    "id": "brand:sciton",
@@ -4706,7 +4722,8 @@
    "sources": [
     "src:dermalogica-pro-pen"
    ],
-   "status": "published"
+   "status": "published",
+   "nanoSource": "src:dermalogica-pen-modes"
   },
   {
    "id": "prod:dermalogica-pro-pen-cartridge",

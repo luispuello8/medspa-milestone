@@ -248,3 +248,37 @@ test('optional add-ons default to compatible saved items and keep other services
   assert.deepEqual(G.addOnOptions(input(p),{service:'micro'}),[]);
   assert.ok(G.addOnOptions(input(p),{service:'skin',discover:true}).some(i=>i.id===MASK));
 });
+
+test('an owned or deferred microneedling pen resolves the device question without placing an order', () => {
+  const start = G.setIntent(G.setIntent(null,K,'skin','remove',D),K,'micro','open',D);
+  const skipped = G.setPreference(start,K,'micro',{later:true},D);
+  assert.equal(g(skipped).vision.deferredPen,true);
+  assert.equal(g(skipped).vision.buildProgress.ready,true);
+  assert.deepEqual(g(skipped).money,g(start).money);
+  const reopened = G.setPreference(skipped,K,'micro',{later:false},D);
+  assert.equal(g(reopened).vision.buildProgress.ready,false);
+  const owned = G.setPreference(reopened,K,'micro',{owned:true,other:'My current pen'},D);
+  assert.equal(g(owned).vision.buildProgress.ready,true);
+  assert.equal(g(owned).vision.deferredPen,false);
+  assert.equal(g(owned).shop.needs.find(row=>row.id==='micro-device').state,'owned');
+});
+
+test('saved vision uses the active license and exact picks, including considering', () => {
+  let p=G.setIntent(rubysVision(),K,'micro','considering',D);
+  p=G.setCandidate(p,K,'micro-device','MMV-026',{},D);
+  const snapshot=g(p).vision.reviewSnapshot;
+  assert.deepEqual(snapshot.flags.map(f=>f.id),['micro']);
+  assert.deepEqual(snapshot.flags[0].devices.map(d=>d.id),['MMV-026']);
+  assert.equal(snapshot.products,3);
+  assert.equal(snapshot.devices,1);
+  assert.equal(g(G.setPlanningProfile(p,'np','solo')).vision.reviewSnapshot.flags.length,0);
+});
+
+test('locked treatment rates use visit minutes and exclude later services from opening rates', () => {
+  let p=G.setOffering(haven(),K,{id:'off:1',minutes:45,amount:65,status:'ready'},D);
+  assert.deepEqual(g(p).vision.lockedRates,[]);
+  const locked=G.completeMenu(p,K,D);
+  assert.deepEqual(g(locked).vision.lockedRates.map(r=>[r.amount,r.minutes,r.hourly]),[[65,45,86.67]]);
+  p=G.setIntent(locked,K,'skin','later',D);
+  assert.deepEqual(g(p).vision.lockedRates,[]);
+});

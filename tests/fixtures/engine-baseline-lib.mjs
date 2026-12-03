@@ -25,7 +25,7 @@ export const NEW_IN_1_7_5 = ['version', 'outside', 'estimate', 'estimatedOn', 'p
   // Added by 1.7.27: what the next service still needs (facials: skincare or equipment).
   'buildNeed',
   // Added by 1.7.28 on each selected service so its own completion can guide the return trip.
-  'personalized'];
+  'personalized', 'deferredPen', 'reviewSnapshot', 'lockedRates', 'orderingHint'];
 
 export function withoutNew(value, drop = NEW_IN_1_7_5) {
   if (Array.isArray(value)) return value.map(v => withoutNew(v, drop));
