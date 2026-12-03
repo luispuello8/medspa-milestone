@@ -27,6 +27,9 @@
         checked. That list is EMPTY until research is checked and published; nothing is ever shown without a source.
 
    THE RULES IT KEEPS
+     - It is a guide that supports her, never a list of what she has to do (the founder, December 3). A habit is
+       good practice with the page it was read on. What her practice must do is her state's law and her board's
+       to say, and the banner sends her there. No line says "must", "required" or "the law says".
      - It never says she is compliant, approved, certified or cleared. An item is "to do", "on file" or "not for
        me", and those are her own statements. The banner says to confirm with her state board.
      - An item two of her services share is ONE record. It is listed under each service with `shared`, and

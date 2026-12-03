@@ -19,10 +19,14 @@ async function check(browser,width,f) {
   const read=()=>page.evaluate(()=>MMCompanionHost.guide());
   const close=async()=>{const n=await page.locator('.c-layer.is-open').count();await top().getByRole('button',{name:'Close',exact:true}).click();await page.waitForFunction(n=>document.querySelectorAll('.c-layer.is-open').length<n,n)};
   try {
-    await page.goto(origin+'/companion?sample=1');await page.locator('.cx-workspaces').waitFor();
+    await page.goto(origin+'/companion?sample=1');await page.locator('.cinema-staircase.is-four').waitFor();
     let plan=f.G.setBuy(f.lockedMenu(),f.K,'microderm-device',{status:'ordered',paid:784,ref:'PROOF-80'},f.D);
     await page.evaluate(({plan,answers})=>{const k='mm-companion-sample-v2',s=JSON.parse(localStorage.getItem(k));s.guide=plan;s.answers=answers;localStorage.setItem(k,JSON.stringify(s));},{plan,answers:f.A()});await page.reload();
-    assert.equal(await page.locator('.cx-workspaces .cx-candle').count(),4);
+    // Today's staircase is the four candles, and the plain strip is gone. The card under it is about the candle she is on.
+    assert.equal(await page.locator('.cinema-staircase.is-four .cinema-tier').count(),4);assert.equal(await page.locator('.cx-workspaces').count(),0);
+    const focus=(await read()).candleFocus;assert.equal(await page.locator('.cinema-tier.is-current').count(),focus.candle?1:0);
+    assert.match(await page.locator('.cinema-next').innerText(),new RegExp(focus.title.replace(/[.?]/g,'.')));
+    assert.match(await page.locator('.road-intro').innerText(),new RegExp('^'+focus.lit+' of 4 candles lit'));
     await page.locator('.cx-pill').click();await top().locator('[data-foundation-field="region"]').click();
     await top().locator('select').selectOption('Rhode Island');await top().getByRole('button',{name:'Save answer'}).click();
     await page.waitForFunction(()=>MMCompanionHost.guide().foundation.answers.region==='Rhode Island');

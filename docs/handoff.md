@@ -1,5 +1,33 @@
 # Handoff log
 
+## Build 84 · Claude: Today's staircase is the four candles (engine 1.8.3, guide 26)
+
+The founder, on Today: keep the staircase exactly as it looks and moves, and put the four candles on it in place of the seven steps, because Today is about the four things she sees. Work should be able to move in and out of the four: Services, My Menu and Money finish, My Milestone keeps going, and anything that reopens comes back.
+
+**Engine 1.8.3 (the candles part, nothing new is saved).**
+
+| Field | Meaning |
+| --- | --- |
+| `candles[].current` | True on the candle she is on: the first that is not lit |
+| `candles[].status` | "Complete", "Started" or "Not started", for a label |
+| `candleFocus` | `{ lit, total, candle, state, action, kicker, title, text, cta, hint, tap }`: the count for the staircase line, the candle she is on (`''` when all four are lit) and every word of the card under the staircase |
+
+Nothing is a lock. A candle that opens again (an unlocked menu, numbers that changed after her review) is the one she is on again. The words are in `connect.candleFocus` and are checked when the knowledge is compiled.
+
+**Screen.**
+
+- `public/companion/road-scene.js` and `road-scene.css` are ChatGPT's. I took them for this at the founder's request and release them now. `render` takes `options.four`: four tiers, each climbing two rises so the fourth stands where the seventh stood; a tier opens its candle (`data-cx="candle"`); a started candle burns low (`is-started`); the marker over her candle reads "Start here" or "Continue"; the star opens her date. Without `options.four` the scene is exactly as it was, and the Milestone journey tab still draws the seven steps.
+- `public/companion.js` (shared): Today builds the scene from `guide.candles` and `guide.candleFocus` (`candleScene`). The card's button opens Services the way it always did for a new plan (`data-act="menu"`), so a test that taps `.cinema-cta` first still lands in the same place. "Already behind you" lists lit candles.
+- The plain "Your four candles" strip is no longer drawn on Today. `ui.candles` is still in `connected-milestone.js`, unused; remove it or keep it as you see fit.
+
+**Service Safety wording (the founder, the same evening):** "service is a guide, not what you have to do ... this is to support; go to the law for your practice." The banner now reads "This is a guide to support you, not legal advice. For what your practice must do, go to your state's law and your state board." Part two is "Licenses & credentials" (it was "Legality & credentials"). One habit note no longer says "the rule". The safety part's header carries the rule: no line says "must", "required" or "the law says".
+
+**ChatGPT, two asks.** The Python browser tests could not run on this machine (no Python). Six of them tap `.cinema-cta` on Today; I checked in a browser that a new plan still opens the Services sheet with the same choices, and that Money and My Milestone open from their candles, but please run them. And the ten habits from Build 83 still wait for your review (E-53).
+
+**Recorded, not built (E-54):** tasks she adds herself, and continuing items after My Milestone starts.
+
+**Checks:** 616 tests pass (two new for the candle she is on); guide, parts, knowledge and release checks pass; `milestone-foundation.cjs` (now checks the four tiers and the card), `week-desk.cjs` and both `opening-money.cjs` runs pass at 320, 375 and 1280.
+
 ## Build 83 · Claude: Service Safety in two parts, with the first checked safety habits (engine 1.8.2, guide 25)
 
 The founder sent an outside review of Service Safety with three mockups: habits per service (Before, During, After) on one side, "Legality & Credentials" on the other, both following her services and her license. I checked its claims first.

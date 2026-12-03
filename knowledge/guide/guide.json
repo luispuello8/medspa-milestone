@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-03.guide.25",
+  "id": "2026-12-03.guide.26",
   "reviewBy": "2027-05-29",
   "areas": [
     {
@@ -3450,7 +3450,7 @@
       ],
       "phase": "during",
       "title": "Gloves on whenever your hands may touch blood",
-      "note": "The rule covers any treatment where contact with blood can reasonably be expected.",
+      "note": "OSHA's standard for employers asks for gloves wherever contact with blood can reasonably be expected.",
       "source": {
         "label": "OSHA, Bloodborne pathogens standard (29 CFR 1910.1030)",
         "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1030",
@@ -3708,12 +3708,12 @@
       }
     },
     "safety": {
-      "banner": "General readiness and good practice, not legal advice. Confirm legal rules with your state board.",
+      "banner": "This is a guide to support you, not legal advice. For what your practice must do, go to your state's law and your state board.",
       "general": "Every practice",
       "empty": "Nothing is published for this service yet. Ask your state board what applies.",
       "kicker": "For your services",
       "habits": "Safety habits for your services",
-      "credentials": "Legality & credentials",
+      "credentials": "Licenses & credentials",
       "forServices": "For your services",
       "phases": {
         "before": "Before",
@@ -3832,6 +3832,80 @@
         "label": "My Milestone"
       }
     ],
+    "candleFocus": {
+      "kicker": "Candle {n} · {label}",
+      "states": {
+        "lit": "Complete",
+        "ember": "Started",
+        "unlit": "Not started"
+      },
+      "hints": {
+        "start": "Start here",
+        "continue": "Continue"
+      },
+      "tap": "Tap a candle to open that part of your plan",
+      "next": {
+        "services": {
+          "start": {
+            "title": "What would you love to offer?",
+            "text": "Choose the services you want to open with. Everything else follows from them.",
+            "cta": "Choose my services"
+          },
+          "complete": {
+            "title": "Finish your service vision.",
+            "text": "You have started choosing. Complete your vision to light this candle.",
+            "cta": "Continue my services"
+          }
+        },
+        "menu": {
+          "start": {
+            "title": "Turn your vision into a menu.",
+            "text": "Name your treatments and set your prices.",
+            "cta": "Build my menu"
+          },
+          "complete": {
+            "title": "Complete your menu.",
+            "text": "Finish your treatments and prices, then complete your menu to light this candle.",
+            "cta": "Continue my menu"
+          }
+        },
+        "money": {
+          "start": {
+            "title": "See what opening will cost.",
+            "text": "Your services and your menu already filled in what is known. Add what only you know.",
+            "cta": "Open Money"
+          },
+          "review": {
+            "title": "Review your numbers.",
+            "text": "Look over what you entered, then mark your numbers reviewed to light this candle.",
+            "cta": "Review my numbers"
+          },
+          "changed": {
+            "title": "Your numbers changed.",
+            "text": "Something in your plan moved your numbers. Review them again to relight this candle.",
+            "cta": "Review updated numbers"
+          }
+        },
+        "milestone": {
+          "start": {
+            "title": "Start your opening steps.",
+            "text": "Your steps are in a recommended order. Put the first one on your week.",
+            "cta": "Open My Milestone"
+          },
+          "continue": {
+            "title": "Keep your opening steps moving.",
+            "text": "Put the next step on your week, or mark what you finished.",
+            "cta": "Open My Milestone"
+          }
+        }
+      },
+      "done": {
+        "kicker": "All four candles are lit",
+        "title": "Your opening plan is complete as it stands.",
+        "text": "When something changes, its candle opens again and Today shows it here.",
+        "cta": "Preview my Blueprint"
+      }
+    },
     "blueprint": {
       "title": "Launch Blueprint",
       "disclaimer": "These figures are your own and have not been audited. This is a planning document, not financial or legal advice.",

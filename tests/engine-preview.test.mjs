@@ -87,7 +87,7 @@ test('each sample shows the state it is named for', () => {
   // A nurse with injectables and microneedling: both cards have items, and what they share is counted once.
   bench.press('Nurse: injectables and microneedling');
   assert.match(head('Service Safety'), /2 services with items · 18 open/);
-  assert.deepEqual(bench.all('h3', bench.section('Service Safety')).map(h => h.textContent), ['Microneedling · 0 of 10', 'Injectables · 0 of 10', 'Every practice · 0 of 5', 'Legality & credentials · For your services']);
+  assert.deepEqual(bench.all('h3', bench.section('Service Safety')).map(h => h.textContent), ['Microneedling · 0 of 10', 'Injectables · 0 of 10', 'Every practice · 0 of 5', 'Licenses & credentials · For your services']);
   assert.match(body('Service Safety'), /Habit: before[^]*Source: OSHA/, 'a habit names its phase and the page it was read on');
   assert.match(body('Service Safety'), /Listed once: [^]*Sharps and medical waste pickup[^]*license: Registered nurse/);
   assert.match(body('Service Safety'), /Sharps and medical waste pickup[^]*Shared: /, 'the same item on two cards says so');

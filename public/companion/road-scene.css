@@ -77,3 +77,12 @@
 @media(min-width:800px){.mm-shell-page{padding-inline:28px}.mm-shell-journey .c-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}}
 @media(max-width:700px){.mm-shell-page{padding-inline:12px}.mm-shell-page .cinema-road.road h1{font-size:39px;margin:9px 0}.mm-shell-road .cinema-node .tier-label .step-name{font-size:9px}}
 @media(max-width:360px){.mm-shell-page{padding-inline:10px}.mm-shell-page .cinema-road.road h1{font-size:34px}.mm-shell-road .cinema-node .tier-label .step-name{font-size:8px}}
+
+/* Four candles on Today (Build 84): the same staircase on four tiers. Each tier climbs two rises (set in the markup), so the fourth stands where the seventh stood. */
+.mm-shell-road .cinema-staircase.is-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cinema-road .is-four .cinema-hint{text-transform:uppercase}
+/* The wider fourth tier's tap area reaches the star: the star stays on top so it can be tapped. */
+.cinema-road .cinema-staircase.is-four .cinema-star{z-index:6}
+/* A started candle burns low. */
+.cinema-road .is-started:not(.is-done) .road-wax-svg .candle-glow{opacity:.38}
+.cinema-road .is-started:not(.is-done) .road-wax-svg .candle-flame{opacity:.82}

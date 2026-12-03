@@ -242,7 +242,7 @@
     var watch = notes.length ? '<section class="t-block"><h2>Worth a look</h2><div class="t-list">' + notes.map(insightRow).join('') + '</div></section>' : '';
 
     var done = []; g.areas.forEach(function (a) { a.steps.forEach(function (s) { if (s.fromAssessment) done.push(s); }); });
-    var lit = r.stairs.filter(function (s) { return s.state === 'lit'; });
+    var lit = g.candles.filter(function (c) { return c.state === 'lit'; }).map(function (c) { return { name: c.label }; });
     var got = shop.needs.filter(function (q) { return q.state === 'received'; });
     var wins = lit.map(function (s) { return '<span class="t-win is-lit">' + candle(true, 'is-mini') + esc(s.name) + ' lit</span>'; })
       .concat(done.length ? ['<span class="t-win">' + TICK + C.word(done.length) + ' ' + C.plural(done.length, 'step') + ' done from your answers</span>'] : [])
@@ -252,7 +252,7 @@
     var demo = real ? '' : '<a class="t-demo" href="/assessment"><span><strong>This is Emma, a made-up example.</strong> Take the assessment and this becomes your own plan.</span>' + OUT + '</a>';
 
     return '<div class="t-today mm-shell-page"><header class="mm-shell-greeting"><p class="t-kicker">' + C.greeting(hour) + name + '</p><p>A little closer to your dream.</p></header>' + sceneBlock(g, r, 'today') + window.MMCompanionRoad.shortcuts(g.vision.saved) + demo +
-      window.MMConnected.candles(g) + window.MMWeekDesk.card(host,g) + window.MMConnected.blueprintCard(g) + '<section class="t-block"><h2>Prepared for you</h2>' + prepHtml + '</section>' + watch + behind + '</div>';
+      window.MMWeekDesk.card(host,g) + window.MMConnected.blueprintCard(g) + '<section class="t-block"><h2>Prepared for you</h2>' + prepHtml + '</section>' + watch + behind + '</div>';
   }
   /* One honest sentence about where she is. */
   function companionLine(g, r) {
@@ -277,7 +277,20 @@
   /* ---------- Journey: the road itself ---------- */
   function sceneBlock(g, r, page) {
     var dateLabel = g.openingAssumed ? 'Set your opening date' : 'Target: ' + fmt(g.openingDate, 'long');
+    if (page === 'today') return candleScene(g, dateLabel);
     return window.MMCompanionRoad.render(r, g.next ? nextPrep(g, g.next) : null, { page: page || 'journey', dateLabel: dateLabel });
+  }
+  /* Today's staircase is the four candles (the founder, December 3): the same scene on four tiers. The engine says
+     which candle she is on and gives every word (guide.candles, guide.candleFocus); nothing is worked out here.
+     The seven-step road is still the Milestone journey tab. */
+  function candleScene(g, dateLabel) {
+    var f = g.candleFocus, icon = { services: 'menu', menu: 'mymenu', money: 'money', milestone: 'milestone' };
+    var road = { lit: f.lit, total: f.total, star: { id: 'opening', state: f.candle ? '' : 'lit', note: dateLabel },
+      stairs: g.candles.map(function (c) { return { id: c.id, name: c.label, n: c.n, icon: icon[c.id], status: c.status, state: c.state === 'lit' ? 'lit' : c.current ? 'next' : 'open', started: c.state === 'ember', hint: c.current ? f.hint : '' }; }) };
+    var card = { kicker: f.kicker, title: f.title, text: f.text, meta: f.cta, v: f.candle };
+    // Services opens the way this card always opened it; the other candles open their tab; with all four lit, her Blueprint.
+    if (!f.candle) card.cx = 'blueprint'; else if (f.candle === 'services') { card.act = 'menu'; card.v = ''; } else card.cx = 'candle';
+    return window.MMCompanionRoad.render(road, card, { page: 'today', dateLabel: dateLabel, four: true, hint: f.tap });
   }
   function journeyView() {
     var g = guide(), r = C.road(g);

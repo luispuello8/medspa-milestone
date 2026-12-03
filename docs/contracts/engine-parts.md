@@ -1,6 +1,6 @@
 # The engine's parts: what each one gives, and how to add one
 
-**December 3, 2026 · engine 1.8.2 · plan format 8 · built, tested, on `test` as an engine-only build.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
+**December 3, 2026 · engine 1.8.3 · plan format 8 · built, tested, on `test` as an engine-only build.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
 
 ## 1. The idea in five lines
 
@@ -56,7 +56,7 @@ Each part's own file starts with the same information in more detail. `saves` is
 | `desk` | `engine/parts/desk.js` | `desk`, `pace` | nothing | roadmap |
 | `safety` | `engine/parts/safety.js` | `safety` | `plan.ext.safety` | roadmap |
 | `foundation` | `engine/parts/foundation.js` | `foundation` | `plan.ext.foundation` | roadmap |
-| `candles` | `engine/parts/candles.js` | `candles` | nothing | visit, roadmap |
+| `candles` | `engine/parts/candles.js` | `candles`, `candleFocus` | nothing | visit, roadmap |
 | `blueprint` | `engine/parts/blueprint.js` | `blueprint` | nothing | visit, roadmap, foundation, candles |
 | `calendar` | `engine/parts/calendar.js` | `calendar` | nothing | roadmap |
 
@@ -237,6 +237,8 @@ Completing an item uses the writes that already exist: `G.setStep` for a step, `
 Her saved questionnaire answers are never edited: the app uses them to tell her plan from someone else's.
 
 ### 3.7 `candles`: the four workspace candles
+
+**The candle she is on (1.8.3):** each candle also has `current` (true on the first that is not lit) and `status` ("Complete", "Started", "Not started"). `g.candleFocus` is `{ lit, total, candle, state, action, kicker, title, text, cta, hint, tap }`: the count for the staircase line, the id of the candle she is on (`''` when all four are lit), and the words for Today's next card. `action` is `start`, `complete`, `review`, `changed` or `continue`. `hint` is "Start here" or "Continue" for the marker over her candle; `tap` is the line under the staircase. Nothing here is a lock: a candle that opens again becomes the one she is on again.
 
 **Reads:** `g.candles`: `[{ id, n, label, state, note, action }]`, ids `services`, `menu`, `money`, `milestone`. `state` is `unlit`, `ember` or `lit`. `note` says why in one word (`started`, `editing`, `changed`, `reviewed`, `complete`, `empty`); `action` names the next thing to do there (`start`, `complete`, `review`, `continue`).
 

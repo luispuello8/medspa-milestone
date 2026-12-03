@@ -267,6 +267,48 @@ test('04 My Milestone: started by her own action, never by credit; lit when ever
   assert.equal(g.pace.status, 'on-track'); assert.equal(g.feasibility.status, 'reachable'); assert.deepEqual(g.feasibility.waiting, []);
 });
 
+test('Today is on one candle at a time: the first that is not lit, with the words for what to do there', () => {
+  const W = K.connect.candleFocus;
+  let g = guide(begin()), f = g.candleFocus;
+  assert.deepEqual([f.lit, f.total, f.candle, f.action, f.state], [0, 4, 'services', 'start', 'unlit']);
+  assert.deepEqual([f.kicker, f.title, f.cta, f.hint, f.tap], ['Candle 01 · Services', W.next.services.start.title, W.next.services.start.cta, W.hints.start, W.tap]);
+  assert.deepEqual(g.candles.map(c => c.current), [true, false, false, false]);
+  assert.deepEqual(g.candles.map(c => c.status), Array(4).fill(W.states.unlit));
+  // A candle she has started says Continue.
+  f = guide(vision()).candleFocus;
+  assert.deepEqual([f.candle, f.action, f.hint, f.title], ['services', 'complete', W.hints.continue, W.next.services.complete.title]);
+  // Services and My Menu complete: she is on Money, then on My Milestone once she has reviewed her numbers.
+  let p = G.completeServiceVision(input(lockedMenu()), 'know');
+  assert.deepEqual(guide(p).candles.map(c => c.state), ['lit', 'lit', 'unlit', 'unlit']);
+  f = guide(p).candleFocus; assert.deepEqual([f.lit, f.candle, f.action], [2, 'money', 'start']);
+  p = G.setCapital(p, 5000); assert.equal(guide(p).candleFocus.action, 'review');
+  p = G.reviewMoney(p, K, guide(p).money.review.rev, D); f = guide(p).candleFocus;
+  assert.deepEqual([f.lit, f.candle, f.action, f.kicker], [3, 'milestone', 'start', 'Candle 04 · My Milestone']);
+  assert.equal(guide(G.pinStep(p, K, 'step:sup-list', D)).candleFocus.action, 'continue');
+});
+
+test('a candle that opens again is the one she is on again, and with all four lit the card says so', () => {
+  const W = K.connect.candleFocus;
+  let p = G.setCapital(G.completeServiceVision(input(lockedMenu()), 'know'), 5000);
+  p = G.reviewMoney(p, K, guide(p).money.review.rev, D);
+  assert.equal(guide(p).candleFocus.candle, 'milestone');
+  // She unlocks her menu: My Menu comes back in front of My Milestone. Nothing is locked while it is open.
+  assert.equal(guide(G.unlockMenu(p)).candleFocus.candle, 'menu');
+  // Her numbers change after her review: Money says so in its own words.
+  const moved = guide(G.setCost(p, K, 'cost:rent', { amount: 900, kind: 'quote' })).candleFocus;
+  assert.deepEqual([moved.candle, moved.action, moved.title, moved.hint], ['money', 'changed', W.next.money.changed.title, W.hints.continue]);
+  // Everything done, and her numbers reviewed as they stand.
+  let all = finished(p);
+  if (!guide(all).money.review.current) all = G.reviewMoney(all, K, guide(all).money.review.rev, D);
+  const g = guide(all), f = g.candleFocus;
+  assert.deepEqual(g.candles.map(c => c.state), ['lit', 'lit', 'lit', 'lit']);
+  assert.deepEqual([f.lit, f.candle, f.action, f.kicker, f.title, f.cta, f.hint], [4, '', '', W.done.kicker, W.done.title, W.done.cta, '']);
+  assert.ok(g.candles.every(c => !c.current && c.status === W.states.lit));
+  // The words are checked when the knowledge is published.
+  const bad = clone(K); delete bad.connect.candleFocus.next.money.changed;
+  assert.match(G.validateKnowledge(bad).errors.join(' | '), /candle money changed title/);
+});
+
 /* ---------- the Launch Blueprint ---------- */
 
 test('the Blueprint is ready once Services, My Menu and Money each have something in them', () => {

@@ -4,7 +4,16 @@
    candles in guide.areas, and they are not the four tiles.)
 
    WHAT IT GIVES
-     guide.candles   [{ id, n, label, state, note, action }]  in order: services, menu, money, milestone
+     guide.candles       [{ id, n, label, state, note, action, current, status }]  in order: services, menu, money, milestone
+     guide.candleFocus   { lit, total, candle, state, action, kicker, title, text, cta, hint, tap }   (engine 1.8.3)
+
+   THE CANDLE SHE IS ON (engine 1.8.3)
+     Today shows the four candles as its staircase and one card for the candle she is on: the first that is not
+     lit. That one has `current: true`. Nothing is a lock: every candle can be opened at any time. A candle that
+     opens again (an unlocked menu, numbers that changed after her review) is the one she is on again, so work
+     moves in and out of the four as her plan moves. My Milestone stays the one she is on for as long as steps
+     remain. `candleFocus` carries the words for that card; with all four lit, `candle` is '' and the words say so.
+     `status` is the candle's state in a word for a label ("Complete", "Started", "Not started").
 
    STATES
      'unlit'   nothing started
@@ -34,11 +43,21 @@
   'use strict';
 
   const IDS = ['services', 'menu', 'money', 'milestone'];
+  /* The next-card words each candle needs. 'changed' is Money after her numbers moved since her review. */
+  const ACTIONS = { services: ['start', 'complete'], menu: ['start', 'complete'], money: ['start', 'review', 'changed'], milestone: ['start', 'continue'] };
 
   function validate(k, check, t) {
     const list = t.arr(t.obj(k.connect).candles);
     if (list.length !== IDS.length || list.some((x, at) => !x || x.id !== IDS[at])) check.errors.push('candles: connect.candles must list services, menu, money, milestone in that order');
     list.forEach(x => { if (x) check.text(x.label, 'candle ' + x.id + ' label', 30); });
+    const focus = t.obj(t.obj(k.connect).candleFocus), next = t.obj(focus.next);
+    check.text(focus.kicker, 'candle focus kicker', 40); check.text(focus.tap, 'candle focus tap line', 80);
+    ['lit', 'ember', 'unlit'].forEach(s => check.text(t.obj(focus.states)[s], 'candle state ' + s, 20));
+    ['start', 'continue'].forEach(h => check.text(t.obj(focus.hints)[h], 'candle hint ' + h, 16));
+    const card = (x, where) => { const w = t.obj(x); check.text(w.title, where + ' title', 60); check.text(w.text, where + ' text', 160); check.text(w.cta, where + ' button', 30); };
+    IDS.forEach(id => ACTIONS[id].forEach(a => card(t.obj(next[id])[a], 'candle ' + id + ' ' + a)));
+    card(focus.done, 'candles all lit'); check.text(t.obj(focus.done).kicker, 'candles all lit kicker', 40);
+    if (/—/.test(JSON.stringify(focus))) check.errors.push('candle focus: no em dashes in customer copy');
   }
 
   /* Each rule returns [state, note, action]. */
@@ -81,7 +100,18 @@
       const out = RULES[id](c, guide, t);
       return { id: id, n: '0' + (at + 1), label: labels[id] || id, state: out[0], note: out[1], action: out[2] };
     });
+    /* The candle she is on: the first that is not lit. */
+    const focus = t.obj(t.obj(c.k.connect).candleFocus), states = t.obj(focus.states), hints = t.obj(focus.hints);
+    const current = guide.candles.find(x => x.state !== 'lit') || null;
+    guide.candles.forEach(x => { x.current = x === current; x.status = states[x.state] || ''; });
+    const key = !current ? '' : current.note === 'changed' ? 'changed' : current.action || 'start';
+    const words = current ? t.obj(t.obj(t.obj(focus.next)[current.id])[key]) : t.obj(focus.done);
+    guide.candleFocus = { lit: guide.candles.filter(x => x.state === 'lit').length, total: guide.candles.length,
+      candle: current ? current.id : '', state: current ? current.state : 'lit', action: key,
+      kicker: current ? String(focus.kicker || '').replace('{n}', current.n).replace('{label}', current.label) : words.kicker || '',
+      title: words.title || '', text: words.text || '', cta: words.cta || '',
+      hint: current ? (current.state === 'ember' ? hints.continue : hints.start) || '' : '', tap: focus.tap || '' };
   }
 
-  G.extend({ id: 'candles', needs: ['visit', 'roadmap'], gives: ['candles'], validate: validate, read: read });
+  G.extend({ id: 'candles', needs: ['visit', 'roadmap'], gives: ['candles', 'candleFocus'], validate: validate, read: read });
 });
