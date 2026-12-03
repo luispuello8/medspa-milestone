@@ -12,6 +12,25 @@
 
 
 
+
+## Build 51 · Claude: one screen per service, pick first, Continue before Build My Vision (the founder, December 2)
+
+The founder's notes on the Services tab, in his words: "i click injectable, there should not be three layers here ... injectable should just be the product with tags neurotoxin, dermal filler"; "i have to select an injectable, then ... opening with"; "build my vision can happen here but only after they selected a service, here it should say continue"; "for later ... gives a label on the menu and vision". His picture of the user: someone not tech savvy who is used to shopping on Amazon, who "is not going to want to keep digging in layers" and "will most likely be inspired to click on a lot of services". For later, in his words: "people that want to offer this service later but they want to enter the item to see what the whole vision will look like or the price on it".
+
+**No page in between (`facial-discovery.js` `serviceItems()`, `serviceDiscovery()`).** Injectables, Laser and Body no longer open a list of treatment kinds. Tapping the service opens one Discover screen with everything for all its kinds. `model.parts(v, serviceId)` (new, `candle-01-model.js`) lists what a service can show whether or not it is in her vision: the service itself, or each kind of treatment. Each card carries `part` (the treatment id) and a tag with the kind's short name; the same names are filter chips on top (`service-kind`); brands move behind the filter button when there are kinds. A kind we hold nothing verified for (Dermal filler) is a card with a plus (`kind-add`) so she can still keep it in her vision. In the Services tab the `discover` stage's `active` is now always a service id; the `treatments` stage redirects to it.
+
+**Looking adds nothing; a pick does (`candle-01.js`).** `openService()` no longer writes. `ensureInVision(serviceId, kindId)` runs after a successful plus on a product, a machine, a maker or her own product: it ticks the kind of treatment (which puts the service in her vision) or the service itself. A service she keeps for later stays for later. The plus on a service card still adds the service directly. A For later service now opens its Discover screen like any other (before, it only reopened the timing sheet).
+
+**The one button (`updateVisionCount()`, `continueOn()`).** It reads "Continue", with no count, until she has a pick (`hasPick`: a saved product or machine, or a maker), then "Build My Vision" with the count. Continue with nothing in her vision says to pick a service; otherwise it opens the next service of hers she has not opened this session, and after the last one her vision.
+
+**For later is said of the whole service.** `setStatus()` now gives her answer to each treatment she chose under the service as well, because the engine stands a service where its furthest-ahead treatment stands (before, For later on Injectables with a ticked treatment did nothing). The vision shows a For later tag on the service (`.fa-later`); a menu line of a For later service shows the tag beside its kind (`.tm-later`), with its price; My Menu now also suggests a first service for a For later service ("Suggested · For later"). Money is unchanged: the engine still keeps a For later service's equipment out of the opening plan.
+
+**Makers show in her vision.** A maker she chose (Allergan for neurotoxin) is a row under its service with a one-tap remove and Undo (`remove-vision-maker`), and it counts in the button's number. Before, it was saved but invisible there.
+
+**Also.** The facial approach page had no Back on a computer (the toolbar arrow is hidden there and the page had none of its own); it has one now. Kind chips scroll sideways like brand chips instead of being cut short.
+
+Checked in a browser at 320, 344, 360, 375, 390, 412, 430, 946x834 and 1280x720; the Build 49 and Build 50 walks still pass. No engine, guide or library change.
+
 ## Build 50 · Claude: her menu reads like a real menu, and finished things look finished (the founder, December 2)
 
 The founder's notes on My Menu and My service vision, in his words: Add to My Menu "should be below packages"; "if you dont have a laser machine or a service then it should not appear"; the added service should land in "the beautiful layout that looks like a real med spa menu", tagged by what goes in it instead of "throwing the product in the signature facial"; and "you forgot to finish dream and make it look elegant with unlock ... after a candle is lit". His frame for the product: **Services is the vision, My Menu is the reality, Money is the foundation, everything else is pillars.** "The function and luxury have to go hand in hand."

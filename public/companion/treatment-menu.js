@@ -53,12 +53,14 @@
       const same=(x,y)=>String(x||'').trim().toLowerCase()===String(y||'').trim().toLowerCase();
       const ways=(group?.approaches?.available||[]).length>1 && o.approaches.length===1?group.approaches.available.filter(w=>w.id===o.approaches[0]).map(w=>w.name):[];
       const kind=[composite?(o.kind==='package'?'Package':'Bundle'):o.kind==='enhancement'?'Add-on':o.visitName&&!same(o.visitName,o.label)?o.visitName:'',...(composite?[]:ways)].filter(Boolean).join(' · ');
+      /* A service she keeps for later still shows on her menu, with its price, and says so (the founder, Build 51). */
+      const later=!composite && group?.inVision && group.intent==='later';
       const facts=[o.minutes!=null?o.minutes+' min':'',composite?count+(o.kind==='package'?' visit':' part')+(count===1?'':'s'):o.kind==='treatment'?'1 visit':''].filter(Boolean).join(' · ');
       const parts=o.includes.map(p=>p.qty+' × '+c.e(vision.offerings.find(item=>item.id===p.offering)?.label||'Missing menu item')).join(' · ');
       const extras=o.uses.filter(r=>r.role==='optional').map(r=>'<li>Optional · '+c.e(r.upgrade?.name||r.name||'Missing item')+(r.upgrade?.amount!=null?' <b>+'+c.money(r.upgrade.amount)+'</b>':'')+'</li>').join('');
       const flags=owner?[o.missing?'Review missing items':'',o.status==='draft'?'Draft':'',o.amount==null?'Price to set':''].filter(Boolean).map(f=>'<span>'+f+'</span>').join(''):'';
       const edit=owner?'<button type="button" class="tm-edit" data-v-action="edit-offering" data-v-id="'+c.e(o.id)+'" aria-label="Edit '+title+'">'+icon('edit')+'</button>':'';
-      return '<article class="tm-entry tm-card" data-menu-line="'+c.e(o.id)+'">'+thumb+'<div class="tm-card-body">'+(kind?'<p class="tm-card-kind">'+c.e(kind)+'</p>':'')+
+      return '<article class="tm-entry tm-card" data-menu-line="'+c.e(o.id)+'">'+thumb+'<div class="tm-card-body">'+(kind||later?'<p class="tm-card-kind">'+c.e(kind)+(later?'<span class="tm-later">For later</span>':'')+'</p>':'')+
         '<div class="tm-card-line"><h3>'+title+'</h3>'+(o.amount!=null?'<i aria-hidden="true"></i><strong>'+c.money(o.amount)+'</strong>':'')+'</div>'+
         '<div class="tm-card-rest"><div>'+(facts?'<p class="tm-card-meta">'+facts+'</p>':'')+
         (composite?'':tags(o.uses.filter(r=>r.role!=='optional'),o.service))+
@@ -77,8 +79,8 @@
           name=idea.name;
           uses=idea.uses;
         }else{
-          if(saved.length || service.intent==='later')continue;
-          visit=service.treatments.find(t=>t.selected && t.intent!=='later');
+          if(saved.length)continue;
+          visit=service.treatments.find(t=>t.selected);
           name=visit?.name || (service.id==='micro'?'Microneedling session':'');
           if(!name)continue;
         }
@@ -201,7 +203,7 @@
       const started=rows.filter(r=>r.items.length||r.idea||((vision.collection.byService[r.s.id]||{}).items||[]).length);
       const cats=(started.length?started:rows).map(({s,items,idea})=>section(s.name,
         items.map(o=>card(o,vision,true)).join('')+
-        (idea?'<div class="tm-ideas tm-suggest">'+suggestion(idea,vision,'Suggested for you')+'</div>':'')+
+        (idea?'<div class="tm-ideas tm-suggest">'+suggestion(idea,vision,s.intent==='later'?'Suggested · For later':'Suggested for you')+'</div>':'')+
         (!items.length && !idea?'<p class="tm-cat-hint">Your first '+e(s.name.toLowerCase())+' service goes here.</p>':'')+
         add('menu-add-service',s.id,'Add a service','Add a service to '+s.name))).join('');
       const canPackage=treatments.length>0||addons.length>0;

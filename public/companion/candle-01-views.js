@@ -75,8 +75,8 @@ const statusPill=(id,name,intent)=>'<button type="button" class="mmv-status-pill
 const quickRemove=(id,name)=>'<button type="button" class="mmv-status-remove" data-v-action="quick-remove" data-v-id="'+e(id)+'" aria-label="'+e('Remove '+name+' from my vision')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>';
 function define(v,selectionWorkspace){
  const cards=v.services.map(s=>`<article class="mmv-status-card" data-intent="${e(s.inVision?s.intent:'remove')}">
-  <button type="button" class="mmv-status-detail" data-v-action="service" data-v-id="${e(s.id)}" aria-label="Options for ${e(s.name)}">
-   ${scene(s)}<strong>${e(s.name)}</strong>${s.inVision?'<span aria-hidden="true">›</span>':''}
+  <button type="button" class="mmv-status-detail" data-v-action="service" data-v-id="${e(s.id)}" aria-label="See what ${e(s.name)} can include">
+   ${scene(s)}<strong>${e(s.name)}</strong><span aria-hidden="true">›</span>
   </button>
   ${s.inVision?statusPill(s.id,s.name,s.intent)+quickRemove(s.id,s.name):`<button type="button" class="mmv-status-add" data-v-action="status-add" data-v-id="${e(s.id)}" aria-label="Add ${e(s.name)} to my vision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>`}
  </article>`).join('');

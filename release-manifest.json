@@ -16,6 +16,40 @@
   },
   "builds": [
     {
+      "build": 51,
+      "date": "2026-12-02",
+      "by": "Claude",
+      "title": "One tap to see a service, and the button tells you what comes next",
+      "review": "founder",
+      "engine": "1.7.24",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.16",
+      "whatsNew": [
+        "Injectables, Laser and Body open in one tap. The page in between is gone. Everything is on one screen, with tags on top (Neurotoxin, Dermal filler) to narrow it.",
+        "Looking adds nothing. A service joins your vision when you pick something in it, or tap the plus on its card. Then it shows Opening with.",
+        "The big button says Continue while you are still choosing, and Build My Vision once you have picked something.",
+        "For later now works for the whole service. You can still add products and machines to it, and it carries a For later tag in My service vision and on My Menu, with its price.",
+        "A maker you pick (like Allergan) now shows in My service vision.",
+        "On a computer, the facial approach page has a Back button."
+      ],
+      "toTest": [
+        "Open Services. Tap Injectables. You should land on its products at once, with Neurotoxin and Dermal filler as tags.",
+        "Go back without picking. Injectables should not be marked.",
+        "Open it again, tap the plus on Allergan, go back. It should now say Opening with, and the button should say Build My Vision.",
+        "Tap Opening with and choose For later. Then open Build My Vision and look for the For later tag.",
+        "Open My Menu, add the suggested service for it, and look for the For later tag on the line.",
+        "Tap Laser. All machines on one screen; tap a tag to narrow.",
+        "Do the same on your phone."
+      ],
+      "known": [
+        "We hold one verified maker for neurotoxin and none for dermal filler, so Injectables is a short screen. Dermal filler shows as a card you can keep in your vision.",
+        "For later services are not counted in the opening budget. That is how Money works today; we look at it when we do Money.",
+        "Facials still asks how you envision your facials (hands-on, device, hybrid) before its products.",
+        "A service has no written description yet.",
+        "Changing the career path you chose in the assessment from the Services list is not built yet."
+      ]
+    },
+    {
       "build": 50,
       "date": "2026-12-02",
       "by": "Claude",

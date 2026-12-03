@@ -245,3 +245,7 @@
   .tm-sheet .tm-card .tm-thumb {width:50px;height:50px;}
   .tm-sheet .tm-edit {width:34px;height:34px;}
 }
+
+/* Build 51: a service kept for later says so on her menu */
+.tm-later {display:inline-block;margin-left:8px;padding:1px 8px;border-radius:20px;background:#f3ead8;color:#7a5a1e;letter-spacing:.1em;vertical-align:1px;}
+.tm-card-kind .tm-later:first-child {margin-left:0;}

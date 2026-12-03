@@ -27,7 +27,7 @@
      only what she created, with one quiet way to unlock it. `state.open` is true while she has it unlocked. */
   function menu(vision,c,world,other=[],state={}){
     const services=vision.services.filter(s=>s.inVision);
-    const count=world.reduce((n,w)=>n+w.items.length,0)+other.length;
+    const count=world.reduce((n,w)=>n+w.items.length+(w.makers||[]).length,0)+other.length;
     const finished=vision.saved && !state.open;
     let usesIllustration=false;
     function pickRow(p){
@@ -41,17 +41,23 @@
       const manage=p.kind==='system' && !['shortlisted','preferred'].includes(p.state);
       return '<li class="fa-swipe" data-pick-id="'+c.e(p.id)+'" title="'+c.e(name)+'">'+swipeContent(c,p.id,name,body,manage?'manage-device':'remove-vision-pick',manage)+'</li>';
     }
-    const blocks=world.map(({service:s,items})=>{
+    /* A maker she chose to work with: a pick like a product, one tap to take out. */
+    function makerRow(b){
+      const body='<span class="fa-pick-thumb" aria-hidden="true">'+c.pic(b,b.art||'supply',b.name)+'</span><span><small class="fa-pick-type"><b>Supplier</b>'+(b.partName?' · '+c.e(b.partName):'')+'</small><strong>'+c.e(b.name)+'</strong></span>';
+      if(finished)return '<li class="fa-done-row" title="'+c.e(b.name)+'">'+body+'</li>';
+      return '<li class="fa-swipe" title="'+c.e(b.name)+'">'+swipeContent(c,b.part+'|'+b.id,b.name,body,'remove-vision-maker')+'</li>';
+    }
+    const blocks=world.map(({service:s,items,makers=[]})=>{
       const choices=s.treatments.filter(t=>t.selected).map(t=>t.name);
       const intent={open:'Opening with',considering:'Considering',later:'For later'}[s.intent];
-      if(finished)return '<section class="fa-world fa-world-done" data-world="'+c.e(s.id)+'"><div class="fa-done-head">'+c.pic(s)+'<span><small>'+c.e(intent||'In my vision')+'</small><strong>'+c.e(s.name)+'</strong>'+(choices.length?'<em>'+c.e(choices.join(' · '))+'</em>':'')+'</span></div>'+
+      if(finished)return '<section class="fa-world fa-world-done" data-world="'+c.e(s.id)+'"><div class="fa-done-head">'+c.pic(s)+'<span><small'+(s.intent==='later'?' class="fa-later"':'')+'>'+c.e(intent||'In my vision')+'</small><strong>'+c.e(s.name)+'</strong>'+(choices.length?'<em>'+c.e(choices.join(' · '))+'</em>':'')+'</span></div>'+
         (s.confirmation==='outside'?'<p class="fa-world-scope">You recorded that this is outside your current scope. Confirm you are eligible before offering it.</p>':'')+
-        (items.length?'<ul class="fa-world-items">'+items.map(pickRow).join('')+'</ul>':'')+'</section>';
-      const body='<button type="button" class="fa-service-summary" data-v-action="status" data-v-id="'+c.e(s.id)+'" aria-label="'+c.e(s.name+': '+(intent||'')+'. Change')+'">'+c.pic(s)+'<span><strong>'+c.e(s.name)+'</strong><small>'+c.e([intent,...choices].filter(Boolean).join(' · '))+'</small></span><span class="fa-cart-edit">Change</span></button>';
+        (items.length||makers.length?'<ul class="fa-world-items">'+items.map(pickRow).join('')+makers.map(makerRow).join('')+'</ul>':'')+'</section>';
+      const body='<button type="button" class="fa-service-summary" data-v-action="status" data-v-id="'+c.e(s.id)+'" aria-label="'+c.e(s.name+': '+(intent||'')+'. Change')+'">'+c.pic(s)+'<span><strong>'+c.e(s.name)+'</strong><small>'+(s.intent==='later'?'<b class="fa-later">For later</b> ':'')+c.e([s.intent==='later'?'':intent,...choices].filter(Boolean).join(' · '))+'</small></span><span class="fa-cart-edit">Change</span></button>';
       return '<section class="fa-world" data-world="'+c.e(s.id)+'"><div class="fa-swipe fa-service-pick">'+swipeContent(c,s.id,s.name,body,'remove-vision-service')+'</div>'+
         (s.confirmation==='outside'?'<p class="fa-world-scope">You recorded that this is outside your current scope. Confirm you are eligible before offering it.</p>':'')+
-        (items.length?'<ul class="fa-world-items">'+items.map(pickRow).join('')+'</ul>':'<p class="fa-world-empty">'+c.e(s.needs?'What it takes: '+s.needs:'Nothing chosen for '+s.name.toLowerCase()+' yet.')+'</p>')+
-        '<button type="button" class="fa-world-add" data-v-action="world-add" data-v-id="'+c.e(s.id)+'"><span aria-hidden="true">+</span> '+c.e(items.length?'Add to '+s.name.toLowerCase():'Explore products & equipment')+'</button></section>';
+        (items.length||makers.length?'<ul class="fa-world-items">'+items.map(pickRow).join('')+makers.map(makerRow).join('')+'</ul>':'<p class="fa-world-empty">'+c.e(s.needs?'What it takes: '+s.needs:'Nothing chosen for '+s.name.toLowerCase()+' yet.')+'</p>')+
+        '<button type="button" class="fa-world-add" data-v-action="world-add" data-v-id="'+c.e(s.id)+'"><span aria-hidden="true">+</span> '+c.e(items.length||makers.length?'Add to '+s.name.toLowerCase():'Explore products & equipment')+'</button></section>';
     }).join('');
     const extra=other.length?'<section class="fa-world"><h3 class="fa-world-other">Also saved</h3><ul class="fa-world-items">'+other.map(pickRow).join('')+'</ul></section>':'';
     const hasMenu=vision.offerings.length>0;

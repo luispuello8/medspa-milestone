@@ -1299,3 +1299,21 @@ button.fd-filter-icon {flex:none;margin-left:auto;padding:0;cursor:pointer;borde
 .fa-unlock small {color:var(--ink-2);font:400 13px/1.4 var(--sans);}
 .fa-unlock > i {color:#a58894;font:400 22px/1 var(--sans);font-style:normal;}
 .fa-unlock:focus-visible {outline:2px solid var(--mmv-deep);outline-offset:2px;}
+
+/* ---- Build 51: one screen per service, pick first, and the one button says what comes next ---- */
+.mmv-vision-pill [data-vision-count][hidden] {display:none;}
+.mm-services > .mmv-vision-pill.is-continue {padding-right:24px;}
+.fd-kind-chips [data-v-id=""] {flex:none;}
+.fd-kind-chips button:nth-child(2),.fd-items article:not(.fd-kind-card) .fd-tags [data-v-action=service-kind] {background:#f3e3e8;color:#764658;}
+.fd-kind-chips button:nth-child(3) {background:#e6eddf;color:#3a5136;}
+.fd-kind-chips button:nth-child(4) {background:#ebe7f5;color:#544680;}
+.fd-kind-chips button:nth-child(5) {background:#f8e6da;color:#7a482b;}
+.fd-filter-icon.is-on {background:#7c3f58;color:#fff;border-color:#7c3f58;}
+.fd-kind-card .fd-inspect {cursor:default;}
+.fd-kind-items {margin-top:10px;}
+.fa-later {display:inline-block;padding:2px 9px;border-radius:20px;background:#f3ead8;color:#7a5a1e;font:700 10.5px/1.5 var(--sans);letter-spacing:.1em;text-transform:uppercase;}
+.fa-done-head small.fa-later {align-self:flex-start;width:max-content;}
+.fd-content .fd-kind-chips {flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;padding:3px 18px 3px 3px;margin:-3px 0 -3px -3px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);}
+.fd-content .fd-kind-chips::-webkit-scrollbar {display:none;}
+.fd-content .fd-kind-chips .mmv-button {flex:none;overflow:visible;}
+.fd-back-top {margin-bottom:14px;justify-self:start;align-self:flex-start;width:max-content;}

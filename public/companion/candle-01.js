@@ -7,7 +7,7 @@ const facial=root.MMFacialDiscovery?.create(host,M,C);
 const treatmentMenu=root.MMTreatmentMenu.create(host,C,opts=>root.MMFacialDraft.open(host,{...opts,onSave:redraw}));
 const chosenApproaches=M.vision().services.find(s=>s.id==='skin')?.approaches?.chosen||[];
 /* Which brand she is looking at on another service's Discover screen (Build 48). */
-const serviceFilter={brand:''};
+const serviceFilter={brand:'',kind:''};
 const filter={path:chosenApproaches.length>1?'hybrid':chosenApproaches[0]||host.recall('facials:browse'),brand:'',category:'',batch:1};
 const stages=['myMenu','offerings','facialApproach','facialDiscovery','discover','welcome','kits','kitPreview','define','treatments','service','menuCategory','workspace','ownedChoice','customChoice','model','compare','personalize','products','prices','value','review','celebrate'];
 let stage='welcome',active='',page=null,busy=false,disposeCeremony=null;
@@ -85,7 +85,10 @@ const statusChoices=[{id:'open',label:'Opening with',detail:'On your menu the da
 function setStatus(id,value,after){
  const done=()=>{redraw();after?.()};
  if(value==='remove'){guarded('Remove from your vision?','This removes the selection and its planned treatments. Existing orders and spending stay in your plan.','Remove from vision',()=>{M.intent(id,value);done()});return}
- M.intent(id,value);done();
+ M.intent(id,value);
+ /* A service stands where its furthest-ahead treatment stands, so her answer for the service is given to each treatment she chose (Build 51). */
+ for(const t of M.vision().services.find(s=>s.id===id)?.treatments||[])if(t.selected && t.intent!==value)M.intent(t.id,value);
+ done();
 }
 /* A service or one of its treatments, by id, with whether it is in her vision. */
 function chosen(id){
@@ -102,78 +105,104 @@ function askStatus(id){
   if(value!==now)setStatus(id,value,()=>(find('status')||find('status-add'))?.focus({preventScroll:true}));
  });
 }
-/* Tapping a service opens what she expects: its products, or its treatments where it has several kinds (Build 44). There is no page in between. */
+/* Tapping a service opens what it has, on one screen (the founder, Build 51: she is shopping, not digging through layers).
+   Looking adds nothing: a service joins her vision when she picks something in it, or taps the plus on its card. */
+const seen=new Set();
 function openService(id){
- let x=chosen(id);if(!x?.service)return;
- if(!x.on){
-  if(!host.canWrite())return;
-  M.intent(id,'open');host.toast(x.name+' added to your vision.');x=chosen(id);
- }
- const s=x.service,target=M.productTargets(M.vision()).find(t=>t.service===id);
- if(!s.group && s.treatments?.length && s.intent!=='later'){paint('treatments',id);return}
- if(!target){redraw();askStatus(id);return}
- paint(target.id==='skin' && workspace && facial?(filter.path?'facialDiscovery':'facialApproach'):'personalize',target.id);
+ const x=chosen(id);if(!x?.service)return;
+ seen.add(id);
+ if(!(workspace && facial)){paint('service',id);return}
+ paint(id==='skin'?(filter.path?'facialDiscovery':'facialApproach'):'discover',id);
 }
 /* The service whose products are on screen: facials on its own Discover, otherwise the one she opened. */
-function browsing(){return stage==='discover'?M.find(M.vision(),active)?.service||'skin':'skin'}
-/* Where Back leads from another service's Discover: its treatments when it has several kinds, otherwise the list of services. */
-function discoverOrigin(){
- const v=M.vision(),x=M.find(v,active),parent=x&&v.services.find(s=>s.id===x.service);
- return x && parent && x.id!==parent.id && !parent.group && parent.treatments?.length?['treatments',parent.name,parent.id]:['define','Back to services',''];
+function browsing(){return stage==='discover'?M.serviceOf(M.vision(),active)?.id||'skin':'skin'}
+/* Back from a service's Discover is the list of services. */
+function discoverOrigin(){return ['define','Back to services','']}
+/* The first thing she picks in a service puts the service in her vision, and the kind of treatment it belongs to with it.
+   A service she keeps for later stays for later. */
+function ensureInVision(serviceId,kindId){
+ const s=M.vision().services.find(x=>x.id===serviceId);if(!s)return;
+ const t=kindId && s.treatments.find(x=>x.id===kindId);
+ if(t){if(!t.selected)M.intent(kindId,s.inVision?s.intent:'open')}
+ else if(!s.inVision)M.intent(serviceId,'open');
+}
+/* Something she chose, as opposed to a service she only marked: a product, a machine or a maker. */
+function hasPick(v){
+ return savedPicks(v).length>0 || v.services.some(s=>s.inVision && ((s.picks?.brands||[]).length || s.treatments.some(t=>t.selected && (t.picks?.brands||[]).length)));
 }
 function openTreatment(id){
- let x=chosen(id);if(!x?.treatment)return;
- if(!x.on){
-  if(!host.canWrite())return;
-  M.intent(id,'open');host.toast(x.name+' added to your vision.');x=chosen(id);
- }
- if(x.intent==='later'){redraw();askStatus(id);return}
+ const x=chosen(id);if(!x?.treatment)return;
+ const s=M.serviceOf(M.vision(),id);
+ if(workspace && s){openService(s.id);return}
  paint('personalize',id);
 }
 /* Her vision as her world: each service in it with what she saved for it, and anything saved for a service no longer in it. */
 function visionWorld(v){
  const inVision=v.services.filter(s=>s.inVision),ids=new Set(inVision.map(s=>s.id));
  const withKind=sid=>{const kinds=new Map(host.discover({service:sid}).items.map(i=>[i.id,i.productKind||'']));return (v.collection.byService[sid]?.items||[]).map(i=>({...i,productKind:kinds.get(i.id)||''}))};
- return [inVision.map(s=>({service:s,items:withKind(s.id)})),Object.keys(v.collection.byService).filter(sid=>!ids.has(sid)).flatMap(withKind)];
+ return [inVision.map(s=>({service:s,items:withKind(s.id),makers:makerPicks(v,s)})),Object.keys(v.collection.byService).filter(sid=>!ids.has(sid)).flatMap(withKind)];
 }
+/* The makers she chose for a service: a pick like any other, shown in her vision and counted (Build 51). */
+function makerPicks(v,s){return s.id==='skin'||!facial?[]:facial.serviceItems(v,s.id).makers.filter(m=>m.on)}
 let visionReturn=null;
 /* A saved vision shows as finished until she unlocks it to change something (Build 50). */
 let visionOpen=false;
 function visionButton(id){
- return '<button type="button" class="mmv-vision-pill" data-open-vision aria-label="Build My Vision" aria-describedby="'+id+'"><img src="/images/ember/default.svg" alt="" width="33" height="35"><span>Build My Vision</span><span id="'+id+'" data-vision-count role="status"></span></button>';
+ return '<button type="button" class="mmv-vision-pill" data-open-vision aria-label="Build My Vision" aria-describedby="'+id+'"><img src="/images/ember/default.svg" alt="" width="33" height="35"><span data-vision-label>Build My Vision</span><span id="'+id+'" data-vision-count role="status"></span></button>';
 }
+/* The one button says what comes next (the founder, Build 51): Continue while she is still choosing, Build My Vision once she has picked something. */
 function updateVisionCount(v){
  if(!workspace)return;
- const count=String(v.services.filter(s=>s.inVision).length+savedPicks(v).length);
+ const ready=hasPick(v),label=ready?'Build My Vision':'Continue';
+ const mine=v.services.filter(s=>s.inVision);
+ const count=String(mine.length+savedPicks(v).length+mine.reduce((n,s)=>n+makerPicks(v,s).length,0));
+ for(const pill of root.document.querySelectorAll('.mmv-vision-pill')){
+  pill.classList.toggle('is-continue',!ready);pill.setAttribute('aria-label',label);
+  const text=pill.querySelector('[data-vision-label]');if(text && text.textContent!==label)text.textContent=label;
+ }
  for(const badge of root.document.querySelectorAll('[data-vision-count]')){
+  badge.hidden=!ready;
   if(badge.textContent!==count)badge.textContent=count;
   badge.setAttribute('aria-label',count+' in your vision');
  }
+}
+/* Continue leads to the next place she can choose something: a service of hers she has not opened yet, then her vision. */
+function continueOn(){
+ const v=M.vision(),mine=v.services.filter(s=>s.inVision);
+ if(!mine.length){
+  host.toast(stage==='define'?'Pick a service first. Tap one to see what you can add.':'Tap + on something you would love to offer.');
+  return;
+ }
+ const next=mine.find(s=>!seen.has(s.id));
+ if(next){openService(next.id);return}
+ paint('offerings','');
+ const heading=page.querySelector('h1');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
 }
 function paint(next,id,back=false,keepScroll=false){
  const v=M.vision();if(!stages.includes(next))next='welcome';
  /* In the workspace the list of services is home (Build 42): no welcome page in front of it, and an empty vision returns to it. */
  if(workspace && (next==='welcome'||next==='service'))next='define';
- if(next==='treatments' && !v.services.some(s=>s.id===id && s.inVision && !s.group && s.treatments?.length))next='define';
+ /* A service's kinds of treatment are on its one Discover screen now (Build 51); the page between is gone from the Services tab. */
+ if(next==='treatments')next=workspace && facial?'discover':v.services.some(s=>s.id===id && s.inVision && !s.group && s.treatments?.length)?'treatments':'define';
  if(next==='offerings' && !v.services.some(s=>s.inVision) && !savedPicks(v).length)next='define';
  /* In the Services tab every service's products open in the Facials look (Build 48); the older screens stay for the collection editor. */
  if(workspace && facial && !collectionEdit && ['personalize','workspace'].includes(next))next='discover';
  if(next==='discover'){
-  const ts=M.productTargets(v),x=M.find(v,id)||ts[0];
-  if(!x)next='define';
-  else if(x.id==='skin')next=filter.path?'facialDiscovery':'facialApproach';
-  else id=x.id;
+  const s=M.serviceOf(v,id);
+  if(!s)next='define';
+  else if(s.id==='skin')next=filter.path?'facialDiscovery':'facialApproach';
+  else id=s.id;
  }
  if(next==='facialDiscovery' && !['hands-on','device-assisted','hybrid'].includes(filter.path))next='facialApproach';
  if(['facialApproach','facialDiscovery'].includes(next)){
-  if(!facial || !M.productTargets(v).some(x=>x.id==='skin'))next='define';
+  if(!facial || !v.services.some(s=>s.id==='skin'))next='define';
   else id='skin';
  }
  if(next==='value'&&!v.pricing.items.some(row=>row.key===id))next='prices';
  if(['service','menuCategory'].includes(next)&&!v.services.some(s=>s.id===id))next=next==='service'?'define':'prices';
  if(['personalize','workspace','ownedChoice','customChoice','model','compare'].includes(next)){const ts=M.productTargets(v);id=M.find(v,id)?id:ts[0]?.id||''}
  if(next==='offerings' && stage!=='offerings' && page)visionReturn={stage,active,scroll:root.scrollY,query,priceFilter,openBrands:Array.from(page.querySelectorAll('[data-device-brand][open]'),el=>el.dataset.deviceBrand)};
- if(active!==id){query='';priceFilter='';catalogScroll=0;serviceFilter.brand=''}
+ if(active!==id){query='';priceFilter='';catalogScroll=0;serviceFilter.brand='';serviceFilter.kind=''}
  const same=stage===next&&page&&page.isConnected;
  if(stage==='celebrate'&&next!=='celebrate')leaveCeremony();
  stage=next;active=id||'';persistNav();
@@ -311,7 +340,8 @@ function toggleFacialItem(id,button,confirmed=false){
   button.setAttribute('aria-pressed',String(collected));button.textContent=facial.collectLabel(collected);
  }
  for(const quick of page.querySelectorAll('.fd-plus'))if(quick.dataset.vId===id)quickState(quick,collected);
- updateVisionCount(updated);
+ if(collected)ensureInVision(service,stage==='discover'?facial.serviceItems(M.vision(),service).products.find(i=>i.id===id)?.part:'');
+ updateVisionCount(M.vision());
 }
 function prefAction(cmd,id){
  const v=M.vision(),x=M.find(v,active);if(!x)return;
@@ -383,6 +413,7 @@ layer.addEventListener('keydown',ev=>{if(ev.key==='Escape' && revealed){const ro
 layer.addEventListener('click',ev=>{
  if(swipedRow && swipedRow.contains(ev.target)){ev.preventDefault();return}
  if(workspace && ev.target.closest('[data-open-vision]')){
+  if(!hasPick(M.vision())){continueOn();return}
   paint('offerings','');
   if(stage!=='offerings')host.toast('Tap + on a service to start your vision.');
   const heading=page.querySelector('h1');heading.tabIndex=-1;heading.focus({preventScroll:true});
@@ -511,6 +542,18 @@ layer.addEventListener('click',ev=>{
   /* From her vision, straight to what that service can use. */
   openService(id);return;
  }
+ if(cmd==='remove-vision-maker'){
+  if(!host.canWrite())return;
+  const [part,brand]=id.split('|'),v=M.vision(),x=M.find(v,part);if(!x)return;
+  const had=M.preference(v,x).brands;if(!had.includes(brand))return;
+  M.updatePref(x.id,{brands:had.filter(b=>b!==brand)});revealRow(null);redraw();
+  host.toast('Removed from your vision.','Undo',()=>{
+   if(!host.canWrite())return;
+   const now=M.vision(),y=M.find(now,part);if(y)M.updatePref(y.id,{brands:[...new Set([...M.preference(now,y).brands,brand])]});
+   redraw();
+  });
+  return;
+ }
  if(cmd==='manage-device'){
   const device=savedPicks(M.vision()).find(p=>p.id===id);
   if(device?.need)host.openNeed(device.need);
@@ -599,12 +642,25 @@ layer.addEventListener('click',ev=>{
  if(stage==='discover' && cmd==='service-brand-pick'){
   choose('Choose a brand',facial.servicePicker(M.vision(),active),serviceFilter.brand,value=>{serviceFilter.brand=value;redraw()});return;
  }
+ if(stage==='discover' && cmd==='service-kind'){
+  serviceFilter.kind=serviceFilter.kind===id?'':id;redraw();
+  page.querySelector('.fd-kind-chips [aria-pressed=true]')?.focus({preventScroll:true});return;
+ }
+ if(stage==='discover' && cmd==='kind-add'){
+  if(!host.canWrite())return;
+  const t=chosen(id);if(!t?.treatment)return;
+  if(t.on)M.intent(id,'remove');else ensureInVision(active,id);
+  redraw();host.toast(t.name.replace(/ services$/i,'')+(t.on?' removed from your vision.':' added to your vision.'));
+  page.querySelector('[data-v-action="kind-add"][data-v-id="'+root.CSS.escape(id)+'"]')?.focus({preventScroll:true});return;
+ }
  if(stage==='discover' && (cmd==='brand-add'||cmd==='brand-detail')){
-  const v=M.vision(),x=M.find(v,active),maker=x&&M.group(v,x)?.brands.find(r=>r.id===id);if(!maker)return;
+  const maker=facial.serviceItems(M.vision(),active).makers.find(r=>r.id===id);if(!maker)return;
   if(cmd==='brand-detail'){host.openSheet(maker.name,facial.makerNotes(maker));return}
   if(!host.canWrite())return;
-  const picked=M.preference(v,x).brands,adding=!picked.includes(id);
-  M.updatePref(x.id,{brands:M.toggle(picked,id)});redraw();
+  const adding=!maker.on;
+  if(adding)ensureInVision(active,maker.part);
+  const v=M.vision(),x=M.find(v,maker.part);if(!x)return;
+  M.updatePref(x.id,{brands:M.toggle(M.preference(v,x).brands,id)});redraw();
   host.toast(maker.name+(adding?' added to your vision.':' removed from your vision.'));
   page.querySelector('[data-v-action="brand-add"][data-v-id="'+root.CSS.escape(id)+'"]')?.focus({preventScroll:true});return;
  }
@@ -637,7 +693,7 @@ layer.addEventListener('click',ev=>{
   return;
  }
  if(['facialDiscovery','discover'].includes(stage) && (cmd==='facial-device-add'||cmd==='facial-device-detail')){
-  const read=()=>stage==='discover'?facial.serviceCatalog(M.vision(),M.find(M.vision(),active)||{}).devices.find(item=>item.id===id):
+  const read=()=>stage==='discover'?facial.serviceItems(M.vision(),active).devices.find(item=>item.id===id):
    host.discover({service:'skin',approaches:['device-assisted']}).items.find(item=>item.kind==='system' && item.id===id);
   const device=read();if(!device)return;
   if(cmd==='facial-device-detail'){host.openSheet(device.name,facial.deviceNotes(device));return}
@@ -649,6 +705,7 @@ layer.addEventListener('click',ev=>{
    if(!after || after.shortlisted===device.shortlisted){host.toast('The shortlist did not change. You can compare up to three options for this need.');return}
    const current=Array.from(page.querySelectorAll('.fd-plus')).find(el=>el.dataset.vId===id);
    if(current)quickState(current,after.shortlisted);
+   if(after.shortlisted)ensureInVision(browsing(),stage==='discover'?after.part:'');
    updateVisionCount(M.vision());
   };
   if(device.shortlisted)guarded('Remove from shortlist?',[dependencyMessage(id),'Any comparison quote or note for this option will also be removed.'].filter(Boolean).join(' '),'Remove option',save);
@@ -781,8 +838,8 @@ layer.addEventListener('click',ev=>{
  if(cmd==='vision-budget'){root.MMVisionMoney.investment(host,redraw);return}
  if(cmd==='plan-cost'){root.MMVisionMoney.planning(host,id,redraw);return}
  if(cmd==='offer-detail') {
-  const v=M.vision(),group=M.group(v,M.find(v,active));
-  const brand=group?.brands.find(b=>b.offers.some(o=>o.id===id));
+  const v=M.vision(),groups=['facialDiscovery','discover'].includes(stage)?M.parts(v,browsing()).map(x=>M.group(v,x)):[M.group(v,M.find(v,active))];
+  const brand=groups.flatMap(g=>g?.brands||[]).find(b=>b.offers.some(o=>o.id===id));
   const offer=brand?.offers.find(o=>o.id===id);
   if(!offer)return;
   const discovery=['facialDiscovery','discover'].includes(stage) ? {brand:brand.name,collectButton:facial.collectButton(id,!!v.collection.byService[browsing()]?.items.some(item=>item.id===id))} : null;
@@ -797,7 +854,7 @@ layer.addEventListener('click',ev=>{
  if(cmd==='view-money'||cmd==='view-build'||cmd==='view-need'){
   persistNav();busy=true;exitWorkspace(()=>{host.showTab(cmd==='view-money'?'money':'build');if(cmd==='view-need')host.openNeed(id)});return;
  }
- if(cmd==='discover-back'){goBack(stage==='discover'?discoverOrigin()[0]:inBrand()?'brands':'facialApproach');return}
+ if(cmd==='discover-back'){goBack(['discover','facialApproach'].includes(stage)?'define':inBrand()?'brands':'facialApproach');return}
  if(cmd==='service'){if(workspace)openService(id);else paint('service',id);return}
  if(cmd==='treatment'){openTreatment(id);return}
  if(cmd==='target'){paint('personalize',id);return}
@@ -825,6 +882,7 @@ layer.addEventListener('submit',ev=>{
   ev.preventDefault();
   const saved=collectOwnProduct(product.dataset.ownProduct,product);
   if(!saved)return;
+  if(['facialDiscovery','discover'].includes(stage))ensureInVision(browsing(),'');
   updateVisionCount(M.vision());
   if(['facialDiscovery','discover'].includes(stage)){
    /* It appears where she is browsing: first under the brand and type she gave it. */
