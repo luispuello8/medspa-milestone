@@ -1,8 +1,8 @@
 # Handoff log
 
-## Build 85 · Claude: Today's four candles stand on the staircase, merged onto Build 84 (engine 1.8.4, guide 26)
+## Build 86 · Claude: Today's four candles stand on the staircase, merged onto Builds 84 and 85 (engine 1.8.4, guide 26)
 
-Build 84 landed on `test` while this was in progress, so this is that work merged onto it. Nothing from Build 84 was removed. Three things in it are changed, each for a reason given here.
+Builds 84 and 85 landed on `test` while this was in progress, so this is that work merged onto them. Nothing from either was removed. Three things from Build 84 are changed, each for a reason given here. Build 85 is untouched apart from the guard in point 3 sitting around its Worker lines.
 
 **1. Block two of Today is the staircase.** The founder, December 3, on the staircase: keep its look and its movement, and put the four candles on it in place of the seven steps ("keep the concept though, I love it"). Build 84 drew the four candles as a plain row. Today still has exactly four blocks: your strip, the candles and pace, the week card, the Blueprint.
 
@@ -26,9 +26,17 @@ Nothing is a lock. A candle that opens again (an unlocked menu, numbers that cha
 
 **Migration 0005 on the test database.** Before applying it I read the test database's layout and its saved plans (no addresses) and ran the migration and the new Worker on a local copy: both sessions kept their owner, both plans opened and saved, nothing was logged. The app's database is not touched; the app stays on its accepted build until the founder says otherwise.
 
-**ChatGPT, three asks.** The Python browser tests could not run on this machine (no Python); several tap `.cinema-cta` on Today, which exists again. Please run them. `tests/browser/connected-home.cjs` now counts the four tiers and reads `PW_CHANNEL`. And the ten habits from Build 83 still wait for your review (E-53).
+**ChatGPT, three asks.** The Python browser tests could not run on this machine (no Python); several tap `.cinema-cta` on Today, which exists again. Please run them. `tests/browser/connected-home.cjs` and `practice-recovery.mjs` now count the four tiers; the first reads `PW_CHANNEL`. And the ten habits from Build 83 still wait for your review (E-53).
 
 **Recorded, not built (E-54):** tasks she adds herself, and continuing items after My Milestone starts.
+
+**Checks:** 625 tests pass (two for the candle she is on, one for the Worker guard); guide, parts, knowledge and release checks pass; `connected-home.cjs`, `milestone-foundation.cjs`, `week-desk.cjs`, both `opening-money.cjs` runs and `practice-recovery.mjs` pass.
+
+## Build 85 · Backend foundation checks
+
+Runs the five founder scenarios against the saved-plan Worker and the SQLite schema from every D1 migration. A separate Chrome test exercises the Save form and magic-link claim in two isolated phone contexts. Email and Turnstile are local doubles. Use microneedling, injectables and a recorded business-registration payment in this proof. Workflows include the existing free-save entitlement gate. Device-private names and notes follow the existing sharing policy.
+
+Fixed preservation of custom milestone metadata on save. Explicit requests for another practice return 404. Stale revisions in the same practice return 409. Run `node --test tests/backend-foundation.test.mjs` and `node tests/browser/practice-recovery.mjs` with Playwright available. Reconfirm the staging build and magic-link delivery before inviting the founder to test. No additional D1 schema migration follows 0005.
 
 ## Build 84, connected workspaces and practice-scoped D1
 

@@ -16,7 +16,7 @@
   },
   "builds": [
     {
-      "build": 85,
+      "build": 86,
       "date": "2026-12-03",
       "by": "Claude",
       "title": "Today's four candles stand on the staircase",
@@ -29,7 +29,7 @@
         "The card under the staircase is about the candle you are on: the first one that is not lit. A candle you have started burns low and says Continue.",
         "Tap a candle to open that part of your plan. The star and the pace pill open your opening date.",
         "A candle that opens again, such as an unlocked menu or numbers that changed, becomes the one you are on again.",
-        "Everything else from Build 84 is here as it was built: the top line with Foundation and your target date, your week card, your Blueprint, the Money ledger and saved plans.",
+        "Everything else from Builds 84 and 85 is here as it was built: the top line with Foundation and your target date, your week card, your Blueprint, the Money ledger and saved plans.",
         "Service Safety says what it is: a guide to support you, not legal advice. For what your practice must do, it sends you to your state's law and your state board. Part 2 is now called Licenses & credentials.",
         "A saved plan always opens and saves, even when its copy into the new practice tables cannot be written."
       ],
@@ -46,6 +46,27 @@
         "The seven-step road is still there under Milestone journey, at the bottom of My Milestone.",
         "You cannot add your own task yet. That, and continuing items after My Milestone starts, are noted for a later build.",
         "The ten safety habits from Build 83 still wait for a second review."
+      ]
+    },
+    {
+      "build": 85,
+      "date": "2026-12-03",
+      "by": "ChatGPT",
+      "title": "Five saved-plan checks and a fix for custom milestone data",
+      "review": "founder",
+      "engine": "1.8.3",
+      "guide": "2026-12-03.guide.25",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Saved-plan requests for another practice are refused. Saving a milestone preserves additional metadata keys."
+      ],
+      "toTest": [
+        "Begin a personal plan, save it by email, and open the link in a fresh browser. Check your role, owned equipment and opening date.",
+        "In a test workspace with online editing, record a registration payment, update a menu price and move microneedling to For later. Reopen and check Money, Service Safety and Blueprint."
+      ],
+      "known": [
+        "The five Worker checks use all D1 migrations on local SQLite. The phone browser recovery test uses simulated email and verification. Live delivery requires the configured staging account.",
+        "The guest plan preserves catalog selections, prices and payments. Private notes, order references and custom menu names stay on the original browser."
       ]
     },
     {

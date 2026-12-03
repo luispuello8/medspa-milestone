@@ -16,7 +16,7 @@ test('verified practice can reopen and save through the Worker; obsolete and for
  db.prepare('INSERT INTO plan_sessions(token_hash,plan_id,expires_at) VALUES(?,?,?)').run(createHash('sha256').update(token).digest('hex'),'a',Date.now()+1000000);
  const request=(method,body,url='/api/plan/current')=>worker.fetch(new Request(origin+url,{method,headers:{Origin:origin,Cookie:'__Host-mm_plan='+token,'Content-Type':'application/json'},body:body&&JSON.stringify(body)}),env,{});
  const opened=await request('GET');assert.equal(opened.status,200);const current=await opened.json();assert.equal(current.role,'owner');assert.equal(current.planId,'a');
- const save={snapshot,planId:'a',revision:current.revision};assert.equal((await request('PUT',{...save,planId:'other'})).status,409);
+ const save={snapshot,planId:'a',revision:current.revision};assert.equal((await request('PUT',{...save,planId:'other'})).status,404);
  assert.equal((await request('PUT',save)).status,200);assert.equal((await request('PUT',save)).status,409);
  assert.equal((await request('POST',{},'/api/plan/test-checkout')).status,503);
  db.exec("UPDATE practice_members SET role='advisor' WHERE practice_id='a'");
