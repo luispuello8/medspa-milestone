@@ -182,3 +182,35 @@ test('format 5 is protected and private: an older plan reads as before, a newer 
   const v4 = G.setOffering(G.saveVision(rubysVision(), K, D), K, { name: 'Plain', service: 'skin', kind: 'treatment', uses: [CLEANSER] }, D);
   assert.equal(v4.v, 4, 'an offering without upgrades is still format 4: an engine of format 4 reads it whole');
 });
+
+test('Vision progress counts one real choice per service, including For later', () => {
+  let p = G.setIntent(null, K, 'inject', 'later', D);
+  const result = () => g(p).vision.buildProgress;
+  assert.deepEqual(result(), {total:3, complete:0, next:'skin', ready:false});
+  for (const id of [CLEANSER, MASK]) p = G.collect(p, K, id, {service:'skin',state:'interested'}, D);
+  assert.deepEqual(result(), {total:3, complete:1, next:'micro', ready:false});
+  p = G.collect(p, K, 'my:', {service:'micro',name:'My device',state:'planned'}, D);
+  p = G.collect(p, K, 'my:', {service:'inject',name:'My selected product',state:'later'}, D);
+  assert.deepEqual(result(), {total:3, complete:3, next:'', ready:true});
+  assert.equal(g(p).vision.services.find(s=>s.id==='inject').intent,'later');
+  p = G.collect(p,K,'my:1',null,D);
+  assert.deepEqual(result(), {total:3, complete:2, next:'micro', ready:false});
+});
+
+test('planning profile survives a shareable round trip and preserves original answers and picks', () => {
+  let p=G.collect(null,K,MASK,{service:'skin',state:'interested'},D);
+  p=G.setPlanningProfile(p,'np','solo');
+  assert.equal(A.role,'esthetician');
+  assert.deepEqual(g(G.shareable(p)).profile,{role:'np',team:'solo'});
+  assert.equal(g(p).roleWord,'nurse practitioner');
+  assert.deepEqual(G.setPlanningProfile(p,'bad','solo'),p);
+  assert.equal(g(p).vision.collection.byService.skin.items[0].id,MASK);
+});
+
+test('optional add-ons default to compatible saved items and keep other services separate', () => {
+  let p = G.collect(null,K,CLEANSER,{service:'skin',state:'interested'},D);
+  p = G.collect(p,K,MASK,{service:'skin',state:'interested'},D);
+  assert.deepEqual(G.addOnOptions(input(p),{service:'skin'}).map(i=>i.id),[MASK]);
+  assert.deepEqual(G.addOnOptions(input(p),{service:'micro'}),[]);
+  assert.ok(G.addOnOptions(input(p),{service:'skin',discover:true}).some(i=>i.id===MASK));
+});

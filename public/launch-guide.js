@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.24'; // Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
+  var VERSION = '1.7.25'; // Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var AREA_PACE_DAYS = 14; // how long one open candle usually takes, for the honest read of her opening date (companion.js says "about two weeks each")
   var arr = function (v) { return Array.isArray(v) ? v : []; };
@@ -1393,6 +1393,14 @@
         money: { counted: money.known, monthly: money.monthlyPlan, notYetPriced: money.unpriced.length + money.unchosen.length + money.unchecked.length, complete: money.complete }
       }
     };
+    var selectedServices = vision.services.filter(function (s) { return s.inVision; });
+    var pending = selectedServices.filter(function (service) {
+      return !arr(obj(collection.byService[service.id]).items).some(function (item) { return !item.unavailable; });
+    });
+    vision.buildProgress = {
+      total: selectedServices.length, complete: selectedServices.length - pending.length,
+      next: pending.length ? pending[0].id : '', ready: selectedServices.length > 0 && !pending.length
+    };
     return { vision: vision };
   }
   /* The spaces she is comparing. A part of build (register E-23). */
@@ -1490,12 +1498,33 @@
     });
     return { byService: byService, counts: totals };
   }
+  var profileOptions = {
+    role: { np: 'Nurse practitioner', rn: 'Registered nurse', md: 'Physician', pa: 'Physician assistant', esthetician: 'Licensed esthetician', other: 'Other background', unsure: 'Still deciding' },
+    team: { solo: 'Solo practice', team: 'Practice with staff', shared: 'Shared practice', unsure: 'Practice setup undecided' }
+  };
+  function planningProfile(answers, progress) {
+    var result = {};
+    Object.keys(profileOptions).forEach(function (field) {
+      var choices = profileOptions[field], saved = progress.blanks['profile_' + field];
+      result[field] = own(choices, saved) ? saved : own(choices, answers[field]) ? answers[field] : 'unsure';
+    });
+    return result;
+  }
+  function setPlanningProfile(raw, role, team) {
+    if (!own(profileOptions.role, role) || !own(profileOptions.team, team)) return normalize(raw);
+    return withProgress(raw, function (p) {
+      p.blanks.profile_role = role;
+      p.blanks.profile_team = team;
+    });
+  }
   function build(input) {
     input = input || {};
     var k = input.knowledge, asOf = input.asOf;
     if (!isDate(asOf)) throw new Error('A valid asOf date is required');
     if (!k || !Array.isArray(k.areas)) throw new Error('Guide knowledge is required');
     var progress = clean(input.progress), answers = obj(input.answers);
+    var profile = planningProfile(answers, progress);
+    if (progress.blanks.profile_role || progress.blanks.profile_team) answers = Object.assign({}, answers, profile);
     var facts = { answers: Object.assign({}, answers, progress.blanks) };
 
     /* Each part reads what came before it from `c` and adds what it gives. */
@@ -1511,7 +1540,7 @@
       areas = c.areas, nextArea = c.nextArea, next = c.next, blanks = c.blanks, homeBlanks = c.homeBlanks, thisWeek = c.thisWeek, events = c.events,
       comply = c.comply, complySummary = c.complySummary, board = c.board, official = c.official, insurers = c.insurers;
     return {
-      shop: shop, money: money, conflicts: shop.conflicts.slice(), spaces: spaces, stack: buildStack(shop, answers), vision: vision, log: progress.log.slice(), roleWord: ROLE_WORDS[answers.role] || '',
+      shop: shop, money: money, conflicts: shop.conflicts.slice(), spaces: spaces, stack: buildStack(shop, answers), vision: vision, profile: profile, log: progress.log.slice(), roleWord: ROLE_WORDS[answers.role] || '',
       version: VERSION, format: FORMAT, newerPlan: newer(input.progress), knowledgeId: k.id, asOf: asOf, menu: menu, timing: timing, readiness: readiness, startedOn: start, openingDate: opening, openingAssumed: assumed,
       weeksToOpening: opening ? Math.max(0, Math.ceil(daysBetween(asOf, opening) / 7)) : null,
       areas: areas, litCount: areas.filter(function (a) { return a.done; }).length,
@@ -2172,6 +2201,32 @@
   /* Read: her menu as a client would see it, in the four groups (Core services, Enhancements, Bundles, Packages). Each line
      is her label, length and price ("Haven Hydration Facial · 60 min · $95"); a treatment's optional upgrades follow it with
      their own price ("Optional enzyme upgrade +$20") and never change its base price. Nothing is saved. `opts` is { service }. */
+  /* A menu upgrade is specific to a service. Existing explicit upgrades stay editable.
+     For facials, the founder can offer a finishing mask, serum, exfoliant or LED as an extra. */
+  function addOnOptions(input, query) {
+    var service = query.service, vision = built(input).vision;
+    var existing = vision.offerings.filter(function (o) { return o.service === service; });
+    var named = new Set();
+    existing.forEach(function (o) {
+      o.uses.forEach(function (use) { if (o.kind === 'enhancement' || use.role === 'optional') named.add(use.id); });
+    });
+    function eligible(item) {
+      if (item.unavailable || item.outOfView) return false;
+      if (named.has(item.id)) return true;
+      if (service !== 'skin') return false;
+      return item.kind === 'system' ? item.need === 'led' :
+        ['mask','serum','exfoliant','enzyme'].some(function (type) {
+          return type === item.category || arr(item.tags).indexOf(type) >= 0;
+        });
+    }
+    var catalog = query.discover ? discover(input, {service: service}).items.filter(function (item) {
+      return !Object.keys(vision.collection.byService).some(function (sid) {
+        return sid !== service && vision.collection.byService[sid].items.some(function (saved) { return saved.id === item.id; });
+      });
+    }) : [];
+    return (query.discover ? catalog :
+      arr(obj(vision.collection.byService[service]).items)).filter(eligible);
+  }
   function menuPreview(input, opts) {
     opts = obj(opts); var g = built(obj(input)), offers = g.vision.offerings.filter(function (o) { return !opts.service || o.service === opts.service; });
     var dollars = function (a) { return '$' + (Math.round(a) === a ? String(a) : a.toFixed(2)); };
@@ -2513,5 +2568,5 @@
     };
   }
 
-  return { VERSION: VERSION, FORMAT: FORMAT, newer: newer, fit: oneQuestion(fit), fitAll: oneQuestion(fitAll), relief: oneQuestion(relief), attention: oneQuestion(attention), transition: oneQuestion(transition), discover: oneQuestion(discover), emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, saveVision: saveVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setApproaches: setApproaches, collect: collect, collectState: collectState, setOffering: setOffering, removeOffering: removeOffering, offeringState: offeringState, useInOffering: useInOffering, completeMenu: completeMenu, unlockMenu: unlockMenu, menuPreview: oneQuestion(menuPreview), suggestions: oneQuestion(suggestions), acceptSuggestion: acceptSuggestion, dependents: oneQuestion(dependents), assessmentPreview: oneQuestion(assessmentPreview), scenario: oneQuestion(scenario), setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: oneQuestion(preview), previewOpening: oneQuestion(previewOpening), setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
+  return { VERSION: VERSION, FORMAT: FORMAT, newer: newer, fit: oneQuestion(fit), fitAll: oneQuestion(fitAll), relief: oneQuestion(relief), attention: oneQuestion(attention), transition: oneQuestion(transition), discover: oneQuestion(discover), emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, profileOptions: profileOptions, setPlanningProfile: setPlanningProfile, saveVision: saveVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setApproaches: setApproaches, collect: collect, collectState: collectState, setOffering: setOffering, removeOffering: removeOffering, offeringState: offeringState, useInOffering: useInOffering, completeMenu: completeMenu, unlockMenu: unlockMenu, menuPreview: oneQuestion(menuPreview), addOnOptions: oneQuestion(addOnOptions), suggestions: oneQuestion(suggestions), acceptSuggestion: acceptSuggestion, dependents: oneQuestion(dependents), assessmentPreview: oneQuestion(assessmentPreview), scenario: oneQuestion(scenario), setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: oneQuestion(preview), previewOpening: oneQuestion(previewOpening), setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
 });

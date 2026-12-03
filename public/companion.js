@@ -1590,7 +1590,13 @@
       servicesEntry = undefined;
     } else stage.innerHTML = tab === 'money' ? moneyView() : tab === 'build' ? buildView() : tab === 'journey' ? journeyView() : tab === 'practice' ? practiceView() : todayView();
     if (tab === 'today') {
-      stage.firstElementChild.insertAdjacentHTML('beforeend', '<button class="p-add mm-journey-link" type="button" data-act="tab" data-v="journey">View milestone plan ' + CHEV + '</button>');
+      var profile = guide().profile, choices = G.profileOptions;
+      var button = document.createElement('button');
+      button.type = 'button'; button.className = 'mm-profile-edit'; button.dataset.act = 'planning-profile';
+      button.textContent = choices.team[profile.team] + ' · ' + choices.role[profile.role] + '  ✎';
+      button.setAttribute('aria-label', 'Edit planning profile: ' + button.textContent);
+      stage.prepend(button);
+      stage.lastElementChild.insertAdjacentHTML('beforeend', '<button class="p-add mm-journey-link" type="button" data-act="tab" data-v="journey">View milestone plan ' + CHEV + '</button>');
     }
     doc.dataset.tab = tab;
     if (tab === 'money') paintMoney();
@@ -1631,6 +1637,7 @@
     G: G, knowledge: GK, logic: C, syncMenuTab: syncMenuTab, reduceMotion: reduce,
     guide: guide, today: today,
     discover: query => G.discover(engineInput(),query),
+    addOnOptions: query => G.addOnOptions(engineInput(),query),
     menuSuggestions: (service,all=false) => G.suggestions ? G.suggestions(engineInput(),{service,all}) : [],
     menuDependents: id => G.dependents(engineInput(),id),
     showVisionPick: id => openingServices({pickId:id}),
@@ -1678,7 +1685,27 @@
         enter(action.dataset.vAction === 'discover' ? 'kits' : 'define');
       });
     }); }
+  function editPlanningProfile() {
+    var profile = guide().profile;
+    function choices(field, title) {
+      return '<fieldset><legend>' + title + '</legend>' + Object.entries(G.profileOptions[field]).map(function (pair) {
+        return '<label><input type="radio" name="' + field + '" value="' + pair[0] + '"' +
+          (profile[field] === pair[0] ? ' checked' : '') + '> ' + esc(pair[1]) + '</label>';
+      }).join('') + '</fieldset>';
+    }
+    var sheet = host.openSheet('Your planning profile', '<form class="mm-profile-form"><h2>Your planning profile</h2>' +
+      choices('role','Professional role') + choices('team','Practice setup') +
+      '<button class="mmv-primary" type="submit">Save profile</button></form>');
+    sheet.querySelector('form').onsubmit = function (event) {
+      event.preventDefault();
+      if (!host.canWrite()) return;
+      var data = new FormData(event.currentTarget);
+      host.change(function (p) { return G.setPlanningProfile(p, data.get('role'), data.get('team')); });
+      host.closeThen(sheet, function () { render(); stage.querySelector('.mm-profile-edit')?.focus(); });
+    };
+  }
   var ACTIONS = {
+    'planning-profile': editPlanningProfile,
     'intro-keep': function () { changeIntroTiming('open'); },
     'intro-later': function () { changeIntroTiming('later'); },
     'intro-estimate': function () {

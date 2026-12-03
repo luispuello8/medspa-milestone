@@ -16,6 +16,29 @@
   },
   "builds": [
     {
+      "build": 52,
+      "date": "2026-12-02",
+      "by": "ChatGPT",
+      "title": "Build your vision one service at a time and reveal your opening menu",
+      "review": "founder",
+      "engine": "1.7.25",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.16",
+      "whatsNew": [
+        "Ember shows how many selected services have a product or device, including services for later.",
+        "Edit your planning role and practice setup on Today. Review requirements in your vision.",
+        "Choose optional menu extras from your saved picks. Complete the menu to reveal it from the top, then unlock it to edit."
+      ],
+      "toTest": [
+        "Select three services, including one for later. Save one product or device for each, then build your vision.",
+        "Add a facial upgrade and its extra charge. Finish a long menu, unlock it, add a service and finish again."
+      ],
+      "known": [
+        "Where there are no eligible add-ons, you can keep building without one.",
+        "For services without a catalog product, Add my own product counts toward the vision."
+      ]
+    },
+    {
       "build": 51,
       "date": "2026-12-02",
       "by": "Claude",

@@ -34,3 +34,5 @@ Who is working on what, right now. Edit your own rows at the start and at the en
 | Founder | Four pipeline secrets in GitHub; the bot check's hostname for the test address; his word on whether build 3's Today screen is the one he approved | | | | Open |
 
 December 1 closeout. ChatGPT released the shared companion files. The handoff links the proposed engine, library and workflow changes for Claude. The founder has not accepted Candle 01.
+
+ChatGPT completed the founder's per-service progress, profile correction, add-on picker, menu reveal and Ember unlock on chatgpt/ember-menu-refinements, from test Build 51. Shared companion files are released. The derived guide fields and tests are ready for review.

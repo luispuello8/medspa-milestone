@@ -77,7 +77,11 @@
     const route=(label,cmd,id='',detail='')=>'<button type="button" class="mj-route" data-v-action="'+e(cmd)+'" data-v-id="'+e(id)+'"><span><strong>'+e(label)+'</strong>'+(detail?'<small>'+e(detail)+'</small>':'')+'</span><span aria-hidden="true">›</span></button>';
     const segments=(choices,selected,command)=>'<div class="mj-segments" role="group" aria-label="Review sections">'+choices.map(([id,label])=>action(label,command,id,{pressed:selected===id})).join('')+'</div>';
     const productTags=item=>[...new Set([item.kind==='system'?item.need:item.category||item.productKind,...arr(item.tags)].filter(t=>typeof t==='string'&&t))];
-    return {metric,route,segments,e,pic,pictureSource,mark,brandMark,source,action,note,visualLabel,systemPrice,offerPrice,wireImages,money,shortDate,staleNote,productTags,ownProductForm,ownProductValues,ownPrice};
+    function emberButton(label, detail, actionName, celebrate=false) {
+      const attrs=actionName?'data-v-action="'+e(actionName)+'"':'data-open-vision';
+      return '<button type="button" '+attrs+' class="mm-ember-button'+(celebrate?' mm-ember-bloom':'')+(actionName?'':' mmv-vision-pill')+'"><img src="/images/ember/default.svg" alt="" width="36" height="36"><span class="mm-ember-copy"><strong data-ember-label>'+e(label)+'</strong><small data-ember-detail aria-live="polite" aria-atomic="true">'+e(detail)+'</small></span></button>';
+    }
+    return {emberButton,metric,route,segments,e,pic,pictureSource,mark,brandMark,source,action,note,visualLabel,systemPrice,offerPrice,wireImages,money,shortDate,staleNote,productTags,ownProductForm,ownProductValues,ownPrice};
   }
   /* "Another brand" in her own product's form opens the field to type it. */
   if(root.document)root.document.addEventListener('change',ev=>{

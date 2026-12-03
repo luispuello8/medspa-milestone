@@ -107,10 +107,10 @@ function askStatus(id){
 }
 /* Tapping a service opens what it has, on one screen (the founder, Build 51: she is shopping, not digging through layers).
    Looking adds nothing: a service joins her vision when she picks something in it, or taps the plus on its card. */
-const seen=new Set();
+
 function openService(id){
  const x=chosen(id);if(!x?.service)return;
- seen.add(id);
+
  if(!(workspace && facial)){paint('service',id);return}
  paint(id==='skin'?(filter.path?'facialDiscovery':'facialApproach'):'discover',id);
 }
@@ -125,10 +125,6 @@ function ensureInVision(serviceId,kindId){
  const t=kindId && s.treatments.find(x=>x.id===kindId);
  if(t){if(!t.selected)M.intent(kindId,s.inVision?s.intent:'open')}
  else if(!s.inVision)M.intent(serviceId,'open');
-}
-/* Something she chose, as opposed to a service she only marked: a product, a machine or a maker. */
-function hasPick(v){
- return savedPicks(v).length>0 || v.services.some(s=>s.inVision && ((s.picks?.brands||[]).length || s.treatments.some(t=>t.selected && (t.picks?.brands||[]).length)));
 }
 function openTreatment(id){
  const x=chosen(id);if(!x?.treatment)return;
@@ -147,35 +143,46 @@ function makerPicks(v,s){return s.id==='skin'||!facial?[]:facial.serviceItems(v,
 let visionReturn=null;
 /* A saved vision shows as finished until she unlocks it to change something (Build 50). */
 let visionOpen=false;
-function visionButton(id){
- return '<button type="button" class="mmv-vision-pill" data-open-vision aria-label="Build My Vision" aria-describedby="'+id+'"><img src="/images/ember/default.svg" alt="" width="33" height="35"><span data-vision-label>Build My Vision</span><span id="'+id+'" data-vision-count role="status"></span></button>';
-}
-/* The one button says what comes next (the founder, Build 51): Continue while she is still choosing, Build My Vision once she has picked something. */
+let previouslyReady = null;
 function updateVisionCount(v){
  if(!workspace)return;
- const ready=hasPick(v),label=ready?'Build My Vision':'Continue';
- const mine=v.services.filter(s=>s.inVision);
- const count=String(mine.length+savedPicks(v).length+mine.reduce((n,s)=>n+makerPicks(v,s).length,0));
- for(const pill of root.document.querySelectorAll('.mmv-vision-pill')){
-  pill.classList.toggle('is-continue',!ready);pill.setAttribute('aria-label',label);
-  const text=pill.querySelector('[data-vision-label]');if(text && text.textContent!==label)text.textContent=label;
- }
- for(const badge of root.document.querySelectorAll('[data-vision-count]')){
-  badge.hidden=!ready;
-  if(badge.textContent!==count)badge.textContent=count;
-  badge.setAttribute('aria-label',count+' in your vision');
- }
+ const button=workspace.querySelector('[data-open-vision].mmv-vision-pill');
+ if(!button)return;
+ const progress=v.buildProgress;
+ const next=v.services.find(s=>s.id===progress.next);
+ const here=stage==='define';
+ let label='Start my vision';
+ if(progress.ready)label='Build my vision';
+ else if(next)label=here?'Choose products':active===next.id?'Choose a product for '+next.name:'Continue to '+next.name;
+ const detail=progress.total?progress.complete+' of '+progress.total+' services complete':'Choose your first service';
+ button.querySelector('[data-ember-label]').textContent=label;
+ const status=button.querySelector('[data-ember-detail]');
+ if(status.textContent!==detail)status.textContent=detail;
+ button.classList.toggle('is-ready',progress.ready);
+ if(progress.ready && previouslyReady===false)button.classList.add('mm-ember-bloom');
+ if(!progress.ready)button.classList.remove('mm-ember-bloom');
+ previouslyReady=progress.ready;
 }
-/* Continue leads to the next place she can choose something: a service of hers she has not opened yet, then her vision. */
 function continueOn(){
- const v=M.vision(),mine=v.services.filter(s=>s.inVision);
- if(!mine.length){
-  host.toast(stage==='define'?'Pick a service first. Tap one to see what you can add.':'Tap + on something you would love to offer.');
+ const v=M.vision(), progress=v.buildProgress;
+ if(!progress.total){
+  if(stage!=='define')paint('define','');
+  page.querySelector('[data-v-action="status-add"]')?.focus();
+  host.toast('Tap + on a service to include it in your vision.');
   return;
  }
- const next=mine.find(s=>!seen.has(s.id));
- if(next){openService(next.id);return}
- paint('offerings','');
+ if(!progress.ready){
+  if(active===progress.next && ['discover','facialDiscovery'].includes(stage)){
+   const first=page.querySelector('.fd-plus, .fd-own-add summary, [data-v-action="facial-brand"]');
+   first?.focus();host.toast('Save a product or device for this service.');return;
+  }
+  openService(progress.next);return;
+ }
+ if(!host.canWrite())return;
+ const result=M.complete(path);
+ if(!result.saved)return;
+ host.syncMenuTab?.(true);visionOpen=false;
+ paint('offerings','');root.scrollTo?.(0,0);
  const heading=page.querySelector('h1');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
 }
 function paint(next,id,back=false,keepScroll=false){
@@ -213,7 +220,7 @@ function paint(next,id,back=false,keepScroll=false){
   const previewable=['facialApproach','facialDiscovery','discover','define','treatments','service','workspace','ownedChoice','customChoice','model','compare','personalize','products','review','prices','value','menuCategory'].includes(stage);
   if(workspace && !['myMenu','celebrate','offerings'].includes(stage)){
    tag.textContent='';
-   if(!workspace.querySelector('.mmv-vision-pill'))workspace.insertAdjacentHTML('beforeend',visionButton('mm-vision-count'));
+   if(!workspace.querySelector('.mmv-vision-pill'))workspace.insertAdjacentHTML('beforeend',C.emberButton('Start my vision','Choose your first service',''));
    updateVisionCount(v);
   }else{
    workspace?.querySelector('.mmv-vision-pill')?.remove();
@@ -413,11 +420,7 @@ layer.addEventListener('keydown',ev=>{if(ev.key==='Escape' && revealed){const ro
 layer.addEventListener('click',ev=>{
  if(swipedRow && swipedRow.contains(ev.target)){ev.preventDefault();return}
  if(workspace && ev.target.closest('[data-open-vision]')){
-  if(!hasPick(M.vision())){continueOn();return}
-  paint('offerings','');
-  if(stage!=='offerings')host.toast('Tap + on a service to start your vision.');
-  const heading=page.querySelector('h1');heading.tabIndex=-1;heading.focus({preventScroll:true});
-  return;
+  continueOn();return;
  }
  if(ev.target.closest('[data-vision-preview]')?.hasAttribute?.('data-vision-preview')){
   const shelfState={batch:1,category:'',layout:'list'};
@@ -523,11 +526,12 @@ layer.addEventListener('click',ev=>{
   page.querySelector('.fd-type-options [aria-pressed=true]')?.focus({preventScroll:true});return;
  }
  if(cmd==='vision-unlock'||cmd==='vision-lock'){
+  if(cmd==='vision-lock'){continueOn();return}
   visionOpen=cmd==='vision-unlock';redraw();root.scrollTo?.(0,0);
   if(visionOpen)host.toast('Unlocked. Change anything you like.');
   page.querySelector(visionOpen?'[data-v-action="vision-lock"]':'[data-v-action="vision-unlock"]')?.focus({preventScroll:true});return;
  }
- if(cmd==='open-menu'){visionOpen=false;leaveCeremony();exitWorkspace(()=>host.showTab('myMenu'));return}
+ if(cmd==='open-menu'){if(visionOpen && !M.vision().buildProgress.ready){continueOn();return}visionOpen=false;leaveCeremony();exitWorkspace(()=>host.showTab('myMenu'));return}
  if(cmd==='vision-return'){
   const origin=visionReturn;visionReturn=null;
   paint(origin?.stage||'define',origin?.active||'',true);
@@ -862,7 +866,7 @@ layer.addEventListener('click',ev=>{
  if(cmd==='pref-back'){if(stage==='personalize')paint('workspace',active,true);else movePref(-1);return}
  if(cmd==='suggest'){const [key,index]=id.split('|'),x=M.find(M.vision(),key),g=x?.examples[Number(index)];if(g?.suggested!=null){const apply=()=>writeAndRedraw(()=>M.write('setPrice',key,{amount:g.suggested}));if(x.price?.amount!=null&&x.price.amount!==g.suggested)guarded('Replace your proposed price?','Use this observed starting-price suggestion instead of your saved price.','Use suggested price',apply);else apply()}return}
  if(cmd==='clear-price'){const x=M.find(M.vision(),id),apply=()=>writeAndRedraw(()=>M.write('setPrice',id,{amount:null}));if(x?.price?.amount!=null)guarded('Leave this price undecided?','Your saved proposed price will be cleared. You can set a new price later.','Decide later',apply);else apply();return}
- if(cmd==='complete'){const invalid=page.querySelector('input:invalid');if(invalid){invalid.reportValidity();return}if(!M.vision().canSave)return;busy=true;try{const was=M.vision().saved;const result=M.complete(path);if(result.saved){host.syncMenuTab?.(true);host.remember('your opening vision');host.buzz(14);paint(was?'review':'celebrate','')}}finally{busy=false}return}
+ if(cmd==='complete'){if(workspace){continueOn();return}const invalid=page.querySelector('input:invalid');if(invalid){invalid.reportValidity();return}if(!M.vision().canSave)return;busy=true;try{const was=M.vision().saved;const result=M.complete(path);if(result.saved){host.syncMenuTab?.(true);host.remember('your opening vision');host.buzz(14);paint(was?'review':'celebrate','')}}finally{busy=false}return}
  if(cmd==='pause'||cmd==='close'){leaveCeremony();persistNav();exitWorkspace();return}
  if(cmd==='next-milestone'){
   busy=true;leaveCeremony();persistNav();
@@ -977,6 +981,7 @@ else if(returnPoint && M.find(v,returnPoint.service)) {
  const source=button?.closest('.mmv-brand')?.querySelector('a.mmv-source');
  if(source){const details=source.closest('.mmv-brand-info');if(details)details.open=true;const more=source.closest('.mmv-extra-brands');if(more)more.open=true;source.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});source.focus({preventScroll:true})}
 } else if(menuEntry&&v.saved)paint('prices','');
+else if(workspace && entry==='vision' && v.saved)paint('offerings','');
 else if(workspace)paint('define','');
 else if(entry==='vision'&&v.saved)paint('review','');
 else if(v.saved&&(!resume||resume==='welcome'||resume==='celebrate'||resume==='review'))paint('review','');

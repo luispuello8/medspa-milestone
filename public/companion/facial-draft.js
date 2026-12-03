@@ -51,36 +51,26 @@
       const choices=s.treatments.filter(t=>t.selected).map(t=>t.name);
       const intent={open:'Opening with',considering:'Considering',later:'For later'}[s.intent];
       if(finished)return '<section class="fa-world fa-world-done" data-world="'+c.e(s.id)+'"><div class="fa-done-head">'+c.pic(s)+'<span><small'+(s.intent==='later'?' class="fa-later"':'')+'>'+c.e(intent||'In my vision')+'</small><strong>'+c.e(s.name)+'</strong>'+(choices.length?'<em>'+c.e(choices.join(' · '))+'</em>':'')+'</span></div>'+
-        (s.confirmation==='outside'?'<p class="fa-world-scope">You recorded that this is outside your current scope. Confirm you are eligible before offering it.</p>':'')+
         (items.length||makers.length?'<ul class="fa-world-items">'+items.map(pickRow).join('')+makers.map(makerRow).join('')+'</ul>':'')+'</section>';
       const body='<button type="button" class="fa-service-summary" data-v-action="status" data-v-id="'+c.e(s.id)+'" aria-label="'+c.e(s.name+': '+(intent||'')+'. Change')+'">'+c.pic(s)+'<span><strong>'+c.e(s.name)+'</strong><small>'+(s.intent==='later'?'<b class="fa-later">For later</b> ':'')+c.e([s.intent==='later'?'':intent,...choices].filter(Boolean).join(' · '))+'</small></span><span class="fa-cart-edit">Change</span></button>';
       return '<section class="fa-world" data-world="'+c.e(s.id)+'"><div class="fa-swipe fa-service-pick">'+swipeContent(c,s.id,s.name,body,'remove-vision-service')+'</div>'+
-        (s.confirmation==='outside'?'<p class="fa-world-scope">You recorded that this is outside your current scope. Confirm you are eligible before offering it.</p>':'')+
         (items.length||makers.length?'<ul class="fa-world-items">'+items.map(pickRow).join('')+makers.map(makerRow).join('')+'</ul>':'<p class="fa-world-empty">'+c.e(s.needs?'What it takes: '+s.needs:'Nothing chosen for '+s.name.toLowerCase()+' yet.')+'</p>')+
         '<button type="button" class="fa-world-add" data-v-action="world-add" data-v-id="'+c.e(s.id)+'"><span aria-hidden="true">+</span> '+c.e(items.length||makers.length?'Add to '+s.name.toLowerCase():'Explore products & equipment')+'</button></section>';
     }).join('');
     const extra=other.length?'<section class="fa-world"><h3 class="fa-world-other">Also saved</h3><ul class="fa-world-items">'+other.map(pickRow).join('')+'</ul></section>':'';
-    const hasMenu=vision.offerings.length>0;
-    /* The end of her vision is a moment with Ember and one choice, never an order summary (Build 44). */
-    const ready=vision.saved || vision.canSave;
-    const primary=ready
-      ? '<button type="button" class="mmv-primary fa-dream-button" data-v-action="'+(vision.saved?'open-menu':'complete')+'"><img src="/images/ember/default.svg" alt="" width="26" height="28">'+(hasMenu?'Open my dream menu':'Create my dream menu')+'</button>'
-      : c.action('Choose a service','define','',{primary:true});
-    const plural=(n,word)=>n+' '+word+(n===1?'':'s');
-    const dream='<aside class="fa-cart-summary fa-dream"><img class="fa-dream-ember" src="/images/ember/celebrate.svg" alt="" width="84" height="91">'+
-      '<h2>'+(hasMenu?'Your dream menu is waiting.':'Your dream is taking shape.')+'</h2>'+
-      '<p>'+c.e(plural(services.length,'service')+(count?' and '+plural(count,'pick')+' to bring '+(services.length===1?'it':'them')+' to life':''))+'. '+(hasMenu?'Ember kept your menu where you left it.':'When it feels right, Ember turns it into the menu your clients will see.')+'</p>'+primary+'</aside>';
-    const notes=(world.some(w=>w.service.confirmation==='needed')?'<p class="fa-world-license"><img src="/images/ember/default.svg" alt="" width="26" height="28"><span>Before you offer a service, confirm the requirements for your license. Everything can stay in your vision while you check.</span></p>':'');
-    if(finished)return '<div class="mmv-content fa-menu fa-cart fa-finished"><header class="mmv-head"><p class="mmv-kicker fa-lit">'+(state.candle||'')+'<span>Candle 01 · Lit</span></p><h1>My service vision</h1><p>Your vision is saved. This is the practice you are creating.</p></header>'+
+    const ready=vision.buildProgress.ready;
+    const dream='<button type="button" class="fa-cart-summary mm-menu-invite" data-v-action="'+(vision.saved?'open-menu':'complete')+'"><img src="/images/ember/default.svg" width="44" height="46" alt=""><span><strong>My Menu</strong><small>Turn your selected services into a treatment menu.</small></span><i aria-hidden="true">›</i></button>';
+    const flagged=world.filter(w=>['outside','needed','unresearched'].includes(w.service.confirmation)).map(w=>w.service.name);
+    const notes=flagged.length?'<aside class="fa-world-license"><span class="mm-ember-flag"><img src="/images/ember/default.svg" alt="" width="35" height="38"><b aria-hidden="true">⚑</b></span><span><strong>'+c.e(flagged.join(', '))+'</strong><br>Before offering these services, check your state and local requirements for your role.</span></aside>':'';
+    if(finished)return '<div class="mmv-content fa-menu fa-cart fa-finished"><header class="mmv-head"><p class="mmv-kicker fa-lit">'+(state.candle||'')+'<span>Candle 01 · Lit</span></p><div class="mm-vision-title"><h1>My service vision</h1><button type="button" class="mmv-text" data-v-action="vision-unlock">✎ Edit</button></div><p>Your vision is saved. This is the practice you are creating.</p></header>'+
       '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Your vision">'+blocks+extra+notes+
-      '<button type="button" class="fa-unlock" data-v-action="vision-unlock">'+lockIcon+'<span><strong>Unlock to change</strong><small>Add, swap or remove anything. Your vision stays saved.</small></span><i aria-hidden="true">›</i></button>'+
       (usesIllustration?'<small class="fa-pick-caption">Pictures show the type of product, not the product itself.</small>':'')+'</section>'+dream+'</div></div>';
     return '<div class="mmv-content fa-menu fa-cart"><header class="mmv-head"><p class="mmv-kicker">Candle 01 · Services</p><h1>My service vision</h1><p>The services you are dreaming up, and what goes into each. Nothing here is a purchase.</p></header>'+
       '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Your vision">'+
       (blocks||'<p>Choose the first service you want to offer.</p>')+extra+
       (ready && services.length?'<button type="button" class="fa-world-add fa-world-service" data-v-action="define"><span aria-hidden="true">+</span> Add another service</button>':'')+
       notes+
-      (vision.saved?'<button type="button" class="fa-unlock is-open" data-v-action="vision-lock">'+lockIcon+'<span><strong>Done changing</strong><small>Show my vision as finished again.</small></span><i aria-hidden="true">›</i></button>':'')+
+      (vision.saved?'<button type="button" class="fa-unlock is-open" data-v-action="vision-lock">'+lockIcon+'<span><strong>Done changing</strong><small>Save my updated vision.</small></span><i aria-hidden="true">›</i></button>':'')+
       (usesIllustration?'<small class="fa-pick-caption">Pictures show the type of product, not the product itself.</small>':'')+
       (count?'<button type="button" class="mmv-text fa-world-manage" data-vision-preview>Manage my collection</button>':'')+'</section>'+
       dream+'</div>'+
@@ -108,7 +98,7 @@
     function choice(o,i){
       const ref=refs.get(o.id),required=idea?.uses.some(u=>u.id===o.id && u.why==='needs');
       const upgrade=ref?.upgrade;
-      const role=allowUpgrades?'<div class="tm-role"'+(ref?'':' hidden')+'><div class="fa-use"><span>Use in this service</span><input type="hidden" data-role value="'+(upgrade?'optional':'included')+'"><div class="fa-chips fa-seg" role="group" aria-label="Use in this service">'+chip('included','Included',!upgrade)+chip('optional','',!!upgrade,'Optional<span class="fa-long"> add-on</span>')+'</div></div><label '+(upgrade?'':'hidden')+' data-extra-price>Upgrade price ($)<input type="number" step=".01" min="0" max="10000000" value="'+(upgrade?.amount??'')+'"></label></div>':'';
+      const role=allowUpgrades?'<div class="tm-role" hidden><input type="hidden" data-role value="'+(upgrade?'optional':'included')+'"><label data-extra-price>Extra charge per visit ($)<input type="number" step=".01" min="0" max="10000000" value="'+(upgrade?.amount??'')+'"></label></div>':'';
       const arrange=composite?'':'<span class="tm-arrange" '+(ref?'':'hidden')+'><button type="button" data-step="-1" aria-label="Move '+e(o.name)+' earlier">↑</button><button type="button" data-step="1" aria-label="Move '+e(o.name)+' later">↓</button></span>';
       const extraChoices=bundle?(o.uses||[]).filter(u=>u.role==='optional').map(u=>'<label class="tm-bundle-extra"><input type="checkbox" data-bundle-extra="'+e(u.id)+'"'+(ref?.with?.some(w=>w.id===u.id)?' checked':'')+'> Include '+e(u.upgrade?.name||u.name)+'</label>').join(''):'';
       return '<div class="fa-part"'+(i>=limit && !ref?' hidden':'')+'><label class="fa-choice"><input type="checkbox" name="part" value="'+e(o.id)+'"'+(ref?' checked':'')+(required?' disabled':'')+'>'+(o.item?'<span class="fa-pick-thumb" aria-hidden="true">'+ui.pic(o.item)+'</span>':'')+'<span><small>'+e(o.detail)+(required?' · Required for this idea':'')+'</small><strong>'+e(o.name)+'</strong></span></label>'+
@@ -128,9 +118,9 @@
       '<label class="fa-field">Visit length (minutes)<input name="minutes" type="number" min="5" max="600" step="1" value="'+(existing?.minutes??starter?.minutes??'')+'"></label></div>'+
       '<div class="fa-group" role="group" aria-labelledby="'+fid+'-l"><div class="fa-group-head"><span class="fa-legend" id="'+fid+'-l">'+ (pack?'Services in this package':bundle?'Service and upgrades in this visit':'From My Vision')+'</span>'+
       (options.some(o=>o.item && ui.visualLabel(o.item)==='Illustration only')?'<small class="fa-pick-caption">Pictures show the type of product</small>':'')+
-      (!composite?'<button type="button" class="fa-quick" data-shelf-add><span aria-hidden="true">+</span>Quick add</button>':'')+'</div>'+
+      (allowUpgrades?'<button type="button" class="fa-quick" data-shelf-add>+ Add an add-on</button>':'')+'</div>'+
       '<div class="fa-parts">'+choices+'</div>'+
-      (options.length?'':'<p class="fa-parts-empty">'+(composite?'Add a service to your menu first, then build it into a '+label+'.':'Nothing from your vision for '+e(group.name.toLowerCase())+' yet. Quick add brings it in.')+'</p>')+
+      (options.length?'':'<p class="fa-parts-empty">'+(composite?'Add a service to your menu first, then build it into a '+label+'.':'Nothing from your vision for '+e(group.name.toLowerCase())+' yet.')+'</p>')+
       (options.some((o,i)=>i>=limit&&!refs.has(o.id))?'<button type="button" class="mmv-text" data-draft-more>See more</button>':'')+
       '</div></form>'+
       '<section class="fa-preview" aria-label="'+kinds[kind]+' preview"><div class="fa-scene">'+ui.pic(group.treatments.find(t=>t.id===(existing?.visit||idea?.visit))||group)+'</div><div class="fa-preview-copy"><p class="mmv-kicker">'+kinds[kind]+' preview</p><h3 tabindex="-1"></h3><p class="fa-count"></p><ul></ul></div></section>'+
@@ -158,7 +148,7 @@
           arrange.querySelector('[data-step="-1"]').disabled=row===chosenRows[0];
           arrange.querySelector('[data-step="1"]').disabled=row===chosenRows.at(-1);
         }
-        if(role){role.hidden=!checked;extra.hidden=row.querySelector('[data-role]').value!=='optional';extra.querySelector('input').disabled=!checked||extra.hidden}
+        if(role){role.hidden=!checked || row.querySelector('[data-role]').value!=='optional';extra.hidden=role.hidden;extra.querySelector('input').disabled=!checked||extra.hidden}
         const bundleOptions=row.querySelector('[data-bundle-options]');if(bundleOptions)bundleOptions.hidden=!checked;
       }
       const picked=selection();
@@ -182,14 +172,15 @@
       move(row,rows[rows.indexOf(row)+step],step>0);
       (btn.disabled?row.querySelector('[data-step]:not(:disabled)'):btn)?.focus();
     });
-    form.querySelector('[data-shelf-add]')?.addEventListener('click',()=>root.MMMenuShelf.open(host,ui,service,pick=>{
+    form.querySelector('[data-shelf-add]')?.addEventListener('click',()=>root.MMMenuShelf.open(host,ui,service,new Set(selection().map(part=>part.id)),field('name').value,(pick,amount)=>{
       let input=Array.from(form.querySelectorAll('[name=part]')).find(el=>el.value===pick.id);
       if(!input){
         const item={id:pick.id,name:pick.name,detail:pick.brandName||pick.kind,item:pick};
         options.push(item);form.querySelector('.fa-parts').insertAdjacentHTML('beforeend',choice(item,0));form.querySelector('.fa-parts-empty')?.remove();
         input=form.querySelector('.fa-part:last-child [name=part]');
       }
-      input.closest('.fa-part').hidden=false;input.checked=true;input.focus();update();
+      const row=input.closest('.fa-part');row.hidden=false;input.checked=true;
+      row.querySelector('[data-role]').value='optional';row.querySelector('[data-extra-price] input').value=amount;input.focus();update();
     }));
     form.addEventListener('input',event=>{
       field('name').setCustomValidity('');
