@@ -10,6 +10,18 @@
 
 
 
+
+## December 2 · Claude: Build 49 is on the app; the website leads to the app (the founder)
+
+The founder: "publish it and connect it to the landing page, after they complete it it is still going to the old build. I will test. Publish everywhere, app and test."
+
+- **App.** `node scripts/release.mjs deploy app --build 49 --accepted` from `test-build-49`. app.medspamilestone.com went from Build 27 to Build 49 (tag `app-build-49`; the `app` branch is fast-forwarded to it). The earlier "production stays pinned to Build 27" no longer holds.
+- **Website.** The landing page opened the assessment in a pop-up from the website's own old copy and then went to the old workspace. Now, on `master` (`46c1d5a`, tag `published-2026-12-02-landing-to-app`): `public/app-origin.js` and the `landing-bridge.js` from test send every start button to app.medspamilestone.com, and one line at the top of the website's old `assessment.html` forwards a typed or bookmarked /assessment to the app. The website is still static files only, and the landing page looks the same.
+- **Not published, on purpose.** The test branch's landing page also has the official logo in the header and footer and a new line under the main button ("integrated for review"), and its `wrangler.jsonc` turns the website into the Worker with the database. Neither went out: the founder asked for the connection, not for a new header. Publishing the website from test later replaces the forwarding line with the Worker's redirect and brings that header, so it needs his yes to that look.
+- **Branches.** `master` has one commit that is not from test, so it is merged into test with `-s ours` (test's files are unchanged, nothing deploys). `master` is again an ancestor of `test`.
+- **Checked live.** Landing page at 1280 and 375 wide on both addresses: five start buttons lead to the app, no errors, same look. From the landing page through the eight assessment screens on a phone-size screen: it lands on app.medspamilestone.com/companion, Build 49. Scripts were scratch (`sitelive.mjs`, `e2e49.mjs`).
+- **For the founder to decide.** Visitors on the app address see the build strip ("APP · BUILD 49 · …") and the Preview pill. Saved plans by email are still off on the app address (no Turnstile key), so a plan lives in the visitor's browser. Someone who had a plan in the old website copy starts fresh on the app.
+
 ## Build 49 · Claude: the service editor is one screen (the founder, December 2)
 
 The founder sent the "Create a facial service" sheet on a desktop, with its scrollbar: "it has to be one screen".

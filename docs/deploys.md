@@ -4,6 +4,8 @@ Newest first. **Test deployments are no longer written here:** each one is a tag
 
 | Date | Who | Place | Branch and commit | Version id | Why |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-02 | Claude | Website, medspamilestone.com | `master` `46c1d5a` (tag `published-2026-12-02-landing-to-app`) | `ac219989-59d4-4487-a6c3-c168797db87f` | The founder: "connect it to the landing page, after they complete it it is still going to the old build". Start buttons and the old /assessment address lead to the app. Static files only; the landing page looks the same |
+| 2026-12-02 | Claude | App, app.medspamilestone.com | `test-build-49` `8bdde25` (tag `app-build-49`) | `97dd9f0f-e025-41b2-a782-81f0ac972ae0` | The founder: "publish everywhere, app and test". Build 27 to Build 49 |
 | 2026-12-01 | ChatGPT | App, app.medspamilestone.com | `test-build-27` | `0355fcdf-b48d-4e7e-9971-229f2c0437d1` | Founder approved publication with the visible Example label removed. |
 | 2026-11-30 | Claude | Test, test.medspamilestone.com | `test` `1f5a509`, build 1 (tag `test-build-1`) | `25b96289` | First deploy to the new test address. Adds the address to the Worker, opens the application at its home, and shows the build label. Asked for by the founder |
 | 2026-11-30 | Claude | Staging | `claude/review-candle-01-integrated` `0696916` | `5adf5b17` | Consolidated release candidate for the founder's integration audit: everything approved, plus Candle 01 close-out and the landing-to-app routing |
