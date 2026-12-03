@@ -1,5 +1,22 @@
 # Handoff log
 
+## Build 79, weekly launch tasks and My Menu to Money
+
+- Integration branch `chatgpt/weekly-desk-build-78`. Based on Build 78 (`54eb8b7`) and PR #53 (`4be9f9f`). Engine 1.8.1, guide 24, library 17, plan format 8. Shared companion files released.
+- Today and View milestone plan share the engine's weekly tasks. Open the original decision, step or requirement, move it between weeks, or remove it. Calendar dates previews upcoming commitments and exports the engine's calendar file. The legacy planning calendar remains accessible.
+- Money uses the tested visit-mix and supply-cost editor from PR #53. The separate visual explorations are for design review.
+- Checked 610 Node tests, guide/parts compilation and release validation. The two browser proofs cover 320, 375 and 1280 px. Both use disposable local plans and the production engine. [Weekly desk preview](briefs/weekly-desk-phone.png).
+- `node tests/browser/week-desk.cjs` covers pin, move, calendar UID and date, unpin, step completion and reload. `node tests/browser/opening-money.cjs --menu` covers the locked menu, exclusions, repricing and the original receipt. See the release tag and deployment job for hosting status.
+
+## December 3, My Menu to Money on the Build 77 engine
+
+- PR #53, `chatgpt/money-opening-menu`, integrates `test` at `cdb748d`. Engine 1.8.0, guide 24, library 17, plan format 8. Shared companion files released.
+- Money reads `money.visit`. The editor uses `setVisitMix` and `setSupplyCost`. Expected sales survive temporary exclusions. Clearing the last monthly count restores the range, including plans with older simulator entries.
+- Run `node tests/browser/opening-money.cjs --menu`. Chrome on 320, 375 and 1280 px exercises range, saved mix, Considering, unlock, repricing, relock, reload and the same purchase receipt. The supply cost is per visit or per add-on. Product price/yield calculation is outside the current engine contract.
+- 608 Node tests passed. Guide compilation, engine-parts compilation and release validation passed. [Phone proof](briefs/opening-money-engine-proof.png) uses a disposable test plan.
+- Feature PR for integration into the connected workspace release. Before combining with the wider Money editor, retain one editor and verify these transitions on that screen. No staging or app deployment from this PR.
+
+
 ## Build 78 · Claude: one fix to the recommended order, four more sample plans (engine 1.8.1; internal)
 
 The founder passed on five test scenarios an outside reviewer suggested for the engine. All five were run against it. Four behave as designed. One found a real fault, fixed here. **No screen changed. Services and My Menu are exactly Build 76.**
