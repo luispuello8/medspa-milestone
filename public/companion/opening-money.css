@@ -22,3 +22,9 @@
 .m-money .om-projection{margin:0 16px}
 .m-money .om-head h1{font:500 clamp(2rem,5vw,2.75rem)/1.12 var(--serif)}
 .m-money .om-head p{margin:0;color:#625b52;font-size:.95rem;line-height:1.45}
+.om-why{margin:0 0 10px}
+.om-why summary{cursor:pointer;min-height:44px;align-content:center;color:#5b3848;font:600 .88rem/1.4 var(--sans)}
+.om-why p,.om-why ul{margin:0 0 8px;color:#514c43;font-size:.86rem;line-height:1.5}
+.om-why ul{list-style:none;padding:0}
+.om-why li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:4px 0;overflow-wrap:anywhere}
+.om-why li span{text-align:right}

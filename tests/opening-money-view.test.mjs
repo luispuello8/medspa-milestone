@@ -31,6 +31,14 @@ test('only a supplied mix displays a single personalized result', () => {
   assert.doesNotMatch(output, /4–8/);
 });
 
+test('the range explains why the lower-priced facial can require fewer visits', () => {
+  const view = show();
+  assert.match(view, /Three facial visits<\/strong><span>4 visits a week/);
+  assert.match(view, /Device visit<\/strong><span>8 visits a week/);
+  const single = show({range:{high:ready.range.high,low:ready.range.high}});
+  assert.equal(single.match(/Three facial visits<\/strong><span>4 visits a week/g).length,1);
+});
+
 test('no contribution or missing fixed bills never display a fictitious break-even', () => {
   assert.doesNotMatch(show({range:null, fixedMonthly:null}), /\d+<\/strong> visits per week/);
   const result = show({treatments: [{...ready.treatments[0], leaves:0}],range:{low:{visitsPerWeek:null},high:{visitsPerWeek:null}}});

@@ -26,7 +26,21 @@
       const unbounded = visit.treatments.some(item => number(item.leaves) && item.leaves <= 0);
       const displayed = unbounded ? "From " + counts[0] : last === counts[0] ? String(last) : counts[0] + "–" + last;
       const basis = unbounded ? "Some treatments leave nothing toward fixed costs." : "Based on the treatments with known supply costs";
-      return result(displayed, last === 1 && !unbounded ? "visit per week" : "visits per week", basis);
+      const seen = new Set();
+      const examples = [visit.range.high, visit.range.low].filter(Boolean).flatMap(bound => {
+        const item = visit.treatments.find(row => row.id === bound.treatmentId);
+        if (!item || seen.has(item.id)) return [];
+        seen.add(item.id);
+        const weekly = bound.visitsPerWeek;
+        const detail = number(weekly) ? esc(weekly) + (weekly === 1 ? ' visit a week' : ' visits a week') :
+          number(item.leaves) && item.leaves <= 0 ? 'Cannot cover fixed costs on its own' : '';
+        if (!detail) return [];
+        return ['<li><strong>' + esc(item.name) + '</strong><span>' + detail + '</span></li>'];
+      });
+      const explanation = examples.length ? '<details class="om-why"><summary>How this range works</summary>' +
+        '<p>If every visit were the same treatment, here is what it would take to cover your known fixed costs.</p><ul>' +
+        examples.join('') + '</ul></details>' : '';
+      return result(displayed, last === 1 && !unbounded ? "visit per week" : "visits per week", basis) + explanation;
     }
 
     function result(value, units, caption) {
