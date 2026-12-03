@@ -9,7 +9,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.7.26'; // Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
+  var VERSION = '1.7.27'; // Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var AREA_PACE_DAYS = 14; // how long one open candle usually takes, for the honest read of her opening date (companion.js says "about two weeks each")
   var arr = function (v) { return Array.isArray(v) ? v : []; };
@@ -1398,7 +1398,17 @@
        neurotoxin are chosen by maker, because we list no products for them. So is a kind of treatment she kept where we
        hold nothing to choose (dermal filler). Without these two a service like that could never be completed, and her
        vision could never be built (1.7.26; the engine guides, it never blocks). */
+    /* Facials follow the way she said she would work (the founder, Build 54): hands-on needs a skincare product, device-assisted
+       needs a machine, and hybrid needs one of each. Her own product counts for either. Before she has chosen a way, any pick counts. */
+    var facialNeed = function (service) {
+      var ways = arr(obj(service.approaches).chosen), items = arr(obj(collection.byService[service.id]).items).filter(function (i) { return !i.unavailable; });
+      var has = function (machine) { return items.some(function (i) { return i.custom || (i.kind === 'system') === machine; }); };
+      if (ways.indexOf('hands-on') >= 0 && !has(false)) return 'skincare';
+      if (ways.indexOf('device-assisted') >= 0 && !has(true)) return 'equipment';
+      return '';
+    };
     var choseFor = function (service) {
+      if (service.id === 'skin' && arr(obj(service.approaches).chosen).length) return !facialNeed(service);
       if (arr(obj(collection.byService[service.id]).items).some(function (item) { return !item.unavailable; })) return true;
       if (arr(obj(service.picks).brands).length) return true;
       return arr(service.treatments).some(function (t) { return t.selected && (arr(obj(t.picks).brands).length > 0 || (!service.group && !t.group)); });
@@ -1408,6 +1418,8 @@
       total: selectedServices.length, complete: selectedServices.length - pending.length,
       next: pending.length ? pending[0].id : '', ready: selectedServices.length > 0 && !pending.length
     };
+    /* What the next service still needs, where that is more specific than "a pick": 'skincare' or 'equipment' for facials. */
+    vision.buildNeed = pending.length && pending[0].id === 'skin' && arr(obj(pending[0].approaches).chosen).length ? facialNeed(pending[0]) : '';
     return { vision: vision };
   }
   /* The spaces she is comparing. A part of build (register E-23). */

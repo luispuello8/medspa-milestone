@@ -16,6 +16,29 @@
   },
   "builds": [
     {
+      "build": 55,
+      "date": "2026-12-02",
+      "by": "Claude",
+      "title": "Facials follow the way you work",
+      "review": "founder",
+      "engine": "1.7.27",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.16",
+      "whatsNew": [
+        "Hands-on facials show skincare only. Device-assisted facials show equipment only. Hybrid shows both.",
+        "Facials count as complete when your way of working is covered: a skincare product for hands-on, a machine for device-assisted, and one of each for hybrid.",
+        "On Today, your role and practice are behind a profile picture beside your greeting. Tap it to see or change them.",
+        "The Ember button says what is missing: Choose a skincare product, or Choose your facial equipment. In hybrid, after your skincare, a tap takes you to the equipment."
+      ],
+      "toTest": [
+        "Choose Hybrid. Pick one skincare product. The count should stay, and the button should say Choose your facial equipment.",
+        "Tap the button. You should be on Equipment. Pick a machine. Facials is now complete and the button points to your next service.",
+        "Go back to Approach and choose Device-assisted. You should see equipment only, with no Skincare tab.",
+        "Choose Hands-on. You should see skincare only."
+      ],
+      "known": []
+    },
+    {
       "build": 54,
       "date": "2026-12-02",
       "by": "ChatGPT",

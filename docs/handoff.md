@@ -8,6 +8,16 @@
 - All 479 tests and the guide, knowledge and release checks passed. Local WebKit at 375 and 1280 px covered four services including For later, maker removal, filler, the Injectables reminder, Today role change and persistence, mask add-on, completed menu scroll, unlock and re-completion. Physical iPhone and hosted Build 54 review are pending.
 
 
+
+## Build 55 · Claude: Facials follow the way she works (engine 1.7.27; the founder, December 2)
+
+The founder, on Facials Discover with the Ember button at "0 of 2": "it needs to make a decision: if it's only machine then you only show the equipment, if it's hybrid you show both and they have to pick a skincare and an equipment."
+
+- **Screen (`facial-discovery.js` `discovery()`).** Hands-on shows skincare only, device-assisted shows equipment only, and only hybrid has the Skincare / Equipment switch.
+- **Completion (engine, `facialNeed`).** Once she has chosen a way of working, Facials is complete when that way is covered: hands-on needs a skincare product, device-assisted a machine, hybrid one of each. Her own product counts for either. With no way chosen yet, any pick counts as before. `vision.buildNeed` (new) says what the next service still needs: `'skincare'`, `'equipment'` or `''`.
+- **Profile picture (companion.js, .mm-profile-edit).** The founder: "this needs to be an icon of a profile picture". The role and practice line on Today is now a round profile picture beside her greeting; the words are in its label and its sheet. The old line sat under the fixed header on phones.
+- **Button (`candle-01.js`).** On Facials it reads "Choose a skincare product" or "Choose your facial equipment". In hybrid, with skincare chosen, a tap switches her to Equipment. The nudge under an unfinished service now names what is missing (and mentions makers elsewhere).
+
 ## Build 53 · Claude: a chosen maker completes a service, so Build 52's progress never dead-ends (engine 1.7.26)
 
 Found while checking Build 52 in a browser. Build 52's rule (`vision.buildProgress`) completes a service only when it has a saved product or machine. Chemical peels and neurotoxin are chosen by maker (we list no products for them), and dermal filler has nothing verified at all. With any of those selected the Ember button stayed on "Choose a product for Chemical peels" and answered "Save a product or device for this service" with nothing left to save, so her vision could not be built unless she typed a product of her own. That breaks the founder's rule that nothing blocks her vision, and his own acceptance walk (Injectables, "save a relevant pick").

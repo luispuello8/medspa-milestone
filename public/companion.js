@@ -1593,9 +1593,12 @@
       var profile = guide().profile, choices = G.profileOptions;
       var button = document.createElement('button');
       button.type = 'button'; button.className = 'mm-profile-edit'; button.dataset.act = 'planning-profile';
-      button.textContent = choices.team[profile.team] + ' · ' + choices.role[profile.role] + '  ✎';
-      button.setAttribute('aria-label', 'Edit planning profile: ' + button.textContent);
-      stage.prepend(button);
+      /* A profile picture she taps to change her role or practice (the founder, Build 54), beside her greeting. The words are in its label and its sheet. */
+      var words = choices.role[profile.role] + ' · ' + choices.team[profile.team];
+      button.innerHTML = '<span class="mm-profile-pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="9" r="3.6"/><path d="M4.8 20c.9-3.6 3.7-5.4 7.2-5.4s6.3 1.8 7.2 5.4"/></svg></span>';
+      button.title = words;
+      button.setAttribute('aria-label', 'Your profile: ' + words + '. Change');
+      (stage.querySelector(".mm-shell-greeting") || stage).prepend(button);
       stage.lastElementChild.insertAdjacentHTML('beforeend', '<button class="p-add mm-journey-link" type="button" data-act="tab" data-v="journey">View milestone plan ' + CHEV + '</button>');
     }
     doc.dataset.tab = tab;

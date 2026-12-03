@@ -151,6 +151,13 @@ function currentPickHint(progress){
   return {label:'Choose a facial approach',message:'Tap Hands-on, Device-assisted, or Hybrid to explore your facials.',target:page.querySelector('[data-v-action="facial-path"]')};
  }
  if(!['discover','facialDiscovery'].includes(stage) || (progress.next && active!==progress.next))return null;
+ /* Facials follow the way she works (the founder, Build 55): the button names the half that is still missing. */
+ const need=stage==='facialDiscovery'?M.vision().buildNeed:'';
+ if(need==='equipment'){
+  const onShelf=filter.path!=='hybrid' || filter.shelf==='equipment';
+  return {label:'Choose your facial equipment',message:'Tap + beside a machine to add it to your facials.',shelf:onShelf?'':'equipment',target:onShelf?page.querySelector('.fd-plus[data-v-action="facial-device-add"]:not(:disabled)'):null};
+ }
+ if(need==='skincare' && filter.path==='hybrid' && filter.shelf==='equipment')return {label:'Choose a skincare product',message:'',shelf:'skincare',target:null};
  const options=[
   ['brand-add','a maker'],['kind-add','a treatment'],['facial-item','a product'],['facial-device-add','a device']
  ].map(([action,name])=>({name,button:page.querySelector('.fd-plus[data-v-action="'+action+'"]:not(:disabled)')})).filter(option=>option.button);
@@ -187,6 +194,8 @@ function continueOn(){
  const v=M.vision(), progress=v.buildProgress;
  const hint=currentPickHint(progress);
  if(hint){
+  /* In a hybrid facial the missing half is on the other shelf: take her there. */
+  if(hint.shelf){filter.shelf=hint.shelf;redraw();root.scrollTo?.(0,0);return}
   const closed=hint.target?.closest('details:not([open])');
   if(closed && !hint.target.matches('summary'))closed.open=true;
   hint.target?.focus();

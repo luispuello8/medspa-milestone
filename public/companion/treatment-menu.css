@@ -288,3 +288,8 @@
   @keyframes menu-arrive {from {transform:translateY(12px);opacity:.72;} to {transform:none;opacity:1;}}
   @keyframes menu-gild {40% {box-shadow:0 0 0 2px #e2c184,0 8px 36px #bfa36766;}}
 }
+/* Build 54: her profile is a picture she taps */
+.mm-profile-edit {float:right;display:grid;place-items:center;width:48px;height:48px;margin:0 0 0 12px;padding:0;border:0;border-radius:50%;background:none;}
+.mm-profile-edit:focus-visible {outline:2px solid #7c3f58;outline-offset:2px;}
+.mm-profile-pic {flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#7c3f58;color:#fff6ee;box-shadow:0 0 0 2px #fff,0 0 0 3px #dfcbd0;}
+.mm-profile-pic svg {width:22px;height:22px;}

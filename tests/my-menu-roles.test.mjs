@@ -213,6 +213,21 @@ test('Vision progress counts a chosen maker, and a kind she kept where there is 
   assert.equal(progress(p).next, 'devices', 'a kind with machines to choose from still waits for one');
 });
 
+test('Facials are complete when her way of working is covered: skincare, a machine, or one of each', () => {
+  const need = p => [g(p).vision.buildProgress.next, g(p).vision.buildNeed];
+  const machine = g(null).vision.preferences.find(x => x.key === 'hydro'), HYDRO = machine.brands[0].systems[0].id;
+  let p = G.setIntent(G.setApproaches(null, K, 'skin', ['hands-on', 'device-assisted'], D), K, 'micro', 'remove', D);
+  assert.deepEqual(need(p), ['skin', 'skincare'], 'hybrid starts with skincare');
+  p = G.collect(p, K, CLEANSER, {service:'skin',state:'interested'}, D);
+  assert.deepEqual(need(p), ['skin', 'equipment'], 'hybrid with skincare still needs a machine');
+  p = G.setCandidate(p, K, machine.need, HYDRO, {}, D);
+  assert.deepEqual(need(p), ['', ''], 'hybrid with one of each is complete');
+  p = G.setApproaches(G.collect(p, K, CLEANSER, null, D), K, 'skin', ['device-assisted'], D);
+  assert.deepEqual(need(p), ['', ''], 'device-assisted needs only the machine');
+  p = G.setApproaches(p, K, 'skin', ['hands-on'], D);
+  assert.deepEqual(need(p), ['skin', 'skincare'], 'hands-on needs skincare; a machine alone does not cover it');
+});
+
 test('planning profile survives a shareable round trip and preserves original answers and picks', () => {
   let p=G.collect(null,K,MASK,{service:'skin',state:'interested'},D);
   p=G.setPlanningProfile(p,'np','solo');

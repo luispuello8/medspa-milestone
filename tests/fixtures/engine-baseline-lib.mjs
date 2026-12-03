@@ -21,7 +21,9 @@ export const NEW_IN_1_7_5 = ['version', 'outside', 'estimate', 'estimatedOn', 'p
   // Added by 1.7.23 (library 15): browsing tags, the words for a price, and what the maker says goes with a product.
   'tags', 'label', 'requires', 'requiredBy', 'soldWith',
   // Added by 1.7.25: effective planning profile and service-by-service completion.
-  'profile', 'buildProgress'];
+  'profile', 'buildProgress',
+  // Added by 1.7.27: what the next service still needs (facials: skincare or equipment).
+  'buildNeed'];
 
 export function withoutNew(value, drop = NEW_IN_1_7_5) {
   if (Array.isArray(value)) return value.map(v => withoutNew(v, drop));

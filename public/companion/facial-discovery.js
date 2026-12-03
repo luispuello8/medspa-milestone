@@ -118,7 +118,9 @@
     function discovery(vision, filter) {
       const path = paths.find(p => p.id === filter.path);
       if (!path) return approach();
-      const shelf=filter.shelf || (path.id==='device-assisted'?'equipment':'skincare');
+      /* The way she works decides what she sees (the founder, Build 54): hands-on is skincare, device-assisted is equipment, hybrid is both. */
+      const hybrid=path.id==='hybrid';
+      const shelf=hybrid?(filter.shelf||'skincare'):path.id==='device-assisted'?'equipment':'skincare';
       const equipment=shelf==='equipment';
       const catalog=host.discover({service:'skin',approaches:[equipment?'device-assisted':'hands-on']}).items;
       const selector='<div class="fd-shelf-switch" role="group" aria-label="Browse facial supplies">'+
@@ -129,7 +131,7 @@
         ? '<p>A hybrid facial pairs skincare with a machine.</p>'+action('Next: choose your equipment','facial-shelf','equipment',{primary:true})
         : '';
       return '<div class="mmv-content fd-content"><header class="mmv-head fd-head"><button type="button" class="fd-back" data-v-action="discover-back"><span aria-hidden="true">‹</span> '+(inBrand?'All brands':'Approach')+'</button><h1>Facials <span>· Discover</span></h1></header>'+
-        selector+(equipment?devices(catalog):skincare(vision,filter,catalog))+
+        (hybrid?selector:'')+(equipment?devices(catalog):skincare(vision,filter,catalog))+
         (next?'<div class="fd-next">'+next+'</div>':'')+'</div>';
     }
     /* ---- Every other service in the Facials look (the founder, Build 48) ----
