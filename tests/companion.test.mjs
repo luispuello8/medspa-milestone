@@ -9,14 +9,24 @@ const K = require('../public/launch-guide-knowledge.js');
 const C = require('../public/companion-logic.js');
 const TODAY = '2026-11-30';
 
-function emma() { return C.sample(TODAY, G.addDays); }
+function emma() {
+  const state = C.sample(TODAY, G.addDays);
+  state.answers.services = ['skin', 'micro'];
+  return state;
+}
 function build(state) { return G.build({ answers: state.answers, progress: state.guide, knowledge: K, asOf: TODAY }); }
 function placeAll(state, place) {
   build(state).menu.items.forEach(m => { state.guide = G.setMenu(state.guide, K, m.id, 'place', place[m.id] || 'now'); });
   return state;
 }
 
-test('the sample founder is a valid plan and starts with her menu', () => {
+test('a new preview starts with zero selected services', () => {
+  const state = C.sample(TODAY, G.addDays);
+  assert.deepEqual(state.answers.services, []);
+  assert.equal(build(state).vision.services.filter(service => service.inVision).length, 0);
+});
+
+test('a founder who chose services starts with her menu', () => {
   const s = emma(), g = build(s);
   assert.equal(s.source, 'sample');
   assert.equal(g.next.kind, 'menu');

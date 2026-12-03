@@ -16,6 +16,23 @@
   },
   "builds": [
     {
+      "build": 72,
+      "date": "2026-12-03",
+      "by": "ChatGPT",
+      "title": "Choose your own starting services",
+      "review": "founder",
+      "engine": "1.7.32",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "A fresh Services preview opens with zero selections. Saved plans and services chosen during an assessment carry over."
+      ],
+      "toTest": [
+        "Open Services in a new private window. All six services should show a plus. Select one and refresh to see just that selection."
+      ],
+      "known": []
+    },
+    {
       "build": 71,
       "date": "2026-12-03",
       "by": "ChatGPT",

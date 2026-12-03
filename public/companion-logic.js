@@ -17,7 +17,7 @@
   function sample(asOf, addDays) {
     return {
       v: 1, source: 'sample', firstName: 'Emma',
-      answers: { blocker: 'digital', stage: 'planning', services: ['skin', 'micro'], microDevice: 'consider', region: 'Massachusetts', role: 'np', foundation: 'started', location: 'secured', owned: ['linens'], suppliers: 'new', digital: [] },
+      answers: { blocker: 'digital', stage: 'planning', services: [], region: 'Massachusetts', role: 'np', foundation: 'started', location: 'secured', owned: ['linens'], suppliers: 'new', digital: [] },
       guide: { v: 1, startedOn: asOf, openingDate: addDays(asOf, 98) },
       sim: {}
     };
