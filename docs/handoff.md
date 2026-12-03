@@ -1,5 +1,12 @@
 # Handoff log
 
+## Build 70 · Claude: the product sheet closes once she collects (the founder, December 3; no engine change)
+
+The founder, on a product's detail sheet: "if someone goes into a product and they click collected it should automatically go back down."
+
+- `candle-01.js`, product sheet: after Add to collection succeeds, the button shows "✓ Collected" for a third of a second and the sheet closes to the products. Taking a product out from the sheet leaves it open. One line changed; nothing else.
+- 485 tests pass. Checked at 390 and 1280 wide.
+
 ## Build 69 · Ember vision seal
 
 Refines the Build 68 vision flyer. Centered Ember lock control on the paper edge in both completed states, with added headroom, focus restoration and reduced-motion support. The initial completion action and ceremony retain their existing flow. Verified at 320, 375 and 1280 px with keyboard, persistence and reduced motion. All 485 tests and the release and guide checks passed. Shared companion entry point released.

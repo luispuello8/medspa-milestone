@@ -16,6 +16,24 @@
   },
   "builds": [
     {
+      "build": 70,
+      "date": "2026-12-03",
+      "by": "Claude",
+      "title": "The product sheet closes once you collect",
+      "review": "founder",
+      "engine": "1.7.32",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Open a product, tap Add to collection, and the sheet goes back down to the products by itself."
+      ],
+      "toTest": [
+        "Open a skincare product and tap Add to collection. You should be back on the list, with that product checked.",
+        "Open it again and tap Collected to take it out. The sheet stays open."
+      ],
+      "known": []
+    },
+    {
       "build": 69,
       "date": "2026-12-03",
       "by": "ChatGPT",

@@ -1004,7 +1004,8 @@ layer.addEventListener('click',ev=>{
   const sheet=host.openSheet(offer.name,V.offerDetails({...offer,brandName:brand.name},discovery),!discovery);
   if(discovery){
    const collect=sheet.querySelector('[data-v-action="facial-item"]');
-   collect.addEventListener('click',()=>toggleFacialItem(id,collect));
+   /* Once she collects it the sheet goes back down by itself, to the products (the founder, Build 70). Taking it out leaves the sheet open. */
+   collect.addEventListener('click',()=>{const was=collect.getAttribute('aria-pressed')==='true';toggleFacialItem(id,collect);if(!was && collect.getAttribute('aria-pressed')==='true')root.setTimeout(()=>host.closeThen(sheet,()=>{}),350)});
   }
   return;
  }
