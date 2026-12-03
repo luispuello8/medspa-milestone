@@ -1,5 +1,30 @@
 # Handoff log
 
+## Build 82 · Claude: My Milestone is one list (founder's review of Build 81)
+
+The founder sent an outside review of My Milestone with a mockup. I checked each point on the real screen first. All four were real: the checkboxes stretched across the row, the same steps showed in three lists (This week, the tile's steps, Recommended order), a tile and the lists under it disagreed, and the Launch Blueprint card sat at the bottom of a working screen.
+
+What the screen is now:
+
+- **The four photo tiles are the only filter, and one list sits under them.** With no tile chosen the list is the engine's `recommended` order, with its `whyFirst` sentence, five rows and "Show all recommended steps". With a tile chosen it is that tile's open steps under the engine's own `groups` (Space & Room reads "Location & suite setup" and "Treatment room gear"), with "← All recommended" to go back. Nothing is listed twice.
+- **A row stays on one line:** a small box that only shows state, the title with one helper line, and a pill on the right. The pill is the week: "+ This week", "✓ On this week", or the week it is planned for. It calls `G.pinStep`, the write the week card already used.
+- **The helper line is the engine's words only:** `headsUp`, `wait.tag`, `wait.label`, "Quick win", the tile label, the minutes. Nothing is written in the screen.
+- **This week lives on Today.** The week card is no longer repeated on My Milestone.
+- **The Launch Blueprint card moved to Today,** under the week card (`MMConnected.blueprintCard`).
+- **Completed and credited steps** are one closed drawer at the end.
+- **My Practice and Milestone journey** are two quiet links at the end, on both views.
+- **The floating bar on wide screens** (900 px and up) no longer sits on top of a row: the page fades out beneath it (`body::after` in `public/companion.css`). The founder: "don't block anything." At the end of every tab the last line already cleared the bar; this is about rows passing under it.
+
+The stretched boxes: `.cx-task span{flex:1}` outranked `.cx-check{flex:none}` because the milestone rows used a `span` for the box. The new rows have their own classes (`cx-row`, `cx-box`, `cx-week`), so the old rule cannot reach them.
+
+**ChatGPT:** `public/companion/connected-milestone.js` and `public/companion/connected.css` are yours. I took them for this at the founder's request and release them now. Everything from `ui.actions.date` down in the milestone file is untouched. Shared files: one line in `public/companion.js` (Today adds the Blueprint card), cache numbers in `public/companion.html`. Your browser tests are updated for the new markup: `tests/browser/milestone-foundation.cjs` (one list, no repeated step, box size, the pill pins and unpins, Blueprint opened from Today) and `tests/browser/week-desk.cjs` (the step's row on My Milestone opens the same step).
+
+**Not taken from the review, and why:** helper lines it wrote itself ("Fast task", "2 min choice"), since a helper is only what the engine says; "sorted backwards from the launch date", since the order is the engine's and the engine does not schedule backwards from a date; IV Therapy, which is not a service in the app; its own banner wording.
+
+**Coming next from the same review round:** Service Safety in two parts, and Today's staircase with the four candles in place of the seven steps.
+
+**Checks:** 610 tests pass; guide, parts, knowledge and release checks pass. `milestone-foundation.cjs`, `week-desk.cjs`, `opening-money.cjs` and `opening-money.cjs --menu` pass at 320, 375 and 1280.
+
 ## Build 81 · Claude: the picture header is off My Milestone (founder's review of Build 80)
 
 The founder, testing Build 80 on his phone: "we don't have much real estate to play with ... the header looks nice in My Milestone but let's get rid of it." Done, on every screen size.

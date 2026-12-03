@@ -800,6 +800,9 @@ h1:focus, h2:focus, .c-panel:focus, .c-opts:focus, #stage:focus { outline: none;
   .c-nav button span { font-size: 13.5px; }
   .c-nav-pill { bottom: 6px; border-radius: 999px; }
   .has-layer .c-nav { transform: translateX(-50%) translateY(140%); }
+  /* The floating bar never sits on top of a row she is reading (the founder, December 3): the page fades out beneath it. */
+  body::after { content: ''; position: fixed; left: 0; right: 0; bottom: 0; z-index: 19; height: 112px; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--ivory) 58%); transition: opacity .2s ease; }
+  .has-layer body::after { opacity: 0; }
   .p-practice { max-width: 760px; margin: 0 auto; }
 }
 

@@ -252,7 +252,7 @@
     var demo = real ? '' : '<a class="t-demo" href="/assessment"><span><strong>This is Emma, a made-up example.</strong> Take the assessment and this becomes your own plan.</span>' + OUT + '</a>';
 
     return '<div class="t-today mm-shell-page"><header class="mm-shell-greeting"><p class="t-kicker">' + C.greeting(hour) + name + '</p><p>A little closer to your dream.</p></header>' + sceneBlock(g, r, 'today') + window.MMCompanionRoad.shortcuts(g.vision.saved) + demo +
-      window.MMConnected.candles(g) + window.MMWeekDesk.card(host,g) + '<section class="t-block"><h2>Prepared for you</h2>' + prepHtml + '</section>' + watch + behind + '</div>';
+      window.MMConnected.candles(g) + window.MMWeekDesk.card(host,g) + window.MMConnected.blueprintCard(g) + '<section class="t-block"><h2>Prepared for you</h2>' + prepHtml + '</section>' + watch + behind + '</div>';
   }
   /* One honest sentence about where she is. */
   function companionLine(g, r) {

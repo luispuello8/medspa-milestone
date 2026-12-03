@@ -16,6 +16,35 @@
   },
   "builds": [
     {
+      "build": 82,
+      "date": "2026-12-03",
+      "by": "Claude",
+      "title": "My Milestone is one list",
+      "review": "founder",
+      "engine": "1.8.1",
+      "guide": "2026-12-03.guide.24",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "My Milestone shows one list under the four photo tiles. With no tile chosen it is your recommended order. Tap a tile and the same list shows only that milestone.",
+        "Each step stays on one line: a small box, the title with one short line under it, and a pill on the right. Tap the pill to put the step on this week, tap again to take it off.",
+        "This week now lives only on Today. The Launch Blueprint card moved to Today too, under your week.",
+        "Space & Room is split into Location & suite setup and Treatment room gear.",
+        "Completed and credited steps sit in one closed drawer at the end.",
+        "On a computer, the floating bar at the bottom no longer sits on top of the row you are reading."
+      ],
+      "toTest": [
+        "Open My Milestone on your phone. Check that no step appears twice and the boxes are small squares.",
+        "Tap \"+ This week\" on a step, then open Today. The step is on your week. Tap the pill again to take it off.",
+        "Tap Space & Room. The list changes to that milestone with two headings. Tap \"All recommended\" to go back.",
+        "On Today, find the Launch Blueprint card under This week and open the preview.",
+        "On a computer, scroll a long list and watch the bottom bar."
+      ],
+      "known": [
+        "Service Safety still looks as it did. Its two-part layout comes in the next build.",
+        "Today still shows the seven-step staircase and the plain four-candle strip. The four candles move into the staircase in a later build."
+      ]
+    },
+    {
       "build": 81,
       "date": "2026-12-03",
       "by": "Claude",

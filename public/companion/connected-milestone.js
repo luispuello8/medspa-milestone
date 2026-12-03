@@ -1,34 +1,81 @@
-/* The roadmap, safety records and Blueprint use the same guide as Today.
-   Opening a roadmap item goes to the original step, decision or requirement. */
+/* My Milestone: the four photo tiles are the only filter, and one list sits under them.
+   Nothing is listed twice. With no tile chosen the list is the engine's recommended order; with a tile chosen it is
+   that tile's open steps, under the engine's own groups. This week lives on Today: a row's pill puts a step on it.
+   Opening a row goes to the original step, decision or requirement. */
 (function (ui) {
   'use strict';
   const {button,esc}=ui;
-  let tileId='', pane='roadmap';
+  let tileId='', pane='roadmap', showAll=false;
   const art={business:'hero.jpg',space:'location.jpg',digital:'technology.jpg',vendors:'suppliers.jpg'};
-  function task(item){
-    const status=item.state==='skipped'?'Does not apply':item.completionSource==='foundation'?'Credited from Foundation':item.done?'Completed':item.state==='waiting'?item.wait.label:item.week?'Week of '+ui.date(item.week):item.tileLabel;
-    return '<button class="cx-task" data-act="week-item" data-v="'+esc(item.id)+'"><span class="cx-check'+(item.done?' done':'')+'" aria-hidden="true">'+(item.done?'✓':'')+'</span><span><strong>'+esc(item.title)+'</strong><small>'+esc(status)+'</small></span><span aria-hidden="true">›</span></button>';
+  const live=item=>item.state==='open'||item.state==='waiting';
+  const kind={decision:'A decision to make',paperwork:'A record to keep'};
+  /* The one line under a title: the most useful thing the engine says about the step. Every word is the engine's. */
+  function helper(item,g,where){
+    if(item.state==='skipped')return 'Does not apply';
+    if(item.completionSource==='foundation')return 'Credited from Foundation';
+    if(item.done)return 'Completed';
+    if(item.state==='waiting')return item.wait.label;
+    const parts=[];
+    if(where.first)parts.push('Recommended first');
+    if(item.week&&item.week!==g.desk.weekOf)parts.push('Week of '+ui.host.fmt(item.week,'short'));
+    if(item.headsUp)parts.push(item.headsUp);
+    else if(item.wait&&item.wait.state==='not-started')parts.push(item.wait.tag);
+    else if(item.quick)parts.push('Quick win');
+    if(where.all)parts.push(item.tileLabel);
+    else if(!parts.length)parts.push(item.minutes?'About '+item.minutes+' min':kind[item.kind]||item.tileLabel);
+    // Joined on one line, so a sentence gives up its full stop.
+    return parts.length>1?parts.map(part=>part.endsWith('.')?part.slice(0,-1):part).join(' · '):parts.join('');
   }
-  function roadmap(g){
-    const selected=g.tiles.find(t=>t.id===tileId),byId=new Map(g.roadmap.items.map(i=>[i.id,i]));
-    const rows=ids=>ids.map(id=>byId.get(id)).filter(Boolean).map(task).join('');
-    const tiles='<div class="cx-tiles">'+g.tiles.map(t=>'<button class="cx-tile'+(selected===t?' selected':'')+'" data-cx="tile" data-id="'+esc(t.id)+'" aria-pressed="'+(selected===t)+'">'+(art[t.id]?'<img src="/images/'+art[t.id]+'" alt="">':'')+'<strong>'+esc(t.label)+'</strong><small>'+(t.state==='empty'?'No steps yet':esc(t.done)+' of '+esc(t.total)+' complete')+'</small><progress max="100" value="'+esc(t.percent)+'"></progress></button>').join('')+'</div>';
-    const suggested=g.recommended[0];
-    const focus=selected?'<section class="cx-card cx-tile-steps"><h2>'+esc(selected.label)+'</h2>'+(selected.groups.length?selected.groups.map(gr=>'<h3>'+esc(gr.label)+'</h3>'+rows(gr.items)).join(''):rows(selected.items))+(selected.items.length?'':'<p>Your plan has no steps in this milestone yet.</p>')+button('All milestones','tile','')+'</section>':'';
-    return tiles+focus+window.MMWeekDesk.card(ui.host,g)+
-      '<section class="cx-card"><h2>Recommended order</h2>'+(suggested?'<p>'+esc(suggested.whyFirst||suggested.why)+'</p>'+g.recommended.slice(0,3).map(task).join('')+(g.recommended.length>3?'<details><summary>More recommended steps</summary>'+g.recommended.slice(3).map(task).join('')+'</details>':''):'<p>No steps to start right now.</p>')+'</section>'+
-      (g.roadmap.waiting.length?'<section class="cx-card"><h2>Waiting for a response</h2>'+rows(g.roadmap.waiting)+'</section>':'')+
-      (g.completedSteps.length?'<details class="cx-card"><summary>Completed and credited steps</summary>'+g.completedSteps.map(task).join('')+'</details>':'');
+  /* A row is two buttons side by side: the step itself (opens it) and the week pill. The box shows state only. */
+  function row(item,g,where={}){
+    const on=!!item.week, here=item.week===g.desk.weekOf;
+    const pill=live(item)?'<button type="button" class="cx-week'+(on?' on':'')+'" data-cx="week" data-id="'+esc(item.id)+'" aria-pressed="'+on+'" aria-label="'+esc((on?'On your week. Remove: ':'Add to this week: ')+item.title)+'">'+(here?'✓ On this week':on?'✓ '+esc(ui.host.fmt(item.week,'short')):'+ This week')+'</button>':'';
+    return '<div class="cx-row"><button type="button" class="cx-row-main" data-act="week-item" data-v="'+esc(item.id)+'"><span class="cx-box'+(item.done?' done':item.state==='waiting'?' waiting':'')+'" aria-hidden="true">'+(item.done?'✓':'')+'</span><span class="cx-row-text"><strong>'+esc(item.title)+'</strong><small>'+esc(helper(item,g,where))+'</small></span></button>'+pill+'</div>';
   }
+  const sub=label=>'<h3 class="cx-sub">'+esc(label)+'</h3>';
+  function tiles(g){
+    return '<div class="cx-tiles">'+g.tiles.map(t=>'<button class="cx-tile'+(t.id===tileId?' selected':'')+'" data-cx="tile" data-id="'+esc(t.id)+'" aria-pressed="'+(t.id===tileId)+'">'+(art[t.id]?'<img src="/images/'+art[t.id]+'" alt="">':'')+'<strong>'+esc(t.label)+'</strong><small>'+(t.state==='empty'?'No steps yet':esc(t.done)+' of '+esc(t.total)+' complete')+'</small><progress max="100" value="'+esc(t.percent)+'"></progress></button>').join('')+'</div>';
+  }
+  /* The one list. */
+  function list(g){
+    const tile=g.tiles.find(t=>t.id===tileId),byId=new Map(g.roadmap.items.map(i=>[i.id,i]));
+    const pick=ids=>ids.map(id=>byId.get(id)).filter(Boolean);
+    if(tile){
+      const open=pick(tile.items).filter(live),grouped=new Set(tile.groups.flatMap(gr=>gr.items));
+      const groups=tile.groups.map(gr=>{const rows=pick(gr.items).filter(live);return rows.length?sub(gr.label)+rows.map(i=>row(i,g)).join(''):''}).join('');
+      const rest=open.filter(i=>!grouped.has(i.id));
+      const count=[tile.open?tile.open+' open':'',tile.waiting?tile.waiting+' waiting':''].filter(Boolean).join(' · ');
+      return '<section class="cx-card cx-list"><button type="button" class="cx-back" data-cx="tile" data-id="">← All recommended</button><h2>'+esc(tile.label)+'</h2>'+
+        '<p>'+(open.length?esc(count)+' · Tap a row for details':tile.state==='empty'?'Your plan has no steps in this milestone yet.':'Every step in this milestone is done.')+'</p>'+
+        groups+(groups&&rest.length?sub('Also in this milestone'):'')+rest.map(i=>row(i,g)).join('')+'</section>';
+    }
+    const first=g.recommended[0],few=g.recommended.slice(0,5),shown=showAll?g.recommended:few,waiting=pick(g.roadmap.waiting);
+    return '<section class="cx-card cx-list"><h2>Recommended order</h2>'+
+      (first?'<p>Why first: '+esc(first.whyFirst||first.why)+'</p>'+shown.map((i,at)=>row(i,g,{all:true,first:at===0})).join('')+
+        (g.recommended.length>few.length?'<button type="button" class="cx-more" data-cx="more" aria-expanded="'+showAll+'">'+(showAll?'Show fewer steps':'Show all recommended steps')+'</button>':''):'<p>No steps to start right now.</p>')+
+      (waiting.length?sub('Waiting for a response')+waiting.map(i=>row(i,g,{all:true})).join(''):'')+'</section>';
+  }
+  const completed=g=>g.completedSteps.length?'<details class="cx-card cx-done"><summary>Completed &amp; credited steps'+(g.foundation.creditedCount?' ('+esc(g.foundation.creditedCount)+' from Foundation)':'')+'</summary>'+g.completedSteps.map(i=>row(i,g,{all:true})).join('')+'</details>':'';
+  const quiet=(label,tab)=>'<button type="button" data-cx="tab" data-id="'+tab+'">'+esc(label)+'</button>';
   // No picture header here (the founder, December 3): a phone has little room, and the tab already says where she is.
   // The title stays for screen readers.
-  ui.screens.milestone=g=>ui.page('<h1 class="cx-title">My Milestone</h1>'+
+  ui.screens.milestone=g=>ui.page('<h1 class="cx-screen-title">My Milestone</h1>'+
     '<div class="cx-segments"><button data-cx="pane" data-id="roadmap" aria-pressed="'+(pane==='roadmap')+'">Launch milestones</button><button data-cx="pane" data-id="safety" aria-pressed="'+(pane==='safety')+'">Service Safety</button></div>'+
-    (pane==='safety'?ui.safety(g):roadmap(g))+'<section class="cx-card cx-blue"><h2>Launch Blueprint</h2><p>'+ (g.blueprint.ready?'Your current opening plan is ready.':'Your opening plan so far, including the details still to fill in.')+'</p>'+button('Preview my Blueprint','blueprint')+'</section><div class="cx-actions">'+button('My Practice','tab','practice')+button('View milestone journey','tab','journey')+'</div>');
+    (pane==='safety'?ui.safety(g):tiles(g)+list(g)+completed(g))+'<div class="cx-quiet">'+quiet('My Practice','practice')+quiet('Milestone journey','journey')+'</div>');
+  /* The Launch Blueprint card. It sits on Today, as what her candles lead to. */
+  ui.blueprintCard=g=>'<section class="cx-blueprint"><h2>Launch Blueprint</h2><p>'+(g.blueprint.ready?'Your current opening plan is ready.':'Your opening plan so far, including the details still to fill in.')+'</p>'+button('Preview my Blueprint','blueprint')+'</section>';
   ui.actions.pane=id=>{pane=id==='safety'?'safety':'roadmap';ui.host.refresh()};
   ui.actions.tile=id=>{
-    tileId=tileId===id?'':id;ui.host.refresh();
-    if(tileId)document.querySelector('.cx-tile-steps')?.scrollIntoView({block:'nearest'});
+    tileId=tileId===id?'':id;showAll=false;ui.host.refresh();
+    if(tileId)document.querySelector('.cx-list')?.scrollIntoView({block:'nearest'});
+  };
+  ui.actions.more=()=>{showAll=!showAll;ui.host.refresh()};
+  /* The pill: on her week or off it. The engine owns the week. */
+  ui.actions.week=id=>{
+    if(!ui.host.canWrite())return;
+    const g=ui.guide(),item=g.roadmap.items.find(x=>x.id===id);
+    if(item&&live(item))ui.host.change(p=>ui.G.pinStep(p,ui.K,id,item.week?'':g.desk.weekOf));
+    ui.host.refresh();
   };
   ui.actions.date=()=>ui.form('Your opening date',ui.field('Target opening day','date',ui.guide().openingDate,'type="date"')+'<p>Leave this blank to plan without a date.</p>','Save date',f=>ui.host.change(p=>ui.G.setBlank(p,ui.K,'opening_date',f.get('date'))));
   ui.candles=g=>'<section class="cx-workspaces"><h2>Your four candles</h2><div class="cx-candle-list">'+g.candles.map(c=>'<button type="button" class="cx-candle '+esc(c.state)+'" data-cx="candle" data-id="'+esc(c.id)+'" aria-label="'+esc(c.label+', '+({lit:'complete',ember:'started',unlit:'not started'}[c.state]||c.state))+'">'+ui.host.candle(c.state==='lit','')+'<strong>'+esc(c.label)+'</strong><small>'+esc({lit:'Complete',ember:'Started',unlit:'Start'}[c.state]||c.state)+'</small></button>').join('')+'</div></section>';
