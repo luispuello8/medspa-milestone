@@ -1,5 +1,11 @@
 # Handoff log
 
+## Build 80, My Milestone, Foundation and Launch Blueprint
+
+Based on Build 79 at `bea52c3`. Uses engine 1.8.1, guide 24, library 17 and saved-plan format 8. The four tiles read the engine roadmap, the weekly planner opens the existing task, and Foundation overrides feed the same guide used in Blueprint and Service Safety. Money review uses the engine revision. The selected Money design remains open for founder review.
+
+Browser proof: `tests/browser/milestone-foundation.cjs`, `tests/browser/week-desk.cjs` and `tests/browser/opening-money.cjs --menu`. Phone preview: `docs/briefs/milestone-phone.png`. Deployment status is tracked by the test release workflow.
+
 ## Build 79, weekly launch tasks and My Menu to Money
 
 - Integration branch `chatgpt/weekly-desk-build-78`. Based on Build 78 (`54eb8b7`) and PR #53 (`4be9f9f`). Engine 1.8.1, guide 24, library 17, plan format 8. Shared companion files released.

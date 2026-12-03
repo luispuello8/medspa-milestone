@@ -161,6 +161,7 @@
   /* `sim` is what she typed into the earlier simulator (rent, insurance, other costs, supplies per visit, expected sales). It is
      passed along so the connected engine's Money reads (guide.money.monthly, guide.money.visit) start from her own numbers and
      never ask twice. The engine only reads it. */
+  function currentAnswers() { return G.foundationAnswers(state.answers,state.guide,GK); }
   function engineInput() { return { answers: state.answers, progress: state.guide, knowledge: GK, asOf: today(), sim: state.sim }; }
   function guide() { return G.build(engineInput()); }
   /* A small picture for a row: our own picture of the item, the company's mark for software, or the drawing. */
@@ -251,7 +252,7 @@
     var demo = real ? '' : '<a class="t-demo" href="/assessment"><span><strong>This is Emma, a made-up example.</strong> Take the assessment and this becomes your own plan.</span>' + OUT + '</a>';
 
     return '<div class="t-today mm-shell-page"><header class="mm-shell-greeting"><p class="t-kicker">' + C.greeting(hour) + name + '</p><p>A little closer to your dream.</p></header>' + sceneBlock(g, r, 'today') + window.MMCompanionRoad.shortcuts(g.vision.saved) + demo +
-      window.MMWeekDesk.card(host,g) + '<section class="t-block"><h2>Prepared for you</h2>' + prepHtml + '</section>' + watch + behind + '</div>';
+      window.MMConnected.candles(g) + window.MMWeekDesk.card(host,g) + '<section class="t-block"><h2>Prepared for you</h2>' + prepHtml + '</section>' + watch + behind + '</div>';
   }
   /* One honest sentence about where she is. */
   function companionLine(g, r) {
@@ -537,7 +538,7 @@
       g = guide(); d = decisionOf(g, id);
       var named = d.blanks.indexOf('practice_name') >= 0, name = g.practiceName || 'Your Practice';
       var need = d.need ? needOf(g, d.need) : null, committed = !!need && (need.state === 'ordered' || need.state === 'received');
-      var settled = d.status === 'settled', uses = settled ? d.options.find(function (o) { return o.id === state.answers.platform; }) || null : null;
+      var settled = d.status === 'settled', uses = settled ? d.options.find(function (o) { return o.id === currentAnswers().platform; }) || null : null;
       var startAt = Math.max(0, d.options.findIndex(function (o) { return d.chosen ? d.chosen.option === o.id : uses ? o.id === uses.id : o.pick; }));
       var cards = d.options.map(function (o, i) {
         var chosen = d.chosen && d.chosen.option === o.id, p = o.product, rec = p ? p.record : null;
@@ -713,7 +714,7 @@
         view = plans.length > 1 ? '<section class="s-box"><header><h2>Which ' + esc(chosenRec.vendor) + ' plan?</h2><span>Regular listed prices</span></header>' + plans.map(function (r) { var on = r.id === chosenRec.id; return '<button type="button" class="s-tier' + (on ? ' is-on' : '') + '" data-tier="' + esc(r.id) + '" aria-pressed="' + on + '"><span class="s-radio" aria-hidden="true"></span><span class="c-row-main"><strong>' + esc(r.product) + '</strong><small>' + (r.category === 'Clinical practice platform' ? 'Booking, payments and clinical records' : 'Booking and payments') + ' · ' + esc(r.basis || '') + '</small></span>' + priceLine({ price: G.price(r) }) + '</button>'; }).join('') + '<p class="s-fine">Plans change. Confirm the price and what is included before you sign up.</p></section>' : '';
       }
       if (as.view === 'spaces') view = spacesBlock(g);
-      var region = state.answers.region && state.answers.region !== 'undecided' ? state.answers.region : '';
+      var region = currentAnswers().region === 'undecided' ? '' : currentAnswers().region || '';
       var src = as.sources ? '<section class="s-box s-src"><header><h2>Who can confirm this</h2>' + (g.official ? '<span>Links checked ' + esc(fmt(g.official.checkedOn, 'short')) + '</span>' : '') + '</header>' +
         (g.official ? g.official.links.map(function (l) { return '<a class="s-src-link" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + OUT + '</a>'; }).join('')
           : '<p class="c-muted">We have not checked ' + esc(region ? region + '’s' : 'your state’s') + ' own pages yet, so we will not guess.' + (g.board ? ' Start with your licensing board.' : '') + '</p>' + (g.board ? '<a class="s-src-link" href="' + esc(g.board.url) + '" target="_blank" rel="noopener noreferrer">' + esc(g.board.label) + OUT + '</a>' : '')) +
@@ -783,7 +784,7 @@
         var ownBtn = t.closest('[data-own]');
         if (ownBtn) {
           var q = needOf(guide(), ownBtn.dataset.own), on = q.state !== 'owned';
-          state.guide = G.setBuy(state.guide, GK, q.id, { status: on ? 'owned' : (q.fromAnswers || (state.answers.owned || []).indexOf(q.id) >= 0 ? 'researching' : 'open') }, today()); save(true); buzz(8);
+          state.guide = G.setBuy(state.guide, GK, q.id, { status: on ? 'owned' : (q.fromAnswers || (currentAnswers().owned || []).indexOf(q.id) >= 0 ? 'researching' : 'open') }, today()); save(true); buzz(8);
           var keep = body.scrollTop; show(true); body.scrollTop = keep; return;
         }
         if (t.closest('[data-wait]')) { state.guide = G.setBuy(state.guide, GK, as.need, { status: 'awaiting' }, today()); save(); session.records.push('Sent the request for your ' + lower(n ? n.title : 'item')); return pausePage(s); }
@@ -1221,7 +1222,7 @@
     var bill = function (key, label) { var v = s[key]; return '<label class="c-bill"><span>' + label + '</span><span class="c-amount"><b>$</b><input type="text" inputmode="decimal" name="bill-' + key + '" value="' + (typeof v === 'number' ? v : '') + '" placeholder="Not yet" aria-label="' + label + ' each month, in dollars" autocomplete="off"></span></label>'; };
     var slider = function (key, label, max, step) { var v = typeof s[key] === 'number' ? s[key] : null; return '<div class="c-slide"><div class="c-slide-top"><label for="m-' + key + '">' + label + '</label><span class="c-amount is-big"><b>$</b><input type="text" inputmode="decimal" name="sim-' + key + '" value="' + (v === null ? '' : v) + '" placeholder="0" aria-label="' + label + ', in dollars" autocomplete="off"></span></div><input id="m-' + key + '" type="range" min="0" max="' + max + '" step="' + step + '" value="' + (v ? Math.min(max, v) : 0) + '" data-for="sim-' + key + '" style="--f:' + (v ? Math.min(100, v / max * 100) : 0) + '%"></div>'; };
     return '<div class="m-money">' + (visit ? '<header class="c-head om-head"><h1>Money</h1><p>Your opening costs and the visits that cover them.</p></header>' : '<header class="c-head"><p class="c-eyebrow">Money</p><h1>Your startup money, honestly counted.</h1></header>') +
-      (visit ? window.MMOpeningMoney.render(visit, esc, money2, g.vision.saved) : '') +
+      (visit ? window.MMOpeningMoney.render(visit, esc, money2, g.vision.saved) + window.MMConnected.review(g.money.review) : '') +
       '<section class="m-hero"><button type="button" class="m-capital vm-invest" data-act="plan-capital"><span>What you can invest</span><strong>' + (b.capital == null ? 'Add amount' : money2(b.capital)) + ' · Edit</strong></button>' +
       '<p class="m-big"><span data-out="big" data-n="0"></span><small data-out="bigLabel"></small></p><div class="m-bar" data-out="bar" aria-hidden="true"></div><div class="m-legend" data-out="legend"></div><div class="m-gaps" data-out="gaps"></div></section>' +
       window.MMVisionMoney.overview(host,g) + (g.vision.saved ? '<button type="button" class="p-add" data-act="vision">Edit my vision</button>' : '') + budgetNotices(g) + (notes.length ? '<section class="t-block"><h2>Worth a look</h2><div class="t-list">' + notes.map(insightRow).join('') + '</div></section>' : '') +
@@ -1308,6 +1309,8 @@
     if (projection) {
       var g = guide();
       projection.outerHTML = window.MMOpeningMoney.render(g.money.visit, esc, money2, g.vision.saved);
+      var review = root.querySelector('.cx-review');
+      if (review) review.outerHTML = window.MMConnected.review(g.money.review);
     }
   }
 
@@ -1430,7 +1433,7 @@
     if (tab !== 'practice') { show('practice', function () { visionRequirements(serviceId); }); return; }
     var g = guide(), snapshot = g.vision.reviewSnapshot;
     var flags = snapshot.flags.filter(function (f) { return !serviceId || f.id === serviceId; });
-    var region = g.official?.state || state.answers.region || 'State to confirm';
+    var region = g.official?.state || currentAnswers().region || 'State to confirm';
     var links = [g.board].concat(g.official?.links || []).filter(function (link, i, all) {
       return link && link.url && all.findIndex(function (l) { return l && l.url === link.url; }) === i;
     });
@@ -1540,9 +1543,9 @@
     ready.then(async function () {
       var M = window.MMModel, A = window.MMEngineAdapter, P = window.MMPdf, R = window.MMGuideReport, plan = real ? readPlan() : null;
       var work = plan ? copy(plan.work) : { tasks: {}, vendors: {}, costs: {}, purchases: {}, digital: {}, docs: {}, routines: {}, team: [], custom: [], inbox: [], calendar: [], seq: 0 }, canonical = null;
-      try { if (A) A.prepareWork(state.answers, work); canonical = M.build(state.answers, work).canonical || null; } catch (err) { canonical = null; }
+      try { if (A) A.prepareWork(currentAnswers(), work); canonical = M.build(currentAnswers(), work).canonical || null; } catch (err) { canonical = null; }
       var currentGuide=guide();
-      var model = R.model({ answers: state.answers, guide: currentGuide, canonical: canonical, firstName: real ? state.firstName || '' : '', sample: !real, returnUrl: window.MMGuideReport.returnUrl(window.location.hostname, !real) });
+      var model = R.model({ answers: currentAnswers(), guide: currentGuide, canonical: canonical, firstName: real ? state.firstName || '' : '', sample: !real, returnUrl: window.MMGuideReport.returnUrl(window.location.hostname, !real) });
       await addVisionPicksToGuide(model,currentGuide.vision);
       var data=P.buildGuide(model);
       saveFile(data, 'application/pdf', real ? 'medspa-milestone-opening-guide.pdf' : 'medspa-milestone-example-guide.pdf'); toast('Your opening guide is in your downloads.');
@@ -1634,7 +1637,9 @@
       '<div class="og-actions"><button class="c-btn" data-act="'+(vision.saved?'service-menu':'menu')+'">'+(vision.saved?'Open My Menu':'Build my service vision')+'</button><button class="c-btn is-quiet" data-pdf><span>Download my opening guide (PDF)</span></button></div></article>';
   }
   function render() {
-    syncMenuTab(guide().vision.saved);
+    var current = guide();
+    syncMenuTab(current.vision.saved);
+    window.MMConnected.header(host,current);
     if (tab === 'openingGuide' && real) stage.innerHTML=openingGuideView();
     else if (tab === 'services' || tab === 'myMenu') {
       var workspace = document.createElement('section');
@@ -1645,7 +1650,8 @@
       stage.replaceChildren(workspace);
       window.MMCompanionFlows.candle01(host, tab === 'myMenu' ? 'myMenu' : servicesEntry, workspace);
       servicesEntry = undefined;
-    } else stage.innerHTML = tab === 'money' ? moneyView() : tab === 'build' ? buildView() : tab === 'journey' ? journeyView() : tab === 'practice' ? practiceView() : todayView();
+    } else if (tab === 'milestone') stage.innerHTML = window.MMConnected.screens.milestone(current);
+    else stage.innerHTML = tab === 'money' ? moneyView() : tab === 'build' ? buildView() : tab === 'journey' ? journeyView() : tab === 'practice' ? practiceView() : todayView();
     if (tab === 'today') {
       var profile = guide().profile, choices = G.profileOptions;
       var button = document.createElement('button');
@@ -1656,7 +1662,7 @@
       button.title = words;
       button.setAttribute('aria-label', 'Your profile: ' + words + '. Change');
       (stage.querySelector(".mm-shell-greeting") || stage).prepend(button);
-      stage.lastElementChild.insertAdjacentHTML('beforeend', '<button class="p-add mm-journey-link" type="button" data-act="tab" data-v="journey">View milestone plan ' + CHEV + '</button>');
+      stage.lastElementChild.insertAdjacentHTML('beforeend', '<button class="p-add mm-journey-link" type="button" data-act="tab" data-v="milestone">View milestone plan ' + CHEV + '</button>');
     }
     doc.dataset.tab = tab;
     if (tab === 'money') paintMoney();
@@ -1695,7 +1701,8 @@
      See docs/contracts/candle-01.md. */
   var host = {
     G: G, knowledge: GK, logic: C, syncMenuTab: syncMenuTab, reduceMotion: reduce,
-    guide: guide, today: today,
+    guide: guide, today: today, editProfile: editPlanningProfile,
+    downloadBlueprint: () => saveFile(G.blueprintText(engineInput()), "text/plain;charset=utf-8", "launch-blueprint.txt"),
     openWeekItem: function (id) {
       var item = guide().roadmap.items.find(x => x.id === id);
       if (!item) return;
@@ -1744,7 +1751,7 @@
     relief: () => G.relief(engineInput()),
     revision: () => JSON.stringify([state.guide, today(), real ? readPlan()?.work?.guide : null]),
     canWrite: () => !outdated(),
-    openProduct: (need,product) => productSheet(product,need,true), isSample: function () { return !real; }, firstName: function () { return state.firstName || ''; }, answers: function () { return copy(state.answers); },
+    openProduct: (need,product) => productSheet(product,need,true), isSample: function () { return !real; }, firstName: function () { return state.firstName || ''; }, answers: function () { return copy(currentAnswers()); },
     /* change(fn): fn receives her current progress and returns the new progress from an engine call. */
     change: function (fn, quiet) { if (outdated()) return guide(); var next = fn(state.guide); if (next && typeof next === 'object') { state.guide = next; save(!!quiet); } return guide(); },
     remember: function (text) { session.decisions.push(String(text).slice(0, 80)); },
