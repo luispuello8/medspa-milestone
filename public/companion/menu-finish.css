@@ -60,9 +60,10 @@
 
 /* In a finished plan, the unlock control sits on the seam beneath the cover. */
 .vf-wrap.vf-complete,.tm-menu.tm-bound.tm-done{padding-top:12px}
-.vf-complete .vf-cover,.tm-done .tm-plate{box-sizing:border-box;min-height:clamp(150px,calc(50svh - 78px),480px);display:flex;flex-direction:column;justify-content:center}
-.tm-done.tm-bound .tm-sheet{padding-top:12px}
-.tm-done .tm-plate{align-items:center}
+.vf-complete .vf-cover{box-sizing:border-box;min-height:clamp(150px,calc(50svh - 78px),480px);display:flex;flex-direction:column;justify-content:center}
+.tm-done.tm-bound .tm-sheet{padding-top:clamp(24px,3vw,30px)}
+.tm-done .tm-sheet .tm-plate{padding:0;text-align:center}
+.tm-done .tm-sheet .tm-plate-sub{margin-top:5px}
 .vf-unlock-row{display:grid;justify-items:center;position:relative;margin:0 auto 16px}
 .vf-unlock-row .vf-ember{position:relative;top:auto;left:auto;transform:none;margin-top:-32px;margin-bottom:25px}
 .vf-unlock-caption{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;color:#643c4b;font:600 14px/1.3 var(--sans)}
@@ -80,7 +81,7 @@
 .vf-unlock-caption{font-weight:700}
 .vf-unlock-caption small{display:block;margin-top:3px;font:500 13px/1.3 var(--sans)}
 .vf-complete .vf-cover,.vf-complete .vf-copy,.tm-done .tm-plate,.tm-done .tm-cat{filter:saturate(.3)}
-.vf-complete .vf-cover,.tm-done .tm-plate{box-shadow:inset 0 0 0 100vmax #af9b850b}
+.vf-complete .vf-cover{box-shadow:inset 0 0 0 100vmax #af9b850b}
 .vf-build-dock{pointer-events:none}
 .vf-build-dock button{pointer-events:auto}
 .vf-build-dock button:disabled{cursor:default;opacity:.62}
@@ -88,7 +89,23 @@
  .vf-unlock-row .vf-ember{width:97px;height:97px;margin-top:-48px}
  .vf-unlock-row .vf-ember img{width:73px;height:73px}
 }
+/* The finished menu has a compact, centered masthead above the price list. */
+.tm-done .vf-unlock-row{margin:12px auto 14px}
+.tm-done .vf-unlock-row .vf-ember{
+ display:inline-grid;grid-template-columns:48px auto;align-items:center;gap:12px;
+ width:auto;height:auto;min-height:48px;margin:0;padding:0;border:0;
+ border-radius:12px;background:transparent;box-shadow:none;text-align:start
+}
+.tm-done .vf-ember img{
+ width:48px;height:48px;box-sizing:border-box;padding:3px;border:1px solid #b99a60;
+ background:#fff8e8;box-shadow:0 1px 4px #67482224
+}
+.tm-done .vf-ember span{left:32px;right:auto;bottom:0;width:20px;height:20px}
+.tm-done .vf-ember svg{width:14px;height:14px}
+.tm-done .vf-unlock-caption{position:static;transform:none;white-space:normal;font-size:13px}
+.tm-done .vf-unlock-caption small{margin-top:2px;font-size:12px}
 @media(prefers-reduced-motion:no-preference){
+ .tm-done .vf-unlock-row .vf-ember:before{inset:1px auto auto 1px;width:46px;height:46px}
  .vf-unlock-row .vf-ember:before{content:'';position:absolute;inset:-6px;border-radius:50%;pointer-events:none;box-shadow:0 0 16px 3px #d5ac52;animation:vf-breathe 3s ease-in-out infinite}
  .vf-unlocking .vf-ember:before{animation:none;opacity:.2}
  .vf-unlocking .vf-ember img{animation:vf-press .2s ease-out}
