@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 73,
+      "date": "2026-12-03",
+      "by": "ChatGPT",
+      "title": "Collect equipment from its details and unlock with Ember",
+      "review": "founder",
+      "engine": "1.7.32",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Add a device directly from its details and return to the equipment list.",
+        "The finished vision and menu show a centered Ember with an unlock label."
+      ],
+      "toTest": [
+        "Open Glownar Oxylune in facial equipment, add it, and check its selection and the next action.",
+        "Open a locked vision and menu on phone and desktop. Use the labeled Ember to edit."
+      ],
+      "known": []
+    },
+    {
       "build": 72,
       "date": "2026-12-03",
       "by": "ChatGPT",

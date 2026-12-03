@@ -58,7 +58,8 @@
         (item.purpose?'<p>'+e(item.purpose)+'</p>':'')+(item.verifyFirst?'<p>'+e(item.verifyFirst)+'</p>':'')+
         (item.supplies?.length?'<p>Supporting supplies · '+e(item.supplies.join(', '))+'</p>':'')+
         components.staleNote(item.priceStale,item.checkedOn,'Price')+source(item.source,'Manufacturer details',item.checkedOn)+
-        '<button class="mmv-button" type="button" data-act="close">Back to equipment</button></div>';
+        action(collectLabel(item.shortlisted),'collect-equipment',item.id,{primary:true,disabled:item.shortlisted||!item.need||!host.canWrite()})+
+        '<button class="mmv-text" type="button" data-act="close">Back to equipment</button></div>';
     }
     function heading(kicker, title, subtitle) {
       return '<header class="mmv-head"><p class="mmv-kicker">' + e(kicker) + '</p><h1>' + e(title) + '</h1>'+(subtitle?'<p>'+e(subtitle)+'</p>':'')+'</header>';

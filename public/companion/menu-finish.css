@@ -57,3 +57,17 @@
 .md-extra-details summary{display:list-item;padding:12px 0;cursor:pointer;color:#425b49;font-size:.87rem}
 .md-extra-details[open]{padding-bottom:12px}.md-extra-details label{margin:4px 0}
 @media print{.tm-bound .vf-ember,.tm-lock-hint{display:none}.tm-menu.tm-bound{padding-top:0}}
+
+/* In a finished plan, the unlock control sits on the seam beneath the cover. */
+.vf-wrap.vf-complete,.tm-menu.tm-bound.tm-done{padding-top:12px}
+.vf-complete .vf-cover,.tm-done .tm-plate{box-sizing:border-box;min-height:clamp(150px,calc(50svh - 78px),480px);display:flex;flex-direction:column;justify-content:center}
+.tm-done.tm-bound .tm-sheet{padding-top:12px}
+.tm-done .tm-plate{align-items:center}
+.vf-unlock-row{display:grid;justify-items:center;position:relative;margin:0 auto 16px}
+.vf-unlock-row .vf-ember{position:relative;top:auto;left:auto;transform:none;margin-top:-32px;margin-bottom:25px}
+.vf-unlock-caption{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;color:#643c4b;font:600 14px/1.3 var(--sans)}
+.vf-unlock-caption b,.vf-unlock-caption i{font:inherit}
+.vf-unlock-caption i{display:none}
+@media(pointer:coarse){.vf-unlock-caption i{display:inline}.vf-unlock-caption b{display:none}}
+@media(prefers-reduced-motion:no-preference){.vf-arriving .vf-unlock-row .vf-ember{animation:none}}
+@media print{.vf-unlock-row{display:none}.tm-done .tm-plate{min-height:0}}

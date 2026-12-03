@@ -842,9 +842,8 @@ layer.addEventListener('click',ev=>{
   const read=()=>stage==='discover'?facial.serviceItems(M.vision(),active).devices.find(item=>item.id===id):
    host.discover({service:'skin',approaches:['device-assisted']}).items.find(item=>item.kind==='system' && item.id===id);
   const device=read();if(!device)return;
-  if(cmd==='facial-device-detail'){host.openSheet(device.name,facial.deviceNotes(device));return}
-  if(!device.need || !host.canWrite())return;
   const save=()=>{
+   if(!device.need)return;
    if(!host.canWrite())return;
    M.write('setCandidate',device.need,id,device.shortlisted?null:{});
    const after=read();
@@ -854,10 +853,25 @@ layer.addEventListener('click',ev=>{
    if(after.shortlisted)ensureInVision(browsing(),stage==='discover'?after.part:'');
    if(stage==='discover' && active==='micro'){
     if(after.shortlisted && M.vision().services.find(s=>s.id==='micro')?.picks?.later)M.write('setPreference','micro',{later:false});
-    paint('discover','micro',false,true);return;
-   }
-   updateVisionCount(M.vision());
+    paint('discover','micro',false,true);
+   }else updateVisionCount(M.vision());
+   return true;
   };
+  if(cmd==='facial-device-detail'){
+   const sheet=host.openSheet(device.name,facial.deviceNotes(device));
+   const add=sheet.querySelector('[data-v-action="collect-equipment"]');
+   add.addEventListener('click',()=>{
+    if(add.disabled || !host.canWrite())return;
+    if(!read()?.shortlisted && !save())return;
+    add.disabled=true;
+    host.closeThen(sheet,()=>{
+     const origin=Array.from(page.querySelectorAll('[data-v-action="facial-device-detail"]')).find(row=>row.dataset.vId===id);
+     origin?.focus({preventScroll:true});
+    });
+   });
+   return;
+  }
+  if(!device.need || !host.canWrite())return;
   if(device.shortlisted)guarded('Remove from shortlist?',[dependencyMessage(id),'Any comparison quote or note for this option will also be removed.'].filter(Boolean).join(' '),'Remove option',save);
   else save();
   return;

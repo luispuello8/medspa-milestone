@@ -175,7 +175,7 @@
     /* A completed menu is a finished thing (the founder, Build 50): the print, the lit candle, and one quiet way to unlock it. */
     function finishedMenu(vision){
       const on=vision.myMenu?.completedOn, when=on&&host.fmt?host.fmt(on,'long'):'';
-      return '<div class="mmv-content tm-menu tm-studio tm-done tm-bound"><div class="vf-binding">'+c.emberSeal(true,'menu-unlock','Unlock menu to edit')+'<div class="tm-sheet is-final">'+plate(false)+printed(vision)+
+      return '<div class="mmv-content tm-menu tm-studio tm-done tm-bound"><div class="vf-binding"><div class="tm-sheet is-final">'+plate(false)+'<div class="vf-unlock-row">'+c.emberSeal(true,'menu-unlock','Unlock menu to edit')+'</div>'+printed(vision)+
         '<div class="tm-seal">'+host.candle(true,'is-mini')+'<strong>Candle 02 · Menu complete</strong><small>'+(when?c.e(when)+' · ':'')+'Synced to Money'+'</small></div></div>'+
         '</div><button type="button" class="tm-money-link" data-act="tab" data-v="money">View my numbers in Money →</button></div>';
     }

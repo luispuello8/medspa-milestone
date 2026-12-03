@@ -1,5 +1,9 @@
 # Handoff log
 
+## Build 73 · Equipment details and labeled unlock
+
+Device details use the same shortlist write and progress update as the row button. A successful add returns to its equipment row. Locked menu and vision share the centered, labeled Ember control.
+
 ## Build 72 · Empty service selection on first visit
 
 Removed the fictional service and device answers from the preview initializer. Previously a fresh browser immediately selected Facials and Microneedling. Existing plans continue to load their own answers and vision.
