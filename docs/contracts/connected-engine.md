@@ -239,3 +239,15 @@ These waits are what most founders do not know about, so they are what the app m
 12. **The earliest date when waits are unknown.** Proposal: show "at least [date]" and list what is still unknown, never a firm date built on a guess.
 
 In the order of work (section 8), this belongs to step 2: the backwards scheduler cannot be built without the waits.
+
+## 10. Paid help is deferred
+
+Founder, December 3: leave the $100 strategy call and the $100 plan review out for now. They come later. What matters when they do is that the offer sits **inside the workflow**, at the moment it is useful, and is never a separate sales screen.
+
+Until then: build no call card, no review card and no price. Decisions 8 (who takes the call) and 10 (what counts as invested) wait with it; the free-or-paid question for the PDF still stands. The places the briefs put the offer are kept as a list for that later build:
+
+- Today, under the weekly card ("Unsure on legal order or software?")
+- The Launch Blueprint sheet, under Download ("Want an expert eye before signing a lease?")
+- A step she has left open for a long time, or a gray area the library cannot answer
+
+Screens should leave those spots able to take a card later without a redesign.
