@@ -72,9 +72,10 @@
     const dream='<button type="button" class="mm-review-cta" data-v-action="'+(vision.saved?'review-menu':'complete')+'"><strong>Build My Menu From '+(services.length===1?'This Service':'These '+services.length+' Services')+' <span aria-hidden="true">→</span></strong><small>Bring your products and devices into My Menu to name treatments and set prices.</small></button>';
     const names=snap.flags.map(f=>f.name);
     const notes=names.length?'<button type="button" class="mm-rule-card" data-v-action="review-requirements"><img src="/images/ember/default.svg" alt="" width="35" height="38"><span><strong>Heads up on '+c.e(names.join(', '))+'</strong><small>'+c.e(snap.role)+' profile · Check training and oversight rules in your state before buying equipment.</small><b>Requirements ›</b></span></button>':'';
+    const handoff='<div class="mm-vision-dock" role="group" aria-label="Saved vision actions"><button type="button" class="mm-vision-preview" data-v-action="preview-saved-list" aria-controls="mm-saved-services">Preview my vision</button><button type="button" class="mm-menu-forward" data-v-action="review-menu"><img src="/images/ember/default.svg" alt="" width="32" height="35"><span>Build my menu</span><i aria-hidden="true">→</i></button></div>';
     if(finished)return '<div class="mmv-content fa-menu fa-cart fa-finished mm-review">'+header+
-      '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Your vision">'+blocks+extra+notes+
-      (usesIllustration?'<small class="fa-pick-caption">Pictures show the type of product, not the product itself.</small>':'')+'</section><button type="button" class="mm-edit-services" data-v-action="define">+ Add or edit services</button>'+dream+'</div></div>';
+      '<div class="fa-cart-layout"><section class="fa-cart-lines" id="mm-saved-services" tabindex="-1" aria-label="Saved service list">'+blocks+extra+notes+
+      (usesIllustration?'<small class="fa-pick-caption">Pictures show the type of product, not the product itself.</small>':'')+'</section><button type="button" class="mm-edit-services" data-v-action="define">+ Add or edit services</button></div>'+handoff+'</div>';
     return '<div class="mmv-content fa-menu fa-cart mm-review">'+header+
       '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Your vision">'+
       (blocks||'<p>Choose the first service you want to offer.</p>')+extra+

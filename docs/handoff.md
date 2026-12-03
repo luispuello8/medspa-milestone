@@ -1,5 +1,9 @@
 # Handoff log
 
+## Build 59 · Saved vision actions
+
+The saved Services screen has a sticky menu handoff with Ember and a secondary action that scrolls and moves focus to the saved list. Selecting either uses the existing plan. Engine 1.7.29, guide 23, library 17 and plan format 6. ChatGPT updated and released the shared companion entry point.
+
 ## Build 58 · Skincare browsing and microneedling planning
 
 ChatGPT integrated these screens on Build 57. Returning from a skincare brand restores its row. A completed service leads to the next unfinished service. Microneedling accepts an existing pen or an explicit decision to defer. Its exact-model supplies appear with the shortlist and in the vision review. The shelf is for planning. It makes no clinical pairing or purchase.
