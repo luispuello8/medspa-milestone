@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 54,
+      "date": "2026-12-02",
+      "by": "ChatGPT",
+      "title": "Ember points to the next choice on each service screen",
+      "review": "founder",
+      "engine": "1.7.26",
+      "guide": "2026-12-01.guide.23",
+      "library": "2026-12-02.library.16",
+      "whatsNew": [
+        "On Facials, Ember names the approach step and points to its three choices.",
+        "On product, device and maker shelves, the button names what you can pick there."
+      ],
+      "toTest": [
+        "Tap Ember before choosing a facial approach. Then choose an approach and check that the count waits for a saved pick.",
+        "Open Chemical peels and Injectables. Tap Ember, then choose a maker or keep Dermal filler."
+      ],
+      "known": [
+        "Choosing a facial approach is a browsing step. Save a product or device to count the service."
+      ]
+    },
+    {
       "build": 53,
       "date": "2026-12-02",
       "by": "Claude",
