@@ -16,6 +16,31 @@
   },
   "builds": [
     {
+      "build": 80,
+      "date": "2026-12-03",
+      "by": "ChatGPT",
+      "title": "My Milestone connects your opening steps, Foundation and Launch Blueprint",
+      "review": "founder",
+      "engine": "1.8.1",
+      "guide": "2026-12-03.guide.24",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "My Milestone groups your opening steps into four photo tiles. Open a step to act on it or assign it to your week.",
+        "Foundation lets you update your opening details. The launch plan and Blueprint use your latest answers while preserving your original assessment.",
+        "Service Safety shows records for the services in your plan. Preview your five-part Launch Blueprint, print it or download the text.",
+        "Today shows progress on your four candles. Review your current figures in Money to record that milestone."
+      ],
+      "toTest": [
+        "From Today, open My Milestone, choose a photo tile, then open a step or add it to this week.",
+        "Change your state in Foundation and open the Blueprint. Check the updated state, download the text, and try the print view.",
+        "Open a record in Service Safety, mark it on file and reload. Open Money, review your figures and return to Today."
+      ],
+      "known": [
+        "Service-specific coverage depends on the records published in the engine. The screen shows the engine’s note where guidance is incomplete.",
+        "Choose Save as PDF in the browser print dialog for a PDF copy."
+      ]
+    },
+    {
       "build": 79,
       "date": "2026-12-03",
       "by": "ChatGPT",
