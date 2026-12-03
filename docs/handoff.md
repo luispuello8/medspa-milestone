@@ -1,5 +1,12 @@
 # Handoff log
 
+## Build 54 · Ember guides the next service choice
+
+- Branch `chatgpt/ember-service-guidance` started from integrated Build 53, commit `47482c6`. Updated the Services screen and released the shared companion HTML after updating its asset version.
+- Tapping Ember on the facial approach screen explains the three paths and focuses Hands-on. Choosing an approach lets the founder browse. The first saved choice advances the count.
+- On an unfinished service, Ember names the available choices and points to the corresponding control, including makers for Chemical peels and the maker or treatment options for Injectables. Build 53 supplies the completion count.
+- All 479 tests and the guide, knowledge and release checks passed. Local WebKit at 375 and 1280 px covered four services including For later, maker removal, filler, the Injectables reminder, Today role change and persistence, mask add-on, completed menu scroll, unlock and re-completion. Physical iPhone and hosted Build 54 review are pending.
+
 
 ## Build 53 · Claude: a chosen maker completes a service, so Build 52's progress never dead-ends (engine 1.7.26)
 

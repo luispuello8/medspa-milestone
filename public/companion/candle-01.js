@@ -144,16 +144,36 @@ let visionReturn=null;
 /* A saved vision shows as finished until she unlocks it to change something (Build 50). */
 let visionOpen=false;
 let previouslyReady = null;
+/* Guide her to a real control on the current shelf. Only the engine decides what counts. */
+function currentPickHint(progress){
+ if(progress.ready)return null;
+ if(stage==='facialApproach'){
+  return {label:'Choose a facial approach',message:'Tap Hands-on, Device-assisted, or Hybrid to explore your facials.',target:page.querySelector('[data-v-action="facial-path"]')};
+ }
+ if(!['discover','facialDiscovery'].includes(stage) || (progress.next && active!==progress.next))return null;
+ const options=[
+  ['brand-add','a maker'],['kind-add','a treatment'],['facial-item','a product'],['facial-device-add','a device']
+ ].map(([action,name])=>({name,button:page.querySelector('.fd-plus[data-v-action="'+action+'"]:not(:disabled)')})).filter(option=>option.button);
+ if(options.length){
+  const names=options.map(o=>o.name);
+  const choices=names.length===1?names[0]:names.slice(0,-1).join(', ')+' or '+names.at(-1);
+  return {label:'Choose '+choices,message:'Tap + beside '+choices+' to add it to your vision.',target:options[0].button};
+ }
+ const brand=page.querySelector('[data-v-action="facial-brand"]');
+ if(brand)return {label:'Explore skincare brands',message:'Open a brand, then tap + beside a product to save it.',target:brand};
+ return {label:'Add your own product',message:'Open “Add my own product” to save a choice for this service.',target:page.querySelector('.fd-own-add summary')};
+}
 function updateVisionCount(v){
  if(!workspace)return;
  const button=workspace.querySelector('[data-open-vision].mmv-vision-pill');
  if(!button)return;
  const progress=v.buildProgress;
  const next=v.services.find(s=>s.id===progress.next);
- const here=stage==='define';
+ const hint=currentPickHint(progress);
  let label='Start my vision';
  if(progress.ready)label='Build my vision';
- else if(next)label=here?'Choose products':active===next.id?'Choose a product for '+next.name:'Continue to '+next.name;
+ else if(hint)label=hint.label;
+ else if(next)label=stage==='define'?'Personalize my services':'Continue to '+next.name;
  const detail=progress.total?progress.complete+' of '+progress.total+' services complete':'Choose your first service';
  button.querySelector('[data-ember-label]').textContent=label;
  const status=button.querySelector('[data-ember-detail]');
@@ -165,6 +185,13 @@ function updateVisionCount(v){
 }
 function continueOn(){
  const v=M.vision(), progress=v.buildProgress;
+ const hint=currentPickHint(progress);
+ if(hint){
+  const closed=hint.target?.closest('details:not([open])');
+  if(closed && !hint.target.matches('summary'))closed.open=true;
+  hint.target?.focus();
+  host.toast(hint.message);return;
+ }
  if(!progress.total){
   if(stage!=='define')paint('define','');
   page.querySelector('[data-v-action="status-add"]')?.focus();
@@ -172,10 +199,6 @@ function continueOn(){
   return;
  }
  if(!progress.ready){
-  if(active===progress.next && ['discover','facialDiscovery'].includes(stage)){
-   const first=page.querySelector('.fd-plus, .fd-own-add summary, [data-v-action="facial-brand"]');
-   first?.focus();host.toast('Save a product or device for this service.');return;
-  }
   openService(progress.next);return;
  }
  if(!host.canWrite())return;
@@ -221,7 +244,6 @@ function paint(next,id,back=false,keepScroll=false){
   if(workspace && !['myMenu','celebrate','offerings'].includes(stage)){
    tag.textContent='';
    if(!workspace.querySelector('.mmv-vision-pill'))workspace.insertAdjacentHTML('beforeend',C.emberButton('Start my vision','Choose your first service',''));
-   updateVisionCount(v);
   }else{
    workspace?.querySelector('.mmv-vision-pill')?.remove();
    tag.innerHTML=stage==='myMenu'?'':collectionEdit?'My collection':previewable?'<button type="button" class="mmv-vision-link" data-vision-preview aria-label="My collection">My collection</button>':'Your vision';
@@ -266,6 +288,7 @@ function paint(next,id,back=false,keepScroll=false){
   if(workspace && !same)root.scrollTo?.(0,0);
   if(stage==='celebrate'){page.classList.add('mmc-ceremony-page');leaveCeremony();disposeCeremony=root.MMCandleCeremony.mount(page,layer,host)}
  }
+ updateVisionCount(v);
  if(stage==='personalize')applyFilters();
  /* Equipment opens on its first brand, so the page is never a stack of closed rows (Build 44). After that her own opening and closing stands. */
  if(stage==='facialDiscovery' && !filter.devicesSeen){
