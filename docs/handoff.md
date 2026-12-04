@@ -31,6 +31,8 @@ New on `money.review`: `paused` (true while a finished menu is open) and `messag
 
 **For your screens.** `candles[2].note` can now be `'paused'` (lit, menu open). Nothing reads `note` today. If Money's My Menu pane wants a line while paused, `money.review.paused` is the switch.
 
+**Found on the live check of this build, not changed (E-62):** with one priced treatment and nothing else in Money, the review card says "Review this version of your costs and menu figures to light your Money candle." and has no button, because `canReview` needs a cost with an amount or what she can invest. The founder is asked which he wants: a priced treatment counts as something to review, or the card says what is needed.
+
 **Still open from the walk of Build 89:** E-61 (the closing screen of My Vision counts the earlier road: 2 of 7 there, 1 of 7 on Today) and the four observations in the Build 90 entry below.
 
 **Checks:** 640 tests; guide, parts, knowledge and release checks; all nine JavaScript browser runs. The Python suite cannot run on this machine.
