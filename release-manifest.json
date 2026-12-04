@@ -16,6 +16,30 @@
   },
   "builds": [
     {
+      "build": 95,
+      "date": "2026-12-04",
+      "by": "Claude",
+      "title": "Comparisons beside your Money totals, not inside them",
+      "review": "founder",
+      "engine": "1.8.10",
+      "guide": "2026-12-04.guide.30",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Your Monthly and To open totals now hold only figures that are yours: your own entries and listed prices for what your plan needs.",
+        "Rent shows one advertised suite as a comparison under your rent line, with its source and date. It is not added to your overhead, and your rent still reads as missing until you enter it.",
+        "The starter skincare kit from another brand is a comparison under your skincare line, at its page price of $449.95.",
+        "The estimate under a facial on My Menu (\"$55 after estimated skincare\") stays as it was."
+      ],
+      "toTest": [
+        "Lock a one-treatment facial menu and open Money, Monthly. Open Space and Insurance: your rent line says \"For comparison: One suite in North Providence, RI · $1,000 a month\", and the total does not include it.",
+        "Open To open and the skincare line: the kit is a comparison, not part of the total.",
+        "Enter your own rent. The comparison goes away and your rent is in the total."
+      ],
+      "known": [
+        "Save and sync my plan is still removed for testing (Build 94). It needs to return before the app takes these builds."
+      ]
+    },
+    {
       "build": 94,
       "date": "2026-12-04",
       "by": "ChatGPT",

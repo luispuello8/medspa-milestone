@@ -1,7 +1,7 @@
 {
  "engine": "1.7.4",
  "from": "test-build-6",
- "knowledge": "2026-12-04.guide.29",
+ "knowledge": "2026-12-04.guide.30",
  "asOf": "2026-12-01",
  "plans": [
   {
@@ -41,7 +41,7 @@
     "prices": {},
     "prefer": {}
    },
-   "fingerprint": "d967c44f96ec9d82b211897839ccef9e575592c845492a2362bf9ec6d594a9a9"
+   "fingerprint": "f76202f5a5b886c3644471eb47f9725ab4d889d0b5cebbef708d52fc3caa1106"
   },
   {
    "name": "esthetician, vision saved",
@@ -103,7 +103,7 @@
     "prices": {},
     "prefer": {}
    },
-   "fingerprint": "2976fcd51e838546376250f02d15807879e2dcfeeff97a8e14bc09503d1727be"
+   "fingerprint": "44daf044b3b3670520138679e91b6da838af6ddf525cd0c5642c5b6a0061a513"
   },
   {
    "name": "injector, nothing researched",
@@ -165,7 +165,7 @@
     "prices": {},
     "prefer": {}
    },
-   "fingerprint": "e2ae9ef034f8710e970aace3dee6fb4f4b7df1e5993b5f4f299d37e20a3d8b32"
+   "fingerprint": "8ed97376321bfb17905e3cbadaea5c806fdb250e39721c72064134eb22c5a167"
   },
   {
    "name": "multiservice, a quote, an order, a payment and a listed price",
@@ -333,7 +333,7 @@
     "prices": {},
     "prefer": {}
    },
-   "fingerprint": "188405f2c70ca24135151a92d6f57af107f46f36951dab33008d26f87ea79a57"
+   "fingerprint": "195a5218a4905d345c947225f0beda2854cf982eb032f73ef821e39a0ada97ac"
   },
   {
    "name": "owner, most things already hers",
@@ -423,7 +423,7 @@
     "prices": {},
     "prefer": {}
    },
-   "fingerprint": "88a1ea02b28afbe0933c1f9dbab700da22df698dbe822102182bb5669361adb3"
+   "fingerprint": "d60aa4db5c056d87413ab6540a3d94a205710eda6be7a3c02e3ced22eebb6762"
   },
   {
    "name": "an order for a service she moved to later",
@@ -521,7 +521,7 @@
     "prices": {},
     "prefer": {}
    },
-   "fingerprint": "52c5e47cbf53cec472141ce633cd32fa861305962310bb50500d0dd0ad1cd013"
+   "fingerprint": "62d4b9db05cd02a69660541e07e3ea8748344c22f1a6c75ab1680f3947f1abc3"
   },
   {
    "name": "a lease with a recorded term",
@@ -609,7 +609,7 @@
     "prices": {},
     "prefer": {}
    },
-   "fingerprint": "cc7290594cdd4f60151b07983209351917e547501012c5c38d63a800d653c253"
+   "fingerprint": "5aeeefd4b8855a7d9b9cbc1cc6c9410074910106825d504e46ab18f4986fa686"
   },
   {
    "name": "every service taken off her menu",
@@ -677,7 +677,7 @@
     "prices": {},
     "prefer": {}
    },
-   "fingerprint": "835f85a136c2e08f50aa069b8992edbd35e8b9bea05645c4752d07befcad5fc8"
+   "fingerprint": "5ac141beae387ae339c1d82530ca77a921359f1f3c5a63a999a7ada98494381d"
   },
   {
    "name": "treatments we have not researched, one opening and one considered",
@@ -799,7 +799,7 @@
     "prices": {},
     "prefer": {}
    },
-   "fingerprint": "a183750d0749c6442941e74a3657e91e898eae195344b027b35dace353db029c"
+   "fingerprint": "2f1b6e02a069a6cd6df624c11a5ee8665c060ccde90a72c82dae0c7c11ad5231"
   },
   {
    "name": "a quote that ran out and an option she is weighing",
@@ -896,7 +896,7 @@
     "prices": {},
     "prefer": {}
    },
-   "fingerprint": "f66e63705bedc974e2b234f5338d14d45774b650ff06d82d693595b894ecb099"
+   "fingerprint": "6aee63598832650b3c43d52b51b6c97268247747c7faf0476342cb823133939e"
   }
  ]
 }

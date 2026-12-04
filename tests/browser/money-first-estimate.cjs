@@ -77,6 +77,10 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
       await page.locator('[data-cx=menuBudgetPane][data-id=monthly]').click();
       const rent=page.locator('[data-cx=ledgerItem][data-id="cost:rent"]');
       await rent.locator('xpath=ancestor::details/summary').click();
+      // E-64: one advertised rent is a comparison under her line, not her rent and not in the total.
+      const rentLine=rent.locator('xpath=ancestor::div[contains(@class,"ml-line")]');
+      assert.match(await rentLine.innerText(),/For comparison: One suite in North Providence, RI · \$1,000 a month/);
+      assert.equal(await rent.locator('b').innerText(),'');
       await rent.click();
       const layer=page.locator('.c-layer.is-open').last();
       await layer.locator('input[name=value]').fill('1200');await layer.getByRole('button',{name:'Save',exact:true}).click();

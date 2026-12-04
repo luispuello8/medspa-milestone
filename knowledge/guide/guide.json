@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-04.guide.29",
+  "id": "2026-12-04.guide.30",
   "reviewBy": "2027-05-29",
   "moneyExamples": {
     "facial": {
@@ -11,16 +11,16 @@
       "checkedOn": "2026-12-04"
     },
     "need:skincare": {
-      "amount": 451.63,
-      "label": "Aesthetic Back Bar starter kit",
-      "note": "One comparable professional kit. Your chosen brand may price its opening order differently.",
+      "amount": 449.95,
+      "label": "Aesthetic Back Bar starter treatment kit",
+      "note": "A complete professional kit from another brand, for comparison. Your chosen line prices its opening order its own way.",
       "sourceUrl": "https://aestheticbackbar.com/product/starter-treatment-kit-estheticians",
       "checkedOn": "2026-12-04"
     },
     "cost:rent": {
       "amount": 1000,
-      "label": "North Providence suite example",
-      "note": "One advertised monthly suite in Rhode Island. Replace with your local rent.",
+      "label": "One suite in North Providence, RI",
+      "note": "An advertised suite in one market, for comparison. Your local rent will differ.",
       "sourceUrl": "https://salonrenter.com/property/turnkey-fully-furnished-aesthetic-suites-in-north-providence-all-utilities-wifi-included/",
       "checkedOn": "2026-12-04"
     }

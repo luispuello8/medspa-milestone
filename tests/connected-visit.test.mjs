@@ -215,7 +215,11 @@ test('a locked facial gets provisional figures without recording a quote, a revi
   const base=lockedMenu(menu(vision(),{single:65}));
   const first=guide(base).money;
   assert.equal(first.planning.treatments[SINGLE].afterProducts,55);
-  assert.equal(first.planning.setup.lines['need:skincare'].amount,451.63);
+  // E-64: another brand's kit and one advertised rent are comparisons, never part of her totals.
+  assert.equal(first.planning.setup.lines['need:skincare'],undefined);
+  assert.equal(first.planning.setup.comparisons['need:skincare'].amount,449.95);
+  assert.equal(first.planning.monthly.lines['cost:rent'],undefined);
+  assert.equal(first.planning.monthly.comparisons['cost:rent'].amount,1000);
   assert.equal(new Set(first.planning.skincare).size,first.planning.skincare.length);
   assert(first.planning.setup.missing>0 && first.planning.monthly.missing>0);
   assert.equal(first.planning.setup.lines['cost:location-deposit'],undefined);
@@ -225,7 +229,22 @@ test('a locked facial gets provisional figures without recording a quote, a revi
   const updated=guide(G.setSupplyCost(quoted,K,SINGLE,0)).money;
   assert.equal(updated.planning.treatments[SINGLE],undefined);
   assert.equal(updated.verified.visit.treatments.find(t=>t.id===SINGLE).leaves,65);
-  assert.equal(updated.planning.monthly.lines['cost:rent'],undefined);
-  assert.equal(updated.planning.monthly.total,first.planning.monthly.total+200);
+  assert.equal(updated.planning.monthly.comparisons['cost:rent'],undefined);
+  assert.equal(updated.planning.monthly.total,first.planning.monthly.total+1200);
+  assert.equal(updated.planning.monthly.missing,first.planning.monthly.missing-1);
   assert.equal(guide(G.unlockMenu(base,D)).money.planning,null);
+});
+
+test('E-64: a comparison is beside her total, never inside it, and her line stays missing until she prices it', () => {
+  // The founder, December 4: rent from one advertised suite and another brand's kit are shown as comparisons.
+  const base=lockedMenu(menu(vision(),{single:65})), p=guide(base).money.planning;
+  for (const [pane, id] of [['setup','need:skincare'],['monthly','cost:rent']]) {
+    const part=p[pane], c=part.comparisons[id];
+    assert.ok(c && c.sourceUrl && c.checkedOn && c.label, pane+': the comparison names its source and date');
+    assert.equal(part.lines[id], undefined);
+    assert.equal(part.total, part.groups.reduce((n, g) => n + g.total, 0));
+    assert.equal(part.total, Object.values(part.lines).reduce((n, l) => n + l.amount, 0) + guide(base).money.verified[pane].total);
+  }
+  // The visit-card estimate is unchanged: $65 less the $10 skincare example.
+  assert.equal(p.treatments[SINGLE].afterProducts, 55);
 });

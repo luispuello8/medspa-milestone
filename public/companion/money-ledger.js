@@ -11,10 +11,11 @@
     if(l.evidence==='listed')return 'Estimate · '+l.source+' · Checked '+ui.date(l.checkedOn);
     return {paid:'Paid ✓ · Receipt',quote:l.note==='ordered-at-listed-price'?'Order at listed price':'Your quote',owned:'Owned · No cost needed',needed:'Missing quote · + Add',skipped:'Does not apply'}[l.evidence];
   }
-  function lineRow(l, example, selections){
+  function lineRow(l, example, selections, compare){
     const row='<span><strong>'+esc(l.label)+'</strong><small>'+esc(example ? 'Planning estimate · '+example.label : label(l))+'</small></span><b>'+esc(currency(example?.amount ?? l.amount))+'</b>';
     const source=example ? '<small>'+esc(example.note||'')+'</small><span class="ml-source">'+(example.sourceUrl?ui.link(example.sourceUrl,'View comparison')+' · ':'')+esc(example.checkedOn||'')+'</span>' : l.evidence==='listed'?' <span class="ml-source">'+ui.link(l.sourceUrl,'View source')+'</span>':'';
-    return '<div class="ml-line">'+(l.evidence==='owned'?'<div class="ml-line-body">'+row+'</div>':'<button class="ml-line-body" data-cx="ledgerItem" data-id="'+esc(l.id)+'">'+row+'</button>')+source+(selections?.length?'<small>In your menu: '+esc(selections.join(', '))+'</small>':'')+
+    const comparison=compare ? '<small class="ml-compare">For comparison: '+esc(compare.label)+' · '+esc(currency(compare.amount))+(l.cadence==='monthly'?' a month':'')+'</small><small>'+esc(compare.note||'')+'</small><span class="ml-source">'+(compare.sourceUrl?ui.link(compare.sourceUrl,'View comparison')+' · ':'')+esc(compare.checkedOn||'')+'</span>' : '';
+    return '<div class="ml-line">'+(l.evidence==='owned'?'<div class="ml-line-body">'+row+'</div>':'<button class="ml-line-body" data-cx="ledgerItem" data-id="'+esc(l.id)+'">'+row+'</button>')+source+comparison+(selections?.length?'<small>In your menu: '+esc(selections.join(', '))+'</small>':'')+
       (l.partialPayment?'<small>Part payment · '+(l.remaining===null?'Final quote needed':esc(currency(l.remaining))+' remaining on the quoted bill')+'</small>':'')+'</div>';
   }
   function ledger(g){
@@ -31,7 +32,7 @@
     return '<section><div class="ml-summary"><div class="ml-ring" aria-hidden="true" style="--segments:'+(stops.length?'conic-gradient('+stops.join(',')+')':'#e4dace')+'"></div><div><span class="ml-eyebrow">'+(pane==='setup'?'Opening costs':'Monthly overhead')+'</span><h2>'+(known?currency(total):'Amount needed')+'</h2><p>'+(plan?.estimated?'Planning estimate · ':'')+missing+' missing figure'+(missing===1?'':'s')+'</p></div></div>'+
       groups.map((group,i)=>{
         const key=pane+'-'+(group.ring||group.from),priced=group.estimated || group.lines.some(l=>l.amount!==null);
-        return '<details data-ledger-group="'+esc(key)+'"'+(expanded.has(key)?' open':'')+'><summary><i style="background:'+colors[i%colors.length]+'"></i><strong>'+esc(group.label)+'</strong><b>'+esc(priced?(group.estimated?'Est. ':'')+currency(group.total):group.unknown?'Amount needed':'')+'</b></summary>'+group.lines.map(l=>lineRow(l,plan?.lines[l.id],l.id==='need:skincare'?g.money.planning?.skincare:null)).join('')+'</details>';
+        return '<details data-ledger-group="'+esc(key)+'"'+(expanded.has(key)?' open':'')+'><summary><i style="background:'+colors[i%colors.length]+'"></i><strong>'+esc(group.label)+'</strong><b>'+esc(priced?(group.estimated?'Est. ':'')+currency(group.total):group.unknown?'Amount needed':'')+'</b></summary>'+group.lines.map(l=>lineRow(l,plan?.lines[l.id],l.id==='need:skincare'?g.money.planning?.skincare:null,plan?.comparisons?.[l.id])).join('')+'</details>';
       }).join('')+'</section>';
   }
   document.addEventListener('toggle',e=>{const key=e.target.dataset?.ledgerGroup;if(!key||!e.target.isConnected)return;if(e.target.open)expanded.add(key);else expanded.delete(key)},true);

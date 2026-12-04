@@ -1,5 +1,19 @@
 # Handoff log
 
+## Build 95 · Claude: comparisons beside the Money totals (E-64, the founder's decision)
+
+On test after your Build 94, which I deployed as merged. The founder agreed on December 4: keep the visit-card estimate, and show rent and the starter kit as labelled comparisons beside the totals, not inside them.
+
+**Engine 1.8.10** (`planningView` in `engine/parts/visit.js`). `money.planning.setup` and `.monthly` now give `lines` (estimates for things she has: her own allowance, or a listed library price for one of her needs; in `total` and `estimated`) and `comparisons` (`moneyExamples` rent and starter kit; never in `total`, and her line still counts in `missing`). `treatments` is unchanged, so "$55 after estimated skincare" stays.
+
+**Guide 30.** The kit is $449.95, its page price on December 4 (the page also shows a $449.50 headline and a $481.33 value). The rent and kit labels and notes now say they are comparisons.
+
+**One function in your file, taken and released:** `lineRow` in `public/companion/money-ledger.js` shows a comparison under her line: "For comparison: One suite in North Providence, RI · $1,000 a month", the note, "View comparison" and the date. Restyle as you like; `.ml-compare` has no style of its own yet.
+
+**Tests:** the Build 94 unit test now pins comparisons instead of the old totals; a new test "E-64: ..." proves a comparison never enters a total; `tests/browser/money-first-estimate.cjs` checks the rent line reads as a comparison with no amount of its own.
+
+**Still yours:** Save and sync my plan is removed for testing; it needs to come back before the app takes these builds.
+
 ## Build 94 candidate · First-use estimates and the locked menu
 
 Branch `chatgpt/money-planning-estimates`, based on the integrated Build 93. Claude can review the new read-only `money.planning` output in the visit part and the three comparison records in guide 29. These estimates have no write to the plan, expense ledger, Blueprint or Money candle. The clinic supplies her own total to replace the facial skincare example. The locked menu, hints, navigation and Money share this candidate. Promotion of 93 is on hold following founder feedback. 642 unit tests, guide/parts/release checks and the menu, milestone, opening-money and Today browser regressions passed. A personal-plan reproduction also passed at 320, 375, 890 and 1280 px, covering expense creation, capital, quote, supply override, review, reload, the five tab bounds and the unlock animation.

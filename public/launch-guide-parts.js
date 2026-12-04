@@ -733,7 +733,11 @@
     return out;
   }
 
-  // Read-only comparisons for a locked menu. Neither the ledger nor review fingerprints consume this view.
+  // Read-only planning figures for a locked menu. Neither the ledger nor review fingerprints consume this view.
+  // Two kinds (the founder, December 4, E-64): an estimate for something she has (her own allowance, or a listed
+  // library price for one of her needs) goes into the totals as "Est."; an example that is not hers (one advertised
+  // rent, another brand's starter kit) is a comparison: shown beside her line, never added to a total, and the line
+  // still counts as missing until she enters her own figure.
   function planningView(c, guide, t, visit) {
     if (visit.state !== 'ready') return null;
     const money = guide.money;
@@ -750,8 +754,8 @@
       const personal = money.expenses[line.id];
       if (personal?.evidence === 'allowance' && personal.amount !== null)
         return {amount:personal.amount, label:'Your planning allowance', checkedOn:personal.checkedOn};
-      if (line.id === 'need:skincare') return facial ? reference(line.id) : null;
-      if (line.id === 'cost:rent') return reference(line.id);
+      if (line.id === 'need:skincare') return facial && reference(line.id) ? {...reference(line.id), compare:true} : null;
+      if (line.id === 'cost:rent') return reference(line.id) ? {...reference(line.id), compare:true} : null;
       const need = needs.get(line.need);
       if (!need || need.product || !['chair','light','stool','trolley','storage','linens','booking','email','books'].includes(need.id)) return null;
       const monthly = line.cadence === 'monthly';
@@ -763,19 +767,20 @@
         note:price.note, sourceUrl:record.source, checkedOn:price.checkedOn};
     }
     function section(verified) {
-      const lines = {};
+      const lines = {}, comparisons = {};
       let missing = 0, estimated = 0;
       const groups = verified.groups.map(group => {
         let total = group.total, count = 0;
         for (const line of group.lines) {
           const example = comparison(line);
-          if (example) { lines[line.id] = example; total += example.amount; count++; }
+          if (example && example.compare) { const {compare, ...rest} = example; comparisons[line.id] = rest; }
+          else if (example) { lines[line.id] = example; total += example.amount; count++; }
         }
         missing += group.unknown - count;
         estimated += count;
         return {total:t.cents(total), estimated:count};
       });
-      return {lines, groups, estimated, missing, total:t.cents(groups.reduce((sum, g) => sum + g.total, 0))};
+      return {lines, comparisons, groups, estimated, missing, total:t.cents(groups.reduce((sum, g) => sum + g.total, 0))};
     }
     const treatments = {};
     for (const row of visit.treatments) {
