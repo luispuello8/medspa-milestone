@@ -40,3 +40,6 @@
 
 .om-overhead{margin:.75rem 0}.om-overhead>summary{font-weight:600;color:#541e32;cursor:pointer;padding:.65rem 0}
 .om-treatments .om-missing{display:block}.om-supply{display:flex;gap:.5rem;align-items:end;margin-top:.6rem}.om-supply label{flex:1;min-width:0;font-size:.84rem}.om-supply input{display:block;box-sizing:border-box;width:100%;min-height:44px;padding:.45rem;border:1px solid #a89991;border-radius:7px;font:inherit;background:white}.om-supply button{min-height:44px;padding:0 1rem;border:0;border-radius:7px;background:#541e32;color:white;font:inherit;cursor:pointer}
+
+.om-treatments .om-known{display:block}
+.om-known .om-contribution{margin:.4rem 0 0;text-align:left;line-height:1.45}

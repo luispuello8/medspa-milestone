@@ -70,7 +70,7 @@ async function check(browser,width,f) {
     assert.match(fs.readFileSync(await (await down).path(),'utf8'),/Rhode Island/);
     await page.emulateMedia({media:'print'});assert(await top().locator('.cx-paper').isVisible());assert.equal(await page.locator('.c-nav').isVisible(),false);
     const pdf=await page.pdf({format:'Letter'});assert(pdf.length>5000);await page.emulateMedia({media:'screen'});await close();
-    await nav('money');await page.getByRole('button',{name:'Mark these numbers reviewed'}).click();assert((await read()).money.review.current);
+    await nav('money');await page.getByRole('button',{name:'Mark numbers reviewed'}).click();assert((await read()).money.review.current);
     await nav('today');if(!await page.locator('.hs-pillar[data-id=money]').count())await page.locator('.hs-window').click();assert.match(await page.locator('.hs-pillar[data-id=money]').getAttribute('aria-label'),/complete/i);
     await nav('milestone');await page.getByRole('button',{name:'Practice profile',exact:true}).click();await nav('services');await page.locator('.mm-services').waitFor();
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mm-companion-sample-v2')).guide.buy['microderm-device'].paid),784);

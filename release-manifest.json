@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 93,
+      "date": "2026-12-04",
+      "by": "ChatGPT",
+      "title": "Read what each visit leaves toward fixed costs",
+      "review": "founder",
+      "engine": "1.8.8",
+      "guide": "2026-12-04.guide.28",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Money states the contribution in a sentence after an inline save. Visit mix is inside Weekly break-even.",
+        "Today reads launch chapter labels and numbers from the shared guide."
+      ],
+      "toTest": [
+        "Lock a $95 facial and save $18 in supplies on its Money row. Mark numbers reviewed and open Today.",
+        "Check Business moves left and preview the Blueprint on a completed sample."
+      ],
+      "known": []
+    },
+    {
       "build": 92,
       "date": "2026-12-04",
       "by": "ChatGPT",

@@ -1,5 +1,11 @@
 # Handoff log
 
+## Build 93 · First-use Money and the seven launch chapters
+
+Branch `chatgpt/money-phone-release` follows Build 92 on `test`. The menu handoff opens the per-visit results. Saving supplies in the row shows what the visit leaves and keeps focus on that result. Weekly break-even contains fixed costs and the visit mix. The My Milestone button, heading and tab agree. The guide owns the four launch chapter labels and numbers, completing E-60. PR #61 was merged into the baseline.
+
+The engine suite passed 641 tests, including explicit zero supplies and review without rent or an opening budget. The compiled guide and release manifest passed validation. Shared companion files are released. The live phone walk and founder review precede stable promotion. Sprint 2 starts with My Milestone and Service Safety.
+
 ## Build 92 · First menu to a week on Today
 
 Based on Build 91 and the E-62/E-63 follow-up. E-61 uses the same homeJourney chapters and lit count for the Vision ceremony and Today. E-63 puts an eligible treatment’s supply cost beside its price, then shows its engine contribution. The launch CTA follows the treatments, ahead of break-even, overhead and the visit mix. Task handoffs land in the My Milestone tab. The locked-menu stop still offers a real unsaved founder a magic link.
