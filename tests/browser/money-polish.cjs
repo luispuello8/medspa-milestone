@@ -1,4 +1,5 @@
 // Build 98: the Money polish layer (the founder's brief, December 4). Real engine and customer UI.
+const openMoneyFolds = require('./money-folds-open.cjs');
 // I own this with Undo, the owned group at $0 needed, source labels as links, Profits with two parts,
 // the 0 to 40 slider, Synced with My Menu, and a save that Undo takes back.
 const assert = require('node:assert/strict');
@@ -8,6 +9,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
 const assets = path.resolve(__dirname, '../../public');
 async function check(browser, width, fixture, motion) {
   const page=await browser.newPage({viewport:{width,height:850},reducedMotion:motion});
+  await openMoneyFolds(page);
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   page.setDefaultTimeout(5500);
@@ -78,9 +80,10 @@ async function check(browser, width, fixture, motion) {
     // Profits: two arcs, the 0 to 40 slider, synced until she changes something.
     await money.locator('.ml-tabs [data-id=profits]').click();
     await page.locator('#pf-hero').waitFor();
-    assert.equal(await money.locator('.ml-eyebrow').innerText(),'PATIENTS FOR PROFIT');
+    assert.match(await money.locator('.ml-eyebrow').innerText(),/^AT \d+ PATIENTS? \/ WK$/);
+    assert.match(await money.locator('#pf-hero h2.pf-figure').innerText(),/^[+-]\$[\d,]+\s*\/mo est\. profit$/);
     assert.equal(await money.locator('#pf-hero .ml-donut circle[stroke]').count(),2);
-    assert.match(await money.locator('#pf-hero').innerText(),/Covers \$[\d,]+\/mo bills( est\.)? · At \d+ patients?\/wk: [+-]\$[\d,]+\/mo est\. profit/);
+    assert.match(await money.locator('#pf-hero').innerText(),/(Break-even: \d+ patients? \/ wk|At these prices, visits do not cover your bills) · Covers \$[\d,]+\/mo bills( est\.)?/);
     assert.match(await money.locator('#pf-hero .ml-legend').innerText(),/Fixed bills[\s\S]*Projected profit/);
     assert.equal(await page.locator('#pf-range').getAttribute('max'),'40');
     assert.match(await money.locator('.pf-card').first().innerText(),/Auto-estimated consumables: \$[\d.]+\/visit/);

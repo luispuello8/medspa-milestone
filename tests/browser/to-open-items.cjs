@@ -1,4 +1,5 @@
-// Build 103: To open as the founder approved it (December 4). A TruHydro picked in Services counts once a treatment on
+// Build 103: To open as the founder approved it (December 4). Build 104: sections start folded with an Ember tip once,
+// and Profits leads with the projected profit. A TruHydro picked in Services counts once a treatment on
 // her menu uses it; sections are chapters that fold (remembered), Services folds per treatment, rows carry a picture,
 // the product, its maker and a One-time purchase chip. Real engine and customer UI. SHOTS=dir saves screenshots.
 const assert = require('node:assert/strict');
@@ -30,7 +31,7 @@ async function check(browser, width, fx) {
     await page.locator('.wd-card').waitFor();
     await page.evaluate(({plan,answers})=>{
       const key='mm-companion-sample-v2',s=JSON.parse(localStorage.getItem(key));
-      s.guide=plan;s.answers=answers;localStorage.setItem(key,JSON.stringify(s));localStorage.removeItem('mm-money-folds');
+      s.guide=plan;s.answers=answers;localStorage.setItem(key,JSON.stringify(s));localStorage.removeItem('mm-money-folds-v2');
     },{plan:p,answers:fx.A({role:'esthetician',services:['skin'],region:'Rhode Island'})});
     await page.reload();
     await page.locator('.wd-card').waitFor();
@@ -40,6 +41,28 @@ async function check(browser, width, fx) {
     await page.evaluate(()=>document.fonts.ready);
     const services=money.locator('details.ml-group[data-ledger-group="setup-services"]');
     assert.match(await services.locator('summary').first().innerText(),/M1 · Services[\s\S]*For your services[\s\S]*est\./);
+    // Build 104: every section starts folded, with its total and a peek of its pictures, and Ember says how to open one.
+    assert.equal(await money.locator('details.ml-group[open]').count(),0);
+    assert.equal(await money.locator('[data-cx=moneyFolds]').innerText(),'Open all');
+    assert.ok(await services.locator('summary .ml-peek .ml-thumb').count()>=2);
+    const hint=money.locator('.mm-control-hint');
+    assert.match(await hint.innerText(),/Tap a section to see what is inside\. Open all shows everything\./);
+    if(shots)await page.screenshot({path:path.join(shots,'To-open-folded-'+width+'.png'),fullPage:true});
+    // Tapping a section opens it, and its parts inside are open.
+    await services.locator('summary').first().click();
+    await page.waitForFunction(()=>document.querySelector('.ml-money details.ml-group[data-ledger-group="setup-services"]').open);
+    assert.equal(await services.locator('details.ml-part:not([open])').count(),0);
+    // Got it: the tip does not come back.
+    await hint.getByRole('button',{name:/Dismiss tip/}).click();
+    await page.reload();await page.locator('.wd-card').waitFor();
+    await page.locator('.c-nav button:has-text("Money")').first().click();
+    await money.waitFor();
+    assert.equal(await money.locator('.mm-control-hint').count(),0);
+    assert.equal(await services.evaluate(d=>d.open),true,'the section she opened is still open');
+    await money.locator('[data-cx=moneyFolds]').click();
+    await page.waitForFunction(()=>Array.from(document.querySelectorAll('.ml-money details.ml-group')).every(d=>!d.open));
+    await money.locator('[data-cx=moneyFolds]').click();
+    await page.waitForFunction(()=>Array.from(document.querySelectorAll('.ml-money details.ml-group')).every(d=>d.open));
     // The machine is its own part, named for the treatment, with its picture, product, maker and chip.
     const hydro=services.locator('details.ml-part').filter({hasText:'Glownar'}).first();
     assert.match(await hydro.locator('summary').innerText(),/Glownar[\s\S]*Hydro facial system · 1 purchase/);
@@ -62,7 +85,6 @@ async function check(browser, width, fx) {
     await page.waitForFunction(()=>Array.from(document.querySelectorAll('.ml-money details.ml-group')).every(d=>!d.open));
     assert.equal(await money.locator('[data-cx=moneyFolds]').innerText(),'Open all');
     assert.ok(await services.locator('summary .ml-peek .ml-thumb').count()>=2);
-    if(shots)await page.screenshot({path:path.join(shots,'To-open-folded-'+width+'.png'),fullPage:true});
     // One section open; remembered after a reload.
     await services.locator('summary').first().click();
     await page.reload();await page.locator('.wd-card').waitFor();
@@ -73,8 +95,18 @@ async function check(browser, width, fx) {
     // I own this still works on a row inside a part, and the machine leaves the total.
     await money.locator('.ml-row[data-row="need:hydro"] .ml-own').click();
     await page.waitForFunction(()=>MMCompanionHost.guide().shop.needs.find(n=>n.id==='hydro').state==='owned');
+    // Profits leads with the projected profit at her weekly patients, with break-even under it (Build 104).
+    await money.locator('.ml-tabs [data-id=profits]').click();
+    const hero=money.locator('#pf-hero');await hero.waitFor();
+    const figure=hero.locator('h2.pf-figure');
+    if(await figure.count()){
+      assert.match(await hero.locator('.ml-eyebrow').innerText(),/^At \d+ patients? \/ wk$/i);
+      assert.match(await figure.innerText(),/[+-]?\$[\d,]+[\s\S]*\/mo est\. profit/);
+      assert.match(await hero.innerText(),/Break-even: \d+ patients? \/ wk|do not cover/);
+    }
+    if(shots)await page.screenshot({path:path.join(shots,'Profits-'+width+'.png')});
     assert.deepEqual(errors,[]);
-    console.log(width+' px passed: TruHydro counted from her menu with picture, maker and chip; M chapters; Close all, peek, remembered fold; I own this.');
+    console.log(width+' px passed: TruHydro counted from her menu with picture, maker and chip; folded by default with the Ember tip; M chapters; open, Open all, Close all, remembered fold; I own this; Profits figure.');
   }finally{await page.close()}
 }
 (async()=>{

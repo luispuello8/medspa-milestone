@@ -114,3 +114,8 @@ html[data-tab=money] body{background:#faf6f0}.ml-money{max-width:680px;margin:au
 /* A folded section opens wherever she taps it; its title links to its place only once it is open. */
 .ml-money details.ml-group:not([open])>summary .ml-src{pointer-events:none;text-decoration:none}
 .ml-g-title>strong .ml-src{font-family:inherit;font-size:inherit;font-weight:inherit;line-height:inherit;color:inherit}
+
+/* Build 104: Profits leads with the projected profit; break-even is the line under it. */
+.ml-summary h2.pf-figure{font-size:clamp(40px,11vw,56px);line-height:1;color:#4d7358;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.ml-summary h2.pf-figure.is-loss{color:#9a3b4b}
+.ml-summary h2.pf-figure small{font-family:var(--ml-sans);font-size:14px;font-weight:600;letter-spacing:0;color:#6f5a5e}

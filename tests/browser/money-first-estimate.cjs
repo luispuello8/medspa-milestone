@@ -1,4 +1,5 @@
 // Exercise a personal plan on this browser, including controls that sample mode hides.
+const openMoneyFolds = require('./money-folds-open.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -11,6 +12,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
   try {
     for (const width of [320, 375, 890, 1280]) {
       const page = await browser.newPage({viewport:{width,height:812},hasTouch:width<600,reducedMotion:width===375?'no-preference':'reduce'});
+      await openMoneyFolds(page);
       const errors = [];
       page.on('pageerror',e=>errors.push(e.message));
       await page.clock.setFixedTime(new Date('2026-12-04T15:00:00Z'));

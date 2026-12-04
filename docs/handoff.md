@@ -1,5 +1,14 @@
 # Handoff log
 
+## Build 104 · Claude: Money starts folded with an Ember tip; Profits leads with the projected profit
+
+The founder, December 4, on the folded To open: "default to this mode here ... we can do a guide on how to expand", and on Profits: "needs to more like 7123 as that is the highlight". E-71. No engine change (1.8.15).
+
+- `public/companion/money-ledger.js` (ChatGPT's, taken and released): folds are explicit open/closed states by section key (`mm-money-folds-v2`); a section she has not touched starts folded, a part inside an open section starts open. Open all / Close all, I own this (opens You already own) and the row box (`editRow`, so Add amount from anywhere opens the sections around its row) write the same map. Ember's tip `money-folds` (`MMEmber.controlHint`) shows once above Open all.
+- Profits hero: eyebrow "At N patients / wk", the projected profit as the figure (rolls with the slider; red when below zero), then "Break-even: N patients / wk · Covers $X/mo bills est." The other states are unchanged. CSS appended in `money-ledger.css`.
+- Tests: `tests/browser/money-folds-open.cjs` starts every section open for the checks that read rows and are not about folding (connected-home, opening-money, money-first-estimate, money-polish, menu-to-first-week); `to-open-items.cjs` checks the folded default, the tip, opening, Open all, Got it and the Profits figure; `money-polish.cjs` reads the new hero.
+- Next: the founder asked (December 4) to work backwards from Services so no one gets lost editing or adding (his screenshot: the Device-assisted Discover shows machines only, by the Build 54 rule). Claude walks every route back into Services and proposes fixes before changing the frozen screen. Then the Add a service sheet in My Menu.
+
 ## Build 103 · Claude: To open with products, pictures and folding chapters, and the device rule
 
 The founder, December 4, approved the To open mockup (thumbnails, M chapter tags, folding per service) and the device rule, and asked to try the new fonts on Money first. E-70.

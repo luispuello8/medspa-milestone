@@ -1,9 +1,10 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const openMoneyFolds = require('./money-folds-open.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
 (async()=>{
  const f=await import('../fixtures/connected-lib.mjs'), root=path.resolve(__dirname,'../../public'), browser=await chromium.launch({channel:process.env.PW_CHANNEL||'chrome'});
  try{for(const width of [320,390,1280]){
- const p=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'});p.setDefaultTimeout(5500);
+ const p=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'});await openMoneyFolds(p);p.setDefaultTimeout(5500);
  const errors=[];p.on('pageerror',e=>errors.push(e.message));await p.clock.setFixedTime(new Date(f.D+'T18:00:00Z'));
  await p.route('**/*',r=>{const u=new URL(r.request().url());if(u.hostname!=='studio.test')return r.abort();if(u.pathname==='/build.json')return r.fulfill({json:{}});const file=path.join(root,u.pathname==='/companion'?'companion.html':u.pathname);return fs.existsSync(file)&&fs.statSync(file).isFile()?r.fulfill({path:file}):r.fulfill({status:404,body:''})});
  await p.goto('https://studio.test/companion?sample=1');

@@ -16,6 +16,31 @@
   },
   "builds": [
     {
+      "build": 104,
+      "date": "2026-12-04",
+      "by": "Claude",
+      "title": "Money starts folded with an Ember tip, and Profits leads with the projected profit",
+      "review": "founder",
+      "engine": "1.8.15",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "To open and Monthly start with every section folded: each shows its chapter, title, total and small pictures. Tap one to open it. Open all and Close all sit above, and the app remembers what you opened.",
+        "The first time, Ember says how: Tap a section to see what is inside. Open all shows everything. Got it hides the tip for good.",
+        "Add amount from anywhere (the next missing amount, a search result) opens the section around that row.",
+        "Profits leads with the projected profit at your weekly patients, in large type and marked est. Break-even and the bills it covers sit on the line under it. The figure moves with the slider."
+      ],
+      "known": [
+        "Folds are remembered on this device only, under a new key: a fold you set in Build 103 starts folded again once.",
+        "The Add a service sheet in My Menu is unchanged in this build; it is next."
+      ],
+      "toTest": [
+        "On your phone, open Money, To open: every section is folded with Ember's tip above. Tap M1 Services: it opens with Glownar and Facials inside. Reload: it is still open.",
+        "Tap Got it, reload: the tip stays gone.",
+        "Open Profits: the profit at your weekly patients is the big number. Move the slider: it rolls to the new figure."
+      ]
+    },
+    {
       "build": 103,
       "date": "2026-12-04",
       "by": "Claude",
