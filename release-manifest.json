@@ -16,6 +16,28 @@
   },
   "builds": [
     {
+      "build": 88,
+      "date": "2026-12-03",
+      "by": "ChatGPT",
+      "title": "Ember guides the first menu into Money and a real launch week",
+      "review": "founder",
+      "engine": "1.8.5",
+      "guide": "2026-12-03.guide.26",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "My Vision explains what to choose first and carries those choices into a first-treatment action in My Menu.",
+        "The locked menu opens the My Menu reading in Money. My Practice offers a recommended launch step and can put it on Today in one tap.",
+        "Today includes a short guide that founders can reopen."
+      ],
+      "toTest": [
+        "Start in My Vision, save your choices, then choose Continue to My Menu and Price my first treatment.",
+        "Lock a priced menu, view its numbers in Money, open My Practice, and add a step. Return to Today after reloading and check it is there once."
+      ],
+      "known": [
+        "Guidance uses the existing reference data and financial rules. Missing supply costs still need a figure from the founder."
+      ]
+    },
+    {
       "build": 87,
       "date": "2026-12-03",
       "by": "ChatGPT",

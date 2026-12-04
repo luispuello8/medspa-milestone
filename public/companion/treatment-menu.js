@@ -183,9 +183,9 @@
     /* A completed menu is a finished thing (the founder, Build 50): the print, the lit candle, and one quiet way to unlock it. */
     function finishedMenu(vision){
       const on=vision.myMenu?.completedOn, when=on&&host.fmt?host.fmt(on,'long'):'';
-      return '<div class="mmv-content tm-menu tm-studio tm-done tm-bound"><div class="vf-binding"><div class="tm-sheet is-final">'+plate(false)+'<div class="vf-unlock-row">'+c.emberSeal(true,'menu-unlock','Unlock menu to edit')+'</div>'+printed(vision)+
+      return '<div class="mmv-content tm-menu tm-studio tm-done tm-bound"><section class="lp-bridge"><p class="c-eyebrow">Your opening menu is ready</p><h2>What does each visit leave?</h2><p>See your prices alongside supply costs, then choose a launch step for this week.</p><button type="button" class="cx-button primary" data-cx="menuNumbers">View my numbers in Money</button>'+(window.MMConnected.savePrompt?.()||'')+'</section><div class="vf-binding"><div class="tm-sheet is-final">'+plate(false)+'<div class="vf-unlock-row">'+c.emberSeal(true,'menu-unlock','Unlock menu to edit')+'</div>'+printed(vision)+
         '<div class="tm-seal">'+host.candle(true,'is-mini')+'<strong>Candle 02 · Menu complete</strong><small>'+(when?c.e(when)+' · ':'')+'Synced to Money'+'</small></div></div>'+
-        '</div><button type="button" class="tm-money-link" data-act="tab" data-v="money">View my numbers in Money →</button></div>';
+        '</div></div>';
     }
     /* Her working menu: the same sheet her clients would read, with her tools on it. Each category ends in a plus,
        a suggestion she can take or leave sits where it would land, packages are an optional last step, and there is one main button. */
@@ -225,10 +225,14 @@
       const locked=vision.myMenu?.locked;
       if(locked)return finishedMenu(vision);
       const view=studio(vision);
-      if(!host.recall('menu:from-vision'))return view;
+      if(!host.recall('menu:from-vision') && (!vision.saved || vision.offerings.some(o=>o.kind==='treatment')))return view;
       const services=vision.services.filter(s=>s.inVision), snap=vision.reviewSnapshot;
       const qty=(n,label)=>n+' '+label+(n===1?'':'s');
-      return '<aside class="mm-menu-receipt"><strong>Ready to build · '+qty(services.length,'service')+'</strong><span>'+services.map(s=>c.e(s.name)).join(' · ')+'</span><small>'+qty(snap.products,'product')+' and '+qty(snap.devices,'device')+' carried over.</small><button class="mmv-text" type="button" data-v-action="edit-review-services">← Back to Services</button></aside>'+view;
+      const firstTreatment=!vision.offerings.some(o=>o.kind==='treatment');
+      const choices=options(vision);
+      const start=firstTreatment && choices.length && host.canWrite()
+        ? '<button type="button" class="cx-button primary" data-v-action="'+(choices.length===1?'menu-add-service':'menu-pick-service')+'" data-v-id="'+(choices.length===1?c.e(choices[0].id):'')+'">Price my first treatment</button>' : '';
+      return '<aside class="mm-menu-receipt"><strong>Your vision is saved · '+qty(services.length,'service')+'</strong><span>'+services.map(s=>c.e(s.name)).join(' · ')+'</span><small>'+qty(snap.products,'product')+' and '+qty(snap.devices,'device')+' carried over.</small><p>'+(firstTreatment?'Give your first treatment a price and visit time. Money will use that price when you lock your menu.':'Review your treatments, then lock your menu to see what each visit leaves after supplies.')+'</p>'+start+'<button class="mmv-text" type="button" data-v-action="edit-review-services">Back to Services</button></aside>'+view;
     }
     function inlineEditor(button,vision,redraw,existing){
       const service=options(vision).find(s=>s.id===(existing?.service||button.dataset.vId));
@@ -303,7 +307,7 @@
       else if(cmd==='menu-done'&&vision.offerings.some(ready)){
         if(vision.myMenu){if(!host.canWrite()||!host.change(p=>host.G.completeMenu(p,host.knowledge,host.today())).vision.myMenu.completed)return true}
         else host.keep('menu:completed',completionKey(vision));
-        host.keep('menu:from-vision',null);redraw();showFinished(); if(!host.isSample() && host.offerCloudSave()) window.MMConnected.actions.saveMenu();
+        host.keep('menu:from-vision',null);redraw();showFinished();
       }
       else if(cmd==='menu-unlock'){
         if(vision.myMenu && host.canWrite())host.change(p=>host.G.unlockMenu(p,host.today()));
