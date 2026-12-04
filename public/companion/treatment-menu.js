@@ -216,7 +216,9 @@
         unused.length?add('menu-pick-service','','Add a service','Add a service from your vision'):'';
       const extras=section('Add-ons',addons.map(o=>card(o,vision,true)).join('')+add('menu-add-extra','','Add an add-on','Add an add-on'),addons.length);
       const savedSets=sets.length?section('Saved packages and bundles',sets.map(o=>card(o,vision,true)).join(''),sets.length):'';
-      const canLock=canFinish && vision.myMenu.canComplete && treatments.some(o=>ready(o) && o.minutes>0 && o.amount!=null) && listed.every(o=>ready(o) && (o.kind!=='treatment'||(o.minutes>0 && o.amount!=null)));
+      // One priced and timed treatment is enough to build; drafts still need finishing (the founder, December 4).
+      const canLock=canFinish && vision.myMenu.canComplete && treatments.some(o=>ready(o) && o.minutes>0 && o.amount!=null) && listed.every(ready);
+      const unpriced=treatments.filter(o=>ready(o) && !(o.minutes>0 && o.amount!=null));
       // What still stands between her and a finished menu, named, with the way to it (the founder, December 4).
       const blocker=canLock?null:listed.find(o=>!ready(o))||listed.find(o=>o.kind==='treatment'&&!(o.minutes>0&&o.amount!=null));
       let hint='';
@@ -227,6 +229,11 @@
         hint='<button type="button" class="tm-lock-hint" id="tm-lock-hint" data-v-action="'+act+'" data-v-id="'+e(blocker.id)+'"><span>'+e(text)+'</span><b>'+(act==='menu-set-price'?'Set price':'Open')+' ›</b></button>';
       }
       else if(!canLock)hint='<p class="tm-lock-hint" id="tm-lock-hint">Save a treatment with a price and visit time to complete your menu.</p>';
+      // Ready to build, with something still unpriced: said once, quietly, and it opens that treatment.
+      else if(unpriced.length){
+        const first=unpriced[0], names=unpriced.map(o=>o.label||'A treatment'), list=names.length>1?names.slice(0,-1).join(', ')+' and '+names[names.length-1]:names[0];
+        hint='<button type="button" class="tm-lock-hint is-note" data-v-action="'+(first.amount==null?'menu-set-price':'edit-offering')+'" data-v-id="'+e(first.id)+'"><span>'+e(list+(names.length>1?' have':' has')+' no price yet, so '+(names.length>1?'they stay':'it stays')+' out of your numbers.')+'</span><b>'+(first.amount==null?'Set price':'Open')+' ›</b></button>';
+      }
       return '<div class="mmv-content tm-menu tm-studio tm-bound vf-editing"><div class="vf-binding">'+c.emberSeal(false,'menu-done','Complete and lock my menu',!canLock,canLock?'':'tm-lock-hint')+'<div class="tm-sheet">'+plate(host.canWrite())+cats+quickAdd+extras+savedSets+'</div></div>'+'<div class="mm-vision-dock vf-build-dock'+(hint?' has-hint':'')+'">'+hint+c.buildButton('Build my menu','menu-done',!canLock,canLock?'':'tm-lock-hint')+'</div>'+'</div>';
     }
     function render(raw){

@@ -1,6 +1,6 @@
 // Build 101: My Menu says what stops it from being built (the founder, December 4: "I can't build my menu and it's
-// not locked"). A treatment without a price and a visit time is named, the reason opens it, and the reason is never
-// under the button. Real engine and customer UI.
+// not locked"). Build 102 ("still happening!"): a treatment without a price no longer stops it. It is named in a quiet
+// note that opens it, the note is never under the button, and Money leaves it out. Real engine and customer UI.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -34,9 +34,9 @@ async function check(browser, width, fx) {
     await page.locator('.c-nav button:has-text("My Menu")').first().click();
     const build=page.locator('.vf-build-dock [data-v-action=menu-done]');
     await build.waitFor();
-    assert.ok(await build.isDisabled(),'it cannot be built yet');
+    assert.ok(!await build.isDisabled(),'one priced treatment is enough to build');
     const hint=page.locator('.vf-build-dock .tm-lock-hint');
-    assert.match(await hint.innerText(),/Add a price and a visit time to Glownar to build your menu\.[\s\S]*Set price/);
+    assert.match(await hint.innerText(),/Glownar has no price yet, so it stays out of your numbers\.[\s\S]*Set price/);
     // The reason sits above the button, never under it.
     const h=await hint.boundingBox(), b=await build.boundingBox();
     assert.ok(h.y+h.height<=b.y+1,'the reason is above the button');
@@ -44,8 +44,15 @@ async function check(browser, width, fx) {
     await hint.click();
     await page.locator('.c-layer.is-open').last().waitFor();
     assert.match(await page.locator('.c-layer.is-open').last().innerText(),/Glownar/);
+    await page.keyboard.press('Escape');
+    await page.locator('.c-layer.is-open').waitFor({state:'detached'}).catch(()=>{});
+    // Build my menu locks it; Money counts only what has a price.
+    await page.locator('.vf-build-dock [data-v-action=menu-done]').click();
+    await page.waitForFunction(()=>MMCompanionHost.guide().vision.myMenu.locked);
+    const counted=await page.evaluate(()=>{const v=MMCompanionHost.guide().money.verified.visit;return (v.draft||v).treatments.map(r=>r.name);});
+    assert.ok(!counted.includes('Glownar') && counted.includes('Classic Facial'), counted.join(', '));
     assert.deepEqual(errors,[]);
-    console.log(width+' px passed: the reason names Glownar, sits above the button and opens it.');
+    console.log(width+' px passed: builds with Glownar unpriced; the note names it, sits above the button and opens it; Money leaves it out.');
   }finally{await page.close()}
 }
 (async()=>{

@@ -1,5 +1,12 @@
 # Handoff log
 
+## Build 102 · Claude: Build my menu with a treatment still unpriced
+
+The founder, December 4, after Build 101 ("still happening!"): he wants to build his menu with Glownar unpriced. The engine already allowed it (`completeMenu` needs a saved vision and a treatment; the visit part and Profits leave an unpriced treatment out), so only the screen rule changed.
+
+- `public/companion/treatment-menu.js` (ChatGPT's, taken and released): `canLock` needs one ready treatment with price and time and every item ready (no drafts); an unpriced or untimed treatment no longer blocks. When some remain, a quiet note above the button names them and opens the first.
+- `menu-finish.css`: the note style. `tests/browser/menu-lock-hint.cjs` now builds with Glownar unpriced and checks Money leaves it out. Register: E-69.
+
 ## Build 101 · Claude: My Menu says what stops it from being built
 
 The founder, December 4, on a screenshot: "I can't build my menu and it's not locked". His menu had a priced facial and a treatment (Glownar) with no price and no time. The lock rule in `treatment-menu.js` needs every listed treatment priced and timed; the hint said "Save a treatment with a price and visit time" (wrong for him) and sat behind the dimmed dock button.

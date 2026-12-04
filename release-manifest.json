@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 102,
+      "date": "2026-12-04",
+      "by": "Claude",
+      "title": "Build my menu with a treatment still unpriced",
+      "review": "founder",
+      "engine": "1.8.14",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Build my menu works as soon as one treatment has a price and a visit time. A treatment still without them stays on the menu with Set price, and a quiet note above the button names it: \"Glownar has no price yet, so it stays out of your numbers. Set price ›\". Money and Profits leave it out until it has both.",
+        "A treatment left in draft still needs finishing first, and the card above the button says which one."
+      ],
+      "toTest": [
+        "My Menu with Glownar unpriced: tap Build my menu. It locks. Money shows your priced treatments only. Later, set Glownar's price and time and it joins your numbers."
+      ],
+      "known": [
+        "My Menu still has two Embers when unlocked. Waiting on the founder.",
+        "Save and sync my plan is still removed for testing (Build 94)."
+      ]
+    },
+    {
       "build": 101,
       "date": "2026-12-04",
       "by": "Claude",
