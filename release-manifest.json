@@ -16,6 +16,26 @@
   },
   "builds": [
     {
+      "build": 100,
+      "date": "2026-12-04",
+      "by": "Claude",
+      "title": "One Ember on the unlocked vision, and Done",
+      "review": "founder",
+      "engine": "1.8.14",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "My service vision, unlocked to edit: one Ember only, the one at the top with the open lock. The button at the bottom is now \"Done ✓\" with no second Ember; it locks the vision again, as before."
+      ],
+      "toTest": [
+        "Services: open your vision, tap the Ember to unlock it, check there is one Ember on screen, then tap Done ✓. Your vision locks again."
+      ],
+      "known": [
+        "My Menu has the same pair (an Ember at the top and \"Build my menu\" with an Ember at the bottom). Not changed: say if you want it the same.",
+        "Save and sync my plan is still removed for testing (Build 94)."
+      ]
+    },
+    {
       "build": 99,
       "date": "2026-12-04",
       "by": "Claude",

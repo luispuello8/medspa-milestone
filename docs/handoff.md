@@ -1,5 +1,12 @@
 # Handoff log
 
+## Build 100 · Claude: one Ember on the unlocked vision, and Done
+
+The founder, December 4, on a screenshot of the unlocked vision: "this has to be one icon here and it has to Finish or Done with check". The top Ember seal and the dock button both locked the vision, each with an Ember.
+
+- `public/companion/facial-draft.js` (ChatGPT's, taken and released): in the editing state the dock button is "Done ✓" (`.mm-done`, same action `finish-service-vision`, aria-label "Done, lock my vision"), no Ember image. The first-time "Complete my vision" button is unchanged (no seal shows there). `candle-01.css` one rule; `companion.html` versions 100.
+- Not changed: My Menu has the same pair (seal and "Build my menu"); waiting on the founder.
+
 ## Build 99 · Claude: a way back from "I own this"
 
 ChatGPT's review of Build 98 asked whether she can move an item back once the 4 second Undo is gone. She could not from Money (owned rows had no button), so this adds it.

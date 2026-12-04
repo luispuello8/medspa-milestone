@@ -102,7 +102,7 @@
     if(finished)return '<div class="mmv-content fa-menu fa-cart fa-finished mm-review'+(editing?' vf-editing':'')+'">'+
       (editing?'<div class="vf-binding"><button class="vf-back" type="button" data-v-action="define" aria-label="Back to service selection">‹</button>'+seal+header+'</div>':header)+
       '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Saved service list">'+blocks+extra+notes+
-      (usesIllustration?'<small class="fa-pick-caption">Pictures show the type of product, not the product itself.</small>':'')+'</section>'+(locked?'':'<button type="button" class="mm-edit-services" data-v-action="define">+ Add or edit services</button>')+'</div>'+(editing?'<div class="mm-vision-dock vf-build-dock">'+c.buildButton('Build my vision','finish-service-vision')+'</div>':handoff)+'</div>';
+      (usesIllustration?'<small class="fa-pick-caption">Pictures show the type of product, not the product itself.</small>':'')+'</section>'+(locked?'':'<button type="button" class="mm-edit-services" data-v-action="define">+ Add or edit services</button>')+'</div>'+(editing?'<div class="mm-vision-dock vf-build-dock"><button type="button" class="mm-menu-forward mm-done" data-v-action="finish-service-vision" aria-label="Done, lock my vision"><span>Done ✓</span></button></div>':handoff)+'</div>';
     return '<div class="mmv-content fa-menu fa-cart mm-review">'+header+
       '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Your vision">'+
       (blocks||'<p>Choose the first service you want to offer.</p>')+extra+
