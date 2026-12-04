@@ -42,7 +42,7 @@
     const write=ui.host.canWrite(), per=monthly?'/mo':'', yearly=l.per==='year';
     const canInline=write&&inlineOk(l.id), open=editing.has(l.id);
     const edit=!write||l.status==='owned'?'':canInline?'<button type="button" class="ml-edit" data-cx="editRow" data-id="'+esc(l.id)+'">'+(open?'Close':l.status==='missing'?'Add amount':'Edit')+'</button>':'<button type="button" class="ml-edit" data-cx="ledgerItem" data-id="'+esc(l.id)+'">'+(l.status==='missing'?'Add amount':'Edit')+'</button>';
-    const form=canInline&&open?inlineForm(l.id,'cost',(yearly?'Yearly amount for ':monthly?'Monthly amount for ':'Amount for ')+l.label,yearly?'/yr':monthly?'/mo':'',l.status==='mine'?(yearly&&l.amount!=null?Math.round(l.amount*1200)/100:l.amount):null):'';
+    const form=canInline&&open?inlineForm(l.id,'cost',(yearly?'Yearly amount for ':monthly?'Monthly amount for ':'Amount for ')+l.label,yearly?'/yr':monthly?'/mo':'',l.status==='mine'?(yearly?l.billed:l.amount):null):'';
     return '<div class="ml-row is-'+l.status+'" data-row="'+esc(l.id)+'"><i style="background:'+color+'"></i><span class="ml-row-text"><strong>'+esc(l.label)+'</strong><small>'+sub(l)+'</small></span><b>'+esc(figure(l,per))+'</b>'+edit+form+'</div>';
   }
   function cta(text,actions){return '<section class="ml-cta"><p>'+esc(text)+'</p><div>'+actions+'</div></section>';}
@@ -80,16 +80,21 @@
   function profitsHero(pf){
     const split=[['supplies','#c39a75'],['bills','#ab6579'],['profit','#4d7358']].map(([key,color])=>({amount:(pf.split.find(s=>s.key===key)||{}).amount||0,color}));
     let head,line='';
-    if(pf.state!=='ready')head=pf.state==='none'?'Add treatments in My Menu':'Add consumables to see your break-even';
+    if(pf.state==='none')head='Add treatments in My Menu';
+    else if(pf.state==='incomplete'){
+      const names=pf.treatments.filter(r=>r.weight>0&&r.supplies===null).map(r=>r.name);
+      head='Add supply costs to finish your estimate';
+      line=whole(pf.revenue)+'/mo estimated revenue · Supply cost needed for '+names.join(', ');
+    }
     else if(pf.fixedMonthly===null)head='Add a monthly bill to see your break-even';
     else if(pf.breakEvenPerWeek===null)head='At these prices, visits do not cover your bills';
     else head=pf.breakEvenPerWeek+' patient'+(pf.breakEvenPerWeek===1?'':'s')+' / wk to break even';
-    if(pf.state==='ready'&&pf.fixedMonthly!==null)line='Covers '+whole(pf.fixedMonthly)+'/mo bills'+(pf.fixedEstimated?' est.':'')+' · At '+pf.perWeek+' patient'+(pf.perWeek===1?'':'s')+'/wk: '+(pf.profit>=0?'+':'-')+whole(Math.abs(pf.profit))+'/mo est. profit';
+    if(pf.state==='ready'&&pf.fixedMonthly!==null)line='Monthly bills '+whole(pf.fixedMonthly)+(pf.fixedEstimated?' est.':'')+' · At '+pf.perWeek+' patient'+(pf.perWeek===1?'':'s')+'/wk: '+(pf.profit>=0?'+':'-')+whole(Math.abs(pf.profit))+'/mo est. profit';
     const more=pf.fixedMissing?pf.fixedMissing+' monthly bill'+(pf.fixedMissing===1?'':'s')+' still to add, so your break-even may rise.':'';
     return donut(split)+'<div><span class="ml-eyebrow">Profits</span><h2>'+esc(head)+'</h2>'+(line?'<p>'+esc(line)+'</p>':'')+(more?'<p class="ml-counts">'+esc(more)+'</p>':'')+'</div>';
   }
   function leavesText(r){return r.leaves===null?'Add consumables':'Leaves '+currency(r.leaves)+'/visit'+(r.suppliesStatus==='estimate'?' est.':'');}
-  function weekText(pf){return pf.state==='ready'?'About '+pf.hoursPerWeek+' hrs/wk'+(pf.profit!==null?' · '+(pf.profit>=0?'+':'-')+whole(Math.abs(pf.profit))+'/mo est. profit':''):'';}
+  function weekText(pf){return pf.hoursPerWeek!==null?'About '+pf.hoursPerWeek+' hrs/wk'+(pf.profit!==null?' · '+(pf.profit>=0?'+':'-')+whole(Math.abs(pf.profit))+'/mo est. profit':''):'';}
   function profits(g){
     const pf=profitsData(g), write=ui.host.canWrite();
     if(pf.state==='none')return '<section><div class="ml-summary" id="pf-hero">'+profitsHero(pf)+'</div><p>Add a treatment with a price and a time in My Menu, and Profits shows how many patients cover your bills.</p>'+cta('Your menu is where prices start','<button class="cx-button primary" data-act="tab" data-v="myMenu">Open My Menu →</button>')+'</section>';
@@ -97,7 +102,11 @@
     const cards=pf.treatments.map(r=>{
       const l={status:r.suppliesStatus,amount:r.supplies,source:r.source,note:'',neededFor:[],remaining:null};
       const price=r.priceEditable?'<label>Price <span>$</span><input type="number" data-pf="amount" data-offer="'+esc(r.id)+'" min="0" max="100000" step="1" inputmode="decimal" value="'+esc(r.price)+'"'+(write?'':' disabled')+'></label>':'<span class="pf-fixed">Price '+esc(currency(r.price))+' a visit · series</span>';
-      return '<div class="pf-card"><div class="pf-top"><strong>'+esc(r.name)+'</strong><b data-leaves-for="'+esc(r.id)+'">'+esc(leavesText(r))+'</b></div><small>Consumables · '+(r.supplies===null?'Add in Monthly':esc(currency(r.supplies))+'/visit'+(r.suppliesStatus==='estimate'?' est. · Auto-estimated':' · Your figure'))+'</small><div class="pf-controls">'+price+'<label>Time <input type="number" data-pf="minutes" data-offer="'+esc(r.id)+'" min="5" max="480" step="5" inputmode="numeric" value="'+esc(r.minutes)+'"'+(write?'':' disabled')+'><span>min</span></label></div></div>';
+      const openSupply=r.supplies===null||editing.has('supply:'+r.id);
+      const supplyForm=write&&openSupply?inlineForm(r.id,'supply','Supply cost per visit for '+r.name,'/visit',r.suppliesStatus==='mine'?r.supplies:null):'';
+      const edit=write&&r.supplies!==null?' <button type="button" class="ml-link" data-cx="editRow" data-id="supply:'+esc(r.id)+'">'+(openSupply?'Close':'Edit')+'</button>':'';
+      const supplyFigure=r.supplies===null?'Supply cost per visit':'Supply cost · '+esc(figure(l,'/visit'))+' · '+sub(l);
+      return '<div class="pf-card"><div class="pf-top"><strong>'+esc(r.name)+'</strong><b data-leaves-for="'+esc(r.id)+'">'+esc(leavesText(r))+'</b></div><small>'+supplyFigure+edit+'</small>'+supplyForm+'<div class="pf-controls">'+price+'<label>Time <input type="number" data-pf="minutes" data-offer="'+esc(r.id)+'" min="5" max="480" step="5" inputmode="numeric" value="'+esc(r.minutes)+'"'+(write?'':' disabled')+'><span>min</span></label></div></div>';
     }).join('');
     // Her expected mix (ChatGPT's visit-mix sheet) still sets the mix Profits uses.
     const mix='<p class="ml-counts">'+(pf.even?(pf.treatments.length>1?'An even mix of your treatments. ':''):'Using your expected mix of visits. ')+(write?'<button type="button" class="ml-link" data-act="opening-visits">Set your expected visit mix</button>':'')+'</p>';

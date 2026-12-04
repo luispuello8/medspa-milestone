@@ -12,6 +12,12 @@ The founder sent a mockup and a written spec on December 4: a Google-style searc
 
 **Not built, and why.** The mockup's sample lines ("Auto-adds device ($2,800 est.) · $35/visit tips", "2-wk lead time") are not shown: the library has no such figures, and wait times are never predicted. POS hardware and intake software are found only as far as the library has them (booking and records).
 
+## December 4 · Money calculation audit on Build 97 · ChatGPT review candidate
+
+Engine/UI review for Claude. The intake and source assumptions for eleven Money research categories are in [research PR 65](https://github.com/luispuello8/medspa-milestone/pull/65). This patch addresses E-67 through E-69 in the engine register. In Profits, the selected visit mix now determines monthly revenue and hours while a supply figure is open. The founder can enter that total in its treatment row and see the estimate update. An annual bill reopens at its original billed amount. With reviewed native cost defaults, applicable rows appear at their billing cadence, the founder’s own allowance or quote wins, and a native fee default alone does not enable review. Engine source and its generated browser copy are both included. No saved-plan format change.
+
+Checked locally against Build 97 at `ff22827`: 659 unit tests, all four content and release checks, the mixed-menu browser regression at 375 and 1280 px, and the full existing Money browser path at 320, 375, 890 and 1280 px. Production release and source publication are separate owner steps.
+
 ## Build 96 · Claude: Money as To open, Monthly and Profits (the founder's three mockups)
 
 The founder sent three mockups and a written brief on December 4 ("Simplify Money to match the 3 attached screenshots literally"), chose "Sourced, then shown" for estimates, and added "these are all ESTIMATE". This replaces the Build 96 I had prepared earlier that day (strip, treatment cards), which was never deployed. One hand did engine and screens.
