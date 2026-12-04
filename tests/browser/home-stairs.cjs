@@ -103,6 +103,14 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
       assert.doesNotMatch(variants[1],/still need|safety/i);
       assert.equal(await page.locator('.hs-pillar.is-done').count(),4);
       await shot('Card-7-Blueprint');
+      await page.locator('.th-blueprint [data-cx=blueprint]').click();
+      const preview=page.locator('.c-layer.is-open').last();
+      await preview.getByRole('button',{name:'Download PDF'}).waitFor();
+      const download=page.waitForEvent('download');
+      await preview.getByRole('button',{name:'Download PDF'}).click();
+      const pdf=await download;
+      assert.equal(pdf.suggestedFilename(),'launch-blueprint.pdf');
+      assert.equal(fs.readFileSync(await pdf.path()).subarray(0,5).toString(),'%PDF-');
       assert.deepEqual(errors,[]);console.log(width+'px: chapter glide, zero-pixel shift, queue, focus, deep link, review and quote passed');
       await page.close();
     }

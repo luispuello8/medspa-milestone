@@ -206,10 +206,12 @@
     // A finished menu she has reopened: the projection is paused and her review is read against the menu as locked.
     const asLocked = out.state === 'editing' ? projection(c, guide, t, monthly, true) : null;
     const paused = !!asLocked && (t.obj(t.obj(c.progress).blanks).menu_reopened === 'yes' || done.rev === revOf(asLocked));
-    const rev = revOf(paused ? asLocked : out);
-    // There is something to review once her Money holds at least one number: a cost with an amount, or what she can invest.
+    const reviewVisit = paused ? asLocked : out;
+    const rev = revOf(reviewVisit);
+    // A known contribution also qualifies. Use the same menu snapshot as the review fingerprint during edits.
     const hasNumber = l => l.amount !== null && l.state !== 'credited';
-    const something = t.arr(setup.groups).some(g => g.lines.some(hasNumber)) || fixedLines.some(hasNumber) || typeof money.capital === 'number';
+    const knownContribution = reviewVisit.state === 'ready' && reviewVisit.treatments.some(row => Number.isFinite(row.leaves));
+    const something = knownContribution || t.arr(setup.groups).some(g => g.lines.some(hasNumber)) || fixedLines.some(hasNumber) || typeof money.capital === 'number';
     const current = something && done.rev === rev;
     money.review = { rev: rev, reviewedOn: done.on || '', current: current, stale: !!done.rev && done.rev !== rev, canReview: something && !paused,
       paused: paused, message: paused && !current ? MESSAGES.paused : '' };

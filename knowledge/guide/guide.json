@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-03.guide.26",
+  "id": "2026-12-04.guide.27",
   "reviewBy": "2027-05-29",
   "areas": [
     {
@@ -3562,6 +3562,16 @@
     }
   ],
   "connect": {
+    "today": {
+      "services": "Pick the treatments you plan to offer first. Everything else filters from this list.",
+      "steps": {
+        "step:sup-apply": "Check which documents this supplier asks for."
+      },
+      "quote": "Add your {expense} quote to update your opening costs.",
+      "blueprint": "Your Blueprint brings together your menu, budget and launch steps.",
+      "openDetail": "{count} detail still needs your input.",
+      "openDetails": "{count} details still need your input."
+    },
     "ledger": {
       "rings": [
         {

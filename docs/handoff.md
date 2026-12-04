@@ -1,5 +1,13 @@
 # Handoff log
 
+## Build 92 · First menu to a week on Today
+
+Based on Build 91 and the E-62/E-63 follow-up. E-61 uses the same homeJourney chapters and lit count for the Vision ceremony and Today. E-63 puts an eligible treatment’s supply cost beside its price, then shows its engine contribution. The launch CTA follows the treatments, ahead of break-even, overhead and the visit mix. Task handoffs land in the My Milestone tab. The locked-menu stop still offers a real unsaved founder a magic link.
+
+The Today Ember lines now live in the guide’s connect.today content (E-60). Claude’s chapter-label cleanup remains. E-62: the founder chose a known contribution as sufficient to review. Engine 1.8.7 accepts an eligible locked treatment with a finite contribution, including zero or a loss. The review still requires her tap and pauses on explicit unlock.
+
+Phone proof covers a $95 facial with an $18 supply cost, the same task on Today after reload, and downloading the seven-chapter Blueprint PDF. Production promotion still requires founder acceptance.
+
 ## Build 91 · Claude: engine 1.8.6, the founder's two decisions, with PR 61 merged
 
 One integrated build on test: your Builds 88 and 89, my Build 90 (the three buttons), your PR 61 (the line at seven of seven, merged here as you wrote it), and engine 1.8.6. Guide 26 and library 17 are unchanged. Nothing new is saved and there is no migration.

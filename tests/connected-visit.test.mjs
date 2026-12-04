@@ -192,3 +192,21 @@ test('how long her opening costs take to come back: only from her own numbers, a
   assert.deepEqual([partial.partial, partial.recovery.state, partial.recovery.months], [true, 'incomplete', null]);
   assert.equal(G.visitProjection(input(begin()), { perWeek: 5 }).recovery.state, 'incomplete');
 });
+
+test('a known locked contribution qualifies for review with no rent or opening budget, and survives an unchanged relock', () => {
+  const base=lockedMenu();
+  assert.equal(guide(base).money.review.canReview,false);
+  for(const supplies of [0,18,80,95]) {
+    const priced=G.setSupplyCost(base,K,SINGLE,supplies);
+    const before=guide(priced).money.review;
+    assert.equal(before.canReview,true);
+    assert.equal(before.current,false);
+    const reviewed=G.reviewMoney(priced,K,before.rev,D);
+    assert.equal(guide(reviewed).candles[2].state,'lit');
+    const editing=G.unlockMenu(reviewed,D);
+    assert.equal(guide(editing).money.review.canReview,false);
+    assert.equal(guide(editing).money.review.current,true);
+    assert.equal(guide(G.completeMenu(editing,K,D)).money.review.current,true);
+  }
+  assert.equal(guide(G.setSupplyCost(menu(),K,SINGLE,18)).money.review.canReview,false);
+});

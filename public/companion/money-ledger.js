@@ -34,12 +34,26 @@
   }
   document.addEventListener('toggle',e=>{const key=e.target.dataset?.ledgerGroup;if(!key||!e.target.isConnected)return;if(e.target.open)expanded.add(key);else expanded.delete(key)},true);
   ui.actions.moneyPane=id=>{if(!panes[id])return;pane=id;ui.host.refresh();document.querySelector('.ml-tabs [aria-pressed=true]')?.focus({preventScroll:true})};
+  document.addEventListener('submit', event=>{
+    const form=event.target;
+    if (!form.matches('.om-supply')) return;
+    event.preventDefault();
+    if (!ui.host.canWrite() || !form.reportValidity()) return;
+    const visit=ui.guide().money.verified.visit;
+    const id=form.dataset.offer;
+    const item=visit.treatments?.find(row=>row.id===id);
+    if (visit.state==='ready' && item && item.supplies==null) {
+      ui.host.saveOpeningVisitEntries([{id:item.id,cost:form.elements.supply.value}],ui.host.openingVisitEntries().period);
+    }
+    ui.host.refresh();
+    const result=Array.from(document.querySelectorAll('[data-result-for]')).find(el=>el.dataset.resultFor===id);
+    (result || document.querySelector('#om-heading'))?.focus();
+  });
   ui.actions.menuNumbers=()=>{pane='menu';ui.host.showTab('money')};
   ui.money=g=>{
     const receipts=g.money.verified.receipts;
     return '<article class="ml-money"><header><h1>Money</h1>'+button('Receipts ('+receipts.length+') ›','receipts')+'</header><div class="ml-tabs" role="group" aria-label="Money views">'+Object.entries(panes).map(([id,name])=>'<button data-cx="moneyPane" data-id="'+id+'" aria-pressed="'+(id===pane)+'">'+name+'</button>').join('')+'</div>'+
-      (pane==='menu' && g.vision.myMenu.locked?ui.practiceLink(g):'')+
-      (pane==='menu'?window.MMOpeningMoney.render(g.money.verified.visit,esc,currency,g.vision.saved):ledger(g))+
+      (pane==='menu'?window.MMOpeningMoney.render(g.money.verified.visit,esc,currency,g.vision.saved,ui.host.canWrite(),g.vision.myMenu.locked?ui.practiceLink(g):''):ledger(g))+
       (pane==='setup'?'<button class="ml-secondary" data-act="plan-capital">Opening budget · '+(g.money.capital===null?'Add amount':esc(currency(g.money.capital)))+'</button><button class="ml-secondary" data-act="tab" data-v="build">Opening purchases ›</button>':'')+
       (pane!=='menu'?button(pane==='setup'?'Add an opening cost':'Add a monthly bill','newLedgerCost',pane):'')+ui.review(g.money.review)+'</article>';
   };

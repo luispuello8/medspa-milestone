@@ -58,10 +58,9 @@
   const completed=g=>g.completedSteps.length?'<details class="cx-card cx-done"><summary>Completed &amp; credited steps'+(g.foundation.creditedCount?' ('+esc(g.foundation.creditedCount)+' from Foundation)':'')+'</summary>'+g.completedSteps.map(i=>row(i,g,{all:true})).join('')+'</details>':'';
   const quiet=(label,tab)=>'<button type="button" data-cx="tab" data-id="'+tab+'">'+esc(label)+'</button>';
   // No picture header here (the founder, December 3): a phone has little room, and the tab already says where she is.
-  // The title stays for screen readers.
-  ui.screens.milestone=g=>ui.page('<h1 class="cx-screen-title">My Milestone</h1>'+
+  ui.screens.milestone=g=>ui.page('<h1>My Milestone</h1>'+
     '<div class="cx-segments"><button data-cx="pane" data-id="roadmap" aria-pressed="'+(pane==='roadmap')+'">Launch milestones</button><button data-cx="pane" data-id="safety" aria-pressed="'+(pane==='safety')+'">Service Safety</button></div>'+
-    (pane==='safety'?ui.safety(g):tiles(g)+list(g)+completed(g))+'<div class="cx-quiet">'+quiet('My Practice','practice')+quiet('Milestone journey','journey')+'</div>');
+    (pane==='safety'?ui.safety(g):tiles(g)+(tileId?'':ui.practiceWeek(g))+list(g)+completed(g))+'<div class="cx-quiet">'+quiet('Practice profile','practice')+quiet('Milestone journey','journey')+'</div>');
   /* The Launch Blueprint card. It sits on Today, as what her candles lead to. */
   ui.blueprintCard=g=>'<section class="cx-blueprint"><h2>Launch Blueprint</h2><p>'+(g.blueprint.ready?'Your current opening plan is ready.':'Your opening plan so far, including the details still to fill in.')+'</p>'+button('Preview my Blueprint','blueprint')+'</section>';
   ui.openLaunchTile = id => {
@@ -85,7 +84,7 @@
   ui.actions.candle=id=>{
     ui.host.showTab(id==='menu'?'myMenu':id);
   };
-  ui.review=r=>'<section class="cx-review"><h2>Review my numbers</h2><p>'+(r.current?'Reviewed '+esc(ui.date(r.reviewedOn))+'.':r.message?esc(r.message):r.stale?'Your figures have changed since your last review.':'Review this version of your costs and menu figures to light your Money candle.')+'</p>'+(r.canReview&&!r.current?button('Mark these numbers reviewed','review',r.rev):'')+'</section>';
+  ui.review=r=>'<section class="cx-review"><h2>Review my numbers</h2><p>'+(r.current?'Reviewed '+esc(ui.date(r.reviewedOn))+'.':r.message?esc(r.message):!r.canReview?'Enter a supply cost for a priced treatment, an opening budget, or a cost in Money to review your numbers.':r.stale?'Your figures have changed since your last review.':'Review this version of your costs and menu figures to light your Money candle.')+'</p>'+(r.canReview&&!r.current?button('Mark these numbers reviewed','review',r.rev):!r.current&&!r.canReview&&!r.paused&&ui.host.canWrite()?'<button class="cx-button" data-act="plan-capital">Add opening budget</button>':'')+'</section>';
   ui.actions.review=rev=>{
     if(!ui.host.canWrite())return;
     const r=ui.guide().money.review;

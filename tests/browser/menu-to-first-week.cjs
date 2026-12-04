@@ -16,7 +16,7 @@ const filled = async (button, name) => {
   const root = path.resolve(__dirname, '../../public');
   const browser = await chromium.launch({ channel: 'chrome' });
   try {
-    for (const width of [320, 390, 1280]) {
+    for (const width of [320, 375, 390, 1280]) {
       const page = await browser.newPage({ viewport: { width, height: 844 }, reducedMotion: 'reduce' });
       page.setDefaultTimeout(6000);
       const errors = [];
@@ -55,6 +55,8 @@ const filled = async (button, name) => {
       await page.locator('.mmv-vision-pill').click();
       if (!await page.locator('[data-v-action=finish-service-vision]').count()) await page.getByRole('button', {name:'Build My Vision', exact:true}).click();
       await page.locator('[data-v-action=finish-service-vision]').last().click();
+      const count=await page.evaluate(()=>MMCompanionHost.guide().homeJourney.lit);
+      assert.equal(await page.locator('.mmc-road-count').innerText(),count+' of 7 candles lit');
       await page.getByRole('button', {name:'Continue to My Menu'}).click();
       await filled(page.getByRole('button', {name: 'Price my first treatment'}), 'Price my first treatment');
       await page.getByRole('button', {name: 'Price my first treatment'}).click();
@@ -64,7 +66,7 @@ const filled = async (button, name) => {
       await drawer.getByRole('button',{name:/Dismiss tip/}).click();
       assert.equal(await drawer.locator('.mm-control-hint').count(),0);
       assert(await drawer.locator('button[type=submit]').evaluate(button=>button===document.activeElement));
-      let plan = f.G.setSupplyCost(f.menu(), f.K, f.SINGLE, 20);
+      let plan = f.G.setSupplyCost(f.menu(f.vision(), {single:95}), f.K, f.SERIES, 20);
       await seed(plan);
       await page.getByRole('button', { name: 'Guide to your plan' }).click();
       await page.getByRole('heading', { name: 'How to use your plan' }).waitFor();
@@ -82,9 +84,20 @@ const filled = async (button, name) => {
       await page.getByRole('button', { name: 'View my numbers in Money' }).click();
       assert.equal(await page.locator('.ml-tabs [aria-pressed=true]').innerText(), 'My Menu');
       assert.match(await page.locator('.om-projection').innerText(), /Classic Facial/);
-      assert.match(await page.locator('.om-projection').innerText(), /\$60/);
-      await page.getByRole('button', { name: /Open My Practice/ }).click();
-      const card = page.locator('.p-practice .lp-bridge');
+      assert.match(await page.locator('.om-projection').innerText(), /\$70/);
+      const supply=page.locator('form.om-supply').first();
+      assert.equal(await page.locator('.om-treatments li').first().locator('.om-contribution strong').innerText(),'$70');
+      assert(await page.locator('.lp-link').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('.om-overhead')) & Node.DOCUMENT_POSITION_FOLLOWING)));
+      assert.equal(await page.locator('.om-overhead').getAttribute('open'),null);
+      await supply.locator('input').fill('18');
+      await supply.getByRole('button',{name:'Save'}).click();
+      assert.match(await page.locator('.om-treatments').innerText(),/\$77/);
+      await page.getByRole('button',{name:'Mark these numbers reviewed'}).click();
+      assert.equal(await page.evaluate(()=>MMCompanionHost.guide().candles[2].state),'lit');
+      await page.getByRole('button', { name: /Open My Milestone/ }).click();
+      assert.equal(await page.locator('nav [aria-current=page]').getAttribute('data-v'),'milestone');
+      await page.getByRole('heading',{name:'My Milestone',exact:true}).waitFor();
+      const card = page.locator('.cx-page .lp-bridge');
       const step = await card.locator('[data-cx=startLaunchWeek]').getAttribute('data-id');
       const title = await card.locator('h2').innerText();
       await filled(card.getByRole('button', { name: 'Add to this week & see it on Today' }), 'Add to this week & see it on Today');
@@ -97,7 +110,7 @@ const filled = async (button, name) => {
       const learned=await page.evaluate(()=>MMCompanionHost.recall('setup:hints').split(' '));
       for(const cue of ['details','first-treatment','menu-unlock'])assert(learned.includes(cue));
       await page.getByRole('button', { name: 'Guide to your plan' }).click();
-      await page.getByRole('button', { name: 'Open My Practice', exact: true }).click();
+      await page.getByRole('button', { name: 'Open My Milestone', exact: true }).click();
       assert.equal(await card.locator('h2').innerText(), title);
       assert.equal(await card.locator('[data-cx=startLaunchWeek]').count(), 0);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
