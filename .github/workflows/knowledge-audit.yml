@@ -1,0 +1,11 @@
+name: Monthly knowledge audit
+on:
+  schedule:
+    - cron: '17 12 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    uses: luispuello8/medspa-milestone/.github/workflows/knowledge-audit.yml@test
