@@ -87,6 +87,20 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
       assert.match(await page.locator('.road-intro').innerText(),/7 of 7/);
       assert.match(await page.locator('.hs-pace').innerText(),/Launch plan complete/);
       assert.match(await page.locator('.th-blueprint.ready').innerText(),/Preview your Blueprint/);
+      const count=await page.evaluate(()=>MMCompanionHost.guide().blueprint.openCount);
+      assert(count>0);
+      const tip=await page.locator('.th-plan .th-ember').innerText();
+      assert(tip.includes(count+(count===1?' detail still needs':' details still need')+' your input.'));
+      assert.doesNotMatch(tip,/safety/i);
+      // Check singular and zero copy independently of the number of missing fields in the fixture.
+      const variants=await page.evaluate(()=>[1,0].map(openCount=>{
+        const g=MMCompanionHost.guide();
+        const el=document.createElement('div');
+        el.innerHTML=MMConnected.today({...g,blueprint:{...g.blueprint,openCount}},'Maya');
+        return el.querySelector('.th-ember').textContent;
+      }));
+      assert.match(variants[0],/1 detail still needs your input/);
+      assert.doesNotMatch(variants[1],/still need|safety/i);
       assert.equal(await page.locator('.hs-pillar.is-done').count(),4);
       await shot('Card-7-Blueprint');
       assert.deepEqual(errors,[]);console.log(width+'px: chapter glide, zero-pixel shift, queue, focus, deep link, review and quote passed');

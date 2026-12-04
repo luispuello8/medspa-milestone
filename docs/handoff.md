@@ -21,6 +21,11 @@
 5. *Saving after the lock.* Locking the menu no longer opens the save prompt by itself; it is offered inside the new card.
 
 Still open from the Build 87 review: E-56 and E-57 wait for the founder, E-59 is your line at seven of seven, E-58 and E-60 are mine.
+## Build 87 review follow-up for the next integrated test build
+
+Working from Build 89, which includes both onboarding refinements. E-56: viewing a locked menu is read-only. During an explicit unlock, pause the projection and keep the previous Money review lit while the amounts and eligible offerings are unchanged. Relocking unchanged restores the menu without a Money review. A change to a Money input asks for one review. E-57: an assigned task in any week gives its chapter an ember. Only current-week and carried tasks belong on Today’s weekly card. Scheduling alone leaves the recommended Start in place. A started wait or completed task counts as work begun. Claude owns these engine changes and their regression checks.
+
+E-59: Today names the menu, budget and launch steps. When the Blueprint has open lines, Ember shows the exact count supplied by the engine. Seven lit chapters celebrate launch progress. This UI change leaves preview eligibility and PDF content as they are. Fold this patch into the next integrated test build.
 
 ## Build 89 · First-use control hints
 

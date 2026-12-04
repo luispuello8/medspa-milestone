@@ -23,7 +23,9 @@
     let tip='';
     if (g.homeJourney.lit===7) {
       body='<div class="th-next"><small>My launch plan · This week</small><h2>✓ All launch steps complete</h2></div>';
-      tip='Your Blueprint reflects your locked menu, quotes, and safety steps.';
+      const count=g.blueprint.openCount;
+      tip='Your Blueprint brings together your menu, budget and launch steps.';
+      if (count>0) tip+=' '+count+(count===1?' detail still needs':' details still need')+' your input.';
     } else if (open.length) {
       body = '<header><h2><small>My launch plan</small> · This week</h2><span>'+esc(ui.host.fmt(d.weekOf,'short')+' – '+ui.host.fmt(d.weekEnd,'short'))+'</span></header><div class="th-rows">'+open.slice(0,3).map(i=>scheduledRow(i,g.calendar.events)).join('')+'</div>';
       if (open.length>3) body+='<button class="th-more" data-act="week-plan">View all '+open.length+' tasks ›</button>';
@@ -63,5 +65,5 @@
   }
   ui.actions.dismissInstall=()=>{ui.host.keep('install:dismissed',true);ui.host.refresh()};
   ui.today = (g,greeting) => '<div class="th-home">'+statusStrip(g,greeting)+staircase(g)+schedule(g)+
-    '<section class="th-blueprint '+(g.homeJourney.lit===7?'ready':'')+'"><div><h2>Your Launch Blueprint (PDF)</h2><p>'+(g.homeJourney.lit===7?'Launch plan complete':'Auto-builds as your candles light')+'</p>'+installTip(g)+'</div><button data-cx="blueprint" aria-label="Preview your Launch Blueprint">'+(g.homeJourney.lit===7?'Preview your Blueprint →':'Preview →')+'</button></section></div>';
+    '<section class="th-blueprint '+(g.homeJourney.lit===7?'ready':'')+'"><div><h2>Your Launch Blueprint (PDF)</h2><p>'+(g.homeJourney.lit===7?'Your seven launch chapters are lit':'Auto-builds as your candles light')+'</p>'+installTip(g)+'</div><button data-cx="blueprint" aria-label="Preview your Launch Blueprint">'+(g.homeJourney.lit===7?'Preview your Blueprint →':'Preview →')+'</button></section></div>';
 })(window.MMConnected);
