@@ -16,6 +16,33 @@
   },
   "builds": [
     {
+      "build": 91,
+      "date": "2026-12-04",
+      "by": "Claude",
+      "title": "Money keeps its light while you edit your menu",
+      "review": "founder",
+      "engine": "1.8.6",
+      "guide": "2026-12-03.guide.26",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Unlocking My Menu to edit no longer turns Money dark. Today shows 2 of 7 with one review, your menu. Your numbers are paused, not lost. Lock your menu again with the same prices and Today is back at 3 of 7 at once.",
+        "Change a price, a supply cost or which treatments count, and Money asks you to review your numbers once, after you lock your menu. Your quotes and receipts stay where they are throughout.",
+        "A small flame on a launch chapter now means you have scheduled work there, for any week on your calendar. The task shows on Today when its week arrives. Start stays where it was until you begin the work.",
+        "At 7 of 7, Ember says what your Blueprint brings together, and how many details still need you when some do (ChatGPT).",
+        "Everything from Builds 88, 89 and 90 is here: the guided route from My Vision to your first launch week, and its three plum buttons."
+      ],
+      "toTest": [
+        "Light Services, My Menu and Money. Unlock My Menu and open Today: 2 of 7, Money still lit, 1 to review. Lock your menu again: 3 of 7.",
+        "Unlock My Menu, change a price and lock it. Money asks for one review. Review your numbers and Today is back at 3 of 7.",
+        "In My Milestone, put a Vendors step on next week. On Today, Vendors has a small flame, the step is not on this week's card, and Start has not moved."
+      ],
+      "known": [
+        "While your menu is open and a number has changed, Money says to finish editing your menu before you review.",
+        "The closing screen of My Vision can say 2 of 7 candles lit while Today says 1 of 7. It still counts the earlier seven-step road. Noted for ChatGPT.",
+        "The guide says My Practice. The bottom bar says My Milestone. My Practice opens from the buttons."
+      ]
+    },
+    {
       "build": 90,
       "date": "2026-12-04",
       "by": "Claude",

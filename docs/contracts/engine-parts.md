@@ -1,6 +1,6 @@
 # The engine's parts: what each one gives, and how to add one
 
-**December 3, 2026 · engine 1.8.5 · plan format 8 · built, tested, on `test` as an engine-only build.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
+**December 4, 2026 · engine 1.8.6 · plan format 8 · built, tested, on `test` as an engine-only build.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
 
 ## 1. The idea in five lines
 
@@ -110,6 +110,8 @@ Something on her opening list (`need:<id>`) is still bought, quoted and paid wit
 ### 3.2 `visit`: what her finished menu means for her money
 
 **Reads:** `g.money.visit`, `g.money.review`, and `G.visitProjection(input, { perWeek })` for the slider.
+
+**Her review while a finished menu is open (1.8.6).** `g.money.review` is `{ rev, reviewedOn, current, stale, canReview, paused, message }`. Unlocking a menu she had completed pauses the projection (`visit.state` is `editing`) and keeps her review: `rev` names her numbers as they would stand with the menu locked again, so `current` stays true and Money stays lit until a price, a supply cost or a counted treatment really changes. `paused` is true while that menu is open; `canReview` is false then, and `message` is the sentence for the review card ("Finish editing My Menu, then review your numbers."). Locking the menu with the same numbers needs no second review; with changed numbers she reviews once. A menu she is building for the first time is not paused.
 
 | Field | Meaning |
 | --- | --- |
@@ -361,3 +363,5 @@ The rules a part keeps:
 The ledger supplies `money.verified` for evidence-only setup and monthly lines and their receipt history. Its visit projection uses the same eligibility, margin and rounding rules with verified overhead. Calendar confirmation is saved in `plan.ext.calendar`. G.confirmCalendar(plan, knowledge, itemId, start, end) records the dates the founder confirmed in her calendar. G.calendarFile(input, {uid}) exports one event. Rescheduling makes the old confirmation stale.
 
 Today reads `homeJourney` from the candles part. It exposes seven chapters, the number lit, the first unfinished chapter, planning completion and upstream review IDs. Each launch chapter groups the applicable roadmap rows for its tile. UI focus and browsing are navigation preferences.
+
+**The rules, settled in 1.8.6.** A launch chapter is `lit` when its tile is complete and an `ember` when she has work scheduled in it for any week on her calendar, a step carried over, a wait started or a step she finished; steps credited from Foundation light nothing. `begun` is true only for a started wait or a finished step, so scheduling alone never moves `suggested`. `review` lists what she finished and opened again: `services` while her vision is being edited, `menu` while a finished menu is unlocked (the unlock flag, or `money.review.paused`). A first menu is never a review. While a finished menu is open, Money keeps its light, so unlocking alone takes one candle out, not two. The proof is `tests/home-journey.test.mjs`.

@@ -13,6 +13,20 @@
      says why, so a screen never shows a total for something she set aside.
      While she is editing her menu there is no projection at all: `state` is 'editing' and `message` says what to do.
 
+   HER REVIEW WHILE SHE EDITS A MENU SHE HAD FINISHED (engine 1.8.6; the founder, December 4, register E-56)
+     Unlocking her menu pauses the projection and keeps her review. `money.review.rev` then names her numbers as
+     they would stand with her menu locked again, so:
+       - unlocking alone changes nothing: the review stays `current` and Money keeps its light
+       - locking again with the same numbers needs no second review
+       - a price, a supply cost or a treatment that counts differently makes the review `stale`, and she
+         reviews once, after she locks her menu
+     `paused` is true for as long as that menu is open. `canReview` is false then, because a review is always of
+     numbers she can see, and `message` says what to do. Her quotes and receipts are the ledger's and never move.
+     A menu she is building for the first time is not paused: she may review her costs, and finishing the menu
+     changes her numbers, so Money asks once more.
+     "Finished and reopened" is the flag her unlock leaves (`blanks.menu_reopened`, since 1.8.5), or a review on
+     record of exactly these numbers with the menu locked, which also recognises a plan unlocked before the flag.
+
    WORDS
      visits      how many appointments one sale delivers: 1, or the count of a series
      perVisit    what one appointment brings in: the sale divided by its visits
@@ -61,6 +75,7 @@
   const WEEKS_PER_MONTH = 52 / 12;
   const MESSAGES = {
     editing: 'Finish editing My Menu to update your numbers.',
+    paused: 'Finish editing My Menu, then review your numbers.',
     none: 'Finish your menu to see what it takes to cover your costs.',
     incomplete: 'Give a treatment a price and a length to see your numbers.'
   };
@@ -92,11 +107,12 @@
     return { perMonth: Math.ceil(exact - 1e-9), perWeek: Math.ceil(exact / WEEKS_PER_MONTH - 1e-9) };
   }
 
-  function projection(c, guide, t, monthly) {
+  /* `asLocked` reads her menu as if it were locked: what her numbers would be the moment she locks it again. */
+  function projection(c, guide, t, monthly, asLocked) {
     const vision = guide.vision, money = guide.money, slice = t.obj(c.ext.visit), sim = t.obj(c.input.sim);
     const offers = t.arr(vision.offerings), byId = Object.create(null); offers.forEach(o => { byId[o.id] = o; });
     const serviceOf = id => t.arr(vision.services).find(s => s.id === id) || null;
-    const locked = !!(vision.myMenu && vision.myMenu.locked);
+    const locked = asLocked === true || !!(vision.myMenu && vision.myMenu.locked);
     const anyTreatment = offers.some(o => o.kind === 'treatment');
 
     /* Why an offer is not in her opening numbers, or '' when it is. The same test for every kind of offer. */
@@ -185,13 +201,18 @@
     if(money.verified)money.verified.visit=projection(c,guide,t,Object.assign({fixed:money.verified.monthly.total},money.verified.monthly));
     /* Her review of her numbers. `rev` names the numbers as they stand; she reviews that rev; a later change makes
        the review stale and the screen asks her to look again. Opening a screen never reviews anything. */
-    const setup = t.obj(money.setup);
-    const rev = fingerprint([setup.total, setup.unknown, monthly.total, monthly.unknown, money.capital, out.state, out.treatments.map(x => [x.id, x.amount, x.visits, x.supplies]), out.mix ? out.mix.sales.map(x => [x.id, x.sales]) : null]);
-    const done = t.obj(slice.review);
+    const setup = t.obj(money.setup), done = t.obj(slice.review);
+    const revOf = v => fingerprint([setup.total, setup.unknown, monthly.total, monthly.unknown, money.capital, v.state, v.treatments.map(x => [x.id, x.amount, x.visits, x.supplies]), v.mix ? v.mix.sales.map(x => [x.id, x.sales]) : null]);
+    // A finished menu she has reopened: the projection is paused and her review is read against the menu as locked.
+    const asLocked = out.state === 'editing' ? projection(c, guide, t, monthly, true) : null;
+    const paused = !!asLocked && (t.obj(t.obj(c.progress).blanks).menu_reopened === 'yes' || done.rev === revOf(asLocked));
+    const rev = revOf(paused ? asLocked : out);
     // There is something to review once her Money holds at least one number: a cost with an amount, or what she can invest.
     const hasNumber = l => l.amount !== null && l.state !== 'credited';
     const something = t.arr(setup.groups).some(g => g.lines.some(hasNumber)) || fixedLines.some(hasNumber) || typeof money.capital === 'number';
-    money.review = { rev: rev, reviewedOn: done.on || '', current: something && done.rev === rev, stale: !!done.rev && done.rev !== rev, canReview: something };
+    const current = something && done.rev === rev;
+    money.review = { rev: rev, reviewedOn: done.on || '', current: current, stale: !!done.rev && done.rev !== rev, canReview: something && !paused,
+      paused: paused, message: paused && !current ? MESSAGES.paused : '' };
   }
 
   const commands = {

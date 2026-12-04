@@ -13,7 +13,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.8.5'; // 1.8.4: the candle she is on, and the words for Today's candle card (the candles part). 1.8.3: verified cost and menu readings; 1.8.2: Service Safety in two parts, habits by service and credentials listed once (the safety part). 1.8.1: a finished step no longer hides what usually comes before the work after it (the roadmap part). Earlier note: Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
+  var VERSION = '1.8.6'; // 1.8.6: her Money review survives opening a finished menu (paused, not changed), a chapter's ember is work scheduled for any week, and the reopened flag is cleared when she completes her menu again. 1.8.5: the seven chapters on Today (homeJourney, in the candles part) and the flag an explicit menu unlock leaves. 1.8.4: the candle she is on, and the words for Today's candle card (the candles part). 1.8.3: verified cost and menu readings; 1.8.2: Service Safety in two parts, habits by service and credentials listed once (the safety part). 1.8.1: a finished step no longer hides what usually comes before the work after it (the roadmap part). Earlier note: Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var AREA_PACE_DAYS = 14; // how long one open candle usually takes, for the honest read of her opening date (companion.js says "about two weeks each")
   var arr = function (v) { return Array.isArray(v) ? v : []; };
@@ -2270,8 +2270,10 @@
     if (!isDate(asOf)) return normalize(raw);
     var p0 = normalize(raw); if (newer(raw)) return p0;
     if (!p0.vision.savedOn || !p0.offerings.some(function (o) { return o.kind === 'treatment'; }) || p0.vision.menuDoneOn) return p0;
-    return withProgress(p0, function (p) { p.vision.menuDoneOn = asOf; });
+    return withProgress(p0, function (p) { p.vision.menuDoneOn = asOf; delete p.blanks.menu_reopened; });
   }
+  /* Unlocking a menu she had completed leaves a flag among her blanks (1.8.5), so Today can ask for one review and
+     Money can pause its projection without losing her review (the visit part). Completing the menu clears it. */
   function unlockMenu(raw, asOf) {
     return withProgress(raw, function (p) { if (p.vision.menuDoneOn) p.blanks.menu_reopened = 'yes'; delete p.vision.menuDoneOn; });
   }

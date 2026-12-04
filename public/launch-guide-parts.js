@@ -553,6 +553,20 @@
      says why, so a screen never shows a total for something she set aside.
      While she is editing her menu there is no projection at all: `state` is 'editing' and `message` says what to do.
 
+   HER REVIEW WHILE SHE EDITS A MENU SHE HAD FINISHED (engine 1.8.6; the founder, December 4, register E-56)
+     Unlocking her menu pauses the projection and keeps her review. `money.review.rev` then names her numbers as
+     they would stand with her menu locked again, so:
+       - unlocking alone changes nothing: the review stays `current` and Money keeps its light
+       - locking again with the same numbers needs no second review
+       - a price, a supply cost or a treatment that counts differently makes the review `stale`, and she
+         reviews once, after she locks her menu
+     `paused` is true for as long as that menu is open. `canReview` is false then, because a review is always of
+     numbers she can see, and `message` says what to do. Her quotes and receipts are the ledger's and never move.
+     A menu she is building for the first time is not paused: she may review her costs, and finishing the menu
+     changes her numbers, so Money asks once more.
+     "Finished and reopened" is the flag her unlock leaves (`blanks.menu_reopened`, since 1.8.5), or a review on
+     record of exactly these numbers with the menu locked, which also recognises a plan unlocked before the flag.
+
    WORDS
      visits      how many appointments one sale delivers: 1, or the count of a series
      perVisit    what one appointment brings in: the sale divided by its visits
@@ -601,6 +615,7 @@
   const WEEKS_PER_MONTH = 52 / 12;
   const MESSAGES = {
     editing: 'Finish editing My Menu to update your numbers.',
+    paused: 'Finish editing My Menu, then review your numbers.',
     none: 'Finish your menu to see what it takes to cover your costs.',
     incomplete: 'Give a treatment a price and a length to see your numbers.'
   };
@@ -632,11 +647,12 @@
     return { perMonth: Math.ceil(exact - 1e-9), perWeek: Math.ceil(exact / WEEKS_PER_MONTH - 1e-9) };
   }
 
-  function projection(c, guide, t, monthly) {
+  /* `asLocked` reads her menu as if it were locked: what her numbers would be the moment she locks it again. */
+  function projection(c, guide, t, monthly, asLocked) {
     const vision = guide.vision, money = guide.money, slice = t.obj(c.ext.visit), sim = t.obj(c.input.sim);
     const offers = t.arr(vision.offerings), byId = Object.create(null); offers.forEach(o => { byId[o.id] = o; });
     const serviceOf = id => t.arr(vision.services).find(s => s.id === id) || null;
-    const locked = !!(vision.myMenu && vision.myMenu.locked);
+    const locked = asLocked === true || !!(vision.myMenu && vision.myMenu.locked);
     const anyTreatment = offers.some(o => o.kind === 'treatment');
 
     /* Why an offer is not in her opening numbers, or '' when it is. The same test for every kind of offer. */
@@ -725,13 +741,18 @@
     if(money.verified)money.verified.visit=projection(c,guide,t,Object.assign({fixed:money.verified.monthly.total},money.verified.monthly));
     /* Her review of her numbers. `rev` names the numbers as they stand; she reviews that rev; a later change makes
        the review stale and the screen asks her to look again. Opening a screen never reviews anything. */
-    const setup = t.obj(money.setup);
-    const rev = fingerprint([setup.total, setup.unknown, monthly.total, monthly.unknown, money.capital, out.state, out.treatments.map(x => [x.id, x.amount, x.visits, x.supplies]), out.mix ? out.mix.sales.map(x => [x.id, x.sales]) : null]);
-    const done = t.obj(slice.review);
+    const setup = t.obj(money.setup), done = t.obj(slice.review);
+    const revOf = v => fingerprint([setup.total, setup.unknown, monthly.total, monthly.unknown, money.capital, v.state, v.treatments.map(x => [x.id, x.amount, x.visits, x.supplies]), v.mix ? v.mix.sales.map(x => [x.id, x.sales]) : null]);
+    // A finished menu she has reopened: the projection is paused and her review is read against the menu as locked.
+    const asLocked = out.state === 'editing' ? projection(c, guide, t, monthly, true) : null;
+    const paused = !!asLocked && (t.obj(t.obj(c.progress).blanks).menu_reopened === 'yes' || done.rev === revOf(asLocked));
+    const rev = revOf(paused ? asLocked : out);
     // There is something to review once her Money holds at least one number: a cost with an amount, or what she can invest.
     const hasNumber = l => l.amount !== null && l.state !== 'credited';
     const something = t.arr(setup.groups).some(g => g.lines.some(hasNumber)) || fixedLines.some(hasNumber) || typeof money.capital === 'number';
-    money.review = { rev: rev, reviewedOn: done.on || '', current: something && done.rev === rev, stale: !!done.rev && done.rev !== rev, canReview: something };
+    const current = something && done.rev === rev;
+    money.review = { rev: rev, reviewedOn: done.on || '', current: current, stale: !!done.rev && done.rev !== rev, canReview: something && !paused,
+      paused: paused, message: paused && !current ? MESSAGES.paused : '' };
   }
 
   const commands = {
@@ -1585,7 +1606,8 @@
 });
 
 /* ---------- engine/parts/candles.js ---------- */
-/* Part: candles. The four workspace candles on Today: 01 Services, 02 My Menu, 03 Money, 04 My Milestone.
+/* Part: candles. The four workspace candles (01 Services, 02 My Menu, 03 Money, 04 My Milestone) and, for Today,
+   the seven chapters (`homeJourney`).
    Contract: docs/contracts/connected-engine.md, sections 2, 6 and 12. It saves nothing: each candle is read from
    what the other parts already know. (These are not the seven areas of the earlier journey, which keep their own
    candles in guide.areas, and they are not the four tiles.)
@@ -1593,6 +1615,21 @@
    WHAT IT GIVES
      guide.candles       [{ id, n, label, state, note, action, current, status }]  in order: services, menu, money, milestone
      guide.candleFocus   { lit, total, candle, state, action, kicker, title, text, cta, hint, tap }   (engine 1.8.4)
+     guide.homeJourney   { chapters[7], review[], lit, planningComplete, suggested }   (engine 1.8.5, rules settled in 1.8.6)
+
+   THE SEVEN CHAPTERS ON TODAY (homeJourney)
+     `chapters` are the first three candles above, then her four launch tiles in order (04 to 07). Today shows four
+     of the seven at a time; which four, and which one she is looking at, are the screen's and stay on her device.
+       state     'lit' / 'ember' / 'unlit'. A launch chapter is lit when its tile is complete. It is an ember when
+                 she has scheduled work in it for ANY week on her calendar, carried a step over, started a wait, or
+                 finished a step herself (the founder, December 4: "the small flame means I have scheduled work in
+                 this chapter"). Steps credited from Foundation do not light anything
+       begun     she has started the work: a wait she started or a step she finished. Scheduling alone is not
+                 beginning, so it never moves `suggested`
+     `review`   chapters she finished and opened again: 'services' while her vision is being edited, 'menu' while
+                 a finished menu is unlocked. A menu she is building for the first time is never a review
+     `suggested` the first planning chapter that is not lit, then the first launch chapter that is not lit, else ''
+     `lit`      how many of the seven are lit. While a finished menu is open, Money keeps its light (the visit part)
 
    THE CANDLE SHE IS ON (engine 1.8.4)
      Today shows the four candles as its staircase and one card for the candle she is on: the first that is not
@@ -1611,7 +1648,8 @@
      services   lit: she completed her service vision (and has not unlocked it). ember: she saved a vision or chose
                 anything herself. Services that only came from the questionnaire do not start the candle
      menu       lit: she completed My Menu (locked). ember: she has any offering
-     money      lit: she reviewed her numbers as they stand today (G.reviewMoney, the visit part). ember: she
+     money      lit: she reviewed her numbers as they stand today (G.reviewMoney, the visit part); `note` is
+                'paused' while a finished menu is open and nothing she reviewed has changed. ember: she
                 reviewed them and they have changed since (`note: 'changed'`, the screen says "Review updated
                 numbers"), or she has entered any money at all. Opening the Money tab never lights it
      milestone  lit: every step she needs is resolved, opening week included. ember: she put a step on her desk,
@@ -1666,7 +1704,7 @@
       const m = t.obj(guide.money), review = t.obj(m.review), setup = t.obj(m.setup);
       const entered = m.capital !== null && m.capital !== undefined || setup.paid > 0 || t.arr(setup.groups).some(g => g.lines.some(l => l.evidence === 'quote' || l.evidence === 'allowance' || l.evidence === 'paid'))
         || t.arr(t.obj(m.monthly).groups).some(g => g.lines.some(l => l.amount !== null)) || !!t.obj(m.visit).mix;
-      if (review.current) return ['lit', 'reviewed', ''];
+      if (review.current) return ['lit', review.paused ? 'paused' : 'reviewed', ''];
       if (review.stale) return ['ember', 'changed', 'review'];
       if (entered) return ['ember', 'started', 'review'];
       return ['unlit', '', 'start'];
@@ -1692,7 +1730,8 @@
     const shortLabels = {business:'Business', space:'Space & Room', digital:'Digital & POS', vendors:'Vendors'};
     const launch = guide.tiles.map((tile, i) => {
       const rows = guide.roadmap.items.filter(item => item.tile === tile.id);
-      const began = rows.some(item => item.week === guide.desk.weekOf || item.carried ||
+      // An ember: work scheduled in this chapter for any week, carried over, waiting, or done by her.
+      const began = rows.some(item => item.week || item.carried ||
         item.state === 'waiting' || (item.done && item.completionSource !== 'foundation'));
       return {id:tile.id, begun:rows.some(i => i.state === 'waiting' || (i.done && i.completionSource !== 'foundation')), n:'0' + (i + 4), label:shortLabels[tile.id] || tile.label,
         state:tile.state === 'complete' ? 'lit' : began ? 'ember' : 'unlit'};
@@ -1702,7 +1741,8 @@
     const nextPlan = planning.find(x => x.state !== 'lit');
     const review = [];
     if (guide.vision.completionMode === 'editing') review.push('services');
-    if (!guide.vision.myMenu?.locked && (c.progress.blanks.menu_reopened === 'yes' || (guide.money.review?.reviewedOn && guide.vision.offerings.length))) review.push('menu');
+    // A finished menu she unlocked: the flag her unlock leaves, or (a plan from before the flag) a review of these very numbers.
+    if (!guide.vision.myMenu?.locked && (c.progress.blanks.menu_reopened === 'yes' || guide.money.review?.paused)) review.push('menu');
     guide.homeJourney = {chapters, review, lit:chapters.filter(x => x.state === 'lit').length,
       planningComplete:!nextPlan, suggested:(nextPlan || nextChapter)?.id || ''};
     /* The candle she is on: the first that is not lit. */

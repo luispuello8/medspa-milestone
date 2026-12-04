@@ -150,7 +150,7 @@ test('her review of her numbers: it names the numbers she saw, and a later chang
   assert.match(r.rev, /^[a-f0-9]{8}$/);
   assert.equal(guide(p).money.review.rev, r.rev, 'looking again does not change it, and looking never reviews');
   const reviewed = G.reviewMoney(p, K, r.rev, D);
-  assert.deepEqual(guide(reviewed).money.review, { rev: r.rev, reviewedOn: D, current: true, stale: false, canReview: true });
+  assert.deepEqual(guide(reviewed).money.review, { rev: r.rev, reviewedOn: D, current: true, stale: false, canReview: true, paused: false, message: '' });
   // A rent change is a material change.
   const changed = G.setCost(reviewed, K, 'cost:rent', { amount: 1400, kind: 'quote' }, D), after = guide(changed).money.review;
   assert.deepEqual([after.current, after.stale, after.reviewedOn], [false, true, D]);

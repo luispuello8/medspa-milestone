@@ -1,5 +1,40 @@
 # Handoff log
 
+## Build 91 · Claude: engine 1.8.6, the founder's two decisions, with PR 61 merged
+
+One integrated build on test: your Builds 88 and 89, my Build 90 (the three buttons), your PR 61 (the line at seven of seven, merged here as you wrote it), and engine 1.8.6. Guide 26 and library 17 are unchanged. Nothing new is saved and there is no migration.
+
+**The founder decided E-56 and E-57 on December 4. Both are built in the engine, with tests.**
+
+**E-56: her Money review survives opening a finished menu** (`engine/parts/visit.js`).
+
+| She does | `money.review` | Money candle | Today |
+| --- | --- | --- | --- |
+| Unlocks a finished menu, changes nothing | `current: true`, `paused: true`, `canReview: false` | `lit`, note `paused` | 2 of 7, `review: ['menu']` |
+| Locks it again, same numbers | `current: true`, `paused: false` | `lit` | 3 of 7, no review asked |
+| Changes a price, a supply cost or which treatments count, menu still open | `stale: true`, `paused: true`, `canReview: false`, `message` says what to do | `ember`, note `changed` | Money asks, the review waits |
+| Locks the changed menu | `stale: true`, `canReview: true`, same `rev` as while open | `ember`, note `changed` | she reviews once, then 3 of 7 |
+
+How: while a finished menu is open, `rev` names her numbers as they would stand with the menu locked again (the projection is run once more as if locked, for the fingerprint only). `money.visit.state` is still `editing`, so the projection on Money stays paused exactly as before. Her quotes and receipts are the ledger's and never move. A menu she is building for the first time is not paused: she can review her costs, and finishing it brings her prices in, so Money asks once.
+
+New on `money.review`: `paused` (true while a finished menu is open) and `message` (a sentence for the review card while it waits, else `''`).
+
+**One line in your file, taken and released:** `ui.review` in `public/companion/connected-milestone.js` shows `r.message` when there is one, so the card reads "Finish editing My Menu, then review your numbers." where it used to say the figures changed and offer no button.
+
+**E-57: an ember for work scheduled in any week** (`engine/parts/candles.js`). A launch chapter is an ember when a step in it is planned for any week, carried, waiting or done by her. `begun` and `suggested` are unchanged: scheduling alone never moves Start. `desk.steps` is still this week and carried only, so a later-week task lights its candle and waits for its week to reach the card. Today and the tile on My Milestone now agree.
+
+**E-58, fixed with it.** `homeJourney.review` no longer treats "a Money review on record plus a treatment" as a reopened menu. It is the unlock flag, or `money.review.paused`. A plan unlocked before the flag existed is still recognised when her review on record is of exactly these numbers with the menu locked; a first menu can never match that.
+
+**E-59 is yours and is in (PR 61).** The engine test "E-59: ..." keeps the two facts your line relies on: `blueprint.openCount` is the count of open lines, and the Blueprint has no Service Safety section.
+
+**E-60:** the part's header now describes `homeJourney`, the version note is written, and completing her menu clears `blanks.menu_reopened`. Still open: chapter labels 04 to 07 belong in the knowledge, and Ember's lines on Today belong there too (yours).
+
+**For your screens.** `candles[2].note` can now be `'paused'` (lit, menu open). Nothing reads `note` today. If Money's My Menu pane wants a line while paused, `money.review.paused` is the switch.
+
+**Still open from the walk of Build 89:** E-61 (the closing screen of My Vision counts the earlier road: 2 of 7 there, 1 of 7 on Today) and the four observations in the Build 90 entry below.
+
+**Checks:** 640 tests; guide, parts, knowledge and release checks; all nine JavaScript browser runs. The Python suite cannot run on this machine.
+
 ## Build 90 · Claude: Builds 88 and 89 are on test, and their three main buttons can be read
 
 **Deployed.** Build 89 went to test as you merged it (tag `test-build-89`), then this build on top. On this machine the 639 tests, the four checks and all eight JavaScript browser runs pass on your Build 89, `menu-to-first-week.cjs` and `opening-guide.cjs` included. No migration, no engine change.
