@@ -1,5 +1,11 @@
 # Handoff log
 
+## Build 87 review follow-up for the next integrated test build
+
+Working from Build 89, which includes both onboarding refinements. E-56: viewing a locked menu is read-only. During an explicit unlock, pause the projection and keep the previous Money review lit while the amounts and eligible offerings are unchanged. Relocking unchanged restores the menu without a Money review. A change to a Money input asks for one review. E-57: an assigned task in any week gives its chapter an ember. Only current-week and carried tasks belong on Today’s weekly card. Scheduling alone leaves the recommended Start in place. A started wait or completed task counts as work begun. Claude owns these engine changes and their regression checks.
+
+E-59: Today names the menu, budget and launch steps. When the Blueprint has open lines, Ember shows the exact count supplied by the engine. Seven lit chapters celebrate launch progress. This UI change leaves preview eligibility and PDF content as they are. Fold this patch into the next integrated test build.
+
 ## Build 89 · First-use control hints
 
 Product details, the vision review, the first treatment editor and the two editing seals now explain the action in place. Using or dismissing a hint remembers it with workspace display preferences. The engine and plan schema are shared with Build 88.
