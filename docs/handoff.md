@@ -1,5 +1,15 @@
 # Handoff log
 
+## Build 103 · Claude: To open with products, pictures and folding chapters, and the device rule
+
+The founder, December 4, approved the To open mockup (thumbnails, M chapter tags, folding per service) and the device rule, and asked to try the new fonts on Money first. E-70.
+
+- Engine 1.8.15 (`public/launch-guide.js`): `menuDevices` finds, for each device need, the machine a ready treatment on her menu brings (named in its uses, else her single Services pick for the treatment's need). `buildShop` counts it at its listed price as an estimate (`viaMenu`, `menuOffering`, `menuProduct`, present only then, so every older plan builds the same), promotes the need, and `buildMoney` lists it. A buy record of any kind takes over. Two picks and none named counts nothing.
+- Ledger part: a menu machine keeps its source. Profits part: each line carries `item` (product, maker, kind, art, category, pick, promo, buy); groups carry `chapter`; To open's services group carries `parts` per treatment and per service, totals by the engine. Reference page updated.
+- `public/companion/money-ledger.js` and `.css` (ChatGPT's, taken and released): chapters with M tag, serif title, subtotal and count, folding with a picture peek, Close all / Open all, folds remembered on the device (`mm-money-folds`); picture rows with the app's own type pictures; chips. Cormorant Garamond and Plus Jakarta Sans on Money only (`companion.html` font link). A folded title opens the chapter instead of leaving.
+- Tests: four engine tests in `connected-visit.test.mjs`; new browser check `tests/browser/to-open-items.cjs`; `money-first-estimate.cjs` reads the new titles and First order.
+- Next, waiting on the founder: the Services matrix (six families as in his brief: dermaplaning and microdermabrasion move to Exfoliation & Peels, missing treatments), then the Add a service sheet. Both touch frozen screens and need research for prices.
+
 ## Build 102 · Claude: Build my menu with a treatment still unpriced
 
 The founder, December 4, after Build 101 ("still happening!"): he wants to build his menu with Glownar unpriced. The engine already allowed it (`completeMenu` needs a saved vision and a treatment; the visit part and Profits leave an unpriced treatment out), so only the screen rule changed.

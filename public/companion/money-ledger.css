@@ -61,3 +61,56 @@ html[data-tab=money] body{background:#faf6f0}.ml-money{max-width:680px;margin:au
 .ml-money .mm-target-pulse{border-radius:10px}
 @media (prefers-reduced-motion:reduce){.ml-donut circle[stroke]{transition:none}}
 .ml-cta #pf-save[disabled]{background:#e4ede0;color:#3b5a43;border:1px solid #b8c9b9;opacity:1}
+
+/* Build 103 (the founder's approved mockup): chapters that fold, picture rows, and the new type tried on Money first.
+   Cormorant Garamond for titles and figures, Plus Jakarta Sans for the rest; the app keeps Playfair and Inter elsewhere. */
+.ml-money{--ml-serif:'Cormorant Garamond',Georgia,serif;--ml-sans:'Plus Jakarta Sans',Inter,system-ui,sans-serif;font-family:var(--ml-sans)}
+.ml-money h1,.ml-summary h2{font-family:var(--ml-serif);font-weight:600;letter-spacing:-.01em}
+.ml-money button,.ml-money input,.ml-edit,.ml-own,.ml-inline input,.pf-controls input,.pf-week output{font-family:var(--ml-sans)}
+.ml-folds{display:flex;justify-content:flex-end;margin:-6px 0 2px}.ml-folds .ml-link{font-size:12.5px;font-weight:600;padding:6px 2px}
+.ml-money details.ml-group{border-top:0;margin:12px 0 0}
+.ml-money .ml-group>summary{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid #ecdfd2;border-radius:18px;background:#fffdf9}
+.ml-money .ml-group[open]>summary{background:none;border-color:transparent;padding:10px 2px}
+.ml-money .ml-group>summary:after,.ml-money .ml-part>summary:after{content:none}
+.ml-g-title{flex:1;min-width:0;display:block}
+.ml-g-title>strong{display:block;margin-top:6px;font:600 21px/1.15 var(--ml-serif);color:#2f2226}
+.ml-g-title>small{display:block;margin-top:2px;font-size:12px;color:#7a6a62}
+.ml-chap{display:inline-block;font:700 10.5px/1 var(--ml-sans);padding:5px 8px;border-radius:999px;background:#f2e7d5;color:#76572a}
+.ml-chap.is-services{background:#e4ede0;color:#3b5a43}.ml-chap.is-space{background:#e2ebf1;color:#3b586c}.ml-chap.is-digital{background:#ece4f0;color:#57446c}.ml-chap.is-vendors{background:#f6e7ea;color:#7d3a4f}
+.ml-g-sum{flex:none;text-align:right;font:600 16px/1.15 var(--ml-sans);color:#2f2226;white-space:nowrap}.ml-g-sum small{display:block;margin-top:3px;font:500 11px var(--ml-sans);color:#8a7b7e}
+.ml-g-sum.is-add{color:#8a4a5c;font-size:14px}
+.ml-chev{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#f4ede4;color:#6b4a3a;transition:transform .2s}
+.ml-chev:before{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.ml-money details[open]>summary>.ml-chev{transform:rotate(180deg)}
+.ml-peek{display:flex;margin-top:8px}.ml-money details[open]>summary .ml-peek{display:none}
+.ml-card{background:#fffdf9;border:1px solid #ecdfd2;border-radius:18px;box-shadow:0 4px 16px #541e320a;overflow:hidden}
+.ml-card>.ml-row:first-child{border-top:0}
+.ml-money details.ml-part{border-top:1px solid #f0e6dc}.ml-money details.ml-part:first-child{border-top:0}
+.ml-money .ml-part>summary{display:flex;align-items:center;gap:10px;padding:11px 14px;background:#fbf6ef}
+.ml-p-name{flex:1;min-width:0}.ml-p-name strong{display:block;font:600 13.5px/1.2 var(--ml-sans);color:#4a2f38}.ml-p-name small{font-size:11.5px;color:#8a7b7e}
+.ml-money .ml-part>summary>b{font:600 13px var(--ml-sans);color:#6b4a3a;margin:0}
+.ml-part .ml-chev{width:22px;height:22px;background:#efe5da}
+.ml-card .ml-row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:12px 14px;border-top:1px solid #f0e6dc}
+.ml-part>.ml-row{border-top:1px solid #f0e6dc}
+.ml-thumb{grid-row:span 2;position:relative;width:56px;height:56px;border-radius:14px;overflow:hidden;background:#f1e8dd;display:block}
+.ml-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ml-thumb.is-glyph{display:grid;place-items:center;background:#f4ede4;color:#a58a76;font:600 22px var(--ml-serif)}
+.ml-thumb.is-small{width:26px;height:26px;border-radius:8px;border:2px solid #fffdf9;margin-left:-6px;grid-row:auto;font-size:12px}
+.ml-peek .ml-thumb.is-small:first-child{margin-left:0}.ml-thumb.is-more{display:grid;place-items:center;background:#f1e8dd;font:600 10px var(--ml-sans);color:#7a6a62}
+.ml-mono{position:absolute;right:3px;bottom:3px;min-width:19px;height:19px;padding:0 3px;border-radius:10px;background:#fffdf9;border:1px solid #e2d3c4;font:700 9px/17px var(--ml-sans);text-align:center;color:#6a5257}
+.ml-card .ml-row-text strong{font:600 15px/1.25 var(--ml-sans);color:#2f2226}
+.ml-row-text em{display:block;font-style:normal;font-size:12px;color:#7a6a62;margin-top:1px}
+.ml-card .ml-row>b{text-align:right;font:600 15px/1.25 var(--ml-sans);color:#6b4a3a}
+.ml-card .ml-row.is-missing>b{font-weight:500;font-size:12.5px;color:#9a8a80}
+.ml-meta{grid-column:2 / 4;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ml-chip{font:600 11px/1 var(--ml-sans);padding:5px 8px;border-radius:999px;background:#f4ede4;color:#6b5a52}
+.ml-chip.is-once{background:#f6e7ea;color:#7d3a4f}.ml-chip.is-pick{background:#e9e4f0;color:#57446c}
+.ml-acts{margin-left:auto;display:flex;gap:6px;align-items:center}
+.ml-card .ml-own{margin-top:0}
+.ml-card .ml-row.is-missing .ml-edit{background:#541e32;border-color:#541e32;color:#fff}
+.ml-card .ml-inline{grid-column:1 / -1;margin:2px 0}
+@media (min-width:700px){.ml-card .ml-row{grid-template-columns:64px minmax(0,1fr) auto auto;align-items:center}.ml-thumb{width:64px;height:64px}.ml-meta{grid-column:2 / 3}.ml-card .ml-row>b{grid-row:1 / 3;grid-column:3}.ml-acts{grid-row:1 / 3;grid-column:4}}
+@media (prefers-reduced-motion:reduce){.ml-chev{transition:none}}
+/* A folded section opens wherever she taps it; its title links to its place only once it is open. */
+.ml-money details.ml-group:not([open])>summary .ml-src{pointer-events:none;text-decoration:none}
+.ml-g-title>strong .ml-src{font-family:inherit;font-size:inherit;font-weight:inherit;line-height:inherit;color:inherit}

@@ -13,7 +13,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.8.14'; // 1.8.14: an owned Money line says where it was said (ownedFrom: answers, services or you), and G.unownNeed takes back "I own this". 1.8.13: Money's owned lines are one group, "You already own", From Services first, a line says if she can mark it owned, and Profits' default weekly patients stays within 0 to 40. 1.8.12: search (the search part, G.search), one box that finds every place a thing touches her plan. 1.8.11: live draft numbers while she edits her menu (money.visit.draft; the review still waits for the lock), and money.neededFor. 1.8.10: examples that are not hers (one advertised rent, another brand's kit) are comparisons beside her totals, never in them (E-64). 1.8.8: launch chapter numbers and labels come from guide content. 1.8.7: a locked treatment with a known contribution qualifies for Money review. 1.8.6: her Money review survives opening a finished menu (paused, not changed), a chapter's ember is work scheduled for any week, and the reopened flag is cleared when she completes her menu again. 1.8.5: the seven chapters on Today (homeJourney, in the candles part) and the flag an explicit menu unlock leaves. 1.8.4: the candle she is on, and the words for Today's candle card (the candles part). 1.8.3: verified cost and menu readings; 1.8.2: Service Safety in two parts, habits by service and credentials listed once (the safety part). 1.8.1: a finished step no longer hides what usually comes before the work after it (the roadmap part). Earlier note: Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
+  var VERSION = '1.8.15'; // 1.8.15: a machine she picked in Services is counted in To open once a treatment on her menu uses it (the device rule, Build 103), at its listed price with its source; money.board lines say what they are (item) and Services in To open splits per treatment (parts). 1.8.14: an owned Money line says where it was said (ownedFrom: answers, services or you), and G.unownNeed takes back "I own this". 1.8.13: Money's owned lines are one group, "You already own", From Services first, a line says if she can mark it owned, and Profits' default weekly patients stays within 0 to 40. 1.8.12: search (the search part, G.search), one box that finds every place a thing touches her plan. 1.8.11: live draft numbers while she edits her menu (money.visit.draft; the review still waits for the lock), and money.neededFor. 1.8.10: examples that are not hers (one advertised rent, another brand's kit) are comparisons beside her totals, never in them (E-64). 1.8.8: launch chapter numbers and labels come from guide content. 1.8.7: a locked treatment with a known contribution qualifies for Money review. 1.8.6: her Money review survives opening a finished menu (paused, not changed), a chapter's ember is work scheduled for any week, and the reopened flag is cleared when she completes her menu again. 1.8.5: the seven chapters on Today (homeJourney, in the candles part) and the flag an explicit menu unlock leaves. 1.8.4: the candle she is on, and the words for Today's candle card (the candles part). 1.8.3: verified cost and menu readings; 1.8.2: Service Safety in two parts, habits by service and credentials listed once (the safety part). 1.8.1: a finished step no longer hides what usually comes before the work after it (the roadmap part). Earlier note: Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var AREA_PACE_DAYS = 14; // how long one open candle usually takes, for the honest read of her opening date (companion.js says "about two weeks each")
   var arr = function (v) { return Array.isArray(v) ? v : []; };
@@ -690,10 +690,30 @@
   }
   function plainName(name) { return /^[A-Z][a-z]/.test(name) ? name.charAt(0).toLowerCase() + name.slice(1) : name; }
 
+  /* The device rule (the founder, December 4, Build 103): a machine she picked in Services is a wish, and a treatment
+     on her menu that uses it makes it a purchase. For each device need, the machine a finished treatment (status ready)
+     brings: the catalog machine it names in its uses, else, for a treatment whose kind needs a machine (Hydrodermabrasion:
+     hydro), the one machine she picked in Services for that need or that treatment. Two picks and none named is still a
+     choice to make, so nothing is counted. { needId: { product, offering } }. */
+  function menuDevices(k, progress, treatmentIndex) {
+    var out = Object.create(null), index = Object.create(null);
+    arr(obj(k.catalog).records).forEach(function (r) { index[r.id] = r; });
+    arr(progress.offerings).forEach(function (o) {
+      if (o.status !== 'ready') return;
+      arr(o.uses).forEach(function (id) { var n = index[id] ? deviceNeedFor(k, o.service, id) : null; if (n && !out[n.id]) out[n.id] = { product: id, offering: o.id }; });
+      var visit = o.visit && treatmentIndex[o.visit] ? treatmentIndex[o.visit] : null, needId = visit ? visit.need : '';
+      if (!needId || out[needId]) return;
+      var picks = arr(obj(progress.prefer[needId]).systems).concat(arr(obj(progress.prefer[visit.id]).systems)).filter(function (id, i, all) {
+        var n = index[id] ? deviceNeedFor(k, o.service, id) : null; return all.indexOf(id) === i && !!n && n.id === needId; });
+      if (picks.length === 1) out[needId] = { product: picks[0], offering: o.id };
+    });
+    return out;
+  }
+
   /* Her opening list: every need her services create, the state each one is in, and the
      checked options for it. */
-  function buildShop(k, answers, menu, progress, choiceLabels, promote, asOf, listed, plans) {
-    promote = promote || {};
+  function buildShop(k, answers, menu, progress, choiceLabels, promote, asOf, listed, plans, menuDevice) {
+    promote = promote || {}; menuDevice = menuDevice || {};
     /* A quote with a last day stops counting the day after. It is never replaced by a listed price. */
     var lapsed = function (x) { return !!x && typeof x.quote === 'number' && isDate(x.validUntil) && isDate(asOf) && x.validUntil < asOf; };
     var cat = obj(k.catalog), records = arr(cat.records), index = Object.create(null);
@@ -717,13 +737,16 @@
         return { id: r.id, record: r, price: priceAt(r, asOf), match: !!first && (r.vendor + ' ' + r.product).toLowerCase().indexOf(first) >= 0, chosen: !!b && b.product === r.id };
       }).sort(function (x, y) { return (y.match - x.match) || (rank(x.price) - rank(y.price)); });
       var record = b && b.product && b.product !== 'other' ? index[b.product] || null : null;
+      var fromMenu = !b && !record && menuDevice[n.id] && index[menuDevice[n.id].product] ? menuDevice[n.id] : null, menuRecord = fromMenu ? index[fromMenu.product] : null;
       /* What the assessment already told us she has: a ticked item, or an answer the need names. */
       var fromAnswers = (!!n.owned && owned.indexOf(n.owned) >= 0) || (!!n.ownedWhen && evaluate(n.ownedWhen, { answers: answers }));
       var state = waits ? 'waits' : b ? b.status : fromAnswers ? 'owned' : 'open';
+      // Counted from her menu: open, nothing owned, nothing waiting. A quote, an order or "I own this" takes over.
+      var viaMenu = !!fromMenu && state === 'open';
       /* An order she placed is a commitment whatever her plan says now. It goes on counting while its
          service waits, at the amount it was placed at. */
       var committed = !!b && (b.status === 'ordered' || b.status === 'received'), held = waits && committed;
-      var pr = record ? priceAt(record, asOf) : null, live = ['researching', 'awaiting', 'quoted', 'ordered', 'received'].indexOf(state) >= 0 || held;
+      var pr = record ? priceAt(record, asOf) : menuRecord ? priceAt(menuRecord, asOf) : null, live = ['researching', 'awaiting', 'quoted', 'ordered', 'received'].indexOf(state) >= 0 || held;
       // An order she placed stands, whatever happened to the quote behind it.
       var quoteExpired = live && !committed && lapsed(b);
       // The one amount this purchase counts for, and how sure it is.
@@ -740,7 +763,10 @@
          It never stands in for a service that waits. */
       else if (live && !held && b && own(b, 'estimate')) cost = { kind: 'estimate', value: b.estimate, monthly: 0, estimatedOn: b.estimatedOn || '' };
       else if (live) cost = { kind: 'unknown', value: null, monthly: 0 };
-      if (live && !held && pr && pr.monthly) cost.monthly = pr.monthly;
+      // The machine her menu uses, at its listed price: an estimate with its source, never her quote.
+      else if (viaMenu && pr && pr.kind !== 'quote') cost = { kind: 'listed', value: pr.upfront || 0, monthly: 0, promo: pr.promo === null || pr.promo === undefined ? null : pr.promo, stale: pr.stale, checkedOn: pr.checkedOn,
+        partial: pr.kind === 'lease' ? (pr.months ? '' : 'lease') : menuRecord.partial === true ? 'part' : '' };
+      if ((live && !held || viaMenu) && pr && pr.monthly) cost.monthly = pr.monthly;
       /* An allowance on something that waits, or that she set aside, is outside her opening budget. It is
          reported apart, and only where it is the number that would count if she included it. */
       var outside = (waits || state === 'deferred') && !held && b && own(b, 'estimate') && typeof b.paid !== 'number' && typeof b.quote !== 'number' && !(pr && pr.kind !== 'quote') && ['owned', 'dropped'].indexOf(b.status) < 0 ? { kind: 'estimate', value: b.estimate, estimatedOn: b.estimatedOn || '' } : null;
@@ -775,6 +801,8 @@
       }
       return {
         id: n.id, group: n.group, title: n.title, tier: tier, tierLabel: TIERS[tier] || '', promoted: tier !== n.tier, art: n.art || '', why: n.why, decision: n.decision || '', choice: hint, ownable: !!n.owned,
+        /* The machine a treatment on her menu uses, counted at its listed price (Build 103). Present only then. */
+        ...(viaMenu && cost.kind === 'listed' ? { viaMenu: true, menuOffering: fromMenu.offering, menuProduct: { id: menuRecord.id, record: menuRecord, price: pr } } : {}),
         state: state, fromAnswers: fromAnswers && !b, waitsFor: waits ? arr(n.services).filter(function (s) { return later.indexOf(s) >= 0; }) : [],
         products: products, product: record ? { id: record.id, record: record, price: pr, supplies: modelSupplies(k, record.id, asOf) } : null,
         name: b && b.product === 'other' ? b.name || 'Your own choice' : record ? record.vendor.split(' / ')[0] + ' ' + record.product : '',
@@ -936,7 +964,7 @@
       if (aside && n.held && c.kind === 'quote') { out.quoted += c.value; out.lines.push(n); return; }
       // An allowance on something outside her opening budget is reported, and counted in no total of that budget.
       if (aside) { if (n.outside) { out.estimatedOutside += n.outside.value; out.estimatesOutside.push(n); } return; }
-      if (s === 'open') { if (n.plan) out.unplanned.push(n); else if (!n.coveredBy && (n.tier === 'essential' || n.tier === 'recommended')) (n.priced ? out.unchosen : out.unchecked).push(n); return; }
+      if (s === 'open' && !n.viaMenu) { if (n.plan) out.unplanned.push(n); else if (!n.coveredBy && (n.tier === 'essential' || n.tier === 'recommended')) (n.priced ? out.unchosen : out.unchecked).push(n); return; }
       if (c.kind === 'paid') out.spent += c.value;
       else if (c.kind === 'listed-paid') { out.spent += c.value; out.spentAtList++; }
       else if (c.kind === 'quote') out.quoted += c.value;
@@ -1210,6 +1238,8 @@
     areas.forEach(function (a) { a.decisions.forEach(function (x) { if (x.chosen) choiceLabels[x.id] = x.chosen.label; }); });
     var promote = Object.create(null);
     menuItems.forEach(function (m) { m.treatments.forEach(function (t) { if (m.tIntent[t] === 'open' && treatmentIndex[t].need) promote[treatmentIndex[t].need] = true; }); });
+    var menuDevice = menuDevices(k, progress, treatmentIndex);
+    Object.keys(menuDevice).forEach(function (needId) { promote[needId] = true; });
     /* What she selected that our research does not cover: each ticked treatment, or the service itself when
        she ticked none under it. Open means it is in her opening budget; considering or later means it waits. */
     var plans = [];
@@ -1217,7 +1247,7 @@
       if (m.treatments.length) m.treatments.forEach(function (t) { var pid = planId(k, t); if (pid) plans.push({ id: pid, intent: m.tIntent[t] }); });
       else { var sid = planId(k, m.id); if (sid) plans.push({ id: sid, intent: m.intent }); }
     });
-    var shop = buildShop(k, answers, menu, progress, choiceLabels, promote, asOf, listed, plans), money = buildMoney(shop, progress);
+    var shop = buildShop(k, answers, menu, progress, choiceLabels, promote, asOf, listed, plans, menuDevice), money = buildMoney(shop, progress);
     /* Her money is only complete when there is a list to price and every service on it has been researched.
        A service we have not researched has costs we cannot see: that is never the same as no cost.
        With no service on her menu there is nothing yet to call complete. */

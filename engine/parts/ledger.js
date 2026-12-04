@@ -207,7 +207,8 @@
      in the words the Money screen uses. */
   function needLine(n, base, t) {
     const c = n.cost || {}, line = Object.assign({ amount: null, evidence: 'needed', state: 'needed', paid: 0, remaining: null, source: '', sourceUrl: '', checkedOn: '', stale: false, payments: [], note: '' }, base);
-    const product = n.product && n.product.record ? n.product.record : null;
+    // The product she chose, else the machine a treatment on her menu uses (Build 103): either way its source shows.
+    const product = n.product && n.product.record ? n.product.record : n.menuProduct && n.menuProduct.record ? n.menuProduct.record : null;
     if (n.state === 'owned' && c.kind !== 'paid' && c.kind !== 'listed-paid') return Object.assign(line, { amount: 0, evidence: 'owned', state: 'credited', remaining: 0, from: 'foundation' });
     if (c.kind === 'paid') return Object.assign(line, { amount: c.value, evidence: 'paid', state: 'paid', paid: c.value, remaining: 0 });
     // An order placed at the listed price is committed, and is not yet a receipt.

@@ -16,6 +16,35 @@
   },
   "builds": [
     {
+      "build": 103,
+      "date": "2026-12-04",
+      "by": "Claude",
+      "title": "To open with products, pictures and folding chapters, and the device rule",
+      "review": "founder",
+      "engine": "1.8.15",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "A machine you picked in Services now counts in To open as soon as a treatment on your menu uses it, at the maker's listed price with its source, marked est. Before that it stays a wish. Your quote, an order or I own this takes over.",
+        "To open is in chapters: M1 Services, M4 Business, M5 Space & Room, M6 Digital & POS. Each has a title, a subtotal and a count, and folds. A folded chapter shows small pictures of what is inside. Close all and Open all sit above, and the app remembers what you folded.",
+        "For your services folds per treatment (Glownar: the TruHydro 2-in-1) and per service (Facials: your skincare line).",
+        "Each row shows our own picture of that kind of item (never a maker's photo), the product in bold with its maker, the price on the right, and chips: One-time purchase or First order, Your pick, and a listed promo price when there is one.",
+        "Money tries the new type: Cormorant Garamond for titles and totals, Plus Jakarta Sans for the rest. The rest of the app is unchanged until you decide."
+      ],
+      "toTest": [
+        "On your phone, open Money, To open. With a hydro treatment on your menu and the TruHydro picked in Services, the TruHydro shows under Glownar at $2,950 est. with Promo $1,999 listed and a Source link.",
+        "Tap Close all, then open one chapter. Reload: the same chapter is still the only one open.",
+        "Tap I own this on the TruHydro: it moves to You already own and the total drops. Undo puts it back.",
+        "Look at the new type on Money and say whether the whole app should get it."
+      ],
+      "known": [
+        "A treatment you named after a machine but did not link to it (no hydro kind, machine not in its products) does not bring the machine; pick the kind or the machine in My Menu.",
+        "Room items without a researched product show the kind of item, not a product name.",
+        "My Menu still has two Embers when unlocked. Waiting on the founder.",
+        "Save and sync my plan is still removed for testing (Build 94)."
+      ]
+    },
+    {
       "build": 102,
       "date": "2026-12-04",
       "by": "Claude",

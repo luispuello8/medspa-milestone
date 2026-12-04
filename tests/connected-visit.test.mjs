@@ -395,3 +395,59 @@ test('money.neededFor names the treatments in her menu that a service-driven pur
   // The same names while she edits the menu.
   assert.deepEqual(guide(G.unlockMenu(lockedMenu(menu(vision(),{single:65})),D)).money.neededFor, p.neededFor);
 });
+
+/* Build 103, the device rule (the founder, December 4): a machine she picked in Services is a wish until a treatment on
+   her menu uses it; then it is in To open at its listed price, an estimate with its source, under that treatment. */
+const HYDRO = 'MMV-001';
+const withHydro = (offering) => {
+  let p = G.setPreference(vision(), K, 'hydro', { systems: [HYDRO] }, D);
+  p = G.unlockMenu(lockedMenu(menu(p, { single: 65 })), D);
+  if (offering) p = G.setOffering(p, K, offering, D);
+  return G.completeMenu(p, K, D);
+};
+const servicesGroup = g => g.money.board.setup.groups.find(x => x.key === 'services');
+
+test('the device rule: picked in Services only, the machine is a wish and To open does not count it', () => {
+  const g = guide(withHydro(null)), n = g.shop.needs.find(x => x.id === 'hydro');
+  assert.deepEqual([n.state, n.cost.kind, !!n.viaMenu], ['open', 'none', false]);
+  assert.ok(!servicesGroup(g).lines.some(l => l.need === 'hydro'));
+});
+
+test('the device rule: a treatment of that kind on her menu counts the machine she picked, at its listed price, with its source', () => {
+  const g = guide(withHydro({ name: 'Glownar', service: 'skin', kind: 'treatment', approaches: ['device-assisted'], visit: 'trt:hydro', uses: [], minutes: 60, amount: 150, status: 'ready' }));
+  const n = g.shop.needs.find(x => x.id === 'hydro'), group = servicesGroup(g), line = group.lines.find(l => l.need === 'hydro');
+  const rec = K.catalog.records.find(r => r.id === HYDRO);
+  assert.deepEqual([n.state, n.viaMenu, n.cost.kind, n.tier], ['open', true, 'listed', 'essential']);
+  assert.equal(line.status, 'estimate');
+  assert.equal(line.amount, n.cost.value);
+  assert.ok(line.amount > 0 && line.source.url && line.source.checkedOn, 'an estimate always has its source and its day');
+  assert.deepEqual([line.item.product, line.item.maker, line.item.pick, line.item.buy], [rec.product, rec.vendor.split(' / ')[0], 'menu', 'one-time']);
+  assert.deepEqual(line.neededFor, ['Glownar'], 'needed for the treatment that uses it, not every facial');
+  // Services splits per treatment, then what the service's treatments share; the engine adds each part up.
+  assert.equal(group.parts[0].label, 'Glownar');
+  assert.deepEqual(group.parts[0].lines, [line.id]);
+  assert.equal(group.parts.reduce((s, p) => s + p.total, 0).toFixed(2), group.total.toFixed(2));
+  assert.equal(group.chapter.number, '01');
+  // It is counted in her opening money like any listed price.
+  assert.ok(g.money.lines.some(x => x.id === 'hydro'));
+});
+
+test('the device rule: a treatment that names the machine counts it; a quote, an order or "I own this" takes over', () => {
+  const named = withHydro({ name: 'Glow Hydro', service: 'skin', kind: 'treatment', approaches: ['device-assisted'], visit: 'trt:hydrating', uses: [HYDRO], minutes: 60, amount: 150, status: 'ready' });
+  assert.equal(guide(named).shop.needs.find(x => x.id === 'hydro').viaMenu, true);
+  const quoted = G.setBuy(named, K, 'hydro', { product: HYDRO, status: 'quoted', quote: 2100 }, D), q = guide(quoted).shop.needs.find(x => x.id === 'hydro');
+  assert.deepEqual([q.viaMenu, q.cost.kind, q.cost.value], [undefined, 'quote', 2100]);
+  const owned = guide(G.setBuy(named, K, 'hydro', { status: 'owned' }, D)).money.board.setup;
+  assert.ok(owned.groups.find(x => x.key === 'owned').lines.some(l => l.need === 'hydro'));
+  // A draft treatment is not on her menu yet.
+  const draft = withHydro({ name: 'Glow Hydro', service: 'skin', kind: 'treatment', approaches: ['device-assisted'], visit: 'trt:hydro', uses: [], status: 'draft' });
+  assert.notEqual(guide(draft).shop.needs.find(x => x.id === 'hydro').viaMenu, true);
+});
+
+test('the device rule: two machines picked and none named is still a choice to make, so nothing is counted', () => {
+  let p = G.setPreference(vision(), K, 'hydro', { systems: [HYDRO, 'MMV-002'] }, D);
+  p = G.unlockMenu(lockedMenu(menu(p, { single: 65 })), D);
+  p = G.completeMenu(G.setOffering(p, K, { name: 'Glownar', service: 'skin', kind: 'treatment', approaches: ['device-assisted'], visit: 'trt:hydro', uses: [], minutes: 60, amount: 150, status: 'ready' }, D), K, D);
+  const n = guide(p).shop.needs.find(x => x.id === 'hydro');
+  assert.deepEqual([n.viaMenu, n.cost.kind], [undefined, 'none']);
+});
