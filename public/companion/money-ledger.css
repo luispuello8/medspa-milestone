@@ -12,7 +12,7 @@ html[data-tab=money] body{background:#faf6f0}.ml-money{max-width:680px;margin:au
 
 /* Build 96: Money as To open · Monthly · Profits (the founder's mockups). Generous room above the floating nav. */
 .ml-money{padding-bottom:calc(168px + var(--safe-b,0px))}
-.ml-tabs button:focus:not(:focus-visible){outline:none;box-shadow:none}.ml-tabs button:focus-visible{outline:2px solid #541e32;outline-offset:2px}
+.ml-tabs button:focus:not(:focus-visible){outline:none;box-shadow:none}.ml-tabs button:focus-visible{outline:2px solid #541e32;outline-offset:2px;border-radius:6px}
 .ml-eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8a6a5a;font-weight:700}
 .ml-counts{font-size:12px;color:#7a6a62;margin-top:4px!important}
 .ml-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:11px 2px;border-top:1px solid #eadfd3}
@@ -39,7 +39,24 @@ html[data-tab=money] body{background:#faf6f0}.ml-money{max-width:680px;margin:au
 .pf-week{margin:16px 0 6px;padding:14px;border-radius:14px;background:#f4ece1}
 .pf-week label{display:flex;justify-content:space-between;align-items:center}.pf-week output{font:700 20px Inter,sans-serif;color:#541e32}
 .pf-week input{width:100%;accent-color:#541e32;margin:10px 0 4px}.pf-week small{color:#6b5a52}
-.ml-row.is-found{animation:ml-found 2.4s ease}
-@keyframes ml-found{0%,40%{background:#f6e7d6;box-shadow:0 0 0 6px #f6e7d6}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
-@media (prefers-reduced-motion:reduce){.ml-row.is-found{animation:none;background:#f6e7d6}}
 .ml-link{border:0;background:none;padding:0;color:#541e32;text-decoration:underline;font:inherit;cursor:pointer}
+
+/* Build 98 (the founder's brief, "Polish layer"): the donut glides, figures line up, sources are links. */
+.ml-money{font-variant-numeric:tabular-nums}
+.ml-donut{width:clamp(78px,25vw,126px);aspect-ratio:1;flex:none;display:block}
+.ml-donut circle{fill:none;stroke-width:5.4}
+.ml-donut .ml-track{stroke:#ebe1d5}
+.ml-donut circle[stroke]{transition:stroke-dasharray .25s ease,stroke-dashoffset .25s ease}
+.ml-roll{font-variant-numeric:tabular-nums}
+.ml-src{border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(84,30,50,.28);text-underline-offset:3px}
+.ml-src:hover{color:#541e32;text-decoration-color:currentColor}
+.ml-money summary strong .ml-src{font-weight:inherit}
+.ml-own{display:inline-block;margin-top:6px;border:1px solid #b8c9b9;border-radius:99px;background:#eef3ea;color:#3b5a43;font:600 11.5px Inter,sans-serif;padding:4px 11px;cursor:pointer;white-space:nowrap}
+.ml-own:hover{background:#e4ede0}
+.ml-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px!important;font-size:12px;color:#7a6a62}
+.ml-legend span{display:inline-flex;align-items:center;gap:6px}.ml-legend i{width:8px;height:8px;border-radius:50%}
+.ml-cta small{display:block;margin:-6px 0 12px;font-size:12px;color:#7a6a62}
+.pf-controls label{border-radius:99px;padding:2px 14px}
+.ml-money .mm-target-pulse{border-radius:10px}
+@media (prefers-reduced-motion:reduce){.ml-donut circle[stroke]{transition:none}}
+.ml-cta #pf-save[disabled]{background:#e4ede0;color:#3b5a43;border:1px solid #b8c9b9;opacity:1}

@@ -1,9 +1,12 @@
 /* Search: one box that finds every place a thing touches her plan (the founder, December 4, with a mockup).
    The engine finds (G.search, engine/parts/search.js); this file only draws and routes.
-   Phone: a full screen sheet with the box at the top. Wider screens: a box and a dropdown in the middle of the page.
+   Phone: a floating card near the top (at most 55% of the screen) over a frosted background; tap outside, Cancel,
+   swipe up on its box, or Escape to close (the founder's brief, Build 98: "never full screen").
+   Wider screens: a box and a dropdown in the middle of the page.
    Open it with the search button in the header (and on Today's top strip), "/" or Ctrl/Cmd+K.
    Each row opens the exact place (a service, a Money row, a step, a Service Safety item, a menu item); a row may
-   also carry one quick button: + Add service, or + This week. */
+   also carry one quick button: + Add service, or + This week. Both act inside the search and offer Undo, so she
+   keeps the Money and Safety rows below in view; the row itself opens the place. */
 (function (root) {
   'use strict';
   const ui = root.MMConnected;
@@ -11,6 +14,7 @@
   const esc = s => ui.esc(s);
   const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
   let layer = null, opener = null, last = null, query = '';
+  const added = new Set();   // services added from this search: their button says Added until it closes
 
   ui.searchButton = () => '<button type="button" class="ms-open" data-cx="search" aria-label="Search your plan" title="Search">' + ICON + '</button>';
 
@@ -30,13 +34,16 @@
     return out + esc(text.slice(at));
   };
   const short = q => q.kind === 'add-service' ? '+ Add' : q.on ? '✓ Week' : '+ Week';
+  // On a phone the action is a short plum link: View →, Check →, Open →.
+  const shortGo = (a, acts) => a.kind === 'view-cost' ? acts.view || 'View →' : a.kind === 'check-rules' ? acts.check || 'Check →' : acts.open || 'Open →';
   const quickName = (q, r) => q.kind === 'add-service' ? 'Add ' + r.title + ' to your services' : (q.on ? 'On this week. Remove: ' : 'Add to this week: ') + r.title;
 
-  function row(r, i) {
+  function row(r, i, acts) {
     const pill = (r.badge && r.chapter !== 'safety' ? esc(r.badge) + ' · ' : '') + esc(r.path[0]) + (r.path[1] && r.path[1] !== r.path[0] ? ' → ' + esc(r.path[1]) : '');
     const thumb = '<span class="ms-thumb">' + (r.image ? '<img src="' + esc(r.image) + '" alt="" loading="lazy" decoding="async">' : '') + (r.badge ? '<b class="ms-c-' + esc(r.chapter) + '">' + esc(r.badge) + '</b>' : '') + '</span>';
-    const go = r.quick ? '' : '<span class="ms-go" aria-hidden="true"><span class="ms-go-label">' + esc(r.action.label) + '</span><span class="ms-chev">›</span></span>';
-    const quick = r.quick ? '<button type="button" class="ms-quick' + (r.quick.kind === 'this-week' ? ' ms-week' : '') + (r.quick.on ? ' on' : '') + '" data-ms-quick="' + i + '" aria-pressed="' + (r.quick.kind === 'this-week' ? String(!!r.quick.on) : 'false') + '" aria-label="' + esc(quickName(r.quick, r)) + '"><span class="ms-q-long">' + esc(r.quick.label) + '</span><span class="ms-q-short" aria-hidden="true">' + esc(short(r.quick)) + '</span></button>' : '';
+    const done = r.kind === 'service' && added.has(r.action.id);
+    const go = r.quick || done ? '' : '<span class="ms-go" aria-hidden="true"><span class="ms-go-label">' + esc(r.action.label) + '</span><span class="ms-go-short">' + esc(shortGo(r.action, acts)) + '</span></span>';
+    const quick = done ? '<span class="ms-quick ms-added" role="status">' + esc(acts.added || 'Added ✓') + '</span>' : r.quick ? '<button type="button" class="ms-quick' + (r.quick.kind === 'this-week' ? ' ms-week' : '') + (r.quick.on ? ' on' : '') + '" data-ms-quick="' + i + '" aria-pressed="' + (r.quick.kind === 'this-week' ? String(!!r.quick.on) : 'false') + '" aria-label="' + esc(quickName(r.quick, r)) + '"><span class="ms-q-long">' + esc(r.quick.label) + '</span><span class="ms-q-short" aria-hidden="true">' + esc(short(r.quick)) + '</span></button>' : '';
     return '<li class="ms-row">' +
       '<button type="button" class="ms-main" data-ms-go="' + i + '">' + thumb +
         '<span class="ms-text"><strong>' + marked(r.title, query) + '</strong><span class="ms-path ms-c-' + esc(r.chapter) + '">' + pill + '</span>' + (r.preview ? '<small>' + esc(r.preview) + '</small>' : '') + '</span>' + go +
@@ -49,25 +56,29 @@
     last = ui.G.search(g, { query: query, limit: 6 });
     const list = layer.querySelector('.ms-list'), status = layer.querySelector('.ms-status'), hints = layer.querySelector('.ms-hints');
     const has = last.results.length > 0, typed = query.trim().length > 0;
-    list.innerHTML = last.results.map(row).join('');
+    const acts = s.actions || {};
+    list.innerHTML = last.results.map((r, i) => row(r, i, acts)).join('');
     list.hidden = !has;
     layer.querySelector('.ms-none').hidden = !(typed && !has);
     layer.querySelector('.ms-clear').hidden = !typed;
     layer.classList.toggle('has-results', has);
-    hints.hidden = phone() && typed && has;
+    hints.hidden = typed && has && phone();
+    layer.classList.toggle('is-empty', !typed);
     status.textContent = typed ? (has ? last.results.length + (last.results.length === 1 ? ' result' : ' results') : (copy.none || '')) : '';
   }
 
   function hintsHtml(g) {
     const s = g.search || {}, copy = s.copy || {};
-    return '<span>' + esc(copy.hintsLabel || 'Try searching:') + '</span>' + (s.hints || []).map(h => '<button type="button" data-ms-hint="' + esc(h) + '">"' + esc(h) + '"</button>').join('<i aria-hidden="true">·</i>');
+    // Desktop: "Try searching:" with quoted hints in a quiet bar. Phone: "Quick searches" as chips.
+    return '<span class="ms-h-long">' + esc(copy.hintsLabel || 'Try searching:') + '</span><span class="ms-h-short">' + esc(copy.quickLabel || 'Quick searches') + '</span>' +
+      (s.hints || []).map(h => '<button type="button" data-ms-hint="' + esc(h) + '"><span class="ms-h-q">"</span>' + esc(h) + '<span class="ms-h-q">"</span></button>').join('<i aria-hidden="true">·</i>');
   }
 
   function open() {
     if (layer) { layer.querySelector('input').focus(); return; }
     const g = ui.guide(), copy = (g.search || {}).copy || {};
     opener = document.activeElement;
-    query = '';
+    query = ''; added.clear();
     layer = document.createElement('div');
     layer.className = 'ms-layer';
     layer.setAttribute('role', 'dialog');
@@ -81,7 +92,8 @@
       '</form>' +
       '<p class="ms-status" role="status" aria-live="polite"></p>' +
       '<div class="ms-drop"><ul class="ms-list" hidden></ul><p class="ms-none" hidden>' + esc(copy.none || '') + '</p>' +
-      '<div class="ms-hints">' + hintsHtml(g) + '</div></div></div>';
+      '<div class="ms-hints">' + hintsHtml(g) + '</div></div>' +
+      '<p class="ms-foot" data-ms-close>' + esc(copy.closeHint || 'Tap outside anywhere to close.') + '</p></div>';
     document.body.appendChild(layer);
     document.documentElement.classList.add('ms-is-open');
     const input = layer.querySelector('input');
@@ -90,6 +102,11 @@
     layer.querySelector('.ms-clear').addEventListener('click', () => { input.value = ''; query = ''; paint(); input.focus(); });
     layer.addEventListener('click', onClick);
     layer.addEventListener('keydown', onKey);
+    // Swipe up on the box closes it, like a sheet put away.
+    let y0 = null;
+    const bar = layer.querySelector('.ms-bar');
+    bar.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, { passive: true });
+    bar.addEventListener('touchend', e => { if (y0 !== null && e.changedTouches[0].clientY - y0 < -40) close(); y0 = null; }, { passive: true });
     requestAnimationFrame(() => layer && layer.classList.add('is-in'));
     paint();
     input.focus({ preventScroll: true });
@@ -148,7 +165,7 @@
       ui.actions.pane('safety');
       host.showTab('milestone', () => {
         const target = document.querySelector('[data-cx="safetyItem"][data-id="' + CSS.escape(a.id) + '"]');
-        if (target) target.scrollIntoView({ block: 'center' });
+        if (target) { ui.pulse(target.closest('.cx-row,.cx-cred,li,div') || target); }
         ui.actions.safetyItem(a.id);
       });
       return;
@@ -166,10 +183,14 @@
     if (!r || !r.quick || !ui.host.canWrite()) return;
     const q = r.quick, host = ui.host;
     if (q.kind === 'add-service') {
-      // It joins her vision the way the plus on its card does, and she sees where it landed.
-      host.change(p => ui.G.setIntent(p, ui.K, q.id, 'open', host.today()));
-      close(false);
-      host.openServices({ serviceId: q.id });
+      // It joins her vision the way the plus on its card does. She stays here to see its cost and safety rows.
+      const copy = (ui.guide().search || {}).copy || {};
+      if (!ui.undoable(String(copy.addedToast || '{name} added · Money updated').replace('{name}', r.title), p => ui.G.setIntent(p, ui.K, q.id, 'open', host.today()))) return;
+      added.add(q.id);
+      host.refresh();
+      paint();
+      const done = layer && layer.querySelector('.ms-added');
+      if (done) { done.setAttribute('tabindex', '-1'); done.focus({ preventScroll: true }); }
       return;
     }
     if (q.kind === 'this-week') {
@@ -183,6 +204,22 @@
   }
 
   ui.actions.search = () => open();
+  // Undo from the toast: the search shows the plan as it is again.
+  document.addEventListener('mm:plan', () => {
+    if (!layer) return;
+    added.clear(); paint();
+    // The toast's button is gone: focus goes back to the card (not the box, so a phone keyboard stays down).
+    const panel = layer.querySelector('.ms-panel');
+    panel.setAttribute('tabindex', '-1'); panel.focus({ preventScroll: true });
+  });
+  /* The place she came to is marked for a second in soft blush (the founder's brief, "Highlight Pulse"). */
+  ui.pulse = el => {
+    if (!el) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
+    el.classList.remove('mm-target-pulse'); void el.offsetWidth; el.classList.add('mm-target-pulse');
+    setTimeout(() => el.classList.remove('mm-target-pulse'), 1100);
+  };
   document.addEventListener('keydown', e => {
     if (layer || e.defaultPrevented || !ui.host) return;
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;

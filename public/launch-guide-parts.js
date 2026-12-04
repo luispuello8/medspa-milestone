@@ -1314,11 +1314,12 @@
 
    WHAT IT GIVES
      guide.money.board = { setup, monthly } each { groups[], total, estimated, mine, missing, owned }
-       groups[]   { key, label, total, lines[] }, in milestone order: business, space, digital, vendors, then
-                  services ("From Services"), mine ("Added by you"), other
+       groups[]   { key, label, total, lines[] }: services ("From Services"), then the milestones in order
+                  (business, space, digital, vendors), owned ("You already own", $0 needed), mine ("Added by you"), other
        a line     { id, label, amount, status, evidence, note, source, cadence, per, neededFor[], addable }
                   status: 'mine' (her quote, receipt or allowance), 'estimate' (sourced, show "est."), 'owned'
-                  (amount 0, note "You already own"), 'missing' (no figure: ask for hers)
+                  (amount 0, note "You already own", always in the owned group), 'missing' (no figure: ask for hers)
+       need       the need a purchase line is for, so a screen can offer "I own this" (G.setBuy, status owned)
                   addable: a kind of cost her milestones bring that she has not added yet; a figure adds it
        monthly.consumables[]  per visit, from Services: { id, name, amount, status, source }
      G.profits(input, { perWeek, edits })   the Profits sandbox. Pure: nothing is saved
@@ -1378,9 +1379,15 @@
       else if (est) { status = est.mine ? 'mine' : 'estimate'; amount = est.amount; source = est.mine ? null : { label: est.label || '', url: est.sourceUrl || '', checkedOn: est.checkedOn || '', note: est.note || '' }; }
       else status = 'missing';
       if (pane === 'setup' && line.from === 'services' && status !== 'owned') note = 'First time purchase';
-      return { id: line.id, label: line.label, amount: amount, status: status, evidence: line.evidence, note: note, source: source, cadence: line.cadence,
+      return { id: line.id, label: line.label, amount: amount, status: status, evidence: line.evidence, note: note, source: source, cadence: line.cadence, need: line.need || '', ownable: ownable(line, status),
         per: line.per || '', neededFor: t.arr(neededFor[line.id]).slice(), addable: !!line.addable,
         remaining: line.partialPayment ? line.remaining : null };
+    }
+    // "I own this": a room or device purchase she has not ordered or paid for.
+    function ownable(line, status) {
+      if (status === 'owned' || line.cadence === 'monthly' || !line.need || line.evidence === 'paid' || line.evidence === 'ordered') return false;
+      const need = needs.get(line.need);
+      return !!need && (need.group === 'room' || need.group === 'devices');
     }
     function board(pane) {
       const verified = money.verified[pane];
@@ -1392,13 +1399,14 @@
         const def = kinds.get(m.id) || {};
         lines.push({ id: m.id, label: m.label, from: def.from || 'milestone', cadence: pane === 'setup' ? 'once' : 'monthly', per: def.cadence === 'annual' ? 'year' : 'month', tasks: m.tasks, amount: null, evidence: 'needed', addable: true });
       });
-      const rows = lines.map(l => Object.assign(row(l, pane), { group: groupOf(l) }));
-      const order = TILES.concat(['services', 'mine', 'other']);
+      // What she owns is one group of its own, at $0 needed (the founder's brief, December 4).
+      const rows = lines.map(l => { const r = row(l, pane); return Object.assign(r, { group: r.status === 'owned' ? 'owned' : groupOf(l) }); });
+      const order = ['services'].concat(TILES, ['owned', 'mine', 'other']);
       const groups = order.map(key => {
         const inGroup = rows.filter(r => r.group === key);
         if (!inGroup.length) return null;
         inGroup.forEach(r => { delete r.group; });
-        const label = TILES.indexOf(key) >= 0 ? 'From ' + (chapters[key] || key) + ' milestone' : key === 'services' ? 'From Services' : key === 'mine' ? 'Added by you' : pane === 'setup' ? 'Other opening costs' : 'Other monthly bills';
+        const label = TILES.indexOf(key) >= 0 ? 'From ' + (chapters[key] || key) + ' milestone' : key === 'services' ? 'From Services' : key === 'owned' ? 'You already own' : key === 'mine' ? 'Added by you' : pane === 'setup' ? 'Other opening costs' : 'Other monthly bills';
         return { key: key, label: label, total: t.cents(inGroup.reduce((s, r) => s + (r.amount || 0), 0)), estimated: inGroup.filter(r => r.status === 'estimate').length, missing: inGroup.filter(r => r.status === 'missing').length, lines: inGroup };
       }).filter(Boolean);
       const count = s => rows.filter(r => r.status === s).length;
@@ -1457,7 +1465,8 @@
     const avgPrice = avg('price'), avgSupplies = avg('supplies'), avgLeaves = avgPrice - avgSupplies, avgMinutes = avg('minutes');
     if (fixed !== null) out.breakEvenPerWeek = fixed === 0 ? 0 : avgLeaves > 0 ? Math.ceil(fixed / (avgLeaves * WEEKS_PER_MONTH) - 1e-9) : null;
     const herMix = v.mix && !out.even ? Math.round(v.mix.visits / (v.mix.period === 'week' ? 1 : WEEKS_PER_MONTH)) : 0;
-    out.defaultPerWeek = Math.min(60, Math.max(1, herMix || (out.breakEvenPerWeek ? out.breakEvenPerWeek + 2 : 10)));
+    // Within the weekly-patients slider, 0 to 40 (the founder's brief, Build 98).
+    out.defaultPerWeek = Math.min(40, Math.max(1, herMix || (out.breakEvenPerWeek ? out.breakEvenPerWeek + 2 : 10)));
     // No choice yet (null, undefined or empty) is the default, never zero patients.
     const pw = options.perWeek === null || options.perWeek === undefined || options.perWeek === '' ? NaN : Number(options.perWeek);
     out.perWeek = Number.isFinite(pw) && pw >= 0 && pw <= 200 ? Math.round(pw) : out.defaultPerWeek;
@@ -2510,9 +2519,9 @@
       t.arr(t.obj(board[pane]).groups).forEach(group => t.arr(group.lines).forEach(l => {
         const need = /^need:/.test(l.id) ? l.id.slice(5).replace(/:monthly$/, '') : '';
         const per = pane === 'monthly' ? (l.cadence === 'annual' ? '/yr' : '/mo') : '';
-        const figure = l.status === 'owned' ? (l.note || '') : l.amount === null || l.amount === undefined ? 'No figure yet' : dollars(l.amount) + per + (l.status === 'estimate' ? ' est.' : '');
+        const figure = l.status === 'owned' ? 'You already own · $0 needed' : l.amount === null || l.amount === undefined ? 'No figure yet' : dollars(l.amount) + per + (l.status === 'estimate' ? ' est.' : '');
         push({ id: 'money:' + pane + ':' + l.id, kind: 'money', chapter: 'money', path: [chapter('money').label, label], title: l.label,
-          preview: [figure, l.status === 'owned' ? '' : l.note, group.label].filter(Boolean).join(' · '), image: group.key === 'services' && need ? serviceArt(t.arr(t.obj(t.arr(k.needs).find(n => n.id === need)).services)[0]) || art.money || '' : typeof art[group.key] === 'string' ? art[group.key] : art.money || '',
+          preview: [figure, l.status === 'owned' ? '' : l.note, group.key === 'owned' ? '' : group.label].filter(Boolean).join(' · '), image: group.key === 'services' && need ? serviceArt(t.arr(t.obj(t.arr(k.needs).find(n => n.id === need)).services)[0]) || art.money || '' : typeof art[group.key] === 'string' ? art[group.key] : art.money || '',
           scope: '', inPlan: true, need: need,
           action: { kind: 'view-cost', label: act.viewCost, id: l.id, tab: 'money', pane: pane }, quick: null,
           text: { title: l.label, words: need ? needWords.get(need) || '' : '', body: group.label + ' ' + (l.note || '') } });
@@ -2627,8 +2636,8 @@
     const cfg = config(k, t), errors = check.errors;
     if (!Object.keys(cfg).length) { errors.push('search: connect.search is required'); return; }
     t.arr(cfg.hints).forEach((h, i) => check.text(h, 'search hint ' + i, 40));
-    ['placeholder', 'hintsLabel', 'none', 'inPlan', 'notInPlan', 'onWeek', 'done', 'addsDevice', 'scopeTitle', 'options'].forEach(key => check.text(t.obj(cfg.copy)[key], 'search copy ' + key, 120));
-    ['addService', 'openService', 'viewCost', 'checkRules', 'thisWeek', 'onWeek', 'openStep', 'openMenu', 'open'].forEach(key => check.text(t.obj(cfg.actions)[key], 'search action ' + key, 24));
+    ['placeholder', 'hintsLabel', 'quickLabel', 'closeHint', 'addedToast', 'none', 'inPlan', 'notInPlan', 'onWeek', 'done', 'addsDevice', 'scopeTitle', 'options'].forEach(key => check.text(t.obj(cfg.copy)[key], 'search copy ' + key, 120));
+    ['addService', 'openService', 'viewCost', 'checkRules', 'thisWeek', 'onWeek', 'openStep', 'openMenu', 'open', 'view', 'check', 'added'].forEach(key => check.text(t.obj(cfg.actions)[key], 'search action ' + key, 24));
     ['services', 'menu', 'money', 'safety'].forEach(key => { const c = t.obj(t.obj(cfg.chapters)[key]); check.text(c.badge, 'search chapter ' + key + ' badge', 8); check.text(c.label, 'search chapter ' + key + ' label', 40); });
     t.arr(cfg.aliases).forEach((a, i) => {
       if (!t.arr(a.terms).length || !t.arr(a.means).length) errors.push('search: alias ' + i + ' needs terms and means');

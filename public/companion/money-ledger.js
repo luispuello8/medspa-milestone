@@ -1,5 +1,8 @@
 /* Money: To open · Monthly · Profits (the founder's mockups, December 4). It reads the engine's `money.board` and
-   `G.profits`; every figure is the engine's. Pane, open rows and the Profits sandbox are presentation state. */
+   `G.profits`; every figure is the engine's. Pane, open rows and the Profits sandbox are presentation state.
+   Build 98 (the founder's brief, "Polish layer"): the donut's arcs glide (250 ms) and the big totals roll (220 ms)
+   from what she saw last; with reduced motion both simply change. Group labels and "Needed for" are links to where
+   the cost comes from, "I own this" moves a room or device purchase to You already own, and Profits saves with Undo. */
 (function(ui){
   'use strict';
   const {esc,button,field,select}=ui;
@@ -8,17 +11,51 @@
   const panes={setup:'To open',monthly:'Monthly',profits:'Profits'};
   const colors=['#541e32','#ab6579','#c39a75','#7f9483','#d8b9a3','#9c7f8d','#e2cdb3'];
   const closed=new Set(), editing=new Set();
+  const rings=new Map(), rolls=new Map(), formats=new Map();
+  const still=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const signed=n=>(n>=0?'+':'-')+whole(Math.abs(n));
   const sandbox={perWeek:null,edits:{}};
   let pane;
   // Her figure can be typed in the row for a kind of cost or a monthly subscription; a purchase opens its planner.
   const inlineOk=id=>/^cost:/.test(id)||/^need:.+:monthly$/.test(id);
-  function donut(parts){
-    const sum=parts.reduce((n,p)=>n+(p.amount||0),0);let end=0;
-    const stops=parts.flatMap(p=>{if(!p.amount||!sum)return [];const start=end;end+=p.amount/sum*100;return [p.color+' '+start+'% '+end+'%'];});
-    return '<div class="ml-ring" aria-hidden="true" style="--segments:'+(stops.length?'conic-gradient('+stops.join(',')+')':'#e4dace')+'"></div>';
+  /* The donut: one arc per part, drawn from where each arc was last time this ring was shown, then settled. */
+  function donut(parts,key){
+    const sum=parts.reduce((n,p)=>n+(p.amount>0?p.amount:0),0);let at=0;
+    const arcs=sum?parts.filter(p=>p.amount>0).map(p=>{const len=p.amount/sum*100,start=at;at+=len;return {len,start,color:p.color};}):[];
+    const was=rings.get(key)||[];rings.set(key,arcs);
+    const dash=(len,start)=>'stroke-dasharray:'+len.toFixed(3)+' '+(100-len).toFixed(3)+';stroke-dashoffset:'+(-start).toFixed(3);
+    return '<svg class="ml-donut" viewBox="0 0 42 42" aria-hidden="true"><g transform="rotate(-90 21 21)"><circle class="ml-track" cx="21" cy="21" r="15.9155" pathLength="100"/>'+
+      arcs.map((a,i)=>{const w=was[i]||{len:0,start:a.start};return '<circle cx="21" cy="21" r="15.9155" pathLength="100" stroke="'+a.color+'" style="'+dash(w.len,w.start)+'" data-len="'+a.len+'" data-start="'+a.start+'"/>';}).join('')+'</g></svg>';
   }
+  // A total that rolls from the figure she saw last to the new one.
+  function roll(key,value,format){
+    const from=rolls.has(key)?rolls.get(key):value;rolls.set(key,value);formats.set(key,format);
+    return '<span class="ml-roll" data-roll="'+esc(key)+'" data-from="'+from+'" data-to="'+value+'">'+esc(format(from))+'</span>';
+  }
+  function settle(){
+    requestAnimationFrame(()=>{
+      const snap=still();
+      document.querySelectorAll('.ml-money .ml-donut circle[data-len]').forEach(c=>{
+        c.getBoundingClientRect();
+        const len=Number(c.dataset.len),start=Number(c.dataset.start);
+        c.style.strokeDasharray=len.toFixed(3)+' '+(100-len).toFixed(3);c.style.strokeDashoffset=(-start).toFixed(3);
+        c.removeAttribute('data-len');
+      });
+      document.querySelectorAll('.ml-money [data-roll][data-from]').forEach(el=>{
+        const from=Number(el.dataset.from),to=Number(el.dataset.to),format=formats.get(el.dataset.roll)||whole;
+        el.removeAttribute('data-from');
+        if(snap||from===to){el.textContent=format(to);return;}
+        const t0=performance.now();
+        const step=now=>{if(!el.isConnected)return;const k=Math.min(1,(now-t0)/220),e=1-Math.pow(1-k,3);el.textContent=format(k<1?Math.round(from+(to-from)*e):to);if(k<1)requestAnimationFrame(step);};
+        requestAnimationFrame(step);
+      });
+    });
+  }
+  // Where a cost comes from: its milestone, Services, or her Foundation (what she already owns).
+  const sourceOf=key=>['business','space','digital','vendors'].includes(key)?'tile:'+key:key==='services'?'services':key==='owned'?'foundation':'';
+  const sourceLink=(to,text)=>to?'<button type="button" class="ml-src" data-cx="moneySource" data-id="'+esc(to)+'">'+esc(text)+'</button>':esc(text);
   function figure(l,per){
-    if(l.status==='owned')return '$0 needed';
+    if(l.status==='owned')return '$0 ✓';
     if(l.amount===null)return '';
     return currency(l.amount)+(per||'')+(l.status==='estimate'?' est.':'');
   }
@@ -26,11 +63,11 @@
   function sub(l){
     const parts=[];
     if(l.note&&l.status!=='owned')parts.push(esc(l.note));
-    if(l.status==='owned')parts.push('You already own');
+    if(l.status==='owned')parts.push(sourceLink('foundation','You already own'));
     else if(l.status==='estimate')parts.push('Auto-estimated'+(l.source&&l.source.url?' · '+ui.link(l.source.url,'Source').replace('<a ','<a title="'+esc([l.source.label,l.source.checkedOn].filter(Boolean).join(' · '))+'" '):''));
     else if(l.status==='mine')parts.push(l.evidence==='paid'?'Paid':l.evidence==='quote'?'Your quote':'Your figure');
     else parts.push('No figure yet');
-    if(l.neededFor&&l.neededFor.length&&l.neededFor.length<menuSize)parts.push('Needed for '+esc(l.neededFor.join(', ')));
+    if(l.neededFor&&l.neededFor.length&&l.neededFor.length<menuSize)parts.push(sourceLink('services','Needed for '+l.neededFor.join(', ')));
     if(l.id==='need:skincare'&&skincare.length)parts.push('In your menu: '+esc(skincare.join(', ')));
     if(l.remaining!=null)parts.push(esc(currency(l.remaining))+' remaining');
     return parts.join(' · ');
@@ -41,9 +78,10 @@
   function row(l,color,monthly){
     const write=ui.host.canWrite(), per=monthly?'/mo':'', yearly=l.per==='year';
     const canInline=write&&inlineOk(l.id), open=editing.has(l.id);
+    const own=write&&l.ownable?'<button type="button" class="ml-own" data-cx="ownThis" data-id="'+esc(l.id)+'">I own this</button>':'';
     const edit=!write||l.status==='owned'?'':canInline?'<button type="button" class="ml-edit" data-cx="editRow" data-id="'+esc(l.id)+'">'+(open?'Close':l.status==='missing'?'Add amount':'Edit')+'</button>':'<button type="button" class="ml-edit" data-cx="ledgerItem" data-id="'+esc(l.id)+'">'+(l.status==='missing'?'Add amount':'Edit')+'</button>';
     const form=canInline&&open?inlineForm(l.id,'cost',(yearly?'Yearly amount for ':monthly?'Monthly amount for ':'Amount for ')+l.label,yearly?'/yr':monthly?'/mo':'',l.status==='mine'?(yearly&&l.amount!=null?Math.round(l.amount*1200)/100:l.amount):null):'';
-    return '<div class="ml-row is-'+l.status+'" data-row="'+esc(l.id)+'"><i style="background:'+color+'"></i><span class="ml-row-text"><strong>'+esc(l.label)+'</strong><small>'+sub(l)+'</small></span><b>'+esc(figure(l,per))+'</b>'+edit+form+'</div>';
+    return '<div class="ml-row is-'+l.status+'" data-row="'+esc(l.id)+'"><i style="background:'+color+'"></i><span class="ml-row-text"><strong>'+esc(l.label)+'</strong><small>'+sub(l)+'</small>'+own+'</span><b>'+esc(figure(l,per))+'</b>'+edit+form+'</div>';
   }
   function cta(text,actions){return '<section class="ml-cta"><p>'+esc(text)+'</p><div>'+actions+'</div></section>';}
   function ledger(g){
@@ -52,13 +90,13 @@
     const groups=b.groups.map((group,i)=>({...group,color:colors[i%colors.length]}));
     const cons=monthly?g.money.board.monthly.consumables:[];
     const any=b.groups.some(x=>x.lines.some(l=>l.amount!==null&&l.status!=='owned'));
-    const head=any?whole(b.total)+(b.estimated?' est.':'')+(monthly?'/mo':''):'Add your first figure';
-    const lead=(monthly?'Simple monthly estimates':'Simple opening estimates')+' · Edit any amount anytime';
+    const head=any?roll(pane,b.total,whole)+esc((b.estimated?' est.':'')+(monthly?'/mo':'')):esc('Add your first figure');
+    const lead=monthly?'Simple monthly estimates · Consumables auto-estimated per visit':'Simple opening estimates · Edit any amount anytime';
     const counts=[b.estimated?b.estimated+' estimated':'',b.mine?b.mine+' yours':'',b.missing?b.missing+' to add':''].filter(Boolean).join(' · ');
-    const hero='<div class="ml-summary">'+donut(groups.map(x=>({amount:x.total,color:x.color})))+'<div><span class="ml-eyebrow">'+(monthly?'Monthly bills':'Opening costs')+'</span><h2>'+esc(head)+'</h2><p>'+esc(lead)+'</p>'+(counts?'<p class="ml-counts">'+esc(counts)+'</p>':'')+'</div></div>';
+    const hero='<div class="ml-summary">'+donut(groups.map(x=>({amount:x.total,color:x.color})),pane)+'<div><span class="ml-eyebrow">'+(monthly?'Monthly bills':'To open')+'</span><h2>'+head+'</h2><p>'+esc(lead)+'</p>'+(counts?'<p class="ml-counts">'+esc(counts)+'</p>':'')+'</div></div>';
     const list=groups.map(group=>{
       const key=pane+'-'+group.key;
-      return '<details data-ledger-group="'+esc(key)+'"'+(closed.has(key)?'':' open')+'><summary><i style="background:'+group.color+'"></i><strong>'+esc(group.label)+'</strong><b>'+(group.total||group.lines.every(l=>l.status==='owned')?esc(whole(group.total)+(group.estimated?' est.':'')+(monthly?'/mo':'')):'')+'</b></summary>'+group.lines.map(l=>row(l,group.color,monthly)).join('')+'</details>';
+      return '<details data-ledger-group="'+esc(key)+'"'+(closed.has(key)?'':' open')+'><summary><i style="background:'+group.color+'"></i><strong>'+sourceLink(sourceOf(group.key),group.label)+'</strong><b>'+(group.key==='owned'?'$0 needed':group.total?esc(whole(group.total)+(group.estimated?' est.':'')+(monthly?'/mo':'')):'')+'</b></summary>'+group.lines.map(l=>row(l,group.color,monthly)).join('')+'</details>';
     }).join('');
     const consumables=cons.length?'<details data-ledger-group="monthly-consumables"'+(closed.has('monthly-consumables')?'':' open')+'><summary><i style="background:#b7a089"></i><strong>Auto-estimated consumables (from Services)</strong><b>Per visit</b></summary>'+cons.map(c=>{
       const write=ui.host.canWrite(), open=editing.has('supply:'+c.id);
@@ -73,20 +111,23 @@
       ? cta('See how many patients cover these bills',(write?button('+ Add a bill','newLedgerCost','monthly'):'')+review+'<button class="cx-button primary" data-cx="moneyNext" data-id="profits">Open Profits →</button>')
       : cta('Add your own opening cost or continue',(write?button('+ Add a cost','newLedgerCost','setup'):'')+review+'<button class="cx-button primary" data-cx="moneyNext" data-id="monthly">Next: Monthly →</button>');
     const budget=monthly?'':'<button class="ml-secondary" data-act="plan-capital">Opening budget · '+(g.money.capital===null?'Add amount':esc(currency(g.money.capital)))+'</button>';
+    settle();
     return '<section>'+hero+list+consumables+budget+end+'</section>';
   }
   // Profits: the sandbox. Nothing is saved until "Save changes to My Menu".
   function profitsData(g){return ui.G.profits(g,{perWeek:sandbox.perWeek,edits:sandbox.edits});}
   function profitsHero(pf){
-    const split=[['supplies','#c39a75'],['bills','#ab6579'],['profit','#4d7358']].map(([key,color])=>({amount:(pf.split.find(s=>s.key===key)||{}).amount||0,color}));
+    const part=key=>(pf.split.find(s=>s.key===key)||{}).amount||0;
+    const split=[{amount:part('bills'),color:'#ab6579'},{amount:part('profit'),color:'#4d7358'}];
     let head,line='';
     if(pf.state!=='ready')head=pf.state==='none'?'Add treatments in My Menu':'Add consumables to see your break-even';
     else if(pf.fixedMonthly===null)head='Add a monthly bill to see your break-even';
     else if(pf.breakEvenPerWeek===null)head='At these prices, visits do not cover your bills';
     else head=pf.breakEvenPerWeek+' patient'+(pf.breakEvenPerWeek===1?'':'s')+' / wk to break even';
-    if(pf.state==='ready'&&pf.fixedMonthly!==null)line='Covers '+whole(pf.fixedMonthly)+'/mo bills'+(pf.fixedEstimated?' est.':'')+' · At '+pf.perWeek+' patient'+(pf.perWeek===1?'':'s')+'/wk: '+(pf.profit>=0?'+':'-')+whole(Math.abs(pf.profit))+'/mo est. profit';
+    if(pf.state==='ready'&&pf.fixedMonthly!==null)line=esc('Covers '+whole(pf.fixedMonthly)+'/mo bills'+(pf.fixedEstimated?' est.':'')+' · At '+pf.perWeek+' patient'+(pf.perWeek===1?'':'s')+'/wk: ')+roll('profit',pf.profit,signed)+esc('/mo est. profit');
+    const legend=pf.state==='ready'&&pf.fixedMonthly!==null?'<p class="ml-legend"><span><i style="background:#ab6579"></i>Fixed bills</span><span><i style="background:#4d7358"></i>Projected profit</span></p>':'';
     const more=pf.fixedMissing?pf.fixedMissing+' monthly bill'+(pf.fixedMissing===1?'':'s')+' still to add, so your break-even may rise.':'';
-    return donut(split)+'<div><span class="ml-eyebrow">Profits</span><h2>'+esc(head)+'</h2>'+(line?'<p>'+esc(line)+'</p>':'')+(more?'<p class="ml-counts">'+esc(more)+'</p>':'')+'</div>';
+    return donut(split,'profits')+'<div><span class="ml-eyebrow">Patients for profit</span><h2>'+esc(head)+'</h2>'+(line?'<p>'+line+'</p>':'')+legend+(more?'<p class="ml-counts">'+esc(more)+'</p>':'')+'</div>';
   }
   function leavesText(r){return r.leaves===null?'Add consumables':'Leaves '+currency(r.leaves)+'/visit'+(r.suppliesStatus==='estimate'?' est.':'');}
   function weekText(pf){return pf.state==='ready'?'About '+pf.hoursPerWeek+' hrs/wk'+(pf.profit!==null?' · '+(pf.profit>=0?'+':'-')+whole(Math.abs(pf.profit))+'/mo est. profit':''):'';}
@@ -97,14 +138,17 @@
     const cards=pf.treatments.map(r=>{
       const l={status:r.suppliesStatus,amount:r.supplies,source:r.source,note:'',neededFor:[],remaining:null};
       const price=r.priceEditable?'<label>Price <span>$</span><input type="number" data-pf="amount" data-offer="'+esc(r.id)+'" min="0" max="100000" step="1" inputmode="decimal" value="'+esc(r.price)+'"'+(write?'':' disabled')+'></label>':'<span class="pf-fixed">Price '+esc(currency(r.price))+' a visit · series</span>';
-      return '<div class="pf-card"><div class="pf-top"><strong>'+esc(r.name)+'</strong><b data-leaves-for="'+esc(r.id)+'">'+esc(leavesText(r))+'</b></div><small>Consumables · '+(r.supplies===null?'Add in Monthly':esc(currency(r.supplies))+'/visit'+(r.suppliesStatus==='estimate'?' est. · Auto-estimated':' · Your figure'))+'</small><div class="pf-controls">'+price+'<label>Time <input type="number" data-pf="minutes" data-offer="'+esc(r.id)+'" min="5" max="480" step="5" inputmode="numeric" value="'+esc(r.minutes)+'"'+(write?'':' disabled')+'><span>min</span></label></div></div>';
+      return '<div class="pf-card"><div class="pf-top"><strong>'+esc(r.name)+'</strong><b data-leaves-for="'+esc(r.id)+'">'+esc(leavesText(r))+'</b></div><small>'+esc(r.supplies===null?'Consumables: add in Monthly':(r.suppliesStatus==='estimate'?'Auto-estimated consumables: ':'Your consumables: ')+currency(r.supplies)+'/visit')+'</small><div class="pf-controls">'+price+'<label>Time <input type="number" data-pf="minutes" data-offer="'+esc(r.id)+'" min="5" max="480" step="5" inputmode="numeric" value="'+esc(r.minutes)+'"'+(write?'':' disabled')+'><span>min</span></label></div></div>';
     }).join('');
     // Her expected mix (ChatGPT's visit-mix sheet) still sets the mix Profits uses.
     const mix='<p class="ml-counts">'+(pf.even?(pf.treatments.length>1?'An even mix of your treatments. ':''):'Using your expected mix of visits. ')+(write?'<button type="button" class="ml-link" data-act="opening-visits">Set your expected visit mix</button>':'')+'</p>';
-    const slider='<div class="pf-week"><label for="pf-range"><strong>Weekly patients</strong><output id="pf-count">'+esc(pf.perWeek)+'</output></label><input id="pf-range" type="range" min="0" max="60" step="1" value="'+esc(pf.perWeek)+'" data-pf="week"><small id="pf-week">'+esc(weekText(pf))+'</small></div>';
-    const save=write?'<section class="ml-cta"><p id="pf-note">'+(pf.changes.length?'Your new prices and times are only here until you save them.':'Play with price and time. My Menu changes only when you save.')+'</p><div><button class="cx-button primary" data-cx="saveProfits" id="pf-save"'+(pf.changes.length?'':' disabled')+'>Save changes to My Menu →</button></div></section>':'';
+    const slider='<div class="pf-week"><label for="pf-range"><strong>Weekly patients</strong><output id="pf-count">'+esc(pf.perWeek)+'</output></label><input id="pf-range" type="range" min="0" max="40" step="1" value="'+esc(pf.perWeek)+'" data-pf="week"><small id="pf-week">'+esc(weekText(pf))+'</small></div>';
+    const save=write?'<section class="ml-cta"><p>Like these numbers?</p><small id="pf-note">'+esc(saveNote(pf))+'</small><div><button class="cx-button primary" data-cx="saveProfits" id="pf-save"'+(pf.changes.length?'':' disabled')+'>'+esc(saveLabel(pf))+'</button></div></section>':'';
+    settle();
     return '<section><div class="ml-summary" id="pf-hero">'+profitsHero(pf)+'</div><h3 class="pf-title">Your services</h3>'+cards+mix+slider+save+ui.review(g.money.review,'profits',g)+(g.vision.myMenu.locked?ui.practiceLink(g):'')+'</section>';
   }
+  const saveNote=pf=>pf.changes.length?'Your new prices and times stay here until you save them.':'Play with price and time. My Menu changes only when you save.';
+  const saveLabel=pf=>pf.changes.length?'Save changes to My Menu →':'Synced with My Menu ✓';
   // Live: the sandbox repaints its figures without redrawing the inputs she is using.
   function repaint(){
     const pf=profitsData(ui.guide()), hero=document.getElementById('pf-hero');
@@ -113,8 +157,9 @@
     pf.treatments.forEach(r=>{const el=Array.from(document.querySelectorAll('[data-leaves-for]')).find(x=>x.dataset.leavesFor===r.id);if(el)el.textContent=leavesText(r);});
     const week=document.getElementById('pf-week');if(week)week.textContent=weekText(pf);
     const count=document.getElementById('pf-count');if(count)count.textContent=pf.perWeek;
-    const save=document.getElementById('pf-save');if(save)save.disabled=!pf.changes.length;
-    const note=document.getElementById('pf-note');if(note)note.textContent=pf.changes.length?'Your new prices and times are only here until you save them.':'Play with price and time. My Menu changes only when you save.';
+    const save=document.getElementById('pf-save');if(save){save.disabled=!pf.changes.length;save.textContent=saveLabel(pf);}
+    const note=document.getElementById('pf-note');if(note)note.textContent=saveNote(pf);
+    settle();
   }
   document.addEventListener('input',e=>{
     const el=e.target, kind=el.dataset&&el.dataset.pf;
@@ -130,11 +175,29 @@
     if(!ui.host.canWrite())return;
     const pf=profitsData(ui.guide());
     if(!pf.changes.length)return;
-    ui.host.change(p=>ui.G.saveProfits(p,ui.K,pf.changes,ui.host.today()));
+    if(!ui.undoable('My Menu updated with new prices & times',p=>ui.G.saveProfits(p,ui.K,pf.changes,ui.host.today())))return;
     sandbox.edits={};
-    ui.host.toast('Saved to My Menu: '+pf.changes.length+' treatment'+(pf.changes.length===1?'':'s')+' updated.');
     ui.host.refresh();
   };
+  /* "I own this": a room or device purchase moves to You already own, at $0 needed. Undo puts it back. It records the
+     purchase as hers (the plan's purchase record); her Foundation answers are not rewritten. */
+  ui.actions.ownThis=id=>{
+    const g=ui.guide(), l=g.money.board.setup.groups.flatMap(x=>x.lines).find(x=>x.id===id);
+    if(!l||!l.ownable)return;
+    if(!ui.undoable(l.label+' moved to You already own',p=>ui.G.setBuy(p,ui.K,l.need,{status:'owned'},ui.host.today())))return;
+    closed.delete('setup-owned');
+    ui.host.refresh();
+    const row=Array.from(document.querySelectorAll('.ml-money .ml-row')).find(r=>r.dataset.row===id);
+    if(row&&ui.pulse)ui.pulse(row);
+  };
+  // A source label: to the milestone the cost comes from, to Services, or to her Foundation.
+  ui.actions.moneySource=to=>{
+    if(to==='foundation'){ui.actions.foundation();const owned=document.querySelector('.cx-foundation h3');if(owned&&ui.pulse)ui.pulse(owned);return;}
+    if(to==='services'){ui.host.openServices();return;}
+    if(/^tile:/.test(to))ui.openLaunchTile(to.slice(5),()=>{const list=document.querySelector('.cx-list');if(list&&ui.pulse)ui.pulse(list);});
+  };
+  // A link inside a group's header opens its place without folding the group.
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.ml-money summary .ml-src'))e.preventDefault();},true);
   ui.actions.editRow=id=>{if(editing.has(id))editing.delete(id);else editing.add(id);ui.host.refresh();const form=Array.from(document.querySelectorAll('.ml-inline')).find(f=>f.dataset.id===id.replace(/^supply:/,''));form?.querySelector('input')?.focus();};
   ui.actions.moneyNext=id=>ui.actions.moneyPane(id);
   // The next line without a figure: its box.
@@ -184,8 +247,7 @@
       const row=Array.from(document.querySelectorAll('.ml-money .ml-row')).find(r=>r.dataset.row===id);
       if(!row)return;
       const group=row.closest('details');if(group&&!group.open)group.open=true;
-      row.scrollIntoView({block:'center'});
-      row.classList.add('is-found');setTimeout(()=>row.classList.remove('is-found'),2600);
+      if(ui.pulse)ui.pulse(row);else row.scrollIntoView({block:'center'});
       (row.querySelector('.ml-edit')||row).focus?.({preventScroll:true});
     };
     if(document.documentElement.dataset.tab==='money'){ui.host.refresh();after();}

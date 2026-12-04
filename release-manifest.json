@@ -16,6 +16,35 @@
   },
   "builds": [
     {
+      "build": 98,
+      "date": "2026-12-04",
+      "by": "Claude",
+      "title": "Money polish, Undo, and search as a floating card on phones",
+      "review": "founder",
+      "engine": "1.8.13",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "On a phone the search is a floating card near the top, never the full screen: at most 55% of the screen, results scroll inside it, the page stays in view under a frosted background. Tap outside, Cancel, swipe up on the box or Escape to close. Before she types: \"Quick searches\" chips (SkinPen, Hydro Facial, Suite rent, Medical director, LLC & EIN).",
+        "\"+ Add\" in search adds the service without leaving the search: the button turns to \"Added ✓\" and a dark toast says \"{service} added · Money updated\" with Undo. Tapping the row still opens the service. Rows end in short links on a phone: View →, Check →, Open →.",
+        "Undo toasts: adding a service, \"I own this\", saving Profits to My Menu (\"My Menu updated with new prices & times\") and adding a step to her week (\"Added to This week on Today\"). One at a time, 16 px above the bottom bar, gone after 4 seconds, paused while touched.",
+        "Money: eyebrows TO OPEN, MONTHLY BILLS and PATIENTS FOR PROFIT; the donut arcs glide and the big totals roll when a figure changes (both simply change with reduced motion); figures line up in columns.",
+        "To open: what she owns is its own group, \"You already own\", each row \"$0 ✓\" and the group \"$0 needed\". A room or device purchase she has not ordered or paid for has an \"I own this\" button that moves it there.",
+        "Group labels (\"From Business milestone\", \"From Services\", \"You already own\") and \"Needed for ...\" are links: to that milestone (marked in soft blush for a second), to Services, or to her Foundation.",
+        "Profits: the donut has two parts, Fixed bills and Projected profit, with a small key. Price and Time are pills, the line under each treatment says \"Auto-estimated consumables: $X/visit\", the weekly patients slider runs 0 to 40, and the bottom card asks \"Like these numbers?\" with \"Synced with My Menu ✓\" until she changes something."
+      ],
+      "toTest": [
+        "On a phone, tap search on Today. The card should float with the page visible behind it and close when you tap outside. Type \"skin pen\" and tap + Add: it should say Added ✓ and show the toast; tap Undo and it goes back to + Add.",
+        "Money, To open: tap \"I own this\" on a room or device row; it moves to You already own at $0 ✓; tap Undo. Tap a group label such as \"From Business milestone\" and check where it takes you.",
+        "Money, Profits: change a price, watch the donut and profit roll, tap Save changes to My Menu, then Undo: the old price is back and the button says Synced with My Menu ✓."
+      ],
+      "known": [
+        "\"I own this\" records the purchase as hers in the plan. It does not change her Foundation answers.",
+        "The toast after adding a service says \"Money updated\" rather than a dollar amount: the cost it adds depends on what she picks in Services.",
+        "Save and sync my plan is still removed for testing (Build 94)."
+      ]
+    },
+    {
       "build": 97,
       "date": "2026-12-04",
       "by": "Claude",

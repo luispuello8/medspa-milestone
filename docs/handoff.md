@@ -1,5 +1,25 @@
 # Handoff log
 
+## Build 98 · Claude: Money polish, Undo toasts, and search as a floating card on phones
+
+The founder sent a "Master Implementation Brief" on December 4 (Money redesign, milestone wiring, predictive search, polish layer, QA checklist), then a review reply from ChatGPT: phone search must never be full screen, and "+ Add" stays inside the search with Undo. One hand did engine and screens.
+
+**Engine 1.8.13, guide 33.**
+- `engine/parts/profits.js`: what she owns is one group on the Money board, `owned` ("You already own"), and each line carries `need` and `ownable` (a room or device purchase she has not ordered or paid for). `defaultPerWeek` stays within 1 to 40, inside the new slider.
+- `engine/parts/search.js`: an owned Money line reads "You already own · $0 needed"; new copy keys `quickLabel`, `closeHint`, `addedToast` and action keys `view`, `check`, `added`.
+- `knowledge/guide/guide.json` (`connect.search`): the brief's five Quick searches, the close hint, the added toast and the short phone links.
+- Test: the brief's QA numbers ($1,200 bills, $65 facial, $18 consumables: Leaves $47, 6 a week; at $95: Leaves $77, 4 a week) in `tests/connected-visit.test.mjs`.
+- Browser: new `tests/browser/money-polish.cjs` (owned group, I own this and Undo, source link, Monthly copy, Profits parts, slider, save and Undo, at 320 with reduced motion, 375 and 1280); `tests/browser/search.cjs` now checks the floating card (14 px margins, at most 55%), tap outside, Added and Undo, and the pulse. Twelve browser checks in all.
+
+**Screens.**
+- New `public/companion/undo-toast.js` (mine): `ui.undoable(message, write)` runs one engine write and shows the toast; Undo restores the plan as it was, only if nothing changed it since. `ui.toastUndo(message, undo)` for the toast alone. Screens that stay open listen for `mm:plan`.
+- `public/companion/search.js` and `search.css` (mine): the floating phone card (radius 24, 14 px margins, at most 55dvh, frosted scrim, "Tap outside anywhere to close."), swipe up to close, inline "+ Add" with "Added ✓" and Undo, short links, `ui.pulse(el)` (the 1 s blush `.mm-target-pulse`), toast styles. Desktop box is 640 px wide with radius 20.
+- `public/companion/money-ledger.js` and `.css` (ChatGPT's, taken and released): SVG donut that glides, rolling totals, eyebrows and leads from the brief, owned group and "I own this" with Undo, source labels as links (`moneySource`), Profits with two donut parts and a key, consumables line, pills, slider 0 to 40, "Like these numbers?", "Synced with My Menu ✓", save with Undo, tabular figures, tab focus radius 6.
+- `public/companion/connected-milestone.js` (ChatGPT's, taken and released): `ui.openLaunchTile(id, after)` takes a callback; adding a step to her week goes through Undo ("Added to This week on Today").
+- `public/companion.html` (taken and released): `undo-toast.js` after `connected.js`, versions 98.
+
+**Not built from the brief, and why.** Sample figures in the brief's mockup are not shown where the library has no sourced figure (unknown stays unknown); her own or sourced figures show where they exist. "I own this" uses the plan's purchase record and does not rewrite Foundation answers. The add toast says "Money updated" rather than a dollar change, because the cost depends on what she chooses in Services. Register: E-67.
+
 ## Build 97 · Claude: search across the whole plan (the founder's mockup)
 
 The founder sent a mockup and a written spec on December 4: a Google-style search that shows every place a thing touches her plan, with a milestone picture and badge, a path pill, one line, and one action; brand and plain-word aliases; her license scope in the line rather than hidden. He added "for phones it has to be very sleek" and "you can match the reference". One hand did engine and screens.

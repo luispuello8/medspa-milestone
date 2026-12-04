@@ -1,5 +1,6 @@
 // Build 97: the search box (public/companion/search.js on the search part). Real engine and customer UI.
 // Opens from Today and from the header, finds by brand, misspelling and alias, and each row lands on the exact place.
+// Build 98: on a phone a floating card (at most 55% of the screen, the page in view), + Add stays inside with Undo.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -36,15 +37,33 @@ async function check(browser, width, fixture) {
     await open();
     assert.equal(await layer.locator('[data-ms-hint]').count(),5);
     assert.equal(await rows().count(),0);
+    if(width<700){
+      // A card, never the full screen: 14 px from each side, at most 55% of the height, a close hint inside.
+      const box=await layer.locator('.ms-panel').boundingBox();
+      assert.ok(Math.abs(box.x-14)<=1&&Math.abs(width-box.x-box.width-14)<=1,'14 px margins');
+      assert.ok(box.height<=850*0.55+1,'at most 55dvh: '+box.height);
+      assert.match(await layer.locator('.ms-foot').innerText(),/Tap outside anywhere to close/);
+      assert.match(await layer.locator('.ms-hints').innerText(),/QUICK SEARCHES/i);
+      // Tapping outside closes it, and the page has not moved.
+      const y=await page.evaluate(()=>scrollY);
+      await page.mouse.click(width/2,820);
+      assert.equal(await layer.count(),0);
+      assert.equal(await page.evaluate(()=>scrollY),y);
+      await open();
+    }
     // A hint fills the box. Results show a badge, a path pill and a picture.
-    await layer.locator('[data-ms-hint="medical director"]').click();
-    assert.equal(await input.inputValue(),'medical director');
+    await layer.locator('[data-ms-hint="Medical director"]').click();
+    assert.equal(await input.inputValue(),'Medical director');
     const fee=rows().filter({hasText:'Medical director or collaboration fee'});
     assert.equal(await fee.count(),1);
     assert.match(await fee.locator('.ms-path').innerText(),/M3 · Money → Monthly/);
     assert.ok(await fee.locator('.ms-thumb img').count());
     assert.ok(await fits(),'no row leaves the screen');
-    if(width<700)assert.ok(await layer.locator('.ms-hints').isHidden(),'on a phone the hints give way to results');
+    if(width<700){
+      assert.ok(await layer.locator('.ms-hints').isHidden(),'on a phone the hints give way to results');
+      assert.ok((await layer.locator('.ms-panel').boundingBox()).height<=850*0.55+1,'results scroll inside the card');
+      assert.equal(await fee.locator('.ms-go').innerText(),'View →');
+    }
     // A misspelled brand still finds the treatment.
     await input.fill('hydrafcial');
     assert.match(await rows().first().innerText(),/Hydrodermabrasion/);
@@ -56,13 +75,14 @@ async function check(browser, width, fixture) {
     await rows().filter({hasText:'Rent or space payment'}).locator('.ms-main').click();
     assert.equal(await layer.count(),0);
     assert.equal(await page.locator('.ml-tabs [data-id=monthly]').getAttribute('aria-pressed'),'true');
-    assert.equal(await page.locator('.ml-row.is-found[data-row="cost:rent"]').count(),1);
+    assert.equal(await page.locator('.ml-row.mm-target-pulse[data-row="cost:rent"]').count(),1,'the row is marked for a second');
     // The header carries the button on every other tab. + This week works inside the search and says so.
     await open();await input.fill('register the business');
     const row=rows().filter({hasText:'Register the business'}).first(), week=row.locator('.ms-quick');
     assert.equal(await week.getAttribute('aria-pressed'),'false');
     await week.click();
     await page.waitForFunction(()=>MMCompanionHost.guide().roadmap.items.find(i=>i.title==='Register the business').week);
+    assert.match(await page.locator('.mm-toast').innerText(),/Added to This week on Today/);
     assert.equal(await rows().filter({hasText:'Register the business'}).first().locator('.ms-quick').getAttribute('aria-pressed'),'true');
     await rows().filter({hasText:'Register the business'}).first().locator('.ms-quick').click();
     await page.waitForFunction(()=>!MMCompanionHost.guide().roadmap.items.find(i=>i.title==='Register the business').week);
@@ -75,16 +95,29 @@ async function check(browser, width, fixture) {
     assert.equal(await page.locator('.cx-segments [data-id=safety]').getAttribute('aria-pressed'),'true');
     await sheet.locator('.cx-close').click();
     await page.locator('.c-layer.is-open').waitFor({state:'detached'});
-    // + Add service: Microneedling joins her vision and Services opens on it.
+    // + Add: Microneedling joins her vision, the search stays open, the button says Added and the toast offers Undo.
     await open();await input.fill('skin pen');
     const micro=rows().first();
     assert.match(await micro.innerText(),/Microneedling/);
     await micro.locator('.ms-quick').click();
     await page.waitForFunction(()=>MMCompanionHost.guide().vision.services.find(s=>s.id==='micro').inVision);
+    assert.equal(await layer.count(),1,'still in the search');
+    assert.match(await rows().first().locator('.ms-added').innerText(),/Added ✓/);
+    const toast=page.locator('.mm-toast');
+    assert.match(await toast.innerText(),/Microneedling added · Money updated/);
+    // The toast sits above the bottom bar, never on it.
+    const nav=await page.locator('.c-nav').boundingBox(), tb=await toast.boundingBox();
+    if(nav&&nav.height)assert.ok(tb.y+tb.height<=nav.y-15,'16 px above the bar');
+    await toast.getByRole('button',{name:'Undo'}).click();
+    await page.waitForFunction(()=>!MMCompanionHost.guide().vision.services.find(s=>s.id==='micro').inVision);
+    assert.equal(await rows().first().locator('.ms-added').count(),0,'back to + Add after Undo');
+    // The row itself opens the service in Services.
+    await rows().first().locator('.ms-main').click();
+    assert.equal(await layer.count(),0);
     await page.getByText('Microneedling',{exact:false}).first().waitFor();
     assert.match(await page.locator('#stage').innerText(),/Microneedling/);
     assert.deepEqual(errors,[]);
-    console.log(width+' px passed: hints, badges, misspelling, Escape, view cost, this week, check rules, add service.');
+    console.log(width+' px passed: card, hints, badges, misspelling, Escape, view cost, this week, check rules, add with Undo.');
   }finally{await page.close()}
 }
 (async()=>{

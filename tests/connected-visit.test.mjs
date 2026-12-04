@@ -257,7 +257,7 @@ test('Money by milestone: every line sits under the milestone it comes from, own
   const base=lockedMenu(menu(vision(),{single:65}));
   const g=guide(base,{answers:A({owned:['chair'],region:'Rhode Island'})}), b=g.money.board;
   for (const pane of ['setup','monthly']) {
-    const keys=b[pane].groups.map(x=>x.key), order=['business','space','digital','vendors','services','mine','other'];
+    const keys=b[pane].groups.map(x=>x.key), order=['services','business','space','digital','vendors','owned','mine','other'];
     assert.deepEqual(keys, order.filter(k=>keys.includes(k)), pane+': milestone order');
     assert.ok(b[pane].groups.every(x=>x.label!=='From My Milestone'), pane+': never a generic milestone');
     const shown=b[pane].groups.flatMap(x=>x.lines.map(l=>l.id));
@@ -266,7 +266,12 @@ test('Money by milestone: every line sits under the milestone it comes from, own
     assert.equal(b[pane].total, b[pane].groups.reduce((n,x)=>n+x.total,0));
   }
   const line=(pane,id)=>b[pane].groups.flatMap(x=>x.lines.map(l=>({...l,group:x.key}))).find(l=>l.id===id);
-  assert.deepEqual([line('setup','need:chair').status, line('setup','need:chair').amount, line('setup','need:chair').note], ['owned', 0, 'You already own']);
+  // Build 98: what she owns is its own group at $0 needed; a room purchase she has not paid for can be marked owned.
+  assert.deepEqual([line('setup','need:chair').status, line('setup','need:chair').amount, line('setup','need:chair').note, line('setup','need:chair').group], ['owned', 0, 'You already own', 'owned']);
+  assert.deepEqual([b.setup.groups.find(x=>x.key==='owned').label, b.setup.groups.find(x=>x.key==='owned').total], ['You already own', 0]);
+  assert.deepEqual([line('setup','need:light').ownable, line('setup','need:light').need, line('setup','need:chair').ownable, line('setup','need:skincare').ownable], [true, 'light', false, false]);
+  const owned=guide(G.setBuy(base,K,'light',{status:'owned'},D),{answers:A({owned:['chair'],region:'Rhode Island'})}).money.board;
+  assert.ok(owned.setup.groups.find(x=>x.key==='owned').lines.some(l=>l.id==='need:light' && l.amount===0));
   assert.deepEqual([line('setup','need:skincare').group, line('setup','need:skincare').note, line('setup','need:skincare').status], ['services', 'First time purchase', 'estimate']);
   assert.equal(line('setup','cost:business-registration').group, 'business');
   assert.equal(line('setup','cost:location-deposit').group, 'space');
@@ -291,6 +296,23 @@ test('a medical director fee is listed only for a license and services that brin
   assert.ok(!ids(A({role:'rn',services:['skin']})).includes('cost:medical-director'), 'a nurse with facials only: none');
   const injector=guide(base,{answers:A({role:'rn',services:['skin','inject']})}).money.board.monthly.groups.find(x=>x.key==='business');
   assert.ok(injector.lines.some(l=>l.id==='cost:medical-director'), 'a nurse who injects: under Business');
+});
+
+test('Profits: the founder\'s check (Build 98): $1,200 bills, a $65 facial with $18 consumables', () => {
+  const base=G.setSupplyCost(lockedMenu(menu(vision(),{single:65})),K,SINGLE,18), g=guide(base,{answers:A({region:'Rhode Island'})});
+  // Her bills set to $1,200 and the facial alone, so the numbers are hers and nothing else's.
+  const only=JSON.parse(JSON.stringify(g)), v=only.money.verified.visit.draft||only.money.verified.visit;
+  v.treatments=v.treatments.filter(r=>r.id===SINGLE); delete v.mix;
+  Object.assign(only.money.board.monthly,{total:1200,estimated:0});
+  const at65=G.profits(only,{});
+  assert.deepEqual([at65.treatments[0].leaves, at65.breakEvenPerWeek], [47, 6]);
+  assert.ok(at65.defaultPerWeek<=40, 'the default fits the 0 to 40 slider');
+  const at95=G.profits(only,{edits:{[SINGLE]:{amount:95}}});
+  assert.deepEqual([at95.treatments[0].leaves, at95.breakEvenPerWeek, at95.changes], [77, 4, [{id:SINGLE,amount:95}]]);
+  // The donut's two parts: fixed bills and projected profit.
+  const split=Object.fromEntries(at65.split.map(s=>[s.key,s.amount]));
+  assert.equal(split.bills, 1200);
+  assert.equal(split.profit, at65.profit);
 });
 
 test('Profits: a sandbox that saves nothing until she saves it to My Menu', () => {
