@@ -154,3 +154,17 @@
 .md-close svg{display:block;margin:0;pointer-events:none}
 .tm-add>.md-close{float:right}
 @media(min-width:720px){.md-form.tm-inline-form{gap:28px}.md-form.tm-inline-form fieldset{gap:18px}}
+
+/* Keep the printed menu monochrome while Ember remains the colored editing control. */
+.tm-done.tm-bound .tm-sheet.is-final{background:linear-gradient(155deg,#fafafa,#ededed);border-color:#bebebe;box-shadow:0 7px 24px #26262612}
+.tm-done .tm-sheet.is-final::before{border-color:#ccc}
+.tm-done .tm-sheet.is-final>:not(.vf-unlock-row){filter:grayscale(1)}
+.tm-done .vf-unlock-row .vf-ember{grid-template-columns:78px auto;gap:18px;min-height:82px}
+.tm-done .vf-unlock-row .vf-ember img{width:78px;height:78px}
+.tm-done .vf-unlock-row .vf-ember span{left:50px;bottom:0;width:32px;height:32px}
+.tm-done .vf-unlock-row .vf-ember svg{width:24px;height:24px}
+.tm-done .vf-unlock-row .vf-ember:before{width:76px;height:76px}
+@media(prefers-reduced-motion:no-preference){
+ .tm-done.vf-unlocking .vf-ember span{animation:tm-turn-key .46s ease-in-out both}
+ @keyframes tm-turn-key{0%{transform:rotate(0)}45%{transform:rotate(-25deg) scale(1.12)}100%{transform:rotate(24deg)}}
+}

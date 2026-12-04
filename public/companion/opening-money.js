@@ -2,7 +2,7 @@
 (function (root) {
   "use strict";
 
-  function render(visit, esc, currency, hasVision, inline = false, nextStep = '') {
+  function render(visit, esc, currency, hasVision, inline = false, nextStep = '', estimates = {}) {
     const menuLink = hasVision
       ? '<button type="button" class="om-link" data-act="tab" data-v="myMenu">Open My Menu</button>'
       : '<button type="button" class="om-link" data-act="tab" data-v="services">Choose opening services</button>';
@@ -56,9 +56,13 @@
     }
 
     function treatment(item) {
-      if (inline && !number(item.supplies)) {
-        return '<li class="om-missing"><div><strong>'+esc(item.name)+'</strong><span>'+amount(item.perVisit)+' price</span></div>'+
-          '<form class="om-supply" data-offer="'+esc(item.id)+'"><label>Supply cost per visit ($)<input type="number" name="supply" min="0" max="100000" step=".01" inputmode="decimal" required aria-label="'+esc('Supply cost per visit for '+item.name)+'"></label><button>Save</button></form></li>';
+      const estimate = estimates?.[item.id];
+      if ((inline || estimate) && !number(item.supplies)) {
+        const preview = estimate ? '<p class="om-preview"><strong>'+amount(estimate.afterProducts)+
+          ' after estimated skincare</strong><span>'+amount(estimate.amount)+' per facial for skincare only. Device supplies and disposables are extra.</span>'+
+          '<a target="_blank" rel="noopener noreferrer" href="'+esc(estimate.sourceUrl)+'">'+esc(estimate.label)+'</a> · '+esc(estimate.checkedOn)+'</p>' : '';
+        return '<li class="om-missing"><div><strong>'+esc(item.name)+'</strong><span>' +amount(item.perVisit)+' price</span></div>'+preview+(inline ?
+          '<form class="om-supply" data-offer="'+esc(item.id)+'"><label>Supply cost per visit ($)<input type="number" name="supply" min="0" max="100000" step=".01" inputmode="decimal" placeholder="Your total" required aria-label="'+esc('Supply cost per visit for '+item.name)+'"></label><button>Save</button></form>' : '')+'</li>';
       }
       if (number(item.leaves)) {
         const unit = item.serviceId === 'skin' ? 'facial' : 'visit';

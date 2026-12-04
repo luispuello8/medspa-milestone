@@ -1,6 +1,6 @@
 # The engine's parts: what each one gives, and how to add one
 
-**December 4, 2026 · engine 1.8.8 · plan format 8.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
+**December 4, 2026 · engine 1.8.9 · plan format 8.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
 
 ## 1. The idea in five lines
 
@@ -51,7 +51,7 @@ Each part's own file starts with the same information in more detail. `saves` is
 | Part | File | Gives (fields on the guide) | Saves | Needs |
 | --- | --- | --- | --- | --- |
 | `ledger` | `engine/parts/ledger.js` | `money.setup`, `money.monthly`, `money.expenses` | `plan.ext.ledger` | none |
-| `visit` | `engine/parts/visit.js` | `money.visit`, `money.review` | `plan.ext.visit` | ledger |
+| `visit` | `engine/parts/visit.js` | `money.visit`, `money.review`, `money.planning` | `plan.ext.visit` | ledger |
 | `roadmap` | `engine/parts/roadmap.js` | `roadmap`, `tiles`, `recommended`, `completedSteps`, `feasibility` | `plan.ext.roadmap` | ledger |
 | `desk` | `engine/parts/desk.js` | `desk`, `pace` | nothing | roadmap |
 | `safety` | `engine/parts/safety.js` | `safety` | `plan.ext.safety` | roadmap |

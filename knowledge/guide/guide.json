@@ -1,7 +1,30 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-04.guide.28",
+  "id": "2026-12-04.guide.29",
   "reviewBy": "2027-05-29",
+  "moneyExamples": {
+    "facial": {
+      "amount": 10,
+      "label": "Servello facial skincare example",
+      "note": "Rounded from under $10 in skincare per facial. Add disposables and any device tips or solutions.",
+      "sourceUrl": "https://servelloskincare.com/shop/professional-only-products/starter-kit-for-professionals/",
+      "checkedOn": "2026-12-04"
+    },
+    "need:skincare": {
+      "amount": 451.63,
+      "label": "Aesthetic Back Bar starter kit",
+      "note": "One comparable professional kit. Your chosen brand may price its opening order differently.",
+      "sourceUrl": "https://aestheticbackbar.com/product/starter-treatment-kit-estheticians",
+      "checkedOn": "2026-12-04"
+    },
+    "cost:rent": {
+      "amount": 1000,
+      "label": "North Providence suite example",
+      "note": "One advertised monthly suite in Rhode Island. Replace with your local rent.",
+      "sourceUrl": "https://salonrenter.com/property/turnkey-fully-furnished-aesthetic-suites-in-north-providence-all-utilities-wifi-included/",
+      "checkedOn": "2026-12-04"
+    }
+  },
   "areas": [
     {
       "id": "business",

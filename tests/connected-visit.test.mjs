@@ -210,3 +210,22 @@ test('a known locked contribution qualifies for review with no rent or opening b
   }
   assert.equal(guide(G.setSupplyCost(menu(),K,SINGLE,18)).money.review.canReview,false);
 });
+
+test('a locked facial gets provisional figures without recording a quote, a review, or a duplicate skincare kit', () => {
+  const base=lockedMenu(menu(vision(),{single:65}));
+  const first=guide(base).money;
+  assert.equal(first.planning.treatments[SINGLE].afterProducts,55);
+  assert.equal(first.planning.setup.lines['need:skincare'].amount,451.63);
+  assert.equal(new Set(first.planning.skincare).size,first.planning.skincare.length);
+  assert(first.planning.setup.missing>0 && first.planning.monthly.missing>0);
+  assert.equal(first.planning.setup.lines['cost:location-deposit'],undefined);
+  assert.equal(first.review.canReview,false);
+  assert.equal(first.verified.setup.total,0);
+  const quoted=G.setCost(base,K,'cost:rent',{amount:1200,kind:'quote'},D);
+  const updated=guide(G.setSupplyCost(quoted,K,SINGLE,0)).money;
+  assert.equal(updated.planning.treatments[SINGLE],undefined);
+  assert.equal(updated.verified.visit.treatments.find(t=>t.id===SINGLE).leaves,65);
+  assert.equal(updated.planning.monthly.lines['cost:rent'],undefined);
+  assert.equal(updated.planning.monthly.total,first.planning.monthly.total+200);
+  assert.equal(guide(G.unlockMenu(base,D)).money.planning,null);
+});

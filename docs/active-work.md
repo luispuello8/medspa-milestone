@@ -1,5 +1,9 @@
 # Active work
 
+## Build 94 · Money and My Menu
+
+ChatGPT owns the first-use estimate view, locked card and guide treatment on `chatgpt/money-planning-estimates`. The engine and guide changes are available for Claude review with this branch.
+
 Build 58 · ChatGPT completed discovery, the saved vision, Requirements, My Menu and locked treatment rates on `chatgpt/discovery-pen-planning`. Shared companion files are released.
 
 Build 57 · ChatGPT completed the phone selection, directional service button and My Menu controls on `chatgpt/mobile-services-clarity`. Shared companion files are released. Engine 1.7.28 adds a derived completion flag to services.

@@ -193,12 +193,73 @@
     return out;
   }
 
+  // Read-only comparisons for a locked menu. Neither the ledger nor review fingerprints consume this view.
+  function planningView(c, guide, t, visit) {
+    if (visit.state !== 'ready') return null;
+    const money = guide.money;
+    const examples = t.obj(c.k.moneyExamples);
+    const needs = new Map(guide.shop.needs.map(n => [n.id, n]));
+    const facial = visit.treatments.some(row => row.serviceId === 'skin');
+    function reference(id) {
+      const r = examples[id];
+      return r && Number.isFinite(r.amount) && t.isDate(r.checkedOn) &&
+        t.daysBetween(r.checkedOn, c.asOf) <= t.freshDays ? r : null;
+    }
+    function comparison(line) {
+      if (line.amount !== null || line.evidence !== 'needed') return null;
+      const personal = money.expenses[line.id];
+      if (personal?.evidence === 'allowance' && personal.amount !== null)
+        return {amount:personal.amount, label:'Your planning allowance', checkedOn:personal.checkedOn};
+      if (line.id === 'need:skincare') return facial ? reference(line.id) : null;
+      if (line.id === 'cost:rent') return reference(line.id);
+      const need = needs.get(line.need);
+      if (!need || need.product || !['chair','light','stool','trolley','storage','linens','booking','email','books'].includes(need.id)) return null;
+      const monthly = line.cadence === 'monthly';
+      const candidate = need.products.find(({record, price}) => record.source && record.onPage &&
+        !price.stale && price.checkedOn && (monthly ? price.kind === 'monthly' : price.kind === 'cash'));
+      if (!candidate) return null;
+      const {price,record} = candidate;
+      return {amount:monthly ? price.monthly : price.upfront, label:record.vendor + ' · ' + record.product,
+        note:price.note, sourceUrl:record.source, checkedOn:price.checkedOn};
+    }
+    function section(verified) {
+      const lines = {};
+      let missing = 0, estimated = 0;
+      const groups = verified.groups.map(group => {
+        let total = group.total, count = 0;
+        for (const line of group.lines) {
+          const example = comparison(line);
+          if (example) { lines[line.id] = example; total += example.amount; count++; }
+        }
+        missing += group.unknown - count;
+        estimated += count;
+        return {total:t.cents(total), estimated:count};
+      });
+      return {lines, groups, estimated, missing, total:t.cents(groups.reduce((sum, g) => sum + g.total, 0))};
+    }
+    const treatments = {};
+    for (const row of visit.treatments) {
+      const example = row.serviceId === 'skin' && row.supplies === null && reference('facial');
+      if (example) treatments[row.id] = {...example, afterProducts:t.cents(row.perVisit - example.amount)};
+    }
+    const included = new Set(visit.treatments.map(row => row.id));
+    const skincare = new Set();
+    for (const offer of guide.vision.offerings) {
+      if (!included.has(offer.id) || offer.service !== 'skin') continue;
+      for (const item of offer.uses || []) {
+        if (item.kind === 'product') skincare.add([item.brandName, item.name].filter(Boolean).join(' · '));
+      }
+    }
+    return {setup:section(money.verified.setup), monthly:section(money.verified.monthly), treatments, skincare:[...skincare]};
+  }
+
   function read(c,guide,t) {
     const money=guide.money, slice=t.obj(c.ext.visit), monthly=money.monthly;
     const fixedLines=monthly.groups.flatMap(g=>g.lines);
     const out=projection(c,guide,t,monthly);
     money.visit=out;
     if(money.verified)money.verified.visit=projection(c,guide,t,Object.assign({fixed:money.verified.monthly.total},money.verified.monthly));
+    if (money.verified) money.planning = planningView(c, guide, t, money.verified.visit);
     /* Her review of her numbers. `rev` names the numbers as they stand; she reviews that rev; a later change makes
        the review stale and the screen asks her to look again. Opening a screen never reviews anything. */
     const setup = t.obj(money.setup), done = t.obj(slice.review);
@@ -267,7 +328,7 @@
   G.extend({
     id: 'visit',
     needs: ['ledger'],
-    gives: ['money.visit', 'money.review'],
+    gives: ['money.visit', 'money.review', 'money.planning'],
     clean: clean, read: read, commands: commands,
     questions: { visitProjection: visitProjection }
   });
