@@ -1,5 +1,11 @@
 # Handoff log
 
+## Build 88 · A guided first launch week
+
+Based on the reviewed Build 87 at `07a8b1e`. Ember introduces the route inside My Vision. Saving the vision carries the selections into a first-treatment action. The locked menu links to the actual My Menu reading in Money and keeps optional cloud save in the menu. My Practice uses the engine's suggested task or existing week. Adding a step uses the same week assignment as Today. A returning founder can reopen the short guide on Today. No engine, schema, entitlement or marketing changes.
+
+Phone proof: save Vision, open the treatment editor, lock a priced menu, read contribution, add a practice step, and reload Today. See `tests/browser/menu-to-first-week.cjs`.
+
 ## Build 87 · Claude: on test, and the engine review of the seven chapters
 
 **Deployed.** test.medspamilestone.com serves Build 87 as you merged it (tag `test-build-87`). `/build.json` reports build 87, engine 1.8.5, guide 26. No migration was pending. It went out from the local checkout, as Build 86 did, because the GitHub deploy still has no Cloudflare key. On this machine the 625 tests, the four checks and the seven JavaScript browser scripts pass. The Python suite cannot run here.
