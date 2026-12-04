@@ -1,5 +1,17 @@
 # Handoff log
 
+## Build 97 · Claude: search across the whole plan (the founder's mockup)
+
+The founder sent a mockup and a written spec on December 4: a Google-style search that shows every place a thing touches her plan, with a milestone picture and badge, a path pill, one line, and one action; brand and plain-word aliases; her license scope in the line rather than hidden. He added "for phones it has to be very sleek" and "you can match the reference". One hand did engine and screens.
+
+**Engine 1.8.12, guide 32.**
+- New part `engine/parts/search.js` (last): `guide.search` (hints, copy, action labels) and `G.search(guide, { query, limit })`, pure. It indexes services, treatments, her menu, every Money line (`money.board`, so only costs that apply to her), every roadmap step and every Service Safety item. A need carries the names the library lists for it (brands, catalog vendors and products, decision options). Badges M4 to M7 come from the roadmap's chapter numbers. A service she has not chosen carries the scope note her license brings. Reference: `docs/contracts/engine-parts.md`, "Search".
+- `knowledge/guide/guide.json`: `connect.search` (hints, copy, action labels, chapter badges M1 to M3 and Safety, pictures, aliases, places). New words for search go in `aliases`, not code.
+
+**Screens.** New `public/companion/search.js` and `search.css` (mine). Small connecting changes, taken and released: `companion.html` (header button, files), `today.js` and `today.css` (the button on Today's strip, which hides the header), `money-ledger.js` (rows carry `data-row`; `ui.showMoneyRow(pane, id)` opens a pane at a row), `candle-01.js` (one line: an entry `{ serviceId }` opens that service, as tapping its card does; Services is otherwise untouched). Phone: full screen sheet, chips while empty, short button labels. 700 px and wider: the mockup's box and dropdown with full labels.
+
+**Not built, and why.** The mockup's sample lines ("Auto-adds device ($2,800 est.) · $35/visit tips", "2-wk lead time") are not shown: the library has no such figures, and wait times are never predicted. POS hardware and intake software are found only as far as the library has them (booking and records).
+
 ## Build 96 · Claude: Money as To open, Monthly and Profits (the founder's three mockups)
 
 The founder sent three mockups and a written brief on December 4 ("Simplify Money to match the 3 attached screenshots literally"), chose "Sourced, then shown" for estimates, and added "these are all ESTIMATE". This replaces the Build 96 I had prepared earlier that day (strip, treatment cards), which was never deployed. One hand did engine and screens.

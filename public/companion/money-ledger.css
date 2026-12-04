@@ -39,4 +39,7 @@ html[data-tab=money] body{background:#faf6f0}.ml-money{max-width:680px;margin:au
 .pf-week{margin:16px 0 6px;padding:14px;border-radius:14px;background:#f4ece1}
 .pf-week label{display:flex;justify-content:space-between;align-items:center}.pf-week output{font:700 20px Inter,sans-serif;color:#541e32}
 .pf-week input{width:100%;accent-color:#541e32;margin:10px 0 4px}.pf-week small{color:#6b5a52}
+.ml-row.is-found{animation:ml-found 2.4s ease}
+@keyframes ml-found{0%,40%{background:#f6e7d6;box-shadow:0 0 0 6px #f6e7d6}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
+@media (prefers-reduced-motion:reduce){.ml-row.is-found{animation:none;background:#f6e7d6}}
 .ml-link{border:0;background:none;padding:0;color:#541e32;text-decoration:underline;font:inherit;cursor:pointer}

@@ -24,7 +24,8 @@ const INSTALL = {
   foundation: require('./foundation.js'),  // the questionnaire as a pill, and what it credited
   candles: require('./candles.js'),        // the four workspace candles
   blueprint: require('./blueprint.js'),    // the Launch Blueprint, assembled from all of the above
-  calendar: require('./calendar.js')       // her commitments as calendar events and a calendar file
+  calendar: require('./calendar.js'),      // her commitments as calendar events and a calendar file
+  search: require('./search.js')           // one box that finds every place a thing touches her plan
 };
 const PARTS = Object.keys(INSTALL);
 

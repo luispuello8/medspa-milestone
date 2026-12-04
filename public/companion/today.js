@@ -6,7 +6,7 @@
     const f = g.foundation;
     const profile = '<button class="th-name" data-act="planning-profile" title="Edit your planning profile">'+esc(greeting)+'&nbsp;<span aria-hidden="true">›</span></button>';
     return '<header class="th-strip"><div><a class="th-brand" href="/" aria-label="Medspa Milestone home"><img src="/images/medspa-milestone-header.png" alt=""><span>Medspa Milestone</span></a><h1>'+profile+'</h1>'+
-      '<button type="button" class="th-sample" data-cx="launchGuide">Guide to your plan</button> '+(ui.host.isSample()?'<button class="th-sample" data-act="about">Sample plan</button>':'')+'</div><div class="th-pills"><button class="'+(f.answered===f.total?'full':'')+'" data-cx="foundation">Foundation '+f.answered+'/'+f.total+(f.answered===f.total?' ✓':'')+'</button></div></header>';
+      '<button type="button" class="th-sample" data-cx="launchGuide">Guide to your plan</button> '+(ui.host.isSample()?'<button class="th-sample" data-act="about">Sample plan</button>':'')+'</div><div class="th-pills">'+(ui.searchButton?ui.searchButton():'')+'<button class="'+(f.answered===f.total?'full':'')+'" data-cx="foundation">Foundation '+f.answered+'/'+f.total+(f.answered===f.total?' ✓':'')+'</button></div></header>';
   }
   const staircase = g => ui.homeStairs(g);
   function scheduledRow(item, events) {
