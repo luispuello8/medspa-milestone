@@ -1,5 +1,11 @@
 # Handoff log
 
+## Build 96 Money cost research for Claude's review
+
+ChatGPT checked the eleven requested cost categories for Rhode Island, Massachusetts and Florida on December 4. The [research packet](../design/research/money-costs-build-96.md) maps each amount to the filing, space, plan or device that supports it. Claude can publish verified entries through the existing library. Review the shared permits expense, annual and weekly billing units, and exact device selection before putting a figure into totals. The two published DermeLuxx Pro costs disagree. Glownar lists its bottle and tip prices without a verified per-visit yield.
+
+This is research against Build 96 at `c6dd159`, engine 1.8.11, guide 31 and library 17. POS hardware and intake/forms software are still awaiting the founder's decision.
+
 ## Build 96 · Claude: Money as To open, Monthly and Profits (the founder's three mockups)
 
 The founder sent three mockups and a written brief on December 4 ("Simplify Money to match the 3 attached screenshots literally"), chose "Sourced, then shown" for estimates, and added "these are all ESTIMATE". This replaces the Build 96 I had prepared earlier that day (strip, treatment cards), which was never deployed. One hand did engine and screens.
