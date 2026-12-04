@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 94,
+      "date": "2026-12-04",
+      "by": "ChatGPT",
+      "title": "A first budget from your locked menu",
+      "review": "founder",
+      "engine": "1.8.9",
+      "guide": "2026-12-04.guide.29",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Lock your menu to preview opening and monthly costs. Each comparison has a source and can be replaced with your own amount.",
+        "A locked menu has gray paper and a larger Ember unlock seal. The guide tips and bottom tabs have been updated."
+      ],
+      "toTest": [
+        "Build a $65 facial, lock it, and open both budget tiles. Return to Money and enter your own supply cost.",
+        "Tap Ember to unlock, change the menu, and lock it again."
+      ],
+      "known": [
+        "The facial skincare example excludes device tips, solutions and disposables. Unpriced fees and deposits remain open."
+      ]
+    },
+    {
       "build": 93,
       "date": "2026-12-04",
       "by": "ChatGPT",

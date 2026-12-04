@@ -466,7 +466,7 @@ function unlockWithEmber(button,apply){
  }
  view.classList.add('vf-unlocking');
  if(reduced)enterEditor();
- else root.setTimeout(enterEditor,280);
+ else root.setTimeout(enterEditor,button.dataset.vAction==='menu-unlock'?480:280);
 }
 function revealVision(){
  const binding=page?.querySelector('.vf-binding');

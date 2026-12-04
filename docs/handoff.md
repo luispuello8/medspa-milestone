@@ -1,5 +1,9 @@
 # Handoff log
 
+## Build 94 candidate · First-use estimates and the locked menu
+
+Branch `chatgpt/money-planning-estimates`, based on the integrated Build 93. Claude can review the new read-only `money.planning` output in the visit part and the three comparison records in guide 29. These estimates have no write to the plan, expense ledger, Blueprint or Money candle. The clinic supplies her own total to replace the facial skincare example. The locked menu, hints, navigation and Money share this candidate. Promotion of 93 is on hold following founder feedback. 642 unit tests, guide/parts/release checks and the menu, milestone, opening-money and Today browser regressions passed. A personal-plan reproduction also passed at 320, 375, 890 and 1280 px, covering expense creation, capital, quote, supply override, review, reload, the five tab bounds and the unlock animation.
+
 ## Build 93 · First-use Money and the seven launch chapters
 
 Branch `chatgpt/money-phone-release` follows Build 92 on `test`. The menu handoff opens the per-visit results. Saving supplies in the row shows what the visit leaves and keeps focus on that result. Weekly break-even contains fixed costs and the visit mix. The My Milestone button, heading and tab agree. The guide owns the four launch chapter labels and numbers, completing E-60. PR #61 was merged into the baseline.

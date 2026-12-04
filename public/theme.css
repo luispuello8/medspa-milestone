@@ -90,3 +90,11 @@ html[data-tab=today].has-layer .c-nav {transform:translate(-50%,110%)}
 .hs-hero .hs-stairs {margin:0}
 /* Repainting the hero must never replay an entrance animation on a queued task. */
 .th-plan .th-row {animation:none}
+
+/* Five equal targets keep every tab, including My Milestone, inside the dock. */
+.c-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));box-sizing:border-box}
+.c-nav button{min-width:0;justify-content:center}
+.c-nav button span{white-space:nowrap}
+@media(min-width:900px){html:not([data-tab=today]) .c-nav{width:min(720px,calc(100% - 32px));max-width:none}
+ html:not([data-tab=today]) .c-nav button{padding-inline:3px}}
+@media(max-width:350px){.c-nav{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(72px,1.18fr)}}

@@ -27,3 +27,21 @@ html[data-tab=today] .c-top > :not(#saved){display:none}
 
 .mm-control-hint{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin:.5rem 0;padding:.4rem .7rem;border-inline-start:2px solid #b69a76;background:#faf6f0;color:#503f42;font:normal .875rem/1.45 system-ui,sans-serif;text-align:start}
 .mm-control-hint button{flex:none;min-height:36px;padding:.25rem;background:transparent;border:0;color:#541e32;font:inherit;text-decoration:underline;text-underline-offset:.15em;cursor:pointer}
+
+.mm-control-hint{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;padding:8px 12px;border:1px solid #dfced0;border-radius:16px;background:linear-gradient(120deg,#fffaf4,#f6e9ea);box-shadow:0 3px 12px #6839470a;font-family:var(--sans)}
+.mm-control-hint::before,.cx-sheet:has(.lp-guide) .cx-sheet-head::before{content:"";width:30px;height:36px;background:url('/images/ember/default.svg') center/contain no-repeat}
+.mm-control-hint button{min-height:40px;padding:4px 10px;border-radius:99px;background:#fffaf8;color:#713e51;text-decoration:none;font-weight:650}
+.cx-sheet:has(.lp-guide){padding:6px 3px 12px}
+.cx-sheet:has(.lp-guide) .cx-sheet-head{display:flex;align-items:center;gap:12px;padding:7px 2px 19px;border-bottom:1px solid #ddcdbd}
+.cx-sheet:has(.lp-guide) .cx-sheet-head::before{width:53px;height:56px;flex:none;border-radius:50%;background:#fff6e9 url('/images/ember/guide.svg') center/45px no-repeat;box-shadow:0 0 0 1px #dcc3a0,inset 0 0 0 4px #fffaf2}
+.cx-sheet:has(.lp-guide) .cx-sheet-head h2{flex:1;color:#583142;font:500 clamp(1.5rem,4.8vw,2rem)/1.12 var(--serif)}
+.cx-sheet:has(.lp-guide) .cx-close{display:grid;place-items:center;width:44px;height:44px}
+.lp-guide{list-style:none;counter-reset:guide-step;padding:0;margin:14px 0 18px}
+.lp-guide li{counter-increment:guide-step;position:relative;padding:11px 6px 11px 51px;margin:0}
+.lp-guide li::before{content:counter(guide-step,decimal-leading-zero);position:absolute;left:3px;top:12px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:#7d4957;background:#f3e6e5;font:500 15px/1 var(--serif);box-shadow:inset 0 0 0 1px #e7d3d2}
+.lp-guide li:not(:last-child)::after{content:"";position:absolute;left:19px;top:48px;bottom:-9px;border-left:1px solid #ddc9be}
+.lp-guide li strong{color:#60374a;font:550 1.17rem/1.25 var(--serif)}
+.lp-guide li p{margin:3px 0 0;font-size:.86rem;line-height:1.4}
+.cx-sheet:has(.lp-guide)>.cx-button.primary{width:100%;min-height:46px;border-radius:99px;background:#703d53;color:#fff9f4;text-align:center}
+
+.tm-done .mm-control-hint{grid-template-columns:minmax(0,1fr) auto}.tm-done .mm-control-hint::before{display:none}

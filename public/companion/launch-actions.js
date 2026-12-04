@@ -1,13 +1,9 @@
 (function(ui){
   const {esc,button}=ui;
-  const saveLink='<a class="cx-button" href="/assessment?classic=1&amp;save=1">Save &amp; sync my plan</a>';
-  ui.savePrompt=()=>!ui.host.isSample() && ui.host.offerCloudSave()?'<div class="th-save"><strong>Keep your plan on another device</strong><p>Send yourself a private sign-in link.</p>'+saveLink+'</div>':'';
-  ui.actions.saveMenu=()=>{const prompt=ui.savePrompt();if(prompt)ui.sheet('Save my plan',prompt+button('Maybe later','closePrompt'))};
-  ui.actions.closePrompt=()=>ui.host.close();
   ui.blueprintFiles=(sheet,g)=>{
     const actions=sheet.querySelector('.cx-actions');
     actions.insertAdjacentHTML('afterbegin','<button class="cx-button primary" data-pdf-file>Download PDF</button><button class="cx-button" data-email-pdf>Email PDF</button>');
-    actions.insertAdjacentHTML('afterend','<p role="status" data-export-note></p>'+ui.savePrompt());
+    actions.insertAdjacentHTML('afterend','<p role="status" data-export-note></p>');
     const blob=()=>new File([window.MMBlueprintPdf.build(g,g.asOf)],'launch-blueprint.pdf',{type:'application/pdf'});
     const note=sheet.querySelector('[data-export-note]');
     sheet.querySelector('[data-pdf-file]').onclick=()=>ui.host.saveFile(blob(),'application/pdf','launch-blueprint.pdf');
