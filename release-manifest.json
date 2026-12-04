@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 101,
+      "date": "2026-12-04",
+      "by": "Claude",
+      "title": "My Menu says what stops it from being built",
+      "review": "founder",
+      "engine": "1.8.14",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "When Build my menu cannot be used yet, a card above it names the treatment that stops it and what it needs, for example \"Add a price and a visit time to Glownar to build your menu. Set price ›\". Tapping it opens that treatment.",
+        "The reason used to sit behind the dimmed button, where it could not be read, and said \"Save a treatment with a price\" even when one was saved. The rule is the same: every treatment on the menu needs a price and a visit time."
+      ],
+      "toTest": [
+        "My Menu, unlocked, with a treatment that has no price: read the card above Build my menu, tap it, add the price and time, and Build my menu becomes available."
+      ],
+      "known": [
+        "My Menu still has two Embers when unlocked (the seal at the top and the one in Build my menu). Waiting on the founder.",
+        "Save and sync my plan is still removed for testing (Build 94)."
+      ]
+    },
+    {
       "build": 100,
       "date": "2026-12-04",
       "by": "Claude",

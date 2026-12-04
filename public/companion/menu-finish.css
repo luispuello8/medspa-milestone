@@ -85,6 +85,12 @@
 .vf-build-dock{pointer-events:none}
 .vf-build-dock button{pointer-events:auto}
 .vf-build-dock button:disabled{cursor:default;opacity:.62}
+/* Build 101: the reason sits above the button, in its own card, so nothing shows through the dimmed button. */
+.vf-build-dock.has-hint{flex-direction:column;align-items:stretch;gap:8px}
+.vf-build-dock .tm-lock-hint{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:10px 14px;border:1px solid #e3d3bf;border-radius:14px;background:#fffaf3;box-shadow:0 4px 14px #4d342214;color:#4f4337;font:500 13.5px/1.35 var(--sans);text-align:left}
+.vf-build-dock button.tm-lock-hint{min-height:0;cursor:pointer}
+.vf-build-dock .tm-lock-hint b{flex:none;color:#6b2f49;font-weight:700;white-space:nowrap}
+.vf-build-dock .mm-menu-forward:disabled{opacity:1;background:linear-gradient(115deg,#a88896,#8d6b7b);color:#fff8eb}
 @media(min-width:720px){
  .vf-unlock-row .vf-ember{width:97px;height:97px;margin-top:-48px}
  .vf-unlock-row .vf-ember img{width:73px;height:73px}

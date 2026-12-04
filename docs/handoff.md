@@ -1,5 +1,13 @@
 # Handoff log
 
+## Build 101 · Claude: My Menu says what stops it from being built
+
+The founder, December 4, on a screenshot: "I can't build my menu and it's not locked". His menu had a priced facial and a treatment (Glownar) with no price and no time. The lock rule in `treatment-menu.js` needs every listed treatment priced and timed; the hint said "Save a treatment with a price and visit time" (wrong for him) and sat behind the dimmed dock button.
+
+- `public/companion/treatment-menu.js` (ChatGPT's, taken and released): the hint names the first item that stops the lock (a draft: "Finish X"; a treatment: "Add a price and/or a visit time to X") and opens it (`menu-set-price` or `edit-offering`). It sits inside the dock above the button. Rule unchanged.
+- `public/companion/menu-finish.css`: the hint card; the disabled button is solid so nothing shows through. `companion.html` versions 101.
+- New browser check `tests/browser/menu-lock-hint.cjs` (320, 375, 1280).
+
 ## Build 100 · Claude: one Ember on the unlocked vision, and Done
 
 The founder, December 4, on a screenshot of the unlocked vision: "this has to be one icon here and it has to Finish or Done with check". The top Ember seal and the dock button both locked the vision, each with an Ember.
