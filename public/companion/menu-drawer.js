@@ -35,6 +35,7 @@
       '<details class="md-enhancements"><summary>Optional enhancements</summary><div class="md-grid"></div><div class="md-chips"></div><div class="md-extra-editor"></div><label class="md-share"><input type="checkbox" role="switch"> Show as shared menu enhancements</label></details>'+
       '<footer><button type="submit" class="tm-quick-add">'+(existing?'Save changes':'Add to menu')+'</button></footer>'+(existing?'<button type="button" class="mmv-text" data-details>More treatment options</button>':'')+'</form>',true);
     const form=sheet.querySelector('form'),field=name=>form.elements.namedItem(name),box=sel=>form.querySelector(sel);
+    if(!existing)root.MMEmber.controlHint(host,'first-treatment','This saves the treatment, price and visit time to My Menu. You can edit them later.',box('button[type="submit"]'),box('footer'));
     function renderVisit(){
       for(const b of form.querySelectorAll('[data-series]'))b.setAttribute('aria-pressed',String((visits>1)===(b.dataset.series==='3')));
       box('[data-series-field]').hidden=visits===1;field('visits').disabled=visits===1;
@@ -119,6 +120,7 @@
       const result=host.change(p=>host.G.setOffering(p,host.knowledge,patch,host.today()),true).vision;
       const saved=result.offerings.find(o=>existing?o.id===existing.id:!vision.offerings.some(old=>old.id===o.id)&&o.label===name);
       if(!saved){host.toast('Could not save this treatment. Check your menu and try again.');return;}
+      if(!existing)root.MMEmber.learn(host,'first-treatment');
       host.closeThen(sheet,()=>onSave(saved.id));
     };
     box('.md-enhancements').hidden=!eligible.size&&!extras.size;

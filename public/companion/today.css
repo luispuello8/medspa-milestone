@@ -24,3 +24,6 @@ html[data-tab=today] .c-top > :not(#saved){display:none}
 .lp-link{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-block-end:1px solid #e0d5cc;padding:6px 2px;color:#541e32}
 .lp-guide{padding-left:1.4rem}.lp-guide li{padding-left:.2rem;margin:.7rem 0}
 @media print{.lp-bridge,.lp-link{display:none}}
+
+.mm-control-hint{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin:.5rem 0;padding:.4rem .7rem;border-inline-start:2px solid #b69a76;background:#faf6f0;color:#503f42;font:normal .875rem/1.45 system-ui,sans-serif;text-align:start}
+.mm-control-hint button{flex:none;min-height:36px;padding:.25rem;background:transparent;border:0;color:#541e32;font:inherit;text-decoration:underline;text-underline-offset:.15em;cursor:pointer}

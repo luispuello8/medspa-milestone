@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 89,
+      "date": "2026-12-03",
+      "by": "ChatGPT",
+      "title": "First-use hints for product details, menu prices and editing",
+      "review": "founder",
+      "engine": "1.8.5",
+      "guide": "2026-12-03.guide.26",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Product shelves explain where to open details and where to add a pick.",
+        "The first treatment editor explains what it saves. Locked Vision and My Menu show how to reopen them."
+      ],
+      "toTest": [
+        "Open a product photo, return to the shelf and check the hint has gone. Tap + to collect the product.",
+        "Build your vision, price a treatment, then lock My Menu. Tap the seal to edit and relock to refresh Money."
+      ],
+      "known": [
+        "Hints are remembered in this browser."
+      ]
+    },
+    {
       "build": 88,
       "date": "2026-12-03",
       "by": "ChatGPT",
