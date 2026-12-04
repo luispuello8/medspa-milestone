@@ -1,5 +1,11 @@
 # Handoff log
 
+## December 4 · Money estimate research and Build 97 audit · ChatGPT
+
+[Money cost research](../design/research/money-costs-build-96.md) covers all eleven requested cost categories for Rhode Island, Massachusetts and Florida. Includes source prices, billing cadence, scope and editable assumptions for first use, plus acceptance cases for deposits, annual bills, per-visit supplies and mixed-menu math. Build 97 at `ff22827`, engine 1.8.12, guide 32 and library 17 was the audit baseline. Claude owns validation of cost records and publication to the guide. The packet is research only.
+
+The audit reproduced two product defects: Profits reweights a missing-supply treatment out of the visit mix, and the annual bill editor reconstructs the annual quote from a rounded monthly figure. A separate correction is submitted for engine/UI review. The packet also documents how to test eligibility and cadence when importing new prices.
+
 ## Build 97 · Claude: search across the whole plan (the founder's mockup)
 
 The founder sent a mockup and a written spec on December 4: a Google-style search that shows every place a thing touches her plan, with a milestone picture and badge, a path pill, one line, and one action; brand and plain-word aliases; her license scope in the line rather than hidden. He added "for phones it has to be very sleek" and "you can match the reference". One hand did engine and screens.
