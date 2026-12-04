@@ -6,7 +6,7 @@
      guide.money.board = { setup, monthly } each { groups[], total, estimated, mine, missing, owned }
        groups[]   { key, label, total, lines[] }, in milestone order: business, space, digital, vendors, then
                   services ("From Services"), mine ("Added by you"), other
-       a line     { id, label, amount, status, evidence, note, source, cadence, per, neededFor[], addable }
+       a line     { id, label, amount, billed, status, evidence, note, source, cadence, per, neededFor[], addable }
                   status: 'mine' (her quote, receipt or allowance), 'estimate' (sourced, show "est."), 'owned'
                   (amount 0, note "You already own"), 'missing' (no figure: ask for hers)
                   addable: a kind of cost her milestones bring that she has not added yet; a figure adds it
@@ -61,15 +61,17 @@
     }
     function row(line, pane) {
       const est = lineEstimates[line.id] || null;
-      let status, amount = line.amount, source = null, note = '';
+      let status, amount = line.amount, evidence = line.evidence, billed = line.billed ?? null, source = null, note = '';
       if (line.evidence === 'owned') { status = 'owned'; amount = 0; note = 'You already own'; }
+      else if (est?.mine) { status = 'mine'; evidence = 'allowance'; amount = est.amount; billed = est.billed; }
       else if (line.evidence === 'listed' && amount !== null) { status = 'estimate'; source = { label: line.source || '', url: line.sourceUrl || '', checkedOn: line.checkedOn || '', note: '' }; }
       else if (amount !== null) status = 'mine';
-      else if (est) { status = est.mine ? 'mine' : 'estimate'; amount = est.amount; source = est.mine ? null : { label: est.label || '', url: est.sourceUrl || '', checkedOn: est.checkedOn || '', note: est.note || '' }; }
+      else if (est) { status = 'estimate'; amount = est.amount; source = { label: est.label || '', url: est.sourceUrl || '', checkedOn: est.checkedOn || '', note: est.note || '' }; }
       else status = 'missing';
       if (pane === 'setup' && line.from === 'services' && status !== 'owned') note = 'First time purchase';
-      return { id: line.id, label: line.label, amount: amount, status: status, evidence: line.evidence, note: note, source: source, cadence: line.cadence,
-        per: line.per || '', neededFor: t.arr(neededFor[line.id]).slice(), addable: !!line.addable,
+      return { id: line.id, label: line.label, amount: amount, status: status, evidence: evidence, note: note, source: source, cadence: line.cadence,
+        per: line.per || '', billed: billed,
+        neededFor: t.arr(neededFor[line.id]).slice(), addable: !!line.addable,
         remaining: line.partialPayment ? line.remaining : null };
     }
     function board(pane) {
@@ -118,7 +120,7 @@
     const fixed = fixedKnown ? monthly.total : null;
     const out = { state: 'none', treatments: [], fixedMonthly: fixed, fixedEstimated: (monthly.estimated || 0) > 0, fixedMissing: monthly.missing || 0,
       perWeek: 0, hoursPerWeek: null, perMonth: 0, revenue: null, supplies: null, profit: null, breakEvenPerWeek: null,
-      suppliesEstimated: false, even: true, changes: [], defaultPerWeek: 0, split: [] };
+      leavesPerVisit: null, suppliesEstimated: false, even: true, changes: [], defaultPerWeek: 0, split: [] };
     if (v.state !== 'ready' || !t.arr(v.treatments).length) return out;
     const mixVisits = {};
     if (v.mix) t.arr(v.mix.sales).forEach(s => { mixVisits[s.id] = s.visits; });
@@ -139,13 +141,17 @@
         leaves: supplies === null ? null : t.cents(amount - supplies), changed: Object.keys(changed).length > 0,
         weight: out.even ? 1 : (mixVisits[r.id] || 0) };
     });
-    const counted = out.treatments.filter(r => r.leaves !== null && r.weight > 0);
-    if (!counted.length) { out.state = 'incomplete'; return out; }
-    out.state = 'ready';
-    out.suppliesEstimated = counted.some(r => r.suppliesStatus === 'estimate');
-    const w = counted.reduce((s, r) => s + r.weight, 0), avg = key => counted.reduce((s, r) => s + r[key] * r.weight, 0) / w;
-    const avgPrice = avg('price'), avgSupplies = avg('supplies'), avgLeaves = avgPrice - avgSupplies, avgMinutes = avg('minutes');
-    if (fixed !== null) out.breakEvenPerWeek = fixed === 0 ? 0 : avgLeaves > 0 ? Math.ceil(fixed / (avgLeaves * WEEKS_PER_MONTH) - 1e-9) : null;
+    const active = out.treatments.filter(r => r.weight > 0);
+    const weight = active.reduce((sum, r) => sum + r.weight, 0);
+    const average = key => active.reduce((sum, r) => sum + r[key] * r.weight, 0) / weight;
+    const costed = active.every(r => r.supplies !== null);
+    out.state = costed ? 'ready' : 'incomplete';
+    out.suppliesEstimated = active.some(r => r.suppliesStatus === 'estimate');
+    const avgPrice = average('price');
+    const avgSupplies = costed ? average('supplies') : null;
+    const avgLeaves = costed ? avgPrice - avgSupplies : null;
+    if (fixed === 0) out.breakEvenPerWeek = 0;
+    else if (fixed !== null && avgLeaves > 0) out.breakEvenPerWeek = Math.ceil(fixed / (avgLeaves * WEEKS_PER_MONTH) - 1e-9);
     const herMix = v.mix && !out.even ? Math.round(v.mix.visits / (v.mix.period === 'week' ? 1 : WEEKS_PER_MONTH)) : 0;
     out.defaultPerWeek = Math.min(60, Math.max(1, herMix || (out.breakEvenPerWeek ? out.breakEvenPerWeek + 2 : 10)));
     // No choice yet (null, undefined or empty) is the default, never zero patients.
@@ -153,11 +159,12 @@
     out.perWeek = Number.isFinite(pw) && pw >= 0 && pw <= 200 ? Math.round(pw) : out.defaultPerWeek;
     const month = out.perWeek * WEEKS_PER_MONTH;
     out.perMonth = t.cents(month);
-    out.hoursPerWeek = Math.round(out.perWeek * avgMinutes / 60 * 10) / 10;
+    out.hoursPerWeek = Math.round(out.perWeek * average('minutes') / 60 * 10) / 10;
     out.revenue = t.cents(month * avgPrice);
-    out.supplies = t.cents(month * avgSupplies);
-    out.leavesPerVisit = t.cents(avgLeaves);
-    out.profit = fixed === null ? null : t.cents(month * avgLeaves - fixed);
+    if (costed) out.leavesPerVisit = t.cents(avgLeaves);
+    if (!costed && month > 0) return out;
+    out.supplies = month === 0 ? 0 : t.cents(month * avgSupplies);
+    out.profit = fixed === null ? null : t.cents(month === 0 ? -fixed : month * avgLeaves - fixed);
     // The donut: where the month's revenue goes. Bills beyond the revenue are not drawn; the headline says so.
     const supplies = Math.min(out.supplies, out.revenue), bills = fixed === null ? 0 : Math.min(fixed, Math.max(0, out.revenue - supplies));
     out.split = [{ key: 'supplies', amount: t.cents(supplies) }, { key: 'bills', amount: t.cents(bills) }, { key: 'profit', amount: t.cents(Math.max(0, out.revenue - supplies - bills)) }];

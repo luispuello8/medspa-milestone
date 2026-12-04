@@ -219,10 +219,10 @@
   function estimatesOf(c, guide, t, visit) {
     const money = guide.money, needs = new Map(t.arr(guide.shop && guide.shop.needs).map(n => [n.id, n]));
     function estimate(line) {
-      if (line.amount !== null || line.evidence !== 'needed') return null;
       const personal = money.expenses[line.id];
-      if (personal?.evidence === 'allowance' && personal.amount !== null)
-        return {amount:personal.amount, label:'Your planning allowance', checkedOn:personal.checkedOn, mine:true};
+      if (personal?.evidence === 'allowance' && personal.amount !== null && ['needed','listed'].includes(line.evidence))
+        return {amount:personal.amount, billed:personal.billed ?? null, label:'Your planning allowance', checkedOn:personal.checkedOn, mine:true};
+      if (line.amount !== null || line.evidence !== 'needed') return null;
       const example = referenceOf(c, t, line.id);
       if (example) return example;
       const need = needs.get(line.need);
@@ -254,12 +254,17 @@
       const lines = {};
       let missing = 0, estimated = 0;
       const groups = verified.groups.map(group => {
-        let total = group.total, count = 0;
+        let total = group.total, count = 0, filled = 0;
         for (const line of group.lines) {
           const example = estimates.lines[line.id];
-          if (example) { lines[line.id] = example; total += example.amount; count++; }
+          if (example) {
+            lines[line.id] = example;
+            total += example.amount - (line.amount ?? 0);
+            count++;
+            if (line.evidence === 'needed') filled++;
+          }
         }
-        missing += group.unknown - count;
+        missing += group.unknown - filled;
         estimated += count;
         return {total:t.cents(total), estimated:count};
       });
@@ -314,7 +319,8 @@
     const reviewVisit = paused ? asLocked : out;
     const rev = revOf(reviewVisit);
     // A known contribution also qualifies. Use the same menu snapshot as the review fingerprint during edits.
-    const hasNumber = l => l.amount !== null && l.state !== 'credited';
+    // A library default on a fee or bill can estimate the plan before she has entered a number of her own.
+    const hasNumber = l => l.amount !== null && l.state !== 'credited' && !(l.cost && l.evidence === 'listed' && !l.paid);
     const knownContribution = reviewVisit.state === 'ready' && reviewVisit.treatments.some(row => Number.isFinite(row.leaves));
     const something = knownContribution || t.arr(setup.groups).some(g => g.lines.some(hasNumber)) || fixedLines.some(hasNumber) || typeof money.capital === 'number';
     const current = something && done.rev === rev;

@@ -326,6 +326,72 @@ test('Profits: a sandbox that saves nothing until she saves it to My Menu', () =
   assert.equal(G.saveProfits(base,K,[],D), base, 'nothing to save, nothing written');
 });
 
+test('Profits keeps the full mix for revenue and hours while one supply cost is missing', () => {
+  let plan = G.setIntent(vision(), K, 'micro', 'open', D);
+  plan = G.setOffering(plan, K, { name:'Facial', service:'skin', kind:'treatment', visit:'trt:hydrating', uses:[], minutes:60, amount:95, status:'ready' }, D);
+  plan = G.setOffering(plan, K, { name:'Needling', service:'micro', kind:'treatment', uses:[], minutes:30, amount:200, status:'ready' }, D);
+  plan = G.setSupplyCost(lockedMenu(plan), K, SINGLE, 18);
+  const read = (p, perWeek = 6) => G.profits(guide(p, {answers:A({role:'np', services:['skin','micro']})}), {perWeek});
+
+  const partial = read(plan);
+  assert.deepEqual([partial.revenue, partial.hoursPerWeek, partial.perMonth], [3835, 4.5, 26]);
+  assert.deepEqual([partial.state, partial.supplies, partial.profit, partial.breakEvenPerWeek], ['incomplete', null, null, null]);
+  assert.deepEqual(partial.treatments.map(r => r.leaves), [77, null]);
+  assert.deepEqual(partial.split, []);
+
+  const complete = read(G.setSupplyCost(plan, K, SERIES, 20));
+  assert.deepEqual([complete.revenue, complete.hoursPerWeek, complete.supplies, complete.leavesPerVisit], [3835, 4.5, 494, 128.5]);
+  assert.equal(complete.profit, 3341 - complete.fixedMonthly);
+  const zeroCost = read(G.setSupplyCost(plan, K, SERIES, 0));
+  assert.equal(zeroCost.supplies, 234);
+  assert.equal(zeroCost.state, 'ready');
+
+  const allFacials = read(G.setVisitMix(plan, K, { [SINGLE]:6 }));
+  assert.deepEqual([allFacials.state, allFacials.revenue, allFacials.hoursPerWeek], ['ready', 2470, 6]);
+  const onlyNeedling = read(G.setVisitMix(plan, K, { [SERIES]:6 }));
+  assert.deepEqual([onlyNeedling.state, onlyNeedling.revenue, onlyNeedling.hoursPerWeek], ['incomplete', 5200, 3]);
+  const emptyWeek = read(plan, 0);
+  assert.deepEqual([emptyWeek.revenue, emptyWeek.hoursPerWeek, emptyWeek.supplies, emptyWeek.profit], [0, 0, 0, -emptyWeek.fixedMonthly]);
+});
+
+test('the Money board preserves the original annual quote for inline editing', () => {
+  for (const amount of [119, 0]) {
+    const plan = G.setCost(lockedMenu(), K, 'cost:insurance', {amount, kind:'quote'}, D);
+    const row = guide(plan).money.board.monthly.groups.flatMap(g => g.lines).find(l => l.id === 'cost:insurance');
+    assert.deepEqual([row.per, row.billed, row.amount, row.status], ['year', amount, Math.round(amount / 12 * 100) / 100, 'mine']);
+  }
+});
+
+test('published cost defaults respect eligibility, billing units, founder overrides and the review gate', () => {
+  const library = clone(K), plan = lockedMenu();
+  const examples = {'cost:utilities':24, 'cost:medical-director':799, 'cost:insurance':96};
+  for (const cost of library.costs) if (Object.hasOwn(examples, cost.id)) {
+    cost.estimate = {amount:examples[cost.id], source:'Test price', url:'https://example.org/price', checkedOn:D};
+  }
+  const read = (p, answers = A()) => guide(p, {knowledge:library, answers}).money;
+  const row = (money, id) => money.board.monthly.groups.flatMap(g => g.lines).find(l => l.id === id);
+  const first = read(plan);
+  assert.deepEqual([row(first,'cost:insurance').amount, row(first,'cost:insurance').billed], [8, 96]);
+  assert.equal(row(first,'cost:utilities').amount, 24);
+  assert.equal(row(first,'cost:medical-director'), undefined);
+  assert.equal(row(read(plan, A({role:'rn', services:['inject']})),'cost:medical-director').amount, 799);
+  assert.equal(first.review.canReview, false);
+  for (const kind of ['allowance', 'quote']) for (const annual of [0, 119]) {
+    const mine = read(G.setCost(plan, library, 'cost:insurance', {amount:annual, kind}, D));
+    const monthly = Math.round(annual * 100 / 12) / 100;
+    const line = row(mine, 'cost:insurance');
+    assert.deepEqual([line.status, line.amount, line.billed], ['mine', monthly, annual]);
+    assert.equal(mine.board.monthly.total, Math.round((first.board.monthly.total - 8 + monthly) * 100) / 100);
+    assert.equal(mine.planning.monthly.total, mine.board.monthly.total);
+    assert.equal(mine.planning.monthly.missing, first.planning.monthly.missing);
+    assert.equal(mine.review.canReview, true);
+  }
+  const allowed = G.setCost(plan, library, 'cost:insurance', {amount:119, kind:'allowance'}, D);
+  const paid = read(G.payCost(allowed, library, 'cost:insurance', {id:'p1', amount:120, settles:true, on:D}));
+  const receipt = row(paid, 'cost:insurance');
+  assert.deepEqual([receipt.evidence, receipt.amount, receipt.billed], ['paid', 10, 120]);
+});
+
 test('live draft: while her finished menu is open, Money shows her numbers as she edits, and the review waits for the lock', () => {
   // The founder, December 4: "show live draft numbers in Money, My Menu while the menu is unlocked, and keep the
   // Money review waiting until she locks. Preserve E-56."
