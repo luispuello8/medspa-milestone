@@ -1,5 +1,9 @@
 # Medspa Milestone: product brief
 
+## First visit to Money
+
+After a founder locks her menu, Money leads with what each visit leaves. She can enter a missing supply cost in its treatment row. One priced opening treatment with a known supply cost, including an explicit zero, enables Mark numbers reviewed before she enters rent or a budget. Tapping that action lights Money. Open My Milestone follows the treatment results. Fixed overhead and visit mix belong under Weekly break-even.
+
 **Reset on November 29, 2026.** This is the single source of truth for what the product is, what is live, and what gets built next. It replaces the long layered brief, which is kept unchanged in [docs/history/](docs/history/product-brief-through-2026-11-29.md) for reference only. If anything in `docs/history/` disagrees with this page, this page wins. The founder's newest instruction wins over this page; when that happens, update this page in the same change.
 
 ## Product experience direction and Ember (the founder, with ChatGPT, November 30, 2026)

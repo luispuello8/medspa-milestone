@@ -17,7 +17,7 @@ const filled = async (button, name) => {
   const browser = await chromium.launch({ channel: 'chrome' });
   try {
     for (const width of [320, 375, 390, 1280]) {
-      const page = await browser.newPage({ viewport: { width, height: 844 }, reducedMotion: 'reduce' });
+      const page = await browser.newPage({ viewport: { width, height: 812 }, reducedMotion: 'reduce' });
       page.setDefaultTimeout(6000);
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
@@ -89,10 +89,13 @@ const filled = async (button, name) => {
       assert.equal(await page.locator('.om-treatments li').first().locator('.om-contribution strong').innerText(),'$70');
       assert(await page.locator('.lp-link').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('.om-overhead')) & Node.DOCUMENT_POSITION_FOLLOWING)));
       assert.equal(await page.locator('.om-overhead').getAttribute('open'),null);
+      assert(await page.locator('#om-heading').evaluate(el => el.getBoundingClientRect().bottom <= innerHeight));
+      assert.equal(await page.locator('.om-overhead .om-edit').isVisible(),false);
       await supply.locator('input').fill('18');
       await supply.getByRole('button',{name:'Save'}).click();
-      assert.match(await page.locator('.om-treatments').innerText(),/\$77/);
-      await page.getByRole('button',{name:'Mark these numbers reviewed'}).click();
+      assert.equal(await page.locator('.om-contribution:focus').innerText(),'Each $95 facial leaves $77 toward your fixed costs.');
+      assert.equal(await page.locator('.om-inputs').count(),0);
+      await page.getByRole('button',{name:'Mark numbers reviewed'}).click();
       assert.equal(await page.evaluate(()=>MMCompanionHost.guide().candles[2].state),'lit');
       await page.getByRole('button', { name: /Open My Milestone/ }).click();
       assert.equal(await page.locator('nav [aria-current=page]').getAttribute('data-v'),'milestone');

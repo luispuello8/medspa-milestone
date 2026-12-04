@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-04.guide.27",
+  "id": "2026-12-04.guide.28",
   "reviewBy": "2027-05-29",
   "areas": [
     {
@@ -3643,19 +3643,23 @@
       "tiles": [
         {
           "id": "business",
-          "label": "Business & Insurance"
+          "label": "Business & Insurance",
+          "chapter": {"number": "04", "label": "Business"}
         },
         {
           "id": "space",
-          "label": "Space & Room"
+          "label": "Space & Room",
+          "chapter": {"number": "05", "label": "Space & Room"}
         },
         {
           "id": "digital",
-          "label": "Digital & POS"
+          "label": "Digital & POS",
+          "chapter": {"number": "06", "label": "Digital & POS"}
         },
         {
           "id": "vendors",
-          "label": "Vendors & Supplies"
+          "label": "Vendors & Supplies",
+          "chapter": {"number": "07", "label": "Vendors"}
         }
       ],
       "groups": [

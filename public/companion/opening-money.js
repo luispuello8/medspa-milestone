@@ -60,6 +60,18 @@
         return '<li class="om-missing"><div><strong>'+esc(item.name)+'</strong><span>'+amount(item.perVisit)+' price</span></div>'+
           '<form class="om-supply" data-offer="'+esc(item.id)+'"><label>Supply cost per visit ($)<input type="number" name="supply" min="0" max="100000" step=".01" inputmode="decimal" required aria-label="'+esc('Supply cost per visit for '+item.name)+'"></label><button>Save</button></form></li>';
       }
+      if (number(item.leaves)) {
+        const unit = item.serviceId === 'skin' ? 'facial' : 'visit';
+        const price = amount(item.perVisit);
+        const series = item.visits > 1 ? ' · series of ' + esc(item.visits) : '';
+        const contribution = '<strong>' + amount(item.leaves) + '</strong>';
+        const explanation = item.leaves < 0
+          ? 'Supplies exceed the ' + price + ' visit price. Contribution toward fixed costs is ' + contribution + '.'
+          : 'Each ' + price + ' ' + unit + ' leaves ' + contribution + ' toward your fixed costs.';
+        return '<li class="om-known"><div><strong>' + esc(item.name) + '</strong><span>' + price + ' price · ' +
+          amount(item.supplies) + ' supplies per visit' + series + '</span></div><p class="om-contribution" data-result-for="' +
+          esc(item.id) + '" tabindex="-1">' + explanation + '</p></li>';
+      }
       return '<li><div><strong>' + esc(item.name) + '</strong><span>' + amount(item.perVisit) +
         ' price' + (item.visits > 1 ? ' · series of ' + esc(item.visits) : '') +
         '</span>' + (number(item.supplies) ? '<span>− ' + amount(item.supplies) + ' supplies</span>' : '<button class="om-link" data-act="opening-visits" data-offer="'+esc(item.id)+'">Missing supply cost · + Add to sharpen</button>') +
@@ -83,13 +95,14 @@
       (visit.fixedComplete === false ? '. Your break-even may rise as you add the remaining bills.' : '') + '</p>' : '';
     const rows = visit.treatments || [];
     const ordered = [...rows.filter(item => number(item.leaves)), ...rows.filter(item => !number(item.leaves))];
+    const mixButton = '<button type="button" class="om-edit" data-act="opening-visits">Edit visit mix and supply costs</button>';
     const body = ready ? '<ul class="om-treatments">' + ordered.map(treatment).join('') +
-      '</ul>'+nextStep+'<details class="om-overhead"'+(visit.range || visit.mix ? ' open' : '')+'><summary>Weekly break-even</summary>'+breakEven()+fixed+fieldsToCheck()+'</details>' : '<p class="om-message">' + esc(visit.state === 'editing' ? 'Menu unlocked — lock your opening menu to refresh projections' : visit.message) + '</p>' +
+      '</ul>'+nextStep+'<details class="om-overhead"'+(visit.range || visit.mix ? ' open' : '')+'><summary>Weekly break-even</summary>'+breakEven()+fixed+fieldsToCheck()+mixButton+'</details>' : '<p class="om-message">' + esc(visit.state === 'editing' ? 'Menu unlocked — lock your opening menu to refresh projections' : visit.message) + '</p>' +
         (visit.state === 'incomplete' ? nextStep + fieldsToCheck() : '');
     return '<section class="om-projection" aria-labelledby="om-heading"><header><p class="om-origin">From My Menu</p>' +
       '<h2 id="om-heading" tabindex="-1">What each visit leaves</h2></header><div class="om-body">' + body +
       (ready || visit.state === 'incomplete' ? exclusions : '') +
-      '<div class="om-actions">' + (ready ? '<button type="button" class="om-edit" data-act="opening-visits">Edit visit mix and supply costs</button>' : '') + menuLink + '</div></div></section>';
+      '<div class="om-actions">' + menuLink + '</div></div></section>';
   }
 
   function edit(host) {

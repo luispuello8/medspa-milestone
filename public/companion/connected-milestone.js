@@ -84,7 +84,7 @@
   ui.actions.candle=id=>{
     ui.host.showTab(id==='menu'?'myMenu':id);
   };
-  ui.review=r=>'<section class="cx-review"><h2>Review my numbers</h2><p>'+(r.current?'Reviewed '+esc(ui.date(r.reviewedOn))+'.':r.message?esc(r.message):!r.canReview?'Enter a supply cost for a priced treatment, an opening budget, or a cost in Money to review your numbers.':r.stale?'Your figures have changed since your last review.':'Review this version of your costs and menu figures to light your Money candle.')+'</p>'+(r.canReview&&!r.current?button('Mark these numbers reviewed','review',r.rev):!r.current&&!r.canReview&&!r.paused&&ui.host.canWrite()?'<button class="cx-button" data-act="plan-capital">Add opening budget</button>':'')+'</section>';
+  ui.review=r=>'<section class="cx-review"><h2>Review my numbers</h2><p>'+(r.current?'Reviewed '+esc(ui.date(r.reviewedOn))+'.':r.message?esc(r.message):!r.canReview?'Enter a supply cost for a priced treatment, an opening budget, or a cost in Money to review your numbers.':r.stale?'Your figures have changed since your last review.':'Review this version of your costs and menu figures to light your Money candle.')+'</p>'+(r.canReview&&!r.current?button('Mark numbers reviewed','review',r.rev):!r.current&&!r.canReview&&!r.paused&&ui.host.canWrite()?'<button class="cx-button" data-act="plan-capital">Add opening budget</button>':'')+'</section>';
   ui.actions.review=rev=>{
     if(!ui.host.canWrite())return;
     const r=ui.guide().money.review;

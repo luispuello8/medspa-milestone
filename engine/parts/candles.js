@@ -67,6 +67,12 @@
     const list = t.arr(t.obj(k.connect).candles);
     if (list.length !== IDS.length || list.some((x, at) => !x || x.id !== IDS[at])) check.errors.push('candles: connect.candles must list services, menu, money, milestone in that order');
     list.forEach(x => { if (x) check.text(x.label, 'candle ' + x.id + ' label', 30); });
+    const tiles = t.arr(t.obj(t.obj(k.connect).roadmap).tiles);
+    tiles.forEach((tile, index) => {
+      const chapter = t.obj(t.obj(tile).chapter);
+      check.text(chapter.label, 'launch chapter label', 30);
+      if (chapter.number !== String(index + 4).padStart(2, '0')) check.errors.push('launch chapter number differs from roadmap order');
+    });
     const focus = t.obj(t.obj(k.connect).candleFocus), next = t.obj(focus.next);
     check.text(focus.kicker, 'candle focus kicker', 40); check.text(focus.tap, 'candle focus tap line', 80);
     ['lit', 'ember', 'unlit'].forEach(s => check.text(t.obj(focus.states)[s], 'candle state ' + s, 20));
@@ -119,13 +125,14 @@
     });
     // Today has two overlapping views. Preserve the four-workspace contract used by other screens.
     const planning = guide.candles.slice(0, 3).map(c => ({...c, begun:c.state === 'ember'}));
-    const shortLabels = {business:'Business', space:'Space & Room', digital:'Digital & POS', vendors:'Vendors'};
-    const launch = guide.tiles.map((tile, i) => {
+    const chapterByTile = new Map(c.k.connect.roadmap.tiles.map(tile => [tile.id, tile.chapter]));
+    const launch = guide.tiles.map(tile => {
+      const chapter = chapterByTile.get(tile.id);
       const rows = guide.roadmap.items.filter(item => item.tile === tile.id);
       // An ember: work scheduled in this chapter for any week, carried over, waiting, or done by her.
       const began = rows.some(item => item.week || item.carried ||
         item.state === 'waiting' || (item.done && item.completionSource !== 'foundation'));
-      return {id:tile.id, begun:rows.some(i => i.state === 'waiting' || (i.done && i.completionSource !== 'foundation')), n:'0' + (i + 4), label:shortLabels[tile.id] || tile.label,
+      return {id:tile.id, begun:rows.some(i => i.state === 'waiting' || (i.done && i.completionSource !== 'foundation')), n:chapter.number, label:chapter.label,
         state:tile.state === 'complete' ? 'lit' : began ? 'ember' : 'unlit'};
     });
     const chapters = planning.concat(launch);

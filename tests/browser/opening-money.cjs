@@ -69,7 +69,11 @@ async function check(browser, width, checkMenu) {
       assert.match(await card.locator('.om-treatments').innerText(),/Opening facial/);
       await page.locator('[data-cx=moneyPane][data-id=monthly]').click();const rent=page.locator('[data-cx=ledgerItem][data-id="cost:rent"]');await rent.locator('xpath=ancestor::details/summary').click();await rent.click();const bill=page.locator('.cx-sheet form');await bill.locator('[name=value]').fill('1300');await bill.getByRole('button',{name:'Save'}).click();await bill.waitFor({state:'detached'});await menu();
       const menuId = await page.evaluate(() => MMCompanionHost.guide().money.visit.treatments[0].id);
-      const editNumbers = () => card.getByRole('button', {name:'Edit visit mix and supply costs'}).click();
+      const editNumbers = async () => {
+        const section = card.locator('.om-overhead');
+        if (await section.getAttribute('open') === null) await section.locator('summary').click();
+        await section.getByRole('button', {name:'Edit visit mix and supply costs'}).click();
+      };
       const form = page.locator('.om-inputs');
       const sales = form.locator('[name="sales:' + menuId + '"]');
       const supplies = form.locator('[name="cost:' + menuId + '"]');

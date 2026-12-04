@@ -6,7 +6,7 @@
   const panes={setup:'To open',monthly:'Monthly',menu:'My Menu'};
   const colors=['#541e32','#ab6579','#c39a75','#e2cdb3'];
   const expanded=new Set();
-  let pane='setup';
+  let pane;
   function label(l){
     if(l.evidence==='listed')return 'Estimate · '+l.source+' · Checked '+ui.date(l.checkedOn);
     return {paid:'Paid ✓ · Receipt',quote:l.note==='ordered-at-listed-price'?'Order at listed price':'Your quote',owned:'Owned · No cost needed',needed:'Missing quote · + Add',skipped:'Does not apply'}[l.evidence];
@@ -51,6 +51,7 @@
   });
   ui.actions.menuNumbers=()=>{pane='menu';ui.host.showTab('money')};
   ui.money=g=>{
+    pane ??= g.vision.myMenu.locked ? 'menu' : 'setup';
     const receipts=g.money.verified.receipts;
     return '<article class="ml-money"><header><h1>Money</h1>'+button('Receipts ('+receipts.length+') ›','receipts')+'</header><div class="ml-tabs" role="group" aria-label="Money views">'+Object.entries(panes).map(([id,name])=>'<button data-cx="moneyPane" data-id="'+id+'" aria-pressed="'+(id===pane)+'">'+name+'</button>').join('')+'</div>'+
       (pane==='menu'?window.MMOpeningMoney.render(g.money.verified.visit,esc,currency,g.vision.saved,ui.host.canWrite(),g.vision.myMenu.locked?ui.practiceLink(g):''):ledger(g))+
