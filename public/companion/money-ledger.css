@@ -53,6 +53,7 @@ html[data-tab=money] body{background:#faf6f0}.ml-money{max-width:680px;margin:au
 .ml-money summary strong .ml-src{font-weight:inherit}
 .ml-own{display:inline-block;margin-top:6px;border:1px solid #b8c9b9;border-radius:99px;background:#eef3ea;color:#3b5a43;font:600 11.5px Inter,sans-serif;padding:4px 11px;cursor:pointer;white-space:nowrap}
 .ml-own:hover{background:#e4ede0}
+.ml-own.ml-unown{background:#fffdf9;color:#6b4a3a;border-color:#d9c9bb}.ml-own.ml-unown:hover{background:#f6efe6}
 .ml-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px!important;font-size:12px;color:#7a6a62}
 .ml-legend span{display:inline-flex;align-items:center;gap:6px}.ml-legend i{width:8px;height:8px;border-radius:50%}
 .ml-cta small{display:block;margin:-6px 0 12px;font-size:12px;color:#7a6a62}

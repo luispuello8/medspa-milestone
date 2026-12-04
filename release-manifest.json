@@ -16,6 +16,26 @@
   },
   "builds": [
     {
+      "build": 99,
+      "date": "2026-12-04",
+      "by": "Claude",
+      "title": "A way back from \"I own this\"",
+      "review": "founder",
+      "engine": "1.8.14",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Money, To open: a purchase she marked with \"I own this\" shows \"Marked by you\" and a quiet \"Need to buy\" button, any time after the toast is gone. It goes back to her list as it was, with her own quote, product or allowance kept, and offers Undo.",
+        "Something owned because of her Foundation answers says \"From your Foundation\" and links there; a device she said she owns in Services says \"Owned in Services\" and links there. Those are changed where they were said."
+      ],
+      "toTest": [
+        "Money, To open: tap \"I own this\" on a room row, wait for the toast to go, then tap \"Need to buy\" on it under You already own. It goes back with the same amount."
+      ],
+      "known": [
+        "Save and sync my plan is still removed for testing (Build 94)."
+      ]
+    },
+    {
       "build": 98,
       "date": "2026-12-04",
       "by": "Claude",

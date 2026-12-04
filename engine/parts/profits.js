@@ -14,6 +14,7 @@
        monthly.consumables[]  per visit, from Services: { id, name, amount, status, source }
      G.profits(input, { perWeek, edits })   the Profits sandbox. Pure: nothing is saved
      G.saveProfits(plan, K, changes, asOf)  writes the sandbox's prices and times to My Menu
+     G.unownNeed(plan, K, needId, asOf)     takes back "I own this" (1.8.14)
 
    EVERY APPLICABLE MILESTONE (the founder, December 4: "never a generic From My Milestone")
      A line's group is the tile of the first milestone task it belongs to (its `tasks`, else the roadmap item whose
@@ -69,9 +70,18 @@
       else if (est) { status = est.mine ? 'mine' : 'estimate'; amount = est.amount; source = est.mine ? null : { label: est.label || '', url: est.sourceUrl || '', checkedOn: est.checkedOn || '', note: est.note || '' }; }
       else status = 'missing';
       if (pane === 'setup' && line.from === 'services' && status !== 'owned') note = 'First time purchase';
-      return { id: line.id, label: line.label, amount: amount, status: status, evidence: line.evidence, note: note, source: source, cadence: line.cadence, need: line.need || '', ownable: ownable(line, status),
+      return { id: line.id, label: line.label, amount: amount, status: status, evidence: line.evidence, note: note, source: source, cadence: line.cadence, need: line.need || '', ownable: ownable(line, status), ownedFrom: ownedFrom(line, status),
         per: line.per || '', neededFor: t.arr(neededFor[line.id]).slice(), addable: !!line.addable,
         remaining: line.partialPayment ? line.remaining : null };
+    }
+    /* Where "she owns it" was said, so the screen offers the right way back: 'answers' (her Foundation answers),
+       'services' (she said she owns the device in Services), 'you' (she marked it here: G.unownNeed undoes it). */
+    function ownedFrom(line, status) {
+      if (status !== 'owned' || !line.need) return '';
+      const need = needs.get(line.need);
+      if (need && need.fromAnswers) return 'answers';
+      if (t.obj(t.obj(c.progress).prefer)[line.need] && c.progress.prefer[line.need].owned === true) return 'services';
+      return t.obj(t.obj(c.progress).buy)[line.need] && c.progress.buy[line.need].status === 'owned' ? 'you' : 'answers';
     }
     // "I own this": a room or device purchase she has not ordered or paid for.
     function ownable(line, status) {
@@ -189,12 +199,21 @@
     return locked ? G.completeMenu(p, knowledge, asOf) : p;
   }
 
+  /* "Need to buy": a purchase she marked owned goes back to her opening list as it was before, with her quote
+     (quoted), her product or allowance (researching), or nothing (open). G.unownNeed(plan, K, needId, asOf). */
+  function unownNeed(raw, knowledge, needId, asOf) {
+    const t = G.tools, b = t.obj(t.obj(raw).buy)[needId];
+    if (!b || b.status !== 'owned' || !t.isDate(asOf)) return raw;
+    const status = typeof b.quote === 'number' ? 'quoted' : b.product || typeof b.estimate === 'number' ? 'researching' : 'open';
+    return G.setBuy(raw, knowledge, needId, { status: status }, asOf);
+  }
+
   G.extend({
     id: 'profits',
     needs: ['ledger', 'visit', 'roadmap'],
     gives: ['money.board'],
     read: read,
     questions: { profits: profits },
-    functions: { saveProfits: saveProfits }
+    functions: { saveProfits: saveProfits, unownNeed: unownNeed }
   });
 });

@@ -298,6 +298,23 @@ test('a medical director fee is listed only for a license and services that brin
   assert.ok(injector.lines.some(l=>l.id==='cost:medical-director'), 'a nurse who injects: under Business');
 });
 
+test('Money: what she marked owned can go back on her list, as it was; what her answers say is changed in Foundation', () => {
+  const base=lockedMenu(menu(vision(),{single:65})), opts={answers:A({role:'rn',services:['skin','inject'],region:'Rhode Island',owned:['chair']})};
+  const line=(p,id)=>guide(p,opts).money.board.setup.groups.flatMap(x=>x.lines.map(l=>Object.assign({group:x.key},l))).find(l=>l.id===id);
+  assert.equal(line(base,'need:chair').ownedFrom, 'answers');
+  assert.equal(line(base,'need:light').ownedFrom, '');
+  // Her own allowance for the light, then I own this, then Need to buy: the allowance is back.
+  const mine=G.setBuy(base,K,'light',{estimate:120},D), owned=G.setBuy(mine,K,'light',{status:'owned'},D);
+  assert.deepEqual([line(owned,'need:light').group, line(owned,'need:light').ownedFrom], ['owned','you']);
+  const back=G.unownNeed(owned,K,'light',D), l=line(back,'need:light');
+  assert.deepEqual([l.group, l.ownable, l.amount, back.buy.light.estimate], ['space', true, 120, 120]);
+  // Nothing of hers kept: it is simply open again, exactly as before.
+  const plain=G.unownNeed(G.setBuy(base,K,'light',{status:'owned'},D),K,'light',D);
+  assert.deepEqual(line(plain,'need:light'), line(base,'need:light'));
+  // It never touches what it did not mark.
+  assert.equal(G.unownNeed(base,K,'chair',D), base);
+});
+
 test('Profits: the founder\'s check (Build 98): $1,200 bills, a $65 facial with $18 consumables', () => {
   const base=G.setSupplyCost(lockedMenu(menu(vision(),{single:65})),K,SINGLE,18), g=guide(base,{answers:A({region:'Rhode Island'})});
   // Her bills set to $1,200 and the facial alone, so the numbers are hers and nothing else's.

@@ -1,5 +1,13 @@
 # Handoff log
 
+## Build 99 · Claude: a way back from "I own this"
+
+ChatGPT's review of Build 98 asked whether she can move an item back once the 4 second Undo is gone. She could not from Money (owned rows had no button), so this adds it.
+
+- Engine 1.8.14 (`engine/parts/profits.js`): an owned Money line carries `ownedFrom`: `answers` (Foundation), `services` (a device she said she owns in Services) or `you` (marked in Money). New `G.unownNeed(plan, K, needId, asOf)` puts a purchase she marked back as it was: quoted with her quote, researching with her product or allowance, else open. It changes nothing it did not mark.
+- `public/companion/money-ledger.js` and `.css` (ChatGPT's, taken and released): "Need to buy" on rows marked by her, with Undo ("moved back to To open"); "From your Foundation" and "Owned in Services" link to where those are changed.
+- Tests: `tests/connected-visit.test.mjs` (allowance kept, plain round trip identical, answers untouched); `tests/browser/money-polish.cjs` (Need to buy after the toast).
+
 ## Build 98 · Claude: Money polish, Undo toasts, and search as a floating card on phones
 
 The founder sent a "Master Implementation Brief" on December 4 (Money redesign, milestone wiring, predictive search, polish layer, QA checklist), then a review reply from ChatGPT: phone search must never be full screen, and "+ Add" stays inside the search with Undo. One hand did engine and screens.

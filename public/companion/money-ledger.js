@@ -63,7 +63,7 @@
   function sub(l){
     const parts=[];
     if(l.note&&l.status!=='owned')parts.push(esc(l.note));
-    if(l.status==='owned')parts.push(sourceLink('foundation','You already own'));
+    if(l.status==='owned')parts.push(l.ownedFrom==='services'?sourceLink('services','Owned in Services'):l.ownedFrom==='you'?'Marked by you':sourceLink('foundation','From your Foundation'));
     else if(l.status==='estimate')parts.push('Auto-estimated'+(l.source&&l.source.url?' · '+ui.link(l.source.url,'Source').replace('<a ','<a title="'+esc([l.source.label,l.source.checkedOn].filter(Boolean).join(' · '))+'" '):''));
     else if(l.status==='mine')parts.push(l.evidence==='paid'?'Paid':l.evidence==='quote'?'Your quote':'Your figure');
     else parts.push('No figure yet');
@@ -78,7 +78,8 @@
   function row(l,color,monthly){
     const write=ui.host.canWrite(), per=monthly?'/mo':'', yearly=l.per==='year';
     const canInline=write&&inlineOk(l.id), open=editing.has(l.id);
-    const own=write&&l.ownable?'<button type="button" class="ml-own" data-cx="ownThis" data-id="'+esc(l.id)+'">I own this</button>':'';
+    const own=write&&l.ownable?'<button type="button" class="ml-own" data-cx="ownThis" data-id="'+esc(l.id)+'">I own this</button>':
+      write&&l.ownedFrom==='you'?'<button type="button" class="ml-own ml-unown" data-cx="unownThis" data-id="'+esc(l.id)+'">Need to buy</button>':'';
     const edit=!write||l.status==='owned'?'':canInline?'<button type="button" class="ml-edit" data-cx="editRow" data-id="'+esc(l.id)+'">'+(open?'Close':l.status==='missing'?'Add amount':'Edit')+'</button>':'<button type="button" class="ml-edit" data-cx="ledgerItem" data-id="'+esc(l.id)+'">'+(l.status==='missing'?'Add amount':'Edit')+'</button>';
     const form=canInline&&open?inlineForm(l.id,'cost',(yearly?'Yearly amount for ':monthly?'Monthly amount for ':'Amount for ')+l.label,yearly?'/yr':monthly?'/mo':'',l.status==='mine'?(yearly&&l.amount!=null?Math.round(l.amount*1200)/100:l.amount):null):'';
     return '<div class="ml-row is-'+l.status+'" data-row="'+esc(l.id)+'"><i style="background:'+color+'"></i><span class="ml-row-text"><strong>'+esc(l.label)+'</strong><small>'+sub(l)+'</small>'+own+'</span><b>'+esc(figure(l,per))+'</b>'+edit+form+'</div>';
@@ -186,6 +187,15 @@
     if(!l||!l.ownable)return;
     if(!ui.undoable(l.label+' moved to You already own',p=>ui.G.setBuy(p,ui.K,l.need,{status:'owned'},ui.host.today())))return;
     closed.delete('setup-owned');
+    ui.host.refresh();
+    const row=Array.from(document.querySelectorAll('.ml-money .ml-row')).find(r=>r.dataset.row===id);
+    if(row&&ui.pulse)ui.pulse(row);
+  };
+  // "Need to buy": what she marked owned goes back to her list, any time after the toast (ChatGPT's review of Build 98).
+  ui.actions.unownThis=id=>{
+    const g=ui.guide(), l=g.money.board.setup.groups.flatMap(x=>x.lines).find(x=>x.id===id);
+    if(!l||l.ownedFrom!=='you')return;
+    if(!ui.undoable(l.label+' moved back to To open',p=>ui.G.unownNeed(p,ui.K,l.need,ui.host.today())))return;
     ui.host.refresh();
     const row=Array.from(document.querySelectorAll('.ml-money .ml-row')).find(r=>r.dataset.row===id);
     if(row&&ui.pulse)ui.pulse(row);
