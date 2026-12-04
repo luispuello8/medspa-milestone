@@ -11,7 +11,17 @@
      Her menu is finished (locked), AND the offer is ready, priced and has a length, AND its service is in her
      vision as "opening". A service she moved to Considering or For later leaves the projection, and `excluded`
      says why, so a screen never shows a total for something she set aside.
-     While she is editing her menu there is no projection at all: `state` is 'editing' and `message` says what to do.
+     While she is editing her menu `state` is 'editing' and `message` says what to do, and (1.8.11, the founder,
+     December 4) `draft` is the same projection read as if her menu were locked now: live numbers she can watch
+     while she edits. Her review still waits for the lock (`money.review.paused`), so a draft is never reviewed.
+
+   ESTIMATES (1.8.11, the founder, December 4)
+     `money.sourced` { lines: { <line id>: estimate }, perVisit: { <offering id>: estimate } }: what an unpriced
+     line or a treatment's supplies probably cost, each with its label, source and date. See estimatesOf below.
+
+   WHAT EACH PURCHASE IS FOR (1.8.11)
+     `money.neededFor` maps a line of To open or Monthly that a service needs to the names of the treatments in her
+     menu (locked, or the draft) that belong to that service, so a screen can say "Needed for Signature Facial".
 
    HER REVIEW WHILE SHE EDITS A MENU SHE HAD FINISHED (engine 1.8.6; the founder, December 4, register E-56)
      Unlocking her menu pauses the projection and keeps her review. `money.review.rev` then names her numbers as
@@ -193,29 +203,28 @@
     return out;
   }
 
-  // Read-only planning figures for a locked menu. Neither the ledger nor review fingerprints consume this view.
-  // Two kinds (the founder, December 4, E-64): an estimate for something she has (her own allowance, or a listed
-  // library price for one of her needs) goes into the totals as "Est."; an example that is not hers (one advertised
-  // rent, another brand's starter kit) is a comparison: shown beside her line, never added to a total, and the line
-  // still counts as missing until she enters her own figure.
-  function planningView(c, guide, t, visit) {
-    if (visit.state !== 'ready') return null;
-    const money = guide.money;
-    const examples = t.obj(c.k.moneyExamples);
-    const needs = new Map(guide.shop.needs.map(n => [n.id, n]));
-    const facial = visit.treatments.some(row => row.serviceId === 'skin');
-    function reference(id) {
-      const r = examples[id];
-      return r && Number.isFinite(r.amount) && t.isDate(r.checkedOn) &&
-        t.daysBetween(r.checkedOn, c.asOf) <= t.freshDays ? r : null;
-    }
-    function comparison(line) {
+  /* Estimates (the founder, December 4, his mockups: "Sourced, then shown", and "these are all ESTIMATE").
+     A line with no figure of hers can carry an estimate: her own planning allowance, a library price for one of her
+     needs, or a researched example in guide.json `moneyExamples` (amount, source, date, and `region` when it is a
+     local price such as rent: it applies only when her state is that region). An estimate goes INSIDE the totals and
+     a screen always labels it "est."; her own quote or receipt replaces it. A line nobody has researched has none,
+     and the screen asks for her amount. Nothing is made up to fill a gap. This replaces E-64's comparisons. */
+  function referenceOf(c, t, id) {
+    const r = t.obj(c.k.moneyExamples)[id];
+    if (!r || !Number.isFinite(r.amount) || !t.isDate(r.checkedOn) || t.daysBetween(r.checkedOn, c.asOf) > t.freshDays) return null;
+    if (r.region && r.region !== t.obj(c.answers).region) return null;
+    const {region, ...rest} = r;
+    return rest;
+  }
+  function estimatesOf(c, guide, t, visit) {
+    const money = guide.money, needs = new Map(t.arr(guide.shop && guide.shop.needs).map(n => [n.id, n]));
+    function estimate(line) {
       if (line.amount !== null || line.evidence !== 'needed') return null;
       const personal = money.expenses[line.id];
       if (personal?.evidence === 'allowance' && personal.amount !== null)
-        return {amount:personal.amount, label:'Your planning allowance', checkedOn:personal.checkedOn};
-      if (line.id === 'need:skincare') return facial && reference(line.id) ? {...reference(line.id), compare:true} : null;
-      if (line.id === 'cost:rent') return reference(line.id) ? {...reference(line.id), compare:true} : null;
+        return {amount:personal.amount, label:'Your planning allowance', checkedOn:personal.checkedOn, mine:true};
+      const example = referenceOf(c, t, line.id);
+      if (example) return example;
       const need = needs.get(line.need);
       if (!need || need.product || !['chair','light','stool','trolley','storage','linens','booking','email','books'].includes(need.id)) return null;
       const monthly = line.cadence === 'monthly';
@@ -226,25 +235,39 @@
       return {amount:monthly ? price.monthly : price.upfront, label:record.vendor + ' · ' + record.product,
         note:price.note, sourceUrl:record.source, checkedOn:price.checkedOn};
     }
+    const lines = {};
+    for (const pane of ['setup', 'monthly']) for (const group of money.verified[pane].groups) for (const line of group.lines) {
+      const e = estimate(line);
+      if (e) lines[line.id] = e;
+    }
+    // Per visit: what a treatment uses up, while she has not said. Today only facial skincare is researched.
+    const perVisit = {}, facial = referenceOf(c, t, 'facial');
+    if (visit.state === 'ready' && facial) for (const row of visit.treatments) if (row.serviceId === 'skin' && row.supplies === null) perVisit[row.id] = facial;
+    return {lines, perVisit};
+  }
+
+  // Read-only planning figures. Neither the ledger nor review fingerprints consume this view.
+  function planningView(c, guide, t, visit) {
+    if (visit.state !== 'ready') return null;
+    const estimates = guide.money.sourced;
     function section(verified) {
-      const lines = {}, comparisons = {};
+      const lines = {};
       let missing = 0, estimated = 0;
       const groups = verified.groups.map(group => {
         let total = group.total, count = 0;
         for (const line of group.lines) {
-          const example = comparison(line);
-          if (example && example.compare) { const {compare, ...rest} = example; comparisons[line.id] = rest; }
-          else if (example) { lines[line.id] = example; total += example.amount; count++; }
+          const example = estimates.lines[line.id];
+          if (example) { lines[line.id] = example; total += example.amount; count++; }
         }
         missing += group.unknown - count;
         estimated += count;
         return {total:t.cents(total), estimated:count};
       });
-      return {lines, comparisons, groups, estimated, missing, total:t.cents(groups.reduce((sum, g) => sum + g.total, 0))};
+      return {lines, groups, estimated, missing, total:t.cents(groups.reduce((sum, g) => sum + g.total, 0))};
     }
     const treatments = {};
     for (const row of visit.treatments) {
-      const example = row.serviceId === 'skin' && row.supplies === null && reference('facial');
+      const example = estimates.perVisit[row.id];
       if (example) treatments[row.id] = {...example, afterProducts:t.cents(row.perVisit - example.amount)};
     }
     const included = new Set(visit.treatments.map(row => row.id));
@@ -255,22 +278,38 @@
         if (item.kind === 'product') skincare.add([item.brandName, item.name].filter(Boolean).join(' · '));
       }
     }
-    return {setup:section(money.verified.setup), monthly:section(money.verified.monthly), treatments, skincare:[...skincare]};
+    return {setup:section(guide.money.verified.setup), monthly:section(guide.money.verified.monthly), treatments, skincare:[...skincare]};
   }
 
   function read(c,guide,t) {
     const money=guide.money, slice=t.obj(c.ext.visit), monthly=money.monthly;
     const fixedLines=monthly.groups.flatMap(g=>g.lines);
     const out=projection(c,guide,t,monthly);
+    // While she edits, the draft is her menu read as if locked: live numbers, never reviewed.
+    if (out.state === 'editing') out.draft = projection(c, guide, t, monthly, true);
     money.visit=out;
-    if(money.verified)money.verified.visit=projection(c,guide,t,Object.assign({fixed:money.verified.monthly.total},money.verified.monthly));
-    if (money.verified) money.planning = planningView(c, guide, t, money.verified.visit);
+    if (money.verified) {
+      const vmonthly = Object.assign({fixed:money.verified.monthly.total}, money.verified.monthly), vv = projection(c, guide, t, vmonthly);
+      if (vv.state === 'editing') vv.draft = projection(c, guide, t, vmonthly, true);
+      money.verified.visit = vv;
+      money.sourced = estimatesOf(c, guide, t, vv.draft || vv);
+      money.planning = planningView(c, guide, t, vv.draft || vv);
+    }
+    // Which treatments in her menu each service-driven purchase or bill is for.
+    const menuRows = t.arr((out.draft || out).treatments), neededFor = {};
+    Object.values(t.obj(money.expenses)).forEach(line => {
+      const services = t.arr(line && line.services);
+      if (!services.length) return;
+      const names = menuRows.filter(row => services.indexOf(row.serviceId) >= 0).map(row => row.name);
+      if (names.length) neededFor[line.id] = names;
+    });
+    money.neededFor = neededFor;
     /* Her review of her numbers. `rev` names the numbers as they stand; she reviews that rev; a later change makes
        the review stale and the screen asks her to look again. Opening a screen never reviews anything. */
     const setup = t.obj(money.setup), done = t.obj(slice.review);
     const revOf = v => fingerprint([setup.total, setup.unknown, monthly.total, monthly.unknown, money.capital, v.state, v.treatments.map(x => [x.id, x.amount, x.visits, x.supplies]), v.mix ? v.mix.sales.map(x => [x.id, x.sales]) : null]);
     // A finished menu she has reopened: the projection is paused and her review is read against the menu as locked.
-    const asLocked = out.state === 'editing' ? projection(c, guide, t, monthly, true) : null;
+    const asLocked = out.state === 'editing' ? out.draft : null;
     const paused = !!asLocked && (t.obj(t.obj(c.progress).blanks).menu_reopened === 'yes' || done.rev === revOf(asLocked));
     const reviewVisit = paused ? asLocked : out;
     const rev = revOf(reviewVisit);
@@ -333,7 +372,7 @@
   G.extend({
     id: 'visit',
     needs: ['ledger'],
-    gives: ['money.visit', 'money.review', 'money.planning'],
+    gives: ['money.visit', 'money.review', 'money.planning', 'money.neededFor', 'money.sourced'],
     clean: clean, read: read, commands: commands,
     questions: { visitProjection: visitProjection }
   });

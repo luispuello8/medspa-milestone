@@ -2,7 +2,11 @@
 (function (root) {
   "use strict";
 
-  function render(visit, esc, currency, hasVision, inline = false, nextStep = '', estimates = {}) {
+  function render(visit, esc, currency, hasVision, inline = false, nextStep = '', estimates = {}, extra = {}) {
+    // While she edits her menu, the engine gives the draft: show it live, and say it is a draft.
+    const live = visit.state === 'editing' && visit.draft && visit.draft.state !== 'none' ? visit.draft : null;
+    if (live) visit = live;
+    const draftLine = live ? '<div class="om-draft" role="status"><p><strong>Live draft</strong> · Numbers update as you edit. Lock your menu when ready to review.</p><button type="button" class="om-link" data-act="tab" data-v="myMenu">Lock menu</button></div>' : '';
     const menuLink = hasVision
       ? '<button type="button" class="om-link" data-act="tab" data-v="myMenu">Open My Menu</button>'
       : '<button type="button" class="om-link" data-act="tab" data-v="services">Choose opening services</button>';
@@ -55,32 +59,39 @@
       return '<div class="om-result"><p><strong>' + esc(value) + '</strong> ' + esc(units) + '</p><small>' + esc(caption) + '</small></div>';
     }
 
+    // One card per treatment: price, her supply cost (always editable), what a visit leaves, and what it needs.
     function treatment(item) {
       const estimate = estimates?.[item.id];
-      if ((inline || estimate) && !number(item.supplies)) {
-        const preview = estimate ? '<p class="om-preview"><strong>'+amount(estimate.afterProducts)+
-          ' after estimated skincare</strong><span>'+amount(estimate.amount)+' per facial for skincare only. Device supplies and disposables are extra.</span>'+
-          '<a target="_blank" rel="noopener noreferrer" href="'+esc(estimate.sourceUrl)+'">'+esc(estimate.label)+'</a> · '+esc(estimate.checkedOn)+'</p>' : '';
-        return '<li class="om-missing"><div><strong>'+esc(item.name)+'</strong><span>' +amount(item.perVisit)+' price</span></div>'+preview+(inline ?
-          '<form class="om-supply" data-offer="'+esc(item.id)+'"><label>Supply cost per visit ($)<input type="number" name="supply" min="0" max="100000" step=".01" inputmode="decimal" placeholder="Your total" required aria-label="'+esc('Supply cost per visit for '+item.name)+'"></label><button>Save</button></form>' : '')+'</li>';
-      }
-      if (number(item.leaves)) {
+      const known = number(item.leaves);
+      const price = amount(item.perVisit);
+      const series = item.visits > 1 ? ' · series of ' + esc(item.visits) : '';
+      const head = '<div class="om-head"><strong>' + esc(item.name) + '</strong><span>' + price + ' price' + series + '</span></div>';
+      const form = inline
+        ? '<form class="om-supply" data-offer="' + esc(item.id) + '"><label>Supply cost per visit ($)<input type="number" name="supply" min="0" max="100000" step=".01" inputmode="decimal" placeholder="Your total" required value="' + (number(item.supplies) ? esc(item.supplies) : '') + '" aria-label="' + esc('Supply cost per visit for ' + item.name) + '"></label><button>Save</button></form>'
+        : number(item.supplies) ? '<p class="om-supplies">' + amount(item.supplies) + ' supplies per visit</p>' : '';
+      let result;
+      if (known) {
         const unit = item.serviceId === 'skin' ? 'facial' : 'visit';
-        const price = amount(item.perVisit);
-        const series = item.visits > 1 ? ' · series of ' + esc(item.visits) : '';
         const contribution = '<strong>' + amount(item.leaves) + '</strong>';
         const explanation = item.leaves < 0
           ? 'Supplies exceed the ' + price + ' visit price. Contribution toward fixed costs is ' + contribution + '.'
           : 'Each ' + price + ' ' + unit + ' leaves ' + contribution + ' toward your fixed costs.';
-        return '<li class="om-known"><div><strong>' + esc(item.name) + '</strong><span>' + price + ' price · ' +
-          amount(item.supplies) + ' supplies per visit' + series + '</span></div><p class="om-contribution" data-result-for="' +
-          esc(item.id) + '" tabindex="-1">' + explanation + '</p></li>';
+        result = '<p class="om-contribution' + (item.leaves < 0 ? ' is-short' : '') + '" data-result-for="' + esc(item.id) + '" tabindex="-1">' + explanation + '</p>';
+      } else if (estimate) {
+        result = '<p class="om-preview"><strong>' + amount(estimate.afterProducts) + ' after estimated skincare</strong><span>' + amount(estimate.amount) +
+          ' per facial for skincare only. Device supplies and disposables are extra.</span><a target="_blank" rel="noopener noreferrer" href="' + esc(estimate.sourceUrl) + '">' + esc(estimate.label) + '</a> · ' + esc(estimate.checkedOn) + '</p>';
+      } else {
+        result = '<p class="om-wait" data-result-for="' + esc(item.id) + '" tabindex="-1">Add a supply cost to see what each visit leaves.</p>';
       }
-      return '<li><div><strong>' + esc(item.name) + '</strong><span>' + amount(item.perVisit) +
-        ' price' + (item.visits > 1 ? ' · series of ' + esc(item.visits) : '') +
-        '</span>' + (number(item.supplies) ? '<span>− ' + amount(item.supplies) + ' supplies</span>' : '<button class="om-link" data-act="opening-visits" data-offer="'+esc(item.id)+'">Missing supply cost · + Add to sharpen</button>') +
-        '</div><div class="om-contribution" data-result-for="'+esc(item.id)+'" tabindex="-1" aria-label="'+esc(item.name+' · '+amount(item.leaves)+' toward fixed costs')+'"><strong>' + amount(item.leaves) +
-        '</strong><span>' + (number(item.leaves) ? 'toward fixed costs' : 'supply cost per visit') + '</span></div></li>';
+      const needs = extra.needs?.[item.name];
+      const needsLine = needs?.length ? '<p class="om-needs">Needs: ' + needs.map(esc).join(' · ') + '</p>' : '';
+      return '<li class="' + (known ? 'om-known' : 'om-missing') + '">' + head + form + result + needsLine + '</li>';
+    }
+    // While she edits, a treatment with no price yet can take one here.
+    function unpriced(item) {
+      return '<li class="om-unpriced"><div class="om-head"><strong>' + esc(item.name) + '</strong><span>Unpriced</span></div>' + (inline
+        ? '<form class="om-price" data-offer="' + esc(item.id) + '"><label>Price per visit ($)<input type="number" name="price" min="0" max="100000" step=".01" inputmode="decimal" required aria-label="' + esc('Price per visit for ' + item.name) + '"></label><button>Save</button></form><p class="om-wait">A visit time is set in My Menu.</p>'
+        : '') + '</li>';
     }
 
     function fieldsToCheck() {
@@ -90,7 +101,8 @@
     }
 
     const reasons = {considering: 'Considering', later: 'For later', draft: 'Draft', 'not-in-vision': 'Outside your vision', unpriced: 'Price or duration needed', 'missing-product': 'Review product'};
-    const outside = visit.excluded || [];
+    const waiting = live ? (visit.excluded || []).filter(item => item.reason === 'unpriced') : [];
+    const outside = (visit.excluded || []).filter(item => !waiting.includes(item));
     const exclusions = outside.length ? '<details class="om-outside"><summary>Outside this projection (' + outside.length +
       ')</summary><ul>' + outside.map(item => '<li><span>' + esc(item.name) + '</span><small>' +
       esc(reasons[item.reason] || 'Review in My Menu') + '</small></li>').join('') + '</ul></details>' : '';
@@ -100,9 +112,9 @@
     const rows = visit.treatments || [];
     const ordered = [...rows.filter(item => number(item.leaves)), ...rows.filter(item => !number(item.leaves))];
     const mixButton = '<button type="button" class="om-edit" data-act="opening-visits">Edit visit mix and supply costs</button>';
-    const body = ready ? '<ul class="om-treatments">' + ordered.map(treatment).join('') +
-      '</ul>'+nextStep+'<details class="om-overhead"'+(visit.range || visit.mix ? ' open' : '')+'><summary>Weekly break-even</summary>'+breakEven()+fixed+fieldsToCheck()+mixButton+'</details>' : '<p class="om-message">' + esc(visit.state === 'editing' ? 'Menu unlocked — lock your opening menu to refresh projections' : visit.message) + '</p>' +
-        (visit.state === 'incomplete' ? nextStep + fieldsToCheck() : '');
+    const body = draftLine + (ready ? '<ul class="om-treatments">' + ordered.map(treatment).join('') + waiting.map(unpriced).join('') +
+      '</ul>'+nextStep+'<details class="om-overhead"'+(visit.range || visit.mix ? ' open' : '')+'><summary>Weekly break-even</summary>'+breakEven()+fixed+fieldsToCheck()+mixButton+'</details>' : '<p class="om-message">' + esc(visit.state === 'editing' ? 'Menu unlocked. Lock your opening menu to refresh projections.' : visit.message) + '</p>' +
+        (visit.state === 'incomplete' ? nextStep + fieldsToCheck() : ''));
     return '<section class="om-projection" aria-labelledby="om-heading"><header><p class="om-origin">From My Menu</p>' +
       '<h2 id="om-heading" tabindex="-1">What each visit leaves</h2></header><div class="om-body">' + body +
       (ready || visit.state === 'incomplete' ? exclusions : '') +
@@ -110,7 +122,7 @@
   }
 
   function edit(host) {
-    const g = host.guide(), visit = g.money.visit;
+    const g = host.guide(), visit = g.money.visit.draft || g.money.visit;
     if (!host.canWrite() || visit.state !== 'ready') return;
     const entries = host.openingVisitEntries();
     const excluded = new Set(visit.excluded.map(item => item.id));

@@ -16,6 +16,33 @@
   },
   "builds": [
     {
+      "build": 96,
+      "date": "2026-12-04",
+      "by": "Claude",
+      "title": "Money as To open, Monthly and Profits",
+      "review": "founder",
+      "engine": "1.8.11",
+      "guide": "2026-12-04.guide.31",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Money has three tabs: To open, Monthly and Profits. Each has a donut and a headline total, and every group starts open.",
+        "Every cost sits under the milestone it comes from: From Business milestone, From Space & Room milestone, From Digital & POS milestone, From Vendors milestone, From Services (First time purchase), and things she owns show You already own at $0 needed.",
+        "Every kind of cost one of her milestones brings is listed before she adds it, with an Add amount button. A medical director fee is listed only for a license and services that bring supervision.",
+        "Researched estimates are inside the totals and always say est., with a link to the source. Rent counts only in the state it was researched in. Her own figure replaces the estimate in the same row, and a figure saved in a milestone is the same row.",
+        "Monthly ends with the consumables each treatment uses per visit.",
+        "Profits shows how many patients a week cover her monthly bills and the estimated profit at her weekly patients. She can change each price and time and slide her weekly patients; nothing changes in My Menu until Save changes to My Menu."
+      ],
+      "toTest": [
+        "Open Money on a phone. On To open and Monthly, check every row is under the milestone it belongs to, estimates say est., and Add amount opens a small box.",
+        "On Monthly, tap Edit on rent and type your own. The row stops saying est., and the total and Profits both change.",
+        "On Profits, change a price, then a time, then slide Weekly patients. The headline, the hours and the profit move. Tap Save changes to My Menu, then open My Menu: the new price is there and the menu is still finished."
+      ],
+      "known": [
+        "Only some items have a researched estimate today. Registration, licenses, deposit, insurance, utilities, website, a medical director fee, waste pickup and device consumables show Add amount until research for her state arrives.",
+        "Save and sync my plan is still removed for testing (Build 94)."
+      ]
+    },
+    {
       "build": 95,
       "date": "2026-12-04",
       "by": "Claude",

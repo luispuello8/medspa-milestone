@@ -84,7 +84,17 @@
   ui.actions.candle=id=>{
     ui.host.showTab(id==='menu'?'myMenu':id);
   };
-  ui.review=r=>'<section class="cx-review"><h2>Review my numbers</h2><p>'+(r.current?'Reviewed '+esc(ui.date(r.reviewedOn))+'.':r.message?esc(r.message):!r.canReview?'Enter a supply cost for a priced treatment, an opening budget, or a cost in Money to review your numbers.':r.stale?'Your figures have changed since your last review.':'Review this version of your costs and menu figures to light your Money candle.')+'</p>'+(r.canReview&&!r.current?button('Mark numbers reviewed','review',r.rev):!r.current&&!r.canReview&&!r.paused&&ui.host.canWrite()?'<button class="cx-button" data-act="plan-capital">Add opening budget</button>':'')+'</section>';
+  // What she can do to make her numbers reviewable, on the tab she is on (the founder, December 4).
+  const reviewHelp=(pane,g)=>{
+    const rent=g?.money.expenses?.['cost:rent'];
+    const missing=key=>g?.money.verified[key]?.groups.some(group=>group.lines.some(l=>l.amount===null&&l.evidence==='needed'));
+    const next=label=>ui.host.canWrite()?'<button class="cx-button primary" data-cx="nextMissing">'+label+' →</button>':'';
+    if(pane==='setup')return {text:'Price one item on your opening list, or add your opening budget, to review your numbers.',action:missing('setup')?next('Enter next missing figure'):''};
+    if(pane==='monthly')return {text:rent&&rent.amount===null&&rent.evidence==='needed'?'Add your rent or another monthly bill to review your numbers.':'Add a monthly bill to review your numbers.',action:missing('monthly')?next('Enter next missing bill'):''};
+    if(pane==='profits')return {text:'Add a monthly bill or a consumable cost in Monthly to review your numbers.',action:ui.host.canWrite()?'<button class="cx-button" data-cx="moneyNext" data-id="monthly">Open Monthly →</button>':''};
+    return {text:'Enter a supply cost for a priced treatment, an opening budget, or a cost in Money to review your numbers.',action:ui.host.canWrite()?'<button class="cx-button" data-act="plan-capital">Add opening budget</button>':''};
+  };
+  ui.review=(r,pane,g)=>{const help=reviewHelp(pane,g);return '<section class="cx-review"><h2>Review my numbers</h2><p>'+(r.current?'Reviewed '+esc(ui.date(r.reviewedOn))+'.':r.message?esc(r.message):!r.canReview?help.text:r.stale?'Your figures have changed since your last review.':'Review this version of your costs and menu figures to light your Money candle.')+'</p>'+(r.canReview&&!r.current?button('Mark numbers reviewed','review',r.rev):!r.current&&r.paused?'<button class="cx-button primary" data-act="tab" data-v="myMenu">Lock menu to review numbers →</button>':!r.current&&!r.canReview&&!r.paused?help.action:'')+'</section>'};
   ui.actions.review=rev=>{
     if(!ui.host.canWrite())return;
     const r=ui.guide().money.review;

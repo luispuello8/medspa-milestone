@@ -19,7 +19,7 @@ const show = (overrides = {}) => globalThis.MMOpeningMoney.render({...ready, ...
 
 test('displays contribution bounds in visits, prices per delivered visit, and named unknowns', () => {
   const output = show();
-  for (const value of ['4–8', '$40', '$80', 'series of 3', 'Cost of the mask per visit', 'Custom &lt;facial&gt;', 'Amount needed']) assert.ok(output.includes(value), value);
+  for (const value of ['4–8', '$40', '$80', 'series of 3', 'Cost of the mask per visit', 'Custom &lt;facial&gt;', 'Add a supply cost to see what each visit leaves.']) assert.ok(output.includes(value), value);
   assert.match(output, /<details[^>]*>[\s\S]*Peel[\s\S]*Considering/);
   assert.doesNotMatch(output, /\$null|\$undefined/);
 });
@@ -49,7 +49,7 @@ test('no contribution or missing fixed bills never display a fictitious break-ev
 test('editing, empty, and incomplete reads suppress stale financial output', () => {
   for (const [state, message] of [['editing','Finish editing My Menu to update your numbers.'], ['none','Finish a menu to get started.'], ['incomplete','No eligible treatment has a price.']]) {
     const output = show({state, message});
-    assert.ok(output.includes(state==='editing'?'Menu unlocked — lock your opening menu to refresh projections':message));
+    assert.ok(output.includes(state==='editing'?'Menu unlocked. Lock your opening menu to refresh projections.':message));
     assert.doesNotMatch(output,/4–8|\$90|Three facial visits/);
   }
 });

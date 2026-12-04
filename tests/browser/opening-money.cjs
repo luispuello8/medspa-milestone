@@ -22,7 +22,8 @@ async function check(browser, width, checkMenu) {
   });
   const tab = name => page.locator('nav [data-v="' + name + '"]').click();
   const reloadMoney = async () => { await page.reload(); await tab('money'); await page.locator('.ml-money').waitFor(); await page.locator('[data-cx=moneyPane][data-id=setup]').click(); const row=page.locator('[data-cx=ledgerItem][data-id="need:microderm-device"]'); if(await row.count()&&!(await row.isVisible())) await row.locator('xpath=ancestor::details/summary').click(); };
-  const purchase = page.locator('[data-cx=ledgerItem][data-id="need:microderm-device"]');
+  // Build 96: the row that holds the purchase (its Edit button keeps the ledger id).
+  const purchase = page.locator('.ml-row').filter({has: page.locator('[data-cx=ledgerItem][data-id="need:microderm-device"]')});
   const updateCost = values => page.evaluate(values => {
     const h=MMCompanionHost;
     h.change(p=>h.G.setBuy(p,h.knowledge,'microderm-device',values,h.today()),true);
@@ -44,14 +45,14 @@ async function check(browser, width, checkMenu) {
     await reloadMoney();
     // The published record supplies the amount and day. A future recheck can change either.
     const record = await page.evaluate(()=>MMCompanionHost.knowledge.catalog.records.find(r=>r.id==='MMV-016'));
-    const source=purchase.locator('xpath=following-sibling::span');
+    const source=purchase.locator('a');
     if (await page.evaluate(()=>MMCompanionHost.guide().shop.needs.find(n=>n.id==='microderm-device').cost.stale)) {
       assert.equal(await source.count(),0);
     } else {
-      assert.match(await purchase.innerText(),/Estimate/);
-      assert.ok((await purchase.innerText()).includes('$'+record.upfront.toLocaleString('en-US')));
-      assert.equal(await source.locator('a').getAttribute('href'),record.source);
-      assert((await purchase.innerText()).includes('Checked'));
+      assert.match(await purchase.innerText(),/Auto-estimated/);
+      assert.ok((await purchase.innerText()).includes('$'+record.upfront.toLocaleString('en-US')+' est.'));
+      assert.equal(await source.getAttribute('href'),record.source);
+      assert((await source.getAttribute('title')).includes(record.checkedOn));
     }
     await updateCost({status:'quoted',quote:801.25}); await reloadMoney();
     assert.match(await purchase.innerText(),/Your quote/);
@@ -59,21 +60,25 @@ async function check(browser, width, checkMenu) {
     assert.equal(await source.count(),0);
     await updateCost({status:'ordered',paid:784,ref:'OPENING-TEST'}); await reloadMoney();
     assert.match(await purchase.innerText(),/Paid/);
+    assert.doesNotMatch(await purchase.innerText(),/est\./);
     assert.match(await purchase.innerText(),/\$784/);
     const savedPurchase = () => page.evaluate(()=>JSON.parse(localStorage.getItem('mm-companion-sample-v2')).guide.buy['microderm-device']);
     const receipt = await savedPurchase();
     assert.equal(receipt.paid,784);
     if (checkMenu) {
-      const menu=()=>page.locator('[data-cx=moneyPane][data-id=menu]').click(); await menu(); const card=page.locator('.om-projection');
+      // Build 96: Money's Profits tab is the projection; Monthly holds the bills.
+      const menu=()=>page.locator('[data-cx=moneyPane][data-id=profits]').click(); await menu(); const card=page.locator('.ml-money');
+      const cards=page.locator('.pf-card');
       assert.ok(await page.evaluate(()=>Boolean(MMCompanionHost.guide().money.visit)), 'Requires Claude’s guide.money.visit implementation.');
-      assert.match(await card.locator('.om-treatments').innerText(),/Opening facial/);
-      await page.locator('[data-cx=moneyPane][data-id=monthly]').click();const rent=page.locator('[data-cx=ledgerItem][data-id="cost:rent"]');await rent.locator('xpath=ancestor::details/summary').click();await rent.click();const bill=page.locator('.cx-sheet form');await bill.locator('[name=value]').fill('1300');await bill.getByRole('button',{name:'Save'}).click();await bill.waitFor({state:'detached'});await menu();
+      assert.match(await cards.first().innerText(),/Opening facial/);
+      await page.locator('[data-cx=moneyPane][data-id=monthly]').click();
+      const rentRow=page.locator('.ml-row').filter({has:page.locator('[data-id="cost:rent"]')});
+      await rentRow.locator('.ml-edit').click();
+      const bill=page.locator('form.ml-inline[data-id="cost:rent"]');await bill.locator('input').fill('1300');await bill.getByRole('button',{name:'Save'}).click();
+      await page.waitForFunction(()=>MMCompanionHost.guide().money.expenses['cost:rent'].amount===1300);
+      await menu();
       const menuId = await page.evaluate(() => MMCompanionHost.guide().money.visit.treatments[0].id);
-      const editNumbers = async () => {
-        const section = card.locator('.om-overhead');
-        if (await section.getAttribute('open') === null) await section.locator('summary').click();
-        await section.getByRole('button', {name:'Edit visit mix and supply costs'}).click();
-      };
+      const editNumbers = () => page.getByRole('button', {name:'Set your expected visit mix'}).click();
       const form = page.locator('.om-inputs');
       const sales = form.locator('[name="sales:' + menuId + '"]');
       const supplies = form.locator('[name="cost:' + menuId + '"]');
@@ -84,13 +89,14 @@ async function check(browser, width, checkMenu) {
       await editNumbers();
       await supplies.fill('15');
       await saveNumbers();
-      assert.match(await card.innerText(), /Based on the treatments with known supply costs/);
-      assert.match(await card.locator('.om-contribution').innerText(), /\$80/);
+      await menu();
+      assert.match(await cards.first().innerText(), /Leaves \$80\/visit/);
+      assert.doesNotMatch(await cards.first().innerText(), /Leaves \$80\/visit est/);
       await editNumbers();
       await sales.fill('5');
       await saveNumbers();
       await reloadMoney(); await menu();
-      assert.match(await card.innerText(), /With your expected mix of visits/);
+      assert.match(await card.innerText(), /Using your expected mix of visits/);
       const mix = () => page.evaluate(() => MMCompanionHost.guide().money.visit.mix);
       assert.equal((await mix()).revenue, 475);
       assert.equal((await mix()).visits, 5);
@@ -98,14 +104,15 @@ async function check(browser, width, checkMenu) {
         const h=MMCompanionHost;h.change(p=>h.G.setIntent(p,h.knowledge,'skin',value,h.today()),true);
       },value);
       await intent('considering'); await reloadMoney(); await menu();
-      assert.equal(await card.locator('.om-treatments li').count(),0);
+      assert.equal(await cards.count(),0);
       assert.equal(await mix(),null);
       assert.deepEqual(await savedPurchase(),receipt);
       await intent('open'); await tab('myMenu');
       await page.getByRole('button',{name:'Unlock menu to edit'}).click();
       await page.waitForFunction(()=>!MMCompanionHost.guide().vision.myMenu.locked);
-      await tab('money'); await menu(); assert.match(await card.innerText(),/Menu unlocked/);
-      assert.equal(await card.locator('.om-result').count(),0);
+      // While she edits, Profits shows her draft live: never a blank "Menu unlocked" screen.
+      await tab('money'); await menu(); assert.equal(await cards.count(),1);
+      assert.doesNotMatch(await card.innerText(),/Menu unlocked/);
       await page.getByRole('button',{name:/Receipts/}).click();const receipts=page.locator('.cx-sheet');assert.match(await receipts.innerText(),/\$784/);await receipts.getByRole('button',{name:'Close'}).click();await receipts.waitFor({state:'detached'});
       await tab('myMenu');
       await page.getByRole('button',{name:'Edit Opening facial',exact:true}).click();
@@ -116,8 +123,8 @@ async function check(browser, width, checkMenu) {
       await page.getByRole('button',{name:'Build my menu',exact:true}).click();
       await page.waitForFunction(()=>MMCompanionHost.guide().vision.myMenu.locked);
       await reloadMoney(); await menu();
-      assert.equal(await card.locator('.om-treatments li').count(),1);
-      assert.match(await card.innerText(),/\$107 price/);
+      assert.equal(await cards.count(),1);
+      assert.equal(await cards.first().locator('[data-pf=amount]').inputValue(),'107');
       assert.deepEqual(await savedPurchase(),receipt);
       assert.equal((await mix()).revenue,535);
       assert.equal((await mix()).visits,5);
@@ -127,7 +134,13 @@ async function check(browser, width, checkMenu) {
       await saveNumbers();
       await reloadMoney(); await menu();
       assert.equal(await mix(),null);
-      assert.match(await card.innerText(),/Based on the treatments with known supply costs/);
+      assert.match(await cards.first().innerText(), /Leaves \$92\/visit/);
+      // The sandbox saves to My Menu only when she asks.
+      await cards.first().locator('[data-pf=amount]').fill('110');
+      assert.equal(await page.evaluate(()=>MMCompanionHost.guide().vision.offerings.find(o=>o.label==='Opening facial').amount),107);
+      await page.getByRole('button',{name:'Save changes to My Menu →'}).click();
+      await page.waitForFunction(()=>MMCompanionHost.guide().vision.offerings.some(o=>o.label==='Opening facial' && o.amount===110));
+      assert.ok(await page.evaluate(()=>MMCompanionHost.guide().vision.myMenu.locked));
       if (process.env.MM_PROOF_SCREENSHOT && width === 375) {
         await card.screenshot({path:process.env.MM_PROOF_SCREENSHOT});
       }

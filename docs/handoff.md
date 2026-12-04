@@ -1,5 +1,18 @@
 # Handoff log
 
+## Build 96 · Claude: Money as To open, Monthly and Profits (the founder's three mockups)
+
+The founder sent three mockups and a written brief on December 4 ("Simplify Money to match the 3 attached screenshots literally"), chose "Sourced, then shown" for estimates, and added "these are all ESTIMATE". This replaces the Build 96 I had prepared earlier that day (strip, treatment cards), which was never deployed. One hand did engine and screens.
+
+**Engine 1.8.11, guide 31.**
+- New part `engine/parts/profits.js` (after roadmap): `money.board` gives To open and Monthly grouped by milestone tile (a line's first milestone task; a compliance item that is not a roadmap step, such as supervision, is Business; else its need's group). Every applicable kind of cost with a milestone task is listed before she adds it (`addable`), so every milestone that costs money is in Money. `monthly.consumables` per treatment. `G.profits(guide, { perWeek, edits })` is the sandbox; `G.saveProfits(plan, K, changes, asOf)` writes prices and times through `G.setOffering`, reopening and finishing a finished menu in the same step.
+- `engine/parts/visit.js`: `money.sourced` (estimates for lines and per visit). Estimates go inside totals; an example with a `region` (rent) applies only in that state. E-64's comparisons are gone.
+- `knowledge/guide/guide.json`: `cost:medical-director` (monthly, ring other, task `comp:supervision`, the same `appliesWhen` as that item: nurse, PA, NP, other or unsure, with injectables, microneedling or devices). Rent example has `region: Rhode Island`; the kit is an estimate.
+
+**Screens taken and released** (yours: `money-ledger.js`, `money-ledger.css`, `connected-milestone.js` reviewHelp): the three tabs, donuts, dot rows with Edit / Add amount (inline `G.setCost`, kind quote, or the existing planner for a purchase), bottom cards (Next: Monthly, Open Profits, Save changes to My Menu, and Mark numbers reviewed when she can review), 168 px of room above the floating nav. Kept: receipts, Add a cost / bill sheets, Opening budget, the "In your menu" skincare line, Paid / Your quote, the visit-mix sheet (link on Profits), the review and the Open My Milestone link on Profits. `opening-money.js` is no longer used by the Money tab; `companion.js` still uses it elsewhere.
+
+**Research needed (for ChatGPT, then my check):** state-matched estimates for business registration, licenses and permits, establishment registration, deposit, insurance, rent, utilities, website, medical director fee, waste pickup, and per-visit consumables for device treatments (hydro facial and others). Each needs amount, source, date and state. Until then those rows say Add amount.
+
 ## Build 95 · Claude: comparisons beside the Money totals (E-64, the founder's decision)
 
 On test after your Build 94, which I deployed as merged. The founder agreed on December 4: keep the visit-card estimate, and show rent and the starter kit as labelled comparisons beside the totals, not inside them.

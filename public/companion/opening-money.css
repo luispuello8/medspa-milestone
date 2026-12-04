@@ -43,3 +43,14 @@
 
 .om-treatments .om-known{display:block}
 .om-known .om-contribution{margin:.4rem 0 0;text-align:left;line-height:1.45}
+
+.om-draft{margin:0 0 14px;padding:9px 12px;border-radius:10px;background:#f3e6ea;color:#562b40;font-size:13px;font-weight:600;line-height:1.35}
+.om-draft{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fbeed4;border:1px solid #efd3a0;color:#4a3420;font-weight:400}.om-draft p{margin:0}.om-draft strong{font-weight:700}.om-draft .om-link{white-space:nowrap;font-weight:650;color:#7a4a12}
+.om-treatments>li{display:block;padding:14px 0;border-top:1px solid #eadfd2}.om-treatments>li:first-child{border-top:0}
+.om-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-bottom:8px}.om-head strong{font-size:16px}.om-head span{color:#6b5a52}
+.om-supply{display:flex;align-items:flex-end;gap:8px;margin:0 0 8px}.om-supply label{flex:1;display:flex;flex-direction:column;gap:4px;font-size:13px;color:#6b5a52}.om-supply input{width:100%;padding:9px 10px;border:1px solid #d9c9bb;border-radius:10px;background:#fffdf9;font:inherit}
+.om-supply button,.om-price button{border:0;border-radius:10px;background:#541e32;color:#fff;padding:10px 16px;font-weight:650;min-height:42px}
+.om-price{display:flex;align-items:flex-end;gap:8px;margin:0 0 6px}.om-price label{flex:1;display:flex;flex-direction:column;gap:4px;font-size:13px;color:#6b5a52}.om-price input{width:100%;padding:9px 10px;border:1px solid #d9c9bb;border-radius:10px;background:#fffdf9;font:inherit}
+.om-treatments .om-contribution{display:block;margin:0;padding:9px 12px;border-radius:10px;background:#eef5ef;border:1px solid #cfe0d2;color:#2d3b30}.om-treatments .om-contribution::before{content:"✓ ";color:#4d7358;font-weight:700}
+.om-treatments .om-contribution.is-short{background:#fbeeee;border-color:#ecc9c9}.om-treatments .om-contribution.is-short::before{content:""}
+.om-wait{margin:0;color:#7a6a62;font-size:13px}.om-needs{margin:8px 0 0;color:#7a6a62;font-size:12.5px}.om-supplies{margin:0 0 8px;color:#6b5a52}

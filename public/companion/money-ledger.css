@@ -9,3 +9,34 @@ html[data-tab=money] body{background:#faf6f0}.ml-money{max-width:680px;margin:au
 .om-preview strong,.om-preview span{display:block}.om-preview a{color:inherit;font-size:.8rem}
 .om-treatments .om-missing:has(.om-preview){display:block}
 .ml-money{padding-bottom:calc(120px + var(--safe-b,0px))}
+
+/* Build 96: Money as To open · Monthly · Profits (the founder's mockups). Generous room above the floating nav. */
+.ml-money{padding-bottom:calc(168px + var(--safe-b,0px))}
+.ml-tabs button:focus:not(:focus-visible){outline:none;box-shadow:none}.ml-tabs button:focus-visible{outline:2px solid #541e32;outline-offset:2px}
+.ml-eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8a6a5a;font-weight:700}
+.ml-counts{font-size:12px;color:#7a6a62;margin-top:4px!important}
+.ml-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:11px 2px;border-top:1px solid #eadfd3}
+.ml-row>i{width:8px;height:8px;border-radius:50%;flex:none}
+.ml-row-text{flex:1;min-width:0}.ml-row-text strong{display:block;font-weight:600;color:#38272b}
+.ml-row-text small{display:block;font-size:12px;color:#7a6a62}.ml-row-text small a{color:inherit}
+.ml-row>b{font-variant-numeric:tabular-nums;color:#38272b;white-space:nowrap}
+.ml-row.is-estimate>b{color:#6b4a3a}.ml-row.is-owned>b{color:#4d7358}.ml-row.is-missing .ml-row-text small{color:#8a4a5c}
+.ml-edit{border:1px solid #d9c9bb;border-radius:99px;background:#fffdf9;color:#541e32;font:600 12px Inter,sans-serif;padding:5px 12px;cursor:pointer}
+.ml-inline{flex-basis:100%;display:flex;align-items:center;gap:8px;margin:2px 0 2px 18px}
+.ml-inline label{display:flex;align-items:center;gap:4px;flex:1;max-width:200px;border:1px solid #d9c9bb;border-radius:10px;background:#fffdf9;padding:0 10px}
+.ml-inline input{border:0;background:none;width:100%;min-width:0;padding:9px 0;font:inherit}.ml-inline input:focus{outline:none}.ml-inline label:focus-within{border-color:#541e32;box-shadow:0 0 0 2px #541e3222}
+.ml-inline span{color:#7a6a62}.ml-inline button{border:0;border-radius:10px;background:#541e32;color:#fff;padding:9px 14px;font-weight:650;min-height:40px}
+.ml-cta{margin:22px 0 8px;padding:16px;border:1px solid #e4d6c4;border-radius:16px;background:#fffaf5;box-shadow:0 6px 18px #541e320d}
+.ml-cta p{margin:0 0 12px;font-weight:600;color:#38272b}.ml-cta div{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.ml-cta .cx-button{margin:0}.ml-cta .cx-button.primary{background:#541e32;color:#fffaf5}.ml-cta .cx-button[disabled]{opacity:.45;cursor:default}
+.pf-title{margin:6px 0 8px;font-size:15px;color:#541e32}
+.pf-card{padding:13px 14px;margin:0 0 10px;border:1px solid #eadfd3;border-radius:14px;background:#fffdf9}
+.pf-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.pf-top b{color:#4d7358;white-space:nowrap}
+.pf-card>small{display:block;color:#7a6a62;font-size:12px;margin:2px 0 8px}
+.pf-controls{display:flex;flex-wrap:wrap;gap:10px}.pf-controls label{display:flex;align-items:center;gap:6px;font-size:13px;color:#5c4a4f;border:1px solid #d9c9bb;border-radius:10px;background:#fff;padding:2px 10px}
+.pf-controls input{width:64px;border:0;background:none;padding:7px 0;font:600 14px Inter,sans-serif;color:#38272b}.pf-controls input:focus{outline:none}.pf-controls label:focus-within{border-color:#541e32}
+.pf-fixed{font-size:13px;color:#5c4a4f;padding:8px 0}
+.pf-week{margin:16px 0 6px;padding:14px;border-radius:14px;background:#f4ece1}
+.pf-week label{display:flex;justify-content:space-between;align-items:center}.pf-week output{font:700 20px Inter,sans-serif;color:#541e32}
+.pf-week input{width:100%;accent-color:#541e32;margin:10px 0 4px}.pf-week small{color:#6b5a52}
+.ml-link{border:0;background:none;padding:0;color:#541e32;text-decoration:underline;font:inherit;cursor:pointer}

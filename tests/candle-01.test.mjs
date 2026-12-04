@@ -91,13 +91,13 @@ test('a service we have not researched is saved in her vision and produces nothi
   // Her money is the same in every amount. The one difference: it can no longer be called complete, and it says why.
   // Since 1.7.5 it also names the service as an unknown line she can plan on. That line carries no amount.
   // Since 1.8.0 the two money pipes name it too, as one line that needs an amount. They are compared on their own below.
-  const amounts = m => ({ ...m, complete: null, notResearched: null, unplanned: null, unknown: null, kinds: { ...m.kinds, unknown: null }, verified: null, setup: null, monthly: null, expenses: null, visit: null, review: null });
+  const amounts = m => ({ ...m, complete: null, notResearched: null, unplanned: null, unknown: null, kinds: { ...m.kinds, unknown: null }, verified: null, setup: null, monthly: null, expenses: null, visit: null, board: null, sourced: null, review: null });
   assert.deepEqual(amounts(g.money), amounts(plain.money), 'no cost appears for it');
   const pipe = s => [s.total, s.known, s.allowances, s.paid, s.remaining];
   assert.deepEqual(pipe(g.money.setup), pipe(plain.money.setup), 'and none in her startup budget');
   // Injectables bring one more KIND of monthly cost she may add (waste pickup). It is offered, with no amount, and is in no total.
   assert.deepEqual([g.money.monthly.total, g.money.monthly.unknown], [plain.money.monthly.total, plain.money.monthly.unknown], 'and none in her monthly costs');
-  assert.deepEqual(g.money.monthly.more.filter(m => !plain.money.monthly.more.some(x => x.id === m.id)).map(m => m.id), ['cost:waste']);
+  assert.deepEqual(g.money.monthly.more.filter(m => !plain.money.monthly.more.some(x => x.id === m.id)).map(m => m.id), ['cost:waste', 'cost:medical-director']);
   assert.deepEqual([g.money.setup.unknown - plain.money.setup.unknown, g.money.expenses['need:plan:inject'].amount, g.money.expenses['need:plan:inject'].evidence], [1, null, 'needed'], 'one more line that needs an amount, with no amount');
   assert.deepEqual(g.shop.planning.map(n => [n.id, n.state, n.cost.kind, n.products.length, n.researched]), [['plan:peels', 'waits', 'none', 0, false], ['plan:inject', 'open', 'none', 0, false]], 'a planning line for each, with no product and no amount');
   assert.deepEqual([g.money.unplanned.map(n => n.id), g.money.kinds.unknown - plain.money.kinds.unknown], [['plan:inject'], 1], 'the one she opens with is counted as unknown, the one she is considering is not in her opening budget');

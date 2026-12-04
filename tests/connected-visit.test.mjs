@@ -215,11 +215,9 @@ test('a locked facial gets provisional figures without recording a quote, a revi
   const base=lockedMenu(menu(vision(),{single:65}));
   const first=guide(base).money;
   assert.equal(first.planning.treatments[SINGLE].afterProducts,55);
-  // E-64: another brand's kit and one advertised rent are comparisons, never part of her totals.
-  assert.equal(first.planning.setup.lines['need:skincare'],undefined);
-  assert.equal(first.planning.setup.comparisons['need:skincare'].amount,449.95);
+  // "Sourced, then shown": the researched kit is inside her total; the Rhode Island rent is not hers (she is in Massachusetts).
+  assert.equal(first.planning.setup.lines['need:skincare'].amount,449.95);
   assert.equal(first.planning.monthly.lines['cost:rent'],undefined);
-  assert.equal(first.planning.monthly.comparisons['cost:rent'].amount,1000);
   assert.equal(new Set(first.planning.skincare).size,first.planning.skincare.length);
   assert(first.planning.setup.missing>0 && first.planning.monthly.missing>0);
   assert.equal(first.planning.setup.lines['cost:location-deposit'],undefined);
@@ -229,22 +227,132 @@ test('a locked facial gets provisional figures without recording a quote, a revi
   const updated=guide(G.setSupplyCost(quoted,K,SINGLE,0)).money;
   assert.equal(updated.planning.treatments[SINGLE],undefined);
   assert.equal(updated.verified.visit.treatments.find(t=>t.id===SINGLE).leaves,65);
-  assert.equal(updated.planning.monthly.comparisons['cost:rent'],undefined);
   assert.equal(updated.planning.monthly.total,first.planning.monthly.total+1200);
   assert.equal(updated.planning.monthly.missing,first.planning.monthly.missing-1);
-  assert.equal(guide(G.unlockMenu(base,D)).money.planning,null);
+  // 1.8.11: an open menu reads its draft, so the planning figures do not jump when she unlocks.
+  assert.deepEqual(guide(G.unlockMenu(base,D)).money.planning,first.planning);
 });
 
-test('E-64: a comparison is beside her total, never inside it, and her line stays missing until she prices it', () => {
-  // The founder, December 4: rent from one advertised suite and another brand's kit are shown as comparisons.
-  const base=lockedMenu(menu(vision(),{single:65})), p=guide(base).money.planning;
+test('sourced, then shown: a researched estimate is inside her total, a local one only in its own state, and hers replaces it', () => {
+  // The founder, December 4: estimates go inside the totals, every one labelled "est.", rent and insurance by her state.
+  const base=lockedMenu(menu(vision(),{single:65}));
+  const ri=guide(base,{answers:A({region:'Rhode Island'})}).money, ma=guide(base).money;
   for (const [pane, id] of [['setup','need:skincare'],['monthly','cost:rent']]) {
-    const part=p[pane], c=part.comparisons[id];
-    assert.ok(c && c.sourceUrl && c.checkedOn && c.label, pane+': the comparison names its source and date');
-    assert.equal(part.lines[id], undefined);
+    const part=ri.planning[pane], e=part.lines[id];
+    assert.ok(e && e.sourceUrl && e.checkedOn && e.label && e.amount>0, pane+': the estimate names its source and date');
     assert.equal(part.total, part.groups.reduce((n, g) => n + g.total, 0));
-    assert.equal(part.total, Object.values(part.lines).reduce((n, l) => n + l.amount, 0) + guide(base).money.verified[pane].total);
+    assert.equal(part.total, Object.values(part.lines).reduce((n, l) => n + l.amount, 0) + ri.verified[pane].total);
   }
-  // The visit-card estimate is unchanged: $65 less the $10 skincare example.
-  assert.equal(p.treatments[SINGLE].afterProducts, 55);
+  assert.equal(ri.sourced.lines['cost:rent'].region, undefined, 'the region is a rule, not something to show');
+  assert.equal(ma.sourced.lines['cost:rent'], undefined, 'Rhode Island rent is not her estimate in Massachusetts');
+  assert.equal(ma.board.monthly.groups.find(g=>g.key==='space').lines.find(l=>l.id==='cost:rent').status, 'missing');
+  // Her quote replaces the estimate, in the same row.
+  const quoted=guide(G.setCost(base,K,'cost:rent',{amount:1200,kind:'quote'},D),{answers:A({region:'Rhode Island'})}).money;
+  const rent=quoted.board.monthly.groups.find(g=>g.key==='space').lines.find(l=>l.id==='cost:rent');
+  assert.deepEqual([rent.amount, rent.status, rent.source], [1200, 'mine', null]);
+  assert.equal(ri.planning.treatments[SINGLE].afterProducts, 55);
+});
+
+test('Money by milestone: every line sits under the milestone it comes from, owned things cost $0, and nothing is lost', () => {
+  const base=lockedMenu(menu(vision(),{single:65}));
+  const g=guide(base,{answers:A({owned:['chair'],region:'Rhode Island'})}), b=g.money.board;
+  for (const pane of ['setup','monthly']) {
+    const keys=b[pane].groups.map(x=>x.key), order=['business','space','digital','vendors','services','mine','other'];
+    assert.deepEqual(keys, order.filter(k=>keys.includes(k)), pane+': milestone order');
+    assert.ok(b[pane].groups.every(x=>x.label!=='From My Milestone'), pane+': never a generic milestone');
+    const shown=b[pane].groups.flatMap(x=>x.lines.map(l=>l.id));
+    const ledger=g.money.verified[pane].groups.flatMap(x=>x.lines).filter(l=>l.evidence!=='skipped').map(l=>l.id);
+    assert.ok(ledger.every(id=>shown.includes(id)), pane+': every ledger line is on the board');
+    assert.equal(b[pane].total, b[pane].groups.reduce((n,x)=>n+x.total,0));
+  }
+  const line=(pane,id)=>b[pane].groups.flatMap(x=>x.lines.map(l=>({...l,group:x.key}))).find(l=>l.id===id);
+  assert.deepEqual([line('setup','need:chair').status, line('setup','need:chair').amount, line('setup','need:chair').note], ['owned', 0, 'You already own']);
+  assert.deepEqual([line('setup','need:skincare').group, line('setup','need:skincare').note, line('setup','need:skincare').status], ['services', 'First time purchase', 'estimate']);
+  assert.equal(line('setup','cost:business-registration').group, 'business');
+  assert.equal(line('setup','cost:location-deposit').group, 'space');
+  assert.equal(line('monthly','cost:insurance').group, 'business');
+  assert.equal(line('monthly','need:booking:monthly').group, 'digital');
+  assert.equal(b.setup.groups.find(x=>x.key==='business').label, 'From Business milestone');
+  // A kind of cost a milestone brings is listed before she adds it, and a figure for it is the same line.
+  const utilities=line('monthly','cost:utilities');
+  assert.deepEqual([utilities.addable, utilities.status, utilities.group], [true, 'missing', 'space']);
+  const added=guide(G.setCost(base,K,'cost:utilities',{amount:90,kind:'quote'},D),{answers:A({owned:['chair'],region:'Rhode Island'})}).money.board;
+  const u=added.monthly.groups.find(x=>x.key==='space').lines.find(l=>l.id==='cost:utilities');
+  assert.deepEqual([u.amount, u.status, u.addable], [90, 'mine', false]);
+  // Consumables per visit: the sourced facial estimate until she gives her own.
+  assert.deepEqual(b.monthly.consumables.find(r=>r.id===SINGLE).status, 'estimate');
+  assert.equal(guide(G.setSupplyCost(base,K,SINGLE,14)).money.board.monthly.consumables.find(r=>r.id===SINGLE).amount, 14);
+});
+
+test('a medical director fee is listed only for a license and services that bring supervision', () => {
+  const base=lockedMenu(menu(vision(),{single:65}));
+  const ids=answers=>guide(base,{answers}).money.board.monthly.groups.flatMap(x=>x.lines.map(l=>l.id));
+  assert.ok(!ids(A({role:'esthetician',services:['skin']})).includes('cost:medical-director'), 'an esthetician with facials: none');
+  assert.ok(!ids(A({role:'rn',services:['skin']})).includes('cost:medical-director'), 'a nurse with facials only: none');
+  const injector=guide(base,{answers:A({role:'rn',services:['skin','inject']})}).money.board.monthly.groups.find(x=>x.key==='business');
+  assert.ok(injector.lines.some(l=>l.id==='cost:medical-director'), 'a nurse who injects: under Business');
+});
+
+test('Profits: a sandbox that saves nothing until she saves it to My Menu', () => {
+  const base=lockedMenu(menu(vision(),{single:65})), opts={answers:A({region:'Rhode Island'})}, g=guide(base,opts);
+  const p=G.profits(g,{perWeek:8});
+  assert.equal(p.state,'ready');
+  assert.equal(p.fixedMonthly, g.money.board.monthly.total);
+  assert.ok(p.fixedEstimated && p.suppliesEstimated);
+  const row=p.treatments.find(r=>r.id===SINGLE);
+  assert.deepEqual([row.price, row.supplies, row.leaves, row.suppliesStatus], [65, 10, 55, 'estimate']);
+  // Break-even: whole patients a week that cover the month's bills, at an even mix.
+  const avg=p.treatments.reduce((n,r)=>n+r.leaves,0)/p.treatments.length;
+  assert.equal(p.breakEvenPerWeek, Math.ceil(p.fixedMonthly/(avg*52/12)));
+  assert.equal(p.profit, Math.round((8*52/12*avg-p.fixedMonthly)*100)/100);
+  assert.equal(p.hoursPerWeek, 8);
+  assert.deepEqual(p.changes, []);
+  assert.equal(G.profits(g,{perWeek:null}).perWeek, p.defaultPerWeek, 'no choice yet is the default, not zero');
+  assert.equal(G.profits(g,{perWeek:0}).perWeek, 0);
+  // Playing changes nothing saved.
+  const played=G.profits(g,{perWeek:8,edits:{[SINGLE]:{amount:85,minutes:50}}});
+  assert.deepEqual(played.changes, [{id:SINGLE,amount:85,minutes:50}]);
+  assert.equal(played.treatments.find(r=>r.id===SINGLE).leaves, 75);
+  assert.ok(played.profit>p.profit);
+  assert.deepEqual(guide(base,opts).money.board, g.money.board);
+  // A series keeps its price here.
+  const series=p.treatments.find(r=>r.visits>1);
+  if (series) assert.equal(G.profits(g,{edits:{[series.id]:{amount:1}}}).treatments.find(r=>r.id===series.id).price, series.price);
+  // Saved: My Menu has the new price and time, and stays finished.
+  const saved=G.saveProfits(base,K,played.changes,D), after=guide(saved,opts);
+  const offer=saved.offerings.find(o=>o.id===SINGLE);
+  assert.deepEqual([offer.amount, offer.minutes, after.vision.myMenu.locked], [85, 50, true]);
+  assert.deepEqual(G.profits(after,{perWeek:8}).changes, []);
+  assert.equal(G.saveProfits(base,K,[],D), base, 'nothing to save, nothing written');
+});
+
+test('live draft: while her finished menu is open, Money shows her numbers as she edits, and the review waits for the lock', () => {
+  // The founder, December 4: "show live draft numbers in Money, My Menu while the menu is unlocked, and keep the
+  // Money review waiting until she locks. Preserve E-56."
+  const locked=G.setSupplyCost(lockedMenu(menu(vision(),{single:65})),K,SINGLE,18);
+  const reviewed=G.reviewMoney(locked,K,guide(locked).money.review.rev,D), before=guide(reviewed).money;
+  const open=G.unlockMenu(reviewed,D), g=guide(open).money;
+  assert.deepEqual([g.visit.state, g.visit.draft.state, g.verified.visit.draft.state], ['editing','ready','ready']);
+  assert.deepEqual(g.visit.draft.treatments, before.visit.treatments, 'unlocking alone: the draft is the menu she had');
+  assert.deepEqual([g.review.current, g.review.paused, g.review.canReview], [true, true, false]);
+  // She changes the price while the menu is open: the draft follows at once, and the review waits.
+  const first=open.offerings.find(o=>o.id===SINGLE), edited=G.setOffering(open,K,Object.assign({},first,{amount:95}),D), e=guide(edited).money;
+  assert.equal(e.verified.visit.draft.treatments.find(r=>r.id===SINGLE).leaves, 77);
+  assert.deepEqual([e.review.current, e.review.stale, e.review.canReview], [false, true, false]);
+  // Locked again: the numbers she watched are the numbers she reviews, once.
+  const relocked=guide(G.completeMenu(edited,K,D)).money;
+  assert.equal(relocked.visit.treatments.find(r=>r.id===SINGLE).leaves, 77);
+  assert.deepEqual([relocked.review.canReview, relocked.review.rev], [true, e.review.rev]);
+});
+
+test('money.neededFor names the treatments in her menu that a service-driven purchase is for', () => {
+  const p=guide(lockedMenu(menu(vision(),{single:65}))).money;
+  const name=p.visit.treatments.find(r=>r.id===SINGLE).name;
+  const lines=Object.keys(p.neededFor);
+  assert.ok(lines.length>0);
+  lines.forEach(id=>{ assert.ok(p.expenses[id]); assert.ok(p.neededFor[id].includes(name)); });
+  // A cost every practice meets (rent) is not for a treatment.
+  assert.equal(p.neededFor['cost:rent'], undefined);
+  // The same names while she edits the menu.
+  assert.deepEqual(guide(G.unlockMenu(lockedMenu(menu(vision(),{single:65})),D)).money.neededFor, p.neededFor);
 });

@@ -1682,8 +1682,9 @@
     saveOpeningVisitEntries: function (updates,period) {
       if (outdated()) return;
       var current = guide();
-      if (current.money.visit.state !== 'ready') return;
-      var excluded = new Set(current.money.visit.excluded.map(row => row.id));
+      var visit = current.money.visit.draft || current.money.visit;
+      if (visit.state !== 'ready') return;
+      var excluded = new Set(visit.excluded.map(row => row.id));
       var allowed = new Set(current.vision.offerings.filter(row => !excluded.has(row.id)).map(row => row.id));
       var sales = host.openingVisitEntries().sales, changedSales = false;
       host.change(function (plan) {

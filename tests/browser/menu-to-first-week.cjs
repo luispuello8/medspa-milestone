@@ -82,19 +82,24 @@ const filled = async (button, name) => {
       assert.equal(await page.locator('#mm-hint-menu-unlock').count(),0);
       await filled(page.getByRole('button', { name: 'View my numbers in Money' }), 'View my numbers in Money');
       await page.getByRole('button', { name: 'View my numbers in Money' }).click();
-      assert.equal(await page.locator('.ml-tabs [aria-pressed=true]').innerText(), 'My Menu');
-      assert.match(await page.locator('.om-projection').innerText(), /Classic Facial/);
-      assert.match(await page.locator('.om-projection').innerText(), /\$70/);
-      const supply=page.locator('form.om-supply').first();
-      assert.equal(await page.locator('.om-treatments li').first().locator('.om-contribution strong').innerText(),'$70');
-      assert(await page.locator('.lp-link').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('.om-overhead')) & Node.DOCUMENT_POSITION_FOLLOWING)));
-      assert.equal(await page.locator('.om-overhead').getAttribute('open'),null);
-      assert(await page.locator('#om-heading').evaluate(el => el.getBoundingClientRect().bottom <= innerHeight));
-      assert.equal(await page.locator('.om-overhead .om-edit').isVisible(),false);
+      // Build 96: "View my numbers" opens Profits, the sandbox built from her menu.
+      assert.equal(await page.locator('.ml-tabs [aria-pressed=true]').innerText(), 'Profits');
+      const pfCard=page.locator(".pf-card").first();
+      assert.match(await pfCard.innerText(), /Classic Facial/);
+      assert.match(await pfCard.innerText(), /Leaves \$85\/visit est\./, 'the sourced skincare estimate until she gives her own');
+      assert.match(await page.locator('.pf-card').nth(1).innerText(), /Leaves \$70\/visit/);
+      assert(await page.locator('#pf-hero h2').evaluate(el => el.getBoundingClientRect().bottom <= innerHeight));
+      // Her consumables are a row in Monthly; Profits follows.
+      await page.locator('.ml-tabs [data-id=monthly]').click();
+      const row=page.locator('.ml-row',{hasText:'Classic Facial consumables'});
+      await row.locator('.ml-edit').click();
+      const supply=page.locator('form.ml-inline[data-kind=supply]').first();
       await supply.locator('input').fill('18');
       await supply.getByRole('button',{name:'Save'}).click();
-      assert.equal(await page.locator('.om-contribution:focus').innerText(),'Each $95 facial leaves $77 toward your fixed costs.');
-      assert.equal(await page.locator('.om-inputs').count(),0);
+      assert.match(await page.locator('.ml-row',{hasText:'Classic Facial consumables'}).innerText(), /\$18\/visit/);
+      await page.locator('.ml-tabs [data-id=profits]').click();
+      assert.match(await page.locator('.pf-card').first().innerText(), /Leaves \$77\/visit/);
+      assert(await page.locator('.lp-link').evaluate(el=>Boolean(document.querySelector('.cx-review').compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)));
       await page.getByRole('button',{name:'Mark numbers reviewed'}).click();
       assert.equal(await page.evaluate(()=>MMCompanionHost.guide().candles[2].state),'lit');
       await page.getByRole('button', { name: /Open My Milestone/ }).click();

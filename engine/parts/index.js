@@ -18,6 +18,7 @@ const INSTALL = {
   ledger: require('./ledger.js'),          // money in two pipes: one-time setup and monthly costs
   visit: require('./visit.js'),            // what her finished menu means for her money: break-even, and her review of her numbers
   roadmap: require('./roadmap.js'),        // everything she has to do, in four tiles and a recommended order, with her waits named
+  profits: require('./profits.js'),        // Money's three tabs: To open and Monthly by milestone, and the Profits sandbox
   desk: require('./desk.js'),              // this week on Today, and the pace pill
   safety: require('./safety.js'),          // Service Safety: readiness items by service
   foundation: require('./foundation.js'),  // the questionnaire as a pill, and what it credited

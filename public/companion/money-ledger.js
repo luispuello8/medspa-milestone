@@ -1,81 +1,185 @@
-/* Money reads the engine's evidence-only ledger. Pane and expanded categories are presentation state. */
+/* Money: To open · Monthly · Profits (the founder's mockups, December 4). It reads the engine's `money.board` and
+   `G.profits`; every figure is the engine's. Pane, open rows and the Profits sandbox are presentation state. */
 (function(ui){
   'use strict';
   const {esc,button,field,select}=ui;
   const currency=n=>n==null?'':n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:Number.isInteger(n)?0:2});
-  const panes={setup:'To open',monthly:'Monthly',menu:'My Menu'};
-  const colors=['#541e32','#ab6579','#c39a75','#e2cdb3'];
-  const expanded=new Set();
+  const whole=n=>n==null?'':n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+  const panes={setup:'To open',monthly:'Monthly',profits:'Profits'};
+  const colors=['#541e32','#ab6579','#c39a75','#7f9483','#d8b9a3','#9c7f8d','#e2cdb3'];
+  const closed=new Set(), editing=new Set();
+  const sandbox={perWeek:null,edits:{}};
   let pane;
-  function label(l){
-    if(l.evidence==='listed')return 'Estimate · '+l.source+' · Checked '+ui.date(l.checkedOn);
-    return {paid:'Paid ✓ · Receipt',quote:l.note==='ordered-at-listed-price'?'Order at listed price':'Your quote',owned:'Owned · No cost needed',needed:'Missing quote · + Add',skipped:'Does not apply'}[l.evidence];
+  // Her figure can be typed in the row for a kind of cost or a monthly subscription; a purchase opens its planner.
+  const inlineOk=id=>/^cost:/.test(id)||/^need:.+:monthly$/.test(id);
+  function donut(parts){
+    const sum=parts.reduce((n,p)=>n+(p.amount||0),0);let end=0;
+    const stops=parts.flatMap(p=>{if(!p.amount||!sum)return [];const start=end;end+=p.amount/sum*100;return [p.color+' '+start+'% '+end+'%'];});
+    return '<div class="ml-ring" aria-hidden="true" style="--segments:'+(stops.length?'conic-gradient('+stops.join(',')+')':'#e4dace')+'"></div>';
   }
-  function lineRow(l, example, selections, compare){
-    const row='<span><strong>'+esc(l.label)+'</strong><small>'+esc(example ? 'Planning estimate · '+example.label : label(l))+'</small></span><b>'+esc(currency(example?.amount ?? l.amount))+'</b>';
-    const source=example ? '<small>'+esc(example.note||'')+'</small><span class="ml-source">'+(example.sourceUrl?ui.link(example.sourceUrl,'View comparison')+' · ':'')+esc(example.checkedOn||'')+'</span>' : l.evidence==='listed'?' <span class="ml-source">'+ui.link(l.sourceUrl,'View source')+'</span>':'';
-    const comparison=compare ? '<small class="ml-compare">For comparison: '+esc(compare.label)+' · '+esc(currency(compare.amount))+(l.cadence==='monthly'?' a month':'')+'</small><small>'+esc(compare.note||'')+'</small><span class="ml-source">'+(compare.sourceUrl?ui.link(compare.sourceUrl,'View comparison')+' · ':'')+esc(compare.checkedOn||'')+'</span>' : '';
-    return '<div class="ml-line">'+(l.evidence==='owned'?'<div class="ml-line-body">'+row+'</div>':'<button class="ml-line-body" data-cx="ledgerItem" data-id="'+esc(l.id)+'">'+row+'</button>')+source+comparison+(selections?.length?'<small>In your menu: '+esc(selections.join(', '))+'</small>':'')+
-      (l.partialPayment?'<small>Part payment · '+(l.remaining===null?'Final quote needed':esc(currency(l.remaining))+' remaining on the quoted bill')+'</small>':'')+'</div>';
+  function figure(l,per){
+    if(l.status==='owned')return '$0 needed';
+    if(l.amount===null)return '';
+    return currency(l.amount)+(per||'')+(l.status==='estimate'?' est.':'');
   }
+  let menuSize=0, skincare=[];
+  function sub(l){
+    const parts=[];
+    if(l.note&&l.status!=='owned')parts.push(esc(l.note));
+    if(l.status==='owned')parts.push('You already own');
+    else if(l.status==='estimate')parts.push('Auto-estimated'+(l.source&&l.source.url?' · '+ui.link(l.source.url,'Source').replace('<a ','<a title="'+esc([l.source.label,l.source.checkedOn].filter(Boolean).join(' · '))+'" '):''));
+    else if(l.status==='mine')parts.push(l.evidence==='paid'?'Paid':l.evidence==='quote'?'Your quote':'Your figure');
+    else parts.push('No figure yet');
+    if(l.neededFor&&l.neededFor.length&&l.neededFor.length<menuSize)parts.push('Needed for '+esc(l.neededFor.join(', ')));
+    if(l.id==='need:skincare'&&skincare.length)parts.push('In your menu: '+esc(skincare.join(', ')));
+    if(l.remaining!=null)parts.push(esc(currency(l.remaining))+' remaining');
+    return parts.join(' · ');
+  }
+  function inlineForm(id,kind,label,unit,value){
+    return '<form class="ml-inline" data-id="'+esc(id)+'" data-kind="'+kind+'"><label><span aria-hidden="true">$</span><input type="number" name="value" min="0" max="1000000" step=".01" inputmode="decimal" required value="'+(value==null?'':esc(value))+'" aria-label="'+esc(label)+'">'+(unit?'<span aria-hidden="true">'+unit+'</span>':'')+'</label><button>Save</button></form>';
+  }
+  function row(l,color,monthly){
+    const write=ui.host.canWrite(), per=monthly?'/mo':'', yearly=l.per==='year';
+    const canInline=write&&inlineOk(l.id), open=editing.has(l.id);
+    const edit=!write||l.status==='owned'?'':canInline?'<button type="button" class="ml-edit" data-cx="editRow" data-id="'+esc(l.id)+'">'+(open?'Close':l.status==='missing'?'Add amount':'Edit')+'</button>':'<button type="button" class="ml-edit" data-cx="ledgerItem" data-id="'+esc(l.id)+'">'+(l.status==='missing'?'Add amount':'Edit')+'</button>';
+    const form=canInline&&open?inlineForm(l.id,'cost',(yearly?'Yearly amount for ':monthly?'Monthly amount for ':'Amount for ')+l.label,yearly?'/yr':monthly?'/mo':'',l.status==='mine'?(yearly&&l.amount!=null?Math.round(l.amount*1200)/100:l.amount):null):'';
+    return '<div class="ml-row is-'+l.status+'"><i style="background:'+color+'"></i><span class="ml-row-text"><strong>'+esc(l.label)+'</strong><small>'+sub(l)+'</small></span><b>'+esc(figure(l,per))+'</b>'+edit+form+'</div>';
+  }
+  function cta(text,actions){return '<section class="ml-cta"><p>'+esc(text)+'</p><div>'+actions+'</div></section>';}
   function ledger(g){
-    const pipe=g.money.verified[pane], plan=g.money.planning?.[pane];
-    const groups=pipe.groups.map((group,i)=>({...group, ...(plan?.groups[i]||{})})).filter(group=>group.lines.length);
-    const total=plan?.total ?? pipe.total, missing=plan?.missing ?? pipe.unknown;
-    let end=0;
-    const stops=groups.flatMap((group,i)=>{
-      if(!group.total||!total)return [];
-      const start=end;end+=group.total/total*100;
-      return [colors[i%colors.length]+' '+start+'% '+end+'%'];
-    });
-    const known=plan?.estimated || groups.some(g=>g.lines.some(l=>l.amount!==null));
-    return '<section><div class="ml-summary"><div class="ml-ring" aria-hidden="true" style="--segments:'+(stops.length?'conic-gradient('+stops.join(',')+')':'#e4dace')+'"></div><div><span class="ml-eyebrow">'+(pane==='setup'?'Opening costs':'Monthly overhead')+'</span><h2>'+(known?currency(total):'Amount needed')+'</h2><p>'+(plan?.estimated?'Planning estimate · ':'')+missing+' missing figure'+(missing===1?'':'s')+'</p></div></div>'+
-      groups.map((group,i)=>{
-        const key=pane+'-'+(group.ring||group.from),priced=group.estimated || group.lines.some(l=>l.amount!==null);
-        return '<details data-ledger-group="'+esc(key)+'"'+(expanded.has(key)?' open':'')+'><summary><i style="background:'+colors[i%colors.length]+'"></i><strong>'+esc(group.label)+'</strong><b>'+esc(priced?(group.estimated?'Est. ':'')+currency(group.total):group.unknown?'Amount needed':'')+'</b></summary>'+group.lines.map(l=>lineRow(l,plan?.lines[l.id],l.id==='need:skincare'?g.money.planning?.skincare:null,plan?.comparisons?.[l.id])).join('')+'</details>';
-      }).join('')+'</section>';
+    const shownVisit=g.money.verified.visit;menuSize=((shownVisit.draft||shownVisit).treatments||[]).length;skincare=g.money.planning?.skincare||[];
+    const b=g.money.board[pane], monthly=pane==='monthly';
+    const groups=b.groups.map((group,i)=>({...group,color:colors[i%colors.length]}));
+    const cons=monthly?g.money.board.monthly.consumables:[];
+    const any=b.groups.some(x=>x.lines.some(l=>l.amount!==null&&l.status!=='owned'));
+    const head=any?whole(b.total)+(b.estimated?' est.':'')+(monthly?'/mo':''):'Add your first figure';
+    const lead=(monthly?'Simple monthly estimates':'Simple opening estimates')+' · Edit any amount anytime';
+    const counts=[b.estimated?b.estimated+' estimated':'',b.mine?b.mine+' yours':'',b.missing?b.missing+' to add':''].filter(Boolean).join(' · ');
+    const hero='<div class="ml-summary">'+donut(groups.map(x=>({amount:x.total,color:x.color})))+'<div><span class="ml-eyebrow">'+(monthly?'Monthly bills':'Opening costs')+'</span><h2>'+esc(head)+'</h2><p>'+esc(lead)+'</p>'+(counts?'<p class="ml-counts">'+esc(counts)+'</p>':'')+'</div></div>';
+    const list=groups.map(group=>{
+      const key=pane+'-'+group.key;
+      return '<details data-ledger-group="'+esc(key)+'"'+(closed.has(key)?'':' open')+'><summary><i style="background:'+group.color+'"></i><strong>'+esc(group.label)+'</strong><b>'+(group.total||group.lines.every(l=>l.status==='owned')?esc(whole(group.total)+(group.estimated?' est.':'')+(monthly?'/mo':'')):'')+'</b></summary>'+group.lines.map(l=>row(l,group.color,monthly)).join('')+'</details>';
+    }).join('');
+    const consumables=cons.length?'<details data-ledger-group="monthly-consumables"'+(closed.has('monthly-consumables')?'':' open')+'><summary><i style="background:#b7a089"></i><strong>Auto-estimated consumables (from Services)</strong><b>Per visit</b></summary>'+cons.map(c=>{
+      const write=ui.host.canWrite(), open=editing.has('supply:'+c.id);
+      const l={status:c.status,amount:c.amount,source:c.source,note:'',neededFor:[],remaining:null};
+      const edit=write?'<button type="button" class="ml-edit" data-cx="editRow" data-id="supply:'+esc(c.id)+'">'+(open?'Close':c.status==='missing'?'Add amount':'Edit')+'</button>':'';
+      return '<div class="ml-row is-'+c.status+'"><i style="background:#b7a089"></i><span class="ml-row-text"><strong>'+esc(c.name)+' consumables</strong><small>'+sub(l)+'</small></span><b>'+esc(figure(l,'/visit'))+'</b>'+edit+(write&&open?inlineForm(c.id,'supply','Consumables per visit for '+c.name,'/visit',c.status==='mine'?c.amount:null):'')+'</div>';
+    }).join('')+'</details>':'';
+    const write=ui.host.canWrite(), r=g.money.review;
+    // Her review lights the Money candle: offered in the bottom card whenever her numbers can be reviewed.
+    const review=write&&r.canReview&&!r.current?button('Mark numbers reviewed','review',r.rev):'';
+    const end=monthly
+      ? cta('See how many patients cover these bills',(write?button('+ Add a bill','newLedgerCost','monthly'):'')+review+'<button class="cx-button primary" data-cx="moneyNext" data-id="profits">Open Profits →</button>')
+      : cta('Add your own opening cost or continue',(write?button('+ Add a cost','newLedgerCost','setup'):'')+review+'<button class="cx-button primary" data-cx="moneyNext" data-id="monthly">Next: Monthly →</button>');
+    const budget=monthly?'':'<button class="ml-secondary" data-act="plan-capital">Opening budget · '+(g.money.capital===null?'Add amount':esc(currency(g.money.capital)))+'</button>';
+    return '<section>'+hero+list+consumables+budget+end+'</section>';
   }
-  document.addEventListener('toggle',e=>{const key=e.target.dataset?.ledgerGroup;if(!key||!e.target.isConnected)return;if(e.target.open)expanded.add(key);else expanded.delete(key)},true);
-  ui.actions.moneyPane=id=>{if(!panes[id])return;pane=id;ui.host.refresh();document.querySelector('.ml-tabs [aria-pressed=true]')?.focus({preventScroll:true})};
+  // Profits: the sandbox. Nothing is saved until "Save changes to My Menu".
+  function profitsData(g){return ui.G.profits(g,{perWeek:sandbox.perWeek,edits:sandbox.edits});}
+  function profitsHero(pf){
+    const split=[['supplies','#c39a75'],['bills','#ab6579'],['profit','#4d7358']].map(([key,color])=>({amount:(pf.split.find(s=>s.key===key)||{}).amount||0,color}));
+    let head,line='';
+    if(pf.state!=='ready')head=pf.state==='none'?'Add treatments in My Menu':'Add consumables to see your break-even';
+    else if(pf.fixedMonthly===null)head='Add a monthly bill to see your break-even';
+    else if(pf.breakEvenPerWeek===null)head='At these prices, visits do not cover your bills';
+    else head=pf.breakEvenPerWeek+' patient'+(pf.breakEvenPerWeek===1?'':'s')+' / wk to break even';
+    if(pf.state==='ready'&&pf.fixedMonthly!==null)line='Covers '+whole(pf.fixedMonthly)+'/mo bills'+(pf.fixedEstimated?' est.':'')+' · At '+pf.perWeek+' patient'+(pf.perWeek===1?'':'s')+'/wk: '+(pf.profit>=0?'+':'-')+whole(Math.abs(pf.profit))+'/mo est. profit';
+    const more=pf.fixedMissing?pf.fixedMissing+' monthly bill'+(pf.fixedMissing===1?'':'s')+' still to add, so your break-even may rise.':'';
+    return donut(split)+'<div><span class="ml-eyebrow">Profits</span><h2>'+esc(head)+'</h2>'+(line?'<p>'+esc(line)+'</p>':'')+(more?'<p class="ml-counts">'+esc(more)+'</p>':'')+'</div>';
+  }
+  function leavesText(r){return r.leaves===null?'Add consumables':'Leaves '+currency(r.leaves)+'/visit'+(r.suppliesStatus==='estimate'?' est.':'');}
+  function weekText(pf){return pf.state==='ready'?'About '+pf.hoursPerWeek+' hrs/wk'+(pf.profit!==null?' · '+(pf.profit>=0?'+':'-')+whole(Math.abs(pf.profit))+'/mo est. profit':''):'';}
+  function profits(g){
+    const pf=profitsData(g), write=ui.host.canWrite();
+    if(pf.state==='none')return '<section><div class="ml-summary" id="pf-hero">'+profitsHero(pf)+'</div><p>Add a treatment with a price and a time in My Menu, and Profits shows how many patients cover your bills.</p>'+cta('Your menu is where prices start','<button class="cx-button primary" data-act="tab" data-v="myMenu">Open My Menu →</button>')+'</section>';
+    if(sandbox.perWeek===null)sandbox.perWeek=pf.perWeek;
+    const cards=pf.treatments.map(r=>{
+      const l={status:r.suppliesStatus,amount:r.supplies,source:r.source,note:'',neededFor:[],remaining:null};
+      const price=r.priceEditable?'<label>Price <span>$</span><input type="number" data-pf="amount" data-offer="'+esc(r.id)+'" min="0" max="100000" step="1" inputmode="decimal" value="'+esc(r.price)+'"'+(write?'':' disabled')+'></label>':'<span class="pf-fixed">Price '+esc(currency(r.price))+' a visit · series</span>';
+      return '<div class="pf-card"><div class="pf-top"><strong>'+esc(r.name)+'</strong><b data-leaves-for="'+esc(r.id)+'">'+esc(leavesText(r))+'</b></div><small>Consumables · '+(r.supplies===null?'Add in Monthly':esc(currency(r.supplies))+'/visit'+(r.suppliesStatus==='estimate'?' est. · Auto-estimated':' · Your figure'))+'</small><div class="pf-controls">'+price+'<label>Time <input type="number" data-pf="minutes" data-offer="'+esc(r.id)+'" min="5" max="480" step="5" inputmode="numeric" value="'+esc(r.minutes)+'"'+(write?'':' disabled')+'><span>min</span></label></div></div>';
+    }).join('');
+    // Her expected mix (ChatGPT's visit-mix sheet) still sets the mix Profits uses.
+    const mix='<p class="ml-counts">'+(pf.even?(pf.treatments.length>1?'An even mix of your treatments. ':''):'Using your expected mix of visits. ')+(write?'<button type="button" class="ml-link" data-act="opening-visits">Set your expected visit mix</button>':'')+'</p>';
+    const slider='<div class="pf-week"><label for="pf-range"><strong>Weekly patients</strong><output id="pf-count">'+esc(pf.perWeek)+'</output></label><input id="pf-range" type="range" min="0" max="60" step="1" value="'+esc(pf.perWeek)+'" data-pf="week"><small id="pf-week">'+esc(weekText(pf))+'</small></div>';
+    const save=write?'<section class="ml-cta"><p id="pf-note">'+(pf.changes.length?'Your new prices and times are only here until you save them.':'Play with price and time. My Menu changes only when you save.')+'</p><div><button class="cx-button primary" data-cx="saveProfits" id="pf-save"'+(pf.changes.length?'':' disabled')+'>Save changes to My Menu →</button></div></section>':'';
+    return '<section><div class="ml-summary" id="pf-hero">'+profitsHero(pf)+'</div><h3 class="pf-title">Your services</h3>'+cards+mix+slider+save+ui.review(g.money.review,'profits',g)+(g.vision.myMenu.locked?ui.practiceLink(g):'')+'</section>';
+  }
+  // Live: the sandbox repaints its figures without redrawing the inputs she is using.
+  function repaint(){
+    const pf=profitsData(ui.guide()), hero=document.getElementById('pf-hero');
+    if(!hero)return;
+    hero.innerHTML=profitsHero(pf);
+    pf.treatments.forEach(r=>{const el=Array.from(document.querySelectorAll('[data-leaves-for]')).find(x=>x.dataset.leavesFor===r.id);if(el)el.textContent=leavesText(r);});
+    const week=document.getElementById('pf-week');if(week)week.textContent=weekText(pf);
+    const count=document.getElementById('pf-count');if(count)count.textContent=pf.perWeek;
+    const save=document.getElementById('pf-save');if(save)save.disabled=!pf.changes.length;
+    const note=document.getElementById('pf-note');if(note)note.textContent=pf.changes.length?'Your new prices and times are only here until you save them.':'Play with price and time. My Menu changes only when you save.';
+  }
+  document.addEventListener('input',e=>{
+    const el=e.target, kind=el.dataset&&el.dataset.pf;
+    if(!kind||!el.closest('.ml-money'))return;
+    if(kind==='week')sandbox.perWeek=Number(el.value);
+    else{
+      const id=el.dataset.offer, edit=sandbox.edits[id]||(sandbox.edits[id]={}), n=el.value===''?null:Number(el.value);
+      if(n===null||!Number.isFinite(n))delete edit[kind];else edit[kind]=n;
+    }
+    repaint();
+  });
+  ui.actions.saveProfits=()=>{
+    if(!ui.host.canWrite())return;
+    const pf=profitsData(ui.guide());
+    if(!pf.changes.length)return;
+    ui.host.change(p=>ui.G.saveProfits(p,ui.K,pf.changes,ui.host.today()));
+    sandbox.edits={};
+    ui.host.toast('Saved to My Menu: '+pf.changes.length+' treatment'+(pf.changes.length===1?'':'s')+' updated.');
+    ui.host.refresh();
+  };
+  ui.actions.editRow=id=>{if(editing.has(id))editing.delete(id);else editing.add(id);ui.host.refresh();const form=Array.from(document.querySelectorAll('.ml-inline')).find(f=>f.dataset.id===id.replace(/^supply:/,''));form?.querySelector('input')?.focus();};
+  ui.actions.moneyNext=id=>ui.actions.moneyPane(id);
+  // The next line without a figure: its box.
+  ui.actions.nextMissing=()=>{
+    document.querySelector('.ml-money .ml-row.is-missing .ml-edit')?.click();
+    const input=document.querySelector('.ml-money .ml-inline input');
+    if(input){input.scrollIntoView({block:'center'});input.focus();}
+  };
+  document.addEventListener('toggle',e=>{const key=e.target.dataset?.ledgerGroup;if(!key||!e.target.isConnected)return;if(e.target.open)closed.delete(key);else closed.add(key)},true);
+  ui.actions.moneyPane=id=>{if(id==='menu')id='profits';if(!panes[id])return;pane=id;ui.host.refresh();window.scrollTo(0,0);document.querySelector('.ml-tabs [aria-pressed=true]')?.focus({preventScroll:true})};
   document.addEventListener('submit', event=>{
     const form=event.target;
-    if (!form.matches('.om-supply')) return;
+    if (!form.matches('.ml-money .ml-inline')) return;
     event.preventDefault();
     if (!ui.host.canWrite() || !form.reportValidity()) return;
-    const visit=ui.guide().money.verified.visit;
-    const id=form.dataset.offer;
-    const item=visit.treatments?.find(row=>row.id===id);
-    if (visit.state==='ready' && item && item.supplies==null) {
-      ui.host.saveOpeningVisitEntries([{id:item.id,cost:form.elements.supply.value}],ui.host.openingVisitEntries().period);
-    }
+    const id=form.dataset.id, n=Number(form.elements.value.value);
+    if (form.dataset.kind==='supply') ui.host.change(p=>ui.G.setSupplyCost(p,ui.K,id,n));
+    else ui.host.change(p=>ui.G.setCost(p,ui.K,id,{amount:n,kind:'quote'},ui.host.today()));
+    editing.delete(id);editing.delete('supply:'+id);
     ui.host.refresh();
-    const result=Array.from(document.querySelectorAll('[data-result-for]')).find(el=>el.dataset.resultFor===id);
-    (result || document.querySelector('#om-heading'))?.focus();
   });
+  // My Menu's small money card (frozen screen): reads the same estimates.
   ui.menuBudget=g=>{
     const plan=g.money.planning;
     if(!plan) return '';
-    const first = g.money.verified.visit.treatments[0];
+    const shown = g.money.verified.visit, first = (shown.draft || shown).treatments[0];
+    if (!first) return '';
     const preview = plan.treatments[first.id];
     const result = first.leaves !== null ? currency(first.leaves)+' toward fixed costs per visit' :
       preview ? currency(preview.afterProducts)+' after estimated skincare, before other supplies' : 'Supply cost needed';
     return '<p>'+esc(first.name)+' · '+esc(currency(first.perVisit))+' per visit<br><strong>'+esc(result)+'</strong></p><div class="ml-budget-pair">'+[['setup','To open'],['monthly','Monthly']].map(([key,label])=>{
-      const part=plan[key];
-      const known=part.estimated || g.money.verified[key].groups.some(group=>group.lines.some(l=>l.amount!==null));
+      const part=g.money.board[key];
+      const known=part.groups.some(group=>group.lines.some(l=>l.amount!==null&&l.status!=='owned'));
       return '<button type="button" data-cx="menuBudgetPane" data-id="'+key+'"><small>'+label+'</small><strong>'+
-        (known?currency(part.total):'Amount needed')+'</strong><span>'+(part.estimated?'Planning estimate':'Recorded costs')+
-        (part.missing?' · '+part.missing+' unpriced':'')+' ›</span></button>';
+        (known?whole(part.total)+(part.estimated?' est.':''):'Amount needed')+'</strong><span>'+(part.estimated?'Includes estimates':'Your figures')+
+        (part.missing?' · '+part.missing+' to add':'')+' ›</span></button>';
     }).join('')+'</div>';
   };
   ui.actions.menuBudgetPane=id=>{if(id==='setup'||id==='monthly'){pane=id;ui.host.showTab('money')}};
-  ui.actions.menuNumbers=()=>{pane='menu';ui.host.showTab('money')};
+  ui.actions.menuNumbers=()=>{pane='profits';ui.host.showTab('money')};
   ui.money=g=>{
-    pane ??= g.vision.myMenu.locked ? 'menu' : 'setup';
+    pane ??= 'setup';
     const receipts=g.money.verified.receipts;
     return '<article class="ml-money"><header><h1>Money</h1>'+button('Receipts ('+receipts.length+') ›','receipts')+'</header><div class="ml-tabs" role="group" aria-label="Money views">'+Object.entries(panes).map(([id,name])=>'<button data-cx="moneyPane" data-id="'+id+'" aria-pressed="'+(id===pane)+'">'+name+'</button>').join('')+'</div>'+
-      (pane==='menu'?window.MMOpeningMoney.render(g.money.verified.visit,esc,currency,g.vision.saved,ui.host.canWrite(),g.vision.myMenu.locked?ui.practiceLink(g):'',g.money.planning?.treatments):ledger(g))+
-      (pane==='setup'?'<button class="ml-secondary" data-act="plan-capital">Opening budget · '+(g.money.capital===null?'Add amount':esc(currency(g.money.capital)))+'</button><button class="ml-secondary" data-act="tab" data-v="build">Opening purchases ›</button>':'')+
-      (pane!=='menu'?button(pane==='setup'?'Add an opening cost':'Add a monthly bill','newLedgerCost',pane):'')+ui.review(g.money.review)+'</article>';
+      (pane==='profits'?profits(g):ledger(g))+'</article>';
   };
   ui.actions.receipts=()=>{
     const rows=ui.guide().money.verified.receipts;
