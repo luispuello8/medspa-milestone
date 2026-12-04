@@ -21,19 +21,20 @@
     const open = d.steps.filter(i=>i.state==='open'||i.state==='waiting');
     let body;
     let tip='';
+    const hints=ui.K.connect.today;
     if (g.homeJourney.lit===7) {
       body='<div class="th-next"><small>My launch plan · This week</small><h2>✓ All launch steps complete</h2></div>';
       const count=g.blueprint.openCount;
-      tip='Your Blueprint brings together your menu, budget and launch steps.';
-      if (count>0) tip+=' '+count+(count===1?' detail still needs':' details still need')+' your input.';
+      tip=hints.blueprint;
+      if (count>0) tip+=' '+(count===1?hints.openDetail:hints.openDetails).replace('{count}',String(count));
     } else if (open.length) {
       body = '<header><h2><small>My launch plan</small> · This week</h2><span>'+esc(ui.host.fmt(d.weekOf,'short')+' – '+ui.host.fmt(d.weekEnd,'short'))+'</span></header><div class="th-rows">'+open.slice(0,3).map(i=>scheduledRow(i,g.calendar.events)).join('')+'</div>';
       if (open.length>3) body+='<button class="th-more" data-act="week-plan">View all '+open.length+' tasks ›</button>';
       const item=open[0], expense=Object.values(g.money.expenses).find(x=>x.evidence==='needed' && x.tasks?.includes(item.id));
-      tip=item.id==='step:sup-apply'?'Check which documents this supplier asks for.':expense?'Add your '+expense.label+' quote to update your opening costs.':item.why;
+      tip=hints.steps[item.id] || (expense?hints.quote.replace('{expense}',()=>expense.label):item.why);
     } else if (g.candles[0].state==='unlit') {
       body='<div class="th-next"><small>Recommended next</small><h2>Choose your core treatment mix</h2><button class="th-pin" data-cx="homeChapter" data-id="services">Start services ›</button></div>';
-      tip='Pick the treatments you plan to offer first. Everything else filters from this list.';
+      tip=hints.services;
     } else if (next) {
       body = '<div class="th-next"><small>'+(d.state==='cleared'?'Week complete · Recommended next':'My launch plan · Recommended next')+'</small><h2>'+esc(next.title)+'</h2><p>'+esc(next.whyFirst||next.why)+'</p><button class="th-pin" data-act="week-pin" data-v="'+esc(next.id)+'">+ Add to this week</button></div>';
     } else {

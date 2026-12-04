@@ -334,8 +334,8 @@ function paint(next,id,back=false,keepScroll=false){
  }
  const html=stage==='myMenu'?treatmentMenu.render(v):
    stage==='celebrate' && workspace?root.MMCandleCeremony.render(host,{
-    litId:'menu',brand:'/images/medspa-milestone-header.png',kicker:'Candle 01 complete',heading:'Your vision is complete.',
-    description:'Your choices are saved. Next, give a treatment a price and visit time in My Menu. Money will use that price.',road:host.logic.road(host.guide()),guided:true,
+    litId:'services',brand:'/images/medspa-milestone-header.png',kicker:'Candle 01 complete',heading:'Your vision is complete.',
+    description:'Your choices are saved. Next, give a treatment a price and visit time in My Menu. Money will use that price.',journey:host.guide().homeJourney,guided:true,
     actions:C.action('Continue to My Menu','ceremony-menu','',{primary:true})+C.action('Stay with my vision','ceremony-stay','',{text:true})
    }):stage==='offerings'?root.MMFacialDraft.menu(v,C,...visionWorld(v),{workspace:!!workspace,practiceName:host.guide().practiceName,candle:host.candle(v.completionMode!=='draft','is-mini')}):stage==='facialApproach'?facial.approach():
    stage==='facialDiscovery'?facial.discovery(v,filter):stage==='discover'?facial.serviceDiscovery(v,active,serviceFilter):V.render(stage,v,active,productBrand,modelId,reviewSection,!!collectionEdit,selectionWorkspace);

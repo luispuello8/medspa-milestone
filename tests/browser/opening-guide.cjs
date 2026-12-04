@@ -1,5 +1,5 @@
 // PW points to a node_modules directory containing playwright-core.
-const { chromium } = require(require.resolve('playwright-core', { paths: [process.env.PW || process.cwd()] }));
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || require.resolve('playwright-core', { paths: [process.env.PW || process.cwd()] }));
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -82,7 +82,7 @@ async function journey(browser, embedded) {
   await page.getByText('Opening with',{exact:true}).first().waitFor();
   assert.equal(await page.evaluate(()=>MMCompanionHost.guide().menu.items.find(i=>i.id==='skin')?.intent),'open');
   await page.locator('.c-nav [data-v=milestone]').click();
-  await page.getByRole('button',{name:'My Practice',exact:true}).click();
+  await page.getByRole('button',{name:'Practice profile',exact:true}).click();
   await page.getByRole('button',{name:'View my opening guide'}).click();
   await intro.waitFor();
   await page.goto(origin+'/assessment');

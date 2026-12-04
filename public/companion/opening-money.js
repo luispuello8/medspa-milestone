@@ -2,7 +2,7 @@
 (function (root) {
   "use strict";
 
-  function render(visit, esc, currency, hasVision) {
+  function render(visit, esc, currency, hasVision, inline = false, nextStep = '') {
     const menuLink = hasVision
       ? '<button type="button" class="om-link" data-act="tab" data-v="myMenu">Open My Menu</button>'
       : '<button type="button" class="om-link" data-act="tab" data-v="services">Choose opening services</button>';
@@ -56,10 +56,14 @@
     }
 
     function treatment(item) {
+      if (inline && !number(item.supplies)) {
+        return '<li class="om-missing"><div><strong>'+esc(item.name)+'</strong><span>'+amount(item.perVisit)+' price</span></div>'+
+          '<form class="om-supply" data-offer="'+esc(item.id)+'"><label>Supply cost per visit ($)<input type="number" name="supply" min="0" max="100000" step=".01" inputmode="decimal" required aria-label="'+esc('Supply cost per visit for '+item.name)+'"></label><button>Save</button></form></li>';
+      }
       return '<li><div><strong>' + esc(item.name) + '</strong><span>' + amount(item.perVisit) +
         ' price' + (item.visits > 1 ? ' · series of ' + esc(item.visits) : '') +
         '</span>' + (number(item.supplies) ? '<span>− ' + amount(item.supplies) + ' supplies</span>' : '<button class="om-link" data-act="opening-visits" data-offer="'+esc(item.id)+'">Missing supply cost · + Add to sharpen</button>') +
-        '</div><div class="om-contribution"><strong>' + amount(item.leaves) +
+        '</div><div class="om-contribution" data-result-for="'+esc(item.id)+'" tabindex="-1" aria-label="'+esc(item.name+' · '+amount(item.leaves)+' toward fixed costs')+'"><strong>' + amount(item.leaves) +
         '</strong><span>' + (number(item.leaves) ? 'toward fixed costs' : 'supply cost per visit') + '</span></div></li>';
     }
 
@@ -77,11 +81,13 @@
     const ready = visit.state === 'ready';
     const fixed = number(visit.fixedMonthly) ? '<p class="om-basis">' + amount(visit.fixedMonthly) + ' in known fixed costs per month' +
       (visit.fixedComplete === false ? '. Your break-even may rise as you add the remaining bills.' : '') + '</p>' : '';
-    const body = ready ? breakEven() + fixed + '<ul class="om-treatments">' + visit.treatments.map(treatment).join('') +
-      '</ul>' + fieldsToCheck() : '<p class="om-message">' + esc(visit.state === 'editing' ? 'Menu unlocked — lock your opening menu to refresh projections' : visit.message) + '</p>' +
-        (visit.state === 'incomplete' ? fieldsToCheck() : '');
+    const rows = visit.treatments || [];
+    const ordered = [...rows.filter(item => number(item.leaves)), ...rows.filter(item => !number(item.leaves))];
+    const body = ready ? '<ul class="om-treatments">' + ordered.map(treatment).join('') +
+      '</ul>'+nextStep+'<details class="om-overhead"'+(visit.range || visit.mix ? ' open' : '')+'><summary>Weekly break-even</summary>'+breakEven()+fixed+fieldsToCheck()+'</details>' : '<p class="om-message">' + esc(visit.state === 'editing' ? 'Menu unlocked — lock your opening menu to refresh projections' : visit.message) + '</p>' +
+        (visit.state === 'incomplete' ? nextStep + fieldsToCheck() : '');
     return '<section class="om-projection" aria-labelledby="om-heading"><header><p class="om-origin">From My Menu</p>' +
-      '<h2 id="om-heading">Opening break-even</h2></header><div class="om-body">' + body +
+      '<h2 id="om-heading" tabindex="-1">What each visit leaves</h2></header><div class="om-body">' + body +
       (ready || visit.state === 'incomplete' ? exclusions : '') +
       '<div class="om-actions">' + (ready ? '<button type="button" class="om-edit" data-act="opening-visits">Edit visit mix and supply costs</button>' : '') + menuLink + '</div></div></section>';
   }

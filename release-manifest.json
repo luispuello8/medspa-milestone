@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 92,
+      "date": "2026-12-04",
+      "by": "ChatGPT",
+      "title": "See what a treatment leaves and choose your first launch step",
+      "review": "founder",
+      "engine": "1.8.7",
+      "guide": "2026-12-04.guide.27",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Enter one missing supply cost on the treatment. Money shows what each visit leaves toward fixed costs. Open My Milestone directly below the result.",
+        "My Milestone now houses the weekly launch-step action. The Vision celebration uses the same seven chapters as Today."
+      ],
+      "toTest": [
+        "Lock a priced menu. From Money, save a supply cost and read the amount left per visit. Open My Milestone, add one task and find it once on Today after reload.",
+        "Complete all seven chapters on a test plan, preview the Blueprint and check Ember’s count of open details."
+      ],
+      "known": [
+        "Her first contribution enables review. The Money candle lights when she marks her numbers reviewed."
+      ]
+    },
+    {
       "build": 91,
       "date": "2026-12-04",
       "by": "Claude",

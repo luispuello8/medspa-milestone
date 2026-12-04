@@ -76,7 +76,7 @@ function render(host,o={}){
  '<p class="mmc-kicker">'+e(o.kicker||'Milestone complete')+'</p>'+
  '<h1 id="'+id+'-heading" tabindex="-1">'+e(o.heading||'One step closer.')+'</h1>'+
  '<p class="mmc-lead">'+e(o.description||'Your progress is saved.')+'</p>'+
- roadArt(o.road,e,o.litId,!o.guided)+(o.guidance||'')+(o.note?'<p class="mmc-note">'+e(o.note)+'</p>':'')+
+ roadArt(o.journey?{stairs:o.journey.chapters,lit:o.journey.lit,total:o.journey.chapters.length}:o.road,e,o.litId,!o.guided)+(o.guidance||'')+(o.note?'<p class="mmc-note">'+e(o.note)+'</p>':'')+
  '</div><div class="mmc-actions">'+(o.actions||'')+'</div></section>';
 }
 /* A short original cue. No audio file, network or autoplay. Audio is started solely by a sound-button

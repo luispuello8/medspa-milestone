@@ -1,5 +1,9 @@
 # Engine register
 
+## Sprint 1 follow-up · Build 92
+
+E-61 now draws the Vision ceremony from Today’s seven chapters. E-62 enables explicit review as soon as one eligible locked treatment has a known contribution, by founder decision. E-63 gives each missing supply cost an inline field and puts My Milestone before overhead and visit mix. E-60’s Today guidance moved to the guide content. The chapter-label move remains with Claude. The original findings below describe the builds on which they were reported.
+
 A running list of what is wrong, weak or missing in the engine (`public/launch-guide.js`, MMGuide) and in what feeds it and reads it. Kept by Claude, who owns the engine. Newest audit first.
 
 **How to read it.** Every row was either reproduced by running the real engine, or read in the code. The Evidence column says which. A test name means the test is in `tests/engine-scenarios.test.mjs` unless another file is named. Anything not checked is marked *unverified*.
