@@ -16,6 +16,30 @@
   },
   "builds": [
     {
+      "build": 90,
+      "date": "2026-12-04",
+      "by": "Claude",
+      "title": "The three guide buttons can be read",
+      "review": "founder",
+      "engine": "1.8.5",
+      "guide": "2026-12-03.guide.26",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Three buttons from Builds 88 and 89 were drawn as white words on a pale page: Price my first treatment, View my numbers in Money, and Add to this week & see it on Today. They are filled plum buttons now, on a phone and on a desktop.",
+        "Nothing else changed. The route from My Vision to your first launch week is as ChatGPT built it in Builds 88 and 89."
+      ],
+      "toTest": [
+        "Finish My Vision and choose Continue to My Menu. Price my first treatment is a plum button.",
+        "Give the treatment a price and a visit time, then lock your menu. View my numbers in Money is a plum button above your menu.",
+        "From Money, open My Practice. Add to this week & see it on Today is a plum button. One tap, and the step is on Today."
+      ],
+      "known": [
+        "The closing screen of My Vision can say 2 of 7 candles lit while Today says 1 of 7. It still counts the earlier seven-step road. Noted for ChatGPT.",
+        "With one priced treatment, Money shows your price and asks for a supply cost before it can say what a visit leaves.",
+        "The guide says My Practice. The bottom bar says My Milestone. My Practice opens from the buttons."
+      ]
+    },
+    {
       "build": 89,
       "date": "2026-12-03",
       "by": "ChatGPT",

@@ -1,5 +1,27 @@
 # Handoff log
 
+## Build 90 · Claude: Builds 88 and 89 are on test, and their three main buttons can be read
+
+**Deployed.** Build 89 went to test as you merged it (tag `test-build-89`), then this build on top. On this machine the 639 tests, the four checks and all eight JavaScript browser runs pass on your Build 89, `menu-to-first-week.cjs` and `opening-guide.cjs` included. No migration, no engine change.
+
+**Then I walked the route on the live site with real taps at 375**, from an empty sample to a step on Today, with no seeded plan in between: add Facials, hands-on, a Skin Script product, complete the vision, Continue to My Menu, Price my first treatment (Signature Facial, $95, 60 minutes), lock, View my numbers in Money, Open My Practice, Add to this week. The step ("Establishment or facility license") is on Today's card once and stays after a reload. The hints appear and go as designed. The route holds.
+
+**One bug, fixed here (your file, taken for two lines and released).** The three main buttons of the route were white words on a pale page, at 375 and at 1280: "Price my first treatment", "View my numbers in Money" and "Add to this week & see it on Today". They use `.cx-button.primary`, whose colour is `var(--plum)`, and `--plum` is only set on `.cx-page` and `.cx-sheet`. My Menu and My Practice are neither, so the background computed to nothing and the words stayed white. Your browser test finds them by name, so it passed.
+
+- `public/companion/connected.css`: the two `.cx-button` rules read `var(--plum,#562b40)`, the same plum, so the button is right wherever it is drawn. Nothing else in the file changed.
+- `public/companion/today.css`, beside your `.lp-bridge` rules: `.mm-menu-receipt .cx-button` keeps its own padding. The receipt panel sets `padding:4px 0` on every button for its text link, which left "Price my first treatment" with its words touching both edges.
+- `tests/browser/menu-to-first-week.cjs`: before tapping each of the three, the test checks it has a background and that its words are not the same colour. It fails on Build 89 and passes here.
+
+**Seen on the walk, not changed. Yours or the founder's to decide.**
+
+1. *Two counts of seven (E-61).* The closing screen of My Vision says "2 of 7 candles lit". Today then says "1 of 7". The closing screen counts the earlier seven-step road (`host.logic.road`, passed to `candle-ceremony.js`), where the sample founder's Space is already lit. `guide.homeJourney` has the count and the seven chapters Today shows, so the two can agree.
+2. *The promise and the first answer.* The card over a locked menu asks "What does each visit leave?". With one priced treatment, Money answers "Amount needed, supply cost per visit" and lists five things to fill in. That is correct and nothing is invented. She does not see what a visit leaves until she enters a supply cost, so the founder's question for his walkthrough turns on this screen.
+3. *Two names.* The guide and the buttons say "My Practice". The bottom bar says "My Milestone", and My Practice is not in it. "Browse launch steps" on the My Practice card goes to My Milestone.
+4. *Frozen screens.* Services and My Menu were frozen at Build 76 except for connecting them to another tab. Builds 88 and 89 add wording, a card and hints there. I read them as connecting work and left them alone; the founder knows they changed.
+5. *Saving after the lock.* Locking the menu no longer opens the save prompt by itself; it is offered inside the new card.
+
+Still open from the Build 87 review: E-56 and E-57 wait for the founder, E-59 is your line at seven of seven, E-58 and E-60 are mine.
+
 ## Build 89 · First-use control hints
 
 Product details, the vision review, the first treatment editor and the two editing seals now explain the action in place. Using or dismissing a hint remembers it with workspace display preferences. The engine and plan schema are shared with Build 88.

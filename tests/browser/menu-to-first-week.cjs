@@ -3,6 +3,14 @@ const { existsSync, statSync } = require('node:fs');
 const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
 
+// A main action has to be readable wherever it is drawn: a filled button, never white words on the page behind it.
+// (Build 89 drew these three with no background outside the connected pages; fixed in Build 90.)
+const filled = async (button, name) => {
+  const seen = await button.evaluate(b => { const s = getComputedStyle(b); return { background: s.backgroundColor, words: s.color }; });
+  assert.notEqual(seen.background, 'rgba(0, 0, 0, 0)', name + ': the button has no background');
+  assert.notEqual(seen.background, seen.words, name + ': the words are the colour of the button');
+};
+
 (async () => {
   const f = await import('../fixtures/connected-lib.mjs');
   const root = path.resolve(__dirname, '../../public');
@@ -48,6 +56,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core')
       if (!await page.locator('[data-v-action=finish-service-vision]').count()) await page.getByRole('button', {name:'Build My Vision', exact:true}).click();
       await page.locator('[data-v-action=finish-service-vision]').last().click();
       await page.getByRole('button', {name:'Continue to My Menu'}).click();
+      await filled(page.getByRole('button', {name: 'Price my first treatment'}), 'Price my first treatment');
       await page.getByRole('button', {name: 'Price my first treatment'}).click();
       await page.locator('.c-layer.is-open').last().waitFor();
       const drawer=page.locator('.md-form');
@@ -69,6 +78,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core')
       await page.getByRole('button', { name: 'Build my menu', exact: true }).click();
       await seal.waitFor();
       assert.equal(await page.locator('#mm-hint-menu-unlock').count(),0);
+      await filled(page.getByRole('button', { name: 'View my numbers in Money' }), 'View my numbers in Money');
       await page.getByRole('button', { name: 'View my numbers in Money' }).click();
       assert.equal(await page.locator('.ml-tabs [aria-pressed=true]').innerText(), 'My Menu');
       assert.match(await page.locator('.om-projection').innerText(), /Classic Facial/);
@@ -77,6 +87,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core')
       const card = page.locator('.p-practice .lp-bridge');
       const step = await card.locator('[data-cx=startLaunchWeek]').getAttribute('data-id');
       const title = await card.locator('h2').innerText();
+      await filled(card.getByRole('button', { name: 'Add to this week & see it on Today' }), 'Add to this week & see it on Today');
       await card.getByRole('button', { name: 'Add to this week & see it on Today' }).click();
       await page.locator('.th-plan').waitFor();
       assert.equal(await page.locator('.th-row .th-item').first().getAttribute('data-v'), step);
