@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-04.guide.31",
+  "id": "2026-12-04.guide.32",
   "reviewBy": "2027-05-29",
   "moneyExamples": {
     "facial": {
@@ -3601,6 +3601,355 @@
     }
   ],
   "connect": {
+    "search": {
+      "hints": [
+        "skin pen",
+        "hydro facial",
+        "suite rent",
+        "LLC",
+        "medical director"
+      ],
+      "copy": {
+        "placeholder": "Search services, costs, steps and safety",
+        "hintsLabel": "Try searching:",
+        "none": "Nothing in your plan matches that yet.",
+        "inPlan": "In your plan",
+        "notInPlan": "Not in your plan yet",
+        "onWeek": "On this week",
+        "done": "Done",
+        "addsDevice": "Adds {need} to To open",
+        "scopeTitle": "Scope of practice: {title}",
+        "options": "Options include {names}"
+      },
+      "actions": {
+        "addService": "+ Add service",
+        "openService": "Open →",
+        "viewCost": "View cost →",
+        "checkRules": "Check rules →",
+        "thisWeek": "+ This week",
+        "onWeek": "✓ This week",
+        "openStep": "Open →",
+        "openMenu": "Open →",
+        "open": "Open →"
+      },
+      "chapters": {
+        "services": {
+          "badge": "M1",
+          "label": "Services"
+        },
+        "menu": {
+          "badge": "M2",
+          "label": "My Menu"
+        },
+        "money": {
+          "badge": "M3",
+          "label": "Money"
+        },
+        "safety": {
+          "badge": "Safety",
+          "label": "Service Safety"
+        }
+      },
+      "art": {
+        "services": {
+          "skin": "/images/candle-01/scene-skin.webp",
+          "micro": "/images/candle-01/scene-micro.webp",
+          "peels": "/images/candle-01/scene-peels.webp",
+          "inject": "/images/candle-01/scene-inject.webp",
+          "devices": "/images/candle-01/scene-devices.webp",
+          "body": "/images/candle-01/scene-body.webp"
+        },
+        "menu": "/images/candle-01/treatment-menu.jpg",
+        "money": "/images/purchasing.jpg",
+        "business": "/images/hero.jpg",
+        "space": "/images/location.jpg",
+        "digital": "/images/technology.jpg",
+        "vendors": "/images/suppliers.jpg",
+        "safety": "/images/hero.jpg"
+      },
+      "aliases": [
+        {
+          "terms": [
+            "skin pen",
+            "skinpen",
+            "pen",
+            "microneedle",
+            "micro needling",
+            "collagen induction",
+            "dermapen"
+          ],
+          "means": [
+            "microneedling"
+          ]
+        },
+        {
+          "terms": [
+            "hydrafacial",
+            "hydra facial",
+            "hydro facial",
+            "hydrofacial",
+            "hydro",
+            "hydradermabrasion"
+          ],
+          "means": [
+            "hydrodermabrasion",
+            "hydro facial"
+          ]
+        },
+        {
+          "terms": [
+            "botox",
+            "tox",
+            "neurotoxin",
+            "neuromodulator",
+            "dysport",
+            "xeomin",
+            "jeuveau",
+            "daxxify",
+            "filler",
+            "fillers",
+            "juvederm",
+            "restylane"
+          ],
+          "means": [
+            "injectables",
+            "neurotoxin"
+          ]
+        },
+        {
+          "terms": [
+            "md",
+            "medical director",
+            "oversight",
+            "supervising",
+            "supervision",
+            "collaborating physician",
+            "collaboration",
+            "standing orders",
+            "delegation"
+          ],
+          "means": [
+            "medical director",
+            "supervision"
+          ]
+        },
+        {
+          "terms": [
+            "rent",
+            "lease",
+            "suite",
+            "suite rent",
+            "salon suite",
+            "room rental",
+            "studio"
+          ],
+          "means": [
+            "rent"
+          ]
+        },
+        {
+          "terms": [
+            "pos",
+            "point of sale",
+            "card reader",
+            "payments",
+            "scheduling",
+            "appointments",
+            "vagaro",
+            "glossgenius",
+            "gloss genius",
+            "square",
+            "boulevard",
+            "mangomint",
+            "acuity"
+          ],
+          "means": [
+            "booking"
+          ]
+        },
+        {
+          "terms": [
+            "llc",
+            "ein",
+            "entity",
+            "business structure",
+            "incorporate",
+            "s corp",
+            "sole proprietor",
+            "dba"
+          ],
+          "means": [
+            "register the business",
+            "business structure",
+            "business name"
+          ]
+        },
+        {
+          "terms": [
+            "malpractice",
+            "liability",
+            "coverage"
+          ],
+          "means": [
+            "insurance",
+            "malpractice"
+          ]
+        },
+        {
+          "terms": [
+            "laser",
+            "ipl",
+            "rf",
+            "radiofrequency",
+            "energy"
+          ],
+          "means": [
+            "laser",
+            "energy",
+            "ipl"
+          ]
+        },
+        {
+          "terms": [
+            "peel",
+            "chemical peel"
+          ],
+          "means": [
+            "chemical peels",
+            "peel"
+          ]
+        },
+        {
+          "terms": [
+            "intake",
+            "forms",
+            "consent",
+            "charting",
+            "emr",
+            "ehr",
+            "soap notes"
+          ],
+          "means": [
+            "records",
+            "consent",
+            "charting"
+          ]
+        },
+        {
+          "terms": [
+            "sharps",
+            "biohazard",
+            "medical waste",
+            "needle disposal"
+          ],
+          "means": [
+            "sharps",
+            "waste"
+          ]
+        },
+        {
+          "terms": [
+            "domain",
+            "site"
+          ],
+          "means": [
+            "website",
+            "domain"
+          ]
+        },
+        {
+          "terms": [
+            "licence",
+            "permit",
+            "permits"
+          ],
+          "means": [
+            "license",
+            "permit"
+          ]
+        },
+        {
+          "terms": [
+            "electric",
+            "electricity",
+            "internet",
+            "wifi"
+          ],
+          "means": [
+            "utilities"
+          ]
+        },
+        {
+          "terms": [
+            "break even",
+            "profit",
+            "income"
+          ],
+          "means": [
+            "profits"
+          ]
+        },
+        {
+          "terms": [
+            "table",
+            "treatment table",
+            "bed"
+          ],
+          "means": [
+            "treatment bed",
+            "bed"
+          ]
+        }
+      ],
+      "places": [
+        {
+          "id": "place:services",
+          "chapter": "services",
+          "title": "Services",
+          "words": "vision offer treatments",
+          "tab": "services"
+        },
+        {
+          "id": "place:menu",
+          "chapter": "menu",
+          "title": "My Menu",
+          "words": "menu prices pricing treatments",
+          "tab": "myMenu"
+        },
+        {
+          "id": "place:setup",
+          "chapter": "money",
+          "title": "To open",
+          "words": "opening costs budget setup",
+          "tab": "money",
+          "pane": "setup"
+        },
+        {
+          "id": "place:monthly",
+          "chapter": "money",
+          "title": "Monthly",
+          "words": "monthly bills consumables",
+          "tab": "money",
+          "pane": "monthly"
+        },
+        {
+          "id": "place:profits",
+          "chapter": "money",
+          "title": "Profits",
+          "words": "profits break even patients per week",
+          "tab": "money",
+          "pane": "profits"
+        },
+        {
+          "id": "place:safety",
+          "chapter": "safety",
+          "title": "Service Safety",
+          "words": "safety habits licenses credentials scope",
+          "tab": "milestone",
+          "pane": "safety"
+        }
+      ]
+    },
     "today": {
       "services": "Pick the treatments you plan to offer first. Everything else filters from this list.",
       "steps": {

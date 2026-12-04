@@ -43,7 +43,7 @@
     const canInline=write&&inlineOk(l.id), open=editing.has(l.id);
     const edit=!write||l.status==='owned'?'':canInline?'<button type="button" class="ml-edit" data-cx="editRow" data-id="'+esc(l.id)+'">'+(open?'Close':l.status==='missing'?'Add amount':'Edit')+'</button>':'<button type="button" class="ml-edit" data-cx="ledgerItem" data-id="'+esc(l.id)+'">'+(l.status==='missing'?'Add amount':'Edit')+'</button>';
     const form=canInline&&open?inlineForm(l.id,'cost',(yearly?'Yearly amount for ':monthly?'Monthly amount for ':'Amount for ')+l.label,yearly?'/yr':monthly?'/mo':'',l.status==='mine'?(yearly&&l.amount!=null?Math.round(l.amount*1200)/100:l.amount):null):'';
-    return '<div class="ml-row is-'+l.status+'"><i style="background:'+color+'"></i><span class="ml-row-text"><strong>'+esc(l.label)+'</strong><small>'+sub(l)+'</small></span><b>'+esc(figure(l,per))+'</b>'+edit+form+'</div>';
+    return '<div class="ml-row is-'+l.status+'" data-row="'+esc(l.id)+'"><i style="background:'+color+'"></i><span class="ml-row-text"><strong>'+esc(l.label)+'</strong><small>'+sub(l)+'</small></span><b>'+esc(figure(l,per))+'</b>'+edit+form+'</div>';
   }
   function cta(text,actions){return '<section class="ml-cta"><p>'+esc(text)+'</p><div>'+actions+'</div></section>';}
   function ledger(g){
@@ -64,7 +64,7 @@
       const write=ui.host.canWrite(), open=editing.has('supply:'+c.id);
       const l={status:c.status,amount:c.amount,source:c.source,note:'',neededFor:[],remaining:null};
       const edit=write?'<button type="button" class="ml-edit" data-cx="editRow" data-id="supply:'+esc(c.id)+'">'+(open?'Close':c.status==='missing'?'Add amount':'Edit')+'</button>':'';
-      return '<div class="ml-row is-'+c.status+'"><i style="background:#b7a089"></i><span class="ml-row-text"><strong>'+esc(c.name)+' consumables</strong><small>'+sub(l)+'</small></span><b>'+esc(figure(l,'/visit'))+'</b>'+edit+(write&&open?inlineForm(c.id,'supply','Consumables per visit for '+c.name,'/visit',c.status==='mine'?c.amount:null):'')+'</div>';
+      return '<div class="ml-row is-'+c.status+'" data-row="'+esc(c.id)+'"><i style="background:#b7a089"></i><span class="ml-row-text"><strong>'+esc(c.name)+' consumables</strong><small>'+sub(l)+'</small></span><b>'+esc(figure(l,'/visit'))+'</b>'+edit+(write&&open?inlineForm(c.id,'supply','Consumables per visit for '+c.name,'/visit',c.status==='mine'?c.amount:null):'')+'</div>';
     }).join('')+'</details>':'';
     const write=ui.host.canWrite(), r=g.money.review;
     // Her review lights the Money candle: offered in the bottom card whenever her numbers can be reviewed.
@@ -175,6 +175,22 @@
   };
   ui.actions.menuBudgetPane=id=>{if(id==='setup'||id==='monthly'){pane=id;ui.host.showTab('money')}};
   ui.actions.menuNumbers=()=>{pane='profits';ui.host.showTab('money')};
+  /* Search (search.js): open a pane, and when a row is named, scroll to it, open its group and mark it for a moment. */
+  ui.showMoneyRow=(to,id)=>{
+    if(panes[to])pane=to;
+    const after=()=>{
+      window.scrollTo(0,0);
+      if(!id)return;
+      const row=Array.from(document.querySelectorAll('.ml-money .ml-row')).find(r=>r.dataset.row===id);
+      if(!row)return;
+      const group=row.closest('details');if(group&&!group.open)group.open=true;
+      row.scrollIntoView({block:'center'});
+      row.classList.add('is-found');setTimeout(()=>row.classList.remove('is-found'),2600);
+      (row.querySelector('.ml-edit')||row).focus?.({preventScroll:true});
+    };
+    if(document.documentElement.dataset.tab==='money'){ui.host.refresh();after();}
+    else ui.host.showTab('money',after);
+  };
   ui.money=g=>{
     pane ??= 'setup';
     const receipts=g.money.verified.receipts;

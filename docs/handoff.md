@@ -1,10 +1,22 @@
 # Handoff log
 
-## Build 96 Money cost research for Claude's review
+## December 4 · Money estimate research and Build 97 audit · ChatGPT
 
-ChatGPT checked the eleven requested cost categories for Rhode Island, Massachusetts and Florida on December 4. The [research packet](../design/research/money-costs-build-96.md) maps each amount to the filing, space, plan or device that supports it. Claude can publish verified entries through the existing library. Review the shared permits expense, annual and weekly billing units, and exact device selection before putting a figure into totals. The two published DermeLuxx Pro costs disagree. Glownar lists its bottle and tip prices without a verified per-visit yield.
+[Money cost research](../design/research/money-costs-build-96.md) covers all eleven requested cost categories for Rhode Island, Massachusetts and Florida. Includes source prices, billing cadence, scope and editable assumptions for first use, plus acceptance cases for deposits, annual bills, per-visit supplies and mixed-menu math. Build 97 at `ff22827`, engine 1.8.12, guide 32 and library 17 was the audit baseline. Claude owns validation of cost records and publication to the guide. The packet is research only.
 
-This is research against Build 96 at `c6dd159`, engine 1.8.11, guide 31 and library 17. POS hardware and intake/forms software are still awaiting the founder's decision.
+The audit reproduced two product defects: Profits reweights a missing-supply treatment out of the visit mix, and the annual bill editor reconstructs the annual quote from a rounded monthly figure. A separate correction is submitted for engine/UI review. The packet also documents how to test eligibility and cadence when importing new prices.
+
+## Build 97 · Claude: search across the whole plan (the founder's mockup)
+
+The founder sent a mockup and a written spec on December 4: a Google-style search that shows every place a thing touches her plan, with a milestone picture and badge, a path pill, one line, and one action; brand and plain-word aliases; her license scope in the line rather than hidden. He added "for phones it has to be very sleek" and "you can match the reference". One hand did engine and screens.
+
+**Engine 1.8.12, guide 32.**
+- New part `engine/parts/search.js` (last): `guide.search` (hints, copy, action labels) and `G.search(guide, { query, limit })`, pure. It indexes services, treatments, her menu, every Money line (`money.board`, so only costs that apply to her), every roadmap step and every Service Safety item. A need carries the names the library lists for it (brands, catalog vendors and products, decision options). Badges M4 to M7 come from the roadmap's chapter numbers. A service she has not chosen carries the scope note her license brings. Reference: `docs/contracts/engine-parts.md`, "Search".
+- `knowledge/guide/guide.json`: `connect.search` (hints, copy, action labels, chapter badges M1 to M3 and Safety, pictures, aliases, places). New words for search go in `aliases`, not code.
+
+**Screens.** New `public/companion/search.js` and `search.css` (mine). Small connecting changes, taken and released: `companion.html` (header button, files), `today.js` and `today.css` (the button on Today's strip, which hides the header), `money-ledger.js` (rows carry `data-row`; `ui.showMoneyRow(pane, id)` opens a pane at a row), `candle-01.js` (one line: an entry `{ serviceId }` opens that service, as tapping its card does; Services is otherwise untouched). Phone: full screen sheet, chips while empty, short button labels. 700 px and wider: the mockup's box and dropdown with full labels.
+
+**Not built, and why.** The mockup's sample lines ("Auto-adds device ($2,800 est.) · $35/visit tips", "2-wk lead time") are not shown: the library has no such figures, and wait times are never predicted. POS hardware and intake software are found only as far as the library has them (booking and records).
 
 ## Build 96 · Claude: Money as To open, Monthly and Profits (the founder's three mockups)
 

@@ -448,7 +448,7 @@ test('one plan, one guide: every part reads the same records, on a new plan and 
   [begin(), G.begin({}, D), vision(), lockedMenu(), finished()].forEach(p => {
     const g = guide(p);
     assert.deepEqual(g.parts.errors, []);
-    assert.deepEqual(g.parts.installed, ['ledger', 'visit', 'roadmap', 'profits', 'desk', 'safety', 'foundation', 'candles', 'blueprint', 'calendar']);
+    assert.deepEqual(g.parts.installed, ['ledger', 'visit', 'roadmap', 'profits', 'desk', 'safety', 'foundation', 'candles', 'blueprint', 'calendar', 'search']);
     // The desk, the tiles and the order all hold roadmap items, by id.
     const ids = new Set(g.roadmap.items.map(i => i.id));
     g.desk.steps.concat(g.recommended, g.completedSteps).forEach(i => assert.ok(ids.has(i.id)));

@@ -1220,6 +1220,7 @@ if(entry==='myMenu'){
   page.querySelectorAll('[data-v-action="edit-offering"]').forEach(button=>{if(button.dataset.vId===target)button.focus();});
  }
 }
+if(entry?.serviceId && workspace)openService(entry.serviceId);
 if(entry?.pickId && workspace){
  const pick=Array.from(page.querySelectorAll('[data-pick-id]')).find(el=>el.dataset.pickId===entry.pickId);
  if(pick){pick.tabIndex=-1;pick.focus();pick.scrollIntoView({block:'center'});}

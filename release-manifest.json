@@ -16,6 +16,33 @@
   },
   "builds": [
     {
+      "build": 97,
+      "date": "2026-12-04",
+      "by": "Claude",
+      "title": "Search across the whole plan",
+      "review": "founder",
+      "engine": "1.8.12",
+      "guide": "2026-12-04.guide.32",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "A search button sits in the header on every tab, and on Today beside Foundation. \"/\" or Ctrl+K opens it on a computer.",
+        "Typing shows up to six places the thing touches her plan, each with a picture, its milestone badge (M1 Services to M7 Vendors, or Safety), a path pill such as \"M3 · Money → Monthly\", and one line about it.",
+        "Brands and plain words find the plan: \"skin pen\" finds Microneedling, \"glossgenius\" the booking bill and step, \"botox\" Injectables, \"LLC\" the business steps, \"suite rent\" the rent and the space steps. One wrong letter still finds it.",
+        "Each row opens the exact place: a service, a Money row (marked for a moment), a step, a Service Safety item or a menu item. \"+ Add service\" adds a service and opens it; \"+ This week\" puts a step on her week without leaving the search.",
+        "Only what applies to her is found: a medical director fee appears for a license and services that bring one. A service she has not chosen still says what her license brings, so an esthetician who types \"botox\" sees why it needs oversight.",
+        "On a phone the search is a full screen with the box on top and the hints as chips; on a computer it is a box with a dropdown, as in the mockup."
+      ],
+      "toTest": [
+        "On a phone, tap the search button on Today. Tap each hint. Check every row has a picture, a badge and a path, and nothing runs off the screen.",
+        "Search \"suite rent\" and tap the rent row: Money opens on Monthly with rent marked. Search \"register the business\" and tap + This week, then check Today.",
+        "Search \"skin pen\" and tap + Add service: Microneedling opens in Services. Remove it there if you do not want it."
+      ],
+      "known": [
+        "The search finds what the library has. Items still waiting for research (for example a medical director fee amount) show No figure yet.",
+        "Save and sync my plan is still removed for testing (Build 94)."
+      ]
+    },
+    {
       "build": 96,
       "date": "2026-12-04",
       "by": "Claude",
