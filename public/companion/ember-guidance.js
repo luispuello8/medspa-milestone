@@ -63,5 +63,35 @@
       e(shortfall(budget.facts, money)) + '</p></section>' : "";
     return nextStep + scopeList + budgetNote;
   }
-  root.MMEmber = { nudge, transition };
+  // Store first-use guidance with device preferences, outside the founder's plan.
+  function learned(host, key) {
+    return String(host.recall("setup:hints") || "").split(" ").includes(key);
+  }
+  function learn(host, key) {
+    if (!learned(host, key)) {
+      host.keep("setup:hints", [host.recall("setup:hints"), key].filter(Boolean).join(" "));
+    }
+  }
+  function controlHint(host, key, copy, button, anchor) {
+    if (!button || !anchor || !host.canWrite() || learned(host, key)) return;
+    const hint = document.createElement("p");
+    hint.className = "mm-control-hint";
+    const message = document.createElement("span");
+    message.id = "mm-hint-" + key;
+    message.textContent = copy;
+    const dismiss = document.createElement("button");
+    dismiss.type = "button";
+    dismiss.textContent = "Got it";
+    dismiss.setAttribute("aria-label", "Dismiss tip: " + copy);
+    dismiss.onclick = () => {
+      learn(host, key);
+      button.removeAttribute("aria-describedby");
+      hint.remove();
+      button.focus({ preventScroll: true });
+    };
+    hint.append(message, dismiss);
+    button.setAttribute("aria-describedby", message.id);
+    anchor.before(hint);
+  }
+  root.MMEmber = { nudge, transition, learned, learn, controlHint };
 })(window);

@@ -1,5 +1,10 @@
 # Handoff log
 
+## Build 89 · First-use control hints
+
+Product details, the vision review, the first treatment editor and the two editing seals now explain the action in place. Using or dismissing a hint remembers it with workspace display preferences. The engine and plan schema are shared with Build 88.
+
+
 ## Build 88 · A guided first launch week
 
 Based on the reviewed Build 87 at `07a8b1e`. Ember introduces the route inside My Vision. Saving the vision carries the selections into a first-treatment action. The locked menu links to the actual My Menu reading in Money and keeps optional cloud save in the menu. My Practice uses the engine's suggested task or existing week. Adding a step uses the same week assignment as Today. A returning founder can reopen the short guide on Today. No engine, schema, entitlement or marketing changes.

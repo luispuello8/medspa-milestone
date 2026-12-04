@@ -223,11 +223,19 @@ function updateVisionCount(v){
  button.dataset.direction=(finished && next) || (stage==='define' && progress.total)?'forward':'';
  button.querySelector('[data-ember-label]').textContent=label;
  const status=button.querySelector('[data-ember-detail]');
- if(status.textContent!==detail)status.textContent=detail;
+ const reviewHint=label==='Build my vision' && host.canWrite() && !root.MMEmber.learned(host,'build')?' · Review your picks':'';
+ if(status.textContent!==detail+reviewHint)status.textContent=detail+reviewHint;
  button.classList.toggle('is-ready',progress.ready);
  if(progress.ready && previouslyReady===false)button.classList.add('mm-ember-bloom');
  if(!progress.ready)button.classList.remove('mm-ember-bloom');
  previouslyReady=progress.ready;
+}
+function learnProductDetails(){
+ const hint=page.querySelector('#mm-hint-details');
+ if(!hint)return;
+ root.MMEmber.learn(host,'details');
+ page.querySelector('[aria-describedby="mm-hint-details"]')?.removeAttribute('aria-describedby');
+ hint.parentElement.remove();
 }
 function continueOn(){
  const v=M.vision(), progress=v.buildProgress;
@@ -253,6 +261,7 @@ function continueOn(){
  }
  if(!host.canWrite())return;
  /* Review her choices before lighting Candle 01. */
+ root.MMEmber.learn(host,'build');
  paint('offerings','');root.scrollTo?.(0,0);
  const heading=page.querySelector('h1');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
 }
@@ -352,6 +361,15 @@ function paint(next,id,back=false,keepScroll=false){
    },7000):null;
    disposeCeremony=()=>{if(nextMenu!==null)root.clearTimeout(nextMenu);unmount()};
   }
+ }
+ const inspect=page.querySelector('.fd-inspect[data-v-action="offer-detail"],.fd-inspect[data-v-action="facial-device-detail"]');
+ if(inspect){
+  root.MMEmber.controlHint(host,'details','Tap a photo or name for details. Tap + to add it to your picks.',inspect,inspect.closest('.fd-items,.fd-device-list'));
+ }
+ const unlock=page.querySelector('.vf-unlock-row [data-v-action="vision-unlock"],.vf-unlock-row [data-v-action="menu-unlock"]');
+ if(unlock){
+  const menu=unlock.dataset.vAction==='menu-unlock';
+  root.MMEmber.controlHint(host,unlock.dataset.vAction,menu?'Tap the seal to edit prices. Lock your menu again to update Money.':'Tap the seal to change your service choices.',unlock,unlock.closest('.vf-unlock-row'));
  }
  updateVisionCount(v);
  if(stage==='personalize')applyFilters();
@@ -668,7 +686,7 @@ layer.addEventListener('click',ev=>{
   page.querySelector('.fd-type-options [aria-pressed=true]')?.focus({preventScroll:true});return;
  }
  if(cmd==='vision-unlock'){
-  unlockWithEmber(b,()=>{host.change(p=>host.G.unlockServiceVision(p),true);redraw()});return;
+  unlockWithEmber(b,()=>{root.MMEmber.learn(host,'vision-unlock');host.change(p=>host.G.unlockServiceVision(p),true);redraw()});return;
  }
  if(cmd==='finish-service-vision'){
   if(!host.canWrite())return;
@@ -767,7 +785,7 @@ layer.addEventListener('click',ev=>{
   return;
  }
  if(stage==='myMenu' && cmd==='menu-unlock'){
-  unlockWithEmber(b,()=>treatmentMenu.act(cmd,M.vision(),redraw,b));return;
+  unlockWithEmber(b,()=>{root.MMEmber.learn(host,'menu-unlock');treatmentMenu.act(cmd,M.vision(),redraw,b)});return;
  }
  if(stage==='myMenu' && treatmentMenu.act(cmd,M.vision(),redraw,b))return;
  if(cmd==='vision-pick'){host.keep('menu:return',b.dataset.offering);host.showVisionPick(id);return}
@@ -896,6 +914,7 @@ layer.addEventListener('click',ev=>{
   };
   if(cmd==='facial-device-detail'){
    const sheet=host.openSheet(device.name,facial.deviceNotes(device));
+   learnProductDetails();
    const add=sheet.querySelector('[data-v-action="collect-equipment"]');
    add.addEventListener('click',()=>{
     if(add.disabled || !host.canWrite())return;
@@ -1054,6 +1073,7 @@ layer.addEventListener('click',ev=>{
   const discovery=['facialDiscovery','discover'].includes(stage) ? {brand:brand.name,collectButton:facial.collectButton(id,!!v.collection.byService[browsing()]?.items.some(item=>item.id===id))} : null;
   const sheet=host.openSheet(offer.name,V.offerDetails({...offer,brandName:brand.name},discovery),!discovery);
   if(discovery){
+   learnProductDetails();
    const collect=sheet.querySelector('[data-v-action="facial-item"]');
    /* Once she collects it the sheet goes back down by itself, to the products (the founder, Build 70). Taking it out leaves the sheet open. */
    collect.addEventListener('click',()=>{const was=collect.getAttribute('aria-pressed')==='true';toggleFacialItem(id,collect);if(!was && collect.getAttribute('aria-pressed')==='true')root.setTimeout(()=>host.closeThen(sheet,()=>{}),350)});
