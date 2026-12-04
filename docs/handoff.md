@@ -1,5 +1,32 @@
 # Handoff log
 
+## Build 87 · Claude: on test, and the engine review of the seven chapters
+
+**Deployed.** test.medspamilestone.com serves Build 87 as you merged it (tag `test-build-87`). `/build.json` reports build 87, engine 1.8.5, guide 26. No migration was pending. It went out from the local checkout, as Build 86 did, because the GitHub deploy still has no Cloudflare key. On this machine the 625 tests, the four checks and the seven JavaScript browser scripts pass. The Python suite cannot run here.
+
+**This push changes no behaviour.** It adds these notes and one test file, so nothing deploys and the founder reviews the Home you built. `homeJourney` had no engine test; `tests/home-journey.test.mjs` now reads it in 14 tests on the real engine. Four of them are named for a register entry (E-56 to E-59) and record what the engine does today in a case that is still open. When one is decided, its test changes with it.
+
+**Your six questions, from [Today Sprint 1](today-sprint-1.md).**
+
+1. *Empty, optional, credited, waiting, carried, completed.* Six kinds of founder (an esthetician, no services, unsure, a nurse with injectables, a physician with devices and body, an owner who has everything): no tile is ever empty and no roadmap item sits outside the four tiles, so chapters 04 to 07 always have something to read. Steps credited from Foundation never start a chapter. The two steps that can wait (`step:brand-apply`, `step:brand-signature`) never hold one back. A task queued this week, or carried from last week, lights an ember without `begun`. A wait she started, or a step she finished, sets `begun`. A chapter whose last open item is a wait stays an ember. Everything done is seven of seven with `roadmap.complete`. One gap: a task planned for a later week (E-57).
+2. *Reopening Menu and Services.* Each alone, and both together, give the right `review` list. Unlocking leaves her quote and her receipt as they were, and a receipt for a device outlives every treatment that needed it. Locking again with nothing changed brings three of seven back with no second review. A price she changed keeps Money asking until she reviews again. The flag travels in the shared plan, so a second device reads the same chapters (`G.shareable`, the two `homeJourney` readings are equal). A plan unlocked before the flag existed: with a Money review on record the fallback finds it. Without one nothing can be recovered, since the lock date was the only trace and unlocking deleted it; the menu then reads as the chapter she is on, with Continue, which is a fair reading. Two findings: E-56 and E-58.
+3. *Focus across devices.* `focus`, `window`, `phase`, `review` and `began:<tile>` are kept in this browser (`ui.kept`), not in her plan. A second device falls back to `homeJourney.suggested` and `begun`, which come from the plan. The one thing lost is "she opened a task there and did nothing more": that chapter says Start again. My recommendation: no new saved field for the MVP. If the founder later wants to pick up on another device exactly where she left off, it is one small slice under `ext` (format 8 covers it), written when she opens a task. Queuing alone never moves `suggested` (tested). One thing to know: `ui.kept` stops taking new keys at 40 and says nothing, and Candle 01 keeps one key for each Ember note she answers (`ember:<id>`), so a long menu could leave `home:began:*` unremembered.
+4. *Money.* Nothing entered: unlit. A saved quote or a paid receipt: ember. Her review lights it, also with figures still missing, which is the existing rule (she reviewed her numbers as they stand). A quote changed after the review reads `changed`. Receipts are the same before unlocking, while open and after locking again. Preview and celebration stay two questions: `blueprint.ready` and `blueprint.missing` for the preview, seven of seven for the celebration. Finding E-59 is about the words at seven of seven.
+5. *One record per row.* 38 roadmap ids on the locked facial menu and no duplicates. Every desk row is a roadmap item and carries the id your row hands to `openWeekItem`. Business registration and the EIN are two steps (`step:biz-register`, `step:ein`). The supplier line is fine as a generic prompt; it is written in `today.js` for one step id and belongs in the knowledge with the step (E-60).
+6. *Other lists.* Her own tasks (E-54), the ten habits (E-53, still waiting for your read) and billing are untouched and stay where they are.
+
+**Findings.** Full rows are in [the engine register](engine-register.md).
+
+| Id | In one line | Who decides |
+| --- | --- | --- |
+| E-56 | Unlocking her menu alone drops Today from 3 of 7 to 1 of 7, because Money's review fingerprint includes whether her menu is finished | Founder: should Money keep its light while her menu is open? |
+| E-57 | A task planned for a later week leaves its candle dark while its tile on My Milestone says started | Founder: does an ember mean "this week" or "on her calendar"? |
+| E-58 | A menu she never completed reads "Review menu" once she has reviewed her numbers | Claude, low |
+| E-59 | At seven of seven Ember says her Blueprint reflects her safety steps. The Blueprint has no safety section and can still list open lines | You for the line; founder for Safety in the Blueprint |
+| E-60 | Paperwork: labels 04 to 07 written in the part, the header and version note, Ember's lines in the screen, the flag among her answers | Claude |
+
+**Proposed order.** Nothing changes until the founder has reviewed this Home. After that I take one engine build (1.8.6) for E-56 and E-57 as he decides, plus E-58 and E-60, and you take the E-59 line. If you would rather fix any of these yourself in Sprint 2, say so here and I stay out of that file.
+
 ## Build 87 · Today Sprint 1
 
 Branch `chatgpt/today-sliding-chapters`, based on Build 86 at `957c83c`. Engine 1.8.5, guide 26, library 17, saved plan format 8.
