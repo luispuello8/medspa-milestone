@@ -1,5 +1,9 @@
 # Handoff log
 
+## Build 106 · Claude: Quick add keeps its thumbnails
+
+The founder, December 4: "we love the thumbnails and simplicity 1 tap when adding services remember". Build 105 had turned Quick add into text chips; `menu-drawer.js` puts each treatment's own picture back (`c.pic`), in a two-column grid on a phone, the check on the picture, and a soft hyphen after a leading prefix (Hydro, Micro...) so a long name breaks only when it must. CSS in `menu-finish.css`. Also his decision: Pairs with stays out for now. Files taken and released.
+
 ## Build 105 · Claude: Add a service rebuilt from the founder's mockups; the Services walk-back fixes
 
 The founder, December 4: "lets take this concept and make it what we made in my menu" (two mockups of the Add a service sheet), after "work backwards from services to ensure no one gets lost if they edit or want to add anything". E-72. Engine 1.8.16.

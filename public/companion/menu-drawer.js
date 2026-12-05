@@ -13,6 +13,8 @@
     let service=first,items,chosen,eligible,extras,top,brands,devices,products,presets,shelf,brand,expanded,visit,preset,serial=0;
     let share=existing?.sharedExtras, visits=existing?.seriesVisits||1, addOn=false;
     const isDevice=i=>i.kind==='system';
+    // A soft hyphen after a leading prefix lets a long treatment name break in a narrow tile, and only when it must.
+    const soft=name=>name.replace(/(Hydro|Micro|Electro|Radio|Photo|Cryo)(?=[a-z]{6,})/g,'$1&shy;');
     const needOf=id=>(host.knowledge.treatments||[]).find(t=>t.id===id)?.need||'';
     /* Everything that depends on the family she is adding to. Switching family starts its picks again. */
     function useService(sv){
@@ -40,7 +42,7 @@
     const heading=existing?'Edit service':'Add a service';
     const familyPills=families.length>1?'<section class="md-families"><p class="md-label" id="md-family-label">Service family</p><div role="group" aria-labelledby="md-family-label">'+families.map(s=>'<button type="button" data-family="'+e(s.id)+'"'+(s.inVision?'':' class="is-new"')+'>'+(s.inVision?'':'<span aria-hidden="true">+ </span>')+e(s.name)+'</button>').join('')+'</div></section>':'';
     const sheet=host.openSheet(heading,'<form class="md-form tm-inline-form md-add"><header><div><small data-eyebrow></small><h2>'+heading+'</h2></div>'+c.menuClose()+'</header>'+familyPills+
-      '<section class="md-quick"><p class="md-label">Quick add</p><div class="md-names"></div><small class="md-preset-note" data-preset-note hidden></small></section>'+
+      '<section class="md-quick"><p class="md-label">Quick add</p><div class="md-names" lang="en"></div><small class="md-preset-note" data-preset-note hidden></small></section>'+
       '<fieldset><legend>Treatment</legend><label>Name<input name="name" required maxlength="60" value="'+e(existing?.label||'')+'"></label>'+
       (existing?.seriesVisits>1?'<div class="md-types" aria-label="Visit type"><button type="button" data-series="1">Single visit</button><button type="button" data-series="3">Package / Series</button></div>':'')+
       '<label data-series-field>Visits in series<input name="visits" type="number" min="2" max="20" step="1" value="'+(visits>1?visits:3)+'"></label>'+
@@ -56,7 +58,7 @@
     function renderFamily(){
       box('[data-eyebrow]').textContent='My Menu · '+service.name;
       for(const b of form.querySelectorAll('[data-family]'))b.setAttribute('aria-pressed',String(b.dataset.family===service.id));
-      box('.md-names').innerHTML=presets.map(t=>'<button type="button" data-name="'+e(t.name)+'" data-visit="'+e(t.id||'')+'" aria-pressed="'+(!!t.id&&preset===t.id)+'">'+e(t.name)+'</button>').join('');
+      box('.md-names').innerHTML=presets.map(t=>'<button type="button" data-name="'+e(t.name)+'" data-visit="'+e(t.id||'')+'" aria-pressed="'+(!!t.id&&preset===t.id)+'"><i>'+c.pic(t.id?t:service)+'</i><span>'+soft(e(t.name))+'</span></button>').join('');
       box('.md-quick').hidden=!presets.length;
       const note=presets.find(t=>t.id&&t.id===preset)?.note||'';
       box('[data-preset-note]').textContent=note;box('[data-preset-note]').hidden=!note;

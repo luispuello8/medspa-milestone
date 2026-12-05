@@ -16,6 +16,26 @@
   },
   "builds": [
     {
+      "build": 106,
+      "date": "2026-12-04",
+      "by": "Claude",
+      "title": "Quick add keeps its thumbnails: one tap, with a picture on every treatment",
+      "review": "founder",
+      "engine": "1.8.16",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Add a service, Quick add: every treatment shows its picture again, two to a row on a phone, and one tap fills it. A chosen one has a check on its picture.",
+        "Long names (Hydrodermabrasion, Microdermabrasion) break with a hyphen instead of running out of their tile."
+      ],
+      "known": [
+        "Pairs with is left out for now, by the founder's decision (December 4)."
+      ],
+      "toTest": [
+        "On your phone, My Menu, Add a service: Quick add shows a picture on each treatment. Tap Hydrodermabrasion: its picture gets a check and the name fills in."
+      ]
+    },
+    {
       "build": 105,
       "date": "2026-12-04",
       "by": "Claude",
