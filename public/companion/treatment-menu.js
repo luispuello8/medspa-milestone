@@ -308,12 +308,10 @@
       }
       else if(cmd==='menu-add-extra')addExtra(vision,redraw);
       else if(cmd==='menu-pick-service'){
+        /* Build 105: the sheet has the family pills, so it opens straight on the first family still without a treatment. */
         const choices=options(vision).filter(s=>!vision.offerings.some(o=>o.kind==='treatment'&&o.service===s.id));
-        const sheet=host.openSheet('Add a service','<div class="tm-add">'+c.menuClose()+'<h2>Add a service</h2>'+choices.map(s=>'<button type="button" class="tm-route" data-service="'+c.e(s.id)+'">'+c.pic(s)+'<strong>'+c.e(s.name)+'</strong></button>').join('')+'</div>');
-        sheet.querySelectorAll('[data-service]').forEach(b=>b.onclick=()=>host.closeThen(sheet,()=>{
-          const fresh=menuVision(host.guide().vision),service=options(fresh).find(s=>s.id===b.dataset.service);
-          if(service)root.MMMenuDrawer.open(host,c,fresh,service,null,id=>{justAdded=id;redraw();settle(root.document)});
-        }));
+        const service=choices[0]||options(vision)[0];
+        if(service)root.MMMenuDrawer.open(host,c,vision,service,null,id=>{justAdded=id;redraw();settle(root.document)});
       }
       else if(cmd==='menu-add-service'){
         const service=vision.services.find(s=>s.id===button.dataset.vId);

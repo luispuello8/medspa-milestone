@@ -1,6 +1,6 @@
 # The engine's parts: what each one gives, and how to add one
 
-**December 4, 2026 · engine 1.8.15 · plan format 8.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
+**December 4, 2026 · engine 1.8.16 · plan format 8.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
 
 ## 1. The idea in five lines
 
@@ -51,7 +51,7 @@ Each part's own file starts with the same information in more detail. `saves` is
 | Part | File | Gives (fields on the guide) | Saves | Needs |
 | --- | --- | --- | --- | --- |
 | `ledger` | `engine/parts/ledger.js` | `money.setup`, `money.monthly`, `money.expenses` | `plan.ext.ledger` | none |
-| `visit` | `engine/parts/visit.js` | `money.visit`, `money.review`, `money.planning`, `money.neededFor`, `money.sourced` | `plan.ext.visit` | ledger |
+| `visit` | `engine/parts/visit.js` | `money.visit`, `money.review`, `money.planning`, `money.neededFor`, `money.sourced`, `money.supplyBasis` | `plan.ext.visit` | ledger |
 
 **Live draft (1.8.11, the founder's decision, December 4).** While her menu is open, `money.visit.state` (and `money.verified.visit.state`) is `editing` and `.draft` is the full projection read as if her menu were locked now. Money shows the draft under a "Live draft" line; `money.planning` reads the draft too, so To open and Monthly do not jump when she unlocks. Her review still waits for the lock: `money.review.paused`, `canReview: false`, and the E-56 rules are unchanged. `money.neededFor` maps an expense id to the names of the treatments in her menu (locked or draft) whose service needs it.
 
@@ -123,7 +123,7 @@ Something on her opening list (`need:<id>`) is still bought, quoted and paid wit
 
 ### 3.2 `visit`: what her finished menu means for her money
 
-**Reads:** `g.money.visit`, `g.money.review`, and `G.visitProjection(input, { perWeek })` for the slider.
+**Reads:** `g.money.visit`, `g.money.review`, `G.visitProjection(input, { perWeek })` for the slider, and `G.visitPreview(input, { service, amount, minutes, offering })` for the Add a service sheet.
 
 **What qualifies for Money review (1.8.7).** An eligible treatment on a locked menu with a known per-visit contribution enables explicit review, including a zero or negative contribution. A recorded budget or an eligible opening or monthly cost also qualifies.
 
@@ -140,6 +140,8 @@ Something on her opening list (`need:<id>`) is still bought, quoted and paid wit
 | `visit.mix` | `null` until she gives expected sales; then `{ from, sales[], revenue, visits, perVisit, supplies, leaves, breakEvenPerMonth, breakEvenPerWeek, missing[] }` |
 | `visit.sharpen[]` | What would narrow the answer, most useful first: `{ kind, ref, label }`, kind `fixed-cost`, `supply-cost`, `no-margin` or `mix` |
 | `review` | `{ rev, reviewedOn, current, stale, canReview }`. `rev` names her numbers as they stand |
+
+**One visit she is still pricing: `G.visitPreview` (1.8.16, Build 105, the founder's Add a service mockups, December 4).** `G.visitPreview(input, { service: 'skin', amount: 95, minutes: 60, offering })` gives `{ state, perVisit, supplies, leaves, perHour }`. `amount` is her price for one visit, typed by her (a price is never suggested); `offering` is given when she edits a saved treatment. `state` is `no-price`, `no-supplies` (no figure of hers and no researched example: no number) or `ready`. `supplies` is `{ amount, from }`, `from` `yours` (her figure for that treatment), `earlier-entry` (the per-visit figure she gave the earlier simulator) or `estimate` (a researched example from `moneyExamples`, with `label`, `note`, `sourceUrl` and `checkedOn`; a screen writes est. and names the source). `leaves` is `perVisit` minus supplies; `perHour` is `leaves` over her minutes, null without minutes. It reads `money.supplyBasis` `{ earlier, own, byService }` (today `byService` has only `skin`). Nothing is saved.
 
 `G.visitProjection(input, { perWeek: 5 })` gives `{ perWeek, perMonth, basis, estimate, low, high, partial, recovery }`. `basis` is `mix` (one `estimate`: `{ toward, fixed, profit, covers, revenue, supplies }`), `range` (`low` and `high`) or `none`. `profit` is before her own pay and taxes: call it estimated operating profit. `recovery` is how long her opening costs take to come back: `{ state, basis, atLeast, refundable, months, excludes[] }`, state `ready`, `incomplete` or `no-surplus`; there is a number of months only when it is `ready`.
 

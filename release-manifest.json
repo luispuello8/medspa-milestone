@@ -16,6 +16,38 @@
   },
   "builds": [
     {
+      "build": 105,
+      "date": "2026-12-04",
+      "by": "Claude",
+      "title": "Add a service, rebuilt from the founder's mockups; no one gets lost going back into Services",
+      "review": "founder",
+      "engine": "1.8.16",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Add a service in My Menu: the six service families sit at the top. Hers are filled in; one she has not chosen yet shows a + and joins her vision as Opening when she saves, and Ember says what that connects (Money, safety habits in My Milestone) and that her state board says what her license covers.",
+        "Quick add: tap a treatment to fill its name (and the machine it needs, if she saved one). The price stays empty for her local rate.",
+        "Under Price and Time, a live line: what each visit leaves after supplies, and per hour. For facials it uses the researched skincare example, marked est., with its source and date. Where nothing is researched it says so instead of guessing.",
+        "From your Services: card A (per-visit supplies) and card B (one-time setup) say what the treatment uses; tapping a card shows those products or devices to pick.",
+        "Also offer as an add-on to other treatments: saves a matching add-on with its own price.",
+        "The button reads Add to menu with the price, stays at the bottom, and nothing hides behind it. On a computer the sheet opens from the right with her menu beside it.",
+        "Services, Facials: the Skincare | Equipment switch is on every approach, the pencil on a machine opens Equipment and on a product opens Skincare, and Adjust says Opening now or later."
+      ],
+      "known": [
+        "Quick add does not fill a typical time: no visit length is researched yet, so Time stays hers to type.",
+        "Pairs with (choosing which treatments an add-on goes with) is not built: the plan has no place to keep it. It needs the founder's word on a plan change.",
+        "The family names are the engine's (Chemical peels, Laser and energy treatments, Body treatments), not the mockup's shorter ones.",
+        "The per-visit estimate exists only for facials. Other families show the line asking for a supply cost in Money.",
+        "On a phone the Approach back button in Facials Discover is still hidden; the top back goes to the vision. A machine chosen through the older preference route shows + instead of a check on its card."
+      ],
+      "toTest": [
+        "On your phone, My Menu, Add a service: tap Dermaplaning, type 95 and 60. The green line reads After supplies: $85 / visit est. · $85 / hr est. with the Servello source under it, and the button says Add to menu · $95.",
+        "Tap + Microneedling: Ember's note shows. Name it, price it, save: Microneedling appears in My Menu and in Services as Opening.",
+        "Turn on Also offer as an add-on, give it a price, save: it shows under Add-ons.",
+        "Services, Facials, the pencil on your machine: Equipment opens with Skincare one tap away."
+      ]
+    },
+    {
       "build": 104,
       "date": "2026-12-04",
       "by": "Claude",

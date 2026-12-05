@@ -1,5 +1,17 @@
 # Handoff log
 
+## Build 105 · Claude: Add a service rebuilt from the founder's mockups; the Services walk-back fixes
+
+The founder, December 4: "lets take this concept and make it what we made in my menu" (two mockups of the Add a service sheet), after "work backwards from services to ensure no one gets lost if they edit or want to add anything". E-72. Engine 1.8.16.
+
+- Engine: `G.visitPreview(input, { service, amount, minutes, offering })` in `engine/parts/visit.js`, reading the new `money.supplyBasis`: what one visit she is still pricing leaves after supplies and per hour. Her figure first, then her earlier simulator figure, then a researched example (facials only today), else no number. Documented in `docs/contracts/engine-parts.md`; `tests/connected-visit.test.mjs` covers it; the 1.7.4 baseline lists the new field.
+- `public/companion/menu-drawer.js` (ChatGPT's, taken and released): family pills (a family not in her vision joins it as Opening on save, through `G.setIntent` in the same change), Quick add chips (name, visit and the machine for its need; never a price or a time), "Your local rate", the live line, cards A and B over the existing picker (brand filters kept), Also offer as an add-on (a second offering, kind enhancement, with its own price), Ember's new-family note inside the scrolling body. Series, Optional enhancements, Edit and More treatment options are unchanged. Edit shows no pills (an offering's service is fixed).
+- `public/companion/treatment-menu.js` (ChatGPT's, taken and released): Add a service from your vision opens the sheet directly on the first family without a treatment; the pills replace the chooser.
+- `public/companion/menu-finish.css`: the sheet's styles, in My Menu's green and serif (not the mockup's plum); a right-side panel at 900 px and wider.
+- The Services fixes proposed earlier the same day (commit f9c982a): the Skincare | Equipment switch on every approach, the pencil opens its item's shelf, Adjust says "Opening now or later".
+- Tests: `tests/browser/add-a-service.cjs` (320, 375, 1280) and `tests/browser/services-way-back.cjs`.
+- Not built: Pairs with (needs a plan field: founder's word), typical times (not researched).
+
 ## Build 104 · Claude: Money starts folded with an Ember tip; Profits leads with the projected profit
 
 The founder, December 4, on the folded To open: "default to this mode here ... we can do a guide on how to expand", and on Profits: "needs to more like 7123 as that is the highlight". E-71. No engine change (1.8.15).

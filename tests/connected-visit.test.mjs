@@ -451,3 +451,23 @@ test('the device rule: two machines picked and none named is still a choice to m
   const n = guide(p).shop.needs.find(x => x.id === 'hydro');
   assert.deepEqual([n.viaMenu, n.cost.kind], [undefined, 'none']);
 });
+
+test('G.visitPreview (1.8.16, Build 105): one visit she is still pricing, after supplies, from her own figure first', () => {
+  const p = menu();
+  // No price typed: nothing is suggested.
+  assert.deepEqual(G.visitPreview(input(p), { service: 'skin', amount: null, minutes: 60 }), { state: 'no-price', perVisit: null, supplies: null, leaves: null, perHour: null });
+  // A facial with no figure of hers: the researched example, labelled as an estimate with its source.
+  const est = G.visitPreview(input(p), { service: 'skin', amount: 95, minutes: 60 });
+  assert.deepEqual([est.state, est.perVisit, est.supplies.amount, est.supplies.from, est.leaves, est.perHour], ['ready', 95, 10, 'estimate', 85, 85]);
+  assert.ok(est.supplies.sourceUrl && est.supplies.checkedOn && est.supplies.label);
+  // A family nobody has researched: no number is made up.
+  assert.deepEqual(G.visitPreview(input(p), { service: 'micro', amount: 250, minutes: 75 }), { state: 'no-supplies', perVisit: 250, supplies: null, leaves: null, perHour: null });
+  // Her own figure for a saved treatment wins, and the hour follows her minutes.
+  const own = G.visitPreview(input(G.setSupplyCost(p, K, SINGLE, 14)), { service: 'skin', amount: 80, minutes: 45, offering: SINGLE });
+  assert.deepEqual([own.supplies, own.leaves, own.perHour], [{ amount: 14, from: 'yours' }, 66, 88]);
+  // Without minutes there is no hourly figure, and a loss is shown as a loss.
+  const loss = G.visitPreview(input(p), { service: 'skin', amount: 6 });
+  assert.deepEqual([loss.leaves, loss.perHour], [-4, null]);
+  // Reading it changes nothing.
+  assert.deepEqual(guide(p).money.supplyBasis.byService.skin.amount, 10);
+});

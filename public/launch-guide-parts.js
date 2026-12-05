@@ -547,6 +547,9 @@
      guide.money.visit    the projection: state, treatments, excluded, fixedMonthly, range, mix, sharpen
      guide.money.review   whether she has looked at her numbers as they stand today (what lights Candle 03)
      G.visitProjection(input, { perWeek })   her month at a chosen number of visits a week (the slider)
+     G.visitPreview(input, { service, amount, minutes, offering })   while she types a price in My Menu: what one
+                          visit would leave after its supplies, and per hour (1.8.16, Build 105). Nothing is saved.
+     guide.money.supplyBasis   what that preview reads: { earlier, own, byService } (1.8.16)
 
    ONE RULE FOR WHAT COUNTS (eligibility)
      Her menu is finished (locked), AND the offer is ready, priced and has a length, AND its service is in her
@@ -824,6 +827,11 @@
 
   function read(c,guide,t) {
     const money=guide.money, slice=t.obj(c.ext.visit), monthly=money.monthly;
+    /* What a visit's supplies cost before a treatment is saved (G.visitPreview reads it): her own figure for a saved
+       treatment, the one per-visit figure she gave the earlier simulator, and a researched example by service (today
+       only facials). The same order as suppliesOf and estimatesOf, so the sheet and Money never disagree. */
+    const facialExample = referenceOf(c, t, 'facial');
+    money.supplyBasis = { earlier: t.amount(t.obj(c.input.sim).variable), own: Object.assign({}, t.obj(slice.supplies)), byService: facialExample ? { skin: facialExample } : {} };
     const fixedLines=monthly.groups.flatMap(g=>g.lines);
     const out=projection(c,guide,t,monthly);
     // While she edits, the draft is her menu read as if locked: live numbers, never reviewed.
@@ -910,12 +918,35 @@
     return out;
   }
 
+  /* One visit of a treatment she is still typing: G.visitPreview(input, { service: 'skin', amount: 95, minutes: 60,
+     offering: 'off:1' }). `amount` is her price for one visit; `offering` is given when she edits a saved treatment.
+     Returns { state, perVisit, supplies, leaves, perHour }:
+       state     'no-price' (nothing typed), 'no-supplies' (no figure of hers and no researched example) or 'ready'
+       supplies  { amount, from: 'yours' | 'earlier-entry' | 'estimate', label?, sourceUrl?, checkedOn? } or null.
+                 'estimate' is a researched example: a screen labels it est. and names its source
+       leaves    perVisit minus supplies; perHour is leaves over her minutes (null without minutes)
+     A price is never suggested here: the founder's rule is her local rate, typed by her. */
+  function visitPreview(guide, options, t) {
+    const basis = t.obj(t.obj(guide.money).supplyBasis), amount = t.amount(options.amount), minutes = Number(options.minutes);
+    if (amount === null) return { state: 'no-price', perVisit: null, supplies: null, leaves: null, perHour: null };
+    const own = t.obj(basis.own), id = String(options.offering || '');
+    const example = t.obj(basis.byService)[options.service];
+    const supplies = OFFER_ID.test(id) && t.own(own, id) ? { amount: own[id], from: 'yours' }
+      : typeof basis.earlier === 'number' ? { amount: basis.earlier, from: 'earlier-entry' }
+      : example ? Object.assign({ from: 'estimate' }, example) : null;
+    const perVisit = t.cents(amount);
+    if (!supplies) return { state: 'no-supplies', perVisit: perVisit, supplies: null, leaves: null, perHour: null };
+    const leaves = t.cents(perVisit - supplies.amount);
+    return { state: 'ready', perVisit: perVisit, supplies: supplies, leaves: leaves,
+      perHour: Number.isFinite(minutes) && minutes > 0 ? t.cents(leaves * 60 / minutes) : null };
+  }
+
   G.extend({
     id: 'visit',
     needs: ['ledger'],
-    gives: ['money.visit', 'money.review', 'money.planning', 'money.neededFor', 'money.sourced'],
+    gives: ['money.visit', 'money.review', 'money.planning', 'money.neededFor', 'money.sourced', 'money.supplyBasis'],
     clean: clean, read: read, commands: commands,
-    questions: { visitProjection: visitProjection }
+    questions: { visitProjection: visitProjection, visitPreview: visitPreview }
   });
 });
 
