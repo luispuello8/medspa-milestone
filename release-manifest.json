@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 110,
+      "date": "2026-12-06",
+      "by": "Claude",
+      "title": "Profits: a patients slider for each treatment, and the profit follows",
+      "review": "founder",
+      "engine": "1.8.19",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Money, Profits: every treatment card has its own Patients / wk slider in its own colour, with what that treatment leaves a month after supplies and its hours.",
+        "Weekly patients is the total of your treatments. A colour bar under it shows your mix. Moving the total shares the new number out by your mix; moving one treatment sets your own mix.",
+        "The profit at the top, break-even and hours follow your sliders as you move them. Everything counts whole patients."
+      ],
+      "known": [
+        "Your slider mix is for trying numbers. It is kept while you use the app and is not saved to your plan. Set your expected visit mix still saves your mix."
+      ],
+      "toTest": [
+        "On your phone, Money, Profits: move the slider on one treatment and watch the profit at the top and the colour bar under Weekly patients change. Then move Weekly patients and see it shared out."
+      ]
+    },
+    {
       "build": 109,
       "date": "2026-12-06",
       "by": "Claude",

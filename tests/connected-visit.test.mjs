@@ -537,3 +537,35 @@ test('G.visitPreview (1.8.16, Build 105): one visit she is still pricing, after 
   // Reading it changes nothing.
   assert.deepEqual(guide(p).money.supplyBasis.byService.skin.amount, 10);
 });
+
+test('Profits by treatment: whole patients a week for each treatment add up to the month (1.8.19)', () => {
+  let plan = G.setIntent(vision(), K, 'micro', 'open', D);
+  plan = G.setOffering(plan, K, { name:'Facial', service:'skin', kind:'treatment', visit:'trt:hydrating', uses:[], minutes:60, amount:95, status:'ready' }, D);
+  plan = G.setOffering(plan, K, { name:'Needling', service:'micro', kind:'treatment', uses:[], minutes:30, amount:200, status:'ready' }, D);
+  plan = G.setSupplyCost(G.setSupplyCost(lockedMenu(plan), K, SINGLE, 18), K, SERIES, 20);
+  const g = guide(plan, {answers:A({role:'np', services:['skin','micro']})}), W = 52 / 12;
+  // Shared out by the even mix: 7 a week is 4 and 3 (the largest remainder goes first), and the parts add up.
+  const shared = G.profits(g, { perWeek: 7 });
+  assert.equal(shared.mixed, false);
+  assert.deepEqual(shared.treatments.map(r => r.perWeek), [4, 3]);
+  assert.equal(shared.perWeek, 7);
+  // Her own split: 2 facials and 5 needling.
+  const mine = G.profits(g, { perWeek: 7, perTreatment: { [SINGLE]: 2, [SERIES]: 5 } });
+  assert.equal(mine.mixed, true);
+  assert.equal(mine.perWeek, 7);
+  const [facial, needling] = mine.treatments;
+  assert.deepEqual([facial.perWeek, needling.perWeek], [2, 5]);
+  assert.equal(facial.revenueMonth, Math.round(2 * W * 95 * 100) / 100);
+  assert.equal(needling.leavesMonth, Math.round(5 * W * 180 * 100) / 100);
+  assert.equal(needling.hoursPerWeek, 2.5);
+  assert.equal(mine.hoursPerWeek, 4.5);
+  assert.equal(mine.revenue, Math.round(W * (2 * 95 + 5 * 200) * 100) / 100);
+  assert.equal(mine.profit, Math.round((W * (2 * 77 + 5 * 180) - mine.fixedMonthly) * 100) / 100);
+  // Break-even follows her split: more needling, fewer patients needed.
+  assert.ok(mine.breakEvenPerWeek <= shared.breakEvenPerWeek);
+  // A treatment at zero, or a count out of range, brings nothing.
+  const one = G.profits(g, { perTreatment: { [SINGLE]: 0, [SERIES]: 99 } });
+  assert.deepEqual([one.perWeek, one.revenue, one.profit], [0, 0, -one.fixedMonthly]);
+  // Nothing is saved.
+  assert.deepEqual(mine.changes, []);
+});

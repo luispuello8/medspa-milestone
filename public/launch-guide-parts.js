@@ -1369,7 +1369,7 @@
                   monthly bill or something owned)
                   addable: a kind of cost her milestones bring that she has not added yet; a figure adds it
        monthly.consumables[]  per visit, from Services: { id, name, amount, status, source }
-     G.profits(input, { perWeek, edits })   the Profits sandbox. Pure: nothing is saved
+     G.profits(input, { perWeek, perTreatment, edits })   the Profits sandbox. Pure: nothing is saved
      G.saveProfits(plan, K, changes, asOf)  writes the sandbox's prices and times to My Menu
      G.unownNeed(plan, K, needId, asOf)     takes back "I own this" (1.8.14)
 
@@ -1384,6 +1384,11 @@
      Each treatment in her menu (locked, or the draft while she edits): price per visit (hers, or her edit), time,
      supplies (hers, else a sourced estimate, else unknown), and what a visit leaves. The mix is her own expected mix
      when she gave one, else an even mix. Break-even is whole patients a week, rounded up, over 52/12 weeks a month.
+     Patients per treatment (1.8.19, the founder, December 6: "mixed sliders ... for hydro facial, microneedling etc,
+     then profits, cuz then you get a true sense"): every treatment has whole patients a week. With perTreatment
+     ({ '<offering id>': n }) they are hers; else perWeek is shared out by the mix (largest remainder, so the parts add
+     up to perWeek). Revenue, supplies, hours and profit are the sum of the treatments; each treatment says its own
+     month (revenue, leaves) so a screen can show what each one brings.
      Profit is before her own pay and taxes: a screen says "est. profit", never take-home. */
 (function (root, install) {
   'use strict';
@@ -1527,7 +1532,7 @@
     const fixed = fixedKnown ? monthly.total : null;
     const out = { state: 'none', treatments: [], fixedMonthly: fixed, fixedEstimated: (monthly.estimated || 0) > 0, fixedMissing: monthly.missing || 0,
       perWeek: 0, hoursPerWeek: null, perMonth: 0, revenue: null, supplies: null, profit: null, breakEvenPerWeek: null,
-      leavesPerVisit: null, suppliesEstimated: false, even: true, changes: [], defaultPerWeek: 0, split: [] };
+      leavesPerVisit: null, suppliesEstimated: false, even: true, mixed: false, changes: [], defaultPerWeek: 0, split: [] };
     if (v.state !== 'ready' || !t.arr(v.treatments).length) return out;
     const mixVisits = {};
     if (v.mix) t.arr(v.mix.sales).forEach(s => { mixVisits[s.id] = s.visits; });
@@ -1548,9 +1553,16 @@
         leaves: supplies === null ? null : t.cents(amount - supplies), changed: Object.keys(changed).length > 0,
         weight: out.even ? 1 : (mixVisits[r.id] || 0) };
     });
-    const active = out.treatments.filter(r => r.weight > 0);
-    const weight = active.reduce((sum, r) => sum + r.weight, 0);
-    const average = key => active.reduce((sum, r) => sum + r[key] * r.weight, 0) / weight;
+    // Her own patients per treatment (whole, 0 to 40 each), when she moved a treatment's slider.
+    const own = t.obj(options.perTreatment), ownIds = Object.keys(own).filter(id => out.treatments.some(r => r.id === id));
+    out.mixed = ownIds.length > 0;
+    if (out.mixed) out.treatments.forEach(r => { const n = Number(own[r.id]); r.perWeek = Number.isInteger(n) && n >= 0 && n <= 40 ? n : 0; });
+    const counted = out.mixed && out.treatments.some(r => r.perWeek > 0);
+    // Break-even and the per-visit average follow her own split when she has one, else the mix.
+    const active = out.treatments.filter(r => counted ? r.perWeek > 0 : r.weight > 0);
+    const weightOf = r => counted ? r.perWeek : r.weight;
+    const weight = active.reduce((sum, r) => sum + weightOf(r), 0);
+    const average = key => active.reduce((sum, r) => sum + r[key] * weightOf(r), 0) / weight;
     const costed = active.every(r => r.supplies !== null);
     out.state = costed ? 'ready' : 'incomplete';
     out.suppliesEstimated = active.some(r => r.suppliesStatus === 'estimate');
@@ -1564,15 +1576,33 @@
     out.defaultPerWeek = Math.min(40, Math.max(1, herMix || (out.breakEvenPerWeek ? out.breakEvenPerWeek + 2 : 10)));
     // No choice yet (null, undefined or empty) is the default, never zero patients.
     const pw = options.perWeek === null || options.perWeek === undefined || options.perWeek === '' ? NaN : Number(options.perWeek);
-    out.perWeek = Number.isFinite(pw) && pw >= 0 && pw <= 200 ? Math.round(pw) : out.defaultPerWeek;
+    if (out.mixed) out.perWeek = out.treatments.reduce((sum, r) => sum + r.perWeek, 0);
+    else {
+      out.perWeek = Number.isFinite(pw) && pw >= 0 && pw <= 200 ? Math.round(pw) : out.defaultPerWeek;
+      // Shared out by the mix in whole patients; the largest remainders take what rounding leaves.
+      const share = out.treatments.map(r => (r.weight > 0 ? out.perWeek * r.weight / weight : 0));
+      out.treatments.forEach((r, i) => { r.perWeek = Math.floor(share[i] + 1e-9); });
+      let left = out.perWeek - out.treatments.reduce((sum, r) => sum + r.perWeek, 0);
+      share.map((s, i) => ({ i: i, rest: s - Math.floor(s + 1e-9) })).sort((a, b) => b.rest - a.rest || a.i - b.i)
+        .forEach(x => { if (left > 0 && out.treatments[x.i].weight > 0) { out.treatments[x.i].perWeek++; left--; } });
+    }
     const month = out.perWeek * WEEKS_PER_MONTH;
     out.perMonth = t.cents(month);
-    out.hoursPerWeek = Math.round(out.perWeek * average('minutes') / 60 * 10) / 10;
-    out.revenue = t.cents(month * avgPrice);
+    out.treatments.forEach(r => {
+      const visits = r.perWeek * WEEKS_PER_MONTH;
+      r.revenueMonth = t.cents(visits * r.price);
+      r.leavesMonth = r.leaves === null ? (r.perWeek ? null : 0) : t.cents(visits * r.leaves);
+      r.hoursPerWeek = Math.round(r.perWeek * r.minutes / 60 * 10) / 10;
+    });
+    const sum = key => out.treatments.reduce((total, r) => total + r.perWeek * r[key], 0) * WEEKS_PER_MONTH;
+    const booked = out.treatments.filter(r => r.perWeek > 0);
+    out.hoursPerWeek = Math.round(out.treatments.reduce((total, r) => total + r.perWeek * r.minutes, 0) / 60 * 10) / 10;
+    out.revenue = t.cents(sum('price'));
     if (costed) out.leavesPerVisit = t.cents(avgLeaves);
     if (!costed && month > 0) return out;
-    out.supplies = month === 0 ? 0 : t.cents(month * avgSupplies);
-    out.profit = fixed === null ? null : t.cents(month === 0 ? -fixed : month * avgLeaves - fixed);
+    const suppliesRaw = booked.reduce((total, r) => total + r.perWeek * r.supplies, 0) * WEEKS_PER_MONTH;
+    out.supplies = month === 0 ? 0 : t.cents(suppliesRaw);
+    out.profit = fixed === null ? null : t.cents(month === 0 ? -fixed : sum('price') - suppliesRaw - fixed);
     // The donut: where the month's revenue goes. Bills beyond the revenue are not drawn; the headline says so.
     const supplies = Math.min(out.supplies, out.revenue), bills = fixed === null ? 0 : Math.min(fixed, Math.max(0, out.revenue - supplies));
     out.split = [{ key: 'supplies', amount: t.cents(supplies) }, { key: 'bills', amount: t.cents(bills) }, { key: 'profit', amount: t.cents(Math.max(0, out.revenue - supplies - bills)) }];

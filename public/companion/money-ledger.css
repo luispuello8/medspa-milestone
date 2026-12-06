@@ -126,3 +126,31 @@ html[data-tab=money] body{background:#faf6f0}.ml-money{max-width:680px;margin:au
 .ml-money .pf-today .cx-button{flex:1 1 100%}
 @media(min-width:600px){.ml-money .pf-today .cx-button{flex:0 0 auto}}
 .ml-money .pf-today .cx-button.primary{color:#fffaf3;background:#541e32;border-color:#541e32}
+
+/* Build 110: patients a week per treatment. One slider style for the total and each treatment: a filled track to
+   the value, a round thumb, and the treatment's own colour, which the mix bar under the total repeats. */
+.ml-money .pf-range{-webkit-appearance:none;appearance:none;width:100%;height:30px;margin:6px 0 2px;background:transparent;cursor:pointer;accent-color:auto}
+.ml-money .pf-range::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--mix,#7b2d4b) 0 var(--fill,0%),#e9ddd1 var(--fill,0%))}
+.ml-money .pf-range::-moz-range-track{height:10px;border-radius:99px;background:#e9ddd1}
+.ml-money .pf-range::-moz-range-progress{height:10px;border-radius:99px;background:var(--mix,#7b2d4b)}
+.ml-money .pf-range::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;background:#fffdf9;border:3px solid var(--mix,#7b2d4b);box-shadow:0 2px 8px #3b1a2640;transition:transform .12s ease-out}
+.ml-money .pf-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fffdf9;border:3px solid var(--mix,#7b2d4b);box-shadow:0 2px 8px #3b1a2640}
+.ml-money .pf-range:active::-webkit-slider-thumb{transform:scale(1.15)}
+.ml-money .pf-range:focus-visible{outline:2px solid #927049;outline-offset:3px;border-radius:99px}
+.ml-money .pf-range:disabled{cursor:default;opacity:.6}
+.pf-patients{margin-top:12px;padding-top:10px;border-top:1px dashed #eadfd3}
+.pf-patients label{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#5c4a4f}
+.pf-patients label span{display:inline-flex;align-items:center;gap:7px}
+.pf-patients label i{width:10px;height:10px;border-radius:50%;background:var(--mix)}
+.pf-patients output{min-width:38px;padding:3px 10px;border-radius:99px;background:var(--mix);color:#fff;font:700 15px var(--ml-sans,Inter,sans-serif);text-align:center}
+.pf-patients small{display:block;color:#4d7358;font-size:12px;font-weight:600}
+.pf-week .pf-range{--mix:#541e32}
+.pf-mixbar{display:flex;gap:2px;height:12px;margin:8px 0 6px;border-radius:99px;overflow:hidden;background:#e9ddd1}
+.pf-mixbar i{display:block;min-width:4px;transition:flex .2s ease-out}
+.pf-mixbar i.is-empty{flex:1;background:#e9ddd1}
+.pf-mixlegend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 6px;font-size:12px;color:#5c4a4f}
+.pf-mixlegend span{display:inline-flex;align-items:center;gap:5px}
+.pf-mixlegend i{width:9px;height:9px;border-radius:50%}
+.pf-mixlegend b{color:#38272b}
+.pf-week .pf-mixhint{display:block;margin-top:4px;color:#8a7a72;font-size:11.5px}
+@media(prefers-reduced-motion:reduce){.pf-mixbar i{transition:none}.ml-money .pf-range::-webkit-slider-thumb{transition:none}}

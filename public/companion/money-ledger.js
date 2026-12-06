@@ -42,7 +42,9 @@
   const rings=new Map(), rolls=new Map(), formats=new Map();
   const still=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const signed=n=>(n>=0?'+':'-')+whole(Math.abs(n));
-  const sandbox={perWeek:null,edits:{}};
+  // perTreatment (Build 110): her own patients a week per treatment, once she moves a treatment's slider.
+  const sandbox={perWeek:null,perTreatment:null,edits:{}};
+  const MIX_COLORS=['#7b2d4b','#c0718a','#4d7358','#c49a4a','#5f6f9a','#9a6b4f'];
   let pane;
   // Her figure can be typed in the row for a kind of cost or a monthly subscription; a purchase opens its planner.
   const inlineOk=id=>/^cost:/.test(id)||/^need:.+:monthly$/.test(id);
@@ -162,7 +164,29 @@
     return '<section>'+hero+foldAll+list+consumables+budget+end+'</section>';
   }
   // Profits: the sandbox. Nothing is saved until "Save changes to My Menu".
-  function profitsData(g){return ui.G.profits(g,{perWeek:sandbox.perWeek,edits:sandbox.edits});}
+  function profitsData(g){return ui.G.profits(g,{perWeek:sandbox.perWeek,perTreatment:sandbox.perTreatment,edits:sandbox.edits});}
+  /* Build 110 (the founder, December 6: "mixed sliders ... for hydro facial, microneedling etc, then profits"). Each
+     treatment has its own patients a week; the total slider shares a new total out by her mix. The engine counts. */
+  const fill=n=>Math.round(Math.min(40,Math.max(0,n))/40*1000)/10+'%';
+  const colorOf=i=>MIX_COLORS[i%MIX_COLORS.length];
+  const mixNote=pf=>pf.mixed?'Your own mix of treatments. ':pf.even?(pf.treatments.length>1?'An even mix of your treatments. ':''):'Using your expected mix of visits. ';
+  function monthText(r){
+    if(!r.perWeek)return 'Not booked this week';
+    const money=r.leavesMonth===null?whole(r.revenueMonth)+'/mo revenue est.':whole(r.leavesMonth)+'/mo after supplies est.';
+    return money+' · '+r.hoursPerWeek+' hr'+(r.hoursPerWeek===1?'':'s')+'/wk';
+  }
+  function mixBar(pf){
+    const total=pf.perWeek||0;
+    const parts=pf.treatments.map((r,i)=>r.perWeek?'<i style="flex:'+r.perWeek+';background:'+colorOf(i)+'" title="'+esc(r.name+': '+r.perWeek)+'"></i>':'').join('');
+    const legend=pf.treatments.map((r,i)=>'<span><i style="background:'+colorOf(i)+'"></i>'+esc(r.name)+' <b>'+esc(r.perWeek)+'</b></span>').join('');
+    return '<div class="pf-mixbar" aria-hidden="true">'+(total?parts:'<i class="is-empty"></i>')+'</div><p class="pf-mixlegend">'+legend+'</p>';
+  }
+  function patientSlider(r,i,write){
+    const id='pf-n-'+r.id.replace(/[^a-z0-9]/gi,'');
+    return '<div class="pf-patients" style="--mix:'+colorOf(i)+'"><label for="'+id+'"><span><i></i>Patients / wk</span><output data-count-for="'+esc(r.id)+'">'+esc(r.perWeek)+'</output></label>'+
+      '<input id="'+id+'" class="pf-range" type="range" min="0" max="40" step="1" value="'+esc(r.perWeek)+'" data-pf="count" data-offer="'+esc(r.id)+'" aria-label="'+esc(r.name+' patients per week')+'" style="--fill:'+fill(r.perWeek)+'"'+(write?'':' disabled')+'>'+
+      '<small data-month-for="'+esc(r.id)+'">'+esc(monthText(r))+'</small></div>';
+  }
   function profitsHero(pf){
     const part=key=>(pf.split.find(s=>s.key===key)||{}).amount||0;
     const split=[{amount:part('bills'),color:'#ab6579'},{amount:part('profit'),color:'#4d7358'}];
@@ -193,18 +217,18 @@
     const pf=profitsData(g), write=ui.host.canWrite();
     if(pf.state==='none')return '<section><div class="ml-summary" id="pf-hero">'+profitsHero(pf)+'</div><p>Add a treatment with a price and a time in My Menu, and Profits shows how many patients cover your bills.</p>'+cta('Your menu is where prices start','<button class="cx-button primary" data-act="tab" data-v="myMenu">Open My Menu →</button>')+'</section>';
     if(sandbox.perWeek===null)sandbox.perWeek=pf.perWeek;
-    const cards=pf.treatments.map(r=>{
+    const cards=pf.treatments.map((r,i)=>{
       const price=r.priceEditable?'<label>Price <span>$</span><input type="number" data-pf="amount" data-offer="'+esc(r.id)+'" min="0" max="100000" step="1" inputmode="decimal" value="'+esc(r.price)+'"'+(write?'':' disabled')+'></label>':'<span class="pf-fixed">Price '+esc(currency(r.price))+' a visit · series</span>';
       const userCost=r.suppliesStatus==='mine', supplyOpen=!userCost||editing.has('supply:'+r.id);
       const supplyForm=write&&supplyOpen?inlineForm(r.id,'supply','Supply cost per visit for '+r.name,'/visit',userCost?r.supplies:null):'';
       const edit=write&&userCost?' <button type="button" class="ml-link" data-cx="editRow" data-id="supply:'+esc(r.id)+'" aria-label="'+esc((supplyOpen?'Close':'Edit')+' supply cost for '+r.name)+'">'+(supplyOpen?'Close':'Edit')+'</button>':'';
       const supplyText=r.supplies===null?'Supply cost per visit':(userCost?'Your consumables: ':'Auto-estimated consumables: ')+currency(r.supplies)+'/visit';
       const source=r.source&&r.source.url?' · '+ui.link(r.source.url,'Source').replace('<a ','<a title="'+esc([r.source.label,r.source.checkedOn].filter(Boolean).join(' · '))+'" '):'';
-      return '<div class="pf-card"><div class="pf-top"><strong>'+esc(r.name)+'</strong><b data-leaves-for="'+esc(r.id)+'">'+esc(leavesText(r))+'</b></div><small>'+esc(supplyText)+source+edit+'</small>'+supplyForm+'<div class="pf-controls">'+price+'<label>Time <input type="number" data-pf="minutes" data-offer="'+esc(r.id)+'" min="5" max="480" step="5" inputmode="numeric" value="'+esc(r.minutes)+'"'+(write?'':' disabled')+'><span>min</span></label></div></div>';
+      return '<div class="pf-card"><div class="pf-top"><strong>'+esc(r.name)+'</strong><b data-leaves-for="'+esc(r.id)+'">'+esc(leavesText(r))+'</b></div><small>'+esc(supplyText)+source+edit+'</small>'+supplyForm+'<div class="pf-controls">'+price+'<label>Time <input type="number" data-pf="minutes" data-offer="'+esc(r.id)+'" min="5" max="480" step="5" inputmode="numeric" value="'+esc(r.minutes)+'"'+(write?'':' disabled')+'><span>min</span></label></div>'+patientSlider(r,i,write)+'</div>';
     }).join('');
     // Her expected mix (ChatGPT's visit-mix sheet) still sets the mix Profits uses.
-    const mix='<p class="ml-counts">'+(pf.even?(pf.treatments.length>1?'An even mix of your treatments. ':''):'Using your expected mix of visits. ')+(write?'<button type="button" class="ml-link" data-act="opening-visits">Set your expected visit mix</button>':'')+'</p>';
-    const slider='<div class="pf-week"><label for="pf-range"><strong>Weekly patients</strong><output id="pf-count">'+esc(pf.perWeek)+'</output></label><input id="pf-range" type="range" min="0" max="40" step="1" value="'+esc(pf.perWeek)+'" data-pf="week"><small id="pf-week">'+esc(weekText(pf))+'</small></div>';
+    const mix='<p class="ml-counts"><span id="pf-mixnote">'+esc(mixNote(pf))+'</span>'+(write?'<button type="button" class="ml-link" data-act="opening-visits">Set your expected visit mix</button>':'')+'</p>';
+    const slider='<div class="pf-week"><label for="pf-range"><strong>Weekly patients</strong><output id="pf-count">'+esc(pf.perWeek)+'</output></label><input id="pf-range" class="pf-range" type="range" min="0" max="40" step="1" value="'+esc(Math.min(40,pf.perWeek))+'" data-pf="week" style="--fill:'+fill(pf.perWeek)+'"><div id="pf-mix">'+mixBar(pf)+'</div><small id="pf-week">'+esc(weekText(pf))+'</small><small class="pf-mixhint">Move one treatment to set your own mix. This total shares a new number out by your mix.</small></div>';
     const save=write?'<section class="ml-cta"><p>Like these numbers?</p><small id="pf-note">'+esc(saveNote(pf))+'</small><div><button class="cx-button primary" data-cx="saveProfits" id="pf-save"'+(pf.changes.length?'':' disabled')+'>'+esc(saveLabel(pf))+'</button></div></section>':'';
     settle();
     return '<section><div class="ml-summary" id="pf-hero">'+profitsHero(pf)+'</div><h3 class="pf-title">Your services</h3>'+cards+mix+slider+save+ui.review(g.money.review,'profits',g)+(g.vision.myMenu.locked?ui.practiceLink(g):'')+ui.profitsToday(g,!pf.changes.length)+'</section>';
@@ -220,6 +244,15 @@
     pf.treatments.forEach(r=>{const el=Array.from(document.querySelectorAll('[data-leaves-for]')).find(x=>x.dataset.leavesFor===r.id);if(el)el.textContent=leavesText(r);});
     const week=document.getElementById('pf-week');if(week)week.textContent=weekText(pf);
     const count=document.getElementById('pf-count');if(count)count.textContent=pf.perWeek;
+    const range=document.getElementById('pf-range');if(range){if(range!==document.activeElement)range.value=Math.min(40,pf.perWeek);range.style.setProperty('--fill',fill(pf.perWeek));}
+    const mixEl=document.getElementById('pf-mix');if(mixEl)mixEl.innerHTML=mixBar(pf);
+    const mixLine=document.getElementById('pf-mixnote');if(mixLine)mixLine.textContent=mixNote(pf);
+    pf.treatments.forEach(r=>{
+      const out=document.querySelector('[data-count-for="'+CSS.escape(r.id)+'"]');if(out)out.textContent=r.perWeek;
+      const month=document.querySelector('[data-month-for="'+CSS.escape(r.id)+'"]');if(month)month.textContent=monthText(r);
+      const input=document.querySelector('input[data-pf="count"][data-offer="'+CSS.escape(r.id)+'"]');
+      if(input){if(input!==document.activeElement)input.value=r.perWeek;input.style.setProperty('--fill',fill(r.perWeek));}
+    });
     const save=document.getElementById('pf-save');if(save){save.disabled=!pf.changes.length;save.textContent=saveLabel(pf);}
     const onward=document.querySelector('[data-profits-today]');if(onward)onward.hidden=!!pf.changes.length;
     const note=document.getElementById('pf-note');if(note)note.textContent=saveNote(pf);
@@ -228,7 +261,13 @@
   document.addEventListener('input',e=>{
     const el=e.target, kind=el.dataset&&el.dataset.pf;
     if(!kind||!el.closest('.ml-money'))return;
-    if(kind==='week')sandbox.perWeek=Number(el.value);
+    if(kind==='week'){sandbox.perWeek=Number(el.value);sandbox.perTreatment=null;}
+    else if(kind==='count'){
+      const now=profitsData(ui.guide()), counts={};
+      now.treatments.forEach(r=>{counts[r.id]=r.perWeek;});
+      counts[el.dataset.offer]=Number(el.value);
+      sandbox.perTreatment=counts;sandbox.perWeek=Object.values(counts).reduce((a,b)=>a+b,0);
+    }
     else{
       const id=el.dataset.offer, edit=sandbox.edits[id]||(sandbox.edits[id]={}), n=el.value===''?null:Number(el.value);
       if(n===null||!Number.isFinite(n))delete edit[kind];else edit[kind]=n;

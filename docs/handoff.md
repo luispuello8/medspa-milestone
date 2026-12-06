@@ -1,5 +1,13 @@
 # Handoff log
 
+## Build 110 · Claude: Profits sliders per treatment (engine 1.8.19)
+
+The founder, December 6: "profits needs mixed sliders for different features, we need amazing sliders for patients for hydro facial, microneedling etc and then profits, cuz then you get a true sense". E-78.
+
+- Engine: `G.profits(input, { perWeek, perTreatment, edits })` in `engine/parts/profits.js`. Every treatment has whole patients a week (`perWeek`) and its month (`revenueMonth`, `leavesMonth`, `hoursPerWeek`); totals are the sum. Without `perTreatment`, `perWeek` is shared out by the mix (largest remainder). Contract updated; `tests/connected-visit.test.mjs` covers it.
+- `public/companion/money-ledger.js` / `.css` (taken and released): a Patients / wk slider in each treatment card, a colour mix bar and legend under Weekly patients, the note "Your own mix of treatments" once she moves one. The total slider keeps its name and range. The slider mix stays in the session sandbox; nothing is written to her plan (Set your expected visit mix still saves the mix).
+- Tests: new `tests/browser/profits-mix.cjs` (320, 375, 1280).
+
 ## Build 109 · Claude: the locked vision's header is a short band
 
 The founder, December 6, on the locked My service vision: "keep my service and vision put that in a smaller header at the top and bring everything up so you see the full menu no reason why header is so big". E-77. CSS only, in `public/companion/menu-finish.css` (scoped to `.vf-complete`): the cover is a band of about 85 px on a phone (was 328), the title one line, and Ember's seal one row beside its caption as on My Menu's locked page. The editing view is unchanged. `tests/browser/first-session.cjs` checks the band stays short. Build 108 is ChatGPT's PR #67, published on the founder's word; `tests/browser/opening-money.cjs --menu` now follows Profits' Review changes in My Menu step.
