@@ -140,7 +140,9 @@ async function check(browser, width, checkMenu) {
       // The sandbox saves to My Menu only when she asks.
       await cards.first().locator('[data-pf=amount]').fill('110');
       assert.equal(await page.evaluate(()=>MMCompanionHost.guide().vision.offerings.find(o=>o.label==='Opening facial').amount),107);
-      await page.getByRole('button',{name:'Save changes to My Menu →'}).click();
+      // Build 108: Profits sends her to My Menu to confirm; the menu relocks with the new price.
+      await page.getByRole('button',{name:'Review changes in My Menu →'}).click();
+      await page.getByRole('button',{name:'Update and relock menu'}).click();
       await page.waitForFunction(()=>MMCompanionHost.guide().vision.offerings.some(o=>o.label==='Opening facial' && o.amount===110));
       assert.ok(await page.evaluate(()=>MMCompanionHost.guide().vision.myMenu.locked));
       if (process.env.MM_PROOF_SCREENSHOT && width === 375) {
