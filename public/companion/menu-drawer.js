@@ -1,47 +1,35 @@
-/* The sheet edits one local draft. Only its final submit changes the owner's plan.
-   Build 105 (the founder, December 4, his two Add a service mockups): the family pills switch service without leaving My
-   Menu (a family not in her vision joins it as Opening when she saves), quick-add chips fill the name and its machine but
-   never a price (her local rate is hers to type), the live line under Price and Time is the engine's G.visitPreview, the
-   A and B cards say what a visit uses and what it needs once, "Also offer as an add-on" saves a matching enhancement,
-   and Ember's note sits inside the scrolling body above the footer. */
+/* Edit one saved treatment. New treatments are selected together in menu-quick-add.js. */
 (function(root){
   'use strict';
-  function open(host,c,vision,first,existing,onSave,onDetails){
-    if(!first.inVision || vision.myMenu.locked || !host.canWrite())return;
-    const e=c.e, initial=existing && JSON.stringify(host.offeringState(existing.id));
-    const families=existing?[first]:vision.services;
-    let service=first,items,chosen,eligible,extras,top,brands,devices,products,presets,shelf,brand,expanded,visit,preset,serial=0;
-    let share=existing?.sharedExtras, visits=existing?.seriesVisits||1, addOn=false;
+  function open(host,c,vision,service,existing,onSave,onDetails){
+    if(!existing || !service.inVision || vision.myMenu.locked || !host.canWrite())return;
+    const e=c.e, initial=JSON.stringify(host.offeringState(existing.id));
+    let items,chosen,eligible,extras,top,brands,devices,products,presets,shelf,brand,expanded,visit,preset,serial=0;
+    let share=existing?.sharedExtras, visits=existing?.seriesVisits||1;
     const isDevice=i=>i.kind==='system';
     // A soft hyphen after a leading prefix lets a long treatment name break in a narrow tile, and only when it must.
     const soft=name=>name.replace(/(Hydro|Micro|Electro|Radio|Photo|Cryo)(?=[a-z]{6,})/g,'$1&shy;');
     const needOf=id=>(host.knowledge.treatments||[]).find(t=>t.id===id)?.need||'';
-    /* Everything that depends on the family she is adding to. Switching family starts its picks again. */
-    function useService(sv){
-      service=sv;
-      items=new Map((vision.collection.byService[sv.id]?.items||[]).filter(i=>!i.unavailable&&!i.outOfView).map(i=>[i.id,i]));
-      for(const ref of existing?.uses||[])if(!items.has(ref.id))items.set(ref.id,ref);
-      chosen=new Set(existing?existing.uses.filter(r=>r.role!=='optional').map(r=>r.id):items.size===1?[...items.keys()]:[]);
-      eligible=new Map(sv.inVision?host.addOnOptions({service:sv.id}).map(i=>[i.id,i]):[]);
-      extras=new Map();
-      for(const r of existing?.uses||[])if(r.role==='optional'){
-        eligible.set(r.id,items.get(r.id)||r);
-        extras.set(r.id,{name:r.upgrade?.name||r.name,amount:r.upgrade?.amount??null,minutes:r.upgrade?.minutes??null});
-      }
-      for(const extra of existing?.customExtras||[])extras.set('custom-'+(++serial),{...extra});
-      top=[...eligible.keys()];
-      devices=[...items.values()].filter(isDevice);
-      products=[...items.values()].filter(i=>!isDevice(i));
-      brands=[...new Set(products.map(i=>i.brandName).filter(Boolean))];
-      shelf=products.length||!devices.length?'products':'device';brand='';expanded=false;
-      presets=sv.treatments.slice().sort((a,b)=>Number(!!b.selected)-Number(!!a.selected));
-      if(!presets.length && sv.id==='skin')presets.push({name:'Signature Facial'},{name:'Custom Facial'});
-      visit=existing?.visit||'';preset=existing?(presets.find(t=>t.id&&t.id===existing.visit)?.id||''):'';
+    items=new Map((vision.collection.byService[service.id]?.items||[]).filter(i=>!i.unavailable&&!i.outOfView).map(i=>[i.id,i]));
+    for(const ref of existing?.uses||[])if(!items.has(ref.id))items.set(ref.id,ref);
+    chosen=new Set(existing.uses.filter(r=>r.role!=='optional').map(r=>r.id));
+    eligible=new Map(service.inVision?host.addOnOptions({service:service.id}).map(i=>[i.id,i]):[]);
+    extras=new Map();
+    for(const r of existing?.uses||[])if(r.role==='optional'){
+      eligible.set(r.id,items.get(r.id)||r);
+      extras.set(r.id,{name:r.upgrade?.name||r.name,amount:r.upgrade?.amount??null,minutes:r.upgrade?.minutes??null});
     }
-    useService(first);
-    const heading=existing?'Edit service':'Add a service';
-    const familyPills=families.length>1?'<section class="md-families"><p class="md-label" id="md-family-label">Service family</p><div role="group" aria-labelledby="md-family-label">'+families.map(s=>'<button type="button" data-family="'+e(s.id)+'"'+(s.inVision?'':' class="is-new"')+'>'+(s.inVision?'':'<span aria-hidden="true">+ </span>')+e(s.name)+'</button>').join('')+'</div></section>':'';
-    const sheet=host.openSheet(heading,'<form class="md-form tm-inline-form md-add"><header><div><small data-eyebrow></small><h2>'+heading+'</h2></div>'+c.menuClose()+'</header>'+familyPills+
+    for(const extra of existing?.customExtras||[])extras.set('custom-'+(++serial),{...extra});
+    top=[...eligible.keys()];
+    devices=[...items.values()].filter(isDevice);
+    products=[...items.values()].filter(i=>!isDevice(i));
+    brands=[...new Set(products.map(i=>i.brandName).filter(Boolean))];
+    shelf=products.length||!devices.length?'products':'device';brand='';expanded=false;
+    presets=service.treatments.slice().sort((a,b)=>Number(!!b.selected)-Number(!!a.selected));
+    if(!presets.length && service.id==='skin')presets.push({name:'Signature Facial'},{name:'Custom Facial'});
+    visit=existing.visit||'';preset=presets.find(t=>t.id&&t.id===existing.visit)?.id||'';
+    const heading='Edit service';
+    const sheet=host.openSheet(heading,'<form class="md-form tm-inline-form md-add"><header><div><small data-eyebrow></small><h2>'+heading+'</h2></div>'+c.menuClose()+'</header>'+
       '<section class="md-quick"><p class="md-label">Quick add</p><div class="md-names" lang="en"></div><small class="md-preset-note" data-preset-note hidden></small></section>'+
       '<fieldset><legend>Treatment</legend><label>Name<input name="name" required maxlength="60" value="'+e(existing?.label||'')+'"></label>'+
       (existing?.seriesVisits>1?'<div class="md-types" aria-label="Visit type"><button type="button" data-series="1">Single visit</button><button type="button" data-series="3">Package / Series</button></div>':'')+
@@ -49,21 +37,15 @@
       '<div class="tm-terms"><div class="md-price"><label>Price per visit ($)<span class="md-money"><input type="number" name="amount" required min="0" max="10000000" step=".01" inputmode="decimal" aria-describedby="md-rate" value="'+(existing?.amount??'')+'"></span></label><small id="md-rate">Your local rate</small></div><label>Time per visit (min)<input type="number" name="minutes" required min="5" max="600" inputmode="numeric" value="'+(existing?.minutes??'')+'"></label></div>'+
       '<p class="md-net" data-net aria-live="polite"></p></fieldset>'+
       '<fieldset class="md-from"><legend>From your Services</legend><div class="md-cards"></div><div class="md-filters" aria-label="Filter by brand"></div><div class="md-picker-summary"><small aria-live="polite" data-selected-count></small><button type="button" data-expand-items hidden></button></div><div class="md-strip" role="group" aria-label="Products and devices"></div></fieldset>'+
-      (existing?'':'<section class="md-addon"><label class="md-switch"><input type="checkbox" role="switch" data-addon><span>Also offer as an add-on to other treatments</span></label><div class="tm-terms" data-addon-terms hidden><label>Add-on price ($)<input type="number" name="addonAmount" min="0" max="10000000" step=".01" inputmode="decimal"></label><label>Extra minutes (optional)<input type="number" name="addonMinutes" min="5" max="600" step="1" inputmode="numeric"></label></div></section>')+
       '<details class="md-enhancements"><summary>Optional enhancements</summary><div class="md-grid"></div><div class="md-chips"></div><div class="md-extra-editor"></div><label class="md-share"><input type="checkbox" role="switch"> Show as shared menu enhancements</label></details>'+
-      '<div data-family-note></div>'+
-      '<footer><button type="submit" class="tm-quick-add"></button></footer>'+(existing?'<button type="button" class="mmv-text" data-details>More treatment options</button>':'')+'</form>',true);
+      '<footer><button type="submit" class="tm-quick-add"></button></footer><button type="button" class="mmv-text" data-details>More treatment options</button></form>',true);
     const form=sheet.querySelector('form'),field=name=>form.elements.namedItem(name),box=sel=>form.querySelector(sel);
-    if(!existing)root.MMEmber.controlHint(host,'first-treatment','This saves the treatment, price and visit time to My Menu. You can edit them later.',box('button[type="submit"]'),box('footer'));
     function renderFamily(){
       box('[data-eyebrow]').textContent='My Menu · '+service.name;
-      for(const b of form.querySelectorAll('[data-family]'))b.setAttribute('aria-pressed',String(b.dataset.family===service.id));
       box('.md-names').innerHTML=presets.map(t=>'<button type="button" data-name="'+e(t.name)+'" data-visit="'+e(t.id||'')+'" aria-pressed="'+(!!t.id&&preset===t.id)+'"><i>'+c.pic(t.id?t:service)+'</i><span>'+soft(e(t.name))+'</span></button>').join('');
       box('.md-quick').hidden=!presets.length;
       const note=presets.find(t=>t.id&&t.id===preset)?.note||'';
       box('[data-preset-note]').textContent=note;box('[data-preset-note]').hidden=!note;
-      // A family not in her vision joins it when she saves: Ember says what that connects.
-      box('[data-family-note]').innerHTML=service.inVision?'':'<p class="mm-control-hint md-family-note"><span>'+e(service.name+' joins your vision as Opening when you add this. Its supplies show in Money and its safety habits in My Milestone. Your state board says what your license covers.')+'</span></p>';
     }
     function renderVisit(){
       for(const b of form.querySelectorAll('[data-series]'))b.setAttribute('aria-pressed',String((visits>1)===(b.dataset.series==='3')));
@@ -88,8 +70,7 @@
         net.append(source);
       }
       renderCards(p);
-      const submit=box('footer button');
-      submit.textContent=existing?'Save changes':'Add to menu'+(p.perVisit!==null?' · '+c.money(p.perVisit):'');
+      box('footer button').textContent='Save changes';
     }
     function renderCards(p=preview()){
       const cards=box('.md-cards');
@@ -161,14 +142,6 @@
       }else addExtra(id,eligible.get(id).name);
       [...form.querySelectorAll('[data-extra]')].find(b=>b.dataset.extra===id)?.focus({preventScroll:true});
     }
-    function switchFamily(id){
-      const sv=families.find(s=>s.id===id);if(!sv||sv.id===service.id)return;
-      // A treatment picked from the other family's quick add is left behind whole: its name, price and time.
-      if(preset&&field('name').value.trim()===presets.find(t=>t.id===preset)?.name)for(const n of ['name','amount','minutes'])field(n).value='';
-      for(const panel of editors.values())panel.remove();editors.clear();previousBase.clear();
-      useService(sv);renderFamily();renderItems();renderExtras();renderNet();
-      box('[data-family="'+id+'"]')?.focus({preventScroll:true});
-    }
     function usePreset(b){
       const t=presets.find(x=>x.id&&x.id===b.dataset.visit);
       visit=t?t.id:'';preset=visit;field('name').value=b.dataset.name;
@@ -179,8 +152,7 @@
     }
     form.addEventListener('click',event=>{
       const b=event.target.closest('button');if(!b)return;
-      if(b.dataset.family)switchFamily(b.dataset.family);
-      else if(b.hasAttribute('data-name'))usePreset(b);
+      if(b.hasAttribute('data-name'))usePreset(b);
       else if(b.hasAttribute('data-details')){host.closeThen(sheet,()=>onDetails());}
       else if(b.dataset.series){visits=Number(b.dataset.series);renderVisit();}
       else if(b.dataset.shelf){shelf=b.dataset.shelf;brand='';expanded=false;renderItems();box('.md-strip')?.scrollIntoView?.({block:'nearest'});}
@@ -193,34 +165,22 @@
       if(ev.target===field('name')&&preset&&field('name').value.trim()!==presets.find(t=>t.id===preset)?.name){preset='';renderFamily();}
       if(ev.target===field('amount')||ev.target===field('minutes'))renderNet();
     });
-    const addonBox=box('[data-addon]');
-    if(addonBox)addonBox.onchange=()=>{addOn=addonBox.checked;box('[data-addon-terms]').hidden=!addOn;field('addonAmount').required=addOn;if(addOn)field('addonAmount').focus();};
     box('.md-share input').onchange=ev=>{share=ev.target.checked;};
     form.onsubmit=ev=>{
       ev.preventDefault();if(!host.canWrite())return;
       const name=field('name').value.trim();if(!name){field('name').focus();return;}
-      const current=host.guide().vision,joins=!service.inVision;
-      const stillThere=joins?current.services.some(s=>s.id===service.id):current.services.some(s=>s.id===service.id&&s.inVision);
-      if(!stillThere || current.myMenu.locked || existing && JSON.stringify(host.offeringState(existing.id))!==initial){host.toast('Your menu changed. Reopen this treatment.');return;}
+      const current=host.guide().vision;
+      if (!current.services.some(s=>s.id===service.id && s.inVision) || current.myMenu.locked || JSON.stringify(host.offeringState(existing.id))!==initial) {
+        host.toast('Your menu changed. Reopen this treatment.');return;
+      }
       const uses=[...chosen], upgrades=[],customExtras=[];
       for(const [id,x] of extras){if(id.startsWith('custom-'))customExtras.push(x);else{uses.push(id);upgrades.push({use:id,...x});}}
       if(uses.length>24){host.toast('Choose up to 24 products and devices per treatment.');return;}
-      if(addOn&&field('addonAmount').value===''){field('addonAmount').focus();return;}
       const patch={name,visit,service:service.id,kind:'treatment',amount:field('amount').valueAsNumber,minutes:field('minutes').valueAsNumber,seriesVisits:visits===1?1:field('visits').valueAsNumber,uses,upgrades,customExtras,sharedExtras:share??(extras.size>=4?true:null),status:'ready'};
-      if(existing)patch.id=existing.id;else patch.approaches=service.approaches.chosen;
-      const before=new Set(vision.offerings.map(o=>o.id)),day=host.today();
-      const result=host.change(p=>{
-        // A new family joins her vision as Opening, then the treatment (and its add-on) are saved: one change.
-        if(joins)p=host.G.setIntent(p,host.knowledge,service.id,'open',day);
-        p=host.G.setOffering(p,host.knowledge,patch,day);
-        if(addOn)p=host.G.setOffering(p,host.knowledge,{service:service.id,kind:'enhancement',name,approaches:patch.approaches,uses:[...chosen].filter(id=>!isDevice(items.get(id)||{})),amount:field('addonAmount').valueAsNumber,minutes:field('addonMinutes').value||null,status:'ready'},day);
-        return p;
-      },true).vision;
-      const fresh=result.offerings.filter(o=>!before.has(o.id));
-      const saved=existing?result.offerings.find(o=>o.id===existing.id):fresh.find(o=>o.kind==='treatment'&&o.label===name);
+      patch.id=existing.id;
+      const result=host.change(p=>host.G.setOffering(p,host.knowledge,patch,host.today()),true).vision;
+      const saved=result.offerings.find(o=>o.id===existing.id);
       if(!saved){host.toast('Could not save this treatment. Check your menu and try again.');return;}
-      if(addOn&&!fresh.some(o=>o.kind==='enhancement'))host.toast('Saved the treatment. The add-on did not fit: your menu holds up to 24 items.');
-      if(!existing)root.MMEmber.learn(host,'first-treatment');
       host.closeThen(sheet,()=>onSave(saved.id));
     };
     renderFamily();renderVisit();renderItems();renderExtras();renderNet();const title=form.querySelector('h2');title.tabIndex=-1;title.focus({preventScroll:true});

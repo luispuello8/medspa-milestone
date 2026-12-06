@@ -72,6 +72,16 @@ test('her prices by treatment are never rewritten by an offering', () => {
   assert.equal(G.build(input(p)).vision.pricing.items.find(x => x.key === 'trt:hydrating').amount, 120);
 });
 
+test('zero added minutes means during the visit and survives reopening the plan', () => {
+  let p = G.setOffering(collected(), K, {name:'Mask', service:'skin', kind:'enhancement', minutes:0}, D);
+  const reopen = p => G.normalize(JSON.parse(JSON.stringify(p)));
+  assert.equal(one(reopen(p), 'off:1').minutes, 0);
+  p = G.setOffering(p, K, {id:'off:1', minutes:null}, D);
+  assert.equal(one(reopen(p), 'off:1').minutes, null);
+  p = G.setOffering(p, K, {name:'Facial', service:'skin', kind:'treatment', minutes:0}, D);
+  assert.equal(one(reopen(p), 'off:2').minutes, null);
+});
+
 test('a package of her offerings: quantities, no package inside a package, no self-reference, unknown parts dropped', () => {
   let p = facial(collected());
   p = G.setOffering(p, K, { name: 'LED boost', service: 'skin', kind: 'enhancement', minutes: 15, amount: 35 }, D);

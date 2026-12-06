@@ -338,7 +338,7 @@
     var o = options || {}, accepted = false, resolved = false, opener = document.activeElement;
     var wrap = openLayer('sheet', o.title || 'Review change',
       '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body mmv-confirm-body">' +
-      '<p class="mmv-confirm-kicker">Your vision</p><h2>' + esc(o.title || 'Review change') + '</h2>' +
+      '<p class="mmv-confirm-kicker">' + esc(o.kicker || 'Your vision') + '</p><h2>' + esc(o.title || 'Review change') + '</h2>' +
       '<p class="mmv-confirm-message">' + esc(o.message || '') + '</p>' +
       '<div class="mmv-confirm-actions"><button type="button" class="c-btn" data-mm-confirm="yes">' + esc(o.acceptLabel || 'Continue') + '</button>' +
       '<button type="button" class="c-btn is-quiet" data-mm-confirm="no">' + esc(o.cancelLabel || 'Keep as is') + '</button></div></div>', 'mmv-confirm');

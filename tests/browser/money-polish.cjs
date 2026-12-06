@@ -93,15 +93,22 @@ async function check(browser, width, fixture, motion) {
     assert.match(await money.locator('.ml-cta').innerText(),/Like these numbers\?/);
     const price=page.locator('[data-pf=amount][data-offer="off:1"]');
     await price.fill('95');
-    assert.equal(await save.innerText(),'Save changes to My Menu →');
+    assert.equal(await save.innerText(),'Review changes in My Menu →');
     assert.match(await page.locator('[data-leaves-for="off:1"]').innerText(),/Leaves \$85/);
     await save.click();
+    await page.locator('[data-mm-confirm=yes]').waitFor();
+    assert.equal(await page.locator('nav [aria-current=page]').getAttribute('data-v'),'myMenu');
+    assert.equal(await page.evaluate(()=>MMCompanionHost.guide().vision.offerings.find(o=>o.id==='off:1').amount),65);
+    await page.locator('[data-mm-confirm=yes]').click();
     await page.waitForFunction(()=>MMCompanionHost.guide().vision.offerings.find(o=>o.id==='off:1').amount===95);
     assert.match(await page.locator('.mm-toast').innerText(),/My Menu updated with new prices & times/);
-    assert.equal(await page.locator('#pf-save').innerText(),'Synced with My Menu ✓');
+
     // Undo restores $65.
     await page.locator('.mm-toast').getByRole('button',{name:'Undo'}).click();
     await page.waitForFunction(()=>MMCompanionHost.guide().vision.offerings.find(o=>o.id==='off:1').amount===65);
+    await page.locator('nav [data-v=money]').click();
+    await page.locator('[data-cx=moneyTab][data-id=profits], .ml-tabs [data-id=profits]').first().click();
+    assert.equal(await page.locator('#pf-save').innerText(),'Synced with My Menu ✓');
     assert.equal(await page.locator('[data-pf=amount][data-offer="off:1"]').inputValue(),'65');
     // The slider rolls the profit; at the end it shows the engine's figure.
     await page.locator('#pf-range').fill('20');

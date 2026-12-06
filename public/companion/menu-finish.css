@@ -239,3 +239,48 @@
 .md-add .md-names button[data-name]>i{width:30px;height:30px;flex:0 0 30px}
 .md-add .md-names button[data-name][aria-pressed=true]:after{left:23px}
 .md-add .md-names button[data-name] span{overflow-wrap:normal}
+
+/* Multi-select drawer and the owner's read-only menu lines in Vision. */
+.mq-batch [hidden],.mq-detail [hidden]{display:none!important}
+.mq-batch>*{min-width:0}
+.md-add.mq-batch .md-names{grid-template-columns:repeat(2,minmax(0,1fr))}
+.md-add.mq-batch .md-names button[data-name] span{min-width:0;overflow-wrap:anywhere;hyphens:manual}
+.md-add .mq-family{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%}
+.md-add .md-families .mq-rail{flex:1;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;gap:6px;padding:3px}
+.md-add .mq-family button{flex:none;white-space:nowrap;min-height:44px}
+.md-add .mq-filter-list{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0}
+.mq-batch h3,.mq-detail h3{margin:0;color:#334b3d;font:500 1.18rem/1.35 var(--serif)}
+.mq-section-head,.mq-grid button,.mq-vision-items li{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mq-section-head button,.mq-batch [data-more],.mq-batch [data-custom-extra],.mq-batch [data-as-extra],.mq-vision-items button{min-height:44px}
+.md-form.mq-batch fieldset[data-record]{position:relative;min-width:0;padding:12px 14px 8px;margin:10px 0 0;border:1px solid #ded7cb;border-radius:16px;background:#fffcf7}
+.mq-batch .mq-remove{position:absolute;top:4px;right:2px;height:40px;width:40px;border:0;background:transparent;color:#4f5c50;font-size:1.35rem}
+.mq-batch .tm-terms label,.mq-detail .tm-terms label{min-width:0}
+.mq-batch input,.mq-detail input{width:100%;min-width:0}
+.mq-batch .mq-uses label{display:flex;align-items:center;gap:8px;min-height:40px;font-size:.88rem}
+.mq-batch .mq-uses input{width:18px;height:18px;flex:none}
+.mq-uses summary,.mq-sources summary,.mq-linked summary{color:#395643;cursor:pointer;font:600 .82rem/1.4 var(--sans);padding:9px 0;overflow-wrap:anywhere}
+.mq-uses summary span,.mq-sources li{font-weight:400}
+.mq-batch .md-net{font-size:.85rem}
+.mq-batch .md-net a,.mq-sources a{color:inherit;font-size:.77rem}
+.mq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.mq-grid button,.mq-summary button,.mq-times button{min-height:44px;padding:9px 11px;border:1px solid #cfc8ba;border-radius:12px;background:#fffdf8;color:#384b3c;text-align:left}
+.mq-grid button[aria-pressed=true],.mq-times button[aria-pressed=true]{background:#e3eddf;border-color:#789178}
+.mq-grid button strong,.mq-grid button small,.mq-vision-items strong,.mq-vision-items small,.mq-batch .md-names small{display:block;overflow-wrap:anywhere}
+.mq-grid button small,.mq-batch .md-names small,.mq-vision-items small{font:400 .78rem/1.45 var(--sans);color:#565f54}
+.mq-times,.mq-summary{display:flex;flex-wrap:wrap;gap:6px}
+.mq-times button,.mq-summary button{min-height:40px}
+.mq-linked{margin-top:4px}
+.mq-linked ul,.mq-vision-items ul{padding:0;list-style:none}
+.mq-vision-items{margin:12px 0 0}
+.mq-vision-items h4{margin:0;font:600 .82rem var(--sans);color:#415548}
+.mq-vision-items ul{margin:4px 0}
+.mq-vision-items li{padding:9px 0;border-top:1px solid #ddd8ce;line-height:1.4}
+.mq-vision-items li>div{min-width:0}
+.mq-vision-items button{flex:0 0 auto;max-width:9em;white-space:normal}
+.mq-batch footer button[aria-disabled=true]{background:#d7dfd1;color:#364637}
+.md-form.mq-detail .mq-products{min-width:0}
+.md-form.mq-detail label.mq-product{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;min-height:44px;border:1px solid #ded8ca;border-radius:10px}
+.md-form.mq-detail .mq-product:has(input:checked){background:#e9efe5;border-color:#84977e}
+.md-form.mq-detail .mq-product span{min-width:0}
+.md-form.mq-detail .mq-product strong,.md-form.mq-detail .mq-product small{display:block;overflow-wrap:anywhere}
+.md-form.mq-detail .mq-product input[type=radio]{flex:none;width:18px;height:18px;min-height:0;margin:0;accent-color:#41634a}

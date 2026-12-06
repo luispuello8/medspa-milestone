@@ -209,8 +209,8 @@
     settle();
     return '<section><div class="ml-summary" id="pf-hero">'+profitsHero(pf)+'</div><h3 class="pf-title">Your services</h3>'+cards+mix+slider+save+ui.review(g.money.review,'profits',g)+(g.vision.myMenu.locked?ui.practiceLink(g):'')+'</section>';
   }
-  const saveNote=pf=>pf.changes.length?'Your new prices and times stay here until you save them.':'Play with price and time. My Menu changes only when you save.';
-  const saveLabel=pf=>pf.changes.length?'Save changes to My Menu →':'Synced with My Menu ✓';
+  const saveNote=pf=>pf.changes.length?'Your new prices and times stay here until you save them.':'Try a price or time here. Save it in My Menu.';
+  const saveLabel=pf=>pf.changes.length?'Review changes in My Menu →':'Synced with My Menu ✓';
   // Live: the sandbox repaints its figures without redrawing the inputs she is using.
   function repaint(){
     const pf=profitsData(ui.guide()), hero=document.getElementById('pf-hero');
@@ -237,9 +237,25 @@
     if(!ui.host.canWrite())return;
     const pf=profitsData(ui.guide());
     if(!pf.changes.length)return;
-    if(!ui.undoable('My Menu updated with new prices & times',p=>ui.G.saveProfits(p,ui.K,pf.changes,ui.host.today())))return;
-    sandbox.edits={};
-    ui.host.refresh();
+    const before=pf.changes.map(ch=>JSON.stringify(ui.host.offeringState(ch.id)));
+    const summary=pf.changes.map(ch=>{
+      const row=pf.treatments.find(r=>r.id===ch.id);
+      return row.name+' · '+[ch.amount!=null?currency(ch.amount):'',ch.minutes!=null?ch.minutes+' min':''].filter(Boolean).join(' · ');
+    }).join('. ');
+    ui.host.showTab('myMenu',()=>{
+      const locked=ui.guide().vision.myMenu.locked;
+      ui.host.confirmSheet({kicker:'My Menu',title:'Save changes to My Menu?',message:summary,
+        acceptLabel:locked?'Update and relock menu':'Save menu changes',cancelLabel:'Back to Profits'},accepted=>{
+        if(!accepted){ui.host.showTab('money');return;}
+        if(!ui.host.canWrite() || ui.guide().vision.myMenu.locked!==locked ||
+           pf.changes.some((ch,i)=>JSON.stringify(ui.host.offeringState(ch.id))!==before[i])){
+          ui.host.toast('Your menu changed. Review these prices again in Profits.');return;
+        }
+        if(ui.undoable('My Menu updated with new prices & times',p=>ui.G.saveProfits(p,ui.K,pf.changes,ui.host.today()))){
+          sandbox.edits={};ui.host.refresh();
+        }
+      });
+    });
   };
   /* "I own this": a room or device purchase moves to You already own, at $0 needed. Undo puts it back. It records the
      purchase as hers (the plan's purchase record); her Foundation answers are not rewritten. */

@@ -629,7 +629,7 @@ layer.addEventListener('click',ev=>{
     });return;
    }
    if(cmd==='draft-facial'){
-    root.MMFacialDraft.open(host,{service:'skin',kind:'treatment',backLabel:'Back to collection',onSave:()=>host.closeThen(sheet,()=>host.showTab('myMenu'))});return;
+    host.closeThen(sheet,()=>{host.keep('menu:add','skin');enterMyMenu()});return;
    }
    if(cmd==='collection-category'||cmd==='collection-layout'){
     if(cmd==='collection-category'){shelfState.category=id;shelfState.batch=1;}
@@ -701,6 +701,7 @@ layer.addEventListener('click',ev=>{
   else paint('celebrate','',false);
   root.scrollTo?.(0,0);return;
  }
+ if(cmd==='menu-edit-from-vision'){host.keep('menu:edit',id);enterMyMenu();return}
  if(cmd==='ceremony-menu'||cmd==='review-menu'||cmd==='open-menu'){enterMyMenu();return}
  if(cmd==='ceremony-stay'){paint('offerings','',true);revealVision();return}
  if(cmd==='review-requirements'){exitWorkspace(()=>host.visionRequirements(id));return}
@@ -791,6 +792,10 @@ layer.addEventListener('click',ev=>{
  }
  if(stage==='myMenu' && treatmentMenu.act(cmd,M.vision(),redraw,b))return;
  if(cmd==='vision-pick'){host.keep('menu:return',b.dataset.offering);host.showVisionPick(id);return}
+ if(stage!=='myMenu' && ['customize-idea','new-offering','edit-offering'].includes(cmd)){
+  if(cmd==='edit-offering')host.keep('menu:edit',id);
+  enterMyMenu();return;
+ }
  if(cmd==='customize-idea'){
   const idea=M.vision().services.filter(s=>s.inVision).flatMap(s=>host.menuSuggestions(s.id)).find(i=>i.id===id);
   if(idea)root.MMFacialDraft.open(host,{id:idea.accepted||undefined,service:idea.service,kind:idea.kind,idea:idea.accepted?undefined:idea,onSave:redraw});
@@ -1216,6 +1221,10 @@ else if(v.saved&&(!resume||resume==='welcome'||resume==='celebrate'||resume==='r
 else if(stages.includes(resume)&&resume!=='celebrate')paint(resume,remembered);
 else paint(workspace?'define':'welcome','');
 if(entry==='myMenu'){
+ const edit=host.recall('menu:edit'), add=host.recall('menu:add');
+ host.keep('menu:edit',null);host.keep('menu:add',null);
+ if(edit && v.saved)treatmentMenu.editItem(edit,redraw);
+ else if(add && v.saved && !v.myMenu.locked)treatmentMenu.act('menu-add-service',v,redraw,{dataset:{vId:add}});
  const target=host.recall('menu:return');
  if(target){
   host.keep('menu:return',null);

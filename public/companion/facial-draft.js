@@ -54,12 +54,23 @@
       if(finished)return '<li class="fa-done-row" title="'+c.e(b.name)+'">'+body+'</li>';
       return '<li class="fa-swipe" title="'+c.e(b.name)+'">'+swipeContent(c,b.part+'|'+b.id,b.name,body,'remove-vision-maker')+'</li>';
     }
+    function menuRows(service) {
+      const rows=(vision.offerings || []).filter(o=>o.service===service && ['treatment','enhancement'].includes(o.kind));
+      if (!rows.length) return '';
+      return '<section class="mq-vision-items"><h4>From My Menu</h4><ul>'+rows.map(o=>{
+        const terms=[kinds[o.kind],o.amount!=null?c.money(o.amount):'Price to set',
+          o.minutes===0?'During visit':o.minutes!=null?o.minutes+' min':'Time to set'];
+        const links=o.uses.map(i=>[i.brandName,i.name||i.id].filter(Boolean).join(' · ')+(i.missing?' · Missing from Vision':''));
+        return '<li><div><strong>'+c.e(o.label)+'</strong><small>'+c.e(terms.join(' · '))+'</small>'+
+          (links.length?'<small>'+c.e(links.join(' / '))+'</small>':'')+'</div><button type="button" class="mmv-text" data-v-action="menu-edit-from-vision" data-v-id="'+c.e(o.id)+'" aria-label="Edit '+c.e(o.label)+' in My Menu">Edit in My Menu</button></li>';
+      }).join('')+'</ul></section>';
+    }
     const blocks=world.map(({service:s,items,makers=[],deviceDecision=''})=>{
       const penNote=deviceDecision?'<p class="fa-world-empty">'+c.e(deviceDecision)+'</p>':'';
       const choices=s.treatments.filter(t=>t.selected).map(t=>t.name);
       const intent={open:'Opening with',considering:'Considering',later:'For later'}[s.intent];
       if(finished)return '<section class="fa-world fa-world-done" data-world="'+c.e(s.id)+'"><div class="fa-done-head">'+c.pic(s)+'<span><small'+(s.intent==='later'?' class="fa-later"':'')+'>'+c.e(intent||'In my vision')+'</small><strong>'+c.e(s.name)+'</strong>'+(choices.length?'<em>'+c.e(choices.join(' · '))+'</em>':'')+'</span>'+(locked?'':'<button type="button" class="mm-adjust" data-v-action="adjust-service" data-v-id="'+c.e(s.id)+'" aria-label="Adjust '+c.e(s.name)+'">Adjust</button>')+'</div>'+
-        penNote+(items.length||makers.length?'<ul class="fa-world-items">'+items.map(p=>pickRow(p,s.id)).join('')+makers.map(makerRow).join('')+'</ul>':'')+'</section>';
+        penNote+(items.length||makers.length?'<ul class="fa-world-items">'+items.map(p=>pickRow(p,s.id)).join('')+makers.map(makerRow).join('')+'</ul>':'')+menuRows(s.id)+'</section>';
       const body='<button type="button" class="fa-service-summary" data-v-action="status" data-v-id="'+c.e(s.id)+'" aria-label="'+c.e(s.name+': '+(intent||'')+'. Change')+'">'+c.pic(s)+'<span><strong>'+c.e(s.name)+'</strong><small>'+(s.intent==='later'?'<b class="fa-later">For later</b> ':'')+c.e([s.intent==='later'?'':intent,...choices].filter(Boolean).join(' · '))+'</small></span><span class="fa-cart-edit">Change</span></button>';
       return '<section class="fa-world" data-world="'+c.e(s.id)+'"><div class="fa-swipe fa-service-pick">'+swipeContent(c,s.id,s.name,body,'remove-vision-service')+'</div>'+
         penNote+(items.length||makers.length?'<ul class="fa-world-items">'+items.map(p=>pickRow(p,s.id)).join('')+makers.map(makerRow).join('')+'</ul>':penNote?'':'<p class="fa-world-empty">'+c.e(s.needs?'What it takes: '+s.needs:'Nothing chosen for '+s.name.toLowerCase()+' yet.')+'</p>')+
@@ -95,7 +106,7 @@
       function group(intent,label){
         const rows=world.filter(w=>w.service.intent===intent);
         if(!rows.length)return '';
-        return '<section class="vf-group"><h2>'+label+'</h2>'+rows.map(({service,items,makers=[],deviceDecision})=>'<section data-world="'+e(service.id)+'"><h3>'+e(service.name)+'</h3>'+service.treatments.filter(t=>t.selected).map(t=>'<p>'+e(t.name)+'</p>').join('')+(deviceDecision?'<p>'+e(deviceDecision)+'</p>':'')+picks(items,makers,service.id)+'</section>').join('')+'</section>';
+        return '<section class="vf-group"><h2>'+label+'</h2>'+rows.map(({service,items,makers=[],deviceDecision})=>'<section data-world="'+e(service.id)+'"><h3>'+e(service.name)+'</h3>'+service.treatments.filter(t=>t.selected).map(t=>'<p>'+e(t.name)+'</p>').join('')+(deviceDecision?'<p>'+e(deviceDecision)+'</p>':'')+picks(items,makers,service.id)+menuRows(service.id)+'</section>').join('')+'</section>';
       }
       return '<div class="mmv-content vf-wrap vf-complete"><div class="vf-binding"><article class="vf-paper"><header class="vf-cover">'+(state.practiceName?'<small>'+e(state.practiceName)+'</small>':'')+'<p>'+state.candle+'Candle 01 · Lit</p><h1>My service vision</h1></header><div class="vf-unlock-row">'+seal+'</div><div class="vf-copy">'+group('open','Opening with')+'<div class="vf-future">'+group('considering','Considering')+group('later','For later')+'</div>'+(other.length?'<section class="vf-group"><h2>Other selections</h2>'+picks(other,[],'')+'</section>':'')+'<div class="vf-seal">'+state.candle+'</div></div></article></div>'+notes+'<button type="button" class="mm-menu-forward vf-menu" data-v-action="review-menu"><img src="/images/ember/default.svg" width="32" height="32" alt="">My Menu</button></div>';
     }
@@ -118,7 +129,7 @@
   function open(host,{service,kind,id,idea,starter,focusPrice=false,backLabel='Back to menu',onSave}){
     const e=host.esc,vision=host.guide().vision,ui=root.MMCompanionUI.create(host);
     const existing=vision.offerings.find(o=>o.id===id), initialState=id?host.offeringState(id):null;
-    if(id && !initialState)return;
+    if(!host.canWrite() || vision.myMenu.locked || (id && !initialState))return;
     const group=vision.services.find(s=>s.id===service);
     if(!group?.inVision || !kinds[kind])return;
     const pack=kind==='package',bundle=kind==='bundle',composite=pack||bundle,label=kinds[kind].toLowerCase();
@@ -154,7 +165,7 @@
       '<form id="'+fid+'"><label class="fa-field">'+kinds[kind]+' name<input name="name" maxlength="60" placeholder="'+e(existing?.label||(service==='skin' && kind==='treatment'?'e.g. Signature Hydrating Facial':'Give it a name'))+'" value="'+e(initialState?.name||idea?.name||starter?.name||'')+'"'+(id?'':' required')+'></label>'+
       /* Price and time sit with the name, so she sets them beside the preview without scrolling past her products (Build 44). */
       typeField+'<div class="fa-pair">'+'<label class="fa-field">'+(pack?'Package price ($)':'Client price ($)')+'<input name="amount" type="number" min="0" max="10000000" step=".01" value="'+(existing?.amount??starter?.amount??'')+'"></label>'+
-      '<label class="fa-field">Visit length (minutes)<input name="minutes" type="number" min="5" max="600" step="1" value="'+(existing?.minutes??starter?.minutes??'')+'"></label></div>'+
+      '<label class="fa-field">'+(kind==='enhancement'?'Added time (minutes)':'Visit length (minutes)')+'<input name="minutes" type="number" min="'+(kind==='enhancement'?0:5)+'" max="600" step="1" value="'+(existing?.minutes??starter?.minutes??'')+'"></label></div>'+
       '<div class="fa-group" role="group" aria-labelledby="'+fid+'-l"><div class="fa-group-head"><span class="fa-legend" id="'+fid+'-l">'+ (pack?'Services in this package':bundle?'Service and upgrades in this visit':'From My Vision')+'</span>'+
       (options.some(o=>o.item && ui.visualLabel(o.item)==='Illustration only')?'<small class="fa-pick-caption">Pictures show the type of product</small>':'')+
       (allowUpgrades?'<button type="button" class="fa-quick" data-shelf-add>+ Add an add-on</button>':'')+'</div>'+
@@ -252,7 +263,7 @@
       for(const b of box.children)b.setAttribute('aria-pressed',String(b===picked));
       input.dispatchEvent(new Event('input',{bubbles:true}));
     });
-    const current=()=>host.canWrite() && (!id || JSON.stringify(host.offeringState(id))===JSON.stringify(initialState));
+    const current=()=>host.canWrite() && !host.guide().vision.myMenu.locked && (!id || JSON.stringify(host.offeringState(id))===JSON.stringify(initialState));
     function finish(message){host.toast(message);host.closeThen(sheet,onSave||(()=>{}));}
     /* The preview is live beside the form, so Save is the one step (it was Preview, then Save). */
     function commit(){

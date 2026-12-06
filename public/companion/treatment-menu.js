@@ -94,6 +94,7 @@
         '<div class="tm-card-line"><h3>'+title+'</h3>'+(o.amount!=null?'<i aria-hidden="true"></i><strong>'+c.money(o.seriesAmount??o.amount)+'</strong>':'')+'</div>'+
         '<div class="tm-card-rest"><div>'+(facts?'<p class="tm-card-meta">'+facts+'</p>':'')+
         (composite?'':tags(o.uses.filter(r=>r.role!=='optional'),o.service))+
+        (owner && o.uses.length?'<details class="mq-linked"><summary>Linked products &amp; devices</summary><ul>'+o.uses.map(i=>'<li>'+c.e([i.brandName,i.name||i.id].filter(Boolean).join(' · '))+(i.missing?' · Missing from Vision':'')+'</li>').join('')+'</ul></details>':'')+
         (parts?'<p class="tm-card-parts">'+parts+'</p>':'')+extras+
         (flags?'<p class="tm-card-flags">'+flags+'</p>':'')+'</div>'+(owner?'<span class="tm-card-tools">'+edit+grip+'</span>':'')+'</div></div></article>';
     }
@@ -250,47 +251,34 @@
         ? '<button type="button" class="cx-button primary" data-v-action="'+(choices.length===1?'menu-add-service':'menu-pick-service')+'" data-v-id="'+(choices.length===1?c.e(choices[0].id):'')+'">Price my first treatment</button>' : '';
       return '<aside class="mm-menu-receipt"><strong>Your vision is saved · '+qty(services.length,'service')+'</strong><span>'+services.map(s=>c.e(s.name)).join(' · ')+'</span><small>'+qty(snap.products,'product')+' and '+qty(snap.devices,'device')+' carried over.</small><p>'+(firstTreatment?'Give your first treatment a price and visit time. Money will use that price when you lock your menu.':'Review your treatments, then lock your menu to see what each visit leaves after supplies.')+'</p>'+start+'<button class="mmv-text" type="button" data-v-action="edit-review-services">Back to Services</button></aside>'+view;
     }
-    function inlineEditor(button,vision,redraw,existing){
-      const service=options(vision).find(s=>s.id===(existing?.service||button.dataset.vId));
+    function inlineEditor(vision,redraw,existing){
+      if (!existing) return;
+      const service=options(vision).find(s=>s.id===existing.service);
       if(service)root.MMMenuDrawer.open(host,c,vision,service,existing,id=>{justAdded=id;redraw();settle(root.document);},()=>onEdit({service:service.id,kind:"treatment",id:existing.id}));
     }
-    function addOnChoices(vision){
-      return options(vision).flatMap(service=>{
-        const used=new Set(vision.offerings.filter(o=>o.kind==='enhancement'&&o.service===service.id).flatMap(o=>o.uses.map(ref=>ref.id)));
-        return host.addOnOptions({service:service.id}).filter(item=>!used.has(item.id)).map(item=>({service,item}));
-      });
+    function addItems(vision, service, redraw, extrasOnly=false) {
+      if (!service) return;
+      root.MMMenuQuickAdd.open(host,c,vision,service,id=>{
+        justAdded=id;
+        redraw();
+        settle(root.document);
+      },extrasOnly);
     }
-    function addExtra(vision,redraw){
-      if(vision.myMenu.locked || !host.canWrite())return;
-      const e=c.e,choices=addOnChoices(vision);
-      const sheet=host.openSheet('Add an add-on','<div class="tm-add">'+c.menuClose()+'<h2>Add an add-on</h2><div data-extra-body></div></div>',true);
-      const body=sheet.querySelector('[data-extra-body]');
-      function showChoices(){
-        body.innerHTML=choices.length?choices.map(({service,item},i)=>'<button type="button" class="tm-route" data-extra-index="'+i+'">'+c.pic(item)+'<span><strong>'+e(item.name)+'</strong><small>'+e([service.name,item.brandName].filter(Boolean).join(' · '))+'</small></span></button>').join(''):
-          '<p>No more add-ons from your vision.</p><button type="button" class="mmv-text" data-to-vision>Open my vision</button>';
-      }
-      showChoices();
-      body.addEventListener('click',ev=>{
-        if(ev.target.closest('[data-to-vision]')){host.closeThen(sheet,()=>host.showTab('services'));return}
-        if(ev.target.closest('[data-back]')){showChoices();body.querySelector('button')?.focus();return}
-        const button=ev.target.closest('[data-extra-index]');if(!button)return;
-        const {service,item}=choices[Number(button.dataset.extraIndex)];
-        body.innerHTML='<form class="md-form"><button type="button" class="mmv-text" data-back>Back to add-ons</button><label>Menu name<input name="name" required maxlength="60" value="'+e(item.name)+'"></label><div class="tm-terms"><label>Add-on price ($)<input name="amount" type="number" min="0" max="10000000" step=".01" required></label><label>Extra minutes (optional)<input name="minutes" type="number" min="5" max="600" step="1"></label></div><button class="tm-quick-add" type="submit">Add to menu</button></form>';
-        const form=body.querySelector('form');form.elements.amount.focus();
-        form.onsubmit=event=>{
-          event.preventDefault();const fresh=host.guide().vision,name=form.elements.name.value.trim();
-          if(!name){form.elements.name.focus();return}
-          if(!host.canWrite()||fresh.myMenu.locked||!addOnChoices(fresh).some(choice=>choice.service.id===service.id&&choice.item.id===item.id)){
-            host.toast('Your add-on choices changed. Reopen Add-ons.');return;
-          }
-          const previous=new Set(fresh.offerings.map(o=>o.id));
-          const patch={service:service.id,kind:'enhancement',name,status:'ready',uses:[item.id],amount:form.elements.amount.valueAsNumber,minutes:form.elements.minutes.value||null};
-          const after=host.change(p=>host.G.setOffering(p,host.knowledge,patch,host.today()),true).vision;
-          const saved=after.offerings.find(o=>!previous.has(o.id)&&o.kind==='enhancement'&&o.uses.some(r=>r.id===item.id));
-          if(!saved){host.toast('Could not save this add-on. Check your menu.');return}
-          form.querySelector('[type=submit]').disabled=true;
-          host.closeThen(sheet,()=>{justAdded=saved.id;redraw();settle(root.document)});
-        };
+    function editItem(id, redraw) {
+      const open=()=>{
+        const vision=host.guide().vision, item=vision.offerings.find(o=>o.id===id);
+        if (!item || vision.myMenu.locked || !host.canWrite()) return;
+        if (item.kind==='treatment') inlineEditor(vision,redraw,item);
+        else if (!root.MMMenuQuickAdd.editSavedExtra(host,c,vision,item,redraw)) onEdit({id:item.id,service:item.service,kind:item.kind});
+      };
+      if (!host.guide().vision.myMenu.locked) { open(); return; }
+      const item=host.guide().vision.offerings.find(o=>o.id===id);
+      if (!item || !host.canWrite()) return;
+      host.confirmSheet({kicker:'My Menu',title:'Edit '+item.label+'?', message:'Unlock My Menu to edit this item. Your changes will also appear in My Vision.',
+        acceptLabel:'Unlock and edit',cancelLabel:'Keep menu locked'}, accepted=>{
+        if (!accepted || !host.canWrite() || !host.offeringState(id)) return;
+        host.change(p=>host.G.unlockMenu(p,host.today()),true);
+        redraw(); open();
       });
     }
     function act(cmd,raw,redraw,button){
@@ -302,22 +290,23 @@
         button.textContent=active?'Done':'Reorder';
         button.setAttribute('aria-label',(active?'Finish reordering ':'Reorder ')+section.querySelector('h2').textContent);
       }
+      else if(cmd==='edit-offering' && root.MMMenuQuickAdd.editSavedExtra(host,c,vision,vision.offerings.find(o=>o.id===button.dataset.vId),redraw))return true;
       else if(cmd==='menu-set-price'){
         const offering=vision.offerings.find(o=>o.id===button.dataset.vId);
         if(offering && !vision.myMenu?.locked)onEdit({id:offering.id,service:offering.service,kind:offering.kind,focusPrice:true});
       }
-      else if(cmd==='menu-add-extra')addExtra(vision,redraw);
+      else if(cmd==='menu-add-extra')addItems(vision,options(vision)[0],redraw,true);
       else if(cmd==='menu-pick-service'){
         /* Build 105: the sheet has the family pills, so it opens straight on the first family still without a treatment. */
         const choices=options(vision).filter(s=>!vision.offerings.some(o=>o.kind==='treatment'&&o.service===s.id));
         const service=choices[0]||options(vision)[0];
-        if(service)root.MMMenuDrawer.open(host,c,vision,service,null,id=>{justAdded=id;redraw();settle(root.document)});
+        addItems(vision,service,redraw);
       }
       else if(cmd==='menu-add-service'){
         const service=vision.services.find(s=>s.id===button.dataset.vId);
-        if(service)inlineEditor(button,vision,redraw);
+        addItems(vision,service,redraw);
       }
-      else if(cmd==='menu-inline-edit')inlineEditor(button,vision,redraw,vision.offerings.find(o=>o.id===button.dataset.vId));
+      else if(cmd==='menu-inline-edit')inlineEditor(vision,redraw,vision.offerings.find(o=>o.id===button.dataset.vId));
       else if(cmd==='menu-done'&&vision.offerings.some(ready)){
         if(vision.myMenu){if(!host.canWrite()||!host.change(p=>host.G.completeMenu(p,host.knowledge,host.today())).vision.myMenu.completed)return true}
         else host.keep('menu:completed',completionKey(vision));
@@ -330,7 +319,7 @@
       else return false;
       return true;
     }
-    return {render,act,settle};
+    return {render,act,settle,editItem};
   }
   root.MMTreatmentMenu={create};
 })(window);

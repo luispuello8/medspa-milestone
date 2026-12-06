@@ -65,6 +65,10 @@ The app that is live today describes her situation and tells her what to confirm
 
 Where an option is something we can set up for her (email, domain, booking tools), the app offers "We can set this up" in context. That is the optional paid IT setup service.
 
+## My Vision and My Menu
+
+My Vision holds the founder’s service families, products and equipment. My Menu is where she creates and edits bookable treatments and add-ons. Each saved menu item appears in My Vision with its price, visit time and linked products. “Edit in My Menu” opens that item. Several treatments can be selected and priced together. A price suggested by the guide stays editable.
+
 ## Rules that do not change
 
 - **We guide; we do not decide and we do not certify.** We are not responsible for her compliance, and we know which compliance topics exist. The app never says she is "compliant", "approved" or "cleared". Checklist items read "On file", "Renews May 2028", "Check with your board". Legal, clinical, tax, scope-of-practice and licensing decisions are confirmed by her board, attorney or adviser, and the app says so in one plain line, not in a wall of warnings.

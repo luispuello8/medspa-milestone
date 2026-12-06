@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 108,
+      "date": "2026-12-06",
+      "by": "ChatGPT",
+      "title": "Build a treatment menu and see it in My Vision",
+      "review": "founder",
+      "engine": "1.8.18",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Select several treatments across service families, edit each price and visit time, and add them to My Menu together. Price suggestions come from published menus when the guide has enough examples.",
+        "Open a quick add-on to choose its product or device, price and added time. Saved menu items appear in My Vision and link back to their editor.",
+        "Review price and time changes from Profits in My Menu before saving them."
+      ],
+      "toTest": [
+        "On a phone, complete Vision. Pick two facials and an add-on in My Menu. Save, lock, and check My Vision after reloading. Tap Edit in My Menu on one item and change its price."
+      ],
+      "known": [
+        "Some treatments have no researched price suggestion. Enter your own price and visit time."
+      ]
+    },
+    {
       "build": 107,
       "date": "2026-12-06",
       "by": "ChatGPT",
