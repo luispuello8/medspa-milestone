@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const openMoneyFolds = require('./money-folds-open.cjs');
 const { existsSync, statSync } = require('node:fs');
 const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
@@ -18,6 +19,7 @@ const filled = async (button, name) => {
   try {
     for (const width of [320, 375, 390, 1280]) {
       const page = await browser.newPage({ viewport: { width, height: 812 }, reducedMotion: 'reduce' });
+      await openMoneyFolds(page);
       page.setDefaultTimeout(6000);
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
@@ -30,6 +32,9 @@ const filled = async (button, name) => {
         return existsSync(file) && statSync(file).isFile() ? route.fulfill({ path: file }) : route.fulfill({ status: 404, body: '' });
       });
       await page.goto('https://studio.test/companion?sample=1');
+      await page.getByRole('button', { name: 'Guide to your plan' }).click();
+      await page.getByRole('heading', { name: 'How to use your plan' }).waitFor();
+      await page.locator('.c-layer.is-open').last().getByRole('button', { name: 'Close' }).click();
       await page.locator('nav [data-v=services]').click();
       await page.getByText(/Next you’ll pick products or equipment/).waitFor();
       const seed = async (progress) => {
@@ -66,11 +71,11 @@ const filled = async (button, name) => {
       await drawer.getByRole('button',{name:/Dismiss tip/}).click();
       assert.equal(await drawer.locator('.mm-control-hint').count(),0);
       assert(await drawer.locator('button[type=submit]').evaluate(button=>button===document.activeElement));
-      let plan = f.G.setSupplyCost(f.menu(f.vision(), {single:95}), f.K, f.SERIES, 20);
-      await seed(plan);
-      await page.getByRole('button', { name: 'Guide to your plan' }).click();
-      await page.getByRole('heading', { name: 'How to use your plan' }).waitFor();
-      await page.locator('.c-layer.is-open').last().getByRole('button', { name: 'Close' }).click();
+      await drawer.locator('[name=name]').fill('Signature Facial');
+      await drawer.locator('[name=amount]').fill('95');
+      await drawer.locator('[name=minutes]').fill('60');
+      await drawer.getByRole('button', {name:'Add to menu · $95'}).click();
+      await drawer.waitFor({state:'detached'});
       await page.locator('nav [data-v=myMenu]').click();
       await page.getByRole('button', { name: 'Build my menu', exact: true }).click();
       const seal=page.locator('[data-v-action=menu-unlock]');
@@ -85,23 +90,26 @@ const filled = async (button, name) => {
       // Build 96: "View my numbers" opens Profits, the sandbox built from her menu.
       assert.equal(await page.locator('.ml-tabs [aria-pressed=true]').innerText(), 'Profits');
       const pfCard=page.locator(".pf-card").first();
-      assert.match(await pfCard.innerText(), /Classic Facial/);
+      assert.match(await pfCard.innerText(), /Signature Facial/);
       assert.match(await pfCard.innerText(), /Leaves \$85\/visit est\./, 'the sourced skincare estimate until she gives her own');
-      assert.match(await page.locator('.pf-card').nth(1).innerText(), /Leaves \$70\/visit/);
+      assert.equal(await page.locator('.pf-card').count(), 1);
       assert(await page.locator('#pf-hero h2').evaluate(el => el.getBoundingClientRect().bottom <= innerHeight));
-      // Her consumables are a row in Monthly; Profits follows.
-      await page.locator('.ml-tabs [data-id=monthly]').click();
-      const row=page.locator('.ml-row',{hasText:'Classic Facial consumables'});
-      await row.locator('.ml-edit').click();
-      const supply=page.locator('form.ml-inline[data-kind=supply]').first();
-      await supply.locator('input').fill('18');
+      // No founder costs yet. Save the full supply cost without leaving the treatment.
+      assert.equal(await page.evaluate(()=>MMCompanionHost.guide().money.review.canReview),false);
+      const supply=pfCard.locator('form.ml-inline[data-kind=supply]');
+      await supply.getByRole('spinbutton').fill('18');
       await supply.getByRole('button',{name:'Save'}).click();
-      assert.match(await page.locator('.ml-row',{hasText:'Classic Facial consumables'}).innerText(), /\$18\/visit/);
-      await page.locator('.ml-tabs [data-id=profits]').click();
+      assert.equal(await page.locator('.ml-tabs [aria-pressed=true]').innerText(), 'Profits');
+      assert.match(await page.locator('.c-toast[role=status]').innerText(), /Each \$95 facial leaves \$77 toward your fixed costs/);
       assert.match(await page.locator('.pf-card').first().innerText(), /Leaves \$77\/visit/);
       assert(await page.locator('.lp-link').evaluate(el=>Boolean(document.querySelector('.cx-review').compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)));
       await page.getByRole('button',{name:'Mark numbers reviewed'}).click();
       assert.equal(await page.evaluate(()=>MMCompanionHost.guide().candles[2].state),'lit');
+      await page.locator('nav [data-v=today]').click();
+      assert.match(await page.locator('.road-intro').innerText(), /3 of 7/);
+      assert.match(await page.locator('.hs-pillar.is-current').getAttribute('aria-label'), /Business.*Start/i);
+      await page.locator('nav [data-v=money]').click();
+      await page.locator('.ml-tabs [data-id=profits]').click();
       await page.getByRole('button', { name: /Open My Milestone/ }).click();
       assert.equal(await page.locator('nav [aria-current=page]').getAttribute('data-v'),'milestone');
       await page.getByRole('heading',{name:'My Milestone',exact:true}).waitFor();

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-04.guide.32",
+  "id": "2026-12-04.guide.33",
   "reviewBy": "2027-05-29",
   "moneyExamples": {
     "facial": {
@@ -3603,15 +3603,18 @@
   "connect": {
     "search": {
       "hints": [
-        "skin pen",
-        "hydro facial",
-        "suite rent",
-        "LLC",
-        "medical director"
+        "SkinPen",
+        "Hydro Facial",
+        "Suite rent",
+        "Medical director",
+        "LLC & EIN"
       ],
       "copy": {
         "placeholder": "Search services, costs, steps and safety",
         "hintsLabel": "Try searching:",
+        "quickLabel": "Quick searches",
+        "closeHint": "Tap outside anywhere to close.",
+        "addedToast": "{name} added · Money updated",
         "none": "Nothing in your plan matches that yet.",
         "inPlan": "In your plan",
         "notInPlan": "Not in your plan yet",
@@ -3630,7 +3633,10 @@
         "onWeek": "✓ This week",
         "openStep": "Open →",
         "openMenu": "Open →",
-        "open": "Open →"
+        "open": "Open →",
+        "view": "View →",
+        "check": "Check →",
+        "added": "Added ✓"
       },
       "chapters": {
         "services": {

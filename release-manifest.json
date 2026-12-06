@@ -16,6 +16,245 @@
   },
   "builds": [
     {
+      "build": 107,
+      "date": "2026-12-06",
+      "by": "ChatGPT",
+      "title": "Every booked treatment counts in Money",
+      "review": "founder",
+      "engine": "1.8.17",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Profits keeps every booked treatment in projected revenue and hours, even while a supply figure is open. The treatment row accepts the founder’s total and recalculates profit and break-even.",
+        "Annual bills reopen at the original billed amount. Quotes, receipts and the founder’s own allowance replace a published default in her planning totals."
+      ],
+      "known": [
+        "Additional regional, license and device-specific estimates are in the research packet for library review. The current guide still supplies the published estimates."
+      ],
+      "toTest": [
+        "Lock a $95 facial, save $18 of supplies in Profits and mark numbers reviewed. Confirm the Money candle lights and Today advances to Business.",
+        "With three $95 facials and three $200 treatments each week at 60 and 30 minutes respectively, confirm $3,835/month in revenue and 4.5 hours/week while the second supply cost is open.",
+        "Reopen a $119 annual insurance quote in Monthly and confirm the input still reads $119."
+      ]
+    },
+    {
+      "build": 106,
+      "date": "2026-12-04",
+      "by": "Claude",
+      "title": "Quick add keeps its thumbnails: one tap, with a picture on every treatment",
+      "review": "founder",
+      "engine": "1.8.16",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Add a service, Quick add: every treatment shows its picture again, two to a row on a phone, and one tap fills it. A chosen one has a check on its picture.",
+        "Long names (Hydrodermabrasion, Microdermabrasion) break with a hyphen instead of running out of their tile."
+      ],
+      "known": [
+        "Pairs with is left out for now, by the founder's decision (December 4)."
+      ],
+      "toTest": [
+        "On your phone, My Menu, Add a service: Quick add shows a picture on each treatment. Tap Hydrodermabrasion: its picture gets a check and the name fills in."
+      ]
+    },
+    {
+      "build": 105,
+      "date": "2026-12-04",
+      "by": "Claude",
+      "title": "Add a service, rebuilt from the founder's mockups; no one gets lost going back into Services",
+      "review": "founder",
+      "engine": "1.8.16",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Add a service in My Menu: the six service families sit at the top. Hers are filled in; one she has not chosen yet shows a + and joins her vision as Opening when she saves, and Ember says what that connects (Money, safety habits in My Milestone) and that her state board says what her license covers.",
+        "Quick add: tap a treatment to fill its name (and the machine it needs, if she saved one). The price stays empty for her local rate.",
+        "Under Price and Time, a live line: what each visit leaves after supplies, and per hour. For facials it uses the researched skincare example, marked est., with its source and date. Where nothing is researched it says so instead of guessing.",
+        "From your Services: card A (per-visit supplies) and card B (one-time setup) say what the treatment uses; tapping a card shows those products or devices to pick.",
+        "Also offer as an add-on to other treatments: saves a matching add-on with its own price.",
+        "The button reads Add to menu with the price, stays at the bottom, and nothing hides behind it. On a computer the sheet opens from the right with her menu beside it.",
+        "Services, Facials: the Skincare | Equipment switch is on every approach, the pencil on a machine opens Equipment and on a product opens Skincare, and Adjust says Opening now or later."
+      ],
+      "known": [
+        "Quick add does not fill a typical time: no visit length is researched yet, so Time stays hers to type.",
+        "Pairs with (choosing which treatments an add-on goes with) is not built: the plan has no place to keep it. It needs the founder's word on a plan change.",
+        "The family names are the engine's (Chemical peels, Laser and energy treatments, Body treatments), not the mockup's shorter ones.",
+        "The per-visit estimate exists only for facials. Other families show the line asking for a supply cost in Money.",
+        "On a phone the Approach back button in Facials Discover is still hidden; the top back goes to the vision. A machine chosen through the older preference route shows + instead of a check on its card."
+      ],
+      "toTest": [
+        "On your phone, My Menu, Add a service: tap Dermaplaning, type 95 and 60. The green line reads After supplies: $85 / visit est. · $85 / hr est. with the Servello source under it, and the button says Add to menu · $95.",
+        "Tap + Microneedling: Ember's note shows. Name it, price it, save: Microneedling appears in My Menu and in Services as Opening.",
+        "Turn on Also offer as an add-on, give it a price, save: it shows under Add-ons.",
+        "Services, Facials, the pencil on your machine: Equipment opens with Skincare one tap away."
+      ]
+    },
+    {
+      "build": 104,
+      "date": "2026-12-04",
+      "by": "Claude",
+      "title": "Money starts folded with an Ember tip, and Profits leads with the projected profit",
+      "review": "founder",
+      "engine": "1.8.15",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "To open and Monthly start with every section folded: each shows its chapter, title, total and small pictures. Tap one to open it. Open all and Close all sit above, and the app remembers what you opened.",
+        "The first time, Ember says how: Tap a section to see what is inside. Open all shows everything. Got it hides the tip for good.",
+        "Add amount from anywhere (the next missing amount, a search result) opens the section around that row.",
+        "Profits leads with the projected profit at your weekly patients, in large type and marked est. Break-even and the bills it covers sit on the line under it. The figure moves with the slider."
+      ],
+      "known": [
+        "Folds are remembered on this device only, under a new key: a fold you set in Build 103 starts folded again once.",
+        "The Add a service sheet in My Menu is unchanged in this build; it is next."
+      ],
+      "toTest": [
+        "On your phone, open Money, To open: every section is folded with Ember's tip above. Tap M1 Services: it opens with Glownar and Facials inside. Reload: it is still open.",
+        "Tap Got it, reload: the tip stays gone.",
+        "Open Profits: the profit at your weekly patients is the big number. Move the slider: it rolls to the new figure."
+      ]
+    },
+    {
+      "build": 103,
+      "date": "2026-12-04",
+      "by": "Claude",
+      "title": "To open with products, pictures and folding chapters, and the device rule",
+      "review": "founder",
+      "engine": "1.8.15",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "A machine you picked in Services now counts in To open as soon as a treatment on your menu uses it, at the maker's listed price with its source, marked est. Before that it stays a wish. Your quote, an order or I own this takes over.",
+        "To open is in chapters: M1 Services, M4 Business, M5 Space & Room, M6 Digital & POS. Each has a title, a subtotal and a count, and folds. A folded chapter shows small pictures of what is inside. Close all and Open all sit above, and the app remembers what you folded.",
+        "For your services folds per treatment (Glownar: the TruHydro 2-in-1) and per service (Facials: your skincare line).",
+        "Each row shows our own picture of that kind of item (never a maker's photo), the product in bold with its maker, the price on the right, and chips: One-time purchase or First order, Your pick, and a listed promo price when there is one.",
+        "Money tries the new type: Cormorant Garamond for titles and totals, Plus Jakarta Sans for the rest. The rest of the app is unchanged until you decide."
+      ],
+      "toTest": [
+        "On your phone, open Money, To open. With a hydro treatment on your menu and the TruHydro picked in Services, the TruHydro shows under Glownar at $2,950 est. with Promo $1,999 listed and a Source link.",
+        "Tap Close all, then open one chapter. Reload: the same chapter is still the only one open.",
+        "Tap I own this on the TruHydro: it moves to You already own and the total drops. Undo puts it back.",
+        "Look at the new type on Money and say whether the whole app should get it."
+      ],
+      "known": [
+        "A treatment you named after a machine but did not link to it (no hydro kind, machine not in its products) does not bring the machine; pick the kind or the machine in My Menu.",
+        "Room items without a researched product show the kind of item, not a product name.",
+        "My Menu still has two Embers when unlocked. Waiting on the founder.",
+        "Save and sync my plan is still removed for testing (Build 94)."
+      ]
+    },
+    {
+      "build": 102,
+      "date": "2026-12-04",
+      "by": "Claude",
+      "title": "Build my menu with a treatment still unpriced",
+      "review": "founder",
+      "engine": "1.8.14",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Build my menu works as soon as one treatment has a price and a visit time. A treatment still without them stays on the menu with Set price, and a quiet note above the button names it: \"Glownar has no price yet, so it stays out of your numbers. Set price ›\". Money and Profits leave it out until it has both.",
+        "A treatment left in draft still needs finishing first, and the card above the button says which one."
+      ],
+      "toTest": [
+        "My Menu with Glownar unpriced: tap Build my menu. It locks. Money shows your priced treatments only. Later, set Glownar's price and time and it joins your numbers."
+      ],
+      "known": [
+        "My Menu still has two Embers when unlocked. Waiting on the founder.",
+        "Save and sync my plan is still removed for testing (Build 94)."
+      ]
+    },
+    {
+      "build": 101,
+      "date": "2026-12-04",
+      "by": "Claude",
+      "title": "My Menu says what stops it from being built",
+      "review": "founder",
+      "engine": "1.8.14",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "When Build my menu cannot be used yet, a card above it names the treatment that stops it and what it needs, for example \"Add a price and a visit time to Glownar to build your menu. Set price ›\". Tapping it opens that treatment.",
+        "The reason used to sit behind the dimmed button, where it could not be read, and said \"Save a treatment with a price\" even when one was saved. The rule is the same: every treatment on the menu needs a price and a visit time."
+      ],
+      "toTest": [
+        "My Menu, unlocked, with a treatment that has no price: read the card above Build my menu, tap it, add the price and time, and Build my menu becomes available."
+      ],
+      "known": [
+        "My Menu still has two Embers when unlocked (the seal at the top and the one in Build my menu). Waiting on the founder.",
+        "Save and sync my plan is still removed for testing (Build 94)."
+      ]
+    },
+    {
+      "build": 100,
+      "date": "2026-12-04",
+      "by": "Claude",
+      "title": "One Ember on the unlocked vision, and Done",
+      "review": "founder",
+      "engine": "1.8.14",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "My service vision, unlocked to edit: one Ember only, the one at the top with the open lock. The button at the bottom is now \"Done ✓\" with no second Ember; it locks the vision again, as before."
+      ],
+      "toTest": [
+        "Services: open your vision, tap the Ember to unlock it, check there is one Ember on screen, then tap Done ✓. Your vision locks again."
+      ],
+      "known": [
+        "My Menu has the same pair (an Ember at the top and \"Build my menu\" with an Ember at the bottom). Not changed: say if you want it the same.",
+        "Save and sync my plan is still removed for testing (Build 94)."
+      ]
+    },
+    {
+      "build": 99,
+      "date": "2026-12-04",
+      "by": "Claude",
+      "title": "A way back from \"I own this\"",
+      "review": "founder",
+      "engine": "1.8.14",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Money, To open: a purchase she marked with \"I own this\" shows \"Marked by you\" and a quiet \"Need to buy\" button, any time after the toast is gone. It goes back to her list as it was, with her own quote, product or allowance kept, and offers Undo.",
+        "Something owned because of her Foundation answers says \"From your Foundation\" and links there; a device she said she owns in Services says \"Owned in Services\" and links there. Those are changed where they were said."
+      ],
+      "toTest": [
+        "Money, To open: tap \"I own this\" on a room row, wait for the toast to go, then tap \"Need to buy\" on it under You already own. It goes back with the same amount."
+      ],
+      "known": [
+        "Save and sync my plan is still removed for testing (Build 94)."
+      ]
+    },
+    {
+      "build": 98,
+      "date": "2026-12-04",
+      "by": "Claude",
+      "title": "Money polish, Undo, and search as a floating card on phones",
+      "review": "founder",
+      "engine": "1.8.13",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "On a phone the search is a floating card near the top, never the full screen: at most 55% of the screen, results scroll inside it, the page stays in view under a frosted background. Tap outside, Cancel, swipe up on the box or Escape to close. Before she types: \"Quick searches\" chips (SkinPen, Hydro Facial, Suite rent, Medical director, LLC & EIN).",
+        "\"+ Add\" in search adds the service without leaving the search: the button turns to \"Added ✓\" and a dark toast says \"{service} added · Money updated\" with Undo. Tapping the row still opens the service. Rows end in short links on a phone: View →, Check →, Open →.",
+        "Undo toasts: adding a service, \"I own this\", saving Profits to My Menu (\"My Menu updated with new prices & times\") and adding a step to her week (\"Added to This week on Today\"). One at a time, 16 px above the bottom bar, gone after 4 seconds, paused while touched.",
+        "Money: eyebrows TO OPEN, MONTHLY BILLS and PATIENTS FOR PROFIT; the donut arcs glide and the big totals roll when a figure changes (both simply change with reduced motion); figures line up in columns.",
+        "To open: what she owns is its own group, \"You already own\", each row \"$0 ✓\" and the group \"$0 needed\". A room or device purchase she has not ordered or paid for has an \"I own this\" button that moves it there.",
+        "Group labels (\"From Business milestone\", \"From Services\", \"You already own\") and \"Needed for ...\" are links: to that milestone (marked in soft blush for a second), to Services, or to her Foundation.",
+        "Profits: the donut has two parts, Fixed bills and Projected profit, with a small key. Price and Time are pills, the line under each treatment says \"Auto-estimated consumables: $X/visit\", the weekly patients slider runs 0 to 40, and the bottom card asks \"Like these numbers?\" with \"Synced with My Menu ✓\" until she changes something."
+      ],
+      "toTest": [
+        "On a phone, tap search on Today. The card should float with the page visible behind it and close when you tap outside. Type \"skin pen\" and tap + Add: it should say Added ✓ and show the toast; tap Undo and it goes back to + Add.",
+        "Money, To open: tap \"I own this\" on a room or device row; it moves to You already own at $0 ✓; tap Undo. Tap a group label such as \"From Business milestone\" and check where it takes you.",
+        "Money, Profits: change a price, watch the donut and profit roll, tap Save changes to My Menu, then Undo: the old price is back and the button says Synced with My Menu ✓."
+      ],
+      "known": [
+        "\"I own this\" records the purchase as hers in the plan. It does not change her Foundation answers.",
+        "The toast after adding a service says \"Money updated\" rather than a dollar amount: the cost it adds depends on what she picks in Services.",
+        "Save and sync my plan is still removed for testing (Build 94)."
+      ]
+    },
+    {
       "build": 97,
       "date": "2026-12-04",
       "by": "Claude",

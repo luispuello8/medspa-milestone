@@ -36,6 +36,12 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core')
       const tab = id => page.locator('.ml-tabs [data-id="' + id + '"]').click();
       const hero = page.locator('#pf-hero');
       const form = id => page.locator('form.ml-inline[data-id="' + id + '"]');
+      async function openInsurance() {
+        const row = page.locator('.ml-row[data-row="cost:insurance"]');
+        const group = page.locator('details.ml-group').filter({has:row});
+        if (!await group.evaluate(el => el.open)) await group.locator('summary').first().click();
+        await row.locator('.ml-edit').click();
+      }
 
       await navMoney();
       await tab('profits');
@@ -50,18 +56,18 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core')
       await form(SERIES).getByRole('spinbutton').fill('20');
       await form(SERIES).getByRole('button', {name:'Save'}).click();
       assert.match(await page.locator('[data-leaves-for="' + SERIES + '"]').innerText(), /\$180\/visit/);
-      assert.match(await hero.innerText(), /to break even/);
+      assert.match(await hero.innerText(), /Break-even: \d+ patients? \/ wk/);
       assert.match(await page.locator('#pf-week').innerText(), /4.5 hrs\/wk.*est\. profit/);
 
       await tab('monthly');
-      await page.locator('.ml-row[data-row="cost:insurance"] .ml-edit').click();
+      await openInsurance();
       const annual = form('cost:insurance');
       assert.equal(await annual.getByRole('spinbutton').inputValue(), '119');
       await annual.getByRole('button', {name:'Save'}).click();
       await page.reload();
       await navMoney();
       await tab('monthly');
-      await page.locator('.ml-row[data-row="cost:insurance"] .ml-edit').click();
+      await openInsurance();
       assert.equal(await annual.getByRole('spinbutton').inputValue(), '119');
       await tab('profits');
       assert.match(await page.locator('[data-leaves-for="' + SERIES + '"]').innerText(), /\$180\/visit/);

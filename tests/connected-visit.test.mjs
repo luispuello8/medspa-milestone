@@ -257,7 +257,7 @@ test('Money by milestone: every line sits under the milestone it comes from, own
   const base=lockedMenu(menu(vision(),{single:65}));
   const g=guide(base,{answers:A({owned:['chair'],region:'Rhode Island'})}), b=g.money.board;
   for (const pane of ['setup','monthly']) {
-    const keys=b[pane].groups.map(x=>x.key), order=['business','space','digital','vendors','services','mine','other'];
+    const keys=b[pane].groups.map(x=>x.key), order=['services','business','space','digital','vendors','owned','mine','other'];
     assert.deepEqual(keys, order.filter(k=>keys.includes(k)), pane+': milestone order');
     assert.ok(b[pane].groups.every(x=>x.label!=='From My Milestone'), pane+': never a generic milestone');
     const shown=b[pane].groups.flatMap(x=>x.lines.map(l=>l.id));
@@ -266,7 +266,12 @@ test('Money by milestone: every line sits under the milestone it comes from, own
     assert.equal(b[pane].total, b[pane].groups.reduce((n,x)=>n+x.total,0));
   }
   const line=(pane,id)=>b[pane].groups.flatMap(x=>x.lines.map(l=>({...l,group:x.key}))).find(l=>l.id===id);
-  assert.deepEqual([line('setup','need:chair').status, line('setup','need:chair').amount, line('setup','need:chair').note], ['owned', 0, 'You already own']);
+  // Build 98: what she owns is its own group at $0 needed; a room purchase she has not paid for can be marked owned.
+  assert.deepEqual([line('setup','need:chair').status, line('setup','need:chair').amount, line('setup','need:chair').note, line('setup','need:chair').group], ['owned', 0, 'You already own', 'owned']);
+  assert.deepEqual([b.setup.groups.find(x=>x.key==='owned').label, b.setup.groups.find(x=>x.key==='owned').total], ['You already own', 0]);
+  assert.deepEqual([line('setup','need:light').ownable, line('setup','need:light').need, line('setup','need:chair').ownable, line('setup','need:skincare').ownable], [true, 'light', false, false]);
+  const owned=guide(G.setBuy(base,K,'light',{status:'owned'},D),{answers:A({owned:['chair'],region:'Rhode Island'})}).money.board;
+  assert.ok(owned.setup.groups.find(x=>x.key==='owned').lines.some(l=>l.id==='need:light' && l.amount===0));
   assert.deepEqual([line('setup','need:skincare').group, line('setup','need:skincare').note, line('setup','need:skincare').status], ['services', 'First time purchase', 'estimate']);
   assert.equal(line('setup','cost:business-registration').group, 'business');
   assert.equal(line('setup','cost:location-deposit').group, 'space');
@@ -291,6 +296,40 @@ test('a medical director fee is listed only for a license and services that brin
   assert.ok(!ids(A({role:'rn',services:['skin']})).includes('cost:medical-director'), 'a nurse with facials only: none');
   const injector=guide(base,{answers:A({role:'rn',services:['skin','inject']})}).money.board.monthly.groups.find(x=>x.key==='business');
   assert.ok(injector.lines.some(l=>l.id==='cost:medical-director'), 'a nurse who injects: under Business');
+});
+
+test('Money: what she marked owned can go back on her list, as it was; what her answers say is changed in Foundation', () => {
+  const base=lockedMenu(menu(vision(),{single:65})), opts={answers:A({role:'rn',services:['skin','inject'],region:'Rhode Island',owned:['chair']})};
+  const line=(p,id)=>guide(p,opts).money.board.setup.groups.flatMap(x=>x.lines.map(l=>Object.assign({group:x.key},l))).find(l=>l.id===id);
+  assert.equal(line(base,'need:chair').ownedFrom, 'answers');
+  assert.equal(line(base,'need:light').ownedFrom, '');
+  // Her own allowance for the light, then I own this, then Need to buy: the allowance is back.
+  const mine=G.setBuy(base,K,'light',{estimate:120},D), owned=G.setBuy(mine,K,'light',{status:'owned'},D);
+  assert.deepEqual([line(owned,'need:light').group, line(owned,'need:light').ownedFrom], ['owned','you']);
+  const back=G.unownNeed(owned,K,'light',D), l=line(back,'need:light');
+  assert.deepEqual([l.group, l.ownable, l.amount, back.buy.light.estimate], ['space', true, 120, 120]);
+  // Nothing of hers kept: it is simply open again, exactly as before.
+  const plain=G.unownNeed(G.setBuy(base,K,'light',{status:'owned'},D),K,'light',D);
+  assert.deepEqual(line(plain,'need:light'), line(base,'need:light'));
+  // It never touches what it did not mark.
+  assert.equal(G.unownNeed(base,K,'chair',D), base);
+});
+
+test('Profits: the founder\'s check (Build 98): $1,200 bills, a $65 facial with $18 consumables', () => {
+  const base=G.setSupplyCost(lockedMenu(menu(vision(),{single:65})),K,SINGLE,18), g=guide(base,{answers:A({region:'Rhode Island'})});
+  // Her bills set to $1,200 and the facial alone, so the numbers are hers and nothing else's.
+  const only=JSON.parse(JSON.stringify(g)), v=only.money.verified.visit.draft||only.money.verified.visit;
+  v.treatments=v.treatments.filter(r=>r.id===SINGLE); delete v.mix;
+  Object.assign(only.money.board.monthly,{total:1200,estimated:0});
+  const at65=G.profits(only,{});
+  assert.deepEqual([at65.treatments[0].leaves, at65.breakEvenPerWeek], [47, 6]);
+  assert.ok(at65.defaultPerWeek<=40, 'the default fits the 0 to 40 slider');
+  const at95=G.profits(only,{edits:{[SINGLE]:{amount:95}}});
+  assert.deepEqual([at95.treatments[0].leaves, at95.breakEvenPerWeek, at95.changes], [77, 4, [{id:SINGLE,amount:95}]]);
+  // The donut's two parts: fixed bills and projected profit.
+  const split=Object.fromEntries(at65.split.map(s=>[s.key,s.amount]));
+  assert.equal(split.bills, 1200);
+  assert.equal(split.profit, at65.profit);
 });
 
 test('Profits: a sandbox that saves nothing until she saves it to My Menu', () => {
@@ -421,4 +460,80 @@ test('money.neededFor names the treatments in her menu that a service-driven pur
   assert.equal(p.neededFor['cost:rent'], undefined);
   // The same names while she edits the menu.
   assert.deepEqual(guide(G.unlockMenu(lockedMenu(menu(vision(),{single:65})),D)).money.neededFor, p.neededFor);
+});
+
+/* Build 103, the device rule (the founder, December 4): a machine she picked in Services is a wish until a treatment on
+   her menu uses it; then it is in To open at its listed price, an estimate with its source, under that treatment. */
+const HYDRO = 'MMV-001';
+const withHydro = (offering) => {
+  let p = G.setPreference(vision(), K, 'hydro', { systems: [HYDRO] }, D);
+  p = G.unlockMenu(lockedMenu(menu(p, { single: 65 })), D);
+  if (offering) p = G.setOffering(p, K, offering, D);
+  return G.completeMenu(p, K, D);
+};
+const servicesGroup = g => g.money.board.setup.groups.find(x => x.key === 'services');
+
+test('the device rule: picked in Services only, the machine is a wish and To open does not count it', () => {
+  const g = guide(withHydro(null)), n = g.shop.needs.find(x => x.id === 'hydro');
+  assert.deepEqual([n.state, n.cost.kind, !!n.viaMenu], ['open', 'none', false]);
+  assert.ok(!servicesGroup(g).lines.some(l => l.need === 'hydro'));
+});
+
+test('the device rule: a treatment of that kind on her menu counts the machine she picked, at its listed price, with its source', () => {
+  const g = guide(withHydro({ name: 'Glownar', service: 'skin', kind: 'treatment', approaches: ['device-assisted'], visit: 'trt:hydro', uses: [], minutes: 60, amount: 150, status: 'ready' }));
+  const n = g.shop.needs.find(x => x.id === 'hydro'), group = servicesGroup(g), line = group.lines.find(l => l.need === 'hydro');
+  const rec = K.catalog.records.find(r => r.id === HYDRO);
+  assert.deepEqual([n.state, n.viaMenu, n.cost.kind, n.tier], ['open', true, 'listed', 'essential']);
+  assert.equal(line.status, 'estimate');
+  assert.equal(line.amount, n.cost.value);
+  assert.ok(line.amount > 0 && line.source.url && line.source.checkedOn, 'an estimate always has its source and its day');
+  assert.deepEqual([line.item.product, line.item.maker, line.item.pick, line.item.buy], [rec.product, rec.vendor.split(' / ')[0], 'menu', 'one-time']);
+  assert.deepEqual(line.neededFor, ['Glownar'], 'needed for the treatment that uses it, not every facial');
+  // Services splits per treatment, then what the service's treatments share; the engine adds each part up.
+  assert.equal(group.parts[0].label, 'Glownar');
+  assert.deepEqual(group.parts[0].lines, [line.id]);
+  assert.equal(group.parts.reduce((s, p) => s + p.total, 0).toFixed(2), group.total.toFixed(2));
+  assert.equal(group.chapter.number, '01');
+  // It is counted in her opening money like any listed price.
+  assert.ok(g.money.lines.some(x => x.id === 'hydro'));
+});
+
+test('the device rule: a treatment that names the machine counts it; a quote, an order or "I own this" takes over', () => {
+  const named = withHydro({ name: 'Glow Hydro', service: 'skin', kind: 'treatment', approaches: ['device-assisted'], visit: 'trt:hydrating', uses: [HYDRO], minutes: 60, amount: 150, status: 'ready' });
+  assert.equal(guide(named).shop.needs.find(x => x.id === 'hydro').viaMenu, true);
+  const quoted = G.setBuy(named, K, 'hydro', { product: HYDRO, status: 'quoted', quote: 2100 }, D), q = guide(quoted).shop.needs.find(x => x.id === 'hydro');
+  assert.deepEqual([q.viaMenu, q.cost.kind, q.cost.value], [undefined, 'quote', 2100]);
+  const owned = guide(G.setBuy(named, K, 'hydro', { status: 'owned' }, D)).money.board.setup;
+  assert.ok(owned.groups.find(x => x.key === 'owned').lines.some(l => l.need === 'hydro'));
+  // A draft treatment is not on her menu yet.
+  const draft = withHydro({ name: 'Glow Hydro', service: 'skin', kind: 'treatment', approaches: ['device-assisted'], visit: 'trt:hydro', uses: [], status: 'draft' });
+  assert.notEqual(guide(draft).shop.needs.find(x => x.id === 'hydro').viaMenu, true);
+});
+
+test('the device rule: two machines picked and none named is still a choice to make, so nothing is counted', () => {
+  let p = G.setPreference(vision(), K, 'hydro', { systems: [HYDRO, 'MMV-002'] }, D);
+  p = G.unlockMenu(lockedMenu(menu(p, { single: 65 })), D);
+  p = G.completeMenu(G.setOffering(p, K, { name: 'Glownar', service: 'skin', kind: 'treatment', approaches: ['device-assisted'], visit: 'trt:hydro', uses: [], minutes: 60, amount: 150, status: 'ready' }, D), K, D);
+  const n = guide(p).shop.needs.find(x => x.id === 'hydro');
+  assert.deepEqual([n.viaMenu, n.cost.kind], [undefined, 'none']);
+});
+
+test('G.visitPreview (1.8.16, Build 105): one visit she is still pricing, after supplies, from her own figure first', () => {
+  const p = menu();
+  // No price typed: nothing is suggested.
+  assert.deepEqual(G.visitPreview(input(p), { service: 'skin', amount: null, minutes: 60 }), { state: 'no-price', perVisit: null, supplies: null, leaves: null, perHour: null });
+  // A facial with no figure of hers: the researched example, labelled as an estimate with its source.
+  const est = G.visitPreview(input(p), { service: 'skin', amount: 95, minutes: 60 });
+  assert.deepEqual([est.state, est.perVisit, est.supplies.amount, est.supplies.from, est.leaves, est.perHour], ['ready', 95, 10, 'estimate', 85, 85]);
+  assert.ok(est.supplies.sourceUrl && est.supplies.checkedOn && est.supplies.label);
+  // A family nobody has researched: no number is made up.
+  assert.deepEqual(G.visitPreview(input(p), { service: 'micro', amount: 250, minutes: 75 }), { state: 'no-supplies', perVisit: 250, supplies: null, leaves: null, perHour: null });
+  // Her own figure for a saved treatment wins, and the hour follows her minutes.
+  const own = G.visitPreview(input(G.setSupplyCost(p, K, SINGLE, 14)), { service: 'skin', amount: 80, minutes: 45, offering: SINGLE });
+  assert.deepEqual([own.supplies, own.leaves, own.perHour], [{ amount: 14, from: 'yours' }, 66, 88]);
+  // Without minutes there is no hourly figure, and a loss is shown as a loss.
+  const loss = G.visitPreview(input(p), { service: 'skin', amount: 6 });
+  assert.deepEqual([loss.leaves, loss.perHour], [-4, null]);
+  // Reading it changes nothing.
+  assert.deepEqual(guide(p).money.supplyBasis.byService.skin.amount, 10);
 });

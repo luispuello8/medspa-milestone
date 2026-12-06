@@ -194,9 +194,9 @@
       t.arr(t.obj(board[pane]).groups).forEach(group => t.arr(group.lines).forEach(l => {
         const need = /^need:/.test(l.id) ? l.id.slice(5).replace(/:monthly$/, '') : '';
         const per = pane === 'monthly' ? (l.cadence === 'annual' ? '/yr' : '/mo') : '';
-        const figure = l.status === 'owned' ? (l.note || '') : l.amount === null || l.amount === undefined ? 'No figure yet' : dollars(l.amount) + per + (l.status === 'estimate' ? ' est.' : '');
+        const figure = l.status === 'owned' ? 'You already own · $0 needed' : l.amount === null || l.amount === undefined ? 'No figure yet' : dollars(l.amount) + per + (l.status === 'estimate' ? ' est.' : '');
         push({ id: 'money:' + pane + ':' + l.id, kind: 'money', chapter: 'money', path: [chapter('money').label, label], title: l.label,
-          preview: [figure, l.status === 'owned' ? '' : l.note, group.label].filter(Boolean).join(' · '), image: group.key === 'services' && need ? serviceArt(t.arr(t.obj(t.arr(k.needs).find(n => n.id === need)).services)[0]) || art.money || '' : typeof art[group.key] === 'string' ? art[group.key] : art.money || '',
+          preview: [figure, l.status === 'owned' ? '' : l.note, group.key === 'owned' ? '' : group.label].filter(Boolean).join(' · '), image: group.key === 'services' && need ? serviceArt(t.arr(t.obj(t.arr(k.needs).find(n => n.id === need)).services)[0]) || art.money || '' : typeof art[group.key] === 'string' ? art[group.key] : art.money || '',
           scope: '', inPlan: true, need: need,
           action: { kind: 'view-cost', label: act.viewCost, id: l.id, tab: 'money', pane: pane }, quick: null,
           text: { title: l.label, words: need ? needWords.get(need) || '' : '', body: group.label + ' ' + (l.note || '') } });
@@ -311,8 +311,8 @@
     const cfg = config(k, t), errors = check.errors;
     if (!Object.keys(cfg).length) { errors.push('search: connect.search is required'); return; }
     t.arr(cfg.hints).forEach((h, i) => check.text(h, 'search hint ' + i, 40));
-    ['placeholder', 'hintsLabel', 'none', 'inPlan', 'notInPlan', 'onWeek', 'done', 'addsDevice', 'scopeTitle', 'options'].forEach(key => check.text(t.obj(cfg.copy)[key], 'search copy ' + key, 120));
-    ['addService', 'openService', 'viewCost', 'checkRules', 'thisWeek', 'onWeek', 'openStep', 'openMenu', 'open'].forEach(key => check.text(t.obj(cfg.actions)[key], 'search action ' + key, 24));
+    ['placeholder', 'hintsLabel', 'quickLabel', 'closeHint', 'addedToast', 'none', 'inPlan', 'notInPlan', 'onWeek', 'done', 'addsDevice', 'scopeTitle', 'options'].forEach(key => check.text(t.obj(cfg.copy)[key], 'search copy ' + key, 120));
+    ['addService', 'openService', 'viewCost', 'checkRules', 'thisWeek', 'onWeek', 'openStep', 'openMenu', 'open', 'view', 'check', 'added'].forEach(key => check.text(t.obj(cfg.actions)[key], 'search action ' + key, 24));
     ['services', 'menu', 'money', 'safety'].forEach(key => { const c = t.obj(t.obj(cfg.chapters)[key]); check.text(c.badge, 'search chapter ' + key + ' badge', 8); check.text(c.label, 'search chapter ' + key + ' label', 40); });
     t.arr(cfg.aliases).forEach((a, i) => {
       if (!t.arr(a.terms).length || !t.arr(a.means).length) errors.push('search: alias ' + i + ' needs terms and means');

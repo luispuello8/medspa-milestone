@@ -63,9 +63,9 @@
     (pane==='safety'?ui.safety(g):tiles(g)+(tileId?'':ui.practiceWeek(g))+list(g)+completed(g))+'<div class="cx-quiet">'+quiet('Practice profile','practice')+quiet('Milestone journey','journey')+'</div>');
   /* The Launch Blueprint card. It sits on Today, as what her candles lead to. */
   ui.blueprintCard=g=>'<section class="cx-blueprint"><h2>Launch Blueprint</h2><p>'+(g.blueprint.ready?'Your current opening plan is ready.':'Your opening plan so far, including the details still to fill in.')+'</p>'+button('Preview my Blueprint','blueprint')+'</section>';
-  ui.openLaunchTile = id => {
+  ui.openLaunchTile = (id, after) => {
     pane='roadmap'; tileId=id; showAll=false;
-    ui.host.showTab('milestone');
+    ui.host.showTab('milestone', after);
   };
   ui.actions.pane=id=>{pane=id==='safety'?'safety':'roadmap';ui.host.refresh()};
   ui.actions.tile=id=>{
@@ -77,7 +77,12 @@
   ui.actions.week=id=>{
     if(!ui.host.canWrite())return;
     const g=ui.guide(),item=g.roadmap.items.find(x=>x.id===id);
-    if(item&&live(item))ui.host.change(p=>ui.G.pinStep(p,ui.K,id,item.week?'':g.desk.weekOf));
+    // Adding it says so, with Undo (the founder's brief, December 4); taking it off is its own undo.
+    if(item&&live(item)){
+      if(item.week)ui.host.change(p=>ui.G.pinStep(p,ui.K,id,''));
+      else if(ui.undoable)ui.undoable('Added to This week on Today',p=>ui.G.pinStep(p,ui.K,id,g.desk.weekOf));
+      else ui.host.change(p=>ui.G.pinStep(p,ui.K,id,g.desk.weekOf));
+    }
     ui.host.refresh();
   };
   ui.actions.date=()=>ui.form('Your opening date',ui.field('Target opening day','date',ui.guide().openingDate,'type="date"')+'<p>Leave this blank to plan without a date.</p>','Save date',f=>ui.host.change(p=>ui.G.setBlank(p,ui.K,'opening_date',f.get('date'))));

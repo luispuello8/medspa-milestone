@@ -1,5 +1,100 @@
 # Handoff log
 
+## December 6 · Money estimate research ready for library review · ChatGPT
+
+[Money cost research](../design/research/money-costs-build-96.md) covers the eleven requested categories in Rhode Island, Massachusetts and Florida. It includes source prices, billing units, eligibility, editable assumptions and the founder's override. The research was audited on Build 97 and integrated with Build 106. It is a reference packet. Claude verifies and publishes the applicable records. Publication should be checked with an eligible plan, an ineligible plan and a founder quote of $0. [Money engine and screen review](https://github.com/luispuello8/medspa-milestone/pull/66) is tracked separately.
+
+## Build 106 · Claude: Quick add keeps its thumbnails
+
+The founder, December 4: "we love the thumbnails and simplicity 1 tap when adding services remember". Build 105 had turned Quick add into text chips; `menu-drawer.js` puts each treatment's own picture back (`c.pic`), in a two-column grid on a phone, the check on the picture, and a soft hyphen after a leading prefix (Hydro, Micro...) so a long name breaks only when it must. CSS in `menu-finish.css`. Also his decision: Pairs with stays out for now. Files taken and released.
+
+## December 6 · Build 107 candidate and Sprint 1 phone acceptance · ChatGPT
+
+The candidate brings the missing-supply fix, original annual amount and founder-cost precedence into Build 106. The current register entries are E-73 through E-75. Claude's earlier E-67 through E-69 remain assigned to the Build 98–102 work. The latest Profits headline and slider, folded Money sections, equipment tied to menu treatments, Undo and one-tap treatment thumbnails are included. No change to the saved plan or database. [Engine and screen review](https://github.com/luispuello8/medspa-milestone/pull/66) · [Research for publication](https://github.com/luispuello8/medspa-milestone/pull/65).
+
+The candidate passed all 666 unit tests and the guide, knowledge, engine-parts and release checks. The phone walkthrough verifies the $95 facial, $18 inline save, $77 result, Money review, Business focus and a task on Today after reload. The completed-plan case verifies seven of seven and an actual PDF download. Separate mixed-menu and annual-bill regressions passed at 375 and 1280 px. The release record and cache keys are prepared for Build 107, engine 1.8.17, guide 33, library 17. [Sprint 1 checklist](today-sprint-1.md#december-6-release-checklist) records the open staging and production steps.
+
+## Build 105 · Claude: Add a service rebuilt from the founder's mockups; the Services walk-back fixes
+
+The founder, December 4: "lets take this concept and make it what we made in my menu" (two mockups of the Add a service sheet), after "work backwards from services to ensure no one gets lost if they edit or want to add anything". E-72. Engine 1.8.16.
+
+- Engine: `G.visitPreview(input, { service, amount, minutes, offering })` in `engine/parts/visit.js`, reading the new `money.supplyBasis`: what one visit she is still pricing leaves after supplies and per hour. Her figure first, then her earlier simulator figure, then a researched example (facials only today), else no number. Documented in `docs/contracts/engine-parts.md`; `tests/connected-visit.test.mjs` covers it; the 1.7.4 baseline lists the new field.
+- `public/companion/menu-drawer.js` (ChatGPT's, taken and released): family pills (a family not in her vision joins it as Opening on save, through `G.setIntent` in the same change), Quick add chips (name, visit and the machine for its need; never a price or a time), "Your local rate", the live line, cards A and B over the existing picker (brand filters kept), Also offer as an add-on (a second offering, kind enhancement, with its own price), Ember's new-family note inside the scrolling body. Series, Optional enhancements, Edit and More treatment options are unchanged. Edit shows no pills (an offering's service is fixed).
+- `public/companion/treatment-menu.js` (ChatGPT's, taken and released): Add a service from your vision opens the sheet directly on the first family without a treatment; the pills replace the chooser.
+- `public/companion/menu-finish.css`: the sheet's styles, in My Menu's green and serif (not the mockup's plum); a right-side panel at 900 px and wider.
+- The Services fixes proposed earlier the same day (commit f9c982a): the Skincare | Equipment switch on every approach, the pencil opens its item's shelf, Adjust says "Opening now or later".
+- Tests: `tests/browser/add-a-service.cjs` (320, 375, 1280) and `tests/browser/services-way-back.cjs`.
+- Not built: Pairs with (needs a plan field: founder's word), typical times (not researched).
+
+## Build 104 · Claude: Money starts folded with an Ember tip; Profits leads with the projected profit
+
+The founder, December 4, on the folded To open: "default to this mode here ... we can do a guide on how to expand", and on Profits: "needs to more like 7123 as that is the highlight". E-71. No engine change (1.8.15).
+
+- `public/companion/money-ledger.js` (ChatGPT's, taken and released): folds are explicit open/closed states by section key (`mm-money-folds-v2`); a section she has not touched starts folded, a part inside an open section starts open. Open all / Close all, I own this (opens You already own) and the row box (`editRow`, so Add amount from anywhere opens the sections around its row) write the same map. Ember's tip `money-folds` (`MMEmber.controlHint`) shows once above Open all.
+- Profits hero: eyebrow "At N patients / wk", the projected profit as the figure (rolls with the slider; red when below zero), then "Break-even: N patients / wk · Covers $X/mo bills est." The other states are unchanged. CSS appended in `money-ledger.css`.
+- Tests: `tests/browser/money-folds-open.cjs` starts every section open for the checks that read rows and are not about folding (connected-home, opening-money, money-first-estimate, money-polish, menu-to-first-week); `to-open-items.cjs` checks the folded default, the tip, opening, Open all, Got it and the Profits figure; `money-polish.cjs` reads the new hero.
+- Next: the founder asked (December 4) to work backwards from Services so no one gets lost editing or adding (his screenshot: the Device-assisted Discover shows machines only, by the Build 54 rule). Claude walks every route back into Services and proposes fixes before changing the frozen screen. Then the Add a service sheet in My Menu.
+
+## Build 103 · Claude: To open with products, pictures and folding chapters, and the device rule
+
+The founder, December 4, approved the To open mockup (thumbnails, M chapter tags, folding per service) and the device rule, and asked to try the new fonts on Money first. E-70.
+
+- Engine 1.8.15 (`public/launch-guide.js`): `menuDevices` finds, for each device need, the machine a ready treatment on her menu brings (named in its uses, else her single Services pick for the treatment's need). `buildShop` counts it at its listed price as an estimate (`viaMenu`, `menuOffering`, `menuProduct`, present only then, so every older plan builds the same), promotes the need, and `buildMoney` lists it. A buy record of any kind takes over. Two picks and none named counts nothing.
+- Ledger part: a menu machine keeps its source. Profits part: each line carries `item` (product, maker, kind, art, category, pick, promo, buy); groups carry `chapter`; To open's services group carries `parts` per treatment and per service, totals by the engine. Reference page updated.
+- `public/companion/money-ledger.js` and `.css` (ChatGPT's, taken and released): chapters with M tag, serif title, subtotal and count, folding with a picture peek, Close all / Open all, folds remembered on the device (`mm-money-folds`); picture rows with the app's own type pictures; chips. Cormorant Garamond and Plus Jakarta Sans on Money only (`companion.html` font link). A folded title opens the chapter instead of leaving.
+- Tests: four engine tests in `connected-visit.test.mjs`; new browser check `tests/browser/to-open-items.cjs`; `money-first-estimate.cjs` reads the new titles and First order.
+- Next, waiting on the founder: the Services matrix (six families as in his brief: dermaplaning and microdermabrasion move to Exfoliation & Peels, missing treatments), then the Add a service sheet. Both touch frozen screens and need research for prices.
+
+## Build 102 · Claude: Build my menu with a treatment still unpriced
+
+The founder, December 4, after Build 101 ("still happening!"): he wants to build his menu with Glownar unpriced. The engine already allowed it (`completeMenu` needs a saved vision and a treatment; the visit part and Profits leave an unpriced treatment out), so only the screen rule changed.
+
+- `public/companion/treatment-menu.js` (ChatGPT's, taken and released): `canLock` needs one ready treatment with price and time and every item ready (no drafts); an unpriced or untimed treatment no longer blocks. When some remain, a quiet note above the button names them and opens the first.
+- `menu-finish.css`: the note style. `tests/browser/menu-lock-hint.cjs` now builds with Glownar unpriced and checks Money leaves it out. Register: E-69.
+
+## Build 101 · Claude: My Menu says what stops it from being built
+
+The founder, December 4, on a screenshot: "I can't build my menu and it's not locked". His menu had a priced facial and a treatment (Glownar) with no price and no time. The lock rule in `treatment-menu.js` needs every listed treatment priced and timed; the hint said "Save a treatment with a price and visit time" (wrong for him) and sat behind the dimmed dock button.
+
+- `public/companion/treatment-menu.js` (ChatGPT's, taken and released): the hint names the first item that stops the lock (a draft: "Finish X"; a treatment: "Add a price and/or a visit time to X") and opens it (`menu-set-price` or `edit-offering`). It sits inside the dock above the button. Rule unchanged.
+- `public/companion/menu-finish.css`: the hint card; the disabled button is solid so nothing shows through. `companion.html` versions 101.
+- New browser check `tests/browser/menu-lock-hint.cjs` (320, 375, 1280).
+
+## Build 100 · Claude: one Ember on the unlocked vision, and Done
+
+The founder, December 4, on a screenshot of the unlocked vision: "this has to be one icon here and it has to Finish or Done with check". The top Ember seal and the dock button both locked the vision, each with an Ember.
+
+- `public/companion/facial-draft.js` (ChatGPT's, taken and released): in the editing state the dock button is "Done ✓" (`.mm-done`, same action `finish-service-vision`, aria-label "Done, lock my vision"), no Ember image. The first-time "Complete my vision" button is unchanged (no seal shows there). `candle-01.css` one rule; `companion.html` versions 100.
+- Not changed: My Menu has the same pair (seal and "Build my menu"); waiting on the founder.
+
+## Build 99 · Claude: a way back from "I own this"
+
+ChatGPT's review of Build 98 asked whether she can move an item back once the 4 second Undo is gone. She could not from Money (owned rows had no button), so this adds it.
+
+- Engine 1.8.14 (`engine/parts/profits.js`): an owned Money line carries `ownedFrom`: `answers` (Foundation), `services` (a device she said she owns in Services) or `you` (marked in Money). New `G.unownNeed(plan, K, needId, asOf)` puts a purchase she marked back as it was: quoted with her quote, researching with her product or allowance, else open. It changes nothing it did not mark.
+- `public/companion/money-ledger.js` and `.css` (ChatGPT's, taken and released): "Need to buy" on rows marked by her, with Undo ("moved back to To open"); "From your Foundation" and "Owned in Services" link to where those are changed.
+- Tests: `tests/connected-visit.test.mjs` (allowance kept, plain round trip identical, answers untouched); `tests/browser/money-polish.cjs` (Need to buy after the toast).
+
+## Build 98 · Claude: Money polish, Undo toasts, and search as a floating card on phones
+
+The founder sent a "Master Implementation Brief" on December 4 (Money redesign, milestone wiring, predictive search, polish layer, QA checklist), then a review reply from ChatGPT: phone search must never be full screen, and "+ Add" stays inside the search with Undo. One hand did engine and screens.
+
+**Engine 1.8.13, guide 33.**
+- `engine/parts/profits.js`: what she owns is one group on the Money board, `owned` ("You already own"), and each line carries `need` and `ownable` (a room or device purchase she has not ordered or paid for). `defaultPerWeek` stays within 1 to 40, inside the new slider.
+- `engine/parts/search.js`: an owned Money line reads "You already own · $0 needed"; new copy keys `quickLabel`, `closeHint`, `addedToast` and action keys `view`, `check`, `added`.
+- `knowledge/guide/guide.json` (`connect.search`): the brief's five Quick searches, the close hint, the added toast and the short phone links.
+- Test: the brief's QA numbers ($1,200 bills, $65 facial, $18 consumables: Leaves $47, 6 a week; at $95: Leaves $77, 4 a week) in `tests/connected-visit.test.mjs`.
+- Browser: new `tests/browser/money-polish.cjs` (owned group, I own this and Undo, source link, Monthly copy, Profits parts, slider, save and Undo, at 320 with reduced motion, 375 and 1280); `tests/browser/search.cjs` now checks the floating card (14 px margins, at most 55%), tap outside, Added and Undo, and the pulse. Twelve browser checks in all.
+
+**Screens.**
+- New `public/companion/undo-toast.js` (mine): `ui.undoable(message, write)` runs one engine write and shows the toast; Undo restores the plan as it was, only if nothing changed it since. `ui.toastUndo(message, undo)` for the toast alone. Screens that stay open listen for `mm:plan`.
+- `public/companion/search.js` and `search.css` (mine): the floating phone card (radius 24, 14 px margins, at most 55dvh, frosted scrim, "Tap outside anywhere to close."), swipe up to close, inline "+ Add" with "Added ✓" and Undo, short links, `ui.pulse(el)` (the 1 s blush `.mm-target-pulse`), toast styles. Desktop box is 640 px wide with radius 20.
+- `public/companion/money-ledger.js` and `.css` (ChatGPT's, taken and released): SVG donut that glides, rolling totals, eyebrows and leads from the brief, owned group and "I own this" with Undo, source labels as links (`moneySource`), Profits with two donut parts and a key, consumables line, pills, slider 0 to 40, "Like these numbers?", "Synced with My Menu ✓", save with Undo, tabular figures, tab focus radius 6.
+- `public/companion/connected-milestone.js` (ChatGPT's, taken and released): `ui.openLaunchTile(id, after)` takes a callback; adding a step to her week goes through Undo ("Added to This week on Today").
+- `public/companion.html` (taken and released): `undo-toast.js` after `connected.js`, versions 98.
+
+**Not built from the brief, and why.** Sample figures in the brief's mockup are not shown where the library has no sourced figure (unknown stays unknown); her own or sourced figures show where they exist. "I own this" uses the plan's purchase record and does not rewrite Foundation answers. The add toast says "Money updated" rather than a dollar change, because the cost depends on what she chooses in Services. Register: E-67.
+
 ## Build 97 · Claude: search across the whole plan (the founder's mockup)
 
 The founder sent a mockup and a written spec on December 4: a Google-style search that shows every place a thing touches her plan, with a milestone picture and badge, a path pill, one line, and one action; brand and plain-word aliases; her license scope in the line rather than hidden. He added "for phones it has to be very sleek" and "you can match the reference". One hand did engine and screens.
@@ -11,12 +106,6 @@ The founder sent a mockup and a written spec on December 4: a Google-style searc
 **Screens.** New `public/companion/search.js` and `search.css` (mine). Small connecting changes, taken and released: `companion.html` (header button, files), `today.js` and `today.css` (the button on Today's strip, which hides the header), `money-ledger.js` (rows carry `data-row`; `ui.showMoneyRow(pane, id)` opens a pane at a row), `candle-01.js` (one line: an entry `{ serviceId }` opens that service, as tapping its card does; Services is otherwise untouched). Phone: full screen sheet, chips while empty, short button labels. 700 px and wider: the mockup's box and dropdown with full labels.
 
 **Not built, and why.** The mockup's sample lines ("Auto-adds device ($2,800 est.) · $35/visit tips", "2-wk lead time") are not shown: the library has no such figures, and wait times are never predicted. POS hardware and intake software are found only as far as the library has them (booking and records).
-
-## December 4 · Money calculation audit on Build 97 · ChatGPT review candidate
-
-Engine/UI review for Claude. The intake and source assumptions for eleven Money research categories are in [research PR 65](https://github.com/luispuello8/medspa-milestone/pull/65). This patch addresses E-67 through E-69 in the engine register. In Profits, the selected visit mix now determines monthly revenue and hours while a supply figure is open. The founder can enter that total in its treatment row and see the estimate update. An annual bill reopens at its original billed amount. With reviewed native cost defaults, applicable rows appear at their billing cadence, the founder’s own allowance or quote wins, and a native fee default alone does not enable review. Engine source and its generated browser copy are both included. No saved-plan format change.
-
-Checked locally against Build 97 at `ff22827`: 659 unit tests, all four content and release checks, the mixed-menu browser regression at 375 and 1280 px, and the full existing Money browser path at 320, 375, 890 and 1280 px. Production release and source publication are separate owner steps.
 
 ## Build 96 · Claude: Money as To open, Monthly and Profits (the founder's three mockups)
 

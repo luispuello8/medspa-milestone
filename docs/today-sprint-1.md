@@ -1,5 +1,21 @@
 # Medspa Milestone · shared MVP plan
 
+## December 6 release checklist
+
+Build 107 candidate, engine 1.8.17, guide 33, library 17. The integrated code was tested with a synthetic founder in Chromium at phone and desktop widths. The handoff links the [Money review](https://github.com/luispuello8/medspa-milestone/pull/66) and [cost research](https://github.com/luispuello8/medspa-milestone/pull/65).
+
+| Status | Sprint 1 check | Expected result |
+| --- | --- | --- |
+| Passed on candidate | Finish Vision, price a 60-minute facial at $95 and lock My Menu | Vision and Menu have their candles. The locked menu opens Profits. |
+| Passed on candidate | Save $18 directly on the facial and tap Mark numbers reviewed | Each visit leaves $77. Money lights with rent and opening budget blank. An entered $0 also qualifies in the engine test. |
+| Passed on candidate | Return to Today and add the recommended task to this week from My Milestone | Today shows 3 of 7 and 04 Business moves left. The weekly task is still there after reloading. |
+| Passed on candidate | Open the Blueprint on a separate completed plan | Today shows 7 of 7. The preview opens and downloads a valid PDF. |
+| Passed on candidate | Plan three $95 facials and three $200 treatments per week with the second supply cost missing | All appointments contribute to $3,835/month revenue and 4.5 hours/week. Saving the second supply total enables the full profit estimate. |
+| Passed on candidate | Reopen a $119 annual insurance quote | It displays $9.92 per month and reopens at $119 per year. A founder-entered zero overrides a published default. |
+| Source packet merged | Eleven cost categories across RI, MA and FL | Claude verifies eligibility and publishes the applicable records before the expanded estimates appear on test. |
+| Open for Claude | Review the engine PR, merge the reviewed candidate and deploy staging | Check the build at the test address and repeat the phone walk on that deployment. |
+| Open for Luis | Review the deployed test build | Luis decides promotion over Build 50. Sprint 2 covers My Milestone and Service Safety. |
+
 ## Where we are
 
 Sprint 1 starts at test Build 86, commit `957c83c`. That release brought the staircase artwork, four workspace candles, weekly scheduling, Blueprint preview, Service Safety, the Money ledger and practice-scoped saved plans together. Its fourth candle represented all of My Milestone. Its separate chapter prompt pushed the weekly card below the first phone screen.
