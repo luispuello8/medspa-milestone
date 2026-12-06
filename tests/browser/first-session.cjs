@@ -79,6 +79,9 @@ async function check(browser, width, fx, motion) {
     await page.locator('[data-v-action=finish-service-vision]').last().click();
     await page.locator('.c-toast', {hasText: 'Vision updated'}).waitFor();
     assert.equal(await page.locator('[data-mmc-ceremony]').count(), 0);
+    // Build 109 (founder): the locked vision keeps its title in a short band so the menu shows.
+    await page.locator('.vf-complete .vf-cover h1', {hasText: 'My service vision'}).waitFor();
+    assert((await page.locator('.vf-complete .vf-cover').boundingBox()).height <= 120, 'the vision header is a short band');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.deepEqual(errors, []);
   } finally { await page.close(); }

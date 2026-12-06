@@ -16,6 +16,24 @@
   },
   "builds": [
     {
+      "build": 109,
+      "date": "2026-12-06",
+      "by": "Claude",
+      "title": "Your saved vision: a short header, so you see the whole menu",
+      "review": "founder",
+      "engine": "1.8.18",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Services, your locked vision: \"My service vision\" stays at the top in a short band (about a quarter of the old height on a phone), so Opening with and your menu start right under it.",
+        "Ember's lock sits in one row beside \"Your vision is locked\", as on My Menu. Tapping Ember still unlocks it."
+      ],
+      "known": [],
+      "toTest": [
+        "On your phone, Services with a saved vision: the title band is short and you see Facials, its brands and the start of From My Menu without scrolling."
+      ]
+    },
+    {
       "build": 108,
       "date": "2026-12-06",
       "by": "ChatGPT",

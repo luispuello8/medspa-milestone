@@ -288,3 +288,17 @@
 .mq-batch footer [data-first-lock]{display:block;margin:0 0 6px;color:#50604f;font:500 .76rem/1.35 var(--sans);text-align:center}
 
 .md-form.md-add.mq-batch{gap:15px}.md-form.mq-batch fieldset[data-record]{gap:6px}.md-form.mq-batch [data-record]>label{margin-right:22px}.md-form.mq-batch [data-record] label{gap:2px}.md-form.mq-batch input[name=name]{font-size:1.05rem}.mq-batch .mq-sources summary,.mq-batch .mq-uses summary{padding:5px 0}.mq-batch [data-net]{padding:6px 9px}
+/* Build 109 (founder, December 6: "put that in a smaller header at the top and bring everything up so you see the full
+   menu"). The locked vision keeps its title in a short band; Ember's seal sits in one row under it, as on My Menu. */
+.vf-complete .vf-cover{min-height:0;display:block;padding:14px 18px;background-position:right 38%;background-size:cover}
+.vf-complete .vf-cover small{font-size:10px}
+.vf-complete .vf-cover p{margin:0;font-size:12px}
+.vf-complete .vf-cover h1{font-size:clamp(1.6rem,5.6vw,2.2rem);line-height:1.05;letter-spacing:-.03em;margin:4px 0 0;max-width:none}
+.vf-complete .vf-unlock-row{justify-items:start;margin:12px 18px 4px}
+.vf-complete .vf-unlock-row .vf-ember{display:inline-grid;grid-template-columns:44px auto;align-items:center;gap:12px;width:auto;height:auto;min-height:44px;margin:0;padding:0;border:0;border-radius:12px;background:transparent;box-shadow:none;text-align:start}
+.vf-complete .vf-unlock-row .vf-ember img{width:44px;height:44px;box-sizing:border-box;padding:3px;border:1px solid #b99a60;background:#fff8e8;box-shadow:0 1px 4px #67482224}
+.vf-complete .vf-unlock-row .vf-ember span{left:28px;right:auto;bottom:-2px;width:20px;height:20px}
+.vf-complete .vf-unlock-row .vf-ember svg{width:14px;height:14px}
+.vf-complete .vf-unlock-caption{position:static;transform:none;white-space:normal;font-size:13px}
+.vf-complete .vf-unlock-caption small{margin-top:2px;font-size:12px}
+@media(prefers-reduced-motion:no-preference){.vf-complete .vf-unlock-row .vf-ember:before{inset:0 auto auto 0;width:44px;height:44px}}

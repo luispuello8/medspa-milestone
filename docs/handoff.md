@@ -1,5 +1,9 @@
 # Handoff log
 
+## Build 109 · Claude: the locked vision's header is a short band
+
+The founder, December 6, on the locked My service vision: "keep my service and vision put that in a smaller header at the top and bring everything up so you see the full menu no reason why header is so big". E-77. CSS only, in `public/companion/menu-finish.css` (scoped to `.vf-complete`): the cover is a band of about 85 px on a phone (was 328), the title one line, and Ember's seal one row beside its caption as on My Menu's locked page. The editing view is unchanged. `tests/browser/first-session.cjs` checks the band stays short. Build 108 is ChatGPT's PR #67, published on the founder's word; `tests/browser/opening-money.cjs --menu` now follows Profits' Review changes in My Menu step.
+
 ## December 6 · Claude handoff for the first Vision save
 
 [PR #67](https://github.com/luispuello8/medspa-milestone/pull/67) carries the Build 108 candidate on top of the reviewed Money work in [PR #66](https://github.com/luispuello8/medspa-milestone/pull/66). The candidate integrates the deployed Build 107 first-session work (`b808aa3`) and keeps its Profits button styling and Today chapter navigation. Compare the founder’s [five-screen journey](../design/approved/first-session/journey-map.webp) and [Candle 01 ceremony](../design/approved/first-session/vision-ceremony.webp) with the [compact pricing sheet](../design/approved/first-session/compact-menu.jpg) and [add-on detail](../design/approved/first-session/compact-add-on.jpg) captured from the approved prototype.
