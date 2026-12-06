@@ -69,7 +69,11 @@ Where an option is something we can set up for her (email, domain, booking tools
 
 My Vision holds the founder’s service families, products and equipment. My Menu is where she creates and edits bookable treatments and add-ons. Each saved menu item appears in My Vision with its price, visit time and linked products. “Edit in My Menu” opens that item. Several treatments can be selected and priced together. A price suggested by the guide stays editable.
 
-On the first Vision save, Ember lights Candle 01 above the founder’s own picks. Price my first treatment opens her first opening family in the menu drawer. Saving that first priced treatment locks the opening menu. Its ready banner opens Profits. From a synced Profits view, the founder can start her first eligible Business step on Today. The button says when it also records a Money review. Revisions to Services show “Vision updated”.
+The app opens on My Milestone during setup. A completed landing assessment earns M0 Foundation, including answers the founder left open for later. A direct visitor starts or resumes the same assessment from M0. One plum card shows the next step from the saved plan. Ember explains what that step makes possible.
+
+On the first Vision save, Ember lights Candle 01 above the founder’s picks. Price my first treatment opens the pricing drawer. The founder can leave a priced menu in draft and return to it. Build my menu locks it and opens the way to Profits. After the founder saves her per-visit supplies, Mark numbers reviewed brings her back to the map. Foundation earns its own check alongside the seven milestones.
+
+The active launch chapter shows an eligible step from this practice. Add to this week puts that named task on Today. Once the three setup candles are lit, returning sessions open on Today. My Milestone keeps the full roadmap, opening guide, profile and Service Safety available. Revisions to Services show “Vision updated”.
 
 ## Rules that do not change
 

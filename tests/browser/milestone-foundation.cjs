@@ -33,6 +33,8 @@ async function check(browser,width,f) {
     await page.reload();assert.equal((await read()).foundation.answers.region,'Rhode Island');
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mm-companion-sample-v2')).answers.region),'Massachusetts');
     await nav('milestone');
+    await page.locator('.gm-tools summary').click();
+    await page.getByRole('button',{name:'Browse launch steps'}).click();
     assert.equal(await page.locator('.cx-tile').count(),4);
     // One list under the tiles: a tile filters it, a row's pill puts the step on her week, and nothing is listed twice.
     assert.equal(await page.locator('.cx-list').count(),1);assert.match(await page.locator('.cx-list h2').innerText(),/Recommended order/);
@@ -46,7 +48,7 @@ async function check(browser,width,f) {
     await page.locator('.cx-week[data-id="'+pinned+'"]').click();await page.waitForFunction(id=>!MMCompanionHost.guide().desk.steps.some(s=>s.id===id),pinned);
     await page.locator('.cx-tile').first().click();shown=await ids();assert(shown.length>0);assert.equal(new Set(shown).size,shown.length);
     assert.equal(await page.locator('.cx-list').count(),1);assert(await page.locator('.cx-tile.selected').count()===1);
-    await page.locator('.cx-back').click();assert.match(await page.locator('.cx-list h2').innerText(),/Recommended order/);
+    await page.getByRole('button',{name:'← All recommended',exact:true}).click();assert.match(await page.locator('.cx-list h2').innerText(),/Recommended order/);
     if(process.env.MM_SCREEN_DIR && width===375){await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:path.join(process.env.MM_SCREEN_DIR,'milestone-phone.png')});}
     await page.getByRole('button',{name:'Service Safety',exact:true}).click();
     const s=(await read()).safety, row=s.general.items.find(i=>i.from==='requirement');
@@ -54,7 +56,7 @@ async function check(browser,width,f) {
     const selectRow=()=>page.locator('[data-cx="safetyItem"][data-id="'+row.id+'"]').first();
     await selectRow().click();await top().locator('select').selectOption('onfile');await top().getByRole('button',{name:'Save status'}).click();
     await page.waitForFunction(id=>MMCompanionHost.guide().comply.some(x=>x.id===id&&x.status==='onfile'),row.id);
-    await page.reload();await nav('milestone');await page.getByRole('button',{name:'Service Safety',exact:true}).click();assert.match(await selectRow().innerText(),/On file/);
+    await page.reload();await nav('milestone');await page.locator('.gm-tools summary').click();await page.getByRole('button',{name:'Service Safety',exact:true}).click();assert.match(await selectRow().innerText(),/On file/);
     // Service Safety has two parts. A habit shows the page it was read on, and her tick is saved.
     assert.equal(await page.locator('.cx-part').count(),2);
     const habit=(await read()).safety.services[0].habits[0].items[0];
@@ -72,7 +74,7 @@ async function check(browser,width,f) {
     const pdf=await page.pdf({format:'Letter'});assert(pdf.length>5000);await page.emulateMedia({media:'screen'});await close();
     await nav('money');await page.getByRole('button',{name:'Mark numbers reviewed'}).click();assert((await read()).money.review.current);
     await nav('today');if(!await page.locator('.hs-pillar[data-id=money]').count())await page.locator('.hs-window').click();assert.match(await page.locator('.hs-pillar[data-id=money]').getAttribute('aria-label'),/complete/i);
-    await nav('milestone');await page.getByRole('button',{name:'Practice profile',exact:true}).click();await nav('services');await page.locator('.mm-services').waitFor();
+    await nav('milestone');await page.locator('.gm-tools summary').click();await page.getByRole('button',{name:'Practice profile',exact:true}).click();await nav('services');await page.locator('.mm-services').waitFor();
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mm-companion-sample-v2')).guide.buy['microderm-device'].paid),784);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);
     console.log(width+'px: Foundation, roadmap, shared safety record, Blueprint print and export, Money review and receipt passed.');

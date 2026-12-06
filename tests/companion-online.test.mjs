@@ -93,13 +93,14 @@ test('after the assessment she lands in the companion, and the earlier workspace
 test('on the app address the home page opens the app, and the public website is unaffected', async () => {
   const worker = (await import('../server/plan-worker.mjs')).default;
   const assets = { fetch: async () => new Response('<html>landing</html>', { status: 200, headers: { 'Content-Type': 'text/html' } }) };
-  const app = await worker.fetch(new Request('https://app.medspamilestone.com/'), { ASSETS: assets, APP_HOME: '/assessment' }, {});
+  const config = JSON.parse(readFileSync(new URL('../wrangler.app.jsonc', import.meta.url),'utf8').replace(/^\s*\/\/.*$/gm,''));
+  const app = await worker.fetch(new Request('https://app.medspamilestone.com/'), { ASSETS: assets, APP_HOME: config.vars.APP_HOME }, {});
   assert.equal(app.status, 302);
-  assert.equal(app.headers.get('Location'), '/assessment');
+  assert.equal(app.headers.get('Location'), '/companion');
   const site = await worker.fetch(new Request('https://medspamilestone.com/'), { ASSETS: assets }, {});
   assert.equal(site.status, 200);
   assert.equal(await site.text(), '<html>landing</html>');
-  const inner = await worker.fetch(new Request('https://app.medspamilestone.com/companion'), { ASSETS: assets, APP_HOME: '/assessment' }, {});
+  const inner = await worker.fetch(new Request('https://app.medspamilestone.com/companion'), { ASSETS: assets, APP_HOME: '/companion' }, {});
   assert.equal(inner.status, 200, 'only the home address is redirected');
 });
 
@@ -115,7 +116,7 @@ test('the marketing site leads to the app and never serves the product itself', 
   const home = await worker.fetch(new Request('https://medspamilestone.com/'), site, {});
   assert.deepEqual([home.status, await home.text()], [200, '<html>page</html>'], 'the landing page itself is still served');
   // On the app address, and on staging where nothing is set, the product is served where it is asked for.
-  const app = { ASSETS: assets, APP_HOME: '/assessment', APP_ORIGIN: 'https://app.medspamilestone.com' };
+  const app = { ASSETS: assets, APP_HOME: '/companion', APP_ORIGIN: 'https://app.medspamilestone.com' };
   assert.equal((await worker.fetch(new Request('https://app.medspamilestone.com/companion'), app, {})).status, 200);
   assert.equal((await worker.fetch(new Request('https://staging.example/assessment'), { ASSETS: assets }, {})).status, 200);
   // The browser side agrees with the server side, from one rule each.

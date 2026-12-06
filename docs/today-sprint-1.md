@@ -2,12 +2,13 @@
 
 ## December 6 release checklist
 
-The final staging walkthrough waits for both the reviewed Money changes and the completed Vision and My Menu flow. On the integrated build, Quick add accepts multiple treatments and saved Vision shows each item with an **Edit in My Menu** action. Use the browser commands below from the revision matching that deployment. These behaviors also identify the menu if the release is renumbered or the commits are squashed. The first-session bridge is in [PR #67](https://github.com/luispuello8/medspa-milestone/pull/67). A tap on **Price my first treatment →** in the first ceremony opens the pricing drawer. A later Services save shows “Vision updated”. The locked menu opens Profits, and **Start Step 1 on Today →** queues the first available Business step once the menu and Profits are synced.
+The final staging walkthrough waits for both the reviewed Money changes and the completed Vision and My Menu flow. On the integrated build, Quick add accepts multiple treatments and saved Vision shows each item with an **Edit in My Menu** action. Use the browser commands below from the revision matching that deployment. These behaviors also identify the menu if the release is renumbered or the commits are squashed. The first-session bridge is in [PR #67](https://github.com/luispuello8/medspa-milestone/pull/67). A tap on **Price my first treatment →** in the first ceremony opens the pricing drawer. A later Services save shows “Vision updated”. The guided map candidate adds an explicit menu lock, Money review, and choice of Business task. On that revision, **Mark numbers reviewed** opens M4 on My Milestone, then **Add to this week →** queues the displayed task and opens Today.
 
-Build 108 candidate, engine 1.8.18, guide 33, library 17. Staging Build 107 (`b808aa3`, engine 1.8.16) introduced the first-session links. Build 108 integrates the reviewed Money math, multi-select menu, pick names and automatic Business task. The integrated code was tested with a synthetic founder in Chromium at phone and desktop widths. The handoff links the [Money review](https://github.com/luispuello8/medspa-milestone/pull/66) and [cost research](https://github.com/luispuello8/medspa-milestone/pull/65).
+Build 109 candidate, engine 1.8.18, guide 33, library 17. It includes the shared Foundation entry and follows the Build 108 candidate. Staging Build 107 (`b808aa3`, engine 1.8.16) introduced the first-session links. Build 108 integrates the reviewed Money math, multi-select menu, pick names and automatic Business task. The integrated code was tested with a synthetic founder in Chromium at phone and desktop widths. The handoff links the [Money review](https://github.com/luispuello8/medspa-milestone/pull/66) and [cost research](https://github.com/luispuello8/medspa-milestone/pull/65).
 
 | Status | Sprint 1 check | Expected result |
 | --- | --- | --- |
+| Passed on candidate | Open the app directly or finish the landing assessment | Direct entry spotlights M0. Finishing the assessment from either entry credits Foundation and spotlights Vision. Reopening an unfinished menu spotlights M2. |
 | Passed on candidate | Finish Vision, price a 60-minute facial at $95 and lock My Menu | Vision and Menu have their candles. The locked menu opens Profits. |
 | Passed on candidate | Look at the locked menu, then tap Ember | The card is grayscale, the enlarged Ember seal stays in color and the lock turns. The testing build hides Save & sync my plan. |
 | Passed on candidate | Save $18 directly on the facial and tap Mark numbers reviewed | Each visit leaves $77. Money lights with rent and opening budget blank. An entered $0 also qualifies in the engine test. |
@@ -19,7 +20,7 @@ Build 108 candidate, engine 1.8.18, guide 33, library 17. Staging Build 107 (`b8
 | Open for Claude | Review the engine PR, merge the reviewed candidate and deploy staging | Check the build at the test address and repeat the phone walk on that deployment. |
 | Open for Luis | Review the deployed test build | Luis decides promotion over Build 50. Sprint 2 covers My Milestone and Service Safety. |
 
-At the approved staging revision, run `MM_TEST_STAGING=1 node tests/browser/menu-to-first-week.cjs` and `MM_TEST_STAGING=1 node tests/browser/home-stairs.cjs` with Playwright and Chrome. Both use the deployed sample plan in an isolated browser context. The same commands without that flag exercise the checkout. `MM_TEST_STAGING=1 node tests/browser/add-a-service.cjs` checks the full first-session path with a fresh anonymous founder at 375 × 812 in both motion settings.
+At the approved staging revision, run `MM_TEST_STAGING=1 node tests/browser/menu-to-first-week.cjs` and `MM_TEST_STAGING=1 node tests/browser/home-stairs.cjs` with Playwright and Chrome. Both use the deployed sample plan in an isolated browser context. The same commands without that flag exercise the checkout. Run `node tests/browser/opening-guide.cjs` for the two Foundation entries, interrupted setup and the desktop return to Today. `MM_TEST_STAGING=1 node tests/browser/add-a-service.cjs` checks the full first-session path with a fresh anonymous founder at 375 × 812 in both motion settings.
 
 ## Where we are
 
@@ -43,7 +44,7 @@ A founder enters a decision once. Services supplies the opening menu, the menu s
 
 | Moment | What Maya sees |
 | --- | --- |
-| Fresh plan | Start on Services. Foundation shows the answered count and earns its check at full completion. |
+| Fresh plan | My Milestone shows the full path and highlights Foundation. A submitted assessment credits Foundation and highlights Vision. Foundation is counted separately from the seven candles. |
 | Money underway | Two gold candles, Continue on Money, one weekly task card. Recording a quote and marking numbers reviewed are separate actions. |
 | Money reviewed | Three of seven lit. Business and its 04 label move to the left. Business receives Start. Earlier chapters remain reachable. |
 | Supplier task queued | A neutral Vendors pillar gains an amber flame. The scheduled row appears below. Queuing alone leaves focus in place. |

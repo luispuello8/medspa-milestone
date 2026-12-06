@@ -207,7 +207,7 @@
     const slider='<div class="pf-week"><label for="pf-range"><strong>Weekly patients</strong><output id="pf-count">'+esc(pf.perWeek)+'</output></label><input id="pf-range" type="range" min="0" max="40" step="1" value="'+esc(pf.perWeek)+'" data-pf="week"><small id="pf-week">'+esc(weekText(pf))+'</small></div>';
     const save=write?'<section class="ml-cta"><p>Like these numbers?</p><small id="pf-note">'+esc(saveNote(pf))+'</small><div><button class="cx-button primary" data-cx="saveProfits" id="pf-save"'+(pf.changes.length?'':' disabled')+'>'+esc(saveLabel(pf))+'</button></div></section>':'';
     settle();
-    return '<section><div class="ml-summary" id="pf-hero">'+profitsHero(pf)+'</div><h3 class="pf-title">Your services</h3>'+cards+mix+slider+save+ui.review(g.money.review,'profits',g)+(g.vision.myMenu.locked?ui.practiceLink(g):'')+ui.profitsToday(g,!pf.changes.length)+'</section>';
+    return '<section><div class="ml-summary" id="pf-hero">'+profitsHero(pf)+'</div><h3 class="pf-title">Your services</h3>'+cards+mix+slider+save+'<div data-profits-review'+(pf.changes.length?' hidden':'')+'>'+ui.review(g.money.review,'profits',g)+(g.vision.myMenu.locked?ui.practiceLink(g):'')+'</div></section>';
   }
   ui.profitsSynced=()=>!profitsData(ui.guide()).changes.length;
   const saveNote=pf=>pf.changes.length?'Your new prices and times stay here until you save them.':'Try a price or time here. Save it in My Menu.';
@@ -221,7 +221,7 @@
     const week=document.getElementById('pf-week');if(week)week.textContent=weekText(pf);
     const count=document.getElementById('pf-count');if(count)count.textContent=pf.perWeek;
     const save=document.getElementById('pf-save');if(save){save.disabled=!pf.changes.length;save.textContent=saveLabel(pf);}
-    const onward=document.querySelector('[data-profits-today]');if(onward)onward.hidden=!!pf.changes.length;
+    const review=document.querySelector('[data-profits-review]');if(review)review.hidden=!!pf.changes.length;
     const note=document.getElementById('pf-note');if(note)note.textContent=saveNote(pf);
     settle();
   }

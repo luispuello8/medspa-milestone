@@ -34,7 +34,7 @@ function load(){
   saved=null;
  }
  personalState=saved||empty();
- if(mode==='sample'&&sampleState)return copy(sampleState);
+ if(mode==='sample'&&sampleState&&!/[?&]from=milestone(?:&|$)/.test(window.location?.search||''))return copy(sampleState);
  return copy(personalState);
 }
 var state=load();
@@ -506,7 +506,7 @@ function goCompanion(){try{var L=window.location;if(!guideOn||cameByLink||state.
 function render(focus){
  if(revealActive)return;
  if(freshAssessment && state.phase==='result' && M.ready(state.answers) && !cameByLink && !state.sample && guideOn && !document.documentElement?.classList?.contains('embedded') && !/[?&]classic=1(?:&|$)/.test(window.location?.search||'') && window.location?.replace && save()){
-  window.location.replace('/companion?from=assessment');return;
+  window.location.replace(/[?&]from=milestone(?:&|$)/.test(window.location.search) ? '/companion?from=foundation' : '/companion?from=assessment');return;
  }
  if(goCompanion())return;
  if(askReturn){root.innerHTML=returnView();if(document.body)document.body.dataset.mmPhase='return';if(focus){var rh=root.querySelector(confirmRestart?'.return-confirm .btn':'h1');if(rh)rh.focus({preventScroll:true});}return;}

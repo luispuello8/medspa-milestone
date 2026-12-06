@@ -13,7 +13,7 @@
   var session = { decisions: [], steps: [], records: [] };
 
   /* ---------- small helpers ---------- */
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var esc = window.MMConnected.esc;
   function el(html) { var t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; }
   function copy(v) { return JSON.parse(JSON.stringify(v)); }
   function today() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -108,9 +108,16 @@
   document.addEventListener('error', function (e) { var t = e.target; if (t && t.matches && t.matches('img[data-asset]')) { var p = t.parentNode; t.remove(); p.classList.remove('is-loading'); } }, true);
 
   /* ---------- state: her real saved plan, or the sample ---------- */
+  function personalPlan() {
+    try {
+      var p = JSON.parse(localStorage.getItem(PLAN_KEY));
+      return p && p.v === 1 && !p.sample && p.answers && p.work ? p : null;
+    } catch (e) { volatile = true; return null; }
+  }
+  function writePlan(p) { localStorage.setItem(PLAN_KEY, JSON.stringify(p)); }
   function readPlan() {
-    try { var p = JSON.parse(localStorage.getItem(PLAN_KEY)); if (p && p.v === 1 && !p.sample && (p.phase === 'workspace' || p.phase === 'result') && p.answers && p.answers.role && p.work) return p; } catch (e) { volatile = true; }
-    return null;
+    var p = personalPlan();
+    return p && ['workspace','result'].includes(p.phase) && p.answers.role ? p : null;
   }
   function begin(s) {
     s.guide = G.begin(s.guide, today());
@@ -122,16 +129,21 @@
   }
   function sample() { var s = C.sample(today(), G.addDays); return begin({ firstName: s.firstName, answers: s.answers, guide: s.guide, sim: {}, inventory: [] }); }
   function load() {
-    var p = /[?&]sample=1(?:&|$)/.test(location.search) ? null : readPlan();
-    if (p) { real = true; return begin({ firstName: typeof p.firstName === 'string' ? p.firstName.slice(0, 60) : '', answers: p.answers, guide: p.work.guide, sim: p.work.sim, inventory: p.work.inventory, team: p.work.team }); }
+    var p = sampleMode ? null : readPlan();
+    real = !!p;
+    if (p) return begin({ firstName: typeof p.firstName === 'string' ? p.firstName.slice(0, 60) : '', answers: p.answers, guide: p.work.guide, sim: p.work.sim, inventory: p.work.inventory, team: p.work.team });
+    if (!sampleMode) return null;
     try { var s = JSON.parse(localStorage.getItem(SAMPLE_KEY)); if (s && s.answers && s.guide) return begin(s); } catch (e) { volatile = true; }
     return sample();
   }
+  var entryParams = new URLSearchParams(location.search);
+  var sampleMode = entryParams.get('sample') === '1';
+  var entrySource = entryParams.get('from');
   var state = load();
-  var guideEntry = /[?&]from=(assessment|guide)(?:&|$)/.test(location.search);
-  if (!real && !new URLSearchParams(location.search).has('sample')) { location.replace('/assessment'); return; }
-  if (guideEntry && !real) { location.replace('/assessment'); return; }
-  if (guideEntry) tab = 'openingGuide';
+  if (!state) { foundationEntry(); return; }
+  var defaultEntry = real && entrySource !== 'guide';
+  if (defaultEntry) tab = guide().homeJourney.planningComplete ? 'today' : 'milestone';
+  else if (real) tab = 'openingGuide';
   var ui = (function () { try { var u = JSON.parse(localStorage.getItem(UI_KEY)); if (u && typeof u === 'object') return { resume: u.resume && typeof u.resume === 'object' ? u.resume : {}, kept: u.kept && typeof u.kept === 'object' ? u.kept : {}, swiped: !!u.swiped, sky: u.sky === 'day' || u.sky === 'dusk' ? u.sky : '' }; } catch (e) { /* first visit */ } return { resume: {}, kept: {}, swiped: false, sky: '' }; })();
   function saveUi() { try { localStorage.setItem(UI_KEY, JSON.stringify(ui)); } catch (e) { /* not essential */ } }
   var savedTimer = 0;
@@ -151,7 +163,7 @@
   function save(quiet) {
     if (outdated()) return;
     try {
-      if (real) { var p = readPlan(); if (p) { p.work.guide = state.guide; p.work.sim = state.sim; p.work.inventory = state.inventory; p.work.team = state.team; localStorage.setItem(PLAN_KEY, JSON.stringify(p)); } else volatile = true; }
+      if (real) { var p = readPlan(); if (p) { p.work.guide = state.guide; p.work.sim = state.sim; p.work.inventory = state.inventory; p.work.team = state.team; writePlan(p); } else volatile = true; }
       else localStorage.setItem(SAMPLE_KEY, JSON.stringify(state));
     } catch (e) { volatile = true; }
     queueOnline();
@@ -1348,7 +1360,9 @@
     }).catch(function () { setOnline('off'); });
   }
   function pullOnline() {
-    state.guide = G.begin((online.snapshot.work || {}).guide, today()); online.state = 'on'; online.dirty = false; save(true); render();
+    state.guide = G.begin((online.snapshot.work || {}).guide, today()); online.state = 'on'; online.dirty = false; save(true);
+    if (defaultEntry) tab = guide().homeJourney.planningComplete ? 'today' : 'milestone';
+    render();
     toast('Opened your online copy on this device.');
   }
   function pushOnline(keep) {
@@ -1561,6 +1575,32 @@
   }
 
   /* ---------- shell ---------- */
+  // Render the same map before we have a plan. Only the assessment may save an unfinished Foundation.
+  function foundationEntry() {
+    var draft = personalPlan();
+    var partial = !!draft && (draft.step > 0 || Object.values(draft.answers).some(v => Array.isArray(v) ? v.length > 0 : !!v));
+    tab = 'milestone';
+    doc.dataset.tab = tab;
+    doc.dataset.foundationEntry = '';
+    syncMenuTab();
+    document.querySelectorAll('.c-nav button').forEach(function (b) {
+      b.disabled = b.dataset.v !== tab;
+      if (b.disabled) b.removeAttribute('aria-current'); else b.setAttribute('aria-current', 'page');
+    });
+    stage.innerHTML = window.MMConnected.screens.milestone(null, {partial:partial});
+    movePill();
+    window.addEventListener('resize', movePill);
+    window.addEventListener('storage', function (e) { if (e.key === PLAN_KEY && readPlan()) location.reload(); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted && readPlan()) location.reload(); });
+    // An authenticated founder can arrive on a device with no local copy. A draft always stays hers.
+    if (!draft && window.fetch && !volatile) planApi('GET').then(function (r) {
+      var snap = r.body.snapshot;
+      if (r.status !== 200 || !snap?.work || !snap.answers?.role || localStorage.getItem(PLAN_KEY) !== null) return;
+      writePlan({v:1, assessmentVersion:2, phase:'workspace', step:0,
+        answers:snap.answers, work:snap.work, firstName:snap.firstName || ''});
+      location.reload();
+    }).catch(function () { /* A guest or offline device can start Foundation here. */ });
+  }
   function syncMenuTab() {
     var slot=document.querySelector('.c-nav [data-menu-slot]');
     if(slot.dataset.v==='myMenu')return;
@@ -1613,7 +1653,7 @@
   function render() {
     var current = guide();
     syncMenuTab(current.vision.saved || tab === 'today' || tab === 'myMenu');
-    window.MMConnected.header(host,current);
+    window.MMConnected.header(host,current,tab);
     if (tab === 'openingGuide' && real) stage.innerHTML=openingGuideView();
     else if (tab === 'myMenu' && !current.vision.saved) stage.innerHTML = '<section class="cx-page"><h1>My Menu</h1><p>Choose your opening services to start your menu.</p><button class="cx-button" data-act="tab" data-v="services">Choose my services</button></section>';
     else if (tab === 'services' || tab === 'myMenu') {
@@ -1625,7 +1665,7 @@
       stage.replaceChildren(workspace);
       window.MMCompanionFlows.candle01(host, tab === 'myMenu' ? 'myMenu' : servicesEntry, workspace);
       servicesEntry = undefined;
-    } else if (tab === 'milestone') stage.innerHTML = window.MMConnected.screens.milestone(current);
+    } else if (tab === 'milestone') stage.innerHTML = window.MMConnected.screens.milestone(current, {fromFoundation:entrySource === 'foundation'});
     else stage.innerHTML = tab === 'money' ? window.MMConnected.money(current) : tab === 'build' ? buildView() : tab === 'journey' ? journeyView() : tab === 'practice' ? practiceView() : todayView();
     doc.dataset.tab = tab;
 
@@ -1645,12 +1685,7 @@
   }
   function show(next, afterRender) {
     if (next === tab) { if (afterRender) afterRender(); window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
-    if (tab === 'openingGuide' && guideEntry) {
-      var url = new URL(location.href);
-      url.searchParams.delete('from');
-      history.replaceState(history.state, '', url);
-      guideEntry = false;
-    }
+    defaultEntry = false;
     var run = function () { tab = next; render(); window.scrollTo(0, 0); if (afterRender) afterRender(); };
     if (document.startViewTransition && !reduce) document.startViewTransition(run); else run();
   }
@@ -1782,7 +1817,7 @@
       var item=G.assessmentPreview(engineInput());
       if(item?.need) window.MMVisionMoney.planning(host,item.need.id,refreshIntroBudget);
     },
-    tab: function (v) { if (stack.length) { var top = stack[stack.length - 1]; closeThen(top, function () { if (stack.length) ACTIONS.tab(v); else show(v); }); return; } show(v); },
+    tab: function (v) { if (stack.length) { var top = stack[stack.length - 1]; closeThen(top, function () { ACTIONS.tab(v); }); return; } if (v === 'milestone') window.MMConnected.openMilestoneMap(); else show(v); },
     close: function () { close(); },
     about: aboutSheet,
     date: dateSheet,
@@ -1826,7 +1861,7 @@
   /* Another tab (the earlier workspace) may change the same plan. Pick it up rather than overwrite it. */
   window.addEventListener('storage', function (e) { if (real && e.key === PLAN_KEY) {
       if (stack.length) { changedInAnotherTab = true; }
-      else { changedInAnotherTab = false; state = load(); render(); }
+      else { changedInAnotherTab = false; state = load(); if (!state) { location.reload(); return; } render(); }
     } });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
   var savedReturn = history.state && history.state.brandReturn;
@@ -1835,7 +1870,13 @@
     document.addEventListener('DOMContentLoaded', function () { history.replaceState({layer: 0}, ''); openingServices({ brandReturn: savedReturn }); }, { once: true });
   } else history.replaceState({ layer: 0 }, '');
   if(/^app\./.test((window.location&&window.location.hostname)||'')&&document.querySelectorAll)document.querySelectorAll('a[href="/"]').forEach(function(a){a.setAttribute('href','https://medspamilestone.com/');});
+  if (['assessment','foundation','guide'].includes(entrySource)) {
+    var entryUrl = new URL(location.href);
+    entryUrl.searchParams.delete('from');
+    history.replaceState(history.state, '', entryUrl);
+  }
   save(true);
   render();
+  entrySource = '';
   connectOnline();
 })();

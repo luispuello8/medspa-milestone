@@ -323,5 +323,10 @@
     }
     return {render,act,settle,editItem,startFirst:(vision,familyId,redraw)=>addItems(vision,options(vision).find(s=>s.id===familyId),redraw)};
   }
-  root.MMTreatmentMenu={create};
+  function prepareFirst(vision, host) {
+    const selected = options(vision);
+    const first = selected.find(s => s.intent === 'open') || selected[0];
+    if (first && !vision.myMenu.locked) host.keep('menu:first-family', first.id);
+  }
+  root.MMTreatmentMenu = {create, prepareFirst};
 })(window);

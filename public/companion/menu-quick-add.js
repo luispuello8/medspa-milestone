@@ -145,7 +145,6 @@
     if (!first?.inVision || vision.myMenu.locked || !host.canWrite()) return;
     const e = c.e, rows = new Map(), guide = host.guide(), cache = new Map();
     let family = first, serial = 0, showAll = false;
-    const firstPricedMenu = !vision.offerings.some(o=>o.kind==='treatment') && vision.offerings.every(o=>o.status==='ready' && !o.missing);
     const familyRank = s => familyOrder.get(s.id) ?? familyOrder.size;
     const families = [...vision.services].sort((a,b) => familyRank(a)-familyRank(b));
     const title = extrasOnly ? 'Add an add-on' : 'Add a service';
@@ -157,7 +156,7 @@
       '<section><div class="mq-section-head"><h3 data-selected>Selected treatments</h3><button type="button" class="mmv-text" data-jump-extras>Add-ons ↓</button></div><div data-records></div><button type="button" class="mmv-text" data-custom>+ My own treatment</button></section>')+
       '<section class="mq-extras"><h3 tabindex="-1">Quick add-ons</h3><div class="mq-grid"></div><button type="button" class="mmv-text" data-custom-extra>+ My own add-on</button>'+
       '<div class="mq-summary" aria-label="Selected add-ons"></div></section><p data-family-note hidden></p>'+
-      '<footer><small data-first-lock hidden>Your first priced treatment locks My Menu for Profits. Tap Ember to edit it later.</small><button class="tm-quick-add" type="submit">Add to menu</button></footer></form>', true);
+      '<footer><button class="tm-quick-add" type="submit">Add to menu</button></footer></form>', true);
     const form = sheet.querySelector('form'), box = sel => form.querySelector(sel);
     const available = id => (vision.collection.byService[id]?.items || []).filter(i => !i.unavailable && !i.outOfView);
     const group = id => vision.services.find(s => s.id === id);
@@ -243,7 +242,6 @@
       const footer = box('footer button');
       footer.textContent = n ? 'Add '+n+' to menu' : 'Add to menu';
       footer.setAttribute('aria-disabled', String(!n));
-      box('[data-first-lock]').hidden=!(firstPricedMenu && [...rows.values()].some(r=>r.kind==='treatment'));
       if (!extrasOnly) box('[data-selected]').textContent = 'Selected treatments ('+[...rows.values()].filter(r => r.kind==='treatment').length+')';
     }
     function net(row, el) {
@@ -387,11 +385,6 @@
             failure='A linked product or device is unavailable. Review the selection.'; break;
           }
           ids.push(id);
-        }
-        if (!failure && firstPricedMenu && draft.some(row=>row.kind==='treatment') &&
-            !current.offerings.some(o=>o.kind==='treatment') && current.offerings.every(o=>o.status==='ready' && !o.missing)) {
-          plan = G.completeMenu(plan,K,day);
-          if (!plan.vision.menuDoneOn) failure='Your menu could not be locked. Review your Vision and try again.';
         }
         return failure ? original : plan;
       },true);

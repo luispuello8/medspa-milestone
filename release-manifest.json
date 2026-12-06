@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 109,
+      "date": "2026-12-06",
+      "by": "ChatGPT",
+      "title": "My Milestone opens on your next step",
+      "review": "founder",
+      "engine": "1.8.18",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "A new founder sees the launch map first. If she completed the landing assessment, Foundation already shows her license, state and owned items.",
+        "The highlighted card opens her next step. A priced menu stays editable until she locks it. Profits sends her to Business when she marks her numbers reviewed.",
+        "She can add the recommended task to her week. After setup, her next visit opens on Today with her chosen task."
+      ],
+      "toTest": [
+        "Open the app in a fresh browser. Start Foundation, leave partway through, and return. Finish it and check that Vision is highlighted.",
+        "Complete the assessment from the landing page in a separate browser. Check that your answers are credited immediately. Price a facial, return to the map before locking, and resume My Menu.",
+        "Lock a $95 facial, save $18 in supplies on its Profits row and mark numbers reviewed. Check Foundation plus 3 of 7, add the Business step, and reload Today."
+      ],
+      "known": []
+    },
+    {
       "build": 108,
       "date": "2026-12-06",
       "by": "ChatGPT",

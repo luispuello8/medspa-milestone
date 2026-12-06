@@ -120,9 +120,3 @@ html[data-tab=money] body{background:#faf6f0}.ml-money{max-width:680px;margin:au
 .ml-summary h2.pf-figure.is-loss{color:#9a3b4b}
 .ml-summary h2.pf-figure small{font-family:var(--ml-sans);font-size:14px;font-weight:600;letter-spacing:0;color:#6f5a5e}
 /* Build 107: the first-session bridge from Profits to Today. */
-.ml-money .pf-today{margin-top:18px;padding:14px 2px;border-block:1px solid #e0d5cc;gap:10px}
-.ml-money .pf-today[hidden]{display:none}
-.ml-money .pf-today span{font-weight:600}
-.ml-money .pf-today .cx-button{flex:1 1 100%}
-@media(min-width:600px){.ml-money .pf-today .cx-button{flex:0 0 auto}}
-.ml-money .pf-today .cx-button.primary{color:#fffaf3;background:#541e32;border-color:#541e32}
