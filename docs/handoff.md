@@ -1,5 +1,9 @@
 # Handoff log
 
+## December 6 · Money estimate research ready for library review · ChatGPT
+
+[Money cost research](../design/research/money-costs-build-96.md) covers the eleven requested categories in Rhode Island, Massachusetts and Florida. It includes source prices, billing units, eligibility, editable assumptions and the founder's override. The research was audited on Build 97 and integrated with Build 106. It is a reference packet. Claude verifies and publishes the applicable records. Publication should be checked with an eligible plan, an ineligible plan and a founder quote of $0. [Money engine and screen review](https://github.com/luispuello8/medspa-milestone/pull/66) is tracked separately.
+
 ## Build 106 · Claude: Quick add keeps its thumbnails
 
 The founder, December 4: "we love the thumbnails and simplicity 1 tap when adding services remember". Build 105 had turned Quick add into text chips; `menu-drawer.js` puts each treatment's own picture back (`c.pic`), in a two-column grid on a phone, the check on the picture, and a soft hyphen after a leading prefix (Hydro, Micro...) so a long name breaks only when it must. CSS in `menu-finish.css`. Also his decision: Pairs with stays out for now. Files taken and released.
