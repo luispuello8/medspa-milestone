@@ -183,7 +183,7 @@
     /* A completed menu is a finished thing (the founder, Build 50): the print, the lit candle, and one quiet way to unlock it. */
     function finishedMenu(vision){
       const on=vision.myMenu?.completedOn, when=on&&host.fmt?host.fmt(on,'long'):'';
-      return '<div class="mmv-content tm-menu tm-studio tm-done tm-bound"><section class="lp-bridge"><p class="c-eyebrow">Your opening menu is ready</p><h2>What does each visit leave?</h2>'+window.MMConnected.menuBudget(host.guide())+'<button type="button" class="cx-button primary" data-cx="menuNumbers">View my numbers in Money</button></section><div class="vf-binding"><div class="tm-sheet is-final">'+plate(false)+'<div class="vf-unlock-row">'+c.emberSeal(true,'menu-unlock','Unlock menu to edit')+'</div>'+printed(vision)+
+      return '<div class="mmv-content tm-menu tm-studio tm-done tm-bound"><section class="lp-bridge"><p class="c-eyebrow">Your opening menu is ready</p><h2>What does each visit leave?</h2>'+window.MMConnected.menuBudget(host.guide())+'<button type="button" class="cx-button primary" data-cx="menuNumbers">See my monthly profit →</button></section><div class="vf-binding"><div class="tm-sheet is-final">'+plate(false)+'<div class="vf-unlock-row">'+c.emberSeal(true,'menu-unlock','Unlock menu to edit')+'</div>'+printed(vision)+
         '<div class="tm-seal">'+host.candle(true,'is-mini')+'<strong>Candle 02 · Menu complete</strong><small>'+(when?c.e(when)+' · ':'')+'Synced to Money'+'</small></div></div>'+
         '</div></div>';
     }

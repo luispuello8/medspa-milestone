@@ -197,8 +197,10 @@
     const slider='<div class="pf-week"><label for="pf-range"><strong>Weekly patients</strong><output id="pf-count">'+esc(pf.perWeek)+'</output></label><input id="pf-range" type="range" min="0" max="40" step="1" value="'+esc(pf.perWeek)+'" data-pf="week"><small id="pf-week">'+esc(weekText(pf))+'</small></div>';
     const save=write?'<section class="ml-cta"><p>Like these numbers?</p><small id="pf-note">'+esc(saveNote(pf))+'</small><div><button class="cx-button primary" data-cx="saveProfits" id="pf-save"'+(pf.changes.length?'':' disabled')+'>'+esc(saveLabel(pf))+'</button></div></section>':'';
     settle();
-    return '<section><div class="ml-summary" id="pf-hero">'+profitsHero(pf)+'</div><h3 class="pf-title">Your services</h3>'+cards+mix+slider+save+ui.review(g.money.review,'profits',g)+(g.vision.myMenu.locked?ui.practiceLink(g):'')+'</section>';
+    return '<section><div class="ml-summary" id="pf-hero">'+profitsHero(pf)+'</div><h3 class="pf-title">Your services</h3>'+cards+mix+slider+save+ui.review(g.money.review,'profits',g)+(g.vision.myMenu.locked?todayLink(pf):'')+'</section>';
   }
+  // First-session bridge: once Profits matches My Menu, the next move is Business on Today.
+  const todayLink=pf=>'<aside class="lp-link pf-today" id="pf-today"'+(pf.changes.length?' hidden':'')+'><span>Your numbers are synced. Next, your business.</span><button type="button" class="cx-button primary" data-cx="todayChapter" data-id="business">Start Step 1 on Today →</button></aside>';
   const saveNote=pf=>pf.changes.length?'Your new prices and times stay here until you save them.':'Play with price and time. My Menu changes only when you save.';
   const saveLabel=pf=>pf.changes.length?'Save changes to My Menu →':'Synced with My Menu ✓';
   // Live: the sandbox repaints its figures without redrawing the inputs she is using.
@@ -211,6 +213,7 @@
     const count=document.getElementById('pf-count');if(count)count.textContent=pf.perWeek;
     const save=document.getElementById('pf-save');if(save){save.disabled=!pf.changes.length;save.textContent=saveLabel(pf);}
     const note=document.getElementById('pf-note');if(note)note.textContent=saveNote(pf);
+    const next=document.getElementById('pf-today');if(next)next.hidden=!!pf.changes.length;
     settle();
   }
   document.addEventListener('input',e=>{

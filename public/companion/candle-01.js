@@ -190,6 +190,24 @@ function finishedService(v){
 function enterMyMenu(){
  leaveCeremony();host.keep('menu:from-vision',true);exitWorkspace(()=>host.showTab('myMenu'));
 }
+/* The first save of her vision (the founder's first-session brief, December 6): what she picked, where she is on the way to
+   her numbers, and Ember saying why one price matters. Presentation only. */
+function firstVisionGuidance(v){
+ const picks=Object.values(v.collection.byService||{}).flatMap(s=>s.items||[]).filter(i=>!i.unavailable);
+ const shown=picks.slice(0,5),more=picks.length-shown.length;
+ const pill=picks.length?'<div class="mmc-picks" aria-label="'+C.e(picks.length+' pick'+(picks.length===1?'':'s')+' saved')+'">'+shown.map(i=>'<i>'+C.pic(i)+'</i>').join('')+(more>0?'<b>+'+more+'</b>':'')+'<span>'+picks.length+' pick'+(picks.length===1?'':'s')+' saved</span></div>':'';
+ const step=(n,title,state,cls)=>'<li class="'+cls+'"><b>'+n+'</b><span><strong>'+title+'</strong><small>'+state+'</small></span></li>';
+ return pill+'<ol class="mmc-chain" aria-label="Your next steps">'+step('01','Vision','Saved ✓','is-done')+step('02','My Menu','Set 1 price','is-next')+step('03','Profits','Unlocks next','is-later')+'</ol>'+
+  '<p class="mmc-ember"><img src="/images/ember/default.svg" width="34" height="40" alt=""><span>Services stay a dream until they have a price. Put just one treatment on your menu and I will turn your picks into real opening costs and show how many clients a week cover your bills.</span></p>';
+}
+/* 2. Price my first treatment: My Menu, with Add a service already open on her first family still without a treatment
+   (the same button her receipt shows, so the sheet and its checks are the ones she would reach by hand). */
+function enterMyMenuPricing(){
+ leaveCeremony();host.keep('menu:from-vision',true);
+ exitWorkspace(()=>host.showTab('myMenu',()=>root.requestAnimationFrame(()=>{
+  root.document.querySelector('.mm-menu-receipt [data-v-action="menu-add-service"],.mm-menu-receipt [data-v-action="menu-pick-service"]')?.click();
+ })));
+}
 /* Where Back beside the forward button leads: her vision while she adjusts a service from it, otherwise the chosen service
    before this one, and from the first service the list of services. */
 function previousStep(){
@@ -334,9 +352,9 @@ function paint(next,id,back=false,keepScroll=false){
  }
  const html=stage==='myMenu'?treatmentMenu.render(v):
    stage==='celebrate' && workspace?root.MMCandleCeremony.render(host,{
-    litId:'services',brand:'/images/medspa-milestone-header.png',kicker:'Candle 01 complete',heading:'Your vision is complete.',
-    description:'Your choices are saved. Next, give a treatment a price and visit time in My Menu. Money will use that price.',journey:host.guide().homeJourney,guided:true,
-    actions:C.action('Continue to My Menu','ceremony-menu','',{primary:true})+C.action('Stay with my vision','ceremony-stay','',{text:true})
+    litId:'services',brand:'/images/medspa-milestone-header.png',kicker:'Candle 01 lit · Vision saved',heading:'Your vision is lit. Now, what are you charging?',
+    description:'Your picks are saved.',guided:true,guidance:firstVisionGuidance(v),
+    actions:C.action('Price my first treatment →','ceremony-price','',{primary:true})+C.action('Stay in Services','ceremony-stay','',{text:true})
    }):stage==='offerings'?root.MMFacialDraft.menu(v,C,...visionWorld(v),{workspace:!!workspace,practiceName:host.guide().practiceName,candle:host.candle(v.completionMode!=='draft','is-mini')}):stage==='facialApproach'?facial.approach():
    stage==='facialDiscovery'?facial.discovery(v,filter):stage==='discover'?facial.serviceDiscovery(v,active,serviceFilter):V.render(stage,v,active,productBrand,modelId,reviewSection,!!collectionEdit,selectionWorkspace);
  if(same&&keepScroll){
@@ -356,10 +374,7 @@ function paint(next,id,back=false,keepScroll=false){
    page.classList.add('mmc-ceremony-page');leaveCeremony();
    const unmount=root.MMCandleCeremony.mount(page,layer,host);
    page.querySelector('h1')?.focus({preventScroll:true});
-   const nextMenu=workspace?root.setTimeout(()=>{
-    if(page.isConnected && stage==='celebrate' && !root.document.hidden)enterMyMenu();
-   },7000):null;
-   disposeCeremony=()=>{if(nextMenu!==null)root.clearTimeout(nextMenu);unmount()};
+   disposeCeremony=()=>unmount();
   }
  }
  const inspect=page.querySelector('.fd-inspect[data-v-action="offer-detail"],.fd-inspect[data-v-action="facial-device-detail"]');
@@ -697,10 +712,11 @@ layer.addEventListener('click',ev=>{
   const after=host.change(p=>host.G.completeServiceVision({knowledge:host.knowledge,answers:host.answers(),asOf:host.today(),progress:p},path),true).vision;
   if(after.completionMode!=='locked')return;
   host.syncMenuTab?.(true);
-  if(before.completionMode==='editing'){redraw();revealVision();}
+  if(before.completionMode==='editing'){redraw();revealVision();host.toast('Vision updated');}
   else paint('celebrate','',false);
   root.scrollTo?.(0,0);return;
  }
+ if(cmd==='ceremony-price'){enterMyMenuPricing();return}
  if(cmd==='ceremony-menu'||cmd==='review-menu'||cmd==='open-menu'){enterMyMenu();return}
  if(cmd==='ceremony-stay'){paint('offerings','',true);revealVision();return}
  if(cmd==='review-requirements'){exitWorkspace(()=>host.visionRequirements(id));return}

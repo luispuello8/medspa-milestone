@@ -1,5 +1,17 @@
 # Handoff log
 
+## Build 107 · Claude: the first-session path, Services to Today
+
+A pasted brief (December 6): wire Services, the Candle 01 ceremony, My Menu, Money (Profits) and Today into one first-session path, no em dashes. E-73. No engine change (1.8.16).
+
+- `public/companion/candle-01.js`: the first save shows the ceremony with "Candle 01 lit · Vision saved", "Your vision is lit. Now, what are you charging?", her picks as thumbnails, the chain Vision / My Menu / Profits and Ember's note. Price my first treatment (`ceremony-price`) opens My Menu and clicks its Add a service, so the Build 105 sheet opens on her first family. Stay in Services is kept. The 7-second auto-advance is gone. A later save of an edited vision skips the ceremony and toasts Vision updated.
+- `public/companion/candle-ceremony.css`: `.mmc-picks`, `.mmc-chain`, `.mmc-ember`.
+- `public/companion/treatment-menu.js` (ChatGPT's, taken and released): the ready banner's button reads See my monthly profit → (still `menuNumbers`, Profits).
+- `public/companion/money-ledger.js` / `.css`: Profits ends with "Start Step 1 on Today →" in place of the Open My Milestone link; hidden while she has unsaved changes.
+- `public/companion/home-stairs.js`: `ui.actions.todayChapter(id)` focuses a launch chapter and opens Today.
+- Tests: `tests/browser/menu-to-first-week.cjs` follows the new path (ceremony, sheet, Profits bridge, Today with Business); new `tests/browser/first-session.cjs` (320, 375 with motion, 1280).
+- Not built: the brief's compact multi-select Add a service (conflicts with the approved sheet and the founder's thumbnails and one-tap rule; his word first). Today does not queue a step by itself.
+
 ## December 6 · Money estimate research ready for library review · ChatGPT
 
 [Money cost research](../design/research/money-costs-build-96.md) covers the eleven requested categories in Rhode Island, Massachusetts and Florida. It includes source prices, billing units, eligibility, editable assumptions and the founder's override. The research was audited on Build 97 and integrated with Build 106. It is a reference packet. Claude verifies and publishes the applicable records. Publication should be checked with an eligible plan, an ineligible plan and a founder quote of $0. [Money engine and screen review](https://github.com/luispuello8/medspa-milestone/pull/66) is tracked separately.

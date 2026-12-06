@@ -16,6 +16,33 @@
   },
   "builds": [
     {
+      "build": 107,
+      "date": "2026-12-06",
+      "by": "Claude",
+      "title": "First session: one path from her vision to a price, her profit and her first launch step",
+      "review": "founder",
+      "engine": "1.8.16",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Saving her vision the first time: the candle screen says \"Your vision is lit. Now, what are you charging?\", shows her picks as small pictures, and a three-step chain: Vision (saved), My Menu (set 1 price), Profits (unlocks next). Ember explains why one price matters.",
+        "Price my first treatment opens My Menu with Add a service already open on her first family. Stay in Services keeps her where she was.",
+        "The candle screen waits for her; it no longer moves on by itself after a few seconds.",
+        "Saving her vision again after an edit skips the candle screen and says Vision updated.",
+        "When her menu is ready, the main button reads See my monthly profit and opens Money on Profits.",
+        "On Profits, once the numbers match her menu (Synced with My Menu), a button at the bottom reads Start Step 1 on Today. It opens Today with 04 Business picked on the staircase. While she has unsaved price changes, it stays hidden."
+      ],
+      "known": [
+        "The brief also asked for a compact multi-select Add a service sheet. It is not built: it would replace the sheet approved in Builds 105 and 106 (pictures on every choice, one tap). Waiting on the founder.",
+        "Today does not add a step to This week by itself. This week already shows the recommended step and she adds it with one tap.",
+        "The candle screen's seven-candle road is replaced by the three-step chain."
+      ],
+      "toTest": [
+        "On your phone, start from a vision that is not saved yet (Sample plan), save it in Services: the candle screen shows your picks and the chain. Tap Price my first treatment: My Menu opens with Add a service open.",
+        "With your menu built, tap See my monthly profit: Money opens on Profits. Scroll down: Start Step 1 on Today takes you to Today with Business picked."
+      ]
+    },
+    {
       "build": 106,
       "date": "2026-12-04",
       "by": "Claude",

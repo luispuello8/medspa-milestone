@@ -20,6 +20,13 @@
     if (launchIds.includes(id)) ui.openLaunchTile(id);
     else ui.actions.candle(id);
   };
+  // Other tabs send her to a launch chapter on Today (Profits: Start Step 1 on Today).
+  ui.actions.todayChapter = id => {
+    if (!launchIds.includes(id)) return;
+    focusChapter(id);
+    ui.host.showTab('today');
+    window.scrollTo?.(0, 0);
+  };
   function browse(target, review = '') {
     remember('window', target);
     remember('review', review);
