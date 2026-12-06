@@ -1,4 +1,5 @@
 // Exercise a personal plan on this browser, including controls that sample mode hides.
+const openMoneyFolds = require('./money-folds-open.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -11,6 +12,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
   try {
     for (const width of [320, 375, 890, 1280]) {
       const page = await browser.newPage({viewport:{width,height:812},hasTouch:width<600,reducedMotion:width===375?'no-preference':'reduce'});
+      await openMoneyFolds(page);
       const errors = [];
       page.on('pageerror',e=>errors.push(e.message));
       await page.clock.setFixedTime(new Date('2026-12-04T15:00:00Z'));
@@ -56,11 +58,11 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
       const startCost=await setup.locator('strong').innerText();
       await setup.click();
       assert.equal(await page.locator('.ml-summary h2').innerText(),startCost);
-      // Build 96: groups by milestone, open; her skincare line is a first time purchase with its products named.
+      // Build 96: groups by milestone, open; her skincare line is a first order with its products named (Build 103 words).
       const skin=page.locator('.ml-row').filter({has:page.locator('[data-id="need:skincare"]')});
-      assert.match(await skin.innerText(),/First time purchase/);
+      assert.match(await skin.innerText(),/First order/);
       assert.match(await skin.innerText(),/Face Reality/);
-      assert.match(await page.locator('details').filter({has:skin}).locator('summary').innerText(),/From Services/);
+      assert.match(await page.locator('details.ml-group').filter({has:skin}).locator('summary').first().innerText(),/M1 · Services[\s\S]*For your services/);
       await button('+ Add a cost').click();
       const form=page.locator('.c-layer.is-open form').last();
       await form.locator('select').selectOption('custom');
@@ -79,7 +81,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
       await page.locator('[data-cx=menuBudgetPane][data-id=monthly]').click();
       // Rent is under Space & Room, and her own figure replaces any estimate in the same row.
       const rentRow=()=>page.locator('.ml-row').filter({has:page.locator('[data-id="cost:rent"]')});
-      assert.match(await page.locator('details').filter({has:rentRow()}).locator('summary').innerText(),/From Space & Room milestone/);
+      assert.match(await page.locator('details.ml-group').filter({has:rentRow()}).locator('summary').first().innerText(),/M5 · Space & Room[\s\S]*Space & Room/);
       await rentRow().locator('.ml-edit').click();
       const rentForm=page.locator('form.ml-inline[data-id="cost:rent"]');
       await rentForm.locator('input').fill('1200');await rentForm.getByRole('button',{name:'Save'}).click();

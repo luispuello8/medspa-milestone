@@ -1,4 +1,5 @@
 // Run with PW pointing to a directory containing playwright-core.
+const openMoneyFolds = require('./money-folds-open.cjs');
 // Run with --menu for the full Menu to Money proof on a disposable plan.
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || require.resolve('playwright-core', {paths: [process.env.PW || process.cwd()]}));
 const assert = require('node:assert/strict');
@@ -10,6 +11,7 @@ const assets = path.resolve(__dirname, '../../public');
 async function check(browser, width, checkMenu) {
   const context = await browser.newContext({viewport: {width, height:812}, reducedMotion:'reduce'});
   const page = await context.newPage();
+  await openMoneyFolds(page);
   await page.clock.setFixedTime(new Date('2026-12-03T17:00:00Z'));
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));

@@ -168,10 +168,10 @@ function currentPickHint(progress){
  /* Facials follow the way she works (the founder, Build 55): the button names the half that is still missing. */
  const need=stage==='facialDiscovery'?M.vision().buildNeed:'';
  if(need==='equipment'){
-  const onShelf=filter.path!=='hybrid' || filter.shelf==='equipment';
+  const onShelf=facialShelf()==='equipment';
   return {label:'Choose your facial equipment',message:'Tap + beside a machine to add it to your facials.',shelf:onShelf?'':'equipment',target:onShelf?page.querySelector('.fd-plus[data-v-action="facial-device-add"]:not(:disabled)'):null};
  }
- if(need==='skincare' && filter.path==='hybrid' && filter.shelf==='equipment')return {label:'Choose a skincare product',message:'',shelf:'skincare',target:null};
+ if(need==='skincare' && facialShelf()==='equipment')return {label:'Choose a skincare product',message:'',shelf:'skincare',target:null};
  const options=[
   ['brand-add','a maker'],['kind-add','a treatment'],['facial-item','a product'],['facial-device-add','a device']
  ].map(([action,name])=>({name,button:page.querySelector('.fd-plus[data-v-action="'+action+'"]:not(:disabled)')})).filter(option=>option.button);
@@ -380,7 +380,9 @@ function paint(next,id,back=false,keepScroll=false){
  }
 }
 /* Inside a skincare brand, Back means the list of brands; anywhere else in Discover it means the approach. */
-function inBrand(){return !!filter.brand && (filter.shelf||(filter.path==='device-assisted'?'equipment':'skincare'))==='skincare'}
+/* The facial shelf on screen: the one she switched to, else the one her approach starts on. */
+function facialShelf(){return filter.shelf||(filter.path==='device-assisted'?'equipment':'skincare')}
+function inBrand(){return !!filter.brand && facialShelf()==='skincare'}
 function goBack(destination){
  if(destination==='brands'){
   const previous=filter.brand;filter.brand='';filter.category='';filter.batch=filter.brandBatch||1;
@@ -716,7 +718,7 @@ layer.addEventListener('click',ev=>{
  if(cmd==='adjust-service'){
   const service=M.vision().services.find(s=>s.id===id && s.inVision);
   if(!service || !host.canWrite())return;
-  const sheet=host.openSheet('Adjust '+service.name,'<p class="c-eyebrow">My service vision</p><h2>Adjust '+C.e(service.name)+'</h2><button type="button" class="p-add" data-adjust="items">Products &amp; equipment ›</button><button type="button" class="p-add" data-adjust="timing">Change service timing ›</button>');
+  const sheet=host.openSheet('Adjust '+service.name,'<p class="c-eyebrow">My service vision</p><h2>Adjust '+C.e(service.name)+'</h2><button type="button" class="p-add" data-adjust="items">Products &amp; equipment ›</button><button type="button" class="p-add" data-adjust="timing">Opening now or later ›</button>');
   sheet.querySelector('[data-adjust="timing"]').onclick=()=>host.closeThen(sheet,()=>askStatus(id));
   sheet.querySelector('[data-adjust="items"]').onclick=()=>host.closeThen(sheet,()=>{adjustingService=id;openService(id)});
   return;

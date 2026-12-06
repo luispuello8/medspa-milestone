@@ -13,7 +13,9 @@ const nurse = () => guideFor('rn', ['skin', 'inject']);
 test('search: before she types there are no results, only the hints', () => {
   const r = G.search(esth(), { query: '   ' });
   assert.deepEqual(r.results, []);
-  assert.deepEqual(r.hints, ['skin pen', 'hydro facial', 'suite rent', 'LLC', 'medical director']);
+  assert.deepEqual(r.hints, ['SkinPen', 'Hydro Facial', 'Suite rent', 'Medical director', 'LLC & EIN']);
+  // Every chip finds something for her.
+  for (const h of r.hints) assert.ok(find(esth(), h).length, h);
   assert.deepEqual(esth().search.hints, r.hints);
 });
 

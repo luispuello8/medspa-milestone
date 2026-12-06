@@ -133,16 +133,18 @@
     function discovery(vision, filter) {
       const path = paths.find(p => p.id === filter.path);
       if (!path) return approach();
-      /* The way she works decides what she sees (the founder, Build 54): hands-on is skincare, device-assisted is equipment, hybrid is both. */
+      /* The way she works decides the shelf she starts on (the founder, Build 54): hands-on is skincare, device-assisted is
+         equipment, hybrid is both. The other shelf is one tap away on every approach, so nothing she picked is out of reach
+         (the founder, Build 105: no one gets lost when they come back to edit or add). */
       const hybrid=path.id==='hybrid';
-      const shelf=hybrid?(filter.shelf||'skincare'):path.id==='device-assisted'?'equipment':'skincare';
+      const shelf=filter.shelf||(path.id==='device-assisted'?'equipment':'skincare');
       const equipment=shelf==='equipment';
       /* A hybrid facial is two steps: each half shows its number until she has chosen for it, then a check (Build 64). */
       const halves=vision.buildProgress?.facial||{};
       const half=(key,n)=>halves[key]?'✓':n;
       const catalog=host.discover({service:'skin',approaches:[equipment?'device-assisted':'hands-on']}).items;
       const selector='<div class="fd-shelf-switch" role="group" aria-label="Browse facial supplies">'+
-        action(half('skincare','1')+' Skincare','facial-shelf','skincare',{pressed:!equipment})+action(half('equipment','2')+' Equipment','facial-shelf','equipment',{pressed:equipment})+'</div>'+
+        action((hybrid?half('skincare','1')+' ':'')+'Skincare','facial-shelf','skincare',{pressed:!equipment})+action((hybrid?half('equipment','2')+' ':'')+'Equipment','facial-shelf','equipment',{pressed:equipment})+'</div>'+
         (hybrid?'<p class="fd-hybrid-note">Hybrid facial: choose one of each.</p>':'');
       const inBrand=!equipment && !!filter.brand;
       /* Hybrid means skincare and a machine, so skincare leads to equipment (Build 44). Build My Vision is the one button that stays in view on every Services screen (Build 46). */
@@ -150,7 +152,7 @@
         ? '<p>A hybrid facial pairs skincare with a machine.</p>'+action('Next: choose your equipment','facial-shelf','equipment',{primary:true})
         : '';
       return '<div class="mmv-content fd-content"><header class="mmv-head fd-head"><button type="button" class="fd-back" data-v-action="discover-back"><span aria-hidden="true">‹</span> '+(inBrand?'All brands':'Approach')+'</button><h1>Facials <span>· Discover</span></h1></header>'+
-        (hybrid?selector:'')+(equipment?devices(catalog):skincare(vision,filter,catalog))+
+        selector+(equipment?devices(catalog):skincare(vision,filter,catalog))+
         (next?'<div class="fd-next">'+next+'</div>':'')+'</div>';
     }
     /* ---- Every other service in the Facials look (the founder, Build 48) ----

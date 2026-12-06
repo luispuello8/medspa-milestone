@@ -4,15 +4,26 @@
 
    WHAT IT GIVES
      guide.money.board = { setup, monthly } each { groups[], total, estimated, mine, missing, owned }
-       groups[]   { key, label, total, lines[] }, in milestone order: business, space, digital, vendors, then
-                  services ("From Services"), mine ("Added by you"), other
+       groups[]   { key, label, total, lines[], chapter, parts[] }: services ("From Services"), then the milestones in
+                  order (business, space, digital, vendors), owned ("You already own", $0 needed), mine ("Added by you"), other
+                  chapter: { number, label } of the candle or milestone it comes from ('01' Services, '04' Business ...), or null
+       parts[]    (services only, Build 103) one per treatment on her menu that brings a purchase of its own (the machine it
+                  uses), then one per service for what its treatments share: { key, label, kind: 'treatment'|'service',
+                  total, estimated, lines[] (ids) }
        a line     { id, label, amount, status, evidence, note, source, cadence, per, neededFor[], addable }
                   status: 'mine' (her quote, receipt or allowance), 'estimate' (sourced, show "est."), 'owned'
-                  (amount 0, note "You already own"), 'missing' (no figure: ask for hers)
+                  (amount 0, note "You already own", always in the owned group), 'missing' (no figure: ask for hers)
+       need       the need a purchase line is for, so a screen can offer "I own this" (G.setBuy, status owned)
+       item       (Build 103) { product, maker, kind, art, category, pick, promo, buy } what the line is: the product she
+                  chose or the machine her menu uses (pick 'chosen' | 'menu' | ''), its maker, the kind of purchase (the
+                  need's title), the picture kind (the need's art, the record's category), a listed promotional price
+                  when there is one, and buy: 'first-order' (skincare and supplies), 'one-time' (equipment), '' (a fee, a
+                  monthly bill or something owned)
                   addable: a kind of cost her milestones bring that she has not added yet; a figure adds it
        monthly.consumables[]  per visit, from Services: { id, name, amount, status, source }
      G.profits(input, { perWeek, edits })   the Profits sandbox. Pure: nothing is saved
      G.saveProfits(plan, K, changes, asOf)  writes the sandbox's prices and times to My Menu
+     G.unownNeed(plan, K, needId, asOf)     takes back "I own this" (1.8.14)
 
    EVERY APPLICABLE MILESTONE (the founder, December 4: "never a generic From My Milestone")
      A line's group is the tile of the first milestone task it belongs to (its `tasks`, else the roadmap item whose
@@ -42,9 +53,12 @@
     if (!money || !money.verified) { if (money) money.board = null; return; }
     const items = t.arr(guide.roadmap && guide.roadmap.items), tileOf = {}, byCost = {};
     items.forEach(i => { tileOf[i.id] = i.tile; t.arr(i.costRefs).forEach(ref => { if (!byCost[ref]) byCost[ref] = i.tile; }); });
-    const chapters = {};
-    t.arr(t.obj(t.obj(t.obj(c.k).connect).roadmap).tiles).forEach(tile => { chapters[tile.id] = t.obj(tile.chapter).label || tile.label; });
+    const chapters = {}, chapterOf = {};
+    t.arr(t.obj(t.obj(t.obj(c.k).connect).roadmap).tiles).forEach(tile => { chapters[tile.id] = t.obj(tile.chapter).label || tile.label; if (t.obj(tile.chapter).number) chapterOf[tile.id] = tile.chapter; });
     const needs = new Map(t.arr(guide.shop && guide.shop.needs).map(n => [n.id, n]));
+    const offeringName = new Map(t.arr(guide.vision && guide.vision.offerings).map(o => [o.id, o.label || o.name || '']));
+    const serviceName = new Map(t.arr(c.k.services).map(s => [s.id, s.name]));
+    const CHAPTER = { services: { number: '01', label: 'Services' } };
     const estimates = t.obj(money.sourced), lineEstimates = t.obj(estimates.lines), neededFor = t.obj(money.neededFor);
     const kinds = new Map(t.arr(c.k.costs).map(d => [d.id, d]));
     // A compliance item that is not a roadmap step (Service Safety, such as supervision) belongs to Business.
@@ -68,9 +82,52 @@
       else if (est) { status = est.mine ? 'mine' : 'estimate'; amount = est.amount; source = est.mine ? null : { label: est.label || '', url: est.sourceUrl || '', checkedOn: est.checkedOn || '', note: est.note || '' }; }
       else status = 'missing';
       if (pane === 'setup' && line.from === 'services' && status !== 'owned') note = 'First time purchase';
-      return { id: line.id, label: line.label, amount: amount, status: status, evidence: line.evidence, note: note, source: source, cadence: line.cadence,
-        per: line.per || '', neededFor: t.arr(neededFor[line.id]).slice(), addable: !!line.addable,
-        remaining: line.partialPayment ? line.remaining : null };
+      const n = line.need ? needs.get(line.need) : null;
+      // A machine one treatment on her menu brings is needed for that treatment, not for every treatment of its service.
+      const forMenu = n && n.viaMenu ? offeringName.get(n.menuOffering) || '' : '';
+      return { id: line.id, label: line.label, amount: amount, status: status, evidence: line.evidence, note: note, source: source, cadence: line.cadence, need: line.need || '', ownable: ownable(line, status), ownedFrom: ownedFrom(line, status),
+        per: line.per || '', neededFor: forMenu ? [forMenu] : t.arr(neededFor[line.id]).slice(), addable: !!line.addable,
+        remaining: line.partialPayment ? line.remaining : null, item: itemOf(line, n, status, pane) };
+    }
+    /* What a line is, for its picture and its words (Build 103). Read from the need; nothing is decided here. */
+    function itemOf(line, n, status, pane) {
+      const rec = n && n.product && n.product.record ? n.product.record : n && n.menuProduct ? n.menuProduct.record : null;
+      const supplies = n && (n.group === 'skincare' || n.group === 'supplies');
+      const promo = rec && n.cost && n.cost.kind === 'listed' && typeof n.cost.promo === 'number' && n.cost.promo < n.cost.value ? n.cost.promo : null;
+      return { product: rec ? rec.product : '', maker: rec ? String(rec.vendor || '').split(' / ')[0] : '', kind: n ? n.title : '',
+        art: n ? n.art || '' : '', category: rec ? rec.category || '' : '', pick: n && n.viaMenu ? 'menu' : rec ? 'chosen' : '', promo: promo,
+        buy: !n || pane !== 'setup' || line.cadence !== 'once' || status === 'owned' ? '' : supplies ? 'first-order' : 'one-time' };
+    }
+    /* "For your services", in parts: each treatment that brings a machine of its own, then each service for what its
+       treatments share (her skincare line). Totals are the engine's; a part with one line is still a part. */
+    function partsOf(rows) {
+      const parts = [], at = new Map();
+      rows.forEach(r => {
+        const n = r.need ? needs.get(r.need) : null, line = t.obj(r._line);
+        let key, label, kind;
+        if (n && n.viaMenu && offeringName.get(n.menuOffering)) { key = n.menuOffering; label = offeringName.get(n.menuOffering); kind = 'treatment'; }
+        else { const sid = t.arr(line.services)[0] || ''; key = 'service:' + (sid || 'other'); label = serviceName.get(sid) || 'Your services'; kind = 'service'; }
+        if (!at.has(key)) { const part = { key: key, label: label, kind: kind, total: 0, estimated: 0, lines: [] }; at.set(key, part); parts.push(part); }
+        const part = at.get(key); part.lines.push(r.id); part.total += r.amount || 0; if (r.status === 'estimate') part.estimated++;
+      });
+      parts.forEach(p => { p.total = t.cents(p.total); });
+      // Treatments first, in her menu's order; then what services share.
+      return parts.filter(p => p.kind === 'treatment').concat(parts.filter(p => p.kind === 'service'));
+    }
+    /* Where "she owns it" was said, so the screen offers the right way back: 'answers' (her Foundation answers),
+       'services' (she said she owns the device in Services), 'you' (she marked it here: G.unownNeed undoes it). */
+    function ownedFrom(line, status) {
+      if (status !== 'owned' || !line.need) return '';
+      const need = needs.get(line.need);
+      if (need && need.fromAnswers) return 'answers';
+      if (t.obj(t.obj(c.progress).prefer)[line.need] && c.progress.prefer[line.need].owned === true) return 'services';
+      return t.obj(t.obj(c.progress).buy)[line.need] && c.progress.buy[line.need].status === 'owned' ? 'you' : 'answers';
+    }
+    // "I own this": a room or device purchase she has not ordered or paid for.
+    function ownable(line, status) {
+      if (status === 'owned' || line.cadence === 'monthly' || !line.need || line.evidence === 'paid' || line.evidence === 'ordered') return false;
+      const need = needs.get(line.need);
+      return !!need && (need.group === 'room' || need.group === 'devices');
     }
     function board(pane) {
       const verified = money.verified[pane];
@@ -82,14 +139,17 @@
         const def = kinds.get(m.id) || {};
         lines.push({ id: m.id, label: m.label, from: def.from || 'milestone', cadence: pane === 'setup' ? 'once' : 'monthly', per: def.cadence === 'annual' ? 'year' : 'month', tasks: m.tasks, amount: null, evidence: 'needed', addable: true });
       });
-      const rows = lines.map(l => Object.assign(row(l, pane), { group: groupOf(l) }));
-      const order = TILES.concat(['services', 'mine', 'other']);
+      // What she owns is one group of its own, at $0 needed (the founder's brief, December 4).
+      const rows = lines.map(l => { const r = row(l, pane); return Object.assign(r, { group: r.status === 'owned' ? 'owned' : groupOf(l), _line: l }); });
+      const order = ['services'].concat(TILES, ['owned', 'mine', 'other']);
       const groups = order.map(key => {
         const inGroup = rows.filter(r => r.group === key);
         if (!inGroup.length) return null;
-        inGroup.forEach(r => { delete r.group; });
-        const label = TILES.indexOf(key) >= 0 ? 'From ' + (chapters[key] || key) + ' milestone' : key === 'services' ? 'From Services' : key === 'mine' ? 'Added by you' : pane === 'setup' ? 'Other opening costs' : 'Other monthly bills';
-        return { key: key, label: label, total: t.cents(inGroup.reduce((s, r) => s + (r.amount || 0), 0)), estimated: inGroup.filter(r => r.status === 'estimate').length, missing: inGroup.filter(r => r.status === 'missing').length, lines: inGroup };
+        const parts = key === 'services' && pane === 'setup' ? partsOf(inGroup) : null;
+        inGroup.forEach(r => { delete r.group; delete r._line; });
+        const label = TILES.indexOf(key) >= 0 ? 'From ' + (chapters[key] || key) + ' milestone' : key === 'services' ? 'From Services' : key === 'owned' ? 'You already own' : key === 'mine' ? 'Added by you' : pane === 'setup' ? 'Other opening costs' : 'Other monthly bills';
+        const chapter = CHAPTER[key] || (chapterOf[key] ? { number: chapterOf[key].number, label: chapterOf[key].label } : null);
+        return Object.assign({ key: key, label: label, chapter: chapter, total: t.cents(inGroup.reduce((s, r) => s + (r.amount || 0), 0)), estimated: inGroup.filter(r => r.status === 'estimate').length, missing: inGroup.filter(r => r.status === 'missing').length, lines: inGroup }, parts ? { parts: parts } : {});
       }).filter(Boolean);
       const count = s => rows.filter(r => r.status === s).length;
       return { groups: groups, total: t.cents(rows.reduce((s, r) => s + (r.amount || 0), 0)), estimated: count('estimate'), mine: count('mine'), missing: count('missing'), owned: count('owned') };
@@ -147,7 +207,8 @@
     const avgPrice = avg('price'), avgSupplies = avg('supplies'), avgLeaves = avgPrice - avgSupplies, avgMinutes = avg('minutes');
     if (fixed !== null) out.breakEvenPerWeek = fixed === 0 ? 0 : avgLeaves > 0 ? Math.ceil(fixed / (avgLeaves * WEEKS_PER_MONTH) - 1e-9) : null;
     const herMix = v.mix && !out.even ? Math.round(v.mix.visits / (v.mix.period === 'week' ? 1 : WEEKS_PER_MONTH)) : 0;
-    out.defaultPerWeek = Math.min(60, Math.max(1, herMix || (out.breakEvenPerWeek ? out.breakEvenPerWeek + 2 : 10)));
+    // Within the weekly-patients slider, 0 to 40 (the founder's brief, Build 98).
+    out.defaultPerWeek = Math.min(40, Math.max(1, herMix || (out.breakEvenPerWeek ? out.breakEvenPerWeek + 2 : 10)));
     // No choice yet (null, undefined or empty) is the default, never zero patients.
     const pw = options.perWeek === null || options.perWeek === undefined || options.perWeek === '' ? NaN : Number(options.perWeek);
     out.perWeek = Number.isFinite(pw) && pw >= 0 && pw <= 200 ? Math.round(pw) : out.defaultPerWeek;
@@ -180,12 +241,21 @@
     return locked ? G.completeMenu(p, knowledge, asOf) : p;
   }
 
+  /* "Need to buy": a purchase she marked owned goes back to her opening list as it was before, with her quote
+     (quoted), her product or allowance (researching), or nothing (open). G.unownNeed(plan, K, needId, asOf). */
+  function unownNeed(raw, knowledge, needId, asOf) {
+    const t = G.tools, b = t.obj(t.obj(raw).buy)[needId];
+    if (!b || b.status !== 'owned' || !t.isDate(asOf)) return raw;
+    const status = typeof b.quote === 'number' ? 'quoted' : b.product || typeof b.estimate === 'number' ? 'researching' : 'open';
+    return G.setBuy(raw, knowledge, needId, { status: status }, asOf);
+  }
+
   G.extend({
     id: 'profits',
     needs: ['ledger', 'visit', 'roadmap'],
     gives: ['money.board'],
     read: read,
     questions: { profits: profits },
-    functions: { saveProfits: saveProfits }
+    functions: { saveProfits: saveProfits, unownNeed: unownNeed }
   });
 });

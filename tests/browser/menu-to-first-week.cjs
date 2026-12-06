@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const openMoneyFolds = require('./money-folds-open.cjs');
 const { existsSync, statSync } = require('node:fs');
 const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
@@ -18,6 +19,7 @@ const filled = async (button, name) => {
   try {
     for (const width of [320, 375, 390, 1280]) {
       const page = await browser.newPage({ viewport: { width, height: 812 }, reducedMotion: 'reduce' });
+      await openMoneyFolds(page);
       page.setDefaultTimeout(6000);
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
