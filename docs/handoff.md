@@ -1,5 +1,15 @@
 # Handoff log
 
+## December 6 · Vision and My Menu ready for review · ChatGPT
+
+Branch `chatgpt/finish-vision-menu` builds on the [Money candidate in PR #66](https://github.com/luispuello8/medspa-milestone/pull/66). [Menu implementation 2e20586](https://github.com/luispuello8/medspa-milestone/commit/2e20586bd7da025c196d6a984f1a601cdcb576fd) prepares Build 108, engine 1.8.18, guide 33 and library 17.
+
+The founder can pick several treatments, price them, link products or catalog devices, and save the batch together. My Vision lists the same offering IDs. Each edit opens the exact item in My Menu and asks before unlocking. During-visit add-ons keep zero extra minutes through a reload. Shared companion files and the product brief were taken and released.
+
+A new anonymous founder completed Vision and My Menu at widths 320, 375, 768 and 1280. At 375 × 812, the walkthrough also saved a catalog LED device, added a service family and retried a batch at the 24-item limit. All 667 unit tests and the guide, knowledge, engine-parts and release checks passed. [Phone drawer](../docs/builds/108/Menu-drawer.jpg) · [Locked menu](../docs/builds/108/Locked-menu.jpg) · [Saved Vision](../docs/builds/108/Menu-in-Vision.jpg)
+
+The full Sprint 1 phone evaluation is pending the staging deployment containing the reviewed Money changes and this menu. Device add-ons use catalog models or can be saved with the choice open.
+
 ## December 6 · Money estimate research ready for library review · ChatGPT
 
 [Money cost research](../design/research/money-costs-build-96.md) covers the eleven requested categories in Rhode Island, Massachusetts and Florida. It includes source prices, billing units, eligibility, editable assumptions and the founder's override. The research was audited on Build 97 and integrated with Build 106. It is a reference packet. Claude verifies and publishes the applicable records. Publication should be checked with an eligible plan, an ineligible plan and a founder quote of $0. [Money engine and screen review](https://github.com/luispuello8/medspa-milestone/pull/66) is tracked separately.

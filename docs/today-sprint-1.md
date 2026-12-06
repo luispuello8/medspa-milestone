@@ -2,6 +2,8 @@
 
 ## December 6 release checklist
 
+The final staging walkthrough waits for both the reviewed Money changes and the completed Vision and My Menu flow. On the integrated build, Quick add accepts multiple treatments and saved Vision shows each item with an **Edit in My Menu** action. Use the browser commands below from the revision matching that deployment. These behaviors also identify the menu if the release is renumbered or the commits are squashed.
+
 Build 107 candidate, engine 1.8.17, guide 33, library 17. The integrated code was tested with a synthetic founder in Chromium at phone and desktop widths. The handoff links the [Money review](https://github.com/luispuello8/medspa-milestone/pull/66) and [cost research](https://github.com/luispuello8/medspa-milestone/pull/65).
 
 | Status | Sprint 1 check | Expected result |

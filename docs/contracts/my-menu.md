@@ -11,6 +11,7 @@ Claude, December 1, 2026, for the founder and ChatGPT. **Proposal, not built**, 
 | Removing an offer leaves her Vision picks intact | `removeOffering` touches only `offerings` |
 | Collecting or naming changes nothing in Money | Rule M; tested in `tests/offerings.test.mjs` and `tests/services-collection.test.mjs` |
 | Published price examples with their source, only when the kind of visit and length match | `offerings[].evidence.groups[].items[].source` |
+| Time added by a standalone enhancement | `offerings[].minutes` may be zero for an add-on performed during the booked visit. A missing value means the founder has yet to enter a duration. Treatment visits start at five minutes. |
 | What is still unpriced or unconfirmed underneath an offer | `offerings[].dependsOn`, `costing` |
 | Opening a screen creates nothing | every read is a function of her plan; only a write changes it |
 
