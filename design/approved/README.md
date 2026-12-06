@@ -11,6 +11,7 @@ How to use it:
 
 | Design | File here | Approved by the founder | Implemented in | First shipped | State |
 | --- | --- | --- | --- | --- | --- |
+| First-session Vision, My Menu, Profits and Today | [Journey map](first-session/journey-map.webp) · [Vision ceremony](first-session/vision-ceremony.webp) · [Compact Add a service](first-session/compact-menu.jpg) · [Add-on details](first-session/compact-add-on.jpg) | December 6, 2026, founder-directed handoff | Candle 01 ceremony, menu drawer, Profits and Today | Pending integrated staging deployment | See PR #67 and the phone walkthrough |
 | Candle 01 original illustrative imagery | [Phone reference](../../design/review/candle-01-brand-illustrations/cards-375.jpg) | December 1, 2026, imagery approved | Candle 01 treatment and brand cards | Integrated for Build 11, deployment pending | Imagery approved |
 | Companion: the cinematic road on Today and Journey | `medspa-companion-v2-cinematic.html`, `medspa-companion-v2-swipe.html` | Date not recorded. Recovered from ChatGPT's library on November 30, 2026 | `public/companion/road-scene.js`, `road-scene.css`, `todayView` and `journeyView` in `public/companion.js` | Build 2 | **Waiting for the founder to confirm that build 3's Today screen is the one he approved** |
 | Companion: the earlier swipe layout | `companion-v2-swipe.html` | Not recorded. ChatGPT: say whether this is replaced by the two files above | `public/companion.js`, `public/companion.css` | Before build 1 | To be settled |

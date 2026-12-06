@@ -6,6 +6,8 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core')
 
 // A main action has to be readable wherever it is drawn: a filled button, never white words on the page behind it.
 // (Build 89 drew these three with no background outside the connected pages; fixed in Build 90.)
+const shots = process.env.SHOTS || '';
+const shot = async (page, width, name) => { if (shots && width === 375) await page.screenshot({path: path.join(shots, 'path-' + name + '.png')}); };
 const filled = async (button, name) => {
   const seen = await button.evaluate(b => { const s = getComputedStyle(b); return { background: s.backgroundColor, words: s.color }; });
   assert.notEqual(seen.background, 'rgba(0, 0, 0, 0)', name + ': the button has no background');
@@ -17,7 +19,7 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
 (async () => {
   const f = await import('../fixtures/connected-lib.mjs');
   const root = path.resolve(__dirname, '../../public');
-  const browser = await chromium.launch({ channel: 'chrome' });
+  const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || 'chrome' });
   try {
     for (const width of [320, 375, 390, 1280]) {
       const page = await browser.newPage({ viewport: { width, height: 812 }, reducedMotion: 'reduce' });
@@ -39,17 +41,9 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       await page.locator('.c-layer.is-open').last().getByRole('button', { name: 'Close' }).click();
       await page.locator('nav [data-v=services]').click();
       await page.getByText(/Next you’ll pick products or equipment/).waitFor();
-      const seed = async (progress) => {
-        await page.evaluate(({progress, answers}) => {
-          const key = 'mm-companion-sample-v2', state = JSON.parse(localStorage.getItem(key));
-          Object.assign(state, {guide: progress, answers}); localStorage.setItem(key, JSON.stringify(state));
-        }, {progress, answers: f.A()});
-        await page.reload();
-      };
-      await seed(f.vision());
-      await page.locator('nav [data-v=services]').click();
-      await page.locator('[data-v-action=adjust-service]').click();
-      await page.getByRole('button',{name:/Products & equipment/}).click();
+      await page.locator('[data-v-action=status-add][data-v-id=skin]').click();
+      await page.locator('[data-v-action=service][data-v-id=skin]').click();
+      await page.locator('[data-v-action=facial-path][data-v-id="hands-on"]').click();
       await page.locator('[data-v-action=facial-brand][data-v-id="brand:face-reality"]').click();
       const product=page.locator('[data-v-action=offer-detail]').first();
       await page.locator('#mm-hint-details').waitFor();
@@ -59,15 +53,14 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       assert.deepEqual(await page.evaluate(()=>MMCompanionHost.guide().vision.collection),beforePicks);
       await page.getByRole('button',{name:'Back to products'}).click();
       assert.equal(await page.locator('#mm-hint-details').count(),0);
-      await page.locator('.mmv-vision-pill').click();
-      if (!await page.locator('[data-v-action=finish-service-vision]').count()) await page.getByRole('button', {name:'Build My Vision', exact:true}).click();
+      await page.locator('[data-v-action=facial-item][data-v-id="prod:face-reality-ultra-gentle-cleanser"]').click();
+      await page.getByRole('button',{name:/^Build my vision/i}).click();
       await page.locator('[data-v-action=finish-service-vision]').last().click();
-      const count=await page.evaluate(()=>MMCompanionHost.guide().homeJourney.lit);
-      assert.equal(await page.locator('.mmc-road-count').innerText(),count+' of 7 candles lit');
-      await page.getByRole('button', {name:'Continue to My Menu'}).click();
-      await filled(page.getByRole('button', {name: 'Price my first treatment'}), 'Price my first treatment');
-      await page.getByRole('button', {name: 'Price my first treatment'}).click();
+      assert.equal(await page.evaluate(()=>MMCompanionHost.guide().homeJourney.lit),1);
+      await shot(page,width,'1-ceremony-buttons');
+      await page.getByRole('button', {name:'Price my first treatment →'}).click();
       await page.locator('.c-layer.is-open').last().waitFor();
+      await shot(page,width,'2-add-a-service');
       const drawer=page.locator('.md-form');
       await drawer.locator('#mm-hint-first-treatment').waitFor();
       await drawer.getByRole('button',{name:/Dismiss tip/}).click();
@@ -79,8 +72,6 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       await drawer.locator('[name=minutes]').fill('60');
       await drawer.getByRole('button', {name:'Add 1 to menu'}).click();
       await drawer.waitFor({state:'detached'});
-      await page.locator('nav [data-v=myMenu]').click();
-      await page.getByRole('button', { name: 'Build my menu', exact: true }).click();
       const seal=page.locator('[data-v-action=menu-unlock]');
       await page.locator('#mm-hint-menu-unlock').waitFor();
       assert.equal(await seal.getAttribute('aria-describedby'),'mm-hint-menu-unlock');
@@ -88,8 +79,9 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       await page.getByRole('button', { name: 'Build my menu', exact: true }).click();
       await seal.waitFor();
       assert.equal(await page.locator('#mm-hint-menu-unlock').count(),0);
-      await filled(page.getByRole('button', { name: 'View my numbers in Money' }), 'View my numbers in Money');
-      await page.getByRole('button', { name: 'View my numbers in Money' }).click();
+      await filled(page.getByRole('button', { name: 'See my monthly profit →' }), 'See my monthly profit →');
+      await shot(page,width,'3-menu-ready');
+      await page.getByRole('button', { name: 'See my monthly profit →' }).click();
       // Build 96: "View my numbers" opens Profits, the sandbox built from her menu.
       assert.equal(await page.locator('.ml-tabs [aria-pressed=true]').innerText(), 'Profits');
       const pfCard=page.locator(".pf-card").first();
@@ -99,6 +91,14 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       assert(await page.locator('#pf-hero h2').evaluate(el => el.getBoundingClientRect().bottom <= innerHeight));
       // No founder costs yet. Save the full supply cost without leaving the treatment.
       assert.equal(await page.evaluate(()=>MMCompanionHost.guide().money.review.canReview),false);
+      if (!liveStaging && width===320) {
+        const onward=page.getByRole('button',{name:'Start Step 1 on Today →'}),id=await onward.getAttribute('data-id');
+        await onward.click();await page.locator('.hs-pillar[data-id=business][aria-current=step]').waitFor();
+        assert.equal(await page.evaluate(()=>MMCompanionHost.guide().homeJourney.lit),2);
+        await page.locator('nav [data-v=milestone]').click();await page.locator('[data-cx=tile][data-id=business]').click();
+        await page.locator('[data-cx=week][data-id="'+id+'"]').click();
+        await page.locator('nav [data-v=money]').click();
+      }
       const supply=pfCard.locator('form.ml-inline[data-kind=supply]');
       await supply.getByRole('spinbutton').fill('18');
       await supply.getByRole('button',{name:'Save'}).click();
@@ -106,9 +106,14 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       assert.match(await page.locator('.c-toast[role=status]').innerText(), /Each \$95 facial leaves \$77 toward your fixed costs/);
       assert.match(await page.locator('.pf-card').first().innerText(), /Leaves \$77\/visit/);
       assert(await page.locator('.lp-link').evaluate(el=>Boolean(document.querySelector('.cx-review').compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)));
+      const bridge=page.getByRole('button',{name:'Start Step 1 on Today →'});
+      await filled(bridge,'Start Step 1 on Today');
+      assert.equal(await bridge.evaluate(b=>getComputedStyle(b).color),'rgb(255, 250, 243)');
+      if(shots){await bridge.scrollIntoViewIfNeeded();await shot(page,width,'4-profits-bridge');}
       await page.getByRole('button',{name:'Mark numbers reviewed'}).click();
       assert.equal(await page.evaluate(()=>MMCompanionHost.guide().candles[2].state),'lit');
       await page.locator('nav [data-v=today]').click();
+      await shot(page,width,'5-today-business');
       assert.match(await page.locator('.road-intro').innerText(), /3 of 7/);
       assert.match(await page.locator('.hs-pillar.is-current').getAttribute('aria-label'), /Business.*Start/i);
       await page.locator('nav [data-v=money]').click();

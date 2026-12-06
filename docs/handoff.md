@@ -1,5 +1,18 @@
 # Handoff log
 
+## December 6 · Claude handoff for the first Vision save
+
+[PR #67](https://github.com/luispuello8/medspa-milestone/pull/67) carries the Build 108 candidate on top of the reviewed Money work in [PR #66](https://github.com/luispuello8/medspa-milestone/pull/66). The candidate integrates the deployed Build 107 first-session work (`b808aa3`) and keeps its Profits button styling and Today chapter navigation. Compare the founder’s [five-screen journey](../design/approved/first-session/journey-map.webp) and [Candle 01 ceremony](../design/approved/first-session/vision-ceremony.webp) with the [compact pricing sheet](../design/approved/first-session/compact-menu.jpg) and [add-on detail](../design/approved/first-session/compact-add-on.jpg) captured from the approved prototype.
+
+**What to try at 375 × 812**
+
+1. Complete Vision with Facials, Face Reality and Glownar TruHydro. Candle 01 shows the saved picks. With reduced motion the flame and copy appear immediately. With ordinary motion the ceremony waits for a tap. Staying in Services keeps the saved Vision. On a later save the only confirmation is “Vision updated”. [Phone ceremony](builds/108/Vision-ceremony.jpg)
+2. Tap **Price my first treatment →**. The compact sheet opens on the first opening family. Add Signature facial at $95 and Hydrodermabrasion at $165, 60 minutes each. The first priced save locks My Menu and lights Candle 02. The chosen TruHydro then appears under To open at its catalog estimate of $2,950. [Pricing sheet](builds/108/Menu-drawer.jpg) · [Locked menu](builds/108/Locked-menu.jpg) · [Menu items in saved Vision](builds/108/Menu-in-Vision.jpg)
+3. Tap **See my monthly profit →**. The other two summary links open To open and Monthly. In Profits, save $18 on the Signature facial row and check that it leaves $77 toward fixed costs. Move the slider to six patients per week. The projection and break-even use the founder’s actual inputs. [Profits](builds/108/Activation-profits.jpg)
+4. Tap **Start Step 1 on Today →** on the synced menu. The button names the task it will queue and says when it will mark eligible numbers reviewed. In the tested plan Today shows three of seven candles, focuses 04 Business, and retains the one unblocked Business step after reload. A founder who still needs a supply figure can start that step with just the first two candles lit. [Today](builds/108/Activation-today.jpg)
+
+Automated browser taps covered the landing page and Foundation through Today, both phone motion settings and a return edit. Timing with a first-time founder remains open. The [staging walkthrough](today-sprint-1.md#december-6-release-checklist) waits for the integrated deployment and checks the completed Blueprint PDF separately.
+
 ## December 6 · Vision and My Menu ready for review · ChatGPT
 
 Branch `chatgpt/finish-vision-menu` builds on the [Money candidate in PR #66](https://github.com/luispuello8/medspa-milestone/pull/66). [Menu implementation 2e20586](https://github.com/luispuello8/medspa-milestone/commit/2e20586bd7da025c196d6a984f1a601cdcb576fd) prepares Build 108, engine 1.8.18, guide 33 and library 17.
@@ -9,6 +22,18 @@ The founder can pick several treatments, price them, link products or catalog de
 A new anonymous founder completed Vision and My Menu at widths 320, 375, 768 and 1280. At 375 × 812, the walkthrough also saved a catalog LED device, added a service family and retried a batch at the 24-item limit. All 667 unit tests and the guide, knowledge, engine-parts and release checks passed. [Phone drawer](../docs/builds/108/Menu-drawer.jpg) · [Locked menu](../docs/builds/108/Locked-menu.jpg) · [Saved Vision](../docs/builds/108/Menu-in-Vision.jpg)
 
 The full Sprint 1 phone evaluation is pending the staging deployment containing the reviewed Money changes and this menu. Device add-ons use catalog models or can be saved with the choice open.
+
+## Build 107 · Claude: the first-session path, Services to Today
+
+A pasted brief (December 6): wire Services, the Candle 01 ceremony, My Menu, Money (Profits) and Today into one first-session path, no em dashes. E-73. No engine change (1.8.16).
+
+- `public/companion/candle-01.js`: the first save shows the ceremony with "Candle 01 lit · Vision saved", "Your vision is lit. Now, what are you charging?", her picks as thumbnails, the chain Vision / My Menu / Profits and Ember's note. Price my first treatment (`ceremony-price`) opens My Menu and clicks its Add a service, so the Build 105 sheet opens on her first family. Stay in Services is kept. The 7-second auto-advance is gone. A later save of an edited vision skips the ceremony and toasts Vision updated.
+- `public/companion/candle-ceremony.css`: `.mmc-picks`, `.mmc-chain`, `.mmc-ember`.
+- `public/companion/treatment-menu.js` (ChatGPT's, taken and released): the ready banner's button reads See my monthly profit → (still `menuNumbers`, Profits).
+- `public/companion/money-ledger.js` / `.css`: Profits ends with "Start Step 1 on Today →" in place of the Open My Milestone link; hidden while she has unsaved changes.
+- `public/companion/home-stairs.js`: `ui.actions.todayChapter(id)` focuses a launch chapter and opens Today.
+- Tests: `tests/browser/menu-to-first-week.cjs` follows the new path (ceremony, sheet, Profits bridge, Today with Business); new `tests/browser/first-session.cjs` (320, 375 with motion, 1280).
+- Not built: the brief's compact multi-select Add a service (conflicts with the approved sheet and the founder's thumbnails and one-tap rule; his word first). Today does not queue a step by itself.
 
 ## December 6 · Money estimate research ready for library review · ChatGPT
 
@@ -20,7 +45,7 @@ The founder, December 4: "we love the thumbnails and simplicity 1 tap when addin
 
 ## December 6 · Build 107 candidate and Sprint 1 phone acceptance · ChatGPT
 
-The candidate brings the missing-supply fix, original annual amount and founder-cost precedence into Build 106. The current register entries are E-73 through E-75. Claude's earlier E-67 through E-69 remain assigned to the Build 98–102 work. The latest Profits headline and slider, folded Money sections, equipment tied to menu treatments, Undo and one-tap treatment thumbnails are included. No change to the saved plan or database. [Engine and screen review](https://github.com/luispuello8/medspa-milestone/pull/66) · [Research for publication](https://github.com/luispuello8/medspa-milestone/pull/65).
+The candidate brings the missing-supply fix, original annual amount and founder-cost precedence into Build 106. The integrated register uses E-74 through E-76 for these Money findings. E-73 records the shipped first-session path. Claude's earlier E-67 through E-69 remain assigned to the Build 98–102 work. The latest Profits headline and slider, folded Money sections, equipment tied to menu treatments, Undo and one-tap treatment thumbnails are included. No change to the saved plan or database. [Engine and screen review](https://github.com/luispuello8/medspa-milestone/pull/66) · [Research for publication](https://github.com/luispuello8/medspa-milestone/pull/65).
 
 The candidate passed all 666 unit tests and the guide, knowledge, engine-parts and release checks. The phone walkthrough verifies the $95 facial, $18 inline save, $77 result, Money review, Business focus and a task on Today after reload. The completed-plan case verifies seven of seven and an actual PDF download. Separate mixed-menu and annual-bill regressions passed at 375 and 1280 px. The release record and cache keys are prepared for Build 107, engine 1.8.17, guide 33, library 17. [Sprint 1 checklist](today-sprint-1.md#december-6-release-checklist) records the open staging and production steps.
 

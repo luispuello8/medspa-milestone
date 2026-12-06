@@ -333,11 +333,7 @@ function paint(next,id,back=false,keepScroll=false){
   }else if(back)back.remove();
  }
  const html=stage==='myMenu'?treatmentMenu.render(v):
-   stage==='celebrate' && workspace?root.MMCandleCeremony.render(host,{
-    litId:'services',brand:'/images/medspa-milestone-header.png',kicker:'Candle 01 complete',heading:'Your vision is complete.',
-    description:'Your choices are saved. Next, give a treatment a price and visit time in My Menu. Money will use that price.',journey:host.guide().homeJourney,guided:true,
-    actions:C.action('Continue to My Menu','ceremony-menu','',{primary:true})+C.action('Stay with my vision','ceremony-stay','',{text:true})
-   }):stage==='offerings'?root.MMFacialDraft.menu(v,C,...visionWorld(v),{workspace:!!workspace,practiceName:host.guide().practiceName,candle:host.candle(v.completionMode!=='draft','is-mini')}):stage==='facialApproach'?facial.approach():
+   stage==='offerings'?root.MMFacialDraft.menu(v,C,...visionWorld(v),{workspace:!!workspace,practiceName:host.guide().practiceName,candle:host.candle(v.completionMode!=='draft','is-mini')}):stage==='facialApproach'?facial.approach():
    stage==='facialDiscovery'?facial.discovery(v,filter):stage==='discover'?facial.serviceDiscovery(v,active,serviceFilter):V.render(stage,v,active,productBrand,modelId,reviewSection,!!collectionEdit,selectionWorkspace);
  if(same&&keepScroll){
   const top=page.scrollTop,rail=page.querySelector('.mmv-rail'),left=rail?.scrollLeft||0,focus=root.document.activeElement;
@@ -354,12 +350,8 @@ function paint(next,id,back=false,keepScroll=false){
   if(workspace && !same)root.scrollTo?.(0,0);
   if(stage==='celebrate'){
    page.classList.add('mmc-ceremony-page');leaveCeremony();
-   const unmount=root.MMCandleCeremony.mount(page,layer,host);
+   disposeCeremony=root.MMCandleCeremony.mount(page,layer,host);
    page.querySelector('h1')?.focus({preventScroll:true});
-   const nextMenu=workspace?root.setTimeout(()=>{
-    if(page.isConnected && stage==='celebrate' && !root.document.hidden)enterMyMenu();
-   },7000):null;
-   disposeCeremony=()=>{if(nextMenu!==null)root.clearTimeout(nextMenu);unmount()};
   }
  }
  const inspect=page.querySelector('.fd-inspect[data-v-action="offer-detail"],.fd-inspect[data-v-action="facial-device-detail"]');
@@ -697,13 +689,18 @@ layer.addEventListener('click',ev=>{
   const after=host.change(p=>host.G.completeServiceVision({knowledge:host.knowledge,answers:host.answers(),asOf:host.today(),progress:p},path),true).vision;
   if(after.completionMode!=='locked')return;
   host.syncMenuTab?.(true);
-  if(before.completionMode==='editing'){redraw();revealVision();}
+  if(before.saved){redraw();revealVision();host.toast('Vision updated');}
   else paint('celebrate','',false);
   root.scrollTo?.(0,0);return;
  }
  if(cmd==='menu-edit-from-vision'){host.keep('menu:edit',id);enterMyMenu();return}
- if(cmd==='ceremony-menu'||cmd==='review-menu'||cmd==='open-menu'){enterMyMenu();return}
- if(cmd==='ceremony-stay'){paint('offerings','',true);revealVision();return}
+ if(cmd==='ceremony-menu'||cmd==='ceremony-price'){
+  const v=M.vision(),family=v.services.find(s=>s.inVision && s.intent==='open') || v.services.find(s=>s.inVision);
+  if(family && !v.myMenu.locked)host.keep('menu:first-family',family.id);
+  enterMyMenu();return;
+ }
+ if(cmd==='review-menu'||cmd==='open-menu'){enterMyMenu();return}
+ if(cmd==='ceremony-stay'){if(workspace){paint('offerings','',true);revealVision()}else exitWorkspace(()=>host.openServices('vision'));return}
  if(cmd==='review-requirements'){exitWorkspace(()=>host.visionRequirements(id));return}
  if(cmd==='edit-review-services'){exitWorkspace(()=>host.openServices('vision'));return}
  if(cmd==='vision-return'){
@@ -1099,7 +1096,7 @@ layer.addEventListener('click',ev=>{
  if(cmd==='pref-back'){if(stage==='personalize')paint('workspace',active,true);else movePref(-1);return}
  if(cmd==='suggest'){const [key,index]=id.split('|'),x=M.find(M.vision(),key),g=x?.examples[Number(index)];if(g?.suggested!=null){const apply=()=>writeAndRedraw(()=>M.write('setPrice',key,{amount:g.suggested}));if(x.price?.amount!=null&&x.price.amount!==g.suggested)guarded('Replace your proposed price?','Use this observed starting-price suggestion instead of your saved price.','Use suggested price',apply);else apply()}return}
  if(cmd==='clear-price'){const x=M.find(M.vision(),id),apply=()=>writeAndRedraw(()=>M.write('setPrice',id,{amount:null}));if(x?.price?.amount!=null)guarded('Leave this price undecided?','Your saved proposed price will be cleared. You can set a new price later.','Decide later',apply);else apply();return}
- if(cmd==='complete'){if(workspace){continueOn();return}const invalid=page.querySelector('input:invalid');if(invalid){invalid.reportValidity();return}if(!M.vision().canSave)return;busy=true;try{const was=M.vision().saved;const result=M.complete(path);if(result.saved){host.syncMenuTab?.(true);host.remember('your opening vision');host.buzz(14);paint(was?'review':'celebrate','')}}finally{busy=false}return}
+ if(cmd==='complete'){if(workspace){continueOn();return}const invalid=page.querySelector('input:invalid');if(invalid){invalid.reportValidity();return}if(!M.vision().canSave)return;busy=true;try{const was=M.vision().saved;const result=M.complete(path);if(result.saved){host.syncMenuTab?.(true);host.remember('your opening vision');host.buzz(14);paint(was?'review':'celebrate','');if(was)host.toast('Vision updated')}}finally{busy=false}return}
  if(cmd==='pause'||cmd==='close'){leaveCeremony();persistNav();exitWorkspace();return}
  if(cmd==='next-milestone'){
   busy=true;leaveCeremony();persistNav();
@@ -1221,9 +1218,10 @@ else if(v.saved&&(!resume||resume==='welcome'||resume==='celebrate'||resume==='r
 else if(stages.includes(resume)&&resume!=='celebrate')paint(resume,remembered);
 else paint(workspace?'define':'welcome','');
 if(entry==='myMenu'){
- const edit=host.recall('menu:edit'), add=host.recall('menu:add');
- host.keep('menu:edit',null);host.keep('menu:add',null);
+ const edit=host.recall('menu:edit'), add=host.recall('menu:add'), firstFamily=host.recall('menu:first-family');
+ host.keep('menu:edit',null);host.keep('menu:add',null);host.keep('menu:first-family',null);
  if(edit && v.saved)treatmentMenu.editItem(edit,redraw);
+ else if(firstFamily && v.saved && !v.myMenu.locked)treatmentMenu.startFirst(v,firstFamily,redraw);
  else if(add && v.saved && !v.myMenu.locked)treatmentMenu.act('menu-add-service',v,redraw,{dataset:{vId:add}});
  const target=host.recall('menu:return');
  if(target){

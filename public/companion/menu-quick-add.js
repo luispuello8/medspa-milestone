@@ -11,6 +11,8 @@
   ];
   const sameName = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
   const productLabel = item => [item.brandName, item.name].filter(Boolean).join(' · ');
+  const familyOrder = new Map(['skin','peels','micro','inject','devices','body'].map((id,index)=>[id,index]));
+  const familyName = service => ({peels:'Exfoliation & Peels',devices:'Laser & Energy',body:'Body Treatments'})[service.id] || service.name;
   const ownProduct = 'own-product';
 
   function extraEditor(host, c, family, spec, initial, onSelect, onRemove) {
@@ -29,7 +31,7 @@
       (item.brandName?'<small>'+e(item.brandName)+'</small>':'')+'<strong>'+e(item.name)+'</strong>'+
       (inVision.has(item.id)?'<small>From Services</small>':'')+'</span><input type="radio" name="product" value="'+e(item.id)+'"></label>').join('');
     const sheet = host.openSheet('Add-on details',
-      '<form class="md-form tm-inline-form md-add mq-detail"><header><div><small>'+e(family.name)+' · Add-on</small><h2>'+e(spec.name)+'</h2></div>'+c.menuClose()+'</header>'+
+      '<form class="md-form tm-inline-form md-add mq-detail"><header><div><small>'+e(familyName(family))+' · Add-on</small><h2>'+e(spec.name)+'</h2></div>'+c.menuClose()+'</header>'+
       '<label>Menu name<input name="name" maxlength="60" required value="'+e(initial.name)+'"></label>'+
       '<fieldset class="mq-products"><legend>Linked '+resource+'</legend>'+
       (choices.length>4?'<label>Find a '+resource+'<input type="search" name="search"></label>':'')+productRows+
@@ -143,16 +145,19 @@
     if (!first?.inVision || vision.myMenu.locked || !host.canWrite()) return;
     const e = c.e, rows = new Map(), guide = host.guide(), cache = new Map();
     let family = first, serial = 0, showAll = false;
+    const firstPricedMenu = !vision.offerings.some(o=>o.kind==='treatment') && vision.offerings.every(o=>o.status==='ready' && !o.missing);
+    const familyRank = s => familyOrder.get(s.id) ?? familyOrder.size;
+    const families = [...vision.services].sort((a,b) => familyRank(a)-familyRank(b));
     const title = extrasOnly ? 'Add an add-on' : 'Add a service';
     const sheet = host.openSheet(title,
       '<form class="md-form tm-inline-form md-add mq-batch"><header><div><small data-eyebrow></small><h2>'+title+'</h2></div>'+c.menuClose()+'</header>'+
       '<section class="md-families"><p class="md-label">Service family</p><div class="mq-family"><div class="mq-rail" role="group" aria-label="Service families"></div>'+
       '<button type="button" data-filter-families aria-expanded="false">Filter</button></div><div class="mq-filter-list" hidden></div></section>'+
       (extrasOnly?'':'<section class="md-quick"><p class="md-label">Quick add · Tap multiple</p><div class="md-names" lang="en"></div><button type="button" class="mmv-text" data-more></button></section>'+
-      '<section><div class="mq-section-head"><h3 data-selected>Selected treatments</h3><button type="button" class="mmv-text" data-custom>+ My own treatment</button></div><div data-records></div></section>')+
-      '<section class="mq-extras"><h3>Quick add-ons</h3><div class="mq-grid"></div><button type="button" class="mmv-text" data-custom-extra>+ My own add-on</button>'+
+      '<section><div class="mq-section-head"><h3 data-selected>Selected treatments</h3><button type="button" class="mmv-text" data-jump-extras>Add-ons ↓</button></div><div data-records></div><button type="button" class="mmv-text" data-custom>+ My own treatment</button></section>')+
+      '<section class="mq-extras"><h3 tabindex="-1">Quick add-ons</h3><div class="mq-grid"></div><button type="button" class="mmv-text" data-custom-extra>+ My own add-on</button>'+
       '<div class="mq-summary" aria-label="Selected add-ons"></div></section><p data-family-note hidden></p>'+
-      '<footer><button class="tm-quick-add" type="submit">Add to menu</button></footer></form>', true);
+      '<footer><small data-first-lock hidden>Your first priced treatment locks My Menu for Profits. Tap Ember to edit it later.</small><button class="tm-quick-add" type="submit">Add to menu</button></footer></form>', true);
     const form = sheet.querySelector('form'), box = sel => form.querySelector(sel);
     const available = id => (vision.collection.byService[id]?.items || []).filter(i => !i.unavailable && !i.outOfView);
     const group = id => vision.services.find(s => s.id === id);
@@ -199,13 +204,13 @@
     }
 
     function renderFamily() {
-      box('[data-eyebrow]').textContent = 'My Menu · '+family.name;
-      const pill = (s, attr) => '<button type="button" '+attr+'="'+e(s.id)+'" class="'+(s.inVision?'':'is-new')+'" aria-pressed="'+(s.id===family.id)+'">'+(s.inVision?'':'+ ')+e(s.name)+'</button>';
-      box('.mq-rail').innerHTML = vision.services.map(s => pill(s,'data-family')).join('');
-      box('.mq-filter-list').innerHTML = vision.services.map(s => pill(s,'data-filter-family')).join('');
+      box('[data-eyebrow]').textContent = 'My Menu · '+familyName(family);
+      const pill = (s, attr) => '<button type="button" '+attr+'="'+e(s.id)+'" class="'+(s.inVision?'':'is-new')+'" aria-pressed="'+(s.id===family.id)+'">'+(s.inVision?'':'+ ')+e(familyName(s))+'</button>';
+      box('.mq-rail').innerHTML = families.map(s => pill(s,'data-family')).join('');
+      box('.mq-filter-list').innerHTML = families.map(s => pill(s,'data-filter-family')).join('');
       const note = box('[data-family-note]');
       note.hidden = family.inVision;
-      note.textContent = family.inVision ? '' : family.name+' joins your vision as Opening when you save a menu item in this family.';
+      note.textContent = family.inVision ? '' : familyName(family)+' joins your vision as Opening when you save a menu item in this family.';
       if (!extrasOnly) renderPresets();
       renderExtras();
     }
@@ -238,6 +243,7 @@
       const footer = box('footer button');
       footer.textContent = n ? 'Add '+n+' to menu' : 'Add to menu';
       footer.setAttribute('aria-disabled', String(!n));
+      box('[data-first-lock]').hidden=!(firstPricedMenu && [...rows.values()].some(r=>r.kind==='treatment'));
       if (!extrasOnly) box('[data-selected]').textContent = 'Selected treatments ('+[...rows.values()].filter(r => r.kind==='treatment').length+')';
     }
     function net(row, el) {
@@ -260,7 +266,7 @@
       card.dataset.record = key;
       const items = available(row.service);
       const evidence = row.example;
-      card.innerHTML = '<legend>'+e(group(row.service).name)+'</legend><button type="button" class="mq-remove" data-remove-row aria-label="Remove '+e(row.name || 'custom treatment')+'">×</button>'+
+      card.innerHTML = '<legend>'+e(familyName(group(row.service)))+'</legend><button type="button" class="mq-remove" data-remove-row aria-label="Remove '+e(row.name || 'custom treatment')+'">×</button>'+
         '<label>Name<input name="name" required maxlength="60" value="'+e(row.name)+'"></label>'+
         '<div class="tm-terms"><label>Price per visit ($)<input type="number" name="amount" min="0" max="10000000" step=".01" inputmode="decimal" required value="'+e(row.amount)+'"></label>'+
         '<label>Time per visit (min)<input type="number" name="minutes" min="5" max="600" step="1" inputmode="numeric" required value="'+e(row.minutes)+'"></label></div>'+
@@ -329,6 +335,9 @@
         toggleTreatment(visit,familyData().presets.find(t=>t.id===visit));
         [...form.querySelectorAll('[data-visit]')].find(p=>p.dataset.visit===visit)?.focus({preventScroll:true});
       }
+      else if (b.hasAttribute('data-jump-extras')) {
+        const heading=box('.mq-extras h3'); heading.focus({preventScroll:true});heading.scrollIntoView({block:'start'});
+      }
       else if (b.hasAttribute('data-custom')) toggleTreatment('custom-'+(++serial),null);
       else if (b.hasAttribute('data-remove-row')) {
         toggleTreatment(key,null);
@@ -378,6 +387,11 @@
             failure='A linked product or device is unavailable. Review the selection.'; break;
           }
           ids.push(id);
+        }
+        if (!failure && firstPricedMenu && draft.some(row=>row.kind==='treatment') &&
+            !current.offerings.some(o=>o.kind==='treatment') && current.offerings.every(o=>o.status==='ready' && !o.missing)) {
+          plan = G.completeMenu(plan,K,day);
+          if (!plan.vision.menuDoneOn) failure='Your menu could not be locked. Review your Vision and try again.';
         }
         return failure ? original : plan;
       },true);

@@ -26,6 +26,7 @@ async function journey(browser, embedded) {
   }
   // /landing is the integrated test entry. The published app starts at /assessment.
   const popup = embedded && new URL(origin).hostname !== 'app.medspamilestone.com';
+  const started=Date.now();
   await page.goto(origin + (popup ? '/landing' : '/assessment'));
   let form = page;
   if (popup) {
@@ -81,6 +82,36 @@ async function journey(browser, embedded) {
   await page.locator('[data-v-action=know]').click();
   await page.getByText('Opening with',{exact:true}).first().waitFor();
   assert.equal(await page.evaluate(()=>MMCompanionHost.guide().menu.items.find(i=>i.id==='skin')?.intent),'open');
+  if (popup && local) {
+    const action=(cmd,id)=>page.locator('[data-v-action="'+cmd+'"]'+(id?'[data-v-id="'+id+'"]':''));
+    await action('service','skin').click();
+    await action('facial-path','hybrid').click();
+    await action('facial-brand','brand:face-reality').click();
+    await action('facial-item','prod:face-reality-ultra-gentle-cleanser').click();
+    await action('facial-shelf','equipment').first().click();
+    const model=action('facial-device-add','MMV-001');
+    if(!await model.isVisible())await page.locator('details[data-device-brand]').filter({has:model}).locator('summary').click();
+    await model.click();
+    await page.getByRole('button',{name:/^Build my vision/i}).click();
+    await action('finish-service-vision').last().click();
+    await page.getByRole('button',{name:'Price my first treatment →'}).click();
+    const drawer=page.locator('.mq-batch');
+    for(const [id,price] of [['trt:signature','95'],['trt:hydro','165']]) {
+      await drawer.locator('[data-visit="'+id+'"]').click();
+      const row=drawer.locator('[data-record="'+id+'"]');
+      await row.locator('[name=amount]').fill(price);await row.locator('[name=minutes]').fill('60');
+    }
+    await drawer.getByRole('button',{name:'Add 2 to menu'}).click();
+    await page.getByRole('button',{name:'See my monthly profit →'}).click();
+    await page.locator('#pf-range').fill('6');
+    const supply=page.locator('.pf-card').filter({hasText:'Signature facial'}).locator('form[data-kind=supply]');
+    await supply.locator('input').fill('18');await supply.getByRole('button',{name:'Save'}).click();
+    await page.getByRole('button',{name:'Start Step 1 on Today →'}).click();
+    await page.locator('.hs-pillar[data-id=business][aria-current=step]').waitFor();
+    assert.equal(await page.evaluate(()=>MMCompanionHost.guide().homeJourney.lit),3);
+    assert.equal(await page.locator('.th-plan .th-row').count(),1);
+    console.log('375 × 812, landing and Foundation through Vision, two menu prices, Profits and one Business task on Today: '+Math.round((Date.now()-started)/1000)+' seconds of scripted browser interaction.');
+  }
   await page.locator('.c-nav [data-v=milestone]').click();
   await page.getByRole('button',{name:'Practice profile',exact:true}).click();
   await page.getByRole('button',{name:'View my opening guide'}).click();

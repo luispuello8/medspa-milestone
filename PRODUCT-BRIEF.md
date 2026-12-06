@@ -69,6 +69,8 @@ Where an option is something we can set up for her (email, domain, booking tools
 
 My Vision holds the founder’s service families, products and equipment. My Menu is where she creates and edits bookable treatments and add-ons. Each saved menu item appears in My Vision with its price, visit time and linked products. “Edit in My Menu” opens that item. Several treatments can be selected and priced together. A price suggested by the guide stays editable.
 
+On the first Vision save, Ember lights Candle 01 above the founder’s own picks. Price my first treatment opens her first opening family in the menu drawer. Saving that first priced treatment locks the opening menu. Its ready banner opens Profits. From a synced Profits view, the founder can start her first eligible Business step on Today. The button says when it also records a Money review. Revisions to Services show “Vision updated”.
+
 ## Rules that do not change
 
 - **We guide; we do not decide and we do not certify.** We are not responsible for her compliance, and we know which compliance topics exist. The app never says she is "compliant", "approved" or "cleared". Checklist items read "On file", "Renews May 2028", "Check with your board". Legal, clinical, tax, scope-of-practice and licensing decisions are confirmed by her board, attorney or adviser, and the app says so in one plain line, not in a wall of warnings.

@@ -1430,3 +1430,5 @@ button.fd-filter-icon {flex:none;margin-left:auto;padding:0;cursor:pointer;borde
   .mm-services > .mmv-pill-back {position:sticky;left:auto;bottom:calc(97px + var(--safe-b));align-self:center;flex:none;margin:28px 0 -76px;transform:translateX(-246px);}
   .mm-services > .mmv-pill-back:active {transform:translateX(-246px) translateY(1px);}
 }
+/* Keep the page slide inside the Services workspace when returning from My Menu. */
+.mm-services .c-flow-body:has(.vf-wrap,.vc-bridge,.tm-menu){overflow-x:clip}

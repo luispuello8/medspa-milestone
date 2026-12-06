@@ -411,26 +411,30 @@ function review(v,section='open'){
  '<details class="mj-section"><summary>Practice details</summary><label>Working practice name<input type="text" maxlength="60" data-v-field="practice" value="'+e(host.guide().practiceName||'')+'"></label>'+action('Edit services','define')+action('Edit products & equipment','personalize')+'</details>'+
  foot(v.saved?'Done reviewing':'Complete my vision',v.saved?'close':'complete','prices',!v.canSave&&!v.saved);
 }
-function celebrate(){
- const summary=host.transition('vision'), guide=host.guide();
- const {opening,treatments}=summary.accomplished;
- const names=treatments.length?treatments.map(t=>t.name):opening;
- const selected=new Intl.ListFormat('en-US').format(names);
- const nextArea=guide.areas.find(area=>area.id===summary.next?.area);
- const proceed=nextArea?action('Continue to '+nextArea.name,'next-milestone','',{primary:true}):
-   action('Continue my journey','road','',{primary:true});
- return root.MMCandleCeremony.render(host,{
-  litId:'menu',
-  kicker:'Candle 01 complete',
-  heading:'Your dream has a direction.',
-  description:guide.vision.offerings?.length ? 'Your service menu is saved with '+guide.vision.offerings.length+(guide.vision.offerings.length===1?' offering.':' offerings.') : selected?'Saved in your opening vision: '+selected+'.':'Your opening vision is saved.',
-  road:host.logic?.road(guide),
-  guided:true,
-  guidance:root.MMEmber.transition(host,summary,guide),
-  actions:proceed+action('View my vision','review','',{text:true})
- });
+function celebrate(v){
+ const selected=new Map();
+ const add=(id,name,record,detail=name)=>{if(id && name && !selected.has(id))selected.set(id,{id,name,detail,record})};
+ const services=v.services.filter(s=>s.inVision).sort((a,b)=>Number(b.intent==='open')-Number(a.intent==='open'));
+ for(const service of services){
+  add(service.id,service.name,service);
+  const items=(v.collection.byService[service.id]?.items || []).filter(i=>!i.unavailable);
+  for(const item of items.filter(i=>i.kind!=='system' && i.brandName && !i.custom)){
+   add(item.brand || item.id,item.brandName,item,[item.brandName,item.name].join(' · '));
+  }
+  const choices=[service,...service.treatments.filter(t=>t.selected)].map(s=>s.picks).filter(Boolean);
+  for(const picks of choices)for(const brand of picks.brands)add(brand.id,brand.name,brand);
+  for(const item of items.filter(i=>i.kind==='system')){
+   const model=host.knowledge.catalog.records.find(r=>r.id===item.id);
+   add(item.id,model?.product || item.name,item,item.name);
+  }
+  for(const picks of choices)for(const model of picks.systems)add(model.id,model.name,model);
+  for(const item of items.filter(i=>i.kind!=='system' && (!i.brandName||i.custom)))add(item.id,item.name,item);
+  for(const picks of choices)if(picks.other)add('own:'+picks.other,picks.other,{name:picks.other});
+ }
+ const picks=[...selected.values()].map(p=>({...p,picture:C.pic(p.record)}));
+ return root.MMCandleCeremony.vision(host,picks,action('Price my first treatment →','ceremony-price','',{primary:true})+action('Stay in Services','ceremony-stay','',{text:true}));
 }
-function render(stage,v,id,brandId,modelId,section,editing=false,selectionWorkspace=false){if(stage==='celebrate')return celebrate();const pages={welcome:()=>welcome(v),kits:()=>kits(v,selectionWorkspace),kitPreview:()=>kitPreview(v,id),define:()=>define(v,selectionWorkspace),treatments:()=>treatments(v,id),service:()=>service(v,id,selectionWorkspace),menuCategory:()=>menuCategory(v,id,editing),workspace:()=>workspace(v,id,editing),ownedChoice:()=>personalChoice(v,id,true),customChoice:()=>personalChoice(v,id,false),model:()=>deviceDetail(v,id,modelId),compare:()=>comparison(v,id,editing),personalize:()=>personalize(v,id,editing),products:()=>brandProducts(v,id,brandId),prices:()=>serviceMenu(v),value:()=>value(v,id),review:()=>review(v,section),celebrate};return `<div class="mmv-content">${(pages[stage]||pages.welcome)()}</div>`}
+function render(stage,v,id,brandId,modelId,section,editing=false,selectionWorkspace=false){if(stage==='celebrate')return celebrate(v);const pages={welcome:()=>welcome(v),kits:()=>kits(v,selectionWorkspace),kitPreview:()=>kitPreview(v,id),define:()=>define(v,selectionWorkspace),treatments:()=>treatments(v,id),service:()=>service(v,id,selectionWorkspace),menuCategory:()=>menuCategory(v,id,editing),workspace:()=>workspace(v,id,editing),ownedChoice:()=>personalChoice(v,id,true),customChoice:()=>personalChoice(v,id,false),model:()=>deviceDetail(v,id,modelId),compare:()=>comparison(v,id,editing),personalize:()=>personalize(v,id,editing),products:()=>brandProducts(v,id,brandId),prices:()=>serviceMenu(v),value:()=>value(v,id),review:()=>review(v,section),celebrate};return `<div class="mmv-content">${(pages[stage]||pages.welcome)()}</div>`}
 return {render,offerDetails,collection,modelData,components:C};
 }
 root.MMCandle01Views={create};

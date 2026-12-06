@@ -2,9 +2,9 @@
 
 ## December 6 release checklist
 
-The final staging walkthrough waits for both the reviewed Money changes and the completed Vision and My Menu flow. On the integrated build, Quick add accepts multiple treatments and saved Vision shows each item with an **Edit in My Menu** action. Use the browser commands below from the revision matching that deployment. These behaviors also identify the menu if the release is renumbered or the commits are squashed.
+The final staging walkthrough waits for both the reviewed Money changes and the completed Vision and My Menu flow. On the integrated build, Quick add accepts multiple treatments and saved Vision shows each item with an **Edit in My Menu** action. Use the browser commands below from the revision matching that deployment. These behaviors also identify the menu if the release is renumbered or the commits are squashed. The first-session bridge is in [PR #67](https://github.com/luispuello8/medspa-milestone/pull/67). A tap on **Price my first treatment →** in the first ceremony opens the pricing drawer. A later Services save shows “Vision updated”. The locked menu opens Profits, and **Start Step 1 on Today →** queues the first available Business step once the menu and Profits are synced.
 
-Build 107 candidate, engine 1.8.17, guide 33, library 17. The integrated code was tested with a synthetic founder in Chromium at phone and desktop widths. The handoff links the [Money review](https://github.com/luispuello8/medspa-milestone/pull/66) and [cost research](https://github.com/luispuello8/medspa-milestone/pull/65).
+Build 108 candidate, engine 1.8.18, guide 33, library 17. Staging Build 107 (`b808aa3`, engine 1.8.16) introduced the first-session links. Build 108 integrates the reviewed Money math, multi-select menu, pick names and automatic Business task. The integrated code was tested with a synthetic founder in Chromium at phone and desktop widths. The handoff links the [Money review](https://github.com/luispuello8/medspa-milestone/pull/66) and [cost research](https://github.com/luispuello8/medspa-milestone/pull/65).
 
 | Status | Sprint 1 check | Expected result |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ Build 107 candidate, engine 1.8.17, guide 33, library 17. The integrated code wa
 | Open for Claude | Review the engine PR, merge the reviewed candidate and deploy staging | Check the build at the test address and repeat the phone walk on that deployment. |
 | Open for Luis | Review the deployed test build | Luis decides promotion over Build 50. Sprint 2 covers My Milestone and Service Safety. |
 
-At the approved staging revision, run `MM_TEST_STAGING=1 node tests/browser/menu-to-first-week.cjs` and `MM_TEST_STAGING=1 node tests/browser/home-stairs.cjs` with Playwright and Chrome. Both use the deployed sample plan in an isolated browser context. The same commands without that flag exercise the checkout.
+At the approved staging revision, run `MM_TEST_STAGING=1 node tests/browser/menu-to-first-week.cjs` and `MM_TEST_STAGING=1 node tests/browser/home-stairs.cjs` with Playwright and Chrome. Both use the deployed sample plan in an isolated browser context. The same commands without that flag exercise the checkout. `MM_TEST_STAGING=1 node tests/browser/add-a-service.cjs` checks the full first-session path with a fresh anonymous founder at 375 × 812 in both motion settings.
 
 ## Where we are
 

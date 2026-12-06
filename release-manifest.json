@@ -19,43 +19,57 @@
       "build": 108,
       "date": "2026-12-06",
       "by": "ChatGPT",
-      "title": "Build a treatment menu and see it in My Vision",
+      "title": "Light your Vision, price your first treatment and start this week",
       "review": "founder",
       "engine": "1.8.18",
       "guide": "2026-12-04.guide.33",
       "library": "2026-12-03.library.17",
       "whatsNew": [
+        "On your first Vision save, Ember lights the candle beside your picks. Price my first treatment opens your first opening family in My Menu. Later saves show Vision updated.",
         "Select several treatments across service families, edit each price and visit time, and add them to My Menu together. Price suggestions come from published menus when the guide has enough examples.",
         "Open a quick add-on to choose its product or device, price and added time. Saved menu items appear in My Vision and link back to their editor.",
-        "Review price and time changes from Profits in My Menu before saving them."
+        "Review price and time changes from Profits in My Menu before saving them.",
+        "Your first priced treatment locks My Menu. See my monthly profit opens Profits. Start Step 1 on Today queues your next available Business step.",
+        "Profits keeps every booked treatment in projected revenue and hours, even while a supply figure is open. The treatment row accepts the founder’s total and recalculates profit and break-even.",
+        "Annual bills reopen at the original billed amount. Quotes, receipts and the founder’s own allowance replace a published default in her planning totals."
       ],
       "toTest": [
-        "On a phone, complete Vision. Pick two facials and an add-on in My Menu. Save, lock, and check My Vision after reloading. Tap Edit in My Menu on one item and change its price."
+        "On a phone, pick skincare and equipment for Facials. Complete Vision and price two treatments using its button. Open Profits, save a supply cost, and start the Business step on Today. Reload to check your week.",
+        "Reopen Services, edit a pick and finish. Look for Vision updated. Open an item from Vision to edit the same saved record in My Menu.",
+        "Lock a $95 facial, save $18 of supplies in Profits and mark numbers reviewed. Confirm the Money candle lights and Today advances to Business.",
+        "With three $95 facials and three $200 treatments each week at 60 and 30 minutes respectively, confirm $3,835/month in revenue and 4.5 hours/week while the second supply cost is open.",
+        "Reopen a $119 annual insurance quote in Monthly and confirm the input still reads $119."
       ],
       "known": [
-        "Some treatments have no researched price suggestion. Enter your own price and visit time."
+        "Some treatments have no researched price suggestion. Enter your own price and visit time.",
+        "Additional regional, license and device-specific estimates are in the research packet for library review. The current guide still supplies the published estimates."
       ]
     },
     {
       "build": 107,
       "date": "2026-12-06",
-      "by": "ChatGPT",
-      "title": "Every booked treatment counts in Money",
+      "by": "Claude",
+      "title": "First session: one path from her vision to a price, her profit and her first launch step",
       "review": "founder",
-      "engine": "1.8.17",
+      "engine": "1.8.16",
       "guide": "2026-12-04.guide.33",
       "library": "2026-12-03.library.17",
       "whatsNew": [
-        "Profits keeps every booked treatment in projected revenue and hours, even while a supply figure is open. The treatment row accepts the founder’s total and recalculates profit and break-even.",
-        "Annual bills reopen at the original billed amount. Quotes, receipts and the founder’s own allowance replace a published default in her planning totals."
+        "Saving her vision the first time: the candle screen says \"Your vision is lit. Now, what are you charging?\", shows her picks as small pictures, and a three-step chain: Vision (saved), My Menu (set 1 price), Profits (unlocks next). Ember explains why one price matters.",
+        "Price my first treatment opens My Menu with Add a service already open on her first family. Stay in Services keeps her where she was.",
+        "The candle screen waits for her; it no longer moves on by itself after a few seconds.",
+        "Saving her vision again after an edit skips the candle screen and says Vision updated.",
+        "When her menu is ready, the main button reads See my monthly profit and opens Money on Profits.",
+        "On Profits, once the numbers match her menu (Synced with My Menu), a button at the bottom reads Start Step 1 on Today. It opens Today with 04 Business picked on the staircase. While she has unsaved price changes, it stays hidden."
       ],
       "known": [
-        "Additional regional, license and device-specific estimates are in the research packet for library review. The current guide still supplies the published estimates."
+        "The brief also asked for a compact multi-select Add a service sheet. It is not built: it would replace the sheet approved in Builds 105 and 106 (pictures on every choice, one tap). Waiting on the founder.",
+        "Today does not add a step to This week by itself. This week already shows the recommended step and she adds it with one tap.",
+        "The candle screen's seven-candle road is replaced by the three-step chain."
       ],
       "toTest": [
-        "Lock a $95 facial, save $18 of supplies in Profits and mark numbers reviewed. Confirm the Money candle lights and Today advances to Business.",
-        "With three $95 facials and three $200 treatments each week at 60 and 30 minutes respectively, confirm $3,835/month in revenue and 4.5 hours/week while the second supply cost is open.",
-        "Reopen a $119 annual insurance quote in Monthly and confirm the input still reads $119."
+        "On your phone, start from a vision that is not saved yet (Sample plan), save it in Services: the candle screen shows your picks and the chain. Tap Price my first treatment: My Menu opens with Add a service open.",
+        "With your menu built, tap See my monthly profit: Money opens on Profits. Scroll down: Start Step 1 on Today takes you to Today with Business picked."
       ]
     },
     {

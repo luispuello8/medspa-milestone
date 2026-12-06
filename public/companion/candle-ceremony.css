@@ -98,3 +98,31 @@
 /* The candle picture melts into the dark screen: no visible edge around it. */
 .mm-services.mmc-ceremony-mode .mmc-scene{background:#100e0c}
 .mm-services.mmc-ceremony-mode .mmc-art{width:auto;aspect-ratio:440/338;-webkit-mask-image:radial-gradient(ellipse 50% 100% at 50% 46%,#000 52%,transparent 94%),linear-gradient(to bottom,transparent 0,#000 14%);-webkit-mask-composite:source-in;mask-image:radial-gradient(ellipse 50% 100% at 50% 46%,#000 52%,transparent 94%),linear-gradient(to bottom,transparent 0,#000 14%);mask-composite:intersect}
+
+/* The first Vision save connects the candle to pricing. Other milestone ceremonies keep their own stage. */
+.mm-services.mmc-ceremony-mode:has(.vc-bridge),.mmc-ceremony-mode .c-panel:has(.vc-bridge),.mmc-ceremony-page:has(.vc-bridge){background:#faf7ef;color:#462033}
+.mmc-ceremony.vc-bridge{box-sizing:border-box;display:grid;justify-items:stretch;align-content:center;gap:clamp(11px,2vh,22px);width:min(100%,484px);min-height:100%;margin:auto;padding:clamp(12px,2.4vh,25px) clamp(14px,5vw,24px);background:#faf7ef;color:#482133;font-family:var(--sans,system-ui)}
+.vc-bridge:before,.vc-bridge:after{display:none}
+.vc-hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-width:0;min-height:clamp(195px,29dvh,282px);padding:16px 10px 13px;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 52% 56%,#614626 0,#34271c 42%,#261d17 82%)}
+.vc-kicker{position:relative;z-index:1;margin:0;color:#e2c599;font:650 .71rem/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.vc-wick{position:absolute;inset:5% 0 -9%;pointer-events:none}
+.vc-wick .mmc-art{width:100%;height:100%;mask-image:radial-gradient(ellipse 48% 65% at 50% 53%,#000 54%,transparent 96%);-webkit-mask-image:radial-gradient(ellipse 48% 65% at 50% 53%,#000 54%,transparent 96%)}
+.vc-ember{position:absolute;left:calc(50% + 15px);top:18%;width:clamp(31px,10vw,45px);filter:drop-shadow(0 0 9px #f4a64b66)}
+.vc-picks{position:relative;z-index:1;max-width:100%;margin-top:auto;border:1px solid #bca78673;border-radius:20px;background:#47382be8;color:#fff0d5;font:550 .83rem/1.35 var(--sans);text-align:left}
+.vc-picks:not(details),.vc-picks summary{display:flex;align-items:center;justify-content:center;gap:7px;padding:5px 11px 5px 6px;overflow-wrap:anywhere}
+.vc-picks summary{cursor:pointer;list-style:none;min-height:40px}.vc-picks summary::-webkit-details-marker{display:none}.vc-picks summary b{font-size:.72rem}
+.vc-picks ul{max-height:100px;overflow:auto;padding:0 10px;margin:2px 0 6px;list-style:none}.vc-picks li{display:flex;align-items:center;gap:8px;padding:3px 0}.vc-picks li i{width:24px;height:24px;flex:none;overflow:hidden;border-radius:50%}.vc-thumbs{display:flex;flex:none;align-items:center}.vc-thumbs i{position:relative;display:block;overflow:hidden;width:25px;height:25px;margin-right:-4px;border:1px solid #f3daba;border-radius:50%;background:#e3d2b6}.vc-thumbs i:last-child{margin-right:0}
+.vc-picks .mmv-picture,.vc-picks .mmv-picture img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}.vc-picks .mmv-monogram{display:none}
+.vc-bridge h1{margin:0;color:#4e2235;font:550 clamp(24px,6.25vw,35px)/1.12 var(--serif,Georgia);letter-spacing:-.025em;text-align:center;text-wrap:balance}.vc-bridge h1 span{display:block}
+.vc-chain{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;margin:0;padding:15px 6px 12px;list-style:none;background:#fffcf6;border:1px solid #e1dacf;border-radius:16px}
+.vc-chain:before{content:'';position:absolute;left:17.5%;right:17.5%;top:26px;height:2px;background:linear-gradient(to right,#577561,#582039 50%,#d9d0c4 52%)}
+.vc-chain li{z-index:1;display:grid;justify-items:center;min-width:0;gap:1px;color:#3e624e;text-align:center}.vc-chain i{display:grid;place-items:center;width:23px;height:23px;margin-bottom:6px;border-radius:50%;background:#51735c;color:white;font:700 15px var(--sans)}
+.vc-chain li[aria-current]{color:#542039}.vc-chain li[aria-current] i{background:#faf5ec;border:5px solid #57243a;box-shadow:0 0 9px #74254833}.vc-chain li:last-child{color:#72685d}.vc-chain li:last-child i{background:#eee6da;color:#817468}.vc-chain strong,.vc-chain small{font:600 .85rem/1.35 var(--sans)}.vc-chain small{font-size:.77rem;font-weight:450}
+.vc-coach{display:flex;align-items:center;gap:10px;padding:13px 14px;background:#f8edeb;border:1px solid #e1cdce;border-radius:16px;text-align:left}.vc-coach img{width:31px;height:auto;flex:none}.vc-coach p{margin:0;color:#3c2d30;font:440 .9rem/1.45 var(--sans)}
+.vc-actions{display:grid;gap:2px}.vc-actions .mmv-primary{width:100%;min-height:48px;margin:0;background:#572039;color:#fff7ed;border:0;border-radius:30px;font:650 1rem var(--sans)}.vc-actions .mmv-text{justify-self:center;min-height:42px;color:#584f4c;font:550 .9rem var(--sans);text-decoration:none}
+@keyframes vc-ember-lights{0%{opacity:0;transform:translate(-28px,-19px) scale(.78)}40%{opacity:1}65%{transform:translate(-11px,8px) scale(.95)}100%{transform:none}}
+@media(prefers-reduced-motion:no-preference){.vc-bridge[data-motion=full] .vc-ember{animation:vc-ember-lights 1.4s ease-out both}.vc-bridge[data-motion=full] .vc-picks{animation:mmc-reveal .4s ease-out 1s both}.vc-bridge[data-motion=full] h1{animation:mmc-reveal .4s ease-out 1.2s both}}
+@media(prefers-reduced-motion:reduce){.mmc-ceremony-page:has(.vc-bridge){animation:none!important;transition:none!important;transform:none!important}.vc-bridge .mmc-fire,.vc-bridge .mmc-ambient{opacity:1}}
+
+.vc-ember,.vc-coach img{clip-path:polygon(51% 4%,61% 8%,70% 15%,67% 26%,74% 35%,89% 48%,96% 67%,91% 85%,76% 96%,43% 98%,18% 94%,6% 82%,4% 68%,9% 51%,23% 35%,41% 23%,52% 13%)}
+.vc-picks{font-size:clamp(.7rem,3.1vw,.82rem);font-weight:500}
