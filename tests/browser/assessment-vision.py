@@ -51,8 +51,7 @@ with sync_playwright() as w:
         assert "/companion" in p.url, p.url
         assert p.evaluate("MMCompanionHost.answers().role") == role
         assert not p.evaluate("MMCompanionHost.isSample()")
-        p.get_by_role("button", name="Build my service vision").click()
-        p.locator("[data-v-action=know]").click()
+        p.get_by_role("button", name="Choose my services →").click()
         assert p.locator(".mmv-card.is-selected").count() >= 1
         # A newer app saves while this device's vision is open. The old tab must leave every byte alone.
         sibling = p.context.new_page()

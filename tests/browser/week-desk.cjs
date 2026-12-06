@@ -37,6 +37,8 @@ async function check(browser, width, fixture) {
     assert.equal((await read()).desk.steps.filter(x=>x.id===suggested.id).length,1);
     // My Milestone has one list and no week card: the step's row says it is on her week, and opens the same step.
     await page.locator('nav [data-v=milestone]').click();
+    await page.locator('.gm-tools summary').click();
+    await page.getByRole('button',{name:'Browse launch steps'}).click();
     assert.equal(await page.locator('.wd-card').count(),0);
     assert.match(await page.locator('.cx-week[data-id="'+suggested.id+'"]').innerText(),/On this week/);
     await page.locator('.cx-list .cx-row-main[data-v="'+suggested.id+'"]').click();

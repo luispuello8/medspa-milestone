@@ -10,7 +10,7 @@
     get G() { return host.G; },
     get K() { return host.knowledge; },
     guide: () => host.guide(),
-    esc: value => host.esc(value),
+    esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); },
     date: value => value ? new Date(value + 'T12:00:00Z').toLocaleDateString('en-US', {month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}) : '',
     setSafetyStatus(plan, id, status) {
       const prior = plan.comply?.[id] || {};
@@ -41,10 +41,10 @@
     select(label, name, choices, value) {
       return '<label class="cx-field"><span>' + ui.esc(label) + '</span><select name="' + name + '">' + choices.map(([id, text]) => '<option value="' + ui.esc(id) + '"' + (id === value ? ' selected' : '') + '>' + ui.esc(text) + '</option>').join('') + '</select></label>';
     },
-    header(h, guide) {
+    header(h, guide, tab) {
       host = h;
       const pill = document.querySelector(".cx-pill");
-      if (pill) { pill.textContent = "Foundation " + guide.foundation.answered + "/" + guide.foundation.total; pill.hidden = false; }
+      if (pill) { pill.textContent = tab === "milestone" ? "Edit Foundation" : "Foundation " + guide.foundation.answered + "/" + guide.foundation.total; pill.hidden = false; }
     },
   };
   document.addEventListener('click', event => {

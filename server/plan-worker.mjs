@@ -196,7 +196,7 @@ async function issue(env,id,email,targetView="results"){
 export const PRODUCT_PATHS=["/assessment","/assessment.html","/companion","/companion.html","/try","/try.html"];
 export default {async fetch(req,env,ctx){
  const url=new URL(req.url),path=url.pathname;
- // The test home stays on the assessment. This entry exercises the real landing page on the same test origin.
+ // The test home opens the companion. This entry exercises the real landing page on the same test origin.
  if(path==="/landing" && env.PLAN_ORIGIN==="https://test.medspamilestone.com" && req.method==="GET"){
   return env.ASSETS.fetch(new Request(new URL("/",url),{headers:req.headers}));
  }

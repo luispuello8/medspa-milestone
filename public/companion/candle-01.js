@@ -695,8 +695,7 @@ layer.addEventListener('click',ev=>{
  }
  if(cmd==='menu-edit-from-vision'){host.keep('menu:edit',id);enterMyMenu();return}
  if(cmd==='ceremony-menu'||cmd==='ceremony-price'){
-  const v=M.vision(),family=v.services.find(s=>s.inVision && s.intent==='open') || v.services.find(s=>s.inVision);
-  if(family && !v.myMenu.locked)host.keep('menu:first-family',family.id);
+  root.MMTreatmentMenu.prepareFirst(M.vision(),host);
   enterMyMenu();return;
  }
  if(cmd==='review-menu'||cmd==='open-menu'){enterMyMenu();return}

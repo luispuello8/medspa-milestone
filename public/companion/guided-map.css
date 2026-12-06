@@ -1,0 +1,46 @@
+/* My Milestone follows a single reading order at every width. */
+.cx-page:has(.gm-map) { max-width: 650px; }
+.gm-map { --plum: #542139; --sage: #4a6b55; }
+.gm-map h1 { margin: 0 0 18px; font-size: clamp(28px, 5vw, 39px); line-height: 1.1; }
+.gm-welcome { display: flex; align-items: center; gap: 11px; padding: 11px 16px 11px 11px; border: 1px solid #e5cfd1; border-radius: 13px; background: #f9eced; }
+.gm-welcome img { flex: none; object-fit: contain; mix-blend-mode: multiply; }
+.gm-welcome p { margin: 0; font-size: 14px; line-height: 1.47; }
+.gm-path { list-style: none; margin: 19px 0 0; padding: 0 0 0 26px; }
+.gm-step { position: relative; padding: 0 0 10px; }
+.gm-step::before { content: ''; position: absolute; top: 0; bottom: 0; left: -18px; border-left: 1px solid #d6cbbf; }
+.gm-step:first-child::before { top: 26px; }
+.gm-step:last-child::before { height: 26px; bottom: auto; }
+.gm-node { position: absolute; top: 20px; left: -22px; width: 9px; height: 9px; border-radius: 50%; background: #d5cbbd; }
+.gm-card { position: relative; padding: 13px 14px; background: #faf6ef; border: 1px solid #e2d8cb; border-radius: 11px; }
+.gm-map .gm-card h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin: 0; font: 650 15px/1.35 Inter, Arial, sans-serif; letter-spacing: -.015em; }
+.gm-card h2 small { font-size: 11px; color: var(--sage); }
+.gm-card p { margin: 4px 0 0; font-size: 13px; line-height: 1.4; color: #63564f; }
+.gm-active { padding-top: 4px; }
+.gm-active .gm-card { padding: 17px 15px 14px; border: 2px solid var(--plum); background: #fffcf7; box-shadow: 0 3px 14px #57233813; animation: gm-highlight .35s ease-out; }
+.gm-active .gm-node { top: 25px; left: -25px; width: 15px; height: 15px; background: var(--plum); border: 3px solid #fffaf3; outline: 2px solid var(--plum); }
+.gm-badge { position: absolute; top: -10px; right: 12px; border: 1px solid #d5b97e; border-radius: 12px; background: #f1dfb6; color: #503517; padding: 2px 8px; text-transform: uppercase; font: 700 9px/1.4 Inter, Arial, sans-serif; letter-spacing: .06em; }
+.gm-map .gm-card .primary { display: block; width: 100%; min-height: 44px; margin-top: 12px; padding: 12px; text-align: center; color: #fffaf3; background: var(--plum); text-decoration: none; }
+.gm-done .gm-card, .gm-setup { background: #edf2e9; border-color: #cedbca; }
+.gm-done .gm-node { top: 17px; left: -26px; width: 17px; height: 17px; background: var(--sage); color: white; text-align: center; font: 650 12px/17px Inter, Arial, sans-serif; }
+.gm-upcoming .gm-card { padding-right: 37px; }
+.gm-upcoming .gm-card h2 { font-size: 14px; }
+.gm-lock { position: absolute; top: calc(50% - 9px); right: 13px; width: 17px; fill: none; stroke: #81776e; stroke-width: 1.5; }
+.gm-picks { display: flex; gap: 4px; align-items: center; margin-top: 6px; font-size: 12px; }
+.gm-picks img { border-radius: 50%; object-fit: cover; }
+.gm-picks span { margin-left: 3px; }
+.gm-launch-preview, .gm-setup { border: 1px solid #ddd3c5; border-radius: 10px; padding: 0 13px; }
+.gm-launch-preview { margin-left: 26px; background: #faf6ef; }
+.gm-map details > summary { min-height: 44px; padding: 12px 0; font-size: 13px; }
+.gm-launch-preview ol { margin: 0 0 11px; padding: 0; list-style: none; font-size: 13px; line-height: 1.9; }
+.gm-setup { margin: 14px 0 0; }
+.gm-setup .gm-path { margin: 0; }
+.gm-card .gm-task { font-weight: 650; color: var(--ink); }
+.gm-card .cx-button:not(.primary), .gm-links button { min-height: 44px; padding: 5px 0; border: 0; background: transparent; color: var(--plum); text-decoration: underline; font: 600 12px/1.4 Inter, Arial, sans-serif; cursor: pointer; }
+.gm-links { display: flex; gap: 6px 18px; flex-wrap: wrap; justify-content: center; margin-top: 18px; }
+.gm-tools { margin: 10px 0 0 26px; }
+.gm-tools > summary { font-size: 12px; color: var(--muted); min-height: 44px; }
+.gm-tools .gm-links { margin: 0; justify-content: flex-start; }
+html[data-tab=milestone] .c-top .c-preview, html[data-foundation-entry] .c-top .ms-open, html[data-foundation-entry] .c-top .c-preview { display: none; }
+html[data-foundation-entry] .c-nav button:disabled { opacity: .48; }
+@keyframes gm-highlight { from { opacity: .75; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .gm-active .gm-card { animation: none; } }

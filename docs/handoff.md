@@ -1,5 +1,13 @@
 # Handoff log
 
+## December 6 · My Milestone first visit and return · ChatGPT
+
+Branch `chatgpt/guided-milestone-entry` builds on the [Vision and My Menu candidate in PR #67](https://github.com/luispuello8/medspa-milestone/pull/67). The Build 109 candidate keeps engine 1.8.18 and the existing plan format. The shared shell, assessment entry and brief were taken for this change and released for review.
+
+Direct signup opens My Milestone on Foundation. A submitted landing assessment shows the founder’s role, state and owned-item count and opens the same map on Vision. Interrupted setup resumes at the first incomplete card. The priced treatment stays editable until **Build my menu** locks it. In Profits, **Mark numbers reviewed** advances to Business, where **Add to this week** queues the named task. Returning after setup opens Today. [Direct entry](builds/109/Foundation-start-375.png) · [Landing assessment credited](builds/109/Landing-Vision-375.png) · [Business task](builds/109/Business-next-375.png)
+
+Both entries passed in separate 375 × 812 browser sessions, including the interrupted Foundation and menu cases. The $95 facial with $18 in supplies left $77 toward fixed costs. Today showed three of seven and kept the chosen task after reload. A separate completed sample showed seven of seven and downloaded its Blueprint PDF. The desktop walkthrough, all 667 unit tests and the release, guide, knowledge and engine-parts checks passed. The [staging walkthrough](today-sprint-1.md#december-6-release-checklist) follows integration.
+
 ## December 6 · Claude handoff for the first Vision save
 
 [PR #67](https://github.com/luispuello8/medspa-milestone/pull/67) carries the Build 108 candidate on top of the reviewed Money work in [PR #66](https://github.com/luispuello8/medspa-milestone/pull/66). The candidate integrates the deployed Build 107 first-session work (`b808aa3`) and keeps its Profits button styling and Today chapter navigation. Compare the founder’s [five-screen journey](../design/approved/first-session/journey-map.webp) and [Candle 01 ceremony](../design/approved/first-session/vision-ceremony.webp) with the [compact pricing sheet](../design/approved/first-session/compact-menu.jpg) and [add-on detail](../design/approved/first-session/compact-add-on.jpg) captured from the approved prototype.

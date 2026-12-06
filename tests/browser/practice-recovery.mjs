@@ -59,6 +59,15 @@ test('a guest saves and opens the same Foundation in a fresh phone browser', asy
   assert.equal(recovered.answers.role, 'esthetician');
   assert.deepEqual(recovered.answers.owned, ['chair']);
   assert.equal(recovered.work.guide.openingDate, local.work.guide.openingDate);
+  const vision = second.page.getByRole('button',{name:'Choose my services →'});
+  await vision.waitFor();
+  // Keep the authenticated cookie, then open the app with an empty local plan slot.
+  await second.page.evaluate(() => localStorage.removeItem('mm-launch-preview-v2'));
+  await second.page.reload();
+  await vision.waitFor();
+  assert.deepEqual(await second.page.evaluate(() => MMCompanionHost.answers().owned), ['chair']);
+  assert.equal(await second.page.locator('.gm-step[aria-current=step]').getAttribute('data-chapter'), 'services');
+  await second.page.locator('nav [data-v=today]').click();
   await second.page.waitForSelector('.th-home');
   assert.equal(await second.page.locator('.th-home .cinema-staircase.is-four .cinema-tier').count(), 4);
 });

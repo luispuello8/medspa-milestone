@@ -5,7 +5,7 @@
 (function (ui) {
   'use strict';
   const {button,esc}=ui;
-  let tileId='', pane='roadmap', showAll=false;
+  let tileId='', pane='map', showAll=false;
   const art={business:'hero.jpg',space:'location.jpg',digital:'technology.jpg',vendors:'suppliers.jpg'};
   const live=item=>item.state==='open'||item.state==='waiting';
   const kind={decision:'A decision to make',paperwork:'A record to keep'};
@@ -58,15 +58,29 @@
   const completed=g=>g.completedSteps.length?'<details class="cx-card cx-done"><summary>Completed &amp; credited steps'+(g.foundation.creditedCount?' ('+esc(g.foundation.creditedCount)+' from Foundation)':'')+'</summary>'+g.completedSteps.map(i=>row(i,g,{all:true})).join('')+'</details>':'';
   const quiet=(label,tab)=>'<button type="button" data-cx="tab" data-id="'+tab+'">'+esc(label)+'</button>';
   // No picture header here (the founder, December 3): a phone has little room, and the tab already says where she is.
-  ui.screens.milestone=g=>ui.page('<h1>My Milestone</h1>'+
-    '<div class="cx-segments"><button data-cx="pane" data-id="roadmap" aria-pressed="'+(pane==='roadmap')+'">Launch milestones</button><button data-cx="pane" data-id="safety" aria-pressed="'+(pane==='safety')+'">Service Safety</button></div>'+
-    (pane==='safety'?ui.safety(g):tiles(g)+(tileId?'':ui.practiceWeek(g))+list(g)+completed(g))+'<div class="cx-quiet">'+quiet('Practice profile','practice')+quiet('Milestone journey','journey')+'</div>');
+  ui.screens.milestone = (g, entry) => {
+    const profile = quiet('Practice profile','practice');
+    if (!g || pane === 'map') {
+      const links = g ? '<details class="gm-tools"><summary>Practice tools and guides</summary><div class="gm-links"><button data-cx="allLaunchSteps">Browse launch steps</button>' +
+        '<button data-cx="pane" data-id="safety">Service Safety</button>' +
+        (ui.host.isSample() ? '' : quiet('My opening guide','openingGuide')) + profile + '</div></details>' : '';
+      return ui.page(ui.guidedMap(g,entry) + links);
+    }
+    return ui.page('<button class="cx-back" data-cx="launchSteps">← My Milestone</button><h1>My Milestone</h1>' +
+      '<div class="cx-segments"><button data-cx="pane" data-id="roadmap" aria-pressed="' + (pane === 'roadmap') + '">Launch milestones</button><button data-cx="pane" data-id="safety" aria-pressed="' + (pane === 'safety') + '">Service Safety</button></div>' +
+      (pane === 'safety' ? ui.safety(g) : tiles(g) + (tileId ? '' : ui.practiceWeek(g)) + list(g) + completed(g)) +
+      '<div class="cx-quiet">' + profile + quiet('Milestone journey','journey') + '</div>');
+  };
   /* The Launch Blueprint card. It sits on Today, as what her candles lead to. */
   ui.blueprintCard=g=>'<section class="cx-blueprint"><h2>Launch Blueprint</h2><p>'+(g.blueprint.ready?'Your current opening plan is ready.':'Your opening plan so far, including the details still to fill in.')+'</p>'+button('Preview my Blueprint','blueprint')+'</section>';
-  ui.openLaunchTile = (id, after) => {
-    pane='roadmap'; tileId=id; showAll=false;
+  function openPane(nextPane, id, after) {
+    pane = nextPane; tileId = id; showAll = false;
+    if (document.documentElement.dataset.tab === 'milestone') ui.host.refresh();
     ui.host.showTab('milestone', after);
-  };
+  }
+  ui.openMilestoneMap = () => openPane('map','');
+  ui.openLaunchTile = (id, after) => openPane('roadmap', id, after);
+  ui.actions.allLaunchSteps = () => ui.openLaunchTile('');
   ui.actions.pane=id=>{pane=id==='safety'?'safety':'roadmap';ui.host.refresh()};
   ui.actions.tile=id=>{
     tileId=tileId===id?'':id;showAll=false;ui.host.refresh();
@@ -96,14 +110,18 @@
     const next=label=>ui.host.canWrite()?'<button class="cx-button primary" data-cx="nextMissing">'+label+' →</button>':'';
     if(pane==='setup')return {text:'Price one item on your opening list, or add your opening budget, to review your numbers.',action:missing('setup')?next('Enter next missing figure'):''};
     if(pane==='monthly')return {text:rent&&rent.amount===null&&rent.evidence==='needed'?'Add your rent or another monthly bill to review your numbers.':'Add a monthly bill to review your numbers.',action:missing('monthly')?next('Enter next missing bill'):''};
-    if(pane==='profits')return {text:'Add a monthly bill or a consumable cost in Monthly to review your numbers.',action:ui.host.canWrite()?'<button class="cx-button" data-cx="moneyNext" data-id="monthly">Open Monthly →</button>':''};
+    if(pane==='profits')return {text:'Save the per-visit supply cost on a priced treatment above to review your numbers.',action:''};
     return {text:'Enter a supply cost for a priced treatment, an opening budget, or a cost in Money to review your numbers.',action:ui.host.canWrite()?'<button class="cx-button" data-act="plan-capital">Add opening budget</button>':''};
   };
   ui.review=(r,pane,g)=>{const help=reviewHelp(pane,g);return '<section class="cx-review"><h2>Review my numbers</h2><p>'+(r.current?'Reviewed '+esc(ui.date(r.reviewedOn))+'.':r.message?esc(r.message):!r.canReview?help.text:r.stale?'Your figures have changed since your last review.':'Review this version of your costs and menu figures to light your Money candle.')+'</p>'+(r.canReview&&!r.current?button('Mark numbers reviewed','review',r.rev):!r.current&&r.paused?'<button class="cx-button primary" data-act="tab" data-v="myMenu">Lock menu to review numbers →</button>':!r.current&&!r.canReview&&!r.paused?help.action:'')+'</section>'};
   ui.actions.review=rev=>{
     if(!ui.host.canWrite())return;
     const r=ui.guide().money.review;
-    if(r.rev===rev&&r.canReview&&!r.current)ui.host.change(p=>ui.G.reviewMoney(p,ui.K,rev,ui.host.today()));
+    if (document.getElementById('pf-hero') && !ui.profitsSynced()) return;
+    if (r.rev === rev && r.canReview && !r.current) {
+      const updated = ui.host.change(p => ui.G.reviewMoney(p, ui.K, rev, ui.host.today()));
+      if (updated.homeJourney.planningComplete) { ui.openMilestoneMap(); return; }
+    }
     ui.host.refresh();
   };
 })(window.MMConnected);

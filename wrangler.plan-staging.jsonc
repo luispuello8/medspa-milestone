@@ -19,7 +19,7 @@
     { "pattern": "test.medspamilestone.com", "custom_domain": true }
   ],
   "vars": {
-    "APP_HOME": "/assessment",
+    "APP_HOME": "/companion",
     "PLAN_ORIGIN": "https://test.medspamilestone.com",
     "PLAN_FROM_EMAIL": "Medspa Milestone <plans@send.medspamilestone.com>",
     "TURNSTILE_SITE_KEY": "0x4AAAAAAGXlQBSwd2ODF-8H",

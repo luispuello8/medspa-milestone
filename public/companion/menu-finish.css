@@ -285,6 +285,5 @@
 .md-form.mq-detail .mq-product strong,.md-form.mq-detail .mq-product small{display:block;overflow-wrap:anywhere}
 .md-form.mq-detail .mq-product input[type=radio]{flex:none;width:18px;height:18px;min-height:0;margin:0;accent-color:#41634a}
 
-.mq-batch footer [data-first-lock]{display:block;margin:0 0 6px;color:#50604f;font:500 .76rem/1.35 var(--sans);text-align:center}
 
 .md-form.md-add.mq-batch{gap:15px}.md-form.mq-batch fieldset[data-record]{gap:6px}.md-form.mq-batch [data-record]>label{margin-right:22px}.md-form.mq-batch [data-record] label{gap:2px}.md-form.mq-batch input[name=name]{font-size:1.05rem}.mq-batch .mq-sources summary,.mq-batch .mq-uses summary{padding:5px 0}.mq-batch [data-net]{padding:6px 9px}

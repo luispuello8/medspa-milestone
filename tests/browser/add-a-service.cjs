@@ -111,6 +111,9 @@ async function check(browser, width, motion = 'reduce') {
     ]);
     assert(items[0].uses.some(i=>i.id==='prod:face-reality-ultra-gentle-cleanser'));
     assert(items[1].uses.some(i=>i.id==='MMV-001'));
+    assert.equal(await page.evaluate(()=>MMCompanionHost.guide().vision.myMenu.locked),false);
+    await tap(button(page,'Build my menu'));
+    await action('menu-unlock').waitFor();
     const device=await page.evaluate(()=>MMCompanionHost.guide().shop.needs.find(n=>n.id==='hydro'));
     assert.equal(device.menuProduct.id,'MMV-001');assert.equal(device.cost.value,2950);
     const extra = items[2], treatment = items[0];
@@ -126,22 +129,14 @@ async function check(browser, width, motion = 'reduce') {
     }
     await tap(button(page,'See my monthly profit →'));
     assert.equal(await page.locator('.ml-tabs [aria-pressed=true]').innerText(),'Profits');
-    const todayButton=button(page,'Start Step 1 on Today →');
-    await todayButton.waitFor();
+    const onward=page.locator('[data-profits-review]');
+    await onward.waitFor();
     const editPrice=page.locator('.pf-card input[data-pf=amount]').first();
     const savedPrice=await editPrice.inputValue();
     await editPrice.fill('150');
-    assert(!await todayButton.isVisible());
+    assert(!await onward.isVisible());
     await editPrice.fill(savedPrice);
-    await todayButton.waitFor();
-    const business=await todayButton.getAttribute('data-id');
-    assert(business);
-    if (width===320) {
-      const eligible=await page.evaluate(()=>MMCompanionHost.guide().money.review.canReview);
-      await tap(todayButton);await page.locator('.hs-pillar[aria-current=step][data-id=business]').waitFor();
-      assert.equal(await page.evaluate(()=>MMCompanionHost.guide().homeJourney.lit),eligible?3:2);
-      await tap(page.locator('nav [data-v=money]'));
-    }
+    await onward.waitFor();
     const first=page.locator('.pf-card').filter({hasText:'Signature facial'});
     await first.locator('form[data-kind=supply] input').fill('18');
     await tap(button(first,'Save'));
@@ -152,7 +147,11 @@ async function check(browser, width, motion = 'reduce') {
       await page.locator('#pf-hero').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
       await shot('Activation-profits');
     }
-    await tap(todayButton);
+    await tap(button(page,'Mark numbers reviewed'));
+    const next=page.locator('.gm-active[data-chapter=business] [data-cx=mapPin]');
+    const business=await next.getAttribute('data-id');
+    assert.equal(await page.evaluate(()=>MMCompanionHost.guide().desk.steps.length),0);
+    await tap(next);
     const step=page.locator('.hs-pillar[aria-current=step]');
     await step.waitFor();assert.equal(await step.getAttribute('data-id'),'business');
     assert.equal(await page.evaluate(()=>MMCompanionHost.guide().homeJourney.lit),3);
@@ -268,7 +267,7 @@ async function check(browser, width, motion = 'reduce') {
       console.log('375 px passed: catalog LED device, new service family and matching add-on, and no partial writes at the 24-item limit.');
     }
     assert.deepEqual(errors,[]);
-    console.log(width+' × 812 ('+motion+') passed: first ceremony, automatic drawer and lock, TruHydro in opening costs, Profits to Business on Today, later edits and reload.');
+    console.log(width+' × 812 ('+motion+') passed: first ceremony, pricing drawer and explicit menu lock, TruHydro in opening costs, Profits to Business on Today, later edits and reload.');
   } finally { await page.close(); }
 }
 

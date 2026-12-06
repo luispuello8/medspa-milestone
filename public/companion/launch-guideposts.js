@@ -3,7 +3,7 @@
   'use strict';
   const openSteps = guide => guide.desk.steps.filter(step => step.state === 'open' || step.state === 'waiting');
   const practiceButton = label => ui.button(label, 'launchSteps');
-  ui.actions.launchSteps=()=>ui.openLaunchTile('');
+  ui.actions.launchSteps = () => ui.openMilestoneMap();
   const guidance = [
     ['Services & My Menu', 'Choose your opening treatments and give each visit a price.'],
     ['Money', 'See what each visit leaves after supplies and which costs still need a figure.'],
@@ -21,28 +21,12 @@
     (openSteps(guide).length ? 'Your launch week' : 'Your next launch step') +
     '</span>' + practiceButton('Open My Milestone →') + '</aside>';
 
-  function firstBusiness(guide) {
-    const week=openSteps(guide);
-    if (week.length>=guide.desk.size || week.some(i=>i.tile==='business')) return null;
-    return guide.recommended.find(i=>i.tile==='business' && i.state==='open' && !i.week && !i.waitsOn.length) || null;
-  }
-  ui.profitsToday = (guide, synced) => {
-    if (!guide.vision.myMenu.locked || !ui.host.canWrite()) return '';
-    const step=firstBusiness(guide), review=guide.money.review;
-    const ready=review.canReview && !review.current;
-    const note=[ready?'This marks your current numbers reviewed.':'',step?'Adds “'+step.title+'” to this week.':'Opens your current week.'].filter(Boolean).join(' ');
-    return '<aside class="lp-bridge pf-today" id="pf-today" data-profits-today'+(synced?'':' hidden')+'><p>'+ui.esc(note)+'</p>'+ui.button('Start Step 1 on Today →','startBusinessToday',step?.id||'','primary')+'</aside>';
-  };
-  ui.actions.startBusinessToday = id => {
-    if (!ui.host.canWrite() || !ui.profitsSynced()) return;
-    const guide=ui.guide(), next=firstBusiness(guide), review=guide.money.review;
-    if (!guide.vision.myMenu.locked || (next?.id||'')!==id) { ui.host.refresh(); return; }
-    if ((review.canReview && !review.current) || next) ui.host.change(plan=>{
-      if (review.canReview && !review.current) plan=ui.G.reviewMoney(plan,ui.K,review.rev,ui.host.today());
-      return next ? ui.G.pinStep(plan,ui.K,next.id,guide.desk.weekOf) : plan;
-    },true);
-    const chapter=guide.homeJourney.chapters.find(c=>c.id==='business');
-    if(chapter && chapter.state!=='lit')ui.actions.todayChapter('business');else ui.host.showTab('today');
+  ui.chapterWeek = (guide, tile) => {
+    const week = openSteps(guide);
+    const scheduled = week.find(step => step.tile === tile);
+    if (scheduled) return scheduled;
+    if (week.length >= guide.desk.size) return null;
+    return guide.recommended.find(step => step.tile === tile && step.state === 'open' && !step.week && !step.waitsOn.length) || null;
   };
 
   ui.practiceWeek = guide => {
