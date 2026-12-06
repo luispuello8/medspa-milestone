@@ -7,6 +7,7 @@ Build 107 candidate, engine 1.8.17, guide 33, library 17. The integrated code wa
 | Status | Sprint 1 check | Expected result |
 | --- | --- | --- |
 | Passed on candidate | Finish Vision, price a 60-minute facial at $95 and lock My Menu | Vision and Menu have their candles. The locked menu opens Profits. |
+| Passed on candidate | Look at the locked menu, then tap Ember | The card is grayscale, the enlarged Ember seal stays in color and the lock turns. The testing build hides Save & sync my plan. |
 | Passed on candidate | Save $18 directly on the facial and tap Mark numbers reviewed | Each visit leaves $77. Money lights with rent and opening budget blank. An entered $0 also qualifies in the engine test. |
 | Passed on candidate | Return to Today and add the recommended task to this week from My Milestone | Today shows 3 of 7 and 04 Business moves left. The weekly task is still there after reloading. |
 | Passed on candidate | Open the Blueprint on a separate completed plan | Today shows 7 of 7. The preview opens and downloads a valid PDF. |
@@ -15,6 +16,8 @@ Build 107 candidate, engine 1.8.17, guide 33, library 17. The integrated code wa
 | Source packet merged | Eleven cost categories across RI, MA and FL | Claude verifies eligibility and publishes the applicable records before the expanded estimates appear on test. |
 | Open for Claude | Review the engine PR, merge the reviewed candidate and deploy staging | Check the build at the test address and repeat the phone walk on that deployment. |
 | Open for Luis | Review the deployed test build | Luis decides promotion over Build 50. Sprint 2 covers My Milestone and Service Safety. |
+
+At the approved staging revision, run `MM_TEST_STAGING=1 node tests/browser/menu-to-first-week.cjs` and `MM_TEST_STAGING=1 node tests/browser/home-stairs.cjs` with Playwright and Chrome. Both use the deployed sample plan in an isolated browser context. The same commands without that flag exercise the checkout.
 
 ## Where we are
 

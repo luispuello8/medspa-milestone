@@ -12,6 +12,8 @@ const filled = async (button, name) => {
   assert.notEqual(seen.background, seen.words, name + ': the words are the colour of the button');
 };
 
+// Live mode uses an isolated sample plan on the deployed staging site.
+const liveStaging = process.env.MM_TEST_STAGING === '1';
 (async () => {
   const f = await import('../fixtures/connected-lib.mjs');
   const root = path.resolve(__dirname, '../../public');
@@ -20,18 +22,18 @@ const filled = async (button, name) => {
     for (const width of [320, 375, 390, 1280]) {
       const page = await browser.newPage({ viewport: { width, height: 812 }, reducedMotion: 'reduce' });
       await openMoneyFolds(page);
-      page.setDefaultTimeout(6000);
+      page.setDefaultTimeout(liveStaging ? 15000 : 6000);
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
       await page.clock.setFixedTime(new Date(f.D + 'T18:00:00Z'));
-      await page.route('**/*', route => {
+      if (!liveStaging) await page.route('**/*', route => {
         const url = new URL(route.request().url());
         if (url.hostname !== 'studio.test') return route.abort();
         if (url.pathname === '/build.json') return route.fulfill({ json: {} });
         const file = path.join(root, url.pathname === '/companion' ? 'companion.html' : url.pathname);
         return existsSync(file) && statSync(file).isFile() ? route.fulfill({ path: file }) : route.fulfill({ status: 404, body: '' });
       });
-      await page.goto('https://studio.test/companion?sample=1');
+      await page.goto(liveStaging ? 'https://test.medspamilestone.com/companion?sample=1' : 'https://studio.test/companion?sample=1');
       await page.getByRole('button', { name: 'Guide to your plan' }).click();
       await page.getByRole('heading', { name: 'How to use your plan' }).waitFor();
       await page.locator('.c-layer.is-open').last().getByRole('button', { name: 'Close' }).click();

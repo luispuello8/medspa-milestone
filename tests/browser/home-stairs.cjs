@@ -3,6 +3,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+// Live mode uses an isolated sample plan on the deployed staging site.
+const liveStaging = process.env.MM_TEST_STAGING === '1';
 (async () => {
   const f = await import('../fixtures/connected-lib.mjs');
   const assets=path.resolve(__dirname,'../../public'), out=process.env.MM_SCREEN_DIR;
@@ -11,9 +13,9 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
     for (const width of [375,430,1280]) {
       const page=await browser.newPage({viewport:{width,height:812},reducedMotion:'reduce'});
       const errors=[];page.on('pageerror',e=>errors.push(e.message));
-      page.setDefaultTimeout(6000);
+      page.setDefaultTimeout(liveStaging ? 15000 : 6000);
       await page.clock.setFixedTime(new Date(f.D+'T18:00:00Z'));
-      await page.route('**/*',r=>{
+      if (!liveStaging) await page.route('**/*',r=>{
         const u=new URL(r.request().url());
         if(u.hostname!=='home.test')return r.abort();
         if(u.pathname==='/build.json')return r.fulfill({json:{}});
@@ -30,13 +32,15 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
         },{plan,answers});
         await page.reload();
       };
-      await page.goto('https://home.test/companion?sample=1');
+      await page.goto(liveStaging ? 'https://test.medspamilestone.com/companion?sample=1' : 'https://home.test/companion?sample=1');
       let plan=f.G.completeServiceVision(f.input(f.lockedMenu()),'know');
       plan=f.G.setCost(plan,f.K,'cost:rent',{amount:1200,kind:'quote'},f.D);
       plan=f.G.pinStep(plan,f.K,'step:sup-apply',f.MONDAY);
       await save(plan);
       assert.match(await page.locator('.road-intro').innerText(),/2 of 7/);
       assert.equal(await page.locator('[data-id=money] .hs-badge').innerText().then(x=>x.toLowerCase()),'continue');
+      // The public site loads its typefaces over the network before the first layout measurement.
+      await page.evaluate(() => document.fonts.ready.then(() => true));
       const before=await coords();
       assert.equal((await page.locator('.hs-hero').boundingBox()).height,356);
       const pivot=await page.locator('.hs-pillar[data-id=business]').boundingBox();
@@ -55,7 +59,10 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
         });
       });
       assert(motion[0].x>motion[1].x && motion[1].x>motion[2].x);
-      assert(motion.every(frame=>frame.number==='04' && frame.checkbox===before[4]));
+      for (const frame of motion) {
+        assert.equal(frame.number,'04');
+        assert.equal(frame.checkbox,before[4],width+'px: the weekly checkbox moved during the chapter glide');
+      }
       await page.emulateMedia({reducedMotion:'reduce'});
       await page.locator('.hs-window').click();
       await page.locator('.hs-pillar[data-id=money]').click();
