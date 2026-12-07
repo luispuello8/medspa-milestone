@@ -16,6 +16,26 @@
   },
   "builds": [
     {
+      "build": 116,
+      "date": "2026-12-06",
+      "by": "ChatGPT",
+      "title": "Follow up on Today and keep a private Decision Log",
+      "review": "founder",
+      "engine": "1.8.23",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Schedule a callback on an external task. Today shows its reminder above the week calendar.",
+        "Record each suite’s rent, laundry terms and sink responsibility. Preview and download My Decision Log from Profile."
+      ],
+      "known": [
+        "Money retains existing manual entries and payments. Callback replies record the answer; use the original task to confirm completion or update a financial commitment."
+      ],
+      "toTest": [
+        "Set a landlord callback for today, log a reply, then open My Decision Log from the avatar."
+      ]
+    },
+    {
       "build": 115,
       "date": "2026-12-06",
       "by": "Claude",

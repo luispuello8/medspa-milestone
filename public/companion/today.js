@@ -8,6 +8,7 @@
       '<span aria-hidden="true">'+(name?esc(Array.from(name)[0].toLocaleUpperCase()):'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a8 8 0 0116 0v2z"/></svg>')+'</span>';
     return '<details class="th-profile"><summary aria-label="Profile menu">'+portrait+'</summary>'+
       '<div class="th-profile-list"><button data-cx="foundation">My Profile <small>'+g.foundation.answered+'/'+g.foundation.total+'</small></button>'+
+      '<button data-cx="decisionLog">My Decision Log <small>PDF</small></button>'+
       '<button data-cx="blueprint" aria-label="Preview your Launch Blueprint">Launch Blueprint <small>PDF</small></button></div></details>';
   };
   document.addEventListener('click', event => {
@@ -31,10 +32,10 @@
     const detail = [item.tileLabel, item.state==='waiting'?item.wait.label:'', when,item.calendarSynced?'Synced':''].filter(Boolean).join(' · ');
     return '<div class="th-row"><button class="th-check" data-cx="finishToday" data-id="'+esc(item.id)+'" aria-label="Complete '+esc(item.title)+'"><span aria-hidden="true"></span></button><button class="th-item" data-home-task="'+esc(item.tile)+'" data-act="week-item" data-v="'+esc(item.id)+'"><strong>'+esc(item.title)+'</strong><small>'+esc(detail)+'</small></button></div>';
   }
-  function schedule(g) {
+  function schedule(g, featured) {
     const d = g.desk, next = d.suggested;
     const links = '<footer><button data-act="week-plan">Plan my week</button><span aria-hidden="true">·</span><button data-act="week-calendar">Calendar dates</button></footer>';
-    const open = d.steps.filter(i=>i.state==='open'||i.state==='waiting');
+    const open = d.steps.filter(i=>i.id!==featured?.id && (i.state==='open'||i.state==='waiting'));
     let body;
     let tip='';
     const hints=ui.K.connect.today;
@@ -48,6 +49,8 @@
       if (open.length>3) body+='<button class="th-more" data-act="week-plan">View all '+open.length+' tasks ›</button>';
       const item=open[0], expense=Object.values(g.money.expenses).find(x=>x.evidence==='needed' && x.tasks?.includes(item.id));
       tip=hints.steps[item.id] || (expense?hints.quote.replace('{expense}',()=>expense.label):item.why);
+    } else if (featured) {
+      body='';
     } else if (g.candles[0].state==='unlit') {
       body='<div class="th-next"><small>Recommended next</small><h2>Choose your core treatment mix</h2><button class="th-pin" data-cx="homeChapter" data-id="services">Start services ›</button></div>';
       tip=hints.services;
@@ -81,5 +84,16 @@
     return '<p class="th-tip">Tap Share → Add to Home Screen. <button data-cx="dismissInstall" aria-label="Dismiss home screen tip">Dismiss</button></p>';
   }
   ui.actions.dismissInstall=()=>{ui.host.keep('install:dismissed',true);ui.host.refresh()};
-  ui.today = (g,greeting) => '<div class="th-home">'+statusStrip(g,greeting)+staircase(g)+schedule(g)+installTip(g)+'</div>';
+  ui.today = (g,greeting) => {
+    const due=g.roadmap.callbacks.find(i=>i.followUp.date<=g.asOf);
+    const week=Array.from({length:7},(_,n)=>{
+      const date=ui.G.addDays(g.desk.weekOf,n), active=date===g.asOf;
+      const event=g.calendar.events.some(e=>e.date===date && e.kind==='callback');
+      return '<span class="'+(active?'current':'')+'">'+['M','T','W','T','F','S','S'][n]+'<b>'+Number(date.slice(-2))+'</b>'+(event?'•':'')+'</span>';
+    }).join('');
+    const saved=due && (g.room?.tasks[due.id]?.note || '');
+    const focus=due?'<section class="fu-card"><header><img src="/images/ember/attention.webp" alt="Ember">Follow up</header><h2>'+esc(due.followUp.subject || due.title)+'</h2>'+(saved?'<p>'+esc(saved)+'</p>':'')+'<p>'+esc(due.tileLabel)+' · '+esc(ui.date(due.followUp.date))+'</p>'+ui.button('Log reply','callbackReply',due.id,'primary')+ui.button('Copy follow-up','callbackCopy',due.id)+'</section>':'';
+    return '<div class="th-home">'+statusStrip(g,greeting)+focus+'<button class="fu-week" data-act="week-calendar" aria-label="Open calendar dates">'+week+'</button>'+schedule(g,due)+
+      '<details class="fu-road"><summary>'+esc(g.homeJourney.lit)+' of 7 candles lit · Your launch journey</summary>'+staircase(g)+'</details>'+installTip(g)+'</div>';
+  };
 })(window.MMConnected);

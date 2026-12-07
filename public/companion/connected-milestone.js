@@ -14,6 +14,7 @@
     if(item.state==='skipped')return 'Does not apply';
     if(item.completionSource==='foundation')return 'Credited from Foundation';
     if(item.done)return 'Completed';
+    if(item.followUp)return 'Follow up '+ui.host.fmt(item.followUp.date,'short');
     if(item.state==='waiting')return item.wait.label;
     const parts=[];
     if(where.first)parts.push('Recommended first');
@@ -60,7 +61,7 @@
   // No picture header here (the founder, December 3): a phone has little room, and the tab already says where she is.
   ui.screens.milestone=g=>ui.page('<h1>My Milestone</h1>'+
     '<div class="cx-segments"><button data-cx="pane" data-id="roadmap" aria-pressed="'+(pane==='roadmap')+'">Launch milestones</button><button data-cx="pane" data-id="safety" aria-pressed="'+(pane==='safety')+'">Service Safety</button></div>'+
-    (pane==='safety'?ui.safety(g):tiles(g)+list(g)+completed(g))+'<div class="cx-quiet">'+quiet('Practice profile','practice')+quiet('Milestone journey','journey')+'</div>');
+    (pane==='safety'?ui.safety(g):('<details class="cx-card"><summary>01–03 · Your opening plan</summary>'+g.homeJourney.chapters.slice(0,3).map(c=>button(c.n+' '+c.label+(c.state==='lit'?' ✓':''),'homeChapter',c.id)).join('')+'</details>')+tiles(g)+list(g)+completed(g))+'<div class="cx-quiet">'+quiet('Practice profile','practice')+quiet('Milestone journey','journey')+'</div>');
   /* The Launch Blueprint card. It sits on Today, as what her candles lead to. */
   ui.blueprintCard=g=>'<section class="cx-blueprint"><h2>Launch Blueprint</h2><p>'+(g.blueprint.ready?'Your current opening plan is ready.':'Your opening plan so far, including the details still to fill in.')+'</p>'+button('Preview my Blueprint','blueprint')+'</section>';
   ui.openLaunchTile = (id, after) => {

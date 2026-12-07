@@ -1,0 +1,81 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const assets = path.resolve(__dirname, '../../public');
+const shots = process.env.SHOTS || '';
+async function check(browser, width, f) {
+  const page = await browser.newPage({viewport: {width, height: 812}, reducedMotion: 'reduce', deviceScaleFactor: shots ? 2 : 1});
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.setDefaultTimeout(8000);
+  await page.clock.setFixedTime(new Date(f.D + 'T18:00:00Z'));
+  await page.route('**/*', r => {
+    const u = new URL(r.request().url());
+    if (u.hostname !== 'studio.test') return r.abort();
+    if (u.pathname === '/build.json') return r.fulfill({json: {}});
+    const file = path.join(assets, u.pathname === '/companion' ? 'companion.html' : u.pathname);
+    return fs.existsSync(file) && fs.statSync(file).isFile() ? r.fulfill({path: file}) : r.fulfill({status: 404, body: ''});
+  });
+  try {
+    await page.goto('https://studio.test/companion?sample=1');
+    await page.locator('nav [data-v=services]').click();
+    let plan = f.vision();
+    for(const [name,visit,amount] of [['Signature facial','signature',95],['Hydro facial','hydro',165]]){
+      plan=f.G.setOffering(plan,f.K,{name,service:'skin',kind:'treatment',approaches:['hands-on'],visit:'trt:'+visit,minutes:60,amount,status:'ready'},f.D);
+    }
+    await page.evaluate(({plan,answers})=>{
+      const key='mm-companion-sample-v2',sample=JSON.parse(localStorage.getItem(key));
+      localStorage.setItem(key,JSON.stringify({...sample,guide:plan,answers}));
+    },{plan,answers:f.A()});
+    await page.reload();
+    const nav=id=>page.locator('nav [data-v="'+id+'"]').click();
+    await nav('milestone');
+    await page.locator('[data-cx=tile][data-id=space]').click();
+    const rent='step:space-included';
+    const task=id=>page.locator('[data-act=week-item][data-v="'+id+'"]').first().click();
+    await task(rent);
+    const sheet=page.locator('.rg-sheet');
+    assert.match(await sheet.innerText(),/washer and dryer/);
+    assert.match(await sheet.innerText(),/hydro facial machine/);
+    assert.equal(await sheet.locator('.rg-chip').count(),2);
+    await sheet.locator('textarea').fill('Washer and dryer included in rent.');
+    await page.getByRole('button',{name:'Record suite terms'}).click();
+    await page.locator('[name=name]').last().fill('Suite A');
+    await page.locator('[name=rent]').fill('1450');
+    await page.locator('[name=laundry]').selectOption('included');
+    await page.getByRole('button',{name:'Use for opening'}).click();
+    await task(rent);
+    await page.getByRole('button',{name:'Set follow-up',exact:true}).click();
+    await page.locator('[name=subject]').fill('Ask who pays for Suite A’s sink');
+    await page.locator('[name=day]').fill(f.D);
+    await page.getByRole('button',{name:'Save follow-up'}).click();
+    await nav('today');await page.reload();
+    assert.match(await page.locator('.fu-card').innerText(),/Suite A/);
+    const before=await page.evaluate(()=>MMCompanionHost.guide());
+    assert.equal(before.money.expenses['cost:rent'].amount,1450);
+    assert.equal(before.money.expenses['cost:laundry'].amount,0);
+    assert(before.calendar.events.some(e=>e.kind==='callback' && e.date===f.D));
+    if(shots && width===375)await page.screenshot({path:path.join(shots,'today-follow-up.png')});
+    await page.locator('.fu-card [data-cx=callbackReply]').click();
+    await page.locator('[name=answer]').fill('Landlord covers sink installation.');
+    await page.getByRole('button',{name:'Save reply'}).click();
+    await page.reload();assert.equal(await page.locator('.fu-card').count(),0);
+    await page.locator('.th-strip .th-profile summary').click();
+    await page.locator('.th-strip [data-cx=decisionLog]').click();
+    assert.match(await page.locator('.fu-log').last().innerText(),/Landlord covers sink/);
+    const downloading=page.waitForEvent('download');
+    await page.locator('[data-log-pdf]').click();
+    const download=await downloading;
+    assert.equal(download.suggestedFilename(),'my-decision-log.pdf');
+    assert.equal(fs.readFileSync(await download.path()).subarray(0,5).toString(),'%PDF-');
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    assert.deepEqual(errors,[]);
+  } finally {await page.close();}
+}
+(async()=>{
+  const f=await import('../fixtures/connected-lib.mjs');
+  const browser=await chromium.launch({channel:'chrome'});
+  try {for(const width of [375,1280]) {await check(browser,width,f);console.log(width+'px room guide passed');}}
+  finally {await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

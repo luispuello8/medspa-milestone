@@ -60,3 +60,20 @@ html[data-tab=today] .c-top > :not(#saved){display:none}
 .th-profile-list button + button {border-top:1px solid #e8dcd4}
 .th-profile-list small {padding:3px 6px;border-radius:6px;font:600 11px system-ui;background:#e7eadf}
 .th-profile-list button:last-child small {background:#f2e1e4}
+
+.fu-card,.fu-week,.fu-road{border:1px solid #dfd4c6;border-radius:12px;background:#fffaf3}
+.fu-card{padding:12px 15px}
+.fu-card header{display:flex;align-items:center;gap:6px;color:#63344b;font:600 15px var(--sans,sans-serif)}
+.fu-card header img{width:22px;height:22px;object-fit:contain}
+.fu-card h2{font:500 20px/1.18 var(--serif,Georgia);margin:7px 0 4px}
+.fu-card p,.fu-log p{font-size:14px;margin:5px 0 10px}
+.fu-week{display:grid;grid-template-columns:repeat(7,1fr);width:100%;padding:4px;cursor:pointer;color:#514549}
+.fu-week span{display:grid;align-content:start;justify-items:center;min-height:43px;font-size:10px;padding:3px;border-radius:6px}
+.fu-week span.current{background:#634052;color:white}
+.fu-week b{font-size:14px}
+.fu-road summary{padding:13px;cursor:pointer;font-size:14px}
+.fu-controls{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.fu-controls button{min-height:40px;border:1px solid #cbbcad;border-radius:8px;background:#fffbf5;color:#56384a;padding:6px 12px}
+.fu-log{border-top:1px solid #ded5ca;padding:7px 0}
+
+.th-home{grid-template-rows:none;grid-auto-rows:max-content}.fu-week[aria-label]{line-height:1.2}.fu-log p{overflow-wrap:anywhere}
