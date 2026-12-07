@@ -2,6 +2,19 @@
 
 **Founder-approved November 28, 2026. Applies across the entire product.** This supersedes earlier conflicting palette, arrow, badge and assessment-transition instructions. It is a design requirement, not proof of deployment or completed implementation.
 
+## Opening a task
+
+Founder-approved December 7, 2026. Every task opened from Today, My Milestone, a calendar day or a linked workspace uses the same task detail, with the same saved answer. Use a bottom sheet on phones. Keep the originating list, filter and scroll position when the founder returns.
+
+- Lead with the actual task or question. Show the service, suite or supplier that makes it relevant when that context helps explain the task.
+- Show what the plan already knows, where the answer came from and an edit action when the founder can change it. Open an answered task directly on its saved details. For a partly answered task, ask the next unanswered question. A simple task can have a single action.
+- If she needs to ask someone, offer a short note, a contact and an optional follow-up date. Use a verb that describes what the main action does, such as **Save answer**, **Save follow-up** or **View in Money**.
+- Link to Money when an arrangement has a financial consequence. Reuse its existing expense record across services and entry points. If a manually entered expense might match, let her choose **Use this expense** before linking. Preserve her quotes and payments. Keep an unknown charge as **Amount needed**. An included fee appears as included in the existing arrangement.
+- Keep the billing basis she gives. A setup charge belongs in **To open**. A recurring fee belongs with recurring expenses. A per-pickup quote stays per pickup until a frequency is known. Tasks with no cost need only their own action.
+- Track each fact separately. Owning a sharps container answers an Inventory question. A pickup arrangement answers a Safety question. Knowing the provider can resolve that question while the fee still needs confirmation.
+
+**Acceptance example.** A founder records one sharps pickup arrangement for a suite in Vendors & Backbar. Opening the related Safety task from Today shows that provider and the opening services it serves. **View in Money** opens the same expense. Adding another treatment at the suite or reopening the plan keeps one charge. A later fee change updates that expense while preserving payments already recorded. Verify the return trip to the original task. This example is an interaction specification.
+
 ## Founder update, November 30, 2026: the application
 
 The founder approved the V2 companion and its rose primary actions. This section wins over the older text below wherever they disagree, **inside the application only**. The landing page, assessment, PDF and email keep the standard below unchanged.
