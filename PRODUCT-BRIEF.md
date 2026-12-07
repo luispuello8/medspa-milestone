@@ -2,6 +2,8 @@
 
 ## Money on first use
 
+On a locked My Menu, keep the opening summary compact so the first treatment sits higher on a phone. Keep the per-visit figure and direct links to opening costs, monthly costs and Profits visible.
+
 A locked opening menu generates a provisional budget. Show the opening and monthly planning subtotals on the locked menu and in Money. Name the comparable item, source, date and missing costs. Keep personal quotes, receipts, explicit zero supplies and review status authoritative. Ember is the colored unlock target on a gray menu. Hide the companion cloud-save invitation during testing.
 
 ## First visit to Money

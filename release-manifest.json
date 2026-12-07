@@ -16,6 +16,19 @@
   },
   "builds": [
     {
+      "build": 111,
+      "date": "2026-12-06",
+      "by": "ChatGPT",
+      "title": "A smaller opening summary above My Menu",
+      "review": "founder",
+      "engine": "1.8.19",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": ["The locked opening menu shows its per-visit figure, two compact cost links and the Profits button above your treatments."],
+      "toTest": ["Open a locked My Menu on your phone. Check how soon your first treatment appears, then tap To open, Monthly and Monthly profit."],
+      "known": []
+    },
+    {
       "build": 110,
       "date": "2026-12-06",
       "by": "Claude",

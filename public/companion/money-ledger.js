@@ -376,8 +376,8 @@
       const part=g.money.board[key];
       const known=part.groups.some(group=>group.lines.some(l=>l.amount!==null&&l.status!=='owned'));
       return '<button type="button" data-cx="menuBudgetPane" data-id="'+key+'"><small>'+label+'</small><strong>'+
-        (known?whole(part.total)+(part.estimated?' est.':''):'Amount needed')+'</strong><span>'+(part.estimated?'Includes estimates':'Your figures')+
-        (part.missing?' · '+part.missing+' to add':'')+' ›</span></button>';
+        (known?whole(part.total)+(part.estimated?' est.':''):'Amount needed')+'</strong><span>'+
+        (part.missing?part.missing+' to add':'View costs')+' ›</span></button>';
     }).join('')+'</div>';
   };
   ui.actions.menuBudgetPane=id=>{if(id==='setup'||id==='monthly'){pane=id;ui.host.showTab('money')}};
