@@ -202,6 +202,7 @@
       var d = obj(r.decisions[k]);
       if (!safeKey(k) || !safeKey(d.option)) return;
       p.decisions[k] = { option: d.option, date: isDate(d.date) ? d.date : '' };
+      if (typeof d.detail==='string' && d.detail.trim()) p.decisions[k].detail=words(d.detail,120);
       if (typeof d.other === 'string' && d.other.trim()) p.decisions[k].other = d.other.trim().slice(0, 80);
     });
     Object.keys(obj(r.steps)).slice(0, 300).forEach(function (k) {
@@ -313,6 +314,8 @@
     arr(r.spaces).slice(0, 4).forEach(function (x) {
       var sp = obj(x); if (typeof sp.id !== 'string' || !/^s[1-9]$/.test(sp.id) || spaceIds[sp.id]) return; spaceIds[sp.id] = true;
       var out = { id: sp.id, has: {} }, rent = amount(sp.rent), nm = words(sp.name, 60), nt = words(sp.note, 200);
+      if (amount(sp.deposit) !== null) out.deposit = amount(sp.deposit);
+      if (isDate(sp.passedOn)) out.passedOn = sp.passedOn;
       if (rent !== null) out.rent = rent; if (nm) out.name = nm; if (nt) out.note = nt;
       if (['included','monthly','load','offsite'].includes(sp.laundry)) out.laundry=sp.laundry;
       if (['monthly','load'].includes(out.laundry) && amount(sp.laundryRate)!==null) out.laundryRate=amount(sp.laundryRate);
@@ -1054,6 +1057,13 @@
     menu.cleared = menuItems.length === 0 && Object.keys(progress.menu).some(function (sid) { return progress.menu[sid].removed === true && serviceIndex[sid]; });
     if (menuItems.length) facts.answers.services = menu.now.map(function (m) { return m.id; });
     else if (menu.cleared) facts.answers.services = [];
+    facts.answers.menuPlanning = progress.vision.savedOn || progress.offerings.length ? 'active' : 'draft';
+    facts.answers.openingVisits = menu.now.flatMap(function (service) {
+      var selected = service.treatments.filter(function (id) { return (service.tIntent[id] || service.defaultIntent) === 'open'; });
+      return selected.concat(arr(progress.offerings).filter(function (o) {
+        return o.service === service.id && o.visit && (!service.tIntent[o.visit] || service.tIntent[o.visit] === 'open');
+      }).map(function (o) { return o.visit; }));
+    });
     /* Her vision counts as she builds it (E-37, the founder, December 1, 2026). Her opening list and
        money follow her menu as it stands, saved or not: a service she has not touched keeps its
        questionnaire answer, one she set to consider or later waits, one she took off is gone. Before
@@ -1143,7 +1153,7 @@
           pickId: pick ? pick.id : '', pickWhy: pick ? pick.pickWhy : '',
           blanks: arr(d.blanks).slice(),
           options: options.map(function (o) { return { id: o.id, label: o.label, bestIf: o.bestIf, points: arr(o.points).slice(), price: o.price || '', priceCheckedOn: o.priceCheckedOn || '', priceStale: isDate(o.priceCheckedOn) && daysBetween(o.priceCheckedOn, asOf) > FRESH_DAYS, logo: o.logo || '', icon: o.icon || '', palette: arr(o.palette).slice(), link: o.link || '', linkLabel: o.linkLabel || '', weCanSetUp: !!o.weCanSetUp, pick: !!pick && pick.id === o.id, owns: !!o.owns, product: o.product && catIndex[o.product] ? { id: o.product, record: catIndex[o.product], price: price(catIndex[o.product]), photo: catIndex[o.product].photo || '' } : null }; }),
-          chosen: chosen ? { option: chosen.option, label: chosenOption ? chosenOption.label : (chosen.other || d.otherLabel), date: chosen.date || '', palette: chosenOption ? arr(chosenOption.palette).slice() : [], link: chosenOption ? chosenOption.link || '' : '', linkLabel: chosenOption ? chosenOption.linkLabel || '' : '' } : null,
+          chosen: chosen ? { option: chosen.option, ...(chosen.detail ? {detail:chosen.detail} : {}), label: chosenOption ? chosenOption.label : (chosen.other || d.otherLabel), date: chosen.date || '', palette: chosenOption ? arr(chosenOption.palette).slice() : [], link: chosenOption ? chosenOption.link || '' : '', linkLabel: chosenOption ? chosenOption.linkLabel || '' : '' } : null,
           setupRequested: !!progress.setup[d.id]
         };
         decision.overdue = decision.status === 'open' && decision.due < asOf;
@@ -1573,7 +1583,7 @@
   function spacesPart(c) {
     var k = c.k, progress = c.progress;
     var checks = arr(k.spaceChecks).map(function (c) { return { id: c[0], label: c[1] }; });
-    var spaces = { checks: checks, items: progress.spaces.map(function (sp) { return { id: sp.id, laundry:sp.laundry || '', laundryRate:sp.laundryRate ?? null, loadsPerMonth:sp.loadsPerMonth ?? null, sinkCost:sp.sinkCost || '', termsOn:sp.termsOn || '', name: sp.name || '', note: sp.note || '', rent: own(sp, 'rent') ? sp.rent : null, use: sp.use || '', has: Object.assign({}, sp.has), met: checks.filter(function (c) { return sp.has[c.id]; }).length, picked: !!sp.picked }; }) };
+    var spaces = { checks: checks, items: progress.spaces.map(function (sp) { return { id: sp.id, ...(sp.deposit!=null?{deposit:sp.deposit}:{}), ...(sp.passedOn?{passedOn:sp.passedOn}:{}), laundry:sp.laundry || '', laundryRate:sp.laundryRate ?? null, loadsPerMonth:sp.loadsPerMonth ?? null, sinkCost:sp.sinkCost || '', termsOn:sp.termsOn || '', name: sp.name || '', note: sp.note || '', rent: own(sp, 'rent') ? sp.rent : null, use: sp.use || '', has: Object.assign({}, sp.has), met: checks.filter(function (c) { return sp.has[c.id]; }).length, picked: !!sp.picked }; }) };
     return { spaces: spaces };
   }
   /* Which brands serve a service, by shelf and approach. A brand with no approach recorded is shown on every approach of its shelf. */
@@ -1783,7 +1793,7 @@
      Her own words (practice name, notes, the name of another provider) stay local. */
   function shareable(raw) {
     var p = clean(raw); p.v = level(p);
-    Object.keys(p.decisions).forEach(function (k) { delete p.decisions[k].other; });
+    Object.keys(p.decisions).forEach(function (k) { delete p.decisions[k].other; delete p.decisions[k].detail; });
     Object.keys(p.comply).forEach(function (k) { delete p.comply[k].note; });
     Object.keys(p.buy).forEach(function (k) { delete p.buy[k].name; delete p.buy[k].ref; });
     Object.keys(p.prefer).forEach(function (k) { delete p.prefer[k].other; if (!Object.keys(p.prefer[k]).length) delete p.prefer[k]; });
@@ -1829,13 +1839,14 @@
   /* Progress changes return a new object; the caller saves it. */
   function withProgress(raw, change) { if (newer(raw)) return untouched(raw); var p = clean(raw); change(p); p.v = level(p); return p; }
   function begin(raw, asOf) { return withProgress(raw, function (p) { if (!p.startedOn && isDate(asOf)) p.startedOn = asOf; }); }
-  function choose(raw, knowledge, decisionId, optionId, asOf, other) {
+  function choose(raw, knowledge, decisionId, optionId, asOf, other, detail) {
     var d = arr(knowledge.decisions).find(function (x) { return x.id === decisionId; });
     if (!d || !isDate(asOf) || !(optionId === 'other' || arr(d.options).some(function (o) { return o.id === optionId; }))) return normalize(raw);
     return withProgress(raw, function (p) {
       var before = p.decisions[decisionId];
       if (before && before.option !== optionId) note(p, asOf, 'decision', decisionId, before.option, optionId);
       p.decisions[decisionId] = { option: optionId, date: asOf }; if (optionId === 'other' && typeof other === 'string' && other.trim()) p.decisions[decisionId].other = other.trim().slice(0, 80);
+      if (typeof detail==='string' && detail.trim()) p.decisions[decisionId].detail=words(detail,120);
       // A decision about something she buys keeps her purchase in step, unless money is already committed.
       if (!d.need) return;
       var o = arr(d.options).find(function (x) { return x.id === optionId; }), b = p.buy[d.need] || null;

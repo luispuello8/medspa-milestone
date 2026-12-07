@@ -12,7 +12,7 @@
   /* The one line under a title: the most useful thing the engine says about the step. Every word is the engine's. */
   function helper(item,g,where){
     if(item.state==='skipped')return 'Does not apply';
-    if(item.completionSource==='foundation')return 'Credited from Foundation';
+    if(item.completionSource==='foundation')return 'Already in My Profile';
     if(item.done)return 'Completed';
     if(item.followUp)return 'Follow up '+ui.host.fmt(item.followUp.date,'short');
     if(item.state==='waiting')return item.wait.label;
@@ -50,13 +50,13 @@
         '<p>'+(open.length?esc(count)+' · Tap a row for details':tile.state==='empty'?'Your plan has no steps in this milestone yet.':'Every step in this milestone is done.')+'</p>'+
         groups+(groups&&rest.length?sub('Also in this milestone'):'')+rest.map(i=>row(i,g)).join('')+'</section>';
     }
-    const first=g.recommended[0],few=g.recommended.slice(0,5),shown=showAll?g.recommended:few,waiting=pick(g.roadmap.waiting);
+    const first=g.recommended[0],few=g.recommended.slice(0,3),shown=showAll?g.recommended:few,waiting=pick(g.roadmap.waiting);
     return '<section class="cx-card cx-list"><h2>Recommended order</h2>'+
       (first?'<p>Why first: '+esc(first.whyFirst||first.why)+'</p>'+shown.map((i,at)=>row(i,g,{all:true,first:at===0})).join('')+
         (g.recommended.length>few.length?'<button type="button" class="cx-more" data-cx="more" aria-expanded="'+showAll+'">'+(showAll?'Show fewer steps':'Show all recommended steps')+'</button>':''):'<p>No steps to start right now.</p>')+
       (waiting.length?sub('Waiting for a response')+waiting.map(i=>row(i,g,{all:true})).join(''):'')+'</section>';
   }
-  const completed=g=>g.completedSteps.length?'<details class="cx-card cx-done"><summary>Completed &amp; credited steps'+(g.foundation.creditedCount?' ('+esc(g.foundation.creditedCount)+' from Foundation)':'')+'</summary>'+g.completedSteps.map(i=>row(i,g,{all:true})).join('')+'</details>':'';
+  const completed=g=>g.completedSteps.length?'<details class="cx-card cx-done"><summary>Completed &amp; credited steps'+(g.foundation.creditedCount?' ('+esc(g.foundation.creditedCount)+' from My Profile)':'')+'</summary>'+g.completedSteps.map(i=>row(i,g,{all:true})).join('')+'</details>':'';
   const quiet=(label,tab)=>'<button type="button" data-cx="tab" data-id="'+tab+'">'+esc(label)+'</button>';
   // No picture header here (the founder, December 3): a phone has little room, and the tab already says where she is.
   ui.screens.milestone=g=>ui.page('<h1>My Milestone</h1>'+

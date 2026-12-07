@@ -133,6 +133,7 @@
     const included = [rentKnown
       ? 'Is the rent the full monthly total for the space? Which utilities and shared fees does it include, and what is the deposit? Can I get that in writing?'
       : 'Which utilities and shared fees are included in the rent for the space? Can I get the monthly total and deposit in writing?'];
+    if(decision?.chosen?.option==='sublease') included.push('Whose facility license covers this room and my services, and who can confirm sink access in writing?');
     if (linens && !laundryInMoney) included.push('Can I use the washer and dryer for client towels? Is laundry included, billed per load, or billed monthly?');
     if (hydro) included.push(met('sink') ? 'For my hydro facial machine, is water included in the rent?' : 'For my hydro facial machine, is there a sink I can use, and is water included?');
     put('step:space-included', included, [], 'Landlord’s answer');
@@ -166,8 +167,8 @@
   }
 
   function decisionLogPages(g){
-    const spaces=g.spaces.items.map(s=>({label:(s.name||'Space '+s.id.slice(1))+(s.picked?' · Chosen':''),text:
-      [s.rent===null?'Rent still to confirm':'$'+s.rent+' per month',
+    const spaces=g.spaces.items.map(s=>({label:(s.name||'Space '+s.id.slice(1))+(s.picked?' · Chosen':s.passedOn?' · Passed':''),text:
+      [s.deposit!=null?'$'+s.deposit+' one-time deposit':'',s.rent===null?'Rent still to confirm':'$'+s.rent+' per month',
       s.laundry==='included'?'Laundry included in rent':s.laundry==='monthly'||s.laundry==='load'?'Laundry: '+(s.laundryRate===null?'rate pending':'$'+s.laundryRate+(s.laundry==='load'?' per load':' per month')):s.laundry==='offsite'?'No on-site laundry':'',
       s.sinkCost==='landlord'?'Sink installation covered by landlord':s.sinkCost==='founder'?'Founder covers sink installation':s.sinkCost==='existing'?'Sink already installed':'',s.termsOn?'Saved '+s.termsOn:'',s.note].filter(Boolean).join(' · ')}));
     const bills=g.money.verified.monthly.groups.flatMap(group=>group.lines).filter(l=>['quote','paid'].includes(l.evidence))
@@ -175,9 +176,10 @@
     const unresolved=g.roadmap.callbacks.map(i=>({label:i.followUp.subject||i.title,text:'Follow up '+i.followUp.date+' · '+i.tileLabel}));
     const notes=g.areas.flatMap(a=>a.steps.filter(s=>s.note).map(s=>({label:s.title,text:s.note})));
     const history=g.roadmap.replyLog.slice().reverse().map(e=>({label:e.on+' · '+e.title,text:e.answer}));
-    const choices=g.areas.flatMap(a=>a.decisions.filter(d=>d.chosen).map(d=>({label:d.title,text:d.options.find(o=>o.id===d.chosen.option)?.label || d.chosen.other || 'Choice recorded'})));
+    const records=g.comply.filter(r=>r.savedNote || r.status==='na').map(r=>({label:r.title,text:[r.status==='na'?'Doesn’t apply to my setup':r.status==='onfile'?'On file':'To confirm',r.savedNote,r.renews].filter(Boolean).join(' · ')}));
+    const choices=g.areas.flatMap(a=>a.decisions.filter(d=>d.chosen).map(d=>({label:d.title,text:[d.chosen.date,d.chosen.label,d.chosen.detail].filter(Boolean).join(' · ')})));
     return [['Current room and bills',spaces.concat(bills),'Room terms and confirmed bills will appear here.'],
-      ['Saved decisions',choices,'No choices recorded yet.'],['Open follow-ups',unresolved,'No callbacks scheduled.'],['Saved task notes',notes,'No notes saved yet.'],
+      ['Saved decisions',choices.concat(records),'No choices recorded yet.'],['Open follow-ups',unresolved,'No callbacks scheduled.'],['Saved task notes',notes,'No notes saved yet.'],
       ['Decision history',history,'Logged replies will appear here.']].map(([title,rows,empty],index)=>({
         id:'decision-log-'+index,title,blocks:(rows.length?rows:[{label:'',text:empty}]).map(b=>({...b,type:'box'}))}));
   }

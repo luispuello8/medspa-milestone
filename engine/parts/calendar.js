@@ -41,8 +41,8 @@
     const events = [];
     const add = (uid, ref, kind, date, title, note, end) => events.push({ uid: uid.replace(/[^A-Za-z0-9:.-]/g, '') + HOST, ref: ref, kind: kind, date: date, end: end || date, title: title, note: note || '' });
     t.arr(t.obj(guide.roadmap).items).forEach(i => {
-      if (i.state !== 'open' && i.state !== 'waiting') return;
       if (i.followUp) add(i.id+'-callback',i.id,'callback',i.followUp.date,'Follow up: '+i.title,'');
+      if (i.state !== 'open' && i.state !== 'waiting') return;
       if (i.due) add(i.id, i.id, 'task', i.due, i.title, i.state === 'waiting' ? i.wait.label : i.how);
       else if (i.week) add(i.id, i.id, 'week', i.week, 'This week: ' + i.title, i.state === 'waiting' ? i.wait.label : i.how, t.addDays(i.week, 6));
       if (i.wait && i.wait.expectedBy) add(i.id + '-wait', i.id, 'wait', i.wait.expectedBy, 'Check on: ' + i.title, i.wait.label);

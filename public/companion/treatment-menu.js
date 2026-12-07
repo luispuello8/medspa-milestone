@@ -170,8 +170,11 @@
        is a field, so she can put her name on it right there; on the finished menu and the client preview it is print. */
     function plate(editable){
       const name=host.guide().practiceName||'';
-      return '<header class="tm-plate">'+(editable?'<input class="tm-plate-name" type="text" maxlength="60" autocomplete="off" data-v-field="practice" aria-label="Your practice name" placeholder="Your practice name" value="'+c.e(name)+'">':'<p class="tm-plate-name">'+c.e(name||'My Menu')+'</p>')+
-        '<p class="tm-plate-sub"><i></i><span>Treatment Menu</span><i></i></p></header>';
+      const style=host.guide().areas.flatMap(a=>a.decisions).find(d=>d.id==='dec:brand-feel')?.chosen;
+      const palette=style?.palette || [];
+      const tint=palette.length?' style="background:'+c.e(palette[0])+';color:'+c.e(palette[3])+'"':'';
+      return '<header class="tm-plate"'+tint+'>'+(editable?'<input class="tm-plate-name" type="text" maxlength="60" autocomplete="off" data-v-field="practice" aria-label="Your practice name" placeholder="Your practice name" value="'+c.e(name)+'">':'<p class="tm-plate-name">'+c.e(name||'My Menu')+'</p>')+
+        '<p class="tm-plate-sub"><i></i><span>Treatment Menu</span><i></i></p>'+(editable?'<button class="tm-style-link" type="button" data-act="decide" data-v="dec:brand-feel">'+c.e(style?.label || 'Choose menu look')+'</button>':'')+'</header>';
     }
     const heading=title=>'<div class="tm-cat-head"><h2>'+c.e(title)+'</h2></div>';
     /* The menu as print: every ready service by category, then add-ons, bundles and packages. No tools on it. */
@@ -184,7 +187,7 @@
     /* A completed menu is a finished thing (the founder, Build 50): the print, the lit candle, and one quiet way to unlock it. */
     function finishedMenu(vision){
       const on=vision.myMenu?.completedOn, when=on&&host.fmt?host.fmt(on,'long'):'';
-      return '<div class="mmv-content tm-menu tm-studio tm-done tm-bound"><section class="lp-bridge"><p class="c-eyebrow">Your opening menu is ready</p><h2>What does each visit leave?</h2>'+window.MMConnected.menuBudget(host.guide())+'<button type="button" class="cx-button primary" data-cx="menuNumbers">See my monthly profit →</button></section><div class="vf-binding"><div class="tm-sheet is-final">'+plate(false)+'<div class="vf-unlock-row">'+c.emberSeal(true,'menu-unlock','Unlock menu to edit')+'</div>'+printed(vision)+
+      return '<div class="mmv-content tm-menu tm-studio tm-done tm-bound"><section class="lp-bridge lp-compact"><span>Your opening menu is ready</span><button type="button" class="cx-button primary" data-cx="menuNumbers">See my monthly profit →</button></section><div class="vf-binding"><div class="tm-sheet is-final">'+plate(false)+'<div class="vf-unlock-row">'+c.emberSeal(true,'menu-unlock','Unlock menu to edit')+'</div>'+printed(vision)+
         '<div class="tm-seal">'+host.candle(true,'is-mini')+'<strong>Candle 02 · Menu complete</strong><small>'+(when?c.e(when)+' · ':'')+'Synced to Money'+'</small></div></div>'+
         '</div></div>';
     }
@@ -216,7 +219,7 @@
       const quickAdd=unused.length===1?add('menu-add-service',unused[0].id,'Add a service','Add a service from '+unused[0].name):
         unused.length?add('menu-pick-service','','Add a service','Add a service from your vision'):'';
       const extras=section('Add-ons',addons.map(o=>card(o,vision,true)).join('')+add('menu-add-extra','','Add an add-on','Add an add-on'),addons.length);
-      const savedSets=sets.length?section('Saved packages and bundles',sets.map(o=>card(o,vision,true)).join(''),sets.length):'';
+      const savedSets=treatments.length?section('Packages',sets.map(o=>card(o,vision,true)).join('')+'<button type="button" class="tm-cat-add" data-cx="createPackage">+ Add a package</button>',sets.length):'';
       // One priced and timed treatment is enough to build; drafts still need finishing (the founder, December 4).
       const canLock=canFinish && vision.myMenu.canComplete && treatments.some(o=>ready(o) && o.minutes>0 && o.amount!=null) && listed.every(ready);
       const unpriced=treatments.filter(o=>ready(o) && !(o.minutes>0 && o.amount!=null));

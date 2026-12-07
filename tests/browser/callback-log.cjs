@@ -81,6 +81,19 @@ async function check(browser, width, f) {
     assert.equal(download.suggestedFilename(),'my-decision-log.pdf');
     assert.equal(fs.readFileSync(await download.path()).subarray(0,5).toString(),'%PDF-');
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.reload();
+    await nav('milestone');
+    await page.locator('[data-cx=pane][data-id=safety]').click();
+    assert.match(await page.locator('.cx-safety-grid').innerText(), /Universal suite rules/);
+    assert.doesNotMatch(await page.locator('.cx-safety-grid').innerText(), /Aseptic technique for every injection/);
+    await page.locator('[data-cx=safetyItem][data-id="comp:establishment"]').click();
+    await page.locator('[name=status]').selectOption('na');
+    await page.locator('[name=note]').fill('The licensing office confirmed coverage for this suite.');
+    await page.getByRole('button',{name:'Save record',exact:true}).click();
+    await page.reload();
+    const savedRecord=await page.evaluate(()=>MMCompanionHost.guide().comply.find(r=>r.id==='comp:establishment'));
+    assert.equal(savedRecord.status,'na');
+    assert.match(savedRecord.savedNote,/coverage/);
     assert.deepEqual(errors,[]);
   } finally {await page.close();}
 }

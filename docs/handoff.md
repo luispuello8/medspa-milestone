@@ -1769,3 +1769,7 @@ My Milestone retains the chapter photos and inline weekly scheduling. Space & Ro
 The shared task note persists locally and rent answers also appear during landlord follow-up and lease review. Existing Money, scheduling and full task editors remain available.
 Browser regression: tests/browser/room-guidance.cjs on a 375px phone and 1280px desktop, including note persistence, weekly scheduling, completion and lease review.
 Spoken quotes remain notes until the founder records a confirmed amount in Money.
+
+### Connected launch UI review on PR 76
+
+Run the callback-log browser walkthrough at 375 and 1280 px. It checks the rent questions for the actual menu, one-tap callback, optional launch target, persistent suite terms, private PDF download and facility record editor. Automated cases cover an archived suite, a one-time deposit, callback retries, independent setup completion and adding dermaplaning. A provider estimate is entered in calendar days. Native calendar exports are snapshots and require a new export when dates change.

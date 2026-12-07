@@ -53,3 +53,12 @@ Publish sourced, dated clinical and jurisdiction-specific content through the kn
 3. Move the launch target. Suggested work and derived required-by dates update along dependencies. The Thursday call and any founder-booked appointments keep their dates. Without a target, show available actions and due callbacks.
 4. Open a facial-only menu. Verify common suite guidance and absence of needle and medical-oversight prompts. Add a blade-using treatment. Verify comp:waste and blade-specific guidance appear without injection-only items. Repeat with injectables, then move the added service to For later. Preserve unrelated completions and the original evidence.
 5. Record an applicable N/A reason. Check it leaves open counts and reminders, retains its reason and history, and creates no cost. Reopen the plan and actually download the PDF. Compare its dated decisions, open callbacks and Money totals with the screens.
+
+## Readiness and timing in the same week
+
+- Count a recorded submission or order as the founder's action. Keep its delivery or approval callback independently visible through resolution. Record pending work once when showing partial progress.
+- Compare quoted calendar days with the applicable rehearsal or opening target. Offer to move the targets by the shortfall, or to move the affected service after opening. Preserve booked appointments and callbacks. Never shift dates automatically.
+- Without a target, prioritize known long external waits and prerequisites unlocking other work. If the lead time is unknown, Ember asks the founder to obtain it.
+- On Today lead with a rehearsal or launch risk, then a due callback, then unfinished Menu or Money setup, then the best actionable work. Fold additional callbacks under one due count. Surface one independent action alongside a wait.
+- When a chosen suite changes, stop using its derived costs and callbacks. Preserve what was paid or explicitly confirmed, keep the old suite marked Passed in the private log, and distinguish its one-time deposit from monthly rent and laundry.
+- A “Followed up” tap advances the same callback. Repeated taps cannot award additional progress. After repeated unanswered contacts, surface a backup or an independent task.

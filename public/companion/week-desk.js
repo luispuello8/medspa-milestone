@@ -78,7 +78,8 @@
   function detail(host,id,full=false) {
     const g=host.guide(),item=g.roadmap.items.find(x=>x.id===id);
     if (!item) return;
-    if (!full && id === "dec:space-type" && open(item)) return host.openWeekItem(id);
+    if (!full && item.kind==='decision') return host.openWeekItem(id);
+    if (!full && item.kind==='paperwork') return window.MMConnected.actions.safetyItem(id);
     const guide=!full && host.G.roomTaskGuide(g,id);
     if (guide) return roomDetail(host,g,item,guide);
     const next=host.G.addDays(g.desk.weekOf,7), initialWeek=item.week;
@@ -109,7 +110,7 @@
   }
   function calendar(host) {
     const g=host.guide(),events=g.calendar.events.filter(evt=>evt.end>=g.asOf);
-    const lines=events.map(evt=>'<li><strong>'+host.esc(evt.title)+'</strong><span>'+host.esc(host.fmt(evt.date,'short')+(evt.end!==evt.date?' – '+host.fmt(evt.end,'short'):''))+'</span></li>').join('');
+    const lines=events.map(evt=>'<li>'+(evt.kind==='callback'?window.MMConnected.button(evt.title,'callbackReply',evt.ref):'<strong>'+host.esc(evt.title)+'</strong>')+'<span>'+host.esc(host.fmt(evt.date,'short')+(evt.end!==evt.date?' – '+host.fmt(evt.end,'short'):''))+'</span></li>').join('');
     const sheet=host.openSheet('Calendar dates','<div class="wd-sheet"><h2>Calendar dates</h2><p>'+(events.length?'Your upcoming dates and assigned weeks.':'Add a step to your week or set an opening date to include it here.')+'</p>'+(events.length?'<ul class="wd-dates">'+lines+'</ul><button type="button" class="wd-button wd-primary" data-week-file>Download calendar file</button><p>Open the file in your calendar. Download it again when your dates change.</p>':'')+control(host,'Close','close')+'</div>',true);
     const download=sheet.querySelector('[data-week-file]');if(download)download.onclick=()=>host.downloadWeekCalendar();
   }

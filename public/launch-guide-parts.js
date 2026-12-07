@@ -295,6 +295,7 @@
     const bridged = id => {
       // Numbers she already gave elsewhere in the app stand until she writes one here, so she is never asked twice.
       // Each of these is an amount a month, whatever the bill's own rhythm is: `perMonth` says so.
+      if (id === 'cost:location-deposit' && picked?.deposit != null) return {amount: picked.deposit, evidence: 'quote', note: 'from-chosen-space'};
       if (id === 'cost:rent' && picked && typeof picked.rent === 'number') return { amount: picked.rent, evidence: 'quote', note: 'from-chosen-space', perMonth: true };
       if(id==='cost:laundry' && picked){
         if(picked.laundry==='included')return {amount:0,evidence:'quote',note:'included-in-rent',perMonth:true};
@@ -1054,6 +1055,9 @@
     for (const [id,value] of Object.entries(t.obj(r.callbacks)).slice(0,200)) {
       if (!ITEM_ID.test(id) || !t.isDate(value?.date)) continue;
       callbacks[id]={date:value.date, subject:t.words(value.subject,120)};
+      if (/^(trt:)?[a-z][a-z-]{0,40}$/.test(value.service || ''))callbacks[id].service=value.service;
+      if (/^s[1-9]$/.test(value.suite || '')) callbacks[id].suite=value.suite;
+      if (Number.isInteger(value.attempts) && value.attempts>0) callbacks[id].attempts=Math.min(value.attempts,99);
     }
     if (Object.keys(callbacks).length) out.callbacks=callbacks;
     const history=t.arr(r.replyLog).filter(e=>ITEM_ID.test(e?.id) && t.isDate(e.on) && t.words(e.answer,300))
@@ -1171,15 +1175,15 @@
       }
       item.canFollowUp=!!def.wait || ['step:space-included','step:space-landlord','step:space-review','step:space-zoning','step:sup-terms'].includes(item.id);
       const callback=slice.callbacks?.[item.id];
-      if(callback && item.canFollowUp && !item.done && item.state!=='skipped') {
+      if(callback && (!callback.service || c.facts.answers.services?.includes(callback.service) || c.facts.answers.openingVisits?.includes(callback.service)) && item.canFollowUp && item.state!=='skipped') {
         item.followUp=callback;
         item.wait=Object.assign({},item.wait,{state:'waiting',label:'Waiting for a reply'});
-        item.state='waiting';
+        if (!item.done) item.state='waiting';
       }
       items.push(item); byId[item.id] = item;
     };
     t.arr(guide.areas).forEach(a => {
-      a.decisions.forEach(d => add(decDef[d.id] || { id: d.id }, { kind: 'decision', title: d.title, how: d.why, why: d.why, areaId: a.id, done: d.status !== 'open', completionSource: d.status === 'made' ? 'choice' : d.status === 'settled' ? 'foundation' : '', completedOn: d.chosen ? d.chosen.date : '', due: datesSaved[d.id] || '',
+      a.decisions.filter(d => d.id !== 'dec:brand-feel').forEach(d => add(decDef[d.id] || { id: d.id }, { kind: 'decision', title: d.title, how: d.why, why: d.why, areaId: a.id, done: d.status !== 'open', completionSource: d.status === 'made' ? 'choice' : d.status === 'settled' ? 'foundation' : '', completedOn: d.chosen ? d.chosen.date : '', due: datesSaved[d.id] || '',
         // A choice comes before the work that follows from it.
         usual: 0 }));
       a.steps.forEach(s => {
@@ -1230,6 +1234,20 @@
       if (at < 0) at = 0;
       const next = left.splice(at, 1)[0]; placed[next.id] = true; ranked.push(next);
     }
+    if (!opening) {
+      const impact = i => ranked.filter(child => ahead[child.id].includes(i));
+      const weights = new Map(ranked.map(i => {
+        const downstream=impact(i);
+        return [i, [Math.max(0,...[i,...downstream].map(x=>x.wait?.toldDays || 0)), downstream.length]];
+      }));
+      const priority = ranked.slice().sort((a,b) => weights.get(b)[0]-weights.get(a)[0] || weights.get(b)[1]-weights.get(a)[1]);
+      const queue=new Set(ranked);
+      ranked.length=0;
+      while(queue.size) {
+        const next=priority.find(i=>queue.has(i) && !ahead[i.id].some(p=>queue.has(p))) || queue.values().next().value;
+        ranked.push(next);queue.delete(next);
+      }
+    }
     ranked.forEach((i, at) => {
       i.rank = at + 1;
       const target = leads[i.id];
@@ -1265,7 +1283,7 @@
     const stateOf = (n, list) => !n.total ? 'empty' : n.open === 0 ? 'complete' : n.done > 0 || n.waiting > 0 || list.some(i => i.week) ? 'started' : 'open';
     guide.tiles = t.arr(cfg.tiles).map(tile => {
       const mine = items.filter(i => i.tile === tile.id), n = count(mine);
-      return Object.assign({ id: tile.id, label: tile.label, state: stateOf(n, mine), percent: n.total ? Math.round(n.done / n.total * 100) : 0, items: show(mine),
+      return Object.assign({ id: tile.id, label: tile.label, state: stateOf(n, mine), percent: n.total ? Math.round((n.done + 0.5*n.waiting) / n.total * 100) : 0, items: show(mine),
         groups: t.arr(cfg.groups).filter(g => g.tile === tile.id).map(g => { const list = mine.filter(i => i.group === g.id); return Object.assign({ id: g.id, label: g.label, items: show(list) }, count(list)); }) }, n);
     });
 
@@ -1273,7 +1291,7 @@
     guide.roadmap = { items: items, counts: all, complete: all.total > 0 && all.open === 0, empty: all.total === 0,
       phases: t.arr(cfg.phases).map(p => { const list = items.filter(i => i.phase === p.id); return Object.assign({ id: p.id, label: p.label, items: show(list) }, count(list)); }),
       waiting: items.filter(i => i.state === 'waiting').map(i => i.id) };
-    guide.roadmap.callbacks=items.filter(i=>i.followUp).sort((a,b)=>a.followUp.date.localeCompare(b.followUp.date));
+    guide.roadmap.callbacks=items.filter(i=>i.followUp).sort((a,b)=>a.followUp.date.localeCompare(b.followUp.date) || a.rank-b.rank || a.id.localeCompare(b.id));
     guide.roadmap.replyLog=t.arr(slice.replyLog).map(e=>({...e,title:byId[e.id]?.title || (stepDef[e.id]||compDef[e.id]||decDef[e.id])?.title || e.id}));
     guide.recommended = ranked;
     guide.completedSteps = items.filter(i => i.done).sort((a, b) => (a.completedOn < b.completedOn ? 1 : a.completedOn > b.completedOn ? -1 : 0));
@@ -1324,12 +1342,32 @@
       const urgent = remaining.filter(i => i.latestStart && i.state === 'open' && !i.waitsOn.length)
         .sort((a, b) => a.latestStart.localeCompare(b.latestStart) || a.rank - b.rank)[0];
       if (urgent) f.startBy = { id: urgent.id, title: urgent.title, date: urgent.latestStart };
-      const slipping = remaining.find(i => i.latestStart && (i.wait?.startedOn || asOf) > i.latestStart);
+      const slipping = remaining.filter(i => i.latestStart && (i.wait?.startedOn || asOf) > i.latestStart).sort((a,b)=>t.daysBetween(b.latestStart,b.wait?.startedOn || asOf)-t.daysBetween(a.latestStart,a.wait?.startedOn || asOf))[0];
+      if (slipping) {
+        f.blocker = {id:slipping.id, title:slipping.title, days:t.daysBetween(slipping.latestStart,slipping.wait?.startedOn || asOf)};
+      }
       if (slipping && f.status !== 'not-reachable') {
         f.status = 'tight';
         f.reason = 'lead-time';
         f.message = 'The timing you entered for “' + slipping.title + '” puts your opening date at risk.';
       }
+    }
+    // A known wait must also fit a dependent rehearsal, even without a launch date.
+    const rehearsal=byId['step:open-test'];
+    if (rehearsal?.due && !rehearsal.done) {
+      for (const i of items.filter(i=>i.required && i.wait?.toldDays && (live(i) || i.followUp))) {
+        const delivery=t.addDays(i.wait.startedOn || asOf,i.wait.toldDays);
+        const days=t.daysBetween(rehearsal.due,delivery);
+        if (days>0 && (!f.blocker || days>f.blocker.days) && (i.wait.kind==='shipping' || afterOf(rehearsal).includes(i))) f.blocker={id:i.id,title:i.title,days};
+      }
+    }
+    if (opening) for(const i of guide.roadmap.callbacks.filter(i=>i.done && i.wait?.expectedBy)) {
+      const days=t.daysBetween(opening,i.wait.expectedBy);
+      if(days>0 && days>(f.blocker?.days || 0))f.blocker={id:i.id,title:i.title,days};
+    }
+    if(f.blocker && f.status!=='not-reachable'){
+      f.status='tight'; f.reason='lead-time';
+      f.message='The quoted timing for “'+f.blocker.title+'” leaves a gap of '+f.blocker.days+' days.';
     }
     guide.feasibility = f;
   }
@@ -1344,15 +1382,50 @@
     /* Put one item on a week of her desk: G.pinStep(plan, K, itemId, weekOf). `weekOf` is any day of that week.
        An empty week takes it off her desk; the item stays on her roadmap. A pin is a plan, never a lock, and it does
        not start a wait. */
-    scheduleCallback(ctx,id,date,subject) {
+    scheduleCallback(ctx,id,date,subject,service) {
       if(!known(ctx,id) || !ctx.tools.isDate(date))return;
-      (ctx.slice.callbacks ||= {})[id]={date,subject:ctx.tools.words(subject,120)};
+      const prior=ctx.slice.callbacks?.[id] || {};
+      const suite=id.startsWith('step:space-') && ctx.plan.spaces.find(s=>s.picked);
+      (ctx.slice.callbacks ||= {})[id]={...prior,date,subject:ctx.tools.words(subject,120)};
+      if (suite) ctx.slice.callbacks[id].suite=suite.id;
+      if(service!==undefined) {
+        if(ctx.knowledge.services.concat(ctx.knowledge.treatments).some(s=>s.id===service))ctx.slice.callbacks[id].service=service;
+        else delete ctx.slice.callbacks[id].service;
+      }
+    },
+    deferOpeningService(ctx,id,on) {
+      const treatment=ctx.knowledge.treatments.find(t=>t.id===id);
+      const service=ctx.knowledge.services.find(s=>s.id===id);
+      if ((!treatment && !service) || !ctx.tools.isDate(on)) return;
+      const moved=treatment?G.setTreatmentIntent(ctx.plan,ctx.knowledge,id,'later',on):G.setIntent(ctx.plan,ctx.knowledge,id,'later',on);
+      ctx.plan.menu=moved.menu;
+      ctx.plan.log=moved.log;
+      for(const [key,cb] of Object.entries(ctx.slice.callbacks || {})) {
+        if(cb.service!==id && !(service && ctx.knowledge.treatments.some(t=>t.id===cb.service && t.service===id)))continue;
+        delete ctx.slice.callbacks[key];
+        if(ctx.slice.waits)delete ctx.slice.waits[key];
+        (ctx.slice.replyLog ||= []).push({id:key,on,answer:'Moved '+(treatment || service).name+' after opening. Archived follow-up: '+(cb.subject || key)});
+      }
+    },
+    nudgeCallback(ctx,id,on,date) {
+      const saved=ctx.slice.callbacks?.[id];
+      if (!saved || !ctx.tools.isDate(on) || !ctx.tools.isDate(date) || date<=on || saved.date>on) return;
+      saved.date=date;
+      saved.attempts=Math.min((saved.attempts || 0)+1,99);
+      (ctx.slice.replyLog ||= []).push({id,on,answer:'Followed up. Check back '+date+'.'});
     },
     recordSuiteTerms(ctx,suiteId,values,on,summary) {
       if(!/^s[1-4]$/.test(suiteId) || !ctx.tools.isDate(on))return;
       const next=G.setSpace(ctx.plan,suiteId,values);
       if(!next.spaces.some(s=>s.id===suiteId))return;
       if(JSON.stringify(next.spaces)===JSON.stringify(ctx.plan.spaces))return;
+      const old=ctx.plan.spaces.find(s=>s.picked && s.id!==suiteId);
+      if (values.picked && old) {
+        next.spaces.find(s=>s.id===old.id).passedOn=on;
+        delete next.spaces.find(s=>s.id===suiteId).passedOn;
+        for (const [id,cb] of Object.entries(ctx.slice.callbacks || {})) if (cb.suite===old.id) delete ctx.slice.callbacks[id];
+        (ctx.slice.replyLog ||= []).push({id:'step:space-included',on,answer:'Passed on '+(old.name || old.id)+'. Prior terms kept for reference.'});
+      }
       ctx.plan.spaces=next.spaces;
       (ctx.slice.replyLog ||= []).push({id:'step:space-included',on,answer:ctx.tools.words(summary,300)});
     },
@@ -1809,7 +1882,7 @@
     // This week's desk: what she put on this week, done or not, and anything unfinished from an earlier week.
     const steps = items.filter(i => i.week && (i.week === weekOf || (i.week < weekOf && live(i)))).sort(order);
     const openCount = steps.filter(live).length;
-    const suggested = recommended.find(i => !i.week) || null;
+    const suggested = recommended.find(i => !i.week && !i.waitsOn.length) || null;
     const weeks = Object.create(null);
     items.filter(i => i.week > weekOf).sort(order).forEach(i => { (weeks[i.week] = weeks[i.week] || []).push(i); });
     guide.desk = {
@@ -1928,7 +2001,7 @@
       if (typeof id !== 'string' || !SAFE_ID.test(id) || seen[id]) { errors.push('safety: invalid or repeated id ' + id); return; }
       seen[id] = true;
       check.text(item.title, id + ' title', 60); check.text(item.note, id + ' note', 200);
-      if (!t.arr(item.services).length || t.arr(item.services).some(s => services.indexOf(s) < 0)) errors.push(id + ': needs the services it belongs to');
+      if ((!t.arr(item.services).length && !t.arr(item.visitTriggers).length) || t.arr(item.services).some(s => services.indexOf(s) < 0)) errors.push(id + ': needs the services it belongs to');
       check.cond(item.appliesWhen, id);
       // Nothing is published without the page it was read on and the day it was checked.
       const source = t.obj(item.source);
@@ -1969,9 +2042,14 @@
     /* 2. Researched readiness items, each with its source. */
     t.arr(k.safety).forEach(def => {
       if (!t.evaluate(def.appliesWhen, c.facts)) return;
-      const mine = t.arr(def.services).filter(s => opening.indexOf(s) >= 0); if (!mine.length) return;
+      const mine = t.arr(def.services).filter(s => opening.indexOf(s) >= 0); const visits = t.arr(c.facts.answers.openingVisits);
+      t.arr(def.visitTriggers).filter(id => visits.includes(id)).forEach(id => {
+        const service = k.treatments.find(x => x.id === id)?.service;
+        if (service && !mine.includes(service)) mine.push(service);
+      });
+      if (!mine.length && !def.suite) return;
       const task = def.task ? roadmap[def.task] || null : null, done = task ? task.done : !!checks[def.id];
-      items.push({ id: def.id, from: 'research', title: def.title, note: def.note, kind: 'readiness', status: done ? 'onfile' : 'todo', done: done, skipped: false, confirm: false, services: mine, link: '', linkLabel: '',
+      items.push({ id: def.id, from: 'research', suite: !!def.suite, title: def.title, note: def.note, kind: 'readiness', status: done ? 'onfile' : 'todo', done: done, skipped: false, confirm: false, services: mine, link: '', linkLabel: '',
         renews: '', expired: false, dueSoon: false, taskId: task ? task.id : '', tile: task ? task.tile : '', week: task ? task.week : '', checkedOffOn: task ? task.completedOn : checks[def.id] || '',
         source: { label: def.source.label, url: def.source.url, checkedOn: def.source.checkedOn }, phase: PHASES.indexOf(def.phase) >= 0 ? def.phase : '' });
     });
@@ -1988,7 +2066,7 @@
       return Object.assign({ id: sid, name: nameOf(sid), art: v.art || '', image: v.image || null, items: list, habits: habits, checks: list.filter(i => !i.phase),
         note: list.length ? '' : cfg.empty || '', habitNote: habits.length ? '' : cfg.noHabits || '' }, tally(list));
     });
-    const general = items.filter(i => !i.services.length);
+    const general = items.filter(i => !i.services.length && !i.phase);
     /* Part two: what she holds or confirms. An item her services bring is listed once here, however many of her
        services share it. A habit is not a credential. */
     const forServices = items.filter(i => i.services.length && !i.phase);
@@ -1999,7 +2077,7 @@
       state: opening.length ? 'ready' : 'none', pick: opening.length ? '' : cfg.pick || '',
       kicker: cfg.kicker || '', role: LICENSED.indexOf(role) >= 0 ? t.obj(t.obj(G.profileOptions).role)[role] || '' : '',
       habitsLabel: cfg.habits || '', habitStatus: { todo: status.todo || '', done: status.done || '' },
-      services: services, general: generalCard,
+      suiteHabits: items.filter(i => i.suite), services: services, general: generalCard,
       credentials: { label: cfg.credentials || '', general: generalCard, services: Object.assign({ label: cfg.forServices || '', items: forServices }, tally(forServices)) } };
   }
 
@@ -2528,8 +2606,8 @@
     const events = [];
     const add = (uid, ref, kind, date, title, note, end) => events.push({ uid: uid.replace(/[^A-Za-z0-9:.-]/g, '') + HOST, ref: ref, kind: kind, date: date, end: end || date, title: title, note: note || '' });
     t.arr(t.obj(guide.roadmap).items).forEach(i => {
-      if (i.state !== 'open' && i.state !== 'waiting') return;
       if (i.followUp) add(i.id+'-callback',i.id,'callback',i.followUp.date,'Follow up: '+i.title,'');
+      if (i.state !== 'open' && i.state !== 'waiting') return;
       if (i.due) add(i.id, i.id, 'task', i.due, i.title, i.state === 'waiting' ? i.wait.label : i.how);
       else if (i.week) add(i.id, i.id, 'week', i.week, 'This week: ' + i.title, i.state === 'waiting' ? i.wait.label : i.how, t.addDays(i.week, 6));
       if (i.wait && i.wait.expectedBy) add(i.id + '-wait', i.id, 'wait', i.wait.expectedBy, 'Check on: ' + i.title, i.wait.label);
@@ -3044,6 +3122,7 @@
     const included = [rentKnown
       ? 'Is the rent the full monthly total for the space? Which utilities and shared fees does it include, and what is the deposit? Can I get that in writing?'
       : 'Which utilities and shared fees are included in the rent for the space? Can I get the monthly total and deposit in writing?'];
+    if(decision?.chosen?.option==='sublease') included.push('Whose facility license covers this room and my services, and who can confirm sink access in writing?');
     if (linens && !laundryInMoney) included.push('Can I use the washer and dryer for client towels? Is laundry included, billed per load, or billed monthly?');
     if (hydro) included.push(met('sink') ? 'For my hydro facial machine, is water included in the rent?' : 'For my hydro facial machine, is there a sink I can use, and is water included?');
     put('step:space-included', included, [], 'Landlord’s answer');
@@ -3077,8 +3156,8 @@
   }
 
   function decisionLogPages(g){
-    const spaces=g.spaces.items.map(s=>({label:(s.name||'Space '+s.id.slice(1))+(s.picked?' · Chosen':''),text:
-      [s.rent===null?'Rent still to confirm':'$'+s.rent+' per month',
+    const spaces=g.spaces.items.map(s=>({label:(s.name||'Space '+s.id.slice(1))+(s.picked?' · Chosen':s.passedOn?' · Passed':''),text:
+      [s.deposit!=null?'$'+s.deposit+' one-time deposit':'',s.rent===null?'Rent still to confirm':'$'+s.rent+' per month',
       s.laundry==='included'?'Laundry included in rent':s.laundry==='monthly'||s.laundry==='load'?'Laundry: '+(s.laundryRate===null?'rate pending':'$'+s.laundryRate+(s.laundry==='load'?' per load':' per month')):s.laundry==='offsite'?'No on-site laundry':'',
       s.sinkCost==='landlord'?'Sink installation covered by landlord':s.sinkCost==='founder'?'Founder covers sink installation':s.sinkCost==='existing'?'Sink already installed':'',s.termsOn?'Saved '+s.termsOn:'',s.note].filter(Boolean).join(' · ')}));
     const bills=g.money.verified.monthly.groups.flatMap(group=>group.lines).filter(l=>['quote','paid'].includes(l.evidence))
@@ -3086,9 +3165,10 @@
     const unresolved=g.roadmap.callbacks.map(i=>({label:i.followUp.subject||i.title,text:'Follow up '+i.followUp.date+' · '+i.tileLabel}));
     const notes=g.areas.flatMap(a=>a.steps.filter(s=>s.note).map(s=>({label:s.title,text:s.note})));
     const history=g.roadmap.replyLog.slice().reverse().map(e=>({label:e.on+' · '+e.title,text:e.answer}));
-    const choices=g.areas.flatMap(a=>a.decisions.filter(d=>d.chosen).map(d=>({label:d.title,text:d.options.find(o=>o.id===d.chosen.option)?.label || d.chosen.other || 'Choice recorded'})));
+    const records=g.comply.filter(r=>r.savedNote || r.status==='na').map(r=>({label:r.title,text:[r.status==='na'?'Doesn’t apply to my setup':r.status==='onfile'?'On file':'To confirm',r.savedNote,r.renews].filter(Boolean).join(' · ')}));
+    const choices=g.areas.flatMap(a=>a.decisions.filter(d=>d.chosen).map(d=>({label:d.title,text:[d.chosen.date,d.chosen.label,d.chosen.detail].filter(Boolean).join(' · ')})));
     return [['Current room and bills',spaces.concat(bills),'Room terms and confirmed bills will appear here.'],
-      ['Saved decisions',choices,'No choices recorded yet.'],['Open follow-ups',unresolved,'No callbacks scheduled.'],['Saved task notes',notes,'No notes saved yet.'],
+      ['Saved decisions',choices.concat(records),'No choices recorded yet.'],['Open follow-ups',unresolved,'No callbacks scheduled.'],['Saved task notes',notes,'No notes saved yet.'],
       ['Decision history',history,'Logged replies will appear here.']].map(([title,rows,empty],index)=>({
         id:'decision-log-'+index,title,blocks:(rows.length?rows:[{label:'',text:empty}]).map(b=>({...b,type:'box'}))}));
   }

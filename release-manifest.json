@@ -22,11 +22,12 @@
       "title": "Follow up on Today and keep a private Decision Log",
       "review": "founder",
       "engine": "1.8.23",
-      "guide": "2026-12-04.guide.33",
+      "guide": "2026-12-06.guide.34",
       "library": "2026-12-03.library.17",
       "whatsNew": [
         "Schedule a callback on an external task. Today shows its reminder above the week calendar.",
-        "Record each suite’s rent, laundry terms and sink responsibility. Preview and download My Decision Log from Profile."
+        "Record each suite’s rent, laundry terms and sink responsibility. Preview and download My Decision Log from Profile.",
+        "Compare opening protection and software decisions, save a service-specific record, and track a quoted lead time separately from task completion."
       ],
       "known": [
         "Money retains existing manual entries and payments. Callback replies record the answer; use the original task to confirm completion or update a financial commitment."

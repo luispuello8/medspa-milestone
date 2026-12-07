@@ -54,17 +54,35 @@
     const kicker = s.state === 'ready' ? [s.kicker, s.role].filter(Boolean).join(' · ') : '';
     const board = (g.official?.links || []).filter(x => /board|licens/i.test(x.label)).map(x => '<p>' + ui.link(x.url,x.label) + '</p>').join('');
     // With no service chosen nothing is locked: one line points to Services, and what every practice needs still shows.
-    const habits = s.state === 'none' ? '<section class="cx-card cx-pick"><p>' + esc(s.pick) + '</p><button type="button" class="cx-button" data-cx="tab" data-id="services">Choose my services</button></section>' : s.services.map(card => habitCard(card, s)).join('');
+    const common = habitCard({name:'Universal suite rules', habits:[{label:'Every practice', items:s.suiteHabits}]},s);
+    const specific=s.services.map(card=>({...card, habits:card.habits.map(group=>({...group,items:group.items.filter(i=>!i.suite)})).filter(group=>group.items.length)})).filter(card=>card.habits.length);
+    const habits = s.state === 'none' ? '<section class="cx-card cx-pick"><p>' + esc(s.pick) + '</p><button type="button" class="cx-button" data-cx="tab" data-id="services">Choose my services</button></section>' : specific.map(card => habitCard(card, s)).join('');
     return '<div class="cx-note cx-safety-note">' + (kicker ? '<small>' + esc(kicker) + '</small>' : '') + '<p>' + esc(s.banner) + '</p></div><div class="cx-safety-grid">' +
-      '<div class="cx-safety-part">' + part(1, s.habitsLabel) + habits + '</div>' +
+      '<div class="cx-safety-part">' + part(1, s.habitsLabel) + common + habits + '</div>' +
       '<div class="cx-safety-part">' + part(2, c.label) + '<section class="cx-card cx-creds"><h3>' + esc(c.general.label) + '</h3>' + credentialRows(c.general.items, s) +
         (c.services.items.length ? '<h4>' + esc(c.services.label) + '</h4>' + credentialRows(c.services.items, s) : '') + board + '</section></div></div>';
   };
   ui.actions.safetyItem = id => {
     const s = ui.guide().safety;
-    const i = s.general.items.concat(...s.services.map(c => c.items)).find(x => x.id === id);
+    const i = s.suiteHabits.concat(s.general.items).concat(...s.services.map(c => c.items)).find(x => x.id === id);
     if (!i) return;
     // A habit is hers to say she has in place; a requirement is on file, to confirm, or not for her.
+    const record=ui.guide().comply.find(row=>row.id===id);
+    const prompts={
+      'comp:establishment':['Does your room need its own facility license, or does the building cover it?','License number or contact you’re waiting on','Renewal date'],
+      'comp:device-training':['Which machine is your training certificate for?','Machine, certificate location or booked training date'],
+      'comp:waste':['How will you dispose of full sharps containers?','Mail-back or pickup vendor, receipt or pending contact','Reorder or renewal date'],
+      'comp:privacy':['Where will client forms and treatment photos live safely?','Secure app and agreement location, or who you’re waiting on']
+    };
+    if(record && prompts[id]){
+      const [question,note,date]=prompts[id];
+      const sheet=ui.form(record.title,'<p>'+esc(question)+'</p>'+select('My record','status',[['todo','To confirm'],['onfile','On file'],['na','Doesn’t apply to my setup']],record.status)+
+        field(note,'note',record.savedNote,'type="text" maxlength="120"')+(date?field(date,'renewal',record.renews,'type="date"'):'')+
+        ui.link(record.link,record.linkLabel),'Save record', f=>ui.host.change(p=>ui.G.setComply(p,ui.K,id,f.get('status'),date?f.get('renewal'):record.renews,f.get('note'))));
+      const form=sheet.querySelector('form');
+      const sync=()=>{form.elements.note.required=form.elements.status.value==='na';form.elements.note.previousElementSibling.textContent=form.elements.note.required?'Why doesn’t this apply to your setup?':note;};
+      form.elements.status.onchange=sync;sync();return;
+    }
     const choices = i.phase ? [['todo',s.habitStatus.todo],['onfile',s.habitStatus.done]] : [['todo','To confirm'],['onfile','On file']];
     if (i.from === 'requirement') choices.push(['na','Does not apply']);
     ui.form(i.title, '<p>' + esc(i.note) + '</p>' + (i.shared ? '<p>Shared with ' + esc(i.sharedWith.join(', ')) + '.</p>' : '') +

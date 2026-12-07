@@ -85,7 +85,7 @@
       if (typeof id !== 'string' || !SAFE_ID.test(id) || seen[id]) { errors.push('safety: invalid or repeated id ' + id); return; }
       seen[id] = true;
       check.text(item.title, id + ' title', 60); check.text(item.note, id + ' note', 200);
-      if (!t.arr(item.services).length || t.arr(item.services).some(s => services.indexOf(s) < 0)) errors.push(id + ': needs the services it belongs to');
+      if ((!t.arr(item.services).length && !t.arr(item.visitTriggers).length) || t.arr(item.services).some(s => services.indexOf(s) < 0)) errors.push(id + ': needs the services it belongs to');
       check.cond(item.appliesWhen, id);
       // Nothing is published without the page it was read on and the day it was checked.
       const source = t.obj(item.source);
@@ -126,9 +126,14 @@
     /* 2. Researched readiness items, each with its source. */
     t.arr(k.safety).forEach(def => {
       if (!t.evaluate(def.appliesWhen, c.facts)) return;
-      const mine = t.arr(def.services).filter(s => opening.indexOf(s) >= 0); if (!mine.length) return;
+      const mine = t.arr(def.services).filter(s => opening.indexOf(s) >= 0); const visits = t.arr(c.facts.answers.openingVisits);
+      t.arr(def.visitTriggers).filter(id => visits.includes(id)).forEach(id => {
+        const service = k.treatments.find(x => x.id === id)?.service;
+        if (service && !mine.includes(service)) mine.push(service);
+      });
+      if (!mine.length && !def.suite) return;
       const task = def.task ? roadmap[def.task] || null : null, done = task ? task.done : !!checks[def.id];
-      items.push({ id: def.id, from: 'research', title: def.title, note: def.note, kind: 'readiness', status: done ? 'onfile' : 'todo', done: done, skipped: false, confirm: false, services: mine, link: '', linkLabel: '',
+      items.push({ id: def.id, from: 'research', suite: !!def.suite, title: def.title, note: def.note, kind: 'readiness', status: done ? 'onfile' : 'todo', done: done, skipped: false, confirm: false, services: mine, link: '', linkLabel: '',
         renews: '', expired: false, dueSoon: false, taskId: task ? task.id : '', tile: task ? task.tile : '', week: task ? task.week : '', checkedOffOn: task ? task.completedOn : checks[def.id] || '',
         source: { label: def.source.label, url: def.source.url, checkedOn: def.source.checkedOn }, phase: PHASES.indexOf(def.phase) >= 0 ? def.phase : '' });
     });
@@ -145,7 +150,7 @@
       return Object.assign({ id: sid, name: nameOf(sid), art: v.art || '', image: v.image || null, items: list, habits: habits, checks: list.filter(i => !i.phase),
         note: list.length ? '' : cfg.empty || '', habitNote: habits.length ? '' : cfg.noHabits || '' }, tally(list));
     });
-    const general = items.filter(i => !i.services.length);
+    const general = items.filter(i => !i.services.length && !i.phase);
     /* Part two: what she holds or confirms. An item her services bring is listed once here, however many of her
        services share it. A habit is not a credential. */
     const forServices = items.filter(i => i.services.length && !i.phase);
@@ -156,7 +161,7 @@
       state: opening.length ? 'ready' : 'none', pick: opening.length ? '' : cfg.pick || '',
       kicker: cfg.kicker || '', role: LICENSED.indexOf(role) >= 0 ? t.obj(t.obj(G.profileOptions).role)[role] || '' : '',
       habitsLabel: cfg.habits || '', habitStatus: { todo: status.todo || '', done: status.done || '' },
-      services: services, general: generalCard,
+      suiteHabits: items.filter(i => i.suite), services: services, general: generalCard,
       credentials: { label: cfg.credentials || '', general: generalCard, services: Object.assign({ label: cfg.forServices || '', items: forServices }, tally(forServices)) } };
   }
 

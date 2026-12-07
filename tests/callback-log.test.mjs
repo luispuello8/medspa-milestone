@@ -27,3 +27,38 @@ test('a comparison suite does not change Money; a selected per-load estimate nee
  assert.equal(guide(p).money.expenses['cost:laundry'].amount,48);
  assert.equal(guide(p).money.expenses['cost:laundry'].evidence,'allowance');
 });
+
+test('switching rooms archives only the former suite callback and separates deposit from overhead',()=>{
+ let p=G.recordSuiteTerms(menu(),K,'s1',{name:'First suite',picked:true,rent:1200,deposit:550,laundry:'monthly',laundryRate:40},D,'First quote');
+ p=G.scheduleCallback(p,K,'step:space-included',D,'Suite A plumbing');
+ p=G.scheduleCallback(p,K,'step:sup-apply',D,'Wholesale account');
+ p=G.recordSuiteTerms(p,K,'s2',{name:'Second suite',picked:true,rent:990,deposit:300,laundry:'included'},D,'Second quote');
+ const g=guide(JSON.parse(JSON.stringify(p)));
+ assert.equal(g.money.expenses['cost:location-deposit'].cadence,'once');
+ assert.equal(g.money.expenses['cost:location-deposit'].amount,300);
+ assert.equal(g.money.expenses['cost:rent'].amount,990);
+ assert.equal(g.money.expenses['cost:laundry'].amount,0);
+ assert(g.spaces.items.find(s=>s.id==='s1').passedOn);
+ assert.deepEqual(g.roadmap.callbacks.map(i=>i.id),['step:sup-apply']);
+});
+test('a completed submission keeps a timing callback and an unanswered nudge is idempotent',()=>{
+ const id='step:sup-apply', next=G.addDays(D,4);
+ let p=G.scheduleCallback(menu(),K,id,D,'Check delivery','skin');
+ p=G.setStep(p,K,id,true,D);
+ p=G.nudgeCallback(p,K,id,D,next);p=G.nudgeCallback(p,K,id,D,next);
+ let g=guide(p);
+ assert(g.roadmap.callbacks[0].done);
+ assert.equal(g.roadmap.callbacks[0].followUp.attempts,1);
+ assert.equal(g.calendar.events.find(e=>e.kind==='callback').date,next);
+ g=guide(G.deferOpeningService(p,K,'skin',D));
+ assert.equal(g.roadmap.callbacks.length,0);
+ assert.match(g.roadmap.replyLog.at(-1).answer,/Archived/);
+});
+test('adding a blade to an opening facial activates waste and blade checks without injection items',()=>{
+ let p=G.setTreatmentIntent(menu(),K,'trt:dermaplaning','open',D);
+ const g=guide(p);
+ assert(g.comply.some(i=>i.id==='comp:waste'));
+ assert(g.safety.services.flatMap(s=>s.items).some(i=>i.id==='safe:blade'));
+ assert(!g.safety.services.flatMap(s=>s.items).some(i=>i.id==='safe:one-needle'));
+ assert(!guide(G.setTreatmentIntent(p,K,'trt:dermaplaning','later',D)).comply.some(i=>i.id==='comp:waste'));
+});

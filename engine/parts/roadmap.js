@@ -90,6 +90,9 @@
     for (const [id,value] of Object.entries(t.obj(r.callbacks)).slice(0,200)) {
       if (!ITEM_ID.test(id) || !t.isDate(value?.date)) continue;
       callbacks[id]={date:value.date, subject:t.words(value.subject,120)};
+      if (/^(trt:)?[a-z][a-z-]{0,40}$/.test(value.service || ''))callbacks[id].service=value.service;
+      if (/^s[1-9]$/.test(value.suite || '')) callbacks[id].suite=value.suite;
+      if (Number.isInteger(value.attempts) && value.attempts>0) callbacks[id].attempts=Math.min(value.attempts,99);
     }
     if (Object.keys(callbacks).length) out.callbacks=callbacks;
     const history=t.arr(r.replyLog).filter(e=>ITEM_ID.test(e?.id) && t.isDate(e.on) && t.words(e.answer,300))
@@ -207,15 +210,15 @@
       }
       item.canFollowUp=!!def.wait || ['step:space-included','step:space-landlord','step:space-review','step:space-zoning','step:sup-terms'].includes(item.id);
       const callback=slice.callbacks?.[item.id];
-      if(callback && item.canFollowUp && !item.done && item.state!=='skipped') {
+      if(callback && (!callback.service || c.facts.answers.services?.includes(callback.service) || c.facts.answers.openingVisits?.includes(callback.service)) && item.canFollowUp && item.state!=='skipped') {
         item.followUp=callback;
         item.wait=Object.assign({},item.wait,{state:'waiting',label:'Waiting for a reply'});
-        item.state='waiting';
+        if (!item.done) item.state='waiting';
       }
       items.push(item); byId[item.id] = item;
     };
     t.arr(guide.areas).forEach(a => {
-      a.decisions.forEach(d => add(decDef[d.id] || { id: d.id }, { kind: 'decision', title: d.title, how: d.why, why: d.why, areaId: a.id, done: d.status !== 'open', completionSource: d.status === 'made' ? 'choice' : d.status === 'settled' ? 'foundation' : '', completedOn: d.chosen ? d.chosen.date : '', due: datesSaved[d.id] || '',
+      a.decisions.filter(d => d.id !== 'dec:brand-feel').forEach(d => add(decDef[d.id] || { id: d.id }, { kind: 'decision', title: d.title, how: d.why, why: d.why, areaId: a.id, done: d.status !== 'open', completionSource: d.status === 'made' ? 'choice' : d.status === 'settled' ? 'foundation' : '', completedOn: d.chosen ? d.chosen.date : '', due: datesSaved[d.id] || '',
         // A choice comes before the work that follows from it.
         usual: 0 }));
       a.steps.forEach(s => {
@@ -266,6 +269,20 @@
       if (at < 0) at = 0;
       const next = left.splice(at, 1)[0]; placed[next.id] = true; ranked.push(next);
     }
+    if (!opening) {
+      const impact = i => ranked.filter(child => ahead[child.id].includes(i));
+      const weights = new Map(ranked.map(i => {
+        const downstream=impact(i);
+        return [i, [Math.max(0,...[i,...downstream].map(x=>x.wait?.toldDays || 0)), downstream.length]];
+      }));
+      const priority = ranked.slice().sort((a,b) => weights.get(b)[0]-weights.get(a)[0] || weights.get(b)[1]-weights.get(a)[1]);
+      const queue=new Set(ranked);
+      ranked.length=0;
+      while(queue.size) {
+        const next=priority.find(i=>queue.has(i) && !ahead[i.id].some(p=>queue.has(p))) || queue.values().next().value;
+        ranked.push(next);queue.delete(next);
+      }
+    }
     ranked.forEach((i, at) => {
       i.rank = at + 1;
       const target = leads[i.id];
@@ -301,7 +318,7 @@
     const stateOf = (n, list) => !n.total ? 'empty' : n.open === 0 ? 'complete' : n.done > 0 || n.waiting > 0 || list.some(i => i.week) ? 'started' : 'open';
     guide.tiles = t.arr(cfg.tiles).map(tile => {
       const mine = items.filter(i => i.tile === tile.id), n = count(mine);
-      return Object.assign({ id: tile.id, label: tile.label, state: stateOf(n, mine), percent: n.total ? Math.round(n.done / n.total * 100) : 0, items: show(mine),
+      return Object.assign({ id: tile.id, label: tile.label, state: stateOf(n, mine), percent: n.total ? Math.round((n.done + 0.5*n.waiting) / n.total * 100) : 0, items: show(mine),
         groups: t.arr(cfg.groups).filter(g => g.tile === tile.id).map(g => { const list = mine.filter(i => i.group === g.id); return Object.assign({ id: g.id, label: g.label, items: show(list) }, count(list)); }) }, n);
     });
 
@@ -309,7 +326,7 @@
     guide.roadmap = { items: items, counts: all, complete: all.total > 0 && all.open === 0, empty: all.total === 0,
       phases: t.arr(cfg.phases).map(p => { const list = items.filter(i => i.phase === p.id); return Object.assign({ id: p.id, label: p.label, items: show(list) }, count(list)); }),
       waiting: items.filter(i => i.state === 'waiting').map(i => i.id) };
-    guide.roadmap.callbacks=items.filter(i=>i.followUp).sort((a,b)=>a.followUp.date.localeCompare(b.followUp.date));
+    guide.roadmap.callbacks=items.filter(i=>i.followUp).sort((a,b)=>a.followUp.date.localeCompare(b.followUp.date) || a.rank-b.rank || a.id.localeCompare(b.id));
     guide.roadmap.replyLog=t.arr(slice.replyLog).map(e=>({...e,title:byId[e.id]?.title || (stepDef[e.id]||compDef[e.id]||decDef[e.id])?.title || e.id}));
     guide.recommended = ranked;
     guide.completedSteps = items.filter(i => i.done).sort((a, b) => (a.completedOn < b.completedOn ? 1 : a.completedOn > b.completedOn ? -1 : 0));
@@ -360,12 +377,32 @@
       const urgent = remaining.filter(i => i.latestStart && i.state === 'open' && !i.waitsOn.length)
         .sort((a, b) => a.latestStart.localeCompare(b.latestStart) || a.rank - b.rank)[0];
       if (urgent) f.startBy = { id: urgent.id, title: urgent.title, date: urgent.latestStart };
-      const slipping = remaining.find(i => i.latestStart && (i.wait?.startedOn || asOf) > i.latestStart);
+      const slipping = remaining.filter(i => i.latestStart && (i.wait?.startedOn || asOf) > i.latestStart).sort((a,b)=>t.daysBetween(b.latestStart,b.wait?.startedOn || asOf)-t.daysBetween(a.latestStart,a.wait?.startedOn || asOf))[0];
+      if (slipping) {
+        f.blocker = {id:slipping.id, title:slipping.title, days:t.daysBetween(slipping.latestStart,slipping.wait?.startedOn || asOf)};
+      }
       if (slipping && f.status !== 'not-reachable') {
         f.status = 'tight';
         f.reason = 'lead-time';
         f.message = 'The timing you entered for “' + slipping.title + '” puts your opening date at risk.';
       }
+    }
+    // A known wait must also fit a dependent rehearsal, even without a launch date.
+    const rehearsal=byId['step:open-test'];
+    if (rehearsal?.due && !rehearsal.done) {
+      for (const i of items.filter(i=>i.required && i.wait?.toldDays && (live(i) || i.followUp))) {
+        const delivery=t.addDays(i.wait.startedOn || asOf,i.wait.toldDays);
+        const days=t.daysBetween(rehearsal.due,delivery);
+        if (days>0 && (!f.blocker || days>f.blocker.days) && (i.wait.kind==='shipping' || afterOf(rehearsal).includes(i))) f.blocker={id:i.id,title:i.title,days};
+      }
+    }
+    if (opening) for(const i of guide.roadmap.callbacks.filter(i=>i.done && i.wait?.expectedBy)) {
+      const days=t.daysBetween(opening,i.wait.expectedBy);
+      if(days>0 && days>(f.blocker?.days || 0))f.blocker={id:i.id,title:i.title,days};
+    }
+    if(f.blocker && f.status!=='not-reachable'){
+      f.status='tight'; f.reason='lead-time';
+      f.message='The quoted timing for “'+f.blocker.title+'” leaves a gap of '+f.blocker.days+' days.';
     }
     guide.feasibility = f;
   }
@@ -380,15 +417,50 @@
     /* Put one item on a week of her desk: G.pinStep(plan, K, itemId, weekOf). `weekOf` is any day of that week.
        An empty week takes it off her desk; the item stays on her roadmap. A pin is a plan, never a lock, and it does
        not start a wait. */
-    scheduleCallback(ctx,id,date,subject) {
+    scheduleCallback(ctx,id,date,subject,service) {
       if(!known(ctx,id) || !ctx.tools.isDate(date))return;
-      (ctx.slice.callbacks ||= {})[id]={date,subject:ctx.tools.words(subject,120)};
+      const prior=ctx.slice.callbacks?.[id] || {};
+      const suite=id.startsWith('step:space-') && ctx.plan.spaces.find(s=>s.picked);
+      (ctx.slice.callbacks ||= {})[id]={...prior,date,subject:ctx.tools.words(subject,120)};
+      if (suite) ctx.slice.callbacks[id].suite=suite.id;
+      if(service!==undefined) {
+        if(ctx.knowledge.services.concat(ctx.knowledge.treatments).some(s=>s.id===service))ctx.slice.callbacks[id].service=service;
+        else delete ctx.slice.callbacks[id].service;
+      }
+    },
+    deferOpeningService(ctx,id,on) {
+      const treatment=ctx.knowledge.treatments.find(t=>t.id===id);
+      const service=ctx.knowledge.services.find(s=>s.id===id);
+      if ((!treatment && !service) || !ctx.tools.isDate(on)) return;
+      const moved=treatment?G.setTreatmentIntent(ctx.plan,ctx.knowledge,id,'later',on):G.setIntent(ctx.plan,ctx.knowledge,id,'later',on);
+      ctx.plan.menu=moved.menu;
+      ctx.plan.log=moved.log;
+      for(const [key,cb] of Object.entries(ctx.slice.callbacks || {})) {
+        if(cb.service!==id && !(service && ctx.knowledge.treatments.some(t=>t.id===cb.service && t.service===id)))continue;
+        delete ctx.slice.callbacks[key];
+        if(ctx.slice.waits)delete ctx.slice.waits[key];
+        (ctx.slice.replyLog ||= []).push({id:key,on,answer:'Moved '+(treatment || service).name+' after opening. Archived follow-up: '+(cb.subject || key)});
+      }
+    },
+    nudgeCallback(ctx,id,on,date) {
+      const saved=ctx.slice.callbacks?.[id];
+      if (!saved || !ctx.tools.isDate(on) || !ctx.tools.isDate(date) || date<=on || saved.date>on) return;
+      saved.date=date;
+      saved.attempts=Math.min((saved.attempts || 0)+1,99);
+      (ctx.slice.replyLog ||= []).push({id,on,answer:'Followed up. Check back '+date+'.'});
     },
     recordSuiteTerms(ctx,suiteId,values,on,summary) {
       if(!/^s[1-4]$/.test(suiteId) || !ctx.tools.isDate(on))return;
       const next=G.setSpace(ctx.plan,suiteId,values);
       if(!next.spaces.some(s=>s.id===suiteId))return;
       if(JSON.stringify(next.spaces)===JSON.stringify(ctx.plan.spaces))return;
+      const old=ctx.plan.spaces.find(s=>s.picked && s.id!==suiteId);
+      if (values.picked && old) {
+        next.spaces.find(s=>s.id===old.id).passedOn=on;
+        delete next.spaces.find(s=>s.id===suiteId).passedOn;
+        for (const [id,cb] of Object.entries(ctx.slice.callbacks || {})) if (cb.suite===old.id) delete ctx.slice.callbacks[id];
+        (ctx.slice.replyLog ||= []).push({id:'step:space-included',on,answer:'Passed on '+(old.name || old.id)+'. Prior terms kept for reference.'});
+      }
       ctx.plan.spaces=next.spaces;
       (ctx.slice.replyLog ||= []).push({id:'step:space-included',on,answer:ctx.tools.words(summary,300)});
     },

@@ -403,3 +403,7 @@ G.scheduleCallback(plan, K, id, date, subject) records a callback separately fro
 G.decisionLogPages(guide) derives the private decision-log preview and downloadable PDF from the same plan.
 
 G.recordSuiteTerms(plan, K, suiteId, values, day, summary) records the suite and its private decision history together. Existing manual Money entries and payments retain priority.
+
+G.nudgeCallback(plan, K, id, today, nextDate) records an unanswered contact once and moves the existing callback.
+
+G.deferOpeningService(plan, K, catalogId, date) moves the selected service or treatment to later and archives its callbacks.

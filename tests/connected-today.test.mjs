@@ -162,7 +162,7 @@ test('every published habit says where it was read and when, and Facials no long
     assert.match(x.source.url, /^https:/, x.id); assert.equal(x.source.checkedOn.length, 10, x.id); assert.ok(x.source.label, x.id);
   });
   const skin = card(guide(begin()), 'skin');
-  assert.equal(skin.note, ''); assert.deepEqual(skin.habits.map(h => h.id), ['after']);
+  assert.equal(skin.note, ''); assert.deepEqual(skin.habits.map(h => h.id), ['before','during','after']);
   const bad = clone(K); bad.safety[0].phase = 'sometime';
   assert.match(G.validateKnowledge(bad).errors.join(' | '), /phase must be before, during or after/);
 });
