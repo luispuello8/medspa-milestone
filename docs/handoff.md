@@ -1899,3 +1899,11 @@ Section 3 of the founder's final UI handoff: Space & Room, Inventory and Money a
 - While I am on these, please leave `public/launch-guide.js`, `engine/parts/` and `server/practice-store.mjs` to me, and tell me what you need from the engine. Builds 124 and 125 changed nine engine parts while I was working on the same files.
 
 **Checks.** New: `tests/one-room-list.test.mjs` (6). The seven tests the change moved are updated. Walk status is in the build's release note.
+
+### December 7 · Opening Inventory custom product default
+
+- Branch: chatgpt/inventory-own-product, based on Build 126 at 55080ec.
+- Build 127 changes the Inventory screen and its asset cache versions. The engine and storage contract stay with Claude.
+- The founder can add her own product by name. The form, saved row and edit sheet reuse the existing unbranded skincare illustration. Room gear remains selectable.
+- Checked 738 unit tests and the custom-product browser walk at 320, 375 and 1280 px, including switching to gear, saving, reloading, and editing.
+- The broader approved Inventory sheet redesign and Claude’s Today work are separate.

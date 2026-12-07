@@ -4,11 +4,15 @@
   const {esc,button}=ui;
   const summary=()=>ui.G.selectInventorySummary(ui.guide());
   function groupName(key){return key==='gear'?'Treatment Room Gear':'Facial Products';}
+  const productThumb='<img class="oi-product-thumb" src="/images/candle-01/illustrations/skincare.webp" width="40" height="40" alt="">';
+  function ownProduct(item){
+    return item.group==='products' && (item.id.startsWith('custom:') || item.id.startsWith('vision:my:'));
+  }
   function line(i){
     const have=i.hasItem, status=i.provided?'Provided by suite':have?'Owned':i.place;
     const location=have?[i.onHand===null?'Qty to confirm':'Qty '+i.onHand,i.place].filter(Boolean).join(' · '):'';
     return '<button type="button" class="oi-row" data-cx="openingItem" data-id="'+esc(i.id)+'">'+
-      '<span class="oi-check" aria-hidden="true" data-have="'+have+'">'+(have?'✓':'')+'</span>'+
+      (ownProduct(i)?productThumb:'<span class="oi-check" aria-hidden="true" data-have="'+have+'">'+(have?'✓':'')+'</span>')+
       '<span><strong>'+esc(i.name)+'</strong>'+(location?'<small>'+esc(status)+' · '+esc(location)+'</small>':'')+'</span>'+
       (have?'':'<span class="oi-where" data-status="'+esc(i.status)+'">'+esc(status)+'</span>')+'</button>';
   }
@@ -22,7 +26,7 @@
     if(!s)return '<p>Open your launch plan to see your essentials.</p>';
     return s.groups.map(group=>'<section class="oi-group"><header><h3>'+groupName(group.group)+'</h3></header>'+
         (groupRows(group)||(group.group==='products'?'<p>Choose your opening products in Services.</p>'+button('Open Services','openingServices'):'<p>No room gear selected.</p>'))+'</section>').join('')+
-      button('Add an item','openingCustom');
+      button('Add my own product','openingCustom');
   }
   ui.actions.todayInventory=()=>{
     ui.host.openInventory();
@@ -47,7 +51,7 @@
   }
   function openItem(id){
     const g=ui.host.openInventory(), s=ui.G.selectInventorySummary(g);
-    const item=id?s?.items.find(x=>x.id===id):{hasItem:true,status:'at_home',whereStatus:'at_home',group:'gear'};
+    const item=id?s?.items.find(x=>x.id===id):{hasItem:true,status:'at_home',whereStatus:'at_home',group:'products'};
     if(!item)return;
     const canWrite=ui.host.canWrite(), incoming=['ordered','arriving_today'].includes(item.status);
     const supplied=!!item.provided, suite=g.spaces.items.find(x=>x.picked);
@@ -56,8 +60,9 @@
     const places=[['at_home','At home'],['in_suite',suite?.name?'In '+suite.name:'In my suite']];
     const previousSuite=item.suiteId && item.whereStatus==='in_suite' && item.suiteId!==suite?.id;
     if(previousSuite)places.push(['previous',item.place]);
+    const preview=(!id || ownProduct(item))?'<div class="oi-product-preview" data-oi-preview>'+productThumb+'</div>':'';
     const identity=id?'':ui.field('Item name','name','','type="text" required maxlength="100"')+
-      ui.select('List','group',[['gear',groupName('gear')],['products',groupName('products')]],'gear');
+      ui.select('List','group',[['products',groupName('products')],['gear',groupName('gear')]],item.group);
     const possession=fixed?'<p>'+esc(supplied?'Provided by '+item.provided.label:'I own this')+'</p>':
       ui.chips('Do you have it?','have',[['yes','I own this'],['no',incoming?'Still on order':'Still need']],item.hasItem?'yes':'no');
     const quantity=ui.field(incoming?'Quantity received':'How many?','qty',item.quantity || 1,'type="number" min="1" max="9999" step="1" inputmode="numeric" required');
@@ -71,13 +76,15 @@
       ui.field('Supplier lead time (days)','lead',item.leadDays || '','type="number" min="1" max="9999" step="1"')+'</div>'+
       (item.neededFor?.length?'<p>Needed for '+item.neededFor.map(esc).join(' · ')+'</p>':'')+
       (canWrite && item.whereStatus==='still_need' && item.confirmedPrice===null && !item.paid?button('Remove from opening','openingRemove',id):'')+'</details>';
-    const sheet=ui.sheet(id?item.name:'Add an item','<form class="oi-form">'+identity+possession+
+    const sheet=ui.sheet(id?item.name:'Add an item','<form class="oi-form">'+preview+identity+possession+
       '<div data-oi-held>'+quantity+location+'</div>'+details+
       (canWrite?'<button class="cx-button primary wide" type="submit">'+(id?'Save item':'Add item')+'</button>':'')+'</form>');
     const form=sheet.querySelector('form'), fields=form.elements;
     const hasItem=()=>fixed || fields.have.value==='yes';
     function sync(){
       const have=hasItem(), group=fields.group?.value || item.group;
+      const previewBox=form.querySelector('[data-oi-preview]');
+      if(previewBox)previewBox.hidden=group!=='products';
       form.querySelector('[data-oi-held]').hidden=!have;
       fields.qty.disabled=!have;
       form.querySelector('[data-oi-product]').hidden=group!=='products';
