@@ -77,3 +77,5 @@ html[data-tab=today] .c-top > :not(#saved){display:none}
 .fu-log{border-top:1px solid #ded5ca;padding:7px 0}
 
 .th-home{grid-template-rows:none;grid-auto-rows:max-content}.fu-week[aria-label]{line-height:1.2}.fu-log p{overflow-wrap:anywhere}
+
+.th-strip{flex-wrap:wrap}.th-strip .th-launch-date{flex:0 0 100%;padding:4px 0;min-height:32px;text-align:left;color:#694456;border:0;background:none;font:500 13px/1.3 var(--sans,sans-serif)}

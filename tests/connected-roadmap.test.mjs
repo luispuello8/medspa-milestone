@@ -458,3 +458,12 @@ test('a plan with none of this is read exactly as before, and writing nothing ch
   assert.deepEqual(g.parts.errors, []);
   assert.equal(g.roadmap.empty, false); assert.equal(g.roadmap.complete, false);
 });
+
+test('quoted lead time works backwards to an actionable prerequisite and follows a changed launch date', () => {
+  const plan = G.setWaitDays(begin(), K, 'step:biz-register', 21);
+  const g = guide(plan);
+  assert.equal(item(g, 'step:biz-name').latestStart, G.addDays(OPENING, -21));
+  const moved = G.setBlank(plan, K, 'opening_date', G.addDays(OPENING, 7));
+  assert.equal(item(guide(moved), 'step:biz-name').latestStart, G.addDays(OPENING, -14));
+  assert.equal(item(g, 'step:biz-name').due, '');
+});

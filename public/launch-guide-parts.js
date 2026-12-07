@@ -1298,6 +1298,39 @@
       else if (notStarted.length && daysLeft < limits.tightDays) Object.assign(f, { status: 'tight', reason: 'waits', message: waitsMessage });
       else Object.assign(f, { status: 'reachable', message: copy.reachable });
     }
+    // Work back from opening through applicable dependencies. Only use the founder's quoted
+    // lead times. The result is a latest possible start with known waits, not a promise.
+    if (opening && daysLeft >= 0) {
+      const remaining = items.filter(i => i.required && live(i));
+      const remainingIds = new Set(remaining.map(i => i.id));
+      const children = new Map(remaining.map(i => [i.id, []]));
+      remaining.forEach(i => afterOf(i).filter(p => remainingIds.has(p.id)).forEach(p => children.get(p.id).push(i)));
+      const latest = new Map();
+      const latestStart = (i, path) => {
+        if (latest.has(i.id)) return latest.get(i.id);
+        if (path.has(i.id)) return null;
+        const branch = new Set(path).add(i.id);
+        const starts = children.get(i.id).map(child => latestStart(child, branch));
+        if (starts.includes(null)) return null;
+        const finish = [opening, i.due || opening, ...starts].sort()[0];
+        const start = t.addDays(finish, -(i.wait?.toldDays || 0));
+        latest.set(i.id, start);
+        return start;
+      };
+      remaining.forEach(i => {
+        const start = latestStart(i, new Set());
+        if (start && start < opening) i.latestStart = start;
+      });
+      const urgent = remaining.filter(i => i.latestStart && i.state === 'open' && !i.waitsOn.length)
+        .sort((a, b) => a.latestStart.localeCompare(b.latestStart) || a.rank - b.rank)[0];
+      if (urgent) f.startBy = { id: urgent.id, title: urgent.title, date: urgent.latestStart };
+      const slipping = remaining.find(i => i.latestStart && (i.wait?.startedOn || asOf) > i.latestStart);
+      if (slipping && f.status !== 'not-reachable') {
+        f.status = 'tight';
+        f.reason = 'lead-time';
+        f.message = 'The timing you entered for “' + slipping.title + '” puts your opening date at risk.';
+      }
+    }
     guide.feasibility = f;
   }
   function lower(text) { const s = String(text || ''); return s.charAt(0).toLowerCase() + s.slice(1); }

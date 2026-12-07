@@ -52,6 +52,17 @@ async function check(browser, width, f) {
     await page.getByRole('button',{name:'Save follow-up'}).click();
     await nav('today');await page.reload();
     assert.match(await page.locator('.fu-card').innerText(),/Suite A/);
+    const dateControl=page.locator('.th-launch-date');
+    await dateControl.click();
+    await page.locator('input[name=date]').fill('');
+    await page.getByRole('button',{name:'Save date',exact:true}).click();
+    assert.match(await dateControl.innerText(),/Optional/);
+    await dateControl.click();
+    await page.locator('input[name=date]').fill('2027-03-11');
+    await page.getByRole('button',{name:'Save date',exact:true}).click();
+    await page.reload();
+    assert.match(await dateControl.innerText(),/Mar 11, 2027/);
+    assert.match(await page.locator('.fu-card').innerText(),/Suite A/);
     const before=await page.evaluate(()=>MMCompanionHost.guide());
     assert.equal(before.money.expenses['cost:rent'].amount,1450);
     assert.equal(before.money.expenses['cost:laundry'].amount,0);

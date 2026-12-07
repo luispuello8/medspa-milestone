@@ -22,8 +22,10 @@
   });
   function statusStrip(g, greeting) {
     const name = ui.host.firstName().trim();
+    const start = g.feasibility?.startBy;
+    const timing = start ? '<button type="button" class="th-launch-date" data-act="week-item" data-v="'+esc(start.id)+'">'+esc(start.title)+(start.date < g.asOf ? ' · Review timing for ' : ' · Start by ')+esc(ui.date(start.date))+'</button>' : '';
     return '<header class="th-strip"><div><a class="th-brand" href="/" aria-label="Medspa Milestone home"><img src="/images/medspa-milestone-header.png" alt=""><span>Medspa Milestone</span></a><h1>'+esc(greeting)+(name?', <em>'+esc(name)+'</em>':'')+'</h1></div>'+
-      '<div class="th-tools">'+(ui.searchButton?ui.searchButton():'')+ui.profileMenu(g)+'</div></header>';
+      '<div class="th-tools">'+(ui.searchButton?ui.searchButton():'')+ui.profileMenu(g)+'</div><button type="button" class="th-launch-date" data-cx="date">'+(g.openingDate?'Launch date · '+esc(ui.date(g.openingDate)):'Add launch date · Optional')+'</button>'+timing+'</header>';
   }
   const staircase = g => ui.homeStairs(g);
   function scheduledRow(item, events) {
