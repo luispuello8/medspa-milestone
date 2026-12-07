@@ -2260,6 +2260,17 @@
     t.arr(k.compliance).forEach(x => { compDef[x.id] = x; });
     const nameOf = id => { const s = t.arr(k.services).find(x => x.id === id); return s ? s.name : id; };
 
+    // The Today binder follows only approved offerings. Roadmap credentials keep their own applicability.
+    const menu = guide.vision;
+    const approved = menu.myMenu.locked ? menu.offerings.filter(o => o.kind !== 'bundle' && o.status === 'ready' && !o.missing) : [];
+    const serviceIds = new Set(approved.map(o => o.service)), visitIds = new Set(approved.map(o => o.visit));
+    const rules = approved.length ? t.arr(k.safety).filter(rule =>
+      t.evaluate(rule.appliesWhen, c.facts) && (rule.suite || t.arr(rule.services).some(s => serviceIds.has(s)) ||
+      t.arr(rule.visitTriggers).some(v => visitIds.has(v)))).map(rule => ({
+        id: rule.id, title: rule.title, note: rule.note, phase: rule.phase, source: rule.source,
+        checked: checks[rule.id] === c.asOf
+      })) : [];
+    const binder = { locked: !menu.myMenu.locked, rules, checked: rules.filter(r => r.checked).length };
     const items = [];
     /* 1. Requirements the engine already applies to her. */
     t.arr(guide.comply).forEach(row => {
@@ -2302,7 +2313,7 @@
     const forServices = items.filter(i => i.services.length && !i.phase);
     const all = tally(items), generalCard = Object.assign({ label: cfg.general || '', items: general }, tally(general));
     const role = c.facts.answers.role, status = t.obj(cfg.habitStatus);
-    guide.safety = { banner: cfg.banner || '', count: services.filter(card => card.items.length).length, total: all.total, open: all.open, done: all.done,
+    guide.safety = { binder, banner: cfg.banner || '', count: services.filter(card => card.items.length).length, total: all.total, open: all.open, done: all.done,
       // 'none' until she opens with a service. Nothing is locked: what every practice needs is given either way.
       state: opening.length ? 'ready' : 'none', pick: opening.length ? '' : cfg.pick || '',
       kicker: cfg.kicker || '', role: LICENSED.indexOf(role) >= 0 ? t.obj(t.obj(G.profileOptions).role)[role] || '' : '',
@@ -3120,7 +3131,8 @@
     // Service Safety
     const safety = t.obj(guide.safety), creds = t.obj(safety.credentials), seen = new Set();
     const safetyItem = (item, where, image) => {
-      if (!item || !item.id || seen.has(item.id)) return; seen.add(item.id);
+      if (!item || !item.id || seen.has(item.id)) return;
+      if (item.from === 'research' && !safety.binder.rules.some(r => r.id === item.id)) return; seen.add(item.id);
       const title = item.kind === 'scope' ? fill(copy.scopeTitle, { title: item.title }) : item.title;
       push({ id: 'safety:' + item.id, kind: 'safety', chapter: 'safety', path: [chapter('safety').label, where], title: title,
         preview: item.note || '', image: image || art.safety || '', scope: item.kind === 'scope' ? item.note || '' : '', inPlan: true,
@@ -3889,7 +3901,7 @@
 
   function read(c, guide, t) {
     const queue = queueOf(guide, t, c.k), deliveries = deliveriesOf(guide, t, c.k);
-    guide.today = { queue: queue, choices: choicesOf(guide, queue, t), size: SIZE,
+    guide.today = { portals: t.obj(t.obj(c.ext.today).portals), queue: queue, choices: choicesOf(guide, queue, t), size: SIZE,
       deliveries: { expected: deliveries.expected.map(d => d.need), ordered: deliveries.ordered, received: deliveries.received },
       shortcuts: shortcutsOf(guide, t, deliveries), dated: datedOf(guide, t, deliveries),
       flexible: t.arr(t.obj(guide.desk).steps).filter(i => live(i) && !i.due).map(i => itemCard(i, i.state === 'waiting' ? 'waiting' : 'this-week')) };
@@ -4004,6 +4016,25 @@
     };
   }
 
-  G.extend({ id: 'today', needs: ['roadmap', 'desk', 'room', 'safety', 'candles', 'calendar'], gives: ['today'], read: read, functions: { todayCards: todayCards, todayCard: todayCard, todayEmber: todayEmber, todayAgenda: todayAgenda, journeyChapter: journeyChapter } });
+  function portalUrl(value) {
+    if(typeof value!=='string' || value.length>350)return '';
+    try {
+      const url=new URL(value);
+      return url.protocol==='https:' && !url.username && !url.password && !url.search && !url.hash ? url.href : '';
+    } catch {return '';}
+  }
+  function clean(raw,t) {
+    const portals={};
+    for(const [id,value] of Object.entries(t.obj(raw.portals)).slice(0,50)){
+      if(/^brand:[a-z0-9-]+$/.test(id) && portalUrl(value))portals[id]=portalUrl(value);
+    }
+    return Object.keys(portals).length?{portals}:null;
+  }
+  G.extend({ id: 'today', needs: ['roadmap', 'desk', 'room', 'safety', 'candles', 'calendar'], gives: ['today'], read: read, clean, share:()=>null,
+    commands:{saveSupplierPortal(ctx,id,value){
+      if(!ctx.knowledge.brands.some(b=>b.id===id) || (value && !portalUrl(value)))return;
+      const portals=ctx.slice.portals || (ctx.slice.portals={});
+      if(value)portals[id]=portalUrl(value);else delete portals[id];
+    }}, functions: { todayCards: todayCards, todayCard: todayCard, todayEmber: todayEmber, todayAgenda: todayAgenda, journeyChapter: journeyChapter } });
 });
 })(typeof globalThis === 'object' ? globalThis : this);

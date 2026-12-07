@@ -114,6 +114,17 @@
     t.arr(k.compliance).forEach(x => { compDef[x.id] = x; });
     const nameOf = id => { const s = t.arr(k.services).find(x => x.id === id); return s ? s.name : id; };
 
+    // The Today binder follows only approved offerings. Roadmap credentials keep their own applicability.
+    const menu = guide.vision;
+    const approved = menu.myMenu.locked ? menu.offerings.filter(o => o.kind !== 'bundle' && o.status === 'ready' && !o.missing) : [];
+    const serviceIds = new Set(approved.map(o => o.service)), visitIds = new Set(approved.map(o => o.visit));
+    const rules = approved.length ? t.arr(k.safety).filter(rule =>
+      t.evaluate(rule.appliesWhen, c.facts) && (rule.suite || t.arr(rule.services).some(s => serviceIds.has(s)) ||
+      t.arr(rule.visitTriggers).some(v => visitIds.has(v)))).map(rule => ({
+        id: rule.id, title: rule.title, note: rule.note, phase: rule.phase, source: rule.source,
+        checked: checks[rule.id] === c.asOf
+      })) : [];
+    const binder = { locked: !menu.myMenu.locked, rules, checked: rules.filter(r => r.checked).length };
     const items = [];
     /* 1. Requirements the engine already applies to her. */
     t.arr(guide.comply).forEach(row => {
@@ -156,7 +167,7 @@
     const forServices = items.filter(i => i.services.length && !i.phase);
     const all = tally(items), generalCard = Object.assign({ label: cfg.general || '', items: general }, tally(general));
     const role = c.facts.answers.role, status = t.obj(cfg.habitStatus);
-    guide.safety = { banner: cfg.banner || '', count: services.filter(card => card.items.length).length, total: all.total, open: all.open, done: all.done,
+    guide.safety = { binder, banner: cfg.banner || '', count: services.filter(card => card.items.length).length, total: all.total, open: all.open, done: all.done,
       // 'none' until she opens with a service. Nothing is locked: what every practice needs is given either way.
       state: opening.length ? 'ready' : 'none', pick: opening.length ? '' : cfg.pick || '',
       kicker: cfg.kicker || '', role: LICENSED.indexOf(role) >= 0 ? t.obj(t.obj(G.profileOptions).role)[role] || '' : '',

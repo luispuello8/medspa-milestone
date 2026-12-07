@@ -454,3 +454,5 @@ One follow-up is one answer she is owed by one party. Its key is the task id, or
 G.milestoneTaskGuide(guide, id) returns the questions and applicable opening-menu picks for a step, decision or compliance record, using its stable ID. The six Space & Room steps retain their saved context.
 
 G.lockedTaskContext(guide) reads confirmed opening-menu and Vision picks. G.taskConfirmation(guide, id) returns saved answers for an explicitly confirmable step. Confirmation writes through the existing step and note APIs.
+
+G.saveSupplierPortal(plan, K, brandId, url) records a supplier’s HTTPS sign-in page in `plan.ext.today`. Shared-plan exports omit these links. Today reads daily checks from `guide.safety.binder` for the sealed menu.

@@ -1907,7 +1907,15 @@
       if (next.status === 'received') { if (!isDate(next.receivedOn) || next.receivedOn > asOf) next.receivedOn = asOf; if (!isDate(next.orderedOn)) next.orderedOn = next.receivedOn; }
       else delete next.receivedOn;
       var clean = cleanBuy(next); if (!clean) return;
-      p.buy[needId] = clean; if (from !== clean.status) note(p, asOf, 'buy', needId, from, clean.status);
+      p.buy[needId] = clean;
+      if (clean.status === 'ordered' || clean.status === 'received') {
+        arr(knowledge.steps).forEach(function (step) {
+          var assist = step.assist;
+          if (!assist || assist.need !== needId || (assist.stage !== 'order' && !(assist.stage === 'receive' && clean.status === 'received'))) return;
+          if (!obj(p.steps[step.id]).done) p.steps[step.id] = Object.assign({}, p.steps[step.id], { done: true, date: assist.stage === 'order' ? clean.orderedOn : clean.receivedOn });
+        });
+      }
+      if (from !== clean.status) note(p, asOf, 'buy', needId, from, clean.status);
     });
   }
   /* Research has arrived for something she planned on her own. Her entry is never moved or replaced for her:

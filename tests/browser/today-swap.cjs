@@ -139,7 +139,7 @@ async function swapWalk(browser, width, f, seen) {
     card = await page.text(page.card());
     assert.match(card, /^2 of 3 Your pick/, 'after reload, still her pick in slot 2');
     assert.match(card, /Ask what the rent includes/);
-    assert.doesNotMatch(card, /added to Today/, 'the confirmation is for the moment of the swap');
+    assert.match(card, /Undo/, 'the confirmation is for the moment of the swap');
     const g = await page.g();
     const delivery = g.calendar.events.find(e => e.kind === 'delivery' && e.ref === 'skincare');
     assert.ok(delivery && delivery.date === f.D, 'the delivery is still on its calendar date');
@@ -149,6 +149,64 @@ async function swapWalk(browser, width, f, seen) {
     say('After reload: ' + card + ' · calendar: Delivery: Circadia on ' + delivery.date);
     assert.deepEqual(page.errors, []);
   } finally { await page.close(); }
+}
+
+async function homeDrawers(browser,width,f) {
+  let plan=f.G.setSpace(ruby(f),'s1',{picked:true});
+  plan=f.G.pinStep(plan,f.K,'step:sup-list',f.D);
+  const page=await open(browser,width,f,plan);
+  const top=()=>page.locator('.c-layer.is-open').last();
+  const close=async()=>{await top().getByRole('button',{name:'Close',exact:true}).first().click();await page.waitForTimeout(350);};
+  const shot=async name=>{if(shots)await page.screenshot({path:path.join(shots,name+'-'+width+'.png')});};
+  try {
+    await page.locator('[data-cx=todaySafety]').click();
+    assert.match(await top().innerText(),/Seal My Menu/);await close();
+    await page.locator('nav [data-v=myMenu]').click();
+    await page.locator('[data-tm="menu-done"],[data-v-action="menu-done"]').last().click();
+    await page.waitForTimeout(600);
+    assert.equal((await page.g()).safety.binder.locked,false);
+    await page.reload();await page.locator('nav [data-v=today]').click();await page.toSlot(2);
+    await shot('today');await page.locator('[data-cx=todaySafety]').click();
+    assert(!/sharps|needle/i.test(await top().innerText()));
+    await top().locator('[data-cx=todayRule]').first().click();await close();
+    await page.locator('[data-cx=todayWeek]').click();
+    assert.equal(await top().locator('h3').count(),8);
+    assert.match(await top().innerText(),/Flexible this week/i);await shot('week');
+    await top().getByRole('button',{name:'Log reply'}).click();
+    await top().locator('[name=answer]').fill('Maria confirmed the sink is included in Suite A rent.');
+    await top().locator('summary').filter({hasText:'Update confirmed terms'}).click();
+    await top().locator('[name=rent]').fill('1475');
+    await top().getByRole('button',{name:'Save reply'}).click();
+    await page.locator('[data-day-sheet=week]').waitFor();
+    assert.match(await top().innerText(),/Flexible this week/i);
+    assert.equal(await top().getByRole('button',{name:'Log reply'}).count(),0);await close();
+    await page.locator('[data-cx=todayDay][data-id="'+f.D+'"]').click();
+    assert.match(await top().innerText(),/Check Circadia delivery/);await shot('day');
+    await top().getByRole('button',{name:'Mark received'}).click();
+    assert.equal(await top().getByRole('button',{name:'Mark received'}).count(),0);await close();
+    await page.locator('[data-cx=todayInventory]').click();await top().getByRole('button',{name:'Edit',exact:true}).click();
+    await top().locator('[name=qty]').fill('3');await top().locator('[name=expiry]').fill('2028-01-01');
+    await top().getByRole('button',{name:'Save shelf item'}).click();await page.waitForTimeout(350);await close();
+    const before=await page.g();
+    assert.equal(before.money.expenses['cost:rent'].amount,1475);
+    assert.equal(before.money.expenses['cost:rent'].fromSpace.label,'Suite A');
+    await page.reload();await page.locator('nav [data-v=today]').click();
+    const after=await page.g();
+    assert.deepEqual(after.money,before.money);assert.deepEqual(after.roadmap.callbacks,before.roadmap.callbacks);
+    assert.equal(after.safety.binder.checked,1);
+    assert(after.roadmap.items.find(i=>i.id==='step:sup-receive').done);
+    await page.locator('[data-cx=todayInventory]').click();assert.match(await top().innerText(),/3 on hand.*2028/);await close();
+    await page.locator('.th-strip .th-profile summary').click();await page.locator('.th-strip [data-cx=decisionLog]').click();
+    assert.match(await top().innerText(),/Maria confirmed the sink/);await shot('decision-log');await close();
+    await page.locator('nav [data-v=myMenu]').click();
+    await page.locator('[data-v-action="menu-unlock"]').first().click();
+    await page.evaluate(()=>MMCompanionHost.change(p=>MMGuide.setOffering(p,MMGuideKnowledge,{name:'Dermaplaning',kind:'treatment',service:'skin',visit:'trt:dermaplaning',minutes:45,amount:95,status:'ready'},MMCompanionHost.today())));
+    await page.locator('[data-v-action="menu-done"]').last().click();await page.waitForTimeout(350);
+    await page.reload();await page.locator('nav [data-v=today]').click();
+    await page.locator('[data-cx=todaySafety]').click();
+    assert.match(await top().innerText(),/sharps/i);assert(!/syringe/i.test(await top().innerText()));
+    assert.deepEqual(page.errors,[]);
+  } finally {await page.close();}
 }
 
 async function received(browser, width, f) {
@@ -231,7 +289,7 @@ async function narrow(browser, f) {
   try {
     for (const width of [375, 1280]) {
       await swapWalk(browser, width, f, seen);
-      await received(browser, width, f);
+      await homeDrawers(browser,width,f); await received(browser, width, f);
       await oneTask(browser, width, f);
       await addFromMilestone(browser, width, f);
       console.log(width + 'px Today swap passed');

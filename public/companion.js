@@ -1847,18 +1847,24 @@
     keep: function (key, value) {
       if (typeof key !== 'string' || !/^[a-z][a-z0-9:_-]{0,40}$/.test(key)) return;
       if (value === undefined || value === null || value === '') delete ui.kept[key];
-      else if (Object.keys(ui.kept).length < 40 || key in ui.kept) ui.kept[key] = typeof value === 'number' || typeof value === 'boolean' ? value : String(value).slice(0, key === 'menu:order' ? 6000 : key === 'today:cards' ? 800 : 120); /* her menu order is a list of ids, longer than a note; Today's picks are three refs */
+      else if (Object.keys(ui.kept).length < 40 || key in ui.kept) ui.kept[key] = typeof value === 'number' || typeof value === 'boolean' ? value : String(value).slice(0, key === 'menu:order' ? 6000 : key === 'today:undo' ? 1600 : key === 'today:cards' ? 800 : 120); /* her menu order is a list of ids, longer than a note; Today's picks are three refs */
       saveUi();
     },
     recall: function (key) { return Object.prototype.hasOwnProperty.call(ui.kept, key) ? ui.kept[key] : ''; },
     /* Today's "Mark received" (Build 120): the same record as the item sheet's "It arrived": the purchase is received
        today and joins her practice's equipment and supplies. Returns false when nothing changed. */
     markReceived: function (needId) {
-      if (outdated() || !needOf(guide(), needId)) return false;
+      var need = needOf(guide(), needId);
+      if (outdated() || !need || need.state !== 'ordered' || state.inventory.length >= 300) return false;
       var before = state.guide;
       state.guide = G.setBuy(state.guide, GK, needId, { status: 'received', receivedOn: today() }, today());
       if (state.guide === before) return false;
       toInventory(needOf(guide(), needId)); save(true); return true;
+    },
+    shelf: function () { return INV.normalize(state.inventory); },
+    saveShelfItem: function (id, qty, expiry) {
+      if (outdated() || !Number.isInteger(qty) || qty < 0 || qty > 9999 || (expiry && !G.isDate(expiry))) return false;
+      state.inventory = INV.update(state.inventory, id, {qty: qty, expiry: expiry}); save(true); return true;
     },
     inventory: function () { var stock = INV ? INV.summary(state.inventory) : { count: 0, low: [] }; return { count: stock.count || 0, low: (stock.low || []).length }; },
     openFlow: function (label, tag, reuseEntry) { return openLayer('flow', label, flowShell(tag || '', 0, 0), '', reuseEntry); },

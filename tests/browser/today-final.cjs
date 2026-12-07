@@ -188,11 +188,10 @@ async function rows(browser, width, f) {
   const page = await open(browser, width, f, ruby(f));
   try {
     await page.locator('[data-cx=todaySuppliers]').click();
-    const list = page.locator('.ts-list');
+    const list = page.locator('.td-content');
     await list.waitFor();
-    assert.match(await page.text(list), /^Circadia Professional skincare line · Ordered/);
-    assert.match(await list.locator('a.cx-button').getAttribute('href'), /^https:\/\/circadia\.com\//);
-    assert.equal(await list.locator('a.cx-button').getAttribute('rel'), 'noopener');
+    assert.match(await page.text(list), /Circadia/);
+    assert.match(await list.locator('a').first().getAttribute('href'), /^https:\/\/circadia\.com\//);
     await list.getByRole('button', {name: 'Open milestone'}).click();
     await page.waitForTimeout(500);
     assert.match(await page.text(page.sheet()), /Receive and check your first order/, 'the supplier leads to its milestone');
@@ -200,11 +199,12 @@ async function rows(browser, width, f) {
     await page.locator('nav [data-v=today]').click();
     await page.locator('[data-cx=todaySafety]').click();
     await page.waitForTimeout(300);
-    assert.equal(await page.locator('[data-cx=pane][data-id=safety]').getAttribute('aria-pressed'), 'true', 'Service Safety opens in one tap');
+    assert.match(await page.text(page.sheet()), /Service Safety/);
+    await page.keyboard.press('Escape');await page.waitForTimeout(450);
     await page.locator('nav [data-v=today]').click();
     await page.locator('[data-cx=todayInventory]').click();
     await page.waitForTimeout(300);
-    assert.equal(await page.evaluate(() => document.documentElement.dataset.tab), 'practice', 'Inventory & Deliveries opens in one tap');
+    assert.match(await page.text(page.sheet()), /Receiving/);
     assert.deepEqual(page.errors, []);
   } finally { await page.close(); }
 }

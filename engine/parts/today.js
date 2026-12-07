@@ -187,7 +187,7 @@
 
   function read(c, guide, t) {
     const queue = queueOf(guide, t, c.k), deliveries = deliveriesOf(guide, t, c.k);
-    guide.today = { queue: queue, choices: choicesOf(guide, queue, t), size: SIZE,
+    guide.today = { portals: t.obj(t.obj(c.ext.today).portals), queue: queue, choices: choicesOf(guide, queue, t), size: SIZE,
       deliveries: { expected: deliveries.expected.map(d => d.need), ordered: deliveries.ordered, received: deliveries.received },
       shortcuts: shortcutsOf(guide, t, deliveries), dated: datedOf(guide, t, deliveries),
       flexible: t.arr(t.obj(guide.desk).steps).filter(i => live(i) && !i.due).map(i => itemCard(i, i.state === 'waiting' ? 'waiting' : 'this-week')) };
@@ -302,5 +302,24 @@
     };
   }
 
-  G.extend({ id: 'today', needs: ['roadmap', 'desk', 'room', 'safety', 'candles', 'calendar'], gives: ['today'], read: read, functions: { todayCards: todayCards, todayCard: todayCard, todayEmber: todayEmber, todayAgenda: todayAgenda, journeyChapter: journeyChapter } });
+  function portalUrl(value) {
+    if(typeof value!=='string' || value.length>350)return '';
+    try {
+      const url=new URL(value);
+      return url.protocol==='https:' && !url.username && !url.password && !url.search && !url.hash ? url.href : '';
+    } catch {return '';}
+  }
+  function clean(raw,t) {
+    const portals={};
+    for(const [id,value] of Object.entries(t.obj(raw.portals)).slice(0,50)){
+      if(/^brand:[a-z0-9-]+$/.test(id) && portalUrl(value))portals[id]=portalUrl(value);
+    }
+    return Object.keys(portals).length?{portals}:null;
+  }
+  G.extend({ id: 'today', needs: ['roadmap', 'desk', 'room', 'safety', 'candles', 'calendar'], gives: ['today'], read: read, clean, share:()=>null,
+    commands:{saveSupplierPortal(ctx,id,value){
+      if(!ctx.knowledge.brands.some(b=>b.id===id) || (value && !portalUrl(value)))return;
+      const portals=ctx.slice.portals || (ctx.slice.portals={});
+      if(value)portals[id]=portalUrl(value);else delete portals[id];
+    }}, functions: { todayCards: todayCards, todayCard: todayCard, todayEmber: todayEmber, todayAgenda: todayAgenda, journeyChapter: journeyChapter } });
 });

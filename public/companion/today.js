@@ -9,7 +9,7 @@
     return '<details class="th-profile"><summary aria-label="Profile menu">'+portrait+'</summary>'+
       '<div class="th-profile-list"><button data-cx="foundation">My Profile <small>'+g.foundation.answered+'/'+g.foundation.total+'</small></button>'+
       '<button data-cx="decisionLog">My Decision Log <small>PDF</small></button>'+
-      '<button data-cx="blueprint" aria-label="Preview your Launch Blueprint">Launch Blueprint <small>PDF</small></button></div></details>';
+      '<button data-cx="blueprint" aria-label="Preview your Launch Blueprint">My Opening Plan <small>PDF</small></button></div></details>';
   };
   document.addEventListener('click', event => {
     for(const menu of document.querySelectorAll('.th-profile[open]')){
@@ -44,7 +44,7 @@
   const staircase = g => ui.homeStairs(g, ui.host.recall('home:view')||'');
   const blueprintStrip = g => {
     const ready=g.homeJourney.lit===7;
-    return '<section class="th-blueprint '+(ready?'ready':'')+'"><div><h2>Your Launch Blueprint (PDF)</h2><p>'+(ready?'Your seven launch chapters are lit':'Auto-builds as your candles light')+'</p></div><button data-cx="blueprint" aria-label="Preview your Launch Blueprint">'+(ready?'Preview your Blueprint →':'Preview →')+'</button></section>';
+    return '<section class="th-blueprint '+(ready?'ready':'')+'"><div><h2>My Opening Plan (PDF)</h2><p>'+(ready?'Your seven launch chapters are lit':'Auto-builds as your candles light')+'</p></div><button data-cx="blueprint" aria-label="Preview your Launch Blueprint">'+(ready?'Preview your Blueprint →':'Preview →')+'</button></section>';
   };
   function scheduledRow(item, events) {
     const event = events.find(e=>e.ref===item.id && (e.kind==='week'||e.kind==='task'));
@@ -149,7 +149,7 @@
     const stock=s.inventory.text||(inv.count?inv.count+' '+(inv.count===1?'item':'items')+' in your practice':'What you have and what is on its way');
     return '<nav class="tc-rows" aria-label="Shortcuts">'+row('todayInventory','box','Inventory & Deliveries',stock,'tc-inventory')+
       row('todaySuppliers','link','My suppliers',s.suppliers.text||'The brands you choose appear here')+
-      row('todaySafety','shield','Service Safety',s.safety.text,'tc-safety')+'</nav>';
+      row('todaySafety','shield','Service Safety',g.safety.binder.locked?'Seal My Menu to unlock your custom safety rules':g.safety.binder.checked+' of '+g.safety.binder.rules.length+' checked today','tc-safety')+'</nav>';
   }
   /* The week, slim, above the five tabs. View week lists what is dated or planned for these seven days. */
   const short=d=>ui.host.fmt(d,'short');
@@ -183,8 +183,10 @@
       const items=agenda.days.length?agenda.days[0].items:[];
       return items.length?list(items):'<p class="td-empty">Nothing scheduled for this day. <button type="button" class="td-link" data-day-act="week">View week</button></p>';
     }
-    const days=agenda.days.filter(d=>d.items.length).map(d=>'<section><h3>'+esc(shortDay(d.date))+(d.today?' · Today':'')+'</h3>'+list(d.items)+'</section>').join('');
-    const flexible=agenda.flexible.length?'<section><h3>Flexible this week</h3>'+list(agenda.flexible)+'</section>':'';
+    const days=agenda.days.map(d=>'<section><h3>'+esc(shortDay(d.date))+(d.today?' · Today':'')+'</h3>'+(d.items.length?list(d.items):'<p class="td-empty">Nothing scheduled</p>')+'</section>').join('');
+    const picks=g.recommended.filter(i=>!i.week && !i.due && !i.done && !i.waitsOn.length);
+    const flexible='<section><h3>Flexible this week</h3>'+(agenda.flexible.length?list(agenda.flexible):'<p>No flexible tasks yet.</p>')+
+      (picks.length?'<details><summary>Add a task to this week</summary>'+picks.map(i=>'<p>'+esc(i.title)+' <button type="button" class="cx-button" data-day-act="pin" data-key="'+esc(i.id)+'">+ This week</button></p>').join('')+'</details>':'')+'</section>';
     return (days||flexible?days+flexible:'<p class="td-empty">Nothing scheduled this week yet.</p>')+
       '<div class="td-foot"><button type="button" class="td-link" data-act="week-plan">Plan my week</button><button type="button" class="td-link" data-act="week-calendar">All dates</button></div>';
   }
@@ -195,6 +197,14 @@
     sheet.addEventListener('click',event=>{
       const b=event.target.closest('[data-day-act]');if(!b||sheet._leaving)return;
       const act=b.dataset.dayAct, key=b.dataset.key, target=b.dataset.target;
+      if(act==='pin'){
+        const g=ui.guide();
+        if(ui.host.canWrite() && g.recommended.some(i=>i.id===key&&!i.week&&!i.due&&!i.done&&!i.waitsOn.length)){
+          ui.host.change(p=>ui.G.pinStep(p,ui.K,key,g.desk.weekOf));
+          sheet.querySelector('[data-day-sheet]').innerHTML=dayBody(ui.guide(),view);
+        }
+        return;
+      }
       if(act==='received'){
         // The same action as the card: the order is received and joins her practice. The sheet is read again.
         ui.actions.todayReceived(key);
@@ -270,6 +280,7 @@
     ui.host.keep('today:swapped',true);
     const picked=ui.G.todayCard(ui.guide(),ref);
     flash={slot,label:(picked&&(picked.targetLabel||picked.title))||'Your pick',before,away:away||null};
+    ui.host.keep('today:undo',JSON.stringify({slot,on:g.asOf,ref,before,away:away?.ref||''}));
     at=slot;
   }
   ui.actions.todaySwap=slot=>{
@@ -284,29 +295,17 @@
       ui.host.closeThen(sheet,()=>ui.host.refresh());
     });
   };
-  ui.actions.todayUndo=()=>{if(!flash)return;keepCards(flash.before);flash=null;ui.host.refresh();};
+  ui.actions.todayUndo=()=>{if(!flash)return;keepCards(flash.before);ui.host.keep('today:undo',null);flash=null;ui.host.refresh();};
   ui.actions.todayOpen=ref=>{
     const c=ui.G.todayCard(ui.guide(),ref);if(!c)return;
     if(c.kind==='delivery')return ui.actions.todayWaiting(c.need);
     if(c.kind==='callback')return ui.actions.callbackReply(c.key);
     window.MMWeekDesk.detail(ui.host,c.id,false,c.target||'');
   };
-  ui.actions.todayInventory=()=>ui.host.showTab('practice');
-  ui.actions.todaySafety=()=>{ui.actions.pane('safety');ui.host.showTab('milestone');window.scrollTo?.(0,0);};
-  const BUY={researching:'Comparing',awaiting:'Waiting on a quote',quoted:'Quote saved',ordered:'Ordered',received:'Received',owned:'You have it',deferred:'For later'};
-  ui.actions.todaySuppliers=()=>{
-    const s=ui.guide().today.shortcuts.suppliers;
-    const milestone=s.task?'<button type="button" class="cx-button" data-act="week-item" data-v="'+esc(s.task)+'">Open milestone</button>':'';
-    const body=s.brands.length?s.brands.map(b=>'<article class="ts-brand"><h3>'+esc(b.name)+'</h3><p>'+esc([b.line,BUY[b.status]||'Chosen',b.status==='ordered'&&b.eta?'expected '+ui.date(b.eta):''].filter(Boolean).join(' · '))+'</p>'+
-      '<div class="tc-actions">'+(b.link?'<a class="cx-button primary" href="'+esc(b.link)+'" target="_blank" rel="noopener">Open supplier site ↗</a>':'')+milestone+'</div>'+
-      (b.link&&b.checkedOn?'<small>Their page, last checked '+esc(ui.date(b.checkedOn))+'. Sign in there with your own account.</small>':'')+'</article>').join('')+(s.taskTitle?'<p class="ts-next">Next in Vendors &amp; Backbar: '+esc(s.taskTitle)+'</p>':'')
-      :'<p>The brands you choose for your backbar appear here, each with a link to the supplier and the milestone it belongs to.</p>'+(s.task?'<div class="tc-actions"><button type="button" class="cx-button primary" data-act="week-item" data-v="'+esc(s.task)+'">'+esc(s.taskTitle)+'</button></div>':'');
-    ui.sheet('My suppliers','<div class="ts-list">'+body+'</div>');
-  };
   ui.actions.todayReceived=need=>{
     if(!ui.host.canWrite())return;
     const n=ui.guide().shop.needs.find(x=>x.id===need);
-    if(n && ui.host.markReceived(need)){flash=null;ui.host.refresh();ui.host.toast?.(((n.product&&n.product.record&&n.product.record.vendor.split(' / ')[0])||n.title)+' is in your practice now.');}
+    if(n && ui.host.markReceived(need)){flash=null;ui.host.refresh();document.querySelector('[data-home-list].is-open')?._render();ui.host.toast?.(((n.product&&n.product.record&&n.product.record.vendor.split(' / ')[0])||n.title)+' is in your practice now.');}
   };
   ui.actions.todayWaiting=need=>{
     const g=ui.guide(), n=g.shop.needs.find(x=>x.id===need);
@@ -343,6 +342,12 @@
   };
   ui.today = (g,greeting) => {
     const d=deck(g), j=g.homeJourney;
+    if(!flash){
+      let u;try{u=JSON.parse(ui.host.recall('today:undo') || 'null');}catch{}
+      const card=u && d.cards[u.slot];
+      if(u?.on===g.asOf && card?.pick && card.ref===u.ref)
+        flash={slot:u.slot,label:card.targetLabel||card.title,before:u.before,away:ui.G.todayCard(g,u.away)};
+    }
     resumeDay();
     const tabs='<div class="th-periods" role="group" aria-label="Home">'+
       '<button type="button" data-cx="todayPeriod" data-id="today" aria-pressed="'+(period==='today')+'">Today</button>'+

@@ -162,16 +162,15 @@
       return;
     }
     if (a.kind === 'check-rules') {
-      ui.actions.pane('safety');
-      host.showTab('milestone', () => {
-        const target = document.querySelector('[data-cx="safetyItem"][data-id="' + CSS.escape(a.id) + '"]');
-        if (target) { ui.pulse(target.closest('.cx-row,.cx-cred,li,div') || target); }
-        ui.actions.safetyItem(a.id);
+      host.showTab('today', () => {
+        if(a.id.startsWith('comp:'))ui.actions.safetyItem(a.id);
+        else ui.actions.todaySafety();
       });
       return;
     }
     if (a.kind === 'open-tab') {
       if (a.tab === 'money') { ui.showMoneyRow(a.pane || 'setup', ''); return; }
+      if (a.pane === 'safety') { host.showTab('today', ui.actions.todaySafety); return; }
       if (a.tab === 'milestone') { ui.actions.pane(a.pane || 'roadmap'); host.showTab('milestone'); return; }
       if (a.tab === 'services') { host.openServices(); return; }
       host.showTab(a.tab);

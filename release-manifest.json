@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 122,
+      "date": "2026-12-07",
+      "by": "ChatGPT",
+      "title": "Today receiving, sealed-menu Service Safety and calendar actions",
+      "review": "founder",
+      "engine": "1.8.26",
+      "guide": "2026-12-07.guide.36",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Open your day, week, shelf, suppliers and approved-menu safety checks from Today.",
+        "Find your candle progress and opening plan under Candle Journey."
+      ],
+      "known": [
+        "Receiving records the ordered planning line. You can edit its quantity and expiry on the shelf."
+      ],
+      "toTest": [
+        "Swap a task, open a scheduled day, record a reply and receive an order.",
+        "Seal your menu and check your Service Safety drawer."
+      ]
+    },
+    {
       "build": 121,
       "date": "2026-12-07",
       "by": "Claude",

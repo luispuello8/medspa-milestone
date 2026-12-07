@@ -33,7 +33,7 @@
   };
   function replaceSheet(open){
     const current=Array.from(document.querySelectorAll('.c-layer.is-open')).pop();
-    if(current)ui.host.closeThen(current,open);else open();
+    if(current && !current.hasAttribute('data-home-list'))ui.host.closeThen(current,open);else open();
   }
   /* Set or move one follow-up. With a key it moves that one; with a task id she picks who she is waiting on. */
   ui.actions.callbackDate=arg=>{
@@ -170,7 +170,7 @@
         ui.host.change(p=>ui.G.answerSuiteQuestions(p,ui.K,id,sid,answers,on));
         ui.host.toast(question?'Answer saved':'Answers saved');
         // Back to the same task, on the same suite.
-        ui.host.closeThen(sheet,()=>{ui.host.refresh();window.MMWeekDesk.detail(ui.host,id);});
+        ui.host.closeThen(sheet,()=>{ui.host.refresh();if(!document.querySelector('[data-home-list].is-open'))window.MMWeekDesk.detail(ui.host,id);});
       };
     });
   };

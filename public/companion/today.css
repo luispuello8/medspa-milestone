@@ -288,3 +288,9 @@ html[data-tab=today],html[data-tab=today] body{background:#FAF5F0}
 .tw-week li time{color:#5f5053;font-variant-numeric:tabular-nums}.tw-week li .cx-button{justify-content:flex-start;text-align:left;white-space:normal}
 .tw-week p{margin:0;font-size:14px;color:#5f5053}
 @media(max-width:350px){.th-home{padding-inline:11px}.th-home .th-periods button{font-size:15px}.tj-facts{gap:6px}.tj-facts>span,.tj-facts>button{padding:8px 7px}.th-home .fu-week span{font-size:10px}}
+
+.c-layer[data-home-list] .c-panel{background:#fffcf9}
+.td-content{color:#4a2c3a}.td-content h3{font:500 19px Georgia,serif;margin:18px 0 5px}
+.td-stock-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #e6dcd2}
+.td-stock-row>div{min-width:0;overflow-wrap:anywhere}.td-stock-row strong,.td-stock-row small{display:block}.td-stock-row small,.td-empty{color:#665954;font-size:13px}.td-stock-row button{flex:none}
+.td-stock-row a{color:#583146}.td-stock-row{flex-wrap:wrap}.td-stock-row .cx-button{margin:2px}

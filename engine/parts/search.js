@@ -225,7 +225,8 @@
     // Service Safety
     const safety = t.obj(guide.safety), creds = t.obj(safety.credentials), seen = new Set();
     const safetyItem = (item, where, image) => {
-      if (!item || !item.id || seen.has(item.id)) return; seen.add(item.id);
+      if (!item || !item.id || seen.has(item.id)) return;
+      if (item.from === 'research' && !safety.binder.rules.some(r => r.id === item.id)) return; seen.add(item.id);
       const title = item.kind === 'scope' ? fill(copy.scopeTitle, { title: item.title }) : item.title;
       push({ id: 'safety:' + item.id, kind: 'safety', chapter: 'safety', path: [chapter('safety').label, where], title: title,
         preview: item.note || '', image: image || art.safety || '', scope: item.kind === 'scope' ? item.note || '' : '', inPlan: true,

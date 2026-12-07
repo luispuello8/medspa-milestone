@@ -26,6 +26,7 @@
       seen[r.id] = true;
       var item = { id: r.id, name: name, kind: validKind(r.kind) ? r.kind : 'supply', qty: count(r.qty, 1), where: clean(r.where, 60), photo: r.photo === true };
       var low = count(r.low, 0); if (low > 0) item.low = low;
+      if (isDate(r.expiry)) item.expiry = r.expiry;
       if (isDate(r.added)) item.added = r.added;
       return item;
     }).filter(Boolean);
@@ -45,6 +46,7 @@
       if (c.name !== undefined && clean(c.name, 60)) out.name = clean(c.name, 60);
       if (c.kind !== undefined && validKind(c.kind)) out.kind = c.kind;
       if (c.where !== undefined) out.where = clean(c.where, 60);
+      if (c.expiry !== undefined) { if (isDate(c.expiry)) out.expiry = c.expiry; else delete out.expiry; }
       if (c.qty !== undefined) out.qty = count(c.qty, out.qty);
       if (c.low !== undefined) { var low = count(c.low, 0); if (low > 0) out.low = low; else delete out.low; }
       if (c.photo !== undefined) out.photo = c.photo === true;
