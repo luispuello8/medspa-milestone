@@ -95,9 +95,22 @@ async function twoSuites(browser, width, f, seen) {
     assert.equal(await page.locator('.th-home .fu-road .cinema-staircase').count() > 0, true, 'the candle journey is below, folded');
     assert.equal(await page.locator('.fu-week').count(), 1, 'the week strip');
     say('Today', (await card.innerText()).replace(/\s+/g, ' ').trim());
+    const home=page.locator('.th-home');
+    assert(await home.locator(':scope > .th-calendar:last-child').isVisible());
+    const strip=home.locator('.th-ember-strip'),photo=card.locator('.th-task-photo');
+    assert(await photo.evaluate(img=>img.complete && img.naturalWidth>0));
+    assert(await strip.locator('img').evaluate(img=>img.complete && img.naturalWidth>0));
+    for(const label of ['This Week','This Month','Today']){
+      const tab=home.getByRole('button',{name:label,exact:true});
+      await tab.click();assert.equal(await tab.getAttribute('aria-pressed'),'true');
+    }
+    await strip.locator('summary').click();assert.match(await strip.innerText(),/Suite B/);
+    await strip.locator('summary').click();
+    assert((await photo.boundingBox()).y>(await strip.boundingBox()).y);
     if (shots && width === 375) await page.screenshot({path: path.join(shots, 'today-follow-up-375.png')});
     await page.noOverflow();
     // "Open task" lands on the same record.
+    await card.locator('.th-follow-options summary').click();
     await card.getByRole('button', {name: 'Open task'}).click();
     const sheetText = await page.locator('.c-layer.is-open').last().innerText();
     assert.match(sheetText, /Suite A/); assert.match(sheetText, /Suite B/);
