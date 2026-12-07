@@ -182,3 +182,5 @@ The locked service vision is one framed summary of the practitioner’s actual s
 ### Today, Sprint 1
 
 Today shows seven launch chapters through two four-pillar views. Business connects both views. The weekly card holds assigned tasks and the Blueprint celebrates a completed launch plan. See [the shared Sprint 1 plan](docs/today-sprint-1.md).
+
+In My Milestone, opening a Space & Room task shows guidance for the opening menu. The weekly action stays on the row. Today reopens the same task and its local answers.

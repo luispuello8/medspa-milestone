@@ -60,7 +60,7 @@
   // No picture header here (the founder, December 3): a phone has little room, and the tab already says where she is.
   ui.screens.milestone=g=>ui.page('<h1>My Milestone</h1>'+
     '<div class="cx-segments"><button data-cx="pane" data-id="roadmap" aria-pressed="'+(pane==='roadmap')+'">Launch milestones</button><button data-cx="pane" data-id="safety" aria-pressed="'+(pane==='safety')+'">Service Safety</button></div>'+
-    (pane==='safety'?ui.safety(g):tiles(g)+(tileId?'':ui.practiceWeek(g))+list(g)+completed(g))+'<div class="cx-quiet">'+quiet('Practice profile','practice')+quiet('Milestone journey','journey')+'</div>');
+    (pane==='safety'?ui.safety(g):tiles(g)+list(g)+completed(g))+'<div class="cx-quiet">'+quiet('Practice profile','practice')+quiet('Milestone journey','journey')+'</div>');
   /* The Launch Blueprint card. It sits on Today, as what her candles lead to. */
   ui.blueprintCard=g=>'<section class="cx-blueprint"><h2>Launch Blueprint</h2><p>'+(g.blueprint.ready?'Your current opening plan is ready.':'Your opening plan so far, including the details still to fill in.')+'</p>'+button('Preview my Blueprint','blueprint')+'</section>';
   ui.openLaunchTile = (id, after) => {
