@@ -133,6 +133,8 @@
     const included = [rentKnown
       ? 'Is the rent the full monthly total for the space? Which utilities and shared fees does it include, and what is the deposit? Can I get that in writing?'
       : 'Which utilities and shared fees are included in the rent for the space? Can I get the monthly total and deposit in writing?'];
+    // A room inside someone else's clinic or salon (PR 76): whose license covers it, and who confirms the sink.
+    if (decision && decision.chosen && decision.chosen.option === 'sublease') included.push('Whose facility license covers this room and my services, and who can confirm sink access in writing?');
     if (linens && !laundryInMoney) included.push('Can I use the washer and dryer for client towels? Is laundry included, billed per load, or billed monthly?');
     if (hydro) included.push(met('sink') ? 'For my hydro facial machine, is water included in the rent?' : 'For my hydro facial machine, is there a sink I can use, and is water included?');
     put('step:space-included', included, [], 'Landlord’s answer');
@@ -174,7 +176,8 @@
   function decisionLogPages(g) {
     const usd = a => a === null || a === undefined ? '' : '$' + (Number.isInteger(a) ? a.toLocaleString('en-US') : Number(a).toFixed(2));
     const day = d => d || '';
-    const spaces = ((g.spaces && g.spaces.items) || []).map((s, i) => ({ label: (s.name || 'Space ' + (i + 1)) + (s.picked ? ' · Chosen for opening' : ' · Comparing'), text: [
+    const spaces = ((g.spaces && g.spaces.items) || []).map((s, i) => ({ label: (s.name || 'Space ' + (i + 1)) + (s.picked ? ' · Chosen for opening' : s.passedOn ? ' · Passed ' + s.passedOn : ' · Comparing'), text: [
+      typeof s.deposit === 'number' ? usd(s.deposit) + ' one-time deposit' : '',
       s.rent === null ? 'Rent still to confirm' : usd(s.rent) + ' per month',
       s.laundry === 'included' ? 'Laundry included in rent' : s.laundry === 'monthly' ? 'Laundry ' + (s.laundryRate === null ? 'monthly fee still to confirm' : usd(s.laundryRate) + ' per month')
         : s.laundry === 'load' ? 'Laundry ' + (s.laundryRate === null ? 'per load, rate still to confirm' : usd(s.laundryRate) + ' per load') + (s.loadsPerMonth === null ? ', loads a month still to estimate' : ', about ' + s.loadsPerMonth + ' loads a month') : s.laundry === 'offsite' ? 'No laundry on site' : 'Laundry still to confirm',
@@ -185,6 +188,7 @@
       l.amount === null ? 'Amount still to confirm' : usd(l.amount) + (l.cadence === 'once' ? '' : ' a month') + (l.evidence === 'allowance' ? ' est.' : ''), DLOG_EVIDENCE[l.evidence] || '',
       l.fromSpace ? 'from ' + l.fromSpace.label + (l.fromSpace.termsOn ? ', terms saved ' + l.fromSpace.termsOn : '') : '',
       l.conflict ? l.conflict.space.label + ' says ' + (l.conflict.spaceAmount === null ? 'an amount still to confirm' : usd(l.conflict.spaceAmount)) + '. Yours is kept' : ''].filter(Boolean).join(' · ') }));
+    const records = (g.comply || []).filter(r => r.savedNote || r.status === 'na').map(r => ({ label: r.title, text: [r.status === 'na' ? 'Doesn’t apply to my setup' : r.status === 'onfile' ? 'On file' : 'To confirm', r.savedNote, r.renews ? 'Renews ' + r.renews : ''].filter(Boolean).join(' · ') }));
     const waiting = g.roadmap.callbacks.map(cb => ({ label: (cb.subject || cb.title) + (cb.targetLabel ? ' · ' + cb.targetLabel : ''), text: (cb.overdue ? 'Overdue since ' : 'Follow up ') + day(cb.date) + ' · ' + cb.title }));
     // Dated: every decision she made, every change of mind, every reply and every set of terms, newest first.
     const decisions = Object.create(null); g.areas.forEach(a => a.decisions.forEach(d => { decisions[d.id] = d; }));
@@ -193,11 +197,11 @@
     (g.log || []).filter(e => e.kind === 'decision' && decisions[e.id]).forEach((e, at) => dated.push({ on: e.on, at: at, label: e.on + ' · ' + decisions[e.id].title,
       text: e.from ? 'Changed from ' + optionLabel(decisions[e.id], e.from) + ' to ' + optionLabel(decisions[e.id], e.to) : 'Chose ' + optionLabel(decisions[e.id], e.to) }));
     Object.keys(decisions).forEach(id => { const d = decisions[id]; if (d.chosen && !(g.log || []).some(e => e.kind === 'decision' && e.id === id))
-      dated.push({ on: d.chosen.date || '', at: -1, label: (d.chosen.date ? d.chosen.date + ' · ' : '') + d.title, text: optionLabel(d, d.chosen.option) || d.chosen.other || 'Choice recorded' }); });
+      dated.push({ on: d.chosen.date || '', at: -1, label: (d.chosen.date ? d.chosen.date + ' · ' : '') + d.title, text: [d.chosen.label || optionLabel(d, d.chosen.option) || d.chosen.other || 'Choice recorded', d.chosen.detail].filter(Boolean).join(' · ') }); });
     g.roadmap.replyLog.forEach(e => dated.push({ on: e.on, at: 1000 + e.at, label: e.on + ' · ' + e.title + (e.targetLabel ? ' · ' + e.targetLabel : ''), text: (e.kind === 'terms' ? 'Terms: ' : 'Reply: ') + e.answer }));
     dated.sort((a, b) => (a.on < b.on ? 1 : a.on > b.on ? -1 : b.at - a.at));
     const notes = g.areas.flatMap(a => a.steps.filter(s => s.note).map(s => ({ label: s.title, text: s.note })));
-    return [['Current terms', spaces.concat(bills), 'Suite terms and confirmed bills will appear here.'],
+    return [['Current terms', spaces.concat(bills, records), 'Suite terms and confirmed bills will appear here.'],
       ['Still waiting to hear', waiting, 'Nothing you are waiting on.'],
       ['Decisions and replies, by date', dated.map(x => ({ label: x.label, text: x.text })), 'Your choices and the replies you log will appear here, with their dates.'],
       ['Task notes', notes, 'No notes saved yet.']].map(([title, rows, empty], index) => ({

@@ -416,10 +416,13 @@ One follow-up is one answer she is owed by one party. Its key is the task id, or
 | --- | --- |
 | `G.scheduleCallback(plan, K, taskId, date, subject, target)` | Sets or moves the follow-up for that task and party. Another target is another follow-up. It does not put the task on a week and does not complete it |
 | `G.clearCallback(plan, K, taskId, target)` | Takes one follow-up off without a reply. The others stay |
+| `G.nudgeCallback(plan, K, key, on, nextDate)` | She tried and heard nothing: counts the try once that day and moves that follow-up to the next date. Other parties are untouched |
+| `G.deferOpeningService(plan, K, catalogId, on)` | Moves a service or treatment to For later and closes the follow-ups that were only about it |
 | `G.logCallbackReply(plan, K, taskId, on, answer, target)` | Keeps what the person said and closes that one follow-up. The task stays open until she ticks it. A second tap with the same words is one reply |
 | `G.recordSuiteTerms(plan, K, suiteId, values, on, summary)` | Saves a suite's terms (`G.setSpace`) and a dated `terms` entry in her log. Nothing changes if the terms are the same |
 | `G.spacePickPreview(input, suiteId)` | What choosing that suite would change in Money, before she chooses: `{ space, rows[{ id, label, before, after, conflict }], monthlyBefore, monthlyAfter, changes }`. Saves nothing |
 | `G.decisionLogPages(guide)` | My Decision Log, in this order: current terms, still waiting to hear, decisions and replies by date (newest first, changes of mind included), task notes |
+| `G.menuPayback(guide, { perWeek })` | ChatGPT, Build 116: how long the opening cost takes to come back at 3, 5 or 8 visits a week, from the Profits split and the Money ledger. A preview; nothing is saved |
 
 **Money from a suite (ledger).** Only the suite she chose for opening reaches Money; a suite she is comparing changes nothing. Rent and laundry from that suite carry `fromSpace: { id, label, termsOn, rate?, loads? }`. Laundry: included is $0 quoted; a monthly fee is quoted; per load with her loads a month is rate × loads (her estimate, counted, with "est."); per load without loads, a monthly fee without a rate, and no laundry on site are unknown (`amount: null`, notes `loads-needed`, `laundry-rate-needed`, `offsite-laundry`), never zero. Her own quote, payment or "not for me" wins and is kept; when it differs from the suite the line carries `conflict: { space, spaceAmount, spaceNote, yours, yourEvidence, paid }` and the Money row says "Yours is kept. Suite B says $40". Money rows (profits) carry `fromSpace` (the suite id) and `conflict` (true or false), and their note names the suite.
 

@@ -22,25 +22,31 @@
       "title": "Follow-ups per suite and vendor, the suite-to-Money loop, and a private Decision Log",
       "review": "founder",
       "engine": "1.8.23",
-      "guide": "2026-12-06.guide.34",
+      "guide": "2026-12-06.guide.35",
       "library": "2026-12-03.library.17",
       "whatsNew": [
         "Follow-ups belong to a task and one party: Suite A and Suite B, an insurer or broker, a skincare brand she picked, or a device on her menu. Moving, answering or clearing one never touches another, and each has its own calendar event.",
-        "Today shows the first follow-up that is due or overdue, with the exact question and who it is for, and opens that same task. With nothing due, Today is the approved layout, unchanged.",
+        "Today (ChatGPT, approved in the Ember brief) leads with a timing risk or the first follow-up that is due or overdue: the exact question, who it is for, Log reply, Copy and Followed up. The week strip and the folded candle journey sit below. Each button opens that same follow-up.",
         "Suite terms: laundry included, a monthly fee, or per load with her loads a month; who covers the sink. A suite she is comparing changes nothing in Money. \"Use for opening\" first shows what changes in Money.",
         "Money rows from a suite name the suite and the day its terms were saved. Her own quote, payment or \"not for me\" is kept, and the row says what the suite says instead.",
         "My Decision Log (profile menu): current terms, what she is still waiting to hear, then decisions and replies by date. A corrected answer keeps the earlier one. On her device only; the PDF is saved there.",
+        "ChatGPT: a quoted lead time and \"I placed the order\" on a follow-up (a wait, not done), the service that depends on it, Shift target dates or move one service to after opening, a suite deposit, suite rules for every practice in Service Safety, and a payback slip on locked My Menu (3, 5 or 8 visits a week).",
+        "The rehearsal and soft opening now come after booking, supplies and room setup are in place (guide 35).",
         "Saved data: plan format 9 (a suite's laundry, sink and terms date; follow-ups per party; her replies). An older engine will not rewrite a format 9 plan."
       ],
       "known": [
         "Plan format 9 is a saved-data change: staging only until the founder approves it. The app (Build 50) is untouched.",
-        "PR 76 folded the Today staircase and added a week strip and an \"Your opening plan\" card on My Milestone. Those layout changes are taken out until the founder approves a picture of them.",
-        "A reply never completes the task; she ticks the task as before."
+        "Today and My Milestone keep ChatGPT's layout (week strip, folded candle journey, three recommended steps): the founder approved it in docs/ember-launch-engine-brief.md.",
+        "A reply never completes the task; she ticks the task as before.",
+        "Service Safety records (ChatGPT) still use a native dropdown for the status; ChatGPT to move it to chips.",
+        "While a follow-up is due, Today shows one step to do meanwhile instead of her week rows; her week comes back once she logs the reply (ChatGPT's approved layout).",
+        "Seven browser checks still describe the layout before PR 76 and fail on ChatGPT's branch too: connected-home, home-stairs, week-desk, add-a-service, menu-to-first-week, milestone-foundation, money-first-estimate. For ChatGPT to update."
       ],
       "toTest": [
         "At 375 px: add Suite A and Suite B, set a landlord follow-up for each on different days, move one, log a reply on the other, reload: the first is still there with its date.",
         "Record Suite B terms with laundry per load and no loads, tap Use for opening: the preview shows rent changing and laundry still to confirm. Add 12 loads: Money shows the estimate and names Suite B.",
-        "Open My Decision Log from the avatar and download the PDF: current terms first, then waiting, then dated entries."
+        "Open My Decision Log from the avatar and download the PDF: current terms first, then waiting, then dated entries.",
+        "Today with a follow-up due: Open task opens that same task; Followed up moves only that one to Monday."
       ]
     },
     {

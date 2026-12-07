@@ -206,8 +206,8 @@
     function renderFamily() {
       box('[data-eyebrow]').textContent = 'My Menu · '+familyName(family);
       const pill = (s, attr) => '<button type="button" '+attr+'="'+e(s.id)+'" class="'+(s.inVision?'':'is-new')+'" aria-pressed="'+(s.id===family.id)+'">'+(s.inVision?'':'+ ')+e(familyName(s))+'</button>';
-      box('.mq-rail').innerHTML = families.map(s => pill(s,'data-family')).join('');
-      box('.mq-filter-list').innerHTML = families.map(s => pill(s,'data-filter-family')).join('');
+      box('.mq-rail').innerHTML = pill(family,'data-family');
+      box('.mq-filter-list').innerHTML = families.map(s => pill(s,'data-filter-family')).join('')+(vision.offerings.some(o=>o.kind==='treatment' && o.status==='ready')?'<button type="button" data-package>Packages</button>':'');
       const note = box('[data-family-note]');
       note.hidden = family.inVision;
       note.textContent = family.inVision ? '' : familyName(family)+' joins your vision as Opening when you save a menu item in this family.';
@@ -320,6 +320,10 @@
       if (!b) return;
       const key = b.closest('[data-record]')?.dataset.record;
       const familyId = b.dataset.family || b.dataset.filterFamily;
+      if(b.hasAttribute('data-package')){
+        if(rows.size){host.toast('Save your selected treatments before adding a package.');return;}
+        host.closeThen(sheet,()=>root.MMConnected.actions.createPackage());return;
+      }
       if (familyId) {
         family = group(familyId); showAll = false; renderFamily();
         box('.mq-filter-list').hidden = true; box('[data-filter-families]').setAttribute('aria-expanded','false');

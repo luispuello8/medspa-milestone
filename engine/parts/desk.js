@@ -50,7 +50,7 @@
     // This week's desk: what she put on this week, done or not, and anything unfinished from an earlier week.
     const steps = items.filter(i => i.week && (i.week === weekOf || (i.week < weekOf && live(i)))).sort(order);
     const openCount = steps.filter(live).length;
-    const suggested = recommended.find(i => !i.week) || null;
+    const suggested = recommended.find(i => !i.week && !i.waitsOn.length) || null;
     const weeks = Object.create(null);
     items.filter(i => i.week > weekOf).sort(order).forEach(i => { (weeks[i.week] = weeks[i.week] || []).push(i); });
     guide.desk = {

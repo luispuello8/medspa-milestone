@@ -530,6 +530,8 @@
       var lead = settled ? '<p class="c-reason"><span>' + candle(true, 'is-mini') + '</span>Your answers say this is already in place' + (uses ? ', with ' + esc(uses.label) : '') + '. Keep what works. Compare only if you are thinking of changing.</p>' : d.pickWhy ? '<p class="c-reason' + (reasoned ? ' is-new' : '') + '"><span>' + candle(true, 'is-mini') + '</span>' + esc(d.pickWhy) + '</p>' : '<p class="c-lead">' + esc(d.why) + '</p>';
       var many = d.options.length > 1;
       var page = swap(body, '<div class="c-pad d-head"><p class="c-eyebrow">' + (d.status === 'open' ? 'One decision · decide by ' + esc(fmt(d.due)) : settled ? 'Already in place' : 'Your decision') + '</p><h1>' + esc(d.title) + '</h1>' + lead +
+        (id==='dec:booking' ? '<details class="cx-card"><summary>Not sure yet? Match to my menu &amp; budget</summary><label class="c-field">Monthly software budget ($)<input type="number" min="0" step=".01" data-match-budget></label><p aria-live="polite" data-match-result>Enter your budget to compare your opening menu with the listed plans.</p></details>' : '')+
+        (['dec:cancellation','dec:medical-oversight'].includes(id) ? '<label class="c-field">'+(id==='dec:cancellation'?'Your fee and where clients accept it':'Who confirmed the arrangement or exemption?')+'<input required maxlength="120" data-decision-detail value="'+esc(d.chosen?.detail || '')+'"></label>':'')+
         (named ? '<label class="c-field"><span>What will you call your practice?</span><input type="text" name="practice" maxlength="60" autocomplete="off" placeholder="Your practice name" value="' + esc(g.practiceName) + '"></label>' : '') + '</div>' +
         (many ? '<div class="d-pager"><span class="d-count">' + C.word(d.options.length) + ' options</span><div class="d-dots">' + d.options.map(function (o, i) { return '<button type="button" class="d-dot" data-go="' + i + '" aria-label="Option ' + (i + 1) + ' of ' + d.options.length + ': ' + esc(o.label) + '"></button>'; }).join('') + '</div><span class="d-hint" aria-hidden="true">Swipe to compare</span></div>' : '') +
         '<div class="d-rail-wrap"><div class="c-opts d-rail" tabindex="-1" role="radiogroup" aria-label="' + esc(d.title) + '">' + cards + '</div>' +
@@ -561,6 +563,19 @@
         // First time only: nudge the cards sideways once so the next option shows it can be reached.
         if (many && !ui.swiped && !wide() && !reduce) { peeking = true; var home = rail.scrollLeft, to = startAt < opts.length - 1 ? 54 : -54; after(700, function () { rail.scrollTo({ left: home + to, behavior: 'smooth' }); after(520, function () { rail.scrollTo({ left: home, behavior: 'smooth' }); after(420, function () { peeking = false; }); }); }); }
       });
+      var budget=page.querySelector('[data-match-budget]');
+      if(budget){
+        var prior=g.money.expenses?.['need:booking:monthly'];
+        if(prior?.evidence==='allowance')budget.value=prior.amount;
+        budget.oninput=function(){
+          var value=budget.valueAsNumber;
+          var match=Number.isFinite(value) && value>=0 && d.options.filter(o=>o.product?.price?.monthly!=null && o.product.price.monthly<=value)
+            .sort((a,b)=>Number(b.pick)-Number(a.pick) || a.product.price.monthly-b.product.price.monthly)[0];
+          page.querySelector('[data-match-result]').textContent=match?match.label+' · '+match.bestIf+'. Check billing terms before choosing.':budget.value?'No verified fit at this budget. Compare plans or keep this decision open.':'Enter a monthly software budget.';
+          if(match)go(d.options.indexOf(match),false);
+        };
+        if(budget.value)budget.oninput();
+      }
       var nameInput = page.querySelector('[name=practice]');
       if (nameInput) nameInput.addEventListener('input', function () {
         var v = nameInput.value.trim();
@@ -571,13 +586,15 @@
         if (committed && !(d.chosen && d.chosen.option === optionId)) { toast('You already recorded an order for your ' + lower(need.title) + '. It stays in your history. To replace it, open it in Build.'); return false; }
         return true;
       }
-      cta.addEventListener('click', function () { if (guard(cta.dataset.id)) choose(cta.dataset.id); });
+      cta.addEventListener('click', function () { var detail=page.querySelector('[data-decision-detail]');
+        if(detail && (!detail.value.trim() || !detail.reportValidity())){detail.focus();return;}
+        if (guard(cta.dataset.id)) choose(cta.dataset.id,undefined,detail?.value); });
       page.querySelector('[data-other]').addEventListener('click', function () { var f = page.querySelector('.c-other'); f.hidden = !f.hidden; if (!f.hidden) f.querySelector('input').focus(); });
       page.querySelector('.c-other').addEventListener('submit', function (e) { e.preventDefault(); if (guard('other')) choose('other', e.target.elements.other.value); });
     }
-    function choose(optionId, other) {
+    function choose(optionId, other, detail) {
       var before = guide();
-      state.guide = G.choose(state.guide, GK, id, optionId, today(), other); save(); buzz(14);
+      state.guide = G.choose(state.guide, GK, id, optionId, today(), other,detail); save(); buzz(14);
       var now = guide(), x = C.diff(before, now), dd = decisionOf(now, id), area = areaOf(now, dd.areaId);
       var o = dd.options.find(function (q) { return q.id === optionId; }) || null, rec = o && o.product ? o.product.record : null;
       var nb = dd.need ? needOf(before, dd.need) : null, nn = dd.need ? needOf(now, dd.need) : null, mb = before.money, mn = now.money;

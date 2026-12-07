@@ -408,6 +408,7 @@ function review(v,section='open'){
  '<section class="mj-review-pane">'+content+'</section>'+
  (v.saved?action('Open My Menu','open-menu'):action('View my vision','offerings'))+
  '<details class="mj-section"><summary>What follows from your vision</summary>'+details+note('Confirm scope and requirements before offering services.')+'</details>'+
+ '<button type="button" class="wd-button" data-act="decide" data-v="dec:brand-feel">Menu look · '+e(host.guide().areas.flatMap(a=>a.decisions).find(d=>d.id==='dec:brand-feel')?.chosen?.label || 'Choose your style')+'</button>'+
  '<details class="mj-section"><summary>Practice details</summary><label>Working practice name<input type="text" maxlength="60" data-v-field="practice" value="'+e(host.guide().practiceName||'')+'"></label>'+action('Edit services','define')+action('Edit products & equipment','personalize')+'</details>'+
  foot(v.saved?'Done reviewing':'Complete my vision',v.saved?'close':'complete','prices',!v.canSave&&!v.saved);
 }

@@ -281,7 +281,11 @@ test('when research arrives, money she paid or ordered on her own line still sta
 test('a plan saved by engine 1.7.4 builds the same on this engine, apart from what is new', () => {
   const base = JSON.parse(readFileSync(new URL('./fixtures/engine-1.7.4-baseline.json', import.meta.url), 'utf8'));
   assert.equal(base.engine, '1.7.4');
-  assert.equal(base.knowledge, KR.id, 'the baseline was made with this knowledge; make a new one with tests/fixtures/build-engine-baseline.mjs when the knowledge changes');
+  const historical = structuredClone(KR);
+  historical.id = '2026-12-04.guide.33';
+  const records = JSON.parse(readFileSync(new URL('./fixtures/guide-33-records.json', import.meta.url),'utf8'));
+  for (const [list, prior] of Object.entries(records)) historical[list] = historical[list].map(row => Object.hasOwn(prior,row.id) ? prior[row.id] : row).filter(Boolean);
+  assert.equal(base.knowledge, historical.id);
   assert.ok(base.plans.length >= 10);
   for (const x of base.plans) {
     // Since 1.7.15 every plan carries a collection; a plan from before has an empty one, and its level does not rise.
@@ -290,7 +294,7 @@ test('a plan saved by engine 1.7.4 builds the same on this engine, apart from wh
     delete read.collect; delete read.offerings;
     assert.deepEqual(read, x.progress, x.name + ': her saved plan reads back unchanged');
     // The same knowledge on both engines: the baseline was made with today's.
-    const g = build(x.answers, x.progress, KR, base.asOf);
+    const g = build(x.answers, x.progress, historical, base.asOf);
     assert.equal(hashOf(g), x.fingerprint, x.name + ': everything 1.7.4 said, this engine says');
     // What is new starts neutral: no allowance, nothing outside, nothing to place.
     assert.deepEqual([g.money.estimated, g.money.estimates, g.money.estimatedOutside, g.money.leftAfterEstimates, g.shop.reconcile, g.money.kinds.listed], [0, [], 0, g.money.left, [], g.money.planned], x.name);

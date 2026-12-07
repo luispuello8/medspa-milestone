@@ -14,7 +14,7 @@
        'wait'      the day someone told her a wait would end ("Check on: ..."), from the days SHE entered
        'renewal'   something on file that renews
        'opening'   her opening day
-       'callback'  a follow-up she set: the day she will chase an answer, one event per task and party
+       'callback'  a follow-up she set: the day she will chase an answer, one event per task and party; `key` is that follow-up's key, `ref` the task
 
    ONE EVENT PER TASK, FOR GOOD
      An event's `uid` is made from the task's id and nothing else, so moving a date moves the same event in her
@@ -42,10 +42,11 @@
     const events = [];
     const add = (uid, ref, kind, date, title, note, end) => events.push({ uid: uid.replace(/[^A-Za-z0-9:.-]/g, '') + HOST, ref: ref, kind: kind, date: date, end: end || date, title: title, note: note || '' });
     t.arr(t.obj(guide.roadmap).items).forEach(i => {
-      if (i.state !== 'open' && i.state !== 'waiting') return;
       // One event per follow-up, for good: its uid is the task and the party, so Suite B's callback is never
-      // Suite A's event moved. A follow-up kept before parties existed keeps the uid it had.
-      t.arr(i.followUps).forEach(f => add((f.target ? i.id + '.' + f.target : i.id) + '-callback', i.id, 'callback', f.date, 'Follow up: ' + i.title + (f.targetLabel ? ' · ' + f.targetLabel : ''), f.subject));
+      // Suite A's event moved. A follow-up kept before parties existed keeps the uid it had. A finished task keeps
+      // its follow-up event until the reply is logged (an order placed, its delivery still owed).
+      t.arr(i.followUps).forEach(f => { add((f.target ? i.id + '.' + f.target : i.id) + '-callback', i.id, 'callback', f.date, 'Follow up: ' + i.title + (f.targetLabel ? ' · ' + f.targetLabel : ''), f.subject); events[events.length - 1].key = f.key; });
+      if (i.state !== 'open' && i.state !== 'waiting') return;
       if (i.due) add(i.id, i.id, 'task', i.due, i.title, i.state === 'waiting' ? i.wait.label : i.how);
       else if (i.week) add(i.id, i.id, 'week', i.week, 'This week: ' + i.title, i.state === 'waiting' ? i.wait.label : i.how, t.addDays(i.week, 6));
       if (i.wait && i.wait.expectedBy) add(i.id + '-wait', i.id, 'wait', i.wait.expectedBy, 'Check on: ' + i.title, i.wait.label);

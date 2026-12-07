@@ -274,6 +274,25 @@
     return out;
   }
 
+  // A read-only pace preview using the same treatment allocation and ledger as Profits.
+  function menuPayback(guide, options, t) {
+    const perWeek = [3, 5, 8].includes(options.perWeek) ? options.perWeek : 5;
+    const mix = profits(guide, { perWeek }, t);
+    const setup = t.obj(t.obj(t.obj(guide.money).board).setup);
+    const result = { perWeek, contribution: null, visits: null, status: 'visit-cost' };
+    if (!mix.perMonth || mix.supplies === null) return result;
+    result.contribution = t.cents((mix.revenue - mix.supplies) / mix.perMonth);
+    if (mix.fixedMonthly === null || mix.fixedMissing) result.status = 'monthly-bills';
+    else if (setup.missing || !setup.groups?.length) result.status = 'opening-costs';
+    else if (!setup.total) result.status = 'recovered';
+    else if (mix.profit <= 0) result.status = 'shortfall';
+    else {
+      result.status = 'ready';
+      result.visits = Math.ceil(setup.total * mix.perMonth / mix.profit);
+    }
+    return result;
+  }
+
   /* The sandbox's prices and times into My Menu: G.saveProfits(plan, K, profits(...).changes, asOf). A menu she
      had finished is reopened, changed and finished again in one step, so her menu is never left open by Money. */
   function saveProfits(raw, knowledge, changes, asOf) {
@@ -336,7 +355,7 @@
     needs: ['ledger', 'visit', 'roadmap'],
     gives: ['money.board'],
     read: read,
-    questions: { profits: profits, calendarProfits: calendarProfits },
+    questions: { menuPayback: menuPayback, profits: profits, calendarProfits: calendarProfits },
     functions: { saveProfits: saveProfits, unownNeed: unownNeed }
   });
 });

@@ -87,14 +87,13 @@ async function twoSuites(browser, width, f, seen) {
     await page.reload();
     g = await page.g();
     assert.deepEqual(g.roadmap.callbacks.map(c => [c.key, c.date]), [[LANDLORD + '@s2', f.D], [LANDLORD + '@s1', f.G.addDays(f.D, 5)]], 'after reload');
-    // Today: Suite B is due. The approved staircase is there, not folded away.
+    // Today: Suite B is due. The approved layout (Ember brief): the due card first, the week strip, the candle journey folded below.
     await page.nav('today');
     const card = page.locator('.fu-card');
     assert.match(await card.innerText(), /Is water included for the hydro machine\?/);
     assert.match(await card.innerText(), /Suite B/);
-    assert.equal(await page.locator('.th-home > .cinema-staircase, .th-home .cinema-staircase').count() > 0, true, 'the staircase is on Today');
-    assert.equal(await page.locator('.th-home details .cinema-staircase').count(), 0, 'and not folded inside a details');
-    assert.equal(await page.locator('.fu-week').count(), 0, 'no week strip');
+    assert.equal(await page.locator('.th-home .fu-road .cinema-staircase').count() > 0, true, 'the candle journey is below, folded');
+    assert.equal(await page.locator('.fu-week').count(), 1, 'the week strip');
     say('Today', (await card.innerText()).replace(/\s+/g, ' ').trim());
     if (shots && width === 375) await page.screenshot({path: path.join(shots, 'today-follow-up-375.png')});
     await page.noOverflow();
@@ -189,7 +188,7 @@ async function twoSuites(browser, width, f, seen) {
     // What would go to the server: dates and ids only.
     const shared = await page.evaluate(() => JSON.stringify(MMGuide.shareable(JSON.parse(localStorage.getItem('mm-companion-sample-v2')).guide)));
     for (const words of ['Suite A', 'Suite B', 'Dana', 'lockbox', 'water included', 'hydro machine?']) assert.equal(shared.includes(words), false, 'server copy: ' + words);
-    say('Server copy', 'follow-up keys and dates only: ' + JSON.stringify(JSON.parse(shared).ext.roadmap.callbacks));
+    say('Server copy', 'follow-up keys and dates only: ' + JSON.stringify(JSON.parse(shared).ext?.roadmap?.callbacks || {}));
     await page.noOverflow();
     assert.deepEqual(page.errors, []);
   } finally { await page.close(); }
@@ -207,8 +206,9 @@ async function returning(browser, width, f, seen) {
     const card = page.locator('.fu-card');
     assert.match(await card.innerText(), /overdue/i);
     assert.match(await card.innerText(), /Opening order minimum\?/);
-    assert.ok(await page.locator('.th-rows .th-row').count() >= 2, 'her week is still there');
-    if (width === 375) seen.push('Returning founder, Today: ' + (await card.innerText()).replace(/\s+/g, ' ').trim() + ' · ' + await page.locator('.th-rows .th-row').count() + ' rows this week');
+    // The approved layout: while a follow-up is due, one step she can do meanwhile; her week returns once it is answered.
+    assert.equal(await page.locator('.th-plan').count(), 1, 'something to do while she waits');
+    if (width === 375) seen.push('Returning founder, Today: ' + (await card.innerText()).replace(/\s+/g, ' ').trim() + ' · While you wait: ' + (await page.locator('.th-plan').innerText()).replace(/\s+/g, ' ').trim());
     await page.locator('.fu-card [data-cx=callbackReply]').click();
     await page.locator('[name=answer]').fill('No minimum for the first order.');
     await page.getByRole('button', {name: 'Save reply'}).click();
@@ -217,6 +217,9 @@ async function returning(browser, width, f, seen) {
     const g = await page.g();
     assert.equal(g.roadmap.callbacks.length, 0);
     assert.equal(g.desk.steps.filter(i => i.week).length >= 3, true, 'the weekly tasks survived');
+    await page.nav('today');
+    assert.ok(await page.locator('.th-rows .th-row').count() >= 2, 'her week is back on Today');
+    if (width === 375) seen.push('Returning founder after the reply: ' + await page.locator('.th-rows .th-row').count() + ' rows this week');
     await page.noOverflow();
     assert.deepEqual(page.errors, []);
   } finally { await page.close(); }

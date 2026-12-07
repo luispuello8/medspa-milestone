@@ -42,17 +42,35 @@
       const today=ui.guide().asOf, taken=new Set(item.followUps.map(f=>f.target));
       const who=existing?(existing.targetLabel?'<p class="fu-who">'+esc(existing.targetLabel)+'</p>':'')
         :item.targets.length?ui.chips('Who are you waiting on?','target',item.targets.filter(x=>!taken.has(x.id)).map(x=>[x.id,x.label]),(item.targets.find(x=>!taken.has(x.id)&&x.picked)||item.targets.find(x=>!taken.has(x.id))||{}).id||''):'';
+      // ChatGPT, Build 116: a quoted lead time, the service that waits on it, and "I placed the order" (a wait, not done).
+      const services=ui.guide().vision.services.filter(s=>s.intent==='open').flatMap(s=>[[s.id,s.name],...s.treatments.filter(t=>t.selected && t.intent==='open').map(t=>[t.id,t.name])]);
+      const waits=item.wait?.kind ? ui.field('Quoted lead time in calendar days (optional)','days',item.wait.toldDays || '','type="number" min="1" max="730" step="1"')+
+        (services.length?ui.chips('Which service depends on this?','service',[['','My whole practice'],...services],existing?.service || ''):'')+
+        (item.kind==='step' && !item.done && !item.wait.startedOn?'<label class="cx-choice"><input type="checkbox" name="submitted"> I placed the order or sent the request</label>':''):'';
       const sheet=ui.form('Follow up',who+ui.field('What needs an answer?','subject',existing?.subject || item.title,'type="text" required maxlength="120"')+
         '<div class="fu-controls"><button type="button" data-offset="1">Tomorrow</button><button type="button" data-offset="3">In 3 days</button><button type="button" data-offset="7">Next week</button></div>'+
-        ui.field('Follow-up date','day',existing?.date || '', 'type="date" required min="'+(existing&&existing.date<today?existing.date:today)+'"'),'Save follow-up',f=>{
+        waits+ui.field('Follow-up date','day',existing?.date || '', 'type="date" required min="'+(existing&&existing.date<today?existing.date:today)+'"'),'Save follow-up',f=>{
           const current=find(id);
           if(!current?.canFollowUp || current.done || current.state==='skipped')return;
           const to=existing?target:String(f.get('target')||'');
           if(current.targets.length && !existing && !to)return false;
-          ui.host.change(p=>ui.G.scheduleCallback(p,ui.K,id,f.get('day'),f.get('subject'),to));
+          ui.host.change(p=>{
+            let next=p;
+            if(f.has('days') && f.get('days')!=='')next=ui.G.setWaitDays(next,ui.K,id,f.get('days'));
+            // Placing the order starts the wait. It never ticks the task: receiving it does.
+            if(f.has('submitted'))next=ui.G.startWait(next,ui.K,id,today);
+            return ui.G.scheduleCallback(next,ui.K,id,f.get('day'),f.get('subject'),to,f.get('service')||'');
+          });
         });
       for(const chip of sheet.querySelectorAll('[data-offset]'))chip.onclick=()=>{sheet.querySelector('[name=day]').value=ui.G.addDays(today,Number(chip.dataset.offset))};
     });
+  };
+  /* She tried and heard nothing: count the try once and move this one follow-up to next Monday. */
+  ui.actions.callbackNudge=arg=>{
+    if(!ui.host.canWrite()) return;
+    const g=ui.guide(), monday=ui.G.addDays(g.desk.weekOf,7);
+    ui.host.change(p=>ui.G.nudgeCallback(p,ui.K,String(arg),g.asOf,monday));
+    ui.host.refresh();ui.host.toast('Follow-up moved to '+ui.date(monday));
   };
   ui.actions.callbackCopy=async arg=>{
     const {id,target}=split(arg), item=find(id), f=followUpOf(item,target);
@@ -66,11 +84,24 @@
     const {id,target}=split(arg), item=find(id), f=followUpOf(item,target);
     if(!f || !ui.host.canWrite())return;
     replaceSheet(()=>{
-      const sheet=ui.form('Log reply','<p class="fu-who">'+esc([f.targetLabel,f.subject || item.title].filter(Boolean).join(' · '))+'</p><label class="cx-field">What did you hear back?<textarea required maxlength="300" name="answer"></textarea></label>'+
+      // ChatGPT, Build 116: a landlord's reply can carry confirmed rent and deposit for that suite.
+      const suite=ui.guide().spaces.items.find(s=>s.id===(f.suite || f.target));
+      const quote=suite?'<details><summary>Update confirmed terms for '+esc(suite.name || f.targetLabel || 'this suite')+'</summary>'+
+        ui.field('Monthly rent ($)','rent',suite.rent ?? '')+ui.field('One-time deposit ($)','deposit',suite.deposit ?? '')+'</details>':'';
+      const sheet=ui.form('Log reply','<p class="fu-who">'+esc([f.targetLabel,f.subject || item.title].filter(Boolean).join(' · '))+'</p><label class="cx-field">What did you hear back?<textarea required maxlength="300" name="answer"></textarea></label>'+quote+
         '<button type="button" class="wd-button" data-reschedule>Still waiting? Change date</button>','Save reply',form=>{
           const reply=String(form.get('answer')).trim();
           if(!reply)return false;
-          ui.host.change(p=>ui.G.logCallbackReply(p,ui.K,id,ui.guide().asOf,reply,target));
+          const on=ui.guide().asOf;
+          ui.host.change(p=>{
+            let next=p;
+            if(suite){
+              const num=v=>v===null||v===''?null:Number(v);
+              const rent=num(form.get('rent')), deposit=num(form.get('deposit'));
+              if(rent!==(suite.rent ?? null) || deposit!==(suite.deposit ?? null))next=ui.G.recordSuiteTerms(next,ui.K,suite.id,{rent,deposit,termsOn:on},on,'Confirmed terms for '+(suite.name || 'this suite'));
+            }
+            return ui.G.logCallbackReply(next,ui.K,id,on,reply,target);
+          });
         });
       sheet.querySelector('[data-reschedule]').onclick=()=>ui.actions.callbackDate(keyOf(id,target));
     });
@@ -102,7 +133,7 @@
         form.querySelector('[data-preview]').innerHTML='';
         form.querySelector('[data-choose]').hidden=!!s.picked;
         form.querySelector('[data-terms]').innerHTML=ui.field('Suite name','name',s.name || '', 'required maxlength="60" type="text"')+
-          ui.field('Quoted monthly rent','rent',s.rent ?? '')+
+          ui.field('Quoted monthly rent','rent',s.rent ?? '')+ui.field('One-time security deposit','deposit',s.deposit ?? '')+
           ui.chips('Laundry','laundry',[['','Need to confirm'],['included','Included in rent'],['monthly','Monthly fee'],['load','Per load'],['offsite','No laundry on site']],s.laundry || '')+
           ui.field('Quoted laundry rate','rate',s.laundryRate ?? '')+ui.field('Expected loads per month','loads',s.loadsPerMonth ?? '', 'type="number" min="0" max="1000" step="1"')+
           ui.chips('Sink installation','sink',[['','Need to confirm'],['existing','Already installed'],['landlord','Landlord covers it'],['founder','I cover it']],s.sinkCost || '')+
@@ -111,7 +142,7 @@
         for(const r of form.querySelectorAll('[name=laundry]'))r.onchange=rates;rates();
       }
       for(const r of form.querySelectorAll('[name=suite]'))r.onchange=load;load();
-      const valuesOf=f=>({name:f.get('name'),rent:f.get('rent') || null,laundry:f.get('laundry')||'',laundryRate:f.get('rate') || null,
+      const valuesOf=f=>({name:f.get('name'),rent:f.get('rent') || null,deposit:f.get('deposit') || null,laundry:f.get('laundry')||'',laundryRate:f.get('rate') || null,
         loadsPerMonth:f.get('loads')===''||f.get('loads')===null?null:Number(f.get('loads')),sinkCost:f.get('sink')||'',termsOn:ui.guide().asOf});
       form.onsubmit=e=>{
         e.preventDefault();if(!ui.host.canWrite())return;
@@ -136,9 +167,46 @@
     const name=values.name || 'Suite';
     return [chosen?'Chose '+name+' for opening':'Saved terms for '+name,
       values.rent!==null&&values.rent!==''?'$'+values.rent+' per month':'',
+      values.deposit!==null&&values.deposit!==''?'$'+values.deposit+' deposit':'',
       values.laundry==='included'?'Laundry included':values.laundry==='monthly'?'Laundry monthly fee'+(values.laundryRate?' $'+values.laundryRate:''):values.laundry==='load'?'Laundry per load'+(values.laundryRate?' $'+values.laundryRate:'')+(values.loadsPerMonth!==null?', '+values.loadsPerMonth+' loads a month':''):values.laundry==='offsite'?'No laundry on site':'',
       values.sinkCost==='existing'?'Sink already installed':values.sinkCost==='landlord'?'Landlord covers the sink':values.sinkCost==='founder'?'You cover the sink':''].filter(Boolean).join(' · ');
   }
+  /* ChatGPT, Build 116: packages, shifting target dates, and moving one service to after opening. */
+  ui.actions.createPackage=()=>{
+    const v=ui.guide().vision, offers=v.offerings.filter(o=>o.kind==='treatment' && o.status==='ready');
+    if(v.myMenu.locked || !offers.length)return;
+    ui.form('Add a package',ui.field('Package name','name','','type="text" required maxlength="60"')+
+      ui.chips('Treatment','item',offers.map(o=>[o.id,o.label]),offers[0].id)+
+      ui.field('Visits in package','visits',3,'type="number" required min="1" max="99" step="1"')+
+      ui.field('Total package price ($)','amount','','type="number" required min="0" max="1000000" step=".01"'),
+      'Save package',f=>{
+        const o=ui.guide().vision.offerings.find(o=>o.id===f.get('item'));
+        if(!o || ui.guide().vision.myMenu.locked)return false;
+        ui.host.change(p=>ui.G.setOffering(p,ui.K,{name:f.get('name'),service:o.service,kind:'package',includes:[{offering:o.id,qty:Number(f.get('visits'))}],amount:Number(f.get('amount')),status:'ready'},ui.guide().asOf));
+      });
+  };
+  ui.actions.shiftTargets=()=>{
+    const g=ui.guide(), slip=g.feasibility.blocker?.days;
+    if (!slip)return;
+    const rehearsal=g.roadmap.items.find(i=>i.id==='step:open-test' && !i.calendarSynced);
+    const opening=g.openingDate && ui.G.addDays(g.openingDate,slip), run=rehearsal?.due && ui.G.addDays(rehearsal.due,slip);
+    ui.form('Shift target dates',(opening?'<p>Opening day · '+esc(ui.date(opening))+'</p>':'')+(run?'<p>Rehearsal target · '+esc(ui.date(run))+'</p>':'')+'<p>Your follow-ups keep their dates.</p>','Use these targets',()=>ui.host.change(p=>{
+      const moved=opening?ui.G.setBlank(p,ui.K,'opening_date',opening):p;
+      return run?ui.G.dateStep(moved,ui.K,rehearsal.id,run):moved;
+    }));
+  };
+  ui.actions.leanLaunch=()=>{
+    const g=ui.guide(), choices=g.vision.services.filter(s=>s.intent==='open').flatMap(s=>{
+      const visits=s.treatments.filter(t=>(t.selected && t.intent==='open') || (t.intent!=='later' && t.intent!=='considering' && g.vision.offerings.some(o=>o.visit===t.id && o.service===s.id)));
+      return visits.length?visits.map(t=>[t.id,t.name]):[[s.id,s.name]];
+    });
+    if(!choices.length)return ui.host.showTab('services');
+    const blocked=g.roadmap.callbacks.find(r=>r.id===g.feasibility.blocker?.id && r.service);
+    ui.form('Move to after opening',ui.chips('Which service will wait?','service',choices,blocked?.service || choices[0][0])+'<p>Your opening date stays in place. Keep purchases and quotes for later.</p>','Move selected service',f=>ui.host.change(p=>{
+      const id=f.get('service');
+      return id?ui.G.deferOpeningService(p,ui.K,id,g.asOf):p;
+    }));
+  };
   /* My Decision Log: on this device only. The PDF is saved to her device; nothing here is sent anywhere. */
   ui.actions.decisionLog=()=>{
     const g=ui.guide(), pages=ui.G.decisionLogPages(g);

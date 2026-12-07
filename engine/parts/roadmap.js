@@ -119,6 +119,12 @@
       if (!goodKey(key) || !t.isDate(value.date)) return;
       const kept = { date: value.date }, subject = t.words(value.subject, 120);
       if (subject) kept.subject = subject;
+      // The service that depends on the answer (PR 76): moving that service after opening archives the follow-up.
+      if (typeof value.service === 'string' && /^(trt:)?[a-z][a-z-]{0,40}$/.test(value.service)) kept.service = value.service;
+      // A follow-up kept before parties existed remembers the suite it was set for (PR 76).
+      if (typeof value.suite === 'string' && /^s[1-9]$/.test(value.suite)) kept.suite = value.suite;
+      // How many times she followed up with no answer ("Followed up" moves the same follow-up; it earns nothing).
+      if (Number.isInteger(value.attempts) && value.attempts > 0) kept.attempts = Math.min(value.attempts, 99);
       callbacks[key] = kept;
     });
     if (Object.keys(callbacks).length) out.callbacks = callbacks;
@@ -234,6 +240,7 @@
       return [];
     };
     const credited = id => id !== 'step:room-device' ? [] : t.arr(t.obj(guide.shop).needs).filter(n => n.group === 'devices' && (n.state === 'owned' || n.state === 'received')).map(n => n.title);
+    const onMenu = service => !service || t.arr(t.obj(c.facts.answers).services).indexOf(service) >= 0 || t.arr(t.obj(c.facts.answers).openingVisits).indexOf(service) >= 0;
     const savedCallbacks = Object.keys(t.obj(slice.callbacks)).map(key => Object.assign({ key: key }, splitKey(key), slice.callbacks[key]));
 
     /* The fields every kind of item shares. `def` is its knowledge record; `base` is what differs by kind. */
@@ -265,21 +272,26 @@
       item.targets = item.canFollowUp ? targetsFor(item.id) : [];
       item.credited = item.canFollowUp ? credited(item.id) : [];
       item.followUps = []; item.followUp = null;
-      if (item.canFollowUp && !item.done && item.state !== 'skipped') {
-        item.followUps = savedCallbacks.filter(cb => cb.id === item.id).map(cb => {
-          const to = item.targets.find(x => x.id === cb.target);
-          return { key: cb.key, target: cb.target, targetLabel: to ? to.label : '', date: cb.date, subject: cb.subject || '', overdue: cb.date < asOf };
+      // A follow-up tied to a service shows only while that service is on her opening menu. A follow-up stays on a
+      // finished task (an order placed, its delivery still owed) until she logs the reply; it never reopens the task.
+      if (item.canFollowUp && item.state !== 'skipped') {
+        item.followUps = savedCallbacks.filter(cb => cb.id === item.id && onMenu(cb.service)).map(cb => {
+          const to = item.targets.find(x => x.id === (cb.target || cb.suite));
+          return { key: cb.key, target: cb.target, targetLabel: to ? to.label : '', date: cb.date, subject: cb.subject || '', service: cb.service || '', attempts: cb.attempts || 0, overdue: cb.date < asOf };
         }).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.key < b.key ? -1 : 1));
         if (item.followUps.length) {
           item.followUp = item.followUps[0];
-          item.wait = Object.assign({}, item.wait, { state: 'waiting', label: item.followUps.length > 1 ? 'Waiting for ' + item.followUps.length + ' replies' : 'Waiting for a reply' });
-          item.state = 'waiting';
+          if (!item.done) {
+            item.wait = Object.assign({}, item.wait, { state: 'waiting', label: item.followUps.length > 1 ? 'Waiting for ' + item.followUps.length + ' replies' : 'Waiting for a reply' });
+            item.state = 'waiting';
+          }
         }
       }
       items.push(item); byId[item.id] = item;
     };
     t.arr(guide.areas).forEach(a => {
-      a.decisions.forEach(d => add(decDef[d.id] || { id: d.id }, { kind: 'decision', title: d.title, how: d.why, why: d.why, areaId: a.id, done: d.status !== 'open', completionSource: d.status === 'made' ? 'choice' : d.status === 'settled' ? 'foundation' : '', completedOn: d.chosen ? d.chosen.date : '', due: datesSaved[d.id] || '',
+      // The look of her brand is chosen in Candle 01 Vision, not as a launch task (the founder, Ember brief).
+      a.decisions.filter(d => d.id !== 'dec:brand-feel').forEach(d => add(decDef[d.id] || { id: d.id }, { kind: 'decision', title: d.title, how: d.why, why: d.why, areaId: a.id, done: d.status !== 'open', completionSource: d.status === 'made' ? 'choice' : d.status === 'settled' ? 'foundation' : '', completedOn: d.chosen ? d.chosen.date : '', due: datesSaved[d.id] || '',
         // A choice comes before the work that follows from it.
         usual: 0 }));
       a.steps.forEach(s => {
@@ -330,6 +342,21 @@
       if (at < 0) at = 0;
       const next = left.splice(at, 1)[0]; placed[next.id] = true; ranked.push(next);
     }
+    // Without a date (PR 76): the longest wait she was told about, counting what waits behind it, goes first.
+    if (!opening) {
+      const impact = i => ranked.filter(child => ahead[child.id].includes(i));
+      const weights = new Map(ranked.map(i => {
+        const downstream=impact(i);
+        return [i, [Math.max(0,...[i,...downstream].map(x=>x.wait?.toldDays || 0)), downstream.length]];
+      }));
+      const priority = ranked.slice().sort((a,b) => weights.get(b)[0]-weights.get(a)[0] || weights.get(b)[1]-weights.get(a)[1]);
+      const queue=new Set(ranked);
+      ranked.length=0;
+      while(queue.size) {
+        const next=priority.find(i=>queue.has(i) && !ahead[i.id].some(p=>queue.has(p))) || queue.values().next().value;
+        ranked.push(next);queue.delete(next);
+      }
+    }
     ranked.forEach((i, at) => {
       i.rank = at + 1;
       const target = leads[i.id];
@@ -365,7 +392,7 @@
     const stateOf = (n, list) => !n.total ? 'empty' : n.open === 0 ? 'complete' : n.done > 0 || n.waiting > 0 || list.some(i => i.week) ? 'started' : 'open';
     guide.tiles = t.arr(cfg.tiles).map(tile => {
       const mine = items.filter(i => i.tile === tile.id), n = count(mine);
-      return Object.assign({ id: tile.id, label: tile.label, state: stateOf(n, mine), percent: n.total ? Math.round(n.done / n.total * 100) : 0, items: show(mine),
+      return Object.assign({ id: tile.id, label: tile.label, state: stateOf(n, mine), percent: n.total ? Math.round((n.done + 0.5 * n.waiting) / n.total * 100) : 0, /* waiting on a reply counts half (ChatGPT, Build 116) */ items: show(mine),
         groups: t.arr(cfg.groups).filter(g => g.tile === tile.id).map(g => { const list = mine.filter(i => i.group === g.id); return Object.assign({ id: g.id, label: g.label, items: show(list) }, count(list)); }) }, n);
     });
 
@@ -376,8 +403,8 @@
     /* Every open follow-up, one row per party, soonest first: what Today brings back when it is due. A row carries
        the task's id and its own key, so a tap lands on the same record. */
     guide.roadmap.callbacks = [];
-    items.forEach(i => i.followUps.forEach(f => guide.roadmap.callbacks.push(Object.assign({ id: i.id, title: i.title, tile: i.tile, tileLabel: i.tileLabel, due: i.due, week: i.week }, f))));
-    guide.roadmap.callbacks.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.key < b.key ? -1 : 1));
+    items.forEach(i => i.followUps.forEach(f => guide.roadmap.callbacks.push(Object.assign({ id: i.id, title: i.title, tile: i.tile, tileLabel: i.tileLabel, due: i.due, week: i.week, done: i.done }, f))));
+    guide.roadmap.callbacks.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : byId[a.id].rank - byId[b.id].rank || (a.key < b.key ? -1 : 1)));
     /* What she heard back, newest first, with the task's title and the party's name. */
     const nameOf = (id, target) => { const it = byId[id]; const to = it && t.arr(it.targets).find(x => x.id === target); return to ? to.label : ''; };
     guide.roadmap.replyLog = t.arr(slice.replyLog).map((e, at) => Object.assign({ at: at, target: '', kind: 'reply' }, e, { title: (byId[e.id] || stepDef[e.id] || compDef[e.id] || decDef[e.id] || {}).title || e.id, targetLabel: nameOf(e.id, e.target) }))
@@ -405,6 +432,59 @@
       else if (notStarted.length && daysLeft < limits.tightDays) Object.assign(f, { status: 'tight', reason: 'waits', message: waitsMessage });
       else Object.assign(f, { status: 'reachable', message: copy.reachable });
     }
+    // Work back from opening through applicable dependencies. Only use the founder's quoted
+    // lead times. The result is a latest possible start with known waits, not a promise.
+    if (opening && daysLeft >= 0) {
+      const remaining = items.filter(i => i.required && live(i));
+      const remainingIds = new Set(remaining.map(i => i.id));
+      const children = new Map(remaining.map(i => [i.id, []]));
+      remaining.forEach(i => afterOf(i).filter(p => remainingIds.has(p.id)).forEach(p => children.get(p.id).push(i)));
+      const latest = new Map();
+      const latestStart = (i, path) => {
+        if (latest.has(i.id)) return latest.get(i.id);
+        if (path.has(i.id)) return null;
+        const branch = new Set(path).add(i.id);
+        const starts = children.get(i.id).map(child => latestStart(child, branch));
+        if (starts.includes(null)) return null;
+        const finish = [opening, i.due || opening, ...starts].sort()[0];
+        const start = t.addDays(finish, -(i.wait?.toldDays || 0));
+        latest.set(i.id, start);
+        return start;
+      };
+      remaining.forEach(i => {
+        const start = latestStart(i, new Set());
+        if (start && start < opening) i.latestStart = start;
+      });
+      const urgent = remaining.filter(i => i.latestStart && i.state === 'open' && !i.waitsOn.length)
+        .sort((a, b) => a.latestStart.localeCompare(b.latestStart) || a.rank - b.rank)[0];
+      if (urgent) f.startBy = { id: urgent.id, title: urgent.title, date: urgent.latestStart };
+      const slipping = remaining.filter(i => i.latestStart && (i.wait?.startedOn || asOf) > i.latestStart).sort((a,b)=>t.daysBetween(b.latestStart,b.wait?.startedOn || asOf)-t.daysBetween(a.latestStart,a.wait?.startedOn || asOf))[0];
+      if (slipping) {
+        f.blocker = {id:slipping.id, title:slipping.title, days:t.daysBetween(slipping.latestStart,slipping.wait?.startedOn || asOf)};
+      }
+      if (slipping && f.status !== 'not-reachable') {
+        f.status = 'tight';
+        f.reason = 'lead-time';
+        f.message = 'The timing you entered for “' + slipping.title + '” puts your opening date at risk.';
+      }
+    }
+    // A known wait must also fit a dependent rehearsal, even without a launch date.
+    const rehearsal=byId['step:open-test'];
+    if (rehearsal?.due && !rehearsal.done) {
+      for (const i of items.filter(i=>i.required && i.wait?.toldDays && (live(i) || i.followUp))) {
+        const delivery=t.addDays(i.wait.startedOn || asOf,i.wait.toldDays);
+        const days=t.daysBetween(rehearsal.due,delivery);
+        if (days>0 && (!f.blocker || days>f.blocker.days) && (i.wait.kind==='shipping' || afterOf(rehearsal).includes(i))) f.blocker={id:i.id,title:i.title,days};
+      }
+    }
+    if (opening) for(const i of items.filter(i=>i.done && i.followUps.length && i.wait?.expectedBy)) {
+      const days=t.daysBetween(opening,i.wait.expectedBy);
+      if(days>0 && days>(f.blocker?.days || 0))f.blocker={id:i.id,title:i.title,days};
+    }
+    if(f.blocker && f.status!=='not-reachable'){
+      f.status='tight'; f.reason='lead-time';
+      f.message='The quoted timing for “'+f.blocker.title+'” leaves a gap of '+f.blocker.days+' days.';
+    }
     guide.feasibility = f;
   }
   function lower(text) { const s = String(text || ''); return s.charAt(0).toLowerCase() + s.slice(1); }
@@ -414,19 +494,27 @@
   const known = (ctx, id) => typeof id === 'string' && ITEM_ID.test(id) && ['steps', 'decisions', 'compliance'].some(list => ctx.tools.arr(ctx.knowledge[list]).some(x => x.id === id));
   const unpin = (desk, ids) => Object.keys(desk).forEach(week => { desk[week] = desk[week].filter(id => ids.indexOf(id) < 0); if (!desk[week].length) delete desk[week]; });
 
+  const addReply = (ctx, entry) => { const log = ctx.slice.replyLog || (ctx.slice.replyLog = []); log.push(entry); if (log.length > MAX_REPLIES) log.splice(0, log.length - MAX_REPLIES); };
+
   const commands = {
     /* Put one item on a week of her desk: G.pinStep(plan, K, itemId, weekOf). `weekOf` is any day of that week.
        An empty week takes it off her desk; the item stays on her roadmap. A pin is a plan, never a lock, and it does
        not start a wait. */
-    /* A follow-up: G.scheduleCallback(plan, K, taskId, date, subject, target). The same task and target again
-       moves that one follow-up; another target is another follow-up. `target` is optional. */
-    scheduleCallback(ctx, id, date, subject, target) {
-      const t = ctx.tools;
-      if (!known(ctx, id) || !t.isDate(date) || !goodTarget(target) || (FOLLOW_UP.indexOf(id) < 0 && !t.arr(ctx.knowledge.steps).concat(t.arr(ctx.knowledge.compliance)).some(x => x.id === id && x.wait))) return;
+    /* A follow-up: G.scheduleCallback(plan, K, taskId, date, subject, target, service). The same task and target
+       again moves that one follow-up (keeping its tries and service); another target is another follow-up. On a
+       Space & Room task with no target, the suite she chose is the target. `service` (a service or treatment id)
+       ties it to that service; '' clears it; undefined keeps it. */
+    scheduleCallback(ctx, id, date, subject, target, service) {
+      const t = ctx.tools, K = ctx.knowledge;
+      if (!known(ctx, id) || !t.isDate(date) || !goodTarget(target) || (FOLLOW_UP.indexOf(id) < 0 && !t.arr(K.steps).concat(t.arr(K.compliance)).some(x => x.id === id && x.wait))) return;
+      if (!target && /^step:space-/.test(id)) { const picked = t.arr(ctx.plan.spaces).find(sp => sp.picked); if (picked) target = picked.id; }
       const callbacks = ctx.slice.callbacks || (ctx.slice.callbacks = {}), key = keyOf(id, target);
       if (!callbacks[key] && Object.keys(callbacks).length >= MAX_CALLBACKS) return;
-      const kept = { date: date }, words = t.words(subject, 120);
-      if (words) kept.subject = words;
+      const kept = Object.assign({}, callbacks[key] || {}, { date: date }), words = t.words(subject, 120);
+      if (words) kept.subject = words; else delete kept.subject;
+      if (service !== undefined) {
+        if (t.arr(K.services).concat(t.arr(K.treatments)).some(x => x.id === service)) kept.service = service; else delete kept.service;
+      }
       callbacks[key] = kept;
     },
     /* Take one follow-up off without a reply (she no longer needs that answer). The others stay. */
@@ -434,6 +522,36 @@
       if (!ctx.slice.callbacks || !goodTarget(target)) return;
       delete ctx.slice.callbacks[keyOf(id, target)];
       if (!Object.keys(ctx.slice.callbacks).length) delete ctx.slice.callbacks;
+    },
+    /* "Followed up": G.nudgeCallback(plan, K, key, on, date). She chased a due follow-up with no answer; the same
+       follow-up moves to `date` and counts the try. Only a due follow-up moves, so a second tap changes nothing. */
+    nudgeCallback(ctx, key, on, date) {
+      const t = ctx.tools, saved = t.obj(ctx.slice.callbacks)[key];
+      if (!ctx.slice.callbacks || !ctx.slice.callbacks[key] || !t.isDate(on) || !t.isDate(date) || date <= on || saved.date > on) return;
+      saved.date = date; saved.attempts = Math.min((saved.attempts || 0) + 1, 99);
+      const k = splitKey(key), entry = { id: k.id, on: on, answer: 'Followed up. Check back ' + date + '.' };
+      if (k.target) entry.target = k.target;
+      addReply(ctx, entry);
+    },
+    /* Move a service or treatment after opening (PR 76): G.deferOpeningService(plan, K, id, on). Its follow-ups are
+       archived in her log, with what they asked; nothing else changes. */
+    deferOpeningService(ctx, id, on) {
+      const K = ctx.knowledge, t = ctx.tools;
+      const treatment = t.arr(K.treatments).find(x => x.id === id), service = t.arr(K.services).find(x => x.id === id);
+      if ((!treatment && !service) || !t.isDate(on)) return;
+      const moved = treatment ? G.setTreatmentIntent(ctx.plan, K, id, 'later', on) : G.setIntent(ctx.plan, K, id, 'later', on);
+      ctx.plan.menu = moved.menu; ctx.plan.log = moved.log;
+      Object.keys(ctx.slice.callbacks || {}).forEach(key => {
+        const cb = ctx.slice.callbacks[key];
+        if (cb.service !== id && !(service && t.arr(K.treatments).some(x => x.id === cb.service && x.service === id))) return;
+        delete ctx.slice.callbacks[key];
+        const k = splitKey(key);
+        if (ctx.slice.waits && !k.target) delete ctx.slice.waits[k.id];
+        const entry = { id: k.id, on: on, answer: t.words('Moved ' + (treatment || service).name + ' after opening. Archived follow-up: ' + (cb.subject || k.id), 300) };
+        if (k.target) entry.target = k.target;
+        addReply(ctx, entry);
+      });
+      if (ctx.slice.callbacks && !Object.keys(ctx.slice.callbacks).length) delete ctx.slice.callbacks;
     },
     /* What the person said: G.logCallbackReply(plan, K, taskId, on, answer, target). It closes that one follow-up
        and keeps the answer in her log. It does not complete the task: that stays her tick. */
@@ -444,25 +562,36 @@
       if (!text) return;
       const entry = { id: id, on: on, answer: text };
       if (target) entry.target = target;
-      const log = ctx.slice.replyLog || (ctx.slice.replyLog = []);
       // A second tap on Save is not a second reply.
-      const last = log.filter(e => e.id === id && (e.target || '') === (target || '')).pop();
-      if (!last || last.on !== on || last.answer !== text) { log.push(entry); if (log.length > MAX_REPLIES) log.splice(0, log.length - MAX_REPLIES); }
+      const log = t.arr(ctx.slice.replyLog), last = log.filter(e => e.id === id && (e.target || '') === (target || '')).pop();
+      if (!last || last.on !== on || last.answer !== text) addReply(ctx, entry);
       if (ctx.slice.callbacks) { delete ctx.slice.callbacks[key]; if (!Object.keys(ctx.slice.callbacks).length) delete ctx.slice.callbacks; }
     },
     /* A suite's terms as the landlord gave them: G.recordSuiteTerms(plan, K, suiteId, values, on, summary). Saved on
-       the suite (G.setSpace) and dated in her log. Saving the same terms twice changes nothing. */
+       the suite (G.setSpace) and dated in her log. Saving the same terms twice changes nothing. Choosing a suite for
+       opening when another was chosen marks the other Passed (its terms kept) and archives its follow-ups (PR 76). */
     recordSuiteTerms(ctx, suiteId, values, on, summary) {
       const t = ctx.tools;
       if (!/^s[1-4]$/.test(suiteId) || !t.isDate(on)) return;
       const next = G.setSpace(ctx.plan, suiteId, values);
       if (!next.spaces.some(s => s.id === suiteId)) return;
       if (JSON.stringify(next.spaces) === JSON.stringify(ctx.plan.spaces)) return;
+      const old = t.obj(values).picked ? ctx.plan.spaces.find(s => s.picked && s.id !== suiteId) : null;
+      if (old) {
+        next.spaces.find(s => s.id === old.id).passedOn = on;
+        delete next.spaces.find(s => s.id === suiteId).passedOn;
+        Object.keys(ctx.slice.callbacks || {}).forEach(key => {
+          const k = splitKey(key), cb = ctx.slice.callbacks[key];
+          if (k.target !== old.id && cb.suite !== old.id) return;
+          delete ctx.slice.callbacks[key];
+          addReply(ctx, { id: k.id, on: on, answer: t.words('Passed on this suite. Archived follow-up: ' + (cb.subject || k.id), 300), target: old.id });
+        });
+        if (ctx.slice.callbacks && !Object.keys(ctx.slice.callbacks).length) delete ctx.slice.callbacks;
+        addReply(ctx, { id: 'step:space-included', on: on, answer: 'Passed on this suite. Its terms are kept for reference.', target: old.id, kind: 'terms' });
+      }
       ctx.plan.spaces = next.spaces;
       const text = t.words(summary, 300);
-      if (!text) return;
-      const log = ctx.slice.replyLog || (ctx.slice.replyLog = []);
-      log.push({ id: 'step:space-included', on: on, answer: text, target: suiteId, kind: 'terms' }); if (log.length > MAX_REPLIES) log.splice(0, log.length - MAX_REPLIES);
+      if (text) addReply(ctx, { id: 'step:space-included', on: on, answer: text, target: suiteId, kind: 'terms' });
     },
     pinStep(ctx, id, weekOf) {
       const t = ctx.tools, desk = ctx.slice.desk || (ctx.slice.desk = {});

@@ -13,7 +13,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.8.23'; // 1.8.22: the room part (engine/parts/room.js) gives guide.room, what to ask in each of the six Space & Room tasks from her opening menu, her suites, her Money lines and her earlier answers, each topic once; G.roomTaskGuide moves there (Build 115). 1.8.21: G.roomTaskGuide in the core (PR 75, ChatGPT). 1.8.20: G.calendarProfits projects her Profits plan onto the working days of a calendar month (Day, Week and Month are views of one plan; Build 111, ChatGPT). 1.8.19: Profits takes patients per treatment (perTreatment) and gives each treatment its whole patients a week and its month. 1.8.18: an add-on can take zero extra minutes during a visit. 1.8.17: all selected visits count toward projected revenue and time, annual bills keep their billed amount, and her own cost wins over a library default. 1.8.16: G.visitPreview, what one visit of a treatment she is still pricing leaves after supplies and per hour (the Add a service sheet, Build 105), read from money.supplyBasis. 1.8.15: a machine she picked in Services is counted in To open once a treatment on her menu uses it (the device rule, Build 103), at its listed price with its source; money.board lines say what they are (item) and Services in To open splits per treatment (parts). 1.8.14: an owned Money line says where it was said (ownedFrom: answers, services or you), and G.unownNeed takes back "I own this". 1.8.13: Money's owned lines are one group, "You already own", From Services first, a line says if she can mark it owned, and Profits' default weekly patients stays within 0 to 40. 1.8.12: search (the search part, G.search), one box that finds every place a thing touches her plan. 1.8.11: live draft numbers while she edits her menu (money.visit.draft; the review still waits for the lock), and money.neededFor. 1.8.10: examples that are not hers (one advertised rent, another brand's kit) are comparisons beside her totals, never in them (E-64). 1.8.8: launch chapter numbers and labels come from guide content. 1.8.7: a locked treatment with a known contribution qualifies for Money review. 1.8.6: her Money review survives opening a finished menu (paused, not changed), a chapter's ember is work scheduled for any week, and the reopened flag is cleared when she completes her menu again. 1.8.5: the seven chapters on Today (homeJourney, in the candles part) and the flag an explicit menu unlock leaves. 1.8.4: the candle she is on, and the words for Today's candle card (the candles part). 1.8.3: verified cost and menu readings; 1.8.2: Service Safety in two parts, habits by service and credentials listed once (the safety part). 1.8.1: a finished step no longer hides what usually comes before the work after it (the roadmap part). Earlier note: Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
+  var VERSION = '1.8.23'; // 1.8.23 (Build 116): follow-ups per task and party, suite terms into Money with a preview and kept conflicts, My Decision Log, plan format 9 (PR 76 with Claude). 1.8.22: the room part (engine/parts/room.js) gives guide.room, what to ask in each of the six Space & Room tasks from her opening menu, her suites, her Money lines and her earlier answers, each topic once; G.roomTaskGuide moves there (Build 115). 1.8.21: G.roomTaskGuide in the core (PR 75, ChatGPT). 1.8.20: G.calendarProfits projects her Profits plan onto the working days of a calendar month (Day, Week and Month are views of one plan; Build 111, ChatGPT). 1.8.19: Profits takes patients per treatment (perTreatment) and gives each treatment its whole patients a week and its month. 1.8.18: an add-on can take zero extra minutes during a visit. 1.8.17: all selected visits count toward projected revenue and time, annual bills keep their billed amount, and her own cost wins over a library default. 1.8.16: G.visitPreview, what one visit of a treatment she is still pricing leaves after supplies and per hour (the Add a service sheet, Build 105), read from money.supplyBasis. 1.8.15: a machine she picked in Services is counted in To open once a treatment on her menu uses it (the device rule, Build 103), at its listed price with its source; money.board lines say what they are (item) and Services in To open splits per treatment (parts). 1.8.14: an owned Money line says where it was said (ownedFrom: answers, services or you), and G.unownNeed takes back "I own this". 1.8.13: Money's owned lines are one group, "You already own", From Services first, a line says if she can mark it owned, and Profits' default weekly patients stays within 0 to 40. 1.8.12: search (the search part, G.search), one box that finds every place a thing touches her plan. 1.8.11: live draft numbers while she edits her menu (money.visit.draft; the review still waits for the lock), and money.neededFor. 1.8.10: examples that are not hers (one advertised rent, another brand's kit) are comparisons beside her totals, never in them (E-64). 1.8.8: launch chapter numbers and labels come from guide content. 1.8.7: a locked treatment with a known contribution qualifies for Money review. 1.8.6: her Money review survives opening a finished menu (paused, not changed), a chapter's ember is work scheduled for any week, and the reopened flag is cleared when she completes her menu again. 1.8.5: the seven chapters on Today (homeJourney, in the candles part) and the flag an explicit menu unlock leaves. 1.8.4: the candle she is on, and the words for Today's candle card (the candles part). 1.8.3: verified cost and menu readings; 1.8.2: Service Safety in two parts, habits by service and credentials listed once (the safety part). 1.8.1: a finished step no longer hides what usually comes before the work after it (the roadmap part). Earlier note: Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var AREA_PACE_DAYS = 14; // how long one open candle usually takes, for the honest read of her opening date (companion.js says "about two weeks each")
   var arr = function (v) { return Array.isArray(v) ? v : []; };
@@ -66,7 +66,7 @@
      estimates. A plan carries the lowest level that can read all of it, in `v`. Every new saved field raises
      FORMAT, and an engine that meets a plan above its own level changes nothing in it: it cannot know what it
      would be throwing away. It still reads what it understands and says the plan is newer (`newerPlan`). */
-  var FORMAT = 9; // 9: a suite's laundry, sink and terms date, and follow-ups and replies kept per task and party (1.8.23, Build 116; docs/contracts/connected-engine.md, 15). Staging only until the founder approves it.
+  var FORMAT = 9; // 9: a suite's laundry, sink, deposit, terms date and the day she passed on it, a decision's detail, and follow-ups and replies kept per task and party (1.8.23, Build 116; docs/contracts/connected-engine.md, 15). Staging only until the founder approves it.
   // 8: what an installed part keeps for her, under `ext` (1.8.0, the connected engine; approved by the founder on December 3, 2026).
   // 3: her approach on a service, and her collection (1.7.15). 4: her offerings (1.7.16). Both approved by the founder on December 1, 2026.
   // 5: optional upgrades on an offering, bundles, and "Done with menu" (1.7.22), asked for by the founder on December 2, 2026 (docs/contracts/my-menu.md, 8).
@@ -105,7 +105,7 @@
   var OWN_FIELDS = ['brand', 'brandName', 'category', 'tags', 'about', 'amount'];
   function level(p) {
     var road = obj(obj(p.ext).roadmap);
-    if (p.spaces.some(function (sp) { return ['laundry', 'laundryRate', 'loadsPerMonth', 'sinkCost', 'termsOn'].some(function (f) { return own(sp, f); }); }) || own(road, 'callbacks') || own(road, 'replyLog')) return 9;
+    if (p.spaces.some(function (sp) { return ['laundry', 'laundryRate', 'loadsPerMonth', 'sinkCost', 'termsOn', 'deposit', 'passedOn'].some(function (f) { return own(sp, f); }); }) || Object.keys(p.decisions).some(function (k) { return own(p.decisions[k], 'detail'); }) || own(road, 'callbacks') || own(road, 'replyLog')) return 9;
     if (p.ext && Object.keys(p.ext).length) return 8;
     if (p.offerings.some(function(o) { return o.seriesVisits || o.customExtras || own(o,"sharedExtras") || arr(o.upgrades).some(function(u){ return own(u,"minutes"); }); })) return 7;
     if (Object.keys(p.collect).some(function (id) { return OWN_FIELDS.some(function (f) { return own(p.collect[id], f); }); })) return 6;
@@ -205,6 +205,7 @@
       var d = obj(r.decisions[k]);
       if (!safeKey(k) || !safeKey(d.option)) return;
       p.decisions[k] = { option: d.option, date: isDate(d.date) ? d.date : '' };
+      if (typeof d.detail==='string' && d.detail.trim()) p.decisions[k].detail=words(d.detail,120);
       if (typeof d.other === 'string' && d.other.trim()) p.decisions[k].other = d.other.trim().slice(0, 80);
     });
     Object.keys(obj(r.steps)).slice(0, 300).forEach(function (k) {
@@ -316,6 +317,8 @@
     arr(r.spaces).slice(0, 4).forEach(function (x) {
       var sp = obj(x); if (typeof sp.id !== 'string' || !/^s[1-9]$/.test(sp.id) || spaceIds[sp.id]) return; spaceIds[sp.id] = true;
       var out = { id: sp.id, has: {} }, rent = amount(sp.rent), nm = words(sp.name, 60), nt = words(sp.note, 200);
+      if (amount(sp.deposit) !== null) out.deposit = amount(sp.deposit);
+      if (isDate(sp.passedOn)) out.passedOn = sp.passedOn;
       if (rent !== null) out.rent = rent; if (nm) out.name = nm; if (nt) out.note = nt;
       if (['included','monthly','load','offsite'].includes(sp.laundry)) out.laundry=sp.laundry;
       if (['monthly','load'].includes(out.laundry) && amount(sp.laundryRate)!==null) out.laundryRate=amount(sp.laundryRate);
@@ -1057,6 +1060,13 @@
     menu.cleared = menuItems.length === 0 && Object.keys(progress.menu).some(function (sid) { return progress.menu[sid].removed === true && serviceIndex[sid]; });
     if (menuItems.length) facts.answers.services = menu.now.map(function (m) { return m.id; });
     else if (menu.cleared) facts.answers.services = [];
+    facts.answers.menuPlanning = progress.vision.savedOn || progress.offerings.length ? 'active' : 'draft';
+    facts.answers.openingVisits = menu.now.flatMap(function (service) {
+      var selected = service.treatments.filter(function (id) { return (service.tIntent[id] || service.defaultIntent) === 'open'; });
+      return selected.concat(arr(progress.offerings).filter(function (o) {
+        return o.service === service.id && o.visit && (!service.tIntent[o.visit] || service.tIntent[o.visit] === 'open');
+      }).map(function (o) { return o.visit; }));
+    });
     /* Her vision counts as she builds it (E-37, the founder, December 1, 2026). Her opening list and
        money follow her menu as it stands, saved or not: a service she has not touched keeps its
        questionnaire answer, one she set to consider or later waits, one she took off is gone. Before
@@ -1146,7 +1156,7 @@
           pickId: pick ? pick.id : '', pickWhy: pick ? pick.pickWhy : '',
           blanks: arr(d.blanks).slice(),
           options: options.map(function (o) { return { id: o.id, label: o.label, bestIf: o.bestIf, points: arr(o.points).slice(), price: o.price || '', priceCheckedOn: o.priceCheckedOn || '', priceStale: isDate(o.priceCheckedOn) && daysBetween(o.priceCheckedOn, asOf) > FRESH_DAYS, logo: o.logo || '', icon: o.icon || '', palette: arr(o.palette).slice(), link: o.link || '', linkLabel: o.linkLabel || '', weCanSetUp: !!o.weCanSetUp, pick: !!pick && pick.id === o.id, owns: !!o.owns, product: o.product && catIndex[o.product] ? { id: o.product, record: catIndex[o.product], price: price(catIndex[o.product]), photo: catIndex[o.product].photo || '' } : null }; }),
-          chosen: chosen ? { option: chosen.option, label: chosenOption ? chosenOption.label : (chosen.other || d.otherLabel), date: chosen.date || '', palette: chosenOption ? arr(chosenOption.palette).slice() : [], link: chosenOption ? chosenOption.link || '' : '', linkLabel: chosenOption ? chosenOption.linkLabel || '' : '' } : null,
+          chosen: chosen ? { option: chosen.option, ...(chosen.detail ? {detail:chosen.detail} : {}), label: chosenOption ? chosenOption.label : (chosen.other || d.otherLabel), date: chosen.date || '', palette: chosenOption ? arr(chosenOption.palette).slice() : [], link: chosenOption ? chosenOption.link || '' : '', linkLabel: chosenOption ? chosenOption.linkLabel || '' : '' } : null,
           setupRequested: !!progress.setup[d.id]
         };
         decision.overdue = decision.status === 'open' && decision.due < asOf;
@@ -1576,7 +1586,7 @@
   function spacesPart(c) {
     var k = c.k, progress = c.progress;
     var checks = arr(k.spaceChecks).map(function (c) { return { id: c[0], label: c[1] }; });
-    var spaces = { checks: checks, items: progress.spaces.map(function (sp) { return { id: sp.id, laundry:sp.laundry || '', laundryRate:sp.laundryRate ?? null, loadsPerMonth:sp.loadsPerMonth ?? null, sinkCost:sp.sinkCost || '', termsOn:sp.termsOn || '', name: sp.name || '', note: sp.note || '', rent: own(sp, 'rent') ? sp.rent : null, use: sp.use || '', has: Object.assign({}, sp.has), met: checks.filter(function (c) { return sp.has[c.id]; }).length, picked: !!sp.picked }; }) };
+    var spaces = { checks: checks, items: progress.spaces.map(function (sp) { return { id: sp.id, ...(sp.deposit!=null?{deposit:sp.deposit}:{}), ...(sp.passedOn?{passedOn:sp.passedOn}:{}), laundry:sp.laundry || '', laundryRate:sp.laundryRate ?? null, loadsPerMonth:sp.loadsPerMonth ?? null, sinkCost:sp.sinkCost || '', termsOn:sp.termsOn || '', name: sp.name || '', note: sp.note || '', rent: own(sp, 'rent') ? sp.rent : null, use: sp.use || '', has: Object.assign({}, sp.has), met: checks.filter(function (c) { return sp.has[c.id]; }).length, picked: !!sp.picked }; }) };
     return { spaces: spaces };
   }
   /* Which brands serve a service, by shelf and approach. A brand with no approach recorded is shown on every approach of its shelf. */
@@ -1786,7 +1796,7 @@
      Her own words (practice name, notes, the name of another provider) stay local. */
   function shareable(raw) {
     var p = clean(raw); p.v = level(p);
-    Object.keys(p.decisions).forEach(function (k) { delete p.decisions[k].other; });
+    Object.keys(p.decisions).forEach(function (k) { delete p.decisions[k].other; delete p.decisions[k].detail; });
     Object.keys(p.comply).forEach(function (k) { delete p.comply[k].note; });
     Object.keys(p.buy).forEach(function (k) { delete p.buy[k].name; delete p.buy[k].ref; });
     Object.keys(p.prefer).forEach(function (k) { delete p.prefer[k].other; if (!Object.keys(p.prefer[k]).length) delete p.prefer[k]; });
@@ -1832,13 +1842,14 @@
   /* Progress changes return a new object; the caller saves it. */
   function withProgress(raw, change) { if (newer(raw)) return untouched(raw); var p = clean(raw); change(p); p.v = level(p); return p; }
   function begin(raw, asOf) { return withProgress(raw, function (p) { if (!p.startedOn && isDate(asOf)) p.startedOn = asOf; }); }
-  function choose(raw, knowledge, decisionId, optionId, asOf, other) {
+  function choose(raw, knowledge, decisionId, optionId, asOf, other, detail) {
     var d = arr(knowledge.decisions).find(function (x) { return x.id === decisionId; });
     if (!d || !isDate(asOf) || !(optionId === 'other' || arr(d.options).some(function (o) { return o.id === optionId; }))) return normalize(raw);
     return withProgress(raw, function (p) {
       var before = p.decisions[decisionId];
       if (before && before.option !== optionId) note(p, asOf, 'decision', decisionId, before.option, optionId);
       p.decisions[decisionId] = { option: optionId, date: asOf }; if (optionId === 'other' && typeof other === 'string' && other.trim()) p.decisions[decisionId].other = other.trim().slice(0, 80);
+      if (typeof detail==='string' && detail.trim()) p.decisions[decisionId].detail=words(detail,120);
       // A decision about something she buys keeps her purchase in step, unless money is already committed.
       if (!d.need) return;
       var o = arr(d.options).find(function (x) { return x.id === optionId; }), b = p.buy[d.need] || null;

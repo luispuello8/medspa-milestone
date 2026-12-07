@@ -292,6 +292,8 @@
       if (!sp) return null;
       const tag = spaceTag(sp);
       if (id === 'cost:rent' && typeof sp.rent === 'number') return { amount: sp.rent, evidence: 'quote', note: 'from-chosen-space', perMonth: true, fromSpace: tag };
+      // Her one-time deposit (PR 76), kept apart from monthly rent and laundry.
+      if (id === 'cost:location-deposit' && typeof sp.deposit === 'number') return { amount: sp.deposit, evidence: 'quote', note: 'from-chosen-space', fromSpace: tag };
       if (id !== 'cost:laundry') return null;
       if (sp.laundry === 'included') return { amount: 0, evidence: 'quote', note: 'included-in-rent', perMonth: true, fromSpace: tag };
       if (sp.laundry === 'monthly') return sp.laundryRate != null ? { amount: sp.laundryRate, evidence: 'quote', note: 'from-chosen-space', perMonth: true, fromSpace: tag }
@@ -555,7 +557,7 @@
      G.spacePickPreview(input, spaceId) -> { space, rows[{ id, label, before, after, conflict }], monthlyBefore,
      monthlyAfter, changes }. `before` and `after` are { amount, evidence, note }; an unknown amount stays null. It
      builds the plan twice (as it is, and with that suite chosen) and saves nothing. */
-  const PREVIEW_COSTS = ['cost:rent', 'cost:laundry'];
+  const PREVIEW_COSTS = ['cost:location-deposit', 'cost:rent', 'cost:laundry'];
   function spacePickPreview(input, spaceId) {
     const inp = input || {}, progress = inp.progress || G.begin({}, inp.asOf);
     const now = G.build(inp), sp = ((now.spaces && now.spaces.items) || []).find(x => x.id === spaceId);

@@ -21,6 +21,8 @@
   }
   function create(host,c,onEdit){
 
+    let paybackPace=5;
+
     function completionKey(vision){
       // A changed collection reference or offering reopens this device's copy for review.
       const data=JSON.stringify(vision.offerings.map(o=>[o.id,o.label,o.status,o.minutes,o.amount,o.uses,o.includes]));
@@ -170,8 +172,11 @@
        is a field, so she can put her name on it right there; on the finished menu and the client preview it is print. */
     function plate(editable){
       const name=host.guide().practiceName||'';
-      return '<header class="tm-plate">'+(editable?'<input class="tm-plate-name" type="text" maxlength="60" autocomplete="off" data-v-field="practice" aria-label="Your practice name" placeholder="Your practice name" value="'+c.e(name)+'">':'<p class="tm-plate-name">'+c.e(name||'My Menu')+'</p>')+
-        '<p class="tm-plate-sub"><i></i><span>Treatment Menu</span><i></i></p></header>';
+      const style=host.guide().areas.flatMap(a=>a.decisions).find(d=>d.id==='dec:brand-feel')?.chosen;
+      const palette=style?.palette || [];
+      const tint=palette.length?' style="background:'+c.e(palette[0])+';color:'+c.e(palette[3])+'"':'';
+      return '<header class="tm-plate"'+tint+'>'+(editable?'<input class="tm-plate-name" type="text" maxlength="60" autocomplete="off" data-v-field="practice" aria-label="Your practice name" placeholder="Your practice name" value="'+c.e(name)+'">':'<p class="tm-plate-name">'+c.e(name||'My Menu')+'</p>')+
+        '<p class="tm-plate-sub"><i></i><span>Treatment Menu</span><i></i></p>'+(editable?'<button class="tm-style-link" type="button" data-act="decide" data-v="dec:brand-feel">'+c.e(style?.label || 'Choose menu look')+'</button>':'')+'</header>';
     }
     const heading=title=>'<div class="tm-cat-head"><h2>'+c.e(title)+'</h2></div>';
     /* The menu as print: every ready service by category, then add-ons, bundles and packages. No tools on it. */
@@ -182,9 +187,28 @@
       return groups.filter(([,items])=>items.length).map(([name,items])=>'<section class="tm-cat">'+heading(name)+items.map(o=>card(o,vision,false)).join('')+sharedBlock(items,name)+'</section>').join('');
     }
     /* A completed menu is a finished thing (the founder, Build 50): the print, the lit candle, and one quiet way to unlock it. */
+    function paybackFigures(){
+      const preview=host.G.menuPayback(host.guide(),{perWeek:paybackPace});
+      const messages={
+        'visit-cost':'Add your per-visit cost in Profits to see what each visit leaves.',
+        'monthly-bills':'Finish your monthly bills to estimate payback.',
+        'opening-costs':'Finish your opening costs to estimate payback.',
+        recovered:'Your opening costs are covered.',
+        shortfall:'At this pace, visits would not cover your bills and opening costs.',
+        ready:'About '+preview.visits+' visits to recover opening costs after bills.'
+      };
+      return (preview.contribution===null?'':'<strong>'+c.money(preview.contribution)+' <small>toward bills per visit</small></strong>')+
+        '<p>'+messages[preview.status]+'</p>';
+    }
+    function paybackSlip(){
+      const paces=[3,5,8].map(pace=>'<button type="button" data-v-action="menu-pace" data-v-id="'+pace+'" aria-pressed="'+(pace===paybackPace)+'">'+pace+'/wk</button>').join('');
+      return '<section class="tm-payback" aria-label="Opening cost payback estimate"><header><img src="/images/ember/default.svg" alt=""> Your opening menu is ready</header>'+
+        '<div class="tm-payback-result" role="status">'+paybackFigures()+'</div>'+
+        '<footer><div role="group" aria-label="Preview visits per week">'+paces+'</div><button type="button" data-cx="menuNumbers" aria-label="See my monthly profit">My Profits →</button></footer></section>';
+    }
     function finishedMenu(vision){
       const on=vision.myMenu?.completedOn, when=on&&host.fmt?host.fmt(on,'long'):'';
-      return '<div class="mmv-content tm-menu tm-studio tm-done tm-bound"><section class="lp-bridge"><p class="c-eyebrow">Your opening menu is ready</p><h2>What does each visit leave?</h2>'+window.MMConnected.menuBudget(host.guide())+'<button type="button" class="cx-button primary" data-cx="menuNumbers">See my monthly profit →</button></section><div class="vf-binding"><div class="tm-sheet is-final">'+plate(false)+'<div class="vf-unlock-row">'+c.emberSeal(true,'menu-unlock','Unlock menu to edit')+'</div>'+printed(vision)+
+      return '<div class="mmv-content tm-menu tm-studio tm-done tm-bound">'+paybackSlip()+'<div class="vf-binding"><div class="tm-sheet is-final">'+plate(false)+'<div class="vf-unlock-row">'+c.emberSeal(true,'menu-unlock','Unlock menu to edit')+'</div>'+printed(vision)+
         '<div class="tm-seal">'+host.candle(true,'is-mini')+'<strong>Candle 02 · Menu complete</strong><small>'+(when?c.e(when)+' · ':'')+'Synced to Money'+'</small></div></div>'+
         '</div></div>';
     }
@@ -216,7 +240,7 @@
       const quickAdd=unused.length===1?add('menu-add-service',unused[0].id,'Add a service','Add a service from '+unused[0].name):
         unused.length?add('menu-pick-service','','Add a service','Add a service from your vision'):'';
       const extras=section('Add-ons',addons.map(o=>card(o,vision,true)).join('')+add('menu-add-extra','','Add an add-on','Add an add-on'),addons.length);
-      const savedSets=sets.length?section('Saved packages and bundles',sets.map(o=>card(o,vision,true)).join(''),sets.length):'';
+      const savedSets=treatments.length?section('Packages',sets.map(o=>card(o,vision,true)).join('')+'<button type="button" class="tm-cat-add" data-cx="createPackage">+ Add a package</button>',sets.length):'';
       // One priced and timed treatment is enough to build; drafts still need finishing (the founder, December 4).
       const canLock=canFinish && vision.myMenu.canComplete && treatments.some(o=>ready(o) && o.minutes>0 && o.amount!=null) && listed.every(ready);
       const unpriced=treatments.filter(o=>ready(o) && !(o.minutes>0 && o.amount!=null));
@@ -285,7 +309,15 @@
     }
     function act(cmd,raw,redraw,button){
       const vision=menuVision(raw);
-      if(cmd==='menu-reorder'){
+      if(cmd==='menu-pace'){
+        const pace=Number(button.dataset.vId);
+        if(![3,5,8].includes(pace))return true;
+        paybackPace=pace;
+        const slip=button.closest('.tm-payback');
+        slip.querySelectorAll('[data-v-action="menu-pace"]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+        slip.querySelector('.tm-payback-result').innerHTML=paybackFigures();
+      }
+      else if(cmd==='menu-reorder'){
         const section=button.closest('.tm-cat');
         const active=section.classList.toggle('is-reordering');
         button.setAttribute('aria-pressed',String(active));

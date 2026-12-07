@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-06.guide.34",
+  "id": "2026-12-06.guide.35",
   "reviewBy": "2027-05-29",
   "moneyExamples": {
     "facial": {
@@ -42,6 +42,7 @@
       },
       "litNote": "Set up with your advisers",
       "items": [
+        "dec:medical-oversight",
         "dec:biz-help",
         "step:biz-name",
         "step:biz-register",
@@ -89,6 +90,7 @@
       "at": 0.45,
       "blocker": "digital",
       "items": [
+        "dec:cancellation",
         "dec:email",
         "dec:booking",
         "step:web-page"
@@ -330,7 +332,7 @@
       "options": [
         {
           "id": "suite",
-          "label": "A suite in a shared building",
+          "label": "A salon suite in a shared building",
           "bestIf": "Best if you are starting solo",
           "points": [
             "A smaller commitment to begin",
@@ -349,8 +351,15 @@
           "icon": "door"
         },
         {
+          "id": "sublease",
+          "label": "A room inside a clinic or salon",
+          "bestIf": "Ask whose facility license covers the room and your services",
+          "icon": "door",
+          "steps": []
+        },
+        {
           "id": "lease",
-          "label": "Your own leased space",
+          "label": "My own leased storefront / office",
           "bestIf": "Best if you open with a team",
           "points": [
             "Room to grow",
@@ -511,7 +520,7 @@
           "id": "ar",
           "label": "Aesthetic Record",
           "logo": "ar",
-          "bestIf": "Made for medical aesthetics",
+          "bestIf": "Injector charting and clinical photo workflows",
           "points": [
             "Booking, payments and charting together"
           ],
@@ -572,7 +581,7 @@
           "id": "gg",
           "label": "GlossGenius",
           "logo": "gg",
-          "bestIf": "Simple booking for a studio",
+          "bestIf": "Branded booking with plans that offer digital forms",
           "points": [
             "Booking, payments and a booking page"
           ],
@@ -625,27 +634,16 @@
           "id": "square",
           "label": "Square Appointments",
           "logo": "square",
-          "bestIf": "Booking with Square payments",
+          "bestIf": "A $0/month subscription option for solo booking",
           "points": [
             "Booking and card payments together"
           ],
           "showWhen": {
             "not": {
-              "any": [
-                {
-                  "role": [
-                    "np",
-                    "rn",
-                    "md",
-                    "pa"
-                  ]
-                },
-                {
-                  "service": [
-                    "inject",
-                    "devices"
-                  ]
-                }
+              "service": [
+                "inject",
+                "devices",
+                "micro"
               ]
             }
           },
@@ -991,6 +989,84 @@
         "step:bed-receive"
       ],
       "need": "chair"
+    },
+    {
+      "id": "dec:cancellation",
+      "title": "How will you handle late cancellations?",
+      "why": "Set the notice window and fee before clients book.",
+      "dueDays": 7,
+      "options": [
+        {
+          "id": "day",
+          "label": "Card on file · 24 hours",
+          "bestIf": "Collect the agreed fee for a late cancellation",
+          "icon": "door",
+          "steps": []
+        },
+        {
+          "id": "two-days",
+          "label": "Card on file · 48 hours",
+          "bestIf": "Give longer appointments more notice",
+          "icon": "door",
+          "steps": []
+        },
+        {
+          "id": "none",
+          "label": "No cancellation fee",
+          "bestIf": "Record the policy you communicate to clients",
+          "icon": "door",
+          "steps": []
+        }
+      ],
+      "otherLabel": "My own arrangement",
+      "otherSteps": [],
+      "appliesWhen": {
+        "answer": {
+          "q": "menuPlanning",
+          "is": "active"
+        }
+      }
+    },
+    {
+      "id": "dec:medical-oversight",
+      "title": "Who confirmed your medical oversight plan?",
+      "why": "Confirm who oversees your services and handles any pre-treatment exam in your state.",
+      "dueDays": 7,
+      "options": [
+        {
+          "id": "arranged",
+          "label": "Oversight and exam plan on file",
+          "bestIf": "Record who confirmed the arrangement",
+          "icon": "door",
+          "steps": []
+        },
+        {
+          "id": "na",
+          "label": "Doesn’t apply to my setup",
+          "bestIf": "Record who confirmed this and why",
+          "icon": "door",
+          "steps": []
+        }
+      ],
+      "otherLabel": "My own arrangement",
+      "otherSteps": [],
+      "appliesWhen": {
+        "all": [
+          {
+            "answer": {
+              "q": "menuPlanning",
+              "is": "active"
+            }
+          },
+          {
+            "service": [
+              "micro",
+              "inject",
+              "devices"
+            ]
+          }
+        ]
+      }
     }
   ],
   "steps": [
@@ -1787,8 +1863,8 @@
         ]
       },
       "why": "You run the whole visit once before a client does.",
-      "tile": "space",
-      "group": "room",
+      "tile": "digital",
+      "group": "rehearsal",
       "phase": "opening-week",
       "after": [
         "step:booking-test",
@@ -2307,11 +2383,21 @@
       "title": "Sharps and medical waste pickup",
       "kind": "contract",
       "renews": true,
-      "note": "A pickup service contract, before your first treatment.",
+      "note": "Record your sharps pickup or mail-back arrangement.",
       "appliesWhen": {
-        "service": [
-          "micro",
-          "inject"
+        "any": [
+          {
+            "service": [
+              "micro",
+              "inject"
+            ]
+          },
+          {
+            "has": {
+              "q": "openingVisits",
+              "value": "trt:dermaplaning"
+            }
+          }
         ]
       },
       "tile": "vendors"
@@ -3428,8 +3514,22 @@
       "ring": "other",
       "appliesWhen": {
         "all": [
-          { "role": ["np", "rn", "pa", "other", "unsure"] },
-          { "service": ["inject", "micro", "devices"] }
+          {
+            "role": [
+              "np",
+              "rn",
+              "pa",
+              "other",
+              "unsure"
+            ]
+          },
+          {
+            "service": [
+              "inject",
+              "micro",
+              "devices"
+            ]
+          }
         ]
       },
       "tasks": [
@@ -3478,7 +3578,10 @@
         "label": "OSHA, Bloodborne pathogens standard (29 CFR 1910.1030)",
         "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1030",
         "checkedOn": "2026-12-03"
-      }
+      },
+      "visitTriggers": [
+        "trt:dermaplaning"
+      ]
     },
     {
       "id": "safe:new-cartridge",
@@ -3497,8 +3600,12 @@
     {
       "id": "safe:gloves",
       "services": [
+        "skin",
         "micro",
-        "inject"
+        "peels",
+        "inject",
+        "devices",
+        "body"
       ],
       "phase": "during",
       "title": "Gloves on whenever your hands may touch blood",
@@ -3507,7 +3614,8 @@
         "label": "OSHA, Bloodborne pathogens standard (29 CFR 1910.1030)",
         "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1030",
         "checkedOn": "2026-12-03"
-      }
+      },
+      "suite": true
     },
     {
       "id": "safe:aseptic",
@@ -3550,13 +3658,20 @@
         "label": "OSHA, Bloodborne pathogens standard (29 CFR 1910.1030)",
         "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1030",
         "checkedOn": "2026-12-03"
-      }
+      },
+      "visitTriggers": [
+        "trt:dermaplaning"
+      ]
     },
     {
       "id": "safe:surfaces",
       "services": [
+        "skin",
         "micro",
-        "inject"
+        "peels",
+        "inject",
+        "devices",
+        "body"
       ],
       "phase": "after",
       "title": "Disinfect work surfaces after each treatment",
@@ -3565,12 +3680,18 @@
         "label": "OSHA, Bloodborne pathogens standard (29 CFR 1910.1030)",
         "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1030",
         "checkedOn": "2026-12-03"
-      }
+      },
+      "suite": true
     },
     {
       "id": "safe:device-clean",
       "services": [
-        "micro"
+        "skin",
+        "micro",
+        "peels",
+        "inject",
+        "devices",
+        "body"
       ],
       "phase": "after",
       "title": "Clean the device the way its instructions say",
@@ -3579,13 +3700,16 @@
         "label": "FDA, Microneedling Devices",
         "url": "https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/microneedling-devices",
         "checkedOn": "2026-12-03"
-      }
+      },
+      "suite": true
     },
     {
       "id": "safe:disinfectant-label",
       "services": [
         "skin",
+        "micro",
         "peels",
+        "inject",
         "devices",
         "body"
       ],
@@ -3596,21 +3720,144 @@
         "label": "EPA, Selected EPA-Registered Disinfectants",
         "url": "https://www.epa.gov/pesticide-registration/selected-epa-registered-disinfectants",
         "checkedOn": "2026-12-03"
-      }
+      },
+      "suite": true
     },
     {
       "id": "safe:aha-sun",
       "services": [
-        "peels"
+        "peels",
+        "micro"
       ],
       "phase": "after",
-      "title": "After an AHA peel, she leaves with sun protection advice",
-      "note": "Products with alpha hydroxy acids can make skin more sensitive to the sun. FDA advises sun protection while using them.",
+      "title": "Give written aftercare and sun-protection advice",
+      "note": "Review the aftercare instructions for the specific treatment with your client.",
       "source": {
         "label": "FDA, Alpha Hydroxy Acids",
         "url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/alpha-hydroxy-acids",
         "checkedOn": "2026-12-03"
-      }
+      },
+      "visitTriggers": [
+        "trt:laser-resurfacing"
+      ]
+    },
+    {
+      "id": "safe:intake",
+      "title": "Review intake, allergies and consent",
+      "note": "Review changes and treatment-specific precautions before the visit.",
+      "phase": "before",
+      "source": {
+        "label": "CDC core infection prevention practices",
+        "url": "https://www.cdc.gov/infection-control/hcp/core-practices/index.html",
+        "checkedOn": "2026-12-06"
+      },
+      "services": [
+        "skin",
+        "micro",
+        "peels",
+        "inject",
+        "devices",
+        "body"
+      ],
+      "suite": true
+    },
+    {
+      "id": "safe:hand-hygiene",
+      "title": "Clean hands before and after each visit",
+      "note": "Use fresh gloves when indicated for the task.",
+      "phase": "before",
+      "source": {
+        "label": "CDC core infection prevention practices",
+        "url": "https://www.cdc.gov/infection-control/hcp/core-practices/index.html",
+        "checkedOn": "2026-12-06"
+      },
+      "services": [
+        "skin",
+        "micro",
+        "peels",
+        "inject",
+        "devices",
+        "body"
+      ],
+      "suite": true
+    },
+    {
+      "id": "safe:stock-check",
+      "title": "Check product expiry and record applicable lot numbers",
+      "note": "Follow the product label and keep your practice stock record current.",
+      "phase": "before",
+      "source": {
+        "label": "CDC core infection prevention practices",
+        "url": "https://www.cdc.gov/infection-control/hcp/core-practices/index.html",
+        "checkedOn": "2026-12-06"
+      },
+      "services": [
+        "skin",
+        "micro",
+        "peels",
+        "inject",
+        "devices",
+        "body"
+      ],
+      "suite": true
+    },
+    {
+      "id": "safe:blade",
+      "title": "Open a fresh single-use blade for each client",
+      "note": "Dispose of the used blade in the sharps container.",
+      "phase": "before",
+      "source": {
+        "label": "OSHA, Bloodborne pathogens standard (29 CFR 1910.1030)",
+        "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1030",
+        "checkedOn": "2026-12-03"
+      },
+      "services": [],
+      "visitTriggers": [
+        "trt:dermaplaning"
+      ]
+    },
+    {
+      "id": "safe:exam",
+      "title": "Confirm the pre-treatment exam process",
+      "note": "Check applicable state rules and record where your practice keeps the exam workflow.",
+      "phase": "before",
+      "source": {
+        "label": "Medical Board of California · Medical spas",
+        "url": "https://www.mbc.ca.gov/Resources/Medical-Resources/Medical-Spas.aspx",
+        "checkedOn": "2026-12-06"
+      },
+      "services": [
+        "inject"
+      ]
+    },
+    {
+      "id": "safe:storage",
+      "title": "Check product storage and temperature records",
+      "note": "For refrigerated products, review your temperature log against the product label.",
+      "phase": "before",
+      "source": {
+        "label": "CDC core infection prevention practices",
+        "url": "https://www.cdc.gov/infection-control/hcp/core-practices/index.html",
+        "checkedOn": "2026-12-06"
+      },
+      "services": [
+        "inject"
+      ]
+    },
+    {
+      "id": "safe:filler-plan",
+      "title": "Check the emergency plan for the filler you use",
+      "note": "Review your clinical protocol and expiry of applicable emergency supplies.",
+      "phase": "before",
+      "source": {
+        "label": "FDA · Dermal fillers",
+        "url": "https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/dermal-fillers-soft-tissue-fillers",
+        "checkedOn": "2026-12-06"
+      },
+      "services": [],
+      "visitTriggers": [
+        "trt:filler"
+      ]
     }
   ],
   "connect": {
@@ -4051,22 +4298,34 @@
         {
           "id": "business",
           "label": "Business & Insurance",
-          "chapter": {"number": "04", "label": "Business"}
+          "chapter": {
+            "number": "04",
+            "label": "Business"
+          }
         },
         {
           "id": "space",
           "label": "Space & Room",
-          "chapter": {"number": "05", "label": "Space & Room"}
+          "chapter": {
+            "number": "05",
+            "label": "Space & Room"
+          }
         },
         {
           "id": "digital",
           "label": "Digital & POS",
-          "chapter": {"number": "06", "label": "Digital & POS"}
+          "chapter": {
+            "number": "06",
+            "label": "Digital & POS"
+          }
         },
         {
           "id": "vendors",
           "label": "Vendors & Supplies",
-          "chapter": {"number": "07", "label": "Vendors"}
+          "chapter": {
+            "number": "07",
+            "label": "Vendors"
+          }
         }
       ],
       "groups": [
@@ -4080,13 +4339,41 @@
           "tile": "space",
           "label": "Treatment room gear"
         },
-        {"id": "setup", "tile": "business", "label": "Business setup"},
-        {"id": "coverage", "tile": "business", "label": "Insurance & licenses"},
-        {"id": "booking", "tile": "digital", "label": "Booking & payments"},
-        {"id": "presence", "tile": "digital", "label": "Your booking page"},
-        {"id": "accounts", "tile": "vendors", "label": "Supplier accounts & terms"},
-        {"id": "orders", "tile": "vendors", "label": "Opening orders"},
-        {"id": "rehearsal", "tile": "digital", "label": "Opening rehearsal"}
+        {
+          "id": "setup",
+          "tile": "business",
+          "label": "Business setup"
+        },
+        {
+          "id": "coverage",
+          "tile": "business",
+          "label": "Insurance & licenses"
+        },
+        {
+          "id": "booking",
+          "tile": "digital",
+          "label": "Booking & payments"
+        },
+        {
+          "id": "presence",
+          "tile": "digital",
+          "label": "Your booking page"
+        },
+        {
+          "id": "accounts",
+          "tile": "vendors",
+          "label": "Supplier accounts & terms"
+        },
+        {
+          "id": "orders",
+          "tile": "vendors",
+          "label": "Opening orders"
+        },
+        {
+          "id": "rehearsal",
+          "tile": "digital",
+          "label": "Opening rehearsal"
+        }
       ],
       "phases": [
         {
@@ -4105,7 +4392,10 @@
       "areaGroup": {
         "space": "location",
         "room": "room",
-        "business": "setup", "digital": "booking", "branding": "presence", "suppliers": "accounts"
+        "business": "setup",
+        "digital": "booking",
+        "branding": "presence",
+        "suppliers": "accounts"
       },
       "quickMinutes": 15,
       "deskSize": 3,
@@ -4369,8 +4659,17 @@
       "kind": "treatment",
       "service": "skin",
       "visit": "trt:signature",
-      "approaches": ["hands-on"],
-      "needs": [{ "category": "cleanser" }, { "category": "mask" }],
+      "approaches": [
+        "hands-on"
+      ],
+      "needs": [
+        {
+          "category": "cleanser"
+        },
+        {
+          "category": "mask"
+        }
+      ],
       "reason": "You saved a cleanser and a mask."
     },
     {
@@ -4379,9 +4678,22 @@
       "kind": "treatment",
       "service": "skin",
       "visit": "trt:hydrating",
-      "approaches": ["hands-on"],
-      "needs": [{ "category": "mask" }],
-      "also": [{ "category": "cleanser" }, { "category": "serum" }],
+      "approaches": [
+        "hands-on"
+      ],
+      "needs": [
+        {
+          "category": "mask"
+        }
+      ],
+      "also": [
+        {
+          "category": "cleanser"
+        },
+        {
+          "category": "serum"
+        }
+      ],
       "reason": "You saved a mask; a hydrating facial is built around it."
     },
     {
@@ -4389,8 +4701,14 @@
       "name": "Exfoliating Enhancement",
       "kind": "enhancement",
       "service": "skin",
-      "approaches": ["hands-on"],
-      "needs": [{ "category": "exfoliant" }],
+      "approaches": [
+        "hands-on"
+      ],
+      "needs": [
+        {
+          "category": "exfoliant"
+        }
+      ],
       "reason": "You saved an exfoliant."
     },
     {
@@ -4398,8 +4716,14 @@
       "name": "LED Enhancement",
       "kind": "enhancement",
       "service": "skin",
-      "approaches": ["device-assisted"],
-      "needs": [{ "need": "led" }],
+      "approaches": [
+        "device-assisted"
+      ],
+      "needs": [
+        {
+          "need": "led"
+        }
+      ],
       "reason": "You chose an LED device."
     }
   ]
