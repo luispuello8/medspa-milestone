@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vision to My Menu · Design reference</title>
+<style>*{box-sizing:border-box}
+body{margin:0;background:#e9e4de;color:#35332e;font:15px Inter,Arial,sans-serif}
+.board{display:grid;grid-template-columns:repeat(auto-fit,375px);gap:20px;justify-content:center;padding:24px}
+figure{margin:0}
+figcaption{font-size:13px;font-weight:700;color:#694451;margin:0 0 7px}
+article{width:375px;height:812px;background:#faf7f2;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;position:relative}
+.brand{height:80px;background:#fffdf9;text-align:center;border-bottom:1px solid #e9ded8}
+.brand img{height:76px}
+.body{flex:1;padding:18px 16px}
+.body.float{background:#dfd9d3;display:flex;align-items:center;justify-content:center;padding:13px}
+.card{width:100%}
+.float .card{padding:18px;background:#fffdf9;border-radius:18px;box-shadow:0 10px 28px #52453e22}
+h2{font:500 32px/1.1 Georgia,serif;margin:4px 0 20px;color:#48343b}
+h3{font:600 17px Georgia,serif;margin:21px 0 6px}
+.row{display:flex;align-items:center;gap:10px;border-bottom:1px solid #e7ded9;padding:10px 0}
+.photo{position:relative;flex:none;display:block}
+.photo img{width:48px;height:48px;border-radius:50%;object-fit:cover;display:block}
+.photo i{font:700 9px Arial;position:absolute;right:-2px;top:-1px;border-radius:50%;background:#f6e8ea;color:#713f51;padding:3px;border:1px solid white}
+.txt{flex:1;min-width:0}
+.txt b{font-size:15px}
+.txt small,small{display:block;font-size:12px;line-height:1.35;color:#645c58}
+.txt small{margin-top:3px}
+.row strong{font:600 16px Arial;color:#49313b}
+.price,.field{display:block;border:1px solid #cbbcb9;border-radius:8px;padding:9px}
+.field{margin:12px 0}
+.field small{margin-bottom:3px}
+.switch{display:flex;border:1px solid #ddcfc8;border-radius:12px;overflow:hidden}
+.switch>*{flex:1;text-align:center;padding:10px 1px;font-size:13px}
+.switch b,.price{background:#f6e8ea;color:#783f51}
+.action{background:#9a5667;color:white;border-radius:10px;margin-top:20px;padding:14px 8px;text-align:center;font-weight:700}
+.link,.edit{color:#7f4453;font-weight:600;font-size:14px}
+.edit,.earned{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px 0}
+.edit img,.earned img{height:44px}
+.earned{justify-content:start;color:#80612e}
+.end{display:flex;align-items:center;justify-content:space-between}
+.end h2{margin:8px 0}
+.tag{background:#e8eee4;color:#4d6247;padding:6px 9px;border-radius:40px;font-size:12px}
+.note{margin-top:10px}
+.nav{display:flex;border-top:1px solid #e8ddd8;justify-content:space-evenly;align-items:center;height:60px;background:#fffdf9}
+.nav span{font-size:10px;font-weight:600;color:#655c55}
+.nav .on{color:#7f4453;background:#f6e8ea;border-radius:8px;padding:9px 5px}
+@media(max-width:430px){.board{display:block;padding:0}
+figure{margin-bottom:15px}
+article{width:min(100%,375px)}
+figcaption{padding:8px;margin:0}
+}
+</style>
+<main class="board">
+<figure>
+<figcaption>1 · Vision picks</figcaption>
+<article id="screen-1">
+<div class="brand">
+<img alt="Medspa Milestone" src="../../../public/images/medspa-milestone-logo.png">
+</div>
+<div class="body ">
+<div class="card">
+<h2>Your vision is set</h2>
+<div class="earned">
+<img src="../../../public/images/ember/celebration.svg" alt="">Candle 01 lit</div>
+<h3>Facials · Opening</h3>
+<div class="row">
+<span class="photo">
+<img src="../../../public/images/candle-01/illustrations/cleanser.webp" alt="">
+<i>C</i>
+</span>
+<div class="txt">
+<b>Nourish Cream Cleanser</b>
+<small>Circadia · Cleanse</small>
+</div>
+<strong>
+</strong>
+</div>
+<div class="row">
+<span class="photo">
+<img src="../../../public/images/candle-01/illustrations/exfoliant.webp" alt="">
+<i>C</i>
+</span>
+<div class="txt">
+<b>Cocoa Enzyme Mask</b>
+<small>Circadia · Exfoliate</small>
+</div>
+<strong>
+</strong>
+</div>
+<div class="row">
+<span class="photo">
+<img src="../../../public/images/candle-01/illustrations/led.webp" alt="">
+<i>C</i>
+</span>
+<div class="txt">
+<b>Celluma PRO Series 2</b>
+<small>Celluma · LED device</small>
+</div>
+<strong>
+</strong>
+</div>
+<div class="action">Build my opening menu →</div>
+</div>
+</div>
+<div class="nav">
+<span class="">Today</span>
+<span class="on">Services</span>
+<span class="">My Menu</span>
+<span class="">Money</span>
+<span class="">My Milestone</span>
+</div>
+</article>
+</figure>
+<figure>
+<figcaption>2 · Choose treatments</figcaption>
+<article id="screen-2">
+<div class="brand">
+<img alt="Medspa Milestone" src="../../../public/images/medspa-milestone-logo.png">
+</div>
+<div class="body float">
+<div class="card">
+<h2>Add a service</h2>
+<div class="switch">
+<b>Treatments</b>
+<span>Add-ons</span>
+<span>Packages</span>
+</div>
+<div class="field">
+<small>Service family</small>
+<b>Facials ⌄</b>
+</div>
+<div class="row">
+<span class="photo">
+<img src="../../../public/images/candle-01/illustrations/facial.webp" alt="">
+</span>
+<div class="txt">
+<b>Signature facial</b>
+<small>From your Vision · 2 products</small>
+</div>
+<strong>○</strong>
+</div>
+<div class="row">
+<span class="photo">
+<img src="../../../public/images/candle-01/illustrations/serum.webp" alt="">
+</span>
+<div class="txt">
+<b>Hydrating facial</b>
+</div>
+<strong>○</strong>
+</div>
+<p>Pick a treatment to enter its price.</p>
+</div>
+</div>
+<div class="nav">
+<span class="">Today</span>
+<span class="">Services</span>
+<span class="on">My Menu</span>
+<span class="">Money</span>
+<span class="">My Milestone</span>
+</div>
+</article>
+</figure>
+<figure>
+<figcaption>3 · Price inline</figcaption>
+<article id="screen-3">
+<div class="brand">
+<img alt="Medspa Milestone" src="../../../public/images/medspa-milestone-logo.png">
+</div>
+<div class="body float">
+<div class="card">
+<h2>Add a service</h2>
+<div class="switch">
+<b>Treatments</b>
+<span>Add-ons</span>
+<span>Packages</span>
+</div>
+<div class="field">
+<small>Service family</small>
+<b>Facials ⌄</b>
+</div>
+<div class="row">
+<span class="photo">
+<img src="../../../public/images/candle-01/illustrations/facial.webp" alt="">
+</span>
+<div class="txt">
+<b>Signature facial</b>
+</div>
+<strong>
+<span class="price">$95</span>
+</strong>
+</div>
+<div class="row">
+<span class="photo">
+<img src="../../../public/images/candle-01/illustrations/serum.webp" alt="">
+</span>
+<div class="txt">
+<b>Hydrating facial</b>
+</div>
+<strong>
+<span class="price">$165</span>
+</strong>
+</div>
+<small class="note">✓ 2 treatments selected</small>
+<div class="action">Add 2 to menu</div>
+</div>
+</div>
+<div class="nav">
+<span class="">Today</span>
+<span class="">Services</span>
+<span class="on">My Menu</span>
+<span class="">Money</span>
+<span class="">My Milestone</span>
+</div>
+</article>
+</figure>
+<figure>
+<figcaption>4 · Personalize</figcaption>
+<article id="screen-4">
+<div class="brand">
+<img alt="Medspa Milestone" src="../../../public/images/medspa-milestone-logo.png">
+</div>
+<div class="body float">
+<div class="card">
+<h2>Signature facial</h2>
+<h3>From your Vision</h3>
+<div class="row">
+<span class="photo">
+<img src="../../../public/images/candle-01/illustrations/cleanser.webp" alt="">
+<i>C</i>
+</span>
+<div class="txt">
+<b>Nourish Cream Cleanser</b>
+<small>Circadia · Cleanse</small>
+</div>
+<strong>
+</strong>
+</div>
+<div class="row">
+<span class="photo">
+<img src="../../../public/images/candle-01/illustrations/exfoliant.webp" alt="">
+<i>C</i>
+</span>
+<div class="txt">
+<b>Cocoa Enzyme Mask</b>
+<small>Circadia · Exfoliate</small>
+</div>
+<strong>
+</strong>
+</div>
+<p class="link">Edit selected products</p>
+<h3>Optional add-on</h3>
+<div class="row">
+<span class="photo">
+<img src="../../../public/images/candle-01/illustrations/led.webp" alt="">
+<i>C</i>
+</span>
+<div class="txt">
+<b>Celluma LED</b>
+<small>Optional enhancement</small>
+</div>
+<strong>+$25</strong>
+</div>
+<div class="action">Save changes</div>
+</div>
+</div>
+<div class="nav">
+<span class="">Today</span>
+<span class="">Services</span>
+<span class="on">My Menu</span>
+<span class="">Money</span>
+<span class="">My Milestone</span>
+</div>
+</article>
+</figure>
+<figure>
+<figcaption>5 · Build a package</figcaption>
+<article id="screen-5">
+<div class="brand">
+<img alt="Medspa Milestone" src="../../../public/images/medspa-milestone-logo.png">
+</div>
+<div class="body float">
+<div class="card">
+<h2>Create a package</h2>
+<div class="field">
+<small>Package name</small>
+<b>Signature facial series</b>
+</div>
+<div class="row">
+<span class="photo">
+<img src="../../../public/images/candle-01/illustrations/facial.webp" alt="">
+</span>
+<div class="txt">
+<b>Signature facial</b>
+<small>Selected treatment</small>
+</div>
+<strong>
+</strong>
+</div>
+<div class="field">
+<small>Visits</small>
+<b>−　 3　 +</b>
+</div>
+<div class="field">
+<small>Package price</small>
+<b>$255</b>
+</div>
+<small class="note">$85 per visit</small>
+<div class="action">Save package</div>
+</div>
+</div>
+<div class="nav">
+<span class="">Today</span>
+<span class="">Services</span>
+<span class="on">My Menu</span>
+<span class="">Money</span>
+<span class="">My Milestone</span>
+</div>
+</article>
+</figure>
+<figure>
+<figcaption>6 · Review</figcaption>
+<article id="screen-6">
+<div class="brand">
+<img alt="Medspa Milestone" src="../../../public/images/medspa-milestone-logo.png">
+</div>
+<div class="body float">
+<div class="card">
+<h2>Review your menu</h2>
+<h3>Facials</h3>
+<div class="row">
+<span class="photo">
+<img src="../../../public/images/candle-01/illustrations/facial.webp" alt="">
+</span>
+<div class="txt">
+<b>Signature facial</b>
+<small>Cleanse + exfoliate</small>
+</div>
+<strong>$95</strong>
+</div>
+<div class="row">
+<span class="photo">
+<img src="../../../public/images/candle-01/illustrations/serum.webp" alt="">
+</span>
+<div class="txt">
+<b>Hydrating facial</b>
+</div>
+<strong>$165</strong>
+</div>
+<h3>Optional add-on</h3>
+<div class="row">
+<span class="photo">
+<img src="../../../public/images/candle-01/illustrations/led.webp" alt="">
+<i>C</i>
+</span>
+<div class="txt">
+<b>Celluma LED</b>
+<small>Optional enhancement</small>
+</div>
+<strong>+$25</strong>
+</div>
+<h3>Packages</h3>
+<div class="row">
+<span class="photo">
+<img src="../../../public/images/candle-01/illustrations/facial.webp" alt="">
+</span>
+<div class="txt">
+<b>Signature facial series</b>
+<small>3 visits · $85 per visit</small>
+</div>
+<strong>$255</strong>
+</div>
+<div class="action">Lock my menu</div>
+</div>
+</div>
+<div class="nav">
+<span class="">Today</span>
+<span class="">Services</span>
+<span class="on">My Menu</span>
+<span class="">Money</span>
+<span class="">My Milestone</span>
+</div>
+</article>
+</figure>
+<figure>
+<figcaption>7 · Finished menu</figcaption>
+<article id="screen-7">
+<div class="brand">
+<img alt="Medspa Milestone" src="../../../public/images/medspa-milestone-logo.png">
+</div>
+<div class="body ">
+<div class="card">
+<header class="end">
+<h2>My Menu</h2>
+<span class="tag">✓ Menu locked</span>
+</header>
+<h3>Facials</h3>
+<div class="row">
+<span class="photo">
+<img src="../../../public/images/candle-01/illustrations/facial.webp" alt="">
+</span>
+<div class="txt">
+<b>Signature facial</b>
+<small>Cleanse + exfoliate</small>
+</div>
+<strong>$95</strong>
+</div>
+<div class="row">
+<span class="photo">
+<img src="../../../public/images/candle-01/illustrations/serum.webp" alt="">
+</span>
+<div class="txt">
+<b>Hydrating facial</b>
+</div>
+<strong>$165</strong>
+</div>
+<h3>Optional add-on</h3>
+<div class="row">
+<span class="photo">
+<img src="../../../public/images/candle-01/illustrations/led.webp" alt="">
+<i>C</i>
+</span>
+<div class="txt">
+<b>Celluma LED</b>
+<small>Optional enhancement</small>
+</div>
+<strong>+$25</strong>
+</div>
+<h3>Packages</h3>
+<div class="row">
+<span class="photo">
+<img src="../../../public/images/candle-01/illustrations/facial.webp" alt="">
+</span>
+<div class="txt">
+<b>Signature facial series</b>
+<small>3 visits · $85 per visit</small>
+</div>
+<strong>$255</strong>
+</div>
+<div class="edit">
+<img src="../../../public/images/ember/default.svg" alt="">Edit in My Menu</div>
+</div>
+</div>
+<div class="nav">
+<span class="">Today</span>
+<span class="">Services</span>
+<span class="on">My Menu</span>
+<span class="">Money</span>
+<span class="">My Milestone</span>
+</div>
+</article>
+</figure>
+</main>
+</html>
