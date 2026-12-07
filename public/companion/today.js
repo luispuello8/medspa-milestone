@@ -35,11 +35,11 @@
     period=id;ui.host.refresh();
     document.querySelector('[data-cx=todayPeriod][aria-pressed=true]')?.focus({preventScroll:true});
   };
-  function statusStrip(g, greeting) {
+  function statusStrip(g, greeting, tabs) {
     const name = ui.host.firstName().trim();
     const date=new Date(g.asOf+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
-    return '<header class="th-strip"><div class="th-mast"><a class="th-brand" href="/" aria-label="Medspa Milestone home"><img src="/images/medspa-milestone-header.png" alt=""><span>Medspa Milestone</span></a><div class="th-tools">'+(ui.searchButton?ui.searchButton():'')+ui.profileMenu(g)+'</div></div>'+
-      '<h1>'+esc(greeting)+(name?', '+esc(name):'')+'</h1><div class="th-date-line"><time datetime="'+esc(g.asOf)+'">'+esc(date)+'</time><span aria-hidden="true">•</span><button type="button" class="th-launch-date" data-cx="date">'+(g.openingDate?'Launch · '+esc(ui.host.fmt(g.openingDate,'short')):'Set launch date')+'</button></div></header>';
+    return '<header class="th-strip"><div class="th-mast"><a class="th-brand" href="/" aria-label="Medspa Milestone home"><span class="th-brand-mark" aria-hidden="true"></span></a>'+tabs+'<div class="th-tools">'+(ui.searchButton?ui.searchButton():'')+ui.profileMenu(g)+'</div></div>'+
+      '<h1>'+esc(greeting)+(name?', '+esc(name):'')+'</h1><div class="th-date-line"><time datetime="'+esc(g.asOf)+'">'+esc(date)+'</time><span aria-hidden="true">•</span><button type="button" class="th-launch-date" data-cx="date">'+(g.openingDate?'Launch '+esc(ui.host.fmt(g.openingDate,'short')):'Set launch date')+'</button></div></header>';
   }
   const staircase = g => ui.homeStairs(g, ui.host.recall('home:view')||'');
   const blueprintStrip = g => {
@@ -256,7 +256,7 @@
       '<div class="tc-actions">'+ui.button(go+' →','homeChapter',c.id,'primary')+ui.button('My Decision Log','decisionLog')+'</div></article>';
   }
   function journey(g){
-    const j=g.homeJourney, weeks=g.openingDate&&g.weeksToOpening!=null?g.weeksToOpening+' wks to go':'';
+    const j=g.homeJourney, weeks=g.openingDate&&g.weeksToOpening!=null?g.weeksToOpening+(g.weeksToOpening===1?' week to go':' weeks to go'):'';
     const stairs=staircase(g), next=ui.G.journeyChapter(g,j.suggested);
     const line=j.lit===7?'All seven candles are lit. Your Launch Blueprint is ready to preview.':j.lit+' of 7 candles lit.'+(next?' Next: '+next.title+'.':'');
     const fact=(label,value,more)=>'<span><small>'+esc(label)+'</small><b>'+esc(value)+'</b>'+(more?'<i>'+esc(more)+'</i>':'')+'</span>';
@@ -357,10 +357,10 @@
     resumeDay();
     const tabs='<div class="th-periods" role="group" aria-label="Home">'+
       '<button type="button" data-cx="todayPeriod" data-id="today" aria-pressed="'+(period==='today')+'">Today</button>'+
-      '<button type="button" data-cx="todayPeriod" data-id="journey" aria-pressed="'+(period==='journey')+'" aria-label="Candle Journey, '+j.lit+' of 7 candles lit">Candle Journey <span class="th-lit">'+ICON.flame+j.lit+'/7</span></button></div>';
+      '<button type="button" data-cx="todayPeriod" data-id="journey" aria-pressed="'+(period==='journey')+'" aria-label="Candle Journey, '+j.lit+' of 7 candles lit">Journey <span class="th-lit">'+ICON.flame+j.lit+'/7</span></button></div>';
     // The final layout: greeting, two tabs, Ember's sentence, one card, three rows, the week above the five tabs.
     // The candle staircase lives inside the Candle Journey tab.
-    return '<div class="th-home" data-view="'+period+'">'+statusStrip(g,greeting)+tabs+
+    return '<div class="th-home" data-view="'+period+'">'+statusStrip(g,greeting,tabs)+
       (period==='journey'?'<div class="tj-journey" data-launch-journey>'+journey(g)+'</div>':emberLine(g,d)+cardDeck(g,d)+belowCards(g)+weekRow(g))+installTip(g)+'</div>';
   };
 })(window.MMConnected);

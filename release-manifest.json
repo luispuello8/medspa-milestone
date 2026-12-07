@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 130,
+      "date": "2026-12-07",
+      "by": "ChatGPT",
+      "title": "A compact home menu for Today and Candle Journey",
+      "review": "founder",
+      "engine": "1.8.31",
+      "guide": "2026-12-07.guide.37",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Today and Journey share one switch beside the staircase mark, Search and Profile. The selected view is highlighted in plum.",
+        "The greeting and launch date sit below navigation. Journey groups candles, readiness and timing in one summary."
+      ],
+      "known": [],
+      "toTest": [
+        "Switch between Today and Journey on a phone. Open Search, Profile and the launch date.",
+        "On Journey, tap Timing to edit the target date and choose a candle to review its chapter."
+      ]
+    },
+    {
       "build": 129,
       "date": "2026-12-07",
       "by": "ChatGPT",

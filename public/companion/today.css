@@ -294,3 +294,50 @@ html[data-tab=today],html[data-tab=today] body{background:#FAF5F0}
 .td-stock-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #e6dcd2}
 .td-stock-row>div{min-width:0;overflow-wrap:anywhere}.td-stock-row strong,.td-stock-row small{display:block}.td-stock-row small,.td-empty{color:#665954;font-size:13px}.td-stock-row button{flex:none}
 .td-stock-row a{color:#583146}.td-stock-row{flex-wrap:wrap}.td-stock-row .cx-button{margin:2px}
+
+/* Today and Candle Journey share one navigation row above the greeting. */
+.th-home .th-strip .th-mast {
+  display:grid;
+  grid-template-columns:minmax(44px,1fr) auto minmax(88px,1fr);
+  align-items:center;
+  gap:4px;
+  padding:0 0 9px;
+  border-bottom:1px solid #e7ddd3;
+}
+.th-home .th-mast .th-brand {width:44px;height:44px;justify-content:flex-start}
+.th-home .th-mast .th-brand-mark {width:44px;height:28px;background:url(/images/medspa-milestone-header.png) center top / 76px auto no-repeat}
+.th-home .th-mast .th-tools {justify-self:end;gap:0}
+.th-home .th-mast .ms-open,.th-home .th-mast .th-profile summary {
+  width:44px;height:44px;border:0;background:transparent;box-shadow:none;
+}
+.th-home .th-mast .th-profile summary img {width:32px;height:32px;border-radius:50%;object-fit:cover}
+.th-home .th-mast .th-periods {
+  display:inline-flex;align-items:center;gap:0;padding:2px;margin:0;
+  border:1px solid #e6d9cb;border-radius:99px;background:#eee5d9;
+}
+.th-home .th-mast .th-periods button {
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;
+  margin:0;padding:4px 11px;border:0;border-radius:99px;white-space:nowrap;
+  background:transparent;color:#543d41;font:600 13px/1.2 var(--sans,system-ui);
+}
+.th-home .th-mast .th-periods button[aria-pressed=true] {background:#542437;color:#fff9f4}
+.th-home .th-mast .th-lit {gap:3px;padding:0;border:0;background:none;color:inherit;font-size:12px}
+.th-home .th-mast .th-lit svg {width:12px;height:15px}
+.th-home .th-strip h1 {
+  margin:12px 0 0;font:500 clamp(28px,7.6vw,35px)/1.08 'Playfair Display',Georgia,serif;
+  letter-spacing:-.035em;text-wrap:balance;
+}
+.th-home .th-strip .th-date-line {gap:8px;margin:0 0 3px;font-size:13px}
+.th-home .th-strip :is(button,summary,a):focus-visible {outline:2px solid #854358;outline-offset:2px}
+.th-home .th-ember-line {min-height:48px;border-radius:14px;background:#fbefe9}
+.th-home .tj-facts {gap:0;border:1px solid #e5d9cd;border-radius:15px;background:#fffbf6}
+.th-home .tj-facts>span,.th-home .tj-facts>button {
+  min-width:0;min-height:66px;border:0;border-radius:0;background:transparent;
+  padding:10px 12px;overflow-wrap:anywhere;
+}
+.th-home .tj-facts>:not(:first-child) {border-left:1px solid #e8ded4}
+.th-home .tj-facts>button {border-radius:0 15px 15px 0;cursor:pointer}
+@media(max-width:360px){
+  .th-home .th-mast .th-periods button {padding-inline:7px}
+  .th-home .tj-facts>span,.th-home .tj-facts>button {padding-inline:8px}
+}
