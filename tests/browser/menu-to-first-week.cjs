@@ -83,7 +83,7 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       await shot(page,width,'3-menu-ready');
       await page.getByRole('button', { name: 'See my monthly profit →' }).click();
       // Build 96: "View my numbers" opens Profits, the sandbox built from her menu.
-      assert.equal(await page.locator('.ml-tabs [aria-pressed=true]').innerText(), 'Profits');
+      await page.locator('.ml-money .pc-plan').waitFor();
       const pfCard=page.locator(".pf-card").first();
       assert.match(await pfCard.innerText(), /Signature Facial/);
       assert.match(await pfCard.innerText(), /Leaves \$85\/visit est\./, 'the sourced skincare estimate until she gives her own');
@@ -102,7 +102,7 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       const supply=pfCard.locator('form.ml-inline[data-kind=supply]');
       await supply.getByRole('spinbutton').fill('18');
       await supply.getByRole('button',{name:'Save'}).click();
-      assert.equal(await page.locator('.ml-tabs [aria-pressed=true]').innerText(), 'Profits');
+      await page.locator('.ml-money .pc-plan').waitFor();
       assert.match(await page.locator('.c-toast[role=status]').innerText(), /Each \$95 facial leaves \$77 toward your fixed costs/);
       assert.match(await page.locator('.pf-card').first().innerText(), /Leaves \$77\/visit/);
       assert(await page.locator('.lp-link').evaluate(el=>Boolean(document.querySelector('.cx-review').compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)));

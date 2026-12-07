@@ -125,7 +125,7 @@ async function check(browser, width, motion = 'reduce') {
       await tap(page.locator('nav [data-v=myMenu]'));
     }
     await tap(button(page,'See my monthly profit →'));
-    assert.equal(await page.locator('.ml-tabs [aria-pressed=true]').innerText(),'Profits');
+    await page.locator('.ml-money .pc-plan').waitFor();
     const todayButton=button(page,'Start Step 1 on Today →');
     await todayButton.waitFor();
     const editPrice=page.locator('.pf-card input[data-pf=amount]').first();

@@ -73,7 +73,7 @@ async function check(browser, width, checkMenu) {
       const cards=page.locator('.pf-card');
       assert.ok(await page.evaluate(()=>Boolean(MMCompanionHost.guide().money.visit)), 'Requires Claude’s guide.money.visit implementation.');
       assert.match(await cards.first().innerText(),/Opening facial/);
-      await page.locator('[data-cx=moneyPane][data-id=monthly]').click();
+      await page.locator('.pc-brand summary').click();await page.locator('[data-cx=moneyPane][data-id=monthly]').click();
       const rentRow=page.locator('.ml-row').filter({has:page.locator('[data-id="cost:rent"]')});
       await rentRow.locator('.ml-edit').click();
       const bill=page.locator('form.ml-inline[data-id="cost:rent"]');await bill.locator('input').fill('1300');await bill.getByRole('button',{name:'Save'}).click();

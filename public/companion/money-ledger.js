@@ -231,7 +231,7 @@
   }
   function profitsData(g){return ui.G.profits(g,{perWeek:sandbox.perWeek,perTreatment:sandbox.perTreatment,edits:sandbox.edits});}
   function leavesText(r){return r.leaves===null?'Add consumables':'Leaves '+currency(r.leaves)+'/visit'+(r.suppliesStatus==='estimate'?' est.':'');}
-  function perVisit(r){return r.leaves===null?'Add supply cost':currency(r.leaves)+' per visit';}
+  function perVisit(r){return r.leaves===null?'Add supply cost':currency(r.leaves)+' per visit'+(r.suppliesStatus==='estimate'?' est.':'');}
   function equation(r){return esc(currency(r.price)+' price − '+(r.supplies===null?'unknown':currency(r.supplies))+' supplies = ')+'<b>'+esc(perVisit(r))+'</b>';}
   function profits(g){
     const pf=profitsData(g), write=ui.host.canWrite();

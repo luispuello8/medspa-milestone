@@ -1,6 +1,10 @@
 # Handoff log
 
-## Calendar-based My Profits
+## Build 111 · ChatGPT: Calendar-based My Profits (engine 1.8.20)
+
+Published by Claude from `test` (PR 72) because the GitHub deploy has no Cloudflare secrets. Claude bumped the engine to 1.8.20 for the new `G.calendarProfits` question, set the cache versions to `?v=111` and added E-79. The founder asked for Day, Week and Month as views of one plan on December 6.
+
+Claude also added "est." to the per-visit line when the supply cost is an estimate (copy rule), and updated money-first-estimate and parts of four other browser checks. **Still red, for ChatGPT (they test the Build 110 layout):** menu-to-first-week (expects "Leaves $85/visit est."), add-a-service and opening-guide (inputs inside folded cards), opening-money --menu (Money tabs now sit in the My Profits menu), money-polish, to-open-items ("planned visits"), money-mixed-profits (the Build 110 sliders, now replaced) and money-folds-open (already failing before). profits-mix and the other 12 checks pass. Open question for the founder: a missing supply cost is now typed inside a folded card.
 
 Branch `chatgpt/monthly-profits` from cfb07d5. New MMGuide calendar projection and Money → Profits controls for workdays and visit rates. The monthly result subtracts treatment supplies and available monthly bills, before taxes and owner pay. Scenario inputs last for this session. Review the calendar regression in the engine suite and the 320, 375 and 1280 px walkthrough in tests/browser/profits-mix.cjs.
 
