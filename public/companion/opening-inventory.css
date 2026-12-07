@@ -1,20 +1,21 @@
-.oi-content,.oi-form { color:#412c30; }
-.oi-summary { display:grid; gap:.3rem; padding:1rem 1.05rem; border-radius:16px; background:#f3ebe0; }
-.oi-summary>span,.oi-group>header small,.oi-item-sub { font-size:.74rem; color:#705d55; }
-.oi-summary strong { font-family:Georgia,serif; font-size:1.4rem; font-weight:500; }
-.oi-summary small,.oi-row small,.oi-staging span { color:#655652; }
+.oi-content,.oi-form {color:#412c30;}
+.oi-content .oi-group:first-child { margin-top:.3rem; }
+.oi-check { width:1.1rem; height:1.1rem; border:1.5px solid #b7aaa0; border-radius:50%; display:grid; place-items:center; font-size:.7rem; }
+.oi-check[data-have=true] { color:white; background:#41634f; border-color:#41634f; }
+.oi-form [hidden] {display:none;}
+.oi-form [data-oi-held] {margin:.85rem 0;}
+.oi-form .cx-field input[name=qty] {width:6rem;}
 .oi-group { margin:1.1rem 0; }
 .oi-group>header { display:flex; gap:.5rem; align-items:baseline; justify-content:space-between; margin-bottom:.3rem; }
 .oi-group>header h3 { margin:0; font-size:1rem; }
-.oi-row { appearance:none; border:0; background:none; border-bottom:1px solid #e7dbcf; color:inherit; font:inherit; display:grid; grid-template-columns:minmax(0,1fr) auto .45rem; text-align:left; width:100%; align-items:center; gap:.55rem; padding:.72rem .1rem; min-height:48px; cursor:pointer; }
+.oi-row { appearance:none; border:0; background:none; border-bottom:1px solid #e7dbcf; color:inherit; font:inherit; display:grid; grid-template-columns:1.4rem minmax(0,1fr) auto; text-align:left; width:100%; align-items:center; gap:.55rem; padding:.72rem .1rem; min-height:48px; cursor:pointer; }
 .oi-row strong,.oi-row small { display:block; overflow-wrap:anywhere; }
 .oi-row strong { font-size:.9rem; font-weight:600; }
-.oi-row small { font-size:.75rem; margin-top:.15rem; }
+.oi-row small { color:#665953; font-size:.78rem; margin-top:.15rem; }
 .oi-where { max-width:8.5rem; text-align:right; overflow-wrap:anywhere; font-size:.78rem; color:#70534a; }
 .oi-where[data-status=in_suite] { color:#325641; }
 .oi-where[data-status=arriving_today] { color:#823f28; font-weight:650; }
 .oi-row:focus-visible,.oi-rule button:focus-visible { outline:2px solid #733a50; outline-offset:2px; }
-.oi-item-sub { margin:.1rem 0 .8rem; }
 .oi-form details,.oi-safety-guide,.oi-rule details { padding:.65rem 0; }
 .oi-form summary,.oi-safety-guide>summary,.oi-rule summary { cursor:pointer; font-weight:600; }
 .oi-form details[open] summary { margin-bottom:.85rem; }
@@ -26,7 +27,7 @@
 .oi-rule button { display:block; text-align:left; min-height:42px; font:inherit; color:inherit; border:1px solid #dbcabd; border-radius:10px; background:#faf7f1; padding:.5rem .7rem; cursor:pointer; }
 .oi-rule button[aria-pressed=true] { background:#edf3eb; color:#36593f; }
 .oi-rule summary { font-size:.8rem; color:#655652; }
-@media(max-width:360px){.oi-row{gap:.35rem}.oi-where{max-width:6rem}.oi-group>header small{white-space:nowrap}}
+@media(max-width:360px){.oi-row{gap:.35rem}.oi-where{max-width:6rem}}
 
 .oi-more { padding:.35rem 0; }
 .oi-more summary { width:fit-content; padding:.45rem .1rem; font-size:.82rem; color:#71434f; font-weight:600; cursor:pointer; }

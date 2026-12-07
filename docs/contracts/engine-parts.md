@@ -1,6 +1,6 @@
 # The engine's parts: what each one gives, and how to add one
 
-**December 7, 2026 · engine 1.8.27 · plan format 11.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
+**December 7, 2026 · engine 1.8.29 · plan format 12.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
 
 ## 1. The idea in five lines
 
@@ -480,3 +480,5 @@ G.milestoneItem(guide, id) also resolves applicable practice records outside the
 Build 124 uses engine 1.8.28 and plan format 12. The `inventory` part in engine/parts/inventory.js gives `openingInventory` and saves `plan.ext.inventory`. G.reconcileInventory(state) reconciles the eight room essentials and Opening products and devices. G.syncOpeningInventory(input) calls G.syncInventoryRecords(plan,K,state). G.editOpeningItem(plan,K,id,patch,on) changes a physical location, order or price. G.selectInventorySummary(guide) reads the same ledger rows as Money, including missing amounts. The milestone, Today and Blueprint screens use those records.
 
 G.updateOpeningInventory(input,id,patch) applies the location or delivery and its linked purchase once. Receipt actions log the result and close matching callbacks. Migration 0006 projects these records into practice-scoped D1 inventory rows using the existing revision guard.
+
+Build 125 uses `hasItem` for physical possession and `onHand` for the confirmed count in Opening essentials. An older item held without a count keeps a null count until the founder confirms how many. Money reads the financial details for the same items. The printed plan shows price details under Money and physical items under Opening essentials.

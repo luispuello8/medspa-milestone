@@ -147,7 +147,7 @@
   function belowCards(g){
     const s=g.today.shortcuts, inv=ui.host.inventory?ui.host.inventory():{count:0};
     const stock=s.inventory.text||(inv.count?inv.count+' '+(inv.count===1?'item':'items')+' in your practice':'What you have and what is on its way');
-    return '<nav class="tc-rows" aria-label="Shortcuts">'+row('todayInventory','box','Inventory & Deliveries',stock,'tc-inventory')+
+    return '<nav class="tc-rows" aria-label="Shortcuts">'+row('todayInventory','box','Opening essentials',stock,'tc-inventory')+
       row('todaySuppliers','link','My suppliers',s.suppliers.text||'The brands you choose appear here')+
       row('todaySafety','shield','Service Safety',g.safety.binder.locked?'Seal My Menu to unlock your custom safety rules':g.safety.binder.checked+' of '+g.safety.binder.rules.length+' checked today','tc-safety')+'</nav>';
   }

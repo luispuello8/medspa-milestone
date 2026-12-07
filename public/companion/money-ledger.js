@@ -115,7 +115,7 @@
       (it.pick?'<span class="ml-chip is-pick">Your pick</span>':'')+(it.promo!=null&&l.status==='estimate'?'<span class="ml-chip">Promo '+esc(whole(it.promo))+' listed</span>':'');
     const own=l.sourceEntityId?'':write&&l.ownable?'<button type="button" class="ml-own" data-cx="ownThis" data-id="'+esc(l.id)+'">I own this</button>':
       write&&l.ownedFrom==='you'?'<button type="button" class="ml-own ml-unown" data-cx="unownThis" data-id="'+esc(l.id)+'">Need to buy</button>':'';
-    const edit=l.sourceEntityId?button('View item','openingItem',l.sourceEntityId):!write||l.status==='owned'?'':canInline?'<button type="button" class="ml-edit" data-cx="editRow" data-id="'+esc(l.id)+'">'+(open?'Close':l.status==='missing'?'Add amount':'Edit')+'</button>':'<button type="button" class="ml-edit" data-cx="ledgerItem" data-id="'+esc(l.id)+'">'+(l.status==='missing'?'Add amount':'Edit')+'</button>';
+    const edit=l.sourceEntityId?button(write?'Edit cost':'View cost','openingCost',l.sourceEntityId):!write||l.status==='owned'?'':canInline?'<button type="button" class="ml-edit" data-cx="editRow" data-id="'+esc(l.id)+'">'+(open?'Close':l.status==='missing'?'Add amount':'Edit')+'</button>':'<button type="button" class="ml-edit" data-cx="ledgerItem" data-id="'+esc(l.id)+'">'+(l.status==='missing'?'Add amount':'Edit')+'</button>';
     const form=canInline&&open?inlineForm(l.id,'cost',(yearly?'Yearly amount for ':monthly?'Monthly amount for ':'Amount for ')+l.label,yearly?'/yr':monthly?'/mo':'',l.status==='mine'?(yearly?l.billed:l.amount):null):'';
     return '<div class="ml-row is-'+l.status+'" data-row="'+esc(l.id)+'">'+thumb(l,key)+'<span class="ml-row-text"><strong>'+esc(name)+'</strong>'+(detail?'<em>'+esc(detail)+'</em>':'')+'<small>'+sub(l,inTreatment)+'</small></span><b>'+esc(figure(l,per))+'</b><span class="ml-meta">'+chips+'<span class="ml-acts">'+own+edit+'</span></span>'+form+'</div>';
   }
@@ -445,6 +445,26 @@
   ui.actions.receipts=()=>{
     const rows=ui.guide().money.verified.receipts;
     ui.sheet('Receipts ('+rows.length+')',rows.length?rows.map(r=>'<div class="ml-line"><strong>'+esc(r.label)+'</strong><b>'+currency(r.amount)+'</b><small>'+esc([ui.date(r.on),r.ref].filter(Boolean).join(' · ')||'Recorded payment')+'</small></div>').join(''):'<p>Your recorded payments will appear here.</p>');
+  };
+  ui.actions.openingCost=id=>{
+    const item=ui.G.selectInventorySummary(ui.guide())?.items.find(i=>i.id===id);
+    if(!item)return;
+    const figure=item.provided?'Provided by '+item.provided.label:item.owned?'Owned · $0':item.amount===null?'Amount needed':currency(item.amount)+(item.evidence==='estimate'?' est.':'');
+    const amount='<p>'+esc(figure)+'</p>';
+    if(item.provided || item.paid || !ui.host.canWrite())return ui.sheet(item.name,amount);
+    const bed=id==='preset:gear_bed', received=!!item.receivedOn || ['arriving_today','ordered'].includes(item.status);
+    const variants=[['','Current selection'],['mechanical','Mechanical / electric · $899 est.'],['hydraulic','Hydraulic · $749 est.']];
+    if(!received)variants.push(['owned','Already owned · $0']);
+    const choice=bed?select('Treatment bed','bed',variants,item.owned?'owned':item.variant || ''):'';
+    return ui.form(item.name,amount+choice+field('Confirmed price','price',item.confirmedPrice??'','type="number" min="0" step=".01" inputmode="decimal"')+
+      (item.sourceUrl?ui.link(item.sourceUrl,item.source || 'Estimate source'):''),'Save cost',f=>{
+      const patch={confirmedPrice:f.get('price')===''?null:Number(f.get('price'))}, variant=f.get('bed');
+      if(bed && variant && variant!==(item.owned?'owned':item.variant)){
+        patch.variant=variant==='owned'?'':variant;patch.owned=variant==='owned';
+        if(!received && item.owned!==patch.owned)patch.whereStatus=patch.owned?(item.status==='in_suite'?'in_suite':'at_home'):'still_need';
+      }
+      ui.host.editInventory(id,patch);
+    });
   };
   ui.actions.newLedgerCost=id=>{
     const pipe=ui.guide().money[id], options=pipe.more.map(l=>[l.id,l.label]);

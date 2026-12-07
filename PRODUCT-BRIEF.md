@@ -191,4 +191,4 @@ In My Milestone, opening a Space & Room task shows guidance for the opening menu
 
 Today puts due external follow-ups first with Ember and a compact calendar. My Milestone keeps stable task identities. Profile collects saved terms, open callbacks and a dated decision log with a local PDF download.
 
-Opening inventory is a precheck for the first day. Show Treatment Room Gear and Facial Products from Services, the chosen suite and the shared Money lines. Ruby can locate something at home, in the suite, on order or still needed. Product dates and cost details belong inside the row. Both Service Safety entry points open the same guide.
+Opening essentials is the first-day checklist for Treatment Room Gear and Facial Products. A founder records what she already has, how many, and whether they are at home or in the suite. Services and the chosen suite supply the starting list. Costs and bed price choices belong in Money. A product can keep an expiration month for Service Safety. Both Service Safety entry points open the same guide.

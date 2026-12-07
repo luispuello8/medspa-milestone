@@ -294,13 +294,13 @@ function founder(f) {
     });
 
     // ---------------------------------------------------------------- 4. Receive a delivery
-    await check(4, 'Receive the delivery from Inventory & Deliveries', async () => {
+    await check(4, 'Receive the delivery from Opening essentials', async () => {
       await closeAll(); await today();
       await page.locator('[data-cx=todayInventory]').click();
       const inv = page.locator('.c-layer.is-open [data-inventory]');
       await inv.waitFor();
       await inv.locator('[data-id="delivery:skincare"]').click();
-      await sheet().locator('label:has([value=in_suite])').click();
+      await sheet().locator('label:has([name=have][value=yes])').click();await sheet().locator('label:has([value=in_suite])').click();
       return 'Opened the delivery and selected Suite B';
     });
     await check(4, 'She confirms the quantity at the moment of receiving', async () => {
@@ -316,7 +316,7 @@ function founder(f) {
       if(!await item.isVisible())await inv.locator('[data-list=products] summary').click();
       assert.equal(await item.count(),1);
       assert.match(await text(item),/In Suite B/i);
-      await item.click();await sheet().getByText('Price and item details').click();
+      await item.click();await sheet().getByText('More details',{exact:true}).click();
       assert.equal(await sheet().locator('[name=qty]').inputValue(),'3');
       await shot('4-received-item');
       return 'Three received, one item';

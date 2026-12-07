@@ -137,7 +137,8 @@
       const arrival=item.eta || (item.leadDays?G.addDays(g.asOf,item.leadDays):'');
       const linked=g.vision.offerings.filter(o=>o.uses?.some(u=>'vision:'+u.id===item.id)).map(o=>o.name);
       const neededFor=[...new Set([...linked,...(line?.neededFor || [])])];
-      return {...item,neededFor,provided:provided || null,status,place,amount:line?.amount??null,evidence:line?.status || 'missing',
+      const hasItem=status==='at_home' || status==='in_suite';
+      return {...item,hasItem,onHand:hasItem?(item.quantity??null):0,neededFor,provided:provided || null,status,place,amount:line?.amount??null,evidence:line?.status || 'missing',
         expiryAlert:item.group==='products' && !!expires && expires<=G.addDays(g.asOf,60),
         timingRisk:!!(rehearsal && item.requiredForRehearsal && ['still_need','ordered','arriving_today'].includes(status) && arrival && arrival>rehearsal)};
     });

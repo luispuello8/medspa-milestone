@@ -1867,3 +1867,11 @@ Section 3 of the founder's final UI handoff: Space & Room, Inventory and Money a
 - Room and product locations, receipt dates and preset dismissals live in the guide. D1 migration 0006 projects inventory by practice and links each item to its own Money line. Editions read the shared Money estimate and preserve receipts.
 - Review the new inventory part and practice projection alongside the saved-plan format. Integration tests cover deferred selections, $964 bed/custom cost change, receipts and callback closure, expiration, PDF output and Worker persistence.
 - The test workflow applies the staging migration on deployment. The local browser walk uses synthetic plans. Check the test tag and the published build label before describing the migration as live.
+
+### December 7 · Build 125 · Opening essentials
+
+- Branch `chatgpt/simple-opening-inventory`, based on the integrated Build 124. Shared companion and brief files are released with this change.
+- Today opens two short lists of opening essentials. Tap an item to confirm possession, quantity and location. Custom entries use the same fields. Deliveries and expiration dates stay available under item details.
+- The saved plan keeps existing equipment, orders, prices and locations. Existing private D1 storage already covers all three checklist fields. Money owns price entry and bed estimates. The printed plan groups physical items and cost figures in their respective sections.
+- Verified 732 automated tests, all 26 browser acceptance checks, and the opening, suite, Today layout and Today swap flows in Chrome at 320, 375 and 1280 pixels. See `design/review/build-125/` for phone screenshots.
+- Check the staging workflow, the `test-build-125` tag and the live build label for publication status.
