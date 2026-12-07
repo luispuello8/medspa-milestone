@@ -1795,3 +1795,10 @@ Run the callback-log browser walkthrough at 375 and 1280 px. It checks the rent 
 - Companion HTML asset versions updated and released for review. No engine or stored scenario fields changed.
 - Browser checks cover pointer drags, keyboard changes, the shared monthly estimate and one-tap navigation on mobile and desktop.
 - The older first-estimate walkthrough also fails on its pre-existing My Menu lock-image size assertion before entering Money.
+
+### December 7 · Today layout and UI location for Claude
+- Base: integrated test Build 117, ed1f246. Branch: chatgpt/today-ember. Today layout lives in public/companion/today.js and today.css; companion.html references the new assets.
+- Today order: greeting and profile, period controls, branded Ember strip, illustrated lead action, remaining work and folded journey, then weekly calendar. Dates, callback keys and task actions still come from the current guide.
+- Previous update 1: commit 6daf378 on chatgpt/connected-followup, parent 2058e44. Inspect that commit's diff for locked-answer confirmations, chapter context, short task rows and the two-state supplier quote. Check compatibility with the integrated engine before porting the changes.
+- Previous update 2: PR 77, ed1f246, is in served Build 117. Money retains its three tabs and exposes all treatment sliders in Day, Week and Month.
+- The Service Safety status and My Milestone chapter pickers are separate controls. This Today change does not modify them. Regression walkthrough: tests/browser/callback-log.cjs, including the real artwork, period selection and the calendar's position.

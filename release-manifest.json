@@ -16,6 +16,24 @@
   },
   "builds": [
     {
+      "build": 118,
+      "date": "2026-12-07",
+      "by": "ChatGPT",
+      "title": "Today puts Ember and the next task above the calendar",
+      "review": "founder",
+      "engine": "1.8.23",
+      "guide": "2026-12-06.guide.35",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Today leads with the branded Ember strip and a task thumbnail. The weekly calendar sits below the tasks.",
+        "Use Today, This Week and This Month to view the saved launch plan."
+      ],
+      "known": [],
+      "toTest": [
+        "Open Today with a due supplier or room follow-up. Check the task photo, copy the message, open Log reply and then open Calendar dates at the bottom."
+      ]
+    },
+    {
       "build": 117,
       "date": "2026-12-07",
       "by": "ChatGPT",
