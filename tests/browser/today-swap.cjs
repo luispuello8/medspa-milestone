@@ -237,12 +237,13 @@ async function addFromMilestone(browser, width, f) {
     await page.locator('nav [data-v=milestone]').click();
     await page.locator('[data-cx=tile][data-id=business]').click();
     await page.locator('[data-act=week-item][data-v="step:biz-name"]').first().click();
+    await page.locator('.c-layer.is-open').last().getByRole('button',{name:'Task options'}).click();
     await page.locator('.c-layer.is-open [data-cx=todayAdd]').last().click();
     const sheet = page.locator('.c-layer.is-open').last();
     assert.match(await page.text(sheet), /Replace which card?/);
     await sheet.locator('.tc-option[data-slot="2"]').click();
     await page.waitForTimeout(350);
-    for (let n = 0; n < 4 && await page.locator('.c-layer.is-open button[data-act=close]').count(); n++) { await page.locator('.c-layer.is-open button[data-act=close]').last().click(); await page.waitForTimeout(250); }
+    while(await page.locator('.c-layer.is-open').count()){await page.keyboard.press('Escape');await page.waitForTimeout(350);}
     await page.locator('nav [data-v=today]').click();
     await page.toSlot(3);
     const card = await page.text(page.card());
