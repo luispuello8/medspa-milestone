@@ -1,5 +1,11 @@
 # Medspa Milestone: product brief
 
+## One focus, one action, one next step
+
+Use Services as the model for how a founder works through a milestone. A recognizable thumbnail and a short label help her choose what to work on. Once she chooses, give the screen to that task. Show the one question she can answer now, carry forward what she already told us, and give her one primary action. After she acts, say what changed and offer one next step. She can stop there and resume later.
+
+For example, if sharps pickup applies to her opening menu and she chooses it in Service Safety, open directly to “Who handles your sharps pickup?” Show her saved answer when she has one. Saving an answer confirms that specific detail. If she still needs to ask someone, let her set a follow-up. Other safety topics, notes and supporting details stay available when she asks for them. The same principle applies on Today: several tasks can be available while only the selected task has her attention.
+
 ## My Milestone questions
 
 Each multi-question task keeps the founder's answers separately. She can leave a question open, mark it for confirmation, or choose a follow-up date and answer it from Today. The December 7 test release may store these answers privately on her device. Saving an answer leaves task completion under her control.
