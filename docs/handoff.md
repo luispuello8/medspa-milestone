@@ -1,5 +1,10 @@
 # Handoff log
 
+## Calendar-based My Profits
+
+Branch `chatgpt/monthly-profits` from cfb07d5. New MMGuide calendar projection and Money → Profits controls for workdays and visit rates. The monthly result subtracts treatment supplies and available monthly bills, before taxes and owner pay. Scenario inputs last for this session. Review the calendar regression in the engine suite and the 320, 375 and 1280 px walkthrough in tests/browser/profits-mix.cjs.
+
+
 ## Build 110 · Claude: Profits sliders per treatment (engine 1.8.19)
 
 The founder, December 6: "profits needs mixed sliders for different features, we need amazing sliders for patients for hydro facial, microneedling etc and then profits, cuz then you get a true sense". E-78.

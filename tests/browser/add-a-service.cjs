@@ -146,10 +146,10 @@ async function check(browser, width, motion = 'reduce') {
     await first.locator('form[data-kind=supply] input').fill('18');
     await tap(button(first,'Save'));
     assert.match(await first.innerText(),/Leaves \$77/);
-    await page.locator('#pf-range').fill('6');
-    assert.match(await page.locator('#pf-hero').innerText(),/at 6 patients \/ wk/i);
+    await page.locator('[data-pf=calendar]').first().fill('6');
+    assert.equal(await page.locator('[data-pf=calendar]').first().inputValue(),'6');
     if (process.env.SHOTS && width===375) {
-      await page.locator('#pf-hero').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
+      await page.locator('#pf-month-result').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
       await shot('Activation-profits');
     }
     await tap(todayButton);

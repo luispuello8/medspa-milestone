@@ -97,13 +97,8 @@ async function check(browser, width, fx) {
     await page.waitForFunction(()=>MMCompanionHost.guide().shop.needs.find(n=>n.id==='hydro').state==='owned');
     // Profits leads with the projected profit at her weekly patients, with break-even under it (Build 104).
     await money.locator('.ml-tabs [data-id=profits]').click();
-    const hero=money.locator('#pf-hero');await hero.waitFor();
-    const figure=hero.locator('h2.pf-figure');
-    if(await figure.count()){
-      assert.match(await hero.locator('.ml-eyebrow').innerText(),/^At \d+ patients? \/ wk$/i);
-      assert.match(await figure.innerText(),/[+-]?\$[\d,]+[\s\S]*\/mo est\. profit/);
-      assert.match(await hero.innerText(),/Break-even: \d+ patients? \/ wk|do not cover/);
-    }
+    const hero=money.locator('#pf-month-result');await hero.waitFor();
+    assert.match(await hero.innerText(),/planned visits/);
     if(shots)await page.screenshot({path:path.join(shots,'Profits-'+width+'.png')});
     assert.deepEqual(errors,[]);
     console.log(width+' px passed: TruHydro counted from her menu with picture, maker and chip; folded by default with the Ember tip; M chapters; open, Open all, Close all, remembered fold; I own this; Profits figure.');

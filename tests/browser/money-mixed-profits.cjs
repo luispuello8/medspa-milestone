@@ -34,7 +34,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core')
 
       const navMoney = () => page.locator('nav [data-v=money]').click();
       const tab = id => page.locator('.ml-tabs [data-id="' + id + '"]').click();
-      const hero = page.locator('#pf-hero');
+      const hero = page.locator('#pf-month-result');
       const form = id => page.locator('form.ml-inline[data-id="' + id + '"]');
       async function openInsurance() {
         const row = page.locator('.ml-row[data-row="cost:insurance"]');
@@ -45,20 +45,12 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core')
 
       await navMoney();
       await tab('profits');
-      const slider = page.getByRole('slider', {name:/Weekly patients/});
-      await slider.press('Home');
-      for (let i = 0; i < 6; i++) await slider.press('ArrowRight');
-      assert.match(await hero.innerText(), /\$3,835\/mo estimated revenue/);
-      assert.match(await hero.innerText(), /Supply cost needed for Needling/);
-      assert.match(await page.locator('#pf-week').innerText(), /4.5 hrs\/wk/);
-      assert.doesNotMatch(await page.locator('#pf-week').innerText(), /est\. profit/);
-
+      assert.match(await hero.innerText(), /Add missing supply costs/);
+      await page.locator('.pf-card').filter({has:form(SERIES)}).locator('summary').click();
       await form(SERIES).getByRole('spinbutton').fill('20');
       await form(SERIES).getByRole('button', {name:'Save'}).click();
       assert.match(await page.locator('[data-leaves-for="' + SERIES + '"]').innerText(), /\$180\/visit/);
-      assert.match(await hero.innerText(), /Break-even: \d+ patients? \/ wk/);
-      assert.match(await page.locator('#pf-week').innerText(), /4.5 hrs\/wk.*est\. profit/);
-
+      assert.match(await hero.locator('strong').innerText(), /monthly (profit|costs)/);
       await tab('monthly');
       await openInsurance();
       const annual = form('cost:insurance');

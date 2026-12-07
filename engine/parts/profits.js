@@ -286,12 +286,44 @@
     return G.setBuy(raw, knowledge, needId, { status: status }, asOf);
   }
 
+  // Project a planning rate onto the selected calendar. Viewing another period never rewrites the rate.
+  function calendarProfits(guide, options, t) {
+    const base = profits(guide, options, t);
+    const month = options.month;
+    if (typeof month !== 'string' || !/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) return null;
+    const days = new Set(t.arr(options.workdays).filter(d => Number.isInteger(d) && d >= 0 && d <= 6));
+    const date = new Date(month + '-01T12:00:00Z');
+    const monthIndex = date.getUTCMonth();
+    let workingDays = 0;
+    while (date.getUTCMonth() === monthIndex) {
+      if (days.has(date.getUTCDay())) workingDays++;
+      date.setUTCDate(date.getUTCDate() + 1);
+    }
+    let sales = 0, costs = 0, visits = 0, missing = false;
+    const rows = base.treatments.map(row => {
+      const rate = t.obj(t.obj(options.rates)[row.id]);
+      const period = ['day','week','month'].includes(rate.period) ? rate.period : 'week';
+      const count = Number.isInteger(rate.count) && rate.count >= 0 ? rate.count : row.perWeek;
+      const daily = !workingDays ? 0 : period === 'month' ? count / workingDays : period === 'week' ? count / days.size : count;
+      const monthly = Math.round(daily * workingDays);
+      sales += monthly * row.price;
+      if (monthly && row.supplies === null) missing = true;
+      costs += monthly * (row.supplies || 0);
+      visits += monthly;
+      return { id:row.id, day:t.cents(daily), week:t.cents(daily * days.size), month:monthly };
+    });
+    return { workingDays, visits, rows, sales:t.cents(sales), supplies:missing ? null : t.cents(costs),
+      fixed:base.fixedMonthly, fixedMissing:base.fixedMissing, estimated:base.fixedEstimated || base.suppliesEstimated,
+      left:missing ? null : t.cents(sales-costs),
+      profit:missing || base.fixedMonthly === null ? null : t.cents(sales-costs-base.fixedMonthly) };
+  }
+
   G.extend({
     id: 'profits',
     needs: ['ledger', 'visit', 'roadmap'],
     gives: ['money.board'],
     read: read,
-    questions: { profits: profits },
+    questions: { profits: profits, calendarProfits: calendarProfits },
     functions: { saveProfits: saveProfits, unownNeed: unownNeed }
   });
 });
