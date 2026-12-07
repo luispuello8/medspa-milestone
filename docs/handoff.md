@@ -1728,3 +1728,5 @@ PRs 32–35 are combined on the Build 11 baseline. The supplied lockup is the id
 - **Open:** production UI for Candle 01, after the contract.
 
 December 1: ChatGPT taking the two shared companion shell files on chatgpt/candle-01-founder-experience. Baseline test 416824b, build 8. No production or marketing release.
+
+PR 72 phone planner update. Money > Profits uses the Day, Week and Month references. The three views share the same calendar projection. The browser fixture for March 2027 covers Tuesdays and Thursdays, 18 Signature visits and 9 Hydro visits, $3,195 sales, $729 supplies and $1,200 bills. Run tests/browser/profits-mix.cjs to verify the $1,266 result and scaled visit counts.

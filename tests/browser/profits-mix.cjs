@@ -23,7 +23,14 @@ async function check(browser, width, f) {
   try {
     await page.goto('https://studio.test/companion?sample=1');
     await page.locator('nav [data-v=services]').click();
-    const plan = f.G.setSupplyCost(f.menu(f.vision(), {single: 95}), f.K, f.SERIES, 20);
+    let plan = f.vision();
+    for(const [name,visit,amount] of [['Signature facial','signature',95],['Hydro facial','hydro',165]]){
+      plan=f.G.setOffering(plan,f.K,{name,service:'skin',kind:'treatment',approaches:['hands-on'],visit:'trt:'+visit,minutes:60,amount,status:'ready'},f.D);
+    }
+    plan=f.G.setSupplyCost(f.G.setSupplyCost(plan,f.K,f.SINGLE,18),f.K,f.SERIES,45);
+    for(const group of f.guide(plan).money.board.monthly.groups){
+      for(const line of group.lines)plan=f.G.setCost(plan,f.K,line.id,{kind:'quote',amount:line.id==='cost:rent'?1200:0},f.D);
+    }
     await page.evaluate(({plan, answers}) => { const key = 'mm-companion-sample-v2', s = JSON.parse(localStorage.getItem(key)); Object.assign(s, {guide: plan, answers}); localStorage.setItem(key, JSON.stringify(s)); }, {plan, answers: f.A()});
     await page.reload();
     await page.locator('nav [data-v=myMenu]').click();
@@ -37,20 +44,33 @@ async function check(browser, width, f) {
       if(day!==5)await page.getByText('Edit working days',{exact:true}).click();
     }
     await page.locator('[data-id=day][data-cx=profitPeriod]').click();
-    await page.getByRole('slider',{name:'Classic Facial visits per working day'}).fill('2');
-    await page.locator('.pf-card summary').nth(1).click();
-    await page.getByRole('slider',{name:'Glow Series visits per working day'}).fill('1');
-    const headline=page.locator('#pf-month-result');
-    assert.match(await headline.innerText(),/27 planned visits · 9 working days/);
-    const summary=await headline.locator('strong').innerText();
-    for(const [period,n] of [['week','4'],['month','18']]){
-      await page.locator('[data-cx=profitPeriod][data-id="'+period+'"]').click();
-      assert.equal(await page.getByRole('slider',{name:'Classic Facial visits per '+period}).inputValue(),n);
-      assert.equal(await headline.locator('strong').innerText(),summary);
+    const rows=page.locator('.pc-treatment');
+    for(const [i,n] of [[0,2],[1,1]]){
+      const row=rows.nth(i);
+      while(Number(await row.locator('output').innerText())!==n){
+        await row.getByRole('button',{name:Number(await row.locator('output').innerText())<n?/Increase/:/Decrease/}).click();
+      }
     }
-    await page.getByRole('slider',{name:'Classic Facial visits per month'}).fill('19');
-    assert.match(await headline.innerText(),/28 planned visits/);
-    if(shots&&width===375)await page.screenshot({path:path.join(shots,'monthly-profits-375.png')});
+    const headline=page.locator('#pf-month-result strong');
+    const summary=await headline.innerText();
+    assert.match(summary,/1,266/);
+    const shot=async period=>{
+      if(!shots||width!==375)return;
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+      await page.screenshot({path:path.join(shots,'profits-'+period+'.png')});
+    };
+    assert.match(await page.locator('#pc-recap').innerText(),/9 working days in March · 27 visits/);
+    await shot('day');
+    for(const [period,label] of [['week','4 / week'],['month','18 visits']]){
+      await page.locator('[data-cx=profitPeriod][data-id="'+period+'"]').click();
+      assert.equal(await rows.first().locator('[data-count-label]').innerText(),label);
+      assert.equal(await headline.innerText(),summary);
+      await shot(period);
+    }
+    assert.match(await page.locator('.pc-table').innerText(),/3,195/);
+    await rows.first().locator('summary').first().click();
+    await page.getByRole('slider',{name:'Signature facial visits per month'}).fill('19');
+    assert.match(await page.locator('.pc-table').innerText(),/28 visits/);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.deepEqual(errors, []);
   } finally { await page.close(); }
