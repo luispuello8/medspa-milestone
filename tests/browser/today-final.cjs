@@ -134,7 +134,7 @@ async function calendar(browser, width, f, seen) {
     await page.locator('.fu-week button.current').click();
     const body = page.locator('.td-body');
     await body.waitFor();
-    assert.match(await page.text(page.sheet()), /Follow up · Suite B Is laundry included in the rent\? Log reply/);
+    assert.match(await page.text(page.sheet()), /Follow up · Suite B\s*Is laundry included in the rent\?\s*Log reply/);
     assert.match(await page.text(page.sheet()), /Check Circadia delivery .*Mark received/);
     assert.equal(await body.locator('.td-row .tc-photo').count(), await body.locator('.td-row').count(), 'every row has its thumbnail');
     assert.ok((await body.locator('.td-row').count()) === (await body.locator('.td-row .cx-button').count()), 'one action per row');
@@ -157,14 +157,14 @@ async function calendar(browser, width, f, seen) {
     // Mark received from the sheet: the same record as the card; the sheet is read again.
     await page.locator('.td-body [data-day-act=received]').click();
     await page.waitForTimeout(300);
-    assert.match(await page.text(page.locator('.td-body')), /Nothing scheduled for this day\. View week/);
+    assert.match(await page.text(page.locator('.td-body')), /Nothing scheduled for this day\.\s*View week/);
     g = await page.g();
     assert.equal(g.shop.needs.find(n => n.id === 'skincare').buy.status, 'received');
     // The empty day links to the week, which keeps "Flexible this week".
     await page.locator('.td-body [data-day-act=week]').click();
     await page.locator('.td-body[data-day-sheet=week]').waitFor();
     assert.match(await page.text(page.sheet()), /^Your week/);
-    assert.match(await page.text(page.sheet()), /Flexible this week List the products you will use first/i);
+    assert.match(await page.text(page.sheet()), /Flexible this week\s*List the products you will use first/i);
     say('Week sheet: ' + await page.text(page.sheet()));
     await page.closeSheet();
     // Closing returns her to the card she was on, and nothing reopens by itself.
