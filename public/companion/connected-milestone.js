@@ -15,23 +15,22 @@
     if(item.completionSource==='foundation')return 'Already in My Profile';
     if(item.done)return 'Completed';
     if(item.followUp)return 'Follow up '+ui.host.fmt(item.followUp.date,'short');
-    if(item.state==='waiting')return item.wait.label;
-    const parts=[];
-    if(where.first)parts.push('Recommended first');
-    if(item.week&&item.week!==g.desk.weekOf)parts.push('Week of '+ui.host.fmt(item.week,'short'));
-    if(item.headsUp)parts.push(item.headsUp);
-    else if(item.wait&&item.wait.state==='not-started')parts.push(item.wait.tag);
-    else if(item.quick)parts.push('Quick win');
-    if(where.all)parts.push(item.tileLabel);
-    else if(!parts.length)parts.push(item.minutes?'About '+item.minutes+' min':kind[item.kind]||item.tileLabel);
-    // Joined on one line, so a sentence gives up its full stop.
-    return parts.length>1?parts.map(part=>part.endsWith('.')?part.slice(0,-1):part).join(' · '):parts.join('');
+    if(item.state==='waiting')return 'Awaiting a reply';
+    const prior=item.waitsOn?.[0];
+    if(prior){
+      if(/quot|price|terms/i.test(prior.title))return 'Next after quote';
+      if(/register/i.test(prior.title))return 'Next after registration';
+      return 'Previous step first';
+    }
+    if(where.first)return 'Recommended first';
+    if(item.quick)return 'Quick win';
+    return where.all?item.tileLabel:item.minutes?'About '+item.minutes+' min':kind[item.kind]||item.tileLabel;
   }
   /* A row is two buttons side by side: the step itself (opens it) and the week pill. The box shows state only. */
   function row(item,g,where={}){
     const here=item.week===g.desk.weekOf;
     const pill=live(item)?'<button type="button" class="cx-week'+(here?' on':'')+'" data-cx="week" data-id="'+esc(item.id)+'" aria-pressed="'+here+'" aria-label="'+esc((here?'On your week. Remove: ':'Add to this week: ')+item.title)+'">'+(here?'✓ On this week':'+ This week')+'</button>':'';
-    return '<div class="cx-row"><button type="button" class="cx-row-main" data-act="week-item" data-v="'+esc(item.id)+'"><span class="cx-box'+(item.done?' done':item.state==='waiting'?' waiting':'')+'" aria-hidden="true">'+(item.done?'✓':'')+'</span><span class="cx-row-text"><strong>'+esc(item.title)+'</strong><small>'+esc(helper(item,g,where))+'</small></span></button>'+pill+'</div>';
+    return '<div class="cx-row'+(item.waitsOn?.length && !item.done?' cx-queued':'')+'"><button type="button" class="cx-row-main" data-act="week-item" data-v="'+esc(item.id)+'"><span class="cx-box'+(item.done?' done':item.state==='waiting'?' waiting':'')+'" aria-hidden="true">'+(item.done?'✓':item.waitsOn?.length?'↳':'')+'</span><span class="cx-row-text"><strong>'+esc(item.title)+'</strong><small>'+esc(helper(item,g,where))+'</small></span></button>'+pill+'</div>';
   }
   const sub=label=>'<h3 class="cx-sub">'+esc(label)+'</h3>';
   function tiles(g){
@@ -55,7 +54,7 @@
       const rest=open.filter(i=>!grouped.has(i.id));
       const jump=open.length?'<label class="ms-task-picker"><span>Open a task</span><select data-ms-task><option value="">Choose a task</option>'+open.map(i=>'<option value="'+esc(i.id)+'">'+esc(i.title)+'</option>').join('')+'</select></label>':'';
       const count=[tile.open?tile.open+' open':'',tile.waiting?tile.waiting+' waiting':''].filter(Boolean).join(' · ');
-      return '<section class="cx-card cx-list"><button type="button" class="cx-back" data-cx="tile" data-id="">← All recommended</button><div class="ms-pickers">'+select+jump+'</div>'+
+      return '<section class="cx-card cx-list"><button type="button" class="cx-back" data-cx="tile" data-id="">← All recommended</button><div class="ms-pickers">'+select+jump+'</div>'+ui.lockedContext(g)+
         '<p>'+(open.length?esc(count)+' · Tap a row for details':tile.state==='empty'?'Your plan has no steps in this milestone yet.':'Every step in this milestone is done.')+'</p>'+
         groups+(groups&&rest.length?sub('Also in this milestone'):'')+rest.map(i=>row(i,g)).join('')+'</section>';
     }

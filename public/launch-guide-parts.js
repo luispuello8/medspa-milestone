@@ -3260,6 +3260,35 @@
     'step:open-soft':['step:open-test'], 'step:open-announce':['step:open-soft']
   };
 
+  function lockedTaskContext(g){
+    const vision=g.vision, visionLocked=vision.completionMode==='locked', menuLocked=vision.myMenu?.locked;
+    const picks=[], products=new Set(), suppliers=new Set();
+    for(const service of vision.services.filter(s=>s.intent==='open')){
+      const offers=menuLocked?vision.offerings.filter(o=>o.service===service.id && o.kind==='treatment' && o.status==='ready' && !o.missing && !service.treatments.some(t=>t.id===o.visit && t.intent && t.intent!=='open')):[];
+      const selected=service.treatments.filter(t=>t.selected && (!t.intent || t.intent==='open'));
+      if(offers.length)for(const o of offers)picks.push({name:o.label,image:service.treatments.find(t=>t.id===o.visit)?.image || service.image});
+      else if(visionLocked)for(const t of selected.length?selected:[service])picks.push({name:t.name,image:t.image || service.image});
+      const add=p=>{if(p.name)products.add(p.name);if(p.brandName)suppliers.add(p.brandName)};
+      for(const offer of offers)for(const p of offer.uses)if(p.kind==='product' && !p.missing && !p.unavailable)add(p);
+      if(!visionLocked)continue;
+      for(const p of vision.collection.byService[service.id]?.items || [])if(p.kind==='product' && !p.outOfView && !p.unavailable && ['planned','owned'].includes(p.state))add(p);
+      for(const choice of [service.picks,...selected.map(t=>t.picks)]){
+        if(choice && !choice.later)for(const b of choice.brands)suppliers.add(b.name);
+      }
+    }
+    return {picks,products:[...products],suppliers:[...suppliers]};
+  }
+
+  function taskConfirmation(g,id){
+    if(id==='step:sup-list'){
+      const context=lockedTaskContext(g);
+      if(context.products.length)return {answers:context.products,tab:g.vision.completionMode==='locked'?'services':'myMenu'};
+    }
+    if(id==='step:room-own' && g.foundation.owned.length)return {answers:g.foundation.owned.map(o=>o.title),tab:'foundation'};
+    if(id==='step:biz-name' && g.practiceName)return {answers:[g.practiceName],tab:'practice'};
+    return null;
+  }
+
   function milestoneTaskGuide(g,id){
     const room=roomTaskGuide(g,id);
     if(room)return room;
@@ -3305,7 +3334,7 @@
     needs: ['ledger', 'roadmap'],
     gives: ['room'],
     read: read,
-    functions: { milestoneTaskGuide: milestoneTaskGuide, roomTaskGuide: roomTaskGuide, decisionLogPages: decisionLogPages }
+    functions: { lockedTaskContext, taskConfirmation, milestoneTaskGuide: milestoneTaskGuide, roomTaskGuide: roomTaskGuide, decisionLogPages: decisionLogPages }
   });
 });
 })(typeof globalThis === 'object' ? globalThis : this);

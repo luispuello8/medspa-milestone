@@ -44,7 +44,7 @@
     const related=saved.map(r=>'<p><strong>'+esc(r.label)+'</strong><br>'+esc(r.note)+'</p>').join('');
     const live=open(item), canAct=write && live;
     const sheet=host.openSheet(item.title,'<section class="wd-sheet rg-sheet"><header><small>'+esc(item.tileLabel)+'</small><button type="button" data-act="close" aria-label="Close">×</button></header><h2>'+esc(item.title)+'</h2>'+
-      (chips?'<p>For your opening menu</p><div class="rg-chips">'+chips+'</div>':'')+
+      (chips?'<p>For your opening menu</p>'+(window.MMConnected.lockedContext(g) || '<div class="rg-chips">'+chips+'</div>'):'')+
       (related?'<details><summary>Already recorded · '+esc(saved[0].note.length>70?saved[0].note.slice(0,67)+'…':saved[0].note)+'</summary>'+related+'</details>':'')+
       '<h3>'+esc(guide.heading)+'</h3>'+window.MMConnected.questionList(guide.questions,3)+
       '<label>'+esc(guide.noteLabel)+'<textarea maxlength="300" rows="2" '+(write?'':'readonly')+' placeholder="Add a note…">'+esc(guide.note)+'</textarea></label>'+

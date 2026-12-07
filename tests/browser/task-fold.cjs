@@ -78,9 +78,10 @@ async function run(){
           await layer.locator('.c-answer.is-picked').waitFor({state:'detached'});
         }
         const result=await layer.evaluate(l=>{
-          const first=l.querySelector('.ms-questions,.rg-sheet ol');
-          const action=l.querySelector('[data-choose],[data-room-done],[data-finish],form button[type=submit]');
-          const input=l.querySelector('.ms-option-picker select,.rg-sheet textarea,.s-record input,.s-record textarea,form select');
+          const known=l.querySelector('[data-confirm-known]'), send=l.querySelector('.ms-quote-page [data-mail]');
+          const first=l.querySelector('.ms-questions,.rg-sheet ol,.ms-locked-context');
+          const action=known||send||l.querySelector('[data-choose],[data-room-done],[data-finish],form button[type=submit]');
+          const input=known||send||l.querySelector('.ms-option-picker select,.rg-sheet textarea,.s-record input,.s-record textarea,form select');
           if(!first||!action||!input)return 'missing guidance, answer or primary action';
           for(const [key,el] of [['guidance',first],['answer',input],['action',action]]){
             const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;

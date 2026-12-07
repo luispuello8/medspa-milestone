@@ -61,6 +61,7 @@ async function check(browser, width, f) {
       await page.screenshot({path:path.join(shots,'menu-payback.png')});
     }
     await slip.getByRole('button',{name:'See my monthly profit'}).click();
+    assert.equal(await page.locator('[data-cx=profitPeriod][data-id=month]').getAttribute('aria-pressed'),'true');
     await page.locator('[data-plan-month]').fill('2027-03');
     await page.getByText('Edit working days',{exact:true}).click();
     for(const day of [1,3,5]){

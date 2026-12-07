@@ -786,7 +786,36 @@
           if(more.children.length>1)extras.append(more);
         }
         const waiting=page.querySelector('[data-wait]');
-        if(waiting)extras.append(waiting);
+        if(waiting){
+          const sent=n && ['awaiting','quoted','ordered','received','owned'].includes(n.state);
+          page.classList.add('ms-quote-page');
+          const footer=page.querySelector('.s-foot'), links=footer.querySelector('.c-foot-links');
+          const record=pad.querySelector('.s-record'), options=pad.querySelector('.ms-extra-fields');
+          const preview=extras.querySelector('.s-box:has(.s-msg)');
+          const message=document.createElement('details');
+          message.className='ms-step-details';
+          message.innerHTML='<summary>Message preview</summary>';
+          const mail=preview.querySelector('[data-mail]'),copy=preview.querySelector('[data-copy]');
+          message.append(preview.querySelector('.s-msg'));preview.remove();
+          links.replaceChildren();
+          if(sent){
+            const supplier=n.product?.record?.vendor || n.buy?.name ||
+              (as.need==='skincare' && G.lockedTaskContext(g).suppliers.length===1?G.lockedTaskContext(g).suppliers[0]:'your supplier');
+            const status=document.createElement('p');
+            status.className='ms-supplier';status.textContent='Message sent · Waiting on '+supplier;
+            pad.querySelector('h1').after(status,record);
+            record.querySelector('h2').textContent='Quote total';
+          }else{
+            record.hidden=true;if(options)options.hidden=true;
+            footer.querySelector('[data-hint]').hidden=true;
+            footer.querySelector('[data-finish]').hidden=true;
+            mail.className='c-btn';footer.prepend(mail);links.append(copy);
+            waiting.textContent='I sent it';
+            const already=waiting.cloneNode(false);already.textContent='Already sent? Enter quote';
+            pad.querySelector('h1').after(message);
+            message.after(waiting,already);
+          }
+        }else page.querySelector('[data-pause]')?.remove();
         if(extras.children.length>1)pad.append(extras);
       }
       var btn = page.querySelector('[data-finish]'), hintEl = page.querySelector('[data-hint]'), ta = page.querySelector('.s-msg'), mail = page.querySelector('[data-mail]');
@@ -853,7 +882,7 @@
           state.guide = G.setBuy(state.guide, GK, q.id, { status: on ? 'owned' : (q.fromAnswers || (currentAnswers().owned || []).indexOf(q.id) >= 0 ? 'researching' : 'open') }, today()); save(true); buzz(8);
           var keep = body.scrollTop; show(true); body.scrollTop = keep; return;
         }
-        if (t.closest('[data-wait]')) { state.guide = G.setBuy(state.guide, GK, as.need, { status: 'awaiting' }, today()); save(); session.records.push('Sent the request for your ' + lower(n ? n.title : 'item')); return pausePage(s); }
+        if (t.closest('[data-wait]')) { state.guide = G.setBuy(state.guide, GK, as.need, { status: 'awaiting' }, today()); save(); session.records.push('Sent the request for your ' + lower(n ? n.title : 'item')); return singleStep ? show(true) : pausePage(s); }
         if (t.closest('[data-pause]')) { saveDraft(); return pausePage(s); }
         if (t.closest('[data-skip]')) { saveDraft(); return advance(true); }
         if (t.closest('[data-finish]') && !btn.disabled) complete();
@@ -1760,6 +1789,7 @@
     openWeekItem: function (id) {
       var item = guide().roadmap.items.find(x => x.id === id);
       if (!item) return;
+      if (window.MMConnected.confirmKnownTask(id)) return;
       if (item.kind === 'decision') return decisionFlow(id);
       if (item.kind === 'paperwork') return requirementsSheet(id);
       stepFlow(item.areaId,id,null,true);

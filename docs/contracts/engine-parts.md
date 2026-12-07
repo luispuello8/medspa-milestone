@@ -411,3 +411,5 @@ G.deferOpeningService(plan, K, catalogId, date) moves the selected service or tr
 G.menuPayback(guide, { perWeek }) previews opening cost recovery at 3, 5 or 8 visits per week using the Profits allocation and Money ledger. Scenario choices are local previews.
 
 G.milestoneTaskGuide(guide, id) returns the questions and applicable opening-menu picks for a step, decision or compliance record, using its stable ID. The six Space & Room steps retain their saved context.
+
+G.lockedTaskContext(guide) reads confirmed opening-menu and Vision picks. G.taskConfirmation(guide, id) returns saved answers for an explicitly confirmable step. Confirmation writes through the existing step and note APIs.

@@ -419,7 +419,7 @@
     }).join('')+'</div>';
   };
   ui.actions.menuBudgetPane=id=>{if(id==='setup'||id==='monthly'){pane=id;ui.host.showTab('money')}};
-  ui.actions.menuNumbers=()=>{pane='profits';ui.host.showTab('money')};
+  ui.actions.menuNumbers=()=>{calendar.view='month';pane='profits';ui.host.showTab('money')};
   /* Search (search.js): open a pane, and when a row is named, scroll to it, open its group and mark it for a moment. */
   ui.showMoneyRow=(to,id)=>{
     if(panes[to])pane=to;
