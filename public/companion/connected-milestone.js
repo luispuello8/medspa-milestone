@@ -5,7 +5,7 @@
 (function (ui) {
   'use strict';
   const {button,esc}=ui;
-  let tileId='', pane='roadmap', showAll=false;
+  let tileId='', pane='roadmap';
   const art={business:'hero.jpg',space:'location.jpg',digital:'technology.jpg',vendors:'suppliers.jpg'};
   const live=item=>item.state==='open'||item.state==='waiting';
   const kind={decision:'A decision to make',paperwork:'A record to keep'};
@@ -29,13 +29,13 @@
   }
   /* A row is two buttons side by side: the step itself (opens it) and the week pill. The box shows state only. */
   function row(item,g,where={}){
-    const here=item.week===g.desk.weekOf;
+    const here=item.week===g.desk.weekOf, slot=ui.todaySlot(g,item.id);
     const pill=live(item)?'<button type="button" class="cx-week'+(here?' on':'')+'" data-cx="week" data-id="'+esc(item.id)+'" aria-pressed="'+here+'" aria-label="'+esc((here?'On your week. Remove: ':'Add to this week: ')+item.title)+'">'+(here?'✓ On this week':'+ This week')+'</button>':'';
-    return '<div class="cx-row'+(item.waitsOn?.length && !item.done?' cx-queued':'')+'"><button type="button" class="cx-row-main" data-act="week-item" data-v="'+esc(item.id)+'"><span class="cx-box'+(item.done?' done':item.state==='waiting'?' waiting':'')+'" aria-hidden="true">'+(item.done?'✓':item.waitsOn?.length?'↳':'')+'</span><span class="cx-row-text"><strong>'+esc(item.title)+'</strong><small>'+esc(helper(item,g,where))+'</small></span></button>'+pill+'</div>';
+    return '<div class="cx-row'+(item.waitsOn?.length && !item.done?' cx-queued':'')+'"><button type="button" class="cx-row-main" data-act="week-item" data-v="'+esc(item.id)+'"><span class="cx-box'+(item.done?' done':item.state==='waiting'?' waiting':'')+'" aria-hidden="true">'+(item.done?'✓':item.waitsOn?.length?'↳':'')+'</span><span class="cx-row-text"><strong>'+esc(item.title)+'</strong><small>'+esc(slot===undefined?helper(item,g,where):'In Today · Card '+(slot+1))+'</small></span></button>'+pill+'</div>';
   }
   const sub=label=>'<h3 class="cx-sub">'+esc(label)+'</h3>';
   function tiles(g){
-    return '<div class="cx-tiles">'+g.tiles.map(t=>'<button class="cx-tile'+(t.id===tileId?' selected':'')+'" data-cx="tile" data-id="'+esc(t.id)+'" aria-pressed="'+(t.id===tileId)+'">'+(art[t.id]?'<img src="/images/'+art[t.id]+'" alt="">':'')+'<strong>'+esc(t.label)+'</strong><small>'+(t.state==='empty'?'No steps yet':esc(t.done)+' of '+esc(t.total)+' complete')+'</small><progress max="100" value="'+esc(t.percent)+'"></progress></button>').join('')+'</div>';
+    return '<div class="cx-tiles">'+g.tiles.map(t=>'<button class="cx-tile'+(t.id===tileId?' selected':'')+'" data-cx="tile" data-id="'+esc(t.id)+'" aria-pressed="'+(t.id===tileId)+'">'+(art[t.id]?'<img src="/images/'+art[t.id]+'" alt="">':'')+'<strong>'+esc(g.homeJourney.chapters.find(c=>c.id===t.id)?.n||'')+' · '+esc(t.label)+'</strong><small>'+(t.state==='empty'?'No steps yet':esc(t.open)+' required '+(t.open===1?'step':'steps')+' left')+'</small><progress max="100" value="'+esc(t.percent)+'"></progress></button>').join('')+'</div>';
   }
   function followUps(g){
     const callbacks=g.roadmap.callbacks.filter(i=>!tileId || i.tile===tileId);
@@ -56,37 +56,69 @@
       const rest=open.filter(i=>!grouped.has(i.id));
       const jump=open.length?'<label class="ms-task-picker"><span>Open a task</span><select data-ms-task><option value="">Choose a task</option>'+open.map(i=>'<option value="'+esc(i.id)+'">'+esc(i.title)+'</option>').join('')+'</select></label>':'';
       const count=[tile.open?tile.open+' open':'',tile.waiting?tile.waiting+' waiting':''].filter(Boolean).join(' · ');
-      return '<section class="cx-card cx-list"><button type="button" class="cx-back" data-cx="tile" data-id="">← All recommended</button><div class="ms-pickers">'+select+jump+'</div>'+ui.lockedContext(g)+(tile.id==='space'&&ui.suitesCard?ui.suitesCard(g):'')+(tile.id==='space'?ui.stagingBar(g):'')+
+      return '<section class="cx-card cx-list"><button type="button" class="cx-back" data-cx="tile" data-id="">← All milestones</button><div class="ms-pickers">'+select+jump+'</div>'+focusControl(g,tile.id)+ui.lockedContext(g)+(tile.id==='space'&&ui.suitesCard?ui.suitesCard(g):'')+(tile.id==='space'?ui.stagingBar(g):'')+
         '<p>'+(open.length?esc(count)+' · Tap a row for details':tile.state==='empty'?'Your plan has no steps in this milestone yet.':'Every step in this milestone is done.')+'</p>'+
         groups+(groups&&rest.length?sub('Also in this milestone'):'')+rest.map(i=>row(i,g)).join('')+'</section>';
     }
-    const recommendations=g.recommended.filter(i=>!i.followUp),first=recommendations[0],few=recommendations.slice(0,3),shown=showAll?recommendations:few,waiting=pick(g.roadmap.waiting).filter(i=>!i.followUp);
-    return '<section class="cx-card cx-list"><h2>Recommended order</h2>'+
-      (first?'<p>Why first: '+esc(first.whyFirst||first.why)+'</p>'+shown.map((i,at)=>row(i,g,{all:true,first:at===0})).join('')+
-        (recommendations.length>few.length?'<button type="button" class="cx-more" data-cx="more" aria-expanded="'+showAll+'">'+(showAll?'Show fewer steps':'Show all recommended steps')+'</button>':''):'<p>No steps to start right now.</p>')+
-      (waiting.length?sub('Waiting for a response')+waiting.map(i=>row(i,g,{all:true})).join(''):'')+'</section>';
-  }
-  function overviewPicker(g){
-    const options=items=>items.map(i=>'<option value="'+esc(i.id)+'">'+esc(i.title)+'</option>').join('');
-    const records=g.roadmap.records.length?'<optgroup label="Practice records">'+options(g.roadmap.records)+'</optgroup>':'';
-    const groups=g.tiles.map(t=>'<optgroup label="'+esc(t.label)+'">'+options(g.roadmap.items.filter(i=>i.tile===t.id && live(i)))+'</optgroup>').join('');
-    return '<label class="ms-jump"><span>Find a task</span><select data-ms-task><option value="">Choose from your plan</option><optgroup label="Opening plan">'+g.homeJourney.chapters.slice(0,3).map(c=>'<option value="chapter/'+esc(c.id)+'">'+esc(c.label)+'</option>').join('')+'</optgroup>'+groups+records+'</select></label>';
+    return '';
   }
   const completed=g=>g.completedSteps.length?'<details class="cx-card cx-done"><summary>Completed &amp; credited steps'+(g.foundation.creditedCount?' ('+esc(g.foundation.creditedCount)+' from My Profile)':'')+'</summary>'+g.completedSteps.map(i=>row(i,g,{all:true})).join('')+'</details>':'';
   const quiet=(label,tab)=>'<button type="button" data-cx="tab" data-id="'+tab+'">'+esc(label)+'</button>';
   // No picture header here (the founder, December 3): a phone has little room, and the tab already says where she is.
-  ui.screens.milestone=g=>ui.page('<h1>My Milestone</h1>'+ui.readiness(g)+
-    '<div class="cx-segments">'+['roadmap','safety'].map(k=>'<button type="button" data-cx="pane" data-id="'+k+'" aria-pressed="'+(pane===k)+'">'+(k==='roadmap'?'Launch milestones':'Service Safety')+'</button>').join('')+'</div>'+
-    (pane==='safety'?ui.openingSafety(g):(tileId?'':overviewPicker(g)+tiles(g))+followUps(g)+list(g)+completed(g))+'<div class="cx-quiet">'+quiet('Practice profile','practice')+quiet('Milestone journey','journey')+'</div>');
+  function focusControl(g,id){
+    const active=ui.host.recall('home:focus');
+    return active===id?'<small class="le-focus">In focus</small>':button('Focus here','focusHere',id);
+  }
+  ui.launchOnboarding=(g,home=false)=>{
+    const chapter=!g.vision.saved?'services':!g.vision.myMenu.locked?'menu':!g.money.review.current?'money':'';
+    const next=g.homeJourney.chapters.find(c=>c.id===chapter);
+    if(!next || (home && (g.vision.saved || g.completedSteps.some(i=>i.done && i.completionSource!=='foundation'))))return '';
+    const copy={services:['Start your Vision','Which treatments do you want to offer on opening day?'],menu:['Build My Menu','Your opening treatments are ready to price.'],money:['Review my numbers','See what each treatment leaves after supplies.']};
+    const [cta,why]=copy[next.id];
+    return '<section class="le-next"><small>Your opening plan</small><h2>'+cta+'</h2><p>'+why+'</p>'+button(home?'Open My Milestone':cta,home?'launchSteps':'homeChapter',home?'':next.id,'primary')+'</section>';
+  };
+  function nextMove(g){
+    const item=g.recommended.find(i=>i.required && i.state==='open' && !i.waitsOn.length && !i.followUp);
+    if(!item)return '<p>Your next move will appear when a required step is ready.</p>';
+    return '<section class="le-next"><small>Recommended next move</small><h2>'+esc(item.title)+'</h2><p>'+esc(item.whyFirst||item.why)+'</p><button class="cx-button primary" data-act="week-item" data-v="'+esc(item.id)+'">Open task</button><div class="le-actions">'+ui.todayAddButton(item.id)+button(item.week===g.desk.weekOf?'On this week':'Plan for This week','week',item.id)+'</div></section>';
+  }
+  function finish(g){
+    const opened=g.practiceOpening?.openedOn;
+    const writable=ui.host.canWrite() && typeof ui.G.markPracticeOpen==='function';
+    const candles=g.homeJourney.chapters.map(c=>window.MMCompanionRoad.candleSVG('finish-'+c.id,true,false)).join('');
+    const milestones=g.tiles.map(t=>'<li><button class="cx-back" data-cx="tile" data-id="'+esc(t.id)+'">'+esc(t.label)+'</button><span aria-label="Complete">&#10003;</span></li>').join('');
+    return '<section class="le-finish"><h1>Your opening plan is complete</h1><div class="le-candles" aria-label="All 7 candles lit">'+candles+'</div><ul>'+milestones+'</ul><form data-opening-form>'+
+      ui.field('Your opening day','day',opened || (writable?g.asOf:''),'type="date" required'+(writable?'':' disabled'))+
+      (opened?'<p role="status">Practice marked open.</p>':'')+
+      '<button class="cx-button primary" type="submit"'+(writable?'':' disabled')+'>'+(opened?'Save opening day':'Mark my practice open')+'</button>'+
+      (ui.host.canWrite() && !writable?'<p>Opening-day confirmation is coming in a future update.</p>':'')+'</form></section>';
+  }
+  document.addEventListener('submit',e=>{
+    if(!e.target.matches('[data-opening-form]'))return;
+    e.preventDefault();
+    const g=ui.guide(),day=e.target.elements.day.value;
+    if(!g.roadmap.complete || !ui.host.canWrite() || !ui.G.isDate(day))return;
+    if(typeof ui.G.markPracticeOpen!=='function')return;
+    ui.host.change(p=>ui.G.markPracticeOpen(p,ui.K,day));
+    ui.host.refresh();
+  });
+  ui.screens.milestone=g=>{
+    if(g.roadmap.complete && pane==='roadmap' && !tileId)return ui.page(finish(g));
+    const steps=g.roadmap.counts.open;
+    const overview=g.vision.saved && g.vision.myMenu.locked && g.money.review.reviewedOn?nextMove(g):ui.launchOnboarding(g)||nextMove(g);
+    return ui.page('<h1>My Milestone</h1><p class="le-count">'+steps+' required '+(steps===1?'step':'steps')+' left in your opening plan</p>'+
+      '<div class="cx-segments">'+['roadmap','safety'].map(k=>'<button type="button" data-cx="pane" data-id="'+k+'" aria-pressed="'+(pane===k)+'">'+(k==='roadmap'?'Launch milestones':'Service Safety')+'</button>').join('')+'</div>'+
+      (pane==='safety'?ui.openingSafety(g):tileId?list(g)+followUps(g):overview+tiles(g)+followUps(g)+completed(g)));
+  };
   /* The Launch Blueprint card. It sits on Today, as what her candles lead to. */
   ui.blueprintCard=g=>'<section class="cx-blueprint"><h2>Launch Blueprint</h2><p>'+(g.blueprint.ready?'Your current opening plan is ready.':'Your opening plan so far, including the details still to fill in.')+'</p>'+button('Preview my Blueprint','blueprint')+'</section>';
   ui.openLaunchTile = (id, after) => {
-    pane='roadmap'; tileId=id; showAll=false;
-    ui.host.showTab('milestone', after);
+    pane='roadmap'; tileId=id;
+    ui.host.showTab('milestone',()=>{ui.host.refresh();after?.();});
   };
   ui.actions.pane=id=>{pane=id==='safety'?'safety':'roadmap';ui.host.refresh()};
   ui.actions.tile=id=>{
-    tileId=tileId===id?'':id;showAll=false;ui.host.refresh();
+    tileId=tileId===id?'':id;ui.host.refresh();
     const target=tileId?document.querySelector('.cx-back'):document.querySelector('.cx-tile');
     if(target)target.focus({preventScroll:true});
   };
@@ -98,10 +130,9 @@
       return;
     }
     if(!event.target.matches('[data-ms-chapter]'))return;
-    tileId=event.target.value;showAll=false;ui.host.refresh();
+    tileId=event.target.value;ui.host.refresh();
     document.querySelector('[data-ms-chapter]')?.focus({preventScroll:true});
   });
-  ui.actions.more=()=>{showAll=!showAll;ui.host.refresh()};
   /* The pill: on her week or off it. The engine owns the week. */
   ui.actions.week=id=>{
     if(!ui.host.canWrite())return;

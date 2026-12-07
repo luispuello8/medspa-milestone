@@ -16,6 +16,29 @@
   },
   "builds": [
     {
+      "build": 134,
+      "date": "2026-12-07",
+      "by": "ChatGPT",
+      "title": "Plan your week and edit Today from one opening plan",
+      "review": "founder",
+      "engine": "1.8.32",
+      "guide": "2026-12-07.guide.38",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "My Milestone shows required steps left and a next move. Browse chapters freely and use Focus here to change focus.",
+        "Edit any of the three Today cards and save your changes together. Waiting items and other tasks planned for the week have their own lists.",
+        "Save a suite inclusion from a task to see its effect in Inventory and Money. Completing all required steps reveals the seven-candle Finish Line."
+      ],
+      "known": [
+        "Opening-day confirmation is disabled until Claude adds the actual opening date to the shared engine."
+      ],
+      "toTest": [
+        "Change two Today cards, save, reload and tap Undo.",
+        "Choose a suite-provided treatment bed from the rent task. Check the updated opening cost in Money.",
+        "Open a completed plan to see all four completed milestones and the seven candles."
+      ]
+    },
+    {
       "build": 133,
       "date": "2026-12-07",
       "by": "ChatGPT",

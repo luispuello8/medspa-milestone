@@ -14,16 +14,20 @@
     remember('window', launchIds.includes(id) ? 'launch' : 'plan');
     remember('review', '');
   }
+  ui.actions.focusHere=id=>{
+    if(!launchIds.includes(id))return;
+    focusChapter(id);
+    ui.host.refresh();
+  };
   ui.actions.homeChapter = id => {
     if (!Object.hasOwn(icons,id)) return;
-    focusChapter(id);
     if (launchIds.includes(id)) ui.openLaunchTile(id);
     else ui.actions.candle(id);
   };
   // Other tabs send her to a launch chapter on Today (Profits: Start Step 1 on Today).
   ui.actions.todayChapter = id => {
     if (!launchIds.includes(id)) return;
-    focusChapter(id);
+    remember('window','launch');
     remember('view', id); ui.todayTab?.('journey');
     ui.host.showTab('today');
     window.scrollTo?.(0, 0);
@@ -47,7 +51,6 @@
     if (!task) return;
     const tile=task.dataset.homeTask || ui.guide().roadmap.items.find(item=>item.id===task.dataset.v)?.tile;
     if (!launchIds.includes(tile)) return;
-    focusChapter(tile);
     remember('began:'+tile, true);
     if (task.dataset.homeTask) queueMicrotask(()=>ui.host.refresh());
   }, true);
@@ -83,7 +86,7 @@
     if (stored!==(planning?'launch':'plan')) remember('phase',planning?'launch':'plan');
     const launch=windowId==='launch', review=(!launch && j.review.includes(recall('review'))) ? recall('review') : '';
     const chosen=j.chapters.find(c=>c.id===recall('focus') && c.state!=='lit');
-    const focus=review || chosen?.id || j.suggested;
+    const focus=chosen?.id || j.suggested;
     const segment=(id,label)=>`<button type="button" data-cx="homeWindow" data-id="${id}" aria-pressed="${(id==='launch')===launch}">${label}</button>`;
     const windowButton=`<div class="hs-window ${j.review.length?'review':''}" role="group" aria-label="Which candles to show">${segment('plan','01–04')}${segment('launch','04–07')}</div>`;
     const shown=j.chapters.slice(launch?3:0,launch?7:4);

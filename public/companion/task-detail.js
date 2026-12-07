@@ -61,8 +61,9 @@
     const questions=ui.G.hasMilestoneQuestions(id)?ui.answerList(g,id,target):'';
     const others=(guide?.related||[]).filter(r=>!item.costRefs.some(cost=>cost.label===r.label)).map(r=>fact(r.label,r.note)).join('');
     const action=record?'Edit record':item.kind==='decision'?'Review decision':item.done?'Review task':'Work on this task';
+    if(id==='step:space-included')return ui.rentEditor(g,item,target)+'<details class="task-section"><summary>Suite terms and task options</summary>'+ui.taskMoney(item)+button('Review suite terms','logAnswers',id+'@'+(target||g.room.suites.find(s=>s.state==='chosen')?.id||''))+'<button class="cx-button" data-task-options>Task options</button></details>';
     return '<div class="task-tags">'+tags([item.tileLabel,...(safe?.serviceNames||[]),party].filter(Boolean))+'</div>'+
-      (item.how?'<p class="task-intro">'+esc(item.how)+'</p>':'')+
+      (item.id!=='step:space-included' && item.how?'<p class="task-intro">'+esc(item.how)+'</p>':'')+
       block('From your plan',saved.join('')+others)+
       (questions?block('Your questions',questions):'')+
       ui.taskMoney(item)+
@@ -76,17 +77,42 @@
     if(!item)return;
     const sheet=ui.sheet(id==='comp:waste'?'Sharps pickup':item.title,'<div class="task-record" data-task-record></div>');
     const body=sheet.querySelector('[data-task-record]');
-    let party=target;
+    let party=target, payoff='';
     sheet._render=()=>{
       party=body.querySelector('[data-mq-task]')?.dataset.mqTarget ?? party;
       const g=ui.guide(),fresh=ui.G.milestoneItem(g,id);
       if(!fresh){body.textContent='This task is no longer on your opening plan.';return;}
       body.innerHTML=taskBody(g,fresh,party);
+      if(payoff){const anchor=body.querySelector('[data-rent-suite] fieldset');if(anchor)anchor.insertAdjacentHTML('afterend',payoff);else body.insertAdjacentHTML('afterbegin',payoff);}
     };
     sheet._render();
+    sheet.addEventListener('submit',e=>{
+      if(!e.target.matches('[data-rent-suite]'))return;
+      e.preventDefault();
+      const lines=ui.saveRent(e.target,id);
+      if(lines){payoff=ui.payoffCard(lines,true);sheet._render();ui.host.refresh();body.querySelector('.le-payoff')?.scrollIntoView({block:'nearest'});}
+    });
+    sheet.addEventListener('milestone-answer-saved',()=>{
+      const count=ui.G.milestoneAnswers(ui.guide(),id,party)?.questions.filter(q=>q.active && q.state==='answered').length;
+      if(count===undefined)return;
+      payoff=ui.payoffCard(['Answer saved to your opening plan.',count+' '+(count===1?'question answered':'questions answered')+' for this task.']);
+      sheet._render();
+    });
     sheet.addEventListener('click',e=>{
+      const target=e.target.closest('[data-rent-target]');
+      if(target){party=target.dataset.rentTarget;payoff='';body.innerHTML=taskBody(ui.guide(),ui.G.milestoneItem(ui.guide(),id),party);return;}
+      if(e.target.closest('[data-payoff-money]'))return ui.host.closeThen(sheet,()=>ui.host.showTab('money',()=>ui.actions.moneyPane('setup')));
+
       if(e.target.closest('[data-task-options]'))return window.MMWeekDesk.detail(ui.host,id,true,party);
       if(!e.target.closest('[data-task-work]'))return;
+      if(ui.G.roomTaskGuide(ui.guide(),id))return window.MMWeekDesk.roomWork(ui.host,id,party);
+      const previous=ui.G.milestoneItem(ui.guide(),id);
+      ui.returnTo(()=>{
+        const updated=ui.G.milestoneItem(ui.guide(),id);
+        if(!updated || previous.done===updated.done)return;
+        const next=ui.taskDetail(id,party);
+        next?.querySelector('[data-task-record]')?.insertAdjacentHTML('afterbegin',ui.payoffCard([updated.title+' is complete.',ui.guide().roadmap.counts.open+' required steps left in your opening plan.']));
+      });
       if(item.kind==='paperwork')return ui.editSafetyRecord(id);
       if(ui.G.milestoneItem(ui.guide(),id)?.done)return window.MMWeekDesk.detail(ui.host,id,true,party);
       ui.host.openWeekItem(id);

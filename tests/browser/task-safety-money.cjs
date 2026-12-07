@@ -1,12 +1,13 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
+const engines=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
 async function run(){
   const f=await import('../fixtures/connected-lib.mjs');
-  const browser=await chromium.launch({channel:process.env.PW_CHANNEL||undefined});
+  const engine=process.env.PW_ENGINE||'chromium';
+  const browser=await engines[engine].launch(engine==='chromium'?{channel:process.env.PW_CHANNEL||undefined}:{});
   try{for(const width of [375,1280]){
-    const page=await browser.newPage({viewport:{width,height:812},reducedMotion:'reduce'});
+    const page=await browser.newPage({viewport:{width,height:width===375?664:812},hasTouch:width===375,reducedMotion:'reduce'});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     const assets=path.resolve(__dirname,'../../public');
     await page.route('**/*',r=>{
@@ -30,11 +31,17 @@ async function run(){
     await page.locator('[data-cx=todaySuppliers]').click();
     await top().getByRole('button',{name:'View arrangement'}).click();
     const vendor=()=>top().locator('[data-id="comp:waste#prompt-1"]');
-    await vendor().click();
+    async function questions(){
+      const folded=top().locator('.mq-disclosure:not([open]) > summary');
+      if(await folded.count())await folded.click();
+    }
+    await questions();await vendor().click();
     await top().getByRole('radio',{name:'I have an answer'}).check();
     await top().locator('textarea').fill('Suite pickup service');
-    await top().getByRole('button',{name:'Save answer'}).click();
+    const save=top().getByRole('button',{name:'Save answer'});
+    if(width===375)await save.tap();else await save.click();
     await page.locator('.mq-form').waitFor({state:'detached'});
+    await questions();
     assert.match(await vendor().innerText(),/Suite pickup service/);
     const cost=()=>top().locator('[data-cx=taskExpense]');
     await cost().click();
@@ -54,7 +61,7 @@ async function run(){
     const row=page.locator('.ml-row[data-row="cost:waste"]');
     assert.equal(await row.count(),1);
     if(!await row.isVisible())await row.locator('xpath=ancestor::details[1]').locator(':scope > summary').click();
-    await row.getByRole('button',{name:'View arrangement'}).click();
+    await row.getByRole('button',{name:'View arrangement'}).click();await questions();
     assert.match(await vendor().innerText(),/Suite pickup service/);
     assert.match(await cost().innerText(),/\$45/);
     await close();

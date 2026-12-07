@@ -15,3 +15,46 @@
 .task-record .mq-list>.mq-row { width:100%; }
 .task-actions { margin:1rem 0 .2rem; }
 .cx-sheet:has(>.task-record)>.cx-sheet-head h2,.cx-sheet:has(>.mq-form)>.cx-sheet-head h2 { font-family:Georgia,serif; line-height:1.14; }
+/* Opening plan, Today editor and the payoff on a saved task. */
+.le-count,.le-current,.le-focus {color:#655951}
+.le-count {margin:-.25rem 0 1rem;font-size:1rem}
+.le-next,.le-finish,.le-week {padding:clamp(16px,3vw,28px);border:1px solid #ded6cb;border-radius:19px;background:#fcf8f2;margin:14px 0}
+.le-next>small,.le-week h3 {color:#684753}
+.le-next h2,.le-finish h1,.le-payoff h3 {margin:.45em 0;color:#4f2536}
+.le-actions,.le-filters,.le-slots {display:flex;gap:8px}
+.le-actions {flex-wrap:wrap;margin-top:12px}
+.le-slots>button,.le-filters>button {appearance:none;color:#4c2734;background:#fffaf5;border:1px solid #cbbfb3;border-radius:999px;min-height:44px;font:inherit;padding:6px 12px}
+.le-slots>button {flex:1;min-width:0;padding-inline:4px}
+.le-slots>button[aria-pressed=true] {border:2px solid #572538;background:#f8eceb;font-weight:650}
+.le-filters {overflow-x:auto;padding:4px 1px 8px}
+.le-filters>button {flex:none}
+.le-filters>button[aria-pressed=true] {background:#572538;color:white}
+.le-current {padding:12px;background:#f4eee6;border-radius:10px}
+.le-options {display:grid;gap:8px;margin-top:14px}
+.le-option {text-align:left;padding:14px;display:grid;gap:5px;border-radius:12px;border:1px solid #d5cdc2;color:#39272d;background:#fffdf9;font:inherit}
+.le-option small {color:#665d57}
+.le-option:disabled {background:#f2eeea}
+.le-option[aria-pressed=true] {box-shadow:inset 0 0 0 2px #58273a}
+.le-editor footer {position:sticky;bottom:0;padding:12px 0;background:#fcf8f2}
+.le-week {display:grid;gap:6px}
+.le-week button {min-height:44px;text-align:left;background:transparent;color:inherit;border:0;border-bottom:1px solid #dfd6cb;font:inherit}
+.le-finish ul {padding:0;list-style:none}
+.le-finish li {display:flex;justify-content:space-between;padding:.65em;border-bottom:1px solid #ded6cb}
+.le-finish li span,.le-focus {color:#436044}
+.le-candles {display:flex;justify-content:space-evenly;gap:4px;background:#49332c;border-radius:16px;padding:14px}
+.le-candles svg {width:min(10%,53px);height:65px}
+[data-rent-suite] fieldset {border:0;padding:0;margin:16px 0;min-width:0}
+[data-rent-suite] legend {color:#6c625c;font-size:.9rem}
+.le-inclusion {position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;margin-top:2px;min-height:48px;background:#fffdf8;border-bottom:1px solid #dfd7cd}
+.le-inclusion input {position:absolute;right:18px;opacity:0}
+.le-check::after {content:attr(data-off);display:block;border:1px solid #c9c1b6;border-radius:999px;padding:.35em .7em;color:#635b54}
+.le-inclusion input:checked+.le-check::after {content:"Included ✓";background:#4a6953;color:#fff;border-color:#4a6953}
+.le-inclusion:focus-within {outline:2px solid #63364c;outline-offset:1px}
+[data-rent-suite] summary {cursor:pointer;min-height:44px;padding:12px 0}
+.le-payoff {border:1px solid #c0d0bf;background:#edf4ec;color:#30483a;padding:16px;border-radius:13px;margin:14px 0}
+.le-payoff h3 {color:inherit}
+.le-payoff p {margin:.35em 0}
+.task-safety .oi-filters button {min-height:44px}
+
+.le-finish button:disabled {background:#e1dad4;color:#5e5551;cursor:default}
+.le-finish form>p {margin:8px 0;color:#675e57;font-size:.9rem}

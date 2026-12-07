@@ -102,7 +102,37 @@
   let at=0, flash=null, touch=null;
   const savedCards=()=>{try{const v=JSON.parse(ui.host.recall(CARDS)||'{}');return v&&typeof v==='object'?v:{}}catch{return {}}};
   const keepCards=v=>ui.host.keep(CARDS,JSON.stringify(v));
-  const deck=g=>ui.G.todayCards(g,savedCards());
+  const chapters={business:'Business',space:'Space',vendors:'Vendors',digital:'Opening'};
+  const identity=c=>c.kind==='task'?'task:'+c.id:c.ref;
+  function ready(g,c){
+    if(c.kind!=='task')return true;
+    const item=ui.G.milestoneItem(g,c.id);
+    return item && item.state==='open' && !item.waitsOn?.length;
+  }
+  function deck(g){
+    const saved=savedCards(), used=new Set(), slots=Array(g.today.size).fill(null);
+    const resolve=ref=>ref && ui.G.todayCard(g,ref);
+    function put(i,c,pick){
+      if(!c || !ready(g,c) || used.has(identity(c)))return false;
+      slots[i]={...c,slot:i,pick};
+      used.add(identity(c));
+      return true;
+    }
+    slots.forEach((_,i)=>put(i,resolve(saved.picks?.[i]),true));
+    if(saved.on===g.asOf)slots.forEach((c,i)=>{if(!c)put(i,resolve(saved.order?.[i]),false);});
+    const aside=saved.on===g.asOf?saved.aside||[]:[];
+    const pool=g.today.queue.filter(c=>ready(g,c) && !(c.kind==='task' && ui.G.milestoneItem(g,c.id)?.week && c.status!=='overdue'));
+    const ranked=pool.filter(c=>!aside.includes(c.ref)).concat(pool.filter(c=>aside.includes(c.ref)));
+    for(let i=0;i<slots.length;i++){
+      if(!slots[i])ranked.some(c=>put(i,c,false));
+    }
+    const cards=slots.filter(Boolean);
+    const model={on:g.asOf,order:slots.map(c=>c?.ref||''),picks:slots.map(c=>c?.pick?c.ref:''),aside:aside.slice(-6)};
+    if(JSON.stringify(model)!==JSON.stringify(saved))keepCards(model);
+    return {cards,saved:model,next:ranked.find(c=>!used.has(identity(c)))};
+  }
+  ui.todaySlot=(g,id)=>deck(g).cards.find(c=>c.kind==='task' && c.id===id)?.slot;
+
   const STATUS={timing:'Timing check','expected-today':'Expected today','follow-up':'Follow up',overdue:'Overdue','this-week':'This week',waiting:'Waiting',recommended:'Ember’s pick'};
   const statusOf=c=>c.pick?'Your pick':c.status==='expected-late'?'Expected '+ui.host.fmt(c.date,'short'):STATUS[c.status]||'';
   const titleOf=c=>c.kind==='delivery'?'Check '+c.title+' delivery':c.title;
@@ -115,7 +145,7 @@
     :c.kind==='callback'?ui.button('Log reply','callbackReply',c.key,'primary')+ui.button('Copy follow-up','callbackCopy',c.key)
     :c.kind==='risk'?ui.button('Shift target dates','shiftTargets','','primary')+ui.button('Open with fewer services','leanLaunch')
     :c.target?ui.button('Open questions','todayOpen',c.ref,'primary'):'<button type="button" class="cx-button primary" data-act="week-item" data-v="'+esc(c.id)+'">Open task</button>';
-  const swappable=(g,d)=>g.today.choices.filter(x=>!d.cards.some(c=>c.ref===x.ref || (c.kind==='task' && x.kind==='task' && c.id===x.id)));
+
   const awayText=c=>c.kind==='delivery'?'Your '+c.title+' delivery is still on the calendar.':c.kind==='callback'?'Your follow-up on '+c.title+' is still on '+ui.date(c.date)+'.':c.title+' is still in My Milestone.';
   const svg=d=>'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
   const ICON={box:svg('<path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/>'),link:svg('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
@@ -123,15 +153,16 @@
     flame:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#e8833a" d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg>'};
   function cardDeck(g,d){
     const cards=d.cards, n=cards.length;
-    if(!n)return schedule(g,null,true)+emberNote(g,null);
+    if(!n)return '<section class="cx-card"><h2>'+ (g.roadmap.complete?'Your opening plan is complete':'No active tasks right now')+'</h2></section>';
     at=Math.max(0,Math.min(at,n-1));
-    const c=cards[at], status=c.status==='recommended' && !c.pick?'':statusOf(c);
+    const c=cards[at], status=c.pick?'Your pick':'Recommended';
     const arrows=n>1?'<button type="button" class="tc-arrow prev" data-cx="todaySlide" data-id="-1" aria-label="Previous card">‹</button><button type="button" class="tc-arrow next" data-cx="todaySlide" data-id="1" aria-label="Next card">›</button>':'';
-    const swap=swappable(g,d).length?'<button type="button" class="tc-swap" data-cx="todaySwap" data-id="'+c.slot+'">'+ICON.swap+' Swap task</button>':'';
-    const done=flash&&flash.slot===c.slot?'<p class="tc-done" role="status"><span aria-hidden="true">✓</span> '+esc(flash.label)+' added to Today <button type="button" data-cx="todayUndo">Undo</button>'+(flash.away?' <small>'+esc(awayText(flash.away))+'</small>':'')+'</p>':'';
+    const canEdit=n>1 || g.today.choices.some(option=>ready(g,option) && identity(option)!==identity(c));
+    const swap=ui.host.canWrite() && canEdit?'<button type="button" class="tc-swap" data-cx="todaySwap" data-id="'+c.slot+'">'+ICON.swap+' Edit Today</button>':'';
+    const done=flash?'<p class="tc-done" role="status"><span aria-hidden="true">✓</span> '+esc(flash.label)+' <button type="button" data-cx="todayUndo">Undo</button>'+(flash.away?' <small>'+esc(awayText(flash.away))+'</small>':'')+'</p>':'';
     return '<section class="tc-deck" aria-label="Today’s tasks">'+arrows+'<article class="tc-card" data-ref="'+esc(c.ref)+'" data-slot="'+c.slot+'">'+
-      '<header><span class="tc-pos">'+(c.slot+1)+' of '+n+'</span>'+(n>1?'<span class="tc-dots" aria-hidden="true">'+cards.map(x=>'<i'+(x.slot===c.slot?' class="on"':'')+'></i>').join('')+'</span>':'')+(status?'<span class="tc-status'+(c.pick?' is-pick':'')+'">'+esc(status)+'</span>':'')+swap+'</header>'+
-      '<div class="tc-body"><div class="tc-text"><h2>'+esc(titleOf(c))+'</h2><p>'+esc(subOf(c,g))+'</p></div>'+photoOf(c)+'</div>'+
+      '<header><span class="tc-pos">'+(at+1)+' of '+n+'</span>'+(n>1?'<span class="tc-dots" aria-hidden="true">'+cards.map(x=>'<i'+(x.slot===c.slot?' class="on"':'')+'></i>').join('')+'</span>':'')+(status?'<span class="tc-status'+(c.pick?' is-pick':'')+'">'+esc(status)+'</span>':'')+swap+'</header>'+
+      '<div class="tc-body"><div class="tc-text"><h2>'+esc(titleOf(c))+'</h2><p>'+esc([subOf(c,g),!c.pick && c.status!=='recommended'?statusOf(c):''].filter(Boolean).join(' · '))+'</p></div>'+photoOf(c)+'</div>'+
       '<div class="tc-actions">'+actionsOf(c)+'</div>'+(c.kind==='callback'?'<details class="th-follow-options"><summary>More follow-up options</summary>'+ui.button('Followed up · Check back Monday','callbackNudge',c.key)+'<button type="button" class="wd-button" data-act="week-item" data-v="'+esc(c.id)+'">Open task</button></details>':'')+done+emberNote(g,c)+'</article></section>';
   }
   const EMBER='<img src="/images/ember/thoughtful.webp" alt="">';
@@ -255,7 +286,7 @@
     return '<article class="tj-detail" data-chapter="'+esc(c.id)+'"><header><small>'+esc(c.n+' · '+c.title)+'</small><span class="tj-state is-'+esc(c.state)+'">'+esc(STATE[c.state]||'')+'</span></header>'+
       '<h2>'+esc(c.next?c.next.title:launch?(c.total?c.done+' of '+c.total+' steps done':c.title):c.title)+'</h2>'+(launch&&c.next&&c.total?'<p class="tj-count">'+c.done+' of '+c.total+' steps done</p>':'')+
       '<section><h3>What you decided</h3>'+decided+'</section><section><h3>Still open for your opening</h3>'+open+'</section>'+
-      '<div class="tc-actions">'+ui.button(go+' →','homeChapter',c.id,'primary')+ui.button('My Decision Log','decisionLog')+'</div></article>';
+      '<div class="tc-actions">'+ui.button(go+' →','homeChapter',c.id,'primary')+(launch?ui.button('Focus here','focusHere',id):'')+(launch && c.next?'<button class="cx-button" data-act="week-item" data-v="'+esc(c.next.id)+'">Open task</button>':'')+ui.button('My Decision Log','decisionLog')+'</div></article>';
   }
   function journey(g){
     const j=g.homeJourney, weeks=g.openingDate&&g.weeksToOpening!=null?g.weeksToOpening+(g.weeksToOpening===1?' week to go':' weeks to go'):'';
@@ -268,7 +299,7 @@
   }
   ui.actions.todaySlide=step=>{
     const n=deck(ui.guide()).cards.length;if(n<2)return;
-    at=(at+Number(step)+n)%n;flash=flash&&flash.slot===at?flash:null;ui.host.refresh();
+    at=(at+Number(step)+n)%n;ui.host.refresh();
     document.querySelector('.tc-arrow'+(Number(step)<0?'.prev':'.next'))?.focus({preventScroll:true});
   };
   document.addEventListener('touchstart',e=>{touch=e.target.closest?.('.tc-card')&&e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
@@ -276,30 +307,72 @@
     if(!touch)return;const t=e.changedTouches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y;touch=null;
     if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.5)ui.actions.todaySlide(dx<0?1:-1);
   },{passive:true});
-  function place(ref,slot,away){
-    const g=ui.guide(), before=savedCards(), now=deck(g).saved, picks=now.picks.slice();
-    while(picks.length<slot)picks.push('');
-    picks[slot]=ref;
-    keepCards({on:g.asOf,picks,aside:away?now.aside.concat(away.ref).filter((r,i,a)=>a.indexOf(r)===i):now.aside});
-    ui.host.keep('today:swapped',true);
-    const picked=ui.G.todayCard(ui.guide(),ref);
-    flash={slot,label:(picked&&(picked.targetLabel||picked.title))||'Your pick',before,away:away||null};
-    ui.host.keep('today:undo',JSON.stringify({slot,on:g.asOf,ref,before,away:away?.ref||''}));
-    at=slot;
+  function saveSlots(g,d,changes){
+    const next={...d.saved,order:d.saved.order.slice(),picks:d.saved.picks.slice(),aside:d.saved.aside.slice()};
+    for(const [slot,card] of changes){
+      const prior=d.cards.find(c=>c.slot===slot);
+      if(prior)next.aside.push(prior.ref);
+      next.order[slot]=card.ref;
+      next.picks[slot]=card.ref;
+    }
+    next.aside=[...new Set(next.aside)].filter(ref=>!next.order.includes(ref)).slice(-6);
+    keepCards(next);
+    const [slot,card]=changes.entries().next().value;
+    const prior=d.cards.find(c=>c.slot===slot);
+    const undo={on:g.asOf,before:d.saved,order:next.order,label:changes.size===1?(card.targetLabel||titleOf(card))+' added to Today':'Today updated',away:changes.size===1?prior?.ref:''};
+    ui.host.keep('today:undo',JSON.stringify(undo));
   }
   ui.actions.todaySwap=slot=>{
-    const g=ui.guide(), d=deck(g), s=Number(slot), card=d.cards.find(c=>c.slot===s);
-    if(!card||!ui.host.canWrite())return;
-    const options=swappable(g,d).slice(0,6);
-    const sheet=ui.sheet('Choose a task for Today','<p class="tc-sub">Replace card '+(s+1)+' of '+d.cards.length+'</p><div class="tc-options">'+options.map(c=>
-      '<button type="button" class="tc-option" data-pick="'+esc(c.ref)+'">'+photoOf(c)+'<span><strong>'+esc(titleOf(c))+'</strong><small>'+esc([c.chapterLabel,c.targetLabel].filter(Boolean).join(' · '))+'</small></span><span aria-hidden="true">›</span></button>').join('')+'</div>');
-    sheet.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
-      if(sheet._picked)return;sheet._picked=true;
-      place(b.dataset.pick,s,card);
-      ui.host.closeThen(sheet,()=>ui.host.refresh());
-    });
+    const g=ui.guide(), initial=deck(g);
+    if(!ui.host.canWrite())return;
+    let s=Number(slot), filter;
+    const original=Array.from({length:g.today.size},(_,i)=>initial.cards.find(c=>c.slot===i));
+    const draft=original.slice();
+    const sheet=ui.sheet('Edit Today','<div class="le-editor"></div>');
+    const region=sheet.querySelector('.le-editor');
+    const choices=g.today.choices.filter(c=>ready(g,c));
+    const changed=()=>draft.map((c,i)=>c?.ref!==original[i]?.ref?i:-1).filter(i=>i>=0);
+    function draw(){
+      const active=draft[s], current=original[s];
+      const filters={all:'Recommended',...chapters};
+      const shown=filter==='all'?choices.filter(c=>g.today.queue.some(q=>identity(q)===identity(c))):choices.filter(c=>c.chapter===filter);
+      const slotTabs=draft.map((c,i)=>'<button type="button" data-edit-slot="'+i+'" aria-pressed="'+(i===s)+'">'+(i+1)+' · '+esc(chapters[c?.chapter]||'Empty')+'</button>').join('');
+      const filterTabs=Object.entries(filters).map(([id,label])=>'<button type="button" data-edit-filter="'+id+'" aria-pressed="'+(id===filter)+'">'+label+'</button>').join('');
+      const options=shown.map(c=>{
+        const other=draft.findIndex((x,i)=>x && i!==s && identity(x)===identity(c));
+        const name=[titleOf(c),c.targetLabel].filter(Boolean).join(' · ');
+        return '<button type="button" class="le-option" data-pick="'+esc(c.ref)+'" aria-pressed="'+(active?.ref===c.ref)+'"'+(other>=0?' disabled':'')+'><span>'+esc(name)+'</span><small>'+esc(other>=0?'In Today · Card '+(other+1):c.id==='step:space-included'?'Updates Inventory and Money':c.chapterLabel)+'</small></button>';
+      }).join('');
+      region.innerHTML='<div class="le-slots" role="group" aria-label="Today slots">'+slotTabs+'</div><p class="le-current">Card '+(s+1)+' now: <strong>'+esc(current?titleOf(current):'Empty')+'</strong></p><div class="le-filters" role="group" aria-label="Milestones">'+filterTabs+'</div><div class="le-options">'+(options||'<p>No ready tasks in this milestone.</p>')+'</div><footer><button type="button" class="cx-button primary wide" data-save-today'+(changed().length?'':' disabled')+'>Save Today</button></footer>';
+    }
+    function selectSlot(i){s=i;filter=chapters[draft[i]?.chapter]?draft[i].chapter:'all';draw();}
+    selectSlot(s);
+    region.onclick=e=>{
+      const b=e.target.closest('button');if(!b || b.disabled)return;
+      if(b.hasAttribute('data-edit-slot')){selectSlot(Number(b.dataset.editSlot));region.querySelector('[data-edit-slot="'+s+'"]').focus();return;}
+      if(b.hasAttribute('data-edit-filter')){filter=b.dataset.editFilter;draw();region.querySelector('[data-edit-filter="'+filter+'"]').focus();return;}
+      if(b.hasAttribute('data-pick')){draft[s]=choices.find(c=>c.ref===b.dataset.pick);draw();region.querySelector('[data-pick][aria-pressed=true]')?.focus();return;}
+      if(!b.hasAttribute('data-save-today') || !ui.host.canWrite())return;
+      const now=ui.guide(), before=deck(now), changes=new Map();
+      for(const i of changed()){
+        const c=ui.G.todayCard(now,draft[i].ref);
+        if(!c || !ready(now,c) || original[i]?.ref!==before.cards.find(x=>x.slot===i)?.ref){ui.host.toast('Your plan changed. Reopen Edit Today.');return;}
+        changes.set(i,c);
+      }
+      const keys=original.map((_,i)=>changes.get(i)||before.cards.find(x=>x.slot===i)).filter(Boolean).map(identity);
+      if(new Set(keys).size!==keys.length){ui.host.toast('A task is already on Today. Reopen Edit Today.');return;}
+      saveSlots(now,before,changes);
+      ui.host.closeThen(sheet,ui.host.refresh);
+    };
   };
-  ui.actions.todayUndo=()=>{if(!flash)return;keepCards(flash.before);ui.host.keep('today:undo',null);flash=null;ui.host.refresh();};
+  ui.actions.todayUndo=()=>{
+    const g=ui.guide();
+    if(!ui.host.canWrite() || !flash)return;
+    if(flash.on===g.asOf && JSON.stringify(deck(g).saved.order)===JSON.stringify(flash.order))keepCards(flash.before);
+    ui.host.keep('today:undo',null);
+    flash=null;
+    ui.host.refresh();
+  };
   ui.actions.todayOpen=ref=>{
     const c=ui.G.todayCard(ui.guide(),ref);if(!c)return;
     if(c.kind==='openingInventory')return ui.actions.openingItem(c.id);
@@ -332,30 +405,42 @@
     const g=ui.guide?.();if(!g||!g.today)return '';
     const ref='task:'+id+(target?'@'+target:'');
     if(!ui.G.todayCard(g,ref))return '';
-    const on=deck(g).cards.some(c=>c.ref===ref||(c.kind==='task'&&c.id===id&&!target));
-    return on?'<button type="button" class="wd-button" disabled>On Today</button>':'<button type="button" class="wd-button" data-cx="todayAdd" data-id="'+esc(ref)+'">Add to Today</button>';
+    const card=ui.G.todayCard(g,ref);
+    const on=deck(g).cards.find(c=>identity(c)===identity(card));
+    if(!on && !ready(g,card))return '';
+    return on?'<button type="button" class="wd-button" disabled>In Today · Card '+(on.slot+1)+'</button>':'<button type="button" class="wd-button" data-cx="todayAdd" data-id="'+esc(ref)+'">Add to Today</button>';
   };
   ui.actions.todayAdd=ref=>{
     const g=ui.guide(), d=deck(g), c=ui.G.todayCard(g,ref);
-    if(!c||!ui.host.canWrite()||d.cards.some(x=>x.ref===ref))return;
+    if(!c||!ui.host.canWrite()||!ready(g,c)||d.cards.some(x=>identity(x)===identity(c)))return;
     const done=slot=>{const label=(c.targetLabel||c.title);ui.host.toast?.(label+' is on Today, card '+(slot+1)+'.');ui.host.refresh();};
-    if(d.cards.length<g.today.size){const slot=d.cards.length;place(ref,slot,null);flash=null;return done(slot);}
+    if(d.cards.length<g.today.size){const slot=d.saved.order.findIndex(r=>!r);saveSlots(g,d,new Map([[slot,c]]));return done(slot);}
     const sheet=ui.sheet('Add to Today','<p class="tc-sub">Replace which card?</p><div class="tc-options">'+d.cards.map(x=>
       '<button type="button" class="tc-option" data-slot="'+x.slot+'">'+photoOf(x)+'<span><strong>'+esc((x.slot+1)+'. '+titleOf(x))+'</strong><small>'+esc([x.chapterLabel,x.targetLabel].filter(Boolean).join(' · '))+'</small></span><span aria-hidden="true">›</span></button>').join('')+'</div>');
     sheet.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{
       if(sheet._picked)return;sheet._picked=true;
-      const slot=Number(b.dataset.slot);place(ref,slot,d.cards.find(x=>x.slot===slot));
+      const slot=Number(b.dataset.slot), fresh=ui.guide(), current=deck(fresh), choice=ui.G.todayCard(fresh,ref);
+      if(!ui.host.canWrite() || !choice || !ready(fresh,choice) || current.cards.some(x=>identity(x)===identity(choice)) || current.saved.order[slot]!==d.saved.order[slot]){ui.host.closeThen(sheet,ui.host.refresh);return;}
+      saveSlots(fresh,current,new Map([[slot,choice]]));
       ui.host.closeThen(sheet,()=>done(slot));
     });
   };
+  function weekSections(g,d){
+    const waiting=g.roadmap.callbacks.map(f=>({id:f.id,text:(f.subject||f.title)+' · Follow up '+ui.date(f.date)}));
+    for(const item of g.roadmap.items.filter(i=>i.state==='waiting' && !waiting.some(w=>w.id===i.id)))waiting.push({id:item.id,text:item.title+' · '+(item.wait?.label||'Awaiting a response')});
+    for(const item of g.today.deliveries.coming||[]){
+      if(!item.date || item.date>g.asOf)waiting.push({id:'',text:item.title+(item.date?' · Expected '+ui.date(item.date):' · Awaiting delivery')});
+    }
+    const section=(title,rows)=>rows.length?'<section class="le-week"><h3>'+title+'</h3>'+rows.map(x=>x.id?'<button type="button" data-act="week-item" data-v="'+esc(x.id)+'">'+esc(x.text)+'</button>':'<p>'+esc(x.text)+'</p>').join('')+'</section>':'';
+    const week=g.roadmap.items.filter(i=>i.state==='open' && (i.week===g.desk.weekOf || (i.due>=g.desk.weekOf && i.due<=g.desk.weekEnd)) && !d.cards.some(c=>c.id===i.id));
+    return section('Waiting',waiting)+section('Planned for this week',week.map(i=>({id:i.id,text:i.title+' · '+(i.due?shortDay(i.due):'Flexible this week')})));
+  }
   ui.today = (g,greeting) => {
     const d=deck(g), j=g.homeJourney;
-    if(!flash){
-      let u;try{u=JSON.parse(ui.host.recall('today:undo') || 'null');}catch{}
-      const card=u && d.cards[u.slot];
-      if(u?.on===g.asOf && card?.pick && card.ref===u.ref)
-        flash={slot:u.slot,label:card.targetLabel||card.title,before:u.before,away:ui.G.todayCard(g,u.away)};
-    }
+    let undo;
+    try{undo=JSON.parse(ui.host.recall('today:undo')||'null');}catch{}
+    flash=undo?.on===g.asOf && undo.before && JSON.stringify(undo.order)===JSON.stringify(d.saved.order)
+      ? {...undo,away:undo.away?ui.G.todayCard(g,undo.away):null} : null;
     resumeDay();
     const tabs='<div class="th-periods" role="group" aria-label="Home">'+
       '<button type="button" data-cx="todayPeriod" data-id="today" aria-pressed="'+(period==='today')+'">Today</button>'+
@@ -363,6 +448,6 @@
     // The final layout: greeting, two tabs, one task card with its Ember note, three rows, the week above the five tabs.
     // The candle staircase lives inside the Candle Journey tab.
     return '<div class="th-home" data-view="'+period+'">'+statusStrip(g,greeting,tabs)+
-      (period==='journey'?'<div class="tj-journey" data-launch-journey>'+journey(g)+'</div>':cardDeck(g,d)+belowCards(g)+weekRow(g))+installTip(g)+'</div>';
+      (period==='journey'?'<div class="tj-journey" data-launch-journey>'+journey(g)+'</div>':(ui.launchOnboarding(g,true)||cardDeck(g,d))+weekSections(g,d)+belowCards(g)+weekRow(g))+installTip(g)+'</div>';
   };
 })(window.MMConnected);

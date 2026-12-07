@@ -31,6 +31,8 @@ async function open(browser, width, f, plan, height = 812) {
   await page.goto((live ? 'https://test.medspamilestone.com' : 'https://studio.test') + '/companion?sample=1');
   await page.locator('nav [data-v=services]').click();
   await page.evaluate(({plan, answers}) => {
+    MMCompanionHost.keep('today:cards',null);
+    MMCompanionHost.keep('today:undo',null);
     const key = 'mm-companion-sample-v2', sample = JSON.parse(localStorage.getItem(key));
     localStorage.setItem(key, JSON.stringify({...sample, guide: plan, answers}));
   }, {plan, answers: f.A()});
@@ -85,12 +87,14 @@ async function swapWalk(browser, width, f, seen) {
     // The sheet: Replace card 2 of 3, ready milestones with a picture, title and chapter or suite.
     await page.locator('.tc-swap').click();
     const sheet = page.locator('.c-layer.is-open').last();
-    assert.match(await page.text(sheet), /Choose a task for Today/);
-    assert.match(await page.text(sheet), /Replace card 2 of 3/);
-    const suiteB = sheet.locator('.tc-option').filter({hasText: 'Ask what the rent includes'}).filter({hasText: 'Suite B'});
+    assert.match(await page.text(sheet), /Edit Today/);
+    assert.match(await page.text(sheet), /Card 2 now/);
+    await sheet.locator('[data-edit-filter=space]').click();
+    const suiteB = sheet.locator('[data-pick]').filter({hasText: 'Ask what the rent includes'}).filter({hasText: 'Suite B'});
     assert.equal(await suiteB.count(), 1);
-    assert.equal(await sheet.locator('.tc-option img').count(), await sheet.locator('.tc-option').count(), 'every choice has a picture');
-    say('Sheet: ' + (await sheet.locator('.tc-option strong').allInnerTexts()).join(' | '));
+    assert.equal(await sheet.locator('[data-edit-slot]').count(),3);
+    assert.equal(await sheet.locator('[data-edit-filter]').count(),5);
+    say('Sheet: ' + (await sheet.locator('[data-pick] span').allInnerTexts()).join(' | '));
     if (shots && width === 375) await page.screenshot({path: path.join(shots, 'today-swap-2-sheet-375.png')});
     // Dismissing it leaves the card in place.
     await sheet.locator('.cx-close').click();
@@ -99,7 +103,9 @@ async function swapWalk(browser, width, f, seen) {
 
     // Swap, then Undo straight away.
     await page.locator('.tc-swap').click();
-    await page.locator('.c-layer.is-open .tc-option').filter({hasText: 'Suite B'}).filter({hasText: 'Ask what the rent includes'}).click();
+    await sheet.locator('[data-edit-filter=space]').click();
+    await suiteB.click();
+    await sheet.locator('[data-save-today]').click();
     await page.waitForTimeout(350);
     card = await page.text(page.card());
     assert.match(card, /^2 of 3 Your pick/);
@@ -115,7 +121,9 @@ async function swapWalk(browser, width, f, seen) {
 
     // Swap again and keep it.
     await page.locator('.tc-swap').click();
-    await page.locator('.c-layer.is-open .tc-option').filter({hasText: 'Suite B'}).filter({hasText: 'Ask what the rent includes'}).click();
+    await sheet.locator('[data-edit-filter=space]').click();
+    await suiteB.click();
+    await sheet.locator('[data-save-today]').click();
     await page.waitForTimeout(350);
     await page.aboveNav(page.locator('.tc-actions'));
     say('After: ' + (await page.text(page.card())) + ' · Ember: ' + (await page.text(page.card().locator('.tc-done small'))));
@@ -132,7 +140,7 @@ async function swapWalk(browser, width, f, seen) {
     assert.match(await page.text(task), /Suite B/);
     assert.match(await page.text(task.locator('.rq-suites [aria-pressed=true], .rq-suites .is-on, .rq-suites [aria-current]').first()).catch(() => 'Suite B'), /Suite B/);
     say('Open questions: ' + (await page.text(task)).slice(0, 160));
-    await task.locator('button[data-act=close]').last().click();
+    await task.getByRole('button',{name:'Close',exact:true}).first().click();
     await page.waitForTimeout(350);
     await page.reload();
     await page.locator('nav [data-v=today]').click();

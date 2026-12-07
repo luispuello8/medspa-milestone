@@ -121,8 +121,6 @@
     if(suite)roomSuite=String(suite);
     const g=host.guide(),item=host.G.milestoneItem(g,id);
     if (!item) return;
-    const guide=!full && host.G.roomTaskGuide(g,id);
-    if (guide) return roomDetail(host,g,item,guide);
     if (!full) return window.MMConnected.taskDetail(id,suite);
     const step=g.areas.find(a=>a.id===item.areaId)?.steps.find(s=>s.id===id);
     const next=host.G.addDays(g.desk.weekOf,7), initialWeek=item.week;
@@ -157,5 +155,10 @@
     const sheet=host.openSheet('Calendar dates','<div class="wd-sheet"><h2>Calendar dates</h2><p>'+(events.length?'Your upcoming dates and assigned weeks.':'Add a step to your week or set an opening date to include it here.')+'</p>'+(events.length?'<ul class="wd-dates">'+lines+'</ul><button type="button" class="wd-button wd-primary" data-week-file>Download calendar file</button><p>Open the file in your calendar. Download it again when your dates change.</p>':'')+control(host,'Close','close')+'</div>',true);
     const download=sheet.querySelector('[data-week-file]');if(download)download.onclick=()=>host.downloadWeekCalendar();
   }
-  root.MMWeekDesk={card,plan,detail,pin,calendar};
+  function roomWork(host,id,target){
+    roomSuite=target||'';
+    const g=host.guide(),item=host.G.milestoneItem(g,id),guide=host.G.roomTaskGuide(g,id);
+    if(item && guide)return roomDetail(host,g,item,guide);
+  }
+  root.MMWeekDesk={card,plan,detail,pin,calendar,roomWork};
 })(window);

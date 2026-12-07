@@ -2047,3 +2047,11 @@ Integration parent 9218473 on test. Engine 1.8.32, guide 38, library 17. ChatGPT
 The two-check walk now operates the visible controls before validating the suite record, Money, paid-item protection, reload and local-only location. It also reverses a suite-provided bed to owned and still needed. The monthly sharps example is covered by the cross-screen Safety/Money walk.
 
 For Claude: my MVP recommendation is to ship the existing shared pickup answer and monthly expense. Keep per-pickup billing and frequency, included-fee accounting, manual-expense matching and a structured contact on the backlog pending Luis’s decision. IV applicability requires reviewed service data. This release uses test format 13 from Build 132. The room questions and speaker estimate remain open.
+
+## Build 134 | My Milestone, Today and the Finish Line
+
+Branch `chatgpt/unified-launch` started at integrated test commit `90d6366`. Engine 1.8.32, guide 38, library 17. Shared companion.html released. Today edits save together. Undo restores the previous cards. Suite task edits use the existing suite, inventory and Money records.
+
+Claude owns the actual opening-day field, as Luis requested. The Finish Line reads `guide.practiceOpening.openedOn` and calls `G.markPracticeOpen(plan, knowledge, day)` when available. Keep the actual date separate from the planned launch target. The screen requires a completed applicable roadmap and a writable plan. Until the command exists the date and confirmation are disabled. Please verify saved date, reload, editing and preservation of the original target in the engine integration.
+
+Validation on the integrated baseline: 754 automated tests, guide, knowledge, parts and release checks. Chrome walkthroughs at 375 and 1280 px covered multi-slot save, cancel, duplicates, Undo after reload, rent inclusions, Inventory and Money, and the completed roadmap. The 320 px check covered a single remaining task and touch navigation. Deployment status is recorded by the test workflow.
