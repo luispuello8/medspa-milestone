@@ -79,7 +79,9 @@
       form.querySelector('[data-mq-schedule]').hidden=!waiting;
       form.querySelector('[data-mq-answer-label]').textContent=waiting?'What you know so far (optional)':'Your answer';
       answer.required=!waiting;
-      form.querySelector('[type=submit]').textContent=waiting?'Save follow-up':reply?'Save reply':'Save answer';
+      const submit=form.querySelector('[type=submit]');
+      const label=waiting?'Save follow-up':reply?'Save reply':'Save answer';
+      if(submit.textContent!==label)submit.textContent=label;
       answer.setCustomValidity('');
       day.disabled=!waiting;
     }
