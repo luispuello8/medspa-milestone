@@ -4,9 +4,14 @@
   else install(root.MMGuide);
 })(globalThis,function(G){
   'use strict';
+  /* The gear on her opening list. The third value joins an item to the engine's room need for the same job, which
+     carries its estimate, its order and whether the suite she chose provides it. Build 126 (engine 1.8.30): task
+     lighting and closed storage are on the list, so every room need is, and Money keeps their estimates when the
+     list is first made. The four without a need are joined to her suite by their own key (G.openingPresets). */
   const preset=[
     ['gear_bed','Treatment bed','chair'],['gear_chair','Practitioner stool','stool'],
-    ['gear_trolley','Trolley','trolley'],['gear_warmer','Towel warmer',''],
+    ['gear_trolley','Trolley','trolley'],['gear_light','Task lighting','light'],['gear_storage','Closed storage','storage'],
+    ['gear_warmer','Towel warmer',''],
     ['gear_steamer','Facial steamer',''],['gear_linens','Linens','linens'],
     ['gear_speaker','Speaker',''],['gear_trash','Covered trash can','']
   ].map(([id,name,need])=>({sourceRefId:'preset:'+id,name,need,group:'gear'}));
@@ -58,6 +63,13 @@
     }
     for(const item of Object.values(base.records)){
       if(active.has(item.id) || base.dismissed_preset_ids.includes(item.id))continue;
+      // Build 126: an item kept under its need before its row existed (task lighting, closed storage) moves onto the row.
+      const row=item.id.startsWith('delivery:') && preset.find(p=>p.need && 'delivery:'+p.need===item.id);
+      if(row){
+        const at=records[row.sourceRefId];
+        if(at && at.whereStatus==='still_need' && !at.owned && !at.paid)records[row.sourceRefId]={...item,id:row.sourceRefId,sourceRefId:row.sourceRefId,name:row.name,need:row.need};
+        continue;
+      }
       if(item.id.startsWith('custom:') || item.whereStatus!=='still_need' || item.owned || item.paid)records[item.id]=item;
     }
     return {...base,records};
@@ -117,6 +129,14 @@
       if(need.state==='ordered' && !item.receivedOn){item.whereStatus='ordered';item.owned=false;if(buy.eta)item.eta=buy.eta;}
       if(need.state==='received' && !['in_suite','at_home'].includes(item.whereStatus)){item.whereStatus='at_home';item.receivedOn=buy.receivedOn || g.asOf;}
     }
+    /* Build 126: gear with no need of its own (towel warmer, steamer, speaker, trash can) can come with her suite too.
+       Like a need the suite provides, it is read here and never saved: choose another suite and the item is back on
+       her list. One she has, ordered or paid for stands as hers. */
+    const spaces=g.spaces?.items || [], suite=spaces.find(s=>s.picked);
+    for(const item of Object.values(state.records)){
+      if(suite && !item.need && item.id.startsWith('preset:') && (suite.provides || []).includes(item.id.slice(7)) && item.whereStatus==='still_need' && !item.owned && !item.paid)
+        item.providedBy={id:suite.id,label:suite.name || 'Space '+(spaces.indexOf(suite)+1)};
+    }
     return state;
   }
   function selectInventorySummary(g){
@@ -125,10 +145,11 @@
     const suite=g.spaces?.items?.find(s=>s.picked);
     const rehearsal=data.rehearsalDate || g.roadmap?.items?.find(x=>x.id==='step:open-test')?.due || '';
     const lines=(g.money?.board?.setup?.groups || []).flatMap(group=>group.lines);
+    const lineOrder=!!data.records['delivery:skincare'];   // Build 126: an order for her whole skincare line covers its products
     const items=Object.values(data.records).map(item=>{
       const line=lines.find(l=>l.sourceEntityId===item.id);
       const due=['ordered','arriving_today'].includes(item.whereStatus) && !!item.eta && item.eta<=g.asOf;
-      const provided=item.need && g.shop.needs.find(n=>n.id===item.need)?.providedBy;
+      const provided=item.providedBy || (item.need && g.shop.needs.find(n=>n.id===item.need)?.providedBy);
       const status=provided?'in_suite':due?'arriving_today':item.whereStatus;
       const suiteName=provided?.label || (g.spaces?.items || []).find(s=>s.id===item.suiteId)?.name || (!item.suiteId && suite?.name) || 'my suite';
       const place={at_home:'At home',in_suite:'In '+suiteName,still_need:'Still need',ordered:'Ordered',arriving_today:item.eta && item.eta<g.asOf?'Delivery overdue':'Arriving today'}[status];
@@ -138,7 +159,8 @@
       const linked=g.vision.offerings.filter(o=>o.uses?.some(u=>'vision:'+u.id===item.id)).map(o=>o.name);
       const neededFor=[...new Set([...linked,...(line?.neededFor || [])])];
       const hasItem=status==='at_home' || status==='in_suite';
-      return {...item,hasItem,onHand:hasItem?(item.quantity??null):0,neededFor,provided:provided || null,status,place,amount:line?.amount??null,evidence:line?.status || 'missing',
+      const covered=lineOrder && item.group==='products' && item.id.startsWith('vision:') && !line;
+      return {...item,covered,hasItem,onHand:hasItem?(item.quantity??null):0,neededFor,provided:provided || null,status,place,amount:line?.amount??null,evidence:line?.status || 'missing',
         expiryAlert:item.group==='products' && !!expires && expires<=G.addDays(g.asOf,60),
         timingRisk:!!(rehearsal && item.requiredForRehearsal && ['still_need','ordered','arriving_today'].includes(status) && arrival && arrival>rehearsal)};
     });
@@ -146,7 +168,7 @@
     const groups=['gear','products'].map(group=>{
       const rows=items.filter(i=>i.group===group).sort((a,b)=>Number(b.status==='arriving_today')-Number(a.status==='arriving_today'));
       return {group,items:rows,inSuite:rows.filter(isStaged).length,
-        total:G.tools.cents(rows.reduce((n,i)=>n+(i.amount??0),0)),missing:rows.filter(i=>i.amount===null).length};
+        total:G.tools.cents(rows.reduce((n,i)=>n+(i.amount??0),0)),missing:rows.filter(i=>i.amount===null && !i.covered).length};
     });
     return {items,groups,suiteName:suite?.name || 'my suite',inSuite:items.filter(isStaged).length,
       arriving:items.filter(i=>i.status==='arriving_today' && (!i.eta || i.eta===g.asOf)).length,total:G.tools.cents(groups.reduce((n,x)=>n+x.total,0)),missing:groups.reduce((n,x)=>n+x.missing,0),rehearsalDate:rehearsal};
@@ -214,6 +236,9 @@
     const receiptKey='receipt-'+Array.from(id).reduce((h,c)=>Math.imul(h,31)+c.charCodeAt(0)|0,0).toString(36).replace('-','n');
     return G.logCallbackReply(p,K,task,on,message,'',receiptKey);
   }
+  /* Build 126: the gear on her opening list, for the suite record. `key` is what a suite's `provides` holds for an
+     item with no need of its own. */
+  function openingPresets(){return preset.map(p=>({id:p.sourceRefId,key:p.sourceRefId.slice(7),name:p.name,need:p.need}));}
   G.extend({id:'inventory',gives:['openingInventory'],clean,share(slice){
     const result=clean(slice);
     for(const i of Object.values(result?.records || {}))if(i.id.startsWith('custom:') || i.id.startsWith('vision:my:') || i.id.startsWith('delivery:'))i.name='Opening '+(i.group==='gear'?'equipment':'product');
@@ -240,5 +265,5 @@
       if(delivery && !old.receivedOn){next.receivedOn=on;next.owned=false;}
       ctx.slice.records[id]=next;
     }
-  },functions:{reconcileInventory,selectInventorySummary,syncOpeningInventory,updateOpeningInventory}});
+  },functions:{openingPresets,reconcileInventory,selectInventorySummary,syncOpeningInventory,updateOpeningInventory}});
 });

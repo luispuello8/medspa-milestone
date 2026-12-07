@@ -11,7 +11,9 @@ test('Today binder uses only the approved offerings and unique published rules',
   assert(!facial.rules.some(r=>r.id==='safe:blade'));
   p=G.unlockMenu(p,D);
   p=G.setOffering(p,K,{name:'Dermaplaning',service:'skin',kind:'treatment',visit:'trt:dermaplaning',status:'ready',minutes:45,amount:95},D);
-  assert(guide(p).safety.binder.locked);
+  // Build 126: a sealed menu she reopened keeps its binder while she edits, read from her menu as it stands.
+  const editing=guide(p).safety.binder;
+  assert(!editing.locked && editing.editing && editing.rules.length>=facial.rules.length);
   const rules=guide(lockedMenu(p)).safety.binder.rules;
   assert(rules.some(r=>r.id==='safe:blade'));
   assert(!rules.some(r=>r.id==='safe:one-needle'));

@@ -15,7 +15,7 @@ test('opening sync is idempotent across two services, a dismissed preset and def
   const device={sourceRefId:'vision:device_glownar',name:'Glownar Hydro Machine',group:'gear'};
   const vision={openingProducts:[],openingDevices:[device,device]};
   const first=G.reconcileInventory({vision,dismissed_preset_ids:['preset:gear_steamer']});
-  assert.equal(Object.keys(first.records).length,8);
+  assert.equal(Object.keys(first.records).length,10);   // Build 126: ten gear rows (lighting and storage joined), less the dismissed steamer, plus the device
   assert.deepEqual(G.reconcileInventory({...first,vision}),first);
   assert.equal(G.reconcileInventory({...first,vision:{}}).records[device.sourceRefId],undefined);
   first.records[device.sourceRefId].whereStatus='ordered';

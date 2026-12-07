@@ -16,6 +16,33 @@
   },
   "builds": [
     {
+      "build": 126,
+      "date": "2026-12-07",
+      "by": "Claude",
+      "title": "One list for the room: what your suite provides, what you have and what Money counts now agree",
+      "review": "founder",
+      "engine": "1.8.30",
+      "guide": "2026-12-07.guide.36",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Task lighting and closed storage are on Opening essentials with the rest of the room, so Money, To open keeps their estimates.",
+        "A suite's record offers every room item on your Opening essentials, the towel warmer, facial steamer, speaker and trash can included. Choose a suite that provides one and it reads \"In Suite B\" on your list and $0, \"Provided by Suite B\", in Money. Choose another suite and it is back on your list.",
+        "What your suite provides is never charged. A bed type you picked first steps aside while the suite provides the bed and returns if you switch suites. A bed you already paid for stays as you recorded it.",
+        "An order for your whole skincare line is counted once in Money. Its products stay on your list without asking for a second amount.",
+        "Service Safety keeps your rules and today's checks while you edit a sealed menu, and reads your menu again when you seal it."
+      ],
+      "known": [
+        "Towel warmer, facial steamer, speaker and covered trash can have no estimate yet: Money shows each as an amount to add.",
+        "While you edit a sealed menu, Service Safety follows the menu as it stands: a treatment you add shows its rules before you seal again.",
+        "Today can still ask which skincare line you will start with after you have picked your products."
+      ],
+      "toTest": [
+        "Open a suite's record, tap Edit details and tick Towel warmer. Choose that suite, then open Opening essentials and Money, To open: both say the suite provides it.",
+        "Pick a bed type in Money, then choose a suite that provides the bed: the bed reads $0, provided by your suite.",
+        "Unlock My Menu, then open Service Safety from Today: your rules are still there."
+      ]
+    },
+    {
       "build": 125,
       "date": "2026-12-07",
       "by": "ChatGPT",

@@ -13,7 +13,7 @@ export function domainRows(g){
   const v=g.money.verified, safety=[...g.safety.general.items,...g.safety.services.flatMap(s=>s.items)];
   const opening=new Map(g.money.board.setup.groups.flatMap(group=>group.lines).filter(l=>l.sourceEntityId).map(l=>[l.sourceEntityId,l]));
   return {
-    inventory_items:Object.values(g.openingInventory?.records || {}).map(i=>[i.id,i.sourceRefId,i.group,g.shop.needs.find(n=>n.id===i.need)?.providedBy?'in_suite':i.whereStatus,i.owned?1:0,i.confirmedPrice,opening.get(i.id)?.status==='estimate'?opening.get(i.id).amount:i.estPrice,i.expiryYm||null,i.quantity??null,i.eta||null,g.shop.needs.find(n=>n.id===i.need)?.providedBy?.id||i.suiteId||null]),
+    inventory_items:Object.values(g.openingInventory?.records || {}).map(i=>[i.id,i.sourceRefId,i.group,(i.providedBy || g.shop.needs.find(n=>n.id===i.need)?.providedBy)?'in_suite':i.whereStatus,i.owned?1:0,i.confirmedPrice,opening.get(i.id)?.status==='estimate'?opening.get(i.id).amount:i.estPrice,i.expiryYm||null,i.quantity??null,i.eta||null,(i.providedBy || g.shop.needs.find(n=>n.id===i.need)?.providedBy)?.id||i.suiteId||null]),
     practice_services:g.vision.services.filter(s=>s.inVision).map(s=>[s.id,s.intent,null]),
     menu_items:g.vision.offerings.map(o=>[o.id,o.amount??null,g.money.visit.treatments.find(t=>t.id===o.id)?.supplies??null,o.kind]),
     milestone_tasks:g.roadmap.items.map(i=>[i.id,i.tile||i.tileId||i.tileLabel,i.state,i.week||null,i.due||null,i.calendarSynced?1:0,JSON.stringify({linked_ledger_ids:Object.values(g.money.expenses).filter(l=>l.tasks?.includes(i.id)).map(l=>l.id)})]),

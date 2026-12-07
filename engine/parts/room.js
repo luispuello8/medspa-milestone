@@ -269,6 +269,13 @@
     const roomNeeds = ((guide.shop && guide.shop.needs) || []).filter(n => n.group === 'room' && ['waits', 'dropped', 'deferred'].indexOf(n.state) < 0);
     const callbacks = (guide.roadmap && guide.roadmap.callbacks) || [], replyLog = (guide.roadmap && guide.roadmap.replyLog) || [];
     const mineOf = n => n.providedBy ? '' : n.state === 'owned' ? 'owned' : n.state === 'ordered' || n.state === 'received' ? n.state : '';
+    // Build 126: the gear with no need of its own, less any she took off her list, with what she already has of it.
+    const inventory = guide.openingInventory || null, gone = (inventory && inventory.dismissed_preset_ids) || [];
+    const extras = extraItems().filter(x => gone.indexOf(x.preset) < 0).map(x => {
+      const r = (inventory && inventory.records[x.preset]) || {};
+      const mine = r.providedBy ? '' : r.whereStatus === 'ordered' || r.whereStatus === 'arriving_today' ? 'ordered' : r.receivedOn ? 'received' : r.owned || r.whereStatus === 'at_home' || r.whereStatus === 'in_suite' ? 'owned' : '';
+      return { id: x.id, title: x.title, art: '', mine: mine };
+    });
     const suites = spaces.map((sp, i) => {
       const label = sp.name || ('Space ' + (i + 1)), asked = (tasks[RENT_TASK].suites.find(s => s.id === sp.id) || { questions: [] }).questions;
       const costs = [
@@ -294,7 +301,8 @@
       return { id: sp.id, label: label, state: sp.picked ? 'chosen' : sp.passedOn ? 'passed' : 'comparing', passedOn: sp.passedOn || '', termsOn: sp.termsOn || '',
         address: sp.address || '', directions: sp.address ? 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(sp.address) : '', contact: sp.contact || '',
         costs: costs, sink: sink,
-        provides: roomNeeds.map(n => ({ id: n.id, title: n.title, art: n.art || '', on: (sp.provides || []).indexOf(n.id) >= 0, mine: mineOf(n) })),
+        provides: roomNeeds.map(n => ({ id: n.id, title: n.title, art: n.art || '', on: (sp.provides || []).indexOf(n.id) >= 0, mine: mineOf(n) }))
+          .concat(extras.map(x => ({ id: x.id, title: x.title, art: '', on: (sp.provides || []).indexOf(x.id) >= 0, mine: x.mine }))),
         questions: asked, answered: asked.filter(q => q.state === 'answered').length,
         followUps: mine.map(cb => ({ key: cb.key, subject: cb.subject || cb.title, date: cb.date, overdue: !!cb.overdue })),
         history: replyLog.filter(e => e.target === sp.id).slice().sort((a, b) => (a.on < b.on ? 1 : a.on > b.on ? -1 : b.at - a.at)).map(e => ({ on: e.on, kind: e.kind === 'terms' ? 'terms' : 'reply', text: e.answer })),
@@ -312,7 +320,9 @@
       else if (typeof b.quote === 'number') equipment.need.push(item(n, 'quoted', { amount: b.quote, name: n.name || '' }));
       else equipment.need.push(item(n, n.name ? 'choosing' : 'open', { name: n.name || '' }));
     });
-    guide.room = { tasks: tasks, suites: suites, equipment: equipment };
+    // Build 126: every item a suite can provide, for the sheet of a suite she has not saved yet.
+    const items = roomNeeds.map(n => ({ id: n.id, title: n.title, art: n.art || '', mine: mineOf(n) })).concat(extras);
+    guide.room = { tasks: tasks, suites: suites, equipment: equipment, items: items };
   }
 
   /* One suite's record for the suite sheet, or null. */
@@ -323,6 +333,10 @@
 
   /* Save a suite's details: G.saveSuiteRecord(plan, K, suiteId, values, on). Only what is given is read, and only
      what changed is saved. What the suite provides and its sink are terms: a change is dated in her log. */
+  /* Build 126: the gear on her opening list that has no need of its own (towel warmer, steamer, speaker, trash can).
+     A suite can provide these too, under the item's own key, so the suite record and her opening essentials are one
+     list. */
+  const extraItems = () => (G.openingPresets ? G.openingPresets() : []).filter(p => !p.need).map(p => ({ id: p.key, title: p.name, preset: p.id }));
   function saveSuiteRecord(plan, K, suiteId, values, on) {
     if (!/^s[1-4]$/.test(suiteId) || !G.isDate(on)) return G.normalize(plan);
     const v = values && typeof values === 'object' ? values : {}, given = key => Object.prototype.hasOwnProperty.call(v, key);
@@ -334,7 +348,7 @@
     if (given('address') && text(v.address, 120) !== (was.address || '')) patch.address = text(v.address, 120);
     if (given('contact') && text(v.contact, 60) !== (was.contact || '')) patch.contact = text(v.contact, 60);
     if (given('provides')) {
-      const room = ((K && K.needs) || []).filter(n => n.group === 'room');
+      const room = ((K && K.needs) || []).filter(n => n.group === 'room').concat(extraItems());
       const next = room.filter(n => Array.isArray(v.provides) && v.provides.indexOf(n.id) >= 0);
       const ids = next.map(n => n.id), old = (was.provides || []).slice().sort().join(',');
       if (ids.slice().sort().join(',') !== old) { patch.provides = ids; said.push(ids.length ? 'Provides: ' + next.map(n => n.title).join(', ') : 'Provides nothing on your list'); }
@@ -362,7 +376,7 @@
   function chooseSuite(plan, K, suiteId, on) {
     const p = G.normalize(plan), sp = (p.spaces || []).find(x => x.id === suiteId);
     if (!sp || sp.picked || !G.isDate(on)) return p;
-    const room = ((K && K.needs) || []).filter(n => n.group === 'room' && (sp.provides || []).indexOf(n.id) >= 0).map(n => n.title);
+    const room = ((K && K.needs) || []).filter(n => n.group === 'room').concat(extraItems()).filter(n => (sp.provides || []).indexOf(n.id) >= 0).map(n => n.title);
     const summary = ['Chose ' + (sp.name || 'this suite') + ' for opening',
       typeof sp.rent === 'number' ? money(sp.rent) + ' a month' : 'Rent still to confirm',
       typeof sp.deposit === 'number' ? money(sp.deposit) + ' deposit' : '',
@@ -604,7 +618,7 @@
         : s.laundry === 'load' ? 'Laundry ' + (s.laundryRate === null ? 'per load, rate still to confirm' : usd(s.laundryRate) + ' per load') + (s.loadsPerMonth === null ? ', loads a month still to estimate' : ', about ' + s.loadsPerMonth + ' loads a month') : s.laundry === 'offsite' ? 'No laundry on site' : 'Laundry still to confirm',
       s.sinkAt ? 'Sink: ' + labelOf(SINK_AT, s.sinkAt).toLowerCase() : '', s.sinkAccess === 'confirmed' ? 'Sink access confirmed' : '',
       s.sinkCost === 'landlord' ? 'Landlord covers the sink' : s.sinkCost === 'founder' ? 'You cover the sink' : s.sinkCost === 'existing' ? 'Sink already installed' : '',
-      (s.provides || []).length ? 'Provides ' + ((g.shop && g.shop.needs) || []).filter(n => s.provides.indexOf(n.id) >= 0).map(n => n.title.toLowerCase()).join(', ') : '',
+      (s.provides || []).length ? 'Provides ' + ((g.shop && g.shop.needs) || []).concat(extraItems()).filter(n => s.provides.indexOf(n.id) >= 0).map(n => n.title.toLowerCase()).join(', ') : '',
       s.address, s.contact ? 'Contact: ' + s.contact : '',
       s.termsOn ? 'Terms saved ' + day(s.termsOn) : '', s.note].filter(Boolean).join(' · ') }));
     // Bills: what someone quoted or she paid, and every number a suite supplies (an unknown one says so).

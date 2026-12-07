@@ -48,7 +48,7 @@ async function run(){
     await top().locator('[name=expiry]').fill('2027-01');await save();
     assert.equal(await page.locator('[data-day-act=inventory]').count(),0);
     await page.reload();await page.locator('nav [data-v=today]').click();
-    assert.match(await page.locator('[data-cx=todayInventory]').innerText(),/2\/11 in Suite 204/);
+    assert.match(await page.locator('[data-cx=todayInventory]').innerText(),/2\/13 in Suite 204/);
     await page.locator('[data-cx=todaySafety]').click();assert.match(await top().innerText(),/Expiration reminders/);await close();
     await page.locator('nav [data-v=milestone]').click();
     await page.getByRole('button',{name:'Service Safety',exact:true}).click();

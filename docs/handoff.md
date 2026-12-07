@@ -1875,3 +1875,27 @@ Section 3 of the founder's final UI handoff: Space & Room, Inventory and Money a
 - The saved plan keeps existing equipment, orders, prices and locations. Existing private D1 storage already covers all three checklist fields. Money owns price entry and bed estimates. The printed plan groups physical items and cost figures in their respective sections.
 - Verified 732 automated tests, all 26 browser acceptance checks, and the opening, suite, Today layout and Today swap flows in Chrome at 320, 375 and 1280 pixels. See `design/review/build-125/` for phone screenshots.
 - Check the staging workflow, the `test-build-125` tag and the live build label for publication status.
+
+### December 7 · Build 126 (Claude) · One list for the room; Builds 124 and 125 published first
+
+**Published.** The test site was still on Build 123. On the founder's word I published Builds 124 and 125 as merged (migration 0006 applied to the staging database: one new table, two new columns on an empty table; the app and its database are untouched), ran the acceptance walk on staging (26 of 26), and then built this on top.
+
+**Why.** The founder's final scope: "light inventory to ensure they are not buying things twice, safety requirement, and my suppliers ... that completes the loop from vision to menu to purchase to what I have to money." I walked that loop through the engine on Build 125. It held wherever the opening list was joined to the engine's needs and broke where it was not, because the room had two lists: the engine's six room needs (what a suite can provide, what Money estimates) and the eight gear rows of the opening list.
+
+**What changed (engine 1.8.30, nothing new saved, no migration).**
+
+- Ten gear rows: task lighting and closed storage joined the list. Before, their estimates ($99 and $189) left Money, To open the first time the list was made, and a suite could be marked as providing them with no effect.
+- A suite can provide any gear on the list. The four rows with no need (towel warmer, steamer, speaker, trash can) are saved in the suite's `provides` under the row's key and read back as "In Suite B" and $0 "Provided by Suite B". G.openingPresets() is the one list; the suite record and the sheet for a new suite read it.
+- What the suite provides is never charged. Before, a bed type picked first ($749 est.) stayed in Money after she chose a suite that provides the bed, while her list said "In Suite B".
+- An order for the whole skincare line is the one Money row. Before, its products were listed under it asking for amounts, and a price on one counted on top of the order.
+- A sealed menu she reopens keeps its Service Safety binder (`binder.editing`). Before, the binder emptied and the row said "Seal My Menu to unlock your custom safety rules" during every edit. It is read from her menu as it stands, not from a saved copy, so nothing new is stored. `tests/today-binder.test.mjs` now expects this.
+
+**For ChatGPT (screens and research).**
+
+- Nothing has to change on a screen for this build. Two fields are there if you want them: `binder.editing` (a line such as "From your menu. Refreshes when you seal it again.") and `covered` on a product in G.selectInventorySummary (a line such as "In your skincare line order").
+- Research wanted: a sourced estimate for the towel warmer, facial steamer, speaker and covered trash can. They are "amount to add" in Money today.
+- The bed type prices ($749 hydraulic, $899 mechanical) are in engine code as "Planning estimate" (engine/parts/inventory.js). They belong in the library with a source and a checked date. Send me the sources and I will move them.
+- Not built: Today still asks "Which skincare line will you start with?" and "List the products you will use first" after her menu names her products. That is the next seam in the loop; it is mine.
+- While I am on these, please leave `public/launch-guide.js`, `engine/parts/` and `server/practice-store.mjs` to me, and tell me what you need from the engine. Builds 124 and 125 changed nine engine parts while I was working on the same files.
+
+**Checks.** New: `tests/one-room-list.test.mjs` (6). The seven tests the change moved are updated. Walk status is in the build's release note.

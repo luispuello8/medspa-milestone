@@ -80,8 +80,7 @@
     const g=ui.guide(), existing=record(id), saved=g.spaces.items.find(s=>s.id===id)||null;
     const sid=existing?id:['s1','s2','s3','s4'].find(x=>!g.room.suites.some(s=>s.id===x));
     if(!sid||!ui.host.canWrite())return;
-    const eq=g.room.equipment;
-    const items=existing?existing.provides:eq.own.concat(eq.provided,eq.need).map(x=>({id:x.id,title:x.title,art:x.art,on:false,mine:''}));
+    const items=existing?existing.provides:g.room.items.map(x=>({id:x.id,title:x.title,art:x.art,on:false,mine:''}));
     const sink=existing?existing.sink:{at:'',access:'',pays:''};
     const pick=x=>'<label class="sr-pick"><input type="checkbox" name="provides" value="'+esc(x.id)+'"'+(x.on?' checked':'')+'>'+thumb(x.art)+'<span>'+esc(x.title)+(x.mine==='owned'?'<small>You own one</small>':'')+'</span></label>';
     replace(()=>{

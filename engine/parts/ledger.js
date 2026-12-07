@@ -383,13 +383,21 @@
         if(represented.has(l.need) || placeholder)setupLines.splice(i,1);
       }
       const used=new Set();
+      // Build 126: an order placed for her whole skincare line already pays for its products. A product keeps a row of
+      // its own only when she gave it a price herself, so the same bottles are never counted twice.
+      const lineOrder=records.some(r=>r.id==='delivery:skincare');
       for(const item of records){
+        if(lineOrder && item.group==='products' && item.id.startsWith('vision:') && item.confirmedPrice===null && !item.paid)continue;
         const existing=!used.has(item.need) && previous.get(item.need);
         if(existing)used.add(item.need);
         const line=existing?{...existing}:{id:'inv:'+item.id,need:'',cost:'',cadence:'once',from:item.group==='products'?'services':'milestone',
           source:'',sourceUrl:'',checkedOn:'',paid:0,payments:[],remaining:null,refundable:false,services:[],tasks:[],job:'',note:'',state:'needed',amount:null,evidence:'needed'};
         Object.assign(line,{sourceKind:'inventory_item',sourceEntityId:item.id,label:item.name});
-        if(line.evidence!=='paid'){
+        // Build 126: what the suite she chose provides is nothing to buy, whatever estimate or bed type she had picked
+        // before she chose it. A need says so on its own line already; gear with no need says so on its record.
+        if(item.providedBy && line.evidence!=='paid')Object.assign(line,{amount:0,evidence:'owned',state:'credited',remaining:0,from:'foundation',note:'provided-by-suite',fromSpace:{id:item.providedBy.id,label:item.providedBy.label,termsOn:''}});
+        const provided=line.note==='provided-by-suite';
+        if(line.evidence!=='paid' && !provided){
           if(item.owned && !line.partialPayment)Object.assign(line,{amount:0,evidence:'owned',state:'credited',remaining:0});
           else if(item.confirmedPrice!==null)Object.assign(line,{amount:item.confirmedPrice,evidence:item.paid?'paid':'quote',paid:item.paid?item.confirmedPrice:0,state:item.paid?'paid':'quoted'});
           else if(item.estPrice!==null && line.evidence!=='quote')Object.assign(line,{amount:item.estPrice,evidence:'listed',state:'planned',source:item.source||'Planning estimate',sourceUrl:item.sourceUrl||'',checkedOn:item.checkedOn||''});
@@ -616,6 +624,11 @@
     const list = { provided: room(next).filter(n => n.providedBy && !(was[n.id] && was[n.id].providedBy)).map(named),
       back: room(next).filter(n => !n.providedBy && was[n.id] && was[n.id].providedBy).map(named),
       kept: room(next).filter(n => !n.providedBy && (n.state === 'owned' || n.committed)).map(named) };
+    // Build 126: gear with no need of its own (towel warmer, steamer, speaker, trash can) follows the suite too.
+    const extra = g => ((G.selectInventorySummary && G.selectInventorySummary(g)) || { items: [] }).items.filter(i => !i.need && i.providedBy).map(i => ({ id: i.id.slice(7), title: i.name }));
+    const extraNow = extra(now), extraNext = extra(next);
+    list.provided = list.provided.concat(extraNext.filter(x => !extraNow.some(y => y.id === x.id)));
+    list.back = list.back.concat(extraNow.filter(x => !extraNext.some(y => y.id === x.id)));
     return { space: { id: sp.id, label: sp.name || 'Space ' + (now.spaces.items.indexOf(sp) + 1), picked: sp.picked }, rows: rows,
       monthlyBefore: now.money.monthly.total, monthlyAfter: next.money.monthly.total, changes: rows.length > 0 || list.provided.length > 0 || list.back.length > 0, list: list };
   }

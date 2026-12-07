@@ -111,9 +111,9 @@ async function check(browser, width, f) {
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.reload();
     await nav('milestone');
-    // Build 122: the Service Safety page left My Milestone (its daily checks are a drawer on Today). The record itself
-    // still opens and saves.
-    assert.equal(await page.locator('[data-cx=pane][data-id=safety]').count(), 0);
+    // Build 124 brought the Launch milestones | Service Safety switch back to My Milestone (Build 122 had removed it).
+    // The record itself still opens and saves.
+    assert.equal(await page.locator('[data-cx=pane][data-id=safety]').count(), 1);
     await page.evaluate(()=>MMConnected.actions.safetyItem('comp:establishment'));
     await page.locator('[name=status]').selectOption('na');
     await page.locator('[name=note]').fill('The licensing office confirmed coverage for this suite.');

@@ -24,7 +24,7 @@ test('touring a suite: its record holds where it is, what it provides, its sink 
   assert.equal(b.address, '12 Harbor Street, Salem, MA'); assert.equal(b.contact, 'Maria');
   assert.equal(b.directions, 'https://www.google.com/maps/dir/?api=1&destination=12%20Harbor%20Street%2C%20Salem%2C%20MA');
   assert.deepEqual(b.provides.filter(x => x.on).map(x => x.title), ['Treatment bed', 'Practitioner stool']);
-  assert.deepEqual(ids(b.provides), ['chair', 'light', 'stool', 'trolley', 'storage', 'linens'], 'every room item on her list can be marked');
+  assert.deepEqual(ids(b.provides), ['chair', 'light', 'stool', 'trolley', 'storage', 'linens', 'gear_warmer', 'gear_steamer', 'gear_speaker', 'gear_trash'], 'every room item on her list can be marked (Build 126: the gear with no need of its own too)');
   assert.equal(b.sink.atLabel, 'Shared, outside the room'); assert.equal(b.sink.accessLabel, 'Access still to confirm');
   assert.deepEqual(b.costs.map(c => [c.id, c.text, c.known]), [['rent', '$1,300 a month', true], ['deposit', '$500', true], ['utilities', 'Costs extra · amount still to confirm', false], ['laundry', 'Included in rent', true]]);
   assert.deepEqual(b.verify, ['Utilities', 'Sink access, in writing']);
