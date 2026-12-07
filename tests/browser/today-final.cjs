@@ -1,0 +1,281 @@
+// Build 121: Today in its final layout (the founder's picture and calendar addendum, December 7).
+//  1. The order on a phone: greeting and launch date, Today | Candle Journey n/7, Ember's sentence, one card,
+//     three rows (Inventory & Deliveries, My suppliers, Service Safety), the week with View week. No This Week or
+//     This Month tab, no staircase on the Today tab.
+//  2. The calendar acceptance check: Ruby swaps her Suite B follow-up off Today, taps its day, still finds it,
+//     logs the reply there. The sheet comes back without it, the follow-up is closed, the answer is in My Decision
+//     Log under Suite B, and closing the sheet returns her to the card she was on.
+//  3. View week groups by day and lists "Flexible this week"; an empty day says so and links to View week.
+//  4. Each row opens its place in one tap. My suppliers links to the supplier and its milestone.
+//  5. Candle Journey: candles, readiness and timing apart; 01–04 and 04–07; a tap shows that candle's decisions
+//     and what is open; Open in My Milestone goes to that chapter. Chapters 06 and 07 carry their new names.
+// At 375 x 812, 320 and 1280. MM_TEST_STAGING=1 runs it on https://test.medspamilestone.com.
+// SHOTS=<folder> saves Today, the swap sheet, the day sheet and Candle Journey at 375.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const assets = path.resolve(__dirname, '../../public');
+const live = process.env.MM_TEST_STAGING === '1';
+const shots = process.env.SHOTS || '';
+const LANDLORD = 'step:space-landlord';
+
+async function open(browser, width, f, plan) {
+  const page = await browser.newPage({viewport: {width, height: 812}, reducedMotion: 'reduce', deviceScaleFactor: shots ? 2 : 1, hasTouch: width < 760});
+  page.errors = [];
+  page.on('pageerror', e => page.errors.push(e.message));
+  page.setDefaultTimeout(live ? 15000 : 8000);
+  await page.clock.setFixedTime(new Date(f.D + 'T15:00:00Z'));
+  if (!live) await page.route('**/*', r => {
+    const u = new URL(r.request().url());
+    if (u.hostname !== 'studio.test') return /fonts\.(googleapis|gstatic)\.com$/.test(u.hostname) ? r.continue() : r.abort();
+    if (u.pathname === '/build.json') return r.fulfill({json: {}});
+    const file = path.join(assets, u.pathname === '/companion' ? 'companion.html' : u.pathname);
+    return fs.existsSync(file) && fs.statSync(file).isFile() ? r.fulfill({path: file}) : r.fulfill({status: 404, body: ''});
+  });
+  await page.goto((live ? 'https://test.medspamilestone.com' : 'https://studio.test') + '/companion?sample=1');
+  await page.locator('nav [data-v=services]').click();
+  await page.evaluate(({plan, answers}) => {
+    const key = 'mm-companion-sample-v2', sample = JSON.parse(localStorage.getItem(key));
+    localStorage.setItem(key, JSON.stringify({...sample, firstName: 'Ruby', guide: plan, answers}));
+  }, {plan, answers: f.A()});
+  await page.reload();
+  await page.locator('nav [data-v=today]').click();
+  page.g = () => page.evaluate(() => MMCompanionHost.guide());
+  page.text = async loc => (await loc.innerText()).replace(/\s+/g, ' ').trim();
+  page.sheet = () => page.locator('.c-layer.is-open').last();
+  page.closeSheet = async () => { await page.sheet().locator('.cx-close').click(); await page.waitForTimeout(450); };
+  page.noOverflow = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scroll');
+  page.shot = async name => { if (shots && width === 375) { await page.waitForTimeout(250); await page.screenshot({path: path.join(shots, name + '.png')}); } };
+  return page;
+}
+
+// Ruby compares two suites, waits on Suite B's landlord (two days from now), and her Circadia order is expected today.
+function ruby(f) {
+  const {G, K, D} = f;
+  let p = f.vision();
+  for (const [name, visit, amount] of [['Signature facial', 'signature', 95], ['Hydro facial', 'hydro', 165]])
+    p = G.setOffering(p, K, {name, service: 'skin', kind: 'treatment', approaches: ['hands-on'], visit: 'trt:' + visit, minutes: 60, amount, status: 'ready'}, D);
+  p = G.setSpace(p, 's1', {name: 'Suite A', rent: 1450});
+  p = G.setSpace(p, 's2', {name: 'Suite B', rent: 1300});
+  p = G.choose(p, K, 'dec:space-type', K.decisions.find(d => d.id === 'dec:space-type').options[0].id, D);
+  p = G.setStep(p, K, 'step:space-needs', true, D);
+  p = G.setStep(p, K, 'step:space-tour', true, D);
+  p = G.scheduleCallback(p, K, LANDLORD, D, 'Is laundry included in the rent?', 's2');
+  p = G.setBuy(p, K, 'skincare', {status: 'ordered', product: 'MMV-036', orderedOn: '2026-11-30', eta: D}, D);
+  p = G.pinStep(p, K, 'step:sup-list', D);
+  return p;
+}
+
+async function layout(browser, width, f, seen) {
+  const page = await open(browser, width, f, ruby(f));
+  const say = what => { if (width === 375) seen.push(what); };
+  try {
+    const home = page.locator('.th-home');
+    const all = await page.text(home);
+    say('Today: ' + all);
+    assert.match(all, /^Medspa Milestone Good (morning|afternoon|evening), Ruby \w{3}, \w{3} \d+ • Launch · /, 'greeting, date and launch date first');
+    // The order down the page.
+    const tops = await page.evaluate(() => ['.th-strip', '.th-periods', '.th-ember-line', '.tc-card', '.tc-rows', '.th-calendar'].map(s => { const el = document.querySelector('.th-home ' + s); return el ? Math.round(el.getBoundingClientRect().top + scrollY) : -1; }));
+    assert.ok(tops.every(y => y >= 0), 'every block is on the page: ' + tops);
+    assert.deepEqual(tops, tops.slice().sort((a, b) => a - b), 'in the approved order: ' + tops);
+    // Two tabs, and the retired ones are gone.
+    const tabs = page.locator('.th-periods [data-cx=todayPeriod]');
+    assert.equal(await tabs.count(), 2);
+    assert.match(await page.text(tabs.nth(0)), /^Today$/);
+    assert.match(await page.text(tabs.nth(1)), /^Candle Journey \d\/7$/);
+    assert.doesNotMatch(all, /This Week|This Month/);
+    assert.equal(await home.locator('.cinema-staircase').count(), 0, 'no staircase on the Today tab');
+    // The card and its controls sit above the fold on a phone.
+    if (width <= 375) {
+      const nav = await page.locator('.c-nav').boundingBox();
+      for (const sel of ['.tc-pos', '.tc-swap', '.tc-photo', '.tc-actions']) {
+        const box = await page.locator(sel).first().boundingBox();
+        assert.ok(box && box.y + box.height <= nav.y + 1, sel + ' is above the bottom tabs');
+      }
+    }
+    // Three rows with real lines.
+    const rows = page.locator('.tc-rows .tc-row');
+    assert.equal(await rows.count(), 3);
+    assert.match(await page.text(rows.nth(0)), /^Inventory & Deliveries 1 delivery expected/);
+    assert.match(await page.text(rows.nth(1)), /^My suppliers Circadia · Open supplier account/);
+    assert.match(await page.text(rows.nth(2)), /^Service Safety /);
+    // The week: a range, View week, seven dates, today marked.
+    assert.match(await page.text(page.locator('.th-calendar header')), /^\w{3} \d+ – \w{3} \d+ View week/);
+    assert.equal(await page.locator('.fu-week button').count(), 7);
+    assert.equal(await page.locator('.fu-week button.current').count(), 1);
+    assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.th-home')).backgroundColor), 'rgb(250, 245, 240)', 'the warm cream page');
+    // The week strip clears the five tabs once she scrolls to it.
+    await page.locator('.fu-week').scrollIntoViewIfNeeded();
+    const strip = await page.locator('.fu-week').boundingBox(), nav = await page.locator('.c-nav').boundingBox();
+    if (width < 760) assert.ok(strip.y + strip.height <= nav.y + 1, 'the week strip clears the bottom tabs');
+    await page.noOverflow();
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.shot('today-final-1-today');
+    assert.deepEqual(page.errors, []);
+  } finally { await page.close(); }
+}
+
+async function calendar(browser, width, f, seen) {
+  const page = await open(browser, width, f, ruby(f));
+  const say = what => { if (width === 375) seen.push(what); };
+  try {
+    const key = LANDLORD + '@s2';
+    // She swaps the follow-up off Today.
+    const card = page.locator('.tc-card');
+    assert.match(await page.text(card), /Is laundry included in the rent\?/);
+    await page.locator('.tc-swap').click();
+    await page.shot('today-final-2-swap');
+    await page.locator('.tc-option').first().click();
+    await page.waitForTimeout(450);
+    assert.equal(await page.locator('.tc-card[data-ref="callback:' + key + '"]').count(), 0, 'the follow-up is off Today');
+    const viewing = await page.text(page.locator('.tc-pos'));
+    // She taps its day, and it is still there.
+    await page.locator('.fu-week button.current').click();
+    const body = page.locator('.td-body');
+    await body.waitFor();
+    assert.match(await page.text(page.sheet()), /Follow up · Suite B Is laundry included in the rent\? Log reply/);
+    assert.match(await page.text(page.sheet()), /Check Circadia delivery .*Mark received/);
+    assert.equal(await body.locator('.td-row .tc-photo').count(), await body.locator('.td-row').count(), 'every row has its thumbnail');
+    assert.ok((await body.locator('.td-row').count()) === (await body.locator('.td-row .cx-button').count()), 'one action per row');
+    say('Day sheet: ' + await page.text(page.sheet()));
+    await page.noOverflow();
+    await page.shot('today-final-3-day');
+    // She logs the reply there.
+    await body.locator('[data-day-act=reply]').click();
+    await page.locator('[name=answer]').fill('Maria says laundry is included, two loads a day.');
+    await page.getByRole('button', {name: 'Save reply'}).click();
+    // The sheet comes back, read again from her plan: the follow-up is gone, the delivery is still there.
+    await page.locator('.td-body').waitFor();
+    const after = await page.text(page.sheet());
+    assert.doesNotMatch(after, /Follow up · Suite B/);
+    assert.match(after, /Check Circadia delivery/);
+    let g = await page.g();
+    assert.ok(!g.roadmap.callbacks.some(c => c.key === key), 'the follow-up is closed');
+    const reply = g.roadmap.replyLog.find(e => e.id === LANDLORD);
+    assert.ok(reply && /two loads a day/.test(reply.answer) && reply.targetLabel === 'Suite B' && reply.on === f.D);
+    // Mark received from the sheet: the same record as the card; the sheet is read again.
+    await page.locator('.td-body [data-day-act=received]').click();
+    await page.waitForTimeout(300);
+    assert.match(await page.text(page.locator('.td-body')), /Nothing scheduled for this day\. View week/);
+    g = await page.g();
+    assert.equal(g.shop.needs.find(n => n.id === 'skincare').buy.status, 'received');
+    // The empty day links to the week, which keeps "Flexible this week".
+    await page.locator('.td-body [data-day-act=week]').click();
+    await page.locator('.td-body[data-day-sheet=week]').waitFor();
+    assert.match(await page.text(page.sheet()), /^Your week/);
+    assert.match(await page.text(page.sheet()), /Flexible this week List the products you will use first/i);
+    say('Week sheet: ' + await page.text(page.sheet()));
+    await page.closeSheet();
+    // Closing returns her to the card she was on, and nothing reopens by itself.
+    assert.equal(await page.locator('.c-layer.is-open').count(), 0);
+    assert.equal((await page.text(page.locator('.tc-pos'))).slice(0, 1), viewing.slice(0, 1), 'the same card position');
+    await page.waitForTimeout(500);
+    assert.equal(await page.locator('.c-layer.is-open').count(), 0, 'the day sheet does not come back on its own');
+    // The answer is in My Decision Log, under Suite B, with its date.
+    await page.locator('.th-home .th-profile summary').click();
+    await page.locator('.th-home [data-cx=decisionLog]').click();
+    await page.waitForTimeout(400);
+    const log = await page.text(page.sheet());
+    assert.match(log, /Suite B/);
+    assert.match(log, /Reply: Maria says laundry is included, two loads a day\./);
+    say('Decision Log has: Reply: Maria says laundry is included, two loads a day. (Suite B)');
+    assert.deepEqual(page.errors, []);
+  } finally { await page.close(); }
+}
+
+async function rows(browser, width, f) {
+  const page = await open(browser, width, f, ruby(f));
+  try {
+    await page.locator('[data-cx=todaySuppliers]').click();
+    const list = page.locator('.ts-list');
+    await list.waitFor();
+    assert.match(await page.text(list), /^Circadia Professional skincare line · Ordered/);
+    assert.match(await list.locator('a.cx-button').getAttribute('href'), /^https:\/\/circadia\.com\//);
+    assert.equal(await list.locator('a.cx-button').getAttribute('rel'), 'noopener');
+    await list.getByRole('button', {name: 'Open milestone'}).click();
+    await page.waitForTimeout(500);
+    assert.match(await page.text(page.sheet()), /Receive and check your first order/, 'the supplier leads to its milestone');
+    while (await page.locator('.c-layer.is-open').count()) { await page.keyboard.press('Escape'); await page.waitForTimeout(450); }
+    await page.locator('nav [data-v=today]').click();
+    await page.locator('[data-cx=todaySafety]').click();
+    await page.waitForTimeout(300);
+    assert.equal(await page.locator('[data-cx=pane][data-id=safety]').getAttribute('aria-pressed'), 'true', 'Service Safety opens in one tap');
+    await page.locator('nav [data-v=today]').click();
+    await page.locator('[data-cx=todayInventory]').click();
+    await page.waitForTimeout(300);
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.tab), 'practice', 'Inventory & Deliveries opens in one tap');
+    assert.deepEqual(page.errors, []);
+  } finally { await page.close(); }
+}
+
+async function journey(browser, width, f, seen) {
+  const page = await open(browser, width, f, ruby(f));
+  const say = what => { if (width === 375) seen.push(what); };
+  try {
+    await page.locator('[data-cx=todayPeriod][data-id=journey]').click();
+    const view = page.locator('.tj-journey');
+    await view.waitFor();
+    assert.equal(await page.locator('.tc-card').count(), 0, 'the card belongs to the Today tab');
+    const facts = await page.text(page.locator('.tj-facts'));
+    assert.match(facts, /^CANDLES \d of 7 lit READINESS \d+\/100 TIMING /i, 'candles, readiness and timing apart');
+    assert.equal(await view.locator('.hs-pillar').count(), 4, 'four candles at a time');
+    // 04 to 07, with the new chapter names.
+    await page.locator('.hs-window [data-id=launch]').click();
+    assert.match(await page.text(page.locator('.hs-stairs')), /Business 04 .*Space & Room 05 .*Vendors 06 .*Opening 07/);
+    await page.locator('.hs-pillar[data-id=vendors]').click();
+    const detail = page.locator('.tj-detail');
+    assert.equal(await detail.getAttribute('data-chapter'), 'vendors');
+    assert.match(await page.text(detail), /^06 · VENDORS & BACKBAR/i);
+    assert.match(await page.text(detail), /WHAT YOU DECIDED .*STILL OPEN FOR YOUR OPENING/i);
+    assert.equal(await page.locator('.hs-pillar[data-id=vendors]').getAttribute('aria-pressed'), 'true');
+    say('Candle 06: ' + await page.text(detail));
+    await page.locator('.hs-pillar[data-id=space]').click();
+    assert.match(await page.text(detail), /^05 · SPACE & ROOM/i);
+    assert.match(await page.text(detail), /Follow-up Is laundry included in the rent\? · Suite B/i, 'the unresolved follow-up shows on its candle');
+    assert.match(await page.text(detail), /A salon suite in a shared building/, 'and her saved choice');
+    await page.locator('.hs-pillar[data-id=digital]').click();
+    assert.match(await page.text(detail), /^07 · BOOKING & OPENING/i);
+    await page.noOverflow();
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.shot('today-final-4-journey');
+    await detail.scrollIntoViewIfNeeded();
+    await page.shot('today-final-5-candle');
+    // 01 to 04.
+    await page.locator('.hs-window [data-id=plan]').click();
+    assert.match(await page.text(page.locator('.hs-stairs')), /Services 01 .*My Menu 02 .*Money 03 .*Business 04/);
+    await page.locator('.hs-pillar[data-id=menu]').click();
+    assert.match(await page.text(detail), /^02 · MY MENU/i);
+    assert.match(await page.text(detail), /2 treatments on your menu/);
+    // The same task and saved answers as My Milestone: the button goes to that chapter.
+    await page.locator('.hs-window [data-id=launch]').click();
+    await page.locator('.hs-pillar[data-id=space]').click();
+    await detail.getByRole('button', {name: /Open in My Milestone/}).click();
+    await page.waitForTimeout(400);
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.tab), 'milestone');
+    assert.match(await page.text(page.locator('.cx-page')), /Space & Room/);
+    // The tab she was on is remembered while she is in the app.
+    await page.locator('nav [data-v=today]').click();
+    assert.equal(await page.locator('[data-cx=todayPeriod][data-id=journey]').getAttribute('aria-pressed'), 'true');
+    await page.locator('[data-cx=todayPeriod][data-id=today]').click();
+    assert.equal(await page.locator('.tc-card').count(), 1);
+    assert.deepEqual(page.errors, []);
+  } finally { await page.close(); }
+}
+
+(async () => {
+  const f = await import('../fixtures/connected-lib.mjs');
+  const browser = await chromium.launch({channel: process.env.PW_CHANNEL || undefined});
+  const seen = [];
+  if (shots) fs.mkdirSync(shots, {recursive: true});
+  try {
+    for (const width of [375, 320, 1280]) {
+      await layout(browser, width, f, seen);
+      await calendar(browser, width, f, seen);
+      await rows(browser, width, f);
+      await journey(browser, width, f, seen);
+      console.log(width + 'px Today final layout passed');
+    }
+    if (live || process.env.SHOW) console.log(seen.join('\n'));
+  } finally { await browser.close(); }
+})().catch(e => { console.error(e); process.exit(1); });

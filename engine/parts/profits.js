@@ -160,7 +160,9 @@
       });
       // What she owns is one group of its own, at $0 needed (the founder's brief, December 4).
       const rows = lines.map(l => { const r = row(l, pane); return Object.assign(r, { group: r.status === 'owned' ? 'owned' : groupOf(l), _line: l }); });
-      const order = ['services'].concat(TILES, ['owned', 'mine', 'other']);
+      // The milestone groups follow the chapter order in the guide (04 to 07), so a rename or a reorder there is the only edit.
+      const inOrder = t.arr(t.obj(t.obj(c.k.connect).roadmap).tiles).map(x => x.id).filter(id => TILES.indexOf(id) >= 0);
+      const order = ['services'].concat(inOrder.length === TILES.length ? inOrder : TILES, ['owned', 'mine', 'other']);
       const groups = order.map(key => {
         const inGroup = rows.filter(r => r.group === key);
         if (!inGroup.length) return null;

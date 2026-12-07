@@ -76,7 +76,7 @@ async function swapWalk(browser, width, f, seen) {
     assert.match(card, /Check Circadia delivery/);
     assert.match(card, /Mark received/); assert.match(card, /Still waiting/);
     await page.aboveNav(page.locator('.tc-actions'));
-    assert.match(await page.text(page.locator('.th-ember-line')), /Swap task/);
+    assert.match(await page.text(page.locator('.th-ember-line')), /unbox your Circadia order/, 'Ember speaks about the card she is looking at (Build 121)');
     await page.noOverflow();
     say('Before: ' + card);
     if (shots && width === 375) await page.screenshot({path: path.join(shots, 'today-swap-1-before-375.png')});
@@ -144,8 +144,8 @@ async function swapWalk(browser, width, f, seen) {
     const delivery = g.calendar.events.find(e => e.kind === 'delivery' && e.ref === 'skincare');
     assert.ok(delivery && delivery.date === f.D, 'the delivery is still on its calendar date');
     // The calendar sheet lists it on that day.
-    await page.locator('.fu-week').click();
-    assert.match(await page.text(page.locator('.c-layer.is-open').last()), /Delivery: Circadia/);
+    await page.locator('.fu-week button.current').click();
+    assert.match(await page.text(page.locator('.c-layer.is-open').last()), /Check Circadia delivery/, 'swapped off Today, still on its day (Build 121)');
     say('After reload: ' + card + ' · calendar: Delivery: Circadia on ' + delivery.date);
     assert.deepEqual(page.errors, []);
   } finally { await page.close(); }

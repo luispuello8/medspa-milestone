@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-06.guide.35",
+  "id": "2026-12-07.guide.36",
   "reviewBy": "2027-05-29",
   "moneyExamples": {
     "facial": {
@@ -4312,19 +4312,19 @@
           }
         },
         {
-          "id": "digital",
-          "label": "Digital & POS",
+          "id": "vendors",
+          "label": "Vendors & Backbar",
           "chapter": {
             "number": "06",
-            "label": "Digital & POS"
+            "label": "Vendors"
           }
         },
         {
-          "id": "vendors",
-          "label": "Vendors & Supplies",
+          "id": "digital",
+          "label": "Booking & Opening",
           "chapter": {
             "number": "07",
-            "label": "Vendors"
+            "label": "Opening"
           }
         }
       ],

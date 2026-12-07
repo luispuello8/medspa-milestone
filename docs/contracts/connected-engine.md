@@ -37,7 +37,7 @@ Where the briefs differ, the later one wins. The picture numbers point at the cu
 
 **My Milestone** (pictures 09, 07, 08, 10)
 - A two-part switch: `Launch Milestones | Service Safety (3)`. No row of pills that scrolls sideways (pictures 02 and 04 are replaced).
-- A fixed 2x2 grid: **Business & Insurance**, **Space & Room**, **Digital & POS**, **Vendors & Supplies**. Each shows progress and turns sage when complete. Tap a tile to see only its steps; `Back to Recommended` returns.
+- A fixed 2x2 grid: **Business & Insurance**, **Space & Room**, **Vendors & Backbar**, **Booking & Opening** (Build 121 names and order; before that, Digital & POS then Vendors & Supplies, with the same tile ids `digital` and `vendors`). Each shows progress and turns sage when complete. Tap a tile to see only its steps; `Back to Recommended` returns.
 - Below it, **Recommended order**: the first card is `Recommended next` with a "Why first" line. Every other step has `Add to Week`. A step whose prerequisite is open shows a one-line "Heads up", and she can still add it.
 - Space & Room opens in two groups: Location & suite setup, Treatment room gear.
 - `Completed & Credited Steps (8)` is a drawer at the bottom. Steps credited from Foundation say so.

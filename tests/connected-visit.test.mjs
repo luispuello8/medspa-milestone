@@ -257,7 +257,7 @@ test('Money by milestone: every line sits under the milestone it comes from, own
   const base=lockedMenu(menu(vision(),{single:65}));
   const g=guide(base,{answers:A({owned:['chair'],region:'Rhode Island'})}), b=g.money.board;
   for (const pane of ['setup','monthly']) {
-    const keys=b[pane].groups.map(x=>x.key), order=['services','business','space','digital','vendors','owned','mine','other'];
+    const keys=b[pane].groups.map(x=>x.key), order=['services','business','space','vendors','digital','owned','mine','other'];
     assert.deepEqual(keys, order.filter(k=>keys.includes(k)), pane+': milestone order');
     assert.ok(b[pane].groups.every(x=>x.label!=='From My Milestone'), pane+': never a generic milestone');
     const shown=b[pane].groups.flatMap(x=>x.lines.map(l=>l.id));

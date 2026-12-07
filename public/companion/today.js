@@ -26,26 +26,22 @@
     const photo = sink?'industry/supplies/treatment-room-sink.webp':({business:'hero.jpg',space:'location.jpg',vendors:'suppliers.jpg',digital:'technology.jpg'}[chapter] || 'industry/treatments/signature-facial.webp');
     return '<img class="th-task-photo" src="/images/'+photo+'" alt="">';
   };
+  /* Home has two tabs (the founder's final layout, December 7): Today and Candle Journey. The staircase lives
+     inside the Journey tab, and the week sits behind View week. Which tab she is on is the screen's, not her plan's. */
   let period='today';
+  ui.todayTab=id=>{period=id==='journey'?'journey':'today'};
   ui.actions.todayPeriod=id=>{
-    if(!['today','week','month'].includes(id))return;
+    if(!['today','journey'].includes(id))return;
     period=id;ui.host.refresh();
     document.querySelector('[data-cx=todayPeriod][aria-pressed=true]')?.focus({preventScroll:true});
   };
-  function monthAgenda(g){
-    const events=g.calendar.events.filter(e=>e.end>=g.asOf && e.date.slice(0,7)<=g.asOf.slice(0,7));
-    return '<section class="th-plan th-agenda"><h2>This month</h2>'+(events.length?events.map(e=>'<p>'+esc(ui.date(e.date))+' · '+(e.kind==='callback'?ui.button(e.title,'callbackReply',e.key||e.ref):esc(e.title))+'</p>').join(''):'<p>No upcoming dates this month.</p>')+'</section>';
-  }
   function statusStrip(g, greeting) {
     const name = ui.host.firstName().trim();
-    const start = g.feasibility?.startBy;
-    const timing = start && !g.feasibility.blocker && !g.roadmap.callbacks.some(r=>r.date<=g.asOf) ? '<button type="button" class="th-launch-date" data-act="week-item" data-v="'+esc(start.id)+'">'+esc(start.title)+(start.date < g.asOf ? ' · Review timing for ' : ' · Start by ')+esc(ui.date(start.date))+'</button>' : '';
-    const date=new Date(g.asOf+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+    const date=new Date(g.asOf+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
     return '<header class="th-strip"><div class="th-mast"><a class="th-brand" href="/" aria-label="Medspa Milestone home"><img src="/images/medspa-milestone-header.png" alt=""><span>Medspa Milestone</span></a><div class="th-tools">'+(ui.searchButton?ui.searchButton():'')+ui.profileMenu(g)+'</div></div>'+
-      '<h1>'+esc(greeting)+(name?', '+esc(name):'')+'</h1><div class="th-date-line"><time datetime="'+esc(g.asOf)+'">'+esc(date)+'</time><button type="button" class="th-launch-date" data-cx="date">'+(g.openingDate?'Launch · '+esc(ui.date(g.openingDate)):'Set launch date')+'</button></div>'+timing+'</header>';
-
+      '<h1>'+esc(greeting)+(name?', '+esc(name):'')+'</h1><div class="th-date-line"><time datetime="'+esc(g.asOf)+'">'+esc(date)+'</time><span aria-hidden="true">•</span><button type="button" class="th-launch-date" data-cx="date">'+(g.openingDate?'Launch · '+esc(ui.host.fmt(g.openingDate,'short')):'Set launch date')+'</button></div></header>';
   }
-  const staircase = g => ui.homeStairs(g);
+  const staircase = g => ui.homeStairs(g, ui.host.recall('home:view')||'');
   const blueprintStrip = g => {
     const ready=g.homeJourney.lit===7;
     return '<section class="th-blueprint '+(ready?'ready':'')+'"><div><h2>Your Launch Blueprint (PDF)</h2><p>'+(ready?'Your seven launch chapters are lit':'Auto-builds as your candles light')+'</p></div><button data-cx="blueprint" aria-label="Preview your Launch Blueprint">'+(ready?'Preview your Blueprint →':'Preview →')+'</button></section>';
@@ -115,37 +111,146 @@
     :c.kind==='risk'?'The quoted timing runs '+((g.feasibility.blocker||{}).days||0)+' days past your target.'
     :c.kind==='callback'?[c.targetLabel,c.chapterLabel,(c.status==='overdue'?'Overdue since ':'')+ui.date(c.date)].filter(Boolean).join(' · ')
     :[c.chapterLabel,c.targetLabel].filter(Boolean).join(' · ');
-  const actionsOf=c=>c.kind==='delivery'?ui.button('Mark received','todayReceived',c.need,'primary')+ui.button('Still waiting','todayWaiting',c.need)
+  const actionsOf=c=>c.kind==='delivery'?ui.button('✓ Mark received','todayReceived',c.need,'primary')+ui.button('Still waiting','todayWaiting',c.need)
     :c.kind==='callback'?ui.button('Log reply','callbackReply',c.key,'primary')+ui.button('Copy follow-up','callbackCopy',c.key)
     :c.kind==='risk'?ui.button('Shift target dates','shiftTargets','','primary')+ui.button('Open with fewer services','leanLaunch')
     :c.target?ui.button('Open questions','todayOpen',c.ref,'primary'):'<button type="button" class="cx-button primary" data-act="week-item" data-v="'+esc(c.id)+'">Open task</button>';
   const swappable=(g,d)=>g.today.choices.filter(x=>!d.cards.some(c=>c.ref===x.ref || (c.kind==='task' && x.kind==='task' && c.id===x.id)));
   const awayText=c=>c.kind==='delivery'?'Your '+c.title+' delivery is still on the calendar.':c.kind==='callback'?'Your follow-up on '+c.title+' is still on '+ui.date(c.date)+'.':c.title+' is still in My Milestone.';
+  const svg=d=>'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+  const ICON={box:svg('<path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/>'),link:svg('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+    shield:svg('<path d="M12 3 5 6v5c0 4.4 2.9 8.3 7 10 4.100-1.7 7-5.600 7-10V6z"/><path d="m9 12 2.200 2.200L15.500 10"/>'),swap:svg('<path d="M4 8h14l-3-3M20 16H6l3 3"/>'),
+    flame:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#e8833a" d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg>'};
   function cardDeck(g,d){
     const cards=d.cards, n=cards.length;
     if(!n)return schedule(g,null,true);
     at=Math.max(0,Math.min(at,n-1));
     const c=cards[at], status=statusOf(c);
     const arrows=n>1?'<button type="button" class="tc-arrow prev" data-cx="todaySlide" data-id="-1" aria-label="Previous card">‹</button><button type="button" class="tc-arrow next" data-cx="todaySlide" data-id="1" aria-label="Next card">›</button>':'';
-    const swap=swappable(g,d).length?'<button type="button" class="tc-swap" data-cx="todaySwap" data-id="'+c.slot+'"><span aria-hidden="true">⇄</span> Swap task</button>':'';
+    const swap=swappable(g,d).length?'<button type="button" class="tc-swap" data-cx="todaySwap" data-id="'+c.slot+'">'+ICON.swap+' Swap task</button>':'';
     const done=flash&&flash.slot===c.slot?'<p class="tc-done" role="status"><span aria-hidden="true">✓</span> '+esc(flash.label)+' added to Today <button type="button" data-cx="todayUndo">Undo</button></p>':'';
     return '<section class="tc-deck" aria-label="Today’s tasks">'+arrows+'<article class="tc-card" data-ref="'+esc(c.ref)+'" data-slot="'+c.slot+'">'+
-      '<header><span class="tc-pos">'+(c.slot+1)+' of '+n+'</span>'+(status?'<span class="tc-status'+(c.pick?' is-pick':'')+'">'+esc(status)+'</span>':'')+swap+'</header>'+
+      '<header><span class="tc-pos">'+(c.slot+1)+' of '+n+'</span>'+(n>1?'<span class="tc-dots" aria-hidden="true">'+cards.map(x=>'<i'+(x.slot===c.slot?' class="on"':'')+'></i>').join('')+'</span>':'')+(status?'<span class="tc-status'+(c.pick?' is-pick':'')+'">'+esc(status)+'</span>':'')+swap+'</header>'+
       '<div class="tc-body"><div class="tc-text"><h2>'+esc(titleOf(c))+'</h2><p>'+esc(subOf(c,g))+'</p></div>'+photoOf(c)+'</div>'+
       '<div class="tc-actions">'+actionsOf(c)+'</div>'+(c.kind==='callback'?'<details class="th-follow-options"><summary>More follow-up options</summary>'+ui.button('Followed up · Check back Monday','callbackNudge',c.key)+'<button type="button" class="wd-button" data-act="week-item" data-v="'+esc(c.id)+'">Open task</button></details>':'')+done+'</article></section>';
   }
+  const EMBER='<img src="/images/ember/thoughtful.webp" alt="">';
+  const said=(text,date)=>String(text||'').replace('{date}',()=>ui.date(date));
+  // Ember's one sentence is about the card she is looking at (the engine writes it: G.todayEmber).
   function emberLine(g,d){
-    const blocker=g.feasibility.blocker, c=d.cards[at];
-    const why=c && c.kind==='task' && (g.roadmap.items.find(i=>i.id===c.id)||{});
-    const text=flash&&flash.away?awayText(flash.away):blocker?'Review the timing of '+blocker.title+'.':
-      !ui.host.recall('today:swapped') && swappable(g,d).length?'Choose a different milestone with Swap task.':(why && (why.whyFirst||why.why)) || ui.K.connect.today.services;
-    return '<p class="th-ember-line"><img src="/images/ember/thoughtful.webp" alt="">'+esc(text)+'</p>';
+    const c=d.cards[at], line=c?ui.G.todayEmber(g,c):{text:''};
+    const text=flash&&flash.away?awayText(flash.away):said(line.text,line.date)||g.candleFocus.text||'';
+    return text?'<p class="th-ember-line">'+EMBER+'<span>'+esc(text)+'</span></p>':'';
   }
-  function belowCards(g,d){
-    const next=d.next, inv=ui.host.inventory?ui.host.inventory():{count:0}, coming=g.today.deliveries.ordered.length;
-    const nextRow=next?'<button type="button" class="tc-row" data-cx="todayOpen" data-id="'+esc(next.ref)+'"><span class="tc-icon" aria-hidden="true">☑</span><span><strong>Next: '+esc(titleOf(next))+'</strong><small>'+esc([next.chapterLabel,next.targetLabel].filter(Boolean).join(' · '))+'</small></span><span aria-hidden="true">›</span></button>':'';
-    const stock=[inv.count?inv.count+' '+(inv.count===1?'item':'items')+' in your practice':'',coming?coming+' '+(coming===1?'delivery':'deliveries')+' expected':''].filter(Boolean).join(' · ')||'Equipment and supplies you have';
-    return nextRow+'<button type="button" class="tc-row tc-inventory" data-cx="todayInventory"><span class="tc-icon" aria-hidden="true">▤</span><span><strong>Inventory</strong><small>'+esc(stock)+'</small></span><span aria-hidden="true">›</span></button>';
+  /* The three rows under the card. The engine gives each line (guide.today.shortcuts); each opens its place in one tap. */
+  const row=(action,icon,title,text,tone)=>'<button type="button" class="tc-row'+(tone?' '+tone:'')+'" data-cx="'+action+'"><span class="tc-icon">'+ICON[icon]+'</span><span><strong>'+esc(title)+'</strong><small>'+esc(text)+'</small></span><span aria-hidden="true">›</span></button>';
+  function belowCards(g){
+    const s=g.today.shortcuts, inv=ui.host.inventory?ui.host.inventory():{count:0};
+    const stock=s.inventory.text||(inv.count?inv.count+' '+(inv.count===1?'item':'items')+' in your practice':'What you have and what is on its way');
+    return '<nav class="tc-rows" aria-label="Shortcuts">'+row('todayInventory','box','Inventory & Deliveries',stock,'tc-inventory')+
+      row('todaySuppliers','link','My suppliers',s.suppliers.text||'The brands you choose appear here')+
+      row('todaySafety','shield','Service Safety',s.safety.text,'tc-safety')+'</nav>';
+  }
+  /* The week, slim, above the five tabs. View week lists what is dated or planned for these seven days. */
+  const short=d=>ui.host.fmt(d,'short');
+  function weekRow(g){
+    const agenda=ui.G.todayAgenda(g,g.desk.weekOf,g.desk.weekEnd);
+    const days=agenda.days.map((d,n)=>'<button type="button" data-cx="todayDay" data-id="'+d.date+'" class="'+(d.today?'current':'')+'" aria-label="'+esc(longDay(d.date)+(d.items.length?', '+d.items.length+' scheduled':''))+'">'+
+      ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][n]+'<b>'+Number(d.date.slice(-2))+'</b>'+(d.items.length?'<i aria-hidden="true"></i>':'')+'</button>').join('');
+    return '<section class="th-calendar"><header><span>'+esc(short(g.desk.weekOf)+' – '+short(g.desk.weekEnd))+'</span><button type="button" data-cx="todayWeek">View week <span aria-hidden="true">›</span></button></header>'+
+      '<div class="fu-week" role="group" aria-label="This week">'+days+'</div></section>';
+  }
+  /* The day sheet (the founder's addendum, December 7). A date opens that day; View week opens the same sheet with
+     the week grouped by day and "Flexible this week". One action per row, on the same record Today's card uses, so
+     a card she swapped off Today is still on its day. After an action the sheet comes back, read again from her plan. */
+  const longDay=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  const shortDay=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+  let resume=null, resumeTimer=0;
+  const rowTitle=c=>c.kind==='callback'?'Follow up'+(c.who?' with '+c.who:c.targetLabel?' · '+c.targetLabel:''):titleOf(c);
+  const rowSub=(c,g)=>c.kind==='callback'?[c.title,c.who?c.targetLabel:'',c.date<g.asOf?'Overdue since '+ui.date(c.date):''].filter(Boolean).join(' · ')
+    :c.kind==='delivery'?[c.chapterLabel,c.date<g.asOf?'Expected '+ui.date(c.date):''].filter(Boolean).join(' · ')
+    :[c.chapterLabel,c.targetLabel,c.kind==='task'&&c.status==='overdue'?'Past its date':''].filter(Boolean).join(' · ');
+  const ROW_ACT={callback:['reply','Log reply'],delivery:['received','Mark received'],task:['open','Open task']};
+  const dayRow=(c,g)=>{
+    const a=ROW_ACT[c.kind];
+    return '<li class="td-row" data-ref="'+esc(c.ref)+'">'+photoOf(c)+'<span><strong>'+esc(rowTitle(c))+'</strong><small>'+esc(rowSub(c,g))+'</small></span>'+
+      (a?'<button type="button" class="cx-button'+(c.kind==='task'?'':' primary')+'" data-day-act="'+a[0]+'" data-key="'+esc(c.key||c.need||c.id)+'" data-target="'+esc(c.target||'')+'">'+a[1]+'</button>':'')+'</li>';
+  };
+  function dayBody(g,view){
+    const week=view.mode==='week', agenda=ui.G.todayAgenda(g,week?g.desk.weekOf:view.date,week?g.desk.weekEnd:view.date);
+    const list=items=>'<ul class="td-list">'+items.map(c=>dayRow(c,g)).join('')+'</ul>';
+    if(!week){
+      const items=agenda.days.length?agenda.days[0].items:[];
+      return items.length?list(items):'<p class="td-empty">Nothing scheduled for this day. <button type="button" class="td-link" data-day-act="week">View week</button></p>';
+    }
+    const days=agenda.days.filter(d=>d.items.length).map(d=>'<section><h3>'+esc(shortDay(d.date))+(d.today?' · Today':'')+'</h3>'+list(d.items)+'</section>').join('');
+    const flexible=agenda.flexible.length?'<section><h3>Flexible this week</h3>'+list(agenda.flexible)+'</section>':'';
+    return (days||flexible?days+flexible:'<p class="td-empty">Nothing scheduled this week yet.</p>')+
+      '<div class="td-foot"><button type="button" class="td-link" data-act="week-plan">Plan my week</button><button type="button" class="td-link" data-act="week-calendar">All dates</button></div>';
+  }
+  function openDay(view){
+    const g=ui.guide(), week=view.mode==='week';
+    const sub=week?short(g.desk.weekOf)+' – '+short(g.desk.weekEnd):view.date===g.asOf?'Today':'';
+    const sheet=ui.sheet(week?'Your week':longDay(view.date),(sub?'<p class="tc-sub">'+esc(sub)+'</p>':'')+'<div class="td-body" data-day-sheet="'+(week?'week':esc(view.date))+'">'+dayBody(g,view)+'</div>');
+    sheet.addEventListener('click',event=>{
+      const b=event.target.closest('[data-day-act]');if(!b||sheet._leaving)return;
+      const act=b.dataset.dayAct, key=b.dataset.key, target=b.dataset.target;
+      if(act==='received'){
+        // The same action as the card: the order is received and joins her practice. The sheet is read again.
+        ui.actions.todayReceived(key);
+        const body=sheet.querySelector('[data-day-sheet]');if(body)body.innerHTML=dayBody(ui.guide(),view);
+        return;
+      }
+      if(!ui.host.canWrite()&&act!=='week')return;
+      sheet._leaving=true;
+      if(act==='week')return ui.host.closeThen(sheet,()=>openDay({mode:'week'}));
+      resume=view;   // come back to this sheet when the reply or the task closes
+      // If nothing took this sheet's place (the follow-up is gone), stay here.
+      setTimeout(()=>{if(sheet.isConnected&&sheet.classList.contains('is-open')){sheet._leaving=false;resume=null;}},500);
+      if(act==='reply')return ui.actions.callbackReply(key);
+      ui.host.closeThen(sheet,()=>window.MMWeekDesk.detail(ui.host,key,false,target));
+    });
+    return sheet;
+  }
+  // After a reply is saved (or its sheet is closed), bring the day sheet back, read again from her plan.
+  function resumeDay(){
+    if(!resume||resumeTimer)return;
+    resumeTimer=setTimeout(()=>{
+      resumeTimer=0;
+      const root=document.documentElement;
+      if(!resume||root.classList.contains('has-layer'))return;
+      const view=resume;resume=null;
+      if(root.dataset.tab==='today')openDay(view);
+    },180);
+  }
+  document.addEventListener('click',event=>{if(event.target.closest?.('.c-nav [data-v]'))resume=null;},true);
+  ui.actions.todayDay=date=>{if(ui.G.isDate(date))openDay({mode:'day',date});};
+  ui.actions.todayWeek=()=>openDay({mode:'week'});
+  /* Candle Journey: candles lit, readiness and timing said apart, the staircase (01 to 04, 04 to 07), and the
+     candle she tapped: what she saved there and what is still unresolved (the engine: G.journeyChapter). */
+  const STATE={lit:'Lit',ember:'In progress',unlit:'Not started'};
+  const OPEN={timing:'Timing',callback:'Follow-up',waiting:'Waiting',overdue:'Past its date',todo:'Next'};
+  function journeyDetail(g,id){
+    const c=ui.G.journeyChapter(g,id);if(!c)return '';
+    const launch=c.kind==='launch', shown=c.decisions.slice(0,4);
+    const decided=shown.length?'<ul>'+shown.map(x=>'<li><strong>'+esc(x.label)+'</strong><span>'+esc([x.text,x.on?ui.date(x.on):''].filter(Boolean).join(' · '))+'</span></li>').join('')+'</ul>'+(c.decisions.length>shown.length?'<p class="tj-more">'+(c.decisions.length-shown.length)+' more in My Decision Log</p>':'')
+      :'<p>Nothing saved here yet.</p>';
+    const open=c.open.length?'<ul>'+c.open.map(x=>'<li><strong><em>'+esc(OPEN[x.kind]||'Open')+'</em> '+esc(x.label)+'</strong>'+(x.text?'<span>'+esc(said(x.text,x.date))+'</span>':'')+'</li>').join('')+'</ul>'
+      :'<p>'+(c.state==='lit'?'Nothing unresolved. This candle is lit.':'Nothing unresolved here.')+'</p>';
+    const go=launch?'Open in My Milestone':'Open '+c.label;
+    return '<article class="tj-detail" data-chapter="'+esc(c.id)+'"><header><small>'+esc(c.n+' · '+c.title)+'</small><span class="tj-state is-'+esc(c.state)+'">'+esc(STATE[c.state]||'')+'</span></header>'+
+      '<h2>'+esc(c.next?c.next.title:launch?(c.total?c.done+' of '+c.total+' steps done':c.title):c.title)+'</h2>'+(launch&&c.next&&c.total?'<p class="tj-count">'+c.done+' of '+c.total+' steps done</p>':'')+
+      '<section><h3>What you decided</h3>'+decided+'</section><section><h3>Still open for your opening</h3>'+open+'</section>'+
+      '<div class="tc-actions">'+ui.button(go+' →','homeChapter',c.id,'primary')+ui.button('My Decision Log','decisionLog')+'</div></article>';
+  }
+  function journey(g){
+    const j=g.homeJourney, weeks=g.openingDate&&g.weeksToOpening!=null?g.weeksToOpening+' wks to go':'';
+    const stairs=staircase(g), next=ui.G.journeyChapter(g,j.suggested);
+    const line=j.lit===7?'All seven candles are lit. Your Launch Blueprint is ready to preview.':j.lit+' of 7 candles lit.'+(next?' Next: '+next.title+'.':'');
+    const fact=(label,value,more)=>'<span><small>'+esc(label)+'</small><b>'+esc(value)+'</b>'+(more?'<i>'+esc(more)+'</i>':'')+'</span>';
+    return '<p class="th-ember-line">'+EMBER+'<span>'+esc(line)+'</span></p>'+
+      '<div class="tj-facts">'+fact('Candles',j.lit+' of 7 lit')+fact('Readiness',j.readiness+'/100')+'<button type="button" data-cx="date">'+fact('Timing',g.openingDate?g.pace.text||'On track':'Set a date',weeks)+'</button></div>'+
+      stairs+journeyDetail(g,ui.homeStairs.viewed||j.suggested||j.chapters[0].id)+blueprintStrip(g);
   }
   ui.actions.todaySlide=step=>{
     const n=deck(ui.guide()).cards.length;if(n<2)return;
@@ -187,6 +292,17 @@
     window.MMWeekDesk.detail(ui.host,c.id,false,c.target||'');
   };
   ui.actions.todayInventory=()=>ui.host.showTab('practice');
+  ui.actions.todaySafety=()=>{ui.actions.pane('safety');ui.host.showTab('milestone');window.scrollTo?.(0,0);};
+  const BUY={researching:'Comparing',awaiting:'Waiting on a quote',quoted:'Quote saved',ordered:'Ordered',received:'Received',owned:'You have it',deferred:'For later'};
+  ui.actions.todaySuppliers=()=>{
+    const s=ui.guide().today.shortcuts.suppliers;
+    const milestone=s.task?'<button type="button" class="cx-button" data-act="week-item" data-v="'+esc(s.task)+'">Open milestone</button>':'';
+    const body=s.brands.length?s.brands.map(b=>'<article class="ts-brand"><h3>'+esc(b.name)+'</h3><p>'+esc([b.line,BUY[b.status]||'Chosen',b.status==='ordered'&&b.eta?'expected '+ui.date(b.eta):''].filter(Boolean).join(' · '))+'</p>'+
+      '<div class="tc-actions">'+(b.link?'<a class="cx-button primary" href="'+esc(b.link)+'" target="_blank" rel="noopener">Open supplier site ↗</a>':'')+milestone+'</div>'+
+      (b.link&&b.checkedOn?'<small>Their page, last checked '+esc(ui.date(b.checkedOn))+'. Sign in there with your own account.</small>':'')+'</article>').join('')+(s.taskTitle?'<p class="ts-next">Next in Vendors &amp; Backbar: '+esc(s.taskTitle)+'</p>':'')
+      :'<p>The brands you choose for your backbar appear here, each with a link to the supplier and the milestone it belongs to.</p>'+(s.task?'<div class="tc-actions"><button type="button" class="cx-button primary" data-act="week-item" data-v="'+esc(s.task)+'">'+esc(s.taskTitle)+'</button></div>':'');
+    ui.sheet('My suppliers','<div class="ts-list">'+body+'</div>');
+  };
   ui.actions.todayReceived=need=>{
     if(!ui.host.canWrite())return;
     const n=ui.guide().shop.needs.find(x=>x.id===need);
@@ -226,19 +342,14 @@
     });
   };
   ui.today = (g,greeting) => {
-    const d=deck(g);
-    const week=Array.from({length:7},(_,n)=>{
-      const date=ui.G.addDays(g.desk.weekOf,n), active=date===g.asOf;
-      const event=g.calendar.events.some(e=>e.date===date && e.kind!=='week');
-      return '<span class="'+(active?'current':'')+'">'+['M','T','W','T','F','S','S'][n]+'<b>'+Number(date.slice(-2))+'</b>'+(event?'•':'')+'</span>';
-    }).join('');
-    const calendar='<button class="fu-week" data-act="week-calendar" aria-label="Open calendar dates">'+week+'</button>';
-    const tabs='<div class="th-periods" role="group" aria-label="Planning period">'+Object.entries({today:'Today',week:'This Week',month:'This Month'}).map(([id,label])=>'<button type="button" data-cx="todayPeriod" data-id="'+id+'" aria-pressed="'+(period===id)+'">'+label+'</button>').join('')+'</div>';
-    const main=period==='today'?cardDeck(g,d)+belowCards(g,d):period==='week'?schedule(g,null,true):monthAgenda(g);
-    // The approved card-swap layout: the card above the fold, then Next and Inventory, the Candle Journey folded
-    // (the staircase and the Blueprint strip inside), and the week near the bottom, above the five tabs.
-    return '<div class="th-home">'+statusStrip(g,greeting)+tabs+emberLine(g,d)+main+
-      '<details class="fu-road tc-journey" data-launch-journey><summary><span class="tc-icon" aria-hidden="true">♨</span>Candle Journey <small>'+esc(g.homeJourney.lit)+' of 7 lit</small></summary>'+ui.readiness(g)+staircase(g)+blueprintStrip(g)+'</details>'+
-      '<section class="th-calendar">'+calendar+'</section>'+installTip(g)+'</div>';
+    const d=deck(g), j=g.homeJourney;
+    resumeDay();
+    const tabs='<div class="th-periods" role="group" aria-label="Home">'+
+      '<button type="button" data-cx="todayPeriod" data-id="today" aria-pressed="'+(period==='today')+'">Today</button>'+
+      '<button type="button" data-cx="todayPeriod" data-id="journey" aria-pressed="'+(period==='journey')+'" aria-label="Candle Journey, '+j.lit+' of 7 candles lit">Candle Journey <span class="th-lit">'+ICON.flame+j.lit+'/7</span></button></div>';
+    // The final layout: greeting, two tabs, Ember's sentence, one card, three rows, the week above the five tabs.
+    // The candle staircase lives inside the Candle Journey tab.
+    return '<div class="th-home" data-view="'+period+'">'+statusStrip(g,greeting)+tabs+
+      (period==='journey'?'<div class="tj-journey" data-launch-journey>'+journey(g)+'</div>':emberLine(g,d)+cardDeck(g,d)+belowCards(g)+weekRow(g))+installTip(g)+'</div>';
   };
 })(window.MMConnected);

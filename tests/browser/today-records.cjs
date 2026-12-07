@@ -89,7 +89,7 @@ async function check(browser, width, f) {
     await page.locator('input[name=date]').fill('2027-03-11');
     await page.getByRole('button',{name:'Save date',exact:true}).click();
     await page.reload();
-    assert.match(await dateControl.innerText(),/Mar 11, 2027/);
+    assert.match(await dateControl.innerText(),/Launch · Mar 11/); // Build 121: the short date of the final layout
     assert.match(await page.locator('.tc-card[data-ref^="callback:"]').innerText(),/Suite A/);
     const before=await page.evaluate(()=>MMCompanionHost.guide());
     assert.equal(before.money.expenses['cost:rent'].amount,1450);

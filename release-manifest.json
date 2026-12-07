@@ -16,6 +16,40 @@
   },
   "builds": [
     {
+      "build": 121,
+      "date": "2026-12-07",
+      "by": "Claude",
+      "title": "Today in its final layout: Today and Candle Journey, three rows, the week with a day sheet",
+      "review": "founder",
+      "engine": "1.8.26",
+      "guide": "2026-12-07.guide.36",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Home has two tabs: Today and Candle Journey, with the number of lit candles beside it. This Week and This Month are gone from the top; the week now sits at the bottom of Today.",
+        "Today reads top to bottom: your greeting and launch date, one sentence from Ember about the card you are looking at, one task card (up to three, with Swap task), then three rows: Inventory & Deliveries, My suppliers and Service Safety. Each row says something real from your plan and opens in one tap.",
+        "The calendar strip at the bottom shows this week. Tap a date for that day; tap View week for the week grouped by day, with \"Flexible this week\" for steps that have no date. A follow-up opens Log reply, an expected delivery opens Mark received. A card you swapped off Today is still on its day.",
+        "After you save a reply from the day sheet, the sheet comes back up to date, and closing it returns you to the card you were on.",
+        "Candle Journey holds the candle staircase. Candles lit, readiness and timing are shown apart. Switch between 01 to 04 and 04 to 07, and tap a candle to see what you decided there, what is still open for your opening, and a button into that part of your plan.",
+        "Chapters 06 and 07 are now Vendors & Backbar and Booking & Opening. Every answer, follow-up, Money line and finished step stayed where it was; only the names and the order changed, in My Milestone, Money and search too.",
+        "My suppliers lists the brands in your plan with a link to each supplier's own page and the milestone it belongs to."
+      ],
+      "known": [
+        "On a 375 by 812 phone the dates of the week strip sit just below the fold; the week's heading and View week show above the bottom tabs.",
+        "A follow-up row reads \"Follow up · Suite B\". \"Follow up with Maria\" needs a contact name on the suite, which comes with the Space & Room build next.",
+        "Inventory & Deliveries still opens the Practice page. Receiving with a quantity, and items provided by a suite, are the next build.",
+        "Service Safety opens the same pane as before; the binder that follows a locked menu is not built yet.",
+        "My suppliers links to the page the supplier record was read on, not to a saved portal of her own.",
+        "Ember, the logo and the delivery picture are the artwork already in the app; no new art was made."
+      ],
+      "toTest": [
+        "Open Today on a phone. Check the order: greeting, Today | Candle Journey, Ember, one card, three rows, the week.",
+        "Tap Candle Journey. Switch 01–04 and 04–07, tap a few candles, and open one in My Milestone.",
+        "Tap a date in the week strip, then View week. Log a reply from a follow-up row and watch the sheet come back without it. Check the reply in My Profile, My Decision Log.",
+        "Swap a card off Today, then find it again under its date in View week.",
+        "Open My Milestone and Money and look for Vendors & Backbar (M6) and Booking & Opening (M7)."
+      ]
+    },
+    {
       "build": 120,
       "date": "2026-12-07",
       "by": "Claude",

@@ -15,7 +15,7 @@ const LAST_WEEK = G.addDays(MONDAY, -7), NEXT_WEEK = G.addDays(MONDAY, 7);
 
 test('every item is in exactly one tile, and the four tiles hold her whole roadmap', () => {
   const g = guide(begin()), ids = g.roadmap.items.map(i => i.id);
-  assert.deepEqual(g.tiles.map(t => t.id), ['business', 'space', 'digital', 'vendors']);
+  assert.deepEqual(g.tiles.map(t => t.id), ['business', 'space', 'vendors', 'digital']);
   assert.equal(new Set(ids).size, ids.length, 'an item is one record');
   const shown = g.tiles.flatMap(t => t.items);
   assert.deepEqual(shown.slice().sort(), ids.slice().sort(), 'nothing is outside the tiles, nothing is in two');

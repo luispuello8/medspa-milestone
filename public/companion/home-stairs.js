@@ -24,16 +24,23 @@
   ui.actions.todayChapter = id => {
     if (!launchIds.includes(id)) return;
     focusChapter(id);
-    ui.host.showTab('today',()=>{const road=document.querySelector('[data-launch-journey]');if(road)road.open=true;});
+    remember('view', id); ui.todayTab?.('journey');
+    ui.host.showTab('today');
     window.scrollTo?.(0, 0);
   };
   function browse(target, review = '') {
     remember('window', target);
     remember('review', review);
     ui.host.refresh();
-    document.querySelector('.hs-window')?.focus({preventScroll:true});
+    document.querySelector('.hs-window [aria-pressed=true]')?.focus({preventScroll:true});
   }
   ui.actions.homeWindow = target => browse(target, target==='plan' ? ui.guide().homeJourney.review[0] : '');
+  // On the Candle Journey a tap shows that candle: what she decided there and what is still open (Build 121).
+  ui.actions.journeyCandle = id => {
+    if (!Object.hasOwn(icons,id)) return;
+    remember('view', id); ui.host.refresh();
+    document.querySelector('.hs-pillar[aria-pressed=true]')?.focus({preventScroll:true});
+  };
   // The normal week-item handler opens the exact row. Queuing and completing use separate controls.
   document.addEventListener('click', event => {
     const task=event.target.closest('[data-act="week-item"]');
@@ -56,17 +63,17 @@
   },{passive:true});
   document.addEventListener('touchcancel',()=>{swipe=null});
 
-  function pillar(c, focus, review, slot) {
+  function pillar(c, focus, review, slot, viewed) {
     const lit=c.state==='lit', active=c.id===focus && !lit, ember=c.state==='ember';
     const working=recall('began:'+c.id) || c.begun;
     const badge=review===c.id ? (c.id==='menu'?'Review menu':'Review services') : working?'Continue':'Start';
     const state=lit?'complete':ember?'started':'unlit';
-    return `<button type="button" class="cinema-tier hs-pillar ${lit?'is-done':''} ${ember?'is-started':''} ${active?'is-current':''}" style="--slot:${slot}" data-cx="homeChapter" data-id="${c.id}" aria-label="${esc(c.label+', '+state+(active?', '+badge:''))}" ${active?'aria-current="step"':''}>
+    return `<button type="button" class="cinema-tier hs-pillar ${lit?'is-done':''} ${ember?'is-started':''} ${active?'is-current':''}" style="--slot:${slot}" data-cx="journeyCandle" data-id="${c.id}" aria-pressed="${c.id===viewed}" aria-label="${esc(c.label+', '+state+(active?', '+badge:''))}" ${active?'aria-current="step"':''}>
       <span class="hs-wax">${art.candleSVG('chapter-'+c.id,lit||ember,false)}${active?'<b class="hs-badge">'+badge+'</b>':''}</span>
       <svg class="hs-icon" viewBox="0 0 24 24" aria-hidden="true">${art.icons[icons[c.id]]}</svg>
       <strong>${esc(c.label)}</strong><span class="hs-index">${c.n}${lit?' <i>✓</i>':''}</span></button>`;
   }
-  ui.homeStairs = g => {
+  ui.homeStairs = (g, view = '') => {
     const j=g.homeJourney, done=j.lit===7, planning=j.planningComplete;
     const stored=recall('phase');
     let windowId=recall('window') || (planning?'launch':'plan');
@@ -77,20 +84,22 @@
     const launch=windowId==='launch', review=(!launch && j.review.includes(recall('review'))) ? recall('review') : '';
     const chosen=j.chapters.find(c=>c.id===recall('focus') && c.state!=='lit');
     const focus=review || chosen?.id || j.suggested;
-    const returnTo=j.chapters.find(c=>c.id===chosen?.id && launchIds.includes(c.id));
-    const control=launch ? (j.review.length?'‹ '+j.review.length+' to review':planning?'‹ 3 earlier lit ✓':'‹ Earlier chapters') : returnTo?'Continue · '+returnTo.label+' ›':'Launch steps ›';
-    const windowButton=`<button type="button" class="hs-window ${launch&&j.review.length?'review':''}" data-cx="homeWindow" data-id="${launch?'plan':'launch'}">${esc(control)}</button>`;
+    const segment=(id,label)=>`<button type="button" data-cx="homeWindow" data-id="${id}" aria-pressed="${(id==='launch')===launch}">${label}</button>`;
+    const windowButton=`<div class="hs-window ${j.review.length?'review':''}" role="group" aria-label="Which candles to show">${segment('plan','01–04')}${segment('launch','04–07')}</div>`;
+    const shown=j.chapters.slice(launch?3:0,launch?7:4);
+    const viewed=(shown.find(c=>c.id===view) || shown.find(c=>c.id===focus) || shown.find(c=>c.state!=='lit') || shown[0]).id;
+    ui.homeStairs.viewed=viewed;
     const changed=previousWindow && previousWindow!==windowId;
     previousWindow=windowId;
     const pace=done?'Launch plan complete':[g.openingDate && g.weeksToOpening!=null?g.weeksToOpening+' wks':'',g.pace.text].filter(Boolean).join(' · ');
     const label='<span class="hs-kicker">Your launch journey</span>';
     return `<section class="hs-hero ${changed?'glide-'+windowId:''}" aria-label="Your launch journey">
-      <div class="hs-top">${launch?windowButton+label:label+windowButton}</div>
+      <div class="hs-top">${label+windowButton}</div>
       <h2>Your road<br>to <em>opening.</em></h2>
       <p class="road-intro">${j.lit} of 7 candles lit${done?' ✓':'.'}</p>
       <div class="hs-date"><button data-cx="date">${g.openingDate?'Target: '+esc(ui.host.fmt(g.openingDate,'short'))+' ›':'Set opening date ›'}</button>
       ${pace?'<button class="hs-pace" data-tone="'+esc(done?'on-track':g.pace.status)+'" data-cx="date">✦ '+esc(pace)+'</button>':''}</div>
-      ${art.roomArt}<div class="cinema-staircase is-four hs-stairs" role="group" aria-label="Chapters ${launch?'4 to 7':'1 to 4'}">${j.chapters.slice(launch?3:0,launch?7:4).map((c,i)=>pillar(c,focus,review,i)).join('')}</div>
-      <small class="hs-foot">Tap a candle to open that part of your plan</small></section>`;
+      ${art.roomArt}<div class="cinema-staircase is-four hs-stairs" role="group" aria-label="Chapters ${launch?'4 to 7':'1 to 4'}">${shown.map((c,i)=>pillar(c,focus,review,i,viewed)).join('')}</div>
+      <small class="hs-foot">Tap a candle to see what you decided there</small></section>`;
   };
 })(window.MMConnected);

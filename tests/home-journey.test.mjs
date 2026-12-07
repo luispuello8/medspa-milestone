@@ -20,7 +20,8 @@ const resolve = (p, i) => i.kind === 'step' ? G.setStep(p, K, i.id, true, D) : i
 
 test('seven chapters in order: three planning chapters, then her four launch tiles', () => {
   const j = J(begin());
-  assert.deepEqual(j.chapters.map(c => c.id), ['services', 'menu', 'money', 'business', 'space', 'digital', 'vendors']);
+  assert.deepEqual(j.chapters.map(c => c.id), ['services', 'menu', 'money', 'business', 'space', 'vendors', 'digital']);   // Build 121: 06 Vendors & Backbar, 07 Booking & Opening; the ids are the identity
+  assert.deepEqual(guide(begin()).tiles.map(t => t.label), ['Business & Insurance', 'Space & Room', 'Vendors & Backbar', 'Booking & Opening']);
   assert.deepEqual(j.chapters.map(c => c.n), ['01', '02', '03', '04', '05', '06', '07']);
   assert.deepEqual(j.chapters.map(c => c.state), Array(7).fill('unlit'));
   assert.deepEqual([j.lit, j.planningComplete, j.suggested, j.review], [0, false, 'services', []]);

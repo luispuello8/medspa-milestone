@@ -60,7 +60,7 @@ test('search: a brand the library lists for a need finds that need, and says it 
   const money = r.find(x => x.id === 'money:monthly:need:booking:monthly' || x.id.startsWith('money:monthly:need:booking'));
   assert.ok(money, JSON.stringify(r.map(x => x.id)));
   assert.match(money.preview, /^Options include GlossGenius/);
-  assert.ok(r.some(x => x.kind === 'step' && x.badge === 'M6'));
+  assert.ok(r.some(x => x.kind === 'step' && x.badge === 'M7'));   // Build 121: booking is chapter 07, Booking & Opening
 });
 
 test('search: a live step carries + This week, and says so once it is on her week', () => {

@@ -36,8 +36,8 @@
   }
   // Each section's title and what it holds, by pane. The engine's own label stays the fallback.
   const TITLES={
-    setup:{services:['For your services','What your menu needs before the first client'],business:['Business setup','Filings and permits'],space:['Your treatment room','Furniture and fixtures'],digital:['Digital & POS','Your systems and marketing'],vendors:['Vendors & supplies','Accounts and first orders'],owned:['You already own','Counted at $0'],mine:['Added by you','Costs you added'],other:['Other opening costs','']},
-    monthly:{services:['For your services','Monthly costs your menu brings'],business:['Business','Insurance and fees'],space:['Space & Room','Rent and your room'],digital:['Digital & POS','Software and subscriptions'],vendors:['Vendors','Accounts and deliveries'],owned:['You already own',''],mine:['Added by you',''],other:['Other monthly bills','']}
+    setup:{services:['For your services','What your menu needs before the first client'],business:['Business setup','Filings and permits'],space:['Your treatment room','Furniture and fixtures'],digital:['Booking & Opening','Your systems and marketing'],vendors:['Vendors & Backbar','Accounts and first orders'],owned:['You already own','Counted at $0'],mine:['Added by you','Costs you added'],other:['Other opening costs','']},
+    monthly:{services:['For your services','Monthly costs your menu brings'],business:['Business','Insurance and fees'],space:['Space & Room','Rent and your room'],digital:['Booking & Opening','Software and subscriptions'],vendors:['Vendors & Backbar','Accounts and deliveries'],owned:['You already own',''],mine:['Added by you',''],other:['Other monthly bills','']}
   };
   const rings=new Map(), rolls=new Map(), formats=new Map();
   const still=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
