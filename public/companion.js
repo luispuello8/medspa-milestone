@@ -744,6 +744,7 @@
       if (singleStep && !needsAnswer && !rec.includes('name="note"')) rec += '<section class="s-box s-record">' + field('Your answer or reference (optional)', 'note', 'area', s.note) + '</section>';
       var taskTools = roadmapItem ? '<div class="wd-links">' + window.MMConnected.callbackControl(roadmapItem) +
         '<button type="button" class="wd-button" data-step-week aria-pressed="' + (roadmapItem.week === g.desk.weekOf) + '">' + (roadmapItem.week === g.desk.weekOf ? 'On this week' : '+ This week') + '</button>' +
+        (window.MMConnected.todayAddButton ? window.MMConnected.todayAddButton(s.id) : '') + /* Build 120: Add to Today */
         '<button type="button" class="wd-button" data-cx="taskDate" data-id="' + esc(s.id) + '">Set a due date</button>' +
         (g.calendar.events.some(event => event.ref === s.id && ['task','week'].includes(event.kind)) ? '<button type="button" class="wd-button" data-cx="taskCalendar" data-id="' + esc(s.id) + '">Add to calendar</button>' : '') +
         Object.values(g.money.expenses).filter(line => line.tasks?.includes(s.id)).map(line => '<button type="button" class="wd-button" data-cx="ledgerItem" data-id="' + esc(line.id) + '">' + esc(line.label) + '</button>').join('') + '</div>' : '';
@@ -1846,10 +1847,20 @@
     keep: function (key, value) {
       if (typeof key !== 'string' || !/^[a-z][a-z0-9:_-]{0,40}$/.test(key)) return;
       if (value === undefined || value === null || value === '') delete ui.kept[key];
-      else if (Object.keys(ui.kept).length < 40 || key in ui.kept) ui.kept[key] = typeof value === 'number' || typeof value === 'boolean' ? value : String(value).slice(0, key === 'menu:order' ? 6000 : 120); /* her menu order is a list of ids, longer than a note */
+      else if (Object.keys(ui.kept).length < 40 || key in ui.kept) ui.kept[key] = typeof value === 'number' || typeof value === 'boolean' ? value : String(value).slice(0, key === 'menu:order' ? 6000 : key === 'today:cards' ? 800 : 120); /* her menu order is a list of ids, longer than a note; Today's picks are three refs */
       saveUi();
     },
     recall: function (key) { return Object.prototype.hasOwnProperty.call(ui.kept, key) ? ui.kept[key] : ''; },
+    /* Today's "Mark received" (Build 120): the same record as the item sheet's "It arrived": the purchase is received
+       today and joins her practice's equipment and supplies. Returns false when nothing changed. */
+    markReceived: function (needId) {
+      if (outdated() || !needOf(guide(), needId)) return false;
+      var before = state.guide;
+      state.guide = G.setBuy(state.guide, GK, needId, { status: 'received', receivedOn: today() }, today());
+      if (state.guide === before) return false;
+      toInventory(needOf(guide(), needId)); save(true); return true;
+    },
+    inventory: function () { var stock = INV ? INV.summary(state.inventory) : { count: 0, low: [] }; return { count: stock.count || 0, low: (stock.low || []).length }; },
     openFlow: function (label, tag, reuseEntry) { return openLayer('flow', label, flowShell(tag || '', 0, 0), '', reuseEntry); },
     openSheet: function (label, html, tall) { return openLayer('sheet', label, '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body">' + (html || '') + '</div>', tall ? 'is-tall' : ''); },
     swap: swap, setSegs: setSegs, close: close, closeThen: closeThen, confirmSheet: confirmSheet, toast: toast, buzz: buzz, after: after, refresh: refresh,

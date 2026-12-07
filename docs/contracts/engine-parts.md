@@ -1,6 +1,6 @@
 # The engine's parts: what each one gives, and how to add one
 
-**December 7, 2026 · engine 1.8.24 · plan format 10.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
+**December 7, 2026 · engine 1.8.25 · plan format 10.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
 
 ## 1. The idea in five lines
 
@@ -76,6 +76,7 @@ A scoped fee or bill published through a cost definition's native `estimate` use
 | `calendar` | `engine/parts/calendar.js` | `calendar` | nothing | roadmap |
 | `search` | `engine/parts/search.js` | `search` | nothing | roadmap, profits, safety, desk | Its revenue and hours use all positive-weight treatments in the requested mix, including those awaiting supplies. At positive volume such a mix returns `state: "incomplete"` with known revenue and hours and null supplies, contribution and profit. A treatment with zero booked weight does not make the mix incomplete. At zero volume, revenue, hours and supply spend are zero and the projected result is the negative of known monthly bills.
 | `room` | `engine/parts/room.js` | `room` | nothing | ledger, roadmap |
+| `today` | `engine/parts/today.js` | `today` | nothing | roadmap, desk, room |
 
 ### 3.1 `ledger`: her money in two pipes
 
@@ -275,7 +276,7 @@ The card, the preview, the PDF and an email all read this one model, so they can
 
 ### 3.9 `calendar`: her commitments as events
 
-**Reads:** `g.calendar`: `{ events[], count }`, each event `{ uid, ref, kind, date, end, title, note }`, kind `task`, `week`, `wait`, `renewal`, `opening` or `callback` (one per follow-up: task and party, uid `<task id>.<target>-callback`, or `<task id>-callback` for a follow-up kept before parties existed). `G.calendarFile(input)` is an `.ics` file of what is still ahead.
+**Reads:** `g.calendar`: `{ events[], count }`, each event `{ uid, ref, kind, date, end, title, note }`, kind `task`, `week`, `wait`, `renewal`, `opening`, `delivery` (a purchase she ordered, on its expected date, until it is received; Build 120) or `callback` (one per follow-up: task and party, uid `<task id>.<target>-callback`, or `<task id>-callback` for a follow-up kept before parties existed). `G.calendarFile(input)` is an `.ics` file of what is still ahead.
 
 Only what she committed to and facts with a date. A suggestion is never an event. One event per task for good: moving a date moves the same event. The file is a snapshot she adds herself: a screen may say "Calendar file saved", and may say "In Google Calendar" only after Google confirms an event, which is not built.
 
@@ -288,6 +289,14 @@ It saves nothing and reads only the guide. `picks` are her opening treatments (h
 **Built in Build 116 (plan format 9, staging only until the founder approves the saved-data change):** each suite keeps its laundry answer (`included`, `monthly`, `load`, `offsite`), its quoted rate, her expected loads a month, who covers the sink and the day she saved its terms. See section 3.11.
 
 **Built in Sprint 2 (engine 1.8.24, plan format 10, staging only):** "Ask what the rent includes" keeps an answer and a status per question and suite. Laundry may also be `confirm`, who covers the sink may be `confirm`, and a suite keeps `utilities` (`included`, `extra` with `utilitiesRate`, `confirm`) and `license` (`covered`, `own`, `confirm`). A follow-up and a reply can name one question: key `<task>#<question>@<suite>`, reply `question`.
+
+### 3.12 `today`: the cards on Today (Build 120)
+
+**Reads:** `g.today`: `{ queue, choices, deliveries, size }`. `queue` is every card Ember would show, in order: a timing risk, follow-ups due (one per party and question), purchases she ordered whose expected date has come, this week's work, then Ember's recommended order (only work that waits on nothing). `choices` is what the swap sheet offers: what is due, the rent task once per suite she is comparing, then every ready milestone. `deliveries` is `{ expected, ordered, received }` (need ids). A card is `{ ref, kind, id, key, target, targetLabel, title, chapter, chapterLabel, status, date, need, service, art }`; `ref` is `risk:<id>`, `callback:<follow-up key>`, `delivery:<need id>`, `task:<id>` or `task:<id>@<suite id>`; `status` is `timing`, `follow-up`, `overdue`, `expected-today`, `expected-late`, `this-week`, `waiting` or `recommended`.
+
+**Functions:** `G.todayCards(guide, saved)` returns `{ cards, next, saved }`: up to three cards (each with `slot` and `pick`), the next card Ember would show, and her preference cleaned of anything that no longer resolves. `saved` is `{ on, picks: [ref x3], aside: [ref] }`, kept on her device by the screen (`today:cards`), never in her plan: a pick holds its slot until she finishes it or swaps it; `aside` keeps a card she swapped away off Today until the next day. `G.todayCard(guide, ref)` finds one card.
+
+It saves nothing. Swapping changes only which card she sees: the task, its follow-ups, the purchase and its expected date (now a `delivery` calendar event, uid `buy-<need>-delivery`), Money and readiness are untouched. Marking a delivery received is the existing purchase write (`G.setBuy` with `status: 'received'`), which takes it off Today and off the calendar.
 
 ## 4. Screen by screen: what to read and what to call
 

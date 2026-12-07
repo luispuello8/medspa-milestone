@@ -67,7 +67,7 @@
       (chips?'<p>For your opening menu</p>'+(window.MMConnected.lockedContext(g) || '<div class="rg-chips">'+chips+'</div>'):'')+
       (related && !guide.suites?'<details><summary>Already recorded · '+esc(saved[0].note.length>70?saved[0].note.slice(0,67)+'…':saved[0].note)+'</summary>'+related+'</details>':'')+
       (guide.suites?'<div data-rq-region>'+suiteQuestions(host,guide)+'</div>':'<h3>'+esc(guide.heading)+'</h3>'+window.MMConnected.questionList(guide.questions,3))+
-      fold((guide.suites&&related?'<div class="rq-recorded">'+related+'</div>':'')+'<label>'+esc(guide.noteLabel)+'<textarea maxlength="300" rows="2" '+(write?'':'readonly')+' placeholder="Add a note…">'+esc(guide.note)+'</textarea></label>'+
+      fold((window.MMConnected.todayAddButton&&write?'<div class="wd-links">'+window.MMConnected.todayAddButton(item.id,guide.suites?roomSuite:'')+'</div>':'')+(guide.suites&&related?'<div class="rq-recorded">'+related+'</div>':'')+'<label>'+esc(guide.noteLabel)+'<textarea maxlength="300" rows="2" '+(write?'':'readonly')+' placeholder="Add a note…">'+esc(guide.note)+'</textarea></label>'+
       '<div class="rg-follow">'+(item.id==='step:space-included' && write?'<button type="button" class="wd-button" data-cx="suiteTerms">Record suite terms</button>':'')+
       window.MMConnected.callbackControl(item)+'</div>'+
       '<details><summary>Costs and task options</summary>'+links.map(l=>'<button class="wd-button" data-cx="ledgerItem" data-id="'+esc(l.id)+'">'+esc(l.label)+'</button>').join('')+
@@ -110,7 +110,9 @@
       host.closeThen(sheet,host.refresh);
     };
   }
-  function detail(host,id,full=false) {
+  // suite (Build 120): open a Space & Room task on one suite, as Today's card for Suite B does.
+  function detail(host,id,full=false,suite='') {
+    if(suite)roomSuite=String(suite);
     const g=host.guide(),item=g.roadmap.items.find(x=>x.id===id);
     if (!item) return;
     if (!full && item.kind==='decision') return host.openWeekItem(id);
@@ -120,7 +122,7 @@
     const step=g.areas.find(a=>a.id===item.areaId)?.steps.find(s=>s.id===id);
     if(!full && step && open(item) && !item.done)return host.openWeekItem(id);
     const next=host.G.addDays(g.desk.weekOf,7), initialWeek=item.week;
-    const schedule=open(item)?'<div class="wd-links">'+(item.week===g.desk.weekOf?'':'<button type="button" class="wd-button" data-when="this">This week</button>')+(item.week===next?'':'<button type="button" class="wd-button" data-when="next">Next week</button>')+(item.week?'<button type="button" class="wd-button" data-when="remove">Remove from week</button>':'')+'</div>':'';
+    const schedule=open(item)?'<div class="wd-links">'+(window.MMConnected.todayAddButton?window.MMConnected.todayAddButton(item.id):'')+(item.week===g.desk.weekOf?'':'<button type="button" class="wd-button" data-when="this">This week</button>')+(item.week===next?'':'<button type="button" class="wd-button" data-when="next">Next week</button>')+(item.week?'<button type="button" class="wd-button" data-when="remove">Remove from week</button>':'')+'</div>':'';
     const sheet=host.openSheet(item.title,'<div class="wd-sheet"><small>'+host.esc(item.tileLabel)+'</small><h2>'+host.esc(item.title)+'</h2><p>'+host.esc(item.how || item.why)+'</p>'+window.MMConnected.taskQuestions(g,id)+(step?.note?'<p><strong>Your answer</strong><br>'+host.esc(step.note)+'</p>':'')+
       (item.state==='waiting'?'<p>'+host.esc(status(host,item))+'</p>':'')+(item.week?'<p>Assigned to the week of '+host.esc(host.fmt(item.week,'long'))+'.</p>':'')+
       (g.calendar.events.some(e=>e.ref===id&&['task','week'].includes(e.kind))?'<button class="wd-button" data-cx="taskCalendar" data-id="'+host.esc(id)+'">'+(item.calendarSynced?'Calendar · Synced':'Add to calendar')+'</button>':'')+

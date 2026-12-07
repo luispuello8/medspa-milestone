@@ -14,6 +14,7 @@
        'wait'      the day someone told her a wait would end ("Check on: ..."), from the days SHE entered
        'renewal'   something on file that renews
        'opening'   her opening day
+       'delivery'  the day a purchase she ordered is expected (its `eta`), until she marks it received; `ref` is the need
        'callback'  a follow-up she set: the day she will chase an answer, one event per task and party; `key` is that follow-up's key, `ref` the task
 
    ONE EVENT PER TASK, FOR GOOD
@@ -53,6 +54,11 @@
       if (i.wait && i.wait.expectedBy) add(i.id + '-wait', i.id, 'wait', i.wait.expectedBy, 'Check on: ' + i.title, i.wait.label);
     });
     t.arr(guide.comply).forEach(row => { if (row.status === 'onfile' && row.renews) add(row.id + '-renewal', row.id, 'renewal', row.renews, 'Renew: ' + row.title, ''); });
+    // A purchase she ordered, on the day it is expected. Today's cards come and go; this date stays until it arrives.
+    t.arr(t.obj(guide.shop).needs).filter(n => n.buy && n.buy.status === 'ordered' && t.isDate(n.buy.eta)).forEach(n => {
+      const rec = n.product && n.product.record;
+      add('buy-' + n.id + '-delivery', n.id, 'delivery', n.buy.eta, 'Delivery: ' + (rec ? rec.vendor.split(' / ')[0] : n.name || n.title), n.title);
+    });
     if (guide.openingDate) add('opening', '', 'opening', guide.openingDate, 'Opening day', '');
     events.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.title < b.title ? -1 : 1));
     const confirmed=t.obj(t.obj(c.ext.calendar).confirmed);

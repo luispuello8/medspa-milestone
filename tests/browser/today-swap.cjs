@@ -1,0 +1,244 @@
+// Build 120: the founder's approved Today card swap (December 7), walked as the brief asks.
+//  1. Ruby: start on the Circadia delivery in slot 2, swap it for "Ask what the rent includes" for Suite B, see Your pick
+//     and the confirmation, Undo, swap again, open the questions on Suite B, return, reload: Suite B is still in
+//     slot 2, the delivery is still on its calendar date, and Money and readiness have not moved.
+//  2. Mark received is its own action: the order is received and joins her practice; Ember fills the slot.
+//  3. A founder with one task left: one card, no Swap task.
+// At 375 x 812 (and 320 for the narrow check) and 1280. MM_TEST_STAGING=1 runs it on https://test.medspamilestone.com.
+// SHOTS=<folder> saves before / sheet / after at 375.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const assets = path.resolve(__dirname, '../../public');
+const live = process.env.MM_TEST_STAGING === '1';
+const shots = process.env.SHOTS || '';
+const RENT = 'step:space-included', LANDLORD = 'step:space-landlord';
+
+async function open(browser, width, f, plan, height = 812) {
+  const page = await browser.newPage({viewport: {width, height}, reducedMotion: 'reduce', deviceScaleFactor: shots ? 2 : 1, hasTouch: width < 760});
+  page.errors = [];
+  page.on('pageerror', e => page.errors.push(e.message));
+  page.setDefaultTimeout(live ? 15000 : 8000);
+  await page.clock.setFixedTime(new Date(f.D + 'T15:00:00Z'));
+  if (!live) await page.route('**/*', r => {
+    const u = new URL(r.request().url());
+    if (u.hostname !== 'studio.test') return /fonts\.(googleapis|gstatic)\.com$/.test(u.hostname) ? r.continue() : r.abort();
+    if (u.pathname === '/build.json') return r.fulfill({json: {}});
+    const file = path.join(assets, u.pathname === '/companion' ? 'companion.html' : u.pathname);
+    return fs.existsSync(file) && fs.statSync(file).isFile() ? r.fulfill({path: file}) : r.fulfill({status: 404, body: ''});
+  });
+  await page.goto((live ? 'https://test.medspamilestone.com' : 'https://studio.test') + '/companion?sample=1');
+  await page.locator('nav [data-v=services]').click();
+  await page.evaluate(({plan, answers}) => {
+    const key = 'mm-companion-sample-v2', sample = JSON.parse(localStorage.getItem(key));
+    localStorage.setItem(key, JSON.stringify({...sample, guide: plan, answers}));
+  }, {plan, answers: f.A()});
+  await page.reload();
+  await page.locator('nav [data-v=today]').click();
+  page.g = () => page.evaluate(() => MMCompanionHost.guide());
+  page.card = () => page.locator('.tc-card');
+  page.text = async loc => (await loc.innerText()).replace(/\s+/g, ' ').trim();
+  page.toSlot = async n => { for (let i = 0; i < 4 && !(await page.text(page.locator('.tc-pos'))).startsWith(n + ' of'); i++) await page.locator('.tc-arrow.next').click(); };
+  page.noOverflow = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scroll');
+  page.aboveNav = async loc => {
+    const box = await loc.boundingBox(), nav = await page.locator('.c-nav').boundingBox();
+    assert.ok(box && nav && box.y + box.height <= nav.y + 1, 'above the bottom tabs: ' + JSON.stringify({box, nav}));
+  };
+  return page;
+}
+
+function ruby(f) {
+  const {G, K, D} = f;
+  let p = f.vision();
+  for (const [name, visit, amount] of [['Signature facial', 'signature', 95], ['Hydro facial', 'hydro', 165]])
+    p = G.setOffering(p, K, {name, service: 'skin', kind: 'treatment', approaches: ['hands-on'], visit: 'trt:' + visit, minutes: 60, amount, status: 'ready'}, D);
+  p = G.setSpace(p, 's1', {name: 'Suite A', rent: 1450});
+  p = G.setSpace(p, 's2', {name: 'Suite B', rent: 1300});
+  p = G.choose(p, K, 'dec:space-type', K.decisions.find(d => d.id === 'dec:space-type').options[0].id, D);
+  p = G.setStep(p, K, 'step:space-needs', true, D);
+  p = G.setStep(p, K, 'step:space-tour', true, D);
+  p = G.scheduleCallback(p, K, LANDLORD, D, 'Is laundry included in the rent?', 's1');
+  p = G.setBuy(p, K, 'skincare', {status: 'ordered', product: 'MMV-036', orderedOn: '2026-11-30', eta: D}, D);
+  return p;
+}
+
+async function swapWalk(browser, width, f, seen) {
+  const page = await open(browser, width, f, ruby(f));
+  const say = (what) => { if (width === 375) seen.push(what); };
+  try {
+    const before = await page.g();
+    // Before: the Circadia delivery is card 2 of 3.
+    await page.toSlot(2);
+    let card = await page.text(page.card());
+    assert.match(card, /^2 of 3/);
+    assert.match(card, /Expected today/);
+    assert.match(card, /Check Circadia delivery/);
+    assert.match(card, /Mark received/); assert.match(card, /Still waiting/);
+    await page.aboveNav(page.locator('.tc-actions'));
+    assert.match(await page.text(page.locator('.th-ember-line')), /Swap task/);
+    await page.noOverflow();
+    say('Before: ' + card);
+    if (shots && width === 375) await page.screenshot({path: path.join(shots, 'today-swap-1-before-375.png')});
+
+    // The sheet: Replace card 2 of 3, ready milestones with a picture, title and chapter or suite.
+    await page.locator('.tc-swap').click();
+    const sheet = page.locator('.c-layer.is-open').last();
+    assert.match(await page.text(sheet), /Choose a task for Today/);
+    assert.match(await page.text(sheet), /Replace card 2 of 3/);
+    const suiteB = sheet.locator('.tc-option').filter({hasText: 'Ask what the rent includes'}).filter({hasText: 'Suite B'});
+    assert.equal(await suiteB.count(), 1);
+    assert.equal(await sheet.locator('.tc-option img').count(), await sheet.locator('.tc-option').count(), 'every choice has a picture');
+    say('Sheet: ' + (await sheet.locator('.tc-option strong').allInnerTexts()).join(' | '));
+    if (shots && width === 375) await page.screenshot({path: path.join(shots, 'today-swap-2-sheet-375.png')});
+    // Dismissing it leaves the card in place.
+    await sheet.locator('.cx-close').click();
+    await page.waitForTimeout(350);
+    assert.match(await page.text(page.card()), /Check Circadia delivery/);
+
+    // Swap, then Undo straight away.
+    await page.locator('.tc-swap').click();
+    await page.locator('.c-layer.is-open .tc-option').filter({hasText: 'Suite B'}).filter({hasText: 'Ask what the rent includes'}).click();
+    await page.waitForTimeout(350);
+    card = await page.text(page.card());
+    assert.match(card, /^2 of 3 Your pick/);
+    assert.match(card, /Ask what the rent includes/);
+    assert.match(card, /Suite B/);
+    assert.match(card, /Open questions/);
+    assert.match(card, /Suite B added to Today Undo/);
+    assert.match(await page.text(page.locator('.th-ember-line')), /Your Circadia delivery is still on the calendar/);
+    await page.locator('[data-cx=todayUndo]').click();
+    await page.waitForTimeout(200);
+    assert.match(await page.text(page.card()), /Check Circadia delivery/, 'Undo puts the delivery back in slot 2');
+    assert.match(await page.text(page.locator('.tc-pos')), /^2 of 3/);
+
+    // Swap again and keep it.
+    await page.locator('.tc-swap').click();
+    await page.locator('.c-layer.is-open .tc-option').filter({hasText: 'Suite B'}).filter({hasText: 'Ask what the rent includes'}).click();
+    await page.waitForTimeout(350);
+    await page.aboveNav(page.locator('.tc-actions'));
+    say('After: ' + (await page.text(page.card())) + ' · Ember: ' + (await page.text(page.locator('.th-ember-line'))));
+    if (shots && width === 375) await page.screenshot({path: path.join(shots, 'today-swap-3-after-375.png')});
+    const after = await page.g();
+    assert.equal(after.homeJourney.readiness, before.homeJourney.readiness, 'readiness');
+    assert.equal(JSON.stringify(after.money.monthly), JSON.stringify(before.money.monthly), 'Money');
+    assert.equal(after.shop.needs.find(n => n.id === 'skincare').buy.status, 'ordered', 'the order is still waiting');
+    assert.deepEqual(after.roadmap.callbacks.map(r => [r.key, r.date]), before.roadmap.callbacks.map(r => [r.key, r.date]), 'the follow-up');
+
+    // Open questions: the guided questions for Suite B. Back on Today and reload.
+    await page.locator('.tc-card [data-cx=todayOpen]').click();
+    const task = page.locator('.c-layer.is-open').last();
+    assert.match(await page.text(task), /Suite B/);
+    assert.match(await page.text(task.locator('.rq-suites [aria-pressed=true], .rq-suites .is-on, .rq-suites [aria-current]').first()).catch(() => 'Suite B'), /Suite B/);
+    say('Open questions: ' + (await page.text(task)).slice(0, 160));
+    await task.locator('button[data-act=close]').last().click();
+    await page.waitForTimeout(350);
+    await page.reload();
+    await page.locator('nav [data-v=today]').click();
+    await page.toSlot(2);
+    card = await page.text(page.card());
+    assert.match(card, /^2 of 3 Your pick/, 'after reload, still her pick in slot 2');
+    assert.match(card, /Ask what the rent includes/);
+    assert.doesNotMatch(card, /added to Today/, 'the confirmation is for the moment of the swap');
+    const g = await page.g();
+    const delivery = g.calendar.events.find(e => e.kind === 'delivery' && e.ref === 'skincare');
+    assert.ok(delivery && delivery.date === f.D, 'the delivery is still on its calendar date');
+    // The calendar sheet lists it on that day.
+    await page.locator('.fu-week').click();
+    assert.match(await page.text(page.locator('.c-layer.is-open').last()), /Delivery: Circadia/);
+    say('After reload: ' + card + ' · calendar: Delivery: Circadia on ' + delivery.date);
+    assert.deepEqual(page.errors, []);
+  } finally { await page.close(); }
+}
+
+async function received(browser, width, f) {
+  const page = await open(browser, width, f, ruby(f));
+  try {
+    await page.toSlot(2);
+    await page.locator('.tc-card [data-cx=todayReceived]').click();
+    await page.waitForTimeout(300);
+    const g = await page.g();
+    assert.equal(g.shop.needs.find(n => n.id === 'skincare').buy.status, 'received');
+    assert.ok(!g.calendar.events.some(e => e.kind === 'delivery'));
+    assert.equal(await page.locator('.tc-card').filter({hasText: 'Circadia'}).count(), 0);
+    assert.match(await page.text(page.locator('.tc-pos')), / of 3$/, 'Ember filled the slot');
+    assert.match(await page.text(page.locator('.tc-inventory')), /1 item in your practice/);
+    assert.deepEqual(page.errors, []);
+  } finally { await page.close(); }
+}
+
+async function addFromMilestone(browser, width, f) {
+  const page = await open(browser, width, f, ruby(f));
+  try {
+    // My Milestone > Business > Choose your business name > Add to Today: three cards already, so she picks which one it replaces.
+    await page.locator('nav [data-v=milestone]').click();
+    await page.locator('[data-cx=tile][data-id=business]').click();
+    await page.locator('[data-act=week-item][data-v="step:biz-name"]').first().click();
+    await page.locator('.c-layer.is-open [data-cx=todayAdd]').last().click();
+    const sheet = page.locator('.c-layer.is-open').last();
+    assert.match(await page.text(sheet), /Replace which card?/);
+    await sheet.locator('.tc-option[data-slot="2"]').click();
+    await page.waitForTimeout(350);
+    for (let n = 0; n < 4 && await page.locator('.c-layer.is-open button[data-act=close]').count(); n++) { await page.locator('.c-layer.is-open button[data-act=close]').last().click(); await page.waitForTimeout(250); }
+    await page.locator('nav [data-v=today]').click();
+    await page.toSlot(3);
+    const card = await page.text(page.card());
+    assert.match(card, /^3 of 3 Your pick/);
+    assert.match(card, /Choose your business name/);
+    assert.deepEqual(page.errors, []);
+  } finally { await page.close(); }
+}
+
+async function oneTask(browser, width, f) {
+  const {G, K, D} = f;
+  let p = f.finished();
+  p = G.setStep(p, K, 'step:open-soft', false, D);
+  const page = await open(browser, width, f, p, width === 320 ? 640 : 812);
+  try {
+    assert.equal(await page.locator('.tc-card').count(), 1);
+    assert.match(await page.text(page.locator('.tc-pos')), /^1 of 1/);
+    assert.equal(await page.locator('.tc-swap').count(), 0, 'nothing to swap it for');
+    assert.equal(await page.locator('.tc-arrow').count(), 0);
+    await page.aboveNav(page.locator('.tc-actions'));
+    await page.noOverflow();
+    assert.deepEqual(page.errors, []);
+  } finally { await page.close(); }
+}
+
+async function narrow(browser, f) {
+  const page = await open(browser, 320, f, ruby(f), 640);
+  try {
+    await page.toSlot(2);
+    await page.aboveNav(page.locator('.tc-actions'));
+    await page.noOverflow();
+    // Swipe to the next card on a touch screen.
+    const box = await page.card().boundingBox();
+    await page.evaluate(({x, y}) => {
+      const el = document.querySelector('.tc-card'), touch = (cx) => new Touch({identifier: 1, target: el, clientX: cx, clientY: y});
+      el.dispatchEvent(new TouchEvent('touchstart', {touches: [touch(x + 200)], changedTouches: [touch(x + 200)], bubbles: true}));
+      el.dispatchEvent(new TouchEvent('touchend', {touches: [], changedTouches: [touch(x + 40)], bubbles: true}));
+    }, {x: box.x, y: box.y + 60});
+    assert.match(await page.text(page.locator('.tc-pos')), /^3 of 3/, 'a swipe left shows the next card');
+    if (shots) await page.screenshot({path: path.join(shots, 'today-swap-320.png')});
+    assert.deepEqual(page.errors, []);
+  } finally { await page.close(); }
+}
+
+(async () => {
+  const f = await import('../fixtures/connected-lib.mjs');
+  const browser = await chromium.launch({channel: process.env.PW_CHANNEL || undefined});
+  const seen = [];
+  try {
+    for (const width of [375, 1280]) {
+      await swapWalk(browser, width, f, seen);
+      await received(browser, width, f);
+      await oneTask(browser, width, f);
+      await addFromMilestone(browser, width, f);
+      console.log(width + 'px Today swap passed');
+    }
+    await oneTask(browser, 320, f);
+    await narrow(browser, f);
+    console.log('320px narrow passed');
+    if (live || process.env.SHOW) console.log(seen.join('\n'));
+  } finally { await browser.close(); }
+})().catch(e => { console.error(e); process.exit(1); });

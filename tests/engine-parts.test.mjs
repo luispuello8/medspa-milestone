@@ -17,12 +17,12 @@ const read = file => fs.readFileSync(new URL('../' + file, import.meta.url), 'ut
 
 test('the engine has its parts, in the order of the list, and no two give the same field', () => {
   assert.deepEqual(G.parts().map(p => p.id), PARTS);
-  assert.deepEqual(PARTS, ['ledger', 'visit', 'roadmap', 'profits', 'desk', 'safety', 'foundation', 'candles', 'blueprint', 'calendar', 'search', 'room']);
+  assert.deepEqual(PARTS, ['ledger', 'visit', 'roadmap', 'profits', 'desk', 'safety', 'foundation', 'candles', 'blueprint', 'calendar', 'search', 'room', 'today']);
   const gives = G.parts().flatMap(p => p.gives);
   assert.equal(new Set(gives).size, gives.length);
   // A part reads only what parts before it gave.
   G.parts().forEach((p, at) => p.needs.forEach(n => assert.ok(PARTS.indexOf(n) < at, p.id + ' needs ' + n + ' before it')));
-  assert.equal(G.VERSION, '1.8.24');
+  assert.equal(G.VERSION, '1.8.25');
   assert.equal(G.FORMAT, 10);
 });
 

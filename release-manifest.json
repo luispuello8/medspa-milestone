@@ -16,6 +16,35 @@
   },
   "builds": [
     {
+      "build": 120,
+      "date": "2026-12-07",
+      "by": "Claude",
+      "title": "Today: one task card at a time, with Swap task",
+      "review": "founder",
+      "engine": "1.8.25",
+      "guide": "2026-12-06.guide.35",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Today shows up to three real tasks as one card at a time: its place (\"2 of 3\") and status at the top left, Swap task at the top right, a picture, and the task's own action. Swipe or tap the arrows to see the others.",
+        "Swap task opens \"Choose a task for Today\" with the ready milestones from your plan. One tap puts your pick in that same place, marked Your pick, with Undo. Your pick stays after a reload until you finish it or swap it.",
+        "Ask what the rent includes appears once per suite you are comparing; Open questions opens that suite's questions.",
+        "An order with an expected date shows as \"Check ... delivery\" when the day comes, with Mark received (it joins your practice) and Still waiting (pick a new date). The expected day is on your calendar too.",
+        "Below the card: the next task, Inventory, the Candle Journey (folded, with the staircase and the Blueprint inside) and your week. From My Milestone, Add to Today fills an open place or asks which card to replace."
+      ],
+      "known": [
+        "Your picks are kept on this device only; another device shows Ember's cards.",
+        "A delivery names the brand line you ordered (for example Circadia, Professional skincare line), not a single product: purchases are recorded per line.",
+        "Inventory opens the existing Practice page (equipment and supplies); there is no separate inventory screen.",
+        "tests/browser/home-stairs.cjs and milestone-release.cjs were already out of date before this build."
+      ],
+      "toTest": [
+        "On Today, tap Swap task on card 2, pick Ask what the rent includes for a suite, then Undo, then swap again.",
+        "Open questions, come back, close the app and reopen: your pick is still card 2.",
+        "Swipe the card left and right on your phone.",
+        "In My Milestone, open a task and tap Add to Today."
+      ]
+    },
+    {
       "build": 119,
       "date": "2026-12-07",
       "by": "Claude",

@@ -142,3 +142,51 @@ html[data-tab=today] .c-top > :not(#saved){display:none}
 .ms-questions header img{width:24px;height:24px}.ms-questions ol{margin:8px 0 0;padding-inline-start:22px}
 .ms-questions li{font:400 14px/1.45 system-ui;margin:5px 0}.ms-questions li::marker{color:#765364}
 .ms-questions .rg-chips{margin:7px 0;flex-wrap:wrap}.ms-questions .rg-chip{font-size:12px}
+
+/* Build 120: Today's cards (the founder's approved card-swap design, December 7). One card at a time, Swap task,
+   Next and Inventory rows, the Candle Journey folded, the week above the five tabs. */
+.th-ember-line{display:flex;align-items:center;gap:10px;margin:0;padding:8px 12px;min-height:44px;box-sizing:border-box;border-radius:12px;background:#f6e3df;color:#51283d;font-size:14px;line-height:1.35}
+.th-ember-line img{width:30px;height:30px;flex:none;object-fit:contain}
+.th-periods{gap:0;border-bottom:1px solid #e0d3c8}
+.th-periods button,.th-periods button[aria-pressed=true]{background:none;border-radius:0;color:#4a3b3f;min-height:40px;border-bottom:2px solid transparent;font-weight:500}
+.th-periods button[aria-pressed=true]{color:#59263d;border-bottom-color:#59263d;font-weight:650}
+.tc-deck{position:relative;padding:0 2px}
+.tc-card{border:1px solid #cdb9ad;border-radius:16px;background:#fffaf3;padding:12px 15px 14px;display:grid;gap:10px;box-shadow:0 2px 10px #59263d0d;touch-action:pan-y}
+.tc-card header{display:flex;align-items:center;gap:8px;min-height:32px}
+.tc-pos{font-size:13px;color:#57484a;font-variant-numeric:tabular-nums}
+.tc-status{padding:3px 10px;border-radius:99px;background:#e7ebd9;color:#3f4b31;font-size:12px;font-weight:600}
+.tc-status.is-pick{background:#efe7c9;color:#5b4a1f}
+.tc-swap{margin-left:auto;display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:4px 2px;border:0;background:none;color:#4b2b3b;font-size:14px;font-weight:600}
+.tc-swap span{font-size:17px}
+.tc-body{display:grid;grid-template-columns:minmax(0,1fr) clamp(96px,30vw,140px);gap:12px;align-items:start}
+.tc-text h2{margin:0;font:500 clamp(23px,6.4vw,29px)/1.1 'Playfair Display',Georgia,serif;color:#5a1f3a;letter-spacing:-.02em;overflow-wrap:anywhere}
+.tc-text p{margin:8px 0 0;font-size:14px;line-height:1.4;color:#4b3f41}
+.tc-photo{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.tc-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.tc-actions .cx-button{min-height:44px;width:100%;margin:0;border-radius:9px;justify-content:center;text-align:center}
+.tc-actions .cx-button.primary{background:#7a1f3d;border-color:#7a1f3d;color:#fff}
+.tc-done{display:flex;align-items:center;gap:8px;margin:0;padding:8px 12px;border-radius:10px;background:#eef0e2;color:#3c4a30;font-size:14px}
+.tc-done>span{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#5b7a46;color:#fff;font-size:12px}
+.tc-done button{margin-left:auto;min-height:36px;border:0;background:none;color:#59263d;font-weight:650;text-decoration:underline}
+.tc-arrow{position:absolute;top:50%;z-index:2;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:1px solid #d7c8bd;background:#f4ece4;color:#59263d;font-size:18px;line-height:1;display:grid;place-items:center;padding:0}
+.tc-arrow.prev{left:-10px}.tc-arrow.next{right:-10px}
+.tc-row{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:9px 14px;border:1px solid #e2d6cb;border-radius:12px;background:#fffaf3;color:#3f3134;text-align:left}
+.tc-row>span:nth-child(2){flex:1;display:grid;gap:2px;min-width:0}
+.tc-row strong{font:600 15px/1.25 var(--sans,system-ui);color:#5a1f3a}.tc-row small{font-size:12.5px;color:#64575a}
+.tc-row>span:last-child{font-size:20px;color:#6d5a60}
+.tc-inventory{background:#eef0e4;border-color:#dfe3cf}
+.tc-icon{display:grid;place-items:center;width:30px;height:30px;flex:none;color:#6a4a57;font-size:18px}
+.tc-journey summary{display:flex;align-items:center;gap:10px;font:600 15px var(--sans,system-ui);color:#5a1f3a;min-height:48px;box-sizing:border-box;padding:6px 14px;list-style:none}
+.tc-journey summary::-webkit-details-marker{display:none}
+.tc-journey summary small{margin-left:auto;font-weight:500;color:#6d5d52}
+.tc-journey summary::after{content:'⌄';font-size:18px;color:#6d5a60}.tc-journey[open] summary::after{transform:rotate(180deg)}
+.tc-journey>.ms-readiness,.tc-journey>.th-blueprint{margin:8px 12px}
+.tc-sub{margin:-4px 0 12px;color:#5e4f52;font-size:14px;text-align:center}
+.cx-sheet:has(.tc-options) .cx-sheet-head h2{text-align:center;flex:1}
+.tc-options{display:grid;gap:10px}
+.tc-option{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:8px;border:1px solid #e0d3c8;border-radius:12px;background:#fffaf3;color:inherit;text-align:left;cursor:pointer}
+.tc-option .tc-photo{aspect-ratio:4/3}
+.tc-option strong{display:block;font:500 17px/1.2 'Playfair Display',Georgia,serif;color:#5a1f3a}
+.tc-option small{display:block;margin-top:4px;font-size:13px;color:#5e4f52}
+.tc-option>span:last-child{font-size:20px;color:#6d5a60}
+@media(max-width:350px){.tc-body{grid-template-columns:minmax(0,1fr) 84px}.tc-option{grid-template-columns:72px minmax(0,1fr) auto}.tc-arrow.prev{left:-6px}.tc-arrow.next{right:-6px}}
