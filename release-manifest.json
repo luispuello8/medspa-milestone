@@ -32,14 +32,14 @@
         "My Decision Log (profile menu): current terms, what she is still waiting to hear, then decisions and replies by date. A corrected answer keeps the earlier one. On her device only; the PDF is saved there.",
         "ChatGPT: a quoted lead time and \"I placed the order\" on a follow-up (a wait, not done), the service that depends on it, Shift target dates or move one service to after opening, a suite deposit, suite rules for every practice in Service Safety, and a payback slip on locked My Menu (3, 5 or 8 visits a week).",
         "The rehearsal and soft opening now come after booking, supplies and room setup are in place (guide 35).",
-        "Saved data: plan format 9 (a suite's laundry, sink and terms date; follow-ups per party; her replies). An older engine will not rewrite a format 9 plan."
+        "Saved data: plan format 9 (a suite's laundry, sink and terms date; follow-ups per party; her replies). An older engine will not rewrite a format 9 plan.",
+        "ChatGPT: launch readiness out of 100 on Today, My Milestone and the Decision Log; My Milestone lists every follow-up; while a follow-up is due, Today folds her week under \"This week\"; a task opens its own editor with + This week, a due date and calendar."
       ],
       "known": [
         "Plan format 9 is a saved-data change: staging only until the founder approves it. The app (Build 50) is untouched.",
         "Today and My Milestone keep ChatGPT's layout (week strip, folded candle journey, three recommended steps): the founder approved it in docs/ember-launch-engine-brief.md.",
         "A reply never completes the task; she ticks the task as before.",
-        "Service Safety records (ChatGPT) still use a native dropdown for the status; ChatGPT to move it to chips.",
-        "While a follow-up is due, Today shows one step to do meanwhile instead of her week rows; her week comes back once she logs the reply (ChatGPT's approved layout).",
+        "Two native dropdowns remain in ChatGPT screens: the Service Safety record status and the My Milestone chapter picker. ChatGPT to move them to chips.",
         "Seven browser checks still describe the layout before PR 76 and fail on ChatGPT's branch too: connected-home, home-stairs, week-desk, add-a-service, menu-to-first-week, milestone-foundation, money-first-estimate. For ChatGPT to update."
       ],
       "toTest": [

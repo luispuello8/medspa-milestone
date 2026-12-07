@@ -142,7 +142,10 @@
     if (guide.vision.completionMode === 'editing') review.push('services');
     // A finished menu she unlocked: the flag her unlock leaves, or (a plan from before the flag) a review of these very numbers.
     if (!guide.vision.myMenu?.locked && (c.progress.blanks.menu_reopened === 'yes' || guide.money.review?.paused)) review.push('menu');
-    guide.homeJourney = {chapters, review, lit:chapters.filter(x => x.state === 'lit').length,
+    const planningPoints = planning.reduce((sum, candle) => sum + (candle.state === 'lit' ? (candle.id === 'services' ? 10 : 15) : 0), 0);
+    const launchPoints = guide.tiles.reduce((sum, tile) => sum + (tile.total ? 15 * (tile.done + tile.waiting / 2) / tile.total : 0), 0);
+    const readiness = Math.min(chapters.every(chapter => chapter.state === 'lit') ? 100 : 99, Math.round(planningPoints + launchPoints));
+    guide.homeJourney = {chapters, review, readiness, lit:chapters.filter(x => x.state === 'lit').length,
       planningComplete:!nextPlan, suggested:(nextPlan || nextChapter)?.id || ''};
     /* The candle she is on: the first that is not lit. */
     const focus = t.obj(t.obj(c.k.connect).candleFocus), states = t.obj(focus.states), hints = t.obj(focus.hints);

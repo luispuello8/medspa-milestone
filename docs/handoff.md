@@ -6,6 +6,8 @@
 
 ## Build 116 · ChatGPT (PR 76) and Claude: follow-ups per suite and vendor, the suite-to-Money loop, My Decision Log (engine 1.8.23, plan format 9)
 
+Merged ChatGPT's PR 76 through ff7e5bc (readiness, My Milestone follow-ups, folded week). Its My Milestone follow-up list was made per party by Claude.
+
 The founder, December 6: review and finish PR 76 against test. "Answer once. My Milestone owns the task. Today brings it back when action is due. Money reflects the founder's confirmed financial choices. My Decision Log remembers what she learned and when." PR 76 (ChatGPT) is merged into `claude/build-116` and finished by Claude. E-81.
 
 - **Two landlords, one question (fixed).** PR 76 kept one callback per task, so Suite B's replaced Suite A's and they shared one calendar event. A follow-up is now a task and one party: key `<task id>@<target>` (a suite `s1`, an insurer or broker, a skincare brand she picked, a device on her menu). Moving, answering or clearing one never touches another; each has its own calendar uid. A follow-up saved in PR 76's shape (task id only) still opens and keeps its uid. Proven with an existing saved plan and after reload (unit and browser).
@@ -20,7 +22,7 @@ The founder, December 6: review and finish PR 76 against test. "Answer once. My 
 - **Tests:** tests/callback-log.test.mjs (11), format pins moved to 9, candle-01 fixtures rebuilt for guide.35 (ChatGPT also used guide.34, so the merged guide is 35); the 1.7.4 baseline stays on guide.33 with ChatGPT's tests/fixtures/guide-33-records.json, so new knowledge never hides an engine change. tests/browser/callback-log.cjs: Ruby with two suites, a returning founder with saved weekly tasks and a PR 76-shape follow-up, a completed plan, at 375 x 812 and 1280; `MM_TEST_STAGING=1` runs it on test. ChatGPT's walk is kept as tests/browser/today-records.cjs (one suite, launch date, reply, Decision Log PDF, a suite rule record), moved to chips.
 
 - **Browser (local, Edge, 375 x 812 and 1280):** callback-log (Ruby with two suites, a returning founder with saved weekly tasks and an overdue PR 76-shape follow-up, a completed plan) and today-records passed; room-connected, room-guidance, first-session, search and profits-mix passed. **Still red, for ChatGPT** (they fail the same way on f142906, before the merge; they describe the layout before PR 76): connected-home, home-stairs, week-desk, add-a-service, menu-to-first-week, milestone-foundation, money-first-estimate.
-- **For ChatGPT:** Service Safety records still use a native dropdown for the status (connected-records.js); please move it to chips like follow-up.js (`ui.chips`).
+- **For ChatGPT:** two native dropdowns remain, the Service Safety record status (connected-records.js) and the My Milestone chapter picker (); please move them to chips like follow-up.js (`ui.chips`).
 
 ## Build 115 · Claude: Space & Room questions from one connected plan (engine 1.8.22)
 

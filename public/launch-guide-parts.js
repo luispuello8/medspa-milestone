@@ -2589,7 +2589,10 @@
     if (guide.vision.completionMode === 'editing') review.push('services');
     // A finished menu she unlocked: the flag her unlock leaves, or (a plan from before the flag) a review of these very numbers.
     if (!guide.vision.myMenu?.locked && (c.progress.blanks.menu_reopened === 'yes' || guide.money.review?.paused)) review.push('menu');
-    guide.homeJourney = {chapters, review, lit:chapters.filter(x => x.state === 'lit').length,
+    const planningPoints = planning.reduce((sum, candle) => sum + (candle.state === 'lit' ? (candle.id === 'services' ? 10 : 15) : 0), 0);
+    const launchPoints = guide.tiles.reduce((sum, tile) => sum + (tile.total ? 15 * (tile.done + tile.waiting / 2) / tile.total : 0), 0);
+    const readiness = Math.min(chapters.every(chapter => chapter.state === 'lit') ? 100 : 99, Math.round(planningPoints + launchPoints));
+    guide.homeJourney = {chapters, review, readiness, lit:chapters.filter(x => x.state === 'lit').length,
       planningComplete:!nextPlan, suggested:(nextPlan || nextChapter)?.id || ''};
     /* The candle she is on: the first that is not lit. */
     const focus = t.obj(t.obj(c.k.connect).candleFocus), states = t.obj(focus.states), hints = t.obj(focus.hints);
@@ -3399,7 +3402,9 @@
     g.roadmap.replyLog.forEach(e => dated.push({ on: e.on, at: 1000 + e.at, label: e.on + ' · ' + e.title + (e.targetLabel ? ' · ' + e.targetLabel : ''), text: (e.kind === 'terms' ? 'Terms: ' : 'Reply: ') + e.answer }));
     dated.sort((a, b) => (a.on < b.on ? 1 : a.on > b.on ? -1 : b.at - a.at));
     const notes = g.areas.flatMap(a => a.steps.filter(s => s.note).map(s => ({ label: s.title, text: s.note })));
-    return [['Current terms', spaces.concat(bills, records), 'Suite terms and confirmed bills will appear here.'],
+    // ChatGPT, Build 116: launch readiness on the first line.
+    const readiness = g.homeJourney && typeof g.homeJourney.readiness === 'number' ? [{ label: 'Launch readiness', text: g.homeJourney.readiness + '/100 · ' + g.homeJourney.lit + ' of 7 candles lit · ' + g.asOf }] : [];
+    return [['Current terms', readiness.concat(spaces, bills, records), 'Suite terms and confirmed bills will appear here.'],
       ['Still waiting to hear', waiting, 'Nothing you are waiting on.'],
       ['Decisions and replies, by date', dated.map(x => ({ label: x.label, text: x.text })), 'Your choices and the replies you log will appear here, with their dates.'],
       ['Task notes', notes, 'No notes saved yet.']].map(([title, rows, empty], index) => ({

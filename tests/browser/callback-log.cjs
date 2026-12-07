@@ -206,9 +206,13 @@ async function returning(browser, width, f, seen) {
     const card = page.locator('.fu-card');
     assert.match(await card.innerText(), /overdue/i);
     assert.match(await card.innerText(), /Opening order minimum\?/);
-    // The approved layout: while a follow-up is due, one step she can do meanwhile; her week returns once it is answered.
-    assert.equal(await page.locator('.th-plan').count(), 1, 'something to do while she waits');
-    if (width === 375) seen.push('Returning founder, Today: ' + (await card.innerText()).replace(/\s+/g, ' ').trim() + ' · While you wait: ' + (await page.locator('.th-plan').innerText()).replace(/\s+/g, ' ').trim());
+    // ChatGPT's layout: while a follow-up is due, one step to do meanwhile, and her week folded under "This week".
+    assert.equal(await page.locator('.th-parallel').count(), 1, 'something to do while she waits');
+    const week = page.locator('.fu-road').filter({hasText: 'This week'});
+    assert.match(await week.locator('summary').innerText(), /This week · [1-9]\d* open/, 'her week is still there, folded');
+    await week.locator('summary').click();
+    assert.ok(await week.locator('.th-rows .th-row').count() >= 2, 'her saved rows open');
+    if (width === 375) seen.push('Returning founder, Today: ' + (await card.innerText()).replace(/\s+/g, ' ').trim() + ' · ' + (await page.locator('.th-parallel').innerText()).replace(/\s+/g, ' ').trim() + ' · ' + (await week.locator('summary').innerText()));
     await page.locator('.fu-card [data-cx=callbackReply]').click();
     await page.locator('[name=answer]').fill('No minimum for the first order.');
     await page.getByRole('button', {name: 'Save reply'}).click();

@@ -69,20 +69,7 @@
   ui.actions.finishToday = id => {
     const g=ui.guide(), item=g.desk.steps.find(i=>i.id===id && (i.state==='open'||i.state==='waiting'));
     if(!item || !ui.host.canWrite())return;
-    // Decisions, evidence and assisted steps complete in their original editors.
-    const step=g.areas.find(a=>a.id===item.areaId)?.steps.find(s=>s.id===id);
-    if (item.kind!=='step'||!step||step.assist?.stage||step.assist?.view||step.assist?.records?.length||item.state==='waiting'||Object.values(g.money.expenses).some(l=>l.tasks?.includes(id))) return ui.host.openWeekItem(id);
-    ui.host.change(p=>ui.G.setStep(p,ui.K,id,true,ui.host.today()));
-    const row=Array.from(document.querySelectorAll('.th-check')).find(button=>button.dataset.id===id)?.closest('.th-row');
-    const finish=()=>{
-      if (!document.contains(row)) return;
-      ui.host.refresh();
-      document.querySelector('.th-plan button')?.focus({preventScroll:true});
-    };
-    if (row && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      row.querySelector('.th-check').disabled=true;
-      row.animate([{opacity:1},{opacity:0,transform:'translateY(-6px)'}],{duration:160}).finished.then(finish,finish);
-    } else ui.host.refresh();
+    return window.MMWeekDesk.detail(ui.host,id);
   };
   function installTip(g){
     if(!g.candles.slice(0,2).some(c=>c.state==='lit')||ui.host.recall('install:dismissed')||ui.host.isSample()||navigator.standalone||matchMedia('(display-mode: standalone)').matches || !(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)))return '';
@@ -96,19 +83,23 @@
     const ask=r=>[r.subject || r.title,r.targetLabel].filter(Boolean).join(' · ');
     const blocker=g.feasibility.blocker;
     const due=blocker ? null : pending[0];
-    const parallel=g.recommended.find(i=>i.id!==blocker?.id && i.id!==due?.id && !i.waitsOn.length);
+    const parallel=g.recommended.find(i=>i.id!==blocker?.id && !i.followUp && !i.waitsOn.length);
     const extra=pending.filter(i=>i!==due);
     const more=extra.length?'<details class="fu-more"><summary>+'+extra.length+' more due</summary>'+extra.map(r=>ui.button(ask(r)+(r.overdue?' · overdue':''),'callbackReply',r.key)).join('')+'</details>':'';
     const risk=blocker?'<section class="fu-card"><header><img src="/images/ember/attention.webp" alt="">Timing check</header><h2>'+esc(blocker.title)+'</h2><p>The quoted timing runs '+blocker.days+' days past your target.</p>'+ui.button('Shift target dates','shiftTargets','', 'primary')+ui.button('Open with fewer services','leanLaunch')+'</section>':'';
 
     const week=Array.from({length:7},(_,n)=>{
       const date=ui.G.addDays(g.desk.weekOf,n), active=date===g.asOf;
-      const event=g.calendar.events.some(e=>e.date===date && e.kind==='callback');
+      const event=g.calendar.events.some(e=>e.date===date && e.kind!=='week');
       return '<span class="'+(active?'current':'')+'">'+['M','T','W','T','F','S','S'][n]+'<b>'+Number(date.slice(-2))+'</b>'+(event?'•':'')+'</span>';
     }).join('');
     const saved=due && (g.room?.tasks[due.id]?.note || '');
     const focus=due?'<section class="fu-card"><header><img src="/images/ember/attention.webp" alt="Ember">Follow up</header><h2>'+esc(due.subject || due.title)+'</h2>'+(due.targetLabel?'<p class="fu-who">'+esc(due.targetLabel)+'</p>':'')+(saved?'<p>'+esc(saved)+'</p>':'')+'<p>'+esc(due.tileLabel)+' · '+(due.overdue?'Overdue since ':'')+esc(ui.date(due.date))+'</p>'+ui.button('Log reply','callbackReply',due.key,'primary')+ui.button('Copy follow-up','callbackCopy',due.key)+ui.button('Followed up · Check back Monday','callbackNudge',due.key)+'<button type="button" class="wd-button" data-act="week-item" data-v="'+esc(due.id)+'">Open task</button>'+((due.attempts || 0)>=2?'<p>Still waiting? Ask a backup vendor or work on your booking page.</p>':'')+'</section>':'';
-    return '<div class="th-home">'+statusStrip(g,greeting)+risk+focus+more+'<button class="fu-week" data-act="week-calendar" aria-label="Open calendar dates">'+week+'</button>'+((due||blocker) && parallel?'<section class="th-plan wd-card"><small>While you wait</small><button class="th-item" data-act="week-item" data-v="'+esc(parallel.id)+'">'+esc(parallel.title)+' ›</button></section>':schedule(g,due))+
+    const calendar='<button class="fu-week" data-act="week-calendar" aria-label="Open calendar dates">'+week+'</button>';
+    const hasLead=!!(due || blocker);
+    const parallelCard=hasLead && parallel?'<section class="th-plan th-parallel"><small>While you wait</small><button class="th-item" data-act="week-item" data-v="'+esc(parallel.id)+'"><strong>'+esc(parallel.title)+'</strong><small>'+esc(parallel.whyFirst || parallel.why || parallel.tileLabel)+'</small></button></section>':'';
+    const weekly=hasLead?'<details class="fu-road"><summary>This week · '+g.desk.steps.filter(i=>i.state==='open'||i.state==='waiting').length+' open</summary>'+schedule(g,due)+'</details>':'';
+    return '<div class="th-home">'+statusStrip(g,greeting)+ui.readiness(g)+(hasLead?risk+focus+more:schedule(g))+calendar+parallelCard+weekly+
       '<details class="fu-road"><summary>'+esc(g.homeJourney.lit)+' of 7 candles lit · Your launch journey</summary>'+staircase(g)+'</details>'+installTip(g)+'</div>';
   };
 })(window.MMConnected);

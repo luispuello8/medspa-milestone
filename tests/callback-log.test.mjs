@@ -171,8 +171,9 @@ test('My Decision Log: current terms, then what she is waiting on, then dated de
   p = G.scheduleCallback(p, K, LANDLORD, G.addDays(D, 2), 'Water for the hydro machine?', 's2');
   const g = guide(p, { asOf: G.addDays(D, 1) }), pages = G.decisionLogPages(g);
   assert.deepEqual(pages.map(x => x.title), ['Current terms', 'Still waiting to hear', 'Decisions and replies, by date', 'Task notes']);
-  assert.match(pages[0].blocks[0].label, /Suite A · Chosen for opening/);
-  assert.match(pages[0].blocks[0].text, /Laundry included in rent/);
+  assert.match(pages[0].blocks[0].label, /Launch readiness/); // ChatGPT: readiness leads the log
+  assert.match(pages[0].blocks[1].label, /Suite A · Chosen for opening/);
+  assert.match(pages[0].blocks[1].text, /Laundry included in rent/);
   assert.match(pages[1].blocks[0].label, /Water for the hydro machine\? · Suite B/);
   const dated = pages[2].blocks.map(b => b.text);
   assert.deepEqual(dated.filter(t => /^Terms:/.test(t)), ['Terms: Saved terms for Suite A · Laundry included', 'Terms: Saved terms for Suite A · Laundry monthly fee $40'], 'newest first, and the corrected one stays');

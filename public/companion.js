@@ -717,10 +717,18 @@
       if (stage === 'receive') rec = '<section class="s-box s-record"><header><h2>Record the delivery</h2></header>' + field('The day it arrived', 'receivedOn', 'date', g.asOf, 'max="' + g.asOf + '"') + '<p class="s-fine">Once saved, it moves into your practice as equipment you own.</p></section>';
       if (!stage && as.records && as.records.indexOf('rent') >= 0) rec = '<section class="s-box s-record"><header><h2>Record what they confirmed</h2></header>' + field('Monthly total for the space', 'rent', 'money', typeof state.sim.rent === 'number' ? state.sim.rent : null) + '<p class="s-fine">This becomes the rent in your monthly costs.</p></section>';
       if ((stage === 'own' || !stage) && as.records && as.records.indexOf('note') >= 0) rec += '<section class="s-box s-record"><header><h2>Your notes</h2><span>Stay on this device</span></header>' + field(esc(as.noteLabel || 'What you found out'), 'note', 'area', s.note) + '</section>';
+      var roadmapItem = singleStep && g.roadmap.items.find(item => item.id === s.id);
+      var needsAnswer = singleStep && !stage && !as.view && !rec;
+      if (needsAnswer) rec = '<section class="s-box s-record">' + field('What did you decide or confirm?', 'note', 'area', s.note) + '</section>';
+      var taskTools = roadmapItem ? '<div class="wd-links">' + window.MMConnected.callbackControl(roadmapItem) +
+        '<button type="button" class="wd-button" data-step-week aria-pressed="' + (roadmapItem.week === g.desk.weekOf) + '">' + (roadmapItem.week === g.desk.weekOf ? 'On this week' : '+ This week') + '</button>' +
+        '<button type="button" class="wd-button" data-cx="taskDate" data-id="' + esc(s.id) + '">Set a due date</button>' +
+        (g.calendar.events.some(event => event.ref === s.id && ['task','week'].includes(event.kind)) ? '<button type="button" class="wd-button" data-cx="taskCalendar" data-id="' + esc(s.id) + '">Add to calendar</button>' : '') +
+        Object.values(g.money.expenses).filter(line => line.tasks?.includes(s.id)).map(line => '<button type="button" class="wd-button" data-cx="ledgerItem" data-id="' + esc(line.id) + '">' + esc(line.label) + '</button>').join('') + '</div>' : '';
       var finish = stage === 'quote' ? 'Save my quote' : stage === 'order' ? 'Record my order' : stage === 'receive' ? 'It arrived. Add it to my practice' : stage === 'own' ? 'It suits my services' : as.view === 'owned' ? 'That is everything I own' : as.view === 'missing' ? 'Everything essential is handled' : 'I’ve done this';
       var page = swap(body, '<div class="c-pad s-step"><p class="c-eyebrow">Step ' + where.pos + ' of ' + where.total + ' · ' + s.minutes + ' min · ' + esc(dueText(s)) + '</p><h1>' + esc(s.title) + '</h1><p class="c-lead">' + esc(s.how) + '</p>' +
         (state.team.length ? '<div class="s-who" role="group" aria-label="Who is doing this step"><span>Who is doing this?</span>' + ['Me'].concat(state.team).map(function (nm) { var on = nm === 'Me' ? !s.who : s.who === nm; return '<button type="button" class="sp-chip" data-who="' + esc(nm === 'Me' ? '' : nm) + '" aria-pressed="' + on + '">' + esc(nm) + '</button>'; }).join('') + '</div>' : '') +
-        (n && n.state !== 'open' && n.state !== 'waits' ? productStrip(n) : '') + msg + src + asks + view + rec +
+        (n && n.state !== 'open' && n.state !== 'waits' ? productStrip(n) : '') + msg + src + asks + view + rec + taskTools +
         (s.link ? '<a class="c-btn is-quiet s-link" href="' + esc(s.link) + '" target="_blank" rel="noopener noreferrer">' + esc(s.linkLabel) + OUT + '</a>' : '') +
         '<p class="s-then">' + (after2.length ? 'After this: ' + esc(after2[0].title) + (after2.length > 1 ? ', then ' + C.word(after2.length - 1).toLowerCase() + ' more' : '') + '.' : 'This is the last step before your ' + esc(a.name.toLowerCase()) + ' candle.') + '</p></div>' +
         '<footer class="c-foot s-foot"><p class="s-hint" data-hint aria-live="polite"></p><button type="button" class="c-btn" data-finish>' + esc(finish) + '</button><div class="c-foot-links">' + (stage === 'quote' && as.message ? '<button type="button" class="c-text" data-wait>I sent it. Waiting for a reply</button>' : '') + '<button type="button" class="c-text" data-pause>Save and stop for now</button>' + (after2.length ? '<button type="button" class="c-text" data-skip>Do another step first</button>' : '') + '</div></footer>', back);
@@ -729,6 +737,7 @@
       function val(name) { var x = page.querySelector('[name="' + name + '"]'); return x ? x.value.trim() : ''; }
       function amt(name) { var v = val(name).replace(/[$,\s]/g, ''); return v !== '' && /^\d+(\.\d{1,2})?$/.test(v) ? Number(v) : null; }
       function problem() {
+        if (needsAnswer && !val('note')) return 'Add your answer to complete this step.';
         if (stage === 'quote' && amt('quote') === null) return 'Add the total they quoted to finish this step.';
         if (stage === 'order' && amt('paid') === null) return 'Add what you paid. Leave this step open until you have really ordered.';
         if (stage === 'receive' && (!G.isDate(val('receivedOn')) || val('receivedOn') > g.asOf)) return 'Pick the day it arrived, today or earlier.';
@@ -742,6 +751,7 @@
       page.addEventListener('input', function (e) {
         var t = e.target;
         if (t === ta) return mailto();
+        if (singleStep && t.name === 'note') saveDraft();
         // A space's name and monthly total save as she types, without redrawing under her fingers.
         if (t.dataset && t.dataset.sp) { var card = t.closest('[data-space]'), p2 = {}; p2[t.dataset.sp] = t.dataset.sp === 'rent' ? t.value.replace(/[$,\s]/g, '') : t.value; state.guide = G.setSpace(state.guide, card.dataset.space, p2); save(true); return; }
         check();
@@ -752,6 +762,14 @@
         if (t.closest('[data-copy]')) {
           var done = function () { toast('Message copied. Paste it into an email or a contact form.'); };
           if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, function () { ta.select(); toast('Select all and copy.'); }); else { ta.select(); try { document.execCommand('copy'); done(); } catch (err) { toast('Select all and copy.'); } }
+          return;
+        }
+        var weekButton = t.closest('[data-step-week]');
+        if (weekButton && host.canWrite()) {
+          var current = guide(), pinned = current.roadmap.items.find(i => i.id === s.id)?.week === current.desk.weekOf;
+          host.change(p => G.pinStep(p,GK,s.id,pinned ? '' : current.desk.weekOf),true);
+          weekButton.setAttribute('aria-pressed',String(!pinned));
+          weekButton.textContent = pinned ? '+ This week' : 'On this week';
           return;
         }
         var whoBtn = t.closest('[data-who]');

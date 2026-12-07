@@ -17,13 +17,14 @@
     '<label><input type="radio" name="'+esc(name)+'" value="'+esc(id)+'"'+(id===value?' checked':'')+'><span>'+esc(text)+'</span></label>').join('')+'</fieldset>';
 
   /* The follow-up controls on a task: one row per party she is waiting on, then a way to add another. */
+  // A follow-up stays on a task she ticked (ChatGPT, Build 116): its rows show; a new one is only for an open task.
   ui.callbackControl=item=>{
-    if(!item.canFollowUp || item.done || item.state==='skipped')return '';
+    if(item.state==='skipped' || (!item.followUps.length && (!item.canFollowUp || item.done)))return '';
     const rows=item.followUps.map(f=>'<div class="fu-row'+(f.overdue?' is-overdue':'')+'"><p><strong>'+esc(f.targetLabel || 'Follow-up')+'</strong> · '+(f.overdue?'Overdue since ':'Follow up ')+esc(ui.date(f.date))+
       (f.subject?'<br><small>'+esc(f.subject)+'</small>':'')+'</p><div class="fu-controls">'+button('Log reply','callbackReply',f.key)+button('Change date','callbackDate',f.key)+'</div></div>').join('');
     const waiting=new Set(item.followUps.map(f=>f.target));
     const free=item.targets.filter(x=>!waiting.has(x.id));
-    const add=item.targets.length? (free.length?button(item.followUps.length?'Follow up with someone else':'Set follow-up','callbackDate',item.id+'@'):'')
+    const add=item.done?'':item.targets.length? (free.length?button(item.followUps.length?'Follow up with someone else':'Set follow-up','callbackDate',item.id+'@'):'')
       : (item.followUps.length?'':button('Set follow-up','callbackDate',item.id));
     const credited=item.credited.length?'<p class="fu-credit">Already yours: '+esc(item.credited.join(', '))+'</p>':'';
     return '<div class="fu-block">'+rows+credited+(add?'<div class="fu-controls">'+add+'</div>':'')+'</div>';
@@ -35,7 +36,7 @@
   /* Set or move one follow-up. With a key it moves that one; with a task id she picks who she is waiting on. */
   ui.actions.callbackDate=arg=>{
     const {id,target}=split(arg), item=find(id);
-    if(!item?.canFollowUp || !ui.host.canWrite())return;
+    if(!(item?.canFollowUp || item?.followUps.length) || !ui.host.canWrite())return;
     // "<id>@" (nothing after the @) asks for a new follow-up with a party she picks; any other key moves that one.
     const existing=/@$/.test(String(arg))?null:followUpOf(item,target);
     replaceSheet(()=>{
@@ -51,7 +52,7 @@
         '<div class="fu-controls"><button type="button" data-offset="1">Tomorrow</button><button type="button" data-offset="3">In 3 days</button><button type="button" data-offset="7">Next week</button></div>'+
         waits+ui.field('Follow-up date','day',existing?.date || '', 'type="date" required min="'+(existing&&existing.date<today?existing.date:today)+'"'),'Save follow-up',f=>{
           const current=find(id);
-          if(!current?.canFollowUp || current.done || current.state==='skipped')return;
+          if(!(current?.canFollowUp || current?.followUps.length) || (current.done && !existing) || current.state==='skipped')return;
           const to=existing?target:String(f.get('target')||'');
           if(current.targets.length && !existing && !to)return false;
           ui.host.change(p=>{

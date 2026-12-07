@@ -33,6 +33,28 @@ async function check(browser, width, f) {
     await page.reload();
     const nav=id=>page.locator('nav [data-v="'+id+'"]').click();
     await nav('milestone');
+    const tiles=page.locator('.cx-tile');
+    for(const chapter of ['business','digital','vendors']){
+      await page.locator('[data-cx=tile][data-id="'+chapter+'"]').click();
+      assert.equal(await tiles.count(),0);
+      if(chapter==='business'){
+        await page.locator('[data-ms-chapter]').selectOption('digital');
+        assert.equal(await page.locator('[data-ms-chapter]').inputValue(),'digital');
+      }
+      assert(await page.locator('.cx-list .cx-row-main').count()>0);
+      if(chapter==='vendors'){
+        const step=page.locator('.cx-list [data-act=week-item][data-v^="step:"]').first();
+        await step.click();
+        const pin=page.locator('[data-step-week]');
+        await pin.click();
+        assert.equal(await pin.getAttribute('aria-pressed'),'true');
+        await pin.click();
+        assert.equal(await pin.getAttribute('aria-pressed'),'false');
+        await page.locator('.c-layer.is-open button.c-x').first().click();
+      }
+      await page.locator('.cx-back').click();
+    }
+    if(shots && width===375)await page.screenshot({path:path.join(shots,'my-milestone.png')});
     await page.locator('[data-cx=tile][data-id=space]').click();
     const rent='step:space-included';
     const task=id=>page.locator('[data-act=week-item][data-v="'+id+'"]').first().click();
@@ -53,6 +75,8 @@ async function check(browser, width, f) {
     await page.locator('[name=subject]').fill('Ask who pays for Suite A’s sink');
     await page.locator('[name=day]').fill(f.D);
     await page.getByRole('button',{name:'Save follow-up'}).click();
+    await nav('milestone');
+    assert.match(await page.locator('.ms-callbacks').innerText(),/Suite A/);
     await nav('today');await page.reload();
     assert.match(await page.locator('.fu-card').innerText(),/Suite A/);
     const dateControl=page.locator('.th-launch-date');
