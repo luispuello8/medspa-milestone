@@ -68,6 +68,10 @@
       host.refresh();host.toast(add?'Added to This week on Today':'Removed from this week');
     };
     const done=sheet.querySelector('[data-room-done]');
+    if(done){
+      const validate=()=>{done.disabled=!note.value.trim()};
+      validate();note.addEventListener('input',validate);
+    }
     if(done)done.onclick=()=>{
       if(!host.canWrite())return;
       done.disabled=true;
@@ -82,6 +86,8 @@
     if (!full && item.kind==='paperwork') return window.MMConnected.actions.safetyItem(id);
     const guide=!full && host.G.roomTaskGuide(g,id);
     if (guide) return roomDetail(host,g,item,guide);
+    const step=g.areas.find(a=>a.id===item.areaId)?.steps.find(s=>s.id===id);
+    if(!full && step && open(item) && !item.done)return host.openWeekItem(id);
     const next=host.G.addDays(g.desk.weekOf,7), initialWeek=item.week;
     const schedule=open(item)?'<div class="wd-links">'+(item.week===g.desk.weekOf?'':'<button type="button" class="wd-button" data-when="this">This week</button>')+(item.week===next?'':'<button type="button" class="wd-button" data-when="next">Next week</button>')+(item.week?'<button type="button" class="wd-button" data-when="remove">Remove from week</button>':'')+'</div>':'';
     const sheet=host.openSheet(item.title,'<div class="wd-sheet"><small>'+host.esc(item.tileLabel)+'</small><h2>'+host.esc(item.title)+'</h2><p>'+host.esc(item.how || item.why)+'</p>'+

@@ -20,6 +20,9 @@
     button(label, action, id = '', cls = '') {
       return '<button type="button" class="cx-button ' + cls + '" data-cx="' + action + '" data-id="' + ui.esc(id) + '">' + ui.esc(label) + '</button>';
     },
+    readiness(g) {
+      return '<div class="ms-readiness"><span>Launch readiness <strong>'+g.homeJourney.readiness+'/100</strong></span><span>'+g.homeJourney.lit+' of 7 candles lit</span></div>';
+    },
     page: html => '<article class="cx-page">' + html + '</article>',
     sheet(title, body) {
       return host.openSheet(title, '<div class="cx-sheet"><div class="cx-sheet-head"><h2>' + ui.esc(title) + '</h2><button type="button" class="cx-close" aria-label="Close" data-act="close">×</button></div>' + body + '</div>', true);

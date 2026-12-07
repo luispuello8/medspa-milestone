@@ -80,6 +80,7 @@ test('steps credited from Foundation do not start a chapter, and steps that can 
 test('seven of seven only when her roadmap is complete; a chapter is not lit while she waits', () => {
   const all = planned(finished(lockedMenu())), g = guide(all);
   assert.deepEqual([g.homeJourney.lit, g.homeJourney.planningComplete, g.homeJourney.suggested, g.roadmap.complete], [7, true, '', true]);
+  assert.equal(g.homeJourney.readiness,100);
   // The same plan with the supplier application still out: Vendors keeps its ember.
   let p = lockedMenu();
   for (let round = 0; round < 12; round++) {
@@ -204,4 +205,13 @@ test('a receipt outlives the treatment that needed the purchase', () => {
   assert.equal(guide(open).vision.offerings.length, 0);
   assert.deepEqual(receipts(open), ['need:microderm-device=784']);
   assert.equal(guide(open).money.verified.setup.paid, 784);
+});
+
+test('rescheduling a callback preserves earned readiness; pinning alone earns no points', () => {
+  const base=planned(), id='step:sup-apply';
+  assert.equal(J(G.pinStep(base,K,id,D)).readiness,J(base).readiness);
+  const waiting=G.scheduleCallback(base,K,id,D,'Wholesale approval');
+  assert.equal(guide(waiting).roadmap.items.find(i=>i.id===id).state,'waiting');
+  assert.ok(J(waiting).readiness>J(base).readiness);
+  assert.equal(J(G.nudgeCallback(waiting,K,id,D,NEXT_WEEK)).readiness,J(waiting).readiness);
 });

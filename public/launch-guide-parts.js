@@ -2403,7 +2403,10 @@
     if (guide.vision.completionMode === 'editing') review.push('services');
     // A finished menu she unlocked: the flag her unlock leaves, or (a plan from before the flag) a review of these very numbers.
     if (!guide.vision.myMenu?.locked && (c.progress.blanks.menu_reopened === 'yes' || guide.money.review?.paused)) review.push('menu');
-    guide.homeJourney = {chapters, review, lit:chapters.filter(x => x.state === 'lit').length,
+    const planningPoints = planning.reduce((sum, candle) => sum + (candle.state === 'lit' ? (candle.id === 'services' ? 10 : 15) : 0), 0);
+    const launchPoints = guide.tiles.reduce((sum, tile) => sum + (tile.total ? 15 * (tile.done + tile.waiting / 2) / tile.total : 0), 0);
+    const readiness = Math.min(chapters.every(chapter => chapter.state === 'lit') ? 100 : 99, Math.round(planningPoints + launchPoints));
+    guide.homeJourney = {chapters, review, readiness, lit:chapters.filter(x => x.state === 'lit').length,
       planningComplete:!nextPlan, suggested:(nextPlan || nextChapter)?.id || ''};
     /* The candle she is on: the first that is not lit. */
     const focus = t.obj(t.obj(c.k.connect).candleFocus), states = t.obj(focus.states), hints = t.obj(focus.hints);
@@ -3186,7 +3189,7 @@
     const history=g.roadmap.replyLog.slice().reverse().map(e=>({label:e.on+' · '+e.title,text:e.answer}));
     const records=g.comply.filter(r=>r.savedNote || r.status==='na').map(r=>({label:r.title,text:[r.status==='na'?'Doesn’t apply to my setup':r.status==='onfile'?'On file':'To confirm',r.savedNote,r.renews].filter(Boolean).join(' · ')}));
     const choices=g.areas.flatMap(a=>a.decisions.filter(d=>d.chosen).map(d=>({label:d.title,text:[d.chosen.date,d.chosen.label,d.chosen.detail].filter(Boolean).join(' · ')})));
-    return [['Current room and bills',spaces.concat(bills),'Room terms and confirmed bills will appear here.'],
+    return [['Opening plan', [{label:'Launch readiness',text:g.homeJourney.readiness+'/100 · '+g.homeJourney.lit+' of 7 candles lit · '+g.asOf}].concat(spaces,bills),'Room terms and confirmed bills will appear here.'],
       ['Saved decisions',choices.concat(records),'No choices recorded yet.'],['Open follow-ups',unresolved,'No callbacks scheduled.'],['Saved task notes',notes,'No notes saved yet.'],
       ['Decision history',history,'Logged replies will appear here.']].map(([title,rows,empty],index)=>({
         id:'decision-log-'+index,title,blocks:(rows.length?rows:[{label:'',text:empty}]).map(b=>({...b,type:'box'}))}));

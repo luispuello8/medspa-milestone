@@ -29,39 +29,47 @@
   }
   /* A row is two buttons side by side: the step itself (opens it) and the week pill. The box shows state only. */
   function row(item,g,where={}){
-    const on=!!item.week, here=item.week===g.desk.weekOf;
-    const pill=live(item)?'<button type="button" class="cx-week'+(on?' on':'')+'" data-cx="week" data-id="'+esc(item.id)+'" aria-pressed="'+on+'" aria-label="'+esc((on?'On your week. Remove: ':'Add to this week: ')+item.title)+'">'+(here?'✓ On this week':on?'✓ '+esc(ui.host.fmt(item.week,'short')):'+ This week')+'</button>':'';
+    const here=item.week===g.desk.weekOf;
+    const pill=live(item)?'<button type="button" class="cx-week'+(here?' on':'')+'" data-cx="week" data-id="'+esc(item.id)+'" aria-pressed="'+here+'" aria-label="'+esc((here?'On your week. Remove: ':'Add to this week: ')+item.title)+'">'+(here?'✓ On this week':'+ This week')+'</button>':'';
     return '<div class="cx-row"><button type="button" class="cx-row-main" data-act="week-item" data-v="'+esc(item.id)+'"><span class="cx-box'+(item.done?' done':item.state==='waiting'?' waiting':'')+'" aria-hidden="true">'+(item.done?'✓':'')+'</span><span class="cx-row-text"><strong>'+esc(item.title)+'</strong><small>'+esc(helper(item,g,where))+'</small></span></button>'+pill+'</div>';
   }
   const sub=label=>'<h3 class="cx-sub">'+esc(label)+'</h3>';
   function tiles(g){
     return '<div class="cx-tiles">'+g.tiles.map(t=>'<button class="cx-tile'+(t.id===tileId?' selected':'')+'" data-cx="tile" data-id="'+esc(t.id)+'" aria-pressed="'+(t.id===tileId)+'">'+(art[t.id]?'<img src="/images/'+art[t.id]+'" alt="">':'')+'<strong>'+esc(t.label)+'</strong><small>'+(t.state==='empty'?'No steps yet':esc(t.done)+' of '+esc(t.total)+' complete')+'</small><progress max="100" value="'+esc(t.percent)+'"></progress></button>').join('')+'</div>';
   }
+  function followUps(g){
+    const callbacks=g.roadmap.callbacks.filter(i=>!tileId || i.tile===tileId);
+    if(!callbacks.length)return '';
+    const entry=i=>'<div class="ms-callback"><span><strong>'+esc(i.followUp.subject || i.title)+'</strong><small>'+esc(i.tileLabel)+' · '+esc(ui.date(i.followUp.date))+'</small></span>'+button('Log reply','callbackReply',i.id)+'</div>';
+    return '<section class="cx-card ms-callbacks"><h2>Follow up</h2>'+entry(callbacks[0])+
+      (callbacks.length>1?'<details><summary>'+esc(callbacks.length-1)+' more follow-ups</summary>'+callbacks.slice(1).map(entry).join('')+'</details>':'')+'</section>';
+  }
   /* The one list. */
   function list(g){
     const tile=g.tiles.find(t=>t.id===tileId),byId=new Map(g.roadmap.items.map(i=>[i.id,i]));
     const pick=ids=>ids.map(id=>byId.get(id)).filter(Boolean);
     if(tile){
+      const select='<label class="ms-chapter-picker"><span>Chapter</span><select data-ms-chapter>'+g.tiles.map(t=>'<option value="'+esc(t.id)+'"'+(t.id===tile.id?' selected':'')+'>'+esc(t.label)+'</option>').join('')+'</select></label>';
       const open=pick(tile.items).filter(live),grouped=new Set(tile.groups.flatMap(gr=>gr.items));
       const groups=tile.groups.map(gr=>{const rows=pick(gr.items).filter(live);return rows.length?sub(gr.label)+rows.map(i=>row(i,g)).join(''):''}).join('');
       const rest=open.filter(i=>!grouped.has(i.id));
       const count=[tile.open?tile.open+' open':'',tile.waiting?tile.waiting+' waiting':''].filter(Boolean).join(' · ');
-      return '<section class="cx-card cx-list"><button type="button" class="cx-back" data-cx="tile" data-id="">← All recommended</button><h2>'+esc(tile.label)+'</h2>'+
+      return '<section class="cx-card cx-list"><button type="button" class="cx-back" data-cx="tile" data-id="">← All recommended</button>'+select+
         '<p>'+(open.length?esc(count)+' · Tap a row for details':tile.state==='empty'?'Your plan has no steps in this milestone yet.':'Every step in this milestone is done.')+'</p>'+
         groups+(groups&&rest.length?sub('Also in this milestone'):'')+rest.map(i=>row(i,g)).join('')+'</section>';
     }
-    const first=g.recommended[0],few=g.recommended.slice(0,3),shown=showAll?g.recommended:few,waiting=pick(g.roadmap.waiting);
+    const recommendations=g.recommended.filter(i=>!i.followUp),first=recommendations[0],few=recommendations.slice(0,3),shown=showAll?recommendations:few,waiting=pick(g.roadmap.waiting).filter(i=>!i.followUp);
     return '<section class="cx-card cx-list"><h2>Recommended order</h2>'+
       (first?'<p>Why first: '+esc(first.whyFirst||first.why)+'</p>'+shown.map((i,at)=>row(i,g,{all:true,first:at===0})).join('')+
-        (g.recommended.length>few.length?'<button type="button" class="cx-more" data-cx="more" aria-expanded="'+showAll+'">'+(showAll?'Show fewer steps':'Show all recommended steps')+'</button>':''):'<p>No steps to start right now.</p>')+
+        (recommendations.length>few.length?'<button type="button" class="cx-more" data-cx="more" aria-expanded="'+showAll+'">'+(showAll?'Show fewer steps':'Show all recommended steps')+'</button>':''):'<p>No steps to start right now.</p>')+
       (waiting.length?sub('Waiting for a response')+waiting.map(i=>row(i,g,{all:true})).join(''):'')+'</section>';
   }
   const completed=g=>g.completedSteps.length?'<details class="cx-card cx-done"><summary>Completed &amp; credited steps'+(g.foundation.creditedCount?' ('+esc(g.foundation.creditedCount)+' from My Profile)':'')+'</summary>'+g.completedSteps.map(i=>row(i,g,{all:true})).join('')+'</details>':'';
   const quiet=(label,tab)=>'<button type="button" data-cx="tab" data-id="'+tab+'">'+esc(label)+'</button>';
   // No picture header here (the founder, December 3): a phone has little room, and the tab already says where she is.
-  ui.screens.milestone=g=>ui.page('<h1>My Milestone</h1>'+
+  ui.screens.milestone=g=>ui.page('<h1>My Milestone</h1>'+ui.readiness(g)+
     '<div class="cx-segments"><button data-cx="pane" data-id="roadmap" aria-pressed="'+(pane==='roadmap')+'">Launch milestones</button><button data-cx="pane" data-id="safety" aria-pressed="'+(pane==='safety')+'">Service Safety</button></div>'+
-    (pane==='safety'?ui.safety(g):('<details class="cx-card"><summary>01–03 · Your opening plan</summary>'+g.homeJourney.chapters.slice(0,3).map(c=>button(c.n+' '+c.label+(c.state==='lit'?' ✓':''),'homeChapter',c.id)).join('')+'</details>')+tiles(g)+list(g)+completed(g))+'<div class="cx-quiet">'+quiet('Practice profile','practice')+quiet('Milestone journey','journey')+'</div>');
+    (pane==='safety'?ui.safety(g):('<details class="cx-card"><summary>01–03 · Your opening plan</summary>'+g.homeJourney.chapters.slice(0,3).map(c=>button(c.n+' '+c.label+(c.state==='lit'?' ✓':''),'homeChapter',c.id)).join('')+'</details>')+(tileId?'':tiles(g))+followUps(g)+list(g)+completed(g))+'<div class="cx-quiet">'+quiet('Practice profile','practice')+quiet('Milestone journey','journey')+'</div>');
   /* The Launch Blueprint card. It sits on Today, as what her candles lead to. */
   ui.blueprintCard=g=>'<section class="cx-blueprint"><h2>Launch Blueprint</h2><p>'+(g.blueprint.ready?'Your current opening plan is ready.':'Your opening plan so far, including the details still to fill in.')+'</p>'+button('Preview my Blueprint','blueprint')+'</section>';
   ui.openLaunchTile = (id, after) => {
@@ -71,8 +79,14 @@
   ui.actions.pane=id=>{pane=id==='safety'?'safety':'roadmap';ui.host.refresh()};
   ui.actions.tile=id=>{
     tileId=tileId===id?'':id;showAll=false;ui.host.refresh();
-    if(tileId)document.querySelector('.cx-list')?.scrollIntoView({block:'nearest'});
+    const target=tileId?document.querySelector('.cx-back'):document.querySelector('.cx-tile');
+    if(target)target.focus({preventScroll:true});
   };
+  document.addEventListener('change',event=>{
+    if(!event.target.matches('[data-ms-chapter]'))return;
+    tileId=event.target.value;showAll=false;ui.host.refresh();
+    document.querySelector('[data-ms-chapter]')?.focus({preventScroll:true});
+  });
   ui.actions.more=()=>{showAll=!showAll;ui.host.refresh()};
   /* The pill: on her week or off it. The engine owns the week. */
   ui.actions.week=id=>{
@@ -80,7 +94,7 @@
     const g=ui.guide(),item=g.roadmap.items.find(x=>x.id===id);
     // Adding it says so, with Undo (the founder's brief, December 4); taking it off is its own undo.
     if(item&&live(item)){
-      if(item.week)ui.host.change(p=>ui.G.pinStep(p,ui.K,id,''));
+      if(item.week===g.desk.weekOf)ui.host.change(p=>ui.G.pinStep(p,ui.K,id,''));
       else if(ui.undoable)ui.undoable('Added to This week on Today',p=>ui.G.pinStep(p,ui.K,id,g.desk.weekOf));
       else ui.host.change(p=>ui.G.pinStep(p,ui.K,id,g.desk.weekOf));
     }

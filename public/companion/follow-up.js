@@ -3,7 +3,7 @@
   'use strict';
   const {esc,button}=ui;
   const find=id=>ui.guide().roadmap.items.find(i=>i.id===id);
-  ui.callbackControl=item=>item.canFollowUp && !item.done && item.state!=='skipped'
+  ui.callbackControl=item=>(item.followUp || (item.canFollowUp && !item.done)) && item.state!=='skipped'
     ? '<div class="fu-controls">'+button(item.followUp?'Follow up '+ui.date(item.followUp.date):'Set follow-up','callbackDate',item.id)+
       (item.followUp?button('Log reply','callbackReply',item.id):'')+'</div>':'';
   function replaceSheet(open){
@@ -12,7 +12,7 @@
   }
   ui.actions.callbackDate=id=>{
     const item=find(id);
-    if(!item?.canFollowUp || !ui.host.canWrite())return;
+    if(!(item?.canFollowUp || item?.followUp) || !ui.host.canWrite())return;
     replaceSheet(()=>{
       const today=ui.guide().asOf;
       const services=ui.guide().vision.services.filter(s=>s.intent==='open').flatMap(s=>[[s.id,s.name],...s.treatments.filter(t=>t.selected && t.intent==='open').map(t=>[t.id,t.name])]);
@@ -23,7 +23,7 @@
           (item.kind==='step' && !item.done?'<label class="cx-choice"><input type="checkbox" name="submitted"> I placed the order or submitted the request</label>':''):'')+
         ui.field('Follow-up date','day',item.followUp?.date || '', 'type="date" required min="'+today+'"'),'Save follow-up',f=>{
           const current=find(id);
-          if(!current?.canFollowUp || (current.done && !current.followUp) || current.state==='skipped')return;
+          if(!(current?.canFollowUp || current?.followUp) || (current.done && !current.followUp) || current.state==='skipped')return;
           ui.host.change(p=>{
             let next=p;
             if(f.has('days'))next=ui.G.setWaitDays(next,ui.K,id,f.get('days'));
