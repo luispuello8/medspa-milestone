@@ -2,11 +2,27 @@
 (function (ui) {
   'use strict';
   const {esc} = ui;
+  ui.profileMenu = g => {
+    const name = ui.host.firstName().trim();
+    const portrait = ui.host.isSample() ? '<img src="/images/sample-founder.webp" alt="">' :
+      '<span aria-hidden="true">'+(name?esc(Array.from(name)[0].toLocaleUpperCase()):'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a8 8 0 0116 0v2z"/></svg>')+'</span>';
+    return '<details class="th-profile"><summary aria-label="Profile menu">'+portrait+'</summary>'+
+      '<div class="th-profile-list"><button data-cx="foundation">My Profile <small>'+g.foundation.answered+'/'+g.foundation.total+'</small></button>'+
+      '<button data-cx="blueprint" aria-label="Preview your Launch Blueprint">Launch Blueprint <small>PDF</small></button></div></details>';
+  };
+  document.addEventListener('click', event => {
+    for(const menu of document.querySelectorAll('.th-profile[open]')){
+      if(!menu.contains(event.target) || event.target.closest('.th-profile-list button'))menu.open=false;
+    }
+  });
+  document.addEventListener('keydown', event => {
+    const menu=event.target.closest?.('.th-profile[open]');
+    if(menu && event.key==='Escape'){menu.open=false;menu.querySelector('summary').focus();}
+  });
   function statusStrip(g, greeting) {
-    const f = g.foundation;
-    const profile = '<button class="th-name" data-act="planning-profile" title="Edit your planning profile">'+esc(greeting)+'&nbsp;<span aria-hidden="true">›</span></button>';
-    return '<header class="th-strip"><div><a class="th-brand" href="/" aria-label="Medspa Milestone home"><img src="/images/medspa-milestone-header.png" alt=""><span>Medspa Milestone</span></a><h1>'+profile+'</h1>'+
-      '<button type="button" class="th-sample" data-cx="launchGuide">Guide to your plan</button> '+(ui.host.isSample()?'<button class="th-sample" data-act="about">Sample plan</button>':'')+'</div><div class="th-pills">'+(ui.searchButton?ui.searchButton():'')+'<button class="'+(f.answered===f.total?'full':'')+'" data-cx="foundation">Foundation '+f.answered+'/'+f.total+(f.answered===f.total?' ✓':'')+'</button></div></header>';
+    const name = ui.host.firstName().trim();
+    return '<header class="th-strip"><div><a class="th-brand" href="/" aria-label="Medspa Milestone home"><img src="/images/medspa-milestone-header.png" alt=""><span>Medspa Milestone</span></a><h1>'+esc(greeting)+(name?', <em>'+esc(name)+'</em>':'')+'</h1></div>'+
+      '<div class="th-tools">'+(ui.searchButton?ui.searchButton():'')+ui.profileMenu(g)+'</div></header>';
   }
   const staircase = g => ui.homeStairs(g);
   function scheduledRow(item, events) {
@@ -65,6 +81,5 @@
     return '<p class="th-tip">Tap Share → Add to Home Screen. <button data-cx="dismissInstall" aria-label="Dismiss home screen tip">Dismiss</button></p>';
   }
   ui.actions.dismissInstall=()=>{ui.host.keep('install:dismissed',true);ui.host.refresh()};
-  ui.today = (g,greeting) => '<div class="th-home">'+statusStrip(g,greeting)+staircase(g)+schedule(g)+
-    '<section class="th-blueprint '+(g.homeJourney.lit===7?'ready':'')+'"><div><h2>Your Launch Blueprint (PDF)</h2><p>'+(g.homeJourney.lit===7?'Your seven launch chapters are lit':'Auto-builds as your candles light')+'</p>'+installTip(g)+'</div><button data-cx="blueprint" aria-label="Preview your Launch Blueprint">'+(g.homeJourney.lit===7?'Preview your Blueprint →':'Preview →')+'</button></section></div>';
+  ui.today = (g,greeting) => '<div class="th-home">'+statusStrip(g,greeting)+staircase(g)+schedule(g)+installTip(g)+'</div>';
 })(window.MMConnected);

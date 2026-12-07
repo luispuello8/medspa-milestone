@@ -27,7 +27,7 @@ async function check(browser,width,f) {
     const focus=(await page.evaluate(()=>MMCompanionHost.guide())).candleFocus;assert.equal(await page.locator('.cinema-tier.is-current').count(),focus.candle?1:0);
     assert.equal(await page.locator('.cinema-next').count(),0);
     assert.match(await page.locator('.road-intro').innerText(),new RegExp('^'+focus.lit+' of 7 candles lit'));
-    await page.locator('.th-pills [data-cx=foundation]').click();await top().locator('[data-foundation-field="region"]').click();
+    await page.locator('.th-tools summary').click();await page.locator('.th-tools [data-cx=foundation]').click();await top().locator('[data-foundation-field="region"]').click();
     await top().locator('select').selectOption('Rhode Island');await top().getByRole('button',{name:'Save answer'}).click();
     await page.waitForFunction(()=>MMCompanionHost.guide().foundation.answers.region==='Rhode Island');
     await page.reload();assert.equal((await read()).foundation.answers.region,'Rhode Island');
@@ -63,7 +63,7 @@ async function check(browser,width,f) {
     await page.waitForFunction(()=>MMCompanionHost.guide().safety.services[0].habits[0].items[0].done);
     assert.equal(await page.locator('.cx-habit .cx-check.done').count(),1);
     // The Launch Blueprint card lives on Today.
-    await nav('today');await page.getByRole('button',{name:'Preview your Launch Blueprint'}).click();
+    await nav('today');await page.locator('.th-tools summary').click();await page.getByRole('button',{name:'Preview your Launch Blueprint'}).click();
     assert.equal(await top().locator('.cx-paper section').count(),5);
     assert.match(await top().innerText(),/Rhode Island/);
     let down=page.waitForEvent('download');await top().getByRole('button',{name:'Download text'}).click();

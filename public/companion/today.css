@@ -45,3 +45,18 @@ html[data-tab=today] .c-top > :not(#saved){display:none}
 .cx-sheet:has(.lp-guide)>.cx-button.primary{width:100%;min-height:46px;border-radius:99px;background:#703d53;color:#fff9f4;text-align:center}
 
 .tm-done .mm-control-hint{grid-template-columns:minmax(0,1fr) auto}.tm-done .mm-control-hint::before{display:none}
+
+.th-strip > div:first-child {min-width:0}
+.th-home .th-strip h1 {margin:3px 0 0;font:400 clamp(17px,4.8vw,21px)/1.2 system-ui,sans-serif;letter-spacing:-.025em;overflow-wrap:anywhere}
+.th-strip h1 em {color:#734258;font:italic 600 1.06em Georgia,serif}
+.th-tools {display:flex;align-items:center;gap:8px;flex:none}
+.th-tools .ms-open,.th-profile summary {box-sizing:border-box;width:42px;height:42px;border:1px solid #cbb6a8;border-radius:50%;background:#fbf7f0;display:grid;place-items:center;cursor:pointer}
+.th-profile {position:relative;color:#442d36}
+.th-profile summary {list-style:none;overflow:hidden;background:#efe1df;font:600 18px Georgia,serif}
+.th-profile summary::-webkit-details-marker {display:none}
+.th-profile summary img {width:100%;height:100%;object-fit:cover}
+.th-profile-list {position:absolute;z-index:20;right:0;top:calc(100% + 6px);width:205px;padding:4px 9px;border:1px solid #d8c8bb;border-radius:12px;background:#fffaf3;box-shadow:0 6px 18px #442d3624}
+.th-profile-list button {width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;padding:7px;background:transparent;border:0;color:inherit;font:600 16px Georgia,serif;cursor:pointer}
+.th-profile-list button + button {border-top:1px solid #e8dcd4}
+.th-profile-list small {padding:3px 6px;border-radius:6px;font:600 11px system-ui;background:#e7eadf}
+.th-profile-list button:last-child small {background:#f2e1e4}
