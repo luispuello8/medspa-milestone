@@ -76,7 +76,8 @@ async function swapWalk(browser, width, f, seen) {
     assert.match(card, /Check Circadia delivery/);
     assert.match(card, /Mark received/); assert.match(card, /Still waiting/);
     await page.aboveNav(page.locator('.tc-actions'));
-    assert.match(await page.text(page.locator('.th-ember-line')), /unbox your Circadia order/, 'Ember speaks about the card she is looking at (Build 121)');
+    await page.card().locator('.tc-ember-note summary').click();
+    assert.match(await page.text(page.card().locator('.tc-ember-note p')), /unbox your Circadia order/, 'Ember speaks about the card she is looking at (Build 121)');
     await page.noOverflow();
     say('Before: ' + card);
     if (shots && width === 375) await page.screenshot({path: path.join(shots, 'today-swap-1-before-375.png')});
@@ -106,7 +107,7 @@ async function swapWalk(browser, width, f, seen) {
     assert.match(card, /Suite B/);
     assert.match(card, /Open questions/);
     assert.match(card, /Suite B added to Today Undo/);
-    assert.match(await page.text(page.locator('.th-ember-line')), /Your Circadia delivery is still on the calendar/);
+    assert.match(await page.text(page.card().locator('.tc-done small')), /Your Circadia delivery is still on the calendar/);
     await page.locator('[data-cx=todayUndo]').click();
     await page.waitForTimeout(200);
     assert.match(await page.text(page.card()), /Check Circadia delivery/, 'Undo puts the delivery back in slot 2');
@@ -117,7 +118,7 @@ async function swapWalk(browser, width, f, seen) {
     await page.locator('.c-layer.is-open .tc-option').filter({hasText: 'Suite B'}).filter({hasText: 'Ask what the rent includes'}).click();
     await page.waitForTimeout(350);
     await page.aboveNav(page.locator('.tc-actions'));
-    say('After: ' + (await page.text(page.card())) + ' · Ember: ' + (await page.text(page.locator('.th-ember-line'))));
+    say('After: ' + (await page.text(page.card())) + ' · Ember: ' + (await page.text(page.card().locator('.tc-done small'))));
     if (shots && width === 375) await page.screenshot({path: path.join(shots, 'today-swap-3-after-375.png')});
     const after = await page.g();
     assert.equal(after.homeJourney.readiness, before.homeJourney.readiness, 'readiness');
@@ -160,6 +161,7 @@ async function homeDrawers(browser,width,f) {
   const shot=async name=>{if(shots)await page.screenshot({path:path.join(shots,name+'-'+width+'.png')});};
   try {
     await page.locator('[data-cx=todaySafety]').click();
+    await top().locator('summary').filter({hasText:/today.s safety checks/i}).click();
     assert.match(await top().innerText(),/Seal My Menu/);await close();
     await page.locator('nav [data-v=myMenu]').click();
     await page.locator('[data-tm="menu-done"],[data-v-action="menu-done"]').last().click();
@@ -168,6 +170,7 @@ async function homeDrawers(browser,width,f) {
     await page.reload();await page.locator('nav [data-v=today]').click();await page.toSlot(2);
     await shot('today');await page.locator('[data-cx=todaySafety]').click();
     assert(!/sharps|needle/i.test(await top().innerText()));
+    await top().locator('summary').filter({hasText:/today.s safety checks/i}).click();
     await top().locator('[data-cx=todayRule]').first().click();await close();
     await page.locator('[data-cx=todayWeek]').click();
     assert.equal(await top().locator('h3').count(),8);
@@ -204,6 +207,7 @@ async function homeDrawers(browser,width,f) {
     await page.locator('[data-v-action="menu-done"]').last().click();await page.waitForTimeout(350);
     await page.reload();await page.locator('nav [data-v=today]').click();
     await page.locator('[data-cx=todaySafety]').click();
+    await top().locator('summary').filter({hasText:/today.s safety checks/i}).click();
     assert.match(await top().innerText(),/sharps/i);assert(!/syringe/i.test(await top().innerText()));
     assert.deepEqual(page.errors,[]);
   } finally {await page.close();}

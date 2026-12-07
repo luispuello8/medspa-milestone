@@ -341,3 +341,21 @@ html[data-tab=today],html[data-tab=today] body{background:#FAF5F0}
   .th-home .th-mast .th-periods button {padding-inline:7px}
   .th-home .tj-facts>span,.th-home .tj-facts>button {padding-inline:8px}
 }
+
+/* A task carries its own guidance. The summary stays quiet until opened. */
+.th-home .tc-ember-note {margin:0;color:#665451;font-size:13px;line-height:1.5}
+.th-home .tc-ember-note summary {
+  width:fit-content;max-width:100%;min-height:44px;display:flex;align-items:center;
+  gap:6px;list-style:none;cursor:pointer;color:#684a50;font-weight:550;
+}
+.tc-ember-note summary::-webkit-details-marker {display:none}
+.tc-ember-note summary img {width:20px;height:20px;object-fit:contain}
+.tc-ember-note summary::after {
+  content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+  transform:translateY(-1px) rotate(45deg);margin-inline:2px;
+}
+.tc-ember-note[open] summary::after {transform:translateY(2px) rotate(225deg)}
+.tc-ember-note summary:focus-visible {outline:2px solid #854358;outline-offset:2px;border-radius:4px}
+.th-home .tc-ember-note p {margin:0 0 6px 26px;max-width:53ch;color:inherit;font:inherit;overflow-wrap:anywhere}
+.th-home .tc-card:has(>.tc-ember-note) {padding-bottom:4px}
+.tc-done small {display:block;flex-basis:100%;font-size:13px}

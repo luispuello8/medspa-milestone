@@ -1956,3 +1956,7 @@ Browser regression: tests/browser/task-safety-money.cjs enters a provider in My 
 ## Build 130 · Compact home menu
 
 Today and Journey share the navigation row with the staircase mark, Search and Profile. Both views show the greeting and launch date under the row. Candles, readiness and timing use their existing guide values. Shared companion.html was updated for asset versioning and released. The header change requires no engine work.
+
+## Build 131 · Ember guidance inside the Today card
+
+The featured task follows the greeting and date. Its existing explanation is available beneath the primary action in a keyboard-accessible disclosure. Delivery, overdue and follow-up status stay visible when the note is closed. A swapped-away item's reminder sits with the Undo confirmation. The Journey summary keeps its existing presentation. Shared companion.html was released after updating the two home asset URLs.
