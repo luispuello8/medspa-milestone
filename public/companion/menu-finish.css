@@ -62,6 +62,62 @@
 .vf-wrap.vf-complete,.tm-menu.tm-bound.tm-done{padding-top:12px}
 .vf-complete .vf-cover{box-sizing:border-box;min-height:clamp(150px,calc(50svh - 78px),480px);display:flex;flex-direction:column;justify-content:center}
 .tm-done.tm-bound .tm-sheet{padding-top:clamp(24px,3vw,30px)}
+
+/* The locked menu leads with a short summary above the treatment list. */
+.tm-bound .tm-opening-summary {
+  display:grid;
+  gap:6px;
+  margin:0 0 10px;
+  padding:10px 12px;
+  border-radius:12px;
+  overflow-wrap:anywhere;
+}
+.tm-bound .tm-opening-summary h2 {
+  margin:0;
+  font-size:18px;
+  line-height:1.2;
+}
+.tm-bound .tm-opening-summary p:not(.c-eyebrow) {
+  margin:0;
+  font-size:13px;
+  line-height:1.35;
+}
+.tm-opening-summary .ml-budget-pair {
+  margin:0;
+  gap:8px;
+}
+.tm-opening-summary .ml-budget-pair button {
+  display:flex;
+  align-content:center;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:2px 5px;
+  min-height:44px;
+  padding:5px 8px;
+  border-radius:7px;
+  line-height:1.2;
+}
+.tm-opening-summary .ml-budget-pair small,
+.tm-opening-summary .ml-budget-pair span {font-size:12px}
+.tm-opening-summary .ml-budget-pair strong {font:600 14px/1.2 var(--sans, sans-serif)}
+.tm-opening-summary .ml-budget-pair span {flex-basis:100%}
+.tm-opening-summary .cx-button {
+  justify-self:start;
+  min-height:44px;
+  margin:0;
+  padding:6px 12px;
+}
+@media (min-width:360px) {
+  .tm-bound .tm-opening-summary {grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+  .tm-opening-summary h2,.tm-opening-summary p {grid-column:1 / -1}
+  .tm-opening-summary .cx-button {align-self:stretch;justify-self:stretch}
+}
+@media (min-width:640px) {
+  .tm-bound .tm-opening-summary {grid-template-columns:minmax(0,1fr) auto}
+}
+@media print {
+  .tm-bound .tm-opening-summary {display:none}
+}
 .tm-done .tm-sheet .tm-plate{padding:0;text-align:center}
 .tm-done .tm-sheet .tm-plate-sub{margin-top:5px}
 .vf-unlock-row{display:grid;justify-items:center;position:relative;margin:0 auto 16px}

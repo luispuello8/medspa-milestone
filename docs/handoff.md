@@ -1,5 +1,12 @@
 # Handoff log
 
+## Compact opening menu summary
+
+Branch `chatgpt/compact-opening-menu`, based on test Build 110. The locked My Menu summary uses one heading and three direct Money controls.
+On a 375 × 812 browser with the same $120 facial and estimated skincare, the card measured 170 px high, down from 332 px. [Phone preview](builds/111/compact-opening-menu.png)
+The opening, monthly and Profits controls opened their intended panes at 320, 375 and 1280 px. Each target measured at least 44 px tall.
+All 668 unit tests passed, along with guide and release checks. Shared companion assets are released for review.
+
 ## Build 110 · Claude: Profits sliders per treatment (engine 1.8.19)
 
 The founder, December 6: "profits needs mixed sliders for different features, we need amazing sliders for patients for hydro facial, microneedling etc and then profits, cuz then you get a true sense". E-78.
