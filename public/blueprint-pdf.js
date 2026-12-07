@@ -1,6 +1,6 @@
 /* Build a paginated, selectable document from the same blueprint shown on screen. */
 (function(root){
-  function build(guide,asOf){
+  function build(guide,asOf,privatePages){
     const b=guide.blueprint, studio=guide.practiceName||'My practice';
     const owned=guide.foundation.owned.map(x=>x.title);
     const money=guide.money.verified;
@@ -14,6 +14,7 @@
       if(!i)owned.forEach(name=>blocks.push({text:name+' · Owned · No cost needed'}));
       return {id:'section'+i,kicker:studio,title:s.title,intro:i===0?[guide.roleWord,guide.foundation.answers.region,guide.openingDate?'Target '+guide.openingDate:'Opening date to confirm',b.asOfLabel].filter(Boolean).join(' · '):undefined,blocks};
     });
+    if(Array.isArray(privatePages))pages.push(...privatePages);
     if(unresolved.length)pages.push({id:'safety',kicker:studio,title:'Service Safety',blocks:unresolved.map(s=>({type:'box',label:s.title,text:s.scope?'To confirm with state board':'To confirm'}))});
     pages.at(-1).blocks.push({type:'box',label:'About these figures',text:'Estimates reflect your selections as of '+(b.asOfLabel||asOf)+'. '+b.disclaimer});
     return root.MMPdf.buildGuide({title:studio+' · Launch Blueprint',owner:studio,documentLabel:'Launch Blueprint',footerNote:'Estimates reflect your selections as of '+b.asOfLabel+'.',pages});

@@ -1,5 +1,10 @@
 # Handoff log
 
+## Build 116 candidate · connected follow-ups
+
+Based on Build 115. Existing chapter IDs and task ownership persist. Today prioritizes the due callback, shows the calendar below it, and folds the original seven-candle journey. Per-suite quotes feed existing Money lines when selected. Profile offers a private Decision Log PDF; private pages are appended to local Blueprint downloads only. Tests include callback-log.test.mjs and browser/callback-log.cjs. Review remaining cross-chapter guidance, historical decision revisions and conflicts with manually confirmed figures before extending the rollout.
+
+
 ## Build 115 · Claude: Space & Room questions from one connected plan (engine 1.8.22)
 
 The founder, December 6, asked to make the engine useful inside the task and to keep the plan connected: answer once; "+ This week", completion and a confirmed cost are separate. PR 75 (ChatGPT, Build 114) is merged and live. Its `G.roomTaskGuide` moved out of the core into a part, `engine/parts/room.js`, which gives `guide.room` for all six Space & Room steps with the same sheet shape (`heading`, `picks`, `questions`, `related`, `note`, `noteLabel`, plus `next`). The approved sheet, rows and tiles are unchanged.

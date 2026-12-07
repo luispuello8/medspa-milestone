@@ -296,6 +296,11 @@
       // Numbers she already gave elsewhere in the app stand until she writes one here, so she is never asked twice.
       // Each of these is an amount a month, whatever the bill's own rhythm is: `perMonth` says so.
       if (id === 'cost:rent' && picked && typeof picked.rent === 'number') return { amount: picked.rent, evidence: 'quote', note: 'from-chosen-space', perMonth: true };
+      if(id==='cost:laundry' && picked){
+        if(picked.laundry==='included')return {amount:0,evidence:'quote',note:'included-in-rent',perMonth:true};
+        if(picked.laundry==='monthly' && picked.laundryRate!=null)return {amount:picked.laundryRate,evidence:'quote',note:'from-chosen-space',perMonth:true};
+        if(picked.laundry==='load' && picked.laundryRate!=null && picked.loadsPerMonth!=null)return {amount:Math.round(picked.laundryRate*100)*picked.loadsPerMonth/100,evidence:'allowance',note:'estimated-from-loads',perMonth:true};
+      }
       const key = id === 'cost:rent' ? 'rent' : id === 'cost:insurance' ? 'insurance' : id === 'cost:other-monthly' ? 'other' : '';
       const value = key ? t.amount(sim[key]) : null;
       return value !== null && value > 0 ? { amount: value, evidence: 'allowance', note: 'from-earlier-entry', perMonth: true } : null;
@@ -1045,6 +1050,15 @@
       if (Object.keys(kept).length) waits[id] = kept;
     });
     Object.keys(t.obj(r.dates)).slice(0, 80).forEach(id => { if (/^(dec|comp):/.test(id) && ITEM_ID.test(id) && t.isDate(r.dates[id])) dates[id] = r.dates[id]; });
+    const callbacks = {};
+    for (const [id,value] of Object.entries(t.obj(r.callbacks)).slice(0,200)) {
+      if (!ITEM_ID.test(id) || !t.isDate(value?.date)) continue;
+      callbacks[id]={date:value.date, subject:t.words(value.subject,120)};
+    }
+    if (Object.keys(callbacks).length) out.callbacks=callbacks;
+    const history=t.arr(r.replyLog).filter(e=>ITEM_ID.test(e?.id) && t.isDate(e.on) && t.words(e.answer,300))
+      .slice(-250).map(e=>({id:e.id,on:e.on,answer:t.words(e.answer,300)}));
+    if(history.length) out.replyLog=history;
     if (Object.keys(desk).length) out.desk = desk;
     if (Object.keys(waits).length) out.waits = waits;
     if (Object.keys(dates).length) out.dates = dates;
@@ -1155,6 +1169,13 @@
           expectedBy: startedOn && toldDays ? t.addDays(startedOn, toldDays) : '', label: fill(copy.waitingOn, { party: lower(def.wait.party) }) };
         if (item.state === 'open' && item.wait.state === 'waiting') item.state = 'waiting';
       }
+      item.canFollowUp=!!def.wait || ['step:space-included','step:space-landlord','step:space-review','step:space-zoning','step:sup-terms'].includes(item.id);
+      const callback=slice.callbacks?.[item.id];
+      if(callback && item.canFollowUp && !item.done && item.state!=='skipped') {
+        item.followUp=callback;
+        item.wait=Object.assign({},item.wait,{state:'waiting',label:'Waiting for a reply'});
+        item.state='waiting';
+      }
       items.push(item); byId[item.id] = item;
     };
     t.arr(guide.areas).forEach(a => {
@@ -1252,6 +1273,8 @@
     guide.roadmap = { items: items, counts: all, complete: all.total > 0 && all.open === 0, empty: all.total === 0,
       phases: t.arr(cfg.phases).map(p => { const list = items.filter(i => i.phase === p.id); return Object.assign({ id: p.id, label: p.label, items: show(list) }, count(list)); }),
       waiting: items.filter(i => i.state === 'waiting').map(i => i.id) };
+    guide.roadmap.callbacks=items.filter(i=>i.followUp).sort((a,b)=>a.followUp.date.localeCompare(b.followUp.date));
+    guide.roadmap.replyLog=t.arr(slice.replyLog).map(e=>({...e,title:byId[e.id]?.title || (stepDef[e.id]||compDef[e.id]||decDef[e.id])?.title || e.id}));
     guide.recommended = ranked;
     guide.completedSteps = items.filter(i => i.done).sort((a, b) => (a.completedOn < b.completedOn ? 1 : a.completedOn > b.completedOn ? -1 : 0));
 
@@ -1288,6 +1311,25 @@
     /* Put one item on a week of her desk: G.pinStep(plan, K, itemId, weekOf). `weekOf` is any day of that week.
        An empty week takes it off her desk; the item stays on her roadmap. A pin is a plan, never a lock, and it does
        not start a wait. */
+    scheduleCallback(ctx,id,date,subject) {
+      if(!known(ctx,id) || !ctx.tools.isDate(date))return;
+      (ctx.slice.callbacks ||= {})[id]={date,subject:ctx.tools.words(subject,120)};
+    },
+    recordSuiteTerms(ctx,suiteId,values,on,summary) {
+      if(!/^s[1-4]$/.test(suiteId) || !ctx.tools.isDate(on))return;
+      const next=G.setSpace(ctx.plan,suiteId,values);
+      if(!next.spaces.some(s=>s.id===suiteId))return;
+      if(JSON.stringify(next.spaces)===JSON.stringify(ctx.plan.spaces))return;
+      ctx.plan.spaces=next.spaces;
+      (ctx.slice.replyLog ||= []).push({id:'step:space-included',on,answer:ctx.tools.words(summary,300)});
+    },
+    logCallbackReply(ctx,id,on,answer) {
+      if(!known(ctx,id) || !ctx.slice.callbacks?.[id] || !ctx.tools.isDate(on))return;
+      const text=ctx.tools.words(answer,300);
+      if(!text)return;
+      (ctx.slice.replyLog ||= []).push({id,on,answer:text});
+      delete ctx.slice.callbacks[id];
+    },
     pinStep(ctx, id, weekOf) {
       const t = ctx.tools, desk = ctx.slice.desk || (ctx.slice.desk = {});
       if (!known(ctx, id)) return;
@@ -1341,6 +1383,11 @@
     id: 'roadmap',
     needs: ['ledger'],
     gives: ['roadmap', 'tiles', 'recommended', 'completedSteps', 'feasibility'],
+    share(slice) {
+      const shared={...slice}; delete shared.replyLog;
+      if(shared.callbacks) shared.callbacks=Object.fromEntries(Object.entries(shared.callbacks).map(([id,c])=>[id,{date:c.date}]));
+      return shared;
+    },
     clean: clean, validate: validate, read: read, commands: commands
   });
 });
@@ -2449,6 +2496,7 @@
     const add = (uid, ref, kind, date, title, note, end) => events.push({ uid: uid.replace(/[^A-Za-z0-9:.-]/g, '') + HOST, ref: ref, kind: kind, date: date, end: end || date, title: title, note: note || '' });
     t.arr(t.obj(guide.roadmap).items).forEach(i => {
       if (i.state !== 'open' && i.state !== 'waiting') return;
+      if (i.followUp) add(i.id+'-callback',i.id,'callback',i.followUp.date,'Follow up: '+i.title,'');
       if (i.due) add(i.id, i.id, 'task', i.due, i.title, i.state === 'waiting' ? i.wait.label : i.how);
       else if (i.week) add(i.id, i.id, 'week', i.week, 'This week: ' + i.title, i.state === 'waiting' ? i.wait.label : i.how, t.addDays(i.week, 6));
       if (i.wait && i.wait.expectedBy) add(i.id + '-wait', i.id, 'wait', i.wait.expectedBy, 'Check on: ' + i.title, i.wait.label);
@@ -2995,12 +3043,29 @@
     return tasks && Object.prototype.hasOwnProperty.call(tasks, id) ? tasks[id] : null;
   }
 
+  function decisionLogPages(g){
+    const spaces=g.spaces.items.map(s=>({label:(s.name||'Space '+s.id.slice(1))+(s.picked?' · Chosen':''),text:
+      [s.rent===null?'Rent still to confirm':'$'+s.rent+' per month',
+      s.laundry==='included'?'Laundry included in rent':s.laundry==='monthly'||s.laundry==='load'?'Laundry: '+(s.laundryRate===null?'rate pending':'$'+s.laundryRate+(s.laundry==='load'?' per load':' per month')):s.laundry==='offsite'?'No on-site laundry':'',
+      s.sinkCost==='landlord'?'Sink installation covered by landlord':s.sinkCost==='founder'?'Founder covers sink installation':s.sinkCost==='existing'?'Sink already installed':'',s.termsOn?'Saved '+s.termsOn:'',s.note].filter(Boolean).join(' · ')}));
+    const bills=g.money.verified.monthly.groups.flatMap(group=>group.lines).filter(l=>['quote','paid'].includes(l.evidence))
+      .map(l=>({label:l.label,text:'$'+l.amount+' · '+l.evidence}));
+    const unresolved=g.roadmap.callbacks.map(i=>({label:i.followUp.subject||i.title,text:'Follow up '+i.followUp.date+' · '+i.tileLabel}));
+    const notes=g.areas.flatMap(a=>a.steps.filter(s=>s.note).map(s=>({label:s.title,text:s.note})));
+    const history=g.roadmap.replyLog.slice().reverse().map(e=>({label:e.on+' · '+e.title,text:e.answer}));
+    const choices=g.areas.flatMap(a=>a.decisions.filter(d=>d.chosen).map(d=>({label:d.title,text:d.options.find(o=>o.id===d.chosen.option)?.label || d.chosen.other || 'Choice recorded'})));
+    return [['Current room and bills',spaces.concat(bills),'Room terms and confirmed bills will appear here.'],
+      ['Saved decisions',choices,'No choices recorded yet.'],['Open follow-ups',unresolved,'No callbacks scheduled.'],['Saved task notes',notes,'No notes saved yet.'],
+      ['Decision history',history,'Logged replies will appear here.']].map(([title,rows,empty],index)=>({
+        id:'decision-log-'+index,title,blocks:(rows.length?rows:[{label:'',text:empty}]).map(b=>({...b,type:'box'}))}));
+  }
+
   G.extend({
     id: 'room',
     needs: ['ledger', 'roadmap'],
     gives: ['room'],
     read: read,
-    functions: { roomTaskGuide: roomTaskGuide }
+    functions: { roomTaskGuide: roomTaskGuide, decisionLogPages: decisionLogPages }
   });
 });
 })(typeof globalThis === 'object' ? globalThis : this);

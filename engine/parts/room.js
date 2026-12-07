@@ -165,11 +165,28 @@
     return tasks && Object.prototype.hasOwnProperty.call(tasks, id) ? tasks[id] : null;
   }
 
+  function decisionLogPages(g){
+    const spaces=g.spaces.items.map(s=>({label:(s.name||'Space '+s.id.slice(1))+(s.picked?' · Chosen':''),text:
+      [s.rent===null?'Rent still to confirm':'$'+s.rent+' per month',
+      s.laundry==='included'?'Laundry included in rent':s.laundry==='monthly'||s.laundry==='load'?'Laundry: '+(s.laundryRate===null?'rate pending':'$'+s.laundryRate+(s.laundry==='load'?' per load':' per month')):s.laundry==='offsite'?'No on-site laundry':'',
+      s.sinkCost==='landlord'?'Sink installation covered by landlord':s.sinkCost==='founder'?'Founder covers sink installation':s.sinkCost==='existing'?'Sink already installed':'',s.termsOn?'Saved '+s.termsOn:'',s.note].filter(Boolean).join(' · ')}));
+    const bills=g.money.verified.monthly.groups.flatMap(group=>group.lines).filter(l=>['quote','paid'].includes(l.evidence))
+      .map(l=>({label:l.label,text:'$'+l.amount+' · '+l.evidence}));
+    const unresolved=g.roadmap.callbacks.map(i=>({label:i.followUp.subject||i.title,text:'Follow up '+i.followUp.date+' · '+i.tileLabel}));
+    const notes=g.areas.flatMap(a=>a.steps.filter(s=>s.note).map(s=>({label:s.title,text:s.note})));
+    const history=g.roadmap.replyLog.slice().reverse().map(e=>({label:e.on+' · '+e.title,text:e.answer}));
+    const choices=g.areas.flatMap(a=>a.decisions.filter(d=>d.chosen).map(d=>({label:d.title,text:d.options.find(o=>o.id===d.chosen.option)?.label || d.chosen.other || 'Choice recorded'})));
+    return [['Current room and bills',spaces.concat(bills),'Room terms and confirmed bills will appear here.'],
+      ['Saved decisions',choices,'No choices recorded yet.'],['Open follow-ups',unresolved,'No callbacks scheduled.'],['Saved task notes',notes,'No notes saved yet.'],
+      ['Decision history',history,'Logged replies will appear here.']].map(([title,rows,empty],index)=>({
+        id:'decision-log-'+index,title,blocks:(rows.length?rows:[{label:'',text:empty}]).map(b=>({...b,type:'box'}))}));
+  }
+
   G.extend({
     id: 'room',
     needs: ['ledger', 'roadmap'],
     gives: ['room'],
     read: read,
-    functions: { roomTaskGuide: roomTaskGuide }
+    functions: { roomTaskGuide: roomTaskGuide, decisionLogPages: decisionLogPages }
   });
 });

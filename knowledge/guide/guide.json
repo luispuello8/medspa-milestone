@@ -1642,6 +1642,7 @@
     },
     {
       "id": "step:sup-order",
+      "group": "orders",
       "title": "Place a small first order",
       "minutes": 20,
       "how": "Start small. Reorder once clients come.",
@@ -1662,6 +1663,7 @@
     },
     {
       "id": "step:room-measure",
+      "group": "location",
       "title": "Measure the room",
       "minutes": 15,
       "how": "Width, length, and where the door and sink are.",
@@ -1785,8 +1787,8 @@
         ]
       },
       "why": "You run the whole visit once before a client does.",
-      "tile": "space",
-      "group": "room",
+      "tile": "digital",
+      "group": "rehearsal",
       "phase": "opening-week",
       "after": [
         "step:booking-test"
@@ -1794,6 +1796,7 @@
     },
     {
       "id": "step:open-soft",
+      "group": "rehearsal",
       "title": "Pick a quiet first day",
       "minutes": 5,
       "how": "A few friendly clients before the big announcement.",
@@ -1810,6 +1813,7 @@
     },
     {
       "id": "step:open-announce",
+      "group": "rehearsal",
       "title": "Tell people you are open",
       "minutes": 20,
       "how": "One post, one email, your booking link.",
@@ -1980,6 +1984,7 @@
     },
     {
       "id": "step:sup-receive",
+      "group": "orders",
       "title": "Receive and check your first order",
       "minutes": 15,
       "how": "Record it once it has arrived. It then moves into your practice.",
@@ -2196,6 +2201,7 @@
     },
     {
       "id": "comp:pro-liability",
+      "group": "coverage",
       "title": "Professional liability insurance",
       "kind": "insurance",
       "renews": true,
@@ -2220,6 +2226,7 @@
     },
     {
       "id": "comp:business-liability",
+      "group": "coverage",
       "title": "Business liability insurance",
       "kind": "insurance",
       "renews": true,
@@ -2240,6 +2247,7 @@
     },
     {
       "id": "comp:business-license",
+      "group": "coverage",
       "title": "Local business license",
       "kind": "registration",
       "renews": true,
@@ -4066,7 +4074,14 @@
           "id": "room",
           "tile": "space",
           "label": "Treatment room gear"
-        }
+        },
+        {"id": "setup", "tile": "business", "label": "Business setup"},
+        {"id": "coverage", "tile": "business", "label": "Insurance & licenses"},
+        {"id": "booking", "tile": "digital", "label": "Booking & payments"},
+        {"id": "presence", "tile": "digital", "label": "Your booking page"},
+        {"id": "accounts", "tile": "vendors", "label": "Supplier accounts & terms"},
+        {"id": "orders", "tile": "vendors", "label": "Opening orders"},
+        {"id": "rehearsal", "tile": "digital", "label": "Opening rehearsal"}
       ],
       "phases": [
         {
@@ -4084,7 +4099,8 @@
       },
       "areaGroup": {
         "space": "location",
-        "room": "room"
+        "room": "room",
+        "business": "setup", "digital": "booking", "branding": "presence", "suppliers": "accounts"
       },
       "quickMinutes": 15,
       "deskSize": 3,

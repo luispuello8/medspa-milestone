@@ -184,3 +184,5 @@ The locked service vision is one framed summary of the practitioner’s actual s
 Today shows seven launch chapters through two four-pillar views. Business connects both views. The weekly card holds assigned tasks and the Blueprint celebrates a completed launch plan. See [the shared Sprint 1 plan](docs/today-sprint-1.md).
 
 In My Milestone, opening a Space & Room task shows guidance for the opening menu. The weekly action stays on the row. Today reopens the same task and its local answers.
+
+Today puts due external follow-ups first with Ember and a compact calendar. My Milestone keeps stable task identities. Profile collects saved terms, open callbacks and a dated decision log with a local PDF download.

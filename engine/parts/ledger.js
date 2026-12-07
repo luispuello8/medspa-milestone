@@ -288,6 +288,11 @@
       // Numbers she already gave elsewhere in the app stand until she writes one here, so she is never asked twice.
       // Each of these is an amount a month, whatever the bill's own rhythm is: `perMonth` says so.
       if (id === 'cost:rent' && picked && typeof picked.rent === 'number') return { amount: picked.rent, evidence: 'quote', note: 'from-chosen-space', perMonth: true };
+      if(id==='cost:laundry' && picked){
+        if(picked.laundry==='included')return {amount:0,evidence:'quote',note:'included-in-rent',perMonth:true};
+        if(picked.laundry==='monthly' && picked.laundryRate!=null)return {amount:picked.laundryRate,evidence:'quote',note:'from-chosen-space',perMonth:true};
+        if(picked.laundry==='load' && picked.laundryRate!=null && picked.loadsPerMonth!=null)return {amount:Math.round(picked.laundryRate*100)*picked.loadsPerMonth/100,evidence:'allowance',note:'estimated-from-loads',perMonth:true};
+      }
       const key = id === 'cost:rent' ? 'rent' : id === 'cost:insurance' ? 'insurance' : id === 'cost:other-monthly' ? 'other' : '';
       const value = key ? t.amount(sim[key]) : null;
       return value !== null && value > 0 ? { amount: value, evidence: 'allowance', note: 'from-earlier-entry', perMonth: true } : null;
