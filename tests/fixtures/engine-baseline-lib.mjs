@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
    that is new: never to hide a field whose value changed. */
 export const NEW_IN_1_7_5 = ['version', 'outside', 'estimate', 'estimatedOn', 'planning', 'reconcile', 'estimated', 'estimates', 'estimatedOutside', 'estimatesOutside', 'unplanned', 'leftAfterEstimates', 'unknown', 'kinds', 'planId',
   // Added by 1.7.6, the plan format safeguard: the engine's own level, and whether the plan is newer than it.
-  'format', 'newerPlan',
+  'format', 'newerPlan', 'openingInventory',
   // Added by 1.7.8, how receipts, orders at list and source-verified prices contribute to the existing total.
   'actualPaid', 'ordersAtList', 'verifiedListed', 'listedToCheck',
   // Added by 1.7.12 (register E-22): a lease says so in a field, and which services are medical lives with the services.

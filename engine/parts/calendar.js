@@ -42,7 +42,7 @@
   function read(c, guide, t) {
     const events = [];
     const add = (uid, ref, kind, date, title, note, end) => events.push({ uid: uid.replace(/[^A-Za-z0-9:.-]/g, '') + HOST, ref: ref, kind: kind, date: date, end: end || date, title: title, note: note || '' });
-    t.arr(t.obj(guide.roadmap).items).forEach(i => {
+    t.arr(t.obj(guide.roadmap).items).concat(t.arr(t.obj(guide.roadmap).records)).forEach(i => {
       // One event per follow-up, for good: its uid is the task and the party, so Suite B's callback is never
       // Suite A's event moved. A follow-up kept before parties existed keeps the uid it had. A finished task keeps
       // its follow-up event until the reply is logged (an order placed, its delivery still owed).

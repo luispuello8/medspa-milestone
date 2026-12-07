@@ -55,7 +55,7 @@
       const rest=open.filter(i=>!grouped.has(i.id));
       const jump=open.length?'<label class="ms-task-picker"><span>Open a task</span><select data-ms-task><option value="">Choose a task</option>'+open.map(i=>'<option value="'+esc(i.id)+'">'+esc(i.title)+'</option>').join('')+'</select></label>':'';
       const count=[tile.open?tile.open+' open':'',tile.waiting?tile.waiting+' waiting':''].filter(Boolean).join(' · ');
-      return '<section class="cx-card cx-list"><button type="button" class="cx-back" data-cx="tile" data-id="">← All recommended</button><div class="ms-pickers">'+select+jump+'</div>'+ui.lockedContext(g)+(tile.id==='space'&&ui.suitesCard?ui.suitesCard(g):'')+
+      return '<section class="cx-card cx-list"><button type="button" class="cx-back" data-cx="tile" data-id="">← All recommended</button><div class="ms-pickers">'+select+jump+'</div>'+ui.lockedContext(g)+(tile.id==='space'&&ui.suitesCard?ui.suitesCard(g):'')+(tile.id==='space'?ui.stagingBar(g):'')+
         '<p>'+(open.length?esc(count)+' · Tap a row for details':tile.state==='empty'?'Your plan has no steps in this milestone yet.':'Every step in this milestone is done.')+'</p>'+
         groups+(groups&&rest.length?sub('Also in this milestone'):'')+rest.map(i=>row(i,g)).join('')+'</section>';
     }
@@ -67,14 +67,16 @@
   }
   function overviewPicker(g){
     const options=items=>items.map(i=>'<option value="'+esc(i.id)+'">'+esc(i.title)+'</option>').join('');
+    const records=g.roadmap.records.length?'<optgroup label="Practice records">'+options(g.roadmap.records)+'</optgroup>':'';
     const groups=g.tiles.map(t=>'<optgroup label="'+esc(t.label)+'">'+options(g.roadmap.items.filter(i=>i.tile===t.id && live(i)))+'</optgroup>').join('');
-    return '<label class="ms-jump"><span>Find a task</span><select data-ms-task><option value="">Choose from your plan</option><optgroup label="Opening plan">'+g.homeJourney.chapters.slice(0,3).map(c=>'<option value="chapter/'+esc(c.id)+'">'+esc(c.label)+'</option>').join('')+'</optgroup>'+groups+'</select></label>';
+    return '<label class="ms-jump"><span>Find a task</span><select data-ms-task><option value="">Choose from your plan</option><optgroup label="Opening plan">'+g.homeJourney.chapters.slice(0,3).map(c=>'<option value="chapter/'+esc(c.id)+'">'+esc(c.label)+'</option>').join('')+'</optgroup>'+groups+records+'</select></label>';
   }
   const completed=g=>g.completedSteps.length?'<details class="cx-card cx-done"><summary>Completed &amp; credited steps'+(g.foundation.creditedCount?' ('+esc(g.foundation.creditedCount)+' from My Profile)':'')+'</summary>'+g.completedSteps.map(i=>row(i,g,{all:true})).join('')+'</details>':'';
   const quiet=(label,tab)=>'<button type="button" data-cx="tab" data-id="'+tab+'">'+esc(label)+'</button>';
   // No picture header here (the founder, December 3): a phone has little room, and the tab already says where she is.
   ui.screens.milestone=g=>ui.page('<h1>My Milestone</h1>'+ui.readiness(g)+
-    (tileId?'':overviewPicker(g)+tiles(g))+followUps(g)+list(g)+completed(g)+'<div class="cx-quiet">'+quiet('Practice profile','practice')+quiet('Milestone journey','journey')+'</div>');
+    '<div class="cx-segments">'+['roadmap','safety'].map(k=>'<button type="button" data-cx="pane" data-id="'+k+'" aria-pressed="'+(pane===k)+'">'+(k==='roadmap'?'Launch milestones':'Service Safety')+'</button>').join('')+'</div>'+
+    (pane==='safety'?ui.openingSafety(g):(tileId?'':overviewPicker(g)+tiles(g))+followUps(g)+list(g)+completed(g))+'<div class="cx-quiet">'+quiet('Practice profile','practice')+quiet('Milestone journey','journey')+'</div>');
   /* The Launch Blueprint card. It sits on Today, as what her candles lead to. */
   ui.blueprintCard=g=>'<section class="cx-blueprint"><h2>Launch Blueprint</h2><p>'+(g.blueprint.ready?'Your current opening plan is ready.':'Your opening plan so far, including the details still to fill in.')+'</p>'+button('Preview my Blueprint','blueprint')+'</section>';
   ui.openLaunchTile = (id, after) => {

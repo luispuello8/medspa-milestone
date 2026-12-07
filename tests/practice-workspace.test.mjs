@@ -11,12 +11,17 @@ test('existing sessions retain their practice; membership, revision and receipts
  files.slice(0,4).forEach(file=>db.exec(readFileSync(new URL(file,dir),'utf8')));
  const add=(id,email)=>db.prepare('INSERT INTO practice_plans(id,email,snapshot,verified_at,created_at,updated_at) VALUES(?,?,?,1,1,1)').run(id,email,'{}');
  add('one','one@example.test');db.prepare('INSERT INTO plan_sessions(token_hash,plan_id,expires_at) VALUES(?,?,?)').run('old','one',999);
- db.exec(readFileSync(new URL(files[4],dir),'utf8'));add('two','two@example.test');
+ files.slice(4).forEach(file=>db.exec(readFileSync(new URL(file,dir),'utf8')));add('two','two@example.test');
  const user=db.prepare('SELECT * FROM users WHERE email=?').get('two@example.test');
  const owner=db.prepare(membershipQuery).get('old',2);assert.equal(owner.role,'owner');
  const ops={prepare(sql){return {bind(...args){return {run(){return db.prepare(sql).run(...args)}}}}},async batch(batch){db.exec('BEGIN');try{const out=batch.map(q=>({meta:q.run()}));db.exec('COMMIT');return out}catch(e){db.exec('ROLLBACK');throw e}}};
  const env={DB:ops};let plan=f.G.payCost(f.lockedMenu(),f.K,'cost:business-registration',{id:'receipt-1',amount:40,on:f.D,settles:true});
+ plan=f.G.syncOpeningInventory(f.input(plan));
+ plan=f.G.updateOpeningInventory(f.input(plan),'preset:gear_bed',{variant:'mechanical',whereStatus:'still_need'});
  assert(await storePractice(env,owner,{work:{guide:plan}},f.guide(plan)));
+ const row=db.prepare("SELECT i.est_price,l.amount,l.source_kind FROM inventory_items i JOIN ledger_items l ON l.practice_id=i.practice_id AND l.source_entity_id=i.item_id WHERE i.practice_id='one' AND i.item_id='preset:gear_bed'").get();
+ assert.deepEqual([row.est_price,row.amount,row.source_kind],[899,899,'inventory_item']);
+ assert.equal(db.prepare("SELECT count(*) n FROM inventory_items WHERE practice_id='two'").get().n,0);
  assert.equal(await storePractice(env,owner,{},f.guide(f.begin())),false);
  assert.equal(db.prepare('SELECT count(*) n FROM receipts').get().n,1);
  assert.equal(db.prepare('SELECT count(*) n FROM ledger_items WHERE practice_id=?').get('two').n,0);

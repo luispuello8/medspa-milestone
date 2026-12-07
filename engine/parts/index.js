@@ -15,6 +15,7 @@
 'use strict';
 
 const INSTALL = {
+  inventory: require('./inventory.js'),     // opening precheck, keyed by the Vision source
   ledger: require('./ledger.js'),          // money in two pipes: one-time setup and monthly costs
   visit: require('./visit.js'),            // what her finished menu means for her money: break-even, and her review of her numbers
   roadmap: require('./roadmap.js'),        // everything she has to do, in four tiles and a recommended order, with her waits named

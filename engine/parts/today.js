@@ -192,10 +192,28 @@
 
   function read(c, guide, t) {
     const queue = queueOf(guide, t, c.k), deliveries = deliveriesOf(guide, t, c.k);
+    const inventory=G.selectInventorySummary(guide);
+    const inventoryCards=[];
+    if(inventory)for(const i of inventory.items){
+      if(!i.timingRisk && !['arriving_today','ordered'].includes(i.status))continue;
+      const legacy=deliveries.dated.some(d=>d.need===i.need);
+      if(legacy && !i.timingRisk)continue;
+      const incoming=!i.timingRisk;
+      const card={ref:'inventory:'+i.id,kind:'openingInventory',id:i.id,key:i.id,title:incoming?i.name:'Check timing for '+i.name,
+        chapter:i.group==='products'?'vendors':'space',chapterLabel:i.group==='products'?'Vendors & Backbar':'Space & Room',
+        status:i.timingRisk?'timing':i.eta<guide.asOf?'expected-late':'expected-today',date:i.timingRisk?inventory.rehearsalDate:i.eta || guide.asOf,need:'',service:'',art:''};
+      inventoryCards.push(card);
+      if(i.timingRisk || i.status==='arriving_today')queue.unshift(card);
+    }
     guide.today = { portals: t.obj(t.obj(c.ext.today).portals), queue: queue, choices: choicesOf(guide, queue, t), size: SIZE,
       deliveries: { expected: deliveries.expected.map(d => d.need), ordered: deliveries.ordered, received: deliveries.received, coming: deliveries.coming },
-      shortcuts: shortcutsOf(guide, t, deliveries), dated: datedOf(guide, t, deliveries),
+      shortcuts: shortcutsOf(guide, t, deliveries), dated: datedOf(guide, t, deliveries).concat(inventoryCards.filter(c=>c.date)),
       flexible: t.arr(t.obj(guide.desk).steps).filter(i => live(i) && !i.due).map(i => itemCard(i, i.state === 'waiting' ? 'waiting' : 'this-week')) };
+    if(inventory && inventory.items.length){
+      const count=inventory.items.length, prefix=inventory.arriving?inventory.arriving+' arriving today · ':'';
+      guide.today.shortcuts.inventory.text=prefix+(inventory.inSuite===count?'All '+count+' items in '+inventory.suiteName+' ✓':inventory.inSuite+'/'+count+' in '+inventory.suiteName);
+    }
+
   }
 
   /* The calendar strip: what sits on each day from `from` to `to`. What is late sits on today. */
@@ -212,6 +230,7 @@
   function todayEmber(guide, card) {
     if (!guide || !card) return { text: '', date: '' };
     const date = card.date || '';
+    if(card.kind==='openingInventory')return {text:card.status==='timing'?'Check when '+card.title.replace(/^Check timing for /,'')+' can reach your room before rehearsal.':'Open the box and mark where you put '+card.title+'.',date};
     if (card.kind === 'delivery') return card.status === 'expected-late'
       ? { text: 'Your ' + card.title + ' order was expected {date}. Ask for the tracking number, or move the date with Still waiting.', date: date }
       : { text: 'Check the lot dates when you unbox your ' + card.title + ' order.', date: date };
@@ -279,6 +298,9 @@
     if (!today || typeof ref !== 'string') return null;
     const found = today.queue.find(c => c.ref === ref) || today.choices.find(c => c.ref === ref);
     if (found) return found;
+    // A founder may explicitly put a practice record on Today. It does not enter Ember's automatic queue.
+    const record = (guide.roadmap?.records || []).find(i => 'task:'+i.id===ref && live(i));
+    if (record) return itemCard(record,'this-week');
     // A suite-scoped ref whose plain task is still on the queue (the suite list changed shape): keep the task.
     const plain = ref.replace(/@[^@]*$/, '');
     return plain !== ref ? (today.choices.find(c => c.ref.indexOf(plain + '@') === 0) || today.queue.find(c => c.ref === plain) || null) : null;

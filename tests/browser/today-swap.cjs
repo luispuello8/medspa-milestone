@@ -183,10 +183,10 @@ async function homeDrawers(browser,width,f) {
     await page.locator('[data-cx=todayDay][data-id="'+f.D+'"]').click();
     assert.match(await top().innerText(),/Check Circadia delivery/);await shot('day');
     await top().getByRole('button',{name:'Mark received'}).click();
-    assert.equal(await top().getByRole('button',{name:'Mark received'}).count(),0);await close();
-    await page.locator('[data-cx=todayInventory]').click();await top().getByRole('button',{name:'Edit',exact:true}).click();
-    await top().locator('[name=qty]').fill('3');await top().locator('[name=expiry]').fill('2028-01-01');
-    await top().getByRole('button',{name:'Save shelf item'}).click();await page.waitForTimeout(350);await close();
+    await top().locator('.fu-chips label').filter({hasText:'In Suite A'}).click();
+    await top().locator('[name=expiry]').fill('2028-01');await top().getByText('Price and item details').click();
+    await top().locator('[name=qty]').fill('3');await top().getByRole('button',{name:'Save item'}).click();
+    await page.locator('.oi-form').waitFor({state:'detached'});assert.equal(await top().getByRole('button',{name:'Mark received'}).count(),0);await close();
     const before=await page.g();
     assert.equal(before.money.expenses['cost:rent'].amount,1475);
     assert.equal(before.money.expenses['cost:rent'].fromSpace.label,'Suite A');
@@ -195,7 +195,7 @@ async function homeDrawers(browser,width,f) {
     assert.deepEqual(after.money,before.money);assert.deepEqual(after.roadmap.callbacks,before.roadmap.callbacks);
     assert.equal(after.safety.binder.checked,1);
     assert(after.roadmap.items.find(i=>i.id==='step:sup-receive').done);
-    await page.locator('[data-cx=todayInventory]').click();assert.match(await top().innerText(),/3 on hand.*2028/);await close();
+    await page.locator('[data-cx=todayInventory]').click();const delivery=top().locator('[data-id="delivery:skincare"]');if(!await delivery.isVisible())await top().locator('[data-list=products] summary').click();await delivery.click();await top().getByText('Price and item details').click();assert.equal(await top().locator('[name=qty]').inputValue(),'3');assert.equal(await top().locator('[name=expiry]').inputValue(),'2028-01');await close();await close();
     await page.locator('.th-strip .th-profile summary').click();await page.locator('.th-strip [data-cx=decisionLog]').click();
     assert.match(await top().innerText(),/Maria confirmed the sink/);await shot('decision-log');await close();
     await page.locator('nav [data-v=myMenu]').click();
@@ -214,13 +214,14 @@ async function received(browser, width, f) {
   try {
     await page.toSlot(2);
     await page.locator('.tc-card [data-cx=todayReceived]').click();
+    await page.locator('.oi-form label:has([value=in_suite])').click();await page.locator('.oi-form button[type=submit]').click();
     await page.waitForTimeout(300);
     const g = await page.g();
     assert.equal(g.shop.needs.find(n => n.id === 'skincare').buy.status, 'received');
     assert.ok(!g.calendar.events.some(e => e.kind === 'delivery'));
     assert.equal(await page.locator('.tc-card').filter({hasText: 'Circadia'}).count(), 0);
     assert.match(await page.text(page.locator('.tc-pos')), / of 3$/, 'Ember filled the slot');
-    assert.match(await page.text(page.locator('.tc-inventory')), /1 item in your practice/);
+    assert.match(await page.text(page.locator('.tc-inventory')), /1\/\d+ in (Suite A|my suite)/i);
     assert.deepEqual(page.errors, []);
   } finally { await page.close(); }
 }

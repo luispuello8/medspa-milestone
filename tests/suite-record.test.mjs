@@ -19,7 +19,7 @@ function toured() {
 test('touring a suite: its record holds where it is, what it provides, its sink and what is still to verify', () => {
   const p = reload(toured()), g = guide(p), b = G.suiteRecord(g, 's2');
   assert.equal(p.v, 11, 'an address, a contact, provided items and sink details are plan format 11');
-  assert.equal(G.FORMAT, 11);
+  assert.equal(G.FORMAT, 12);
   assert.equal(b.label, 'Suite B'); assert.equal(b.state, 'comparing');
   assert.equal(b.address, '12 Harbor Street, Salem, MA'); assert.equal(b.contact, 'Maria');
   assert.equal(b.directions, 'https://www.google.com/maps/dir/?api=1&destination=12%20Harbor%20Street%2C%20Salem%2C%20MA');

@@ -227,10 +227,9 @@ function founder(f) {
       await page.locator('[data-cx=todayInventory]').click();
       const inv = page.locator('.c-layer.is-open [data-inventory]');
       await inv.waitFor();
-      const groups = inv.locator('.iv-group');
-      assert.match(await text(groups.nth(0)), /Already own.*Linens and covers/i);
-      assert.match(await text(groups.nth(1)), /Provided by Suite B.*Treatment bed/i);
-      assert.doesNotMatch(await text(groups.nth(2)), /Treatment bed|Linens and covers/i);
+      await inv.locator('[data-list=gear] summary').click();
+      assert.match(await text(inv.locator('[data-id="preset:gear_linens"]')),/Linens.*Owned.*At home/i);
+      assert.match(await text(inv.locator('[data-id="preset:gear_bed"]')),/Treatment bed.*Provided.*In Suite B/i);
       await shot('3-inventory');
       await closeAll();
       return 'Already own: Linens and covers. Provided by Suite B: Treatment bed';
@@ -300,39 +299,32 @@ function founder(f) {
       await page.locator('[data-cx=todayInventory]').click();
       const inv = page.locator('.c-layer.is-open [data-inventory]');
       await inv.waitFor();
-      await inv.locator('[data-iv=received]').click();
-      await page.waitForTimeout(500);
-      assert.equal(await inv.locator('[data-iv=received]').count(), 0, 'nothing left to receive: it cannot be received twice');
-      assert.match(await text(inv.locator('.iv-shelf')), /1 on hand/i);
-      return 'On the shelf: 1 on hand; Mark received is gone';
+      await inv.locator('[data-id="delivery:skincare"]').click();
+      await sheet().locator('label:has([value=in_suite])').click();
+      return 'Opened the delivery and selected Suite B';
     });
     await check(4, 'She confirms the quantity at the moment of receiving', async () => {
-      const asked = await page.locator('.c-layer.is-open [name=qty]').count();
-      if (!asked) throw new Error('not built: Mark received adds 1; the count is corrected afterwards with Edit on the shelf');
-      return 'Asked';
+      await sheet().getByLabel('Quantity received').fill('3');
+      await sheet().getByRole('button',{name:'Save item'}).click();
+      await page.locator('.oi-form').waitFor({state:'detached'});
+      return 'Received three units into Suite B';
     });
     await check(4, 'The quantity persists after a reload and is not double-counted', async () => {
-      const inv = page.locator('.c-layer.is-open [data-inventory]');
-      await inv.locator('.iv-shelf [data-cx=todayStock]').click();
-      await sheet().locator('[name=qty]').fill('3');
-      await sheet().getByRole('button', {name: 'Save shelf item'}).click();
-      await page.waitForTimeout(700);
-      await page.reload();
-      await today();
-      await page.locator('[data-cx=todayInventory]').click();
-      await inv.waitFor();
-      assert.match(await text(inv.locator('.iv-shelf')), /3 on hand/i);
-      assert.equal(await inv.locator('.iv-shelf .td-row').count(), 1);
-      assert.equal(await inv.locator('[data-iv=received]').count(), 0);
-      await shot('4-shelf');
-      return '3 on hand after reload, one row, nothing to receive again';
+      await page.reload();await today();await page.locator('[data-cx=todayInventory]').click();
+      const inv=page.locator('[data-inventory]'), item=inv.locator('[data-id="delivery:skincare"]');
+      await item.waitFor({state:'attached'});
+      if(!await item.isVisible())await inv.locator('[data-list=products] summary').click();
+      assert.equal(await item.count(),1);
+      assert.match(await text(item),/In Suite B/i);
+      await item.click();await sheet().getByText('Price and item details').click();
+      assert.equal(await sheet().locator('[name=qty]').inputValue(),'3');
+      await shot('4-received-item');
+      return 'Three received, one item';
     });
-    await check(4, 'The same item appears under its treatment', async () => {
-      const inv = page.locator('.c-layer.is-open [data-inventory]');
-      const row = await text(inv.locator('.iv-shelf .td-row').first());
-      await closeAll();
-      if (!/facial/i.test(row)) throw new Error('not built: the shelf lists the item once ("' + row.slice(0, 60) + '"), not under the treatments that use it');
-      return row;
+    await check(4, 'The received item shows which treatments use it', async () => {
+      const item=await text(sheet());
+      assert.match(item,/Needed for .*facial/i);await closeAll();
+      return 'The item names its linked menu treatments';
     });
     await check(4, 'My suppliers opens from Today', async () => {
       await closeAll(); await today();

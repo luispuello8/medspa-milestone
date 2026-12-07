@@ -1,0 +1,59 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
+async function run(){
+  const f=await import('../fixtures/connected-lib.mjs');
+  const browser=await chromium.launch({channel:process.env.PW_CHANNEL||undefined});
+  try{for(const width of [375,320,1280]){
+    const page=await browser.newPage({viewport:{width,height:812},reducedMotion:'reduce'});
+    const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    await page.clock.setFixedTime(new Date(f.D+'T15:00:00Z'));
+    const folder=path.resolve(__dirname,'../../public');
+    await page.route('**/*',r=>{
+      const url=new URL(r.request().url());if(url.host!=='studio.test')return r.abort();
+      if(url.pathname==='/build.json')return r.fulfill({json:{}});
+      const file=path.join(folder,url.pathname==='/companion'?'companion.html':url.pathname);
+      return fs.existsSync(file)&&fs.statSync(file).isFile()?r.fulfill({path:file}):r.fulfill({status:404,body:''});
+    });
+    await page.goto('https://studio.test/companion?sample=1');
+    await page.locator('nav [data-v=services]').click();
+    const base=f.G.setSpace(f.lockedMenu(),'s1',{name:'Suite 204',picked:true});
+    await page.evaluate(({p,a})=>{const key='mm-companion-sample-v2';localStorage.setItem(key,JSON.stringify({...JSON.parse(localStorage.getItem(key)),guide:p,answers:a}));},{p:base,a:f.A()});
+    await page.reload();
+    const open=async()=>{await page.locator('nav [data-v=today]').click();await page.locator('[data-cx=todayInventory]').click();};
+    const top=()=>page.locator('.c-layer.is-open').last();
+    const row=id=>page.locator('.oi-row[data-id="'+id+'"]');
+    const close=async()=>{const layer=top();await layer.getByRole('button',{name:'Close',exact:true}).first().click();await page.waitForTimeout(350);};
+    const save=async()=>{await top().getByRole('button',{name:'Save item'}).click();await page.locator('.oi-form').waitFor({state:'detached'});};
+    const place=async text=>top().locator('.fu-chips label').filter({hasText:text}).click();
+    await open();
+    assert.equal(await page.locator('.oi-group').count(),2);
+    await row('preset:gear_bed').click();await top().getByText('Price and item details').click();
+    await top().locator('[name=bed]').selectOption('owned');await save();
+    assert.match(await row('preset:gear_bed').innerText(),/At home/);
+    await row('preset:gear_bed').click();await place('In Suite 204');await save();
+    assert.match(await row('preset:gear_bed').innerText(),/In Suite 204/);
+    await row('preset:gear_trolley').click();await place('At home');await save();
+    const id='vision:'+f.CLEANSER;
+    await row(id).click();await place('Ordered');await top().locator('[name=eta]').fill(f.D);await save();
+    assert.match(await row(id).innerText(),/Arriving today/);
+    const overflow=()=>page.evaluate(()=>document.documentElement.scrollWidth>innerWidth || [...document.querySelectorAll('.c-layer.is-open .c-panel')].some(p=>p.scrollWidth>p.clientWidth+1));
+    assert.equal(await overflow(),false);
+    if(width===375 && process.env.SHOTS){fs.mkdirSync(process.env.SHOTS,{recursive:true});await page.locator('.c-toast').waitFor({state:'detached',timeout:12000});await top().getByRole('heading',{name:'Opening inventory',exact:true}).scrollIntoViewIfNeeded();await top().evaluate(s=>{for(const el of s.querySelectorAll('*'))if(el.scrollTop)el.scrollTop=0;});await page.screenshot({path:path.join(process.env.SHOTS,'opening-precheck.png')});}
+    await close();await page.locator('.fu-week button.current').click();
+    await top().locator('[data-day-act=inventory]').click();await place('In Suite 204');
+    await top().locator('[name=expiry]').fill('2027-01');await save();
+    assert.equal(await page.locator('[data-day-act=inventory]').count(),0);
+    await page.reload();await page.locator('nav [data-v=today]').click();
+    assert.match(await page.locator('[data-cx=todayInventory]').innerText(),/2\/11 in Suite 204/);
+    await page.locator('[data-cx=todaySafety]').click();assert.match(await top().innerText(),/Expiration reminders/);await close();
+    await page.locator('nav [data-v=milestone]').click();
+    await page.getByRole('button',{name:'Service Safety',exact:true}).click();
+    assert.match(await page.locator('#stage').innerText(),/2027-01/);
+    await page.getByText('Safety guide, records and renewals').click();
+    assert.ok(await page.locator('[data-safety-jump]').isVisible());
+    assert.equal(await overflow(),false);assert.deepEqual(errors,[]);
+    await page.close();console.log(width+'px opening precheck, delivery, safety tab and hard reload passed');
+  }}finally{await browser.close();}
+}
+run().catch(err=>{console.error(err);process.exitCode=1;});

@@ -372,6 +372,33 @@
     });
 
     const originLabel = id => { const o = t.arr(cfg.origins).find(x => x.id === id); return o ? o.label : id; };
+    if(guide.openingInventory){
+      const records=Object.values(guide.openingInventory.records);
+      const previous=new Map(setupLines.filter(l=>l.need).map(l=>[l.need,l]));
+      const represented=new Set(records.map(r=>r.need).filter(Boolean));
+      // Replace the old uncommitted room allowances and skincare placeholder with the selected inventory.
+      for(let i=setupLines.length-1;i>=0;i--){
+        const l=setupLines[i], n=knowledgeNeed[l.need];
+        const placeholder=n && ['room','skincare','devices'].includes(n.group) && !['paid','quote','ordered'].includes(l.evidence);
+        if(represented.has(l.need) || placeholder)setupLines.splice(i,1);
+      }
+      const used=new Set();
+      for(const item of records){
+        const existing=!used.has(item.need) && previous.get(item.need);
+        if(existing)used.add(item.need);
+        const line=existing?{...existing}:{id:'inv:'+item.id,need:'',cost:'',cadence:'once',from:item.group==='products'?'services':'milestone',
+          source:'',sourceUrl:'',checkedOn:'',paid:0,payments:[],remaining:null,refundable:false,services:[],tasks:[],job:'',note:'',state:'needed',amount:null,evidence:'needed'};
+        Object.assign(line,{sourceKind:'inventory_item',sourceEntityId:item.id,label:item.name});
+        if(line.evidence!=='paid'){
+          if(item.owned && !line.partialPayment)Object.assign(line,{amount:0,evidence:'owned',state:'credited',remaining:0});
+          else if(item.confirmedPrice!==null)Object.assign(line,{amount:item.confirmedPrice,evidence:item.paid?'paid':'quote',paid:item.paid?item.confirmedPrice:0,state:item.paid?'paid':'quoted'});
+          else if(item.estPrice!==null && line.evidence!=='quote')Object.assign(line,{amount:item.estPrice,evidence:'listed',state:'planned',source:item.source||'Planning estimate',sourceUrl:item.sourceUrl||'',checkedOn:item.checkedOn||''});
+          else if(line.evidence==='owned' && item.variant)Object.assign(line,{amount:item.estPrice,evidence:'listed',state:'planned'});
+        }
+        if(!line.tasks.length)line.tasks=[item.group==='products'?'step:sup-order':'step:room-own'];
+        setupLines.push(line);
+      }
+    }
     const setup = totals(setupLines, t);
     setup.groups = ORIGINS.map(from => { const lines = setupLines.filter(l => l.from === from); return Object.assign({ from: from, label: originLabel(from), lines: lines }, totals(lines, t)); }).filter(g => g.lines.length);
     setup.more = more.once;

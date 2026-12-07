@@ -97,7 +97,7 @@ async function layout(browser, width, f, seen) {
     // Three rows with real lines.
     const rows = page.locator('.tc-rows .tc-row');
     assert.equal(await rows.count(), 3);
-    assert.match(await page.text(rows.nth(0)), /^Inventory & Deliveries 1 delivery expected/);
+    assert.match(await page.text(rows.nth(0)), /^Inventory & Deliveries 1 (delivery expected|arriving today)/);
     assert.match(await page.text(rows.nth(1)), /^My suppliers Circadia · Open supplier account/);
     assert.match(await page.text(rows.nth(2)), /^Service Safety /);
     // The week: a range, View week, seven dates, today marked.
@@ -156,6 +156,7 @@ async function calendar(browser, width, f, seen) {
     assert.ok(reply && /two loads a day/.test(reply.answer) && reply.targetLabel === 'Suite B' && reply.on === f.D);
     // Mark received from the sheet: the same record as the card; the sheet is read again.
     await page.locator('.td-body [data-day-act=received]').click();
+    await page.locator('.oi-form label:has([value=in_suite])').click();await page.locator('.oi-form button[type=submit]').click();await page.locator('.oi-form').waitFor({state:'detached'});
     await page.waitForTimeout(300);
     assert.match(await page.text(page.locator('.td-body')), /Nothing scheduled for this day\.\s*View week/);
     g = await page.g();
@@ -204,7 +205,7 @@ async function rows(browser, width, f) {
     await page.locator('nav [data-v=today]').click();
     await page.locator('[data-cx=todayInventory]').click();
     await page.locator('.c-layer.is-open [data-inventory]').waitFor();
-    assert.match(await page.text(page.sheet()), /Inventory & Deliveries.*On its way.*On the shelf.*Treatment room/i, 'Inventory & Deliveries opens in one tap: deliveries, the shelf and the room in one sheet');
+    assert.match(await page.text(page.sheet()), /Opening inventory.*Treatment Room Gear.*Facial Products/i, 'Today opens the two pre-opening lists');
     await page.sheet().locator('[data-iv=practice]').click();
     await page.waitForTimeout(500);
     assert.equal(await page.evaluate(() => document.documentElement.dataset.tab), 'practice', 'and Everything in My Practice is one more tap');

@@ -174,6 +174,8 @@
       habitsLabel: cfg.habits || '', habitStatus: { todo: status.todo || '', done: status.done || '' },
       suiteHabits: items.filter(i => i.suite), services: services, general: generalCard,
       credentials: { label: cfg.credentials || '', general: generalCard, services: Object.assign({ label: cfg.forServices || '', items: forServices }, tally(forServices)) } };
+    guide.safety.expiringProducts=G.selectInventorySummary(guide)?.items.filter(i=>i.expiryAlert) || [];
+
   }
 
   const commands = {

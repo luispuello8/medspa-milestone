@@ -106,12 +106,12 @@
   const STATUS={timing:'Timing check','expected-today':'Expected today','follow-up':'Follow up',overdue:'Overdue','this-week':'This week',waiting:'Waiting',recommended:'Ember’s pick'};
   const statusOf=c=>c.pick?'Your pick':c.status==='expected-late'?'Expected '+ui.host.fmt(c.date,'short'):STATUS[c.status]||'';
   const titleOf=c=>c.kind==='delivery'?'Check '+c.title+' delivery':c.title;
-  const photoOf=c=>c.kind==='delivery'?'<img class="tc-photo" src="/images/purchasing.jpg" alt="">':thumbnail({tile:c.chapter,subject:c.title,title:c.title}).replace('th-task-photo','tc-photo');
+  const photoOf=c=>['delivery','openingInventory'].includes(c.kind)?'<img class="tc-photo" src="/images/purchasing.jpg" alt="">':thumbnail({tile:c.chapter,subject:c.title,title:c.title}).replace('th-task-photo','tc-photo');
   const subOf=(c,g)=>c.kind==='delivery'?[c.chapterLabel,c.service?'For your '+c.service:''].filter(Boolean).join(' · ')
     :c.kind==='risk'?'The quoted timing runs '+((g.feasibility.blocker||{}).days||0)+' days past your target.'
     :c.kind==='callback'?[c.targetLabel,c.chapterLabel,(c.status==='overdue'?'Overdue since ':'')+ui.date(c.date)].filter(Boolean).join(' · ')
     :[c.chapterLabel,c.targetLabel].filter(Boolean).join(' · ');
-  const actionsOf=c=>c.kind==='delivery'?ui.button('✓ Mark received','todayReceived',c.need,'primary')+ui.button('Still waiting','todayWaiting',c.need)
+  const actionsOf=c=>c.kind==='openingInventory'?ui.button(c.status==='timing'?'Review item':'Receive item','openingItem',c.id,'primary'):c.kind==='delivery'?ui.button('✓ Mark received','todayReceived',c.need,'primary')+ui.button('Still waiting','todayWaiting',c.need)
     :c.kind==='callback'?ui.button('Log reply','callbackReply',c.key,'primary')+ui.button('Copy follow-up','callbackCopy',c.key)
     :c.kind==='risk'?ui.button('Shift target dates','shiftTargets','','primary')+ui.button('Open with fewer services','leanLaunch')
     :c.target?ui.button('Open questions','todayOpen',c.ref,'primary'):'<button type="button" class="cx-button primary" data-act="week-item" data-v="'+esc(c.id)+'">Open task</button>';
@@ -170,7 +170,7 @@
   const rowSub=(c,g)=>c.kind==='callback'?[c.title,c.who?c.targetLabel:'',c.date<g.asOf?'Overdue since '+ui.date(c.date):''].filter(Boolean).join(' · ')
     :c.kind==='delivery'?[c.chapterLabel,c.date<g.asOf?'Expected '+ui.date(c.date):''].filter(Boolean).join(' · ')
     :[c.chapterLabel,c.targetLabel,c.kind==='task'&&c.status==='overdue'?'Past its date':''].filter(Boolean).join(' · ');
-  const ROW_ACT={callback:['reply','Log reply'],delivery:['received','Mark received'],task:['open','Open task']};
+  const ROW_ACT={openingInventory:['inventory','Open item'],callback:['reply','Log reply'],delivery:['received','Mark received'],task:['open','Open task']};
   const dayRow=(c,g)=>{
     const a=ROW_ACT[c.kind];
     return '<li class="td-row" data-ref="'+esc(c.ref)+'">'+photoOf(c)+'<span><strong>'+esc(rowTitle(c))+'</strong><small>'+esc(rowSub(c,g))+'</small></span>'+
@@ -194,6 +194,7 @@
     const g=ui.guide(), week=view.mode==='week';
     const sub=week?short(g.desk.weekOf)+' – '+short(g.desk.weekEnd):view.date===g.asOf?'Today':'';
     const sheet=ui.sheet(week?'Your week':longDay(view.date),(sub?'<p class="tc-sub">'+esc(sub)+'</p>':'')+'<div class="td-body" data-day-sheet="'+(week?'week':esc(view.date))+'">'+dayBody(g,view)+'</div>');
+    sheet._render=()=>{sheet.querySelector('[data-day-sheet]').innerHTML=dayBody(ui.guide(),view);};
     sheet.addEventListener('click',event=>{
       const b=event.target.closest('[data-day-act]');if(!b||sheet._leaving)return;
       const act=b.dataset.dayAct, key=b.dataset.key, target=b.dataset.target;
@@ -205,6 +206,7 @@
         }
         return;
       }
+      if(act==='inventory'){ui.actions.openingItem(key);return;}
       if(act==='received'){
         // The same action as the card: the order is received and joins her practice. The sheet is read again.
         ui.actions.todayReceived(key);
@@ -298,11 +300,15 @@
   ui.actions.todayUndo=()=>{if(!flash)return;keepCards(flash.before);ui.host.keep('today:undo',null);flash=null;ui.host.refresh();};
   ui.actions.todayOpen=ref=>{
     const c=ui.G.todayCard(ui.guide(),ref);if(!c)return;
+    if(c.kind==='openingInventory')return ui.actions.openingItem(c.id);
     if(c.kind==='delivery')return ui.actions.todayWaiting(c.need);
     if(c.kind==='callback')return ui.actions.callbackReply(c.key);
     window.MMWeekDesk.detail(ui.host,c.id,false,c.target||'');
   };
   ui.actions.todayReceived=need=>{
+    const summary=ui.G.selectInventorySummary(ui.host.openInventory());
+    const item=summary?.items.find(i=>i.need===need);
+    if(item)return ui.actions.openingItem(item.id);
     if(!ui.host.canWrite())return;
     const n=ui.guide().shop.needs.find(x=>x.id===need);
     if(n && ui.host.markReceived(need)){flash=null;ui.host.refresh();document.querySelector('[data-home-list].is-open')?._render();ui.host.toast?.(((n.product&&n.product.record&&n.product.record.vendor.split(' / ')[0])||n.title)+' is in your practice now.');}

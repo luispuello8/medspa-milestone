@@ -1,5 +1,7 @@
 # Active work
 
+ChatGPT finished the question editors in Today and My Milestone on `chatgpt/milestone-question-workflow`. The founder approved private per-question storage on test. Shared companion entry points are released. The roadmap and room changes are available for review.
+
 ## Build 94 · Money and My Menu
 
 ChatGPT owns the first-use estimate view, locked card and guide treatment on `chatgpt/money-planning-estimates`. The engine and guide changes are available for Claude review with this branch.

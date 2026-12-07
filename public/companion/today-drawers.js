@@ -14,17 +14,6 @@
   }
   const caption=text=>'<h3>'+esc(text)+'</h3>';
   const empty=text=>'<p class="td-empty">'+esc(text)+'</p>';
-  /* Inventory & Deliveries is one sheet since Build 123: public/companion/inventory.js (ui.actions.todayInventory).
-     It keeps this build's shelf (ui.host.shelf and todayStock below) and adds the treatment room in three groups:
-     Already own, Provided by her suite, Still need. A room item her suite provides reads as owned in the engine,
-     so the old "Already owned" list would have called it hers. */
-  ui.actions.todayStock=id=>{
-    const item=ui.host.shelf().find(i=>i.id===id);
-    if(!item||!ui.host.canWrite())return;
-    ui.form(item.name,ui.field('Quantity on hand','qty',item.qty,'type="number" min="0" max="9999" step="1" required')+
-      ui.field('Expiry date (optional)','expiry',item.expiry||'','type="date"'),'Save shelf item',
-      f=>ui.host.saveShelfItem(id,Number(f.get('qty')),String(f.get('expiry')||'')));
-  };
   ui.actions.todaySuppliers=()=>drawer('My suppliers',g=>{
     const names=new Set(ui.G.lockedTaskContext(g).suppliers);
     for(const n of g.shop.needs)if(n.product?.record?.vendor)names.add(n.product.record.vendor.split(' / ')[0]);
@@ -59,20 +48,12 @@
     });
     sheet.querySelector('input').oninput=e=>e.target.setCustomValidity('');
   };
-  ui.actions.todaySafety=()=>drawer('Service Safety',g=>{
-    const binder=g.safety.binder;
-    if(binder.locked)return empty('Seal My Menu to unlock your custom safety rules')+'<button class="cx-button primary" data-act="tab" data-v="myMenu">Open My Menu</button>';
-    return empty(g.safety.banner)+['before','during','after'].map(phase=>{
-      const rules=binder.rules.filter(r=>r.phase===phase);
-      return rules.length?caption(phase[0].toUpperCase()+phase.slice(1))+rules.map(r=>row(r.title,r.note,
-        '<button class="cx-button" aria-pressed="'+r.checked+'" data-cx="todayRule" data-id="'+esc(r.id)+'">'+(r.checked?'Checked today':'Check')+'</button>')).join(''):'';
-    }).join('')+(binder.rules.length?'':empty('No published checks match this menu yet.'));
-  });
   ui.actions.todayRule=id=>{
     if(!ui.host.canWrite())return;
     const g=ui.guide(),r=g.safety.binder.rules.find(i=>i.id===id);
     if(!r)return;
     ui.host.change(p=>ui.G.checkSafety(p,ui.K,id,!r.checked,g.asOf));
+    ui.host.refresh();
     document.querySelector('[data-home-list].is-open')?._render();
   };
 })(window.MMConnected);
