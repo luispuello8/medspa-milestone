@@ -69,6 +69,10 @@
     const id=event.target.value;event.target.value='';ui.actions.safetyItem(id);
   });
   ui.actions.safetyItem = id => {
+    if(ui.G.milestoneItem(ui.guide(),id))return ui.taskDetail(id);
+    return ui.editSafetyRecord(id);
+  };
+  ui.editSafetyRecord = id => {
     const s = ui.guide().safety;
     const i = s.suiteHabits.concat(s.general.items).concat(...s.services.map(c => c.items)).find(x => x.id === id);
     if (!i && !ui.guide().comply.some(r=>r.id===id)) return;
@@ -77,7 +81,7 @@
     const prompts={
       'comp:establishment':['Does your room need its own facility license, or does the building cover it?','License number or contact you’re waiting on','Renewal date'],
       'comp:device-training':['Which machine is your training certificate for?','Machine, certificate location or booked training date'],
-      'comp:waste':['How will you dispose of full sharps containers?','Mail-back or pickup vendor, receipt or pending contact','Reorder or renewal date'],
+      'comp:waste':['How will you dispose of full sharps containers?','Record note or receipt reference','Reorder or renewal date'],
       'comp:privacy':['Where will client forms and treatment photos live safely?','Secure app and agreement location, or who you’re waiting on']
     };
     if(record){
