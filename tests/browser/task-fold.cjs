@@ -57,7 +57,7 @@ async function run(){
       },{plan,answers});
       await page.reload();
       await page.locator('nav [data-v=today]').click();
-      const home=await page.locator('.th-home>.fu-road').last().boundingBox();
+      const home=await page.locator('.th-home>.fu-card,.th-home>.wd-card.th-plan').first().boundingBox(); // Build 119: the day's first card, not the journey (now open below)
       const nav=await page.locator('.c-nav').boundingBox();
       if(home.y+home.height>nav.y+1)failures.push(['Today',Math.round(home.y+home.height-nav.y)]);
       if(tasks.length)await page.locator('nav [data-v=milestone]').click();

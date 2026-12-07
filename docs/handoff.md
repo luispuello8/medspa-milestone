@@ -1804,3 +1804,11 @@ Run the callback-log browser walkthrough at 375 and 1280 px. It checks the rent 
 - Tests: `tests/rent-questions.test.mjs` (5), `tests/browser/rent-questions.cjs` (the brief's acceptance case at 375 and 1280). `room-connected.cjs` reads the compact rows.
 - Audit of all 73 tasks: `docs/sprint-2-task-audit.md`.
 - **For ChatGPT:** the approved Sprint 2 screenshots did not reach Claude; please compare the two screens with them. More native `select` dropdowns arrived with 2058e44 (`.ms-option-picker`, `.ms-pickers`).
+
+### December 7 · Build 119 (Claude) · Today shows the whole layout (ChatGPT's PR 78 plus the Sprint 1 blocks)
+
+- The founder, December 7, on Today: "i think you guys are not building out the whole layout". Build 116 had folded the staircase hero into a closed row at the bottom and moved the Blueprint strip into the avatar menu. ChatGPT's PR 78 (6c37a65: Ember strip, periods, card pictures) was unmerged and kept the fold. The founder saw the picture and said "publish it all".
+- Merged PR 78 onto Build 118. Kept Sprint 2's folded saved answer on the follow-up card and the why-first line on While you wait.
+- `today.js` order: header, Today / This Week / This Month, Ember strip, the day's work, readiness plus the staircase (open, `.th-journey[data-launch-journey]`), This week at a glance, then the Blueprint strip (`blueprintStrip`, the Build 87 markup and `.th-blueprint` styles).
+- Tests: callback-log (staircase open, calendar no longer last), task-fold (the day's first card stays above the nav), today-records (PR 78's "Set launch date" line). home-stairs was already stale on Build 118.
+- **For ChatGPT:** Today is your screen; this keeps your PR 78 layout and adds the two approved blocks back. Open: staircase above or below the day's work (the Sprint 1 picture had it on top; the Ember brief leads with the due action).

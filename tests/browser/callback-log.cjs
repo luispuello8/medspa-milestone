@@ -92,11 +92,11 @@ async function twoSuites(browser, width, f, seen) {
     const card = page.locator('.fu-card');
     assert.match(await card.innerText(), /Is water included for the hydro machine\?/);
     assert.match(await card.innerText(), /Suite B/);
-    assert.equal(await page.locator('.th-home .fu-road .cinema-staircase').count() > 0, true, 'the candle journey is below, folded');
+    assert.equal(await page.locator('.th-home .th-journey .cinema-staircase').count() > 0, true, 'the candle journey is shown below the work for today (Build 119)');
     assert.equal(await page.locator('.fu-week').count(), 1, 'the week strip');
     say('Today', (await card.innerText()).replace(/\s+/g, ' ').trim());
     const home=page.locator('.th-home');
-    assert(await home.locator(':scope > .th-calendar:last-child').isVisible());
+    assert(await home.locator(':scope > .th-calendar').isVisible());
     const strip=home.locator('.th-ember-strip'),photo=card.locator('.th-task-photo');
     assert(await photo.evaluate(img=>img.complete && img.naturalWidth>0));
     assert(await strip.locator('img').evaluate(img=>img.complete && img.naturalWidth>0));

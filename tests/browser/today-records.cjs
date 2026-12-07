@@ -84,7 +84,7 @@ async function check(browser, width, f) {
     await dateControl.click();
     await page.locator('input[name=date]').fill('');
     await page.getByRole('button',{name:'Save date',exact:true}).click();
-    assert.match(await dateControl.innerText(),/Optional/);
+    assert.match(await dateControl.innerText(),/Set launch date/); // Build 119: PR 78's date line
     await dateControl.click();
     await page.locator('input[name=date]').fill('2027-03-11');
     await page.getByRole('button',{name:'Save date',exact:true}).click();

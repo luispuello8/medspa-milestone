@@ -16,6 +16,31 @@
   },
   "builds": [
     {
+      "build": 119,
+      "date": "2026-12-07",
+      "by": "Claude",
+      "title": "Today shows the whole layout: Ember, the day's work, the staircase, the week and the Blueprint",
+      "review": "founder",
+      "engine": "1.8.24",
+      "guide": "2026-12-06.guide.35",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Includes ChatGPT's PR 78 Today: the Ember strip, Today / This Week / This Month, and a picture on the follow-up or next-task card.",
+        "The staircase (\"Your road to opening\") is open again below the day's work, with launch readiness above it, instead of folded at the bottom.",
+        "The Your Launch Blueprint (PDF) strip is back at the end of Today, after This week at a glance.",
+        "A follow-up card keeps the saved answer folded, and While you wait says why that step comes first."
+      ],
+      "known": [
+        "tests/browser/home-stairs.cjs was already out of date on Build 118 (it expects 2 of 7 on the sample plan); not changed here.",
+        "The order (day's work first, staircase below) follows the Ember brief; the Sprint 1 picture had the staircase on top. Lu to confirm on a phone."
+      ],
+      "toTest": [
+        "Open Today on a phone: the follow-up or next task is on the first screen; scroll for the staircase, This week at a glance and the Blueprint strip.",
+        "Tap a candle step on the staircase and the Blueprint Preview button.",
+        "Try the This Week and This Month tabs and the Ember strip."
+      ]
+    },
+    {
       "build": 118,
       "date": "2026-12-07",
       "by": "Claude",
