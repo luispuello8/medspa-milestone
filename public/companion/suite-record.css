@@ -1,0 +1,88 @@
+/* Build 123: the suite record and Inventory & Deliveries. Both follow the approved Home look (Build 121): a warm
+   cream sheet, plum headings, rows with a thumbnail and one action. Looks before fold: sections keep their air and
+   the sheet scrolls. */
+.c-panel:has(.sr-body),.cx-sheet:has(.sr-body),.c-panel:has(.sr-form),.cx-sheet.sr-form{background:#FAF5F0}
+.cx-sheet:has(.sr-body) .cx-sheet-head h2,.cx-sheet.sr-form .cx-sheet-head h2{color:#5a2a41;font:500 clamp(22px,6vw,27px)/1.15 'Playfair Display',Georgia,serif}
+.sr-body{display:grid;gap:20px;color:#3f3134}
+.sr-body section{display:grid;gap:8px}
+.sr-body h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0;font:700 12px/1.2 var(--sans,system-ui);letter-spacing:.06em;text-transform:uppercase;color:#6a4a57}
+.sr-body h3 small{font:600 12.5px/1.2 var(--sans,system-ui);letter-spacing:0;text-transform:none;color:#6d5a60}
+.sr-where{gap:6px}
+.sr-state{justify-self:start;margin:0;padding:5px 12px;border-radius:99px;background:#efe6dd;color:#5a2a41;font:600 13px/1.3 var(--sans,system-ui)}
+.sr-state.is-chosen{background:#e8f1e9;color:#2f4c38}
+.sr-state.is-passed{background:#eee9e6;color:#5f5053}
+.sr-address{margin:4px 0 0;font-size:16px;line-height:1.35;color:#3f3134;overflow-wrap:anywhere}
+.sr-directions{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid #cdbab3;border-radius:99px;background:#fffdfb;color:#5a2a41;font:600 15px/1 var(--sans,system-ui);text-decoration:none}
+.sr-contact{margin:2px 0 0;font-size:14.5px;color:#4b3f41}
+.sr-contact strong{color:#3f3134}
+.sr-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sr-q,.sr-row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:9px 14px;border:1px solid #e4d7cd;border-radius:14px;background:#fffaf6;color:#3f3134;text-align:left}
+.sr-q{cursor:pointer}
+.sr-q>span:first-child,.sr-row>span:first-child{flex:1;display:grid;gap:2px;min-width:0}
+.sr-q strong,.sr-row strong{font:600 15px/1.25 var(--sans,system-ui);color:#5a2a41;overflow-wrap:anywhere}
+.sr-q small,.sr-row small{font-size:13px;line-height:1.3;color:#5f5053;overflow-wrap:anywhere}
+.sr-q>span:last-child{font-size:18px;color:#6d5a60}
+.sr-q.is-answered>span:last-child{color:#33503c}
+.sr-q.is-confirm small,.sr-q.is-waiting small,.sr-row.is-overdue small{color:#8a4a16}
+.sr-row .cx-button{min-height:44px;margin:0;padding:6px 14px;border-radius:99px;border:1px solid #5a2a41;background:#5a2a41;color:#fff;font-weight:600;white-space:nowrap}
+.sr-note{margin:0;font-size:13px;line-height:1.4;color:#64575a}
+.sr-none{margin:0;font-size:14.5px;line-height:1.4;color:#4b3f41}
+.sr-items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.sr-items li{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid #e4d7cd;border-radius:14px;background:#fffaf6;font:600 14px/1.25 var(--sans,system-ui);color:#5a2a41;overflow-wrap:break-word}
+.sr-items li small{display:block;font:400 12.5px/1.3 var(--sans,system-ui);color:#5f5053}
+.sr-items .a-photo.is-thumb,.sr-pick .a-photo.is-thumb{flex:none;width:44px;height:44px}
+.sr-facts{margin:0;display:grid;gap:6px}
+.sr-facts div{display:grid;grid-template-columns:72px 1fr;gap:10px;font-size:14.5px;line-height:1.35}
+.sr-facts dt{color:#6a5a5c}
+.sr-facts dd{margin:0;color:#3f3134;font-weight:600}
+.sr-verify{padding:12px 14px;border:1px solid #ecd9bd;border-radius:14px;background:#fff6e8}
+.sr-verify ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14.5px;line-height:1.35;color:#4b3f41}
+.sr-history{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sr-history li{padding-left:12px;border-left:2px solid #e2d3c8}
+.sr-history small{font:600 12.5px/1.3 var(--sans,system-ui);color:#6a4a57}
+.sr-history p{margin:2px 0 0;font-size:14.5px;line-height:1.4;color:#3f3134;overflow-wrap:anywhere}
+.sr-earlier summary{min-height:44px;display:flex;align-items:center;color:#5a2a41;font:600 14px/1.2 var(--sans,system-ui);cursor:pointer}
+/* The footer follows her down the record. The sheet's own bottom padding moves into it, so nothing shows beneath. */
+.c-sheet-body:has(.sr-foot),.cx-sheet:has(.sr-foot){padding-bottom:0}
+.sr-foot{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;margin:0 -4px;padding:14px 4px calc(18px + var(--safe-b,0px));background:linear-gradient(rgba(250,245,240,0),#FAF5F0 14px)}
+.sr-foot.is-quiet{position:static;padding-top:0;background:none}
+.sr-foot.is-quiet .cx-button{flex:none;padding:0 24px}
+.sr-foot .cx-button{flex:1;min-height:48px;margin:0;border-radius:99px;border:1px solid #cdbab3;background:#fffdfb;color:#3f2a33;font-weight:600}
+.sr-foot .cx-button.primary{background:#5a2a41;border-color:#5a2a41;color:#fff}
+.sr-changes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sr-changes li{display:grid;gap:2px;padding:10px 14px;border:1px solid #e4d7cd;border-radius:14px;background:#fffaf6}
+.sr-changes strong{font:600 14.5px/1.25 var(--sans,system-ui);color:#5a2a41}
+.sr-changes span{font-size:14.5px;line-height:1.35;color:#3f3134}
+.sr-changes small{font-size:12.5px;line-height:1.35;color:#64575a}
+
+/* The details form */
+.sr-form form{display:grid;gap:14px}
+.sr-form .fu-chips{margin:0}
+.sr-picks,.cx-sheet fieldset.sr-picks{margin:0;padding:0;border:0;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 8px}
+.sr-picks legend{grid-column:1/-1;padding:0;margin-bottom:6px;font-size:13px;color:#56384a}
+.sr-pick{position:relative;display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 10px;border:1px solid #e4d7cd;border-radius:14px;background:#fffaf6;font:600 14px/1.25 var(--sans,system-ui);color:#5a2a41;cursor:pointer;overflow-wrap:break-word}
+.sr-pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.sr-pick:has(input:checked){border-color:#5a2a41;background:#f6ecef;box-shadow:inset 0 0 0 1px #5a2a41}
+/* The tick is a badge on the tile's corner, so a name keeps the whole width and never breaks inside a word. */
+.sr-pick:has(input:checked)::after{content:'✓';position:absolute;top:-7px;right:-5px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#5a2a41;color:#fff;font:700 12px/1 var(--sans,system-ui)}
+.sr-pick:has(input:focus-visible){outline:2px solid #5a2a41;outline-offset:2px}
+.sr-pick small{display:block;font:400 12.5px/1.3 var(--sans,system-ui);color:#5f5053}
+
+/* Her suites, in the Space & Room chapter of My Milestone */
+.sr-card{display:grid;gap:8px;margin:6px 0 14px}
+.sr-card>p{margin:0}
+.sr-card .tc-row{min-height:56px;border-color:#e4d7cd;border-radius:14px;background:#fffaf6}
+.sr-card .tc-row .tc-icon{width:42px;height:42px;border:1px solid #e4d7cd;border-radius:11px;background:#fffdfb;color:#4a2c3a}
+.sr-card .td-link{justify-self:start}
+
+/* Inventory & Deliveries. It is a Today drawer (a "home list"), and keeps the cream of the day sheet edge to edge. */
+.c-layer[data-home-list] .c-panel:has(.iv-body){background:#FAF5F0}
+.iv-body section{display:grid;gap:8px}
+.iv-group{display:grid;gap:8px;margin-top:6px}
+.iv-group h4{display:flex;align-items:baseline;gap:8px;margin:0;font:600 16px/1.25 var(--sans,system-ui);color:#5a2a41}
+.iv-group h4 small{font:600 12.5px/1 var(--sans,system-ui);color:#6d5a60}
+.iv-group .td-empty{margin:0;font-size:14.5px}
+.iv-body .td-row .a-photo.is-thumb{width:56px;height:56px}
+.iv-body .td-row:not(:has(.cx-button)){grid-template-columns:56px minmax(0,1fr)}
+.iv-room>.td-link{justify-self:start}
+@media(max-width:350px){.iv-body .td-row .a-photo.is-thumb{width:44px;height:44px}.iv-body .td-row:not(:has(.cx-button)){grid-template-columns:44px minmax(0,1fr)}.sr-foot .cx-button{font-size:14px}}

@@ -84,6 +84,22 @@
       if(slot && ui.profileMenu)slot.innerHTML=ui.profileMenu(guide);
     },
   };
+  /* Build 123: come back to a sheet. A sheet that hands over to another (an answer, a reply, an item) asks to be
+     opened again when that one closes: ui.returnTo(() => open(id)). It runs once, when no layer is open, and a tap
+     on the tab bar cancels it. ui.returning() says whether one is waiting. */
+  let pending = null, pendingTimer = 0;
+  ui.returnTo = fn => { pending = typeof fn === 'function' ? fn : null; };
+  ui.returning = () => !!pending;
+  new MutationObserver(() => {
+    const html = document.documentElement;
+    if (!pending || pendingTimer || html.classList.contains('has-layer')) return;
+    pendingTimer = setTimeout(() => {
+      pendingTimer = 0;
+      if (!pending || html.classList.contains('has-layer')) return;
+      const fn = pending; pending = null; fn();
+    }, 200);
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('click', event => { if (event.target.closest?.('.c-nav [data-v]')) pending = null; }, true);
   document.addEventListener('click', event => {
     const button = event.target.closest?.('button[data-cx]');
     if (button && host && actions[button.dataset.cx]) actions[button.dataset.cx](button.dataset.id, button);

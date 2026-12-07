@@ -4,7 +4,7 @@
      guide.today  { queue, choices, deliveries, size, shortcuts, dated, flexible }
        queue       every card Ember would show, in Ember's order (a card shape is below)
        choices     every ready milestone she could pick instead, Ember's order first (the swap sheet)
-       deliveries  { expected, ordered, received }: purchases she ordered and is waiting on, the ones whose date
+       deliveries  { expected, ordered, received, coming }: purchases she ordered and is waiting on, the ones whose date
                    has come (expected today or late), and the ones she marked received
        size        how many cards Today shows (3)
        shortcuts   the three rows under the cards (Build 121), each with the facts for its one line and `text`,
@@ -121,6 +121,8 @@
       ordered: ordered.map(n => n.id),
       expected: ordered.filter(n => n.buy.eta && n.buy.eta <= asOf).sort((a, b) => (a.buy.eta < b.buy.eta ? -1 : 1)).map(card),
       dated: ordered.filter(n => n.buy.eta).map(card),
+      // Build 123, for Inventory: every order on its way, soonest first, one with no arrival date last.
+      coming: ordered.slice().sort((a, b) => ((a.buy.eta || '9') < (b.buy.eta || '9') ? -1 : 1)).map(n => Object.assign(card(n), { date: n.buy.eta || '', status: !n.buy.eta ? 'ordered' : n.buy.eta < asOf ? 'expected-late' : n.buy.eta === asOf ? 'expected-today' : 'expected' })),
       received: needs.filter(n => n.buy && n.buy.status === 'received').map(n => n.id)
     };
   }
@@ -162,9 +164,12 @@
     const state = safety.state === 'none' || !services.length ? 'none' : locked ? 'locked' : 'draft';
     const menu = services.length === 1 ? services[0].toLowerCase().replace(/s$/, '') + ' menu' : 'menu';
     const total = safety.total || 0, done = safety.done || 0, ordered = deliveries.ordered.length;
+    // With nothing on its way the row says where her treatment room stands (Build 123).
+    const eq = t.obj(t.obj(guide.room).equipment), have = t.arr(eq.own).length + t.arr(eq.provided).length, lack = t.arr(eq.need).length;
     return {
       inventory: { ordered: ordered, due: deliveries.expected.length, received: deliveries.received.length,
-        text: ordered ? plural(ordered, 'delivery', 'deliveries') + ' expected' : '' },
+        room: { own: t.arr(eq.own).length, provided: t.arr(eq.provided).length, need: lack },
+        text: ordered ? plural(ordered, 'delivery', 'deliveries') + ' expected' : have ? 'Treatment room · ' + have + ' in place, ' + lack + ' to get' : '' },
       suppliers: { brands: brands, task: step ? step.id : '', taskTitle: step ? step.title : '',
         text: names.length ? names.slice(0, 2).join(', ') + (names.length > 2 ? ' +' + (names.length - 2) : '') + ' · Open supplier account' : step ? step.title : '' },
       safety: { state: state, total: total, done: done, services: services,
@@ -188,7 +193,7 @@
   function read(c, guide, t) {
     const queue = queueOf(guide, t, c.k), deliveries = deliveriesOf(guide, t, c.k);
     guide.today = { portals: t.obj(t.obj(c.ext.today).portals), queue: queue, choices: choicesOf(guide, queue, t), size: SIZE,
-      deliveries: { expected: deliveries.expected.map(d => d.need), ordered: deliveries.ordered, received: deliveries.received },
+      deliveries: { expected: deliveries.expected.map(d => d.need), ordered: deliveries.ordered, received: deliveries.received, coming: deliveries.coming },
       shortcuts: shortcutsOf(guide, t, deliveries), dated: datedOf(guide, t, deliveries),
       flexible: t.arr(t.obj(guide.desk).steps).filter(i => live(i) && !i.due).map(i => itemCard(i, i.state === 'waiting' ? 'waiting' : 'this-week')) };
   }

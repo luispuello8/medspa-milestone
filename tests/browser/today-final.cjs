@@ -203,8 +203,11 @@ async function rows(browser, width, f) {
     await page.keyboard.press('Escape');await page.waitForTimeout(450);
     await page.locator('nav [data-v=today]').click();
     await page.locator('[data-cx=todayInventory]').click();
-    await page.waitForTimeout(300);
-    assert.match(await page.text(page.sheet()), /Receiving/);
+    await page.locator('.c-layer.is-open [data-inventory]').waitFor();
+    assert.match(await page.text(page.sheet()), /Inventory & Deliveries.*On its way.*On the shelf.*Treatment room/i, 'Inventory & Deliveries opens in one tap: deliveries, the shelf and the room in one sheet');
+    await page.sheet().locator('[data-iv=practice]').click();
+    await page.waitForTimeout(500);
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.tab), 'practice', 'and Everything in My Practice is one more tap');
     assert.deepEqual(page.errors, []);
   } finally { await page.close(); }
 }

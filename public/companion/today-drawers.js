@@ -14,14 +14,10 @@
   }
   const caption=text=>'<h3>'+esc(text)+'</h3>';
   const empty=text=>'<p class="td-empty">'+esc(text)+'</p>';
-  ui.actions.todayInventory=()=>drawer('Inventory & Deliveries',g=>{
-    const incoming=g.shop.needs.filter(n=>n.state==='ordered');
-    const owned=g.shop.needs.filter(n=>n.state==='owned');
-    const shelf=ui.host.shelf();
-    return caption('Receiving')+(incoming.map(n=>row(n.name||n.title,n.buy.eta?'Expected '+ui.date(n.buy.eta):'On order',button('Mark received','todayReceived',n.id))).join('')||empty('No orders awaiting delivery.'))+
-      caption('On the shelf')+(shelf.map(i=>row(i.name,i.qty+' on hand'+(i.expiry?' · Expires '+ui.date(i.expiry):''),button('Edit','todayStock',i.id))).join('')||empty('Received items appear here.'))+
-      (owned.length?caption('Already owned')+owned.map(n=>row(n.name||n.title,'Already yours')).join(''):'');
-  });
+  /* Inventory & Deliveries is one sheet since Build 123: public/companion/inventory.js (ui.actions.todayInventory).
+     It keeps this build's shelf (ui.host.shelf and todayStock below) and adds the treatment room in three groups:
+     Already own, Provided by her suite, Still need. A room item her suite provides reads as owned in the engine,
+     so the old "Already owned" list would have called it hers. */
   ui.actions.todayStock=id=>{
     const item=ui.host.shelf().find(i=>i.id===id);
     if(!item||!ui.host.canWrite())return;

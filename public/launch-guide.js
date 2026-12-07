@@ -13,7 +13,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.8.26'; // 1.8.26 (Build 121): chapters 06 Vendors & Backbar and 07 Booking & Opening (the tile ids do not change, so every saved answer, follow-up and Money link stays where it was), the three rows on Today (guide.today.shortcuts), Ember's sentence for a card (G.todayEmber) and what a candle shows when tapped (G.journeyChapter). 1.8.25 (Build 120): the today part, up to three cards on Today and what she can swap one for, and a delivery event on the calendar for an order she is waiting on. 1.8.24 (Sprint 2): questions inside a task, answered one at a time for one suite; laundry, sink, utilities and facility license each keep their own answer and status, a follow-up can be about one question ("<task>#<question>@<suite>"), plan format 10. 1.8.23 (Build 116): follow-ups per task and party, suite terms into Money with a preview and kept conflicts, My Decision Log, plan format 9 (PR 76 with Claude). 1.8.22: the room part (engine/parts/room.js) gives guide.room, what to ask in each of the six Space & Room tasks from her opening menu, her suites, her Money lines and her earlier answers, each topic once; G.roomTaskGuide moves there (Build 115). 1.8.21: G.roomTaskGuide in the core (PR 75, ChatGPT). 1.8.20: G.calendarProfits projects her Profits plan onto the working days of a calendar month (Day, Week and Month are views of one plan; Build 111, ChatGPT). 1.8.19: Profits takes patients per treatment (perTreatment) and gives each treatment its whole patients a week and its month. 1.8.18: an add-on can take zero extra minutes during a visit. 1.8.17: all selected visits count toward projected revenue and time, annual bills keep their billed amount, and her own cost wins over a library default. 1.8.16: G.visitPreview, what one visit of a treatment she is still pricing leaves after supplies and per hour (the Add a service sheet, Build 105), read from money.supplyBasis. 1.8.15: a machine she picked in Services is counted in To open once a treatment on her menu uses it (the device rule, Build 103), at its listed price with its source; money.board lines say what they are (item) and Services in To open splits per treatment (parts). 1.8.14: an owned Money line says where it was said (ownedFrom: answers, services or you), and G.unownNeed takes back "I own this". 1.8.13: Money's owned lines are one group, "You already own", From Services first, a line says if she can mark it owned, and Profits' default weekly patients stays within 0 to 40. 1.8.12: search (the search part, G.search), one box that finds every place a thing touches her plan. 1.8.11: live draft numbers while she edits her menu (money.visit.draft; the review still waits for the lock), and money.neededFor. 1.8.10: examples that are not hers (one advertised rent, another brand's kit) are comparisons beside her totals, never in them (E-64). 1.8.8: launch chapter numbers and labels come from guide content. 1.8.7: a locked treatment with a known contribution qualifies for Money review. 1.8.6: her Money review survives opening a finished menu (paused, not changed), a chapter's ember is work scheduled for any week, and the reopened flag is cleared when she completes her menu again. 1.8.5: the seven chapters on Today (homeJourney, in the candles part) and the flag an explicit menu unlock leaves. 1.8.4: the candle she is on, and the words for Today's candle card (the candles part). 1.8.3: verified cost and menu readings; 1.8.2: Service Safety in two parts, habits by service and credentials listed once (the safety part). 1.8.1: a finished step no longer hides what usually comes before the work after it (the roadmap part). Earlier note: Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
+  var VERSION = '1.8.27'; // 1.8.27 (Build 123): the suite record. A suite keeps its address, the person she deals with, the room items it provides and where its sink is (plan format 11). A room item the suite she chose provides is nothing to buy: it reads as provided on her list, in Money and in her purchase steps, and comes back to her list if she chooses another suite. What she owns or already ordered is never changed by a suite. A sink she pays to install is a one-time cost with no number until she has a quote. 1.8.26 (Build 121): chapters 06 Vendors & Backbar and 07 Booking & Opening (the tile ids do not change, so every saved answer, follow-up and Money link stays where it was), the three rows on Today (guide.today.shortcuts), Ember's sentence for a card (G.todayEmber) and what a candle shows when tapped (G.journeyChapter). 1.8.25 (Build 120): the today part, up to three cards on Today and what she can swap one for, and a delivery event on the calendar for an order she is waiting on. 1.8.24 (Sprint 2): questions inside a task, answered one at a time for one suite; laundry, sink, utilities and facility license each keep their own answer and status, a follow-up can be about one question ("<task>#<question>@<suite>"), plan format 10. 1.8.23 (Build 116): follow-ups per task and party, suite terms into Money with a preview and kept conflicts, My Decision Log, plan format 9 (PR 76 with Claude). 1.8.22: the room part (engine/parts/room.js) gives guide.room, what to ask in each of the six Space & Room tasks from her opening menu, her suites, her Money lines and her earlier answers, each topic once; G.roomTaskGuide moves there (Build 115). 1.8.21: G.roomTaskGuide in the core (PR 75, ChatGPT). 1.8.20: G.calendarProfits projects her Profits plan onto the working days of a calendar month (Day, Week and Month are views of one plan; Build 111, ChatGPT). 1.8.19: Profits takes patients per treatment (perTreatment) and gives each treatment its whole patients a week and its month. 1.8.18: an add-on can take zero extra minutes during a visit. 1.8.17: all selected visits count toward projected revenue and time, annual bills keep their billed amount, and her own cost wins over a library default. 1.8.16: G.visitPreview, what one visit of a treatment she is still pricing leaves after supplies and per hour (the Add a service sheet, Build 105), read from money.supplyBasis. 1.8.15: a machine she picked in Services is counted in To open once a treatment on her menu uses it (the device rule, Build 103), at its listed price with its source; money.board lines say what they are (item) and Services in To open splits per treatment (parts). 1.8.14: an owned Money line says where it was said (ownedFrom: answers, services or you), and G.unownNeed takes back "I own this". 1.8.13: Money's owned lines are one group, "You already own", From Services first, a line says if she can mark it owned, and Profits' default weekly patients stays within 0 to 40. 1.8.12: search (the search part, G.search), one box that finds every place a thing touches her plan. 1.8.11: live draft numbers while she edits her menu (money.visit.draft; the review still waits for the lock), and money.neededFor. 1.8.10: examples that are not hers (one advertised rent, another brand's kit) are comparisons beside her totals, never in them (E-64). 1.8.8: launch chapter numbers and labels come from guide content. 1.8.7: a locked treatment with a known contribution qualifies for Money review. 1.8.6: her Money review survives opening a finished menu (paused, not changed), a chapter's ember is work scheduled for any week, and the reopened flag is cleared when she completes her menu again. 1.8.5: the seven chapters on Today (homeJourney, in the candles part) and the flag an explicit menu unlock leaves. 1.8.4: the candle she is on, and the words for Today's candle card (the candles part). 1.8.3: verified cost and menu readings; 1.8.2: Service Safety in two parts, habits by service and credentials listed once (the safety part). 1.8.1: a finished step no longer hides what usually comes before the work after it (the roadmap part). Earlier note: Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var AREA_PACE_DAYS = 14; // how long one open candle usually takes, for the honest read of her opening date (companion.js says "about two weeks each")
   var arr = function (v) { return Array.isArray(v) ? v : []; };
@@ -66,7 +66,8 @@
      estimates. A plan carries the lowest level that can read all of it, in `v`. Every new saved field raises
      FORMAT, and an engine that meets a plan above its own level changes nothing in it: it cannot know what it
      would be throwing away. It still reads what it understands and says the plan is newer (`newerPlan`). */
-  var FORMAT = 10; // 10: a suite's utilities (and their monthly rate), its facility-license answer, "Need to confirm" kept per question, and follow-ups and replies about one question of a task (1.8.24, Sprint 2). Staging only until the founder approves it.
+  var FORMAT = 11; // 11: a suite's address and the person she deals with there (her words: they stay on her device), the room items it provides, where its sink is and whether access is confirmed (1.8.27, Build 123). Staging only until the founder approves it.
+  // 10: a suite's utilities (and their monthly rate), its facility-license answer, "Need to confirm" kept per question, and follow-ups and replies about one question of a task (1.8.24, Sprint 2). Staging only until the founder approves it.
   // 9: 9: a suite's laundry, sink, deposit, terms date and the day she passed on it, a decision's detail, and follow-ups and replies kept per task and party (1.8.23, Build 116; docs/contracts/connected-engine.md, 15). Staging only until the founder approves it.
   // 8: what an installed part keeps for her, under `ext` (1.8.0, the connected engine; approved by the founder on December 3, 2026).
   // 3: her approach on a service, and her collection (1.7.15). 4: her offerings (1.7.16). Both approved by the founder on December 1, 2026.
@@ -106,6 +107,7 @@
   var OWN_FIELDS = ['brand', 'brandName', 'category', 'tags', 'about', 'amount'];
   function level(p) {
     var road = obj(obj(p.ext).roadmap);
+    if (p.spaces.some(function (sp) { return !!sp.address || !!sp.contact || arr(sp.provides).length > 0 || !!sp.sinkAt || !!sp.sinkAccess; })) return 11;
     if (p.spaces.some(function (sp) { return own(sp, 'utilities') || own(sp, 'license') || sp.laundry === 'confirm' || sp.sinkCost === 'confirm'; }) || Object.keys(obj(road.callbacks)).some(function (k) { return k.indexOf('#') >= 0; }) || arr(road.replyLog).some(function (e) { return own(e, 'question'); })) return 10;
     if (p.spaces.some(function (sp) { return ['laundry', 'laundryRate', 'loadsPerMonth', 'sinkCost', 'termsOn', 'deposit', 'passedOn'].some(function (f) { return own(sp, f); }); }) || Object.keys(p.decisions).some(function (k) { return own(p.decisions[k], 'detail'); }) || own(road, 'callbacks') || own(road, 'replyLog')) return 9;
     if (p.ext && Object.keys(p.ext).length) return 8;
@@ -330,6 +332,14 @@
       if (['included','extra','confirm'].includes(sp.utilities)) out.utilities=sp.utilities;
       if (out.utilities==='extra' && amount(sp.utilitiesRate)!==null) out.utilitiesRate=amount(sp.utilitiesRate);
       if (['covered','own','confirm'].includes(sp.license)) out.license=sp.license;
+      // Build 123 (format 11): where it is and who she deals with (her words), the room items it provides (ids from
+      // her list, never words), where the sink is and whether she has access to it confirmed.
+      var ad = words(sp.address, 120), who = words(sp.contact, 60);
+      if (ad) out.address = ad; if (who) out.contact = who;
+      var gives = arr(sp.provides).filter(function (id, at, all) { return safeKey(id) && all.indexOf(id) === at; }).slice(0, 12);
+      if (gives.length) out.provides = gives;
+      if (['room','shared','none','confirm'].includes(sp.sinkAt)) out.sinkAt = sp.sinkAt;
+      if (['confirmed','confirm'].includes(sp.sinkAccess)) out.sinkAccess = sp.sinkAccess;
       if (isDate(sp.termsOn)) out.termsOn=sp.termsOn;
       if (sp.use === 'yes' || sp.use === 'no') out.use = sp.use;
       Object.keys(obj(sp.has)).slice(0, 12).forEach(function (key) { if (safeKey(key) && sp.has[key] === true) out.has[key] = true; });
@@ -736,6 +746,16 @@
 
   /* Her opening list: every need her services create, the state each one is in, and the
      checked options for it. */
+  /* What the suite she chose for opening provides (format 11). Only a room item, and never over something she owns
+     or already ordered: those stand. Nothing is saved for it: choose another suite and the item is back on her list
+     as it was, with any quote she had. */
+  function suiteGives(k, progress, needId) {
+    var at = arr(progress.spaces).findIndex(function (x) { return x.picked; }), sp = at < 0 ? null : progress.spaces[at];
+    if (!sp || arr(sp.provides).indexOf(needId) < 0) return null;
+    var n = arr(k.needs).find(function (x) { return x.id === needId; }), b = progress.buy[needId] || null;
+    if (!n || n.group !== 'room' || (b && ['ordered', 'received', 'owned'].indexOf(b.status) >= 0)) return null;
+    return { id: sp.id, label: sp.name || 'Space ' + (at + 1) };
+  }
   function buildShop(k, answers, menu, progress, choiceLabels, promote, asOf, listed, plans, menuDevice) {
     promote = promote || {}; menuDevice = menuDevice || {};
     /* A quote with a last day stops counting the day after. It is never replaced by a listed price. */
@@ -764,7 +784,9 @@
       var fromMenu = !b && !record && menuDevice[n.id] && index[menuDevice[n.id].product] ? menuDevice[n.id] : null, menuRecord = fromMenu ? index[fromMenu.product] : null;
       /* What the assessment already told us she has: a ticked item, or an answer the need names. */
       var fromAnswers = (!!n.owned && owned.indexOf(n.owned) >= 0) || (!!n.ownedWhen && evaluate(n.ownedWhen, { answers: answers }));
-      var state = waits ? 'waits' : b ? b.status : fromAnswers ? 'owned' : 'open';
+      // The suite she chose provides it: nothing to buy, like something she owns, and it says which suite.
+      var providedBy = waits || fromAnswers ? null : suiteGives(k, progress, n.id);
+      var state = waits ? 'waits' : providedBy ? 'owned' : b ? b.status : fromAnswers ? 'owned' : 'open';
       // Counted from her menu: open, nothing owned, nothing waiting. A quote, an order or "I own this" takes over.
       var viaMenu = !!fromMenu && state === 'open';
       /* An order she placed is a commitment whatever her plan says now. It goes on counting while its
@@ -819,6 +841,8 @@
         var pref = obj(progress.prefer[n.id]), named = arr(pref.systems).filter(function (pid) { return index[pid]; });
         if (record && named.length && named.indexOf(record.id) < 0) raise('prefers-another', 'You ordered ' + the + '. Your vision now names the ' + named.map(function (pid) { return optionName(index[pid]); }).join(' and the ') + '. The order stands until you change it.');
         if (pref.owned === true) raise('said-owned', 'You said you already have one, and you also ordered ' + the + '. Check that you need both.');
+        var chosenSuite = arr(progress.spaces).find(function (x) { return x.picked; });
+        if (n.group === 'room' && chosenSuite && arr(chosenSuite.provides).indexOf(n.id) >= 0) raise('suite-provides', 'You ordered ' + the + ', and ' + (chosenSuite.name || 'the suite you chose') + ' also provides one. The order stands. Check that you need both.');
         var dec = n.decision ? arr(k.decisions).find(function (d) { return d.id === n.decision; }) || null : null, savedChoice = dec ? progress.decisions[dec.id] || null : null;
         var opt = savedChoice ? arr(dec.options).find(function (o) { return o.id === savedChoice.option; }) || null : null;
         if (opt && (opt.owns || (opt.product && record && opt.product !== record.id))) raise('decision-differs', 'You ordered ' + the + '. Your choice in your journey now says ' + opt.label + '. The order stands until you change it.');
@@ -827,7 +851,7 @@
         id: n.id, group: n.group, title: n.title, tier: tier, tierLabel: TIERS[tier] || '', promoted: tier !== n.tier, art: n.art || '', why: n.why, decision: n.decision || '', choice: hint, ownable: !!n.owned,
         /* The machine a treatment on her menu uses, counted at its listed price (Build 103). Present only then. */
         ...(viaMenu && cost.kind === 'listed' ? { viaMenu: true, menuOffering: fromMenu.offering, menuProduct: { id: menuRecord.id, record: menuRecord, price: pr } } : {}),
-        state: state, fromAnswers: fromAnswers && !b, waitsFor: waits ? arr(n.services).filter(function (s) { return later.indexOf(s) >= 0; }) : [],
+        state: state, providedBy: providedBy, fromAnswers: fromAnswers && !b, waitsFor: waits ? arr(n.services).filter(function (s) { return later.indexOf(s) >= 0; }) : [],
         products: products, product: record ? { id: record.id, record: record, price: pr, supplies: modelSupplies(k, record.id, asOf) } : null,
         name: b && b.product === 'other' ? b.name || 'Your own choice' : record ? record.vendor.split(' / ')[0] + ' ' + record.product : '',
         buy: b ? buyOut(b) : null, committed: committed, held: held, conflicts: conflicts, retired: false,
@@ -924,7 +948,7 @@
       if (n.state === 'dropped') return;
       var put = function (g, why) { groups[g].push({ id: n.id, title: n.title, state: n.state, tier: n.tier, why: why }); };
       if (arr(n.conflicts).length) put('review', n.conflicts[0].text);
-      else if (n.state === 'owned') put('alreadyHave', 'You already have it.');
+      else if (n.state === 'owned') put('alreadyHave', n.providedBy ? n.providedBy.label + ' provides it.' : 'You already have it.');
       else if (n.coveredBy) put('alreadyHave', n.coveredBy + ' already lists this. Check that it does what you need.');
       else if (n.state === 'received') put('alreadyHave', 'It has arrived.');
       else if (n.state === 'ordered') put('review', n.late ? 'Ordered, and due after your opening date.' : 'Ordered. Check it when it arrives.');
@@ -1131,6 +1155,8 @@
         seen[s.id] = true;
         var saved = progress.steps[s.id] || {}, pre = !!s.doneWhen && evaluate(s.doneWhen, facts);
         var as = s.assist ? obj(s.assist) : null, b = as && as.need ? progress.buy[as.need] || null : null, bs = b ? b.status : '';
+        // Her suite provides it (Build 123): its purchase steps are reached, as they are for something she owns.
+        if (as && as.need && suiteGives(k, progress, as.need)) bs = 'owned';
         // A purchase she set aside takes its steps with it. So does one that is not on her list at all.
         if (as && as.stage && (bs === 'deferred' || bs === 'dropped' || !needListed(as.need))) return;
         // A purchase step is done when the purchase really reached that stage, never by a tick alone.
@@ -1592,7 +1618,7 @@
   function spacesPart(c) {
     var k = c.k, progress = c.progress;
     var checks = arr(k.spaceChecks).map(function (c) { return { id: c[0], label: c[1] }; });
-    var spaces = { checks: checks, items: progress.spaces.map(function (sp) { return { id: sp.id, ...(sp.deposit!=null?{deposit:sp.deposit}:{}), ...(sp.passedOn?{passedOn:sp.passedOn}:{}), laundry:sp.laundry || '', laundryRate:sp.laundryRate ?? null, loadsPerMonth:sp.loadsPerMonth ?? null, sinkCost:sp.sinkCost || '', utilities:sp.utilities || '', utilitiesRate:sp.utilitiesRate ?? null, license:sp.license || '', termsOn:sp.termsOn || '', name: sp.name || '', note: sp.note || '', rent: own(sp, 'rent') ? sp.rent : null, use: sp.use || '', has: Object.assign({}, sp.has), met: checks.filter(function (c) { return sp.has[c.id]; }).length, picked: !!sp.picked }; }) };
+    var spaces = { checks: checks, items: progress.spaces.map(function (sp) { return { id: sp.id, ...(sp.deposit!=null?{deposit:sp.deposit}:{}), ...(sp.passedOn?{passedOn:sp.passedOn}:{}), laundry:sp.laundry || '', laundryRate:sp.laundryRate ?? null, loadsPerMonth:sp.loadsPerMonth ?? null, sinkCost:sp.sinkCost || '', utilities:sp.utilities || '', utilitiesRate:sp.utilitiesRate ?? null, license:sp.license || '', address: sp.address || '', contact: sp.contact || '', provides: arr(sp.provides).slice(), sinkAt: sp.sinkAt || '', sinkAccess: sp.sinkAccess || '', termsOn:sp.termsOn || '', name: sp.name || '', note: sp.note || '', rent: own(sp, 'rent') ? sp.rent : null, use: sp.use || '', has: Object.assign({}, sp.has), met: checks.filter(function (c) { return sp.has[c.id]; }).length, picked: !!sp.picked }; }) };
     return { spaces: spaces };
   }
   /* Which brands serve a service, by shelf and approach. A brand with no approach recorded is shown on every approach of its shelf. */
@@ -1807,7 +1833,7 @@
     Object.keys(p.buy).forEach(function (k) { delete p.buy[k].name; delete p.buy[k].ref; });
     Object.keys(p.prefer).forEach(function (k) { delete p.prefer[k].other; if (!Object.keys(p.prefer[k]).length) delete p.prefer[k]; });
     Object.keys(p.compare).forEach(function (k) { Object.keys(p.compare[k]).forEach(function (pid) { delete p.compare[k][pid].note; }); });
-    p.spaces.forEach(function (sp) { delete sp.name; delete sp.note; });
+    p.spaces.forEach(function (sp) { delete sp.name; delete sp.note; delete sp.address; delete sp.contact; });
     Object.keys(p.steps).forEach(function (k) { delete p.steps[k].who; delete p.steps[k].note; if (!Object.keys(p.steps[k]).length) delete p.steps[k]; });
     /* Her own product: its name, a brand in her words, her description and what she pays are hers. Its type and a catalog brand say nothing about her. */
     Object.keys(p.collect).forEach(function (k) { delete p.collect[k].name; delete p.collect[k].brandName; delete p.collect[k].about; delete p.collect[k].amount; });

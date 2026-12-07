@@ -170,7 +170,7 @@
         ui.host.change(p=>ui.G.answerSuiteQuestions(p,ui.K,id,sid,answers,on));
         ui.host.toast(question?'Answer saved':'Answers saved');
         // Back to the same task, on the same suite.
-        ui.host.closeThen(sheet,()=>{ui.host.refresh();if(!document.querySelector('[data-home-list].is-open'))window.MMWeekDesk.detail(ui.host,id);});
+        ui.host.closeThen(sheet,()=>{ui.host.refresh();if(!document.querySelector('[data-home-list].is-open')&&!(ui.returning&&ui.returning()))window.MMWeekDesk.detail(ui.host,id);});
       };
     });
   };
@@ -193,7 +193,7 @@
     const start=choices.some(c=>c[0]===arg)?arg:spaces.find(s=>s.picked)?.id || choices[0][0];
     replaceSheet(()=>{
       const sheet=ui.sheet('Suite terms','<form>'+ui.chips('Space','suite',choices,start)+
-        '<div data-terms></div><div data-preview></div><button class="cx-button primary" name="apply" value="quote">Save terms</button> <button class="cx-button" name="apply" value="choose" data-choose>Use for opening</button></form>');
+        '<div data-terms></div><div data-preview></div><button class="cx-button primary" name="apply" value="quote">Save terms</button> <button class="cx-button" name="apply" value="choose" data-choose>Choose this suite</button></form>');
       const form=sheet.querySelector('form');
       const suite=()=>form.querySelector('[name=suite]:checked')?.value || start;
       function load(){
@@ -216,11 +216,11 @@
         e.preventDefault();if(!ui.host.canWrite())return;
         const f=new FormData(form), id=suite(), on=ui.guide().asOf, values=valuesOf(f);
         const confirm=e.submitter?.value==='confirm', choose=e.submitter?.value==='choose';
-        // First tap on "Use for opening": save her terms, then show what Money would change and ask once more.
+        // First tap on "Choose this suite": save her terms, then show what Money would change and ask once more.
         if(choose){
           ui.host.change(p=>ui.G.recordSuiteTerms(p,ui.K,id,values,on,summaryOf(values,false)),true);
           const preview=ui.host.spacePickPreview?ui.host.spacePickPreview(id):null;
-          form.querySelector('[data-preview]').innerHTML=previewHtml(preview)+'<button class="cx-button primary" name="apply" value="confirm">Use '+esc(values.name||'this suite')+' for opening</button>';
+          form.querySelector('[data-preview]').innerHTML=previewHtml(preview)+'<button class="cx-button primary" name="apply" value="confirm">Choose '+esc(values.name||'this suite')+'</button>';
           form.querySelector('[data-choose]').hidden=true;
           form.querySelector('.fu-preview')?.scrollIntoView({block:'nearest'});
           return;

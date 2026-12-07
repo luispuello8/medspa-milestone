@@ -28,13 +28,13 @@ async function check(browser, width, fx) {
     p=fx.G.unlockMenu(fx.lockedMenu(fx.menu(p,{single:65})),fx.D);
     p=fx.G.completeMenu(fx.G.setOffering(p,fx.K,{name:'Glownar',service:'skin',kind:'treatment',approaches:['device-assisted'],visit:'trt:hydro',uses:[],minutes:60,amount:150,status:'ready'},fx.D),fx.K,fx.D);
     await page.goto(origin+'/companion?sample=1');
-    await page.locator('.wd-card').waitFor();
+    await page.locator('.th-home').waitFor();
     await page.evaluate(({plan,answers})=>{
       const key='mm-companion-sample-v2',s=JSON.parse(localStorage.getItem(key));
       s.guide=plan;s.answers=answers;localStorage.setItem(key,JSON.stringify(s));localStorage.removeItem('mm-money-folds-v2');
     },{plan:p,answers:fx.A({role:'esthetician',services:['skin'],region:'Rhode Island'})});
     await page.reload();
-    await page.locator('.wd-card').waitFor();
+    await page.locator('.th-home').waitFor();
     await page.locator('.c-nav button:has-text("Money")').first().click();
     const money=page.locator('.ml-money');
     await money.waitFor();
@@ -46,7 +46,7 @@ async function check(browser, width, fx) {
     assert.equal(await money.locator('[data-cx=moneyFolds]').innerText(),'Open all');
     assert.ok(await services.locator('summary .ml-peek .ml-thumb').count()>=2);
     const hint=money.locator('.mm-control-hint');
-    assert.match(await hint.innerText(),/Tap a section to see what is inside\. Open all shows everything\./);
+    assert.match(await hint.innerText(),/Tap a section to see its costs\./);
     if(shots)await page.screenshot({path:path.join(shots,'To-open-folded-'+width+'.png'),fullPage:true});
     // Tapping a section opens it, and its parts inside are open.
     await services.locator('summary').first().click();
@@ -54,7 +54,7 @@ async function check(browser, width, fx) {
     assert.equal(await services.locator('details.ml-part:not([open])').count(),0);
     // Got it: the tip does not come back.
     await hint.getByRole('button',{name:/Dismiss tip/}).click();
-    await page.reload();await page.locator('.wd-card').waitFor();
+    await page.reload();await page.locator('.th-home').waitFor();
     await page.locator('.c-nav button:has-text("Money")').first().click();
     await money.waitFor();
     assert.equal(await money.locator('.mm-control-hint').count(),0);
@@ -87,7 +87,7 @@ async function check(browser, width, fx) {
     assert.ok(await services.locator('summary .ml-peek .ml-thumb').count()>=2);
     // One section open; remembered after a reload.
     await services.locator('summary').first().click();
-    await page.reload();await page.locator('.wd-card').waitFor();
+    await page.reload();await page.locator('.th-home').waitFor();
     await page.locator('.c-nav button:has-text("Money")').first().click();
     await money.waitFor();
     assert.deepEqual(await page.evaluate(()=>Array.from(document.querySelectorAll('.ml-money details.ml-group')).filter(d=>d.open).map(d=>d.dataset.ledgerGroup)),['setup-services']);

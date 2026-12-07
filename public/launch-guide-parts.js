@@ -217,6 +217,8 @@
     const c = n.cost || {}, line = Object.assign({ amount: null, evidence: 'needed', state: 'needed', paid: 0, remaining: null, source: '', sourceUrl: '', checkedOn: '', stale: false, payments: [], note: '' }, base);
     // The product she chose, else the machine a treatment on her menu uses (Build 103): either way its source shows.
     const product = n.product && n.product.record ? n.product.record : n.menuProduct && n.menuProduct.record ? n.menuProduct.record : null;
+    // Provided by the suite she chose (Build 123): nothing to buy, and the line says which suite.
+    if (n.state === 'owned' && n.providedBy) return Object.assign(line, { amount: 0, evidence: 'owned', state: 'credited', remaining: 0, from: 'foundation', note: 'provided-by-suite', fromSpace: { id: n.providedBy.id, label: n.providedBy.label, termsOn: '' } });
     if (n.state === 'owned' && c.kind !== 'paid' && c.kind !== 'listed-paid') return Object.assign(line, { amount: 0, evidence: 'owned', state: 'credited', remaining: 0, from: 'foundation' });
     if (c.kind === 'paid') return Object.assign(line, { amount: c.value, evidence: 'paid', state: 'paid', paid: c.value, remaining: 0 });
     // An order placed at the listed price is committed, and is not yet a receipt.
@@ -302,6 +304,8 @@
       if (id === 'cost:rent' && typeof sp.rent === 'number') return { amount: sp.rent, evidence: 'quote', note: 'from-chosen-space', perMonth: true, fromSpace: tag };
       // Her one-time deposit (PR 76), kept apart from monthly rent and laundry.
       if (id === 'cost:location-deposit' && typeof sp.deposit === 'number') return { amount: sp.deposit, evidence: 'quote', note: 'from-chosen-space', fromSpace: tag };
+      // A sink she pays to install (Build 123): a one-time cost with no number until she has the quote. Never zero.
+      if (id === 'cost:buildout') return sp.sinkCost === 'founder' ? { amount: null, evidence: 'needed', note: 'sink-install-needed', fromSpace: tag } : null;
       // Utilities (Sprint 2): included is $0 quoted; extra is her monthly rate, or unknown (never zero) until she has it.
       // "Need to confirm" changes nothing in Money.
       if (id === 'cost:utilities') {
@@ -570,10 +574,12 @@
   }
 
   /* What choosing a suite for opening would change in Money, before she chooses it:
-     G.spacePickPreview(input, spaceId) -> { space, rows[{ id, label, before, after, conflict }], monthlyBefore,
-     monthlyAfter, changes }. `before` and `after` are { amount, evidence, note }; an unknown amount stays null. It
+     G.spacePickPreview(input, spaceId) -> { space, rows[{ id, label, cadence, before, after, conflict }], monthlyBefore,
+     monthlyAfter, changes, list }. `list` (Build 123) is what changes on her opening list:
+     { provided[{ id, title }] the suite provides these, so they leave what she buys; back[{ id, title }] the suite she
+     is leaving provided these, so they return to her list; kept[{ id, title }] what she owns or ordered, untouched }. `before` and `after` are { amount, evidence, note }; an unknown amount stays null. It
      builds the plan twice (as it is, and with that suite chosen) and saves nothing. */
-  const PREVIEW_COSTS = ['cost:location-deposit', 'cost:rent', 'cost:utilities', 'cost:laundry'];
+  const PREVIEW_COSTS = ['cost:location-deposit', 'cost:buildout', 'cost:rent', 'cost:utilities', 'cost:laundry'];
   function spacePickPreview(input, spaceId) {
     const inp = input || {}, progress = inp.progress || G.begin({}, inp.asOf);
     const now = G.build(inp), sp = ((now.spaces && now.spaces.items) || []).find(x => x.id === spaceId);
@@ -582,10 +588,17 @@
     const pick = (g, id) => { const l = g.money.expenses[id]; return l ? { amount: l.amount, evidence: l.evidence, note: l.note || '' } : { amount: null, evidence: 'none', note: '' }; };
     const rows = PREVIEW_COSTS.map(id => {
       const after = next.money.expenses[id] || null;
-      return { id: id, label: after ? after.label : id, before: pick(now, id), after: pick(next, id), conflict: after && after.conflict ? after.conflict : null };
+      return { id: id, label: after ? after.label : id, cadence: after ? after.cadence : (now.money.expenses[id] || {}).cadence || '', before: pick(now, id), after: pick(next, id), conflict: after && after.conflict ? after.conflict : null };
     }).filter(r => r.before.amount !== r.after.amount || r.before.evidence !== r.after.evidence || r.before.note !== r.after.note || r.conflict);
+    // Her opening list: what the suite takes off it, what comes back, and what a suite never touches.
+    const room = g => ((g.shop && g.shop.needs) || []).filter(n => n.group === 'room'), was = Object.create(null);
+    room(now).forEach(n => { was[n.id] = n; });
+    const named = n => ({ id: n.id, title: n.title });
+    const list = { provided: room(next).filter(n => n.providedBy && !(was[n.id] && was[n.id].providedBy)).map(named),
+      back: room(next).filter(n => !n.providedBy && was[n.id] && was[n.id].providedBy).map(named),
+      kept: room(next).filter(n => !n.providedBy && (n.state === 'owned' || n.committed)).map(named) };
     return { space: { id: sp.id, label: sp.name || 'Space ' + (now.spaces.items.indexOf(sp) + 1), picked: sp.picked }, rows: rows,
-      monthlyBefore: now.money.monthly.total, monthlyAfter: next.money.monthly.total, changes: rows.length > 0 };
+      monthlyBefore: now.money.monthly.total, monthlyAfter: next.money.monthly.total, changes: rows.length > 0 || list.provided.length > 0 || list.back.length > 0, list: list };
   }
 
   G.extend({
@@ -1778,7 +1791,8 @@
     function row(line, pane) {
       const est = lineEstimates[line.id] || null;
       let status, amount = line.amount, evidence = line.evidence, billed = line.billed ?? null, source = null, note = '';
-      if (line.evidence === 'owned') { status = 'owned'; amount = 0; note = 'You already own'; }
+      const provided = line.evidence === 'owned' && line.note === 'provided-by-suite' && line.fromSpace;
+      if (line.evidence === 'owned') { status = 'owned'; amount = 0; note = provided ? 'Provided by ' + line.fromSpace.label : 'You already own'; }
       else if (est?.mine) { status = 'mine'; evidence = 'allowance'; amount = est.amount; billed = est.billed; }
       else if (line.evidence === 'listed' && amount !== null) { status = 'estimate'; source = { label: line.source || '', url: line.sourceUrl || '', checkedOn: line.checkedOn || '', note: '' }; }
       else if (amount !== null) status = 'mine';
@@ -1788,7 +1802,7 @@
       // A number from the suite she chose says which suite, and when she saved its terms. Her own amount, when it
       // differs, is kept and the suite's is named beside it.
       const sp = line.fromSpace || (line.conflict && line.conflict.space) || null;
-      if (sp) {
+      if (sp && !provided) {
         const usd = a => '$' + (Number.isInteger(a) ? a.toLocaleString('en-US') : Number(a).toFixed(2));
         note = line.conflict ? 'Yours is kept. ' + sp.label + ' says ' + (line.conflict.spaceAmount === null ? 'an amount still to confirm' : line.conflict.spaceNote === 'included-in-rent' ? 'included in rent' : usd(line.conflict.spaceAmount))
           : line.note === 'included-in-rent' ? 'Included in rent at ' + sp.label
@@ -1796,6 +1810,7 @@
           : line.note === 'loads-needed' ? sp.label + ' bills ' + usd(sp.rate) + ' a load. Add your loads a month'
           : line.note === 'laundry-rate-needed' ? 'Ask ' + sp.label + ' for the laundry rate'
           : line.note === 'offsite-laundry' ? 'No laundry at ' + sp.label + '. Add your linen cost'
+          : line.note === 'sink-install-needed' ? 'You pay to install the sink at ' + sp.label + '. Add the quote when you have it'
           : 'From ' + sp.label + (sp.termsOn ? ', terms saved ' + sp.termsOn : '');
       }
       const n = line.need ? needs.get(line.need) : null;
@@ -1835,6 +1850,7 @@
     function ownedFrom(line, status) {
       if (status !== 'owned' || !line.need) return '';
       const need = needs.get(line.need);
+      if (need && need.providedBy) return 'suite';
       if (need && need.fromAnswers) return 'answers';
       if (t.obj(t.obj(c.progress).prefer)[line.need] && c.progress.prefer[line.need].owned === true) return 'services';
       return t.obj(t.obj(c.progress).buy)[line.need] && c.progress.buy[line.need].status === 'owned' ? 'you' : 'answers';
@@ -1865,7 +1881,7 @@
         if (!inGroup.length) return null;
         const parts = key === 'services' && pane === 'setup' ? partsOf(inGroup) : null;
         inGroup.forEach(r => { delete r.group; delete r._line; });
-        const label = TILES.indexOf(key) >= 0 ? 'From ' + (chapters[key] || key) + ' milestone' : key === 'services' ? 'From Services' : key === 'owned' ? 'You already own' : key === 'mine' ? 'Added by you' : pane === 'setup' ? 'Other opening costs' : 'Other monthly bills';
+        const label = TILES.indexOf(key) >= 0 ? 'From ' + (chapters[key] || key) + ' milestone' : key === 'services' ? 'From Services' : key === 'owned' ? (inGroup.every(r => r.ownedFrom === 'suite') ? 'Your suite provides' : inGroup.some(r => r.ownedFrom === 'suite') ? 'You own or your suite provides' : 'You already own') : key === 'mine' ? 'Added by you' : pane === 'setup' ? 'Other opening costs' : 'Other monthly bills';
         const chapter = CHAPTER[key] || (chapterOf[key] ? { number: chapterOf[key].number, label: chapterOf[key].label } : null);
         return Object.assign({ key: key, label: label, chapter: chapter, total: t.cents(inGroup.reduce((s, r) => s + (r.amount || 0), 0)), estimated: inGroup.filter(r => r.status === 'estimate').length, missing: inGroup.filter(r => r.status === 'missing').length, lines: inGroup }, parts ? { parts: parts } : {});
       }).filter(Boolean);
@@ -3293,6 +3309,41 @@
      question as it was, dates each answer in her log, sets a follow-up for a question she still has to confirm, and
      closes the follow-up of a question she answered. It never completes the task.
 
+   THE SUITE RECORD (Build 123, plan format 11)
+     The founder's MVP gate: "Ruby can tour a suite, record what it provides, choose it, see her bills and inventory
+     update, and later retrieve the landlord's exact answer." One record for each suite she is weighing:
+       guide.room.suites = [record]      G.suiteRecord(guide, suiteId) returns one, or null
+       record  { id, label, state: 'chosen' | 'passed' | 'comparing', passedOn, termsOn,
+                 address, directions (a maps link made from her address, '' without one), contact,
+                 costs[{ id: rent | deposit | utilities | laundry, label, text, known, to: 'monthly' | 'once', cost }],
+                 provides[{ id, title, art, on, mine }]   every room item on her list; `on` when this suite provides
+                                                          it; `mine` is 'owned', 'ordered' or 'received' when it is
+                                                          already hers, whatever the suite provides
+                 sink { at, atLabel, access, accessLabel, pays, paysLabel },
+                 questions[] (the rent questions for this suite, as above), answered,
+                 followUps[{ key, subject, date, overdue }]   what she is still waiting to hear about this suite
+                 history[{ on, kind: 'terms' | 'reply', text }]   every dated answer and reply, newest first. A
+                                                          corrected answer never replaces the earlier one
+                 verify[string] }                         what remains to verify, in plain words
+     Her address and the person she deals with are her own words: they stay on her device. What a suite provides
+     is a list of ids from her own opening list, and the sink answers are choices.
+     G.saveSuiteRecord(plan, K, suiteId, values, on): saves { name, address, contact, provides[], sinkAt,
+       sinkAccess, sinkCost }, only what is given and only what changed. A change to what the suite provides or to
+       its sink is dated in her log; a name, an address or a contact is not a term and is not logged.
+     G.chooseSuite(plan, K, suiteId, on): "Choose this suite". It marks the suite chosen for opening and dates the
+       choice with its terms. The suite she had chosen before is marked Passed with its terms and history kept.
+       Nothing else is written: Money and her list follow because they read the chosen suite.
+
+   THE TREATMENT ROOM (Build 123)
+     guide.room.equipment = { suite: { id, label } | null, own[], provided[], need[] }: the room items on her
+     opening list, each in exactly one group. item { id, title, art, status, date, name, amount }
+       own       status 'foundation' (her Foundation answers), 'marked' (she said so) or 'received' (date)
+       provided  status 'provided': the suite she chose provides it
+       need      status 'ordered' (date: when it is due, if she has one), 'quoted' (amount), 'choosing' (name: the
+                 product she is looking at) or 'open'
+     What she owns stays owned whichever suite she chooses. What a suite provided returns to `need` when she
+     chooses another suite that does not provide it.
+
    To extend: a new question is one line in TOPICS below, with the services or treatments it applies to. */
 (function (root, install) {
   if (typeof module === 'object' && module.exports) module.exports = install;
@@ -3329,6 +3380,11 @@
       text: () => 'Whose facility license covers this room and your services?', subject: () => 'Whose facility license covers the room' }
   ];
   const money = a => a === null || a === undefined ? '' : '$' + (Number.isInteger(a) ? a.toLocaleString('en-US') : Number(a).toFixed(2));
+  /* The suite record's sink answers (Build 123). Who pays uses the same choices as the rent question. */
+  const SINK_AT = [['room', 'In the room'], ['shared', 'Shared, outside the room'], ['none', 'No sink yet'], ['confirm', 'Need to confirm']];
+  const SINK_ACCESS = [['confirmed', 'Access confirmed'], ['confirm', 'Need to confirm']];
+  const SINK_PAYS = [['existing', 'Already installed'], ['landlord', 'Landlord pays to install'], ['founder', 'I pay to install'], ['confirm', 'Need to confirm']];
+  const labelOf = (list, id) => { const hit = list.find(c => c[0] === id); return hit ? hit[1] : ''; };
   /* Her answer to one question for one suite: the chip she picked and the words for it. */
   function answerOf(q, sp) {
     if (q.id === 'rent') {
@@ -3468,7 +3524,111 @@
 
     // The wording follows her choice of space: "suite" for a suite in a shared building.
     if (word === 'suite') Object.keys(tasks).forEach(id => { tasks[id].questions = tasks[id].questions.map(q => q.replace(/\bthe space\b/g, 'the suite')); tasks[id].next = tasks[id].questions[0] || ''; });
-    guide.room = { tasks: tasks };
+    /* Build 123: each suite as one record, for the suite sheet. Everything here is read from what she saved. */
+    const roomNeeds = ((guide.shop && guide.shop.needs) || []).filter(n => n.group === 'room' && ['waits', 'dropped', 'deferred'].indexOf(n.state) < 0);
+    const callbacks = (guide.roadmap && guide.roadmap.callbacks) || [], replyLog = (guide.roadmap && guide.roadmap.replyLog) || [];
+    const mineOf = n => n.providedBy ? '' : n.state === 'owned' ? 'owned' : n.state === 'ordered' || n.state === 'received' ? n.state : '';
+    const suites = spaces.map((sp, i) => {
+      const label = sp.name || ('Space ' + (i + 1)), asked = (tasks[RENT_TASK].suites.find(s => s.id === sp.id) || { questions: [] }).questions;
+      const costs = [
+        { id: 'rent', label: 'Monthly rent', text: sp.rent === null ? 'Still to confirm' : money(sp.rent) + ' a month', known: sp.rent !== null, to: 'monthly', cost: 'cost:rent' },
+        { id: 'deposit', label: 'One-time deposit', text: typeof sp.deposit === 'number' ? money(sp.deposit) : 'Still to confirm', known: typeof sp.deposit === 'number', to: 'once', cost: 'cost:location-deposit' },
+        { id: 'utilities', label: 'Utilities', text: sp.utilities === 'included' ? 'Included in rent' : sp.utilities === 'extra' ? (sp.utilitiesRate === null ? 'Costs extra · amount still to confirm' : money(sp.utilitiesRate) + ' a month') : 'Still to confirm',
+          known: sp.utilities === 'included' || (sp.utilities === 'extra' && sp.utilitiesRate !== null), to: 'monthly', cost: 'cost:utilities' }];
+      if (linens || sp.laundry) costs.push({ id: 'laundry', label: 'Laundry', to: 'monthly', cost: 'cost:laundry',
+        text: sp.laundry === 'included' ? 'Included in rent' : sp.laundry === 'monthly' ? (sp.laundryRate === null ? 'Monthly fee · amount still to confirm' : money(sp.laundryRate) + ' a month')
+          : sp.laundry === 'load' ? (sp.laundryRate === null ? 'Per load · rate still to confirm' : money(sp.laundryRate) + ' a load') + (sp.loadsPerMonth === null ? '' : ' × ' + sp.loadsPerMonth + ' loads a month')
+          : sp.laundry === 'offsite' ? 'No laundry on site' : 'Still to confirm',
+        known: sp.laundry === 'included' || sp.laundry === 'offsite' || (sp.laundry === 'monthly' && sp.laundryRate !== null) || (sp.laundry === 'load' && sp.laundryRate !== null && sp.loadsPerMonth !== null) });
+      const sink = { at: sp.sinkAt || '', atLabel: labelOf(SINK_AT, sp.sinkAt), access: sp.sinkAccess || '', accessLabel: labelOf(SINK_ACCESS, sp.sinkAccess) === 'Need to confirm' ? 'Access still to confirm' : labelOf(SINK_ACCESS, sp.sinkAccess),
+        pays: sp.sinkCost || '', paysLabel: labelOf(SINK_PAYS, sp.sinkCost) };
+      const mine = callbacks.filter(cb => cb.target === sp.id);
+      // What remains to verify: every cost without an answer, then the sink, in the order she would ask.
+      const verify = costs.filter(c => !c.known).map(c => c.label);
+      if (!sink.at || sink.at === 'confirm') verify.push('Where the sink is');
+      if ((sink.at === 'room' || sink.at === 'shared') && sink.access !== 'confirmed') verify.push('Sink access, in writing');
+      if (sink.at === 'none' && (!sink.pays || sink.pays === 'confirm' || sink.pays === 'existing')) verify.push('Who pays to install a sink');
+      if (sink.pays === 'founder') verify.push('A quote to install the sink');
+      asked.filter(q => q.id === 'license' && q.state !== 'answered').forEach(q => verify.push(q.label));
+      return { id: sp.id, label: label, state: sp.picked ? 'chosen' : sp.passedOn ? 'passed' : 'comparing', passedOn: sp.passedOn || '', termsOn: sp.termsOn || '',
+        address: sp.address || '', directions: sp.address ? 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(sp.address) : '', contact: sp.contact || '',
+        costs: costs, sink: sink,
+        provides: roomNeeds.map(n => ({ id: n.id, title: n.title, art: n.art || '', on: (sp.provides || []).indexOf(n.id) >= 0, mine: mineOf(n) })),
+        questions: asked, answered: asked.filter(q => q.state === 'answered').length,
+        followUps: mine.map(cb => ({ key: cb.key, subject: cb.subject || cb.title, date: cb.date, overdue: !!cb.overdue })),
+        history: replyLog.filter(e => e.target === sp.id).slice().sort((a, b) => (a.on < b.on ? 1 : a.on > b.on ? -1 : b.at - a.at)).map(e => ({ on: e.on, kind: e.kind === 'terms' ? 'terms' : 'reply', text: e.answer })),
+        verify: verify };
+    });
+    /* Build 123: the treatment room's furnishings, each in one group. */
+    const item = (n, status, more) => Object.assign({ id: n.id, title: n.title, art: n.art || '', status: status, date: '', name: '', amount: null }, more || {});
+    const equipment = { suite: picked ? { id: picked.id, label: picked.name || ('Space ' + (spaces.indexOf(picked) + 1)) } : null, own: [], provided: [], need: [] };
+    roomNeeds.forEach(n => {
+      const b = n.buy || {};
+      if (n.providedBy) equipment.provided.push(item(n, 'provided'));
+      else if (n.state === 'owned') equipment.own.push(item(n, n.fromAnswers ? 'foundation' : 'marked'));
+      else if (n.state === 'received') equipment.own.push(item(n, 'received', { date: b.receivedOn || '', name: n.name || '' }));
+      else if (n.state === 'ordered') equipment.need.push(item(n, 'ordered', { date: b.eta || '', name: n.name || '' }));
+      else if (typeof b.quote === 'number') equipment.need.push(item(n, 'quoted', { amount: b.quote, name: n.name || '' }));
+      else equipment.need.push(item(n, n.name ? 'choosing' : 'open', { name: n.name || '' }));
+    });
+    guide.room = { tasks: tasks, suites: suites, equipment: equipment };
+  }
+
+  /* One suite's record for the suite sheet, or null. */
+  function suiteRecord(guide, id) {
+    const list = guide && guide.room && guide.room.suites;
+    return (list || []).find(s => s.id === id) || null;
+  }
+
+  /* Save a suite's details: G.saveSuiteRecord(plan, K, suiteId, values, on). Only what is given is read, and only
+     what changed is saved. What the suite provides and its sink are terms: a change is dated in her log. */
+  function saveSuiteRecord(plan, K, suiteId, values, on) {
+    if (!/^s[1-4]$/.test(suiteId) || !G.isDate(on)) return G.normalize(plan);
+    const v = values && typeof values === 'object' ? values : {}, given = key => Object.prototype.hasOwnProperty.call(v, key);
+    const text = (x, max) => String(x === null || x === undefined ? '' : x).replace(/\s+/g, ' ').trim().slice(0, max);
+    const before = (G.normalize(plan).spaces || []).find(sp => sp.id === suiteId) || null, was = before || { has: {} };
+    const patch = {}, said = [];
+    const name = given('name') ? text(v.name, 60) : '';
+    if (name && name !== was.name) patch.name = name; else if (!before) patch.name = 'Suite ' + suiteId.slice(1);
+    if (given('address') && text(v.address, 120) !== (was.address || '')) patch.address = text(v.address, 120);
+    if (given('contact') && text(v.contact, 60) !== (was.contact || '')) patch.contact = text(v.contact, 60);
+    if (given('provides')) {
+      const room = ((K && K.needs) || []).filter(n => n.group === 'room');
+      const next = room.filter(n => Array.isArray(v.provides) && v.provides.indexOf(n.id) >= 0);
+      const ids = next.map(n => n.id), old = (was.provides || []).slice().sort().join(',');
+      if (ids.slice().sort().join(',') !== old) { patch.provides = ids; said.push(ids.length ? 'Provides: ' + next.map(n => n.title).join(', ') : 'Provides nothing on your list'); }
+    }
+    const sinkWas = [was.sinkAt || '', was.sinkAccess || '', was.sinkCost || ''].join('|');
+    if (given('sinkAt') && (v.sinkAt === '' || SINK_AT.some(c => c[0] === v.sinkAt)) && v.sinkAt !== (was.sinkAt || '')) {
+      patch.sinkAt = v.sinkAt;
+      // The same fact as the tour check "A sink in or near the room": answered once.
+      if (v.sinkAt === 'room' || v.sinkAt === 'shared') patch.has = { sink: true }; else if (v.sinkAt === 'none') patch.has = { sink: false };
+    }
+    if (given('sinkAccess') && (v.sinkAccess === '' || SINK_ACCESS.some(c => c[0] === v.sinkAccess)) && v.sinkAccess !== (was.sinkAccess || '')) patch.sinkAccess = v.sinkAccess;
+    if (given('sinkCost') && (v.sinkCost === '' || SINK_PAYS.some(c => c[0] === v.sinkCost)) && v.sinkCost !== (was.sinkCost || '')) patch.sinkCost = v.sinkCost;
+    const now = Object.assign({}, was, patch);
+    if ([now.sinkAt || '', now.sinkAccess || '', now.sinkCost || ''].join('|') !== sinkWas) {
+      const words = [labelOf(SINK_AT, now.sinkAt), now.sinkAccess === 'confirmed' ? 'Access confirmed' : now.sinkAccess === 'confirm' ? 'Access still to confirm' : '', labelOf(SINK_PAYS, now.sinkCost)].filter(Boolean);
+      said.push('Sink: ' + (words.join(' · ') || 'answers removed'));
+    }
+    if (!Object.keys(patch).length) return G.normalize(plan);
+    if (said.length) patch.termsOn = on;
+    return G.recordSuiteTerms(plan, K, suiteId, patch, on, said.join(' · '));
+  }
+
+  /* "Choose this suite": G.chooseSuite(plan, K, suiteId, on). The choice is dated with the suite's terms as they
+     stand, so her log says what she chose it for. The suite she had chosen is marked Passed, with everything kept. */
+  function chooseSuite(plan, K, suiteId, on) {
+    const p = G.normalize(plan), sp = (p.spaces || []).find(x => x.id === suiteId);
+    if (!sp || sp.picked || !G.isDate(on)) return p;
+    const room = ((K && K.needs) || []).filter(n => n.group === 'room' && (sp.provides || []).indexOf(n.id) >= 0).map(n => n.title);
+    const summary = ['Chose ' + (sp.name || 'this suite') + ' for opening',
+      typeof sp.rent === 'number' ? money(sp.rent) + ' a month' : 'Rent still to confirm',
+      typeof sp.deposit === 'number' ? money(sp.deposit) + ' deposit' : '',
+      sp.utilities === 'included' ? 'Utilities included' : sp.utilities === 'extra' ? 'Utilities extra' + (typeof sp.utilitiesRate === 'number' ? ' ' + money(sp.utilitiesRate) + ' a month' : '') : '',
+      sp.laundry === 'included' ? 'Laundry included' : '',
+      room.length ? 'Provides: ' + room.join(', ') : ''].filter(Boolean).join(' · ');
+    return G.recordSuiteTerms(p, K, suiteId, { picked: true }, on, summary);
   }
 
   /* Answers to the rent questions for one suite: G.answerSuiteQuestions(plan, K, taskId, suiteId, answers, on).
@@ -3673,7 +3833,10 @@
       s.rent === null ? 'Rent still to confirm' : usd(s.rent) + ' per month',
       s.laundry === 'included' ? 'Laundry included in rent' : s.laundry === 'monthly' ? 'Laundry ' + (s.laundryRate === null ? 'monthly fee still to confirm' : usd(s.laundryRate) + ' per month')
         : s.laundry === 'load' ? 'Laundry ' + (s.laundryRate === null ? 'per load, rate still to confirm' : usd(s.laundryRate) + ' per load') + (s.loadsPerMonth === null ? ', loads a month still to estimate' : ', about ' + s.loadsPerMonth + ' loads a month') : s.laundry === 'offsite' ? 'No laundry on site' : 'Laundry still to confirm',
+      s.sinkAt ? 'Sink: ' + labelOf(SINK_AT, s.sinkAt).toLowerCase() : '', s.sinkAccess === 'confirmed' ? 'Sink access confirmed' : '',
       s.sinkCost === 'landlord' ? 'Landlord covers the sink' : s.sinkCost === 'founder' ? 'You cover the sink' : s.sinkCost === 'existing' ? 'Sink already installed' : '',
+      (s.provides || []).length ? 'Provides ' + ((g.shop && g.shop.needs) || []).filter(n => s.provides.indexOf(n.id) >= 0).map(n => n.title.toLowerCase()).join(', ') : '',
+      s.address, s.contact ? 'Contact: ' + s.contact : '',
       s.termsOn ? 'Terms saved ' + day(s.termsOn) : '', s.note].filter(Boolean).join(' · ') }));
     // Bills: what someone quoted or she paid, and every number a suite supplies (an unknown one says so).
     const bills = Object.keys(g.money.expenses || {}).map(id => g.money.expenses[id]).filter(l => l.evidence === 'quote' || l.evidence === 'paid' || l.fromSpace || l.conflict).map(l => ({ label: l.label, text: [
@@ -3707,7 +3870,7 @@
     needs: ['ledger', 'roadmap'],
     gives: ['room'],
     read: read,
-    functions: { answerSuiteQuestions: answerSuiteQuestions, lockedTaskContext, taskConfirmation, milestoneTaskGuide: milestoneTaskGuide, roomTaskGuide: roomTaskGuide, decisionLogPages: decisionLogPages }
+    functions: { answerSuiteQuestions: answerSuiteQuestions, suiteRecord: suiteRecord, saveSuiteRecord: saveSuiteRecord, chooseSuite: chooseSuite, lockedTaskContext, taskConfirmation, milestoneTaskGuide: milestoneTaskGuide, roomTaskGuide: roomTaskGuide, decisionLogPages: decisionLogPages }
   });
 });
 
@@ -3718,7 +3881,7 @@
      guide.today  { queue, choices, deliveries, size, shortcuts, dated, flexible }
        queue       every card Ember would show, in Ember's order (a card shape is below)
        choices     every ready milestone she could pick instead, Ember's order first (the swap sheet)
-       deliveries  { expected, ordered, received }: purchases she ordered and is waiting on, the ones whose date
+       deliveries  { expected, ordered, received, coming }: purchases she ordered and is waiting on, the ones whose date
                    has come (expected today or late), and the ones she marked received
        size        how many cards Today shows (3)
        shortcuts   the three rows under the cards (Build 121), each with the facts for its one line and `text`,
@@ -3835,6 +3998,8 @@
       ordered: ordered.map(n => n.id),
       expected: ordered.filter(n => n.buy.eta && n.buy.eta <= asOf).sort((a, b) => (a.buy.eta < b.buy.eta ? -1 : 1)).map(card),
       dated: ordered.filter(n => n.buy.eta).map(card),
+      // Build 123, for Inventory: every order on its way, soonest first, one with no arrival date last.
+      coming: ordered.slice().sort((a, b) => ((a.buy.eta || '9') < (b.buy.eta || '9') ? -1 : 1)).map(n => Object.assign(card(n), { date: n.buy.eta || '', status: !n.buy.eta ? 'ordered' : n.buy.eta < asOf ? 'expected-late' : n.buy.eta === asOf ? 'expected-today' : 'expected' })),
       received: needs.filter(n => n.buy && n.buy.status === 'received').map(n => n.id)
     };
   }
@@ -3876,9 +4041,12 @@
     const state = safety.state === 'none' || !services.length ? 'none' : locked ? 'locked' : 'draft';
     const menu = services.length === 1 ? services[0].toLowerCase().replace(/s$/, '') + ' menu' : 'menu';
     const total = safety.total || 0, done = safety.done || 0, ordered = deliveries.ordered.length;
+    // With nothing on its way the row says where her treatment room stands (Build 123).
+    const eq = t.obj(t.obj(guide.room).equipment), have = t.arr(eq.own).length + t.arr(eq.provided).length, lack = t.arr(eq.need).length;
     return {
       inventory: { ordered: ordered, due: deliveries.expected.length, received: deliveries.received.length,
-        text: ordered ? plural(ordered, 'delivery', 'deliveries') + ' expected' : '' },
+        room: { own: t.arr(eq.own).length, provided: t.arr(eq.provided).length, need: lack },
+        text: ordered ? plural(ordered, 'delivery', 'deliveries') + ' expected' : have ? 'Treatment room · ' + have + ' in place, ' + lack + ' to get' : '' },
       suppliers: { brands: brands, task: step ? step.id : '', taskTitle: step ? step.title : '',
         text: names.length ? names.slice(0, 2).join(', ') + (names.length > 2 ? ' +' + (names.length - 2) : '') + ' · Open supplier account' : step ? step.title : '' },
       safety: { state: state, total: total, done: done, services: services,
@@ -3902,7 +4070,7 @@
   function read(c, guide, t) {
     const queue = queueOf(guide, t, c.k), deliveries = deliveriesOf(guide, t, c.k);
     guide.today = { portals: t.obj(t.obj(c.ext.today).portals), queue: queue, choices: choicesOf(guide, queue, t), size: SIZE,
-      deliveries: { expected: deliveries.expected.map(d => d.need), ordered: deliveries.ordered, received: deliveries.received },
+      deliveries: { expected: deliveries.expected.map(d => d.need), ordered: deliveries.ordered, received: deliveries.received, coming: deliveries.coming },
       shortcuts: shortcutsOf(guide, t, deliveries), dated: datedOf(guide, t, deliveries),
       flexible: t.arr(t.obj(guide.desk).steps).filter(i => live(i) && !i.due).map(i => itemCard(i, i.state === 'waiting' ? 'waiting' : 'this-week')) };
   }

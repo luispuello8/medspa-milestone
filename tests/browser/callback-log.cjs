@@ -143,13 +143,13 @@ async function twoSuites(browser, width, f, seen) {
     await page.task(INCLUDED);
     { const more = page.locator('.c-layer.is-open .rq-more:not([open]) > summary'); if (await more.count()) await more.last().click(); } await page.getByRole('button', {name: 'Record suite terms'}).click();
     await page.chip('suite', 'Suite B');
-    await page.getByRole('button', {name: 'Use for opening'}).click();
+    await page.getByRole('button', {name: 'Choose this suite'}).click();
     const preview = await page.locator('.fu-preview').innerText();
     assert.match(preview, /\$1,450 a month → \$1,300 a month/);
     assert.match(preview, /Per load, loads a month still to estimate/);
-    say('Use for opening preview', preview.replace(/\s+/g, ' ').trim());
+    say('Choose this suite preview', preview.replace(/\s+/g, ' ').trim());
     if (shots && width === 375) await page.screenshot({path: path.join(shots, 'suite-preview-375.png')});
-    await page.getByRole('button', {name: 'Use Suite B for opening'}).click();
+    await page.getByRole('button', {name: 'Choose Suite B'}).click();
     await page.waitForTimeout(300);
     g = await page.g();
     assert.deepEqual([g.money.expenses['cost:rent'].amount, g.money.expenses['cost:rent'].fromSpace.label], [1300, 'Suite B']);

@@ -24,14 +24,14 @@ async function check(browser, width, fixture, motion) {
   });
   try {
     await page.goto(origin+'/companion?sample=1');
-    await page.locator('.wd-card').waitFor();
+    await page.locator('.th-home').waitFor();
     const answers=fixture.A({role:'rn',services:['skin','inject'],region:'Rhode Island',owned:['chair']});
     await page.evaluate(({plan,answers})=>{
       const key='mm-companion-sample-v2',sample=JSON.parse(localStorage.getItem(key));
       sample.guide=plan;sample.answers=answers;localStorage.setItem(key,JSON.stringify(sample));
     },{plan:fixture.lockedMenu(fixture.menu(fixture.vision(),{single:65})),answers});
     await page.reload();
-    await page.locator('.wd-card').waitFor();
+    await page.locator('.th-home').waitFor();
     await page.evaluate(()=>MMConnected.showMoneyRow('setup',''));
     const money=page.locator('.ml-money');
     await money.waitFor();

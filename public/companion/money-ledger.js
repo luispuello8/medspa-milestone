@@ -94,7 +94,8 @@
   function sub(l,inTreatment){
     const parts=[];
     if(l.note&&l.status!=='owned'&&!(l.item&&l.item.buy))parts.push(esc(l.note));
-    if(l.status==='owned')parts.push(l.ownedFrom==='services'?sourceLink('services','Owned in Services'):l.ownedFrom==='you'?'Marked by you':sourceLink('foundation','From your Foundation'));
+    if(l.status==='owned'&&l.ownedFrom==='suite')parts.push('<button type="button" class="ml-src" data-cx="suite" data-id="'+esc(l.fromSpace)+'">'+esc(l.note)+'</button>');
+    else if(l.status==='owned')parts.push(l.ownedFrom==='services'?sourceLink('services','Owned in Services'):l.ownedFrom==='you'?'Marked by you':sourceLink('foundation','From your Foundation'));
     else if(l.status==='estimate')parts.push('Auto-estimated'+(l.source&&l.source.url?' · '+ui.link(l.source.url,'Source').replace('<a ','<a title="'+esc([l.source.label,l.source.checkedOn].filter(Boolean).join(' · '))+'" '):''));
     else if(l.status==='mine')parts.push(l.evidence==='paid'?'Paid':l.evidence==='quote'?'Your quote':'Your figure');
     else parts.push('No figure yet');

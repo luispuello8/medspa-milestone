@@ -81,7 +81,8 @@
     function row(line, pane) {
       const est = lineEstimates[line.id] || null;
       let status, amount = line.amount, evidence = line.evidence, billed = line.billed ?? null, source = null, note = '';
-      if (line.evidence === 'owned') { status = 'owned'; amount = 0; note = 'You already own'; }
+      const provided = line.evidence === 'owned' && line.note === 'provided-by-suite' && line.fromSpace;
+      if (line.evidence === 'owned') { status = 'owned'; amount = 0; note = provided ? 'Provided by ' + line.fromSpace.label : 'You already own'; }
       else if (est?.mine) { status = 'mine'; evidence = 'allowance'; amount = est.amount; billed = est.billed; }
       else if (line.evidence === 'listed' && amount !== null) { status = 'estimate'; source = { label: line.source || '', url: line.sourceUrl || '', checkedOn: line.checkedOn || '', note: '' }; }
       else if (amount !== null) status = 'mine';
@@ -91,7 +92,7 @@
       // A number from the suite she chose says which suite, and when she saved its terms. Her own amount, when it
       // differs, is kept and the suite's is named beside it.
       const sp = line.fromSpace || (line.conflict && line.conflict.space) || null;
-      if (sp) {
+      if (sp && !provided) {
         const usd = a => '$' + (Number.isInteger(a) ? a.toLocaleString('en-US') : Number(a).toFixed(2));
         note = line.conflict ? 'Yours is kept. ' + sp.label + ' says ' + (line.conflict.spaceAmount === null ? 'an amount still to confirm' : line.conflict.spaceNote === 'included-in-rent' ? 'included in rent' : usd(line.conflict.spaceAmount))
           : line.note === 'included-in-rent' ? 'Included in rent at ' + sp.label
@@ -99,6 +100,7 @@
           : line.note === 'loads-needed' ? sp.label + ' bills ' + usd(sp.rate) + ' a load. Add your loads a month'
           : line.note === 'laundry-rate-needed' ? 'Ask ' + sp.label + ' for the laundry rate'
           : line.note === 'offsite-laundry' ? 'No laundry at ' + sp.label + '. Add your linen cost'
+          : line.note === 'sink-install-needed' ? 'You pay to install the sink at ' + sp.label + '. Add the quote when you have it'
           : 'From ' + sp.label + (sp.termsOn ? ', terms saved ' + sp.termsOn : '');
       }
       const n = line.need ? needs.get(line.need) : null;
@@ -138,6 +140,7 @@
     function ownedFrom(line, status) {
       if (status !== 'owned' || !line.need) return '';
       const need = needs.get(line.need);
+      if (need && need.providedBy) return 'suite';
       if (need && need.fromAnswers) return 'answers';
       if (t.obj(t.obj(c.progress).prefer)[line.need] && c.progress.prefer[line.need].owned === true) return 'services';
       return t.obj(t.obj(c.progress).buy)[line.need] && c.progress.buy[line.need].status === 'owned' ? 'you' : 'answers';
@@ -168,7 +171,7 @@
         if (!inGroup.length) return null;
         const parts = key === 'services' && pane === 'setup' ? partsOf(inGroup) : null;
         inGroup.forEach(r => { delete r.group; delete r._line; });
-        const label = TILES.indexOf(key) >= 0 ? 'From ' + (chapters[key] || key) + ' milestone' : key === 'services' ? 'From Services' : key === 'owned' ? 'You already own' : key === 'mine' ? 'Added by you' : pane === 'setup' ? 'Other opening costs' : 'Other monthly bills';
+        const label = TILES.indexOf(key) >= 0 ? 'From ' + (chapters[key] || key) + ' milestone' : key === 'services' ? 'From Services' : key === 'owned' ? (inGroup.every(r => r.ownedFrom === 'suite') ? 'Your suite provides' : inGroup.some(r => r.ownedFrom === 'suite') ? 'You own or your suite provides' : 'You already own') : key === 'mine' ? 'Added by you' : pane === 'setup' ? 'Other opening costs' : 'Other monthly bills';
         const chapter = CHAPTER[key] || (chapterOf[key] ? { number: chapterOf[key].number, label: chapterOf[key].label } : null);
         return Object.assign({ key: key, label: label, chapter: chapter, total: t.cents(inGroup.reduce((s, r) => s + (r.amount || 0), 0)), estimated: inGroup.filter(r => r.status === 'estimate').length, missing: inGroup.filter(r => r.status === 'missing').length, lines: inGroup }, parts ? { parts: parts } : {});
       }).filter(Boolean);

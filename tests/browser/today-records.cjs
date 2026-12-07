@@ -1,5 +1,5 @@
 /* ChatGPT's PR 76 walk (Build 116): one suite through Today, the launch date, a reply, My Decision Log and a suite rule record.
-   Claude adapted it to chips (no native dropdowns) and the Money preview before Use for opening. callback-log.cjs walks two suites. */
+   Claude adapted it to chips (no native dropdowns) and the Money preview before Choose this suite. callback-log.cjs walks two suites. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -69,8 +69,8 @@ async function check(browser, width, f) {
     await page.locator('[name=name]').last().fill('Suite A');
     await page.locator('[name=rent]').fill('1450');
     await page.locator('.fu-chips label').filter({hasText:'Included in rent'}).click();
-    await page.getByRole('button',{name:'Use for opening'}).click();
-    await page.getByRole('button',{name:'Use Suite A for opening'}).click();
+    await page.getByRole('button',{name:'Choose this suite'}).click();
+    await page.getByRole('button',{name:'Choose Suite A'}).click();
     await task(rent);
     { const more = page.locator('.c-layer.is-open .rq-more:not([open]) > summary'); if (await more.count()) await more.last().click(); } await page.getByRole('button',{name:'Set follow-up',exact:true}).click();
     await page.locator('[name=subject]').fill('Ask who pays for Suite A’s sink');
@@ -111,10 +111,10 @@ async function check(browser, width, f) {
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.reload();
     await nav('milestone');
-    await page.locator('[data-cx=pane][data-id=safety]').click();
-    assert.match(await page.locator('.cx-safety-grid').innerText(), /Universal suite rules/);
-    assert.doesNotMatch(await page.locator('.cx-safety-grid').innerText(), /Aseptic technique for every injection/);
-    await page.locator('[data-cx=safetyItem][data-id="comp:establishment"]').click();
+    // Build 122: the Service Safety page left My Milestone (its daily checks are a drawer on Today). The record itself
+    // still opens and saves.
+    assert.equal(await page.locator('[data-cx=pane][data-id=safety]').count(), 0);
+    await page.evaluate(()=>MMConnected.actions.safetyItem('comp:establishment'));
     await page.locator('[name=status]').selectOption('na');
     await page.locator('[name=note]').fill('The licensing office confirmed coverage for this suite.');
     await page.getByRole('button',{name:'Save record',exact:true}).click();

@@ -63,9 +63,11 @@ async function run(){
       if(tasks.length)await page.locator('nav [data-v=milestone]').click();
       for(const id of tasks){
         const safety=id.startsWith('comp:');
-        await page.locator('[data-cx=pane][data-id="'+(safety?'safety':'roadmap')+'"]').click();
-        const selector=page.locator(safety?'[data-safety-jump]':'[data-ms-task]');
-        if(await selector.locator('option[value="'+id+'"]').count()){
+        // Build 122: My Milestone has one view; a safety record opens from its milestone or directly.
+        const selector=page.locator('[data-ms-task]');
+        if(safety){
+          await page.evaluate(id=>MMConnected.actions.safetyItem(id),id);
+        }else if(await selector.locator('option[value="'+id+'"]').count()){
           await selector.selectOption(id);
         }else{
           // Vision owns brand feel. A previously chosen decision can also be reopened from its editor.

@@ -209,6 +209,8 @@
     const c = n.cost || {}, line = Object.assign({ amount: null, evidence: 'needed', state: 'needed', paid: 0, remaining: null, source: '', sourceUrl: '', checkedOn: '', stale: false, payments: [], note: '' }, base);
     // The product she chose, else the machine a treatment on her menu uses (Build 103): either way its source shows.
     const product = n.product && n.product.record ? n.product.record : n.menuProduct && n.menuProduct.record ? n.menuProduct.record : null;
+    // Provided by the suite she chose (Build 123): nothing to buy, and the line says which suite.
+    if (n.state === 'owned' && n.providedBy) return Object.assign(line, { amount: 0, evidence: 'owned', state: 'credited', remaining: 0, from: 'foundation', note: 'provided-by-suite', fromSpace: { id: n.providedBy.id, label: n.providedBy.label, termsOn: '' } });
     if (n.state === 'owned' && c.kind !== 'paid' && c.kind !== 'listed-paid') return Object.assign(line, { amount: 0, evidence: 'owned', state: 'credited', remaining: 0, from: 'foundation' });
     if (c.kind === 'paid') return Object.assign(line, { amount: c.value, evidence: 'paid', state: 'paid', paid: c.value, remaining: 0 });
     // An order placed at the listed price is committed, and is not yet a receipt.
@@ -294,6 +296,8 @@
       if (id === 'cost:rent' && typeof sp.rent === 'number') return { amount: sp.rent, evidence: 'quote', note: 'from-chosen-space', perMonth: true, fromSpace: tag };
       // Her one-time deposit (PR 76), kept apart from monthly rent and laundry.
       if (id === 'cost:location-deposit' && typeof sp.deposit === 'number') return { amount: sp.deposit, evidence: 'quote', note: 'from-chosen-space', fromSpace: tag };
+      // A sink she pays to install (Build 123): a one-time cost with no number until she has the quote. Never zero.
+      if (id === 'cost:buildout') return sp.sinkCost === 'founder' ? { amount: null, evidence: 'needed', note: 'sink-install-needed', fromSpace: tag } : null;
       // Utilities (Sprint 2): included is $0 quoted; extra is her monthly rate, or unknown (never zero) until she has it.
       // "Need to confirm" changes nothing in Money.
       if (id === 'cost:utilities') {
@@ -562,10 +566,12 @@
   }
 
   /* What choosing a suite for opening would change in Money, before she chooses it:
-     G.spacePickPreview(input, spaceId) -> { space, rows[{ id, label, before, after, conflict }], monthlyBefore,
-     monthlyAfter, changes }. `before` and `after` are { amount, evidence, note }; an unknown amount stays null. It
+     G.spacePickPreview(input, spaceId) -> { space, rows[{ id, label, cadence, before, after, conflict }], monthlyBefore,
+     monthlyAfter, changes, list }. `list` (Build 123) is what changes on her opening list:
+     { provided[{ id, title }] the suite provides these, so they leave what she buys; back[{ id, title }] the suite she
+     is leaving provided these, so they return to her list; kept[{ id, title }] what she owns or ordered, untouched }. `before` and `after` are { amount, evidence, note }; an unknown amount stays null. It
      builds the plan twice (as it is, and with that suite chosen) and saves nothing. */
-  const PREVIEW_COSTS = ['cost:location-deposit', 'cost:rent', 'cost:utilities', 'cost:laundry'];
+  const PREVIEW_COSTS = ['cost:location-deposit', 'cost:buildout', 'cost:rent', 'cost:utilities', 'cost:laundry'];
   function spacePickPreview(input, spaceId) {
     const inp = input || {}, progress = inp.progress || G.begin({}, inp.asOf);
     const now = G.build(inp), sp = ((now.spaces && now.spaces.items) || []).find(x => x.id === spaceId);
@@ -574,10 +580,17 @@
     const pick = (g, id) => { const l = g.money.expenses[id]; return l ? { amount: l.amount, evidence: l.evidence, note: l.note || '' } : { amount: null, evidence: 'none', note: '' }; };
     const rows = PREVIEW_COSTS.map(id => {
       const after = next.money.expenses[id] || null;
-      return { id: id, label: after ? after.label : id, before: pick(now, id), after: pick(next, id), conflict: after && after.conflict ? after.conflict : null };
+      return { id: id, label: after ? after.label : id, cadence: after ? after.cadence : (now.money.expenses[id] || {}).cadence || '', before: pick(now, id), after: pick(next, id), conflict: after && after.conflict ? after.conflict : null };
     }).filter(r => r.before.amount !== r.after.amount || r.before.evidence !== r.after.evidence || r.before.note !== r.after.note || r.conflict);
+    // Her opening list: what the suite takes off it, what comes back, and what a suite never touches.
+    const room = g => ((g.shop && g.shop.needs) || []).filter(n => n.group === 'room'), was = Object.create(null);
+    room(now).forEach(n => { was[n.id] = n; });
+    const named = n => ({ id: n.id, title: n.title });
+    const list = { provided: room(next).filter(n => n.providedBy && !(was[n.id] && was[n.id].providedBy)).map(named),
+      back: room(next).filter(n => !n.providedBy && was[n.id] && was[n.id].providedBy).map(named),
+      kept: room(next).filter(n => !n.providedBy && (n.state === 'owned' || n.committed)).map(named) };
     return { space: { id: sp.id, label: sp.name || 'Space ' + (now.spaces.items.indexOf(sp) + 1), picked: sp.picked }, rows: rows,
-      monthlyBefore: now.money.monthly.total, monthlyAfter: next.money.monthly.total, changes: rows.length > 0 };
+      monthlyBefore: now.money.monthly.total, monthlyAfter: next.money.monthly.total, changes: rows.length > 0 || list.provided.length > 0 || list.back.length > 0, list: list };
   }
 
   G.extend({

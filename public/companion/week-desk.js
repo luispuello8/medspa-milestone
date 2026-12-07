@@ -68,7 +68,7 @@
       (related && !guide.suites?'<details><summary>Already recorded · '+esc(saved[0].note.length>70?saved[0].note.slice(0,67)+'…':saved[0].note)+'</summary>'+related+'</details>':'')+
       (guide.suites?'<div data-rq-region>'+suiteQuestions(host,guide)+'</div>':'<h3>'+esc(guide.heading)+'</h3>'+window.MMConnected.questionList(guide.questions,3))+
       fold((window.MMConnected.todayAddButton&&write?'<div class="wd-links">'+window.MMConnected.todayAddButton(item.id,guide.suites?roomSuite:'')+'</div>':'')+(guide.suites&&related?'<div class="rq-recorded">'+related+'</div>':'')+'<label>'+esc(guide.noteLabel)+'<textarea maxlength="300" rows="2" '+(write?'':'readonly')+' placeholder="Add a note…">'+esc(guide.note)+'</textarea></label>'+
-      '<div class="rg-follow">'+(item.id==='step:space-included' && write?'<button type="button" class="wd-button" data-cx="suiteTerms">Record suite terms</button>':'')+
+      '<div class="rg-follow">'+(item.id==='step:space-included' && write?'<button type="button" class="wd-button" data-cx="suite" data-id="'+esc(roomSuite||'new')+'">Open suite record</button><button type="button" class="wd-button" data-cx="suiteTerms">Record suite terms</button>':'')+
       window.MMConnected.callbackControl(item)+'</div>'+
       '<details><summary>Costs and task options</summary>'+links.map(l=>'<button class="wd-button" data-cx="ledgerItem" data-id="'+esc(l.id)+'">'+esc(l.label)+'</button>').join('')+
       (canAct?'<button class="wd-button" data-cx="taskDate" data-id="'+esc(item.id)+'">Set a due date</button>':'')+
@@ -82,6 +82,7 @@
       roomSuite=to.dataset.rqSuite;
       region.innerHTML=suiteQuestions(host,host.G.roomTaskGuide(host.guide(),item.id));
       const log=sheet.querySelector('[data-cx=logAnswers]');if(log)log.dataset.id=item.id+'@'+roomSuite;
+      const rec=sheet.querySelector('[data-cx=suite]');if(rec)rec.dataset.id=roomSuite;
     });
     const note=sheet.querySelector('textarea');
     note.addEventListener('input',()=>{if(host.canWrite())host.change(p=>host.G.noteStep(p,host.knowledge,item.id,note.value),true)});

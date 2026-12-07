@@ -16,6 +16,42 @@
   },
   "builds": [
     {
+      "build": 123,
+      "date": "2026-12-07",
+      "by": "Claude",
+      "title": "A record for each suite, Choose this suite, and the treatment room in Inventory & Deliveries",
+      "review": "founder",
+      "engine": "1.8.27",
+      "guide": "2026-12-07.guide.36",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "My Milestone, Space & Room now starts with Your suites. Tap a suite to open its record: the address with a Directions link, the person you deal with, the tour questions and your answers, what comes with the room, the sink (where it is, whether access is confirmed, who pays), what is still to verify, who you are waiting to hear from, and every answer and reply by date.",
+        "Edit details adds the address, your contact, the room items the suite provides and the sink. A tour question opens that one question, and saving brings you back to the suite.",
+        "Choose this suite shows what will change before anything does: Money, Monthly (rent, utilities, laundry), Money, To open (the deposit, and a sink you pay to install) and Inventory (what the suite provides). An amount you do not have yet stays \"Still to confirm\" and is never counted as zero.",
+        "After you choose, the suite's rent, utilities and laundry are in Money, Monthly, the deposit is in To open, and the items it provides leave your To open list at $0 with \"Provided by Suite B\". Correcting a bill later updates the same Money line and keeps both dated answers.",
+        "Switching to another suite puts the first suite's items back on your list, keeps everything you own or ordered, marks the first suite Passed and keeps its dated history in the record and in My Decision Log.",
+        "Inventory & Deliveries on Today is one sheet: what is on its way with Mark received, what is on the shelf with how many you have (Edit changes the count and the expiry date), then the Treatment room in three groups: Already own, Provided by your suite, Still need.",
+        "A follow-up for a suite with a contact reads \"Follow up with Maria\" on Today and in the week.",
+        "The older \"Record suite terms\" form says Choose this suite too, and the rent task has an Open suite record button.",
+        "Published together with Build 122 (ChatGPT): the shelf, saved supplier portals, the Service Safety drawer and the week's actions."
+      ],
+      "known": [
+        "This build saves new details per suite (plan format 11: address, contact, what the room provides, sink location and access). It is on the test site only and waits for the founder's approval, with formats 9 and 10.",
+        "The address and the contact name are your words: they stay on this device and are left out of the copy the server keeps.",
+        "Mark received adds an order to the shelf once, as one. You correct the count with Edit on the shelf; a step that asks how many arrived at the moment of receiving is not built yet.",
+        "A reply you log is kept word for word but does not answer a tour question for you: after \"laundry is included\", the Laundry question still waits for your tap.",
+        "No new artwork: the room items use the pictures already in the app."
+      ],
+      "toTest": [
+        "On a phone: My Milestone, Space & Room, tap a suite. Add the address, a contact, two items the room comes with and where the sink is. Tap Directions.",
+        "Answer a tour question from the suite record and check that you come back to the suite.",
+        "Tap Choose this suite, read the preview, then choose. Open Money, To open and Monthly, and look for \"Provided by\" and \"From\" your suite.",
+        "On Today, open Inventory & Deliveries. Mark an order received, change its count with Edit, and check the three Treatment room groups.",
+        "Change the rent in the suite record and check Money shows the new amount on the same line.",
+        "Choose a different suite and check the first suite's items are back under Still need, and its history is still in My Decision Log."
+      ]
+    },
+    {
       "build": 122,
       "date": "2026-12-07",
       "by": "ChatGPT",
@@ -25,7 +61,7 @@
       "guide": "2026-12-07.guide.36",
       "library": "2026-12-03.library.17",
       "whatsNew": [
-        "Open your day, week, shelf, suppliers and approved-menu safety checks from Today.",
+        "Open your day, week, shelf, suppliers and sealed-menu safety checks from Today.",
         "Find your candle progress and opening plan under Candle Journey."
       ],
       "known": [
