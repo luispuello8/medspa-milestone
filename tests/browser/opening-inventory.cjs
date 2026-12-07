@@ -24,7 +24,7 @@ async function run(){
     const top=()=>page.locator('.c-layer.is-open').last();
     const row=id=>page.locator('.oi-row[data-id="'+id+'"]');
     const close=async()=>{const layer=top();await layer.getByRole('button',{name:'Close',exact:true}).first().click();await page.waitForTimeout(350);};
-    const save=async()=>{await top().getByRole('button',{name:'Save item'}).click();await page.locator('.oi-form').waitFor({state:'detached'});};
+    const save=async()=>{await top().getByRole('button',{name:'Save changes'}).click();await page.locator('.oi-form').waitFor({state:'detached'});};
     const place=async text=>top().locator('.fu-chips label').filter({hasText:text}).click();
     await open();
     assert.equal(await page.locator('.oi-group').count(),2);
@@ -36,13 +36,13 @@ async function run(){
     await row('preset:gear_trolley').click();await place('I own this');await place('At home');await top().getByLabel('How many?').fill('2');
     if(width===375 && process.env.SHOTS){fs.mkdirSync(process.env.SHOTS,{recursive:true});await page.locator('.c-toast').waitFor({state:'detached',timeout:12000});await page.screenshot({path:path.join(process.env.SHOTS,'opening-item.png')});}
     await save();
-    assert.match(await row('preset:gear_trolley').innerText(),/Owned · Qty 2 · At home/);
+    assert.match(await row('preset:gear_trolley').innerText(),/I own this\s+2 trolleys · At home/);
     const id='vision:'+f.CLEANSER;
     await row(id).click();await top().getByText('More details',{exact:true}).click();await top().getByLabel('Already ordered').check();await top().locator('[name=eta]').fill(f.D);await save();
     assert.match(await row(id).innerText(),/Arriving today/);
     const overflow=()=>page.evaluate(()=>document.documentElement.scrollWidth>innerWidth || [...document.querySelectorAll('.c-layer.is-open .c-panel')].some(p=>p.scrollWidth>p.clientWidth+1));
     assert.equal(await overflow(),false);
-    if(width===375 && process.env.SHOTS){fs.mkdirSync(process.env.SHOTS,{recursive:true});await page.locator('.c-toast').waitFor({state:'detached',timeout:12000});await top().getByRole('heading',{name:'Opening essentials',exact:true}).scrollIntoViewIfNeeded();await top().evaluate(s=>{for(const el of s.querySelectorAll('*'))if(el.scrollTop)el.scrollTop=0;});await page.screenshot({path:path.join(process.env.SHOTS,'opening-precheck.png')});}
+    if(width===375 && process.env.SHOTS){fs.mkdirSync(process.env.SHOTS,{recursive:true});await page.locator('.c-toast').waitFor({state:'detached',timeout:12000});await top().getByRole('heading',{name:'Opening inventory',exact:true}).scrollIntoViewIfNeeded();await top().evaluate(s=>{for(const el of s.querySelectorAll('*'))if(el.scrollTop)el.scrollTop=0;});await page.screenshot({path:path.join(process.env.SHOTS,'opening-precheck.png')});}
     await close();await page.locator('.fu-week button.current').click();
     await top().locator('[data-day-act=inventory]').click();await place('I own this');await place('In Suite 204');await top().getByText('More details',{exact:true}).click();
     await top().locator('[name=expiry]').fill('2027-01');await save();

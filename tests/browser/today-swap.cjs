@@ -188,7 +188,7 @@ async function homeDrawers(browser,width,f) {
     await top().getByRole('button',{name:'Mark received'}).click();
     await top().locator('label:has([name=have][value=yes])').click();await top().locator('.fu-chips label').filter({hasText:'In Suite A'}).click();
     await top().getByText('More details',{exact:true}).click();await top().locator('[name=expiry]').fill('2028-01');
-    await top().locator('[name=qty]').fill('3');await top().getByRole('button',{name:'Save item'}).click();
+    await top().locator('[name=qty]').fill('3');await top().getByRole('button',{name:'Save changes'}).click();
     await page.locator('.oi-form').waitFor({state:'detached'});assert.equal(await top().getByRole('button',{name:'Mark received'}).count(),0);await close();
     const before=await page.g();
     assert.equal(before.money.expenses['cost:rent'].amount,1475);

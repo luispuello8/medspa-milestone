@@ -2,8 +2,7 @@
 //  1. An unpaid bed marked "Suite provides" on her list: Opening essentials, the suite record and Money agree, and
 //     Money shows $0. A bed she paid for stays hers.
 //  2. Two of a product kept in "Backbar cabinet": there after a reload, on her device only.
-// The Inventory Edit sheet does not offer either choice yet, so the walk saves through the call that sheet already
-// uses (MMCompanionHost.editInventory) and then reads the real screens.
+// The two checks operate the visible Inventory editor, then reload and verify Money and privacy.
 //   MM_TEST_STAGING=1  run on https://test.medspamilestone.com
 //   ENGINE=webkit      a Safari-engine phone (iPhone 13) instead of a Chrome-engine one (375 x 812)
 //   SHOTS=<folder>     save a screenshot per check
@@ -85,13 +84,22 @@ function founder(f, paidBed) {
     // ------------------------------------------------ 1. A suite-provided bed at $0
     let bed = await row(BED);
     assert.deepEqual([bed.status, bed.option, bed.money[0]], ['still_need', {state: 'off'}, 479], 'the bed starts on her list, with its estimate');
-    await save(BED, {suiteProvides: true});
+    let editorList=await inventory();
+    await editorList.locator('[data-id="'+BED+'"]').click();
+    await page.getByRole('radio',{name:'Suite provides',exact:true}).check();
+    await shot('1-edit');
+    await page.getByRole('button',{name:'Save changes',exact:true}).click();
+    await page.locator('.oi-form').waitFor({state:'detached'});
+    await closeAll();
     bed = await row(BED);
     assert.deepEqual([bed.status, bed.place, bed.provided, bed.option], ['in_suite', 'In Suite B', {id: 's2', label: 'Suite B'}, {state: 'on'}]);
     assert.deepEqual(bed.money, [0, 'Provided by Suite B']);
     // Her list.
     let inv = await inventory();
-    assert.match(await text(inv.locator('[data-id="' + BED + '"]')), /Treatment bed.*Provided.*In Suite B/i);
+    assert.match(await text(inv.locator('[data-id="' + BED + '"]')), /Treatment bed.*Suite provides.*In Suite B/i);
+    const gearList=inv.locator('[data-list=gear]');
+    if(await gearList.evaluate(el=>el.open))await gearList.locator('summary').click();
+    if(shots)await page.locator('.c-toast').waitFor({state:'detached'});
     await shot('1-inventory');
     await closeAll();
     // The suite's own record.
@@ -122,18 +130,45 @@ function founder(f, paidBed) {
     assert.deepEqual([bed.status, bed.money], ['in_suite', [0, 'Provided by Suite B']]);
     console.log('1. Suite-provided bed: In Suite B on her list, ticked on the suite record, $0 "Provided by Suite B" in Money, kept after a reload');
 
+    inv=await inventory();await inv.locator('[data-id="'+BED+'"]').click();
+    await page.getByRole('radio',{name:'I own this',exact:true}).check();
+    await page.getByRole('radio',{name:'At home',exact:true}).check();
+    await page.getByRole('button',{name:'Save changes',exact:true}).click();
+    await page.locator('.oi-form').waitFor({state:'detached'});
+    assert.deepEqual([(await row(BED)).status,(await row(BED)).provided],['at_home',null]);
+    await inv.locator('[data-id="'+BED+'"]').click();
+    await page.getByRole('radio',{name:'Suite provides',exact:true}).check();
+    await page.getByRole('button',{name:'Save changes',exact:true}).click();
+    await page.locator('.oi-form').waitFor({state:'detached'});
+    await inv.locator('[data-id="'+BED+'"]').click();
+    await page.getByRole('radio',{name:'Still need',exact:true}).check();
+    await page.getByRole('button',{name:'Save changes',exact:true}).click();
+    await page.locator('.oi-form').waitFor({state:'detached'});
+    assert.deepEqual([(await row(BED)).status,(await row(BED)).money[0]],['still_need',479]);
+    await closeAll();
     // A bed she paid for stays hers.
     await seed(founder(f, true));
     bed = await row(BED);
     assert.deepEqual([bed.option, bed.money[0]], [{state: 'yours', why: 'paid'}, 520]);
-    await save(BED, {suiteProvides: true});
+    editorList=await inventory();await editorList.locator('[data-id="'+BED+'"]').click();
+    assert.equal(await page.getByRole('radio',{name:'Suite provides',exact:true}).count(),0);
+    await closeAll();
+    await save(BED,{suiteProvides:true});
     bed = await row(BED);
     assert.deepEqual([bed.status, bed.provided, bed.money[0]], ['ordered', null, 520], 'nothing she paid for is replaced');
     console.log('   A bed she paid $520 for stays hers: the choice is not offered and a save changes nothing');
 
     // ------------------------------------------------ 2. Two bottles in the Backbar cabinet
     await seed(founder(f, false));
-    await save(PRODUCT, {owned: true, whereStatus: 'in_suite', suiteId: 's2', quantity: 2, spot: 'Backbar cabinet'});
+    editorList=await inventory();
+    await editorList.locator('[data-id="'+PRODUCT+'"]').click();
+    await page.getByRole('radio',{name:'I own this',exact:true}).check();
+    await page.getByRole('radio',{name:'In Suite B',exact:true}).check();
+    await page.getByLabel('How many?').fill('2');
+    await page.getByLabel('Exact location (optional)').fill('Backbar cabinet');
+    await shot('2-edit');
+    await page.getByRole('button',{name:'Save changes',exact:true}).click();
+    await page.locator('.oi-form').waitFor({state:'detached'});
     let product = await row(PRODUCT);
     assert.deepEqual([product.quantity, product.place, product.spot], [2, 'In Suite B', 'Backbar cabinet']);
     await page.reload();
@@ -144,11 +179,21 @@ function founder(f, paidBed) {
     assert.equal(await page.evaluate(() => JSON.stringify(MMGuide.shareable(MMCompanionHost.guideState ? MMCompanionHost.guideState() : JSON.parse(localStorage.getItem('mm-companion-sample-v2')).guide)).includes('Backbar')), false, 'not in the copy that may leave her device');
     assert.deepEqual(sent.filter(x => x.includes('Backbar')), [], 'and in no request the page made');
     inv = await inventory();
-    assert.match(await text(inv.locator('[data-id="' + PRODUCT + '"]')), /Qty 2.*In Suite B/i, 'the current list shows how many and where');
+    assert.match(await text(inv.locator('[data-id="' + PRODUCT + '"]')), /2 bottles · Backbar cabinet/i, 'the current list shows how many and where');
+    await inv.getByRole('button',{name:'Have it',exact:true}).click();
+    assert.equal(await inv.locator('[data-id="'+BED+'"]').count(),0);
+    assert.match(await text(inv.locator('[data-id="'+PRODUCT+'"]')),/2 bottles · Backbar cabinet/);
     await shot('2-inventory');
     await closeAll();
     console.log('2. Two bottles in "Backbar cabinet": there after a reload, on her device only (' + sent.length + ' requests with a body, none with her words)');
 
+    let comparing=f.G.saveSuiteRecord(f.lockedMenu(),f.K,'s1',{name:'Suite A'},f.D);
+    comparing=f.G.saveSuiteRecord(comparing,f.K,'s2',{name:'Suite B'},f.D);
+    await seed(comparing);inv=await inventory();await inv.locator('[data-id="'+BED+'"]').click();
+    await page.locator('.oi-suite-picker summary').click();
+    await page.locator('.oi-suite-picker').getByRole('button',{name:'Suite B',exact:true}).click();
+    await page.locator('.sr-body[data-suite=s2]').waitFor();
+    await closeAll();
     assert.deepEqual(errors, [], 'no script errors');
     console.log((live ? 'test.medspamilestone.com' : 'local files') + ' · ' + engine + ' · both checks passed');
   } finally { await browser.close(); }

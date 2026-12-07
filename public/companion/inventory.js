@@ -3,18 +3,27 @@
   'use strict';
   const {esc,button}=ui;
   const summary=()=>ui.G.selectInventorySummary(ui.guide());
-  function groupName(key){return key==='gear'?'Treatment Room Gear':'Facial Products';}
+  function groupName(key){return key==='gear'?'Room essentials':'Opening products';}
   const productThumb='<img class="oi-product-thumb" src="/images/candle-01/illustrations/skincare.webp" width="40" height="40" alt="">';
   function ownProduct(item){
     return item.group==='products' && (item.id.startsWith('custom:') || item.id.startsWith('vision:my:'));
   }
+  const gearImages={bed:'items/bed',chair:'items/stool',trolley:'items/trolley',light:'items/task-light',storage:'items/storage',warmer:'industry/supplies/towel-warmer',linens:'items/linens'};
+  function thumbnail(i){
+    const gear=gearImages[i.id.replace('preset:gear_','')];
+    if(gear)return '<img class="oi-product-thumb" alt="" src="/images/'+gear+'.webp">';
+    if(i.id==='vision:prod:face-reality-ultra-gentle-cleanser')return '<img class="oi-product-thumb" alt="" src="/images/candle-01/illustrations/cleanser.webp">';
+    if(i.group==='products')return productThumb;
+    return '<span class="oi-placeholder" aria-hidden="true">◇</span>';
+  }
   function line(i){
-    const have=i.hasItem, status=i.provided?'Provided by suite':have?'Owned':i.place;
-    const location=have?[i.onHand===null?'Qty to confirm':'Qty '+i.onHand,i.place].filter(Boolean).join(' · '):'';
-    return '<button type="button" class="oi-row" data-cx="openingItem" data-id="'+esc(i.id)+'">'+
-      (ownProduct(i)?productThumb:'<span class="oi-check" aria-hidden="true" data-have="'+have+'">'+(have?'✓':'')+'</span>')+
-      '<span><strong>'+esc(i.name)+'</strong>'+(location?'<small>'+esc(status)+' · '+esc(location)+'</small>':'')+'</span>'+
-      (have?'':'<span class="oi-where" data-status="'+esc(i.status)+'">'+esc(status)+'</span>')+'</button>';
+    const have=i.hasItem, status=i.provided?'Suite provides':have?'I own this':i.place;
+    const unit=({'preset:gear_bed':'bed','preset:gear_chair':'stool','preset:gear_trolley':'trolley','vision:prod:face-reality-ultra-gentle-cleanser':'bottle'})[i.id];
+    const qty=i.onHand==null?'Qty to confirm':unit?i.onHand+' '+unit+(i.onHand===1?'':'s'):'Qty '+i.onHand;
+    const location=have?[qty,i.spot||i.place].filter(Boolean).join(' · '):'';
+    return '<button type="button" class="oi-row" data-cx="openingItem" data-id="'+esc(i.id)+'">'+thumbnail(i)+
+      '<span class="oi-copy"><strong>'+esc(i.name)+'</strong><span class="oi-state" data-tone="'+(i.provided?'suite':have?'owned':'need')+'">'+esc(status)+'</span>'+
+      (location?'<small>'+esc(location)+'</small>':'')+'</span><span class="oi-edit">Edit</span></button>';
   }
   function groupRows(group){
     const items=group.items, visible=items.slice(0,3).map(line).join('');
@@ -22,19 +31,26 @@
     const more=items.length-3, label=group.group==='gear'?'room item':'product';
     return visible+'<details class="oi-more" data-list="'+group.group+'"><summary><span>'+more+' more '+label+(more===1?'':'s')+'</span><span>Show fewer</span></summary>'+items.slice(3).map(line).join('')+'</details>';
   }
-  function content(s){
+  function content(s,filter){
     if(!s)return '<p>Open your launch plan to see your essentials.</p>';
-    return s.groups.map(group=>'<section class="oi-group"><header><h3>'+groupName(group.group)+'</h3></header>'+
-        (groupRows(group)||(group.group==='products'?'<p>Choose your opening products in Services.</p>'+button('Open Services','openingServices'):'<p>No room gear selected.</p>'))+'</section>').join('')+
-      button('Add my own product','openingCustom');
+    const matches=i=>filter==='all' || (filter==='have'?i.hasItem:!i.hasItem);
+    const groups=s.groups.map(group=>({...group,items:group.items.filter(matches)})).filter(group=>filter==='all'||group.items.length);
+    const filters=[['all','All'],['have','Have it'],['need','Still need']].map(([key,label])=>'<button type="button" data-oi-filter="'+key+'" aria-pressed="'+(filter===key)+'">'+label+'</button>').join('');
+    return '<p class="oi-lead">What you have and where it is.</p><div class="oi-filters" role="group" aria-label="Filter inventory">'+filters+'</div>'+
+      (groups.length?'':'<p>No items match this filter.</p>')+groups.map(group=>'<section class="oi-group"><header><h3>'+groupName(group.group)+'</h3></header>'+
+        groupRows(group)+(group.group==='products'?button('Add my own product','openingCustom')+(!group.items.length && filter==='all'?button('Open Services','openingServices'):''):'')+'</section>').join('')+
+      (!groups.some(group=>group.group==='products')?button('Add my own product','openingCustom'):'');
+
   }
   ui.actions.todayInventory=()=>{
     ui.host.openInventory();
-    const sheet=ui.sheet('Opening essentials','<div data-inventory class="td-content oi-content"></div>');
+    const sheet=ui.sheet('Opening inventory','<div data-inventory class="td-content oi-content"></div>');
     sheet.dataset.homeList='';
+    let filter='all';
+    sheet.addEventListener('click',e=>{const b=e.target.closest('[data-oi-filter]');if(b){filter=b.dataset.oiFilter;sheet._render();sheet.querySelector('[data-oi-filter="'+filter+'"]').focus({preventScroll:true});}});
     sheet._render=()=>{
       const body=sheet.querySelector('.oi-content'), expanded=new Set([...body.querySelectorAll('.oi-more[open]')].map(el=>el.dataset.list));
-      body.innerHTML=content(summary());
+      body.innerHTML=content(summary(),filter);
       for(const group of body.querySelectorAll('.oi-more'))group.open=expanded.has(group.dataset.list);
     };
     sheet._render();
@@ -56,17 +72,28 @@
     const canWrite=ui.host.canWrite(), incoming=['ordered','arriving_today'].includes(item.status);
     const supplied=!!item.provided, suite=g.spaces.items.find(x=>x.picked);
     const fromFoundation=item.need && g.shop.needs.some(n=>n.id===item.need && n.fromAnswers && n.state==='owned');
-    const fixed=supplied || !!item.receivedOn || !!fromFoundation || (item.paid && item.hasItem);
+    const option=item.suiteOption;
+    const canProvide=option?.state==='on'||option?.state==='off';
+    const fixed=!canProvide && (!!item.receivedOn || !!fromFoundation || (item.paid && item.hasItem));
     const places=[['at_home','At home'],['in_suite',suite?.name?'In '+suite.name:'In my suite']];
     const previousSuite=item.suiteId && item.whereStatus==='in_suite' && item.suiteId!==suite?.id;
     if(previousSuite)places.push(['previous',item.place]);
     const preview=(!id || ownProduct(item))?'<div class="oi-product-preview" data-oi-preview>'+productThumb+'</div>':'';
     const identity=id?'':ui.field('Item name','name','','type="text" required maxlength="100"')+
       ui.chips('What are you adding?','group',[['products','My own product'],['gear','Room gear']],item.group);
-    const possession=fixed?'<p>'+esc(supplied?'Provided by '+item.provided.label:'I own this')+'</p>':
-      ui.chips('Do you have it?','have',[['yes','I own this'],['no',incoming?'Still on order':'Still need']],item.hasItem?'yes':'no');
-    const quantity=ui.field(incoming?'Quantity received':'How many?','qty',item.quantity || 1,'type="number" min="1" max="9999" step="1" inputmode="numeric" required');
-    const location=supplied?'<p>'+esc(item.place)+'</p>':ui.chips('Where is it?','place',places,previousSuite?'previous':item.whereStatus==='in_suite'?'in_suite':'at_home');
+    const choices=[['yes','I own this'],...(canProvide?[['suite','Suite provides']]:[]),['no',incoming?'Still on order':'Still need']];
+    const possession=fixed?'<p>I own this</p>':ui.chips('Do you have it?','have',choices,supplied?'suite':item.hasItem?'yes':'no');
+    const reasons={paid:'You already paid for this item.',ordered:'You already ordered this item.',received:'You already received this item.',answers:'You recorded this item as yours in My Profile.'};
+    const suites=g.room.suites;
+    const selectSuite=option?.state==='no-suite' && canWrite?'<details class="oi-suite-picker"><summary>Choose your suite first</summary>'+
+      (suites.length?suites.map(v=>button(v.label,'suite',v.id)).join(''):button('Add a suite','suite','new'))+'</details>':'';
+    const protectedNote=option?.state==='yours'?'<p class="oi-lead">'+esc(reasons[option.why])+'</p>':'';
+    const quantity='<div class="oi-qty"><label for="oi-count">'+(incoming?'Quantity received':'How many?')+'</label><div class="oi-stepper">'+
+      '<button type="button" data-qty-step="down" aria-label="Decrease quantity">−</button><input id="oi-count" name="qty" aria-label="'+(incoming?'Quantity received':'How many?')+'" type="number" min="1" max="9999" step="1" inputmode="numeric" required value="'+esc(item.quantity || 1)+'">'+
+      '<button type="button" data-qty-step="up" aria-label="Increase quantity">+</button></div></div>';
+    const location='<div data-oi-place>'+ui.chips('Where is it?','place',places,previousSuite?'previous':item.whereStatus==='in_suite'?'in_suite':'at_home')+'</div>'+
+      '<p data-oi-suite-place>'+esc(s.suite?'In '+s.suite.label:'')+'</p>'+
+      ui.field('Exact location (optional)','spot',item.spot||'','type="text" maxlength="60" placeholder="'+(item.group==='gear'?'Treatment room':'Backbar cabinet')+'"');
     const tracking=incoming?'':'<label><input type="checkbox" name="onOrder"> Already ordered</label>';
     const details='<details class="oi-options"><summary>More details</summary>'+
       '<div data-oi-order>'+tracking+ui.field('Expected delivery','eta',item.eta || '','type="date"')+'</div>'+
@@ -76,17 +103,21 @@
       ui.field('Supplier lead time (days)','lead',item.leadDays || '','type="number" min="1" max="9999" step="1"')+'</div>'+
       (item.neededFor?.length?'<p>Needed for '+item.neededFor.map(esc).join(' · ')+'</p>':'')+
       (canWrite && item.whereStatus==='still_need' && item.confirmedPrice===null && !item.paid?button('Remove from opening','openingRemove',id):'')+'</details>';
-    const sheet=ui.sheet(id?item.name:'Add an item','<form class="oi-form">'+preview+identity+possession+
+    const sheet=ui.sheet(id?item.name:'Add an item','<form class="oi-form">'+preview+identity+possession+protectedNote+selectSuite+
       '<div data-oi-held>'+quantity+location+'</div>'+details+
-      (canWrite?'<button class="cx-button primary wide" type="submit">'+(id?'Save item':'Add item')+'</button>':'')+'</form>');
+      (canWrite?'<button class="cx-button primary wide" type="submit">'+(id?'Save changes':'Add item')+'</button>':'')+'</form>');
+    if(id)sheet.querySelector('h2')?.insertAdjacentHTML('beforebegin','<small class="oi-eyebrow">Edit item</small>');
     const form=sheet.querySelector('form'), fields=form.elements;
-    const hasItem=()=>fixed || fields.have.value==='yes';
+    const suiteSelected=()=>fields.have?.value==='suite';
+    const hasItem=()=>fixed || suiteSelected() || fields.have?.value==='yes';
     function sync(){
       const have=hasItem(), group=fields.group?.value || item.group;
       const previewBox=form.querySelector('[data-oi-preview]');
       if(previewBox)previewBox.hidden=group!=='products';
       form.querySelector('[data-oi-held]').hidden=!have;
-      fields.qty.disabled=!have;
+      fields.qty.disabled=!canWrite || !have;
+      form.querySelector('[data-oi-place]').hidden=suiteSelected();
+      form.querySelector('[data-oi-suite-place]').hidden=!suiteSelected();
       form.querySelector('[data-oi-product]').hidden=group!=='products';
       form.querySelector('[data-oi-order]').hidden=have;
       fields.eta.closest('label').hidden=!incoming && !fields.onOrder?.checked;
@@ -94,18 +125,34 @@
       form.querySelector('[data-oi-timing]').hidden=have || !fields.rehearsal.checked;
       form.querySelector('.oi-options').hidden=have && group!=='products' && !item.neededFor?.length;
     }
+    if(!canWrite)for(const control of form.querySelectorAll('input,button,select'))control.disabled=true;
+    form.addEventListener('click',e=>{
+      const step=e.target.closest('[data-qty-step]');
+      if(step && canWrite){if(step.dataset.qtyStep==='up')fields.qty.stepUp();else fields.qty.stepDown();}
+    });
     form.onchange=sync;sync();
     form.onsubmit=e=>{
       e.preventDefault();
       if(sheet._closeRequested || !ui.host.canWrite())return;
+      if(id && (suiteSelected() || supplied)){
+        const latest=summary();
+        const current=latest?.items.find(i=>i.id===id);
+        if(current?.suiteOption?.state!==option?.state || latest?.suite?.id!==s.suite?.id){
+          ui.host.toast('Your suite or item changed. Review it before saving.');
+          ui.host.closeThen(sheet,()=>openItem(id));
+          return;
+        }
+      }
       const have=hasItem(), group=fields.group?.value || item.group;
       const name=fields.name?.value.trim();if(!id && !name){fields.name.focus();return;}
-      const destination=supplied?'in_suite':fields.place.value;
+      const destination=suiteSelected()?'in_suite':fields.place.value;
       const where=have?(destination==='previous'?'in_suite':destination):incoming?item.whereStatus:fields.onOrder?.checked?'ordered':'still_need';
       const patch=id?{}:{name,group};
-      if(!supplied){
+      if(canProvide && supplied!==suiteSelected())patch.suiteProvides=suiteSelected();
+      if(have && (fields.spot.value.trim()!==(item.spot||'') || supplied && !suiteSelected()))patch.spot=fields.spot.value.trim();
+      if(!suiteSelected()){
         patch.whereStatus=where;
-        if(!id || have!==item.hasItem){
+        if(!id || have!==item.hasItem || supplied){
           patch.owned=have && !incoming && !item.receivedOn && !item.paid && item.confirmedPrice==null;
         }
         if(have && destination==='in_suite')patch.suiteId=suite?.id || '';

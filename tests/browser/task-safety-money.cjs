@@ -59,7 +59,9 @@ async function run(){
     assert.match(await cost().innerText(),/\$45/);
     await close();
     await page.locator('nav [data-v=today]').click();await page.locator('[data-cx=todaySafety]').click();
-    assert.match(await top().innerText(),/Needs attention/);
+    if(process.env.SHOTS && width===375)await page.screenshot({path:path.join(process.env.SHOTS,'safety-overview.png')});
+    await top().getByRole('button',{name:'By treatment',exact:true}).click();
+    await top().getByRole('button',{name:'My notes',exact:true}).click();
     assert.match(await top().innerText(),/Suite pickup service/);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
     assert.deepEqual(errors,[]);

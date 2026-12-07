@@ -42,7 +42,7 @@ async function check(browser, width, fixture, motion) {
     assert.equal(await money.evaluate(el=>getComputedStyle(el).fontVariantNumeric),'tabular-nums');
     // What she owns: its own group at $0 needed, each row $0 ✓.
     const owned=money.locator('details[data-ledger-group="setup-owned"]');
-    assert.match(await owned.locator('summary').innerText(),/You already own[\s\S]*\$0 needed/);
+    assert.match(await owned.locator('summary').innerText(),/Owned or provided[\s\S]*\$0 needed/);
     assert.match(await owned.locator('.ml-row[data-row="need:chair"] > b').innerText(),/\$0 ✓/);
     // I own this: the work light moves there, and Undo puts it back.
     const total=await money.locator('.ml-summary h2').innerText();
@@ -50,7 +50,7 @@ async function check(browser, width, fixture, motion) {
     await owned.locator('.ml-row[data-row="need:light"]').waitFor();
     assert.match(await owned.locator('.ml-row[data-row="need:light"] > b').innerText(),/\$0 ✓/);
     const toast=page.locator('.mm-toast');
-    assert.match(await toast.innerText(),/moved to You already own/);
+    assert.match(await toast.innerText(),/moved to Owned or provided/);
     assert.equal(await page.locator('.mm-toast').count(),1,'one toast at a time');
     await toast.getByRole('button',{name:'Undo'}).click();
     await money.locator('details[data-ledger-group="setup-space"] .ml-row[data-row="need:light"] .ml-own').waitFor();

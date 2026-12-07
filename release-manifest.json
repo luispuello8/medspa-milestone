@@ -16,6 +16,29 @@
   },
   "builds": [
     {
+      "build": 133,
+      "date": "2026-12-07",
+      "by": "ChatGPT",
+      "title": "Opening inventory and Service Safety use the shared task design",
+      "review": "founder",
+      "engine": "1.8.32",
+      "guide": "2026-12-07.guide.38",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Opening inventory has item thumbnails, All / Have it / Still need filters and an Edit action on each row. Add my own product opens on the product option.",
+        "Choose Suite provides on eligible gear. Record quantity and an optional exact location. The saved location appears on the row.",
+        "Service Safety groups related tasks, shows open questions and saved pickup details, and lets you switch between Needs attention, By treatment and My notes."
+      ],
+      "known": [
+        "Sharps pickup uses the existing monthly expense and saved answers. New structured billing fields await a product decision."
+      ],
+      "toTest": [
+        "Edit the treatment bed to Suite provides. Check the bed in Suite B and Money at $0.",
+        "Save two bottles of cleanser in Backbar cabinet, reload and open Have it.",
+        "Open Service Safety for a plan with microneedling. Review a task, check By treatment and read your saved answers in My notes."
+      ]
+    },
+    {
       "build": 132,
       "date": "2026-12-07",
       "by": "Claude",

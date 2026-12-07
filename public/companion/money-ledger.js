@@ -2,7 +2,7 @@
    `G.profits`; every figure is the engine's. Pane, open rows and the Profits sandbox are presentation state.
    Build 98 (the founder's brief, "Polish layer"): the donut's arcs glide (250 ms) and the big totals roll (220 ms)
    from what she saw last; with reduced motion both simply change. Group labels and "Needed for" are links to where
-   the cost comes from, "I own this" moves a room or device purchase to You already own, and Profits saves with Undo.
+   the cost comes from, "I own this" moves a room or device purchase to Owned or provided, and Profits saves with Undo.
    Build 103 (the founder's approved mockup): each section is a chapter (M1 Services, M5 Space & Room ...) that folds,
    with a peek of its pictures when folded; "For your services" folds per treatment and per service; rows show the
    app's own picture of the kind of item (never a maker's photo), the product, its maker, and what kind of cost it is.
@@ -36,7 +36,7 @@
   }
   // Each section's title and what it holds, by pane. The engine's own label stays the fallback.
   const TITLES={
-    setup:{services:['For your services','What your menu needs before the first client'],business:['Business setup','Filings and permits'],space:['Your treatment room','Furniture and fixtures'],digital:['Booking & Opening','Your systems and marketing'],vendors:['Vendors & Backbar','Accounts and first orders'],owned:['You already own','Counted at $0'],mine:['Added by you','Costs you added'],other:['Other opening costs','']},
+    setup:{services:['For your services','What your menu needs before the first client'],business:['Business setup','Filings and permits'],space:['Your treatment room','Furniture and fixtures'],digital:['Booking & Opening','Your systems and marketing'],vendors:['Vendors & Backbar','Accounts and first orders'],owned:['Owned or provided','Counted at $0'],mine:['Added by you','Costs you added'],other:['Other opening costs','']},
     monthly:{services:['For your services','Monthly costs your menu brings'],business:['Business','Insurance and fees'],space:['Space & Room','Rent and your room'],digital:['Booking & Opening','Software and subscriptions'],vendors:['Vendors & Backbar','Accounts and deliveries'],owned:['You already own',''],mine:['Added by you',''],other:['Other monthly bills','']}
   };
   const rings=new Map(), rolls=new Map(), formats=new Map();
@@ -338,12 +338,12 @@
       });
     });
   };
-  /* "I own this": a room or device purchase moves to You already own, at $0 needed. Undo puts it back. It records the
+  /* "I own this": a room or device purchase moves to Owned or provided, at $0 needed. Undo puts it back. It records the
      purchase as hers (the plan's purchase record); her Foundation answers are not rewritten. */
   ui.actions.ownThis=id=>{
     const g=ui.guide(), l=g.money.board.setup.groups.flatMap(x=>x.lines).find(x=>x.id===id);
     if(!l||!l.ownable)return;
-    if(!ui.undoable(l.label+' moved to You already own',p=>ui.G.setBuy(p,ui.K,l.need,{status:'owned'},ui.host.today())))return;
+    if(!ui.undoable(l.label+' moved to Owned or provided',p=>ui.G.setBuy(p,ui.K,l.need,{status:'owned'},ui.host.today())))return;
     folds.set('setup-owned',true);keepFolds();
     ui.host.refresh();
     const row=Array.from(document.querySelectorAll('.ml-money .ml-row')).find(r=>r.dataset.row===id);
