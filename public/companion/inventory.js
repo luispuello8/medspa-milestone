@@ -2,13 +2,15 @@
 (function(ui){
   'use strict';
   const {esc,button}=ui;
-  const usd=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2}).format(n);
   const summary=()=>ui.G.selectInventorySummary(ui.guide());
   function groupName(key){return key==='gear'?'Treatment Room Gear':'Facial Products';}
   function line(i){
-    return '<button type="button" class="oi-row" data-cx="openingItem" data-id="'+esc(i.id)+'"><span><strong>'+esc(i.name)+'</strong>'+
-      (i.amount===null?'':('<small>'+esc(i.provided?'Provided · $0':i.owned?'Owned · $0':usd(i.amount)+(i.evidence==='estimate'?' est.':''))+'</small>'))+'</span>'+
-      '<span class="oi-where" data-status="'+esc(i.status)+'">'+esc(i.place)+'</span><span aria-hidden="true">›</span></button>';
+    const have=i.hasItem, status=i.provided?'Provided by suite':have?'Owned':i.place;
+    const location=have?[i.onHand===null?'Qty to confirm':'Qty '+i.onHand,i.place].filter(Boolean).join(' · '):'';
+    return '<button type="button" class="oi-row" data-cx="openingItem" data-id="'+esc(i.id)+'">'+
+      '<span class="oi-check" aria-hidden="true" data-have="'+have+'">'+(have?'✓':'')+'</span>'+
+      '<span><strong>'+esc(i.name)+'</strong>'+(location?'<small>'+esc(status)+' · '+esc(location)+'</small>':'')+'</span>'+
+      (have?'':'<span class="oi-where" data-status="'+esc(i.status)+'">'+esc(status)+'</span>')+'</button>';
   }
   function groupRows(group){
     const items=group.items, visible=items.slice(0,3).map(line).join('');
@@ -17,90 +19,105 @@
     return visible+'<details class="oi-more" data-list="'+group.group+'"><summary><span>'+more+' more '+label+(more===1?'':'s')+'</span><span>Show fewer</span></summary>'+items.slice(3).map(line).join('')+'</details>';
   }
   function content(s){
-    if(!s)return '<p>Open your launch plan to review inventory.</p>';
-    return '<div class="oi-summary"><span>Opening precheck</span><strong>'+s.inSuite+' of '+s.items.length+' in '+esc(s.suiteName)+'</strong><small>Inventory in Money · <b>'+usd(s.total)+'</b>'+(s.groups.some(g=>g.items.some(i=>i.evidence==='estimate'))?' est.':'')+(s.missing?' · '+s.missing+' prices to confirm':'')+'</small></div>'+
-      s.groups.map(group=>'<section class="oi-group"><header><h3>'+groupName(group.group)+'</h3><small>Candle '+(group.group==='gear'?'05':'06')+'</small></header>'+
+    if(!s)return '<p>Open your launch plan to see your essentials.</p>';
+    return s.groups.map(group=>'<section class="oi-group"><header><h3>'+groupName(group.group)+'</h3></header>'+
         (groupRows(group)||(group.group==='products'?'<p>Choose your opening products in Services.</p>'+button('Open Services','openingServices'):'<p>No room gear selected.</p>'))+'</section>').join('')+
-      button('Add my own item','openingCustom')+'<div class="td-foot"><button type="button" class="td-link" data-iv="practice">Everything in My Practice</button></div>';
+      button('Add an item','openingCustom');
   }
   ui.actions.todayInventory=()=>{
     ui.host.openInventory();
-    const sheet=ui.sheet('Opening inventory','<div data-inventory class="td-content oi-content"></div>');
+    const sheet=ui.sheet('Opening essentials','<div data-inventory class="td-content oi-content"></div>');
     sheet.dataset.homeList='';
     sheet._render=()=>{
       const body=sheet.querySelector('.oi-content'), expanded=new Set([...body.querySelectorAll('.oi-more[open]')].map(el=>el.dataset.list));
       body.innerHTML=content(summary());
       for(const group of body.querySelectorAll('.oi-more'))group.open=expanded.has(group.dataset.list);
     };
-    sheet.addEventListener('click',e=>{if(e.target.closest('[data-iv=practice]'))ui.host.closeThen(sheet,()=>ui.host.showTab('practice'));});
     sheet._render();
   };
   ui.actions.openingServices=()=>{const sheet=document.querySelector('[data-inventory]')?.closest('.c-layer');if(sheet)ui.host.closeThen(sheet,()=>ui.host.showTab('services'));};
   ui.stagingBar=g=>{
     const s=ui.G.selectInventorySummary(g), group=s?.groups[0];
-    return group?'<div class="oi-staging"><strong>Stage your room</strong><span>'+group.inSuite+' of '+group.items.length+' room items in '+esc(s.suiteName)+'</span><progress value="'+group.inSuite+'" max="'+(group.items.length || 1)+'"></progress>'+button('Open inventory','todayInventory')+'</div>':'';
+    return group?'<div class="oi-staging"><strong>Stage your room</strong><span>'+group.inSuite+' of '+group.items.length+' room items in '+esc(s.suiteName)+'</span><progress value="'+group.inSuite+'" max="'+(group.items.length || 1)+'"></progress>'+button('Opening essentials','todayInventory')+'</div>':'';
   };
   function edit(id,patch){
     ui.host.editInventory(id,patch);
     for(const parent of document.querySelectorAll('[data-home-list],.c-layer:has([data-day-sheet])'))parent._render?.();
     ui.host.refresh();
   }
-  ui.actions.openingCustom=()=>{
-    if(!ui.host.canWrite())return;
-    ui.form('Add an opening item',ui.field('Item name','name','','type="text" required maxlength="100"')+
-      ui.select('List','group',[['gear','Treatment Room Gear'],['products','Facial Products']],'gear')+
-      ui.field('Confirmed price (optional)','price'),'Add item',f=>{
-        const name=String(f.get('name')).trim();if(!name)return false;
-        edit('custom:'+crypto.randomUUID(),{name,group:f.get('group'),whereStatus:'still_need',confirmedPrice:f.get('price')===''?null:Number(f.get('price'))});
-      });
-  };
-  ui.actions.openingItem=id=>{
-    const g=ui.host.openInventory(), s=ui.G.selectInventorySummary(g), i=s?.items.find(x=>x.id===id);
-    if(!i)return;
-    if(i.provided)return ui.actions.suite(i.provided.id);
-    const suite=g.spaces.items.find(x=>x.picked), receiving=['ordered','arriving_today'].includes(i.status);
-    const labels=[['still_need','Still need'],['at_home','At home'],['in_suite',suite?.name?'In '+suite.name:'In my suite'],['ordered','Ordered']];
-    const choices=labels.filter(([k])=>!receiving || k!=='still_need');
-    const quantity=ui.field(receiving?'Quantity received':'Quantity','qty',i.quantity || 1,'type="number" min="1" max="9999" step="1" required');
-    const details=ui.field('Confirmed price (optional)','price',i.confirmedPrice??'')+
-
-      (receiving?'':quantity)+
-      '<label><input type="checkbox" name="rehearsal"'+(i.requiredForRehearsal?' checked':'')+'> Needed for rehearsal</label>'+
-      ui.field('Rehearsal date','rehearsalDate',s.rehearsalDate,'type="date"')+
-      ui.field('Supplier lead time (days)','lead',i.leadDays || '','type="number" min="1" max="9999" step="1"');
-    const bed=i.id==='preset:gear_bed'?ui.select('Treatment bed','bed',[['','Current selection'],['mechanical','Mechanical / electric · $899 est.'],['hydraulic','Hydraulic · $749 est.'],['owned','Already owned · $0']],i.owned?'owned':i.variant || ''):'';
-    const sheet=ui.sheet(i.name,'<p class="oi-item-sub">'+groupName(i.group)+' · Candle '+(i.group==='gear'?'05':'06')+'</p><form class="oi-form">'+
-      ui.chips('Where is it?','place',choices,receiving?'ordered':i.whereStatus)+
-      (receiving?quantity:'')+'<div data-oi-delivery>'+ui.field('Expected delivery (optional)','eta',i.eta || '','type="date"')+'</div>'+
-      (i.group==='products'?ui.field('Expiration month (optional)','expiry',i.expiryYm || '','type="month"'):'')+'<details><summary>Price and item details</summary>'+bed+details+(i.neededFor.length?'<p>Needed for '+i.neededFor.map(esc).join(' · ')+'</p>':'')+
-      (i.sourceUrl?ui.link(i.sourceUrl,i.source || 'Estimate source'):'')+'</details>'+
-      (ui.host.canWrite()?'<button type="submit" class="cx-button primary wide">Save item</button>':'')+'</form>'+
-      (ui.host.canWrite() && i.whereStatus==='still_need' && i.confirmedPrice===null && !i.paid?button('Remove from opening','openingRemove',i.id):''));
-    const form=sheet.querySelector('form');
-    const place=()=>form.elements.place.value;
-    const sync=()=>{form.querySelector('[data-oi-delivery]').hidden=place()!=='ordered';};
-    form.onchange=e=>{
-      if(e.target.name==='bed'){
-        const next=e.target.value==='owned'?'at_home':'still_need';
-        if(form.elements.place.value!=='in_suite' || next==='still_need'){
-          const radio=form.querySelector('input[name=place][value="'+next+'"]');if(radio)radio.checked=true;
-        }
-      }
-      sync();
-    };sync();
+  function openItem(id){
+    const g=ui.host.openInventory(), s=ui.G.selectInventorySummary(g);
+    const item=id?s?.items.find(x=>x.id===id):{hasItem:true,status:'at_home',whereStatus:'at_home',group:'gear'};
+    if(!item)return;
+    const canWrite=ui.host.canWrite(), incoming=['ordered','arriving_today'].includes(item.status);
+    const supplied=!!item.provided, suite=g.spaces.items.find(x=>x.picked);
+    const fromFoundation=item.need && g.shop.needs.some(n=>n.id===item.need && n.fromAnswers && n.state==='owned');
+    const fixed=supplied || !!item.receivedOn || !!fromFoundation || (item.paid && item.hasItem);
+    const places=[['at_home','At home'],['in_suite',suite?.name?'In '+suite.name:'In my suite']];
+    const previousSuite=item.suiteId && item.whereStatus==='in_suite' && item.suiteId!==suite?.id;
+    if(previousSuite)places.push(['previous',item.place]);
+    const identity=id?'':ui.field('Item name','name','','type="text" required maxlength="100"')+
+      ui.select('List','group',[['gear',groupName('gear')],['products',groupName('products')]],'gear');
+    const possession=fixed?'<p>'+esc(supplied?'Provided by '+item.provided.label:'I own this')+'</p>':
+      ui.chips('Do you have it?','have',[['yes','I own this'],['no',incoming?'Still on order':'Still need']],item.hasItem?'yes':'no');
+    const quantity=ui.field(incoming?'Quantity received':'How many?','qty',item.quantity || 1,'type="number" min="1" max="9999" step="1" inputmode="numeric" required');
+    const location=supplied?'<p>'+esc(item.place)+'</p>':ui.chips('Where is it?','place',places,previousSuite?'previous':item.whereStatus==='in_suite'?'in_suite':'at_home');
+    const tracking=incoming?'':'<label><input type="checkbox" name="onOrder"> Already ordered</label>';
+    const details='<details class="oi-options"><summary>More details</summary>'+
+      '<div data-oi-order>'+tracking+ui.field('Expected delivery','eta',item.eta || '','type="date"')+'</div>'+
+      '<div data-oi-product>'+ui.field('Expiration month','expiry',item.expiryYm || '','type="month"')+'</div>'+
+      '<label data-oi-rehearsal><input type="checkbox" name="rehearsal"'+(item.requiredForRehearsal?' checked':'')+'> Needed for rehearsal</label>'+
+      '<div data-oi-timing>'+ui.field('Rehearsal date','rehearsalDate',s.rehearsalDate,'type="date"')+
+      ui.field('Supplier lead time (days)','lead',item.leadDays || '','type="number" min="1" max="9999" step="1"')+'</div>'+
+      (item.neededFor?.length?'<p>Needed for '+item.neededFor.map(esc).join(' · ')+'</p>':'')+
+      (canWrite && item.whereStatus==='still_need' && item.confirmedPrice===null && !item.paid?button('Remove from opening','openingRemove',id):'')+'</details>';
+    const sheet=ui.sheet(id?item.name:'Add an item','<form class="oi-form">'+identity+possession+
+      '<div data-oi-held>'+quantity+location+'</div>'+details+
+      (canWrite?'<button class="cx-button primary wide" type="submit">'+(id?'Save item':'Add item')+'</button>':'')+'</form>');
+    const form=sheet.querySelector('form'), fields=form.elements;
+    const hasItem=()=>fixed || fields.have.value==='yes';
+    function sync(){
+      const have=hasItem(), group=fields.group?.value || item.group;
+      form.querySelector('[data-oi-held]').hidden=!have;
+      fields.qty.disabled=!have;
+      form.querySelector('[data-oi-product]').hidden=group!=='products';
+      form.querySelector('[data-oi-order]').hidden=have;
+      fields.eta.closest('label').hidden=!incoming && !fields.onOrder?.checked;
+      form.querySelector('[data-oi-rehearsal]').hidden=have;
+      form.querySelector('[data-oi-timing]').hidden=have || !fields.rehearsal.checked;
+      form.querySelector('.oi-options').hidden=have && group!=='products' && !item.neededFor?.length;
+    }
+    form.onchange=sync;sync();
     form.onsubmit=e=>{
-      e.preventDefault();if(sheet._closeRequested || !ui.host.canWrite())return;
-      const f=new FormData(form),where=place(),price=f.get('price'),variant=f.get('bed');
-      const owned=(variant==='owned' || (['at_home','in_suite'].includes(where) && !receiving && !i.receivedOn && price==='' && !i.paid && !i.variant)) && where!=='still_need';
-      const patch={whereStatus:where,owned,quantity:Number(f.get('qty')),confirmedPrice:price===''?null:Number(price),expiryYm:f.get('expiry') || '',
-        eta:where==='ordered'?String(f.get('eta')||''):i.eta||'',requiredForRehearsal:f.has('rehearsal'),rehearsalDate:f.get('rehearsalDate'),leadDays:f.get('lead')?Number(f.get('lead')):null};
-      if(where==='in_suite')patch.suiteId=suite?.id || '';
-      if(variant && variant!=='owned')patch.variant=variant;
-      if(variant==='owned')patch.variant='';
-      edit(id,patch);
-      sheet._closeRequested=true;ui.host.closeThen(sheet,()=>{ui.host.refresh();ui.host.toast(receiving && where!=='ordered'?'Delivery received':'Item saved');});
+      e.preventDefault();
+      if(sheet._closeRequested || !ui.host.canWrite())return;
+      const have=hasItem(), group=fields.group?.value || item.group;
+      const name=fields.name?.value.trim();if(!id && !name){fields.name.focus();return;}
+      const destination=supplied?'in_suite':fields.place.value;
+      const where=have?(destination==='previous'?'in_suite':destination):incoming?item.whereStatus:fields.onOrder?.checked?'ordered':'still_need';
+      const patch=id?{}:{name,group};
+      if(!supplied){
+        patch.whereStatus=where;
+        if(!id || have!==item.hasItem){
+          patch.owned=have && !incoming && !item.receivedOn && !item.paid && item.confirmedPrice==null;
+        }
+        if(have && destination==='in_suite')patch.suiteId=suite?.id || '';
+      }
+      if(have)patch.quantity=Number(fields.qty.value);
+      if(!have && (incoming || fields.onOrder?.checked))patch.eta=fields.eta.value;
+      if(group==='products' && fields.expiry.value!==(item.expiryYm || ''))patch.expiryYm=fields.expiry.value;
+      if(fields.rehearsal.checked!==!!item.requiredForRehearsal)patch.requiredForRehearsal=fields.rehearsal.checked;
+      if(fields.rehearsal.checked){
+        if(fields.rehearsalDate.value!==s.rehearsalDate)patch.rehearsalDate=fields.rehearsalDate.value;
+        if(fields.lead.value!==String(item.leadDays || ''))patch.leadDays=fields.lead.value?Number(fields.lead.value):null;
+      }
+      edit(id || 'custom:'+crypto.randomUUID(),patch);
+      sheet._closeRequested=true;
+      ui.host.closeThen(sheet,()=>{ui.host.refresh();ui.host.toast(incoming && have?'Delivery received':'Item saved');});
     };
-  };
+  }
+  ui.actions.openingCustom=()=>{if(ui.host.canWrite())openItem();};
+  ui.actions.openingItem=id=>openItem(id);
   ui.actions.openingRemove=id=>{
     const sheet=document.querySelector('.c-layer.is-open .oi-form')?.closest('.c-layer');if(!sheet || !ui.host.canWrite())return;
     edit(id,{remove:true});

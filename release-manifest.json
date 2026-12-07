@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 125,
+      "date": "2026-12-07",
+      "by": "ChatGPT",
+      "title": "Opening essentials: what you have, how many and where",
+      "review": "founder",
+      "engine": "1.8.29",
+      "guide": "2026-12-07.guide.36",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Check off what you already own for opening day. Enter how many and choose home or your suite.",
+        "Costs and treatment bed price choices are in Money."
+      ],
+      "known": [
+        "An older owned item can show Quantity to confirm until you enter its count."
+      ],
+      "toTest": [
+        "Open Opening essentials from Today. Add two items at home, move them to your suite and reload.",
+        "Open the same item in Money to review or change its opening cost."
+      ]
+    },
+    {
       "build": 124,
       "date": "2026-12-07",
       "by": "ChatGPT",

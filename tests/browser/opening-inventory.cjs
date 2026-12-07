@@ -28,20 +28,23 @@ async function run(){
     const place=async text=>top().locator('.fu-chips label').filter({hasText:text}).click();
     await open();
     assert.equal(await page.locator('.oi-group').count(),2);
-    await row('preset:gear_bed').click();await top().getByText('Price and item details').click();
-    await top().locator('[name=bed]').selectOption('owned');await save();
+    assert.doesNotMatch(await top().textContent(),/\$|cost|price|estimate/i);
+    await row('preset:gear_bed').click();await place('I own this');await place('At home');await save();
     assert.match(await row('preset:gear_bed').innerText(),/At home/);
     await row('preset:gear_bed').click();await place('In Suite 204');await save();
     assert.match(await row('preset:gear_bed').innerText(),/In Suite 204/);
-    await row('preset:gear_trolley').click();await place('At home');await save();
+    await row('preset:gear_trolley').click();await place('I own this');await place('At home');await top().getByLabel('How many?').fill('2');
+    if(width===375 && process.env.SHOTS){fs.mkdirSync(process.env.SHOTS,{recursive:true});await page.locator('.c-toast').waitFor({state:'detached',timeout:12000});await page.screenshot({path:path.join(process.env.SHOTS,'opening-item.png')});}
+    await save();
+    assert.match(await row('preset:gear_trolley').innerText(),/Owned · Qty 2 · At home/);
     const id='vision:'+f.CLEANSER;
-    await row(id).click();await place('Ordered');await top().locator('[name=eta]').fill(f.D);await save();
+    await row(id).click();await top().getByText('More details',{exact:true}).click();await top().getByLabel('Already ordered').check();await top().locator('[name=eta]').fill(f.D);await save();
     assert.match(await row(id).innerText(),/Arriving today/);
     const overflow=()=>page.evaluate(()=>document.documentElement.scrollWidth>innerWidth || [...document.querySelectorAll('.c-layer.is-open .c-panel')].some(p=>p.scrollWidth>p.clientWidth+1));
     assert.equal(await overflow(),false);
-    if(width===375 && process.env.SHOTS){fs.mkdirSync(process.env.SHOTS,{recursive:true});await page.locator('.c-toast').waitFor({state:'detached',timeout:12000});await top().getByRole('heading',{name:'Opening inventory',exact:true}).scrollIntoViewIfNeeded();await top().evaluate(s=>{for(const el of s.querySelectorAll('*'))if(el.scrollTop)el.scrollTop=0;});await page.screenshot({path:path.join(process.env.SHOTS,'opening-precheck.png')});}
+    if(width===375 && process.env.SHOTS){fs.mkdirSync(process.env.SHOTS,{recursive:true});await page.locator('.c-toast').waitFor({state:'detached',timeout:12000});await top().getByRole('heading',{name:'Opening essentials',exact:true}).scrollIntoViewIfNeeded();await top().evaluate(s=>{for(const el of s.querySelectorAll('*'))if(el.scrollTop)el.scrollTop=0;});await page.screenshot({path:path.join(process.env.SHOTS,'opening-precheck.png')});}
     await close();await page.locator('.fu-week button.current').click();
-    await top().locator('[data-day-act=inventory]').click();await place('In Suite 204');
+    await top().locator('[data-day-act=inventory]').click();await place('I own this');await place('In Suite 204');await top().getByText('More details',{exact:true}).click();
     await top().locator('[name=expiry]').fill('2027-01');await save();
     assert.equal(await page.locator('[data-day-act=inventory]').count(),0);
     await page.reload();await page.locator('nav [data-v=today]').click();
@@ -53,6 +56,20 @@ async function run(){
     await page.getByText('Safety guide, records and renewals').click();
     assert.ok(await page.locator('[data-safety-jump]').isVisible());
     assert.equal(await overflow(),false);assert.deepEqual(errors,[]);
+    await open();await top().getByRole('button',{name:'Add an item',exact:true}).click();
+    assert.doesNotMatch(await top().textContent(),/\$|price|estimate|cost/i);
+    await top().getByLabel('Item name').fill('Extra towels');await top().getByLabel('How many?').fill('4');await place('At home');
+    await top().getByRole('button',{name:'Add item',exact:true}).click();await page.locator('.oi-form').waitFor({state:'detached'});
+    await page.reload();await open();await top().locator('[data-list=gear] summary').click();
+    const extra=top().locator('.oi-row').filter({hasText:'Extra towels'});assert.match(await extra.innerText(),/Qty 4 · At home/);
+    await close();await page.locator('nav [data-v=money]').click();
+    const moneyBed=page.locator('[data-cx=openingCost][data-id="preset:gear_bed"]').first();
+    const parent=moneyBed.locator('xpath=ancestor::details[contains(@class,"ml-group")]').first();
+    if(!await moneyBed.isVisible())await parent.locator(':scope > summary').click();
+    await moneyBed.click();await top().locator('[name=bed]').selectOption('hydraulic');
+    await top().getByRole('button',{name:'Save cost'}).click();await page.locator('[name=bed]').waitFor({state:'detached'});
+    assert.equal(await page.evaluate(()=>MMGuide.selectInventorySummary(MMCompanionHost.guide()).items.find(i=>i.id==='preset:gear_bed').amount),749);
+    assert.deepEqual(errors,[]);
     await page.close();console.log(width+'px opening precheck, delivery, safety tab and hard reload passed');
   }}finally{await browser.close();}
 }

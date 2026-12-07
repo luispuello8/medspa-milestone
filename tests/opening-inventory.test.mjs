@@ -65,18 +65,28 @@ test('hard reload keeps suite counts, Money, Safety and the rendered Opening Pla
   const id='vision:'+CLEANSER;
   p=edit(p,id,{whereStatus:'ordered',eta:D,confirmedPrice:42});
   assert.ok(guide(p).today.queue.some(c=>c.kind==='openingInventory' && c.id===id));
-  p=edit(p,id,{whereStatus:'in_suite',expiryYm:'2027-01'});
+  p=edit(p,id,{whereStatus:'in_suite',quantity:3,expiryYm:'2027-01'});
   const before=guide(p), after=guide(JSON.parse(JSON.stringify(p))), s=summary(after);
   assert.deepEqual(summary(before),s);
   assert.match(after.today.shortcuts.inventory.text,new RegExp(s.inSuite+'/'+s.items.length));
   assert.equal(s.total,moneyLines(after).filter(l=>l.sourceEntityId).reduce((n,l)=>Math.round((n+(l.amount??0))*100)/100,0));
   assert.equal(after.safety.expiringProducts.find(i=>i.id===id).expiryYm,'2027-01');
   const block=after.blueprint.sections.find(x=>x.id==='inventory');
-  assert.equal(block.lines.length,s.items.length+1);
-  for(const item of s.items){const row=block.lines.find(l=>l.label===item.name);assert.ok(row);assert.ok(row.value.includes(item.place));assert.equal(row.amount??null,item.amount);}
+  assert.equal(block.lines.length,s.items.length);
+  const costs=after.blueprint.sections.find(x=>x.id==='money').lines;
+  for(const item of s.items){
+    const row=block.lines.find(l=>l.label===item.name);
+    assert.ok(row.value.includes(item.place));
+    assert.doesNotMatch(row.value,/\$|amount|price|estimate/i);
+    assert.equal(row.amount,undefined);
+    assert.equal(costs.find(l=>l.label===item.name).amount??null,item.amount);
+  }
+  const received=s.items.find(i=>i.id===id);
+  assert.equal(received.onHand,3);
+  assert.match(block.lines.find(l=>l.label===received.name).value,/Qty 3/);
   const bytes=pdf.build(after,D);
   assert.ok(bytes.startsWith('%PDF'));
-  for(const value of ['Opening inventory','2027-01','Treatment bed'])assert.ok(bytes.includes(value),value);
+  for(const value of ['Opening essentials','2027-01','Treatment bed'])assert.ok(bytes.includes(value),value);
 });
 
 test('an older shelf is imported once and a rehearsal timing warning follows the dated item',()=>{

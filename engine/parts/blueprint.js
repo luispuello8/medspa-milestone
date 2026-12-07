@@ -138,9 +138,14 @@
     const sections = [studio, visionS, menuS, moneyS, road];
     const inventory=G.selectInventorySummary(guide);
     if(inventory){
-      const list={id:'inventory',title:'Opening inventory',lines:[],open:[]};
-      line(list,'Cost to open for inventory',dollars(inventory.total)+(inventory.missing?' · '+inventory.missing+' amounts needed':''));
-      for(const i of inventory.items)line(list,i.name,[i.place,i.provided?'Provided · $0':i.owned?'Owned · $0':i.amount===null?'Amount needed':dollars(i.amount)+(i.evidence==='estimate'?' est.':''),i.expiryYm?'Expires '+i.expiryYm:''].filter(Boolean).join(' · '),i.amount);
+      const list={id:'inventory',title:'Opening essentials',lines:[],open:[]};
+      for(const i of inventory.items){
+        const possession=i.provided?'Provided by suite':i.hasItem?'Owned':'';
+        const quantity=i.hasItem?(i.onHand===null?'Quantity to confirm':'Qty '+i.onHand):'';
+        line(list,i.name,[possession,quantity,i.place,i.expiryYm?'Expires '+i.expiryYm:''].filter(Boolean).join(' · '));
+        const cost=i.provided?'Provided · $0':i.owned?'Owned · $0':i.amount===null?'Amount needed':dollars(i.amount)+(i.evidence==='estimate'?' est.':'');
+        line(moneyS,i.name,cost,i.amount);
+      }
       sections.push(list);
     }
     const lit = Object.create(null); t.arr(guide.candles).forEach(x => { lit[x.id] = x.state !== 'unlit'; });

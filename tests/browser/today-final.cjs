@@ -1,6 +1,6 @@
 // Build 121: Today in its final layout (the founder's picture and calendar addendum, December 7).
 //  1. The order on a phone: greeting and launch date, Today | Candle Journey n/7, Ember's sentence, one card,
-//     three rows (Inventory & Deliveries, My suppliers, Service Safety), the week with View week. No This Week or
+//     three rows (Opening essentials, My suppliers, Service Safety), the week with View week. No This Week or
 //     This Month tab, no staircase on the Today tab.
 //  2. The calendar acceptance check: Ruby swaps her Suite B follow-up off Today, taps its day, still finds it,
 //     logs the reply there. The sheet comes back without it, the follow-up is closed, the answer is in My Decision
@@ -97,7 +97,7 @@ async function layout(browser, width, f, seen) {
     // Three rows with real lines.
     const rows = page.locator('.tc-rows .tc-row');
     assert.equal(await rows.count(), 3);
-    assert.match(await page.text(rows.nth(0)), /^Inventory & Deliveries 1 (delivery expected|arriving today)/);
+    assert.match(await page.text(rows.nth(0)), /^Opening essentials 1 (delivery expected|arriving today)/);
     assert.match(await page.text(rows.nth(1)), /^My suppliers Circadia · Open supplier account/);
     assert.match(await page.text(rows.nth(2)), /^Service Safety /);
     // The week: a range, View week, seven dates, today marked.
@@ -156,7 +156,7 @@ async function calendar(browser, width, f, seen) {
     assert.ok(reply && /two loads a day/.test(reply.answer) && reply.targetLabel === 'Suite B' && reply.on === f.D);
     // Mark received from the sheet: the same record as the card; the sheet is read again.
     await page.locator('.td-body [data-day-act=received]').click();
-    await page.locator('.oi-form label:has([value=in_suite])').click();await page.locator('.oi-form button[type=submit]').click();await page.locator('.oi-form').waitFor({state:'detached'});
+    await page.locator('.oi-form label:has([name=have][value=yes])').click();await page.locator('.oi-form label:has([value=in_suite])').click();await page.locator('.oi-form button[type=submit]').click();await page.locator('.oi-form').waitFor({state:'detached'});
     await page.waitForTimeout(300);
     assert.match(await page.text(page.locator('.td-body')), /Nothing scheduled for this day\.\s*View week/);
     g = await page.g();
@@ -205,10 +205,8 @@ async function rows(browser, width, f) {
     await page.locator('nav [data-v=today]').click();
     await page.locator('[data-cx=todayInventory]').click();
     await page.locator('.c-layer.is-open [data-inventory]').waitFor();
-    assert.match(await page.text(page.sheet()), /Opening inventory.*Treatment Room Gear.*Facial Products/i, 'Today opens the two pre-opening lists');
-    await page.sheet().locator('[data-iv=practice]').click();
-    await page.waitForTimeout(500);
-    assert.equal(await page.evaluate(() => document.documentElement.dataset.tab), 'practice', 'and Everything in My Practice is one more tap');
+    assert.match(await page.text(page.sheet()), /Opening essentials.*Treatment Room Gear.*Facial Products/i, 'Today opens the two pre-opening lists');
+    assert.doesNotMatch(await page.text(page.sheet()),/\$|price|cost/i);
     assert.deepEqual(page.errors, []);
   } finally { await page.close(); }
 }

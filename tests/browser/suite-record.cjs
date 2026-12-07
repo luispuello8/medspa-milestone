@@ -1,4 +1,4 @@
-// Build 123: the suite record, Choose this suite, and Inventory & Deliveries. The founder's MVP gate:
+// Build 123: the suite record, Choose this suite, and Opening essentials. The founder's MVP gate:
 // "Ruby can tour a suite, record what it provides, choose it, see her bills and inventory update, and later
 //  retrieve the landlord's exact answer."
 //  1. Tour: My Milestone, Space & Room, Suite B. She adds the address (Directions), the person she deals with,
@@ -6,7 +6,7 @@
 //  2. Answers: a tour question opens that one question; saving returns to the suite, not to the task.
 //  3. Choose this suite: before anything changes she sees Money (Monthly and To open) and Inventory. An amount
 //     she does not have yet stays "Still to confirm". After she chooses, Money and Inventory follow.
-//  4. Inventory & Deliveries (from Today): On its way, then the treatment room in three groups. Mark received
+//  4. Opening essentials (from Today): On its way, then the treatment room in three groups. Mark received
 //     moves the order once.
 //  5. Later: Today's day sheet says "Follow up with Maria"; she logs the reply; the suite record and My Decision
 //     Log hold her exact words with the date.
@@ -125,6 +125,7 @@ async function gate(browser, width, f, seen) {
     await q.locator('button[type=submit]').click();
     await b.waitFor();
     assert.match(await page.text(b.locator('.sr-q[data-key="' + RENT + '#rent@s2"]')), /\$1,300 a month · \$500 deposit/i);
+    await q.waitFor({state:'detached'});
     assert.equal(await page.locator('.c-layer.is-open').count(), 1, 'the suite sheet came back, not the task');
     await b.locator('.sr-q[data-key="' + RENT + '#utilities@s2"]').click();
     q = page.locator('.c-layer.is-open .rq-form');
@@ -176,10 +177,10 @@ async function gate(browser, width, f, seen) {
     assert.match(money, /From Suite B/i);
     await page.noOverflow();
 
-    // ---- 4. Inventory & Deliveries
+    // ---- 4. Opening essentials
     await page.locator('nav [data-v=today]').click();
     if (await page.locator('[data-cx=todayPeriod][data-id=today]').getAttribute('aria-pressed') !== 'true') await page.locator('[data-cx=todayPeriod][data-id=today]').click();
-    assert.match(await page.text(page.locator('.tc-row.tc-inventory')), /Inventory & Deliveries.*1 (delivery expected|arriving today)/i);
+    assert.match(await page.text(page.locator('.tc-row.tc-inventory')), /Opening essentials.*1 (delivery expected|arriving today)/i);
     await page.locator('[data-cx=todayInventory]').click();
     const inv = page.locator('.c-layer.is-open [data-inventory]');
     await inv.waitFor();
@@ -190,15 +191,15 @@ async function gate(browser, width, f, seen) {
     const order=inv.locator('[data-id="delivery:skincare"]');
     await order.waitFor();
     assert.match(await page.text(order),/Arriving today/i);
-    await order.click();await page.sheet().locator('.fu-chips label').filter({hasText:'In Suite B'}).click();
-    await page.sheet().getByText('Price and item details').click();await page.sheet().locator('[name=qty]').fill('3');
+    await order.click();await page.sheet().locator('label:has([name=have][value=yes])').click();await page.sheet().locator('.fu-chips label').filter({hasText:'In Suite B'}).click();
+    await page.sheet().getByText('More details',{exact:true}).click();await page.sheet().locator('[name=qty]').fill('3');
     await page.sheet().getByRole('button',{name:'Save item'}).click();
     await page.locator('.oi-form').waitFor({state:'detached'});
     g=await page.g();assert.equal(g.shop.needs.find(n=>n.id==='skincare').state,'received');
     assert.equal(await page.evaluate(()=>MMCompanionHost.inventory().count),1);
     if(!await order.isVisible())await inv.locator('[data-list=products] summary').click();
     assert.match(await page.text(order),/In Suite B/);
-    await order.click();await page.sheet().getByText('Price and item details').click();
+    await order.click();await page.sheet().getByText('More details',{exact:true}).click();
     assert.equal(await page.sheet().locator('[name=qty]').inputValue(),'3');await page.closeSheet();
     await page.closeSheet();
     assert.match(await page.text(page.locator('.tc-row.tc-inventory')),/3\/\d+ in Suite B/i);
