@@ -36,13 +36,29 @@ async function check(browser, width, f) {
       await page.locator('[data-cx=tile][data-id="'+chapter+'"]').click();
       assert.equal(await tiles.count(),0);
       if(chapter==='business'){
+        await page.locator('.cx-list [data-v="comp:business-liability"]').click();
+        assert.match(await page.locator('.ms-questions').innerText(),/policy cover this address/);
+        if(shots && width===375)await page.screenshot({path:path.join(shots,'business-task.png')});
+        await page.locator('[name=note]').fill('Broker reviewing Suite A.');
+        await page.getByRole('button',{name:'Save note and set follow-up'}).click();
+        await page.locator('[name=day]').fill(f.G.addDays(f.D,3));
+        await page.getByRole('button',{name:'Save follow-up'}).click();
         await page.locator('[data-ms-chapter]').selectOption('digital');
         assert.equal(await page.locator('[data-ms-chapter]').inputValue(),'digital');
       }
       assert(await page.locator('.cx-list .cx-row-main').count()>0);
+      if(chapter==='digital'){
+        await page.locator('.cx-list [data-v="dec:cancellation"]').click();
+        assert.match(await page.locator('.ms-questions').innerText(),/notice will you request/);
+        if(shots && width===375)await page.screenshot({path:path.join(shots,'booking-task.png')});
+        await page.locator('.c-layer.is-open button.c-x').first().click();
+      }
       if(chapter==='vendors'){
-        const step=page.locator('.cx-list [data-act=week-item][data-v^="step:"]').first();
+        const step=page.locator('.cx-list [data-v="step:sup-apply"]');
         await step.click();
+        assert.match(await page.locator('.ms-questions').innerText(),/supplier account.*Signature facial/i);
+        if(shots && width===375)await page.screenshot({path:path.join(shots,'vendor-task.png')});
+        await page.locator('.s-step [name=note]').fill('Rep asked for my certificate.');
         const pin=page.locator('[data-step-week]');
         await pin.click();
         assert.equal(await pin.getAttribute('aria-pressed'),'true');
@@ -88,6 +104,9 @@ async function check(browser, width, f) {
     assert.match(await dateControl.innerText(),/Mar 11, 2027/);
     assert.match(await page.locator('.fu-card').innerText(),/Suite A/);
     const before=await page.evaluate(()=>MMCompanionHost.guide());
+    assert.match(before.areas.flatMap(a=>a.steps).find(s=>s.id==='step:sup-apply').note,/certificate/);
+    assert(before.roadmap.callbacks.some(i=>i.id==='comp:business-liability' && i.followUp.date===f.G.addDays(f.D,3)));
+    assert.match(before.comply.find(i=>i.id==='comp:business-liability').savedNote,/Broker reviewing/);
     assert.equal(before.money.expenses['cost:rent'].amount,1450);
     assert.equal(before.money.expenses['cost:laundry'].amount,0);
     assert(before.calendar.events.some(e=>e.kind==='callback' && e.date===f.D));

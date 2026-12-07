@@ -208,7 +208,7 @@
           expectedBy: startedOn && toldDays ? t.addDays(startedOn, toldDays) : '', label: fill(copy.waitingOn, { party: lower(def.wait.party) }) };
         if (item.state === 'open' && item.wait.state === 'waiting') item.state = 'waiting';
       }
-      item.canFollowUp=!!def.wait || ['step:space-included','step:space-landlord','step:space-review','step:space-zoning','step:sup-terms'].includes(item.id);
+      item.canFollowUp=!!def.wait || item.kind==='paperwork' || ['step:adviser-call','step:biz-register','step:sup-apply','step:room-device','step:fr-cert','step:open-test','step:space-included','step:space-landlord','step:space-review','step:space-zoning','step:sup-terms'].includes(item.id);
       const callback=slice.callbacks?.[item.id];
       if(callback && (!callback.service || c.facts.answers.services?.includes(callback.service) || c.facts.answers.openingVisits?.includes(callback.service)) && item.canFollowUp && item.state!=='skipped') {
         item.followUp=callback;

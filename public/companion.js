@@ -529,9 +529,9 @@
       }).join('');
       var lead = settled ? '<p class="c-reason"><span>' + candle(true, 'is-mini') + '</span>Your answers say this is already in place' + (uses ? ', with ' + esc(uses.label) : '') + '. Keep what works. Compare only if you are thinking of changing.</p>' : d.pickWhy ? '<p class="c-reason' + (reasoned ? ' is-new' : '') + '"><span>' + candle(true, 'is-mini') + '</span>' + esc(d.pickWhy) + '</p>' : '<p class="c-lead">' + esc(d.why) + '</p>';
       var many = d.options.length > 1;
-      var page = swap(body, '<div class="c-pad d-head"><p class="c-eyebrow">' + (d.status === 'open' ? 'One decision · decide by ' + esc(fmt(d.due)) : settled ? 'Already in place' : 'Your decision') + '</p><h1>' + esc(d.title) + '</h1>' + lead +
+      var page = swap(body, '<div class="c-pad d-head"><p class="c-eyebrow">' + (d.status === 'open' ? 'One decision · decide by ' + esc(fmt(d.due)) : settled ? 'Already in place' : 'Your decision') + '</p><h1>' + esc(d.title) + '</h1>' + window.MMConnected.taskQuestions(g,id) + lead +
         (id==='dec:booking' ? '<details class="cx-card"><summary>Not sure yet? Match to my menu &amp; budget</summary><label class="c-field">Monthly software budget ($)<input type="number" min="0" step=".01" data-match-budget></label><p aria-live="polite" data-match-result>Enter your budget to compare your opening menu with the listed plans.</p></details>' : '')+
-        (['dec:cancellation','dec:medical-oversight'].includes(id) ? '<label class="c-field">'+(id==='dec:cancellation'?'Your fee and where clients accept it':'Who confirmed the arrangement or exemption?')+'<input required maxlength="120" data-decision-detail value="'+esc(d.chosen?.detail || '')+'"></label>':'')+
+        (['dec:cancellation','dec:medical-oversight'].includes(id) ? '<label class="c-field">'+(id==='dec:cancellation'?'Your fee and where clients accept it':'Who confirmed the arrangement or exemption?')+'<input required maxlength="120" data-decision-detail value="'+esc(d.chosen?.detail || '')+'"></label>':'<label class="c-field">Decision note (optional)<input maxlength="120" data-decision-detail value="'+esc(d.chosen?.detail || '')+'"></label>')+
         (named ? '<label class="c-field"><span>What will you call your practice?</span><input type="text" name="practice" maxlength="60" autocomplete="off" placeholder="Your practice name" value="' + esc(g.practiceName) + '"></label>' : '') + '</div>' +
         (many ? '<div class="d-pager"><span class="d-count">' + C.word(d.options.length) + ' options</span><div class="d-dots">' + d.options.map(function (o, i) { return '<button type="button" class="d-dot" data-go="' + i + '" aria-label="Option ' + (i + 1) + ' of ' + d.options.length + ': ' + esc(o.label) + '"></button>'; }).join('') + '</div><span class="d-hint" aria-hidden="true">Swipe to compare</span></div>' : '') +
         '<div class="d-rail-wrap"><div class="c-opts d-rail" tabindex="-1" role="radiogroup" aria-label="' + esc(d.title) + '">' + cards + '</div>' +
@@ -587,10 +587,10 @@
         return true;
       }
       cta.addEventListener('click', function () { var detail=page.querySelector('[data-decision-detail]');
-        if(detail && (!detail.value.trim() || !detail.reportValidity())){detail.focus();return;}
+        if(detail && ((detail.required && !detail.value.trim()) || !detail.reportValidity())){detail.focus();return;}
         if (guard(cta.dataset.id)) choose(cta.dataset.id,undefined,detail?.value); });
       page.querySelector('[data-other]').addEventListener('click', function () { var f = page.querySelector('.c-other'); f.hidden = !f.hidden; if (!f.hidden) f.querySelector('input').focus(); });
-      page.querySelector('.c-other').addEventListener('submit', function (e) { e.preventDefault(); if (guard('other')) choose('other', e.target.elements.other.value); });
+      page.querySelector('.c-other').addEventListener('submit', function (e) { e.preventDefault(); var detail=page.querySelector('[data-decision-detail]'); if(detail && ((detail.required && !detail.value.trim()) || !detail.reportValidity())){detail.focus();return;} if (guard('other')) choose('other', e.target.elements.other.value,detail?.value); });
     }
     function choose(optionId, other, detail) {
       var before = guide();
@@ -720,13 +720,14 @@
       var roadmapItem = singleStep && g.roadmap.items.find(item => item.id === s.id);
       var needsAnswer = singleStep && !stage && !as.view && !rec;
       if (needsAnswer) rec = '<section class="s-box s-record">' + field('What did you decide or confirm?', 'note', 'area', s.note) + '</section>';
+      if (singleStep && !needsAnswer && !rec.includes('name="note"')) rec += '<section class="s-box s-record">' + field('Your answer or reference (optional)', 'note', 'area', s.note) + '</section>';
       var taskTools = roadmapItem ? '<div class="wd-links">' + window.MMConnected.callbackControl(roadmapItem) +
         '<button type="button" class="wd-button" data-step-week aria-pressed="' + (roadmapItem.week === g.desk.weekOf) + '">' + (roadmapItem.week === g.desk.weekOf ? 'On this week' : '+ This week') + '</button>' +
         '<button type="button" class="wd-button" data-cx="taskDate" data-id="' + esc(s.id) + '">Set a due date</button>' +
         (g.calendar.events.some(event => event.ref === s.id && ['task','week'].includes(event.kind)) ? '<button type="button" class="wd-button" data-cx="taskCalendar" data-id="' + esc(s.id) + '">Add to calendar</button>' : '') +
         Object.values(g.money.expenses).filter(line => line.tasks?.includes(s.id)).map(line => '<button type="button" class="wd-button" data-cx="ledgerItem" data-id="' + esc(line.id) + '">' + esc(line.label) + '</button>').join('') + '</div>' : '';
       var finish = stage === 'quote' ? 'Save my quote' : stage === 'order' ? 'Record my order' : stage === 'receive' ? 'It arrived. Add it to my practice' : stage === 'own' ? 'It suits my services' : as.view === 'owned' ? 'That is everything I own' : as.view === 'missing' ? 'Everything essential is handled' : 'I’ve done this';
-      var page = swap(body, '<div class="c-pad s-step"><p class="c-eyebrow">Step ' + where.pos + ' of ' + where.total + ' · ' + s.minutes + ' min · ' + esc(dueText(s)) + '</p><h1>' + esc(s.title) + '</h1><p class="c-lead">' + esc(s.how) + '</p>' +
+      var page = swap(body, '<div class="c-pad s-step"><p class="c-eyebrow">Step ' + where.pos + ' of ' + where.total + ' · ' + s.minutes + ' min · ' + esc(dueText(s)) + '</p><h1>' + esc(s.title) + '</h1>' + (singleStep ? window.MMConnected.taskQuestions(g,s.id) : '') + '<p class="c-lead">' + esc(s.how) + '</p>' +
         (state.team.length ? '<div class="s-who" role="group" aria-label="Who is doing this step"><span>Who is doing this?</span>' + ['Me'].concat(state.team).map(function (nm) { var on = nm === 'Me' ? !s.who : s.who === nm; return '<button type="button" class="sp-chip" data-who="' + esc(nm === 'Me' ? '' : nm) + '" aria-pressed="' + on + '">' + esc(nm) + '</button>'; }).join('') + '</div>' : '') +
         (n && n.state !== 'open' && n.state !== 'waits' ? productStrip(n) : '') + msg + src + asks + view + rec + taskTools +
         (s.link ? '<a class="c-btn is-quiet s-link" href="' + esc(s.link) + '" target="_blank" rel="noopener noreferrer">' + esc(s.linkLabel) + OUT + '</a>' : '') +

@@ -1173,7 +1173,7 @@
           expectedBy: startedOn && toldDays ? t.addDays(startedOn, toldDays) : '', label: fill(copy.waitingOn, { party: lower(def.wait.party) }) };
         if (item.state === 'open' && item.wait.state === 'waiting') item.state = 'waiting';
       }
-      item.canFollowUp=!!def.wait || ['step:space-included','step:space-landlord','step:space-review','step:space-zoning','step:sup-terms'].includes(item.id);
+      item.canFollowUp=!!def.wait || item.kind==='paperwork' || ['step:adviser-call','step:biz-register','step:sup-apply','step:room-device','step:fr-cert','step:open-test','step:space-included','step:space-landlord','step:space-review','step:space-zoning','step:sup-terms'].includes(item.id);
       const callback=slice.callbacks?.[item.id];
       if(callback && (!callback.service || c.facts.answers.services?.includes(callback.service) || c.facts.answers.openingVisits?.includes(callback.service)) && item.canFollowUp && item.state!=='skipped') {
         item.followUp=callback;
@@ -3177,6 +3177,111 @@
     return tasks && Object.prototype.hasOwnProperty.call(tasks, id) ? tasks[id] : null;
   }
 
+  const TASK_QUESTIONS = {
+    "step:adviser-call": ["Who will advise you about setting up your practice?", "What will the first call cost, and what should you bring?"],
+    "step:biz-name": ["What name do you want on your filings and bank account?", "Where did you check its availability?"],
+    "step:biz-register": ["Which filing office handles the structure you chose?", "What did you submit, what did you pay, and when should you check back?"],
+    "step:ein": ["Which business name and address will you use on the application?", "Where will you keep the confirmation once it arrives?"],
+    "step:bank": ["Which account meets your expected deposit and payment needs?", "What monthly fee or minimum balance did the bank confirm?"],
+    "step:domain-pick": ["Can a client spell the address after hearing it once?", "Which available address matches your practice name?"],
+    "step:domain-buy": ["What will you pay today and at renewal?", "Which account controls the domain and its recovery email?"],
+    "step:google-create": ["Which address on your own domain will be the administrator?", "What plan and renewal price did you select in Google Workspace?"],
+    "step:ms-create": ["Which address on your own domain will be the administrator?", "Which Microsoft 365 subscription and seat count did you choose?"],
+    "step:email-own": ["Does a test message show your practice domain as the sender?", "Where did the reply arrive?"],
+    "step:email-phone": ["Can you send from the practice mailbox on your phone?", "When a client replies, which inbox receives it?"],
+    "step:email-baa": ["What information do you intend to handle in email?", "Which plan and written agreement did the provider confirm for that use?"],
+    "step:booking-start": ["Can you book {service} as a new client during the trial?", "What features cost extra after the trial ends?"],
+    "step:booking-services": ["Does the booking page match the saved price and duration for {service}?", "Which add-ons or packages can a client actually select?"],
+    "step:booking-forms": ["Which forms should a client receive when booking {service}?", "Can you retrieve the completed form from a test booking?"],
+    "step:booking-pay": ["Where will deposits and payouts go?", "What did your test checkout show for fees and payout timing?"],
+    "step:booking-test": ["Can a new client book {service} from a phone?", "Did the confirmation, reminder and cancellation link arrive?"],
+    "step:web-page": ["Can a visitor find your location, price and booking link on a phone?", "Where does the link take someone who selects {service}?"],
+    "step:logo-download": ["Where did you save the original logo and a transparent copy?", "Can you read the practice name at phone size?"],
+    "step:logo-brief": ["Which practice name, colors and examples did you send?", "What files, usage rights and delivery date did the designer confirm?"],
+    "step:brand-apply": ["Does your booking page use the same practice name and look as My Menu?", "How does it read on a client’s phone?"],
+    "step:brand-signature": ["Does your signature include your practice name and booking link?", "Does the link work in a test email?"],
+    "step:sup-list": ["Which products will you actually use for {service} during opening week?", "Which are already on your shelf?"],
+    "step:sup-apply": ["Which supplier account do you need first for {service}?", "What did the rep request, and when will you hear back?"],
+    "step:sup-terms": ["What are the opening minimum, shipping cost and reorder minimum?", "Which returns or damaged shipments will the supplier accept in writing?"],
+    "step:sup-order": ["What quantity will cover your first bookings of {service}?", "What total, order number and delivery date did the supplier confirm?"],
+    "step:room-measure": ["Will your equipment fit through the doorway and into position?", "What usable space remains around the treatment bed?"],
+    "step:room-own": ["Which items for {service} are already yours?", "Which item still needs inspection, repair or a replacement part?"],
+    "step:room-device": ["Which attachments and consumables are included in the device quote?", "Who handles training, repairs and a loaner if the machine is down?"],
+    "step:room-order": ["Which missing item would prevent your first appointment?", "What is its delivered price and earliest confirmed arrival?"],
+    "step:open-comply": ["Which records for {service} still need an answer?", "Who can confirm each outstanding item before opening?"],
+    "step:open-test": ["Who will run through {service} with you, and when?", "How long did setup, treatment, checkout and reset actually take?"],
+    "step:open-soft": ["Which services and appointment slots are ready for your first day?", "What will you leave off the schedule until later?"],
+    "step:open-announce": ["Which date and booking link are you ready to share?", "Can a client use that link to book an available opening appointment?"],
+    "step:fr-cert": ["What training does the supplier request for your account?", "What fee, session date and approval timeline did the rep confirm?"],
+    "step:bed-check": ["Does the quote include freight, delivery inside and assembly?", "How long is that delivered price valid?"],
+    "step:bed-order": ["Does the final invoice match your selected model and delivered quote?", "What order reference and delivery window were confirmed?"],
+    "step:bed-receive": ["Does the delivered bed match your order and fit the room?", "Did you record any damage or missing parts before accepting it?"],
+    "step:bed-own": ["Does your existing bed work for {service} in this room?", "Which repairs or accessories would you still need?"],
+    "step:sup-receive": ["Does the shipment match your order quantities and product list?", "Which items arrived damaged, short or too close to expiration?"],
+    "dec:biz-help": ["Which setup decisions do you need help with?", "What is included in the quoted fee?"],
+    "dec:space-type": ["Will you share a clinic, rent a suite or hold the lease yourself?", "Who controls access, shared facilities and the terms for {service}?"],
+    "dec:email": ["Who will own the domain and administer the mailbox?", "What will your selected plan cost after any introductory period?"],
+    "dec:booking": ["Can a client book {service} with the forms and timing you need?", "Which fees would you pay in a typical month?"],
+    "dec:brand-feel": ["How do you want clients to feel when they see your menu?", "Which look would you use on both the menu and booking page?"],
+    "dec:logo": ["Which logo version will you use on opening day?", "Do you have the file and permission to use it?"],
+    "dec:room-buy": ["Which furnishings for {service} do you own already?", "What will you buy now, borrow or defer?"],
+    "dec:skincare": ["Which line supports {service} on your opening menu?", "What minimum order and account approval does it involve?"],
+    "dec:bed": ["Which bed fits your room and the positioning you need for {service}?", "What does it cost with freight and accessories?"],
+    "dec:cancellation": ["How much notice will you request and what fee will apply?", "Where will a client see and accept that policy?"],
+    "dec:medical-oversight": ["Who reviewed the oversight arrangements for your opening treatments?", "Where are the agreed scope, cost and review date recorded?"],
+    "comp:license": ["Which license will you use at this practice address?", "Who confirmed its current status and renewal date?"],
+    "comp:scope-micro": ["Who confirmed which microneedling services fit your scope?", "Where is their written answer kept?"],
+    "comp:scope-micro-license": ["Which credential did the licensing office ask to see for microneedling?", "What is the reference number or pending contact?"],
+    "comp:scope-inject": ["Who confirmed your authority and arrangements for the injectables you plan to offer?", "Where is that confirmation filed?"],
+    "comp:scope-devices": ["Which device and treatment did you describe to the licensing office?", "What written conditions or training did they confirm?"],
+    "comp:scope-peels": ["Which peel products and strengths did you ask about?", "Where is the answer about your permitted scope recorded?"],
+    "comp:scope-body": ["Which body treatment and device did you describe?", "Who confirmed whether that treatment fits your license?"],
+    "comp:supervision": ["Who reviewed the supervision arrangement for your services?", "Where are the agreement and next review date recorded?"],
+    "comp:malpractice": ["Does the proposed policy name your opening treatments?", "Which exclusions, effective date and premium did the broker confirm?"],
+    "comp:pro-liability": ["Which professional services did the insurer confirm are covered?", "Where are the coverage details and renewal date recorded?"],
+    "comp:business-liability": ["Does the policy cover this address and the activities planned there?", "What limit, start date and premium did the broker confirm?"],
+    "comp:business-license": ["Which local office handles your business at this address?", "What filing reference, fee or follow-up date did they give you?"],
+    "comp:establishment": ["Does your room need its own facility license, or does the building cover it?", "Who confirmed that for the address you chose?"],
+    "comp:device-training": ["Which machine and model does the training cover?", "Where is the certificate, or when is training booked?"],
+    "comp:waste": ["Which vendor will collect full sharps boxes or accept a mail-back kit?", "What pickup or reorder schedule and fee did they quote?"],
+    "comp:privacy": ["Where will client forms and treatment photos be stored?", "Which account settings and agreements has your provider confirmed?"]
+  };
+
+  const PREVIOUS = {
+    'step:biz-register':['step:adviser-call','step:biz-name'],
+    'step:ein':['step:biz-register'], 'step:bank':['step:ein'],
+    'step:domain-buy':['step:domain-pick'], 'step:email-phone':['step:email-own'],
+    'step:booking-services':['step:booking-start'], 'step:booking-test':['step:booking-forms','step:booking-pay'],
+    'step:web-page':['step:booking-test'], 'step:brand-apply':['step:logo-brief'],
+    'step:sup-apply':['step:sup-list'], 'step:sup-terms':['step:sup-apply'],
+    'step:sup-order':['step:sup-terms'], 'step:sup-receive':['step:sup-order'],
+    'step:room-order':['step:room-measure','step:room-own','step:room-device'],
+    'step:bed-order':['step:bed-check'], 'step:bed-receive':['step:bed-order'],
+    'step:open-soft':['step:open-test'], 'step:open-announce':['step:open-soft']
+  };
+
+  function milestoneTaskGuide(g,id){
+    const room=roomTaskGuide(g,id);
+    if(room)return room;
+    const prompts=TASK_QUESTIONS[id];
+    if(!Array.isArray(prompts))return null;
+    const safetyServices=id.startsWith('comp:') ? (g.safety?.services || []).filter(s=>s.items.some(i=>i.id===id)).map(s=>s.id) : [];
+    const usesMenu=prompts.some(q=>q.includes('{service}')) || ['comp:malpractice','comp:pro-liability','dec:medical-oversight'].includes(id);
+    const picks=usesMenu || safetyServices.length ? openingPicks(g).filter(p=>!safetyServices.length || safetyServices.includes(p.service)) : [];
+    const example=picks[0]?.name || 'your opening treatment';
+    const prior=PREVIOUS[id] || [];
+    const related=(g.areas || []).flatMap(a=>a.steps).filter(s=>s.note && prior.includes(s.id)).map(s=>({label:s.title,note:s.note}));
+    const item=g.roadmap?.items.find(i=>i.id===id);
+    for(const cost of item?.costRefs || []){
+      if(cost.amount!=null)related.push({label:cost.label,note:'$'+cost.amount+' · '+cost.evidence+(cost.cadence==='monthly'?' · Monthly':'')});
+    }
+    const decisionId=id.startsWith('step:sup-')?'dec:skincare':id.startsWith('step:booking-')?'dec:booking':
+      ['step:google-create','step:ms-create','step:email-own','step:email-phone','step:email-baa'].includes(id)?'dec:email':null;
+    const decision=decisionId && g.areas.flatMap(a=>a.decisions).find(d=>d.id===decisionId)?.chosen;
+    if(decision)related.unshift({label:'Your saved choice',note:decision.label});
+    return { heading:'Questions to answer', picks, related, questions:prompts.map(q=>q.replace('{service}',example)) };
+  }
+
   function decisionLogPages(g){
     const spaces=g.spaces.items.map(s=>({label:(s.name||'Space '+s.id.slice(1))+(s.picked?' · Chosen':s.passedOn?' · Passed':''),text:
       [s.deposit!=null?'$'+s.deposit+' one-time deposit':'',s.rent===null?'Rent still to confirm':'$'+s.rent+' per month',
@@ -3200,7 +3305,7 @@
     needs: ['ledger', 'roadmap'],
     gives: ['room'],
     read: read,
-    functions: { roomTaskGuide: roomTaskGuide, decisionLogPages: decisionLogPages }
+    functions: { milestoneTaskGuide: milestoneTaskGuide, roomTaskGuide: roomTaskGuide, decisionLogPages: decisionLogPages }
   });
 });
 })(typeof globalThis === 'object' ? globalThis : this);

@@ -20,6 +20,15 @@
     button(label, action, id = '', cls = '') {
       return '<button type="button" class="cx-button ' + cls + '" data-cx="' + action + '" data-id="' + ui.esc(id) + '">' + ui.esc(label) + '</button>';
     },
+    taskQuestions(g,id) {
+      const guide=ui.G.milestoneTaskGuide(g,id);
+      if(!guide)return '';
+      const chips=guide.picks.slice(0,2).map(p=>'<span class="rg-chip">'+(p.image?.src?.startsWith('/images/')?'<img src="'+ui.esc(p.image.src)+'" alt="">':'')+ui.esc(p.name)+'</span>').join('');
+      return '<section class="ms-questions" aria-label="Task guidance"><header><img src="/images/ember/default.svg" alt="Ember"><strong>'+ui.esc(guide.heading)+'</strong></header>'+
+        (chips?'<div class="rg-chips">'+chips+'</div>':'')+
+        '<ol>'+guide.questions.map(q=>'<li>'+ui.esc(q)+'</li>').join('')+'</ol>'+
+        (guide.related?.length?'<details><summary>Earlier answers</summary>'+guide.related.map(r=>'<p><strong>'+ui.esc(r.label)+'</strong><br>'+ui.esc(r.note)+'</p>').join('')+'</details>':'')+'</section>';
+    },
     readiness(g) {
       return '<div class="ms-readiness"><span>Launch readiness <strong>'+g.homeJourney.readiness+'/100</strong></span><span>'+g.homeJourney.lit+' of 7 candles lit</span></div>';
     },

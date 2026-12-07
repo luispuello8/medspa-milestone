@@ -215,3 +215,17 @@ test('rescheduling a callback preserves earned readiness; pinning alone earns no
   assert.ok(J(waiting).readiness>J(base).readiness);
   assert.equal(J(G.nudgeCallback(waiting,K,id,D,NEXT_WEEK)).readiness,J(waiting).readiness);
 });
+
+test('every catalog task has specific guidance and saved supplier answers carry forward', () => {
+  const p=G.noteStep(menu(),K,'step:sup-terms','Rep confirmed a $150 opening minimum.');
+  const g=guide(p);
+  for(const def of [...K.steps,...K.decisions,...K.compliance]){
+    const entry=G.milestoneTaskGuide(g,def.id);
+    assert.ok(entry?.questions.length,def.id);
+    assert.ok(entry.questions.every(q=>typeof q==='string' && !q.includes('{service}')),def.id);
+  }
+  const next=G.milestoneTaskGuide(g,'step:sup-order');
+  assert.ok(next.questions.some(q=>q.includes('Classic Facial')));
+  assert.equal(next.related[0].note,'Rep confirmed a $150 opening minimum.');
+  assert.deepEqual(G.milestoneTaskGuide(g,'step:ein').picks,[]);
+});
