@@ -1,5 +1,9 @@
 # Handoff log
 
+## Engine team · next implementation brief
+
+[Ember and the opening plan](ember-launch-engine-brief.md) records the founder’s decision changes, four credential cards, menu-triggered safety rules and the staging acceptance walkthrough. This is implementation scope awaiting runtime verification.
+
 ## Build 116 candidate · connected follow-ups
 
 Based on Build 115. Existing chapter IDs and task ownership persist. Today prioritizes the due callback, shows the calendar below it, and folds the original seven-candle journey. Per-suite quotes feed existing Money lines when selected. Profile offers a private Decision Log PDF; private pages are appended to local Blueprint downloads only. Tests include callback-log.test.mjs and browser/callback-log.cjs. Review remaining cross-chapter guidance, historical decision revisions and conflicts with manually confirmed figures before extending the rollout.
