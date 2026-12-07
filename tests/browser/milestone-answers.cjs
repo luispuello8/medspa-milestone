@@ -20,7 +20,17 @@ async function walk(browser,width,f) {
   });
   const openTask=async id=>{
     await page.locator('nav [data-v=milestone]').click();
-    await page.locator('[data-ms-task]').first().selectOption(id);
+    // Build 134: "Open a task" lives inside a chapter, so open the task's chapter first.
+    const tile=await page.evaluate(id=>MMConnected.G.milestoneItem(MMCompanionHost.guide(),id).tile,id);
+    if(!tile){
+      // A practice record that belongs to no chapter (her own license) opens from the Service Safety side.
+      await page.locator('[data-cx=pane][data-id=safety]').click();
+      await page.locator('#stage [data-cx=safetyItem][data-id="'+id+'"]').first().click();
+    } else {
+      if(await page.locator('[data-ms-chapter]').count())await page.locator('[data-ms-chapter]').selectOption(tile);
+      else await page.locator('[data-cx=tile][data-id="'+tile+'"]').click();
+      await page.locator('[data-ms-task]').first().selectOption(id);
+    }
     await page.locator('[data-mq-task="'+id+'"]').waitFor();
   };
   const region=id=>page.locator('[data-mq-task="'+id+'"]');

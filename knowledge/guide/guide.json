@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-07.guide.38",
+  "id": "2026-12-07.guide.39",
   "reviewBy": "2027-05-29",
   "moneyExamples": {
     "facial": {
@@ -4225,7 +4225,8 @@
       "quote": "Add your {expense} quote to update your opening costs.",
       "blueprint": "Your Blueprint brings together your menu, budget and launch steps.",
       "openDetail": "{count} detail still needs your input.",
-      "openDetails": "{count} details still need your input."
+      "openDetails": "{count} details still need your input.",
+      "rowsNote": "Your opening essentials, suppliers and Service Safety appear here as your plan grows."
     },
     "ledger": {
       "rings": [
@@ -4624,6 +4625,15 @@
         "title": "Your opening plan is complete as it stands.",
         "text": "When something changes, its candle opens again and Today shows it here.",
         "cta": "Preview my Blueprint"
+      },
+      "journey": {
+        "stepCta": "Open this step",
+        "done": {
+          "kicker": "All seven candles are lit",
+          "title": "Your Launch Blueprint is ready.",
+          "text": "Every decision you recorded is in one document you can preview and print.",
+          "cta": "Preview my Blueprint"
+        }
       }
     },
     "blueprint": {

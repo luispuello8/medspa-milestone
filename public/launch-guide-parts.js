@@ -2994,7 +2994,12 @@
    WHAT IT GIVES
      guide.candles       [{ id, n, label, state, note, action, current, status }]  in order: services, menu, money, milestone
      guide.candleFocus   { lit, total, candle, state, action, kicker, title, text, cta, hint, tap }   (engine 1.8.4)
-     guide.homeJourney   { chapters[7], review[], lit, planningComplete, suggested }   (engine 1.8.5, rules settled in 1.8.6)
+     guide.homeJourney   { chapters[7], review[], lit, planningComplete, suggested, next }   (engine 1.8.5, rules settled in 1.8.6)
+       next      (1.8.33) the one next step, for every screen that says what comes next:
+                 { chapter, n, label, kind, state, kicker, title, text, cta, step }. kind 'plan' (01 to 03: the words of
+                 the candle card), 'launch' (04 to 07: `step` is the roadmap item to open, `title` its title, `text`
+                 why it comes first) or 'done' (all seven lit; `chapter` is ''). Each chapter that is not lit carries
+                 the same four fields as `now` ({ title, text, cta, step }); a lit chapter has now: null.
 
    THE SEVEN CHAPTERS ON TODAY (homeJourney)
      `chapters` are the first three candles above, then her four launch tiles in order (04 to 07). Today shows four
@@ -3067,6 +3072,9 @@
     const card = (x, where) => { const w = t.obj(x); check.text(w.title, where + ' title', 60); check.text(w.text, where + ' text', 160); check.text(w.cta, where + ' button', 30); };
     IDS.forEach(id => ACTIONS[id].forEach(a => card(t.obj(next[id])[a], 'candle ' + id + ' ' + a)));
     card(focus.done, 'candles all lit'); check.text(t.obj(focus.done).kicker, 'candles all lit kicker', 40);
+    const journey = t.obj(focus.journey);
+    check.text(journey.stepCta, 'journey step button', 30);
+    card(journey.done, 'journey all lit'); check.text(t.obj(journey.done).kicker, 'journey all lit kicker', 40);
     if (/—/.test(JSON.stringify(focus))) check.errors.push('candle focus: no em dashes in customer copy');
   }
 
@@ -3138,6 +3146,29 @@
     const readiness = Math.min(chapters.every(chapter => chapter.state === 'lit') ? 100 : 99, Math.round(planningPoints + launchPoints));
     guide.homeJourney = {chapters, review, readiness, lit:chapters.filter(x => x.state === 'lit').length,
       planningComplete:!nextPlan, suggested:(nextPlan || nextChapter)?.id || ''};
+    /* The one next step (1.8.33). Every chapter that is not lit says what to do in it now (`now`): a planning
+       chapter in the candle card's own words, a launch chapter with its next step, a ready one before one she is
+       waiting on, before one that needs an earlier step. `homeJourney.next` is the suggested chapter's `now` with the
+       chapter it belongs to. Today, the Candle Journey and My Milestone all read it, so they say one thing. */
+    const journeyWords = t.obj(t.obj(t.obj(c.k.connect).candleFocus).journey), cardWords = t.obj(t.obj(t.obj(c.k.connect).candleFocus).next);
+    const kickerOf = x => String(t.obj(t.obj(c.k.connect).candleFocus).kicker || '').replace('{n}', x.n).replace('{label}', x.label);
+    const open = i => i.state === 'open' || i.state === 'waiting';
+    const order = i => (i.state === 'waiting' ? 1 : t.arr(i.waitsOn).length ? 2 : 0);
+    chapters.forEach(x => {
+      if (x.state === 'lit') { x.now = null; return; }
+      const candle = guide.candles.find(y => y.id === x.id);
+      if (candle) {
+        const w = t.obj(t.obj(cardWords[x.id])[candle.note === 'changed' ? 'changed' : candle.action || 'start']);
+        x.now = { title: w.title || '', text: w.text || '', cta: w.cta || '', step: '' };
+        return;
+      }
+      const step = guide.roadmap.items.filter(i => i.tile === x.id && open(i)).sort((a, b) => order(a) - order(b) || a.rank - b.rank)[0];
+      x.now = step ? { title: step.title, text: step.whyFirst || step.why || '', cta: journeyWords.stepCta || '', step: step.id } : null;
+    });
+    const at = chapters.find(x => x.id === guide.homeJourney.suggested), all = t.obj(journeyWords.done);
+    guide.homeJourney.next = at && at.now
+      ? Object.assign({ chapter: at.id, n: at.n, label: at.label, kind: nextPlan ? 'plan' : 'launch', state: at.state, kicker: kickerOf(at) }, at.now)
+      : { chapter: '', n: '', label: '', kind: 'done', state: 'lit', kicker: all.kicker || '', title: all.title || '', text: all.text || '', cta: all.cta || '', step: '' };
     /* The candle she is on: the first that is not lit. */
     const focus = t.obj(t.obj(c.k.connect).candleFocus), states = t.obj(focus.states), hints = t.obj(focus.hints);
     const current = guide.candles.find(x => x.state !== 'lit') || null;
@@ -4428,7 +4459,9 @@
 /* Part: today. The cards on Today: up to three real things to do now, and what she can swap one for.
 
    Gives
-     guide.today  { queue, choices, deliveries, size, shortcuts, dated, flexible }
+     guide.today  { queue, choices, deliveries, size, shortcuts, rows, dated, flexible }
+       rows        (1.8.33) { quiet, note }: quiet is true while none of the three rows has anything of hers to say;
+                   the screen then shows `note` in their place
        queue       every card Ember would show, in Ember's order (a card shape is below)
        choices     every ready milestone she could pick instead, Ember's order first (the swap sheet)
        deliveries  { expected, ordered, received, coming }: purchases she ordered and is waiting on, the ones whose date
@@ -4600,7 +4633,7 @@
       suppliers: { brands: brands, task: step ? step.id : '', taskTitle: step ? step.title : '',
         text: names.length ? names.slice(0, 2).join(', ') + (names.length > 2 ? ' +' + (names.length - 2) : '') + ' · Open supplier account' : step ? step.title : '' },
       safety: { state: state, total: total, done: done, services: services,
-        text: state === 'none' ? 'Choose your services to start your guide' : state === 'draft' ? 'Follows your ' + menu + ' as you build it'
+        text: state === 'none' ? 'Choose your services to start your guide' : state === 'draft' ? 'Opens when you seal My Menu'
           : 'For your ' + menu + (total ? ' · ' + done + ' of ' + total + ' in place' : '') }
     };
   }
@@ -4636,6 +4669,13 @@
       deliveries: { expected: deliveries.expected.map(d => d.need), ordered: deliveries.ordered, received: deliveries.received, coming: deliveries.coming },
       shortcuts: shortcutsOf(guide, t, deliveries), dated: datedOf(guide, t, deliveries).concat(inventoryCards.filter(c=>c.date)),
       flexible: t.arr(t.obj(guide.desk).steps).filter(i => live(i) && !i.due).map(i => itemCard(i, i.state === 'waiting' ? 'waiting' : 'this-week')) };
+    /* 1.8.33: while none of the three rows has anything of hers to say, the screen shows one quiet line in their
+       place (the founder's approved day-one Today, December 7). A row speaks once she has ordered, received, owns or
+       is provided something, has a supplier brand in her plan, or has sealed her menu. */
+    const sc = guide.today.shortcuts, room = sc.inventory.room;
+    const held = !!(inventory && (inventory.inSuite || inventory.arriving));
+    const quiet = !sc.inventory.ordered && !sc.inventory.received && !room.own && !room.provided && !held && !sc.suppliers.brands.length && sc.safety.state !== 'locked';
+    guide.today.rows = { quiet: quiet, note: quiet ? String(t.obj(t.obj(c.k.connect).today).rowsNote || '') : '' };
     if(inventory && inventory.items.length){
       const count=inventory.items.length, prefix=inventory.arriving?inventory.arriving+' arriving today · ':'';
       guide.today.shortcuts.inventory.text=prefix+(inventory.inSuite===count?'All '+count+' items in '+inventory.suiteName+' ✓':inventory.inSuite+'/'+count+' in '+inventory.suiteName);
@@ -4674,7 +4714,7 @@
   function journeyChapter(guide, id) {
     const journey = guide && guide.homeJourney, c = journey && (journey.chapters || []).find(x => x.id === id);
     if (!c) return null;
-    const out = { id: c.id, n: c.n, label: c.label, title: c.label, state: c.state, kind: 'plan', done: 0, total: 0, decisions: [], open: [], next: null };
+    const out = { id: c.id, n: c.n, label: c.label, title: c.label, state: c.state, kind: 'plan', done: 0, total: 0, decisions: [], open: [], next: null, now: c.now || null, steps: null };
     const tile = (guide.tiles || []).find(x => x.id === id), vision = guide.vision || {};
     if (!tile) {
       if (id === 'services') {
@@ -4718,6 +4758,14 @@
     items.filter(i => i.state === 'open' && i.overdue).forEach(i => out.open.push({ kind: 'overdue', id: i.id, key: '', label: i.title, text: 'Past the date you set', date: i.due || '' }));
     const next = items.filter(live).sort((a, b) => a.rank - b.rank)[0];
     out.next = next ? { id: next.id, title: next.title } : null;
+    // 1.8.33: her steps here in the four groups a screen shows one at a time. `after` names the step a later one waits for.
+    const byRank = (a, b) => a.rank - b.rank;
+    const stepRow = i => ({ id: i.id, title: i.title, why: i.whyFirst || i.why || '', minutes: i.minutes || 0, required: !!i.required,
+      after: ((i.waitsOn || []).find(w => w && w.state !== 'done') || {}).title || '' });
+    out.steps = { ready: items.filter(i => i.state === 'open' && !(i.waitsOn || []).length).sort(byRank).map(stepRow),
+      waiting: items.filter(i => i.state === 'waiting').sort(byRank).map(stepRow),
+      later: items.filter(i => i.state === 'open' && (i.waitsOn || []).length).sort(byRank).map(stepRow),
+      done: items.filter(i => i.done).sort(byRank).map(stepRow) };
     return out;
   }
 

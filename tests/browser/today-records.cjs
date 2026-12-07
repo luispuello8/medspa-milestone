@@ -60,7 +60,15 @@ async function check(browser, width, f) {
     if(shots && width===375)await page.screenshot({path:path.join(shots,'my-milestone.png')});
     await page.locator('[data-cx=tile][data-id=space]').click();
     const rent='step:space-included';
-    const task=id=>page.locator('[data-act=week-item][data-v="'+id+'"]').first().click();
+    // Build 134: a step opens its task sheet first, from My Milestone too. The step's own sheet (the room guide, Set
+    // follow-up, Record suite terms) is behind Task options, which is folded when the task has no suite yet.
+    const task=async id=>{
+      await page.locator('[data-act=week-item][data-v="'+id+'"]').first().click();
+      const top=page.locator('.c-layer.is-open').last(), options=top.locator('[data-task-options]');
+      await options.first().waitFor({state:'attached'});
+      if(!await options.first().isVisible())await top.locator('details:not([open]) > summary').filter({hasText:/task options/i}).first().click();
+      await options.first().click();
+    };
     await task(rent);
     const sheet=page.locator('.rg-sheet');
     assert.match(await sheet.innerText(),/Laundry for client towels/);

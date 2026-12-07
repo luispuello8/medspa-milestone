@@ -1,7 +1,9 @@
 /* Part: today. The cards on Today: up to three real things to do now, and what she can swap one for.
 
    Gives
-     guide.today  { queue, choices, deliveries, size, shortcuts, dated, flexible }
+     guide.today  { queue, choices, deliveries, size, shortcuts, rows, dated, flexible }
+       rows        (1.8.33) { quiet, note }: quiet is true while none of the three rows has anything of hers to say;
+                   the screen then shows `note` in their place
        queue       every card Ember would show, in Ember's order (a card shape is below)
        choices     every ready milestone she could pick instead, Ember's order first (the swap sheet)
        deliveries  { expected, ordered, received, coming }: purchases she ordered and is waiting on, the ones whose date
@@ -173,7 +175,7 @@
       suppliers: { brands: brands, task: step ? step.id : '', taskTitle: step ? step.title : '',
         text: names.length ? names.slice(0, 2).join(', ') + (names.length > 2 ? ' +' + (names.length - 2) : '') + ' · Open supplier account' : step ? step.title : '' },
       safety: { state: state, total: total, done: done, services: services,
-        text: state === 'none' ? 'Choose your services to start your guide' : state === 'draft' ? 'Follows your ' + menu + ' as you build it'
+        text: state === 'none' ? 'Choose your services to start your guide' : state === 'draft' ? 'Opens when you seal My Menu'
           : 'For your ' + menu + (total ? ' · ' + done + ' of ' + total + ' in place' : '') }
     };
   }
@@ -209,6 +211,13 @@
       deliveries: { expected: deliveries.expected.map(d => d.need), ordered: deliveries.ordered, received: deliveries.received, coming: deliveries.coming },
       shortcuts: shortcutsOf(guide, t, deliveries), dated: datedOf(guide, t, deliveries).concat(inventoryCards.filter(c=>c.date)),
       flexible: t.arr(t.obj(guide.desk).steps).filter(i => live(i) && !i.due).map(i => itemCard(i, i.state === 'waiting' ? 'waiting' : 'this-week')) };
+    /* 1.8.33: while none of the three rows has anything of hers to say, the screen shows one quiet line in their
+       place (the founder's approved day-one Today, December 7). A row speaks once she has ordered, received, owns or
+       is provided something, has a supplier brand in her plan, or has sealed her menu. */
+    const sc = guide.today.shortcuts, room = sc.inventory.room;
+    const held = !!(inventory && (inventory.inSuite || inventory.arriving));
+    const quiet = !sc.inventory.ordered && !sc.inventory.received && !room.own && !room.provided && !held && !sc.suppliers.brands.length && sc.safety.state !== 'locked';
+    guide.today.rows = { quiet: quiet, note: quiet ? String(t.obj(t.obj(c.k.connect).today).rowsNote || '') : '' };
     if(inventory && inventory.items.length){
       const count=inventory.items.length, prefix=inventory.arriving?inventory.arriving+' arriving today · ':'';
       guide.today.shortcuts.inventory.text=prefix+(inventory.inSuite===count?'All '+count+' items in '+inventory.suiteName+' ✓':inventory.inSuite+'/'+count+' in '+inventory.suiteName);
@@ -247,7 +256,7 @@
   function journeyChapter(guide, id) {
     const journey = guide && guide.homeJourney, c = journey && (journey.chapters || []).find(x => x.id === id);
     if (!c) return null;
-    const out = { id: c.id, n: c.n, label: c.label, title: c.label, state: c.state, kind: 'plan', done: 0, total: 0, decisions: [], open: [], next: null };
+    const out = { id: c.id, n: c.n, label: c.label, title: c.label, state: c.state, kind: 'plan', done: 0, total: 0, decisions: [], open: [], next: null, now: c.now || null, steps: null };
     const tile = (guide.tiles || []).find(x => x.id === id), vision = guide.vision || {};
     if (!tile) {
       if (id === 'services') {
@@ -291,6 +300,14 @@
     items.filter(i => i.state === 'open' && i.overdue).forEach(i => out.open.push({ kind: 'overdue', id: i.id, key: '', label: i.title, text: 'Past the date you set', date: i.due || '' }));
     const next = items.filter(live).sort((a, b) => a.rank - b.rank)[0];
     out.next = next ? { id: next.id, title: next.title } : null;
+    // 1.8.33: her steps here in the four groups a screen shows one at a time. `after` names the step a later one waits for.
+    const byRank = (a, b) => a.rank - b.rank;
+    const stepRow = i => ({ id: i.id, title: i.title, why: i.whyFirst || i.why || '', minutes: i.minutes || 0, required: !!i.required,
+      after: ((i.waitsOn || []).find(w => w && w.state !== 'done') || {}).title || '' });
+    out.steps = { ready: items.filter(i => i.state === 'open' && !(i.waitsOn || []).length).sort(byRank).map(stepRow),
+      waiting: items.filter(i => i.state === 'waiting').sort(byRank).map(stepRow),
+      later: items.filter(i => i.state === 'open' && (i.waitsOn || []).length).sort(byRank).map(stepRow),
+      done: items.filter(i => i.done).sort(byRank).map(stepRow) };
     return out;
   }
 

@@ -16,6 +16,30 @@
   },
   "builds": [
     {
+      "build": 135,
+      "date": "2026-12-07",
+      "by": "Claude",
+      "title": "One next step for every screen",
+      "review": "founder",
+      "engine": "1.8.33",
+      "guide": "2026-12-07.guide.39",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Your plan now names one next step, in one set of words, for Today, the Candle Journey and My Milestone to share. Nothing looks different yet: the screens take it up in the next build.",
+        "Each milestone now lists its steps as ready now, waiting, later and done, and a later step names the step it waits for. This is what the one-at-a-time My Milestone will show.",
+        "The Service Safety row on Today has a shorter line while your menu is open: \"Opens when you seal My Menu\"."
+      ],
+      "known": [
+        "Today, My Milestone and the Candle Journey still use their own wording for the next step until the screens read the shared one.",
+        "Opening-day confirmation is still disabled. Saving the actual opening date changes the saved plan, so it waits for your yes.",
+        "The acceptance walk passes 24 of 26 since Build 134: a follow-up that comes due today waits under Waiting instead of taking a Today card, and the rent task no longer opens its room guide. Both are noted for ChatGPT."
+      ],
+      "toTest": [
+        "Open Today, Money and My Milestone: everything reads as it did on Build 134.",
+        "Reload the page: nothing you saved has changed."
+      ]
+    },
+    {
       "build": 134,
       "date": "2026-12-07",
       "by": "ChatGPT",

@@ -110,7 +110,7 @@ test('the three rows say something real: a delivery on its way, the brand in her
   assert.match(s.suppliers.brands[0].link, /^https:\/\//);
   assert.equal(s.suppliers.text, 'Circadia · Open supplier account');
   assert.ok(s.suppliers.task.startsWith('step:sup-') || s.suppliers.task === 'dec:skincare', 'the Vendors & Backbar milestone that is open now');
-  assert.deepEqual([s.safety.state, s.safety.text], ['draft', 'Follows your facial menu as you build it']);
+  assert.deepEqual([s.safety.state, s.safety.text], ['draft', 'Opens when you seal My Menu']);
   const locked = f.guide(f.lockedMenu(f.menu(f.vision(), { single: 65 }))).today.shortcuts;
   assert.equal(locked.safety.state, 'locked');
   assert.match(locked.safety.text, /^For your facial menu/);

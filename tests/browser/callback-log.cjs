@@ -39,7 +39,17 @@ async function open(browser, width, f, plan, seen) {
   }, {plan, answers: f.A()});
   await page.reload();
   page.nav = id => page.locator('nav [data-v="' + id + '"]').click();
-  page.task = id => page.locator('[data-act=week-item][data-v="' + id + '"]').first().click();
+  // Build 134: a step opens its task sheet first, from My Milestone too. Its follow-ups and suite terms are behind
+  // Task options, which is folded on the rent task.
+  page.task = async id => {
+    // Saving a follow-up returns to the task sheet, which stays open over the list: close it before the next tap.
+    for (let n = 0; n < 4 && await page.locator('.c-layer.is-open').count(); n++) { await page.locator('.c-layer.is-open').last().locator('button[data-act=close]').first().click(); await page.waitForTimeout(350); }
+    await page.locator('[data-act=week-item][data-v="' + id + '"]').first().click();
+    const top = page.locator('.c-layer.is-open').last(), options = top.locator('[data-task-options]');
+    await options.first().waitFor({state: 'attached'});
+    if (!await options.first().isVisible()) await top.locator('details:not([open]) > summary').filter({hasText: /task options/i}).first().click();
+    await options.first().click();
+  };
   page.g = () => page.evaluate(() => MMCompanionHost.guide());
   page.chip = (name, text) => page.locator('.fu-chips input[name="' + name + '"]').locator('xpath=..').filter({hasText: text}).last().click();
   page.noOverflow = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scroll');

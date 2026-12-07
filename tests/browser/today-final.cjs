@@ -134,7 +134,11 @@ async function calendar(browser, width, f, seen) {
     assert.match(await page.text(card), /Is laundry included in the rent\?/);
     await page.locator('.tc-swap').click();
     await page.shot('today-final-2-swap');
-    await page.locator('.tc-option').first().click();
+    // Build 134: Edit Today. Pick another ready task for this card under Recommended, then Save Today.
+    { const edit = page.locator('.c-layer.is-open').last();
+      await edit.locator('[data-edit-filter=all]').click();
+      await edit.locator('[data-pick]:enabled[aria-pressed=false]').first().click();
+      await edit.locator('[data-save-today]').click(); }
     await page.waitForTimeout(450);
     assert.equal(await page.locator('.tc-card[data-ref="callback:' + key + '"]').count(), 0, 'the follow-up is off Today');
     const viewing = await page.text(page.locator('.tc-pos'));

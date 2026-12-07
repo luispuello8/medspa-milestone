@@ -7,7 +7,12 @@
    WHAT IT GIVES
      guide.candles       [{ id, n, label, state, note, action, current, status }]  in order: services, menu, money, milestone
      guide.candleFocus   { lit, total, candle, state, action, kicker, title, text, cta, hint, tap }   (engine 1.8.4)
-     guide.homeJourney   { chapters[7], review[], lit, planningComplete, suggested }   (engine 1.8.5, rules settled in 1.8.6)
+     guide.homeJourney   { chapters[7], review[], lit, planningComplete, suggested, next }   (engine 1.8.5, rules settled in 1.8.6)
+       next      (1.8.33) the one next step, for every screen that says what comes next:
+                 { chapter, n, label, kind, state, kicker, title, text, cta, step }. kind 'plan' (01 to 03: the words of
+                 the candle card), 'launch' (04 to 07: `step` is the roadmap item to open, `title` its title, `text`
+                 why it comes first) or 'done' (all seven lit; `chapter` is ''). Each chapter that is not lit carries
+                 the same four fields as `now` ({ title, text, cta, step }); a lit chapter has now: null.
 
    THE SEVEN CHAPTERS ON TODAY (homeJourney)
      `chapters` are the first three candles above, then her four launch tiles in order (04 to 07). Today shows four
@@ -80,6 +85,9 @@
     const card = (x, where) => { const w = t.obj(x); check.text(w.title, where + ' title', 60); check.text(w.text, where + ' text', 160); check.text(w.cta, where + ' button', 30); };
     IDS.forEach(id => ACTIONS[id].forEach(a => card(t.obj(next[id])[a], 'candle ' + id + ' ' + a)));
     card(focus.done, 'candles all lit'); check.text(t.obj(focus.done).kicker, 'candles all lit kicker', 40);
+    const journey = t.obj(focus.journey);
+    check.text(journey.stepCta, 'journey step button', 30);
+    card(journey.done, 'journey all lit'); check.text(t.obj(journey.done).kicker, 'journey all lit kicker', 40);
     if (/—/.test(JSON.stringify(focus))) check.errors.push('candle focus: no em dashes in customer copy');
   }
 
@@ -151,6 +159,29 @@
     const readiness = Math.min(chapters.every(chapter => chapter.state === 'lit') ? 100 : 99, Math.round(planningPoints + launchPoints));
     guide.homeJourney = {chapters, review, readiness, lit:chapters.filter(x => x.state === 'lit').length,
       planningComplete:!nextPlan, suggested:(nextPlan || nextChapter)?.id || ''};
+    /* The one next step (1.8.33). Every chapter that is not lit says what to do in it now (`now`): a planning
+       chapter in the candle card's own words, a launch chapter with its next step, a ready one before one she is
+       waiting on, before one that needs an earlier step. `homeJourney.next` is the suggested chapter's `now` with the
+       chapter it belongs to. Today, the Candle Journey and My Milestone all read it, so they say one thing. */
+    const journeyWords = t.obj(t.obj(t.obj(c.k.connect).candleFocus).journey), cardWords = t.obj(t.obj(t.obj(c.k.connect).candleFocus).next);
+    const kickerOf = x => String(t.obj(t.obj(c.k.connect).candleFocus).kicker || '').replace('{n}', x.n).replace('{label}', x.label);
+    const open = i => i.state === 'open' || i.state === 'waiting';
+    const order = i => (i.state === 'waiting' ? 1 : t.arr(i.waitsOn).length ? 2 : 0);
+    chapters.forEach(x => {
+      if (x.state === 'lit') { x.now = null; return; }
+      const candle = guide.candles.find(y => y.id === x.id);
+      if (candle) {
+        const w = t.obj(t.obj(cardWords[x.id])[candle.note === 'changed' ? 'changed' : candle.action || 'start']);
+        x.now = { title: w.title || '', text: w.text || '', cta: w.cta || '', step: '' };
+        return;
+      }
+      const step = guide.roadmap.items.filter(i => i.tile === x.id && open(i)).sort((a, b) => order(a) - order(b) || a.rank - b.rank)[0];
+      x.now = step ? { title: step.title, text: step.whyFirst || step.why || '', cta: journeyWords.stepCta || '', step: step.id } : null;
+    });
+    const at = chapters.find(x => x.id === guide.homeJourney.suggested), all = t.obj(journeyWords.done);
+    guide.homeJourney.next = at && at.now
+      ? Object.assign({ chapter: at.id, n: at.n, label: at.label, kind: nextPlan ? 'plan' : 'launch', state: at.state, kicker: kickerOf(at) }, at.now)
+      : { chapter: '', n: '', label: '', kind: 'done', state: 'lit', kicker: all.kicker || '', title: all.title || '', text: all.text || '', cta: all.cta || '', step: '' };
     /* The candle she is on: the first that is not lit. */
     const focus = t.obj(t.obj(c.k.connect).candleFocus), states = t.obj(focus.states), hints = t.obj(focus.hints);
     const current = guide.candles.find(x => x.state !== 'lit') || null;

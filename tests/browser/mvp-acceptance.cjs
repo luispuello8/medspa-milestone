@@ -62,6 +62,10 @@ function founder(f) {
   const sheet = () => page.locator('.c-layer.is-open').last();
   const layers = () => page.locator('.c-layer.is-open').count();
   const closeAll = async () => { for (let i = 0; i < 4 && await layers(); i++) { await sheet().locator('.cx-close').first().click(); await page.waitForTimeout(500); } };
+  const taskOptions = async () => { const o = page.locator('.c-layer.is-open [data-task-options]'); await o.first().waitFor(); await o.first().click(); await page.waitForTimeout(300); };
+  // Build 134: "Swap task" is "Edit Today", one sheet for the three cards, saved together.
+  const editToday = async () => { await page.locator('.tc-swap').click(); const all = page.locator('.c-layer.is-open [data-edit-filter=all]'); await all.waitFor(); await all.click(); await page.locator('.c-layer.is-open [data-pick]').first().waitFor(); };
+  const pickToday = async ref => { await page.locator('.c-layer.is-open [data-pick="' + ref + '"]').click(); await page.locator('.c-layer.is-open [data-save-today]').click(); await page.waitForTimeout(500); };
   const nav = async id => { await page.locator('nav [data-v=' + id + ']').click(); await page.waitForTimeout(250); };
   const today = async () => {
     await nav('today');
@@ -135,6 +139,7 @@ function founder(f) {
       await nav('milestone');
       if (!await page.locator('[data-act=week-item][data-v="' + LANDLORD + '"]').count()) await page.locator('.cx-tile[data-id=space]').click();
       await page.locator('[data-act=week-item][data-v="' + LANDLORD + '"]').first().click();
+      await taskOptions();   // Build 134: a step opens its task sheet first; Set follow-up is under Task options
       await page.getByRole('button', {name: 'Set follow-up', exact: true}).click();
       await page.locator('.fu-chips input[name=target]').locator('xpath=..').filter({hasText: 'Suite B'}).last().click();
       await page.locator('[name=subject]').fill('What is the quote to install the sink?');
@@ -160,15 +165,13 @@ function founder(f) {
       for (let n = 1; n <= 3; n++) { await toSlot(n); if ((await cardRef() || '').startsWith('callback:')) { slot = n; break; } }
       assert.ok(slot, 'the callback is one of Today\'s cards');
       await shot('2-today-callback');
-      await page.locator('.tc-swap').click();
-      const options = page.locator('.c-layer.is-open .tc-option[data-pick]');
-      await options.first().waitFor();
+      await editToday();
+      const options = page.locator('.c-layer.is-open [data-pick]:not([disabled])');
       await shot('2-swap-task');
       const refs = await options.evaluateAll(els => els.map(e => e.dataset.pick));
       picked = refs.find(r => !/^(callback|delivery):/.test(r));
       assert.ok(picked, 'a milestone is offered');
-      await page.locator('.c-layer.is-open .tc-option[data-pick="' + picked + '"]').click();
-      await page.waitForTimeout(500);
+      await pickToday(picked);
       assert.equal(await cardRef(), picked);
       return 'Card ' + slot + ' now shows ' + (await text(page.locator('.tc-card h2, .tc-card h3').first()));
     });
@@ -192,13 +195,11 @@ function founder(f) {
       const other = slot === 1 ? 2 : 1;
       await toSlot(other);
       const before = await cardRef();
-      await page.locator('.tc-swap').click();
-      const options = page.locator('.c-layer.is-open .tc-option[data-pick]');
-      await options.first().waitFor();
+      await editToday();
+      const options = page.locator('.c-layer.is-open [data-pick]:not([disabled])');
       const refs = await options.evaluateAll(els => els.map(e => e.dataset.pick));
       const pick = refs.find(r => r !== before && r !== picked && !/^callback:/.test(r)) || refs[0];
-      await page.locator('.c-layer.is-open .tc-option[data-pick="' + pick + '"]').click();
-      await page.waitForTimeout(500);
+      await pickToday(pick);
       assert.equal(await cardRef(), pick);
       await page.locator('[data-cx=todayUndo]').click();
       await page.waitForTimeout(400);
@@ -282,6 +283,7 @@ function founder(f) {
     });
     await check(3, 'And in its PDF', async () => {
       const downloading = page.waitForEvent('download', {timeout: 20000});
+      downloading.catch(() => {});   // a failed tap below is reported as this check's failure, not a crash at close
       await page.locator('[data-log-pdf]').click();
       const download = await downloading, file = await download.path(), bytes = fs.readFileSync(file);
       assert.equal(download.suggestedFilename(), 'my-decision-log.pdf');
