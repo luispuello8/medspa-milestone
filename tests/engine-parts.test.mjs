@@ -22,8 +22,8 @@ test('the engine has its parts, in the order of the list, and no two give the sa
   assert.equal(new Set(gives).size, gives.length);
   // A part reads only what parts before it gave.
   G.parts().forEach((p, at) => p.needs.forEach(n => assert.ok(PARTS.indexOf(n) < at, p.id + ' needs ' + n + ' before it')));
-  assert.equal(G.VERSION, '1.8.31');
-  assert.equal(G.FORMAT, 12);
+  assert.equal(G.VERSION, '1.8.32');
+  assert.equal(G.FORMAT, 13);
 });
 
 test('every part reads every kind of plan without failing: old plans, empty plans, and a finished menu', () => {

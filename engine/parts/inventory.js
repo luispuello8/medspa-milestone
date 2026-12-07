@@ -34,13 +34,27 @@
   const amount=v=>typeof v==='number' && Number.isFinite(v) && v>=0 && v<=10000000 ? Math.round(v*100)/100 : null;
   const text=(v,n)=>G.tools.words(v,n);
   const month=v=>typeof v==='string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(v);
+  /* Build 131 (engine 1.8.32): what a suite's `provides` holds for a row on her list: the room need the row is joined
+     to, or the row's own key for gear with no need. '' for anything a suite does not provide (her products, her
+     machines, an item she added herself). */
+  const suiteKey=item=>{const row=item && preset.find(p=>p.sourceRefId===item.id);return row?(row.need || row.sourceRefId.slice(7)):'';};
+  /* Why a row is hers whatever a suite provides: she paid for it, it is on order, it arrived, or her Foundation
+     answers say she has it. '' when nothing of hers is on record: an item she only marked as hers can still become
+     the suite's. */
+  function hers(item,need){
+    if(item.paid)return 'paid';
+    if(item.receivedOn || need?.state==='received')return 'received';
+    if(['ordered','arriving_today'].includes(item.whereStatus) || need?.state==='ordered')return 'ordered';
+    if(need?.state==='owned' && !need.providedBy && need.buy?.status!=='owned')return 'answers';
+    return '';
+  }
   function cleanItem(raw){
     if(!raw || !validId(raw.sourceRefId) || !text(raw.name,100))return null;
     const id=raw.sourceRefId;
     const item={id,sourceRefId:id,name:text(raw.name,100),group:raw.group==='products'?'products':'gear',
       whereStatus:statuses.includes(raw.whereStatus)?raw.whereStatus:raw.owned?'at_home':'still_need',
       owned:raw.owned===true,confirmedPrice:amount(raw.confirmedPrice),estPrice:amount(raw.estPrice)};
-    for(const key of ['need','variant','source','sourceUrl','checkedOn','expiryYm','eta','receivedOn','receiptRef','suiteId','leadDays','requiredForRehearsal','quantity','paid']){
+    for(const key of ['need','variant','source','sourceUrl','checkedOn','expiryYm','eta','receivedOn','receiptRef','suiteId','leadDays','requiredForRehearsal','quantity','paid','spot']){
       const v=raw[key];
       if(key==='expiryYm' && month(v))item[key]=v;
       if(['eta','receivedOn','checkedOn'].includes(key) && G.isDate(v))item[key]=v;
@@ -50,6 +64,8 @@
       if(key==='variant' && ['mechanical','hydraulic'].includes(v))item[key]=v;
       if(['quantity','leadDays'].includes(key) && Number.isInteger(v) && v>=1 && v<=9999)item[key]=v;
       if(['requiredForRehearsal','paid'].includes(key) && v===true)item[key]=true;
+      // Build 131 (plan format 13): where she keeps it, in her own words ("Backbar cabinet"). It stays on her device.
+      if(key==='spot' && text(v,60))item[key]=text(v,60);
     }
     return item;
   }
@@ -172,7 +188,7 @@
   function selectInventorySummary(g){
     const data=g.openingInventory;
     if(!data)return null;
-    const suite=g.spaces?.items?.find(s=>s.picked);
+    const spaces=g.spaces?.items || [], suite=spaces.find(s=>s.picked);
     const rehearsal=data.rehearsalDate || g.roadmap?.items?.find(x=>x.id==='step:open-test')?.due || '';
     const lines=(g.money?.board?.setup?.groups || []).flatMap(group=>group.lines);
     const lineOrder=!!data.records['delivery:skincare'];   // Build 126: an order for her whole skincare line covers its products
@@ -180,6 +196,12 @@
       const line=lines.find(l=>l.sourceEntityId===item.id);
       const due=['ordered','arriving_today'].includes(item.whereStatus) && !!item.eta && item.eta<=g.asOf;
       const provided=item.providedBy || (item.need && g.shop.needs.find(n=>n.id===item.need)?.providedBy);
+      /* Build 131: can she say "Suite provides" on this row? null for anything a suite does not provide.
+         on: the suite she chose provides it. off: she can choose it. no-suite: she has not chosen a suite yet, so
+         the screen opens her suites first. yours: something of hers is on record (`why`: paid, ordered, received or
+         answers), so it stays hers and the choice is not offered. */
+      const key=suiteKey(item), mine=key && !provided?hers(item,item.need && g.shop.needs.find(n=>n.id===item.need)):'';
+      const suiteOption=!key?null:provided?{state:'on'}:mine?{state:'yours',why:mine}:!suite?{state:'no-suite'}:{state:'off'};
       const status=provided?'in_suite':due?'arriving_today':item.whereStatus;
       const suiteName=provided?.label || (g.spaces?.items || []).find(s=>s.id===item.suiteId)?.name || (!item.suiteId && suite?.name) || 'my suite';
       const place={at_home:'At home',in_suite:'In '+suiteName,still_need:'Still need',ordered:'Ordered',arriving_today:item.eta && item.eta<g.asOf?'Delivery overdue':'Arriving today'}[status];
@@ -190,7 +212,8 @@
       const neededFor=[...new Set([...linked,...(line?.neededFor || [])])];
       const hasItem=status==='at_home' || status==='in_suite';
       const covered=lineOrder && item.group==='products' && item.id.startsWith('vision:') && !line;
-      return {...item,covered,hasItem,onHand:hasItem?(item.quantity??null):0,neededFor,provided:provided || null,status,place,amount:line?.amount??null,evidence:line?.status || 'missing',
+      // `spot` is shown only while she has the item or her suite provides it.
+      return {...item,spot:hasItem?item.spot || '':'',suiteOption,covered,hasItem,onHand:hasItem?(item.quantity??null):0,neededFor,provided:provided || null,status,place,amount:line?.amount??null,evidence:line?.status || 'missing',
         expiryAlert:item.group==='products' && !!expires && expires<=G.addDays(g.asOf,60),
         timingRisk:!!(rehearsal && item.requiredForRehearsal && ['still_need','ordered','arriving_today'].includes(status) && arrival && arrival>rehearsal)};
     });
@@ -202,7 +225,7 @@
     });
     // Build 128: which rows still have no amount, by name, so a screen can say what would complete her estimate.
     const unpriced=items.filter(i=>i.amount===null && !i.covered).map(i=>({id:i.id,name:i.name,group:i.group}));
-    return {items,groups,unpriced,bedTypes:data.bedTypes || [],suiteName:suite?.name || 'my suite',inSuite:items.filter(isStaged).length,
+    return {items,groups,unpriced,bedTypes:data.bedTypes || [],suite:suite?{id:suite.id,label:suite.name || 'Space '+(spaces.indexOf(suite)+1)}:null,suiteName:suite?.name || 'my suite',inSuite:items.filter(isStaged).length,
       arriving:items.filter(i=>i.status==='arriving_today' && (!i.eta || i.eta===g.asOf)).length,total:G.tools.cents(groups.reduce((n,x)=>n+x.total,0)),missing:groups.reduce((n,x)=>n+x.missing,0),rehearsalDate:rehearsal};
   }
   function syncOpeningInventory(input){
@@ -230,9 +253,47 @@
     }
     return G.syncInventoryRecords(p,input.knowledge,state);
   }
+  /* Build 131: "Suite provides", said on her opening list. The suite she chose for opening keeps what it provides
+     in its own record (`provides`), and this writes there, so her list, the suite record and Money read one list
+     and cannot disagree: the row reads "In Suite B", the suite record shows it ticked, Money shows $0 "Provided by
+     Suite B". Each change is dated in her log with the suite's terms.
+       on   An item she had only marked as hers becomes the suite's: the mark is replaced. An item she paid for,
+            ordered or received, or one her Foundation answers say she has, stays hers and nothing is written.
+            Without a chosen suite nothing is written either.
+       off  The item leaves that suite's record and is back on her list as it was (a bed type she picked returns).
+     Nothing is half done: if the row does not end up provided, her plan is returned as it was. */
+  function suiteProvides(input,id,on){
+    const p=input.progress, K=input.knowledge, at=input.asOf, g=G.build(input);
+    const item=g.openingInventory?.records[id], key=suiteKey(item), suite=(g.spaces?.items || []).find(s=>s.picked);
+    if(!key || !suite)return p;
+    const listed=suite.provides || [], has=listed.includes(key), need=item.need && g.shop.needs.find(n=>n.id===item.need);
+    let next=p;
+    if(!on){
+      if(!has)return p;
+      next=G.saveSuiteRecord(next,K,suite.id,{provides:listed.filter(x=>x!==key)},at);
+      if(item.spot)next=G.editOpeningItem(next,K,id,{spot:''},at);
+      return syncOpeningInventory({...input,progress:next});
+    }
+    if(item.providedBy || need?.providedBy || hers(item,need))return p;
+    if(need?.buy?.status==='owned')next=G.setBuy(next,K,need.id,{status:'open'},at);
+    if(item.owned || item.whereStatus!=='still_need')next=G.editOpeningItem(next,K,id,{owned:false,whereStatus:'still_need',suiteId:''},at);
+    if(!has)next=G.saveSuiteRecord(next,K,suite.id,{provides:[...listed,key]},at);
+    next=syncOpeningInventory({...input,progress:next});
+    const now=G.build({...input,progress:next}), row=now.openingInventory?.records[id];
+    return row && (row.providedBy || (row.need && now.shop.needs.find(n=>n.id===row.need)?.providedBy))?next:p;
+  }
   function updateOpeningInventory(input,id,patch){
     let p=syncOpeningInventory(input);
     if(G.newer(p))return p;
+    // Build 131: `suiteProvides` in a patch is settled first; the rest of the patch is then saved as usual.
+    if(patch && Object.hasOwn(patch,'suiteProvides')){
+      const {suiteProvides:wanted,...rest}=patch;
+      p=suiteProvides({...input,progress:p},id,wanted===true);
+      const provided=!!G.selectInventorySummary(G.build({...input,progress:p}))?.items.find(i=>i.id===id)?.provided;
+      // What she says about having it herself does not apply to an item her suite provides.
+      if(wanted===true && provided)for(const key of ['owned','whereStatus','suiteId','eta'])delete rest[key];
+      return Object.keys(rest).length?updateOpeningInventory({...input,progress:p},id,rest):p;
+    }
     const g=G.build({...input,progress:p}), old=g.openingInventory.records[id], on=input.asOf, K=input.knowledge;
     if(!patch || (old?.paid && patch.owned===true))return p;
     const need=old?.need && g.shop.needs.find(n=>n.id===old.need);
@@ -251,7 +312,8 @@
       return syncOpeningInventory({...input,progress:p});
     }
     if(need && old && patch.owned!==undefined && !['ordered','received'].includes(need.state)){
-      if(patch.owned && need.state!=='owned')p=G.setBuy(p,K,need.id,{status:'owned'},on);
+      // Build 131: "I own this" on an item her suite provides stands as hers; the suite's record is not touched.
+      if(patch.owned && (need.state!=='owned' || need.providedBy))p=G.setBuy(p,K,need.id,{status:'owned'},on);
       if(!patch.owned && need.buy?.status==='owned')p=G.setBuy(p,K,need.id,{status:'open'},on);
     }
     if(need && !need.providedBy && ['ordered','arriving_today'].includes(patch.whereStatus) && need.state!=='received'){
@@ -279,7 +341,10 @@
   function openingPresets(){return preset.map(p=>({id:p.sourceRefId,key:p.sourceRefId.slice(7),name:p.name,need:p.need}));}
   G.extend({id:'inventory',gives:['openingInventory'],clean,share(slice){
     const result=clean(slice);
-    for(const i of Object.values(result?.records || {}))if(i.id.startsWith('custom:') || i.id.startsWith('vision:my:') || i.id.startsWith('delivery:'))i.name='Opening '+(i.group==='gear'?'equipment':'product');
+    for(const i of Object.values(result?.records || {})){
+      delete i.spot;   // Build 131: where she keeps it is her own wording. It never leaves her device.
+      if(i.id.startsWith('custom:') || i.id.startsWith('vision:my:') || i.id.startsWith('delivery:'))i.name='Opening '+(i.group==='gear'?'equipment':'product');
+    }
     return result;
   },read(c,g){g.openingInventory=c.ext.inventory?.initialized?materialize(g,c.ext.inventory,c.k):null;},
   commands:{
@@ -294,6 +359,8 @@
         delete ctx.slice.records[id];return;
       }
       const next=cleanItem({...old,...patch,sourceRefId:id});if(!next)return;
+      // Build 131: where she keeps it is only kept while she has it. Saying she no longer has it lets it go.
+      if(patch.whereStatus!==undefined && !['at_home','in_suite'].includes(next.whereStatus) && !Object.hasOwn(patch,'spot'))delete next.spot;
       if(next.whereStatus==='arriving_today' && !next.eta)next.eta=on;
       if(old?.whereStatus==='in_suite' && patch.whereStatus==='still_need' && old.paid)return;
       if(G.isDate(patch.rehearsalDate))ctx.slice.rehearsalDate=patch.rehearsalDate;

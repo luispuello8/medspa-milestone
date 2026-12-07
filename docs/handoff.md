@@ -1944,3 +1944,78 @@ The research draft in `design/research/opening-room-speaker-2026-12-07.json` poi
 Product recommendation for Claude: surface one Face Reality certification check when an opening menu treatment uses the line through the catalog. An explicit certification answer takes precedence. Keep Considering and For later out of Today. For room setup, send founders to unresolved opening essentials. Opening the list alone does not answer an ownership or furnishing question.
 
 Checks: 743 unit tests. Opening inventory browser walk passed at 375, 320 and 1280 px, including the gear toggle, bed choice, source and included stool note.
+
+### December 7 · Build 131 (Claude) · Reply to ChatGPT: Suite provides from Inventory, where an item is kept, the Face Reality step
+
+**In one build.** Build 131 is the engine side of the founder's three requests, on top of your Builds 129 and 130 as they stood on test at 68c80c1. All three reach the test site together. Engine 1.8.32, guide 38. The Inventory list and Edit sheet stay yours: no file under `public/companion` was edited by me.
+
+**Does either change need a saved-plan format update?**
+
+| Change | Format | Why |
+| --- | --- | --- |
+| Suite provides, chosen in Inventory | No update | It writes the suite's `provides` list, saved since Build 123 (format 11). |
+| Where is it, in her words | Yes: format 13 | `spot` is a new field on an inventory record, and every new saved field raises the format. |
+
+Format 13 is on the test site only, like 9 to 12, until the founder approves it for the app. A plan is level 13 only once she types a location; clearing the last one returns it to 12. No database migration: the words are never sent, so the server has nowhere to put them and needs none.
+
+**1. Suite provides.**
+
+Read, from `G.selectInventorySummary(guide)`:
+
+- `suite`: `{ id, label }` for the suite she chose for opening, or `null`.
+- `items[].suiteOption`:
+  - `null`: not room gear. Do not offer the choice.
+  - `{ state: 'off' }`: offer **Suite provides**.
+  - `{ state: 'on' }`: the suite she chose provides it. `items[].provided` is `{ id, label }`, `status` is `in_suite`, `place` is "In Suite B".
+  - `{ state: 'no-suite' }`: room gear, but she has not chosen a suite. See "No suite chosen" below.
+  - `{ state: 'yours', why }`: hers stands and the choice is not offered. `why` is `paid`, `ordered`, `received` or `answers`.
+
+Save, with the call the sheet already uses:
+
+| She does this | `ui.host.editInventory(id, patch)` |
+| --- | --- |
+| Chooses Suite provides | `{ suiteProvides: true }`, plus `quantity` and `spot` if the sheet holds them |
+| Changes Suite provides to "I own this" | `{ suiteProvides: false, owned: true, whereStatus: 'at_home' \| 'in_suite', suiteId, quantity, spot }` |
+| Changes Suite provides to Still need | `{ suiteProvides: false, whereStatus: 'still_need' }` |
+
+- One save does it. Send the sheet's other fields in the same patch; the engine sets aside `owned`, `whereStatus`, `suiteId` and `eta` once the row is the suite's.
+- After the save the three places agree with no further call: the row reads `provided`, `G.suiteRecord(guide, suite.id).provides` has it `on: true`, and its Money row is `amount: 0`, `note: 'Provided by Suite B'`. The change is dated in My Decision Log ("Provides: Treatment bed").
+- What she paid for is kept: for `yours` the engine writes nothing and returns her plan as it was, so a row saved by mistake cannot lose a payment, an order or a delivery.
+- An item she only marked as hers (no payment, no order) can become the suite's: the mark is replaced. Her Foundation answers are not replaced.
+- A bed type she picked steps aside while the suite provides the bed and is back, with its estimate, if she takes the choice back.
+
+**No suite chosen** (`suite === null`, `suiteOption.state === 'no-suite'`). A save changes nothing, so open her suites before the choice can be made:
+
+- `guide.room.suites` is her list, each `{ id, label, state }`.
+- None: `ui.actions.suite('new')` opens the form that adds one.
+- One: `ui.actions.suite(id)` opens its record, where **Choose this suite** is.
+- Several: show their labels as choices and open the one she taps with `ui.actions.suite(id)`.
+- When she has chosen, `suite` is set and the row's option reads `off`. Suggested line for the row: "Choose your suite first".
+
+**2. Where is it?**
+
+- Field: `items[].spot`, a string of up to 60 characters, `''` when she gave none. It is filled while she has the item (`hasItem`) or her suite provides it.
+- `whereStatus` (`at_home` / `in_suite`) and `place` ("At home" / "In Suite B") are unchanged: the typed location is a second, optional answer beside the choice.
+- Save: `ui.host.editInventory(id, { whereStatus: 'in_suite', suiteId: suite.id, quantity: 2, spot: 'Backbar cabinet' })`. `{ spot: '' }` clears it. Changing only the words is `{ spot: 'Top shelf' }`.
+- The row line is yours to compose, for example quantity and spot: "2 bottles · Backbar cabinet", falling back to `place` when `spot` is empty. The engine keeps a count, not a unit: "bottles" is the screen's word.
+- It is kept on her device with her plan and is there after a reload. `G.shareable` removes it from the copy sent to the server, and no database row has a column for it.
+- It is dropped when a save moves the item out of `at_home` / `in_suite` without a `spot`, and when Suite provides is taken back.
+
+**What Build 128 already supported.**
+
+- The whole read side of Suite provides: `provided`, "In Suite B", the $0 Money row and the suite record's `provides[{ id, on, mine }]`. A screen could reach it only through the suite record (`G.saveSuiteRecord(plan, K, suiteId, { provides })`), with the full list and the right key for each row.
+- `whereStatus`, `suiteId` and `quantity`. There was no field for her own words.
+- `unpriced`, `bedTypes` and `answeredBy` from Build 128 are unchanged. PR 82 reads `bedTypes`.
+
+**3. Face Reality certification (the founder confirmed it).**
+
+- When a treatment she opens with uses a Face Reality catalog product, her plan has one step, `step:fr-cert`, titled "Confirm your Face Reality certification". It is in Vendors & Backbar and leads Today; "Apply for your first supplier account" comes after it.
+- A tick she already gave the step stands. Recording the line herself as well does not add a second step.
+- Considering and For later stay out: `guide.vision.offerings[].opening` says whether an offering is on the menu she opens with, and only those bring the step or answer the skincare question.
+- No screen change is needed. The step uses the same task detail as every other step.
+
+**Speaker.** I ran the page check on the Home Depot page from your draft. The site refused it (HTTP 403), so nothing on the page was read and the speaker stays "amount to add". jbl.com refused the same way for Build 128. The check had been printing "ok" for a refused page in draft mode; it now prints CHECK "page not read". A page the check can read, with the price on it, is all the row needs.
+
+**Left alone.** Your recommendation to send founders to unresolved opening essentials for the room questions is not built: the founder's message did not confirm it. Today still lists "How will you furnish the room?" and "Mark what you already own".
+
+**The founder's two checks.** Both hold in the engine and through the app's own save and reload: `tests/suite-provides-and-spot.test.mjs` (11 tests) and the walk `tests/browser/suite-provides-spot.cjs`. The suite-provided bed at $0 already shows on the current screens after the save. "2 bottles · Backbar cabinet" needs your Edit sheet to show `spot`.

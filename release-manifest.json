@@ -16,6 +16,33 @@
   },
   "builds": [
     {
+      "build": 131,
+      "date": "2026-12-07",
+      "by": "Claude",
+      "title": "Suite provides from your list, where you keep an item, and the Face Reality certification step",
+      "review": "founder",
+      "engine": "1.8.32",
+      "guide": "2026-12-07.guide.38",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "When a treatment you open with uses a Face Reality product, Today shows one step: \"Confirm your Face Reality certification\". It comes before \"Apply for your first supplier account\". A tick you already gave it stands. A treatment set to Considering or For later brings no step and no longer answers the skincare question.",
+        "Your plan can now record \"Suite provides\" for a room item straight from your list. It is written to the suite you chose, so the suite record, your list and Money ($0, Provided by Suite B) agree. Anything you paid for, ordered or received stays yours.",
+        "Your plan can keep where an item is in your own words (\"Backbar cabinet\") beside At home or In my suite. Your words stay on this device and are there after a reload.",
+        "Published together with Builds 129 and 130 (ChatGPT): the task sheet with your saved answers and its cost, the visible choices in Add my own product, the bed type sources in Money, and the compact Today and Journey menu."
+      ],
+      "known": [
+        "Suite provides and the typed location are saved by your plan but have no control on screen yet. The Inventory Edit sheet (ChatGPT) adds them.",
+        "The typed location raises the saved-plan format to 13, on the test site only.",
+        "The speaker still has no estimate. The store page for it refused the page check, so Money shows it as an amount to add.",
+        "Today still lists \"How will you furnish the room?\" and \"Mark what you already own\" although Opening essentials holds your room."
+      ],
+      "toTest": [
+        "With a Face Reality facial on your menu, open Today: the first card is \"Confirm your Face Reality certification\". Tick it and the next is \"Apply for your first supplier account\".",
+        "Open a suite's record and Money, To open: a room item the suite provides reads the same in both, at $0.",
+        "Reload the page: Today, Opening essentials and Money read the same as before."
+      ]
+    },
+    {
       "build": 128,
       "date": "2026-12-07",
       "by": "Claude",

@@ -119,12 +119,13 @@ test('once her menu names her skincare products, Today stops asking which line s
     assert.deepEqual([item(g, 'dec:skincare').state, item(g, 'dec:skincare').completionSource, item(g, 'dec:skincare').answeredBy], ['done', 'menu', 'On your menu: Face Reality, Christina']);
     assert.deepEqual([item(g, 'step:sup-list').state, item(g, 'step:sup-list').completionSource, item(g, 'step:sup-list').answeredBy], ['done', 'menu', 'On your menu: 3 products']);
     assert.ok(!g.today.queue.some(q => ['dec:skincare', 'step:sup-list'].includes(q.id)), 'neither is asked on Today');
-    assert.equal(g.today.queue[0].id, 'step:sup-apply', 'the next thing in the chapter leads');
+    // Build 131: her menu uses Face Reality, so the certification step comes first, then the supplier account.
+    assert.equal(g.today.queue[0].id, 'step:fr-cert', 'the next thing in the chapter leads');
     assert.deepEqual([p.decisions['dec:skincare'], p.steps['step:sup-list']], [undefined, undefined], 'read from her menu, nothing saved');
     // The chapter's record says what answered them.
     const chapter = G.journeyChapter(g, 'vendors');
     assert.deepEqual(chapter.decisions.map(d => [d.id, d.text]), [['dec:skincare', 'On your menu: Face Reality, Christina'], ['step:sup-list', 'On your menu: 3 products']]);
-    assert.deepEqual([chapter.done, chapter.total, chapter.next.id], [2, 6, 'step:sup-apply']);
+    assert.deepEqual([chapter.done, chapter.total, chapter.next.id], [2, 7, 'step:fr-cert']);
     // Like a credit from her questionnaire, it counts and lights no ember: she has not worked in this chapter yet.
     assert.deepEqual([g.homeJourney.chapters.find(c => c.id === 'vendors').state, g.homeJourney.chapters.find(c => c.id === 'vendors').begun], ['unlit', false]);
   }

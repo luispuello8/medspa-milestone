@@ -248,7 +248,7 @@ async function gate(browser, width, f, seen) {
     await page.reload();
     g = await page.g();
     assert.equal(g.room.suites.find(s => s.id === 's2').contact, 'Maria');
-    assert.equal(g.format, 12);
+    assert.equal(g.format, 13);
     assert.deepEqual(page.errors, []);
   } finally { await page.close(); }
 }

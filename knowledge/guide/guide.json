@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-07.guide.37",
+  "id": "2026-12-07.guide.38",
   "reviewBy": "2027-05-29",
   "moneyExamples": {
     "facial": {
@@ -1684,7 +1684,8 @@
       "why": "Professional lines sell only to approved accounts.",
       "after": [
         "dec:skincare",
-        "step:sup-list"
+        "step:sup-list",
+        "step:fr-cert"
       ],
       "wait": {
         "kind": "approval",
@@ -1914,9 +1915,9 @@
     },
     {
       "id": "step:fr-cert",
-      "title": "Sign up for the Face Reality certification",
+      "title": "Confirm your Face Reality certification",
       "minutes": 15,
-      "how": "The fee can come back as a credit on a qualifying first order.",
+      "how": "Finished it? Tick this off. If not, sign up first: the fee can return as a credit on a qualifying first order.",
       "offsetDays": 2,
       "link": "https://facerealityskincare.com/pages/certification-training",
       "linkLabel": "See the certification",
