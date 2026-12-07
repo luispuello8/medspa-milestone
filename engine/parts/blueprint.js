@@ -106,11 +106,13 @@
     const priced = pipe => linesOf(pipe).some(l => l.amount !== null && l.state !== 'credited');
     // A few open amounts are named; many are counted, so the plan stays a page and not a list of blanks.
     const amountsNeeded = (pipe, what) => { const open = linesOf(pipe).filter(l => l.evidence === 'needed'); if (open.length > 3) need(moneyS, open.length + ' ' + what + ' still need an amount'); else open.forEach(l => need(moneyS, 'Pending quote: ' + l.label)); };
-    if (priced(setup)) {
-      line(moneyS, 'Startup budget', atLeast(setup.total, setup.unknown), setup.total);
+    const openingBoard=guide.openingInventory && money.board.setup;
+    if (priced(setup) || openingBoard) {
+      if(openingBoard)line(moneyS,'Cost to open',atLeast(openingBoard.total,openingBoard.missing)+(openingBoard.estimated?' est.':''),openingBoard.total);
+      else line(moneyS, 'Startup budget', atLeast(setup.total, setup.unknown), setup.total);
 
       line(moneyS, 'Paid so far', dollars(setup.paid), setup.paid);
-      line(moneyS, 'Still to fund', atLeast(setup.remaining, setup.unknown), setup.remaining);
+      line(moneyS, 'Still to fund', atLeast(openingBoard?Math.max(0,openingBoard.total-setup.paid):setup.remaining,openingBoard?openingBoard.missing:setup.unknown), openingBoard?Math.max(0,openingBoard.total-setup.paid):setup.remaining);
     }
     amountsNeeded(setup, 'startup costs');
     if (money.setup.allowances > 0) line(moneyS, 'Your estimates outside verified costs', dollars(money.setup.allowances), money.setup.allowances);
@@ -134,6 +136,13 @@
     if (f.message) line(road, 'Your date', f.message);
 
     const sections = [studio, visionS, menuS, moneyS, road];
+    const inventory=G.selectInventorySummary(guide);
+    if(inventory){
+      const list={id:'inventory',title:'Opening inventory',lines:[],open:[]};
+      line(list,'Cost to open for inventory',dollars(inventory.total)+(inventory.missing?' · '+inventory.missing+' amounts needed':''));
+      for(const i of inventory.items)line(list,i.name,[i.place,i.provided?'Provided · $0':i.owned?'Owned · $0':i.amount===null?'Amount needed':dollars(i.amount)+(i.evidence==='estimate'?' est.':''),i.expiryYm?'Expires '+i.expiryYm:''].filter(Boolean).join(' · '),i.amount);
+      sections.push(list);
+    }
     const lit = Object.create(null); t.arr(guide.candles).forEach(x => { lit[x.id] = x.state !== 'unlit'; });
     const missing = ['services', 'menu', 'money'].filter(id => !lit[id]);
     guide.blueprint = { ready: missing.length === 0, missing: missing, title: cfg.title || '', asOf: c.asOf, asOfLabel: t.longDate(c.asOf), rev: fingerprint(sections), disclaimer: cfg.disclaimer || '', sections: sections,

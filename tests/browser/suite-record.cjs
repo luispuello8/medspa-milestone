@@ -179,44 +179,29 @@ async function gate(browser, width, f, seen) {
     // ---- 4. Inventory & Deliveries
     await page.locator('nav [data-v=today]').click();
     if (await page.locator('[data-cx=todayPeriod][data-id=today]').getAttribute('aria-pressed') !== 'true') await page.locator('[data-cx=todayPeriod][data-id=today]').click();
-    assert.match(await page.text(page.locator('.tc-row.tc-inventory')), /Inventory & Deliveries.*1 delivery expected/i);
+    assert.match(await page.text(page.locator('.tc-row.tc-inventory')), /Inventory & Deliveries.*1 (delivery expected|arriving today)/i);
     await page.locator('[data-cx=todayInventory]').click();
     const inv = page.locator('.c-layer.is-open [data-inventory]');
     await inv.waitFor();
     all = await page.text(inv);
-    assert.match(all, /On its way.*Circadia.*Expected today.*Mark received/i);
-    assert.match(all, /On the shelf.*What you receive lands here/i, 'the shelf (Build 122) sits between the orders and the room');
-    assert.match(all, /Treatment room.*Already own.*Provided by Suite B.*Treatment bed.*Practitioner stool.*Still need.*Task lighting/i);
-    assert.equal(await inv.locator('.iv-group').nth(1).locator('.td-row').count(), 2, 'two items provided');
-    assert.equal(await inv.locator('.iv-group').nth(1).locator('.cx-button').count(), 0, 'a provided item has nothing to do');
-    say('Inventory', all);
-    await page.noOverflow(); await page.shot('suite-4-inventory');
-    await inv.locator('[data-iv=received]').click();
-    await page.waitForTimeout(300);
-    assert.match(await page.text(inv), /Nothing is on its way/i);
-    g = await page.g();
-    assert.equal(g.shop.needs.find(n => n.id === 'skincare').state, 'received');
-    assert.equal(await page.evaluate(() => MMCompanionHost.inventory().count), 1, 'received once, counted once');
-    assert.match(await page.text(inv.locator('.iv-shelf')), /On the shelf.*1 on hand/i, 'and it is on the shelf');
-    // She corrects how many arrived (Build 122's shelf form). It opens on top, and Inventory is read again underneath.
-    await inv.locator('.iv-shelf [data-cx=todayStock]').click();
-    await page.sheet().locator('[name=qty]').fill('3');
-    await page.sheet().getByRole('button', {name: 'Save shelf item'}).click();
-    await page.waitForTimeout(700);
-    assert.equal(await page.locator('.c-layer.is-open').count(), 1);
-    assert.match(await page.text(inv.locator('.iv-shelf')), /3 on hand/i);
-    assert.equal(await inv.locator('.iv-shelf .td-row').count(), 1, 'still one row: a count is corrected, never added twice');
-    // An item opens on top of Inventory, which is still there when it closes.
-    await inv.locator('.iv-group').nth(2).locator('[data-iv=need]').first().click();
-    await page.waitForTimeout(600);
-    assert.equal(await page.locator('.c-layer.is-open').count(), 2);
-    await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
-    assert.equal(await page.locator('.c-layer.is-open').count(), 1);
-    await inv.waitFor();
-    await page.shot('suite-4b-inventory-shelf');
+    assert.match(all,/Treatment Room Gear.*Treatment bed.*Provided.*In Suite B.*Facial Products/i);
+    assert.equal(await inv.locator('.oi-row').filter({hasText:'Provided'}).count(),2);
+    await page.noOverflow();await page.shot('suite-4-inventory');
+    const order=inv.locator('[data-id="delivery:skincare"]');
+    await order.waitFor();
+    assert.match(await page.text(order),/Arriving today/i);
+    await order.click();await page.sheet().locator('.fu-chips label').filter({hasText:'In Suite B'}).click();
+    await page.sheet().getByText('Price and item details').click();await page.sheet().locator('[name=qty]').fill('3');
+    await page.sheet().getByRole('button',{name:'Save item'}).click();
+    await page.locator('.oi-form').waitFor({state:'detached'});
+    g=await page.g();assert.equal(g.shop.needs.find(n=>n.id==='skincare').state,'received');
+    assert.equal(await page.evaluate(()=>MMCompanionHost.inventory().count),1);
+    if(!await order.isVisible())await inv.locator('[data-list=products] summary').click();
+    assert.match(await page.text(order),/In Suite B/);
+    await order.click();await page.sheet().getByText('Price and item details').click();
+    assert.equal(await page.sheet().locator('[name=qty]').inputValue(),'3');await page.closeSheet();
     await page.closeSheet();
-    assert.match(await page.text(page.locator('.tc-row.tc-inventory')), /Treatment room · 2 in place, 4 to get/i);
+    assert.match(await page.text(page.locator('.tc-row.tc-inventory')),/3\/\d+ in Suite B/i);
 
     // ---- 5. Later: the landlord's exact answer
     await page.locator('.fu-week button.current').click();
@@ -262,7 +247,7 @@ async function gate(browser, width, f, seen) {
     await page.reload();
     g = await page.g();
     assert.equal(g.room.suites.find(s => s.id === 's2').contact, 'Maria');
-    assert.equal(g.format, 11);
+    assert.equal(g.format, 12);
     assert.deepEqual(page.errors, []);
   } finally { await page.close(); }
 }

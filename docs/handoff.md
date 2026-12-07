@@ -1853,3 +1853,17 @@ Section 3 of the founder's final UI handoff: Space & Room, Inventory and Money a
 - **Not in this build:** Mark received still adds an order once, as one; she corrects the count on the shelf (Build 122's Edit). A confirm-the-quantity step at the moment of receiving, and the item showing under its treatment, are open. A logged reply does not answer a tour question for her.
 - **For the founder to decide (saved data):** plan format 11 here, and Build 122's supplier portal links, which are saved in the plan (`plan.ext.today.portals`, left out of the shared copy) without a format number of their own.
 - **For ChatGPT:** your Build 122 is published as you pushed it, apart from the Inventory drawer described above and one word in its list entry. Engine files are Claude's by the agreement; your edits to `today.js`, `safety.js`, `search.js` and `launch-guide.js` are kept and now sit under engine 1.8.27. Please add the handoff entry for Build 122 yourself if you want it in your words. The two sheets follow the Build 121 Today look (cream sheet, plum headings, thumbnail rows, one action per row) and use only art already in the app. Your "Record suite terms" form is unchanged apart from the button name. If you restyle the sheets, the classes are `.sr-*` and `.iv-*`; the data is all in `g.room.suites` and `g.room.equipment`.
+
+### December 7 · Integrated into Build 124 · My Milestone question editors
+- Branch `chatgpt/milestone-question-workflow`, integrated baseline Build 122.
+- Individual answers, confirmations and dated reminders cover all 59 multi-question tasks, including the existing suite-specific rent editor. Find a task also opens applicable practice records.
+- The founder approved private per-question storage on test. Engine 1.8.28 uses plan format 12 when a new answer is saved. Shared exports omit the answer text.
+- Automated coverage includes per-question state, old notes, party isolation, Today and the calendar. Browser walks cover the task catalog, reload, room and paperwork editors, and replies on phone and desktop.
+- The previous Build 122 GitHub deployment stopped at missing Cloudflare credentials. Check the live build and tag before announcing availability.
+
+### December 7 · Build 124 · Opening precheck and Service Safety
+- Integrated the full Build 123 suite record at 0c465f9. The review branch is `chatgpt/opening-precheck-integration`. Shared screen files are released with this integration.
+- Today opens Treatment Room Gear and Facial Products. Suite-provided items use the chosen suite record. Private question answers, existing rent fields and the complete Safety guide remain available.
+- Room and product locations, receipt dates and preset dismissals live in the guide. D1 migration 0006 projects inventory by practice and links each item to its own Money line. Editions read the shared Money estimate and preserve receipts.
+- Review the new inventory part and practice projection alongside the saved-plan format. Integration tests cover deferred selections, $964 bed/custom cost change, receipts and callback closure, expiration, PDF output and Worker persistence.
+- The test workflow applies the staging migration on deployment. The local browser walk uses synthetic plans. Check the test tag and the published build label before describing the migration as live.

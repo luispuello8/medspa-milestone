@@ -150,6 +150,7 @@
   }
   function save(quiet) {
     if (outdated()) return;
+    if(state.guide?.vision?.savedOn || state.guide?.ext?.inventory)state.guide=G.syncOpeningInventory(engineInput());
     try {
       if (real) { var p = readPlan(); if (p) { p.work.guide = state.guide; p.work.sim = state.sim; p.work.inventory = state.inventory; p.work.team = state.team; localStorage.setItem(PLAN_KEY, JSON.stringify(p)); } else volatile = true; }
       else localStorage.setItem(SAMPLE_KEY, JSON.stringify(state));
@@ -164,8 +165,13 @@
      passed along so the connected engine's Money reads (guide.money.monthly, guide.money.visit) start from her own numbers and
      never ask twice. The engine only reads it. */
   function currentAnswers() { return G.foundationAnswers(state.answers,state.guide,GK); }
-  function engineInput() { return { answers: state.answers, progress: state.guide, knowledge: GK, asOf: today(), sim: state.sim }; }
-  function guide() { return G.build(engineInput()); }
+  function engineInput() { return { answers: state.answers, progress: state.guide, knowledge: GK, asOf: today(), sim: state.sim, legacyShelf:state.inventory }; }
+  function guide() {
+    if(state.guide?.vision?.savedOn && !state.guide.ext?.inventory && !G.newer(state.guide)){
+      state.guide=G.syncOpeningInventory(engineInput());
+    }
+    return G.build(engineInput());
+  }
   /* A small picture for a row: our own picture of the item, the company's mark for software, or the drawing. */
   function thumb(rec, artName, cls) { return picOf(rec, artName) ? photo(rec, artName, cls || 'is-thumb') : rec && !picKey(rec) ? vmark(rec, cls === 'is-fill' ? 'is-fill' : '') : cls === 'is-fill' ? art(artName) : '<span class="a-photo is-art is-thumb">' + art(artName) + '</span>'; }
   function areaOf(g, id) { return g.areas.find(function (a) { return a.id === id; }); }
@@ -740,7 +746,8 @@
       if ((stage === 'own' || !stage) && as.records && as.records.indexOf('note') >= 0) rec += '<section class="s-box s-record"><header><h2>Your notes</h2><span>Stay on this device</span></header>' + field(esc(as.noteLabel || 'What you found out'), 'note', 'area', s.note) + '</section>';
       var roadmapItem = singleStep && g.roadmap.items.find(item => item.id === s.id);
       var needsAnswer = singleStep && !stage && !as.view && !rec;
-      if (needsAnswer) rec = '<section class="s-box s-record">' + field('What did you decide or confirm?', 'note', 'area', s.note) + '</section>';
+      if (needsAnswer && G.hasMilestoneQuestions(s.id)) rec = '<details class="s-box s-record"><summary>Task notes (optional)</summary>' + field('Task note', 'note', 'area', s.note) + '</details>';
+      else if (needsAnswer) rec = '<section class="s-box s-record">' + field('What did you decide or confirm?', 'note', 'area', s.note) + '</section>';
       if (singleStep && !needsAnswer && !rec.includes('name="note"')) rec += '<section class="s-box s-record">' + field('Your answer or reference (optional)', 'note', 'area', s.note) + '</section>';
       var taskTools = roadmapItem ? '<div class="wd-links">' + window.MMConnected.callbackControl(roadmapItem) +
         '<button type="button" class="wd-button" data-step-week aria-pressed="' + (roadmapItem.week === g.desk.weekOf) + '">' + (roadmapItem.week === g.desk.weekOf ? 'On this week' : '+ This week') + '</button>' +
@@ -823,7 +830,7 @@
       function val(name) { var x = page.querySelector('[name="' + name + '"]'); return x ? x.value.trim() : ''; }
       function amt(name) { var v = val(name).replace(/[$,\s]/g, ''); return v !== '' && /^\d+(\.\d{1,2})?$/.test(v) ? Number(v) : null; }
       function problem() {
-        if (needsAnswer && !val('note')) return 'Add your answer to complete this step.';
+        if (needsAnswer && !val('note') && !G.milestoneAnswers(guide(),s.id,page.querySelector('[data-mq-task]')?.dataset.mqTarget)?.allAnswered) return 'Answer the questions or add a task note to complete this step.';
         if (stage === 'quote' && amt('quote') === null) return 'Add the total they quoted to finish this step.';
         if (stage === 'order' && amt('paid') === null) return 'Add what you paid. Leave this step open until you have really ordered.';
         if (stage === 'receive' && (!G.isDate(val('receivedOn')) || val('receivedOn') > g.asOf)) return 'Pick the day it arrived, today or earlier.';
@@ -833,6 +840,7 @@
       }
       function check() { var p = problem(); btn.disabled = !!p; hintEl.textContent = p; }
       function mailto() { if (mail && ta) mail.href = 'mailto:?subject=' + encodeURIComponent('A question from ' + (g.practiceName || 'a new aesthetic practice')) + '&body=' + encodeURIComponent(ta.value); }
+      page.addEventListener('milestone-answer-saved',check);
       check(); mailto();
       page.addEventListener('input', function (e) {
         var t = e.target;
@@ -1860,6 +1868,19 @@
       state.guide = G.setBuy(state.guide, GK, needId, { status: 'received', receivedOn: today() }, today());
       if (state.guide === before) return false;
       toInventory(needOf(guide(), needId)); save(true); return true;
+    },
+    openInventory: function () { if(!outdated()){const updated=G.syncOpeningInventory(engineInput());if(JSON.stringify(updated.ext.inventory)!==JSON.stringify(state.guide.ext?.inventory)){state.guide=updated;save(true);}} return guide(); },
+    editInventory: function (id,patch) {
+      if(outdated())return;
+      state.guide=G.updateOpeningInventory(engineInput(),id,patch);
+      const g=guide(), item=G.selectInventorySummary(g)?.items.find(i=>i.id===id);
+      if(item?.receivedOn && item.need){
+        const need=needOf(g,item.need);
+        if(need)toInventory(need);
+        state.inventory=INV.update(state.inventory,'buy-'+item.need,{qty:item.quantity || 1,where:item.place,
+          expiry:item.expiryYm?G.addDays(G.addDays(item.expiryYm+'-01',32).slice(0,7)+'-01',-1):''});
+      }
+      save(true);return guide();
     },
     shelf: function () { return INV.normalize(state.inventory); },
     saveShelfItem: function (id, qty, expiry) {

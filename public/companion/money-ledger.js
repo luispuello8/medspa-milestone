@@ -110,12 +110,12 @@
   function row(l,key,monthly,inTreatment){
     const write=ui.host.canWrite(), per=monthly?'/mo':'', yearly=l.per==='year';
     const canInline=write&&inlineOk(l.id), open=editing.has(l.id);
-    const it=l.item||{}, name=it.product||l.label, detail=it.product?[it.maker,it.kind].filter(Boolean).join(' · '):(it.kind&&it.kind!==l.label?it.kind:'');
+    const it=l.item||{}, name=l.sourceEntityId?l.label:it.product||l.label, detail=it.product?[it.maker,it.kind].filter(Boolean).join(' · '):(it.kind&&it.kind!==l.label?it.kind:'');
     const chips=(it.buy==='one-time'?'<span class="ml-chip is-once">One-time purchase</span>':it.buy==='first-order'?'<span class="ml-chip is-once">First order</span>':'')+
       (it.pick?'<span class="ml-chip is-pick">Your pick</span>':'')+(it.promo!=null&&l.status==='estimate'?'<span class="ml-chip">Promo '+esc(whole(it.promo))+' listed</span>':'');
-    const own=write&&l.ownable?'<button type="button" class="ml-own" data-cx="ownThis" data-id="'+esc(l.id)+'">I own this</button>':
+    const own=l.sourceEntityId?'':write&&l.ownable?'<button type="button" class="ml-own" data-cx="ownThis" data-id="'+esc(l.id)+'">I own this</button>':
       write&&l.ownedFrom==='you'?'<button type="button" class="ml-own ml-unown" data-cx="unownThis" data-id="'+esc(l.id)+'">Need to buy</button>':'';
-    const edit=!write||l.status==='owned'?'':canInline?'<button type="button" class="ml-edit" data-cx="editRow" data-id="'+esc(l.id)+'">'+(open?'Close':l.status==='missing'?'Add amount':'Edit')+'</button>':'<button type="button" class="ml-edit" data-cx="ledgerItem" data-id="'+esc(l.id)+'">'+(l.status==='missing'?'Add amount':'Edit')+'</button>';
+    const edit=l.sourceEntityId?button('View item','openingItem',l.sourceEntityId):!write||l.status==='owned'?'':canInline?'<button type="button" class="ml-edit" data-cx="editRow" data-id="'+esc(l.id)+'">'+(open?'Close':l.status==='missing'?'Add amount':'Edit')+'</button>':'<button type="button" class="ml-edit" data-cx="ledgerItem" data-id="'+esc(l.id)+'">'+(l.status==='missing'?'Add amount':'Edit')+'</button>';
     const form=canInline&&open?inlineForm(l.id,'cost',(yearly?'Yearly amount for ':monthly?'Monthly amount for ':'Amount for ')+l.label,yearly?'/yr':monthly?'/mo':'',l.status==='mine'?(yearly?l.billed:l.amount):null):'';
     return '<div class="ml-row is-'+l.status+'" data-row="'+esc(l.id)+'">'+thumb(l,key)+'<span class="ml-row-text"><strong>'+esc(name)+'</strong>'+(detail?'<em>'+esc(detail)+'</em>':'')+'<small>'+sub(l,inTreatment)+'</small></span><b>'+esc(figure(l,per))+'</b><span class="ml-meta">'+chips+'<span class="ml-acts">'+own+edit+'</span></span>'+form+'</div>';
   }

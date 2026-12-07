@@ -79,11 +79,12 @@
       return (need && NEED_TILE[need.group]) || 'other';
     }
     function row(line, pane) {
-      const est = lineEstimates[line.id] || null;
+      const inventory=line.sourceEntityId && guide.openingInventory?.records[line.sourceEntityId];
+      const est = inventory?.estPrice!=null?{amount:inventory.estPrice,label:inventory.source || 'Planning estimate',sourceUrl:inventory.sourceUrl || '',checkedOn:inventory.checkedOn || ''}:lineEstimates[line.id] || null;
       let status, amount = line.amount, evidence = line.evidence, billed = line.billed ?? null, source = null, note = '';
       const provided = line.evidence === 'owned' && line.note === 'provided-by-suite' && line.fromSpace;
       if (line.evidence === 'owned') { status = 'owned'; amount = 0; note = provided ? 'Provided by ' + line.fromSpace.label : 'You already own'; }
-      else if (est?.mine) { status = 'mine'; evidence = 'allowance'; amount = est.amount; billed = est.billed; }
+      else if (est?.mine && !(line.sourceEntityId && ['paid','quote','listed'].includes(line.evidence))) { status = 'mine'; evidence = 'allowance'; amount = est.amount; billed = est.billed; }
       else if (line.evidence === 'listed' && amount !== null) { status = 'estimate'; source = { label: line.source || '', url: line.sourceUrl || '', checkedOn: line.checkedOn || '', note: '' }; }
       else if (amount !== null) status = 'mine';
       else if (est) { status = 'estimate'; amount = est.amount; source = { label: est.label || '', url: est.sourceUrl || '', checkedOn: est.checkedOn || '', note: est.note || '' }; }
@@ -106,7 +107,7 @@
       const n = line.need ? needs.get(line.need) : null;
       // A machine one treatment on her menu brings is needed for that treatment, not for every treatment of its service.
       const forMenu = n && n.viaMenu ? offeringName.get(n.menuOffering) || '' : '';
-      return { id: line.id, label: line.label, amount: amount, billed: billed, status: status, evidence: evidence, note: note, source: source, cadence: line.cadence, need: line.need || '', ownable: ownable(line, status), ownedFrom: ownedFrom(line, status),
+      return { ...(line.sourceEntityId?{sourceEntityId:line.sourceEntityId,sourceKind:'inventory_item'}:{}), id: line.id, label: line.label, amount: amount, billed: billed, status: status, evidence: evidence, note: note, source: source, cadence: line.cadence, need: line.need || '', ownable: ownable(line, status), ownedFrom: ownedFrom(line, status),
         per: line.per || '', neededFor: forMenu ? [forMenu] : t.arr(neededFor[line.id]).slice(), addable: !!line.addable,
         remaining: line.partialPayment ? line.remaining : null, item: itemOf(line, n, status, pane), fromSpace: sp ? sp.id : '', conflict: !!line.conflict };
     }

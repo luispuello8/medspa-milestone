@@ -16,6 +16,32 @@
   },
   "builds": [
     {
+      "build": 124,
+      "date": "2026-12-07",
+      "by": "ChatGPT",
+      "title": "Opening inventory, room staging and shared Service Safety",
+      "review": "founder",
+      "engine": "1.8.28",
+      "guide": "2026-12-07.guide.36",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Find each opening item by location. Services supplies the selections and Money supplies the figures.",
+        "Receive a delivery into the suite, update room readiness and check product dates from Service Safety.",
+        "Save each question separately in My Milestone, including paperwork and room planning.",
+        "Open a dated question from Today or the weekly calendar and record the reply."
+      ],
+      "known": [
+        "Product expiration reminders use the last day of the entered month.",
+        "Written answers stay on the device where you entered them."
+      ],
+      "toTest": [
+        "Open Inventory & Deliveries from Today. Move a room item from home to the suite.",
+        "Edit the treatment bed, check its single Money line, then open Service Safety from either entry point.",
+        "Open a task, answer one question and give another a follow-up date. Reload and check both entries.",
+        "Open the follow-up from Today, save the reply, then check the task and My Decision Log."
+      ]
+    },
+    {
       "build": 123,
       "date": "2026-12-07",
       "by": "Claude",

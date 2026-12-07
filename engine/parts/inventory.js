@@ -1,0 +1,243 @@
+/* Opening-day precheck. The source reference is also the identity shared with Money and D1. */
+(function(root, install){
+  if(typeof module==='object' && module.exports) module.exports=install;
+  else install(root.MMGuide);
+})(globalThis,function(G){
+  'use strict';
+  const preset=[
+    ['gear_bed','Treatment bed','chair'],['gear_chair','Practitioner stool','stool'],
+    ['gear_trolley','Trolley','trolley'],['gear_warmer','Towel warmer',''],
+    ['gear_steamer','Facial steamer',''],['gear_linens','Linens','linens'],
+    ['gear_speaker','Speaker',''],['gear_trash','Covered trash can','']
+  ].map(([id,name,need])=>({sourceRefId:'preset:'+id,name,need,group:'gear'}));
+  const statuses=['still_need','at_home','in_suite','ordered','arriving_today'];
+  const validId=id=>typeof id==='string' && /^(preset:gear_|vision:|custom:|delivery:)[a-zA-Z0-9:_-]{1,140}$/.test(id);
+  const amount=v=>typeof v==='number' && Number.isFinite(v) && v>=0 && v<=10000000 ? Math.round(v*100)/100 : null;
+  const text=(v,n)=>G.tools.words(v,n);
+  const month=v=>typeof v==='string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(v);
+  function cleanItem(raw){
+    if(!raw || !validId(raw.sourceRefId) || !text(raw.name,100))return null;
+    const id=raw.sourceRefId;
+    const item={id,sourceRefId:id,name:text(raw.name,100),group:raw.group==='products'?'products':'gear',
+      whereStatus:statuses.includes(raw.whereStatus)?raw.whereStatus:raw.owned?'at_home':'still_need',
+      owned:raw.owned===true,confirmedPrice:amount(raw.confirmedPrice),estPrice:amount(raw.estPrice)};
+    for(const key of ['need','variant','source','sourceUrl','checkedOn','expiryYm','eta','receivedOn','receiptRef','suiteId','leadDays','requiredForRehearsal','quantity','paid']){
+      const v=raw[key];
+      if(key==='expiryYm' && month(v))item[key]=v;
+      if(['eta','receivedOn','checkedOn'].includes(key) && G.isDate(v))item[key]=v;
+      if(key==='sourceUrl' && typeof v==='string' && /^https:\/\//.test(v))item[key]=v.slice(0,350);
+      if(key==='source' && text(v,110))item[key]=text(v,110);
+      if(['need','suiteId','receiptRef'].includes(key) && typeof v==='string' && /^[a-zA-Z0-9:_-]{1,140}$/.test(v))item[key]=v;
+      if(key==='variant' && ['mechanical','hydraulic'].includes(v))item[key]=v;
+      if(['quantity','leadDays'].includes(key) && Number.isInteger(v) && v>=1 && v<=9999)item[key]=v;
+      if(['requiredForRehearsal','paid'].includes(key) && v===true)item[key]=true;
+    }
+    return item;
+  }
+  function clean(raw){
+    if(!raw?.initialized)return null;
+    const records={}, dismissed=new Set();
+    for(const value of Object.values(raw.records || {}).slice(0,450)){
+      const item=cleanItem(value);if(item)records[item.id]=item;
+    }
+    for(const id of Array.isArray(raw.dismissed_preset_ids)?raw.dismissed_preset_ids:[])if(preset.some(p=>p.sourceRefId===id))dismissed.add(id);
+    const out={initialized:true,records,dismissed_preset_ids:[...dismissed].sort()};
+    if(G.isDate(raw.rehearsalDate))out.rehearsalDate=raw.rehearsalDate;
+    return out;
+  }
+  function reconcileInventory(state){
+    const base=clean({...state,initialized:true}), records={}, active=new Set();
+    const sources=[...preset,...(state.vision?.openingProducts || []),...(state.vision?.openingDevices || [])];
+    for(const input of sources){
+      const seed=cleanItem(input);if(!seed || active.has(seed.id) || base.dismissed_preset_ids.includes(seed.id))continue;
+      active.add(seed.id);
+      const saved=base.records[seed.id];
+      records[seed.id]=saved?{...seed,...saved,name:seed.name}:seed;
+      if(Object.hasOwn(input,'need')){if(input.need)records[seed.id].need=input.need;else delete records[seed.id].need;}
+      if(seed.id.startsWith('vision:') && saved){records[seed.id].estPrice=seed.estPrice;if(seed.confirmedPrice!==null && saved.confirmedPrice===null)records[seed.id].confirmedPrice=seed.confirmedPrice;}
+    }
+    for(const item of Object.values(base.records)){
+      if(active.has(item.id) || base.dismissed_preset_ids.includes(item.id))continue;
+      if(item.id.startsWith('custom:') || item.whereStatus!=='still_need' || item.owned || item.paid)records[item.id]=item;
+    }
+    return {...base,records};
+  }
+  function openingSources(g){
+    const openingProducts=[],openingDevices=[], seen=new Set(), brands=new Map(), selectedBrands=new Set();
+    for(const service of g.vision.services.filter(s=>s.intent==='open')){
+      const picks=service.treatments?.some(t=>t.intent==='open')?service.treatments.filter(t=>t.intent==='open').map(t=>t.picks):[service.picks];
+      for(const pick of picks){
+        if(!pick || pick.later)continue;
+        if(service.group==='skincare')for(const b of pick.brands || [])brands.set(b.id,b.name);
+        for(const device of pick.systems || [])if(!seen.has(device.id)){
+          const it=g.vision.collection.byService[service.id]?.items.find(x=>x.id===device.id);
+          if(it?.outOfView || it?.unavailable)continue;
+          openingDevices.push({sourceRefId:'vision:'+device.id,name:device.name,group:'gear',need:it?.need,owned:it?.state==='owned',
+            estPrice:it?.price?.kind==='cash' && !it.priceStale?it.price.upfront:null,source:it?.brandName,sourceUrl:it?.source,checkedOn:it?.checkedOn});
+          seen.add(device.id);
+        }
+      }
+      const items=g.vision.collection.byService[service.id]?.items || [];
+      for(const item of items){
+        if(item.outOfView || item.unavailable || !['planned','owned','committed'].includes(item.state) || seen.has(item.id))continue;
+        seen.add(item.id);
+        if(item.brand)selectedBrands.add(item.brand);
+        const known=item.price, professional=known && known.per==='once' && !known.reference && !item.priceStale;
+        const device=item.kind==='system', dest=device?openingDevices:openingProducts;
+        dest.push({sourceRefId:'vision:'+item.id,name:item.name,group:device?'gear':'products',owned:item.state==='owned',
+          need:item.need,confirmedPrice:item.custom && known?.kind==='own'?known.amount:null,estPrice:professional && !item.custom?known.amount:null,source:item.brandName,sourceUrl:item.source,checkedOn:item.checkedOn});
+      }
+    }
+    for(const [id,name] of brands)if(!selectedBrands.has(id))openingProducts.push({sourceRefId:'vision:brand:'+id,name:name+' opening line',group:'products'});
+    for(const n of g.shop.needs.filter(n=>n.group==='room' && (n.providedBy || n.state==='owned' || n.buy?.product || n.buy?.quote!=null))){
+      if(!preset.some(p=>p.need===n.id) && !['ordered','received'].includes(n.state))openingDevices.push({sourceRefId:'delivery:'+n.id,name:n.name || n.title,need:n.id,group:'gear'});
+    }
+    // Keep the actual purchased line when a placed order outlives a Vision choice.
+    for(const n of g.shop.needs){
+      if(!['room','devices','skincare','supplies'].includes(n.group) || !['ordered','received'].includes(n.state) || preset.some(p=>p.need===n.id) || openingDevices.some(p=>p.need===n.id))continue;
+      (['room','devices'].includes(n.group)?openingDevices:openingProducts).push({sourceRefId:n.group==='devices' && /^MMV-/.test(n.buy?.product)?'vision:'+n.buy.product:'delivery:'+n.id,name:n.name||n.title,
+        need:n.id,group:['room','devices'].includes(n.group)?'gear':'products',whereStatus:n.state==='ordered'?'ordered':'at_home',eta:n.buy?.eta});
+    }
+    return {openingProducts,openingDevices};
+  }
+  function materialize(g,raw){
+    const sources=openingSources(g);
+    for(const device of sources.openingDevices){
+      const purchased=g.shop.needs.find(n=>n.id===device.need)?.buy?.product;
+      if(purchased && device.sourceRefId.startsWith('vision:') && device.sourceRefId!=='vision:'+purchased)device.need='';
+    }
+    const state=reconcileInventory({...raw,vision:sources});
+    for(const item of Object.values(state.records)){
+      const need=item.need && g.shop.needs.find(n=>n.id===item.need);
+      if(!need)continue;
+      const buy=need.buy || {};
+      if(amount(buy.paid)!==null){item.paid=true;item.confirmedPrice=buy.paid;item.owned=false;}
+      else if(amount(buy.quote)!==null && item.confirmedPrice===null)item.confirmedPrice=buy.quote;
+      if(need.state==='owned' && !need.providedBy && !item.variant && !item.receivedOn && !['ordered','arriving_today'].includes(item.whereStatus)){item.owned=true;if(item.whereStatus==='still_need')item.whereStatus='at_home';}
+      if(need.state==='ordered' && !item.receivedOn){item.whereStatus='ordered';item.owned=false;if(buy.eta)item.eta=buy.eta;}
+      if(need.state==='received' && !['in_suite','at_home'].includes(item.whereStatus)){item.whereStatus='at_home';item.receivedOn=buy.receivedOn || g.asOf;}
+    }
+    return state;
+  }
+  function selectInventorySummary(g){
+    const data=g.openingInventory;
+    if(!data)return null;
+    const suite=g.spaces?.items?.find(s=>s.picked);
+    const rehearsal=data.rehearsalDate || g.roadmap?.items?.find(x=>x.id==='step:open-test')?.due || '';
+    const lines=(g.money?.board?.setup?.groups || []).flatMap(group=>group.lines);
+    const items=Object.values(data.records).map(item=>{
+      const line=lines.find(l=>l.sourceEntityId===item.id);
+      const due=['ordered','arriving_today'].includes(item.whereStatus) && !!item.eta && item.eta<=g.asOf;
+      const provided=item.need && g.shop.needs.find(n=>n.id===item.need)?.providedBy;
+      const status=provided?'in_suite':due?'arriving_today':item.whereStatus;
+      const suiteName=provided?.label || (g.spaces?.items || []).find(s=>s.id===item.suiteId)?.name || (!item.suiteId && suite?.name) || 'my suite';
+      const place={at_home:'At home',in_suite:'In '+suiteName,still_need:'Still need',ordered:'Ordered',arriving_today:item.eta && item.eta<g.asOf?'Delivery overdue':'Arriving today'}[status];
+      const expiryEnd=item.expiryYm?G.addDays(item.expiryYm.slice(0,4)+'-'+item.expiryYm.slice(5)+'-01',32):'';
+      const expires=expiryEnd?G.addDays(expiryEnd.slice(0,7)+'-01',-1):'';
+      const arrival=item.eta || (item.leadDays?G.addDays(g.asOf,item.leadDays):'');
+      const linked=g.vision.offerings.filter(o=>o.uses?.some(u=>'vision:'+u.id===item.id)).map(o=>o.name);
+      const neededFor=[...new Set([...linked,...(line?.neededFor || [])])];
+      return {...item,neededFor,provided:provided || null,status,place,amount:line?.amount??null,evidence:line?.status || 'missing',
+        expiryAlert:item.group==='products' && !!expires && expires<=G.addDays(g.asOf,60),
+        timingRisk:!!(rehearsal && item.requiredForRehearsal && ['still_need','ordered','arriving_today'].includes(status) && arrival && arrival>rehearsal)};
+    });
+    const isStaged=i=>i.status==='in_suite' && (i.provided || !suite || !i.suiteId || i.suiteId===suite.id);
+    const groups=['gear','products'].map(group=>{
+      const rows=items.filter(i=>i.group===group).sort((a,b)=>Number(b.status==='arriving_today')-Number(a.status==='arriving_today'));
+      return {group,items:rows,inSuite:rows.filter(isStaged).length,
+        total:G.tools.cents(rows.reduce((n,i)=>n+(i.amount??0),0)),missing:rows.filter(i=>i.amount===null).length};
+    });
+    return {items,groups,suiteName:suite?.name || 'my suite',inSuite:items.filter(isStaged).length,
+      arriving:items.filter(i=>i.status==='arriving_today' && (!i.eta || i.eta===g.asOf)).length,total:G.tools.cents(groups.reduce((n,x)=>n+x.total,0)),missing:groups.reduce((n,x)=>n+x.missing,0),rehearsalDate:rehearsal};
+  }
+  function syncOpeningInventory(input){
+    const g=G.build(input), p=input.progress;
+    if(G.newer(p))return p;
+    const prior=p?.ext?.inventory, state=materialize(g,prior || {});
+    if(!prior?.initialized){
+      const suite=g.spaces.items.find(s=>s.picked);
+      for(const shelf of Array.isArray(input.legacyShelf)?input.legacyShelf:[]){
+        if(!shelf || !/^[A-Za-z0-9_-]{1,40}$/.test(shelf.id) || !shelf.name)continue;
+        const need=shelf.id.startsWith('buy-')?shelf.id.slice(4):'';
+        const old=need && Object.values(state.records).find(i=>i.need===need);
+        const id=old?.id || 'custom:legacy-'+shelf.id;
+        const staged=shelf.where && (shelf.where===suite?.name || /^(my |in )?suite$/i.test(shelf.where));
+        const item=cleanItem({...old,sourceRefId:id,name:old?.name || shelf.name,group:old?.group || (['product','supply'].includes(shelf.kind)?'products':'gear'),
+          whereStatus:staged?'in_suite':'at_home',suiteId:staged?suite?.id:'',owned:old?old.owned:!need,quantity:shelf.qty,expiryYm:shelf.expiry?.slice(0,7)});
+        if(item)state.records[id]=item;
+      }
+    }
+    return G.syncInventoryRecords(p,input.knowledge,state);
+  }
+  function updateOpeningInventory(input,id,patch){
+    let p=syncOpeningInventory(input);
+    if(G.newer(p))return p;
+    const g=G.build({...input,progress:p}), old=g.openingInventory.records[id], on=input.asOf, K=input.knowledge;
+    if(!patch || (old?.paid && patch.owned===true))return p;
+    const need=old?.need && g.shop.needs.find(n=>n.id===old.need);
+    if(need && ['received','ordered'].includes(need.state) && (patch.remove || patch.owned || patch.whereStatus==='still_need'))return p;
+    if(old?.confirmedPrice!==null && old?.confirmedPrice!==undefined && patch.remove)return p;
+    if(patch.remove && old?.id.startsWith('vision:')){
+      if(old.whereStatus!=='still_need')return p;
+      const source=id.slice(7);
+      if(source.startsWith('prod:') || source.startsWith('my:'))p=G.collect(p,K,source,{state:'later'},on);
+      else for(const [key,slot] of Object.entries(p.prefer)){
+        if(slot.systems?.includes(source))p=G.setPreference(p,K,key,{systems:slot.systems.filter(x=>x!==source)},on);
+        const brand=source.replace(/^brand:/,'');
+        if(source.startsWith('brand:') && slot.brands?.includes(brand))p=G.setPreference(p,K,key,{brands:slot.brands.filter(x=>x!==brand)},on);
+      }
+      if(need?.buy?.product===source && !['received','ordered','quoted'].includes(need.state))p=G.setBuy(p,K,need.id,{status:'open'},on);
+      return syncOpeningInventory({...input,progress:p});
+    }
+    if(need && old && patch.owned!==undefined && !['ordered','received'].includes(need.state)){
+      if(patch.owned && need.state!=='owned')p=G.setBuy(p,K,need.id,{status:'owned'},on);
+      if(!patch.owned && need.buy?.status==='owned')p=G.setBuy(p,K,need.id,{status:'open'},on);
+    }
+    if(need && !need.providedBy && ['ordered','arriving_today'].includes(patch.whereStatus) && need.state!=='received'){
+      const buy={status:'ordered'};
+      if(G.isDate(patch.eta))buy.eta=patch.eta;
+      else if(patch.whereStatus==='arriving_today')buy.eta=on;
+      if(id.startsWith('vision:MMV-'))buy.product=id.slice(7);
+      p=G.setBuy(p,K,need.id,buy,on);
+    }
+    const next=G.editOpeningItem(p,K,id,patch,on);
+    const updated=next.ext?.inventory?.records[id];
+    if(!old || !updated || !updated.receivedOn || old.receivedOn)return next;
+    p=next;
+    if(need?.state==='ordered')p=G.setBuy(p,K,need.id,{status:'received',receivedOn:on},on);
+    const task=old.group==='products'?'step:sup-receive':old.need==='chair'?'step:bed-receive':'step:room-order';
+    const callbacks=g.roadmap.callbacks.filter(c=>c.key===old.receiptRef ||
+      (c.id===task && (!c.target && !c.question || [id,old.need].includes(c.target))));
+    const message='Received '+updated.name+' · '+(updated.quantity || 1)+' '+(updated.whereStatus==='in_suite'?'in the suite':'at home');
+    for(const cb of callbacks)p=G.clearCallback(p,K,cb.id,cb.target,cb.question);
+    const receiptKey='receipt-'+Array.from(id).reduce((h,c)=>Math.imul(h,31)+c.charCodeAt(0)|0,0).toString(36).replace('-','n');
+    return G.logCallbackReply(p,K,task,on,message,'',receiptKey);
+  }
+  G.extend({id:'inventory',gives:['openingInventory'],clean,share(slice){
+    const result=clean(slice);
+    for(const i of Object.values(result?.records || {}))if(i.id.startsWith('custom:') || i.id.startsWith('vision:my:') || i.id.startsWith('delivery:'))i.name='Opening '+(i.group==='gear'?'equipment':'product');
+    return result;
+  },read(c,g){g.openingInventory=c.ext.inventory?.initialized?materialize(g,c.ext.inventory):null;},
+  commands:{
+    syncInventoryRecords(ctx,state){const next=clean(state);if(next)Object.assign(ctx.slice,next);},
+    editOpeningItem(ctx,id,patch,on){
+      if(!G.isDate(on) || !validId(id) || !ctx.slice.initialized || !patch)return;
+      const old=ctx.slice.records[id];if(!old && !id.startsWith('custom:'))return;
+      if(patch.remove){
+        if(!old || !['still_need','at_home'].includes(old.whereStatus) || old.paid || old.confirmedPrice!==null)return;
+        if(id.startsWith('preset:') && !ctx.slice.dismissed_preset_ids.includes(id))ctx.slice.dismissed_preset_ids.push(id);
+        if(id.startsWith('vision:'))return;
+        delete ctx.slice.records[id];return;
+      }
+      const next=cleanItem({...old,...patch,sourceRefId:id});if(!next)return;
+      if(next.whereStatus==='arriving_today' && !next.eta)next.eta=on;
+      if(old?.whereStatus==='in_suite' && patch.whereStatus==='still_need' && old.paid)return;
+      if(next.variant && id==='preset:gear_bed'){next.estPrice=next.variant==='mechanical'?899:749;next.source='Planning estimate';}
+      if(G.isDate(patch.rehearsalDate))ctx.slice.rehearsalDate=patch.rehearsalDate;
+      else if(patch.rehearsalDate==='')delete ctx.slice.rehearsalDate;
+      const delivery=old && ['ordered','arriving_today'].includes(old.whereStatus) && ['in_suite','at_home'].includes(next.whereStatus);
+      if(delivery && !old.receivedOn){next.receivedOn=on;next.owned=false;}
+      ctx.slice.records[id]=next;
+    }
+  },functions:{reconcileInventory,selectInventorySummary,syncOpeningInventory,updateOpeningInventory}});
+});

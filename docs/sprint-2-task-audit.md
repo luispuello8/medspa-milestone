@@ -1,5 +1,7 @@
 # Sprint 2: questions inside tasks, catalog audit
 
+Build 123 adds private answers and individual follow-ups for all 58 remaining multi-question tasks. The 11 decisions and three saved-answer confirmations keep their own editors. The table below records the Build 118 baseline.
+
 December 7, 2026. Claude. Checked against the code, not described from memory.
 
 - **Staging** is test.medspamilestone.com, Build 117, commit ed1f246 (`/build.json`).
