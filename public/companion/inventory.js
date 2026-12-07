@@ -93,7 +93,7 @@
       '<button type="button" data-qty-step="up" aria-label="Increase quantity">+</button></div></div>';
     const location='<div data-oi-place>'+ui.chips('Where is it?','place',places,previousSuite?'previous':item.whereStatus==='in_suite'?'in_suite':'at_home')+'</div>'+
       '<p data-oi-suite-place>'+esc(s.suite?'In '+s.suite.label:'')+'</p>'+
-      ui.field('Exact location (optional)','spot',item.spot||'','type="text" maxlength="60" placeholder="Backbar cabinet"');
+      ui.field('Exact location (optional)','spot',item.spot||'','type="text" maxlength="60" placeholder="'+(item.group==='gear'?'Treatment room':'Backbar cabinet')+'"');
     const tracking=incoming?'':'<label><input type="checkbox" name="onOrder"> Already ordered</label>';
     const details='<details class="oi-options"><summary>More details</summary>'+
       '<div data-oi-order>'+tracking+ui.field('Expected delivery','eta',item.eta || '','type="date"')+'</div>'+
