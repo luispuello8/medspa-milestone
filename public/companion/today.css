@@ -106,3 +106,9 @@ html[data-tab=today] .c-top > :not(#saved){display:none}
 .ms-readiness strong{color:#512438;font-variant-numeric:tabular-nums}.cx-page>.ms-readiness{margin-bottom:10px}
 .ms-chapter-picker{display:grid;gap:2px;margin:6px 0}.ms-chapter-picker span{font-size:12px;color:#70625b}
 .ms-chapter-picker select{width:100%;min-height:44px;padding:4px 8px;background:#fcf8f1;color:#432734;border:1px solid #dacec0;border-radius:8px;font:500 19px Georgia,serif}
+
+.ms-questions{background:#faf6ef;border:1px solid #dfd3c9;border-radius:12px;padding:12px 14px;margin:10px 0;color:#403330}
+.ms-questions header{display:flex;align-items:center;gap:6px;color:#63334a;font:600 14px/1.3 system-ui}
+.ms-questions header img{width:24px;height:24px}.ms-questions ol{margin:8px 0 0;padding-inline-start:22px}
+.ms-questions li{font:400 14px/1.45 system-ui;margin:5px 0}.ms-questions li::marker{color:#765364}
+.ms-questions .rg-chips{margin:7px 0;flex-wrap:wrap}.ms-questions .rg-chip{font-size:12px}

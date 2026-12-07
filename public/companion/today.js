@@ -42,7 +42,7 @@
     let tip='';
     const hints=ui.K.connect.today;
     if (g.homeJourney.lit===7) {
-      body='<div class="th-next"><small>My launch plan · This week</small><h2>✓ All launch steps complete</h2></div>';
+      body='<div class="th-next"><small>My launch plan</small><h2>All seven candles are lit</h2>'+ui.button('Open Launch Blueprint','blueprint','','primary')+'</div>';
       const count=g.blueprint.openCount;
       tip=hints.blueprint;
       if (count>0) tip+=' '+(count===1?hints.openDetail:hints.openDetails).replace('{count}',String(count));
@@ -60,11 +60,13 @@
       const menu=g.candles[1].state!=='lit';
       body='<div class="th-next"><small>Next in your opening plan</small><h2>'+(menu?'Price your first treatment':'Review what a visit leaves')+'</h2>'+ui.button(menu?'Open My Menu':'Open Money','homeChapter',menu?'menu':'money','primary')+'</div>';
     } else if (next) {
-      body = '<div class="th-next"><small>'+(d.state==='cleared'?'Week complete · Recommended next':'My launch plan · Recommended next')+'</small><h2>'+esc(next.title)+'</h2><p>'+esc(next.whyFirst||next.why)+'</p><button class="th-pin" data-act="week-pin" data-v="'+esc(next.id)+'">+ Add to this week</button></div>';
+      body = '<div class="th-next"><small>'+(d.state==='cleared'?'Week complete · Recommended next':'My launch plan · Recommended next')+'</small><h2><button class="th-open-next" data-act="week-item" data-v="'+esc(next.id)+'">'+esc(next.title)+' ›</button></h2><p>'+esc(next.whyFirst||next.why)+'</p><button class="th-pin" data-act="week-pin" data-v="'+esc(next.id)+'">+ Add to this week</button></div>';
     } else {
       body = '<div class="th-next"><small>My launch plan</small><h2>'+(g.roadmap.complete?'Your launch steps are complete':d.later.length?'Your next steps are scheduled':'Your week is clear')+'</h2></div>';
     }
-    return '<section class="wd-card th-plan" aria-label="My launch plan">'+body+(tip?'<p class="th-ember"><b>✦ Ember</b> · '+esc(tip)+'</p>':'')+links+'</section>';
+    const compactTip=open.length && matchMedia('(max-width:759px) and (max-height:720px)').matches;
+    const ember=compactTip?'<details class="th-ember"><summary>Ember’s tip</summary><p>'+esc(tip)+'</p></details>':'<p class="th-ember"><b><img src="/images/ember/default.svg" alt=""> Ember</b> · '+esc(tip)+'</p>';
+    return '<section class="wd-card th-plan" aria-label="My launch plan">'+body+(tip?ember:'')+links+'</section>';
   }
   ui.actions.finishToday = id => {
     const g=ui.guide(), item=g.desk.steps.find(i=>i.id===id && (i.state==='open'||i.state==='waiting'));
@@ -93,13 +95,17 @@
       const event=g.calendar.events.some(e=>e.date===date && e.kind!=='week');
       return '<span class="'+(active?'current':'')+'">'+['M','T','W','T','F','S','S'][n]+'<b>'+Number(date.slice(-2))+'</b>'+(event?'•':'')+'</span>';
     }).join('');
-    const saved=due && (g.room?.tasks[due.id]?.note || '');
-    const focus=due?'<section class="fu-card"><header><img src="/images/ember/attention.webp" alt="Ember">Follow up</header><h2>'+esc(due.subject || due.title)+'</h2>'+(due.targetLabel?'<p class="fu-who">'+esc(due.targetLabel)+'</p>':'')+(saved?'<p>'+esc(saved)+'</p>':'')+'<p>'+esc(due.tileLabel)+' · '+(due.overdue?'Overdue since ':'')+esc(ui.date(due.date))+'</p>'+ui.button('Log reply','callbackReply',due.key,'primary')+ui.button('Copy follow-up','callbackCopy',due.key)+ui.button('Followed up · Check back Monday','callbackNudge',due.key)+'<button type="button" class="wd-button" data-act="week-item" data-v="'+esc(due.id)+'">Open task</button>'+((due.attempts || 0)>=2?'<p>Still waiting? Ask a backup vendor or work on your booking page.</p>':'')+'</section>':'';
+    // Her saved answer on the task this follow-up belongs to (ChatGPT, Sprint 2 branch), folded so the card stays short.
+    const saved=due && (g.room?.tasks[due.id]?.note || g.areas.flatMap(a=>a.steps).find(s=>s.id===due.id)?.note || g.comply.find(r=>r.id===due.id)?.savedNote || '');
+    const savedNote=saved?'<details class="fu-context"><summary>Saved answer</summary><p>'+esc(saved)+'</p></details>':'';
+    const short=matchMedia('(max-width:759px) and (max-height:720px)').matches;
+    const followOptions=due?ui.button('Copy follow-up','callbackCopy',due.key)+ui.button('Followed up · Check back Monday','callbackNudge',due.key)+'<button type="button" class="wd-button" data-act="week-item" data-v="'+esc(due.id)+'">Open task</button>':'';
+    const focus=due?'<section class="fu-card"><header><img src="/images/ember/attention.webp" alt="Ember">Follow up</header><h2>'+esc(due.subject || due.title)+'</h2>'+(due.targetLabel?'<p class="fu-who">'+esc(due.targetLabel)+'</p>':'')+savedNote+'<p>'+esc(due.tileLabel)+' · '+(due.overdue?'Overdue since ':'')+esc(ui.date(due.date))+'</p>'+ui.button('Log reply','callbackReply',due.key,'primary')+(short?'<details class="fu-other-actions"><summary>Follow-up options</summary>'+followOptions+'</details>':followOptions)+((due.attempts || 0)>=2?'<p>Still waiting? Ask a backup vendor or work on your booking page.</p>':'')+'</section>':'';
     const calendar='<button class="fu-week" data-act="week-calendar" aria-label="Open calendar dates">'+week+'</button>';
     const hasLead=!!(due || blocker);
     const parallelCard=hasLead && parallel?'<section class="th-plan th-parallel"><small>While you wait</small><button class="th-item" data-act="week-item" data-v="'+esc(parallel.id)+'"><strong>'+esc(parallel.title)+'</strong><small>'+esc(parallel.whyFirst || parallel.why || parallel.tileLabel)+'</small></button></section>':'';
     const weekly=hasLead?'<details class="fu-road"><summary>This week · '+g.desk.steps.filter(i=>i.state==='open'||i.state==='waiting').length+' open</summary>'+schedule(g,due)+'</details>':'';
     return '<div class="th-home">'+statusStrip(g,greeting)+ui.readiness(g)+(hasLead?risk+focus+more:schedule(g))+calendar+parallelCard+weekly+
-      '<details class="fu-road"><summary>'+esc(g.homeJourney.lit)+' of 7 candles lit · Your launch journey</summary>'+staircase(g)+'</details>'+installTip(g)+'</div>';
+      '<details class="fu-road" data-launch-journey><summary>'+esc(g.homeJourney.lit)+' of 7 candles lit · Your launch journey</summary>'+staircase(g)+'</details>'+installTip(g)+'</div>';
   };
 })(window.MMConnected);

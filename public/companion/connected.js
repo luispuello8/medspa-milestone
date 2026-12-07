@@ -20,6 +20,40 @@
     button(label, action, id = '', cls = '') {
       return '<button type="button" class="cx-button ' + cls + '" data-cx="' + action + '" data-id="' + ui.esc(id) + '">' + ui.esc(label) + '</button>';
     },
+    questionList(questions,limit) {
+      const count=matchMedia('(max-width:759px) and (max-height:720px)').matches?1:limit;
+      const rows=list=>list.map(q=>'<li>'+ui.esc(q)+'</li>').join('');
+      return '<ol>'+rows(questions.slice(0,count))+'</ol>'+(questions.length>count?'<details class="ms-more-questions"><summary>More questions ('+(questions.length-count)+')</summary><ol start="'+(count+1)+'">'+rows(questions.slice(count))+'</ol></details>':'');
+    },
+    lockedContext(g){
+      const context=ui.G.lockedTaskContext(g);
+      const picks=context.picks.map(p=>'<span class="rg-chip">'+(p.image?.src?.startsWith('/images/')?'<img alt="" src="'+ui.esc(p.image.src)+'">':'')+ui.esc(p.name)+'</span>');
+      return picks.length || context.suppliers.length?'<div class="ms-locked-context" aria-label="From your opening plan">'+picks.join('')+context.suppliers.map(name=>'<span class="ms-supplier">'+ui.esc(name)+'</span>').join('')+'</div>':'';
+    },
+    confirmKnownTask(id){
+      const g=ui.guide(),item=g.roadmap.items.find(i=>i.id===id),known=ui.G.taskConfirmation(g,id);
+      if(!known || !item || item.done || item.state==='skipped')return false;
+      const sheet=ui.sheet(item.title,ui.lockedContext(g)+'<p>'+known.answers.map(ui.esc).join(' · ')+'</p><h3>Does this look done?</h3><button class="cx-button primary" data-confirm-known>Yes, mark done</button> <button class="c-text" data-edit-known>Edit</button>');
+      sheet.querySelector('[data-confirm-known]').onclick=()=>{
+        if(!host.canWrite())return;
+        const current=ui.G.taskConfirmation(ui.guide(),id);
+        if(JSON.stringify(current)!==JSON.stringify(known)){host.closeThen(sheet,()=>host.openWeekItem(id));return}
+        host.change(p=>ui.G.setStep(ui.G.noteStep(p,ui.K,id,current.answers.join(' · ')),ui.K,id,true,host.today()));
+        host.closeThen(sheet,host.refresh);
+      };
+      sheet.querySelector('[data-edit-known]').onclick=()=>host.closeThen(sheet,()=>known.tab==='foundation'?ui.actions.foundation():host.showTab(known.tab));
+      return true;
+    },
+    taskQuestions(g,id) {
+      const guide=ui.G.milestoneTaskGuide(g,id);
+      if(!guide)return '';
+      const context=guide.picks.length?ui.lockedContext(g):'';
+      const chips=guide.picks.slice(0,2).map(p=>'<span class="rg-chip">'+(p.image?.src?.startsWith('/images/')?'<img src="'+ui.esc(p.image.src)+'" alt="">':'')+ui.esc(p.name)+'</span>').join('');
+      return '<section class="ms-questions" aria-label="Task guidance"><header><img src="/images/ember/default.svg" alt="Ember"><strong>'+ui.esc(guide.heading)+'</strong></header>'+
+        (context || (chips?'<div class="rg-chips">'+chips+'</div>':''))+
+        ui.questionList(guide.questions,guide.questions.length)+
+        (guide.related?.length?'<details><summary>Earlier answers</summary>'+guide.related.map(r=>'<p><strong>'+ui.esc(r.label)+'</strong><br>'+ui.esc(r.note)+'</p>').join('')+'</details>':'')+'</section>';
+    },
     readiness(g) {
       return '<div class="ms-readiness"><span>Launch readiness <strong>'+g.homeJourney.readiness+'/100</strong></span><span>'+g.homeJourney.lit+' of 7 candles lit</span></div>';
     },

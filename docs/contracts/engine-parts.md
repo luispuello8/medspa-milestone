@@ -427,3 +427,9 @@ One follow-up is one answer she is owed by one party. Its key is the task id, or
 **Money from a suite (ledger).** Only the suite she chose for opening reaches Money; a suite she is comparing changes nothing. Rent and laundry from that suite carry `fromSpace: { id, label, termsOn, rate?, loads? }`. Laundry: included is $0 quoted; a monthly fee is quoted; per load with her loads a month is rate × loads (her estimate, counted, with "est."); per load without loads, a monthly fee without a rate, and no laundry on site are unknown (`amount: null`, notes `loads-needed`, `laundry-rate-needed`, `offsite-laundry`), never zero. Her own quote, payment or "not for me" wins and is kept; when it differs from the suite the line carries `conflict: { space, spaceAmount, spaceNote, yours, yourEvidence, paid }` and the Money row says "Yours is kept. Suite B says $40". Money rows (profits) carry `fromSpace` (the suite id) and `conflict` (true or false), and their note names the suite.
 
 **Private.** `share` sends follow-up dates and keys only (a key holds ids, never a suite's name). Subjects, replies, terms summaries, suite names and notes stay on her device. My Decision Log is made on her device; its PDF is saved there; the emailed blueprint never includes it.
+
+G.menuPayback(guide, { perWeek }) previews opening cost recovery at 3, 5 or 8 visits per week using the Profits allocation and Money ledger. Scenario choices are local previews.
+
+G.milestoneTaskGuide(guide, id) returns the questions and applicable opening-menu picks for a step, decision or compliance record, using its stable ID. The six Space & Room steps retain their saved context.
+
+G.lockedTaskContext(guide) reads confirmed opening-menu and Vision picks. G.taskConfirmation(guide, id) returns saved answers for an explicitly confirmable step. Confirmation writes through the existing step and note APIs.

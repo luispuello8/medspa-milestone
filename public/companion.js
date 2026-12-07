@@ -529,19 +529,40 @@
       }).join('');
       var lead = settled ? '<p class="c-reason"><span>' + candle(true, 'is-mini') + '</span>Your answers say this is already in place' + (uses ? ', with ' + esc(uses.label) : '') + '. Keep what works. Compare only if you are thinking of changing.</p>' : d.pickWhy ? '<p class="c-reason' + (reasoned ? ' is-new' : '') + '"><span>' + candle(true, 'is-mini') + '</span>' + esc(d.pickWhy) + '</p>' : '<p class="c-lead">' + esc(d.why) + '</p>';
       var many = d.options.length > 1;
-      var page = swap(body, '<div class="c-pad d-head"><p class="c-eyebrow">' + (d.status === 'open' ? 'One decision · decide by ' + esc(fmt(d.due)) : settled ? 'Already in place' : 'Your decision') + '</p><h1>' + esc(d.title) + '</h1>' + lead +
+      var page = swap(body, '<div class="c-pad d-head"><p class="c-eyebrow">' + (d.status === 'open' ? 'One decision · decide by ' + esc(fmt(d.due)) : settled ? 'Already in place' : 'Your decision') + '</p><h1>' + esc(d.title) + '</h1>' + window.MMConnected.taskQuestions(g,id) + lead +
         (id==='dec:booking' ? '<details class="cx-card"><summary>Not sure yet? Match to my menu &amp; budget</summary><label class="c-field">Monthly software budget ($)<input type="number" min="0" step=".01" data-match-budget></label><p aria-live="polite" data-match-result>Enter your budget to compare your opening menu with the listed plans.</p></details>' : '')+
-        (['dec:cancellation','dec:medical-oversight'].includes(id) ? '<label class="c-field">'+(id==='dec:cancellation'?'Your fee and where clients accept it':'Who confirmed the arrangement or exemption?')+'<input required maxlength="120" data-decision-detail value="'+esc(d.chosen?.detail || '')+'"></label>':'')+
+        (['dec:cancellation','dec:medical-oversight'].includes(id) ? '<label class="c-field">'+(id==='dec:cancellation'?'Your fee and where clients accept it':'Who confirmed the arrangement or exemption?')+'<input required maxlength="120" data-decision-detail value="'+esc(d.chosen?.detail || '')+'"></label>':'<label class="c-field">Decision note (optional)<input maxlength="120" data-decision-detail value="'+esc(d.chosen?.detail || '')+'"></label>')+
         (named ? '<label class="c-field"><span>What will you call your practice?</span><input type="text" name="practice" maxlength="60" autocomplete="off" placeholder="Your practice name" value="' + esc(g.practiceName) + '"></label>' : '') + '</div>' +
         (many ? '<div class="d-pager"><span class="d-count">' + C.word(d.options.length) + ' options</span><div class="d-dots">' + d.options.map(function (o, i) { return '<button type="button" class="d-dot" data-go="' + i + '" aria-label="Option ' + (i + 1) + ' of ' + d.options.length + ': ' + esc(o.label) + '"></button>'; }).join('') + '</div><span class="d-hint" aria-hidden="true">Swipe to compare</span></div>' : '') +
         '<div class="d-rail-wrap"><div class="c-opts d-rail" tabindex="-1" role="radiogroup" aria-label="' + esc(d.title) + '">' + cards + '</div>' +
         (many ? '<button type="button" class="d-arrow is-prev" aria-label="Previous option">' + CHEV + '</button><button type="button" class="d-arrow is-next" aria-label="Next option">' + CHEV + '</button>' : '') + '</div>' +
         '<footer class="c-foot"><button type="button" class="c-btn" data-choose></button><div class="c-foot-links"><button type="button" class="c-text" data-other>' + esc(d.otherLabel) + '</button><button type="button" class="c-text" data-act="close">Decide later</button></div>' +
         '<form class="c-other" hidden><label class="c-field"><span>What will you use? (optional)</span><input type="text" name="other" maxlength="80" autocomplete="off"></label><button type="submit" class="c-btn is-quiet">Use this</button></form></footer>', back);
+      const picker=document.createElement('label');
+      picker.className='ms-option-picker';
+      picker.innerHTML='<span>Your choice</span><select>'+d.options.map((o,i)=>'<option value="'+i+'">'+esc(o.label)+'</option>').join('')+'</select>';
+      const select=picker.querySelector('select');
+      const head=page.querySelector('.d-head');
+      const detailField=head.querySelector('[data-decision-detail]').closest('label');
+      head.insertBefore(picker,detailField);
+      const compare=document.createElement('details');
+      compare.className='ms-compare';
+      compare.innerHTML='<summary>Compare options</summary>';
+      page.insertBefore(compare,page.querySelector('.d-rail-wrap'));
+      for(const node of page.querySelectorAll('.d-pager,.d-rail-wrap'))compare.append(node);
+      const reason=head.querySelector('.c-reason,.c-lead');
+      if(reason)compare.insertBefore(reason,compare.children[1]);
+      if(!detailField.querySelector('input').required){
+        const notes=document.createElement('details');
+        notes.innerHTML='<summary>Add a decision note</summary>';
+        detailField.before(notes);notes.append(detailField);
+      }
+      compare.addEventListener('toggle',()=>{if(compare.open)go(active<0?startAt:active,false)});
+      select.onchange=()=>go(Number(select.value),false);
       var rail = page.querySelector('.d-rail'), opts = Array.prototype.slice.call(rail.children), cta = page.querySelector('[data-choose]'), dots = page.querySelectorAll('.d-dot'), hint = page.querySelector('.d-hint'), active = -1;
       var prev = page.querySelector('.d-arrow.is-prev'), next = page.querySelector('.d-arrow.is-next');
       function setActive(i) {
-        if (i === active) return; active = i;
+        if (i === active) return; active = i; select.value=String(i);
         opts.forEach(function (o, n) { o.classList.toggle('is-active', n === i); o.setAttribute('aria-checked', String(n === i)); });
         dots.forEach(function (x, n) { x.classList.toggle('is-on', n === i); });
         if (prev) { prev.disabled = i === 0; next.disabled = i === opts.length - 1; }
@@ -561,7 +582,7 @@
         go(startAt, false);
         if (hint && (ui.swiped || wide())) hint.classList.add('is-gone');
         // First time only: nudge the cards sideways once so the next option shows it can be reached.
-        if (many && !ui.swiped && !wide() && !reduce) { peeking = true; var home = rail.scrollLeft, to = startAt < opts.length - 1 ? 54 : -54; after(700, function () { rail.scrollTo({ left: home + to, behavior: 'smooth' }); after(520, function () { rail.scrollTo({ left: home, behavior: 'smooth' }); after(420, function () { peeking = false; }); }); }); }
+        if (compare.open && many && !ui.swiped && !wide() && !reduce) { peeking = true; var home = rail.scrollLeft, to = startAt < opts.length - 1 ? 54 : -54; after(700, function () { rail.scrollTo({ left: home + to, behavior: 'smooth' }); after(520, function () { rail.scrollTo({ left: home, behavior: 'smooth' }); after(420, function () { peeking = false; }); }); }); }
       });
       var budget=page.querySelector('[data-match-budget]');
       if(budget){
@@ -587,10 +608,10 @@
         return true;
       }
       cta.addEventListener('click', function () { var detail=page.querySelector('[data-decision-detail]');
-        if(detail && (!detail.value.trim() || !detail.reportValidity())){detail.focus();return;}
+        if(detail && ((detail.required && !detail.value.trim()) || !detail.reportValidity())){detail.focus();return;}
         if (guard(cta.dataset.id)) choose(cta.dataset.id,undefined,detail?.value); });
       page.querySelector('[data-other]').addEventListener('click', function () { var f = page.querySelector('.c-other'); f.hidden = !f.hidden; if (!f.hidden) f.querySelector('input').focus(); });
-      page.querySelector('.c-other').addEventListener('submit', function (e) { e.preventDefault(); if (guard('other')) choose('other', e.target.elements.other.value); });
+      page.querySelector('.c-other').addEventListener('submit', function (e) { e.preventDefault(); var detail=page.querySelector('[data-decision-detail]'); if(detail && ((detail.required && !detail.value.trim()) || !detail.reportValidity())){detail.focus();return;} if (guard('other')) choose('other', e.target.elements.other.value,detail?.value); });
     }
     function choose(optionId, other, detail) {
       var before = guide();
@@ -720,19 +741,83 @@
       var roadmapItem = singleStep && g.roadmap.items.find(item => item.id === s.id);
       var needsAnswer = singleStep && !stage && !as.view && !rec;
       if (needsAnswer) rec = '<section class="s-box s-record">' + field('What did you decide or confirm?', 'note', 'area', s.note) + '</section>';
+      if (singleStep && !needsAnswer && !rec.includes('name="note"')) rec += '<section class="s-box s-record">' + field('Your answer or reference (optional)', 'note', 'area', s.note) + '</section>';
       var taskTools = roadmapItem ? '<div class="wd-links">' + window.MMConnected.callbackControl(roadmapItem) +
         '<button type="button" class="wd-button" data-step-week aria-pressed="' + (roadmapItem.week === g.desk.weekOf) + '">' + (roadmapItem.week === g.desk.weekOf ? 'On this week' : '+ This week') + '</button>' +
         '<button type="button" class="wd-button" data-cx="taskDate" data-id="' + esc(s.id) + '">Set a due date</button>' +
         (g.calendar.events.some(event => event.ref === s.id && ['task','week'].includes(event.kind)) ? '<button type="button" class="wd-button" data-cx="taskCalendar" data-id="' + esc(s.id) + '">Add to calendar</button>' : '') +
         Object.values(g.money.expenses).filter(line => line.tasks?.includes(s.id)).map(line => '<button type="button" class="wd-button" data-cx="ledgerItem" data-id="' + esc(line.id) + '">' + esc(line.label) + '</button>').join('') + '</div>' : '';
       var finish = stage === 'quote' ? 'Save my quote' : stage === 'order' ? 'Record my order' : stage === 'receive' ? 'It arrived. Add it to my practice' : stage === 'own' ? 'It suits my services' : as.view === 'owned' ? 'That is everything I own' : as.view === 'missing' ? 'Everything essential is handled' : 'I’ve done this';
-      var page = swap(body, '<div class="c-pad s-step"><p class="c-eyebrow">Step ' + where.pos + ' of ' + where.total + ' · ' + s.minutes + ' min · ' + esc(dueText(s)) + '</p><h1>' + esc(s.title) + '</h1><p class="c-lead">' + esc(s.how) + '</p>' +
+      var page = swap(body, '<div class="c-pad s-step"><p class="c-eyebrow">Step ' + where.pos + ' of ' + where.total + ' · ' + s.minutes + ' min · ' + esc(dueText(s)) + '</p><h1>' + esc(s.title) + '</h1>' + (singleStep ? window.MMConnected.taskQuestions(g,s.id) : '') + '<p class="c-lead">' + esc(s.how) + '</p>' +
         (state.team.length ? '<div class="s-who" role="group" aria-label="Who is doing this step"><span>Who is doing this?</span>' + ['Me'].concat(state.team).map(function (nm) { var on = nm === 'Me' ? !s.who : s.who === nm; return '<button type="button" class="sp-chip" data-who="' + esc(nm === 'Me' ? '' : nm) + '" aria-pressed="' + on + '">' + esc(nm) + '</button>'; }).join('') + '</div>' : '') +
         (n && n.state !== 'open' && n.state !== 'waits' ? productStrip(n) : '') + msg + src + asks + view + rec + taskTools +
         (s.link ? '<a class="c-btn is-quiet s-link" href="' + esc(s.link) + '" target="_blank" rel="noopener noreferrer">' + esc(s.linkLabel) + OUT + '</a>' : '') +
         '<p class="s-then">' + (after2.length ? 'After this: ' + esc(after2[0].title) + (after2.length > 1 ? ', then ' + C.word(after2.length - 1).toLowerCase() + ' more' : '') + '.' : 'This is the last step before your ' + esc(a.name.toLowerCase()) + ' candle.') + '</p></div>' +
-        '<footer class="c-foot s-foot"><p class="s-hint" data-hint aria-live="polite"></p><button type="button" class="c-btn" data-finish>' + esc(finish) + '</button><div class="c-foot-links">' + (stage === 'quote' && as.message ? '<button type="button" class="c-text" data-wait>I sent it. Waiting for a reply</button>' : '') + '<button type="button" class="c-text" data-pause>Save and stop for now</button>' + (after2.length ? '<button type="button" class="c-text" data-skip>Do another step first</button>' : '') + '</div></footer>', back);
+        '<footer class="c-foot s-foot"><p class="s-hint" data-hint aria-live="polite"></p><button type="button" class="c-btn" data-finish>' + esc(finish) + '</button><div class="c-foot-links">' + (stage === 'quote' && as.message ? '<button type="button" class="c-text" data-wait>I sent it. Waiting for a reply</button>' : '') + '<button type="button" class="c-text" data-pause>Save and stop for now</button>' + (!singleStep && after2.length ? '<button type="button" class="c-text" data-skip>Do another step first</button>' : '') + '</div></footer>', back);
 
+      if(singleStep){
+        page.classList.add('ms-step-page');
+        const pad=page.querySelector('.s-step');
+        const extras=document.createElement('details');
+        extras.className='ms-step-details';
+        extras.innerHTML=msg?'<summary>Prepared message and instructions</summary>':'<summary>Instructions and resources</summary>';
+        for(const child of Array.from(pad.children)){
+          if(!child.matches('.c-eyebrow,h1,.ms-questions,.s-record,.wd-links'))extras.append(child);
+        }
+        if(as.view && !stage){
+          extras.querySelector('summary').textContent='Review '+(as.view==='spaces'?'your spaces':as.view==='owned'?'what you own':as.view==='tiers'?'available plans':'your items')+' and instructions';
+        }
+        if(['quote','order','receive'].includes(stage) && pad.querySelector('.s-record')){
+          const optional=document.createElement('details');
+          optional.className='ms-extra-fields';
+          optional.innerHTML='<summary>Reference and delivery details</summary>';
+          for(const field of pad.querySelectorAll('.s-record .s-field')){
+            if(field.querySelector('[name=name],[name=eta],[name=ref],[name=note]'))optional.append(field);
+          }
+          if(optional.children.length>1)pad.querySelector('.s-record').after(optional);
+          for(const record of pad.querySelectorAll('.s-record'))if(!record.querySelector('.s-field'))record.remove();
+        }
+        const tools=pad.querySelector('.wd-links');
+        if(tools){
+          const more=document.createElement('details');
+          more.className='ms-step-dates';
+          more.innerHTML='<summary>Dates and costs</summary>';
+          for(const action of tools.querySelectorAll('[data-cx="taskDate"],[data-cx="taskCalendar"],[data-cx="ledgerItem"]'))more.append(action);
+          if(more.children.length>1)extras.append(more);
+        }
+        const waiting=page.querySelector('[data-wait]');
+        if(waiting){
+          const sent=n && ['awaiting','quoted','ordered','received','owned'].includes(n.state);
+          page.classList.add('ms-quote-page');
+          const footer=page.querySelector('.s-foot'), links=footer.querySelector('.c-foot-links');
+          const record=pad.querySelector('.s-record'), options=pad.querySelector('.ms-extra-fields');
+          const preview=extras.querySelector('.s-box:has(.s-msg)');
+          const message=document.createElement('details');
+          message.className='ms-step-details';
+          message.innerHTML='<summary>Message preview</summary>';
+          const mail=preview.querySelector('[data-mail]'),copy=preview.querySelector('[data-copy]');
+          message.append(preview.querySelector('.s-msg'));preview.remove();
+          links.replaceChildren();
+          if(sent){
+            const supplier=n.product?.record?.vendor || n.buy?.name ||
+              (as.need==='skincare' && G.lockedTaskContext(g).suppliers.length===1?G.lockedTaskContext(g).suppliers[0]:'your supplier');
+            const status=document.createElement('p');
+            status.className='ms-supplier';status.textContent='Message sent · Waiting on '+supplier;
+            pad.querySelector('h1').after(status,record);
+            record.querySelector('h2').textContent='Quote total';
+          }else{
+            record.hidden=true;if(options)options.hidden=true;
+            footer.querySelector('[data-hint]').hidden=true;
+            footer.querySelector('[data-finish]').hidden=true;
+            mail.className='c-btn';footer.prepend(mail);links.append(copy);
+            waiting.textContent='I sent it';
+            const already=waiting.cloneNode(false);already.textContent='Already sent? Enter quote';
+            pad.querySelector('h1').after(message);
+            message.after(waiting,already);
+          }
+        }else page.querySelector('[data-pause]')?.remove();
+        if(extras.children.length>1)pad.append(extras);
+      }
       var btn = page.querySelector('[data-finish]'), hintEl = page.querySelector('[data-hint]'), ta = page.querySelector('.s-msg'), mail = page.querySelector('[data-mail]');
       function val(name) { var x = page.querySelector('[name="' + name + '"]'); return x ? x.value.trim() : ''; }
       function amt(name) { var v = val(name).replace(/[$,\s]/g, ''); return v !== '' && /^\d+(\.\d{1,2})?$/.test(v) ? Number(v) : null; }
@@ -797,7 +882,7 @@
           state.guide = G.setBuy(state.guide, GK, q.id, { status: on ? 'owned' : (q.fromAnswers || (currentAnswers().owned || []).indexOf(q.id) >= 0 ? 'researching' : 'open') }, today()); save(true); buzz(8);
           var keep = body.scrollTop; show(true); body.scrollTop = keep; return;
         }
-        if (t.closest('[data-wait]')) { state.guide = G.setBuy(state.guide, GK, as.need, { status: 'awaiting' }, today()); save(); session.records.push('Sent the request for your ' + lower(n ? n.title : 'item')); return pausePage(s); }
+        if (t.closest('[data-wait]')) { state.guide = G.setBuy(state.guide, GK, as.need, { status: 'awaiting' }, today()); save(); session.records.push('Sent the request for your ' + lower(n ? n.title : 'item')); return singleStep ? show(true) : pausePage(s); }
         if (t.closest('[data-pause]')) { saveDraft(); return pausePage(s); }
         if (t.closest('[data-skip]')) { saveDraft(); return advance(true); }
         if (t.closest('[data-finish]') && !btn.disabled) complete();
@@ -1704,6 +1789,7 @@
     openWeekItem: function (id) {
       var item = guide().roadmap.items.find(x => x.id === id);
       if (!item) return;
+      if (window.MMConnected.confirmKnownTask(id)) return;
       if (item.kind === 'decision') return decisionFlow(id);
       if (item.kind === 'paperwork') return requirementsSheet(id);
       stepFlow(item.areaId,id,null,true);

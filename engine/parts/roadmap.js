@@ -85,7 +85,9 @@
      'step:space-landlord@s2' are two callbacks that never touch each other. A target is a suite ('s1'), an insurer
      ('ins:cmf'), a supplier ('brand:circadia') or a device ('need:hydro'); `targets` on an item lists hers. */
   const TARGET = /^[A-Za-z0-9:_-]{1,40}$/;
-  const FOLLOW_UP = ['step:space-included', 'step:space-landlord', 'step:space-review', 'step:space-zoning', 'step:sup-terms', 'step:room-device'];
+  // ChatGPT (Sprint 2 branch): every paperwork record and these steps can wait on someone's answer too.
+  const FOLLOW_UP = ['step:space-included', 'step:space-landlord', 'step:space-review', 'step:space-zoning', 'step:sup-terms', 'step:room-device',
+    'step:adviser-call', 'step:biz-register', 'step:sup-apply', 'step:fr-cert', 'step:open-test'];
   const MAX_CALLBACKS = 200, MAX_REPLIES = 250;
   const keyOf = (id, target) => target ? id + '@' + target : id;
   const splitKey = key => { const at = String(key).indexOf('@'); return at < 0 ? { id: String(key), target: '' } : { id: key.slice(0, at), target: key.slice(at + 1) }; };
@@ -268,7 +270,7 @@
       }
       /* Follow-ups on this task, one per party she is waiting on, earliest first. `followUp` is the earliest. A
          follow-up records an answer she is owed; it is not a week on her desk and it does not complete anything. */
-      item.canFollowUp = !!def.wait || FOLLOW_UP.indexOf(item.id) >= 0;
+      item.canFollowUp = !!def.wait || item.kind === 'paperwork' || FOLLOW_UP.indexOf(item.id) >= 0;
       item.targets = item.canFollowUp ? targetsFor(item.id) : [];
       item.credited = item.canFollowUp ? credited(item.id) : [];
       item.followUps = []; item.followUp = null;
@@ -506,7 +508,7 @@
        ties it to that service; '' clears it; undefined keeps it. */
     scheduleCallback(ctx, id, date, subject, target, service) {
       const t = ctx.tools, K = ctx.knowledge;
-      if (!known(ctx, id) || !t.isDate(date) || !goodTarget(target) || (FOLLOW_UP.indexOf(id) < 0 && !t.arr(K.steps).concat(t.arr(K.compliance)).some(x => x.id === id && x.wait))) return;
+      if (!known(ctx, id) || !t.isDate(date) || !goodTarget(target) || (FOLLOW_UP.indexOf(id) < 0 && !t.arr(K.compliance).some(x => x.id === id) && !t.arr(K.steps).some(x => x.id === id && x.wait))) return;
       if (!target && /^step:space-/.test(id)) { const picked = t.arr(ctx.plan.spaces).find(sp => sp.picked); if (picked) target = picked.id; }
       const callbacks = ctx.slice.callbacks || (ctx.slice.callbacks = {}), key = keyOf(id, target);
       if (!callbacks[key] && Object.keys(callbacks).length >= MAX_CALLBACKS) return;
