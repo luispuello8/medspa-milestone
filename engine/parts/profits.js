@@ -88,12 +88,25 @@
       else if (est) { status = 'estimate'; amount = est.amount; source = { label: est.label || '', url: est.sourceUrl || '', checkedOn: est.checkedOn || '', note: est.note || '' }; }
       else status = 'missing';
       if (pane === 'setup' && line.from === 'services' && status !== 'owned') note = 'First time purchase';
+      // A number from the suite she chose says which suite, and when she saved its terms. Her own amount, when it
+      // differs, is kept and the suite's is named beside it.
+      const sp = line.fromSpace || (line.conflict && line.conflict.space) || null;
+      if (sp) {
+        const usd = a => '$' + (Number.isInteger(a) ? a.toLocaleString('en-US') : Number(a).toFixed(2));
+        note = line.conflict ? 'Yours is kept. ' + sp.label + ' says ' + (line.conflict.spaceAmount === null ? 'an amount still to confirm' : line.conflict.spaceNote === 'included-in-rent' ? 'included in rent' : usd(line.conflict.spaceAmount))
+          : line.note === 'included-in-rent' ? 'Included in rent at ' + sp.label
+          : line.note === 'estimated-from-loads' ? sp.label + ': ' + usd(sp.rate) + ' a load × ' + sp.loads + ' loads'
+          : line.note === 'loads-needed' ? sp.label + ' bills ' + usd(sp.rate) + ' a load. Add your loads a month'
+          : line.note === 'laundry-rate-needed' ? 'Ask ' + sp.label + ' for the laundry rate'
+          : line.note === 'offsite-laundry' ? 'No laundry at ' + sp.label + '. Add your linen cost'
+          : 'From ' + sp.label + (sp.termsOn ? ', terms saved ' + sp.termsOn : '');
+      }
       const n = line.need ? needs.get(line.need) : null;
       // A machine one treatment on her menu brings is needed for that treatment, not for every treatment of its service.
       const forMenu = n && n.viaMenu ? offeringName.get(n.menuOffering) || '' : '';
       return { id: line.id, label: line.label, amount: amount, billed: billed, status: status, evidence: evidence, note: note, source: source, cadence: line.cadence, need: line.need || '', ownable: ownable(line, status), ownedFrom: ownedFrom(line, status),
         per: line.per || '', neededFor: forMenu ? [forMenu] : t.arr(neededFor[line.id]).slice(), addable: !!line.addable,
-        remaining: line.partialPayment ? line.remaining : null, item: itemOf(line, n, status, pane) };
+        remaining: line.partialPayment ? line.remaining : null, item: itemOf(line, n, status, pane), fromSpace: sp ? sp.id : '', conflict: !!line.conflict };
     }
     /* What a line is, for its picture and its words (Build 103). Read from the need; nothing is decided here. */
     function itemOf(line, n, status, pane) {

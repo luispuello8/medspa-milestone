@@ -283,16 +283,32 @@
 
     /* The kinds of cost every practice meets. Hers when she has said, a sourced estimate when the library has one,
        otherwise "needed" for the few that are core and nothing at all for the rest (she can add those). */
-    const picked = t.arr(t.obj(guide.spaces).items).find(sp => sp.picked) || null, sim = t.obj(c.input.sim);
+    const spaceItems = t.arr(t.obj(guide.spaces).items), picked = spaceItems.find(sp => sp.picked) || null, sim = t.obj(c.input.sim);
+    /* Only the suite she chose for opening reaches Money. A suite she is comparing changes nothing here; the preview
+       (G.spacePickPreview) shows what choosing it would change. Every number a suite supplies says which suite it
+       came from (`fromSpace`), so a Money row can be traced back to her terms and the day she saved them. */
+    const spaceTag = sp => ({ id: sp.id, label: sp.name || 'Space ' + (spaceItems.indexOf(sp) + 1), termsOn: sp.termsOn || '' });
+    const fromSpace = (sp, id) => {
+      if (!sp) return null;
+      const tag = spaceTag(sp);
+      if (id === 'cost:rent' && typeof sp.rent === 'number') return { amount: sp.rent, evidence: 'quote', note: 'from-chosen-space', perMonth: true, fromSpace: tag };
+      if (id !== 'cost:laundry') return null;
+      if (sp.laundry === 'included') return { amount: 0, evidence: 'quote', note: 'included-in-rent', perMonth: true, fromSpace: tag };
+      if (sp.laundry === 'monthly') return sp.laundryRate != null ? { amount: sp.laundryRate, evidence: 'quote', note: 'from-chosen-space', perMonth: true, fromSpace: tag }
+        : { amount: null, evidence: 'needed', note: 'laundry-rate-needed', fromSpace: tag };
+      // Per load: the rate is the landlord's, the number of loads is hers. Without both it is unknown, never zero.
+      if (sp.laundry === 'load') return sp.laundryRate != null && sp.loadsPerMonth != null
+        ? { amount: t.cents(sp.laundryRate * sp.loadsPerMonth), evidence: 'allowance', note: 'estimated-from-loads', perMonth: true, fromSpace: Object.assign(tag, { rate: sp.laundryRate, loads: sp.loadsPerMonth }) }
+        : { amount: null, evidence: 'needed', note: sp.laundryRate != null ? 'loads-needed' : 'laundry-rate-needed', fromSpace: Object.assign(tag, { rate: sp.laundryRate }) };
+      // No laundry at the suite: towels go out to a linen service or home with her. Its cost is hers to add.
+      if (sp.laundry === 'offsite') return { amount: null, evidence: 'needed', note: 'offsite-laundry', fromSpace: tag };
+      return null;
+    };
     const bridged = id => {
       // Numbers she already gave elsewhere in the app stand until she writes one here, so she is never asked twice.
       // Each of these is an amount a month, whatever the bill's own rhythm is: `perMonth` says so.
-      if (id === 'cost:rent' && picked && typeof picked.rent === 'number') return { amount: picked.rent, evidence: 'quote', note: 'from-chosen-space', perMonth: true };
-      if(id==='cost:laundry' && picked){
-        if(picked.laundry==='included')return {amount:0,evidence:'quote',note:'included-in-rent',perMonth:true};
-        if(picked.laundry==='monthly' && picked.laundryRate!=null)return {amount:picked.laundryRate,evidence:'quote',note:'from-chosen-space',perMonth:true};
-        if(picked.laundry==='load' && picked.laundryRate!=null && picked.loadsPerMonth!=null)return {amount:Math.round(picked.laundryRate*100)*picked.loadsPerMonth/100,evidence:'allowance',note:'estimated-from-loads',perMonth:true};
-      }
+      const fromSuite = fromSpace(picked, id);
+      if (fromSuite) return fromSuite;
       const key = id === 'cost:rent' ? 'rent' : id === 'cost:insurance' ? 'insurance' : id === 'cost:other-monthly' ? 'other' : '';
       const value = key ? t.amount(sim[key]) : null;
       return value !== null && value > 0 ? { amount: value, evidence: 'allowance', note: 'from-earlier-entry', perMonth: true } : null;
@@ -311,6 +327,13 @@
       const base = { id: def.id, need: '', cost: def.id, label: def.title, from: def.from || 'milestone', cadence: once ? 'once' : 'monthly', tasks: t.arr(def.tasks).slice(), services: [], refundable: def.refundable === true, job: def.job || '' };
       const line = entryLine(base, entry, fallback, t, asOf), perMonth = line.perMonth === true;
       delete line.perMonth;
+      /* Her own quote, payment or "not for me" wins over the suite's number, and is kept. When the two differ, the row
+         says so (`conflict`) instead of choosing quietly. */
+      const suite = fallback && fallback.fromSpace ? fallback : null;
+      if (suite && entry && line.fromSpace === undefined) {
+        const yours = line.evidence;
+        if (line.amount !== suite.amount || yours === 'paid' || yours === 'skipped') line.conflict = { space: suite.fromSpace, spaceAmount: suite.amount, spaceNote: suite.note, yours: line.amount, yourEvidence: yours, paid: line.paid };
+      }
       if (once) { setupLines.push(line); return; }
       // An annual bill is shown per month, and keeps what it is billed at. A number she gave per month is already one.
       line.ring = def.ring; line.per = def.cadence === 'annual' ? 'year' : 'month'; line.billed = line.amount;
@@ -399,6 +422,8 @@
         }
       }
       if (line.evidence==='owned'||line.evidence==='skipped') line.amount=null;
+      // The landlord's per-load rate times the loads she expects: a quoted rate and her own number, so it counts, as hers.
+      else if (line.note==='estimated-from-loads' && line.fromSpace) {}
       else if (line.evidence==='allowance'||(line.evidence==='listed'&&(!line.source||!line.sourceUrl||!line.checkedOn||line.stale))) {
         line.amount=null;line.evidence='needed';
       }
@@ -526,11 +551,30 @@
     return G.normalize(raw);
   }
 
+  /* What choosing a suite for opening would change in Money, before she chooses it:
+     G.spacePickPreview(input, spaceId) -> { space, rows[{ id, label, before, after, conflict }], monthlyBefore,
+     monthlyAfter, changes }. `before` and `after` are { amount, evidence, note }; an unknown amount stays null. It
+     builds the plan twice (as it is, and with that suite chosen) and saves nothing. */
+  const PREVIEW_COSTS = ['cost:rent', 'cost:laundry'];
+  function spacePickPreview(input, spaceId) {
+    const inp = input || {}, progress = inp.progress || G.begin({}, inp.asOf);
+    const now = G.build(inp), sp = ((now.spaces && now.spaces.items) || []).find(x => x.id === spaceId);
+    if (!sp) return null;
+    const next = G.build(Object.assign({}, inp, { progress: G.setSpace(progress, spaceId, { picked: true }) }));
+    const pick = (g, id) => { const l = g.money.expenses[id]; return l ? { amount: l.amount, evidence: l.evidence, note: l.note || '' } : { amount: null, evidence: 'none', note: '' }; };
+    const rows = PREVIEW_COSTS.map(id => {
+      const after = next.money.expenses[id] || null;
+      return { id: id, label: after ? after.label : id, before: pick(now, id), after: pick(next, id), conflict: after && after.conflict ? after.conflict : null };
+    }).filter(r => r.before.amount !== r.after.amount || r.before.evidence !== r.after.evidence || r.before.note !== r.after.note || r.conflict);
+    return { space: { id: sp.id, label: sp.name || 'Space ' + (now.spaces.items.indexOf(sp) + 1), picked: sp.picked }, rows: rows,
+      monthlyBefore: now.money.monthly.total, monthlyAfter: next.money.monthly.total, changes: rows.length > 0 };
+  }
+
   G.extend({
     id: 'ledger',
     gives: ['money.setup', 'money.monthly', 'money.expenses','money.verified'],
     clean: clean, share: share, validate: validate, read: read,
     commands: commands,
-    functions: { confirmStepCost: confirmStepCost }
+    functions: { confirmStepCost: confirmStepCost, spacePickPreview: spacePickPreview }
   });
 });

@@ -66,7 +66,8 @@
      estimates. A plan carries the lowest level that can read all of it, in `v`. Every new saved field raises
      FORMAT, and an engine that meets a plan above its own level changes nothing in it: it cannot know what it
      would be throwing away. It still reads what it understands and says the plan is newer (`newerPlan`). */
-  var FORMAT = 8; // 8: what an installed part keeps for her, under `ext` (1.8.0, the connected engine; approved by the founder on December 3, 2026).
+  var FORMAT = 9; // 9: a suite's laundry, sink and terms date, and follow-ups and replies kept per task and party (1.8.23, Build 116; docs/contracts/connected-engine.md, 15). Staging only until the founder approves it.
+  // 8: what an installed part keeps for her, under `ext` (1.8.0, the connected engine; approved by the founder on December 3, 2026).
   // 3: her approach on a service, and her collection (1.7.15). 4: her offerings (1.7.16). Both approved by the founder on December 1, 2026.
   // 5: optional upgrades on an offering, bundles, and "Done with menu" (1.7.22), asked for by the founder on December 2, 2026 (docs/contracts/my-menu.md, 8).
   // 6: what she says about her own product (1.7.24): its brand, type, description and her price (docs/contracts/my-menu.md, 9).
@@ -103,6 +104,8 @@
   function untouched(raw) { return JSON.parse(JSON.stringify(raw)); }
   var OWN_FIELDS = ['brand', 'brandName', 'category', 'tags', 'about', 'amount'];
   function level(p) {
+    var road = obj(obj(p.ext).roadmap);
+    if (p.spaces.some(function (sp) { return ['laundry', 'laundryRate', 'loadsPerMonth', 'sinkCost', 'termsOn'].some(function (f) { return own(sp, f); }); }) || own(road, 'callbacks') || own(road, 'replyLog')) return 9;
     if (p.ext && Object.keys(p.ext).length) return 8;
     if (p.offerings.some(function(o) { return o.seriesVisits || o.customExtras || own(o,"sharedExtras") || arr(o.upgrades).some(function(u){ return own(u,"minutes"); }); })) return 7;
     if (Object.keys(p.collect).some(function (id) { return OWN_FIELDS.some(function (f) { return own(p.collect[id], f); }); })) return 6;

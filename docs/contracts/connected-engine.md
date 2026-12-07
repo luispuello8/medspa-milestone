@@ -380,3 +380,15 @@ The founder said go on December 3 and approved the decisions in section 7 as pro
 - The Money messages for an unlocked or unpriced menu are constants in `engine/parts/visit.js`.
 
 **Try it without a screen:** `/engine-preview.html` on test shows every field for sample plans and wires every write to a button. It is a test bench, not a design, and it saves nothing.
+
+## 15. Follow-ups, replies and suite terms (Build 116, engine 1.8.23, plan format 9)
+
+The founder, December 6, reviewing PR 76: answer once; My Milestone owns the task; Today brings it back when action is due; Money reflects her confirmed financial choices; My Decision Log remembers what she learned and when.
+
+1. **One follow-up is one task and one party.** Key `<task id>` or `<task id>@<target>`. Suite A and Suite B are two follow-ups with two calendar events. A target is an id (`s1`, `ins:cmf`, `brand:circadia`, `need:hydro`), never her words.
+2. **Four records, never merged.** A week on her desk, a follow-up, a reply, completion. A reply closes its own follow-up and never completes the task.
+3. **Only the chosen suite reaches Money.** Unknown is never zero. Her own quote, payment or "not for me" wins and the difference is shown (`conflict`). Every number a suite supplies names the suite (`fromSpace`). Choosing a suite is previewed first (`G.spacePickPreview`).
+4. **Private by default.** Subjects, replies, terms summaries, suite names and notes stay on her device. The server copy has follow-up keys and dates. My Decision Log and its PDF are made on her device; the Blueprint she shares does not include them.
+5. **Saved data.** Plan format 9. Staging only until the founder approves it for the app.
+
+Fields, writes and wording: docs/contracts/engine-parts.md, section 3.11. Proof: tests/callback-log.test.mjs and tests/browser/callback-log.cjs.

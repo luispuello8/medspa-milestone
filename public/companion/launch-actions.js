@@ -6,7 +6,8 @@
     actions.insertAdjacentHTML('afterend','<p role="status" data-export-note></p>');
     const blob=()=>new File([window.MMBlueprintPdf.build(g,g.asOf)],'launch-blueprint.pdf',{type:'application/pdf'});
     const note=sheet.querySelector('[data-export-note]');
-    sheet.querySelector('[data-pdf-file]').onclick=()=>ui.host.saveFile(window.MMBlueprintPdf.build(g,g.asOf,ui.G.decisionLogPages(g)),'application/pdf','launch-blueprint.pdf');
+    // The Blueprint is the document she shares. My Decision Log (her suites, notes and replies) has its own PDF.
+    sheet.querySelector('[data-pdf-file]').onclick=()=>ui.host.saveFile(window.MMBlueprintPdf.build(g,g.asOf),'application/pdf','launch-blueprint.pdf');
     sheet.querySelector('[data-email-pdf]').onclick=async()=>{
       const file=blob();
       if(navigator.canShare?.({files:[file]})){

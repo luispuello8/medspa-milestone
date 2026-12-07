@@ -1,6 +1,6 @@
 # The engine's parts: what each one gives, and how to add one
 
-**December 6, 2026 · engine 1.8.23 · plan format 8.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
+**December 6, 2026 · engine 1.8.23 · plan format 9.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
 
 ## 1. The idea in five lines
 
@@ -275,7 +275,7 @@ The card, the preview, the PDF and an email all read this one model, so they can
 
 ### 3.9 `calendar`: her commitments as events
 
-**Reads:** `g.calendar`: `{ events[], count }`, each event `{ uid, ref, kind, date, end, title, note }`, kind `task`, `week`, `wait`, `renewal` or `opening`. `G.calendarFile(input)` is an `.ics` file of what is still ahead.
+**Reads:** `g.calendar`: `{ events[], count }`, each event `{ uid, ref, kind, date, end, title, note }`, kind `task`, `week`, `wait`, `renewal`, `opening` or `callback` (one per follow-up: task and party, uid `<task id>.<target>-callback`, or `<task id>-callback` for a follow-up kept before parties existed). `G.calendarFile(input)` is an `.ics` file of what is still ahead.
 
 Only what she committed to and facts with a date. A suggestion is never an event. One event per task for good: moving a date moves the same event. The file is a snapshot she adds herself: a screen may say "Calendar file saved", and may say "In Google Calendar" only after Google confirms an event, which is not built.
 
@@ -285,7 +285,7 @@ Only what she committed to and facts with a date. A suggestion is never an event
 
 It saves nothing and reads only the guide. `picks` are her opening treatments (her menu offerings, else the treatments she picked, else the service); a service or treatment marked Considering or For later is left out, and her saved notes stay. The questions follow her menu: a service that uses towels and linens (facials, peels, microneedling, body) asks once about the washer and dryer ("Can I use the washer and dryer for client towels? Is laundry included, billed per load, or billed monthly?"); a hydro facial on her menu asks about a sink and water, and only about water when her picked space already has a sink. A topic is asked in the earliest task that answers it: once `step:space-included` is done or carries her note, the landlord follow-up asks what still needs written confirmation instead of what the rent includes, and the lease review asks whether the lease records it (laundry and water included). The laundry question also stops once Money has her answer for `cost:laundry` (a quote, a payment, or not for her); a sourced estimate or her own allowance does not stop it. The tour lists, for each space she is comparing, the checks it does not meet yet and its monthly total when it has no rent. `related` carries her earlier notes forward (rent answer into the landlord follow-up and lease review). `next` is the first question, or empty.
 
-**Not built (a change to saved data, waiting on the founder):** an answer per suite (included in rent, costs extra, no on-site laundry, need to confirm) and a quote with its unit (per load, per month) with her expected loads. Until then a landlord answer is her note, and only an amount she confirms in Money changes her budget.
+**Built in Build 116 (plan format 9, staging only until the founder approves the saved-data change):** each suite keeps its laundry answer (`included`, `monthly`, `load`, `offsite`), its quoted rate, her expected loads a month, who covers the sink and the day she saved its terms. See section 3.11.
 
 ## 4. Screen by screen: what to read and what to call
 
@@ -399,7 +399,28 @@ The four roadmap tile records supply the displayed chapter number and short labe
 
 `G.calendarProfits(guide, {month, workdays, rates, edits})` (1.8.20, Build 111) projects one scenario onto a YYYY-MM calendar. Workdays use UTC weekday indices (Sunday is 0). An offering rate contains an integer count and a day, week or month period. The result includes exact working dates counted, projected whole visits per treatment, average day and week counts, sales, supplies, fixed bills and profit before taxes and owner pay. Missing costs remain explicit. Period selection only changes presentation. The existing Profits sandbox supplies starting counts and unit economics.
 
-G.scheduleCallback(plan, K, id, date, subject) records a callback separately from a due date or supplier lead time. G.logCallbackReply(plan, K, id, day, answer) resolves that callback and records a dated local reply. Task completion uses the task's existing completion path. Only callback dates and task IDs enter the shared snapshot. The private subject and reply log stay on the device.
-G.decisionLogPages(guide) derives the private decision-log preview and downloadable PDF from the same plan.
+### 3.11 Follow-ups, replies and suite terms (Build 116)
 
-G.recordSuiteTerms(plan, K, suiteId, values, day, summary) records the suite and its private decision history together. Existing manual Money entries and payments retain priority.
+One follow-up is one answer she is owed by one party. Its key is the task id, or `<task id>@<target>` when the task has more than one party: `step:space-landlord@s1` and `step:space-landlord@s2` are Suite A's and Suite B's callbacks and never touch each other. A target is a suite (`s1`), an insurer or broker (`ins:cmf`), a skincare brand she picked (`brand:circadia`) or a device on her menu (`need:hydro`). The roadmap part saves them in `plan.ext.roadmap` (`callbacks`, `replyLog`).
+
+| Field | Meaning |
+| --- | --- |
+| `item.canFollowUp` | Someone else owes her an answer on this task: a wait in knowledge, or a Space & Room, supplier-terms or device-terms task |
+| `item.targets[]` | Who she can ask, `{ id, label, picked? }`: her suites; the insurers and brokers for her role and that cover; the skincare brands she picked; the devices on her menu she does not own |
+| `item.credited[]` | What she already has, so it is not asked about |
+| `item.followUps[]` | `{ key, target, targetLabel, date, subject, overdue }`, soonest first. `item.followUp` is the first. Any follow-up makes the item `waiting` |
+| `roadmap.callbacks[]` | Every open follow-up, one row per party, soonest first, with `id`, `title`, `tile`, `tileLabel`, `due`, `week`. Today shows the first one that is due or overdue |
+| `roadmap.replyLog[]` | What she heard back, newest first: `{ id, target, targetLabel, on, answer, kind, title }`. `kind` is `reply` or `terms`. Never rewritten: a correction is a newer entry |
+
+| Write | What it does |
+| --- | --- |
+| `G.scheduleCallback(plan, K, taskId, date, subject, target)` | Sets or moves the follow-up for that task and party. Another target is another follow-up. It does not put the task on a week and does not complete it |
+| `G.clearCallback(plan, K, taskId, target)` | Takes one follow-up off without a reply. The others stay |
+| `G.logCallbackReply(plan, K, taskId, on, answer, target)` | Keeps what the person said and closes that one follow-up. The task stays open until she ticks it. A second tap with the same words is one reply |
+| `G.recordSuiteTerms(plan, K, suiteId, values, on, summary)` | Saves a suite's terms (`G.setSpace`) and a dated `terms` entry in her log. Nothing changes if the terms are the same |
+| `G.spacePickPreview(input, suiteId)` | What choosing that suite would change in Money, before she chooses: `{ space, rows[{ id, label, before, after, conflict }], monthlyBefore, monthlyAfter, changes }`. Saves nothing |
+| `G.decisionLogPages(guide)` | My Decision Log, in this order: current terms, still waiting to hear, decisions and replies by date (newest first, changes of mind included), task notes |
+
+**Money from a suite (ledger).** Only the suite she chose for opening reaches Money; a suite she is comparing changes nothing. Rent and laundry from that suite carry `fromSpace: { id, label, termsOn, rate?, loads? }`. Laundry: included is $0 quoted; a monthly fee is quoted; per load with her loads a month is rate × loads (her estimate, counted, with "est."); per load without loads, a monthly fee without a rate, and no laundry on site are unknown (`amount: null`, notes `loads-needed`, `laundry-rate-needed`, `offsite-laundry`), never zero. Her own quote, payment or "not for me" wins and is kept; when it differs from the suite the line carries `conflict: { space, spaceAmount, spaceNote, yours, yourEvidence, paid }` and the Money row says "Yours is kept. Suite B says $40". Money rows (profits) carry `fromSpace` (the suite id) and `conflict` (true or false), and their note names the suite.
+
+**Private.** `share` sends follow-up dates and keys only (a key holds ids, never a suite's name). Subjects, replies, terms summaries, suite names and notes stay on her device. My Decision Log is made on her device; its PDF is saved there; the emailed blueprint never includes it.

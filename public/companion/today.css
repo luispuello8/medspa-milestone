@@ -61,19 +61,32 @@ html[data-tab=today] .c-top > :not(#saved){display:none}
 .th-profile-list small {padding:3px 6px;border-radius:6px;font:600 11px system-ui;background:#e7eadf}
 .th-profile-list button:last-child small {background:#f2e1e4}
 
-.fu-card,.fu-week,.fu-road{border:1px solid #dfd4c6;border-radius:12px;background:#fffaf3}
+.fu-card{border:1px solid #dfd4c6;border-radius:12px;background:#fffaf3}
 .fu-card{padding:12px 15px}
+.fu-card.is-overdue{border-color:#c9a27e;background:#fff5ea}
 .fu-card header{display:flex;align-items:center;gap:6px;color:#63344b;font:600 15px var(--sans,sans-serif)}
 .fu-card header img{width:22px;height:22px;object-fit:contain}
 .fu-card h2{font:500 20px/1.18 var(--serif,Georgia);margin:7px 0 4px}
 .fu-card p,.fu-log p{font-size:14px;margin:5px 0 10px}
-.fu-week{display:grid;grid-template-columns:repeat(7,1fr);width:100%;padding:4px;cursor:pointer;color:#514549}
-.fu-week span{display:grid;align-content:start;justify-items:center;min-height:43px;font-size:10px;padding:3px;border-radius:6px}
-.fu-week span.current{background:#634052;color:white}
-.fu-week b{font-size:14px}
-.fu-road summary{padding:13px;cursor:pointer;font-size:14px}
 .fu-controls{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
 .fu-controls button{min-height:40px;border:1px solid #cbbcad;border-radius:8px;background:#fffbf5;color:#56384a;padding:6px 12px}
 .fu-log{border-top:1px solid #ded5ca;padding:7px 0}
 
-.th-home{grid-template-rows:none;grid-auto-rows:max-content}.fu-week[aria-label]{line-height:1.2}.fu-log p{overflow-wrap:anywhere}
+.th-home{grid-template-rows:none;grid-auto-rows:max-content}.fu-log p{overflow-wrap:anywhere}
+/* Follow-ups on a task: one row per party (Build 116). */
+.fu-block{margin:10px 0}
+.fu-row{border-top:1px solid #e6dccf;padding:8px 0 2px}
+.fu-row p{margin:0;font-size:14px;line-height:1.35}
+.fu-row small,.fu-credit{color:#6b5d62}
+.fu-row.is-overdue strong{color:#8a4a2c}
+.fu-who{font-size:14px;color:#56384a;margin:4px 0 10px;overflow-wrap:anywhere}
+.fu-chips,.cx-sheet fieldset.fu-chips{border:0;padding:0;margin:10px 0;min-width:0;display:flex;flex-wrap:wrap;gap:7px}
+.fu-chips legend{font-size:13px;color:#56384a;margin-bottom:6px;padding:0}
+.fu-chips label{position:relative}
+.fu-chips input{position:absolute;opacity:0;inset:0;margin:0}
+.fu-chips span{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border:1px solid #cbbcad;border-radius:999px;background:#fffbf5;color:#56384a;font-size:14px}
+.fu-chips input:checked+span{background:#634052;border-color:#634052;color:#fff}
+.fu-chips input:focus-visible+span{outline:2px solid #634052;outline-offset:2px}
+.fu-preview{border:1px solid #dfd4c6;border-radius:12px;background:#fffaf3;padding:10px 14px;margin:12px 0}
+.fu-preview h3{font:600 15px var(--sans,sans-serif);margin:0 0 6px}
+.fu-preview ul{margin:0;padding-left:18px}.fu-preview li{margin:6px 0;font-size:14px}.fu-preview p{font-size:13px;margin:8px 0 4px}

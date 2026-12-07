@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-04.guide.33",
+  "id": "2026-12-06.guide.34",
   "reviewBy": "2027-05-29",
   "moneyExamples": {
     "facial": {
@@ -1787,11 +1787,13 @@
         ]
       },
       "why": "You run the whole visit once before a client does.",
-      "tile": "digital",
-      "group": "rehearsal",
+      "tile": "space",
+      "group": "room",
       "phase": "opening-week",
       "after": [
-        "step:booking-test"
+        "step:booking-test",
+        "step:sup-receive",
+        "step:room-order"
       ]
     },
     {
@@ -1809,7 +1811,10 @@
       },
       "why": "A quiet first day lets you settle before the announcement.",
       "tile": "digital",
-      "phase": "opening-week"
+      "phase": "opening-week",
+      "after": [
+        "step:open-test"
+      ]
     },
     {
       "id": "step:open-announce",

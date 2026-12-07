@@ -165,21 +165,43 @@
     return tasks && Object.prototype.hasOwnProperty.call(tasks, id) ? tasks[id] : null;
   }
 
-  function decisionLogPages(g){
-    const spaces=g.spaces.items.map(s=>({label:(s.name||'Space '+s.id.slice(1))+(s.picked?' · Chosen':''),text:
-      [s.rent===null?'Rent still to confirm':'$'+s.rent+' per month',
-      s.laundry==='included'?'Laundry included in rent':s.laundry==='monthly'||s.laundry==='load'?'Laundry: '+(s.laundryRate===null?'rate pending':'$'+s.laundryRate+(s.laundry==='load'?' per load':' per month')):s.laundry==='offsite'?'No on-site laundry':'',
-      s.sinkCost==='landlord'?'Sink installation covered by landlord':s.sinkCost==='founder'?'Founder covers sink installation':s.sinkCost==='existing'?'Sink already installed':'',s.termsOn?'Saved '+s.termsOn:'',s.note].filter(Boolean).join(' · ')}));
-    const bills=g.money.verified.monthly.groups.flatMap(group=>group.lines).filter(l=>['quote','paid'].includes(l.evidence))
-      .map(l=>({label:l.label,text:'$'+l.amount+' · '+l.evidence}));
-    const unresolved=g.roadmap.callbacks.map(i=>({label:i.followUp.subject||i.title,text:'Follow up '+i.followUp.date+' · '+i.tileLabel}));
-    const notes=g.areas.flatMap(a=>a.steps.filter(s=>s.note).map(s=>({label:s.title,text:s.note})));
-    const history=g.roadmap.replyLog.slice().reverse().map(e=>({label:e.on+' · '+e.title,text:e.answer}));
-    const choices=g.areas.flatMap(a=>a.decisions.filter(d=>d.chosen).map(d=>({label:d.title,text:d.options.find(o=>o.id===d.chosen.option)?.label || d.chosen.other || 'Choice recorded'})));
-    return [['Current room and bills',spaces.concat(bills),'Room terms and confirmed bills will appear here.'],
-      ['Saved decisions',choices,'No choices recorded yet.'],['Open follow-ups',unresolved,'No callbacks scheduled.'],['Saved task notes',notes,'No notes saved yet.'],
-      ['Decision history',history,'Logged replies will appear here.']].map(([title,rows,empty],index)=>({
-        id:'decision-log-'+index,title,blocks:(rows.length?rows:[{label:'',text:empty}]).map(b=>({...b,type:'box'}))}));
+  /* My Decision Log: what is true now, what she is still waiting to hear, then what she decided and heard, by date.
+     G.decisionLogPages(guide) -> pages [{ id, title, blocks[{ label, text, type }] }], for the sheet and its PDF.
+     It is private: suite names, notes, follow-up subjects and replies are her own words. It is made on her device and
+     only ever saved there (the PDF she downloads); the emailed blueprint never includes it.
+     A corrected answer never replaces the earlier one here: both stay, each with its date. */
+  const DLOG_EVIDENCE = { quote: 'Quote', paid: 'Paid', allowance: 'Your estimate' };
+  function decisionLogPages(g) {
+    const usd = a => a === null || a === undefined ? '' : '$' + (Number.isInteger(a) ? a.toLocaleString('en-US') : Number(a).toFixed(2));
+    const day = d => d || '';
+    const spaces = ((g.spaces && g.spaces.items) || []).map((s, i) => ({ label: (s.name || 'Space ' + (i + 1)) + (s.picked ? ' · Chosen for opening' : ' · Comparing'), text: [
+      s.rent === null ? 'Rent still to confirm' : usd(s.rent) + ' per month',
+      s.laundry === 'included' ? 'Laundry included in rent' : s.laundry === 'monthly' ? 'Laundry ' + (s.laundryRate === null ? 'monthly fee still to confirm' : usd(s.laundryRate) + ' per month')
+        : s.laundry === 'load' ? 'Laundry ' + (s.laundryRate === null ? 'per load, rate still to confirm' : usd(s.laundryRate) + ' per load') + (s.loadsPerMonth === null ? ', loads a month still to estimate' : ', about ' + s.loadsPerMonth + ' loads a month') : s.laundry === 'offsite' ? 'No laundry on site' : 'Laundry still to confirm',
+      s.sinkCost === 'landlord' ? 'Landlord covers the sink' : s.sinkCost === 'founder' ? 'You cover the sink' : s.sinkCost === 'existing' ? 'Sink already installed' : '',
+      s.termsOn ? 'Terms saved ' + day(s.termsOn) : '', s.note].filter(Boolean).join(' · ') }));
+    // Bills: what someone quoted or she paid, and every number a suite supplies (an unknown one says so).
+    const bills = Object.keys(g.money.expenses || {}).map(id => g.money.expenses[id]).filter(l => l.evidence === 'quote' || l.evidence === 'paid' || l.fromSpace || l.conflict).map(l => ({ label: l.label, text: [
+      l.amount === null ? 'Amount still to confirm' : usd(l.amount) + (l.cadence === 'once' ? '' : ' a month') + (l.evidence === 'allowance' ? ' est.' : ''), DLOG_EVIDENCE[l.evidence] || '',
+      l.fromSpace ? 'from ' + l.fromSpace.label + (l.fromSpace.termsOn ? ', terms saved ' + l.fromSpace.termsOn : '') : '',
+      l.conflict ? l.conflict.space.label + ' says ' + (l.conflict.spaceAmount === null ? 'an amount still to confirm' : usd(l.conflict.spaceAmount)) + '. Yours is kept' : ''].filter(Boolean).join(' · ') }));
+    const waiting = g.roadmap.callbacks.map(cb => ({ label: (cb.subject || cb.title) + (cb.targetLabel ? ' · ' + cb.targetLabel : ''), text: (cb.overdue ? 'Overdue since ' : 'Follow up ') + day(cb.date) + ' · ' + cb.title }));
+    // Dated: every decision she made, every change of mind, every reply and every set of terms, newest first.
+    const decisions = Object.create(null); g.areas.forEach(a => a.decisions.forEach(d => { decisions[d.id] = d; }));
+    const optionLabel = (d, id) => { const o = (d.options || []).find(x => x.id === id); return o ? o.label : id || ''; };
+    const dated = [];
+    (g.log || []).filter(e => e.kind === 'decision' && decisions[e.id]).forEach((e, at) => dated.push({ on: e.on, at: at, label: e.on + ' · ' + decisions[e.id].title,
+      text: e.from ? 'Changed from ' + optionLabel(decisions[e.id], e.from) + ' to ' + optionLabel(decisions[e.id], e.to) : 'Chose ' + optionLabel(decisions[e.id], e.to) }));
+    Object.keys(decisions).forEach(id => { const d = decisions[id]; if (d.chosen && !(g.log || []).some(e => e.kind === 'decision' && e.id === id))
+      dated.push({ on: d.chosen.date || '', at: -1, label: (d.chosen.date ? d.chosen.date + ' · ' : '') + d.title, text: optionLabel(d, d.chosen.option) || d.chosen.other || 'Choice recorded' }); });
+    g.roadmap.replyLog.forEach(e => dated.push({ on: e.on, at: 1000 + e.at, label: e.on + ' · ' + e.title + (e.targetLabel ? ' · ' + e.targetLabel : ''), text: (e.kind === 'terms' ? 'Terms: ' : 'Reply: ') + e.answer }));
+    dated.sort((a, b) => (a.on < b.on ? 1 : a.on > b.on ? -1 : b.at - a.at));
+    const notes = g.areas.flatMap(a => a.steps.filter(s => s.note).map(s => ({ label: s.title, text: s.note })));
+    return [['Current terms', spaces.concat(bills), 'Suite terms and confirmed bills will appear here.'],
+      ['Still waiting to hear', waiting, 'Nothing you are waiting on.'],
+      ['Decisions and replies, by date', dated.map(x => ({ label: x.label, text: x.text })), 'Your choices and the replies you log will appear here, with their dates.'],
+      ['Task notes', notes, 'No notes saved yet.']].map(([title, rows, empty], index) => ({
+        id: 'decision-log-' + index, title: title, blocks: (rows.length ? rows : [{ label: '', text: empty }]).map(b => Object.assign({}, b, { type: 'box' })) }));
   }
 
   G.extend({

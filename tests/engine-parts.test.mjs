@@ -23,7 +23,7 @@ test('the engine has its parts, in the order of the list, and no two give the sa
   // A part reads only what parts before it gave.
   G.parts().forEach((p, at) => p.needs.forEach(n => assert.ok(PARTS.indexOf(n) < at, p.id + ' needs ' + n + ' before it')));
   assert.equal(G.VERSION, '1.8.23');
-  assert.equal(G.FORMAT, 8);
+  assert.equal(G.FORMAT, 9);
 });
 
 test('every part reads every kind of plan without failing: old plans, empty plans, and a finished menu', () => {
@@ -62,7 +62,7 @@ test('format 8: a plan keeps its level until a part keeps something, and goes ba
 
 test('a plan from a newer engine, or holding what an unknown part kept, is never rewritten', () => {
   const p = G.pinStep(begin(), K, 'step:biz-name', D);
-  const newer = Object.assign(clone(p), { v: 9, somethingNew: [1] });
+  const newer = Object.assign(clone(p), { v: G.FORMAT + 1, somethingNew: [1] });
   const foreign = Object.assign(clone(p), { ext: Object.assign({}, p.ext, { 'loyalty-club': { points: 40 } }) });
   for (const raw of [newer, foreign]) {
     assert.equal(G.newer(raw), true);

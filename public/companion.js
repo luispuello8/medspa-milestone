@@ -1712,6 +1712,7 @@
     attention: () => G.attention(engineInput()),
     fit: (need,product) => G.fit(engineInput(),need,product),
     preview: change => G.preview(engineInput(),change),
+    spacePickPreview: id => G.spacePickPreview ? G.spacePickPreview(engineInput(), id) : null,
     relief: () => G.relief(engineInput()),
     revision: () => JSON.stringify([state.guide, today(), real ? readPlan()?.work?.guide : null]),
     canWrite: () => !outdated(),

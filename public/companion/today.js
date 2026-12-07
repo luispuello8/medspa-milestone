@@ -84,16 +84,19 @@
     return '<p class="th-tip">Tap Share → Add to Home Screen. <button data-cx="dismissInstall" aria-label="Dismiss home screen tip">Dismiss</button></p>';
   }
   ui.actions.dismissInstall=()=>{ui.host.keep('install:dismissed',true);ui.host.refresh()};
+  // A follow-up that is due or overdue comes back on Today, as the exact question to the exact party, and opens the
+  // same task. Nothing due: Today is the approved layout, unchanged (status, staircase, this week).
+  function dueFollowUp(g){
+    const due=g.roadmap.callbacks.filter(c=>c.date<=g.asOf);
+    if(!due.length)return {html:'',item:null};
+    const c=due[0], more=due.length-1;
+    return {item:{id:c.id},html:'<section class="fu-card'+(c.overdue?' is-overdue':'')+'"><header><img src="/images/ember/attention.webp" alt="">'+(c.overdue?'Follow-up overdue':'Follow up today')+'</header>'+
+      '<h2>'+esc(c.subject || c.title)+'</h2><p>'+esc([c.targetLabel,c.title].filter(Boolean).join(' · '))+'</p><p>'+esc(c.tileLabel)+' · '+(c.overdue?'Due ':'')+esc(ui.date(c.date))+'</p>'+
+      '<div class="fu-controls">'+ui.button('Log reply','callbackReply',c.key,'primary')+ui.button('Copy follow-up','callbackCopy',c.key)+'<button type="button" class="cx-button" data-act="week-item" data-v="'+esc(c.id)+'">Open task</button></div>'+
+      (more?'<p><small>'+more+' more follow-up'+(more>1?'s':'')+' due. They are on each task.</small></p>':'')+'</section>'};
+  }
   ui.today = (g,greeting) => {
-    const due=g.roadmap.callbacks.find(i=>i.followUp.date<=g.asOf);
-    const week=Array.from({length:7},(_,n)=>{
-      const date=ui.G.addDays(g.desk.weekOf,n), active=date===g.asOf;
-      const event=g.calendar.events.some(e=>e.date===date && e.kind==='callback');
-      return '<span class="'+(active?'current':'')+'">'+['M','T','W','T','F','S','S'][n]+'<b>'+Number(date.slice(-2))+'</b>'+(event?'•':'')+'</span>';
-    }).join('');
-    const saved=due && (g.room?.tasks[due.id]?.note || '');
-    const focus=due?'<section class="fu-card"><header><img src="/images/ember/attention.webp" alt="Ember">Follow up</header><h2>'+esc(due.followUp.subject || due.title)+'</h2>'+(saved?'<p>'+esc(saved)+'</p>':'')+'<p>'+esc(due.tileLabel)+' · '+esc(ui.date(due.followUp.date))+'</p>'+ui.button('Log reply','callbackReply',due.id,'primary')+ui.button('Copy follow-up','callbackCopy',due.id)+'</section>':'';
-    return '<div class="th-home">'+statusStrip(g,greeting)+focus+'<button class="fu-week" data-act="week-calendar" aria-label="Open calendar dates">'+week+'</button>'+schedule(g,due)+
-      '<details class="fu-road"><summary>'+esc(g.homeJourney.lit)+' of 7 candles lit · Your launch journey</summary>'+staircase(g)+'</details>'+installTip(g)+'</div>';
+    const due=dueFollowUp(g);
+    return '<div class="th-home">'+statusStrip(g,greeting)+staircase(g)+due.html+schedule(g,due.item)+installTip(g)+'</div>';
   };
 })(window.MMConnected);

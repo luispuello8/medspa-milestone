@@ -291,16 +291,32 @@
 
     /* The kinds of cost every practice meets. Hers when she has said, a sourced estimate when the library has one,
        otherwise "needed" for the few that are core and nothing at all for the rest (she can add those). */
-    const picked = t.arr(t.obj(guide.spaces).items).find(sp => sp.picked) || null, sim = t.obj(c.input.sim);
+    const spaceItems = t.arr(t.obj(guide.spaces).items), picked = spaceItems.find(sp => sp.picked) || null, sim = t.obj(c.input.sim);
+    /* Only the suite she chose for opening reaches Money. A suite she is comparing changes nothing here; the preview
+       (G.spacePickPreview) shows what choosing it would change. Every number a suite supplies says which suite it
+       came from (`fromSpace`), so a Money row can be traced back to her terms and the day she saved them. */
+    const spaceTag = sp => ({ id: sp.id, label: sp.name || 'Space ' + (spaceItems.indexOf(sp) + 1), termsOn: sp.termsOn || '' });
+    const fromSpace = (sp, id) => {
+      if (!sp) return null;
+      const tag = spaceTag(sp);
+      if (id === 'cost:rent' && typeof sp.rent === 'number') return { amount: sp.rent, evidence: 'quote', note: 'from-chosen-space', perMonth: true, fromSpace: tag };
+      if (id !== 'cost:laundry') return null;
+      if (sp.laundry === 'included') return { amount: 0, evidence: 'quote', note: 'included-in-rent', perMonth: true, fromSpace: tag };
+      if (sp.laundry === 'monthly') return sp.laundryRate != null ? { amount: sp.laundryRate, evidence: 'quote', note: 'from-chosen-space', perMonth: true, fromSpace: tag }
+        : { amount: null, evidence: 'needed', note: 'laundry-rate-needed', fromSpace: tag };
+      // Per load: the rate is the landlord's, the number of loads is hers. Without both it is unknown, never zero.
+      if (sp.laundry === 'load') return sp.laundryRate != null && sp.loadsPerMonth != null
+        ? { amount: t.cents(sp.laundryRate * sp.loadsPerMonth), evidence: 'allowance', note: 'estimated-from-loads', perMonth: true, fromSpace: Object.assign(tag, { rate: sp.laundryRate, loads: sp.loadsPerMonth }) }
+        : { amount: null, evidence: 'needed', note: sp.laundryRate != null ? 'loads-needed' : 'laundry-rate-needed', fromSpace: Object.assign(tag, { rate: sp.laundryRate }) };
+      // No laundry at the suite: towels go out to a linen service or home with her. Its cost is hers to add.
+      if (sp.laundry === 'offsite') return { amount: null, evidence: 'needed', note: 'offsite-laundry', fromSpace: tag };
+      return null;
+    };
     const bridged = id => {
       // Numbers she already gave elsewhere in the app stand until she writes one here, so she is never asked twice.
       // Each of these is an amount a month, whatever the bill's own rhythm is: `perMonth` says so.
-      if (id === 'cost:rent' && picked && typeof picked.rent === 'number') return { amount: picked.rent, evidence: 'quote', note: 'from-chosen-space', perMonth: true };
-      if(id==='cost:laundry' && picked){
-        if(picked.laundry==='included')return {amount:0,evidence:'quote',note:'included-in-rent',perMonth:true};
-        if(picked.laundry==='monthly' && picked.laundryRate!=null)return {amount:picked.laundryRate,evidence:'quote',note:'from-chosen-space',perMonth:true};
-        if(picked.laundry==='load' && picked.laundryRate!=null && picked.loadsPerMonth!=null)return {amount:Math.round(picked.laundryRate*100)*picked.loadsPerMonth/100,evidence:'allowance',note:'estimated-from-loads',perMonth:true};
-      }
+      const fromSuite = fromSpace(picked, id);
+      if (fromSuite) return fromSuite;
       const key = id === 'cost:rent' ? 'rent' : id === 'cost:insurance' ? 'insurance' : id === 'cost:other-monthly' ? 'other' : '';
       const value = key ? t.amount(sim[key]) : null;
       return value !== null && value > 0 ? { amount: value, evidence: 'allowance', note: 'from-earlier-entry', perMonth: true } : null;
@@ -319,6 +335,13 @@
       const base = { id: def.id, need: '', cost: def.id, label: def.title, from: def.from || 'milestone', cadence: once ? 'once' : 'monthly', tasks: t.arr(def.tasks).slice(), services: [], refundable: def.refundable === true, job: def.job || '' };
       const line = entryLine(base, entry, fallback, t, asOf), perMonth = line.perMonth === true;
       delete line.perMonth;
+      /* Her own quote, payment or "not for me" wins over the suite's number, and is kept. When the two differ, the row
+         says so (`conflict`) instead of choosing quietly. */
+      const suite = fallback && fallback.fromSpace ? fallback : null;
+      if (suite && entry && line.fromSpace === undefined) {
+        const yours = line.evidence;
+        if (line.amount !== suite.amount || yours === 'paid' || yours === 'skipped') line.conflict = { space: suite.fromSpace, spaceAmount: suite.amount, spaceNote: suite.note, yours: line.amount, yourEvidence: yours, paid: line.paid };
+      }
       if (once) { setupLines.push(line); return; }
       // An annual bill is shown per month, and keeps what it is billed at. A number she gave per month is already one.
       line.ring = def.ring; line.per = def.cadence === 'annual' ? 'year' : 'month'; line.billed = line.amount;
@@ -407,6 +430,8 @@
         }
       }
       if (line.evidence==='owned'||line.evidence==='skipped') line.amount=null;
+      // The landlord's per-load rate times the loads she expects: a quoted rate and her own number, so it counts, as hers.
+      else if (line.note==='estimated-from-loads' && line.fromSpace) {}
       else if (line.evidence==='allowance'||(line.evidence==='listed'&&(!line.source||!line.sourceUrl||!line.checkedOn||line.stale))) {
         line.amount=null;line.evidence='needed';
       }
@@ -534,12 +559,31 @@
     return G.normalize(raw);
   }
 
+  /* What choosing a suite for opening would change in Money, before she chooses it:
+     G.spacePickPreview(input, spaceId) -> { space, rows[{ id, label, before, after, conflict }], monthlyBefore,
+     monthlyAfter, changes }. `before` and `after` are { amount, evidence, note }; an unknown amount stays null. It
+     builds the plan twice (as it is, and with that suite chosen) and saves nothing. */
+  const PREVIEW_COSTS = ['cost:rent', 'cost:laundry'];
+  function spacePickPreview(input, spaceId) {
+    const inp = input || {}, progress = inp.progress || G.begin({}, inp.asOf);
+    const now = G.build(inp), sp = ((now.spaces && now.spaces.items) || []).find(x => x.id === spaceId);
+    if (!sp) return null;
+    const next = G.build(Object.assign({}, inp, { progress: G.setSpace(progress, spaceId, { picked: true }) }));
+    const pick = (g, id) => { const l = g.money.expenses[id]; return l ? { amount: l.amount, evidence: l.evidence, note: l.note || '' } : { amount: null, evidence: 'none', note: '' }; };
+    const rows = PREVIEW_COSTS.map(id => {
+      const after = next.money.expenses[id] || null;
+      return { id: id, label: after ? after.label : id, before: pick(now, id), after: pick(next, id), conflict: after && after.conflict ? after.conflict : null };
+    }).filter(r => r.before.amount !== r.after.amount || r.before.evidence !== r.after.evidence || r.before.note !== r.after.note || r.conflict);
+    return { space: { id: sp.id, label: sp.name || 'Space ' + (now.spaces.items.indexOf(sp) + 1), picked: sp.picked }, rows: rows,
+      monthlyBefore: now.money.monthly.total, monthlyAfter: next.money.monthly.total, changes: rows.length > 0 };
+  }
+
   G.extend({
     id: 'ledger',
     gives: ['money.setup', 'money.monthly', 'money.expenses','money.verified'],
     clean: clean, share: share, validate: validate, read: read,
     commands: commands,
-    functions: { confirmStepCost: confirmStepCost }
+    functions: { confirmStepCost: confirmStepCost, spacePickPreview: spacePickPreview }
   });
 });
 
@@ -1013,6 +1057,20 @@
      waits: { '<item id>': { startedOn, toldDays } }
      dates: { '<item id>': '<date>' }             a date she chose for a decision or a requirement (a step keeps its
                                                   date where it always has, in plan.steps)
+     callbacks: { '<item id>' or '<item id>@<target>': { date, subject } }
+                                                  an answer she is owed, and the day she will chase it. One per task and
+                                                  party: Suite A and Suite B are two callbacks. Since FORMAT 9
+     replyLog: [{ id, target, on, answer, kind }] what she heard back, in order, never rewritten. kind 'terms' is a
+                                                  suite's terms she saved. Since FORMAT 9. Stays on her device (share)
+
+   FOLLOW-UPS ON AN ITEM
+     canFollowUp       the task waits on someone's answer: a wait in knowledge, or one of FOLLOW_UP
+     targets[]         who she can ask, { id, label }: her suites, the insurers for that cover, the skincare brands she
+                       picked, the devices on her menu she does not own yet
+     credited[]        what she already has, so it is not asked about (a device she owns)
+     followUps[]       { key, target, targetLabel, date, subject, overdue }, soonest first. followUp: the first
+     Scheduling ("+ This week"), a follow-up, a reply and completion are four separate records. A reply closes its
+     own follow-up only; the task is complete when she ticks it, as before.
 
    To extend: a new tile, group or phase is one line in guide.json `connect.roadmap`. A step's tile, why, usual
    order and wait are fields on the step in guide.json. A requirement joins the roadmap by getting a `tile`. */
@@ -1029,6 +1087,18 @@
   const MAX_WEEKS = 26, MAX_PER_WEEK = 12, MAX_TOLD_DAYS = 730;
   const COPY = ['waitTag', 'whyWait', 'whyBefore', 'headsUp', 'waitingOn', 'planning', 'reachable', 'tightOne', 'tightMany', 'past', 'told', 'afterOpening'];
   const NUMBER_WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+
+  /* Follow-ups. One follow-up is one open question to one party: a task, and (when there is more than one party to
+     ask) which one. Its key is the task id, or "<task id>@<target>": 'step:space-landlord@s1' and
+     'step:space-landlord@s2' are two callbacks that never touch each other. A target is a suite ('s1'), an insurer
+     ('ins:cmf'), a supplier ('brand:circadia') or a device ('need:hydro'); `targets` on an item lists hers. */
+  const TARGET = /^[A-Za-z0-9:_-]{1,40}$/;
+  const FOLLOW_UP = ['step:space-included', 'step:space-landlord', 'step:space-review', 'step:space-zoning', 'step:sup-terms', 'step:room-device'];
+  const MAX_CALLBACKS = 200, MAX_REPLIES = 250;
+  const keyOf = (id, target) => target ? id + '@' + target : id;
+  const splitKey = key => { const at = String(key).indexOf('@'); return at < 0 ? { id: String(key), target: '' } : { id: key.slice(0, at), target: key.slice(at + 1) }; };
+  const goodKey = key => { const k = splitKey(key); return ITEM_ID.test(k.id) && (!k.target || TARGET.test(k.target)); };
+  const goodTarget = target => target === undefined || target === null || target === '' || (typeof target === 'string' && TARGET.test(target));
 
   const config = (k, t) => t.obj(t.obj(k.connect).roadmap);
   const fill = (text, values) => String(text || '').replace(/\{([a-z]+)\}/g, (_, key) => values[key] === undefined ? '' : String(values[key]));
@@ -1050,15 +1120,20 @@
       if (Object.keys(kept).length) waits[id] = kept;
     });
     Object.keys(t.obj(r.dates)).slice(0, 80).forEach(id => { if (/^(dec|comp):/.test(id) && ITEM_ID.test(id) && t.isDate(r.dates[id])) dates[id] = r.dates[id]; });
+    // Follow-ups: { '<task id>' or '<task id>@<target>': { date, subject } }. The subject is her own words.
     const callbacks = {};
-    for (const [id,value] of Object.entries(t.obj(r.callbacks)).slice(0,200)) {
-      if (!ITEM_ID.test(id) || !t.isDate(value?.date)) continue;
-      callbacks[id]={date:value.date, subject:t.words(value.subject,120)};
-    }
-    if (Object.keys(callbacks).length) out.callbacks=callbacks;
-    const history=t.arr(r.replyLog).filter(e=>ITEM_ID.test(e?.id) && t.isDate(e.on) && t.words(e.answer,300))
-      .slice(-250).map(e=>({id:e.id,on:e.on,answer:t.words(e.answer,300)}));
-    if(history.length) out.replyLog=history;
+    Object.keys(t.obj(r.callbacks)).slice(0, MAX_CALLBACKS).forEach(key => {
+      const value = t.obj(r.callbacks[key]);
+      if (!goodKey(key) || !t.isDate(value.date)) return;
+      const kept = { date: value.date }, subject = t.words(value.subject, 120);
+      if (subject) kept.subject = subject;
+      callbacks[key] = kept;
+    });
+    if (Object.keys(callbacks).length) out.callbacks = callbacks;
+    // What she heard back, in the order she heard it. Never rewritten: a correction is a new, later entry.
+    const history = t.arr(r.replyLog).filter(e => e && ITEM_ID.test(e.id) && t.isDate(e.on) && t.words(e.answer, 300) && goodTarget(e.target))
+      .slice(-MAX_REPLIES).map(e => { const x = { id: e.id, on: e.on, answer: t.words(e.answer, 300) }; if (e.target) x.target = e.target; if (e.kind === 'terms') x.kind = 'terms'; return x; });
+    if (history.length) out.replyLog = history;
     if (Object.keys(desk).length) out.desk = desk;
     if (Object.keys(waits).length) out.waits = waits;
     if (Object.keys(dates).length) out.dates = dates;
@@ -1146,6 +1221,29 @@
     const areaAt = Object.create(null); t.arr(guide.areas).forEach((a, i) => { areaAt[a.id] = i; });
     const blockerArea = (t.arr(k.areas).find(a => a.blocker && a.blocker === c.answers.blocker) || {}).id || '';
 
+    /* Who she can ask, for the tasks with more than one party: from her suites, her opening menu and her profile.
+       Something she already owns is credited, not asked about. */
+    const targetsFor = id => {
+      if (/^step:space-/.test(id)) return t.arr(t.obj(guide.spaces).items).map((sp, i) => ({ id: sp.id, label: sp.name || 'Space ' + (i + 1), picked: !!sp.picked }));
+      if (/^comp:.*-liability$/.test(id)) {
+        // The insurers and brokers for her role (guide.insurers is already chosen by her profile), for this cover.
+        const kinds = id === 'comp:pro-liability' ? ['professional_liability', 'membership_with_insurance', 'both', 'broker'] : ['both', 'broker'];
+        const kindOf = Object.create(null); t.arr(k.insurers).forEach(x => { if (x) kindOf[x.id] = x.kind; });
+        const hers = t.arr(guide.insurers).filter(x => x && TARGET.test(x.id)), fit = hers.filter(x => kinds.indexOf(kindOf[x.id]) >= 0);
+        return (fit.length ? fit : hers).map(x => ({ id: x.id, label: x.name + (kindOf[x.id] === 'broker' ? ' (broker)' : '') }));
+      }
+      if (id === 'step:sup-apply' || id === 'step:sup-terms') {
+        const picked = Object.create(null);
+        Object.keys(t.obj(progress.prefer)).forEach(key => t.arr(progress.prefer[key].brands).forEach(b => { picked[b] = true; }));
+        return t.arr(k.brands).filter(b => b && picked[b.id] && b.kind === 'skincare' && TARGET.test(b.id)).map(b => ({ id: b.id, label: b.name }));
+      }
+      if (id === 'step:room-device') return t.arr(t.obj(guide.shop).needs).filter(n => n.group === 'devices' && ['owned', 'received', 'dropped'].indexOf(n.state) < 0)
+        .map(n => ({ id: 'need:' + n.id, label: n.title }));
+      return [];
+    };
+    const credited = id => id !== 'step:room-device' ? [] : t.arr(t.obj(guide.shop).needs).filter(n => n.group === 'devices' && (n.state === 'owned' || n.state === 'received')).map(n => n.title);
+    const savedCallbacks = Object.keys(t.obj(slice.callbacks)).map(key => Object.assign({ key: key }, splitKey(key), slice.callbacks[key]));
+
     /* The fields every kind of item shares. `def` is its knowledge record; `base` is what differs by kind. */
     const items = [], byId = Object.create(null);
     const add = (def, base) => {
@@ -1169,12 +1267,22 @@
           expectedBy: startedOn && toldDays ? t.addDays(startedOn, toldDays) : '', label: fill(copy.waitingOn, { party: lower(def.wait.party) }) };
         if (item.state === 'open' && item.wait.state === 'waiting') item.state = 'waiting';
       }
-      item.canFollowUp=!!def.wait || ['step:space-included','step:space-landlord','step:space-review','step:space-zoning','step:sup-terms'].includes(item.id);
-      const callback=slice.callbacks?.[item.id];
-      if(callback && item.canFollowUp && !item.done && item.state!=='skipped') {
-        item.followUp=callback;
-        item.wait=Object.assign({},item.wait,{state:'waiting',label:'Waiting for a reply'});
-        item.state='waiting';
+      /* Follow-ups on this task, one per party she is waiting on, earliest first. `followUp` is the earliest. A
+         follow-up records an answer she is owed; it is not a week on her desk and it does not complete anything. */
+      item.canFollowUp = !!def.wait || FOLLOW_UP.indexOf(item.id) >= 0;
+      item.targets = item.canFollowUp ? targetsFor(item.id) : [];
+      item.credited = item.canFollowUp ? credited(item.id) : [];
+      item.followUps = []; item.followUp = null;
+      if (item.canFollowUp && !item.done && item.state !== 'skipped') {
+        item.followUps = savedCallbacks.filter(cb => cb.id === item.id).map(cb => {
+          const to = item.targets.find(x => x.id === cb.target);
+          return { key: cb.key, target: cb.target, targetLabel: to ? to.label : '', date: cb.date, subject: cb.subject || '', overdue: cb.date < asOf };
+        }).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.key < b.key ? -1 : 1));
+        if (item.followUps.length) {
+          item.followUp = item.followUps[0];
+          item.wait = Object.assign({}, item.wait, { state: 'waiting', label: item.followUps.length > 1 ? 'Waiting for ' + item.followUps.length + ' replies' : 'Waiting for a reply' });
+          item.state = 'waiting';
+        }
       }
       items.push(item); byId[item.id] = item;
     };
@@ -1273,8 +1381,15 @@
     guide.roadmap = { items: items, counts: all, complete: all.total > 0 && all.open === 0, empty: all.total === 0,
       phases: t.arr(cfg.phases).map(p => { const list = items.filter(i => i.phase === p.id); return Object.assign({ id: p.id, label: p.label, items: show(list) }, count(list)); }),
       waiting: items.filter(i => i.state === 'waiting').map(i => i.id) };
-    guide.roadmap.callbacks=items.filter(i=>i.followUp).sort((a,b)=>a.followUp.date.localeCompare(b.followUp.date));
-    guide.roadmap.replyLog=t.arr(slice.replyLog).map(e=>({...e,title:byId[e.id]?.title || (stepDef[e.id]||compDef[e.id]||decDef[e.id])?.title || e.id}));
+    /* Every open follow-up, one row per party, soonest first: what Today brings back when it is due. A row carries
+       the task's id and its own key, so a tap lands on the same record. */
+    guide.roadmap.callbacks = [];
+    items.forEach(i => i.followUps.forEach(f => guide.roadmap.callbacks.push(Object.assign({ id: i.id, title: i.title, tile: i.tile, tileLabel: i.tileLabel, due: i.due, week: i.week }, f))));
+    guide.roadmap.callbacks.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.key < b.key ? -1 : 1));
+    /* What she heard back, newest first, with the task's title and the party's name. */
+    const nameOf = (id, target) => { const it = byId[id]; const to = it && t.arr(it.targets).find(x => x.id === target); return to ? to.label : ''; };
+    guide.roadmap.replyLog = t.arr(slice.replyLog).map((e, at) => Object.assign({ at: at, target: '', kind: 'reply' }, e, { title: (byId[e.id] || stepDef[e.id] || compDef[e.id] || decDef[e.id] || {}).title || e.id, targetLabel: nameOf(e.id, e.target) }))
+      .sort((a, b) => (a.on < b.on ? 1 : a.on > b.on ? -1 : b.at - a.at));
     guide.recommended = ranked;
     guide.completedSteps = items.filter(i => i.done).sort((a, b) => (a.completedOn < b.completedOn ? 1 : a.completedOn > b.completedOn ? -1 : 0));
 
@@ -1311,24 +1426,51 @@
     /* Put one item on a week of her desk: G.pinStep(plan, K, itemId, weekOf). `weekOf` is any day of that week.
        An empty week takes it off her desk; the item stays on her roadmap. A pin is a plan, never a lock, and it does
        not start a wait. */
-    scheduleCallback(ctx,id,date,subject) {
-      if(!known(ctx,id) || !ctx.tools.isDate(date))return;
-      (ctx.slice.callbacks ||= {})[id]={date,subject:ctx.tools.words(subject,120)};
+    /* A follow-up: G.scheduleCallback(plan, K, taskId, date, subject, target). The same task and target again
+       moves that one follow-up; another target is another follow-up. `target` is optional. */
+    scheduleCallback(ctx, id, date, subject, target) {
+      const t = ctx.tools;
+      if (!known(ctx, id) || !t.isDate(date) || !goodTarget(target) || (FOLLOW_UP.indexOf(id) < 0 && !t.arr(ctx.knowledge.steps).concat(t.arr(ctx.knowledge.compliance)).some(x => x.id === id && x.wait))) return;
+      const callbacks = ctx.slice.callbacks || (ctx.slice.callbacks = {}), key = keyOf(id, target);
+      if (!callbacks[key] && Object.keys(callbacks).length >= MAX_CALLBACKS) return;
+      const kept = { date: date }, words = t.words(subject, 120);
+      if (words) kept.subject = words;
+      callbacks[key] = kept;
     },
-    recordSuiteTerms(ctx,suiteId,values,on,summary) {
-      if(!/^s[1-4]$/.test(suiteId) || !ctx.tools.isDate(on))return;
-      const next=G.setSpace(ctx.plan,suiteId,values);
-      if(!next.spaces.some(s=>s.id===suiteId))return;
-      if(JSON.stringify(next.spaces)===JSON.stringify(ctx.plan.spaces))return;
-      ctx.plan.spaces=next.spaces;
-      (ctx.slice.replyLog ||= []).push({id:'step:space-included',on,answer:ctx.tools.words(summary,300)});
+    /* Take one follow-up off without a reply (she no longer needs that answer). The others stay. */
+    clearCallback(ctx, id, target) {
+      if (!ctx.slice.callbacks || !goodTarget(target)) return;
+      delete ctx.slice.callbacks[keyOf(id, target)];
+      if (!Object.keys(ctx.slice.callbacks).length) delete ctx.slice.callbacks;
     },
-    logCallbackReply(ctx,id,on,answer) {
-      if(!known(ctx,id) || !ctx.slice.callbacks?.[id] || !ctx.tools.isDate(on))return;
-      const text=ctx.tools.words(answer,300);
-      if(!text)return;
-      (ctx.slice.replyLog ||= []).push({id,on,answer:text});
-      delete ctx.slice.callbacks[id];
+    /* What the person said: G.logCallbackReply(plan, K, taskId, on, answer, target). It closes that one follow-up
+       and keeps the answer in her log. It does not complete the task: that stays her tick. */
+    logCallbackReply(ctx, id, on, answer, target) {
+      const t = ctx.tools, key = keyOf(id, target);
+      if (!known(ctx, id) || !goodTarget(target) || !t.isDate(on)) return;
+      const text = t.words(answer, 300);
+      if (!text) return;
+      const entry = { id: id, on: on, answer: text };
+      if (target) entry.target = target;
+      const log = ctx.slice.replyLog || (ctx.slice.replyLog = []);
+      // A second tap on Save is not a second reply.
+      const last = log.filter(e => e.id === id && (e.target || '') === (target || '')).pop();
+      if (!last || last.on !== on || last.answer !== text) { log.push(entry); if (log.length > MAX_REPLIES) log.splice(0, log.length - MAX_REPLIES); }
+      if (ctx.slice.callbacks) { delete ctx.slice.callbacks[key]; if (!Object.keys(ctx.slice.callbacks).length) delete ctx.slice.callbacks; }
+    },
+    /* A suite's terms as the landlord gave them: G.recordSuiteTerms(plan, K, suiteId, values, on, summary). Saved on
+       the suite (G.setSpace) and dated in her log. Saving the same terms twice changes nothing. */
+    recordSuiteTerms(ctx, suiteId, values, on, summary) {
+      const t = ctx.tools;
+      if (!/^s[1-4]$/.test(suiteId) || !t.isDate(on)) return;
+      const next = G.setSpace(ctx.plan, suiteId, values);
+      if (!next.spaces.some(s => s.id === suiteId)) return;
+      if (JSON.stringify(next.spaces) === JSON.stringify(ctx.plan.spaces)) return;
+      ctx.plan.spaces = next.spaces;
+      const text = t.words(summary, 300);
+      if (!text) return;
+      const log = ctx.slice.replyLog || (ctx.slice.replyLog = []);
+      log.push({ id: 'step:space-included', on: on, answer: text, target: suiteId, kind: 'terms' }); if (log.length > MAX_REPLIES) log.splice(0, log.length - MAX_REPLIES);
     },
     pinStep(ctx, id, weekOf) {
       const t = ctx.tools, desk = ctx.slice.desk || (ctx.slice.desk = {});
@@ -1384,8 +1526,14 @@
     needs: ['ledger'],
     gives: ['roadmap', 'tiles', 'recommended', 'completedSteps', 'feasibility'],
     share(slice) {
-      const shared={...slice}; delete shared.replyLog;
-      if(shared.callbacks) shared.callbacks=Object.fromEntries(Object.entries(shared.callbacks).map(([id,c])=>[id,{date:c.date}]));
+      // What leaves her device: the dates of her follow-ups, never what she asked, who she asked or what they said.
+      // The key stays: a target is an id ('s1', 'ins:cmf'), never a suite's name, so the same follow-ups come back.
+      const shared = Object.assign({}, slice); delete shared.replyLog;
+      if (shared.callbacks) {
+        const dates = {};
+        Object.keys(shared.callbacks).forEach(key => { dates[key] = { date: shared.callbacks[key].date }; });
+        shared.callbacks = dates;
+      }
       return shared;
     },
     clean: clean, validate: validate, read: read, commands: commands
@@ -1483,12 +1631,25 @@
       else if (est) { status = 'estimate'; amount = est.amount; source = { label: est.label || '', url: est.sourceUrl || '', checkedOn: est.checkedOn || '', note: est.note || '' }; }
       else status = 'missing';
       if (pane === 'setup' && line.from === 'services' && status !== 'owned') note = 'First time purchase';
+      // A number from the suite she chose says which suite, and when she saved its terms. Her own amount, when it
+      // differs, is kept and the suite's is named beside it.
+      const sp = line.fromSpace || (line.conflict && line.conflict.space) || null;
+      if (sp) {
+        const usd = a => '$' + (Number.isInteger(a) ? a.toLocaleString('en-US') : Number(a).toFixed(2));
+        note = line.conflict ? 'Yours is kept. ' + sp.label + ' says ' + (line.conflict.spaceAmount === null ? 'an amount still to confirm' : line.conflict.spaceNote === 'included-in-rent' ? 'included in rent' : usd(line.conflict.spaceAmount))
+          : line.note === 'included-in-rent' ? 'Included in rent at ' + sp.label
+          : line.note === 'estimated-from-loads' ? sp.label + ': ' + usd(sp.rate) + ' a load × ' + sp.loads + ' loads'
+          : line.note === 'loads-needed' ? sp.label + ' bills ' + usd(sp.rate) + ' a load. Add your loads a month'
+          : line.note === 'laundry-rate-needed' ? 'Ask ' + sp.label + ' for the laundry rate'
+          : line.note === 'offsite-laundry' ? 'No laundry at ' + sp.label + '. Add your linen cost'
+          : 'From ' + sp.label + (sp.termsOn ? ', terms saved ' + sp.termsOn : '');
+      }
       const n = line.need ? needs.get(line.need) : null;
       // A machine one treatment on her menu brings is needed for that treatment, not for every treatment of its service.
       const forMenu = n && n.viaMenu ? offeringName.get(n.menuOffering) || '' : '';
       return { id: line.id, label: line.label, amount: amount, billed: billed, status: status, evidence: evidence, note: note, source: source, cadence: line.cadence, need: line.need || '', ownable: ownable(line, status), ownedFrom: ownedFrom(line, status),
         per: line.per || '', neededFor: forMenu ? [forMenu] : t.arr(neededFor[line.id]).slice(), addable: !!line.addable,
-        remaining: line.partialPayment ? line.remaining : null, item: itemOf(line, n, status, pane) };
+        remaining: line.partialPayment ? line.remaining : null, item: itemOf(line, n, status, pane), fromSpace: sp ? sp.id : '', conflict: !!line.conflict };
     }
     /* What a line is, for its picture and its words (Build 103). Read from the need; nothing is decided here. */
     function itemOf(line, n, status, pane) {
@@ -2468,6 +2629,7 @@
        'wait'      the day someone told her a wait would end ("Check on: ..."), from the days SHE entered
        'renewal'   something on file that renews
        'opening'   her opening day
+       'callback'  a follow-up she set: the day she will chase an answer, one event per task and party
 
    ONE EVENT PER TASK, FOR GOOD
      An event's `uid` is made from the task's id and nothing else, so moving a date moves the same event in her
@@ -2496,7 +2658,9 @@
     const add = (uid, ref, kind, date, title, note, end) => events.push({ uid: uid.replace(/[^A-Za-z0-9:.-]/g, '') + HOST, ref: ref, kind: kind, date: date, end: end || date, title: title, note: note || '' });
     t.arr(t.obj(guide.roadmap).items).forEach(i => {
       if (i.state !== 'open' && i.state !== 'waiting') return;
-      if (i.followUp) add(i.id+'-callback',i.id,'callback',i.followUp.date,'Follow up: '+i.title,'');
+      // One event per follow-up, for good: its uid is the task and the party, so Suite B's callback is never
+      // Suite A's event moved. A follow-up kept before parties existed keeps the uid it had.
+      t.arr(i.followUps).forEach(f => add((f.target ? i.id + '.' + f.target : i.id) + '-callback', i.id, 'callback', f.date, 'Follow up: ' + i.title + (f.targetLabel ? ' · ' + f.targetLabel : ''), f.subject));
       if (i.due) add(i.id, i.id, 'task', i.due, i.title, i.state === 'waiting' ? i.wait.label : i.how);
       else if (i.week) add(i.id, i.id, 'week', i.week, 'This week: ' + i.title, i.state === 'waiting' ? i.wait.label : i.how, t.addDays(i.week, 6));
       if (i.wait && i.wait.expectedBy) add(i.id + '-wait', i.id, 'wait', i.wait.expectedBy, 'Check on: ' + i.title, i.wait.label);
@@ -3043,21 +3207,43 @@
     return tasks && Object.prototype.hasOwnProperty.call(tasks, id) ? tasks[id] : null;
   }
 
-  function decisionLogPages(g){
-    const spaces=g.spaces.items.map(s=>({label:(s.name||'Space '+s.id.slice(1))+(s.picked?' · Chosen':''),text:
-      [s.rent===null?'Rent still to confirm':'$'+s.rent+' per month',
-      s.laundry==='included'?'Laundry included in rent':s.laundry==='monthly'||s.laundry==='load'?'Laundry: '+(s.laundryRate===null?'rate pending':'$'+s.laundryRate+(s.laundry==='load'?' per load':' per month')):s.laundry==='offsite'?'No on-site laundry':'',
-      s.sinkCost==='landlord'?'Sink installation covered by landlord':s.sinkCost==='founder'?'Founder covers sink installation':s.sinkCost==='existing'?'Sink already installed':'',s.termsOn?'Saved '+s.termsOn:'',s.note].filter(Boolean).join(' · ')}));
-    const bills=g.money.verified.monthly.groups.flatMap(group=>group.lines).filter(l=>['quote','paid'].includes(l.evidence))
-      .map(l=>({label:l.label,text:'$'+l.amount+' · '+l.evidence}));
-    const unresolved=g.roadmap.callbacks.map(i=>({label:i.followUp.subject||i.title,text:'Follow up '+i.followUp.date+' · '+i.tileLabel}));
-    const notes=g.areas.flatMap(a=>a.steps.filter(s=>s.note).map(s=>({label:s.title,text:s.note})));
-    const history=g.roadmap.replyLog.slice().reverse().map(e=>({label:e.on+' · '+e.title,text:e.answer}));
-    const choices=g.areas.flatMap(a=>a.decisions.filter(d=>d.chosen).map(d=>({label:d.title,text:d.options.find(o=>o.id===d.chosen.option)?.label || d.chosen.other || 'Choice recorded'})));
-    return [['Current room and bills',spaces.concat(bills),'Room terms and confirmed bills will appear here.'],
-      ['Saved decisions',choices,'No choices recorded yet.'],['Open follow-ups',unresolved,'No callbacks scheduled.'],['Saved task notes',notes,'No notes saved yet.'],
-      ['Decision history',history,'Logged replies will appear here.']].map(([title,rows,empty],index)=>({
-        id:'decision-log-'+index,title,blocks:(rows.length?rows:[{label:'',text:empty}]).map(b=>({...b,type:'box'}))}));
+  /* My Decision Log: what is true now, what she is still waiting to hear, then what she decided and heard, by date.
+     G.decisionLogPages(guide) -> pages [{ id, title, blocks[{ label, text, type }] }], for the sheet and its PDF.
+     It is private: suite names, notes, follow-up subjects and replies are her own words. It is made on her device and
+     only ever saved there (the PDF she downloads); the emailed blueprint never includes it.
+     A corrected answer never replaces the earlier one here: both stay, each with its date. */
+  const DLOG_EVIDENCE = { quote: 'Quote', paid: 'Paid', allowance: 'Your estimate' };
+  function decisionLogPages(g) {
+    const usd = a => a === null || a === undefined ? '' : '$' + (Number.isInteger(a) ? a.toLocaleString('en-US') : Number(a).toFixed(2));
+    const day = d => d || '';
+    const spaces = ((g.spaces && g.spaces.items) || []).map((s, i) => ({ label: (s.name || 'Space ' + (i + 1)) + (s.picked ? ' · Chosen for opening' : ' · Comparing'), text: [
+      s.rent === null ? 'Rent still to confirm' : usd(s.rent) + ' per month',
+      s.laundry === 'included' ? 'Laundry included in rent' : s.laundry === 'monthly' ? 'Laundry ' + (s.laundryRate === null ? 'monthly fee still to confirm' : usd(s.laundryRate) + ' per month')
+        : s.laundry === 'load' ? 'Laundry ' + (s.laundryRate === null ? 'per load, rate still to confirm' : usd(s.laundryRate) + ' per load') + (s.loadsPerMonth === null ? ', loads a month still to estimate' : ', about ' + s.loadsPerMonth + ' loads a month') : s.laundry === 'offsite' ? 'No laundry on site' : 'Laundry still to confirm',
+      s.sinkCost === 'landlord' ? 'Landlord covers the sink' : s.sinkCost === 'founder' ? 'You cover the sink' : s.sinkCost === 'existing' ? 'Sink already installed' : '',
+      s.termsOn ? 'Terms saved ' + day(s.termsOn) : '', s.note].filter(Boolean).join(' · ') }));
+    // Bills: what someone quoted or she paid, and every number a suite supplies (an unknown one says so).
+    const bills = Object.keys(g.money.expenses || {}).map(id => g.money.expenses[id]).filter(l => l.evidence === 'quote' || l.evidence === 'paid' || l.fromSpace || l.conflict).map(l => ({ label: l.label, text: [
+      l.amount === null ? 'Amount still to confirm' : usd(l.amount) + (l.cadence === 'once' ? '' : ' a month') + (l.evidence === 'allowance' ? ' est.' : ''), DLOG_EVIDENCE[l.evidence] || '',
+      l.fromSpace ? 'from ' + l.fromSpace.label + (l.fromSpace.termsOn ? ', terms saved ' + l.fromSpace.termsOn : '') : '',
+      l.conflict ? l.conflict.space.label + ' says ' + (l.conflict.spaceAmount === null ? 'an amount still to confirm' : usd(l.conflict.spaceAmount)) + '. Yours is kept' : ''].filter(Boolean).join(' · ') }));
+    const waiting = g.roadmap.callbacks.map(cb => ({ label: (cb.subject || cb.title) + (cb.targetLabel ? ' · ' + cb.targetLabel : ''), text: (cb.overdue ? 'Overdue since ' : 'Follow up ') + day(cb.date) + ' · ' + cb.title }));
+    // Dated: every decision she made, every change of mind, every reply and every set of terms, newest first.
+    const decisions = Object.create(null); g.areas.forEach(a => a.decisions.forEach(d => { decisions[d.id] = d; }));
+    const optionLabel = (d, id) => { const o = (d.options || []).find(x => x.id === id); return o ? o.label : id || ''; };
+    const dated = [];
+    (g.log || []).filter(e => e.kind === 'decision' && decisions[e.id]).forEach((e, at) => dated.push({ on: e.on, at: at, label: e.on + ' · ' + decisions[e.id].title,
+      text: e.from ? 'Changed from ' + optionLabel(decisions[e.id], e.from) + ' to ' + optionLabel(decisions[e.id], e.to) : 'Chose ' + optionLabel(decisions[e.id], e.to) }));
+    Object.keys(decisions).forEach(id => { const d = decisions[id]; if (d.chosen && !(g.log || []).some(e => e.kind === 'decision' && e.id === id))
+      dated.push({ on: d.chosen.date || '', at: -1, label: (d.chosen.date ? d.chosen.date + ' · ' : '') + d.title, text: optionLabel(d, d.chosen.option) || d.chosen.other || 'Choice recorded' }); });
+    g.roadmap.replyLog.forEach(e => dated.push({ on: e.on, at: 1000 + e.at, label: e.on + ' · ' + e.title + (e.targetLabel ? ' · ' + e.targetLabel : ''), text: (e.kind === 'terms' ? 'Terms: ' : 'Reply: ') + e.answer }));
+    dated.sort((a, b) => (a.on < b.on ? 1 : a.on > b.on ? -1 : b.at - a.at));
+    const notes = g.areas.flatMap(a => a.steps.filter(s => s.note).map(s => ({ label: s.title, text: s.note })));
+    return [['Current terms', spaces.concat(bills), 'Suite terms and confirmed bills will appear here.'],
+      ['Still waiting to hear', waiting, 'Nothing you are waiting on.'],
+      ['Decisions and replies, by date', dated.map(x => ({ label: x.label, text: x.text })), 'Your choices and the replies you log will appear here, with their dates.'],
+      ['Task notes', notes, 'No notes saved yet.']].map(([title, rows, empty], index) => ({
+        id: 'decision-log-' + index, title: title, blocks: (rows.length ? rows : [{ label: '', text: empty }]).map(b => Object.assign({}, b, { type: 'box' })) }));
   }
 
   G.extend({

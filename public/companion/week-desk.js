@@ -39,7 +39,8 @@
     const esc=host.esc, write=host.canWrite(), pinned=item.week===g.desk.weekOf;
     const chips=guide.picks.map(p=>'<span class="rg-chip">'+(p.image?.src?.startsWith('/images/')?'<img alt="" src="'+esc(p.image.src)+'">':'')+esc(p.name)+'</span>').join('');
     const links=Object.values(g.money.expenses).filter(l=>l.tasks?.includes(item.id) || (item.id==='step:space-included' && l.id==='cost:laundry'));
-    const replies=g.roadmap.replyLog.filter(r=>r.id===item.id).map(r=>({label:'Reply · '+r.on,note:r.answer}));
+    // What she heard back on this task, newest first, with who said it. A correction is a newer entry; both stay.
+    const replies=g.roadmap.replyLog.filter(r=>r.id===item.id).map(r=>({label:(r.kind==='terms'?'Terms':'Reply')+(r.targetLabel?' · '+r.targetLabel:'')+' · '+r.on,note:r.answer}));
     const related=guide.related.concat(replies).map(r=>'<p><strong>'+esc(r.label)+'</strong><br>'+esc(r.note)+'</p>').join('');
     const live=open(item), canAct=write && live;
     const sheet=host.openSheet(item.title,'<section class="wd-sheet rg-sheet"><header><small>'+esc(item.tileLabel)+'</small><button type="button" data-act="close" aria-label="Close">×</button></header><h2>'+esc(item.title)+'</h2>'+
