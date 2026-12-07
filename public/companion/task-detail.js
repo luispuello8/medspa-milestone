@@ -60,10 +60,15 @@
     const party=item.targets.find(t=>t.id===target)?.label;
     const questions=ui.G.hasMilestoneQuestions(id)?ui.answerList(g,id,target):'';
     const others=(guide?.related||[]).filter(r=>!item.costRefs.some(cost=>cost.label===r.label)).map(r=>fact(r.label,r.note)).join('');
-    const action=record?'Edit record':item.kind==='decision'?'Review decision':item.done?'Review task':'Work on this task';
+    const action=record?'Edit record':item.kind==='decision'?(item.done?'Review decision':'Make this decision'):item.done?'Review task':'Work on this task';
+    // The sheet reads in one order (Claude, Build 137): its title, one quiet line of where and what kind, what to do,
+    // why, her saved details under small labels, then one filled button.
+    const why=item.whyFirst||item.why||'';
+    const meta=[item.tileLabel,...(safe?.serviceNames||[]),party,item.kind==='decision'?'A decision to make':item.kind==='paperwork'?'A record to keep':'',item.minutes?'About '+item.minutes+' min':''].filter(Boolean);
     if(id==='step:space-included')return ui.rentEditor(g,item,target)+'<details class="task-section"><summary>Suite terms and task options</summary>'+ui.taskMoney(item)+button('Review suite terms','logAnswers',id+'@'+(target||g.room.suites.find(s=>s.state==='chosen')?.id||''))+'<button class="cx-button" data-task-options>Task options</button></details>';
-    return '<div class="task-tags">'+tags([item.tileLabel,...(safe?.serviceNames||[]),party].filter(Boolean))+'</div>'+
-      (item.id!=='step:space-included' && item.how?'<p class="task-intro">'+esc(item.how)+'</p>':'')+
+    return '<p class="task-meta">'+meta.map(esc).join(' · ')+'</p>'+
+      (item.how?'<p class="task-intro">'+esc(item.how)+'</p>':'')+
+      (!item.done && item.state!=='skipped' && why && why!==item.how?'<p class="task-why"><b>'+(item.whyFirst && item.whyFirst!==item.why?'Why now':'Why it matters')+'</b> '+esc(why)+'</p>':'')+
       block('From your plan',saved.join('')+others)+
       (questions?block('Your questions',questions):'')+
       ui.taskMoney(item)+
@@ -111,7 +116,8 @@
         const updated=ui.G.milestoneItem(ui.guide(),id);
         if(!updated || previous.done===updated.done)return;
         const next=ui.taskDetail(id,party);
-        next?.querySelector('[data-task-record]')?.insertAdjacentHTML('afterbegin',ui.payoffCard([updated.title+' is complete.',ui.guide().roadmap.counts.open+' required steps left in your opening plan.']));
+        const left=ui.guide().roadmap.counts.open;
+        next?.querySelector('[data-task-record]')?.insertAdjacentHTML('afterbegin',ui.payoffCard([updated.title+' is complete.',left+' '+(left===1?'step':'steps')+' left in your opening plan.']));
       });
       if(item.kind==='paperwork')return ui.editSafetyRecord(id);
       if(ui.G.milestoneItem(ui.guide(),id)?.done)return window.MMWeekDesk.detail(ui.host,id,true,party);

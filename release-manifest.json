@@ -16,6 +16,36 @@
   },
   "builds": [
     {
+      "build": 137,
+      "date": "2026-12-07",
+      "by": "Claude",
+      "title": "Inside a milestone, the page reads in one order",
+      "review": "founder",
+      "engine": "1.8.34",
+      "guide": "2026-12-07.guide.39",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Open a milestone in My Milestone and its own name is the title of the page, with how many steps are left under it.",
+        "Your next step sits in one box: the step, what to do in a sentence, why it comes now, and one button, Open this step.",
+        "The steps that follow are quieter rows under three small labels: Also ready now, Waiting on a reply, and Later. Each Later step says which step it comes after.",
+        "The two dropdowns are gone. Tap a step to open it. Tap All milestones to choose another milestone.",
+        "A step sheet reads in the same order: its title, one quiet line, what to do, why, then one filled button.",
+        "One set of text sizes and two typefaces across My Milestone. Counts now read \"9 steps left\" everywhere."
+      ],
+      "known": [
+        "The \"+ This week\" button no longer sits on every row. This week and Add to Today are in a step, under Task options.",
+        "The row of treatment pictures at the top of a milestone is gone from this view. It still shows inside the steps it explains.",
+        "The page a step opens into (the decision or the form itself) still has its older look, and a decision still uses a dropdown for the choice. That is the next piece.",
+        "Nothing new is saved. The engine and the saved-plan format are unchanged from Build 136."
+      ],
+      "toTest": [
+        "My Milestone, tap Business & Insurance. In one glance you can say which milestone you are in, what your next step is, and what to tap.",
+        "Scroll down: the rows under Later say which step each one comes after.",
+        "Tap a row. The sheet shows the title, what to do, and one filled button.",
+        "Tap All milestones and open Space & Room. Your suites and Stage your room sit under your next step."
+      ]
+    },
+    {
       "build": 136,
       "date": "2026-12-07",
       "by": "Claude",

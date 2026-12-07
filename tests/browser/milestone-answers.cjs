@@ -20,16 +20,18 @@ async function walk(browser,width,f) {
   });
   const openTask=async id=>{
     await page.locator('nav [data-v=milestone]').click();
-    // Build 134: "Open a task" lives inside a chapter, so open the task's chapter first.
+    // Build 137: no dropdowns. Open the task's milestone, then tap the step (a finished one sits under Done).
     const tile=await page.evaluate(id=>MMConnected.G.milestoneItem(MMCompanionHost.guide(),id).tile,id);
     if(!tile){
       // A practice record that belongs to no chapter (her own license) opens from the Service Safety side.
       await page.locator('[data-cx=pane][data-id=safety]').click();
       await page.locator('#stage [data-cx=safetyItem][data-id="'+id+'"]').first().click();
     } else {
-      if(await page.locator('[data-ms-chapter]').count())await page.locator('[data-ms-chapter]').selectOption(tile);
-      else await page.locator('[data-cx=tile][data-id="'+tile+'"]').click();
-      await page.locator('[data-ms-task]').first().selectOption(id);
+      if(await page.locator('.mt-chapter').count())await page.locator('.mt-chapter .cx-back[data-cx=tile]').click();
+      await page.locator('[data-cx=tile][data-id="'+tile+'"]').click();
+      const step=page.locator('.mt-chapter [data-act=week-item][data-v="'+id+'"]').first();
+      if(!await step.isVisible())await page.locator('.mt-done summary').click();
+      await step.click();
     }
     await page.locator('[data-mq-task="'+id+'"]').waitFor();
   };

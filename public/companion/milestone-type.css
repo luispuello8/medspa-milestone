@@ -1,0 +1,65 @@
+/* My Milestone reads in one order (Claude, Build 137).
+   Five levels of text, used the same way on the milestone list, inside a milestone and on a task sheet:
+
+     1  label   where she is, or what a group is     Inter 700, 11.5px, capitals, rose
+     2  title   the milestone or the step            Playfair Display 500, 30px page / 23px step
+     3  lead    what to do, in a sentence            Inter 400, 16px, ink
+     4  body    why, and the rows that follow        Inter 14 to 15px
+     5  note    time, kind, state                    Inter 13px, muted
+
+   One filled button on each view. Two typefaces only: Playfair Display for titles, Inter for everything else.
+   This file loads last so these levels win over the older per-screen rules. */
+
+.cx-page .mt-chapter .mt-kicker,
+.cx-page .le-next > .mt-kicker,
+.cx-page .le-next > small,
+.cx-page .mt-chapter h3.cx-sub,
+.task-record .task-section > h3 {
+  display: block; margin: 0;
+  font: 700 11.5px/1.3 Inter, Arial, sans-serif; letter-spacing: .09em; text-transform: uppercase; color: #7f4453;
+}
+
+/* Inside a milestone: the page is the milestone, so it sits on the page, not in a box. */
+.cx-page .mt-chapter { background: none; border: 0; box-shadow: none; padding: 0; margin: 0 0 13px; }
+.mt-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
+.mt-chapter .mt-top .cx-back { display: inline-block; margin: 0; padding: 8px 0; min-height: 44px; font: 600 13px/1.2 Inter, Arial, sans-serif; }
+.mt-chapter .mt-top .mt-focus { text-decoration: none; color: #695d56; }
+.mt-chapter .mt-top .le-focus { font: 600 13px/1.2 Inter, Arial, sans-serif; color: #436044; }
+.mt-head { margin: 0 0 20px; }
+.cx-page .mt-head h1 { margin: 6px 0 6px; font-size: 30px; line-height: 1.12; color: #30251f; }
+.mt-chapter .mt-meta, .mt-chapter .mt-step .mt-meta { margin: 0; font: 400 13px/1.45 Inter, Arial, sans-serif; color: #695d56; }
+.mt-head progress { display: block; width: 100%; height: 6px; margin-top: 12px; border: 0; border-radius: 99px; overflow: hidden; appearance: none; -webkit-appearance: none; background: #ebe4d9; }
+.mt-head progress::-webkit-progress-bar { background: #ebe4d9; border-radius: 99px; }
+.mt-head progress::-webkit-progress-value { background: #6f9a7c; border-radius: 99px; }
+.mt-head progress::-moz-progress-bar { background: #6f9a7c; border-radius: 99px; }
+
+/* Her one next step: the only box, the only filled button. */
+.cx-page .le-next { padding: 20px; margin: 0 0 22px; border: 1px solid #e3dacf; border-radius: 18px; background: #fffdf9; box-shadow: 0 6px 22px #3a201010; }
+.cx-page .le-next h2 { margin: 6px 0 10px; font-size: 23px; line-height: 1.2; color: #30251f; }
+.cx-page .le-next > p, .mt-chapter .mt-step .mt-lead { margin: 0 0 12px; font: 400 16px/1.5 Inter, Arial, sans-serif; color: #30251f; }
+.mt-chapter .mt-step .mt-why, .task-record .task-why { margin: 0 0 12px; font: 400 14px/1.5 Inter, Arial, sans-serif; color: #5d5049; }
+.mt-step .mt-why b, .task-record .task-why b { display: block; font-weight: 600; font-size: 13px; color: #30251f; }
+.cx-page .le-next > .cx-button.primary { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: 16px; border-radius: 12px; font-size: 15px; font-weight: 600; }
+.cx-page .le-next .le-actions .cx-button, .cx-page .le-next .le-actions .wd-button { min-height: 44px; }
+
+/* What follows: quieter rows. The title is the step, the line under it says when or how long. */
+.cx-page .mt-chapter h3.cx-sub { margin: 26px 0 4px; }
+.mt-chapter .cx-row { border-bottom: 1px solid #e9e1d6; }
+.mt-chapter .mt-group .cx-row:last-child { border-bottom: 0; }
+.mt-chapter .cx-row-main { min-height: 56px; padding: 11px 0; gap: 12px; }
+.mt-chapter .cx-row-text strong { font: 600 15px/1.35 Inter, Arial, sans-serif; color: #30251f; }
+.mt-chapter .cx-row-text small { display: block; margin-top: 2px; font: 400 13px/1.4 Inter, Arial, sans-serif; color: #695d56; }
+.mt-chapter .mt-later .cx-row-text strong, .mt-chapter .mt-done .cx-row-text strong { font-weight: 500; color: #4d413b; }
+.mt-go { flex: none; font-size: 20px; line-height: 1; color: #a39187; }
+.mt-chapter .mt-done { margin-top: 22px; border-top: 1px solid #e9e1d6; }
+.cx-page .mt-chapter .mt-done summary { min-height: 48px; padding: 14px 0; font: 600 14px/1.3 Inter, Arial, sans-serif; color: #562b40; }
+.mt-chapter .sr-card, .mt-chapter .oi-staging { margin-bottom: 14px; }
+
+/* The task sheet, in the same order: title, one quiet line, what to do, why, her details, one filled button. */
+.cx-sheet:has(> .task-record) > .cx-sheet-head h2 { font-family: "Playfair Display", Georgia, serif; font-size: 23px; line-height: 1.18; }
+.task-record .task-meta { margin: 0 0 12px; font: 400 13px/1.45 Inter, Arial, sans-serif; color: #695d56; }
+.task-record .task-intro { margin: 0 0 12px; font: 400 16px/1.5 Inter, Arial, sans-serif; color: #30251f; }
+.task-record .task-section > h3 { margin: 0 0 8px; }
+.task-record > h3 { font-family: "Playfair Display", Georgia, serif; font-weight: 500; }
+.task-record .task-actions { margin-top: 18px; }
+.task-record .task-actions .cx-button.primary { min-height: 48px; border-radius: 12px; font-size: 15px; font-weight: 600; text-align: center; }

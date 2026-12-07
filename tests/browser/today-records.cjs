@@ -37,10 +37,9 @@ async function check(browser, width, f) {
     for(const chapter of ['business','digital','vendors']){
       await page.locator('[data-cx=tile][data-id="'+chapter+'"]').click();
       assert.equal(await tiles.count(),0);
-      if(chapter==='business'){
-        await page.locator('[data-ms-chapter]').selectOption('digital');
-        assert.equal(await page.locator('[data-ms-chapter]').inputValue(),'digital');
-      }
+      // Build 137: no dropdowns inside a milestone; its own name is the page title.
+      assert.equal(await page.locator('.mt-chapter select').count(),0);
+      assert.equal((await page.locator('.mt-chapter h1').innerText()).trim(),await page.evaluate(id=>MMCompanionHost.guide().tiles.find(t=>t.id===id).label,chapter));
       assert(await page.locator('.cx-list .cx-row-main').count()>0);
       if(chapter==='vendors'){
         const step=page.locator('.cx-list [data-act=week-item][data-v^="step:"]').first();
@@ -55,7 +54,7 @@ async function check(browser, width, f) {
         // The step sits on top of its task sheet: close both.
         for(let i=0;i<3 && await page.locator('.c-layer.is-open').count();i++){await page.locator('.c-layer.is-open').last().locator('button.c-x, .cx-close').first().click();await page.waitForTimeout(400);}
       }
-      await page.locator('.cx-back').click();
+      await page.locator('.cx-back[data-cx=tile]').click();
     }
     if(shots && width===375)await page.screenshot({path:path.join(shots,'my-milestone.png')});
     await page.locator('[data-cx=tile][data-id=space]').click();

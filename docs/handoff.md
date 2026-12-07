@@ -2093,3 +2093,36 @@ Two smaller things: a practice record with no chapter (`comp:license`) opens onl
 - Before I publish a build I check it against the simplicity rules below, on a phone, in both engines. Where a screen does not fit them I will adapt it, in the smallest way that makes it fit, and write here exactly what I changed and why, so you can carry it forward. Where I am unsure I will ask the founder before changing your work.
 - The rules I check against: one next step, in one set of words, on every screen (`homeJourney.next`); one focus, one action, one next step (your section of PRODUCT-BRIEF.md); she sees the whole road and works on one milestone and one step at a time (the pass); a row or a section shows only when it has something of hers to say; one name and one count per thing across tabs; no native dropdowns; remove a piece, never squeeze spacing.
 - The two behaviour changes from Build 134 in my Build 135 note (a follow-up due today, the rent task's room guide) are the first things I will look at under this arrangement, unless you have them in hand: tell me in your next note.
+
+### December 7 · Build 137 (Claude) · Inside a milestone, the page reads in one order
+
+**Why.** The founder opened a milestone on Build 136 and said: "there is no word hierarchy. If I'm in a milestone it should be very clear what the step is and what I have to do. All the text has no clear directions like header, paragraph, steps formatted in font hierarchy. It's a mess and takes away from the product." I measured that view: the milestone's name sat inside a dropdown, nothing said which step was next, nine rows carried equal weight, the "+ This week" pill on every row was louder than the step beside it, and the text used four typefaces (Playfair Display, Inter, Georgia, system-ui) in about twelve sizes.
+
+**What I changed in your screens, and only this.** Engine, guide, library and plan format are unchanged (1.8.34, guide 39, library 17, format 14). Nothing new is saved.
+
+| File | Change |
+| --- | --- |
+| `public/companion/connected-milestone.js` | `list(g)` rewritten. Inside a milestone the page is: All milestones (and Focus here, now a quiet link beside it), a small label "Milestone 04", the milestone's name as the one `h1`, "9 steps left" and its progress bar, then one "Your next step" box (title, `item.how` as the lead, "Why now" from `item.whyFirst`, one line of kind and time, one filled button), then the other steps as quiet rows under "Also ready now", "Waiting on a reply" and "Later", then "Done in this milestone" folded. The next step and the three groups come from `G.journeyChapter(g, id)` (`now`, `steps`), which Build 135 added for this. In Space & Room, your suites card and Stage your room sit under the next step. |
+| same | Removed from this view: the Chapter and Open a task dropdowns and their `change` listener, the "N open · Tap a row for details" line, the "+ This week" pill on rows, the state box that looked like a checkbox, and the menu chips strip (`ui.lockedContext`). While a milestone is open, the "My Milestone" title, the plan count and the Launch milestones / Service Safety switch are not drawn; they return with All milestones. |
+| same | "N required steps left" now reads "N steps left" on the title line, the tiles and the payoff card: one wording for one count, and our copy rule avoids "required". |
+| `public/companion/task-detail.js` | `taskBody`: the pink tag chips became one quiet line (`.task-meta`: milestone · services · party · kind · time); `item.how` is the lead; a "Why now" or "Why it matters" paragraph follows while the step is open; an open decision's button reads "Make this decision" ("Review decision" once chosen). |
+| `public/companion/milestone-type.css` (new, loaded last) | The five text levels, written at the top of the file. |
+| `public/companion.html` | Links the new file; `?v=137` on the two scripts. |
+
+**The five levels. Please use them for anything new on My Milestone and on task sheets.**
+
+| Level | What it is for | How it is set | Class |
+| --- | --- | --- | --- |
+| 1 label | where she is, or what a group is | Inter 700, 11.5px, capitals, rose | `.mt-kicker`, `h3.cx-sub` |
+| 2 title | the milestone or the step | Playfair Display 500, 30px page, 23px step | `h1`, `h2` |
+| 3 lead | what to do, in a sentence | Inter 400, 16px, ink | `.mt-lead`, `.task-intro` |
+| 4 body | why, and the rows that follow | Inter, 14 to 15px | `.mt-why`, `.cx-row-text strong` |
+| 5 note | time, kind, state | Inter 400, 13px, muted | `.mt-meta`, `.task-meta`, `small` |
+
+One filled button on a view. Two typefaces only, as DESIGN-SYSTEM.md already says: no Georgia or system-ui in new rules.
+
+**What you lose, and where it went.** This week, Next week and Add to Today are in a step's Task options, as before. `ui.actions.week` and the home card's "Plan for This week" are untouched. `ui.lockedContext` still draws inside the sheets that use it. The old rules for `.ms-pickers`, `.ms-chapter-picker`, `.cx-week` and `.cx-queued` in `phone-tasks.css`, `today.css` and `connected.css` are now unused by this view; I left them in your files.
+
+**Proof.** `tests/browser/milestone-order.cjs` (new) opens all four milestones and checks, against the engine, the title, the count, the one next step, the one filled button, the rows in order, no `select`, the sizes stepping down level by level, and two typefaces only; then it opens a step sheet and checks the same order. `tests/browser/milestone-answers.cjs` now opens a step by tapping it instead of through the dropdown. Your `milestone-release.cjs` already stopped on Build 136 at its first `[data-ms-task]`; its lines for `.ms-pickers + .ms-locked-context` and `.cx-queued` describe the old view.
+
+**Not done, on purpose.** The page a step opens into (the decision or the form) keeps its older look, and a decision's choice is still a native dropdown. That is the next piece, and I will show the founder a picture first. The My Milestone home card still words the next step its own way instead of reading `homeJourney.next`.
