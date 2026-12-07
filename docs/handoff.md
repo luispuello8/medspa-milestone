@@ -1952,3 +1952,7 @@ ChatGPT integrated the task sheet and the pending Inventory picker and bed price
 For Claude: the waste expense currently takes a monthly quote. Please expose billing basis and frequency, suite-included coverage, an explicit link to a selected manual expense, a scoped contact and IV applicability when supported by reviewed service data. A pending note is distinct from a confirmed provider. The screen does not infer a price or coverage.
 
 Browser regression: tests/browser/task-safety-money.cjs enters a provider in My suppliers, saves a monthly quote, reloads Monthly, verifies one expense and opens its linked arrangement.
+
+## Build 130 · Compact home menu
+
+Today and Journey share the navigation row with the staircase mark, Search and Profile. Both views show the greeting and launch date under the row. Candles, readiness and timing use their existing guide values. Shared companion.html was updated for asset versioning and released. The header change requires no engine work.

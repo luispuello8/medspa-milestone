@@ -1,5 +1,5 @@
 // Build 121: Today in its final layout (the founder's picture and calendar addendum, December 7).
-//  1. The order on a phone: greeting and launch date, Today | Candle Journey n/7, Ember's sentence, one card,
+//  1. The order on a phone: Today | Journey n/7, greeting and launch date, Ember's sentence, one card,
 //     three rows (Opening essentials, My suppliers, Service Safety), the week with View week. No This Week or
 //     This Month tab, no staircase on the Today tab.
 //  2. The calendar acceptance check: Ruby swaps her Suite B follow-up off Today, taps its day, still finds it,
@@ -74,16 +74,17 @@ async function layout(browser, width, f, seen) {
     const home = page.locator('.th-home');
     const all = await page.text(home);
     say('Today: ' + all);
-    assert.match(all, /^Medspa Milestone Good (morning|afternoon|evening), Ruby \w{3}, \w{3} \d+ • Launch · /, 'greeting, date and launch date first');
+    assert.match(await page.text(home.locator('h1')), /^Good (morning|afternoon|evening), Ruby$/);
+    assert.match(await page.text(home.locator('.th-date-line')), /^\w{3}, \w{3} \d+ • Launch \w{3} \d+$/);
     // The order down the page.
-    const tops = await page.evaluate(() => ['.th-strip', '.th-periods', '.th-ember-line', '.tc-card', '.tc-rows', '.th-calendar'].map(s => { const el = document.querySelector('.th-home ' + s); return el ? Math.round(el.getBoundingClientRect().top + scrollY) : -1; }));
+    const tops = await page.evaluate(() => ['.th-mast .th-periods', '.th-strip h1', '.th-ember-line', '.tc-card', '.tc-rows', '.th-calendar'].map(s => { const el = document.querySelector('.th-home ' + s); return el ? Math.round(el.getBoundingClientRect().top + scrollY) : -1; }));
     assert.ok(tops.every(y => y >= 0), 'every block is on the page: ' + tops);
     assert.deepEqual(tops, tops.slice().sort((a, b) => a - b), 'in the approved order: ' + tops);
     // Two tabs, and the retired ones are gone.
     const tabs = page.locator('.th-periods [data-cx=todayPeriod]');
     assert.equal(await tabs.count(), 2);
     assert.match(await page.text(tabs.nth(0)), /^Today$/);
-    assert.match(await page.text(tabs.nth(1)), /^Candle Journey \d\/7$/);
+    assert.match(await page.text(tabs.nth(1)), /^Journey \d\/7$/);
     assert.doesNotMatch(all, /This Week|This Month/);
     assert.equal(await home.locator('.cinema-staircase').count(), 0, 'no staircase on the Today tab');
     // The card and its controls sit above the fold on a phone.
