@@ -93,20 +93,21 @@ async function twoSuites(browser, width, f, seen) {
     assert.match(await card.innerText(), /Is water included for the hydro machine\?/);
     assert.match(await card.innerText(), /Suite B/);
     assert.equal(await page.locator('.th-home .cinema-staircase').count(), 0, 'the staircase is not on the Today tab (Build 121)');
-    assert.match(await page.locator('[data-cx=todayPeriod][data-id=journey]').innerText(), /Candle Journey\s*\d\/7/, 'Candle Journey is the second tab, with the candles lit');
+    assert.match(await page.locator('[data-cx=todayPeriod][data-id=journey]').innerText(), /Journey\s*\d\/7/, 'Candle Journey is the second tab, with the candles lit');
     assert.equal(await page.locator('.fu-week').count(), 1, 'the week strip');
     say('Today', (await card.innerText()).replace(/\s+/g, ' ').trim());
     const home=page.locator('.th-home');
     assert(await home.locator(':scope > .th-calendar').isVisible());
-    const strip=home.locator('.th-ember-line'),photo=card.locator('.tc-photo'); // Build 120: the card-swap layout
+    const strip=card.locator('.tc-ember-note'),photo=card.locator('.tc-photo'); // Build 120: the card-swap layout
     assert(await photo.evaluate(img=>img.complete && img.naturalWidth>0));
     assert(await strip.locator('img').evaluate(img=>img.complete && img.naturalWidth>0));
     for(const id of ['journey','today']){ // Build 121: two tabs
       const tab=home.locator('[data-cx=todayPeriod][data-id='+id+']');
       await tab.click();assert.equal(await tab.getAttribute('aria-pressed'),'true');
     }
-    assert.match(await strip.innerText(),/w/);
-    assert((await photo.boundingBox()).y>(await strip.boundingBox()).y);
+    await strip.locator('summary').click();
+    assert.match(await strip.locator('p').innerText(),/follow.up|reply/i);
+    assert((await photo.boundingBox()).y<(await strip.boundingBox()).y);
     if (shots && width === 375) await page.screenshot({path: path.join(shots, 'today-follow-up-375.png')});
     await page.noOverflow();
     // "Open task" lands on the same record.
