@@ -16,6 +16,28 @@
   },
   "builds": [
     {
+      "build": 115,
+      "date": "2026-12-06",
+      "by": "Claude",
+      "title": "Space and Room questions that know what you already answered",
+      "review": "founder",
+      "engine": "1.8.22",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "All six Space and Room tasks now ask only what fits your opening menu and what you have not answered yet. Visit two spaces lists what each space you are comparing still needs to show you.",
+        "Once you save the landlord's rent answer, the follow-up asks only what still needs confirming in writing, and lease review asks you to check the lease records it."
+      ],
+      "known": [
+        "A landlord answer is a note on your device. Only an amount you confirm in Money changes your budget. Recording included or costs extra for each suite, and a per-load laundry price, waits on your decision because it adds saved data."
+      ],
+      "toTest": [
+        "On a sample plan with Signature facial and Hydro facial, open Space and Room, then Ask what the rent includes. Check the washer and dryer question and the hydro sink and water question.",
+        "In Services, move Hydro facial to For later. Reopen the task: the hydro question is gone and your saved answer is still there.",
+        "Add the task to this week, reload Today, open it there, mark it complete, then open lease review and check your answer is carried in."
+      ]
+    },
+    {
       "build": 114,
       "date": "2026-12-06",
       "by": "ChatGPT",

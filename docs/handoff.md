@@ -1,5 +1,17 @@
 # Handoff log
 
+## Build 115 · Claude: Space & Room questions from one connected plan (engine 1.8.22)
+
+The founder, December 6, asked to make the engine useful inside the task and to keep the plan connected: answer once; "+ This week", completion and a confirmed cost are separate. PR 75 (ChatGPT, Build 114) is merged and live. Its `G.roomTaskGuide` moved out of the core into a part, `engine/parts/room.js`, which gives `guide.room` for all six Space & Room steps with the same sheet shape (`heading`, `picks`, `questions`, `related`, `note`, `noteLabel`, plus `next`). The approved sheet, rows and tiles are unchanged.
+
+- **Reads:** services and treatments she is opening with (Considering and For later left out), her suites (checks, rent, the picked one), the space-type choice, the rent and laundry lines in Money, and her notes and completion on earlier tasks.
+- **Laundry acceptance:** Signature facial gives the exact washer-and-dryer question; two facials give it once; Hydro facial adds the sink and water question (water only when her picked suite has a sink); Hydro to For later or Considering removes it and keeps her saved answer. Money settles laundry only with her quote, a payment or "not for her"; an estimate or her own allowance does not.
+- **Ask once:** after the rent task is done or noted, the landlord follow-up asks what still needs written confirmation, and lease review asks whether the lease records laundry (and water with a hydro facial). The answer is carried into both. "Visit two spaces" lists, per suite, the checks it does not meet and its monthly total when it has no rent.
+- **Not built, needs the founder (saved-data change):** an answer per suite (included in rent, costs extra, no on-site laundry, need to confirm) and a quote with its unit plus expected loads. The ledger keeps one plan-wide laundry line and `na` means "not for her", so "included in rent" cannot be recorded without a new field. Proposal in the founder summary.
+- **Tests:** tests/room-task-guide.test.mjs (7), new tests/browser/room-connected.cjs (local 375 and 1280; `MM_TEST_STAGING=1` on test at 375). add-a-service and menu-to-first-week follow the folded Profits cards and the row "+ This week" (the Recommended launch step card left with PR 75). Still red for ChatGPT, unchanged: opening-guide, money-polish, to-open-items, money-mixed-profits, money-folds-open, opening-money --menu.
+- **Staging results:** see the Build 115 note in active-work and the founder summary; the walk prints what each screen showed.
+
+
 ## Build 113 · ChatGPT: Today greeting and profile menu (PR 74)
 
 Published by Claude from `test` (the GitHub deploy has no Cloudflare secrets). Today now has three blocks (the Blueprint card moved into the avatar menu), so Claude set connected-home to count 3. The Guide to your plan button is gone and nothing else opens `launchGuide` now; the founder decides whether it comes back. menu-to-first-week is still on the Build 112 stale list.

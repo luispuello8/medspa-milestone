@@ -128,6 +128,8 @@ async function check(browser, width, motion = 'reduce') {
     await page.locator('.ml-money .pc-plan').waitFor();
     const todayButton=button(page,'Start Step 1 on Today →');
     await todayButton.waitFor();
+    const openCard=async card=>{if(!await card.evaluate(d=>d.open))await card.locator(':scope > summary').click();const ed=card.locator('details.pc-edit');if(!await ed.evaluate(d=>d.open))await ed.locator(':scope > summary').click();};
+    await openCard(page.locator('.pf-card').first());
     const editPrice=page.locator('.pf-card input[data-pf=amount]').first();
     const savedPrice=await editPrice.inputValue();
     await editPrice.fill('150');
@@ -143,11 +145,13 @@ async function check(browser, width, motion = 'reduce') {
       await tap(page.locator('nav [data-v=money]'));
     }
     const first=page.locator('.pf-card').filter({hasText:'Signature facial'});
+    await openCard(first);
     await first.locator('form[data-kind=supply] input').fill('18');
     await tap(button(first,'Save'));
-    assert.match(await first.innerText(),/Leaves \$77/);
-    await page.locator('[data-pf=calendar]').first().fill('6');
-    assert.equal(await page.locator('[data-pf=calendar]').first().inputValue(),'6');
+    await openCard(first);
+    assert.match(await first.innerText(),/\$77 per visit/);
+    await page.locator('[data-pf=calendar]:visible').first().fill('6');
+    assert.equal(await page.locator('[data-pf=calendar]:visible').first().inputValue(),'6');
     if (process.env.SHOTS && width===375) {
       await page.locator('#pf-month-result').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
       await shot('Activation-profits');

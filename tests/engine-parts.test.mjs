@@ -17,12 +17,12 @@ const read = file => fs.readFileSync(new URL('../' + file, import.meta.url), 'ut
 
 test('the engine has its parts, in the order of the list, and no two give the same field', () => {
   assert.deepEqual(G.parts().map(p => p.id), PARTS);
-  assert.deepEqual(PARTS, ['ledger', 'visit', 'roadmap', 'profits', 'desk', 'safety', 'foundation', 'candles', 'blueprint', 'calendar', 'search']);
+  assert.deepEqual(PARTS, ['ledger', 'visit', 'roadmap', 'profits', 'desk', 'safety', 'foundation', 'candles', 'blueprint', 'calendar', 'search', 'room']);
   const gives = G.parts().flatMap(p => p.gives);
   assert.equal(new Set(gives).size, gives.length);
   // A part reads only what parts before it gave.
   G.parts().forEach((p, at) => p.needs.forEach(n => assert.ok(PARTS.indexOf(n) < at, p.id + ' needs ' + n + ' before it')));
-  assert.equal(G.VERSION, '1.8.21');
+  assert.equal(G.VERSION, '1.8.22');
   assert.equal(G.FORMAT, 8);
 });
 
@@ -31,7 +31,7 @@ test('every part reads every kind of plan without failing: old plans, empty plan
     const g = G.build({ knowledge: K, asOf: TODAY, answers: plan.answers, progress: plan.progress, strict: true });
     assert.deepEqual(g.parts.errors, [], plan.name);
     assert.deepEqual(g.parts.installed, PARTS);
-    for (const field of ['roadmap', 'tiles', 'recommended', 'completedSteps', 'feasibility', 'desk', 'pace', 'safety', 'foundation', 'candles', 'blueprint', 'calendar', 'search']) assert.ok(g[field] !== undefined, plan.name + ': ' + field);
+    for (const field of ['roadmap', 'tiles', 'recommended', 'completedSteps', 'feasibility', 'desk', 'pace', 'safety', 'foundation', 'candles', 'blueprint', 'calendar', 'search', 'room']) assert.ok(g[field] !== undefined, plan.name + ': ' + field);
     for (const field of ['setup', 'monthly', 'expenses', 'visit', 'review']) assert.ok(g.money[field] !== undefined, plan.name + ': money.' + field);
   }
   assert.deepEqual(G.build({ knowledge: K, asOf: D, answers: {}, progress: {}, strict: true }).parts.errors, [], 'no answers and no plan at all');

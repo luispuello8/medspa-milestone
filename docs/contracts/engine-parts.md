@@ -1,6 +1,6 @@
 # The engine's parts: what each one gives, and how to add one
 
-**December 6, 2026 · engine 1.8.21 · plan format 8.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
+**December 6, 2026 · engine 1.8.22 · plan format 8.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
 
 ## 1. The idea in five lines
 
@@ -75,6 +75,7 @@ A scoped fee or bill published through a cost definition's native `estimate` use
 | `blueprint` | `engine/parts/blueprint.js` | `blueprint` | nothing | visit, roadmap, foundation, candles |
 | `calendar` | `engine/parts/calendar.js` | `calendar` | nothing | roadmap |
 | `search` | `engine/parts/search.js` | `search` | nothing | roadmap, profits, safety, desk | Its revenue and hours use all positive-weight treatments in the requested mix, including those awaiting supplies. At positive volume such a mix returns `state: "incomplete"` with known revenue and hours and null supplies, contribution and profit. A treatment with zero booked weight does not make the mix incomplete. At zero volume, revenue, hours and supply spend are zero and the projected result is the negative of known monthly bills.
+| `room` | `engine/parts/room.js` | `room` | nothing | ledger, roadmap |
 
 ### 3.1 `ledger`: her money in two pipes
 
@@ -278,6 +279,14 @@ The card, the preview, the PDF and an email all read this one model, so they can
 
 Only what she committed to and facts with a date. A suggestion is never an event. One event per task for good: moving a date moves the same event. The file is a snapshot she adds herself: a screen may say "Calendar file saved", and may say "In Google Calendar" only after Google confirms an event, which is not built.
 
+### 3.10 `room`: what to ask in each Space & Room task
+
+**Reads:** `g.room`: `{ tasks: { <step id>: task } }`, one task for each of the six Space & Room steps (`step:space-needs`, `step:space-tour`, `step:space-included`, `step:space-landlord`, `step:space-zoning`, `step:space-review`). A task is `{ heading, picks[], questions[], next, related[], note, noteLabel }`. `G.roomTaskGuide(guide, stepId)` returns that task, or null for any other step (1.8.22, Build 115; first built in the core by ChatGPT in PR 75, 1.8.21).
+
+It saves nothing and reads only the guide. `picks` are her opening treatments (her menu offerings, else the treatments she picked, else the service); a service or treatment marked Considering or For later is left out, and her saved notes stay. The questions follow her menu: a service that uses towels and linens (facials, peels, microneedling, body) asks once about the washer and dryer ("Can I use the washer and dryer for client towels? Is laundry included, billed per load, or billed monthly?"); a hydro facial on her menu asks about a sink and water, and only about water when her picked space already has a sink. A topic is asked in the earliest task that answers it: once `step:space-included` is done or carries her note, the landlord follow-up asks what still needs written confirmation instead of what the rent includes, and the lease review asks whether the lease records it (laundry and water included). The laundry question also stops once Money has her answer for `cost:laundry` (a quote, a payment, or not for her); a sourced estimate or her own allowance does not stop it. The tour lists, for each space she is comparing, the checks it does not meet yet and its monthly total when it has no rent. `related` carries her earlier notes forward (rent answer into the landlord follow-up and lease review). `next` is the first question, or empty.
+
+**Not built (a change to saved data, waiting on the founder):** an answer per suite (included in rent, costs extra, no on-site laundry, need to confirm) and a quote with its unit (per load, per month) with her expected loads. Until then a landlord answer is her note, and only an amount she confirms in Money changes her budget.
+
 ## 4. Screen by screen: what to read and what to call
 
 | Screen (picture) | Read | Write |
@@ -389,4 +398,3 @@ Today reads `homeJourney` from the candles part. It exposes seven chapters, the 
 The four roadmap tile records supply the displayed chapter number and short label for Today and the Vision ceremony.
 
 `G.calendarProfits(guide, {month, workdays, rates, edits})` (1.8.20, Build 111) projects one scenario onto a YYYY-MM calendar. Workdays use UTC weekday indices (Sunday is 0). An offering rate contains an integer count and a day, week or month period. The result includes exact working dates counted, projected whole visits per treatment, average day and week counts, sales, supplies, fixed bills and profit before taxes and owner pay. Missing costs remain explicit. Period selection only changes presentation. The existing Profits sandbox supplies starting counts and unit economics.
-`G.roomTaskGuide(guide, stepId)` reads opening menu picks, local step notes and applicable questions for Space & Room. It returns null for other steps.

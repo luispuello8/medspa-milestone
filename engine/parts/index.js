@@ -25,7 +25,8 @@ const INSTALL = {
   candles: require('./candles.js'),        // the four workspace candles
   blueprint: require('./blueprint.js'),    // the Launch Blueprint, assembled from all of the above
   calendar: require('./calendar.js'),      // her commitments as calendar events and a calendar file
-  search: require('./search.js')           // one box that finds every place a thing touches her plan
+  search: require('./search.js'),          // one box that finds every place a thing touches her plan
+  room: require('./room.js')               // what to ask in each Space & Room task, from what she already told the plan
 };
 const PARTS = Object.keys(INSTALL);
 
