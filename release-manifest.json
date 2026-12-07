@@ -16,6 +16,23 @@
   },
   "builds": [
     {
+      "build": 112,
+      "date": "2026-12-06",
+      "by": "ChatGPT",
+      "title": "A compact Ember banner at the top of Money",
+      "review": "founder",
+      "engine": "1.8.19",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "The Ember tip sits above the Money title. Opening and monthly costs begin higher on phones."
+      ],
+      "known": [],
+      "toTest": [
+        "Open Money on a phone. Dismiss the banner, switch to Monthly and check that it stays dismissed."
+      ]
+    },
+    {
       "build": 111,
       "date": "2026-12-06",
       "by": "ChatGPT",
