@@ -13,7 +13,7 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.8.20'; // 1.8.20: G.calendarProfits projects her Profits plan onto the working days of a calendar month (Day, Week and Month are views of one plan; Build 111, ChatGPT). 1.8.19: Profits takes patients per treatment (perTreatment) and gives each treatment its whole patients a week and its month. 1.8.18: an add-on can take zero extra minutes during a visit. 1.8.17: all selected visits count toward projected revenue and time, annual bills keep their billed amount, and her own cost wins over a library default. 1.8.16: G.visitPreview, what one visit of a treatment she is still pricing leaves after supplies and per hour (the Add a service sheet, Build 105), read from money.supplyBasis. 1.8.15: a machine she picked in Services is counted in To open once a treatment on her menu uses it (the device rule, Build 103), at its listed price with its source; money.board lines say what they are (item) and Services in To open splits per treatment (parts). 1.8.14: an owned Money line says where it was said (ownedFrom: answers, services or you), and G.unownNeed takes back "I own this". 1.8.13: Money's owned lines are one group, "You already own", From Services first, a line says if she can mark it owned, and Profits' default weekly patients stays within 0 to 40. 1.8.12: search (the search part, G.search), one box that finds every place a thing touches her plan. 1.8.11: live draft numbers while she edits her menu (money.visit.draft; the review still waits for the lock), and money.neededFor. 1.8.10: examples that are not hers (one advertised rent, another brand's kit) are comparisons beside her totals, never in them (E-64). 1.8.8: launch chapter numbers and labels come from guide content. 1.8.7: a locked treatment with a known contribution qualifies for Money review. 1.8.6: her Money review survives opening a finished menu (paused, not changed), a chapter's ember is work scheduled for any week, and the reopened flag is cleared when she completes her menu again. 1.8.5: the seven chapters on Today (homeJourney, in the candles part) and the flag an explicit menu unlock leaves. 1.8.4: the candle she is on, and the words for Today's candle card (the candles part). 1.8.3: verified cost and menu readings; 1.8.2: Service Safety in two parts, habits by service and credentials listed once (the safety part). 1.8.1: a finished step no longer hides what usually comes before the work after it (the roadmap part). Earlier note: Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
+  var VERSION = '1.8.21'; // 1.8.20: G.calendarProfits projects her Profits plan onto the working days of a calendar month (Day, Week and Month are views of one plan; Build 111, ChatGPT). 1.8.19: Profits takes patients per treatment (perTreatment) and gives each treatment its whole patients a week and its month. 1.8.18: an add-on can take zero extra minutes during a visit. 1.8.17: all selected visits count toward projected revenue and time, annual bills keep their billed amount, and her own cost wins over a library default. 1.8.16: G.visitPreview, what one visit of a treatment she is still pricing leaves after supplies and per hour (the Add a service sheet, Build 105), read from money.supplyBasis. 1.8.15: a machine she picked in Services is counted in To open once a treatment on her menu uses it (the device rule, Build 103), at its listed price with its source; money.board lines say what they are (item) and Services in To open splits per treatment (parts). 1.8.14: an owned Money line says where it was said (ownedFrom: answers, services or you), and G.unownNeed takes back "I own this". 1.8.13: Money's owned lines are one group, "You already own", From Services first, a line says if she can mark it owned, and Profits' default weekly patients stays within 0 to 40. 1.8.12: search (the search part, G.search), one box that finds every place a thing touches her plan. 1.8.11: live draft numbers while she edits her menu (money.visit.draft; the review still waits for the lock), and money.neededFor. 1.8.10: examples that are not hers (one advertised rent, another brand's kit) are comparisons beside her totals, never in them (E-64). 1.8.8: launch chapter numbers and labels come from guide content. 1.8.7: a locked treatment with a known contribution qualifies for Money review. 1.8.6: her Money review survives opening a finished menu (paused, not changed), a chapter's ember is work scheduled for any week, and the reopened flag is cleared when she completes her menu again. 1.8.5: the seven chapters on Today (homeJourney, in the candles part) and the flag an explicit menu unlock leaves. 1.8.4: the candle she is on, and the words for Today's candle card (the candles part). 1.8.3: verified cost and menu readings; 1.8.2: Service Safety in two parts, habits by service and credentials listed once (the safety part). 1.8.1: a finished step no longer hides what usually comes before the work after it (the roadmap part). Earlier note: Plan format 6: her own product says its brand, type, description and her price, and sits beside that brand's products (founder, December 2, 2026).
   var DEFAULT_SPAN = 84; // twelve weeks when she has not set an opening date
   var AREA_PACE_DAYS = 14; // how long one open candle usually takes, for the honest read of her opening date (companion.js says "about two weeks each")
   var arr = function (v) { return Array.isArray(v) ? v : []; };
@@ -1932,6 +1932,52 @@
   }
   function setCapital(raw, value) { return withProgress(raw, function (p) { p.capital = amount(value); }); }
   /* Her own words about a step. They stay on her device. */
+  // Derive the task sheet from the same opening services and treatments shown in My Menu.
+  function roomTaskGuide(g, id) {
+    var titles = {
+      'step:space-needs': 'On your room tour',
+      'step:space-included': 'Ask the landlord',
+      'step:space-landlord': 'Bring to the conversation',
+      'step:space-zoning': 'Confirm with the city or county',
+      'step:space-review': 'Bring to your lease review'
+    };
+    if (!own(titles, id)) return null;
+    var steps = g.areas.flatMap(area => area.steps);
+    var step = steps.find(s => s.id === id);
+    if (!step) return null;
+    var picks = [];
+    for (var service of g.vision.services.filter(s => s.intent === 'open')) {
+      var offers = g.vision.offerings.filter(o => o.service === service.id && o.kind === 'treatment');
+      var selected = service.treatments.filter(t => t.selected && t.intent === 'open');
+      var eligible = offers.filter(o => !service.treatments.some(t => t.id === o.visit && t.intent && t.intent !== 'open'));
+      if (eligible.length) {
+        for (var offer of eligible) {
+          var treatment = service.treatments.find(t => t.id === offer.visit);
+          picks.push({name: offer.label, image: treatment?.image || service.image, service: service.id, visit: offer.visit});
+        }
+      } else if (selected.length) {
+        for (var t of selected) picks.push({name:t.name, image:t.image, service:service.id, visit:t.id});
+      } else {
+        picks.push({name:service.name, image:service.image, service:service.id});
+      }
+    }
+    var questions = (step.assist?.asks || []).slice();
+    var related = [];
+    if (id === 'step:space-included') {
+      questions = ['Which utilities and shared fees are included in the rent? Can I get the monthly total and deposit in writing?'];
+      if (picks.some(p => p.service === 'skin')) questions.push('Can I use the washer and dryer for client towels? Is laundry included, billed per load, or billed monthly?');
+      if (picks.some(p => p.visit === 'trt:hydro')) questions.push('For my hydro facial machine, is there a sink I can use, and is water included?');
+    }
+    if (id === 'step:space-landlord' || id === 'step:space-review') {
+      related = steps.filter(s => s.note && (s.id === 'step:space-included' || (id === 'step:space-review' && s.id === 'step:space-landlord')))
+        .map(s => ({label:s.title, note:s.note}));
+      if (related.some(s => s.label === steps.find(s => s.id === 'step:space-included')?.title)) {
+        questions = questions.filter(q => q !== 'What the rent includes');
+        questions.push(id === 'step:space-review' ? 'Where does the lease record what the landlord agreed to include?' : 'Which parts of the rent quote still need written confirmation?');
+      }
+    }
+    return {heading:titles[id], picks, questions, related, note:step.note || '', noteLabel:id === 'step:space-included' || id === 'step:space-landlord' ? 'Landlord’s answer' : step.assist?.noteLabel || 'Your notes'};
+  }
   function noteStep(raw, knowledge, stepId, text) {
     if (!arr(knowledge.steps).some(function (x) { return x.id === stepId; })) return normalize(raw);
     return withProgress(raw, function (p) { var st = p.steps[stepId] || {}, v = words(text, 300); if (v) st.note = v; else delete st.note; if (Object.keys(st).length) p.steps[stepId] = st; else delete p.steps[stepId]; });
@@ -2855,6 +2901,6 @@
     /* A date the way she reads it: 2027-03-11 becomes March 11, 2027. An invalid date is ''. */
     longDate: function (date) { return isDate(date) ? MONTH_NAMES[Number(date.slice(5, 7)) - 1] + ' ' + Number(date.slice(8, 10)) + ', ' + date.slice(0, 4) : ''; } };
   var MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  api = { extend: extend, parts: parts, tools: TOOLS, VERSION: VERSION, FORMAT: FORMAT, newer: newer, fit: oneQuestion(fit), fitAll: oneQuestion(fitAll), relief: oneQuestion(relief), attention: oneQuestion(attention), transition: oneQuestion(transition), discover: oneQuestion(discover), emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, profileOptions: profileOptions, setPlanningProfile: setPlanningProfile, saveVision: saveVision, completeServiceVision: completeServiceVision, unlockServiceVision: unlockServiceVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setApproaches: setApproaches, collect: collect, collectState: collectState, setOffering: setOffering, removeOffering: removeOffering, offeringState: offeringState, useInOffering: useInOffering, completeMenu: completeMenu, unlockMenu: unlockMenu, refillForecast: refillForecast, menuPreview: oneQuestion(menuPreview), addOnOptions: oneQuestion(addOnOptions), suggestions: oneQuestion(suggestions), acceptSuggestion: acceptSuggestion, dependents: oneQuestion(dependents), assessmentPreview: oneQuestion(assessmentPreview), scenario: oneQuestion(scenario), setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: oneQuestion(preview), previewOpening: oneQuestion(previewOpening), setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
+  api = { roomTaskGuide: roomTaskGuide, extend: extend, parts: parts, tools: TOOLS, VERSION: VERSION, FORMAT: FORMAT, newer: newer, fit: oneQuestion(fit), fitAll: oneQuestion(fitAll), relief: oneQuestion(relief), attention: oneQuestion(attention), transition: oneQuestion(transition), discover: oneQuestion(discover), emptyProgress: emptyProgress, normalize: normalize, shareable: shareable, evaluate: evaluate, validateKnowledge: validateKnowledge, build: build, begin: begin, choose: choose, reopenDecision: reopenDecision, setIntent: setIntent, setTreatments: setTreatments, setSystem: setSystem, applyKit: applyKit, profileOptions: profileOptions, setPlanningProfile: setPlanningProfile, saveVision: saveVision, completeServiceVision: completeServiceVision, unlockServiceVision: unlockServiceVision, setTreatmentIntent: setTreatmentIntent, setPreference: setPreference, setApproaches: setApproaches, collect: collect, collectState: collectState, setOffering: setOffering, removeOffering: removeOffering, offeringState: offeringState, useInOffering: useInOffering, completeMenu: completeMenu, unlockMenu: unlockMenu, refillForecast: refillForecast, menuPreview: oneQuestion(menuPreview), addOnOptions: oneQuestion(addOnOptions), suggestions: oneQuestion(suggestions), acceptSuggestion: acceptSuggestion, dependents: oneQuestion(dependents), assessmentPreview: oneQuestion(assessmentPreview), scenario: oneQuestion(scenario), setPrice: setPrice, INTENTS: INTENTS, setBuy: setBuy, planId: planId, planSubject: planSubject, reconcile: reconcile, preview: oneQuestion(preview), previewOpening: oneQuestion(previewOpening), setCandidate: setCandidate, setSpace: setSpace, setCapital: setCapital, noteStep: noteStep, markLit: markLit, price: price, priceAt: priceAt, FRESH_DAYS: FRESH_DAYS, caps: caps, BUY: BUY, setStep: setStep, moveStep: moveStep, setBlank: setBlank, setComply: setComply, openArea: openArea, requestSetup: requestSetup, setMenu: setMenu, assignStep: assignStep, simulate: simulate, logoSvg: logoSvg, ics: ics, addDays: addDays, daysBetween: daysBetween, weekday: weekday, isDate: isDate };
   return api;
 });

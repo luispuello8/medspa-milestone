@@ -35,9 +35,49 @@
       (choices.length>3?'<details><summary>See more steps</summary>'+choices.slice(3).join('')+'</details>':'');
     host.openSheet('Plan my week','<div class="wd-sheet">'+body+control(host,'Close','close')+'</div>',true);
   }
-  function detail(host,id) {
+  function roomDetail(host, g, item, guide) {
+    const esc=host.esc, write=host.canWrite(), pinned=item.week===g.desk.weekOf;
+    const chips=guide.picks.map(p=>'<span class="rg-chip">'+(p.image?.src?.startsWith('/images/')?'<img alt="" src="'+esc(p.image.src)+'">':'')+esc(p.name)+'</span>').join('');
+    const links=Object.values(g.money.expenses).filter(l=>l.tasks?.includes(item.id) || (item.id==='step:space-included' && l.id==='cost:laundry'));
+    const related=guide.related.map(r=>'<p><strong>'+esc(r.label)+'</strong><br>'+esc(r.note)+'</p>').join('');
+    const live=open(item), canAct=write && live;
+    const sheet=host.openSheet(item.title,'<section class="wd-sheet rg-sheet"><header><small>'+esc(item.tileLabel)+'</small><button type="button" data-act="close" aria-label="Close">×</button></header><h2>'+esc(item.title)+'</h2>'+
+      (chips?'<p>For your opening menu</p><div class="rg-chips">'+chips+'</div>':'')+
+      (related?'<aside><h3>Already recorded</h3>'+related+'</aside>':'')+
+      '<h3>'+esc(guide.heading)+'</h3><ol>'+guide.questions.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol>'+
+      '<label>'+esc(guide.noteLabel)+'<textarea maxlength="300" rows="2" '+(write?'':'readonly')+' placeholder="Add a note…">'+esc(guide.note)+'</textarea></label>'+
+      '<details><summary>Costs and task options</summary>'+links.map(l=>'<button class="wd-button" data-cx="ledgerItem" data-id="'+esc(l.id)+'">'+esc(l.label)+'</button>').join('')+
+      (canAct?'<button class="wd-button" data-cx="taskDate" data-id="'+esc(item.id)+'">Set a due date</button>':'')+
+      '<button class="wd-button" data-room-more>Open task details</button></details>'+
+      '<footer>'+(canAct?'<button data-room-week aria-pressed="'+pinned+'">'+(pinned?'On this week':'+ This week')+'</button><button class="wd-primary" data-room-done>Mark complete</button>':'<span>'+esc(status(host,item))+'</span>')+'</footer></section>',true);
+    const note=sheet.querySelector('textarea');
+    note.addEventListener('input',()=>{if(host.canWrite())host.change(p=>host.G.noteStep(p,host.knowledge,item.id,note.value),true)});
+    sheet.querySelector('[data-room-more]').onclick=()=>host.closeThen(sheet,()=>detail(host,item.id,true));
+    const week=sheet.querySelector('[data-room-week]');
+    if(week)week.onclick=()=>{
+      if(!host.canWrite())return;
+      const current=host.guide(), fresh=current.roadmap.items.find(i=>i.id===item.id);
+      if(!fresh || !open(fresh))return;
+      const add=fresh.week!==current.desk.weekOf;
+      host.change(p=>host.G.pinStep(p,host.knowledge,item.id,add?current.desk.weekOf:''));
+      week.textContent=add?'On this week':'+ This week';
+      week.setAttribute('aria-pressed',String(add));
+      host.refresh();host.toast(add?'Added to This week on Today':'Removed from this week');
+    };
+    const done=sheet.querySelector('[data-room-done]');
+    if(done)done.onclick=()=>{
+      if(!host.canWrite())return;
+      done.disabled=true;
+      host.change(p=>host.G.setStep(p,host.knowledge,item.id,true,host.today()));
+      host.closeThen(sheet,host.refresh);
+    };
+  }
+  function detail(host,id,full=false) {
     const g=host.guide(),item=g.roadmap.items.find(x=>x.id===id);
     if (!item) return;
+    if (!full && id === "dec:space-type" && open(item)) return host.openWeekItem(id);
+    const guide=!full && host.G.roomTaskGuide(g,id);
+    if (guide) return roomDetail(host,g,item,guide);
     const next=host.G.addDays(g.desk.weekOf,7), initialWeek=item.week;
     const schedule=open(item)?'<div class="wd-links">'+(item.week===g.desk.weekOf?'':'<button type="button" class="wd-button" data-when="this">This week</button>')+(item.week===next?'':'<button type="button" class="wd-button" data-when="next">Next week</button>')+(item.week?'<button type="button" class="wd-button" data-when="remove">Remove from week</button>':'')+'</div>':'';
     const sheet=host.openSheet(item.title,'<div class="wd-sheet"><small>'+host.esc(item.tileLabel)+'</small><h2>'+host.esc(item.title)+'</h2><p>'+host.esc(item.how || item.why)+'</p>'+

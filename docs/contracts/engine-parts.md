@@ -1,6 +1,6 @@
 # The engine's parts: what each one gives, and how to add one
 
-**December 6, 2026 · engine 1.8.20 · plan format 8.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
+**December 6, 2026 · engine 1.8.21 · plan format 8.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
 
 ## 1. The idea in five lines
 
@@ -389,3 +389,4 @@ Today reads `homeJourney` from the candles part. It exposes seven chapters, the 
 The four roadmap tile records supply the displayed chapter number and short label for Today and the Vision ceremony.
 
 `G.calendarProfits(guide, {month, workdays, rates, edits})` (1.8.20, Build 111) projects one scenario onto a YYYY-MM calendar. Workdays use UTC weekday indices (Sunday is 0). An offering rate contains an integer count and a day, week or month period. The result includes exact working dates counted, projected whole visits per treatment, average day and week counts, sales, supplies, fixed bills and profit before taxes and owner pay. Missing costs remain explicit. Period selection only changes presentation. The existing Profits sandbox supplies starting counts and unit economics.
+`G.roomTaskGuide(guide, stepId)` reads opening menu picks, local step notes and applicable questions for Space & Room. It returns null for other steps.

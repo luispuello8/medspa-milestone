@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 114,
+      "date": "2026-12-06",
+      "by": "ChatGPT",
+      "title": "Space and Room task guides from your opening menu",
+      "review": "founder",
+      "engine": "1.8.21",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Open a room task from My Milestone or Today to see questions for your opening menu. Landlord notes carry into lease review."
+      ],
+      "known": [
+        "Notes stay on this device. Enter confirmed monetary amounts in the linked Money records."
+      ],
+      "toTest": [
+        "Open Space & Room, then Ask what the rent includes. Save an answer, add the task to this week, and reopen it from Today."
+      ]
+    },
+    {
       "build": 113,
       "date": "2026-12-06",
       "by": "ChatGPT",
