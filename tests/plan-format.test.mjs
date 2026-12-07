@@ -18,7 +18,7 @@ const cashProduct = () => { const g = build(started()); for (const n of g.shop.n
 test('a plan carries the lowest level that can read all of it', () => {
   let p = started();
   assert.equal(p.v, 1, 'nothing new in it: an older engine reads it fully');
-  assert.equal(G.FORMAT, 13);
+  assert.equal(G.FORMAT, 14);
   const one = cashProduct();
   const withEstimate = G.setBuy(p, K, one.need, { estimate: 900 }, TODAY);
   assert.equal(withEstimate.v, 2, 'her own estimate needs level 2');

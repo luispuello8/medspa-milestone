@@ -1,6 +1,6 @@
 # The engine's parts: what each one gives, and how to add one
 
-**December 7, 2026 · engine 1.8.33 · plan format 13.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
+**December 7, 2026 · engine 1.8.34 · plan format 14.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
 
 ## 1. The idea in five lines
 
@@ -71,7 +71,7 @@ A scoped fee or bill published through a cost definition's native `estimate` use
 | `desk` | `engine/parts/desk.js` | `desk`, `pace` | nothing | roadmap |
 | `safety` | `engine/parts/safety.js` | `safety` | `plan.ext.safety` | roadmap |
 | `foundation` | `engine/parts/foundation.js` | `foundation` | `plan.ext.foundation` | roadmap |
-| `candles` | `engine/parts/candles.js` | `candles`, `candleFocus` | nothing | visit, roadmap |
+| `candles` | `engine/parts/candles.js` | `candles`, `candleFocus`, `homeJourney`, `practiceOpening` | `openedOn`, the day she opened (Build 136) | visit, roadmap, desk |
 | `blueprint` | `engine/parts/blueprint.js` | `blueprint` | nothing | visit, roadmap, foundation, candles |
 | `calendar` | `engine/parts/calendar.js` | `calendar` | nothing | roadmap |
 | `search` | `engine/parts/search.js` | `search` | nothing | roadmap, profits, safety, desk | Its revenue and hours use all positive-weight treatments in the requested mix, including those awaiting supplies. At positive volume such a mix returns `state: "incomplete"` with known revenue and hours and null supplies, contribution and profit. A treatment with zero booked weight does not make the mix incomplete. At zero volume, revenue, hours and supply spend are zero and the projected result is the negative of known monthly bills.
@@ -531,3 +531,9 @@ Build 135 uses engine 1.8.33 and plan format 13. Nothing new is saved. Three rea
 - **Today's three rows.** `g.today.rows` is `{ quiet, note }`. `quiet` is true while nothing is ordered, received, owned, provided or in her suite, no supplier brand is in her plan and her menu is not sealed. The screen then shows `note` in place of the three rows. While her menu is open, `g.today.shortcuts.safety.text` reads "Opens when you seal My Menu".
 
 `tests/one-next-step.test.mjs` proves each of these on the real engine.
+
+Build 136 uses engine 1.8.34 and plan format 14. One field is new in a saved plan: `openedOn`, kept by the candles part (`plan.ext.candles`). A plan is level 14 only once she has marked her practice open, and returns to its earlier level if she takes the day back.
+
+- **Her actual opening day.** `G.markPracticeOpen(plan, knowledge, day)` saves the day she says she opened and returns the new plan. A value that is not a date changes nothing; `''` takes the day back. It never changes `plan.openingDate`, the date she is planning for.
+- **Reading it.** `g.practiceOpening` is `{ openedOn, target, ready }`: the saved day (`''` until she marks it), the planned date, and whether every step on her roadmap is resolved. The Finish Line offers "Mark my practice open" while `ready` is true.
+- **What leaves her device.** The date only. `tests/practice-opening.test.mjs` proves each line here.

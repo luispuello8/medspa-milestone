@@ -2994,6 +2994,10 @@
    WHAT IT GIVES
      guide.candles       [{ id, n, label, state, note, action, current, status }]  in order: services, menu, money, milestone
      guide.candleFocus   { lit, total, candle, state, action, kicker, title, text, cta, hint, tap }   (engine 1.8.4)
+     guide.practiceOpening   { openedOn, target, ready }   (engine 1.8.34, plan format 14)
+       openedOn  the day she says her practice opened ('' until she marks it). Saved by G.markPracticeOpen
+       target    the date she is planning for (plan.openingDate), untouched by marking the practice open
+       ready     true once every step on her roadmap is resolved: the screen offers "Mark my practice open" then
      guide.homeJourney   { chapters[7], review[], lit, planningComplete, suggested, next }   (engine 1.8.5, rules settled in 1.8.6)
        next      (1.8.33) the one next step, for every screen that says what comes next:
                  { chapter, n, label, kind, state, kicker, title, text, cta, step }. kind 'plan' (01 to 03: the words of
@@ -3175,6 +3179,8 @@
     guide.candles.forEach(x => { x.current = x === current; x.status = states[x.state] || ''; });
     const key = !current ? '' : current.note === 'changed' ? 'changed' : current.action || 'start';
     const words = current ? t.obj(t.obj(t.obj(focus.next)[current.id])[key]) : t.obj(focus.done);
+    const openedOn = t.obj(c.ext.candles).openedOn;
+    guide.practiceOpening = { openedOn: t.isDate(openedOn) ? openedOn : '', target: guide.openingDate || '', ready: !!t.obj(guide.roadmap).complete };
     guide.candleFocus = { lit: guide.candles.filter(x => x.state === 'lit').length, total: guide.candles.length,
       candle: current ? current.id : '', state: current ? current.state : 'lit', action: key,
       kicker: current ? String(focus.kicker || '').replace('{n}', current.n).replace('{label}', current.label) : words.kicker || '',
@@ -3182,7 +3188,19 @@
       hint: current ? (current.state === 'ember' ? hints.continue : hints.start) || '' : '', tap: focus.tap || '' };
   }
 
-  G.extend({ id: 'candles', needs: ['visit', 'roadmap', 'desk'], gives: ['candles', 'candleFocus', 'homeJourney'], validate: validate, read: read });
+  /* Her actual opening day (1.8.34, plan format 14): the one thing this part keeps. It is the day she says she opened,
+     apart from the date she is planning for (plan.openingDate), which it never changes. */
+  function clean(raw, t) { const day = t.obj(raw).openedOn; return t.isDate(day) ? { openedOn: day } : null; }
+
+  G.extend({ id: 'candles', needs: ['visit', 'roadmap', 'desk'], gives: ['candles', 'candleFocus', 'homeJourney', 'practiceOpening'], validate: validate, read: read, clean: clean,
+    commands: {
+      /* G.markPracticeOpen(plan, knowledge, day): saves the day she opened. A day that is not a date changes nothing;
+         '' takes the day back. The screen offers it once every step is resolved (guide.practiceOpening.ready). */
+      markPracticeOpen(ctx, day) {
+        if (day === '') { delete ctx.slice.openedOn; return; }
+        if (ctx.tools.isDate(day)) ctx.slice.openedOn = day;
+      }
+    } });
 });
 
 /* ---------- engine/parts/blueprint.js ---------- */

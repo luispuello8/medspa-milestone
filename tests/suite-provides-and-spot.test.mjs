@@ -180,7 +180,7 @@ test('her words never leave her device: not in the copy for the server, not in t
 });
 
 test('plan format 13: a plan is level 13 only once she has typed where something is, and an older engine leaves it alone', () => {
-  assert.equal(G.FORMAT, 13);
+  assert.equal(G.FORMAT, 14);
   const before = inSuiteB();
   assert.equal(before.v, 12, 'her list alone stays level 12');
   const typed = edit(before, PRODUCT, { owned: true, whereStatus: 'at_home', quantity: 2, spot: 'Backbar cabinet' });

@@ -16,6 +16,30 @@
   },
   "builds": [
     {
+      "build": 136,
+      "date": "2026-12-07",
+      "by": "Claude",
+      "title": "Mark your practice open on the day you open",
+      "review": "founder",
+      "engine": "1.8.34",
+      "guide": "2026-12-07.guide.39",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "When every step in your opening plan is done, the Finish Line lets you choose your opening day and tap Mark my practice open. Your plan keeps that day, and it is there after a reload.",
+        "The day you opened is kept apart from the date you planned for. Marking your practice open never changes your launch target.",
+        "You can change the day afterwards with Save opening day."
+      ],
+      "known": [
+        "Saving your opening day raises the saved-plan format to 14, on the test site only.",
+        "The opening-day field accepts a future date.",
+        "The acceptance walk passes 24 of 26 since Build 134: a follow-up that comes due today waits under Waiting instead of taking a Today card, and the rent task no longer opens its room guide."
+      ],
+      "toTest": [
+        "Open a plan with every step done: My Milestone shows the Finish Line with seven lit candles. Pick a day, tap Mark my practice open, then reload. The day is still there and reads \"Practice marked open.\"",
+        "Check Today: \"Launch\" still shows the date you planned for."
+      ]
+    },
+    {
       "build": 135,
       "date": "2026-12-07",
       "by": "Claude",
