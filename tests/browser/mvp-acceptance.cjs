@@ -228,8 +228,8 @@ function founder(f) {
       const inv = page.locator('.c-layer.is-open [data-inventory]');
       await inv.waitFor();
       await inv.locator('[data-list=gear] summary').click();
-      assert.match(await text(inv.locator('[data-id="preset:gear_linens"]')),/Linens.*Owned.*At home/i);
-      assert.match(await text(inv.locator('[data-id="preset:gear_bed"]')),/Treatment bed.*Provided.*In Suite B/i);
+      assert.match(await text(inv.locator('[data-id="preset:gear_linens"]')),/Linens.*I own this.*At home/i);
+      assert.match(await text(inv.locator('[data-id="preset:gear_bed"]')),/Treatment bed.*Suite provides.*In Suite B/i);
       await shot('3-inventory');
       await closeAll();
       return 'Already own: Linens and covers. Provided by Suite B: Treatment bed';
@@ -305,7 +305,7 @@ function founder(f) {
     });
     await check(4, 'She confirms the quantity at the moment of receiving', async () => {
       await sheet().getByLabel('Quantity received').fill('3');
-      await sheet().getByRole('button',{name:'Save item'}).click();
+      await sheet().getByRole('button',{name:'Save changes'}).click();
       await page.locator('.oi-form').waitFor({state:'detached'});
       return 'Received three units into Suite B';
     });

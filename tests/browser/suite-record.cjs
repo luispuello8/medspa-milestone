@@ -185,15 +185,15 @@ async function gate(browser, width, f, seen) {
     const inv = page.locator('.c-layer.is-open [data-inventory]');
     await inv.waitFor();
     all = await page.text(inv);
-    assert.match(all,/Treatment Room Gear.*Treatment bed.*Provided.*In Suite B.*Facial Products/i);
-    assert.equal(await inv.locator('.oi-row').filter({hasText:'Provided'}).count(),2);
+    assert.match(all,/Room essentials.*Treatment bed.*Suite provides.*In Suite B.*Opening products/i);
+    assert.equal(await inv.locator('.oi-row').filter({hasText:'Suite provides'}).count(),2);
     await page.noOverflow();await page.shot('suite-4-inventory');
     const order=inv.locator('[data-id="delivery:skincare"]');
     await order.waitFor();
     assert.match(await page.text(order),/Arriving today/i);
     await order.click();await page.sheet().locator('label:has([name=have][value=yes])').click();await page.sheet().locator('.fu-chips label').filter({hasText:'In Suite B'}).click();
     await page.sheet().getByText('More details',{exact:true}).click();await page.sheet().locator('[name=qty]').fill('3');
-    await page.sheet().getByRole('button',{name:'Save item'}).click();
+    await page.sheet().getByRole('button',{name:'Save changes'}).click();
     await page.locator('.oi-form').waitFor({state:'detached'});
     g=await page.g();assert.equal(g.shop.needs.find(n=>n.id==='skincare').state,'received');
     assert.equal(await page.evaluate(()=>MMCompanionHost.inventory().count),1);

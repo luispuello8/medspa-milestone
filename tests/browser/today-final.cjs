@@ -213,7 +213,7 @@ async function rows(browser, width, f) {
     await page.locator('nav [data-v=today]').click();
     await page.locator('[data-cx=todayInventory]').click();
     await page.locator('.c-layer.is-open [data-inventory]').waitFor();
-    assert.match(await page.text(page.sheet()), /Opening essentials.*Treatment Room Gear.*Facial Products/i, 'Today opens the two pre-opening lists');
+    assert.match(await page.text(page.sheet()), /Opening inventory.*Room essentials.*Opening products/i, 'Today opens the two pre-opening lists');
     assert.doesNotMatch(await page.text(page.sheet()),/\$|price|cost/i);
     assert.deepEqual(page.errors, []);
   } finally { await page.close(); }

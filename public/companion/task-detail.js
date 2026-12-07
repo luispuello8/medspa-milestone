@@ -96,8 +96,20 @@
   ui.safetyOverview=g=>{
     const c=g.safety.credentials, items=c.services.items.concat(c.general.items);
     const pending=items.filter(i=>!i.done&&!i.skipped);
-    const row=i=>'<button type="button" class="task-linked" data-cx="safetyItem" data-id="'+esc(i.id)+'"><span><small>'+esc(i.serviceNames?.join(' · ') || 'Your practice')+'</small><strong>'+esc(i.title)+'</strong></span><span aria-hidden="true">›</span></button>';
-    const unresolved=pending.slice(0,3).map(row).join('')+(pending.length>3?'<details><summary>Show '+(pending.length-3)+' more</summary>'+pending.slice(3).map(row).join('')+'</details>':'');
+    function row(i){
+      const answers=ui.G.hasMilestoneQuestions(i.id)?ui.G.milestoneAnswers(g,i.id)?.questions:[];
+      const next=answers?.find(q=>q.active && q.state==='open');
+      const provider=i.id==='comp:waste' && answers?.find(q=>q.id==='prompt-1' && q.state==='answered');
+      const status=i.done?'On file':i.skipped?'Does not apply':provider?'Pickup provider: '+provider.answer:(next?.text || 'To confirm');
+      return '<button type="button" class="ss-row" data-cx="safetyItem" data-id="'+esc(i.id)+'"><span><strong>'+esc(i.title)+'</strong><small>'+esc(status)+'</small></span><span class="oi-edit">View</span></button>';
+    }
+    const groups=new Map();
+    for(const i of pending){
+      const label=i.serviceNames?.join(' · ') || 'Your practice';
+      if(!groups.has(label))groups.set(label,[]);
+      groups.get(label).push(i);
+    }
+    const unresolved=[...groups].map(([label,rows])=>'<section class="ss-group"><h3>'+esc(label)+'</h3>'+rows.slice(0,3).map(row).join('')+(rows.length>3?'<details class="ss-more"><summary>See '+(rows.length-3)+' more</summary>'+rows.slice(3).map(row).join('')+'</details>':'')+'</section>').join('');
     const services=g.safety.services.map(s=>'<details class="task-service"><summary>'+esc(s.name)+'</summary>'+s.items.map(row).join('')+(s.items.length?'':'<p>'+esc(s.note)+'</p>')+'</details>').join('');
     const notes=[];
     for(const i of items){
@@ -107,8 +119,16 @@
     for(const [key,q] of Object.entries(g.roadmap.questionAnswers||{})){
       if(q.answer && items.some(i=>key.startsWith(i.id+'#')))notes.push(fact(q.label || 'Saved answer',q.answer));
     }
-    return '<section class="task-record task-safety"><p class="task-intro">What to confirm before your first client.</p>'+
-      block('Needs attention',unresolved || '<p>No open items in your current list.</p>')+
-      block('By treatment',services)+block('My notes',notes.join(''))+'</section>';
+    const views=[['attention','Needs attention',unresolved || '<p>No open items in your current list.</p>'],['treatment','By treatment',services || '<p>Your opening treatments will appear here.</p>'],['notes','My notes',notes.join('') || '<p>Your saved safety notes and answers will appear here.</p>']];
+    return '<section class="task-record task-safety"><p class="oi-lead">What to confirm before your first client.</p>'+
+      '<div class="oi-filters" role="group" aria-label="Safety views">'+views.map(([key,label])=>'<button type="button" data-ss-view="'+key+'" aria-pressed="'+(key==='attention')+'">'+label+'</button>').join('')+'</div>'+
+      views.map(([key,label,body])=>'<section aria-label="'+label+'" data-ss-panel="'+key+'"'+(key==='attention'?'':' hidden')+'>'+body+'</section>').join('')+'</section>';
   };
+  document.addEventListener('click',event=>{
+    const tab=event.target.closest('[data-ss-view]');
+    if(!tab)return;
+    const region=tab.closest('.task-safety');
+    for(const b of region.querySelectorAll('[data-ss-view]'))b.setAttribute('aria-pressed',String(b===tab));
+    for(const panel of region.querySelectorAll('[data-ss-panel]'))panel.hidden=panel.dataset.ssPanel!==tab.dataset.ssView;
+  });
 })(window.MMConnected);
