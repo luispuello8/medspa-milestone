@@ -80,12 +80,13 @@
     }
     function row(line, pane) {
       const inventory=line.sourceEntityId && guide.openingInventory?.records[line.sourceEntityId];
-      const est = inventory?.estPrice!=null?{amount:inventory.estPrice,label:inventory.source || 'Planning estimate',sourceUrl:inventory.sourceUrl || '',checkedOn:inventory.checkedOn || ''}:lineEstimates[line.id] || null;
+      // Build 128: an estimate on her opening list can carry a note from the library (a bed listed with a matching stool).
+      const est = inventory?.estPrice!=null?{amount:inventory.estPrice,label:inventory.source || 'Planning estimate',sourceUrl:inventory.sourceUrl || '',checkedOn:inventory.checkedOn || '',note:inventory.estNote || ''}:lineEstimates[line.id] || null;
       let status, amount = line.amount, evidence = line.evidence, billed = line.billed ?? null, source = null, note = '';
       const provided = line.evidence === 'owned' && line.note === 'provided-by-suite' && line.fromSpace;
       if (line.evidence === 'owned') { status = 'owned'; amount = 0; note = provided ? 'Provided by ' + line.fromSpace.label : 'You already own'; }
       else if (est?.mine && !(line.sourceEntityId && ['paid','quote','listed'].includes(line.evidence))) { status = 'mine'; evidence = 'allowance'; amount = est.amount; billed = est.billed; }
-      else if (line.evidence === 'listed' && amount !== null) { status = 'estimate'; source = { label: line.source || '', url: line.sourceUrl || '', checkedOn: line.checkedOn || '', note: '' }; }
+      else if (line.evidence === 'listed' && amount !== null) { status = 'estimate'; source = { label: line.source || '', url: line.sourceUrl || '', checkedOn: line.checkedOn || '', note: (inventory && est && est.note) || '' }; }
       else if (amount !== null) status = 'mine';
       else if (est) { status = 'estimate'; amount = est.amount; source = { label: est.label || '', url: est.sourceUrl || '', checkedOn: est.checkedOn || '', note: est.note || '' }; }
       else status = 'missing';

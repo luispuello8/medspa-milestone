@@ -76,7 +76,7 @@ test('a suite can provide any gear on her list: the towel warmer has no need of 
   assert.deepEqual(g.room.items.map(x => x.id), b.provides.map(x => x.id), 'a suite she has not saved yet is offered the same items');
   // Only comparing: nothing changes on her list or in Money.
   assert.equal(item(g, WARMER).status, 'still_need');
-  assert.equal(line(g, WARMER).amount, null);
+  assert.deepEqual([line(g, WARMER).amount, line(g, WARMER).status], [139, 'estimate'], 'still hers to buy, at the library estimate (Build 128)');
   // What choosing it would change says so before she chooses.
   const preview = G.spacePickPreview(input(p), 's2');
   assert.deepEqual(preview.list.provided.map(x => x.title), ['Treatment bed', 'Towel warmer', 'Facial steamer']);
@@ -94,7 +94,7 @@ test('a suite can provide any gear on her list: the towel warmer has no need of 
   assert.equal(G.suiteRecord(g, 's2').provides.find(x => x.id === 'gear_steamer').mine, 'owned');
   // Another suite: the warmer is back on her list as something to get.
   g = guide(choose(p, 's1'));
-  assert.deepEqual([item(g, WARMER).status, line(g, WARMER).amount, line(g, WARMER).status], ['still_need', null, 'missing']);
+  assert.deepEqual([item(g, WARMER).status, line(g, WARMER).amount, line(g, WARMER).status], ['still_need', 139, 'estimate']);
   // An item she took off her list is not offered on a suite.
   const gone = edit(sync(suiteA()), 'preset:gear_speaker', { remove: true });
   assert.ok(!guide(gone).room.items.some(x => x.id === 'gear_speaker'));

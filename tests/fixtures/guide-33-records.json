@@ -308,5 +308,23 @@
         "Social media scheduling"
       ]
     }
+  },
+  "needs": {
+    "trolley": {
+      "id": "trolley",
+      "group": "room",
+      "title": "Storage trolley",
+      "owned": "trolley",
+      "services": [
+        "skin",
+        "micro"
+      ],
+      "tier": "recommended",
+      "cats": [
+        "Storage trolleys"
+      ],
+      "art": "trolley",
+      "why": "Keeps what you need within reach during a treatment."
+    }
   }
 }

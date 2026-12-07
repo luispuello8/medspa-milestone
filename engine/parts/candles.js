@@ -111,10 +111,14 @@
       const r = t.obj(guide.roadmap), items = t.arr(r.items);
       if (r.empty) return ['unlit', 'empty', ''];
       if (r.complete) return ['lit', 'complete', ''];
-      const hers = items.some(i => i.week || i.state === 'waiting' || (i.done && i.completionSource !== 'foundation'));
+      const hers = items.some(i => i.week || i.state === 'waiting' || (i.done && !credited(i)));
       return hers ? ['ember', 'started', 'continue'] : ['unlit', '', 'start'];
     }
   };
+
+  /* Done without work of hers in this chapter: credited from her questionnaire, or answered by her menu (Build 128).
+     It counts toward the chapter and never lights its ember: the small flame means work she scheduled or did here. */
+  function credited(item) { return item.completionSource === 'foundation' || item.completionSource === 'menu'; }
 
   function read(c, guide, t) {
     const labels = Object.create(null);
@@ -131,8 +135,8 @@
       const rows = guide.roadmap.items.filter(item => item.tile === tile.id);
       // An ember: work scheduled in this chapter for any week, carried over, waiting, or done by her.
       const began = rows.some(item => item.week || item.carried ||
-        item.state === 'waiting' || (item.done && item.completionSource !== 'foundation'));
-      return {id:tile.id, begun:rows.some(i => i.state === 'waiting' || (i.done && i.completionSource !== 'foundation')), n:chapter.number, label:chapter.label,
+        item.state === 'waiting' || (item.done && !credited(item)));
+      return {id:tile.id, begun:rows.some(i => i.state === 'waiting' || (i.done && !credited(i))), n:chapter.number, label:chapter.label,
         state:tile.state === 'complete' ? 'lit' : began ? 'ember' : 'unlit'};
     });
     const chapters = planning.concat(launch);

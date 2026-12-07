@@ -56,9 +56,9 @@ async function run(){
     await page.getByText('Safety guide, records and renewals').click();
     assert.ok(await page.locator('[data-safety-jump]').isVisible());
     assert.equal(await overflow(),false);assert.deepEqual(errors,[]);
-    await open();await top().getByRole('button',{name:'Add an item',exact:true}).click();
+    await open();await top().getByRole('button',{name:'Add my own product',exact:true}).click();
     assert.doesNotMatch(await top().textContent(),/\$|price|estimate|cost/i);
-    await top().getByLabel('Item name').fill('Extra towels');await top().getByLabel('How many?').fill('4');await place('At home');
+    await top().getByLabel('Item name').fill('Extra towels');await top().locator('select[name=group]').selectOption('gear');await top().getByLabel('How many?').fill('4');await place('At home');
     await top().getByRole('button',{name:'Add item',exact:true}).click();await page.locator('.oi-form').waitFor({state:'detached'});
     await page.reload();await open();await top().locator('[data-list=gear] summary').click();
     const extra=top().locator('.oi-row').filter({hasText:'Extra towels'});assert.match(await extra.innerText(),/Qty 4 · At home/);

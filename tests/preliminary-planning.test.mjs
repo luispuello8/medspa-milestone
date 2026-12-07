@@ -285,6 +285,9 @@ test('a plan saved by engine 1.7.4 builds the same on this engine, apart from wh
   historical.id = '2026-12-04.guide.33';
   const records = JSON.parse(readFileSync(new URL('./fixtures/guide-33-records.json', import.meta.url),'utf8'));
   for (const [list, prior] of Object.entries(records)) historical[list] = historical[list].map(row => Object.hasOwn(prior,row.id) ? prior[row.id] : row).filter(Boolean);
+  // The research library moved too (Build 128): two bed records were read again, and three records are new (null).
+  const catalog = JSON.parse(readFileSync(new URL('./fixtures/guide-33-catalog.json', import.meta.url),'utf8'));
+  historical.catalog.records = historical.catalog.records.map(row => Object.hasOwn(catalog,row.id) ? catalog[row.id] : row).filter(Boolean);
   assert.equal(base.knowledge, historical.id);
   assert.ok(base.plans.length >= 10);
   for (const x of base.plans) {

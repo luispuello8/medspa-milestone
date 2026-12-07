@@ -16,6 +16,33 @@
   },
   "builds": [
     {
+      "build": 128,
+      "date": "2026-12-07",
+      "by": "Claude",
+      "title": "Checked estimates for the towel warmer, steamer and trash can; Today follows the skincare products on your menu",
+      "review": "founder",
+      "engine": "1.8.31",
+      "guide": "2026-12-07.guide.37",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Towel warmer ($139), facial steamer ($239) and covered trash can ($19.99) have an estimate in Money, To open. Each price was read on its own product page on December 7 and shows where it came from.",
+        "The two bed types take their estimates from the research library: $749 hydraulic and $899 electric, both read again on December 7. The hydraulic example is listed with a matching stool, and Money says so beside the estimate.",
+        "A room item has one name on every screen: Treatment trolley, and Linens and covers.",
+        "When a treatment on your menu uses skincare products, Today no longer asks \"Which skincare line will you start with?\" or \"List the products you will use first\". Vendors & Backbar shows both as answered by your menu, and Today moves on to \"Apply for your first supplier account\"."
+      ],
+      "known": [
+        "The speaker has no estimate yet. Its maker's page could not be checked, so Money still shows it as an amount to add.",
+        "Your skincare products still wait for your own prices in Money, To open.",
+        "The bed type picker in Money still shows its two amounts from the screen's own text. They match the library today.",
+        "If your menu uses Face Reality products, the certification step for that line appears only when you record the line yourself in Vendors & Backbar."
+      ],
+      "toTest": [
+        "Open Money, To open: Towel warmer, Facial steamer and Covered trash can each show an estimate with its source.",
+        "With a facial on your menu, open Today: the first Vendors & Backbar item is \"Apply for your first supplier account\".",
+        "Open a suite's record and then Opening essentials: the trolley and the linens read the same on both."
+      ]
+    },
+    {
       "build": 127,
       "date": "2026-12-07",
       "by": "ChatGPT",

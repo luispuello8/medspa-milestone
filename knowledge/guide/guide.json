@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-07.guide.36",
+  "id": "2026-12-07.guide.37",
   "reviewBy": "2027-05-29",
   "moneyExamples": {
     "facial": {
@@ -2802,7 +2802,7 @@
     {
       "id": "trolley",
       "group": "room",
-      "title": "Storage trolley",
+      "title": "Treatment trolley",
       "owned": "trolley",
       "services": [
         "skin",

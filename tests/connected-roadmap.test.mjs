@@ -264,8 +264,9 @@ test('once she has done her part the step is "Waiting on ...", and it stays on h
 
 test('starting one wait does not hide what still has to happen before the next one', () => {
   // She applied to her supplier before she recorded which line she chose. Her order still waits on a delivery, and
-  // choosing the line and listing her products still come before that order.
-  const p = G.startWait(lockedMenu(), K, 'step:sup-apply', D), g = guide(p);
+  // choosing the line and listing her products still come before that order. Her menu names no products yet: once it
+  // does, it answers both (Build 128, tests/opening-estimates.test.mjs).
+  const p = G.startWait(begin(), K, 'step:sup-apply', D), g = guide(p);
   assert.equal(item(g, 'step:sup-apply').state, 'waiting');
   const chain = ['dec:skincare', 'step:sup-list', 'step:sup-terms', 'step:sup-order', 'step:sup-receive'];
   chain.forEach(id => assert.equal(item(g, id).state, 'open', id));
@@ -280,7 +281,7 @@ test('starting one wait does not hide what still has to happen before the next o
 test('doing a step out of order does not push what usually comes first behind the work that follows it', () => {
   // She listed her products and applied to her supplier, and has not recorded which line she chose. The roadmap never
   // locks, so she can. The choice is still open, and it stays ahead of the terms, the order and the delivery.
-  let p = G.setStep(lockedMenu(), K, 'step:sup-list', true, D);
+  let p = G.setStep(begin(), K, 'step:sup-list', true, D);
   p = G.setStep(p, K, 'step:sup-apply', true, D);
   const g = guide(p);
   ['step:sup-list', 'step:sup-apply'].forEach(id => assert.equal(item(g, id).state, 'done', id));

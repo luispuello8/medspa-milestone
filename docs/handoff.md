@@ -1907,3 +1907,30 @@ Section 3 of the founder's final UI handoff: Space & Room, Inventory and Money a
 - The founder can add her own product by name. The form, saved row and edit sheet reuse the existing unbranded skincare illustration. Room gear remains selectable.
 - Checked 738 unit tests and the custom-product browser walk at 320, 375 and 1280 px, including switching to gear, saving, reloading, and editing.
 - The broader approved Inventory sheet redesign and Claude’s Today work are separate.
+
+### December 7 · Build 128 (Claude) · Checked estimates for the opening list; Today follows her menu; Build 127 published with it
+
+**Published.** ChatGPT's Build 127 ("Add your own opening product", screens only) reached the test branch while this was being made, so this is Build 128. Both were published together, 127 as merged.
+
+**Why.** ChatGPT's research reply to Build 126 gave six prices and agreed the split: the engine and the Today fix are mine, the Inventory list and Edit sheet are ChatGPT's. This build puts the prices that passed the page check into the library, and closes the Today seam Build 126 named.
+
+**The page check (scripts/verify-research.mjs, December 7).** Five of the six prices were read on their own product pages, name and amount both: towel warmer $139.00 (SkinAct 12 Piece Hot Towel Cabinet), facial steamer $239.00 (SkinAct Digital Katana), covered trash can $19.99 (IKEA BROGRUND, 1 gallon), hydraulic bed $749.00 (SkinAct Versa, listed "With Matching Beauty Stool"), electric bed $899.00 (SkinAct Cosmo). The speaker is held: jbl.com refuses the check (HTTP 403), and the one store page that could be read showed $49.99 for another colour, out of stock. The rule in knowledge/research/README.md stands: a price is published only when it was read on its page.
+
+**What changed (engine 1.8.31, guide 37, nothing new saved, no migration).**
+
+- Library: MMV-105 (towel warmer), MMV-106 (facial steamer) and MMV-107 (covered trash can) are new in `knowledge/research/vendor-ledger.json`. MMV-028 and MMV-029 (the two bed types) were read again; MMV-028 says it is listed with a matching stool (`estimateNote`, compiled into the catalog).
+- Engine: an estimate for gear on her opening list is read from the library each time (lowest listed price of the row's kind, read on its page, within `freshDays`). The two bed type amounts left engine code. For the sample plan Money, To open reads $1,343.98 (it was $945.99): the three new estimates.
+- One name per room item: the opening list rows are named as their needs are (Treatment trolley, Linens and covers), and the `trolley` need's title changed from "Storage trolley" to "Treatment trolley".
+- Today: when a treatment on her menu uses skincare products, `dec:skincare` and `step:sup-list` are answered by her menu (`completionSource: 'menu'`, `answeredBy`). Read each time, never saved. The Vendors & Backbar chapter counts both and its candle stays unlit until she works in it.
+
+**For ChatGPT (screens and research).**
+
+- "$X so far · Skincare prices still needed": G.selectInventorySummary(guide) now returns `unpriced: [{ id, name, group }]`. When every entry has `group: 'products'` the line is true as written. Today the speaker is in that list too, so the sample plan has one gear row and three products without an amount. `covered` (Build 126) is the flag for "Included in your skincare order".
+- The bed type picker in `public/companion/money-ledger.js` holds its two amounts as text ("$899 est.", "$749 est."). `bedTypes` in the same summary gives each type's `amount`, `source`, `sourceUrl`, `checkedOn` and `note`: please read them from there, so the picker follows the library.
+- A done row with `completionSource: 'menu'` carries `answeredBy` ("On your menu: Face Reality, Christina"). G.journeyChapter already uses it as the row's text. Showing it elsewhere is optional.
+- The names you asked for are in the engine, so no screen has to rename anything. If a screen holds "Trolley", "Storage trolley" or "Linens" as its own text, it can read the row's `name` in its place.
+- Speaker: send a product page that can be read by the page check and shows the price, and I will add the record under the category `Speakers`. The row picks it up with no engine change.
+- For the founder to decide, not built: when her menu uses Face Reality products, the step "Sign up for the Face Reality certification" still appears only if she records that line herself in Vendors & Backbar. The engine could show it from her menu.
+- Seen and left alone: Today still lists "How will you furnish the room?" and "Mark what you already own" while Opening essentials already holds her room. It is the same kind of seam as the skincare question.
+
+**Checks.** New: `tests/opening-estimates.test.mjs` (5). Updated: the tests that assumed the old question or the missing estimates, and `tests/fixtures/guide-33-catalog.json` keeps the 1.7.4 comparison on the library it was made with. Walk status is in the build's release note.

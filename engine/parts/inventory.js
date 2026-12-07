@@ -7,14 +7,28 @@
   /* The gear on her opening list. The third value joins an item to the engine's room need for the same job, which
      carries its estimate, its order and whether the suite she chose provides it. Build 126 (engine 1.8.30): task
      lighting and closed storage are on the list, so every room need is, and Money keeps their estimates when the
-     list is first made. The four without a need are joined to her suite by their own key (G.openingPresets). */
+     list is first made. The four without a need are joined to her suite by their own key (G.openingPresets).
+     Build 128 (engine 1.8.31): an item joined to a need is named as its need is, so every screen says the same
+     words. The fourth value is the kind of product in the research library that gives an item with no need its
+     estimate. No amount is written in this file. */
   const preset=[
     ['gear_bed','Treatment bed','chair'],['gear_chair','Practitioner stool','stool'],
-    ['gear_trolley','Trolley','trolley'],['gear_light','Task lighting','light'],['gear_storage','Closed storage','storage'],
-    ['gear_warmer','Towel warmer',''],
-    ['gear_steamer','Facial steamer',''],['gear_linens','Linens','linens'],
-    ['gear_speaker','Speaker',''],['gear_trash','Covered trash can','']
-  ].map(([id,name,need])=>({sourceRefId:'preset:'+id,name,need,group:'gear'}));
+    ['gear_trolley','Treatment trolley','trolley'],['gear_light','Task lighting','light'],['gear_storage','Closed storage','storage'],
+    ['gear_warmer','Towel warmer','','Towel warmers'],
+    ['gear_steamer','Facial steamer','','Facial steamers'],['gear_linens','Linens and covers','linens'],
+    ['gear_speaker','Speaker','','Speakers'],['gear_trash','Covered trash can','','Covered trash cans']
+  ].map(([id,name,need,kind])=>({sourceRefId:'preset:'+id,name,need,group:'gear',kind:kind || ''}));
+  /* The bed types she can pick on her list, each read from the library's example of that type. */
+  const bedType={hydraulic:'MMV-028',mechanical:'MMV-029'};
+  /* An estimate for gear on her list is a library record whose price was read on its own page within the last
+     `freshDays`: the amount, where it was read and the day. Of several, the lowest. Without one the item has no
+     estimate and Money asks for her amount: unknown is never zero. */
+  function libraryEstimate(records,asOf,pick){
+    const usable=r=>r.onPage && typeof r.upfront==='number' && r.upfront>0 && /^https:\/\//.test(r.source || '') && G.isDate(r.checkedOn) &&
+      !(G.tools.daysBetween(r.checkedOn,asOf)>G.tools.freshDays);
+    const r=records.filter(pick).filter(usable).sort((a,b)=>a.upfront-b.upfront)[0];
+    return r?{estPrice:r.upfront,source:r.vendor+' · '+r.product,sourceUrl:r.source,checkedOn:r.checkedOn,estNote:r.estimateNote || ''}:null;
+  }
   const statuses=['still_need','at_home','in_suite','ordered','arriving_today'];
   const validId=id=>typeof id==='string' && /^(preset:gear_|vision:|custom:|delivery:)[a-zA-Z0-9:_-]{1,140}$/.test(id);
   const amount=v=>typeof v==='number' && Number.isFinite(v) && v>=0 && v<=10000000 ? Math.round(v*100)/100 : null;
@@ -112,7 +126,7 @@
     }
     return {openingProducts,openingDevices};
   }
-  function materialize(g,raw){
+  function materialize(g,raw,K){
     const sources=openingSources(g);
     for(const device of sources.openingDevices){
       const purchased=g.shop.needs.find(n=>n.id===device.need)?.buy?.product;
@@ -137,6 +151,22 @@
       if(suite && !item.need && item.id.startsWith('preset:') && (suite.provides || []).includes(item.id.slice(7)) && item.whereStatus==='still_need' && !item.owned && !item.paid)
         item.providedBy={id:suite.id,label:suite.name || 'Space '+(spaces.indexOf(suite)+1)};
     }
+    /* Build 128: the estimate for gear on her list is read from the research library here, each time. A bed type she
+       picked takes the library's example of that type; gear with no need of its own takes the lowest listed price of
+       its kind; any other room item keeps the estimate its need carries. `estNote` and `bedTypes` are read-only. */
+    const catalog=K?.catalog?.records || [];
+    const bedEstimate=type=>libraryEstimate(catalog,g.asOf,r=>r.id===bedType[type]);
+    for(const item of Object.values(state.records)){
+      const row=preset.find(p=>p.sourceRefId===item.id);
+      if(!row)continue;
+      const est=item.id==='preset:gear_bed'?(item.variant?bedEstimate(item.variant):null):row.need?null:libraryEstimate(catalog,g.asOf,r=>r.category===row.kind);
+      for(const key of ['source','sourceUrl','checkedOn','estNote'])delete item[key];
+      Object.assign(item,est || {estPrice:null});
+    }
+    state.bedTypes=Object.keys(bedType).map(id=>{
+      const e=bedEstimate(id);
+      return {id,amount:e?e.estPrice:null,source:e?e.source:'',sourceUrl:e?e.sourceUrl:'',checkedOn:e?e.checkedOn:'',note:e?e.estNote:''};
+    });
     return state;
   }
   function selectInventorySummary(g){
@@ -170,13 +200,15 @@
       return {group,items:rows,inSuite:rows.filter(isStaged).length,
         total:G.tools.cents(rows.reduce((n,i)=>n+(i.amount??0),0)),missing:rows.filter(i=>i.amount===null && !i.covered).length};
     });
-    return {items,groups,suiteName:suite?.name || 'my suite',inSuite:items.filter(isStaged).length,
+    // Build 128: which rows still have no amount, by name, so a screen can say what would complete her estimate.
+    const unpriced=items.filter(i=>i.amount===null && !i.covered).map(i=>({id:i.id,name:i.name,group:i.group}));
+    return {items,groups,unpriced,bedTypes:data.bedTypes || [],suiteName:suite?.name || 'my suite',inSuite:items.filter(isStaged).length,
       arriving:items.filter(i=>i.status==='arriving_today' && (!i.eta || i.eta===g.asOf)).length,total:G.tools.cents(groups.reduce((n,x)=>n+x.total,0)),missing:groups.reduce((n,x)=>n+x.missing,0),rehearsalDate:rehearsal};
   }
   function syncOpeningInventory(input){
     const g=G.build(input), p=input.progress;
     if(G.newer(p))return p;
-    const prior=p?.ext?.inventory, state=materialize(g,prior || {});
+    const prior=p?.ext?.inventory, state=materialize(g,prior || {},input.knowledge);
     if(!prior?.initialized){
       const suite=g.spaces.items.find(s=>s.picked);
       for(const shelf of Array.isArray(input.legacyShelf)?input.legacyShelf:[]){
@@ -189,6 +221,12 @@
           whereStatus:staged?'in_suite':'at_home',suiteId:staged?suite?.id:'',owned:old?old.owned:!need,quantity:shelf.qty,expiryYm:shelf.expiry?.slice(0,7)});
         if(item)state.records[id]=item;
       }
+    }
+    // Build 128: the estimate on a gear row is read from the library each time. It is not kept with her plan, so a
+    // later research release never leaves an old amount behind in it.
+    for(const item of Object.values(state.records))if(item.id.startsWith('preset:')){
+      item.estPrice=null;
+      for(const key of ['source','sourceUrl','checkedOn'])delete item[key];
     }
     return G.syncInventoryRecords(p,input.knowledge,state);
   }
@@ -243,7 +281,7 @@
     const result=clean(slice);
     for(const i of Object.values(result?.records || {}))if(i.id.startsWith('custom:') || i.id.startsWith('vision:my:') || i.id.startsWith('delivery:'))i.name='Opening '+(i.group==='gear'?'equipment':'product');
     return result;
-  },read(c,g){g.openingInventory=c.ext.inventory?.initialized?materialize(g,c.ext.inventory):null;},
+  },read(c,g){g.openingInventory=c.ext.inventory?.initialized?materialize(g,c.ext.inventory,c.k):null;},
   commands:{
     syncInventoryRecords(ctx,state){const next=clean(state);if(next)Object.assign(ctx.slice,next);},
     editOpeningItem(ctx,id,patch,on){
@@ -258,7 +296,6 @@
       const next=cleanItem({...old,...patch,sourceRefId:id});if(!next)return;
       if(next.whereStatus==='arriving_today' && !next.eta)next.eta=on;
       if(old?.whereStatus==='in_suite' && patch.whereStatus==='still_need' && old.paid)return;
-      if(next.variant && id==='preset:gear_bed'){next.estPrice=next.variant==='mechanical'?899:749;next.source='Planning estimate';}
       if(G.isDate(patch.rehearsalDate))ctx.slice.rehearsalDate=patch.rehearsalDate;
       else if(patch.rehearsalDate==='')delete ctx.slice.rehearsalDate;
       const delivery=old && ['ordered','arriving_today'].includes(old.whereStatus) && ['in_suite','at_home'].includes(next.whereStatus);

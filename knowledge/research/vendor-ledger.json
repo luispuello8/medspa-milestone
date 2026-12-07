@@ -576,20 +576,21 @@
       "vendor": "SkinAct / Spa & Equipment",
       "product": "Versa hydraulic",
       "fit": "Solo studio; spa; clinic as appropriate",
-      "capability": "400 lb; hydraulic",
+      "capability": "400 lb; hydraulic; listed with a matching stool",
       "upfront": 749,
       "monthly": null,
       "regular": null,
       "basis": "Listed cash price",
       "otherCosts": "Freight, assembly, upholstery care, warranty",
       "verifyFirst": "Confirm current model capacity, dimensions, cleaning, access and delivered price",
-      "recorded": "The collection page no longer showed the price; the exact product page shows $749 for every colour; checked 2026-12-01.",
+      "recorded": "The collection page no longer showed the price; the exact product page shows $749 for every colour; checked 2026-12-01. Read again 2026-12-07: $749, listed as \"With Matching Beauty Stool\".",
       "source": "https://www.spaandequipment.com/products/versa-hydraulic-facial-spa-bed-chair-table-with-matching-beauty-stool",
       "check": {
         "result": "price_and_product_on_page",
-        "checkedOn": "2026-12-01",
+        "checkedOn": "2026-12-07",
         "detail": "upfront:yes"
-      }
+      },
+      "estimateNote": "This example is listed with a matching stool."
     },
     {
       "id": "MMV-029",
@@ -604,11 +605,11 @@
       "basis": "Listed cash price",
       "otherCosts": "Freight, assembly, upholstery care, warranty",
       "verifyFirst": "Confirm current model capacity, dimensions, cleaning, access and delivered price",
-      "recorded": "The old address moved to this product page, which shows $899; checked 2026-12-01.",
+      "recorded": "The old address moved to this product page, which shows $899; checked 2026-12-01. Read again 2026-12-07: $899.",
       "source": "https://www.spaandequipment.com/products/cosmo-fully-electric-treatment-table-facial-bed-massage-table",
       "check": {
         "result": "price_and_product_on_page",
-        "checkedOn": "2026-12-01",
+        "checkedOn": "2026-12-07",
         "detail": "upfront:yes"
       }
     },
@@ -2168,6 +2169,69 @@
         "checkedOn": "2026-12-02",
         "detail": "upfront:yes"
       }
+    },
+    {
+      "id": "MMV-105",
+      "category": "Towel warmers",
+      "vendor": "SkinAct",
+      "product": "12 piece hot towel cabinet",
+      "fit": "Solo treatment room",
+      "capability": "Holds up to 12 facial towels",
+      "upfront": 139,
+      "monthly": null,
+      "regular": null,
+      "basis": "Listed cash price",
+      "otherCosts": "Towels; shipping and tax",
+      "verifyFirst": "Confirm it fits the towels you use, where it will sit and plug in, and the delivered price",
+      "recorded": "Listed as \"12 Piece Hot Towel Cabinet\" at $139.00. Proposed by ChatGPT research on 2026-12-07; read on its page 2026-12-07.",
+      "source": "https://skinact.com/products/12-piece-hot-towel-cabinet-with-ul",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-12-07",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "id": "MMV-106",
+      "category": "Facial steamers",
+      "vendor": "SkinAct",
+      "product": "Digital Katana facial steamer",
+      "fit": "Solo treatment room",
+      "capability": "Digital controls; aromatherapy option",
+      "upfront": 239,
+      "monthly": null,
+      "regular": null,
+      "basis": "Listed cash price",
+      "otherCosts": "Water for the steamer; shipping and tax",
+      "verifyFirst": "Confirm the kind of water it needs, the warranty and the delivered price",
+      "recorded": "Listed as \"Digital Katana Facial Steamer With Aroma Therapy\" at $239.00. Proposed by ChatGPT research on 2026-12-07; read on its page 2026-12-07.",
+      "source": "https://skinact.com/products/digital-katana-facial-steamer-with-aroma-therapy",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-12-07",
+        "detail": "upfront:yes"
+      }
+    },
+    {
+      "id": "MMV-107",
+      "category": "Covered trash cans",
+      "vendor": "IKEA",
+      "product": "BROGRUND touch top trash can, 1 gallon",
+      "fit": "Solo treatment room",
+      "capability": "1 gallon; lid opens with a touch",
+      "upfront": 19.99,
+      "monthly": null,
+      "regular": null,
+      "basis": "Listed cash price",
+      "otherCosts": "Liners; tax; delivery when it is not picked up",
+      "verifyFirst": "Confirm the size suits your room. This is for ordinary room trash; sharps go in their own container",
+      "recorded": "Listed as \"BROGRUND Touch top trash can, stainless steel, 1 gallon\" at $19.99. Proposed by ChatGPT research on 2026-12-07; read on its page 2026-12-07.",
+      "source": "https://www.ikea.com/us/en/p/brogrund-touch-top-trash-can-stainless-steel-70433364/",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-12-07",
+        "detail": "upfront:yes"
+      }
     }
   ],
   "note": "Research ledger. A record reaches customers only when it is written into knowledge/guide/guide.json with its source. \"check\" is an automated look at the live source page: whether the recorded price and the product name appear on it. It does not confirm stock, tax, freight or contract terms.",
@@ -2195,6 +2259,10 @@
     {
       "on": "2026-12-02",
       "what": "Celluma PRO PLUS, NOVA and MYSTIQUE LED Mask (MMV-102 to MMV-104), the maker's professional-grade facial devices, each read on its product page. ELITE, CONTOUR, CONTOUR PLUS and DELUX are held until each configuration's price is read"
+    },
+    {
+      "on": "2026-12-07",
+      "what": "Towel warmer, facial steamer and covered trash can for the opening list (MMV-105 to MMV-107), proposed by ChatGPT research, each read on its product page. Versa hydraulic and Cosmo electric (MMV-028, MMV-029) read again: they are the two bed types on her opening list, and the Versa is listed with a matching stool. The speaker (JBL Go 4, $49.95 proposed) is held: its maker page refuses the page check, and the one readable store page showed $49.99 for another colour, out of stock"
     }
   ]
 }

@@ -347,7 +347,7 @@ test('the Blueprint says which moment it is: the same plan gives the same rev, a
   assert.equal(guide(p).blueprint.rev, guide(clone(p)).blueprint.rev);
   assert.match(guide(p).blueprint.rev, /^[0-9a-f]{8}$/);
   assert.notEqual(guide(G.setCapital(p, 6000)).blueprint.rev, guide(p).blueprint.rev);
-  assert.notEqual(guide(G.setStep(p, K, 'step:sup-list', true, D)).blueprint.rev, guide(p).blueprint.rev);
+  assert.notEqual(guide(G.setStep(p, K, 'step:sup-apply', true, D)).blueprint.rev, guide(p).blueprint.rev);
 });
 
 test('the Blueprint is her plan, never a promise: no lender language, estimates stay estimates', () => {

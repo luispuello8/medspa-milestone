@@ -274,7 +274,8 @@
     const rows = [];
     items.filter(i => i.done && i.completionSource !== 'foundation').forEach(i => {
       const chosen = made[i.id] && made[i.id].chosen;
-      rows.push({ on: i.completedOn || '', label: i.title, text: chosen ? [chosen.label || chosen.other || '', chosen.detail || ''].filter(Boolean).join(' · ') : 'Done', id: i.id });
+      // Build 128: a question her menu already answers says so, in place of a bare "Done".
+      rows.push({ on: i.completedOn || '', label: i.title, text: chosen ? [chosen.label || chosen.other || '', chosen.detail || ''].filter(Boolean).join(' · ') : i.answeredBy || 'Done', id: i.id });
     });
     ((guide.roadmap && guide.roadmap.replyLog) || []).filter(e => mine[e.id]).forEach(e => rows.push({ on: e.on || '', label: e.title + (e.targetLabel ? ' · ' + e.targetLabel : ''),
       text: (e.kind === 'terms' ? 'Terms: ' : 'Reply: ') + e.answer, id: e.id }));

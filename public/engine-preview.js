@@ -146,7 +146,7 @@
       });
     };
     if (live) acts.push(btn(i.kind === 'decision' ? 'Choose first option' : 'Done', function () { complete(true); }, 'small go'));
-    if (i.state === 'done' && i.completionSource !== 'foundation' && i.completionSource !== 'purchase') acts.push(btn('Undo', function () { complete(false); }));
+    if (i.state === 'done' && ['foundation', 'purchase', 'inventory', 'menu'].indexOf(i.completionSource) < 0) acts.push(btn('Undo', function () { complete(false); }));
     if (live) acts.push(i.week ? btn('Off my desk', function () { change(function (p) { return G.pinStep(p, K, i.id, ''); }); }) : btn('This week', function () { change(function (p) { return G.pinStep(p, K, i.id, d); }); }));
     if (live) acts.push(btn('Date', function () { var v = ask('A date she chooses (YYYY-MM-DD). Empty takes it away.', i.due); if (v !== undefined) change(function (p) { return G.dateStep(p, K, i.id, v); }); }));
     if (i.wait && live) {

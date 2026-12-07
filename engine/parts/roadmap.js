@@ -18,7 +18,9 @@
    WHAT AN ITEM SAYS
      state             'open', 'waiting' (she did her part; someone else has it now), 'done', or 'skipped' (not for her)
      completionSource  'you' (she ticked it), 'foundation' (credited from her questionnaire), 'purchase' (the
-                       purchasing ledger shows it happened), 'choice' (a decision made), 'record' (on file)
+                       purchasing ledger shows it happened), 'choice' (a decision made), 'record' (on file),
+                       'inventory' (her opening list shows it happened), 'menu' (her menu already answers it;
+                       `answeredBy` then says how, in words for a screen)
      tile, group, phase   where it is shown. `phase: 'opening-week'` is a time, not a tile: the item still has one tile
      why               what it makes possible. whyFirst: why it stands where it does in the order
      waitsOn[]         open items that usually come first. With `headsUp`, a warning. NEVER a lock: she may pin anything
@@ -318,17 +320,33 @@
       }
       destination.push(item); byId[item.id] = item;
     };
+    /* Build 128: her menu already names the skincare products she opens with, when a treatment on it uses them. The
+       question that asks which line she will start with, and the step that asks her to list her first products, are
+       answered by it: she is never asked twice. Read from her menu each time and never saved, so taking the products
+       off her menu brings both back. She can still open the question and record a line; her own answer stands. */
+    const skinServices = new Set(t.arr(t.obj(guide.vision).services).filter(s => s.group === 'skincare').map(s => s.id)), menuSkincare = [];
+    t.arr(t.obj(guide.vision).offerings).forEach(o => { if (skinServices.has(o.service)) t.arr(o.uses).forEach(u => {
+      if (u.kind === 'product' && !u.missing && !u.unavailable && !menuSkincare.some(x => x.id === u.id)) menuSkincare.push(u); }); });
+    const menuLines = menuSkincare.map(u => u.brandName).filter((name, i, all) => name && all.indexOf(name) === i);
+    const menuCount = menuSkincare.length + (menuSkincare.length === 1 ? ' product' : ' products');
+    const menuAnswers = !menuSkincare.length ? {} : { 'dec:skincare': 'On your menu: ' + (menuLines.length ? menuLines.join(', ') : menuCount), 'step:sup-list': 'On your menu: ' + menuCount };
     t.arr(guide.areas).forEach(a => {
       // The look of her brand is chosen in Candle 01 Vision, not as a launch task (the founder, Ember brief).
-      a.decisions.filter(d => d.id !== 'dec:brand-feel').forEach(d => add(decDef[d.id] || { id: d.id }, { kind: 'decision', title: d.title, how: d.why, why: d.why, areaId: a.id, done: d.status !== 'open', completionSource: d.status === 'made' ? 'choice' : d.status === 'settled' ? 'foundation' : '', completedOn: d.chosen ? d.chosen.date : '', due: datesSaved[d.id] || '',
-        // A choice comes before the work that follows from it.
-        usual: 0 }));
+      a.decisions.filter(d => d.id !== 'dec:brand-feel').forEach(d => {
+        const byMenu = d.status === 'open' && menuAnswers[d.id] || '';
+        add(decDef[d.id] || { id: d.id }, { kind: 'decision', title: d.title, how: d.why, why: d.why, areaId: a.id, done: d.status !== 'open' || !!byMenu, completionSource: byMenu ? 'menu' : d.status === 'made' ? 'choice' : d.status === 'settled' ? 'foundation' : '', completedOn: d.chosen ? d.chosen.date : '', due: datesSaved[d.id] || '',
+          ...(byMenu ? { answeredBy: byMenu } : {}),
+          // A choice comes before the work that follows from it.
+          usual: 0 });
+      });
       a.steps.forEach(s => {
         const def = stepDef[s.id] || { id: s.id }, staged = !!(s.assist && s.assist.stage);
         const products=Object.values(guide.openingInventory?.records || {}).filter(i=>i.group==='products');
         const inventoryDone=(s.id==='step:sup-order' && products.length>0 && products.every(i=>i.whereStatus!=='still_need')) ||
           (s.id==='step:sup-receive' && products.some(i=>i.receivedOn));
-        add(def, { kind: 'step', title: s.title, how: s.how, minutes: s.minutes, areaId: a.id, required: !s.canWait, done: s.done || inventoryDone, completionSource: inventoryDone?'inventory':!s.done ? '' : staged ? 'purchase' : s.fromAssessment ? 'foundation' : 'you', completedOn: s.doneOn || '',
+        const byMenu = !s.done && !inventoryDone && menuAnswers[s.id] || '';
+        add(def, { kind: 'step', title: s.title, how: s.how, minutes: s.minutes, areaId: a.id, required: !s.canWait, done: s.done || inventoryDone || !!byMenu, completionSource: inventoryDone?'inventory':byMenu ? 'menu' : !s.done ? '' : staged ? 'purchase' : s.fromAssessment ? 'foundation' : 'you', completedOn: s.doneOn || '',
+          ...(byMenu ? { answeredBy: byMenu } : {}),
           // Her own date, exactly as she gave it. The earlier journey capped it at her opening day; here it is kept.
           due: t.obj(progress.steps[s.id]).due || '', link: s.link, linkLabel: s.linkLabel, decisionId: s.decisionId, who: s.who, usual: typeof def.offsetDays === 'number' ? def.offsetDays : 14 });
       });

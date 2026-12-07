@@ -1,0 +1,41 @@
+{
+  "MMV-028": {
+    "id": "MMV-028",
+    "category": "Treatment furniture",
+    "vendor": "SkinAct / Spa & Equipment",
+    "product": "Versa hydraulic",
+    "fit": "Solo studio; spa; clinic as appropriate",
+    "capability": "400 lb; hydraulic",
+    "upfront": 749,
+    "monthly": null,
+    "regular": null,
+    "basis": "Listed cash price",
+    "otherCosts": "Freight, assembly, upholstery care, warranty",
+    "verifyFirst": "Confirm current model capacity, dimensions, cleaning, access and delivered price",
+    "source": "https://www.spaandequipment.com/products/versa-hydraulic-facial-spa-bed-chair-table-with-matching-beauty-stool",
+    "checkedOn": "2026-12-01",
+    "onPage": true,
+    "mark": "https://www.spaandequipment.com/cdn/shop/files/favicon.png?crop=center&height=180&v=1794249638&width=180"
+  },
+  "MMV-029": {
+    "id": "MMV-029",
+    "category": "Treatment furniture",
+    "vendor": "SkinAct / Spa & Equipment",
+    "product": "Cosmo electric",
+    "fit": "Solo studio; spa; clinic as appropriate",
+    "capability": "450 lb; electric height and backrest",
+    "upfront": 899,
+    "monthly": null,
+    "regular": null,
+    "basis": "Listed cash price",
+    "otherCosts": "Freight, assembly, upholstery care, warranty",
+    "verifyFirst": "Confirm current model capacity, dimensions, cleaning, access and delivered price",
+    "source": "https://www.spaandequipment.com/products/cosmo-fully-electric-treatment-table-facial-bed-massage-table",
+    "checkedOn": "2026-12-01",
+    "onPage": true,
+    "mark": "https://www.spaandequipment.com/cdn/shop/files/favicon.png?crop=center&height=180&v=1794249638&width=180"
+  },
+  "MMV-105": null,
+  "MMV-106": null,
+  "MMV-107": null
+}
