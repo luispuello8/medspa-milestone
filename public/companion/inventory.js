@@ -62,7 +62,7 @@
     if(previousSuite)places.push(['previous',item.place]);
     const preview=(!id || ownProduct(item))?'<div class="oi-product-preview" data-oi-preview>'+productThumb+'</div>':'';
     const identity=id?'':ui.field('Item name','name','','type="text" required maxlength="100"')+
-      ui.select('List','group',[['products',groupName('products')],['gear',groupName('gear')]],item.group);
+      ui.chips('What are you adding?','group',[['products','My own product'],['gear','Room gear']],item.group);
     const possession=fixed?'<p>'+esc(supplied?'Provided by '+item.provided.label:'I own this')+'</p>':
       ui.chips('Do you have it?','have',[['yes','I own this'],['no',incoming?'Still on order':'Still need']],item.hasItem?'yes':'no');
     const quantity=ui.field(incoming?'Quantity received':'How many?','qty',item.quantity || 1,'type="number" min="1" max="9999" step="1" inputmode="numeric" required');
