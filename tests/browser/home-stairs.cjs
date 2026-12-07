@@ -41,6 +41,8 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       assert.equal(await page.locator('[data-id=money] .hs-badge').innerText().then(x=>x.toLowerCase()),'continue');
       // The public site loads its typefaces over the network before the first layout measurement.
       await page.evaluate(() => document.fonts.ready.then(() => true));
+      // The deployed address adds its build label (public/build-info.js, 24 px) after the page loads; measure after it.
+      if (liveStaging) await page.locator('.mm-build').waitFor();
       const before=await coords();
       assert.equal((await page.locator('.hs-hero').boundingBox()).height,356);
       const pivot=await page.locator('.hs-pillar[data-id=business]').boundingBox();
