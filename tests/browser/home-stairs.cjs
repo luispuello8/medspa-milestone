@@ -23,7 +23,7 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
         return fs.existsSync(file)&&fs.statSync(file).isFile()?r.fulfill({path:file}):r.fulfill({status:404});
       });
       const nav=id=>page.locator('nav [data-v="'+id+'"]').click();
-      const coords=()=>page.evaluate(()=>['.th-strip','.hs-hero','.hs-top','.hs-hero h2','.th-check','.th-ember','.th-blueprint','.c-nav'].map(sel=>document.querySelector(sel).getBoundingClientRect().y));
+      const coords=()=>page.evaluate(()=>['.th-strip','.hs-hero','.hs-top','.hs-hero h2','.th-check','.th-ember','.c-nav'].map(sel=>document.querySelector(sel).getBoundingClientRect().y));
       const shot=async name=>{if(width===375&&out)await page.screenshot({path:path.join(out,name+'.png')})};
       const save=async (plan,answers=f.A({blocker:null}))=>{
         await page.evaluate(({plan,answers})=>{
@@ -93,7 +93,7 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       await save(complete,f.A({team:'solo'}));
       assert.match(await page.locator('.road-intro').innerText(),/7 of 7/);
       assert.match(await page.locator('.hs-pace').innerText(),/Launch plan complete/);
-      assert.match(await page.locator('.th-blueprint.ready').innerText(),/Preview your Blueprint/);
+      assert.match(await page.locator('.th-strip h1').innerText(),/Maya/);
       const count=await page.evaluate(()=>MMCompanionHost.guide().blueprint.openCount);
       assert(count>0);
       const tip=await page.locator('.th-plan .th-ember').innerText();
@@ -110,7 +110,8 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       assert.doesNotMatch(variants[1],/still need|safety/i);
       assert.equal(await page.locator('.hs-pillar.is-done').count(),4);
       await shot('Card-7-Blueprint');
-      await page.locator('.th-blueprint [data-cx=blueprint]').click();
+      await page.locator('.th-tools summary').click();
+      await page.locator('.th-tools [data-cx=blueprint]').click();
       const preview=page.locator('.c-layer.is-open').last();
       await preview.getByRole('button',{name:'Download PDF'}).waitFor();
       const download=page.waitForEvent('download');

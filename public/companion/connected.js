@@ -43,8 +43,8 @@
     },
     header(h, guide) {
       host = h;
-      const pill = document.querySelector(".cx-pill");
-      if (pill) { pill.textContent = "Foundation " + guide.foundation.answered + "/" + guide.foundation.total; pill.hidden = false; }
+      const slot = document.querySelector('.c-profile-slot');
+      if(slot && ui.profileMenu)slot.innerHTML=ui.profileMenu(guide);
     },
   };
   document.addEventListener('click', event => {

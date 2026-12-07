@@ -11,7 +11,7 @@
     return values.join(', ') || (f.multi && f.answered ? 'None selected' : 'Choose');
   }
   ui.actions.foundation = () => {
-    const sheet = ui.sheet('Your Foundation','');
+    const sheet = ui.sheet('My Profile','');
     const paint = () => {
       const g = ui.guide(), f = g.foundation;
       const body = sheet.querySelector('.cx-sheet');

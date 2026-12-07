@@ -227,8 +227,7 @@
 
   /* ---------- Today: what she needs to know, and what we prepared ---------- */
   function todayView() {
-    const name = state.firstName ? ', ' + state.firstName : '';
-    return window.MMConnected.today(guide(), C.greeting(new Date().getHours()) + name);
+    return window.MMConnected.today(guide(), C.greeting(new Date().getHours()));
   }
   /* One honest sentence about where she is. */
   function companionLine(g, r) {

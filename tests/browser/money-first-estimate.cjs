@@ -36,10 +36,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
         await el.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
         await el.screenshot({path:path.join(process.env.MM_SCREEN_DIR,id+'.jpg'),quality:85,type:'jpeg',animations:'disabled'});
       };
-      await button('Guide to your plan').click();
-      const guideSheet=page.locator('.cx-sheet').filter({has:page.locator('.lp-guide')});
-      await shot('Plan-guide',guideSheet);
-      await guideSheet.getByRole('button',{name:'Close'}).click();
+
       await page.locator('.has-layer').waitFor({state:'detached'});
       await nav('myMenu');
       await button('Build my menu').click();

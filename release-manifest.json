@@ -16,6 +16,23 @@
   },
   "builds": [
     {
+      "build": 113,
+      "date": "2026-12-06",
+      "by": "ChatGPT",
+      "title": "A personal welcome and profile menu on Today",
+      "review": "founder",
+      "engine": "1.8.20",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Today greets you by local time. Open the avatar beside Search for My Profile or your Launch Blueprint PDF."
+      ],
+      "known": [],
+      "toTest": [
+        "Open Today on a phone. Tap the avatar, review My Profile, and preview your Launch Blueprint."
+      ]
+    },
+    {
       "build": 112,
       "date": "2026-12-06",
       "by": "ChatGPT",
