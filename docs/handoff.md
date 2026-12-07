@@ -1832,3 +1832,10 @@ Run the callback-log browser walkthrough at 375 and 1280 px. It checks the rent 
 - Retired on Today: the This Week and This Month tabs, the Candle Journey fold, the Next row, the start-by line under the date, the "Swap task" first-time hint in Ember's line.
 - Tests: tests/today-cards.test.mjs (rows, agenda, Ember, journey); tests/browser/today-final.cjs (the layout, the day sheet and its reply, Candle Journey, at 375, 320 and 1280); today-swap, callback-log, today-records and task-fold follow the new tabs and strip. home-stairs.cjs and milestone-release.cjs were already stale; week-desk.cjs, search.cjs and milestone-foundation.cjs fail their first wait on the published Build 120 too (they expect the old first paint of Today) and still need a pass.
 - **For ChatGPT:** this is the founder's final Today picture built on the live route. The staircase art is yours and unchanged apart from the toggle, the candle tap and the foot line; inside the Journey tab the "n of 7" line and the date row are hidden because the three facts above say them.
+
+### December 7 · Build 123 · My Milestone question editors
+- Branch `chatgpt/milestone-question-workflow`, integrated baseline Build 122.
+- Individual answers, confirmations and dated reminders cover all 59 multi-question tasks, including the existing suite-specific rent editor. Find a task also opens applicable practice records.
+- The founder approved private per-question storage on test. Engine 1.8.27 uses plan format 11 when a new answer is saved. Shared exports omit the answer text.
+- Automated coverage includes per-question state, old notes, party isolation, Today and the calendar. Browser walks cover the task catalog, reload, room and paperwork editors, and replies on phone and desktop.
+- The previous Build 122 GitHub deployment stopped at missing Cloudflare credentials. Check the live build and tag before announcing availability.

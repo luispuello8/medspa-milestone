@@ -151,19 +151,21 @@
     const tasks = {};
     const put = (id, questions, related, noteLabel) => {
       const s = step(id);
-      const list = questions.filter(Boolean).filter((q, i, all) => all.indexOf(q) === i);
-      tasks[id] = { heading: HEADINGS[id], picks: picks.slice(), questions: list, next: list[0] || '', related: related,
+      const entries = questions.filter(Boolean).map(q => typeof q === 'string' ? {text:q} : q).filter(q => q.text);
+      const list = [...new Set(entries.map(q => q.text))];
+      tasks[id] = { heading: HEADINGS[id], picks: picks.slice(), questions: list, questionIds: list.map(text => entries.find(q => q.text === text).id), next: list[0] || '', related: related,
         note: s.note || '', noteLabel: noteLabel || (s.assist && s.assist.noteLabel) || 'Your notes' };
     };
-    const asks = id => ((step(id).assist || {}).asks || []).slice();
+    const asks = id => ((step(id).assist || {}).asks || []).map((text, i) => ({id:'ask-' + (i + 1), text}));
     const carried = ids => ids.map(step).filter(s => s.note).map(s => ({ label: s.title, note: s.note }));
 
     /* 1. List what the room must have: the checks her picked space does not meet yet, tailored to her menu. */
-    const needs = checks.filter(ch => !met(ch.id)).map(ch => {
+    const requirement = ch => {
       if (ch.id === 'sink' && hydro) return 'A sink with running water near the room, for your hydro facial machine';
       if (ch.id === 'laundry') return linens ? 'Where laundry will happen for client towels and linens' : '';
       return ch.label;
-    });
+    };
+    const needs = checks.filter(ch => !met(ch.id)).map(ch => ({id:ch.id, text:requirement(ch)}));
     put('step:space-needs', needs, [], '');
 
     /* 2. Visit two spaces: at each space, the checks it does not meet yet and its monthly total if she has no rent for it. */
@@ -172,9 +174,9 @@
       const name = sp.name || ('Space ' + (i + 1));
       const missing = relevant.filter(ch => !(sp.has && sp.has[ch.id])).map(ch => ch.label.toLowerCase());
       const parts = missing.concat(sp.rent === null ? ['the monthly total, not just the rent'] : []);
-      return parts.length ? name + ': ' + parts.join(', ') : '';
-    }) : relevant.map(ch => ch.label).concat(['The monthly total, not just the rent']);
-    put('step:space-tour', tour.concat(asks('step:space-tour').filter(q => /shares/i.test(q))), carried(['step:space-needs']), '');
+      return {id:'tour-' + sp.id, text:parts.length ? name + ': ' + parts.join(', ') : ''};
+    }) : relevant.map(ch => ({id:ch.id, text:ch.label})).concat([{id:'monthly-total', text:'The monthly total, not just the rent'}]);
+    put('step:space-tour', tour.concat(asks('step:space-tour').filter(q => /shares/i.test(q.text))), carried(['step:space-needs']), '');
 
     /* 3. Ask what the rent includes: the total, then laundry and water if her menu needs them and Money does not know yet. */
     const included = [rentKnown
@@ -206,9 +208,9 @@
 
     /* 4. Ask the landlord your questions: only what is still open once the rent answer is in. */
     const rentDone = settled('step:space-included');
-    const landlord = asks('step:space-landlord').filter(q => !(rentDone && q === 'What the rent includes'));
-    if (rentDone) landlord.unshift('Which parts of the rent quote still need written confirmation?');
-    if (hydro && !met('sink')) landlord.push('Can I add a sink for my hydro facial machine?');
+    const landlord = asks('step:space-landlord').filter(q => !(rentDone && q.text === 'What the rent includes'));
+    if (rentDone) landlord.unshift({id:'rent-writing',text:'Which parts of the rent quote still need written confirmation?'});
+    if (hydro && !met('sink')) landlord.push({id:'hydro-sink',text:'Can I add a sink for my hydro facial machine?'});
     put('step:space-landlord', landlord, carried(['step:space-included']), 'Landlord’s answer');
 
     /* 5. Confirm the address allows your services: unchanged, with the landlord's answer carried in. */
@@ -216,9 +218,9 @@
 
     /* 6. Lease review: what the landlord agreed to, checked in writing. */
     const review = asks('step:space-review');
-    if (rentDone) review.unshift('Where does the lease record what the landlord agreed to include?');
-    if (rentDone && linens) review.unshift('Does the lease say whether laundry is included in the rent or billed separately?');
-    if (rentDone && hydro) review.unshift('Does the lease cover water for your hydro facial machine?');
+    if (rentDone) review.unshift({id:'lease-terms',text:'Where does the lease record what the landlord agreed to include?'});
+    if (rentDone && linens) review.unshift({id:'lease-laundry',text:'Does the lease say whether laundry is included in the rent or billed separately?'});
+    if (rentDone && hydro) review.unshift({id:'lease-water',text:'Does the lease cover water for your hydro facial machine?'});
     put('step:space-review', review, carried(['step:space-included', 'step:space-landlord']), '');
 
     // The wording follows her choice of space: "suite" for a suite in a shared building.
@@ -411,7 +413,35 @@
       ['step:google-create','step:ms-create','step:email-own','step:email-phone','step:email-baa'].includes(id)?'dec:email':null;
     const decision=decisionId && g.areas.flatMap(a=>a.decisions).find(d=>d.id===decisionId)?.chosen;
     if(decision)related.unshift({label:'Your saved choice',note:decision.label});
-    return { heading:'Questions to answer', picks, related, questions:prompts.map(q=>q.replace('{service}',example)) };
+    return { heading:'Questions to answer', picks, related, questions:prompts.map(q=>q.replace('{service}',example)),
+      questionIds:prompts.map((q,i)=>'prompt-'+(i+1)+(q.includes('{service}') && picks[0] ? '-'+(picks[0].visit || picks[0].service).replace(/^trt:/,'') : '')) };
+  }
+
+  // Catalog question slots keep their identity when reworded. Room checks and suites have their own IDs.
+  function milestoneAnswers(g, id, target = '') {
+    if (!G.hasMilestoneQuestions(id)) return null;
+    const task = milestoneTaskGuide(g,id), item = G.milestoneItem(g,id);
+    if (!task || !item) return null;
+    const saved = g.roadmap.questionAnswers || {}, rows = new Map();
+    function row(qid, text, active) {
+      const key = id + '#' + qid + (target ? '@' + target : '');
+      const record = saved[key], followUp = item.followUps.find(f => f.key === key);
+      return {id:qid, key, text, active, answer:record?.answer || '', on:record?.on || '',
+        state:followUp ? 'waiting' : record?.state || 'open', followUp:followUp || null};
+    }
+    task.questions.forEach((text,i) => {
+      const qid = task.questionIds[i];
+      rows.set(qid,row(qid,text,true));
+    });
+    const targets = item.targets.slice();
+    for (const [key,record] of Object.entries(saved)) {
+      if (!key.startsWith(id+'#')) continue;
+      const [qid,party=''] = key.slice(id.length+1).split('@');
+      if (party && !targets.some(t=>t.id===party)) targets.push({id:party,label:record.party || party});
+      if (party===target && !rows.has(qid)) rows.set(qid,row(qid,record.label,false));
+    }
+    const questions = [...rows.values()], current = questions.filter(q => q.active);
+    return {questions, targets, allAnswered:current.length>0 && current.every(q=>q.state==='answered')};
   }
 
   /* My Decision Log: what is true now, what she is still waiting to hear, then what she decided and heard, by date.
@@ -462,6 +492,6 @@
     needs: ['ledger', 'roadmap'],
     gives: ['room'],
     read: read,
-    functions: { answerSuiteQuestions: answerSuiteQuestions, lockedTaskContext, taskConfirmation, milestoneTaskGuide: milestoneTaskGuide, roomTaskGuide: roomTaskGuide, decisionLogPages: decisionLogPages }
+    functions: { milestoneAnswers, answerSuiteQuestions: answerSuiteQuestions, lockedTaskContext, taskConfirmation, milestoneTaskGuide: milestoneTaskGuide, roomTaskGuide: roomTaskGuide, decisionLogPages: decisionLogPages }
   });
 });

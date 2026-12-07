@@ -62,9 +62,7 @@ async function run(){
       if(home.y+home.height>nav.y+1)failures.push(['Today',Math.round(home.y+home.height-nav.y)]);
       if(tasks.length)await page.locator('nav [data-v=milestone]').click();
       for(const id of tasks){
-        const safety=id.startsWith('comp:');
-        await page.locator('[data-cx=pane][data-id="'+(safety?'safety':'roadmap')+'"]').click();
-        const selector=page.locator(safety?'[data-safety-jump]':'[data-ms-task]');
+        const selector=page.locator('[data-ms-task]').first();
         if(await selector.locator('option[value="'+id+'"]').count()){
           await selector.selectOption(id);
         }else{
@@ -79,10 +77,10 @@ async function run(){
         }
         const result=await layer.evaluate(l=>{
           const known=l.querySelector('[data-confirm-known]'), send=l.querySelector('.ms-quote-page [data-mail]');
-          const first=l.querySelector('.ms-questions,.rg-sheet ol,.ms-locked-context');
+          const first=l.querySelector('.ms-questions,.mq-list,.rg-sheet ol,.ms-locked-context');
           const action=known||send||l.querySelector('[data-choose],[data-room-done],[data-finish],form button[type=submit]');
           // Sprint 2: a task with questions is answered through Log answers (its note folds away).
-          const input=known||send||l.querySelector('[data-cx=logAnswers]')||l.querySelector('.ms-option-picker select,.rg-sheet textarea,.s-record input,.s-record textarea,form select');
+          const input=known||send||l.querySelector('[data-cx=logAnswers],.mq-disclosure>summary,.mq-row')||l.querySelector('.ms-option-picker select,.rg-sheet textarea,.s-record input,.s-record textarea,form select');
           if(!first||!action||!input)return 'missing guidance, answer or primary action';
           for(const [key,el] of [['guidance',first],['answer',input],['action',action]]){
             const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;

@@ -456,3 +456,11 @@ G.milestoneTaskGuide(guide, id) returns the questions and applicable opening-men
 G.lockedTaskContext(guide) reads confirmed opening-menu and Vision picks. G.taskConfirmation(guide, id) returns saved answers for an explicitly confirmable step. Confirmation writes through the existing step and note APIs.
 
 G.saveSupplierPortal(plan, K, brandId, url) records a supplier’s HTTPS sign-in page in `plan.ext.today`. Shared-plan exports omit these links. Today reads daily checks from `guide.safety.binder` for the sealed menu.
+
+## Milestone question answers
+
+Build 123 uses engine 1.8.27 and plan format 11. G.hasMilestoneQuestions(id) identifies the standard multi-question editor. G.milestoneAnswers(guide, id, target) returns each question's stable key, display text, saved answer, state and dated follow-up. The rent task keeps its suite-specific controls and financial fields.
+
+G.saveMilestoneAnswer(plan, K, id, question, target, values, on) accepts the question label, an answered or confirm state, the founder's text and an optional follow-up date. A reply clears only its own callback. The current answer lives in `plan.ext.roadmap.questionAnswers` independently of the bounded Decision Log. Question records and log text are omitted from shareable plans. Earlier plans and task notes remain readable.
+
+G.milestoneItem(guide, id) also resolves applicable practice records outside the four chapter counts. Those records appear under Find a task and may carry question follow-ups on Today and the calendar.

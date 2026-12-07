@@ -740,7 +740,8 @@
       if ((stage === 'own' || !stage) && as.records && as.records.indexOf('note') >= 0) rec += '<section class="s-box s-record"><header><h2>Your notes</h2><span>Stay on this device</span></header>' + field(esc(as.noteLabel || 'What you found out'), 'note', 'area', s.note) + '</section>';
       var roadmapItem = singleStep && g.roadmap.items.find(item => item.id === s.id);
       var needsAnswer = singleStep && !stage && !as.view && !rec;
-      if (needsAnswer) rec = '<section class="s-box s-record">' + field('What did you decide or confirm?', 'note', 'area', s.note) + '</section>';
+      if (needsAnswer && G.hasMilestoneQuestions(s.id)) rec = '<details class="s-box s-record"><summary>Task notes (optional)</summary>' + field('Task note', 'note', 'area', s.note) + '</details>';
+      else if (needsAnswer) rec = '<section class="s-box s-record">' + field('What did you decide or confirm?', 'note', 'area', s.note) + '</section>';
       if (singleStep && !needsAnswer && !rec.includes('name="note"')) rec += '<section class="s-box s-record">' + field('Your answer or reference (optional)', 'note', 'area', s.note) + '</section>';
       var taskTools = roadmapItem ? '<div class="wd-links">' + window.MMConnected.callbackControl(roadmapItem) +
         '<button type="button" class="wd-button" data-step-week aria-pressed="' + (roadmapItem.week === g.desk.weekOf) + '">' + (roadmapItem.week === g.desk.weekOf ? 'On this week' : '+ This week') + '</button>' +
@@ -823,7 +824,7 @@
       function val(name) { var x = page.querySelector('[name="' + name + '"]'); return x ? x.value.trim() : ''; }
       function amt(name) { var v = val(name).replace(/[$,\s]/g, ''); return v !== '' && /^\d+(\.\d{1,2})?$/.test(v) ? Number(v) : null; }
       function problem() {
-        if (needsAnswer && !val('note')) return 'Add your answer to complete this step.';
+        if (needsAnswer && !val('note') && !G.milestoneAnswers(guide(),s.id,page.querySelector('[data-mq-task]')?.dataset.mqTarget)?.allAnswered) return 'Answer the questions or add a task note to complete this step.';
         if (stage === 'quote' && amt('quote') === null) return 'Add the total they quoted to finish this step.';
         if (stage === 'order' && amt('paid') === null) return 'Add what you paid. Leave this step open until you have really ordered.';
         if (stage === 'receive' && (!G.isDate(val('receivedOn')) || val('receivedOn') > g.asOf)) return 'Pick the day it arrived, today or earlier.';
@@ -833,6 +834,7 @@
       }
       function check() { var p = problem(); btn.disabled = !!p; hintEl.textContent = p; }
       function mailto() { if (mail && ta) mail.href = 'mailto:?subject=' + encodeURIComponent('A question from ' + (g.practiceName || 'a new aesthetic practice')) + '&body=' + encodeURIComponent(ta.value); }
+      page.addEventListener('milestone-answer-saved',check);
       check(); mailto();
       page.addEventListener('input', function (e) {
         var t = e.target;

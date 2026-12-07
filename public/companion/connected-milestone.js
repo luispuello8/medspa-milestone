@@ -67,8 +67,9 @@
   }
   function overviewPicker(g){
     const options=items=>items.map(i=>'<option value="'+esc(i.id)+'">'+esc(i.title)+'</option>').join('');
+    const records=g.roadmap.records.length?'<optgroup label="Practice records">'+options(g.roadmap.records)+'</optgroup>':'';
     const groups=g.tiles.map(t=>'<optgroup label="'+esc(t.label)+'">'+options(g.roadmap.items.filter(i=>i.tile===t.id && live(i)))+'</optgroup>').join('');
-    return '<label class="ms-jump"><span>Find a task</span><select data-ms-task><option value="">Choose from your plan</option><optgroup label="Opening plan">'+g.homeJourney.chapters.slice(0,3).map(c=>'<option value="chapter/'+esc(c.id)+'">'+esc(c.label)+'</option>').join('')+'</optgroup>'+groups+'</select></label>';
+    return '<label class="ms-jump"><span>Find a task</span><select data-ms-task><option value="">Choose from your plan</option><optgroup label="Opening plan">'+g.homeJourney.chapters.slice(0,3).map(c=>'<option value="chapter/'+esc(c.id)+'">'+esc(c.label)+'</option>').join('')+'</optgroup>'+groups+records+'</select></label>';
   }
   const completed=g=>g.completedSteps.length?'<details class="cx-card cx-done"><summary>Completed &amp; credited steps'+(g.foundation.creditedCount?' ('+esc(g.foundation.creditedCount)+' from My Profile)':'')+'</summary>'+g.completedSteps.map(i=>row(i,g,{all:true})).join('')+'</details>':'';
   const quiet=(label,tab)=>'<button type="button" data-cx="tab" data-id="'+tab+'">'+esc(label)+'</button>';

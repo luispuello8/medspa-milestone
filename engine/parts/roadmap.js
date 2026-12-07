@@ -91,7 +91,7 @@
   const FOLLOW_UP = ['step:space-included', 'step:space-landlord', 'step:space-review', 'step:space-zoning', 'step:sup-terms', 'step:room-device',
     'step:adviser-call', 'step:biz-register', 'step:sup-apply', 'step:fr-cert', 'step:open-test'];
   const MAX_CALLBACKS = 200, MAX_REPLIES = 250;
-  const QUESTION = /^[a-z][a-z0-9-]{0,30}$/;
+  const QUESTION = /^[a-z][a-z0-9-]{0,65}$/;
   const keyOf = (id, target, question) => id + (question ? '#' + question : '') + (target ? '@' + target : '');
   const splitKey = key => {
     const s = String(key), at = s.indexOf('@'), head = at < 0 ? s : s.slice(0, at), hash = head.indexOf('#');
@@ -100,6 +100,15 @@
   const goodKey = key => { const k = splitKey(key); return ITEM_ID.test(k.id) && (!k.question || QUESTION.test(k.question)) && (!k.target || TARGET.test(k.target)); };
   const goodQuestion = q => q === undefined || q === null || q === '' || (typeof q === 'string' && QUESTION.test(q));
   const goodTarget = target => target === undefined || target === null || target === '' || (typeof target === 'string' && TARGET.test(target));
+
+  const specializedTasks = new Set(['step:space-included','step:biz-name','step:sup-list','step:room-own']);
+  function hasMilestoneQuestions(id) {
+    return typeof id === 'string' && ITEM_ID.test(id) && !id.startsWith('dec:') && !specializedTasks.has(id);
+  }
+
+  function milestoneItem(g,id) {
+    return g.roadmap.items.find(i=>i.id===id) || g.roadmap.records?.find(i=>i.id===id);
+  }
 
   const config = (k, t) => t.obj(t.obj(k.connect).roadmap);
   const fill = (text, values) => String(text || '').replace(/\{([a-z]+)\}/g, (_, key) => values[key] === undefined ? '' : String(values[key]));
@@ -141,6 +150,17 @@
     const history = t.arr(r.replyLog).filter(e => e && ITEM_ID.test(e.id) && t.isDate(e.on) && t.words(e.answer, 300) && goodTarget(e.target))
       .slice(-MAX_REPLIES).map(e => { const x = { id: e.id, on: e.on, answer: t.words(e.answer, 300) }; if (e.target) x.target = e.target; if (typeof e.question === 'string' && QUESTION.test(e.question)) x.question = e.question; if (e.kind === 'terms') x.kind = 'terms'; return x; });
     if (history.length) out.replyLog = history;
+    const answers = {};
+    for (const [key,value] of Object.entries(t.obj(r.questionAnswers))) {
+      const {id,question} = splitKey(key), entry = t.obj(value);
+      if (!goodKey(key) || !question || !hasMilestoneQuestions(id) || !t.isDate(entry.on)) continue;
+      const label = t.words(entry.label,240), answer = t.words(entry.answer,300);
+      if (!label || !['answered','confirm'].includes(entry.state) || (entry.state==='answered' && !answer)) continue;
+      answers[key] = {label, state:entry.state, on:entry.on};
+      if (answer) answers[key].answer = answer;
+      if (entry.party) answers[key].party = t.words(entry.party,100);
+    }
+    if (Object.keys(answers).length) out.questionAnswers = answers;
     if (Object.keys(desk).length) out.desk = desk;
     if (Object.keys(waits).length) out.waits = waits;
     if (Object.keys(dates).length) out.dates = dates;
@@ -253,8 +273,8 @@
     const savedCallbacks = Object.keys(t.obj(slice.callbacks)).map(key => Object.assign({ key: key }, splitKey(key), slice.callbacks[key]));
 
     /* The fields every kind of item shares. `def` is its knowledge record; `base` is what differs by kind. */
-    const items = [], byId = Object.create(null);
-    const add = (def, base) => {
+    const items = [], records = [], byId = Object.create(null);
+    const add = (def, base, destination = items) => {
       const areaId = base.areaId || own.area[def.id] || '', tile = def.tile || t.obj(cfg.areaTile)[areaId] || '';
       const item = Object.assign({ id: def.id, kind: 'step', title: '', how: '', minutes: null, areaId: areaId, tile: tile, tileLabel: tileLabel[tile] || '', group: def.group || t.obj(cfg.areaGroup)[areaId] || '', phase: def.phase || '',
         required: true, state: 'open', done: false, completionSource: '', completedOn: '', why: def.why || '', whyFirst: '', waitsOn: [], headsUp: '', wait: null, quick: false,
@@ -283,7 +303,7 @@
       item.followUps = []; item.followUp = null;
       // A follow-up tied to a service shows only while that service is on her opening menu. A follow-up stays on a
       // finished task (an order placed, its delivery still owed) until she logs the reply; it never reopens the task.
-      if (item.canFollowUp && item.state !== 'skipped') {
+      if ((item.canFollowUp || hasMilestoneQuestions(item.id)) && item.state !== 'skipped') {
         item.followUps = savedCallbacks.filter(cb => cb.id === item.id && onMenu(cb.service)).map(cb => {
           const to = item.targets.find(x => x.id === (cb.target || cb.suite));
           return { key: cb.key, target: cb.target, question: cb.question || '', targetLabel: to ? to.label : '', date: cb.date, subject: cb.subject || '', service: cb.service || '', attempts: cb.attempts || 0, overdue: cb.date < asOf };
@@ -296,7 +316,7 @@
           }
         }
       }
-      items.push(item); byId[item.id] = item;
+      destination.push(item); byId[item.id] = item;
     };
     t.arr(guide.areas).forEach(a => {
       // The look of her brand is chosen in Candle 01 Vision, not as a launch task (the founder, Ember brief).
@@ -312,8 +332,8 @@
     });
     /* Requirements that are also work (insurance, a business license, waste pickup): the same record Service Safety shows. */
     t.arr(guide.comply).forEach(row => {
-      const def = compDef[row.id]; if (!def || !def.tile) return;
-      add(def, { kind: 'paperwork', title: row.title, how: row.note, why: def.why || row.note, areaId: '', done: row.status === 'onfile', state: row.status === 'na' ? 'skipped' : 'open', completionSource: row.status === 'onfile' ? 'record' : '', due: datesSaved[row.id] || '', link: row.link, linkLabel: row.linkLabel });
+      const def = compDef[row.id]; if (!def) return;
+      add(def, { kind: 'paperwork', tileLabel:tileLabel[def.tile] || 'Practice records', title: row.title, how: row.note, why: def.why || row.note, areaId: '', done: row.status === 'onfile', state: row.status === 'na' ? 'skipped' : 'open', completionSource: row.status === 'onfile' ? 'record' : '', due: datesSaved[row.id] || '', link: row.link, linkLabel: row.linkLabel }, def.tile ? items : records);
     });
 
     /* What usually comes first, and what each open item is waiting on. */
@@ -406,13 +426,14 @@
     });
 
     const all = count(items);
-    guide.roadmap = { items: items, counts: all, complete: all.total > 0 && all.open === 0, empty: all.total === 0,
+    guide.roadmap = { items: items, records, counts: all, complete: all.total > 0 && all.open === 0, empty: all.total === 0,
       phases: t.arr(cfg.phases).map(p => { const list = items.filter(i => i.phase === p.id); return Object.assign({ id: p.id, label: p.label, items: show(list) }, count(list)); }),
       waiting: items.filter(i => i.state === 'waiting').map(i => i.id) };
     /* Every open follow-up, one row per party, soonest first: what Today brings back when it is due. A row carries
        the task's id and its own key, so a tap lands on the same record. */
+    guide.roadmap.questionAnswers = t.obj(slice.questionAnswers);
     guide.roadmap.callbacks = [];
-    items.forEach(i => i.followUps.forEach(f => guide.roadmap.callbacks.push(Object.assign({ id: i.id, title: i.title, tile: i.tile, tileLabel: i.tileLabel, due: i.due, week: i.week, done: i.done }, f))));
+    items.concat(records).forEach(i => i.followUps.forEach(f => guide.roadmap.callbacks.push(Object.assign({ id: i.id, title: i.title, tile: i.tile, tileLabel: i.tileLabel, due: i.due, week: i.week, done: i.done }, f))));
     guide.roadmap.callbacks.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : byId[a.id].rank - byId[b.id].rank || (a.key < b.key ? -1 : 1)));
     /* What she heard back, newest first, with the task's title and the party's name. */
     const nameOf = (id, target) => { const it = byId[id]; const to = it && t.arr(it.targets).find(x => x.id === target); return to ? to.label : ''; };
@@ -513,10 +534,31 @@
        again moves that one follow-up (keeping its tries and service); another target is another follow-up. On a
        Space & Room task with no target, the suite she chose is the target. `service` (a service or treatment id)
        ties it to that service; '' clears it; undefined keeps it. */
+    saveMilestoneAnswer(ctx, id, question, target, values, on) {
+      const t = ctx.tools, v = t.obj(values);
+      if (!known(ctx,id) || !hasMilestoneQuestions(id) || !QUESTION.test(question) || !goodTarget(target) || !t.isDate(on)) return;
+      const key = keyOf(id,target,question), label = t.words(v.label,240), answer = t.words(v.answer,300);
+      if (!label || !['answered','confirm'].includes(v.state) || (v.state==='answered' && !answer)) return;
+      if (v.date && (v.state!=='confirm' || !t.isDate(v.date))) return;
+      if (v.date && !ctx.slice.callbacks?.[key] && Object.keys(ctx.slice.callbacks || {}).length>=MAX_CALLBACKS) return;
+      const all = ctx.slice.questionAnswers || (ctx.slice.questionAnswers = {});
+      const previous = all[key];
+      const entry = {label, state:v.state, on};
+      if (answer) entry.answer = answer;
+      const party = t.words(v.party,100);
+      if (party) entry.party = party;
+      if (!previous || previous.state!==entry.state || previous.answer!==entry.answer || previous.label!==label) {
+        all[key] = entry;
+        const summary = v.state==='answered' ? answer : 'Need to confirm';
+        addReply(ctx, Object.assign({id,question,on,answer:t.words(label+' '+summary,300)},target ? {target} : {}));
+      }
+      if (v.date) commands.scheduleCallback(ctx,id,v.date,label,target,undefined,question);
+      else commands.clearCallback(ctx,id,target,question);
+    },
     scheduleCallback(ctx, id, date, subject, target, service, question) {
       const t = ctx.tools, K = ctx.knowledge;
-      if (!known(ctx, id) || !t.isDate(date) || !goodTarget(target) || !goodQuestion(question) || (FOLLOW_UP.indexOf(id) < 0 && !t.arr(K.compliance).some(x => x.id === id) && !t.arr(K.steps).some(x => x.id === id && x.wait))) return;
-      if (!target && /^step:space-/.test(id)) { const picked = t.arr(ctx.plan.spaces).find(sp => sp.picked); if (picked) target = picked.id; }
+      if (!known(ctx, id) || !t.isDate(date) || !goodTarget(target) || !goodQuestion(question) || (!(question && hasMilestoneQuestions(id)) && FOLLOW_UP.indexOf(id) < 0 && !t.arr(K.compliance).some(x => x.id === id) && !t.arr(K.steps).some(x => x.id === id && x.wait))) return;
+      if (!target && !question && /^step:space-/.test(id)) { const picked = t.arr(ctx.plan.spaces).find(sp => sp.picked); if (picked) target = picked.id; }
       const callbacks = ctx.slice.callbacks || (ctx.slice.callbacks = {}), key = keyOf(id, target, question);
       if (!callbacks[key] && Object.keys(callbacks).length >= MAX_CALLBACKS) return;
       const kept = Object.assign({}, callbacks[key] || {}, { date: date }), words = t.words(subject, 120);
@@ -665,6 +707,7 @@
       // What leaves her device: the dates of her follow-ups, never what she asked, who she asked or what they said.
       // The key stays: a target is an id ('s1', 'ins:cmf'), never a suite's name, so the same follow-ups come back.
       const shared = Object.assign({}, slice); delete shared.replyLog;
+      delete shared.questionAnswers;
       if (shared.callbacks) {
         const dates = {};
         Object.keys(shared.callbacks).forEach(key => { dates[key] = { date: shared.callbacks[key].date }; });
@@ -672,6 +715,6 @@
       }
       return shared;
     },
-    clean: clean, validate: validate, read: read, commands: commands
+    clean: clean, validate: validate, read: read, commands: commands, functions: {hasMilestoneQuestions, milestoneItem}
   });
 });

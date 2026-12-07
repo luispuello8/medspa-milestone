@@ -274,6 +274,9 @@
     if (!today || typeof ref !== 'string') return null;
     const found = today.queue.find(c => c.ref === ref) || today.choices.find(c => c.ref === ref);
     if (found) return found;
+    // A founder may explicitly put a practice record on Today. It does not enter Ember's automatic queue.
+    const record = (guide.roadmap?.records || []).find(i => 'task:'+i.id===ref && live(i));
+    if (record) return itemCard(record,'this-week');
     // A suite-scoped ref whose plain task is still on the queue (the suite list changed shape): keep the task.
     const plain = ref.replace(/@[^@]*$/, '');
     return plain !== ref ? (today.choices.find(c => c.ref.indexOf(plain + '@') === 0) || today.queue.find(c => c.ref === plain) || null) : null;

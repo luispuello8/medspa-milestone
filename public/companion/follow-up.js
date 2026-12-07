@@ -7,7 +7,7 @@
 (function(ui){
   'use strict';
   const {esc,button}=ui;
-  const find=id=>ui.guide().roadmap.items.find(i=>i.id===id);
+  const find=id=>ui.G.milestoneItem(ui.guide(),id);
   // A key may also name one question of the task (Sprint 2): "<task id>#<question>@<target>".
   const split=arg=>{const s=String(arg||''), at=s.indexOf('@'), head=at<0?s:s.slice(0,at), hash=head.indexOf('#');
     return {id:hash<0?head:head.slice(0,hash),question:hash<0?'':head.slice(hash+1),target:at<0?'':s.slice(at+1)};};
@@ -88,6 +88,11 @@
     if(!f || !ui.host.canWrite())return;
     // A follow-up about one question of a task with questions: the reply is that question's answer.
     if(question && ui.G.roomTaskGuide(ui.guide(),id)?.suites)return ui.actions.logAnswers(arg);
+    if(question && ui.G.hasMilestoneQuestions(id)){
+      const daySheet=document.querySelector('.c-layer.is-open [data-day-sheet]')?.closest('.c-layer');
+      if(daySheet)return ui.host.closeThen(daySheet,()=>ui.openMilestoneReply(arg));
+      return ui.openMilestoneReply(arg);
+    }
     replaceSheet(()=>{
       // ChatGPT, Build 116: a landlord's reply can carry confirmed rent and deposit for that suite.
       const suite=ui.guide().spaces.items.find(s=>s.id===(f.suite || f.target));

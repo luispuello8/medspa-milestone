@@ -66,7 +66,7 @@
     const sheet=host.openSheet(item.title,'<section class="wd-sheet rg-sheet'+(guide.suites?' rq-sheet':'')+'"><header><small>'+esc(item.tileLabel)+'</small><button type="button" data-act="close" aria-label="Close">×</button></header><h2>'+esc(item.title)+'</h2>'+
       (chips?'<p>For your opening menu</p>'+(window.MMConnected.lockedContext(g) || '<div class="rg-chips">'+chips+'</div>'):'')+
       (related && !guide.suites?'<details><summary>Already recorded · '+esc(saved[0].note.length>70?saved[0].note.slice(0,67)+'…':saved[0].note)+'</summary>'+related+'</details>':'')+
-      (guide.suites?'<div data-rq-region>'+suiteQuestions(host,guide)+'</div>':'<h3>'+esc(guide.heading)+'</h3>'+window.MMConnected.questionList(guide.questions,3))+
+      (guide.suites?'<div data-rq-region>'+suiteQuestions(host,guide)+'</div>':'<h3>'+esc(guide.heading)+'</h3>'+window.MMConnected.answerList(g,item.id))+
       fold((window.MMConnected.todayAddButton&&write?'<div class="wd-links">'+window.MMConnected.todayAddButton(item.id,guide.suites?roomSuite:'')+'</div>':'')+(guide.suites&&related?'<div class="rq-recorded">'+related+'</div>':'')+'<label>'+esc(guide.noteLabel)+'<textarea maxlength="300" rows="2" '+(write?'':'readonly')+' placeholder="Add a note…">'+esc(guide.note)+'</textarea></label>'+
       '<div class="rg-follow">'+(item.id==='step:space-included' && write?'<button type="button" class="wd-button" data-cx="suiteTerms">Record suite terms</button>':'')+
       window.MMConnected.callbackControl(item)+'</div>'+
@@ -99,9 +99,13 @@
     };
     const done=sheet.querySelector('[data-room-done]');
     if(done){
-      const allAnswered=()=>{const s=guide.suites&&currentSuite(guide);return !!s && s.questions.every(q=>q.state==='answered')};
+      const allAnswered=()=>{
+        if (guide.suites) return !!currentSuite(guide)?.questions.every(q=>q.state==='answered');
+        const region=sheet.querySelector('[data-mq-task]');
+        return host.G.milestoneAnswers(host.guide(),item.id,region?.dataset.mqTarget)?.allAnswered;
+      };
       const validate=()=>{done.disabled=!note.value.trim() && !allAnswered()};
-      validate();note.addEventListener('input',validate);
+      validate();note.addEventListener('input',validate);sheet.addEventListener('milestone-answer-saved',validate);sheet.addEventListener('change',validate);
     }
     if(done)done.onclick=()=>{
       if(!host.canWrite())return;
@@ -113,7 +117,7 @@
   // suite (Build 120): open a Space & Room task on one suite, as Today's card for Suite B does.
   function detail(host,id,full=false,suite='') {
     if(suite)roomSuite=String(suite);
-    const g=host.guide(),item=g.roadmap.items.find(x=>x.id===id);
+    const g=host.guide(),item=host.G.milestoneItem(g,id);
     if (!item) return;
     if (!full && item.kind==='decision') return host.openWeekItem(id);
     if (!full && item.kind==='paperwork') return window.MMConnected.actions.safetyItem(id);

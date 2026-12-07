@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 123,
+      "date": "2026-12-07",
+      "by": "ChatGPT",
+      "title": "My Milestone answers and follow-ups for every multi-question task",
+      "review": "founder",
+      "engine": "1.8.27",
+      "guide": "2026-12-07.guide.36",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Save each question separately in My Milestone, including paperwork and room planning.",
+        "Open a dated question from Today or the weekly calendar and record the reply."
+      ],
+      "known": [
+        "Written answers stay on the device where you entered them."
+      ],
+      "toTest": [
+        "Open a task, answer one question and give another a follow-up date. Reload and check both entries.",
+        "Open the follow-up from Today, save the reply, then check the task and My Decision Log."
+      ]
+    },
+    {
       "build": 122,
       "date": "2026-12-07",
       "by": "ChatGPT",

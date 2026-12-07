@@ -25,7 +25,7 @@ function collected() {
 const facial = p => G.setOffering(p, K, { name: 'Signature Hydrating Facial', service: 'skin', kind: 'treatment', approaches: ['hands-on'], visit: 'trt:hydrating', uses: [CLEANSER, MASK], minutes: 60 }, D);
 
 test('the format: an offering is level 4; a plan without one keeps its level; a newer plan is untouched', () => {
-  assert.equal(G.FORMAT, 10, 'level 10 since 1.8.24: questions answered one at a time per suite; level 5 since 1.7.22: optional upgrades, bundles, Done with menu; level 6 since 1.7.24: what she says about her own product; level 8 since 1.8.0: what an engine part keeps (plan.ext); level 9 since 1.8.23: suite terms, follow-ups per party and her replies');
+  assert.equal(G.FORMAT, 11, 'level 11 for private milestone answers; level 10 since 1.8.24: questions answered one at a time per suite; level 5 since 1.7.22: optional upgrades, bundles, Done with menu; level 6 since 1.7.24: what she says about her own product; level 8 since 1.8.0: what an engine part keeps (plan.ext); level 9 since 1.8.23: suite terms, follow-ups per party and her replies');
   const p = collected();
   assert.equal(p.v, 3);
   assert.deepEqual(p.offerings, []);

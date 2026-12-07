@@ -82,11 +82,11 @@
     };
     if(record){
       const [,note,date]=prompts[id] || ['', 'Answer, reference or contact', record.canRenew?'Renewal date':''];
-      const task=ui.guide().roadmap.items.find(item=>item.id===id);
+      const task=ui.G.milestoneItem(ui.guide(),id);
       const save=f=>ui.host.change(p=>ui.G.setComply(p,ui.K,id,f.get('status'),date?f.get('renewal'):record.renews,f.get('note')));
       const sheet=ui.form(record.title,ui.taskQuestions(ui.guide(),id)+select('My record','status',[['todo','To confirm'],['onfile','On file'],['na','Doesn’t apply to my setup']],record.status)+
         field(note,'note',record.savedNote,'type="text" maxlength="120"')+(date?field(date,'renewal',record.renews,'type="date"'):'')+
-        ui.link(record.link,record.linkLabel)+(task?.canFollowUp?'<button type="button" class="wd-button" data-record-follow>Save note and set follow-up</button>':''),'Save record',save);
+        ui.link(record.link,record.linkLabel)+(ui.host.canWrite()?ui.todayAddButton(id):'')+(task?.canFollowUp?'<button type="button" class="wd-button" data-record-follow>Save note and set follow-up</button>':''),'Save record',save);
       const form=sheet.querySelector('form');
       const follow=form.querySelector('[data-record-follow]');
       if(follow)follow.onclick=()=>{
