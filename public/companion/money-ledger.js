@@ -62,8 +62,9 @@
   }
   function settle(){
     requestAnimationFrame(()=>{
-      const foldButton=document.querySelector('.ml-money .ml-folds'),first=document.querySelector('.ml-money details.ml-group>summary');
-      if(foldButton&&first&&!document.querySelector('.ml-money .mm-control-hint'))window.MMEmber?.controlHint(ui.host,'money-folds','Tap a section to see what is inside. Open all shows everything.',first,foldButton);
+      const header=document.querySelector('.ml-ledger > header');
+      const first=document.querySelector('.ml-ledger details.ml-group>summary');
+      if(header&&first&&!header.parentElement.querySelector('.mm-control-hint'))window.MMEmber?.controlHint(ui.host,'money-folds','Tap a section to see its costs.',first,header);
       const snap=still();
       document.querySelectorAll('.ml-money .ml-donut circle[data-len]').forEach(c=>{
         c.getBoundingClientRect();
@@ -441,7 +442,7 @@
       const links=Object.entries(panes).map(([id,name])=>'<button data-cx="moneyPane" data-id="'+id+'">'+name+'</button>').join('');
       return '<article class="ml-money pc-wallet"><div class="pc-brand"><span>Medspa Milestone</span><details><summary><img src="/images/ember/default.svg" alt=""> My Profits ⌄</summary><div class="ml-tabs">'+links+button('Receipts','receipts')+'</div></details></div>'+profits(g)+'</article>';
     }
-    return '<article class="ml-money"><header><h1>Money</h1>'+button('Receipts ('+receipts.length+') ›','receipts')+'</header><div class="ml-tabs" role="group" aria-label="Money views">'+Object.entries(panes).map(([id,name])=>'<button data-cx="moneyPane" data-id="'+id+'" aria-pressed="'+(id===pane)+'">'+name+'</button>').join('')+'</div>'+
+    return '<article class="ml-money ml-ledger"><header><h1>Money</h1>'+button('Receipts ('+receipts.length+') ›','receipts')+'</header><div class="ml-tabs" role="group" aria-label="Money views">'+Object.entries(panes).map(([id,name])=>'<button data-cx="moneyPane" data-id="'+id+'" aria-pressed="'+(id===pane)+'">'+name+'</button>').join('')+'</div>'+
       (pane==='profits'?profits(g):ledger(g))+'</article>';
   };
   ui.actions.receipts=()=>{

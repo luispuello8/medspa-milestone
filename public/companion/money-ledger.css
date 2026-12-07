@@ -172,3 +172,21 @@ html[data-tab=money] body{background:#faf6f0}.ml-money{max-width:680px;margin:au
 .pc-wallet .pc-brand summary:after,.pc-wallet .pf-card>summary:after{content:none}
 .pc-wallet .pc-step,.pc-wallet .pc-month-nav button{display:grid;place-items:center;padding:0}
 .pc-wallet .pf-card>summary{padding-block:3px}.pc-treatment summary>img{width:74px;height:74px}.pc-day summary>img{width:64px;height:64px}
+
+.ml-ledger > .mm-control-hint {
+  margin: 0 0 8px;
+  padding: 1px 8px;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 8px;
+  border-radius: 10px;
+}
+.ml-ledger > .mm-control-hint::before { width: 22px; height: 26px; }
+.ml-ledger > .mm-control-hint button { min-height: 40px; }
+@media (max-width: 600px) {
+  .ml-ledger { padding-top: 60px; }
+  .ml-ledger > header h1 { margin: 0; font-size: 1.9rem; }
+  .ml-ledger > .ml-tabs { margin: 4px 0 6px; }
+  .ml-ledger .ml-summary { padding: 4px 0 8px; gap: 14px; }
+  .ml-ledger .ml-donut { width: 72px; }
+  .ml-ledger .ml-folds { margin: 0; }
+}
