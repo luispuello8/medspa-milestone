@@ -119,7 +119,7 @@ test('once her menu names her skincare products, Today stops asking which line s
     assert.deepEqual([item(g, 'dec:skincare').state, item(g, 'dec:skincare').completionSource, item(g, 'dec:skincare').answeredBy], ['done', 'menu', 'On your menu: Face Reality, Christina']);
     assert.deepEqual([item(g, 'step:sup-list').state, item(g, 'step:sup-list').completionSource, item(g, 'step:sup-list').answeredBy], ['done', 'menu', 'On your menu: 3 products']);
     assert.ok(!g.today.queue.some(q => ['dec:skincare', 'step:sup-list'].includes(q.id)), 'neither is asked on Today');
-    // Build 131: her menu uses Face Reality, so the certification step comes first, then the supplier account.
+    // Build 132: her menu uses Face Reality, so the certification step comes first, then the supplier account.
     assert.equal(g.today.queue[0].id, 'step:fr-cert', 'the next thing in the chapter leads');
     assert.deepEqual([p.decisions['dec:skincare'], p.steps['step:sup-list']], [undefined, undefined], 'read from her menu, nothing saved');
     // The chapter's record says what answered them.

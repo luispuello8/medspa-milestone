@@ -42,7 +42,7 @@
   const amount=v=>typeof v==='number' && Number.isFinite(v) && v>=0 && v<=10000000 ? Math.round(v*100)/100 : null;
   const text=(v,n)=>G.tools.words(v,n);
   const month=v=>typeof v==='string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(v);
-  /* Build 131 (engine 1.8.32): what a suite's `provides` holds for a row on her list: the room need the row is joined
+  /* Build 132 (engine 1.8.32): what a suite's `provides` holds for a row on her list: the room need the row is joined
      to, or the row's own key for gear with no need. '' for anything a suite does not provide (her products, her
      machines, an item she added herself). */
   const suiteKey=item=>{const row=item && preset.find(p=>p.sourceRefId===item.id);return row?(row.need || row.sourceRefId.slice(7)):'';};
@@ -72,7 +72,7 @@
       if(key==='variant' && ['mechanical','hydraulic'].includes(v))item[key]=v;
       if(['quantity','leadDays'].includes(key) && Number.isInteger(v) && v>=1 && v<=9999)item[key]=v;
       if(['requiredForRehearsal','paid'].includes(key) && v===true)item[key]=true;
-      // Build 131 (plan format 13): where she keeps it, in her own words ("Backbar cabinet"). It stays on her device.
+      // Build 132 (plan format 13): where she keeps it, in her own words ("Backbar cabinet"). It stays on her device.
       if(key==='spot' && text(v,60))item[key]=text(v,60);
     }
     return item;
@@ -204,7 +204,7 @@
       const line=lines.find(l=>l.sourceEntityId===item.id);
       const due=['ordered','arriving_today'].includes(item.whereStatus) && !!item.eta && item.eta<=g.asOf;
       const provided=item.providedBy || (item.need && g.shop.needs.find(n=>n.id===item.need)?.providedBy);
-      /* Build 131: can she say "Suite provides" on this row? null for anything a suite does not provide.
+      /* Build 132: can she say "Suite provides" on this row? null for anything a suite does not provide.
          on: the suite she chose provides it. off: she can choose it. no-suite: she has not chosen a suite yet, so
          the screen opens her suites first. yours: something of hers is on record (`why`: paid, ordered, received or
          answers), so it stays hers and the choice is not offered. */
@@ -261,7 +261,7 @@
     }
     return G.syncInventoryRecords(p,input.knowledge,state);
   }
-  /* Build 131: "Suite provides", said on her opening list. The suite she chose for opening keeps what it provides
+  /* Build 132: "Suite provides", said on her opening list. The suite she chose for opening keeps what it provides
      in its own record (`provides`), and this writes there, so her list, the suite record and Money read one list
      and cannot disagree: the row reads "In Suite B", the suite record shows it ticked, Money shows $0 "Provided by
      Suite B". Each change is dated in her log with the suite's terms.
@@ -293,7 +293,7 @@
   function updateOpeningInventory(input,id,patch){
     let p=syncOpeningInventory(input);
     if(G.newer(p))return p;
-    // Build 131: `suiteProvides` in a patch is settled first; the rest of the patch is then saved as usual.
+    // Build 132: `suiteProvides` in a patch is settled first; the rest of the patch is then saved as usual.
     if(patch && Object.hasOwn(patch,'suiteProvides')){
       const {suiteProvides:wanted,...rest}=patch;
       p=suiteProvides({...input,progress:p},id,wanted===true);
@@ -320,7 +320,7 @@
       return syncOpeningInventory({...input,progress:p});
     }
     if(need && old && patch.owned!==undefined && !['ordered','received'].includes(need.state)){
-      // Build 131: "I own this" on an item her suite provides stands as hers; the suite's record is not touched.
+      // Build 132: "I own this" on an item her suite provides stands as hers; the suite's record is not touched.
       if(patch.owned && (need.state!=='owned' || need.providedBy))p=G.setBuy(p,K,need.id,{status:'owned'},on);
       if(!patch.owned && need.buy?.status==='owned')p=G.setBuy(p,K,need.id,{status:'open'},on);
     }
@@ -350,7 +350,7 @@
   G.extend({id:'inventory',gives:['openingInventory'],clean,share(slice){
     const result=clean(slice);
     for(const i of Object.values(result?.records || {})){
-      delete i.spot;   // Build 131: where she keeps it is her own wording. It never leaves her device.
+      delete i.spot;   // Build 132: where she keeps it is her own wording. It never leaves her device.
       if(i.id.startsWith('custom:') || i.id.startsWith('vision:my:') || i.id.startsWith('delivery:'))i.name='Opening '+(i.group==='gear'?'equipment':'product');
     }
     return result;
@@ -367,7 +367,7 @@
         delete ctx.slice.records[id];return;
       }
       const next=cleanItem({...old,...patch,sourceRefId:id});if(!next)return;
-      // Build 131: where she keeps it is only kept while she has it. Saying she no longer has it lets it go.
+      // Build 132: where she keeps it is only kept while she has it. Saying she no longer has it lets it go.
       if(patch.whereStatus!==undefined && !['at_home','in_suite'].includes(next.whereStatus) && !Object.hasOwn(patch,'spot'))delete next.spot;
       if(next.whereStatus==='arriving_today' && !next.eta)next.eta=on;
       if(old?.whereStatus==='in_suite' && patch.whereStatus==='still_need' && old.paid)return;
@@ -1770,7 +1770,7 @@
        question that asks which line she will start with, and the step that asks her to list her first products, are
        answered by it: she is never asked twice. Read from her menu each time and never saved, so taking the products
        off her menu brings both back. She can still open the question and record a line; her own answer stands.
-       Build 131: only a treatment she opens with counts. One she is Considering or keeping For later answers nothing. */
+       Build 132: only a treatment she opens with counts. One she is Considering or keeping For later answers nothing. */
     const skinServices = new Set(t.arr(t.obj(guide.vision).services).filter(s => s.group === 'skincare').map(s => s.id)), menuSkincare = [];
     t.arr(t.obj(guide.vision).offerings).forEach(o => { if (o.opening && skinServices.has(o.service)) t.arr(o.uses).forEach(u => {
       if (u.kind === 'product' && !u.missing && !u.unavailable && !menuSkincare.some(x => x.id === u.id)) menuSkincare.push(u); }); });

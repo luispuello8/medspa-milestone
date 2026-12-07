@@ -1,4 +1,4 @@
-// Build 131: the founder's two checks, through the app's own save and reload, at phone size.
+// Build 132: the founder's two checks, through the app's own save and reload, at phone size.
 //  1. An unpaid bed marked "Suite provides" on her list: Opening essentials, the suite record and Money agree, and
 //     Money shows $0. A bed she paid for stays hers.
 //  2. Two of a product kept in "Backbar cabinet": there after a reload, on her device only.

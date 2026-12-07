@@ -1,4 +1,4 @@
-/* Build 131 (engine 1.8.32): the two things her Inventory could not save, and the certification step.
+/* Build 132 (engine 1.8.32): the two things her Inventory could not save, and the certification step.
    1. "Suite provides", said on her opening list, is written to the record of the suite she chose: her list, the
       suite record and Money read one list. Anything she paid for stays hers.
    2. Where she keeps an item, in her own words. It is on her device after a reload and never in the copy that

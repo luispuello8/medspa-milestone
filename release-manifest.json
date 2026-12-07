@@ -16,7 +16,7 @@
   },
   "builds": [
     {
-      "build": 131,
+      "build": 132,
       "date": "2026-12-07",
       "by": "Claude",
       "title": "Suite provides from your list, where you keep an item, and the Face Reality certification step",
@@ -28,7 +28,7 @@
         "When a treatment you open with uses a Face Reality product, Today shows one step: \"Confirm your Face Reality certification\". It comes before \"Apply for your first supplier account\". A tick you already gave it stands. A treatment set to Considering or For later brings no step and no longer answers the skincare question.",
         "Your plan can now record \"Suite provides\" for a room item straight from your list. It is written to the suite you chose, so the suite record, your list and Money ($0, Provided by Suite B) agree. Anything you paid for, ordered or received stays yours.",
         "Your plan can keep where an item is in your own words (\"Backbar cabinet\") beside At home or In my suite. Your words stay on this device and are there after a reload.",
-        "Published together with Builds 129 and 130 (ChatGPT): the task sheet with your saved answers and its cost, the visible choices in Add my own product, the bed type sources in Money, and the compact Today and Journey menu."
+        "Published together with Builds 129, 130 and 131 (ChatGPT): the task sheet with your saved answers and its cost, the visible choices in Add my own product, the bed type sources in Money, the compact Today and Journey menu, and the Ember note inside each Today card."
       ],
       "known": [
         "Suite provides and the typed location are saved by your plan but have no control on screen yet. The Inventory Edit sheet (ChatGPT) adds them.",

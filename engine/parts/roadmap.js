@@ -324,7 +324,7 @@
        question that asks which line she will start with, and the step that asks her to list her first products, are
        answered by it: she is never asked twice. Read from her menu each time and never saved, so taking the products
        off her menu brings both back. She can still open the question and record a line; her own answer stands.
-       Build 131: only a treatment she opens with counts. One she is Considering or keeping For later answers nothing. */
+       Build 132: only a treatment she opens with counts. One she is Considering or keeping For later answers nothing. */
     const skinServices = new Set(t.arr(t.obj(guide.vision).services).filter(s => s.group === 'skincare').map(s => s.id)), menuSkincare = [];
     t.arr(t.obj(guide.vision).offerings).forEach(o => { if (o.opening && skinServices.has(o.service)) t.arr(o.uses).forEach(u => {
       if (u.kind === 'product' && !u.missing && !u.unavailable && !menuSkincare.some(x => x.id === u.id)) menuSkincare.push(u); }); });
