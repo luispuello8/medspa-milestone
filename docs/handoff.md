@@ -1795,3 +1795,12 @@ Run the callback-log browser walkthrough at 375 and 1280 px. It checks the rent 
 - Companion HTML asset versions updated and released for review. No engine or stored scenario fields changed.
 - Browser checks cover pointer drags, keyboard changes, the shared monthly estimate and one-tap navigation on mobile and desktop.
 - The older first-estimate walkthrough also fails on its pre-existing My Menu lock-image size assertion before entering Money.
+
+### December 7 · Build 118 (Claude) · Sprint 2: questions inside a task, rent task first
+
+- Branch `claude/sprint-2`: Build 117 plus ChatGPT's `chatgpt/connected-followup` (5f1c97b, 2058e44, 6daf378). Merge kept per-party follow-ups (`task@target`), the Decision Log order and Today's per-party card. ChatGPT's paperwork follow-ups, short-screen fold and task questions came in as written. The fold check `tests/browser/task-fold.cjs` accepts Log answers as the answer control.
+- Engine 1.8.24, plan format 10 (staging only). Room part: `guide.room.tasks['step:space-included'].suites[]` (and `newSuite`), each question `{ id, key, label, text, subject, choices, choice, answer, state, followUp }`. `G.answerSuiteQuestions(plan, K, taskId, suiteId, answers, on)`. Follow-up keys may name a question, `<task>#<question>@<suite>`. Calendar event per question. Ledger: a chosen suite's utilities reach `cost:utilities`.
+- Screens: the rent task sheet (`week-desk.js`, `.rq-*` in `week-desk.css`) lists each question for the suite shown with its status, a suite switch, Log answers as the primary action; notes, follow-ups and costs fold into one row so it fits one phone screen. Log answers (`follow-up.js`, `logAnswers`) offers chips per question, Costs extra with the existing fee fields, Need to confirm with a follow-up date. A question's Log reply on Today opens that one question.
+- Tests: `tests/rent-questions.test.mjs` (5), `tests/browser/rent-questions.cjs` (the brief's acceptance case at 375 and 1280). `room-connected.cjs` reads the compact rows.
+- Audit of all 73 tasks: `docs/sprint-2-task-audit.md`.
+- **For ChatGPT:** the approved Sprint 2 screenshots did not reach Claude; please compare the two screens with them. More native `select` dropdowns arrived with 2058e44 (`.ms-option-picker`, `.ms-pickers`).

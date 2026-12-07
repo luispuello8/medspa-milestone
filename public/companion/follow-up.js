@@ -8,9 +8,11 @@
   'use strict';
   const {esc,button}=ui;
   const find=id=>ui.guide().roadmap.items.find(i=>i.id===id);
-  const split=arg=>{const s=String(arg||''), at=s.indexOf('@');return at<0?{id:s,target:''}:{id:s.slice(0,at),target:s.slice(at+1)};};
-  const keyOf=(id,target)=>target?id+'@'+target:id;
-  const followUpOf=(item,target)=>item&&item.followUps.find(f=>f.target===(target||''));
+  // A key may also name one question of the task (Sprint 2): "<task id>#<question>@<target>".
+  const split=arg=>{const s=String(arg||''), at=s.indexOf('@'), head=at<0?s:s.slice(0,at), hash=head.indexOf('#');
+    return {id:hash<0?head:head.slice(0,hash),question:hash<0?'':head.slice(hash+1),target:at<0?'':s.slice(at+1)};};
+  const keyOf=(id,target,question)=>id+(question?'#'+question:'')+(target?'@'+target:'');
+  const followUpOf=(item,target,question)=>item&&item.followUps.find(f=>f.key===keyOf(item.id,target,question));
   const usd=a=>a===null||a===undefined?'':'$'+(Number.isInteger(a)?a.toLocaleString('en-US'):Number(a).toFixed(2));
   /* Choices as chips, never a native dropdown (Lu, December 2). Radio inputs, so the form reads them as one value. */
   ui.chips=(label,name,choices,value)=>'<fieldset class="fu-chips"><legend>'+esc(label)+'</legend>'+choices.map(([id,text])=>
@@ -22,7 +24,7 @@
     if(item.state==='skipped' || (!item.followUps.length && (!item.canFollowUp || item.done)))return '';
     const rows=item.followUps.map(f=>'<div class="fu-row'+(f.overdue?' is-overdue':'')+'"><p><strong>'+esc(f.targetLabel || 'Follow-up')+'</strong> · '+(f.overdue?'Overdue since ':'Follow up ')+esc(ui.date(f.date))+
       (f.subject?'<br><small>'+esc(f.subject)+'</small>':'')+'</p><div class="fu-controls">'+button('Log reply','callbackReply',f.key)+button('Change date','callbackDate',f.key)+'</div></div>').join('');
-    const waiting=new Set(item.followUps.map(f=>f.target));
+    const waiting=new Set(item.followUps.filter(f=>!f.question).map(f=>f.target));
     const free=item.targets.filter(x=>!waiting.has(x.id));
     const add=item.done?'':item.targets.length? (free.length?button(item.followUps.length?'Follow up with someone else':'Set follow-up','callbackDate',item.id+'@'):'')
       : (item.followUps.length?'':button('Set follow-up','callbackDate',item.id));
@@ -35,12 +37,12 @@
   }
   /* Set or move one follow-up. With a key it moves that one; with a task id she picks who she is waiting on. */
   ui.actions.callbackDate=arg=>{
-    const {id,target}=split(arg), item=find(id);
+    const {id,target,question}=split(arg), item=find(id);
     if(!(item?.canFollowUp || item?.followUps.length) || !ui.host.canWrite())return;
     // "<id>@" (nothing after the @) asks for a new follow-up with a party she picks; any other key moves that one.
-    const existing=/@$/.test(String(arg))?null:followUpOf(item,target);
+    const existing=/@$/.test(String(arg))?null:followUpOf(item,target,question);
     replaceSheet(()=>{
-      const today=ui.guide().asOf, taken=new Set(item.followUps.map(f=>f.target));
+      const today=ui.guide().asOf, taken=new Set(item.followUps.filter(f=>!f.question).map(f=>f.target));
       const who=existing?(existing.targetLabel?'<p class="fu-who">'+esc(existing.targetLabel)+'</p>':'')
         :item.targets.length?ui.chips('Who are you waiting on?','target',item.targets.filter(x=>!taken.has(x.id)).map(x=>[x.id,x.label]),(item.targets.find(x=>!taken.has(x.id)&&x.picked)||item.targets.find(x=>!taken.has(x.id))||{}).id||''):'';
       // ChatGPT, Build 116: a quoted lead time, the service that waits on it, and "I placed the order" (a wait, not done).
@@ -60,7 +62,7 @@
             if(f.has('days') && f.get('days')!=='')next=ui.G.setWaitDays(next,ui.K,id,f.get('days'));
             // Placing the order starts the wait. It never ticks the task: receiving it does.
             if(f.has('submitted'))next=ui.G.startWait(next,ui.K,id,today);
-            return ui.G.scheduleCallback(next,ui.K,id,f.get('day'),f.get('subject'),to,f.get('service')||'');
+            return ui.G.scheduleCallback(next,ui.K,id,f.get('day'),f.get('subject'),to,existing?undefined:f.get('service')||'',existing?question:'');
           });
         });
       for(const chip of sheet.querySelectorAll('[data-offset]'))chip.onclick=()=>{sheet.querySelector('[name=day]').value=ui.G.addDays(today,Number(chip.dataset.offset))};
@@ -74,7 +76,7 @@
     ui.host.refresh();ui.host.toast('Follow-up moved to '+ui.date(monday));
   };
   ui.actions.callbackCopy=async arg=>{
-    const {id,target}=split(arg), item=find(id), f=followUpOf(item,target);
+    const {id,target,question}=split(arg), item=find(id), f=followUpOf(item,target,question);
     if(!f)return;
     const message='Hi, I’m following up about '+(f.subject || item.title)+'. Could you confirm the details in writing? Thank you.';
     try{await navigator.clipboard.writeText(message);ui.host.toast('Follow-up copied');}
@@ -82,8 +84,10 @@
   };
   /* What the person said. It closes this one follow-up and keeps her words in her log; the task stays hers to tick. */
   ui.actions.callbackReply=arg=>{
-    const {id,target}=split(arg), item=find(id), f=followUpOf(item,target);
+    const {id,target,question}=split(arg), item=find(id), f=followUpOf(item,target,question);
     if(!f || !ui.host.canWrite())return;
+    // A follow-up about one question of a task with questions: the reply is that question's answer.
+    if(question && ui.G.roomTaskGuide(ui.guide(),id)?.suites)return ui.actions.logAnswers(arg);
     replaceSheet(()=>{
       // ChatGPT, Build 116: a landlord's reply can carry confirmed rent and deposit for that suite.
       const suite=ui.guide().spaces.items.find(s=>s.id===(f.suite || f.target));
@@ -101,10 +105,73 @@
               const rent=num(form.get('rent')), deposit=num(form.get('deposit'));
               if(rent!==(suite.rent ?? null) || deposit!==(suite.deposit ?? null))next=ui.G.recordSuiteTerms(next,ui.K,suite.id,{rent,deposit,termsOn:on},on,'Confirmed terms for '+(suite.name || 'this suite'));
             }
-            return ui.G.logCallbackReply(next,ui.K,id,on,reply,target);
+            return ui.G.logCallbackReply(next,ui.K,id,on,reply,target,question);
           });
         });
-      sheet.querySelector('[data-reschedule]').onclick=()=>ui.actions.callbackDate(keyOf(id,target));
+      sheet.querySelector('[data-reschedule]').onclick=()=>ui.actions.callbackDate(keyOf(id,target,question));
+    });
+  };
+  /* Sprint 2: "Log answers". The questions of a task for one suite, each with choices that fit it. A question she
+     leaves alone keeps what it had. "Need to confirm" can set a follow-up for that question only. With a question
+     in the key (from Today or Calendar), only that question is shown: its answer is the reply. */
+  ui.actions.logAnswers=arg=>{
+    const {id,target,question}=split(arg);
+    if(!ui.host.canWrite())return;
+    const g=ui.guide(), task=ui.G.roomTaskGuide(g,id);
+    if(!task || !task.suites)return;
+    const suite=task.suites.find(s=>s.id===target)||null;
+    const sid=suite?suite.id:['s1','s2','s3','s4'].find(x=>!task.suites.some(s=>s.id===x));
+    if(!sid)return;
+    const all=suite?suite.questions:task.newSuite, shown=question?all.filter(q=>q.id===question):all;
+    if(!shown.length)return;
+    const today=g.asOf, day=n=>ui.G.addDays(today,n);
+    const thursday=(()=>{let d=day(1);while(new Date(d+'T12:00:00Z').getUTCDay()!==4)d=ui.G.addDays(d,1);return d;})();
+    const when=q=>'<div class="rq-when" data-when="'+esc(q.id)+'" hidden>'+ui.field('Follow up on','date-'+q.id,q.followUp?.date||'','type="date" min="'+today+'"')+
+      '<div class="fu-controls"><button type="button" data-day="'+day(1)+'">Tomorrow</button><button type="button" data-day="'+thursday+'">Thursday</button>'+(thursday===day(7)?'':'<button type="button" data-day="'+day(7)+'">Next week</button>')+'</div></div>';
+    const now=q=>q.state==='answered'?'<small class="rq-now">Saved: '+esc(q.answer)+'</small>':q.state==='waiting'?'<small class="rq-now">Follow-up set for '+esc(ui.date(q.followUp.date))+'</small>':'';
+    const block=q=>{
+      if(q.id==='rent')return '<fieldset class="rq-q"><legend>'+esc(q.text)+'</legend>'+now(q)+'<div class="rq-pair">'+ui.field('Monthly rent ($)','rent',q.rent??'')+ui.field('One-time deposit ($)','deposit',q.deposit??'')+'</div>'+
+        ui.chips('','rent-choice',[['confirm','Need to confirm']],q.state==='confirm'||q.state==='waiting'?'confirm':'')+when(q)+'</fieldset>';
+      const extra=q.id==='utilities'?'<div class="rq-extra" data-extra="utilities" hidden>'+ui.field('Monthly amount ($)','utilities-rate',q.rate??'')+'</div>':
+        q.id==='laundry'?'<div class="rq-extra" data-extra="laundry" hidden>'+ui.chips('How is it billed?','laundry-unit',[['monthly','Monthly fee'],['load','Per load']],q.unit||'monthly')+
+          ui.field('Quoted rate ($)','laundry-rate',q.rate??'')+'<div data-loads>'+ui.field('Expected loads a month','laundry-loads',q.loads??'','type="number" min="0" max="1000" step="1"')+'</div></div>':'';
+      return '<fieldset class="rq-q"><legend>'+esc(q.text)+'</legend>'+now(q)+ui.chips('',q.id,q.choices,q.state==='waiting'?'confirm':q.choice)+extra+when(q)+'</fieldset>';
+    };
+    const name=suite?'':ui.field('Which suite are you asking about?','name','','type="text" required maxlength="60" placeholder="Suite A"');
+    replaceSheet(()=>{
+      const sheet=ui.sheet(question?(suite?suite.label+' · ':'')+shown[0].label:'Log answers'+(suite?' · '+suite.label:''),
+        '<form class="rq-form">'+name+shown.map(block).join('')+'<footer class="rq-save"><button class="cx-button primary wide" type="submit">'+(question?'Save answer':'Save answers')+'</button></footer></form>');
+      const form=sheet.querySelector('form');
+      const sync=()=>{
+        shown.forEach(q=>{
+          const pickd=form.querySelector('[name="'+(q.id==='rent'?'rent-choice':q.id)+'"]:checked')?.value||'';
+          const w=form.querySelector('[data-when="'+q.id+'"]');if(w)w.hidden=pickd!=='confirm';
+          const x=form.querySelector('[data-extra="'+q.id+'"]');if(x)x.hidden=pickd!=='extra';
+        });
+        const loads=form.querySelector('[data-loads]');if(loads)loads.hidden=(form.querySelector('[name=laundry-unit]:checked')?.value||'')!=='load';
+      };
+      form.addEventListener('change',sync);sync();
+      form.addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;const input=b.closest('.rq-when').querySelector('input[type=date]');input.value=b.dataset.day;});
+      form.onsubmit=e=>{
+        e.preventDefault();if(!ui.host.canWrite())return;
+        const f=new FormData(form), answers={};
+        if(!suite)answers.name=String(f.get('name')||'').trim();
+        shown.forEach(q=>{
+          const choice=String(f.get(q.id==='rent'?'rent-choice':q.id)||''), date=String(f.get('date-'+q.id)||'');
+          const a=q.id==='rent'?{choice,rent:f.get('rent'),deposit:f.get('deposit')}:{choice};
+          if(!choice && q.id!=='rent')return;
+          if(q.id==='rent' && !choice && f.get('rent')==='' && f.get('deposit')==='')return;
+          if(q.id==='utilities')a.rate=f.get('utilities-rate');
+          if(q.id==='laundry'){a.unit=f.get('laundry-unit');a.rate=f.get('laundry-rate');a.loads=f.get('laundry-loads');}
+          if(choice==='confirm' && date)a.followUp=date;
+          answers[q.id]=a;
+        });
+        const on=ui.guide().asOf;
+        ui.host.change(p=>ui.G.answerSuiteQuestions(p,ui.K,id,sid,answers,on));
+        ui.host.toast(question?'Answer saved':'Answers saved');
+        // Back to the same task, on the same suite.
+        ui.host.closeThen(sheet,()=>{ui.host.refresh();window.MMWeekDesk.detail(ui.host,id);});
+      };
     });
   };
   /* What choosing a suite would change in Money, in her words, before it changes. */

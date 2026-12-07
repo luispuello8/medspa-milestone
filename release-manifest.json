@@ -16,6 +16,34 @@
   },
   "builds": [
     {
+      "build": 118,
+      "date": "2026-12-07",
+      "by": "Claude",
+      "title": "Sprint 2: answer the rent questions one at a time, per suite",
+      "review": "founder",
+      "engine": "1.8.24",
+      "guide": "2026-12-06.guide.35",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "My Milestone > Space & Room > Ask what the rent includes shows the suite you are asking about, your opening treatments with their pictures, and each question with its own status: answered, follow-up set, need to confirm or not answered yet.",
+        "Log answers opens the questions inside the task. Laundry and utilities offer Included in rent, Costs extra or Need to confirm; Costs extra reuses the monthly-fee or per-load fields. The sink offers Already installed, Landlord pays to install, I pay to install or Need to confirm.",
+        "Need to confirm can set a follow-up for that one question. Today and Calendar name the question and the suite, and logging its reply closes only that question. The task stays open until you tick it.",
+        "Only the suite chosen for opening reaches Money, once. Each answer is dated once in My Decision Log.",
+        "Includes ChatGPT's task questions for all 73 milestone tasks and their phone layout (chatgpt/connected-followup), which had not reached the test site."
+      ],
+      "known": [
+        "Plan format 10 (answers per question) is staging only, like format 9, until Lu approves the saved-data change.",
+        "Only Ask what the rent includes keeps an answer per question. The other 72 tasks show their questions with one note (docs/sprint-2-task-audit.md).",
+        "The Blueprint PDF still leaves suite answers out (they are private); they are in My Decision Log and its PDF.",
+        "The approved Sprint 2 screenshots did not reach Claude; the screens follow the existing task sheet.",
+        "Native dropdowns remain in ChatGPT screens (Service Safety status, chapter picker, supplier option pickers)."
+      ],
+      "toTest": [
+        "At 375 wide: Ask what the rent includes > Log answers. Laundry Included in rent, Sink Need to confirm on Thursday, leave utilities. Reload and reopen: three states kept.",
+        "On Thursday, open the sink reminder on Today, Log reply, pick the answer. Only the sink closes; Suite B and Money stay the same."
+      ]
+    },
+    {
       "build": 117,
       "date": "2026-12-07",
       "by": "ChatGPT",

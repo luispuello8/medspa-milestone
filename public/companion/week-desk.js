@@ -35,6 +35,24 @@
       (choices.length>3?'<details><summary>See more steps</summary>'+choices.slice(3).join('')+'</details>':'');
     host.openSheet('Plan my week','<div class="wd-sheet">'+body+control(host,'Close','close')+'</div>',true);
   }
+  /* Sprint 2: a task with questions for a suite. One suite at a time (the one she chose first), each question with
+     its saved answer and status. "Log answers" opens the questions (follow-up.js, logAnswers). */
+  let roomSuite='';
+  function currentSuite(guide){
+    const suites=guide.suites||[];
+    return suites.find(s=>s.id===roomSuite)||suites.find(s=>s.picked)||suites.find(s=>!s.passedOn)||suites[0]||null;
+  }
+  function suiteQuestions(host,guide){
+    const esc=host.esc, suites=guide.suites||[], current=currentSuite(guide);
+    roomSuite=current?current.id:'';
+    const pick=suites.length>1?'<div class="rq-suites" role="group" aria-label="Suite you are asking about">'+suites.map(s=>'<button type="button" data-rq-suite="'+esc(s.id)+'" aria-pressed="'+(s===current)+'">'+esc(s.label)+'<small>'+(s.picked?'Chosen for opening':s.passedOn?'Passed':'Comparing')+'</small></button>').join('')+'</div>':'';
+    const said=q=>q.state==='answered'?'<b class="rq-state is-answered">✓ '+esc(q.answer)+'</b>':q.state==='waiting'?'<b class="rq-state is-waiting">'+(q.followUp.overdue?'Overdue since ':'Follow up ')+esc(host.fmt(q.followUp.date,'short'))+'</b>':
+      q.state==='confirm'?'<b class="rq-state is-confirm">Need to confirm</b>':'<b class="rq-state">Not answered yet</b>';
+    const qs=current?current.questions:guide.newSuite;
+    const done=qs.filter(q=>q.state==='answered').length;
+    return '<div class="rq-head"><h3>'+(current?'Questions for '+esc(current.label):'Questions for the suite')+'</h3><span>'+done+' of '+qs.length+' answered</span></div>'+pick+
+      '<ol class="rq-list">'+qs.map(q=>'<li data-rq="'+esc(q.id)+'" data-state="'+esc(q.state)+'" title="'+esc(q.text)+'"><span><strong>'+esc(q.subject)+'</strong>'+said(q)+'</span></li>').join('')+'</ol>';
+  }
   function roomDetail(host, g, item, guide) {
     const esc=host.esc, write=host.canWrite(), pinned=item.week===g.desk.weekOf;
     const chips=guide.picks.slice(0,2).map(p=>'<span class="rg-chip">'+(p.image?.src?.startsWith('/images/')?'<img alt="" src="'+esc(p.image.src)+'">':'')+esc(p.name)+'</span>').join('');
@@ -44,17 +62,27 @@
     const saved=guide.related.concat(replies);
     const related=saved.map(r=>'<p><strong>'+esc(r.label)+'</strong><br>'+esc(r.note)+'</p>').join('');
     const live=open(item), canAct=write && live;
-    const sheet=host.openSheet(item.title,'<section class="wd-sheet rg-sheet"><header><small>'+esc(item.tileLabel)+'</small><button type="button" data-act="close" aria-label="Close">×</button></header><h2>'+esc(item.title)+'</h2>'+
+    const fold=(html,label)=>guide.suites?'<details class="rq-more"><summary>'+label+'</summary>'+html+'</details>':html;
+    const sheet=host.openSheet(item.title,'<section class="wd-sheet rg-sheet'+(guide.suites?' rq-sheet':'')+'"><header><small>'+esc(item.tileLabel)+'</small><button type="button" data-act="close" aria-label="Close">×</button></header><h2>'+esc(item.title)+'</h2>'+
       (chips?'<p>For your opening menu</p>'+(window.MMConnected.lockedContext(g) || '<div class="rg-chips">'+chips+'</div>'):'')+
-      (related?'<details><summary>Already recorded · '+esc(saved[0].note.length>70?saved[0].note.slice(0,67)+'…':saved[0].note)+'</summary>'+related+'</details>':'')+
-      '<h3>'+esc(guide.heading)+'</h3>'+window.MMConnected.questionList(guide.questions,3)+
-      '<label>'+esc(guide.noteLabel)+'<textarea maxlength="300" rows="2" '+(write?'':'readonly')+' placeholder="Add a note…">'+esc(guide.note)+'</textarea></label>'+
+      (related && !guide.suites?'<details><summary>Already recorded · '+esc(saved[0].note.length>70?saved[0].note.slice(0,67)+'…':saved[0].note)+'</summary>'+related+'</details>':'')+
+      (guide.suites?'<div data-rq-region>'+suiteQuestions(host,guide)+'</div>':'<h3>'+esc(guide.heading)+'</h3>'+window.MMConnected.questionList(guide.questions,3))+
+      fold((guide.suites&&related?'<div class="rq-recorded">'+related+'</div>':'')+'<label>'+esc(guide.noteLabel)+'<textarea maxlength="300" rows="2" '+(write?'':'readonly')+' placeholder="Add a note…">'+esc(guide.note)+'</textarea></label>'+
       '<div class="rg-follow">'+(item.id==='step:space-included' && write?'<button type="button" class="wd-button" data-cx="suiteTerms">Record suite terms</button>':'')+
       window.MMConnected.callbackControl(item)+'</div>'+
       '<details><summary>Costs and task options</summary>'+links.map(l=>'<button class="wd-button" data-cx="ledgerItem" data-id="'+esc(l.id)+'">'+esc(l.label)+'</button>').join('')+
       (canAct?'<button class="wd-button" data-cx="taskDate" data-id="'+esc(item.id)+'">Set a due date</button>':'')+
-      '<button class="wd-button" data-room-more>Open task details</button></details>'+
-      '<footer>'+(canAct?'<button data-room-week aria-pressed="'+pinned+'">'+(pinned?'On this week':'+ This week')+'</button><button class="wd-primary" data-room-done>Mark complete</button>':'<span>'+esc(status(host,item))+'</span>')+'</footer></section>',true);
+      '<button class="wd-button" data-room-more>Open task details</button></details>','Notes, follow-ups and costs')+
+      '<footer'+(guide.suites&&write?' class="rq-foot"':'')+'>'+(canAct?'<button data-room-week aria-pressed="'+pinned+'">'+(pinned?'On this week':'+ This week')+'</button><button'+(guide.suites?'':' class="wd-primary"')+' data-room-done>Mark complete</button>':'<span>'+esc(status(host,item))+'</span>')+
+      (guide.suites&&write?'<button type="button" class="wd-primary" data-cx="logAnswers" data-id="'+esc(item.id+'@'+roomSuite)+'">Log answers</button>':'')+'</footer></section>',true);
+    // Switching suite redraws the questions in place; Log answers follows the suite shown.
+    const region=sheet.querySelector('[data-rq-region]');
+    if(region)region.addEventListener('click',e=>{
+      const to=e.target.closest('[data-rq-suite]');if(!to)return;
+      roomSuite=to.dataset.rqSuite;
+      region.innerHTML=suiteQuestions(host,host.G.roomTaskGuide(host.guide(),item.id));
+      const log=sheet.querySelector('[data-cx=logAnswers]');if(log)log.dataset.id=item.id+'@'+roomSuite;
+    });
     const note=sheet.querySelector('textarea');
     note.addEventListener('input',()=>{if(host.canWrite())host.change(p=>host.G.noteStep(p,host.knowledge,item.id,note.value),true)});
     sheet.querySelector('[data-room-more]').onclick=()=>host.closeThen(sheet,()=>detail(host,item.id,true));
@@ -71,7 +99,8 @@
     };
     const done=sheet.querySelector('[data-room-done]');
     if(done){
-      const validate=()=>{done.disabled=!note.value.trim()};
+      const allAnswered=()=>{const s=guide.suites&&currentSuite(guide);return !!s && s.questions.every(q=>q.state==='answered')};
+      const validate=()=>{done.disabled=!note.value.trim() && !allAnswered()};
       validate();note.addEventListener('input',validate);
     }
     if(done)done.onclick=()=>{

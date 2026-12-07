@@ -33,10 +33,20 @@
      can answer it. Once that task is done or carries her note, later tasks stop asking it and, where it matters,
      ask her to check it in writing instead (the landlord follow-up, the lease review).
 
-   WHAT IT DOES NOT DO YET (needs the founder's word: it is a change to saved data)
-     It cannot tell "included in rent" from "costs extra" for one suite, or keep a per-load quote, because the plan
-     has nowhere to save either. Until then a typed landlord answer is a note, and only an amount she confirms in
-     Money changes her budget.
+   QUESTIONS ANSWERED ONE AT A TIME (Sprint 2, plan format 10)
+     "Ask what the rent includes" asks the same questions of every suite she is weighing, and each question keeps
+     its own answer and status for each suite:
+       guide.room.tasks['step:space-included'].suites = [{ id, label, picked, passedOn, questions[] }]
+       question  { id, key, label, text, choices[[id, label]], choice, state, answer, followUp, ...amounts }
+         id        rent | utilities | laundry | sink | license (laundry only for towels and linens, sink only for a
+                   hydro facial machine, license only for a room inside someone else's clinic or salon)
+         key       '<task>#<question>@<suite>', the same key its follow-up uses ('step:space-included#sink@s1')
+         state     answered | waiting (a follow-up is set for this question) | confirm ("Need to confirm") | open
+     The answer lives where it always has: on the suite (rent, deposit, laundry and its rate, sink), plus utilities
+     and the facility license. Only the suite chosen for opening reaches Money (the ledger part).
+     G.answerSuiteQuestions(plan, K, taskId, suiteId, answers, on): saves the answers she gave, leaves every other
+     question as it was, dates each answer in her log, sets a follow-up for a question she still has to confirm, and
+     closes the follow-up of a question she answered. It never completes the task.
 
    To extend: a new question is one line in TOPICS below, with the services or treatments it applies to. */
 (function (root, install) {
@@ -57,6 +67,43 @@
   /* Linens: services whose visits use towels and linens, so laundry matters. */
   const LINENS = ['skin', 'peels', 'micro', 'body'];
   const HYDRO = 'trt:hydro';
+  const RENT_TASK = 'step:space-included';
+  const EXTRA = [['included', 'Included in rent'], ['extra', 'Costs extra'], ['confirm', 'Need to confirm']];
+  /* The questions of "Ask what the rent includes", in the order she asks them. `when` says who is asked. */
+  const RENT_QUESTIONS = [
+    { id: 'rent', label: 'Rent and deposit', when: () => true, choices: [],
+      text: () => 'What is the monthly rent, and is there a one-time deposit?', subject: () => 'Monthly rent and deposit' },
+    { id: 'utilities', label: 'Utilities', when: () => true, choices: EXTRA,
+      text: x => x.hydro ? 'Which utilities are included in the rent, including water for your hydro facial machine?' : 'Which utilities and shared fees are included in the rent?',
+      subject: () => 'Which utilities are included in rent' },
+    { id: 'laundry', label: 'Laundry', when: x => x.linens, choices: EXTRA,
+      text: () => 'Can you use a washer and dryer for client towels, and is it included in the rent?', subject: () => 'Laundry for client towels' },
+    { id: 'sink', label: 'Sink', when: x => x.hydro, choices: [['existing', 'Already installed'], ['landlord', 'Landlord pays to install'], ['founder', 'I pay to install'], ['confirm', 'Need to confirm']],
+      text: () => 'Is there a sink for your hydro facial machine, and who pays to install one?', subject: () => 'Sink installation for the hydro facial machine', service: HYDRO },
+    { id: 'license', label: 'Facility license', when: x => x.sublease, choices: [['covered', 'The host’s license covers it'], ['own', 'I need my own'], ['confirm', 'Need to confirm']],
+      text: () => 'Whose facility license covers this room and your services?', subject: () => 'Whose facility license covers the room' }
+  ];
+  const money = a => a === null || a === undefined ? '' : '$' + (Number.isInteger(a) ? a.toLocaleString('en-US') : Number(a).toFixed(2));
+  /* Her answer to one question for one suite: the chip she picked and the words for it. */
+  function answerOf(q, sp) {
+    if (q.id === 'rent') {
+      if (sp.rent === null && sp.deposit === undefined) return { choice: '', answer: '' };
+      return { choice: '', answer: [sp.rent === null ? 'Rent still to confirm' : money(sp.rent) + ' a month', typeof sp.deposit === 'number' ? money(sp.deposit) + ' deposit' : ''].filter(Boolean).join(' · ') };
+    }
+    if (q.id === 'utilities') {
+      if (sp.utilities === 'extra') return { choice: 'extra', answer: 'Costs extra · ' + (sp.utilitiesRate === null ? 'monthly amount still to confirm' : money(sp.utilitiesRate) + ' a month') };
+      return { choice: sp.utilities || '', answer: sp.utilities === 'included' ? 'Included in rent' : '' };
+    }
+    if (q.id === 'laundry') {
+      if (sp.laundry === 'monthly') return { choice: 'extra', unit: 'monthly', answer: 'Costs extra · ' + (sp.laundryRate === null ? 'monthly fee still to confirm' : money(sp.laundryRate) + ' a month') };
+      if (sp.laundry === 'load') return { choice: 'extra', unit: 'load', answer: 'Costs extra · ' + (sp.laundryRate === null ? 'per-load rate still to confirm' : money(sp.laundryRate) + ' a load') + (sp.loadsPerMonth === null ? '' : ' × ' + sp.loadsPerMonth + ' loads a month') };
+      if (sp.laundry === 'offsite') return { choice: '', answer: 'No laundry on site' };
+      return { choice: sp.laundry || '', answer: sp.laundry === 'included' ? 'Included in rent' : '' };
+    }
+    const value = q.id === 'sink' ? sp.sinkCost : sp.license;
+    const chip = q.choices.find(c => c[0] === value);
+    return { choice: value || '', answer: chip && value !== 'confirm' ? chip[1] : '' };
+  }
 
   /* What she is opening with: her menu treatments, else the treatments she picked, else the service itself. */
   function openingPicks(g) {
@@ -138,6 +185,24 @@
     if (linens && !laundryInMoney) included.push('Can I use the washer and dryer for client towels? Is laundry included, billed per load, or billed monthly?');
     if (hydro) included.push(met('sink') ? 'For my hydro facial machine, is water included in the rent?' : 'For my hydro facial machine, is there a sink I can use, and is water included?');
     put('step:space-included', included, [], 'Landlord’s answer');
+    // Each question for each suite she is weighing, with its own answer, status and follow-up (Sprint 2).
+    const who = { linens: linens, hydro: hydro, sublease: !!(decision && decision.chosen && decision.chosen.option === 'sublease') };
+    const rentItem = ((guide.roadmap && guide.roadmap.items) || []).find(i => i.id === RENT_TASK);
+    const followUps = (rentItem && rentItem.followUps) || [];
+    const questionsOf = sp => RENT_QUESTIONS.filter(q => q.when(who)).map(q => {
+        const key = RENT_TASK + '#' + q.id + '@' + sp.id, a = answerOf(q, sp), f = followUps.find(x => x.key === key) || null;
+        const answered = !!a.answer && a.choice !== 'confirm';
+        const out = { id: q.id, key: key, label: q.label, text: q.text(who), subject: q.subject(), service: q.service || '', choices: q.choices.slice(), choice: a.choice, answer: a.answer,
+          state: f ? 'waiting' : answered ? 'answered' : a.choice === 'confirm' ? 'confirm' : 'open',
+          followUp: f ? { date: f.date, overdue: f.overdue, attempts: f.attempts } : null };
+        if (q.id === 'rent') { out.rent = sp.rent; out.deposit = typeof sp.deposit === 'number' ? sp.deposit : null; }
+        if (q.id === 'utilities') out.rate = sp.utilitiesRate;
+        if (q.id === 'laundry') { out.unit = a.unit || ''; out.rate = sp.laundryRate; out.loads = sp.loadsPerMonth; }
+        return out;
+      });
+    tasks[RENT_TASK].suites = spaces.map((sp, i) => ({ id: sp.id, label: sp.name || ('Space ' + (i + 1)), picked: !!sp.picked, passedOn: sp.passedOn || '', questions: questionsOf(sp) }));
+    // The same questions for a suite she has not added yet (every one open), so her first answers can name it.
+    tasks[RENT_TASK].newSuite = questionsOf({ id: 'new', rent: null, laundryRate: null, loadsPerMonth: null, utilitiesRate: null, has: {} });
 
     /* 4. Ask the landlord your questions: only what is still open once the rent answer is in. */
     const rentDone = settled('step:space-included');
@@ -159,6 +224,54 @@
     // The wording follows her choice of space: "suite" for a suite in a shared building.
     if (word === 'suite') Object.keys(tasks).forEach(id => { tasks[id].questions = tasks[id].questions.map(q => q.replace(/\bthe space\b/g, 'the suite')); tasks[id].next = tasks[id].questions[0] || ''; });
     guide.room = { tasks: tasks };
+  }
+
+  /* Answers to the rent questions for one suite: G.answerSuiteQuestions(plan, K, taskId, suiteId, answers, on).
+     answers = { name?, rent: { rent, deposit }, utilities: { choice, rate }, laundry: { choice, unit, rate, loads },
+                 sink: { choice }, license: { choice }, and on any of them followUp: '<date>' }
+     A question she did not answer is left as it was. "Need to confirm" with a date sets that question's follow-up.
+     An answer closes that question's follow-up only. Each answer is dated in her log (My Decision Log). */
+  function answerSuiteQuestions(plan, K, taskId, suiteId, answers, on) {
+    if (taskId !== RENT_TASK || !/^s[1-4]$/.test(suiteId) || !G.isDate(on)) return G.normalize(plan);
+    const a = answers && typeof answers === 'object' ? answers : {};
+    const num = v => v === '' || v === null || v === undefined ? null : (Number.isFinite(Number(v)) && Number(v) >= 0 ? Number(v) : null);
+    let next = plan;
+    const existing = (G.normalize(next).spaces || []).find(sp => sp.id === suiteId);
+    const name = typeof a.name === 'string' && a.name.trim() ? a.name.trim().slice(0, 60) : existing && existing.name ? existing.name : 'Suite ' + suiteId.slice(1);
+    if (!existing || (a.name && a.name.trim() && a.name.trim() !== existing.name)) next = G.recordSuiteTerms(next, K, suiteId, { name: name }, on, '');
+    const pending = Object.keys(((G.normalize(next).ext || {}).roadmap || {}).callbacks || {});
+    RENT_QUESTIONS.forEach(q => {
+      const given = a[q.id];
+      if (!given || typeof given !== 'object') return;
+      const choice = String(given.choice || ''), key = RENT_TASK + '#' + q.id + '@' + suiteId;
+      let values = null, said = '';
+      if (q.id === 'rent') {
+        const rent = num(given.rent), deposit = num(given.deposit);
+        if (rent === null && deposit === null && choice !== 'confirm') return;
+        if (choice !== 'confirm') { values = {}; if (rent !== null) values.rent = rent; if (deposit !== null) values.deposit = deposit; said = [rent === null ? '' : money(rent) + ' a month', deposit === null ? '' : money(deposit) + ' deposit'].filter(Boolean).join(' · '); }
+      } else if (choice === 'confirm') values = q.id === 'sink' ? { sinkCost: 'confirm' } : q.id === 'laundry' ? { laundry: 'confirm', laundryRate: null, loadsPerMonth: null } : q.id === 'utilities' ? { utilities: 'confirm', utilitiesRate: null } : { license: 'confirm' };
+      else if (q.id === 'utilities' && (choice === 'included' || choice === 'extra')) {
+        const rate = choice === 'extra' ? num(given.rate) : null;
+        values = { utilities: choice, utilitiesRate: rate };
+        said = choice === 'included' ? 'Included in rent' : 'Costs extra' + (rate === null ? '' : ' · ' + money(rate) + ' a month');
+      } else if (q.id === 'laundry' && (choice === 'included' || choice === 'extra')) {
+        const unit = choice === 'included' ? 'included' : given.unit === 'load' ? 'load' : 'monthly', rate = unit === 'included' ? null : num(given.rate);
+        const loads = unit === 'load' && Number.isInteger(Number(given.loads)) && given.loads !== '' && given.loads !== null && given.loads !== undefined ? Number(given.loads) : null;
+        values = { laundry: unit, laundryRate: rate, loadsPerMonth: loads };
+        said = unit === 'included' ? 'Included in rent' : 'Costs extra · ' + (unit === 'load' ? (rate === null ? 'per load' : money(rate) + ' a load') + (loads === null ? '' : ' × ' + loads + ' loads a month') : (rate === null ? 'monthly fee' : money(rate) + ' a month'));
+      } else {
+        const chip = q.choices.find(c => c[0] === choice && c[0] !== 'confirm');
+        if (!chip) return;
+        values = q.id === 'sink' ? { sinkCost: choice } : { license: choice };
+        said = chip[1];
+      }
+      // An answer to a question she was following up on is logged once, as the reply that closed it.
+      const replying = !!said && choice !== 'confirm' && pending.indexOf(key) >= 0;
+      if (values) next = G.recordSuiteTerms(next, K, suiteId, Object.assign(values, { termsOn: on }), on, said && !replying ? q.label + ': ' + said : '', q.id);
+      if (choice === 'confirm' && G.isDate(given.followUp)) next = G.scheduleCallback(next, K, RENT_TASK, given.followUp, q.subject(), suiteId, q.service || '', q.id);
+      else if (replying) next = G.logCallbackReply(next, K, RENT_TASK, on, q.label + ': ' + said, suiteId, q.id);
+    });
+    return next;
   }
 
   /* The task sheet for one Space & Room step, or null for any other step. */
@@ -349,6 +462,6 @@
     needs: ['ledger', 'roadmap'],
     gives: ['room'],
     read: read,
-    functions: { lockedTaskContext, taskConfirmation, milestoneTaskGuide: milestoneTaskGuide, roomTaskGuide: roomTaskGuide, decisionLogPages: decisionLogPages }
+    functions: { answerSuiteQuestions: answerSuiteQuestions, lockedTaskContext, taskConfirmation, milestoneTaskGuide: milestoneTaskGuide, roomTaskGuide: roomTaskGuide, decisionLogPages: decisionLogPages }
   });
 });

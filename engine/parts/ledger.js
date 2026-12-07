@@ -294,6 +294,14 @@
       if (id === 'cost:rent' && typeof sp.rent === 'number') return { amount: sp.rent, evidence: 'quote', note: 'from-chosen-space', perMonth: true, fromSpace: tag };
       // Her one-time deposit (PR 76), kept apart from monthly rent and laundry.
       if (id === 'cost:location-deposit' && typeof sp.deposit === 'number') return { amount: sp.deposit, evidence: 'quote', note: 'from-chosen-space', fromSpace: tag };
+      // Utilities (Sprint 2): included is $0 quoted; extra is her monthly rate, or unknown (never zero) until she has it.
+      // "Need to confirm" changes nothing in Money.
+      if (id === 'cost:utilities') {
+        if (sp.utilities === 'included') return { amount: 0, evidence: 'quote', note: 'included-in-rent', perMonth: true, fromSpace: tag };
+        if (sp.utilities === 'extra') return sp.utilitiesRate != null ? { amount: sp.utilitiesRate, evidence: 'quote', note: 'from-chosen-space', perMonth: true, fromSpace: tag }
+          : { amount: null, evidence: 'needed', note: 'utilities-rate-needed', fromSpace: tag };
+        return null;
+      }
       if (id !== 'cost:laundry') return null;
       if (sp.laundry === 'included') return { amount: 0, evidence: 'quote', note: 'included-in-rent', perMonth: true, fromSpace: tag };
       if (sp.laundry === 'monthly') return sp.laundryRate != null ? { amount: sp.laundryRate, evidence: 'quote', note: 'from-chosen-space', perMonth: true, fromSpace: tag }
@@ -557,7 +565,7 @@
      G.spacePickPreview(input, spaceId) -> { space, rows[{ id, label, before, after, conflict }], monthlyBefore,
      monthlyAfter, changes }. `before` and `after` are { amount, evidence, note }; an unknown amount stays null. It
      builds the plan twice (as it is, and with that suite chosen) and saves nothing. */
-  const PREVIEW_COSTS = ['cost:location-deposit', 'cost:rent', 'cost:laundry'];
+  const PREVIEW_COSTS = ['cost:location-deposit', 'cost:rent', 'cost:utilities', 'cost:laundry'];
   function spacePickPreview(input, spaceId) {
     const inp = input || {}, progress = inp.progress || G.begin({}, inp.asOf);
     const now = G.build(inp), sp = ((now.spaces && now.spaces.items) || []).find(x => x.id === spaceId);

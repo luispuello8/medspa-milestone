@@ -45,7 +45,8 @@
       // One event per follow-up, for good: its uid is the task and the party, so Suite B's callback is never
       // Suite A's event moved. A follow-up kept before parties existed keeps the uid it had. A finished task keeps
       // its follow-up event until the reply is logged (an order placed, its delivery still owed).
-      t.arr(i.followUps).forEach(f => { add((f.target ? i.id + '.' + f.target : i.id) + '-callback', i.id, 'callback', f.date, 'Follow up: ' + i.title + (f.targetLabel ? ' · ' + f.targetLabel : ''), f.subject); events[events.length - 1].key = f.key; });
+      // A follow-up about one question (Sprint 2) is its own event, named by that question: 'Follow up: Sink installation · Suite A'.
+      t.arr(i.followUps).forEach(f => { add(i.id + (f.question ? '.' + f.question : '') + (f.target ? '.' + f.target : '') + '-callback', i.id, 'callback', f.date, 'Follow up: ' + (f.question && f.subject ? f.subject : i.title) + (f.targetLabel ? ' · ' + f.targetLabel : ''), f.subject); events[events.length - 1].key = f.key; });
       if (i.state !== 'open' && i.state !== 'waiting') return;
       if (i.due) add(i.id, i.id, 'task', i.due, i.title, i.state === 'waiting' ? i.wait.label : i.how);
       else if (i.week) add(i.id, i.id, 'week', i.week, 'This week: ' + i.title, i.state === 'waiting' ? i.wait.label : i.how, t.addDays(i.week, 6));

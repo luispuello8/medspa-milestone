@@ -12,7 +12,8 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
 const assets = path.resolve(__dirname, '../../public');
 const live = process.env.MM_TEST_STAGING === '1';
 const shots = process.env.SHOTS || '';
-const LAUNDRY = 'Can I use the washer and dryer for client towels? Is laundry included, billed per load, or billed monthly?';
+// Sprint 2: the rent task lists its questions by name (the full wording is in Log answers).
+const LAUNDRY = 'Laundry for client towels';
 const ANSWER = 'Suite A: washer and dryer included in rent. Water included.';
 
 async function check(browser, width, f) {
@@ -61,9 +62,10 @@ async function check(browser, width, f) {
     await task(rent);
     let text = await sheet.innerText();
     assert.ok(text.includes(LAUNDRY), 'the laundry question');
-    assert.match(text, /For my hydro facial machine, is there a sink I can use, and is water included\?/);
+    assert.match(text, /Sink installation for the hydro facial machine/);
     assert.equal(await sheet.locator('.rg-chip').count(), 2);
     saw('My Milestone · Ask what the rent includes', 'guidance open in one tap; chips ' + (await sheet.locator('.rg-chip').allInnerTexts()).join(', ') + '; laundry and hydro sink/water questions shown');
+    await sheet.locator('.rq-more > summary').click();
     await sheet.locator('textarea').fill(ANSWER);
     if (shots && width === 375) await page.screenshot({path: path.join(shots, 'room-rent-task.png')});
 

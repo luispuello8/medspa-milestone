@@ -52,7 +52,9 @@
      callbacks: { '<item id>' or '<item id>@<target>': { date, subject } }
                                                   an answer she is owed, and the day she will chase it. One per task and
                                                   party: Suite A and Suite B are two callbacks. Since FORMAT 9
-     replyLog: [{ id, target, on, answer, kind }] what she heard back, in order, never rewritten. kind 'terms' is a
+     callbacks may also be about ONE question of a task (Sprint 2, FORMAT 10): '<item id>#<question>@<target>', e.g.
+                                                  'step:space-included#sink@s1'. Logging its reply closes only that one.
+     replyLog: [{ id, target, question, on, answer, kind }] what she heard back, in order, never rewritten. kind 'terms' is a
                                                   suite's terms she saved. Since FORMAT 9. Stays on her device (share)
 
    FOLLOW-UPS ON AN ITEM
@@ -89,9 +91,14 @@
   const FOLLOW_UP = ['step:space-included', 'step:space-landlord', 'step:space-review', 'step:space-zoning', 'step:sup-terms', 'step:room-device',
     'step:adviser-call', 'step:biz-register', 'step:sup-apply', 'step:fr-cert', 'step:open-test'];
   const MAX_CALLBACKS = 200, MAX_REPLIES = 250;
-  const keyOf = (id, target) => target ? id + '@' + target : id;
-  const splitKey = key => { const at = String(key).indexOf('@'); return at < 0 ? { id: String(key), target: '' } : { id: key.slice(0, at), target: key.slice(at + 1) }; };
-  const goodKey = key => { const k = splitKey(key); return ITEM_ID.test(k.id) && (!k.target || TARGET.test(k.target)); };
+  const QUESTION = /^[a-z][a-z0-9-]{0,30}$/;
+  const keyOf = (id, target, question) => id + (question ? '#' + question : '') + (target ? '@' + target : '');
+  const splitKey = key => {
+    const s = String(key), at = s.indexOf('@'), head = at < 0 ? s : s.slice(0, at), hash = head.indexOf('#');
+    return { id: hash < 0 ? head : head.slice(0, hash), question: hash < 0 ? '' : head.slice(hash + 1), target: at < 0 ? '' : s.slice(at + 1) };
+  };
+  const goodKey = key => { const k = splitKey(key); return ITEM_ID.test(k.id) && (!k.question || QUESTION.test(k.question)) && (!k.target || TARGET.test(k.target)); };
+  const goodQuestion = q => q === undefined || q === null || q === '' || (typeof q === 'string' && QUESTION.test(q));
   const goodTarget = target => target === undefined || target === null || target === '' || (typeof target === 'string' && TARGET.test(target));
 
   const config = (k, t) => t.obj(t.obj(k.connect).roadmap);
@@ -132,7 +139,7 @@
     if (Object.keys(callbacks).length) out.callbacks = callbacks;
     // What she heard back, in the order she heard it. Never rewritten: a correction is a new, later entry.
     const history = t.arr(r.replyLog).filter(e => e && ITEM_ID.test(e.id) && t.isDate(e.on) && t.words(e.answer, 300) && goodTarget(e.target))
-      .slice(-MAX_REPLIES).map(e => { const x = { id: e.id, on: e.on, answer: t.words(e.answer, 300) }; if (e.target) x.target = e.target; if (e.kind === 'terms') x.kind = 'terms'; return x; });
+      .slice(-MAX_REPLIES).map(e => { const x = { id: e.id, on: e.on, answer: t.words(e.answer, 300) }; if (e.target) x.target = e.target; if (typeof e.question === 'string' && QUESTION.test(e.question)) x.question = e.question; if (e.kind === 'terms') x.kind = 'terms'; return x; });
     if (history.length) out.replyLog = history;
     if (Object.keys(desk).length) out.desk = desk;
     if (Object.keys(waits).length) out.waits = waits;
@@ -279,7 +286,7 @@
       if (item.canFollowUp && item.state !== 'skipped') {
         item.followUps = savedCallbacks.filter(cb => cb.id === item.id && onMenu(cb.service)).map(cb => {
           const to = item.targets.find(x => x.id === (cb.target || cb.suite));
-          return { key: cb.key, target: cb.target, targetLabel: to ? to.label : '', date: cb.date, subject: cb.subject || '', service: cb.service || '', attempts: cb.attempts || 0, overdue: cb.date < asOf };
+          return { key: cb.key, target: cb.target, question: cb.question || '', targetLabel: to ? to.label : '', date: cb.date, subject: cb.subject || '', service: cb.service || '', attempts: cb.attempts || 0, overdue: cb.date < asOf };
         }).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.key < b.key ? -1 : 1));
         if (item.followUps.length) {
           item.followUp = item.followUps[0];
@@ -506,11 +513,11 @@
        again moves that one follow-up (keeping its tries and service); another target is another follow-up. On a
        Space & Room task with no target, the suite she chose is the target. `service` (a service or treatment id)
        ties it to that service; '' clears it; undefined keeps it. */
-    scheduleCallback(ctx, id, date, subject, target, service) {
+    scheduleCallback(ctx, id, date, subject, target, service, question) {
       const t = ctx.tools, K = ctx.knowledge;
-      if (!known(ctx, id) || !t.isDate(date) || !goodTarget(target) || (FOLLOW_UP.indexOf(id) < 0 && !t.arr(K.compliance).some(x => x.id === id) && !t.arr(K.steps).some(x => x.id === id && x.wait))) return;
+      if (!known(ctx, id) || !t.isDate(date) || !goodTarget(target) || !goodQuestion(question) || (FOLLOW_UP.indexOf(id) < 0 && !t.arr(K.compliance).some(x => x.id === id) && !t.arr(K.steps).some(x => x.id === id && x.wait))) return;
       if (!target && /^step:space-/.test(id)) { const picked = t.arr(ctx.plan.spaces).find(sp => sp.picked); if (picked) target = picked.id; }
-      const callbacks = ctx.slice.callbacks || (ctx.slice.callbacks = {}), key = keyOf(id, target);
+      const callbacks = ctx.slice.callbacks || (ctx.slice.callbacks = {}), key = keyOf(id, target, question);
       if (!callbacks[key] && Object.keys(callbacks).length >= MAX_CALLBACKS) return;
       const kept = Object.assign({}, callbacks[key] || {}, { date: date }), words = t.words(subject, 120);
       if (words) kept.subject = words; else delete kept.subject;
@@ -520,9 +527,9 @@
       callbacks[key] = kept;
     },
     /* Take one follow-up off without a reply (she no longer needs that answer). The others stay. */
-    clearCallback(ctx, id, target) {
-      if (!ctx.slice.callbacks || !goodTarget(target)) return;
-      delete ctx.slice.callbacks[keyOf(id, target)];
+    clearCallback(ctx, id, target, question) {
+      if (!ctx.slice.callbacks || !goodTarget(target) || !goodQuestion(question)) return;
+      delete ctx.slice.callbacks[keyOf(id, target, question)];
       if (!Object.keys(ctx.slice.callbacks).length) delete ctx.slice.callbacks;
     },
     /* "Followed up": G.nudgeCallback(plan, K, key, on, date). She chased a due follow-up with no answer; the same
@@ -533,6 +540,7 @@
       saved.date = date; saved.attempts = Math.min((saved.attempts || 0) + 1, 99);
       const k = splitKey(key), entry = { id: k.id, on: on, answer: 'Followed up. Check back ' + date + '.' };
       if (k.target) entry.target = k.target;
+      if (k.question) entry.question = k.question;
       addReply(ctx, entry);
     },
     /* Move a service or treatment after opening (PR 76): G.deferOpeningService(plan, K, id, on). Its follow-ups are
@@ -551,30 +559,33 @@
         if (ctx.slice.waits && !k.target) delete ctx.slice.waits[k.id];
         const entry = { id: k.id, on: on, answer: t.words('Moved ' + (treatment || service).name + ' after opening. Archived follow-up: ' + (cb.subject || k.id), 300) };
         if (k.target) entry.target = k.target;
+        if (k.question) entry.question = k.question;
         addReply(ctx, entry);
       });
       if (ctx.slice.callbacks && !Object.keys(ctx.slice.callbacks).length) delete ctx.slice.callbacks;
     },
     /* What the person said: G.logCallbackReply(plan, K, taskId, on, answer, target). It closes that one follow-up
        and keeps the answer in her log. It does not complete the task: that stays her tick. */
-    logCallbackReply(ctx, id, on, answer, target) {
-      const t = ctx.tools, key = keyOf(id, target);
-      if (!known(ctx, id) || !goodTarget(target) || !t.isDate(on)) return;
+    logCallbackReply(ctx, id, on, answer, target, question) {
+      const t = ctx.tools, key = keyOf(id, target, question);
+      if (!known(ctx, id) || !goodTarget(target) || !goodQuestion(question) || !t.isDate(on)) return;
       const text = t.words(answer, 300);
       if (!text) return;
       const entry = { id: id, on: on, answer: text };
       if (target) entry.target = target;
+      if (question) entry.question = question;
       // A second tap on Save is not a second reply.
-      const log = t.arr(ctx.slice.replyLog), last = log.filter(e => e.id === id && (e.target || '') === (target || '')).pop();
+      const log = t.arr(ctx.slice.replyLog), last = log.filter(e => e.id === id && (e.target || '') === (target || '') && (e.question || '') === (question || '')).pop();
       if (!last || last.on !== on || last.answer !== text) addReply(ctx, entry);
       if (ctx.slice.callbacks) { delete ctx.slice.callbacks[key]; if (!Object.keys(ctx.slice.callbacks).length) delete ctx.slice.callbacks; }
     },
     /* A suite's terms as the landlord gave them: G.recordSuiteTerms(plan, K, suiteId, values, on, summary). Saved on
        the suite (G.setSpace) and dated in her log. Saving the same terms twice changes nothing. Choosing a suite for
        opening when another was chosen marks the other Passed (its terms kept) and archives its follow-ups (PR 76). */
-    recordSuiteTerms(ctx, suiteId, values, on, summary) {
+    // `question` (Sprint 2) dates the saved terms as the answer to one question of the rent task.
+    recordSuiteTerms(ctx, suiteId, values, on, summary, question) {
       const t = ctx.tools;
-      if (!/^s[1-4]$/.test(suiteId) || !t.isDate(on)) return;
+      if (!/^s[1-4]$/.test(suiteId) || !t.isDate(on) || !goodQuestion(question)) return;
       const next = G.setSpace(ctx.plan, suiteId, values);
       if (!next.spaces.some(s => s.id === suiteId)) return;
       if (JSON.stringify(next.spaces) === JSON.stringify(ctx.plan.spaces)) return;
@@ -586,14 +597,16 @@
           const k = splitKey(key), cb = ctx.slice.callbacks[key];
           if (k.target !== old.id && cb.suite !== old.id) return;
           delete ctx.slice.callbacks[key];
-          addReply(ctx, { id: k.id, on: on, answer: t.words('Passed on this suite. Archived follow-up: ' + (cb.subject || k.id), 300), target: old.id });
+          const archived = { id: k.id, on: on, answer: t.words('Passed on this suite. Archived follow-up: ' + (cb.subject || k.id), 300), target: old.id };
+          if (k.question) archived.question = k.question;
+          addReply(ctx, archived);
         });
         if (ctx.slice.callbacks && !Object.keys(ctx.slice.callbacks).length) delete ctx.slice.callbacks;
         addReply(ctx, { id: 'step:space-included', on: on, answer: 'Passed on this suite. Its terms are kept for reference.', target: old.id, kind: 'terms' });
       }
       ctx.plan.spaces = next.spaces;
       const text = t.words(summary, 300);
-      if (text) addReply(ctx, { id: 'step:space-included', on: on, answer: text, target: suiteId, kind: 'terms' });
+      if (text) addReply(ctx, Object.assign({ id: 'step:space-included', on: on, answer: text, target: suiteId, kind: 'terms' }, question ? { question: question } : {}));
     },
     pinStep(ctx, id, weekOf) {
       const t = ctx.tools, desk = ctx.slice.desk || (ctx.slice.desk = {});

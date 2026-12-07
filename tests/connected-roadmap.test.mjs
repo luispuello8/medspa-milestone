@@ -444,7 +444,7 @@ test('what the roadmap saves is checked on the way in, and an item is in one wee
     desk: { [NEXT_WEEK]: ['step:sup-list', 'step:biz-name'] },
     waits: { 'step:biz-register': { startedOn: D, toldDays: 21 } },
     dates: { 'dec:booking': D } });
-  assert.equal(G.FORMAT, 9); assert.equal(G.build({ knowledge: K, asOf: D, answers: A(), progress: p, strict: true }).format, 9);
+  assert.equal(G.FORMAT, 10); assert.equal(G.build({ knowledge: K, asOf: D, answers: A(), progress: p, strict: true }).format, 10);
   // Nothing here is her own words, so all of it can be backed up.
   assert.deepEqual(G.shareable(p).ext.roadmap, p.ext.roadmap);
 });

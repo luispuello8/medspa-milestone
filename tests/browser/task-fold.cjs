@@ -81,7 +81,8 @@ async function run(){
           const known=l.querySelector('[data-confirm-known]'), send=l.querySelector('.ms-quote-page [data-mail]');
           const first=l.querySelector('.ms-questions,.rg-sheet ol,.ms-locked-context');
           const action=known||send||l.querySelector('[data-choose],[data-room-done],[data-finish],form button[type=submit]');
-          const input=known||send||l.querySelector('.ms-option-picker select,.rg-sheet textarea,.s-record input,.s-record textarea,form select');
+          // Sprint 2: a task with questions is answered through Log answers (its note folds away).
+          const input=known||send||l.querySelector('[data-cx=logAnswers]')||l.querySelector('.ms-option-picker select,.rg-sheet textarea,.s-record input,.s-record textarea,form select');
           if(!first||!action||!input)return 'missing guidance, answer or primary action';
           for(const [key,el] of [['guidance',first],['answer',input],['action',action]]){
             const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;

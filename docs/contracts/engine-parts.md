@@ -1,6 +1,6 @@
 # The engine's parts: what each one gives, and how to add one
 
-**December 6, 2026 · engine 1.8.23 · plan format 9.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
+**December 7, 2026 · engine 1.8.24 · plan format 10.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
 
 ## 1. The idea in five lines
 
@@ -287,6 +287,8 @@ It saves nothing and reads only the guide. `picks` are her opening treatments (h
 
 **Built in Build 116 (plan format 9, staging only until the founder approves the saved-data change):** each suite keeps its laundry answer (`included`, `monthly`, `load`, `offsite`), its quoted rate, her expected loads a month, who covers the sink and the day she saved its terms. See section 3.11.
 
+**Built in Sprint 2 (engine 1.8.24, plan format 10, staging only):** "Ask what the rent includes" keeps an answer and a status per question and suite. Laundry may also be `confirm`, who covers the sink may be `confirm`, and a suite keeps `utilities` (`included`, `extra` with `utilitiesRate`, `confirm`) and `license` (`covered`, `own`, `confirm`). A follow-up and a reply can name one question: key `<task>#<question>@<suite>`, reply `question`.
+
 ## 4. Screen by screen: what to read and what to call
 
 | Screen (picture) | Read | Write |
@@ -410,16 +412,18 @@ One follow-up is one answer she is owed by one party. Its key is the task id, or
 | `item.credited[]` | What she already has, so it is not asked about |
 | `item.followUps[]` | `{ key, target, targetLabel, date, subject, overdue }`, soonest first. `item.followUp` is the first. Any follow-up makes the item `waiting` |
 | `roadmap.callbacks[]` | Every open follow-up, one row per party, soonest first, with `id`, `title`, `tile`, `tileLabel`, `due`, `week`. Today shows the first one that is due or overdue |
-| `roadmap.replyLog[]` | What she heard back, newest first: `{ id, target, targetLabel, on, answer, kind, title }`. `kind` is `reply` or `terms`. Never rewritten: a correction is a newer entry |
+| `room.tasks['step:space-included'].suites[]` | Sprint 2. Each suite she is weighing with the rent questions that apply to her menu (`rent`, `utilities`, `laundry` for linens, `sink` for a hydro machine, `license` for a room in someone else's clinic): `{ id, key, label, text, subject, choices, choice, answer, state, followUp }`, `state` answered, waiting, confirm or open. `key` is `<task>#<question>@<suite>`, the key its follow-up uses |
+| `roadmap.replyLog[]` | What she heard back, newest first: `{ id, target, question, targetLabel, on, answer, kind, title }`. `kind` is `reply` or `terms`. Never rewritten: a correction is a newer entry |
 
 | Write | What it does |
 | --- | --- |
-| `G.scheduleCallback(plan, K, taskId, date, subject, target)` | Sets or moves the follow-up for that task and party. Another target is another follow-up. It does not put the task on a week and does not complete it |
+| `G.scheduleCallback(plan, K, taskId, date, subject, target, service, question)` | Sets or moves the follow-up for that task and party. Another target is another follow-up. It does not put the task on a week and does not complete it |
 | `G.clearCallback(plan, K, taskId, target)` | Takes one follow-up off without a reply. The others stay |
 | `G.nudgeCallback(plan, K, key, on, nextDate)` | She tried and heard nothing: counts the try once that day and moves that follow-up to the next date. Other parties are untouched |
 | `G.deferOpeningService(plan, K, catalogId, on)` | Moves a service or treatment to For later and closes the follow-ups that were only about it |
-| `G.logCallbackReply(plan, K, taskId, on, answer, target)` | Keeps what the person said and closes that one follow-up. The task stays open until she ticks it. A second tap with the same words is one reply |
-| `G.recordSuiteTerms(plan, K, suiteId, values, on, summary)` | Saves a suite's terms (`G.setSpace`) and a dated `terms` entry in her log. Nothing changes if the terms are the same |
+| `G.logCallbackReply(plan, K, taskId, on, answer, target, question)` | Keeps what the person said and closes that one follow-up. The task stays open until she ticks it. A second tap with the same words is one reply |
+| `G.answerSuiteQuestions(plan, K, taskId, suiteId, answers, on)` | Sprint 2. Answers to the questions of "Ask what the rent includes" for one suite: `{ rent: { rent, deposit }, utilities: { choice, rate }, laundry: { choice, unit, rate, loads }, sink: { choice }, license: { choice } }`, any with `followUp: date` when the choice is `confirm`. Questions she did not answer stay as they were. Each answer is dated in her log once (as the reply that closed its follow-up when there was one). Never completes the task |
+| `G.recordSuiteTerms(plan, K, suiteId, values, on, summary, question)` | Saves a suite's terms (`G.setSpace`) and a dated `terms` entry in her log. Nothing changes if the terms are the same |
 | `G.spacePickPreview(input, suiteId)` | What choosing that suite would change in Money, before she chooses: `{ space, rows[{ id, label, before, after, conflict }], monthlyBefore, monthlyAfter, changes }`. Saves nothing |
 | `G.decisionLogPages(guide)` | My Decision Log, in this order: current terms, still waiting to hear, decisions and replies by date (newest first, changes of mind included), task notes |
 | `G.menuPayback(guide, { perWeek })` | ChatGPT, Build 116: how long the opening cost takes to come back at 3, 5 or 8 visits a week, from the Profits split and the Money ledger. A preview; nothing is saved |
@@ -427,8 +431,6 @@ One follow-up is one answer she is owed by one party. Its key is the task id, or
 **Money from a suite (ledger).** Only the suite she chose for opening reaches Money; a suite she is comparing changes nothing. Rent and laundry from that suite carry `fromSpace: { id, label, termsOn, rate?, loads? }`. Laundry: included is $0 quoted; a monthly fee is quoted; per load with her loads a month is rate × loads (her estimate, counted, with "est."); per load without loads, a monthly fee without a rate, and no laundry on site are unknown (`amount: null`, notes `loads-needed`, `laundry-rate-needed`, `offsite-laundry`), never zero. Her own quote, payment or "not for me" wins and is kept; when it differs from the suite the line carries `conflict: { space, spaceAmount, spaceNote, yours, yourEvidence, paid }` and the Money row says "Yours is kept. Suite B says $40". Money rows (profits) carry `fromSpace` (the suite id) and `conflict` (true or false), and their note names the suite.
 
 **Private.** `share` sends follow-up dates and keys only (a key holds ids, never a suite's name). Subjects, replies, terms summaries, suite names and notes stay on her device. My Decision Log is made on her device; its PDF is saved there; the emailed blueprint never includes it.
-
-G.menuPayback(guide, { perWeek }) previews opening cost recovery at 3, 5 or 8 visits per week using the Profits allocation and Money ledger. Scenario choices are local previews.
 
 G.milestoneTaskGuide(guide, id) returns the questions and applicable opening-menu picks for a step, decision or compliance record, using its stable ID. The six Space & Room steps retain their saved context.
 

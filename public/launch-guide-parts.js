@@ -302,6 +302,14 @@
       if (id === 'cost:rent' && typeof sp.rent === 'number') return { amount: sp.rent, evidence: 'quote', note: 'from-chosen-space', perMonth: true, fromSpace: tag };
       // Her one-time deposit (PR 76), kept apart from monthly rent and laundry.
       if (id === 'cost:location-deposit' && typeof sp.deposit === 'number') return { amount: sp.deposit, evidence: 'quote', note: 'from-chosen-space', fromSpace: tag };
+      // Utilities (Sprint 2): included is $0 quoted; extra is her monthly rate, or unknown (never zero) until she has it.
+      // "Need to confirm" changes nothing in Money.
+      if (id === 'cost:utilities') {
+        if (sp.utilities === 'included') return { amount: 0, evidence: 'quote', note: 'included-in-rent', perMonth: true, fromSpace: tag };
+        if (sp.utilities === 'extra') return sp.utilitiesRate != null ? { amount: sp.utilitiesRate, evidence: 'quote', note: 'from-chosen-space', perMonth: true, fromSpace: tag }
+          : { amount: null, evidence: 'needed', note: 'utilities-rate-needed', fromSpace: tag };
+        return null;
+      }
       if (id !== 'cost:laundry') return null;
       if (sp.laundry === 'included') return { amount: 0, evidence: 'quote', note: 'included-in-rent', perMonth: true, fromSpace: tag };
       if (sp.laundry === 'monthly') return sp.laundryRate != null ? { amount: sp.laundryRate, evidence: 'quote', note: 'from-chosen-space', perMonth: true, fromSpace: tag }
@@ -565,7 +573,7 @@
      G.spacePickPreview(input, spaceId) -> { space, rows[{ id, label, before, after, conflict }], monthlyBefore,
      monthlyAfter, changes }. `before` and `after` are { amount, evidence, note }; an unknown amount stays null. It
      builds the plan twice (as it is, and with that suite chosen) and saves nothing. */
-  const PREVIEW_COSTS = ['cost:location-deposit', 'cost:rent', 'cost:laundry'];
+  const PREVIEW_COSTS = ['cost:location-deposit', 'cost:rent', 'cost:utilities', 'cost:laundry'];
   function spacePickPreview(input, spaceId) {
     const inp = input || {}, progress = inp.progress || G.begin({}, inp.asOf);
     const now = G.build(inp), sp = ((now.spaces && now.spaces.items) || []).find(x => x.id === spaceId);
@@ -1062,7 +1070,9 @@
      callbacks: { '<item id>' or '<item id>@<target>': { date, subject } }
                                                   an answer she is owed, and the day she will chase it. One per task and
                                                   party: Suite A and Suite B are two callbacks. Since FORMAT 9
-     replyLog: [{ id, target, on, answer, kind }] what she heard back, in order, never rewritten. kind 'terms' is a
+     callbacks may also be about ONE question of a task (Sprint 2, FORMAT 10): '<item id>#<question>@<target>', e.g.
+                                                  'step:space-included#sink@s1'. Logging its reply closes only that one.
+     replyLog: [{ id, target, question, on, answer, kind }] what she heard back, in order, never rewritten. kind 'terms' is a
                                                   suite's terms she saved. Since FORMAT 9. Stays on her device (share)
 
    FOLLOW-UPS ON AN ITEM
@@ -1099,9 +1109,14 @@
   const FOLLOW_UP = ['step:space-included', 'step:space-landlord', 'step:space-review', 'step:space-zoning', 'step:sup-terms', 'step:room-device',
     'step:adviser-call', 'step:biz-register', 'step:sup-apply', 'step:fr-cert', 'step:open-test'];
   const MAX_CALLBACKS = 200, MAX_REPLIES = 250;
-  const keyOf = (id, target) => target ? id + '@' + target : id;
-  const splitKey = key => { const at = String(key).indexOf('@'); return at < 0 ? { id: String(key), target: '' } : { id: key.slice(0, at), target: key.slice(at + 1) }; };
-  const goodKey = key => { const k = splitKey(key); return ITEM_ID.test(k.id) && (!k.target || TARGET.test(k.target)); };
+  const QUESTION = /^[a-z][a-z0-9-]{0,30}$/;
+  const keyOf = (id, target, question) => id + (question ? '#' + question : '') + (target ? '@' + target : '');
+  const splitKey = key => {
+    const s = String(key), at = s.indexOf('@'), head = at < 0 ? s : s.slice(0, at), hash = head.indexOf('#');
+    return { id: hash < 0 ? head : head.slice(0, hash), question: hash < 0 ? '' : head.slice(hash + 1), target: at < 0 ? '' : s.slice(at + 1) };
+  };
+  const goodKey = key => { const k = splitKey(key); return ITEM_ID.test(k.id) && (!k.question || QUESTION.test(k.question)) && (!k.target || TARGET.test(k.target)); };
+  const goodQuestion = q => q === undefined || q === null || q === '' || (typeof q === 'string' && QUESTION.test(q));
   const goodTarget = target => target === undefined || target === null || target === '' || (typeof target === 'string' && TARGET.test(target));
 
   const config = (k, t) => t.obj(t.obj(k.connect).roadmap);
@@ -1142,7 +1157,7 @@
     if (Object.keys(callbacks).length) out.callbacks = callbacks;
     // What she heard back, in the order she heard it. Never rewritten: a correction is a new, later entry.
     const history = t.arr(r.replyLog).filter(e => e && ITEM_ID.test(e.id) && t.isDate(e.on) && t.words(e.answer, 300) && goodTarget(e.target))
-      .slice(-MAX_REPLIES).map(e => { const x = { id: e.id, on: e.on, answer: t.words(e.answer, 300) }; if (e.target) x.target = e.target; if (e.kind === 'terms') x.kind = 'terms'; return x; });
+      .slice(-MAX_REPLIES).map(e => { const x = { id: e.id, on: e.on, answer: t.words(e.answer, 300) }; if (e.target) x.target = e.target; if (typeof e.question === 'string' && QUESTION.test(e.question)) x.question = e.question; if (e.kind === 'terms') x.kind = 'terms'; return x; });
     if (history.length) out.replyLog = history;
     if (Object.keys(desk).length) out.desk = desk;
     if (Object.keys(waits).length) out.waits = waits;
@@ -1289,7 +1304,7 @@
       if (item.canFollowUp && item.state !== 'skipped') {
         item.followUps = savedCallbacks.filter(cb => cb.id === item.id && onMenu(cb.service)).map(cb => {
           const to = item.targets.find(x => x.id === (cb.target || cb.suite));
-          return { key: cb.key, target: cb.target, targetLabel: to ? to.label : '', date: cb.date, subject: cb.subject || '', service: cb.service || '', attempts: cb.attempts || 0, overdue: cb.date < asOf };
+          return { key: cb.key, target: cb.target, question: cb.question || '', targetLabel: to ? to.label : '', date: cb.date, subject: cb.subject || '', service: cb.service || '', attempts: cb.attempts || 0, overdue: cb.date < asOf };
         }).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.key < b.key ? -1 : 1));
         if (item.followUps.length) {
           item.followUp = item.followUps[0];
@@ -1516,11 +1531,11 @@
        again moves that one follow-up (keeping its tries and service); another target is another follow-up. On a
        Space & Room task with no target, the suite she chose is the target. `service` (a service or treatment id)
        ties it to that service; '' clears it; undefined keeps it. */
-    scheduleCallback(ctx, id, date, subject, target, service) {
+    scheduleCallback(ctx, id, date, subject, target, service, question) {
       const t = ctx.tools, K = ctx.knowledge;
-      if (!known(ctx, id) || !t.isDate(date) || !goodTarget(target) || (FOLLOW_UP.indexOf(id) < 0 && !t.arr(K.compliance).some(x => x.id === id) && !t.arr(K.steps).some(x => x.id === id && x.wait))) return;
+      if (!known(ctx, id) || !t.isDate(date) || !goodTarget(target) || !goodQuestion(question) || (FOLLOW_UP.indexOf(id) < 0 && !t.arr(K.compliance).some(x => x.id === id) && !t.arr(K.steps).some(x => x.id === id && x.wait))) return;
       if (!target && /^step:space-/.test(id)) { const picked = t.arr(ctx.plan.spaces).find(sp => sp.picked); if (picked) target = picked.id; }
-      const callbacks = ctx.slice.callbacks || (ctx.slice.callbacks = {}), key = keyOf(id, target);
+      const callbacks = ctx.slice.callbacks || (ctx.slice.callbacks = {}), key = keyOf(id, target, question);
       if (!callbacks[key] && Object.keys(callbacks).length >= MAX_CALLBACKS) return;
       const kept = Object.assign({}, callbacks[key] || {}, { date: date }), words = t.words(subject, 120);
       if (words) kept.subject = words; else delete kept.subject;
@@ -1530,9 +1545,9 @@
       callbacks[key] = kept;
     },
     /* Take one follow-up off without a reply (she no longer needs that answer). The others stay. */
-    clearCallback(ctx, id, target) {
-      if (!ctx.slice.callbacks || !goodTarget(target)) return;
-      delete ctx.slice.callbacks[keyOf(id, target)];
+    clearCallback(ctx, id, target, question) {
+      if (!ctx.slice.callbacks || !goodTarget(target) || !goodQuestion(question)) return;
+      delete ctx.slice.callbacks[keyOf(id, target, question)];
       if (!Object.keys(ctx.slice.callbacks).length) delete ctx.slice.callbacks;
     },
     /* "Followed up": G.nudgeCallback(plan, K, key, on, date). She chased a due follow-up with no answer; the same
@@ -1543,6 +1558,7 @@
       saved.date = date; saved.attempts = Math.min((saved.attempts || 0) + 1, 99);
       const k = splitKey(key), entry = { id: k.id, on: on, answer: 'Followed up. Check back ' + date + '.' };
       if (k.target) entry.target = k.target;
+      if (k.question) entry.question = k.question;
       addReply(ctx, entry);
     },
     /* Move a service or treatment after opening (PR 76): G.deferOpeningService(plan, K, id, on). Its follow-ups are
@@ -1561,30 +1577,33 @@
         if (ctx.slice.waits && !k.target) delete ctx.slice.waits[k.id];
         const entry = { id: k.id, on: on, answer: t.words('Moved ' + (treatment || service).name + ' after opening. Archived follow-up: ' + (cb.subject || k.id), 300) };
         if (k.target) entry.target = k.target;
+        if (k.question) entry.question = k.question;
         addReply(ctx, entry);
       });
       if (ctx.slice.callbacks && !Object.keys(ctx.slice.callbacks).length) delete ctx.slice.callbacks;
     },
     /* What the person said: G.logCallbackReply(plan, K, taskId, on, answer, target). It closes that one follow-up
        and keeps the answer in her log. It does not complete the task: that stays her tick. */
-    logCallbackReply(ctx, id, on, answer, target) {
-      const t = ctx.tools, key = keyOf(id, target);
-      if (!known(ctx, id) || !goodTarget(target) || !t.isDate(on)) return;
+    logCallbackReply(ctx, id, on, answer, target, question) {
+      const t = ctx.tools, key = keyOf(id, target, question);
+      if (!known(ctx, id) || !goodTarget(target) || !goodQuestion(question) || !t.isDate(on)) return;
       const text = t.words(answer, 300);
       if (!text) return;
       const entry = { id: id, on: on, answer: text };
       if (target) entry.target = target;
+      if (question) entry.question = question;
       // A second tap on Save is not a second reply.
-      const log = t.arr(ctx.slice.replyLog), last = log.filter(e => e.id === id && (e.target || '') === (target || '')).pop();
+      const log = t.arr(ctx.slice.replyLog), last = log.filter(e => e.id === id && (e.target || '') === (target || '') && (e.question || '') === (question || '')).pop();
       if (!last || last.on !== on || last.answer !== text) addReply(ctx, entry);
       if (ctx.slice.callbacks) { delete ctx.slice.callbacks[key]; if (!Object.keys(ctx.slice.callbacks).length) delete ctx.slice.callbacks; }
     },
     /* A suite's terms as the landlord gave them: G.recordSuiteTerms(plan, K, suiteId, values, on, summary). Saved on
        the suite (G.setSpace) and dated in her log. Saving the same terms twice changes nothing. Choosing a suite for
        opening when another was chosen marks the other Passed (its terms kept) and archives its follow-ups (PR 76). */
-    recordSuiteTerms(ctx, suiteId, values, on, summary) {
+    // `question` (Sprint 2) dates the saved terms as the answer to one question of the rent task.
+    recordSuiteTerms(ctx, suiteId, values, on, summary, question) {
       const t = ctx.tools;
-      if (!/^s[1-4]$/.test(suiteId) || !t.isDate(on)) return;
+      if (!/^s[1-4]$/.test(suiteId) || !t.isDate(on) || !goodQuestion(question)) return;
       const next = G.setSpace(ctx.plan, suiteId, values);
       if (!next.spaces.some(s => s.id === suiteId)) return;
       if (JSON.stringify(next.spaces) === JSON.stringify(ctx.plan.spaces)) return;
@@ -1596,14 +1615,16 @@
           const k = splitKey(key), cb = ctx.slice.callbacks[key];
           if (k.target !== old.id && cb.suite !== old.id) return;
           delete ctx.slice.callbacks[key];
-          addReply(ctx, { id: k.id, on: on, answer: t.words('Passed on this suite. Archived follow-up: ' + (cb.subject || k.id), 300), target: old.id });
+          const archived = { id: k.id, on: on, answer: t.words('Passed on this suite. Archived follow-up: ' + (cb.subject || k.id), 300), target: old.id };
+          if (k.question) archived.question = k.question;
+          addReply(ctx, archived);
         });
         if (ctx.slice.callbacks && !Object.keys(ctx.slice.callbacks).length) delete ctx.slice.callbacks;
         addReply(ctx, { id: 'step:space-included', on: on, answer: 'Passed on this suite. Its terms are kept for reference.', target: old.id, kind: 'terms' });
       }
       ctx.plan.spaces = next.spaces;
       const text = t.words(summary, 300);
-      if (text) addReply(ctx, { id: 'step:space-included', on: on, answer: text, target: suiteId, kind: 'terms' });
+      if (text) addReply(ctx, Object.assign({ id: 'step:space-included', on: on, answer: text, target: suiteId, kind: 'terms' }, question ? { question: question } : {}));
     },
     pinStep(ctx, id, weekOf) {
       const t = ctx.tools, desk = ctx.slice.desk || (ctx.slice.desk = {});
@@ -2820,7 +2841,8 @@
       // One event per follow-up, for good: its uid is the task and the party, so Suite B's callback is never
       // Suite A's event moved. A follow-up kept before parties existed keeps the uid it had. A finished task keeps
       // its follow-up event until the reply is logged (an order placed, its delivery still owed).
-      t.arr(i.followUps).forEach(f => { add((f.target ? i.id + '.' + f.target : i.id) + '-callback', i.id, 'callback', f.date, 'Follow up: ' + i.title + (f.targetLabel ? ' · ' + f.targetLabel : ''), f.subject); events[events.length - 1].key = f.key; });
+      // A follow-up about one question (Sprint 2) is its own event, named by that question: 'Follow up: Sink installation · Suite A'.
+      t.arr(i.followUps).forEach(f => { add(i.id + (f.question ? '.' + f.question : '') + (f.target ? '.' + f.target : '') + '-callback', i.id, 'callback', f.date, 'Follow up: ' + (f.question && f.subject ? f.subject : i.title) + (f.targetLabel ? ' · ' + f.targetLabel : ''), f.subject); events[events.length - 1].key = f.key; });
       if (i.state !== 'open' && i.state !== 'waiting') return;
       if (i.due) add(i.id, i.id, 'task', i.due, i.title, i.state === 'waiting' ? i.wait.label : i.how);
       else if (i.week) add(i.id, i.id, 'week', i.week, 'This week: ' + i.title, i.state === 'waiting' ? i.wait.label : i.how, t.addDays(i.week, 6));
@@ -3236,10 +3258,20 @@
      can answer it. Once that task is done or carries her note, later tasks stop asking it and, where it matters,
      ask her to check it in writing instead (the landlord follow-up, the lease review).
 
-   WHAT IT DOES NOT DO YET (needs the founder's word: it is a change to saved data)
-     It cannot tell "included in rent" from "costs extra" for one suite, or keep a per-load quote, because the plan
-     has nowhere to save either. Until then a typed landlord answer is a note, and only an amount she confirms in
-     Money changes her budget.
+   QUESTIONS ANSWERED ONE AT A TIME (Sprint 2, plan format 10)
+     "Ask what the rent includes" asks the same questions of every suite she is weighing, and each question keeps
+     its own answer and status for each suite:
+       guide.room.tasks['step:space-included'].suites = [{ id, label, picked, passedOn, questions[] }]
+       question  { id, key, label, text, choices[[id, label]], choice, state, answer, followUp, ...amounts }
+         id        rent | utilities | laundry | sink | license (laundry only for towels and linens, sink only for a
+                   hydro facial machine, license only for a room inside someone else's clinic or salon)
+         key       '<task>#<question>@<suite>', the same key its follow-up uses ('step:space-included#sink@s1')
+         state     answered | waiting (a follow-up is set for this question) | confirm ("Need to confirm") | open
+     The answer lives where it always has: on the suite (rent, deposit, laundry and its rate, sink), plus utilities
+     and the facility license. Only the suite chosen for opening reaches Money (the ledger part).
+     G.answerSuiteQuestions(plan, K, taskId, suiteId, answers, on): saves the answers she gave, leaves every other
+     question as it was, dates each answer in her log, sets a follow-up for a question she still has to confirm, and
+     closes the follow-up of a question she answered. It never completes the task.
 
    To extend: a new question is one line in TOPICS below, with the services or treatments it applies to. */
 (function (root, install) {
@@ -3260,6 +3292,43 @@
   /* Linens: services whose visits use towels and linens, so laundry matters. */
   const LINENS = ['skin', 'peels', 'micro', 'body'];
   const HYDRO = 'trt:hydro';
+  const RENT_TASK = 'step:space-included';
+  const EXTRA = [['included', 'Included in rent'], ['extra', 'Costs extra'], ['confirm', 'Need to confirm']];
+  /* The questions of "Ask what the rent includes", in the order she asks them. `when` says who is asked. */
+  const RENT_QUESTIONS = [
+    { id: 'rent', label: 'Rent and deposit', when: () => true, choices: [],
+      text: () => 'What is the monthly rent, and is there a one-time deposit?', subject: () => 'Monthly rent and deposit' },
+    { id: 'utilities', label: 'Utilities', when: () => true, choices: EXTRA,
+      text: x => x.hydro ? 'Which utilities are included in the rent, including water for your hydro facial machine?' : 'Which utilities and shared fees are included in the rent?',
+      subject: () => 'Which utilities are included in rent' },
+    { id: 'laundry', label: 'Laundry', when: x => x.linens, choices: EXTRA,
+      text: () => 'Can you use a washer and dryer for client towels, and is it included in the rent?', subject: () => 'Laundry for client towels' },
+    { id: 'sink', label: 'Sink', when: x => x.hydro, choices: [['existing', 'Already installed'], ['landlord', 'Landlord pays to install'], ['founder', 'I pay to install'], ['confirm', 'Need to confirm']],
+      text: () => 'Is there a sink for your hydro facial machine, and who pays to install one?', subject: () => 'Sink installation for the hydro facial machine', service: HYDRO },
+    { id: 'license', label: 'Facility license', when: x => x.sublease, choices: [['covered', 'The host’s license covers it'], ['own', 'I need my own'], ['confirm', 'Need to confirm']],
+      text: () => 'Whose facility license covers this room and your services?', subject: () => 'Whose facility license covers the room' }
+  ];
+  const money = a => a === null || a === undefined ? '' : '$' + (Number.isInteger(a) ? a.toLocaleString('en-US') : Number(a).toFixed(2));
+  /* Her answer to one question for one suite: the chip she picked and the words for it. */
+  function answerOf(q, sp) {
+    if (q.id === 'rent') {
+      if (sp.rent === null && sp.deposit === undefined) return { choice: '', answer: '' };
+      return { choice: '', answer: [sp.rent === null ? 'Rent still to confirm' : money(sp.rent) + ' a month', typeof sp.deposit === 'number' ? money(sp.deposit) + ' deposit' : ''].filter(Boolean).join(' · ') };
+    }
+    if (q.id === 'utilities') {
+      if (sp.utilities === 'extra') return { choice: 'extra', answer: 'Costs extra · ' + (sp.utilitiesRate === null ? 'monthly amount still to confirm' : money(sp.utilitiesRate) + ' a month') };
+      return { choice: sp.utilities || '', answer: sp.utilities === 'included' ? 'Included in rent' : '' };
+    }
+    if (q.id === 'laundry') {
+      if (sp.laundry === 'monthly') return { choice: 'extra', unit: 'monthly', answer: 'Costs extra · ' + (sp.laundryRate === null ? 'monthly fee still to confirm' : money(sp.laundryRate) + ' a month') };
+      if (sp.laundry === 'load') return { choice: 'extra', unit: 'load', answer: 'Costs extra · ' + (sp.laundryRate === null ? 'per-load rate still to confirm' : money(sp.laundryRate) + ' a load') + (sp.loadsPerMonth === null ? '' : ' × ' + sp.loadsPerMonth + ' loads a month') };
+      if (sp.laundry === 'offsite') return { choice: '', answer: 'No laundry on site' };
+      return { choice: sp.laundry || '', answer: sp.laundry === 'included' ? 'Included in rent' : '' };
+    }
+    const value = q.id === 'sink' ? sp.sinkCost : sp.license;
+    const chip = q.choices.find(c => c[0] === value);
+    return { choice: value || '', answer: chip && value !== 'confirm' ? chip[1] : '' };
+  }
 
   /* What she is opening with: her menu treatments, else the treatments she picked, else the service itself. */
   function openingPicks(g) {
@@ -3341,6 +3410,24 @@
     if (linens && !laundryInMoney) included.push('Can I use the washer and dryer for client towels? Is laundry included, billed per load, or billed monthly?');
     if (hydro) included.push(met('sink') ? 'For my hydro facial machine, is water included in the rent?' : 'For my hydro facial machine, is there a sink I can use, and is water included?');
     put('step:space-included', included, [], 'Landlord’s answer');
+    // Each question for each suite she is weighing, with its own answer, status and follow-up (Sprint 2).
+    const who = { linens: linens, hydro: hydro, sublease: !!(decision && decision.chosen && decision.chosen.option === 'sublease') };
+    const rentItem = ((guide.roadmap && guide.roadmap.items) || []).find(i => i.id === RENT_TASK);
+    const followUps = (rentItem && rentItem.followUps) || [];
+    const questionsOf = sp => RENT_QUESTIONS.filter(q => q.when(who)).map(q => {
+        const key = RENT_TASK + '#' + q.id + '@' + sp.id, a = answerOf(q, sp), f = followUps.find(x => x.key === key) || null;
+        const answered = !!a.answer && a.choice !== 'confirm';
+        const out = { id: q.id, key: key, label: q.label, text: q.text(who), subject: q.subject(), service: q.service || '', choices: q.choices.slice(), choice: a.choice, answer: a.answer,
+          state: f ? 'waiting' : answered ? 'answered' : a.choice === 'confirm' ? 'confirm' : 'open',
+          followUp: f ? { date: f.date, overdue: f.overdue, attempts: f.attempts } : null };
+        if (q.id === 'rent') { out.rent = sp.rent; out.deposit = typeof sp.deposit === 'number' ? sp.deposit : null; }
+        if (q.id === 'utilities') out.rate = sp.utilitiesRate;
+        if (q.id === 'laundry') { out.unit = a.unit || ''; out.rate = sp.laundryRate; out.loads = sp.loadsPerMonth; }
+        return out;
+      });
+    tasks[RENT_TASK].suites = spaces.map((sp, i) => ({ id: sp.id, label: sp.name || ('Space ' + (i + 1)), picked: !!sp.picked, passedOn: sp.passedOn || '', questions: questionsOf(sp) }));
+    // The same questions for a suite she has not added yet (every one open), so her first answers can name it.
+    tasks[RENT_TASK].newSuite = questionsOf({ id: 'new', rent: null, laundryRate: null, loadsPerMonth: null, utilitiesRate: null, has: {} });
 
     /* 4. Ask the landlord your questions: only what is still open once the rent answer is in. */
     const rentDone = settled('step:space-included');
@@ -3362,6 +3449,54 @@
     // The wording follows her choice of space: "suite" for a suite in a shared building.
     if (word === 'suite') Object.keys(tasks).forEach(id => { tasks[id].questions = tasks[id].questions.map(q => q.replace(/\bthe space\b/g, 'the suite')); tasks[id].next = tasks[id].questions[0] || ''; });
     guide.room = { tasks: tasks };
+  }
+
+  /* Answers to the rent questions for one suite: G.answerSuiteQuestions(plan, K, taskId, suiteId, answers, on).
+     answers = { name?, rent: { rent, deposit }, utilities: { choice, rate }, laundry: { choice, unit, rate, loads },
+                 sink: { choice }, license: { choice }, and on any of them followUp: '<date>' }
+     A question she did not answer is left as it was. "Need to confirm" with a date sets that question's follow-up.
+     An answer closes that question's follow-up only. Each answer is dated in her log (My Decision Log). */
+  function answerSuiteQuestions(plan, K, taskId, suiteId, answers, on) {
+    if (taskId !== RENT_TASK || !/^s[1-4]$/.test(suiteId) || !G.isDate(on)) return G.normalize(plan);
+    const a = answers && typeof answers === 'object' ? answers : {};
+    const num = v => v === '' || v === null || v === undefined ? null : (Number.isFinite(Number(v)) && Number(v) >= 0 ? Number(v) : null);
+    let next = plan;
+    const existing = (G.normalize(next).spaces || []).find(sp => sp.id === suiteId);
+    const name = typeof a.name === 'string' && a.name.trim() ? a.name.trim().slice(0, 60) : existing && existing.name ? existing.name : 'Suite ' + suiteId.slice(1);
+    if (!existing || (a.name && a.name.trim() && a.name.trim() !== existing.name)) next = G.recordSuiteTerms(next, K, suiteId, { name: name }, on, '');
+    const pending = Object.keys(((G.normalize(next).ext || {}).roadmap || {}).callbacks || {});
+    RENT_QUESTIONS.forEach(q => {
+      const given = a[q.id];
+      if (!given || typeof given !== 'object') return;
+      const choice = String(given.choice || ''), key = RENT_TASK + '#' + q.id + '@' + suiteId;
+      let values = null, said = '';
+      if (q.id === 'rent') {
+        const rent = num(given.rent), deposit = num(given.deposit);
+        if (rent === null && deposit === null && choice !== 'confirm') return;
+        if (choice !== 'confirm') { values = {}; if (rent !== null) values.rent = rent; if (deposit !== null) values.deposit = deposit; said = [rent === null ? '' : money(rent) + ' a month', deposit === null ? '' : money(deposit) + ' deposit'].filter(Boolean).join(' · '); }
+      } else if (choice === 'confirm') values = q.id === 'sink' ? { sinkCost: 'confirm' } : q.id === 'laundry' ? { laundry: 'confirm', laundryRate: null, loadsPerMonth: null } : q.id === 'utilities' ? { utilities: 'confirm', utilitiesRate: null } : { license: 'confirm' };
+      else if (q.id === 'utilities' && (choice === 'included' || choice === 'extra')) {
+        const rate = choice === 'extra' ? num(given.rate) : null;
+        values = { utilities: choice, utilitiesRate: rate };
+        said = choice === 'included' ? 'Included in rent' : 'Costs extra' + (rate === null ? '' : ' · ' + money(rate) + ' a month');
+      } else if (q.id === 'laundry' && (choice === 'included' || choice === 'extra')) {
+        const unit = choice === 'included' ? 'included' : given.unit === 'load' ? 'load' : 'monthly', rate = unit === 'included' ? null : num(given.rate);
+        const loads = unit === 'load' && Number.isInteger(Number(given.loads)) && given.loads !== '' && given.loads !== null && given.loads !== undefined ? Number(given.loads) : null;
+        values = { laundry: unit, laundryRate: rate, loadsPerMonth: loads };
+        said = unit === 'included' ? 'Included in rent' : 'Costs extra · ' + (unit === 'load' ? (rate === null ? 'per load' : money(rate) + ' a load') + (loads === null ? '' : ' × ' + loads + ' loads a month') : (rate === null ? 'monthly fee' : money(rate) + ' a month'));
+      } else {
+        const chip = q.choices.find(c => c[0] === choice && c[0] !== 'confirm');
+        if (!chip) return;
+        values = q.id === 'sink' ? { sinkCost: choice } : { license: choice };
+        said = chip[1];
+      }
+      // An answer to a question she was following up on is logged once, as the reply that closed it.
+      const replying = !!said && choice !== 'confirm' && pending.indexOf(key) >= 0;
+      if (values) next = G.recordSuiteTerms(next, K, suiteId, Object.assign(values, { termsOn: on }), on, said && !replying ? q.label + ': ' + said : '', q.id);
+      if (choice === 'confirm' && G.isDate(given.followUp)) next = G.scheduleCallback(next, K, RENT_TASK, given.followUp, q.subject(), suiteId, q.service || '', q.id);
+      else if (replying) next = G.logCallbackReply(next, K, RENT_TASK, on, q.label + ': ' + said, suiteId, q.id);
+    });
+    return next;
   }
 
   /* The task sheet for one Space & Room step, or null for any other step. */
@@ -3552,7 +3687,7 @@
     needs: ['ledger', 'roadmap'],
     gives: ['room'],
     read: read,
-    functions: { lockedTaskContext, taskConfirmation, milestoneTaskGuide: milestoneTaskGuide, roomTaskGuide: roomTaskGuide, decisionLogPages: decisionLogPages }
+    functions: { answerSuiteQuestions: answerSuiteQuestions, lockedTaskContext, taskConfirmation, milestoneTaskGuide: milestoneTaskGuide, roomTaskGuide: roomTaskGuide, decisionLogPages: decisionLogPages }
   });
 });
 })(typeof globalThis === 'object' ? globalThis : this);
