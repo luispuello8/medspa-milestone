@@ -128,7 +128,7 @@ async function check(browser, width, motion = 'reduce') {
     await page.locator('.ml-money .pc-plan').waitFor();
     const todayButton=button(page,'Start Step 1 on Today →');
     await todayButton.waitFor();
-    const openCard=async card=>{if(!await card.evaluate(d=>d.open))await card.locator(':scope > summary').click();const ed=card.locator('details.pc-edit');if(!await ed.evaluate(d=>d.open))await ed.locator(':scope > summary').click();};
+    const openCard=async card=>{const ed=card.locator('details.pc-edit');if(!await ed.evaluate(d=>d.open))await ed.locator(':scope > summary').click();};
     await openCard(page.locator('.pf-card').first());
     const editPrice=page.locator('.pf-card input[data-pf=amount]').first();
     const savedPrice=await editPrice.inputValue();

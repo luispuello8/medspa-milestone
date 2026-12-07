@@ -252,8 +252,8 @@
       const daily=calendar.view==='day', count=row[calendar.view];
       const badge=daily?perVisit(r):count+(calendar.view==='week'?' / week':' visits');
       const adjust=calendarSlider(row,write,r.name);
-      return '<article class="pc-treatment"><details class="pf-card" name="profit-treatment"'+(editing.has('supply:'+r.id)||(!daily&&calendar.view==='week'&&i===Math.min(1,pf.treatments.length-1))?' open':'')+'><summary><img src="'+esc(image)+'" alt=""><span><strong>'+esc(r.name)+'</strong><small data-count-label="'+esc(r.id)+'">'+esc(badge)+'</small></span><span class="pc-arrow" aria-hidden="true">⌄</span></summary>'+
-        (!daily?adjust:'')+'<p class="pc-equation" data-equation="'+esc(r.id)+'">'+equation(r)+'</p><details class="pc-edit"'+(r.supplies===null||editing.has('supply:'+r.id)?' open':'')+'><summary>Edit price, time &amp; supplies</summary><small>'+esc(supplyText)+source+edit+'</small>'+supplyForm+'<div class="pf-controls">'+price+'<label>Time <input type="number" data-pf="minutes" data-offer="'+esc(r.id)+'" min="5" max="480" step="5" value="'+esc(r.minutes)+'"'+(write?'':' disabled')+'> min</label></div></details></details>'+(daily?adjust:'')+'</article>';
+      return '<article class="pc-treatment pf-card"><div class="pc-treatment-head"><img src="'+esc(image)+'" alt=""><div><strong>'+esc(r.name)+'</strong><small data-count-label="'+esc(r.id)+'">'+esc(badge)+'</small></div></div>'+
+        adjust+'<p class="pc-equation" data-equation="'+esc(r.id)+'">'+equation(r)+'</p><details class="pc-edit"'+(r.supplies===null||editing.has('supply:'+r.id)?' open':'')+'><summary>Edit price, time &amp; supplies</summary><small>'+esc(supplyText)+source+edit+'</small>'+supplyForm+'<div class="pf-controls">'+price+'<label>Time <input type="number" data-pf="minutes" data-offer="'+esc(r.id)+'" min="5" max="480" step="5" value="'+esc(r.minutes)+'"'+(write?'':' disabled')+'> min</label></div></details></article>';
 
     }).join('');
     // Her expected mix (ChatGPT's visit-mix sheet) still sets the mix Profits uses.
@@ -419,7 +419,7 @@
     }).join('')+'</div>';
   };
   ui.actions.menuBudgetPane=id=>{if(id==='setup'||id==='monthly'){pane=id;ui.host.showTab('money')}};
-  ui.actions.menuNumbers=()=>{pane='profits';ui.host.showTab('money')};
+  ui.actions.menuNumbers=()=>{calendar.view='month';pane='profits';ui.host.showTab('money')};
   /* Search (search.js): open a pane, and when a row is named, scroll to it, open its group and mark it for a moment. */
   ui.showMoneyRow=(to,id)=>{
     if(panes[to])pane=to;
@@ -438,11 +438,7 @@
   ui.money=g=>{
     pane ??= 'setup';
     const receipts=g.money.verified.receipts;
-    if(pane==='profits'){
-      const links=Object.entries(panes).map(([id,name])=>'<button data-cx="moneyPane" data-id="'+id+'">'+name+'</button>').join('');
-      return '<article class="ml-money pc-wallet"><div class="pc-brand"><span>Medspa Milestone</span><details><summary><img src="/images/ember/default.svg" alt=""> My Profits ⌄</summary><div class="ml-tabs">'+links+button('Receipts','receipts')+'</div></details></div>'+profits(g)+'</article>';
-    }
-    return '<article class="ml-money ml-ledger"><header><h1>Money</h1>'+button('Receipts ('+receipts.length+') ›','receipts')+'</header><div class="ml-tabs" role="group" aria-label="Money views">'+Object.entries(panes).map(([id,name])=>'<button data-cx="moneyPane" data-id="'+id+'" aria-pressed="'+(id===pane)+'">'+name+'</button>').join('')+'</div>'+
+    return '<article class="ml-money ml-ledger'+(pane==='profits'?' pc-wallet':'')+'"><header><h1>Money</h1>'+button('Receipts ('+receipts.length+') ›','receipts')+'</header><div class="ml-tabs" role="group" aria-label="Money views">'+Object.entries(panes).map(([id,name])=>'<button data-cx="moneyPane" data-id="'+id+'" aria-pressed="'+(id===pane)+'">'+name+'</button>').join('')+'</div>'+
       (pane==='profits'?profits(g):ledger(g))+'</article>';
   };
   ui.actions.receipts=()=>{

@@ -46,10 +46,10 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core')
       await navMoney();
       await tab('profits');
       assert.match(await hero.innerText(), /Add missing supply costs/);
-      await page.locator('.pf-card').filter({has:form(SERIES)}).locator('summary').click();
+      if(!await form(SERIES).isVisible())await page.locator('.pf-card').filter({has:form(SERIES)}).locator('summary').click();
       await form(SERIES).getByRole('spinbutton').fill('20');
       await form(SERIES).getByRole('button', {name:'Save'}).click();
-      assert.match(await page.locator('[data-leaves-for="' + SERIES + '"]').innerText(), /\$180\/visit/);
+      assert.match(await page.locator('[data-equation="' + SERIES + '"]').innerText(), /\$180 per visit/);
       assert.match(await hero.locator('strong').innerText(), /monthly (profit|costs)/);
       await tab('monthly');
       await openInsurance();
@@ -62,7 +62,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core')
       await openInsurance();
       assert.equal(await annual.getByRole('spinbutton').inputValue(), '119');
       await tab('profits');
-      assert.match(await page.locator('[data-leaves-for="' + SERIES + '"]').innerText(), /\$180\/visit/);
+      assert.match(await page.locator('[data-equation="' + SERIES + '"]').innerText(), /\$180 per visit/);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       assert.deepEqual(errors, []);
       await page.close();

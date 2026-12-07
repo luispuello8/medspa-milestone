@@ -82,6 +82,8 @@ async function check(browser, width, fixture, motion) {
     await page.locator('#pf-month-result').waitFor();
     assert.match(await money.locator('#pf-month-result').innerText(),/Before taxes and owner pay/);
     assert.equal(await page.locator('[data-pf=calendar]').first().getAttribute('max'),'40');
+    const editor=money.locator('.pc-edit').first();
+    if(!await editor.evaluate(el=>el.open))await editor.locator('summary').click();
     assert.match(await money.locator('.pf-card').first().innerText(),/Auto-estimated consumables: \$[\d.]+\/visit/);
     const save=page.locator('#pf-save');
     assert.equal(await save.innerText(),'Synced with My Menu ✓');
@@ -90,7 +92,7 @@ async function check(browser, width, fixture, motion) {
     const price=page.locator('[data-pf=amount][data-offer="off:1"]');
     await price.fill('95');
     assert.equal(await save.innerText(),'Review changes in My Menu →');
-    assert.match(await page.locator('[data-leaves-for="off:1"]').innerText(),/Leaves \$85/);
+    assert.match(await page.locator('[data-equation="off:1"]').innerText(),/\$85 per visit/);
     await save.click();
     await page.locator('[data-mm-confirm=yes]').waitFor();
     assert.equal(await page.locator('nav [aria-current=page]').getAttribute('data-v'),'myMenu');
@@ -109,7 +111,7 @@ async function check(browser, width, fixture, motion) {
     // The slider rolls the profit; at the end it shows the engine's figure.
     await page.locator('[data-pf=calendar]').first().fill('20');
     assert.equal(await page.locator('[data-pf=calendar]').first().inputValue(),'20');
-    assert.match(await page.locator('#pf-month-result').innerText(),/planned visits/);
+    assert.match(await page.locator('#pc-recap').innerText(),/working days.*visits/);
     // Nothing sits on the bottom bar.
     const nav=await page.locator('.c-nav').boundingBox();
     if(nav&&nav.height){

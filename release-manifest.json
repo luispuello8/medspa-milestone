@@ -16,6 +16,24 @@
   },
   "builds": [
     {
+      "build": 117,
+      "date": "2026-12-07",
+      "by": "ChatGPT",
+      "title": "Visible treatment sliders in Day, Week and Month",
+      "review": "founder",
+      "engine": "1.8.23",
+      "guide": "2026-12-06.guide.35",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Money keeps To open, Monthly and Profits visible as you switch.",
+        "Each priced treatment has its own visible visit slider in every period. The monthly estimate updates as you drag."
+      ],
+      "known": [],
+      "toTest": [
+        "From Money, open Profits and drag a treatment slider in Day, Week and Month. Switch back to Monthly in one tap."
+      ]
+    },
+    {
       "build": 116,
       "date": "2026-12-06",
       "by": "ChatGPT (PR 76) and Claude",

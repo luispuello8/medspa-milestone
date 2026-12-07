@@ -1788,3 +1788,10 @@ Spoken quotes remain notes until the founder records a confirmed amount in Money
 ### Connected launch UI review on PR 76
 
 Run the callback-log browser walkthrough at 375 and 1280 px. It checks the rent questions for the actual menu, one-tap callback, optional launch target, persistent suite terms, private PDF download and facility record editor. Automated cases cover an archived suite, a one-time deposit, callback retries, independent setup completion and adding dermaplaning. A provider estimate is entered in calendar days. Native calendar exports are snapshots and require a new export when dates change.
+
+### December 7 · Visible Profits sliders
+- Branch `chatgpt/visible-profits`, based on integrated Build 116 (`42bed29`).
+- Money keeps its three views visible. Day, Week and Month expose every treatment’s visit slider directly. Monthly My Profits opens from My Menu.
+- Companion HTML asset versions updated and released for review. No engine or stored scenario fields changed.
+- Browser checks cover pointer drags, keyboard changes, the shared monthly estimate and one-tap navigation on mobile and desktop.
+- The older first-estimate walkthrough also fails on its pre-existing My Menu lock-image size assertion before entering Money.

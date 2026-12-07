@@ -160,18 +160,22 @@ html[data-tab=money] body{background:#faf6f0}.ml-money{max-width:680px;margin:au
 
 /* Phone planner uses the same warm paper, serif and treatment photography as My Menu. */
 .pc-wallet{--rose:#a96d79;--sage:#e6e8d8;--paper:#fbf6ef;padding-inline:14px;background:var(--paper)}
-.pc-brand,.pc-month-nav,.pc-switch,.pc-adjust,.pc-table>div{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.pc-brand{font:600 20px Georgia,serif;padding-bottom:8px;border-bottom:1px solid #e7dbcf}.pc-brand details{position:relative}.pc-brand summary{font:600 13px Georgia,serif;padding:6px 10px;background:#f2e7dc;border-radius:20px;cursor:pointer}.pc-brand img{width:18px;height:18px}.pc-brand .ml-tabs{position:absolute;right:0;top:100%;background:#fffaf3;box-shadow:0 6px 18px #3a22231c;z-index:5;display:grid;min-width:140px}
+.pc-month-nav,.pc-switch,.pc-adjust,.pc-table>div{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .pc-month-nav{font:600 23px Georgia,serif}.pc-month-nav button,.pc-step{color:#55353b;background:#f2e7df;border:0;border-radius:8px;min-width:36px;min-height:38px;font-size:22px}.pc-month-nav label{position:relative}.pc-month-nav input[type=month]{position:absolute;inset:0;opacity:0;width:100%;max-width:none}
 .pc-wallet #pf-month-result{background:var(--sage);border-radius:10px;text-align:center;padding:12px 5px;color:#353a29}.pc-wallet #pf-month-result strong{font:600 clamp(18px,5.3vw,23px) Georgia,serif;margin:0}.pc-wallet #pf-month-result small{font:11px/1.4 system-ui;margin:4px 0 0}
 .pc-switch{margin-top:17px;font:15px Georgia,serif}.pc-wallet .pf-period{margin:0;border:1px solid #e6d9d2;border-radius:9px;overflow:hidden}.pc-wallet .pf-period button{min-height:36px;padding:3px 13px;border:0;background:#f4e9e3;font:15px Georgia,serif}.pc-wallet .pf-period button[aria-pressed=true]{background:var(--rose);color:white}
 .pc-heading,.pc-tally{text-align:center;font:16px Georgia,serif}.pc-heading{margin:8px 0 16px}.pc-heading h2{display:flex;align-items:center;justify-content:center;gap:12px;font:italic 25px Georgia,serif;margin:0 0 4px}.pc-heading h2:before,.pc-heading h2:after{content:'';flex:1;height:1px;background:#c8abac}.pc-heading i,.pc-tally i{font-size:14px}.pc-month-title{font:600 21px Georgia,serif;margin:16px 0 8px}
-.pc-treatment{position:relative;margin-bottom:9px}.pc-treatment .pf-card{background:#fcf8f1;border-color:#e8ded3;padding:8px;margin:0}.pc-treatment .pf-card>summary{display:flex;justify-content:flex-start;align-items:center;gap:10px;list-style:none}.pc-treatment summary::-webkit-details-marker{display:none}.pc-treatment summary>img{width:64px;height:64px;border-radius:50%;object-fit:cover}.pc-treatment summary strong{font:600 17px Georgia,serif}.pc-treatment summary small{display:table;background:#f0e0df;border-radius:6px;padding:3px 7px;margin-top:4px;color:#58383c}.pc-arrow{margin-left:auto}.pf-card[open]>summary .pc-arrow{transform:rotate(180deg)}
-.pc-adjust{justify-content:center;margin-top:6px}.pc-adjust .pf-range{min-width:0;flex:1;accent-color:var(--rose)}.pc-adjust output{display:none}.pc-step{cursor:pointer}.pc-day .pc-treatment>.pc-adjust{position:absolute;right:9px;top:19px;margin:0;gap:3px}.pc-day .pc-step{min-width:30px;min-height:40px}.pc-day .pc-adjust output{display:block;font:18px Georgia,serif}.pc-day .pc-adjust input,.pc-day .pc-arrow{display:none}.pc-day .pf-card>summary{padding-right:85px}.pc-day summary small{background:none;padding:0}.pc-day summary>img{width:55px;height:55px}
+.pc-treatment.pf-card{margin:0 0 8px;padding:8px 12px;background:#fcf8f1;border-color:#e8ded3}
+.pc-treatment-head{display:flex;align-items:center;gap:10px}
+.pc-treatment-head img{width:46px;height:46px;object-fit:cover;border-radius:50%}
+.pc-treatment-head strong{display:block;font:600 17px Georgia,serif}
+.pc-treatment-head small{color:#58383c}
+.pc-adjust{margin:3px 0;gap:8px}
+.pc-adjust .pf-range{width:0;min-width:0;flex:1;min-height:34px;margin:0;accent-color:var(--rose)}
+.pc-adjust output{min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
+.pc-step{cursor:pointer}
 .pc-equation{text-align:center;font-size:13px}.pc-equation b,.pc-tally b,.pc-table>div:last-child{background:var(--sage);color:#343b29;border-radius:6px;padding:4px}.pc-edit summary,.pc-days summary{cursor:pointer;font-size:13px;color:#714e57}.pc-edit summary{min-height:34px}.pc-days{margin:12px 0}.pc-days label{display:inline-flex;align-items:center;gap:3px;padding:8px}.pc-tally b,.pc-tally i{display:block;margin:6px auto}.pc-table{padding:6px 10px;background:#fffaf4;border:1px solid #e9ded2;border-radius:10px}.pc-table>div{padding:7px 0;border-bottom:1px solid #ecdfd6}.pc-table>div:last-child{padding:6px;border:0}
-.pc-wallet .pc-brand summary:after,.pc-wallet .pf-card>summary:after{content:none}
 .pc-wallet .pc-step,.pc-wallet .pc-month-nav button{display:grid;place-items:center;padding:0}
-.pc-wallet .pf-card>summary{padding-block:3px}.pc-treatment summary>img{width:74px;height:74px}.pc-day summary>img{width:64px;height:64px}
 
 .ml-ledger > .mm-control-hint {
   margin: 0 0 8px;

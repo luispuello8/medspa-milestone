@@ -95,7 +95,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
       await page.locator('[data-cx=moneyPane][data-id=profits]').click();
       assert.match(await page.locator('.pf-card').first().innerText(),/\$55 per visit est\./);
       await shot('Money-first-visit',page.locator('#pf-month-result'));
-      await page.locator('.pc-brand summary').click();await page.locator('[data-cx=moneyPane][data-id=monthly]').click();
+      await page.locator('[data-cx=moneyPane][data-id=monthly]').click();
       const cons=page.locator('.ml-row',{hasText:'consumables'}).first();
       await cons.locator('.ml-edit').click();
       const consForm=page.locator('form.ml-inline[data-kind=supply]').first();

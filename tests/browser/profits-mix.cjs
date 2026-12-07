@@ -61,6 +61,25 @@ async function check(browser, width, f) {
       await page.screenshot({path:path.join(shots,'menu-payback.png')});
     }
     await slip.getByRole('button',{name:'See my monthly profit'}).click();
+    assert.equal(await page.locator('[data-cx=profitPeriod][data-id=month]').getAttribute('aria-pressed'),'true');
+    const moneyViews=page.getByRole('group',{name:'Money views'});
+    for(const view of ['Monthly','Profits','To open','Profits']){
+      const tab=moneyViews.getByRole('button',{name:view,exact:true});
+      await tab.click();assert.equal(await tab.getAttribute('aria-pressed'),'true');
+    }
+    // Drag a visible slider in each period before opening any treatment details.
+    for(const period of ['day','week','month']){
+      await page.locator('[data-cx=profitPeriod][data-id="'+period+'"]').click();
+      const row=page.locator('.pc-treatment').first(),slider=row.getByRole('slider');
+      const bounds=await slider.boundingBox(),before=await slider.inputValue(),nav=await page.locator('.c-nav').boundingBox();
+      assert(bounds && bounds.width>75 && bounds.y+bounds.height<nav.y);
+      await page.mouse.move(bounds.x+8,bounds.y+bounds.height/2);
+      await page.mouse.down();
+      await page.mouse.move(bounds.x+bounds.width*0.6,bounds.y+bounds.height/2,{steps:7});
+      await page.mouse.up();
+      assert.notEqual(await slider.inputValue(),before);
+      assert.equal(await row.locator('output').innerText(),await slider.inputValue());
+    }
     await page.locator('[data-plan-month]').fill('2027-03');
     await page.getByText('Edit working days',{exact:true}).click();
     for(const day of [1,3,5]){
@@ -71,9 +90,7 @@ async function check(browser, width, f) {
     const rows=page.locator('.pc-treatment');
     for(const [i,n] of [[0,2],[1,1]]){
       const row=rows.nth(i);
-      while(Number(await row.locator('output').innerText())!==n){
-        await row.getByRole('button',{name:Number(await row.locator('output').innerText())<n?/Increase/:/Decrease/}).click();
-      }
+      const slider=row.getByRole('slider');assert(await slider.isVisible());await slider.fill(String(n));
     }
     const headline=page.locator('#pf-month-result strong');
     const summary=await headline.innerText();
@@ -87,12 +104,20 @@ async function check(browser, width, f) {
     await shot('day');
     for(const [period,label] of [['week','4 / week'],['month','18 visits']]){
       await page.locator('[data-cx=profitPeriod][data-id="'+period+'"]').click();
+      for(const row of await rows.all()){
+        const slider=row.getByRole('slider');
+        assert(await slider.isVisible());
+        const original=await slider.inputValue();
+        await slider.focus();await slider.press('ArrowRight');
+        assert.equal(await row.locator('output').innerText(),String(Number(original)+1));
+        await slider.press('ArrowLeft');
+      }
       assert.equal(await rows.first().locator('[data-count-label]').innerText(),label);
       assert.equal(await headline.innerText(),summary);
       await shot(period);
     }
     assert.match(await page.locator('.pc-table').innerText(),/3,195/);
-    await rows.first().locator('summary').first().click();
+
     await page.getByRole('slider',{name:'Signature facial visits per month'}).fill('19');
     assert.match(await page.locator('.pc-table').innerText(),/28 visits/);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

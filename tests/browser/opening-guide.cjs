@@ -104,7 +104,7 @@ async function journey(browser, embedded) {
     await drawer.getByRole('button',{name:'Add 2 to menu'}).click();
     await page.getByRole('button',{name:'See my monthly profit →'}).click();
     await page.locator('[data-pf=calendar]:visible').first().fill('6');
-    const sig=page.locator('.pf-card').filter({hasText:'Signature facial'});if(!await sig.evaluate(d=>d.open))await sig.locator('summary').first().click();
+    const sig=page.locator('.pf-card').filter({hasText:'Signature facial'});if(!await sig.locator('.pc-edit').evaluate(d=>d.open))await sig.locator('summary').first().click();
     const supply=sig.locator('form[data-kind=supply]');
     await supply.locator('input').fill('18');await supply.getByRole('button',{name:'Save'}).click();
     await page.getByRole('button',{name:'Start Step 1 on Today →'}).click();

@@ -96,7 +96,7 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
         await page.locator('[data-cx=week][data-id="'+id+'"]').click();
         await page.locator('nav [data-v=money]').click();
       }
-      const openCard=async card=>{if(!await card.evaluate(d=>d.open))await card.locator(':scope > summary').click();const ed=card.locator('details.pc-edit');if(!await ed.evaluate(d=>d.open))await ed.locator(':scope > summary').click();};
+      const openCard=async card=>{const ed=card.locator('details.pc-edit');if(!await ed.evaluate(d=>d.open))await ed.locator(':scope > summary').click();};
       await openCard(pfCard);
       const supply=pfCard.locator('form.ml-inline[data-kind=supply]');
       await supply.getByRole('spinbutton').fill('18');
