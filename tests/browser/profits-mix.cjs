@@ -31,12 +31,36 @@ async function check(browser, width, f) {
     for(const group of f.guide(plan).money.board.monthly.groups){
       for(const line of group.lines)plan=f.G.setCost(plan,f.K,line.id,{kind:'quote',amount:line.id==='cost:rent'?1200:0},f.D);
     }
+    for(const group of f.guide(plan).money.board.setup.groups){
+      for(const line of group.lines){
+        if(line.status==='missing')plan=f.G.setCost(plan,f.K,line.id,{kind:'quote',amount:line.id==='cost:business-registration'?250:0},f.D);
+      }
+    }
     await page.evaluate(({plan, answers}) => { const key = 'mm-companion-sample-v2', s = JSON.parse(localStorage.getItem(key)); Object.assign(s, {guide: plan, answers}); localStorage.setItem(key, JSON.stringify(s)); }, {plan, answers: f.A()});
     await page.reload();
     await page.locator('nav [data-v=myMenu]').click();
     await page.getByRole('button', {name: 'Build my menu', exact: true}).click();
-    await page.locator('nav [data-v=money]').click();
-    await page.locator('.ml-tabs [data-id=profits]').click();
+    const slip=page.getByRole('region',{name:'Opening cost payback estimate'});
+    const results=[];
+    for(const pace of [3,8,5]){
+      const button=slip.getByRole('button',{name:pace+'/wk'});
+      await button.click();
+      assert.equal(await button.getAttribute('aria-pressed'),'true');
+      const result=await slip.getByRole('status').innerText();
+      assert.match(result,/toward bills per visit/);
+      if(pace>=5)assert.match(result,/visits to recover opening costs/);
+      results.push(result);
+    }
+    assert.equal(new Set(results).size,3);
+    if(width===375){
+      const bounds=await slip.boundingBox();
+      assert(bounds.y>=0 && bounds.y+bounds.height<812);
+    }
+    if(shots && width===375){
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+      await page.screenshot({path:path.join(shots,'menu-payback.png')});
+    }
+    await slip.getByRole('button',{name:'See my monthly profit'}).click();
     await page.locator('[data-plan-month]').fill('2027-03');
     await page.getByText('Edit working days',{exact:true}).click();
     for(const day of [1,3,5]){

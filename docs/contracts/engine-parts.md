@@ -407,3 +407,5 @@ G.recordSuiteTerms(plan, K, suiteId, values, day, summary) records the suite and
 G.nudgeCallback(plan, K, id, today, nextDate) records an unanswered contact once and moves the existing callback.
 
 G.deferOpeningService(plan, K, catalogId, date) moves the selected service or treatment to later and archives its callbacks.
+
+G.menuPayback(guide, { perWeek }) previews opening cost recovery at 3, 5 or 8 visits per week using the Profits allocation and Money ledger. Scenario choices are local previews.

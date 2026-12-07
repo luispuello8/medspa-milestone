@@ -21,6 +21,8 @@
   }
   function create(host,c,onEdit){
 
+    let paybackPace=5;
+
     function completionKey(vision){
       // A changed collection reference or offering reopens this device's copy for review.
       const data=JSON.stringify(vision.offerings.map(o=>[o.id,o.label,o.status,o.minutes,o.amount,o.uses,o.includes]));
@@ -185,9 +187,28 @@
       return groups.filter(([,items])=>items.length).map(([name,items])=>'<section class="tm-cat">'+heading(name)+items.map(o=>card(o,vision,false)).join('')+sharedBlock(items,name)+'</section>').join('');
     }
     /* A completed menu is a finished thing (the founder, Build 50): the print, the lit candle, and one quiet way to unlock it. */
+    function paybackFigures(){
+      const preview=host.G.menuPayback(host.guide(),{perWeek:paybackPace});
+      const messages={
+        'visit-cost':'Add your per-visit cost in Profits to see what each visit leaves.',
+        'monthly-bills':'Finish your monthly bills to estimate payback.',
+        'opening-costs':'Finish your opening costs to estimate payback.',
+        recovered:'Your opening costs are covered.',
+        shortfall:'At this pace, visits would not cover your bills and opening costs.',
+        ready:'About '+preview.visits+' visits to recover opening costs after bills.'
+      };
+      return (preview.contribution===null?'':'<strong>'+c.money(preview.contribution)+' <small>toward bills per visit</small></strong>')+
+        '<p>'+messages[preview.status]+'</p>';
+    }
+    function paybackSlip(){
+      const paces=[3,5,8].map(pace=>'<button type="button" data-v-action="menu-pace" data-v-id="'+pace+'" aria-pressed="'+(pace===paybackPace)+'">'+pace+'/wk</button>').join('');
+      return '<section class="tm-payback" aria-label="Opening cost payback estimate"><header><img src="/images/ember/default.svg" alt=""> Your opening menu is ready</header>'+
+        '<div class="tm-payback-result" role="status">'+paybackFigures()+'</div>'+
+        '<footer><div role="group" aria-label="Preview visits per week">'+paces+'</div><button type="button" data-cx="menuNumbers" aria-label="See my monthly profit">My Profits →</button></footer></section>';
+    }
     function finishedMenu(vision){
       const on=vision.myMenu?.completedOn, when=on&&host.fmt?host.fmt(on,'long'):'';
-      return '<div class="mmv-content tm-menu tm-studio tm-done tm-bound"><section class="lp-bridge lp-compact"><span>Your opening menu is ready</span><button type="button" class="cx-button primary" data-cx="menuNumbers">See my monthly profit →</button></section><div class="vf-binding"><div class="tm-sheet is-final">'+plate(false)+'<div class="vf-unlock-row">'+c.emberSeal(true,'menu-unlock','Unlock menu to edit')+'</div>'+printed(vision)+
+      return '<div class="mmv-content tm-menu tm-studio tm-done tm-bound">'+paybackSlip()+'<div class="vf-binding"><div class="tm-sheet is-final">'+plate(false)+'<div class="vf-unlock-row">'+c.emberSeal(true,'menu-unlock','Unlock menu to edit')+'</div>'+printed(vision)+
         '<div class="tm-seal">'+host.candle(true,'is-mini')+'<strong>Candle 02 · Menu complete</strong><small>'+(when?c.e(when)+' · ':'')+'Synced to Money'+'</small></div></div>'+
         '</div></div>';
     }
@@ -288,7 +309,15 @@
     }
     function act(cmd,raw,redraw,button){
       const vision=menuVision(raw);
-      if(cmd==='menu-reorder'){
+      if(cmd==='menu-pace'){
+        const pace=Number(button.dataset.vId);
+        if(![3,5,8].includes(pace))return true;
+        paybackPace=pace;
+        const slip=button.closest('.tm-payback');
+        slip.querySelectorAll('[data-v-action="menu-pace"]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+        slip.querySelector('.tm-payback-result').innerHTML=paybackFigures();
+      }
+      else if(cmd==='menu-reorder'){
         const section=button.closest('.tm-cat');
         const active=section.classList.toggle('is-reordering');
         button.setAttribute('aria-pressed',String(active));
