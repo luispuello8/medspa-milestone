@@ -58,7 +58,8 @@ async function run(){
     assert.equal(await overflow(),false);assert.deepEqual(errors,[]);
     await open();await top().getByRole('button',{name:'Add my own product',exact:true}).click();
     assert.doesNotMatch(await top().textContent(),/\$|price|estimate|cost/i);
-    await top().getByLabel('Item name').fill('Extra towels');await top().locator('select[name=group]').selectOption('gear');await top().getByLabel('How many?').fill('4');await place('At home');
+    assert.equal(await top().getByRole('radio',{name:'My own product'}).isChecked(),true);
+    await top().getByLabel('Item name').fill('Extra towels');await place('Room gear');await top().getByLabel('How many?').fill('4');await place('At home');
     await top().getByRole('button',{name:'Add item',exact:true}).click();await page.locator('.oi-form').waitFor({state:'detached'});
     await page.reload();await open();await top().locator('[data-list=gear] summary').click();
     const extra=top().locator('.oi-row').filter({hasText:'Extra towels'});assert.match(await extra.innerText(),/Qty 4 · At home/);
@@ -66,8 +67,10 @@ async function run(){
     const moneyBed=page.locator('[data-cx=openingCost][data-id="preset:gear_bed"]').first();
     const parent=moneyBed.locator('xpath=ancestor::details[contains(@class,"ml-group")]').first();
     if(!await moneyBed.isVisible())await parent.locator(':scope > summary').click();
-    await moneyBed.click();await top().locator('[name=bed]').selectOption('hydraulic');
-    await top().getByRole('button',{name:'Save cost'}).click();await page.locator('[name=bed]').waitFor({state:'detached'});
+    await moneyBed.click();await place('Hydraulic bed');
+    assert.match(await top().locator('[data-bed-source]').innerText(),/stool/i);
+    assert.ok(await top().locator('[data-bed-source] a').isVisible());
+    await top().getByRole('button',{name:'Save cost'}).click();await page.locator('[name=bed]').first().waitFor({state:'detached'});
     assert.equal(await page.evaluate(()=>MMGuide.selectInventorySummary(MMCompanionHost.guide()).items.find(i=>i.id==='preset:gear_bed').amount),749);
     assert.deepEqual(errors,[]);
     await page.close();console.log(width+'px opening precheck, delivery, safety tab and hard reload passed');

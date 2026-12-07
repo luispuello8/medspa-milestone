@@ -447,17 +447,22 @@
     ui.sheet('Receipts ('+rows.length+')',rows.length?rows.map(r=>'<div class="ml-line"><strong>'+esc(r.label)+'</strong><b>'+currency(r.amount)+'</b><small>'+esc([ui.date(r.on),r.ref].filter(Boolean).join(' · ')||'Recorded payment')+'</small></div>').join(''):'<p>Your recorded payments will appear here.</p>');
   };
   ui.actions.openingCost=id=>{
-    const item=ui.G.selectInventorySummary(ui.guide())?.items.find(i=>i.id===id);
+    const inventory=ui.G.selectInventorySummary(ui.guide());
+    const item=inventory?.items.find(i=>i.id===id);
     if(!item)return;
     const figure=item.provided?'Provided by '+item.provided.label:item.owned?'Owned · $0':item.amount===null?'Amount needed':currency(item.amount)+(item.evidence==='estimate'?' est.':'');
     const amount='<p>'+esc(figure)+'</p>';
     if(item.provided || item.paid || !ui.host.canWrite())return ui.sheet(item.name,amount);
     const bed=id==='preset:gear_bed', received=!!item.receivedOn || ['arriving_today','ordered'].includes(item.status);
-    const variants=[['','Current selection'],['mechanical','Mechanical / electric · $899 est.'],['hydraulic','Hydraulic · $749 est.']];
+    const names={mechanical:'Electric bed',hydraulic:'Hydraulic bed'};
+    const variants=[['','Current selection']];
+    if(bed)for(const type of inventory.bedTypes){
+      variants.push([type.id,names[type.id]+' · '+(type.amount==null?'Amount needed':currency(type.amount)+' est.')]);
+    }
     if(!received)variants.push(['owned','Already owned · $0']);
-    const choice=bed?select('Treatment bed','bed',variants,item.owned?'owned':item.variant || ''):'';
-    return ui.form(item.name,amount+choice+field('Confirmed price','price',item.confirmedPrice??'','type="number" min="0" step=".01" inputmode="decimal"')+
-      (item.sourceUrl?ui.link(item.sourceUrl,item.source || 'Estimate source'):''),'Save cost',f=>{
+    const choice=bed?ui.chips('Treatment bed','bed',variants,item.owned?'owned':item.variant || ''):'';
+    const sheet=ui.form(item.name,amount+choice+field('Confirmed price','price',item.confirmedPrice??'','type="number" min="0" step=".01" inputmode="decimal"')+
+      (bed?'<div data-bed-source></div>':item.sourceUrl?ui.link(item.sourceUrl,item.source || 'Estimate source'):''),'Save cost',f=>{
       const patch={confirmedPrice:f.get('price')===''?null:Number(f.get('price'))}, variant=f.get('bed');
       if(bed && variant && variant!==(item.owned?'owned':item.variant)){
         patch.variant=variant==='owned'?'':variant;patch.owned=variant==='owned';
@@ -465,6 +470,20 @@
       }
       ui.host.editInventory(id,patch);
     });
+    if(bed){
+      const form=sheet.querySelector('form');
+      function showSource(){
+        const selected=form.elements.bed.value;
+        const type=selected?inventory.bedTypes.find(v=>v.id===selected):item;
+        const note=type?.note || type?.estNote;
+        form.querySelector('[data-bed-source]').innerHTML=(note?'<p>'+esc(note)+'</p>':'')+
+          (type?.sourceUrl?ui.link(type.sourceUrl,type.source || 'Estimate source'):'')+
+          (type?.checkedOn?'<small> Checked '+esc(type.checkedOn)+'</small>':'');
+      }
+      form.addEventListener('change',showSource);
+      showSource();
+    }
+    return sheet;
   };
   ui.actions.newLedgerCost=id=>{
     const pipe=ui.guide().money[id], options=pipe.more.map(l=>[l.id,l.label]);

@@ -1934,3 +1934,13 @@ Section 3 of the founder's final UI handoff: Space & Room, Inventory and Money a
 - Seen and left alone: Today still lists "How will you furnish the room?" and "Mark what you already own" while Opening essentials already holds her room. It is the same kind of seam as the skincare question.
 
 **Checks.** New: `tests/opening-estimates.test.mjs` (5). Updated: the tests that assumed the old question or the missing estimates, and `tests/fixtures/guide-33-catalog.json` keeps the 1.7.4 comparison on the library it was made with. Walk status is in the build's release note.
+
+### December 7 · Inventory choices and bed price sources (ChatGPT)
+
+Branch `chatgpt/opening-inventory-picker` starts at Build 128, caa508a. The UI uses visible choices for a custom product or room gear. The bed picker reads the two price records, dates, source links and package note from the engine. Existing plan fields and engine files are untouched.
+
+The research draft in `design/research/opening-room-speaker-2026-12-07.json` points to Home Depot's black JBL Go 4, model JBLGO4BLKAM, listed at $49.95. I read the price on the product page. The repo page check in this workspace stopped at DNS resolution. The draft is ready for the normal library check and publication by Claude.
+
+Product recommendation for Claude: surface one Face Reality certification check when an opening menu treatment uses the line through the catalog. An explicit certification answer takes precedence. Keep Considering and For later out of Today. For room setup, send founders to unresolved opening essentials. Opening the list alone does not answer an ownership or furnishing question.
+
+Checks: 743 unit tests. Opening inventory browser walk passed at 375, 320 and 1280 px, including the gear toggle, bed choice, source and included stool note.
