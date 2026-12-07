@@ -26,7 +26,7 @@ async function walk(browser,width,f) {
   const region=id=>page.locator('[data-mq-task="'+id+'"]');
   const form=()=>page.locator('.c-layer.is-open .mq-form');
   const save=async()=>{
-    await form().getByRole('button',{name:/^Save (answer|reply)$/}).click();
+    await form().getByRole('button',{name:/^Save (answer|reply|follow-up)$/}).click();
     await form().waitFor({state:'hidden'});
   };
   const noOverflow=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth &&
@@ -50,10 +50,11 @@ async function walk(browser,width,f) {
     const rows=region(task).locator('.mq-row');
     assert.equal(await rows.count(),2);
     await rows.nth(0).click();
+    await form().getByRole('radio',{name:'I have an answer'}).check();
     await form().locator('textarea').fill('Practice checking');
     await save();
     await rows.nth(1).click();
-    await form().getByRole('radio',{name:'Need to confirm'}).check();
+    await form().getByRole('radio',{name:'I need to ask'}).check();
     await form().locator('[name=date]').fill(f.D);
     await noOverflow(); await shot('milestone-question-editor');
     await save();
@@ -62,7 +63,7 @@ async function walk(browser,width,f) {
     await noOverflow(); await shot('milestone-task-with-follow-up');
     await page.reload();await openTask(task);
     assert.match(await rows.nth(1).innerText(),/Follow up/);
-    assert.equal(await page.locator('[name=note]').first().inputValue(),'Prior bank note');
+    assert.ok(await page.getByText('Prior bank note',{exact:true}).first().isVisible());
     await page.reload(); await page.locator('nav [data-v=today]').click();
     await page.locator('.fu-week button.current').click();
     const reply=page.locator('[data-day-act=reply][data-key="step:bank#prompt-2"]');
@@ -77,11 +78,11 @@ async function walk(browser,width,f) {
     assert.match(await rows.nth(1).innerText(),/No monthly maintenance fee/);
     await page.reload(); await openTask('step:space-landlord');
     const room=region('step:space-landlord').locator('.mq-row').first();
-    await room.click(); await form().locator('textarea').fill('Written terms requested');
+    await room.click(); await form().getByRole('radio',{name:'I have an answer'}).check(); await form().locator('textarea').fill('Written terms requested');
     await save(); await page.waitForFunction(()=>document.querySelector('.mq-row span')?.textContent==='Written terms requested');
     await page.reload(); await openTask('comp:license');
     const record=region('comp:license').locator('.mq-row').first();
-    await record.click(); await form().locator('textarea').fill('City clerk answered');
+    await record.click(); await form().getByRole('radio',{name:'I have an answer'}).check(); await form().locator('textarea').fill('City clerk answered');
     await save(); await page.waitForFunction(()=>document.querySelector('.mq-row span')?.textContent==='City clerk answered');
     await noOverflow();assert.deepEqual(errors,[]);
     console.log(width+'px: step, room, paperwork, reload and dated reply passed');

@@ -117,7 +117,8 @@
       write&&l.ownedFrom==='you'?'<button type="button" class="ml-own ml-unown" data-cx="unownThis" data-id="'+esc(l.id)+'">Need to buy</button>':'';
     const edit=l.sourceEntityId?button(write?'Edit cost':'View cost','openingCost',l.sourceEntityId):!write||l.status==='owned'?'':canInline?'<button type="button" class="ml-edit" data-cx="editRow" data-id="'+esc(l.id)+'">'+(open?'Close':l.status==='missing'?'Add amount':'Edit')+'</button>':'<button type="button" class="ml-edit" data-cx="ledgerItem" data-id="'+esc(l.id)+'">'+(l.status==='missing'?'Add amount':'Edit')+'</button>';
     const form=canInline&&open?inlineForm(l.id,'cost',(yearly?'Yearly amount for ':monthly?'Monthly amount for ':'Amount for ')+l.label,yearly?'/yr':monthly?'/mo':'',l.status==='mine'?(yearly?l.billed:l.amount):null):'';
-    return '<div class="ml-row is-'+l.status+'" data-row="'+esc(l.id)+'">'+thumb(l,key)+'<span class="ml-row-text"><strong>'+esc(name)+'</strong>'+(detail?'<em>'+esc(detail)+'</em>':'')+'<small>'+sub(l,inTreatment)+'</small></span><b>'+esc(figure(l,per))+'</b><span class="ml-meta">'+chips+'<span class="ml-acts">'+own+edit+'</span></span>'+form+'</div>';
+    const arrangement=l.id==='cost:waste'?button('View arrangement','safetyItem','comp:waste'):'';
+    return '<div class="ml-row is-'+l.status+'" data-row="'+esc(l.id)+'">'+thumb(l,key)+'<span class="ml-row-text"><strong>'+esc(name)+'</strong>'+(detail?'<em>'+esc(detail)+'</em>':'')+'<small>'+sub(l,inTreatment)+'</small></span><b>'+esc(figure(l,per))+'</b><span class="ml-meta">'+chips+'<span class="ml-acts">'+own+edit+arrangement+'</span></span>'+form+'</div>';
   }
   function cta(text,actions){return '<section class="ml-cta"><p>'+esc(text)+'</p><div>'+actions+'</div></section>';}
   function ledger(g){

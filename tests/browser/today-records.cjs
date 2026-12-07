@@ -45,12 +45,15 @@ async function check(browser, width, f) {
       if(chapter==='vendors'){
         const step=page.locator('.cx-list [data-act=week-item][data-v^="step:"]').first();
         await step.click();
+        // Build 129: a step opens its task sheet first; Work on this task opens the step with "+ This week".
+        await page.locator('.c-layer.is-open [data-task-work]').last().click();
         const pin=page.locator('[data-step-week]');
         await pin.click();
         assert.equal(await pin.getAttribute('aria-pressed'),'true');
         await pin.click();
         assert.equal(await pin.getAttribute('aria-pressed'),'false');
-        await page.locator('.c-layer.is-open button.c-x').first().click();
+        // The step sits on top of its task sheet: close both.
+        for(let i=0;i<3 && await page.locator('.c-layer.is-open').count();i++){await page.locator('.c-layer.is-open').last().locator('button.c-x, .cx-close').first().click();await page.waitForTimeout(400);}
       }
       await page.locator('.cx-back').click();
     }
@@ -89,7 +92,7 @@ async function check(browser, width, f) {
     await page.locator('input[name=date]').fill('2027-03-11');
     await page.getByRole('button',{name:'Save date',exact:true}).click();
     await page.reload();
-    assert.match(await dateControl.innerText(),/Launch · Mar 11/); // Build 121: the short date of the final layout
+    assert.match(await dateControl.innerText(),/Launch Mar 11/); // Build 121: the short date of the final layout
     assert.match(await page.locator('.tc-card[data-ref^="callback:"]').innerText(),/Suite A/);
     const before=await page.evaluate(()=>MMCompanionHost.guide());
     assert.equal(before.money.expenses['cost:rent'].amount,1450);
@@ -115,6 +118,8 @@ async function check(browser, width, f) {
     // The record itself still opens and saves.
     assert.equal(await page.locator('[data-cx=pane][data-id=safety]').count(), 1);
     await page.evaluate(()=>MMConnected.actions.safetyItem('comp:establishment'));
+    // Build 129: a record that is also a milestone task opens its task sheet first; Edit record opens the form.
+    await page.locator('.c-layer.is-open [data-task-work]').last().click();
     await page.locator('[name=status]').selectOption('na');
     await page.locator('[name=note]').fill('The licensing office confirmed coverage for this suite.');
     await page.getByRole('button',{name:'Save record',exact:true}).click();

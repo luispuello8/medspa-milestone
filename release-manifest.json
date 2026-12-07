@@ -43,6 +43,48 @@
       ]
     },
     {
+      "build": 130,
+      "date": "2026-12-07",
+      "by": "ChatGPT",
+      "title": "A compact home menu for Today and Candle Journey",
+      "review": "founder",
+      "engine": "1.8.31",
+      "guide": "2026-12-07.guide.37",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Today and Journey share one switch beside the staircase mark, Search and Profile. The selected view is highlighted in plum.",
+        "The greeting and launch date sit below navigation. Journey groups candles, readiness and timing in one summary."
+      ],
+      "known": [],
+      "toTest": [
+        "Switch between Today and Journey on a phone. Open Search, Profile and the launch date.",
+        "On Journey, tap Timing to edit the target date and choose a candle to review its chapter."
+      ]
+    },
+    {
+      "build": 129,
+      "date": "2026-12-07",
+      "by": "ChatGPT",
+      "title": "Open a task with its saved answers and its cost",
+      "review": "founder",
+      "engine": "1.8.31",
+      "guide": "2026-12-07.guide.37",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Task sheets show answers from your plan, the next question, follow-ups and linked Money expenses.",
+        "Service Safety groups records by treatment. My suppliers, Safety and Money open the same sharps pickup arrangement.",
+        "Opening Inventory uses visible product and gear choices. Money shows the source and date for each bed estimate."
+      ],
+      "known": [
+        "Sharps pickup currently supports a monthly quote. A per-pickup rate can be recorded in the schedule answer.",
+        "Linking a manually entered expense or a fee included by a suite needs engine support."
+      ],
+      "toTest": [
+        "Open Today, My suppliers, then View arrangement on a plan with microneedling. Record the pickup provider.",
+        "Open View in Money, save a monthly quote and return. Reload and open the arrangement from the Monthly expense or Service Safety."
+      ]
+    },
+    {
       "build": 128,
       "date": "2026-12-07",
       "by": "Claude",

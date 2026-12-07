@@ -141,7 +141,7 @@
           '<button type="button" data-cx="todayRule" data-id="'+esc(r.id)+'" aria-pressed="'+r.checked+'">'+(r.checked?'✓ ':'')+esc(r.title)+'</button>'+
           '<details><summary>Details and source</summary><p>'+esc(r.note)+'</p>'+ui.link(r.source?.url,r.source?.label)+'</details></div>').join('')+'</section>';
       }).join('') || '<p>No published checks match this menu yet.</p>';
-    return reminders+checks+'<details class="oi-safety-guide"><summary>Safety guide, records and renewals</summary>'+ui.safety(g)+'</details>';
+    return ui.safetyOverview(g)+reminders+'<details class="task-service"><summary>Today’s safety checks</summary>'+checks+'</details><details class="oi-safety-guide"><summary>Safety guide, records and renewals</summary>'+ui.safety(g)+'</details>';
   };
   ui.actions.todaySafety=()=>{
     const sheet=ui.sheet('Service Safety','<div class="td-content"></div>');sheet.dataset.homeList='';

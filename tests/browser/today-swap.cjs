@@ -160,6 +160,8 @@ async function homeDrawers(browser,width,f) {
   const shot=async name=>{if(shots)await page.screenshot({path:path.join(shots,name+'-'+width+'.png')});};
   try {
     await page.locator('[data-cx=todaySafety]').click();
+    // Build 129: the drawer leads with the overview; the sealing line is inside "Today's safety checks".
+    await top().locator('details.task-service > summary',{hasText:'safety checks'}).click();
     assert.match(await top().innerText(),/Seal My Menu/);await close();
     await page.locator('nav [data-v=myMenu]').click();
     await page.locator('[data-tm="menu-done"],[data-v-action="menu-done"]').last().click();
@@ -168,6 +170,7 @@ async function homeDrawers(browser,width,f) {
     await page.reload();await page.locator('nav [data-v=today]').click();await page.toSlot(2);
     await shot('today');await page.locator('[data-cx=todaySafety]').click();
     assert(!/sharps|needle/i.test(await top().innerText()));
+    await top().locator('details.task-service > summary',{hasText:'safety checks'}).click();
     await top().locator('[data-cx=todayRule]').first().click();await close();
     await page.locator('[data-cx=todayWeek]').click();
     assert.equal(await top().locator('h3').count(),8);
@@ -204,7 +207,9 @@ async function homeDrawers(browser,width,f) {
     await page.locator('[data-v-action="menu-done"]').last().click();await page.waitForTimeout(350);
     await page.reload();await page.locator('nav [data-v=today]').click();
     await page.locator('[data-cx=todaySafety]').click();
-    assert.match(await top().innerText(),/sharps/i);assert(!/syringe/i.test(await top().innerText()));
+    // Build 129: the drawer groups its records by treatment in folds, so read the whole drawer, folded parts too.
+    const drawer=await top().evaluate(el=>el.textContent);
+    assert.match(drawer,/sharps/i);assert(!/syringe/i.test(drawer));
     assert.deepEqual(page.errors,[]);
   } finally {await page.close();}
 }
@@ -233,6 +238,8 @@ async function addFromMilestone(browser, width, f) {
     await page.locator('nav [data-v=milestone]').click();
     await page.locator('[data-cx=tile][data-id=business]').click();
     await page.locator('[data-act=week-item][data-v="step:biz-name"]').first().click();
+    // Build 129: the step opens its task sheet first; Add to Today is under Task options.
+    await page.locator('.c-layer.is-open [data-task-options]').last().click();
     await page.locator('.c-layer.is-open [data-cx=todayAdd]').last().click();
     const sheet = page.locator('.c-layer.is-open').last();
     assert.match(await page.text(sheet), /Replace which card?/);

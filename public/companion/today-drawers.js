@@ -29,7 +29,10 @@
       const milestone=summary.task?'<button class="cx-button" data-act="week-item" data-v="'+esc(summary.task)+'">Open milestone</button>':'';
       return row(name,[source?.line,stage].filter(Boolean).join(' · '),'<div>'+ui.link(url,saved?'Open pro portal ↗':'Open supplier ↗')+(brand?button(saved?'Edit portal':'Save portal','todayPortal',brand.id):'')+milestone+'</div>');
     });
+    const waste=g.roadmap.items.find(i=>i.id==='comp:waste');
+    const provider=waste && ui.G.milestoneAnswers(g,waste.id)?.questions.find(q=>q.id==='prompt-1' && q.state==='answered')?.answer;
     return (links.join('')||empty('Select an opening supplier to see its link here.'))+
+      (waste?row('Sharps pickup',provider || 'Pickup or mail-back arrangement',button('View arrangement','safetyItem',waste.id)):'')+
       (task?caption('Wholesale application')+row(task.title,task.done?'On file':task.tileLabel,'<button class="cx-button" data-act="week-item" data-v="step:sup-apply">Open application</button>'):'')+
       (task?.followUps||[]).map(f=>row(f.targetLabel||task.title,'Waiting to hear back · Check in '+ui.date(f.date),button('Log reply','callbackReply',f.key))).join('');
   });

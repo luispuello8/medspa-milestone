@@ -67,6 +67,7 @@
       (chips?'<p>For your opening menu</p>'+(window.MMConnected.lockedContext(g) || '<div class="rg-chips">'+chips+'</div>'):'')+
       (related && !guide.suites?'<details><summary>Already recorded · '+esc(saved[0].note.length>70?saved[0].note.slice(0,67)+'…':saved[0].note)+'</summary>'+related+'</details>':'')+
       (guide.suites?'<div data-rq-region>'+suiteQuestions(host,guide)+'</div>':'<h3>'+esc(guide.heading)+'</h3>'+window.MMConnected.answerList(g,item.id))+
+      window.MMConnected.taskMoney(item)+
       fold((window.MMConnected.todayAddButton&&write?'<div class="wd-links">'+window.MMConnected.todayAddButton(item.id,guide.suites?roomSuite:'')+'</div>':'')+(guide.suites&&related?'<div class="rq-recorded">'+related+'</div>':'')+'<label>'+esc(guide.noteLabel)+'<textarea maxlength="300" rows="2" '+(write?'':'readonly')+' placeholder="Add a note…">'+esc(guide.note)+'</textarea></label>'+
       '<div class="rg-follow">'+(item.id==='step:space-included' && write?'<button type="button" class="wd-button" data-cx="suite" data-id="'+esc(roomSuite||'new')+'">Open suite record</button><button type="button" class="wd-button" data-cx="suiteTerms">Record suite terms</button>':'')+
       window.MMConnected.callbackControl(item)+'</div>'+
@@ -120,12 +121,10 @@
     if(suite)roomSuite=String(suite);
     const g=host.guide(),item=host.G.milestoneItem(g,id);
     if (!item) return;
-    if (!full && item.kind==='decision') return host.openWeekItem(id);
-    if (!full && item.kind==='paperwork') return window.MMConnected.actions.safetyItem(id);
     const guide=!full && host.G.roomTaskGuide(g,id);
     if (guide) return roomDetail(host,g,item,guide);
+    if (!full) return window.MMConnected.taskDetail(id,suite);
     const step=g.areas.find(a=>a.id===item.areaId)?.steps.find(s=>s.id===id);
-    if(!full && step && open(item) && !item.done)return host.openWeekItem(id);
     const next=host.G.addDays(g.desk.weekOf,7), initialWeek=item.week;
     const schedule=open(item)?'<div class="wd-links">'+(window.MMConnected.todayAddButton?window.MMConnected.todayAddButton(item.id):'')+(item.week===g.desk.weekOf?'':'<button type="button" class="wd-button" data-when="this">This week</button>')+(item.week===next?'':'<button type="button" class="wd-button" data-when="next">Next week</button>')+(item.week?'<button type="button" class="wd-button" data-when="remove">Remove from week</button>':'')+'</div>':'';
     const sheet=host.openSheet(item.title,'<div class="wd-sheet"><small>'+host.esc(item.tileLabel)+'</small><h2>'+host.esc(item.title)+'</h2><p>'+host.esc(item.how || item.why)+'</p>'+window.MMConnected.taskQuestions(g,id)+(step?.note?'<p><strong>Your answer</strong><br>'+host.esc(step.note)+'</p>':'')+
