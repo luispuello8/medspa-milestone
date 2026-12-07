@@ -1,5 +1,9 @@
 # Handoff log
 
+## Build 113 · ChatGPT: Today greeting and profile menu (PR 74)
+
+Published by Claude from `test` (the GitHub deploy has no Cloudflare secrets). Today now has three blocks (the Blueprint card moved into the avatar menu), so Claude set connected-home to count 3. The Guide to your plan button is gone and nothing else opens `launchGuide` now; the founder decides whether it comes back. menu-to-first-week is still on the Build 112 stale list.
+
 ## Build 111 · ChatGPT: Calendar-based My Profits (engine 1.8.20)
 
 Published by Claude from `test` (PR 72) because the GitHub deploy has no Cloudflare secrets. Claude bumped the engine to 1.8.20 for the new `G.calendarProfits` question, set the cache versions to `?v=111` and added E-79. The founder asked for Day, Week and Month as views of one plan on December 6.
