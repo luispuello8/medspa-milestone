@@ -192,3 +192,5 @@ In My Milestone, opening a Space & Room task shows guidance for the opening menu
 Today puts due external follow-ups first with Ember and a compact calendar. My Milestone keeps stable task identities. Profile collects saved terms, open callbacks and a dated decision log with a local PDF download.
 
 Opening essentials is the first-day checklist for Treatment Room Gear and Facial Products. A founder records what she already has, how many, and whether they are at home or in the suite. Services and the chosen suite supply the starting list. Costs and bed price choices belong in Money. A product can keep an expiration month for Service Safety. Both Service Safety entry points open the same guide.
+
+Opening Inventory defaults to adding the founder’s own product by name. Show a shared unbranded thumbnail in the form and saved row. Room gear remains an alternate list in the same form.

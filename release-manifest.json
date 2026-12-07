@@ -16,6 +16,23 @@
   },
   "builds": [
     {
+      "build": 127,
+      "date": "2026-12-07",
+      "by": "ChatGPT",
+      "title": "Add your own opening product",
+      "review": "founder",
+      "engine": "1.8.30",
+      "guide": "2026-12-07.guide.36",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Add my own product opens a named product entry with a ready-to-use thumbnail. The same image appears in Inventory and when you edit the product."
+      ],
+      "known": [],
+      "toTest": [
+        "Open Opening essentials, tap Add my own product, enter a name and save. Reopen the product after a reload and check its thumbnail."
+      ]
+    },
+    {
       "build": 126,
       "date": "2026-12-07",
       "by": "Claude",
