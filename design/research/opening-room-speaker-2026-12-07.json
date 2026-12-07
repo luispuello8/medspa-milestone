@@ -1,0 +1,16 @@
+{
+  "category": "Speakers",
+  "product": "JBL Go 4, black",
+  "model": "JBLGO4BLKAM",
+  "unit": "one speaker",
+  "currency": "USD",
+  "estimate": 49.95,
+  "checkedOn": "2026-12-07",
+  "sources": [
+    {
+      "id": "speaker-home-depot",
+      "url": "https://www.homedepot.com/p/JBL-JBL-Go-4-BT-Speaker-Black-JBLGO4BLKAM/332252253",
+      "shows": ["JBL Go 4 BT Speaker", "JBLGO4BLKAM", "$49.95"]
+    }
+  ]
+}

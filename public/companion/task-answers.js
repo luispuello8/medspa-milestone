@@ -3,16 +3,22 @@
   'use strict';
   const {esc} = ui;
   const states = {open:'Not answered yet', answered:'Answered', confirm:'Need to confirm'};
+  function questionTitle(id,q){
+    if(id==='comp:waste' && q.id==='prompt-1')return 'Who handles sharps pickup or mail-back?';
+    if(id==='comp:waste' && q.id==='prompt-2')return 'What is your pickup schedule or mail-back arrangement?';
+    return q.text;
+  }
   function status(q) {
     return q.followUp ? (q.followUp.overdue ? 'Overdue since ' : 'Follow up ') + ui.host.fmt(q.followUp.date,'short') : states[q.state];
   }
   function list(g,id,target) {
     const model = ui.G.milestoneAnswers(g,id,target);
     if (!model) return '';
-    const choice = model.targets.length ? '<label class="mq-party">Answers for<select data-mq-party><option value="">General</option>' +
-      model.targets.map(t=>'<option value="'+esc(t.id)+'"'+(t.id===target?' selected':'')+'>'+esc(t.label)+'</option>').join('')+'</select></label>' : '';
+    const choice = model.targets.length ? '<div class="task-parties" role="group" aria-label="Answers for">'+
+      [{id:'',label:'General'},...model.targets].map(t=>'<button type="button" data-mq-party="'+esc(t.id)+'" aria-pressed="'+(t.id===target)+'">'+esc(t.label)+'</button>').join('')+'</div>' : '';
     function row(q) {
-      const body = '<strong>'+esc(q.text)+'</strong><small class="mq-'+esc(q.state)+'">'+esc(status(q))+'</small>'+
+      const next = q.active && q.key===model.questions.find(row=>row.active && row.state==='open')?.key;
+      const body = (next?'<small class="task-next">Next question</small>':'')+'<strong>'+esc(questionTitle(id,q))+'</strong><small class="mq-'+esc(q.state)+'">'+esc(status(q))+'</small>'+
         (q.answer?'<span>'+esc(q.answer)+'</span>':'');
       return ui.host.canWrite() ? '<button type="button" class="mq-row" data-cx="milestoneAnswer" data-id="'+esc(q.key)+'">'+body+'</button>' : '<div class="mq-row">'+body+'</div>';
     }
@@ -25,15 +31,15 @@
     const content=compact ? '<details class="mq-disclosure"><summary>Review questions ('+model.questions.length+')</summary>'+body+'</details>' : body;
     return '<div class="mq-list" data-mq-task="'+esc(id)+'" data-mq-target="'+esc(target)+'">'+content+'</div>';
   }
-  ui.answerList = (g,id) => list(g,id,'');
-  document.addEventListener('change',e=>{
+  ui.answerList = (g,id,target='') => list(g,id,target);
+  document.addEventListener('click',e=>{
     const picker=e.target.closest('[data-mq-party]');
     if (!picker) return;
     const region=picker.closest('[data-mq-task]');
     const container=region.parentElement;
-    region.outerHTML=list(ui.guide(),region.dataset.mqTask,picker.value);
+    region.outerHTML=list(ui.guide(),region.dataset.mqTask,picker.dataset.mqParty);
     const details=container.querySelector('.mq-disclosure');if(details)details.open=true;
-    container.querySelector('[data-mq-party]')?.focus({preventScroll:true});
+    container.querySelector('[data-mq-party][aria-pressed=true]')?.focus({preventScroll:true});
   });
   function refreshLists(id, key) {
     const g=ui.guide();
@@ -60,8 +66,9 @@
     const item=ui.G.milestoneItem(g,id);
     const party=model.targets.find(t=>t.id===target)?.label || '';
     const date=q.followUp?.date || '', pending=!reply && (q.state==='waiting' || q.state==='confirm');
-    const sheet=ui.sheet(reply?'Log reply':'Answer a question','<p class="mq-context">'+esc([item.title,party].filter(Boolean).join(' · '))+'</p><form class="mq-form"><h3>'+esc(q.text)+'</h3>'+
-      ui.chips('Status','state',[['answered','I have an answer'],['confirm','Need to confirm']],pending?'confirm':'answered')+
+    const title=questionTitle(id,q);
+    const sheet=ui.sheet(reply?'Log reply':title,'<p class="mq-context">'+esc([item.title,party].filter(Boolean).join(' · '))+'</p><form class="mq-form">'+(reply?'<h3>'+esc(title)+'</h3>':'')+
+      ui.chips('What have you found out?','state',[['confirm','I need to ask'],['answered','I have an answer']],pending || (!reply && q.state==='open')?'confirm':'answered')+
       '<label class="cx-field"><span data-mq-answer-label>Your answer</span><textarea name="answer" rows="3" maxlength="300">'+esc(q.answer)+'</textarea></label>'+
       '<div data-mq-schedule>'+ui.field('Follow-up date (optional)','date',date,'type="date" min="'+(date && date<g.asOf?date:g.asOf)+'"')+
       '<div class="fu-controls"><button type="button" data-mq-days="1">Tomorrow</button><button type="button" data-mq-days="7">Next week</button></div></div>'+
@@ -72,6 +79,7 @@
       form.querySelector('[data-mq-schedule]').hidden=!waiting;
       form.querySelector('[data-mq-answer-label]').textContent=waiting?'What you know so far (optional)':'Your answer';
       answer.required=!waiting;
+      form.querySelector('[type=submit]').textContent=waiting?'Save follow-up':reply?'Save reply':'Save answer';
       answer.setCustomValidity('');
       day.disabled=!waiting;
     }

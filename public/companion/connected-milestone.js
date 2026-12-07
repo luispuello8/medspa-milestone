@@ -11,6 +11,7 @@
   const kind={decision:'A decision to make',paperwork:'A record to keep'};
   /* The one line under a title: the most useful thing the engine says about the step. Every word is the engine's. */
   function helper(item,g,where){
+    if(item.completionSource==='menu' && item.answeredBy)return item.answeredBy;
     if(item.state==='skipped')return 'Does not apply';
     if(item.completionSource==='foundation')return 'Already in My Profile';
     if(item.done)return 'Completed';

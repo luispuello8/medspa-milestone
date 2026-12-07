@@ -62,7 +62,7 @@
     if(previousSuite)places.push(['previous',item.place]);
     const preview=(!id || ownProduct(item))?'<div class="oi-product-preview" data-oi-preview>'+productThumb+'</div>':'';
     const identity=id?'':ui.field('Item name','name','','type="text" required maxlength="100"')+
-      ui.select('List','group',[['products',groupName('products')],['gear',groupName('gear')]],item.group);
+      ui.chips('What are you adding?','group',[['products','My own product'],['gear','Room gear']],item.group);
     const possession=fixed?'<p>'+esc(supplied?'Provided by '+item.provided.label:'I own this')+'</p>':
       ui.chips('Do you have it?','have',[['yes','I own this'],['no',incoming?'Still on order':'Still need']],item.hasItem?'yes':'no');
     const quantity=ui.field(incoming?'Quantity received':'How many?','qty',item.quantity || 1,'type="number" min="1" max="9999" step="1" inputmode="numeric" required');
@@ -141,7 +141,7 @@
           '<button type="button" data-cx="todayRule" data-id="'+esc(r.id)+'" aria-pressed="'+r.checked+'">'+(r.checked?'✓ ':'')+esc(r.title)+'</button>'+
           '<details><summary>Details and source</summary><p>'+esc(r.note)+'</p>'+ui.link(r.source?.url,r.source?.label)+'</details></div>').join('')+'</section>';
       }).join('') || '<p>No published checks match this menu yet.</p>';
-    return reminders+checks+'<details class="oi-safety-guide"><summary>Safety guide, records and renewals</summary>'+ui.safety(g)+'</details>';
+    return ui.safetyOverview(g)+reminders+'<details class="task-service"><summary>Today’s safety checks</summary>'+checks+'</details><details class="oi-safety-guide"><summary>Safety guide, records and renewals</summary>'+ui.safety(g)+'</details>';
   };
   ui.actions.todaySafety=()=>{
     const sheet=ui.sheet('Service Safety','<div class="td-content"></div>');sheet.dataset.homeList='';
