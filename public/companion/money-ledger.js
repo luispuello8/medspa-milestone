@@ -41,10 +41,8 @@
   };
   const rings=new Map(), rolls=new Map(), formats=new Map();
   const still=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const signed=n=>(n>=0?'+':'-')+whole(Math.abs(n));
   // perTreatment (Build 110): her own patients a week per treatment, once she moves a treatment's slider.
   const sandbox={perWeek:null,perTreatment:null,edits:{}};
-  const MIX_COLORS=['#7b2d4b','#c0718a','#4d7358','#c49a4a','#5f6f9a','#9a6b4f'];
   let pane;
   // Her figure can be typed in the row for a kind of cost or a monthly subscription; a purchase opens its planner.
   const inlineOk=id=>/^cost:/.test(id)||/^need:.+:monthly$/.test(id);
@@ -164,59 +162,81 @@
     return '<section>'+hero+foldAll+list+consumables+budget+end+'</section>';
   }
   // Profits: the sandbox. Nothing is saved until "Save changes to My Menu".
+  const calendar = {view:'week', month:'', workdays:[1,2,3,4,5], rates:{}, monthlyRates:{}};
+  function calendarData(g) {
+    if (!calendar.month) calendar.month = ui.host.today().slice(0,7);
+    return ui.G.calendarProfits(g,{...sandbox,...calendar,rates:{...calendar.rates,...calendar.monthlyRates[calendar.month]}});
+  }
+  function monthName(year=false){
+    return new Date(calendar.month+'-01T12:00:00Z').toLocaleDateString('en-US',{month:'long',...(year?{year:'numeric'}:{}),timeZone:'UTC'});
+  }
+  function monthResult(c) {
+    const title=c.profit!==null ? currency(c.profit)+(c.fixedMissing?' after known monthly costs':' estimated monthly profit') :
+      c.left!==null ? currency(c.left)+' before monthly bills' : 'Add missing supply costs';
+    const notes=[c.estimated?'Includes estimates':'',c.fixedMissing?c.fixedMissing+' bill amounts to add':''].filter(Boolean).join(' · ');
+    return '<strong>'+esc(title)+'</strong><small>After supplies and entered bills. Before taxes and owner pay.</small>'+
+      (notes?'<small>'+esc(notes)+'</small>':'');
+  }
+  function calendarHeader(c) {
+    const tabs=['day','week','month'].map(v=>'<button type="button" data-cx="profitPeriod" data-id="'+v+'" aria-pressed="'+(v===calendar.view)+'">'+v+'</button>').join('');
+    return '<div class="pf-calendar"><div class="pc-month-nav"><button data-cx="shiftMonth" data-id="-1" aria-label="Previous month">‹</button><label>'+monthName(true)+'<input type="month" aria-label="Planning month" value="'+esc(calendar.month)+'" data-plan-month></label><button data-cx="shiftMonth" data-id="1" aria-label="Next month">›</button></div><div id="pf-month-result" aria-live="polite">'+monthResult(c)+'</div><div class="pc-switch"><b>Plan visits by</b><div class="pf-period">'+tabs+'</div></div></div>';
+  }
+  ui.actions.shiftMonth=delta=>{
+    const date=new Date(calendar.month+'-01T12:00:00Z');
+    date.setUTCMonth(date.getUTCMonth()+Number(delta));
+    calendar.month=date.toISOString().slice(0,7);ui.host.refresh();
+  };
+  const weekdays=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function workdayEditor(){
+    return '<details class="pc-days"><summary>Edit working days</summary>'+weekdays.map((d,i)=>'<label><input type="checkbox" data-workday="'+i+'" '+(calendar.workdays.includes(i)?'checked':'')+'> '+d+'</label>').join('')+'</details>';
+  }
+  function periodTotal(c){
+    return Number(c.rows.reduce((sum,r)=>sum+r[calendar.view],0).toFixed(2));
+  }
+  function heading(c){
+    if(calendar.view==='month')return '<h2 class="pc-month-title">Your '+monthName()+' visits</h2>';
+    const daily=calendar.view==='day';
+    const detail=daily?new Intl.ListFormat('en-US').format(calendar.workdays.map(d=>weekdays[d]+'s')):calendar.workdays.length+' working days · '+periodTotal(c)+' visits';
+    return '<div class="pc-heading"><h2>'+(daily?'A working day':'A typical week')+'</h2><i>'+esc(detail)+'</i></div>';
+  }
+  function recap(c){
+    if(calendar.view==='month'){
+      const line=(label,val)=>'<div><span>'+label+'</span><b>'+val+'</b></div>';
+      return '<h2 class="pc-month-title">How your profit adds up</h2><div class="pc-table">'+line('Sales · '+c.visits+' visits',currency(c.sales))+line('Treatment supplies',c.supplies===null?'Amount needed':'−'+currency(c.supplies))+line('Monthly bills',c.fixed===null?'Amount needed':'−'+currency(c.fixed))+line(c.fixedMissing?'After known monthly costs':'Estimated monthly profit',c.profit===null?'More figures needed':currency(c.profit))+'</div>';
+    }
+    return '<div class="pc-tally">'+(calendar.view==='day'?'<b>'+periodTotal(c)+' visits per working day</b>':'')+'<i>'+c.workingDays+' working days in '+monthName()+' · '+c.visits+' visits</i></div>';
+  }
+  ui.actions.profitPeriod=v=>{
+    if(['day','week','month'].includes(v)){calendar.view=v;ui.host.refresh();}
+  };
+  document.addEventListener('change',e=>{
+    const el=e.target;
+    if(el.matches('[data-workday]')){
+      const checked=[...el.closest('details').querySelectorAll('input:checked')];
+      if(!checked.length){el.checked=true;return;}
+      calendar.workdays=checked.map(x=>Number(x.dataset.workday));
+    }else if(el.matches('[data-plan-month]')){
+      if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(el.value)){el.value=calendar.month;return;}
+      calendar.month=el.value;
+    }else return;
+    ui.host.refresh();
+  });
+  function calendarSlider(row,write,name){
+    const value=row[calendar.view], unit=calendar.view==='day'?'working day':calendar.view;
+    const max=Math.max(Math.ceil(value),calendar.view==='month'?200:40);
+    const step=(dir,sign)=>'<button type="button" class="pc-step" data-step="'+dir+'" aria-label="'+(dir<0?'Decrease':'Increase')+' visits for '+esc(name)+'"'+(write?'':' disabled')+'>'+sign+'</button>';
+    return '<div class="pc-adjust">'+step(-1,'−')+'<input class="pf-range" type="range" min="0" max="'+max+'" step="1" value="'+Math.round(value)+'" data-pf="calendar" data-offer="'+esc(row.id)+'" aria-label="'+esc(name)+' visits per '+unit+'"'+(write?'':' disabled')+'><output>'+value+'</output>'+step(1,'+')+'</div>';
+
+  }
   function profitsData(g){return ui.G.profits(g,{perWeek:sandbox.perWeek,perTreatment:sandbox.perTreatment,edits:sandbox.edits});}
-  /* Build 110 (the founder, December 6: "mixed sliders ... for hydro facial, microneedling etc, then profits"). Each
-     treatment has its own patients a week; the total slider shares a new total out by her mix. The engine counts. */
-  const fill=n=>Math.round(Math.min(40,Math.max(0,n))/40*1000)/10+'%';
-  const colorOf=i=>MIX_COLORS[i%MIX_COLORS.length];
-  const mixNote=pf=>pf.mixed?'Your own mix of treatments. ':pf.even?(pf.treatments.length>1?'An even mix of your treatments. ':''):'Using your expected mix of visits. ';
-  function monthText(r){
-    if(!r.perWeek)return 'Not booked this week';
-    const money=r.leavesMonth===null?whole(r.revenueMonth)+'/mo revenue est.':whole(r.leavesMonth)+'/mo after supplies est.';
-    return money+' · '+r.hoursPerWeek+' hr'+(r.hoursPerWeek===1?'':'s')+'/wk';
-  }
-  function mixBar(pf){
-    const total=pf.perWeek||0;
-    const parts=pf.treatments.map((r,i)=>r.perWeek?'<i style="flex:'+r.perWeek+';background:'+colorOf(i)+'" title="'+esc(r.name+': '+r.perWeek)+'"></i>':'').join('');
-    const legend=pf.treatments.map((r,i)=>'<span><i style="background:'+colorOf(i)+'"></i>'+esc(r.name)+' <b>'+esc(r.perWeek)+'</b></span>').join('');
-    return '<div class="pf-mixbar" aria-hidden="true">'+(total?parts:'<i class="is-empty"></i>')+'</div><p class="pf-mixlegend">'+legend+'</p>';
-  }
-  function patientSlider(r,i,write){
-    const id='pf-n-'+r.id.replace(/[^a-z0-9]/gi,'');
-    return '<div class="pf-patients" style="--mix:'+colorOf(i)+'"><label for="'+id+'"><span><i></i>Patients / wk</span><output data-count-for="'+esc(r.id)+'">'+esc(r.perWeek)+'</output></label>'+
-      '<input id="'+id+'" class="pf-range" type="range" min="0" max="40" step="1" value="'+esc(r.perWeek)+'" data-pf="count" data-offer="'+esc(r.id)+'" aria-label="'+esc(r.name+' patients per week')+'" style="--fill:'+fill(r.perWeek)+'"'+(write?'':' disabled')+'>'+
-      '<small data-month-for="'+esc(r.id)+'">'+esc(monthText(r))+'</small></div>';
-  }
-  function profitsHero(pf){
-    const part=key=>(pf.split.find(s=>s.key===key)||{}).amount||0;
-    const split=[{amount:part('bills'),color:'#ab6579'},{amount:part('profit'),color:'#4d7358'}];
-    let head,line='',eyebrow='Patients for profit';
-    const known=pf.state==='ready'&&pf.fixedMonthly!==null;
-    if(pf.state==='none')head=esc('Add treatments in My Menu');
-    else if(pf.state==='incomplete'){
-      const waiting=pf.treatments.filter(row=>row.weight>0&&row.supplies===null).map(row=>row.name);
-      eyebrow='At '+pf.perWeek+' patient'+(pf.perWeek===1?'':'s')+' / wk';
-      head=esc('Add supply costs to finish your estimate');
-      line=esc(whole(pf.revenue)+'/mo estimated revenue · Supply cost needed for '+waiting.join(', '));
-    }
-    else if(pf.fixedMonthly===null)head=esc('Add a monthly bill to see your break-even');
-    else {
-      // The highlight is the profit at the weekly patients she set; it always says at how many, and est.
-      eyebrow='At '+pf.perWeek+' patient'+(pf.perWeek===1?'':'s')+' / wk';
-      head=roll('profit',pf.profit,signed)+'<small>/mo est. profit</small>';
-      const even=pf.breakEvenPerWeek===null?'At these prices, visits do not cover your bills':'Break-even: '+pf.breakEvenPerWeek+' patient'+(pf.breakEvenPerWeek===1?'':'s')+' / wk';
-      line=esc(even+' · Covers '+whole(pf.fixedMonthly)+'/mo bills'+(pf.fixedEstimated?' est.':''));
-    }
-    const legend=known?'<p class="ml-legend"><span><i style="background:#ab6579"></i>Fixed bills</span><span><i style="background:#4d7358"></i>Projected profit</span></p>':'';
-    const more=pf.fixedMissing?pf.fixedMissing+' monthly bill'+(pf.fixedMissing===1?'':'s')+' still to add, so your break-even may rise.':'';
-    return donut(split,'profits')+'<div><span class="ml-eyebrow">'+esc(eyebrow)+'</span><h2'+(known?' class="pf-figure'+(pf.profit<0?' is-loss':'')+'"':'')+'>'+head+'</h2>'+(line?'<p>'+line+'</p>':'')+legend+(more?'<p class="ml-counts">'+esc(more)+'</p>':'')+'</div>';
-  }
   function leavesText(r){return r.leaves===null?'Add consumables':'Leaves '+currency(r.leaves)+'/visit'+(r.suppliesStatus==='estimate'?' est.':'');}
-  function weekText(pf){return pf.hoursPerWeek!==null?'About '+pf.hoursPerWeek+' hrs/wk'+(pf.profit!==null?' · '+(pf.profit>=0?'+':'-')+whole(Math.abs(pf.profit))+'/mo est. profit':''):'';}
+  function perVisit(r){return r.leaves===null?'Add supply cost':currency(r.leaves)+' per visit';}
+  function equation(r){return esc(currency(r.price)+' price − '+(r.supplies===null?'unknown':currency(r.supplies))+' supplies = ')+'<b>'+esc(perVisit(r))+'</b>';}
   function profits(g){
     const pf=profitsData(g), write=ui.host.canWrite();
-    if(pf.state==='none')return '<section><div class="ml-summary" id="pf-hero">'+profitsHero(pf)+'</div><p>Add a treatment with a price and a time in My Menu, and Profits shows how many patients cover your bills.</p>'+cta('Your menu is where prices start','<button class="cx-button primary" data-act="tab" data-v="myMenu">Open My Menu →</button>')+'</section>';
+    if(pf.state==='none')return '<section><div class="ml-summary" id="pf-hero"><strong>My Profits</strong></div><p>Add a treatment with a price and a time in My Menu, and Profits shows how many patients cover your bills.</p>'+cta('Your menu is where prices start','<button class="cx-button primary" data-act="tab" data-v="myMenu">Open My Menu →</button>')+'</section>';
     if(sandbox.perWeek===null)sandbox.perWeek=pf.perWeek;
+    const projection=calendarData(g);
     const cards=pf.treatments.map((r,i)=>{
       const price=r.priceEditable?'<label>Price <span>$</span><input type="number" data-pf="amount" data-offer="'+esc(r.id)+'" min="0" max="100000" step="1" inputmode="decimal" value="'+esc(r.price)+'"'+(write?'':' disabled')+'></label>':'<span class="pf-fixed">Price '+esc(currency(r.price))+' a visit · series</span>';
       const userCost=r.suppliesStatus==='mine', supplyOpen=!userCost||editing.has('supply:'+r.id);
@@ -224,35 +244,45 @@
       const edit=write&&userCost?' <button type="button" class="ml-link" data-cx="editRow" data-id="supply:'+esc(r.id)+'" aria-label="'+esc((supplyOpen?'Close':'Edit')+' supply cost for '+r.name)+'">'+(supplyOpen?'Close':'Edit')+'</button>':'';
       const supplyText=r.supplies===null?'Supply cost per visit':(userCost?'Your consumables: ':'Auto-estimated consumables: ')+currency(r.supplies)+'/visit';
       const source=r.source&&r.source.url?' · '+ui.link(r.source.url,'Source').replace('<a ','<a title="'+esc([r.source.label,r.source.checkedOn].filter(Boolean).join(' · '))+'" '):'';
-      return '<div class="pf-card"><div class="pf-top"><strong>'+esc(r.name)+'</strong><b data-leaves-for="'+esc(r.id)+'">'+esc(leavesText(r))+'</b></div><small>'+esc(supplyText)+source+edit+'</small>'+supplyForm+'<div class="pf-controls">'+price+'<label>Time <input type="number" data-pf="minutes" data-offer="'+esc(r.id)+'" min="5" max="480" step="5" inputmode="numeric" value="'+esc(r.minutes)+'"'+(write?'':' disabled')+'><span>min</span></label></div>'+patientSlider(r,i,write)+'</div>';
+      const row=projection.rows[i], service=g.vision.services.find(s=>s.id===r.serviceId);
+      const offer=g.vision.offerings.find(o=>o.id===r.id);
+      const art=service?.treatments.find(t=>t.id===offer?.visit)?.image||service?.image;
+      const image=art?.src?.startsWith('/images/')?art.src:'/images/candle-01/illustrations/facial.webp';
+      const daily=calendar.view==='day', count=row[calendar.view];
+      const badge=daily?perVisit(r):count+(calendar.view==='week'?' / week':' visits');
+      const adjust=calendarSlider(row,write,r.name);
+      return '<article class="pc-treatment"><details class="pf-card" name="profit-treatment"'+(editing.has('supply:'+r.id)||(!daily&&calendar.view==='week'&&i===Math.min(1,pf.treatments.length-1))?' open':'')+'><summary><img src="'+esc(image)+'" alt=""><span><strong>'+esc(r.name)+'</strong><small data-count-label="'+esc(r.id)+'">'+esc(badge)+'</small></span><span class="pc-arrow" aria-hidden="true">⌄</span></summary>'+
+        (!daily?adjust:'')+'<p class="pc-equation" data-equation="'+esc(r.id)+'">'+equation(r)+'</p><details class="pc-edit"'+(r.supplies===null||editing.has('supply:'+r.id)?' open':'')+'><summary>Edit price, time &amp; supplies</summary><small>'+esc(supplyText)+source+edit+'</small>'+supplyForm+'<div class="pf-controls">'+price+'<label>Time <input type="number" data-pf="minutes" data-offer="'+esc(r.id)+'" min="5" max="480" step="5" value="'+esc(r.minutes)+'"'+(write?'':' disabled')+'> min</label></div></details></details>'+(daily?adjust:'')+'</article>';
+
     }).join('');
     // Her expected mix (ChatGPT's visit-mix sheet) still sets the mix Profits uses.
-    const mix='<p class="ml-counts"><span id="pf-mixnote">'+esc(mixNote(pf))+'</span>'+(write?'<button type="button" class="ml-link" data-act="opening-visits">Set your expected visit mix</button>':'')+'</p>';
-    const slider='<div class="pf-week"><label for="pf-range"><strong>Weekly patients</strong><output id="pf-count">'+esc(pf.perWeek)+'</output></label><input id="pf-range" class="pf-range" type="range" min="0" max="40" step="1" value="'+esc(Math.min(40,pf.perWeek))+'" data-pf="week" style="--fill:'+fill(pf.perWeek)+'"><div id="pf-mix">'+mixBar(pf)+'</div><small id="pf-week">'+esc(weekText(pf))+'</small><small class="pf-mixhint">Move one treatment to set your own mix. This total shares a new number out by your mix.</small></div>';
+    const mix='<p class="ml-counts">'+(write?'<button type="button" class="ml-link" data-act="opening-visits">Set your expected visit mix</button>':'')+'</p>';
     const save=write?'<section class="ml-cta"><p>Like these numbers?</p><small id="pf-note">'+esc(saveNote(pf))+'</small><div><button class="cx-button primary" data-cx="saveProfits" id="pf-save"'+(pf.changes.length?'':' disabled')+'>'+esc(saveLabel(pf))+'</button></div></section>':'';
     settle();
-    return '<section><div class="ml-summary" id="pf-hero">'+profitsHero(pf)+'</div><h3 class="pf-title">Your services</h3>'+cards+mix+slider+save+ui.review(g.money.review,'profits',g)+(g.vision.myMenu.locked?ui.practiceLink(g):'')+ui.profitsToday(g,!pf.changes.length)+'</section>';
+    return '<section class="pc-plan pc-'+calendar.view+'">'+calendarHeader(projection)+'<div id="pc-heading">'+heading(projection)+'</div>'+cards+'<div id="pc-recap">'+recap(projection)+'</div>'+workdayEditor()+mix+save+ui.review(g.money.review,'profits',g)+(g.vision.myMenu.locked?ui.practiceLink(g):'')+ui.profitsToday(g,!pf.changes.length)+'</section>';
   }
   ui.profitsSynced=()=>!profitsData(ui.guide()).changes.length;
   const saveNote=pf=>pf.changes.length?'Your new prices and times stay here until you save them.':'Try a price or time here. Save it in My Menu.';
   const saveLabel=pf=>pf.changes.length?'Review changes in My Menu →':'Synced with My Menu ✓';
   // Live: the sandbox repaints its figures without redrawing the inputs she is using.
   function repaint(){
-    const pf=profitsData(ui.guide()), hero=document.getElementById('pf-hero');
-    if(!hero)return;
-    hero.innerHTML=profitsHero(pf);
+    const pf=profitsData(ui.guide());
+    const result=document.getElementById('pf-month-result');
+    if(result){
+      const projection=calendarData(ui.guide());
+      result.innerHTML=monthResult(projection);
+      document.querySelector('#pc-heading').innerHTML=heading(projection);
+      document.querySelector('#pc-recap').innerHTML=recap(projection);
+      for(const row of projection.rows){
+        const label=document.querySelector('[data-count-label="'+CSS.escape(row.id)+'"]');
+        const r=pf.treatments.find(r=>r.id===row.id);
+        if(label)label.textContent=calendar.view==='day'?perVisit(r):row[calendar.view]+(calendar.view==='week'?' / week':' visits');
+        if(label){const card=label.closest('article');card.querySelector('output').textContent=row[calendar.view];card.querySelector('[data-equation]').innerHTML=equation(r);}
+      }
+    }
+    if(!result)return;
+
     pf.treatments.forEach(r=>{const el=Array.from(document.querySelectorAll('[data-leaves-for]')).find(x=>x.dataset.leavesFor===r.id);if(el)el.textContent=leavesText(r);});
-    const week=document.getElementById('pf-week');if(week)week.textContent=weekText(pf);
-    const count=document.getElementById('pf-count');if(count)count.textContent=pf.perWeek;
-    const range=document.getElementById('pf-range');if(range){if(range!==document.activeElement)range.value=Math.min(40,pf.perWeek);range.style.setProperty('--fill',fill(pf.perWeek));}
-    const mixEl=document.getElementById('pf-mix');if(mixEl)mixEl.innerHTML=mixBar(pf);
-    const mixLine=document.getElementById('pf-mixnote');if(mixLine)mixLine.textContent=mixNote(pf);
-    pf.treatments.forEach(r=>{
-      const out=document.querySelector('[data-count-for="'+CSS.escape(r.id)+'"]');if(out)out.textContent=r.perWeek;
-      const month=document.querySelector('[data-month-for="'+CSS.escape(r.id)+'"]');if(month)month.textContent=monthText(r);
-      const input=document.querySelector('input[data-pf="count"][data-offer="'+CSS.escape(r.id)+'"]');
-      if(input){if(input!==document.activeElement)input.value=r.perWeek;input.style.setProperty('--fill',fill(r.perWeek));}
-    });
     const save=document.getElementById('pf-save');if(save){save.disabled=!pf.changes.length;save.textContent=saveLabel(pf);}
     const onward=document.querySelector('[data-profits-today]');if(onward)onward.hidden=!!pf.changes.length;
     const note=document.getElementById('pf-note');if(note)note.textContent=saveNote(pf);
@@ -261,18 +291,25 @@
   document.addEventListener('input',e=>{
     const el=e.target, kind=el.dataset&&el.dataset.pf;
     if(!kind||!el.closest('.ml-money'))return;
-    if(kind==='week'){sandbox.perWeek=Number(el.value);sandbox.perTreatment=null;}
-    else if(kind==='count'){
-      const now=profitsData(ui.guide()), counts={};
-      now.treatments.forEach(r=>{counts[r.id]=r.perWeek;});
-      counts[el.dataset.offer]=Number(el.value);
-      sandbox.perTreatment=counts;sandbox.perWeek=Object.values(counts).reduce((a,b)=>a+b,0);
+    if(kind==='calendar'){
+      const overrides=calendar.monthlyRates[calendar.month] ||= {};
+      if(calendar.view!=='month')delete overrides[el.dataset.offer];
+      const rates=calendar.view==='month'?overrides:calendar.rates;
+      rates[el.dataset.offer]={period:calendar.view,count:Number(el.value)};
+
     }
     else{
       const id=el.dataset.offer, edit=sandbox.edits[id]||(sandbox.edits[id]={}), n=el.value===''?null:Number(el.value);
       if(n===null||!Number.isFinite(n))delete edit[kind];else edit[kind]=n;
     }
     repaint();
+  });
+  document.addEventListener('click',e=>{
+    const step=e.target.closest('[data-step]');
+    if(!step)return;
+    const input=step.parentElement.querySelector('input');
+    input.value=Number(input.value)+Number(step.dataset.step);
+    input.dispatchEvent(new Event('input',{bubbles:true}));
   });
   ui.actions.saveProfits=()=>{
     if(!ui.host.canWrite())return;
@@ -400,6 +437,10 @@
   ui.money=g=>{
     pane ??= 'setup';
     const receipts=g.money.verified.receipts;
+    if(pane==='profits'){
+      const links=Object.entries(panes).map(([id,name])=>'<button data-cx="moneyPane" data-id="'+id+'">'+name+'</button>').join('');
+      return '<article class="ml-money pc-wallet"><div class="pc-brand"><span>Medspa Milestone</span><details><summary><img src="/images/ember/default.svg" alt=""> My Profits ⌄</summary><div class="ml-tabs">'+links+button('Receipts','receipts')+'</div></details></div>'+profits(g)+'</article>';
+    }
     return '<article class="ml-money"><header><h1>Money</h1>'+button('Receipts ('+receipts.length+') ›','receipts')+'</header><div class="ml-tabs" role="group" aria-label="Money views">'+Object.entries(panes).map(([id,name])=>'<button data-cx="moneyPane" data-id="'+id+'" aria-pressed="'+(id===pane)+'">'+name+'</button>').join('')+'</div>'+
       (pane==='profits'?profits(g):ledger(g))+'</article>';
   };

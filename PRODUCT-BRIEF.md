@@ -4,6 +4,8 @@
 
 A locked opening menu generates a provisional budget. Show the opening and monthly planning subtotals on the locked menu and in Money. Name the comparable item, source, date and missing costs. Keep personal quotes, receipts, explicit zero supplies and review status authoritative. Ember is the colored unlock target on a gray menu. Hide the companion cloud-save invitation during testing.
 
+In Profits, Day, Week and Month are views of one visit scenario. Keep the selected calendar month’s estimate visible and scale treatment visits using her working days. Show sales, supplies and entered monthly bills separately. Profit is before taxes and owner pay.
+
 ## First visit to Money
 
 After a founder locks her menu, Money leads with what each visit leaves. She can enter a missing supply cost in its treatment row. One priced opening treatment with a known supply cost, including an explicit zero, enables Mark numbers reviewed before she enters rent or a budget. Tapping that action lights Money. Open My Milestone follows the treatment results. Fixed overhead and visit mix belong under Weekly break-even.

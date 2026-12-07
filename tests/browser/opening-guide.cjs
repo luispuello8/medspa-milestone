@@ -103,7 +103,7 @@ async function journey(browser, embedded) {
     }
     await drawer.getByRole('button',{name:'Add 2 to menu'}).click();
     await page.getByRole('button',{name:'See my monthly profit →'}).click();
-    await page.locator('#pf-range').fill('6');
+    await page.locator('[data-pf=calendar]').first().fill('6');
     const supply=page.locator('.pf-card').filter({hasText:'Signature facial'}).locator('form[data-kind=supply]');
     await supply.locator('input').fill('18');await supply.getByRole('button',{name:'Save'}).click();
     await page.getByRole('button',{name:'Start Step 1 on Today →'}).click();

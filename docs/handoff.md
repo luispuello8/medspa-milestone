@@ -1,5 +1,10 @@
 # Handoff log
 
+## Calendar-based My Profits
+
+Branch `chatgpt/monthly-profits` from cfb07d5. New MMGuide calendar projection and Money → Profits controls for workdays and visit rates. The monthly result subtracts treatment supplies and available monthly bills, before taxes and owner pay. Scenario inputs last for this session. Review the calendar regression in the engine suite and the 320, 375 and 1280 px walkthrough in tests/browser/profits-mix.cjs.
+
+
 ## Build 110 · Claude: Profits sliders per treatment (engine 1.8.19)
 
 The founder, December 6: "profits needs mixed sliders for different features, we need amazing sliders for patients for hydro facial, microneedling etc and then profits, cuz then you get a true sense". E-78.
@@ -1723,3 +1728,5 @@ PRs 32–35 are combined on the Build 11 baseline. The supplied lockup is the id
 - **Open:** production UI for Candle 01, after the contract.
 
 December 1: ChatGPT taking the two shared companion shell files on chatgpt/candle-01-founder-experience. Baseline test 416824b, build 8. No production or marketing release.
+
+PR 72 phone planner update. Money > Profits uses the Day, Week and Month references. The three views share the same calendar projection. The browser fixture for March 2027 covers Tuesdays and Thursdays, 18 Signature visits and 9 Hydro visits, $3,195 sales, $729 supplies and $1,200 bills. Run tests/browser/profits-mix.cjs to verify the $1,266 result and scaled visit counts.

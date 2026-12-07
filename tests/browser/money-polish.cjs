@@ -79,13 +79,9 @@ async function check(browser, width, fixture, motion) {
     assert.match(await money.locator('.ml-cta p').innerText(),/See how many patients cover these bills/);
     // Profits: two arcs, the 0 to 40 slider, synced until she changes something.
     await money.locator('.ml-tabs [data-id=profits]').click();
-    await page.locator('#pf-hero').waitFor();
-    assert.match(await money.locator('.ml-eyebrow').innerText(),/^AT \d+ PATIENTS? \/ WK$/);
-    assert.match(await money.locator('#pf-hero h2.pf-figure').innerText(),/^[+-]\$[\d,]+\s*\/mo est\. profit$/);
-    assert.equal(await money.locator('#pf-hero .ml-donut circle[stroke]').count(),2);
-    assert.match(await money.locator('#pf-hero').innerText(),/(Break-even: \d+ patients? \/ wk|At these prices, visits do not cover your bills) · Covers \$[\d,]+\/mo bills( est\.)?/);
-    assert.match(await money.locator('#pf-hero .ml-legend').innerText(),/Fixed bills[\s\S]*Projected profit/);
-    assert.equal(await page.locator('#pf-range').getAttribute('max'),'40');
+    await page.locator('#pf-month-result').waitFor();
+    assert.match(await money.locator('#pf-month-result').innerText(),/Before taxes and owner pay/);
+    assert.equal(await page.locator('[data-pf=calendar]').first().getAttribute('max'),'40');
     assert.match(await money.locator('.pf-card').first().innerText(),/Auto-estimated consumables: \$[\d.]+\/visit/);
     const save=page.locator('#pf-save');
     assert.equal(await save.innerText(),'Synced with My Menu ✓');
@@ -111,10 +107,9 @@ async function check(browser, width, fixture, motion) {
     assert.equal(await page.locator('#pf-save').innerText(),'Synced with My Menu ✓');
     assert.equal(await page.locator('[data-pf=amount][data-offer="off:1"]').inputValue(),'65');
     // The slider rolls the profit; at the end it shows the engine's figure.
-    await page.locator('#pf-range').fill('20');
-    const engineProfit=await page.evaluate(()=>MMCompanionHost.guide()&&MMConnected.G.profits(MMConnected.guide(),{perWeek:20}).profit);
-    const want=(engineProfit>=0?'+':'-')+'$'+Math.round(Math.abs(engineProfit)).toLocaleString('en-US');
-    await page.waitForFunction(w=>document.querySelector('#pf-hero .ml-roll').textContent===w,want);
+    await page.locator('[data-pf=calendar]').first().fill('20');
+    assert.equal(await page.locator('[data-pf=calendar]').first().inputValue(),'20');
+    assert.match(await page.locator('#pf-month-result').innerText(),/planned visits/);
     // Nothing sits on the bottom bar.
     const nav=await page.locator('.c-nav').boundingBox();
     if(nav&&nav.height){

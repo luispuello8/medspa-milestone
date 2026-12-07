@@ -569,3 +569,21 @@ test('Profits by treatment: whole patients a week for each treatment add up to t
   // Nothing is saved.
   assert.deepEqual(mine.changes, []);
 });
+
+test('calendar profits uses actual working dates and keeps partial cost figures explicit', () => {
+  const g = guide(costed());
+  const options = {month:'2027-03', workdays:[2,4], rates:{
+    [SINGLE]:{period:'day',count:2}, [SERIES]:{period:'week',count:2}
+  }};
+  const result = G.calendarProfits(g,options);
+  assert.equal(result.workingDays,9);
+  assert.equal(result.visits,27);
+  assert.equal(result.sales,18*80+9*90);
+  assert.equal(result.supplies,27*15);
+  assert.equal(result.profit,result.sales-result.supplies-result.fixed);
+  const incomplete = clone(guide(finished()));
+  incomplete.money.sourced.perVisit = {};
+  const missing = G.calendarProfits(incomplete,options);
+  assert.equal(missing.profit,null);
+  assert.equal(G.calendarProfits(g,{...options, month:'2028-02',workdays:[2]}).workingDays,5);
+});

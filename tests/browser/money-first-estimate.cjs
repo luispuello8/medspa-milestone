@@ -97,7 +97,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
       // Profits: the facial leaves $55 after the sourced skincare estimate; her own consumables replace it.
       await page.locator('[data-cx=moneyPane][data-id=profits]').click();
       assert.match(await page.locator('.pf-card').first().innerText(),/Leaves \$55\/visit est\./);
-      await shot('Money-first-visit',page.locator('#pf-hero'));
+      await shot('Money-first-visit',page.locator('#pf-month-result'));
       await page.locator('[data-cx=moneyPane][data-id=monthly]').click();
       const cons=page.locator('.ml-row',{hasText:'consumables'}).first();
       await cons.locator('.ml-edit').click();

@@ -23,40 +23,54 @@ async function check(browser, width, f) {
   try {
     await page.goto('https://studio.test/companion?sample=1');
     await page.locator('nav [data-v=services]').click();
-    const plan = f.G.setSupplyCost(f.menu(f.vision(), {single: 95}), f.K, f.SERIES, 20);
+    let plan = f.vision();
+    for(const [name,visit,amount] of [['Signature facial','signature',95],['Hydro facial','hydro',165]]){
+      plan=f.G.setOffering(plan,f.K,{name,service:'skin',kind:'treatment',approaches:['hands-on'],visit:'trt:'+visit,minutes:60,amount,status:'ready'},f.D);
+    }
+    plan=f.G.setSupplyCost(f.G.setSupplyCost(plan,f.K,f.SINGLE,18),f.K,f.SERIES,45);
+    for(const group of f.guide(plan).money.board.monthly.groups){
+      for(const line of group.lines)plan=f.G.setCost(plan,f.K,line.id,{kind:'quote',amount:line.id==='cost:rent'?1200:0},f.D);
+    }
     await page.evaluate(({plan, answers}) => { const key = 'mm-companion-sample-v2', s = JSON.parse(localStorage.getItem(key)); Object.assign(s, {guide: plan, answers}); localStorage.setItem(key, JSON.stringify(s)); }, {plan, answers: f.A()});
     await page.reload();
     await page.locator('nav [data-v=myMenu]').click();
     await page.getByRole('button', {name: 'Build my menu', exact: true}).click();
     await page.locator('nav [data-v=money]').click();
     await page.locator('.ml-tabs [data-id=profits]').click();
-    const total = page.getByRole('slider', {name: /Weekly patients/});
-    const facial = page.getByRole('slider', {name: 'Classic Facial patients per week'});
-    const series = page.getByRole('slider', {name: 'Glow Series patients per week'});
-    // The total shares out by the mix: 7 is 4 and 3, and the parts add up.
-    await total.fill('7');
-    assert.deepEqual([await facial.inputValue(), await series.inputValue()], ['4', '3']);
-    assert.match(await page.locator('.pf-mixlegend').innerText(), /Classic Facial\s*4.*Glow Series\s*3/s);
-    // Her own mix: 2 facials and 9 series visits.
-    await facial.fill('2');
-    await series.fill('9');
-    assert.equal(await page.locator('#pf-count').innerText(), '11');
-    assert.equal(await total.inputValue(), '11');
-    assert.match(await page.locator('#pf-mixnote').innerText(), /Your own mix/);
-    const engine = await page.evaluate(id => MMConnected.G.profits(MMConnected.guide(), {perTreatment: {[id.single]: 2, [id.series]: 9}}), {single: f.SINGLE, series: f.SERIES});
-    assert.equal(engine.perWeek, 11);
-    const whole = n => '$' + Math.round(Math.abs(n)).toLocaleString('en-US');
-    await page.waitForFunction(text => document.getElementById('pf-hero').innerText.includes(text), whole(engine.profit));
-    const heroText = await page.locator('#pf-hero').innerText();
-    assert(heroText.includes(whole(engine.profit)), 'the hero shows the engine profit: ' + whole(engine.profit) + ' in ' + heroText);
-    assert.match(await page.locator('#pf-hero').innerText(), /At 11 patients \/ wk/i);
-    const seriesRow = engine.treatments.find(r => r.id === f.SERIES);
-    assert.equal(await page.locator('[data-month-for="' + f.SERIES + '"]').innerText(), whole(seriesRow.leavesMonth) + '/mo after supplies est. · 9 hrs/wk');
-    // A treatment at zero says so; nothing is saved to her plan.
-    await facial.fill('0');
-    assert.match(await page.locator('[data-month-for="' + f.SINGLE + '"]').innerText(), /Not booked this week/);
-    assert.equal(await page.locator('#pf-save').innerText(), 'Synced with My Menu ✓');
-    if (shots && width === 375) { await series.scrollIntoViewIfNeeded(); await page.screenshot({path: path.join(shots, 'profits-mix-375.png')}); }
+    await page.locator('[data-plan-month]').fill('2027-03');
+    await page.getByText('Edit working days',{exact:true}).click();
+    for(const day of [1,3,5]){
+      await page.locator('[data-workday="'+day+'"]').uncheck();
+      if(day!==5)await page.getByText('Edit working days',{exact:true}).click();
+    }
+    await page.locator('[data-id=day][data-cx=profitPeriod]').click();
+    const rows=page.locator('.pc-treatment');
+    for(const [i,n] of [[0,2],[1,1]]){
+      const row=rows.nth(i);
+      while(Number(await row.locator('output').innerText())!==n){
+        await row.getByRole('button',{name:Number(await row.locator('output').innerText())<n?/Increase/:/Decrease/}).click();
+      }
+    }
+    const headline=page.locator('#pf-month-result strong');
+    const summary=await headline.innerText();
+    assert.match(summary,/1,266/);
+    const shot=async period=>{
+      if(!shots||width!==375)return;
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+      await page.screenshot({path:path.join(shots,'profits-'+period+'.png')});
+    };
+    assert.match(await page.locator('#pc-recap').innerText(),/9 working days in March · 27 visits/);
+    await shot('day');
+    for(const [period,label] of [['week','4 / week'],['month','18 visits']]){
+      await page.locator('[data-cx=profitPeriod][data-id="'+period+'"]').click();
+      assert.equal(await rows.first().locator('[data-count-label]').innerText(),label);
+      assert.equal(await headline.innerText(),summary);
+      await shot(period);
+    }
+    assert.match(await page.locator('.pc-table').innerText(),/3,195/);
+    await rows.first().locator('summary').first().click();
+    await page.getByRole('slider',{name:'Signature facial visits per month'}).fill('19');
+    assert.match(await page.locator('.pc-table').innerText(),/28 visits/);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.deepEqual(errors, []);
   } finally { await page.close(); }
@@ -65,6 +79,6 @@ async function check(browser, width, f) {
   const f = await import('../fixtures/connected-lib.mjs');
   const browser = await chromium.launch({channel: process.env.PW_CHANNEL || 'chrome'});
   try {
-    for (const width of [320, 375, 1280]) { await check(browser, width, f); console.log(width + 'px: patients per treatment, the mix bar and the profit passed.'); }
+    for (const width of [320, 375, 1280]) { await check(browser, width, f); console.log(width + 'px: calendar periods and treatment counts passed.'); }
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

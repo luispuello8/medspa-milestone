@@ -88,7 +88,7 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       assert.match(await pfCard.innerText(), /Signature Facial/);
       assert.match(await pfCard.innerText(), /Leaves \$85\/visit est\./, 'the sourced skincare estimate until she gives her own');
       assert.equal(await page.locator('.pf-card').count(), 1);
-      assert(await page.locator('#pf-hero h2').evaluate(el => el.getBoundingClientRect().bottom <= innerHeight));
+      assert(await page.locator('#pf-month-result strong').evaluate(el => el.getBoundingClientRect().bottom <= innerHeight));
       // No founder costs yet. Save the full supply cost without leaving the treatment.
       assert.equal(await page.evaluate(()=>MMCompanionHost.guide().money.review.canReview),false);
       if (!liveStaging && width===320) {

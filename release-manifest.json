@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 111,
+      "date": "2026-12-06",
+      "by": "ChatGPT",
+      "title": "My Profits by working day, week and calendar month",
+      "review": "founder",
+      "engine": "1.8.19",
+      "guide": "2026-12-04.guide.33",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Plan a calendar month from the prices and costs in your menu. Select working days and adjust visits by day, week or month."
+      ],
+      "known": [
+        "Calendar inputs are session scenarios. Month-only visit changes apply to the selected month."
+      ],
+      "toTest": [
+        "Choose March 2027 and work Tuesdays and Thursdays. Set two Signature and one Hydro visit per workday. Switch to Month and check 18 and 9 visits."
+      ]
+    },
+    {
       "build": 110,
       "date": "2026-12-06",
       "by": "Claude",
