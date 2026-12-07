@@ -24,7 +24,7 @@
   ui.actions.todayChapter = id => {
     if (!launchIds.includes(id)) return;
     focusChapter(id);
-    ui.host.showTab('today',()=>{const road=document.querySelector('.fu-road');if(road)road.open=true;});
+    ui.host.showTab('today',()=>{const road=document.querySelector('[data-launch-journey]');if(road)road.open=true;});
     window.scrollTo?.(0, 0);
   };
   function browse(target, review = '') {

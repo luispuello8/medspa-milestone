@@ -1,0 +1,74 @@
+.ms-option-picker{display:grid;gap:4px;margin:10px 0;color:#49313b;font-weight:600}
+.ms-option-picker select{width:100%;min-height:44px;border:1px solid #cfbdaf;background:#fffbf6;color:#442b36;border-radius:9px;padding:6px 10px;font:inherit}
+.ms-compare,.ms-step-details{margin:0 16px 6px;color:#573647}
+.ms-compare summary,.ms-step-details summary,.fu-context summary{cursor:pointer;padding:9px 0;font-size:14px;font-weight:600}
+.ms-step-details{margin:4px 0}.ms-step-dates button{margin:3px}
+.fu-context p{overflow-wrap:anywhere}
+@media(max-width:759px){
+  .c-page:has(.ms-questions) .c-pad{padding:5px 16px 6px}
+  .c-page:has(.ms-questions) .c-pad h1,.rg-sheet h2,.cx-sheet:has(.ms-questions) h2{font-size:clamp(21px,5.6vw,25px);margin:4px 0 8px;line-height:1.12}
+  .c-page:has(.ms-questions) .c-eyebrow{margin:2px 0 5px}
+  .ms-questions{padding:9px 11px;margin:6px 0}
+  .ms-questions ol{margin-top:4px}.ms-questions li{margin:3px 0}
+  .ms-step-page .s-record{padding:8px 10px;margin:6px 0}
+  .ms-step-page .s-record h2{font-size:16px;margin:0}
+  .ms-step-page .s-field,.ms-step-page .s-field>span{margin:3px 0}
+  .ms-step-page textarea[name=note],.rg-sheet textarea{height:52px;min-height:44px}
+  .ms-step-page .wd-links,.ms-step-page .fu-controls{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:2px 0}
+  .ms-step-page .wd-links button{margin:0;min-height:44px}
+  .c-page:has(.ms-questions) .c-foot{background:var(--ivory);padding:6px 16px calc(6px + env(safe-area-inset-bottom))}
+  .ms-step-page .c-foot-links button,.c-page:has(.d-head) .c-foot-links button{min-height:44px;padding:4px 8px}
+  .c-page:has(.d-head) .c-field{margin:5px 0}
+  .rg-sheet{padding:0 12px 4px}.rg-sheet h2{padding-bottom:6px}
+  .rg-sheet ol,.rg-sheet h3,.rg-sheet p{margin:4px 0}
+  .rg-sheet li{padding:5px 0}.rg-sheet summary{padding:6px 0;cursor:pointer}
+  .rg-sheet footer{margin-top:3px;padding:5px 0;background:var(--ivory)}
+  .cx-sheet:has(.ms-questions) .cx-field{margin:4px 0}
+  .cx-sheet:has(.ms-questions) .cx-sheet-head{margin-bottom:4px}
+  .th-home{gap:8px;padding-top:calc(8px + env(safe-area-inset-top))}
+  .th-home .th-strip{gap:3px 8px}.th-home .th-strip .th-launch-date{min-height:28px}
+  .th-home .fu-card{padding:9px 12px}.th-home .fu-card h2{font-size:19px;overflow-wrap:anywhere}
+  .th-home .fu-card button{min-height:44px;margin:2px 3px 0 0;padding:5px 9px}
+  .th-home .fu-context summary{padding:4px 0}
+  .th-home .th-plan header,.th-home .th-next{padding:10px 12px}
+  .th-home .th-plan footer{padding:3px 12px}
+}
+.ms-pickers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ms-pickers label{min-width:0;align-content:start;display:grid;gap:4px;margin:4px 0;font:500 12px/1.3 system-ui;color:#66564b}
+.ms-pickers select{width:100%;min-width:0;min-height:44px;margin:0;padding:5px 7px;background:#fffaf4;color:#442633;border:1px solid #cfbdaf;border-radius:8px;font:600 14px/1.3 system-ui}
+@media(max-width:759px){
+  html[data-tab=milestone] .cx-tiles{gap:6px;margin-bottom:8px}
+  html[data-tab=milestone] .cx-tile img{height:42px}
+  html[data-tab=milestone] .cx-tiles .cx-tile{padding-bottom:6px}
+  html[data-tab=milestone] .cx-tiles .cx-tile strong{margin-top:4px}
+  html[data-tab=milestone] .cx-tiles .cx-tile small{margin-block:2px}
+}
+.ms-extra-fields{font-size:14px;color:#573647}.ms-extra-fields summary{padding:8px 0;cursor:pointer}
+.th-open-next{font:inherit;text-align:left;border:0;background:none;padding:4px 0;color:#54283b;min-height:44px}
+.th-ember img{width:18px;height:18px;vertical-align:middle}
+.ms-more-questions summary,.fu-other-actions summary,.d-head details summary{cursor:pointer;padding:6px 0;font-size:14px;color:#593447}
+.fu-other-actions{display:inline-block;margin-left:8px}.fu-other-actions[open]{display:block;margin-left:0}
+@media(max-width:759px) and (max-height:720px){
+  .th-home{gap:5px}.th-home .th-strip{gap:0 4px}
+  .th-home:has(.th-parallel){grid-template-columns:1fr 1fr}
+  .th-home:has(.th-parallel)>*{grid-column:1/-1}
+  .th-home:has(.th-parallel)>.fu-road:not([open]){grid-column:span 1}
+  .th-home>.fu-road summary{padding:8px;font-size:13px}
+  .th-home .th-parallel{padding:6px 10px}
+  .th-home .th-parallel .th-item small{display:none}
+  .th-home .th-plan:has(.th-row) .th-ember{margin:2px 10px;padding:4px}
+  .th-home .th-row{padding-block:0}.th-home .th-row .th-item{padding-block:4px}
+  .ms-step-page .c-pad.s-step,.c-page .c-pad.d-head{padding-top:0}
+  .ms-step-page .s-record{margin:4px 0;padding:4px 8px}
+  .ms-step-page .s-field{gap:0}.ms-step-page .s-field input,.ms-step-page textarea[name=note]{min-height:40px}
+  .ms-questions .rg-chips,.rg-sheet .rg-chips{margin:3px 0}
+  .rg-sheet .rg-chip,.ms-questions .rg-chip{min-height:28px}
+  .rg-sheet .rg-chip img,.ms-questions .rg-chip img{height:29px;width:29px}
+  .rg-sheet footer{padding:3px 0}.rg-sheet textarea{height:44px}
+  .c-page:has(.ms-questions) .c-foot{padding-block:3px calc(3px + env(safe-area-inset-bottom))}
+  .ms-step-page .c-foot-links button{min-height:32px}.ms-extra-fields summary,.ms-step-details summary{padding:6px 0}
+}
+
+.rg-follow{display:flex;align-items:center;flex-wrap:wrap;gap:4px}.rg-follow .fu-controls{margin:2px 0}
+.ms-jump{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;font-size:14px;font-weight:600}
+.ms-jump select{min-width:0;width:64%;min-height:44px;border:1px solid #cfbdaf;border-radius:8px;padding:6px 8px;background:#fffbf6;color:#432734;font:500 16px/1.3 system-ui}

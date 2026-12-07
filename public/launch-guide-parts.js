@@ -3152,7 +3152,7 @@
     /* 4. Ask the landlord your questions: only what is still open once the rent answer is in. */
     const rentDone = settled('step:space-included');
     const landlord = asks('step:space-landlord').filter(q => !(rentDone && q === 'What the rent includes'));
-    if (rentDone) landlord.push('Which parts of the rent quote still need written confirmation?');
+    if (rentDone) landlord.unshift('Which parts of the rent quote still need written confirmation?');
     if (hydro && !met('sink')) landlord.push('Can I add a sink for my hydro facial machine?');
     put('step:space-landlord', landlord, carried(['step:space-included']), 'Landlord’s answer');
 
@@ -3161,9 +3161,9 @@
 
     /* 6. Lease review: what the landlord agreed to, checked in writing. */
     const review = asks('step:space-review');
-    if (rentDone) review.push('Where does the lease record what the landlord agreed to include?');
-    if (rentDone && linens) review.push('Does the lease say whether laundry is included in the rent or billed separately?');
-    if (rentDone && hydro) review.push('Does the lease cover water for your hydro facial machine?');
+    if (rentDone) review.unshift('Where does the lease record what the landlord agreed to include?');
+    if (rentDone && linens) review.unshift('Does the lease say whether laundry is included in the rent or billed separately?');
+    if (rentDone && hydro) review.unshift('Does the lease cover water for your hydro facial machine?');
     put('step:space-review', review, carried(['step:space-included', 'step:space-landlord']), '');
 
     // The wording follows her choice of space: "suite" for a suite in a shared building.

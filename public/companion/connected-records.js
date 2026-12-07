@@ -57,11 +57,17 @@
     const common = habitCard({name:'Universal suite rules', habits:[{label:'Every practice', items:s.suiteHabits}]},s);
     const specific=s.services.map(card=>({...card, habits:card.habits.map(group=>({...group,items:group.items.filter(i=>!i.suite)})).filter(group=>group.items.length)})).filter(card=>card.habits.length);
     const habits = s.state === 'none' ? '<section class="cx-card cx-pick"><p>' + esc(s.pick) + '</p><button type="button" class="cx-button" data-cx="tab" data-id="services">Choose my services</button></section>' : specific.map(card => habitCard(card, s)).join('');
-    return '<div class="cx-note cx-safety-note">' + (kicker ? '<small>' + esc(kicker) + '</small>' : '') + '<p>' + esc(s.banner) + '</p></div><div class="cx-safety-grid">' +
+    const groups=[['Universal suite rules',s.suiteHabits],...specific.map(card=>[card.name,card.habits.flatMap(group=>group.items)]),[c.label,c.general.items.concat(c.services.items)]];
+    const jump='<label class="ms-jump"><span>Find a safety item</span><select data-safety-jump><option value="">Choose from your plan</option>'+groups.filter(([,items])=>items.length).map(([label,items])=>'<optgroup label="'+esc(label)+'">'+items.map(i=>'<option value="'+esc(i.id)+'">'+esc(i.title)+'</option>').join('')+'</optgroup>').join('')+'</select></label>';
+    return jump+'<div class="cx-note cx-safety-note">' + (kicker ? '<small>' + esc(kicker) + '</small>' : '') + '<p>' + esc(s.banner) + '</p></div><div class="cx-safety-grid">' +
       '<div class="cx-safety-part">' + part(1, s.habitsLabel) + common + habits + '</div>' +
       '<div class="cx-safety-part">' + part(2, c.label) + '<section class="cx-card cx-creds"><h3>' + esc(c.general.label) + '</h3>' + credentialRows(c.general.items, s) +
         (c.services.items.length ? '<h4>' + esc(c.services.label) + '</h4>' + credentialRows(c.services.items, s) : '') + board + '</section></div></div>';
   };
+  document.addEventListener('change',event=>{
+    if(!event.target.matches('[data-safety-jump]') || !event.target.value)return;
+    const id=event.target.value;event.target.value='';ui.actions.safetyItem(id);
+  });
   ui.actions.safetyItem = id => {
     const s = ui.guide().safety;
     const i = s.suiteHabits.concat(s.general.items).concat(...s.services.map(c => c.items)).find(x => x.id === id);

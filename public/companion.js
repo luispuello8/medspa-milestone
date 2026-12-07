@@ -538,10 +538,31 @@
         (many ? '<button type="button" class="d-arrow is-prev" aria-label="Previous option">' + CHEV + '</button><button type="button" class="d-arrow is-next" aria-label="Next option">' + CHEV + '</button>' : '') + '</div>' +
         '<footer class="c-foot"><button type="button" class="c-btn" data-choose></button><div class="c-foot-links"><button type="button" class="c-text" data-other>' + esc(d.otherLabel) + '</button><button type="button" class="c-text" data-act="close">Decide later</button></div>' +
         '<form class="c-other" hidden><label class="c-field"><span>What will you use? (optional)</span><input type="text" name="other" maxlength="80" autocomplete="off"></label><button type="submit" class="c-btn is-quiet">Use this</button></form></footer>', back);
+      const picker=document.createElement('label');
+      picker.className='ms-option-picker';
+      picker.innerHTML='<span>Your choice</span><select>'+d.options.map((o,i)=>'<option value="'+i+'">'+esc(o.label)+'</option>').join('')+'</select>';
+      const select=picker.querySelector('select');
+      const head=page.querySelector('.d-head');
+      const detailField=head.querySelector('[data-decision-detail]').closest('label');
+      head.insertBefore(picker,detailField);
+      const compare=document.createElement('details');
+      compare.className='ms-compare';
+      compare.innerHTML='<summary>Compare options</summary>';
+      page.insertBefore(compare,page.querySelector('.d-rail-wrap'));
+      for(const node of page.querySelectorAll('.d-pager,.d-rail-wrap'))compare.append(node);
+      const reason=head.querySelector('.c-reason,.c-lead');
+      if(reason)compare.insertBefore(reason,compare.children[1]);
+      if(!detailField.querySelector('input').required){
+        const notes=document.createElement('details');
+        notes.innerHTML='<summary>Add a decision note</summary>';
+        detailField.before(notes);notes.append(detailField);
+      }
+      compare.addEventListener('toggle',()=>{if(compare.open)go(active<0?startAt:active,false)});
+      select.onchange=()=>go(Number(select.value),false);
       var rail = page.querySelector('.d-rail'), opts = Array.prototype.slice.call(rail.children), cta = page.querySelector('[data-choose]'), dots = page.querySelectorAll('.d-dot'), hint = page.querySelector('.d-hint'), active = -1;
       var prev = page.querySelector('.d-arrow.is-prev'), next = page.querySelector('.d-arrow.is-next');
       function setActive(i) {
-        if (i === active) return; active = i;
+        if (i === active) return; active = i; select.value=String(i);
         opts.forEach(function (o, n) { o.classList.toggle('is-active', n === i); o.setAttribute('aria-checked', String(n === i)); });
         dots.forEach(function (x, n) { x.classList.toggle('is-on', n === i); });
         if (prev) { prev.disabled = i === 0; next.disabled = i === opts.length - 1; }
@@ -561,7 +582,7 @@
         go(startAt, false);
         if (hint && (ui.swiped || wide())) hint.classList.add('is-gone');
         // First time only: nudge the cards sideways once so the next option shows it can be reached.
-        if (many && !ui.swiped && !wide() && !reduce) { peeking = true; var home = rail.scrollLeft, to = startAt < opts.length - 1 ? 54 : -54; after(700, function () { rail.scrollTo({ left: home + to, behavior: 'smooth' }); after(520, function () { rail.scrollTo({ left: home, behavior: 'smooth' }); after(420, function () { peeking = false; }); }); }); }
+        if (compare.open && many && !ui.swiped && !wide() && !reduce) { peeking = true; var home = rail.scrollLeft, to = startAt < opts.length - 1 ? 54 : -54; after(700, function () { rail.scrollTo({ left: home + to, behavior: 'smooth' }); after(520, function () { rail.scrollTo({ left: home, behavior: 'smooth' }); after(420, function () { peeking = false; }); }); }); }
       });
       var budget=page.querySelector('[data-match-budget]');
       if(budget){
@@ -732,8 +753,42 @@
         (n && n.state !== 'open' && n.state !== 'waits' ? productStrip(n) : '') + msg + src + asks + view + rec + taskTools +
         (s.link ? '<a class="c-btn is-quiet s-link" href="' + esc(s.link) + '" target="_blank" rel="noopener noreferrer">' + esc(s.linkLabel) + OUT + '</a>' : '') +
         '<p class="s-then">' + (after2.length ? 'After this: ' + esc(after2[0].title) + (after2.length > 1 ? ', then ' + C.word(after2.length - 1).toLowerCase() + ' more' : '') + '.' : 'This is the last step before your ' + esc(a.name.toLowerCase()) + ' candle.') + '</p></div>' +
-        '<footer class="c-foot s-foot"><p class="s-hint" data-hint aria-live="polite"></p><button type="button" class="c-btn" data-finish>' + esc(finish) + '</button><div class="c-foot-links">' + (stage === 'quote' && as.message ? '<button type="button" class="c-text" data-wait>I sent it. Waiting for a reply</button>' : '') + '<button type="button" class="c-text" data-pause>Save and stop for now</button>' + (after2.length ? '<button type="button" class="c-text" data-skip>Do another step first</button>' : '') + '</div></footer>', back);
+        '<footer class="c-foot s-foot"><p class="s-hint" data-hint aria-live="polite"></p><button type="button" class="c-btn" data-finish>' + esc(finish) + '</button><div class="c-foot-links">' + (stage === 'quote' && as.message ? '<button type="button" class="c-text" data-wait>I sent it. Waiting for a reply</button>' : '') + '<button type="button" class="c-text" data-pause>Save and stop for now</button>' + (!singleStep && after2.length ? '<button type="button" class="c-text" data-skip>Do another step first</button>' : '') + '</div></footer>', back);
 
+      if(singleStep){
+        page.classList.add('ms-step-page');
+        const pad=page.querySelector('.s-step');
+        const extras=document.createElement('details');
+        extras.className='ms-step-details';
+        extras.innerHTML=msg?'<summary>Prepared message and instructions</summary>':'<summary>Instructions and resources</summary>';
+        for(const child of Array.from(pad.children)){
+          if(!child.matches('.c-eyebrow,h1,.ms-questions,.s-record,.wd-links'))extras.append(child);
+        }
+        if(as.view && !stage){
+          extras.querySelector('summary').textContent='Review '+(as.view==='spaces'?'your spaces':as.view==='owned'?'what you own':as.view==='tiers'?'available plans':'your items')+' and instructions';
+        }
+        if(['quote','order','receive'].includes(stage) && pad.querySelector('.s-record')){
+          const optional=document.createElement('details');
+          optional.className='ms-extra-fields';
+          optional.innerHTML='<summary>Reference and delivery details</summary>';
+          for(const field of pad.querySelectorAll('.s-record .s-field')){
+            if(field.querySelector('[name=name],[name=eta],[name=ref],[name=note]'))optional.append(field);
+          }
+          if(optional.children.length>1)pad.querySelector('.s-record').after(optional);
+          for(const record of pad.querySelectorAll('.s-record'))if(!record.querySelector('.s-field'))record.remove();
+        }
+        const tools=pad.querySelector('.wd-links');
+        if(tools){
+          const more=document.createElement('details');
+          more.className='ms-step-dates';
+          more.innerHTML='<summary>Dates and costs</summary>';
+          for(const action of tools.querySelectorAll('[data-cx="taskDate"],[data-cx="taskCalendar"],[data-cx="ledgerItem"]'))more.append(action);
+          if(more.children.length>1)extras.append(more);
+        }
+        const waiting=page.querySelector('[data-wait]');
+        if(waiting)extras.append(waiting);
+        if(extras.children.length>1)pad.append(extras);
+      }
       var btn = page.querySelector('[data-finish]'), hintEl = page.querySelector('[data-hint]'), ta = page.querySelector('.s-msg'), mail = page.querySelector('[data-mail]');
       function val(name) { var x = page.querySelector('[name="' + name + '"]'); return x ? x.value.trim() : ''; }
       function amt(name) { var v = val(name).replace(/[$,\s]/g, ''); return v !== '' && /^\d+(\.\d{1,2})?$/.test(v) ? Number(v) : null; }

@@ -53,8 +53,9 @@
       const open=pick(tile.items).filter(live),grouped=new Set(tile.groups.flatMap(gr=>gr.items));
       const groups=tile.groups.map(gr=>{const rows=pick(gr.items).filter(live);return rows.length?sub(gr.label)+rows.map(i=>row(i,g)).join(''):''}).join('');
       const rest=open.filter(i=>!grouped.has(i.id));
+      const jump=open.length?'<label class="ms-task-picker"><span>Open a task</span><select data-ms-task><option value="">Choose a task</option>'+open.map(i=>'<option value="'+esc(i.id)+'">'+esc(i.title)+'</option>').join('')+'</select></label>':'';
       const count=[tile.open?tile.open+' open':'',tile.waiting?tile.waiting+' waiting':''].filter(Boolean).join(' · ');
-      return '<section class="cx-card cx-list"><button type="button" class="cx-back" data-cx="tile" data-id="">← All recommended</button>'+select+
+      return '<section class="cx-card cx-list"><button type="button" class="cx-back" data-cx="tile" data-id="">← All recommended</button><div class="ms-pickers">'+select+jump+'</div>'+
         '<p>'+(open.length?esc(count)+' · Tap a row for details':tile.state==='empty'?'Your plan has no steps in this milestone yet.':'Every step in this milestone is done.')+'</p>'+
         groups+(groups&&rest.length?sub('Also in this milestone'):'')+rest.map(i=>row(i,g)).join('')+'</section>';
     }
@@ -64,12 +65,17 @@
         (recommendations.length>few.length?'<button type="button" class="cx-more" data-cx="more" aria-expanded="'+showAll+'">'+(showAll?'Show fewer steps':'Show all recommended steps')+'</button>':''):'<p>No steps to start right now.</p>')+
       (waiting.length?sub('Waiting for a response')+waiting.map(i=>row(i,g,{all:true})).join(''):'')+'</section>';
   }
+  function overviewPicker(g){
+    const options=items=>items.map(i=>'<option value="'+esc(i.id)+'">'+esc(i.title)+'</option>').join('');
+    const groups=g.tiles.map(t=>'<optgroup label="'+esc(t.label)+'">'+options(g.roadmap.items.filter(i=>i.tile===t.id && live(i)))+'</optgroup>').join('');
+    return '<label class="ms-jump"><span>Find a task</span><select data-ms-task><option value="">Choose from your plan</option><optgroup label="Opening plan">'+g.homeJourney.chapters.slice(0,3).map(c=>'<option value="chapter/'+esc(c.id)+'">'+esc(c.label)+'</option>').join('')+'</optgroup>'+groups+'</select></label>';
+  }
   const completed=g=>g.completedSteps.length?'<details class="cx-card cx-done"><summary>Completed &amp; credited steps'+(g.foundation.creditedCount?' ('+esc(g.foundation.creditedCount)+' from My Profile)':'')+'</summary>'+g.completedSteps.map(i=>row(i,g,{all:true})).join('')+'</details>':'';
   const quiet=(label,tab)=>'<button type="button" data-cx="tab" data-id="'+tab+'">'+esc(label)+'</button>';
   // No picture header here (the founder, December 3): a phone has little room, and the tab already says where she is.
   ui.screens.milestone=g=>ui.page('<h1>My Milestone</h1>'+ui.readiness(g)+
     '<div class="cx-segments"><button data-cx="pane" data-id="roadmap" aria-pressed="'+(pane==='roadmap')+'">Launch milestones</button><button data-cx="pane" data-id="safety" aria-pressed="'+(pane==='safety')+'">Service Safety</button></div>'+
-    (pane==='safety'?ui.safety(g):('<details class="cx-card"><summary>01–03 · Your opening plan</summary>'+g.homeJourney.chapters.slice(0,3).map(c=>button(c.n+' '+c.label+(c.state==='lit'?' ✓':''),'homeChapter',c.id)).join('')+'</details>')+(tileId?'':tiles(g))+followUps(g)+list(g)+completed(g))+'<div class="cx-quiet">'+quiet('Practice profile','practice')+quiet('Milestone journey','journey')+'</div>');
+    (pane==='safety'?ui.safety(g):(tileId?'':overviewPicker(g)+tiles(g))+followUps(g)+list(g)+completed(g))+'<div class="cx-quiet">'+quiet('Practice profile','practice')+quiet('Milestone journey','journey')+'</div>');
   /* The Launch Blueprint card. It sits on Today, as what her candles lead to. */
   ui.blueprintCard=g=>'<section class="cx-blueprint"><h2>Launch Blueprint</h2><p>'+(g.blueprint.ready?'Your current opening plan is ready.':'Your opening plan so far, including the details still to fill in.')+'</p>'+button('Preview my Blueprint','blueprint')+'</section>';
   ui.openLaunchTile = (id, after) => {
@@ -83,6 +89,12 @@
     if(target)target.focus({preventScroll:true});
   };
   document.addEventListener('change',event=>{
+    if(event.target.matches('[data-ms-task]') && event.target.value){
+      const id=event.target.value;event.target.value='';
+      if(id.startsWith('chapter/'))ui.actions.homeChapter(id.slice(8));
+      else window.MMWeekDesk.detail(ui.host,id);
+      return;
+    }
     if(!event.target.matches('[data-ms-chapter]'))return;
     tileId=event.target.value;showAll=false;ui.host.refresh();
     document.querySelector('[data-ms-chapter]')?.focus({preventScroll:true});

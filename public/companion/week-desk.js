@@ -37,18 +37,19 @@
   }
   function roomDetail(host, g, item, guide) {
     const esc=host.esc, write=host.canWrite(), pinned=item.week===g.desk.weekOf;
-    const chips=guide.picks.map(p=>'<span class="rg-chip">'+(p.image?.src?.startsWith('/images/')?'<img alt="" src="'+esc(p.image.src)+'">':'')+esc(p.name)+'</span>').join('');
+    const chips=guide.picks.slice(0,2).map(p=>'<span class="rg-chip">'+(p.image?.src?.startsWith('/images/')?'<img alt="" src="'+esc(p.image.src)+'">':'')+esc(p.name)+'</span>').join('');
     const links=Object.values(g.money.expenses).filter(l=>l.tasks?.includes(item.id) || (item.id==='step:space-included' && l.id==='cost:laundry'));
     const replies=g.roadmap.replyLog.filter(r=>r.id===item.id).map(r=>({label:'Reply · '+r.on,note:r.answer}));
-    const related=guide.related.concat(replies).map(r=>'<p><strong>'+esc(r.label)+'</strong><br>'+esc(r.note)+'</p>').join('');
+    const saved=guide.related.concat(replies);
+    const related=saved.map(r=>'<p><strong>'+esc(r.label)+'</strong><br>'+esc(r.note)+'</p>').join('');
     const live=open(item), canAct=write && live;
     const sheet=host.openSheet(item.title,'<section class="wd-sheet rg-sheet"><header><small>'+esc(item.tileLabel)+'</small><button type="button" data-act="close" aria-label="Close">×</button></header><h2>'+esc(item.title)+'</h2>'+
       (chips?'<p>For your opening menu</p><div class="rg-chips">'+chips+'</div>':'')+
-      (related?'<aside><h3>Already recorded</h3>'+related+'</aside>':'')+
-      '<h3>'+esc(guide.heading)+'</h3><ol>'+guide.questions.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol>'+
+      (related?'<details><summary>Already recorded · '+esc(saved[0].note.length>70?saved[0].note.slice(0,67)+'…':saved[0].note)+'</summary>'+related+'</details>':'')+
+      '<h3>'+esc(guide.heading)+'</h3>'+window.MMConnected.questionList(guide.questions,3)+
       '<label>'+esc(guide.noteLabel)+'<textarea maxlength="300" rows="2" '+(write?'':'readonly')+' placeholder="Add a note…">'+esc(guide.note)+'</textarea></label>'+
-      (item.id==='step:space-included' && write?'<button type="button" class="wd-button" data-cx="suiteTerms">Record suite terms</button>':'')+
-      window.MMConnected.callbackControl(item)+
+      '<div class="rg-follow">'+(item.id==='step:space-included' && write?'<button type="button" class="wd-button" data-cx="suiteTerms">Record suite terms</button>':'')+
+      window.MMConnected.callbackControl(item)+'</div>'+
       '<details><summary>Costs and task options</summary>'+links.map(l=>'<button class="wd-button" data-cx="ledgerItem" data-id="'+esc(l.id)+'">'+esc(l.label)+'</button>').join('')+
       (canAct?'<button class="wd-button" data-cx="taskDate" data-id="'+esc(item.id)+'">Set a due date</button>':'')+
       '<button class="wd-button" data-room-more>Open task details</button></details>'+
