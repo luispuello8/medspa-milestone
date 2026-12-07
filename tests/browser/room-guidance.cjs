@@ -36,9 +36,10 @@ async function check(browser, width, f) {
     const task=id=>page.locator('[data-act=week-item][data-v="'+id+'"]').first().click();
     await task(rent);
     const sheet=page.locator('.rg-sheet');
-    assert.match(await sheet.innerText(),/washer and dryer/);
+    assert.match(await sheet.innerText(),/Laundry for client towels/);
     assert.match(await sheet.innerText(),/hydro facial machine/);
     assert.equal(await sheet.locator('.rg-chip').count(),2);
+    await sheet.locator('.rq-more > summary').click(); // Sprint 2: the note is in the folded row
     await sheet.locator('textarea').fill('Washer and dryer included in rent.');
     if(shots && width===375) await page.screenshot({path:path.join(shots,'space-room-task.png')});
     await sheet.locator('[data-room-week]').click();

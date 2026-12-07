@@ -60,18 +60,19 @@ async function check(browser, width, f) {
     const task=id=>page.locator('[data-act=week-item][data-v="'+id+'"]').first().click();
     await task(rent);
     const sheet=page.locator('.rg-sheet');
-    assert.match(await sheet.innerText(),/washer and dryer/);
+    assert.match(await sheet.innerText(),/Laundry for client towels/);
     assert.match(await sheet.innerText(),/hydro facial machine/);
     assert.equal(await sheet.locator('.rg-chip').count(),2);
+    await sheet.locator('.rq-more > summary').click(); // Sprint 2: the note is in the folded row
     await sheet.locator('textarea').fill('Washer and dryer included in rent.');
-    await page.getByRole('button',{name:'Record suite terms'}).click();
+    { const more = page.locator('.c-layer.is-open .rq-more:not([open]) > summary'); if (await more.count()) await more.last().click(); } await page.getByRole('button',{name:'Record suite terms'}).click();
     await page.locator('[name=name]').last().fill('Suite A');
     await page.locator('[name=rent]').fill('1450');
     await page.locator('.fu-chips label').filter({hasText:'Included in rent'}).click();
     await page.getByRole('button',{name:'Use for opening'}).click();
     await page.getByRole('button',{name:'Use Suite A for opening'}).click();
     await task(rent);
-    await page.getByRole('button',{name:'Set follow-up',exact:true}).click();
+    { const more = page.locator('.c-layer.is-open .rq-more:not([open]) > summary'); if (await more.count()) await more.last().click(); } await page.getByRole('button',{name:'Set follow-up',exact:true}).click();
     await page.locator('[name=subject]').fill('Ask who pays for Suite A’s sink');
     await page.locator('[name=day]').fill(f.D);
     await page.getByRole('button',{name:'Save follow-up'}).click();

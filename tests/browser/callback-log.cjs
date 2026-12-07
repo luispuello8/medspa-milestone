@@ -119,7 +119,7 @@ async function twoSuites(browser, width, f, seen) {
     await page.nav('milestone');
     await page.locator('[data-cx=tile][data-id=space]').click();
     await page.task(INCLUDED);
-    await page.getByRole('button', {name: 'Record suite terms'}).click();
+    { const more = page.locator('.c-layer.is-open .rq-more:not([open]) > summary'); if (await more.count()) await more.last().click(); } await page.getByRole('button', {name: 'Record suite terms'}).click();
     await page.chip('suite', 'Suite B');
     await page.chip('laundry', 'Per load');
     await page.locator('[name=rate]').fill('3');
@@ -128,7 +128,7 @@ async function twoSuites(browser, width, f, seen) {
     await page.waitForTimeout(300);
     assert.equal((await page.g()).money.monthly.total, budget, 'a suite she is comparing leaves the budget alone');
     await page.task(INCLUDED);
-    await page.getByRole('button', {name: 'Record suite terms'}).click();
+    { const more = page.locator('.c-layer.is-open .rq-more:not([open]) > summary'); if (await more.count()) await more.last().click(); } await page.getByRole('button', {name: 'Record suite terms'}).click();
     await page.chip('suite', 'Suite B');
     await page.getByRole('button', {name: 'Use for opening'}).click();
     const preview = await page.locator('.fu-preview').innerText();
@@ -143,7 +143,7 @@ async function twoSuites(browser, width, f, seen) {
     assert.deepEqual([g.money.expenses['cost:laundry'].amount, g.money.expenses['cost:laundry'].note], [null, 'loads-needed']);
     // Her loads: now Money counts it, as hers, and names Suite B.
     await page.task(INCLUDED);
-    await page.getByRole('button', {name: 'Record suite terms'}).click();
+    { const more = page.locator('.c-layer.is-open .rq-more:not([open]) > summary'); if (await more.count()) await more.last().click(); } await page.getByRole('button', {name: 'Record suite terms'}).click();
     await page.locator('[name=loads]').fill('12');
     await page.getByRole('button', {name: 'Save terms'}).click();
     await page.waitForTimeout(300);
