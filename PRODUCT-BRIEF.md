@@ -2,7 +2,7 @@
 
 ## Money on first use
 
-A locked opening menu generates a provisional budget. Show the opening and monthly planning subtotals on the locked menu and in Money. Name the comparable item, source, date and missing costs. Keep personal quotes, receipts, explicit zero supplies and review status authoritative. Ember is the colored unlock target on a gray menu. Hide the companion cloud-save invitation during testing.
+A locked opening menu generates a provisional budget. Show opening and monthly planning subtotals in Money. The locked menu presents her treatments, optional add-ons and packages. Name the comparable item, source, date and missing costs. Keep personal quotes, receipts, explicit zero supplies and review status authoritative. Ember is the colored unlock target on a gray menu. Hide the companion cloud-save invitation during testing.
 
 ## First visit to Money
 
@@ -69,7 +69,7 @@ Where an option is something we can set up for her (email, domain, booking tools
 
 My Vision holds the founder’s service families, products and equipment. My Menu is where she creates and edits bookable treatments and add-ons. Each saved menu item appears in My Vision with its price, visit time and linked products. “Edit in My Menu” opens that item. Several treatments can be selected and priced together. A price suggested by the guide stays editable.
 
-On the first Vision save, Ember lights Candle 01 above the founder’s own picks. Price my first treatment opens her first opening family in the menu drawer. Saving that first priced treatment locks the opening menu. Its ready banner opens Profits. From a synced Profits view, the founder can start her first eligible Business step on Today. The button says when it also records a Money review. Revisions to Services show “Vision updated”.
+On the first Vision save, Ember lights Candle 01 above the founder’s own picks. Price my first treatment opens her first opening family in the menu drawer. She prices selected treatments inline and can add packages before review. Compatible skincare picks carry forward from Vision and a selected device can be offered as an optional enhancement. She explicitly locks the menu after review and lands on the finished branded menu. Money opens independently from navigation. See the [design and engine handoff](design/approved/vision-menu/README.md). From a synced Profits view, the founder can start her first eligible Business step on Today. The button says when it also records a Money review. Revisions to Services show “Vision updated”.
 
 ## Rules that do not change
 

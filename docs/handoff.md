@@ -1,5 +1,14 @@
 # Handoff log
 
+## Vision to finished menu · engine owner handoff
+
+Branch `chatgpt/vision-menu-engine-handoff` from `cfb07d5` (Build 110).
+The [branded reference and implementation criteria](../design/approved/vision-menu/README.md) record the founder’s new endpoint and replace the first-save lock and financial banner in this flow.
+The brief now describes explicit review and lock, followed by the finished menu.
+The seven static frames fit the 375 × 812 browser, and the desktop board fits 1280 px.
+Open for the MMGuide owner: implement the matched links, explicit lock timing and connected plan checks. Shared brief released for review.
+
+
 ## Build 110 · Claude: Profits sliders per treatment (engine 1.8.19)
 
 The founder, December 6: "profits needs mixed sliders for different features, we need amazing sliders for patients for hydro facial, microneedling etc and then profits, cuz then you get a true sense". E-78.
