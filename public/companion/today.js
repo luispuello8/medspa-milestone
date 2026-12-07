@@ -123,24 +123,26 @@
     flame:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#e8833a" d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg>'};
   function cardDeck(g,d){
     const cards=d.cards, n=cards.length;
-    if(!n)return schedule(g,null,true);
+    if(!n)return schedule(g,null,true)+emberNote(g,null);
     at=Math.max(0,Math.min(at,n-1));
-    const c=cards[at], status=statusOf(c);
+    const c=cards[at], status=c.status==='recommended' && !c.pick?'':statusOf(c);
     const arrows=n>1?'<button type="button" class="tc-arrow prev" data-cx="todaySlide" data-id="-1" aria-label="Previous card">‹</button><button type="button" class="tc-arrow next" data-cx="todaySlide" data-id="1" aria-label="Next card">›</button>':'';
     const swap=swappable(g,d).length?'<button type="button" class="tc-swap" data-cx="todaySwap" data-id="'+c.slot+'">'+ICON.swap+' Swap task</button>':'';
-    const done=flash&&flash.slot===c.slot?'<p class="tc-done" role="status"><span aria-hidden="true">✓</span> '+esc(flash.label)+' added to Today <button type="button" data-cx="todayUndo">Undo</button></p>':'';
+    const done=flash&&flash.slot===c.slot?'<p class="tc-done" role="status"><span aria-hidden="true">✓</span> '+esc(flash.label)+' added to Today <button type="button" data-cx="todayUndo">Undo</button>'+(flash.away?' <small>'+esc(awayText(flash.away))+'</small>':'')+'</p>':'';
     return '<section class="tc-deck" aria-label="Today’s tasks">'+arrows+'<article class="tc-card" data-ref="'+esc(c.ref)+'" data-slot="'+c.slot+'">'+
       '<header><span class="tc-pos">'+(c.slot+1)+' of '+n+'</span>'+(n>1?'<span class="tc-dots" aria-hidden="true">'+cards.map(x=>'<i'+(x.slot===c.slot?' class="on"':'')+'></i>').join('')+'</span>':'')+(status?'<span class="tc-status'+(c.pick?' is-pick':'')+'">'+esc(status)+'</span>':'')+swap+'</header>'+
       '<div class="tc-body"><div class="tc-text"><h2>'+esc(titleOf(c))+'</h2><p>'+esc(subOf(c,g))+'</p></div>'+photoOf(c)+'</div>'+
-      '<div class="tc-actions">'+actionsOf(c)+'</div>'+(c.kind==='callback'?'<details class="th-follow-options"><summary>More follow-up options</summary>'+ui.button('Followed up · Check back Monday','callbackNudge',c.key)+'<button type="button" class="wd-button" data-act="week-item" data-v="'+esc(c.id)+'">Open task</button></details>':'')+done+'</article></section>';
+      '<div class="tc-actions">'+actionsOf(c)+'</div>'+(c.kind==='callback'?'<details class="th-follow-options"><summary>More follow-up options</summary>'+ui.button('Followed up · Check back Monday','callbackNudge',c.key)+'<button type="button" class="wd-button" data-act="week-item" data-v="'+esc(c.id)+'">Open task</button></details>':'')+done+emberNote(g,c)+'</article></section>';
   }
   const EMBER='<img src="/images/ember/thoughtful.webp" alt="">';
   const said=(text,date)=>String(text||'').replace('{date}',()=>ui.date(date));
   // Ember's one sentence is about the card she is looking at (the engine writes it: G.todayEmber).
-  function emberLine(g,d){
-    const c=d.cards[at], line=c?ui.G.todayEmber(g,c):{text:''};
-    const text=flash&&flash.away?awayText(flash.away):said(line.text,line.date)||g.candleFocus.text||'';
-    return text?'<p class="th-ember-line">'+EMBER+'<span>'+esc(text)+'</span></p>':'';
+  function emberNote(g,card){
+    const line=card?ui.G.todayEmber(g,card):null;
+    const text=(line && said(line.text,line.date)) || g.candleFocus.text || '';
+    if(!text)return '';
+    const label=card?.kind==='task'?'Why this task?':'Ember’s note';
+    return '<details class="tc-ember-note"><summary>'+EMBER+esc(label)+'</summary><p>'+esc(text)+'</p></details>';
   }
   /* The three rows under the card. The engine gives each line (guide.today.shortcuts); each opens its place in one tap. */
   const row=(action,icon,title,text,tone)=>'<button type="button" class="tc-row'+(tone?' '+tone:'')+'" data-cx="'+action+'"><span class="tc-icon">'+ICON[icon]+'</span><span><strong>'+esc(title)+'</strong><small>'+esc(text)+'</small></span><span aria-hidden="true">›</span></button>';
@@ -358,9 +360,9 @@
     const tabs='<div class="th-periods" role="group" aria-label="Home">'+
       '<button type="button" data-cx="todayPeriod" data-id="today" aria-pressed="'+(period==='today')+'">Today</button>'+
       '<button type="button" data-cx="todayPeriod" data-id="journey" aria-pressed="'+(period==='journey')+'" aria-label="Candle Journey, '+j.lit+' of 7 candles lit">Journey <span class="th-lit">'+ICON.flame+j.lit+'/7</span></button></div>';
-    // The final layout: greeting, two tabs, Ember's sentence, one card, three rows, the week above the five tabs.
+    // The final layout: greeting, two tabs, one task card with its Ember note, three rows, the week above the five tabs.
     // The candle staircase lives inside the Candle Journey tab.
     return '<div class="th-home" data-view="'+period+'">'+statusStrip(g,greeting,tabs)+
-      (period==='journey'?'<div class="tj-journey" data-launch-journey>'+journey(g)+'</div>':emberLine(g,d)+cardDeck(g,d)+belowCards(g)+weekRow(g))+installTip(g)+'</div>';
+      (period==='journey'?'<div class="tj-journey" data-launch-journey>'+journey(g)+'</div>':cardDeck(g,d)+belowCards(g)+weekRow(g))+installTip(g)+'</div>';
   };
 })(window.MMConnected);

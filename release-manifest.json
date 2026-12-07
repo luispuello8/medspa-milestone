@@ -43,6 +43,25 @@
       ]
     },
     {
+      "build": 131,
+      "date": "2026-12-07",
+      "by": "ChatGPT",
+      "title": "A quieter Ember note inside each Today card",
+      "review": "founder",
+      "engine": "1.8.31",
+      "guide": "2026-12-07.guide.37",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Tap Why this task? under Open task to read Ember’s explanation. Delivery and follow-up cards have a note in the same place.",
+        "After swapping a card, the reminder about the previous task appears beside Undo."
+      ],
+      "known": [],
+      "toTest": [
+        "Open Today, expand the note on the featured task and collapse it again.",
+        "Move to another card to see its own note. Swap a card and check the confirmation."
+      ]
+    },
+    {
       "build": 130,
       "date": "2026-12-07",
       "by": "ChatGPT",

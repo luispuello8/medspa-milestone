@@ -1,5 +1,5 @@
 // Build 121: Today in its final layout (the founder's picture and calendar addendum, December 7).
-//  1. The order on a phone: Today | Journey n/7, greeting and launch date, Ember's sentence, one card,
+//  1. The order on a phone: Today | Journey n/7, greeting and launch date, the task card and its optional Ember note,
 //     three rows (Opening essentials, My suppliers, Service Safety), the week with View week. No This Week or
 //     This Month tab, no staircase on the Today tab.
 //  2. The calendar acceptance check: Ruby swaps her Suite B follow-up off Today, taps its day, still finds it,
@@ -77,9 +77,16 @@ async function layout(browser, width, f, seen) {
     assert.match(await page.text(home.locator('h1')), /^Good (morning|afternoon|evening), Ruby$/);
     assert.match(await page.text(home.locator('.th-date-line')), /^\w{3}, \w{3} \d+ • Launch \w{3} \d+$/);
     // The order down the page.
-    const tops = await page.evaluate(() => ['.th-mast .th-periods', '.th-strip h1', '.th-ember-line', '.tc-card', '.tc-rows', '.th-calendar'].map(s => { const el = document.querySelector('.th-home ' + s); return el ? Math.round(el.getBoundingClientRect().top + scrollY) : -1; }));
+    const tops = await page.evaluate(() => ['.th-mast .th-periods', '.th-strip h1', '.tc-card', '.tc-ember-note summary', '.tc-rows', '.th-calendar'].map(s => { const el = document.querySelector('.th-home ' + s); return el ? Math.round(el.getBoundingClientRect().top + scrollY) : -1; }));
     assert.ok(tops.every(y => y >= 0), 'every block is on the page: ' + tops);
     assert.deepEqual(tops, tops.slice().sort((a, b) => a - b), 'in the approved order: ' + tops);
+    const note=home.locator('.tc-ember-note');
+    assert.equal(await note.locator('p').isVisible(),false);
+    await note.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await note.locator('p').isVisible(),true);
+    await page.keyboard.press('Space');
+    assert.equal(await note.locator('p').isVisible(),false);
     // Two tabs, and the retired ones are gone.
     const tabs = page.locator('.th-periods [data-cx=todayPeriod]');
     assert.equal(await tabs.count(), 2);
@@ -107,7 +114,7 @@ async function layout(browser, width, f, seen) {
     assert.equal(await page.locator('.fu-week button.current').count(), 1);
     assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.th-home')).backgroundColor), 'rgb(250, 245, 240)', 'the warm cream page');
     // The week strip clears the five tabs once she scrolls to it.
-    await page.locator('.fu-week').scrollIntoViewIfNeeded();
+    await page.locator('.fu-week').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
     const strip = await page.locator('.fu-week').boundingBox(), nav = await page.locator('.c-nav').boundingBox();
     if (width < 760) assert.ok(strip.y + strip.height <= nav.y + 1, 'the week strip clears the bottom tabs');
     await page.noOverflow();

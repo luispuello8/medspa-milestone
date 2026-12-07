@@ -76,7 +76,8 @@ async function swapWalk(browser, width, f, seen) {
     assert.match(card, /Check Circadia delivery/);
     assert.match(card, /Mark received/); assert.match(card, /Still waiting/);
     await page.aboveNav(page.locator('.tc-actions'));
-    assert.match(await page.text(page.locator('.th-ember-line')), /unbox your Circadia order/, 'Ember speaks about the card she is looking at (Build 121)');
+    await page.card().locator('.tc-ember-note summary').click();
+    assert.match(await page.text(page.card().locator('.tc-ember-note p')), /unbox your Circadia order/, 'Ember speaks about the card she is looking at (Build 121)');
     await page.noOverflow();
     say('Before: ' + card);
     if (shots && width === 375) await page.screenshot({path: path.join(shots, 'today-swap-1-before-375.png')});
@@ -106,7 +107,7 @@ async function swapWalk(browser, width, f, seen) {
     assert.match(card, /Suite B/);
     assert.match(card, /Open questions/);
     assert.match(card, /Suite B added to Today Undo/);
-    assert.match(await page.text(page.locator('.th-ember-line')), /Your Circadia delivery is still on the calendar/);
+    assert.match(await page.text(page.card().locator('.tc-done small')), /Your Circadia delivery is still on the calendar/);
     await page.locator('[data-cx=todayUndo]').click();
     await page.waitForTimeout(200);
     assert.match(await page.text(page.card()), /Check Circadia delivery/, 'Undo puts the delivery back in slot 2');
@@ -117,7 +118,7 @@ async function swapWalk(browser, width, f, seen) {
     await page.locator('.c-layer.is-open .tc-option').filter({hasText: 'Suite B'}).filter({hasText: 'Ask what the rent includes'}).click();
     await page.waitForTimeout(350);
     await page.aboveNav(page.locator('.tc-actions'));
-    say('After: ' + (await page.text(page.card())) + ' · Ember: ' + (await page.text(page.locator('.th-ember-line'))));
+    say('After: ' + (await page.text(page.card())) + ' · Ember: ' + (await page.text(page.card().locator('.tc-done small'))));
     if (shots && width === 375) await page.screenshot({path: path.join(shots, 'today-swap-3-after-375.png')});
     const after = await page.g();
     assert.equal(after.homeJourney.readiness, before.homeJourney.readiness, 'readiness');
@@ -160,8 +161,7 @@ async function homeDrawers(browser,width,f) {
   const shot=async name=>{if(shots)await page.screenshot({path:path.join(shots,name+'-'+width+'.png')});};
   try {
     await page.locator('[data-cx=todaySafety]').click();
-    // Build 129: the drawer leads with the overview; the sealing line is inside "Today's safety checks".
-    await top().locator('details.task-service > summary',{hasText:'safety checks'}).click();
+    await top().locator('summary').filter({hasText:/today.s safety checks/i}).click();
     assert.match(await top().innerText(),/Seal My Menu/);await close();
     await page.locator('nav [data-v=myMenu]').click();
     await page.locator('[data-tm="menu-done"],[data-v-action="menu-done"]').last().click();
@@ -170,7 +170,7 @@ async function homeDrawers(browser,width,f) {
     await page.reload();await page.locator('nav [data-v=today]').click();await page.toSlot(2);
     await shot('today');await page.locator('[data-cx=todaySafety]').click();
     assert(!/sharps|needle/i.test(await top().innerText()));
-    await top().locator('details.task-service > summary',{hasText:'safety checks'}).click();
+    await top().locator('summary').filter({hasText:/today.s safety checks/i}).click();
     await top().locator('[data-cx=todayRule]').first().click();await close();
     await page.locator('[data-cx=todayWeek]').click();
     assert.equal(await top().locator('h3').count(),8);
@@ -207,9 +207,8 @@ async function homeDrawers(browser,width,f) {
     await page.locator('[data-v-action="menu-done"]').last().click();await page.waitForTimeout(350);
     await page.reload();await page.locator('nav [data-v=today]').click();
     await page.locator('[data-cx=todaySafety]').click();
-    // Build 129: the drawer groups its records by treatment in folds, so read the whole drawer, folded parts too.
-    const drawer=await top().evaluate(el=>el.textContent);
-    assert.match(drawer,/sharps/i);assert(!/syringe/i.test(drawer));
+    await top().locator('summary').filter({hasText:/today.s safety checks/i}).click();
+    assert.match(await top().innerText(),/sharps/i);assert(!/syringe/i.test(await top().innerText()));
     assert.deepEqual(page.errors,[]);
   } finally {await page.close();}
 }
@@ -238,14 +237,13 @@ async function addFromMilestone(browser, width, f) {
     await page.locator('nav [data-v=milestone]').click();
     await page.locator('[data-cx=tile][data-id=business]').click();
     await page.locator('[data-act=week-item][data-v="step:biz-name"]').first().click();
-    // Build 129: the step opens its task sheet first; Add to Today is under Task options.
-    await page.locator('.c-layer.is-open [data-task-options]').last().click();
+    await page.locator('.c-layer.is-open').last().getByRole('button',{name:'Task options'}).click();
     await page.locator('.c-layer.is-open [data-cx=todayAdd]').last().click();
     const sheet = page.locator('.c-layer.is-open').last();
     assert.match(await page.text(sheet), /Replace which card?/);
     await sheet.locator('.tc-option[data-slot="2"]').click();
     await page.waitForTimeout(350);
-    for (let n = 0; n < 4 && await page.locator('.c-layer.is-open button[data-act=close]').count(); n++) { await page.locator('.c-layer.is-open button[data-act=close]').last().click(); await page.waitForTimeout(250); }
+    while(await page.locator('.c-layer.is-open').count()){await page.keyboard.press('Escape');await page.waitForTimeout(350);}
     await page.locator('nav [data-v=today]').click();
     await page.toSlot(3);
     const card = await page.text(page.card());
