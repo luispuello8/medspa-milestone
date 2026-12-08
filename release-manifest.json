@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 143,
+      "date": "2026-12-07",
+      "by": "ChatGPT",
+      "title": "Service Safety on warm linen",
+      "review": "founder",
+      "engine": "1.8.36",
+      "guide": "2026-12-07.guide.39",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "The next safety step opens on a floating card, with its source in a sage footer. The three reference sections share one sheet."
+      ],
+      "known": [
+        "Daily checks apply to the selected day."
+      ],
+      "toTest": [
+        "Open Service Safety from Today. Mark a daily check, reopen the sheet and find that check under Today’s safety checks. Open the records and guide rows."
+      ]
+    },
+    {
       "build": 142,
       "date": "2026-12-07",
       "by": "Claude",

@@ -2253,3 +2253,8 @@ Validation: all 780 unit tests passed. Guide, parts and release checks passed. C
 | Qty to confirm | `quantity` stays in the record | Take it off the row as drawn. Do not ask for it on the one-tap path. |
 
 **Proof.** All 780 unit tests pass, and the guide, parts and release checks pass. `today-swap` at 320, 375 and 1280, `today-final` at 320, 375 and 1280, `unified-launch` at 375 and 1280. The acceptance walk is 24 of 26, the same two follow-up items as before.
+
+### Build 143 | Service Safety visual review
+
+Based on integrated Build 142 at `2d59dab`. The sheet opened by Today now uses the floating card, plum action, sage shield and source band. The three existing reference folds share one bento list in both Safety entry points. The Safety engine and its copy are unchanged.
+All 780 unit tests, guide and release checks passed. Chrome verified the daily check advances, persists and can be reversed at 320, 390 and 1280 px. Task-safety-money and milestone-answers also passed on phone and desktop.

@@ -184,10 +184,10 @@
     const canEdit = ui.host.canWrite();
     const left = (n, one, many) => (n + ' ' + (n === 1 ? one : many)).replace(/ /g,'\u00a0'); // the count wraps as one piece
     function card(label, title, lead, note = '', action = '', source = '') {
-      return '<section class="le-next ss-focus" aria-label="Your next safety step">'+(label?'<p class="mt-kicker">'+esc(label)+'</p>':'')+'<h2>'+esc(title)+'</h2>'+
+      return '<section class="le-next ss-focus fl-card fl-hero" aria-label="Your next safety step">'+(label?'<p class="mt-kicker"><span class="fl-medallion fl-sage" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 3v5c0 4.6-3 8.2-8 10-5-1.8-8-5.4-8-10V6z"/><path d="m8.5 12 2.4 2.4 4.6-5"/></svg></span>'+esc(label)+'</p>':'')+'<h2>'+esc(title)+'</h2>'+
         (lead?'<p class="mt-lead">'+esc(lead)+'</p>':'')+(note?'<p class="mt-meta">'+esc(note)+'</p>':'')+action+source+'</section>';
     }
-    if (binder.locked) return card('Your next safety step','Finish your opening menu','Seal My Menu to see safety checks for the treatments you chose.','',button('Open My Menu','safetyMenu','','primary'));
+    if (binder.locked) return card('Your next safety step','Finish your opening menu','Seal My Menu to see safety checks for the treatments you chose.','',button('Open My Menu','safetyMenu','','primary fl-primary'));
     const services = new Set(g.vision.offerings.filter(o=>o.kind!=='bundle' && o.status==='ready' && !o.missing).map(o=>o.service));
     const questions = [];
     for (const record of g.safety.credentials.services.items) {
@@ -197,12 +197,12 @@
     if (questions.length) {
       const {question,record} = questions[0];
       return card('Your next safety step',question.text,'',record.title+' · '+left(questions.length,'question left','questions left'),
-        canEdit?button('Answer this question','milestoneAnswer',question.key,'primary'):'');
+        canEdit?button('Answer this question','milestoneAnswer',question.key,'primary fl-primary'):'');
     }
     const open = binder.rules.filter(rule=>!rule.checked), next = open[0];
     if (next) return card('Your next safety step',next.title,next.note,left(open.length,'check left today','checks left today'),
-      canEdit?button('Mark checked today','todayRule',next.id,'primary'):'',
-      next.source?.url?'<p class="mt-meta ss-source">Source: '+ui.link(next.source.url,next.source.label)+'</p>':'');
+      canEdit?button('Mark checked today','todayRule',next.id,'primary fl-primary'):'',
+      next.source?.url?'<p class="mt-meta ss-source fl-band fl-sage">Source: '+ui.link(next.source.url,next.source.label)+'</p>':'');
     if (binder.rules.length) return card('Done for today','Today’s menu checks are recorded','You can review or change a check below.');
     return card('','No published checks match this menu yet','Your saved practice records are available below.');
   }
@@ -220,10 +220,10 @@
           '<button type="button" data-cx="todayRule" data-id="'+esc(r.id)+'" aria-pressed="'+r.checked+'">'+(r.checked?'✓ ':'')+esc(r.title)+'</button>'+
           '<details><summary>Details and source</summary><p>'+esc(r.note)+'</p>'+ui.link(r.source?.url,r.source?.label)+'</details></div>').join('')+'</section>';
       }).join('') || '<p>No published checks match this menu yet.</p>';
-    return safetyFocus(g)+reminders+
+    return '<div class="ss-workspace">'+safetyFocus(g)+reminders+'<div class="ss-sections fl-card fl-bento">'+
       '<details class="task-service" data-safety-section="checks"><summary>Today’s safety checks</summary>'+checks+'</details>'+
       '<details class="task-service" data-safety-section="records"><summary>Practice records and notes</summary>'+ui.safetyOverview(g)+'</details>'+
-      '<details class="task-service oi-safety-guide" data-safety-section="guide"><summary>Full safety guide</summary>'+ui.safety(g)+'</details>';
+      '<details class="task-service oi-safety-guide" data-safety-section="guide"><summary>Full safety guide</summary>'+ui.safety(g)+'</details></div></div>';
   };
   ui.actions.todaySafety=()=>{
     const sheet=ui.sheet('Service Safety','<div class="td-content"></div>');sheet.dataset.homeList='';
