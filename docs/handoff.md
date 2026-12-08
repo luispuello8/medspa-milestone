@@ -2331,3 +2331,30 @@ The sample plan has 38 tasks, not 43. The count changes with her plan (the advis
 4. Claude: check Round 1 against the simplicity rules, publish, and walk it in both phone engines.
 
 After that: Choose (9 tasks), then Do and confirm with Keep on file (15), then Have or need (6). Friday December 11 is the full walk and Lu's phone review.
+
+### Claude | Review of the six room estimates (Research PR 94)
+
+Read `design/research/task-sheet-room-estimates-2026-12-07.json` on the evening of December 7. Nothing is published yet. Round 1 (Ask and wait) does not use these figures, so nothing here holds it up.
+
+**What I could confirm, row by row.**
+
+| Row | Draft | What I found | Ready to publish |
+| --- | --- | --- | --- |
+| Closed storage, IKEA BAGGEBO | $34.99 | Read the page today. It shows $34.99 and in stock. | Yes |
+| Practitioner stool, MMV-067 | $79 | The site refused my reader today (429). Our audit of November 30 saw $79 on the same page. | Yes, with the check date November 30 unless you can attach what you saw today |
+| Task lighting, MMV-065 | $139 | Same site, refused today. Our audit of November 30 saw $139 on the same page. | Yes, same condition |
+| Storage trolley | $79 at SalonAct | SalonAct refused my reader (429). Our record MMV-070 points to a Spa & Equipment page, seen at $79 on November 30. | Not as written. Either keep MMV-070 as it stands, or send a capture of the SalonAct page |
+| Linens and covers, Earthlite | $29.99 | The site refused my reader (405). | Not yet. Needs a capture of what the page showed |
+| Speaker, JBL Go 4 | $49.95 at The Home Depot | That site refuses automated reading, and I do not go around a refusal. | Not yet. Needs a capture, or a source I can read |
+
+A capture means the price as the page showed it, the date, and the words around it (the unit and "regular price"). A screenshot in the PR is enough.
+
+**Three things about the figures themselves.**
+
+1. Linens: one three-piece set is not what a room opens with. The row is fine as "one set, est." as long as the unit shows beside it. Please keep "one fitted sheet, flat sheet and face cushion cover" in the published unit.
+2. Storage: the note about locking storage is right. It stays a note in research. The row itself just says "est.".
+3. Your third publication note is right and I will hold to it: a dollar amount comes off To open only when To open actually fell by that amount. Otherwise the line reads "Off your list to buy".
+
+**What it takes on my side.** The speaker reads its estimate from the library by kind, so publishing its record is enough. The other five are tied to a room need, and the list shows the estimate that need carries in Money (`engine/parts/inventory.js`). Those needs carry none today, so I will connect them to the published records after the `sheet` part. It adds no saved data: the estimate is read from the library, labelled "est.", and her own figure replaces it.
+
+**Order.** Build 144 is the `sheet` part. The room estimates follow as their own build once the three open rows have a capture, in time for the Have or need round.
