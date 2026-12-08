@@ -1,0 +1,44 @@
+/* The same safety content opens in Today's sheet and the milestone pane. */
+#layers [data-safety-sheet] .c-panel {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-whisper);
+  box-shadow: var(--shadow-hero);
+}
+#layers [data-safety-sheet] .cx-sheet-head { margin: 0 0 16px; }
+#layers [data-safety-sheet] .cx-sheet-head h2 {
+  color: var(--ink-primary); font: 600 32px/1.08 var(--font-display);
+}
+#layers [data-safety-sheet] .cx-close {
+  display: grid; place-items: center; padding: 0; line-height: 1;
+  color: var(--plum-primary); background: var(--surface-card);
+  border: 1px solid var(--border-whisper); width: 44px; height: 44px;
+}
+.ss-workspace { font: 400 15px/1.5 var(--font-ui); color: var(--ink-primary); }
+.ss-workspace .ss-focus { --step-pad: clamp(16px,4vw,24px); margin: 0 0 16px; padding: var(--step-pad); }
+.ss-workspace .ss-focus .mt-kicker {
+  display: flex; align-items: center; gap: 10px; color: var(--ink-sage);
+  font: 700 11px/1.35 var(--font-ui); letter-spacing: .08em; text-transform: uppercase;
+}
+.ss-workspace .ss-focus h2 {
+  color: var(--ink-primary); font: 600 clamp(26px,6vw,32px)/1.08 var(--font-display);
+  margin: 12px 0 10px; text-wrap: pretty;
+}
+.ss-workspace .ss-focus .mt-lead { color: var(--ink-primary); font: 400 15px/1.55 var(--font-ui); }
+.ss-workspace .ss-focus .mt-meta { color: var(--ink-muted); font: 500 13px/1.5 var(--font-ui); }
+.ss-workspace .ss-focus .fl-primary { width: 100%; min-height: 48px; margin-top: 16px; }
+.ss-workspace .ss-focus .ss-source {
+  margin: 16px calc(-1 * var(--step-pad)) calc(-1 * var(--step-pad));
+  padding: 11px var(--step-pad); overflow-wrap: anywhere;
+}
+.ss-workspace .ss-source a { color: var(--ink-sage); text-underline-offset: .16em; }
+:is(#layers,#app) .ss-sections > details { min-width: 0; padding: 0 16px; }
+.ss-sections > details > summary { color: var(--ink-primary); font: 650 15px/1.35 var(--font-ui); min-height: 58px; }
+.ss-sections > details > summary::after { color: var(--ink-sage); }
+:is(#layers,#app) .ss-sections > details[open] { padding-bottom: 16px; }
+.ss-workspace .ss-sections :is(h2,h3,h4,strong,button,summary,small) { font-family: var(--font-ui); }
+.ss-workspace .ss-sections :is(.oi-group,.task-record,.cx-card,.cx-note) {
+  background: transparent; box-shadow: none; border-color: var(--border-whisper);
+}
+.ss-workspace .ss-sections .oi-rule button[aria-pressed=true] { background: var(--tint-sage); color: var(--ink-sage); }
+.ss-workspace :focus-visible { outline: 2px solid var(--plum-primary); outline-offset: -2px; }
+
