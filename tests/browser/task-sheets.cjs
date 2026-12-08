@@ -1,4 +1,4 @@
-// Every task that has its own sheet, opened on a phone (Builds 146 to 148: Ask and wait, Choose, Do and confirm, Keep on file).
+// All five task sheet kinds, including the two conditional treatment bed paths.
 // For each one: it opens as one sheet with its own title, nothing spills sideways, every control is big enough for a
 // thumb, one tap is saved and read back through the engine, Undo takes it back, and the sheet closes.
 // Like the acceptance walk it reports every sheet PASS or FAIL and exits 1 when any failed.
@@ -13,14 +13,15 @@ const assets = path.resolve(__dirname, '../../public');
 const live = process.env.MM_TEST_STAGING === '1';
 const engine = process.env.ENGINE === 'webkit' ? 'webkit' : 'chromium';
 const shots = process.env.SHOTS || '';
-const KINDS = ['wait', 'choose', 'confirm', 'file'];
+const KINDS = ['wait', 'choose', 'confirm', 'file', 'own'];
+const width = Number(process.env.VIEWPORT_WIDTH || 375);
 
 // The acceptance founder: two treatments, two suites to compare, a skincare order on its way.
 function founder(f) {
   const {G, K, D} = f;
   let p = f.vision();
   for (const [name, visit, amount] of [['Signature facial', 'signature', 95], ['Hydro facial', 'hydro', 165]])
-    p = G.setOffering(p, K, {name, service: 'skin', kind: 'treatment', approaches: ['hands-on'], visit: 'trt:' + visit, minutes: 60, amount, status: 'ready'}, D);
+    p = G.setOffering(p, K, {name, service: 'skin', kind: 'treatment', approaches: ['hands-on'], visit: 'trt:' + visit, uses: [f.CLEANSER, f.MASK], minutes: 60, amount, status: 'ready'}, D);
   p = G.setSpace(p, 's1', {name: 'Suite A', rent: 1450});
   p = G.setSpace(p, 's2', {name: 'Suite B', rent: 1300, contact: 'Maria'});
   p = G.setBuy(p, K, 'skincare', {status: 'ordered', product: 'MMV-036', orderedOn: '2026-11-30', eta: D}, D);
@@ -32,7 +33,7 @@ function founder(f) {
   const browser = engine === 'webkit' ? await pw.webkit.launch() : await pw.chromium.launch({channel: process.env.PW_CHANNEL || undefined});
   const context = await browser.newContext(engine === 'webkit'
     ? {...pw.devices['iPhone 13'], reducedMotion: 'reduce'}
-    : {viewport: {width: 375, height: 812}, hasTouch: true, deviceScaleFactor: shots ? 2 : 1, reducedMotion: 'reduce'});
+    : {viewport: {width, height: 812}, hasTouch: width < 700, deviceScaleFactor: shots ? 2 : 1, reducedMotion: 'reduce'});
   const page = await context.newPage();
   const errors = [], results = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -41,11 +42,11 @@ function founder(f) {
   const task = id => page.evaluate(id => MMCompanionHost.guide().sheet.tasks[id], id);
   const layer = page.locator('.task-contract-sheet.is-open');
   const settle = () => page.waitForTimeout(live ? 350 : 150);
-  const seed = async () => {
+  const seed = async (plan = founder(f)) => {
     await page.evaluate(({plan, answers}) => {
       const key = 'mm-companion-sample-v2', sample = JSON.parse(localStorage.getItem(key));
       localStorage.setItem(key, JSON.stringify({...sample, firstName: 'Ruby', guide: plan, answers}));
-    }, {plan: founder(f), answers: f.A({owned: ['linens']})});
+    }, {plan, answers: f.A({owned: ['linens']})});
     await page.reload();
     await page.locator('nav [data-v=today]').click();
     await page.waitForFunction(() => window.MMCompanionHost && MMCompanionHost.guide().sheet);
@@ -68,9 +69,22 @@ function founder(f) {
     assert.ok(mine.length >= 30, 'the sample plan has its sheets (' + mine.length + ')');
     for (const kind of KINDS) assert.ok(mine.some(s => s.kind === kind), 'a ' + kind + ' sheet is in the sample plan');
 
-    for (const {id, kind, title} of mine) {
+    for (const [id, choice] of [['step:bed-own', 'owned'], ['step:bed-receive', 'manual']]) {
+      const plan = f.G.choose(founder(f), f.K, 'dec:bed', choice, f.D);
+      const sheet = f.guide(plan).sheet.tasks[id];
+      mine.push({id, kind:sheet.kind, title:sheet.title, plan});
+      if (choice === 'manual') {
+        let ordered = plan;
+        for (const step of ['step:bed-check', 'step:bed-order'])
+          ordered = f.G.sheetSave(ordered, f.K, f.guide(ordered), step, {answer:'yes', fields:{amount:520}}, f.D);
+        assert.ok(f.guide(ordered).sheet.tasks[id].views[''].rows.length);
+        mine.push({id, kind:sheet.kind, title:sheet.title, plan:ordered});
+      }
+    }
+    for (const {id, kind, title, plan} of mine) {
       let dirty = false;
       try {
+        if (plan) await seed(plan);
         await page.evaluate(id => MMCompanionHost.openWeekItem(id), id);
         await layer.waitFor();
         assert.equal(await page.locator('.c-layer.is-open').count(), 1, 'one sheet, nothing stacked');
@@ -85,7 +99,68 @@ function founder(f) {
         if (shots) { await settle(); await page.screenshot({path: path.join(shots, 'sheet-' + engine + '-' + id.replace(/[^a-z0-9]+/gi, '-') + '.png')}); }
         const s = await task(id);
         let note = 'opens and closes';
-        if (kind === 'wait' || kind === 'file') {
+        if (kind === 'own') {
+          const current = async () => (await task(id)).views[s.target];
+          const view = await current();
+          assert.equal(await layer.locator('[data-own-row]').count(), view.rows.length);
+          assert.ok(await layer.locator('.ts-label').evaluateAll((labels, count) => labels.some(label => label.textContent === count), view.count), 'the count matches the current list');
+          assert.equal(await layer.locator('footer .primary').innerText(), s.primary.label);
+          const r = view.rows.find(r => r.tap && !r.on) || view.rows.find(r => r.tap);
+          if (r) {
+            const item = layer.locator('[data-own-row="' + r.id + '"]');
+            const toggle = item.locator('[data-ts=row]');
+            await toggle.click();
+            assert.equal((await current()).rows.find(x => x.id === r.id).on, !r.on);
+            if (s.list === 'tour') {
+              const other = s.suites.find(x => x.id !== s.target);
+              const before = s.views[other.id].rows.find(x => x.id === r.id).on;
+              const share = layer.locator('[data-field=share]');
+              await layer.locator('[data-fold=share] summary').click();
+              await share.fill('Tuesday afternoons');
+              await layer.locator('[data-ts=target][data-value="' + other.id + '"]').click();
+              assert.equal(await toggle.getAttribute('aria-pressed'), String(before));
+              assert.equal(await share.inputValue(), '');
+              await layer.locator('[data-ts=target][data-value="' + s.target + '"]').click();
+              assert.equal(await share.inputValue(), 'Tuesday afternoons');
+              dirty = true;
+            }
+            if (s.list === 'receive' && !r.on) {
+              assert.equal(await item.locator('[data-field=note]').count(), 0);
+              await item.locator('[data-value=problem]').click();
+              await item.locator('[data-field=note]').fill('One bottle missing');
+              await layer.locator('footer .primary').click();
+              await page.reload();
+              await page.evaluate(id => MMCompanionHost.openWeekItem(id), id);
+              await item.locator('[data-ts=tray]').click();
+              assert.equal(await item.locator('[data-field=note]').inputValue(), 'One bottle missing');
+            }
+            if (s.list === 'order' && !r.on) {
+              await item.locator('[data-value=next]').click();
+              await item.locator('summary').click();
+              await item.locator('[data-field=paid]').fill('125');
+              await item.locator('[data-field=paid]').press('Tab');
+              assert.equal(await toggle.count(), 0);
+              assert.match(await item.innerText(), /125 paid/);
+              dirty = true;
+            } else {
+              await toggle.click();
+              assert.equal((await current()).rows.find(x => x.id === r.id).on, r.on);
+            }
+          } else if (view.empty) {
+            assert.ok((await layer.innerText()).includes(view.empty));
+          } else {
+            assert.equal(await layer.locator('[data-ts=row]').count(), 0);
+          }
+          if (s.primary.does === 'done') {
+            await layer.locator('[data-ts=complete]').click();
+            assert.ok((await task(id)).complete);
+            if ((await task(id)).canUndo) {
+              await layer.locator('[data-ts=undo]').click();
+              assert.equal((await task(id)).complete, false);
+            }
+          }
+          note = view.empty || 'rows, saved state and primary action checked';
+        } else if (kind === 'wait' || kind === 'file') {
           const at = s.target, v = s.views[at];
           if (v.stand === 'none') {
             dirty = true;
@@ -135,7 +210,7 @@ function founder(f) {
     results.push({id: 'no script errors', kind: '', pass: !errors.length, note: errors.slice(0, 3).join(' | ') || 'None'});
   } finally { await browser.close(); }
 
-  console.log('Task sheets · ' + (live ? 'test.medspamilestone.com' : 'local build') + ' · ' + (engine === 'webkit' ? 'Safari engine, iPhone 13' : 'Chrome engine, 375 x 812'));
+  console.log('Task sheets · ' + (live ? 'test.medspamilestone.com' : 'local build') + ' · ' + (engine === 'webkit' ? 'Safari engine, iPhone 13' : 'Chrome engine, ' + width + ' x 812'));
   for (const r of results) console.log((r.pass ? 'PASS  ' : 'FAIL  ') + (r.kind ? r.kind.padEnd(8) : '') + r.id + '  ·  ' + r.note);
   const passed = results.filter(r => r.pass).length;
   console.log(passed + ' of ' + results.length + ' checks passed');

@@ -1,5 +1,7 @@
 # Active work
 
+Build 150 candidate. ChatGPT completed the Have or need screens and extended the task-sheet browser walk on `chatgpt/have-or-need-screens`. The shared companion HTML is released. Claude has the round for review and publication. The visual pass follows the founder-approved one-sheet mockup.
+
 ChatGPT finished the question editors in Today and My Milestone on `chatgpt/milestone-question-workflow`. The founder approved private per-question storage on test. Shared companion entry points are released. The roadmap and room changes are available for review.
 
 ## Build 94 · Money and My Menu

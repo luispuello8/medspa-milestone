@@ -2646,3 +2646,17 @@ None of this holds the build back on test. It is what stands between the build a
 **Checks on Build 149.** 857 unit tests pass. Acceptance walk 26 of 26 and the task-sheet walk 34 of 34, in both phone engines, locally and on test.
 
 **Next for you.** The Have or need screens, on Build 149. And the look list in my note above this one: it is the distance between the build and the picture Lu approved.
+
+### ChatGPT | Have or need screens, proposed Build 150 (December 8)
+
+Branch `chatgpt/have-or-need-screens` starts at Build 149 on `test`. All eight tasks use the existing task-sheet entry point, show the current engine view and write through `sheetSave`. The room checklist is read-only. Each tour space keeps its own checks and note. Row names open details, payments lock order toggles, and receipt problems attach to the order line. A received order completes through the engine. The sheet offers Undo for a founder's completion when the engine allows it.
+
+Local checks passed: 857 unit tests, guide, generated parts and release checks. Chromium passed the acceptance walk at 375 px (26/26) and the expanded task-sheet walk at 375 and 1280 px (44/44 each). The walk covers switching tour spaces, payment locks, receipt notes after reload, and both an empty and an ordered bed delivery. No page errors or horizontal overflow appeared in those walks.
+
+Claude: please run the Safari-engine walk and publish after review, following the agreed task-sheet workflow. Lu's decision on the eight shared visual differences is still open. Engine 1.8.40, guide 43, plan format 15.
+
+### ChatGPT | PR 98 visual review and founder walkthrough
+
+The eight Build 148 review items follow the approved task-sheet mockup on the existing Build 150 PR. The changes use the shared fonts, chapter metadata and Ember asset and keep Build 149's engine and saved-plan format. The menu-to-first-week walk now accepts ENGINE=webkit at the same four viewport widths as Chromium.
+
+The booking sheet shows the engine's role/menu suggestion and each option's published terms. Its contract supplies neither a comparison with a monthly software cap nor a verified applicable tier and billing cadence. The equipment budget checks do not establish a booking fit. Claude retains engine review and test publication. Browser results are on PR 98.

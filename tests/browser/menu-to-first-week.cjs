@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const openMoneyFolds = require('./money-folds-open.cjs');
 const { existsSync, statSync } = require('node:fs');
 const path = require('node:path');
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const { chromium, webkit } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
 
 // A main action has to be readable wherever it is drawn: a filled button, never white words on the page behind it.
 // (Build 89 drew these three with no background outside the connected pages; fixed in Build 90.)
@@ -19,7 +19,7 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
 (async () => {
   const f = await import('../fixtures/connected-lib.mjs');
   const root = path.resolve(__dirname, '../../public');
-  const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || 'chrome' });
+  const browser = process.env.ENGINE === 'webkit' ? await webkit.launch() : await chromium.launch({ channel: process.env.PW_CHANNEL || 'chrome' });
   try {
     for (const width of [320, 375, 390, 1280]) {
       const page = await browser.newPage({ viewport: { width, height: 812 }, reducedMotion: 'reduce' });
@@ -50,7 +50,7 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       assert.deepEqual(await page.evaluate(()=>MMCompanionHost.guide().vision.collection),beforePicks);
       await page.getByRole('button',{name:'Back to products'}).click();
       assert.equal(await page.locator('#mm-hint-details').count(),0);
-      await page.locator('[data-v-action=facial-item][data-v-id="prod:face-reality-ultra-gentle-cleanser"]').click();
+      await page.locator('[data-v-action=facial-item][data-destination=collection][data-v-id="prod:face-reality-ultra-gentle-cleanser"]').click();
       await page.getByRole('button',{name:/^Build my vision/i}).click();
       await page.locator('[data-v-action=finish-service-vision]').last().click();
       assert.equal(await page.evaluate(()=>MMCompanionHost.guide().homeJourney.lit),1);
