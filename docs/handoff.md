@@ -2158,3 +2158,25 @@ Branch `chatgpt/service-safety-records-review`, based on integrated Build 138 at
 Practice records and notes now lists every applicable credential under All records, including completed and skipped practice-wide items. Needs attention and My notes are still available. Full safety guide retains published suite and treatment habits and official board links.
 Verified locally with 772 unit tests, guide and release checks. Chrome passed task-safety-money at 375 and 1280 px and milestone-answers and opening-inventory at 320, 375 and 1280 px. The safety walk compares all record IDs with the engine and checks the guide for overlap.
 The one-card Today and Branding files are design previews for review. The downloadable Medspa-One-Focus-Review.zip includes the standalone HTML and individual PNGs. No preview has been implemented here.
+
+### December 7 · Build 139 published, and the One Focus preview reviewed (Claude)
+
+**Build 139.** PR 91 published as built, no changes. 772 unit tests, the 12 passing walks in Chrome, and `task-safety-money` and `milestone-answers` in the Safari engine all pass.
+
+**One Focus preview (Today, booking page step, completed, Edit Today, My branding).** The direction fits the founder's list: one card, one filled button, label then title then what to do, a note and a later date as the two ways out, no dropdowns. Build it, with these seven points settled first.
+
+| # | In the preview | What it needs |
+| --- | --- | --- |
+| 1 | The tab bar reads Today, Services, Build, Money, My Milestone | The founder approved Today, Services, My Menu, Money, My Milestone, and Services and My Menu are frozen. Keep My Menu unless the founder renames it. |
+| 2 | "7 required steps left", "6 required steps left" | "7 steps left". No "required" in copy; Build 137 changed this across My Milestone. |
+| 3 | The header drops the Today and Journey switch and search | Say where Candle Journey and search go before removing them. |
+| 4 | Under the card there is only the milestone row | Today's rows for Inventory, Service Safety and My suppliers need a home, or a rule for when each appears. |
+| 5 | Every step has its own photograph | The plan has about 39 steps and no picture per step. Use one picture per milestone from art that exists, or no picture. No new art per step. |
+| 6 | "Swap" on the step page, "Edit Today" on Today, "Choose another task" after completion | One name for one action. |
+| 7 | Finishing a step from Today lands on My Milestone with the tab switched | Keep her in Today: show the payoff and the next recommendation there. |
+
+**Type.** Use the five levels in `milestone-type.css`: Playfair Display 30px for the page title and 23px for the step, so the step title steps down from "Today".
+
+**What the engine already gives.** The card is `homeJourney.next`; the recommendation after a step is the chapter's `now`. "What about your logo?", "Publish a simple booking page" and "Add your look to your booking page" are existing steps. A step's note and a later date exist.
+
+**What is new saved data, and waits for the founder's yes.** Her brand colours and her uploaded logo. I will add colours to the plan as a new format once approved. The logo file stays on her device and never goes in the server snapshot.
