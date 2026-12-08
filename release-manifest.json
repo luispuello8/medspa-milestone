@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 147,
+      "date": "2026-12-08",
+      "by": "ChatGPT",
+      "title": "Choose from the options in your opening plan",
+      "review": "founder",
+      "engine": "1.8.38",
+      "guide": "2026-12-08.guide.41",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Compare the options for each decision on one sheet, with published prices and the reason for any suggestion. Your selection updates your opening plan."
+      ],
+      "known": [
+        "A booking suggestion uses the recommendation supplied by the guide."
+      ],
+      "toTest": [
+        "Choose a booking tool, reopen the decision and check that your choice and your own quote appear after reload."
+      ]
+    },
+    {
       "build": 146,
       "date": "2026-12-08",
       "by": "ChatGPT",

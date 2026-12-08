@@ -46,7 +46,16 @@
     return '<section class="ts-card">' + label(s.standEyebrow) + pills('stand', s.stand, stand) +
       (tray ? '<div class="ts-tray">' + tray + '</div>' : '') + '</section>';
   }
-  ui.supportsTaskSheet = s => s?.full && s.kind === 'wait';
+  function chooseBody(s) {
+    const options = s.options.map(o => '<button type="button" class="ts-option" data-ts="pick" data-value="' + esc(o.id) +
+      '" aria-pressed="' + o.chosen + '"><strong>' + esc(o.label) + '</strong>' + line(o.line) + line(o.price) +
+      (o.suggested ? line(s.suggestedLabel, 'ts-suggested') + line(o.why, 'ts-small') : '') + '</button>').join('');
+    const choice = s.choice;
+    return '<section class="ts-card">' + line(s.settled) + label(s.pickEyebrow) + options + line(s.foot, 'ts-small') +
+      (choice ? '<div class="ts-tray">' + fields(s.fields) + ui.link(choice.link?.href, choice.link?.label) +
+        feedback(s.said.done, s.canUndo, s.said.next) + '</div>' : '') + '</section>';
+  }
+  ui.supportsTaskSheet = s => s?.full && ['wait', 'choose'].includes(s.kind);
   ui.openTaskSheet = (id, initialTarget) => {
     const read = () => ui.guide().sheet.tasks[id];
     const layer = ui.sheet(read().title, '<div class="ts-body"></div>');
@@ -63,12 +72,13 @@
       const focus = body.contains(document.activeElement) ? document.activeElement.dataset : null;
       const s = read();
       if (!s) { body.textContent = 'This task is no longer in your opening plan.'; return; }
-      if (!s.views[target]) target = s.target;
-      const v = s.views[target], stand = draftWait && v.stand === 'none' ? 'wait' : v.stand;
-      const back = stand === 'none' ? control('later', '', 'Do this later') : '';
-      const finish = stand !== 'none' ? '<button class="cx-button primary wide" data-act="close">Done</button>' : '';
+      if (!s.views?.[target]) target = s.target;
+      const v = s.views?.[target], stand = draftWait && v?.stand === 'none' ? 'wait' : v?.stand;
+      const answered = v ? stand !== 'none' : !!s.choice;
+      const back = answered ? '' : control('later', '', s.kind === 'choose' ? 'Decide later' : 'Do this later');
+      const finish = answered ? '<button class="cx-button primary wide" data-act="close">Done</button>' : '';
       body.innerHTML = line([s.chapter.title, s.kindLabel, s.meta].filter(Boolean).join(' · '), 'ts-meta') +
-        line(s.ember, 'ts-ember') + context(s, target) + waitBody(s, v, stand, picked) +
+        line(s.ember, 'ts-ember') + context(s, target) + (s.kind === 'choose' ? chooseBody(s) : waitBody(s, v, stand, picked)) +
         '<footer>' + finish + back + (later ? pills('schedule', [{id:'tomorrow',label:'Tomorrow'}, {id:'this',label:'This week'}, {id:'next',label:'Next week'}], '') : '') + '</footer>';
       body.querySelectorAll('details').forEach(x => { x.open = opened.includes(x.dataset.fold); });
       if (focus?.ts) [...body.querySelectorAll('[data-ts]')].find(x => x.dataset.ts === focus.ts && x.dataset.value === focus.value)?.focus({preventScroll:true});
@@ -92,6 +102,8 @@
         ui.host.change(p => value === 'tomorrow' ? ui.G.dateStep(p, ui.K, id, ui.G.addDays(g.asOf, 1)) :
           ui.G.pinStep(p, ui.K, id, value === 'this' ? g.desk.weekOf : ui.G.addDays(g.desk.weekOf, 7)));
         ui.host.closeThen(layer, ui.host.refresh); return;
+      } else if (ts === 'pick' || (ts === 'undo' && s.kind === 'choose')) {
+        save({pick:ts === 'undo' ? '' : value}); later = false;
       } else if (ts === 'stand' || ts === 'undo') {
         const stand = ts === 'undo' ? 'none' : value;
         if (stand === 'none' && !s.views[target].canUndo) return;
@@ -110,7 +122,7 @@
       if (input.dataset.field) {
         save({fields:{[input.dataset.field]:input.type === 'number' && input.value !== '' ? input.valueAsNumber : input.value}});
         // Keep the button she is about to tap mounted while a text box loses focus.
-        const v = read()?.views[target], status = body.querySelector('.ts-feedback span');
+        const v = read()?.views?.[target], status = body.querySelector('.ts-feedback span');
         if (status && v && v.stand !== 'none') status.textContent = v.said[v.stand];
       }
     });
