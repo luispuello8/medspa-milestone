@@ -1,5 +1,17 @@
 # Medspa Milestone: product brief
 
+## MVP launch standard
+
+The founder should be able to go from “I want to offer this treatment” to “I know what to do next” without keeping her whole opening plan in her head. The premium experience is that each answer makes the next decision easier. She can act on something that needs her attention and return to what she was doing.
+
+**Founder walkthrough.** Give a first-time founder one prompt and let her drive: “Pick a treatment you want to open with, find out what one visit leaves after supplies, and choose one thing to work on next.” Keep the screen names out of the prompt. Watch for three things:
+
+- **Her choices carry forward.** The facial she chose in Vision is ready to price in My Menu. After she locks her menu, Money asks for the missing supply cost. She can tell what one visit leaves toward overhead without entering the treatment or price again.
+- **The next move makes sense to her.** She can explain in her own words why My Milestone suggested a step for her opening and add it to Today.
+- **She can pick up where she left off.** For example, she is waiting for a treatment bed quote. From Today she can record a Friday follow-up and return to her week. When she comes back on Friday, she can find the outstanding quote and log the reply without reconstructing what happened.
+
+**Reevaluate after the walk.** Record the exact step where she needed a hint, repeated an answer, or lost her place. Pick the interruption that cost her the most effort, fix it, and repeat the same walk. The MVP is ready when she can finish unaided, leave knowing her next move, and return to find it waiting. “That was easier than I expected” is the experience we want to hear in her own words.
+
 ## One focus, one action, one next step
 
 Use Services as the model for how a founder works through a milestone. A recognizable thumbnail and a short label help her choose what to work on. Once she chooses, give the screen to that task. Show the one question she can answer now, carry forward what she already told us, and give her one primary action. After she acts, say what changed and offer one next step. She can stop there and resume later.
