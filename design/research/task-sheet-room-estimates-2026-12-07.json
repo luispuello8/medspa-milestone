@@ -1,0 +1,82 @@
+{
+  "status": "Research draft for Claude's verification and publication",
+  "reviewedOn": "2026-12-07",
+  "currency": "USD",
+  "basis": "One example unit at a public US price before tax and delivery. Use the founder’s quote or actual payment when present.",
+  "rows": [
+    {
+      "sourceRefId": "preset:gear_chair",
+      "need": "stool",
+      "category": "Practitioner stools",
+      "product": "Econo Hydraulic Stool",
+      "vendor": "Spa & Equipment",
+      "unit": "one adjustable practitioner stool",
+      "estimate": 79,
+      "existingRecord": "MMV-067",
+      "source": "https://www.spaandequipment.com/products/econo-hydraulic-stool"
+    },
+    {
+      "sourceRefId": "preset:gear_trolley",
+      "need": "trolley",
+      "category": "Storage trolleys",
+      "product": "Stainless Steel Salon Tray Cart on Wheels",
+      "vendor": "SalonAct",
+      "model": "SKU243491",
+      "unit": "one rolling frame with one removable steel tray",
+      "estimate": 79,
+      "recordToReconcile": "MMV-070",
+      "source": "https://salonact.com/products/salon-tray-cart-trolley-steel-removable-1"
+    },
+    {
+      "sourceRefId": "preset:gear_light",
+      "need": "light",
+      "category": "Task lighting",
+      "product": "Moda LED Touch Control Magnifying Lamp",
+      "vendor": "Spa & Equipment",
+      "unit": "one lamp",
+      "estimate": 139,
+      "existingRecord": "MMV-065",
+      "source": "https://www.spaandequipment.com/products/moda-led-touch-control-brightening-adjustment-system-magnifying-lamp"
+    },
+    {
+      "sourceRefId": "preset:gear_storage",
+      "need": "storage",
+      "category": "Closed storage",
+      "product": "BAGGEBO Cabinet with door, white",
+      "vendor": "IKEA US",
+      "model": "604.812.04",
+      "unit": "one freestanding cabinet, 19⅝ × 11¾ × 31½ inches",
+      "estimate": 34.99,
+      "note": "Basic enclosed storage for general room supplies. Select a different example if the founder needs locking or specialty storage.",
+      "source": "https://www.ikea.com/us/en/p/baggebo-cabinet-with-door-white-60481204/"
+    },
+    {
+      "sourceRefId": "preset:gear_linens",
+      "need": "linens",
+      "category": "Linens and covers",
+      "product": "ESSENTIALS Easy Care Microfiber Sheet Set",
+      "vendor": "Earthlite",
+      "unit": "one fitted table sheet, flat sheet and face cushion cover",
+      "estimate": 29.99,
+      "note": "Regular price. The page also showed an as-low-as price of $25.49. One set is not a full laundry rotation. Check table fit and use her actual quantity.",
+      "source": "https://www.earthlite.com/essentials-easy-care-microfiber-sheet-set.html"
+    },
+    {
+      "sourceRefId": "preset:gear_speaker",
+      "need": null,
+      "category": "Speakers",
+      "product": "JBL Go 4, black",
+      "model": "JBLGO4BLKAM",
+      "vendor": "The Home Depot",
+      "unit": "one speaker",
+      "estimate": 49.95,
+      "existingDraft": "design/research/opening-room-speaker-2026-12-07.json",
+      "source": "https://www.homedepot.com/p/JBL-JBL-Go-4-BT-Speaker-Black-JBLGO4BLKAM/332252253"
+    }
+  ],
+  "publicationNotes": [
+    "These are the six ROOM entries missing est in docs/mockups/task-sheets/index.html. The treatment bed is a separate choice.",
+    "Five presets carry a need ID. Build 143 returns a null preset estimate on that path in engine/parts/inventory.js. Reconcile with the existing Money need and its provenance before showing a figure. The speaker uses category lookup and already has a research draft.",
+    "Publish the source, check date, unit and Estimate label together. Only show a dollar amount removed if To open actually fell by that amount. Otherwise use Off your list to buy."
+  ]
+}
