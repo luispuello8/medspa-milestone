@@ -47,7 +47,7 @@ test('a day that is not a date changes nothing', () => {
 });
 
 test('plan format 14: a plan reaches it only once she has marked her practice open, and goes back when she takes it back', () => {
-  assert.equal(G.FORMAT, 14);
+  assert.equal(G.FORMAT, 15);
   const p = done(), level = x => G.shareable(x).format ?? G.shareable(x).v;
   const before = level(p), q = G.markPracticeOpen(p, K, DAY);
   assert.notEqual(before, 14);

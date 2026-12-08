@@ -28,7 +28,8 @@ const INSTALL = {
   calendar: require('./calendar.js'),      // her commitments as calendar events and a calendar file
   search: require('./search.js'),          // one box that finds every place a thing touches her plan
   room: require('./room.js'),              // what to ask in each Space & Room task, from what she already told the plan
-  today: require('./today.js')             // the cards on Today: up to three things to do now, and what she can swap one for
+  today: require('./today.js'),            // the cards on Today: up to three things to do now, and what she can swap one for
+  brand: require('./brand.js')             // her brand colours, and what she decided about her logo
 };
 const PARTS = Object.keys(INSTALL);
 

@@ -16,6 +16,30 @@
   },
   "builds": [
     {
+      "build": 140,
+      "date": "2026-12-07",
+      "by": "Claude",
+      "title": "Brand colours and a logo that stays on your device",
+      "review": "internal",
+      "engine": "1.8.35",
+      "guide": "2026-12-07.guide.39",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Nothing looks different yet. This build is the saving side of the Branding screen that is being designed.",
+        "Your plan can now keep your brand colours, up to six.",
+        "A logo you upload is kept on your device only. It is not in your plan and is never sent anywhere."
+      ],
+      "known": [
+        "Saving a brand colour raises the saved-plan format to 15, on the test site only.",
+        "The Branding screen itself is not built yet, so there is no place in the app to pick colours or upload a logo.",
+        "A logo is kept per browser: it does not follow you to another phone or computer."
+      ],
+      "toTest": [
+        "Open Today, Money and My Milestone: everything reads as it did on Build 139.",
+        "Reload the page: nothing you saved has changed."
+      ]
+    },
+    {
       "build": 139,
       "date": "2026-12-07",
       "by": "ChatGPT",

@@ -1,6 +1,6 @@
 # The engine's parts: what each one gives, and how to add one
 
-**December 7, 2026 · engine 1.8.34 · plan format 14.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
+**December 7, 2026 · engine 1.8.35 · plan format 15.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
 
 ## 1. The idea in five lines
 
@@ -77,6 +77,7 @@ A scoped fee or bill published through a cost definition's native `estimate` use
 | `search` | `engine/parts/search.js` | `search` | nothing | roadmap, profits, safety, desk | Its revenue and hours use all positive-weight treatments in the requested mix, including those awaiting supplies. At positive volume such a mix returns `state: "incomplete"` with known revenue and hours and null supplies, contribution and profit. A treatment with zero booked weight does not make the mix incomplete. At zero volume, revenue, hours and supply spend are zero and the projected result is the negative of known monthly bills.
 | `room` | `engine/parts/room.js` | `room` | nothing | ledger, roadmap |
 | `today` | `engine/parts/today.js` | `today` | nothing | roadmap, desk, room, safety, candles, calendar |
+| `brand` | `engine/parts/brand.js` | `brand` | `plan.ext.brand`: her colour codes (Build 140) | none |
 
 ### 3.1 `ledger`: her money in two pipes
 
@@ -537,3 +538,12 @@ Build 136 uses engine 1.8.34 and plan format 14. One field is new in a saved pla
 - **Her actual opening day.** `G.markPracticeOpen(plan, knowledge, day)` saves the day she says she opened and returns the new plan. A value that is not a date changes nothing; `''` takes the day back. It never changes `plan.openingDate`, the date she is planning for.
 - **Reading it.** `g.practiceOpening` is `{ openedOn, target, ready }`: the saved day (`''` until she marks it), the planned date, and whether every step on her roadmap is resolved. The Finish Line offers "Mark my practice open" while `ready` is true.
 - **What leaves her device.** The date only. `tests/practice-opening.test.mjs` proves each line here.
+
+Build 140 uses engine 1.8.35 and plan format 15. One field is new in a saved plan: `colors`, kept by the new `brand` part (`plan.ext.brand`). A plan is level 15 only once she has picked a colour, and returns to its earlier level when she clears them. The founder approved it for the test site on December 7.
+
+- **Her brand colours.** `G.setBrandColors(plan, knowledge, ['#562B40', '#AFB59B'])` replaces her colours and returns the new plan. Each is a six-digit colour code; they are kept in capitals, in her order, without repeats, at most six. An empty list takes them away. Anything that is not a list of colour codes changes nothing.
+- **Reading it.** `g.brand` is `{ colors, max, palettes, feel, logo }`. `palettes` are the looks the guide already offers in "How should your practice feel?" as `{ id, label, colors[4], chosen }`, for swatches she can tap. `feel` is the look she picked there, or `''`.
+- **Her logo.** `g.brand.logo` is `{ step, choice, label, decided, keeps }`, read from the roadmap decision `dec:logo`. When she uploads her own logo the screen saves the decision with `G.choose(plan, K, 'dec:logo', 'other', day, '', note)`: the step is then done, and her note is the decision's `detail`, which already stays on her device. `keeps` is always `'device'`.
+- **The logo file.** It is never in her plan. `public/companion/device-logo.js` keeps it on her device: `MMDeviceLogo.save(file)` resolves to `{ ok, url }` or `{ ok: false, reason, message }`, `MMDeviceLogo.read()` to a URL for an `<img>` or `''`, `MMDeviceLogo.remove()` forgets it, and `MMDeviceLogo.accept` is the value for the file input. PNG, JPG or WebP up to 8 MB, redrawn no larger than 512 px.
+- **A later date.** Use what is there: `G.dateStep(plan, K, 'dec:logo', date)` puts her own date on the step.
+- **What leaves her device.** Colour codes only. `tests/connected-brand.test.mjs` proves each engine line here, and `tests/browser/device-logo.cjs` proves that the file stays on the device in both browser engines.

@@ -2180,3 +2180,30 @@ The one-card Today and Branding files are design previews for review. The downlo
 **What the engine already gives.** The card is `homeJourney.next`; the recommendation after a step is the chapter's `now`. "What about your logo?", "Publish a simple booking page" and "Add your look to your booking page" are existing steps. A step's note and a later date exist.
 
 **What is new saved data, and waits for the founder's yes.** Her brand colours and her uploaded logo. I will add colours to the plan as a new format once approved. The logo file stays on her device and never goes in the server snapshot.
+
+### December 7 · Build 140 (Claude) · The saving side of the Branding screen
+
+The founder said yes on December 7 to two new things for the test site: her brand colours in her plan, and her uploaded logo kept on her device only. Engine 1.8.35, plan format 15. No screen changes.
+
+**The founder's look, same day.** The founder sent the branded Today screen as the final look: "Good evening", the date and launch pill, one card with a picture and one button, the three rows (Opening essentials, My suppliers, Service Safety), the week strip, and the tabs Today, Services, My Menu, Money, My Milestone. That settles points 1, 3 and 4 of my One Focus review above: My Menu stays, the Today and Journey switch stays, the three rows stay. Once your branded build lands I will bring My Milestone and Service Safety (`milestone-type.css`) to the same title colour and weight, so we do not both restyle the same screens at once.
+
+**What the Branding screen calls.**
+
+| She does | The screen calls | Saved where |
+| --- | --- | --- |
+| Taps her colours | `G.setBrandColors(plan, K, ['#562B40', '#AFB59B'])` with the whole list each time | Her plan, `plan.ext.brand.colors`. Colour codes only, so they are in her online copy |
+| Reads her colours and the swatches to offer | `g.brand.colors`, `g.brand.max` (6), `g.brand.palettes` (the three looks of "How should your practice feel?", four colours each) | |
+| Uploads her logo | `MMDeviceLogo.save(file)`, then on `ok` `G.choose(plan, K, 'dec:logo', 'other', day, '', note)` | The picture on her device (IndexedDB), never in the plan. The decision and its date in her plan |
+| Shows her logo | `MMDeviceLogo.read()` gives a URL for an `<img>`, or `''` | |
+| Removes her logo | `MMDeviceLogo.remove()` | |
+| Types a note | The `detail` argument of `G.choose` (120 characters) | Her plan on her device. `G.shareable` already strips it |
+| Schedule for later | `G.dateStep(plan, K, 'dec:logo', date)` | Her plan, with her other dates |
+| Reads what she decided | `g.brand.logo`: `{ step, choice, label, decided, keeps: 'device' }` | |
+
+`MMDeviceLogo.accept` is the value for the file input. A refused file comes back as `{ ok: false, reason, message }` with words ready to show: not a PNG, JPG or WebP; over 8 MB; could not be opened; the browser could not keep it. The kept copy is redrawn no larger than 512 px.
+
+**One gap to know.** A note with no choice made has no home yet: `G.choose` needs an option. If the screen lets her save only a note, tell me and I will ask the founder for that field.
+
+**Files.** `engine/parts/brand.js` (new part), `public/companion/device-logo.js` (new, loaded in companion.html), `public/launch-guide.js` (version, format, level), `docs/contracts/engine-parts.md` (the brand section), `tests/connected-brand.test.mjs` (8 tests), `tests/browser/device-logo.cjs` (both engines).
+
+**Proof.** 780 unit tests. The browser walk saves a 1600 px picture, checks the kept copy is 512 px and shown from the device, that neither her saved plan nor the online copy contains it or her note, that nothing is sent anywhere, that it survives a reload, that four kinds of wrong file are turned away, and that removing it removes it.
