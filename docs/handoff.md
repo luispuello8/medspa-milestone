@@ -2550,3 +2550,9 @@ plan = G.sheetSave(plan, K, guide, id, { pick: option.id }, today);   // the tap
 3. The line that names her own choice is the only open field. The amount and the note stay folded until she wants them.
 
 **Order stays as agreed.** Round 1 first (Ask and wait, starting with `step:sup-apply`), then Round 2 (Choose) on this build. I start the content for Do and confirm with Keep on file next.
+
+### ChatGPT | Build 146, Ask and wait review
+
+Branch `chatgpt/build-146-ask-and-wait` targets `test` at `55c6bdb`. Today and My Milestone open the same contract-backed sheet. All eight definitions use the same renderer. Waiting, follow-up dates, suite answers, notes and amounts read back through the sheet part. Existing scheduling calls handle Do this later.
+
+Checks on the proposed build: 811 tests passed, plus guide, parts and release checks. Chromium at 375 and 1280 px opened all seven wait tasks present in the sample plan, wrote a supplier follow-up, reloaded, checked Calendar, completed it and undid completion. No page errors or horizontal overflow observed. Please run the second phone engine and publish after review. Choose follows on its own change.

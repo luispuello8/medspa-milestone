@@ -1,0 +1,21 @@
+.task-contract-sheet .c-panel { background: #f8f3ee; }
+.task-contract-sheet .cx-sheet { max-width: 44rem; margin: auto; }
+.ts-body { display: grid; gap: 14px; color: #392d30; overflow-wrap: anywhere; }
+.ts-body p, .ts-body ul { margin: 0; }
+.ts-body .ts-meta, .ts-body .ts-small { font-size: .82rem; color: #665b59; }
+.ts-ember { padding-inline-start: 12px; border-inline-start: 3px solid #a77f84; }
+.ts-card, .ts-tray, .ts-body footer { display: grid; gap: 12px; }
+.ts-card { background: #fffcf9; border: 1px solid #e1d6cf; border-radius: 20px; padding: 16px; }
+.ts-label { font-weight: 650; font-size: .88rem; }
+.ts-pills, .ts-chips, .ts-feedback { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ts-body button, .ts-body summary { font: inherit; color: #59263a; cursor: pointer; }
+.ts-body [data-ts] { min-height: 44px; padding: 7px 13px; border: 1px solid #d4c6c0; border-radius: 20px; background: #fffcf9; }
+.ts-body [aria-pressed=true] { background: #59263a; color: white; border-color: #59263a; }
+.ts-chips span { padding: 5px 9px; border-radius: 15px; background: #f1e9e3; font-size: .83rem; }
+.ts-tray { background: #edf2e9; border-radius: 15px; padding: 13px; }
+.ts-body summary { padding: 10px 0; }
+.ts-body input, .ts-body textarea { width: 100%; min-width: 0; padding: 10px; box-sizing: border-box; border-radius: 12px; background: #fffdfa; border: 1px solid #cdbfba; color: inherit; font: inherit; }
+.ts-feedback { color: #385441; font-weight: 600; }
+.ts-feedback span { flex: 1; }
+.ts-body [data-ts=undo], .ts-body [data-ts=later], .ts-body [data-ts=copy] { background: transparent; border: 0; text-decoration: underline; justify-self: start; }
+.ts-body footer .primary { color: white; }

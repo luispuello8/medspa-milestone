@@ -16,6 +16,26 @@
   },
   "builds": [
     {
+      "build": 146,
+      "date": "2026-12-08",
+      "by": "ChatGPT",
+      "title": "Ask and wait in one task sheet",
+      "review": "founder",
+      "engine": "1.8.38",
+      "guide": "2026-12-08.guide.41",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Open an Ask and wait task to see what your plan already knows, record where it stands and choose when to check back."
+      ],
+      "known": [
+        "A first order needs its total before the task completes."
+      ],
+      "toTest": [
+        "Open the supplier account from My Milestone, mark it waiting, pick a date, then check Today and Calendar after reload.",
+        "Switch suites before answering a rent question. Check that your answers belong to the selected suite."
+      ]
+    },
+    {
       "build": 145,
       "date": "2026-12-08",
       "by": "Claude",
@@ -171,9 +191,15 @@
       "engine": "1.8.34",
       "guide": "2026-12-07.guide.39",
       "library": "2026-12-03.library.17",
-      "whatsNew": ["Practice records and notes keeps every applicable record, including licenses already on file. Full safety guide holds the published habits and official board links."],
-      "known": ["Daily checks apply to the selected day."],
-      "toTest": ["Open Today, then Service Safety. Find a license under Practice records and notes, then All records. Open Full safety guide to read the suite and treatment habits."]
+      "whatsNew": [
+        "Practice records and notes keeps every applicable record, including licenses already on file. Full safety guide holds the published habits and official board links."
+      ],
+      "known": [
+        "Daily checks apply to the selected day."
+      ],
+      "toTest": [
+        "Open Today, then Service Safety. Find a license under Practice records and notes, then All records. Open Full safety guide to read the suite and treatment habits."
+      ]
     },
     {
       "build": 138,

@@ -78,6 +78,7 @@
       '<button type="button" class="cx-button" data-task-options>Task options</button></div>';
   }
   ui.taskDetail=(id,target='')=>{
+    if(ui.supportsTaskSheet(ui.guide().sheet?.tasks[id]))return ui.openTaskSheet(id,target);
     const item=ui.G.milestoneItem(ui.guide(),id);
     if(!item)return;
     const sheet=ui.sheet(id==='comp:waste'?'Sharps pickup':item.title,'<div class="task-record" data-task-record></div>');
