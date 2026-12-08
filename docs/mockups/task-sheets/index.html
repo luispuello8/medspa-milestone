@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task Sheet Mockups</title>
+<meta name="claude:search" content="Tappable phone mockups of the task sheet for a practice opening planner. All 38 tasks of a sample plan open as one sheet each, in five kinds: ask and wait, choose, do and confirm, have or need, keep on file. Tap the pills to see each state, the confirmation line with Undo, and what Today shows afterwards; nothing is saved. Warm linen background, plum serif titles, soft white cards. Also called an inner task sheet prototype.">
+<style>
+/* Layout idea: one phone sheet at a time, a switch for the five kinds above it, short notes beside it on a wide screen. */
+@font-face { font-family: "Floating Cormorant"; src: url("fonts/cormorant-garamond.woff") format("woff"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Floating Jakarta"; src: url("fonts/plus-jakarta-sans.woff") format("woff"); font-weight: 200 800; font-display: swap; }
+:root {
+  color-scheme: light;
+  --canvas-top: #F9F4ED; --canvas-bottom: #F4EDE4;
+  --card: #FFFDFB; --track: #EFE7DD;
+  --whisper: rgba(84, 30, 50, .10); --hair: rgba(84, 30, 50, .06);
+  --plum: #541E32; --ink: #2B1A20; --muted: #6E5F58;
+  --blush: #F7E8ED; --blush-band: #FAF0F3;
+  --sage: #E6F2EA; --sage-card: #F2F7F1; --ink-sage: #2F5A40;
+  --shadow-card: 0 8px 24px -6px rgba(84, 30, 50, .06), 0 1px 4px rgba(84, 30, 50, .025);
+  --shadow-cta: 0 8px 20px -4px rgba(84, 30, 50, .30);
+  --shadow-pill: 0 4px 12px rgba(84, 30, 50, .22);
+  --display: "Floating Cormorant", "Cormorant Garamond", Georgia, serif;
+  --ui: "Floating Jakarta", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: linear-gradient(180deg, var(--canvas-top), var(--canvas-bottom)) fixed; background-color: var(--canvas-bottom); color: var(--ink); font: 400 15px/1.45 var(--ui); -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--plum); outline-offset: 2px; }
+.page { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.intro h1 { margin: 0 0 4px; font: 600 30px/1.05 var(--display); color: var(--plum); text-wrap: balance; }
+.intro p { margin: 0; color: var(--muted); max-width: 62ch; }
+.kinds { display: flex; gap: 4px; padding: 4px; background: var(--track); border-radius: 999px; overflow-x: auto; scrollbar-width: none; max-width: 100%; justify-self: start; }
+.kinds::-webkit-scrollbar { display: none; }
+.kinds button { flex: 0 0 auto; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; font-weight: 600; font-size: 14px; white-space: nowrap; }
+.kinds button[aria-pressed=true] { background: var(--plum); color: #fff; box-shadow: var(--shadow-pill); }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+.phone { background: linear-gradient(180deg, var(--canvas-top), var(--canvas-bottom)); border-radius: 28px 28px 0 0; min-width: 0; }
+.notes { min-width: 0; }
+.notes h2 { margin: 0 0 8px; font: 700 11px/1.3 var(--ui); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.notes ul { margin: 0 0 18px; padding: 0 0 0 18px; display: grid; gap: 8px; max-width: 56ch; }
+.notes .was { color: var(--muted); }
+@media (min-width: 900px) {
+  .stage { grid-template-columns: 390px minmax(0, 1fr); gap: 40px; }
+  .phone { height: 800px; border-radius: 34px; border: 1px solid var(--whisper); box-shadow: 0 24px 60px -18px rgba(84, 30, 50, .28); overflow: hidden; display: flex; flex-direction: column; }
+  .sheet { flex: 1; min-height: 0; }
+  .sheet-body { overflow-y: auto; }
+  .notes { padding-top: 12px; }
+}
+/* The sheet */
+.sheet { display: flex; flex-direction: column; }
+.sheet-body { flex: 1; padding: 10px 16px 18px; display: grid; gap: 14px; align-content: start; }
+.handle { width: 44px; height: 5px; border-radius: 99px; background: rgba(84, 30, 50, .16); justify-self: center; }
+.top { display: flex; align-items: center; gap: 10px; }
+.chap { flex: 0 0 auto; white-space: nowrap; padding: 6px 12px; border-radius: 999px; background: var(--blush); color: var(--plum); font-weight: 600; font-size: 13px; }
+.meta { color: var(--muted); font-size: 13px; }
+.close { margin-left: auto; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--hair); background: var(--card); box-shadow: var(--shadow-card); display: grid; place-items: center; color: var(--plum); }
+.title { margin: 0; font: 600 31px/1.04 var(--display); color: var(--plum); text-wrap: balance; }
+.ember { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 18px; background: var(--blush-band); }
+.ember img { width: 40px; height: 40px; flex: 0 0 40px; }
+.ember p { margin: 0; }
+.card { background: var(--card); border: 1px solid var(--hair); border-radius: 22px; box-shadow: var(--shadow-card); padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.eyebrow { margin: 0; font: 700 11px/1.3 var(--ui); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.who { display: flex; align-items: center; gap: 12px; }
+.who strong { display: block; font-size: 17px; color: var(--plum); }
+.medal { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; background: var(--blush); color: var(--plum); display: grid; place-items: center; }
+.medal.sage { background: var(--sage); color: var(--ink-sage); }
+.tag { display: inline-block; margin-top: 3px; padding: 2px 9px; border-radius: 8px; background: var(--blush); color: var(--plum); font-size: 13px; font-weight: 500; }
+.from { margin-left: auto; color: var(--muted); font-size: 12px; text-align: right; }
+.rule { height: 1px; background: var(--hair); margin: 0 -2px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.small { margin: 0; color: var(--muted); font-size: 13px; }
+.ready { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; background: #F3ECE6; font-size: 13px; font-weight: 500; }
+.ready svg { color: var(--ink-sage); }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--whisper); background: var(--card); font-weight: 600; font-size: 14px; }
+.pill[aria-pressed=true] { background: var(--plum); border-color: var(--plum); color: #fff; box-shadow: var(--shadow-pill); }
+.pill.quiet[aria-pressed=true] { background: var(--blush); color: var(--plum); border-color: rgba(84, 30, 50, .35); box-shadow: none; }
+.tray { background: var(--sage-card); border-radius: 16px; padding: 14px; display: grid; gap: 10px; }
+.said { margin: 0; display: flex; gap: 8px; align-items: flex-start; color: var(--ink-sage); font-weight: 600; font-size: 14px; }
+.said svg { flex: 0 0 auto; margin-top: 3px; }
+.said span { flex: 1; min-width: 0; }
+.undo { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; margin: -12px -6px -12px 0; padding: 0 6px; border: 0; background: none; color: var(--plum); font-weight: 700; font-size: 14px; }
+.more { justify-self: start; min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--plum); font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+.field { display: grid; gap: 6px; }
+.field label { font-size: 13px; color: var(--muted); }
+.field input { width: 100%; min-height: 46px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--whisper); background: var(--card); }
+.money { display: flex; align-items: center; gap: 8px; }
+.money span { font-weight: 600; }
+.option { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: start; text-align: left; width: 100%; padding: 14px; border-radius: 16px; border: 1px solid var(--whisper); background: var(--card); }
+.option i { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid rgba(84, 30, 50, .35); margin-top: 1px; display: grid; place-items: center; color: #fff; }
+.option[aria-pressed=true] { border-color: var(--plum); box-shadow: inset 0 0 0 1px var(--plum); background: #FFF9FB; }
+.option[aria-pressed=true] i { background: var(--plum); border-color: var(--plum); }
+.option strong { display: block; color: var(--plum); font-size: 16px; }
+.option small { color: var(--muted); font-size: 13px; }
+.list { display: grid; }
+.item { padding: 12px 0; display: grid; gap: 10px; }
+.item + .item { border-top: 1px solid var(--hair); }
+.item-row { display: flex; align-items: center; gap: 12px; }
+.item-row img { width: 48px; height: 48px; flex: 0 0 48px; border-radius: 12px; object-fit: cover; }
+.item-row .medal { width: 48px; height: 48px; flex-basis: 48px; }
+.item-name { flex: 1; min-width: 0; border: 0; background: none; text-align: left; padding: 0; }
+.item-name strong { display: block; font-size: 16px; color: var(--plum); }
+.item-name small { color: var(--muted); font-size: 13px; }
+.state { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 0; font-weight: 600; font-size: 14px; white-space: nowrap; background: var(--blush); color: var(--plum); }
+.state.have { background: var(--sage); color: var(--ink-sage); }
+.foot { padding: 12px 16px 16px; display: grid; gap: 4px; border-top: 1px solid var(--hair); background: linear-gradient(180deg, rgba(244, 237, 228, .86), var(--canvas-bottom)); position: sticky; bottom: 0; }
+.primary { min-height: 54px; border: 0; border-radius: 999px; background: var(--plum); color: #fff; font-weight: 700; font-size: 16px; box-shadow: var(--shadow-cta); display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
+.link { min-height: 44px; border: 0; background: none; color: var(--plum); font-weight: 500; font-size: 15px; }
+.hint { margin: 0; text-align: center; color: var(--muted); font-size: 13px; }
+.later { display: grid; gap: 10px; padding: 4px 0 6px; }
+/* Every task, by milestone */
+.all { display: grid; gap: 14px; margin-top: 14px; }
+.all h2 { margin: 0; font: 600 26px/1.1 var(--display); color: var(--plum); text-wrap: balance; }
+.all > p { margin: 0; color: var(--muted); max-width: 62ch; }
+.all-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (min-width: 900px) { .all-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.task { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 8px 0; border: 0; background: none; text-align: left; color: var(--muted); }
+.task + .task { border-top: 1px solid var(--hair); }
+.task span { min-width: 0; }
+.task em { flex: 0 0 auto; font-style: normal; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #F3ECE6; white-space: nowrap; }
+.task[aria-current=true] { color: var(--ink); font-weight: 600; }
+.task[aria-current=true] em { background: var(--plum); color: #fff; }
+/* After she closes the sheet */
+.after { padding: 28px 16px 24px; display: grid; gap: 16px; align-content: start; }
+.after h2 { margin: 0; font: 600 34px/1.05 var(--display); color: var(--ink); }
+.after .card h3 { margin: 0; font: 600 24px/1.1 var(--display); color: var(--plum); }
+.waiting { display: flex; gap: 10px; align-items: flex-start; }
+.waiting strong { display: block; }
+/* Pieces added for the full set of tasks */
+.out { justify-self: start; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--whisper); background: var(--card); color: var(--plum); font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; text-align: left; }
+.asks { margin: 0; padding: 0 0 0 18px; display: grid; gap: 4px; font-size: 14px; }
+.rec { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 8px 0; border: 0; background: none; text-align: left; font-weight: 600; color: var(--plum); }
+.rec + .rec { border-top: 1px solid var(--hair); }
+.rec span { min-width: 0; }
+.rec em { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 2px; font-style: normal; font-weight: 500; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.option .tag { display: block; width: fit-content; margin: 4px 0 2px; }
+.qa { margin: 0 0 18px; max-width: 56ch; }
+.qa dt { font-weight: 600; margin-top: 10px; }
+.qa dt:first-child { margin-top: 0; }
+.qa dd { margin: 2px 0 0; color: var(--muted); }
+.notes .was { margin: 0 0 18px; max-width: 56ch; }
+.task.same em { background: var(--blush); color: var(--plum); }
+@media (max-width: 340px) { .top { gap: 6px; } .chap { font-size: 12px; padding: 6px 9px; } .meta { font-size: 12px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="intro">
+    <h1>One sheet per task</h1>
+    <p>Every task in the sample opening plan, each as one sheet. There are five kinds; the switch shows one example of each, and the list at the bottom opens any task. Tap the pills to see what she would see. This is a mockup: nothing is saved.</p>
+  </header>
+  <nav class="kinds" id="kinds" aria-label="Kind of task"></nav>
+  <div class="stage">
+    <section class="phone" id="phone" aria-live="polite"></section>
+    <aside class="notes" id="notes"></aside>
+  </div>
+  <section class="all" id="all"></section>
+</main>
+<script>
+(function () {
+  'use strict';
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
+  var svg = function (d, size) { return '<svg viewBox="0 0 24 24" width="' + (size || 18) + '" height="' + (size || 18) + '" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+  var IC = {
+    close: svg('<path d="M6 6l12 12M18 6 6 18"/>'), check: svg('<path d="m5 12.5 4.5 4.5L19 7.500"/>', 16), plus: svg('<path d="M12 5v14M5 12h14"/>', 16),
+    out: svg('<path d="M8 16 17 7M9 7h8v8"/>', 16), cal: svg('<rect x="4" y="5" width="16" height="15" rx="2.500"/><path d="M4 10h16M9 3v4M15 3v4"/>', 16),
+    bottle: svg('<path d="M10 3h4v3l2 3v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9l2-3z"/><path d="M8 13h8"/>', 22), box: svg('<path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/>', 22),
+    person: svg('<circle cx="12" cy="8" r="3.500"/><path d="M5 20c.800-3.600 3.600-5.500 7-5.500s6.200 1.900 7 5.500"/>', 22), clock: svg('<circle cx="12" cy="12" r="8"/><path d="M12 8v4.500l3 1.500"/>', 18),
+    chev: svg('<path d="m9 6 6 6-6 6"/>', 16)
+  };
+  var day = function (n) { var d = new Date(); d.setDate(d.getDate() + n); return d; };
+  var fmt = function (d, opt) { return d.toLocaleDateString('en-US', opt || {weekday: 'short', month: 'short', day: 'numeric'}); };
+  var picked = function (v) { var p = String(v || '').split('-'); return p.length === 3 ? new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])) : null; };
+  var money = function (n) { return '$' + (n % 1 ? n.toFixed(2) : n); };
+
+  var KINDS = [['wait', 'Ask and wait'], ['choose', 'Choose'], ['confirm', 'Do and confirm'], ['own', 'Have or need'], ['file', 'Keep on file']];
+  var KIND_NAME = {}; KINDS.forEach(function (k) { KIND_NAME[k[0]] = k[1]; });
+  var EXAMPLE = {wait: 'step:sup-apply', choose: 'dec:booking', confirm: 'step:bank', own: 'step:room-own', file: 'comp:pro-liability'};
+  var C4 = '04 · Business & Insurance', C5 = '05 · Space & Room', C6 = '06 · Vendors & Backbar', C7 = '07 · Booking & Opening';
+  var S = {id: 'step:sup-apply', closed: false, laterOpen: false, later: '', t: {}};
+  var T = {};
+
+  /* ---------- state ---------- */
+  function st(id) {
+    if (!S.t[id]) {
+      var sp = T[id];
+      S.t[id] = {stand: 'none', check: '3', date: '', pick: '', yes: '', who: sp.who ? sp.who[0] : '', suite: 'Suite A', renew: 'year', rdate: '', skip: false, visited: false, openId: '', rows: {}, f: {}, open: {}};
+    }
+    return S.t[id];
+  }
+  function set(path, value) { var parts = path.split('.'), o = S; while (parts.length > 1) { var k = parts.shift(); if (o[k] == null || typeof o[k] !== 'object') o[k] = {}; o = o[k]; } o[parts[0]] = value; }
+  function get(path) { return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, S); }
+  var base = function (id) { return 't.' + id; };
+  var suiteKey = function (sp, s, key) { return sp.plan && sp.plan.suites ? s.suite + '/' + key : key; };
+
+  /* ---------- small pieces every sheet shares ---------- */
+  function head(sp) {
+    return '<span class="handle" aria-hidden="true"></span>' +
+      '<div class="top"><span class="chap">' + esc(sp.chap) + '</span><span class="meta">' + esc(sp.meta) + '</span><button type="button" class="close" data-act="close" aria-label="Close">' + IC.close + '</button></div>' +
+      '<h2 class="title">' + esc(sp.title) + '</h2>' +
+      '<div class="ember"><img src="img/ember.webp" alt=""><p>' + esc(sp.ember) + '</p></div>';
+  }
+  function pills(path, list, value, soft) {
+    return '<div class="pills" role="group">' + list.map(function (x, n) {
+      return '<button type="button" class="pill' + (soft === true || (soft === 'first' && n === 0) ? ' quiet' : '') + '" data-set="' + esc(path) + '=' + esc(x[0]) + '" aria-pressed="' + (value === x[0]) + '">' + (x[2] || '') + esc(x[1]) + '</button>';
+    }).join('') + '</div>';
+  }
+  var said = function (text, undo) { return '<p class="said" role="status">' + IC.check + '<span>' + esc(text) + '</span>' + (undo ? '<button type="button" class="undo" data-undo="' + esc(undo) + '">Undo</button>' : '') + '</p>'; };
+  function textField(path, value, label, ph, small) {
+    var id = 'f-' + path.replace(/[^a-z0-9]/gi, '-');
+    return '<div class="field"><label for="' + id + '">' + esc(label) + '</label><input id="' + id + '" type="text" maxlength="120" placeholder="' + esc(ph || '') + '" data-bind="' + esc(path) + '" value="' + esc(value || '') + '">' + (small ? '<p class="small">' + esc(small) + '</p>' : '') + '</div>';
+  }
+  function amountField(path, value, label, to) {
+    var id = 'f-' + path.replace(/[^a-z0-9]/gi, '-');
+    return '<div class="field"><label for="' + id + '">' + esc(label) + '</label><div class="money"><span>$</span><input id="' + id + '" type="text" inputmode="decimal" maxlength="7" data-bind="' + esc(path) + '" value="' + esc(value || '') + '"></div>' + (to ? '<p class="small">' + esc(to) + '</p>' : '') + '</div>';
+  }
+  var more = function (path, label) { return '<button type="button" class="more" data-toggle="' + esc(path) + '">' + IC.plus + esc(label) + '</button>'; };
+  /* A list of answer pieces. `b` is where they are kept, `o` is that object. */
+  function fields(b, o, list) {
+    o.f = o.f || {}; o.open = o.open || {};
+    return (list || []).map(function (d) {
+      if (d.when && o.f[d.when[0]] !== d.when[1]) return '';
+      var p = b + '.f.' + d.id, v = o.f[d.id];
+      if (d.t === 'pills') return '<p class="eyebrow">' + esc(d.eyebrow) + '</p>' + pills(p, d.list, v);
+      if (d.t === 'date') return '<div class="field"><label for="f-date-' + esc(d.id) + '">' + esc(d.label) + '</label><input id="f-date-' + esc(d.id) + '" type="date" data-bind="' + esc(p) + '" value="' + esc(v || '') + '"></div>';
+      if (d.t === 'small') return '<p class="small">' + esc(d.text) + '</p>';
+      var inner = d.t === 'amount' ? amountField(p, v, d.label, d.to) : textField(p, v, d.label, d.ph, d.t === 'note' ? 'Your words stay on your device.' : d.small);
+      return d.t === 'note' || d.closed ? (o.open[d.id] ? inner : more(b + '.open.' + d.id, d.label)) : inner;
+    }).join('');
+  }
+  function checkBack(b, s, eyebrow) {
+    var date = s.check === '3' ? day(3) : s.check === 'week' ? day(7) : picked(s.date);
+    var html = '<p class="eyebrow">' + esc(eyebrow || 'Check back on') + '</p>' + pills(b + '.check', [['3', 'In 3 days'], ['week', 'Next week'], ['pick', 'Pick date', IC.cal + ' ']], s.check);
+    if (s.check === 'pick') html += '<div class="field"><label for="f-check">Date</label><input id="f-check" type="date" data-bind="' + esc(b) + '.date" data-render value="' + esc(s.date) + '"></div>';
+    return {html: html, date: date};
+  }
+  function foot(primary, links, hint) {
+    var later = '';
+    if (S.laterOpen) later = '<div class="later"><p class="eyebrow">Do this later</p>' + pills('later', [['Tomorrow', 'Tomorrow'], ['This week', 'This week'], ['Next week', 'Next week']], S.later) +
+      (S.later ? said('Moved to ' + S.later.toLowerCase() + '. Today shows your next step.', 'later') : '') + '</div>';
+    return '<footer class="foot">' + later + (primary ? '<button type="button" class="primary" data-act="' + primary[1] + '">' + esc(primary[0]) + (primary[2] || '') + '</button>' : '') +
+      (hint ? '<p class="hint">' + esc(hint) + '</p>' : '') +
+      '<div class="links">' + links.map(function (l) { return '<button type="button" class="link" data-act="' + l[1] + '">' + esc(l[0]) + ' ›</button>'; }).join('') + '</div></footer>';
+  }
+  var body = function (html) { return '<div class="sheet"><div class="sheet-body">' + html + '</div>'; };
+  /* The card that shows what her plan already knows. */
+  function planCard(id, sp, s) {
+    var p = sp.plan; if (!p && !sp.who) return '';
+    p = p || {}; var b = base(id);
+    var h = '<section class="card"><p class="eyebrow">' + esc(p.eyebrow || 'Who are you asking?') + '</p>';
+    if (p.who) h += '<div class="who"><span class="medal">' + IC[p.who.icon || 'bottle'] + '</span><div><strong>' + esc(p.who.name) + '</strong>' + (p.who.tag ? '<span class="tag">' + esc(p.who.tag) + '</span>' : '') + '</div>' + (p.who.from ? '<span class="from">From<br>' + esc(p.who.from) + '</span>' : '') + '</div>';
+    if (sp.who) h += pills(b + '.who', sp.who.map(function (n) { return [n, n]; }), s.who);
+    if (p.suites) h += pills(b + '.suite', [['Suite A', 'Suite A'], ['Suite B', 'Suite B']], s.suite, true) + '<p class="small">Rent in your plan: ' + (s.suite === 'Suite A' ? '$1,450' : '$1,300') + ' a month.</p>';
+    if (p.choice) h += pills(b + '.f.' + p.choice.id, p.choice.list, s.f[p.choice.id]);
+    var top = p.who || sp.who || p.suites || p.choice, rest = p.chips || p.tags || p.list || p.rows || p.text || p.link;
+    if (top && rest) h += '<div class="rule"></div>';
+    if (p.chips) h += '<p class="small">' + esc(p.chipsLabel || 'Done in your plan') + '</p><div class="row">' + p.chips.map(function (c) { return '<span class="ready">' + IC.check + esc(c) + '</span>'; }).join('') + '</div>';
+    if (p.tags) h += '<p class="small">' + esc(p.tagsLabel) + '</p><div class="row">' + p.tags.map(function (c) { return '<span class="tag">' + esc(c) + '</span>'; }).join('') + '</div>';
+    if (p.list) h += '<p class="small">' + esc(p.listLabel) + '</p><ul class="asks">' + p.list.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>';
+    if (p.rows) h += '<div class="list">' + p.rows.map(function (r) { var t = S.t[r[0]], state = t && t.skip ? 'Set aside' : t && t.stand === 'done' ? 'On file' : t && t.stand === 'wait' ? 'Waiting' : 'To confirm'; return (T[r[0]] ? '<button type="button" class="rec" data-task="' + esc(r[0]) + '">' : '<div class="rec">') + '<span>' + esc(r[1]) + '</span><em>' + state + (T[r[0]] ? ' ' + IC.chev : '') + '</em>' + (T[r[0]] ? '</button>' : '</div>'); }).join('') + '</div>';
+    if (p.text) h += '<p class="small">' + esc(p.text) + '</p>';
+    if (p.link) h += '<button type="button" class="out" data-act="visit">' + esc(p.link) + ' ' + IC.out + '</button>' + (s.visited ? '<p class="small">' + esc(p.linkHint || 'In the app this opens in a new tab.') + '</p>' : '');
+    return h + '</section>';
+  }
+
+  /* ---------- the five sheets ---------- */
+  function sheetChoose(id, sp, s) {
+    var b = base(id);
+    var opts = sp.options.concat(sp.other === false ? [] : [['other', 'Something else', 'Tell us which one.']]);
+    var options = opts.map(function (t) { return '<button type="button" class="option" data-set="' + b + '.pick=' + t[0] + '" aria-pressed="' + (s.pick === t[0]) + '"><i>' + (s.pick === t[0] ? IC.check : '') + '</i><span><strong>' + esc(t[1]) + '</strong>' + (t[3] ? '<span class="tag">Suggested for you</span> ' : '') + '<small>' + esc(t[2]) + (t[3] ? ' ' + esc(t[3]) : '') + '</small></span></button>'; }).join('');
+    var tray = '';
+    if (s.pick) tray = '<div class="tray">' + (s.pick === 'other' ? textField(b + '.f.other', s.f.other, 'Which one?', '') : '') + fields(b, s, sp.fields) + said(sp.said || 'Saved in your plan and in My Decision Log.', 'pick') + '</div>';
+    return body(head(sp) + planCard(id, sp, s) + '<section class="card"><p class="eyebrow">Pick one</p>' + options + (sp.foot ? '<p class="small">' + esc(sp.foot) + '</p>' : '') + tray + '</section>') +
+      foot(s.pick ? ['Done', 'done'] : null, s.pick ? [] : [['Decide later', 'later']]) + '</div>';
+  }
+  function sheetWait(id, sp, s) {
+    var b = base(id), tray = '';
+    if (s.stand === 'wait') { var c = checkBack(b, s, sp.waitEyebrow); tray = '<div class="tray">' + c.html + fields(b, s, sp.waitFields) + said(c.date ? (sp.waitSaid ? sp.waitSaid(fmt(c.date)) : 'On Today under Waiting. Check back ' + fmt(c.date) + '.') : 'Pick a date to check back.', 'stand') + '</div>'; }
+    if (s.stand === 'done') tray = '<div class="tray">' + fields(b, s, (sp.doneFields || []).map(function (d) { return d.t === 'pills' && sp.plan && sp.plan.suites ? {t: d.t, id: s.suite + '/' + d.id, eyebrow: d.eyebrow, list: d.list} : d; })) + said(typeof sp.doneSaid === 'function' ? sp.doneSaid(s) : sp.doneSaid, 'stand') + (sp.nextLine ? '<p class="small">' + esc(sp.nextLine) + '</p>' : '') + '</div>';
+    var none = s.stand === 'none';
+    return body(head(sp) + planCard(id, sp, s) +
+      '<section class="card"><p class="eyebrow">Where does this stand?</p>' + pills(b + '.stand', [['none', sp.stand[0]], ['wait', sp.stand[1]], ['done', sp.stand[2]]], s.stand, 'first') + tray + '</section>') +
+      foot(none ? (sp.site ? ['Open ' + sp.site, 'visit', ' ' + IC.out] : null) : ['Done', 'done'], none ? [['Do this later', 'later']] : [], none && s.visited && sp.site ? sp.siteHint : '') + '</div>';
+  }
+  function sheetConfirm(id, sp, s) {
+    var b = base(id);
+    if (sp.auto) return body(head(sp) + planCard(id, sp, s)) + foot(null, [['Do this later', 'later']]) + '</div>';
+    var list = sp.pills || [['no', 'Not yet'], ['yes', 'Yes']], yes = list[list.length - 1][0], done = s.yes === yes;
+    var tray = done ? '<div class="tray">' + fields(b, s, sp.fields) + said(sp.said || 'Step complete.', 'yes') + (sp.nextLine ? '<p class="small">' + esc(sp.nextLine) + '</p>' : '') + '</div>' : '';
+    return body(head(sp) + planCard(id, sp, s) + '<section class="card"><p class="eyebrow">' + esc(sp.ask) + '</p>' + pills(b + '.yes', list, s.yes, 'first') + tray + '</section>') +
+      foot(done ? ['Done', 'done'] : null, done ? [] : [['Do this later', 'later']]) + '</div>';
+  }
+  function ownRows(sp) { return typeof sp.rows === 'function' ? sp.rows() : sp.rows; }
+  function rowState(sp, s, r) { var k = suiteKey(sp, s, r.id); if (!s.rows[k]) s.rows[k] = {on: !!(sp.defaultOn || (sp.seed && r.on)), f: sp.seed && r.f ? JSON.parse(JSON.stringify(r.f)) : {}, open: {}}; return s.rows[k]; }
+  function sheetOwn(id, sp, s) {
+    var b = base(id), rows = ownRows(sp), on = 0;
+    var html = rows.map(function (r) {
+      var k = suiteKey(sp, s, r.id), rs = rowState(sp, s, r); if (rs.on) on++;
+      var sub = sp.sub ? sp.sub(r, rs) : (r.note || '');
+      var thumb = sp.thumb === false ? '' : r.img ? '<img src="img/' + r.img + '.webp" alt="">' : '<span class="medal">' + IC[sp.icon || 'box'] + '</span>';
+      var canOpen = rs.on && sp.tray, tray = '';
+      if (s.openId === k && canOpen) tray = '<div class="tray">' + fields(b + '.rows.' + k, rs, sp.tray(r, rs)) + said(sp.rowSaid(r, rs), 'row:' + k) + '</div>';
+      return '<div class="item"><div class="item-row">' + thumb + '<button type="button" class="item-name" data-rowopen="' + esc(k) + '"' + (canOpen ? '' : ' tabindex="-1"') + '><strong>' + esc(r.name) + '</strong>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</button>' +
+        '<button type="button" class="state' + (rs.on ? ' have' : '') + '" data-row="' + esc(k) + '" aria-pressed="' + rs.on + '">' + esc(sp.pill[rs.on ? 1 : 0]) + '</button></div>' + tray + '</div>';
+    }).join('');
+    if (!rows.length) html = '<p class="small">' + esc(sp.empty || 'Nothing on this list.') + '</p>';
+    return body(head(sp) + planCard(id, sp, s) + '<section class="card"><p class="eyebrow">' + esc(sp.count(rows.length, on, s)) + '</p><div class="list">' + html + '</div>' + fields(b, s, sp.fields) + '</section>') +
+      foot([sp.primary || 'Done', 'done'], [['Do this later', 'later']]) + '</div>';
+  }
+  function sheetFile(id, sp, s) {
+    var b = base(id), tray = '';
+    if (s.stand === 'wait') { var c = checkBack(b, s); tray = '<div class="tray">' + c.html + fields(b, s, sp.waitFields) + said(c.date ? 'On Today under Waiting. Check back ' + fmt(c.date) + '.' : 'Pick a date to check back.', 'stand') + '</div>'; }
+    if (s.stand === 'done') {
+      var renew = s.renew === 'year' ? day(365) : picked(s.rdate);
+      tray = '<div class="tray"><p class="eyebrow">Renewal date</p>' + pills(b + '.renew', [['year', 'In 1 year'], ['pick', 'Pick date', IC.cal + ' ']], s.renew) +
+        (s.renew === 'pick' ? '<div class="field"><label for="f-rdate">Date</label><input id="f-rdate" type="date" data-bind="' + b + '.rdate" data-render value="' + esc(s.rdate) + '"></div>' : '') +
+        fields(b, s, sp.doneFields) + said('On file in your practice records' + (renew ? ', renewal ' + fmt(renew, {month: 'short', year: 'numeric'}) : '') + '.', 'stand') + '</div>';
+    }
+    if (s.skip) tray = '<div class="tray">' + said('Marked as not part of your setup. You can bring it back from My Milestone.', 'skip') + '</div>';
+    var none = s.stand === 'none' && !s.skip, site = sp.who ? s.who.replace(' (broker)', '') + '’s site' : '';
+    return body(head(sp) + planCard(id, sp, s) +
+      '<section class="card"><p class="eyebrow">Where does this stand?</p>' + pills(b + '.stand', [['none', sp.stand[0]], ['wait', sp.stand[1]], ['done', sp.stand[2]]], s.skip ? '' : s.stand, 'first') + tray + '</section>') +
+      foot(none ? (site ? ['Open ' + site, 'visit', ' ' + IC.out] : null) : ['Done', 'done'], none ? [['Do this later', 'later']].concat(sp.skip ? [['Not part of my setup', 'skip']] : []) : [], none && s.visited && site ? 'In the app this opens their page. When you have asked, tap ' + sp.stand[1] + '.' : '') + '</div>';
+  }
+  var SHEET = {choose: sheetChoose, wait: sheetWait, confirm: sheetConfirm, own: sheetOwn, file: sheetFile};
+
+  /* What Today shows once she closes the sheet: [label, title, line, what moved]. */
+  function after(id, sp, s) {
+    var chapter = sp.chap.split(' · ')[1], moves = chapter + ' moves forward one step.';
+    if (sp.k === 'choose') { if (!s.pick) return null; var o = sp.options.filter(function (x) { return x[0] === s.pick; })[0]; return ['Done', sp.title, o ? o[1] : (s.f.other || 'Something else'), sp.next || 'Your choice is in My Decision Log.']; }
+    if (sp.k === 'wait' || sp.k === 'file') {
+      if (s.skip) return ['Set aside', sp.title, 'Not part of your setup', 'It no longer counts toward ' + chapter + '.'];
+      var c = checkBack(base(id), s);
+      if (s.stand === 'wait') return ['Waiting', sp.waitTitle || sp.title, c.date ? (sp.waitLine || 'Check back ') + fmt(c.date) : 'No date yet', 'Today moves on to your next step. ' + (sp.counts || 'The milestone counts this step when it is finished.')];
+      if (s.stand === 'done') return ['Done', sp.title, sp.k === 'file' ? 'On file' + (s.who ? ' with ' + s.who : '') : sp.stand[2], sp.next || moves];
+      return null;
+    }
+    if (sp.k === 'confirm') { var list = sp.pills || [['no', 'Not yet'], ['yes', 'Yes']]; return !sp.auto && s.yes === list[list.length - 1][0] ? ['Done', sp.title, sp.doneLine ? sp.doneLine(s) : 'Done', sp.next || moves] : null; }
+    var rows = ownRows(sp), on = rows.filter(function (r) { return rowState(sp, s, r).on; }).length;
+    return ['Done', sp.title, sp.afterLine(rows.length, on, s), sp.next || moves];
+  }
+
+  /* ---------- the 38 tasks of the sample plan ---------- */
+  var ARRIVE = [['week', 'This week'], ['next', 'Next week'], ['unsure', 'Not sure yet']];
+  var ROOM = [
+    {id: 'stool', name: 'Practitioner stool', img: 'stool', suite: true}, {id: 'trolley', name: 'Treatment trolley', img: 'trolley', suite: true},
+    {id: 'light', name: 'Task lighting', img: 'task-light', suite: true}, {id: 'storage', name: 'Closed storage', img: 'storage', suite: true},
+    {id: 'warmer', name: 'Towel warmer', est: 139, suite: true}, {id: 'steamer', name: 'Facial steamer', est: 239},
+    {id: 'linens', name: 'Linens and covers', img: 'linens', on: true, f: {place: 'home'}}, {id: 'speaker', name: 'Speaker'}, {id: 'bin', name: 'Covered trash can', est: 19.99, suite: true}
+  ];
+  var PLACE = {home: 'At home', suite: 'In suite', provided: 'Suite provides'};
+  var PRODUCTS = [{id: 'cleanser', name: 'Cleanser'}, {id: 'exfoliant', name: 'Enzyme exfoliant'}, {id: 'mask', name: 'Treatment mask'}, {id: 'serum', name: 'Hydrating serum'}, {id: 'moisturizer', name: 'Moisturizer'}, {id: 'spf', name: 'Sunscreen'}];
+  var CHECKS = [{id: 'sink', name: 'A sink in or near the room', note: 'For your hydro facial machine'}, {id: 'door', name: 'A door that closes'}, {id: 'storage', name: 'Storage you can lock'}, {id: 'parking', name: 'Parking and an easy entrance'}, {id: 'laundry', name: 'A place for laundry'}];
+  var EXTRA = [['included', 'Included in rent'], ['extra', 'Costs extra']];
+  var STAND_INS = 'The product names here are stand-ins. The app lists the products on her own menu.';
+
+  // 04 · Business & Insurance
+  T['dec:biz-help'] = {k: 'choose', chap: C4, meta: 'A decision', title: 'Who will help you set up the business?', ember: 'The right structure depends on your license and your state. An adviser gets it right the first time.',
+    options: [['cpa', 'An accountant', 'Sets up taxes and bookkeeping. Often files the business for you.', 'For a skincare studio, an accountant usually covers it.'], ['attorney', 'A health-care attorney', 'Best if you offer medical services. Knows the ownership rules for clinics.']],
+    fields: [{t: 'amount', id: 'fee', label: 'Add the fee they quoted', to: 'Goes to Money › To open as Professional advice and setup support.', closed: true}, {t: 'note', id: 'note', label: 'Note what you want help with', ph: 'Choosing a structure, sales tax'}],
+    next: 'A call with your adviser is added to Business & Insurance.',
+    q: [['Which setup decisions do you need help with?', 'An optional note, closed until she wants it.'], ['What is included in the quoted fee?', 'One optional amount that goes to Money.']], pre: 'The suggestion comes from her role, esthetician.'};
+  T['step:biz-name'] = {k: 'confirm', chap: C4, meta: 'About 15 min', title: 'Choose your business name', ember: 'Your registration, your bank account and your web address all carry this name.',
+    plan: {eyebrow: 'Before you decide', text: 'Check that the web address is free too.', link: 'Check if the web address is taken'},
+    ask: 'Have you chosen the name?', fields: [{t: 'text', id: 'name', label: 'The name', ph: 'Willow Aesthetics'}], said: 'Step complete. This is the name in your plan.',
+    doneLine: function (s) { return s.f.name || 'Name chosen'; },
+    q: [['What name do you want on your filings and bank account?', 'One short line, asked only after she taps Yes.'], ['Where did you check its availability?', 'Gone. The link does the check.']], pre: 'Her practice name, when My Menu already has one.'};
+  T['step:biz-register'] = {k: 'wait', chap: C4, meta: 'About 30 min', title: 'Register the business', ember: 'Start this now. Your state decides how long it takes.',
+    plan: {eyebrow: 'Who files it', who: {icon: 'person', name: 'Your accountant', tag: 'From your choice of adviser'}, chipsLabel: 'Before you file', chips: ['Call with your adviser', 'Business name chosen'], link: 'Start an LLC in Massachusetts'},
+    stand: ['Not filed', 'Filed · Waiting', 'Registered'], waitFields: [{t: 'note', id: 'note', label: 'Note what you filed', ph: 'LLC, filed online'}],
+    doneFields: [{t: 'amount', id: 'paid', label: 'Add what you paid', to: 'Goes to Money › To open as Business registration and initial filings.', closed: true}],
+    doneSaid: 'Step complete. Get your tax ID (EIN) is open now.', waitTitle: 'Business registration', counts: 'The milestone counts this step when the state has registered it.', next: 'Next in Business & Insurance: Get your tax ID (EIN).',
+    q: [['Which filing office handles the structure you chose?', 'A link to her own state’s page.'], ['What did you submit, what did you pay, and when should you check back?', 'A check-back date in one tap, an optional note and an optional amount.']],
+    pre: 'Her state, her adviser, and the two steps that come before. Waiting uses the wait the plan already keeps (started on, and how long they said).'};
+  T['step:ein'] = {k: 'confirm', chap: C4, meta: 'About 15 min', title: 'Get your tax ID (EIN)', ember: 'It is free from the IRS. Never pay a website for it.',
+    plan: {eyebrow: 'Have ready', chips: ['Registration'], text: 'Use the business name in your plan.', link: 'Apply at IRS.gov'},
+    ask: 'Do you have your EIN?', fields: [{t: 'small', text: 'We never ask for the number itself.'}, {t: 'note', id: 'note', label: 'Note where you keep the confirmation', ph: 'Filing folder, top drawer'}],
+    said: 'Step complete. Open a business bank account is open now.', doneLine: function () { return 'EIN received'; }, next: 'Next in Business & Insurance: Open a business bank account.',
+    q: [['Which business name and address will you use on the application?', 'Gone. Her plan already has the name.'], ['Where will you keep the confirmation once it arrives?', 'An optional note that stays on her device.']], pre: 'Registration shows ticked because her plan says it is done.'};
+  T['step:bank'] = {k: 'confirm', chap: C4, meta: 'About 30 min', title: 'Open a business bank account', ember: 'It keeps the practice’s money apart from your own from the first payment.',
+    plan: {eyebrow: 'Bring with you', chips: ['Registration', 'EIN'], text: 'Both are steps you finished earlier in Business & Insurance.'},
+    ask: 'Is the account open?', fields: [{t: 'pills', id: 'fee', eyebrow: 'Monthly fee the bank confirmed', list: [['none', 'No fee'], ['amount', 'Enter amount']]}, {t: 'amount', id: 'amount', label: 'Fee a month', when: ['fee', 'amount']}, {t: 'note', id: 'note', label: 'Note the minimum balance', ph: '$500 to waive the fee'}],
+    said: 'Step complete. Your answer is in My Decision Log.', doneLine: function (s) { return s.f.fee === 'none' ? 'No monthly fee' : s.f.fee === 'amount' && s.f.amount ? '$' + s.f.amount + ' a month' : 'Fee not noted yet'; },
+    diff: ['Yes or no first. A short answer is asked only after Yes, and only the one that matters.', 'Bring with you shows her own earlier steps, ticked because her plan says they are done.', 'No grey button. Tapping Yes completes the step.'],
+    q: [['Which account meets your expected deposit and payment needs?', 'Gone. It asked for an essay.'], ['What monthly fee or minimum balance did the bank confirm?', 'Two pills, No fee or Enter amount, and an optional note for the minimum balance.']], pre: 'Registration and EIN, from the steps before.'};
+  T['comp:pro-liability'] = {k: 'file', chap: C4, meta: 'A record to keep', title: 'Professional liability insurance', ember: 'Ask if it covers every service you plan to offer.',
+    who: ['CM&F Group', 'ASCP', 'ERGO NEXT Insurance', 'PPIB (broker)'], plan: {tagsLabel: 'Ask about what is on your menu', tags: ['Signature facial', 'Hydro facial']},
+    stand: ['To confirm', 'Asked · Waiting', 'On file'], waitFields: [{t: 'note', id: 'note', label: 'Note what they asked for', ph: 'Proof of training for hydro facials'}],
+    doneFields: [{t: 'amount', id: 'cost', label: 'Add what it costs a month', to: 'Goes to Money › Monthly as Business and professional insurance.', closed: true}, {t: 'note', id: 'policy', label: 'Note the policy number or contact', ph: 'Policy 00-1234, agent Dana'}], skip: true,
+    diff: ['The insurers come from her profile. One is chosen with a tap, with no chips repeated on a second sheet.', 'On file asks for a renewal date with one tap. Cost and policy number are optional and closed until she wants them.', 'Not part of my setup is a quiet link, not a dropdown choice.', 'One save path. Today this record has two save buttons.'],
+    q: [['Which professional services did the insurer confirm are covered?', 'Her menu services, shown as what to ask about.'], ['Where are the coverage details and renewal date recorded?', 'A renewal date in one tap, and an optional note.']], pre: 'The insurers for her role and state, and the services on her menu.'};
+  T['comp:business-liability'] = {k: 'file', chap: C4, meta: 'A record to keep', title: 'Business liability insurance', ember: 'Your landlord may ask for proof.',
+    who: ['ERGO NEXT Insurance', 'PPIB (broker)'], plan: {text: 'Ask if it covers your address and what you do there.'},
+    stand: ['To confirm', 'Asked · Waiting', 'On file'], waitFields: [{t: 'note', id: 'note', label: 'Note what they asked for', ph: 'The suite address'}],
+    doneFields: [{t: 'amount', id: 'cost', label: 'Add what it costs a month', to: 'Goes to Money › Monthly as Business and professional insurance.', closed: true}, {t: 'note', id: 'policy', label: 'Note the limit and start date', ph: '$1M, starts Feb 1'}], skip: true,
+    q: [['Does the policy cover this address and the activities planned there?', 'One line of what to ask. Her answer is the On file pill.'], ['What limit, start date and premium did the broker confirm?', 'An optional amount that goes to Money, and an optional note.']], pre: 'The insurers that write this cover for her role and state.'};
+  T['comp:business-license'] = {k: 'file', chap: C4, meta: 'A record to keep', title: 'Local business license', ember: 'Start this now. Your city or county decides how long it takes.',
+    plan: {eyebrow: 'Who to ask', text: 'Your city or county tells you what it needs.'},
+    stand: ['To confirm', 'Applied · Waiting', 'On file'], waitFields: [{t: 'note', id: 'note', label: 'Note the filing reference', ph: 'Application 2291'}],
+    doneFields: [{t: 'amount', id: 'cost', label: 'Add the fee', to: 'Goes to Money › To open as Licenses and permits.', closed: true}], skip: true,
+    q: [['Which local office handles your business at this address?', 'One line that sends her to her city or county.'], ['What filing reference, fee or follow-up date did they give you?', 'A check-back date in one tap, an optional note and an optional amount.']], pre: 'Nothing yet. The plan has no checked link for her city.'};
+  T['step:open-comply'] = {k: 'confirm', auto: true, chap: C4, meta: 'About 10 min', title: 'Check your Stay compliant list', ember: 'Everything is on file before your first client.',
+    plan: {eyebrow: 'Your records', rows: [['comp:license', 'Esthetician license'], ['comp:pro-liability', 'Professional liability insurance'], ['comp:business-liability', 'Business liability insurance'], ['comp:business-license', 'Local business license'], ['comp:establishment', 'Establishment or facility license']], text: 'Tap a record to open it. This step completes itself when each one is on file or set aside.'},
+    q: [['Which records for Signature facial still need an answer?', 'The list itself, from her plan.'], ['Who can confirm each outstanding item before opening?', 'Gone. Each record’s own sheet says who to ask.']], pre: 'Her five records and where each one stands.'};
+
+  // 05 · Space & Room
+  T['dec:space-type'] = {k: 'choose', chap: C5, meta: 'A decision', title: 'What kind of space fits your start?', ember: 'Your space sets your rent, your room and what you can offer.',
+    options: [['suite', 'A salon suite in a shared building', 'A smaller commitment to begin. Often ready to move in.', 'Starting solo, a suite keeps your risk small.'], ['sublease', 'A room inside a clinic or salon', 'Ask whose facility license covers the room and your services.'], ['lease', 'My own leased storefront or office', 'Best if you open with a team. Room to grow, and you control the layout.']], other: false,
+    fields: [{t: 'note', id: 'note', label: 'Note who controls access and shared areas', ph: 'Front desk holds the keys'}],
+    q: [['Will you share a clinic, rent a suite or hold the lease yourself?', 'The three options.'], ['Who controls access, shared facilities and the terms for Signature facial?', 'An optional note.']], pre: 'The suggestion comes from her answer about working solo or with a team.'};
+  T['step:space-needs'] = {k: 'own', chap: C5, meta: 'About 10 min', title: 'List what the room must have', ember: 'It turns every visit into a quick yes or no.', thumb: false,
+    rows: CHECKS, pill: ['Not for me', 'Need it ✓'], defaultOn: true, primary: 'That is my list',
+    count: function (n, on) { return 'On your room tour · ' + on + ' to look for'; }, afterLine: function (n, on) { return on + ' things to look for at each space'; }, next: 'Your list goes with you to Visit two spaces.',
+    noq: 'This step has no typed questions today. It shows the same five checks and a notes box.', pre: 'The sink line names her hydro facial machine because it is on her menu.', flag: 'Taking a check off her list would be new saved data. Without it, this sheet shows the five checks with nothing to tap.'};
+  T['step:space-tour'] = {k: 'own', chap: C5, meta: 'About 90 min', title: 'Visit two spaces', ember: 'Seeing two side by side makes the differences plain.', thumb: false,
+    plan: {eyebrow: 'Which space are you in?', suites: true}, rows: CHECKS, pill: ['To check', 'Has it ✓'],
+    fields: [{t: 'note', id: 'share', label: 'Note who else shares the space, and when', ph: 'A lash artist, Tuesdays and Thursdays'}],
+    count: function (n, on, s) { return s.suite + ' · ' + on + ' of ' + n; },
+    afterLine: function (n, on, s) { return s.suite + ' has ' + on + ' of ' + n; }, next: 'Ask what the rent includes is open now.',
+    noq: 'This step has no typed questions today. It lists the checks for each space as one long line.', pre: 'Her two spaces and their rent, and the checks from her room list.'};
+  T['step:space-included'] = {k: 'wait', chap: C5, meta: 'About 10 min', title: 'Ask what the rent includes', ember: 'What the rent leaves out becomes a monthly cost of its own.',
+    plan: {eyebrow: 'Asking about', suites: true, listLabel: 'Ask for it in writing', list: ['Which utilities are included, with water for your hydro facial machine', 'If you can use a washer and dryer for client towels', 'If there is a sink for your hydro facial machine']},
+    stand: ['To ask', 'Asked · Waiting', 'Answered'], waitFields: [{t: 'note', id: 'note', label: 'Note who you asked', ph: 'Building manager, by email'}],
+    doneFields: [{t: 'pills', id: 'utilities', eyebrow: 'Utilities', list: EXTRA}, {t: 'pills', id: 'laundry', eyebrow: 'Laundry', list: EXTRA}, {t: 'pills', id: 'sink', eyebrow: 'Sink', list: [['existing', 'Already installed'], ['landlord', 'Landlord pays to install'], ['founder', 'I pay to install']]}, {t: 'amount', id: 'deposit', label: 'Add the deposit', to: 'Goes to Money › To open as Location deposit or move-in payment.', closed: true}],
+    doneSaid: function (s) { var any = ['utilities', 'laundry', 'sink'].some(function (k) { return s.f[s.suite + '/' + k]; }); return any ? 'Saved for ' + s.suite + '. Anything that costs extra waits in Money › Monthly for its amount.' : 'Tap what the landlord said for ' + s.suite + '.'; }, waitTitle: 'What the rent includes', next: 'Space & Room moves forward one step.',
+    noq: 'Today this step is its own form: each question opens a second sheet with chips, a text box and a date.', pre: 'Her spaces and their rent. The laundry and sink questions appear because of the services on her menu.'};
+  T['step:space-landlord'] = {k: 'wait', chap: C5, meta: 'About 20 min', title: 'Ask the landlord your questions', ember: 'The answers decide what you can do in the room.',
+    plan: {eyebrow: 'Asking about', suites: true, listLabel: 'Bring to the conversation', list: ['Permitted use for your services', 'What the rent includes', 'Deposit, lease length and how you can leave', 'Changes you are allowed to make', 'Can I add a sink for my hydro facial machine?'], link: 'Copy the questions', linkHint: 'In the app this copies the five questions, ready to send.'},
+    stand: ['To ask', 'Sent · Waiting', 'Answered'], waitFields: [{t: 'note', id: 'note', label: 'Note who you sent them to', ph: 'Building manager, by email'}],
+    doneFields: [{t: 'note', id: 'answer', label: 'Note the landlord’s answer', ph: 'Facials are fine, no plumbing changes'}],
+    doneSaid: function (s) { return 'Saved for ' + s.suite + '. Have the lease reviewed before you sign is open now.'; }, waitTitle: 'Questions for the landlord', next: 'Next in Space & Room: Have the lease reviewed before you sign.',
+    noq: 'Today this step shows the five topics and one large text box for the landlord’s answer.', pre: 'Her spaces. The sink question appears because a hydro facial is on her menu.'};
+  T['step:space-zoning'] = {k: 'wait', chap: C5, meta: 'About 20 min', title: 'Confirm the address allows your services', ember: 'It is far easier to check before you sign than after.',
+    plan: {eyebrow: 'Asking about', suites: true, text: 'Ask the landlord and your city about zoning and any inspection.', link: 'Find your city or county'},
+    stand: ['To ask', 'Asked · Waiting', 'Answered'], waitFields: [{t: 'note', id: 'note', label: 'Note who you asked', ph: 'City clerk, by email'}],
+    doneFields: [{t: 'pills', id: 'landlord', eyebrow: 'The landlord, in writing', list: [['yes', 'Confirmed'], ['no', 'Not yet']]}, {t: 'pills', id: 'city', eyebrow: 'Your city or county', list: [['yes', 'Confirmed'], ['no', 'Not yet']]}, {t: 'pills', id: 'permit', eyebrow: 'Inspection or permit', list: [['none', 'None needed'], ['list', 'On my list']]}, {t: 'note', id: 'who', label: 'Note who confirmed it', ph: 'City clerk, by email'}],
+    doneSaid: function (s) { return 'Saved for ' + s.suite + ' with today’s date.'; }, waitTitle: 'Zoning for your address',
+    noq: 'Today this step shows three lines to confirm and a text box labelled "Who confirmed it, and when".', pre: 'Her spaces. The date is added for her, so she never types it.'};
+  T['step:space-review'] = {k: 'wait', chap: C5, meta: 'About 30 min', title: 'Have the lease reviewed before you sign', ember: 'A lease is the largest commitment in your plan.',
+    plan: {eyebrow: 'Which lease?', suites: true, listLabel: 'Bring to your lease review', list: ['The permitted use covers your services', 'How you can leave, and what it costs', 'Who pays for repairs and changes']},
+    stand: ['Not sent', 'Sent · Waiting', 'Reviewed'], waitFields: [{t: 'note', id: 'note', label: 'Note who is reviewing it', ph: 'Attorney Reyes'}],
+    doneFields: [{t: 'amount', id: 'cost', label: 'Add what the review cost', to: 'Goes to Money › To open as Professional advice and setup support.', closed: true}, {t: 'note', id: 'change', label: 'Note what to change before you sign', ph: 'Ask for a 12-month term'}],
+    doneSaid: 'Step complete. Establishment or facility license is open now.', waitTitle: 'Lease review', next: 'Next in Space & Room: Establishment or facility license.',
+    noq: 'Today this step shows three topics and a notes box.', pre: 'Her spaces, and the step that opens after this one.'};
+  T['comp:establishment'] = {k: 'file', chap: C5, meta: 'A record to keep', title: 'Establishment or facility license', ember: 'Your space may need its own. Ask your board.',
+    plan: {eyebrow: 'Who covers the room?', choice: {id: 'cover', list: [['own', 'My own license'], ['building', 'The building’s'], ['unsure', 'Not sure yet']]}, link: 'Massachusetts Board of Cosmetology and Barbering'},
+    stand: ['To confirm', 'Applied · Waiting', 'On file'], waitFields: [{t: 'note', id: 'note', label: 'Note who you asked', ph: 'Board office, by phone'}],
+    doneFields: [{t: 'amount', id: 'cost', label: 'Add the fee', to: 'Goes to Money › To open as Licenses and permits.', closed: true}, {t: 'note', id: 'who', label: 'Note who confirmed it', ph: 'Board office, by phone'}], skip: true,
+    q: [['Does your room need its own facility license, or does the building cover it?', 'Three pills.'], ['Who confirmed that for the address you chose?', 'An optional note.']], pre: 'Her state board, from her role and state.'};
+  T['dec:room-buy'] = {k: 'choose', chap: C5, meta: 'A decision', title: 'How will you furnish the room?', ember: 'Buying in two rounds protects your budget.',
+    options: [['essentials', 'Start with the essentials', 'Bed or chair, light, stool, storage. Buy the rest once clients book.', 'Spend on what your first clients need.'], ['full', 'Buy the full setup now', 'Best if your space and services are final. One order, one delivery.']],
+    q: [['Which furnishings for Signature facial do you own already?', 'Gone from here. That is the step Mark what you already own.'], ['What will you buy now, borrow or defer?', 'The options.']], pre: 'Nothing. This is her call.'};
+  T['dec:bed'] = {k: 'choose', chap: C5, meta: 'A decision', title: 'Which treatment bed will you buy?', ember: 'Compare how it adjusts, what it holds and the delivered price, not the brand.',
+    options: [['manual', 'A manual bed', 'The lowest cost to start. Example: SkinAct Elegance, advertised at $479.'], ['electric', 'An electric bed', 'Adjusts at the touch of a button. Example: SkinAct Cosmo, advertised at $899.'], ['owned', 'I already own a bed', 'It stays off your purchases and your budget.']], other: false, foot: 'Example prices checked Nov 29, 2026.',
+    fields: [{t: 'amount', id: 'price', label: 'Add the delivered price', to: 'Goes to Money › To open as Treatment bed.', closed: true}],
+    q: [['Which bed fits your room and the positioning you need for Signature facial?', 'The options, each with a checked example.'], ['What does it cost with freight and accessories?', 'One optional amount that goes to Money.']], pre: 'The example beds and their advertised prices, from the research library.'};
+  T['step:room-measure'] = {k: 'confirm', chap: C5, meta: 'About 15 min', title: 'Measure the room', ember: 'Everything you buy has to fit the room you have.',
+    plan: {eyebrow: 'What to measure', text: 'Width, length, and where the door and sink are.'},
+    ask: 'Have you measured the room?', fields: [{t: 'text', id: 'size', label: 'Room size', ph: '10 ft by 12 ft'}, {t: 'note', id: 'note', label: 'Note where the door and sink are', ph: 'Door on the short wall, sink by the window'}],
+    said: 'Step complete. Your room size is with this step in My Decision Log.', doneLine: function (s) { return s.f.size || 'Measured'; },
+    q: [['Will your equipment fit through the doorway and into position?', 'Gone. She cannot answer it before she buys.'], ['What usable space remains around the treatment bed?', 'One short line for the room size.']], pre: 'Nothing. Only she has the tape measure.'};
+  T['step:room-own'] = {k: 'own', chap: C5, meta: 'About 10 min', title: 'Mark what you already own', ember: 'What you already own comes off your list and out of your budget.',
+    rows: ROOM, seed: true, pill: ['Still need', 'Have it ✓'], primary: 'That is everything I own',
+    sub: function (r, rs) { return rs.on ? PLACE[rs.f.place] || 'Tap to say where it is' : r.est ? money(r.est) + ' est.' : ''; },
+    rowInit: function (rs) { rs.f.place = rs.f.place || 'home'; },
+    tray: function (r) { return [{t: 'pills', id: 'place', eyebrow: 'Where is it?', list: [['home', 'At home'], ['suite', 'In suite']].concat(r.suite ? [['provided', 'Suite provides']] : [])}, {t: 'note', id: 'spot', label: 'Note where exactly', ph: 'Hall closet, top shelf'}]; },
+    rowSaid: function (r) { return r.est ? money(r.est) + ' est. came off Money › To open.' : 'Off your list to buy.'; },
+    count: function (n, on) { return 'Room essentials · ' + on + ' of ' + n + ' yours'; }, afterLine: function (n, on) { return on + ' yours, ' + (n - on) + ' still to buy'; }, next: 'What you still need is the list for your next step, Order what is missing.',
+    diff: ['The whole list, going down, one tap per row. Today this task shows nine Money boxes and no way to tick anything.', 'A price shows only where the library has a checked estimate, always with est.', 'Suite provides is offered only on things a suite can provide.', 'Tapping the chosen place again does nothing. Only the pill flips have and need.'],
+    q: [['Which items for Signature facial are already yours?', 'One tap per row.'], ['Which item still needs inspection, repair or a replacement part?', 'Gone. The optional note on a row covers it.']], pre: 'The room list for the services on her menu, with checked estimates where the library has them.', flag: 'Six of the nine rows have no checked estimate yet. They need research before they can show a dollar figure.'};
+  T['step:room-order'] = {k: 'own', chap: C5, meta: 'About 30 min', title: 'Order what is missing', ember: 'Start this now. The vendor decides how long it takes.',
+    rows: function () { var own = st('step:room-own'); return ROOM.filter(function (r) { return !rowState(T['step:room-own'], own, r).on; }); }, pill: ['To order', 'Ordered ✓'],
+    sub: function (r, rs) { var a = ARRIVE.filter(function (x) { return x[0] === rs.f.arrive; })[0]; return rs.on ? (a ? 'Arriving: ' + a[1].toLowerCase() : 'Tap to say when it arrives') : r.est ? money(r.est) + ' est.' : ''; },
+    tray: function () { return [{t: 'pills', id: 'arrive', eyebrow: 'Arriving', list: ARRIVE}, {t: 'amount', id: 'paid', label: 'Add what you paid', to: 'Replaces the estimate in Money › To open.', closed: true}]; },
+    rowSaid: function () { return 'Ordered. Today shows it the day it arrives.'; },
+    count: function (n, on) { return 'Still to buy · ' + on + ' of ' + n + ' ordered'; }, afterLine: function (n, on) { return on + ' ordered, ' + (n - on) + ' still to order'; }, empty: 'You own everything on the list. Nothing to order.',
+    q: [['Which missing item would prevent your first appointment?', 'Gone.'], ['What is its delivered price and earliest confirmed arrival?', 'On each row: when it arrives in one tap, and what she paid if she wants to add it.']], pre: 'The list is whatever she left as Still need in Mark what you already own. Try it: change a row there and come back.'};
+
+  // 06 · Vendors & Backbar
+  T['dec:skincare'] = {k: 'choose', chap: C6, meta: 'A decision', title: 'Which skincare line will you start with?', ember: 'One general line is enough to open. Add a specialty line when clients ask for it.',
+    options: [['circadia', 'Circadia', 'Start small and build up. No required opening order or minimum, Circadia says.'], ['skinscript', 'Skin Script', 'A general professional facial line. Ask about any opening or minimum order.'], ['facereality', 'Face Reality', 'Only if acne is your focus. An $800 certification comes first.']], foot: 'What each company says, checked Nov 29, 2026.',
+    next: 'Your line is in My suppliers. Apply for your first supplier account can start.',
+    q: [['Which line supports Signature facial on your opening menu?', 'The options.'], ['What minimum order and account approval does it involve?', 'Shown on each option, from the research library.']], pre: 'Lines that suit the services on her menu.'};
+  T['step:sup-list'] = {k: 'own', chap: C6, meta: 'About 15 min', title: 'List the products you will use first', ember: 'It keeps your first order to what your opening services use.', icon: 'bottle',
+    rows: PRODUCTS, pill: ['To order', 'On my shelf ✓'], primary: 'That is my list',
+    count: function (n, on) { return 'For your two facials · ' + on + ' of ' + n + ' on your shelf'; }, afterLine: function (n, on) { return on + ' on your shelf, ' + (n - on) + ' to order'; }, next: 'What is left to order is your first order.',
+    q: [['Which products will you actually use for Signature facial during opening week?', 'The list comes from her menu.'], ['Which are already on your shelf?', 'One tap per row.']], pre: 'The products her menu’s services use.', flag: STAND_INS};
+  T['step:sup-apply'] = {k: 'wait', chap: C6, meta: 'About 30 min', title: 'Apply for your first supplier account', ember: 'Start this now. Your supplier decides how long it takes.',
+    plan: {eyebrow: 'Your first supplier', who: {name: 'Circadia', tag: 'Signature facial', from: 'My Menu'}, chipsLabel: 'Before you apply', chips: ['Skincare line chosen', 'Product list ready'], text: 'Have your license and business details ready.'},
+    stand: ['Not started', 'Applied · Waiting', 'Approved'], site: 'Circadia’s site', siteHint: 'In the app this opens Circadia’s professional sign-up. When you have applied, tap Applied · Waiting.',
+    waitFields: [{t: 'note', id: 'note', label: 'Note what the rep asked for', ph: 'A copy of my license, by email'}],
+    doneSaid: 'Step complete. Circadia is in My suppliers.', nextLine: 'Next in Vendors & Backbar: Ask about the first order and returns.', waitTitle: 'Circadia supplier account', counts: 'The milestone counts this step when the account is approved.', next: 'Next in Vendors & Backbar: Ask about the first order and returns.',
+    diff: ['One sheet. On the test site this task is four: the task sheet, Work on this task, Task options and a form on top.', 'Her supplier comes from My Menu. Today she types it into a blank box.', 'Applied · Waiting clears the task off Today and shows it under Waiting. Only Approved completes the step.', 'One confirmation line, where she tapped, with Undo on the same line. No pop-up and no counter of questions answered.'],
+    q: [['Which supplier account do you need first for Signature facial?', 'The first card. Her line comes from My Menu.'], ['What did the rep request, and when will you hear back?', 'A check-back date in one tap, and an optional note.']], pre: 'Her skincare line, the service it is for, and the two steps before this one. Waiting uses the wait the plan already keeps.'};
+  T['step:sup-terms'] = {k: 'wait', chap: C6, meta: 'About 15 min', title: 'Ask about the first order and returns', ember: 'The opening order total is one of your largest first costs.',
+    plan: {eyebrow: 'Who you are asking', who: {name: 'Circadia', tag: 'Signature facial', from: 'My Menu'}, text: 'We wrote the message. Ask for the opening order total in writing.', link: 'Copy the message', linkHint: 'In the app this copies the message, ready to send to your rep.'},
+    stand: ['To ask', 'Asked · Waiting', 'Answered'], waitFields: [{t: 'note', id: 'note', label: 'Note who you asked', ph: 'Rep Dana, by email'}],
+    doneFields: [{t: 'pills', id: 'min', eyebrow: 'Opening minimum', list: [['none', 'None'], ['has', 'Has one']]}, {t: 'pills', id: 'returns', eyebrow: 'Returns and damaged shipments', list: [['yes', 'Accepted, in writing'], ['no', 'Not accepted']]}, {t: 'amount', id: 'total', label: 'Add the opening order total', to: 'Goes to Money › To open as Professional skincare line.', closed: true}, {t: 'note', id: 'ship', label: 'Note shipping and reorder terms', ph: 'Free shipping over $250'}],
+    doneSaid: 'Step complete. Place a small first order is open now.', waitTitle: 'First order terms from Circadia', next: 'Next in Vendors & Backbar: Place a small first order.',
+    q: [['What are the opening minimum, shipping cost and reorder minimum?', 'Two pills for the minimum, an optional amount and an optional note.'], ['Which returns or damaged shipments will the supplier accept in writing?', 'Two pills.']], pre: 'Her supplier, and the message already written for her.'};
+  T['step:sup-order'] = {k: 'confirm', chap: C6, meta: 'About 20 min', title: 'Place a small first order', ember: 'Start small. Reorder once clients come.',
+    plan: {eyebrow: 'Your supplier', who: {name: 'Circadia', tag: 'Signature facial', from: 'My Menu'}, chipsLabel: 'Before you order', chips: ['Terms answered', 'Product list ready']},
+    ask: 'Have you placed the order?', fields: [{t: 'amount', id: 'total', label: 'Order total', to: 'Goes to Money › To open as Professional skincare line.'}, {t: 'pills', id: 'arrive', eyebrow: 'Arriving', list: ARRIVE}, {t: 'note', id: 'note', label: 'Note the order number', ph: 'Order 48213'}],
+    said: 'Step complete. Today shows the order the day it arrives.', doneLine: function (s) { return s.f.total ? '$' + s.f.total + ' in Money › To open' : 'Total not added yet'; }, next: 'Next in Vendors & Backbar: Receive and check your first order.',
+    q: [['What quantity will cover your first bookings of Signature facial?', 'Gone. Ember’s line says it: start small.'], ['What total, order number and delivery date did the supplier confirm?', 'One amount, one tap for the arrival, and an optional note.']], pre: 'Her supplier and the two steps before this one.'};
+  T['step:sup-receive'] = {k: 'own', chap: C6, meta: 'About 15 min', title: 'Receive and check your first order', ember: 'You check what arrived while there is still time to put it right.', icon: 'bottle',
+    rows: PRODUCTS, pill: ['Not yet', 'Arrived ✓'], primary: 'Everything is checked',
+    sub: function (r, rs) { return rs.on ? (rs.f.how === 'problem' ? 'Damaged or short' : 'As ordered') : ''; }, rowInit: function (rs) { rs.f.how = rs.f.how || 'ok'; },
+    tray: function () { return [{t: 'pills', id: 'how', eyebrow: 'How did it arrive?', list: [['ok', 'As ordered'], ['problem', 'Damaged or short']]}, {t: 'note', id: 'note', label: 'Note what was wrong', ph: 'Cap cracked, one bottle short', when: ['how', 'problem']}]; },
+    rowSaid: function (r, rs) { return rs.f.how === 'problem' ? 'Noted. Tell Circadia while there is still time to put it right.' : 'Checked in. It is in your practice now.'; },
+    count: function (n, on) { return 'Your first order · ' + on + ' of ' + n + ' arrived'; }, afterLine: function (n, on) { return on + ' of ' + n + ' arrived'; }, next: 'Run a test appointment with a friend is open now.',
+    q: [['Does the shipment match your order quantities and product list?', 'One tap per product.'], ['Which items arrived damaged, short or too close to expiration?', 'A second tap, on that product only.']], pre: 'The products she ordered.', flag: STAND_INS};
+
+  // 07 · Booking & Opening
+  T['dec:cancellation'] = {k: 'choose', chap: C7, meta: 'A decision', title: 'How will you handle late cancellations?', ember: 'Set the notice window and fee before clients book.',
+    options: [['day', 'Card on file · 24 hours', 'Collect the agreed fee for a late cancellation.'], ['two-days', 'Card on file · 48 hours', 'Give longer appointments more notice.'], ['none', 'No cancellation fee', 'Record the policy you tell clients.']],
+    fields: [{t: 'note', id: 'where', label: 'Note where clients see the policy', ph: 'On the booking page, before they pay'}],
+    q: [['How much notice will you request and what fee will apply?', 'The options.'], ['Where will a client see and accept that policy?', 'An optional note.']], pre: 'Nothing. This is her call.'};
+  T['dec:email'] = {k: 'choose', chap: C7, meta: 'A decision', title: 'Where will your business email live?', ember: 'Suppliers and clients trust an address at your own name.',
+    options: [['google', 'Google Workspace', 'Best if you live in Gmail. Email at your own web address, with calendar and shared files.'], ['microsoft', 'Microsoft 365', 'Best if you use Outlook and Word. Email at your own web address.']],
+    fields: [{t: 'amount', id: 'cost', label: 'Add what the plan costs a month', to: 'Goes to Money › Monthly as Business email.', closed: true}, {t: 'note', id: 'owner', label: 'Note who manages the account', ph: 'Me, with my own login'}],
+    q: [['Who will own the domain and administer the mailbox?', 'An optional note.'], ['What will your selected plan cost after any introductory period?', 'One optional amount that goes to Money.']], pre: 'If she told us she uses Gmail or Outlook today, that option is suggested.'};
+  T['dec:booking'] = {k: 'choose', chap: C7, meta: 'A decision', title: 'Which booking tool will you use?', ember: 'One tool for booking and payments saves you from paying twice.',
+    options: [['ar', 'Aesthetic Record', 'Essentials: $15 per user a month, plus a $399 setup fee.'], ['gg', 'GlossGenius', 'Beauty plans from $24 a month, medspa plans from $148, billed yearly.'], ['square', 'Square Appointments', 'A free plan, or Plus at $49 a month per location.']], foot: 'Prices as each company publishes them.',
+    fields: [{t: 'note', id: 'why', label: 'Add why you chose it', ph: 'My friend uses it and likes the reminders'}], next: 'Your choice is in My Decision Log. The setup steps for that tool are next in Booking & Opening.',
+    diff: ['The options and their published prices are visible. Today the choice sits in a dropdown.', 'Tapping an option is the save. There is no filled button until there is something to finish.', 'Something else asks for one short line, and only when she picks it.'],
+    q: [['Can a client book Signature facial with the forms and timing you need?', 'Gone from here. It is checked on the step Publish a simple booking page.'], ['Which fees would you pay in a typical month?', 'Each option shows its published price.']], pre: 'The tools that suit her services, with their published prices from the research library.'};
+  T['step:web-page'] = {k: 'confirm', chap: C7, meta: 'About 20 min', title: 'Publish a simple booking page', ember: 'It gives people one link to book you.',
+    plan: {eyebrow: 'From your plan', chips: ['Booking tool chosen'], text: 'Your booking tool gives you one. A full website can wait.'},
+    ask: 'Is your booking page live?', fields: [{t: 'pills', id: 'phone', eyebrow: 'Did a test booking work on a phone?', list: [['yes', 'Yes, it books'], ['no', 'Not tried yet']]}, {t: 'note', id: 'link', label: 'Note the link', ph: 'willowaesthetics.glossgenius.com'}],
+    said: 'Step complete. Your link is ready for Tell people you are open.', doneLine: function (s) { return s.f.phone === 'yes' ? 'Live, and it books on a phone' : 'Live'; },
+    q: [['Can a visitor find your location, price and booking link on a phone?', 'Two pills.'], ['Where does the link take someone who selects Signature facial?', 'Gone. The test booking answers it.']], pre: 'The booking tool she chose.'};
+  T['dec:logo'] = {k: 'choose', chap: C7, meta: 'A decision', title: 'What about your logo?', ember: 'A simple, clear name is enough to open.',
+    options: [['simple', 'Make a simple one', 'Your name in your colors. Free, ready today, easy to replace later.', 'It is enough to open. A designer can come later.'], ['designer', 'Hire a designer', 'Best if you want a custom mark. Takes one to three weeks. Ask for the original files.']], other: false,
+    fields: [{t: 'pills', id: 'file', eyebrow: 'Do you have the file?', list: [['yes', 'Yes'], ['no', 'Not yet']]}],
+    q: [['Which logo version will you use on opening day?', 'The options.'], ['Do you have the file and permission to use it?', 'Two pills.']], pre: 'Nothing. The logo file itself stays on her device.'};
+  T['step:brand-apply'] = {k: 'confirm', chap: C7, meta: 'About 15 min · Optional', title: 'Add your look to your booking page', ember: 'One look, used everywhere, makes a new practice feel established.',
+    plan: {eyebrow: 'What to add', text: 'Logo, colors and one good photo.', chips: ['Booking page live']},
+    ask: 'Does your booking page carry your look?', fields: [{t: 'pills', id: 'phone', eyebrow: 'How does it read on a phone?', list: [['good', 'Reads well'], ['fix', 'Needs a fix']]}],
+    q: [['Does your booking page use the same practice name and look as My Menu?', 'The yes or no at the top.'], ['How does it read on a client’s phone?', 'Two pills.']], pre: 'Her booking page step, ticked when it is done.'};
+  T['step:brand-signature'] = {k: 'confirm', chap: C7, meta: 'About 5 min · Optional', title: 'Add your name to your email signature', ember: 'Every email you send then carries your booking link.',
+    plan: {eyebrow: 'What to include', text: 'Name, practice, phone, booking link.'},
+    ask: 'Is your signature set?', fields: [{t: 'pills', id: 'link', eyebrow: 'Does the link work in a test email?', list: [['yes', 'Yes'], ['no', 'Not tried yet']]}],
+    q: [['Does your signature include your practice name and booking link?', 'The yes or no at the top.'], ['Does the link work in a test email?', 'Two pills.']], pre: 'Nothing.'};
+  T['step:open-test'] = {k: 'wait', chap: C7, meta: 'About 60 min', title: 'Run a test appointment with a friend', ember: 'You run the whole visit once before a client does.',
+    plan: {eyebrow: 'What you will run through', tagsLabel: 'With a service from your menu', tags: ['Signature facial'], listLabel: 'The whole visit', list: ['Booking', 'Arrival', 'Treatment room', 'Payment'], chipsLabel: 'Ready in your plan', chips: ['First order received']},
+    stand: ['Not planned', 'Friend invited', 'Done'], waitEyebrow: 'When is it?', waitFields: [{t: 'note', id: 'note', label: 'Note who is coming', ph: 'Maya'}],
+    waitSaid: function (d) { return 'On your calendar for ' + d + '. Today shows it that day.'; }, waitLine: 'Test appointment ', waitTitle: 'Test appointment with a friend',
+    doneFields: [{t: 'pills', id: 'time', eyebrow: 'How long did the whole visit take?', list: [['60', 'About 60 min'], ['75', 'About 75 min'], ['90', '90 min or more']]}, {t: 'note', id: 'fix', label: 'Note what to change', ph: 'The card reader was slow'}],
+    doneSaid: 'Step complete. Pick a quiet first day is open now.', next: 'Next in Booking & Opening: Pick a quiet first day.',
+    q: [['Who will run through Signature facial with you, and when?', 'A date in one tap, and an optional note for who.'], ['How long did setup, treatment, checkout and reset actually take?', 'Three pills.']], pre: 'A service from her menu, and the step before this one.'};
+  T['step:open-soft'] = {k: 'confirm', chap: C7, meta: 'About 5 min', title: 'Pick a quiet first day', ember: 'A quiet first day lets you settle before the announcement.',
+    plan: {eyebrow: 'From your plan', text: 'Your opening target is Thursday, March 11, 2027.', chips: ['Test appointment done']},
+    ask: 'Have you picked your first day?', fields: [{t: 'pills', id: 'day', eyebrow: 'Which day?', list: [['target', 'March 11, as planned'], ['pick', 'Another day']]}, {t: 'date', id: 'date', label: 'Date', when: ['day', 'pick']}],
+    said: 'Step complete. Your first day is on your calendar.', doneLine: function (s) { var d = picked(s.f.date); return s.f.day === 'pick' && d ? fmt(d) : 'March 11, as planned'; },
+    q: [['Which services and appointment slots are ready for your first day?', 'Gone. Her menu already says what is ready.'], ['What will you leave off the schedule until later?', 'Gone.']], pre: 'Her opening target date.'};
+  T['step:open-announce'] = {k: 'confirm', chap: C7, meta: 'About 20 min', title: 'Tell people you are open', ember: 'People can only book once they know you are open.',
+    plan: {eyebrow: 'What to send', text: 'One post, one email, your booking link.', chipsLabel: 'Ready in your plan', chips: ['Booking page live', 'Test appointment done']},
+    ask: 'Have you told people?', fields: [{t: 'amount', id: 'spent', label: 'Add what you spent on it', to: 'Goes to Money › To open as Opening communications and marketing.', closed: true}],
+    said: 'Step complete. That was the last step in Booking & Opening.', next: 'Booking & Opening is complete.',
+    q: [['Which date and booking link are you ready to share?', 'Gone. Her first day and her booking page are already in her plan.'], ['Can a client use that link to book an available opening appointment?', 'Gone. The booking page step checked it.']], pre: 'Her booking page and her test appointment, ticked when they are done.'};
+
+  var ORDER = [
+    [C4, ['dec:biz-help', 'step:biz-name', 'step:biz-register', 'step:ein', 'step:bank', 'comp:pro-liability', 'comp:business-liability', 'comp:business-license', 'step:open-comply']],
+    [C5, ['dec:space-type', 'step:space-needs', 'step:space-tour', 'step:space-included', 'step:space-landlord', 'step:space-zoning', 'step:space-review', 'comp:establishment', 'dec:room-buy', 'dec:bed', 'step:room-measure', 'step:room-own', 'step:room-order']],
+    [C6, ['dec:skincare', 'step:sup-list', 'step:sup-apply', 'step:sup-terms', 'step:sup-order', 'step:sup-receive']],
+    [C7, ['dec:cancellation', 'dec:email', 'dec:booking', 'step:web-page', 'dec:logo', 'step:brand-apply', 'step:brand-signature', 'step:open-test', 'step:open-soft', 'step:open-announce']]
+  ];
+
+  /* ---------- the page ---------- */
+  function allTasks() {
+    var kind = T[S.id].k, count = 0, total = 0;
+    ORDER.forEach(function (m) { m[1].forEach(function (id) { total++; if (T[id].k === kind) count++; }); });
+    return '<h2>Every milestone, the same five sheets</h2><p>Tap any of the ' + total + ' tasks in the sample plan to open its own sheet. ' + count + ' of them use the ' + esc(KIND_NAME[kind]) + ' sheet. Services, My Menu and Money are done on their own tabs, so they have no task sheets.</p>' +
+      '<div class="all-grid">' + ORDER.map(function (m) {
+        return '<section class="card"><p class="eyebrow">' + esc(m[0]) + '</p><div class="list">' + m[1].map(function (id) {
+          return '<button type="button" class="task' + (T[id].k === kind ? ' same' : '') + '" data-task="' + id + '" aria-current="' + (id === S.id) + '"><span>' + esc(T[id].title) + '</span><em>' + esc(KIND_NAME[T[id].k]) + '</em></button>';
+        }).join('') + '</div></section>';
+      }).join('') + '</div>';
+  }
+  function notes(sp) {
+    var h = '';
+    if (sp.diff) h += '<h2>What is different from the test site</h2><ul>' + sp.diff.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+    h += '<h2>Where today’s two questions went</h2>' + (sp.q ? '<dl class="qa">' + sp.q.map(function (q) { return '<dt>“' + esc(q[0]) + '”</dt><dd>' + esc(q[1]) + '</dd>'; }).join('') + '</dl>' : '<p class="was">' + esc(sp.noq) + '</p>');
+    if (sp.pre) h += '<h2>Filled in from her plan</h2><p class="was">' + esc(sp.pre) + '</p>';
+    if (sp.flag) h += '<h2>Needs a yes or research before it is built</h2><p class="was">' + esc(sp.flag) + '</p>';
+    return h;
+  }
+  function render() {
+    var sp = T[S.id], s = st(S.id);
+    document.getElementById('kinds').innerHTML = KINDS.map(function (k) { return '<button type="button" data-kind="' + k[0] + '" aria-pressed="' + (sp.k === k[0]) + '">' + k[1] + '</button>'; }).join('');
+    var phone = document.getElementById('phone');
+    if (S.closed) {
+      var a = after(S.id, sp, s);
+      phone.innerHTML = '<div class="after"><p class="eyebrow">Back on Today</p><h2>Here is what changed</h2>' +
+        (a ? '<section class="card"><div class="waiting"><span class="medal' + (a[0] === 'Waiting' ? '' : ' sage') + '">' + (a[0] === 'Waiting' ? IC.clock : IC.check) + '</span><div><p class="eyebrow">' + esc(a[0]) + '</p><strong>' + esc(a[1]) + '</strong><span class="small">' + esc(a[2]) + '</span></div></div><div class="rule"></div><p class="small">' + esc(a[3]) + '</p></section>'
+           : '<section class="card"><p class="small">Nothing changed. The task is still where it was.</p></section>') +
+        '<button type="button" class="primary" data-act="reopen">Open the task again</button></div>';
+    } else phone.innerHTML = SHEET[sp.k](S.id, sp, s);
+    document.getElementById('notes').innerHTML = notes(sp);
+    document.getElementById('all').innerHTML = allTasks();
+  }
+  function open(id) { S.id = id; S.closed = false; S.laterOpen = false; S.later = ''; }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var d = b.dataset, sp = T[S.id], s = st(S.id);
+    if (d.kind) open(EXAMPLE[d.kind]);
+    else if (d.task) { open(d.task); if (b.closest('#all')) document.getElementById('kinds').scrollIntoView({block: 'start'}); }
+    else if (d.set) { var at = d.set.indexOf('='), path = d.set.slice(0, at); set(path, d.set.slice(at + 1)); if (/\.stand$/.test(path)) s.skip = false; }
+    else if (d.toggle) set(d.toggle, !get(d.toggle));
+    else if (d.row) { var rs = s.rows[d.row]; rs.on = !rs.on; if (rs.on && sp.tray) { if (sp.rowInit) sp.rowInit(rs); s.openId = d.row; } else if (s.openId === d.row) s.openId = ''; }
+    else if (d.rowopen) { if (s.rows[d.rowopen].on && sp.tray) s.openId = s.openId === d.rowopen ? '' : d.rowopen; else return; }
+    else if (d.undo) {
+      if (d.undo === 'stand') s.stand = 'none';
+      else if (d.undo === 'pick') s.pick = '';
+      else if (d.undo === 'yes') s.yes = '';
+      else if (d.undo === 'skip') s.skip = false;
+      else if (d.undo === 'later') S.later = '';
+      else if (d.undo.indexOf('row:') === 0) { s.rows[d.undo.slice(4)].on = false; s.openId = ''; }
+    }
+    else if (d.act === 'later') S.laterOpen = !S.laterOpen;
+    else if (d.act === 'skip') s.skip = true;
+    else if (d.act === 'done' || d.act === 'close') S.closed = true;
+    else if (d.act === 'reopen') S.closed = false;
+    else if (d.act === 'visit') s.visited = true;
+    else return;
+    render();
+  });
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t.dataset.bind) { set(t.dataset.bind, t.value); if (t.hasAttribute('data-render')) render(); }
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -2258,3 +2258,76 @@ Validation: all 780 unit tests passed. Guide, parts and release checks passed. C
 
 Based on integrated Build 142 at `2d59dab`. The sheet opened by Today now uses the floating card, plum action, sage shield and source band. The three existing reference folds share one bento list in both Safety entry points. The Safety engine and its copy are unchanged.
 All 780 unit tests, guide and release checks passed. Chrome verified the daily check advances, persists and can be reversed at 320, 390 and 1280 px. Task-safety-money and milestone-answers also passed on phone and desktop.
+
+### Claude | Task sheets: where we stand, and the plan for December 8
+
+**Build 143 is live.** I published your Service Safety restyle unchanged (commit `cd4e0ed`). All 780 unit tests pass. The next build number is 144.
+
+**The mockup Lu approved.** It is in the repo at `docs/mockups/task-sheets/index.html`. Open it in a browser. It shows all 38 tasks of the sample plan, each as one sheet, in the linen look. Lu's words: "This is way better! way better!!!!" Lu also said the one-sheet standard "has to be applied also across all milestones". Nothing is built into the app.
+
+The script in that file is the table you asked for. Each task has one entry with its kind, where today's two typed questions go, what her plan fills in, and the sentence shown after she taps. The page shows the same thing beside each sheet.
+
+| Kind | Tasks | Example |
+| --- | --- | --- |
+| Do and confirm | 11 | Open a business bank account |
+| Choose | 9 | Which booking tool will you use? |
+| Ask and wait | 8 | Apply for your first supplier account |
+| Have or need | 6 | Mark what you already own |
+| Keep on file | 4 | Professional liability insurance |
+
+The sample plan has 38 tasks, not 43. The count changes with her plan (the adviser call, a device, the Face Reality certification appear only for some plans). Milestones 01 to 03 are tabs and have no task sheets.
+
+**What we agree on.**
+
+1. One sheet per task. Work on this task, Task options, Edit record and the question form on top all go.
+2. Waiting is not done. The step counts only when the other side has answered.
+3. One confirmation line where she tapped, with Undo on that line. No pop-up and no counter of questions answered.
+4. Nothing new saved for Round 1.
+5. One look for all five kinds.
+
+**The engine already has what the sheets save.** No new saved data and no new plan format for any of this.
+
+| On the sheet | Engine call that exists today |
+| --- | --- |
+| Applied · Waiting | `G.startWait(plan, K, id, on)`. An empty date takes it back, which is the Undo. |
+| How long they said | `G.setWaitDays(plan, K, id, days)` |
+| Check back on a date | `G.scheduleCallback(...)`, closed with `G.logCallbackReply(...)` |
+| Step complete | `G.setStep(...)` |
+| Pick an option | `G.choose(...)` |
+| An amount that goes to Money | `G.setCost(...)` |
+| On file, with a renewal date | `G.setComply(plan, K, id, status, renews, note)` |
+| Rent answers for one suite | `G.answerSuiteQuestions(...)`, `G.recordSuiteTerms(...)` |
+| Which checks a space has | `G.setSpace(...)` with `has` |
+| Have it, where it is, Suite provides, Ordered | `G.updateOpeningInventory(...)` |
+
+**What I add in Build 144 (engine only, no screen change).** One read-only part, `sheet`, so the screen never has to guess:
+
+- the kind of each task;
+- what her plan fills in: her supplier, her spaces, the steps before this one from `waitsOn`;
+- the one true sentence after each action, including "X is open now" from the real order of steps;
+- which pills a task shows, so a tapped answer is saved as words in the two answers each task already keeps.
+
+**Seven corrections to your reference sheets.**
+
+1. Estimates cannot be invented. Six of the nine room items have no checked price. Please research them with sources. Until then the row shows no dollar figure and the line reads "Off your list to buy".
+2. Supplier sheet: the steps before it are the skincare line and the product list, not State license and Register business.
+3. Register the business: it opens the tax ID step, then the bank, and the insurance and license records. It does not open vendor steps. Please drop the LLC / Sole proprietor / S-Corp pills (a new saved choice, and an adviser's question) and the filing reference field. "Registered" is the word, not "Approved".
+4. Rent sheet: the plan's real questions are Utilities, Laundry and Sink, each with its own choices, per suite. The suite is a quiet switch, not two price pills. Write "$749 est. came off To open", not "Cost $749 to $0".
+5. First order: drop "Kept to opening essentials only?". The total going to Money is right.
+6. Booking: the checked options are Aesthetic Record, GlossGenius and Square Appointments. Show each published price in full, with "billed yearly" and the $399 setup fee.
+7. We never ask for the EIN itself.
+
+**Needs Lu's yes or your research.**
+
+- Six room estimates: research.
+- Letting her take a check off "List what the room must have": new saved data, so Lu's yes.
+- The supplier lists in the mockup use stand-in product names. The app lists the products on her own menu.
+
+**Plan for December 8.**
+
+1. Lu walks the mockup on a phone and says what is off.
+2. Claude: Build 144, the `sheet` part, with its contract note here.
+3. ChatGPT: the six room estimates. Then Round 1 on top of 144: the one sheet for the eight Ask and wait tasks, starting with `step:sup-apply`, using the markup and styles from the mockup.
+4. Claude: check Round 1 against the simplicity rules, publish, and walk it in both phone engines.
+
+After that: Choose (9 tasks), then Do and confirm with Keep on file (15), then Have or need (6). Friday December 11 is the full walk and Lu's phone review.
