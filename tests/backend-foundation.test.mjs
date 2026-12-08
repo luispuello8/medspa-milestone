@@ -73,13 +73,13 @@ test('editing and removing microneedling preserves shared tasks, payment and its
   const oldReceipt = practiceRows(db, 'receipts', session.planId);
   assert(oldAudit.some(r => r.entity_type === 'receipts' && r.action === 'create'));
   assert(before.roadmap.items.some(i => i.id === 'step:room-device' && i.state !== 'done'));
-  let plan = G.unlockMenu(session.snapshot.work.guide, D);
+  let plan = session.snapshot.work.guide;   // Build 154: nothing to unlock
   plan = G.setOffering(plan, K, { id: 'off:2', amount: 210 }, D);
   plan = G.setIntent(plan, K, 'micro', 'later', D);
   const change = { ...session.snapshot, work: { ...session.snapshot.work, guide: plan } };
   assert.equal((await save(session, change)).status, 200);
   const resumed = await open(maya), g = reading(resumed.snapshot);
-  assert.equal(g.vision.myMenu.locked, false); assert.equal(g.money.verified.visit.range, null);
+  assert.equal(g.vision.myMenu.counts, true);
   assert.equal(g.vision.offerings.find(o => o.id === 'off:2').amount, 210);
   assert(!g.safety.services.some(s => s.id === 'micro'));
   assert(g.safety.services.some(s => s.id === 'inject'));

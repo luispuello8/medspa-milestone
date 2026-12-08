@@ -927,3 +927,24 @@ Build 153 uses engine 1.8.42, guide 44 and plan format 15. Nothing new is saved.
 - A suite never provides these: they are not in G.openingPresets(), `suiteOption` is null and `suiteProvides` changes nothing. The Have or need sheets list only `gear` and `products` rows.
 
 **Prices.** The video light has a checked estimate: Ulanzi VL49, $22.95, read on Ulanzi's own page (MMV-108, category `Video lights`, guide 44). The other four are held. ChatGPT's first sources (B&H 403, NEEWER 429) and its second (procam.com and ulanzi.com 429 to two reads a minute apart, sweetwater.com 403) refused the page check on December 8. Those rows have no estimate until a page that can be checked shows the price, as with the speaker in Build 128.
+
+## Build 154: nothing is locked
+
+Build 154 uses engine 1.8.43, guide 44 and plan format 15. Nothing new is saved. On December 8 the founder said the lock and unlock on Services and My Menu were unnecessary: she adds and removes whenever she wants.
+
+**Her vision.** `guide.vision.completionMode` is `'draft'` until she saves her vision once, then `'saved'`. It is never `'locked'` or `'editing'` again.
+
+- G.completeServiceVision(input) saves her vision the first time and returns the plan unchanged after that. It no longer writes `vision_mode`.
+- G.unlockServiceVision(plan) changes nothing. A `vision_mode` saved by an earlier engine is kept and not read.
+- Candle 01 is lit while `completionMode === 'saved'`.
+
+**Her menu.** `guide.vision.myMenu.counts` is true as soon as her vision is saved and one treatment is ready, has no missing item, has a price and a visit time longer than zero. `completed` and `locked` give the same value for older readers. `canComplete` is always false.
+
+- G.setOffering, G.removeOffering and G.useInOffering work at any time; nothing refuses an edit because a menu was finished.
+- G.completeMenu(plan) and G.unlockMenu(plan) change nothing. A `menuDoneOn` or `blanks.menu_reopened` saved by an earlier engine is kept; `completedOn` still reads `menuDoneOn`.
+- Candle 02 is lit while `counts` is true. The review steps for Services and My Menu are gone from the candle card.
+- Money: `money.review.paused` is always false. While nothing counts yet the projection is `'editing'` with its live `draft`, as before.
+- Service Safety: `binder.locked` is `!counts`, and `binder.editing` is always false.
+- G.saveProfits(plan, knowledge, changes) writes the prices and times and no longer unlocks or relocks the menu.
+
+**Screens (ChatGPT's, changed by Claude for this build).** Services shows her saved vision with Adjust, the pencil on each pick and "+ Add or edit services"; its main button goes to My Menu. My Menu is always the working menu; the payback slip and "Candle 02 · Menu ready" show once it counts; a treatment still missing a price or time is named once with the way to it. The lock seal, "Unlock to edit", "Complete and lock my menu", "Build my menu" and the unlock animation are removed, and every "lock" or "seal" in the copy now says what to do instead.

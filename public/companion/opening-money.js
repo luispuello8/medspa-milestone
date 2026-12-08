@@ -6,7 +6,7 @@
     // While she edits her menu, the engine gives the draft: show it live, and say it is a draft.
     const live = visit.state === 'editing' && visit.draft && visit.draft.state !== 'none' ? visit.draft : null;
     if (live) visit = live;
-    const draftLine = live ? '<div class="om-draft" role="status"><p><strong>Live draft</strong> · Numbers update as you edit. Lock your menu when ready to review.</p><button type="button" class="om-link" data-act="tab" data-v="myMenu">Lock menu</button></div>' : '';
+    const draftLine = live ? '<div class="om-draft" role="status"><p><strong>Live draft</strong> · Numbers update as you edit. Give a treatment a price and visit time to review them.</p><button type="button" class="om-link" data-act="tab" data-v="myMenu">Open My Menu</button></div>' : '';
     const menuLink = hasVision
       ? '<button type="button" class="om-link" data-act="tab" data-v="myMenu">Open My Menu</button>'
       : '<button type="button" class="om-link" data-act="tab" data-v="services">Choose opening services</button>';

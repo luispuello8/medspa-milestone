@@ -16,6 +16,32 @@
   },
   "builds": [
     {
+      "build": 154,
+      "date": "2026-12-08",
+      "by": "Claude",
+      "title": "No more locks on Services and My Menu",
+      "review": "founder",
+      "engine": "1.8.43",
+      "guide": "2026-12-08.guide.44",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Services and My Menu have no lock. Add, change or remove a service or a treatment whenever you want.",
+        "Services: once your vision is saved, Candle 01 is lit and stays lit. Adjust, the pencil on each pick and + Add or edit services are always there, and the main button goes to My Menu.",
+        "My Menu: Candle 02 lights as soon as one treatment has a price and a visit time. The payback estimate shows at the top from then on.",
+        "A treatment still missing a price or a time is named once at the bottom, with a button to fix it. It stays out of your numbers until it is finished.",
+        "Money, Service Safety and Today follow your menu as it stands. Change a price and Money asks you to review your numbers once, right away."
+      ],
+      "known": [
+        "Plans saved before this build keep their old finish date. Nothing reads it as a lock any more.",
+        "The pictures of the lock and its animation are gone from the screens; some of their styles are still in the style files and do nothing."
+      ],
+      "toTest": [
+        "Open Services. There is no Lock my vision or Unlock to edit. Tap Adjust on a service, change something, and come back: it is saved.",
+        "Open My Menu. There is no lock seal. Change a price, then open Money: your numbers use the new price and ask for one review.",
+        "Add a new treatment without a price. The bottom of My Menu names it with Set price. Remove it and the note goes away."
+      ]
+    },
+    {
       "build": 153,
       "date": "2026-12-08",
       "by": "Claude",

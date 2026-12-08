@@ -1071,7 +1071,7 @@
      guide.money.supplyBasis   what that preview reads: { earlier, own, byService } (1.8.16)
 
    ONE RULE FOR WHAT COUNTS (eligibility)
-     Her menu is finished (locked), AND the offer is ready, priced and has a length, AND its service is in her
+     Her menu counts (a treatment is ready, priced and timed), AND the offer is ready, priced and has a length, AND its service is in her
      vision as "opening". A service she moved to Considering or For later leaves the projection, and `excluded`
      says why, so a screen never shows a total for something she set aside.
      While she is editing her menu `state` is 'editing' and `message` says what to do, and (1.8.11, the founder,
@@ -1086,19 +1086,11 @@
      `money.neededFor` maps a line of To open or Monthly that a service needs to the names of the treatments in her
      menu (locked, or the draft) that belong to that service, so a screen can say "Needed for Signature Facial".
 
-   HER REVIEW WHILE SHE EDITS A MENU SHE HAD FINISHED (engine 1.8.6; the founder, December 4, register E-56)
-     Unlocking her menu pauses the projection and keeps her review. `money.review.rev` then names her numbers as
-     they would stand with her menu locked again, so:
-       - unlocking alone changes nothing: the review stays `current` and Money keeps its light
-       - locking again with the same numbers needs no second review
-       - a price, a supply cost or a treatment that counts differently makes the review `stale`, and she
-         reviews once, after she locks her menu
-     `paused` is true for as long as that menu is open. `canReview` is false then, because a review is always of
-     numbers she can see, and `message` says what to do. Her quotes and receipts are the ledger's and never move.
-     A menu she is building for the first time is not paused: she may review her costs, and finishing the menu
-     changes her numbers, so Money asks once more.
-     "Finished and reopened" is the flag her unlock leaves (`blanks.menu_reopened`, since 1.8.5), or a review on
-     record of exactly these numbers with the menu locked, which also recognises a plan unlocked before the flag.
+   HER MENU IS NEVER LOCKED (engine 1.8.43, Build 154; the founder, December 8)
+     She adds and removes treatments whenever she wants. Her menu counts (`vision.myMenu.counts`, with `locked`
+     kept as the same value for older readers) once a treatment is ready, priced and timed. `paused` is always
+     false, so a review is never held for a menu she reopened. Old plans may still carry `menuDoneOn` or
+     `blanks.menu_reopened`; nothing reads them for the projection any more.
 
    WORDS
      visits      how many appointments one sale delivers: 1, or the count of a series
@@ -1383,7 +1375,8 @@
     const revOf = v => fingerprint([setup.total, setup.unknown, monthly.total, monthly.unknown, money.capital, v.state, v.treatments.map(x => [x.id, x.amount, x.visits, x.supplies]), v.mix ? v.mix.sales.map(x => [x.id, x.sales]) : null]);
     // A finished menu she has reopened: the projection is paused and her review is read against the menu as locked.
     const asLocked = out.state === 'editing' ? out.draft : null;
-    const paused = !!asLocked && (t.obj(t.obj(c.progress).blanks).menu_reopened === 'yes' || done.rev === revOf(asLocked));
+    // Build 154: her menu is never locked, so a projection is never paused for a reopened menu.
+    const paused = false;
     const reviewVisit = paused ? asLocked : out;
     const rev = revOf(reviewVisit);
     // A known contribution also qualifies. Use the same menu snapshot as the review fingerprint during edits.
@@ -2542,20 +2535,19 @@
     return result;
   }
 
-  /* The sandbox's prices and times into My Menu: G.saveProfits(plan, K, profits(...).changes, asOf). A menu she
-     had finished is reopened, changed and finished again in one step, so her menu is never left open by Money. */
+  /* The sandbox's prices and times into My Menu: G.saveProfits(plan, K, profits(...).changes, asOf). Build 154: her
+     menu is never locked, so the change is simply saved. */
   function saveProfits(raw, knowledge, changes, asOf) {
     const t = G.tools, list = t.arr(changes).filter(ch => ch && /^off:[1-9][0-9]{0,3}$/.test(ch.id));
     if (!t.isDate(asOf) || !list.length) return raw;
-    const locked = !!t.obj(t.obj(raw).vision).menuDoneOn;
-    let p = locked ? G.unlockMenu(raw, asOf) : raw;
+    let p = raw;
     list.forEach(ch => {
       const patch = { id: ch.id };
       if (t.own(ch, 'amount') && price(t, ch.amount) !== null) patch.amount = price(t, ch.amount);
       if (t.own(ch, 'minutes') && minutesOf(ch.minutes) !== null) patch.minutes = ch.minutes;
       if (Object.keys(patch).length > 1) p = G.setOffering(p, knowledge, patch, asOf);
     });
-    return locked ? G.completeMenu(p, knowledge, asOf) : p;
+    return p;
   }
 
   /* "Need to buy": a purchase she marked owned goes back to her opening list as it was before, with her quote
@@ -2812,11 +2804,9 @@
 
     // The Today binder follows only approved offerings. Roadmap credentials keep their own applicability.
     const menu = guide.vision;
-    // Build 126: a sealed menu she has reopened keeps its binder while she edits, read from her menu as it stands, and
-    // it is read again when she seals. Only a menu that was never sealed has nothing to show yet (`locked`).
-    const reopened = !menu.myMenu.locked && t.obj(t.obj(c.progress).blanks).menu_reopened === 'yes';
-    const sealed = menu.myMenu.locked || reopened;
-    const approved = sealed ? menu.offerings.filter(o => o.kind !== 'bundle' && o.status === 'ready' && !o.missing) : [];
+    // Build 154: nothing is sealed. The binder reads her menu as it stands once it counts (a priced, timed treatment).
+    const counts = !!menu.myMenu.counts;
+    const approved = counts ? menu.offerings.filter(o => o.kind !== 'bundle' && o.status === 'ready' && !o.missing) : [];
     const serviceIds = new Set(approved.map(o => o.service)), visitIds = new Set(approved.map(o => o.visit));
     const rules = approved.length ? t.arr(k.safety).filter(rule =>
       t.evaluate(rule.appliesWhen, c.facts) && (rule.suite || t.arr(rule.services).some(s => serviceIds.has(s)) ||
@@ -2824,7 +2814,8 @@
         id: rule.id, title: rule.title, note: rule.note, phase: rule.phase, source: rule.source,
         checked: checks[rule.id] === c.asOf
       })) : [];
-    const binder = { locked: !sealed, editing: reopened, rules, checked: rules.filter(r => r.checked).length };
+    // `locked` now only says her menu does not count yet; `editing` is always false (Build 154).
+    const binder = { locked: !counts, editing: false, rules, checked: rules.filter(r => r.checked).length };
     const items = [];
     /* 1. Requirements the engine already applies to her. */
     t.arr(guide.comply).forEach(row => {
@@ -3087,7 +3078,7 @@
    WHAT LIGHTS EACH ONE
      services   lit: she completed her service vision (and has not unlocked it). ember: she saved a vision or chose
                 anything herself. Services that only came from the questionnaire do not start the candle
-     menu       lit: she completed My Menu (locked). ember: she has any offering
+     menu       lit: her menu counts (a treatment ready, priced and timed; Build 154). ember: she has any offering
      money      lit: she reviewed her numbers as they stand today (G.reviewMoney, the visit part); `note` is
                 'paused' while a finished menu is open and nothing she reviewed has changed. ember: she
                 reviewed them and they have changed since (`note: 'changed'`, the screen says "Review updated
@@ -3138,14 +3129,15 @@
   const RULES = {
     services(c, guide, t) {
       const v = t.obj(guide.vision), chose = t.arr(t.obj(guide.menu).items).some(m => m.chosen);
-      if (v.completionMode === 'locked') return ['lit', 'complete', ''];
-      if (v.completionMode === 'editing') return ['ember', 'editing', 'complete'];
+      // Build 154: nothing is locked. Saved once, her vision lights the candle and stays open.
+      if (v.completionMode === 'saved') return ['lit', 'complete', ''];
       if (v.saved || chose) return ['ember', 'started', 'complete'];
       return ['unlit', '', 'start'];
     },
     menu(c, guide, t) {
       const v = t.obj(guide.vision), mine = t.obj(v.myMenu), any = t.arr(v.offerings).length > 0;
-      if (mine.locked) return ['lit', 'complete', ''];
+      // Build 154: lit as soon as her menu counts (a priced, timed treatment); nothing to seal.
+      if (mine.counts) return ['lit', 'complete', ''];
       if (any) return ['ember', 'editing', 'complete'];
       return ['unlit', '', 'start'];
     },
@@ -3194,9 +3186,7 @@
     const nextChapter = launch.find(x => x.state !== 'lit');
     const nextPlan = planning.find(x => x.state !== 'lit');
     const review = [];
-    if (guide.vision.completionMode === 'editing') review.push('services');
-    // A finished menu she unlocked: the flag her unlock leaves, or (a plan from before the flag) a review of these very numbers.
-    if (!guide.vision.myMenu?.locked && (c.progress.blanks.menu_reopened === 'yes' || guide.money.review?.paused)) review.push('menu');
+    // Build 154: nothing is locked, so nothing is reopened and nothing waits for a review here. `review` stays for screens.
     const planningPoints = planning.reduce((sum, candle) => sum + (candle.state === 'lit' ? (candle.id === 'services' ? 10 : 15) : 0), 0);
     const launchPoints = guide.tiles.reduce((sum, tile) => sum + (tile.total ? 15 * (tile.done + tile.waiting / 2) / tile.total : 0), 0);
     const readiness = Math.min(chapters.every(chapter => chapter.state === 'lit') ? 100 : 99, Math.round(planningPoints + launchPoints));
@@ -4396,7 +4386,7 @@
   };
 
   function lockedTaskContext(g){
-    const vision=g.vision, visionLocked=vision.completionMode==='locked', menuLocked=vision.myMenu?.locked;
+    const vision=g.vision, visionLocked=vision.completionMode==='saved', menuLocked=vision.myMenu?.counts;   // Build 154: saved and counts; nothing is locked
     const picks=[], products=new Set(), suppliers=new Set();
     for(const service of vision.services.filter(s=>s.intent==='open')){
       const offers=menuLocked?vision.offerings.filter(o=>o.service===service.id && o.kind==='treatment' && o.status==='ready' && !o.missing && !service.treatments.some(t=>t.id===o.visit && t.intent && t.intent!=='open')):[];
@@ -4417,7 +4407,7 @@
   function taskConfirmation(g,id){
     if(id==='step:sup-list'){
       const context=lockedTaskContext(g);
-      if(context.products.length)return {answers:context.products,tab:g.vision.completionMode==='locked'?'services':'myMenu'};
+      if(context.products.length)return {answers:context.products,tab:g.vision.completionMode==='saved'?'services':'myMenu'};
     }
     if(id==='step:room-own' && g.foundation.owned.length)return {answers:g.foundation.owned.map(o=>o.title),tab:'foundation'};
     if(id==='step:biz-name' && g.practiceName)return {answers:[g.practiceName],tab:'practice'};
@@ -4549,7 +4539,8 @@
                                 supplier's own page the record was read on; `task` is the Vendors & Backbar
                                 milestone that is open now ('' when none is)
                      safety     { state, total, done, services[], text }   state: 'none' (no service yet),
-                                'draft' (her menu is not locked) or 'locked'
+                                'draft' (her menu does not count yet) or 'locked' (it counts:
+                                a treatment is priced and timed; the word stays for older screens, Build 154)
 
    Functions
      G.todayCards(guide, saved) -> { cards, next, saved }
@@ -4710,7 +4701,7 @@
       suppliers: { brands: brands, task: step ? step.id : '', taskTitle: step ? step.title : '',
         text: names.length ? names.slice(0, 2).join(', ') + (names.length > 2 ? ' +' + (names.length - 2) : '') + ' · Open supplier account' : step ? step.title : '' },
       safety: { state: state, total: total, done: done, services: services,
-        text: state === 'none' ? 'Choose your services to start your guide' : state === 'draft' ? 'Opens when you seal My Menu'
+        text: state === 'none' ? 'Choose your services to start your guide' : state === 'draft' ? 'Opens once a treatment is priced'
           : 'For your ' + menu + (total ? ' · ' + done + ' of ' + total + ' in place' : '') }
     };
   }
@@ -4749,7 +4740,7 @@
       flexible: t.arr(t.obj(guide.desk).steps).filter(i => live(i) && !i.due).map(i => itemCard(i, i.state === 'waiting' ? 'waiting' : 'this-week')) };
     /* 1.8.33: while none of the three rows has anything of hers to say, the screen shows one quiet line in their
        place (the founder's approved day-one Today, December 7). A row speaks once she has ordered, received, owns or
-       is provided something, has a supplier brand in her plan, or has sealed her menu. */
+       is provided something, has a supplier brand in her plan, or has a menu that counts. */
     const sc = guide.today.shortcuts, room = sc.inventory.room;
     const held = !!(inventory && (inventory.inSuite || inventory.arriving));
     const quiet = !sc.inventory.ordered && !sc.inventory.received && !room.own && !room.provided && !held && !sc.suppliers.brands.length && sc.safety.state !== 'locked';
@@ -4803,7 +4794,7 @@
         const list = vision.offerings || [], mine = vision.myMenu || {};
         if (list.length) out.decisions.push({ on: mine.completedOn || '', label: plural(list.length, 'treatment', 'treatments') + ' on your menu',
           text: list.slice(0, 3).map(o => o.label || o.name).join(', ') + (list.length > 3 ? ' +' + (list.length - 3) : ''), id: '' });
-        if (c.state !== 'lit') out.open.push({ kind: 'todo', id: '', key: '', label: list.length ? 'Lock your menu when the prices feel right' : 'Price your first treatment', text: '', date: '' });
+        if (c.state !== 'lit') out.open.push({ kind: 'todo', id: '', key: '', label: list.length ? 'Give a treatment a price and visit time' : 'Price your first treatment', text: '', date: '' });
       } else {
         const review = (guide.money && guide.money.review) || {};
         if (review.reviewedOn) out.decisions.push({ on: review.reviewedOn, label: 'Numbers reviewed', text: review.current ? 'Still current' : 'Changed since your review', id: '' });

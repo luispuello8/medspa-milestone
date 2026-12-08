@@ -210,7 +210,7 @@
       return '<section class="le-next ss-focus fl-card fl-hero" aria-label="Your next safety step">'+(label?'<p class="mt-kicker"><span class="fl-medallion fl-sage" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 3v5c0 4.6-3 8.2-8 10-5-1.8-8-5.4-8-10V6z"/><path d="m8.5 12 2.4 2.4 4.6-5"/></svg></span>'+esc(label)+'</p>':'')+'<h2>'+esc(title)+'</h2>'+
         (lead?'<p class="mt-lead">'+esc(lead)+'</p>':'')+(note?'<p class="mt-meta">'+esc(note)+'</p>':'')+action+source+'</section>';
     }
-    if (binder.locked) return card('Your next safety step','Finish your opening menu','Seal My Menu to see safety checks for the treatments you chose.','',button('Open My Menu','safetyMenu','','primary fl-primary'));
+    if (binder.locked) return card('Your next safety step','Price your first treatment','Give a treatment a price and visit time in My Menu to see safety checks for the treatments you chose.','',button('Open My Menu','safetyMenu','','primary fl-primary'));
     const services = new Set(g.vision.offerings.filter(o=>o.kind!=='bundle' && o.status==='ready' && !o.missing).map(o=>o.service));
     const questions = [];
     for (const record of g.safety.credentials.services.items) {
@@ -236,7 +236,7 @@
   ui.openingSafety=g=>{
     const binder=g.safety.binder, expiring=g.safety.expiringProducts || [];
     const reminders=expiring.length?'<section class="oi-group"><h3>Expiration reminders</h3>'+expiring.map(i=>button(i.name+' · '+i.expiryYm,'openingItem',i.id)).join('')+'</section>':'';
-    const checks=binder.locked?'<p>Seal My Menu to unlock your custom safety rules.</p>'+button('Open My Menu','tab','myMenu'):
+    const checks=binder.locked?'<p>Price a treatment in My Menu to see your safety rules.</p>'+button('Open My Menu','tab','myMenu'):
       ['before','during','after'].map(phase=>{
         const rows=binder.rules.filter(r=>r.phase===phase);if(!rows.length)return '';
         return '<section class="oi-group"><h3>'+esc(phase[0].toUpperCase()+phase.slice(1))+'</h3>'+rows.map(r=>'<div class="oi-rule">'+

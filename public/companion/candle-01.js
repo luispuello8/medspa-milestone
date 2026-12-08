@@ -155,7 +155,6 @@ function visionWorld(v){
 /* The makers she chose for a service: a pick like any other, shown in her vision and counted (Build 51). */
 function makerPicks(v,s){return s.id==='skin'||!facial?[]:facial.serviceItems(v,s.id).makers.filter(m=>m.on)}
 let visionReturn=null;
-/* A saved vision shows as finished until she unlocks it to change something (Build 50). */
 let adjustingService='';
 let previouslyReady = null;
 /* Guide her to a real control on the current shelf. Only the engine decides what counts. */
@@ -267,7 +266,6 @@ function continueOn(){
 }
 function paint(next,id,back=false,keepScroll=false){
  const v=M.vision();if(!stages.includes(next))next='welcome';
- if(workspace && !collectionEdit && v.completionMode==='locked' && !['myMenu','celebrate','offerings'].includes(next))next='offerings';
  /* In the workspace the list of services is home (Build 42): no welcome page in front of it, and an empty vision returns to it. */
  if(workspace && (next==='welcome'||next==='service'))next='define';
  /* A service's kinds of treatment are on its one Discover screen now (Build 51); the page between is gone from the Services tab. */
@@ -358,11 +356,6 @@ function paint(next,id,back=false,keepScroll=false){
  if(inspect){
   root.MMEmber.controlHint(host,'details','Tap a photo or name for details. Tap + to add it to your picks.',inspect,inspect.closest('.fd-items,.fd-device-list'));
  }
- const unlock=page.querySelector('.vf-unlock-row [data-v-action="vision-unlock"],.vf-unlock-row [data-v-action="menu-unlock"]');
- if(unlock){
-  const menu=unlock.dataset.vAction==='menu-unlock';
-  root.MMEmber.controlHint(host,unlock.dataset.vAction,menu?'Tap the seal to edit prices. Lock your menu again to update Money.':'Tap the seal to change your service choices.',unlock,unlock.closest('.vf-unlock-row'));
- }
  updateVisionCount(v);
  if(stage==='personalize')applyFilters();
  /* Equipment opens on its first brand, so the page is never a stack of closed rows (Build 44). After that her own opening and closing stands. */
@@ -427,41 +420,6 @@ function modelImpact(modelId){
  });
 }
 function redraw(){paint(stage,active,false,true)}
-function unlockWithEmber(button,apply){
- const view=button.closest('.mmv-content');
- if(!view || view.classList.contains('vf-unlocking') || !host.canWrite())return;
- const reduced=root.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const owner=page;
- function enterEditor(){
-  if(!button.isConnected || page!==owner || !host.canWrite()){
-   view.classList.remove('vf-unlocking');return;
-  }
-  const selector='[data-menu-line], [data-world]';
-  const anchor=Array.from(view.querySelectorAll(selector)).find(row=>{
-   const rect=row.getBoundingClientRect();
-   return rect.bottom>0 && rect.top<root.innerHeight;
-  });
-  const top=anchor?.getBoundingClientRect().top;
-  apply();
-  const editor=owner.querySelector('.vf-editing');
-  if(!editor)return;
-  if(anchor){
-   const match=Array.from(editor.querySelectorAll(selector)).find(row=>
-    anchor.hasAttribute('data-world')?row.dataset.world===anchor.dataset.world:row.dataset.menuLine===anchor.dataset.menuLine);
-   if(match){
-    const details=match.closest('details');if(details)details.open=true;
-    const delta=match.getBoundingClientRect().top-top;
-    if(owner.scrollHeight>owner.clientHeight && /auto|scroll/.test(root.getComputedStyle(owner).overflowY))owner.scrollTop+=delta;
-    else root.scrollBy({top:delta,behavior:'instant'});
-   }
-  }
-  if(!reduced)editor.classList.add('vf-just-unlocked');
-  (editor.querySelector('.mm-adjust,.tm-edit')||editor.querySelector('.vf-ember'))?.focus({preventScroll:true});
- }
- view.classList.add('vf-unlocking');
- if(reduced)enterEditor();
- else root.setTimeout(enterEditor,button.dataset.vAction==='menu-unlock'?480:280);
-}
 function revealVision(){
  const binding=page?.querySelector('.vf-binding');
  if(!binding)return;
@@ -679,15 +637,12 @@ layer.addEventListener('click',ev=>{
   filter.category=id;filter.batch=1;redraw();
   page.querySelector('.fd-type-options [aria-pressed=true]')?.focus({preventScroll:true});return;
  }
- if(cmd==='vision-unlock'){
-  unlockWithEmber(b,()=>{root.MMEmber.learn(host,'vision-unlock');host.change(p=>host.G.unlockServiceVision(p),true);redraw()});return;
- }
  if(cmd==='finish-service-vision'){
   if(!host.canWrite())return;
   const before=M.vision();
   if(!before.buildProgress.ready){continueOn();return}
   const after=host.change(p=>host.G.completeServiceVision({knowledge:host.knowledge,answers:host.answers(),asOf:host.today(),progress:p},path),true).vision;
-  if(after.completionMode!=='locked')return;
+  if(after.completionMode!=='saved')return;
   host.syncMenuTab?.(true);
   if(before.saved){redraw();revealVision();host.toast('Vision updated');}
   else paint('celebrate','',false);
@@ -696,7 +651,7 @@ layer.addEventListener('click',ev=>{
  if(cmd==='menu-edit-from-vision'){host.keep('menu:edit',id);enterMyMenu();return}
  if(cmd==='ceremony-menu'||cmd==='ceremony-price'){
   const v=M.vision(),family=v.services.find(s=>s.inVision && s.intent==='open') || v.services.find(s=>s.inVision);
-  if(family && !v.myMenu.locked)host.keep('menu:first-family',family.id);
+  if(family)host.keep('menu:first-family',family.id);
   enterMyMenu();return;
  }
  if(cmd==='review-menu'||cmd==='open-menu'){enterMyMenu();return}
@@ -784,9 +739,7 @@ layer.addEventListener('click',ev=>{
   });
   return;
  }
- if(stage==='myMenu' && cmd==='menu-unlock'){
-  unlockWithEmber(b,()=>{root.MMEmber.learn(host,'menu-unlock');treatmentMenu.act(cmd,M.vision(),redraw,b)});return;
- }
+
  if(stage==='myMenu' && treatmentMenu.act(cmd,M.vision(),redraw,b))return;
  if(cmd==='vision-pick'){host.keep('menu:return',b.dataset.offering);host.showVisionPick(id);return}
  if(stage!=='myMenu' && ['customize-idea','new-offering','edit-offering'].includes(cmd)){
@@ -1221,8 +1174,8 @@ if(entry==='myMenu'){
  const edit=host.recall('menu:edit'), add=host.recall('menu:add'), firstFamily=host.recall('menu:first-family');
  host.keep('menu:edit',null);host.keep('menu:add',null);host.keep('menu:first-family',null);
  if(edit && v.saved)treatmentMenu.editItem(edit,redraw);
- else if(firstFamily && v.saved && !v.myMenu.locked)treatmentMenu.startFirst(v,firstFamily,redraw);
- else if(add && v.saved && !v.myMenu.locked)treatmentMenu.act('menu-add-service',v,redraw,{dataset:{vId:add}});
+ else if(firstFamily && v.saved)treatmentMenu.startFirst(v,firstFamily,redraw);
+ else if(add && v.saved)treatmentMenu.act('menu-add-service',v,redraw,{dataset:{vId:add}});
  const target=host.recall('menu:return');
  if(target){
   host.keep('menu:return',null);

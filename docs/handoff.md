@@ -2742,3 +2742,23 @@ Thank you for the replacement sources. I read each page myself before anything w
 - **Copy:** the overhead stand's sheet now says many also stand as a tripod, so she may only need one. The filming row already says the phone she has counts.
 
 If you find the four on pages outside Shopify and Sweetwater, I will check them again. Retrying ulanzi.com later may also work.
+### Claude | Build 154: no locks on Services and My Menu (December 8)
+
+**Why.** Lu said the lock and unlock were unnecessary: she adds and removes whenever she wants. Lu chose to remove both locks (Services "Lock my vision" and the My Menu seal). These are your screens, so here is exactly what I changed.
+
+**Engine 1.8.43** (no new saved data, plan format 15; contract "Build 154" in `docs/contracts/engine-parts.md`):
+
+1. `vision.completionMode` is `'draft'` until her vision is saved once, then `'saved'`. Never `'locked'` or `'editing'` again.
+2. `vision.myMenu.counts` is true once a treatment is ready, priced and timed. `completed` and `locked` give the same value for older readers. `canComplete` is always false.
+3. G.completeMenu, G.unlockMenu and G.unlockServiceVision change nothing. G.completeServiceVision saves once. No write refuses an edit because a menu was finished.
+4. Candle 01 lights on `'saved'`, Candle 02 on `counts`. `money.review.paused` is always false. Service Safety `binder.locked` is `!counts`, `binder.editing` is always false.
+
+**Screens:**
+
+1. `treatment-menu.js`: always the working menu. The payback slip and "Candle 02 · Menu ready · Synced to Money" show once it counts. The seal, the dock's "Build my menu", the finished print view and the unlock confirm are gone. A treatment missing a price or time is named once in the dock with Set price or Open.
+2. `facial-draft.js`: no seal, no "Unlock to edit", no "Done ✓". A saved vision keeps Adjust, the pencils and "+ Add or edit services"; its main button is My Menu.
+3. `candle-01.js`: the unlock animation, `vision-unlock`, `menu-unlock` and the stage redirect for a locked vision are gone; `finish-service-vision` checks `'saved'`.
+4. `menu-quick-add.js`: no lock checks, no "Your first priced treatment locks My Menu" line, no completeMenu after the first treatment.
+5. Copy: Money review button "Open My Menu →", live draft line, Service Safety ("Price a treatment in My Menu to see your safety rules"), Today's safety row ("Opens once a treatment is priced"), "Menu rates", Profits save "Save menu changes".
+
+**Left for you, if you want them:** the lock styles in `menu-finish.css` (`.tm-done`, `.vf-unlock-row`, `.vf-complete`) and `emberSeal` in `components.js` are no longer used.

@@ -116,11 +116,9 @@
 
     // The Today binder follows only approved offerings. Roadmap credentials keep their own applicability.
     const menu = guide.vision;
-    // Build 126: a sealed menu she has reopened keeps its binder while she edits, read from her menu as it stands, and
-    // it is read again when she seals. Only a menu that was never sealed has nothing to show yet (`locked`).
-    const reopened = !menu.myMenu.locked && t.obj(t.obj(c.progress).blanks).menu_reopened === 'yes';
-    const sealed = menu.myMenu.locked || reopened;
-    const approved = sealed ? menu.offerings.filter(o => o.kind !== 'bundle' && o.status === 'ready' && !o.missing) : [];
+    // Build 154: nothing is sealed. The binder reads her menu as it stands once it counts (a priced, timed treatment).
+    const counts = !!menu.myMenu.counts;
+    const approved = counts ? menu.offerings.filter(o => o.kind !== 'bundle' && o.status === 'ready' && !o.missing) : [];
     const serviceIds = new Set(approved.map(o => o.service)), visitIds = new Set(approved.map(o => o.visit));
     const rules = approved.length ? t.arr(k.safety).filter(rule =>
       t.evaluate(rule.appliesWhen, c.facts) && (rule.suite || t.arr(rule.services).some(s => serviceIds.has(s)) ||
@@ -128,7 +126,8 @@
         id: rule.id, title: rule.title, note: rule.note, phase: rule.phase, source: rule.source,
         checked: checks[rule.id] === c.asOf
       })) : [];
-    const binder = { locked: !sealed, editing: reopened, rules, checked: rules.filter(r => r.checked).length };
+    // `locked` now only says her menu does not count yet; `editing` is always false (Build 154).
+    const binder = { locked: !counts, editing: false, rules, checked: rules.filter(r => r.checked).length };
     const items = [];
     /* 1. Requirements the engine already applies to her. */
     t.arr(guide.comply).forEach(row => {

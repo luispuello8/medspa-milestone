@@ -528,7 +528,7 @@
   };
 
   function lockedTaskContext(g){
-    const vision=g.vision, visionLocked=vision.completionMode==='locked', menuLocked=vision.myMenu?.locked;
+    const vision=g.vision, visionLocked=vision.completionMode==='saved', menuLocked=vision.myMenu?.counts;   // Build 154: saved and counts; nothing is locked
     const picks=[], products=new Set(), suppliers=new Set();
     for(const service of vision.services.filter(s=>s.intent==='open')){
       const offers=menuLocked?vision.offerings.filter(o=>o.service===service.id && o.kind==='treatment' && o.status==='ready' && !o.missing && !service.treatments.some(t=>t.id===o.visit && t.intent && t.intent!=='open')):[];
@@ -549,7 +549,7 @@
   function taskConfirmation(g,id){
     if(id==='step:sup-list'){
       const context=lockedTaskContext(g);
-      if(context.products.length)return {answers:context.products,tab:g.vision.completionMode==='locked'?'services':'myMenu'};
+      if(context.products.length)return {answers:context.products,tab:g.vision.completionMode==='saved'?'services':'myMenu'};
     }
     if(id==='step:room-own' && g.foundation.owned.length)return {answers:g.foundation.owned.map(o=>o.title),tab:'foundation'};
     if(id==='step:biz-name' && g.practiceName)return {answers:[g.practiceName],tab:'practice'};
