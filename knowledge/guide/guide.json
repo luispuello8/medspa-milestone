@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-08.guide.42",
+  "id": "2026-12-08.guide.43",
   "reviewBy": "2027-05-29",
   "moneyExamples": {
     "facial": {
@@ -4781,7 +4781,49 @@
         "labelAside": "Set aside",
         "skipLabel": "Not part of my setup",
         "openSite": "Open {name}'s site",
-        "countsFile": "The milestone counts this record when it is on file."
+        "countsFile": "The milestone counts this record when it is on file.",
+        "close": "Done",
+        "est": "{amount} est.",
+        "space": "Space {n}",
+        "forHydro": "For your hydro facial machine",
+        "forLinens": "For client towels and linens",
+        "placeEyebrow": "Where is it?",
+        "placeHome": "At home",
+        "placeSuite": "In suite",
+        "placeProvided": "Suite provides",
+        "spotLabel": "Note where exactly",
+        "spotPlaceholder": "Hall closet, top shelf",
+        "providedLine": "{suite} provides it",
+        "haveSaid": "Off your list to buy.",
+        "haveSaidEst": "{amount} est. came off Money › To open.",
+        "providedSaid": "{suite} provides it. Nothing to buy.",
+        "lockAnswers": "From your answers",
+        "onOrder": "On order",
+        "inOrder": "In your order",
+        "arrivedOn": "Arrived {day}",
+        "arriveEyebrow": "Arriving",
+        "arriveWeek": "This week",
+        "arriveNext": "Next week",
+        "arriveUnsure": "Not sure yet",
+        "arrivingWeek": "Arriving this week",
+        "arrivingNext": "Arriving next week",
+        "arrivingOn": "Arriving {day}",
+        "arrivingLate": "Was due {day}",
+        "arrivingAsk": "Tap to say when it arrives",
+        "paidAdd": "Add what you paid",
+        "paidTo": "Replaces the estimate in Money › To open.",
+        "paidLine": "{amount} paid",
+        "orderedSaid": "Ordered. Today shows it the day it arrives.",
+        "orderedNoDay": "Ordered. Pick when it arrives and Today shows it that day.",
+        "howEyebrow": "How did it arrive?",
+        "howOk": "As ordered",
+        "howProblem": "Damaged or short",
+        "problemLabel": "Note what was wrong",
+        "problemPlaceholder": "Cap cracked, one bottle short",
+        "howSubject": "How {name} arrived",
+        "arrivedSaid": "Checked in. It is in your practice now.",
+        "problemSaid": "Noted. Tell {who} while there is still time to put it right.",
+        "problemWho": "the seller"
       },
       "wait": {
         "step:biz-register": {
@@ -5807,6 +5849,115 @@
               "placeholder": "Board office, by phone"
             }
           }
+        }
+      },
+      "own": {
+        "step:space-needs": {
+          "list": "checks",
+          "primary": "That is my list",
+          "count": "On your room tour · {n} to look for",
+          "after": "{n} things to look for at each space",
+          "next": "Your list goes with you on your visits."
+        },
+        "step:space-tour": {
+          "list": "tour",
+          "pill": [
+            "To check",
+            "Has it ✓"
+          ],
+          "eyebrow": "Which space are you in?",
+          "note": {
+            "label": "Note who else shares the space, and when",
+            "placeholder": "A lash artist, Tuesdays and Thursdays"
+          },
+          "count": "{suite} · {on} of {n}",
+          "after": "{suite} has {on} of {n}"
+        },
+        "step:room-own": {
+          "list": "have",
+          "group": "gear",
+          "except": [
+            "chair"
+          ],
+          "pill": [
+            "Still need",
+            "Have it ✓"
+          ],
+          "primary": "That is everything I own",
+          "count": "Room essentials · {on} of {n} yours",
+          "after": "{on} yours, {off} still to buy",
+          "next": "What you still need is your list to order.",
+          "empty": "Your room list is empty."
+        },
+        "step:room-order": {
+          "list": "order",
+          "group": "gear",
+          "except": [
+            "chair"
+          ],
+          "pill": [
+            "To order",
+            "Ordered ✓"
+          ],
+          "count": "Still to buy · {on} of {n} ordered",
+          "after": "{on} ordered, {off} still to order",
+          "empty": "You own everything on the list. Nothing to order."
+        },
+        "step:sup-list": {
+          "list": "have",
+          "group": "products",
+          "tray": false,
+          "pill": [
+            "To order",
+            "On my shelf ✓"
+          ],
+          "primary": "That is my list",
+          "count": "For your opening services · {on} of {n} on your shelf",
+          "after": "{on} on your shelf, {off} to order",
+          "next": "What is left to order is your first order.",
+          "empty": "Your products come from the services on My Menu."
+        },
+        "step:sup-receive": {
+          "list": "receive",
+          "group": "products",
+          "pill": [
+            "Not yet",
+            "Arrived ✓"
+          ],
+          "count": "Your first order · {on} of {n} arrived",
+          "after": "{on} of {n} arrived",
+          "empty": "Nothing is on order yet.",
+          "needs": "This step is complete when your order has arrived."
+        },
+        "step:bed-own": {
+          "list": "have",
+          "group": "gear",
+          "only": [
+            "chair"
+          ],
+          "pill": [
+            "Still need",
+            "Have it ✓"
+          ],
+          "primary": "My bed is ready",
+          "count": "Your treatment bed",
+          "after": "Your bed is ready",
+          "empty": "Your treatment bed is not on your list."
+        },
+        "step:bed-receive": {
+          "list": "receive",
+          "group": "gear",
+          "only": [
+            "chair"
+          ],
+          "pill": [
+            "Not yet",
+            "Arrived ✓"
+          ],
+          "count": "Your treatment bed",
+          "after": "Your bed has arrived",
+          "empty": "Your bed is not on order yet.",
+          "needs": "This step is complete when your bed has arrived."
         }
       }
     }

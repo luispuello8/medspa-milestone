@@ -322,7 +322,11 @@
     });
     // Build 126: every item a suite can provide, for the sheet of a suite she has not saved yet.
     const items = roomNeeds.map(n => ({ id: n.id, title: n.title, art: n.art || '', mine: mineOf(n) })).concat(extras);
-    guide.room = { tasks: tasks, suites: suites, equipment: equipment, items: items };
+    /* Engine 1.8.40: the room checks that apply to her menu, for a sheet that lists them. Laundry is only a check
+       when her services use towels and linens. `for` says what on her menu makes a check matter ('hydro' for the
+       sink, 'linens' for laundry), so a screen can say why in the knowledge's own words. */
+    const roomChecks = relevant.map(ch => ({ id: ch.id, label: ch.label, for: ch.id === 'sink' && hydro ? 'hydro' : ch.id === 'laundry' && linens ? 'linens' : '' }));
+    guide.room = { tasks: tasks, suites: suites, equipment: equipment, items: items, checks: roomChecks };
   }
 
   /* One suite's record for the suite sheet, or null. */

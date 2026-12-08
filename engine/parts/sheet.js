@@ -1,5 +1,5 @@
 /* Part: sheet. One sheet per task (engine 1.8.37, Build 144; the Choose sheets in 1.8.38, Build 145; the Do and
-   confirm and Keep on file sheets in 1.8.39).
+   confirm and Keep on file sheets in 1.8.39; the Have or need sheets in 1.8.40, which makes every task a full sheet).
    The founder, December 7: every task opens as ONE sheet, with one focus, one action and one next step. The picture
    she approved is docs/mockups/task-sheets/index.html. This part gives a screen everything that sheet shows, so the
    screen never has to guess a word, a pill or what happens next.
@@ -19,7 +19,7 @@
 
    EVERY SHEET
      id, kind, kindLabel
-     full       true once the kind's own content is here (every kind but Have or need today). false: the facts below only
+     full       true once the kind's own content is here (every task, since engine 1.8.40). false: the facts below only
      chapter    { id, number, label, title }   "06", "Vendors", "Vendors & Backbar"
      meta       "About 30 min", or "A record to keep"
      title, ember   the task's name and the one line under it (why first while its wait has not started, else why)
@@ -115,6 +115,37 @@
      said          { done, aside, next, counts }
      A record with no entry in connect.sheet.file uses connect.sheet.fileDefault.
 
+   A HAVE OR NEED SHEET (kind 'own', full): a list going down, one tap per row
+     list          what the rows are: 'checks' (the room checks that fit her menu; nothing to tap), 'tour' (the same
+                   checks for each space), 'have' (does she have it), 'order' (has she ordered it), 'receive' (has
+                   it arrived). The last three read her opening list, the list her inventory and Money read
+     pill          { off, on }: the two labels of the pill on every row ("Still need", "Have it ✓"). null on a
+                   list of checks
+     eyebrow, suites, target   on the tour: "Which space are you in?", her spaces [{ id, label, picked, line,
+                   blank }] and the one to show first. `blank` is room for one more space: it is kept the moment
+                   she ticks a check in it. Elsewhere suites is [] and target ''
+     views         { <space id or ''>: view }
+       count       the line over the list: "Room essentials · 3 of 9 yours";  on, of: the same two numbers
+       rows        [{ id, name, sub, on, tap, locked, tray }]
+                     sub     the one line under the name: where it is, "$139 est.", "Arriving this week"
+                     on      which label the pill shows
+                     tap     false when the pill cannot change here; `locked` then says why ("On order",
+                             "Arrived December 3", "$210 paid", "From your answers")
+                     tray    null, or { fields, said }: what the row asks once she has said yes
+                               have     place (pills: At home, In suite, and Suite provides where the suite she chose
+                                        can provide it) and spot (a note, max 60, on her device)
+                               order    arrive (pills: This week, Next week, Not sure yet; each option carries its
+                                        `date`) and paid (an amount, folded)
+                               receive  how (pills: As ordered, Damaged or short) and note (shown `when` how is
+                                        'problem')
+       empty       the line to show when there are no rows ("You own everything on the list. Nothing to order.")
+       fields      what is asked under the list: on the tour, who else shares the space (a note, max 200)
+       line        what Today shows under the title once the step is done: "3 yours, 6 still to buy"
+     primary       { label, does }: the filled button. does 'done' completes the step with her tap ("That is
+                   everything I own"). does 'close' only closes: the step is done already, or it completes itself
+     needs         what completes a step her tap cannot: "This step is complete when your order has arrived."
+     complete, ticked, canUndo, said, after   as on a Do and confirm sheet
+
    A CHOOSE SHEET (kind 'choose', full): the decision itself
      meta          "A decision"
      pickEyebrow   "Pick one"
@@ -171,9 +202,24 @@
          skip     true sets the record aside (G.setComply 'na'); false brings it back
          fields   { asked: her note while she waits, note: the record's own note, amount: a number, and the pills on
                   its card }
+     For a Have or need sheet:
+       change = { target, row, on, fields, done }
+         target   the space, on the tour (default: sheet.target)
+         row      the row she tapped. With `on` (true or false) its pill flips. With `fields`, something in its
+                  tray: { place, spot }, { arrive, paid } or { how, note }. `arrive` takes an option id or a date
+         fields   without `row`: what is under the list ({ share } on the tour)
+         done     true is the filled button when primary.does is 'done' (G.setStep). false is Undo
+       Her opening list is written by G.updateOpeningInventory, the write her inventory screen uses: marking a thing
+       hers takes its estimate out of Money, an order puts it on Today the day it arrives, an arrival completes the
+       step that receives it. That write builds her guide again, so this part remembers what each guide was built
+       from: pass the guide G.build returned, not a copy of it. An order with no payment can be taken back
+       (G.setBuy); a paid one stays. A space's checks and note go through G.setSpace. How an order arrived is one
+       of the task's own answers.
+
      Every part of a change goes through one of the engine's own writes: G.startWait, G.setStep, G.setBlank,
      G.noteStep, G.setComply, G.saveMilestoneAnswer, G.clearMilestoneAnswer (she erased a note), G.scheduleCallback,
-     G.clearCallback, G.confirmStepCost and G.answerSuiteQuestions. Each of them checks what it is given, so a change
+     G.clearCallback, G.confirmStepCost, G.answerSuiteQuestions, G.updateOpeningInventory, G.editOpeningItem, G.setBuy
+     and G.setSpace. Each of them checks what it is given, so a change
      that makes no sense changes nothing. Her notes are her words: the core and the roadmap part keep them on her
      device.
 
@@ -183,7 +229,8 @@
    to ask when she names her own choice, her note's label, and the amount for the thing it buys). A new step is a Do
    and confirm sheet with nothing added here; an entry in `confirm` gives it a question and fields of its own. A new
    record is a Keep on file sheet from `fileDefault`; an entry in `file` gives it its own words. A short name for a
-   chip is one line in `short`. The last kind (Have or need) adds its own content beside these, and sets `full`. */
+   chip is one line in `short`. A new Have or need task is one id in `kinds` and one entry in `own`: which list it shows
+   (`list`, and for her opening list `group`, `only`, `except`), the two labels of its pill, and the words around it. */
 (function (root, install) {
   'use strict';
   // Under Node the engine installs this part (engine/parts/index.js). In a page or the server it installs itself.
@@ -198,7 +245,10 @@
     'decision', 'pickEyebrow', 'suggested', 'chosen', 'inLog', 'inPlace', 'hintEst', 'hintQuoted', 'hintPaid', 'sharedLine',
     'confirmAsk', 'no', 'yes', 'whatToDo', 'beforeLabel', 'confirmNote', 'noteSubject', 'quoteLabel', 'paidLabel', 'needsQuote', 'needsPaid', 'openingTarget', 'asPlanned', 'anotherDay',
     'recordsText', 'recordsDone', 'recTodo', 'recWaiting', 'recOnFile', 'recExpired', 'recAside',
-    'renewEyebrow', 'renewYear', 'onFile', 'onFileRenews', 'onFileLine', 'aside', 'asideLine', 'asideMoved', 'labelAside', 'skipLabel', 'openSite', 'countsFile'];
+    'renewEyebrow', 'renewYear', 'onFile', 'onFileRenews', 'onFileLine', 'aside', 'asideLine', 'asideMoved', 'labelAside', 'skipLabel', 'openSite', 'countsFile',
+    'close', 'est', 'space', 'forHydro', 'forLinens', 'placeEyebrow', 'placeHome', 'placeSuite', 'placeProvided', 'spotLabel', 'spotPlaceholder', 'providedLine', 'haveSaid', 'haveSaidEst', 'providedSaid',
+    'lockAnswers', 'onOrder', 'inOrder', 'arrivedOn', 'arriveEyebrow', 'arriveWeek', 'arriveNext', 'arriveUnsure', 'arrivingWeek', 'arrivingNext', 'arrivingOn', 'arrivingLate', 'arrivingAsk',
+    'paidAdd', 'paidTo', 'paidLine', 'orderedSaid', 'orderedNoDay', 'howEyebrow', 'howOk', 'howProblem', 'problemLabel', 'problemPlaceholder', 'howSubject', 'arrivedSaid', 'problemSaid', 'problemWho'];
   const FIELD_ID = /^[a-z][a-z0-9-]{0,30}$/, OPTION_ID = /^[a-z0-9][a-z0-9-]{0,20}$/, COST_ID = /^(cost|need):[a-z0-9][a-z0-9-]{0,40}$/;
   const TYPES = ['pills', 'note', 'amount'], SUITE_QUESTIONS = ['rent', 'utilities', 'laundry', 'sink'], ACTIONS = ['paid', 'quote'];
   // What a Do and confirm sheet may ask after Yes: the three above, one open line, a day, and a small line of plain text.
@@ -225,6 +275,12 @@
   const monthYear = date => MONTHS[Number(String(date).slice(5, 7)) - 1].slice(0, 3) + ' ' + String(date).slice(0, 4);
   const nextYear = date => (Number(date.slice(0, 4)) + 1) + (date.slice(4) === '-02-29' ? '-02-28' : date.slice(4));
   const filled = f => f.type !== 'small' && f.value !== '' && f.value !== null && f.value !== undefined;
+  // A row of her opening list can have a long id. An answer about it is kept under a short key made from that id.
+  const shortKey = id => Array.from(String(id)).reduce((h, ch) => Math.imul(h, 31) + ch.charCodeAt(0) | 0, 0).toString(36).replace('-', 'n');
+  /* What each guide was built from. A change to her opening list builds her guide again (her answers decide what
+     she already has), so G.sheetSave needs the same input the screen's guide came from. Held weakly: it goes when
+     the guide does. */
+  const BUILT = new WeakMap();
 
   function validate(k, check, t) {
     const errors = check.errors, cfg = config(k, t), kinds = t.arr(cfg.kinds);
@@ -431,6 +487,29 @@
       checkFile(t.obj(cfg.file[id]), 'sheet ' + id, record);
     });
 
+    /* Have or need: each task says which list it shows and the words around it. */
+    const OWN_LISTS = ['checks', 'tour', 'have', 'order', 'receive'], ownIds = t.arr(t.obj(kinds.find(x => x.id === 'own')).tasks), ownWords = t.obj(cfg.own);
+    Object.keys(ownWords).forEach(id => {
+      const o = t.obj(ownWords[id]), at = 'sheet ' + id, step = t.obj(t.arr(k.steps).find(s => s.id === id));
+      if (ownIds.indexOf(id) < 0) { errors.push(at + ': has Have or need words and is not listed under that kind'); return; }
+      if (OWN_LISTS.indexOf(o.list) < 0) { errors.push(at + ': list must be one of ' + OWN_LISTS.join(', ')); return; }
+      check.text(o.count, at + ' count', 80); check.text(o.after, at + ' after', 80);
+      if (o.list !== 'checks' && (t.arr(o.pill).length !== 2 || o.pill.some(x => typeof x !== 'string' || !x || x.length > 24))) errors.push(at + ': pill takes two short labels, off then on');
+      if (o.list === 'checks' && o.pill !== undefined) errors.push(at + ': a list of checks has nothing to tap, so it takes no pill');
+      if (['have', 'order', 'receive'].indexOf(o.list) >= 0) {
+        if (['gear', 'products'].indexOf(o.group) < 0) errors.push(at + ': group must be gear or products');
+        check.text(o.empty, at + ' empty', 120);
+        t.arr(o.only).concat(t.arr(o.except)).forEach(n => { if (!t.arr(k.needs).some(x => x.id === n)) errors.push(at + ': ' + n + ' is not a need'); });
+      } else if (o.group !== undefined || o.only !== undefined || o.except !== undefined) errors.push(at + ': only a list from her opening list takes group, only or except');
+      // Receiving is completed by the purchase, never by a tick: the step has to be one the core treats that way.
+      const receives = t.obj(step.assist).stage === 'receive';
+      if ((o.list === 'receive') !== receives) errors.push(at + ': a receive list is for a step whose purchase stage is receive, and only for those');
+      if (o.list === 'receive') { check.text(o.needs, at + ' needs', 120); if (o.primary !== undefined) errors.push(at + ': a receive list completes itself, so it takes no primary'); }
+      if (o.note !== undefined) { if (o.list !== 'tour') errors.push(at + ': only the tour takes a note under its list'); else check.text(t.obj(o.note).label, at + ' note label', 80); }
+      ['primary', 'next', 'eyebrow'].forEach(key => { if (o[key] !== undefined) check.text(o[key], at + ' ' + key, 120); });
+    });
+    ownIds.forEach(id => { if (!has(ownWords, id)) errors.push('sheet ' + id + ': a Have or need task needs its words in connect.sheet.own'); });
+
     // A short name for a task, shown on the chips that say what comes before another task.
     const everyId = stepIds.concat(decisionIds, t.arr(k.compliance).map(x => x.id));
     Object.keys(t.obj(cfg.short)).forEach(id => { if (everyId.indexOf(id) < 0) errors.push('sheet: short names ' + id + ', which is not a task'); else check.text(cfg.short[id], 'sheet short ' + id, 24); });
@@ -441,6 +520,7 @@
   }
 
   function read(c, guide, t) {
+    BUILT.set(guide, c.input);
     const cfg = config(c.k, t), copy = t.obj(cfg.copy), kinds = t.arr(cfg.kinds), days = t.obj(cfg.check), waits = t.obj(cfg.wait);
     const road = t.obj(guide.roadmap), all = t.arr(road.items).concat(t.arr(road.records)), byId = Object.create(null);
     all.forEach(i => { byId[i.id] = i; });
@@ -673,7 +753,12 @@
     const fieldOf = (i, base, f, real, completes) => {
       if (f.type === 'small') return { id: f.id, type: 'small', text: f.text || '' };
       if (f.type === 'amount') {
-        const line = base.money.find(m => m.id === f.cost);
+        /* The amount that completes a purchase step always has a home: the purchase itself. Once her opening list is
+           started, Money shows her products one by one in place of the one line for her order, so the step no longer
+           lists that line. Her order total still goes to the purchase, and Money shows it as her order (1.8.40:
+           before this the box was gone and "Place your first order" could not be finished from its sheet). */
+        const orderLine = cost => { const n = t.arr(t.obj(guide.shop).needs).find(x => 'need:' + x.id === cost && x.state !== 'owned'); return n ? { id: cost, label: n.title || '', cadence: 'once', amount: null, evidence: 'needed', to: fill(copy.money, { tab: copy.once, label: n.title || '' }) } : null; };
+        const line = base.money.find(m => m.id === f.cost) || (completes ? orderLine(f.cost) : null);
         // Her plan has no such line, or she already owns the thing: there is nowhere true for an amount to go.
         if (!line || line.evidence === 'owned' || line.evidence === 'skipped') return null;
         return Object.assign({ id: f.id, type: 'amount', label: f.label, to: line.to, closed: !completes }, amountOf(line, f.action, i.id), { keep: { with: 'money', cost: f.cost, action: f.action } });
@@ -802,10 +887,122 @@
       });
     };
 
+    /* A Have or need sheet: a list going down, one tap per row. The rows come from her plan: the room checks, her
+       spaces, or her opening list (the list her inventory and Money read). The pill on a row is the save. A row she
+       has said yes to can carry a tray with one or two things more. connect.sheet.own says, for each task, which list
+       it shows (`list`) and the words around it. */
+    const owns = t.obj(cfg.own), ON_ORDER = ['ordered', 'arriving_today'];
+    let opening;                        // her opening list, read once and only when a sheet needs it
+    const openingList = () => (opening !== undefined ? opening : (opening = t.arr(t.obj(typeof G.previewInventorySummary === 'function' ? G.previewInventorySummary(guide, c.k) : null).items)));
+    const roomChecks = t.arr(t.obj(guide.room).checks).length ? guide.room.checks : t.arr(t.obj(guide.spaces).checks).map(ch => ({ id: ch.id, label: ch.label, for: '' }));
+    const whyCheck = ch => (ch.for === 'hydro' ? copy.forHydro : ch.for === 'linens' ? copy.forLinens : '');
+    /* "This week" is the Friday of this week (today, at a weekend) and "Next week" the Friday after. A day she picked
+       reads back as the week it now falls in, so the pill that is lit is always true today. */
+    const friday = t.addDays(t.monday(c.asOf), 4), thisWeek = friday < c.asOf ? c.asOf : friday, nextWeek = t.addDays(t.monday(c.asOf), 11);
+    const arriving = it => {
+      const eta = t.isDate(it.eta) ? it.eta : '', choice = !eta ? 'unsure' : eta === thisWeek ? 'week' : eta === nextWeek ? 'next' : '';
+      return { eta: eta, choice: choice, line: !eta ? copy.arrivingAsk : eta < c.asOf ? fill(copy.arrivingLate, { day: day(eta) }) : choice === 'week' ? copy.arrivingWeek : choice === 'next' ? copy.arrivingNext : fill(copy.arrivingOn, { day: day(eta) }) };
+    };
+    const estOf = it => (typeof it.amount === 'number' && it.amount > 0 && it.evidence === 'estimate' ? it.amount : null);
+    const estLine = it => (estOf(it) === null ? '' : fill(copy.est, { amount: usd(estOf(it)) }));
+    const note = (id, label, placeholder, max, value, keep, more) => Object.assign({ id: id, type: 'note', label: label, placeholder: placeholder || '', small: copy.noteSmall, closed: true, max: max, value: value || '', keep: keep }, more);
+    // What the list keeps for a row, so the write knows where it goes: the room need it belongs to, if it has one.
+    const kept = it => ({ with: 'list', need: it.need || '' });
+
+    /* Does she have it? On: it is hers (at home or in her suite) or her suite provides it. */
+    const haveRow = (it, o) => {
+      const provided = !!it.provided, ordered = !provided && ON_ORDER.indexOf(it.whereStatus) >= 0, arrived = !!it.receivedOn, on = !!it.hasItem;
+      const opt = t.obj(it.suiteOption), suite = provided ? t.obj(it.provided).label || copy.placeSuite : '';
+      // A row she cannot flip here: it is on order, it arrived through an order, or her first answers say she has it.
+      const locked = ordered ? copy.onOrder : arrived ? fill(copy.arrivedOn, { day: day(it.receivedOn) }) : opt.state === 'yours' && opt.why === 'answers' ? copy.lockAnswers : '';
+      const place = provided ? 'provided' : it.whereStatus === 'in_suite' ? 'suite' : 'home';
+      const options = [{ id: 'home', label: copy.placeHome }, { id: 'suite', label: copy.placeSuite }].concat(opt.state === 'on' || opt.state === 'off' ? [{ id: 'provided', label: copy.placeProvided }] : []);
+      return { id: it.id, name: it.name, on: on, tap: !locked, locked: locked, keep: kept(it),
+        sub: on ? (o.tray === false ? '' : provided ? fill(copy.providedLine, { suite: suite }) : it.place || '') : ordered ? copy.onOrder : it.covered ? copy.inOrder : estLine(it),
+        tray: on && o.tray !== false ? {
+          fields: [{ id: 'place', type: 'pills', label: copy.placeEyebrow, options: options, value: place, keep: { with: 'list', part: 'place' } },
+            note('spot', copy.spotLabel, copy.spotPlaceholder, 60, it.spot, { with: 'list', part: 'spot' })],
+          said: provided ? fill(copy.providedSaid, { suite: suite }) : typeof it.estPrice === 'number' && it.estPrice > 0 ? fill(copy.haveSaidEst, { amount: usd(it.estPrice) }) : copy.haveSaid } : null };
+    };
+    /* Has she ordered it? The rows are what she does not have yet. One that arrived stays, as arrived. */
+    const orderRow = it => {
+      const ordered = ON_ORDER.indexOf(it.whereStatus) >= 0, arrived = !!it.receivedOn, a = arriving(it);
+      const paid = it.paid === true && typeof it.confirmedPrice === 'number' ? it.confirmedPrice : null, est = paid === null ? estOf(it) : null;
+      // An order she has paid for, or one that arrived, is not taken back with a tap.
+      const locked = arrived ? fill(copy.arrivedOn, { day: day(it.receivedOn) }) : paid !== null ? fill(copy.paidLine, { amount: usd(paid) }) : '';
+      return { id: it.id, name: it.name, on: ordered || arrived, tap: !locked, locked: locked, keep: kept(it),
+        sub: arrived ? locked : ordered ? a.line : estLine(it),
+        tray: ordered && !arrived ? {
+          fields: [{ id: 'arrive', type: 'pills', label: copy.arriveEyebrow, value: a.choice, date: a.eta, keep: { with: 'list', part: 'eta' },
+            options: [{ id: 'week', label: copy.arriveWeek, date: thisWeek }, { id: 'next', label: copy.arriveNext, date: nextWeek }, { id: 'unsure', label: copy.arriveUnsure, date: '' }] },
+          { id: 'paid', type: 'amount', label: copy.paidAdd, to: est !== null ? copy.paidTo : fill(copy.money, { tab: copy.once, label: it.name }), closed: true, value: paid, est: est, evidence: it.evidence || '', per: 'once',
+            hint: est !== null ? fill(copy.hintEst, { amount: usd(est) }) : '', shared: false, small: '', keep: { with: 'list', part: 'paid' } }],
+          said: a.eta ? copy.orderedSaid : copy.orderedNoDay } : null };
+    };
+    /* Has it arrived? The rows are what is on order. How it arrived is kept with the task's own answers, in her words. */
+    const receiveRow = (i, it) => {
+      const arrived = !!it.receivedOn, a = arriving(it), q = 'how-' + shortKey(it.id), canNote = G.hasMilestoneQuestions(i.id);
+      const said = t.obj(answersAll[keyOf(i.id, '', q)]).answer || '', problem = said.indexOf(copy.howProblem) === 0, words = problem ? said.slice(copy.howProblem.length).replace(/^: /, '') : '';
+      const who = it.group === 'products' && suppliers.length ? suppliers[0] : copy.problemWho;
+      const keep = { with: 'answer', question: q, subject: fill(copy.howSubject, { name: it.name }) };
+      return { id: it.id, name: it.name, on: arrived, tap: true, locked: '', keep: kept(it),
+        sub: arrived ? (problem ? copy.howProblem : copy.howOk) : a.eta ? a.line : copy.onOrder,
+        tray: arrived ? {
+          fields: !canNote ? [] : [{ id: 'how', type: 'pills', label: copy.howEyebrow, options: [{ id: 'ok', label: copy.howOk }, { id: 'problem', label: copy.howProblem }], value: problem ? 'problem' : 'ok', keep: keep },
+            note('note', copy.problemLabel, copy.problemPlaceholder, 200, words, keep, { closed: false, when: { field: 'how', is: 'problem' } })],
+          said: problem ? fill(copy.problemSaid, { who: who }) : copy.arrivedSaid } : null };
+    };
+
+    const ownSheet = (i, base) => {
+      const o = t.obj(owns[i.id]), mode = o.list, pill = t.arr(o.pill), stage = t.obj(t.obj(defs[i.id]).assist).stage || '';
+      const ticked = t.obj(t.obj(t.obj(c.progress).steps)[i.id]).done === true;
+      const only = t.arr(o.only), except = t.arr(o.except);
+      const mine = () => openingList().filter(it => it.group === o.group && (!only.length || only.indexOf(it.need || '') >= 0) && except.indexOf(it.need || '') < 0);
+      const view = (at, name, rows, fields) => {
+        const n = rows.length, on = rows.filter(r => r.on).length, words = { n: n, on: on, off: n - on, suite: name };
+        return { target: at, count: fill(o.count, words), of: n, on: on, rows: rows, empty: n ? '' : o.empty || '', fields: fields || [], line: fill(o.after, words) };
+      };
+      const views = {}; let suites = [];
+      if (mode === 'checks') views[''] = view('', '', roomChecks.map(ch => ({ id: ch.id, name: ch.label, on: true, tap: false, locked: '', keep: { with: 'none' }, sub: whyCheck(ch), tray: null })));
+      else if (mode === 'tour') {
+        /* Her spaces, and room for one more: the step is "Visit two spaces". A space is kept the moment she ticks a
+           check in it. One new space is offered at a time, so each keeps the name every other screen gives it. */
+        const hers = t.arr(t.obj(guide.spaces).items), free = ['s1', 's2', 's3', 's4'].filter(id => !hers.some(sp => sp.id === id));
+        suites = hers.map((sp, at) => {
+          const rent = t.arr(t.obj(roomSuites.find(r => r.id === sp.id)).costs).find(line => line.id === 'rent' && line.known);
+          return { id: sp.id, label: sp.name || fill(copy.space, { n: at + 1 }), picked: !!sp.picked, line: rent ? fill(copy.rent, { amount: rent.text }) : '', blank: false, has: t.obj(sp.has), note: sp.note || '' };
+        });
+        if (suites.length < 2 && free.length) suites.push({ id: free.shift(), label: fill(copy.space, { n: suites.length + 1 }), picked: false, line: '', blank: true, has: {}, note: '' });
+        suites.forEach(s => {
+          views[s.id] = view(s.id, s.label, roomChecks.map(ch => ({ id: ch.id, name: ch.label, on: s.has[ch.id] === true, tap: true, locked: '', keep: { with: 'space' }, sub: whyCheck(ch), tray: null })),
+            o.note ? [note('share', o.note.label, o.note.placeholder, 200, s.note, { with: 'space' })] : []);
+        });
+      } else {
+        const list = mine();
+        views[''] = view('', '', mode === 'have' ? list.filter(it => !/^delivery:/.test(it.id)).map(it => haveRow(it, o))
+          : mode === 'order' ? list.filter(it => !!it.receivedOn || (!it.hasItem && !it.provided)).map(orderRow)
+          : list.filter(it => !!it.receivedOn || ON_ORDER.indexOf(it.whereStatus) >= 0).map(it => receiveRow(i, it)));
+      }
+      const target = mode === 'tour' ? (suites.find(s => s.picked) || suites[0] || { id: '' }).id : '', cur = views[target];
+      /* Receiving completes from the list itself (the core's rule: a purchase step is done when the purchase reached
+         that stage). Every other step is done when she says so, with the filled button. */
+      const byTick = stage !== 'receive', does = byTick && !i.done ? 'done' : 'close', needs = !byTick && !i.done ? o.needs || '' : '';
+      return Object.assign(base, {
+        full: true, list: mode, pill: pill.length === 2 ? { off: pill[0], on: pill[1] } : null, eyebrow: o.eyebrow || '',
+        suites: suites.map(s => ({ id: s.id, label: s.label, picked: s.picked, line: s.line, blank: s.blank })), target: target, views: views,
+        primary: { label: does === 'done' ? o.primary || copy.close : copy.close, does: does },
+        complete: !!i.done, ticked: ticked, needs: needs,
+        // Her own tick comes off. A step her answers, her menu or her list completed has nothing of hers to take back.
+        canUndo: byTick && ticked && !!i.done && (base.source === 'you' || stage === 'own'),
+        said: { done: needs || base.said.done, next: o.next || base.said.next, counts: base.said.counts },
+        after: i.done && cur ? { label: copy.labelDone, title: i.title, line: cur.line, moved: o.next || base.said.next } : null
+      });
+    };
+
     const tasks = {};
     all.forEach(i => {
       const base = shared(i), kind = base.kind;
-      tasks[i.id] = kind === 'wait' && has(waits, i.id) ? waitSheet(i, base) : kind === 'choose' ? chooseSheet(i, base) : kind === 'confirm' ? confirmSheet(i, base) : kind === 'file' ? fileSheet(i, base) : base;
+      tasks[i.id] = kind === 'wait' && has(waits, i.id) ? waitSheet(i, base) : kind === 'choose' ? chooseSheet(i, base) : kind === 'confirm' ? confirmSheet(i, base) : kind === 'file' ? fileSheet(i, base) : kind === 'own' && has(owns, i.id) ? ownSheet(i, base) : base;
     });
     guide.sheet = {
       kinds: kinds.map(k => { const ids = all.filter(i => tasks[i.id].kind === k.id).map(i => i.id); return { id: k.id, label: k.label, tasks: ids, count: ids.length }; }),
@@ -822,6 +1019,7 @@
     if (sheet.kind === 'choose') return chooseSave(plan, K, sheet, id, ch, on, t);
     if (sheet.kind === 'confirm') return confirmSave(plan, K, sheet, id, ch, on, t);
     if (sheet.kind === 'file') return fileSave(plan, K, sheet, id, ch, on, t);
+    if (sheet.kind === 'own') return ownSave(plan, K, guide, sheet, id, ch, on, t);
     if (sheet.kind !== 'wait') return G.normalize(plan);
     const target = typeof ch.target === 'string' ? ch.target : sheet.target, view = has(sheet.views, target) ? sheet.views[target] : null;
     if (!view) return G.normalize(plan);
@@ -1000,6 +1198,99 @@
     if (has(fields, 'note') && view.done.fields.some(f => f.id === 'note')) note = t.words(fields.note, RECORD_MAX);
     if (status !== rec.status || renews !== rec.renews || note !== rec.note) next = G.setComply(next, K, id, status, renews, note);
     view.done.fields.concat(t.arr(t.obj(sheet.plan).fields)).forEach(f => { if (f.keep.with !== 'record' && has(fields, f.id)) next = saveField(next, K, id, f, fields[f.id], on, t); });
+    return next === plan ? G.normalize(plan) : next;
+  }
+
+  /* A tap on a Have or need sheet. change = { target, row, on, fields, done }.
+       target   the space she is in, on the tour sheet (default: sheet.target)
+       row      the row she tapped. With `on` (true or false) its pill flips. With `fields`, something in its tray:
+                { place, spot } on a thing she has, { arrive, paid } on an order, { how, note } on an arrival
+       fields   without `row`, the fields under the list: { share } on the tour sheet
+       done     true is the filled button when sheet.primary.does is 'done' (G.setStep). false is Undo
+     Her opening list is written by G.updateOpeningInventory, the write her inventory screen uses, so her list, Money
+     and Today read one thing. That write builds her guide again, so it is given what `guide` was built from: this
+     part remembers that for every guide it reads, which is why `guide` is the guide G.build returned and not a copy.
+     A space's checks and its note go through G.setSpace. A row that cannot change here (row.tap false) changes nothing. */
+  function ownSave(plan, K, guide, sheet, id, ch, on, t) {
+    const target = typeof ch.target === 'string' ? ch.target : sheet.target, view = has(sheet.views, target) ? sheet.views[target] : null;
+    if (!view) return G.normalize(plan);
+    const fields = t.obj(ch.fields), named = typeof ch.row === 'string', row = named ? view.rows.find(r => r.id === ch.row) || null : null;
+    if (named && !row) return G.normalize(plan);
+    const flip = !!row && row.tap && typeof ch.on === 'boolean' && ch.on !== row.on;
+    let next = plan;
+    if (ch.done === true && sheet.primary.does === 'done') next = G.setStep(next, K, id, true, on);
+    else if (ch.done === false && sheet.canUndo) next = G.setStep(next, K, id, false, on);
+
+    if (sheet.list === 'tour') {
+      // A space she has not recorded yet is kept the moment she ticks a check in it or writes its note.
+      const blank = t.obj(sheet.suites.find(s => s.id === target)).blank === true;
+      if (flip && (ch.on || !blank)) next = G.setSpace(next, target, { has: { [row.id]: ch.on } });
+      const share = view.fields.find(f => f.id === 'share');
+      if (!row && share && has(fields, 'share')) { const words = t.words(fields.share, share.max); if (words || !blank) next = G.setSpace(next, target, { note: words }); }
+      return next === plan ? G.normalize(plan) : next;
+    }
+    if (!row || row.keep.with !== 'list') return next === plan ? G.normalize(plan) : next;
+
+    const input = BUILT.get(guide);
+    if (!input) return next === plan ? G.normalize(plan) : next;
+    const write = (p, patch) => G.updateOpeningInventory(Object.assign({}, input, { progress: p, asOf: on }), row.id, patch);
+    const need = row.keep.need, buyOf = p => t.obj(t.obj(G.normalize(p).buy)[need]);
+    const field = fid => t.arr(t.obj(row.tray).fields).find(f => f.id === fid) || null;
+
+    if (sheet.list === 'have') {
+      const place = field('place');
+      if (flip) next = ch.on ? write(next, { owned: true, whereStatus: 'at_home' }) : place && place.value === 'provided' ? write(next, { suiteProvides: false }) : write(next, { owned: false, whereStatus: 'still_need' });
+      if (place && has(fields, 'place') && fields.place !== place.value && place.options.some(o => o.id === fields.place)) {
+        // "Suite provides" is the suite's, written to the suite's own record. Any other place makes it hers again.
+        next = fields.place === 'provided' ? write(next, { suiteProvides: true })
+          : write(next, Object.assign(place.value === 'provided' ? { suiteProvides: false, owned: true } : {}, { whereStatus: fields.place === 'suite' ? 'in_suite' : 'at_home' }));
+      }
+      const spot = field('spot');
+      if (spot && has(fields, 'spot')) next = write(next, { spot: t.words(fields.spot, spot.max) });
+    } else if (sheet.list === 'order') {
+      if (flip && ch.on) next = write(next, { whereStatus: 'ordered' });
+      else if (flip) {
+        /* A tap taken back. An order on a room need is kept by the purchase itself, which does not let an order be
+           wiped in one step; it goes back to where it stood before (a quote stays a quote) and, when it held nothing
+           else, off her plan. Only an order with no payment gets here (row.tap). */
+        if (need) {
+          const b = buyOf(next);
+          if (b.status === 'ordered') {
+            next = G.setBuy(next, K, need, { status: typeof b.quote === 'number' ? 'quoted' : 'researching', eta: '', orderedOn: '' }, on);
+            if (typeof b.quote !== 'number' && typeof b.estimate !== 'number' && !b.product && !b.name && !b.ref) next = G.setBuy(next, K, need, { status: 'open' }, on);
+          }
+        }
+        next = write(next, { whereStatus: 'still_need', eta: '' });
+      }
+      const arrive = field('arrive');
+      if (arrive && has(fields, 'arrive')) {
+        const picked = arrive.options.find(o => o.id === fields.arrive), date = picked ? picked.date : t.isDate(fields.arrive) ? fields.arrive : null;
+        if (date !== null && date !== arrive.date) {
+          if (need && !date) next = G.setBuy(next, K, need, { status: 'ordered', eta: '' }, on);
+          next = write(next, { whereStatus: 'ordered', eta: date });
+        }
+      }
+      const paid = field('paid');
+      if (paid && has(fields, 'paid')) {
+        const n = t.amount(fields.paid);
+        // What she paid for a room need goes where every payment goes (Money, by this step). Anything else on her list keeps its own price.
+        if (n !== null) next = need ? G.confirmStepCost(next, K, 'need:' + need, { stepId: id, action: 'paid', amount: n, asOf: on }) : write(next, { confirmedPrice: n, paid: true });
+      }
+    } else if (sheet.list === 'receive') {
+      const how = field('how'), words = field('note');
+      if (flip && ch.on) next = write(next, { whereStatus: 'at_home' });
+      else if (flip) {
+        // "Arrived" taken back: it is on order again, and what she said about how it arrived goes with it.
+        if (need && buyOf(next).status === 'received') next = G.setBuy(next, K, need, { status: 'ordered' }, on);
+        next = G.editOpeningItem(next, K, row.id, { whereStatus: 'ordered', receivedOn: '' }, on);
+        if (how && how.value === 'problem') next = G.clearMilestoneAnswer(next, K, id, how.keep.question, '');
+      } else if (how && (has(fields, 'how') || has(fields, 'note'))) {
+        const now = has(fields, 'how') ? fields.how : how.value, text = has(fields, 'note') && words ? t.words(fields.note, words.max) : words ? words.value : '';
+        const problem = t.obj(how.options.find(o => o.id === 'problem')).label || '';
+        if (now === 'problem' && problem) next = G.saveMilestoneAnswer(next, K, id, how.keep.question, '', { label: how.keep.subject, answer: problem + (text ? ': ' + text : ''), state: 'answered' }, on);
+        else if (now === 'ok' && how.value === 'problem') next = G.clearMilestoneAnswer(next, K, id, how.keep.question, '');
+      }
+    }
     return next === plan ? G.normalize(plan) : next;
   }
 

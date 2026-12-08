@@ -69,8 +69,8 @@ test('every step outside the other kinds is a full Do and confirm sheet, and eve
     assert.doesNotMatch(JSON.stringify(s), /—/, id);
     assert.doesNotMatch(JSON.stringify(s), /\b(must|required|compliant)\b/i, id);
   }
-  // Have or need is the one kind still to come.
-  for (const i of everything(g)) assert.equal(sheet(g, i.id).full, sheet(g, i.id).kind !== 'own', i.id);
+  // Have or need came last (engine 1.8.40): every task is a full sheet now.
+  for (const i of everything(g)) assert.equal(sheet(g, i.id).full, true, i.id);
   const fresh = guide(begin());
   assert.equal(sheet(fresh, 'step:biz-name').full, true, 'a plan that has only just begun has them too');
   assert.equal(sheet(fresh, LICENSE).full, true);
