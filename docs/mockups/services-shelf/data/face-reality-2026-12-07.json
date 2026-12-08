@@ -1,0 +1,456 @@
+{
+ "status": "Read by a script from public pages. Not reviewed. Not in the library.",
+ "readOn": "2026-12-07",
+ "currency": "USD",
+ "priceKind": "retail, as the page showed it. Not a professional price.",
+ "sources": [
+  "https://facerealityskincare.com/collections/sensitive-skin",
+  "https://facerealityskincare.com/collections/normal-skin",
+  "https://facerealityskincare.com/collections/normal-skin?page=2",
+  "https://facerealityskincare.com/collections/oily-skin",
+  "https://facerealityskincare.com/collections/oily-skin?page=2"
+ ],
+ "howRead": "The product grid of each collection page. Their products.json address rate-limits, so only the pages were read. A product is marked professionalsOnly when its card carries the page's professionals-only badge.",
+ "counts": {
+  "products": 36,
+  "sensitive": 15,
+  "normal": 29,
+  "oily": 29,
+  "professionalsOnly": 17
+ },
+ "products": [
+  {
+   "handle": "2-5-advanced-acne-med",
+   "name": "2.5% advanced acne med",
+   "type": "Acne Treatment",
+   "size": "1.5 oz",
+   "retailPrice": 29,
+   "professionalsOnly": true,
+   "listedOnSkinPages": [
+    "normal"
+   ]
+  },
+  {
+   "handle": "5-advanced-acne-med",
+   "name": "5% advanced acne med",
+   "type": "Acne Treatment",
+   "size": "1.5 oz",
+   "retailPrice": 30,
+   "professionalsOnly": true,
+   "listedOnSkinPages": [
+    "normal",
+    "oily"
+   ]
+  },
+  {
+   "handle": "10-advanced-acne-med",
+   "name": "10% advanced acne med",
+   "type": "Acne Treatment",
+   "size": "1.5 oz",
+   "retailPrice": 31,
+   "professionalsOnly": true,
+   "listedOnSkinPages": [
+    "oily"
+   ]
+  },
+  {
+   "handle": "sulfur-spot-treatment",
+   "name": "Sulfur spot treatment",
+   "type": "Acne Treatment",
+   "size": "1.5 oz",
+   "retailPrice": 35,
+   "professionalsOnly": false,
+   "listedOnSkinPages": [
+    "normal",
+    "oily"
+   ]
+  },
+  {
+   "handle": "breakout-response-kit",
+   "name": "Breakout response kit",
+   "type": "Bundles",
+   "size": null,
+   "retailPrice": 85,
+   "professionalsOnly": false,
+   "listedOnSkinPages": [
+    "normal",
+    "oily"
+   ]
+  },
+  {
+   "handle": "ultra-gentle-cleanser",
+   "name": "Ultra gentle gel cleanser",
+   "type": "Cleansers",
+   "size": "6 oz",
+   "retailPrice": 33,
+   "professionalsOnly": false,
+   "listedOnSkinPages": [
+    "sensitive",
+    "normal",
+    "oily"
+   ]
+  },
+  {
+   "handle": "antioxidant-scrub",
+   "name": "Antioxidant scrub",
+   "type": "Cleansers",
+   "size": "6 oz",
+   "retailPrice": 34,
+   "professionalsOnly": false,
+   "listedOnSkinPages": [
+    "normal",
+    "oily"
+   ]
+  },
+  {
+   "handle": "acne-face-and-body-wash",
+   "name": "Acne face and body wash",
+   "type": "Cleansers",
+   "size": "6 oz",
+   "retailPrice": 36,
+   "professionalsOnly": true,
+   "listedOnSkinPages": [
+    "oily"
+   ]
+  },
+  {
+   "handle": "barrier-balance-creamy-cleanser",
+   "name": "Barrier balance creamy cleanser",
+   "type": "Cleansers",
+   "size": "6 oz",
+   "retailPrice": 37,
+   "professionalsOnly": false,
+   "listedOnSkinPages": [
+    "sensitive",
+    "normal"
+   ]
+  },
+  {
+   "handle": "mandelic-face-and-body-wash",
+   "name": "L-mandelic face and body wash",
+   "type": "Cleansers",
+   "size": "6 oz",
+   "retailPrice": 37,
+   "professionalsOnly": true,
+   "listedOnSkinPages": [
+    "normal",
+    "oily"
+   ]
+  },
+  {
+   "handle": "acne-face-and-body-scrub",
+   "name": "Acne face and body scrub",
+   "type": "Cleansers",
+   "size": "6 oz",
+   "retailPrice": 37,
+   "professionalsOnly": true,
+   "listedOnSkinPages": [
+    "oily"
+   ]
+  },
+  {
+   "handle": "mandelic-face-and-body-scrub",
+   "name": "L-mandelic face and body scrub",
+   "type": "Cleansers",
+   "size": "6 oz",
+   "retailPrice": 38,
+   "professionalsOnly": true,
+   "listedOnSkinPages": [
+    "normal",
+    "oily"
+   ]
+  },
+  {
+   "handle": "antioxidant-peptide-eye-gel",
+   "name": "Antioxidant peptide eye gel",
+   "type": "Eye Care",
+   "size": ".4 oz",
+   "retailPrice": 48,
+   "professionalsOnly": false,
+   "listedOnSkinPages": [
+    "sensitive",
+    "normal",
+    "oily"
+   ]
+  },
+  {
+   "handle": "acne-safe-kit-for-combination-skin",
+   "name": "Acne-safe kit for normal or combination skin",
+   "type": "Gifts & Kits",
+   "size": null,
+   "retailPrice": 134,
+   "professionalsOnly": false,
+   "listedOnSkinPages": [
+    "sensitive",
+    "normal",
+    "oily"
+   ]
+  },
+  {
+   "handle": "acne-safe-kit-for-dry-or-sensitive-skin",
+   "name": "Acne-safe kit for dry or sensitive skin",
+   "type": "Gifts & Kits",
+   "size": null,
+   "retailPrice": 138,
+   "professionalsOnly": false,
+   "listedOnSkinPages": [
+    "sensitive",
+    "normal",
+    "oily"
+   ]
+  },
+  {
+   "handle": "hydrabalance",
+   "name": "Hydrabalance gel",
+   "type": "Hydrators",
+   "size": "1.7 oz",
+   "retailPrice": 34,
+   "professionalsOnly": false,
+   "listedOnSkinPages": [
+    "sensitive",
+    "normal",
+    "oily"
+   ]
+  },
+  {
+   "handle": "hydracalm-mask",
+   "name": "Hydracalm mask",
+   "type": "Masks",
+   "size": "2.5 oz",
+   "retailPrice": 42,
+   "professionalsOnly": false,
+   "listedOnSkinPages": [
+    "sensitive",
+    "normal",
+    "oily"
+   ]
+  },
+  {
+   "handle": "soothing-clay-mask",
+   "name": "Soothing clay mask",
+   "type": "Masks",
+   "size": "2.5 oz",
+   "retailPrice": 42,
+   "professionalsOnly": false,
+   "listedOnSkinPages": [
+    "normal",
+    "oily"
+   ]
+  },
+  {
+   "handle": "brighten-c-mask",
+   "name": "Brighten-C mask",
+   "type": "Masks",
+   "size": "2.5 oz",
+   "retailPrice": 49,
+   "professionalsOnly": false,
+   "listedOnSkinPages": [
+    "normal",
+    "oily"
+   ]
+  },
+  {
+   "handle": "clearderma-moisturizer",
+   "name": "Clearderma moisturizer",
+   "type": "Moisturizers",
+   "size": "2 oz",
+   "retailPrice": 33,
+   "professionalsOnly": false,
+   "listedOnSkinPages": [
+    "sensitive",
+    "normal",
+    "oily"
+   ]
+  },
+  {
+   "handle": "cran-peptide-cream",
+   "name": "Cran-peptide cream",
+   "type": "Moisturizers",
+   "size": "2 oz",
+   "retailPrice": 33,
+   "professionalsOnly": false,
+   "listedOnSkinPages": [
+    "sensitive",
+    "normal",
+    "oily"
+   ]
+  },
+  {
+   "handle": "salicylic-serum",
+   "name": "Salicylic+ serum",
+   "type": "Serums",
+   "size": "1 oz",
+   "retailPrice": 34,
+   "professionalsOnly": true,
+   "listedOnSkinPages": [
+    "normal",
+    "oily"
+   ]
+  },
+  {
+   "handle": "5-glycolic-serum",
+   "name": "5% glycolic serum",
+   "type": "Serums",
+   "size": "1 oz",
+   "retailPrice": 35,
+   "professionalsOnly": true,
+   "listedOnSkinPages": [
+    "normal",
+    "oily"
+   ]
+  },
+  {
+   "handle": "10-glycolic-serum",
+   "name": "10% glycolic serum",
+   "type": "Serums",
+   "size": "1 oz",
+   "retailPrice": 37,
+   "professionalsOnly": true,
+   "listedOnSkinPages": [
+    "normal",
+    "oily"
+   ]
+  },
+  {
+   "handle": "5-mandelic-serum",
+   "name": "5% L-mandelic serum",
+   "type": "Serums",
+   "size": "1 oz",
+   "retailPrice": 42,
+   "professionalsOnly": true,
+   "listedOnSkinPages": [
+    "sensitive",
+    "normal"
+   ]
+  },
+  {
+   "handle": "8-mandelic-serum",
+   "name": "8% L-mandelic serum",
+   "type": "Serums",
+   "size": "1 oz",
+   "retailPrice": 44,
+   "professionalsOnly": true,
+   "listedOnSkinPages": [
+    "normal",
+    "oily"
+   ]
+  },
+  {
+   "handle": "11-mandelic-serum",
+   "name": "11% L-mandelic serum",
+   "type": "Serums",
+   "size": "1 oz",
+   "retailPrice": 46,
+   "professionalsOnly": true,
+   "listedOnSkinPages": [
+    "oily"
+   ]
+  },
+  {
+   "handle": "15-mandelic-serum",
+   "name": "15% L-mandelic serum",
+   "type": "Serums",
+   "size": "1 oz",
+   "retailPrice": 48,
+   "professionalsOnly": true,
+   "listedOnSkinPages": [
+    "oily"
+   ]
+  },
+  {
+   "handle": "vitamin-a-corrective-serum",
+   "name": "Retinal B3 serum",
+   "type": "Serums",
+   "size": "1 oz",
+   "retailPrice": 54,
+   "professionalsOnly": true,
+   "listedOnSkinPages": [
+    "sensitive",
+    "normal"
+   ]
+  },
+  {
+   "handle": "antioxidant-peptide-face-serum",
+   "name": "Antioxidant peptide serum",
+   "type": "Serums",
+   "size": "1 oz",
+   "retailPrice": 56,
+   "professionalsOnly": false,
+   "listedOnSkinPages": [
+    "sensitive",
+    "normal",
+    "oily"
+   ]
+  },
+  {
+   "handle": "vitamin-a-corrective-ii-serum",
+   "name": "Retinol peptide serum",
+   "type": "Serums",
+   "size": "1 oz",
+   "retailPrice": 60,
+   "professionalsOnly": true,
+   "listedOnSkinPages": [
+    "normal",
+    "oily"
+   ]
+  },
+  {
+   "handle": "ultimate-protection-spf28",
+   "name": "Mineral matte SPF 28",
+   "type": "Sunscreens",
+   "size": "2 oz",
+   "retailPrice": 36,
+   "professionalsOnly": false,
+   "listedOnSkinPages": [
+    "sensitive",
+    "normal",
+    "oily"
+   ]
+  },
+  {
+   "handle": "sal-c-toner",
+   "name": "Sal-C toner",
+   "type": "Toners",
+   "size": "6 oz",
+   "retailPrice": 31,
+   "professionalsOnly": false,
+   "listedOnSkinPages": [
+    "normal"
+   ]
+  },
+  {
+   "handle": "calming-facial-toner",
+   "name": "Calming facial toner",
+   "type": "Toners",
+   "size": "6 oz",
+   "retailPrice": 32,
+   "professionalsOnly": false,
+   "listedOnSkinPages": [
+    "sensitive",
+    "normal"
+   ]
+  },
+  {
+   "handle": "glycolic-lactic-toner",
+   "name": "Glycolic-lactic toner",
+   "type": "Toners",
+   "size": "6 oz",
+   "retailPrice": 33,
+   "professionalsOnly": true,
+   "listedOnSkinPages": [
+    "oily"
+   ]
+  },
+  {
+   "handle": "moisture-balance-toner",
+   "name": "Moisture balance toner",
+   "type": "Toners",
+   "size": "6 oz",
+   "retailPrice": 34,
+   "professionalsOnly": false,
+   "listedOnSkinPages": [
+    "sensitive"
+   ]
+  }
+ ]
+}

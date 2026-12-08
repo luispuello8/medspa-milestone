@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services by Skin Type Mockup</title>
+<meta name="claude:search" content="Tappable phone mockup of a skincare shelf sorted by who the practitioner treats, for a practice opening planner. Switch between two skincare lines, pick a skin type or concern, and the shelf changes: each product has an unbranded bottle drawing in the line's tones, its size, retail price and who else it suits, grouped as cleanse, tone, treat, hydrate, protect. Below it, the bottle shapes for each line. Warm linen background, plum serif titles. Nothing is saved.">
+<style>
+/* Layout idea: one phone screen with the skin-type switch and the shelf, notes beside it, then the bottle shapes as a gallery. */
+@font-face { font-family: "Floating Cormorant"; src: url("../task-sheets/fonts/cormorant-garamond.woff") format("woff"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Floating Jakarta"; src: url("../task-sheets/fonts/plus-jakarta-sans.woff") format("woff"); font-weight: 200 800; font-display: swap; }
+:root {
+  color-scheme: light;
+  --canvas-top: #F9F4ED; --canvas-bottom: #F4EDE4; --card: #FFFDFB; --track: #EFE7DD;
+  --whisper: rgba(84, 30, 50, .10); --hair: rgba(84, 30, 50, .06);
+  --plum: #541E32; --ink: #2B1A20; --muted: #6E5F58; --blush: #F7E8ED; --blush-band: #FAF0F3;
+  --sage: #E6F2EA; --sage-card: #F2F7F1; --ink-sage: #2F5A40;
+  --shadow-card: 0 8px 24px -6px rgba(84, 30, 50, .06), 0 1px 4px rgba(84, 30, 50, .025);
+  --shadow-pill: 0 4px 12px rgba(84, 30, 50, .22);
+  --display: "Floating Cormorant", "Cormorant Garamond", Georgia, serif;
+  --ui: "Floating Jakarta", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: linear-gradient(180deg, var(--canvas-top), var(--canvas-bottom)) fixed; background-color: var(--canvas-bottom); color: var(--ink); font: 400 15px/1.45 var(--ui); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--plum); outline-offset: 2px; }
+.page { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+h1 { margin: 0 0 4px; font: 600 30px/1.05 var(--display); color: var(--plum); text-wrap: balance; }
+.intro p { margin: 0; color: var(--muted); max-width: 62ch; }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+.phone { background: linear-gradient(180deg, var(--canvas-top), var(--canvas-bottom)); border-radius: 28px; padding: 16px; display: grid; gap: 14px; min-width: 0; }
+.notes { min-width: 0; }
+.notes h2, .gallery h3 { margin: 0 0 8px; font: 700 11px/1.3 var(--ui); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.notes ul { margin: 0 0 18px; padding: 0 0 0 18px; display: grid; gap: 8px; max-width: 56ch; }
+@media (min-width: 900px) {
+  .stage { grid-template-columns: 390px minmax(0, 1fr); gap: 40px; }
+  .phone { height: 800px; overflow-y: auto; border-radius: 34px; border: 1px solid var(--whisper); box-shadow: 0 24px 60px -18px rgba(84, 30, 50, .28); align-content: start; }
+  .notes { padding-top: 12px; }
+}
+.top { display: flex; align-items: center; gap: 10px; }
+.chap { padding: 6px 12px; border-radius: 999px; background: var(--blush); color: var(--plum); font-weight: 600; font-size: 13px; white-space: nowrap; }
+.meta { color: var(--muted); font-size: 13px; }
+.title { margin: 0; font: 600 31px/1.04 var(--display); color: var(--plum); text-wrap: balance; }
+.ember { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 18px; background: var(--blush-band); }
+.ember img { width: 40px; height: 40px; flex: 0 0 40px; }
+.ember p { margin: 0; }
+.card { background: var(--card); border: 1px solid var(--hair); border-radius: 22px; box-shadow: var(--shadow-card); padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.eyebrow { margin: 0; font: 700 11px/1.3 var(--ui); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.small { margin: 0; color: var(--muted); font-size: 13px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--whisper); background: var(--card); font-weight: 600; font-size: 14px; }
+.pill[aria-pressed=true] { background: var(--plum); border-color: var(--plum); color: #fff; box-shadow: var(--shadow-pill); }
+.list { display: grid; }
+.item { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+.item + .item { border-top: 1px solid var(--hair); }
+.thumb { width: 60px; height: 68px; flex: 0 0 60px; border-radius: 14px; background: linear-gradient(180deg, #ECE5DC, #E3DAD0); display: grid; place-items: center; overflow: hidden; }
+.thumb svg { width: 100%; height: 100%; display: block; }
+.name { flex: 1; min-width: 0; }
+.name strong { display: block; font-size: 15px; color: var(--plum); line-height: 1.25; }
+.name small { display: block; color: var(--muted); font-size: 13px; }
+.pro { display: inline-block; margin-top: 3px; padding: 1px 8px; border-radius: 8px; background: #E4E9EE; color: #3D4C59; font-size: 12px; font-weight: 600; }
+.state { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 0; font-weight: 600; font-size: 14px; white-space: nowrap; background: var(--blush); color: var(--plum); }
+.state.on { background: var(--sage); color: var(--ink-sage); }
+.said { margin: 0; display: flex; gap: 8px; color: var(--ink-sage); font-weight: 600; font-size: 14px; background: var(--sage-card); border-radius: 14px; padding: 12px 14px; }
+.gallery { display: grid; gap: 14px; }
+.gallery h2 { margin: 0; font: 600 26px/1.1 var(--display); color: var(--plum); }
+.gallery > p { margin: 0; color: var(--muted); max-width: 62ch; }
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 12px; }
+.shape { display: grid; gap: 6px; justify-items: center; text-align: center; font-size: 12px; color: var(--muted); }
+.shape .thumb { width: 92px; height: 105px; flex: none; border-radius: 18px; }
+.lines { display: flex; gap: 4px; padding: 4px; background: var(--track); border-radius: 999px; justify-self: start; max-width: 100%; }
+.lines button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; font-weight: 600; font-size: 14px; white-space: nowrap; }
+.lines button[aria-pressed=true] { background: var(--plum); color: #fff; box-shadow: var(--shadow-pill); }
+.name .also { color: var(--ink-sage); }
+.more { justify-self: start; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--whisper); background: transparent; color: var(--plum); font-weight: 600; font-size: 14px; }
+.notes li strong { color: var(--plum); }
+.shelf { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="intro">
+    <h1>Her shelf, sorted by who she treats</h1>
+    <p>A mockup of Services for two skincare lines. Pick who she treats and the shelf changes, in the order she works: cleanse, tone, treat, hydrate, protect. Every product, size, retail price and skin type was read from the line's own public pages on December 7, 2026. The bottles are our own drawings with no brand name. Nothing is saved.</p>
+  </header>
+  <nav class="lines" id="lines" aria-label="Skincare line"></nav>
+  <div class="stage">
+    <section class="phone" id="phone" aria-live="polite"></section>
+    <aside class="notes">
+      <h2>What is real here</h2>
+      <ul id="real"></ul>
+      <h2>Their words, one shared set</h2>
+      <ul id="words"></ul>
+      <h2>What is ours</h2>
+      <ul>
+        <li>The bottle drawings: one shape per kind of product, colored in the line's tones. No logo, no label words, nothing copied from a photo.</li>
+        <li>The order: cleanse, tone, treat, hydrate, protect. Each line names its groups differently, so every product is filed under one shared set of steps.</li>
+        <li>In this mockup the shape and the step are picked from the product's name and size. In the app they would be checked fields.</li>
+      </ul>
+      <h2>Worth knowing before it is built</h2>
+      <ul>
+        <li>These are retail prices. Her professional price is not public, so nothing here goes into Money as her cost.</li>
+        <li>Remembering who she treats would be a new saved answer.</li>
+        <li>A line that does not say who a product is for shows its products by step only.</li>
+      </ul>
+    </aside>
+  </div>
+  <section class="gallery">
+    <h2>The bottles</h2>
+    <p>The same idea for each line: its own shapes and its own tones, so the shelf looks like that line at a glance.</p>
+    <h3>In Face Reality's tones</h3>
+    <div class="shelf" id="shelf-a"></div>
+    <h3>In Circadia's tones</h3>
+    <div class="shelf" id="shelf-b"></div>
+  </section>
+</main>
+<script>
+(function () {
+  'use strict';
+  var FR = [{"handle":"2-5-advanced-acne-med","name":"2.5% advanced acne med","type":"Acne Treatment","price":29,"size":"1.5 oz","pro":true,"skin":["normal"]},{"handle":"5-advanced-acne-med","name":"5% advanced acne med","type":"Acne Treatment","price":30,"size":"1.5 oz","pro":true,"skin":["normal","oily"]},{"handle":"10-advanced-acne-med","name":"10% advanced acne med","type":"Acne Treatment","price":31,"size":"1.5 oz","pro":true,"skin":["oily"]},{"handle":"sulfur-spot-treatment","name":"Sulfur spot treatment","type":"Acne Treatment","price":35,"size":"1.5 oz","pro":false,"skin":["normal","oily"]},{"handle":"breakout-response-kit","name":"Breakout response kit","type":"Bundles","price":85,"size":"","pro":false,"skin":["normal","oily"]},{"handle":"ultra-gentle-cleanser","name":"Ultra gentle gel cleanser","type":"Cleansers","price":33,"size":"6 oz","pro":false,"skin":["sensitive","normal","oily"]},{"handle":"antioxidant-scrub","name":"Antioxidant scrub","type":"Cleansers","price":34,"size":"6 oz","pro":false,"skin":["normal","oily"]},{"handle":"acne-face-and-body-wash","name":"Acne face and body wash","type":"Cleansers","price":36,"size":"6 oz","pro":true,"skin":["oily"]},{"handle":"barrier-balance-creamy-cleanser","name":"Barrier balance creamy cleanser","type":"Cleansers","price":37,"size":"6 oz","pro":false,"skin":["sensitive","normal"]},{"handle":"mandelic-face-and-body-wash","name":"L-mandelic face and body wash","type":"Cleansers","price":37,"size":"6 oz","pro":true,"skin":["normal","oily"]},{"handle":"acne-face-and-body-scrub","name":"Acne face and body scrub","type":"Cleansers","price":37,"size":"6 oz","pro":true,"skin":["oily"]},{"handle":"mandelic-face-and-body-scrub","name":"L-mandelic face and body scrub","type":"Cleansers","price":38,"size":"6 oz","pro":true,"skin":["normal","oily"]},{"handle":"antioxidant-peptide-eye-gel","name":"Antioxidant peptide eye gel","type":"Eye Care","price":48,"size":".4 oz","pro":false,"skin":["sensitive","normal","oily"]},{"handle":"acne-safe-kit-for-combination-skin","name":"Acne-safe kit for normal or combination skin","type":"Gifts & Kits","price":134,"size":"","pro":false,"skin":["sensitive","normal","oily"]},{"handle":"acne-safe-kit-for-dry-or-sensitive-skin","name":"Acne-safe kit for dry or sensitive skin","type":"Gifts & Kits","price":138,"size":"","pro":false,"skin":["sensitive","normal","oily"]},{"handle":"hydrabalance","name":"Hydrabalance gel","type":"Hydrators","price":34,"size":"1.7 oz","pro":false,"skin":["sensitive","normal","oily"]},{"handle":"hydracalm-mask","name":"Hydracalm mask","type":"Masks","price":42,"size":"2.5 oz","pro":false,"skin":["sensitive","normal","oily"]},{"handle":"soothing-clay-mask","name":"Soothing clay mask","type":"Masks","price":42,"size":"2.5 oz","pro":false,"skin":["normal","oily"]},{"handle":"brighten-c-mask","name":"Brighten-C mask","type":"Masks","price":49,"size":"2.5 oz","pro":false,"skin":["normal","oily"]},{"handle":"clearderma-moisturizer","name":"Clearderma moisturizer","type":"Moisturizers","price":33,"size":"2 oz","pro":false,"skin":["sensitive","normal","oily"]},{"handle":"cran-peptide-cream","name":"Cran-peptide cream","type":"Moisturizers","price":33,"size":"2 oz","pro":false,"skin":["sensitive","normal","oily"]},{"handle":"salicylic-serum","name":"Salicylic+ serum","type":"Serums","price":34,"size":"1 oz","pro":true,"skin":["normal","oily"]},{"handle":"5-glycolic-serum","name":"5% glycolic serum","type":"Serums","price":35,"size":"1 oz","pro":true,"skin":["normal","oily"]},{"handle":"10-glycolic-serum","name":"10% glycolic serum","type":"Serums","price":37,"size":"1 oz","pro":true,"skin":["normal","oily"]},{"handle":"5-mandelic-serum","name":"5% L-mandelic serum","type":"Serums","price":42,"size":"1 oz","pro":true,"skin":["sensitive","normal"]},{"handle":"8-mandelic-serum","name":"8% L-mandelic serum","type":"Serums","price":44,"size":"1 oz","pro":true,"skin":["normal","oily"]},{"handle":"11-mandelic-serum","name":"11% L-mandelic serum","type":"Serums","price":46,"size":"1 oz","pro":true,"skin":["oily"]},{"handle":"15-mandelic-serum","name":"15% L-mandelic serum","type":"Serums","price":48,"size":"1 oz","pro":true,"skin":["oily"]},{"handle":"vitamin-a-corrective-serum","name":"Retinal B3 serum","type":"Serums","price":54,"size":"1 oz","pro":true,"skin":["sensitive","normal"]},{"handle":"antioxidant-peptide-face-serum","name":"Antioxidant peptide serum","type":"Serums","price":56,"size":"1 oz","pro":false,"skin":["sensitive","normal","oily"]},{"handle":"vitamin-a-corrective-ii-serum","name":"Retinol peptide serum","type":"Serums","price":60,"size":"1 oz","pro":true,"skin":["normal","oily"]},{"handle":"ultimate-protection-spf28","name":"Mineral matte SPF 28","type":"Sunscreens","price":36,"size":"2 oz","pro":false,"skin":["sensitive","normal","oily"]},{"handle":"sal-c-toner","name":"Sal-C toner","type":"Toners","price":31,"size":"6 oz","pro":false,"skin":["normal"]},{"handle":"calming-facial-toner","name":"Calming facial toner","type":"Toners","price":32,"size":"6 oz","pro":false,"skin":["sensitive","normal"]},{"handle":"glycolic-lactic-toner","name":"Glycolic-lactic toner","type":"Toners","price":33,"size":"6 oz","pro":true,"skin":["oily"]},{"handle":"moisture-balance-toner","name":"Moisture balance toner","type":"Toners","price":34,"size":"6 oz","pro":false,"skin":["sensitive"]}];
+  var CIRC = [{"name":"Glass Skin Holiday Gift Set","size":"","price":119,"cats":["cleanse","hydrate","agingrepair"],"ind":null},{"name":"Nourish Cream Cleanser","size":"2 oz","price":16,"cats":["cleanse"],"ind":["Dry","Sensitive","Compromised","Post-Treatment"]},{"name":"Cleansing Gel with Salicylic Acid","size":"2 oz","price":16,"cats":["cleanse"],"ind":["Acne","Blackheads","Comedones","Blemish-Prone Skin"]},{"name":"Cleansing Gel with Mandelic Acid","size":"2 oz","price":16,"cats":["cleanse"],"ind":["Acne-prone","Aging","Congested / Oily","Pigmented"]},{"name":"Lipid Replacing Cleansing Gel","size":"2 oz","price":16,"cats":["cleanse"],"ind":["Normal","Oily","Sensitive"]},{"name":"Micro-Exfoliating Honey Cleanser","size":"2 oz","price":16,"cats":["cleanse"],"ind":["All Skin Types","Oily","Congested","Dull / Uneven Texture"]},{"name":"Amandola Milk Cleanser","size":"2 oz","price":16,"cats":["cleanse"],"ind":["Pigmented","Aging","Dry"]},{"name":"Nourish Cream Cleanser","size":"6.7 oz","price":40,"cats":["cleanse"],"ind":["Dry","Sensitive","Compromised","Post-Treatment"]},{"name":"Cleansing Gel with Salicylic Acid","size":"6.7 oz","price":40,"cats":["cleanse"],"ind":["Acne","Blackheads","Comedones","Blemish-Prone Skin"]},{"name":"Cleansing Gel with Mandelic Acid","size":"6.7 oz","price":40,"cats":["cleanse"],"ind":["Acne-prone","Aging","Congested / Oily","Pigmented"]},{"name":"Lipid Replacing Cleansing Gel","size":"6.7 oz","price":40,"cats":["cleanse"],"ind":["Normal","Oily","Sensitive"]},{"name":"Amandola Milk Cleanser","size":"6.7 oz","price":40,"cats":["cleanse"],"ind":["Pigmented","Aging","Dry"]},{"name":"Micro-Exfoliating Honey Cleanser","size":"6.7 oz","price":40,"cats":["cleanse"],"ind":["All Skin Types","Oily","Congested","Dull / Uneven Texture"]},{"name":"Vitamin Veil Cleansing Oil","size":"6.7 oz","price":40,"cats":["cleanse"],"ind":["Dry","Dehydrated","Sensitive","Mature"]},{"name":"Light Day Sunscreen Broad Spectrum SPF-37","size":"2 oz","price":50,"cats":["protect"],"ind":["All Skin Types","Sensitive / Post-Treatment","Aging / Sun-Exposed"]},{"name":"Circa-Shield Mineral Sunscreen SPF 30","size":"2 oz","price":55,"cats":["protect"],"ind":["All Skin Types"]},{"name":"Vitamin C Reversal Antioxidant Serum","size":"0.5 oz","price":65,"cats":["protect"],"ind":["All Skin Types","Aging","Dull / Uneven Tone","Sensitive"]},{"name":"2026 Holiday Beard Bundle","size":"","price":50,"cats":["hydrate"],"ind":null},{"name":"Aqua-Biotic Balancing Moisturizer","size":"2 oz","price":60,"cats":["hydrate","acne"],"ind":["Acne","Congested","Dry","Compromised","Hypersensitive","Mature Skin"]},{"name":"AquaPorin Hydrating Cream","size":"1.7 oz","price":60,"cats":["hydrate"],"ind":["Dry","Dehydrated","Dull / Compromised"]},{"name":"Moisture on Demand Hydrating Lotion","size":"0.5 oz","price":35,"cats":["hydrate"],"ind":["Chronically Dry Skin","Dehydrated Skin","Environmentally Stressed Skin","All Skin Types Needing a Moisture Boost"]},{"name":"Hydralox Hydrating Oil","size":"0.5 oz","price":35,"cats":["hydrate"],"ind":["All Skin Types","Dry","Chapped","Wind-Burned","Compromised Barrier"]},{"name":"Blueberry & White Tea Hydrating Mist","size":"4 oz","price":32,"cats":["hydrate"],"ind":["All Skin Types","Dehydrated Skin","Environmentally Stressed Skin"]},{"name":"Classic Lip Hydrator Holiday Ornament","size":"","price":50,"cats":["lipeye"],"ind":null},{"name":"Seasonal Lip Hydrator Holiday Ornament","size":"","price":50,"cats":["lipeye"],"ind":null},{"name":"Essentials Lip Hydrator Holiday Ornament","size":"","price":50,"cats":["lipeye"],"ind":null},{"name":"Lip Renewing Hydrator · Pumpkin Spice","size":"","price":16,"cats":["lipeye"],"ind":["All Skin Types","Dry or Dehydrated Lips","Loss of Volume or Definition"]},{"name":"Lip Renewing Hydrator · Peppermint Mocha","size":"","price":16,"cats":["lipeye"],"ind":["All Skin Types","Dry or Dehydrated Lips","Loss of Volume or Definition"]},{"name":"Lip Renewing Hydrator · Hibiscus","size":"","price":16,"cats":["lipeye"],"ind":["All Skin Types","Dry or Dehydrated Lips","Loss of Volume or Definition"]},{"name":"Lip Renewing Hydrator · Vanilla Mint","size":"","price":16,"cats":["lipeye"],"ind":["All Skin Types","Dry or Dehydrated Lips","Loss of Volume or Definition"]},{"name":"Lip Renewing Hydrator · Watermelon","size":"","price":16,"cats":["lipeye"],"ind":["All Skin Types","Dry or Dehydrated Lips","Loss of Volume or Definition"]},{"name":"Lip Renewing Hydrator · Naked","size":"","price":16,"cats":["lipeye"],"ind":["All Skin Types","Dry or Dehydrated Lips","Loss of Volume or Definition"]},{"name":"Renewal Eye Cream","size":"1 oz","price":99,"cats":["lipeye"],"ind":["Aging","Dry & Dehydrated","Dark Circles"]},{"name":"Eye Lift Serum","size":"0.5 oz","price":50,"cats":["lipeye"],"ind":["All Skin Types","Aging / Fine Lines","Crow’s Feet / Under-Eye Laxity"]},{"name":"Full Circle Eye Repair Duo","size":"1 oz","price":112,"cats":["lipeye"],"ind":["All Skin Types","Aging","Dark Circles","Puffiness / Sun Damage"]},{"name":"Firming and Shaping Gel","size":"6.7 oz","price":45,"cats":["body"],"ind":["All Skin Types","Aging / Loss of Firmness","Body Contouring"]},{"name":"Blue Bamboo Body Exfoliator","size":"6.7 oz","price":40,"cats":["body"],"ind":["Body Skin","Coarse or Rough Patches","Dry or Textured Areas"]},{"name":"Tidal Moisture for Body","size":"6.7 oz","price":40,"cats":["body"],"ind":["All Skin Types"]},{"name":"Vitamin A Gel","size":"0.5 oz","price":40,"cats":["agingrepair"],"ind":["Aged","UV-damaged skin","Acne Scarring","Uneven Texture"]},{"name":"Anti-Aging Essentials Regimen Kit","size":"","price":243,"cats":["agingrepair"],"ind":null},{"name":"Myo-Cyte Plus Anti-Wrinkle Serum","size":"0.5 oz","price":160,"cats":["agingrepair"],"ind":["Aging","Fine Lines / Deep Wrinkles","Loss of Firmness"]},{"name":"Glyco-Guard Balancing Lotion","size":"2 oz","price":62,"cats":["agingrepair"],"ind":["All Skin Types","Aging","Stressed"]},{"name":"Counter A.G.E. Balancing Serum","size":"0.5 oz","price":50,"cats":["agingrepair"],"ind":["All Skin Types","Aging / Premature Aging","Loss of Firmness"]},{"name":"Revita-Cyte Complex Revitalizing Lotion","size":"2 oz","price":112,"cats":["agingrepair"],"ind":["All Skin Types","Aging Skin","Dull or Tired Skin","Post-SWiCH Support"]},{"name":"Cyto-Comm Revitalizing Serum","size":"0.5 oz","price":50,"cats":["agingrepair"],"ind":["All Skin Types","Dehydrated","Sensitive / Compromised Barrier","Early Aging"]},{"name":"PhiTo-Pep 1.6 Antioxidant Lotion","size":"2 oz","price":62,"cats":["agingrepair"],"ind":["All Skin Types","Aging","Stressed Skin"]},{"name":"MeriStem Antioxidant Serum","size":"0.5 oz","price":45,"cats":["agingrepair"],"ind":["All Skin Types","Aging","Loss of Firmness","Dull or Tired Skin"]},{"name":"Serum 71 Renewal Serum","size":"0.5 oz","price":65,"cats":["agingrepair"],"ind":["Hyperpigmented","Red / Sensitive","Acne-Prone","Aging / Dull"]},{"name":"Vitamin A Boosting Cream with Vitamin A Derivative","size":"1.7 oz","price":79,"cats":["agingrepair"],"ind":null},{"name":"Nighttime Repair Plus Retinol Cream","size":"2 oz","price":85,"cats":["agingrepair"],"ind":["Advanced Aging","Mature Skin"]},{"name":"Nighttime Repair Retinol Cream","size":"2 oz","price":68,"cats":["agingrepair"],"ind":["Aging","Mildly Damaged Skin","Dull / Tired Skin"]},{"name":"Sensitive Essentials Regimen Kit","size":"","price":150,"cats":["sensitive"],"ind":null},{"name":"Post Treatment Balm","size":"2 oz","price":56,"cats":["sensitive"],"ind":["Post-Treatment","Dry / Compromised","Irritated Skin"]},{"name":"Rose-Ease Relief Cream","size":"1.7 oz","price":62,"cats":["sensitive"],"ind":["Red, Irritated Skin","Rosacea- Prone","Sensitive Skin"]},{"name":"Tranquili-Cream Calming Lotion","size":"2 oz","price":56,"cats":["sensitive"],"ind":["Redness","Irritation","Flaky Skin","Broken Capillaries","Sensitive / Rosacea-Prone"]},{"name":"Chrono-Calm Calming Serum","size":"0.5 oz","price":50,"cats":["sensitive"],"ind":["Red","Sensitive","Irritated / Compromised","Post-inflammatory / Rosacea-prone"]},{"name":"Aloe & Calendula Calming Mist","size":"4 oz","price":28,"cats":["sensitive"],"ind":["Redness","Irritation","Sensitive Skin","Rosacea-Prone Skin"]},{"name":"Pigmentation Essentials Regimen Kit","size":"","price":180,"cats":["brightening"],"ind":null},{"name":"Licorice & Bearberry Brightening Mist","size":"4 oz","price":34,"cats":["brightening"],"ind":["Age Spots","Sun Damaged","Uneven Pigmentation","Post-Pregnancy Melasma"]},{"name":"Radiant Brightening Serum","size":"0.5 oz","price":56,"cats":["brightening"],"ind":["Age Spots","Sun Damage","Uneven Pigmentation","Post-Pregnancy Melasma"]},{"name":"Radiant Veil Brightener","size":"2 oz","price":74,"cats":["brightening"],"ind":["Age Spots","Sun Damage","Uneven Pigmentation","Post-Pregnancy Melasma"]},{"name":"Acne Essentials Regimen Kit","size":"","price":123,"cats":["acne"],"ind":null},{"name":"Nighttime Control Acne Treatment Lotion","size":"2 oz","price":50,"cats":["acne"],"ind":["Acne","Acne-Prone Skin","Congested Skin"]},{"name":"Spot Stop Targeted Corrector","size":"0.5 oz","price":34,"cats":["acne"],"ind":["Blemishes","Mild to Moderate Acne","Redness or Irritated Spots"]},{"name":"Daytime Control Oil Reducer","size":"2 oz","price":45,"cats":["acne"],"ind":["Acne","Acne-Prone Skin","Oily or Combination Skin"]},{"name":"White Willow & Juniper Clearing Mist","size":"4 oz","price":28,"cats":["acne"],"ind":["Oily","Acne-Prone","Congested","Combination"]}];
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
+
+  /* ---------- the bottles ----------
+     Every shape is drawn in a 56 by 64 box and stands on y = 59. A tone is [body, cap, ink]. */
+  var TONES = {
+    fr: {cream: ['#F7F3EA', '#E4DCCD'], white: ['#FCFBF8', '#E9E3D8'], lilac: ['#C9D1EB', '#B4BEDD'], mist: ['#C5D4DF', '#AFC1CE'], slate: ['#52647A', '#3C4B5D'], coal: ['#51494A', '#3A3334'], silver: ['#C2C8CE', '#A8B0B8']},
+    circ: {white: ['#FBFBFA', '#E6E8EC'], navy: ['#2C4767', '#1F3550'], steel: ['#5B7CA3', '#48678C'], sky: ['#C7D5E8', '#AFC1DA'], mocha: ['#B98E78', '#A27964'], rose: ['#EDB1B6', '#DC979D'], sage: ['#BFD0BE', '#A7BCA6'], coral: ['#F0705C', '#DA5947']}
+  };
+  function draw(shape, tone, set) {
+    var t = TONES[set][tone] || TONES[set].white, body = t[0], cap = t[1];
+    var dark = /slate|coal|navy|steel|coral|mocha/.test(tone);
+    var ink = dark ? 'rgba(255,255,255,.62)' : 'rgba(70,60,72,.30)', shine = 'rgba(255,255,255,' + (dark ? '.16' : '.6') + ')', edge = dark ? 'none' : 'rgba(90,70,70,.16)';
+    var label = function (x, y, w) { return '<circle cx="' + x + '" cy="' + (y - 4.2) + '" r="1.5" fill="none" stroke="' + ink + '" stroke-width=".7"/><rect x="' + (x - w / 2) + '" y="' + y + '" width="' + w + '" height="1.5" rx=".75" fill="' + ink + '"/><rect x="' + (x - w * .3) + '" y="' + (y + 3.2) + '" width="' + (w * .6) + '" height="1.2" rx=".6" fill="' + ink + '" opacity=".7"/>'; };
+    /* A squeeze tube that stands on its cap: crimped seal on top, body, flip cap below. */
+    var tube = function (top, wTop, wBot, bodyBottom, capW) {
+      var x = 28, l = x - wTop / 2, r = x + wTop / 2, bl = x - wBot / 2, br = x + wBot / 2, n = Math.round(wTop / 2.4), ticks = '';
+      for (var i = 1; i < n; i++) ticks += '<path d="M' + (l + i * wTop / n) + ' ' + (top - 3) + 'v2.600" stroke="rgba(0,0,0,.10)" stroke-width=".5"/>';
+      return '<path d="M' + (l - .8) + ' ' + (top - 3.4) + 'h' + (wTop + 1.6) + 'v3.400h-' + (wTop + 1.6) + 'z" fill="' + cap + '"/>' + ticks +
+        '<path d="M' + l + ' ' + top + 'H' + r + 'L' + br + ' ' + (bodyBottom - 1.5) + 'Q' + br + ' ' + bodyBottom + ' ' + (br - 1.5) + ' ' + bodyBottom + 'H' + (bl + 1.5) + 'Q' + bl + ' ' + bodyBottom + ' ' + bl + ' ' + (bodyBottom - 1.5) + 'Z" fill="' + body + '" stroke="' + edge + '" stroke-width=".6"/>' +
+        '<path d="M' + (l + 1.8) + ' ' + (top + 1.2) + 'L' + (bl + 2) + ' ' + (bodyBottom - 1.6) + 'h' + (wBot * .15) + 'L' + (l + 1.8 + wTop * .15) + ' ' + (top + 1.2) + 'Z" fill="' + shine + '"/>' +
+        '<rect x="' + (x - capW / 2) + '" y="' + (bodyBottom - .2) + '" width="' + capW + '" height="' + (59.2 - bodyBottom) + '" rx="1.6" fill="' + cap + '" stroke="' + edge + '" stroke-width=".6"/>' +
+        '<path d="M' + (x - capW / 2 + 1) + ' ' + (bodyBottom + 2.2) + 'h' + (capW - 2) + '" stroke="rgba(0,0,0,.08)" stroke-width=".6"/>' + label(x, top + (bodyBottom - top) * .46, wTop * .48);
+    };
+    if (shape === 'tube-large') return tube(9, 25, 27, 47, 23);
+    if (shape === 'tube-medium') return tube(20, 22, 23.500, 48, 19);
+    if (shape === 'tube-small') return tube(29, 13, 14, 46, 11.500);
+    if (shape === 'tube-slim') return tube(11, 13, 14, 41, 11.500);
+    if (shape === 'tube-lip') return tube(14, 9.500, 9.500, 45, 9);
+    if (shape === 'bottle') return '<rect x="20.500" y="6" width="15" height="10" rx="2.200" fill="' + cap + '" stroke="' + edge + '" stroke-width=".6"/><rect x="16.500" y="15" width="23" height="44" rx="5.500" fill="' + body + '" stroke="' + edge + '" stroke-width=".6"/><rect x="18.800" y="18" width="3.600" height="38" rx="1.800" fill="' + shine + '"/>' + label(28, 35, 11);
+    if (shape === 'cylinder') return '<rect x="21" y="6" width="14" height="13" rx="2" fill="' + cap + '" stroke="' + edge + '" stroke-width=".6"/><rect x="21" y="18" width="14" height="41" rx="2.200" fill="' + body + '" stroke="' + edge + '" stroke-width=".6"/><rect x="22.800" y="20" width="2.600" height="37" rx="1.300" fill="' + shine + '"/>' + label(28, 37, 8);
+    if (shape === 'pump') return '<rect x="26" y="6" width="4" height="8" fill="' + cap + '" stroke="' + edge + '" stroke-width=".6"/><path d="M21 3.500h11a2 2 0 0 1 2 2v2H21z" fill="' + cap + '" stroke="' + edge + '" stroke-width=".6"/><rect x="22" y="13" width="12" height="5" rx="1.500" fill="' + cap + '" stroke="' + edge + '" stroke-width=".6"/><rect x="17.500" y="17.500" width="21" height="41.500" rx="5" fill="' + body + '" stroke="' + edge + '" stroke-width=".6"/><rect x="19.800" y="21" width="3.400" height="35" rx="1.700" fill="' + shine + '"/>' + label(28, 36, 10);
+    if (shape === 'dropper') return '<path d="M24.500 9a3.500 3.500 0 0 1 7 0v9h-7z" fill="' + cap + '"/><rect x="22.500" y="17" width="11" height="9" rx="1.600" fill="' + cap + '"/><path d="M23.500 26h9l5.500 5.500V55a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V31.500z" fill="' + body + '" stroke="' + edge + '" stroke-width=".6"/><rect x="20.200" y="34" width="3.200" height="21" rx="1.600" fill="' + shine + '"/>' + label(28, 44, 10);
+    if (shape === 'jar') return '<rect x="12.500" y="31" width="31" height="11" rx="2.600" fill="' + cap + '" stroke="' + edge + '" stroke-width=".6"/><path d="M14 41.500h28V55a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="' + body + '" stroke="' + edge + '" stroke-width=".6"/><rect x="16.200" y="44" width="3.200" height="12" rx="1.600" fill="' + shine + '"/>' + label(28, 51, 11);
+    if (shape === 'patch') return '<rect x="14" y="24" width="28" height="35" rx="3" fill="' + body + '" stroke="' + edge + '" stroke-width=".6"/><rect x="14" y="24" width="28" height="7" rx="3" fill="' + cap + '"/><circle cx="22.500" cy="41" r="3.400" fill="' + cap + '"/><circle cx="33.500" cy="41" r="3.400" fill="' + cap + '"/><circle cx="28" cy="51" r="3.400" fill="' + cap + '"/>';
+    return '';
+  }
+  var KIT = {fr: [['tube-large', 'cream'], ['bottle', 'white'], ['tube-small', 'lilac'], ['tube-medium', 'lilac']], circ: [['tube-large', 'white'], ['cylinder', 'sky'], ['dropper', 'navy'], ['tube-slim', 'steel']]};
+  function bottle(shape, tone, set, alt) {
+    var inner, shadow = 14;
+    if (shape === 'kit') { shadow = 24; inner = KIT[set].map(function (k, i) { return '<g transform="translate(' + [-15, -2, 9, 19][i] + ' 12.200) scale(.8)">' + draw(k[0], k[1], set) + '</g>'; }).join(''); }
+    else if (shape === 'lips') { shadow = 19; inner = [['rose', -11], ['mocha', 0], ['sage', 11]].map(function (k) { return '<g transform="translate(' + k[1] + ' 0)">' + draw('tube-lip', k[0], set) + '</g>'; }).join(''); }
+    else inner = draw(shape, tone, set);
+    return '<svg viewBox="0 0 56 64" role="img" aria-label="' + esc(alt || 'Illustration, not the actual product') + '"><ellipse cx="28" cy="59.600" rx="' + shadow + '" ry="1.800" fill="rgba(60,40,40,.13)"/>' + inner + '</svg>';
+  }
+
+  /* ---------- the two lines ----------
+     Each line says who a product is for in its own way. Face Reality has a page per skin type. Circadia lists
+     "Skin Type Indications" on every product page. Both become the same thing here: `tags` on a product.
+     `step` files a product under one shared routine step. `look` picks a bottle. In this mockup both read the
+     product's kind, name and size. In the library they would be checked fields. */
+  var num = function (s) { return parseFloat(String(s).replace(/^\./, '0.')) || 0; };
+  var has = function (list, v) { return list.indexOf(v) >= 0; };
+  var nb = function (s) { return String(s).replace(/ /g, ' '); };
+  var CIRC_GROUPS = [["sensitive","Sensitive","sensitive skin"],["acne","Acne and oily","acne and oily skin"],["aging","Aging","aging skin"],["pigment","Brightening","dark spots and dull skin"],["dry","Dry","dry skin"],["normal","Normal","normal skin"]];
+  var WORD = {"dry":["dry"],"sensitive":["sensitive"],"compromised":["sensitive"],"post-treatment":["sensitive"],"acne":["acne"],"blackheads":["acne"],"comedones":["acne"],"blemish-prone skin":["acne"],"acne-prone":["acne"],"aging":["aging"],"congested / oily":["acne"],"pigmented":["pigment"],"normal":["normal"],"oily":["acne"],"all skin types":["*"],"congested":["acne"],"dull / uneven texture":["pigment"],"dehydrated":["dry"],"mature":["aging"],"sensitive / post-treatment":["sensitive"],"aging / sun-exposed":["aging"],"dull / uneven tone":["pigment"],"hypersensitive":["sensitive"],"mature skin":["aging"],"dull / compromised":["sensitive","pigment"],"chronically dry skin":["dry"],"dehydrated skin":["dry"],"environmentally stressed skin":[],"all skin types needing a moisture boost":["dry","*"],"chapped":["dry"],"wind-burned":["dry"],"compromised barrier":["sensitive"],"dry or dehydrated lips":["dry"],"loss of volume or definition":["aging"],"dry & dehydrated":["dry"],"dark circles":[],"aging / fine lines":["aging"],"crow’s feet / under-eye laxity":["aging"],"puffiness / sun damage":["aging"],"aging / loss of firmness":["aging"],"body contouring":[],"body skin":[],"coarse or rough patches":[],"dry or textured areas":["dry"],"aged":["aging"],"uv-damaged skin":["aging"],"acne scarring":["acne"],"uneven texture":["pigment"],"fine lines / deep wrinkles":["aging"],"loss of firmness":["aging"],"stressed":[],"aging / premature aging":["aging"],"aging skin":["aging"],"dull or tired skin":["pigment"],"post-swich support":[],"sensitive / compromised barrier":["sensitive"],"early aging":["aging"],"stressed skin":[],"hyperpigmented":["pigment"],"red / sensitive":["sensitive"],"aging / dull":["aging","pigment"],"advanced aging":["aging"],"mildly damaged skin":[],"dull / tired skin":["pigment"],"dry / compromised":["sensitive","dry"],"irritated skin":["sensitive"],"red, irritated skin":["sensitive"],"rosacea- prone":["sensitive"],"sensitive skin":["sensitive"],"redness":["sensitive"],"irritation":["sensitive"],"flaky skin":["dry"],"broken capillaries":["sensitive"],"sensitive / rosacea-prone":["sensitive"],"red":["sensitive"],"irritated / compromised":["sensitive"],"post-inflammatory / rosacea-prone":["sensitive"],"rosacea-prone skin":["sensitive"],"age spots":["pigment"],"sun damaged":["aging"],"uneven pigmentation":["pigment"],"post-pregnancy melasma":["pigment"],"sun damage":["aging"],"acne-prone skin":["acne"],"congested skin":["acne"],"blemishes":["acne"],"mild to moderate acne":["acne"],"redness or irritated spots":["sensitive"],"oily or combination skin":["acne","normal"],"combination":["normal"]};
+  var CAT = {"sensitive":"sensitive","acne":"acne","agingrepair":"aging","brightening":"pigment"};
+  /* Circadia: one row per product. Two sizes of one product are one row, six lip flavors are one row. Seasonal gift sets are left out. */
+  function circRows() {
+    var by = {}, out = [];
+    CIRC.forEach(function (p) {
+      if (/holiday|ornament|bundle|gift set/i.test(p.name)) return;
+      var parts = p.name.split(' · '), base = parts[0], r = by[base];
+      if (!r) { r = by[base] = {id: base, name: base, pro: false, tags: [], words: [], cats: [], sizes: [], kinds: []}; out.push(r); }
+      p.cats.forEach(function (c) { if (!has(r.cats, c)) r.cats.push(c); });
+      (p.ind || []).forEach(function (v) {
+        (WORD[v.toLowerCase()] || []).forEach(function (id) { if (id === '*') r.all = true; else if (!has(r.tags, id)) r.tags.push(id); });
+        if (!has(r.words, v)) r.words.push(v);
+      });
+      if (parts[1]) r.kinds.push(parts[1]);
+      r.sizes.push({size: p.size, price: p.price});
+    });
+    out.forEach(function (r) {
+      r.sizes.sort(function (a, b) { return num(b.size) - num(a.size); });
+      r.size = r.sizes[0].size; r.price = r.sizes[0].price;
+      var other = r.sizes.filter(function (s) { return s.size && s.size !== r.size; })[0];
+      r.more = r.kinds.length > 1 ? r.kinds.length + ' flavors' : other ? 'also ' + nb(other.size + ' $' + other.price) : '';
+      /* The concern page a product is filed under counts too. */
+      r.cats.forEach(function (c) { var v = CAT[c]; if (v && !has(r.tags, v)) r.tags.push(v); });
+      if (r.all) r.tags = CIRC_GROUPS.map(function (k) { return k[0]; });
+    });
+    return out;
+  }
+  function alsoFor(L, p, g) {
+    if (p.all) return 'For all skin types';
+    var o = L.groups.filter(function (k) { return k[0] !== g && has(p.tags, k[0]); }).map(function (k) { return k[1]; });
+    return o.length ? 'Also for ' + o.join(' · ') : '';
+  }
+  var LINES = {
+    fr: {name: 'Face Reality', ask: 'Who will you treat most?',
+      groups: [['sensitive', 'Sensitive', 'sensitive skin'], ['normal', 'Normal', 'normal skin'], ['oily', 'Oily', 'oily skin']],
+      rows: FR.map(function (p) { return {id: p.handle, name: p.name, size: p.size, price: p.price, pro: p.pro, tags: p.skin, kind: p.type, more: ''}; }),
+      step: function (p) { return {'Gifts & Kits': 'Kits', Bundles: 'Kits', Cleansers: 'Cleanse', Toners: 'Tone', Serums: 'Treat', 'Acne Treatment': 'Treat', Hydrators: 'Hydrate', Moisturizers: 'Hydrate', 'Eye Care': 'Lip and eye', Sunscreens: 'Protect', Masks: 'Mask'}[p.kind] || 'Hydrate'; },
+      look: function (p) {
+        var n = p.name.toLowerCase();
+        if (p.kind === 'Gifts & Kits' || p.kind === 'Bundles') return ['kit', 'cream'];
+        if (p.kind === 'Toners') return ['bottle', 'white'];
+        if (p.kind === 'Serums') return ['tube-slim', 'slate'];
+        if (p.kind === 'Hydrators') return ['tube-small', 'lilac'];
+        if (p.kind === 'Eye Care') return ['tube-small', 'silver'];
+        if (p.kind === 'Moisturizers') return ['tube-medium', 'lilac'];
+        if (p.kind === 'Sunscreens') return ['tube-medium', 'mist'];
+        if (p.kind === 'Masks') return ['tube-large', 'coal'];
+        if (p.kind === 'Acne Treatment') return ['tube-medium', 'slate'];
+        if (/acne face and body wash/.test(n)) return ['pump', 'white'];
+        return ['tube-large', 'cream'];
+      }},
+    circ: {name: 'Circadia', ask: 'What will you treat most?',
+      groups: CIRC_GROUPS,
+      rows: circRows(),
+      step: function (p) {
+        var n = p.name.toLowerCase();
+        if (/\bkit\b/.test(n)) return 'Kits';
+        if (has(p.cats, 'cleanse')) return 'Cleanse';
+        if (has(p.cats, 'protect')) return 'Protect';
+        if (has(p.cats, 'lipeye')) return 'Lip and eye';
+        if (has(p.cats, 'body')) return 'Body';
+        if (/mist/.test(n)) return 'Tone';
+        if (/serum|gel|corrector|reducer|brightener|acne treatment/.test(n)) return 'Treat';
+        return 'Hydrate';
+      },
+      look: function (p) {
+        var n = p.name.toLowerCase(), oz = num(p.size);
+        if (/\bkit\b/.test(n)) return ['kit', 'white'];
+        if (/lip/.test(n)) return ['lips', 'rose'];
+        if (/mist/.test(n)) return ['cylinder', 'sky'];
+        if (/sunscreen/.test(n)) return /mineral|shield/.test(n) ? ['tube-slim', 'steel'] : ['cylinder', 'steel'];
+        if (/cleansing oil/.test(n)) return ['pump', 'white'];
+        if (/cleans|exfoliator/.test(n)) return ['tube-large', 'white'];
+        if (/balm/.test(n)) return ['tube-medium', 'white'];
+        if (/serum|gel|oil|corrector/.test(n) && oz && oz <= 1) return ['dropper', 'navy'];
+        if (/eye/.test(n)) return ['jar', 'sky'];
+        if (/cream/.test(n) && oz && oz < 2) return ['jar', 'steel'];
+        if (/lotion/.test(n) && oz && oz <= 1) return ['tube-small', 'steel'];
+        if (/body|firming/.test(n)) return ['tube-large', 'sky'];
+        return ['tube-slim', 'steel'];
+      }}
+  };
+  var STEPS = ['Kits', 'Cleanse', 'Tone', 'Treat', 'Hydrate', 'Lip and eye', 'Protect', 'Mask', 'Body'];
+  var S = {line: 'fr', group: {fr: 'sensitive', circ: CIRC_GROUPS[0][0]}, want: {}, open: {}};
+
+  function render() {
+    var L = LINES[S.line], g = S.group[S.line], G = L.groups.filter(function (x) { return x[0] === g; })[0];
+    var rows = L.rows.filter(function (p) { return has(p.tags, g); });
+    var wanted = rows.filter(function (p) { return S.want[S.line + p.id]; }), total = wanted.reduce(function (a, p) { return a + p.price; }, 0);
+    /* Products that name her choice come first. The ones a line lists for all skin types wait in one fold at the end. */
+    var named = rows.filter(function (p) { return !p.all; }), every = rows.filter(function (p) { return p.all; });
+    var row = function (p) {
+        var l = L.look(p), on = !!S.want[S.line + p.id], also = p.all ? '' : alsoFor(L, p, g);
+        return '<div class="item"><span class="thumb">' + bottle(l[0], l[1], S.line) + '</span><div class="name"><strong>' + esc(p.name) + '</strong><small>' + esc([nb(String(p.size || '').replace(/^\./, '0.')), nb('$' + p.price + ' retail'), p.more].filter(Boolean).join(' · ')) + '</small>' +
+          (also ? '<small class="also">' + esc(also) + '</small>' : '') + (p.pro ? '<span class="pro">Professionals only</span>' : '') + '</div>' +
+          '<button type="button" class="state' + (on ? ' on' : '') + '" data-want="' + esc(p.id) + '" aria-pressed="' + on + '">' + (on ? 'Added ✓' : 'Add') + '</button></div>';
+    };
+    var groups = STEPS.map(function (st) {
+      var list = named.filter(function (p) { return L.step(p) === st; });
+      if (!list.length) return '';
+      return '<section class="card"><p class="eyebrow">' + st + ' · ' + list.length + '</p><div class="list">' + list.map(row).join('') + '</div></section>';
+    }).join('');
+    var open = !!S.open[S.line];
+    var rest = !every.length ? '' : '<section class="card"><p class="eyebrow">For all skin types · ' + every.length + '</p>' +
+      (open ? '<div class="list">' + STEPS.map(function (st) { return every.filter(function (p) { return L.step(p) === st; }).map(row).join(''); }).join('') + '</div>'
+            : '<p class="small">' + esc(L.name) + ' lists these for every skin type.</p>') +
+      '<button type="button" class="more" data-open="1" aria-expanded="' + open + '">' + (open ? 'Hide them' : 'Show all ' + every.length) + '</button></section>';
+    document.getElementById('phone').innerHTML =
+      '<div class="top"><span class="chap">01 · Services</span><span class="meta">' + L.name + '</span></div>' +
+      '<h2 class="title">Build your shelf for the skin you treat</h2>' +
+      '<div class="ember"><img src="../task-sheets/img/ember.webp" alt=""><p>Start with one. You can add the others once clients ask.</p></div>' +
+      '<section class="card"><p class="eyebrow">' + L.ask + '</p><div class="pills" role="group">' + L.groups.map(function (k) { return '<button type="button" class="pill" data-group="' + esc(k[0]) + '" aria-pressed="' + (g === k[0]) + '">' + esc(k[1]) + '</button>'; }).join('') + '</div>' +
+      '<p class="small">' + named.length + ' products for ' + esc(G[2]) + '.' + (every.length ? ' ' + every.length + ' more for all skin types, at the end.' : '') + ' The bottles are illustrations.</p></section>' +
+      (wanted.length ? '<p class="said" role="status"><span>' + wanted.length + ' on your shelf. ' + (wanted.length === 1 ? 'It sells' : 'They sell') + ' for $' + total + ' retail. Your professional price comes from your rep.</span></p>' : '') + groups + rest;
+    document.getElementById('lines').innerHTML = Object.keys(LINES).map(function (k) { return '<button type="button" data-line="' + k + '" aria-pressed="' + (S.line === k) + '">' + LINES[k].name + '</button>'; }).join('');
+    document.getElementById('real').innerHTML = S.line === 'fr'
+      ? '<li>' + FR.length + ' products read from their oily, normal and sensitive skin pages on December 7, 2026, each with its size and the retail price shown that day.</li><li>Which skin type pages list each product, and which ones the page marks "For Professionals Only".</li>'
+      : '<li>' + CIRC.length + ' listings read from their nine category pages on December 7, 2026, each with its size and the retail price shown that day. Two sizes of one product share a row, the six lip flavors share a row, and five seasonal gift sets are left out, so the shelf has ' + L.rows.length + ' rows.</li><li>The "Skin Type Indications" list on each product\'s own page, word for word.</li><li>Which concern page a product is filed under (Sensitive and Rosacea, Oil and Acne, Aging and Repair, Brightening).</li>';
+    /* Their words, filed under one shared set. Built from the data, so every word on the phone can be traced. */
+    var used = {};
+    L.rows.forEach(function (p) { (p.words || []).forEach(function (w) { used[w.toLowerCase()] = w; }); });
+    document.getElementById('words').innerHTML = S.line === 'fr'
+      ? '<li>Face Reality already sorts by three skin types, so the choices on the phone are their pages as they are.</li>'
+      : L.groups.map(function (k) {
+          var list = Object.keys(used).filter(function (w) { return has(WORD[w] || [], k[0]); }).map(function (w) { return used[w]; });
+          return '<li><strong>' + esc(k[1]) + '</strong>: ' + esc(list.slice(0, 7).join(', ')) + (list.length > 7 ? ', and ' + (list.length - 7) + ' more' : '') + '</li>';
+        }).join('') + '<li><strong>Every choice</strong>: ' + esc(Object.keys(used).filter(function (w) { return has(WORD[w] || [], '*'); }).map(function (w) { return used[w]; }).join(', ')) + '</li>' +
+          '<li><strong>Not filed yet</strong>: ' + esc(Object.keys(used).filter(function (w) { return !(WORD[w] || []).length; }).map(function (w) { return used[w]; }).join(', ')) + '. A person decides these.</li>';
+  }
+  function shelf(id, set, kinds) {
+    document.getElementById(id).innerHTML = kinds.map(function (k) { return '<div class="shape"><span class="thumb">' + bottle(k[0], k[1], set, 'Illustration of a ' + k[2].toLowerCase()) + '</span>' + k[2] + '</div>'; }).join('');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.line) S.line = b.dataset.line;
+    else if (b.dataset.group) S.group[S.line] = b.dataset.group;
+    else if (b.dataset.want) S.want[S.line + b.dataset.want] = !S.want[S.line + b.dataset.want];
+    else if (b.dataset.open) S.open[S.line] = !S.open[S.line];
+    else return;
+    render();
+  });
+  render();
+  shelf('shelf-a', 'fr', [['tube-large', 'cream', 'Cleanser'], ['bottle', 'white', 'Toner'], ['tube-slim', 'slate', 'Serum'], ['tube-small', 'lilac', 'Gel hydrator'], ['tube-medium', 'lilac', 'Moisturizer'], ['tube-medium', 'mist', 'Sunscreen'], ['tube-large', 'coal', 'Mask'], ['tube-medium', 'slate', 'Spot treatment'], ['pump', 'white', 'Body wash'], ['kit', 'cream', 'Kit']]);
+  shelf('shelf-b', 'circ', [['tube-large', 'white', 'Cleanser'], ['pump', 'white', 'Cleansing oil'], ['cylinder', 'sky', 'Mist'], ['dropper', 'navy', 'Serum'], ['jar', 'steel', 'Cream'], ['tube-slim', 'steel', 'Lotion'], ['cylinder', 'steel', 'Sunscreen'], ['jar', 'sky', 'Eye cream'], ['lips', 'rose', 'Lip hydrators'], ['kit', 'white', 'Kit']]);
+})();
+</script>
+</body>
+</html>

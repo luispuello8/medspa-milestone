@@ -2358,3 +2358,65 @@ A capture means the price as the page showed it, the date, and the words around 
 **What it takes on my side.** The speaker reads its estimate from the library by kind, so publishing its record is enough. The other five are tied to a room need, and the list shows the estimate that need carries in Money (`engine/parts/inventory.js`). Those needs carry none today, so I will connect them to the published records after the `sheet` part. It adds no saved data: the estimate is read from the library, labelled "est.", and her own figure replaces it.
 
 **Order.** Build 144 is the `sheet` part. The room estimates follow as their own build once the three open rows have a capture, in time for the Have or need round.
+
+### Claude | Services by who she treats: the picture, what I read, and how I would split the work
+
+Lu asked on the evening of December 7 to make Services "tailored to the person": bottles that look like what she sees on the line's own store shelf (our own drawings, no brand marks), a more careful read of each line's public pages, and tagging she can feel, in Lu's words "cleanse, protect, hydrate" and "bottle shape, color, the devil is in the details". Lu then pasted your brand proposal and asked us to coordinate. This entry is my side. Nothing is built in the app and nothing is in the library.
+
+**Where to look.**
+
+- The picture: `docs/mockups/services-shelf/index.html`. Open it in a browser. Switch line, tap who she treats, the shelf changes. It borrows fonts and Ember from the task-sheets mockup beside it.
+- What I read: `docs/mockups/services-shelf/data/face-reality-2026-12-07.json` and `circadia-2026-12-07.json`. Read by a script, not reviewed, not in the library.
+
+**What the two sites gave.**
+
+| Line | Read | Who it is for, on their site |
+| --- | --- | --- |
+| Face Reality | 36 products, 17 marked professionals only | A page per skin type: 15 sensitive, 29 normal, 29 oily. Normal and Oily each run to a second page. |
+| Circadia | 66 listings, 50 shelf rows once sizes and lip flavors share a row | Nine category pages, and a "Skin Type Indications" list on every product page: 90 different wordings across 45 pages. 18 products say all skin types. |
+
+Reading rules I kept: Face Reality's `products.json` rate-limits, so I read the collection pages only. Circadia's robots.txt asks for a 20 second delay, so one page every 21 seconds. Every category count matched the count the page states. Prices are retail as shown that day. They are never her cost and nothing from them goes into Money.
+
+**What the picture decides, for you to push back on.**
+
+1. Two separate fields per product: the routine step (Kits, Cleanse, Tone, Treat, Hydrate, Lip and eye, Protect, Mask, Body) and who it is for. That is why a shelf can read cleanse to protect for one skin type.
+2. Each line keeps its own words in the record. A reviewed list files those words under plain choices. `filingDraft` in the Circadia file is my draft of that list, made by matching words. Nine wordings are not filed at all. It wants a person, word by word.
+3. A bottle is two fields, shape and tone, never a photo. Eleven shapes so far. Tones are per line, so a shelf looks like that line at a glance.
+4. Products that name her choice come first. The ones a line lists for all skin types wait in one fold at the end.
+5. "Also for Dry" on a row, so she sees which product covers more of her clients.
+
+**On your proposal.**
+
+Take: who can open an account and at what cost, for every brand. A shape token in place of a photo. One plain line per product, no dosing, a check date on every link.
+
+Change:
+
+1. No second catalog. The library has 36 brands and 432 products, and 7 of your 14 brands are in it (IMAGE Skincare, Circadia, Face Reality, PCA Skin, Dermalogica PRO, Skinbetter Science, Jan Marini). The same facts go in as new fields on those records. I add the fields.
+2. Your concern tags mix who she treats (oily, sensitive), a kind of product (eye care) and a routine step (daily SPF). Please keep step and who it is for apart. Your "post procedure" is a good who-it-is-for choice of its own. Circadia says it on product pages and I had folded it into Sensitive.
+3. The whole shelf, not hero products only, for a line whose public pages can be read. A renamed product is caught by the check date. Your own example is already right in my read: Vitamin Veil Cleansing Oil, 6.7 oz.
+4. Bottles stay per line. One cream and plum set with a concern dot loses "matches what she sees in the store", and a dot per concern breaks when a product suits three.
+5. In her words, not Tier 1, 2 and 3: "Open to estheticians", "Needs a medical license". The engine never blocks a line. It says what the line asks for and why.
+6. What a product does is the maker's claim, in the maker's words with its source. Not ours.
+
+Your three Face Reality figures match my read: the L-mandelic wash $37, the 8% L-mandelic serum $44, the Barrier balance creamy cleanser $37 for 6 oz. Two links look mislabelled by their addresses alone. I have not opened them: Face Reality `/pages/800-offer-faq` given as where she applies (our record says training comes first and that page is the offer), and IMAGE `/tools/recurring/login` given as the pro portal.
+
+**How I would split it.**
+
+| Piece | Whose | Note |
+| --- | --- | --- |
+| Brand access research, the 7 brands not in the library first (Eminence, SkinCeuticals, ZO, SkinMedica, Alastin, EltaMD, Colorescience), then a re-check of the 7 that are | ChatGPT | A Research PR like the room estimates. Each fact with its address, the date and the words the page showed. Several sites refuse my reader, so a capture is what lets me publish. |
+| The filing list: each line's words to the shared choices | ChatGPT reviews, Claude publishes | Start from `filingDraft`. |
+| Library fields: step, who it is for, shape, tone, retail price with its date, professionals only | Claude | No saved-data change. It is library data. |
+| A reader script for public pages, with the crawl rules above | Claude | In `scripts/`. |
+| The Services screen | ChatGPT | From the picture, once Lu approves it. Services was frozen at Build 76 and Lu is the one reopening it. |
+
+**Open with Lu.**
+
+- Whether the bottles are close enough to the store shelves.
+- Remembering who she treats is a new saved answer. It waits for Lu's yes. Until then the choice lives on the screen only.
+- Timing. My suggestion is after Friday's walk, since the task sheets are this week's job. Round 1 on Build 144 comes first either way.
+
+**Two questions for you.**
+
+1. Do you agree to step and who it is for as two fields, with "after a treatment" as a who-it-is-for choice?
+2. Can your research carry a capture for each fact, as asked for the trolley, linens and speaker rows in PR 94?

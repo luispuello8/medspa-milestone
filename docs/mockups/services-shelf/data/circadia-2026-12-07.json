@@ -1,0 +1,1570 @@
+{
+ "status": "Read by a script from public pages. Not reviewed. Not in the library.",
+ "readOn": "2026-12-07",
+ "currency": "USD",
+ "priceKind": "retail, as the page showed it. Not a professional price.",
+ "sources": [
+  "https://www.circadiaretailer.com/products/cleanse",
+  "https://www.circadiaretailer.com/products/protect",
+  "https://www.circadiaretailer.com/products/hydrate",
+  "https://www.circadiaretailer.com/products/lipeye",
+  "https://www.circadiaretailer.com/products/body",
+  "https://www.circadiaretailer.com/products/agingrepair",
+  "https://www.circadiaretailer.com/products/sensitive",
+  "https://www.circadiaretailer.com/products/brightening",
+  "https://www.circadiaretailer.com/products/acne",
+  "Each product's own page, for its \"Skin Type Indications\" list"
+ ],
+ "howRead": "Their robots.txt asks for a 20 second crawl delay, so one page every 21 seconds. Each category page states its product count and the rows read match it. Kits, bundles, seasonal sets, travel sizes and extra lip flavors take no product page of their own here.",
+ "counts": {
+  "listings": 66,
+  "productPagesRead": 45,
+  "listingsWithIndications": 56,
+  "differentWordings": 90,
+  "wordingsNotFiled": 9
+ },
+ "listings": [
+  {
+   "name": "Glass Skin Holiday Gift Set",
+   "size": null,
+   "retailPrice": 119,
+   "categoryPages": [
+    "cleanse",
+    "hydrate",
+    "agingrepair"
+   ],
+   "skinTypeIndications": null,
+   "productPage": null
+  },
+  {
+   "name": "Nourish Cream Cleanser",
+   "size": "2 oz",
+   "retailPrice": 16,
+   "categoryPages": [
+    "cleanse"
+   ],
+   "skinTypeIndications": [
+    "Dry",
+    "Sensitive",
+    "Compromised",
+    "Post-Treatment"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Nourish-Cream-Cleanser"
+  },
+  {
+   "name": "Cleansing Gel with Salicylic Acid",
+   "size": "2 oz",
+   "retailPrice": 16,
+   "categoryPages": [
+    "cleanse"
+   ],
+   "skinTypeIndications": [
+    "Acne",
+    "Blackheads",
+    "Comedones",
+    "Blemish-Prone Skin"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Cleansing-Gel-with-Salicylic-Acid"
+  },
+  {
+   "name": "Cleansing Gel with Mandelic Acid",
+   "size": "2 oz",
+   "retailPrice": 16,
+   "categoryPages": [
+    "cleanse"
+   ],
+   "skinTypeIndications": [
+    "Acne-prone",
+    "Aging",
+    "Congested / Oily",
+    "Pigmented"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Cleansing-Gel-with-Mandelic-Acid"
+  },
+  {
+   "name": "Lipid Replacing Cleansing Gel",
+   "size": "2 oz",
+   "retailPrice": 16,
+   "categoryPages": [
+    "cleanse"
+   ],
+   "skinTypeIndications": [
+    "Normal",
+    "Oily",
+    "Sensitive"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Lipid-Replacing-Cleansing-Gel"
+  },
+  {
+   "name": "Micro-Exfoliating Honey Cleanser",
+   "size": "2 oz",
+   "retailPrice": 16,
+   "categoryPages": [
+    "cleanse"
+   ],
+   "skinTypeIndications": [
+    "All Skin Types",
+    "Oily",
+    "Congested",
+    "Dull / Uneven Texture"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Micro-Exfoliating-Honey-Cleanser"
+  },
+  {
+   "name": "Amandola Milk Cleanser",
+   "size": "2 oz",
+   "retailPrice": 16,
+   "categoryPages": [
+    "cleanse"
+   ],
+   "skinTypeIndications": [
+    "Pigmented",
+    "Aging",
+    "Dry"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Amandola-Milk-Cleanser"
+  },
+  {
+   "name": "Nourish Cream Cleanser",
+   "size": "6.7 oz",
+   "retailPrice": 40,
+   "categoryPages": [
+    "cleanse"
+   ],
+   "skinTypeIndications": [
+    "Dry",
+    "Sensitive",
+    "Compromised",
+    "Post-Treatment"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Nourish-Cream-Cleanser"
+  },
+  {
+   "name": "Cleansing Gel with Salicylic Acid",
+   "size": "6.7 oz",
+   "retailPrice": 40,
+   "categoryPages": [
+    "cleanse"
+   ],
+   "skinTypeIndications": [
+    "Acne",
+    "Blackheads",
+    "Comedones",
+    "Blemish-Prone Skin"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Cleansing-Gel-with-Salicylic-Acid"
+  },
+  {
+   "name": "Cleansing Gel with Mandelic Acid",
+   "size": "6.7 oz",
+   "retailPrice": 40,
+   "categoryPages": [
+    "cleanse"
+   ],
+   "skinTypeIndications": [
+    "Acne-prone",
+    "Aging",
+    "Congested / Oily",
+    "Pigmented"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Cleansing-Gel-with-Mandelic-Acid"
+  },
+  {
+   "name": "Lipid Replacing Cleansing Gel",
+   "size": "6.7 oz",
+   "retailPrice": 40,
+   "categoryPages": [
+    "cleanse"
+   ],
+   "skinTypeIndications": [
+    "Normal",
+    "Oily",
+    "Sensitive"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Lipid-Replacing-Cleansing-Gel"
+  },
+  {
+   "name": "Amandola Milk Cleanser",
+   "size": "6.7 oz",
+   "retailPrice": 40,
+   "categoryPages": [
+    "cleanse"
+   ],
+   "skinTypeIndications": [
+    "Pigmented",
+    "Aging",
+    "Dry"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Amandola-Milk-Cleanser"
+  },
+  {
+   "name": "Micro-Exfoliating Honey Cleanser",
+   "size": "6.7 oz",
+   "retailPrice": 40,
+   "categoryPages": [
+    "cleanse"
+   ],
+   "skinTypeIndications": [
+    "All Skin Types",
+    "Oily",
+    "Congested",
+    "Dull / Uneven Texture"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Micro-Exfoliating-Honey-Cleanser"
+  },
+  {
+   "name": "Vitamin Veil Cleansing Oil",
+   "size": "6.7 oz",
+   "retailPrice": 40,
+   "categoryPages": [
+    "cleanse"
+   ],
+   "skinTypeIndications": [
+    "Dry",
+    "Dehydrated",
+    "Sensitive",
+    "Mature"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Vitamin-Veil-Cleanser"
+  },
+  {
+   "name": "Light Day Sunscreen Broad Spectrum SPF-37",
+   "size": "2 oz",
+   "retailPrice": 50,
+   "categoryPages": [
+    "protect"
+   ],
+   "skinTypeIndications": [
+    "All Skin Types",
+    "Sensitive / Post-Treatment",
+    "Aging / Sun-Exposed"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Light-Day-Sunscreen-Broad-Spectrum-SPF-37"
+  },
+  {
+   "name": "Circa-Shield Mineral Sunscreen SPF 30",
+   "size": "2 oz",
+   "retailPrice": 55,
+   "categoryPages": [
+    "protect"
+   ],
+   "skinTypeIndications": [
+    "All Skin Types"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Circa-Shield-Mineral-Sunscreen-SPF-30"
+  },
+  {
+   "name": "Vitamin C Reversal Antioxidant Serum",
+   "size": "0.5 oz",
+   "retailPrice": 65,
+   "categoryPages": [
+    "protect"
+   ],
+   "skinTypeIndications": [
+    "All Skin Types",
+    "Aging",
+    "Dull / Uneven Tone",
+    "Sensitive"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Vitamin-C-Reversal-Serum"
+  },
+  {
+   "name": "2026 Holiday Beard Bundle",
+   "size": null,
+   "retailPrice": 50,
+   "categoryPages": [
+    "hydrate"
+   ],
+   "skinTypeIndications": null,
+   "productPage": null
+  },
+  {
+   "name": "Aqua-Biotic Balancing Moisturizer",
+   "size": "2 oz",
+   "retailPrice": 60,
+   "categoryPages": [
+    "hydrate",
+    "acne"
+   ],
+   "skinTypeIndications": [
+    "Acne",
+    "Congested",
+    "Dry",
+    "Compromised",
+    "Hypersensitive",
+    "Mature Skin"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Aqua-Biotic-Balancing-Moisturizer"
+  },
+  {
+   "name": "AquaPorin Hydrating Cream",
+   "size": "1.7 oz",
+   "retailPrice": 60,
+   "categoryPages": [
+    "hydrate"
+   ],
+   "skinTypeIndications": [
+    "Dry",
+    "Dehydrated",
+    "Dull / Compromised"
+   ],
+   "productPage": "https://www.circadiaretailer.com/AquaPorin-Hydrating-Cream"
+  },
+  {
+   "name": "Moisture on Demand Hydrating Lotion",
+   "size": "0.5 oz",
+   "retailPrice": 35,
+   "categoryPages": [
+    "hydrate"
+   ],
+   "skinTypeIndications": [
+    "Chronically Dry Skin",
+    "Dehydrated Skin",
+    "Environmentally Stressed Skin",
+    "All Skin Types Needing a Moisture Boost"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Moisture-on-Demand-Hydrating-Lotion-0.5-oz"
+  },
+  {
+   "name": "Hydralox Hydrating Oil",
+   "size": "0.5 oz",
+   "retailPrice": 35,
+   "categoryPages": [
+    "hydrate"
+   ],
+   "skinTypeIndications": [
+    "All Skin Types",
+    "Dry",
+    "Chapped",
+    "Wind-Burned",
+    "Compromised Barrier"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Hydralox-Facial-Oil"
+  },
+  {
+   "name": "Blueberry & White Tea Hydrating Mist",
+   "size": "4 oz",
+   "retailPrice": 32,
+   "categoryPages": [
+    "hydrate"
+   ],
+   "skinTypeIndications": [
+    "All Skin Types",
+    "Dehydrated Skin",
+    "Environmentally Stressed Skin"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Blueberry-White-Tea-Hydrating-Mist"
+  },
+  {
+   "name": "Classic Lip Hydrator Holiday Ornament",
+   "size": null,
+   "retailPrice": 50,
+   "categoryPages": [
+    "lipeye"
+   ],
+   "skinTypeIndications": null,
+   "productPage": null
+  },
+  {
+   "name": "Seasonal Lip Hydrator Holiday Ornament",
+   "size": null,
+   "retailPrice": 50,
+   "categoryPages": [
+    "lipeye"
+   ],
+   "skinTypeIndications": null,
+   "productPage": null
+  },
+  {
+   "name": "Essentials Lip Hydrator Holiday Ornament",
+   "size": null,
+   "retailPrice": 50,
+   "categoryPages": [
+    "lipeye"
+   ],
+   "skinTypeIndications": null,
+   "productPage": null
+  },
+  {
+   "name": "Lip Renewing Hydrator · Pumpkin Spice",
+   "size": null,
+   "retailPrice": 16,
+   "categoryPages": [
+    "lipeye"
+   ],
+   "skinTypeIndications": [
+    "All Skin Types",
+    "Dry or Dehydrated Lips",
+    "Loss of Volume or Definition"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Lip-Renewing-Hydrator-Pumpkin-Spice"
+  },
+  {
+   "name": "Lip Renewing Hydrator · Peppermint Mocha",
+   "size": null,
+   "retailPrice": 16,
+   "categoryPages": [
+    "lipeye"
+   ],
+   "skinTypeIndications": [
+    "All Skin Types",
+    "Dry or Dehydrated Lips",
+    "Loss of Volume or Definition"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Lip-Renewing-Hydrator-Pumpkin-Spice"
+  },
+  {
+   "name": "Lip Renewing Hydrator · Hibiscus",
+   "size": null,
+   "retailPrice": 16,
+   "categoryPages": [
+    "lipeye"
+   ],
+   "skinTypeIndications": [
+    "All Skin Types",
+    "Dry or Dehydrated Lips",
+    "Loss of Volume or Definition"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Lip-Renewing-Hydrator-Pumpkin-Spice"
+  },
+  {
+   "name": "Lip Renewing Hydrator · Vanilla Mint",
+   "size": null,
+   "retailPrice": 16,
+   "categoryPages": [
+    "lipeye"
+   ],
+   "skinTypeIndications": [
+    "All Skin Types",
+    "Dry or Dehydrated Lips",
+    "Loss of Volume or Definition"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Lip-Renewing-Hydrator-Pumpkin-Spice"
+  },
+  {
+   "name": "Lip Renewing Hydrator · Watermelon",
+   "size": null,
+   "retailPrice": 16,
+   "categoryPages": [
+    "lipeye"
+   ],
+   "skinTypeIndications": [
+    "All Skin Types",
+    "Dry or Dehydrated Lips",
+    "Loss of Volume or Definition"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Lip-Renewing-Hydrator-Pumpkin-Spice"
+  },
+  {
+   "name": "Lip Renewing Hydrator · Naked",
+   "size": null,
+   "retailPrice": 16,
+   "categoryPages": [
+    "lipeye"
+   ],
+   "skinTypeIndications": [
+    "All Skin Types",
+    "Dry or Dehydrated Lips",
+    "Loss of Volume or Definition"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Lip-Renewing-Hydrator-Pumpkin-Spice"
+  },
+  {
+   "name": "Renewal Eye Cream",
+   "size": "1 oz",
+   "retailPrice": 99,
+   "categoryPages": [
+    "lipeye"
+   ],
+   "skinTypeIndications": [
+    "Aging",
+    "Dry & Dehydrated",
+    "Dark Circles"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Renewal-Eye-Cream"
+  },
+  {
+   "name": "Eye Lift Serum",
+   "size": "0.5 oz",
+   "retailPrice": 50,
+   "categoryPages": [
+    "lipeye"
+   ],
+   "skinTypeIndications": [
+    "All Skin Types",
+    "Aging / Fine Lines",
+    "Crow’s Feet / Under-Eye Laxity"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Emergency-Eye-Lift"
+  },
+  {
+   "name": "Full Circle Eye Repair Duo",
+   "size": "1 oz",
+   "retailPrice": 112,
+   "categoryPages": [
+    "lipeye"
+   ],
+   "skinTypeIndications": [
+    "All Skin Types",
+    "Aging",
+    "Dark Circles",
+    "Puffiness / Sun Damage"
+   ],
+   "productPage": "https://www.circadiaretailer.com/full-circle-eye-repair"
+  },
+  {
+   "name": "Firming and Shaping Gel",
+   "size": "6.7 oz",
+   "retailPrice": 45,
+   "categoryPages": [
+    "body"
+   ],
+   "skinTypeIndications": [
+    "All Skin Types",
+    "Aging / Loss of Firmness",
+    "Body Contouring"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Professional-Firming-and-Shaping-Gel"
+  },
+  {
+   "name": "Blue Bamboo Body Exfoliator",
+   "size": "6.7 oz",
+   "retailPrice": 40,
+   "categoryPages": [
+    "body"
+   ],
+   "skinTypeIndications": [
+    "Body Skin",
+    "Coarse or Rough Patches",
+    "Dry or Textured Areas"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Blue-Bamboo-Exfoliator-for-Body"
+  },
+  {
+   "name": "Tidal Moisture for Body",
+   "size": "6.7 oz",
+   "retailPrice": 40,
+   "categoryPages": [
+    "body"
+   ],
+   "skinTypeIndications": [
+    "All Skin Types"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Tidal-Moisture-for-Body"
+  },
+  {
+   "name": "Vitamin A Gel",
+   "size": "0.5 oz",
+   "retailPrice": 40,
+   "categoryPages": [
+    "agingrepair"
+   ],
+   "skinTypeIndications": [
+    "Aged",
+    "UV-damaged skin",
+    "Acne Scarring",
+    "Uneven Texture"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Vitamin-A-Gel-.5oz"
+  },
+  {
+   "name": "Anti-Aging Essentials Regimen Kit",
+   "size": null,
+   "retailPrice": 243,
+   "categoryPages": [
+    "agingrepair"
+   ],
+   "skinTypeIndications": null,
+   "productPage": null
+  },
+  {
+   "name": "Myo-Cyte Plus Anti-Wrinkle Serum",
+   "size": "0.5 oz",
+   "retailPrice": 160,
+   "categoryPages": [
+    "agingrepair"
+   ],
+   "skinTypeIndications": [
+    "Aging",
+    "Fine Lines / Deep Wrinkles",
+    "Loss of Firmness"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Myo-Cyte-Plus-Anti-Wrinkle-Serum"
+  },
+  {
+   "name": "Glyco-Guard Balancing Lotion",
+   "size": "2 oz",
+   "retailPrice": 62,
+   "categoryPages": [
+    "agingrepair"
+   ],
+   "skinTypeIndications": [
+    "All Skin Types",
+    "Aging",
+    "Stressed"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Glyco-Guard"
+  },
+  {
+   "name": "Counter A.G.E. Balancing Serum",
+   "size": "0.5 oz",
+   "retailPrice": 50,
+   "categoryPages": [
+    "agingrepair"
+   ],
+   "skinTypeIndications": [
+    "All Skin Types",
+    "Aging / Premature Aging",
+    "Loss of Firmness"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Counter-AGE"
+  },
+  {
+   "name": "Revita-Cyte Complex Revitalizing Lotion",
+   "size": "2 oz",
+   "retailPrice": 112,
+   "categoryPages": [
+    "agingrepair"
+   ],
+   "skinTypeIndications": [
+    "All Skin Types",
+    "Aging Skin",
+    "Dull or Tired Skin",
+    "Post-SWiCH Support"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Revita-Cyte-Complex"
+  },
+  {
+   "name": "Cyto-Comm Revitalizing Serum",
+   "size": "0.5 oz",
+   "retailPrice": 50,
+   "categoryPages": [
+    "agingrepair"
+   ],
+   "skinTypeIndications": [
+    "All Skin Types",
+    "Dehydrated",
+    "Sensitive / Compromised Barrier",
+    "Early Aging"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Cyto-Comm-Serum"
+  },
+  {
+   "name": "PhiTo-Pep 1.6 Antioxidant Lotion",
+   "size": "2 oz",
+   "retailPrice": 62,
+   "categoryPages": [
+    "agingrepair"
+   ],
+   "skinTypeIndications": [
+    "All Skin Types",
+    "Aging",
+    "Stressed Skin"
+   ],
+   "productPage": "https://www.circadiaretailer.com/PhiTo-Pep-1.6"
+  },
+  {
+   "name": "MeriStem Antioxidant Serum",
+   "size": "0.5 oz",
+   "retailPrice": 45,
+   "categoryPages": [
+    "agingrepair"
+   ],
+   "skinTypeIndications": [
+    "All Skin Types",
+    "Aging",
+    "Loss of Firmness",
+    "Dull or Tired Skin"
+   ],
+   "productPage": "https://www.circadiaretailer.com/MeriStem-Serum"
+  },
+  {
+   "name": "Serum 71 Renewal Serum",
+   "size": "0.5 oz",
+   "retailPrice": 65,
+   "categoryPages": [
+    "agingrepair"
+   ],
+   "skinTypeIndications": [
+    "Hyperpigmented",
+    "Red / Sensitive",
+    "Acne-Prone",
+    "Aging / Dull"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Serum-71"
+  },
+  {
+   "name": "Vitamin A Boosting Cream with Vitamin A Derivative",
+   "size": "1.7 oz",
+   "retailPrice": 79,
+   "categoryPages": [
+    "agingrepair"
+   ],
+   "skinTypeIndications": null,
+   "productPage": null
+  },
+  {
+   "name": "Nighttime Repair Plus Retinol Cream",
+   "size": "2 oz",
+   "retailPrice": 85,
+   "categoryPages": [
+    "agingrepair"
+   ],
+   "skinTypeIndications": [
+    "Advanced Aging",
+    "Mature Skin"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Nighttime-Repair-Plus"
+  },
+  {
+   "name": "Nighttime Repair Retinol Cream",
+   "size": "2 oz",
+   "retailPrice": 68,
+   "categoryPages": [
+    "agingrepair"
+   ],
+   "skinTypeIndications": [
+    "Aging",
+    "Mildly Damaged Skin",
+    "Dull / Tired Skin"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Nighttime-Repair"
+  },
+  {
+   "name": "Sensitive Essentials Regimen Kit",
+   "size": null,
+   "retailPrice": 150,
+   "categoryPages": [
+    "sensitive"
+   ],
+   "skinTypeIndications": null,
+   "productPage": null
+  },
+  {
+   "name": "Post Treatment Balm",
+   "size": "2 oz",
+   "retailPrice": 56,
+   "categoryPages": [
+    "sensitive"
+   ],
+   "skinTypeIndications": [
+    "Post-Treatment",
+    "Dry / Compromised",
+    "Irritated Skin"
+   ],
+   "productPage": "https://www.circadiaretailer.com/post-peel-balm"
+  },
+  {
+   "name": "Rose-Ease Relief Cream",
+   "size": "1.7 oz",
+   "retailPrice": 62,
+   "categoryPages": [
+    "sensitive"
+   ],
+   "skinTypeIndications": [
+    "Red, Irritated Skin",
+    "Rosacea- Prone",
+    "Sensitive Skin"
+   ],
+   "productPage": "https://www.circadiaretailer.com/rose-ease-relief-cream"
+  },
+  {
+   "name": "Tranquili-Cream Calming Lotion",
+   "size": "2 oz",
+   "retailPrice": 56,
+   "categoryPages": [
+    "sensitive"
+   ],
+   "skinTypeIndications": [
+    "Redness",
+    "Irritation",
+    "Flaky Skin",
+    "Broken Capillaries",
+    "Sensitive / Rosacea-Prone"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Tranquili-Cream"
+  },
+  {
+   "name": "Chrono-Calm Calming Serum",
+   "size": "0.5 oz",
+   "retailPrice": 50,
+   "categoryPages": [
+    "sensitive"
+   ],
+   "skinTypeIndications": [
+    "Red",
+    "Sensitive",
+    "Irritated / Compromised",
+    "Post-inflammatory / Rosacea-prone"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Chrono-Calm-Serum"
+  },
+  {
+   "name": "Aloe & Calendula Calming Mist",
+   "size": "4 oz",
+   "retailPrice": 28,
+   "categoryPages": [
+    "sensitive"
+   ],
+   "skinTypeIndications": [
+    "Redness",
+    "Irritation",
+    "Sensitive Skin",
+    "Rosacea-Prone Skin"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Aloe-Calendula-Calming-Mist"
+  },
+  {
+   "name": "Pigmentation Essentials Regimen Kit",
+   "size": null,
+   "retailPrice": 180,
+   "categoryPages": [
+    "brightening"
+   ],
+   "skinTypeIndications": null,
+   "productPage": null
+  },
+  {
+   "name": "Licorice & Bearberry Brightening Mist",
+   "size": "4 oz",
+   "retailPrice": 34,
+   "categoryPages": [
+    "brightening"
+   ],
+   "skinTypeIndications": [
+    "Age Spots",
+    "Sun Damaged",
+    "Uneven Pigmentation",
+    "Post-Pregnancy Melasma"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Licorice-Bearberry-Brightening-Mist"
+  },
+  {
+   "name": "Radiant Brightening Serum",
+   "size": "0.5 oz",
+   "retailPrice": 56,
+   "categoryPages": [
+    "brightening"
+   ],
+   "skinTypeIndications": [
+    "Age Spots",
+    "Sun Damage",
+    "Uneven Pigmentation",
+    "Post-Pregnancy Melasma"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Bright-White-Serum"
+  },
+  {
+   "name": "Radiant Veil Brightener",
+   "size": "2 oz",
+   "retailPrice": 74,
+   "categoryPages": [
+    "brightening"
+   ],
+   "skinTypeIndications": [
+    "Age Spots",
+    "Sun Damage",
+    "Uneven Pigmentation",
+    "Post-Pregnancy Melasma"
+   ],
+   "productPage": "https://www.circadiaretailer.com/White-Veil-Brightener"
+  },
+  {
+   "name": "Acne Essentials Regimen Kit",
+   "size": null,
+   "retailPrice": 123,
+   "categoryPages": [
+    "acne"
+   ],
+   "skinTypeIndications": null,
+   "productPage": null
+  },
+  {
+   "name": "Nighttime Control Acne Treatment Lotion",
+   "size": "2 oz",
+   "retailPrice": 50,
+   "categoryPages": [
+    "acne"
+   ],
+   "skinTypeIndications": [
+    "Acne",
+    "Acne-Prone Skin",
+    "Congested Skin"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Nightttime-Control"
+  },
+  {
+   "name": "Spot Stop Targeted Corrector",
+   "size": "0.5 oz",
+   "retailPrice": 34,
+   "categoryPages": [
+    "acne"
+   ],
+   "skinTypeIndications": [
+    "Blemishes",
+    "Mild to Moderate Acne",
+    "Redness or Irritated Spots"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Spot-Stop"
+  },
+  {
+   "name": "Daytime Control Oil Reducer",
+   "size": "2 oz",
+   "retailPrice": 45,
+   "categoryPages": [
+    "acne"
+   ],
+   "skinTypeIndications": [
+    "Acne",
+    "Acne-Prone Skin",
+    "Oily or Combination Skin"
+   ],
+   "productPage": "https://www.circadiaretailer.com/Daytime-Control-Lotion"
+  },
+  {
+   "name": "White Willow & Juniper Clearing Mist",
+   "size": "4 oz",
+   "retailPrice": 28,
+   "categoryPages": [
+    "acne"
+   ],
+   "skinTypeIndications": [
+    "Oily",
+    "Acne-Prone",
+    "Congested",
+    "Combination"
+   ],
+   "productPage": "https://www.circadiaretailer.com/White-Willow-Juniper-Clearing-Mist"
+  }
+ ],
+ "filingDraft": {
+  "note": "Their words filed under six plain choices by the words they contain. A draft made for the mockup. It needs a person to review it word by word before any of it is used.",
+  "choices": [
+   "Sensitive",
+   "Acne and oily",
+   "Aging",
+   "Brightening",
+   "Dry",
+   "Normal"
+  ],
+  "words": [
+   {
+    "theirWords": "Acne",
+    "products": 4,
+    "filedUnder": [
+     "Acne and oily"
+    ]
+   },
+   {
+    "theirWords": "Acne Scarring",
+    "products": 1,
+    "filedUnder": [
+     "Acne and oily"
+    ]
+   },
+   {
+    "theirWords": "Acne-prone",
+    "products": 3,
+    "filedUnder": [
+     "Acne and oily"
+    ]
+   },
+   {
+    "theirWords": "Acne-Prone Skin",
+    "products": 2,
+    "filedUnder": [
+     "Acne and oily"
+    ]
+   },
+   {
+    "theirWords": "Advanced Aging",
+    "products": 1,
+    "filedUnder": [
+     "Aging"
+    ]
+   },
+   {
+    "theirWords": "Age Spots",
+    "products": 3,
+    "filedUnder": [
+     "Brightening"
+    ]
+   },
+   {
+    "theirWords": "Aged",
+    "products": 1,
+    "filedUnder": [
+     "Aging"
+    ]
+   },
+   {
+    "theirWords": "Aging",
+    "products": 10,
+    "filedUnder": [
+     "Aging"
+    ]
+   },
+   {
+    "theirWords": "Aging / Dull",
+    "products": 1,
+    "filedUnder": [
+     "Aging",
+     "Brightening"
+    ]
+   },
+   {
+    "theirWords": "Aging / Fine Lines",
+    "products": 1,
+    "filedUnder": [
+     "Aging"
+    ]
+   },
+   {
+    "theirWords": "Aging / Loss of Firmness",
+    "products": 1,
+    "filedUnder": [
+     "Aging"
+    ]
+   },
+   {
+    "theirWords": "Aging / Premature Aging",
+    "products": 1,
+    "filedUnder": [
+     "Aging"
+    ]
+   },
+   {
+    "theirWords": "Aging / Sun-Exposed",
+    "products": 1,
+    "filedUnder": [
+     "Aging"
+    ]
+   },
+   {
+    "theirWords": "Aging Skin",
+    "products": 1,
+    "filedUnder": [
+     "Aging"
+    ]
+   },
+   {
+    "theirWords": "All Skin Types",
+    "products": 17,
+    "filedUnder": [
+     "Every choice"
+    ]
+   },
+   {
+    "theirWords": "All Skin Types Needing a Moisture Boost",
+    "products": 1,
+    "filedUnder": [
+     "Dry",
+     "Every choice"
+    ]
+   },
+   {
+    "theirWords": "Blackheads",
+    "products": 1,
+    "filedUnder": [
+     "Acne and oily"
+    ]
+   },
+   {
+    "theirWords": "Blemish-Prone Skin",
+    "products": 1,
+    "filedUnder": [
+     "Acne and oily"
+    ]
+   },
+   {
+    "theirWords": "Blemishes",
+    "products": 1,
+    "filedUnder": [
+     "Acne and oily"
+    ]
+   },
+   {
+    "theirWords": "Body Contouring",
+    "products": 1,
+    "filedUnder": []
+   },
+   {
+    "theirWords": "Body Skin",
+    "products": 1,
+    "filedUnder": []
+   },
+   {
+    "theirWords": "Broken Capillaries",
+    "products": 1,
+    "filedUnder": [
+     "Sensitive"
+    ]
+   },
+   {
+    "theirWords": "Chapped",
+    "products": 1,
+    "filedUnder": [
+     "Dry"
+    ]
+   },
+   {
+    "theirWords": "Chronically Dry Skin",
+    "products": 1,
+    "filedUnder": [
+     "Dry"
+    ]
+   },
+   {
+    "theirWords": "Coarse or Rough Patches",
+    "products": 1,
+    "filedUnder": []
+   },
+   {
+    "theirWords": "Combination",
+    "products": 1,
+    "filedUnder": [
+     "Normal"
+    ]
+   },
+   {
+    "theirWords": "Comedones",
+    "products": 1,
+    "filedUnder": [
+     "Acne and oily"
+    ]
+   },
+   {
+    "theirWords": "Compromised",
+    "products": 2,
+    "filedUnder": [
+     "Sensitive"
+    ]
+   },
+   {
+    "theirWords": "Compromised Barrier",
+    "products": 1,
+    "filedUnder": [
+     "Sensitive"
+    ]
+   },
+   {
+    "theirWords": "Congested",
+    "products": 3,
+    "filedUnder": [
+     "Acne and oily"
+    ]
+   },
+   {
+    "theirWords": "Congested / Oily",
+    "products": 1,
+    "filedUnder": [
+     "Acne and oily"
+    ]
+   },
+   {
+    "theirWords": "Congested Skin",
+    "products": 1,
+    "filedUnder": [
+     "Acne and oily"
+    ]
+   },
+   {
+    "theirWords": "Crow’s Feet / Under-Eye Laxity",
+    "products": 1,
+    "filedUnder": [
+     "Aging"
+    ]
+   },
+   {
+    "theirWords": "Dark Circles",
+    "products": 2,
+    "filedUnder": []
+   },
+   {
+    "theirWords": "Dehydrated",
+    "products": 3,
+    "filedUnder": [
+     "Dry"
+    ]
+   },
+   {
+    "theirWords": "Dehydrated Skin",
+    "products": 2,
+    "filedUnder": [
+     "Dry"
+    ]
+   },
+   {
+    "theirWords": "Dry",
+    "products": 6,
+    "filedUnder": [
+     "Dry"
+    ]
+   },
+   {
+    "theirWords": "Dry / Compromised",
+    "products": 1,
+    "filedUnder": [
+     "Sensitive",
+     "Dry"
+    ]
+   },
+   {
+    "theirWords": "Dry & Dehydrated",
+    "products": 1,
+    "filedUnder": [
+     "Dry"
+    ]
+   },
+   {
+    "theirWords": "Dry or Dehydrated Lips",
+    "products": 1,
+    "filedUnder": [
+     "Dry"
+    ]
+   },
+   {
+    "theirWords": "Dry or Textured Areas",
+    "products": 1,
+    "filedUnder": [
+     "Dry"
+    ]
+   },
+   {
+    "theirWords": "Dull / Compromised",
+    "products": 1,
+    "filedUnder": [
+     "Sensitive",
+     "Brightening"
+    ]
+   },
+   {
+    "theirWords": "Dull / Tired Skin",
+    "products": 1,
+    "filedUnder": [
+     "Brightening"
+    ]
+   },
+   {
+    "theirWords": "Dull / Uneven Texture",
+    "products": 1,
+    "filedUnder": [
+     "Brightening"
+    ]
+   },
+   {
+    "theirWords": "Dull / Uneven Tone",
+    "products": 1,
+    "filedUnder": [
+     "Brightening"
+    ]
+   },
+   {
+    "theirWords": "Dull or Tired Skin",
+    "products": 2,
+    "filedUnder": [
+     "Brightening"
+    ]
+   },
+   {
+    "theirWords": "Early Aging",
+    "products": 1,
+    "filedUnder": [
+     "Aging"
+    ]
+   },
+   {
+    "theirWords": "Environmentally Stressed Skin",
+    "products": 2,
+    "filedUnder": []
+   },
+   {
+    "theirWords": "Fine Lines / Deep Wrinkles",
+    "products": 1,
+    "filedUnder": [
+     "Aging"
+    ]
+   },
+   {
+    "theirWords": "Flaky Skin",
+    "products": 1,
+    "filedUnder": [
+     "Dry"
+    ]
+   },
+   {
+    "theirWords": "Hyperpigmented",
+    "products": 1,
+    "filedUnder": [
+     "Brightening"
+    ]
+   },
+   {
+    "theirWords": "Hypersensitive",
+    "products": 1,
+    "filedUnder": [
+     "Sensitive"
+    ]
+   },
+   {
+    "theirWords": "Irritated / Compromised",
+    "products": 1,
+    "filedUnder": [
+     "Sensitive"
+    ]
+   },
+   {
+    "theirWords": "Irritated Skin",
+    "products": 1,
+    "filedUnder": [
+     "Sensitive"
+    ]
+   },
+   {
+    "theirWords": "Irritation",
+    "products": 2,
+    "filedUnder": [
+     "Sensitive"
+    ]
+   },
+   {
+    "theirWords": "Loss of Firmness",
+    "products": 3,
+    "filedUnder": [
+     "Aging"
+    ]
+   },
+   {
+    "theirWords": "Loss of Volume or Definition",
+    "products": 1,
+    "filedUnder": [
+     "Aging"
+    ]
+   },
+   {
+    "theirWords": "Mature",
+    "products": 1,
+    "filedUnder": [
+     "Aging"
+    ]
+   },
+   {
+    "theirWords": "Mature Skin",
+    "products": 2,
+    "filedUnder": [
+     "Aging"
+    ]
+   },
+   {
+    "theirWords": "Mild to Moderate Acne",
+    "products": 1,
+    "filedUnder": [
+     "Acne and oily"
+    ]
+   },
+   {
+    "theirWords": "Mildly Damaged Skin",
+    "products": 1,
+    "filedUnder": []
+   },
+   {
+    "theirWords": "Normal",
+    "products": 1,
+    "filedUnder": [
+     "Normal"
+    ]
+   },
+   {
+    "theirWords": "Oily",
+    "products": 3,
+    "filedUnder": [
+     "Acne and oily"
+    ]
+   },
+   {
+    "theirWords": "Oily or Combination Skin",
+    "products": 1,
+    "filedUnder": [
+     "Acne and oily",
+     "Normal"
+    ]
+   },
+   {
+    "theirWords": "Pigmented",
+    "products": 2,
+    "filedUnder": [
+     "Brightening"
+    ]
+   },
+   {
+    "theirWords": "Post-inflammatory / Rosacea-prone",
+    "products": 1,
+    "filedUnder": [
+     "Sensitive"
+    ]
+   },
+   {
+    "theirWords": "Post-Pregnancy Melasma",
+    "products": 3,
+    "filedUnder": [
+     "Brightening"
+    ]
+   },
+   {
+    "theirWords": "Post-SWiCH Support",
+    "products": 1,
+    "filedUnder": []
+   },
+   {
+    "theirWords": "Post-Treatment",
+    "products": 2,
+    "filedUnder": [
+     "Sensitive"
+    ]
+   },
+   {
+    "theirWords": "Puffiness / Sun Damage",
+    "products": 1,
+    "filedUnder": [
+     "Aging"
+    ]
+   },
+   {
+    "theirWords": "Red",
+    "products": 1,
+    "filedUnder": [
+     "Sensitive"
+    ]
+   },
+   {
+    "theirWords": "Red / Sensitive",
+    "products": 1,
+    "filedUnder": [
+     "Sensitive"
+    ]
+   },
+   {
+    "theirWords": "Red, Irritated Skin",
+    "products": 1,
+    "filedUnder": [
+     "Sensitive"
+    ]
+   },
+   {
+    "theirWords": "Redness",
+    "products": 2,
+    "filedUnder": [
+     "Sensitive"
+    ]
+   },
+   {
+    "theirWords": "Redness or Irritated Spots",
+    "products": 1,
+    "filedUnder": [
+     "Sensitive"
+    ]
+   },
+   {
+    "theirWords": "Rosacea- Prone",
+    "products": 1,
+    "filedUnder": [
+     "Sensitive"
+    ]
+   },
+   {
+    "theirWords": "Rosacea-Prone Skin",
+    "products": 1,
+    "filedUnder": [
+     "Sensitive"
+    ]
+   },
+   {
+    "theirWords": "Sensitive",
+    "products": 5,
+    "filedUnder": [
+     "Sensitive"
+    ]
+   },
+   {
+    "theirWords": "Sensitive / Compromised Barrier",
+    "products": 1,
+    "filedUnder": [
+     "Sensitive"
+    ]
+   },
+   {
+    "theirWords": "Sensitive / Post-Treatment",
+    "products": 1,
+    "filedUnder": [
+     "Sensitive"
+    ]
+   },
+   {
+    "theirWords": "Sensitive / Rosacea-Prone",
+    "products": 1,
+    "filedUnder": [
+     "Sensitive"
+    ]
+   },
+   {
+    "theirWords": "Sensitive Skin",
+    "products": 2,
+    "filedUnder": [
+     "Sensitive"
+    ]
+   },
+   {
+    "theirWords": "Stressed",
+    "products": 1,
+    "filedUnder": []
+   },
+   {
+    "theirWords": "Stressed Skin",
+    "products": 1,
+    "filedUnder": []
+   },
+   {
+    "theirWords": "Sun Damage",
+    "products": 2,
+    "filedUnder": [
+     "Aging"
+    ]
+   },
+   {
+    "theirWords": "Sun Damaged",
+    "products": 1,
+    "filedUnder": [
+     "Aging"
+    ]
+   },
+   {
+    "theirWords": "Uneven Pigmentation",
+    "products": 3,
+    "filedUnder": [
+     "Brightening"
+    ]
+   },
+   {
+    "theirWords": "Uneven Texture",
+    "products": 1,
+    "filedUnder": [
+     "Brightening"
+    ]
+   },
+   {
+    "theirWords": "UV-damaged skin",
+    "products": 1,
+    "filedUnder": [
+     "Aging"
+    ]
+   },
+   {
+    "theirWords": "Wind-Burned",
+    "products": 1,
+    "filedUnder": [
+     "Dry"
+    ]
+   }
+  ]
+ }
+}
