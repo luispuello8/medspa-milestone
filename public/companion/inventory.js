@@ -177,25 +177,34 @@
     edit(id,{remove:true});
     ui.host.closeThen(sheet,()=>ui.host.refresh());
   };
+  // Her one next safety step, in the same reading order as a milestone's next step (Build 138, Claude):
+  // label, title, what to do, one quiet note, one filled button, then where the check comes from.
   function safetyFocus(g) {
     const binder = g.safety.binder;
     const canEdit = ui.host.canWrite();
-    function card(title, detail, action = '') {
-      return '<section class="le-next ss-focus" aria-label="Your next safety step"><h2>'+esc(title)+'</h2>'+
-        '<p>'+esc(detail)+'</p>'+action+'</section>';
+    const left = (n, one, many) => (n + ' ' + (n === 1 ? one : many)).replace(/ /g,'\u00a0'); // the count wraps as one piece
+    function card(label, title, lead, note = '', action = '', source = '') {
+      return '<section class="le-next ss-focus" aria-label="Your next safety step">'+(label?'<p class="mt-kicker">'+esc(label)+'</p>':'')+'<h2>'+esc(title)+'</h2>'+
+        (lead?'<p class="mt-lead">'+esc(lead)+'</p>':'')+(note?'<p class="mt-meta">'+esc(note)+'</p>':'')+action+source+'</section>';
     }
-    if (binder.locked) return card('Finish your opening menu','Seal My Menu to see safety checks for the treatments you chose.',button('Open My Menu','safetyMenu','','primary'));
+    if (binder.locked) return card('Your next safety step','Finish your opening menu','Seal My Menu to see safety checks for the treatments you chose.','',button('Open My Menu','safetyMenu','','primary'));
     const services = new Set(g.vision.offerings.filter(o=>o.kind!=='bundle' && o.status==='ready' && !o.missing).map(o=>o.service));
+    const questions = [];
     for (const record of g.safety.credentials.services.items) {
       if (record.done || record.skipped || !record.services.some(id=>services.has(id)) || !ui.G.hasMilestoneQuestions(record.id)) continue;
-      const question = ui.G.milestoneAnswers(g,record.id)?.questions.find(q=>q.active && q.state==='open');
-      if (question) return card(question.text,record.title,canEdit?button('Answer this question','milestoneAnswer',question.key,'primary'):'');
+      for (const question of ui.G.milestoneAnswers(g,record.id)?.questions || []) if (question.active && question.state==='open') questions.push({question,record});
     }
-    const next = binder.rules.find(rule=>!rule.checked);
-    if (next) return card(next.title,next.note,(canEdit?button('Mark checked today','todayRule',next.id,'primary'):'')+
-      (next.source?.url?'<p>'+ui.link(next.source.url,next.source.label)+'</p>':''));
-    if (binder.rules.length) return card('Today’s menu checks are recorded','You can review or change a check below.');
-    return card('No published checks match this menu yet','Your saved practice records are available below.');
+    if (questions.length) {
+      const {question,record} = questions[0];
+      return card('Your next safety step',question.text,'',record.title+' · '+left(questions.length,'question left','questions left'),
+        canEdit?button('Answer this question','milestoneAnswer',question.key,'primary'):'');
+    }
+    const open = binder.rules.filter(rule=>!rule.checked), next = open[0];
+    if (next) return card('Your next safety step',next.title,next.note,left(open.length,'check left today','checks left today'),
+      canEdit?button('Mark checked today','todayRule',next.id,'primary'):'',
+      next.source?.url?'<p class="mt-meta ss-source">Source: '+ui.link(next.source.url,next.source.label)+'</p>':'');
+    if (binder.rules.length) return card('Done for today','Today’s menu checks are recorded','You can review or change a check below.');
+    return card('','No published checks match this menu yet','Your saved practice records are available below.');
   }
   ui.actions.safetyMenu=()=>{
     const sheet=document.querySelector('[data-safety-sheet].is-open');
@@ -214,7 +223,7 @@
     return safetyFocus(g)+reminders+
       '<details class="task-service" data-safety-section="checks"><summary>Today’s safety checks</summary>'+checks+'</details>'+
       '<details class="task-service" data-safety-section="records"><summary>Practice records and notes</summary>'+ui.safetyOverview(g)+'</details>'+
-      '<details class="oi-safety-guide" data-safety-section="guide"><summary>Safety guide, records and renewals</summary>'+ui.safety(g)+'</details>';
+      '<details class="task-service oi-safety-guide" data-safety-section="guide"><summary>Full safety guide</summary>'+ui.safety(g)+'</details>';
   };
   ui.actions.todaySafety=()=>{
     const sheet=ui.sheet('Service Safety','<div class="td-content"></div>');sheet.dataset.homeList='';

@@ -53,8 +53,8 @@ async function run(){
     await page.locator('nav [data-v=milestone]').click();
     await page.getByRole('button',{name:'Service Safety',exact:true}).click();
     assert.match(await page.locator('#stage').innerText(),/2027-01/);
-    await page.getByText('Safety guide, records and renewals').click();
-    assert.ok(await page.locator('[data-safety-jump]').isVisible());
+    await page.getByText('Full safety guide',{exact:true}).click();
+    assert.equal(await page.locator('#stage select').count(),0);
     assert.equal(await overflow(),false);assert.deepEqual(errors,[]);
     await open();await top().getByRole('button',{name:'Add my own product',exact:true}).click();
     assert.doesNotMatch(await top().textContent(),/\$|price|estimate|cost/i);

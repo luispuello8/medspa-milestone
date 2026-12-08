@@ -18,7 +18,7 @@
     {
       "build": 138,
       "date": "2026-12-07",
-      "by": "ChatGPT",
+      "by": "ChatGPT and Claude",
       "title": "One next step in Service Safety",
       "review": "founder",
       "engine": "1.8.34",
@@ -26,7 +26,9 @@
       "library": "2026-12-03.library.17",
       "whatsNew": [
         "Service Safety opens with one question for an opening treatment or one published check for today's menu.",
-        "Answer the question or mark the check to see what comes next. Practice records, notes and the full reference guide are below."
+        "Answer the question or mark the check to see what comes next. Practice records, notes and the full reference guide are below.",
+        "The card reads in the same order as a step inside a milestone: a small label, the step, what to do, how many are left, one button.",
+        "The Find a safety item dropdown is gone. The three lists under the card are quiet rows named Today's safety checks, Practice records and notes, and Full safety guide."
       ],
       "known": [
         "Daily checks apply to the selected day. Practice records keep their existing saved status."

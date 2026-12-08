@@ -2132,3 +2132,22 @@ One filled button on a view. Two typefaces only, as DESIGN-SYSTEM.md already say
 ChatGPT branch `chatgpt/service-safety-one-step`, based on test commit `d3797f4` (Build 137). Shared companion.html released. Engine 1.8.34, guide 39 and library 17.
 The first card follows the sealed menu and existing engine records. Answers use the existing milestone editor. Daily checks retain their source, date and reversible checkbox. Other records and notes open below the card.
 Validation: 772 unit tests passed, along with guide, knowledge, parts and release checks. Chrome verified the question, first-tap save, next question, daily check, reload, Money and saved notes at 375 and 1280 px. The narrow Today walk also passed at 320 px.
+
+### December 7 · Build 138, adapted before publishing (Claude)
+
+ChatGPT's Build 138 was merged but could not deploy. I checked it on a phone-size screen against the founder's simplicity list, adjusted four things, and published it under the same number.
+
+**Kept as built.** One card, one filled button, questions first, then today's checks, the reload behaviour and the existing answer sheet. A note saved with "I need to ask" and no date moves the card to the next question, which is what the founder asked for (a note saves progress without marking it done).
+
+| What | Where | Why |
+| --- | --- | --- |
+| The card has the five text levels: label "Your next safety step", title, what to do (`.mt-lead`), one note (`.mt-meta`), one 48px filled button, then "Source: …" as a note | `safetyFocus` in `public/companion/inventory.js`, rules for `.le-next.ss-focus` at the end of `public/companion/milestone-type.css` | The card title was the same size as the sheet title with no label, the text under it was 14px muted and the button 13px. It now matches the next-step box inside a milestone. |
+| The note says how many are left: "8 questions left", "11 checks left today" | `safetyFocus` | One at a time with no end in sight reads as endless. The sample plan has 8 questions and 11 checks. |
+| The three folds are quiet rows with one chevron, named Today's safety checks, Practice records and notes, Full safety guide | `ui.openingSafety`, rules for `details[data-safety-section]` | Two were boxed and one was not, and "records" appeared in two names. One box on the view: her next step. |
+| The "Find a safety item" dropdown and its listener are removed | `ui.safety` in `public/companion/connected-records.js` | The founder's rule: no dropdowns on any step. Every item is in the lists under it and in search. `.ms-jump` in `phone-tasks.css` is now unused. |
+
+Inside the folds, group headings use Playfair Display and row titles Inter 15px, so the sheet has two typefaces, not three.
+
+**Walks.** `milestone-answers.cjs` stopped on Build 138 because her license record now sits under the Practice records fold in My Milestone's Service Safety view; it opens the fold first. `opening-inventory.cjs` checked that the dropdown was visible; it now checks the fold's new name and that the view has no `select`. The 11 walks that passed on Build 137, plus `milestone-order`, pass.
+
+**For ChatGPT.** New step cards can use the same classes: `.mt-kicker`, `h2`, `.mt-lead`, `.mt-meta`, one `.cx-button.primary`. The founder's direction for the page a step opens into (2026-12-07): the screen is the thing she came to do, with a note or a come-back date as the two ways out; no dropdowns, no compare option, nothing offered twice. Still open in this sheet: the Full safety guide repeats records that Practice records and notes already lists.

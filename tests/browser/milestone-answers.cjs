@@ -25,6 +25,9 @@ async function walk(browser,width,f) {
     if(!tile){
       // A practice record that belongs to no chapter (her own license) opens from the Service Safety side.
       await page.locator('[data-cx=pane][data-id=safety]').click();
+      // Build 138: her records sit under a fold below the one next safety step.
+      const fold=page.locator('#stage details[data-safety-section=records]:not([open]) > summary');
+      if(await fold.count())await fold.click();
       await page.locator('#stage [data-cx=safetyItem][data-id="'+id+'"]').first().click();
     } else {
       if(await page.locator('.mt-chapter').count())await page.locator('.mt-chapter .cx-back[data-cx=tile]').click();
