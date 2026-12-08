@@ -1,0 +1,103 @@
+/* Today is the first adoption. Other tabs and the Journey view retain their own scope. */
+html:has(.th-home[data-view=today]) body { background: var(--bg-canvas) fixed; }
+html:has(.th-home[data-view=today]) :is(.c-app, #stage) { background: transparent; }
+#stage .th-home[data-view=today] {
+  --sans: var(--font-ui); --today-inset: 16px;
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: max-content;
+  min-height: 100svh; gap: 14px; padding-inline: var(--today-inset);
+  background: transparent; font-family: var(--font-ui); color: var(--ink-primary);
+}
+#stage .th-home[data-view=today] :is(button, summary, small) { font-family: var(--font-ui); }
+#stage .th-home[data-view=today] .th-mast { border: 0; padding-bottom: 3px; }
+#stage .th-home[data-view=today] .th-mast :is(.ms-open, .th-profile summary) { color: var(--plum-primary); }
+#stage .th-home[data-view=today] .th-strip h1 {
+  font: 600 clamp(32px, 8.2vw, 40px)/1.04 var(--font-display);
+  color: var(--ink-primary); letter-spacing: -.035em; margin: 12px 0 4px;
+}
+#stage .th-home[data-view=today] .th-date-line { color: var(--ink-muted); gap: 7px; }
+#stage .th-home[data-view=today] .th-date-line .th-launch-date {
+  padding: 4px 12px; min-height: 28px; border: 0; border-radius: var(--radius-pill);
+  background: var(--tint-gold); color: var(--ink-gold);
+}
+#stage .th-home[data-view=today] .tc-deck {
+  display: flex; align-items: flex-start; gap: 12px; margin: -8px calc(-1 * var(--today-inset)) -18px;
+  padding: 8px 16px 18px; overflow-x: auto; scroll-snap-type: x mandatory;
+  scroll-padding-inline: 16px; overscroll-behavior-x: contain; scrollbar-width: none;
+}
+.tc-deck::-webkit-scrollbar { display: none; }
+#stage .th-home[data-view=today] .tc-deck > article {
+  flex: 0 0 calc(100% - 14px); min-width: 0; scroll-snap-align: start; touch-action: auto;
+  padding: 14px 16px 0; display: grid; gap: 12px; box-sizing: border-box;
+}
+#stage .th-home[data-view=today] .tc-deck > article:only-child { flex-basis: 100%; }
+#stage .th-home[data-view=today] .tc-deck > article[inert] { contain: size; align-self: stretch; }
+#stage .th-home[data-view=today] .tc-deck > article:not(:has(.fl-band)) { padding-bottom: 16px; }
+#stage .th-home[data-view=today] .tc-card header { flex-wrap: wrap; column-gap: 6px; row-gap: 0; }
+#stage .th-home[data-view=today] .tc-card .tc-text h2, #stage .th-home[data-view=today] > :is(.le-next,.cx-card) h2 {
+  font: 600 clamp(25px, 7vw, 33px)/1.02 var(--font-display); color: var(--ink-primary); letter-spacing: -.025em;
+}
+#stage .th-home[data-view=today] .tc-card .tc-text p { color: var(--ink-muted); font-family: var(--font-ui); }
+#stage .th-home[data-view=today] .tc-card .tc-status { background: var(--tint-blush-band); border: 0; color: var(--plum-primary); font-size: 11px; }
+#stage .th-home[data-view=today] .tc-card .tc-swap { color: var(--plum-primary); font-size: 12px; }
+#stage .th-home[data-view=today] .tc-card .tc-pos { font-size: 12px; color: var(--ink-muted); }
+#stage .th-home[data-view=today] .tc-dots { gap: 0; }
+.tc-dots button {
+  border: 0; background: none; padding: 0; width: 16px; height: 32px; display: grid; place-items: center; cursor: pointer;
+}
+.tc-dots button i { background: var(--surface-track); width: 4px; height: 4px; }
+.tc-dots button[aria-pressed=true] i { width: 12px; background: var(--plum-primary); }
+#stage .th-home[data-view=today] .tc-actions:has(.fl-primary) { grid-template-columns: minmax(0,1fr); }
+#stage .th-home[data-view=today] .tc-actions .fl-primary { width: 100%; box-shadow: var(--shadow-hero-cta); }
+#stage .th-home[data-view=today] .tc-card .fl-band { margin: 0 -16px; padding: 0 16px; color: var(--ink-muted); }
+#stage .th-home[data-view=today] .tc-card .fl-band summary { width: 100%; color: var(--ink-primary); }
+#stage .th-home[data-view=today] .tc-card .fl-band[open] { padding-bottom: 7px; }
+#stage .th-home[data-view=today] .fl-bento .tc-row { gap: 12px; min-height: 60px; padding: 8px 16px; }
+#stage .th-home[data-view=today] .fl-bento .tc-row strong { color: var(--ink-primary); font: 650 15px/1.25 var(--font-ui); }
+#stage .th-home[data-view=today] .fl-bento .tc-row small { color: var(--ink-muted); font: 450 12px/1.4 var(--font-ui); }
+#stage .th-home[data-view=today] .th-calendar { padding: 0; border: 0; box-shadow: none; background: none; }
+#stage .th-home[data-view=today] .th-calendar header { margin: 0 0 6px; color: var(--ink-primary); font: 600 13px/1.3 var(--font-ui); }
+#stage .th-home[data-view=today] .th-calendar header button { color: var(--plum-primary); }
+#stage .th-home[data-view=today] .th-calendar .fu-week { padding: 10px 12px; border-radius: 20px; gap: 2px; grid-template-columns: repeat(7,minmax(0,1fr)); }
+#stage .th-home[data-view=today] .fu-week button { width: 100%; min-width: 0; min-height: 46px; color: var(--ink-muted); border-radius: 14px; }
+#stage .th-home[data-view=today] .fu-week button b { color: var(--ink-primary); font-family: var(--font-ui); }
+#stage .th-home[data-view=today] .fu-week .is-launch { border: 1.5px solid var(--ring-gold); border-radius: var(--radius-pill); color: var(--ink-gold); }
+#stage .th-home[data-view=today] .fu-week .is-launch b { color: var(--ink-gold); font-weight: 700; }
+#stage .th-home[data-view=today] .fu-week .is-launch::after {
+  content: ""; position: absolute; bottom: 0; left: 50%; transform: translate(-50%,50%);
+  width: 5px; height: 5px; border-radius: 50%; background: var(--dot-gold); box-shadow: var(--shadow-gold-dot);
+}
+#stage .th-home[data-view=today] .fu-week .is-launch i { display: none; }
+#stage .th-home[data-view=today] .fu-week .current { background: var(--plum-primary); box-shadow: var(--shadow-plum-pill); }
+#stage .th-home[data-view=today] .fu-week .current, #stage .th-home[data-view=today] .fu-week .current b { color: var(--ink-on-plum); }
+html[data-tab=today]:has(.th-home[data-view=today]) .c-nav {
+  padding-inline: max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right));
+  background: var(--surface-dock); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border-color: var(--border-whisper); box-shadow: var(--shadow-card);
+}
+html:has(.th-home[data-view=today]) .c-nav button { min-width: 0; flex: 1 1 0; font-family: var(--font-ui); }
+html:has(.th-home[data-view=today]) .c-nav button[aria-current=page] { color: var(--plum-primary); background: var(--tint-dock-active); border-radius: 14px; }
+html:has(.th-home[data-view=today]) .c-nav-pill { background: transparent; }
+#stage .th-home[data-view=today] :focus-visible { outline: 2px solid var(--plum-primary); outline-offset: -2px; }
+@media (max-width: 355px) {
+  #stage .th-home[data-view=today] .tc-card header { column-gap: 4px; }
+  #stage .th-home[data-view=today] .tc-card .tc-status { padding-inline: 5px; }
+  #stage .th-home[data-view=today] .tc-card .tc-swap { gap: 2px; }
+  #stage .th-home[data-view=today] .tc-dots button { width: 12px; }
+}
+#stage .th-home[data-view=today] .th-strip { gap: 3px; }
+#stage .th-home[data-view=today] .th-date-line { margin-bottom: 0; }
+#stage .th-home[data-view=today] .th-profile summary > :is(img,span) { display: none; }
+#stage .th-home[data-view=today] .th-profile summary::before {
+  content: ""; width: 23px; height: 23px; background: var(--plum-primary);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='3.5'/%3E%3Cpath d='M4.5 20a7.5 7.5 0 0 1 15 0Z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+#stage .th-home[data-view=today] .le-week { margin: 0; }
+#stage .th-home[data-view=today] .le-week h3 { font: 650 15px/1.35 var(--font-ui); color: var(--ink-primary); }
+#stage .th-home[data-view=today] .le-week button { border-color: var(--border-whisper); }
+@media (max-width: 600px) {
+  #stage .th-home[data-view=today] { gap: 11px; }
+  #stage .th-home[data-view=today] .tc-deck > article { padding-top: 8px; gap: 7px; }
+  #stage .th-home[data-view=today] .tc-card .tc-swap { min-height: 32px; }
+  #stage .th-home[data-view=today] .fl-bento .tc-row { min-height: 54px; padding-block: 6px; }
+  #stage .th-home[data-view=today] .th-calendar header { margin-bottom: 2px; }
+}

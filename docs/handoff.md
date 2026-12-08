@@ -2207,3 +2207,8 @@ The founder said yes on December 7 to two new things for the test site: her bran
 **Files.** `engine/parts/brand.js` (new part), `public/companion/device-logo.js` (new, loaded in companion.html), `public/launch-guide.js` (version, format, level), `docs/contracts/engine-parts.md` (the brand section), `tests/connected-brand.test.mjs` (8 tests), `tests/browser/device-logo.cjs` (both engines).
 
 **Proof.** 780 unit tests. The browser walk saves a 1600 px picture, checks the kept copy is 512 px and shown from the device, that neither her saved plan nor the online copy contains it or her note, that nothing is sent anywhere, that it survives a reload, that four kinds of wrong file are turned away, and that removing it removes it.
+
+### Build 141 | Today visual review
+
+ChatGPT branch `chatgpt/today-floating-linen`, integrated on Build 140 at `7602f13`. Shared companion.html released. Today uses the shared floating surfaces, typography and six components in CLAUDE.md. The deck scrolls between the same task slots. The opening date and day states come from the current guide. Other screens await founder review.
+Validation: all 780 unit tests passed. Guide, parts and release checks passed. Chrome passed Today layout and swap at 320, 375 and 1280 px, unified launch at 375 and 1280 px, and device-logo. The full acceptance walk was 24/26, with the same two callback/swap scenarios observed before this change.

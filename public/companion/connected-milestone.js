@@ -94,7 +94,7 @@
     if(!next || (home && (g.vision.saved || g.completedSteps.some(i=>i.done && i.completionSource!=='foundation'))))return '';
     const copy={services:['Start your Vision','Which treatments do you want to offer on opening day?'],menu:['Build My Menu','Your opening treatments are ready to price.'],money:['Review my numbers','See what each treatment leaves after supplies.']};
     const [cta,why]=copy[next.id];
-    return '<section class="le-next"><small>Your opening plan</small><h2>'+cta+'</h2><p>'+why+'</p>'+button(home?'Open My Milestone':cta,home?'launchSteps':'homeChapter',home?'':next.id,'primary')+'</section>';
+    return '<section class="le-next'+(home?' fl-card fl-hero':'')+'"><small>Your opening plan</small><h2>'+cta+'</h2><p>'+why+'</p>'+button(home?'Open My Milestone':cta,home?'launchSteps':'homeChapter',home?'':next.id,home?'primary fl-primary':'primary')+'</section>';
   };
   function nextMove(g){
     const item=g.recommended.find(i=>i.required && i.state==='open' && !i.waitsOn.length && !i.followUp);

@@ -1,0 +1,41 @@
+/* Shared opt-in components for app screens and drawers. */
+:is(#app, #layers) .fl-card {
+  background: var(--surface-card); border: 1px solid var(--border-surface);
+  border-radius: var(--radius-card); box-shadow: var(--shadow-card); overflow: hidden;
+}
+:is(#app, #layers) .fl-card.fl-hero { border-radius: var(--radius-hero); box-shadow: var(--shadow-hero); }
+:is(#app, #layers) .fl-card.fl-sage { background: var(--tint-sage-card); }
+:is(#app, #layers) .fl-bento { display: grid; gap: 0; padding: 0; }
+:is(#app, #layers) .fl-bento > * {
+  position: relative; margin: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none;
+}
+.fl-bento > * + *::before {
+  content: ""; position: absolute; top: 0; inset-inline: 16px; border-top: 1px solid var(--border-whisper);
+}
+:is(#app, #layers) .fl-band {
+  background: var(--tint-blush-band); border: 0; border-top: 1px solid var(--border-surface); border-radius: 0;
+}
+:is(#app, #layers) .fl-band.fl-sage { background: var(--tint-sage-card); }
+:is(#app, #layers) .fl-medallion {
+  display: inline-grid; place-items: center; flex: 0 0 42px; width: 42px; height: 42px;
+  background: var(--tint-blush); color: var(--plum-primary); border: 0; border-radius: 50%;
+}
+.fl-medallion svg { stroke-width: 1.5; }
+:is(#app, #layers) .fl-medallion.fl-sage { background: var(--tint-sage); color: var(--ink-sage); }
+:is(#app, #layers) .fl-medallion.fl-gold { background: var(--tint-gold); color: var(--ink-gold); }
+:is(#app, #layers) .fl-primary {
+  background: var(--plum-primary); color: var(--ink-on-plum); border: 0;
+  border-radius: var(--radius-pill); box-shadow: var(--shadow-plum-cta);
+  font: 600 14px/1.25 var(--font-ui); min-height: 44px;
+}
+:is(#app, #layers) .fl-segments {
+  display: inline-flex; align-items: center; gap: 0; padding: 3px;
+  background: var(--surface-track); border: 0; border-radius: var(--radius-pill);
+}
+:is(#app, #layers) .fl-segments > button {
+  background: transparent; color: var(--ink-primary); border: 0; border-radius: var(--radius-pill);
+  font-family: var(--font-ui);
+}
+:is(#app, #layers) .fl-segments > [aria-pressed=true] {
+  background: var(--plum-primary); color: var(--ink-on-plum); box-shadow: var(--shadow-plum-pill);
+}

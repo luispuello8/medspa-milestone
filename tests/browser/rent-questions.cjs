@@ -114,7 +114,7 @@ async function walk(browser, width, f, seen) {
     await page.clock.setFixedTime(new Date(thursday + 'T18:00:00Z'));
     await page.reload();
     await nav('today');
-    const card = page.locator('.tc-card[data-ref^="callback:"]');
+    const card = page.locator('.tc-card:not([inert])[data-ref^="callback:"]');
     assert.match(await card.innerText(), /Sink installation for the hydro facial machine/);
     assert.match(await card.innerText(), /Suite A/);
     say('Today on ' + thursday, (await card.innerText()).replace(/\s+/g, ' ').trim().slice(0, 160));

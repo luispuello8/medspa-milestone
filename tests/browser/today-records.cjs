@@ -89,7 +89,7 @@ async function check(browser, width, f) {
     await nav('milestone');
     assert.match(await page.locator('.ms-callbacks').innerText(),/Suite A/);
     await nav('today');await page.reload();
-    assert.match(await page.locator('.tc-card[data-ref^="callback:"]').innerText(),/Suite A/);
+    assert.match(await page.locator('.tc-card:not([inert])[data-ref^="callback:"]').innerText(),/Suite A/);
     const dateControl=page.locator('.th-launch-date');
     await dateControl.click();
     await page.locator('input[name=date]').fill('');
@@ -100,16 +100,16 @@ async function check(browser, width, f) {
     await page.getByRole('button',{name:'Save date',exact:true}).click();
     await page.reload();
     assert.match(await dateControl.innerText(),/Launch Mar 11/); // Build 121: the short date of the final layout
-    assert.match(await page.locator('.tc-card[data-ref^="callback:"]').innerText(),/Suite A/);
+    assert.match(await page.locator('.tc-card:not([inert])[data-ref^="callback:"]').innerText(),/Suite A/);
     const before=await page.evaluate(()=>MMCompanionHost.guide());
     assert.equal(before.money.expenses['cost:rent'].amount,1450);
     assert.equal(before.money.expenses['cost:laundry'].amount,0);
     assert(before.calendar.events.some(e=>e.kind==='callback' && e.date===f.D));
     if(shots && width===375)await page.screenshot({path:path.join(shots,'today-follow-up.png')});
-    await page.locator('.tc-card[data-ref^="callback:"] [data-cx=callbackReply]').click();
+    await page.locator('.tc-card:not([inert])[data-ref^="callback:"] [data-cx=callbackReply]').click();
     await page.locator('[name=answer]').fill('Landlord covers sink installation.');
     await page.getByRole('button',{name:'Save reply'}).click();
-    await page.reload();assert.equal(await page.locator('.tc-card[data-ref^="callback:"]').count(),0);
+    await page.reload();assert.equal(await page.locator('.tc-card:not([inert])[data-ref^="callback:"]').count(),0);
     await page.locator('.th-strip .th-profile summary').click();
     await page.locator('.th-strip [data-cx=decisionLog]').click();
     assert.match(await page.locator('.fu-log').filter({hasText:'Decisions and replies'}).innerText(),/Landlord covers sink/); // Claude: replies sit under Decisions and replies, by date

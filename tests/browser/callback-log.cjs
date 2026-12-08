@@ -99,7 +99,7 @@ async function twoSuites(browser, width, f, seen) {
     assert.deepEqual(g.roadmap.callbacks.map(c => [c.key, c.date]), [[LANDLORD + '@s2', f.D], [LANDLORD + '@s1', f.G.addDays(f.D, 5)]], 'after reload');
     // Today: Suite B is due. The approved layout (Ember brief): the due card first, the week strip, the candle journey folded below.
     await page.nav('today');
-    const card = page.locator('.tc-card[data-ref^="callback:"]');
+    const card = page.locator('.tc-card:not([inert])[data-ref^="callback:"]');
     assert.match(await card.innerText(), /Is water included for the hydro machine\?/);
     assert.match(await card.innerText(), /Suite B/);
     assert.equal(await page.locator('.th-home .cinema-staircase').count(), 0, 'the staircase is not on the Today tab (Build 121)');
@@ -127,13 +127,13 @@ async function twoSuites(browser, width, f, seen) {
     assert.match(sheetText, /Suite A/); assert.match(sheetText, /Suite B/);
     await closeSheets(page);
     // Log Suite B's reply from Today.
-    await page.locator('.tc-card[data-ref^="callback:"] [data-cx=callbackReply]').click();
+    await page.locator('.tc-card:not([inert])[data-ref^="callback:"] [data-cx=callbackReply]').click();
     await page.locator('[name=answer]').fill('Suite B: water included, laundry $3 a load.');
     await page.getByRole('button', {name: 'Save reply'}).click();
     await page.waitForTimeout(300);
     await page.reload();
     g = await page.g();
-    assert.equal(await page.locator('.tc-card[data-ref^="callback:"]').count(), 0, 'nothing due now');
+    assert.equal(await page.locator('.tc-card:not([inert])[data-ref^="callback:"]').count(), 0, 'nothing due now');
     assert.deepEqual(g.roadmap.callbacks.map(c => c.key), [LANDLORD + '@s1'], 'Suite A still waits');
     assert.equal(g.roadmap.items.find(i => i.id === LANDLORD).done, false, 'a reply is not completion');
     assert.equal(g.calendar.events.filter(e => e.kind === 'callback').length, 1);
@@ -227,16 +227,16 @@ async function returning(browser, width, f, seen) {
   const page = await open(browser, width, f, plan, seen);
   try {
     await page.nav('today');
-    const card = page.locator('.tc-card[data-ref^="callback:"]');
+    const card = page.locator('.tc-card:not([inert])[data-ref^="callback:"]');
     assert.match(await card.innerText(), /overdue/i);
     assert.match(await card.innerText(), /Opening order minimum\?/);
     // Build 120 (the card-swap layout): while a follow-up is due, other cards to do meanwhile, and her week under This Week.
-    assert.match(await page.locator('.tc-pos').innerText(), /^1 of [23]$/, 'something to do while she waits');
+    assert.match(await page.locator('.tc-card:not([inert]) .tc-pos').innerText(), /^1 of [23]$/, 'something to do while she waits');
     await page.locator('[data-cx=todayWeek]').first().click(); await page.locator('.td-body').waitFor();
     assert.ok(await page.locator('.td-body .td-row').count() >= 2, 'her saved rows are under View week');
     await page.locator('.c-layer.is-open .cx-close').last().click(); await page.waitForTimeout(450);
     if (width === 375) seen.push('Returning founder, Today: ' + (await card.innerText()).replace(/\s+/g, ' ').trim());
-    await page.locator('.tc-card[data-ref^="callback:"] [data-cx=callbackReply]').click();
+    await page.locator('.tc-card:not([inert])[data-ref^="callback:"] [data-cx=callbackReply]').click();
     await page.locator('[name=answer]').fill('No minimum for the first order.');
     await page.getByRole('button', {name: 'Save reply'}).click();
     await page.waitForTimeout(300);
@@ -245,7 +245,7 @@ async function returning(browser, width, f, seen) {
     assert.equal(g.roadmap.callbacks.length, 0);
     assert.equal(g.desk.steps.filter(i => i.week).length >= 3, true, 'the weekly tasks survived');
     await page.nav('today');
-    assert.equal(await page.locator('.tc-card[data-ref^="callback:"]').count(), 0); assert.match(await page.locator('.tc-pos').innerText(), / of 3$/, 'her week is back on Today, as cards'); await page.locator('[data-cx=todayWeek]').first().click(); await page.locator('.td-body').waitFor(); assert.ok(await page.locator('.td-body .td-row').count() >= 2, 'and under View week');
+    assert.equal(await page.locator('.tc-card:not([inert])[data-ref^="callback:"]').count(), 0); assert.match(await page.locator('.tc-card:not([inert]) .tc-pos').innerText(), / of 3$/, 'her week is back on Today, as cards'); await page.locator('[data-cx=todayWeek]').first().click(); await page.locator('.td-body').waitFor(); assert.ok(await page.locator('.td-body .td-row').count() >= 2, 'and under View week');
     if (width === 375) seen.push('Returning founder after the reply: ' + await page.locator('.td-body .td-row').count() + ' rows this week');
     await page.noOverflow();
     assert.deepEqual(page.errors, []);
@@ -256,7 +256,7 @@ async function completed(browser, width, f, seen) {
   const page = await open(browser, width, f, f.finished(f.menu()), seen);
   try {
     await page.nav('today');
-    assert.equal(await page.locator('.tc-card[data-ref^="callback:"]').count(), 0);
+    assert.equal(await page.locator('.tc-card:not([inert])[data-ref^="callback:"]').count(), 0);
     await page.nav('milestone');
     await page.locator('[data-cx=tile][data-id=space]').click();
     await page.locator('.th-strip .th-profile summary, .c-profile-slot .th-profile summary').first().click().catch(() => {});
