@@ -83,7 +83,7 @@
     const names=snap.flags.map(f=>f.name);
     const notes=names.length?'<button type="button" class="mm-rule-card" data-v-action="review-requirements"><img src="/images/ember/default.svg" alt="" width="35" height="38"><span><strong>Heads up on '+c.e(names.join(', '))+'</strong><small>'+c.e(snap.role)+' profile · Check training and oversight rules in your state before buying equipment.</small><b>Requirements ›</b></span></button>':'';
     const handoff='<div class="mm-vision-dock"><button type="button" class="mm-vision-back" data-v-action="define" aria-label="Back to service selection" title="Back to service selection"><span aria-hidden="true">‹</span></button>'+
-      c.buildButton(vision.saved?'My Menu':'Complete my vision',vision.saved?'review-menu':'finish-service-vision')+'</div>';
+      '<button type="button" class="mm-finished" data-v-action="'+(vision.saved?'review-menu':'finish-service-vision')+'">Finished<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>';
     if(finished)return '<div class="mmv-content fa-menu fa-cart fa-finished mm-review">'+header+
       '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Saved service list">'+blocks+extra+notes+
       (usesIllustration?'<small class="fa-pick-caption">Pictures show the type of product, not the product itself.</small>':'')+'</section><button type="button" class="mm-edit-services" data-v-action="define">+ Add or edit services</button></div>'+handoff+'</div>';

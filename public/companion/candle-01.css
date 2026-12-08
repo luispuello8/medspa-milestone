@@ -1432,3 +1432,9 @@ button.fd-filter-icon {flex:none;margin-left:auto;padding:0;cursor:pointer;borde
 }
 /* Keep the page slide inside the Services workspace when returning from My Menu. */
 .mm-services .c-flow-body:has(.vf-wrap,.vc-bridge,.tm-menu){overflow-x:clip}
+/* Build 154: Services ends with one slim Finished pill, the same plum pill as Today. */
+.mm-vision-dock .mm-finished {display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-left:auto;min-height:46px;padding:0 22px;border:1px solid #5a2a41;border-radius:99px;background:#5a2a41;color:#fff;box-shadow:0 4px 12px #5a2a4126;font:600 15px/1 var(--sans);}
+.mm-vision-dock .mm-finished svg {flex:none;transition:transform .16s ease;}
+.mm-vision-dock .mm-finished:hover svg {transform:translateX(3px);}
+.mm-vision-dock:has(.mm-finished) .mm-vision-back {flex-basis:46px;height:46px;}
+@media (prefers-reduced-motion:reduce) {.mm-vision-dock .mm-finished svg {transition:none;}}
