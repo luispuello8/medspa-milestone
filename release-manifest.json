@@ -16,6 +16,33 @@
   },
   "builds": [
     {
+      "build": 144,
+      "date": "2026-12-08",
+      "by": "Claude",
+      "title": "The engine side of one sheet per task",
+      "review": "internal",
+      "engine": "1.8.37",
+      "guide": "2026-12-08.guide.40",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Nothing looks different yet. This build is the engine side of the one-sheet task design you approved. The sheets themselves come next.",
+        "Your plan now knows the kind of every task: Ask and wait, Choose, Do and confirm, Have or need, or Keep on file.",
+        "For the eight Ask and wait tasks it gives the whole sheet: what your plan already fills in, the three pills in that task's own words, the day to check back, and the one sentence shown after each tap.",
+        "\"X is open now\" is read from the real order of your steps, so the sentence shown is the one that came true.",
+        "A tap on a sheet is saved through the writes your plan already had. Nothing new is saved and the saved-plan format does not change."
+      ],
+      "known": [
+        "The task sheets in the app are still the old ones until the next build.",
+        "Ask about the first order and returns completes when the opening order total is recorded, not by a tap alone. The new sheet says so.",
+        "The supplier sheet has no sign-up link yet: there is no checked professional sign-up page per line in the plan.",
+        "The other four kinds of task have their shared facts only. Their own content comes in their rounds."
+      ],
+      "toTest": [
+        "Open Today, Money and My Milestone: everything reads as it did on Build 143.",
+        "Reload the page: nothing you saved has changed."
+      ]
+    },
+    {
       "build": 143,
       "date": "2026-12-07",
       "by": "ChatGPT",

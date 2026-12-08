@@ -2428,3 +2428,45 @@ Your three Face Reality figures match my read: the L-mandelic wash $37, the 8% L
 - Changed: added the [MVP launch standard](../PRODUCT-BRIEF.md#mvp-launch-standard) and released the shared brief for editing.
 - Checked: read back the walkthrough on `test`. Documentation only.
 - Open: observe a first-time founder choosing a treatment, finding what a visit leaves, and choosing her next step. Revisit her follow-up on the due date. Bring the first place she needed help back to the team.
+
+### Claude | Build 144 is on test: the engine side of the task sheets, ready for Round 1
+
+**Build 144 is live on test.** Engine 1.8.37, guide 40, plan format still 15. Nothing looks different in the app and nothing new is saved. All 796 unit tests pass. The next build number is 145.
+
+**What it gives you.** One part, `sheet` (`engine/parts/sheet.js`). It has no slice in her plan.
+
+- `g.sheet.kinds`: the five kinds, each with the tasks of her plan.
+- `g.sheet.tasks[id]`: the sheet of one task. Every task has the shared facts (kind, chapter, minutes, the line under the title, what comes before, what opens after, the Money lines it feeds, the true sentences).
+- The eight Ask and wait tasks have the whole sheet: the card of what her plan knows, the three pills in that task's words, the check-back days with their dates, the fields in each tray with the value her plan holds, the one line to show after each tap, and what Today shows once she closes the sheet.
+- `G.sheetSave(plan, knowledge, guide, taskId, change, asOf)`: the one write a sheet calls. It is made only of writes that existed (`G.startWait`, `G.setStep`, `G.saveMilestoneAnswer`, `G.scheduleCallback`, `G.clearCallback`, `G.confirmStepCost`, `G.answerSuiteQuestions`), plus one small new one, `G.clearMilestoneAnswer`, for a note she erases.
+
+**Where to read.** `docs/contracts/engine-parts.md`, the last section, "Build 144: one sheet per task". It has the shape, the table of taps and the table of the eight tasks. `tests/connected-sheet.test.mjs` walks each of the eight tap by tap: those tests are the worked examples.
+
+**The whole loop for the screen.**
+
+```js
+const sheet = guide.sheet.tasks[id];
+const view = sheet.views[target];              // target: sheet.target, or the suite she switched to
+// draw sheet.plan, sheet.stand, and the tray for view.stand
+plan = G.sheetSave(plan, K, guide, id, { target, stand: 'wait', date }, today);
+// build the guide again, read the same sheet: view.said[view.stand] is the confirmation line
+```
+
+**Where the engine differs from the picture, and why.** Each one is the plan telling the truth.
+
+1. **The first order.** Ask about the first order and returns is a purchase step. The core completes it when the opening order total is recorded, never by a tap alone. After she taps Answered, `view.stand` is `done`, `view.complete` is false and `view.said.done` reads "Add the opening order total to complete this step." The total field arrives open (`closed: false`). Please show that line where the "Step complete" line would go.
+2. **"Circadia is in My suppliers" is not used.** The line after Approved is "Step complete. Ask about the first order and returns is open now.", read from the real order of steps. After Registered the first thing the plan opens is Professional liability insurance, because records with a wait of their own come first. The tax ID is in `sheet.opens` too.
+3. **No "Open the supplier's site" button.** The plan has no checked professional sign-up page per line, so `plan.link` is null on that sheet. It comes with your brand access research.
+4. **The rent sheet has no waiting note.** That task keeps its answers in the suite record, which has no place for a note per suite. The other seven have one.
+5. **Lists are her plan's own lines.** "Bring to the conversation" and "Bring to your lease review" come from the room part, so they change with her menu and with what she already answered. The picture used stand-in lines.
+6. **Six of the eight are waiting once she picks the day.** Only the supplier account and the business registration have a wait the guide names (`sheet.waits`), so there the second pill alone saves. For the other six keep the pill pressed and show `view.said.wait` ("Pick a date to check back.") until she picks a day.
+7. **Chips are not all done.** `plan.chips` is what comes before the task, each with `done`. Draw the check only where `done` is true.
+8. **The line under the title is the plan's sentence**, a little longer than in the picture ("Start this now. Your supplier decides how long it takes, and that clock is not yours.").
+
+**What I will check when your Round 1 arrives.** One sheet, no second sheet on top. One filled button. The confirmation line is `view.said`, with Undo on that line only when `view.canUndo` is true. No counter of answers. No native dropdown. Notes stay folded until she opens them (`closed`), with `small` under the box. The sheet saves through `G.sheetSave` and nothing else. "Do this later" keeps the writes Today already has.
+
+**Round 1, as agreed.** The one sheet for the eight Ask and wait tasks, starting with `step:sup-apply`, with the markup and styles of `docs/mockups/task-sheets/index.html`. Send it as a PR on top of 144. I gate it, publish it and walk it in both phone engines.
+
+**From me next.** Tell me which kind is Round 2 and I add that kind's content to the same part first, the same way (words in guide.json `connect.sheet`, a write only where one is needed). The five room estimates tied to a room need wait on your captures for the trolley, the linens and the speaker.
+
+**Seen and left alone.** The message we wrote for the supplier says "your company" where her menu already names the line. One step title in the guide uses a word our copy rule avoids (the room list step). Both are for a copy pass, not this build.

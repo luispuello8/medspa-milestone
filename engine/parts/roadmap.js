@@ -572,10 +572,22 @@
       if (!previous || previous.state!==entry.state || previous.answer!==entry.answer || previous.label!==label) {
         all[key] = entry;
         const summary = v.state==='answered' ? answer : 'Need to confirm';
-        addReply(ctx, Object.assign({id,question,on,answer:t.words(label+' '+summary,300)},target ? {target} : {}));
+        // Her note under "Need to confirm" changing is not something she heard back: the log would say the same line twice.
+        const same = previous && previous.state==='confirm' && entry.state==='confirm' && previous.label===label;
+        if (!same) addReply(ctx, Object.assign({id,question,on,answer:t.words(label+' '+summary,300)},target ? {target} : {}));
       }
       if (v.date) commands.scheduleCallback(ctx,id,v.date,label,target,undefined,question);
       else commands.clearCallback(ctx,id,target,question);
+    },
+    /* She erased an answer: G.clearMilestoneAnswer(plan, K, taskId, question, target). That one answer and its
+       follow-up go. Her log keeps what it already said: it is history and is never rewritten. (1.8.37) */
+    clearMilestoneAnswer(ctx, id, question, target) {
+      if (!known(ctx,id) || !hasMilestoneQuestions(id) || !QUESTION.test(question) || !goodTarget(target)) return;
+      const all = ctx.slice.questionAnswers, key = keyOf(id,target,question);
+      if (!all || !Object.prototype.hasOwnProperty.call(all,key)) return;
+      delete all[key];
+      if (!Object.keys(all).length) delete ctx.slice.questionAnswers;
+      commands.clearCallback(ctx,id,target,question);
     },
     scheduleCallback(ctx, id, date, subject, target, service, question) {
       const t = ctx.tools, K = ctx.knowledge;

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-07.guide.39",
+  "id": "2026-12-08.guide.40",
   "reviewBy": "2027-05-29",
   "moneyExamples": {
     "facial": {
@@ -4661,6 +4661,476 @@
           "title": "Tech and launch roadmap"
         }
       ]
+    },
+    "sheet": {
+      "kinds": [
+        {
+          "id": "wait",
+          "label": "Ask and wait",
+          "tasks": [
+            "step:biz-register",
+            "step:space-included",
+            "step:space-landlord",
+            "step:space-zoning",
+            "step:space-review",
+            "step:sup-apply",
+            "step:sup-terms",
+            "step:open-test"
+          ]
+        },
+        {
+          "id": "choose",
+          "label": "Choose"
+        },
+        {
+          "id": "confirm",
+          "label": "Do and confirm"
+        },
+        {
+          "id": "own",
+          "label": "Have or need",
+          "tasks": [
+            "step:space-needs",
+            "step:space-tour",
+            "step:room-own",
+            "step:room-order",
+            "step:sup-list",
+            "step:sup-receive"
+          ]
+        },
+        {
+          "id": "file",
+          "label": "Keep on file"
+        }
+      ],
+      "check": {
+        "soonDays": 3,
+        "weekDays": 7
+      },
+      "copy": {
+        "meta": "About {minutes} min",
+        "record": "A record to keep",
+        "money": "Goes to Money › {tab} as {label}.",
+        "once": "To open",
+        "monthly": "Monthly",
+        "fromMenu": "My Menu",
+        "standEyebrow": "Where does this stand?",
+        "checkEyebrow": "Check back on",
+        "soon": "In {days} days",
+        "week": "Next week",
+        "pick": "Pick date",
+        "waiting": "On Today under Waiting. Check back {date}.",
+        "pickDate": "Pick a date to check back.",
+        "done": "Step complete.",
+        "doneOpens": "Step complete. {title} is open now.",
+        "saved": "Saved for {suite}.",
+        "savedOpens": "Saved for {suite}. {title} is open now.",
+        "next": "Next in {milestone}: {title}.",
+        "moves": "{milestone} moves forward one step.",
+        "counts": "The milestone counts this step when it is finished.",
+        "today": "Today moves on to your next step.",
+        "noteSmall": "Your words stay on your device.",
+        "rent": "Rent in your plan: {amount}.",
+        "labelWaiting": "Waiting",
+        "labelDone": "Done",
+        "checkBack": "Check back {date}",
+        "noDate": "No date yet"
+      },
+      "wait": {
+        "step:biz-register": {
+          "stand": [
+            "Not filed",
+            "Filed · Waiting",
+            "Registered"
+          ],
+          "plan": {
+            "eyebrow": "Who files it",
+            "who": "dec:biz-help",
+            "whoTag": "From your choice of adviser",
+            "chipsLabel": "Before you file",
+            "link": "item"
+          },
+          "waiting": {
+            "title": "Business registration",
+            "counts": "The milestone counts this step when the state has registered it.",
+            "note": {
+              "label": "Note what you filed",
+              "placeholder": "LLC, filed online",
+              "question": "prompt-2"
+            }
+          },
+          "done": {
+            "fields": [
+              {
+                "id": "paid",
+                "type": "amount",
+                "label": "Add what you paid",
+                "cost": "cost:business-registration",
+                "action": "paid"
+              }
+            ]
+          }
+        },
+        "step:space-included": {
+          "stand": [
+            "To ask",
+            "Asked · Waiting",
+            "Answered"
+          ],
+          "plan": {
+            "eyebrow": "Asking about",
+            "suites": true,
+            "list": "guide"
+          },
+          "waiting": {
+            "title": "What the rent includes"
+          },
+          "done": {
+            "said": "Saved for {suite}. Anything that costs extra waits in Money › Monthly for its amount.",
+            "empty": "Tap what the landlord said for {suite}.",
+            "fields": [
+              {
+                "id": "utilities",
+                "type": "pills",
+                "suite": "utilities"
+              },
+              {
+                "id": "laundry",
+                "type": "pills",
+                "suite": "laundry"
+              },
+              {
+                "id": "sink",
+                "type": "pills",
+                "suite": "sink"
+              },
+              {
+                "id": "deposit",
+                "type": "amount",
+                "label": "Add the deposit",
+                "suite": "rent",
+                "cost": "cost:location-deposit"
+              }
+            ]
+          }
+        },
+        "step:space-landlord": {
+          "stand": [
+            "To ask",
+            "Sent · Waiting",
+            "Answered"
+          ],
+          "plan": {
+            "eyebrow": "Asking about",
+            "suites": true,
+            "list": "guide",
+            "link": {
+              "copy": "questions",
+              "label": "Copy the questions"
+            }
+          },
+          "waiting": {
+            "title": "Questions for the landlord",
+            "note": {
+              "label": "Note who you sent them to",
+              "placeholder": "Building manager, by email"
+            }
+          },
+          "done": {
+            "fields": [
+              {
+                "id": "answer",
+                "type": "note",
+                "label": "Note the landlord's answer",
+                "subject": "The landlord's answer",
+                "placeholder": "Facials are fine, no plumbing changes"
+              }
+            ]
+          }
+        },
+        "step:space-zoning": {
+          "stand": [
+            "To ask",
+            "Asked · Waiting",
+            "Answered"
+          ],
+          "plan": {
+            "eyebrow": "Asking about",
+            "suites": true,
+            "text": "how",
+            "link": "item"
+          },
+          "waiting": {
+            "title": "Zoning for your address",
+            "note": {
+              "label": "Note who you asked",
+              "placeholder": "City clerk, by email"
+            }
+          },
+          "done": {
+            "said": "Saved for {suite} on {date}.",
+            "fields": [
+              {
+                "id": "landlord",
+                "type": "pills",
+                "label": "The landlord, in writing",
+                "question": "ask-1",
+                "options": [
+                  [
+                    "yes",
+                    "Confirmed"
+                  ],
+                  [
+                    "no",
+                    "Not yet",
+                    "confirm"
+                  ]
+                ]
+              },
+              {
+                "id": "city",
+                "type": "pills",
+                "label": "Your city or county",
+                "question": "ask-2",
+                "options": [
+                  [
+                    "yes",
+                    "Confirmed"
+                  ],
+                  [
+                    "no",
+                    "Not yet",
+                    "confirm"
+                  ]
+                ]
+              },
+              {
+                "id": "permit",
+                "type": "pills",
+                "label": "Inspection or permit",
+                "question": "ask-3",
+                "options": [
+                  [
+                    "none",
+                    "None needed"
+                  ],
+                  [
+                    "list",
+                    "On my list"
+                  ]
+                ]
+              },
+              {
+                "id": "who",
+                "type": "note",
+                "label": "Note who confirmed it",
+                "subject": "Who confirmed it",
+                "placeholder": "City clerk, by email"
+              }
+            ]
+          }
+        },
+        "step:space-review": {
+          "stand": [
+            "Not sent",
+            "Sent · Waiting",
+            "Reviewed"
+          ],
+          "plan": {
+            "eyebrow": "Which lease?",
+            "suites": true,
+            "list": "guide"
+          },
+          "waiting": {
+            "title": "Lease review",
+            "note": {
+              "label": "Note who is reviewing it",
+              "placeholder": "Attorney Reyes"
+            }
+          },
+          "done": {
+            "fields": [
+              {
+                "id": "cost",
+                "type": "amount",
+                "label": "Add what the review cost",
+                "cost": "cost:professional-advice",
+                "action": "paid"
+              },
+              {
+                "id": "change",
+                "type": "note",
+                "label": "Note what to change before you sign",
+                "subject": "What to change before you sign",
+                "placeholder": "Ask for a 12-month term"
+              }
+            ]
+          }
+        },
+        "step:sup-apply": {
+          "stand": [
+            "Not started",
+            "Applied · Waiting",
+            "Approved"
+          ],
+          "plan": {
+            "eyebrow": "Your first supplier",
+            "who": "supplier",
+            "chipsLabel": "Before you apply",
+            "text": "how"
+          },
+          "waiting": {
+            "title": "{supplier} supplier account",
+            "titlePlain": "Supplier account",
+            "counts": "The milestone counts this step when the account is approved.",
+            "note": {
+              "label": "Note what the rep asked for",
+              "placeholder": "A copy of my license, by email",
+              "question": "prompt-2"
+            }
+          },
+          "done": {
+            "fields": []
+          }
+        },
+        "step:sup-terms": {
+          "stand": [
+            "To ask",
+            "Asked · Waiting",
+            "Answered"
+          ],
+          "plan": {
+            "eyebrow": "Who you are asking",
+            "who": "supplier",
+            "text": "how",
+            "link": {
+              "copy": "message",
+              "label": "Copy the message"
+            }
+          },
+          "waiting": {
+            "title": "First order terms from {supplier}",
+            "titlePlain": "First order terms",
+            "note": {
+              "label": "Note who you asked",
+              "placeholder": "Rep Dana, by email"
+            }
+          },
+          "done": {
+            "needs": "Add the opening order total to complete this step.",
+            "fields": [
+              {
+                "id": "minimum",
+                "type": "pills",
+                "label": "Opening minimum",
+                "question": "prompt-1",
+                "options": [
+                  [
+                    "none",
+                    "None"
+                  ],
+                  [
+                    "has",
+                    "Has one"
+                  ]
+                ]
+              },
+              {
+                "id": "returns",
+                "type": "pills",
+                "label": "Returns and damaged shipments",
+                "question": "prompt-2",
+                "options": [
+                  [
+                    "yes",
+                    "Accepted, in writing"
+                  ],
+                  [
+                    "no",
+                    "Not accepted"
+                  ]
+                ]
+              },
+              {
+                "id": "total",
+                "type": "amount",
+                "label": "Add the opening order total",
+                "cost": "need:skincare",
+                "action": "quote"
+              },
+              {
+                "id": "shipping",
+                "type": "note",
+                "label": "Note shipping and reorder terms",
+                "subject": "Shipping and reorder terms",
+                "placeholder": "Free shipping over $250"
+              }
+            ]
+          }
+        },
+        "step:open-test": {
+          "stand": [
+            "Not planned",
+            "Friend invited",
+            "Done"
+          ],
+          "plan": {
+            "eyebrow": "What you will run through",
+            "tagsLabel": "With a service from your menu",
+            "tags": "service",
+            "listLabel": "The whole visit",
+            "list": [
+              "Booking",
+              "Arrival",
+              "Treatment room",
+              "Payment"
+            ],
+            "chipsLabel": "Before the test"
+          },
+          "waiting": {
+            "eyebrow": "When is it?",
+            "title": "Test appointment with a friend",
+            "said": "On your calendar for {date}. Today shows it that day.",
+            "line": "Test appointment {date}",
+            "note": {
+              "label": "Note who is coming",
+              "placeholder": "Maya",
+              "question": "prompt-1"
+            }
+          },
+          "done": {
+            "fields": [
+              {
+                "id": "time",
+                "type": "pills",
+                "label": "How long did the whole visit take?",
+                "question": "prompt-2",
+                "options": [
+                  [
+                    "60",
+                    "About 60 min"
+                  ],
+                  [
+                    "75",
+                    "About 75 min"
+                  ],
+                  [
+                    "90",
+                    "90 min or more"
+                  ]
+                ]
+              },
+              {
+                "id": "fix",
+                "type": "note",
+                "label": "Note what to change",
+                "subject": "What to change",
+                "placeholder": "The card reader was slow"
+              }
+            ]
+          }
+        }
+      }
     }
   },
   "menuIdeas": [

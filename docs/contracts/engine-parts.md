@@ -78,6 +78,7 @@ A scoped fee or bill published through a cost definition's native `estimate` use
 | `room` | `engine/parts/room.js` | `room` | nothing | ledger, roadmap |
 | `today` | `engine/parts/today.js` | `today` | nothing | roadmap, desk, room, safety, candles, calendar |
 | `brand` | `engine/parts/brand.js` | `brand` | `plan.ext.brand`: her colour codes (Build 140) | none |
+| `sheet` | `engine/parts/sheet.js` | `sheet` | nothing (Build 144) | roadmap, ledger, room |
 
 ### 3.1 `ledger`: her money in two pipes
 
@@ -557,3 +558,58 @@ Build 142 uses engine 1.8.36 and plan format 15. Nothing new is saved. The found
 - **Set aside.** A card she swaps away goes to `saved.aside` for that day, so Ember does not put it straight back when the pick is finished. It returns the next day. It stays on its calendar day, in View week and in My Milestone the whole time.
 - **Everything else is as it was.** `queue`, `choices`, `deliveries`, `shortcuts`, `dated` and `flexible` are unchanged, so the three rows under the card, the week strip and the day sheet read as before.
 - **A screen reads `g.today.size`, never a number of its own.** `public/companion/today.js` draws the count, the dots and the slot tabs only when size is more than 1, and `ui.todayLabel(g, slot)` says "In Today" for one card.
+
+## Build 144: one sheet per task
+
+Build 144 uses engine 1.8.37, guide 40 and plan format 15. Nothing new is saved: the `sheet` part has no slice in her plan, and its one write is made of writes the engine already had. The founder approved the picture on December 7 (`docs/mockups/task-sheets/index.html`): every task opens as one sheet, with one focus, one action and one next step.
+
+**Read.** `g.sheet.kinds` is the five kinds in the order to list them, `[{ id, label, tasks, count }]`: `wait` Ask and wait, `choose` Choose, `confirm` Do and confirm, `own` Have or need, `file` Keep on file. Every decision is Choose and every record is Keep on file. A step is Do and confirm unless guide.json `connect.sheet.kinds` lists it under Ask and wait or Have or need. `g.sheet.tasks[id]` is the sheet of one task. Every item and record on her roadmap has one.
+
+**Every sheet** carries `kind`, `kindLabel`, `chapter` `{ id, number, label, title }`, `meta` ("About 30 min"), `title`, `ember` (the one line under the title), `state`, `source`, `before[]` (what usually comes first, each with `done`), `opens[]` (what is free to start once this task is done), `money[]` (the Money lines it feeds, each with the sentence `to`: "Goes to Money › To open as Professional skincare line."), `link` and `said` `{ done, next, counts }`. `full` is true when the kind's own content is there too. In this build that is the eight Ask and wait tasks. The other four kinds have the shared facts only, and get their own content in their rounds.
+
+**"X is open now" is read from the real order of steps.** `said.done` names the first task that waits on this one and on nothing else. It reads the same before and after she finishes, so the sentence shown is the one that came true. When nothing opens, it is "Step complete." `said.next` is the next step in the same milestone, or "Space & Room moves forward one step."
+
+**An Ask and wait sheet** adds `standEyebrow`, `stand` (the three pills, ids `none`, `wait`, `done`, with this task's words), `plan` (the card of what her plan already knows), `suites`, `target` and `views`.
+
+- `plan` is `{ eyebrow, who, chipsLabel, chips, tagsLabel, tags, listLabel, list, text, link }`. `who` is her supplier from My Menu (`{ name, tag, from, more }`) or the adviser she chose, and null until her plan knows one. `chips` is the `before` list: draw a check only where `done` is true. `link.href` opens a page. `link.copy` is text for her clipboard (the questions, or the message we wrote).
+- `suites` is her spaces, `[{ id, label, picked, line }]`, for the four tasks asked per suite, else `[]`. `line` is "Rent in your plan: $1,450 a month." `target` is the suite to open on.
+- `views[target]` holds everything that differs per suite (`views['']` when the task has none): `stand` (the pill that is pressed), `complete`, `ticked`, `canUndo`, `check` `{ eyebrow, date, overdue, choice, options }` (In 3 days, Next week and Pick date, each with its date), `followUps`, `waiting` `{ title, counts, fields, keep }`, `done` `{ fields }`, `said` `{ none, wait, done, next }` and `after`.
+- A field is `{ id, type, label, value, keep }`. `pills` carry `options` `[{ id, label }]`. A `note` carries `placeholder` and `small` ("Your words stay on your device."). An `amount` carries `to`. `closed` means it stays folded until she wants it. `value` is what her plan holds now, so a sheet she reopens shows what she tapped.
+- `said[view.stand]` is the one line to show where she tapped. `after` is what Today shows once she closes the sheet, `{ label, title, line, moved }`, or null.
+
+**Write.** `G.sheetSave(plan, knowledge, guide, taskId, change, asOf)` returns the new plan. `guide` is the guide built from `plan`. Build the guide again from the returned plan and read the same sheet: its `stand`, values and `said` are the confirmation.
+
+| She taps | `change` |
+| --- | --- |
+| The second pill (Applied · Waiting) | `{ stand: 'wait' }` |
+| In 3 days, Next week, or a day she picks | `{ stand: 'wait', date }` |
+| Leaves the waiting note | `{ fields: { asked: 'her words' } }` |
+| The third pill (Approved) | `{ stand: 'done' }` |
+| A pill in the tray | `{ fields: { <field id>: <option id> } }` |
+| Leaves a note or an amount | `{ fields: { <field id>: value } }` |
+| Undo | `{ stand: 'none' }` |
+
+Add `target` when the task has suites. Several things can go in one change. A change that makes no sense (an unknown task, a pill that is not offered, an amount that is not a number) changes nothing.
+
+**Waiting is not done.** A waiting task is under Waiting and off Today, and its follow-up is on her calendar on the day she picked. Only `stand: 'done'` completes the step, and it closes that suite's follow-ups. Two tasks have a wait the guide names (`sheet.waits` is true: the supplier account and the business registration): there the second pill alone moves the task to Waiting, and the day can follow. For the other six, the task is waiting once she picks the day. Until then nothing is saved: keep the pill pressed and show `said.wait`, which reads "Pick a date to check back."
+
+**One task completes differently.** Ask about the first order and returns is a purchase step: the core completes it when the opening order total is recorded, never by a tap alone. Her tap on Answered is kept as her tick (`views[''].stand` is `done`, `complete` is false) and `said.done` reads "Add the opening order total to complete this step." The total field arrives with `closed: false`. Once the total is in, `complete` is true and `said.done` is the usual sentence.
+
+**A step she did not tick.** When her menu, her questionnaire or a purchase completed the step, `canUndo` is false. Hide Undo there.
+
+**Where each field is kept.** `keep.with` is `answer` (the answers the task already keeps in `plan.ext.roadmap.questionAnswers`, per suite; the two typed questions of a task are answered by her taps wherever one matches), `money` (through `G.confirmStepCost`) or `suite` (the suite's own record, through `G.answerSuiteQuestions`). A screen never needs `keep` to save: `G.sheetSave` reads it.
+
+| Task | Pills | Waiting note | In the Answered tray |
+| --- | --- | --- | --- |
+| `step:sup-apply` | Not started, Applied · Waiting, Approved | What the rep asked for | nothing |
+| `step:sup-terms` | To ask, Asked · Waiting, Answered | Who you asked | Opening minimum, Returns and damaged shipments, the opening order total (completes the step), a note |
+| `step:biz-register` | Not filed, Filed · Waiting, Registered | What you filed | what you paid |
+| `step:space-included` | To ask, Asked · Waiting, Answered | none | Utilities, Laundry, Sink (only when her menu has a machine that needs one), the deposit |
+| `step:space-landlord` | To ask, Sent · Waiting, Answered | Who you sent them to | the landlord's answer |
+| `step:space-zoning` | To ask, Asked · Waiting, Answered | Who you asked | The landlord in writing, Your city or county, Inspection or permit, who confirmed it |
+| `step:space-review` | Not sent, Sent · Waiting, Reviewed | Who is reviewing it | what the review cost, what to change before you sign |
+| `step:open-test` | Not planned, Friend invited, Done | Who is coming | How long the whole visit took, what to change |
+
+**Also in 1.8.37.** `G.clearMilestoneAnswer(plan, K, taskId, question, target)` takes away one answer she erased, with its follow-up; her log keeps what it already said. A note changing under "Need to confirm" no longer adds a second identical line to her log.
+
+**Not in this build.** No supplier sign-up link: the plan has no checked professional sign-up page per line yet, so the sheet offers none (it comes with the brand access research). "How long they said" (`G.setWaitDays`) is not asked: the day she checks back is the one thing the sheet keeps.
