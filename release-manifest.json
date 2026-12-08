@@ -16,6 +16,31 @@
   },
   "builds": [
     {
+      "build": 153,
+      "date": "2026-12-08",
+      "by": "Claude",
+      "title": "Content creation in Opening inventory",
+      "review": "founder",
+      "engine": "1.8.42",
+      "guide": "2026-12-08.guide.43",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Opening inventory has a Content creation group, right after Room essentials: filming phone or camera, phone tripod, video light, phone microphone and overhead phone stand.",
+        "Each one is optional. Looking at the group adds nothing to your plan or to Money.",
+        "One tap puts an item on your list. I own this counts $0 in Money. I'll get it adds it to Money under Booking & Opening, with an amount to add.",
+        "Take an item off your list and it is optional again."
+      ],
+      "known": [
+        "No estimates yet for these five. The stores ChatGPT priced them at refused the price check, so each asks for your amount until a page that can be checked shows the price.",
+        "The five rows show the plain picture mark for now, like the speaker and the steamer."
+      ],
+      "toTest": [
+        "From Today, open Opening essentials and tap Content creation. Each row says Optional.",
+        "Tap Filming phone or camera, then I own this. The sheet closes and the row says I own this.",
+        "Tap Phone tripod, then I'll get it. Open Money, To open: Phone tripod is under Booking & Opening with an amount to add."
+      ]
+    },
+    {
       "build": 152,
       "date": "2026-12-08",
       "by": "Claude",

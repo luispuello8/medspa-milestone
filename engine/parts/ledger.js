@@ -403,7 +403,8 @@
           else if(item.estPrice!==null && line.evidence!=='quote')Object.assign(line,{amount:item.estPrice,evidence:'listed',state:'planned',source:item.source||'Planning estimate',sourceUrl:item.sourceUrl||'',checkedOn:item.checkedOn||''});
           else if(line.evidence==='owned' && item.variant)Object.assign(line,{amount:item.estPrice,evidence:'listed',state:'planned'});
         }
-        if(!line.tasks.length)line.tasks=[item.group==='products'?'step:sup-order':'step:room-own'];
+        // Build 153: content creation gear belongs with telling people you are open (Booking & Opening).
+        if(!line.tasks.length)line.tasks=[item.group==='products'?'step:sup-order':item.group==='content'?'step:open-announce':'step:room-own'];
         setupLines.push(line);
       }
     }

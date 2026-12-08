@@ -99,7 +99,8 @@ test('a room item is named the same on her suite record, her opening list and Mo
   assert.deepEqual(G.openingPresets().filter(x => ['trolley', 'linens'].includes(x.need)).map(x => x.name), ['Treatment trolley', 'Linens and covers']);
   const p = sync(G.saveSuiteRecord(suiteA(), K, 's2', { name: 'Suite B', provides: [] }, D)), g = guide(p);
   const onSuite = Object.fromEntries(G.suiteRecord(g, 's2').provides.map(x => [x.id, x.title]));
-  for (const row of G.selectInventorySummary(g).items.filter(i => i.id.startsWith('preset:'))) {
+  // Build 153: content creation rows are never on a suite record; the room rows are.
+  for (const row of G.selectInventorySummary(g).items.filter(i => i.id.startsWith('preset:') && i.group === 'gear')) {
     assert.equal(onSuite[row.need || row.id.slice(7)], row.name, row.id + ': the suite record and her list agree');
     assert.equal(line(g, row.id).label, row.name, row.id + ': Money says the same');
   }

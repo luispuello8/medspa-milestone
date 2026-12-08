@@ -55,6 +55,8 @@
 .oi-row .oi-copy strong,.ss-row strong {color:#442432;font:600 1.02rem/1.25 Georgia,serif}
 .oi-state {display:inline-block;padding:.12rem .43rem;margin-top:.22rem;font-size:.74rem;line-height:1.3;border-radius:5px;background:#f5e1db;color:#713f3b}
 .oi-state[data-tone=owned] {background:#e4eddf;color:#364e36}.oi-state[data-tone=suite] {background:#eee5da;color:#574c40}
+/* Build 153: a content creation row she has not put on her list. Quiet: an outline, no fill. */
+.oi-state[data-tone=optional] {background:transparent;color:#6f6060;box-shadow:inset 0 0 0 1px #ddd0c6}
 .oi-edit {color:#724653;font-size:.8rem;text-decoration:underline;text-underline-offset:.17em}
 .oi-form fieldset:has([name=have]) {display:grid;gap:5px}.oi-form fieldset:has([name=have]) label {justify-content:flex-start;min-height:42px}
 .oi-form fieldset:has([name=have]) label:has(:checked) {background:#f2dfda;color:#47232d}

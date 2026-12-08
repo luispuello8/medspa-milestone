@@ -205,7 +205,8 @@
       if(legacy && !i.timingRisk)continue;
       const incoming=!i.timingRisk;
       const card={ref:'inventory:'+i.id,kind:'openingInventory',id:i.id,key:i.id,title:incoming?i.name:'Check timing for '+i.name,
-        chapter:i.group==='products'?'vendors':'space',chapterLabel:i.group==='products'?'Vendors & Backbar':'Space & Room',
+        // Build 153: content creation gear is for telling people you are open.
+        chapter:i.group==='products'?'vendors':i.group==='content'?'digital':'space',chapterLabel:i.group==='products'?'Vendors & Backbar':i.group==='content'?'Booking & Opening':'Space & Room',
         status:i.timingRisk?'timing':i.eta<guide.asOf?'expected-late':'expected-today',date:i.timingRisk?inventory.rehearsalDate:i.eta || guide.asOf,need:'',service:'',art:''};
       inventoryCards.push(card);
       if(i.timingRisk || i.status==='arriving_today')queue.unshift(card);

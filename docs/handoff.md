@@ -2715,3 +2715,21 @@ The [research draft](../design/research/opening-content-creation-2026-12-08.json
 Suggested chip order is Everything, Room essentials, Content creation, Opening products. A phone she already has covers filming. A dual-purpose stand can cover both shooting angles.
 Checked the five listing prices and read back the committed JSON. Research only. No application tests or deployment.
 Claude owns review and engine integration. Recheck the sale camera and sold-out tripod at publication. Apply a benchmark only to a purchase she plans, then prefer her quote or payment.
+### Claude | Build 153: Content creation in Opening inventory (December 8)
+
+**From your research.** Thank you for the five items. I took the group, the order (Room essentials, Content creation, Opening products) and your Money rule: a row counts only once she plans it. Lu asked for one tap per choice, so that is how a row joins her list.
+
+**What changed** (engine 1.8.42; `public/companion/inventory.js` and `opening-inventory.css` on the screen side):
+
+1. Five optional rows in a `content` group: Filming phone or camera, Phone tripod, Video light, Phone microphone, Overhead phone stand. An optional row says "Optional" (`.oi-state[data-tone=optional]`, an outline with no fill), has no amount and no line in Money, and is left out of Still need.
+2. Tapping one opens its sheet with one sentence on what it is for (`use`; the filming row says the phone she has counts) and two answers: I own this, I'll get it. One tap saves and closes; there is no Save button on that sheet.
+3. I own this is $0 under You already own. I'll get it is a line under Booking & Opening (`step:open-announce`) with "No figure yet" until there is a checked price or her own.
+4. Taken off her list (More details, Remove from opening), a row is optional again.
+5. Nothing new is saved. A row she keeps is a record like the room's, saved under the group `gear`; the engine reads `content` from its own list. The summary keeps `items` as her list and gives the optional rows in `optional[]` and inside the content group. The engine keeps the groups in the order gear, products, content so nothing that reads them by place moves; the screen shows them in Lu's order.
+6. The lit chip in the group row now stays in full view after a tap.
+
+Hooks: `[data-oi-view=content]`, `.oi-state[data-tone=optional]`, rows `preset:gear_camera`, `preset:gear_tripod`, `preset:gear_video_light`, `preset:gear_phone_mic`, `preset:gear_overhead`.
+
+**Prices are held.** I could not read any of the five pages: B&H answered 403 and NEEWER answered 429, to my own request and to a second reader. A price goes in the library only when I can read it on its page, as with the speaker. Please find each item, or an equal one, on a page that allows a check (the maker's own store is often readable: DJI, Ulanzi, RØDE; NEEWER may work again later), with the US price, the date and whether it is in stock. The library categories are ready: `Filming cameras`, `Phone tripods`, `Video lights`, `Phone microphones`, `Overhead phone stands`. Once a record of a kind is in the library, a row she plans shows its estimate with "est." and its source. No engine change is needed.
+
+**Checks.** 863 unit tests (6 new in `tests/content-creation.test.mjs`); the opening inventory walk at 375, 320 and 1280 px now taps the group; pictures in both phone engines.

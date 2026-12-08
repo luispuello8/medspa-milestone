@@ -18,6 +18,19 @@
     ['gear_steamer','Facial steamer','','Facial steamers'],['gear_linens','Linens and covers','linens'],
     ['gear_speaker','Speaker','','Speakers'],['gear_trash','Covered trash can','','Covered trash cans']
   ].map(([id,name,need,kind])=>({sourceRefId:'preset:'+id,name,need,group:'gear',kind:kind || ''}));
+  /* Build 153 (engine 1.8.42): content creation, from ChatGPT's research of 2026-12-08. Each row is optional: it is
+     shown in the Content creation group, and it is on her list (and in Money) only once she says she has it or will get
+     it. Taken off again, it is optional again. Nothing new is saved: a row she keeps is a record like any other, its id
+     keeps the `preset:gear_` form and it is saved under the group 'gear'; the group is read from here. A suite never
+     provides these, and no room task asks for them. `use` is what the row is for, said on its sheet. */
+  const contentRows=[
+    ['gear_camera','Filming phone or camera','Filming cameras','Film a room tour, an introduction or a short service explainer. The phone you have counts.'],
+    ['gear_tripod','Phone tripod','Phone tripods','Holds your phone at the same height so you can film with both hands free.'],
+    ['gear_video_light','Video light','Video lights','Lights a product label or a tabletop demo when the room light is uneven. A ring light you have counts.'],
+    ['gear_phone_mic','Phone microphone','Phone microphones','Records a short explanation or a voiceover close to the phone.'],
+    ['gear_overhead','Overhead phone stand','Overhead phone stands','Films from above for unboxings, product textures or a facial tray.']
+  ].map(([id,name,kind,use])=>({sourceRefId:'preset:'+id,name,need:'',group:'content',kind,use}));
+  const contentRow=id=>contentRows.find(r=>r.sourceRefId===id) || null;
   /* The bed types she can pick on her list, each read from the library's example of that type. */
   const bedType={hydraulic:'MMV-028',mechanical:'MMV-029'};
   /* An estimate for gear on her list is a library record whose price was read on its own page within the last
@@ -82,12 +95,14 @@
   }
   function reconcileInventory(state){
     const base=clean({...state,initialized:true}), records={}, active=new Set();
-    const sources=[...preset,...(state.vision?.openingProducts || []),...(state.vision?.openingDevices || [])];
+    // Build 153: a content creation row is on her list only while she keeps a record of it.
+    const sources=[...preset,...contentRows.filter(r=>base.records[r.sourceRefId]),...(state.vision?.openingProducts || []),...(state.vision?.openingDevices || [])];
     for(const input of sources){
       const seed=cleanItem(input);if(!seed || active.has(seed.id) || base.dismissed_preset_ids.includes(seed.id))continue;
+      if(input.group==='content')seed.group='content';
       active.add(seed.id);
       const saved=base.records[seed.id];
-      records[seed.id]=saved?{...seed,...saved,name:seed.name}:seed;
+      records[seed.id]=saved?{...seed,...saved,name:seed.name,group:seed.group}:seed;
       if(Object.hasOwn(input,'need')){if(input.need)records[seed.id].need=input.need;else delete records[seed.id].need;}
       if(seed.id.startsWith('vision:') && saved){records[seed.id].estPrice=seed.estPrice;if(seed.confirmedPrice!==null && saved.confirmedPrice===null)records[seed.id].confirmedPrice=seed.confirmedPrice;}
     }
@@ -173,7 +188,7 @@
     const catalog=K?.catalog?.records || [];
     const bedEstimate=type=>libraryEstimate(catalog,g.asOf,r=>r.id===bedType[type]);
     for(const item of Object.values(state.records)){
-      const row=preset.find(p=>p.sourceRefId===item.id);
+      const row=preset.find(p=>p.sourceRefId===item.id) || contentRow(item.id);
       if(!row)continue;
       const est=item.id==='preset:gear_bed'?(item.variant?bedEstimate(item.variant):null):row.need?null:libraryEstimate(catalog,g.asOf,r=>r.category===row.kind);
       for(const key of ['source','sourceUrl','checkedOn','estNote'])delete item[key];
@@ -218,14 +233,23 @@
         timingRisk:!!(rehearsal && item.requiredForRehearsal && ['still_need','ordered','arriving_today'].includes(status) && arrival && arrival>rehearsal)};
     });
     const isStaged=i=>i.status==='in_suite' && (i.provided || !suite || !i.suiteId || i.suiteId===suite.id);
-    const groups=['gear','products'].map(group=>{
+    /* Build 153: the content creation rows she has not put on her list. They are shown in the content group, after the
+       rows she has, and in `optional`; `items` stays her list. An optional row is not hers yet: no amount, no place,
+       nothing missing, and no line in Money. The group comes last, so a screen reading the groups by place still
+       finds the room first and her products second; the screen chooses the order it shows them in. */
+    const optional=contentRows.filter(r=>!data.records[r.sourceRefId]).map(r=>({id:r.sourceRefId,sourceRefId:r.sourceRefId,name:r.name,group:'content',use:r.use,
+      optional:true,whereStatus:'',owned:false,confirmedPrice:null,estPrice:null,spot:'',suiteOption:null,covered:false,hasItem:false,onHand:0,neededFor:[],provided:null,
+      status:'optional',place:'Optional',amount:null,evidence:'optional',expiryAlert:false,timingRisk:false}));
+    for(const i of items)if(contentRow(i.id))i.use=contentRow(i.id).use;
+    const groups=['gear','products','content'].map(group=>{
       const rows=items.filter(i=>i.group===group).sort((a,b)=>Number(b.status==='arriving_today')-Number(a.status==='arriving_today'));
+      if(group==='content')rows.push(...optional);
       return {group,items:rows,inSuite:rows.filter(isStaged).length,
-        total:G.tools.cents(rows.reduce((n,i)=>n+(i.amount??0),0)),missing:rows.filter(i=>i.amount===null && !i.covered).length};
+        total:G.tools.cents(rows.reduce((n,i)=>n+(i.amount??0),0)),missing:rows.filter(i=>i.amount===null && !i.covered && !i.optional).length};
     });
     // Build 128: which rows still have no amount, by name, so a screen can say what would complete her estimate.
-    const unpriced=items.filter(i=>i.amount===null && !i.covered).map(i=>({id:i.id,name:i.name,group:i.group}));
-    return {items,groups,unpriced,bedTypes:data.bedTypes || [],suite:suite?{id:suite.id,label:suite.name || 'Space '+(spaces.indexOf(suite)+1)}:null,suiteName:suite?.name || 'my suite',inSuite:items.filter(isStaged).length,
+    const unpriced=items.filter(i=>i.amount===null && !i.covered && !i.optional).map(i=>({id:i.id,name:i.name,group:i.group}));
+    return {items,groups,optional,unpriced,bedTypes:data.bedTypes || [],suite:suite?{id:suite.id,label:suite.name || 'Space '+(spaces.indexOf(suite)+1)}:null,suiteName:suite?.name || 'my suite',inSuite:items.filter(isStaged).length,
       arriving:items.filter(i=>i.status==='arriving_today' && (!i.eta || i.eta===g.asOf)).length,total:G.tools.cents(groups.reduce((n,x)=>n+x.total,0)),missing:groups.reduce((n,x)=>n+x.missing,0),rehearsalDate:rehearsal};
   }
   function syncOpeningInventory(input){
@@ -355,10 +379,13 @@
     syncInventoryRecords(ctx,state){const next=clean(state);if(next)Object.assign(ctx.slice,next);},
     editOpeningItem(ctx,id,patch,on){
       if(!G.isDate(on) || !validId(id) || !ctx.slice.initialized || !patch)return;
-      const old=ctx.slice.records[id];if(!old && !id.startsWith('custom:'))return;
+      // Build 153: an optional content creation row joins her list the first time she says she has it or will get it.
+      const row=contentRow(id), old=ctx.slice.records[id] || (row && !patch.remove?{sourceRefId:id,name:row.name}:undefined);
+      if(!old && !id.startsWith('custom:'))return;
       if(patch.remove){
         if(!old || !['still_need','at_home'].includes(old.whereStatus) || old.paid || old.confirmedPrice!==null)return;
-        if(id.startsWith('preset:') && !ctx.slice.dismissed_preset_ids.includes(id))ctx.slice.dismissed_preset_ids.push(id);
+        // Build 153: a content creation row taken off her list is optional again, so it is never dismissed.
+        if(id.startsWith('preset:') && !contentRow(id) && !ctx.slice.dismissed_preset_ids.includes(id))ctx.slice.dismissed_preset_ids.push(id);
         if(id.startsWith('vision:'))return;
         delete ctx.slice.records[id];return;
       }
