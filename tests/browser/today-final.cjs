@@ -97,11 +97,14 @@ async function layout(browser, width, f, seen) {
     // The card and its controls sit above the fold on a phone.
     if (width <= 375) {
       const nav = await page.locator('.c-nav').boundingBox();
-      for (const sel of ['.tc-pos', '.tc-swap', '.tc-photo', '.tc-actions']) {
+      for (const sel of ['.tc-status', '.tc-swap', '.tc-photo', '.tc-actions']) {
         const box = await page.locator(sel).first().boundingBox();
         assert.ok(box && box.y + box.height <= nav.y + 1, sel + ' is above the bottom tabs');
       }
     }
+    // Build 142: Today shows one card. No count, no dots, no arrows.
+    assert.equal(await page.locator('.tc-deck > article').count(), 1, 'one card');
+    assert.equal(await page.locator('.tc-pos, .tc-dots, .tc-arrow, [data-slide-to]').count(), 0, 'no count, no dots, no arrows');
     // Three rows with real lines.
     const rows = page.locator('.tc-rows .tc-row');
     assert.equal(await rows.count(), 3);
@@ -141,7 +144,6 @@ async function calendar(browser, width, f, seen) {
       await edit.locator('[data-save-today]').click(); }
     await page.waitForTimeout(450);
     assert.equal(await page.locator('.tc-card:not([inert])[data-ref="callback:' + key + '"]').count(), 0, 'the follow-up is off Today');
-    const viewing = await page.text(page.locator('.tc-card:not([inert]) .tc-pos'));
     // She taps its day, and it is still there.
     await page.locator('.fu-week button.current').click();
     const body = page.locator('.td-body');
@@ -182,7 +184,7 @@ async function calendar(browser, width, f, seen) {
     await page.closeSheet();
     // Closing returns her to the card she was on, and nothing reopens by itself.
     assert.equal(await page.locator('.c-layer.is-open').count(), 0);
-    assert.equal((await page.text(page.locator('.tc-card:not([inert]) .tc-pos'))).slice(0, 1), viewing.slice(0, 1), 'the same card position');
+    assert.equal(await page.locator('.tc-deck > article').count(), 1, 'still one card');
     await page.waitForTimeout(500);
     assert.equal(await page.locator('.c-layer.is-open').count(), 0, 'the day sheet does not come back on its own');
     // The answer is in My Decision Log, under Suite B, with its date.

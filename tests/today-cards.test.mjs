@@ -22,36 +22,41 @@ function ruby() {
   return p;
 }
 
-test('Ember fills three cards: a due follow-up, then the delivery expected today, then the best ready work', () => {
+// Build 142: Today shows one card (the founder, December 7: "power of one, we are still showing 3 things here").
+test('Today shows one card, in Ember\'s order: a due follow-up, then the delivery expected today, then the best ready work', () => {
   const g = f.guide(ruby()), d = G.todayCards(g, null);
-  assert.equal(d.cards.length, 3);
-  assert.deepEqual(d.cards.map(c => c.kind), ['callback', 'delivery', 'task']);
-  assert.equal(d.cards[0].targetLabel, 'Suite A');
-  assert.equal(d.cards[1].ref, 'delivery:skincare');
-  assert.equal(d.cards[1].title, 'Circadia');
-  assert.equal(d.cards[1].status, 'expected-today');
-  assert.deepEqual(d.cards.map(c => c.slot), [0, 1, 2]);
-  assert.ok(d.next, 'the next card Ember would show');
+  assert.equal(g.today.size, 1);
+  assert.equal(d.cards.length, 1);
+  assert.deepEqual([d.cards[0].kind, d.cards[0].targetLabel, d.cards[0].slot, d.cards[0].pick], ['callback', 'Suite A', 0, false]);
+  // What follows it is ready behind it, one at a time.
+  assert.deepEqual(g.today.queue.slice(0, 3).map(c => c.kind), ['callback', 'delivery', 'task']);
+  assert.equal(d.next.ref, 'delivery:skincare', 'the next card Ember would show');
+  assert.deepEqual([d.next.title, d.next.status], ['Circadia', 'expected-today']);
+  const second = G.todayCards(g, { on: D, picks: [''], aside: [d.cards[0].ref] });
+  assert.deepEqual([second.cards.length, second.cards[0].ref], [1, 'delivery:skincare']);
+  const third = G.todayCards(g, { on: D, picks: [''], aside: [d.cards[0].ref, 'delivery:skincare'] });
+  assert.deepEqual([third.cards.length, third.cards[0].kind], [1, 'task']);
   assert.deepEqual(g.today.deliveries.expected, ['skincare']);
 });
 
-test('the swap sheet offers the rent task once per suite, and a swap keeps her pick in the same slot', () => {
+test('the swap sheet offers the rent task once per suite, and her pick becomes the one card', () => {
   const g = f.guide(ruby());
   assert.ok(g.today.choices.some(c => c.ref === RENT_B && c.targetLabel === 'Suite B'));
   assert.ok(g.today.choices.some(c => c.ref === 'task:' + RENT + '@s1'));
   const before = G.todayCards(g, null);
-  const after = G.todayCards(g, { on: D, picks: ['', RENT_B, ''], aside: ['delivery:skincare'] });
-  assert.equal(after.cards[1].ref, RENT_B);
-  assert.equal(after.cards[1].pick, true);
-  assert.equal(after.cards[0].ref, before.cards[0].ref, 'the card before it stays');
-  assert.equal(after.cards[2].ref, before.cards[2].ref, 'the card after it stays');
-  assert.ok(!after.cards.some(c => c.ref === 'delivery:skincare'), 'the swapped card does not come straight back');
-  assert.deepEqual(after.saved.picks, ['', RENT_B, '']);
+  const after = G.todayCards(g, { on: D, picks: [RENT_B], aside: [before.cards[0].ref] });
+  assert.deepEqual([after.cards.length, after.cards[0].ref, after.cards[0].pick], [1, RENT_B, true]);
+  assert.notEqual(after.next.ref, before.cards[0].ref, 'the card she swapped away does not come straight back');
+  assert.deepEqual(after.saved.picks, [RENT_B]);
+  // A pick an older build saved for a second or third card is not a pick for the one card.
+  const old = G.todayCards(g, { on: D, picks: ['', RENT_B, ''], aside: [] });
+  assert.deepEqual([old.cards.length, old.cards[0].ref, old.cards[0].pick], [1, before.cards[0].ref, false]);
+  assert.deepEqual(old.saved.picks, ['']);
 });
 
 test('swapping changes only what Today shows: the order, its calendar date, the follow-up, Money and readiness stay', () => {
   const p = ruby(), g = f.guide(p), copy = JSON.stringify(g);
-  G.todayCards(g, { on: D, picks: ['', RENT_B, ''], aside: ['delivery:skincare'] });
+  G.todayCards(g, { on: D, picks: [RENT_B], aside: ['delivery:skincare'] });
   assert.equal(JSON.stringify(g), copy, 'todayCards reads the guide and changes nothing');
   const delivery = g.calendar.events.find(e => e.kind === 'delivery' && e.ref === 'skincare');
   assert.ok(delivery, 'the order is on the calendar');
@@ -62,17 +67,22 @@ test('swapping changes only what Today shows: the order, its calendar date, the 
 
 test('a set-aside card returns the next day; her pick stays until the task is finished', () => {
   const p = ruby(), next = f.guide(p, { asOf: G.addDays(D, 1) });
-  const saved = { on: D, picks: ['', RENT_B, ''], aside: ['delivery:skincare'] };
+  const first = G.todayCards(f.guide(p), null).cards[0].ref;
+  // Set aside today, Ember's first card is back tomorrow.
+  const back = G.todayCards(next, { on: D, picks: [''], aside: [first] });
+  assert.equal(back.cards[0].ref, first);
+  assert.deepEqual(back.saved.aside, []);
+  assert.equal(next.today.queue.find(c => c.ref === 'delivery:skincare').status, 'expected-late', 'the late delivery is still waiting its turn');
+  // Her pick is still the card tomorrow, and leaves once she finishes it.
+  const saved = { on: D, picks: [RENT_B], aside: ['delivery:skincare'] };
   const tomorrow = G.todayCards(next, saved);
-  assert.equal(tomorrow.cards[1].ref, RENT_B, 'her pick is still in slot 2');
-  assert.ok(tomorrow.cards.some(c => c.ref === 'delivery:skincare'), 'the late delivery is back');
-  assert.equal(tomorrow.cards.find(c => c.ref === 'delivery:skincare').status, 'expected-late');
+  assert.deepEqual([tomorrow.cards.length, tomorrow.cards[0].ref, tomorrow.cards[0].pick], [1, RENT_B, true]);
   assert.deepEqual(tomorrow.saved.aside, []);
   const finished = f.guide(G.setStep(p, K, RENT, true, D));
   const after = G.todayCards(finished, saved);
   assert.ok(!after.cards.some(c => c.ref === RENT_B), 'a finished pick leaves Today');
-  assert.equal(after.cards.length, 3, 'Ember fills the empty slot');
-  assert.equal(after.saved.picks[1], '');
+  assert.deepEqual([after.cards.length, after.cards[0].pick], [1, false], 'Ember fills the card again');
+  assert.equal(after.saved.picks[0], '');
 });
 
 test('marking the order received takes it off Today and off the calendar', () => {
@@ -94,11 +104,13 @@ test('a founder with one task left sees one card and nothing to swap it for', ()
   assert.equal(d.next, null);
 });
 
-test('a pick that no longer resolves is dropped and Ember fills the slot', () => {
-  const g = f.guide(ruby()), d = G.todayCards(g, { on: D, picks: ['task:step:nothing-here', 'garbage', 7], aside: 'x' });
-  assert.equal(d.cards.length, 3);
-  assert.ok(d.cards.every(c => !c.pick));
-  assert.deepEqual(d.saved.picks, ['', '', '']);
+test('a pick that no longer resolves is dropped and Ember fills the card', () => {
+  const g = f.guide(ruby());
+  for (const picks of [['task:step:nothing-here'], ['garbage', RENT_B], [7], 'x', null]) {
+    const d = G.todayCards(g, { on: D, picks: picks, aside: 'x' });
+    assert.deepEqual([d.cards.length, d.cards[0].pick], [1, false], JSON.stringify(picks));
+    assert.deepEqual(d.saved.picks, ['']);
+  }
 });
 
 // Build 121: the final Today layout (the founder's picture and calendar addendum, December 7).
@@ -153,7 +165,9 @@ test('Flexible this week: a step she put on this week with no date of its own', 
 });
 
 test('Ember says one sentence about the card she is looking at, with no em dash', () => {
-  const g = f.guide(ruby()), cards = G.todayCards(g, null).cards;
+  // Ember's sentence is about whichever card is showing: here each of the first three in her order.
+  const g = f.guide(ruby()), cards = g.today.queue;
+  assert.equal(G.todayEmber(g, G.todayCards(g, null).cards[0]).text, G.todayEmber(g, cards.find(c => c.kind === 'callback')).text);
   const delivery = G.todayEmber(g, cards.find(c => c.kind === 'delivery'));
   assert.equal(delivery.text, 'Check the lot dates when you unbox your Circadia order.');
   const callback = G.todayEmber(g, cards.find(c => c.kind === 'callback'));
@@ -163,7 +177,7 @@ test('Ember says one sentence about the card she is looking at, with no em dash'
   for (const s of [delivery, callback, task]) assert.ok(!/—/.test(s.text));
   assert.deepEqual(G.todayEmber(g, null), { text: '', date: '' });
   const late = f.guide(ruby(), { asOf: G.addDays(D, 2) });
-  const lateCard = G.todayCards(late, null).cards.find(c => c.kind === 'delivery');
+  const lateCard = late.today.queue.find(c => c.kind === 'delivery');
   assert.match(G.todayEmber(late, lateCard).text, /was expected \{date\}/);
   assert.equal(G.todayEmber(late, lateCard).date, D);
 });

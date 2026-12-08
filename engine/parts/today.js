@@ -8,7 +8,7 @@
        choices     every ready milestone she could pick instead, Ember's order first (the swap sheet)
        deliveries  { expected, ordered, received, coming }: purchases she ordered and is waiting on, the ones whose date
                    has come (expected today or late), and the ones she marked received
-       size        how many cards Today shows (3)
+       size        how many cards Today shows (1 since 1.8.36: one thing at a time; it was 3)
        shortcuts   the three rows under the cards (Build 121), each with the facts for its one line and `text`,
                    the line itself ('' when the screen should use its own default):
                      inventory  { ordered, due, received, text }       purchases on their way
@@ -21,11 +21,12 @@
 
    Functions
      G.todayCards(guide, saved) -> { cards, next, saved }
-       `saved` is her device preference (never part of the plan): { on, picks: [ref, ref, ref], aside: [ref] }.
+       `saved` is her device preference (never part of the plan): { on, picks: [ref], aside: [ref] }. One pick per
+       card Today shows (`size`); picks an older build saved for a second and third card are ignored.
        picks    the card she chose for a slot. It stays until she finishes it, swaps it, or it stops being
                 actionable; then Ember fills that slot again.
        aside    cards she swapped away today; Ember does not bring them straight back. Cleared the next day.
-       Returns the three cards (each with `slot` and `pick`), the next card Ember would show, and `saved`
+       Returns the cards Today shows (`size` of them, each with `slot` and `pick`), the next card Ember would show, and `saved`
        cleaned of anything that no longer resolves.
      G.todayCard(guide, ref) -> the card for a ref from the queue or the choices, or null.
      G.todayAgenda(guide, from, to) -> { from, to, days[], flexible[], count }: the calendar strip's day sheet.
@@ -67,7 +68,9 @@
 })(typeof globalThis === 'object' ? globalThis : this, function (G) {
   'use strict';
 
-  const SIZE = 3;
+  /* One card (1.8.36, Build 142). The founder, December 7: "power of one, we are still showing 3 things here".
+     Today shows the one thing to do now: her pick, or Ember's first. Everything else is one tap away in Edit Today. */
+  const SIZE = 1;
   const SUITE_TASKS = ['step:space-included'];
   const live = i => i && (i.state === 'open' || i.state === 'waiting');
 

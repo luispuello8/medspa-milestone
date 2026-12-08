@@ -358,4 +358,6 @@ html[data-tab=today],html[data-tab=today] body{background:#FAF5F0}
 .tc-ember-note summary:focus-visible {outline:2px solid #854358;outline-offset:2px;border-radius:4px}
 .th-home .tc-ember-note p {margin:0 0 6px 26px;max-width:53ch;color:inherit;font:inherit;overflow-wrap:anywhere}
 .th-home .tc-card:has(>.tc-ember-note) {padding-bottom:4px}
+.tc-done {display:grid;grid-template-columns:20px minmax(0,1fr) auto;column-gap:8px;row-gap:2px}
+.tc-done small {grid-column:2 / -1}
 .tc-done small {display:block;flex-basis:100%;font-size:13px}

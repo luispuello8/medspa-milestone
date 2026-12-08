@@ -95,7 +95,10 @@
   }
   ui.actions.dismissInstall=()=>{ui.host.keep('install:dismissed',true);ui.host.refresh()};
   /* Today's cards (Build 120, the founder's approved card-swap design, December 7). The engine ranks them
-     (G.todayCards in engine/parts/today.js); this draws one at a time. Her own pick for a slot is kept on this device
+     (G.todayCards in engine/parts/today.js); this draws one at a time. Since Build 142 the engine gives Today one card
+     (g.today.size is 1, the founder's "power of one"), so there is no count, no dots and no slot tabs: the card is
+     Ember's recommendation or her own pick, and Edit Today chooses another. The deck code below only wakes up if
+     size is ever more than 1. Her own pick for a slot is kept on this device
      ('today:cards'), never in her plan: swapping changes only which card she sees. The task, its follow-ups, the
      purchase and its date, Money and readiness stay as they are. */
   const CARDS='today:cards';
@@ -132,6 +135,8 @@
     return {cards,saved:model,next:ranked.find(c=>!used.has(identity(c)))};
   }
   ui.todaySlot=(g,id)=>deck(g).cards.find(c=>c.kind==='task' && c.id===id)?.slot;
+  // One card needs no number: "In Today". A number only helps when there is more than one card to tell apart.
+  ui.todayLabel=(g,slot)=>'In Today'+(g.today.size>1?' · Card '+(slot+1):'');
 
   const STATUS={timing:'Timing check','expected-today':'Expected today','follow-up':'Follow up',overdue:'Overdue','this-week':'This week',waiting:'Waiting',recommended:'Ember’s pick'};
   const statusOf=c=>c.pick?'Your pick':c.status==='expected-late'?'Expected '+ui.host.fmt(c.date,'short'):STATUS[c.status]||'';
@@ -162,11 +167,11 @@
       const swap=ui.host.canWrite() && canEdit?'<button type="button" class="tc-swap" data-cx="todaySwap" data-id="'+c.slot+'">'+ICON.swap+' Edit Today</button>':'';
       const done=flash?'<p class="tc-done" role="status"><span aria-hidden="true">✓</span> '+esc(flash.label)+' <button type="button" data-cx="todayUndo">Undo</button>'+(flash.away?' <small>'+esc(awayText(flash.away))+'</small>':'')+'</p>':'';
       return '<article class="tc-card fl-card fl-hero"'+(index===at?'':' inert aria-hidden="true"')+' data-ref="'+esc(c.ref)+'" data-slot="'+c.slot+'">'+
-        '<header><span class="tc-pos">'+(index+1)+' of '+n+'</span>'+(n>1?'<span class="tc-dots">'+cards.map((x,i)=>'<button type="button" data-slide-to="'+i+'" aria-label="Card '+(i+1)+' of '+n+'" aria-pressed="'+(x.slot===c.slot)+'"><i></i></button>').join('')+'</span>':'')+(status?'<span class="tc-status'+(c.pick?' is-pick':'')+'">'+esc(status)+'</span>':'')+swap+'</header>'+
+        '<header>'+(n>1?'<span class="tc-pos">'+(index+1)+' of '+n+'</span><span class="tc-dots">'+cards.map((x,i)=>'<button type="button" data-slide-to="'+i+'" aria-label="Card '+(i+1)+' of '+n+'" aria-pressed="'+(x.slot===c.slot)+'"><i></i></button>').join('')+'</span>':'')+(status?'<span class="tc-status'+(c.pick?' is-pick':'')+'">'+esc(status)+'</span>':'')+swap+'</header>'+
         '<div class="tc-body"><div class="tc-text"><h2>'+esc(titleOf(c))+'</h2><p>'+esc([subOf(c,g),!c.pick && c.status!=='recommended'?statusOf(c):''].filter(Boolean).join(' · '))+'</p></div>'+photoOf(c)+'</div>'+
         '<div class="tc-actions">'+actionsOf(c)+'</div>'+(c.kind==='callback'?'<details class="th-follow-options"><summary>More follow-up options</summary>'+ui.button('Followed up · Check back Monday','callbackNudge',c.key)+'<button type="button" class="wd-button" data-act="week-item" data-v="'+esc(c.id)+'">Open task</button></details>':'')+done+emberNote(g,c)+'</article>';
     }).join('');
-    return '<section class="tc-deck" tabindex="0" aria-label="Today’s tasks">'+slides+'</section>';
+    return '<section class="tc-deck"'+(n>1?' tabindex="0" aria-label="Today’s tasks"':' aria-label="Today’s task"')+'>'+slides+'</section>';
   }
   const EMBER='<img src="/images/ember/thoughtful.webp" alt="">';
   const said=(text,date)=>String(text||'').replace('{date}',()=>ui.date(date));
@@ -373,9 +378,9 @@
       const options=shown.map(c=>{
         const other=draft.findIndex((x,i)=>x && i!==s && identity(x)===identity(c));
         const name=[titleOf(c),c.targetLabel].filter(Boolean).join(' · ');
-        return '<button type="button" class="le-option" data-pick="'+esc(c.ref)+'" aria-pressed="'+(active?.ref===c.ref)+'"'+(other>=0?' disabled':'')+'><span>'+esc(name)+'</span><small>'+esc(other>=0?'In Today · Card '+(other+1):c.id==='step:space-included'?'Updates Inventory and Money':c.chapterLabel)+'</small></button>';
+        return '<button type="button" class="le-option" data-pick="'+esc(c.ref)+'" aria-pressed="'+(active?.ref===c.ref)+'"'+(other>=0?' disabled':'')+'><span>'+esc(name)+'</span><small>'+esc(other>=0?ui.todayLabel(g,other):c.id==='step:space-included'?'Updates Inventory and Money':c.chapterLabel)+'</small></button>';
       }).join('');
-      region.innerHTML='<div class="le-slots" role="group" aria-label="Today slots">'+slotTabs+'</div><p class="le-current">Card '+(s+1)+' now: <strong>'+esc(current?titleOf(current):'Empty')+'</strong></p><div class="le-filters" role="group" aria-label="Milestones">'+filterTabs+'</div><div class="le-options">'+(options||'<p>No ready tasks in this milestone.</p>')+'</div><footer><button type="button" class="cx-button primary wide" data-save-today'+(changed().length?'':' disabled')+'>Save Today</button></footer>';
+      region.innerHTML=(draft.length>1?'<div class="le-slots" role="group" aria-label="Today slots">'+slotTabs+'</div>':'')+'<p class="le-current">'+(draft.length>1?'Card '+(s+1)+' now':'On Today now')+': <strong>'+esc(current?titleOf(current):'Empty')+'</strong></p><div class="le-filters" role="group" aria-label="Milestones">'+filterTabs+'</div><div class="le-options">'+(options||'<p>No ready tasks in this milestone.</p>')+'</div><footer><button type="button" class="cx-button primary wide" data-save-today'+(changed().length?'':' disabled')+'>Save Today</button></footer>';
     }
     function selectSlot(i){s=i;filter=chapters[draft[i]?.chapter]?draft[i].chapter:'all';draw();}
     selectSlot(s);
@@ -440,13 +445,13 @@
     const card=ui.G.todayCard(g,ref);
     const on=deck(g).cards.find(c=>identity(c)===identity(card));
     if(!on && !ready(g,card))return '';
-    return on?'<button type="button" class="wd-button" disabled>In Today · Card '+(on.slot+1)+'</button>':'<button type="button" class="wd-button" data-cx="todayAdd" data-id="'+esc(ref)+'">Add to Today</button>';
+    return on?'<button type="button" class="wd-button" disabled>'+ui.todayLabel(g,on.slot)+'</button>':'<button type="button" class="wd-button" data-cx="todayAdd" data-id="'+esc(ref)+'">Add to Today</button>';
   };
   ui.actions.todayAdd=ref=>{
     const g=ui.guide(), d=deck(g), c=ui.G.todayCard(g,ref);
     if(!c||!ui.host.canWrite()||!ready(g,c)||d.cards.some(x=>identity(x)===identity(c)))return;
-    const done=slot=>{const label=(c.targetLabel||c.title);ui.host.toast?.(label+' is on Today, card '+(slot+1)+'.');ui.host.refresh();};
-    if(d.cards.length<g.today.size){const slot=d.saved.order.findIndex(r=>!r);saveSlots(g,d,new Map([[slot,c]]));return done(slot);}
+    const done=slot=>{const label=(c.targetLabel||c.title);ui.host.toast?.(label+' is on Today'+(g.today.size>1?', card '+(slot+1):'')+'.');ui.host.refresh();};
+    if(g.today.size===1 || d.cards.length<g.today.size){const slot=g.today.size===1?0:d.saved.order.findIndex(r=>!r);saveSlots(g,d,new Map([[slot,c]]));return done(slot);}
     const sheet=ui.sheet('Add to Today','<p class="tc-sub">Replace which card?</p><div class="tc-options">'+d.cards.map(x=>
       '<button type="button" class="tc-option" data-slot="'+x.slot+'">'+photoOf(x)+'<span><strong>'+esc((x.slot+1)+'. '+titleOf(x))+'</strong><small>'+esc([x.chapterLabel,x.targetLabel].filter(Boolean).join(' · '))+'</small></span><span aria-hidden="true">›</span></button>').join('')+'</div>');
     sheet.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{

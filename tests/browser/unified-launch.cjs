@@ -53,17 +53,17 @@ async function run(){
       const refs=()=>page.evaluate(()=>JSON.parse(MMCompanionHost.recall('today:cards')));
       const before=await refs();
       await capture(page,width,'today');
-      // Two staged choices save together. Closing discards both and Undo restores both after reload.
+      // Build 142: Today shows one card, so Edit Today has no slot tabs. A staged choice is kept only on Save Today.
+      // Closing discards it and Undo restores the card after reload.
+      assert.equal(before.order.length,1);
+      assert.equal(await page.locator('.tc-deck > article').count(),1);
+      assert.equal(await page.locator('.tc-pos, .tc-dots, .tc-arrow, [data-slide-to]').count(),0);
       async function editTwo(){
         await page.locator('.tc-card:not([inert]) [data-cx=todaySwap]').click();
-        await top().locator('[data-edit-slot="1"]').click();
-        await top().locator('[data-edit-filter=space]').click();
-        await top().locator('[data-pick*="step:space-included"]').first().click();
-        await top().locator('[data-edit-slot="2"]').click();
+        assert.equal(await top().locator('[data-edit-slot]').count(),0);
         assert.equal(await top().locator('[data-edit-filter]').count(),5);
         await top().locator('[data-edit-filter=space]').click();
-        assert.equal(await top().locator('[data-pick*="step:space-included"]').first().isDisabled(),true);
-        await top().locator('[data-pick]:enabled[aria-pressed=false]').first().click();
+        await top().locator('[data-pick*="step:space-included"]').first().click();
         assert.deepEqual(await refs(),before);
       }
       await editTwo();
@@ -74,16 +74,15 @@ async function run(){
       await top().locator('[data-save-today]').click();
       await page.locator('.le-editor').waitFor({state:'detached'});
       const both=await refs();
-      assert.equal(both.order[0],before.order[0]);
-      assert.notEqual(both.order[1],before.order[1]);
-      assert.notEqual(both.order[2],before.order[2]);
+      assert.equal(both.order.length,1);
+      assert.notEqual(both.order[0],before.order[0]);
+      assert.match(both.picks[0],/space-included/);
       await page.reload();
       await nav('today');
       assert.deepEqual(await refs(),both);
       await page.getByRole('button',{name:'Undo',exact:true}).click();
       assert.deepEqual(await refs(),before);
       await page.locator('.tc-card:not([inert]) [data-cx=todaySwap]').click();
-      await top().locator('[data-edit-slot="1"]').click();
       await top().locator('[data-edit-filter="space"]').click();
       await capture(page,width,'edit-today');
       await top().locator('[data-pick*="step:space-included"]').first().click();
@@ -91,9 +90,8 @@ async function run(){
       await top().locator('[data-save-today]').click();
       await page.locator('.le-editor').waitFor({state:'detached'});
       const after=await refs();
-      assert.equal(after.order[0],before.order[0]);assert.equal(after.order[2],before.order[2]);
-      assert.match(after.picks[1],/space-included/);
-      await page.locator('.tc-card:not([inert]) [data-slide-to="1"]').click();
+      assert.equal(after.order.length,1);
+      assert.match(after.picks[0],/space-included/);
       await page.locator('.tc-card:not([inert]) .tc-actions button').first().click();
       const bed=top().locator('[data-rent-suite] input[value=chair]');
       await bed.locator('..').click();

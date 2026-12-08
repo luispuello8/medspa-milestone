@@ -16,6 +16,35 @@
   },
   "builds": [
     {
+      "build": 142,
+      "date": "2026-12-07",
+      "by": "Claude",
+      "title": "Today shows one thing",
+      "review": "founder",
+      "engine": "1.8.36",
+      "guide": "2026-12-07.guide.39",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Today shows one card: the step Ember recommends, or the one you picked. The \"1 of 3\" count, the dots and the swipe between three cards are gone.",
+        "Edit Today chooses a different step for that one card. It opens on what is on Today now, with no card tabs to pick from first.",
+        "Add to Today on a step in My Milestone is one tap. The step takes the place of the card, with Undo, and nothing asks which card to replace.",
+        "A step that is on Today reads \"In Today\" in My Milestone, with no card number.",
+        "The note under Undo sits on its own line, so the confirmation is easy to read.",
+        "Published together with Build 141 (ChatGPT): Today on warm linen, with the new typefaces, the three shortcuts on one sheet and a ring on your launch day in the week strip."
+      ],
+      "known": [
+        "A step you swap away is set aside for the rest of the day. It stays on its calendar day, in View week and in My Milestone, and Ember offers it again tomorrow.",
+        "A delivery expected today or a follow-up due today shows as the card only when it is first in line. Otherwise it is on its day in the week strip and in View week.",
+        "Lu's acceptance walk is 24 of 26, the same two follow-up items as on Builds 134 to 141."
+      ],
+      "toTest": [
+        "Open Today: one card, with Recommended and Edit Today at the top. No count, no dots, nothing to swipe to.",
+        "Tap Edit Today, choose another step, Save Today: the card changes and says Your pick. Tap Undo: the first card is back.",
+        "Reload the page: your pick is still the card.",
+        "In My Milestone open a step, Task options, Add to Today: back on Today that step is the card."
+      ]
+    },
+    {
       "build": 141,
       "date": "2026-12-07",
       "by": "ChatGPT",

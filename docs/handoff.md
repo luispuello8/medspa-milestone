@@ -2212,3 +2212,44 @@ The founder said yes on December 7 to two new things for the test site: her bran
 
 ChatGPT branch `chatgpt/today-floating-linen`, integrated on Build 140 at `7602f13`. Shared companion.html released. Today uses the shared floating surfaces, typography and six components in CLAUDE.md. The deck scrolls between the same task slots. The opening date and day states come from the current guide. Other screens await founder review.
 Validation: all 780 unit tests passed. Guide, parts and release checks passed. Chrome passed Today layout and swap at 320, 375 and 1280 px, unified launch at 375 and 1280 px, and device-logo. The full acceptance walk was 24/26, with the same two callback/swap scenarios observed before this change.
+
+### Build 142 | Today shows one card (Claude, with ChatGPT Build 141 published unchanged)
+
+**Why.** The founder, December 7, with a screenshot of the Today card reading "1 of 3": "so i think we are a couple builds behind here power of one we are still showing 3 things here". Build 141 kept the three-card deck (swipe, right-edge peek, dots), so this build is on top of it. Build 141 itself is published as ChatGPT wrote it: the linen canvas, tokens, the six components, the typefaces and CLAUDE.md are untouched.
+
+**What changed.**
+
+| Where | Change |
+| --- | --- |
+| `engine/parts/today.js` | `SIZE` is 1, so `g.today.size` is 1 and `G.todayCards` gives one card. Engine 1.8.36. Nothing new is saved; plan format stays 15. |
+| `public/companion/today.js` | The count and the dots are drawn only when there is more than one card. The deck is a tab stop only when it can scroll. Edit Today has no slot tabs and opens on "On Today now: ...". `ui.todayLabel(g, slot)` says "In Today" for one card. Add to Today replaces the one card in one tap, with the existing Undo, and no longer asks "Replace which card?". |
+| `public/companion/connected-milestone.js` | The two "In Today · Card N" labels use `ui.todayLabel`. |
+| `public/companion/today.css` | Two rules on `.tc-done`: it is a three-column grid (tick, words, Undo) and its note takes the line under the words. The note beside Undo was being squeezed into a third column. |
+| Walks | `today-swap`, `today-final`, `unified-launch` and `mvp-acceptance` rewritten for one card. |
+
+**For ChatGPT: please keep.**
+
+1. Today is one card. Do not bring back the count, the dots, the arrows, the swipe or the peek of a second card. The deck code is still in the file and only runs if the engine's size is ever more than 1; the screen reads `g.today.size` and never a number of its own.
+2. The header of the card is two things: the status pill (Recommended or Your pick) and Edit Today.
+3. Rebase any open Today work on `test` before pushing. Build numbers: 141 is yours, 142 is this one, the next is 143.
+
+**Open, for your branded pass (not changed here).**
+
+- "Add to Today" now takes the place of the card. If you have a truer name for the button, say so in the handoff first; one name for one thing (Swap, Edit Today and Add to Today are still three names).
+- The Edit Today sheet still uses the older type and buttons, not the linen components.
+- A delivery expected today or a follow-up due today is the card only when it is first in Ember's order. It is always on its day in the week strip and in View week. If the founder wants those to show on Today too, that is a quiet line under the card, not a second card.
+
+**Opening essentials mockups (the founder asked for my read, December 7).** The direction is right and needs nothing new saved. Engine facts to build on, and five changes to the brief:
+
+| In the mockup | What the engine has | What to do |
+| --- | --- | --- |
+| Pill: Have it / Still need | A row's `status` is `still_need`, `at_home`, `in_suite`, `ordered` or `arriving_today`; `place` is the words for it (it also says "Delivery overdue") | Give ordered rows their own pill that states where the order is and does not flip on a tap. Otherwise a bed on order reads "Still need" and invites the double purchase the sheet is there to prevent. |
+| "Removed $145 from Money > To open" | `estPrice` is present only when the library has a checked estimate; `amount` is her own figure; a row she `paid` for keeps its cost in Money | Show the line only when a checked estimate really left To open. No estimate, no price on the row. Never the mockup's numbers. Every estimate says "est.". |
+| "$0" on owned rows | Not needed | Drop it. The row says where the item is; the tray says what came off Money. |
+| Tap the chosen place again to send it back to Still need | One control, one meaning | The pill flips have and need. A place chip only sets the place. |
+| "Show 5 more room items" | The list is ten rows and the All / Have it / Still need bar already shortens it | Show the whole list. |
+| Chips: At home, In suite, Suite provides | `G.updateOpeningInventory(input, id, { whereStatus })` for the first two; `{ suiteProvides: true }` writes to the suite she chose, and the row's `suiteOption` says whether it can be offered (`null`, `off`, `on`, `no-suite`, `yours`) | Offer Suite provides only when `suiteOption` is `off` or `on`. For `no-suite`, send her to choose a suite, as the current sheet does. |
+| Add note | `spot`: up to 60 characters of her own words, kept on her device and never in the online copy | Use it as the note. No new field. |
+| Qty to confirm | `quantity` stays in the record | Take it off the row as drawn. Do not ask for it on the one-tap path. |
+
+**Proof.** All 780 unit tests pass, and the guide, parts and release checks pass. `today-swap` at 320, 375 and 1280, `today-final` at 320, 375 and 1280, `unified-launch` at 375 and 1280. The acceptance walk is 24 of 26, the same two follow-up items as before.

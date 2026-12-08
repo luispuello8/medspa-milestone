@@ -52,7 +52,7 @@
   function stepCard(g,item,cta){
     const slot=ui.todaySlot(g,item.id), why=item.whyFirst||item.why||'';
     const label=item.state==='waiting'?'Waiting on a reply':item.waitsOn?.length?'Coming up':'Your next step';
-    const meta=[kind[item.kind],mins(item),item.followUp||item.state==='waiting'?helper(item,g,{}):'',slot===undefined?'':'In Today · Card '+(slot+1)].filter(Boolean).join(' · ');
+    const meta=[kind[item.kind],mins(item),item.followUp||item.state==='waiting'?helper(item,g,{}):'',slot===undefined?'':ui.todayLabel(g,slot)].filter(Boolean).join(' · ');
     return '<section class="le-next mt-step" aria-label="'+label+'"><p class="mt-kicker">'+label+'</p><h2>'+esc(item.title)+'</h2>'+
       (item.how?'<p class="mt-lead">'+esc(item.how)+'</p>':'')+
       (why && why!==item.how?'<p class="mt-why"><b>'+(item.whyFirst && item.whyFirst!==item.why?'Why now':'Why it matters')+'</b> '+esc(why)+'</p>':'')+
@@ -67,7 +67,7 @@
     const now=byId.get(ch.now?.step);
     const rows=part=>(steps[part]||[]).filter(r=>r.id!==now?.id && byId.has(r.id));
     const group=(label,part,note)=>{const set=rows(part);return set.length?'<div class="mt-group mt-'+part+'">'+sub(label)+set.map(r=>stepRow(byId.get(r.id),note(r,byId.get(r.id)))).join('')+'</div>':''};
-    const slotOf=item=>{const slot=ui.todaySlot(g,item.id);return slot===undefined?'':'In Today · Card '+(slot+1)};
+    const slotOf=item=>{const slot=ui.todaySlot(g,item.id);return slot===undefined?'':ui.todayLabel(g,slot)};
     const done=rows('done');
     return '<section class="cx-card cx-list mt-chapter"><div class="mt-top"><button type="button" class="cx-back" data-cx="tile" data-id="">← All milestones</button>'+focusControl(g,tile.id)+'</div>'+
       '<header class="mt-head"><p class="mt-kicker">Milestone '+esc(ch.n||'')+'</p><h1>'+esc(tile.label)+'</h1>'+

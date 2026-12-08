@@ -73,8 +73,11 @@ function founder(f) {
     if (await tab.getAttribute('aria-pressed') !== 'true') await tab.click();
   };
   const cardRef = () => page.locator('.tc-card:not([inert])').getAttribute('data-ref');
-  const slotOf = async () => Number((await text(page.locator('.tc-card:not([inert]) .tc-pos'))).split(' ')[0]);
-  const toSlot = async n => { await page.locator('.tc-card:not([inert]) [data-slide-to="' + (n - 1) + '"]').click(); };
+  // Build 142: Today shows one card. No count, no dots, no arrows.
+  const oneCard = async () => {
+    assert.equal(await page.locator('.tc-deck > article').count(), 1, 'Today shows one card');
+    assert.equal(await page.locator('.tc-pos, .tc-dots, .tc-arrow, [data-slide-to]').count(), 0, 'no count, no dots, no arrows');
+  };
   const amounts = guide => Object.fromEntries(Object.entries(guide.money.expenses).map(([k, v]) => [k, v.amount]));
   const openSuite = async id => {
     await nav('milestone');
@@ -159,11 +162,11 @@ function founder(f) {
     });
 
     // ---------------------------------------------------------------- 2. Swap the callback card
-    let picked = '', slot = 0;
+    let picked = '';
     await check(2, 'Swap the callback card for another milestone', async () => {
       await today();
-      for (let n = 1; n <= 3; n++) { await toSlot(n); if ((await cardRef() || '').startsWith('callback:')) { slot = n; break; } }
-      assert.ok(slot, 'the callback is one of Today\'s cards');
+      await oneCard();
+      assert.ok((await cardRef() || '').startsWith('callback:'), 'the callback is the card on Today');
       await shot('2-today-callback');
       await editToday();
       const options = page.locator('.c-layer.is-open [data-pick]:not([disabled])');
@@ -173,13 +176,13 @@ function founder(f) {
       assert.ok(picked, 'a milestone is offered');
       await pickToday(picked);
       assert.equal(await cardRef(), picked);
-      return 'Card ' + slot + ' now shows ' + (await text(page.locator('.tc-card:not([inert]) h2, .tc-card:not([inert]) h3').first()));
+      return 'Today now shows ' + (await text(page.locator('.tc-card:not([inert]) h2, .tc-card:not([inert]) h3').first()));
     });
     await check(2, 'After a reload the chosen card stays put', async () => {
       await page.reload();
-      await today(); await toSlot(slot);
+      await today(); await oneCard();
       assert.equal(await cardRef(), picked);
-      return 'Same card in slot ' + slot;
+      return 'Same card after the reload';
     });
     await check(2, 'The callback is still in View week', async () => {
       await page.locator('[data-cx=todayWeek]').click();
@@ -192,19 +195,17 @@ function founder(f) {
     });
     await check(2, 'Undo on a fresh swap', async () => {
       await today();
-      const other = slot === 1 ? 2 : 1;
-      await toSlot(other);
       const before = await cardRef();
       await editToday();
       const options = page.locator('.c-layer.is-open [data-pick]:not([disabled])');
       const refs = await options.evaluateAll(els => els.map(e => e.dataset.pick));
-      const pick = refs.find(r => r !== before && r !== picked && !/^callback:/.test(r)) || refs[0];
+      const pick = refs.find(r => r !== before && !/^callback:/.test(r)) || refs[0];
       await pickToday(pick);
       assert.equal(await cardRef(), pick);
       await page.locator('.tc-card:not([inert]) [data-cx=todayUndo]').click();
       await page.waitForTimeout(400);
       assert.equal(await cardRef(), before);
-      return 'Undo put the first card back in slot ' + other;
+      return 'Undo put her card back';
     });
 
     // ---------------------------------------------------------------- 3. Choose Suite B
@@ -359,7 +360,7 @@ function founder(f) {
       return 'Today, Services, My Menu, Money, My Milestone';
     });
     await check(5, 'Clearance above the five-tab bar', async () => {
-      await today(); await toSlot(1);
+      await today(); await oneCard();
       const box = await page.locator('.tc-card:not([inert]) .tc-actions').first().boundingBox(), bar = await page.locator('.c-nav').boundingBox();
       assert.ok(box && bar && box.y + box.height <= bar.y + 1, 'Today\'s card actions sit above the tabs');
       const seen = [];
