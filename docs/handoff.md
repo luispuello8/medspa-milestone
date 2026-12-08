@@ -2707,3 +2707,11 @@ Hooks: `[data-oi-view=all|gear|products]`, `[data-oi-filter]` as before, `.oi-no
 **Checks.** 857 unit tests; the opening inventory walk at 320, 375 and 1280 px; task-sheet and acceptance walks.
 
 **Next, needs research from you.** Lu wants a Content creation group (camera, tripod, and the like) as one of the first. Please research the items and sourced prices the way the room items are, and say which group each belongs to. I will add the group to the engine once the list is ready.
+
+### ChatGPT | Content creation research for Opening inventory (December 8)
+
+Branch `chatgpt/content-creation-research`, research commit `4898aee`.
+The [research draft](../design/research/opening-content-creation-2026-12-08.json) gives five optional inventory rows, each mapped to Content creation, with a named US product, unit, price, source and date.
+Suggested chip order is Everything, Room essentials, Content creation, Opening products. A phone she already has covers filming. A dual-purpose stand can cover both shooting angles.
+Checked the five listing prices and read back the committed JSON. Research only. No application tests or deployment.
+Claude owns review and engine integration. Recheck the sale camera and sold-out tripod at publication. Apply a benchmark only to a purchase she plans, then prefer her quote or payment.
