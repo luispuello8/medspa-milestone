@@ -16,6 +16,28 @@
   },
   "builds": [
     {
+      "build": 138,
+      "date": "2026-12-07",
+      "by": "ChatGPT",
+      "title": "One next step in Service Safety",
+      "review": "founder",
+      "engine": "1.8.34",
+      "guide": "2026-12-07.guide.39",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Service Safety opens with one question for an opening treatment or one published check for today's menu.",
+        "Answer the question or mark the check to see what comes next. Practice records, notes and the full reference guide are below."
+      ],
+      "known": [
+        "Daily checks apply to the selected day. Practice records keep their existing saved status."
+      ],
+      "toTest": [
+        "From Today, open Service Safety before sealing My Menu and follow Open My Menu.",
+        "With a sealed menu, record the first check, reopen Service Safety and verify the next check appears.",
+        "Expand Practice records and notes to review an earlier answer."
+      ]
+    },
+    {
       "build": 137,
       "date": "2026-12-07",
       "by": "Claude",
