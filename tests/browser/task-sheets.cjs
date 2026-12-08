@@ -103,7 +103,8 @@ function founder(f) {
           const current = async () => (await task(id)).views[s.target];
           const view = await current();
           assert.equal(await layer.locator('[data-own-row]').count(), view.rows.length);
-          assert.ok((await layer.innerText()).includes(view.count));
+          // The count is a label over the list, set in capitals by the style, so the words are compared in any case.
+          assert.ok((await layer.innerText()).toLowerCase().includes(view.count.toLowerCase()), 'the count is over the list');
           assert.equal(await layer.locator('footer .primary').innerText(), s.primary.label);
           const r = view.rows.find(r => r.tap && !r.on) || view.rows.find(r => r.tap);
           if (r) {

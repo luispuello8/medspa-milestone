@@ -5091,7 +5091,8 @@
                    she ticks a check in it. Elsewhere suites is [] and target ''
      views         { <space id or ''>: view }
        count       the line over the list: "Room essentials · 3 of 9 yours";  on, of: the same two numbers
-       rows        [{ id, name, sub, on, tap, locked, tray }]
+       rows        [{ id, name, group, sub, on, tap, locked, tray }]
+                     group   'gear' or 'products' on her opening list (since 1.8.41, for the screen's picture); not on checks or the tour
                      sub     the one line under the name: where it is, "$139 est.", "Arriving this week"
                      on      which label the pill shows
                      tap     false when the pill cannot change here; `locked` then says why ("On order",
@@ -5099,7 +5100,7 @@
                      tray    null, or { fields, said }: what the row asks once she has said yes
                                have     place (pills: At home, In suite, and Suite provides where the suite she chose
                                         can provide it) and spot (a note, max 60, on her device)
-                               order    arrive (pills: This week, Next week, Not sure yet; each option carries its
+                               order    arrive (pills: This week, Next week, Not sure yet, Pick date; each option carries its
                                         `date`) and paid (an amount, folded)
                                receive  how (pills: As ordered, Damaged or short) and note (shown `when` how is
                                         'problem')
@@ -5880,11 +5881,13 @@
     const haveRow = (it, o) => {
       const provided = !!it.provided, ordered = !provided && ON_ORDER.indexOf(it.whereStatus) >= 0, arrived = !!it.receivedOn, on = !!it.hasItem;
       const opt = t.obj(it.suiteOption), suite = provided ? t.obj(it.provided).label || copy.placeSuite : '';
-      // A row she cannot flip here: it is on order, it arrived through an order, or her first answers say she has it.
-      const locked = ordered ? copy.onOrder : arrived ? fill(copy.arrivedOn, { day: day(it.receivedOn) }) : opt.state === 'yours' && opt.why === 'answers' ? copy.lockAnswers : '';
+      /* A row she cannot flip here: it is on order, it arrived through an order, it is a product in her line's order
+         (since 1.8.41: it read "In your order" beside a "To order" pill), or her first answers say she has it. */
+      const inOrder = !on && !!it.covered;
+      const locked = ordered ? copy.onOrder : arrived ? fill(copy.arrivedOn, { day: day(it.receivedOn) }) : inOrder ? copy.inOrder : opt.state === 'yours' && opt.why === 'answers' ? copy.lockAnswers : '';
       const place = provided ? 'provided' : it.whereStatus === 'in_suite' ? 'suite' : 'home';
       const options = [{ id: 'home', label: copy.placeHome }, { id: 'suite', label: copy.placeSuite }].concat(opt.state === 'on' || opt.state === 'off' ? [{ id: 'provided', label: copy.placeProvided }] : []);
-      return { id: it.id, name: it.name, on: on, tap: !locked, locked: locked, keep: kept(it),
+      return { id: it.id, name: it.name, group: it.group || '', on: on, tap: !locked, locked: locked, keep: kept(it),
         sub: on ? (o.tray === false ? '' : provided ? fill(copy.providedLine, { suite: suite }) : it.place || '') : ordered ? copy.onOrder : it.covered ? copy.inOrder : estLine(it),
         tray: on && o.tray !== false ? {
           fields: [{ id: 'place', type: 'pills', label: copy.placeEyebrow, options: options, value: place, keep: { with: 'list', part: 'place' } },
@@ -5897,11 +5900,12 @@
       const paid = it.paid === true && typeof it.confirmedPrice === 'number' ? it.confirmedPrice : null, est = paid === null ? estOf(it) : null;
       // An order she has paid for, or one that arrived, is not taken back with a tap.
       const locked = arrived ? fill(copy.arrivedOn, { day: day(it.receivedOn) }) : paid !== null ? fill(copy.paidLine, { amount: usd(paid) }) : '';
-      return { id: it.id, name: it.name, on: ordered || arrived, tap: !locked, locked: locked, keep: kept(it),
+      return { id: it.id, name: it.name, group: it.group || '', on: ordered || arrived, tap: !locked, locked: locked, keep: kept(it),
         sub: arrived ? locked : ordered ? a.line : estLine(it),
         tray: ordered && !arrived ? {
-          fields: [{ id: 'arrive', type: 'pills', label: copy.arriveEyebrow, value: a.choice, date: a.eta, keep: { with: 'list', part: 'eta' },
-            options: [{ id: 'week', label: copy.arriveWeek, date: thisWeek }, { id: 'next', label: copy.arriveNext, date: nextWeek }, { id: 'unsure', label: copy.arriveUnsure, date: '' }] },
+          // "Pick date" (since 1.8.41) is lit for a day that is neither Friday. It saves nothing itself: the screen opens a date box.
+          fields: [{ id: 'arrive', type: 'pills', label: copy.arriveEyebrow, value: a.choice || 'pick', date: a.eta, keep: { with: 'list', part: 'eta' },
+            options: [{ id: 'week', label: copy.arriveWeek, date: thisWeek }, { id: 'next', label: copy.arriveNext, date: nextWeek }, { id: 'unsure', label: copy.arriveUnsure, date: '' }, { id: 'pick', label: copy.pick, date: '' }] },
           { id: 'paid', type: 'amount', label: copy.paidAdd, to: est !== null ? copy.paidTo : fill(copy.money, { tab: copy.once, label: it.name }), closed: true, value: paid, est: est, evidence: it.evidence || '', per: 'once',
             hint: est !== null ? fill(copy.hintEst, { amount: usd(est) }) : '', shared: false, small: '', keep: { with: 'list', part: 'paid' } }],
           said: a.eta ? copy.orderedSaid : copy.orderedNoDay } : null };
@@ -5912,7 +5916,7 @@
       const said = t.obj(answersAll[keyOf(i.id, '', q)]).answer || '', problem = said.indexOf(copy.howProblem) === 0, words = problem ? said.slice(copy.howProblem.length).replace(/^: /, '') : '';
       const who = it.group === 'products' && suppliers.length ? suppliers[0] : copy.problemWho;
       const keep = { with: 'answer', question: q, subject: fill(copy.howSubject, { name: it.name }) };
-      return { id: it.id, name: it.name, on: arrived, tap: true, locked: '', keep: kept(it),
+      return { id: it.id, name: it.name, group: it.group || '', on: arrived, tap: true, locked: '', keep: kept(it),
         sub: arrived ? (problem ? copy.howProblem : copy.howOk) : a.eta ? a.line : copy.onOrder,
         tray: arrived ? {
           fields: !canNote ? [] : [{ id: 'how', type: 'pills', label: copy.howEyebrow, options: [{ id: 'ok', label: copy.howOk }, { id: 'problem', label: copy.howProblem }], value: problem ? 'problem' : 'ok', keep: keep },
@@ -6231,7 +6235,7 @@
       }
       const arrive = field('arrive');
       if (arrive && has(fields, 'arrive')) {
-        const picked = arrive.options.find(o => o.id === fields.arrive), date = picked ? picked.date : t.isDate(fields.arrive) ? fields.arrive : null;
+        const picked = arrive.options.find(o => o.id === fields.arrive && o.id !== 'pick'), date = picked ? picked.date : t.isDate(fields.arrive) ? fields.arrive : null;
         if (date !== null && date !== arrive.date) {
           if (need && !date) next = G.setBuy(next, K, need, { status: 'ordered', eta: '' }, on);
           next = write(next, { whereStatus: 'ordered', eta: date });

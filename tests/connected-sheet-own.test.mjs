@@ -221,7 +221,7 @@ test('Order what is missing: ordered in one tap, when it arrives in one more, an
   let r = row(g, 'step:room-order', TROLLEY);
   assert.deepEqual([r.on, r.tap, r.sub, r.tray.said], [true, true, 'Tap to say when it arrives', 'Ordered. Pick when it arrives and Today shows it that day.']);
   assert.deepEqual(p.buy.trolley, { status: 'ordered', orderedOn: D });
-  assert.deepEqual(field(r, 'arrive').options, [{ id: 'week', label: 'This week', date: FRIDAY }, { id: 'next', label: 'Next week', date: NEXT_FRIDAY }, { id: 'unsure', label: 'Not sure yet', date: '' }]);
+  assert.deepEqual(field(r, 'arrive').options, [{ id: 'week', label: 'This week', date: FRIDAY }, { id: 'next', label: 'Next week', date: NEXT_FRIDAY }, { id: 'unsure', label: 'Not sure yet', date: '' }, { id: 'pick', label: 'Pick date', date: '' }]);
   assert.deepEqual([field(r, 'arrive').value, field(r, 'paid').value, field(r, 'paid').est, field(r, 'paid').hint, field(r, 'paid').to, field(r, 'paid').closed], ['unsure', null, 79, '$79 est. in your plan', 'Replaces the estimate in Money › To open.', true]);
 
   // A tap taken back leaves her plan as it was. Only her change log is longer: it says what happened, as a log does.
@@ -241,7 +241,8 @@ test('Order what is missing: ordered in one tap, when it arrives in one more, an
   assert.deepEqual([p.buy.trolley.eta, list(p)[TROLLEY].eta, row(guide(p), 'step:room-order', TROLLEY).sub], [undefined, undefined, 'Tap to say when it arrives']);
   p = tap(p, 'step:room-order', { row: TROLLEY, fields: { arrive: '2026-12-17' } });
   r = row(guide(p), 'step:room-order', TROLLEY);
-  assert.deepEqual([p.buy.trolley.eta, r.sub, field(r, 'arrive').value, field(r, 'arrive').date], ['2026-12-17', 'Arriving December 17', '', '2026-12-17'], 'a day of her own is kept as that day');
+  assert.deepEqual([p.buy.trolley.eta, r.sub, field(r, 'arrive').value, field(r, 'arrive').date], ['2026-12-17', 'Arriving December 17', 'pick', '2026-12-17'], 'a day of her own is kept as that day, with Pick date lit');
+  assert.deepEqual(tap(p, 'step:room-order', { row: TROLLEY, fields: { arrive: 'pick' } }), G.normalize(p), 'Pick date saves nothing: the screen opens a date box');
   assert.deepEqual(tap(p, 'step:room-order', { row: TROLLEY, fields: { arrive: 'soon' } }), G.normalize(p));
 
   // What she paid goes to Money, and a paid order is not taken back with a tap.
@@ -332,7 +333,7 @@ test('Receive and check your first order: empty until she orders, and an arrival
   g = guide(p);
   let r = row(g, 'step:sup-receive', ORDER);
   assert.deepEqual([view(g, 'step:sup-receive').count, r.name, r.on, r.tap, r.sub, r.tray], ['Your first order · 0 of 1 arrived', 'Professional skincare line', false, true, 'On order', null]);
-  assert.ok(view(g, 'step:sup-list').rows.every(x => x.sub === 'In your order'), 'her products say they are in the order');
+  assert.ok(view(g, 'step:sup-list').rows.every(x => x.sub === 'In your order' && x.locked === 'In your order' && x.tap === false && x.on === false), 'her products are in the order: locked, not offered as To order (1.8.41)');
 
   p = tap(p, 'step:sup-receive', { row: ORDER, on: true });
   g = guide(p); s = sheet(g, 'step:sup-receive'); r = row(g, 'step:sup-receive', ORDER);

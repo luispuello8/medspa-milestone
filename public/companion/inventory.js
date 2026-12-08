@@ -16,6 +16,7 @@
     if(i.group==='products')return productThumb;
     return '<span class="oi-placeholder" aria-hidden="true">◇</span>';
   }
+  ui.itemThumb=thumbnail; // the task sheet shows the same picture on a Have or need row
   function line(i){
     const have=i.hasItem, status=i.provided?'Suite provides':have?'I own this':i.place;
     const unit=({'preset:gear_bed':'bed','preset:gear_chair':'stool','preset:gear_trolley':'trolley','vision:prod:face-reality-ultra-gentle-cleanser':'bottle'})[i.id];

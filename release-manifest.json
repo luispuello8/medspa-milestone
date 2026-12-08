@@ -16,6 +16,32 @@
   },
   "builds": [
     {
+      "build": 151,
+      "date": "2026-12-08",
+      "by": "Claude",
+      "title": "Task sheets in the look you approved",
+      "review": "founder",
+      "engine": "1.8.41",
+      "guide": "2026-12-08.guide.43",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Every task sheet now looks like the picture you approved: the chapter and time at the top, Ember's line on the blush band, soft cards, plum and blush pills, a green box for what you just did, and one button at the bottom.",
+        "Room and product lists show the picture of each item, and the state on the right in blush or green.",
+        "An order's arrival now offers Pick date. The date box opens only when you tap it.",
+        "Fixed: after you type what you paid, the words under the box change right away.",
+        "Fixed: a product already in your line's order reads In your order once, with nothing to tap, instead of beside a To order pill."
+      ],
+      "known": [
+        "The room checklist still has nothing to tap. Taking a check off it would be new saved data and waits for your decision.",
+        "Three older browser walks still tap the old task screen and are being rewritten."
+      ],
+      "toTest": [
+        "Open three tasks of different kinds and compare each with the approved picture.",
+        "In Order what is missing, mark an item ordered, tap Pick date and choose a day. Then add what you paid and look at the words under the box.",
+        "In List the products you will use first, look for a product in your order: it should say In your order once."
+      ]
+    },
+    {
       "build": 150,
       "date": "2026-12-08",
       "by": "ChatGPT",

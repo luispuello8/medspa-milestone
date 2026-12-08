@@ -1,34 +1,130 @@
-.task-contract-sheet .c-panel { background: #f8f3ee; }
-.task-contract-sheet .cx-sheet { max-width: 44rem; margin: auto; }
-.ts-body { display: grid; gap: 14px; color: #392d30; overflow-wrap: anywhere; }
-.ts-body p, .ts-body ul { margin: 0; }
-.ts-body .ts-meta, .ts-body .ts-small { font-size: .82rem; color: #665b59; }
-.ts-ember { padding-inline-start: 12px; border-inline-start: 3px solid #a77f84; }
-.ts-card, .ts-tray, .ts-body footer { display: grid; gap: 12px; }
-.ts-card { background: #fffcf9; border: 1px solid #e1d6cf; border-radius: 20px; padding: 16px; }
-.ts-label { font-weight: 650; font-size: .88rem; }
-.ts-pills, .ts-chips, .ts-feedback { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.ts-body button, .ts-body summary { font: inherit; color: #59263a; cursor: pointer; }
-.ts-body [data-ts] { min-height: 44px; padding: 7px 13px; border: 1px solid #d4c6c0; border-radius: 20px; background: #fffcf9; }
-.ts-body [aria-pressed=true] { background: #59263a; color: white; border-color: #59263a; }
-.ts-chips span { padding: 5px 9px; border-radius: 15px; background: #f1e9e3; font-size: .83rem; }
-.ts-tray { background: #edf2e9; border-radius: 15px; padding: 13px; }
-.ts-body summary { padding: 10px 0; }
-.ts-body input, .ts-body textarea { width: 100%; min-width: 0; padding: 10px; box-sizing: border-box; border-radius: 12px; background: #fffdfa; border: 1px solid #cdbfba; color: inherit; font: inherit; }
-.ts-feedback { color: #385441; font-weight: 600; }
-.ts-feedback span { flex: 1; }
-.ts-body [data-ts=undo], .ts-body [data-ts=later], .ts-body [data-ts=copy] { background: transparent; border: 0; text-decoration: underline; justify-self: start; }
-.ts-body footer .primary { color: white; }
-.ts-card .ts-option { display: grid; gap: 4px; padding: 14px; border-radius: 14px; text-align: start; }
-.ts-card .ts-option[aria-pressed=true] { background: #fff7fa; color: #502038; box-shadow: inset 0 0 0 1px currentColor; }
-.ts-option strong { font-size: 1rem; }
-.ts-suggested { font-size: .82rem; font-weight: 700; color: #395d44; }
-.ts-own-list { list-style: none; padding: 0; }
-.ts-own-list li { padding: 9px 0; }
-.ts-own-list li + li { border-top: 1px solid #e1d6cf; }
-.ts-own-head { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(48%); align-items: center; gap: 8px; }
-.ts-own-head [data-ts=tray] { border: 0; border-radius: 0; background: transparent; padding: 4px 0; text-align: start; font-weight: 650; text-decoration: underline; }
-.ts-own-head .ts-locked { color: #665b59; font-size: .83rem; }
-.ts-locked-state { display: inline-block; padding: 4px 8px; background: #f1e9e3; border-radius: 12px; }
-.ts-own-list .ts-tray { margin-top: 8px; }
-.ts-body footer [data-ts=complete] { background: #59263a; color: white; }
+/* The task sheet, as in the picture the founder approved (docs/mockups/task-sheets/index.html).
+   The rules every task sheet follows are in docs/contracts/task-sheet-standard.md. Everything here is scoped to
+   .task-contract-sheet, so no other sheet changes. */
+.task-contract-sheet {
+  --ts-card: var(--surface-card, #FFFDFB);
+  --ts-whisper: rgba(84, 30, 50, .10); --ts-hair: rgba(84, 30, 50, .06);
+  --ts-plum: var(--plum-primary, #541E32); --ts-ink: var(--ink-primary, #2B1A20); --ts-muted: #6E5F58;
+  --ts-blush: var(--tint-blush, #F7E8ED); --ts-band: var(--tint-blush-band, #FAF0F3); --ts-stone: #F3ECE6;
+  --ts-sage: var(--tint-sage, #E6F2EA); --ts-sage-card: var(--tint-sage-card, #F2F7F1); --ts-ink-sage: #2F5A40;
+  --ts-shadow-card: 0 8px 24px -6px rgba(84, 30, 50, .06), 0 1px 4px rgba(84, 30, 50, .025);
+  --ts-shadow-cta: 0 8px 20px -4px rgba(84, 30, 50, .30); --ts-shadow-pill: 0 4px 12px rgba(84, 30, 50, .22);
+  --ts-display: var(--font-display, "Cormorant Garamond", Georgia, serif); --ts-ui: var(--font-ui, "Plus Jakarta Sans", system-ui, sans-serif);
+}
+
+/* The sheet: the canvas, the handle, and a foot that stays at the bottom. */
+.task-contract-sheet .c-panel { background: linear-gradient(180deg, #F9F4ED, #F4EDE4); }
+.task-contract-sheet .c-grab-zone { height: 24px; }
+.task-contract-sheet .c-grab { width: 44px; height: 5px; border-radius: 99px; background: rgba(84, 30, 50, .16); }
+.task-contract-sheet .c-sheet-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; padding: 0; }
+.task-contract-sheet .cx-sheet { flex: 1 0 auto; display: flex; flex-direction: column; width: 100%; max-width: 44rem; margin: 0 auto; padding: 0; color: var(--ts-ink); font: 400 15px/1.45 var(--ts-ui); -webkit-font-smoothing: antialiased; }
+.task-contract-sheet :focus-visible { outline: 2px solid var(--ts-plum); outline-offset: 2px; }
+
+/* Top: the chapter and the time beside the close button, then the title. */
+.task-contract-sheet .cx-sheet-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "top close" "title title"; align-items: center; gap: 12px 10px; margin: 0 16px 14px; }
+.task-contract-sheet .ts-top { grid-area: top; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
+.task-contract-sheet .ts-chap { flex: 0 0 auto; white-space: nowrap; padding: 6px 12px; border-radius: 999px; background: var(--ts-blush); color: var(--ts-plum); font-weight: 600; font-size: 13px; }
+.task-contract-sheet .ts-chap[hidden] { display: none; }
+.task-contract-sheet .ts-time { color: var(--ts-muted); font-size: 13px; }
+.task-contract-sheet .cx-close { grid-area: close; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; line-height: 1; border-radius: 50%; border: 1px solid var(--ts-hair); background: var(--ts-card); box-shadow: var(--ts-shadow-card); color: var(--ts-plum); font-size: 22px; }
+.task-contract-sheet .cx-sheet-head h2 { grid-area: title; margin: 0; font: 600 31px/1.04 var(--ts-display); color: var(--ts-plum); text-wrap: balance; }
+
+/* The body. */
+.task-contract-sheet .ts-body { flex: 1 0 auto; display: flex; flex-direction: column; gap: 14px; overflow-wrap: anywhere; }
+/* The sheet's side margin sits on each piece, so the foot can run edge to edge without spilling. */
+.task-contract-sheet .ts-body > :not(.ts-foot) { margin-inline: 16px; }
+.task-contract-sheet .ts-body p, .task-contract-sheet .ts-body ul { margin: 0; }
+/* Low-weight resets, so every piece below sets its own type. */
+.task-contract-sheet :where(.ts-body) :where(button, input, textarea, a) { font: inherit; color: inherit; }
+.task-contract-sheet :where(.ts-body) :where(button, summary) { cursor: pointer; }
+.task-contract-sheet .ts-ember { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 18px; background: var(--ts-band); }
+.task-contract-sheet .ts-ember img { width: 40px; height: 40px; flex: 0 0 40px; }
+.task-contract-sheet .ts-card { background: var(--ts-card); border: 1px solid var(--ts-hair); border-radius: 22px; box-shadow: var(--ts-shadow-card); padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.task-contract-sheet .ts-eyebrow { font: 700 11px/1.3 var(--ts-ui); letter-spacing: .09em; text-transform: uppercase; color: var(--ts-muted); }
+.task-contract-sheet .ts-small { color: var(--ts-muted); font-size: 13px; }
+.task-contract-sheet .ts-rule { height: 1px; background: var(--ts-hair); margin: 0 -2px; }
+.task-contract-sheet .ts-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* What her plan knows: who, what is ready, what to bring. */
+.task-contract-sheet .ts-who { display: flex; align-items: center; gap: 12px; }
+.task-contract-sheet .ts-who > div { min-width: 0; }
+.task-contract-sheet .ts-who strong { display: block; font-size: 17px; color: var(--ts-plum); }
+.task-contract-sheet .ts-medal { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; background: var(--ts-blush); color: var(--ts-plum); display: grid; place-items: center; }
+.task-contract-sheet .ts-tag { display: inline-block; margin-top: 3px; padding: 2px 9px; border-radius: 8px; background: var(--ts-blush); color: var(--ts-plum); font-size: 13px; font-weight: 500; }
+.task-contract-sheet .ts-from { margin-left: auto; color: var(--ts-muted); font-size: 12px; text-align: right; }
+.task-contract-sheet .ts-ready { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; background: var(--ts-stone); font-size: 13px; font-weight: 500; }
+.task-contract-sheet .ts-ready svg { color: var(--ts-ink-sage); }
+.task-contract-sheet .ts-asks { list-style: disc; padding: 0 0 0 18px; display: grid; gap: 4px; font-size: 14px; }
+.task-contract-sheet .ts-rec { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 8px 0; border: 0; background: none; text-align: left; font-weight: 600; color: var(--ts-plum); }
+.task-contract-sheet .ts-rec + .ts-rec { border-top: 1px solid var(--ts-hair); }
+.task-contract-sheet .ts-rec span { min-width: 0; }
+.task-contract-sheet .ts-rec em { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 2px; font-style: normal; font-weight: 500; font-size: 13px; color: var(--ts-muted); white-space: nowrap; }
+.task-contract-sheet .ts-out { justify-self: start; align-self: flex-start; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--ts-whisper); background: var(--ts-card); color: var(--ts-plum); font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; text-align: left; text-decoration: none; }
+
+/* Pills. Her answer is filled plum; a quiet pill (where she is looking, or where a question starts) is blush. */
+.task-contract-sheet .ts-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.task-contract-sheet .ts-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--ts-whisper); background: var(--ts-card); color: var(--ts-ink); font-weight: 600; font-size: 14px; }
+.task-contract-sheet .ts-pill[aria-pressed=true] { background: var(--ts-plum); border-color: var(--ts-plum); color: #fff; box-shadow: var(--ts-shadow-pill); }
+.task-contract-sheet .ts-pill.ts-quiet[aria-pressed=true] { background: var(--ts-blush); color: var(--ts-plum); border-color: rgba(84, 30, 50, .35); box-shadow: none; }
+
+/* The tray: what she said, in sage, with its Undo. */
+.task-contract-sheet .ts-tray { background: var(--ts-sage-card); border-radius: 16px; padding: 14px; display: grid; gap: 10px; min-width: 0; }
+.task-contract-sheet .ts-feedback { display: flex; gap: 8px; align-items: flex-start; color: var(--ts-ink-sage); font-weight: 600; font-size: 14px; }
+.task-contract-sheet .ts-feedback svg { flex: 0 0 auto; margin-top: 3px; }
+.task-contract-sheet .ts-feedback span { flex: 1; min-width: 0; }
+.task-contract-sheet .ts-undo { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; margin: -12px -6px -12px 0; padding: 0 6px; border: 0; background: none; color: var(--ts-plum); font-weight: 700; font-size: 14px; }
+
+/* Boxes she fills in, and the ones folded behind a plus. */
+.task-contract-sheet .ts-field { display: grid; gap: 8px; min-width: 0; }
+.task-contract-sheet .ts-flabel { font-size: 13px; color: var(--ts-muted); }
+.task-contract-sheet .ts-body input, .task-contract-sheet .ts-body textarea { width: 100%; min-width: 0; min-height: 46px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--ts-whisper); background: var(--ts-card); color: var(--ts-ink); box-sizing: border-box; }
+.task-contract-sheet .ts-body textarea { padding: 12px 14px; resize: vertical; }
+.task-contract-sheet .ts-money { display: flex; align-items: center; gap: 8px; }
+.task-contract-sheet .ts-money span { font-weight: 600; }
+.task-contract-sheet .ts-info { display: grid; gap: 4px; }
+.task-contract-sheet .ts-info:empty { display: none; }
+.task-contract-sheet .ts-fold { display: grid; gap: 8px; }
+.task-contract-sheet .ts-fold > summary { list-style: none; justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 2px; color: var(--ts-plum); font-weight: 600; font-size: 14px; }
+.task-contract-sheet .ts-fold > summary::-webkit-details-marker { display: none; }
+.task-contract-sheet .ts-fold[open] > summary svg { transform: rotate(45deg); }
+
+/* Options of a decision: a round mark, the name, one small line. */
+.task-contract-sheet .ts-option { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: start; text-align: left; width: 100%; padding: 14px; border-radius: 16px; border: 1px solid var(--ts-whisper); background: var(--ts-card); color: var(--ts-ink); }
+.task-contract-sheet .ts-option i { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid rgba(84, 30, 50, .35); margin-top: 1px; display: grid; place-items: center; color: #fff; }
+.task-contract-sheet .ts-option i svg { width: 13px; height: 13px; }
+.task-contract-sheet .ts-option[aria-pressed=true] { border-color: var(--ts-plum); box-shadow: inset 0 0 0 1px var(--ts-plum); background: #FFF9FB; }
+.task-contract-sheet .ts-option[aria-pressed=true] i { background: var(--ts-plum); border-color: var(--ts-plum); }
+.task-contract-sheet .ts-option strong { display: block; color: var(--ts-plum); font-size: 16px; }
+.task-contract-sheet .ts-option small { display: block; color: var(--ts-muted); font-size: 13px; }
+.task-contract-sheet .ts-option .ts-tag { display: block; width: fit-content; margin: 4px 0 2px; }
+
+/* Have or need: a list going down, one tap per row. */
+.task-contract-sheet .ts-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.task-contract-sheet .ts-item { padding: 12px 0; display: grid; gap: 10px; min-width: 0; }
+.task-contract-sheet .ts-item + .ts-item { border-top: 1px solid var(--ts-hair); }
+.task-contract-sheet .ts-item-row { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.task-contract-sheet .ts-thumb { width: 48px; height: 48px; flex: 0 0 48px; border-radius: 12px; object-fit: cover; }
+.task-contract-sheet .ts-item-row .ts-medal { width: 48px; height: 48px; flex-basis: 48px; }
+.task-contract-sheet .ts-item-name { flex: 1; min-width: 0; border: 0; background: none; text-align: left; padding: 0; }
+.task-contract-sheet button.ts-item-name { min-height: 44px; }
+.task-contract-sheet .ts-item-name strong { display: block; font-size: 16px; color: var(--ts-plum); }
+.task-contract-sheet .ts-item-name small { display: block; color: var(--ts-muted); font-size: 13px; }
+.task-contract-sheet .ts-item-name small:empty { display: none; }
+.task-contract-sheet [data-row-state] { flex: 0 0 auto; }
+.task-contract-sheet .ts-state { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 0; font-weight: 600; font-size: 14px; white-space: nowrap; background: var(--ts-blush); color: var(--ts-plum); }
+.task-contract-sheet .ts-state.is-have { background: var(--ts-sage); color: var(--ts-ink-sage); }
+.task-contract-sheet .ts-state.is-locked:not(.is-have) { min-height: 32px; padding: 0 12px; background: var(--ts-stone); color: var(--ts-muted); font-weight: 500; font-size: 13px; }
+.task-contract-sheet .ts-state.is-locked.is-have { min-height: 32px; }
+
+/* The foot: one filled button, and the quiet ways out under it. */
+.task-contract-sheet .ts-foot { position: sticky; bottom: 0; z-index: 1; margin: auto 0 0; padding: 12px 16px calc(16px + var(--safe-b, 0px)); display: grid; gap: 4px; border-top: 1px solid var(--ts-hair); background: linear-gradient(180deg, rgba(244, 237, 228, .86), #F4EDE4); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.task-contract-sheet .ts-primary { width: 100%; min-height: 54px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--ts-plum); color: #fff; font: 700 16px/1.2 var(--ts-ui); box-shadow: var(--ts-shadow-cta); display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-align: center; text-decoration: none; }
+.task-contract-sheet .ts-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; }
+.task-contract-sheet .ts-link { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--ts-plum); font-weight: 500; font-size: 15px; }
+.task-contract-sheet .ts-later { display: grid; gap: 10px; padding: 4px 0 6px; }
+
+@media (max-width: 340px) {
+  .task-contract-sheet .ts-top { gap: 6px; }
+  .task-contract-sheet .ts-chap { font-size: 12px; padding: 6px 9px; }
+  .task-contract-sheet .ts-time { font-size: 12px; }
+}

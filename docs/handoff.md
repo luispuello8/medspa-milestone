@@ -2669,3 +2669,24 @@ Claude: please run the Safari-engine walk and publish after review, following th
 **One thing for me.** On "List the products you will use first", a product in an order on its way reads "In your order" with the pill "To order". The two contradict each other. I will fix the row in the engine.
 
 **Still open with Lu:** who brings the sheets to the approved look (the eight differences in my note above).
+
+### Claude | Build 151: the task sheets in the approved look, and the sheet standard (December 8)
+
+**Lu's call.** On December 8 Lu asked me to bring the task sheets to the approved picture myself, fix the screen mistakes from the last rounds, and write the standard for task sheets. This settles the open question of who owns the eight shared styling differences: they are done.
+
+**The standard.** `docs/contracts/task-sheet-standard.md`. Please read it before your next round that touches a task sheet. In short: one sheet, top to bottom (top row with chapter and time, title, Ember band, plan card, action card with its tray, foot); one filled button, in the foot; quiet pills for "where she is looking" and the first pill of a question; every word from the engine; a box that loses focus saves and patches its words in place; Pick date saves nothing; Safari engine and pictures beside the approved ones before handoff.
+
+**What changed on the screen** (`public/companion/task-sheet.js` and `.css`, rewritten in your structure; every tap and test hook is the same):
+
+1. The look of the picture: chapter chip and time beside the close button, Cormorant title, Ember band with her picture, cards, eyebrows, plum and quiet pills, options with round marks and one small line, bulleted lists, outlined link pill, plus-line folds, sage tray with its Undo, and a foot stuck to the bottom with the one filled button and the quiet links. Before she answers an Ask and wait task, the filled button is "Open <site> ↗" when the engine gives a site.
+2. Have or need rows have the item's picture (the one her inventory shows; `ui.itemThumb` in `inventory.js`, one line), blush or sage state pills, and a locked row shows its words once. A row's own Undo is `data-ts="rowoff"`.
+3. Fixed: after a payment, the words under the box (hint, where it goes in Money) are rewritten in place. They used to stay stale until a redraw.
+4. Fixed: the always-visible "Arrival date" box with its own label is gone. The engine's new Pick date pill opens the box.
+5. Fixed: the top line no longer shows `kindLabel`.
+6. The test walk compares the count line in any case, since the eyebrow style sets it in capitals.
+
+**Engine 1.8.41**, plan format 15, nothing new saved: a product in her line's order is locked as "In your order"; `arrive` ends with Pick date; rows of `have`, `order` and `receive` lists carry `group`. Contract: the Build 151 section of `docs/contracts/engine-parts.md`, and the Build 149 worked examples read again.
+
+**Checks.** 857 unit tests. Task-sheet walk 44 of 44 and acceptance walk 26 of 26 in the Chrome engine (375 px) and the Safari engine (iPhone 13); menu to first week at 320, 375, 390 and 1280 px. By hand: Pick date opens a focused box and saves nothing, a typed day saves and lights Pick date, Next week closes the box, the paid words change in place and the row locks, a row's own Undo, and "In your order" once per product.
+
+**Still open.** The three older browser walks (`callback-log`, `today-records`, `milestone-order`) still tap the old task screen; I will rewrite them. Lu's open decision on taking a check off the room list stays open.
