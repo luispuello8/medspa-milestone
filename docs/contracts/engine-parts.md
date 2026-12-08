@@ -677,3 +677,71 @@ Build the guide again from the returned plan and read the same sheet: the option
 6. The line after a choice is the one next step she can start, not a count of what was added.
 
 **Not in this build.** The questions a decision page asks before suggesting (what she uses for email today) are not on the sheet. The suggestion uses what her plan already knows. "Match to my menu and budget" on the booking page is not carried over: the sheet shows each published price and does not compare.
+
+## Engine 1.8.39: the Do and confirm and Keep on file sheets
+
+This build uses engine 1.8.39, guide 42 and plan format 15. Nothing new is saved. Every step that is in no other kind is now a full Do and confirm sheet, and every record is a full Keep on file sheet (`full: true`). Only Have or need is still to come. This is the engine side of Rounds 3 and 4 of the one-sheet design (`docs/mockups/task-sheets/index.html`). The build number is added here when it is published, after Round 1.
+
+**Read, Do and confirm.** `g.sheet.tasks[id]` for a step of kind `confirm` carries the shared facts of every sheet (Build 144) and adds:
+
+| Field | What it is |
+| --- | --- |
+| `ask`, `answers`, `answer` | The one question, its two pills (`no` "Not yet", `yes` "Yes"), and which is pressed (`'yes'` or `''`) |
+| `plan` | The card of what her plan knows, the same shape as on an Ask and wait sheet. `null` when there is nothing to show |
+| `fields` | What the sheet asks after Yes. All of it is hers to add or leave. Types: `pills`, `note`, `text` (one open line), `amount`, `day`, `small` (a line of plain text, nothing to save) |
+| `complete`, `ticked` | The step counts as done; her own tick is saved |
+| `needs` | On a purchase step, the sentence that says what completes it ("Add the order total to complete this step."). Her Yes is kept as her tick and the step completes when that amount is in |
+| `canUndo` | Not yet takes her own tick back. `false` when her questionnaire, her menu or a purchase completed it |
+| `auto` | `true` on the one step that checks her records (`step:open-comply`). It has no question. `plan.rows` lists her records `[{ id, title, state, label }]` with state `todo`, `waiting`, `onfile`, `expired` or `skipped`. A tap on a row opens that record's sheet. The step completes itself when every record is on file (and not past its renewal) or set aside |
+| `said`, `after` | The true sentence where she tapped, and what Today shows after. `after.line` is the first thing she answered, never her private note |
+
+A `day` field carries `options` (`target`: "March 11, as planned" with its date, and `pick`: "Another day"), `value` (a date) and `choice`. A `text` or `note` field carries `max`, `placeholder` and `small` ("Your words stay on your device."). `closed: true` means the field stays folded until she wants it.
+
+A step with no entry in `connect.sheet.confirm` still gets a whole sheet: "Is this done?", how to do it in the step's own words, the steps before it as chips, one note, and on a purchase step the amount that completes it. So a step added by a choice (the booking steps, the bed steps) opens as a sheet with no extra work.
+
+**Read, Keep on file.** `g.sheet.tasks[id]` for a record adds:
+
+| Field | What it is |
+| --- | --- |
+| `standEyebrow`, `stand` | "Where does this stand?" and its three pills: To confirm, Asked · Waiting, On file |
+| `plan` | The card: `eyebrow`, `tags` (what is on her menu, to ask about), `text`, `link`, `askers` and `fields` |
+| `plan.askers` | `[{ id, label, href, picked }]`: the people she can ask (the insurers for her profession). `[]` when the record names nobody |
+| `plan.fields` | Pills the card itself asks (the establishment record: "Who covers the room?") |
+| `target` | Who to show first: the one she is waiting on, else one she has a note for, else the first. `''` when the record names nobody |
+| `views[<asker id or ''>]` | Everything that differs per person: `stand`, `asking`, `check` (the day to check back), `followUps`, `waiting` (her note while she waits, id `asked`), `renew`, `done.fields`, `link` ("Open CM&F Group's site"), `said`, `after` |
+| `views[..].renew` | `{ eyebrow, date, expired, dueSoon, choice, options }` with options `year` ("In 1 year") and `pick`. `null` when the record does not renew. Show it once the record is on file |
+| `views[..].done.fields` | The amount, when the record has a Money line, and the record's own note (120 characters) |
+| `record` | `{ status, renews, note, expired, dueSoon }`: the same record Service Safety shows |
+| `skipped`, `canSkip`, `skipLabel` | "Not part of my setup": the record is set aside and stops counting |
+| `said` | `{ done, aside, next, counts }`. `done` names the renewal month when there is one ("On file in your practice records, renewal Dec 2027.") |
+
+"On file" is the record's own status, so every view reads `done` once it is on file. "Asked · Waiting" is kept per person, with or without a day to check back.
+
+**Write.** The same `G.sheetSave(plan, K, guide, taskId, change, today)`.
+
+For a Do and confirm sheet, `change = { answer, fields }`:
+
+- `answer: 'yes'` is the save. `answer: 'no'` is Not yet, or Undo.
+- `fields: { <field id>: value }`. A pill takes its option id, a note or an open line her words, an amount a number, a day a date (`''` takes the day away).
+
+For a Keep on file sheet, `change = { target, stand, date, renew, skip, fields }`:
+
+- `target`: who she is asking. Leave it out to use `sheet.target`.
+- `stand: 'wait'` with or without `date`; `stand: 'done'` puts it on file and closes every follow-up on the record; `stand: 'none'` is Undo for that person.
+- `renew`: the renewal date, once it is on file (`''` takes it away).
+- `skip: true` sets the record aside; `skip: false` brings it back.
+- `fields`: `asked` (her note while she waits), `note` (the record's own note), `amount`, and the pills on the card by their id.
+
+Every part is a write the engine already had: `G.setStep`, `G.setBlank` (the practice name), `G.noteStep` (a step's own note), `G.setComply`, `G.saveMilestoneAnswer`, `G.clearMilestoneAnswer`, `G.clearCallback`, `G.startWait` and `G.confirmStepCost`. Her words stay on her device: `G.shareable` leaves out the practice name, step notes, record notes and her answers.
+
+**Added to the earlier kinds, nothing removed.**
+
+- `before[]` (and so `plan.chips[]`) carries `short`, a name that fits a chip ("Registration", "EIN", "Order terms"). It is `''` when a task has none: show `title` then.
+- An amount box carries `per` (`once`, `month` or `year`), `shared` and `small`. Insurance is billed by the year, so its box asks for the year and Money shows it per month. `shared: true` means Money keeps one number for a line that other tasks feed too; `small` is the sentence to show under the box.
+- A box that asks what she paid toward a cost shows what this task paid. What another task paid into the same line is `est` with the hint "$75 paid so far".
+- `step:booking-pay` (Connect payments) is a ninth Ask and wait sheet, with the same shape as the other eight. It is on her roadmap once she has chosen a booking tool.
+- The certification step's text no longer says "Tick this off".
+
+**What a screen builds.** One sheet component for `confirm` (question, two pills, the card, the fields after Yes, one confirmation line) and one for `file` (the stand pills, the askers as a row of choices, the check-back days, the renewal days, the fields, "Not part of my setup" as a quiet text link). Read every word from the sheet. The records step draws `plan.rows` as a list going down, one tap per row.
+
+**Not in this build.** Have or need (six tasks in the sample plan, eight with the bed steps) is still `full: false`. A bank fee is kept as her answer and her note: there is no Money line for it. The booking page asks for no amount. On an Ask and wait task with no outside wait, a tap on "Asked · Waiting" with no day is still not kept (Build 144 behaviour); a record keeps it.

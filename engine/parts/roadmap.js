@@ -20,7 +20,8 @@
      completionSource  'you' (she ticked it), 'foundation' (credited from her questionnaire), 'purchase' (the
                        purchasing ledger shows it happened), 'choice' (a decision made), 'record' (on file),
                        'inventory' (her opening list shows it happened), 'menu' (her menu already answers it;
-                       `answeredBy` then says how, in words for a screen)
+                       `answeredBy` then says how, in words for a screen), 'records' (the step that checks her
+                       records: every one is on file or set aside, so it completed itself)
      tile, group, phase   where it is shown. `phase: 'opening-week'` is a time, not a tile: the item still has one tile
      why               what it makes possible. whyFirst: why it stands where it does in the order
      waitsOn[]         open items that usually come first. With `headsUp`, a warning. NEVER a lock: she may pin anything
@@ -199,6 +200,8 @@
     if (!Number.isInteger(cfg.deskSize) || cfg.deskSize < 1) errors.push('roadmap: deskSize must be a whole number');
     const f = t.obj(cfg.feasibility);
     if (!Number.isInteger(f.tightDays) || !Number.isInteger(f.shortDays) || f.shortDays < 1 || f.shortDays >= f.tightDays) errors.push('roadmap: feasibility needs shortDays below tightDays');
+    // The step that checks her records completes itself (Build 146). It is named here, so the rule is not tied to an id in code.
+    if (cfg.recordsStep !== undefined && !t.arr(k.steps).some(s => s.id === cfg.recordsStep)) errors.push('roadmap: recordsStep is not a step');
     COPY.forEach(key => check.text(t.obj(cfg.copy)[key], 'roadmap copy ' + key, 220));
     if (/—/.test(JSON.stringify(cfg))) errors.push('roadmap: no em dashes in customer copy');
 
@@ -331,6 +334,7 @@
     const menuLines = menuSkincare.map(u => u.brandName).filter((name, i, all) => name && all.indexOf(name) === i);
     const menuCount = menuSkincare.length + (menuSkincare.length === 1 ? ' product' : ' products');
     const menuAnswers = !menuSkincare.length ? {} : { 'dec:skincare': 'On your menu: ' + (menuLines.length ? menuLines.join(', ') : menuCount), 'step:sup-list': 'On your menu: ' + menuCount };
+    const recordRows = t.arr(guide.comply), recordsSettled = recordRows.length > 0 && recordRows.every(r => r.status === 'na' || (r.status === 'onfile' && !r.expired));
     t.arr(guide.areas).forEach(a => {
       // The look of her brand is chosen in Candle 01 Vision, not as a launch task (the founder, Ember brief).
       a.decisions.filter(d => d.id !== 'dec:brand-feel').forEach(d => {
@@ -346,7 +350,11 @@
         const inventoryDone=(s.id==='step:sup-order' && products.length>0 && products.every(i=>i.whereStatus!=='still_need')) ||
           (s.id==='step:sup-receive' && products.some(i=>i.receivedOn));
         const byMenu = !s.done && !inventoryDone && menuAnswers[s.id] || '';
-        add(def, { kind: 'step', title: s.title, how: s.how, minutes: s.minutes, areaId: a.id, required: !s.canWait, done: s.done || inventoryDone || !!byMenu, completionSource: inventoryDone?'inventory':byMenu ? 'menu' : !s.done ? '' : staged ? 'purchase' : s.fromAssessment ? 'foundation' : 'you', completedOn: s.doneOn || '',
+        /* Build 146: the step that checks her records has nothing of its own to do. It is done when every record
+           she has is on file (and not expired) or set aside, and open again the moment one of them is not. Read
+           from her records each time and never saved. Her own tick, if she made one, still stands. */
+        const byRecords = !s.done && !inventoryDone && !byMenu && s.id === cfg.recordsStep && recordsSettled;
+        add(def, { kind: 'step', title: s.title, how: s.how, minutes: s.minutes, areaId: a.id, required: !s.canWait, done: s.done || inventoryDone || !!byMenu || byRecords, completionSource: inventoryDone?'inventory':byMenu ? 'menu' : byRecords ? 'records' : !s.done ? '' : staged ? 'purchase' : s.fromAssessment ? 'foundation' : 'you', completedOn: s.doneOn || '',
           ...(byMenu ? { answeredBy: byMenu } : {}),
           // Her own date, exactly as she gave it. The earlier journey capped it at her opening day; here it is kept.
           due: t.obj(progress.steps[s.id]).due || '', link: s.link, linkLabel: s.linkLabel, decisionId: s.decisionId, who: s.who, usual: typeof def.offsetDays === 'number' ? def.offsetDays : 14 });

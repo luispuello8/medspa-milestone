@@ -122,7 +122,7 @@
       return true;
     }
     slots.forEach((_,i)=>put(i,resolve(saved.picks?.[i]),true));
-    if(saved.on===g.asOf)slots.forEach((c,i)=>{if(!c)put(i,resolve(saved.order?.[i]),false);});
+    if(saved.on===g.asOf && g.today.size>1)slots.forEach((c,i)=>{if(!c)put(i,resolve(saved.order?.[i]),false);}); // one card: her pick, else Ember's first card. Holding yesterday's order only matters when there are several
     const aside=saved.on===g.asOf?saved.aside||[]:[];
     const pool=g.today.queue.filter(c=>ready(g,c) && !(c.kind==='task' && ui.G.milestoneItem(g,c.id)?.week && c.status!=='overdue'));
     const ranked=pool.filter(c=>!aside.includes(c.ref)).concat(pool.filter(c=>aside.includes(c.ref)));
