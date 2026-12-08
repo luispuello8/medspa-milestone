@@ -41,7 +41,7 @@ test('every task has a sheet, of one of five kinds', () => {
     assert.equal(s.kind, i.kind === 'decision' ? 'choose' : i.kind === 'paperwork' ? 'file' : WAIT.includes(i.id) ? 'wait' : OWN.includes(i.id) ? 'own' : 'confirm', i.id);
     assert.equal(s.title, i.title);
     assert.equal(s.state, i.state);
-    assert.equal(s.full, s.kind === 'wait' || s.kind === 'choose', i.id + ': Ask and wait (Build 144) and Choose (Build 145) carry their own content');
+    assert.equal(s.full, s.kind !== 'own', i.id + ': every kind but Have or need carries its own content (engine 1.8.39)');
     assert.doesNotMatch(JSON.stringify(s), /—/, i.id);
   }
 });

@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 148,
+      "date": "2026-12-08",
+      "by": "ChatGPT",
+      "title": "Confirm a step and keep your practice records on file",
+      "review": "founder",
+      "engine": "1.8.39",
+      "guide": "2026-12-08.guide.42",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Confirm work, track an insurer separately and keep record renewals with the task."
+      ],
+      "known": [
+        "Have or need still opens in the existing task view."
+      ],
+      "toTest": [
+        "Choose a booking tool, open a step it added, then check a practice record and its renewal after reload."
+      ]
+    },
+    {
       "build": 147,
       "date": "2026-12-08",
       "by": "ChatGPT",

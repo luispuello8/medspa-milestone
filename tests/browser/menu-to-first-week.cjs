@@ -76,9 +76,9 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       await page.getByRole('button', { name: 'Build my menu', exact: true }).click();
       await seal.waitFor();
       assert.equal(await page.locator('#mm-hint-menu-unlock').count(),0);
-      await filled(page.getByRole('button', { name: 'See my monthly profit →' }), 'See my monthly profit →');
+      await page.getByRole('button', {name:'See my monthly profit', exact:true}).waitFor();
       await shot(page,width,'3-menu-ready');
-      await page.getByRole('button', { name: 'See my monthly profit →' }).click();
+      await page.locator('[data-cx=menuNumbers]').click();
       // Build 96: "View my numbers" opens Profits, the sandbox built from her menu.
       await page.locator('.ml-money .pc-plan').waitFor();
       const pfCard=page.locator(".pf-card").first();
@@ -86,16 +86,8 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       assert.match(await pfCard.innerText(), /\$85 per visit est\./, 'the sourced skincare estimate until she gives her own');
       assert.equal(await page.locator('.pf-card').count(), 1);
       assert(await page.locator('#pf-month-result strong').evaluate(el => el.getBoundingClientRect().bottom <= innerHeight));
-      // No founder costs yet. Save the full supply cost without leaving the treatment.
-      assert.equal(await page.evaluate(()=>MMCompanionHost.guide().money.review.canReview),false);
-      if (!liveStaging && width===320) {
-        const onward=page.getByRole('button',{name:'Start Step 1 on Today →'}),id=await onward.getAttribute('data-id');
-        await onward.click();await page.locator('.hs-pillar[data-id=business][aria-current=step]').waitFor();
-        assert.equal(await page.evaluate(()=>MMCompanionHost.guide().homeJourney.lit),2);
-        await page.locator('nav [data-v=milestone]').click();await page.locator('[data-cx=tile][data-id=business]').click();
-        await page.locator('[data-cx=week][data-id="'+id+'"]').click();
-        await page.locator('nav [data-v=money]').click();
-      }
+      // The sample also has opening bills. Verify the founder can replace the treatment estimate here.
+
       const openCard=async card=>{const ed=card.locator('details.pc-edit');if(!await ed.evaluate(d=>d.open))await ed.locator(':scope > summary').click();};
       await openCard(pfCard);
       const supply=pfCard.locator('form.ml-inline[data-kind=supply]');
@@ -104,42 +96,27 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       await page.locator('.ml-money .pc-plan').waitFor();
       assert.match(await page.locator('.c-toast[role=status]').innerText(), /Each \$95 facial leaves \$77 toward your fixed costs/);
       assert.match(await page.locator('.pf-card').first().innerText(), /\$77 per visit/);
-      assert(await page.locator('.lp-link').evaluate(el=>Boolean(document.querySelector('.cx-review').compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)));
-      const bridge=page.getByRole('button',{name:'Start Step 1 on Today →'});
-      await filled(bridge,'Start Step 1 on Today');
-      assert.equal(await bridge.evaluate(b=>getComputedStyle(b).color),'rgb(255, 250, 243)');
-      if(shots){await bridge.scrollIntoViewIfNeeded();await shot(page,width,'4-profits-bridge');}
       await page.getByRole('button',{name:'Mark numbers reviewed'}).click();
       assert.equal(await page.evaluate(()=>MMCompanionHost.guide().candles[2].state),'lit');
+      await filled(page.locator('[data-cx=startBusinessToday]'),'Open My Milestone');
+      await page.locator('[data-cx=launchSteps]').click();
+      const recommendation=page.locator('.le-next [data-act=week-item]').first();
+      const step=await recommendation.getAttribute('data-v');
+      await page.locator('.le-next [data-cx=week]').click();
+      assert.ok(await page.evaluate(id=>MMConnected.G.milestoneItem(MMConnected.guide(),id).week,step));
+      await recommendation.click();
+      const layer=page.locator('.task-contract-sheet.is-open');
+      await layer.waitFor();
+      assert.equal(await page.locator('.c-layer.is-open').count(),1);
+      await layer.locator('[data-ts=stand][data-value=wait]').click();
+      await layer.locator('[data-ts=check][data-value=week]').click();
+      await layer.locator('footer [data-act=close]').click();
       await page.locator('nav [data-v=today]').click();
-      await shot(page,width,'5-today-business');
-      assert.match(await page.locator('.road-intro').innerText(), /3 of 7/);
-      assert.match(await page.locator('.hs-pillar.is-current').getAttribute('aria-label'), /Business.*Start/i);
-      // Build 114 (PR 75): My Milestone has no separate "Recommended launch step" card; each row has its own "+ This week".
-      await page.locator('nav [data-v=money]').click();
-      if (!await page.locator('.ml-money .pc-plan').count()) await page.locator('.ml-tabs [data-id=profits]').click();
-      await page.getByRole('button', { name: /Open My Milestone/ }).click();
-      assert.equal(await page.locator('nav [aria-current=page]').getAttribute('data-v'),'milestone');
-      await page.getByRole('heading',{name:'My Milestone',exact:true}).waitFor();
-      const next = await page.evaluate(() => { const g = MMCompanionHost.guide(), s = g.desk.suggested; const i = s && g.roadmap.items.find(x => x.id === s.id); return i ? { id: i.id, title: i.title, tile: i.tile } : null; });
-      assert.ok(next, 'the engine recommends a first step');
-      const step = next.id, title = next.title;
-      let pill = page.locator('[data-cx=week][data-id="' + step + '"]');
-      if (!await pill.isVisible()) { await page.locator('[data-cx=tile][data-id="' + next.tile + '"]').click(); pill = page.locator('[data-cx=week][data-id="' + step + '"]'); }
-      await pill.click();
-      assert.equal(await pill.getAttribute('aria-pressed'), 'true');
-      assert.equal(await page.evaluate(id => MMCompanionHost.guide().roadmap.items.find(i => i.id === id).done, step), false, 'scheduling is not completing');
-      await page.locator('nav [data-v=today]').click();
-      await page.locator('.th-plan').waitFor();
-      assert.equal(await page.locator('.th-row .th-item').first().getAttribute('data-v'), step);
-      assert.ok((await page.locator('.th-plan').innerText()).includes(title), 'Today names the step');
-      await page.reload();
-      assert.equal(await page.locator('.th-row .th-item').count(), 1);
+      await page.reload();await page.waitForFunction(()=>window.MMConnected?.host);
+      assert.ok(await page.evaluate(id=>MMConnected.guide().calendar.events.some(e=>e.kind==='callback' && e.ref===id),step));
+      assert.equal(await page.evaluate(id=>MMConnected.G.milestoneItem(MMConnected.guide(),id).done,step),false);
       const learned=await page.evaluate(()=>MMCompanionHost.recall('setup:hints').split(' '));
       for(const cue of ['details','first-treatment','menu-unlock'])assert(learned.includes(cue));
-      await page.locator('nav [data-v=milestone]').click();
-      if (!await page.locator('[data-cx=week][data-id="' + step + '"]').isVisible()) await page.locator('[data-cx=tile][data-id="' + next.tile + '"]').click();
-      assert.equal(await page.locator('[data-cx=week][data-id="' + step + '"]').getAttribute('aria-pressed'), 'true', 'My Milestone shows it on this week after reload');
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       assert.deepEqual(errors, []);
       await page.close();

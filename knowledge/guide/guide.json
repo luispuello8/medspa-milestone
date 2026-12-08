@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-08.guide.41",
+  "id": "2026-12-08.guide.42",
   "reviewBy": "2027-05-29",
   "moneyExamples": {
     "facial": {
@@ -1917,7 +1917,7 @@
       "id": "step:fr-cert",
       "title": "Confirm your Face Reality certification",
       "minutes": 15,
-      "how": "Finished it? Tick this off. If not, sign up first: the fee can return as a credit on a qualifying first order.",
+      "how": "Not certified yet? Sign up first: the fee can return as a credit on a qualifying first order.",
       "offsetDays": 2,
       "link": "https://facerealityskincare.com/pages/certification-training",
       "linkLabel": "See the certification",
@@ -4418,7 +4418,8 @@
         "past": "Your opening date has passed. Pick a new one when you are ready, or plan without a date for now.",
         "told": "From what you were told, the earliest this can be done is {date}.",
         "afterOpening": "This date is after your opening day."
-      }
+      },
+      "recordsStep": "step:open-comply"
     },
     "desk": {
       "copy": {
@@ -4675,7 +4676,8 @@
             "step:space-review",
             "step:sup-apply",
             "step:sup-terms",
-            "step:open-test"
+            "step:open-test",
+            "step:booking-pay"
           ]
         },
         {
@@ -4695,7 +4697,9 @@
             "step:room-own",
             "step:room-order",
             "step:sup-list",
-            "step:sup-receive"
+            "step:sup-receive",
+            "step:bed-receive",
+            "step:bed-own"
           ]
         },
         {
@@ -4742,7 +4746,42 @@
         "inLog": "Your choice is in My Decision Log.",
         "inPlace": "Your answers say this is already in place. Keep what works.",
         "hintEst": "{amount} est. in your plan",
-        "hintQuoted": "{amount} quoted"
+        "hintQuoted": "{amount} quoted",
+        "hintPaid": "{amount} paid so far",
+        "sharedLine": "Money keeps one total for this line. Enter the total.",
+        "confirmAsk": "Is this done?",
+        "no": "Not yet",
+        "yes": "Yes",
+        "whatToDo": "What to do",
+        "beforeLabel": "From earlier steps",
+        "confirmNote": "Add a note",
+        "noteSubject": "Your note",
+        "quoteLabel": "Add the price you were quoted",
+        "paidLabel": "Add what you paid",
+        "needsQuote": "Add the quoted price to complete this step.",
+        "needsPaid": "Add what you paid to complete this step.",
+        "openingTarget": "Your opening target is {date}.",
+        "asPlanned": "{date}, as planned",
+        "anotherDay": "Another day",
+        "recordsText": "Tap a record to open it. This step completes itself when each one is on file or set aside.",
+        "recordsDone": "Every record is on file or set aside.",
+        "recTodo": "To confirm",
+        "recWaiting": "Waiting",
+        "recOnFile": "On file",
+        "recExpired": "Renewal passed",
+        "recAside": "Set aside",
+        "renewEyebrow": "Renewal date",
+        "renewYear": "In 1 year",
+        "onFile": "On file in your practice records.",
+        "onFileRenews": "On file in your practice records, renewal {date}.",
+        "onFileLine": "On file",
+        "aside": "Marked as not part of your setup.",
+        "asideLine": "Not part of your setup",
+        "asideMoved": "It no longer counts toward {milestone}.",
+        "labelAside": "Set aside",
+        "skipLabel": "Not part of my setup",
+        "openSite": "Open {name}'s site",
+        "countsFile": "The milestone counts this record when it is on file."
       },
       "wait": {
         "step:biz-register": {
@@ -5137,6 +5176,29 @@
               }
             ]
           }
+        },
+        "step:booking-pay": {
+          "stand": [
+            "Not started",
+            "Applied · Waiting",
+            "Connected"
+          ],
+          "plan": {
+            "eyebrow": "Before you connect",
+            "chipsLabel": "From earlier steps",
+            "text": "how"
+          },
+          "waiting": {
+            "title": "Payments account",
+            "counts": "The milestone counts this step when payments are connected.",
+            "note": {
+              "label": "Note what they asked for",
+              "placeholder": "A photo ID and my EIN letter"
+            }
+          },
+          "done": {
+            "fields": []
+          }
         }
       },
       "choose": {
@@ -5222,6 +5284,528 @@
           "note": {
             "label": "Note who confirmed it",
             "placeholder": "My medical director, in writing"
+          }
+        }
+      },
+      "short": {
+        "dec:biz-help": "Your adviser",
+        "dec:room-buy": "How you furnish",
+        "dec:skincare": "Skincare line",
+        "dec:space-type": "Kind of space",
+        "step:bank": "Bank account",
+        "step:bed-check": "Delivered price",
+        "step:bed-order": "Bed order",
+        "step:biz-name": "Business name",
+        "step:biz-register": "Registration",
+        "step:booking-pay": "Payments",
+        "step:booking-services": "Services and prices",
+        "step:booking-start": "Trial or demo",
+        "step:booking-test": "Test booking",
+        "step:domain-buy": "Domain",
+        "step:domain-pick": "Web address",
+        "step:ein": "EIN",
+        "step:fr-cert": "Certification",
+        "step:open-test": "Test appointment",
+        "step:room-measure": "Room size",
+        "step:room-order": "Room order",
+        "step:room-own": "What you own",
+        "step:space-included": "What rent includes",
+        "step:space-landlord": "Landlord answers",
+        "step:space-needs": "Room list",
+        "step:space-review": "Lease review",
+        "step:space-tour": "Space visits",
+        "step:space-zoning": "Zoning",
+        "step:sup-apply": "Supplier account",
+        "step:sup-list": "Product list",
+        "step:sup-order": "First order",
+        "step:sup-receive": "Delivery",
+        "step:sup-terms": "Order terms"
+      },
+      "confirm": {
+        "step:adviser-call": {
+          "ask": "Have you booked the call?",
+          "plan": {
+            "eyebrow": "Who you are calling",
+            "who": "dec:biz-help",
+            "whoTag": "From your choice of adviser",
+            "text": "how"
+          },
+          "fields": [
+            {
+              "id": "booked",
+              "type": "text",
+              "label": "Who you booked, and when",
+              "placeholder": "Dana Reyes, Tuesday at 10",
+              "step": true
+            },
+            {
+              "id": "fee",
+              "type": "amount",
+              "label": "Add the fee they quoted",
+              "cost": "cost:professional-advice",
+              "action": "quote"
+            }
+          ]
+        },
+        "step:biz-name": {
+          "ask": "Have you chosen the name?",
+          "plan": {
+            "eyebrow": "Before you decide",
+            "text": "how",
+            "link": "item"
+          },
+          "fields": [
+            {
+              "id": "name",
+              "type": "text",
+              "label": "The name",
+              "placeholder": "Willow Aesthetics",
+              "blank": "practice_name"
+            }
+          ],
+          "said": "Step complete. This is the name in your plan."
+        },
+        "step:ein": {
+          "ask": "Do you have your EIN?",
+          "plan": {
+            "eyebrow": "Have ready",
+            "chipsLabel": "From earlier steps",
+            "text": "how",
+            "link": "item"
+          },
+          "fields": [
+            {
+              "id": "never",
+              "type": "small",
+              "text": "We never ask for the number itself."
+            },
+            {
+              "id": "where",
+              "type": "note",
+              "label": "Note where you keep the confirmation",
+              "subject": "Where the confirmation is kept",
+              "placeholder": "Filing folder, top drawer",
+              "question": "prompt-2"
+            }
+          ]
+        },
+        "step:bank": {
+          "ask": "Is the account open?",
+          "plan": {
+            "eyebrow": "Bring with you",
+            "chipsLabel": "From earlier steps",
+            "text": "how"
+          },
+          "fields": [
+            {
+              "id": "fee",
+              "type": "pills",
+              "label": "Monthly fee the bank confirmed",
+              "question": "prompt-2",
+              "options": [
+                [
+                  "none",
+                  "No fee"
+                ],
+                [
+                  "has",
+                  "Has a fee"
+                ]
+              ]
+            },
+            {
+              "id": "terms",
+              "type": "note",
+              "label": "Note the fee and the minimum balance",
+              "subject": "The fee and the minimum balance",
+              "placeholder": "$15 a month, waived over $500"
+            }
+          ]
+        },
+        "step:web-page": {
+          "ask": "Is your booking page live?",
+          "plan": {
+            "eyebrow": "From your plan",
+            "who": "dec:booking",
+            "whoTag": "Your booking tool",
+            "text": "how"
+          },
+          "fields": [
+            {
+              "id": "phone",
+              "type": "pills",
+              "label": "Did a test booking work on a phone?",
+              "question": "prompt-1",
+              "options": [
+                [
+                  "yes",
+                  "Yes, it books"
+                ],
+                [
+                  "no",
+                  "Not tried yet",
+                  "confirm"
+                ]
+              ]
+            },
+            {
+              "id": "link",
+              "type": "note",
+              "label": "Note the link",
+              "subject": "The booking link",
+              "placeholder": "willowaesthetics.glossgenius.com"
+            }
+          ]
+        },
+        "step:brand-apply": {
+          "ask": "Does your booking page carry your look?",
+          "plan": {
+            "eyebrow": "What to add",
+            "text": "how"
+          },
+          "fields": [
+            {
+              "id": "phone",
+              "type": "pills",
+              "label": "How does it read on a phone?",
+              "question": "prompt-2",
+              "options": [
+                [
+                  "good",
+                  "Reads well"
+                ],
+                [
+                  "fix",
+                  "Needs a fix",
+                  "confirm"
+                ]
+              ]
+            }
+          ]
+        },
+        "step:brand-signature": {
+          "ask": "Is your signature set?",
+          "plan": {
+            "eyebrow": "What to include",
+            "text": "how"
+          },
+          "fields": [
+            {
+              "id": "link",
+              "type": "pills",
+              "label": "Does the link work in a test email?",
+              "question": "prompt-2",
+              "options": [
+                [
+                  "yes",
+                  "Yes"
+                ],
+                [
+                  "no",
+                  "Not tried yet",
+                  "confirm"
+                ]
+              ]
+            }
+          ]
+        },
+        "step:fr-cert": {
+          "ask": "Do you have your certification?",
+          "plan": {
+            "eyebrow": "Before you confirm",
+            "text": "how",
+            "link": "item"
+          }
+        },
+        "step:sup-order": {
+          "ask": "Have you placed the order?",
+          "plan": {
+            "eyebrow": "Your supplier",
+            "who": "supplier",
+            "chipsLabel": "Before you order"
+          },
+          "needs": "Add the order total to complete this step.",
+          "fields": [
+            {
+              "id": "total",
+              "type": "amount",
+              "label": "Order total",
+              "cost": "need:skincare",
+              "action": "paid"
+            },
+            {
+              "id": "arrive",
+              "type": "pills",
+              "label": "Arriving",
+              "options": [
+                [
+                  "week",
+                  "This week"
+                ],
+                [
+                  "next",
+                  "Next week"
+                ],
+                [
+                  "unsure",
+                  "Not sure yet",
+                  "confirm"
+                ]
+              ]
+            },
+            {
+              "id": "number",
+              "type": "note",
+              "label": "Note the order number",
+              "subject": "The order number",
+              "placeholder": "Order 48213",
+              "question": "prompt-2"
+            }
+          ]
+        },
+        "step:room-measure": {
+          "ask": "Have you measured the room?",
+          "plan": {
+            "eyebrow": "What to measure",
+            "text": "how"
+          },
+          "fields": [
+            {
+              "id": "size",
+              "type": "text",
+              "label": "Room size",
+              "placeholder": "10 ft by 12 ft",
+              "step": true
+            },
+            {
+              "id": "layout",
+              "type": "note",
+              "label": "Note where the door and sink are",
+              "subject": "Where the door and sink are",
+              "placeholder": "Door on the short wall, sink by the window"
+            }
+          ],
+          "said": "Step complete. Your room size is with this step in My Decision Log."
+        },
+        "step:open-comply": {
+          "auto": true,
+          "plan": {
+            "eyebrow": "Your records",
+            "rows": "records"
+          }
+        },
+        "step:open-soft": {
+          "ask": "Have you picked your first day?",
+          "plan": {
+            "eyebrow": "From your plan",
+            "chipsLabel": "From earlier steps",
+            "text": "opening"
+          },
+          "fields": [
+            {
+              "id": "day",
+              "type": "day",
+              "label": "Which day?"
+            }
+          ]
+        },
+        "step:open-announce": {
+          "ask": "Have you told people?",
+          "plan": {
+            "eyebrow": "What to send",
+            "chipsLabel": "From earlier steps",
+            "text": "how"
+          },
+          "fields": [
+            {
+              "id": "spent",
+              "type": "amount",
+              "label": "Add what you spent on it",
+              "cost": "cost:opening-marketing",
+              "action": "paid"
+            }
+          ]
+        }
+      },
+      "fileDefault": {
+        "stand": [
+          "To confirm",
+          "Asked · Waiting",
+          "On file"
+        ],
+        "plan": {
+          "eyebrow": "What to confirm",
+          "text": "how",
+          "link": "item"
+        },
+        "waiting": {
+          "note": {
+            "label": "Note who you asked",
+            "placeholder": "Board office, by phone"
+          }
+        },
+        "done": {
+          "note": {
+            "label": "Add a note for your records",
+            "placeholder": "Where the paper copy is kept"
+          }
+        },
+        "skip": true
+      },
+      "file": {
+        "comp:malpractice": {
+          "plan": {
+            "eyebrow": "Who are you asking?",
+            "askers": true,
+            "tagsLabel": "Ask about what is on your menu",
+            "tags": "menu",
+            "text": "how"
+          },
+          "waiting": {
+            "note": {
+              "label": "Note what they asked for",
+              "placeholder": "Proof of training"
+            }
+          },
+          "done": {
+            "amount": {
+              "label": "Add what it costs a year",
+              "cost": "cost:insurance",
+              "action": "quote"
+            },
+            "note": {
+              "label": "Note the policy number or contact",
+              "placeholder": "Policy 00-1234, agent Dana"
+            }
+          }
+        },
+        "comp:pro-liability": {
+          "plan": {
+            "eyebrow": "Who are you asking?",
+            "askers": true,
+            "tagsLabel": "Ask about what is on your menu",
+            "tags": "menu",
+            "text": "how"
+          },
+          "waiting": {
+            "note": {
+              "label": "Note what they asked for",
+              "placeholder": "Proof of training for hydro facials"
+            }
+          },
+          "done": {
+            "amount": {
+              "label": "Add what it costs a year",
+              "cost": "cost:insurance",
+              "action": "quote"
+            },
+            "note": {
+              "label": "Note the policy number or contact",
+              "placeholder": "Policy 00-1234, agent Dana"
+            }
+          }
+        },
+        "comp:business-liability": {
+          "plan": {
+            "eyebrow": "Who are you asking?",
+            "askers": true,
+            "text": "how"
+          },
+          "waiting": {
+            "note": {
+              "label": "Note what they asked for",
+              "placeholder": "The suite address"
+            }
+          },
+          "done": {
+            "amount": {
+              "label": "Add what it costs a year",
+              "cost": "cost:insurance",
+              "action": "quote"
+            },
+            "note": {
+              "label": "Note the limit and start date",
+              "placeholder": "$1M, starts Feb 1"
+            }
+          }
+        },
+        "comp:business-license": {
+          "stand": [
+            "To confirm",
+            "Applied · Waiting",
+            "On file"
+          ],
+          "plan": {
+            "eyebrow": "Who to ask",
+            "text": "how"
+          },
+          "waiting": {
+            "note": {
+              "label": "Note the filing reference",
+              "placeholder": "Application 2291"
+            }
+          },
+          "done": {
+            "amount": {
+              "label": "Add the fee",
+              "cost": "cost:licenses-permits",
+              "action": "paid"
+            },
+            "note": {
+              "label": "Add a note for your records",
+              "placeholder": "Renews every January"
+            }
+          }
+        },
+        "comp:establishment": {
+          "stand": [
+            "To confirm",
+            "Applied · Waiting",
+            "On file"
+          ],
+          "plan": {
+            "eyebrow": "Ask your board",
+            "link": "board",
+            "fields": [
+              {
+                "id": "cover",
+                "type": "pills",
+                "label": "Who covers the room?",
+                "question": "prompt-1",
+                "options": [
+                  [
+                    "own",
+                    "My own license"
+                  ],
+                  [
+                    "building",
+                    "The building's"
+                  ],
+                  [
+                    "unsure",
+                    "Not sure yet",
+                    "confirm"
+                  ]
+                ]
+              }
+            ]
+          },
+          "waiting": {
+            "note": {
+              "label": "Note who you asked",
+              "placeholder": "Board office, by phone"
+            }
+          },
+          "done": {
+            "amount": {
+              "label": "Add the fee",
+              "cost": "cost:licenses-permits",
+              "action": "paid"
+            },
+            "note": {
+              "label": "Note who confirmed it",
+              "placeholder": "Board office, by phone"
+            }
           }
         }
       }
