@@ -354,7 +354,9 @@ test('on file: the status her records show, a renewal date, her note, and what i
   let g = guide(p), s = sheet(g, PRO), v = view(g, PRO);
   assert.deepEqual(p.comply[PRO], { status: 'onfile' });
   assert.deepEqual([item(g, PRO).done, g.comply.find(r => r.id === PRO).status], [true, 'onfile'], 'the same record Service Safety shows');
-  assert.deepEqual(INSURERS.map(id => s.views[id].stand), ['done', 'done', 'done', 'done'], 'on file is true whoever she asked');
+  // Engine 1.8.40: on file, she is no longer asking anyone. The sheet does not come back with an insurer lit.
+  assert.deepEqual([s.plan.askers, s.target, Object.keys(s.views), s.views[''].stand, v.link], [[], '', [''], 'done', null], 'on file is true whoever she asked');
+  assert.deepEqual(s.plan.tags, ['Signature facial', 'Hydro facial'], 'the rest of the card stays');
   assert.equal(item(g, PRO).followUps.length, 0, 'nothing is left to chase with anyone');
   assert.deepEqual([answers(g)[PRO + '#asked@ins:ascp'].state, answers(g)[PRO + '#asked@ins:ascp'].answer, answers(g)[PRO + '#asked@ins:cmf']], ['answered', 'Proof of training', undefined]);
   assert.deepEqual([v.complete, v.canUndo, v.said.done, s.said.done], [true, true, 'On file in your practice records.', 'On file in your practice records.']);
@@ -405,7 +407,7 @@ test('"Not part of my setup" sets a record aside, and brings it back', () => {
   let g = guide(p), s = sheet(g, PRO), v = view(g, PRO);
   assert.deepEqual(p.comply[PRO], { status: 'na' });
   assert.deepEqual([item(g, PRO).state, s.skipped, s.startedOn, item(g, PRO).followUps.length], ['skipped', true, '', 0]);
-  assert.deepEqual(INSURERS.map(id => s.views[id].stand), ['none', 'none', 'none', 'none']);
+  assert.deepEqual([s.plan.askers, s.target, Object.keys(s.views), s.views[''].stand], [[], '', [''], 'none'], 'set aside: nobody to ask');
   assert.equal(s.said.aside, 'Marked as not part of your setup.');
   assert.deepEqual(v.after, { label: 'Set aside', title: 'Professional liability insurance', line: 'Not part of your setup', moved: 'It no longer counts toward Business & Insurance.' });
   assert.equal(answers(g)[PRO + '#asked@ins:ascp'], undefined, '"asked" with no note is not kept');
@@ -583,7 +585,7 @@ for (const [name, a] of Object.entries(FOUNDERS)) {
       (s.plan ? s.plan.fields : []).forEach(f => { fields[f.id] = f.options[0].id; });
       s = press(id, Object.assign({ stand: 'done', fields }, renews ? { renew: '2027-12-03' } : {}));
       assert.deepEqual([s.record.status, s.record.renews, s.record.note], ['onfile', renews ? '2027-12-03' : '', 'Her record note'], name + ' ' + id);
-      for (const f of s.views[first].done.fields) assert.ok(f.value !== '' && f.value !== null, name + ' ' + id + ' ' + f.id + ': kept');
+      for (const f of s.views[s.target].done.fields) assert.ok(f.value !== '' && f.value !== null, name + ' ' + id + ' ' + f.id + ': kept');
       assert.equal(press(id, { skip: true }).skipped, true, name + ' ' + id);
       s = press(id, { skip: false });
       assert.deepEqual([s.skipped, s.record.status], [false, 'todo'], name + ' ' + id);

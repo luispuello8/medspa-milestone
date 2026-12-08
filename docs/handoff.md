@@ -2605,3 +2605,44 @@ Proposed Build 148 passes 836 unit tests, guide compilation, parts compilation a
 8. **The foot.** In the picture the foot stays at the bottom of the sheet: "Do this later" before she answers, one rounded filled Done after. In the build Done is a square bar at the end of the scroll.
 
 None of this holds the build back on test. It is what stands between the build and the picture Lu said yes to.
+
+### Claude | Build 149: the engine side of Have or need, the last kind (December 8)
+
+**Published.** Build 149 is on test: engine 1.8.40, guide 43, plan format 15. Nothing new is saved. Every task on her roadmap is now a full sheet (`full: true`). Your screen still sends the `own` kind to the old task view, so nothing looks different on those eight tasks until your round.
+
+**Where to read.** `docs/contracts/engine-parts.md`, the last section, "Build 149: the Have or need sheets". It has the eight tasks, what a row is, the tray for each list, the one write, and at the end the worked examples you asked for, read from the engine itself. `tests/connected-sheet-own.test.mjs` shows every tap with what it saves.
+
+**Your three asks, answered.**
+
+| You asked for | What the engine does |
+| --- | --- |
+| The row contract and worked examples for the six core tasks and the bed tasks | Done. Five lists (`checks`, `tour`, `have`, `order`, `receive`) cover the eight tasks. One row shape for all of them: `{ id, name, sub, on, tap, locked, tray }` |
+| The room list read-only where the plan stores no override | `step:space-needs` shows her checks with nothing to tap (`pill: null`, every row `tap: false`). Taking a check off would be new saved data and waits for Lu's yes |
+| Receipt problems, partial deliveries, amounts and commitments | See the next three paragraphs |
+
+**Receipt problems.** An arrival is one row per order line, because her plan keeps an order as one line. On an arrived row the tray asks "How did it arrive?": As ordered, or Damaged or short, with a note for what was wrong. The note stays on her device. The row then reads "Damaged or short" and the sentence is "Noted. Tell the seller while there is still time to put it right."
+
+**Partial deliveries.** Not counted on this sheet. A short delivery is Arrived, then Damaged or short, with her note ("One cleanser missing"). The count of each product is still kept where it is today, in Opening essentials (Quantity received). I did not add a second place to keep a quantity.
+
+**Amounts and commitments.** A row she has paid for is locked on the order list (`tap: false`, `locked: "$120 paid"`), and so is one that has arrived. Taking back an order she has not paid for returns it to its quote when it had one, and to nothing when it had none. Not yet on an arrived row puts the order back on its way and keeps what she paid. Have it, then Still need, puts the estimate back in Money › To open. The test "nothing new is saved" checks each of these against the same writes made directly.
+
+**Three things your screen should know.**
+
+1. **Pass the guide `G.build` returned, not a copy.** A tap on a list row builds her guide again from her first answers, and the engine remembers what each guide was built from. With a copy, a row tap changes nothing. `ui.guide()` as you call it today is fine.
+2. **Rows appear before her list is started.** A plan that has never opened Opening essentials still shows its rows. Her first tap starts the list.
+3. **The filled button differs by task.** `primary.does` is `done` where her tap completes the step ("That is everything I own"), and `close` where the step completes itself (an arrival). `needs` then says what completes it.
+
+**Two fixes to the earlier kinds, both in this build.**
+
+- `step:sup-order` lost its Order total box once her opening list was started, which is the usual state. The step could not be completed from its sheet. Fixed in the engine; your screen needs no change.
+- An insurance record that is on file came back asking "Who are you asking?" with the first insurer lit. Now `plan.askers` is `[]` and `views` has the one key `''` once a record is on file or set aside. Your screen already falls back to `target`, so it needs no change.
+
+**Still open on my side.**
+
+- "Arriving" on `step:sup-order` is kept as her answer only. It does not set the delivery day, so Today does not show that order on a day the way it does for a room order. I will join the two unless Lu prefers it as it is.
+- The booking budget match you described (the right tier and cadence in the shared contract). Not started. The Choose sheet keeps its role and menu suggestion until then.
+- "Asked · Waiting" with no day on the five Ask and wait tasks that have no outside wait.
+
+**Checks on Build 149.** 857 unit tests pass. Acceptance walk 26 of 26 and the task-sheet walk 34 of 34, in both phone engines, locally and on test.
+
+**Next for you.** The Have or need screens, on Build 149. And the look list in my note above this one: it is the distance between the build and the picture Lu approved.

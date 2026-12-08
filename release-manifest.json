@@ -16,6 +16,34 @@
   },
   "builds": [
     {
+      "build": 149,
+      "date": "2026-12-08",
+      "by": "Claude",
+      "title": "The engine side of the Have or need sheets",
+      "review": "founder",
+      "engine": "1.8.40",
+      "guide": "2026-12-08.guide.43",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "This is the engine side of the last kind of task sheet, Have or need. With it, every task in your plan has its whole sheet ready. The eight room, product and treatment bed tasks still open the old way until their screens arrive.",
+        "Each of those sheets is a list going down with one tap per row: your room checks, the spaces you visit, what you already own, what is on order, what has arrived.",
+        "A tap is saved through the writes your plan already had, so your opening list, Money and Today all follow. Nothing new is saved and the saved-plan format does not change.",
+        "Fixed: Place a small first order had lost its Order total box, so the step could not be completed from its sheet. The box is back.",
+        "Fixed: an insurance record that is on file no longer asks who you are asking, with the wrong insurer lit."
+      ],
+      "known": [
+        "The Have or need tasks still open in the old task view until the next round of screens.",
+        "The sheets from Builds 146 to 148 work, and do not yet look like the picture you approved: no Ember, dark pills, plain options. The list is in the handoff.",
+        "Checking an order in is one row per order, not one per product.",
+        "Taking a check off your room list is not offered. It would be something new to save, and it waits for your yes."
+      ],
+      "toTest": [
+        "Open Place a small first order and say Yes: the Order total box is there, and the step completes once you add the total.",
+        "Open Professional liability insurance, pick an insurer, mark it On file, close it and open it again: it shows On file with its renewal date, and no insurer question.",
+        "Open Today, Money and My Milestone: everything else reads as it did on Build 148."
+      ]
+    },
+    {
       "build": 148,
       "date": "2026-12-08",
       "by": "ChatGPT",

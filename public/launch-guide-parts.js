@@ -5061,7 +5061,8 @@
      waits, startedOn      the record has a wait the guide names (the insurer, her state board)
      plan          the card: { eyebrow, tagsLabel, tags (what is on her menu), text, link, askers, fields }.
                    `askers` [{ id, label, href, picked }] are the people she can ask (the insurers for her profession),
-                   [] when the record names none. `fields` are pills the card itself asks ("Who covers the room?")
+                   [] when the record names none, and [] once the record is on file or set aside (since 1.8.40: she
+                   is no longer asking anyone). `fields` are pills the card itself asks ("Who covers the room?")
      target        who to show first: the one she is waiting on, else one she has a note for, else the first; '' when
                    the record names nobody
      views         { <asker id or ''>: view }  everything that differs per person she asks:
@@ -5804,7 +5805,9 @@
          "Asked · Waiting" when she has not picked a day to check back. */
       const asking = at => t.obj(answersAll[keyOf(i.id, at, ASKED)]).state === 'confirm';
       const chasing = at => !onfile && !skipped && (t.arr(i.followUps).some(f => (f.target || '') === at) || asking(at));
-      const askers = p.askers ? t.arr(i.targets).map(x => ({ id: x.id, label: x.label, href: t.obj(insurerOf[x.id]).url || '',
+      /* Once the record is on file or set aside she is no longer asking anyone, and her plan does not keep who it
+         was: the sheet does not ask "Who are you asking?" again (it used to come back with the first one lit). */
+      const askers = p.askers && !onfile && !skipped ? t.arr(i.targets).map(x => ({ id: x.id, label: x.label, href: t.obj(insurerOf[x.id]).url || '',
         picked: t.arr(i.followUps).some(f => (f.target || '') === x.id) || has(answersAll, keyOf(i.id, x.id, ASKED)) })) : [];
       const target = (askers.find(a => chasing(a.id)) || askers.find(a => a.picked) || askers[0] || { id: '' }).id;
       const soon = t.addDays(c.asOf, days.soonDays), week = t.addDays(c.asOf, days.weekDays), year = nextYear(c.asOf);

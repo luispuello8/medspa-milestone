@@ -678,9 +678,9 @@ Build the guide again from the returned plan and read the same sheet: the option
 
 **Not in this build.** The questions a decision page asks before suggesting (what she uses for email today) are not on the sheet. The suggestion uses what her plan already knows. "Match to my menu and budget" on the booking page is not carried over: the sheet shows each published price and does not compare.
 
-## Engine 1.8.39: the Do and confirm and Keep on file sheets
+## Build 148: the Do and confirm and Keep on file sheets
 
-This build uses engine 1.8.39, guide 42 and plan format 15. Nothing new is saved. Every step that is in no other kind is now a full Do and confirm sheet, and every record is a full Keep on file sheet (`full: true`). Only Have or need is still to come. This is the engine side of Rounds 3 and 4 of the one-sheet design (`docs/mockups/task-sheets/index.html`). The build number is added here when it is published, after Round 1.
+Build 148 uses engine 1.8.39, guide 42 and plan format 15. Nothing new is saved. Every step that is in no other kind is now a full Do and confirm sheet, and every record is a full Keep on file sheet (`full: true`). Only Have or need is still to come. This is the engine side of Rounds 3 and 4 of the one-sheet design (`docs/mockups/task-sheets/index.html`). The build number is added here when it is published, after Round 1.
 
 **Read, Do and confirm.** `g.sheet.tasks[id]` for a step of kind `confirm` carries the shared facts of every sheet (Build 144) and adds:
 
@@ -746,9 +746,9 @@ Every part is a write the engine already had: `G.setStep`, `G.setBlank` (the pra
 
 **Not in this build.** Have or need (six tasks in the sample plan, eight with the bed steps) is still `full: false`. A bank fee is kept as her answer and her note: there is no Money line for it. The booking page asks for no amount. On an Ask and wait task with no outside wait, a tap on "Asked · Waiting" with no day is still not kept (Build 144 behaviour); a record keeps it.
 
-## Engine 1.8.40: the Have or need sheets
+## Build 149: the Have or need sheets
 
-This build uses engine 1.8.40, guide 43 and plan format 15. Nothing new is saved. Have or need was the last kind, so every task on her roadmap is now a full sheet (`full: true`). This is the engine side of Round 5 of the one-sheet design (`docs/mockups/task-sheets/index.html`): a list going down, one tap per row. The build number is added here when it is published, after the Ask and wait and Choose rounds.
+Build 149 uses engine 1.8.40, guide 43 and plan format 15. Nothing new is saved. Have or need was the last kind, so every task on her roadmap is now a full sheet (`full: true`). This is the engine side of Round 5 of the one-sheet design (`docs/mockups/task-sheets/index.html`): a list going down, one tap per row.
 
 **The tasks.** Each one says which list it shows in `g.sheet.tasks[id].list`:
 
@@ -825,6 +825,7 @@ Pass the guide `G.build` returned, not a copy of it. A change to her opening lis
 **Added to the earlier kinds, nothing removed.**
 
 - The sheet for `step:sup-order` (Place your first order) keeps its Order total box once her opening list is started. Before this the box was gone in that state and the step could not be finished from its sheet.
+- A Keep on file sheet for an insurance record: once the record is on file or set aside, `plan.askers` is `[]`, `target` is `''` and `views` has the one key `''`. She is no longer asking anyone, and her plan does not keep who it was. Before this the sheet came back asking "Who are you asking?" with the first insurer lit. Build 148's screen needs no change: it already falls back to `target`.
 - `guide.room.checks`: `[{ id, label, for }]`, the room checks that fit her menu. Laundry is a check only when her services use towels and linens. `for` is `hydro`, `linens` or `''`.
 - G.previewInventorySummary(guide, knowledge): her opening list in the shape of G.selectInventorySummary(guide), before the list is started as well. Read only. A sheet shows her rows with it before anything is saved; her first tap starts the list.
 
@@ -835,3 +836,60 @@ Pass the guide `G.build` returned, not a copy of it. A change to her opening lis
 - Taking a check off the room list (`step:space-needs`). That would be something new to save, and it waits for the founder's decision. The list shows the checks with nothing to tap.
 - A row for each product in an order. Her plan keeps an order as one line ("Professional skincare line"), so the arrival is one row. Her products say "In your order" on the product list.
 - Naming a new space on the tour. A space she has not recorded is "Space 1" or "Space 2"; its name is set where her spaces are kept.
+
+**Worked examples.** Read from the engine itself, for the sample plan: two facials on her menu, Suite A saved, linens owned in her first answers, her opening list started. The first line under each title is the head of the sheet (`list`, `pill`, `primary`, `needs`, and the view's `count`, `of`, `on`, `empty`). `row` is one entry of `view.rows`. `send` is the `change` passed to `G.sheetSave`, and the row under it is what the same sheet reads next. `keep` on a row or a field says where the engine keeps it; a screen does not need it.
+
+```text
+### Room checks  `step:space-needs`
+{"list":"checks","pill":null,"primary":{"label":"That is my list","does":"done"},"needs":"","count":"On your room tour · 5 to look for","of":5,"on":5,"empty":""}
+row  {"id":"sink","name":"A sink in or near the room","on":true,"tap":false,"locked":"","keep":{"with":"none"},"sub":"For your hydro facial machine","tray":null}
+row  {"id":"door","name":"A door that closes","on":true,"tap":false,"locked":"","keep":{"with":"none"},"sub":"","tray":null}
+
+### The tour  `step:space-tour`
+{"list":"tour","pill":{"off":"To check","on":"Has it ✓"},"primary":{"label":"Done","does":"done"},"needs":"","count":"Suite A · 0 of 5","of":5,"on":0,"empty":""}
+row  {"id":"sink","name":"A sink in or near the room","on":false,"tap":true,"locked":"","keep":{"with":"space"},"sub":"For your hydro facial machine","tray":null}
+row  {"id":"door","name":"A door that closes","on":false,"tap":true,"locked":"","keep":{"with":"space"},"sub":"","tray":null}
+suites [{"id":"s1","label":"Suite A","picked":false,"line":"Rent in your plan: $1,450 a month.","blank":false},{"id":"s2","label":"Space 2","picked":false,"line":"","blank":true}]  fields [{"id":"share","type":"note","label":"Note who else shares the space, and when","placeholder":"A lash artist, Tuesdays and Thursdays","small":"Your words stay on your device.","closed":true,"max":200,"value":"","keep":{"with":"space"}}]
+
+### What she owns  `step:room-own`
+{"list":"have","pill":{"off":"Still need","on":"Have it ✓"},"primary":{"label":"That is everything I own","does":"done"},"needs":"","count":"Room essentials · 1 of 9 yours","of":9,"on":1,"empty":""}
+row  {"id":"preset:gear_chair","name":"Practitioner stool","on":false,"tap":true,"locked":"","keep":{"with":"list","need":"stool"},"sub":"$79 est.","tray":null}
+row  {"id":"preset:gear_trolley","name":"Treatment trolley","on":false,"tap":true,"locked":"","keep":{"with":"list","need":"trolley"},"sub":"$79 est.","tray":null}
+send {row:"preset:gear_chair", on:true}  ->
+row  {"id":"preset:gear_chair","name":"Practitioner stool","on":true,"tap":true,"locked":"","keep":{"with":"list","need":"stool"},"sub":"At home","tray":{"fields":[{"id":"place","type":"pills","label":"Where is it?","options":[{"id":"home","label":"At home"},{"id":"suite","label":"In suite"}],"value":"home","keep":{"with":"list","part":"place"}},{"id":"spot","type":"note","label":"Note where exactly","placeholder":"Hall closet, top shelf","small":"Your words stay on your device.","closed":true,"max":60,"value":"","keep":{"with":"list","part":"spot"}}],"said":"Off your list to buy."}}
+
+### What she owns, a row that cannot change here  `step:room-own`
+{"list":"have","pill":{"off":"Still need","on":"Have it ✓"},"primary":{"label":"That is everything I own","does":"done"},"needs":"","count":"Room essentials · 2 of 9 yours","of":9,"on":2,"empty":""}
+row  {"id":"preset:gear_linens","name":"Linens and covers","on":true,"tap":false,"locked":"From your answers","keep":{"with":"list","need":"linens"},"sub":"At home","tray":{"fields":[{"id":"place","type":"pills","label":"Where is it?","options":[{"id":"home","label":"At home"},{"id":"suite","label":"In suite"}],"value":"home","keep":{"with":"list","part":"place"}},{"id":"spot","type":"note","label":"Note where exactly","placeholder":"Hall closet, top shelf","small":"Your words stay on your device.","closed":true,"max":60,"value":"","keep":{"with":"list","part":"spot"}}],"said":"Off your list to buy."}}
+
+### What is left to order  `step:room-order`
+{"list":"order","pill":{"off":"To order","on":"Ordered ✓"},"primary":{"label":"Done","does":"done"},"needs":"","count":"Still to buy · 0 of 7 ordered","of":7,"on":0,"empty":""}
+row  {"id":"preset:gear_trolley","name":"Treatment trolley","on":false,"tap":true,"locked":"","keep":{"with":"list","need":"trolley"},"sub":"$79 est.","tray":null}
+row  {"id":"preset:gear_light","name":"Task lighting","on":false,"tap":true,"locked":"","keep":{"with":"list","need":"light"},"sub":"$99 est.","tray":null}
+send {row:"preset:gear_trolley", on:true} then {row, fields:{arrive:"week"}}  ->
+row  {"id":"preset:gear_trolley","name":"Treatment trolley","on":true,"tap":true,"locked":"","keep":{"with":"list","need":"trolley"},"sub":"Arriving this week","tray":{"fields":[{"id":"arrive","type":"pills","label":"Arriving","value":"week","date":"2026-12-04","keep":{"with":"list","part":"eta"},"options":[{"id":"week","label":"This week","date":"2026-12-04"},{"id":"next","label":"Next week","date":"2026-12-11"},{"id":"unsure","label":"Not sure yet","date":""}]},{"id":"paid","type":"amount","label":"Add what you paid","to":"Replaces the estimate in Money › To open.","closed":true,"value":null,"est":79,"evidence":"estimate","per":"once","hint":"$79 est. in your plan","shared":false,"small":"","keep":{"with":"list","part":"paid"}}],"said":"Ordered. Today shows it the day it arrives."}}
+send {row, fields:{paid:120}}  ->
+row  {"id":"preset:gear_trolley","name":"Treatment trolley","on":true,"tap":false,"locked":"$120 paid","keep":{"with":"list","need":"trolley"},"sub":"Arriving this week","tray":{"fields":[{"id":"arrive","type":"pills","label":"Arriving","value":"week","date":"2026-12-04","keep":{"with":"list","part":"eta"},"options":[{"id":"week","label":"This week","date":"2026-12-04"},{"id":"next","label":"Next week","date":"2026-12-11"},{"id":"unsure","label":"Not sure yet","date":""}]},{"id":"paid","type":"amount","label":"Add what you paid","to":"Goes to Money › To open as Treatment trolley.","closed":true,"value":120,"est":null,"evidence":"mine","per":"once","hint":"","shared":false,"small":"","keep":{"with":"list","part":"paid"}}],"said":"Ordered. Today shows it the day it arrives."}}
+
+### Her products  `step:sup-list`
+{"list":"have","pill":{"off":"To order","on":"On my shelf ✓"},"primary":{"label":"That is my list","does":"done"},"needs":"","count":"For your opening services · 0 of 3 on your shelf","of":3,"on":0,"empty":""}
+row  {"id":"vision:prod:face-reality-ultra-gentle-cleanser","name":"Ultra Gentle Gel Cleanser","on":false,"tap":true,"locked":"","keep":{"with":"list","need":""},"sub":"","tray":null}
+row  {"id":"vision:prod:face-reality-hydracalm-mask","name":"HydraCalm Mask","on":false,"tap":true,"locked":"","keep":{"with":"list","need":""},"sub":"","tray":null}
+
+### Her first order, before anything is ordered  `step:sup-receive`
+{"list":"receive","pill":{"off":"Not yet","on":"Arrived ✓"},"primary":{"label":"Done","does":"close"},"needs":"This step is complete when your order has arrived.","count":"Your first order · 0 of 0 arrived","of":0,"on":0,"empty":"Nothing is on order yet."}
+
+### Her first order, on its way  `step:sup-receive`
+{"list":"receive","pill":{"off":"Not yet","on":"Arrived ✓"},"primary":{"label":"Done","does":"close"},"needs":"This step is complete when your order has arrived.","count":"Your first order · 0 of 1 arrived","of":1,"on":0,"empty":""}
+row  {"id":"delivery:skincare","name":"Circadia Professional account","on":false,"tap":true,"locked":"","keep":{"with":"list","need":"skincare"},"sub":"Arriving December 7","tray":null}
+send {row, on:true}, {row, fields:{how:"problem"}}, {row, fields:{note:"One cleanser missing"}}  ->
+{"complete":true,"needs":"","primary":{"label":"Done","does":"close"}}
+row  {"id":"delivery:skincare","name":"Circadia Professional account","on":true,"tap":true,"locked":"","keep":{"with":"list","need":"skincare"},"sub":"Damaged or short","tray":{"fields":[{"id":"how","type":"pills","label":"How did it arrive?","options":[{"id":"ok","label":"As ordered"},{"id":"problem","label":"Damaged or short"}],"value":"problem","keep":{"with":"answer","question":"how-n83y9t8","subject":"How Circadia Professional account arrived"}},{"id":"note","type":"note","label":"Note what was wrong","placeholder":"Cap cracked, one bottle short","small":"Your words stay on your device.","closed":false,"max":200,"value":"One cleanser missing","keep":{"with":"answer","question":"how-n83y9t8","subject":"How Circadia Professional account arrived"},"when":{"field":"how","is":"problem"}}],"said":"Noted. Tell the seller while there is still time to put it right."}}
+
+### A bed she already owns  `step:bed-own`
+{"list":"have","pill":{"off":"Still need","on":"Have it ✓"},"primary":{"label":"My bed is ready","does":"done"},"needs":"","count":"Your treatment bed","of":1,"on":1,"empty":""}
+row  {"id":"preset:gear_bed","name":"Treatment bed","on":true,"tap":true,"locked":"","keep":{"with":"list","need":"chair"},"sub":"At home","tray":{"fields":[{"id":"place","type":"pills","label":"Where is it?","options":[{"id":"home","label":"At home"},{"id":"suite","label":"In suite"}],"value":"home","keep":{"with":"list","part":"place"}},{"id":"spot","type":"note","label":"Note where exactly","placeholder":"Hall closet, top shelf","small":"Your words stay on your device.","closed":true,"max":60,"value":"","keep":{"with":"list","part":"spot"}}],"said":"Off your list to buy."}}
+
+### A bed she is buying, not ordered yet  `step:bed-receive`
+{"list":"receive","pill":{"off":"Not yet","on":"Arrived ✓"},"primary":{"label":"Done","does":"close"},"needs":"This step is complete when your bed has arrived.","count":"Your treatment bed","of":0,"on":0,"empty":"Your bed is not on order yet."}
+```
