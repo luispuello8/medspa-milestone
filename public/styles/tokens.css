@@ -1,0 +1,33 @@
+/* Shared values. A view opts in by using the floating components. */
+@font-face {
+  font-family: "Floating Cormorant";
+  src: url("fonts/cormorant-garamond.woff") format("woff");
+  font-style: normal; font-weight: 300 700; font-display: swap;
+}
+@font-face {
+  font-family: "Floating Jakarta";
+  src: url("fonts/plus-jakarta-sans.woff") format("woff");
+  font-style: normal; font-weight: 200 800; font-display: swap;
+}
+:root {
+  --bg-canvas: linear-gradient(180deg, #F9F4ED 0%, #F4EDE4 100%);
+  --surface-card: #FFFDFB;
+  --surface-track: #EFE7DD;
+  --surface-dock: rgba(250, 246, 240, .92);
+  --border-surface: rgba(84, 30, 50, .05);
+  --border-whisper: rgba(84, 30, 50, .06);
+  --shadow-hero: 0 14px 34px -6px rgba(84, 30, 50, .09), 0 2px 6px rgba(84, 30, 50, .03);
+  --shadow-card: 0 8px 24px -6px rgba(84, 30, 50, .06), 0 1px 4px rgba(84, 30, 50, .025);
+  --shadow-plum-cta: 0 8px 20px -4px rgba(84, 30, 50, .30);
+  --shadow-hero-cta: 0 8px 20px -4px rgba(84, 30, 50, .34);
+  --shadow-plum-pill: 0 4px 12px rgba(84, 30, 50, .22);
+  --tint-blush: #F7E8ED; --tint-blush-band: #FAF0F3; --tint-dock-active: #F5E7EC;
+  --tint-sage: #E6F2EA; --tint-sage-card: #F2F7F1; --ink-sage: #3A664C;
+  --tint-gold: #F4E8D6; --ring-gold: #DFC29B; --ink-gold: #6B4D28;
+  --dot-gold: #D99B4E; --shadow-gold-dot: 0 0 5px rgba(217, 155, 78, .6);
+  --plum-primary: #541E32; --ink-primary: #2B1A20; --ink-muted: #7D6E66;
+  --ink-on-plum: #fff;
+  --radius-hero: 26px; --radius-card: 22px; --radius-pill: 999px;
+  --font-display: "Floating Cormorant", "Cormorant Garamond", Georgia, serif;
+  --font-ui: "Floating Jakarta", "Plus Jakarta Sans", sans-serif;
+}

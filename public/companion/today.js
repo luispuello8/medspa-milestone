@@ -99,7 +99,7 @@
      ('today:cards'), never in her plan: swapping changes only which card she sees. The task, its follow-ups, the
      purchase and its date, Money and readiness stay as they are. */
   const CARDS='today:cards';
-  let at=0, flash=null, touch=null;
+  let at=0, flash=null;
   const savedCards=()=>{try{const v=JSON.parse(ui.host.recall(CARDS)||'{}');return v&&typeof v==='object'?v:{}}catch{return {}}};
   const keepCards=v=>ui.host.keep(CARDS,JSON.stringify(v));
   const chapters={business:'Business',space:'Space',vendors:'Vendors',digital:'Opening'};
@@ -141,10 +141,10 @@
     :c.kind==='risk'?'The quoted timing runs '+((g.feasibility.blocker||{}).days||0)+' days past your target.'
     :c.kind==='callback'?[c.targetLabel,c.chapterLabel,(c.status==='overdue'?'Overdue since ':'')+ui.date(c.date)].filter(Boolean).join(' · ')
     :[c.chapterLabel,c.targetLabel].filter(Boolean).join(' · ');
-  const actionsOf=c=>c.kind==='openingInventory'?ui.button(c.status==='timing'?'Review item':'Receive item','openingItem',c.id,'primary'):c.kind==='delivery'?ui.button('✓ Mark received','todayReceived',c.need,'primary')+ui.button('Still waiting','todayWaiting',c.need)
-    :c.kind==='callback'?ui.button('Log reply','callbackReply',c.key,'primary')+ui.button('Copy follow-up','callbackCopy',c.key)
-    :c.kind==='risk'?ui.button('Shift target dates','shiftTargets','','primary')+ui.button('Open with fewer services','leanLaunch')
-    :c.target?ui.button('Open questions','todayOpen',c.ref,'primary'):'<button type="button" class="cx-button primary" data-act="week-item" data-v="'+esc(c.id)+'">Open task</button>';
+  const actionsOf=c=>c.kind==='openingInventory'?ui.button(c.status==='timing'?'Review item':'Receive item','openingItem',c.id,'primary fl-primary'):c.kind==='delivery'?ui.button('✓ Mark received','todayReceived',c.need,'primary fl-primary')+ui.button('Still waiting','todayWaiting',c.need)
+    :c.kind==='callback'?ui.button('Log reply','callbackReply',c.key,'primary fl-primary')+ui.button('Copy follow-up','callbackCopy',c.key)
+    :c.kind==='risk'?ui.button('Shift target dates','shiftTargets','','primary fl-primary')+ui.button('Open with fewer services','leanLaunch')
+    :c.target?ui.button('Open questions','todayOpen',c.ref,'primary fl-primary'):'<button type="button" class="cx-button primary fl-primary" data-act="week-item" data-v="'+esc(c.id)+'">Open task</button>';
 
   const awayText=c=>c.kind==='delivery'?'Your '+c.title+' delivery is still on the calendar.':c.kind==='callback'?'Your follow-up on '+c.title+' is still on '+ui.date(c.date)+'.':c.title+' is still in My Milestone.';
   const svg=d=>'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
@@ -153,17 +153,20 @@
     flame:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#e8833a" d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg>'};
   function cardDeck(g,d){
     const cards=d.cards, n=cards.length;
-    if(!n)return '<section class="cx-card"><h2>'+ (g.roadmap.complete?'Your opening plan is complete':'No active tasks right now')+'</h2></section>';
+    if(!n)return '<section class="cx-card fl-card fl-hero"><h2>'+ (g.roadmap.complete?'Your opening plan is complete':'No active tasks right now')+'</h2></section>';
     at=Math.max(0,Math.min(at,n-1));
-    const c=cards[at], status=c.pick?'Your pick':'Recommended';
-    const arrows=n>1?'<button type="button" class="tc-arrow prev" data-cx="todaySlide" data-id="-1" aria-label="Previous card">‹</button><button type="button" class="tc-arrow next" data-cx="todaySlide" data-id="1" aria-label="Next card">›</button>':'';
-    const canEdit=n>1 || g.today.choices.some(option=>ready(g,option) && identity(option)!==identity(c));
-    const swap=ui.host.canWrite() && canEdit?'<button type="button" class="tc-swap" data-cx="todaySwap" data-id="'+c.slot+'">'+ICON.swap+' Edit Today</button>':'';
-    const done=flash?'<p class="tc-done" role="status"><span aria-hidden="true">✓</span> '+esc(flash.label)+' <button type="button" data-cx="todayUndo">Undo</button>'+(flash.away?' <small>'+esc(awayText(flash.away))+'</small>':'')+'</p>':'';
-    return '<section class="tc-deck" aria-label="Today’s tasks">'+arrows+'<article class="tc-card" data-ref="'+esc(c.ref)+'" data-slot="'+c.slot+'">'+
-      '<header><span class="tc-pos">'+(at+1)+' of '+n+'</span>'+(n>1?'<span class="tc-dots" aria-hidden="true">'+cards.map(x=>'<i'+(x.slot===c.slot?' class="on"':'')+'></i>').join('')+'</span>':'')+(status?'<span class="tc-status'+(c.pick?' is-pick':'')+'">'+esc(status)+'</span>':'')+swap+'</header>'+
-      '<div class="tc-body"><div class="tc-text"><h2>'+esc(titleOf(c))+'</h2><p>'+esc([subOf(c,g),!c.pick && c.status!=='recommended'?statusOf(c):''].filter(Boolean).join(' · '))+'</p></div>'+photoOf(c)+'</div>'+
-      '<div class="tc-actions">'+actionsOf(c)+'</div>'+(c.kind==='callback'?'<details class="th-follow-options"><summary>More follow-up options</summary>'+ui.button('Followed up · Check back Monday','callbackNudge',c.key)+'<button type="button" class="wd-button" data-act="week-item" data-v="'+esc(c.id)+'">Open task</button></details>':'')+done+emberNote(g,c)+'</article></section>';
+    queueMicrotask(restoreDeckPosition);
+    const slides=cards.map((c,index)=>{
+      const status=c.pick?'Your pick':'Recommended';
+      const canEdit=n>1 || g.today.choices.some(option=>ready(g,option) && identity(option)!==identity(c));
+      const swap=ui.host.canWrite() && canEdit?'<button type="button" class="tc-swap" data-cx="todaySwap" data-id="'+c.slot+'">'+ICON.swap+' Edit Today</button>':'';
+      const done=flash?'<p class="tc-done" role="status"><span aria-hidden="true">✓</span> '+esc(flash.label)+' <button type="button" data-cx="todayUndo">Undo</button>'+(flash.away?' <small>'+esc(awayText(flash.away))+'</small>':'')+'</p>':'';
+      return '<article class="tc-card fl-card fl-hero"'+(index===at?'':' inert aria-hidden="true"')+' data-ref="'+esc(c.ref)+'" data-slot="'+c.slot+'">'+
+        '<header><span class="tc-pos">'+(index+1)+' of '+n+'</span>'+(n>1?'<span class="tc-dots">'+cards.map((x,i)=>'<button type="button" data-slide-to="'+i+'" aria-label="Card '+(i+1)+' of '+n+'" aria-pressed="'+(x.slot===c.slot)+'"><i></i></button>').join('')+'</span>':'')+(status?'<span class="tc-status'+(c.pick?' is-pick':'')+'">'+esc(status)+'</span>':'')+swap+'</header>'+
+        '<div class="tc-body"><div class="tc-text"><h2>'+esc(titleOf(c))+'</h2><p>'+esc([subOf(c,g),!c.pick && c.status!=='recommended'?statusOf(c):''].filter(Boolean).join(' · '))+'</p></div>'+photoOf(c)+'</div>'+
+        '<div class="tc-actions">'+actionsOf(c)+'</div>'+(c.kind==='callback'?'<details class="th-follow-options"><summary>More follow-up options</summary>'+ui.button('Followed up · Check back Monday','callbackNudge',c.key)+'<button type="button" class="wd-button" data-act="week-item" data-v="'+esc(c.id)+'">Open task</button></details>':'')+done+emberNote(g,c)+'</article>';
+    }).join('');
+    return '<section class="tc-deck" tabindex="0" aria-label="Today’s tasks">'+slides+'</section>';
   }
   const EMBER='<img src="/images/ember/thoughtful.webp" alt="">';
   const said=(text,date)=>String(text||'').replace('{date}',()=>ui.date(date));
@@ -173,14 +176,14 @@
     const text=(line && said(line.text,line.date)) || g.candleFocus.text || '';
     if(!text)return '';
     const label=card?.kind==='task'?'Why this task?':'Ember’s note';
-    return '<details class="tc-ember-note"><summary>'+EMBER+esc(label)+'</summary><p>'+esc(text)+'</p></details>';
+    return '<details class="tc-ember-note fl-band"><summary>'+EMBER+esc(label)+'</summary><p>'+esc(text)+'</p></details>';
   }
   /* The three rows under the card. The engine gives each line (guide.today.shortcuts); each opens its place in one tap. */
-  const row=(action,icon,title,text,tone)=>'<button type="button" class="tc-row'+(tone?' '+tone:'')+'" data-cx="'+action+'"><span class="tc-icon">'+ICON[icon]+'</span><span><strong>'+esc(title)+'</strong><small>'+esc(text)+'</small></span><span aria-hidden="true">›</span></button>';
+  const row=(action,icon,title,text,tone)=>'<button type="button" class="tc-row'+(tone?' '+tone:'')+'" data-cx="'+action+'"><span class="tc-icon fl-medallion'+(tone==='tc-safety'?' fl-sage':'')+'">'+ICON[icon]+'</span><span><strong>'+esc(title)+'</strong><small>'+esc(text)+'</small></span><span aria-hidden="true">›</span></button>';
   function belowCards(g){
     const s=g.today.shortcuts, inv=ui.host.inventory?ui.host.inventory():{count:0};
     const stock=s.inventory.text||(inv.count?inv.count+' '+(inv.count===1?'item':'items')+' in your practice':'What you have and what is on its way');
-    return '<nav class="tc-rows" aria-label="Shortcuts">'+row('todayInventory','box','Opening essentials',stock,'tc-inventory')+
+    return '<nav class="tc-rows fl-card fl-bento" aria-label="Shortcuts">'+row('todayInventory','box','Opening essentials',stock,'tc-inventory')+
       row('todaySuppliers','link','My suppliers',s.suppliers.text||'The brands you choose appear here')+
       row('todaySafety','shield','Service Safety',g.safety.binder.locked?'Seal My Menu to unlock your custom safety rules':g.safety.binder.checked+' of '+g.safety.binder.rules.length+' checked today','tc-safety')+'</nav>';
   }
@@ -188,10 +191,10 @@
   const short=d=>ui.host.fmt(d,'short');
   function weekRow(g){
     const agenda=ui.G.todayAgenda(g,g.desk.weekOf,g.desk.weekEnd);
-    const days=agenda.days.map((d,n)=>'<button type="button" data-cx="todayDay" data-id="'+d.date+'" class="'+(d.today?'current':'')+'" aria-label="'+esc(longDay(d.date)+(d.items.length?', '+d.items.length+' scheduled':''))+'">'+
+    const days=agenda.days.map((d,n)=>'<button type="button" data-cx="todayDay" data-id="'+d.date+'" class="'+(d.today?'current ':'')+(d.date===g.openingDate?'is-launch':'')+'" aria-label="'+esc(longDay(d.date)+(d.items.length?', '+d.items.length+' scheduled':''))+'">'+
       ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][n]+'<b>'+Number(d.date.slice(-2))+'</b>'+(d.items.length?'<i aria-hidden="true"></i>':'')+'</button>').join('');
     return '<section class="th-calendar"><header><span>'+esc(short(g.desk.weekOf)+' – '+short(g.desk.weekEnd))+'</span><button type="button" data-cx="todayWeek">View week <span aria-hidden="true">›</span></button></header>'+
-      '<div class="fu-week" role="group" aria-label="This week">'+days+'</div></section>';
+      '<div class="fu-week fl-card" role="group" aria-label="This week">'+days+'</div></section>';
   }
   /* The day sheet (the founder's addendum, December 7). A date opens that day; View week opens the same sheet with
      the week grouped by day and "Flexible this week". One action per row, on the same record Today's card uses, so
@@ -297,16 +300,45 @@
       '<div class="tj-facts">'+fact('Candles',j.lit+' of 7 lit')+fact('Readiness',j.readiness+'/100')+'<button type="button" data-cx="date">'+fact('Timing',g.openingDate?g.pace.text||'On track':'Set a date',weeks)+'</button></div>'+
       stairs+journeyDetail(g,ui.homeStairs.viewed||j.suggested||j.chapters[0].id)+blueprintStrip(g);
   }
-  ui.actions.todaySlide=step=>{
-    const n=deck(ui.guide()).cards.length;if(n<2)return;
-    at=(at+Number(step)+n)%n;ui.host.refresh();
-    document.querySelector('.tc-arrow'+(Number(step)<0?'.prev':'.next'))?.focus({preventScroll:true});
-  };
-  document.addEventListener('touchstart',e=>{touch=e.target.closest?.('.tc-card')&&e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
-  document.addEventListener('touchend',e=>{
-    if(!touch)return;const t=e.changedTouches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y;touch=null;
-    if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.5)ui.actions.todaySlide(dx<0?1:-1);
-  },{passive:true});
+  // The position is view state. Native scrolling never writes a task, date or choice.
+  function moveDeck(rail,index){
+    const card=rail.children[index];
+    if(!card)return;
+    rail.scrollLeft=card.offsetLeft-rail.firstElementChild.offsetLeft;
+    selectSlide(rail,index);
+  }
+  function selectSlide(rail,index){
+    const previous=rail.children[at];
+    const moveFocus=previous && previous!==rail.children[index] && previous.contains(document.activeElement);
+    if(moveFocus)rail.focus({preventScroll:true});
+    at=index;
+    Array.from(rail.children).forEach((card,i)=>{
+      card.inert=i!==index;
+      if(i===index)card.removeAttribute('aria-hidden');
+      else card.setAttribute('aria-hidden','true');
+    });
+  }
+  function restoreDeckPosition(){
+    const rail=document.querySelector('.th-home[data-view=today] .tc-deck');
+    if(rail)moveDeck(rail,at);
+  }
+  document.addEventListener('scroll',event=>{
+    const rail=event.target;
+    if(!rail.matches?.('.tc-deck'))return;
+    const stride=rail.children[1]?.offsetLeft-rail.firstElementChild.offsetLeft;
+    if(stride>0)selectSlide(rail,Math.min(rail.children.length-1,Math.max(0,Math.round(rail.scrollLeft/stride))));
+  },true);
+  document.addEventListener('click',event=>{
+    const dot=event.target.closest?.('[data-slide-to]');
+    if(dot)moveDeck(dot.closest('.tc-deck'),Number(dot.dataset.slideTo));
+  });
+  document.addEventListener('keydown',event=>{
+    const rail=event.target.closest?.('.tc-deck');
+    if(!rail || !['ArrowLeft','ArrowRight'].includes(event.key))return;
+    event.preventDefault();
+    const count=rail.children.length;
+    moveDeck(rail,(at+(event.key==='ArrowRight'?1:-1)+count)%count);
+  });
   function saveSlots(g,d,changes){
     const next={...d.saved,order:d.saved.order.slice(),picks:d.saved.picks.slice(),aside:d.saved.aside.slice()};
     for(const [slot,card] of changes){
@@ -431,7 +463,7 @@
     for(const item of g.today.deliveries.coming||[]){
       if(!item.date || item.date>g.asOf)waiting.push({id:'',text:item.title+(item.date?' · Expected '+ui.date(item.date):' · Awaiting delivery')});
     }
-    const section=(title,rows)=>rows.length?'<section class="le-week"><h3>'+title+'</h3>'+rows.map(x=>x.id?'<button type="button" data-act="week-item" data-v="'+esc(x.id)+'">'+esc(x.text)+'</button>':'<p>'+esc(x.text)+'</p>').join('')+'</section>':'';
+    const section=(title,rows)=>rows.length?'<section class="le-week fl-card"><h3>'+title+'</h3>'+rows.map(x=>x.id?'<button type="button" data-act="week-item" data-v="'+esc(x.id)+'">'+esc(x.text)+'</button>':'<p>'+esc(x.text)+'</p>').join('')+'</section>':'';
     const week=g.roadmap.items.filter(i=>i.state==='open' && (i.week===g.desk.weekOf || (i.due>=g.desk.weekOf && i.due<=g.desk.weekEnd)) && !d.cards.some(c=>c.id===i.id));
     return section('Waiting',waiting)+section('Planned for this week',week.map(i=>({id:i.id,text:i.title+' · '+(i.due?shortDay(i.due):'Flexible this week')})));
   }
@@ -442,7 +474,7 @@
     flash=undo?.on===g.asOf && undo.before && JSON.stringify(undo.order)===JSON.stringify(d.saved.order)
       ? {...undo,away:undo.away?ui.G.todayCard(g,undo.away):null} : null;
     resumeDay();
-    const tabs='<div class="th-periods" role="group" aria-label="Home">'+
+    const tabs='<div class="th-periods'+(period==='today'?' fl-segments':'')+'" role="group" aria-label="Home">'+
       '<button type="button" data-cx="todayPeriod" data-id="today" aria-pressed="'+(period==='today')+'">Today</button>'+
       '<button type="button" data-cx="todayPeriod" data-id="journey" aria-pressed="'+(period==='journey')+'" aria-label="Candle Journey, '+j.lit+' of 7 candles lit">Journey <span class="th-lit">'+ICON.flame+j.lit+'/7</span></button></div>';
     // The final layout: greeting, two tabs, one task card with its Ember note, three rows, the week above the five tabs.

@@ -77,10 +77,10 @@ async function layout(browser, width, f, seen) {
     assert.match(await page.text(home.locator('h1')), /^Good (morning|afternoon|evening), Ruby$/);
     assert.match(await page.text(home.locator('.th-date-line')), /^\w{3}, \w{3} \d+ • Launch \w{3} \d+$/);
     // The order down the page.
-    const tops = await page.evaluate(() => ['.th-mast .th-periods', '.th-strip h1', '.tc-card', '.tc-ember-note summary', '.tc-rows', '.th-calendar'].map(s => { const el = document.querySelector('.th-home ' + s); return el ? Math.round(el.getBoundingClientRect().top + scrollY) : -1; }));
+    const tops = await page.evaluate(() => ['.th-mast .th-periods', '.th-strip h1', '.tc-card:not([inert])', '.tc-ember-note summary', '.tc-rows', '.th-calendar'].map(s => { const el = document.querySelector('.th-home ' + s); return el ? Math.round(el.getBoundingClientRect().top + scrollY) : -1; }));
     assert.ok(tops.every(y => y >= 0), 'every block is on the page: ' + tops);
     assert.deepEqual(tops, tops.slice().sort((a, b) => a - b), 'in the approved order: ' + tops);
-    const note=home.locator('.tc-ember-note');
+    const note=home.locator('.tc-card:not([inert]) .tc-ember-note');
     assert.equal(await note.locator('p').isVisible(),false);
     await note.locator('summary').focus();
     await page.keyboard.press('Enter');
@@ -112,7 +112,7 @@ async function layout(browser, width, f, seen) {
     assert.match(await page.text(page.locator('.th-calendar header')), /^\w{3} \d+ – \w{3} \d+ View week/);
     assert.equal(await page.locator('.fu-week button').count(), 7);
     assert.equal(await page.locator('.fu-week button.current').count(), 1);
-    assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.th-home')).backgroundColor), 'rgb(250, 245, 240)', 'the warm cream page');
+    assert.match(await page.evaluate(() => getComputedStyle(document.body).backgroundImage), /linear-gradient\(rgb\(249, 244, 237\).*rgb\(244, 237, 228\)/, 'linen canvas');
     // The week strip clears the five tabs once she scrolls to it.
     await page.locator('.fu-week').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
     const strip = await page.locator('.fu-week').boundingBox(), nav = await page.locator('.c-nav').boundingBox();
@@ -130,9 +130,9 @@ async function calendar(browser, width, f, seen) {
   try {
     const key = LANDLORD + '@s2';
     // She swaps the follow-up off Today.
-    const card = page.locator('.tc-card');
+    const card = page.locator('.tc-card:not([inert])');
     assert.match(await page.text(card), /Is laundry included in the rent\?/);
-    await page.locator('.tc-swap').click();
+    await page.locator('.tc-card:not([inert]) .tc-swap').click();
     await page.shot('today-final-2-swap');
     // Build 134: Edit Today. Pick another ready task for this card under Recommended, then Save Today.
     { const edit = page.locator('.c-layer.is-open').last();
@@ -140,8 +140,8 @@ async function calendar(browser, width, f, seen) {
       await edit.locator('[data-pick]:enabled[aria-pressed=false]').first().click();
       await edit.locator('[data-save-today]').click(); }
     await page.waitForTimeout(450);
-    assert.equal(await page.locator('.tc-card[data-ref="callback:' + key + '"]').count(), 0, 'the follow-up is off Today');
-    const viewing = await page.text(page.locator('.tc-pos'));
+    assert.equal(await page.locator('.tc-card:not([inert])[data-ref="callback:' + key + '"]').count(), 0, 'the follow-up is off Today');
+    const viewing = await page.text(page.locator('.tc-card:not([inert]) .tc-pos'));
     // She taps its day, and it is still there.
     await page.locator('.fu-week button.current').click();
     const body = page.locator('.td-body');
@@ -182,7 +182,7 @@ async function calendar(browser, width, f, seen) {
     await page.closeSheet();
     // Closing returns her to the card she was on, and nothing reopens by itself.
     assert.equal(await page.locator('.c-layer.is-open').count(), 0);
-    assert.equal((await page.text(page.locator('.tc-pos'))).slice(0, 1), viewing.slice(0, 1), 'the same card position');
+    assert.equal((await page.text(page.locator('.tc-card:not([inert]) .tc-pos'))).slice(0, 1), viewing.slice(0, 1), 'the same card position');
     await page.waitForTimeout(500);
     assert.equal(await page.locator('.c-layer.is-open').count(), 0, 'the day sheet does not come back on its own');
     // The answer is in My Decision Log, under Suite B, with its date.
@@ -230,7 +230,7 @@ async function journey(browser, width, f, seen) {
     await page.locator('[data-cx=todayPeriod][data-id=journey]').click();
     const view = page.locator('.tj-journey');
     await view.waitFor();
-    assert.equal(await page.locator('.tc-card').count(), 0, 'the card belongs to the Today tab');
+    assert.equal(await page.locator('.tc-card:not([inert])').count(), 0, 'the card belongs to the Today tab');
     const facts = await page.text(page.locator('.tj-facts'));
     assert.match(facts, /^CANDLES \d of 7 lit READINESS \d+\/100 TIMING /i, 'candles, readiness and timing apart');
     assert.equal(await view.locator('.hs-pillar').count(), 4, 'four candles at a time');
@@ -272,7 +272,7 @@ async function journey(browser, width, f, seen) {
     await page.locator('nav [data-v=today]').click();
     assert.equal(await page.locator('[data-cx=todayPeriod][data-id=journey]').getAttribute('aria-pressed'), 'true');
     await page.locator('[data-cx=todayPeriod][data-id=today]').click();
-    assert.equal(await page.locator('.tc-card').count(), 1);
+    assert.equal(await page.locator('.tc-card:not([inert])').count(), 1);
     assert.deepEqual(page.errors, []);
   } finally { await page.close(); }
 }

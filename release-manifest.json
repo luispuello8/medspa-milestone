@@ -16,6 +16,26 @@
   },
   "builds": [
     {
+      "build": 141,
+      "date": "2026-12-07",
+      "by": "ChatGPT",
+      "title": "Today on warm linen",
+      "review": "founder",
+      "engine": "1.8.35",
+      "guide": "2026-12-07.guide.39",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Today groups your shortcuts on one sheet and marks launch day on the week strip.",
+        "Swipe the task deck or use its position dots to move between your tasks."
+      ],
+      "known": [
+        "Today is the first visual review. Other screens retain their current styling."
+      ],
+      "toTest": [
+        "Open Today, move to the next card, open its task and return. Check Edit Today, the three shortcuts, View week and Journey."
+      ]
+    },
+    {
       "build": 140,
       "date": "2026-12-07",
       "by": "Claude",

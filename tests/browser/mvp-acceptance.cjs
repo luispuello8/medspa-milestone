@@ -64,7 +64,7 @@ function founder(f) {
   const closeAll = async () => { for (let i = 0; i < 4 && await layers(); i++) { await sheet().locator('.cx-close').first().click(); await page.waitForTimeout(500); } };
   const taskOptions = async () => { const o = page.locator('.c-layer.is-open [data-task-options]'); await o.first().waitFor(); await o.first().click(); await page.waitForTimeout(300); };
   // Build 134: "Swap task" is "Edit Today", one sheet for the three cards, saved together.
-  const editToday = async () => { await page.locator('.tc-swap').click(); const all = page.locator('.c-layer.is-open [data-edit-filter=all]'); await all.waitFor(); await all.click(); await page.locator('.c-layer.is-open [data-pick]').first().waitFor(); };
+  const editToday = async () => { await page.locator('.tc-card:not([inert]) .tc-swap').click(); const all = page.locator('.c-layer.is-open [data-edit-filter=all]'); await all.waitFor(); await all.click(); await page.locator('.c-layer.is-open [data-pick]').first().waitFor(); };
   const pickToday = async ref => { await page.locator('.c-layer.is-open [data-pick="' + ref + '"]').click(); await page.locator('.c-layer.is-open [data-save-today]').click(); await page.waitForTimeout(500); };
   const nav = async id => { await page.locator('nav [data-v=' + id + ']').click(); await page.waitForTimeout(250); };
   const today = async () => {
@@ -72,9 +72,9 @@ function founder(f) {
     const tab = page.locator('[data-cx=todayPeriod][data-id=today]');
     if (await tab.getAttribute('aria-pressed') !== 'true') await tab.click();
   };
-  const cardRef = () => page.locator('.tc-card').getAttribute('data-ref');
-  const slotOf = async () => Number((await text(page.locator('.tc-pos'))).split(' ')[0]);
-  const toSlot = async n => { for (let i = 0; i < 4 && await slotOf() !== n; i++) await page.locator('.tc-arrow.next').click(); };
+  const cardRef = () => page.locator('.tc-card:not([inert])').getAttribute('data-ref');
+  const slotOf = async () => Number((await text(page.locator('.tc-card:not([inert]) .tc-pos'))).split(' ')[0]);
+  const toSlot = async n => { await page.locator('.tc-card:not([inert]) [data-slide-to="' + (n - 1) + '"]').click(); };
   const amounts = guide => Object.fromEntries(Object.entries(guide.money.expenses).map(([k, v]) => [k, v.amount]));
   const openSuite = async id => {
     await nav('milestone');
@@ -173,7 +173,7 @@ function founder(f) {
       assert.ok(picked, 'a milestone is offered');
       await pickToday(picked);
       assert.equal(await cardRef(), picked);
-      return 'Card ' + slot + ' now shows ' + (await text(page.locator('.tc-card h2, .tc-card h3').first()));
+      return 'Card ' + slot + ' now shows ' + (await text(page.locator('.tc-card:not([inert]) h2, .tc-card:not([inert]) h3').first()));
     });
     await check(2, 'After a reload the chosen card stays put', async () => {
       await page.reload();
@@ -201,7 +201,7 @@ function founder(f) {
       const pick = refs.find(r => r !== before && r !== picked && !/^callback:/.test(r)) || refs[0];
       await pickToday(pick);
       assert.equal(await cardRef(), pick);
-      await page.locator('[data-cx=todayUndo]').click();
+      await page.locator('.tc-card:not([inert]) [data-cx=todayUndo]').click();
       await page.waitForTimeout(400);
       assert.equal(await cardRef(), before);
       return 'Undo put the first card back in slot ' + other;
@@ -360,7 +360,7 @@ function founder(f) {
     });
     await check(5, 'Clearance above the five-tab bar', async () => {
       await today(); await toSlot(1);
-      const box = await page.locator('.tc-card .tc-actions').first().boundingBox(), bar = await page.locator('.c-nav').boundingBox();
+      const box = await page.locator('.tc-card:not([inert]) .tc-actions').first().boundingBox(), bar = await page.locator('.c-nav').boundingBox();
       assert.ok(box && bar && box.y + box.height <= bar.y + 1, 'Today\'s card actions sit above the tabs');
       const seen = [];
       for (const id of ['today', 'money', 'milestone']) {

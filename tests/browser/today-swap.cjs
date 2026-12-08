@@ -39,9 +39,9 @@ async function open(browser, width, f, plan, height = 812) {
   await page.reload();
   await page.locator('nav [data-v=today]').click();
   page.g = () => page.evaluate(() => MMCompanionHost.guide());
-  page.card = () => page.locator('.tc-card');
+  page.card = () => page.locator('.tc-card:not([inert])');
   page.text = async loc => (await loc.innerText()).replace(/\s+/g, ' ').trim();
-  page.toSlot = async n => { for (let i = 0; i < 4 && !(await page.text(page.locator('.tc-pos'))).startsWith(n + ' of'); i++) await page.locator('.tc-arrow.next').click(); };
+  page.toSlot = async n => { await page.locator('.tc-card:not([inert]) [data-slide-to="' + (n - 1) + '"]').click(); };
   page.noOverflow = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scroll');
   page.aboveNav = async loc => {
     const box = await loc.boundingBox(), nav = await page.locator('.c-nav').boundingBox();
@@ -77,7 +77,7 @@ async function swapWalk(browser, width, f, seen) {
     assert.match(card, /Expected today/);
     assert.match(card, /Check Circadia delivery/);
     assert.match(card, /Mark received/); assert.match(card, /Still waiting/);
-    await page.aboveNav(page.locator('.tc-actions'));
+    await page.aboveNav(page.locator('.tc-card:not([inert]) .tc-actions'));
     await page.card().locator('.tc-ember-note summary').click();
     assert.match(await page.text(page.card().locator('.tc-ember-note p')), /unbox your Circadia order/, 'Ember speaks about the card she is looking at (Build 121)');
     await page.noOverflow();
@@ -85,7 +85,7 @@ async function swapWalk(browser, width, f, seen) {
     if (shots && width === 375) await page.screenshot({path: path.join(shots, 'today-swap-1-before-375.png')});
 
     // The sheet: Replace card 2 of 3, ready milestones with a picture, title and chapter or suite.
-    await page.locator('.tc-swap').click();
+    await page.locator('.tc-card:not([inert]) .tc-swap').click();
     const sheet = page.locator('.c-layer.is-open').last();
     assert.match(await page.text(sheet), /Edit Today/);
     assert.match(await page.text(sheet), /Card 2 now/);
@@ -102,7 +102,7 @@ async function swapWalk(browser, width, f, seen) {
     assert.match(await page.text(page.card()), /Check Circadia delivery/);
 
     // Swap, then Undo straight away.
-    await page.locator('.tc-swap').click();
+    await page.locator('.tc-card:not([inert]) .tc-swap').click();
     await sheet.locator('[data-edit-filter=space]').click();
     await suiteB.click();
     await sheet.locator('[data-save-today]').click();
@@ -114,18 +114,18 @@ async function swapWalk(browser, width, f, seen) {
     assert.match(card, /Open questions/);
     assert.match(card, /Suite B added to Today Undo/);
     assert.match(await page.text(page.card().locator('.tc-done small')), /Your Circadia delivery is still on the calendar/);
-    await page.locator('[data-cx=todayUndo]').click();
+    await page.locator('.tc-card:not([inert]) [data-cx=todayUndo]').click();
     await page.waitForTimeout(200);
     assert.match(await page.text(page.card()), /Check Circadia delivery/, 'Undo puts the delivery back in slot 2');
-    assert.match(await page.text(page.locator('.tc-pos')), /^2 of 3/);
+    assert.match(await page.text(page.locator('.tc-card:not([inert]) .tc-pos')), /^2 of 3/);
 
     // Swap again and keep it.
-    await page.locator('.tc-swap').click();
+    await page.locator('.tc-card:not([inert]) .tc-swap').click();
     await sheet.locator('[data-edit-filter=space]').click();
     await suiteB.click();
     await sheet.locator('[data-save-today]').click();
     await page.waitForTimeout(350);
-    await page.aboveNav(page.locator('.tc-actions'));
+    await page.aboveNav(page.locator('.tc-card:not([inert]) .tc-actions'));
     say('After: ' + (await page.text(page.card())) + ' · Ember: ' + (await page.text(page.card().locator('.tc-done small'))));
     if (shots && width === 375) await page.screenshot({path: path.join(shots, 'today-swap-3-after-375.png')});
     const after = await page.g();
@@ -135,7 +135,7 @@ async function swapWalk(browser, width, f, seen) {
     assert.deepEqual(after.roadmap.callbacks.map(r => [r.key, r.date]), before.roadmap.callbacks.map(r => [r.key, r.date]), 'the follow-up');
 
     // Open questions: the guided questions for Suite B. Back on Today and reload.
-    await page.locator('.tc-card [data-cx=todayOpen]').click();
+    await page.locator('.tc-card:not([inert]) [data-cx=todayOpen]').click();
     const task = page.locator('.c-layer.is-open').last();
     assert.match(await page.text(task), /Suite B/);
     assert.match(await page.text(task.locator('.rq-suites [aria-pressed=true], .rq-suites .is-on, .rq-suites [aria-current]').first()).catch(() => 'Suite B'), /Suite B/);
@@ -235,14 +235,14 @@ async function received(browser, width, f) {
   const page = await open(browser, width, f, ruby(f));
   try {
     await page.toSlot(2);
-    await page.locator('.tc-card [data-cx=todayReceived]').click();
+    await page.locator('.tc-card:not([inert]) [data-cx=todayReceived]').click();
     await page.locator('.oi-form label:has([name=have][value=yes])').click();await page.locator('.oi-form label:has([value=in_suite])').click();await page.locator('.oi-form button[type=submit]').click();
     await page.waitForTimeout(300);
     const g = await page.g();
     assert.equal(g.shop.needs.find(n => n.id === 'skincare').buy.status, 'received');
     assert.ok(!g.calendar.events.some(e => e.kind === 'delivery'));
-    assert.equal(await page.locator('.tc-card').filter({hasText: 'Circadia'}).count(), 0);
-    assert.match(await page.text(page.locator('.tc-pos')), / of 3$/, 'Ember filled the slot');
+    assert.equal(await page.locator('.tc-card:not([inert])').filter({hasText: 'Circadia'}).count(), 0);
+    assert.match(await page.text(page.locator('.tc-card:not([inert]) .tc-pos')), / of 3$/, 'Ember filled the slot');
     assert.match(await page.text(page.locator('.tc-inventory')), /1\/\d+ in (Suite A|my suite)/i);
     assert.deepEqual(page.errors, []);
   } finally { await page.close(); }
@@ -277,11 +277,11 @@ async function oneTask(browser, width, f) {
   p = G.setStep(p, K, 'step:open-soft', false, D);
   const page = await open(browser, width, f, p, width === 320 ? 640 : 812);
   try {
-    assert.equal(await page.locator('.tc-card').count(), 1);
-    assert.match(await page.text(page.locator('.tc-pos')), /^1 of 1/);
-    assert.equal(await page.locator('.tc-swap').count(), 0, 'nothing to swap it for');
+    assert.equal(await page.locator('.tc-card:not([inert])').count(), 1);
+    assert.match(await page.text(page.locator('.tc-card:not([inert]) .tc-pos')), /^1 of 1/);
+    assert.equal(await page.locator('.tc-card:not([inert]) .tc-swap').count(), 0, 'nothing to swap it for');
     assert.equal(await page.locator('.tc-arrow').count(), 0);
-    await page.aboveNav(page.locator('.tc-actions'));
+    await page.aboveNav(page.locator('.tc-card:not([inert]) .tc-actions'));
     await page.noOverflow();
     assert.deepEqual(page.errors, []);
   } finally { await page.close(); }
@@ -291,16 +291,19 @@ async function narrow(browser, f) {
   const page = await open(browser, 320, f, ruby(f), 640);
   try {
     await page.toSlot(2);
-    await page.aboveNav(page.locator('.tc-actions'));
+    await page.aboveNav(page.locator('.tc-card:not([inert]) .tc-actions'));
     await page.noOverflow();
     // Swipe to the next card on a touch screen.
-    const box = await page.card().boundingBox();
-    await page.evaluate(({x, y}) => {
-      const el = document.querySelector('.tc-card'), touch = (cx) => new Touch({identifier: 1, target: el, clientX: cx, clientY: y});
-      el.dispatchEvent(new TouchEvent('touchstart', {touches: [touch(x + 200)], changedTouches: [touch(x + 200)], bubbles: true}));
-      el.dispatchEvent(new TouchEvent('touchend', {touches: [], changedTouches: [touch(x + 40)], bubbles: true}));
-    }, {x: box.x, y: box.y + 60});
-    assert.match(await page.text(page.locator('.tc-pos')), /^3 of 3/, 'a swipe left shows the next card');
+    const rail=page.locator(".tc-deck"), box=await page.card().boundingBox();
+    const client=await page.context().newCDPSession(page);
+    const y=box.y+60, start=box.x+box.width-20;
+    await client.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:start,y}]});
+    for(let dx=30;dx<box.width-20;dx+=30){
+      await client.send("Input.dispatchTouchEvent",{type:"touchMove",touchPoints:[{x:start-dx,y}]});
+    }
+    await client.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+    await rail.locator("article:not([inert]) [data-slide-to=\"2\"][aria-pressed=true]").waitFor();
+    assert.match(await page.text(page.locator('.tc-card:not([inert]) .tc-pos')), /^3 of 3/, 'a swipe left shows the next card');
     if (shots) await page.screenshot({path: path.join(shots, 'today-swap-320.png')});
     assert.deepEqual(page.errors, []);
   } finally { await page.close(); }

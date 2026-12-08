@@ -55,7 +55,7 @@ async function run(){
       await capture(page,width,'today');
       // Two staged choices save together. Closing discards both and Undo restores both after reload.
       async function editTwo(){
-        await page.locator('[data-cx=todaySwap]').click();
+        await page.locator('.tc-card:not([inert]) [data-cx=todaySwap]').click();
         await top().locator('[data-edit-slot="1"]').click();
         await top().locator('[data-edit-filter=space]').click();
         await top().locator('[data-pick*="step:space-included"]').first().click();
@@ -82,7 +82,7 @@ async function run(){
       assert.deepEqual(await refs(),both);
       await page.getByRole('button',{name:'Undo',exact:true}).click();
       assert.deepEqual(await refs(),before);
-      await page.locator('[data-cx=todaySwap]').click();
+      await page.locator('.tc-card:not([inert]) [data-cx=todaySwap]').click();
       await top().locator('[data-edit-slot="1"]').click();
       await top().locator('[data-edit-filter="space"]').click();
       await capture(page,width,'edit-today');
@@ -93,8 +93,8 @@ async function run(){
       const after=await refs();
       assert.equal(after.order[0],before.order[0]);assert.equal(after.order[2],before.order[2]);
       assert.match(after.picks[1],/space-included/);
-      await page.locator('[data-cx=todaySlide].next').click();
-      await page.locator('.tc-actions button').first().click();
+      await page.locator('.tc-card:not([inert]) [data-slide-to="1"]').click();
+      await page.locator('.tc-card:not([inert]) .tc-actions button').first().click();
       const bed=top().locator('[data-rent-suite] input[value=chair]');
       await bed.locator('..').click();
       await top().getByRole('button',{name:'Save & mark complete'}).click();
