@@ -745,3 +745,93 @@ Every part is a write the engine already had: `G.setStep`, `G.setBlank` (the pra
 **What a screen builds.** One sheet component for `confirm` (question, two pills, the card, the fields after Yes, one confirmation line) and one for `file` (the stand pills, the askers as a row of choices, the check-back days, the renewal days, the fields, "Not part of my setup" as a quiet text link). Read every word from the sheet. The records step draws `plan.rows` as a list going down, one tap per row.
 
 **Not in this build.** Have or need (six tasks in the sample plan, eight with the bed steps) is still `full: false`. A bank fee is kept as her answer and her note: there is no Money line for it. The booking page asks for no amount. On an Ask and wait task with no outside wait, a tap on "Asked · Waiting" with no day is still not kept (Build 144 behaviour); a record keeps it.
+
+## Engine 1.8.40: the Have or need sheets
+
+This build uses engine 1.8.40, guide 43 and plan format 15. Nothing new is saved. Have or need was the last kind, so every task on her roadmap is now a full sheet (`full: true`). This is the engine side of Round 5 of the one-sheet design (`docs/mockups/task-sheets/index.html`): a list going down, one tap per row. The build number is added here when it is published, after the Ask and wait and Choose rounds.
+
+**The tasks.** Each one says which list it shows in `g.sheet.tasks[id].list`:
+
+| Task | `list` | The rows | The pill |
+| --- | --- | --- | --- |
+| `step:space-needs` Her room list for the tour | `checks` | The room checks that fit her menu | None: nothing to tap |
+| `step:space-tour` Visit two spaces | `tour` | The same checks, for each space | To check / Has it ✓ |
+| `step:room-own` Mark what you already own | `have` | Her room list, without the bed | Still need / Have it ✓ |
+| `step:room-order` Order what is missing | `order` | What she does not have yet | To order / Ordered ✓ |
+| `step:sup-list` List the products you will use first | `have` | The products her menu uses | To order / On my shelf ✓ |
+| `step:sup-receive` Receive and check your first order | `receive` | What is on order | Not yet / Arrived ✓ |
+| `step:bed-own` Check the bed you already own | `have` | Her bed | Still need / Have it ✓ |
+| `step:bed-receive` Receive and check your bed | `receive` | Her bed, once it is on order | Not yet / Arrived ✓ |
+
+The last three kinds of list read her opening list, the one her inventory and Money read. The bed has steps of its own, so it is never on the room list.
+
+**Read.** `g.sheet.tasks[id]` for a task of kind `own` carries the shared facts of every sheet (Build 144) and adds:
+
+| Field | What it is |
+| --- | --- |
+| `list` | `checks`, `tour`, `have`, `order` or `receive` |
+| `pill` | `{ off, on }`: the two labels of the pill on every row. `null` on a list of checks |
+| `eyebrow`, `suites`, `target` | On the tour: "Which space are you in?", her spaces `[{ id, label, picked, line, blank }]`, and the one to show first (the suite she chose, else the first). `blank: true` is room for one more space. Elsewhere `suites` is `[]` and `target` is `''` |
+| `views` | `{ <space id or ''>: view }`. Show `views[target]` |
+| `view.count`, `view.on`, `view.of` | The line over the list ("Room essentials · 3 of 9 yours") and its two numbers |
+| `view.rows` | `[{ id, name, sub, on, tap, locked, tray }]`, in the order to show them |
+| `view.empty` | The line to show when there are no rows ("You own everything on the list. Nothing to order."). `''` otherwise |
+| `view.fields` | What is asked under the list. On the tour: who else shares the space (a note, `max` 200) |
+| `view.line` | What Today shows under the title once the step is done ("3 yours, 6 still to buy") |
+| `primary` | `{ label, does }`: the one filled button. `does: 'done'` completes the step with her tap ("That is everything I own"). `does: 'close'` only closes the sheet: the step is done already, or it completes itself |
+| `needs` | What completes a step her tap cannot ("This step is complete when your order has arrived."). `''` otherwise |
+| `complete`, `ticked`, `canUndo`, `said`, `after` | As on a Do and confirm sheet |
+
+**A row.**
+
+| Field | What it is |
+| --- | --- |
+| `sub` | The one line under the name: "At home", "$139 est.", "Arriving this week", "On order", "Damaged or short". `''` when there is nothing true to say |
+| `on` | Which label the pill shows |
+| `tap` | `false` when the pill cannot change here. `locked` then says why, in words to show: "On order", "Arrived December 3", "$210 paid", "From your answers" |
+| `tray` | `null`, or `{ fields, said }`: what the row asks once she has said yes. Open it when she taps the row's name |
+
+What a tray asks, by list:
+
+- `have`: `place` (pills: At home, In suite, and Suite provides only where the suite she chose can provide it) and `spot` (a note, `max` 60). Not on the product list: a product has no tray.
+- `order`: `arrive` (pills: This week, Next week, Not sure yet; each option carries the `date` it stands for, and the field carries `date`, her day) and `paid` (an amount, folded, with `est` and `hint` when her plan holds an estimate).
+- `receive`: `how` (pills: As ordered, Damaged or short) and `note` (show it `when` `how` is `problem`).
+
+`tray.said` is the sentence for that row after her tap ("$139 est. came off Money › To open.", "Ordered. Today shows it the day it arrives.", "Checked in. It is in your practice now.").
+
+**Write.** One call, the same as every other sheet: `G.sheetSave(plan, knowledge, guide, taskId, change, asOf)`.
+
+| `change` | What it does |
+| --- | --- |
+| `{ row, on: true or false }` | The pill on that row. On the tour add `target`, the space |
+| `{ row, fields: { place } }`, `{ row, fields: { spot } }` | Where a thing she has is |
+| `{ row, fields: { arrive } }` | When an order arrives: an option id (`week`, `next`, `unsure`) or a date |
+| `{ row, fields: { paid } }` | What she paid for an order: a number. It goes to Money |
+| `{ row, fields: { how } }`, `{ row, fields: { note } }` | How an order arrived, and what was wrong |
+| `{ target, fields: { share } }` | The note under the tour's list |
+| `{ done: true }` | The filled button, when `primary.does` is `done`. `{ done: false }` is Undo, when `canUndo` |
+
+Pass the guide `G.build` returned, not a copy of it. A change to her opening list builds her guide again (her first answers decide what she already has), and the engine remembers what each guide was built from. With a copy, a row tap changes nothing.
+
+**What follows from a tap, with nothing more to build.**
+
+- Have it: the thing leaves her list to buy, and its estimate leaves Money › To open.
+- Suite provides: written to the suite's own record, so her list, the suite record and Money agree.
+- Ordered: Money and her inventory show it on order. With a day, Today shows it the day it arrives.
+- What she paid: replaces the estimate in Money. An order she has paid for is not taken back with a tap (`tap: false`).
+- Arrived: the receipt is dated in her log, and the step that receives it completes.
+- A tap taken back (Still need, To order, Not yet) returns her plan to where it stood. An order goes back to its quote when it had one.
+
+**Added to the earlier kinds, nothing removed.**
+
+- The sheet for `step:sup-order` (Place your first order) keeps its Order total box once her opening list is started. Before this the box was gone in that state and the step could not be finished from its sheet.
+- `guide.room.checks`: `[{ id, label, for }]`, the room checks that fit her menu. Laundry is a check only when her services use towels and linens. `for` is `hydro`, `linens` or `''`.
+- G.previewInventorySummary(guide, knowledge): her opening list in the shape of G.selectInventorySummary(guide), before the list is started as well. Read only. A sheet shows her rows with it before anything is saved; her first tap starts the list.
+
+**What a screen builds.** A list. For each row: its name, `sub` under it, and one pill showing `pill.on` or `pill.off`. A tap on the pill sends `{ row, on }`. A tap on the name of a row that has a `tray` opens it under the row: its fields and `said`. Over the list, `count`. Under it, `view.fields`. One filled button, `primary.label`: when `primary.does` is `done` it sends `{ done: true }`, otherwise it only closes. On the tour, her spaces as pills over the list; tapping one shows `views[<its id>]`.
+
+**Not in this build.**
+
+- Taking a check off the room list (`step:space-needs`). That would be something new to save, and it waits for the founder's decision. The list shows the checks with nothing to tap.
+- A row for each product in an order. Her plan keeps an order as one line ("Professional skincare line"), so the arrival is one row. Her products say "In your order" on the product list.
+- Naming a new space on the tour. A space she has not recorded is "Space 1" or "Space 2"; its name is set where her spaces are kept.

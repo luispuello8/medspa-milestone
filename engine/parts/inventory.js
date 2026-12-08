@@ -336,6 +336,10 @@
     const receiptKey='receipt-'+Array.from(id).reduce((h,c)=>Math.imul(h,31)+c.charCodeAt(0)|0,0).toString(36).replace('-','n');
     return G.logCallbackReply(p,K,task,on,message,'',receiptKey);
   }
+  /* Engine 1.8.40: her opening list as a Have or need sheet shows it. Before her list is started this is the list as
+     it will be the moment she makes her first change (G.updateOpeningInventory starts it), so a sheet can show her
+     rows before anything is saved. Once it is started this is G.selectInventorySummary, nothing else. Read only. */
+  function previewInventorySummary(g,K){return selectInventorySummary(g.openingInventory?g:{...g,openingInventory:materialize(g,{},K)});}
   /* Build 126: the gear on her opening list, for the suite record. `key` is what a suite's `provides` holds for an
      item with no need of its own. */
   function openingPresets(){return preset.map(p=>({id:p.sourceRefId,key:p.sourceRefId.slice(7),name:p.name,need:p.need}));}
@@ -369,5 +373,5 @@
       if(delivery && !old.receivedOn){next.receivedOn=on;next.owned=false;}
       ctx.slice.records[id]=next;
     }
-  },functions:{openingPresets,reconcileInventory,selectInventorySummary,syncOpeningInventory,updateOpeningInventory}});
+  },functions:{openingPresets,reconcileInventory,selectInventorySummary,previewInventorySummary,syncOpeningInventory,updateOpeningInventory}});
 });
