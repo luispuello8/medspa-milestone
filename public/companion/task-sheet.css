@@ -1,28 +1,45 @@
 .task-contract-sheet .c-panel { background: #f8f3ee; }
 .task-contract-sheet .cx-sheet { max-width: 44rem; margin: auto; }
 .ts-body { display: grid; gap: 14px; color: #392d30; overflow-wrap: anywhere; }
-.ts-body p, .ts-body ul { margin: 0; }
+.ts-body p, .ts-body ul:not(.ts-own-list) { margin: 0; }
 .ts-body .ts-meta, .ts-body .ts-small { font-size: .82rem; color: #665b59; }
-.ts-ember { padding-inline-start: 12px; border-inline-start: 3px solid #a77f84; }
+.ts-ember { display: flex; align-items: center; gap: 12px; background: #faf0f3; border-radius: 18px; padding: 12px 14px; }
+.ts-ember img { width: 40px; height: 40px; flex: none; }
 .ts-card, .ts-tray, .ts-body footer { display: grid; gap: 12px; }
 .ts-card { background: #fffcf9; border: 1px solid #e1d6cf; border-radius: 20px; padding: 16px; }
 .ts-label { font-weight: 650; font-size: .88rem; }
 .ts-pills, .ts-chips, .ts-feedback { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .ts-body button, .ts-body summary { font: inherit; color: #59263a; cursor: pointer; }
 .ts-body [data-ts] { min-height: 44px; padding: 7px 13px; border: 1px solid #d4c6c0; border-radius: 20px; background: #fffcf9; }
-.ts-body [aria-pressed=true] { background: #59263a; color: white; border-color: #59263a; }
+.ts-body [aria-pressed=true] { background: #f7e8ed; color: #541e32; border-color: #a88390; }
 .ts-chips span { padding: 5px 9px; border-radius: 15px; background: #f1e9e3; font-size: .83rem; }
 .ts-tray { background: #edf2e9; border-radius: 15px; padding: 13px; }
 .ts-body summary { padding: 10px 0; }
 .ts-body input, .ts-body textarea { width: 100%; min-width: 0; padding: 10px; box-sizing: border-box; border-radius: 12px; background: #fffdfa; border: 1px solid #cdbfba; color: inherit; font: inherit; }
 .ts-feedback { color: #385441; font-weight: 600; }
 .ts-feedback span { flex: 1; }
-.ts-body [data-ts=undo], .ts-body [data-ts=later], .ts-body [data-ts=copy] { background: transparent; border: 0; text-decoration: underline; justify-self: start; }
+.ts-body [data-ts=undo], .ts-body [data-ts=later] { background: transparent; border: 0; text-decoration: underline; justify-self: start; }
 .ts-body footer .primary { color: white; }
 .ts-card .ts-option { display: grid; gap: 4px; padding: 14px; border-radius: 14px; text-align: start; }
 .ts-card .ts-option[aria-pressed=true] { background: #fff7fa; color: #502038; box-shadow: inset 0 0 0 1px currentColor; }
 .ts-option strong { font-size: 1rem; }
 .ts-suggested { font-size: .82rem; font-weight: 700; color: #395d44; }
+
+.task-contract-sheet .cx-sheet { font-family: "Floating Jakarta", system-ui, sans-serif; }
+.task-contract-sheet .cx-sheet-head h2 { font: 600 31px/1.04 "Floating Cormorant", Georgia, serif; color: #541e32; }
+.ts-top { display: flex; gap: 10px; align-items: center; }
+.ts-chapter { border-radius: 999px; padding: 6px 12px; background: #f7e8ed; color: #541e32; font-weight: 600; }
+.ts-label { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: #6e5f58; }
+.ts-body ul:not(.ts-own-list) { list-style: disc outside; padding-inline-start: 1.3em; }
+.ts-body summary { display: flex; align-items: center; min-height: 44px; color: #541e32; list-style: none; }
+.ts-body summary::-webkit-details-marker { display: none; }
+.ts-body [data-ts=copy] { justify-self: start; }
+.ts-option { grid-template-columns: 22px 1fr; align-items: start; }
+.ts-option i { display: grid; place-items: center; width: 20px; height: 20px; border: 1px solid #ad959b; border-radius: 50%; }
+.ts-option[aria-pressed=true] i { background: #541e32; color: white; }
+.ts-body footer { position: sticky; bottom: 0; z-index: 1; background: #f8f3ee; border-top: 1px solid #e1d6cf; padding: 8px 0 max(8px, env(safe-area-inset-bottom)); }
+.ts-body footer .primary { min-height: 44px; border-radius: 999px; background: #541e32; color: white; }
+
 .ts-own-list { list-style: none; padding: 0; }
 .ts-own-list li { padding: 9px 0; }
 .ts-own-list li + li { border-top: 1px solid #e1d6cf; }

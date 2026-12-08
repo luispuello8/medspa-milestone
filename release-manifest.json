@@ -30,7 +30,7 @@
       ],
       "known": [
         "Your room checklist comes from your menu. Deliveries are checked in by order line. Product quantities are kept in Opening essentials.",
-        "The shared task sheet styling is awaiting review."
+        "Booking suggestions use your role and menu. The engine does not yet compare the applicable subscription tier and billing cadence with your monthly budget."
       ],
       "toTest": [
         "Check the sink at one space, switch to another, then reopen the first space and look for its check.",

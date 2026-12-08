@@ -58,8 +58,8 @@
   }
   function chooseBody(s) {
     const options = s.options.map(o => '<button type="button" class="ts-option" data-ts="pick" data-value="' + esc(o.id) +
-      '" aria-pressed="' + o.chosen + '"><strong>' + esc(o.label) + '</strong>' + line(o.line) + line(o.price) +
-      (o.suggested ? line(s.suggestedLabel, 'ts-suggested') + line(o.why, 'ts-small') : '') + '</button>').join('');
+      '" aria-pressed="' + o.chosen + '"><i aria-hidden="true">' + (o.chosen ? '✓' : '') + '</i><span><strong>' + esc(o.label) + '</strong>' +
+      line(o.line) + line(o.price) + (o.suggested ? line(s.suggestedLabel, 'ts-suggested') + line(o.why, 'ts-small') : '') + '</span></button>').join('');
     const choice = s.choice;
     return '<section class="ts-card">' + line(s.settled) + label(s.pickEyebrow) + options + line(s.foot, 'ts-small') +
       (choice ? '<div class="ts-tray">' + fields(s.fields) + ui.link(choice.link?.href, choice.link?.label) +
@@ -122,8 +122,10 @@
       const finish = own ? '<button class="cx-button primary wide" ' +
         (s.primary.does === 'done' ? 'data-ts="complete"' : 'data-act="close"') + '>' + esc(s.primary.label) + '</button>' :
         answered ? '<button class="cx-button primary wide" data-act="close">Done</button>' : '';
-      body.innerHTML = line([s.chapter.title, s.kindLabel, s.meta].filter(Boolean).join(' · '), 'ts-meta') +
-        line(s.ember, 'ts-ember') + context(s, target) +
+      const chapter = [s.chapter?.number, s.chapter?.label || s.chapter?.title].filter(Boolean).join(' · ');
+      const top = '<div class="ts-top"><span class="ts-chapter">' + esc(chapter) + '</span>' + line(s.meta, 'ts-meta') + '</div>';
+      const ember = s.ember ? '<div class="ts-ember"><img src="/images/ember/default.svg" alt=""><p>' + esc(s.ember) + '</p></div>' : '';
+      body.innerHTML = top + ember + context(s, target) +
         (own ? ownBody(s, v, expanded) : v ? waitBody(s, v, stand, picked) : s.kind === 'confirm' ? confirmBody(s) : chooseBody(s)) +
         '<footer>' + finish + back + (!answered && s.canSkip ? control('skip', '', s.skipLabel) : '') +
         (later ? pills('schedule', [{id:'tomorrow',label:'Tomorrow'}, {id:'this',label:'This week'}, {id:'next',label:'Next week'}], '') : '') + '</footer>';
