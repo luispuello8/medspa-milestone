@@ -1,0 +1,123 @@
+{
+  "status": "Research draft for Claude",
+  "basis": "Build 152, dad19e4",
+  "suggestedChipOrder": [
+    "Everything",
+    "Room essentials",
+    "Content creation",
+    "Opening products"
+  ],
+  "moneyRule": "These are public US retail benchmarks per stated unit, before tax and shipping. Label an applicable planned purchase est. Preserve payments, then her own quote, ahead of an estimate. Ownership contributes no new amount to open. Leave unselected gear outside required opening steps and totals.",
+  "items": [
+    {
+      "group": "Content creation",
+      "category": "Filming phone or camera",
+      "use": "Film a room tour, a founder introduction or a short service explainer.",
+      "product": "DJI Osmo Pocket 3 (standard, camera only)",
+      "model": "CP.OS.00000301.01",
+      "unit": "one camera",
+      "currency": "USD",
+      "estimate": 373,
+      "checkedOn": "2026-12-08",
+      "sources": [
+        {
+          "seller": "B&H Photo",
+          "url": "https://www.bhphotovideo.com/c/product/1788803-REG/dji_cp_os_00000301_01_osmo_pocket_3.html",
+          "shows": [
+            "DJI Osmo Pocket 3 (standard, camera only)",
+            "$373.00"
+          ]
+        }
+      ],
+      "note": "An existing smartphone satisfies this row. The listed amount applies only if she chooses a separate camera. Holiday sale, down from $439. Recheck before promotion or refresh."
+    },
+    {
+      "group": "Content creation",
+      "category": "Phone tripod",
+      "use": "Set the phone at a repeatable height and film hands-free while setting up the room.",
+      "product": "NEEWER BASICS ST014",
+      "model": "66609076",
+      "unit": "one floor tripod with phone holder and flexible arm",
+      "currency": "USD",
+      "estimate": 35.99,
+      "checkedOn": "2026-12-08",
+      "sources": [
+        {
+          "seller": "NEEWER",
+          "url": "https://neewer.com/collections/phone-rigs/products/neewer-basics-st014-phone-tripod-stand-66609076",
+          "shows": [
+            "NEEWER BASICS ST014",
+            "$35.99"
+          ]
+        }
+      ],
+      "note": "The listing showed sold out at review. Use only as a price reference. The flexible arm can also cover top-down shots."
+    },
+    {
+      "group": "Content creation",
+      "category": "Video light",
+      "use": "Light a product label or a tabletop demo when the room light is uneven.",
+      "product": "Ulanzi VL-49 Rechargeable Mini LED Light (white)",
+      "model": "2215",
+      "unit": "one light",
+      "currency": "USD",
+      "estimate": 15.95,
+      "checkedOn": "2026-12-08",
+      "sources": [
+        {
+          "seller": "B&H Photo",
+          "url": "https://www.bhphotovideo.com/c/product/1606857-REG/ulanzi_2215_vl_49_rechargeable_mini_led.html",
+          "shows": [
+            "Ulanzi VL-49 Rechargeable Mini LED Light (white)",
+            "$15.95"
+          ]
+        }
+      ],
+      "note": "Light only. A ring light she owns can satisfy the same inventory row. A treatment light purchased for services stays in its existing group."
+    },
+    {
+      "group": "Content creation",
+      "category": "Phone microphone",
+      "use": "Record a short spoken explanation or a voiceover close to the phone.",
+      "product": "RØDE VideoMic Me-C+",
+      "model": "VMMC+",
+      "unit": "one plug-in directional microphone",
+      "currency": "USD",
+      "estimate": 79,
+      "checkedOn": "2026-12-08",
+      "sources": [
+        {
+          "seller": "B&H Photo",
+          "url": "https://www.bhphotovideo.com/c/product/1849608-REG/rode_vmmc_videomic_me_c_directional_microphone.html/overview",
+          "shows": [
+            "RØDE VideoMic Me-C+",
+            "$79.00"
+          ]
+        }
+      ],
+      "note": "Optional. This exact version needs a compatible USB-C phone."
+    },
+    {
+      "group": "Content creation",
+      "category": "Overhead phone stand",
+      "use": "Film both hands opening a kit, showing a product texture or arranging a facial tray.",
+      "product": "NEEWER DS026",
+      "model": "66609390",
+      "unit": "one tabletop overhead stand with phone holder",
+      "currency": "USD",
+      "estimate": 44.99,
+      "checkedOn": "2026-12-08",
+      "sources": [
+        {
+          "seller": "NEEWER",
+          "url": "https://neewer.com/collections/phone-rigs/products/neewer-ds026-overhead-phone-tripod-stand-66609390",
+          "shows": [
+            "NEEWER DS026",
+            "$44.99"
+          ]
+        }
+      ],
+      "note": "Optional alternative for a fixed tabletop setup. Only plan both stands if she wants two physical supports."
+    }
+  ]
+}
