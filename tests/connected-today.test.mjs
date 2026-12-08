@@ -213,11 +213,11 @@ test('01 Services: ember once she saves a vision, lit when she completes it, emb
   assert.equal(candle(guide(begin(), { answers: MICRO }), 'services').state, 'unlit');
 });
 
-test('02 My Menu: ember with any offer, lit when the menu is complete, ember again when unlocked', () => {
-  assert.equal(candle(guide(menu()), 'menu').state, 'ember');
+test('02 My Menu stays lit with a saved priced visit on old and new plans', () => {
+  assert.equal(candle(guide(menu()), 'menu').state, 'lit');
   const locked = lockedMenu();
   assert.equal(candle(guide(locked), 'menu').state, 'lit');
-  assert.equal(candle(guide(G.unlockMenu(locked)), 'menu').state, 'ember');
+  assert.equal(candle(guide(G.unlockMenu(locked)), 'menu').state, 'lit');
 });
 
 test('03 Money: lit only by her review of her numbers as they stand, and it goes back to ember when they change', () => {
@@ -278,7 +278,7 @@ test('a candle that opens again is the one she is on again, and with all four li
   p = G.reviewMoney(p, K, guide(p).money.review.rev, D);
   assert.equal(guide(p).candleFocus.candle, 'milestone');
   // She unlocks her menu: My Menu comes back in front of My Milestone. Nothing is locked while it is open.
-  assert.equal(guide(G.unlockMenu(p)).candleFocus.candle, 'menu');
+  assert.equal(guide(G.unlockMenu(p)).candleFocus.candle, 'milestone');
   // Her numbers change after her review: Money says so in its own words.
   const moved = guide(G.setCost(p, K, 'cost:rent', { amount: 900, kind: 'quote' })).candleFocus;
   assert.deepEqual([moved.candle, moved.action, moved.title, moved.hint], ['money', 'changed', W.next.money.changed.title, W.hints.continue]);

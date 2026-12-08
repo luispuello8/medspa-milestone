@@ -1,6 +1,4 @@
-// Build 101: My Menu says what stops it from being built (the founder, December 4: "I can't build my menu and it's
-// not locked"). Build 102 ("still happening!"): a treatment without a price no longer stops it. It is named in a quiet
-// note that opens it, the note is never under the button, and Money leaves it out. Real engine and customer UI.
+// Direct editing on a plan saved before Build 154.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -22,37 +20,42 @@ async function check(browser, width, fx) {
   });
   try {
     // Her menu: a priced facial, and a treatment named after her device with no price and no time yet. Not locked.
-    const plan=fx.G.setOffering(fx.menu(fx.vision(),{single:65}),fx.K,{name:'Glownar',service:'skin',kind:'treatment',approaches:['hands-on'],visit:'trt:hydrating',uses:[],status:'ready'},fx.D);
+    const plan=fx.G.setOffering(fx.lockedMenu(fx.menu(fx.vision(),{single:65})),fx.K,{name:'Glownar',service:'skin',kind:'treatment',approaches:['hands-on'],visit:'trt:hydrating',uses:[],status:'ready'},fx.D);
     await page.goto(origin+'/companion?sample=1');
-    await page.locator('.wd-card').waitFor();
+    await page.locator('nav [data-v=services]').waitFor();
     await page.evaluate(({plan,answers})=>{
       const key='mm-companion-sample-v2',s=JSON.parse(localStorage.getItem(key));
       s.guide=plan;s.answers=answers;localStorage.setItem(key,JSON.stringify(s));
     },{plan,answers:fx.A({role:'esthetician',services:['skin'],region:'Rhode Island'})});
     await page.reload();
-    await page.locator('.wd-card').waitFor();
+    await page.locator('nav [data-v=services]').waitFor();
     await page.locator('.c-nav button:has-text("My Menu")').first().click();
-    const build=page.locator('.vf-build-dock [data-v-action=menu-done]');
-    await build.waitFor();
-    assert.ok(!await build.isDisabled(),'one priced treatment is enough to build');
-    const hint=page.locator('.vf-build-dock .tm-lock-hint');
-    assert.match(await hint.innerText(),/Glownar has no price yet, so it stays out of your numbers\.[\s\S]*Set price/);
-    // The reason sits above the button, never under it.
-    const h=await hint.boundingBox(), b=await build.boundingBox();
-    assert.ok(h.y+h.height<=b.y+1,'the reason is above the button');
-    // It opens that treatment.
-    await hint.click();
-    await page.locator('.c-layer.is-open').last().waitFor();
-    assert.match(await page.locator('.c-layer.is-open').last().innerText(),/Glownar/);
-    await page.keyboard.press('Escape');
-    await page.locator('.c-layer.is-open').waitFor({state:'detached'}).catch(()=>{});
-    // Build my menu locks it; Money counts only what has a price.
-    await page.locator('.vf-build-dock [data-v-action=menu-done]').click();
-    await page.waitForFunction(()=>MMCompanionHost.guide().vision.myMenu.locked);
-    const counted=await page.evaluate(()=>{const v=MMCompanionHost.guide().money.verified.visit;return (v.draft||v).treatments.map(r=>r.name);});
-    assert.ok(!counted.includes('Glownar') && counted.includes('Classic Facial'), counted.join(', '));
+    const moneyNames=()=>page.evaluate(()=>MMCompanionHost.guide().money.verified.visit.treatments.map(r=>r.name));
+    assert.ok(!(await moneyNames()).includes('Glownar'));
+    const row=page.locator('.tm-card').filter({has:page.getByRole('heading',{name:'Glownar'})});
+    await row.getByRole('button',{name:'Set price for Glownar'}).click();
+    const form=page.locator('.c-layer.is-open').last();
+    await form.locator('[name=amount]').fill('95');
+    await form.locator('[name=minutes]').fill('45');
+    await form.locator('[data-save]').click();
+    await page.waitForFunction(()=>MMCompanionHost.guide().money.verified.visit.treatments.some(r=>r.name==='Glownar'));
+    await row.getByRole('button',{name:'Remove Glownar from menu'}).click();
+    await page.getByRole('button',{name:'Remove from menu',exact:true}).click();
+    await row.waitFor({state:'detached'});
+    assert.ok(!(await moneyNames()).includes('Glownar'));
+    await page.reload();
+    assert.ok(!(await moneyNames()).includes('Glownar'));
+    await page.locator('nav [data-v=services]').click();
+    await page.locator('.fa-dismiss[data-v-action=remove-vision-service][data-v-id=skin]').click();
+    await page.locator('[data-mm-confirm=yes]').click();
+    await page.waitForFunction(()=>!MMCompanionHost.guide().vision.services.find(s=>s.id==='skin').inVision);
+    assert.ok(!(await moneyNames()).includes('Classic Facial'));
+    const add=page.getByRole('button',{name:'Add another service'});
+    if(await add.isVisible())await add.click();
+    await page.locator('[data-v-action=status-add][data-v-id=skin]').click();
+    await page.waitForFunction(()=>MMCompanionHost.guide().vision.services.find(s=>s.id==='skin').inVision);
     assert.deepEqual(errors,[]);
-    console.log(width+' px passed: builds with Glownar unpriced; the note names it, sits above the button and opens it; Money leaves it out.');
+    console.log(width+' px passed: priced, removed, reloaded and opened Services for editing.');
   }finally{await page.close()}
 }
 (async()=>{

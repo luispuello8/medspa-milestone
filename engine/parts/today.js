@@ -178,7 +178,7 @@
       suppliers: { brands: brands, task: step ? step.id : '', taskTitle: step ? step.title : '',
         text: names.length ? names.slice(0, 2).join(', ') + (names.length > 2 ? ' +' + (names.length - 2) : '') + ' · Open supplier account' : step ? step.title : '' },
       safety: { state: state, total: total, done: done, services: services,
-        text: state === 'none' ? 'Choose your services to start your guide' : state === 'draft' ? 'Opens when you seal My Menu'
+        text: state === 'none' ? 'Choose your services to start your guide' : state === 'draft' ? 'Opens when you save an opening treatment'
           : 'For your ' + menu + (total ? ' · ' + done + ' of ' + total + ' in place' : '') }
     };
   }
@@ -271,7 +271,7 @@
         const list = vision.offerings || [], mine = vision.myMenu || {};
         if (list.length) out.decisions.push({ on: mine.completedOn || '', label: plural(list.length, 'treatment', 'treatments') + ' on your menu',
           text: list.slice(0, 3).map(o => o.label || o.name).join(', ') + (list.length > 3 ? ' +' + (list.length - 3) : ''), id: '' });
-        if (c.state !== 'lit') out.open.push({ kind: 'todo', id: '', key: '', label: list.length ? 'Lock your menu when the prices feel right' : 'Price your first treatment', text: '', date: '' });
+        if (c.state !== 'lit') out.open.push({ kind: 'todo', id: '', key: '', label: list.length ? 'Add a price and visit time to an opening treatment' : 'Price your first treatment', text: '', date: '' });
       } else {
         const review = (guide.money && guide.money.review) || {};
         if (review.reviewedOn) out.decisions.push({ on: review.reviewedOn, label: 'Numbers reviewed', text: review.current ? 'Still current' : 'Changed since your review', id: '' });

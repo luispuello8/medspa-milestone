@@ -324,11 +324,11 @@
       return row.name+' · '+[ch.amount!=null?currency(ch.amount):'',ch.minutes!=null?ch.minutes+' min':''].filter(Boolean).join(' · ');
     }).join('. ');
     ui.host.showTab('myMenu',()=>{
-      const locked=ui.guide().vision.myMenu.locked;
+
       ui.host.confirmSheet({kicker:'My Menu',title:'Save changes to My Menu?',message:summary,
-        acceptLabel:locked?'Update and relock menu':'Save menu changes',cancelLabel:'Back to Profits'},accepted=>{
+        acceptLabel:'Save menu changes',cancelLabel:'Back to Profits'},accepted=>{
         if(!accepted){ui.host.showTab('money');return;}
-        if(!ui.host.canWrite() || ui.guide().vision.myMenu.locked!==locked ||
+        if(!ui.host.canWrite() ||
            pf.changes.some((ch,i)=>JSON.stringify(ui.host.offeringState(ch.id))!==before[i])){
           ui.host.toast('Your menu changed. Review these prices again in Profits.');return;
         }

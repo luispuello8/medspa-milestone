@@ -190,7 +190,7 @@
     const stock=s.inventory.text||(inv.count?inv.count+' '+(inv.count===1?'item':'items')+' in your practice':'What you have and what is on its way');
     return '<nav class="tc-rows fl-card fl-bento" aria-label="Shortcuts">'+row('todayInventory','box','Opening essentials',stock,'tc-inventory')+
       row('todaySuppliers','link','My suppliers',s.suppliers.text||'The brands you choose appear here')+
-      row('todaySafety','shield','Service Safety',g.safety.binder.locked?'Seal My Menu to unlock your custom safety rules':g.safety.binder.checked+' of '+g.safety.binder.rules.length+' checked today','tc-safety')+'</nav>';
+      row('todaySafety','shield','Service Safety',g.safety.binder.locked?'Save an opening treatment to see your safety checks':g.safety.binder.checked+' of '+g.safety.binder.rules.length+' checked today','tc-safety')+'</nav>';
   }
   /* The week, slim, above the five tabs. View week lists what is dated or planned for these seven days. */
   const short=d=>ui.host.fmt(d,'short');

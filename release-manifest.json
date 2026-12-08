@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 154,
+      "date": "2026-12-08",
+      "by": "ChatGPT",
+      "title": "Edit Services and My Menu anytime",
+      "review": "founder",
+      "engine": "1.8.43",
+      "guide": "2026-12-08.guide.44",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Add or remove services and treatments directly on saved plans.",
+        "Saving a priced opening treatment updates Money and Today. Client menu preview is still available."
+      ],
+      "known": [
+        "Money needs a price and visit time before it can include a treatment."
+      ],
+      "toTest": [
+        "Open a previously saved Vision and add or remove a service.",
+        "Edit the price of an opening treatment in My Menu and check Money. Remove the treatment, then reload to confirm the change."
+      ]
+    },
+    {
       "build": 153,
       "date": "2026-12-08",
       "by": "Claude",

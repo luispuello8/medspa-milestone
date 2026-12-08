@@ -79,7 +79,7 @@ test('editing and removing microneedling preserves shared tasks, payment and its
   const change = { ...session.snapshot, work: { ...session.snapshot.work, guide: plan } };
   assert.equal((await save(session, change)).status, 200);
   const resumed = await open(maya), g = reading(resumed.snapshot);
-  assert.equal(g.vision.myMenu.locked, false); assert.equal(g.money.verified.visit.range, null);
+  assert.equal(g.vision.myMenu.completed, true); assert.ok(g.money.verified.visit.treatments.every(o=>o.serviceId!=='micro'));
   assert.equal(g.vision.offerings.find(o => o.id === 'off:2').amount, 210);
   assert(!g.safety.services.some(s => s.id === 'micro'));
   assert(g.safety.services.some(s => s.id === 'inject'));

@@ -247,14 +247,14 @@
   /* ChatGPT, Build 116: packages, shifting target dates, and moving one service to after opening. */
   ui.actions.createPackage=()=>{
     const v=ui.guide().vision, offers=v.offerings.filter(o=>o.kind==='treatment' && o.status==='ready');
-    if(v.myMenu.locked || !offers.length)return;
+    if(!offers.length)return;
     ui.form('Add a package',ui.field('Package name','name','','type="text" required maxlength="60"')+
       ui.chips('Treatment','item',offers.map(o=>[o.id,o.label]),offers[0].id)+
       ui.field('Visits in package','visits',3,'type="number" required min="1" max="99" step="1"')+
       ui.field('Total package price ($)','amount','','type="number" required min="0" max="1000000" step=".01"'),
       'Save package',f=>{
         const o=ui.guide().vision.offerings.find(o=>o.id===f.get('item'));
-        if(!o || ui.guide().vision.myMenu.locked)return false;
+        if(!o || !ui.host.canWrite())return false;
         ui.host.change(p=>ui.G.setOffering(p,ui.K,{name:f.get('name'),service:o.service,kind:'package',includes:[{offering:o.id,qty:Number(f.get('visits'))}],amount:Number(f.get('amount')),status:'ready'},ui.guide().asOf));
       });
   };

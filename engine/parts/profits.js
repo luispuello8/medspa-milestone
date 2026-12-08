@@ -305,15 +305,14 @@
   function saveProfits(raw, knowledge, changes, asOf) {
     const t = G.tools, list = t.arr(changes).filter(ch => ch && /^off:[1-9][0-9]{0,3}$/.test(ch.id));
     if (!t.isDate(asOf) || !list.length) return raw;
-    const locked = !!t.obj(t.obj(raw).vision).menuDoneOn;
-    let p = locked ? G.unlockMenu(raw, asOf) : raw;
+    let p = raw;
     list.forEach(ch => {
       const patch = { id: ch.id };
       if (t.own(ch, 'amount') && price(t, ch.amount) !== null) patch.amount = price(t, ch.amount);
       if (t.own(ch, 'minutes') && minutesOf(ch.minutes) !== null) patch.minutes = ch.minutes;
       if (Object.keys(patch).length > 1) p = G.setOffering(p, knowledge, patch, asOf);
     });
-    return locked ? G.completeMenu(p, knowledge, asOf) : p;
+    return p;
   }
 
   /* "Need to buy": a purchase she marked owned goes back to her opening list as it was before, with her quote

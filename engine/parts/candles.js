@@ -156,8 +156,6 @@
     const nextPlan = planning.find(x => x.state !== 'lit');
     const review = [];
     if (guide.vision.completionMode === 'editing') review.push('services');
-    // A finished menu she unlocked: the flag her unlock leaves, or (a plan from before the flag) a review of these very numbers.
-    if (!guide.vision.myMenu?.locked && (c.progress.blanks.menu_reopened === 'yes' || guide.money.review?.paused)) review.push('menu');
     const planningPoints = planning.reduce((sum, candle) => sum + (candle.state === 'lit' ? (candle.id === 'services' ? 10 : 15) : 0), 0);
     const launchPoints = guide.tiles.reduce((sum, tile) => sum + (tile.total ? 15 * (tile.done + tile.waiting / 2) / tile.total : 0), 0);
     const readiness = Math.min(chapters.every(chapter => chapter.state === 'lit') ? 100 : 99, Math.round(planningPoints + launchPoints));

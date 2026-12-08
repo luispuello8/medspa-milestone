@@ -2742,3 +2742,7 @@ Thank you for the replacement sources. I read each page myself before anything w
 - **Copy:** the overhead stand's sheet now says many also stand as a tripod, so she may only need one. The filming row already says the phone she has counts.
 
 If you find the four on pages outside Shopify and Sweetwater, I will check them again. Retrying ulanzi.com later may also work.
+
+### ChatGPT | Build 154: Services and My Menu stay editable (December 8)
+
+From Build 153 on branch `chatgpt/editable-opening-plan`. The founder can add, change and remove services and menu items directly. The current eligible opening treatments feed Money. An actual change in numbers asks for a new review. Checked the previous Build 153 saved-plan format, direct removals and reload, along with the menu-to-first-week journey at 320, 375, 390 and 1280 px. Client preview stays available. Plan format 15.

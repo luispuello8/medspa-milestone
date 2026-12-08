@@ -92,20 +92,20 @@ test('a service moved to Considering or For later leaves the opening numbers, an
     assert.equal(paid(p), 430);
   }
   const g = guide(G.setIntent(costed(), K, 'skin', 'considering', D));
-  assert.equal(g.vision.lockedRates.length, 2, 'the existing field still lists them, as before: the new read is the one that excludes them');
+  assert.equal(g.vision.lockedRates.length, 0, 'only opening services have opening rates');
   assert.equal(G.visitProjection(input(G.setIntent(costed(), K, 'skin', 'considering', D)), { perWeek: 5 }).basis, 'none');
   // Back to Opening: the numbers return.
   assert.equal(visit(G.setIntent(G.setIntent(costed(), K, 'skin', 'later', D), K, 'skin', 'open', D)).range.high.visitsPerMonth, 18);
 });
 
-test('while she edits her menu there are no numbers, and what she paid and planned stays in view', () => {
+test('menus previously left open show current numbers and preserve payments', () => {
   const p = G.unlockMenu(G.setVisitMix(costed(), K, FIVE_VISITS), D), g = guide(p), v = g.money.visit;
-  assert.deepEqual([v.state, v.message], ['editing', 'Finish editing My Menu to update your numbers.']);
-  assert.deepEqual([v.treatments, v.range, v.mix], [[], null, null]);
+  assert.deepEqual([v.state, v.message], ['ready', '']);
+  assert.deepEqual(v, guide(G.setVisitMix(costed(), K, FIVE_VISITS)).money.visit);
   assert.equal(v.fixedMonthly, 1300, 'her monthly costs stay visible');
   assert.equal(g.money.actualPaid, 430);
   assert.equal(g.money.setup.paid, 430);
-  assert.equal(G.visitProjection(input(p), { perWeek: 5 }).basis, 'none');
+  assert.notEqual(G.visitProjection(input(p), { perWeek: 5 }).basis, 'none');
   assert.equal(G.scenario(input(p), { visits: FIVE_VISITS }).monthly, 450, 'the older helper still totals drafts: Money reads the new field instead');
   // No menu at all yet.
   assert.deepEqual([visit(vision()).state, visit(vision()).message], ['none', 'Finish your menu to see what it takes to cover your costs.']);
@@ -204,11 +204,11 @@ test('a known locked contribution qualifies for review with no rent or opening b
     const reviewed=G.reviewMoney(priced,K,before.rev,D);
     assert.equal(guide(reviewed).candles[2].state,'lit');
     const editing=G.unlockMenu(reviewed,D);
-    assert.equal(guide(editing).money.review.canReview,false);
+    assert.equal(guide(editing).money.review.canReview,true);
     assert.equal(guide(editing).money.review.current,true);
     assert.equal(guide(G.completeMenu(editing,K,D)).money.review.current,true);
   }
-  assert.equal(guide(G.setSupplyCost(menu(),K,SINGLE,18)).money.review.canReview,false);
+  assert.equal(guide(G.setSupplyCost(menu(),K,SINGLE,18)).money.review.canReview,true);
 });
 
 test('a locked facial gets provisional figures without recording a quote, a review, or a duplicate skincare kit', () => {
@@ -431,19 +431,16 @@ test('published cost defaults respect eligibility, billing units, founder overri
   assert.deepEqual([receipt.evidence, receipt.amount, receipt.billed], ['paid', 10, 120]);
 });
 
-test('live draft: while her finished menu is open, Money shows her numbers as she edits, and the review waits for the lock', () => {
-  // The founder, December 4: "show live draft numbers in Money, My Menu while the menu is unlocked, and keep the
-  // Money review waiting until she locks. Preserve E-56."
+test('saving a new price updates Money and makes the new numbers reviewable', () => {
   const locked=G.setSupplyCost(lockedMenu(menu(vision(),{single:65})),K,SINGLE,18);
   const reviewed=G.reviewMoney(locked,K,guide(locked).money.review.rev,D), before=guide(reviewed).money;
   const open=G.unlockMenu(reviewed,D), g=guide(open).money;
-  assert.deepEqual([g.visit.state, g.visit.draft.state, g.verified.visit.draft.state], ['editing','ready','ready']);
-  assert.deepEqual(g.visit.draft.treatments, before.visit.treatments, 'unlocking alone: the draft is the menu she had');
-  assert.deepEqual([g.review.current, g.review.paused, g.review.canReview], [true, true, false]);
-  // She changes the price while the menu is open: the draft follows at once, and the review waits.
+  assert.deepEqual([g.visit.state, g.verified.visit.state], ['ready','ready']);
+  assert.deepEqual(g.visit.treatments, before.visit.treatments, 'unlocking alone: the draft is the menu she had');
+  assert.deepEqual([g.review.current, g.review.paused, g.review.canReview], [true, false, true]);
   const first=open.offerings.find(o=>o.id===SINGLE), edited=G.setOffering(open,K,Object.assign({},first,{amount:95}),D), e=guide(edited).money;
-  assert.equal(e.verified.visit.draft.treatments.find(r=>r.id===SINGLE).leaves, 77);
-  assert.deepEqual([e.review.current, e.review.stale, e.review.canReview], [false, true, false]);
+  assert.equal(e.verified.visit.treatments.find(r=>r.id===SINGLE).leaves, 77);
+  assert.deepEqual([e.review.current, e.review.stale, e.review.canReview], [false, true, true]);
   // Locked again: the numbers she watched are the numbers she reviews, once.
   const relocked=guide(G.completeMenu(edited,K,D)).money;
   assert.equal(relocked.visit.treatments.find(r=>r.id===SINGLE).leaves, 77);

@@ -22,16 +22,9 @@
     const key=p.category||p.productKind||'';
     return {key:key||'product',label:typeNames[key]||(p.custom?'Your product':'Product')};
   }
-  const lockIcon='<svg viewBox="0 0 24 24" aria-hidden="true" class="fa-lock-icon"><path d="M8 11V8a4 4 0 0 1 8 0v3M6.5 11h11a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 18.5v-6A1.5 1.5 0 0 1 6.5 11Z"/></svg>';
-  /* Once Candle 01 is lit her vision is a finished thing (the founder, Build 50): no Change, no crosses, no plus rows,
-     only what she created, with one quiet way to unlock it. `state.open` is true while she has it unlocked. */
   function menu(vision,c,world,other=[],state={}){
     const services=vision.services.filter(s=>s.inVision);
     const count=world.reduce((n,w)=>n+w.items.length+(w.makers||[]).length,0)+other.length;
-    const locked=vision.completionMode==='locked';
-    const finished=state.workspace || vision.saved;
-    const editing=state.workspace && vision.completionMode==='editing';
-    const seal=c.emberSeal(locked,locked?'vision-unlock':'finish-service-vision',locked?'Unlock vision to edit':'Lock my vision');
     let usesIllustration=false;
     function pickRow(p,serviceId){
       const flag=vision.reviewSnapshot.flags.find(f=>f.id===serviceId && f.devices.some(d=>d.id===p.id));
@@ -43,15 +36,13 @@
         (p.supplyNotes||[]).map(s=>'<small class="fa-pick-does">Supply to plan for · '+c.e(s.name)+(s.package?'. '+c.e(s.package):'')+'</small>').join('')+(p.unavailable?'<small>Unavailable</small>':'')+
         vision.offerings.filter(o=>(p.usedBy||[]).includes(o.id)).map(o=>'<small>Used by '+c.e(o.label)+'</small>').join('')+(flag?'<button type="button" class="mm-state-check" data-v-action="review-requirements" data-v-id="'+c.e(serviceId)+'">Check state rules →</button>':'')+'</span>';
       /* A pencil on each thing in her saved vision opens the service where that thing lives, on its brand and type. */
-      const pencil=!locked && serviceId?'<button type="button" class="mmv-status-edit fa-pick-edit" data-v-action="edit-pick" data-v-id="'+c.e(serviceId)+'" data-brand="'+c.e(p.brand||'')+'" data-type="'+c.e(p.kind==='system'?'device':p.category||'')+'" data-part="'+c.e(p.part||'')+'" aria-label="'+c.e('Edit '+name)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h3.2L18.6 8.6a1.8 1.8 0 0 0 0-2.5l-.7-.7a1.8 1.8 0 0 0-2.5 0L5 15.8V19Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m13.8 7 3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>':'';
-      if(finished)return '<li class="fa-done-row" title="'+c.e(name)+'">'+body+pencil+'</li>';
+      const pencil=serviceId?'<button type="button" class="mmv-status-edit fa-pick-edit" data-v-action="edit-pick" data-v-id="'+c.e(serviceId)+'" data-brand="'+c.e(p.brand||'')+'" data-type="'+c.e(p.kind==='system'?'device':p.category||'')+'" data-part="'+c.e(p.part||'')+'" aria-label="'+c.e('Edit '+name)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h3.2L18.6 8.6a1.8 1.8 0 0 0 0-2.5l-.7-.7a1.8 1.8 0 0 0-2.5 0L5 15.8V19Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m13.8 7 3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>':'';
       const manage=p.kind==='system' && !['shortlisted','preferred'].includes(p.state);
-      return '<li class="fa-swipe" data-pick-id="'+c.e(p.id)+'" title="'+c.e(name)+'">'+swipeContent(c,p.id,name,body,manage?'manage-device':'remove-vision-pick',manage)+'</li>';
+      return '<li class="fa-swipe" data-pick-id="'+c.e(p.id)+'" title="'+c.e(name)+'">'+swipeContent(c,p.id,name,body+pencil,manage?'manage-device':'remove-vision-pick',manage)+'</li>';
     }
     /* A maker she chose to work with: a pick like a product, one tap to take out. */
     function makerRow(b){
       const body='<span class="fa-pick-thumb" aria-hidden="true">'+c.pic(b,b.art||'supply',b.name)+'</span><span><small class="fa-pick-type"><b>Supplier</b>'+(b.partName?' · '+c.e(b.partName):'')+'</small><strong>'+c.e(b.name)+'</strong></span>';
-      if(finished)return '<li class="fa-done-row" title="'+c.e(b.name)+'">'+body+'</li>';
       return '<li class="fa-swipe" title="'+c.e(b.name)+'">'+swipeContent(c,b.part+'|'+b.id,b.name,body,'remove-vision-maker')+'</li>';
     }
     function menuRows(service) {
@@ -69,57 +60,27 @@
       const penNote=deviceDecision?'<p class="fa-world-empty">'+c.e(deviceDecision)+'</p>':'';
       const choices=s.treatments.filter(t=>t.selected).map(t=>t.name);
       const intent={open:'Opening with',considering:'Considering',later:'For later'}[s.intent];
-      if(finished)return '<section class="fa-world fa-world-done" data-world="'+c.e(s.id)+'"><div class="fa-done-head">'+c.pic(s)+'<span><small'+(s.intent==='later'?' class="fa-later"':'')+'>'+c.e(intent||'In my vision')+'</small><strong>'+c.e(s.name)+'</strong>'+(choices.length?'<em>'+c.e(choices.join(' · '))+'</em>':'')+'</span>'+(locked?'':'<button type="button" class="mm-adjust" data-v-action="adjust-service" data-v-id="'+c.e(s.id)+'" aria-label="Adjust '+c.e(s.name)+'">Adjust</button>')+'</div>'+
-        penNote+(items.length||makers.length?'<ul class="fa-world-items">'+items.map(p=>pickRow(p,s.id)).join('')+makers.map(makerRow).join('')+'</ul>':'')+menuRows(s.id)+'</section>';
       const body='<button type="button" class="fa-service-summary" data-v-action="status" data-v-id="'+c.e(s.id)+'" aria-label="'+c.e(s.name+': '+(intent||'')+'. Change')+'">'+c.pic(s)+'<span><strong>'+c.e(s.name)+'</strong><small>'+(s.intent==='later'?'<b class="fa-later">For later</b> ':'')+c.e([s.intent==='later'?'':intent,...choices].filter(Boolean).join(' · '))+'</small></span><span class="fa-cart-edit">Change</span></button>';
       return '<section class="fa-world" data-world="'+c.e(s.id)+'"><div class="fa-swipe fa-service-pick">'+swipeContent(c,s.id,s.name,body,'remove-vision-service')+'</div>'+
         penNote+(items.length||makers.length?'<ul class="fa-world-items">'+items.map(p=>pickRow(p,s.id)).join('')+makers.map(makerRow).join('')+'</ul>':penNote?'':'<p class="fa-world-empty">'+c.e(s.needs?'What it takes: '+s.needs:'Nothing chosen for '+s.name.toLowerCase()+' yet.')+'</p>')+
-        '<button type="button" class="fa-world-add" data-v-action="world-add" data-v-id="'+c.e(s.id)+'"><span aria-hidden="true">+</span> '+c.e(items.length||makers.length?'Add to '+s.name.toLowerCase():'Explore products & equipment')+'</button></section>';
+        '<button type="button" class="fa-world-add" data-v-action="world-add" data-v-id="'+c.e(s.id)+'"><span aria-hidden="true">+</span> '+c.e(items.length||makers.length?'Add to '+s.name.toLowerCase():'Explore products & equipment')+'</button>'+menuRows(s.id)+'</section>';
     }).join('');
     const extra=other.length?'<section class="fa-world"><h3 class="fa-world-other">Also saved</h3><ul class="fa-world-items">'+other.map(p=>pickRow(p,'')).join('')+'</ul></section>':'';
-    const ready=vision.buildProgress.ready;
     const snap=vision.reviewSnapshot;
     const chips=[['open','Opening with'],['considering','Considering'],['later','For later']].map(([intent,label])=>{
       const group=services.filter(s=>s.intent===intent);
       return intent==='later' && !group.length?'':'<div data-intent="'+intent+'"><strong>'+group.length+' '+label+'</strong><small>'+c.e(group.map(s=>s.name).join(', ')||'None yet')+'</small></div>';
     }).join('');
-    const header='<header class="mmv-head mm-review-head"><p class="mmv-kicker fa-lit">'+(state.candle||'')+(locked||editing?'Candle 01 · Lit':'Candle 01 · Your vision')+'</p><div class="mm-vision-title"><h1>My service vision</h1></div><p>Review your opening services. Once you save your vision, you can turn one into a priced treatment in My Menu.</p><div class="mm-snapshot">'+chips+'</div></header>';
+    const header='<header class="mmv-head mm-review-head"><p class="mmv-kicker fa-lit">'+(state.candle||'')+(vision.saved?'Candle 01 · Lit':'Candle 01 · Your vision')+'</p><div class="mm-vision-title"><h1>My service vision</h1></div><p>Choose what you plan to offer. Add a price and visit time in My Menu.</p><div class="mm-snapshot">'+chips+'</div></header>';
     const names=snap.flags.map(f=>f.name);
     const notes=names.length?'<button type="button" class="mm-rule-card" data-v-action="review-requirements"><img src="/images/ember/default.svg" alt="" width="35" height="38"><span><strong>Heads up on '+c.e(names.join(', '))+'</strong><small>'+c.e(snap.role)+' profile · Check training and oversight rules in your state before buying equipment.</small><b>Requirements ›</b></span></button>':'';
-    const callToAction=locked?'My Menu':vision.completionMode==='editing'?'Build my vision':'Complete my vision';
-    const handoff='<div class="mm-vision-dock">'+
-      (locked?'<button type="button" class="mm-unlock-vision" data-v-action="vision-unlock">'+lockIcon+'Unlock to edit</button>':'<button type="button" class="mm-vision-back" data-v-action="define" aria-label="Back to service selection" title="Back to service selection"><span aria-hidden="true">‹</span></button>')+
-      c.buildButton(callToAction,locked?'review-menu':'finish-service-vision')+'</div>';
-    if(locked && state.workspace){
-      const e=c.e;
-      function picks(items,makers,serviceId){
-        const brands=new Map();
-        for(const item of items){
-          const brand=item.brandName||'';
-          if(!brands.has(brand))brands.set(brand,[]);
-          const flagged=snap.flags.some(flag=>flag.id===serviceId && flag.devices.some(device=>device.id===item.id));
-          brands.get(brand).push('<li>'+e(item.name||'Unavailable item')+(flagged?' <button type="button" class="vf-rules" data-v-action="review-requirements" data-v-id="'+e(serviceId)+'">Check state rules</button>':'')+'</li>');
-        }
-        for(const maker of makers)if(!brands.has(maker.name))brands.set(maker.name,[]);
-        return Array.from(brands,([brand,rows])=>(brand?'<h4>'+e(brand)+'</h4>':'')+(rows.length?'<ul>'+rows.join('')+'</ul>':'')).join('');
-      }
-      function group(intent,label){
-        const rows=world.filter(w=>w.service.intent===intent);
-        if(!rows.length)return '';
-        return '<section class="vf-group"><h2>'+label+'</h2>'+rows.map(({service,items,makers=[],deviceDecision})=>'<section data-world="'+e(service.id)+'"><h3>'+e(service.name)+'</h3>'+service.treatments.filter(t=>t.selected).map(t=>'<p>'+e(t.name)+'</p>').join('')+(deviceDecision?'<p>'+e(deviceDecision)+'</p>':'')+picks(items,makers,service.id)+menuRows(service.id)+'</section>').join('')+'</section>';
-      }
-      return '<div class="mmv-content vf-wrap vf-complete"><div class="vf-binding"><article class="vf-paper"><header class="vf-cover">'+(state.practiceName?'<small>'+e(state.practiceName)+'</small>':'')+'<p>'+state.candle+'Candle 01 · Lit</p><h1>My service vision</h1></header><div class="vf-unlock-row">'+seal+'</div><div class="vf-copy">'+group('open','Opening with')+'<div class="vf-future">'+group('considering','Considering')+group('later','For later')+'</div>'+(other.length?'<section class="vf-group"><h2>Other selections</h2>'+picks(other,[],'')+'</section>':'')+'<div class="vf-seal">'+state.candle+'</div></div></article></div>'+notes+'<button type="button" class="mm-menu-forward vf-menu" data-v-action="review-menu"><img src="/images/ember/default.svg" width="32" height="32" alt="">My Menu</button></div>';
-    }
-    if(finished)return '<div class="mmv-content fa-menu fa-cart fa-finished mm-review'+(editing?' vf-editing':'')+'">'+
-      (editing?'<div class="vf-binding"><button class="vf-back" type="button" data-v-action="define" aria-label="Back to service selection">‹</button>'+seal+header+'</div>':header)+
-      '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Saved service list">'+blocks+extra+notes+
-      (usesIllustration?'<small class="fa-pick-caption">Pictures show the type of product, not the product itself.</small>':'')+'</section>'+(locked?'':'<button type="button" class="mm-edit-services" data-v-action="define">+ Add or edit services</button>')+'</div>'+(editing?'<div class="mm-vision-dock vf-build-dock"><button type="button" class="mm-menu-forward mm-done" data-v-action="finish-service-vision" aria-label="Done, lock my vision"><span>Done ✓</span></button></div>':handoff)+'</div>';
+    const handoff='<div class="mm-vision-dock"><button type="button" class="mm-vision-back" data-v-action="define" aria-label="Back to service selection">‹</button>'+
+      c.buildButton(vision.saved?'My Menu':'Complete my vision',vision.saved?'review-menu':'finish-service-vision')+'</div>';
     return '<div class="mmv-content fa-menu fa-cart mm-review">'+header+
       '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Your vision">'+
       (blocks||'<p>Choose the first service you want to offer.</p>')+extra+
-      (ready && services.length?'<button type="button" class="fa-world-add fa-world-service" data-v-action="define"><span aria-hidden="true">+</span> Add another service</button>':'')+
+      (services.length||vision.saved?'<button type="button" class="fa-world-add fa-world-service" data-v-action="define"><span aria-hidden="true">+</span> Add another service</button>':'')+
       notes+
-      (vision.saved?'<button type="button" class="fa-unlock is-open" data-v-action="finish-service-vision">'+lockIcon+'<span><strong>Done changing</strong><small>Save my updated vision.</small></span><i aria-hidden="true">›</i></button>':'')+
       (usesIllustration?'<small class="fa-pick-caption">Pictures show the type of product, not the product itself.</small>':'')+
       (count?'<button type="button" class="mmv-text fa-world-manage" data-vision-preview>Manage my collection</button>':'')+'</section>'+
       '</div>'+handoff+
@@ -129,7 +90,7 @@
   function open(host,{service,kind,id,idea,starter,focusPrice=false,backLabel='Back to menu',onSave}){
     const e=host.esc,vision=host.guide().vision,ui=root.MMCompanionUI.create(host);
     const existing=vision.offerings.find(o=>o.id===id), initialState=id?host.offeringState(id):null;
-    if(!host.canWrite() || vision.myMenu.locked || (id && !initialState))return;
+    if(!host.canWrite() || (id && !initialState))return;
     const group=vision.services.find(s=>s.id===service);
     if(!group?.inVision || !kinds[kind])return;
     const pack=kind==='package',bundle=kind==='bundle',composite=pack||bundle,label=kinds[kind].toLowerCase();
@@ -263,7 +224,7 @@
       for(const b of box.children)b.setAttribute('aria-pressed',String(b===picked));
       input.dispatchEvent(new Event('input',{bubbles:true}));
     });
-    const current=()=>host.canWrite() && !host.guide().vision.myMenu.locked && (!id || JSON.stringify(host.offeringState(id))===JSON.stringify(initialState));
+    const current=()=>host.canWrite() && (!id || JSON.stringify(host.offeringState(id))===JSON.stringify(initialState));
     function finish(message){host.toast(message);host.closeThen(sheet,onSave||(()=>{}));}
     /* The preview is live beside the form, so Save is the one step (it was Preview, then Save). */
     function commit(){

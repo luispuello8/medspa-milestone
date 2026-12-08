@@ -85,11 +85,10 @@ function vision(host,picks,actions){
  const label=shown.map(p=>e(p.name)).join(' · ');
  const pill='<span class="vc-thumbs">'+thumbs+'</span><span>'+label+'</span>';
  const choices=picks.length>shown.length?'<details class="vc-picks"><summary>'+pill+'<b>+'+(picks.length-shown.length)+'</b></summary><ul>'+picks.map(p=>'<li><i aria-hidden="true">'+p.picture+'</i><span>'+e(p.name)+'</span></li>').join('')+'</ul></details>':picks.length?'<div class="vc-picks">'+pill+'</div>':'';
- const lock='<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M6 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="8" width="14" height="10" rx="2" fill="currentColor"/></svg>';
  return '<section class="mmc-ceremony vc-bridge" data-mmc-ceremony data-motion="'+(host.reduceMotion?'still':'full')+'" aria-labelledby="'+id+'-heading">'+
   '<div class="vc-hero"><p class="vc-kicker">Candle 01 lit · Vision saved</p><div class="vc-wick">'+candleArt(id)+'<img class="vc-ember" src="/images/ember/celebration.svg" alt=""></div>'+choices+'</div>'+
   '<h1 id="'+id+'-heading" tabindex="-1"><span>Your vision is lit.</span> Now, what are you charging?</h1>'+
-  '<ol class="vc-chain" aria-label="From vision to profits"><li><i aria-hidden="true">✓</i><strong>01 Vision</strong><small>Saved ✓</small></li><li aria-current="step"><i></i><strong>02 My Menu</strong><small>Set 1 price</small></li><li><i>'+lock+'</i><strong>03 Profits</strong><small>Unlocks next</small></li></ol>'+
+  '<ol class="vc-chain" aria-label="From vision to profits"><li><i aria-hidden="true">✓</i><strong>01 Vision</strong><small>Saved ✓</small></li><li aria-current="step"><i></i><strong>02 My Menu</strong><small>Set 1 price</small></li><li><i></i><strong>03 Profits</strong><small>See your numbers</small></li></ol>'+
   '<aside class="vc-coach"><img src="/images/ember/default.svg" alt="Ember"><p>Services stay a dream until they have a price. Put just one treatment on your menu and I will turn your picks into real opening costs and show how many clients a week cover your bills.</p></aside>'+
   '<div class="vc-actions">'+actions+'</div></section>';
 }

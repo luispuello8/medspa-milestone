@@ -87,12 +87,7 @@
     function buildButton(label,action,disabled=false,hintId=''){
       return '<button type="button" class="mm-menu-forward" data-v-action="'+e(action)+'"'+(disabled?' disabled':'')+(hintId?' aria-describedby="'+e(hintId)+'"':'')+'><img src="/images/ember/default.svg" alt="" width="38" height="38"><span>'+e(label)+'</span></button>';
     }
-    function emberSeal(locked,action,label,disabled=false,hintId){
-      const shackle=locked?'M8 11 L8 7.8 C8 2.3 16 2.3 16 7.8 L16 11':'M8 11 L8 6.3 C8 1 18.2 1 18.2 5.1 L18.2 6.2';
-      const badge='<svg aria-hidden="true" viewBox="0 0 24 24"><path class="vf-shackle" d="'+shackle+'"/><rect x="5.5" y="10" width="13" height="10" rx="2"/><path d="M12 14v2"/></svg>';
-      return '<button class="vf-ember" type="button" data-v-action="'+e(action)+'" aria-label="'+e(label)+'" title="'+e(label)+'"'+(disabled?' disabled':'')+(hintId?' aria-describedby="'+e(hintId)+'"':'')+'><img src="/images/ember/default.svg" width="48" height="48" alt=""><span>'+badge+'</span>'+(locked?'<strong class="vf-unlock-caption">Your '+(action==='vision-unlock'?'vision':'menu')+' is locked<small><b>Click</b><i>Tap</i> Ember to edit</small></strong>':'')+'</button>';
-    }
-    return {menuClose,buildButton,emberSeal,emberButton,metric,route,segments,e,pic,pictureSource,mark,brandMark,source,action,note,visualLabel,systemPrice,offerPrice,wireImages,money,shortDate,staleNote,productTags,ownProductForm,ownProductValues,ownPrice};
+    return {menuClose,buildButton,emberButton,metric,route,segments,e,pic,pictureSource,mark,brandMark,source,action,note,visualLabel,systemPrice,offerPrice,wireImages,money,shortDate,staleNote,productTags,ownProductForm,ownProductValues,ownPrice};
   }
   /* "Another brand" in her own product's form opens the field to type it. */
   if(root.document)root.document.addEventListener('change',ev=>{

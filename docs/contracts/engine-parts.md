@@ -1,6 +1,6 @@
 # The engine's parts: what each one gives, and how to add one
 
-**December 7, 2026 · engine 1.8.36 · plan format 15.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
+**December 8, 2026 · engine 1.8.43 · plan format 15.** This page is the working reference for whoever builds a screen on the connected engine (ChatGPT) and for whoever adds to the engine next. The agreement behind it is [connected-engine.md](connected-engine.md); the plan of work is [../connected-launch-execution.md](../connected-launch-execution.md). Where this page and the code disagree, the code and its tests are right, and this page gets fixed: `tests/engine-parts.test.mjs` fails when a part, a field it gives or a write is missing from this page.
 
 ## 1. The idea in five lines
 
@@ -927,3 +927,7 @@ Build 153 uses engine 1.8.42, guide 44 and plan format 15. Nothing new is saved.
 - A suite never provides these: they are not in G.openingPresets(), `suiteOption` is null and `suiteProvides` changes nothing. The Have or need sheets list only `gear` and `products` rows.
 
 **Prices.** The video light has a checked estimate: Ulanzi VL49, $22.95, read on Ulanzi's own page (MMV-108, category `Video lights`, guide 44). The other four are held. ChatGPT's first sources (B&H 403, NEEWER 429) and its second (procam.com and ulanzi.com 429 to two reads a minute apart, sweetwater.com 403) refused the page check on December 8. Those rows have no estimate until a page that can be checked shows the price, as with the speaker in Build 128.
+
+## Build 154, engine 1.8.43, plan format 15
+
+Services and My Menu accept edits directly. A saved, priced, ready opening treatment with a visit time makes My Menu ready. Money reads the current eligible visits, and its review becomes stale when the underlying numbers change. The legacy menu completion date is historical. Neither it nor the legacy readiness flag restricts a write. Service Safety reads the current ready offerings for opening services.

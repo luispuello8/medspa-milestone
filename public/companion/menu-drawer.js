@@ -2,7 +2,7 @@
 (function(root){
   'use strict';
   function open(host,c,vision,service,existing,onSave,onDetails){
-    if(!existing || !service.inVision || vision.myMenu.locked || !host.canWrite())return;
+    if(!existing || !service.inVision || !host.canWrite())return;
     const e=c.e, initial=JSON.stringify(host.offeringState(existing.id));
     let items,chosen,eligible,extras,top,brands,devices,products,presets,shelf,brand,expanded,visit,preset,serial=0;
     let share=existing?.sharedExtras, visits=existing?.seriesVisits||1;
@@ -170,7 +170,7 @@
       ev.preventDefault();if(!host.canWrite())return;
       const name=field('name').value.trim();if(!name){field('name').focus();return;}
       const current=host.guide().vision;
-      if (!current.services.some(s=>s.id===service.id && s.inVision) || current.myMenu.locked || JSON.stringify(host.offeringState(existing.id))!==initial) {
+      if (!current.services.some(s=>s.id===service.id && s.inVision) || JSON.stringify(host.offeringState(existing.id))!==initial) {
         host.toast('Your menu changed. Reopen this treatment.');return;
       }
       const uses=[...chosen], upgrades=[],customExtras=[];

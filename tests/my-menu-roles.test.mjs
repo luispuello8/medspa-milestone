@@ -159,19 +159,17 @@ test('money: reusing a product adds no opening purchase, and an optional upgrade
   assert.deepEqual(G.scenario(input(p), { visits: { 'off:1': 10 } }), { monthly: 950, lines: [{ offering: 'off:1', label: 'Haven Hydration Facial', amount: 95, visits: 10, revenue: 950 }], unpriced: [] }, 'ten facials at $95; the $20 upgrade is not assumed');
 });
 
-test('Done with menu is a later, explicit step: it locks her offers until Unlock menu', () => {
-  assert.equal(JSON.stringify(G.completeMenu(rubysVision(), K, D)), JSON.stringify(G.normalize(rubysVision())), 'not before her vision is saved and a facial exists');
-  let p = G.completeMenu(haven(), K, LATER);
-  assert.deepEqual(g(p).vision.myMenu, { completed: true, completedOn: LATER, canComplete: false, locked: true });
-  assert.equal(p.v, 5);
-  assert.equal(JSON.stringify(G.setOffering(p, K, { id: 'off:1', amount: 99 }, LATER)), JSON.stringify(G.normalize(p)), 'locked: no edit');
-  assert.equal(JSON.stringify(G.removeOffering(p, 'off:1', LATER)), JSON.stringify(G.normalize(p)));
-  assert.equal(JSON.stringify(G.useInOffering(p, K, 'off:1', CLAY, {}, LATER)), JSON.stringify(G.normalize(p)));
-  assert.equal(G.collect(p, K, CLAY, { state: 'interested' }, LATER).collect[CLAY].state, 'interested', 'her Vision stays open');
-  assert.equal(G.menuPreview(input(p)).completed, true);
-  p = G.unlockMenu(p, LATER);
-  assert.equal(g(p).vision.myMenu.completed, false);
-  assert.equal(G.setOffering(p, K, { id: 'off:1', amount: 99 }, LATER).offerings[0].amount, 99, 'unlocked: she can edit again');
+test('existing finished menus accept edits, additions and removals immediately', () => {
+  const p = G.completeMenu(haven(), K, LATER);
+  const edited = G.setOffering(p, K, { id: 'off:1', amount: 99, minutes: 45, status: 'ready' }, LATER);
+  assert.equal(edited.offerings[0].amount, 99);
+  const linked = G.useInOffering(edited, K, 'off:1', CLAY, {}, LATER);
+  assert.ok(linked.offerings[0].uses.includes(CLAY));
+  const added = G.setOffering(linked, K, { name: 'Second facial', kind: 'treatment', service: 'skin', amount: 85, minutes: 50, status: 'ready' }, LATER);
+  assert.equal(added.offerings.length, linked.offerings.length + 1);
+  const removed = G.removeOffering(added, 'off:1', LATER);
+  assert.ok(!g(removed).vision.offerings.some(o => o.id === 'off:1'));
+  assert.deepEqual(g(reopen(removed)).vision.offerings, g(removed).vision.offerings);
 });
 
 test('format 5 is protected and private: an older plan reads as before, a newer one is untouched, her names stay out of the shared copy', () => {
@@ -284,7 +282,7 @@ test('saved vision uses the active license and exact picks, including considerin
 
 test('locked treatment rates use visit minutes and exclude later services from opening rates', () => {
   let p=G.setOffering(haven(),K,{id:'off:1',minutes:45,amount:65,status:'ready'},D);
-  assert.deepEqual(g(p).vision.lockedRates,[]);
+  assert.deepEqual(g(p).vision.lockedRates.map(r=>r.amount),[65]);
   const locked=G.completeMenu(p,K,D);
   assert.deepEqual(g(locked).vision.lockedRates.map(r=>[r.amount,r.minutes,r.hourly]),[[65,45,86.67]]);
   p=G.setIntent(locked,K,'skin','later',D);
@@ -320,7 +318,7 @@ test('a series keeps its inputs, enhancement settings and individual refill esti
   assert.equal(G.scenario(input(p),{visits:{'off:1':2}}).monthly,480);
   const rows=G.refillForecast(g(p).vision,{'off:1':2},{[CLEANSER]:4},{[ENZYME]:3});
   assert.deepEqual(rows.map(r=>[r.id,r.uses,r.units]),[[CLEANSER,6,2],[MASK,6,null],[ENZYME,3,null]]);
-  assert.deepEqual(G.setOffering(p,K,{id:'off:1',seriesVisits:2},D),p);
+  assert.equal(one(G.setOffering(p,K,{id:'off:1',seriesVisits:2},D),'off:1').seriesVisits,2);
   assert.equal(G.refillForecast(g(G.setIntent(p,K,'skin','later',D)).vision,{'off:1':3},{},{}).length,0);
   assert.equal(G.scenario(input(G.setIntent(p,K,'skin','later',D)),{visits:{'off:1':3}}).monthly,0);
 });

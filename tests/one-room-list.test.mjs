@@ -118,7 +118,7 @@ test('an order for her whole skincare line covers its products: no product is co
 
 test('a sealed menu she reopens keeps its Service Safety binder while she edits; a menu never sealed has none yet', () => {
   const never = guide(menu()).safety.binder;
-  assert.deepEqual([never.locked, never.editing, never.rules.length], [true, false, 0], 'before the first seal the row explains itself');
+  assert.deepEqual([never.locked, never.editing, never.rules.length], [false, false, guide(lockedMenu()).safety.binder.rules.length], 'the binder follows saved offerings');
   let p = lockedMenu();
   const sealed = guide(p).safety.binder, first = sealed.rules[0].id;
   assert.deepEqual([sealed.locked, sealed.editing], [false, false]);
@@ -128,7 +128,7 @@ test('a sealed menu she reopens keeps its Service Safety binder while she edits;
   // She reopens her menu to change a price: her rules and today's check are still there.
   p = G.unlockMenu(p, D);
   const editing = guide(p).safety.binder;
-  assert.deepEqual([editing.locked, editing.editing], [false, true]);
+  assert.deepEqual([editing.locked, editing.editing], [false, false]);
   assert.deepEqual(editing.rules.map(r => r.id), sealed.rules.map(r => r.id));
   assert.equal(editing.checked, 1);
   // Sealed again: read again from the menu she saved.

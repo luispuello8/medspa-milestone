@@ -100,7 +100,7 @@ test('Today\'s three rows stay quiet until one of them has something of hers to 
   const ordered = G.setBuy(vision(), K, 'skincare', { status: 'ordered', product: 'MMV-036', orderedOn: D, eta: G.addDays(D, 3) }, D);
   assert.equal(rows(ordered).quiet, false);                                  // an order on its way
   // The Service Safety row's line fits a phone while her menu is still open.
-  assert.equal(guide(vision()).today.shortcuts.safety.text, 'Opens when you seal My Menu');
+  assert.equal(guide(vision()).today.shortcuts.safety.text, 'Opens when you save an opening treatment');
 });
 
 test('nothing new is saved: the plan format and her saved plan are as they were', () => {

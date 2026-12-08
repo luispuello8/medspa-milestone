@@ -6,7 +6,7 @@
     // While she edits her menu, the engine gives the draft: show it live, and say it is a draft.
     const live = visit.state === 'editing' && visit.draft && visit.draft.state !== 'none' ? visit.draft : null;
     if (live) visit = live;
-    const draftLine = live ? '<div class="om-draft" role="status"><p><strong>Live draft</strong> · Numbers update as you edit. Lock your menu when ready to review.</p><button type="button" class="om-link" data-act="tab" data-v="myMenu">Lock menu</button></div>' : '';
+    const draftLine = live ? '<div class="om-draft" role="status"><p><strong>Live draft</strong> · Numbers update as you edit. Save a priced treatment and visit time to review.</p><button type="button" class="om-link" data-act="tab" data-v="myMenu">My Menu</button></div>' : '';
     const menuLink = hasVision
       ? '<button type="button" class="om-link" data-act="tab" data-v="myMenu">Open My Menu</button>'
       : '<button type="button" class="om-link" data-act="tab" data-v="services">Choose opening services</button>';
@@ -113,7 +113,7 @@
     const ordered = [...rows.filter(item => number(item.leaves)), ...rows.filter(item => !number(item.leaves))];
     const mixButton = '<button type="button" class="om-edit" data-act="opening-visits">Edit visit mix and supply costs</button>';
     const body = draftLine + (ready ? '<ul class="om-treatments">' + ordered.map(treatment).join('') + waiting.map(unpriced).join('') +
-      '</ul>'+nextStep+'<details class="om-overhead"'+(visit.range || visit.mix ? ' open' : '')+'><summary>Weekly break-even</summary>'+breakEven()+fixed+fieldsToCheck()+mixButton+'</details>' : '<p class="om-message">' + esc(visit.state === 'editing' ? 'Menu unlocked. Lock your opening menu to refresh projections.' : visit.message) + '</p>' +
+      '</ul>'+nextStep+'<details class="om-overhead"'+(visit.range || visit.mix ? ' open' : '')+'><summary>Weekly break-even</summary>'+breakEven()+fixed+fieldsToCheck()+mixButton+'</details>' : '<p class="om-message">' + esc(visit.state === 'editing' ? 'Add a treatment price and visit time in My Menu.' : visit.message) + '</p>' +
         (visit.state === 'incomplete' ? nextStep + fieldsToCheck() : ''));
     return '<section class="om-projection" aria-labelledby="om-heading"><header><p class="om-origin">From My Menu</p>' +
       '<h2 id="om-heading" tabindex="-1">What each visit leaves</h2></header><div class="om-body">' + body +
