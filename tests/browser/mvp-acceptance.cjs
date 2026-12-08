@@ -62,7 +62,6 @@ function founder(f) {
   const sheet = () => page.locator('.c-layer.is-open').last();
   const layers = () => page.locator('.c-layer.is-open').count();
   const closeAll = async () => { for (let i = 0; i < 4 && await layers(); i++) { await sheet().locator('.cx-close').first().click(); await page.waitForTimeout(500); } };
-  const taskOptions = async () => { const o = page.locator('.c-layer.is-open [data-task-options]'); await o.first().waitFor(); await o.first().click(); await page.waitForTimeout(300); };
   // Build 134: "Swap task" is "Edit Today", one sheet for the three cards, saved together.
   const editToday = async () => { await page.locator('.tc-card:not([inert]) .tc-swap').click(); const all = page.locator('.c-layer.is-open [data-edit-filter=all]'); await all.waitFor(); await all.click(); await page.locator('.c-layer.is-open [data-pick]').first().waitFor(); };
   const pickToday = async ref => { await page.locator('.c-layer.is-open [data-pick="' + ref + '"]').click(); await page.locator('.c-layer.is-open [data-save-today]').click(); await page.waitForTimeout(500); };
@@ -142,12 +141,19 @@ function founder(f) {
       await nav('milestone');
       if (!await page.locator('[data-act=week-item][data-v="' + LANDLORD + '"]').count()) await page.locator('.cx-tile[data-id=space]').click();
       await page.locator('[data-act=week-item][data-v="' + LANDLORD + '"]').first().click();
-      await taskOptions();   // Build 134: a step opens its task sheet first; Set follow-up is under Task options
-      await page.getByRole('button', {name: 'Set follow-up', exact: true}).click();
-      await page.locator('.fu-chips input[name=target]').locator('xpath=..').filter({hasText: 'Suite B'}).last().click();
-      await page.locator('[name=subject]').fill('What is the quote to install the sink?');
-      await page.locator('[name=day]').fill(f.D);
-      await page.getByRole('button', {name: 'Save follow-up'}).click();
+      // Build 146: the step opens as one sheet. She picks the suite, says she has asked, and picks the day to check back.
+      const task = page.locator('.task-contract-sheet.is-open');
+      await task.waitFor();
+      assert.equal(await layers(), 1, 'one sheet, nothing stacked on it');
+      await task.locator('[data-ts=target]', {hasText: 'Suite B'}).click();
+      await task.locator('[data-ts=stand][data-value=wait]').click();
+      await task.locator('[data-ts=check][data-value=pick]').click();
+      const day = task.locator('input[data-day=check]');
+      await day.fill(f.D); await day.dispatchEvent('change');
+      await page.waitForTimeout(400);
+      assert.match(await text(task.locator('.ts-feedback')), /Check back/, 'the sheet says when she checks back');
+      await shot('1-landlord-sheet');
+      await task.locator('footer [data-act=close]').click();
       await page.waitForTimeout(500);
       await closeAll();
       const cb = (await g()).roadmap.callbacks.filter(c => c.target === 's2');

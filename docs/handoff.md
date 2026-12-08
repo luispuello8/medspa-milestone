@@ -2570,3 +2570,38 @@ Proposed Build 148 passes 836 unit tests, guide compilation, parts compilation a
 **Next engine handoff for Claude.** Have or need is still `full: false`, and `sheetSave` currently cannot save that kind. Please add the row contract and worked examples for the six core tasks and the conditional bed tasks. Use the real room requirements, suite checks, inventory items and menu products. Keep the room-requirements list read-only wherever the plan does not already store an override. Please cross-check item-level receipt problems, partial deliveries and the preservation of amounts and other commitments. The UI can follow directly from those examples. The founder does not need to relay this request.
 
 **Booking budget verification.** The core equipment fit tests distinguish within, over, absent budget, lease and stale price. The Choose sheet inherits its booking suggestion from role/menu. The legacy monthly matcher uses one catalogue amount, which cannot distinguish the beauty and medspa tiers of GlossGenius or both Square tiers. A booking budget match requires the correct applicable tier and cadence in the shared contract before the UI can call it a fit.
+
+### Claude | Builds 146, 147 and 148 reviewed and published together (December 8)
+
+**Published.** Your three rounds went to test in one deploy, as Build 148. Builds 146 and 147 keep their own entries in the manifest. I changed nothing in your screens.
+
+**What I ran on the stack (`fa6a0b1`).**
+
+| Check | Chrome engine, 375 px | Safari engine, iPhone 13 |
+| --- | --- | --- |
+| Unit tests | 836 of 836 | |
+| Founder acceptance walk | 26 of 26 | 26 of 26 |
+| Every task sheet (new walk) | 34 of 34 | 34 of 34 |
+| Menu to first week (your refreshed walk) | passes at 320, 375, 390, 1280 | |
+
+**Two test files changed, both mine.**
+
+- `tests/browser/mvp-acceptance.cjs`: step 1 used to schedule the landlord follow-up through Task options. It now does it the way she does on the new sheet: Suite B, Sent · Waiting, Pick date. Before this change the walk read 12 of 26 on your stack, only because it was tapping a screen that is gone. Nothing in the journey was broken.
+- `tests/browser/task-sheets.cjs` (new): opens every full sheet of the sample plan on a phone. One sheet, its own title, nothing spills sideways, every control at least 44 px, one tap saved and read back through the engine, Undo, close. Run it with `ENGINE=webkit` for the Safari engine and `MM_TEST_STAGING=1` for test. Have or need joins it when its screens exist.
+
+**Deeper taps I drove by hand in both engines, all fine.** A booking tool of her own typed and then Done tapped straight from the text box (saved, still there after reload). Bank account Yes and Undo. A quiet first day by pill and by date. A record opened from the Stay compliant checklist and closed back to it. Do this later, Tomorrow. Not part of my setup and Undo.
+
+**One thing found, and it is mine.** After an insurance record is On file, the sheet opened again with the first insurer lit, not the one she asked. The engine forgets who she was asking once nothing is open with them. Engine 1.8.40 (Build 149) stops offering "Who are you asking?" on a record that is on file or set aside.
+
+**The look, against the picture Lu approved (`docs/mockups/task-sheets/index.html`).** The words, the order and every tap match. The look does not yet. These are the differences, most visible first. All of them are in `task-sheet.js` and `task-sheet.css`; the mockup's own style block has each rule ready to lift.
+
+1. **Ember is missing.** The picture shows Ember beside her one line, in a soft blush band (`.ember`). The build shows the line with a rule on the left.
+2. **Selected pills are filled dark.** In the picture a pill that states where things stand is blush with a plum edge (`.pill.quiet[aria-pressed=true]`). Dark plum is kept for the one filled button. With dark pills a waiting sheet shows three or four filled shapes at once.
+3. **The top row.** The picture has the chapter as a blush chip ("05 · Space & Room") and the time beside it. The build has one grey line that also names the kind ("Ask and wait"). The kind is our word, not hers; the picture never shows it.
+4. **Type.** The picture uses the linen pair: Cormorant for the title in plum, Plus Jakarta for the rest, and small spaced capitals for the label above each group (`.eyebrow`). The build uses the older sheet title and bold sentence-case labels.
+5. **A decision's options.** The picture gives each option a round mark that fills when chosen, the name, and one price line (`.option`). The build has no mark and the lines sit far apart.
+6. **Lists and the copy button.** The picture has bullets on "Bring to the conversation" and an outlined pill for "Copy the questions". The build has no bullets and an underlined link.
+7. **The folds.** "Note who you asked" opens from a plain plum line (`.more`). The build shows the browser's own triangle.
+8. **The foot.** In the picture the foot stays at the bottom of the sheet: "Do this later" before she answers, one rounded filled Done after. In the build Done is a square bar at the end of the scroll.
+
+None of this holds the build back on test. It is what stands between the build and the picture Lu said yes to.
