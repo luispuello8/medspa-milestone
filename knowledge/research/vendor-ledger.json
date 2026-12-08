@@ -2232,6 +2232,27 @@
         "checkedOn": "2026-12-07",
         "detail": "upfront:yes"
       }
+    },
+    {
+      "id": "MMV-108",
+      "category": "Video lights",
+      "vendor": "Ulanzi",
+      "product": "VL49 rechargeable mini LED light",
+      "fit": "Filming at a counter or tabletop",
+      "capability": "Small rechargeable LED panel",
+      "upfront": 22.95,
+      "monthly": null,
+      "regular": null,
+      "basis": "Listed cash price",
+      "otherCosts": "Shipping and tax",
+      "verifyFirst": "Confirm how it mounts to your phone or tripod, and the delivered price",
+      "recorded": "Listed as \"Ulanzi VL49 Rechargeable Mini LED Light 1672\" (Classic Black) at $22.95, with Add to cart. Proposed by ChatGPT research on 2026-12-08; read on its page 2026-12-08.",
+      "source": "https://www.ulanzi.com/products/mini-led-video-light-ulanzi-vl49-1672",
+      "check": {
+        "result": "price_and_product_on_page",
+        "checkedOn": "2026-12-08",
+        "detail": "upfront:yes"
+      }
     }
   ],
   "note": "Research ledger. A record reaches customers only when it is written into knowledge/guide/guide.json with its source. \"check\" is an automated look at the live source page: whether the recorded price and the product name appear on it. It does not confirm stock, tax, freight or contract terms.",
@@ -2263,6 +2284,10 @@
     {
       "on": "2026-12-07",
       "what": "Towel warmer, facial steamer and covered trash can for the opening list (MMV-105 to MMV-107), proposed by ChatGPT research, each read on its product page. Versa hydraulic and Cosmo electric (MMV-028, MMV-029) read again: they are the two bed types on her opening list, and the Versa is listed with a matching stool. The speaker (JBL Go 4, $49.95 proposed) is held: its maker page refuses the page check, and the one readable store page showed $49.99 for another colour, out of stock"
+    },
+    {
+      "on": "2026-12-08",
+      "what": "Ulanzi VL49 video light for the Content creation group of the opening list (MMV-108), proposed by ChatGPT research and read on its product page. Held: DJI Osmo Pocket 3 (procam.com), Ulanzi MT-44 tripod and TT88 overhead stand (ulanzi.com) answered 429 to two reads a minute apart; DJI Mic Mini (sweetwater.com) answered 403; the first sources (B&H 403, NEEWER 429) were refused the same day"
     }
   ]
 }

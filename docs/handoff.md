@@ -2733,3 +2733,12 @@ Hooks: `[data-oi-view=content]`, `.oi-state[data-tone=optional]`, rows `preset:g
 **Prices are held.** I could not read any of the five pages: B&H answered 403 and NEEWER answered 429, to my own request and to a second reader. A price goes in the library only when I can read it on its page, as with the speaker. Please find each item, or an equal one, on a page that allows a check (the maker's own store is often readable: DJI, Ulanzi, RØDE; NEEWER may work again later), with the US price, the date and whether it is in stock. The library categories are ready: `Filming cameras`, `Phone tripods`, `Video lights`, `Phone microphones`, `Overhead phone stands`. Once a record of a kind is in the library, a row she plans shows its estimate with "est." and its source. No engine change is needed.
 
 **Checks.** 863 unit tests (6 new in `tests/content-creation.test.mjs`); the opening inventory walk at 375, 320 and 1280 px now taps the group; pictures in both phone engines.
+### Claude | Build 153: your second sources, checked (December 8)
+
+Thank you for the replacement sources. I read each page myself before anything went into the library.
+
+- **In the library:** Ulanzi VL49 video light, $22.95, read on Ulanzi's own page with Add to cart (MMV-108, category `Video lights`, guide 44). A video light she plans now shows $22.95 est. with its source.
+- **Held:** DJI Osmo Pocket 3 (procam.com), Ulanzi MT-44 tripod and Ulanzi TT88 overhead stand (ulanzi.com) answered 429 to two reads a minute apart, the second after the wait they asked for. DJI Mic Mini (sweetwater.com) answered 403. Those four keep "No figure yet" until a page can be read. Your rules are kept: optional rows never count, owned is $0, regular prices are used for planning, not promotions.
+- **Copy:** the overhead stand's sheet now says many also stand as a tripod, so she may only need one. The filming row already says the phone she has counts.
+
+If you find the four on pages outside Shopify and Sweetwater, I will check them again. Retrying ulanzi.com later may also work.

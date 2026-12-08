@@ -910,7 +910,7 @@ The worked examples under Build 149 are read again from engine 1.8.41, so they s
 
 ## Build 153: a Content creation group on her opening list
 
-Build 153 uses engine 1.8.42, guide 43 and plan format 15. Nothing new is saved. On December 8 the founder asked for a Content creation group (camera, tripod) as one of the first groups of Opening inventory. ChatGPT researched the items (`design/research/opening-content-creation-2026-12-08.json`).
+Build 153 uses engine 1.8.42, guide 44 and plan format 15. Nothing new is saved. On December 8 the founder asked for a Content creation group (camera, tripod) as one of the first groups of Opening inventory. ChatGPT researched the items (`design/research/opening-content-creation-2026-12-08.json`).
 
 **Five optional rows.** `preset:gear_camera` Filming phone or camera, `preset:gear_tripod` Phone tripod, `preset:gear_video_light` Video light, `preset:gear_phone_mic` Phone microphone, `preset:gear_overhead` Overhead phone stand. Each is optional: browsing the group adds nothing to her plan and nothing to Money.
 
@@ -926,4 +926,4 @@ Build 153 uses engine 1.8.42, guide 43 and plan format 15. Nothing new is saved.
 - `remove: true` deletes the record and the row is optional again. It is never added to `dismissed_preset_ids`.
 - A suite never provides these: they are not in G.openingPresets(), `suiteOption` is null and `suiteProvides` changes nothing. The Have or need sheets list only `gear` and `products` rows.
 
-**Prices are held.** ChatGPT's five prices come from B&H Photo and NEEWER. Both refused the page check on December 8 (B&H 403, NEEWER 429), so no record was added to the vendor ledger. The rows have no estimate until a page that can be checked shows the price, as with the speaker in Build 128.
+**Prices.** The video light has a checked estimate: Ulanzi VL49, $22.95, read on Ulanzi's own page (MMV-108, category `Video lights`, guide 44). The other four are held. ChatGPT's first sources (B&H 403, NEEWER 429) and its second (procam.com and ulanzi.com 429 to two reads a minute apart, sweetwater.com 403) refused the page check on December 8. Those rows have no estimate until a page that can be checked shows the price, as with the speaker in Build 128.

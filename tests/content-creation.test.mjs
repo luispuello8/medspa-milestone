@@ -93,6 +93,17 @@ test('a suite never provides content creation gear, and the room\'s sheets never
   }
 });
 
+test('the video light takes the checked Ulanzi price once she plans it; the other four have none yet', () => {
+  const r = K.catalog.records.find(x => x.id === 'MMV-108');
+  assert.deepEqual([r.category, r.upfront, r.onPage, r.checkedOn], ['Video lights', 22.95, true, '2026-12-08']);
+  let p = sync(suiteA());
+  assert.equal(guide(p).money.board.setup.total, 1343.98, 'browsing adds nothing');
+  p = edit(edit(p, LIGHT, getIt), MIC, getIt);
+  const g = guide(p, { asOf: '2026-12-08' });
+  assert.deepEqual([boardLine(g, LIGHT).amount, boardLine(g, LIGHT).status, boardLine(g, LIGHT).source.url], [22.95, 'estimate', r.source]);
+  assert.deepEqual([boardLine(g, MIC).amount, boardLine(g, MIC).status], [null, 'missing']);
+});
+
 test('an estimate comes only from a checked library record, and only for a row on her list', () => {
   const source = readFileSync(new URL('../engine/parts/inventory.js', import.meta.url), 'utf8');
   assert.doesNotMatch(source, /\b(373|35\.99|15\.95|79|44\.99)\b/, 'no price is written in the inventory part');

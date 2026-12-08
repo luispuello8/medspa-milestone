@@ -36,7 +36,7 @@
     ['gear_tripod','Phone tripod','Phone tripods','Holds your phone at the same height so you can film with both hands free.'],
     ['gear_video_light','Video light','Video lights','Lights a product label or a tabletop demo when the room light is uneven. A ring light you have counts.'],
     ['gear_phone_mic','Phone microphone','Phone microphones','Records a short explanation or a voiceover close to the phone.'],
-    ['gear_overhead','Overhead phone stand','Overhead phone stands','Films from above for unboxings, product textures or a facial tray.']
+    ['gear_overhead','Overhead phone stand','Overhead phone stands','Films from above for unboxings, product textures or a facial tray. Many also stand as a tripod, so you may only need one.']
   ].map(([id,name,kind,use])=>({sourceRefId:'preset:'+id,name,need:'',group:'content',kind,use}));
   const contentRow=id=>contentRows.find(r=>r.sourceRefId===id) || null;
   /* The bed types she can pick on her list, each read from the library's example of that type. */

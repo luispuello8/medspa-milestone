@@ -22,7 +22,7 @@
       "title": "Content creation in Opening inventory",
       "review": "founder",
       "engine": "1.8.42",
-      "guide": "2026-12-08.guide.43",
+      "guide": "2026-12-08.guide.44",
       "library": "2026-12-03.library.17",
       "whatsNew": [
         "Opening inventory has a Content creation group, right after Room essentials: filming phone or camera, phone tripod, video light, phone microphone and overhead phone stand.",
@@ -31,7 +31,7 @@
         "Take an item off your list and it is optional again."
       ],
       "known": [
-        "No estimates yet for these five. The stores ChatGPT priced them at refused the price check, so each asks for your amount until a page that can be checked shows the price.",
+        "The video light has a checked estimate ($22.95 est., Ulanzi). The other four ask for your amount until a page that can be checked shows the price: their stores refused the price check.",
         "The five rows show the plain picture mark for now, like the speaker and the steamer."
       ],
       "toTest": [
