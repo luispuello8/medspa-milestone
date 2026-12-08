@@ -50,7 +50,7 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       assert.deepEqual(await page.evaluate(()=>MMCompanionHost.guide().vision.collection),beforePicks);
       await page.getByRole('button',{name:'Back to products'}).click();
       assert.equal(await page.locator('#mm-hint-details').count(),0);
-      await page.locator('[data-v-action=facial-item][data-v-id="prod:face-reality-ultra-gentle-cleanser"]').click();
+      await page.locator('[data-v-action=facial-item][data-destination=collection][data-v-id="prod:face-reality-ultra-gentle-cleanser"]').click();
       await page.getByRole('button',{name:/^Build my vision/i}).click();
       await page.locator('[data-v-action=finish-service-vision]').last().click();
       assert.equal(await page.evaluate(()=>MMCompanionHost.guide().homeJourney.lit),1);

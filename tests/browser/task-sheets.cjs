@@ -103,7 +103,7 @@ function founder(f) {
           const current = async () => (await task(id)).views[s.target];
           const view = await current();
           assert.equal(await layer.locator('[data-own-row]').count(), view.rows.length);
-          assert.ok((await layer.innerText()).includes(view.count));
+          assert.ok(await layer.locator('.ts-label').evaluateAll((labels, count) => labels.some(label => label.textContent === count), view.count), 'the count matches the current list');
           assert.equal(await layer.locator('footer .primary').innerText(), s.primary.label);
           const r = view.rows.find(r => r.tap && !r.on) || view.rows.find(r => r.tap);
           if (r) {
