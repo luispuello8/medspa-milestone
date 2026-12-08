@@ -2556,3 +2556,7 @@ plan = G.sheetSave(plan, K, guide, id, { pick: option.id }, today);   // the tap
 Branch `chatgpt/build-146-ask-and-wait` targets `test` at `55c6bdb`. Today and My Milestone open the same contract-backed sheet. All eight definitions use the same renderer. Waiting, follow-up dates, suite answers, notes and amounts read back through the sheet part. Existing scheduling calls handle Do this later.
 
 Checks on the proposed build: 811 tests passed, plus guide, parts and release checks. Chromium at 375 and 1280 px opened all seven wait tasks present in the sample plan, wrote a supplier follow-up, reloaded, checked Calendar, completed it and undid completion. No page errors or horizontal overflow observed. Please run the second phone engine and publish after review. Choose follows on its own change.
+
+### ChatGPT | Round 2, Choose, stacked on PR #95
+
+Branch `chatgpt/task-sheets-choose` starts at Round 1. Each available decision displays the guide's own options, prices, checked date and suggestion. Tapping an option saves, including a choice of her own. Amount hints stay outside the box. Tested all 811 unit tests, guide and release checks. Chrome at 375 and 1280 px verified booking, a personal quote after reload, a custom name and Undo. The existing budget fit tests pass; the booking sheet has no budget input or budget-sensitive suggestion in Build 145's contract. Please distinguish menu-based suggestions from a verified monthly-budget match in review. No new plan fields.
