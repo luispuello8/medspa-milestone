@@ -78,7 +78,7 @@ A scoped fee or bill published through a cost definition's native `estimate` use
 | `room` | `engine/parts/room.js` | `room` | nothing | ledger, roadmap |
 | `today` | `engine/parts/today.js` | `today` | nothing | roadmap, desk, room, safety, candles, calendar |
 | `brand` | `engine/parts/brand.js` | `brand` | `plan.ext.brand`: her colour codes (Build 140) | none |
-| `sheet` | `engine/parts/sheet.js` | `sheet` | nothing (Build 144) | roadmap, ledger, room |
+| `sheet` | `engine/parts/sheet.js` | `sheet` | nothing (Builds 144 and 145) | roadmap, ledger, room |
 
 ### 3.1 `ledger`: her money in two pipes
 
@@ -613,3 +613,67 @@ Add `target` when the task has suites. Several things can go in one change. A ch
 **Also in 1.8.37.** `G.clearMilestoneAnswer(plan, K, taskId, question, target)` takes away one answer she erased, with its follow-up; her log keeps what it already said. A note changing under "Need to confirm" no longer adds a second identical line to her log.
 
 **Not in this build.** No supplier sign-up link: the plan has no checked professional sign-up page per line yet, so the sheet offers none (it comes with the brand access research). "How long they said" (`G.setWaitDays`) is not asked: the day she checks back is the one thing the sheet keeps.
+
+## Build 145: the Choose sheets
+
+Build 145 uses engine 1.8.38, guide 41 and plan format 15. Nothing new is saved. Every decision on her roadmap is now a full sheet in the `sheet` part (`full: true`), made from the decision itself. This is the engine side of Round 2 of the one-sheet design (`docs/mockups/task-sheets/index.html`, the Choose sheets).
+
+**Read.** `g.sheet.tasks[id]` for a decision carries the shared facts of every sheet (Build 144) and adds:
+
+- `meta` is "A decision". `pickEyebrow` is "Pick one".
+- `options` is `[{ id, label, line, price, suggested, why, chosen, other }]`: the options the core shows her, in its order. Her role and her menu decide which ones (a medical menu is shown Aesthetic Record, a skincare studio is not). `line` is who it suits and the first thing to know. `price` is the published price in full, when there is one ("Essentials: $15 per user a month, plus a $399 setup fee."). Show `line`, and `price` under it when it is not empty.
+- `suggested` is true on the one option the guide suggests, with the reason in `why`. Show `suggestedLabel` ("Suggested for you") on it. There is never more than one, and often none.
+- The last option has `other: true`. It is a choice of her own, in that decision's own words: "I use something else", "I already have one", "The room is already furnished". Every decision has one.
+- `foot` is the line under the options: "Prices as each company publishes them, checked November 29, 2026." It is empty when the decision shows no prices. The day is the oldest of the options' dates.
+- `choice` is `{ option, label, date, other, note, link }`, or null until she chooses. `label` is the option's name, or her own name for her choice. `link` is `{ href, label }` for the chosen option when it has a site ("See GlossGenius"), else null.
+- `settled` is not empty when the task is done without a choice of hers: her menu already names it ("On your menu: Circadia"), or her answers say it is in place ("Your answers say this is already in place. Keep what works."). Show it as the quiet line above the options. She can still choose, and from then on her own answer stands.
+- `adds` is `[{ id, title, free }]`: the steps her choice put on her plan that are still ahead of her. The ones she can start now come first.
+- `fields` is `[]` until she chooses. After a choice it holds, in this order: the one open line that names a choice of her own (`id: 'other'`, only for a decision where a name helps), the amount (`id: 'amount'`, folded), her note (`id: 'note'`, folded). A note carries `max`, the most characters it keeps.
+- `said.done` is "Saved in your plan and in My Decision Log." `said.next` names the first added step she can start: "Next in Booking & Opening: Start a trial or book a demo." When her choice adds no step it is the milestone sentence.
+- `canUndo` is true once she has a choice to take back. `after` is what Today shows once she closes the sheet.
+
+**Write.** The same `G.sheetSave(plan, knowledge, guide, taskId, change, asOf)`. Tapping an option is the save.
+
+| She taps | `change` |
+| --- | --- |
+| An option | `{ pick: '<option id>' }` |
+| Her own choice | `{ pick: 'other' }` |
+| Leaves the line that names her own choice | `{ fields: { other: 'her words' } }` |
+| Leaves the amount | `{ fields: { amount: 24 } }` |
+| Leaves or erases her note | `{ fields: { note: 'her words' } }` |
+| Another option, later | `{ pick: '<option id>' }` |
+| Undo | `{ pick: '' }` |
+
+Build the guide again from the returned plan and read the same sheet: the option with `chosen`, `choice`, `adds`, `fields` and `said` are the confirmation.
+
+**What a choice does, all of it existing behaviour of `G.choose`.** The decision is done with `source: 'choice'`. The steps of that option come onto her plan and the other option's steps leave. A decision about something she buys (the bed, the booking tool, the email, the skincare line) points her purchase at that option, so Money and her opening list follow. A change of mind is written in her log ("Changed from Make a simple one to Hire a designer") and shows in My Decision Log. Undo (`G.reopenDecision`) opens the decision again.
+
+**Her words.** Her name for her own choice (80 characters) and her note (120) are kept by the decision itself, as they always were. `G.shareable` leaves both out, so they stay on her device. Saving or erasing them keeps the day she chose. Her note stays when she changes her mind: it is hers until she erases it.
+
+**The amount.** It is the number she was quoted, on the Money line of the thing the decision buys, saved through `G.confirmStepCost` with `action: 'quote'`. Three decisions have one: the bed (To open, Treatment bed), the email and the booking tool (Monthly). A bed she already owns has no amount. The skincare line has none, because the opening order total is asked once, on Ask about the first order and returns. Renaming a choice of her own keeps the number she was quoted.
+
+**An amount box shows her number only (this also changes Build 144's fields).** On every sheet an amount field now carries `value`, `est`, `hint` and `evidence`. `value` is what she was quoted or paid. For a box that asks what she paid it is only what she paid. When her plan holds another number for that line (a listed price, an estimate, or a quote in a paid box), `value` is null, `est` is that number and `hint` is the text to show beside the box: "$479 est. in your plan", "$500 quoted". Please never put `est` inside the box as if she had typed it.
+
+| Decision | Line under the options | Her own choice asks | Amount | Note |
+| --- | --- | --- | --- | --- |
+| `dec:biz-help` | none | nothing | none | Note what you want help with |
+| `dec:space-type` | none | What kind of space? | none | Note who controls access and shared areas |
+| `dec:room-buy` | none | nothing | none | none |
+| `dec:bed` | Example prices checked (date). | Which bed? | Add the delivered price | none |
+| `dec:skincare` | What each company says, checked (date). | Which line? | none | none |
+| `dec:cancellation` | none | What is your arrangement? | none | Note your fee and where clients see it |
+| `dec:email` | Published prices, checked (date). | Which one? | Add what the plan costs a month | Note who manages the account |
+| `dec:booking` | Prices as each company publishes them, checked (date). | Which one? | Add what the plan costs a month | Add why you chose it |
+| `dec:logo` | none | nothing | none | none |
+| `dec:medical-oversight` | none | What is your arrangement? | none | Note who confirmed it |
+
+**Where the engine differs from the picture.**
+
+1. Every decision keeps a choice of her own, in its own words. The picture hid it on three sheets. "I already have one" is a real answer for the logo.
+2. The option lines are the guide's own words (who it suits, then the first point), not the picture's hand-written ones.
+3. The logo sheet has no "Do you have the file?" pills. Her own choice already says she has one, and the step that follows asks for the file.
+4. The adviser's fee is not asked on the decision. It belongs to the step the choice adds, Book a first call, which comes with Do and confirm.
+5. The booking sheet offers the monthly amount as well as the note, because her plan has that Money line waiting.
+6. The line after a choice is the one next step she can start, not a count of what was added.
+
+**Not in this build.** The questions a decision page asks before suggesting (what she uses for email today) are not on the sheet. The suggestion uses what her plan already knows. "Match to my menu and budget" on the booking page is not carried over: the sheet shows each published price and does not compare.

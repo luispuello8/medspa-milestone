@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-08.guide.40",
+  "id": "2026-12-08.guide.41",
   "reviewBy": "2027-05-29",
   "moneyExamples": {
     "facial": {
@@ -4734,7 +4734,15 @@
         "labelWaiting": "Waiting",
         "labelDone": "Done",
         "checkBack": "Check back {date}",
-        "noDate": "No date yet"
+        "noDate": "No date yet",
+        "decision": "A decision",
+        "pickEyebrow": "Pick one",
+        "suggested": "Suggested for you",
+        "chosen": "Saved in your plan and in My Decision Log.",
+        "inLog": "Your choice is in My Decision Log.",
+        "inPlace": "Your answers say this is already in place. Keep what works.",
+        "hintEst": "{amount} est. in your plan",
+        "hintQuoted": "{amount} quoted"
       },
       "wait": {
         "step:biz-register": {
@@ -5128,6 +5136,92 @@
                 "placeholder": "The card reader was slow"
               }
             ]
+          }
+        }
+      },
+      "choose": {
+        "dec:biz-help": {
+          "note": {
+            "label": "Note what you want help with",
+            "placeholder": "Choosing a structure, sales tax"
+          }
+        },
+        "dec:space-type": {
+          "other": {
+            "ask": "What kind of space?",
+            "placeholder": "A room in my home"
+          },
+          "note": {
+            "label": "Note who controls access and shared areas",
+            "placeholder": "Front desk holds the keys"
+          }
+        },
+        "dec:bed": {
+          "foot": "Example prices checked {date}.",
+          "other": {
+            "ask": "Which bed?",
+            "placeholder": "Brand and model"
+          },
+          "amount": {
+            "label": "Add the delivered price",
+            "cost": "need:chair"
+          }
+        },
+        "dec:skincare": {
+          "foot": "What each company says, checked {date}.",
+          "other": {
+            "ask": "Which line?",
+            "placeholder": "The line you already use"
+          }
+        },
+        "dec:cancellation": {
+          "other": {
+            "ask": "What is your arrangement?",
+            "placeholder": "A deposit at booking"
+          },
+          "note": {
+            "label": "Note your fee and where clients see it",
+            "placeholder": "On the booking page, before they pay"
+          }
+        },
+        "dec:email": {
+          "foot": "Published prices, checked {date}.",
+          "other": {
+            "ask": "Which one?",
+            "placeholder": "The email service you use"
+          },
+          "amount": {
+            "label": "Add what the plan costs a month",
+            "cost": "need:email:monthly"
+          },
+          "note": {
+            "label": "Note who manages the account",
+            "placeholder": "Me, with my own login"
+          }
+        },
+        "dec:booking": {
+          "foot": "Prices as each company publishes them, checked {date}.",
+          "other": {
+            "ask": "Which one?",
+            "placeholder": "The booking tool you use"
+          },
+          "amount": {
+            "label": "Add what the plan costs a month",
+            "cost": "need:booking:monthly"
+          },
+          "note": {
+            "label": "Add why you chose it",
+            "placeholder": "My friend uses it and likes the reminders"
+          }
+        },
+        "dec:medical-oversight": {
+          "other": {
+            "ask": "What is your arrangement?",
+            "placeholder": "How your services are overseen"
+          },
+          "note": {
+            "label": "Note who confirmed it",
+            "placeholder": "My medical director, in writing"
           }
         }
       }

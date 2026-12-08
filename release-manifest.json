@@ -16,6 +16,34 @@
   },
   "builds": [
     {
+      "build": 145,
+      "date": "2026-12-08",
+      "by": "Claude",
+      "title": "The engine side of the Choose sheets",
+      "review": "internal",
+      "engine": "1.8.38",
+      "guide": "2026-12-08.guide.41",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Nothing looks different yet. This build is the engine side of the second round of task sheets: your decisions.",
+        "Each decision now has its whole sheet ready: the options that suit your role and menu, one line on who each suits, the published price in full where there is one, and the day the prices were read.",
+        "The one option your plan suggests is marked, with the reason. There is never more than one.",
+        "After a choice, the sheet names the next step you can start, read from the real order of your steps.",
+        "An amount box now holds your own number only. A listed price or an estimate shows beside it as a hint, never as something you typed.",
+        "Nothing new is saved and the saved-plan format does not change. Your notes stay on your device."
+      ],
+      "known": [
+        "The task sheets in the app are still the old ones until the screens arrive.",
+        "The adviser's fee is not asked on the decision. It comes with the step that follows, Book a first call.",
+        "Do and confirm, Have or need and Keep on file have their shared facts only. Their own content comes in their rounds."
+      ],
+      "toTest": [
+        "Open Today, Money and My Milestone: everything reads as it did on Build 144.",
+        "Open a decision the old way and choose an option: it saves as before, and My Decision Log shows it.",
+        "Reload the page: nothing you saved has changed."
+      ]
+    },
+    {
       "build": 144,
       "date": "2026-12-08",
       "by": "Claude",

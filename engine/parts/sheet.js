@@ -1,4 +1,4 @@
-/* Part: sheet. One sheet per task (engine 1.8.37, Build 144).
+/* Part: sheet. One sheet per task (engine 1.8.37, Build 144; the Choose sheets in 1.8.38, Build 145).
    The founder, December 7: every task opens as ONE sheet, with one focus, one action and one next step. The picture
    she approved is docs/mockups/task-sheets/index.html. This part gives a screen everything that sheet shows, so the
    screen never has to guess a word, a pill or what happens next.
@@ -18,7 +18,7 @@
 
    EVERY SHEET
      id, kind, kindLabel
-     full       true once the kind's own content is here (the eight Ask and wait tasks today). false: the facts below only
+     full       true once the kind's own content is here (Ask and wait and Choose today). false: the facts below only
      chapter    { id, number, label, title }   "06", "Vendors", "Vendors & Backbar"
      meta       "About 30 min", or "A record to keep"
      title, ember   the task's name and the one line under it (why first while its wait has not started, else why)
@@ -60,9 +60,40 @@
      until she wants it. `value` is what her plan holds now. `keep` says where it is kept: { with: 'answer', question }
      (the answers a task already keeps, one per suite), { with: 'money', cost, action } or { with: 'suite', question }
      (the suite's own record).
+     An amount's `value` is HER number only (what she was quoted or paid; for a box that asks what she paid, only what
+     she paid). When her plan holds another number for that line, it is `est`, with `hint` to show beside the box
+     ("$479 est. in your plan", "$500 quoted") and `evidence` (the Money line's own word). Never put `est` in the box.
+
+   A CHOOSE SHEET (kind 'choose', full): the decision itself
+     meta          "A decision"
+     pickEyebrow   "Pick one"
+     options       [{ id, label, line, price, suggested, why, chosen, other }]  the options the core shows HER (her role
+                   and her menu decide), in its order. `line` is who it suits and the first thing to know; `price` is
+                   the published price in full, when there is one. `suggested` marks the one the guide suggests, with
+                   `why`; show `suggestedLabel` ("Suggested for you") on it. The last option, `other: true`, is a choice
+                   of her own in the decision's own words ("I use something else", "I already have one")
+     foot          the line under the options: "Example prices checked November 29, 2026.", or ''
+     choice        { option, label, date, other, note, link: { href, label } or null }, or null until she chooses
+     settled       her menu already names it ("On your menu: Circadia") or her answers say it is in place: the task is
+                   done without a choice of hers. She can still choose, and then her own answer stands
+     adds          [{ id, title, free }]  what her choice put on her plan. The ones she can start now come first
+     fields        [] until she chooses. Then, in order: the one open line that names a choice of her own (id 'other'),
+                   the amount (id 'amount', folded), her note (id 'note', folded). A note carries `max`.
+                   `keep` is { with: 'choice', part: 'other' | 'detail' } or { with: 'money', cost, action: 'quote' }
+     canUndo       she has a choice to take back
+     said          { done: "Saved in your plan and in My Decision Log.", next, counts }. `next` names the first added
+                   step she can start ("Next in Booking & Opening: Start a trial or book a demo.")
+     after         { label, title, line, moved } or null: what Today shows once she closes the sheet
 
    WRITING
      G.sheetSave(plan, knowledge, guide, taskId, change, asOf) returns the new plan.
+     For a Choose sheet:
+       change = { pick, fields }
+         pick     an option id: tapping an option is the save (G.choose). '' is Undo (G.reopenDecision)
+         fields   { other: her name for her own choice, note: her note, amount: the number she was quoted }
+                  Her words are kept by the decision itself, as they always were, and stay on her device. Saving them
+                  keeps the day she chose. An amount goes to Money through G.confirmStepCost as a quote
+     For an Ask and wait sheet:
        change = { target, stand, date, fields }
          target   the suite, when the task has suites (default: sheet.target)
          stand    'wait'  she did her part. With `date`, she checks back that day. Uses G.startWait when the guide
@@ -78,8 +109,10 @@
      sense changes nothing. Her notes are her words: the roadmap part keeps them on her device.
 
    To extend: the kinds, every label and every Ask and wait task's words are in guide.json `connect.sheet`.
-   A new Ask and wait task is one id in `kinds` and one entry in `wait`. The next kinds (Choose, Do and confirm,
-   Have or need, Keep on file) add their own content beside `wait`, and set `full` for their tasks. */
+   A new Ask and wait task is one id in `kinds` and one entry in `wait`. A new decision is a Choose sheet with nothing
+   added here: `connect.sheet.choose` only holds what a decision does not say itself (the line under its options, what
+   to ask when she names her own choice, her note's label, and the amount for the thing it buys). The next kinds (Do
+   and confirm, Have or need, Keep on file) add their own content beside `wait` and `choose`, and set `full`. */
 (function (root, install) {
   'use strict';
   // Under Node the engine installs this part (engine/parts/index.js). In a page or the server it installs itself.
@@ -90,10 +123,18 @@
 
   const KINDS = ['wait', 'choose', 'confirm', 'own', 'file'], LISTED = ['wait', 'own'];
   const COPY = ['meta', 'record', 'money', 'once', 'monthly', 'fromMenu', 'standEyebrow', 'checkEyebrow', 'soon', 'week', 'pick', 'waiting', 'pickDate', 'done',
-    'doneOpens', 'saved', 'savedOpens', 'next', 'moves', 'counts', 'today', 'noteSmall', 'rent', 'labelWaiting', 'labelDone', 'checkBack', 'noDate'];
+    'doneOpens', 'saved', 'savedOpens', 'next', 'moves', 'counts', 'today', 'noteSmall', 'rent', 'labelWaiting', 'labelDone', 'checkBack', 'noDate',
+    'decision', 'pickEyebrow', 'suggested', 'chosen', 'inLog', 'inPlace', 'hintEst', 'hintQuoted'];
   const FIELD_ID = /^[a-z][a-z0-9-]{0,30}$/, OPTION_ID = /^[a-z0-9][a-z0-9-]{0,20}$/, COST_ID = /^(cost|need):[a-z0-9][a-z0-9-]{0,40}$/;
   const TYPES = ['pills', 'note', 'amount'], SUITE_QUESTIONS = ['rent', 'utilities', 'laundry', 'sink'], ACTIONS = ['paid', 'quote'];
   const ASKED = 'asked'; // the id of the one note a waiting task keeps
+  const OTHER = 'other'; // the core's id for a choice of her own, and the id of the field that names it
+  const OTHER_MAX = 80, DETAIL_MAX = 120; // what a decision keeps of her words (the core's own limits)
+  /* An amount box shows HER number only. A quote box takes what she was quoted or paid; a paid box only what she paid.
+     Anything else her plan holds for that line (a listed price, an estimate, a quote in a paid box) is a hint beside it. */
+  const HERS = { quote: ['quote', 'paid'], paid: ['paid'] };
+  const usd = n => '$' + (Number.isInteger(n) ? n.toLocaleString('en-US') : Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+  const sentence = s => { const x = String(s || '').trim(); return !x ? '' : /[.!?]$/.test(x) ? x : x + '.'; };
   const config = (k, t) => t.obj(t.obj(k.connect).sheet);
   const fill = (text, values) => String(text || '').replace(/\{(\w+)\}/g, (m, key) => (values[key] === undefined || values[key] === null ? '' : String(values[key])));
   const keyOf = (id, target, question) => id + (question ? '#' + question : '') + (target ? '@' + target : '');
@@ -169,6 +210,34 @@
         }
       });
     });
+    /* Choose: a decision's sheet is made from the decision itself. This adds only what the decision does not say:
+       the line under its options, what to ask when she names a choice of her own, her one note, and the amount. */
+    const chooses = t.obj(cfg.choose);
+    Object.keys(chooses).forEach(id => {
+      const w = t.obj(chooses[id]), where = 'sheet ' + id, d = t.arr(k.decisions).find(x => x.id === id);
+      if (!d) { errors.push(where + ': has choose words and is not a decision'); return; }
+      Object.keys(w).forEach(key => { if (['foot', 'other', 'note', 'amount'].indexOf(key) < 0) errors.push(where + ': choose takes foot, other, note and amount'); });
+      if (w.foot !== undefined) {
+        check.text(w.foot, where + ' foot', 80);
+        // A line that names the day we checked needs a day: one option or more carries the date its price was read.
+        if (/\{date\}/.test(String(w.foot)) && !t.arr(d.options).some(o => t.isDate(o.priceCheckedOn))) errors.push(where + ': foot names a date and no option has one');
+      }
+      if (w.other !== undefined) {
+        if (!d.otherLabel) errors.push(where + ': the decision has no choice of her own to name');
+        check.text(t.obj(w.other).ask, where + ' other ask', 40);
+        if (t.obj(w.other).placeholder !== undefined) check.text(t.obj(w.other).placeholder, where + ' other placeholder', 60);
+      }
+      if (w.note !== undefined) {
+        check.text(t.obj(w.note).label, where + ' note label', 60);
+        if (t.obj(w.note).placeholder !== undefined) check.text(t.obj(w.note).placeholder, where + ' note placeholder', 60);
+      }
+      if (w.amount !== undefined) {
+        check.text(t.obj(w.amount).label, where + ' amount label', 60);
+        // Deciding is not paying: the amount is the number she was quoted, on the line of the thing this decision buys.
+        const cost = t.obj(w.amount).cost;
+        if (!d.need || (cost !== 'need:' + d.need && cost !== 'need:' + d.need + ':monthly')) errors.push(where + ': the amount goes to the Money line of what this decision buys');
+      }
+    });
     const text = JSON.stringify(cfg);
     if (/—/.test(text)) errors.push('sheet: no em dashes in customer copy');
     if (/\b(must|required)\b/i.test(text)) errors.push('sheet: no "must" or "required" in customer copy');
@@ -202,18 +271,28 @@
       const o = opens(i), inTile = o.find(x => x.tile && x.tile === i.tile), notStarted = !!(i.wait && i.wait.state === 'not-started');
       return {
         id: i.id, kind: kind, kindLabel: label[kind] || '', full: false,
-        chapter: chapter, meta: kind === 'file' ? copy.record : i.minutes ? fill(copy.meta, { minutes: i.minutes }) : '',
+        chapter: chapter, meta: kind === 'file' ? copy.record : kind === 'choose' ? copy.decision : i.minutes ? fill(copy.meta, { minutes: i.minutes }) : '',
         title: i.title, ember: (notStarted && i.whyFirst) || i.why || '',
         state: i.state, source: i.completionSource || '',
         before: afterIds(i.id).map(id => byId[id]).filter(Boolean).map(p => ({ id: p.id, title: p.title, state: p.state, done: !!p.done })),
         opens: o.map(x => ({ id: x.id, title: x.title })),
-        money: t.arr(i.costRefs).map(r => ({ id: r.id, label: r.label, cadence: r.cadence, amount: typeof r.amount === 'number' ? r.amount : null, state: r.state,
+        money: t.arr(i.costRefs).map(r => ({ id: r.id, label: r.label, cadence: r.cadence, amount: typeof r.amount === 'number' ? r.amount : null, state: r.state, evidence: r.evidence || '',
           to: fill(copy.money, { tab: r.cadence === 'once' ? copy.once : copy.monthly, label: r.label }) })),
         link: i.link ? { href: i.link, label: i.linkLabel || '' } : null,
         said: { done: o.length ? fill(copy.doneOpens, { title: o[0].title }) : copy.done,
           next: inTile ? fill(copy.next, { milestone: chapter.title, title: inTile.title }) : i.required && chapter.id ? fill(copy.moves, { milestone: chapter.title }) : '',
           counts: copy.counts }
       };
+    };
+
+    /* What an amount box holds. `value` is her own number and nothing else. When her plan holds another number for the
+       line (a listed price, an estimate, or a quote where the box asks what she paid) it is `est`, with the words to
+       show beside the box in `hint`, so an estimate is never shown as something she typed. */
+    const amountOf = (line, action) => {
+      const known = typeof line.amount === 'number', mine = known && HERS[action].indexOf(line.evidence) >= 0;
+      const other = known && !mine && line.evidence !== 'owned' && line.evidence !== 'skipped';
+      return { value: mine ? line.amount : null, est: other ? line.amount : null, evidence: line.evidence || '',
+        hint: other ? fill(line.evidence === 'quote' ? copy.hintQuoted : copy.hintEst, { amount: usd(line.amount) }) : '' };
     };
 
     /* What her plan already knows, for the card at the top of an Ask and wait sheet. */
@@ -264,7 +343,7 @@
             if (!line) return null;       // her plan has no such Money line, so there is nowhere true for an amount to go
             if (f.suite) { const q = suiteQuestion(f.suite); return q ? { id: f.id, type: 'amount', label: f.label, to: line.to, closed: true, value: typeof q.deposit === 'number' ? q.deposit : null, keep: { with: 'suite', question: f.suite } } : null; }
             // The amount that completes a purchase step is shown open: it is the one thing left to do.
-            return { id: f.id, type: 'amount', label: f.label, to: line.to, closed: !(staged && f.cost === 'need:' + stage.need), value: line.amount, keep: { with: 'money', cost: f.cost, action: f.action } };
+            return Object.assign({ id: f.id, type: 'amount', label: f.label, to: line.to, closed: !(staged && f.cost === 'need:' + stage.need) }, amountOf(line, f.action), { keep: { with: 'money', cost: f.cost, action: f.action } });
           }
           if (f.suite) {
             const q = suiteQuestion(f.suite);
@@ -312,8 +391,58 @@
       });
     };
 
+    /* A Choose sheet is the decision itself: its options as the core shows them to her, the one the guide suggests,
+       what she chose, and what her choice put on her plan. Tapping an option is the save. */
+    const chooses = t.obj(cfg.choose), kdecisions = Object.create(null);
+    t.arr(c.k.decisions).forEach(d => { kdecisions[d.id] = d; });
+    const chooseSheet = (i, base) => {
+      const d = decisions.find(x => x.id === i.id);
+      if (!d) return base;
+      const w = t.obj(chooses[i.id]), kd = t.obj(kdecisions[i.id]), chosen = d.chosen || null, ask = t.obj(w.other), note = t.obj(w.note), amount = t.obj(w.amount);
+      // Her own words for this decision: the name of a choice of her own, and her note. The core keeps both on her device.
+      const words = chosen ? t.obj(t.obj(t.obj(c.progress).decisions)[i.id]) : {};
+      const options = t.arr(d.options).map(o => ({ id: o.id, label: o.label,
+        // One line: who it suits, then the first thing to know. A published price has its own line, in full.
+        line: [sentence(o.bestIf), o.price ? '' : sentence(t.arr(o.points)[0])].filter(Boolean).join(' '), price: o.price || '',
+        suggested: !!o.pick, why: o.pick ? d.pickWhy || '' : '', chosen: !!chosen && chosen.option === o.id, other: false }));
+      if (d.otherLabel) options.push({ id: OTHER, label: d.otherLabel, line: '', price: '', suggested: false, why: '', chosen: !!chosen && chosen.option === OTHER, other: true });
+      // The day we read the prices: the oldest of the options' dates, so the line never claims more than is true.
+      const checked = t.arr(d.options).map(o => o.priceCheckedOn).filter(t.isDate).sort()[0] || '';
+      const foot = !w.foot ? '' : /\{date\}/.test(w.foot) ? (checked ? fill(w.foot, { date: t.longDate(checked) }) : '') : w.foot;
+      /* What her choice put on her plan: the steps of that option that are still ahead of her. The ones she can start
+         now come first, then the plan's own order, so the step named as next is one she can really begin. */
+      const picked = !chosen ? null : chosen.option === OTHER ? { steps: kd.otherSteps } : t.arr(kd.options).find(o => o.id === chosen.option);
+      const free = x => !afterIds(x.id).some(p => byId[p] && live(byId[p]));
+      const adds = t.arr(t.obj(picked).steps).map(id => byId[id]).filter(x => x && live(x)).map(x => ({ id: x.id, title: x.title, milestone: x.tileLabel || '', free: free(x), rank: x.rank }))
+        .sort((a, b) => (b.free ? 1 : 0) - (a.free ? 1 : 0) || order(a, b));
+      const next = adds.length && adds[0].free ? fill(copy.next, { milestone: adds[0].milestone, title: adds[0].title }) : base.said.next;
+      const chosenOption = chosen ? t.arr(d.options).find(o => o.id === chosen.option) : null;
+
+      const fields = [];
+      if (chosen) {
+        if (chosen.option === OTHER && ask.ask) fields.push({ id: OTHER, type: 'note', label: ask.ask, placeholder: ask.placeholder || '', small: copy.noteSmall, closed: false, max: OTHER_MAX,
+          value: words.other || '', keep: { with: 'choice', part: 'other' } });
+        // Something she already owns is off her purchases, so there is no price to add.
+        const line = amount.label && !(chosenOption && chosenOption.owns) ? base.money.find(m => m.id === amount.cost) : null;
+        if (line && line.evidence !== 'owned' && line.evidence !== 'skipped') fields.push(Object.assign({ id: 'amount', type: 'amount', label: amount.label, to: line.to, closed: true }, amountOf(line, 'quote'), { keep: { with: 'money', cost: amount.cost, action: 'quote' } }));
+        if (note.label) fields.push({ id: 'note', type: 'note', label: note.label, placeholder: note.placeholder || '', small: copy.noteSmall, closed: true, max: DETAIL_MAX,
+          value: words.detail || '', keep: { with: 'choice', part: 'detail' } });
+      }
+      // Done without a choice of hers: her menu already names it, or her answers say it is in place. She can still choose.
+      const settled = chosen ? '' : i.answeredBy || (d.status === 'settled' ? copy.inPlace : '');
+      return Object.assign(base, {
+        full: true, pickEyebrow: copy.pickEyebrow, suggestedLabel: copy.suggested, options: options, foot: foot,
+        choice: chosen ? { option: chosen.option, label: chosen.label || '', date: chosen.date || '', other: words.other || '', note: words.detail || '',
+          link: chosen.link ? { href: chosen.link, label: chosen.linkLabel || '' } : null } : null,
+        settled: settled, adds: adds.map(x => ({ id: x.id, title: x.title, free: x.free })), fields: fields, canUndo: !!chosen,
+        said: { done: copy.chosen, next: next, counts: base.said.counts },
+        after: chosen ? { label: copy.labelDone, title: i.title, line: chosen.label || '', moved: next || copy.inLog }
+          : i.done ? { label: copy.labelDone, title: i.title, line: settled, moved: '' } : null
+      });
+    };
+
     const tasks = {};
-    all.forEach(i => { const base = shared(i); tasks[i.id] = base.kind === 'wait' && has(waits, i.id) ? waitSheet(i, base) : base; });
+    all.forEach(i => { const base = shared(i); tasks[i.id] = base.kind === 'wait' && has(waits, i.id) ? waitSheet(i, base) : base.kind === 'choose' ? chooseSheet(i, base) : base; });
     guide.sheet = {
       kinds: kinds.map(k => { const ids = all.filter(i => tasks[i.id].kind === k.id).map(i => i.id); return { id: k.id, label: k.label, tasks: ids, count: ids.length }; }),
       tasks: tasks
@@ -325,7 +454,9 @@
      engine already had, and each of those checks what it is given. */
   function sheetSave(plan, K, guide, id, change, on) {
     const t = G.tools, ch = t.obj(change), sheets = t.obj(t.obj(t.obj(guide).sheet).tasks), sheet = has(sheets, id) ? sheets[id] : null;
-    if (!sheet || !sheet.full || sheet.kind !== 'wait' || !t.isDate(on)) return G.normalize(plan);
+    if (!sheet || !sheet.full || !t.isDate(on)) return G.normalize(plan);
+    if (sheet.kind === 'choose') return chooseSave(plan, K, sheet, id, ch, on, t);
+    if (sheet.kind !== 'wait') return G.normalize(plan);
     const target = typeof ch.target === 'string' ? ch.target : sheet.target, view = has(sheet.views, target) ? sheet.views[target] : null;
     if (!view) return G.normalize(plan);
     const fields = t.obj(ch.fields), asked = view.waiting.fields[0] || null, title = view.waiting.title, q = view.waiting.keep.question || '';
@@ -384,6 +515,33 @@
         else if (f.value) next = G.clearMilestoneAnswer(next, K, id, k.question, target);
       }
     });
+    return next === plan ? G.normalize(plan) : next;
+  }
+
+  /* A tap on a Choose sheet. change = { pick, fields }.
+       pick     an option id from sheet.options ('other' is her own choice): G.choose. An empty string is Undo: the
+                decision is open again (G.reopenDecision)
+       fields   { other: her name for her own choice, note: her note, amount: the number she was quoted }
+     Her words ride on the choice itself, so saving them is the same G.choose with the day she first chose. */
+  function chooseSave(plan, K, sheet, id, ch, on, t) {
+    const fields = t.obj(ch.fields), choice = sheet.choice, box = sheet.fields.find(f => f.id === 'amount') || null;
+    if (ch.pick === '') return choice ? G.reopenDecision(plan, id, on) : G.normalize(plan);
+    const option = typeof ch.pick === 'string' ? ch.pick : choice ? choice.option : '';
+    // Before she has chosen, a note or an amount has nothing to belong to.
+    if (!option || !sheet.options.some(o => o.id === option)) return G.normalize(plan);
+    const same = !!choice && choice.option === option;
+    const other = option !== OTHER ? '' : has(fields, OTHER) ? t.words(fields[OTHER], OTHER_MAX) : same ? choice.other : '';
+    // Her note stays with the decision when she changes her mind: they are her words, and she can erase them.
+    const note = has(fields, 'note') ? t.words(fields.note, DETAIL_MAX) : choice ? choice.note : '';
+    let next = plan;
+    if (!same || other !== choice.other || note !== choice.note) {
+      next = G.choose(next, K, id, option, same && t.isDate(choice.date) ? choice.date : on, other, note);
+      /* The core starts the purchase of a choice of her own afresh each time it is saved. When only her words changed,
+         the number she was quoted is still hers, so it goes back through the same door it came in by. */
+      const need = same && box && box.evidence === 'quote' && typeof box.value === 'number' ? /^need:([a-z0-9-]+)$/.exec(box.keep.cost) : null;
+      if (need && t.obj(t.obj(next.buy)[need[1]]).quote !== box.value) next = G.confirmStepCost(next, K, box.keep.cost, { stepId: id, action: 'quote', amount: box.value, asOf: on });
+    }
+    if (box && has(fields, 'amount')) { const n = t.amount(fields.amount); if (n !== null) next = G.confirmStepCost(next, K, box.keep.cost, { stepId: id, action: 'quote', amount: n, asOf: on }); }
     return next === plan ? G.normalize(plan) : next;
   }
 

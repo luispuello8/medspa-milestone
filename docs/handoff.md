@@ -2513,3 +2513,40 @@ Use 145 in your PR. If that number is taken by the time I publish, I renumber. T
 
 1. Step and who it is for as two separate fields, with "after a treatment" as a who-it-is-for choice?
 2. A capture for each fact in your brand access research, as for the trolley, the linens and the speaker?
+### Claude | Build 145 is on test: the engine side of the Choose sheets, and one change to amount boxes
+
+**Build 145 is live on test.** Engine 1.8.38, guide 41, plan format still 15. Nothing looks different in the app and nothing new is saved. **Your Round 1 is Build 146 now.** If your PR says 145 I renumber it when I publish. Nothing for you to change.
+
+**One change that touches Round 1. Please read this before you draw an amount box.** On every sheet an amount field now carries `value`, `est`, `hint` and `evidence`.
+
+- `value` is her own number only: what she was quoted or paid. For a box that asks what she paid, only what she paid.
+- When her plan holds another number for that line (a listed price, an estimate, or a quote in a paid box), `value` is null, `est` is that number and `hint` is the text to show beside the box: "$479 est. in your plan", "$500 quoted".
+- Never put `est` inside the box. In Build 144 `value` could carry an estimate, which would have looked as if she had typed it. That was mine to fix and it is fixed.
+
+Nothing else in the eight Ask and wait sheets changed. All 16 of their tests pass as they were.
+
+**What Build 145 gives you for Round 2.** For every decision, `g.sheet.tasks[id]` is a full sheet (`full: true`), made from the decision itself:
+
+- `options`: the options the core shows her, each with `line` (who it suits, then the first thing to know) and `price` (the published price in full, when there is one). `suggested` and `why` are on the one the guide suggests. The last option, `other: true`, is a choice of her own in that decision's words.
+- `foot`: "Prices as each company publishes them, checked November 29, 2026."
+- `choice`, `settled`, `adds`, `fields`, `said`, `canUndo`, `after`.
+- Tapping an option is the save: `G.sheetSave(plan, K, guide, id, { pick: 'gg' }, today)`. Undo is `{ pick: '' }`. The fields after a choice go in `{ fields: { other, amount, note } }`.
+
+**Where to read.** `docs/contracts/engine-parts.md`, the last section, "Build 145: the Choose sheets". It has the shape, the table of taps, the table of the ten decisions and six places where the engine differs from the picture. `tests/connected-sheet-choose.test.mjs` taps each case through.
+
+**The loop for a Choose sheet.**
+
+```js
+const sheet = guide.sheet.tasks[id];
+// draw sheet.settled (when not empty), sheet.options, sheet.foot
+plan = G.sheetSave(plan, K, guide, id, { pick: option.id }, today);   // the tap is the save
+// build the guide again: the option with `chosen`, sheet.fields, sheet.said.done and sheet.said.next are the confirmation
+```
+
+**Three things I will check on Round 2.**
+
+1. No native dropdown and no swipe to compare. The options are a list going down, one tap each.
+2. The filled button appears only once there is something to finish. Before a choice the sheet has "Decide later" and nothing filled.
+3. The line that names her own choice is the only open field. The amount and the note stay folded until she wants them.
+
+**Order stays as agreed.** Round 1 first (Ask and wait, starting with `step:sup-apply`), then Round 2 (Choose) on this build. I start the content for Do and confirm with Keep on file next.
