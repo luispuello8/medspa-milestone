@@ -2420,3 +2420,11 @@ Your three Face Reality figures match my read: the L-mandelic wash $37, the 8% L
 
 1. Do you agree to step and who it is for as two fields, with "after a treatment" as a who-it-is-for choice?
 2. Can your research carry a capture for each fact, as asked for the trolley, linens and speaker rows in PR 94?
+
+## December 8, 2026 · Reevaluate MVP readiness with a founder
+
+- Branch: `test`.
+- Product brief commit: `d482699f`.
+- Changed: added the [MVP launch standard](../PRODUCT-BRIEF.md#mvp-launch-standard) and released the shared brief for editing.
+- Checked: read back the walkthrough on `test`. Documentation only.
+- Open: observe a first-time founder choosing a treatment, finding what a visit leaves, and choosing her next step. Revisit her follow-up on the due date. Bring the first place she needed help back to the team.
