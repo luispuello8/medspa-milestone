@@ -1,4 +1,5 @@
-/* Part: sheet. One sheet per task (engine 1.8.37, Build 144; the Choose sheets in 1.8.38, Build 145).
+/* Part: sheet. One sheet per task (engine 1.8.37, Build 144; the Choose sheets in 1.8.38, Build 145; the Do and
+   confirm and Keep on file sheets in 1.8.39).
    The founder, December 7: every task opens as ONE sheet, with one focus, one action and one next step. The picture
    she approved is docs/mockups/task-sheets/index.html. This part gives a screen everything that sheet shows, so the
    screen never has to guess a word, a pill or what happens next.
@@ -18,13 +19,14 @@
 
    EVERY SHEET
      id, kind, kindLabel
-     full       true once the kind's own content is here (Ask and wait and Choose today). false: the facts below only
+     full       true once the kind's own content is here (every kind but Have or need today). false: the facts below only
      chapter    { id, number, label, title }   "06", "Vendors", "Vendors & Backbar"
      meta       "About 30 min", or "A record to keep"
      title, ember   the task's name and the one line under it (why first while its wait has not started, else why)
      state      open, waiting, done or skipped: the roadmap's own word
      source     who completed it: 'you' (her tap, so she can take it back), 'menu', 'foundation', and so on
-     before     [{ id, title, state, done }]  what usually comes before this task
+     before     [{ id, title, short, state, done }]  what usually comes before this task. `short` is a name that fits a
+                chip ("Registration", "EIN"), from connect.sheet.short; '' when the task has none, so show the title
      opens      [{ id, title }]  what is free to start once this task is done: each waits on nothing else
      money      [{ id, label, cadence, amount, state, to }]  the Money lines this task feeds. `to` is the sentence
                 "Goes to Money › To open as Professional skincare line."
@@ -62,7 +64,56 @@
      (the suite's own record).
      An amount's `value` is HER number only (what she was quoted or paid; for a box that asks what she paid, only what
      she paid). When her plan holds another number for that line, it is `est`, with `hint` to show beside the box
-     ("$479 est. in your plan", "$500 quoted") and `evidence` (the Money line's own word). Never put `est` in the box.
+     ("$479 est. in your plan", "$500 quoted", "$75 paid so far") and `evidence` (the Money line's own word). Never
+     put `est` in the box. What she paid toward a cost is kept per task, so two tasks that pay into one line each show
+     their own payment. `per` is 'once', 'month' or 'year': a yearly bill (insurance) is asked for and shown by the
+     year, the way she is billed, and Money shows it per month. `shared` is true when a quote box feeds a line that
+     other tasks feed too: Money keeps one number for that line, and `small` is the sentence that says so.
+
+   A DO AND CONFIRM SHEET (kind 'confirm', full): one question, Not yet or Yes
+     ask, answers  the question and its two pills: [{ id: 'no', label: 'Not yet' }, { id: 'yes', label: 'Yes' }]
+     answer        'yes' or '': which pill is pressed
+     plan          the same card as an Ask and wait sheet, or null when her plan has nothing to show on it
+     fields        what the sheet asks once she says Yes, all of it hers to add or leave: pills, a note, one open line
+                   (type 'text'), an amount, a day (type 'day': `options` [{ id: 'target' | 'pick', label, date }],
+                   `value` a date, `choice`), or a small line of plain text (type 'small': `text`, nothing to save).
+                   `keep` says where each is kept: { with: 'answer', question }, { with: 'money', cost, action },
+                   { with: 'blank', blank } (the practice name) or { with: 'step' } (the step's own note)
+     complete      the step counts as done
+     ticked        her own tick is saved
+     needs         on a purchase step, what completes it ("Add the order total to complete this step."), else ''.
+                   Her Yes is kept as her tick and the step completes when that amount is in (the core's rule)
+     canUndo       Not yet takes her tick back. false when her questionnaire, her menu or a purchase completed it
+     auto          true on the one step that checks her records: it has no question. `plan.rows` lists her records
+                   [{ id, title, state: 'todo' | 'waiting' | 'onfile' | 'expired' | 'skipped', label }], each row
+                   opens that record's sheet, and the roadmap completes the step when every record is on file (and
+                   not past its renewal) or set aside (connect.roadmap.recordsStep). It takes no change
+     said, after   as on every sheet. `after.line` is the first thing she answered, never her private note
+     A step with no entry in connect.sheet.confirm still gets all of this: "Is this done?", how to do it in the
+     step's own words, the steps before it as chips, one note, and on a purchase step the amount that completes it.
+
+   A KEEP ON FILE SHEET (kind 'file', full): a record and where it stands
+     standEyebrow, stand   as on an Ask and wait sheet: To confirm, Asked · Waiting, On file
+     waits, startedOn      the record has a wait the guide names (the insurer, her state board)
+     plan          the card: { eyebrow, tagsLabel, tags (what is on her menu), text, link, askers, fields }.
+                   `askers` [{ id, label, href, picked }] are the people she can ask (the insurers for her profession),
+                   [] when the record names none. `fields` are pills the card itself asks ("Who covers the room?")
+     target        who to show first: the one she is waiting on, else one she has a note for, else the first; '' when
+                   the record names nobody
+     views         { <asker id or ''>: view }  everything that differs per person she asks:
+       stand       'none', 'wait' or 'done'. 'done' is the record's own status, so it is the same in every view
+       asking      she tapped "Asked · Waiting" for this person and has no answer yet (with or without a day)
+       check, followUps, waiting   as on an Ask and wait sheet. The waiting note's id is 'asked'
+       renew       { eyebrow, date, expired, dueSoon, choice, options: [{ id: 'year' | 'pick', label, date }] }, or
+                   null when the record does not renew. Show it once the record is on file
+       done        { fields: [the amount, when the record has a Money line; the record's own note (max 120)] }
+       link        { label: "Open CM&F Group's site", href } for the person in this view, or null
+       said        { none, wait, done, next };  after: what Today shows
+     record        { status: 'todo' | 'onfile' | 'na', renews, note, expired, dueSoon }: the same record Service
+                   Safety shows
+     skipped, canSkip, skipLabel   "Not part of my setup": the record is set aside and stops counting
+     said          { done, aside, next, counts }
+     A record with no entry in connect.sheet.file uses connect.sheet.fileDefault.
 
    A CHOOSE SHEET (kind 'choose', full): the decision itself
      meta          "A decision"
@@ -103,16 +154,36 @@
          date     the day to check back
          fields   { <field id>: value }. A pill takes its option id, a note her words, an amount a number.
                   The waiting note's id is 'asked'
-     Every part of a change goes through one of the engine's own writes: G.startWait, G.setStep,
-     G.saveMilestoneAnswer, G.clearMilestoneAnswer (she erased a note), G.scheduleCallback, G.clearCallback,
-     G.confirmStepCost and G.answerSuiteQuestions. Each of them checks what it is given, so a change that makes no
-     sense changes nothing. Her notes are her words: the roadmap part keeps them on her device.
+     For a Do and confirm sheet:
+       change = { answer, fields }
+         answer   'yes' is the save (G.setStep). 'no' is Not yet, or Undo: her own tick comes off
+         fields   { <field id>: value }. A pill takes its option id, a note or an open line her words, an amount a
+                  number, a day a date ('' takes the day away). The practice name goes to G.setBlank, a step's own
+                  note to G.noteStep, everything else to the task's answers or to Money
+     For a Keep on file sheet:
+       change = { target, stand, date, renew, skip, fields }
+         target   who she is asking (default: sheet.target)
+         stand    'wait'  she asked. It is kept with or without `date`, the day to check back
+                  'done'  it is on file (G.setComply). Every follow-up on the record closes; her waiting note stays
+                          as what she was told
+                  'none'  Undo: back to "to confirm" for this person
+         renew    the renewal date, once it is on file ('' takes it away)
+         skip     true sets the record aside (G.setComply 'na'); false brings it back
+         fields   { asked: her note while she waits, note: the record's own note, amount: a number, and the pills on
+                  its card }
+     Every part of a change goes through one of the engine's own writes: G.startWait, G.setStep, G.setBlank,
+     G.noteStep, G.setComply, G.saveMilestoneAnswer, G.clearMilestoneAnswer (she erased a note), G.scheduleCallback,
+     G.clearCallback, G.confirmStepCost and G.answerSuiteQuestions. Each of them checks what it is given, so a change
+     that makes no sense changes nothing. Her notes are her words: the core and the roadmap part keep them on her
+     device.
 
-   To extend: the kinds, every label and every Ask and wait task's words are in guide.json `connect.sheet`.
+   To extend: the kinds, every label and every task's words are in guide.json `connect.sheet`.
    A new Ask and wait task is one id in `kinds` and one entry in `wait`. A new decision is a Choose sheet with nothing
    added here: `connect.sheet.choose` only holds what a decision does not say itself (the line under its options, what
-   to ask when she names her own choice, her note's label, and the amount for the thing it buys). The next kinds (Do
-   and confirm, Have or need, Keep on file) add their own content beside `wait` and `choose`, and set `full`. */
+   to ask when she names her own choice, her note's label, and the amount for the thing it buys). A new step is a Do
+   and confirm sheet with nothing added here; an entry in `confirm` gives it a question and fields of its own. A new
+   record is a Keep on file sheet from `fileDefault`; an entry in `file` gives it its own words. A short name for a
+   chip is one line in `short`. The last kind (Have or need) adds its own content beside these, and sets `full`. */
 (function (root, install) {
   'use strict';
   // Under Node the engine installs this part (engine/parts/index.js). In a page or the server it installs itself.
@@ -124,9 +195,16 @@
   const KINDS = ['wait', 'choose', 'confirm', 'own', 'file'], LISTED = ['wait', 'own'];
   const COPY = ['meta', 'record', 'money', 'once', 'monthly', 'fromMenu', 'standEyebrow', 'checkEyebrow', 'soon', 'week', 'pick', 'waiting', 'pickDate', 'done',
     'doneOpens', 'saved', 'savedOpens', 'next', 'moves', 'counts', 'today', 'noteSmall', 'rent', 'labelWaiting', 'labelDone', 'checkBack', 'noDate',
-    'decision', 'pickEyebrow', 'suggested', 'chosen', 'inLog', 'inPlace', 'hintEst', 'hintQuoted'];
+    'decision', 'pickEyebrow', 'suggested', 'chosen', 'inLog', 'inPlace', 'hintEst', 'hintQuoted', 'hintPaid', 'sharedLine',
+    'confirmAsk', 'no', 'yes', 'whatToDo', 'beforeLabel', 'confirmNote', 'noteSubject', 'quoteLabel', 'paidLabel', 'needsQuote', 'needsPaid', 'openingTarget', 'asPlanned', 'anotherDay',
+    'recordsText', 'recordsDone', 'recTodo', 'recWaiting', 'recOnFile', 'recExpired', 'recAside',
+    'renewEyebrow', 'renewYear', 'onFile', 'onFileRenews', 'onFileLine', 'aside', 'asideLine', 'asideMoved', 'labelAside', 'skipLabel', 'openSite', 'countsFile'];
   const FIELD_ID = /^[a-z][a-z0-9-]{0,30}$/, OPTION_ID = /^[a-z0-9][a-z0-9-]{0,20}$/, COST_ID = /^(cost|need):[a-z0-9][a-z0-9-]{0,40}$/;
   const TYPES = ['pills', 'note', 'amount'], SUITE_QUESTIONS = ['rent', 'utilities', 'laundry', 'sink'], ACTIONS = ['paid', 'quote'];
+  // What a Do and confirm sheet may ask after Yes: the three above, one open line, a day, and a small line of plain text.
+  const CONFIRM_TYPES = ['pills', 'note', 'amount', 'text', 'day', 'small'];
+  const BLANK_MAX = 60, RECORD_MAX = 120, WORDS_MAX = 300; // the core's own limits for a named blank, a record's note and her words
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const ASKED = 'asked'; // the id of the one note a waiting task keeps
   const OTHER = 'other'; // the core's id for a choice of her own, and the id of the field that names it
   const OTHER_MAX = 80, DETAIL_MAX = 120; // what a decision keeps of her words (the core's own limits)
@@ -139,6 +217,14 @@
   const fill = (text, values) => String(text || '').replace(/\{(\w+)\}/g, (m, key) => (values[key] === undefined || values[key] === null ? '' : String(values[key])));
   const keyOf = (id, target, question) => id + (question ? '#' + question : '') + (target ? '@' + target : '');
   const has = (o, key) => Object.prototype.hasOwnProperty.call(o, key);
+  // A day is kept in her answers as words ("March 9, 2027"), the way her log shows it. This reads it back.
+  const fromLong = text => {
+    const m = /^([A-Z][a-z]+) (\d{1,2}), (\d{4})$/.exec(String(text || '')), at = m ? MONTHS.indexOf(m[1]) : -1;
+    return at < 0 ? '' : m[3] + '-' + String(at + 1).padStart(2, '0') + '-' + String(m[2]).padStart(2, '0');
+  };
+  const monthYear = date => MONTHS[Number(String(date).slice(5, 7)) - 1].slice(0, 3) + ' ' + String(date).slice(0, 4);
+  const nextYear = date => (Number(date.slice(0, 4)) + 1) + (date.slice(4) === '-02-29' ? '-02-28' : date.slice(4));
+  const filled = f => f.type !== 'small' && f.value !== '' && f.value !== null && f.value !== undefined;
 
   function validate(k, check, t) {
     const errors = check.errors, cfg = config(k, t), kinds = t.arr(cfg.kinds);
@@ -157,6 +243,15 @@
     const days = t.obj(cfg.check);
     if (!Number.isInteger(days.soonDays) || !Number.isInteger(days.weekDays) || days.soonDays < 1 || days.soonDays >= days.weekDays || days.weekDays > 60) errors.push('sheet: check needs soonDays below weekDays');
     COPY.forEach(key => check.text(t.obj(cfg.copy)[key], 'sheet copy ' + key, 140));
+    /* A bill that comes once a year is asked for by the year: her number is kept the way she is billed, and Money
+       shows it per month. So the label of such a box says "year", and no other amount label does. */
+    const yearly = Object.create(null);
+    t.arr(k.costs).forEach(c => { if (c && c.cadence === 'annual') yearly[c.id] = true; });
+    const checkPer = (label, cost, at) => {
+      const says = /\byear\b/i.test(String(label));
+      if (yearly[cost] && !says) errors.push(at + ': this bill comes once a year, so the label asks for the amount a year');
+      if (!yearly[cost] && says) errors.push(at + ': the label says "year" and this is not a yearly bill');
+    };
 
     const waits = t.obj(cfg.wait), waitIds = t.arr(kinds[0].tasks);
     waitIds.forEach(id => { if (!has(waits, id)) errors.push('sheet: ' + id + ' is Ask and wait and has no words in connect.sheet.wait'); });
@@ -207,6 +302,7 @@
         if (f.type === 'amount') {
           if (!COST_ID.test(String(f.cost))) errors.push(at + ': an amount names the Money line it goes to');
           if (!f.suite && ACTIONS.indexOf(f.action) < 0) errors.push(at + ': an amount is paid or a quote');
+          checkPer(f.label, f.cost, at);
         }
       });
     });
@@ -236,8 +332,109 @@
         // Deciding is not paying: the amount is the number she was quoted, on the line of the thing this decision buys.
         const cost = t.obj(w.amount).cost;
         if (!d.need || (cost !== 'need:' + d.need && cost !== 'need:' + d.need + ':monthly')) errors.push(where + ': the amount goes to the Money line of what this decision buys');
+        checkPer(t.obj(w.amount).label, cost, where + ' amount');
       }
     });
+    /* The card that shows what her plan knows, on a Do and confirm or Keep on file sheet. */
+    const checkPlan = (p, where, record) => {
+      Object.keys(p).forEach(key => { if (['eyebrow', 'who', 'whoTag', 'chipsLabel', 'tagsLabel', 'tags', 'text', 'link', 'rows', 'askers', 'fields'].indexOf(key) < 0) errors.push(where + ': the plan card does not take ' + key); });
+      if (p.eyebrow !== undefined) check.text(p.eyebrow, where + ' plan eyebrow', 40);
+      if (p.who !== undefined && p.who !== 'supplier' && decisionIds.indexOf(p.who) < 0) errors.push(where + ': who is "supplier" or a decision');
+      ['whoTag', 'chipsLabel', 'tagsLabel'].forEach(key => { if (p[key] !== undefined) check.text(p[key], where + ' plan ' + key, 40); });
+      if (p.tags !== undefined && (p.tags !== 'menu' || !p.tagsLabel)) errors.push(where + ': tags is "menu", with a tagsLabel');
+      if (p.text !== undefined && p.text !== 'how' && p.text !== 'opening') errors.push(where + ': text is "how" or "opening"');
+      if (p.link !== undefined && p.link !== 'item' && p.link !== 'board') errors.push(where + ': link is "item" or "board"');
+      if (p.rows !== undefined && (p.rows !== 'records' || record)) errors.push(where + ': rows is "records", on a step');
+      if (p.askers !== undefined && (p.askers !== true || !record || !record.insurance)) errors.push(where + ': askers is true, on an insurance record');
+      if (p.fields !== undefined && !record) errors.push(where + ': only a record asks something on its plan card');
+    };
+    /* What a sheet asks: pills, a note, one open line, an amount, a day, or a small line of plain text. Every answer
+       names where it is kept, and each of those is a place her plan already has. */
+    const checkFields = (list, where, id, only) => {
+      const ids = Object.create(null);
+      t.arr(list).forEach(f => {
+        const at = where + ' field ' + (f && f.id);
+        if (!f || !FIELD_ID.test(String(f.id)) || f.id === ASKED || ids[f.id]) { errors.push(at + ': needs an id of its own'); return; }
+        ids[f.id] = true;
+        if ((only || CONFIRM_TYPES).indexOf(f.type) < 0) { errors.push(at + ': is not something this sheet can ask'); return; }
+        if (f.type === 'small') { check.text(f.text, at + ' text', 100); return; }
+        check.text(f.label, at + ' label', 60);
+        if (f.placeholder !== undefined) check.text(f.placeholder, at + ' placeholder', 60);
+        if (f.subject !== undefined) check.text(f.subject, at + ' subject', 60);
+        if (f.question !== undefined && !FIELD_ID.test(String(f.question))) errors.push(at + ': names a question id');
+        if (f.type === 'amount') {
+          if (!COST_ID.test(String(f.cost))) errors.push(at + ': an amount names the Money line it goes to');
+          if (ACTIONS.indexOf(f.action) < 0) errors.push(at + ': an amount is paid or a quote');
+          checkPer(f.label, f.cost, at);
+          return;
+        }
+        // One open line can be the practice name or the step's own note. Everything else is kept with the task's answers.
+        if (f.blank !== undefined && (f.type !== 'text' || !t.arr(k.blanks).some(b => b.id === f.blank && b.type === 'text'))) errors.push(at + ': blank names a line of text her plan keeps');
+        if (f.step !== undefined && (f.step !== true || f.type !== 'text' || stepIds.indexOf(id) < 0 || f.blank !== undefined)) errors.push(at + ': step is true, on one open line of a step');
+        if (f.blank === undefined && f.step === undefined && !G.hasMilestoneQuestions(id)) errors.push(at + ': this task keeps no answers of its own');
+        if (f.type === 'pills') {
+          if (t.arr(f.options).length < 2) errors.push(at + ': pills need two choices or more');
+          t.arr(f.options).forEach(o => { if (!Array.isArray(o) || !OPTION_ID.test(String(o[0])) || (o[2] !== undefined && o[2] !== 'confirm')) errors.push(at + ': a choice is [id, label] or [id, label, "confirm"]'); else check.text(o[1], at + ' choice', 40); });
+        }
+      });
+    };
+
+    /* Do and confirm: every step that is in no other kind. A step needs no words here to get a full sheet. */
+    const confirms = t.obj(cfg.confirm), recordsStep = t.obj(t.obj(k.connect).roadmap).recordsStep;
+    Object.keys(confirms).forEach(id => {
+      const w = t.obj(confirms[id]), where = 'sheet ' + id, def = t.arr(k.steps).find(s => s.id === id);
+      if (!def || seen[id]) { errors.push(where + ': has confirm words and is not a Do and confirm step'); return; }
+      Object.keys(w).forEach(key => { if (['ask', 'plan', 'fields', 'said', 'needs', 'auto'].indexOf(key) < 0) errors.push(where + ': confirm takes ask, plan, fields, said, needs and auto'); });
+      checkPlan(t.obj(w.plan), where, null);
+      if (w.auto !== undefined) {
+        // The one step with nothing of its own to do: the roadmap completes it from her records.
+        if (w.auto !== true || id !== recordsStep || t.obj(w.plan).rows !== 'records' || w.fields !== undefined || w.ask !== undefined) errors.push(where + ': only the step that checks her records completes itself, and it shows them');
+        return;
+      }
+      if (t.obj(w.plan).rows !== undefined) errors.push(where + ': only the step that checks her records lists them');
+      check.text(w.ask, where + ' ask', 60);
+      if (w.said !== undefined) check.text(w.said, where + ' said', 140);
+      if (w.fields !== undefined && !Array.isArray(w.fields)) errors.push(where + ': fields is a list');
+      checkFields(w.fields, where, id);
+      // A purchase step is completed by the purchase, so its sheet names the amount that does it and says so.
+      const stage = t.obj(def.assist), action = stage.stage === 'order' ? 'paid' : stage.stage === 'quote' ? 'quote' : '';
+      if (stage.stage && !action) errors.push(where + ': a step that receives or checks a purchase belongs in Have or need');
+      if (action && Array.isArray(w.fields) && (!w.needs || !w.fields.some(f => f && f.type === 'amount' && f.cost === 'need:' + stage.need && f.action === action))) errors.push(where + ': a purchase step needs `needs` and the amount that completes it');
+      if (w.needs !== undefined) { check.text(w.needs, where + ' needs', 140); if (!action) errors.push(where + ': only a purchase step has `needs`'); }
+    });
+    // A step that receives or checks a purchase completes in its own way, so it is never left to Do and confirm.
+    t.arr(k.steps).forEach(s => { const stage = t.obj(s.assist).stage; if (!seen[s.id] && (stage === 'receive' || stage === 'own')) errors.push('sheet: ' + s.id + ' receives or checks a purchase and belongs in Have or need'); });
+
+    /* Keep on file: every record. `fileDefault` is the sheet a record gets with no words of its own. */
+    const checkFile = (w, where, record) => {
+      Object.keys(w).forEach(key => { if (['stand', 'plan', 'waiting', 'done', 'skip'].indexOf(key) < 0) errors.push(where + ': file takes stand, plan, waiting, done and skip'); });
+      if (w.stand !== undefined) { if (t.arr(w.stand).length !== 3) errors.push(where + ': stand needs three labels'); t.arr(w.stand).forEach((label, n) => check.text(label, where + ' stand ' + (n + 1), 30)); }
+      if (w.plan !== undefined) { checkPlan(t.obj(w.plan), where, record || { insurance: true }); if (record) checkFields(t.obj(w.plan).fields, where, record.id, ['pills']); else if (t.obj(w.plan).fields !== undefined || t.obj(w.plan).askers !== undefined) errors.push(where + ': the default card asks nothing'); }
+      const wt = t.obj(w.waiting), dn = t.obj(w.done);
+      if (wt.title !== undefined) check.text(wt.title, where + ' waiting title', 60);
+      [[wt.note, 'waiting note'], [dn.note, 'done note']].forEach(pair => { if (pair[0] !== undefined) { check.text(t.obj(pair[0]).label, where + ' ' + pair[1] + ' label', 60); if (t.obj(pair[0]).placeholder !== undefined) check.text(t.obj(pair[0]).placeholder, where + ' ' + pair[1] + ' placeholder', 60); } });
+      if (dn.amount !== undefined) {
+        const a = t.obj(dn.amount);
+        check.text(a.label, where + ' amount label', 60);
+        if (!/^cost:[a-z0-9][a-z0-9-]{0,40}$/.test(String(a.cost)) || ACTIONS.indexOf(a.action) < 0) errors.push(where + ': the amount names a cost line, paid or a quote');
+        if (!record) errors.push(where + ': the default sheet has no amount');
+        checkPer(a.label, a.cost, where + ' amount');
+      }
+      if (w.skip !== undefined && typeof w.skip !== 'boolean') errors.push(where + ': skip is true or false');
+    };
+    const fileDefault = t.obj(cfg.fileDefault);
+    checkFile(fileDefault, 'sheet fileDefault', null);
+    if (t.arr(fileDefault.stand).length !== 3 || !t.obj(fileDefault.done).note || !t.obj(fileDefault.waiting).note) errors.push('sheet: fileDefault needs stand, a waiting note and a done note');
+    Object.keys(t.obj(cfg.file)).forEach(id => {
+      const record = t.arr(k.compliance).find(x => x.id === id);
+      if (!record) { errors.push('sheet ' + id + ': has file words and is not a record'); return; }
+      checkFile(t.obj(cfg.file[id]), 'sheet ' + id, record);
+    });
+
+    // A short name for a task, shown on the chips that say what comes before another task.
+    const everyId = stepIds.concat(decisionIds, t.arr(k.compliance).map(x => x.id));
+    Object.keys(t.obj(cfg.short)).forEach(id => { if (everyId.indexOf(id) < 0) errors.push('sheet: short names ' + id + ', which is not a task'); else check.text(cfg.short[id], 'sheet short ' + id, 24); });
+
     const text = JSON.stringify(cfg);
     if (/—/.test(text)) errors.push('sheet: no em dashes in customer copy');
     if (/\b(must|required)\b/i.test(text)) errors.push('sheet: no "must" or "required" in customer copy');
@@ -258,6 +455,10 @@
     const day = date => t.longDate(date).replace(/, \d{4}$/, '');
     const kindOf = i => (i.kind === 'paperwork' ? 'file' : i.kind === 'decision' ? 'choose' : listed[i.id] || 'confirm');
     const order = (a, b) => (a.rank || 9999) - (b.rank || 9999);
+    const shorts = t.obj(cfg.short), expenses = t.obj(t.obj(guide.money).expenses);
+    // How many of her tasks feed one Money line: two insurance records share one line, so its number is their total.
+    const feeds = Object.create(null);
+    all.forEach(i => t.arr(i.costRefs).forEach(r => { feeds[r.id] = (feeds[r.id] || 0) + 1; }));
 
     /* What is free to start once this task is done: everything that usually comes after it and waits on nothing else.
        It reads the same before and after she finishes the task, so the sentence she is shown is the one that came true. */
@@ -274,7 +475,7 @@
         chapter: chapter, meta: kind === 'file' ? copy.record : kind === 'choose' ? copy.decision : i.minutes ? fill(copy.meta, { minutes: i.minutes }) : '',
         title: i.title, ember: (notStarted && i.whyFirst) || i.why || '',
         state: i.state, source: i.completionSource || '',
-        before: afterIds(i.id).map(id => byId[id]).filter(Boolean).map(p => ({ id: p.id, title: p.title, state: p.state, done: !!p.done })),
+        before: afterIds(i.id).map(id => byId[id]).filter(Boolean).map(p => ({ id: p.id, title: p.title, short: shorts[p.id] || '', state: p.state, done: !!p.done })),
         opens: o.map(x => ({ id: x.id, title: x.title })),
         money: t.arr(i.costRefs).map(r => ({ id: r.id, label: r.label, cadence: r.cadence, amount: typeof r.amount === 'number' ? r.amount : null, state: r.state, evidence: r.evidence || '',
           to: fill(copy.money, { tab: r.cadence === 'once' ? copy.once : copy.monthly, label: r.label }) })),
@@ -288,11 +489,20 @@
     /* What an amount box holds. `value` is her own number and nothing else. When her plan holds another number for the
        line (a listed price, an estimate, or a quote where the box asks what she paid) it is `est`, with the words to
        show beside the box in `hint`, so an estimate is never shown as something she typed. */
-    const amountOf = (line, action) => {
-      const known = typeof line.amount === 'number', mine = known && HERS[action].indexOf(line.evidence) >= 0;
+    const amountOf = (line, action, taskId) => {
+      /* A bill that comes once a year is asked for by the year, the way she is billed. Money shows it per month. */
+      const exp = t.obj(expenses[line.id]), yearly = exp.per === 'year' && typeof exp.billed === 'number', amount = yearly ? exp.billed : line.amount;
+      const known = typeof amount === 'number';
+      /* What she paid toward a cost is kept per step (the payment is named after the step), so two steps that pay
+         into one line each show their own payment. The line's total, when it is more than hers, is the hint. */
+      const perStep = action === 'paid' && /^cost:/.test(line.id), own = perStep ? t.arr(t.obj(expenses[line.id]).payments).find(p => p.id === taskId) || null : null;
+      const mine = perStep ? !!own : known && HERS[action].indexOf(line.evidence) >= 0, value = perStep ? (own ? own.amount : null) : mine ? amount : null;
       const other = known && !mine && line.evidence !== 'owned' && line.evidence !== 'skipped';
-      return { value: mine ? line.amount : null, est: other ? line.amount : null, evidence: line.evidence || '',
-        hint: other ? fill(line.evidence === 'quote' ? copy.hintQuoted : copy.hintEst, { amount: usd(line.amount) }) : '' };
+      // A quote on a cost line is one number for the whole line. When several of her tasks feed it, the box says so.
+      const total = action === 'quote' && /^cost:/.test(line.id) && feeds[line.id] > 1;
+      return { value: value, est: other ? amount : null, evidence: line.evidence || '', per: exp.per === 'year' ? 'year' : line.cadence === 'once' ? 'once' : 'month',
+        hint: other ? fill(line.evidence === 'quote' ? copy.hintQuoted : line.evidence === 'paid' ? copy.hintPaid : copy.hintEst, { amount: usd(amount) }) : '',
+        shared: total, small: total ? copy.sharedLine : '' };
     };
 
     /* What her plan already knows, for the card at the top of an Ask and wait sheet. */
@@ -343,7 +553,7 @@
             if (!line) return null;       // her plan has no such Money line, so there is nowhere true for an amount to go
             if (f.suite) { const q = suiteQuestion(f.suite); return q ? { id: f.id, type: 'amount', label: f.label, to: line.to, closed: true, value: typeof q.deposit === 'number' ? q.deposit : null, keep: { with: 'suite', question: f.suite } } : null; }
             // The amount that completes a purchase step is shown open: it is the one thing left to do.
-            return Object.assign({ id: f.id, type: 'amount', label: f.label, to: line.to, closed: !(staged && f.cost === 'need:' + stage.need) }, amountOf(line, f.action), { keep: { with: 'money', cost: f.cost, action: f.action } });
+            return Object.assign({ id: f.id, type: 'amount', label: f.label, to: line.to, closed: !(staged && f.cost === 'need:' + stage.need) }, amountOf(line, f.action, i.id), { keep: { with: 'money', cost: f.cost, action: f.action } });
           }
           if (f.suite) {
             const q = suiteQuestion(f.suite);
@@ -424,7 +634,7 @@
           value: words.other || '', keep: { with: 'choice', part: 'other' } });
         // Something she already owns is off her purchases, so there is no price to add.
         const line = amount.label && !(chosenOption && chosenOption.owns) ? base.money.find(m => m.id === amount.cost) : null;
-        if (line && line.evidence !== 'owned' && line.evidence !== 'skipped') fields.push(Object.assign({ id: 'amount', type: 'amount', label: amount.label, to: line.to, closed: true }, amountOf(line, 'quote'), { keep: { with: 'money', cost: amount.cost, action: 'quote' } }));
+        if (line && line.evidence !== 'owned' && line.evidence !== 'skipped') fields.push(Object.assign({ id: 'amount', type: 'amount', label: amount.label, to: line.to, closed: true }, amountOf(line, 'quote', i.id), { keep: { with: 'money', cost: amount.cost, action: 'quote' } }));
         if (note.label) fields.push({ id: 'note', type: 'note', label: note.label, placeholder: note.placeholder || '', small: copy.noteSmall, closed: true, max: DETAIL_MAX,
           value: words.detail || '', keep: { with: 'choice', part: 'detail' } });
       }
@@ -441,8 +651,162 @@
       });
     };
 
+    /* The card at the top of a Do and confirm or Keep on file sheet: what her plan already knows, in the same shape as
+       the card on an Ask and wait sheet. A line that only repeats the sentence under the title is left out, and so is
+       a label with nothing under it. */
+    const board = t.obj(guide.board);
+    const card = (i, base, p) => {
+      const text = p.text === 'opening' && guide.openingDate ? fill(copy.openingTarget, { date: t.longDate(guide.openingDate) }) : p.text ? i.how || '' : '';
+      const link = p.link === 'item' && base.link ? { label: base.link.label, href: base.link.href, copy: '' } : p.link === 'board' && board.url ? { label: board.label || '', href: board.url, copy: '' } : null;
+      const tags = p.tags === 'menu' ? picks.map(x => x.name) : [];
+      return { eyebrow: p.eyebrow || '', who: whoOf(p), chipsLabel: p.chipsLabel && base.before.length ? p.chipsLabel : '', chips: p.chipsLabel ? base.before : [],
+        tagsLabel: tags.length ? p.tagsLabel || '' : '', tags: tags, listLabel: '', list: [], text: text === base.ember ? '' : text, link: link };
+    };
+    const bare = plan => !plan.who && !plan.chips.length && !plan.tags.length && !plan.text && !plan.link && !t.arr(plan.rows).length && !t.arr(plan.askers).length && !t.arr(plan.fields).length;
+    const answersAll = t.obj(road.questionAnswers);
+    // She asked about this task and has no answer yet, whoever she asked.
+    const askedOpen = id => Object.keys(answersAll).some(key => (key === keyOf(id, '', ASKED) || key.indexOf(keyOf(id, '', ASKED) + '@') === 0) && t.obj(answersAll[key]).state === 'confirm');
+    // "prompt-1" and "prompt-2" are the two questions a task already keeps; their real ids can carry her service.
+    const realFor = id => { const ids = G.hasMilestoneQuestions(id) ? t.arr(t.obj(G.milestoneTaskGuide(guide, id)).questionIds) : []; return q => (q === 'prompt-1' ? ids[0] || q : q === 'prompt-2' ? ids[1] || q : q); };
+    /* One thing a sheet asks, with what her plan holds for it now and where it is kept. `completes` marks the amount
+       that completes a purchase step: it is shown open, because it is the one thing left to do. */
+    const fieldOf = (i, base, f, real, completes) => {
+      if (f.type === 'small') return { id: f.id, type: 'small', text: f.text || '' };
+      if (f.type === 'amount') {
+        const line = base.money.find(m => m.id === f.cost);
+        // Her plan has no such line, or she already owns the thing: there is nowhere true for an amount to go.
+        if (!line || line.evidence === 'owned' || line.evidence === 'skipped') return null;
+        return Object.assign({ id: f.id, type: 'amount', label: f.label, to: line.to, closed: !completes }, amountOf(line, f.action, i.id), { keep: { with: 'money', cost: f.cost, action: f.action } });
+      }
+      const q = real(f.question || f.id), a = t.obj(answersAll[keyOf(i.id, '', q)]);
+      if (f.type === 'text') {
+        // One open line. The practice name and a step's own note already have a home in her plan; anything else is an answer.
+        const keep = f.blank ? { with: 'blank', blank: f.blank } : f.step ? { with: 'step' } : { with: 'answer', question: q };
+        const value = f.blank ? t.obj(t.obj(c.progress).blanks)[f.blank] || '' : f.step ? t.obj(steps[i.id]).note || '' : a.answer || '';
+        return { id: f.id, type: 'text', label: f.label, subject: f.subject || f.label, placeholder: f.placeholder || '', small: copy.noteSmall, closed: false, max: f.blank ? BLANK_MAX : WORDS_MAX, value: value, keep: keep };
+      }
+      if (f.type === 'pills') {
+        const options = t.arr(f.options).map(o => ({ id: o[0], label: o[1], state: o[2] === 'confirm' ? 'confirm' : 'answered' })), hit = options.find(o => o.label === a.answer);
+        return { id: f.id, type: 'pills', label: f.label, options: options, value: hit ? hit.id : '', keep: { with: 'answer', question: q } };
+      }
+      if (f.type === 'day') {
+        // Her opening target is the first choice, when her plan has one. The day she picks is kept as words.
+        const target = guide.openingDate || '', value = fromLong(a.answer);
+        const options = (target ? [{ id: 'target', label: fill(copy.asPlanned, { date: day(target) }), date: target }] : []).concat([{ id: 'pick', label: target ? copy.anotherDay : copy.pick, date: '' }]);
+        return { id: f.id, type: 'day', label: f.label, options: options, value: value, choice: !value ? '' : value === target ? 'target' : 'pick', keep: { with: 'answer', question: q } };
+      }
+      return { id: f.id, type: 'note', label: f.label, subject: f.subject || f.label, placeholder: f.placeholder || '', small: copy.noteSmall, closed: true, max: WORDS_MAX, value: a.answer || '', keep: { with: 'answer', question: q } };
+    };
+
+    /* A Do and confirm sheet: one question, Not yet or Yes. Yes is the save. What it asks after that is optional,
+       except on a purchase step, where the amount is what completes it. A step with no words of its own in
+       connect.sheet.confirm still gets all of this from what her plan knows. */
+    const confirms = t.obj(cfg.confirm);
+    const confirmSheet = (i, base) => {
+      const w = t.obj(confirms[i.id]), stage = t.obj(t.obj(defs[i.id]).assist), ticked = t.obj(t.obj(t.obj(c.progress).steps)[i.id]).done === true;
+      const plan = card(i, base, w.plan ? t.obj(w.plan) : { eyebrow: copy.whatToDo, chipsLabel: copy.beforeLabel, text: 'how', link: 'item' });
+      if (w.auto) {
+        // The step that checks her records. The list is the sheet, each row opens that record, and the roadmap completes it.
+        const label = { todo: copy.recTodo, waiting: copy.recWaiting, onfile: copy.recOnFile, expired: copy.recExpired, skipped: copy.recAside };
+        plan.rows = t.arr(guide.comply).map(r => {
+          const state = r.status === 'na' ? 'skipped' : r.status === 'onfile' ? (r.expired ? 'expired' : 'onfile') : t.obj(byId[r.id]).state === 'waiting' || askedOpen(r.id) ? 'waiting' : 'todo';
+          return { id: r.id, title: r.title, state: state, label: label[state] };
+        });
+        plan.text = copy.recordsText;
+        const line = base.source === 'records' ? copy.recordsDone : '';
+        return Object.assign(base, { full: true, auto: true, ask: '', answers: [], answer: i.done ? 'yes' : '', plan: plan, fields: [], complete: !!i.done, ticked: ticked, needs: '', canUndo: false,
+          said: { done: line || base.said.done, next: base.said.next, counts: base.said.counts },
+          after: i.done ? { label: copy.labelDone, title: i.title, line: line, moved: base.said.next } : null });
+      }
+      // The core's rule: a purchase step is done when the purchase reached its stage. A quote does it for "get the
+      // price in writing"; a payment does it for "place the order". Her Yes is kept as her tick until then.
+      const action = stage.stage === 'order' ? 'paid' : stage.stage === 'quote' ? 'quote' : '', cost = action ? 'need:' + stage.need : '';
+      const listed = Array.isArray(w.fields) ? w.fields
+        : (action ? [{ id: 'amount', type: 'amount', label: action === 'paid' ? copy.paidLabel : copy.quoteLabel, cost: cost, action: action }] : [])
+          .concat(G.hasMilestoneQuestions(i.id) ? [{ id: 'note', type: 'note', label: copy.confirmNote, subject: copy.noteSubject }] : []);
+      const real = realFor(i.id), fields = listed.map(f => fieldOf(i, base, f, real, !!action && f.type === 'amount' && f.cost === cost)).filter(Boolean);
+      const needs = action && !i.done && fields.some(f => f.type === 'amount' && f.keep.cost === cost) ? w.needs || (action === 'paid' ? copy.needsPaid : copy.needsQuote) : '';
+      const yes = !!i.done || ticked, first = fields.find(f => filled(f) && f.type !== 'note');
+      // What Today shows under the title once it is done: the first thing she answered, never her private note.
+      const line = !first ? '' : first.type === 'amount' ? usd(first.value) : first.type === 'pills' ? t.obj(first.options.find(o => o.id === first.value)).label || '' : first.type === 'day' ? t.longDate(first.value) : first.value;
+      return Object.assign(base, {
+        full: true, auto: false, ask: w.ask || copy.confirmAsk, answers: [{ id: 'no', label: copy.no }, { id: 'yes', label: copy.yes }], answer: yes ? 'yes' : '',
+        plan: bare(plan) ? null : plan, fields: fields, complete: !!i.done, ticked: ticked, needs: needs,
+        // Her own tick comes off. A step her questionnaire, her menu or a purchase completed has nothing of hers to take back.
+        canUndo: yes && (action ? !i.done : base.source === 'you'),
+        said: { done: needs || (w.said && fields.some(filled) ? w.said : base.said.done), next: base.said.next, counts: base.said.counts },
+        after: i.done ? { label: copy.labelDone, title: i.title, line: line, moved: base.said.next } : null
+      });
+    };
+
+    /* A Keep on file sheet: where the record stands (to confirm, asked and waiting, on file), who she is asking, the
+       day to check back, the renewal date, and "Not part of my setup". Only the record's own status completes it, the
+       same status Service Safety shows. A record with no words of its own uses connect.sheet.fileDefault. */
+    const files = t.obj(cfg.file), fileDefault = t.obj(cfg.fileDefault), rowOf = Object.create(null), insurerOf = Object.create(null);
+    t.arr(guide.comply).forEach(r => { rowOf[r.id] = r; });
+    t.arr(guide.insurers).forEach(x => { insurerOf[x.id] = x; });
+    const fileSheet = (i, base) => {
+      const row = t.obj(rowOf[i.id]), w = Object.assign({}, fileDefault, t.obj(files[i.id])), p = t.obj(w.plan), stand = t.arr(w.stand);
+      const note = t.obj(t.obj(w.waiting).note), kept = t.obj(t.obj(w.done).note), amount = t.obj(t.obj(w.done).amount);
+      const kwait = !!t.obj(defs[i.id]).wait, started = !!(kwait && i.wait && i.wait.startedOn), skipped = row.status === 'na', onfile = row.status === 'onfile';
+      const title = t.obj(w.waiting).title || i.title, counts = base.chapter.id ? copy.countsFile : '';
+      // Who she can ask (the insurers for her profession). The one she has a day or a note for is the one she is asking.
+      /* "Asked" with nobody's answer yet is an answer she still has to confirm. It is what keeps her tap on
+         "Asked · Waiting" when she has not picked a day to check back. */
+      const asking = at => t.obj(answersAll[keyOf(i.id, at, ASKED)]).state === 'confirm';
+      const chasing = at => !onfile && !skipped && (t.arr(i.followUps).some(f => (f.target || '') === at) || asking(at));
+      const askers = p.askers ? t.arr(i.targets).map(x => ({ id: x.id, label: x.label, href: t.obj(insurerOf[x.id]).url || '',
+        picked: t.arr(i.followUps).some(f => (f.target || '') === x.id) || has(answersAll, keyOf(i.id, x.id, ASKED)) })) : [];
+      const target = (askers.find(a => chasing(a.id)) || askers.find(a => a.picked) || askers[0] || { id: '' }).id;
+      const soon = t.addDays(c.asOf, days.soonDays), week = t.addDays(c.asOf, days.weekDays), year = nextYear(c.asOf);
+      const plan = card(i, base, p), real = realFor(i.id);
+      plan.askers = askers;
+      plan.fields = t.arr(p.fields).map(f => fieldOf(i, base, f, real, false)).filter(Boolean);
+      const line = amount.label ? base.money.find(m => m.id === amount.cost) : null, fields = [];
+      if (line && line.evidence !== 'skipped') fields.push(Object.assign({ id: 'amount', type: 'amount', label: amount.label, to: line.to, closed: true }, amountOf(line, amount.action, i.id), { keep: { with: 'money', cost: amount.cost, action: amount.action } }));
+      if (kept.label) fields.push({ id: 'note', type: 'note', label: kept.label, placeholder: kept.placeholder || '', small: copy.noteSmall, closed: true, max: RECORD_MAX, value: row.savedNote || '', keep: { with: 'record' } });
+      const renew = row.canRenew ? { eyebrow: copy.renewEyebrow, date: row.renews || '', expired: !!row.expired, dueSoon: !!row.dueSoon, choice: !row.renews ? '' : row.renews === year ? 'year' : 'pick',
+        options: [{ id: 'year', label: copy.renewYear, date: year }, { id: 'pick', label: copy.pick, date: '' }] } : null;
+      const onFile = row.renews ? fill(copy.onFileRenews, { date: monthYear(row.renews) }) : copy.onFile;
+
+      const view = at => {
+        const mine = t.arr(i.followUps).filter(f => (f.target || '') === at), first = mine.find(f => f.key === keyOf(i.id, at, ASKED)) || mine[0] || null;
+        // With several people to ask, she is waiting on the one she has a day for. With no one named, the record's own wait says it.
+        const value = skipped ? 'none' : onfile ? 'done' : chasing(at) || (!askers.length && started) ? 'wait' : 'none', date = first ? first.date : '';
+        const asker = askers.find(a => a.id === at) || null;
+        const asked = note.label ? { id: ASKED, type: 'note', label: note.label, placeholder: note.placeholder || '', small: copy.noteSmall, closed: true, max: WORDS_MAX,
+          value: t.obj(answersAll[keyOf(i.id, at, ASKED)]).answer || '', keep: { with: 'answer', question: ASKED } } : null;
+        return {
+          target: at, stand: value, complete: onfile, canUndo: value !== 'none', asking: asking(at),
+          check: { eyebrow: copy.checkEyebrow, date: date, overdue: !!(first && first.overdue), choice: !date ? '' : date === soon ? 'soon' : date === week ? 'week' : 'pick',
+            options: [{ id: 'soon', label: fill(copy.soon, { days: days.soonDays }), date: soon }, { id: 'week', label: copy.week, date: week }, { id: 'pick', label: copy.pick, date: '' }] },
+          followUps: mine.map(f => ({ key: f.key, question: f.question || '', date: f.date })),
+          waiting: { title: title, counts: counts, fields: asked ? [asked] : [], keep: { with: 'answer', question: ASKED } },
+          renew: renew, done: { fields: fields },
+          link: asker && asker.href ? { label: fill(copy.openSite, { name: asker.label.replace(/ \(.*\)$/, '') }), href: asker.href } : null,
+          said: { none: '', wait: date ? fill(copy.waiting, { date: day(date) }) : copy.pickDate, done: onFile, next: base.said.next },
+          after: skipped ? { label: copy.labelAside, title: i.title, line: copy.asideLine, moved: base.chapter.id ? fill(copy.asideMoved, { milestone: base.chapter.title }) : '' }
+            : value === 'wait' ? { label: copy.labelWaiting, title: title, line: date ? fill(copy.checkBack, { date: day(date) }) : copy.noDate, moved: copy.today + (counts ? ' ' + counts : '') }
+            : onfile ? { label: copy.labelDone, title: i.title, line: copy.onFileLine, moved: base.said.next } : null
+        };
+      };
+      const views = {};
+      (askers.length ? askers.map(a => a.id) : ['']).forEach(at => { views[at] = view(at); });
+      return Object.assign(base, {
+        full: true, waits: kwait, startedOn: started ? i.wait.startedOn : '',
+        standEyebrow: copy.standEyebrow, stand: ['none', 'wait', 'done'].map((id, n) => ({ id: id, label: stand[n] || '' })),
+        plan: bare(plan) ? null : plan, target: target, views: views,
+        record: { status: row.status || 'todo', renews: row.renews || '', note: row.savedNote || '', expired: !!row.expired, dueSoon: !!row.dueSoon },
+        skipped: skipped, canSkip: w.skip !== false, skipLabel: copy.skipLabel,
+        said: { done: onFile, aside: copy.aside, next: base.said.next, counts: counts }
+      });
+    };
+
     const tasks = {};
-    all.forEach(i => { const base = shared(i); tasks[i.id] = base.kind === 'wait' && has(waits, i.id) ? waitSheet(i, base) : base.kind === 'choose' ? chooseSheet(i, base) : base; });
+    all.forEach(i => {
+      const base = shared(i), kind = base.kind;
+      tasks[i.id] = kind === 'wait' && has(waits, i.id) ? waitSheet(i, base) : kind === 'choose' ? chooseSheet(i, base) : kind === 'confirm' ? confirmSheet(i, base) : kind === 'file' ? fileSheet(i, base) : base;
+    });
     guide.sheet = {
       kinds: kinds.map(k => { const ids = all.filter(i => tasks[i.id].kind === k.id).map(i => i.id); return { id: k.id, label: k.label, tasks: ids, count: ids.length }; }),
       tasks: tasks
@@ -456,6 +820,8 @@
     const t = G.tools, ch = t.obj(change), sheets = t.obj(t.obj(t.obj(guide).sheet).tasks), sheet = has(sheets, id) ? sheets[id] : null;
     if (!sheet || !sheet.full || !t.isDate(on)) return G.normalize(plan);
     if (sheet.kind === 'choose') return chooseSave(plan, K, sheet, id, ch, on, t);
+    if (sheet.kind === 'confirm') return confirmSave(plan, K, sheet, id, ch, on, t);
+    if (sheet.kind === 'file') return fileSave(plan, K, sheet, id, ch, on, t);
     if (sheet.kind !== 'wait') return G.normalize(plan);
     const target = typeof ch.target === 'string' ? ch.target : sheet.target, view = has(sheet.views, target) ? sheet.views[target] : null;
     if (!view) return G.normalize(plan);
@@ -542,6 +908,98 @@
       if (need && t.obj(t.obj(next.buy)[need[1]]).quote !== box.value) next = G.confirmStepCost(next, K, box.keep.cost, { stepId: id, action: 'quote', amount: box.value, asOf: on });
     }
     if (box && has(fields, 'amount')) { const n = t.amount(fields.amount); if (n !== null) next = G.confirmStepCost(next, K, box.keep.cost, { stepId: id, action: 'quote', amount: n, asOf: on }); }
+    return next === plan ? G.normalize(plan) : next;
+  }
+
+  /* One answer from a Do and confirm or Keep on file sheet, saved where the field says it is kept. Each line is a write
+     the engine already had. */
+  function saveField(next, K, id, f, v, on, t) {
+    const k = f.keep;
+    if (k.with === 'money') { const n = t.amount(v); return n === null ? next : G.confirmStepCost(next, K, k.cost, { stepId: id, action: k.action, amount: n, asOf: on }); }
+    if (k.with === 'blank') return G.setBlank(next, K, k.blank, t.words(v, BLANK_MAX));
+    if (k.with === 'step') return G.noteStep(next, K, id, typeof v === 'string' ? v : '');
+    if (k.with !== 'answer') return next;
+    if (f.type === 'pills') { const o = f.options.find(x => x.id === v); return o ? G.saveMilestoneAnswer(next, K, id, k.question, '', { label: f.label, answer: o.label, state: o.state }, on) : next; }
+    // A day is kept as words. An empty value takes her day away; anything else that is not a day changes nothing.
+    if (f.type === 'day') return t.isDate(v) ? G.saveMilestoneAnswer(next, K, id, k.question, '', { label: f.label, answer: t.longDate(v), state: 'answered' }, on) : v === '' && f.value ? G.clearMilestoneAnswer(next, K, id, k.question, '') : next;
+    const text = t.words(v, WORDS_MAX);
+    // A note she erased is gone. An empty note that was never written saves nothing.
+    return text ? G.saveMilestoneAnswer(next, K, id, k.question, '', { label: f.subject || f.label, answer: text, state: 'answered' }, on) : f.value ? G.clearMilestoneAnswer(next, K, id, k.question, '') : next;
+  }
+
+  /* A tap on a Do and confirm sheet. change = { answer, fields }.
+       answer   'yes'  it is done: G.setStep. On a purchase step this is kept as her tick, and the step completes when
+                       the amount is in (sheet.needs says which)
+                'no'   Not yet, or Undo: her own tick comes off. A step her questionnaire, her menu, her records or a
+                       purchase completed stays as it is
+       fields   { <field id>: value }: pills take an option id, a note or an open line her words, an amount a number,
+                a day a date ('' takes the day away)
+     The step that checks her records (sheet.auto) takes no change: her records complete it. */
+  function confirmSave(plan, K, sheet, id, ch, on, t) {
+    if (sheet.auto) return G.normalize(plan);
+    const fields = t.obj(ch.fields);
+    let next = plan;
+    if (ch.answer === 'yes' && !sheet.complete && !sheet.ticked) next = G.setStep(next, K, id, true, on);
+    else if (ch.answer === 'no' && sheet.ticked && sheet.canUndo) next = G.setStep(next, K, id, false, on);
+    sheet.fields.forEach(f => { if (f.type !== 'small' && has(fields, f.id)) next = saveField(next, K, id, f, fields[f.id], on, t); });
+    return next === plan ? G.normalize(plan) : next;
+  }
+
+  /* A tap on a Keep on file sheet. change = { target, stand, date, renew, skip, fields }.
+       target   who she is asking, when the record lists people to ask (default: sheet.target)
+       stand    'wait'  she asked. With `date`, she checks back that day (a follow-up for that person)
+                'done'  it is on file: G.setComply. Every follow-up on this record closes
+                'none'  Undo: back to "to confirm" for this person
+       date     the day to check back
+       renew    the renewal date, once it is on file ('' takes it away)
+       skip     true: not part of her setup (the record is set aside and stops counting). false brings it back
+       fields   { asked: her note while she waits, note: the record's own note, amount: a number, and what the card asks }
+     The record's status, renewal date and note are one record in her plan, so they are written together, once. */
+  function fileSave(plan, K, sheet, id, ch, on, t) {
+    const target = typeof ch.target === 'string' ? ch.target : sheet.target, view = has(sheet.views, target) ? sheet.views[target] : null;
+    if (!view) return G.normalize(plan);
+    const fields = t.obj(ch.fields), rec = sheet.record, asked = view.waiting.fields[0] || null, title = view.waiting.title;
+    const typed = !!asked && has(fields, ASKED), words = !asked ? '' : typed ? t.words(fields[ASKED], WORDS_MAX) : asked.value;
+    let next = plan, status = rec.status, renews = rec.renews, note = rec.note;
+    const everyone = Object.keys(sheet.views), waitingElsewhere = everyone.some(at => at !== target && sheet.views[at].stand === 'wait');
+    const wordsOf = at => (at === target ? words : t.obj(sheet.views[at].waiting.fields[0]).value || '');
+    /* Nothing is left to chase with this person. Her note stays as what she was told; "asked" with no note goes. */
+    const close = at => {
+      const v = sheet.views[at], w = wordsOf(at);
+      v.followUps.forEach(f => { next = G.clearCallback(next, K, id, at, f.question || undefined); });
+      if (w && (v.asking || at === target)) next = G.saveMilestoneAnswer(next, K, id, ASKED, at, { label: title, answer: w, state: 'answered' }, on);
+      else if (v.asking) next = G.clearMilestoneAnswer(next, K, id, ASKED, at);
+    };
+    const keep = date => { const v = { label: title, state: 'confirm' }; if (words) v.answer = words; if (date) v.date = date; next = G.saveMilestoneAnswer(next, K, id, ASKED, target, v, on); };
+
+    if (ch.skip === true) {
+      status = 'na'; renews = '';
+      everyone.forEach(close);
+      if (sheet.waits && sheet.startedOn) next = G.startWait(next, K, id, '');
+    } else if (ch.skip === false) {
+      if (status === 'na') status = 'todo';
+    } else if (ch.stand === 'wait') {
+      const date = t.isDate(ch.date) ? ch.date : view.check.date;
+      status = 'todo'; renews = '';
+      if (sheet.waits && !sheet.startedOn) next = G.startWait(next, K, id, on);
+      keep(date);                    // with or without a day: she asked, and the sheet keeps saying so
+    } else if (ch.stand === 'done') {
+      status = 'onfile';
+      everyone.forEach(close);       // it is on file, so nothing is left to chase with anyone
+    } else if (ch.stand === 'none') {
+      status = 'todo'; renews = '';
+      close(target);
+      if (sheet.waits && sheet.startedOn && !waitingElsewhere) next = G.startWait(next, K, id, '');
+    } else if (typed) {
+      // Her note while she waits rides on the same "asked". Anywhere else it is simply what she was told.
+      if (view.stand === 'wait') keep(view.check.date);
+      else if (words) next = G.saveMilestoneAnswer(next, K, id, ASKED, target, { label: title, answer: words, state: 'answered' }, on);
+      else if (asked.value) next = G.clearMilestoneAnswer(next, K, id, ASKED, target);
+    }
+    if (has(ch, 'renew') && status === 'onfile') renews = t.isDate(ch.renew) ? ch.renew : '';
+    if (has(fields, 'note') && view.done.fields.some(f => f.id === 'note')) note = t.words(fields.note, RECORD_MAX);
+    if (status !== rec.status || renews !== rec.renews || note !== rec.note) next = G.setComply(next, K, id, status, renews, note);
+    view.done.fields.concat(t.arr(t.obj(sheet.plan).fields)).forEach(f => { if (f.keep.with !== 'record' && has(fields, f.id)) next = saveField(next, K, id, f, fields[f.id], on, t); });
     return next === plan ? G.normalize(plan) : next;
   }
 
