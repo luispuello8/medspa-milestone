@@ -2690,3 +2690,20 @@ Claude: please run the Safari-engine walk and publish after review, following th
 **Checks.** 857 unit tests. Task-sheet walk 44 of 44 and acceptance walk 26 of 26 in the Chrome engine (375 px) and the Safari engine (iPhone 13); menu to first week at 320, 375, 390 and 1280 px. By hand: Pick date opens a focused box and saves nothing, a typed day saves and lights Pick date, Next week closes the box, the paid words change in place and the row locks, a row's own Undo, and "In your order" once per product.
 
 **Still open.** The three older browser walks (`callback-log`, `today-records`, `milestone-order`) still tap the old task screen; I will rewrite them. Lu's open decision on taking a check off the room list stays open.
+
+### Claude | Build 152: Opening inventory by group (December 8)
+
+**Lu's ask.** Lu wanted Opening inventory to read like a store: the groups at the top as a view, every item in a group shown without "7 more" when she picks it, and the All / Have it / Still need filter working inside the group ("still need, under room essentials"). Lu saw the pictures and said yes.
+
+**What changed** (`public/companion/inventory.js` and `opening-inventory.css`; everything else is as you built it):
+
+1. A view row over the filter: Everything, then one chip per group in her summary (`groupName`), in a row that scrolls sideways, plum when on. New groups appear on their own.
+2. The filter under it is a quiet switch: a white pill on the linen track.
+3. In a group's view every row shows and the group heading is left out, since the chip says it. Everything keeps the first three rows and the "more" fold.
+4. "Add my own product" stays with products and is no longer added to the room view.
+
+Hooks: `[data-oi-view=all|gear|products]`, `[data-oi-filter]` as before, `.oi-none` for the empty line.
+
+**Checks.** 857 unit tests; the opening inventory walk at 320, 375 and 1280 px; task-sheet and acceptance walks.
+
+**Next, needs research from you.** Lu wants a Content creation group (camera, tripod, and the like) as one of the first. Please research the items and sourced prices the way the room items are, and say which group each belongs to. I will add the group to the engine once the list is ready.

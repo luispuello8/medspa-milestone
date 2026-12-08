@@ -38,9 +38,16 @@
 .c-layer:has(.oi-content) .cx-close,.c-layer:has(.oi-form) .cx-close { display:grid; place-content:center; padding:0; line-height:1; }
 
 .oi-lead {margin:.15rem 0 .85rem;color:#675b57;font-size:.92rem}
-.oi-filters {display:flex;gap:3px;width:fit-content;max-width:100%;padding:3px;border-radius:14px;background:#f0e7df}
-.oi-filters button {appearance:none;min-height:42px;padding:.46rem .85rem;border:0;border-radius:11px;background:transparent;color:#59464b;font:600 .82rem/1.2 var(--sans,system-ui);cursor:pointer}
-.oi-filters button[aria-pressed=true] {background:#56293d;color:#fff}
+/* The view row (which group) is the strong one: chips she can swipe sideways, plum when on. The filter under it
+ (have it, still need) is a quiet switch: the lit part is a white pill on the linen track. */
+.oi-views {display:flex;gap:8px;margin:0 -20px 10px;padding:2px 20px 6px;overflow-x:auto;scrollbar-width:none;scroll-padding-inline:20px}
+.oi-views::-webkit-scrollbar {display:none}
+.oi-views button {appearance:none;flex:0 0 auto;min-height:44px;padding:0 16px;border:1px solid rgba(84,30,50,.10);border-radius:999px;background:#FFFDFB;color:#2B1A20;font:600 14px/1.2 var(--font-ui,system-ui);white-space:nowrap;cursor:pointer}
+.oi-views button[aria-pressed=true] {background:#541E32;border-color:#541E32;color:#fff;box-shadow:0 4px 12px rgba(84,30,50,.22)}
+.oi-filters {display:inline-flex;gap:2px;max-width:100%;padding:3px;border-radius:999px;background:#EFE7DD}
+.oi-filters button {appearance:none;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:#6E5F58;font:600 13px/1.2 var(--font-ui,system-ui);cursor:pointer}
+.oi-filters button[aria-pressed=true] {background:#FFFDFB;color:#541E32;box-shadow:0 1px 4px rgba(84,30,50,.14)}
+.oi-none {color:#6E5F58;margin:1rem 0}
 .oi-content .oi-group>header h3,.ss-group>h3 {font:500 1.28rem/1.2 Georgia,serif;color:#442432;margin:1.05rem 0 .4rem}
 .oi-content .oi-row {grid-template-columns:3.5rem minmax(0,1fr) auto;gap:.8rem;padding:.65rem 0}
 .oi-row .oi-product-thumb,.oi-placeholder {width:3.5rem;height:3.5rem;border-radius:10px;background:#f0e7dc;object-fit:cover}
