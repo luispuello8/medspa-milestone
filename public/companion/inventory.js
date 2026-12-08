@@ -177,7 +177,30 @@
     edit(id,{remove:true});
     ui.host.closeThen(sheet,()=>ui.host.refresh());
   };
-  // Both entry points open the same previously built guide and record editors.
+  function safetyFocus(g) {
+    const binder = g.safety.binder;
+    const canEdit = ui.host.canWrite();
+    function card(title, detail, action = '') {
+      return '<section class="le-next ss-focus" aria-label="Your next safety step"><h2>'+esc(title)+'</h2>'+
+        '<p>'+esc(detail)+'</p>'+action+'</section>';
+    }
+    if (binder.locked) return card('Finish your opening menu','Seal My Menu to see safety checks for the treatments you chose.',button('Open My Menu','safetyMenu','','primary'));
+    const services = new Set(g.vision.offerings.filter(o=>o.kind!=='bundle' && o.status==='ready' && !o.missing).map(o=>o.service));
+    for (const record of g.safety.credentials.services.items) {
+      if (record.done || record.skipped || !record.services.some(id=>services.has(id)) || !ui.G.hasMilestoneQuestions(record.id)) continue;
+      const question = ui.G.milestoneAnswers(g,record.id)?.questions.find(q=>q.active && q.state==='open');
+      if (question) return card(question.text,record.title,canEdit?button('Answer this question','milestoneAnswer',question.key,'primary'):'');
+    }
+    const next = binder.rules.find(rule=>!rule.checked);
+    if (next) return card(next.title,next.note,(canEdit?button('Mark checked today','todayRule',next.id,'primary'):'')+
+      (next.source?.url?'<p>'+ui.link(next.source.url,next.source.label)+'</p>':''));
+    if (binder.rules.length) return card('Today’s menu checks are recorded','You can review or change a check below.');
+    return card('No published checks match this menu yet','Your saved practice records are available below.');
+  }
+  ui.actions.safetyMenu=()=>{
+    const sheet=document.querySelector('[data-safety-sheet].is-open');
+    if(sheet)ui.host.closeThen(sheet,()=>ui.host.showTab('myMenu'));
+  };
   ui.openingSafety=g=>{
     const binder=g.safety.binder, expiring=g.safety.expiringProducts || [];
     const reminders=expiring.length?'<section class="oi-group"><h3>Expiration reminders</h3>'+expiring.map(i=>button(i.name+' · '+i.expiryYm,'openingItem',i.id)).join('')+'</section>':'';
@@ -188,11 +211,22 @@
           '<button type="button" data-cx="todayRule" data-id="'+esc(r.id)+'" aria-pressed="'+r.checked+'">'+(r.checked?'✓ ':'')+esc(r.title)+'</button>'+
           '<details><summary>Details and source</summary><p>'+esc(r.note)+'</p>'+ui.link(r.source?.url,r.source?.label)+'</details></div>').join('')+'</section>';
       }).join('') || '<p>No published checks match this menu yet.</p>';
-    return ui.safetyOverview(g)+reminders+'<details class="task-service"><summary>Today’s safety checks</summary>'+checks+'</details><details class="oi-safety-guide"><summary>Safety guide, records and renewals</summary>'+ui.safety(g)+'</details>';
+    return safetyFocus(g)+reminders+
+      '<details class="task-service" data-safety-section="checks"><summary>Today’s safety checks</summary>'+checks+'</details>'+
+      '<details class="task-service" data-safety-section="records"><summary>Practice records and notes</summary>'+ui.safetyOverview(g)+'</details>'+
+      '<details class="oi-safety-guide" data-safety-section="guide"><summary>Safety guide, records and renewals</summary>'+ui.safety(g)+'</details>';
   };
   ui.actions.todaySafety=()=>{
     const sheet=ui.sheet('Service Safety','<div class="td-content"></div>');sheet.dataset.homeList='';
-    sheet._render=()=>{const body=sheet.querySelector('.td-content'), open=body.querySelector('.oi-safety-guide')?.open;body.innerHTML=ui.openingSafety(ui.guide());if(open)body.querySelector('.oi-safety-guide').open=true;};
+    sheet.dataset.safetySheet='';
+    sheet._render=()=>{
+      const body=sheet.querySelector('.td-content');
+      const open=[...body.querySelectorAll('[data-safety-section][open]')].map(el=>el.dataset.safetySection);
+      const view=body.querySelector('[data-ss-view][aria-pressed=true]')?.dataset.ssView;
+      body.innerHTML=ui.openingSafety(ui.guide());
+      for(const section of body.querySelectorAll('[data-safety-section]'))section.open=open.includes(section.dataset.safetySection);
+      if(view)body.querySelector('[data-ss-view="'+view+'"]')?.click();
+    };
     sheet._render();
   };
 })(window.MMConnected);

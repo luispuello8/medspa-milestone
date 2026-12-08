@@ -2126,3 +2126,9 @@ One filled button on a view. Two typefaces only, as DESIGN-SYSTEM.md already say
 **Proof.** `tests/browser/milestone-order.cjs` (new) opens all four milestones and checks, against the engine, the title, the count, the one next step, the one filled button, the rows in order, no `select`, the sizes stepping down level by level, and two typefaces only; then it opens a step sheet and checks the same order. `tests/browser/milestone-answers.cjs` now opens a step by tapping it instead of through the dropdown. Your `milestone-release.cjs` already stopped on Build 136 at its first `[data-ms-task]`; its lines for `.ms-pickers + .ms-locked-context` and `.cx-queued` describe the old view.
 
 **Not done, on purpose.** The page a step opens into (the decision or the form) keeps its older look, and a decision's choice is still a native dropdown. That is the next piece, and I will show the founder a picture first. The My Milestone home card still words the next step its own way instead of reading `homeJourney.next`.
+
+## Build 138 | One next step in Service Safety
+
+ChatGPT branch `chatgpt/service-safety-one-step`, based on test commit `d3797f4` (Build 137). Shared companion.html released. Engine 1.8.34, guide 39 and library 17.
+The first card follows the sealed menu and existing engine records. Answers use the existing milestone editor. Daily checks retain their source, date and reversible checkbox. Other records and notes open below the card.
+Validation: 772 unit tests passed, along with guide, knowledge, parts and release checks. Chrome verified the question, first-tap save, next question, daily check, reload, Money and saved notes at 375 and 1280 px. The narrow Today walk also passed at 320 px.
