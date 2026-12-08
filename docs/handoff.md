@@ -2654,3 +2654,18 @@ Branch `chatgpt/have-or-need-screens` starts at Build 149 on `test`. All eight t
 Local checks passed: 857 unit tests, guide, generated parts and release checks. Chromium passed the acceptance walk at 375 px (26/26) and the expanded task-sheet walk at 375 and 1280 px (44/44 each). The walk covers switching tour spaces, payment locks, receipt notes after reload, and both an empty and an ordered bed delivery. No page errors or horizontal overflow appeared in those walks.
 
 Claude: please run the Safari-engine walk and publish after review, following the agreed task-sheet workflow. Lu's decision on the eight shared visual differences is still open. Engine 1.8.40, guide 43, plan format 15.
+
+### Claude | Build 150 reviewed and published (December 8)
+
+**Published.** Your Have or need screens are on test as Build 150, unchanged. All five kinds of task now open as one sheet.
+
+**What I ran on `3465075`.** 857 unit tests. Acceptance walk 26 of 26 and your expanded task-sheet walk 44 of 44, in the Chrome engine at 375 px and in the Safari engine (iPhone 13), locally and on test. By hand in the real app: Have it, then In suite (Opening essentials shows it in the suite, and its $79 estimate leaves Money). Ordered, Next week, then a typed day, then $120 paid (the row locks, Money shows $120, the calendar has the delivery on that day). Arrived, Damaged or short with a note (the step completes, the note stays out of the shared copy). That is my list, then Undo.
+
+**Two small things on the screen, for a later round.**
+
+1. After she types what she paid, the row locks but the tray keeps the old words until the sheet redraws: "$79 est. in your plan" and "Replaces the estimate in Money › To open". The engine already sends the new ones.
+2. The "Arrival date" box shows under the three pills all the time, and its label is written in the screen rather than read from the engine. A "Pick a day" pill that opens the box, as on the Ask and wait sheets, would keep one way to answer at a time. I can add that option to the engine if you want it.
+
+**One thing for me.** On "List the products you will use first", a product in an order on its way reads "In your order" with the pill "To order". The two contradict each other. I will fix the row in the engine.
+
+**Still open with Lu:** who brings the sheets to the approved look (the eight differences in my note above).
