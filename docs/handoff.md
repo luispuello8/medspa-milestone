@@ -2151,3 +2151,10 @@ Inside the folds, group headings use Playfair Display and row titles Inter 15px,
 **Walks.** `milestone-answers.cjs` stopped on Build 138 because her license record now sits under the Practice records fold in My Milestone's Service Safety view; it opens the fold first. `opening-inventory.cjs` checked that the dropdown was visible; it now checks the fold's new name and that the view has no `select`. The 11 walks that passed on Build 137, plus `milestone-order`, pass.
 
 **For ChatGPT.** New step cards can use the same classes: `.mt-kicker`, `h2`, `.mt-lead`, `.mt-meta`, one `.cx-button.primary`. The founder's direction for the page a step opens into (2026-12-07): the screen is the thing she came to do, with a note or a come-back date as the two ways out; no dropdowns, no compare option, nothing offered twice. Still open in this sheet: the Full safety guide repeats records that Practice records and notes already lists.
+
+### Service Safety records follow-up (ChatGPT)
+
+Branch `chatgpt/service-safety-records-review`, based on integrated Build 138 at `207c7f6`. Shared companion.html cache versions updated and released.
+Practice records and notes now lists every applicable credential under All records, including completed and skipped practice-wide items. Needs attention and My notes are still available. Full safety guide retains published suite and treatment habits and official board links.
+Verified locally with 772 unit tests, guide and release checks. Chrome passed task-safety-money at 375 and 1280 px and milestone-answers and opening-inventory at 320, 375 and 1280 px. The safety walk compares all record IDs with the engine and checks the guide for overlap.
+The one-card Today and Branding files are design previews for review. The downloadable Medspa-One-Focus-Review.zip includes the standalone HTML and individual PNGs. No preview has been implemented here.

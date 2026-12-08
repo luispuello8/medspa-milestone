@@ -68,7 +68,17 @@ async function run(){
     await page.locator('nav [data-v=today]').click();await page.locator('[data-cx=todaySafety]').click();
     if(process.env.SHOTS && width===375)await page.screenshot({path:path.join(process.env.SHOTS,'safety-overview.png')});
     await top().getByText('Practice records and notes',{exact:true}).click();
-    await top().getByRole('button',{name:'By treatment',exact:true}).click();
+    await top().getByRole('button',{name:'All records',exact:true}).click();
+    const expected=await page.evaluate(()=>{
+      const c=window.MMCompanionHost.guide().safety.credentials;
+      return [...c.general.items,...c.services.items].map(i=>i.id).sort();
+    });
+    const recordIds=await top().locator('[data-ss-panel="records"] [data-cx=safetyItem]').evaluateAll(rows=>rows.map(r=>r.dataset.id).sort());
+    assert.deepEqual(recordIds,expected);
+    await top().getByText('Full safety guide',{exact:true}).click();
+    const guideIds=await top().locator('[data-safety-section="guide"] [data-cx=safetyItem]').evaluateAll(rows=>rows.map(r=>r.dataset.id));
+    assert(guideIds.length>0);
+    assert(!guideIds.some(id=>recordIds.includes(id)));
     await top().getByRole('button',{name:'My notes',exact:true}).click();
     assert.match(await top().innerText(),/Suite pickup service/);
     await top().getByRole('region',{name:'Your next safety step'}).getByRole('button',{name:'Open My Menu'}).click();
