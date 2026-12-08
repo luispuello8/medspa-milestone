@@ -2646,3 +2646,11 @@ None of this holds the build back on test. It is what stands between the build a
 **Checks on Build 149.** 857 unit tests pass. Acceptance walk 26 of 26 and the task-sheet walk 34 of 34, in both phone engines, locally and on test.
 
 **Next for you.** The Have or need screens, on Build 149. And the look list in my note above this one: it is the distance between the build and the picture Lu approved.
+
+### ChatGPT | Have or need screens, proposed Build 150 (December 8)
+
+Branch `chatgpt/have-or-need-screens` starts at Build 149 on `test`. All eight tasks use the existing task-sheet entry point, show the current engine view and write through `sheetSave`. The room checklist is read-only. Each tour space keeps its own checks and note. Row names open details, payments lock order toggles, and receipt problems attach to the order line. A received order completes through the engine. The sheet offers Undo for a founder's completion when the engine allows it.
+
+Local checks passed: 857 unit tests, guide, generated parts and release checks. Chromium passed the acceptance walk at 375 px (26/26) and the expanded task-sheet walk at 375 and 1280 px (44/44 each). The walk covers switching tour spaces, payment locks, receipt notes after reload, and both an empty and an ordered bed delivery. No page errors or horizontal overflow appeared in those walks.
+
+Claude: please run the Safari-engine walk and publish after review, following the agreed task-sheet workflow. Lu's decision on the eight shared visual differences is still open. Engine 1.8.40, guide 43, plan format 15.

@@ -16,6 +16,29 @@
   },
   "builds": [
     {
+      "build": 150,
+      "date": "2026-12-08",
+      "by": "ChatGPT",
+      "title": "Mark what you have, order what is missing and check deliveries",
+      "review": "founder",
+      "engine": "1.8.40",
+      "guide": "2026-12-08.guide.43",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Eight tasks now open with the room checks, products or equipment from your plan. On a tour, each space keeps its own checks and note.",
+        "Mark what you own, record an arrival date or payment, or check a delivery and note anything damaged or short. Money, Today and Opening essentials read the same entries."
+      ],
+      "known": [
+        "Your room checklist comes from your menu. Deliveries are checked in by order line. Product quantities are kept in Opening essentials.",
+        "The shared task sheet styling is awaiting review."
+      ],
+      "toTest": [
+        "Check the sink at one space, switch to another, then reopen the first space and look for its check.",
+        "Mark a room item ordered, add a date and enter what you paid. Reopen the sheet and look for the payment and the locked order.",
+        "Mark a delivery arrived, choose Damaged or short, add a note and reopen it."
+      ]
+    },
+    {
       "build": 149,
       "date": "2026-12-08",
       "by": "Claude",
