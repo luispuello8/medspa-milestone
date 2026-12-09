@@ -78,13 +78,16 @@ const includedService=(id,name)=>'<button type="button" class="mmv-status-remove
 /* A pencil beside the check (the founder, Build 60): a service she already chose can be opened again to confirm or change
    what is in it. Only once her vision is saved: at the start a card is for choosing, and there is nothing to edit yet. */
 const editService=(id,name)=>'<button type="button" class="mmv-status-edit" data-v-action="service" data-v-id="'+e(id)+'" aria-label="'+e('Edit '+name)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h3.2L18.6 8.6a1.8 1.8 0 0 0 0-2.5l-.7-.7a1.8 1.8 0 0 0-2.5 0L5 15.8V19Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m13.8 7 3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>';
+/* Candle 00 (Build 175): Ember's one line under a service card, in the note look Discover uses. */
+const dirLine=l=>'<p class="mmv-dir-line" data-reason="'+e(l.reason)+'"><img src="/images/ember/default.svg" alt="" width="28" height="28"><span>'+(l.name?'<strong>'+e(l.name)+'</strong> · ':'')+e(l.text)+'</span></p>';
 function define(v,selectionWorkspace){
- const cards=v.services.map(s=>`<article class="mmv-status-card" data-intent="${e(s.inVision?s.intent:'remove')}">
+ const order=M.serviceOrder(arr(v.services)),lines=M.serviceLines(order);
+ const cards=order.map(s=>{const card=`<article class="mmv-status-card" data-intent="${e(s.inVision?s.intent:'remove')}">
   <button type="button" class="mmv-status-detail" data-v-action="service" data-v-id="${e(s.id)}" aria-label="See what ${e(s.name)} can include">
    ${scene(s)}<strong>${e(s.name)}</strong>
   </button>
   ${s.inVision?statusPill(s.id,s.name,s.intent)+(v.saved?editService(s.id,s.name):'')+includedService(s.id,s.name):`<button type="button" class="mmv-status-add" data-v-action="status-add" data-v-id="${e(s.id)}" aria-label="Add ${e(s.name)} to my vision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>`}
- </article>`).join('');
+ </article>`;return lines.has(s.id)?'<div class="mmv-dir">'+card+dirLine(lines.get(s.id))+'</div>':card}).join('');
  return title('Imagine · 1 of 3','What would you love to offer?',v.services.some(s=>s.fromAssessment&&s.inVision)?'Your assessment choices are included.':'Select the services you envision.')+(selectionWorkspace && !v.saved?root.MMEmber.nudge(host,'vision-first-step','Choose what you’ll open with. Next you’ll pick products or equipment, then price a visit in My Menu.'):'')+'<p class="mj-count">'+v.services.length+' services · '+v.services.filter(s=>s.inVision).length+' selected</p>'+`<div class="mmv-grid mmv-service-grid mmv-opening-choices">${cards}</div>`+
   (selectionWorkspace?'<button type="button" class="mmv-text mmv-sample-link" data-v-action="kits">Not sure where to start? See sample menus</button>':foot('Personalize my services','personalize','welcome',!v.canSave));
 }

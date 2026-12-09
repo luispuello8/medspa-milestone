@@ -1494,3 +1494,11 @@ button.fd-filter-icon {flex:none;margin-left:auto;padding:0;cursor:pointer;borde
    (public/companion/bottles.js), standing on a soft cream ground. */
 .mmv-picture.is-bottle{background:radial-gradient(ellipse at 50% 92%,#efe3d6 0 34%,transparent 35%),linear-gradient(180deg,#fbf6f0,#f3e9df)}
 .mmv-picture.is-bottle>.mmv-bottle{position:absolute;left:0;right:0;top:7%;bottom:3%;width:100%;height:90%;margin:auto}
+/* Build 175, Candle 00: Ember's one line under a service card on the list of services, in the note look Discover
+   uses. It tucks under its card; the card itself does not change. */
+.mmv-dir {display:flex;flex-direction:column;min-width:0;}
+.mmv-dir > .mmv-status-card {z-index:1;}
+.mmv-dir-line {display:flex;align-items:flex-start;gap:10px;margin:-8px 10px 0;padding:17px 14px 12px;border-radius:0 0 14px 14px;background:#f5ece3;color:var(--ink-2);font:400 13.5px/1.45 var(--sans);}
+.mmv-dir-line img {flex:none;width:28px;height:28px;border-radius:50%;object-fit:cover;background:#fff3e8;box-shadow:0 0 0 1px #ecdccb;}
+.mmv-dir-line strong {font-weight:650;color:#342d2b;}
+@media(min-width:900px) {.mmv-dir > .mmv-status-card {flex:1 1 auto;}}

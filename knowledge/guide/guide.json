@@ -4487,7 +4487,19 @@
           "id": "stage",
           "label": "Where you are today",
           "answer": "stage",
-          "edit": "answer"
+          "edit": "answer",
+          "options": [
+            "exploring",
+            "planning",
+            "preparing",
+            "operating"
+          ],
+          "choices": {
+            "exploring": "Exploring the idea",
+            "planning": "Planning my practice",
+            "preparing": "Preparing to open",
+            "operating": "Already operating"
+          }
         },
         {
           "id": "services",
