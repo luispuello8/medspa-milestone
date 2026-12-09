@@ -5,7 +5,15 @@
 (function (ui) {
   'use strict';
   const PANES=[['safety','Safety'],['inventory','Inventory'],['suppliers','Suppliers']];
-  let pane='safety';
+  /* Build 172: My Suite reopens on the part she left, after a reload too ('suite:pane', this device only, never her
+     plan), and each part keeps what she had open while she visits other tabs (this session). */
+  let pane='', paneRead=false;
+  const PANE_KEY='suite:pane', memory={};
+  function currentPane(){
+    if(!paneRead){paneRead=true;const kept=ui.host.recall(PANE_KEY);if(!pane)pane=PANES.some(([key])=>key===kept)?kept:'safety';}
+    return pane;
+  }
+  function setPane(id){pane=id;paneRead=true;if(ui.host.recall(PANE_KEY)!==id)ui.host.keep(PANE_KEY,id);}
   const inv={filter:'all',view:'all'};
 
   // Her practice records (licence, insurance, business and facility licences, service items), done or not.
@@ -14,11 +22,17 @@
     return [c.general].concat(Array.isArray(c.services)?c.services:Object.values(c.services||{})).flatMap(x=>x?.items||[]);
   }
   /* The three numbers on Today's My Suite card. Each is real or missing, never a made-up zero. The items count is the
-     Inventory part's own: what she has, out of what she has plus what she still needs (optional items aside). */
+     Inventory part's own: what she has, out of what she has plus what she still needs (optional items aside).
+     Safety speaks the measure the Safety part leads with (Build 172, the founder's go-ahead on the audit ideas): its
+     open questions, else today's checks left, else done for today. It used to count practice records ("0/5 safety")
+     while Safety said "7 checks left today", and a tick never moved it. `text` is the row's words; '' leaves it out. */
+  const safetyText=lead=>lead.kind==='questions'?lead.left+' '+(lead.left===1?'question':'questions')+' left'
+    :lead.kind==='checks'?lead.left+' '+(lead.left===1?'check':'checks')+' left':lead.kind==='done'?'Checks done today':'';
   ui.suiteCounts=g=>{
     const items=records(g), stock=ui.G.selectInventorySummary(ui.host.openInventory?.()||g)?.items||[];
     const have=stock.filter(i=>i.hasItem).length, need=stock.filter(i=>!i.hasItem&&!i.optional).length;
-    return {safety:{done:items.filter(i=>i.done).length,total:items.length},items:{have,total:have+need},suppliers:ui.supplierNames?ui.supplierNames(g).length:0};
+    const lead=ui.safetyLead?ui.safetyLead(g):{kind:'none',left:0};
+    return {safety:{done:items.filter(i=>i.done).length,total:items.length,text:safetyText(lead),lead:lead.kind,left:lead.left},items:{have,total:have+need},suppliers:ui.supplierNames?ui.supplierNames(g).length:0};
   };
 
   /* A redraw keeps what she had open: a folded section, a longer list, the safety view she picked, a "See more" list
@@ -36,9 +50,10 @@
       view:body.querySelector('[data-ss-view][aria-pressed=true]')?.dataset.ssView||''};
   }
   function restore(before){
-    if(!before||before.pane!==pane)return;
+    const at=currentPane();
+    if(!before||before.pane!==at)return;
     queueMicrotask(()=>{
-      const body=document.querySelector('#stage [data-suite-pane="'+pane+'"]');
+      const body=document.querySelector('#stage [data-suite-pane="'+at+'"]');
       if(!body)return;
       for(const el of body.querySelectorAll('[data-safety-section]'))el.open=before.sections.includes(el.dataset.safetySection);
       for(const el of body.querySelectorAll('.oi-more'))el.open=before.lists.includes(el.dataset.list);
@@ -48,7 +63,13 @@
     });
   }
 
+  // What she opens or closes in a part is noted as she does it, so a visit to another tab cannot lose it (Build 172).
+  const note=()=>{const r=remembered();if(r)memory[r.pane]=r;};
+  document.addEventListener('toggle',event=>{if(event.target.closest?.('#stage [data-suite-pane]'))note();},true);
+  document.addEventListener('click',event=>{if(event.target.closest?.('#stage [data-suite-pane] [data-ss-view]'))setTimeout(note,0);},true);
+
   function body(g){
+    const pane=currentPane();
     if(pane==='inventory'){
       // The same precheck the Opening inventory sheet runs: her list is brought up to date with her plan first.
       const fresh=ui.host.openInventory();
@@ -59,7 +80,10 @@
   }
   // No header repeating the tab name (the founder, December 3): the page title is for screen readers only.
   ui.screens.suite=g=>{
-    const before=remembered();
+    const pane=currentPane(), live=remembered();
+    if(live)memory[live.pane]=live;
+    // The part on screen now, or what she left open in this part earlier in the session.
+    const before=live&&live.pane===pane?live:memory[pane]||null;
     const pills='<div data-category-filter class="cx-segments su-panes" role="group" aria-label="My Suite">'+PANES.map(([key,label])=>
       '<button type="button" data-cx="suitePane" data-id="'+key+'" aria-pressed="'+(pane===key)+'">'+label+'</button>').join('')+'</div>';
     let html=ui.page('<h1 class="rd-sr">My Suite</h1>'+pills+'<div class="su-body" data-suite-pane="'+pane+'">'+body(g)+'</div>');
@@ -77,12 +101,12 @@
   };
   ui.actions.suitePane=id=>{
     if(!PANES.some(([key])=>key===id))return;
-    pane=id;ui.host.refresh();
+    setPane(id);ui.host.refresh();
     document.querySelector('[data-cx=suitePane][aria-pressed=true]')?.focus({preventScroll:true});
   };
   /* Open My Suite from anywhere (Today's card, search, a safety link), on one part or where she left it. */
   ui.actions.suiteOpen=(id,after)=>{
-    if(PANES.some(([key])=>key===id))pane=id;
+    if(PANES.some(([key])=>key===id))setPane(id);
     ui.host.showTab('suite',()=>{ui.host.refresh();window.scrollTo?.(0,0);if(typeof after==='function')requestAnimationFrame(after);});
   };
   // Inventory's view and filter, in the page (the sheet keeps its own).

@@ -103,6 +103,9 @@ html.ms-is-open,html.ms-is-open body{overflow:hidden}
 .mm-toast-holder{position:fixed;left:0;right:0;bottom:24px;z-index:90;display:flex;justify-content:center;pointer-events:none;padding:0 14px}
 .mm-toast{pointer-events:auto;display:flex;align-items:center;gap:14px;max-width:min(520px,100%);background:#261d18;color:#faf6f0;border-radius:26px;padding:8px 8px 8px 18px;box-shadow:0 10px 28px rgba(38,29,24,.28);font:500 14px/1.3 Inter,system-ui,sans-serif;animation:mm-toast-in .22s cubic-bezier(.22,1,.36,1)}
 .mm-toast span{min-width:0}
+/* Build 172: the plain toast sits where the undo toast sits, above the bottom bar, clear of the header (undo-toast.js). */
+.c-toast.is-low{top:auto;transform:translate(-50%,14px)}
+.c-toast.is-low.is-on{transform:translate(-50%,0)}
 .mm-toast button{flex-shrink:0;border:0;border-radius:999px;background:#faf6f0;color:#541e32;font:600 13px Inter,system-ui,sans-serif;padding:8px 14px;min-height:34px;cursor:pointer}
 @keyframes mm-toast-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 

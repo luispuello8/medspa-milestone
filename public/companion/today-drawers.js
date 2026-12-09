@@ -37,12 +37,20 @@
     });
     const waste=g.roadmap.items.find(i=>i.id==='comp:waste');
     const provider=waste && ui.G.milestoneAnswers(g,waste.id)?.questions.find(q=>q.id==='prompt-1' && q.state==='answered')?.answer;
-    return (links.join('')||empty('Select an opening supplier to see its link here.'))+
+    // No suppliers yet: they come from the products she picks in Services, so the empty state goes there (Build 172).
+    const none='<div class="su-empty">'+empty('Your suppliers come from the products you pick in Services. Each one shows here with its link.')+
+      (ui.host.canWrite()?button('Choose products in Services','suppliersServices','','primary'):'')+'</div>';
+    return (links.join('')||none)+
       (waste?row('Sharps pickup',provider || 'Pickup or mail-back arrangement',button('View arrangement','safetyItem',waste.id)):'')+
       (task?caption('Wholesale application')+row(task.title,task.done?'On file':task.state==='waiting'?'Waiting to hear back':task.tileLabel,'<button class="cx-button" data-act="week-item" data-v="step:sup-apply">Open application</button>'):'')+
       (task?.followUps||[]).map(f=>row(f.targetLabel||task.title,'Waiting to hear back · Check in '+ui.date(f.date),button('Log reply','callbackReply',f.key))).join('');
   };
   ui.actions.todaySuppliers=()=>drawer('My suppliers',ui.suppliersContent);
+  // From the empty Suppliers part (My Suite, or its sheet): Services, with the sheet closed first.
+  ui.actions.suppliersServices=()=>{
+    const sheet=[...document.querySelectorAll('.c-layer.is-open')].pop();
+    if(sheet)ui.host.closeThen(sheet,()=>ui.host.showTab('services'));else ui.host.showTab('services');
+  };
   ui.actions.todayPortal=id=>{
     const brand=ui.K.brands.find(b=>b.id===id);
     if(!brand || !ui.host.canWrite())return;

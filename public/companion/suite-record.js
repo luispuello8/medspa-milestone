@@ -24,6 +24,23 @@
     const current=Array.from(document.querySelectorAll('.c-layer.is-open')).pop();
     if(current)ui.host.closeThen(current,next);else next();
   }
+  /* Build 172 (the founder's go-ahead on the audit ideas): a record opened from somewhere else, an inventory item's
+     "Choose your suite first", goes back there when she closes it. The way back rides on the record sheet's own
+     close (_then): handing over to a question, an edit or Choose replaces it (closeThen), and the record that comes
+     back after those carries it again. A tap on the tab bar forgets it. */
+  let origin=null;
+  ui.suiteFrom=(id,back)=>{origin={id,back};ui.actions.suite(id);};
+  function homeward(sheet,id){
+    if(!origin||(origin.id!==id&&origin.id!=='new'))return;
+    origin.id=id;
+    sheet._fromItem=true;
+    sheet._then=()=>{const o=origin;origin=null;if(o)o.back();};
+  }
+  document.addEventListener('click',event=>{
+    if(!event.target.closest?.('.c-nav [data-v]'))return;
+    origin=null;
+    for(const layer of document.querySelectorAll('.c-layer'))if(layer._fromItem)layer._then=null;
+  },true);
   const mineWord={owned:'You own one too',ordered:'You ordered one',received:'You received one'};
 
   function body(r){
@@ -59,6 +76,7 @@
     const r=record(id);
     if(!r)return null;
     const sheet=ui.sheet(r.label,'<div class="sr-body" data-suite="'+esc(r.id)+'">'+body(r)+'</div>');
+    homeward(sheet,r.id);
     sheet.addEventListener('click',event=>{
       const b=event.target.closest('[data-sr]');
       if(!b||sheet._leaving||!ui.host.canWrite())return;
@@ -107,6 +125,7 @@
           ui.returnTo(()=>open(sid));
           ui.host.toast('Suite details saved');
         });
+      if(!existing)homeward(sheet,'new');   // closed without saving: back to the item that asked for a suite
       sheet.querySelector('.cx-sheet').classList.add('sr-form');
       const form=sheet.querySelector('form');
       const sync=()=>{

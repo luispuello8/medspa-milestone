@@ -218,7 +218,7 @@
      parts. Counts are real or left out (unknown is not zero). The three old rows now live in the My Suite tab. */
   function suiteCard(g){
     const s=ui.suiteCounts?ui.suiteCounts(g):{};
-    const bits=[s.safety?.total?s.safety.done+'/'+s.safety.total+' safety':'',s.items?.total?s.items.have+'/'+s.items.total+' items':'',s.suppliers?s.suppliers+(s.suppliers===1?' supplier':' suppliers'):''].filter(Boolean);
+    const bits=[s.safety?.text||'',s.items?.total?s.items.have+'/'+s.items.total+' items':'',s.suppliers?s.suppliers+(s.suppliers===1?' supplier':' suppliers'):''].filter(Boolean);
     return '<button type="button" class="tc-row tc-suite" data-cx="suiteOpen" data-id=""><span class="tc-icon fl-medallion">'+ICON.shield+'</span><span><strong>My Suite</strong><small>'+esc(bits.join(' · ')||'Safety, room and suppliers in one place')+'</small></span><span aria-hidden="true">›</span></button>';
   }
   /* The week, slim, above the five tabs. View week lists what is dated or planned for these seven days. */
