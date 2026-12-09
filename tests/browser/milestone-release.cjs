@@ -35,7 +35,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
     // is already done and sits under Done in this milestone. Its sheet (Build 149, Have or need) lists her menu's
     // Face Reality products with their pictures.
     await chapter('vendors');
-    await page.locator('.mt-done > summary').click();
+    // Build 162: Done is an open list at the foot of the milestone.
     await task('step:sup-list');
     assert.match(await sheet.innerText(),/Ultra Gentle Gel Cleanser/);
     assert.match(await sheet.innerText(),/HydraCalm Mask/);

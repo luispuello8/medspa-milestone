@@ -114,8 +114,11 @@ async function journey(browser, embedded) {
     await page.getByRole('button',{name:'Open My Milestone',exact:true}).click();
     await page.waitForFunction(()=>document.documentElement.dataset.tab==='milestone');
     assert.equal(await page.evaluate(()=>MMCompanionHost.guide().homeJourney.lit),3);
-    const first=page.locator('.le-next [data-act=week-item]').first(), step=await first.getAttribute('data-v');
-    await page.locator('.le-next [data-cx=week][data-id="'+step+'"]').click();
+    // Build 162: My Milestone opens on the milestone with her next step; its sheet plans it (Do this later, This week).
+    const first=page.locator('.mt-step [data-act=week-item]').first(), step=await first.getAttribute('data-v');
+    await first.click();
+    await page.locator('.task-contract-sheet.is-open [data-ts=later]').click();
+    await page.locator('.task-contract-sheet.is-open [data-ts=schedule][data-value=this]').click();
     await page.waitForFunction(id=>MMConnected.G.milestoneItem(MMConnected.guide(),id).week,step);
     await page.locator('.c-nav [data-v=today]').click();
     // Build 161: with nothing lined up, Today offers three ways to start, one per chapter, in Ember's order; the step

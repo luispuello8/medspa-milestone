@@ -56,7 +56,6 @@ async function walk(browser, width, f, seen) {
     await nav('milestone');
     await page.locator('[data-cx=tile][data-id=space]').click();
     const step = page.locator('[data-act=week-item][data-v="' + TASK + '"]').first();
-    if (!await step.isVisible()) await page.locator('.mt-done summary').click();   // a finished step sits under Done
     await step.click();
     await sheet.waitFor();
     assert.equal(await page.locator('.c-layer.is-open').count(), 1, 'one sheet');

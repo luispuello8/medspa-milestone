@@ -40,7 +40,9 @@ async function check(browser,width,f) {
     // Build 137 (inside a milestone, the page reads in one order): a tile opens that milestone as one list, nothing is
     // listed twice, and "← All milestones" goes back to the tiles. The overview has no list of its own, and the
     // "+ This week" pill and the checkbox-like box left every row: This week is in the step's own sheet (Do this later).
-    assert.equal(await page.locator('.cx-list').count(),0);
+    // Build 162: the tab opens on one milestone; the four milestones are tabs above it (they keep .cx-tile).
+    assert.equal(await page.locator('.cx-list').count(),1);
+    assert.equal(await page.locator('.mt-pillar[aria-pressed=true]').count(),1);
     assert.equal(await page.getByText('This week',{exact:true}).count(),0);assert.equal(await page.getByRole('button',{name:'Preview your Launch Blueprint'}).count(),0);
     const ids=()=>page.locator('.cx-list .cx-row-main').evaluateAll(rows=>rows.map(r=>r.dataset.v));
     await page.locator('.cx-tile').first().click();let shown=await ids();assert(shown.length>0);assert.equal(new Set(shown).size,shown.length);
@@ -50,7 +52,8 @@ async function check(browser,width,f) {
     await page.waitForFunction(id=>MMCompanionHost.guide().desk.steps.some(s=>s.id===id),pinned);
     assert.equal(await page.locator('.c-layer.is-open').count(),0);
     shown=await ids();assert.equal(new Set(shown).size,shown.length);
-    await page.locator('.cx-back').first().click();assert.equal(await page.locator('.cx-tile').count(),4);assert.equal(await page.locator('.cx-list').count(),0);
+    await page.locator('.cx-tile').nth(1).click();assert.equal(await page.locator('.cx-tile').count(),4);assert.equal(await page.locator('.cx-list').count(),1);
+    assert.equal(await page.locator('.cx-tile').nth(1).getAttribute('aria-pressed'),'true');
     if(process.env.MM_SCREEN_DIR && width===375){await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:path.join(process.env.MM_SCREEN_DIR,'milestone-phone.png')});}
     await page.getByRole('button',{name:'Service Safety',exact:true}).click();
     const s=(await read()).safety, row=s.general.items.find(i=>i.from==='requirement');

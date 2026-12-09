@@ -84,7 +84,6 @@ async function run(){
       // Build 146: the rent task opens as one "Ask and wait" sheet, on her chosen suite. Answered completes it and
       // the sheet's own line says so (task sheet standard: one true line after she acts, replacing the payoff card).
       await nav('milestone');
-      if(await page.locator('.mt-chapter').count())await page.locator('.mt-chapter .cx-back[data-cx=tile]').click();
       await page.locator('[data-cx=tile][data-id=space]').click();
       await page.locator('.cx-list [data-act=week-item][data-v="step:space-included"]').first().click();
       const sheet=page.locator('.task-contract-sheet.is-open');
@@ -102,7 +101,6 @@ async function run(){
       const bedCost=()=>page.evaluate(()=>MMCompanionHost.guide().money.expenses['need:chair']);
       assert.equal((await bedCost()).amount,749);
       await nav('milestone');
-      if(await page.locator('.mt-chapter').count())await page.locator('.mt-chapter .cx-back[data-cx=tile]').click();
       await page.locator('[data-cx=tile][data-id=space]').click();
       await page.locator('.sr-card [data-cx=suite][data-id=s2]').click();
       await top().locator('[data-sr=edit]').first().click();
@@ -119,8 +117,9 @@ async function run(){
       await page.locator('.ml-tabs').waitFor();
       assert.match((await page.locator('.ml-money').textContent()).replace(/\s+/g,' '),/Treatment bed\s*Provided by Suite B\s*\$0/i);
       await nav('milestone');
-      if(await page.locator('.mt-chapter').count())await page.locator('.mt-chapter .cx-back[data-cx=tile]').click();
-      await page.getByText('Recommended next move',{exact:true}).waitFor();
+      // Build 162: My Milestone opens on a milestone, with the four milestones as tabs above it.
+      await page.locator('.mt-pillar[aria-pressed=true]').waitFor();
+      await page.locator('.mt-chapter .mt-step').waitFor();
       await capture(page,width,'my-milestone');
       await page.locator('[data-cx=tile][data-id=space]').click();
       assert.equal(await page.evaluate(()=>MMCompanionHost.recall('home:focus')),'');

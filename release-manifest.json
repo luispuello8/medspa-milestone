@@ -16,6 +16,36 @@
   },
   "builds": [
     {
+      "build": 162,
+      "date": "2026-12-09",
+      "by": "Claude",
+      "title": "My Milestone, milestone tabs and step cards",
+      "review": "founder",
+      "engine": "1.8.45",
+      "guide": "2026-12-08.guide.46",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "My Milestone opens on a milestone: the one in focus, else the one Ember suggests, else the first with steps left. The four milestones are tabs above it (Business, Space, Vendors, Booking) with their number, steps done and a thin progress line. The All milestones page and its photo tiles are gone.",
+        "Her next step is a white card: the label, its short line on the right (A decision, About 30 min), the step, what to do, why now, where it goes, and the one filled button.",
+        "Every other step is a card with a mark: an open circle when ready, a dashed one for later, an amber clock while waiting, a green check when done. Each card shows the step's short line and where her answer goes: Money, Safety, Today, or On Today #n.",
+        "Finished steps stay in the milestone under Done, with what she decided (A salon suite in a shared building) or the day it was done.",
+        "Optional steps (the brand touches in Booking) fold under Optional, so they never read as work she owes.",
+        "A step waiting on a delivery says Waiting for delivery, not Awaiting a reply; the group is called Waiting."
+      ],
+      "known": [
+        "The step sheet itself is unchanged (task sheet standard). The prototype's answer screens map onto the sheets that exist; new answer fields (a tick per script question, supplier approval) need your OK first, because they change saved data.",
+        "Steps are not numbered: the engine has no fixed step number, so numbers would change as she works.",
+        "Plan for This week moved with the overview card: it is in each step's sheet (Do this later, This week), and + Today is on My Road.",
+        "Fonts stay Playfair Display and Inter on this page (the prototype used Cormorant and Plus Jakarta)."
+      ],
+      "toTest": [
+        "On your phone, open My Milestone: it opens on a milestone, with four tabs above it.",
+        "Tap each tab: the counts (04 · 0/9) match the steps, and the page title is the milestone.",
+        "Look at the cards: short line, Money / Safety tags, and Done with what you decided at the bottom.",
+        "In Booking, open Optional. Tap a done step: its sheet opens as before."
+      ]
+    },
+    {
       "build": 161,
       "date": "2026-12-08",
       "by": "Claude",

@@ -130,7 +130,7 @@ async function check(browser, width, f) {
     saw('Money after completion', 'unchanged ' + moneyBefore);
     // Her answers survive a reload.
     await page.reload(); await nav('milestone'); await page.locator('[data-cx=tile][data-id=space]').click();
-    await page.locator('.mt-done > summary').click(); // Build 137: a finished step sits under "Done in this milestone"
+    // Build 162: a finished step stays in the milestone's open Done list.
     await task(rent);
     assert.equal(await sheet.locator('[data-ts=stand][data-value=done]').getAttribute('aria-pressed'), 'true');
     assert.equal(await sheet.locator('[data-ts="field:laundry"][data-value=included]').getAttribute('aria-pressed'), 'true');

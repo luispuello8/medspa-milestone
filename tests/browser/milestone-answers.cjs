@@ -42,11 +42,9 @@ async function walk(browser,width,f) {
       }
       await page.locator('#stage [data-cx=safetyItem][data-id="'+id+'"]:visible').first().click();
     } else {
-      if(await page.locator('.mt-chapter').count())await page.locator('.mt-chapter .cx-back[data-cx=tile]').click();
       await page.locator('[data-cx=tile][data-id="'+tile+'"]').click();
       const step=page.locator('.mt-chapter [data-act=week-item][data-v="'+id+'"]').first();
-      if(!await step.isVisible())await page.locator('.mt-done summary').click();
-      await step.click();
+            await step.click();
     }
     await sheet.waitFor();
     assert.equal(await page.locator('.c-layer.is-open').count(),1,'one sheet');

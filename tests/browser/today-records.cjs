@@ -36,7 +36,9 @@ async function check(browser, width, f) {
     const tiles=page.locator('.cx-tile');
     for(const chapter of ['business','digital','vendors']){
       await page.locator('[data-cx=tile][data-id="'+chapter+'"]').click();
-      assert.equal(await tiles.count(),0);
+      // Build 162: the four milestones stay as tabs above the open one.
+      assert.equal(await tiles.count(),4);
+      assert.equal(await page.locator('[data-cx=tile][data-id="'+chapter+'"]').getAttribute('aria-pressed'),'true');
       // Build 137: no dropdowns inside a milestone; its own name is the page title.
       assert.equal(await page.locator('.mt-chapter select').count(),0);
       assert.equal((await page.locator('.mt-chapter h1').innerText()).trim(),await page.evaluate(id=>MMCompanionHost.guide().tiles.find(t=>t.id===id).label,chapter));
@@ -58,7 +60,6 @@ async function check(browser, width, f) {
         [week,weekOf]=await schedule('next');
         assert.equal(week,f.G.addDays(weekOf,7));
       }
-      await page.locator('.cx-back[data-cx=tile]').click();
     }
     if(shots && width===375)await page.screenshot({path:path.join(shots,'my-milestone.png')});
     await page.locator('[data-cx=tile][data-id=space]').click();

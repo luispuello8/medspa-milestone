@@ -1,10 +1,13 @@
-/* My Milestone: the four photo tiles open a milestone. Inside one, the page is that milestone: its name, her one
-   next step, then the steps that follow (Build 137). Nothing is listed twice. Tapping a step opens its task sheet. */
+/* My Milestone (Claude, Build 162, after the founder's "22 Master Questions" prototype). The tab opens on one
+   milestone, with the four milestones as tabs above it: name, number, steps done. Inside, the page is that milestone:
+   its name, her one next step, then every other step as a quiet card with its state, the engine's short line (a
+   decision, about 15 minutes, a record to keep) and where her answer goes (Money, Safety, Today). Finished steps
+   stay in the list with what she decided. Order and state are the engine's (journeyChapter); this file only sets
+   the words in order. Tapping a step opens its task sheet. */
 (function (ui) {
   'use strict';
   const {button,esc}=ui;
   let tileId='', pane='roadmap';
-  const art={business:'hero.jpg',space:'location.jpg',digital:'technology.jpg',vendors:'suppliers.jpg'};
   const live=item=>item.state==='open'||item.state==='waiting';
   const kind={decision:'A decision to make',paperwork:'A record to keep'};
   /* The one line under a title: the most useful thing the engine says about the step. Every word is the engine's. */
@@ -14,7 +17,7 @@
     if(item.completionSource==='foundation')return 'Already in My Profile';
     if(item.done)return 'Completed';
     if(item.followUp)return (item.followUp.overdue?'Follow-up overdue ':'Follow up ')+ui.host.fmt(item.followUp.date,'short')+(item.followUps.length>1?' · '+item.followUps.length+' waiting':'');
-    if(item.state==='waiting')return 'Awaiting a reply';
+    if(item.state==='waiting')return item.wait?.kind==='shipping'?'Waiting for delivery':'Awaiting a reply';
     const prior=item.waitsOn?.[0];
     if(prior){
       if(/quot|price|terms/i.test(prior.title))return 'Next after quote';
@@ -25,18 +28,53 @@
     if(item.quick)return 'Quick win';
     return where.all?item.tileLabel:item.minutes?'About '+item.minutes+' min':kind[item.kind]||item.tileLabel;
   }
-  /* A row is two buttons side by side: the step itself (opens it) and the week pill. The box shows state only. */
-  function row(item,g,where={}){
-    const here=item.week===g.desk.weekOf, slot=ui.todaySlot(g,item.id);
-    const pill=live(item)?'<button type="button" class="cx-week'+(here?' on':'')+'" data-cx="week" data-id="'+esc(item.id)+'" aria-pressed="'+here+'" aria-label="'+esc((here?'On your week. Remove: ':'Add to this week: ')+item.title)+'">'+(here?'✓ On this week':'+ This week')+'</button>':'';
-    return '<div class="cx-row'+(item.waitsOn?.length && !item.done?' cx-queued':'')+'"><button type="button" class="cx-row-main" data-act="week-item" data-v="'+esc(item.id)+'"><span class="cx-box'+(item.done?' done':item.state==='waiting'?' waiting':'')+'" aria-hidden="true">'+(item.done?'✓':item.waitsOn?.length?'↳':'')+'</span><span class="cx-row-text"><strong>'+esc(item.title)+'</strong><small>'+esc(slot===undefined?helper(item,g,where):ui.todayLabel(g,slot))+'</small></span></button>'+pill+'</div>';
-  }
   const sub=label=>'<h3 class="cx-sub">'+esc(label)+'</h3>';
-  function tiles(g){
-    return '<div class="cx-tiles">'+g.tiles.map(t=>'<button class="cx-tile'+(t.id===tileId?' selected':'')+'" data-cx="tile" data-id="'+esc(t.id)+'" aria-pressed="'+(t.id===tileId)+'">'+(art[t.id]?'<img src="/images/'+art[t.id]+'" alt="">':'')+'<strong>'+esc(g.homeJourney.chapters.find(c=>c.id===t.id)?.n||'')+' · '+esc(t.label)+'</strong><small>'+(t.state==='empty'?'No steps yet':esc(stepsLeft(t.open)))+'</small><progress max="100" value="'+esc(t.percent)+'"></progress></button>').join('')+'</div>';
+  /* The four milestones as tabs (the prototype's pillars): short name, then number and steps done. A tab only
+     selects; there is always one milestone open. They keep the cx-tile hook the walks and other tabs use. */
+  const shortName=label=>label.split(/\s+&\s+|\s+/)[0];
+  function pillars(g,current){
+    return '<div class="mt-pillars" role="group" aria-label="Milestones">'+g.tiles.map(t=>{
+      const n=g.homeJourney.chapters.find(c=>c.id===t.id)?.n||'', on=t.id===current, pct=Math.max(0,Math.min(100,Math.round(t.percent)||0));
+      return '<button type="button" class="cx-tile mt-pillar'+(on?' selected':'')+'" data-cx="tile" data-id="'+esc(t.id)+'" aria-pressed="'+on+'">'+
+        '<span class="mt-pillar-name">'+esc(shortName(t.label))+'</span><span class="mt-pillar-count"><span class="mt-sr">Milestone </span>'+esc(n)+' · '+esc(t.done)+'<span aria-hidden="true">/</span><span class="mt-sr"> of </span>'+esc(t.total)+'<span class="mt-sr"> done</span></span>'+
+        '<span class="mt-pillar-bar" aria-hidden="true"><i style="width:'+pct+'%"></i></span></button>';
+    }).join('')+'</div>';
   }
-  function followUps(g){
-    const callbacks=g.roadmap.callbacks.filter(i=>!tileId || i.tile===tileId);
+  /* Which milestone is open: the one she tapped, else the one in focus, else Ember's suggestion, else the first
+     with steps left. */
+  function current(g){
+    const ids=g.tiles.map(t=>t.id);
+    if(ids.includes(tileId))return tileId;
+    return [ui.host.recall('home:focus'),g.homeJourney.suggested].find(id=>ids.includes(id)) || g.tiles.find(t=>t.open)?.id || ids[0] || '';
+  }
+  /* Where her answer goes, from real data only: Money when the step carries a cost, Safety when it is a record in
+     Service Safety, Today when it sits on her Today plan, has a follow-up or is pinned to this week. */
+  function safetyIds(g){
+    const c=g.safety?.credentials||{}, groups=[c.general].concat(Array.isArray(c.services)?c.services:Object.values(c.services||{}));
+    return new Set(groups.flatMap(x=>x?.items||[]).flatMap(i=>[i.id,i.taskId]).filter(Boolean));
+  }
+  const sync=label=>'<span class="mt-sync"><span class="mt-sr">Goes to </span><span aria-hidden="true">→ </span>'+label+'</span>';
+  function tags(g,item,sheet,ctx,withMeta){
+    const slot=ui.todaySlot(g,item.id), out=[];
+    if(withMeta && sheet?.meta)out.push('<span class="mt-format">'+esc(sheet.meta)+'</span>');
+    if(sheet?.money?.length || item.costRefs?.length)out.push(sync('Money'));
+    if(ctx.safety.has(item.id))out.push(sync('Safety'));
+    if(slot!==undefined)out.push('<span class="mt-sync is-on">'+esc(ui.todayLabel(g,slot))+'</span>');
+    else if(!item.done && (item.followUp || (live(item) && item.week===g.desk.weekOf)))out.push(sync('Today'));
+    return out.length?'<span class="mt-tags">'+out.join('')+'</span>':'';
+  }
+  /* A finished step says what she decided, in the engine's one line; otherwise when it was done. */
+  function summary(g,item,sheet,decided){
+    const after=sheet?.after, line=typeof after==='string'?after:after?.line;
+    const view=Object.values(sheet?.views||{}).map(v=>v?.after?.line).find(Boolean);
+    const said=decided.find(d=>d.id===item.id);
+    if(line||view)return line||view;
+    if(said?.text && said.text!=='Done')return said.text;
+    return said?.on?'Done '+ui.host.fmt(said.on,'short'):helper(item,g,{});
+  }
+  const MARK={done:'<svg viewBox="0 0 20 20"><path d="M5.5 10.5l3 3 6-7"/></svg>',waiting:'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="5.5"/><path d="M10 7.2v3l2 1.3"/></svg>'};
+  function followUps(g,id){
+    const callbacks=g.roadmap.callbacks.filter(i=>!id || i.tile===id);
     if(!callbacks.length)return '';
     // One row per party (Claude, Build 116): the button carries that follow-up's key.
     const entry=r=>'<div class="ms-callback"><span><strong>'+esc(r.subject || r.title)+'</strong><small>'+esc([r.targetLabel,r.tileLabel].filter(Boolean).join(' · '))+' · '+(r.overdue?'Overdue since ':'')+esc(ui.date(r.date))+'</small></span>'+button('Log reply','callbackReply',r.key)+'</div>';
@@ -49,40 +87,55 @@
      another milestone opens from All milestones. This week and Add to Today sit in a step's Task options. */
   const mins=item=>item.minutes?'About '+item.minutes+' min':'';
   const stepsLeft=n=>n+' '+(n===1?'step':'steps')+' left';
-  function stepCard(g,item,cta){
-    const slot=ui.todaySlot(g,item.id), why=item.whyFirst||item.why||'';
-    const label=item.state==='waiting'?'Waiting on a reply':item.waitsOn?.length?'Coming up':'Your next step';
-    const meta=[kind[item.kind],mins(item),item.followUp||item.state==='waiting'?helper(item,g,{}):'',slot===undefined?'':ui.todayLabel(g,slot)].filter(Boolean).join(' · ');
-    return '<section class="le-next mt-step" aria-label="'+label+'"><p class="mt-kicker">'+label+'</p><h2>'+esc(item.title)+'</h2>'+
+  /* Her one next step: label and the engine's short line, the title, what to do, why now, where it goes, and the
+     page's only filled button. */
+  function stepCard(g,item,cta,ctx){
+    const sheet=g.sheet.tasks[item.id], why=item.whyFirst||item.why||'';
+    const label=item.state==='waiting'?(item.wait?.kind==='shipping'?'Waiting on a delivery':'Waiting on a reply'):item.waitsOn?.length?'Coming up':'Your next step';
+    const note=item.followUp||item.state==='waiting'?helper(item,g,{}):'';
+    const meta=sheet?.meta||mins(item)||kind[item.kind]||'';
+    return '<section class="le-next mt-step" aria-label="'+label+'"><div class="mt-step-top"><p class="mt-kicker">'+label+'</p>'+(meta?'<span class="mt-step-meta">'+esc(meta)+'</span>':'')+'</div><h2>'+esc(item.title)+'</h2>'+
       (item.how?'<p class="mt-lead">'+esc(item.how)+'</p>':'')+
       (why && why!==item.how?'<p class="mt-why"><b>'+(item.whyFirst && item.whyFirst!==item.why?'Why now':'Why it matters')+'</b> '+esc(why)+'</p>':'')+
-      (meta?'<p class="mt-meta">'+esc(meta)+'</p>':'')+
+      tags(g,item,sheet,ctx,false)+
+      (note?'<p class="mt-meta">'+esc(note)+'</p>':'')+
       '<button type="button" class="cx-button primary wide" data-act="week-item" data-v="'+esc(item.id)+'">'+esc(cta||'Open this step')+'</button></section>';
   }
-  const stepRow=(item,note)=>'<div class="cx-row mt-row"><button type="button" class="cx-row-main" data-act="week-item" data-v="'+esc(item.id)+'"><span class="cx-row-text"><strong>'+esc(item.title)+'</strong>'+(note?'<small>'+esc(note)+'</small>':'')+'</span><span class="mt-go" aria-hidden="true">›</span></button></div>';
-  function list(g){
-    const tile=g.tiles.find(t=>t.id===tileId);
+  /* A step card: its state mark, its title, the engine's short line and where it goes, then one quiet note (what
+     she decided, when to follow up, or what it waits for). */
+  function stepRow(g,item,part,note,ctx){
+    const state=item.done?'done':part;
+    return '<div class="cx-row mt-row is-'+state+'"><button type="button" class="cx-row-main" data-act="week-item" data-v="'+esc(item.id)+'">'+
+      '<span class="mt-mark" aria-hidden="true">'+(MARK[state]||'')+'</span>'+
+      '<span class="cx-row-text"><strong>'+esc(item.title)+'</strong>'+tags(g,item,g.sheet.tasks[item.id],ctx,state!=='done')+(note?'<small>'+esc(note)+'</small>':'')+'</span>'+
+      '<span class="mt-go" aria-hidden="true">›</span></button></div>';
+  }
+  function list(g,id){
+    const tile=g.tiles.find(t=>t.id===id);
     if(!tile)return '';
     const byId=new Map(g.roadmap.items.map(i=>[i.id,i])), ch=ui.G.journeyChapter(g,tile.id)||{}, steps=ch.steps||{};
+    const ctx={safety:safetyIds(g)}, decided=ch.decisions||[];
     const now=byId.get(ch.now?.step);
     const rows=part=>(steps[part]||[]).filter(r=>r.id!==now?.id && byId.has(r.id));
-    const group=(label,part,note)=>{const set=rows(part);return set.length?'<div class="mt-group mt-'+part+'">'+sub(label)+set.map(r=>stepRow(byId.get(r.id),note(r,byId.get(r.id)))).join('')+'</div>':''};
-    const slotOf=item=>{const slot=ui.todaySlot(g,item.id);return slot===undefined?'':ui.todayLabel(g,slot)};
+    const required=r=>byId.get(r.id).required!==false;
+    const note=(part,r)=>part==='waiting'?helper(byId.get(r.id),g,{}):part==='later'&&r.after?'After: '+r.after:'';
+    const card=(part,r)=>stepRow(g,byId.get(r.id),part,note(part,r),ctx);
+    const group=(label,part)=>{const set=rows(part).filter(required);return set.length?'<div class="mt-group mt-'+part+'">'+sub(label)+set.map(r=>card(part,r)).join('')+'</div>':''};
+    // Nice-to-have steps never count against her; they fold away under Optional (the prototype's "Optional polish").
+    const optional=['ready','waiting','later'].flatMap(part=>rows(part).filter(r=>!required(r)).map(r=>card(part,r)));
     const done=rows('done');
-    return '<section class="cx-card cx-list mt-chapter"><div class="mt-top"><button type="button" class="cx-back" data-cx="tile" data-id="">← All milestones</button>'+focusControl(g,tile.id)+'</div>'+
-      '<header class="mt-head"><p class="mt-kicker">Milestone '+esc(ch.n||'')+'</p><h1>'+esc(tile.label)+'</h1>'+
-      '<p class="mt-meta">'+(tile.state==='empty'?'Your plan has no steps in this milestone yet.':tile.open?esc(stepsLeft(tile.open)):'Every step in this milestone is done.')+'</p>'+
-      (tile.state==='empty'?'':'<progress max="100" value="'+esc(tile.percent)+'" aria-label="'+esc(tile.label)+' progress"></progress>')+'</header>'+
-      (now?stepCard(g,now,ch.now.cta):'')+
+    return '<section class="cx-card cx-list mt-chapter" data-chapter="'+esc(tile.id)+'">'+
+      '<header class="mt-head"><div class="mt-head-top"><p class="mt-kicker">Milestone '+esc(ch.n||'')+'</p>'+focusControl(g,tile.id)+'</div><h1>'+esc(tile.label)+'</h1>'+
+      '<p class="mt-meta">'+(tile.state==='empty'?'Your plan has no steps in this milestone yet.':tile.open?esc(stepsLeft(tile.open)):'Every step in this milestone is done.')+'</p></header>'+
+      (now?stepCard(g,now,ch.now.cta,ctx):'')+
       (tile.id==='space'&&ui.suitesCard?ui.suitesCard(g):'')+(tile.id==='space'?ui.stagingBar(g):'')+
-      group(now?'Also ready now':'Ready now','ready',(r,item)=>slotOf(item)||mins(item)||kind[item.kind]||'')+
-      group('Waiting on a reply','waiting',(r,item)=>helper(item,g,{}))+
-      group('Later','later',r=>r.after?'After: '+r.after:'')+
-      (done.length?'<details class="mt-done"><summary>Done in this milestone ('+done.length+')</summary>'+done.map(r=>stepRow(byId.get(r.id),helper(byId.get(r.id),g,{}))).join('')+'</details>':'')+
+      group(now?'Also ready now':'Ready now','ready')+
+      group('Waiting','waiting')+
+      group('Later','later')+
+      (optional.length?'<details class="mt-optional"><summary>Optional ('+optional.length+')</summary>'+optional.join('')+'</details>':'')+
+      (done.length?'<div class="mt-done">'+sub('Done ('+done.length+')')+done.map(r=>stepRow(g,byId.get(r.id),'done',summary(g,byId.get(r.id),g.sheet.tasks[r.id],decided),ctx)).join('')+'</div>':'')+
       '</section>';
   }
-  const completed=g=>g.completedSteps.length?'<details class="cx-card cx-done"><summary>Completed &amp; credited steps'+(g.foundation.creditedCount?' ('+esc(g.foundation.creditedCount)+' from My Profile)':'')+'</summary>'+g.completedSteps.map(i=>row(i,g,{all:true})).join('')+'</details>':'';
-  const quiet=(label,tab)=>'<button type="button" data-cx="tab" data-id="'+tab+'">'+esc(label)+'</button>';
   // No picture header here (the founder, December 3): a phone has little room, and the tab already says where she is.
   function focusControl(g,id){
     const active=ui.host.recall('home:focus');
@@ -96,11 +149,6 @@
     const [cta,why]=copy[next.id];
     return '<section class="le-next'+(home?' fl-card fl-hero':'')+'"><small>Your opening plan</small><h2>'+cta+'</h2><p>'+why+'</p>'+button(home?'Open My Milestone':cta,home?'launchSteps':'homeChapter',home?'':next.id,home?'primary fl-primary':'primary')+'</section>';
   };
-  function nextMove(g){
-    const item=g.recommended.find(i=>i.required && i.state==='open' && !i.waitsOn.length && !i.followUp);
-    if(!item)return '<p>Your next move will appear when a step is ready.</p>';
-    return '<section class="le-next"><small>Recommended next move</small><h2>'+esc(item.title)+'</h2><p>'+esc(item.whyFirst||item.why)+'</p><button class="cx-button primary" data-act="week-item" data-v="'+esc(item.id)+'">Open task</button><div class="le-actions">'+ui.todayAddButton(item.id)+button(item.week===g.desk.weekOf?'On this week':'Plan for This week','week',item.id)+'</div></section>';
-  }
   function finish(g){
     const opened=g.practiceOpening?.openedOn;
     const writable=ui.host.canWrite() && typeof ui.G.markPracticeOpen==='function';
@@ -121,15 +169,14 @@
     ui.host.change(p=>ui.G.markPracticeOpen(p,ui.K,day));
     ui.host.refresh();
   });
+  /* The tab (Build 162): the view switch, the four milestones as tabs, then the open milestone. The milestone's own
+     name is the page title; there is no header repeating the tab name. */
   ui.screens.milestone=g=>{
     if(g.roadmap.complete && pane==='roadmap' && !tileId)return ui.page(finish(g));
-    const steps=g.roadmap.counts.open;
-    const overview=g.vision.saved && g.vision.myMenu.locked && g.money.review.reviewedOn?nextMove(g):ui.launchOnboarding(g)||nextMove(g);
-    // Inside a milestone its own name is the page title: the tab name, the plan count and the pane switch step aside.
-    if(tileId && pane==='roadmap')return ui.page(list(g)+followUps(g));
-    return ui.page('<h1>My Milestone</h1><p class="le-count">'+stepsLeft(steps)+' in your opening plan</p>'+
-      '<div data-category-filter role="group" aria-label="Milestone views" class="cx-segments">'+['roadmap','safety'].map(k=>'<button type="button" data-cx="pane" data-id="'+k+'" aria-pressed="'+(pane===k)+'">'+(k==='roadmap'?'Launch milestones':'Service Safety')+'</button>').join('')+'</div>'+
-      (pane==='safety'?ui.openingSafety(g):overview+tiles(g)+followUps(g)+completed(g)));
+    const views='<div data-category-filter role="group" aria-label="Milestone views" class="cx-segments">'+['roadmap','safety'].map(k=>'<button type="button" data-cx="pane" data-id="'+k+'" aria-pressed="'+(pane===k)+'">'+(k==='roadmap'?'Launch milestones':'Service Safety')+'</button>').join('')+'</div>';
+    if(pane==='safety')return ui.page(views+ui.openingSafety(g));
+    const id=current(g);
+    return ui.page(views+pillars(g,id)+list(g,id)+followUps(g,id));
   };
   /* The Launch Blueprint card. It sits on Today, as what her candles lead to. */
   ui.blueprintCard=g=>'<section class="cx-blueprint"><h2>Launch Blueprint</h2><p>'+(g.blueprint.ready?'Your current opening plan is ready.':'Your opening plan so far, including the details still to fill in.')+'</p>'+button('Preview my Blueprint','blueprint')+'</section>';
@@ -138,10 +185,11 @@
     ui.host.showTab('milestone',()=>{ui.host.refresh();after?.();});
   };
   ui.actions.pane=id=>{pane=id==='safety'?'safety':'roadmap';ui.host.refresh()};
+  // A milestone tab only selects (Build 162): there is always one milestone open. An empty id is the default one.
   ui.actions.tile=id=>{
-    tileId=tileId===id?'':id;ui.host.refresh();
-    const target=tileId?document.querySelector('.cx-back'):document.querySelector('.cx-tile');
-    if(target)target.focus({preventScroll:true});
+    if(id && !ui.guide().tiles.some(t=>t.id===id))return;
+    tileId=id||'';pane='roadmap';ui.host.refresh();
+    document.querySelector('.mt-pillar[aria-pressed=true]')?.focus({preventScroll:true});
     window.scrollTo(0,0); // a milestone opens at its title
   };
   /* The pill: on her week or off it. The engine owns the week. */

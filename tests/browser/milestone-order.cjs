@@ -1,3 +1,4 @@
+// Build 162: My Milestone opens on a milestone, with the four milestones as tabs above it.
 // Build 137: inside a milestone the page reads in one order. A founder opens My Milestone, opens a milestone, and
 // sees its name as the title, her one next step with what to do and one filled button, then quieter rows for what
 // follows. No dropdowns. The text levels step down in size, in two typefaces only. Tapping a step opens its sheet,
@@ -60,14 +61,25 @@ const shots = process.env.SHOTS || '';
       const want = await page.evaluate(id => {
         const g = MMCompanionHost.guide(), tile = g.tiles.find(t => t.id === id), ch = MMConnected.G.journeyChapter(g, id);
         const item = g.roadmap.items.find(i => i.id === ch.now.step);
+        const required = r => g.roadmap.items.find(i => i.id === r.id)?.required !== false, open = ['ready', 'waiting', 'later'].flatMap(k => ch.steps[k]).filter(r => r.id !== ch.now.step);
         return {label: tile.label, n: ch.n, open: tile.open, step: ch.now.step, title: item.title, how: item.how, cta: ch.now.cta,
-          rest: ['ready', 'waiting', 'later'].flatMap(k => ch.steps[k]).filter(r => r.id !== ch.now.step).map(r => r.id), done: ch.steps.done.length};
+          rest: open.filter(required).map(r => r.id), optional: open.filter(r => !required(r)).map(r => r.id), done: ch.steps.done.length,
+          meta: Object.fromEntries(open.map(r => [r.id, g.sheet.tasks[r.id]?.meta || '']))};
       }, id);
+      // Build 162 (the founder's "22 Master Questions" prototype): the four milestones are tabs above the page and
+      // this one is pressed; each step card carries the engine's short line; optional steps fold under Optional.
+      assert.equal(await page.locator('.mt-pillars .mt-pillar').count(), 4);
+      assert.equal(await page.locator('.mt-pillar[aria-pressed=true]').getAttribute('data-id'), id);
+      const chips = await chapter.locator('.mt-group .mt-row').evaluateAll(rows => rows.map(r => [r.querySelector('.cx-row-main').dataset.v, r.querySelector('.mt-format')?.textContent || '']));
+      for (const [step, chip] of chips) assert.equal(chip, want.meta[step], step);
+      assert.equal(await chapter.locator('.mt-optional').count(), want.optional.length ? 1 : 0);
+      assert.deepEqual(await chapter.locator('.mt-optional .cx-row-main').evaluateAll(list => list.map(b => b.dataset.v)), want.optional);
       // 1. Where she is: the milestone's own name is the page title. The tab name and the plan count step aside.
       assert.equal((await chapter.locator('.mt-head .mt-kicker').innerText()).trim().toLowerCase(), 'milestone ' + want.n);
       assert.equal((await page.locator('#stage h1, .cx-page h1').allInnerTexts()).join('|'), want.label, 'one page title, the milestone');
       assert.equal((await chapter.locator('.mt-head .mt-meta').innerText()).trim(), want.open + (want.open === 1 ? ' step left' : ' steps left'));
-      assert.equal(await page.locator('.cx-page .cx-segments, .cx-page .le-count').count(), 0);
+      assert.equal(await page.locator('.cx-page .le-count').count(), 0);
+      assert.equal(await page.locator('.cx-page .cx-segments').count(), 1, 'the view switch (Launch milestones, Service Safety) stays above');
       // 2. Her one next step: label, title, what to do, one filled button. It is the engine's step.
       const step = chapter.locator('.mt-step');
       assert.equal(await step.count(), 1);
@@ -96,8 +108,6 @@ const shots = process.env.SHOTS || '';
       assert.deepEqual(faces, ['Inter', 'Playfair Display'], 'two typefaces only');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'no sideways scroll');
       if (id === 'business' || id === 'space') await shot('2-' + id);
-      await chapter.locator('.cx-back[data-cx=tile]').click();
-      await page.locator('.cx-tile[data-id=' + id + ']').waitFor();
     }
 
     // Tapping a row opens that step's sheet, in one order. Since Build 151 that is the task sheet standard
