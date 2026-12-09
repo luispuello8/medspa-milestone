@@ -16,6 +16,23 @@
   },
   "builds": [
     {
+      "build": 173,
+      "date": "2026-12-09",
+      "by": "ChatGPT",
+      "title": "Try two facials and compare suites on the sales page",
+      "review": "founder",
+      "engine": "1.8.46",
+      "guide": "2026-12-09.guide.48",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "Choose a sample facial on /start to see its shopping list. Change the price, supplies and visits to see your month. Compare the questions and extra costs for two suites."
+      ],
+      "known": [],
+      "toTest": [
+        "Switch to Hydro facial, enter a supply cost and switch back. Open the suite comparison, answer a question for Suite A and compare it with Suite B."
+      ]
+    },
+    {
       "build": 172,
       "date": "2026-12-09",
       "by": "ChatGPT",

@@ -67,11 +67,11 @@
   .result .visit { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid #d3dccd; font-size: 16px; }
   .result .basis { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
   .result.is-waiting .month, .result.is-waiting .visit { color: var(--muted); }
-  .lockwrap { position: relative; }
-  .lockwrap img { display: block; width: 100%; height: auto; }
-  .lock { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 12px 16px; background: rgba(250,247,242,.5); }
-  .lock p { margin: 0; font-size: 18px; font-weight: 700; }
-  .lock .btn { min-height: 52px; font-size: 17px; padding: 12px 16px; }
+
+
+
+
+
 
   /* 4. Everything you get */
   ul.list { list-style: none; margin: 0; padding: 0; }
@@ -159,9 +159,9 @@
     .demo { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); }
     .demo .cap { grid-column: 1 / -1; padding: 18px 24px; font: 600 27px/1.2 var(--serif); }
     .calc { padding: clamp(20px,2.5vw,36px); }
-    .lockwrap { min-width: 0; min-height: 100%; }
-    .lockwrap img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
-    .lock .btn { width: auto; }
+
+
+
     .list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); overflow: hidden; }
     ul.list li { padding: 17px 22px; }
     ul.list li:nth-child(2) { border-top: 0; }
@@ -190,6 +190,68 @@
     .hero .eyebrow { margin: 0 0 16px; max-width: 34ch; }
     .hero .lead { max-width: 40ch; margin: 20px 0 24px; }
     .intro .plan-section { margin: 0; }
+  }
+  /* Try it: check a suite before you sign. The questions follow the app's own tour questions (engine/parts/room.js
+     RENT_QUESTIONS and the questions library q:lease-terms, q:premises). Prototype: nothing is saved or sent. */
+  .sc { overflow: hidden; }
+  .sc .body { padding: 16px; background: #fbf6f1; }
+  .sc .tabs { display: flex; gap: 4px; padding: 4px; background: #efe7dc; border-radius: 999px; margin-bottom: 14px; }
+  .sc .tabs button { flex: 1; min-height: 40px; border: 0; border-radius: 999px; background: transparent; font: 600 15px/1 Inter, system-ui, sans-serif; color: var(--ink); cursor: pointer; }
+  .sc .tabs button[aria-pressed="true"] { background: var(--sage); color: #fff; }
+  .sc .q-label { display: block; font-size: 15px; font-weight: 600; margin: 0 0 6px; }
+  .sc .where { display: flex; align-items: center; min-height: 52px; padding: 0 12px; border: 1px solid #cfcabd; border-radius: 10px; background: var(--white); }
+  .sc .where input { flex: 1; min-width: 0; border: 0; background: transparent; font: 500 17px/1.2 Inter, system-ui, sans-serif; color: var(--ink); padding: 12px 0; }
+  .sc .where input:focus { outline: none; }
+  .sc .map { display: inline-block; margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--sage-dark); }
+  .sc .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+  .sc .chips button { min-height: 40px; padding: 0 14px; border: 1px solid #cfcabd; border-radius: 999px; background: var(--white); font: 500 15px/1 Inter, system-ui, sans-serif; color: var(--ink); cursor: pointer; }
+  .sc .chips button[aria-pressed="true"] { background: var(--sage-soft); border-color: var(--sage); color: var(--sage-dark); font-weight: 600; }
+  .sc .qs { list-style: none; margin: 18px 0 0; padding: 0; }
+  .sc .qs li { padding: 14px 0; border-top: 1px solid var(--line); }
+  .sc .qs li:first-child { border-top: 0; }
+  .sc .qs b { display: block; font-size: 17px; line-height: 1.35; }
+  .sc .qs .sc-why { display: block; font-size: 15px; color: var(--muted); line-height: 1.4; margin-top: 3px; }
+  .sc .ans { display: flex; gap: 6px; margin-top: 10px; }
+  .sc .ans button { flex: 1; min-height: 38px; border: 1px solid #cfcabd; border-radius: 8px; background: var(--white); font: 500 14px/1.1 Inter, system-ui, sans-serif; color: var(--ink); cursor: pointer; padding: 4px; }
+  .sc .ans button[aria-pressed="true"].ok { background: var(--sage-soft); border-color: var(--sage); color: var(--sage-dark); font-weight: 600; }
+  .sc .ans button[aria-pressed="true"].extra { background: #f8ecd9; border-color: var(--gold); color: #7a5a24; font-weight: 600; }
+  .sc .ans button[aria-pressed="true"].no { background: #f3dcd6; border-color: #b9655a; color: #8a3328; font-weight: 600; }
+  .sc .ans button[aria-pressed="true"].unsure { background: var(--blush); border-color: #d9b8ad; color: #7d4b3e; font-weight: 600; }
+  .sc .tally { margin: 6px 0 0; padding: 14px 16px; border-radius: 12px; background: var(--white); border: 1px solid var(--line); }
+  .sc .tally p { margin: 0; font-size: 16px; }
+
+
+
+
+
+  .demo-links { display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:center; }
+  .demo-links a, .sample-choice a { color:var(--sage-dark); text-underline-offset:3px; }
+  .sample-demo { display:block; }
+  .sample-demo h3, .sample-choice legend { margin:0 0 10px; font:600 21px/1.3 var(--serif); }
+  .sample-demo .calc { display:grid; gap:24px; }
+  .sample-choice fieldset { border:0; padding:0; margin:0 0 20px; min-width:0; }
+  .sample-choice label { display:inline-flex; align-items:center; gap:6px; padding:8px 10px; min-height:44px; margin:0 3px 5px 0; background:white; border-radius:9px; border:1px solid var(--line); cursor:pointer; font-size:15px; }
+  .sample-choice label:has(:checked) { background:var(--sage-soft); border-color:var(--sage); }
+  .sample-choice input { accent-color:var(--sage); margin:0; }
+  #sample-items { list-style:none; padding:0; margin:0; }
+  #sample-items li { padding:9px 0; border-bottom:1px solid var(--line); }
+  #sample-items b, #sample-items span { display:block; font-size:15px; }
+  .sample-note { color:var(--muted); font-size:14px; margin:.7em 0 0; }
+  .sample-demo .fields { grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr)); }
+  .demo-foot { border-top:1px solid var(--line); padding:16px; }
+  .demo-foot .btn { max-width:360px; margin:auto; }
+  .sc summary { min-height:50px; padding:14px 18px; color:var(--sage-dark); cursor:pointer; font-weight:600; }
+  .sc .map[hidden] {display:none}
+  .sc .where:focus-within { outline:2px solid var(--sage); }
+  .sc button:focus-visible {outline:3px solid var(--gold);outline-offset:2px}
+  .sc .ans button,.sc .chips button,.sc .tabs button {min-height:44px}
+  .sc .tally p + p {border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+  @media(min-width:700px) {
+    .sample-demo .calc {grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);padding:24px;}
+    .sc .body {display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:32px;align-items:start;grid-template-rows:auto 1fr;padding:24px}
+    .sc .qs {grid-column:2;grid-row:1/span 2;margin:0}
+    .sc .qs li:first-child {padding-top:0}
+    .sc .tally {grid-column:1;align-self:start}
   }
 </style>
 </head>
@@ -230,7 +292,7 @@
       </ol>
     </div>
     <p class="tagline">Your business. Your decisions. One plan.</p>
-    <p class="small">Real screens from the app. Sample numbers.</p>
+    <p class="small demo-links"><a href="#calc-title">Try the facial calculator</a> <a href="#sc-title">Compare two suites</a></p>
   </section>
 
   </div>
@@ -238,12 +300,26 @@
   <!-- 3. Financial proof, live. The numbers come from the app's own engine (G.profits, the math behind
        Money > Profits), run on a sample plan made with the engine's own writes. The page does no math of its own. -->
   <section aria-labelledby="calc-title">
-    <div class="demo card">
-      <h2 class="cap" id="calc-title">Step 03 up close: your monthly profit</h2>
+    <div class="demo card sample-demo">
+      <h2 class="cap" id="calc-title">Try a facial and see what each visit leaves</h2>
       <form class="calc" id="calc" novalidate>
+        <div class="sample-choice">
+          <fieldset><legend>Choose a sample treatment</legend>
+            <label><input type="radio" name="sample-facial" value="signature" checked> Signature facial</label>
+            <label><input type="radio" name="sample-facial" value="hydro"> Hydro facial</label>
+          </fieldset>
+          <h3>On your shopping list</h3>
+          <ul id="sample-items" aria-live="polite"><li>Loading sample items…</li></ul>
+          <p class="sample-note">These are the items linked to this sample treatment. Your full opening budget also includes the room and other setup costs.</p>
+        </div>
+        <div class="sample-numbers">
+          <h3>Price this visit</h3>
         <div class="fields">
           <label class="field" for="calc-price">Your facial price
             <span class="in"><span aria-hidden="true">$</span><input id="calc-price" name="price" type="text" inputmode="decimal" autocomplete="off" value="95"></span>
+          </label>
+          <label class="field" for="calc-supplies">Supplies per visit
+            <span class="in"><span aria-hidden="true">$</span><input id="calc-supplies" name="supplies" type="text" inputmode="decimal" autocomplete="off" value="18"></span>
           </label>
           <label class="field" for="calc-clients">Clients per week
             <span class="in"><input id="calc-clients" name="clients" type="text" inputmode="numeric" autocomplete="off" value="6"></span>
@@ -255,16 +331,37 @@
           <p class="visit" id="calc-visit">&nbsp;</p>
           <p class="basis" id="calc-basis">&nbsp;</p>
         </div>
-      </form>
-      <div class="lockwrap">
-        <img src="/images/start/profit-locked.webp" width="750" height="380" loading="lazy" decoding="async" alt="">
-        <div class="lock">
-          <p>See how your profit adds up</p>
-          <a class="btn" href="/assessment?src=start" data-buy>Build my opening plan <span class="price">$89</span></a>
         </div>
-      </div>
+      </form>
+      <div class="demo-foot"><a class="btn" href="/assessment?src=start" data-buy>Build my opening plan <span class="price">$89</span></a></div>
     </div>
-    <p class="small">A real screen from the app. Sample numbers: includes supplies and the bills you enter, not taxes or owner pay.</p>
+    <p class="small">Try either facial with your own numbers. This example uses $1,200 in monthly bills. Reload to reset.</p>
+  </section>
+
+  <section aria-labelledby="sc-title">
+    <h2 id="sc-title">Check a suite before you sign.</h2>
+    <details class="sc card"><summary>Try the suite comparison</summary>
+      <div class="body"><div class="suite-options">
+        <div class="tabs" role="group" aria-label="Suites you are comparing">
+          <button type="button" aria-pressed="true" data-suite="0">Suite A</button>
+          <button type="button" aria-pressed="false" data-suite="1">Suite B</button>
+        </div>
+        <label class="q-label" for="sc-where">Where is it?</label>
+        <span class="where"><input id="sc-where" type="text" autocomplete="off" placeholder="Building and suite, or address"></span>
+        <a class="map" id="sc-map" href="#" target="_blank" rel="noopener noreferrer" hidden>Open address in Google Maps <span aria-hidden="true">↗</span></a>
+        <p class="q-label" style="margin-top:16px">What will you offer there?</p>
+        <div class="chips" id="sc-offer">
+          <button type="button" aria-pressed="true" data-k="linens">Facials</button>
+          <button type="button" aria-pressed="false" data-k="hydro">Hydro facials</button>
+          <button type="button" aria-pressed="false" data-k="linens2">Peels</button>
+          <button type="button" aria-pressed="false" data-k="sublease">Renting a room in someone's spa</button>
+        </div>
+        </div>
+        <ul class="qs" id="sc-qs"></ul>
+        <div class="tally" id="sc-tally" aria-live="polite"></div>
+      </div>
+    </details>
+    <p class="small">Your demo answers reset when you reload. Opening Maps shares the address with Google Maps.</p>
   </section>
 
   <!-- 4. Everything you get -->
@@ -393,7 +490,7 @@
   })();
 </script>
 <script>
-  /* The profit calculator. Every figure is the app engine's: G.profits, the math behind Money > Profits
+  /* The financial demo. Every figure is the app engine's: G.profits, the math behind Money > Profits
      (engine/parts/profits.js). The sample is the plan behind the Build 111 Profits screen: a $95 Signature facial
      with $18 of supplies a visit and $1,200 of bills a month, made with the engine's own writes, the way a
      customer's plan is made. Her price replaces the facial's price and her clients per week replace the pace.
@@ -428,27 +525,58 @@
     function failed() {
       if (state === "failed") return;
       state = "failed";
-      month.textContent = "The app shows your numbers";
+      month.textContent = "The calculator could not load. Reload to try again.";
+      document.getElementById("sample-items").textContent = "Sample items are unavailable.";
       visit.textContent = " "; basis.textContent = " ";
+    }
+    var supplies = document.getElementById("calc-supplies");
+    var choice = "signature", samplePlan = null, lastSupply = null;
+    var drafts = { signature: { price: "95", supply: "18" }, hydro: { price: "95", supply: "" } };
+    function input(progress) {
+      return { knowledge: window.MMGuideKnowledge, asOf: SAMPLE_DAY, progress: progress, answers: SAMPLE_ANSWERS };
+    }
+    function shoppingList() {
+      var list = document.getElementById("sample-items");
+      var inventory = G.selectInventorySummary(G.build(input(G.syncOpeningInventory(input(samplePlan))))).items;
+      list.replaceChildren();
+      guide.vision.offerings[0].uses.forEach(function (use) {
+        var row = document.createElement("li"), item = document.createElement("b"), cost = document.createElement("span");
+        item.textContent = use.name;
+        var need = guide.shop.needs.find(n => n.menuProduct && n.menuProduct.id === use.id);
+        var supply = inventory.find(i => i.id === "vision:" + use.id);
+        if (need && need.cost && need.cost.value != null) {
+          var source = document.createElement("a");
+          source.href = need.menuProduct.record.source; source.target = "_blank"; source.rel = "noopener noreferrer";
+          source.textContent = usd(need.cost.value) + " listed · checked " + need.cost.checkedOn;
+          cost.append(source);
+        } else {
+          cost.textContent = supply && supply.amount != null ? usd(supply.amount) : "Supplier quote needed";
+        }
+        row.append(item, cost); list.append(row);
+      });
     }
     function ready() {
       try {
         G = window.MMGuide;
-        var K = window.MMGuideKnowledge, D = SAMPLE_DAY;
-        var input = function (p) { return { knowledge: K, asOf: D, progress: p, answers: SAMPLE_ANSWERS }; };
+        var K = window.MMGuideKnowledge, D = SAMPLE_DAY, hydro = choice === "hydro";
+        var approaches = hydro ? ["hands-on", "device-assisted"] : ["hands-on"];
+        var cleanser = "prod:face-reality-ultra-gentle-cleanser", mask = "prod:face-reality-hydracalm-mask";
         var p = G.begin({ openingDate: G.addDays(D, 98) }, D);
         p = G.setIntent(p, K, "skin", "open", D);
-        p = G.setApproaches(p, K, "skin", ["hands-on"], D);
+        p = G.setApproaches(p, K, "skin", approaches, D);
+        p = G.collect(p, K, cleanser, { state: "planned" }, D);
+        p = hydro ? G.setCandidate(p, K, "hydro", "MMV-001", {}, D) : G.collect(p, K, mask, { state: "planned" }, D);
         p = G.saveVision(p, K, D, "know");
-        p = G.setOffering(p, K, { name: "Signature facial", service: "skin", kind: "treatment", approaches: ["hands-on"], visit: "trt:signature", minutes: 60, amount: 95, status: "ready" }, D);
-        facial = G.build(input(p)).money.verified.visit.treatments[0].id;
-        p = G.setSupplyCost(p, K, facial, 18);
-        G.build(input(p)).money.board.monthly.groups.forEach(function (group) {
+        p = G.setOffering(p, K, { name: hydro ? "Hydro facial" : "Signature facial", service: "skin", kind: "treatment",
+          approaches: approaches, visit: hydro ? "trt:hydro" : "trt:signature", uses: [cleanser, hydro ? "MMV-001" : mask],
+          minutes: 60, amount: 95, status: "ready" }, D);
+        var base = G.build(input(p));
+        facial = base.money.verified.visit.treatments[0].id;
+        base.money.board.monthly.groups.forEach(function (group) {
           group.lines.forEach(function (line) { p = G.setCost(p, K, line.id, { kind: "quote", amount: line.id === "cost:rent" ? 1200 : 0 }, D); });
         });
-        guide = G.build(input(p));
-        state = "ready";
-        show();
+        samplePlan = p; guide = G.build(input(p)); lastSupply = null;
+        shoppingList(); state = "ready"; show();
       } catch (e) { failed(); }
     }
     function read(el, pattern) {
@@ -464,6 +592,14 @@
         visit.textContent = " "; basis.textContent = " ";
         return;
       }
+      var supply = read(supplies, /^\d{1,6}(\.\d{1,2})?$/);
+      if (supply === null) {
+        box.classList.add("is-waiting"); month.textContent = "Enter supply cost per visit"; visit.textContent = ""; basis.textContent = ""; return;
+      }
+      if (lastSupply !== supply) {
+        guide = G.build(input(G.setSupplyCost(samplePlan, window.MMGuideKnowledge, facial, supply)));
+        lastSupply = supply;
+      }
       var edits = {}; edits[facial] = { amount: p };
       var r = G.profits(guide, { perWeek: n, edits: edits });
       if (r.profit === null || r.leavesPerVisit === null) { failed(); return; }
@@ -475,7 +611,14 @@
       basis.textContent = "Sample: " + usd(r.treatments[0].supplies) + " of supplies a visit and " + usd(r.fixedMonthly) + " of bills a month.";
     }
     form.addEventListener("submit", function (e) { e.preventDefault(); });
-    form.addEventListener("input", show);
+    form.addEventListener("input", function (event) {
+      if (event.target.name === "sample-facial") {
+        drafts[choice] = { price: price.value, supply: supplies.value };
+        choice = event.target.value;
+        price.value = drafts[choice].price; supplies.value = drafts[choice].supply;
+        if (state === "ready") ready(); else load();
+      } else show();
+    });
     form.addEventListener("focusin", load);
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: "400px 0px" });
@@ -484,6 +627,90 @@
       window.addEventListener("load", load);
     }
   })();
+</script>
+<script>
+(function () {
+  /* Each answer is [label, kind]: ok, extra (costs more), unsure (still to ask) or no (a deal-breaker). */
+  var INC = [['Included', 'ok'], ['Costs extra', 'extra'], ['Not sure', 'unsure']];
+  var Q = [
+    { id: 'rent', when: function () { return true; }, ask: 'What is the monthly rent, and is there a one-time deposit?', why: 'Your deposit is part of what it costs to open.', a: [['I have both numbers', 'ok'], ['Not sure', 'unsure']] },
+    { id: 'utilities', when: function () { return true; }, ask: function (x) { return x.hydro ? 'Which utilities are in the rent, including water for your hydro facial machine?' : 'Which utilities and shared fees are in the rent?'; }, why: 'Every bill not in the rent comes out of every month.', a: INC },
+    { id: 'laundry', when: function (x) { return x.linens; }, ask: 'Can you use a washer and dryer for client towels, and is it in the rent?', why: 'Each facial uses towels. Washing them costs money every week.', a: INC },
+    { id: 'sink', when: function (x) { return x.hydro; }, ask: 'Is there a sink for your hydro facial machine, and who pays to install one?', why: 'A sink can need the landlord’s OK and a plumber before your first client.', a: [['Already in', 'ok'], ['I pay', 'extra'], ['Not sure', 'unsure']] },
+    { id: 'license', when: function (x) { return x.sublease; }, ask: 'Whose facility license covers this room and your services?', why: 'Ask your licensing board which license or permit applies to this room.', a: [['Theirs covers it', 'ok'], ['I need my own', 'extra'], ['Not sure', 'unsure']] },
+    { id: 'lease', when: function () { return true; }, ask: 'What do the deposit, rent increases, repairs and leaving early look like in the lease?', why: 'The tour is not the lease. Get the full terms before you sign.', a: [['I have the terms', 'ok'], ['Not sure', 'unsure']] },
+    { id: 'use', when: function () { return true; }, ask: 'Are your services allowed at this address, with the power and changes you need?', why: 'Confirm permitted use with your city and licensing board.', a: [['Yes, confirmed', 'ok'], ['No', 'no'], ['Not sure', 'unsure']] }
+  ];
+  const suites = Array.from({ length: 2 }, () => ({
+    where: '', answers: {}, offers: { linens: true, hydro: false, linens2: false, sublease: false }
+  }));
+  let current = 0;
+  const byId = id => document.getElementById(id);
+  const tabs = Array.from(document.querySelectorAll('[data-suite]'));
+  const chips = Array.from(byId('sc-offer').querySelectorAll('button'));
+  function context(suite) {
+    const o = suite.offers;
+    return { hydro: o.hydro, linens: o.linens || o.linens2 || o.hydro, sublease: o.sublease };
+  }
+  function questions(suite) { return Q.filter(q => q.when(context(suite))); }
+  function summary(suite) {
+    const counts = { unsure: 0, extra: 0, ok: 0, no: 0 };
+    for (const q of questions(suite)) counts[q.a[suite.answers[q.id]]?.[1] || 'unsure']++;
+    const parts = [counts.unsure ? counts.unsure + ' still to ask or confirm' : 'Every question answered'];
+    if (counts.extra) parts.push(counts.extra + (counts.extra === 1 ? ' extra cost' : ' extra costs'));
+    if (counts.no) parts.push(counts.no + ' deal-breaker');
+    return parts.join(', ') + '.';
+  }
+  function paintTally() {
+    const tally = byId('sc-tally');
+    tally.replaceChildren();
+    suites.forEach((suite, index) => {
+      const row = document.createElement('p'), title = document.createElement('strong');
+      title.textContent = index ? 'Suite B' : 'Suite A';
+      row.append(title, ' · ' + summary(suite)); tally.append(row);
+    });
+  }
+  function mapLink() {
+    const address = suites[current].where.trim(), map = byId('sc-map');
+    map.hidden = !address;
+    if (address) map.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address);
+    else map.removeAttribute('href');
+  }
+  function paint() {
+    const suite = suites[current], list = byId('sc-qs'), ctx = context(suite);
+    tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', i === current));
+    chips.forEach(chip => chip.setAttribute('aria-pressed', suite.offers[chip.dataset.k]));
+    byId('sc-where').value = suite.where; mapLink();
+    list.replaceChildren();
+    for (const q of questions(suite)) {
+      const item = document.createElement('li'), title = document.createElement('b');
+      title.id = 'tour-' + q.id;
+      title.textContent = typeof q.ask === 'function' ? q.ask(ctx) : q.ask;
+      const why = document.createElement('span'); why.className = 'sc-why'; why.textContent = q.why;
+      const group = document.createElement('span'); group.className = 'ans';
+      group.setAttribute('role', 'group'); group.setAttribute('aria-labelledby', title.id);
+      q.a.forEach(([label, kind], index) => {
+        const answer = document.createElement('button');
+        answer.type = 'button'; answer.className = kind; answer.textContent = label;
+        answer.setAttribute('aria-pressed', suite.answers[q.id] === index);
+        answer.addEventListener('click', () => {
+          if (suite.answers[q.id] === index) delete suite.answers[q.id]; else suite.answers[q.id] = index;
+          Array.from(group.children).forEach((b, i) => b.setAttribute('aria-pressed', suite.answers[q.id] === i));
+          paintTally();
+        });
+        group.append(answer);
+      });
+      item.append(title, why, group); list.append(item);
+    }
+    paintTally();
+  }
+  tabs.forEach((tab, i) => tab.addEventListener('click', () => { current = i; paint(); }));
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    const offers = suites[current].offers; offers[chip.dataset.k] = !offers[chip.dataset.k]; paint();
+  }));
+  byId('sc-where').addEventListener('input', e => { suites[current].where = e.target.value; mapLink(); });
+  paint();
+})();
 </script>
 </body>
 </html>

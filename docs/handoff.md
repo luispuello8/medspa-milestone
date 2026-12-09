@@ -2943,3 +2943,9 @@ On Build 168, a rapid double-click on the final Add button could activate My Sui
 ### Build 172 | Responsive sales page
 
 The sales page at /start uses a two-column offer and product preview at 1000 CSS pixels and wider. Tablets get wider features and calculator layouts from 700 pixels. Phones keep the original page order and full-width call to action. Desktop navigation jumps to the plan, calculator and questions. The same form uses the existing profit engine at every width. The page walk checks stacking and side-by-side placement alongside the existing price, attribution, comparison and calculator checks.
+
+### Build 173 | Interactive demos on /start
+
+Branch: chatgpt/start-interactive-demos, based on Build 172 (1a2695d). The sales page integrates the suite comparison from claude/start-demos and connects two example facials to their engine shopping lists and monthly profit. Demo inputs last only on the page. Production checkout and account access stay outside this change.
+
+Checks: 868 unit tests, guide and release validation, and the /start walk in Chromium and WebKit at 320, 375, 390, 430, 820, 1000, 1280 and 1440 px. Physical iPhone review remains open.
