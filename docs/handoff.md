@@ -2977,3 +2977,17 @@ Checks: 868 unit tests, guide and release validation, and the /start walk in Chr
 - Toasts sit above the tab bar, and at the top while a sheet is open.
 **Checks** `tests/browser/road-172.cjs`, `suite-172.cjs` and `menu-172.cjs`; each part fails on Build 171. Plus a unit test for the Profits default.
 **Not saved** No plan shape change; plan format 15.
+
+### Claude | Build 175: Candle 00, My Foundation (December 9)
+
+**Spec** Lu's Candle 00 prototype and brief ("Candle 00, My Foundation: Product Direction & Engine Integration"), and Lu's go on December 9 for option A: two new Foundation answers, what she can invest stays Money's one number, no reserve saved.
+**Contract** `docs/contracts/candle-00.md` (the eight questions, where each answer is written, where Candle 00 shows). Engine side: `docs/contracts/engine-parts.md` section 3.6a and "Build 175".
+**Engine** 1.8.48, guide 49, plan format 15 (unchanged).
+- Foundation fields `strategy` and `priority`, with `choices` (the words, read by every screen). My Profile counts 14.
+- New part `direction` (`engine/parts/direction.js`): her treatments in her strategy's order, one reason each for Ember, the lead line. It reads `money.left`; nothing new about money is computed.
+**Screens**
+- The flow (`public/companion/foundation-00.js`, `.css`): eight questions, carry-forward, Save & exit, the summary with Ember's lead, the shared ceremony, the candle travelling to the new 00 line on My Road's dial (`home-stairs.js`), Today's first-day card (`today.js`). `host.setFirstName` in `companion.js`. One count for every place: `ui.foundation00Progress`.
+- My Profile (`connected-records.js`): one-tap lists instead of dropdowns, words on every row (`stage` now has `choices` in guide.json, which fixes "planning"), the Candle 00 line at the top.
+- Services (`candle-01-model.js`, `candle-01-views.js`): service cards and treatment filters in her direction's order, at most one Ember line per card.
+**Checks** `tests/candle-00.test.mjs` (engine), `tests/candle-00-ui.test.mjs`, and the walks `tests/browser/candle-00-flow.cjs` and `candle-00-profile.cjs` (Chromium and WebKit; each new part fails on the screens before this build). `milestone-foundation.cjs` now picks the state from the list.
+**Not saved** No new plan fields beyond the two approved answers. What she passed with Still deciding and the ceremony flag stay on her device (`foundation:00`).

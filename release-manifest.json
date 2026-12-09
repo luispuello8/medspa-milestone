@@ -16,6 +16,35 @@
   },
   "builds": [
     {
+      "build": 175,
+      "date": "2026-12-09",
+      "by": "Claude",
+      "title": "Candle 00, My Foundation",
+      "review": "founder",
+      "engine": "1.8.48",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "Candle 00, My Foundation: eight short questions, one at a time (your name, practice name, role, state, how you will practice, how you want to start, what you can put into opening and what matters most, and when you hope to open). Anything you already answered is carried forward and marked done.",
+        "Still deciding, Not sure yet and Help me decide always let you move on. Not sure about money stays unknown, never $0.",
+        "The end shows your practice in one page with Ember's direction, then a candle lights and travels to the new 00 Foundation badge on My Road.",
+        "Today: on a new plan, the first card is \"Build my foundation\" until Candle 00 is set. A plan already under way keeps its card, and finds Candle 00 at the top of My Road and in My Profile.",
+        "My Profile: How you want to start and What matters most are new. Every answer shows in words, and you change one with a tap on a list (no dropdowns). \"Where you are today\" no longer shows \"planning\".",
+        "Services: once you choose how you want to start, services are listed in that order (hands-on care first when you start lean, machines first when you build elevated), and Ember adds one short line on a card where it helps. Nothing is hidden."
+      ],
+      "known": [
+        "Not checked on a physical iPhone: the questions, the keyboard on the name questions, and the candle travelling to My Road.",
+        "The questions you pass with Still deciding, and the ceremony having played, are kept on this device only. On another device those questions show again.",
+        "My Profile now counts 14 answers, so a plan that showed 12 of 12 shows 12 of 14 until the two new answers are given."
+      ],
+      "toTest": [
+        "Start a fresh plan. Today shows \"Build my foundation\". Answer the eight questions with a mix of answers and Still deciding.",
+        "On the last page, tap Complete my foundation. The candle lights, then lands on 00 Foundation on My Road. Reload: it does not play again.",
+        "Open My Profile from your picture. Change How you want to start with one tap.",
+        "Services: choose Start lean, then Build elevated, and see the treatment order change."
+      ]
+    },
+    {
       "build": 174,
       "date": "2026-12-09",
       "by": "Claude",

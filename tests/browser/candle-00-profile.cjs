@@ -8,7 +8,7 @@
 //     hands-on first, an elevated founder machines before injectables. Ember says one line under a card, each thing
 //     once, and a machine past what she has left says so with the amounts.
 //  4. 390 and 320 px: nothing wider than the screen; 1280 px: the line stays with its card.
-// ENGINE=webkit runs it in WebKit; MM_TEST_STAGING=1 runs it on the test site. MM_SCREEN_DIR saves the 390 px pictures.
+// ENGINE=webkit runs it in WebKit; MM_TEST_STAGING=1 runs it on the test site. MM_SHOT_DIR=<dir> saves the 390 px pictures.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -16,7 +16,7 @@ const pw = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
 const assets = path.resolve(__dirname, '../../public');
 const live = process.env.MM_TEST_STAGING === '1';
 const engine = process.env.ENGINE === 'webkit' ? 'webkit' : 'chromium';
-const shots = process.env.MM_SCREEN_DIR || '';
+const shots = process.env.MM_SHOT_DIR || '';
 const KNOWLEDGE = ['Facials', 'Microneedling', 'Chemical peels', 'Injectables', 'Laser and energy treatments', 'Body treatments'];
 
 async function open(browser, f, width, plan, height = 844) {
@@ -66,7 +66,10 @@ async function profile(browser, f, width) {
     assert.deepEqual(shown.filter(s => /^[a-z][a-z0-9-]*$/.test(s.trim())), [], 'no row shows a raw id');
     assert.equal(await words(sheet, 'stage'), 'Planning my practice');
     assert.equal(await sheet.locator('select').count(), 0, 'no dropdown on My Profile');
-    assert.equal(await sheet.locator('.cx-c00').count(), 0, 'no Candle 00 line until its flow is on the page');
+    // Candle 00 at the top, with the same state as My Road's line (the example founder reads as set).
+    assert.equal(await sheet.locator('.cx-c00').count(), 1, 'the Candle 00 line is at the top of My Profile');
+    assert.match(await sheet.locator('.cx-c00').innerText(), /My Foundation · 00\s*Set/);
+    assert.equal(await sheet.locator('.cx-c00').getAttribute('data-c00'), 'reveal', 'once set, it opens the summary');
     if (shots && width === 390) await page.screenshot({path: path.join(shots, 'c00-profile.png')});
 
     // How she wants to start: a list going down, one tap saves and closes.
@@ -116,6 +119,10 @@ async function profile(browser, f, width) {
     await row(sheet, 'owned').click(); await page.calm();
     assert.ok(await page.top().locator('input[type=checkbox]').count() > 0);
     await page.top().locator('.cx-close').click(); await page.calm();
+
+    // The Candle 00 line opens her summary.
+    await page.top().locator('.cx-c00').click(); await page.calm();
+    assert.match(await page.top().innerText(), /Here is the practice you are building/);
 
     assert.equal(await page.wide(), false, width + ' px: nothing wider than the screen');
     assert.deepEqual(page.errors, []);
@@ -187,7 +194,7 @@ async function services(browser, f, width) {
   assert.deepEqual(seen.none.lines, [], 'and Ember has nothing to say without her money');
   assert.equal(seen.lean.names[0], 'Facials', 'lean: hands-on facials first');
   assert.ok(seen.lean.names.indexOf('Injectables') < seen.lean.names.indexOf('Laser and energy treatments'), 'lean: machines last');
-  assert.deepEqual(seen.lean.lines.map(l => [l.card, l.reason]), [['Facials', 'lean-hands-on'], ['Injectables', 'lean-device']]);
+  assert.deepEqual(seen.lean.lines.map(l => [l.card, l.reason]), [['Facials', 'lean-hands-on'], ['Laser and energy treatments', 'lean-device']], 'injectables stock gets no machine line');
   assert.ok(seen.elevated.names.indexOf('Laser and energy treatments') < seen.elevated.names.indexOf('Injectables'), 'elevated: machines before injectables');
   assert.deepEqual(seen.elevated.lines.map(l => l.reason), ['elevated-device']);
   assert.deepEqual(seen.over.names, KNOWLEDGE, 'a fact about money moves nothing');
