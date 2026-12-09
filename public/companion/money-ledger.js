@@ -249,7 +249,7 @@
   function profits(g){
     const pf=profitsData(g), write=ui.host.canWrite();
     if(pf.state==='none')return '<section><div class="ml-summary" id="pf-hero"><strong>My Profits</strong></div><p>Add a treatment with a price and a time in My Menu, and Profits shows how many patients cover your bills.</p>'+cta('Your menu is where prices start','<button class="cx-button primary" data-act="tab" data-v="myMenu">Open My Menu →</button>')+'</section>';
-    if(sandbox.perWeek===null)sandbox.perWeek=pf.perWeek;
+    // Build 172: no freezing the first default here. Until she picks a pace, Profits follows the engine's steady default.
     const projection=calendarData(g);
     const cards=pf.treatments.map((r,i)=>{
       const price=r.priceEditable?'<label>Price <span>$</span><input type="number" data-pf="amount" data-offer="'+esc(r.id)+'" min="0" max="100000" step="1" inputmode="decimal" value="'+esc(r.price)+'"'+(write?'':' disabled')+'></label>':'<span class="pf-fixed">Price '+esc(currency(r.price))+' a visit · series</span>';
@@ -452,7 +452,15 @@
     }).join('')+'</div>';
   };
   ui.actions.menuBudgetPane=id=>{if(id==='setup'||id==='monthly'){pane=id;ui.host.showTab('money')}};
-  ui.actions.menuNumbers=()=>{calendar.view='month';pane='profits';ui.host.showTab('money')};
+  /* My Menu's "My Profits →" (Build 172): it carries the pace she picked on the payback slip (3, 5 or 8 a week). Profits
+     opens on a typical week at that pace, so the visits she sees are the ones she chose; her unsaved price edits stay. */
+  ui.actions.menuNumbers=id=>{
+    const pace=Number(id);
+    if([3,5,8].includes(pace)){
+      sandbox.perWeek=pace;sandbox.perTreatment=null;calendar.rates={};calendar.monthlyRates={};calendar.view='week';
+    }else calendar.view='month';
+    pane='profits';ui.host.showTab('money');
+  };
   /* Search (search.js): open a pane, and when a row is named, scroll to it, open its group and mark it for a moment. */
   ui.showMoneyRow=(to,id)=>{
     if(panes[to])pane=to;

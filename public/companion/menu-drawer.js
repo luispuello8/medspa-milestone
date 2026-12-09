@@ -1,7 +1,10 @@
-/* Edit one saved treatment. New treatments are selected together in menu-quick-add.js. */
+/* Edit one saved treatment. New treatments are selected together in menu-quick-add.js.
+   Build 172: this is the one editor for a saved treatment. The pencil, Set price, Set time and Money's "Set price" open
+   it (treatment-menu.js); `focus` 'missing' puts the cursor in the price or time box still empty. It saves, or takes the
+   treatment off her menu, and says which in one toast. */
 (function(root){
   'use strict';
-  function open(host,c,vision,service,existing,onSave,onDetails){
+  function open(host,c,vision,service,existing,onSave,focus=''){
     if(!existing || !service.inVision || !host.canWrite())return;
     const e=c.e, initial=JSON.stringify(host.offeringState(existing.id));
     let items,chosen,eligible,extras,top,brands,devices,products,presets,shelf,brand,expanded,visit,preset,serial=0;
@@ -38,7 +41,7 @@
       '<p class="md-net" data-net aria-live="polite"></p></fieldset>'+
       '<fieldset class="md-from"><legend>From your Services</legend><div class="md-cards"></div><div data-category-filter class="md-filters" aria-label="Filter by brand"></div><div class="md-picker-summary"><small aria-live="polite" data-selected-count></small><button type="button" data-expand-items hidden></button></div><div class="md-strip" role="group" aria-label="Products and devices"></div></fieldset>'+
       '<details class="md-enhancements"><summary>Optional enhancements</summary><div class="md-grid"></div><div class="md-chips"></div><div class="md-extra-editor"></div><label class="md-share"><input type="checkbox" role="switch"> Show as shared menu enhancements</label></details>'+
-      '<footer><button type="submit" class="tm-quick-add"></button></footer><button type="button" class="mmv-text" data-details>More treatment options</button></form>',true);
+      '<footer><button type="submit" class="tm-quick-add"></button></footer><button type="button" class="mmv-text" data-remove>Remove from My Menu</button></form>',true);
     const form=sheet.querySelector('form'),field=name=>form.elements.namedItem(name),box=sel=>form.querySelector(sel);
     function renderFamily(){
       box('[data-eyebrow]').textContent='My Menu · '+service.name;
@@ -153,7 +156,7 @@
     form.addEventListener('click',event=>{
       const b=event.target.closest('button');if(!b)return;
       if(b.hasAttribute('data-name'))usePreset(b);
-      else if(b.hasAttribute('data-details')){host.closeThen(sheet,()=>onDetails());}
+      else if(b.hasAttribute('data-remove'))removeTreatment();
       else if(b.dataset.series){visits=Number(b.dataset.series);renderVisit();}
       else if(b.dataset.shelf){shelf=b.dataset.shelf;brand='';expanded=false;renderItems();box('.md-strip')?.scrollIntoView?.({block:'nearest'});}
       else if(b.hasAttribute('data-expand-items')){expanded=!expanded;renderItems();}
@@ -167,6 +170,18 @@
     });
     box('.md-share input').onchange=ev=>{share=ev.target.checked;};
     let saving=false;
+    // Off her menu, asked first (the same words as the Add a service sheet). Her products stay in Services.
+    function removeTreatment(){
+      if(saving||!host.canWrite())return;
+      host.confirmSheet({kicker:'My Menu',title:'Take '+existing.label+' off your menu?',message:'Your products stay in Services. You can add it again any time.',acceptLabel:'Take it off',cancelLabel:'Keep it'},accepted=>{
+        if(!accepted||saving||!host.canWrite())return;
+        host.change(p=>host.G.removeOffering(p,existing.id,host.today()),true);
+        if(host.guide().vision.offerings.some(o=>o.id===existing.id)){host.toast(existing.label+' is still on your menu. Try again.');return;}
+        saving=true;
+        host.toast(existing.label+' is off your menu.');
+        host.closeThen(sheet,()=>onSave(''));
+      });
+    }
     form.onsubmit=ev=>{
       // Saved once: a second click while the sheet closes is not a second save (audit, Build 170).
       ev.preventDefault();if(saving||!host.canWrite())return;
@@ -184,9 +199,16 @@
       const saved=result.offerings.find(o=>o.id===existing.id);
       if(!saved){host.toast('Could not save this treatment. Check your menu and try again.');return;}
       saving=true;
+      // One confirmation, in words: saved, or (a draft from the older editor) now on her menu.
+      host.toast(saved.label+(existing.status==='draft'?' is on your menu.':' saved.'));
       host.closeThen(sheet,()=>onSave(saved.id));
     };
-    renderFamily();renderVisit();renderItems();renderExtras();renderNet();const title=form.querySelector('h2');title.tabIndex=-1;title.focus({preventScroll:true});
+    renderFamily();renderVisit();renderItems();renderExtras();renderNet();const title=form.querySelector('h2');title.tabIndex=-1;
+    // Set price or Set time: the first of the two still empty takes the cursor (it was the older editor's job, Build 170).
+    if(focus==='missing'){
+      const missing=field('amount').value===''||field('minutes').value!==''?field('amount'):field('minutes');
+      missing.scrollIntoView({block:'center'});missing.focus({preventScroll:true});
+    }else title.focus({preventScroll:true});
   }
   root.MMMenuDrawer={open};
 })(window);

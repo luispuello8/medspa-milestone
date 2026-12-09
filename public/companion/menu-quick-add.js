@@ -12,7 +12,8 @@
   const sameName = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
   const productLabel = item => [item.brandName, item.name].filter(Boolean).join(' · ');
   const familyOrder = new Map(['skin','peels','micro','inject','devices','body'].map((id,index)=>[id,index]));
-  const familyName = service => ({peels:'Exfoliation & Peels',devices:'Laser & Energy',body:'Body Treatments'})[service.id] || service.name;
+  // One name per family, the same as Services and My Menu's pills (Build 172: the sheet had its own three names).
+  const familyName = service => service.name;
   const ownProduct = 'own-product';
 
   function extraEditor(host, c, family, spec, initial, onSelect, onRemove) {
@@ -231,7 +232,8 @@
     const e = c.e, guide = host.guide();
     const families = [...vision.services].sort((a,b) => (familyOrder.get(a.id) ?? familyOrder.size) - (familyOrder.get(b.id) ?? familyOrder.size));
     const group = id => vision.services.find(s => s.id === id);
-    let family = first, showAll = false, draft = null, picking = true;
+    // timeAsked: the button has taken her to the time once; a second tap adds the treatment without one (her choice).
+    let family = first, showAll = false, draft = null, picking = true, timeAsked = false;
     const title = 'Add a service';
     const sheet = host.openSheet(title,
       '<form class="md-form tm-inline-form md-add mq-batch mq-one" novalidate><header><div><small data-eyebrow></small><h2>'+title+'</h2></div>'+c.menuClose()+'</header>'+
@@ -253,6 +255,8 @@
     const savedOffer = (visit, name) => vision.offerings.find(o => o.service === family.id && o.kind === 'treatment' && (visit ? o.visit === visit : sameName(o.label, name)));
     const presetsOf = s => s.treatments.length ? s.treatments.slice().sort((a,b) => Number(b.selected) - Number(a.selected)) : [s];
     const ready = () => Boolean(draft && draft.name.trim() && draft.amount !== '' && Number(draft.amount) > 0);
+    // Build 172: a treatment without a visit time is not counted in Money, so the button asks for it like the price.
+    const needsTime = () => ready() && !(Number(draft.minutes) > 0);
 
     function renderFamily() {
       box('[data-eyebrow]').textContent = 'My Menu · '+familyName(family);
@@ -290,7 +294,7 @@
         if (next.amount === '') next.amount = draft.amount;
         if (next.minutes === '') next.minutes = draft.minutes;
       }
-      draft = next; picking = false;
+      draft = next; picking = false; timeAsked = false;
       renderFamily(); renderDraft();
       sheet.querySelector('.c-panel')?.scrollTo?.({top: 0});
       if (!preset) field('name').focus();
@@ -328,8 +332,9 @@
         for (const t of form.querySelectorAll('[data-use]')) t.setAttribute('aria-pressed', String(draft.uses.includes(t.dataset.use)));
         for (const b of form.querySelectorAll('[data-price]')) b.setAttribute('aria-pressed', String(draft.amount !== '' && Number(b.dataset.price) === Number(draft.amount)));
         for (const b of form.querySelectorAll('[data-min]')) b.setAttribute('aria-pressed', String(draft.minutes !== '' && Number(b.dataset.min) === Number(draft.minutes)));
-        const hint = n > 0 && !ready() && Boolean(draft.name.trim());
+        const hint = Boolean(draft.name.trim()) && (n > 0 && !ready() || needsTime());
         box('.mq-next').hidden = !hint;
+        box('.mq-next').textContent = needsTime() ? 'Next: tap a time' : 'Next: tap a price';
         box('.mq-price').classList.toggle('is-next', hint);
         box('[data-picked]').textContent = draft.name.trim() || 'My own treatment';
         const el = box('[data-net]');
@@ -341,19 +346,23 @@
           'Add a supply cost in Money to see what this visit leaves.';
       }
       const b = box('footer button'), name = draft?.name.trim() || '';
-      b.classList.toggle('is-ready', ready());
+      b.classList.toggle('is-ready', ready() && (!needsTime() || timeAsked));
       b.setAttribute('aria-disabled', String(!draft));
       b.textContent = !draft ? 'Pick a treatment above' : !name ? 'Name your treatment ↑' : !ready() ? 'Set price for '+name+' ↓' :
-        'Add '+name+' · '+dollars(draft.amount)+(Number(draft.minutes) > 0 ? ' · '+Number(draft.minutes)+'m' : '')+' ✓';
+        needsTime() && !timeAsked ? 'Set time for '+name+' ↓' :
+        'Add '+name+' · '+dollars(draft.amount)+(Number(draft.minutes) > 0 ? ' · '+Number(draft.minutes)+'m' : ' · time later')+' ✓';
     }
-    // "Set price for …": she is taken to the price, which glows once, and the price box is ready to type in.
-    function toPrice() {
+    // "Set price for …" and "Set time for …": she is taken to the price and time, which glow once, and the box still
+    // empty is ready to type in.
+    function toBox(name) {
       const part = box('.mq-price'), still = root.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
       part.scrollIntoView({behavior: still ? 'auto' : 'smooth', block: 'center'});
       part.classList.remove('is-pulse'); void part.offsetWidth; part.classList.add('is-pulse');
       setTimeout(() => part.classList.remove('is-pulse'), 1700);
-      setTimeout(() => field('amount').focus({preventScroll:true}), still ? 0 : 260);
+      setTimeout(() => field(name).focus({preventScroll:true}), still ? 0 : 260);
     }
+    const toPrice = () => toBox('amount');
+    function toTime() { timeAsked = true; sync(); toBox('minutes'); }
     function removeSaved(id) {
       const offer = vision.offerings.find(o => o.id === id);
       if (!offer || !host.canWrite()) return;
@@ -417,6 +426,7 @@
       if (!draft) { box('.md-names button')?.focus(); return; }
       if (!draft.name.trim()) { field('name').focus(); return; }
       if (!ready()) { toPrice(); return; }
+      if (needsTime() && !timeAsked) { toTime(); return; }
       if (box('footer button').disabled || !host.canWrite() || !form.reportValidity()) return;
       const {ids, failure} = saveRows(host, [draft], vision);
       if (failure || !ids.length || !host.offeringState(ids[0])) { host.toast(failure || 'Your menu changed. Reopen the drawer.'); return; }
